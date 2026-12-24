@@ -97,8 +97,8 @@ pub fn reconcile_tty_placements(
     mut nodes: Query<&mut Node>,
     mut redraw: MessageWriter<RequestRedraw>,
 ) {
-    let delete_requests: Vec<_> = store.delete_requests.drain(..).collect();
-    let placement_requests: Vec<_> = store.placement_requests.drain(..).collect();
+    let delete_requests = std::mem::take(&mut store.delete_requests);
+    let placement_requests = std::mem::take(&mut store.placement_requests);
 
     if delete_requests.is_empty() && placement_requests.is_empty() {
         return;

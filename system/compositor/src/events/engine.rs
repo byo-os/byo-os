@@ -354,18 +354,18 @@ impl InFlightPropagation {
 
         // Append forward spine nodes to the main spine
         let base_idx = self.spine.len();
-        let count = forward_nodes.len();
         self.spine.extend(forward_nodes);
 
         // Build capture-then-bubble dispatch order for the forward nodes
         let mut forward_order = Vec::new();
-        for i in base_idx..base_idx + count {
-            if self.spine[i].phase.includes_capture() {
+        let forwarded = || self.spine.iter().enumerate().skip(base_idx);
+        for (i, node) in forwarded() {
+            if node.phase.includes_capture() {
                 forward_order.push(i);
             }
         }
-        for i in (base_idx..base_idx + count).rev() {
-            if self.spine[i].phase.includes_bubble() {
+        for (i, node) in forwarded().rev() {
+            if node.phase.includes_bubble() {
                 forward_order.push(i);
             }
         }

@@ -268,7 +268,7 @@ fn handle_transmit(
             }
             // Convert RGB → RGBA (Bevy needs 4-channel)
             let mut rgba = Vec::with_capacity((w * h * 4) as usize);
-            for chunk in raw.chunks_exact(3) {
+            for chunk in raw.as_chunks::<3>().0 {
                 rgba.extend_from_slice(chunk);
                 rgba.push(255);
             }
