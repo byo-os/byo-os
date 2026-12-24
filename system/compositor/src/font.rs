@@ -177,15 +177,11 @@ impl FontStore {
         // Alias chain (max 5 hops to prevent cycles)
         let mut current = key.to_string();
         for _ in 0..5 {
-            if let Some(target) = aliases.get(&current) {
-                let target_lower = target.to_lowercase();
-                if families.contains_key(&target_lower) {
-                    return Some(target_lower);
-                }
-                current = target_lower;
-            } else {
-                return None;
+            let target_lower = aliases.get(&current)?.to_lowercase();
+            if families.contains_key(&target_lower) {
+                return Some(target_lower);
             }
+            current = target_lower;
         }
         None
     }

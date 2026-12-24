@@ -4,7 +4,8 @@ A terminal-protocol-based desktop environment. All communication happens via ECM
 
 ## Requirements
 
-- Rust 2024 edition (rustc 1.93+)
+- [rustup](https://rustup.rs) — the toolchain version is pinned in `rust-toolchain.toml`
+  and installed automatically on first build
 
 ## Building
 
