@@ -154,6 +154,7 @@ async fn image_number_remapped() {
 /// Graphics without i= or I= are forwarded unchanged.
 #[tokio::test]
 async fn no_id_forwarded_unchanged() {
+    // Commands that don't concern a particular image are passed on as they are.
     let mut router = Router::new();
     let (compositor, mut compositor_rx) = mock_process(1, "compositor");
     let (app, mut _app_rx) = mock_process(2, "app");
@@ -162,10 +163,10 @@ async fn no_id_forwarded_unchanged() {
 
     send_byo(&mut router, pid(1), "#observe G").await;
 
-    send_graphics(&mut router, pid(2), b"a=d,d=a").await;
+    send_graphics(&mut router, pid(2), b"a=d,d=z,z=1").await;
 
     let payload = recv_graphics_raw(&mut compositor_rx);
-    assert_eq!(payload, b"a=d,d=a");
+    assert_eq!(payload, b"a=d,d=z,z=1");
 }
 
 /// $img(N) in BYO prop values is remapped to the global ID.
@@ -208,18 +209,19 @@ async fn img_var_remapped_in_props() {
     }
 }
 
-/// $img(N) with no prior graphics upload is NOT remapped (no mapping exists).
+/// $img(N) with no prior upload gets the ID that the image will have, rather than
+/// showing whatever image of another client has that global ID.
 #[tokio::test]
-async fn img_var_no_mapping_unchanged() {
+async fn img_var_before_upload() {
     let mut router = Router::new();
     let (compositor, mut compositor_rx) = mock_process(1, "compositor");
     let (app, mut _app_rx) = mock_process(2, "app");
     router.add_process(compositor);
     router.add_process(app);
 
-    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(1), "#observe view,G").await;
 
-    // No graphics uploaded — $img(99) has no mapping
+    // No graphics uploaded yet
     send_byo(
         &mut router,
         pid(2),
@@ -236,11 +238,11 @@ async fn img_var_no_mapping_unchanged() {
                 .find(|p| matches!(p, byo::Prop::Value { key, .. } if *key == "background-image"))
                 .unwrap();
             if let byo::Prop::Value { value, .. } = bg_prop {
-                assert_eq!(
-                    value.as_ref(),
-                    "$img(99)",
-                    "unmapped $img should be left unchanged"
-                );
+                assert_ne!(value.as_ref(), "$img(99)");
+                send_graphics(&mut router, pid(2), b"a=t,i=99;AAAA").await;
+                let payload = recv_graphics_raw(&mut compositor_rx);
+                let id = extract_image_id(&payload).unwrap();
+                assert_eq!(value.as_ref(), format!("$img({id})"));
             }
         }
         _ => panic!("expected Upsert"),

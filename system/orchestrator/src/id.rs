@@ -5,14 +5,17 @@
 //! the [`QualifiedId`] type and helpers for qualification/dequalification.
 
 use std::fmt;
+use std::sync::Arc;
 
 /// A qualified object ID: `client:local_id`.
 ///
-/// Stored as a single `String` with the colon separator. The client name
+/// Stored as a single string with the colon separator. The client name
 /// and local ID are accessible via [`client()`](Self::client) and
 /// [`local_id()`](Self::local_id).
-#[derive(Clone, Eq, PartialEq, Hash)]
-pub struct QualifiedId(String);
+///
+/// Cheap to clone.
+#[derive(Clone, Eq, PartialEq, Ord, PartialOrd, Hash)]
+pub struct QualifiedId(Arc<str>);
 
 #[allow(dead_code)]
 impl QualifiedId {
@@ -22,7 +25,7 @@ impl QualifiedId {
         s.push_str(client);
         s.push(':');
         s.push_str(local_id);
-        Self(s)
+        Self(s.into())
     }
 
     /// Parse a qualified ID string (`client:local_id`).
@@ -30,10 +33,15 @@ impl QualifiedId {
     /// Returns `None` if there is no colon separator.
     pub fn parse(s: &str) -> Option<Self> {
         if s.contains(':') {
-            Some(Self(s.to_owned()))
+            Some(Self(s.into()))
         } else {
             None
         }
+    }
+
+    /// The ID of the `::name { ... }` slot block inside this object.
+    pub fn slot(&self, name: &str) -> Self {
+        Self(format!("{self}::{name}").into())
     }
 
     /// Returns the client name portion (before the colon).

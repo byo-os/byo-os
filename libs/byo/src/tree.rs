@@ -430,6 +430,87 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
     }
 }
 
+/// Order a parent's children after a `{ ... }` block, so that the ones mentioned
+/// in it end up in the order they were mentioned. This lets a block insert
+/// (`+view new @view existing`) and reorder as well as append.
+///
+/// - `children` is the current list, with the children added by the block in it.
+/// - `mentioned` lists the children named in the block, and whether each was
+///   added by it. Names that are not in `children` are ignored.
+///
+/// Children that were already there keep their places as a group; those not
+/// mentioned don't move at all. Added children go right after the child mentioned
+/// before them, else right before the next one mentioned that was already there,
+/// else at the end.
+///
+/// Returns whether the order changed.
+pub fn arrange_children<K: Eq + Hash + Clone>(
+    children: &mut Vec<K>,
+    mentioned: &[(K, bool)],
+) -> bool {
+    use std::collections::HashSet;
+
+    let present: HashSet<&K> = children.iter().collect();
+    let mut seen = HashSet::new();
+    let mentioned: Vec<&(K, bool)> = mentioned
+        .iter()
+        .filter(|(k, _)| present.contains(k) && seen.insert(k))
+        .collect();
+    let added: HashSet<&K> = mentioned.iter().filter(|m| m.1).map(|m| &m.0).collect();
+    let kept: HashSet<&K> = mentioned.iter().filter(|m| !m.1).map(|m| &m.0).collect();
+
+    // Put the children that were already there in order.
+    let mut kept_in_order = mentioned.iter().filter(|m| !m.1).map(|m| &m.0);
+    let base = children.iter().filter(|c| !added.contains(c)).map(|c| {
+        if kept.contains(c) {
+            kept_in_order.next().expect("as many as in `kept`")
+        } else {
+            c
+        }
+    });
+
+    // Attach the added ones to their neighbours.
+    let first_kept = mentioned.iter().position(|m| !m.1);
+    let leading: Vec<&K> = mentioned[..first_kept.unwrap_or(mentioned.len())]
+        .iter()
+        .map(|m| &m.0)
+        .collect();
+    let mut followers: HashMap<&K, Vec<&K>> = HashMap::new();
+    let mut anchor = None;
+    for (key, is_added) in mentioned.iter().skip(first_kept.unwrap_or(mentioned.len())) {
+        if *is_added {
+            followers
+                .entry(anchor.expect("starts at a kept child"))
+                .or_default()
+                .push(key);
+        } else {
+            anchor = Some(key);
+        }
+    }
+    let first_kept = first_kept.map(|i| &mentioned[i].0);
+    let mut out: Vec<K> = Vec::with_capacity(children.len());
+    for child in base {
+        if Some(child) == first_kept {
+            out.extend(leading.iter().map(|k| (*k).clone()));
+        }
+        out.push(child.clone());
+        out.extend(
+            followers
+                .get(child)
+                .into_iter()
+                .flatten()
+                .map(|k| (*k).clone()),
+        );
+    }
+    if first_kept.is_none() {
+        out.extend(leading.into_iter().cloned());
+    }
+
+    let changed = out != *children;
+    *children = out;
+    changed
+}
+
 /// Convert parsed props to a storage map.
 ///
 /// [`Prop::Remove`] is a no-op in upsert context.
@@ -504,6 +585,30 @@ mod tests {
 
     fn key(s: &str) -> String {
         s.to_string()
+    }
+
+    #[test]
+    fn arrange_children_rules() {
+        // Uppercase children are added by the block.
+        let arrange = |before: &str, mentioned: &str| {
+            let added = mentioned.chars().filter(|c| c.is_uppercase());
+            let mut children: Vec<char> = before.chars().chain(added).collect();
+            let mentioned: Vec<_> = mentioned.chars().map(|c| (c, c.is_uppercase())).collect();
+            arrange_children(&mut children, &mentioned);
+            String::from_iter(children)
+        };
+        assert_eq!(arrange("abc", ""), "abc");
+        assert_eq!(arrange("abc", "X"), "abcX");
+        assert_eq!(arrange("abc", "XY"), "abcXY");
+        assert_eq!(arrange("abc", "aX"), "aXbc");
+        assert_eq!(arrange("abc", "XYa"), "XYabc");
+        assert_eq!(arrange("abc", "Xb"), "aXbc");
+        assert_eq!(arrange("abc", "aXbYcZ"), "aXbYcZ");
+        assert_eq!(arrange("abcd", "db"), "adcb");
+        assert_eq!(arrange("abcd", "dXbY"), "adXcbY");
+        assert_eq!(arrange("abc", "b"), "abc");
+        assert_eq!(arrange("abc", "zbXb"), "abXc");
+        assert_eq!(arrange("", "X"), "X");
     }
 
     #[test]

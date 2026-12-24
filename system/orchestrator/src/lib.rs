@@ -6,3 +6,4 @@ pub mod process;
 pub mod router;
 pub mod state;
 pub mod timer;
+pub mod view;

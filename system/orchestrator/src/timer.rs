@@ -102,7 +102,7 @@ fn process_observer_commands(commands: &[Command], timers: &mut HashMap<String, 
             }
             Command::Patch {
                 kind, id, props, ..
-            } if kind.as_ref() == "timer" => {
+            } if kind.as_ref() == "timer" && props.iter().any(|p| p.key() == "delay") => {
                 let delay_ms = extract_delay(props);
                 let deadline = Instant::now() + Duration::from_millis(delay_ms);
                 timers.insert(id.to_string(), deadline);

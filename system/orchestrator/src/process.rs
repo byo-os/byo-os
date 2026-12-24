@@ -6,6 +6,7 @@
 
 use std::process::Stdio;
 use std::sync::Arc;
+use std::time::Duration;
 
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command as TokioCommand;
@@ -17,6 +18,9 @@ use byo::{APC_START, KITTY_GFX_PROTOCOL_ID, PROTOCOL_ID, ST};
 
 use crate::channel::{TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::router::RouterMsg;
+
+/// How long to keep reading the output of a child that has exited.
+const DRAIN_TIMEOUT: Duration = Duration::from_secs(1);
 
 /// Unique identifier for a managed process.
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
@@ -132,25 +136,26 @@ pub fn spawn_process(
         tracked_unbounded_channel::<WriteMsg>(format!("write-{name}"), 512, 256);
 
     // Reader task: child stdout → Scanner → RouterMsg.
-    let reader_router_tx = router_tx.clone();
-    let reader_id = id;
-    tokio::spawn(async move {
-        reader_task(reader_id, stdout, reader_router_tx).await;
-    });
+    let mut reader = tokio::spawn(reader_task(id, stdout, router_tx.clone()));
 
     // Writer task: WriteMsg → child stdin.
     tokio::spawn(async move {
         writer_task(stdin, write_rx).await;
     });
 
-    // Monitor task: detect child exit → send Disconnected.
-    let monitor_router_tx = router_tx;
-    let monitor_id = id;
+    // Monitor task: detect the end of output or child exit → send Disconnected,
+    // after everything the child has written.
     tokio::spawn(async move {
+        tokio::select! {
+            _ = &mut reader => {}
+            _ = child.wait() => {
+                // The rest is in the pipe, unless a grandchild keeps it open.
+                let _ = tokio::time::timeout(DRAIN_TIMEOUT, &mut reader).await;
+                reader.abort();
+            }
+        }
+        let _ = router_tx.send(RouterMsg::Disconnected { process: id });
         let _ = child.wait().await;
-        let _ = monitor_router_tx.send(RouterMsg::Disconnected {
-            process: monitor_id,
-        });
     });
 
     Ok(Process {
@@ -182,10 +187,6 @@ async fn reader_task(
             Err(_) => break,
         }
     }
-
-    let _ = handler.router_tx.send(RouterMsg::Disconnected {
-        process: process_id,
-    });
 }
 
 async fn writer_task(

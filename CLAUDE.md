@@ -82,6 +82,20 @@ are modified, everything else is left untouched. In `@`, bare
 @view sidebar hidden ~disabled           ← add boolean, remove prop
 ```
 
+Where objects go:
+
+- `+` inside a block puts the object in that parent, moving it there if it
+  is elsewhere. At the top level, a new object has no parent and an
+  existing one stays where it is.
+- Children mentioned in a block end up in the order they are mentioned.
+  New ones go right after the child mentioned before them, or else right
+  before the next existing child mentioned, or else at the end. Children
+  that aren't mentioned stay. So `@view p { +view new @view first }`
+  inserts, and `@view p { +view new }` appends.
+- `+` on an existing ID with a different type replaces the object, with
+  its children, in the same place.
+- An object can't be put inside itself, or more than 256 levels deep.
+
 `{` implicitly targets the object from the preceding `+` or `@`
 command — this ensures the target always exists before pushing into it.
 `@` can combine patching with context setting: `@view foo hidden { ... }`.
@@ -129,16 +143,21 @@ fallback. If not, the daemon's fallback content is used. `::_ {}`
 with no fallback produces nothing when the app provides no bare children.
 
 **Patch semantics**: `@` on daemon-owned types has additive slot
-semantics — mentioned slots are updated, unmentioned slots are
-preserved from the state tree. An explicitly empty `::name {}` clears
-the slot (reverts to daemon fallback). Bare children update the
-default `::_` slot.
+semantics — children in mentioned slots are added or updated, as in any
+other block, and unmentioned slots are preserved. An explicitly empty
+`::name {}` clears the slot (reverts to daemon fallback). Bare children
+and `::_ { ... }` are the same thing: the default slot. The daemon is
+only asked to expand again if props change, not for new content.
+
+**Nested controls**: a slot block directly inside a claimed object in an
+expansion provides content for that object. Anywhere else in an
+expansion it is a placeholder. So a daemon can pass content on with
+`+dialog d { ::_ { ::_ {} } }`.
 
 **Conditional slots**: If a daemon's expansion conditionally omits
 slots based on props (e.g. no `::header` when `variant=compact`),
-app-provided content for those slots is dropped. Switching back
-to a prop value that re-introduces the slot will use the daemon's
-fallback, not the app's original content — the app must re-provide it.
+app-provided content for those slots isn't shown. It reappears when a
+prop value re-introduces the slot.
 
 **State tree**: Slot nodes use qualified IDs with `::` separator
 (e.g. `app:dialog::header`, `controls:d-root::_`).
@@ -258,6 +277,9 @@ The orchestrator injects the following props during routing:
 Requests (`?`) and responses (`.`) handle daemon interactions.
 `?expand` expects a `.expand` response from the daemon.
 
+If nobody can handle a custom request, the orchestrator answers with
+`error=unhandled`.
+
 **Standalone messages** (`.kind target`) are fire-and-forget
 imperatives directed at objects. Distinguished from responses on the
 wire by the absence of a sequence number — the token after the kind
@@ -355,8 +377,9 @@ The compositor only ever sees native types (`view`, `layer`, `text`).
      }
    }
    ```
-5. Orchestrator **rewrites** the batch, substituting the button
-   in-place with the daemon's expansion (properly namespaced):
+5. Orchestrator applies the batch and the expansion to its state tree,
+   works out how each observer's view of the tree changed, and sends
+   the difference, with the expansion in place of the button:
    ```
    +view notes-app:sidebar {
      +view notes-app:child1
@@ -366,7 +389,12 @@ The compositor only ever sees native types (`view`, `layer`, `text`).
      +view notes-app:child3
    }
    ```
-6. Rewritten batch is flushed to the compositor
+6. Requests, messages and events that came with the batch follow
+
+The state tree holds what each client wrote, separately. What an observer
+sees is always computed from it (`view.rs`), never from the commands that
+led there, so an observer that joins late gets the same tree. The
+`consistency` test checks this with random histories.
 
 The orchestrator tracks a **refcount per batch** (WaitGroup pattern).
 Each daemon-bound command increments it; each `.expand` response
@@ -374,6 +402,9 @@ decrements it. When the count reaches zero, the rewrite is performed
 and the batch is flushed. Daemons can trigger further daemon work
 (e.g. controls → text daemon), which increments the count again
 before it decrements — naturally handling nested expansion.
+A daemon that doesn't answer within 5 seconds no longer holds up the
+batch; its expansion is added when it arrives. `!ack` and responses are
+never held back.
 
 **Scoping and ordering:** Each APC sequence is an independent
 batch/transaction. Only `B` batches containing daemon-owned types
@@ -463,7 +494,8 @@ notes-app:sidebar              ← app owns
 ```
 
 Each client can only mutate nodes in its own namespace (enforced by
-the orchestrator). Nested colons (`a:b:c`) are reserved for future
+the orchestrator). It can put its own nodes inside another client's,
+with `@type other:id { ... }` and no props. Nested colons (`a:b:c`) are reserved for future
 use.
 
 ### Examples

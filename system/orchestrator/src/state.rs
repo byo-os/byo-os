@@ -1,900 +1,854 @@
-//! Object tree state for crash recovery and late-daemon replay.
+//! The object tree: the single source of truth for what every client has made.
 //!
-//! The orchestrator maintains a reduced state for every object: the latest
-//! `+` merged with all subsequent `@` patches, producing the equivalent of
-//! a single `+` with the final props. This enables daemon crash recovery
-//! and late daemon startup replay.
+//! Each object holds its reduced props: the latest `+` merged with every later
+//! `@`. Two kinds of children are kept strictly apart:
 //!
-//! The generic tree implementation lives in [`byo::tree`]. This module
-//! specializes it for the orchestrator (keyed on [`QualifiedId`], data is
-//! [`ProcessId`]) and adds orchestrator-specific operations.
+//! - [`Object::children`] are what the object's *creator* put inside it,
+//!   including `::name { ... }` slot blocks.
+//! - [`Object::expansion`] is how a *daemon* renders the object.
+//!
+//! Neither is ever rewritten to look like the other. What an observer should
+//! see (expansions in place of claimed objects, app content in the daemon's
+//! slots) is computed from the tree by [`crate::view`], so it can't drift.
+//!
+//! Every mutation is recorded in [`Changes`], which tells the view what to
+//! recompute and the router which processes to notify.
 
 use std::collections::{HashMap, HashSet};
 
-use byo::protocol::{Command, Prop};
-use byo::tree::{self, ObjectKind, map_to_props};
+use indexmap::{IndexMap, IndexSet};
 
-use crate::id::QualifiedId;
+use byo::protocol::{ANON, Command, Prop};
+use byo::tree::{PropValue, arrange_children, props_to_map};
+
+use crate::id::{QualifiedId, anonymous_expansion_id, anonymous_id};
 use crate::process::ProcessId;
 
-// Re-export tree types specialized for orchestrator use.
-pub use tree::PropValue;
+pub type Props = IndexMap<String, PropValue>;
 
-/// The orchestrator's object tree, keyed on [`QualifiedId`] with
-/// [`ProcessId`] as per-object data (the owning process).
-pub type ObjectTree = tree::ObjectTree<QualifiedId, ProcessId>;
+/// Deepest nesting of objects through `children`. Trees are walked
+/// recursively, here and in observers, so clients must not control the depth.
+pub const MAX_DEPTH: usize = 256;
 
-/// A single object in the orchestrator's tree.
-pub type ObjectState = tree::ObjectState<QualifiedId, ProcessId>;
-
-/// Remove all objects owned by a specific process.
-pub fn remove_by_owner(tree: &mut ObjectTree, owner: ProcessId) -> Vec<QualifiedId> {
-    tree.remove_where(|obj| obj.data == owner)
+/// What an object is.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Kind {
+    /// A regular object of the named type.
+    Type(String),
+    /// A `::name { ... }` block. Whether it provides content or is a placeholder
+    /// for content depends on where it is; see [`ObjectTree::is_placeholder`].
+    Slot(String),
 }
 
-/// Walk up parent links to find the nearest ancestor whose type is
-/// in `observed_types`.
-pub fn nearest_observed_ancestor(
-    tree: &ObjectTree,
-    qid: &QualifiedId,
-    observed_types: &HashSet<String>,
-) -> Option<QualifiedId> {
-    tree.nearest_ancestor_where(qid, |kind| observed_types.contains(kind))
-}
-
-/// Project the full state tree for a set of observed types.
-///
-/// Walks all root nodes (objects with no parent) top-down, emitting only
-/// observed types. Non-observed nodes are skipped but their children are
-/// recursed into, naturally re-parenting observed descendants under their
-/// nearest observed ancestor via `@ancestor id { +child ... }`.
-pub fn project_tree(tree: &ObjectTree, observed_types: &HashSet<String>) -> Vec<Command> {
-    let mut cmds = Vec::new();
-
-    // Find all root nodes (no parent).
-    let mut roots: Vec<&QualifiedId> = tree.roots();
-    roots.sort_by_key(|a| a.to_string());
-
-    for root in roots {
-        project_subtree(tree, root, observed_types, &mut cmds);
+impl Kind {
+    pub fn as_type(&self) -> Option<&str> {
+        match self {
+            Kind::Type(name) => Some(name),
+            Kind::Slot(_) => None,
+        }
     }
-    cmds
 }
 
-/// Recursively project a subtree rooted at `qid`.
-///
-/// If the object's type is observed, emit it as a `+kind qid props...`
-/// with any observed descendants as children. If the object's type is
-/// NOT observed, skip it and recurse into its children (they attach
-/// to the parent context).
-fn project_subtree(
-    tree: &ObjectTree,
-    qid: &QualifiedId,
-    observed_types: &HashSet<String>,
-    cmds: &mut Vec<Command>,
-) {
-    let Some(obj) = tree.get(qid) else {
-        return;
-    };
+/// A daemon's rendering of an object.
+#[derive(Debug, Clone)]
+pub struct Expansion {
+    pub daemon: ProcessId,
+    pub roots: Vec<QualifiedId>,
+}
 
-    let Some(kind) = obj.kind.as_type() else {
-        // Slot or SlotContent node.
-        match &obj.kind {
-            ObjectKind::SlotContent => {
-                // App-side slot content — skip here. Children will be
-                // emitted at the expansion-side Slot's location via
-                // slot_ref when the Slot node is encountered.
+#[derive(Debug, Clone)]
+pub struct Object {
+    pub kind: Kind,
+    pub props: Props,
+    /// The process that created the object.
+    pub owner: ProcessId,
+    pub parent: Option<QualifiedId>,
+    pub children: Vec<QualifiedId>,
+    pub expansion: Option<Expansion>,
+    /// The object whose expansion this one was written in, if any. Its slot
+    /// placeholders refer to that object's content.
+    pub scope: Option<QualifiedId>,
+}
+
+/// How an object's props were touched.
+#[derive(Debug, Clone, PartialEq, Eq)]
+pub enum Touch {
+    /// All props were set (`+`).
+    Replace,
+    /// Only the named props were set or removed.
+    Patch(IndexSet<String>),
+}
+
+/// An object that was removed from the tree.
+#[derive(Debug)]
+pub struct Removed {
+    pub id: QualifiedId,
+    pub kind: Kind,
+    pub owner: ProcessId,
+    /// The daemon that was rendering it.
+    pub daemon: Option<ProcessId>,
+}
+
+/// Everything that happened to the tree since the last flush.
+#[derive(Debug, Default)]
+pub struct Changes {
+    /// Objects whose children or expansion changed. `None` is the top level.
+    pub structure: HashSet<Option<QualifiedId>>,
+    /// Objects whose props were touched, even if the values are the same: an
+    /// observer may have changed its own copy (e.g. a scroll position), so an
+    /// explicit assignment must reach it.
+    pub touched: IndexMap<QualifiedId, Touch>,
+    pub created: Vec<QualifiedId>,
+    pub removed: Vec<Removed>,
+}
+
+impl Changes {
+    pub fn is_empty(&self) -> bool {
+        self.structure.is_empty() && self.touched.is_empty() && self.removed.is_empty()
+    }
+
+    fn touch(&mut self, id: &QualifiedId, touch: Touch) {
+        match (self.touched.get_mut(id), touch) {
+            (Some(Touch::Patch(names)), Touch::Patch(more)) => names.extend(more),
+            (Some(Touch::Replace), _) => {}
+            (_, touch) => {
+                self.touched.insert(id.clone(), touch);
             }
-            ObjectKind::Slot => {
-                // Expansion-side slot placeholder — emit children of the
-                // linked SlotContent (the app's content for this slot).
-                if let Some(ref content_qid) = obj.slot_ref
-                    && let Some(content_obj) = tree.get(content_qid)
+        }
+    }
+}
+
+/// Who is sending a batch of commands, and what they may do.
+#[derive(Debug, Clone, Copy)]
+pub struct Author<'a> {
+    pub pid: ProcessId,
+    pub name: &'a str,
+    /// May modify objects of other clients (services inside the orchestrator).
+    pub privileged: bool,
+}
+
+impl Author<'_> {
+    /// Qualify an ID, if the author may modify the object it names.
+    pub fn own_id(&self, id: &str) -> Option<QualifiedId> {
+        let qid = match id.split_once(':') {
+            None => QualifiedId::new(self.name, id),
+            Some(_) => QualifiedId::parse(id)?,
+        };
+        let valid = !qid.local_id().is_empty() && !qid.local_id().contains(':');
+        (valid && (self.privileged || qid.client() == self.name)).then_some(qid)
+    }
+}
+
+/// An open `{ ... }` block.
+struct Block {
+    /// The object the block belongs to; `None` if its contents are ignored.
+    target: Option<QualifiedId>,
+    /// Children mentioned so far, and whether they were just added.
+    mentioned: Vec<(QualifiedId, bool)>,
+    /// The name, if this is a slot block.
+    slot: Option<String>,
+    empty: bool,
+}
+
+impl Block {
+    fn new(target: Option<QualifiedId>, slot: Option<String>) -> Self {
+        Self {
+            target,
+            mentioned: Vec::new(),
+            slot,
+            empty: true,
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct ObjectTree {
+    objects: HashMap<QualifiedId, Object>,
+    /// Objects without a parent, in creation order.
+    roots: Vec<QualifiedId>,
+    next_anonymous: u64,
+}
+
+impl ObjectTree {
+    pub fn get(&self, id: &QualifiedId) -> Option<&Object> {
+        self.objects.get(id)
+    }
+
+    pub fn iter(&self) -> impl Iterator<Item = (&QualifiedId, &Object)> {
+        self.objects.iter()
+    }
+
+    pub fn roots(&self) -> &[QualifiedId] {
+        &self.roots
+    }
+
+    // -- Applying commands ----------------------------------------------------
+
+    /// Name the anonymous objects in a batch, so that from here on they behave
+    /// like any other object.
+    pub fn name_anonymous(&mut self, commands: &mut [Command]) {
+        for cmd in commands {
+            if let Command::Upsert { id, .. } = cmd
+                && *id == ANON
+            {
+                *id = anonymous_id(self.next_anonymous).into();
+                self.next_anonymous += 1;
+            }
+        }
+    }
+
+    /// Apply a client's object commands. Other commands are ignored.
+    pub fn apply(&mut self, author: Author, commands: &[Command], changes: &mut Changes) {
+        let mut blocks: Vec<Block> = Vec::new();
+        // The object a following `{` belongs to.
+        let mut last: Option<QualifiedId> = None;
+
+        for cmd in commands {
+            let ignored = blocks.last().is_some_and(|b| b.target.is_none());
+            if !matches!(cmd, Command::Pop)
+                && let Some(block) = blocks.last_mut()
+            {
+                block.empty = false;
+            }
+            match cmd {
+                Command::Upsert { .. } | Command::Patch { .. } | Command::Destroy { .. }
+                    if ignored =>
                 {
-                    for child in &content_obj.children {
-                        project_subtree(tree, child, observed_types, cmds);
+                    last = None;
+                }
+                Command::Upsert { kind, id, props } => {
+                    last = author.own_id(id);
+                    let Some(qid) = last.clone() else {
+                        tracing::warn!("{}: may not create or replace '{id}'", author.name);
+                        continue;
+                    };
+                    let parent = blocks.last().and_then(|b| b.target.clone());
+                    let added = self.upsert(
+                        &qid,
+                        Kind::Type(kind.to_string()),
+                        props_to_map(props),
+                        author.pid,
+                        parent.as_ref(),
+                        changes,
+                    );
+                    match (added, blocks.last_mut()) {
+                        (Some(new), Some(block)) => block.mentioned.push((qid, new)),
+                        (Some(_), None) => {}
+                        (None, _) => last = None,
                     }
                 }
-            }
-            _ => {}
-        }
-        return;
-    };
-    if observed_types.contains(kind) {
-        // Emit this object.
-        let id = obj.id.to_string();
-        cmds.push(Command::Upsert {
-            kind: kind.into(),
-            id: id.as_str().into(),
-            props: map_to_props(&obj.props),
-        });
-
-        if has_observed_descendants(tree, qid, observed_types) {
-            cmds.push(Command::Push { slot: None });
-            for child in &obj.children {
-                project_subtree(tree, child, observed_types, cmds);
-            }
-            cmds.push(Command::Pop);
-        }
-    } else {
-        // Skip this object, recurse into children.
-        for child in &obj.children {
-            project_subtree(tree, child, observed_types, cmds);
-        }
-    }
-}
-
-/// Returns true if `qid` has any descendants whose type is in `observed_types`.
-/// Follows slot_ref links so that Slot nodes check the linked SlotContent's
-/// children for observed types.
-fn has_observed_descendants(
-    tree: &ObjectTree,
-    qid: &QualifiedId,
-    observed_types: &HashSet<String>,
-) -> bool {
-    let Some(obj) = tree.get(qid) else {
-        return false;
-    };
-    for child in &obj.children {
-        let Some(child_obj) = tree.get(child) else {
-            continue;
-        };
-        match &child_obj.kind {
-            ObjectKind::SlotContent => {
-                // Skip — content will be checked at the Slot's location.
-            }
-            ObjectKind::Slot => {
-                // Check the linked SlotContent's children.
-                if let Some(ref content_qid) = child_obj.slot_ref
-                    && has_observed_descendants(tree, content_qid, observed_types)
-                {
-                    return true;
+                Command::Patch { id, props, .. } => {
+                    last = None;
+                    let owned = author.own_id(id);
+                    // An object of another client can still be named as the
+                    // place to put one's own objects.
+                    let Some(qid) = owned.clone().or_else(|| QualifiedId::parse(id)) else {
+                        continue;
+                    };
+                    if !self.objects.contains_key(&qid) {
+                        tracing::warn!("{}: @ on unknown object '{qid}'", author.name);
+                        continue;
+                    }
+                    if owned.is_some() {
+                        self.patch(&qid, props, changes);
+                    } else if !props.is_empty() {
+                        tracing::warn!("{}: may not change props of '{qid}'", author.name);
+                    }
+                    if let Some(block) = blocks.last_mut()
+                        && self.objects[&qid].parent == block.target
+                    {
+                        block.mentioned.push((qid.clone(), false));
+                    }
+                    last = Some(qid);
                 }
-            }
-            ObjectKind::Type(k) => {
-                if observed_types.contains(k.as_str()) {
-                    return true;
+                Command::Destroy { id, .. } => {
+                    last = None;
+                    match author.own_id(id) {
+                        Some(qid) => self.remove(&qid, changes),
+                        None => tracing::warn!("{}: may not destroy '{id}'", author.name),
+                    }
                 }
-                if has_observed_descendants(tree, child, observed_types) {
-                    return true;
+                Command::Push { slot: None } => {
+                    blocks.push(Block::new(last.take(), None));
                 }
-            }
-        }
-    }
-    false
-}
-
-/// Build a `Command::Upsert` for a reduced object.
-///
-/// Returns `None` if the object doesn't exist or is a slot node.
-pub fn reduced_upsert(tree: &ObjectTree, qid: &QualifiedId) -> Option<Command> {
-    let obj = tree.get(qid)?;
-    let kind = obj.kind.as_type()?;
-    let id = obj.id.to_string();
-    Some(Command::Upsert {
-        kind: kind.into(),
-        id: id.as_str().into(),
-        props: map_to_props(&obj.props),
-    })
-}
-
-/// Get the kind and props for an expand request.
-///
-/// Returns `None` if the object doesn't exist or is a slot node.
-pub fn expand_props(tree: &ObjectTree, qid: &QualifiedId) -> Option<(String, Vec<Prop>)> {
-    let obj = tree.get(qid)?;
-    let kind = obj.kind.as_type()?;
-    let mut props = vec![Prop::val("kind", kind)];
-    props.extend(map_to_props(&obj.props));
-    Some((kind.to_string(), props))
-}
-
-/// Get the children of an object as `Command` values.
-///
-/// Slot children are emitted as `Push { slot: Some(...) }` blocks, and regular
-/// type children as `Upsert { ... }` with `Push`/`Pop`. Used to reconstruct
-/// app-provided slot content from the state tree during daemon crash
-/// recovery replay.
-pub fn children_commands(tree: &ObjectTree, qid: &QualifiedId) -> Vec<Command> {
-    let Some(obj) = tree.get(qid) else {
-        return Vec::new();
-    };
-    let mut cmds = Vec::new();
-    for child_id in &obj.children {
-        child_node_commands(tree, child_id, &mut cmds);
-    }
-    cmds
-}
-
-/// Extract prior slot contents from the state tree for a source object.
-///
-/// Finds all `SlotContent` children of the given object, builds their
-/// children as `Command` values, and returns a map of slot name → commands.
-/// Used to provide prior slot state for `@` (Patch) re-expansions.
-pub fn collect_prior_slots(tree: &ObjectTree, qid: &QualifiedId) -> HashMap<String, Vec<Command>> {
-    let Some(obj) = tree.get(qid) else {
-        return HashMap::new();
-    };
-    let mut result = HashMap::new();
-    for child_id in &obj.children {
-        let Some(child_obj) = tree.get(child_id) else {
-            continue;
-        };
-        if !matches!(child_obj.kind, ObjectKind::SlotContent) {
-            continue;
-        }
-        debug_assert!(
-            child_obj.slot_ref.is_some(),
-            "SlotContent {} has no linked Slot — link_slot_refs not called?",
-            child_id,
-        );
-
-        // Extract slot name from QID (e.g. `app:d::header` → `header`)
-        let local = child_obj.id.local_id();
-        let Some(sep_pos) = local.rfind("::") else {
-            continue;
-        };
-        let name = &local[sep_pos + 2..];
-
-        // Build commands for the slot's children
-        let mut cmds = Vec::new();
-        for grandchild_id in &child_obj.children {
-            child_node_commands(tree, grandchild_id, &mut cmds);
-        }
-
-        if !cmds.is_empty() {
-            result.insert(name.to_string(), cmds);
-        }
-    }
-    result
-}
-
-/// Build commands for a single child node (slot or regular type).
-fn child_node_commands(tree: &ObjectTree, qid: &QualifiedId, cmds: &mut Vec<Command>) {
-    let Some(obj) = tree.get(qid) else {
-        return;
-    };
-    match &obj.kind {
-        ObjectKind::SlotContent => {
-            // Slot QIDs use `parent::name` format (e.g. `app:d::header`).
-            // Extract the bare slot name after `::` for the wire.
-            let local = obj.id.local_id();
-            let slot_name = local.rfind("::").map(|i| &local[i + 2..]).unwrap_or(local);
-            cmds.push(Command::Push {
-                slot: Some(slot_name.into()),
-            });
-            for child_id in &obj.children {
-                child_node_commands(tree, child_id, cmds);
-            }
-            cmds.push(Command::Pop);
-        }
-        ObjectKind::Slot => {
-            // Expansion-side slot placeholder — skip during serialization.
-            // Content comes from the linked SlotContent node via slot_ref.
-        }
-        ObjectKind::Type(kind) => {
-            let id = obj.id.to_string();
-            cmds.push(Command::Upsert {
-                kind: kind.as_str().into(),
-                id: id.as_str().into(),
-                props: map_to_props(&obj.props),
-            });
-            if !obj.children.is_empty() {
-                cmds.push(Command::Push { slot: None });
-                for child_id in &obj.children {
-                    child_node_commands(tree, child_id, cmds);
+                Command::Push { slot: Some(name) } => {
+                    let parent = blocks.last().and_then(|b| b.target.clone());
+                    // `::_ { ... }` is another way to write bare children.
+                    let target = match parent {
+                        Some(parent) if **name != *"_" => {
+                            let qid = parent.slot(name);
+                            self.upsert(
+                                &qid,
+                                Kind::Slot(name.to_string()),
+                                Props::new(),
+                                author.pid,
+                                Some(&parent),
+                                changes,
+                            )
+                            .map(|_| qid)
+                        }
+                        parent => parent,
+                    };
+                    blocks.push(Block::new(target, Some(name.to_string())));
+                    last = None;
                 }
-                cmds.push(Command::Pop);
+                Command::Pop => {
+                    let Some(block) = blocks.pop() else { continue };
+                    last = None;
+                    let Some(target) = block.target else { continue };
+                    let Some(obj) = self.objects.get_mut(&target) else {
+                        continue;
+                    };
+                    if arrange_children(&mut obj.children, &block.mentioned) {
+                        changes.structure.insert(Some(target.clone()));
+                    }
+                    // An explicitly empty slot block clears the slot.
+                    if block.empty && block.slot.is_some() {
+                        self.clear_slot(&target, changes);
+                    }
+                }
+                _ => {}
             }
         }
     }
-}
 
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use byo::assert::assert_eq_bytes;
-    use byo::emitter::Emitter;
-    use indexmap::IndexMap;
-
-    /// Serialize commands to bytes for test assertions.
-    fn cmds_to_bytes(cmds: &[Command]) -> Vec<u8> {
-        let mut buf = Vec::new();
-        let mut em = Emitter::new(&mut buf);
-        let _ = em.commands(cmds);
-        buf
-    }
-
-    fn pid(n: u32) -> ProcessId {
-        ProcessId(n)
-    }
-
-    fn qid(client: &str, id: &str) -> QualifiedId {
-        QualifiedId::new(client, id)
-    }
-
-    fn props(pairs: &[(&str, &str)]) -> IndexMap<String, PropValue> {
-        let mut m = IndexMap::new();
-        for (k, v) in pairs {
-            m.insert(k.to_string(), PropValue::Str(v.to_string()));
+    /// Remove what a `::name {}` or `::_ {}` block refers to: everything in a
+    /// named slot, or the bare children of an object.
+    fn clear_slot(&mut self, target: &QualifiedId, changes: &mut Changes) {
+        for child in self.objects[target].children.clone() {
+            if matches!(self.objects[&child].kind, Kind::Type(_)) {
+                self.remove(&child, changes);
+            }
         }
-        m
     }
 
-    fn types(names: &[&str]) -> HashSet<String> {
-        names.iter().map(|s| s.to_string()).collect()
-    }
-
-    #[test]
-    fn remove_by_owner_works() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "a"), &IndexMap::new(), pid(1));
-        tree.upsert("view".into(), &qid("app", "b"), &IndexMap::new(), pid(1));
-        tree.upsert("view".into(), &qid("daemon", "c"), &IndexMap::new(), pid(2));
-
-        let removed = remove_by_owner(&mut tree, pid(1));
-        assert_eq!(removed.len(), 2);
-        assert_eq!(tree.len(), 1);
-        assert!(tree.get(&qid("daemon", "c")).is_some());
-    }
-
-    #[test]
-    fn project_all_observed() {
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            "view".into(),
-            &qid("app", "root"),
-            &props(&[("class", "w-64")]),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &props(&[("content", "Hi")]),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "label"), &qid("app", "root"));
-
-        let observed = types(&["view", "text"]);
-        let result = project_tree(&tree, &observed);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "+view app:root class=w-64 { +text app:label content=Hi }",
-        );
-    }
-
-    #[test]
-    fn project_skip_intermediate() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "button".into(),
-            &qid("app", "btn"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "btn"), &qid("app", "root"));
-        tree.set_parent(&qid("app", "label"), &qid("app", "btn"));
-
-        let observed = types(&["view", "text"]);
-        let result = project_tree(&tree, &observed);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "+view app:root { +text app:label }",
-        );
-    }
-
-    #[test]
-    fn project_no_observed_root() {
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            "button".into(),
-            &qid("app", "btn"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "label"), &qid("app", "btn"));
-
-        let observed = types(&["text"]);
-        let result = project_tree(&tree, &observed);
-        assert_eq_bytes(&cmds_to_bytes(&result), "+text app:label");
-    }
-
-    #[test]
-    fn project_empty_filter() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-
-        let observed: HashSet<String> = HashSet::new();
-        let result = project_tree(&tree, &observed);
-        assert!(cmds_to_bytes(&result).is_empty());
-    }
-
-    #[test]
-    fn nearest_observed_ancestor_found() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "button".into(),
-            &qid("app", "btn"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "btn"), &qid("app", "root"));
-        tree.set_parent(&qid("app", "label"), &qid("app", "btn"));
-
-        let observed = types(&["view"]);
-        let ancestor = nearest_observed_ancestor(&tree, &qid("app", "label"), &observed);
-        assert_eq!(ancestor, Some(qid("app", "root")));
-    }
-
-    #[test]
-    fn nearest_observed_ancestor_not_found() {
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            "button".into(),
-            &qid("app", "btn"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "label"), &qid("app", "btn"));
-
-        let observed = types(&["view"]);
-        let ancestor = nearest_observed_ancestor(&tree, &qid("app", "label"), &observed);
-        assert_eq!(ancestor, None);
-    }
-
-    #[test]
-    fn reduced_upsert_with_comma_value() {
-        let mut tree = ObjectTree::new();
-        let id = qid("app", "x");
-        tree.upsert("view".into(), &id, &props(&[("data", "a,b")]), pid(1));
-
-        let cmd = reduced_upsert(&tree, &id).unwrap();
-        let s = String::from_utf8(cmds_to_bytes(&[cmd])).unwrap();
-        assert_eq!(s, "\n+view app:x data=\"a,b\"");
-    }
-
-    #[test]
-    fn reduced_upsert_basic() {
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            "view".into(),
-            &qid("app", "sidebar"),
-            &props(&[("class", "w-64"), ("order", "0")]),
-            pid(1),
-        );
-
-        let cmd = reduced_upsert(&tree, &qid("app", "sidebar")).unwrap();
-        assert_eq_bytes(
-            &cmds_to_bytes(&[cmd]),
-            "+view app:sidebar class=w-64 order=0",
-        );
-    }
-
-    #[test]
-    fn reduced_upsert_with_flags() {
-        let mut tree = ObjectTree::new();
-        let id = qid("app", "sidebar");
-        let mut p = props(&[("class", "w-64")]);
-        p.insert("hidden".into(), PropValue::Flag);
-        tree.upsert("view".into(), &id, &p, pid(1));
-
-        let cmd = reduced_upsert(&tree, &id).unwrap();
-        assert_eq_bytes(
-            &cmds_to_bytes(&[cmd]),
-            "+view app:sidebar class=w-64 hidden",
-        );
-    }
-
-    #[test]
-    fn reduced_upsert_quoted_value() {
-        let mut tree = ObjectTree::new();
-        let id = qid("app", "label");
-        tree.upsert(
-            "text".into(),
-            &id,
-            &props(&[("content", "Hello, world")]),
-            pid(1),
-        );
-
-        let cmd = reduced_upsert(&tree, &id).unwrap();
-        let s = String::from_utf8(cmds_to_bytes(&[cmd])).unwrap();
-        assert_eq!(s, "\n+text app:label content=\"Hello, world\"");
-    }
-
-    #[test]
-    fn reduced_upsert_nonexistent() {
-        let tree = ObjectTree::new();
-        assert!(reduced_upsert(&tree, &qid("app", "nope")).is_none());
-    }
-
-    #[test]
-    fn reduced_upsert_slot_content_skipped() {
-        use byo::tree::ObjectKind;
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            ObjectKind::SlotContent,
-            &qid("app", "d::header"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        assert!(reduced_upsert(&tree, &qid("app", "d::header")).is_none());
-    }
-
-    #[test]
-    fn reduced_upsert_slot_skipped() {
-        use byo::tree::ObjectKind;
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            ObjectKind::Slot,
-            &qid("controls", "hdr-wrap::header"),
-            &IndexMap::new(),
-            pid(2),
-        );
-        assert!(reduced_upsert(&tree, &qid("controls", "hdr-wrap::header")).is_none());
-    }
-
-    #[test]
-    fn children_commands_basic() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &props(&[("content", "Hi")]),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "label"), &qid("app", "root"));
-
-        let cmds = children_commands(&tree, &qid("app", "root"));
-        assert!(!cmds.is_empty());
-        assert_eq_bytes(&cmds_to_bytes(&cmds), "+text app:label content=Hi");
-    }
-
-    #[test]
-    fn children_commands_with_slots() {
-        use byo::tree::ObjectKind;
-        let mut tree = ObjectTree::new();
-        tree.upsert(
-            "view".into(),
-            &qid("app", "dialog"),
-            &IndexMap::new(),
-            pid(1),
-        );
-
-        // SlotContent node for "header" — QID: app:dialog::header
-        tree.upsert(
-            ObjectKind::SlotContent,
-            &qid("app", "dialog::header"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "dialog::header"), &qid("app", "dialog"));
-
-        // Child inside the header slot
-        tree.upsert(
-            "text".into(),
-            &qid("app", "title"),
-            &props(&[("content", "Hello")]),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "title"), &qid("app", "dialog::header"));
-
-        // SlotContent node for default "_" — QID: app:dialog::_
-        tree.upsert(
-            ObjectKind::SlotContent,
-            &qid("app", "dialog::_"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "dialog::_"), &qid("app", "dialog"));
-
-        // Child inside default slot
-        tree.upsert("view".into(), &qid("app", "body"), &IndexMap::new(), pid(1));
-        tree.set_parent(&qid("app", "body"), &qid("app", "dialog::_"));
-
-        let cmds = children_commands(&tree, &qid("app", "dialog"));
-        assert!(!cmds.is_empty());
-        let s = String::from_utf8(cmds_to_bytes(&cmds)).unwrap();
-        assert!(s.contains("::header {"), "expected ::header {{ in: {s}");
-        assert!(
-            s.contains("+text app:title content=Hello"),
-            "expected title in: {s}"
-        );
-        assert!(s.contains("::_ {"), "expected ::_ {{ in: {s}");
-        assert!(s.contains("+view app:body"), "expected body in: {s}");
-    }
-
-    #[test]
-    fn children_commands_nested() {
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "view".into(),
-            &qid("app", "child"),
-            &props(&[("class", "p-4")]),
-            pid(1),
-        );
-        tree.upsert(
-            "text".into(),
-            &qid("app", "label"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "child"), &qid("app", "root"));
-        tree.set_parent(&qid("app", "label"), &qid("app", "child"));
-
-        let cmds = children_commands(&tree, &qid("app", "root"));
-        assert!(!cmds.is_empty());
-        assert_eq_bytes(
-            &cmds_to_bytes(&cmds),
-            "+view app:child class=p-4 { +text app:label }",
-        );
-    }
-
-    // ---------------------------------------------------------------
-    // Slot-aware projection tests
-    // ---------------------------------------------------------------
-
-    /// Build a tree that mimics a scroll-view expansion:
+    /// Replace a daemon's rendering of `source` with the body of an `.expand`.
     ///
-    /// app:parent (view)
-    ///   app:sv (scroll-view, NOT observed)
-    ///     app:sv::_ (SlotContent) ← linked to controls:vp::_
-    ///       app:content (view)
-    ///         app:item (text)
-    ///     controls:root (view)
-    ///       controls:vp (view)
-    ///         controls:vp::_ (Slot) ← linked to app:sv::_
-    fn build_slot_tree() -> ObjectTree {
-        let mut tree = ObjectTree::new();
+    /// The body describes the complete rendering, so afterwards the structure
+    /// matches it exactly. Objects that were already there are updated in place,
+    /// and only props that differ count as changed.
+    pub fn apply_expansion(
+        &mut self,
+        source: &QualifiedId,
+        author: Author,
+        body: &[Command],
+        changes: &mut Changes,
+    ) {
+        if !self.objects.contains_key(source) {
+            return;
+        }
+        let old = self.expansion_objects(source);
+        let mut seen: HashSet<QualifiedId> = HashSet::new();
+        let mut anonymous = 0;
+        // The outermost block stands for the expansion itself.
+        let mut blocks = vec![Block::new(Some(source.clone()), None)];
+        let mut last: Option<QualifiedId> = None;
 
-        // App-side tree
-        tree.upsert(
-            "view".into(),
-            &qid("app", "parent"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.upsert(
-            "scroll-view".into(),
-            &qid("app", "sv"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "sv"), &qid("app", "parent"));
+        // Expansions list their roots separately from the source's children.
+        let previous = self.objects.get_mut(source).unwrap().expansion.take();
+        self.objects.get_mut(source).unwrap().expansion = Some(Expansion {
+            daemon: author.pid,
+            roots: previous
+                .as_ref()
+                .map(|e| e.roots.clone())
+                .unwrap_or_default(),
+        });
+        if previous.is_none_or(|e| e.daemon != author.pid) {
+            changes.structure.insert(Some(source.clone()));
+            changes
+                .structure
+                .insert(self.objects[source].parent.clone());
+        }
 
-        // SlotContent node (app's bare children wrapped retroactively)
-        tree.upsert(
-            ObjectKind::SlotContent,
-            &qid("app", "sv::_"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "sv::_"), &qid("app", "sv"));
+        for cmd in body {
+            let at_root = blocks.len() == 1;
+            let parent = blocks.last().and_then(|b| b.target.clone());
+            match cmd {
+                Command::Upsert { kind, id, props } => {
+                    let qid = if *id == ANON {
+                        let id = anonymous_expansion_id(source, anonymous);
+                        anonymous += 1;
+                        Some(QualifiedId::new(author.name, &id))
+                    } else {
+                        author.own_id(id)
+                    };
+                    last = None;
+                    let (Some(qid), Some(parent)) = (qid, parent) else {
+                        tracing::warn!("{}: ignoring '{id}' in expansion", author.name);
+                        continue;
+                    };
+                    if self.write_expanded(
+                        &qid,
+                        Kind::Type(kind.to_string()),
+                        props_to_map(props),
+                        author.pid,
+                        &parent,
+                        source,
+                        changes,
+                    ) {
+                        seen.insert(qid.clone());
+                        blocks
+                            .last_mut()
+                            .unwrap()
+                            .mentioned
+                            .push((qid.clone(), false));
+                        last = Some(qid);
+                    }
+                }
+                Command::Push { slot: None } => blocks.push(Block::new(last.take(), None)),
+                Command::Push { slot: Some(name) } => {
+                    let slot = parent.and_then(|parent| {
+                        let qid = if at_root {
+                            let id = anonymous_expansion_id(source, 0);
+                            QualifiedId::new(author.name, &format!("{id}-root")).slot(name)
+                        } else {
+                            parent.slot(name)
+                        };
+                        self.write_expanded(
+                            &qid,
+                            Kind::Slot(name.to_string()),
+                            Props::new(),
+                            author.pid,
+                            &parent,
+                            source,
+                            changes,
+                        )
+                        .then_some(qid)
+                    });
+                    if let Some(qid) = &slot {
+                        seen.insert(qid.clone());
+                        blocks
+                            .last_mut()
+                            .unwrap()
+                            .mentioned
+                            .push((qid.clone(), false));
+                    }
+                    blocks.push(Block::new(slot, Some(name.to_string())));
+                    last = None;
+                }
+                Command::Pop => {
+                    last = None;
+                    if blocks.len() > 1
+                        && let Some(block) = blocks.pop()
+                    {
+                        self.set_expanded_children(source, block, changes);
+                    }
+                }
+                _ => tracing::warn!("{}: ignoring {cmd:?} in expansion", author.name),
+            }
+        }
+        while let Some(block) = blocks.pop() {
+            self.set_expanded_children(source, block, changes);
+        }
 
-        // App content inside the slot
-        tree.upsert(
-            "view".into(),
-            &qid("app", "content"),
-            &props(&[("class", "p-2")]),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "content"), &qid("app", "sv::_"));
-
-        tree.upsert(
-            "text".into(),
-            &qid("app", "item"),
-            &props(&[("content", "Hello")]),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "item"), &qid("app", "content"));
-
-        // Expansion-side tree (daemon output)
-        tree.upsert(
-            "view".into(),
-            &qid("controls", "root"),
-            &props(&[("class", "relative")]),
-            pid(2),
-        );
-        tree.set_parent(&qid("controls", "root"), &qid("app", "sv"));
-
-        tree.upsert(
-            "view".into(),
-            &qid("controls", "vp"),
-            &props(&[("overflow-y", "scroll")]),
-            pid(2),
-        );
-        tree.set_parent(&qid("controls", "vp"), &qid("controls", "root"));
-
-        // Expansion-side Slot placeholder
-        tree.upsert(
-            ObjectKind::Slot,
-            &qid("controls", "vp::_"),
-            &IndexMap::new(),
-            pid(2),
-        );
-        tree.set_parent(&qid("controls", "vp::_"), &qid("controls", "vp"));
-
-        // Link slot_ref bidirectionally
-        tree.set_slot_ref(&qid("app", "sv::_"), &qid("controls", "vp::_"));
-        tree.set_slot_ref(&qid("controls", "vp::_"), &qid("app", "sv::_"));
-
-        tree
+        // Objects without children in the body lose the ones they had.
+        for id in old {
+            if !seen.contains(&id) {
+                self.remove(&id, changes);
+            }
+        }
     }
 
-    #[test]
-    fn project_slot_content_inside_expansion_viewport() {
-        let tree = build_slot_tree();
-        let observed = types(&["view", "text"]);
-        let result = project_tree(&tree, &observed);
-        let s = String::from_utf8(cmds_to_bytes(&result)).unwrap();
-
-        // App content should appear INSIDE the viewport, not as a sibling.
-        assert!(
-            s.contains("controls:vp"),
-            "expected viewport in output: {s}"
-        );
-        assert!(
-            s.contains("app:content"),
-            "expected app content in output: {s}"
-        );
-
-        // Verify correct nesting: content is inside viewport's { }
-        // Parse and check that content appears after vp's opening brace.
-        let vp_pos = s.find("controls:vp").unwrap();
-        let content_pos = s.find("app:content").unwrap();
-        assert!(
-            content_pos > vp_pos,
-            "app:content should appear after controls:vp"
-        );
-
-        // Verify it's nested inside viewport (between its { and })
-        let vp_brace = s[vp_pos..].find('{').map(|i| i + vp_pos).unwrap();
-        assert!(
-            content_pos > vp_brace,
-            "app:content should be inside viewport's braces"
-        );
+    /// Create or update one object of an expansion. Returns false if refused.
+    #[allow(clippy::too_many_arguments)]
+    fn write_expanded(
+        &mut self,
+        id: &QualifiedId,
+        kind: Kind,
+        props: Props,
+        owner: ProcessId,
+        parent: &QualifiedId,
+        source: &QualifiedId,
+        changes: &mut Changes,
+    ) -> bool {
+        if let Some(obj) = self.objects.get_mut(id)
+            && obj.kind == kind
+            && obj.parent.as_ref() == Some(parent)
+            && obj.scope.as_ref() == Some(source)
+        {
+            let changed: IndexSet<String> = props
+                .iter()
+                .filter(|(k, v)| obj.props.get(*k) != Some(*v))
+                .map(|(k, _)| k.clone())
+                .chain(
+                    obj.props
+                        .keys()
+                        .filter(|k| !props.contains_key(*k))
+                        .cloned(),
+                )
+                .collect();
+            obj.props = props;
+            if !changed.is_empty() {
+                changes.touch(id, Touch::Patch(changed));
+            }
+            return true;
+        }
+        if let Some(obj) = self.objects.get(id)
+            && obj.scope.as_ref() != Some(source)
+        {
+            tracing::warn!("expansion of {source} reuses {id}, which is already in use");
+        }
+        self.upsert_in(id, kind, props, owner, Some(parent), Some(source), changes)
+            .is_some()
     }
 
-    #[test]
-    fn project_slot_content_not_emitted_at_slot_content_location() {
-        let tree = build_slot_tree();
-        let observed = types(&["view", "text"]);
-        let result = project_tree(&tree, &observed);
-        let s = String::from_utf8(cmds_to_bytes(&result)).unwrap();
-
-        // app:content should NOT appear as a sibling of controls:root
-        // (i.e. directly under app:parent). It should only appear inside
-        // the viewport via the slot_ref link.
-        let parent_brace = s.find("app:parent").unwrap();
-        let _parent_brace_open = s[parent_brace..]
-            .find('{')
-            .map(|i| i + parent_brace)
-            .unwrap();
-
-        // Find all occurrences of app:content — should be exactly one.
-        let count = s.matches("app:content").count();
-        assert_eq!(count, 1, "app:content should appear exactly once: {s}");
-
-        // The single occurrence must be inside controls:vp's braces.
-        let root_pos = s.find("controls:root").unwrap();
-        let content_pos = s.find("app:content").unwrap();
-        assert!(
-            content_pos > root_pos,
-            "app:content must be inside expansion, not before it: {s}"
-        );
+    /// Make the children of an object in an expansion exactly those in `block`,
+    /// apart from any that other clients have put there.
+    fn set_expanded_children(&mut self, source: &QualifiedId, block: Block, changes: &mut Changes) {
+        let Some(target) = block.target else { return };
+        let mut new: Vec<QualifiedId> = Vec::new();
+        for (id, _) in block.mentioned {
+            // A later mention may have moved it elsewhere.
+            if self
+                .objects
+                .get(&id)
+                .is_some_and(|o| o.parent.as_ref() == Some(&target))
+                && !new.contains(&id)
+            {
+                new.push(id);
+            }
+        }
+        let Some(obj) = self.objects.get(&target) else {
+            return;
+        };
+        let current = if target == *source {
+            &obj.expansion.as_ref().unwrap().roots
+        } else {
+            &obj.children
+        };
+        for id in current {
+            if self.objects[id].scope.as_ref() != Some(source) {
+                new.push(id.clone());
+            }
+        }
+        if *current != new {
+            changes.structure.insert(Some(target.clone()));
+            let obj = self.objects.get_mut(&target).unwrap();
+            // Dropped children are removed at the end, unless they moved.
+            if target == *source {
+                obj.expansion.as_mut().unwrap().roots = new;
+            } else {
+                obj.children = new;
+            }
+        }
     }
 
-    #[test]
-    fn project_slot_unlinked_slot_emits_nothing() {
-        // If a Slot has no linked SlotContent, it should emit nothing.
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "view".into(),
-            &qid("controls", "vp"),
-            &IndexMap::new(),
-            pid(2),
-        );
-        tree.set_parent(&qid("controls", "vp"), &qid("app", "root"));
-
-        // Slot with no slot_ref
-        tree.upsert(
-            ObjectKind::Slot,
-            &qid("controls", "vp::_"),
-            &IndexMap::new(),
-            pid(2),
-        );
-        tree.set_parent(&qid("controls", "vp::_"), &qid("controls", "vp"));
-
-        let observed = types(&["view"]);
-        let result = project_tree(&tree, &observed);
-        // Viewport should exist but have no children (empty slot).
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "+view app:root { +view controls:vp }",
-        );
+    /// All objects written in the expansion of `source`.
+    fn expansion_objects(&self, source: &QualifiedId) -> Vec<QualifiedId> {
+        let mut out = Vec::new();
+        let mut stack: Vec<&QualifiedId> = match &self.objects[source].expansion {
+            Some(e) => e.roots.iter().rev().collect(),
+            None => return out,
+        };
+        while let Some(id) = stack.pop() {
+            let obj = &self.objects[id];
+            if obj.scope.as_ref() == Some(source) {
+                out.push(id.clone());
+                stack.extend(obj.children.iter().rev());
+            }
+        }
+        out
     }
 
-    #[test]
-    fn has_observed_descendants_follows_slot_ref() {
-        let tree = build_slot_tree();
-        let observed = types(&["view", "text"]);
-
-        // The viewport has a Slot child whose linked SlotContent has
-        // observed descendants → should return true.
-        assert!(has_observed_descendants(
-            &tree,
-            &qid("controls", "vp"),
-            &observed
-        ));
+    /// Drop everything a process has made and rendered.
+    pub fn remove_process(&mut self, pid: ProcessId, changes: &mut Changes) {
+        // Roots first, in a stable order.
+        let mut ids: Vec<(usize, QualifiedId)> = self
+            .objects
+            .iter()
+            .filter(|(_, o)| o.owner == pid)
+            .map(|(id, _)| (self.depth(id), id.clone()))
+            .collect();
+        ids.sort();
+        for (_, id) in ids {
+            self.remove(&id, changes);
+        }
+        for (id, obj) in &mut self.objects {
+            if obj.expansion.as_ref().is_some_and(|e| e.daemon == pid) {
+                obj.expansion = None;
+                // The object may be shown itself now, in its parent.
+                changes.structure.insert(Some(id.clone()));
+                changes.structure.insert(obj.parent.clone());
+            }
+        }
     }
 
-    #[test]
-    fn has_observed_descendants_skips_slot_content() {
-        // SlotContent's children should NOT count at the SlotContent's
-        // location — they're emitted at the Slot's location instead.
-        let mut tree = ObjectTree::new();
-        tree.upsert("view".into(), &qid("app", "root"), &IndexMap::new(), pid(1));
-        tree.upsert(
-            "scroll-view".into(),
-            &qid("app", "sv"),
-            &IndexMap::new(),
-            pid(1),
+    // -- Primitive mutations --------------------------------------------------
+
+    /// Create or fully replace an object.
+    ///
+    /// With a parent, the object is put (or kept) inside it. Without one, an
+    /// existing object stays where it is and a new one goes at the top level.
+    ///
+    /// Returns whether it is new to its parent, or `None` if refused.
+    fn upsert(
+        &mut self,
+        id: &QualifiedId,
+        kind: Kind,
+        props: Props,
+        owner: ProcessId,
+        parent: Option<&QualifiedId>,
+        changes: &mut Changes,
+    ) -> Option<bool> {
+        self.upsert_in(id, kind, props, owner, parent, None, changes)
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn upsert_in(
+        &mut self,
+        id: &QualifiedId,
+        kind: Kind,
+        props: Props,
+        owner: ProcessId,
+        parent: Option<&QualifiedId>,
+        scope: Option<&QualifiedId>,
+        changes: &mut Changes,
+    ) -> Option<bool> {
+        if let Some(parent) = parent
+            && !self.can_contain(parent, id)
+        {
+            tracing::warn!("refusing to put {id} inside {parent}");
+            return None;
+        }
+
+        // An object can't change type: replace it, in the same place.
+        let mut place: Option<(Option<QualifiedId>, usize)> = None;
+        if let Some(obj) = self.objects.get(id)
+            && obj.kind != kind
+        {
+            if parent.is_none() || parent == obj.parent.as_ref() {
+                let old_parent = obj.parent.clone();
+                let index = self.siblings(id).iter().position(|s| s == id);
+                place = Some((old_parent, index.unwrap_or(0)));
+            }
+            self.remove(id, changes);
+        }
+
+        if let Some(obj) = self.objects.get_mut(id) {
+            let is_slot = matches!(kind, Kind::Slot(_));
+            obj.props = props;
+            obj.owner = owner;
+            if !is_slot {
+                changes.touch(id, Touch::Replace);
+            }
+            let scope_changed = obj.scope.as_ref() != scope && scope.is_some();
+            let moved = parent.is_some() && obj.parent.as_ref() != parent;
+            if moved || scope_changed {
+                self.detach(id, changes);
+                self.objects.get_mut(id).unwrap().scope = scope.cloned();
+                self.attach(id, parent, usize::MAX, changes);
+            }
+            return Some(moved);
+        }
+
+        self.objects.insert(
+            id.clone(),
+            Object {
+                kind,
+                props,
+                owner,
+                parent: None,
+                children: Vec::new(),
+                expansion: None,
+                scope: scope.cloned(),
+            },
         );
-        tree.set_parent(&qid("app", "sv"), &qid("app", "root"));
+        changes.created.push(id.clone());
+        match place {
+            Some((old_parent, index)) => {
+                self.attach(id, old_parent.as_ref(), index, changes);
+                Some(false)
+            }
+            None => {
+                self.attach(id, parent, usize::MAX, changes);
+                Some(true)
+            }
+        }
+    }
 
-        tree.upsert(
-            ObjectKind::SlotContent,
-            &qid("app", "sv::_"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "sv::_"), &qid("app", "sv"));
+    fn patch(&mut self, id: &QualifiedId, props: &[Prop], changes: &mut Changes) {
+        let obj = self.objects.get_mut(id).unwrap();
+        apply_patch(&mut obj.props, props);
+        if !props.is_empty() {
+            let names = props.iter().map(|p| p.key().to_string()).collect();
+            changes.touch(id, Touch::Patch(names));
+        }
+    }
 
-        tree.upsert(
-            "view".into(),
-            &qid("app", "child"),
-            &IndexMap::new(),
-            pid(1),
-        );
-        tree.set_parent(&qid("app", "child"), &qid("app", "sv::_"));
+    /// Remove an object with everything inside it.
+    fn remove(&mut self, id: &QualifiedId, changes: &mut Changes) {
+        if !self.objects.contains_key(id) {
+            return;
+        }
+        self.detach(id, changes);
+        let mut stack = vec![id.clone()];
+        while let Some(id) = stack.pop() {
+            let Some(obj) = self.objects.remove(&id) else {
+                continue;
+            };
+            stack.extend(obj.children.into_iter().rev());
+            let daemon = obj.expansion.as_ref().map(|e| e.daemon);
+            stack.extend(obj.expansion.into_iter().flat_map(|e| e.roots).rev());
+            changes.touched.shift_remove(&id);
+            changes.removed.push(Removed {
+                id,
+                kind: obj.kind,
+                owner: obj.owner,
+                daemon,
+            });
+        }
+    }
 
-        let observed = types(&["view"]);
+    /// The list an object is in: a parent's children, an expansion, or the top level.
+    fn siblings(&mut self, id: &QualifiedId) -> &mut Vec<QualifiedId> {
+        let obj = &self.objects[id];
+        let Some(parent) = obj.parent.clone() else {
+            return &mut self.roots;
+        };
+        let in_expansion = obj.scope.as_ref() == Some(&parent);
+        let parent = self.objects.get_mut(&parent).unwrap();
+        match &mut parent.expansion {
+            Some(expansion) if in_expansion => &mut expansion.roots,
+            _ => &mut parent.children,
+        }
+    }
 
-        // scroll-view (non-observed) has SlotContent with an observed child,
-        // but SlotContent children should be skipped at this location.
-        // Only an expansion-side Slot with a matching link would count.
-        assert!(!has_observed_descendants(
-            &tree,
-            &qid("app", "sv"),
-            &observed
-        ));
+    fn detach(&mut self, id: &QualifiedId, changes: &mut Changes) {
+        self.siblings(id).retain(|s| s != id);
+        let parent = self.objects.get_mut(id).unwrap().parent.take();
+        changes.structure.insert(parent);
+    }
+
+    fn attach(
+        &mut self,
+        id: &QualifiedId,
+        parent: Option<&QualifiedId>,
+        index: usize,
+        changes: &mut Changes,
+    ) {
+        self.objects.get_mut(id).unwrap().parent = parent.cloned();
+        let siblings = self.siblings(id);
+        let index = index.min(siblings.len());
+        siblings.insert(index, id.clone());
+        changes.structure.insert(parent.cloned());
+    }
+
+    pub fn depth(&self, id: &QualifiedId) -> usize {
+        let mut depth = 0;
+        let mut next = self.objects.get(id).and_then(|o| o.parent.as_ref());
+        while let Some(id) = next {
+            depth += 1;
+            next = self.objects[id].parent.as_ref();
+        }
+        depth
+    }
+
+    /// Whether `child` may go inside `parent` without making a cycle or
+    /// exceeding [`MAX_DEPTH`].
+    fn can_contain(&self, parent: &QualifiedId, child: &QualifiedId) -> bool {
+        if !self.objects.contains_key(parent) {
+            return false;
+        }
+        let existing = self.objects.get(child);
+        if existing.is_some_and(|c| c.parent.as_ref() == Some(parent)) {
+            return true;
+        }
+        let mut next = Some(parent);
+        while let Some(id) = next {
+            if id == child {
+                return false;
+            }
+            next = self.objects[id].parent.as_ref();
+        }
+        let height = existing.map_or(0, |_| self.height(child));
+        self.depth(parent) + 1 + height < MAX_DEPTH
+    }
+
+    fn height(&self, id: &QualifiedId) -> usize {
+        let mut max = 0;
+        let mut stack = vec![(id, 0)];
+        while let Some((id, h)) = stack.pop() {
+            max = max.max(h);
+            let obj = &self.objects[id];
+            let expansion = obj.expansion.iter().flat_map(|e| &e.roots);
+            stack.extend(obj.children.iter().chain(expansion).map(|c| (c, h + 1)));
+        }
+        max
+    }
+
+    // -- Slots ----------------------------------------------------------------
+
+    /// Whether a slot block marks where content goes, rather than providing it.
+    ///
+    /// A block written in an expansion is a placeholder for the content of the
+    /// object being expanded, unless it is directly inside another expanded
+    /// object, in which case it provides content for that one.
+    pub fn is_placeholder(&self, slot: &Object) -> bool {
+        slot.scope.is_some()
+            && slot.parent.as_ref().is_none_or(|p| {
+                slot.scope.as_ref() == Some(p) || self.objects[p].expansion.is_none()
+            })
+    }
+
+    /// The placeholders in the expansion of `source`, in document order.
+    pub fn placeholders(&self, source: &QualifiedId) -> Vec<(QualifiedId, String)> {
+        if self
+            .objects
+            .get(source)
+            .is_none_or(|o| o.expansion.is_none())
+        {
+            return Vec::new();
+        }
+        self.expansion_objects(source)
+            .into_iter()
+            .filter_map(|id| {
+                let obj = &self.objects[&id];
+                match &obj.kind {
+                    Kind::Slot(name) if self.is_placeholder(obj) => Some((id, name.clone())),
+                    _ => None,
+                }
+            })
+            .collect()
+    }
+
+    /// Where the content of `source` for the named slot is shown. If a daemon
+    /// uses a name twice, only the first placeholder gets the content.
+    pub fn placeholder(&self, source: &QualifiedId, name: &str) -> Option<QualifiedId> {
+        self.placeholders(source)
+            .into_iter()
+            .find(|(_, n)| n == name)
+            .map(|(id, _)| id)
+    }
+
+    /// What the creator of `source` put in the named slot. `_` is the default
+    /// slot, which takes everything outside of slot blocks.
+    pub fn slot_content(&self, source: &QualifiedId, name: &str) -> Vec<&QualifiedId> {
+        let mut out = Vec::new();
+        for id in &self.objects[source].children {
+            let child = &self.objects[id];
+            match &child.kind {
+                Kind::Type(_) if name == "_" => out.push(id),
+                Kind::Slot(n) if n == name => out.extend(&child.children),
+                _ => {}
+            }
+        }
+        out
+    }
+}
+
+/// Apply `@` props in order, so that the last mention of a name wins.
+pub fn apply_patch(map: &mut Props, props: &[Prop]) {
+    for prop in props {
+        match prop {
+            Prop::Value { key, value } => {
+                map.insert(key.to_string(), PropValue::Str(value.to_string()));
+            }
+            Prop::Boolean { key } => {
+                map.insert(key.to_string(), PropValue::Flag);
+            }
+            Prop::Remove { key } => {
+                map.shift_remove(&**key);
+            }
+        }
     }
 }

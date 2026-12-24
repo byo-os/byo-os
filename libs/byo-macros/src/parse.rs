@@ -919,6 +919,20 @@ pub fn parse(input: TokenStream, real_spans: bool) -> Result<Vec<IrCommand>, Str
     parser.parse_commands()
 }
 
+/// The value a literal stands for: decoded text for strings, source text for
+/// numbers.
+fn literal_value(lit: &proc_macro2::Literal) -> Result<String, String> {
+    let src = lit.to_string();
+    match syn::parse_str::<syn::Lit>(&src) {
+        Ok(syn::Lit::Str(s)) => Ok(s.value()),
+        Ok(syn::Lit::Char(c)) => Ok(c.value().to_string()),
+        Ok(syn::Lit::Int(_) | syn::Lit::Float(_)) => Ok(src),
+        _ => Err(format!(
+            "unsupported literal {src}: use a string or a number"
+        )),
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -1653,19 +1667,5 @@ mod tests {
             }
             _ => panic!("expected Upsert with children"),
         }
-    }
-}
-
-/// The value a literal stands for: decoded text for strings, source text for
-/// numbers.
-fn literal_value(lit: &proc_macro2::Literal) -> Result<String, String> {
-    let src = lit.to_string();
-    match syn::parse_str::<syn::Lit>(&src) {
-        Ok(syn::Lit::Str(s)) => Ok(s.value()),
-        Ok(syn::Lit::Char(c)) => Ok(c.value().to_string()),
-        Ok(syn::Lit::Int(_) | syn::Lit::Float(_)) => Ok(src),
-        _ => Err(format!(
-            "unsupported literal {src}: use a string or a number"
-        )),
     }
 }

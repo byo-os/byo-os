@@ -4,23 +4,34 @@
 //! payloads ephemerally to make routing decisions, manages subscriptions,
 //! triggers daemon expansion, and maintains per-process output ordering.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Arc;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use indexmap::IndexMap;
 
 use byo::ByteStr;
 use byo::byo_vec;
-use byo::protocol::{
-    ANON, Command, EventKind, MessageKind, PragmaKind, Prop, RequestKind, ResponseKind,
-};
-use byo::tree::{ObjectKind, PropValue, props_to_map, props_to_patch};
+use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKind, ResponseKind};
+use byo::tree::{PropValue, map_to_props, props_to_map};
 
-use crate::batch::{OutputQueue, PendingBatch};
-use crate::id::{QualifiedId, anonymous_expansion_id, anonymous_id};
+use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
+use crate::id::QualifiedId;
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
-use crate::state::ObjectTree;
+use crate::state::{Author, Changes, Kind, ObjectTree, Props, apply_patch};
+use crate::view::View;
+
+/// How long a daemon may take to answer `?expand` before the app it holds up is
+/// let through without the control. A late answer still counts.
+const EXPAND_TIMEOUT: Duration = Duration::from_secs(5);
+
+/// Most a client may have in unfinished multi-part image uploads.
+const MAX_UPLOAD: usize = 256 * 1024 * 1024;
+
+/// Global image IDs start here. An expansion may refer both to the daemon's own
+/// images and to ones the app passed in its props, which are already global, so
+/// the two must not look alike.
+const FIRST_GLOBAL_IMAGE: u32 = 1 << 24;
 
 /// Messages flowing from process reader tasks to the router.
 #[derive(Debug)]
@@ -67,6 +78,15 @@ struct GraphicsIdMap {
     id_map: HashMap<u32, u32>,
     /// Local image number → global image number.
     number_map: HashMap<u32, u32>,
+    /// Global IDs given to images the client didn't name.
+    unnamed: Vec<u32>,
+}
+
+impl GraphicsIdMap {
+    /// The global IDs of all images of the client.
+    fn ids(&self) -> Vec<u32> {
+        self.id_map.values().chain(&self.unnamed).copied().collect()
+    }
 }
 
 /// The central router that dispatches messages between processes.
@@ -79,18 +99,21 @@ pub struct Router {
     handlers: HashMap<(String, String), ProcessId>,
     /// (type_name, event_kind) → MULTIPLE tapping processes (event eavesdroppers).
     taps: HashMap<(String, String), Vec<ProcessId>>,
-    /// Type name → MULTIPLE observer processes (final output consumers).
-    observers: HashMap<String, Vec<ProcessId>>,
-    /// Reverse index: observer PID → set of observed type names.
-    observer_types: HashMap<ProcessId, HashSet<String>>,
-    /// The reduced object tree for crash recovery.
+    /// What each observer subscribes to and has been sent.
+    views: IndexMap<ProcessId, View>,
+    /// Everything the clients have made. Changes from a batch only get here once
+    /// all its expansions have arrived, so this is always what observers see.
     state: ObjectTree,
     /// Per-process output ordering queues.
     output_queues: HashMap<ProcessId, OutputQueue>,
     /// Per-subscriber expand sequence counters.
     expand_seqs: HashMap<ProcessId, u64>,
-    /// In-flight pending batches (by batch index).
+    /// Batches waiting for expansions.
     pending_batches: Vec<PendingBatch>,
+    /// The newest `?expand` for each object. Answers to older ones are ignored.
+    latest_expand: HashMap<QualifiedId, (ProcessId, u64)>,
+    /// Incremented whenever claims change.
+    claims_epoch: u64,
     /// Process name → ProcessId for lookup.
     name_to_id: HashMap<String, ProcessId>,
     /// Per (destination, event_type): next outbound seq.
@@ -103,19 +126,19 @@ pub struct Router {
     pending_responses: HashMap<(ProcessId, String, u64), PendingResponse>,
     /// Per-client current passthrough target. Default: "/" (root tty).
     passthrough_targets: HashMap<ProcessId, String>,
-    /// The last passthrough target sent to the compositor (for dedup).
-    last_forwarded_target: String,
+    /// The last passthrough target sent to each `tty` observer (for dedup).
+    forwarded_targets: HashMap<ProcessId, String>,
     /// Per-client kitty graphics ID remapping tables.
     graphics_maps: HashMap<ProcessId, GraphicsIdMap>,
     /// Next global image ID to allocate.
     next_global_image_id: u32,
     /// Next global image number to allocate.
     next_global_image_number: u32,
-    /// Next number for naming app-created anonymous objects.
-    next_anonymous_id: u64,
+    /// Per-client parts of an image upload that isn't complete yet.
+    uploads: HashMap<ProcessId, Vec<Vec<u8>>>,
     /// Buffered graphics payloads awaiting a `G` observer.
     /// Cleared once the first `G` observer subscribes.
-    pending_graphics: Vec<(ProcessId, Vec<u8>)>,
+    pending_graphics: Vec<(ProcessId, String, Vec<u8>)>,
     /// Buffered passthrough payloads awaiting a `tty` observer.
     /// Cleared once the first `tty` observer subscribes.
     /// (from, qualified_target, raw) — target captured at buffering time.
@@ -129,23 +152,24 @@ impl Default for Router {
             claims: HashMap::new(),
             handlers: HashMap::new(),
             taps: HashMap::new(),
-            observers: HashMap::new(),
-            observer_types: HashMap::new(),
-            state: ObjectTree::new(),
+            views: IndexMap::new(),
+            state: ObjectTree::default(),
             output_queues: HashMap::new(),
             expand_seqs: HashMap::new(),
             pending_batches: Vec::new(),
+            latest_expand: HashMap::new(),
+            claims_epoch: 0,
             name_to_id: HashMap::new(),
             event_seqs: HashMap::new(),
             pending_acks: HashMap::new(),
             request_seqs: HashMap::new(),
             pending_responses: HashMap::new(),
             passthrough_targets: HashMap::new(),
-            last_forwarded_target: "/".to_owned(),
+            forwarded_targets: HashMap::new(),
             graphics_maps: HashMap::new(),
-            next_global_image_id: 1,
+            next_global_image_id: FIRST_GLOBAL_IMAGE,
             next_global_image_number: 1,
-            next_anonymous_id: 0,
+            uploads: HashMap::new(),
             pending_graphics: Vec::new(),
             pending_passthrough: Vec::new(),
         }
@@ -180,235 +204,112 @@ impl Router {
 
     /// Handle an incoming router message.
     pub async fn handle(&mut self, msg: RouterMsg) {
+        self.handle_now(msg);
+    }
+
+    fn handle_now(&mut self, msg: RouterMsg) {
         match msg {
-            RouterMsg::Byo { from, commands } => self.handle_byo(from, commands).await,
-            RouterMsg::Graphics { from, raw } => self.handle_graphics(from, raw).await,
-            RouterMsg::Passthrough { from, raw } => self.handle_passthrough(from, raw).await,
-            RouterMsg::Disconnected { process } => self.handle_disconnect(process).await,
+            RouterMsg::Byo { from, commands } => self.handle_byo(from, commands),
+            RouterMsg::Graphics { from, raw } => self.handle_graphics(from, raw),
+            RouterMsg::Passthrough { from, raw } => self.handle_passthrough(from, raw),
+            RouterMsg::Disconnected { process } => self.handle_disconnect(process),
+        }
+    }
+
+    /// Hold back a message if its sender is waiting for an expansion.
+    ///
+    /// Returns the message if it can be handled now.
+    fn hold_back(&mut self, from: ProcessId, msg: RouterMsg) -> Option<RouterMsg> {
+        match self.output_queues.get_mut(&from) {
+            Some(queue) if queue.is_blocked() => {
+                queue.push(msg);
+                None
+            }
+            Some(_) => Some(msg),
+            // Not a connected process.
+            None => None,
         }
     }
 
     /// Handle pre-parsed BYO commands from a process.
-    async fn handle_byo(&mut self, from: ProcessId, mut commands: Vec<Command>) {
-        let client = match self.client_name(from) {
-            Some(n) => n.to_owned(),
-            None => return,
+    fn handle_byo(&mut self, from: ProcessId, commands: Vec<Command>) {
+        let Some(client) = self.client_name(from).map(str::to_owned) else {
+            return;
         };
 
-        // Check if output queue is blocked — buffer if so.
-        if let Some(queue) = self.output_queues.get_mut(&from)
-            && queue.is_blocked()
-        {
-            tracing::warn!(
-                "handle_byo: output queue blocked for {client} (pid={}), buffering {} commands",
-                from.0,
-                commands.len()
-            );
-            queue.push(RouterMsg::Byo { from, commands });
-            return;
-        }
-
-        // Remap $img(N) references in prop values to global IDs.
-        self.remap_img_vars(from, &mut commands);
-
-        // Give anonymous objects an identity, so that from here on they behave
-        // like any other object.
-        for cmd in &mut commands {
-            if let Command::Upsert { id, .. } = cmd
-                && *id == ANON
-            {
-                *id = anonymous_id(self.next_anonymous_id).into();
-                self.next_anonymous_id += 1;
-            }
-        }
-
-        // Process requests/ack/responses.
-        let mut resync_pids: Vec<ProcessId> = Vec::new();
-        for cmd in &commands {
+        // Answers don't depend on what the sender has said before, and others
+        // may be waiting for them, so they are never held back.
+        let (answers, mut commands): (Vec<_>, Vec<_>) = commands
+            .into_iter()
+            .partition(|cmd| matches!(cmd, Command::Ack { .. } | Command::Response { .. }));
+        for cmd in answers {
             match cmd {
-                Command::Pragma(PragmaKind::Claim(types)) => {
-                    for target in types {
-                        self.handle_claim(from, &client, target).await;
-                    }
-                }
-                Command::Pragma(PragmaKind::Unclaim(types)) => {
-                    for target in types {
-                        self.handle_unclaim(from, &client, target).await;
-                    }
-                }
-                Command::Pragma(PragmaKind::Observe(types)) => {
-                    for target in types {
-                        self.handle_observe(from, &client, target);
-                    }
-                    resync_pids.push(from);
-                }
-                Command::Pragma(PragmaKind::Unobserve(types)) => {
-                    for target in types {
-                        self.handle_unobserve(from, &client, target);
-                    }
-                    resync_pids.push(from);
-                }
-                Command::Pragma(PragmaKind::Redirect(target)) => {
-                    if target.as_ref() == "_" {
-                        self.passthrough_targets.insert(from, String::new());
-                    } else {
-                        self.passthrough_targets.insert(from, target.to_string());
-                    }
-                    tracing::debug!(
-                        "{client} redirect passthrough to {:?}",
-                        self.passthrough_targets[&from]
-                    );
-                }
-                Command::Pragma(PragmaKind::Unredirect) => {
-                    self.passthrough_targets.insert(from, "/".to_owned());
-                    tracing::debug!("{client} unredirect passthrough to root tty");
-                }
-                Command::Pragma(PragmaKind::Handle(targets)) => {
-                    for (type_name, request_kind) in targets {
-                        self.register_handler(from, &client, type_name, request_kind);
-                    }
-                }
-                Command::Pragma(PragmaKind::Unhandle(targets)) => {
-                    for (type_name, request_kind) in targets {
-                        self.unregister_handler(from, &client, type_name, request_kind);
-                    }
-                }
-                Command::Pragma(PragmaKind::Tap(targets)) => {
-                    for (type_name, event_kind) in targets {
-                        self.register_tap(from, &client, type_name, event_kind);
-                    }
-                }
-                Command::Pragma(PragmaKind::Untap(targets)) => {
-                    for (type_name, event_kind) in targets {
-                        self.unregister_tap(from, &client, type_name, event_kind);
-                    }
-                }
+                Command::Ack { kind, seq, props } => self.handle_ack(from, &kind, seq, &props),
                 Command::Response {
                     kind: ResponseKind::Expand,
                     seq,
                     body,
                     ..
-                } => {
-                    self.handle_expand_response(from, &client, *seq, body).await;
-                }
-                Command::Request {
-                    kind: RequestKind::Other(kind_name),
-                    seq,
-                    targets,
-                    props,
-                } => {
-                    if let Some(target) = targets.first() {
-                        self.handle_request(from, &client, kind_name, *seq, target, props)
-                            .await;
-                    }
-                }
+                } => self.handle_expand_response(from, &client, seq, body.unwrap_or_default()),
                 Command::Response {
                     kind: ResponseKind::Other(kind_name),
                     seq,
-                    props,
+                    mut props,
                     body,
                 } => {
-                    self.handle_response(from, kind_name, *seq, props, body)
-                        .await;
+                    self.remap_images(from, &mut props, &HashSet::new());
+                    self.handle_response(from, &kind_name, seq, &props, &body);
                 }
-                Command::Event {
-                    kind,
-                    seq,
-                    id,
-                    props,
-                } => {
-                    self.handle_event(from, &client, kind, *seq, id, props)
-                        .await;
-                }
-                Command::Ack { kind, seq, props } => {
-                    self.handle_ack(from, kind, *seq, props).await;
-                }
-                Command::Message {
-                    kind,
-                    target,
-                    props,
-                    body,
-                } => {
-                    self.handle_message(from, &client, kind, target, props, body)
-                        .await;
-                }
-                _ => {}
+                _ => unreachable!(),
             }
         }
+        if commands.is_empty() {
+            return;
+        }
+        let Some(RouterMsg::Byo { mut commands, .. }) = self.hold_back(
+            from,
+            RouterMsg::Byo {
+                from,
+                commands: std::mem::take(&mut commands),
+            },
+        ) else {
+            return;
+        };
 
-        // Update state tree from commands.
-        self.update_state(&commands, from, &client);
+        for cmd in &mut commands {
+            if let Command::Upsert { props, .. }
+            | Command::Patch { props, .. }
+            | Command::Event { props, .. }
+            | Command::Request { props, .. }
+            | Command::Message { props, .. } = cmd
+            {
+                self.remap_images(from, props, &HashSet::new());
+            }
+        }
+        self.state.name_anonymous(&mut commands);
 
-        // Determine routing: check for daemon-claimed types.
-        let mut expand_msgs = Vec::new();
+        let mut resync = false;
         for cmd in &commands {
-            match cmd {
-                Command::Upsert { kind, id, props } if *id != "_" => {
-                    if let Some(&subscriber) = self.claims.get(&**kind)
-                        && subscriber != from
-                    {
-                        let qid = QualifiedId::new(&client, id);
-                        let expand_seq = self.next_expand_seq(subscriber);
-                        let qid_str = qid.to_string();
-                        let kind_val = &**kind;
-                        let expand_cmds = byo_vec! {
-                            ?expand {expand_seq} {qid_str} kind={kind_val} {..props}
-                        };
-
-                        expand_msgs.push((subscriber, qid, expand_seq, expand_cmds, false));
-                    }
-                }
-                Command::Patch { kind, id, .. } if *id != "_" => {
-                    if let Some(&subscriber) = self.claims.get(&**kind)
-                        && subscriber != from
-                    {
-                        let qid = QualifiedId::new(&client, id);
-
-                        let expand_seq = self.next_expand_seq(subscriber);
-                        if let Some((_kind_str, props)) =
-                            crate::state::expand_props(&self.state, &qid)
-                        {
-                            let qid_str = qid.to_string();
-                            let expand_cmds = byo_vec! {
-                                ?expand {expand_seq} {qid_str} {..props}
-                            };
-                            expand_msgs.push((subscriber, qid, expand_seq, expand_cmds, true));
-                        }
-                    }
-                }
-                _ => {}
+            if let Command::Pragma(pragma) = cmd {
+                resync |= self.handle_pragma(from, &client, pragma);
             }
         }
 
-        if expand_msgs.is_empty() {
-            let batch = PendingBatch::new(from, client, commands);
-            let (mut rewritten, claimed_destroys) = batch.rewrite(&self.claims);
-            self.handle_cascade_destroys(&claimed_destroys, &mut rewritten)
-                .await;
-            self.forward_to_observers(&rewritten, from).await;
-        } else {
-            let mut batch = PendingBatch::new(from, client, commands);
-            batch.claims = self.claims.clone();
+        let batch = PendingBatch {
+            from: Some(from),
+            claims_epoch: self.claims_epoch,
+            commands,
+            ..Default::default()
+        };
+        self.start_batch(batch, &client);
 
-            for (subscriber, qid, expand_seq, expand_cmds, is_re_expand) in expand_msgs {
-                if is_re_expand {
-                    batch.add_pending_re_expand(subscriber, expand_seq, qid);
-                } else {
-                    batch.add_pending_expand(subscriber, expand_seq, qid, 0);
-                }
-                self.send_to(subscriber, WriteMsg::Byo(Arc::new(expand_cmds)));
+        // Observers that changed their subscriptions get everything anew.
+        if resync && let Some(view) = self.views.get_mut(&from) {
+            let commands = view.reset(&self.state);
+            if view.types().is_empty() {
+                self.views.shift_remove(&from);
             }
-
-            if let Some(queue) = self.output_queues.get_mut(&from) {
-                queue.block();
-            }
-            self.pending_batches.push(batch);
-        }
-
-        // Resync observers that changed their subscriptions in this batch.
-        let resync_set: HashSet<ProcessId> = resync_pids.into_iter().collect();
-        for pid in resync_set {
-            self.resync_observer(pid).await;
+            self.send_commands(from, commands);
         }
 
         // Flush pending graphics/passthrough if observers just appeared.
@@ -416,118 +317,736 @@ impl Router {
         self.flush_pending_passthrough();
     }
 
-    /// Update the state tree from parsed commands.
-    ///
-    /// Destroys of claimed types are skipped here because their state must
-    /// remain intact for `handle_cascade_destroys` to collect descendant
-    /// info and emit proper destroy commands. Those nodes are destroyed by
-    /// `handle_cascade_destroys` after cascade processing is complete.
-    fn update_state(&mut self, commands: &[Command], owner: ProcessId, client: &str) {
-        let mut parent_stack: Vec<QualifiedId> = Vec::new();
-        let mut last_qid: Option<QualifiedId> = None;
-        let mut last_was_claimed = false;
+    /// Returns true if the sender's subscriptions changed.
+    fn handle_pragma(&mut self, from: ProcessId, client: &str, pragma: &PragmaKind) -> bool {
+        match pragma {
+            PragmaKind::Claim(types) => {
+                for name in types {
+                    self.handle_claim(from, client, name);
+                }
+            }
+            PragmaKind::Unclaim(types) => {
+                for name in types {
+                    self.handle_unclaim(from, client, name);
+                }
+            }
+            PragmaKind::Observe(types) => {
+                for name in types {
+                    tracing::info!("{client} observes type '{name}'");
+                    self.views.entry(from).or_default().observe(name);
+                }
+                return true;
+            }
+            PragmaKind::Unobserve(types) => {
+                for name in types {
+                    tracing::info!("{client} unobserves type '{name}'");
+                    self.views.entry(from).or_default().unobserve(name);
+                }
+                return true;
+            }
+            PragmaKind::Redirect(target) => {
+                // An empty target discards passthrough.
+                let mut qualified = String::new();
+                if target.as_ref() != "_" {
+                    match self.author(from, client).own_id(target) {
+                        Some(qid) => qualified = qid.to_string(),
+                        None => tracing::warn!("{client}: may not redirect to '{target}'"),
+                    }
+                }
+                tracing::debug!("{client} redirects passthrough to {qualified:?}");
+                self.passthrough_targets.insert(from, qualified);
+            }
+            PragmaKind::Unredirect => {
+                self.passthrough_targets.remove(&from);
+                tracing::debug!("{client} unredirect passthrough to root tty");
+            }
+            PragmaKind::Handle(targets) => {
+                for (type_name, request_kind) in targets {
+                    self.register_handler(from, client, type_name, request_kind);
+                }
+            }
+            PragmaKind::Unhandle(targets) => {
+                for (type_name, request_kind) in targets {
+                    self.unregister_handler(from, client, type_name, request_kind);
+                }
+            }
+            PragmaKind::Tap(targets) => {
+                for (type_name, event_kind) in targets {
+                    self.register_tap(from, client, type_name, event_kind);
+                }
+            }
+            PragmaKind::Untap(targets) => {
+                for (type_name, event_kind) in targets {
+                    self.unregister_tap(from, client, type_name, event_kind);
+                }
+            }
+            _ => {}
+        }
+        false
+    }
 
-        for cmd in commands {
+    fn author<'a>(&self, pid: ProcessId, name: &'a str) -> Author<'a> {
+        Author {
+            pid,
+            name,
+            privileged: self
+                .processes
+                .get(&pid)
+                .is_some_and(|p| p.kind == ProcessKind::InProcess),
+        }
+    }
+
+    // -- Batches and expansion ------------------------------------------------
+
+    /// Request the expansions a batch needs, or finish it if there are none.
+    fn start_batch(&mut self, mut batch: PendingBatch, client: &str) {
+        for planned in self.plan_expansions(&batch, client) {
+            if planned.replaced {
+                self.tell_replaced(&planned.source);
+            }
+            self.request_expansion(&mut batch, planned, 0);
+        }
+        if batch.waiting.is_empty() {
+            self.finish_batch(batch);
+        } else {
+            if let Some(queue) = batch.from.and_then(|pid| self.output_queues.get_mut(&pid)) {
+                queue.block();
+            }
+            self.pending_batches.push(batch);
+        }
+    }
+
+    /// Work out which claimed objects a batch changes, and what their props will
+    /// be afterwards. The tree itself isn't touched until the batch is finished.
+    fn plan_expansions(&self, batch: &PendingBatch, client: &str) -> Vec<Planned> {
+        struct Draft {
+            kind: String,
+            props: Props,
+            replaced: bool,
+            /// Whether the daemon has to be asked.
+            changed: bool,
+        }
+        let Some(from) = batch.from else {
+            return Vec::new();
+        };
+        let author = self.author(from, client);
+        // `None` for destroyed objects.
+        let mut drafts: IndexMap<QualifiedId, Option<Draft>> = IndexMap::new();
+        let mut destroyed: HashSet<QualifiedId> = HashSet::new();
+
+        // Whether the object in the tree is gone by this point in the batch.
+        let is_gone = |qid: &QualifiedId, destroyed: &HashSet<QualifiedId>| {
+            let mut next = Some(qid);
+            while let Some(id) = next {
+                if destroyed.contains(id) {
+                    return true;
+                }
+                next = self.state.get(id).and_then(|o| o.parent.as_ref());
+            }
+            false
+        };
+
+        for cmd in &batch.commands {
             match cmd {
                 Command::Upsert { kind, id, props } => {
-                    if *id == "_" {
+                    let Some(qid) = author.own_id(id) else {
                         continue;
-                    }
-                    let qid = QualifiedId::new(client, id);
-                    let map = props_to_map(props);
-                    self.state.upsert(kind.as_ref().into(), &qid, &map, owner);
-                    if let Some(parent) = parent_stack.last() {
-                        self.state.set_parent(&qid, parent);
-                    }
-                    last_was_claimed = self.claims.contains_key(&**kind) && *id != "_";
-                    last_qid = Some(qid);
-                }
-                Command::Destroy { kind, id } => {
-                    // Skip destroys on claimed types — their state is needed
-                    // by handle_cascade_destroys for descendant cleanup.
-                    if self.claims.contains_key(&**kind) && *id != "_" {
-                        continue;
-                    }
-                    let qid = QualifiedId::new(client, id);
-                    self.state.destroy(&qid);
-                }
-                Command::Push { slot } => {
-                    if let Some(name) = slot {
-                        // Slot push — create a SlotContent node in the state tree.
-                        // QID format: client:parent::name (e.g. app:d::header).
-                        let parent_local = last_qid.as_ref().map(|q| q.local_id()).unwrap_or("");
-                        let slot_qid = QualifiedId::new(client, &format!("{parent_local}::{name}"));
-                        self.state.upsert(
-                            ObjectKind::SlotContent,
-                            &slot_qid,
-                            &IndexMap::new(),
-                            owner,
-                        );
-                        if let Some(parent) = parent_stack.last() {
-                            self.state.set_parent(&slot_qid, parent);
-                        }
-                        parent_stack.push(slot_qid.clone());
-                        last_qid = Some(slot_qid);
-                    } else if last_was_claimed {
-                        // Bare children of a claimed type → synthetic default
-                        // SlotContent node with name "_".
-                        let parent_local = last_qid.as_ref().map(|q| q.local_id()).unwrap_or("");
-                        let slot_qid = QualifiedId::new(client, &format!("{parent_local}::_"));
-                        self.state.upsert(
-                            ObjectKind::SlotContent,
-                            &slot_qid,
-                            &IndexMap::new(),
-                            owner,
-                        );
-                        if let Some(parent) = parent_stack.last() {
-                            self.state.set_parent(&slot_qid, parent);
-                        }
-                        parent_stack.push(slot_qid.clone());
-                        last_qid = Some(slot_qid);
-                    } else if let Some(ref qid) = last_qid {
-                        parent_stack.push(qid.clone());
-                    }
-                    last_was_claimed = false;
-                }
-                Command::Pop => {
-                    parent_stack.pop();
-                    last_qid = parent_stack.last().cloned();
+                    };
+                    let existing = self.state.get(&qid);
+                    let replaced = existing.is_some_and(|o| {
+                        o.kind.as_type() != Some(&**kind) || is_gone(&qid, &destroyed)
+                    });
+                    drafts.insert(
+                        qid,
+                        Some(Draft {
+                            kind: kind.to_string(),
+                            props: props_to_map(props),
+                            replaced,
+                            changed: true,
+                        }),
+                    );
                 }
                 Command::Patch { id, props, .. } => {
-                    let qid = QualifiedId::new(client, id);
-                    let (set, remove) = props_to_patch(props);
-                    let remove_refs: Vec<&str> = remove.iter().map(|s| s.as_str()).collect();
-                    self.state.patch(&qid, &set, &remove_refs);
-                    last_qid = Some(qid);
+                    let Some(qid) = author.own_id(id) else {
+                        continue;
+                    };
+                    if !drafts.contains_key(&qid) {
+                        let Some(obj) = self.state.get(&qid) else {
+                            continue;
+                        };
+                        let Kind::Type(kind) = &obj.kind else {
+                            continue;
+                        };
+                        if is_gone(&qid, &destroyed) {
+                            continue;
+                        }
+                        let draft = Draft {
+                            kind: kind.clone(),
+                            props: obj.props.clone(),
+                            replaced: false,
+                            changed: obj.expansion.is_none(),
+                        };
+                        drafts.insert(qid.clone(), Some(draft));
+                    }
+                    if let Some(Some(draft)) = drafts.get_mut(&qid) {
+                        // New content alone doesn't concern the daemon.
+                        draft.changed |= !props.is_empty();
+                        apply_patch(&mut draft.props, props);
+                    }
+                }
+                Command::Destroy { id, .. } => {
+                    if let Some(qid) = author.own_id(id) {
+                        drafts.insert(qid.clone(), None);
+                        destroyed.insert(qid);
+                    }
                 }
                 _ => {}
             }
         }
+
+        drafts
+            .into_iter()
+            .filter_map(|(source, draft)| {
+                let draft = draft.filter(|d| d.changed)?;
+                let daemon = *self.claims.get(&draft.kind)?;
+                (daemon != from).then_some(Planned {
+                    daemon,
+                    source,
+                    kind: draft.kind,
+                    props: draft.props,
+                    replaced: draft.replaced,
+                })
+            })
+            .collect()
+    }
+
+    /// Tell a daemon that a control it renders is gone, when a new one with the
+    /// same ID is about to take its place. This has to come before the request to
+    /// expand the new one, which must not inherit any state.
+    fn tell_replaced(&self, source: &QualifiedId) {
+        if let Some(obj) = self.state.get(source)
+            && let Some(expansion) = &obj.expansion
+            && let Some(kind) = obj.kind.as_type()
+        {
+            self.send_commands(
+                expansion.daemon,
+                vec![Command::Destroy {
+                    kind: kind.into(),
+                    id: source.as_str().into(),
+                }],
+            );
+        }
+    }
+
+    fn request_expansion(&mut self, batch: &mut PendingBatch, planned: Planned, depth: u32) {
+        let Planned {
+            daemon,
+            source,
+            kind,
+            props,
+            replaced,
+        } = planned;
+        let seq = self.next_expand_seq(daemon);
+        // `kind` is ours; the object's own prop of that name can't be passed on.
+        let mut request = vec![Prop::val("kind", kind.as_str())];
+        request.extend(
+            map_to_props(&props)
+                .into_iter()
+                .filter(|p| p.key() != "kind"),
+        );
+        self.send_to(
+            daemon,
+            WriteMsg::Byo(Arc::new(byo_vec! {
+                ?expand {seq} {source.as_str()} {..&request}
+            })),
+        );
+        self.latest_expand.insert(source.clone(), (daemon, seq));
+        batch.waiting.push(PendingExpand {
+            daemon,
+            seq,
+            source,
+            kind,
+            depth,
+            replaced,
+            images: images_in(&props),
+            sent_at: Instant::now(),
+        });
+    }
+
+    /// Handle a `.expand` response from a daemon.
+    fn handle_expand_response(
+        &mut self,
+        from: ProcessId,
+        client: &str,
+        seq: u64,
+        mut body: Vec<Command>,
+    ) {
+        let found = self.pending_batches.iter().enumerate().find_map(|(i, b)| {
+            let j = b
+                .waiting
+                .iter()
+                .position(|e| e.daemon == from && e.seq == seq)?;
+            Some((i, j))
+        });
+        let Some((i, j)) = found else {
+            // The batch is gone, e.g. the app disconnected in the meantime.
+            tracing::debug!("{client}: .expand {seq} matches no pending expansion");
+            return;
+        };
+        let mut batch = self.pending_batches.remove(i);
+        let expand = batch.waiting.remove(j);
+
+        for cmd in &mut body {
+            if let Command::Upsert { props, .. } | Command::Patch { props, .. } = cmd {
+                self.remap_images(from, props, &expand.images);
+            }
+        }
+
+        // The expansion may contain controls itself.
+        let author = self.author(from, client);
+        let nested: Vec<Planned> = body
+            .iter()
+            .filter_map(|cmd| {
+                let Command::Upsert { kind, id, props } = cmd else {
+                    return None;
+                };
+                // Anonymous objects get their names later, and those are stable.
+                let source = author.own_id(id)?;
+                let daemon = *self.claims.get(&**kind)?;
+                let props = props_to_map(props);
+                let current = self.state.get(&source);
+                let same = current.is_some_and(|o| {
+                    o.kind.as_type() == Some(&**kind)
+                        && o.props == props
+                        && o.expansion.as_ref().is_some_and(|e| e.daemon == daemon)
+                        && !self.latest_expand.contains_key(&source)
+                });
+                let replaced =
+                    current.is_some_and(|o| expand.replaced || o.kind.as_type() != Some(&**kind));
+                (!same || replaced).then(|| Planned {
+                    daemon,
+                    source,
+                    kind: kind.to_string(),
+                    props,
+                    replaced,
+                })
+            })
+            .collect();
+        if expand.depth < MAX_EXPANSION_DEPTH {
+            for planned in nested {
+                if planned.replaced {
+                    self.tell_replaced(&planned.source);
+                }
+                self.request_expansion(&mut batch, planned, expand.depth + 1);
+            }
+        } else if !nested.is_empty() {
+            tracing::warn!("expansion depth limit reached ({MAX_EXPANSION_DEPTH}) for {client}");
+        }
+
+        batch.received.push((expand, body));
+        self.continue_batch(i, batch);
+    }
+
+    /// Finish a batch if it has everything, else put it back where it was.
+    fn continue_batch(&mut self, index: usize, batch: PendingBatch) {
+        if batch.waiting.is_empty() {
+            self.finish_batch(batch);
+        } else {
+            let index = index.min(self.pending_batches.len());
+            self.pending_batches.insert(index, batch);
+        }
+    }
+
+    /// Apply a batch whose expansions have all been resolved, then release the
+    /// output that was held back behind it.
+    fn finish_batch(&mut self, mut batch: PendingBatch) {
+        let mut changes = Changes::default();
+        // Commands that refer to an object the batch goes on to destroy.
+        let mut early = Vec::new();
+        if let Some(from) = batch.from
+            && let Some(name) = self.client_name(from).map(str::to_owned)
+        {
+            early = self.precede_destroy(self.author(from, &name), &batch.commands);
+            for (cmd, _) in batch
+                .commands
+                .iter()
+                .zip(&early)
+                .filter(|(_, early)| **early)
+            {
+                self.deliver(from, &name, cmd);
+            }
+            let author = self.author(from, &name);
+            self.state.apply(author, &batch.commands, &mut changes);
+        }
+
+        // Outer expansions first: they contain the objects that inner ones expand.
+        batch.received.sort_by_key(|(expand, _)| expand.depth);
+        for (expand, body) in &batch.received {
+            // A newer request supersedes this one.
+            if self.latest_expand.get(&expand.source) != Some(&(expand.daemon, expand.seq)) {
+                continue;
+            }
+            self.latest_expand.remove(&expand.source);
+            let Some(name) = self.client_name(expand.daemon).map(str::to_owned) else {
+                continue;
+            };
+            let author = self.author(expand.daemon, &name);
+            match self.state.get(&expand.source) {
+                Some(obj) if obj.kind.as_type() == Some(&expand.kind) => {
+                    self.state
+                        .apply_expansion(&expand.source, author, body, &mut changes);
+                }
+                // It never came to be, or was destroyed while the daemon was busy.
+                _ => self.send_commands(
+                    expand.daemon,
+                    vec![Command::Destroy {
+                        kind: expand.kind.as_str().into(),
+                        id: expand.source.as_str().into(),
+                    }],
+                ),
+            }
+        }
+
+        // Types claimed while the batch was waiting.
+        if batch.claims_epoch != self.claims_epoch {
+            let created: Vec<QualifiedId> = changes.created.clone();
+            self.expand_existing(created.iter());
+        }
+
+        self.publish(&changes, batch.from);
+
+        // Now that the objects exist, deliver what refers to them.
+        if let Some(from) = batch.from
+            && let Some(client) = self.client_name(from).map(str::to_owned)
+        {
+            for (cmd, _) in batch
+                .commands
+                .iter()
+                .zip(&early)
+                .filter(|(_, early)| !**early)
+            {
+                self.deliver(from, &client, cmd);
+            }
+            if let Some(queue) = self.output_queues.get_mut(&from)
+                && queue.is_blocked()
+            {
+                queue.unblock();
+                for msg in queue.drain() {
+                    self.handle_now(msg);
+                }
+            }
+        }
+    }
+
+    /// For each command, whether it refers to an existing object that a later one
+    /// destroys. Everything else is delivered once the batch has been applied.
+    fn precede_destroy(&self, author: Author, commands: &[Command]) -> Vec<bool> {
+        let mut destroyed: HashSet<QualifiedId> = HashSet::new();
+        let mut early: Vec<bool> = commands
+            .iter()
+            .rev()
+            .map(|cmd| {
+                let target = match cmd {
+                    Command::Destroy { id, .. } => {
+                        destroyed.extend(author.own_id(id));
+                        return false;
+                    }
+                    _ if destroyed.is_empty() => return false,
+                    Command::Event { id, .. } => id,
+                    Command::Message { target, .. } => target,
+                    Command::Request { targets, .. } if let Some(target) = targets.first() => {
+                        target
+                    }
+                    _ => return false,
+                };
+                let mut next = QualifiedId::parse(&crate::id::qualify(author.name, target));
+                while let Some(id) = next {
+                    if destroyed.contains(&id) {
+                        return self.state.get(&id).is_some();
+                    }
+                    next = self.state.get(&id).and_then(|o| o.parent.clone());
+                }
+                false
+            })
+            .collect();
+        early.reverse();
+        early
+    }
+
+    /// Route a command that refers to an object, rather than changing it.
+    fn deliver(&mut self, from: ProcessId, client: &str, cmd: &Command) {
+        match cmd {
+            Command::Request {
+                kind: RequestKind::Other(kind_name),
+                seq,
+                targets,
+                props,
+            } => {
+                if let Some(target) = targets.first() {
+                    self.handle_request(from, client, kind_name, *seq, target, props);
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => self.handle_event(from, client, kind, *seq, id, props),
+            Command::Message {
+                kind,
+                target,
+                props,
+                body,
+            } => self.handle_message(from, client, kind, target, props, body),
+            _ => {}
+        }
+    }
+
+    /// Tell everyone concerned about changes to the tree: observers get their
+    /// updates, owners and daemons hear about objects that `actor` destroyed.
+    fn publish(&mut self, changes: &Changes, actor: Option<ProcessId>) {
+        if changes.is_empty() {
+            return;
+        }
+        let updates: Vec<(ProcessId, Vec<Command>)> = self
+            .views
+            .iter_mut()
+            .map(|(pid, view)| (*pid, view.update(&self.state, changes)))
+            .collect();
+        for (pid, commands) in updates {
+            self.send_commands(pid, commands);
+        }
+
+        let mut notices: IndexMap<ProcessId, Vec<Command>> = IndexMap::new();
+        for removed in &changes.removed {
+            let Some(kind) = removed.kind.as_type() else {
+                continue;
+            };
+            let current = self.state.get(&removed.id);
+            // The daemon rendering it, or that was about to.
+            let daemon = match current {
+                None => {
+                    let asked = self.latest_expand.remove(&removed.id);
+                    removed.daemon.or(asked.map(|(pid, _)| pid))
+                }
+                // It may have its state for the replacement by now.
+                Some(new) => removed
+                    .daemon
+                    .filter(|d| new.expansion.as_ref().is_none_or(|e| e.daemon != *d)),
+            };
+            let owner =
+                (Some(removed.owner) != actor && current.is_none()).then_some(removed.owner);
+            let daemon = daemon.filter(|d| Some(*d) != owner);
+            for pid in owner.into_iter().chain(daemon) {
+                notices.entry(pid).or_default().push(Command::Destroy {
+                    kind: kind.into(),
+                    id: removed.id.as_str().into(),
+                });
+            }
+        }
+        for (pid, commands) in notices {
+            self.send_commands(pid, commands);
+        }
+    }
+
+    /// Ask for expansions of objects that are already in the tree, without
+    /// holding anyone up.
+    fn expand_existing<'a>(&mut self, ids: impl Iterator<Item = &'a QualifiedId>) {
+        let mut batch = PendingBatch {
+            claims_epoch: self.claims_epoch,
+            ..Default::default()
+        };
+        for id in ids {
+            let Some(obj) = self.state.get(id) else {
+                continue;
+            };
+            let Some(kind) = obj.kind.as_type() else {
+                continue;
+            };
+            let Some(&daemon) = self.claims.get(kind) else {
+                continue;
+            };
+            // A daemon's own controls are expanded only within its expansions.
+            if (obj.owner == daemon && obj.scope.is_none())
+                || obj.expansion.as_ref().is_some_and(|e| e.daemon == daemon)
+                || self
+                    .latest_expand
+                    .get(id)
+                    .is_some_and(|(pid, _)| *pid == daemon)
+            {
+                continue;
+            }
+            let planned = Planned {
+                daemon,
+                source: id.clone(),
+                kind: kind.to_owned(),
+                props: obj.props.clone(),
+                replaced: false,
+            };
+            self.request_expansion(&mut batch, planned, 0);
+        }
+        if !batch.waiting.is_empty() {
+            self.pending_batches.push(batch);
+        }
+    }
+
+    /// Stop waiting for some expansions, and finish batches that were only
+    /// waiting for those.
+    fn abandon_expansions(&mut self, abandon: impl Fn(&PendingExpand) -> bool) {
+        let mut finished = Vec::new();
+        for mut batch in std::mem::take(&mut self.pending_batches) {
+            batch.waiting.retain(|expand| {
+                let abandoned = abandon(expand);
+                if abandoned
+                    && self.latest_expand.get(&expand.source) == Some(&(expand.daemon, expand.seq))
+                {
+                    self.latest_expand.remove(&expand.source);
+                }
+                !abandoned
+            });
+            if batch.waiting.is_empty() {
+                finished.push(batch);
+            } else {
+                self.pending_batches.push(batch);
+            }
+        }
+        for batch in finished {
+            self.finish_batch(batch);
+        }
+    }
+
+    /// Release apps that have been waiting for a daemon for too long. To be
+    /// called regularly.
+    pub fn check_timeouts(&mut self, now: Instant) {
+        let mut late = Vec::new();
+        let mut finished = Vec::new();
+        for mut batch in std::mem::take(&mut self.pending_batches) {
+            let is_late = |e: &PendingExpand| now.duration_since(e.sent_at) >= EXPAND_TIMEOUT;
+            if batch.from.is_some() && batch.waiting.iter().any(is_late) {
+                let (expired, waiting) = batch.waiting.into_iter().partition(is_late);
+                batch.waiting = waiting;
+                for expand in &expired {
+                    tracing::warn!("no answer to ?expand {} {}", expand.seq, expand.source);
+                }
+                late.push(PendingBatch {
+                    waiting: expired,
+                    claims_epoch: batch.claims_epoch,
+                    ..Default::default()
+                });
+            }
+            if batch.waiting.is_empty() {
+                finished.push(batch);
+            } else {
+                self.pending_batches.push(batch);
+            }
+        }
+        self.pending_batches.extend(late);
+        for batch in finished {
+            self.finish_batch(batch);
+        }
+    }
+
+    // -- Graphics and passthrough ---------------------------------------------
+
+    /// The processes that observe a type.
+    fn observers_of(&self, name: &str) -> Vec<ProcessId> {
+        self.views
+            .iter()
+            .filter(|(_, view)| view.types().contains(name))
+            .map(|(pid, _)| *pid)
+            .collect()
     }
 
     /// Handle a graphics payload — remap image IDs and forward to `G` observers.
-    async fn handle_graphics(&mut self, from: ProcessId, raw: Vec<u8>) {
-        if let Some(queue) = self.output_queues.get_mut(&from)
-            && queue.is_blocked()
+    fn handle_graphics(&mut self, from: ProcessId, raw: Vec<u8>) {
+        let Some(RouterMsg::Graphics { raw, .. }) =
+            self.hold_back(from, RouterMsg::Graphics { from, raw })
+        else {
+            return;
+        };
+        let mut payload = self.remap_graphics_ids(from, &raw).unwrap_or(raw);
+
+        // Name images that aren't, or an observer would, with an ID that another
+        // client's image may get here.
+        if matches!(control_value(&payload, "a"), None | Some("t" | "T"))
+            && control_value(&payload, "i").is_none()
+            && !self.uploads.contains_key(&from)
         {
-            queue.push(RouterMsg::Graphics { from, raw });
+            let id = allocate(&mut self.next_global_image_id);
+            self.graphics_maps.entry(from).or_default().unnamed.push(id);
+            payload.splice(0..0, format!("i={id},").into_bytes());
+        }
+
+        // "Delete all" means all of this client's images.
+        if let Some(delete) = delete_all(&payload) {
+            let ids: Vec<u32> = self
+                .graphics_maps
+                .get(&from)
+                .map_or(Vec::new(), GraphicsIdMap::ids);
+            for id in ids {
+                self.forward_graphics(from, format!("a=d,d={delete},i={id},q=2").into_bytes());
+            }
             return;
         }
 
-        // Remap i=/I= values to globally unique IDs.
-        let remapped = self.remap_graphics_ids(from, &raw);
-        let payload = remapped.unwrap_or(raw);
-
-        if let Some(observers) = self.observers.get("G") {
-            let arc = Arc::new(payload);
-            for &pid in observers {
-                if pid != from {
-                    self.send_to(pid, WriteMsg::Graphics(Arc::clone(&arc)));
-                }
+        // Observers get the parts of an upload together: later ones don't say
+        // which image they are for, so they can't be mixed with another client's.
+        let more = match control_value(&payload, "m") {
+            Some("1") => true,
+            Some(_) => false,
+            None => {
+                // Not part of an upload.
+                return self.forward_graphics(from, payload);
             }
-        } else {
+        };
+        let parts = self.uploads.entry(from).or_default();
+        // The start of a new upload means the previous one was given up.
+        if !parts.is_empty() && control_value(&payload, "a").is_some_and(|a| a != "f") {
+            let continues = control_value(&parts[0], "i") == control_value(&payload, "i");
+            if !continues {
+                parts.clear();
+            }
+        }
+        parts.push(payload);
+        if parts.iter().map(Vec::len).sum::<usize>() > MAX_UPLOAD {
+            tracing::warn!("discarding oversized image upload from pid={}", from.0);
+            self.uploads.remove(&from);
+        } else if !more {
+            for part in self.uploads.remove(&from).unwrap_or_default() {
+                self.forward_graphics(from, part);
+            }
+        }
+    }
+
+    fn forward_graphics(&mut self, from: ProcessId, payload: Vec<u8>) {
+        let target = self.passthrough_target(from);
+        self.forward_graphics_to(from, target, payload);
+    }
+
+    /// Send graphics to the `G` observers. Images are shown in the tty that the
+    /// client's passthrough goes to.
+    fn forward_graphics_to(&mut self, from: ProcessId, target: String, payload: Vec<u8>) {
+        let observers = self.observers_of("G");
+        if observers.is_empty() {
             // No G observer yet — buffer for replay when one subscribes.
-            self.pending_graphics.push((from, payload));
+            self.pending_graphics.push((from, target, payload));
+            return;
+        }
+        let payload = Arc::new(payload);
+        for pid in observers {
+            if pid != from {
+                self.switch_target(pid, &target);
+                self.send_to(pid, WriteMsg::Graphics(Arc::clone(&payload)));
+            }
+        }
+    }
+
+    /// Flush buffered graphics payloads to newly-registered `G` observers.
+    fn flush_pending_graphics(&mut self) {
+        if !self.pending_graphics.is_empty() && !self.observers_of("G").is_empty() {
+            for (from, target, payload) in std::mem::take(&mut self.pending_graphics) {
+                self.forward_graphics_to(from, target, payload);
+            }
         }
     }
 
@@ -540,422 +1059,217 @@ impl Router {
         byo::kitty_gfx::rewrite_ids(
             raw,
             |local_id| {
-                *map.id_map.entry(local_id).or_insert_with(|| {
-                    let global = *next_id;
-                    *next_id = next_id.wrapping_add(1);
-                    if *next_id == 0 {
-                        *next_id = 1; // skip 0
-                    }
-                    global
-                })
+                *map.id_map
+                    .entry(local_id)
+                    .or_insert_with(|| allocate(next_id))
             },
             |local_num| {
-                *map.number_map.entry(local_num).or_insert_with(|| {
-                    let global = *next_num;
-                    *next_num = next_num.wrapping_add(1);
-                    if *next_num == 0 {
-                        *next_num = 1;
-                    }
-                    global
-                })
+                *map.number_map
+                    .entry(local_num)
+                    .or_insert_with(|| allocate(next_num))
             },
         )
     }
 
-    /// Remap `$img(N)` variable references in all prop values of commands
-    /// from a client, using the client's graphics ID translation table.
-    fn remap_img_vars(&self, from: ProcessId, commands: &mut [Command]) {
-        let Some(gfx_map) = self.graphics_maps.get(&from) else {
-            return; // No images uploaded by this client — nothing to remap.
-        };
-
-        for cmd in commands.iter_mut() {
-            let props = match cmd {
-                Command::Upsert { props, .. }
-                | Command::Patch { props, .. }
-                | Command::Event { props, .. }
-                | Command::Ack { props, .. } => props,
-                _ => continue,
+    /// Remap `$img(N)` references in props to the client's own images. Images in
+    /// `global` are not the client's, but were passed to it.
+    ///
+    /// An image that hasn't been uploaded gets its global ID now, so it works
+    /// once it is, and never shows another client's.
+    fn remap_images(&mut self, from: ProcessId, props: &mut [Prop], global: &HashSet<u32>) {
+        for prop in props {
+            let Prop::Value { value, .. } = prop else {
+                continue;
             };
-
-            for prop in props.iter_mut() {
-                if let Prop::Value { value, .. } = prop {
-                    let replaced = byo::vars::replace(value, |var| {
-                        if var.name != "img" {
-                            return None;
-                        }
-                        let entries = byo::vars::parse_img_args(var.args)?;
-                        let mut any_changed = false;
-                        let remapped: Vec<_> = entries
-                            .into_iter()
-                            .map(|mut entry| {
-                                if let Some(&global_id) = gfx_map.id_map.get(&entry.id) {
-                                    entry.id = global_id;
-                                    any_changed = true;
-                                }
-                                entry
-                            })
-                            .collect();
-                        if any_changed {
-                            Some(format!("$img({})", byo::vars::format_img_args(&remapped)))
-                        } else {
-                            None
-                        }
-                    });
-                    if let std::borrow::Cow::Owned(new_val) = replaced {
-                        *value = byo::ByteStr::from(new_val);
+            let replaced = byo::vars::replace(value, |var| {
+                if var.name != "img" {
+                    return None;
+                }
+                let mut entries = byo::vars::parse_img_args(var.args)?;
+                for entry in &mut entries {
+                    if !global.contains(&entry.id) {
+                        let map = self.graphics_maps.entry(from).or_default();
+                        let next = &mut self.next_global_image_id;
+                        entry.id = *map.id_map.entry(entry.id).or_insert_with(|| allocate(next));
                     }
                 }
+                Some(format!("$img({})", byo::vars::format_img_args(&entries)))
+            });
+            if let std::borrow::Cow::Owned(new) = replaced {
+                *value = ByteStr::from(new);
             }
         }
     }
 
-    /// Handle passthrough bytes — forward to view observers (compositor),
-    /// injecting `#redirect` frames when the target changes between clients.
-    async fn handle_passthrough(&mut self, from: ProcessId, raw: Vec<u8>) {
-        if let Some(queue) = self.output_queues.get_mut(&from)
-            && queue.is_blocked()
-        {
-            queue.push(RouterMsg::Passthrough { from, raw });
+    /// Handle passthrough bytes — forward to `tty` observers, for the tty the
+    /// client has redirected to.
+    fn handle_passthrough(&mut self, from: ProcessId, raw: Vec<u8>) {
+        let Some(RouterMsg::Passthrough { raw, .. }) =
+            self.hold_back(from, RouterMsg::Passthrough { from, raw })
+        else {
             return;
-        }
-
-        let target = self
-            .passthrough_targets
-            .get(&from)
-            .map(|s| s.as_str())
-            .unwrap_or("/");
-
-        // Discard if client set redirect to `_`.
-        if target.is_empty() {
-            return;
-        }
-
-        // Qualify the target with the client name so the compositor can
-        // look it up in its IdMap (which stores qualified IDs).
-        let qualified_target = if target == "/" {
-            "/".to_owned()
-        } else {
-            let client = self.client_name(from).unwrap_or("");
-            crate::id::qualify(client, target)
         };
+        let target = self.passthrough_target(from);
+        if target.is_empty() {
+            return; // Discarded.
+        }
+        self.forward_passthrough(from, target, raw);
+    }
 
-        if let Some(observers) = self.observers.get("tty") {
-            let observers: Vec<ProcessId> = observers.clone();
-
-            // Inject a redirect frame if the compositor's target needs switching.
-            if qualified_target != self.last_forwarded_target {
-                let qt = qualified_target.as_str();
-                let redirect_cmds = if qualified_target == "/" {
-                    byo_vec! { #unredirect }
-                } else {
-                    byo_vec! { #redirect {qt} }
-                };
-                self.last_forwarded_target.clone_from(&qualified_target);
-
-                let redirect_arc = Arc::new(redirect_cmds);
-                for &pid in &observers {
-                    if pid != from {
-                        self.send_to(pid, WriteMsg::Byo(Arc::clone(&redirect_arc)));
-                    }
-                }
-            }
-
-            let arc = Arc::new(raw);
-            for &pid in &observers {
-                if pid != from {
-                    self.send_to(pid, WriteMsg::Passthrough(Arc::clone(&arc)));
-                }
-            }
-        } else {
+    /// Send passthrough to the `tty` observers, preceded by a `#redirect` for
+    /// those that were last sent something for another target.
+    fn forward_passthrough(&mut self, from: ProcessId, target: String, raw: Vec<u8>) {
+        let observers = self.observers_of("tty");
+        if observers.is_empty() {
             // No tty observer yet — buffer target + data for replay.
-            self.pending_passthrough.push((from, qualified_target, raw));
+            self.pending_passthrough.push((from, target, raw));
+            return;
+        }
+        let raw = Arc::new(raw);
+        for pid in observers {
+            if pid == from {
+                continue;
+            }
+            self.switch_target(pid, &target);
+            self.send_to(pid, WriteMsg::Passthrough(Arc::clone(&raw)));
         }
     }
+
+    /// The tty a client's passthrough goes to: `/` for the root tty, or empty to
+    /// discard it.
+    fn passthrough_target(&self, from: ProcessId) -> String {
+        let target = self.passthrough_targets.get(&from);
+        target.map_or("/", |t| t).to_owned()
+    }
+
+    /// Make sure that what is sent next to a `tty` observer goes to `target`.
+    fn switch_target(&mut self, pid: ProcessId, target: &str) {
+        let current = self.forwarded_targets.get(&pid).map_or("/", |t| t);
+        if current == target
+            || target.is_empty()
+            || !self
+                .views
+                .get(&pid)
+                .is_some_and(|v| v.types().contains("tty"))
+        {
+            return;
+        }
+        self.send_commands(
+            pid,
+            if target == "/" {
+                byo_vec! { #unredirect }
+            } else {
+                byo_vec! { #redirect {target} }
+            },
+        );
+        self.forwarded_targets.insert(pid, target.to_owned());
+    }
+
+    /// Flush buffered passthrough payloads to newly-registered `tty` observers.
+    fn flush_pending_passthrough(&mut self) {
+        if !self.pending_passthrough.is_empty() && !self.observers_of("tty").is_empty() {
+            for (from, target, raw) in std::mem::take(&mut self.pending_passthrough) {
+                self.forward_passthrough(from, target, raw);
+            }
+        }
+    }
+
+    // -- Connections and subscriptions ----------------------------------------
 
     /// Handle a process disconnecting.
-    async fn handle_disconnect(&mut self, process: ProcessId) {
-        let name = match self.client_name(process) {
-            Some(n) => n.to_owned(),
-            None => return,
-        };
-        tracing::info!("process disconnected: {name}");
-
-        // --- Phase 1: Notify observers about destroyed objects ---
-        //
-        // Must happen BEFORE state tree cleanup so projection can look up
-        // ancestors and descendants.
-
-        // Find "root disconnect objects": owned by the disconnecting process,
-        // whose parent (if any) is NOT owned by the same process. These are the
-        // top-level objects to destroy — children cascade automatically.
-        let owned_roots: Vec<(QualifiedId, ObjectKind)> = self
-            .state
-            .values()
-            .filter(|o| o.data == process)
-            .filter(|o| {
-                o.parent
-                    .as_ref()
-                    .and_then(|p| self.state.get(p))
-                    .is_none_or(|parent_obj| parent_obj.data != process)
-            })
-            .map(|o| (o.id.clone(), o.kind.clone()))
-            .collect();
-
-        if !owned_roots.is_empty() {
-            // Generate destroy commands for root objects.
-            let mut destroy_cmds = Vec::new();
-            let mut daemon_notifications: HashMap<ProcessId, Vec<Command>> = HashMap::new();
-
-            for (qid, kind) in &owned_roots {
-                destroy_cmds.push(Command::Destroy {
-                    kind: ByteStr::from(kind.to_string()),
-                    id: ByteStr::from(qid.to_string()),
-                });
-
-                // Collect expansion descendants owned by OTHER processes so we
-                // can notify their daemons (same logic as handle_cascade_destroys).
-                let descendants = self.state.descendants_info(qid);
-                for (desc_qid, desc_kind, desc_owner) in &descendants {
-                    if *desc_owner != process {
-                        let cmds = daemon_notifications.entry(*desc_owner).or_default();
-                        cmds.push(Command::Destroy {
-                            kind: ByteStr::from(desc_kind.to_string()),
-                            id: ByteStr::from(desc_qid.to_string()),
-                        });
-                    }
-                }
-            }
-
-            // Forward destroy commands to observers (projection handles type filtering).
-            self.forward_to_observers(&destroy_cmds, process).await;
-
-            // Notify daemons about their expansion objects being destroyed.
-            for (daemon_pid, notification) in daemon_notifications {
-                if daemon_pid != process {
-                    self.send_to(daemon_pid, WriteMsg::Byo(Arc::new(notification)));
-                }
-            }
+    fn handle_disconnect(&mut self, process: ProcessId) {
+        if !self.processes.contains_key(&process) {
+            return;
         }
 
-        // --- Phase 2: State tree cleanup ---
+        // Nothing will come from it any more, so stop waiting. Types it claimed
+        // are free again; their objects are expanded when a daemon next claims
+        // them.
+        self.claims.retain(|_, pid| *pid != process);
+        self.claims_epoch += 1;
+        self.abandon_expansions(|expand| expand.daemon == process);
 
-        // Destroy root objects (cascades to expansion children from other owners).
-        for (qid, _) in &owned_roots {
-            self.state.destroy(qid);
+        // Its last output may still be held back behind other daemons.
+        if self
+            .hold_back(process, RouterMsg::Disconnected { process })
+            .is_none()
+        {
+            return;
         }
+        tracing::info!(
+            "process disconnected: {}",
+            self.client_name(process).unwrap_or_default()
+        );
 
-        // Safety net: remove any remaining objects owned by this process that
-        // weren't reachable as roots (shouldn't happen, but prevents leaks).
-        crate::state::remove_by_owner(&mut self.state, process);
+        self.views.shift_remove(&process);
+        self.forwarded_targets.remove(&process);
+        let mut changes = Changes::default();
+        self.state.remove_process(process, &mut changes);
+        self.publish(&changes, Some(process));
 
-        // --- Phase 3: Subscription and routing cleanup ---
-
-        // Remove all claims for this process.
-        self.claims.retain(|_, &mut pid| pid != process);
-
-        // Remove all handler registrations for this process.
-        self.handlers.retain(|_, &mut pid| pid != process);
-
-        // Remove all tap registrations for this process.
+        self.handlers.retain(|_, pid| *pid != process);
         for tappers in self.taps.values_mut() {
-            tappers.retain(|&pid| pid != process);
+            tappers.retain(|pid| *pid != process);
         }
         self.taps.retain(|_, v| !v.is_empty());
 
-        // Remove all observer entries for this process.
-        for observers in self.observers.values_mut() {
-            observers.retain(|&pid| pid != process);
-        }
-        self.observers.retain(|_, v| !v.is_empty());
-        self.observer_types.remove(&process);
-
-        // Remove expand seq counter.
         self.expand_seqs.remove(&process);
-
-        // Remove event seq counters for this process.
         self.event_seqs.retain(|(pid, _), _| *pid != process);
-
-        // Remove pending ACKs:
-        // - where destination is the disconnected process (won't ACK)
-        // - where sender is the disconnected process (no one to forward to)
-        self.pending_acks
-            .retain(|(pid, _, _), ack| *pid != process && ack.sender != process);
-
-        // Remove request seq counters for this process.
         self.request_seqs.retain(|(pid, _), _| *pid != process);
 
-        // Remove pending responses (same logic as pending ACKs).
+        // Nobody is left to answer these, or to be answered.
+        self.pending_acks
+            .retain(|(pid, _, _), ack| *pid != process && ack.sender != process);
         self.pending_responses
             .retain(|(pid, _, _), resp| *pid != process && resp.sender != process);
 
-        // Clean up process state.
         self.output_queues.remove(&process);
-
-        // Remove pending batches from this process.
-        self.pending_batches.retain(|b| b.from != process);
-
-        // Remove passthrough target.
         self.passthrough_targets.remove(&process);
 
-        // Clean up kitty graphics — delete all images owned by this process.
-        if let Some(gfx_map) = self.graphics_maps.remove(&process) {
-            // Send delete commands to _gfx observers for each global image ID.
-            for &global_id in gfx_map.id_map.values() {
-                let delete_payload = format!("a=d,d=i,i={global_id},q=2");
-                if let Some(observers) = self.observers.get("G") {
-                    let arc = Arc::new(delete_payload.into_bytes());
-                    for &pid in observers {
-                        if pid != process {
-                            self.send_to(pid, WriteMsg::Graphics(Arc::clone(&arc)));
-                        }
-                    }
-                }
+        // Delete all images owned by this process.
+        self.uploads.remove(&process);
+        self.pending_graphics.retain(|(pid, ..)| *pid != process);
+        if let Some(map) = self.graphics_maps.remove(&process)
+            && !self.observers_of("G").is_empty()
+        {
+            for id in map.ids() {
+                self.forward_graphics(process, format!("a=d,d=I,i={id},q=2").into_bytes());
             }
         }
 
-        // Remove from name_to_id.
-        self.name_to_id.retain(|_, &mut pid| pid != process);
+        self.name_to_id.retain(|_, pid| *pid != process);
         self.processes.remove(&process);
-
-        // --- Phase 4: Release batches that were waiting on this process ---
-        //
-        // Its expansions will never arrive. Flush the rest of each batch so the
-        // apps aren't blocked; the unexpanded objects stay in the state tree and
-        // are replayed when a daemon next claims their type.
-        let mut finished = Vec::new();
-        let mut waiting = Vec::new();
-        for mut batch in std::mem::take(&mut self.pending_batches) {
-            if batch.abandon_expansions(process, &name) && batch.is_ready() {
-                finished.push(batch);
-            } else {
-                waiting.push(batch);
-            }
-        }
-        self.pending_batches = waiting;
-        for batch in finished {
-            self.finish_batch(batch).await;
-        }
     }
 
     /// Handle a `#claim` pragma — claim ownership of a type (fire-and-forget).
-    async fn handle_claim(&mut self, from: ProcessId, client: &str, target_type: &str) {
+    fn handle_claim(&mut self, from: ProcessId, client: &str, target_type: &str) {
         tracing::info!("{client} claims type '{target_type}'");
-        self.claims.insert(target_type.to_owned(), from);
-
-        // Retroactively wrap bare children of claimed objects in synthetic
-        // SlotContent nodes. When the app batch arrived before this daemon
-        // claimed the type, `update_state` didn't know it was claimed, so
-        // bare `{ ... }` children were stored as direct children instead of
-        // under a `::_` SlotContent node. Fix that now so slot substitution
-        // works during replay expansion.
+        if let Some(previous) = self.claims.insert(target_type.to_owned(), from)
+            && previous != from
         {
-            let objs: Vec<_> = self
-                .state
-                .objects_of_type(target_type)
-                .into_iter()
-                .map(|o| (o.id.clone(), o.data))
-                .collect();
-
-            for (qid, owner) in &objs {
-                let Some(obj) = self.state.get(qid) else {
-                    continue;
-                };
-                // Check if there are any non-slot children (bare children
-                // that should be wrapped in a default SlotContent).
-                let bare_children: Vec<_> = obj
-                    .children
-                    .iter()
-                    .filter(|c| {
-                        self.state
-                            .get(c)
-                            .is_some_and(|o| matches!(o.kind, ObjectKind::Type(_)))
-                    })
-                    .cloned()
-                    .collect();
-
-                if bare_children.is_empty() {
-                    continue;
-                }
-
-                // Check that a `::_` SlotContent doesn't already exist.
-                let has_default_slot = obj.children.iter().any(|c| {
-                    self.state
-                        .get(c)
-                        .is_some_and(|o| matches!(o.kind, ObjectKind::SlotContent))
-                        && c.local_id().ends_with("::_")
-                });
-                if has_default_slot {
-                    continue;
-                }
-
-                // Create synthetic SlotContent node for `::_`.
-                let slot_qid = QualifiedId::new(qid.client(), &format!("{}::_", qid.local_id()));
-                self.state
-                    .upsert(ObjectKind::SlotContent, &slot_qid, &IndexMap::new(), *owner);
-                self.state.set_parent(&slot_qid, qid);
-
-                // Reparent bare children under the SlotContent node.
-                for child_qid in &bare_children {
-                    self.state.set_parent(child_qid, &slot_qid);
-                }
-            }
+            tracing::warn!("{client} takes over type '{target_type}'");
+            self.abandon_expansions(|e| e.daemon == previous && e.kind == target_type);
         }
+        self.claims_epoch += 1;
 
-        // Replay reduced state for all objects of this type.
-        let objects: Vec<_> = self
+        // Expand the objects that are already there, outermost first.
+        let mut ids: Vec<(usize, QualifiedId)> = self
             .state
-            .objects_of_type(target_type)
-            .into_iter()
-            .map(|o| (o.id.clone(), o.kind.clone()))
+            .iter()
+            .filter(|(_, o)| o.kind.as_type() == Some(target_type))
+            .map(|(id, _)| (self.state.depth(id), id.clone()))
             .collect();
-
-        if !objects.is_empty() {
-            // Synthesize replay commands from the state tree. These include
-            // the original app objects with their slot children, so that the
-            // batch rewriter can perform slot substitution during expansion.
-            let mut replay_cmds = Vec::new();
-            for (qid, _kind) in &objects {
-                if let Some(upsert) = crate::state::reduced_upsert(&self.state, qid) {
-                    replay_cmds.push(upsert);
-
-                    // Include any children (with slot nodes) so the rewriter
-                    // can reconstruct slot contents for substitution.
-                    if self.state.has_children(qid) {
-                        replay_cmds.push(Command::Push { slot: None });
-                        replay_cmds.extend(crate::state::children_commands(&self.state, qid));
-                        replay_cmds.push(Command::Pop);
-                    }
-                }
-            }
-
-            let mut batch = PendingBatch::new(from, client.to_owned(), replay_cmds);
-            batch.is_replay = true;
-            batch.claims = self.claims.clone();
-
-            for (qid, _kind) in &objects {
-                let expand_seq = self.next_expand_seq(from);
-                if let Some((_kind_str, props)) = crate::state::expand_props(&self.state, qid) {
-                    let qid_str = qid.to_string();
-                    let expand_cmds = byo_vec! {
-                        ?expand {expand_seq} {qid_str} {..props}
-                    };
-                    batch.add_pending_expand(from, expand_seq, qid.clone(), 0);
-                    self.send_to(from, WriteMsg::Byo(Arc::new(expand_cmds)));
-                }
-            }
-
-            if !batch.is_ready() {
-                self.pending_batches.push(batch);
-            }
-        }
+        ids.sort();
+        self.expand_existing(ids.iter().map(|(_, id)| id));
     }
 
     /// Handle a `#unclaim` pragma — release claim on a type (fire-and-forget).
-    async fn handle_unclaim(&mut self, from: ProcessId, client: &str, target_type: &str) {
+    fn handle_unclaim(&mut self, from: ProcessId, client: &str, target_type: &str) {
         tracing::info!("{client} unclaims type '{target_type}'");
         if self.claims.get(target_type) == Some(&from) {
             self.claims.remove(target_type);
+            self.claims_epoch += 1;
+            self.abandon_expansions(|e| e.daemon == from && e.kind == target_type);
         }
     }
 
@@ -1040,48 +1354,23 @@ impl Router {
             .unwrap_or(&[])
     }
 
-    /// BFS through expansion children to find a handler for the given request kind.
-    ///
-    /// Walks the expansion subtree of `qid` breadth-first, checking if any
-    /// child's type has an explicit handler registered for `request_kind`.
+    /// Walk the rendering and contents of `qid` breadth-first, looking for an
+    /// object whose type has an explicit handler for `request_kind`.
     fn resolve_handler(&self, qid: &QualifiedId, request_kind: &str) -> Option<ProcessId> {
-        use std::collections::VecDeque;
-
-        let obj = self.state.get(qid)?;
-        let mut queue: VecDeque<&QualifiedId> = obj.children.iter().collect();
-        let mut visited: HashSet<&QualifiedId> = HashSet::new();
-
-        while let Some(child_qid) = queue.pop_front() {
-            if !visited.insert(child_qid) {
-                continue;
-            }
-
-            let Some(child_obj) = self.state.get(child_qid) else {
+        let mut queue: VecDeque<&QualifiedId> = VecDeque::from([qid]);
+        while let Some(id) = queue.pop_front() {
+            let Some(obj) = self.state.get(id) else {
                 continue;
             };
-
-            let child_type = match &child_obj.kind {
-                ObjectKind::Type(t) => t.as_str(),
-                ObjectKind::SlotContent | ObjectKind::Slot => {
-                    // Follow slot_ref links for slots.
-                    if let Some(ref slot_ref) = child_obj.slot_ref
-                        && let Some(linked) = self.state.get(slot_ref)
-                    {
-                        queue.extend(linked.children.iter());
-                    }
-                    // Also traverse direct children of slot nodes.
-                    queue.extend(child_obj.children.iter());
-                    continue;
-                }
-            };
-
-            if let Some(pid) = self.lookup_handler(child_type, request_kind) {
+            if id != qid
+                && let Some(kind) = obj.kind.as_type()
+                && let Some(pid) = self.lookup_handler(kind, request_kind)
+            {
                 return Some(pid);
             }
-
-            queue.extend(child_obj.children.iter());
+            queue.extend(obj.expansion.iter().flat_map(|e| &e.roots));
+            queue.extend(&obj.children);
         }
-
         None
     }
 
@@ -1114,104 +1403,12 @@ impl Router {
             .filter(|&pid| pid != from)
     }
 
-    /// Handle a `#observe` pragma — observe final output for a type (fire-and-forget).
-    fn handle_observe(&mut self, from: ProcessId, client: &str, target_type: &str) {
-        tracing::info!("{client} observes type '{target_type}'");
-        let observers = self.observers.entry(target_type.to_owned()).or_default();
-        if !observers.contains(&from) {
-            observers.push(from);
-        }
-        self.observer_types
-            .entry(from)
-            .or_default()
-            .insert(target_type.to_owned());
-    }
-
-    /// Flush buffered graphics payloads to newly-registered `G` observers.
-    fn flush_pending_graphics(&mut self) {
-        if self.pending_graphics.is_empty() {
-            return;
-        }
-        let Some(observers) = self.observers.get("G") else {
-            return;
-        };
-        let observers: Vec<ProcessId> = observers.clone();
-        let pending = std::mem::take(&mut self.pending_graphics);
-        for (from, payload) in pending {
-            let arc = Arc::new(payload);
-            for &pid in &observers {
-                if pid != from {
-                    self.send_to(pid, WriteMsg::Graphics(Arc::clone(&arc)));
-                }
-            }
-        }
-    }
-
-    /// Flush buffered passthrough payloads to newly-registered `tty` observers.
-    ///
-    /// Each pending entry carries the qualified target that was computed at
-    /// buffering time, so redirect frames are injected correctly even when
-    /// the app has changed targets multiple times before any observer existed.
-    fn flush_pending_passthrough(&mut self) {
-        if self.pending_passthrough.is_empty() {
-            return;
-        }
-        let Some(observers) = self.observers.get("tty") else {
-            return;
-        };
-        let observers: Vec<ProcessId> = observers.clone();
-        let pending = std::mem::take(&mut self.pending_passthrough);
-        for (from, qualified_target, raw) in pending {
-            if qualified_target.is_empty() {
-                continue; // discard target
-            }
-            if qualified_target != self.last_forwarded_target {
-                let qt = qualified_target.as_str();
-                let redirect_cmds = if qualified_target == "/" {
-                    byo_vec! { #unredirect }
-                } else {
-                    byo_vec! { #redirect {qt} }
-                };
-                self.last_forwarded_target.clone_from(&qualified_target);
-                let redirect_arc = Arc::new(redirect_cmds);
-                for &pid in &observers {
-                    if pid != from {
-                        self.send_to(pid, WriteMsg::Byo(Arc::clone(&redirect_arc)));
-                    }
-                }
-            }
-            let arc = Arc::new(raw);
-            for &pid in &observers {
-                if pid != from {
-                    self.send_to(pid, WriteMsg::Passthrough(Arc::clone(&arc)));
-                }
-            }
-        }
-    }
-
-    /// Handle a `#unobserve` pragma — stop observing a type (fire-and-forget).
-    fn handle_unobserve(&mut self, from: ProcessId, client: &str, target_type: &str) {
-        tracing::info!("{client} unobserves type '{target_type}'");
-        if let Some(observers) = self.observers.get_mut(target_type) {
-            observers.retain(|&pid| pid != from);
-            if observers.is_empty() {
-                self.observers.remove(target_type);
-            }
-        }
-        if let Some(types) = self.observer_types.get_mut(&from) {
-            types.remove(target_type);
-            if types.is_empty() {
-                self.observer_types.remove(&from);
-            }
-        }
-    }
-
     /// Route an event to the owner of the target object.
     ///
     /// Qualifies the target ID, looks up the owner in the state tree,
     /// remaps the sequence number per-destination, and forwards with
     /// the dequalified target ID.
-    async fn handle_event(
+    fn handle_event(
         &mut self,
         from: ProcessId,
         client: &str,
@@ -1233,7 +1430,7 @@ impl Router {
 
         // Look up the owner and type of this object in the state tree.
         let (target_pid, obj_type) = match self.state.get(&qid) {
-            Some(obj) => (obj.data, obj.kind.as_type().map(|s| s.to_owned())),
+            Some(obj) => (obj.owner, obj.kind.as_type().map(|s| s.to_owned())),
             None => {
                 tracing::warn!(
                     "handle_event: {qid} not in state tree (event={} from={client})",
@@ -1305,7 +1502,7 @@ impl Router {
     ///
     /// Looks up the pending ACK by (from, event_type, seq), remaps back
     /// to the original sender's sequence number, and forwards.
-    async fn handle_ack(&mut self, from: ProcessId, kind: &EventKind, seq: u64, props: &[Prop]) {
+    fn handle_ack(&mut self, from: ProcessId, kind: &EventKind, seq: u64, props: &[Prop]) {
         let event_type = kind.as_str().to_owned();
         let pending = self.pending_acks.remove(&(from, event_type.clone(), seq));
 
@@ -1361,11 +1558,8 @@ impl Router {
 
         let obj = self.state.get(&qid)?;
 
-        let obj_type = match &obj.kind {
-            ObjectKind::Type(t) => t.as_str(),
-            _ => return None,
-        };
-        let owner_pid = obj.data;
+        let obj_type = obj.kind.as_type()?;
+        let owner_pid = obj.owner;
 
         let target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
 
@@ -1375,7 +1569,7 @@ impl Router {
         Some((target_pid, dest_client, dequalified_target))
     }
 
-    async fn handle_request(
+    fn handle_request(
         &mut self,
         from: ProcessId,
         client: &str,
@@ -1387,6 +1581,7 @@ impl Router {
         let Some((target_pid, _, dequalified_target)) =
             self.resolve_dot_target(from, client, kind_name, target)
         else {
+            self.send_request_error(from, kind_name, seq);
             return;
         };
 
@@ -1409,11 +1604,24 @@ impl Router {
         );
     }
 
+    /// Answer a request that nobody can handle, so that the sender isn't left waiting.
+    fn send_request_error(&self, to: ProcessId, kind_name: &str, seq: u64) {
+        self.send_to(
+            to,
+            WriteMsg::Byo(Arc::new(vec![Command::Response {
+                kind: ResponseKind::Other(ByteStr::from(kind_name)),
+                seq,
+                props: vec![Prop::val("error", "unhandled")],
+                body: None,
+            }])),
+        );
+    }
+
     /// Route a standalone message to the appropriate handler.
     ///
     /// Like request routing but fire-and-forget: no seq remapping, no
     /// pending response tracking. Uses the same 3-tier handler resolution.
-    async fn handle_message(
+    fn handle_message(
         &mut self,
         from: ProcessId,
         client: &str,
@@ -1443,7 +1651,7 @@ impl Router {
     ///
     /// Same pattern as ACK routing: look up pending response, remap seq,
     /// forward to original sender.
-    async fn handle_response(
+    fn handle_response(
         &mut self,
         from: ProcessId,
         kind_name: &str,
@@ -1470,709 +1678,9 @@ impl Router {
         self.send_to(pending.sender, WriteMsg::Byo(Arc::new(response_cmds)));
     }
 
-    /// Resync an observer by replaying the full projected state tree.
-    ///
-    /// Called when an observer's subscription set changes (observe/unobserve).
-    /// Since `+` is idempotent, a full replay is lossless.
-    async fn resync_observer(&self, pid: ProcessId) {
-        let types = match self.observer_types.get(&pid) {
-            Some(t) => t,
-            None => return,
-        };
-        let replay_cmds = crate::state::project_tree(&self.state, types);
-        if !replay_cmds.is_empty() {
-            self.send_to(pid, WriteMsg::Byo(Arc::new(replay_cmds)));
-        }
-    }
-
-    /// Handle a `.expand` response from a daemon.
-    async fn handle_expand_response(
-        &mut self,
-        from: ProcessId,
-        client: &str,
-        seq: u64,
-        body: &Option<Vec<Command>>,
-    ) {
-        // Look up the current depth of this expansion before recording.
-        let Some((source_qid, current_depth)) = self
-            .pending_batches
-            .iter()
-            .flat_map(|b| b.pending_expands.iter())
-            .find(|e| e.subscriber == from && e.seq == seq)
-            .map(|e| (e.qid.clone(), e.depth))
-        else {
-            // The batch is gone, e.g. the app disconnected in the meantime.
-            tracing::debug!("{client}: .expand {seq} matches no pending expansion");
-            return;
-        };
-
-        // Record qualified commands if body is present. The body from the
-        // parser contains just the inner commands (no wrapping Push/Pop).
-        if let Some(body_cmds) = body {
-            let mut body_cmds = body_cmds.clone();
-            let mut anonymous_count = 0;
-            for cmd in &mut body_cmds {
-                if let Command::Upsert { id, .. } = cmd
-                    && *id == ANON
-                {
-                    *id = anonymous_expansion_id(&source_qid, anonymous_count).into();
-                    anonymous_count += 1;
-                }
-            }
-            let qualified_cmds = crate::batch::qualify_commands(&body_cmds, client);
-
-            // Scan for nested daemon-owned types within the expansion.
-            if current_depth < crate::batch::MAX_EXPANSION_DEPTH {
-                self.trigger_nested_expansions(from, seq, &body_cmds, client, current_depth)
-                    .await;
-            } else {
-                tracing::warn!(
-                    "expansion depth limit reached ({}) for {client}",
-                    crate::batch::MAX_EXPANSION_DEPTH
-                );
-            }
-
-            self.record_expansion_output(from, seq, qualified_cmds);
-        }
-        self.complete_expansion(from, seq).await;
-    }
-
-    /// Scan expansion body for nested daemon-owned types and trigger
-    /// additional `?expand` requests.
-    async fn trigger_nested_expansions(
-        &mut self,
-        from: ProcessId,
-        seq: u64,
-        body_cmds: &[Command],
-        daemon_client: &str,
-        current_depth: u32,
-    ) {
-        use crate::id::qualify;
-
-        let mut nested_expands = Vec::new();
-
-        for cmd in body_cmds {
-            if let Command::Upsert { kind, id, props } = cmd
-                && *id != "_"
-                && let Some(&subscriber) = self.claims.get(&**kind)
-            {
-                let qid = QualifiedId::new(daemon_client, id);
-                let expand_seq = self.next_expand_seq(subscriber);
-                let qualified = qualify(daemon_client, id);
-                let kind_val = &**kind;
-                let expand_cmds = byo_vec! {
-                    ?expand {expand_seq} {qualified} kind={kind_val} {..props}
-                };
-
-                nested_expands.push((subscriber, qid, expand_seq, expand_cmds));
-            }
-        }
-
-        if !nested_expands.is_empty() {
-            // Find the batch that owns this expansion.
-            let batch_idx = self
-                .pending_batches
-                .iter()
-                .position(|b| b.has_pending_expand(from, seq));
-
-            if let Some(idx) = batch_idx {
-                for (subscriber, qid, expand_seq, expand_cmds) in nested_expands {
-                    tracing::trace!(
-                        "nested expansion: {qid} (seq={expand_seq}, depth={})",
-                        current_depth + 1
-                    );
-                    self.pending_batches[idx].add_pending_expand(
-                        subscriber,
-                        expand_seq,
-                        qid,
-                        current_depth + 1,
-                    );
-                    self.send_to(subscriber, WriteMsg::Byo(Arc::new(expand_cmds)));
-                }
-            } else {
-                tracing::warn!("nested expansion: batch not found for ({from:?}, seq={seq})");
-            }
-        }
-    }
-
-    /// Update the state tree with expansion objects from a completed batch.
-    ///
-    /// Expansion objects become **children** of the source object in the state
-    /// tree. This means cascade destroy of the source automatically cleans
-    /// up all expansion objects, and the tree relationship itself encodes the
-    /// expansion link (no `expanded_from` field needed).
-    fn update_expansion_state(&mut self, batch: &PendingBatch) {
-        // Sort expansions by depth so parent expansions are processed before
-        // nested child expansions. This ensures parent nodes exist in the state
-        // tree before set_parent is called for child expansion objects.
-        let mut sorted: Vec<_> = batch.expansions.iter().collect();
-        sorted.sort_by_key(|(_, (_, _, _, depth))| *depth);
-
-        for (source_qid_str, (daemon_pid, expansion_cmds, _is_re_expand, _depth)) in sorted {
-            let Some(source_qid) = QualifiedId::parse(source_qid_str) else {
-                continue;
-            };
-
-            let mut parent_stack: Vec<QualifiedId> = Vec::new();
-            let mut last_qid: Option<QualifiedId> = None;
-
-            for cmd in expansion_cmds {
-                match cmd {
-                    Command::Upsert { kind, id, props } => {
-                        if *id == "_" {
-                            continue;
-                        }
-                        // IDs are already qualified (from qualify_and_serialize).
-                        let qid = if id.contains(':') {
-                            QualifiedId::parse(id).unwrap_or_else(|| QualifiedId::new("", id))
-                        } else {
-                            QualifiedId::new("", id)
-                        };
-                        let map = props_to_map(props);
-                        self.state
-                            .upsert(kind.as_ref().into(), &qid, &map, *daemon_pid);
-
-                        // Parent: root-level expansion objects → source object,
-                        // nested → their push parent within the expansion.
-                        if let Some(parent) = parent_stack.last() {
-                            self.state.set_parent(&qid, parent);
-                        } else {
-                            self.state.set_parent(&qid, &source_qid);
-                        }
-
-                        last_qid = Some(qid);
-                    }
-                    Command::Push { slot } => {
-                        if let Some(name) = slot {
-                            // Expansion-side Slot node in the state tree.
-                            // QID format: client:parent_local::name.
-                            let (parent_client, parent_local) = last_qid
-                                .as_ref()
-                                .map(|q| (q.client().to_owned(), q.local_id().to_owned()))
-                                .unwrap_or_default();
-                            let slot_local = format!("{parent_local}::{name}");
-                            let slot_qid = QualifiedId::new(&parent_client, &slot_local);
-                            self.state.upsert(
-                                ObjectKind::Slot,
-                                &slot_qid,
-                                &IndexMap::new(),
-                                *daemon_pid,
-                            );
-                            if let Some(parent) = parent_stack.last() {
-                                self.state.set_parent(&slot_qid, parent);
-                            } else {
-                                self.state.set_parent(&slot_qid, &source_qid);
-                            }
-                            parent_stack.push(slot_qid.clone());
-                            last_qid = Some(slot_qid);
-                        } else if let Some(ref qid) = last_qid {
-                            parent_stack.push(qid.clone());
-                        }
-                    }
-                    Command::Pop => {
-                        parent_stack.pop();
-                        last_qid = parent_stack.last().cloned();
-                    }
-                    Command::Patch { id, props, .. } => {
-                        if let Some(qid) = QualifiedId::parse(id) {
-                            let (set, remove) = props_to_patch(props);
-                            let remove_refs: Vec<&str> =
-                                remove.iter().map(|s| s.as_str()).collect();
-                            self.state.patch(&qid, &set, &remove_refs);
-                        }
-                        last_qid = QualifiedId::parse(id);
-                    }
-                    Command::Destroy { id, .. } => {
-                        if let Some(qid) = QualifiedId::parse(id) {
-                            self.state.destroy(&qid);
-                        }
-                    }
-                    _ => {}
-                }
-            }
-        }
-    }
-
-    /// Reconcile a re-expansion: diff old expansion nodes against new expansion
-    /// and produce minimal delta commands (patches, creates, destroys).
-    ///
-    /// Returns the delta bytes to send to observers.
-    fn reconcile_expansion(
-        &mut self,
-        source_qid: &QualifiedId,
-        daemon_pid: ProcessId,
-        new_expansion_cmds: &[Command],
-    ) -> Vec<Command> {
-        // Collect old expansion objects (all descendants of the source object).
-        let descendants = self.state.descendants_info(source_qid);
-        let old_objects: HashMap<QualifiedId, IndexMap<String, PropValue>> = descendants
-            .iter()
-            .filter_map(|(qid, _, _)| self.state.get(qid).map(|o| (qid.clone(), o.props.clone())))
-            .collect();
-
-        let old_kinds: HashMap<QualifiedId, ObjectKind> = descendants
-            .iter()
-            .map(|(qid, kind, _)| (qid.clone(), kind.clone()))
-            .collect();
-
-        let old_parents: HashMap<QualifiedId, Option<QualifiedId>> = descendants
-            .iter()
-            .filter_map(|(qid, _, _)| self.state.get(qid).map(|o| (qid.clone(), o.parent.clone())))
-            .collect();
-
-        let mut delta: Vec<Command> = Vec::new();
-        let mut seen_qids: std::collections::HashSet<QualifiedId> =
-            std::collections::HashSet::new();
-        let mut parent_stack: Vec<QualifiedId> = Vec::new();
-        let mut last_qid: Option<QualifiedId> = None;
-
-        for cmd in new_expansion_cmds {
-            match cmd {
-                Command::Upsert { kind, id, props } => {
-                    if *id == "_" {
-                        continue;
-                    }
-                    let qid = if id.contains(':') {
-                        QualifiedId::parse(id).unwrap_or_else(|| QualifiedId::new("", id))
-                    } else {
-                        QualifiedId::new("", id)
-                    };
-
-                    seen_qids.insert(qid.clone());
-
-                    // If this object is a claimed type with a separate expansion,
-                    // protect all its state-tree descendants from being destroyed
-                    // by this reconciliation — they belong to a nested expansion.
-                    if self.claims.contains_key(kind.as_ref()) {
-                        for (desc_qid, _, _) in self.state.descendants_info(&qid) {
-                            seen_qids.insert(desc_qid);
-                        }
-                    }
-
-                    let new_props = props_to_map(props);
-                    let mut slot_inlined = false;
-
-                    if let Some(old_props) = old_objects.get(&qid) {
-                        // Determine the new parent for this object.
-                        let new_parent = parent_stack
-                            .last()
-                            .cloned()
-                            .unwrap_or_else(|| source_qid.clone());
-                        let old_parent = old_parents.get(&qid).and_then(|p| p.as_ref());
-                        let raw_parent_changed = old_parent != Some(&new_parent);
-
-                        // Follow slot_ref links when computing parent change.
-                        // If the old parent is a SlotContent node linked to a Slot
-                        // whose parent matches the new parent, the object didn't
-                        // actually move — the difference is just an artifact of slot
-                        // inlining in effective_cmds vs. the SlotContent parent in
-                        // the state tree. We must also preserve the state tree parent
-                        // (keep it under SlotContent) so that collect_prior_slots
-                        // can find it on subsequent re-expansions.
-                        if raw_parent_changed
-                            && let Some(old_p) = old_parent
-                            && let Some(old_parent_obj) = self.state.get(old_p)
-                            && old_parent_obj.kind == ObjectKind::SlotContent
-                            && let Some(slot_qid) = old_parent_obj.slot_ref.as_ref()
-                            && let Some(slot_obj) = self.state.get(slot_qid)
-                            && slot_obj.kind == ObjectKind::Slot
-                            && slot_obj.parent.as_ref() == Some(&new_parent)
-                        {
-                            slot_inlined = true;
-                        }
-
-                        let parent_changed = raw_parent_changed && !slot_inlined;
-
-                        if parent_changed {
-                            // Parent changed — emit destroy+create (compositor
-                            // can't reparent via patch).
-                            delta.push(Command::Destroy {
-                                kind: kind.clone(),
-                                id: ByteStr::from(qid.to_string()),
-                            });
-                            delta.push(Command::Upsert {
-                                kind: kind.clone(),
-                                id: ByteStr::from(qid.to_string()),
-                                props: props.clone(),
-                            });
-                        } else {
-                            // Same parent — compute prop delta.
-                            let mut delta_props: Vec<Prop> = Vec::new();
-
-                            for (key, new_val) in &new_props {
-                                if old_props.get(key) != Some(new_val) {
-                                    match new_val {
-                                        PropValue::Str(s) => {
-                                            delta_props.push(Prop::val(key.as_str(), s.as_str()));
-                                        }
-                                        PropValue::Flag => {
-                                            delta_props.push(Prop::flag(key.as_str()));
-                                        }
-                                    }
-                                }
-                            }
-
-                            for key in old_props.keys() {
-                                if !new_props.contains_key(key) {
-                                    delta_props.push(Prop::remove(key.as_str()));
-                                }
-                            }
-
-                            if !delta_props.is_empty() {
-                                delta.push(Command::Patch {
-                                    kind: kind.clone(),
-                                    id: ByteStr::from(qid.to_string()),
-                                    props: delta_props,
-                                });
-                            }
-                        }
-                    } else {
-                        // New object — emit create.
-                        delta.push(Command::Upsert {
-                            kind: kind.clone(),
-                            id: ByteStr::from(qid.to_string()),
-                            props: props.clone(),
-                        });
-                    }
-
-                    // Update state tree.
-                    self.state
-                        .upsert(kind.as_ref().into(), &qid, &new_props, daemon_pid);
-                    // When parent difference is due to slot inlining, keep the
-                    // state tree parent under the SlotContent node so that
-                    // collect_prior_slots can find it on subsequent re-expansions.
-                    if !slot_inlined {
-                        if let Some(parent) = parent_stack.last() {
-                            self.state.set_parent(&qid, parent);
-                        } else {
-                            self.state.set_parent(&qid, source_qid);
-                        }
-                    }
-
-                    last_qid = Some(qid);
-                }
-                Command::Push { slot } => {
-                    if let Some(name) = slot {
-                        // Expansion-side Slot node in state tree.
-                        // QID format: client:parent_local::name.
-                        let (parent_client, parent_local) = last_qid
-                            .as_ref()
-                            .map(|q| (q.client().to_owned(), q.local_id().to_owned()))
-                            .unwrap_or_default();
-                        let slot_local = format!("{parent_local}::{name}");
-                        let slot_qid = QualifiedId::new(&parent_client, &slot_local);
-                        seen_qids.insert(slot_qid.clone());
-                        self.state.upsert(
-                            ObjectKind::Slot,
-                            &slot_qid,
-                            &IndexMap::new(),
-                            daemon_pid,
-                        );
-                        if let Some(parent) = parent_stack.last() {
-                            self.state.set_parent(&slot_qid, parent);
-                        } else {
-                            self.state.set_parent(&slot_qid, source_qid);
-                        }
-                        parent_stack.push(slot_qid.clone());
-                        last_qid = Some(slot_qid);
-                    } else if let Some(ref qid) = last_qid {
-                        parent_stack.push(qid.clone());
-                    }
-                }
-                Command::Pop => {
-                    parent_stack.pop();
-                    last_qid = parent_stack.last().cloned();
-                }
-                _ => {}
-            }
-        }
-
-        // Preserve SlotContent and Slot nodes — these are not present in
-        // effective_cmds (they get inlined by slot substitution) but must
-        // survive reconciliation so that future re-expansions and
-        // link_slot_refs can find them.
-        for (qid, kind) in &old_kinds {
-            if matches!(kind, ObjectKind::SlotContent | ObjectKind::Slot) {
-                seen_qids.insert(qid.clone());
-            }
-        }
-
-        // Emit destroys for objects that are in old but not in new.
-        for qid in old_objects.keys() {
-            if !seen_qids.contains(qid) {
-                if let Some(kind) = old_kinds.get(qid) {
-                    delta.push(Command::Destroy {
-                        kind: ByteStr::from(kind.to_string()),
-                        id: ByteStr::from(qid.to_string()),
-                    });
-                }
-                self.state.destroy(qid);
-            }
-        }
-
-        delta
-    }
-
-    /// Link `SlotContent` ↔ `Slot` cross-references for a source object.
-    ///
-    /// After expansion state is written, this finds `SlotContent` children
-    /// (app-side) and `Slot` descendants (expansion-side) of the source
-    /// object and sets `slot_ref` on each to point to its counterpart.
-    /// Matching is by bare slot name (the part after `::` in the local ID).
-    fn link_slot_refs(&mut self, source_qid: &QualifiedId) {
-        let descendants = self.state.descendants_info(source_qid);
-
-        // Collect SlotContent and Slot QIDs, extracting slot names.
-        let mut content_by_name: HashMap<&str, QualifiedId> = HashMap::new();
-        let mut slot_by_name: HashMap<&str, QualifiedId> = HashMap::new();
-
-        // We need stable references to the QIDs, so collect into a vec first.
-        let slot_qids: Vec<(QualifiedId, ObjectKind)> = descendants
-            .iter()
-            .filter(|(_, kind, _)| matches!(kind, ObjectKind::SlotContent | ObjectKind::Slot))
-            .map(|(qid, kind, _)| (qid.clone(), kind.clone()))
-            .collect();
-
-        for (qid, kind) in &slot_qids {
-            let local = qid.local_id();
-            let Some(sep_pos) = local.rfind("::") else {
-                continue;
-            };
-            let name = &local[sep_pos + 2..];
-            match kind {
-                ObjectKind::SlotContent => {
-                    content_by_name.insert(name, qid.clone());
-                }
-                ObjectKind::Slot => {
-                    slot_by_name.insert(name, qid.clone());
-                }
-                _ => {}
-            }
-        }
-
-        // Set bidirectional slot_ref for matching pairs.
-        for (name, content_qid) in &content_by_name {
-            if let Some(slot_qid) = slot_by_name.get(name) {
-                self.state.set_slot_ref(content_qid, slot_qid);
-                self.state.set_slot_ref(slot_qid, content_qid);
-            }
-        }
-    }
-
-    /// Handle cascade destroys for claimed-type objects.
-    ///
-    /// Since expansion objects are children of the source object in the state
-    /// tree, destroying the source cascades to all expansion objects
-    /// automatically. We just need to:
-    /// 1. Collect descendant info for compositor destroy commands and daemon notifications
-    /// 2. Emit `-kind qid` for direct expansion children (compositor cascades the rest)
-    /// 3. Notify owning daemons about destroyed objects
-    /// 4. Destroy the source object (cascades to all children)
-    async fn handle_cascade_destroys(
-        &mut self,
-        claimed_destroys: &[QualifiedId],
-        rewritten: &mut Vec<Command>,
-    ) {
-        for source_qid in claimed_destroys {
-            // Collect info about all descendants before destroying.
-            let all_descendants = self.state.descendants_info(source_qid);
-
-            // Emit destroy commands for direct children only — compositor
-            // cascades the rest via its own tree semantics.
-            if let Some(source) = self.state.get(source_qid) {
-                for child_qid in source.children.clone() {
-                    if let Some(child) = self.state.get(&child_qid) {
-                        rewritten.push(Command::Destroy {
-                            kind: ByteStr::from(child.kind.to_string()),
-                            id: ByteStr::from(child_qid.to_string()),
-                        });
-                    }
-                }
-            }
-
-            // Group all destroyed descendants by owner daemon and notify.
-            let mut daemon_notifications: HashMap<ProcessId, Vec<Command>> = HashMap::new();
-            for (qid, kind, owner) in &all_descendants {
-                let cmds = daemon_notifications.entry(*owner).or_default();
-                cmds.push(Command::Destroy {
-                    kind: ByteStr::from(kind.to_string()),
-                    id: ByteStr::from(qid.to_string()),
-                });
-            }
-
-            for (daemon_pid, notification_cmds) in daemon_notifications {
-                self.send_to(daemon_pid, WriteMsg::Byo(Arc::new(notification_cmds)));
-            }
-
-            // Destroy the source object — cascades to all children/expansion objects.
-            self.state.destroy(source_qid);
-        }
-    }
-
-    /// Complete an expansion when a `.expand` response is received from a daemon.
-    ///
-    /// Matches the response to a specific pending batch by (subscriber, seq).
-    /// For re-expansions (patch on claimed type), performs reconciliation
-    /// to emit minimal diffs.
-    async fn complete_expansion(&mut self, from: ProcessId, seq: u64) {
-        let batch_idx = self
-            .pending_batches
-            .iter()
-            .position(|b| b.has_pending_expand(from, seq));
-
-        let Some(idx) = batch_idx else {
-            return;
-        };
-
-        let batch = &mut self.pending_batches[idx];
-        // Complete the specific expand and get the QID back.
-        // Expansion bytes are recorded separately via record_expansion_output.
-        batch.complete_expand(from, seq);
-
-        if batch.is_ready() {
-            let batch = self.pending_batches.remove(idx);
-            self.finish_batch(batch).await;
-        }
-    }
-
-    /// Rewrite and flush a batch whose expansions have all been resolved, then
-    /// release the output that was held back behind it.
-    async fn finish_batch(&mut self, batch: PendingBatch) {
-        let is_replay = batch.is_replay;
-
-        // Debug: log expansion keys before rewrite
-        tracing::trace!(
-            "batch ready — {} expansions: [{}]",
-            batch.expansions.len(),
-            batch
-                .expansions
-                .keys()
-                .cloned()
-                .collect::<Vec<_>>()
-                .join(", ")
-        );
-
-        // Reconcile re-expansions using the per-expansion flag.
-        // For re-expansions, substitute slot contents (batch + prior state)
-        // into the daemon's expansion before reconciling.
-        let mut reconciliation_cmds: Vec<Command> = Vec::new();
-        for (source_qid_str, (daemon_pid, expansion_cmds, is_re_expand, _depth)) in
-            &batch.expansions
-        {
-            if *is_re_expand && let Some(source_qid) = QualifiedId::parse(source_qid_str) {
-                // Collect slot contents from the batch's @ children
-                let batch_slots = batch.collect_patch_slots(source_qid_str);
-                // Collect prior slot contents from the state tree
-                let prior_slots = crate::state::collect_prior_slots(&self.state, &source_qid);
-                // Merge: batch overrides prior, unmentioned fall back to prior
-                let merged = crate::batch::merge_slots(batch_slots, Some(prior_slots));
-                // Substitute slots into the expansion
-                let effective_cmds = if merged.is_empty() {
-                    expansion_cmds.clone()
-                } else {
-                    crate::batch::substitute_slots(expansion_cmds, &merged)
-                };
-                let delta = self.reconcile_expansion(&source_qid, *daemon_pid, &effective_cmds);
-                reconciliation_cmds.extend(delta);
-            }
-        }
-
-        let (mut rewritten, claimed_destroys) = batch.rewrite(&batch.claims);
-
-        // Handle cascade destroys BEFORE updating expansion state so that
-        // old expansion children are cleaned up before new ones are added.
-        self.handle_cascade_destroys(&claimed_destroys, &mut rewritten)
-            .await;
-
-        // Update state tree with expansion nodes (for initial expansions).
-        self.update_expansion_state(&batch);
-
-        // Link SlotContent ↔ Slot cross-references for all expansions.
-        for source_qid_str in batch.expansions.keys() {
-            if let Some(source_qid) = QualifiedId::parse(source_qid_str) {
-                self.link_slot_refs(&source_qid);
-            }
-        }
-
-        // Append reconciliation output.
-        rewritten.extend(reconciliation_cmds);
-
-        let process_id = batch.from;
-
-        if is_replay {
-            // Replay batch (from #claim): no original commands to rewrite.
-            // The expansion views are now in the state tree — resync all
-            // observers so they receive the expanded content.
-            let observer_pids: Vec<_> = self.observer_types.keys().copied().collect();
-            for pid in observer_pids {
-                self.resync_observer(pid).await;
-            }
-        } else {
-            // Normal batch: forward rewritten output to observers.
-            self.forward_to_observers(&rewritten, process_id).await;
-
-            // Unblock the process output queue and flush.
-            if let Some(queue) = self.output_queues.get_mut(&process_id) {
-                queue.unblock();
-                let queued = queue.drain();
-                for msg in queued {
-                    Box::pin(self.handle(msg)).await;
-                }
-            }
-        }
-    }
-
-    /// Record a daemon's expansion output for a pending batch.
-    pub fn record_expansion_output(&mut self, from: ProcessId, seq: u64, commands: Vec<Command>) {
-        let batch = self
-            .pending_batches
-            .iter_mut()
-            .find(|b| b.has_pending_expand(from, seq));
-
-        if let Some(batch) = batch {
-            // Find the QID, is_re_expand flag, and depth associated with this (from, seq) pair.
-            let expand_info = batch
-                .pending_expands
-                .iter()
-                .find(|e| e.subscriber == from && e.seq == seq)
-                .map(|e| (e.qid.clone(), e.is_re_expand, e.depth));
-
-            if let Some((ref qid, is_re_expand, depth)) = expand_info {
-                tracing::trace!(
-                    "recording expansion for {qid} (re_expand={is_re_expand}, depth={depth})"
-                );
-                batch.record_expansion(qid, from, commands, is_re_expand, depth);
-            }
-        }
-    }
-
-    /// Forward rewritten commands to all observers, filtered per observer's
-    /// type subscriptions.
-    async fn forward_to_observers(&self, commands: &[Command], _from: ProcessId) {
-        // Collect unique observer PIDs.
-        let mut targets: Vec<ProcessId> = Vec::new();
-        for observers in self.observers.values() {
-            for &pid in observers {
-                if !targets.contains(&pid) {
-                    targets.push(pid);
-                }
-            }
-        }
-
-        if targets.is_empty() {
-            return;
-        }
-
-        for target in targets {
-            let projected = if let Some(types) = self.observer_types.get(&target) {
-                project_commands(commands, types, &self.state)
-            } else {
-                // No type filter — send everything.
-                commands.to_vec()
-            };
-            if !projected.is_empty() {
-                self.send_to(target, WriteMsg::Byo(Arc::new(projected)));
-            }
+    fn send_commands(&self, target: ProcessId, commands: Vec<Command>) {
+        if !commands.is_empty() {
+            self.send_to(target, WriteMsg::Byo(Arc::new(commands)));
         }
     }
 
@@ -2217,1436 +1725,63 @@ impl Router {
     }
 }
 
-/// Project a sequence of commands through a type filter, keeping only
-/// observed types and re-parenting observed children of non-observed objects.
-///
-/// Uses the state tree for ancestor lookup when a non-observed object at the
-/// top level (outside any observed context) has observed children that need
-/// to be placed under their nearest observed ancestor.
-fn project_commands(
-    commands: &[Command],
-    observed_types: &HashSet<String>,
-    state: &ObjectTree,
-) -> Vec<Command> {
-    let mut out = Vec::new();
-    let mut i = 0;
-    project_at_level(commands, observed_types, state, &mut i, &mut out, false);
-    out
+/// An expansion to request.
+struct Planned {
+    daemon: ProcessId,
+    source: QualifiedId,
+    kind: String,
+    props: Props,
+    /// The object takes the place of an earlier one with the same ID.
+    replaced: bool,
 }
 
-/// Recursive helper for `project_commands`. Processes commands at the current
-/// nesting level (delimited by Push/Pop).
-///
-/// `in_observed_context` is true when we're inside the children block of an
-/// observed object — in that case, flattening non-observed objects is safe because
-/// the children naturally end up under the observed parent. When false (top
-/// level), non-observed objects with observed children need state-tree lookup
-/// to find the correct observed ancestor to wrap them under.
-fn project_at_level(
-    commands: &[Command],
-    observed_types: &HashSet<String>,
-    state: &ObjectTree,
-    i: &mut usize,
-    out: &mut Vec<Command>,
-    in_observed_context: bool,
-) {
-    while *i < commands.len() {
-        match &commands[*i] {
-            Command::Upsert { kind, id, props } => {
-                let is_observed = observed_types.contains(&**kind);
-                *i += 1;
+/// Take the next ID from a counter, skipping 0.
+fn allocate(next: &mut u32) -> u32 {
+    let id = *next;
+    *next = next.wrapping_add(1).max(1);
+    id
+}
 
-                let has_children =
-                    *i < commands.len() && matches!(commands[*i], Command::Push { .. });
-
-                if has_children {
-                    *i += 1; // consume Push
-
-                    if is_observed {
-                        let child_cmds = collect_children(commands, observed_types, state, i);
-                        out.push(Command::Upsert {
-                            kind: kind.clone(),
-                            id: id.clone(),
-                            props: props.clone(),
-                        });
-                        if !child_cmds.is_empty() {
-                            out.push(Command::Push { slot: None });
-                            out.extend(child_cmds);
-                            out.push(Command::Pop);
-                        }
-                    } else if in_observed_context {
-                        // Inside an observed parent — flatten children here.
-                        project_at_level(commands, observed_types, state, i, out, true);
-                    } else {
-                        // Top level, non-observed object — wrap children under
-                        // nearest observed ancestor from the state tree.
-                        project_under_ancestor(commands, observed_types, state, i, out, id);
-                    }
-                } else if is_observed {
-                    out.push(Command::Upsert {
-                        kind: kind.clone(),
-                        id: id.clone(),
-                        props: props.clone(),
-                    });
+/// The images referred to in props.
+fn images_in(props: &Props) -> HashSet<u32> {
+    let mut ids = HashSet::new();
+    for value in props.values() {
+        if let PropValue::Str(value) = value {
+            byo::vars::replace(value, |var| {
+                if var.name == "img" {
+                    let entries = byo::vars::parse_img_args(var.args).unwrap_or_default();
+                    ids.extend(entries.iter().map(|e| e.id));
                 }
-            }
-            Command::Destroy { kind, id } => {
-                if observed_types.contains(&**kind) {
-                    out.push(Command::Destroy {
-                        kind: kind.clone(),
-                        id: id.clone(),
-                    });
-                } else {
-                    // Non-observed type destroyed — emit destroys for any
-                    // observed descendants so the observer can clean up.
-                    emit_observed_descendant_destroys(state, id, observed_types, out);
-                }
-                *i += 1;
-            }
-            Command::Patch { kind, id, props } => {
-                let is_observed = observed_types.contains(&**kind);
-                *i += 1;
-
-                let has_children =
-                    *i < commands.len() && matches!(commands[*i], Command::Push { .. });
-
-                if has_children {
-                    *i += 1; // consume Push
-
-                    if is_observed {
-                        let child_cmds = collect_children(commands, observed_types, state, i);
-                        out.push(Command::Patch {
-                            kind: kind.clone(),
-                            id: id.clone(),
-                            props: props.clone(),
-                        });
-                        if !child_cmds.is_empty() {
-                            out.push(Command::Push { slot: None });
-                            out.extend(child_cmds);
-                            out.push(Command::Pop);
-                        }
-                    } else if in_observed_context {
-                        project_at_level(commands, observed_types, state, i, out, true);
-                    } else {
-                        project_under_ancestor(commands, observed_types, state, i, out, id);
-                    }
-                } else if is_observed {
-                    out.push(Command::Patch {
-                        kind: kind.clone(),
-                        id: id.clone(),
-                        props: props.clone(),
-                    });
-                }
-            }
-            Command::Pop => {
-                *i += 1;
-                return; // End of current level
-            }
-            _ => {
-                *i += 1;
-            }
-        }
-    }
-}
-
-/// Recurse into children, returning the projected commands (empty if nothing observed).
-fn collect_children(
-    commands: &[Command],
-    observed_types: &HashSet<String>,
-    state: &ObjectTree,
-    i: &mut usize,
-) -> Vec<Command> {
-    let mut child_cmds = Vec::new();
-    project_at_level(commands, observed_types, state, i, &mut child_cmds, true);
-    child_cmds
-}
-
-/// Project children of a non-observed object, wrapping them under the object's
-/// nearest observed ancestor from the state tree.
-///
-/// If no observed ancestor exists, children are emitted at the top level.
-fn project_under_ancestor(
-    commands: &[Command],
-    observed_types: &HashSet<String>,
-    state: &ObjectTree,
-    i: &mut usize,
-    out: &mut Vec<Command>,
-    id: &str,
-) {
-    // Look up the nearest observed ancestor in the state tree.
-    let ancestor = QualifiedId::parse(id)
-        .and_then(|qid| crate::state::nearest_observed_ancestor(state, &qid, observed_types));
-
-    if let Some(ref ancestor_qid) = ancestor
-        && let Some(ancestor_obj) = state.get(ancestor_qid)
-    {
-        // Wrap children under `@ancestorKind ancestorQid { ... }`.
-        let child_cmds = collect_children(commands, observed_types, state, i);
-
-        if !child_cmds.is_empty() {
-            let ancestor_kind = ancestor_obj.kind.as_type().unwrap_or("_slot");
-            out.push(Command::Patch {
-                kind: ByteStr::from(ancestor_kind),
-                id: ByteStr::from(ancestor_qid.to_string()),
-                props: vec![],
-            });
-            out.push(Command::Push { slot: None });
-            out.extend(child_cmds);
-            out.push(Command::Pop);
-        }
-    } else {
-        // No observed ancestor — emit children at top level.
-        project_at_level(commands, observed_types, state, i, out, false);
-    }
-}
-
-/// Emit `-kind qid` for each observed descendant of a non-observed destroyed
-/// object, deepest-first so the observer can cascade correctly.
-fn emit_observed_descendant_destroys(
-    state: &ObjectTree,
-    id: &str,
-    observed_types: &HashSet<String>,
-    out: &mut Vec<Command>,
-) {
-    let Some(qid) = QualifiedId::parse(id) else {
-        return;
-    };
-    let descendants = state.descendants_info(&qid);
-    // descendants_info returns pre-order (parent before child).
-    // Reverse to get deepest-first for destroy ordering.
-    for (desc_qid, kind, _owner) in descendants.iter().rev() {
-        if let Some(kind_str) = kind.as_type()
-            && observed_types.contains(kind_str)
-        {
-            out.push(Command::Destroy {
-                kind: ByteStr::from(kind_str),
-                id: ByteStr::from(desc_qid.to_string()),
-            });
-        }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-    use byo::assert::assert_eq_bytes;
-    use byo::protocol::Prop;
-
-    fn cmds_to_bytes(cmds: &[Command]) -> Vec<u8> {
-        let mut buf = Vec::new();
-        let mut em = byo::emitter::Emitter::new(&mut buf);
-        let _ = em.commands(cmds);
-        buf
-    }
-
-    fn parse(input: &str) -> Vec<Command> {
-        byo::parser::parse(input).unwrap()
-    }
-
-    #[test]
-    fn project_all_types_observed() {
-        let state = ObjectTree::new();
-        let commands = parse("+view app:root { +text app:label content=Hello }");
-        let types: HashSet<String> = ["view", "text"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            r#"+view app:root { +text app:label content=Hello }"#,
-        );
-    }
-
-    #[test]
-    fn project_skip_unobserved_leaf() {
-        let state = ObjectTree::new();
-        let commands =
-            parse("+view app:root { +text app:label content=Hello +image app:bg src=bg.png }");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(&cmds_to_bytes(&result), "+view app:root");
-    }
-
-    #[test]
-    fn project_flatten_children() {
-        let state = ObjectTree::new();
-        // root (view) → container (panel, not observed) → child (view, observed)
-        let commands =
-            parse("+view app:root { +panel app:container { +view app:child class=inner } }");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "+view app:root { +view app:child class=inner }",
-        );
-    }
-
-    #[test]
-    fn project_destroy_observed() {
-        let state = ObjectTree::new();
-        let commands = parse("-view app:sidebar -text app:label");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(&cmds_to_bytes(&result), "-view app:sidebar");
-    }
-
-    #[test]
-    fn project_patch_observed() {
-        let state = ObjectTree::new();
-        let commands = parse("@view app:sidebar hidden @text app:label content=New");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(&cmds_to_bytes(&result), "@view app:sidebar hidden");
-    }
-
-    #[test]
-    fn project_empty_filter() {
-        let state = ObjectTree::new();
-        let commands = parse("+view app:root { +text app:label content=Hello }");
-        let types: HashSet<String> = HashSet::new();
-        let result = project_commands(&commands, &types, &state);
-        assert!(result.is_empty(), "expected empty, got: {result:?}");
-    }
-
-    #[test]
-    fn project_deeply_nested_flatten() {
-        let state = ObjectTree::new();
-        // a (view) → b (panel) → c (panel) → d (view)
-        // With only view observed, d should be re-parented under a.
-        let commands = parse("+view a { +panel b { +panel c { +view d } } }");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(&cmds_to_bytes(&result), "+view a { +view d }");
-    }
-
-    #[test]
-    fn project_patch_with_children() {
-        let state = ObjectTree::new();
-        let commands = parse("@view app:root { +text app:label content=Hello +view app:child }");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "@view app:root { +view app:child }",
-        );
-    }
-
-    #[test]
-    fn project_top_level_unobserved_wraps_under_ancestor() {
-        // State tree: app:root (view) → app:container (panel)
-        // Batch: @panel app:container { +view app:child class=inner }
-        // Observer observes [view]. Panel is not observed and is at the
-        // top level of the batch. The projection should wrap children
-        // under the nearest observed ancestor from the state tree.
-        use crate::process::ProcessId;
-
-        let mut state = ObjectTree::new();
-        let root_qid = QualifiedId::new("app", "root");
-        let container_qid = QualifiedId::new("app", "container");
-        state.upsert("view".into(), &root_qid, &IndexMap::new(), ProcessId(1));
-        state.upsert(
-            "panel".into(),
-            &container_qid,
-            &IndexMap::new(),
-            ProcessId(1),
-        );
-        state.set_parent(&container_qid, &root_qid);
-
-        let commands = parse("@panel app:container { +view app:child class=inner }");
-        let types: HashSet<String> = ["view"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(
-            &cmds_to_bytes(&result),
-            "@view app:root { +view app:child class=inner }",
-        );
-    }
-
-    #[test]
-    fn project_destroy_unobserved_emits_descendant_destroys() {
-        // State tree: app:container (panel) → app:child (view) → app:label (text)
-        // Batch: -panel app:container
-        // Observer observes [view, text]. Should emit destroys for observed descendants.
-        use crate::process::ProcessId;
-
-        let mut state = ObjectTree::new();
-        let container = QualifiedId::new("app", "container");
-        let child = QualifiedId::new("app", "child");
-        let label = QualifiedId::new("app", "label");
-        state.upsert("panel".into(), &container, &IndexMap::new(), ProcessId(1));
-        state.upsert("view".into(), &child, &IndexMap::new(), ProcessId(1));
-        state.upsert("text".into(), &label, &IndexMap::new(), ProcessId(1));
-        state.set_parent(&child, &container);
-        state.set_parent(&label, &child);
-
-        let commands = parse("-panel app:container");
-        let types: HashSet<String> = ["view", "text"].iter().map(|s| s.to_string()).collect();
-        let result = project_commands(&commands, &types, &state);
-        assert_eq_bytes(&cmds_to_bytes(&result), "-text app:label -view app:child");
-    }
-
-    #[test]
-    fn props_to_map_basic() {
-        let props = vec![
-            Prop::val("class", "w-64"),
-            Prop::val("order", "0"),
-            Prop::flag("hidden"),
-        ];
-        let map = props_to_map(&props);
-        assert_eq!(map.len(), 3);
-        assert_eq!(map["class"], PropValue::Str("w-64".into()));
-        assert_eq!(map["order"], PropValue::Str("0".into()));
-        assert_eq!(map["hidden"], PropValue::Flag);
-    }
-
-    #[test]
-    fn props_to_patch_basic() {
-        let props = vec![
-            Prop::val("order", "1"),
-            Prop::flag("hidden"),
-            Prop::remove("tooltip"),
-        ];
-        let (set, remove) = props_to_patch(&props);
-        assert_eq!(set.len(), 2);
-        assert_eq!(remove, vec!["tooltip"]);
-    }
-
-    // ── remap_img_vars tests ─────────────────────────────────────
-
-    /// Helper that applies the same remapping logic as `remap_img_vars`
-    /// on a single prop value string, given a local→global ID map.
-    fn remap_value(value: &str, id_map: &HashMap<u32, u32>) -> String {
-        let result = byo::vars::replace(value, |var| {
-            if var.name != "img" {
-                return None;
-            }
-            let entries = byo::vars::parse_img_args(var.args)?;
-            let mut any_changed = false;
-            let remapped: Vec<_> = entries
-                .into_iter()
-                .map(|mut entry| {
-                    if let Some(&global_id) = id_map.get(&entry.id) {
-                        entry.id = global_id;
-                        any_changed = true;
-                    }
-                    entry
-                })
-                .collect();
-            if any_changed {
-                Some(format!("$img({})", byo::vars::format_img_args(&remapped)))
-            } else {
                 None
-            }
-        });
-        result.into_owned()
-    }
-
-    #[test]
-    fn remap_single_img() {
-        let map = HashMap::from([(1, 100)]);
-        assert_eq!(remap_value("$img(1)", &map), "$img(100)");
-    }
-
-    #[test]
-    fn remap_multi_density_img() {
-        let map = HashMap::from([(1, 100), (2, 200)]);
-        assert_eq!(
-            remap_value("$img(1 @1x, 2 @2x)", &map),
-            "$img(100 @1x, 200 @2x)"
-        );
-    }
-
-    #[test]
-    fn remap_partial_match() {
-        // Only image 1 is in the map, image 2 is not
-        let map = HashMap::from([(1, 100)]);
-        assert_eq!(
-            remap_value("$img(1 @1x, 2 @2x)", &map),
-            "$img(100 @1x, 2 @2x)"
-        );
-    }
-
-    #[test]
-    fn remap_no_match_unchanged() {
-        let map = HashMap::from([(99, 999)]);
-        // No mapping for image 1 — should stay unchanged
-        assert_eq!(remap_value("$img(1)", &map), "$img(1)");
-    }
-
-    #[test]
-    fn remap_non_img_var_unchanged() {
-        let map = HashMap::from([(1, 100)]);
-        assert_eq!(remap_value("$env(HOME)", &map), "$env(HOME)");
-    }
-
-    #[test]
-    fn remap_multi_density_with_modifiers() {
-        let map = HashMap::from([(1, 100), (2, 200)]);
-        assert_eq!(
-            remap_value("$img(1@2x dark, 2@1x light)", &map),
-            "$img(100 @2x dark, 200 @1x light)"
-        );
-    }
-
-    #[test]
-    fn remap_embedded_in_prop_value() {
-        let map = HashMap::from([(5, 500)]);
-        assert_eq!(
-            remap_value("url($img(5))/path", &map),
-            "url($img(500))/path"
-        );
-    }
-
-    #[test]
-    fn register_handler() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_handler(pid, "compositor", "view", "measure");
-        assert_eq!(
-            router
-                .handlers
-                .get(&("view".to_owned(), "measure".to_owned())),
-            Some(&pid)
-        );
-    }
-
-    #[test]
-    fn register_handler_rejects_expand() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_handler(pid, "compositor", "button", "expand");
-        assert!(router.handlers.is_empty());
-    }
-
-    #[test]
-    fn unregister_handler() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_handler(pid, "compositor", "view", "measure");
-        router.unregister_handler(pid, "compositor", "view", "measure");
-        assert!(router.handlers.is_empty());
-    }
-
-    #[test]
-    fn unregister_handler_wrong_owner() {
-        let mut router = Router::new();
-        let pid1 = ProcessId(1);
-        let pid2 = ProcessId(2);
-        router.register_handler(pid1, "compositor", "view", "measure");
-        router.unregister_handler(pid2, "other", "view", "measure");
-        // Should not remove since pid2 doesn't own it.
-        assert_eq!(
-            router
-                .handlers
-                .get(&("view".to_owned(), "measure".to_owned())),
-            Some(&pid1)
-        );
-    }
-
-    #[test]
-    fn resolve_handler_direct_match() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        let qid = QualifiedId::parse("app:root").unwrap();
-        // Insert a view object with a child that has handler.
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            ProcessId(2),
-        );
-        let child_qid = QualifiedId::parse("controls:child").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &child_qid,
-            &IndexMap::new(),
-            pid,
-        );
-        router.state.set_parent(&child_qid, &qid);
-        router
-            .handlers
-            .insert(("view".to_owned(), "measure".to_owned()), pid);
-
-        assert_eq!(router.resolve_handler(&qid, "measure"), Some(pid));
-    }
-
-    #[test]
-    fn resolve_handler_no_match() {
-        let mut router = Router::new();
-        let qid = QualifiedId::parse("app:root").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            ProcessId(1),
-        );
-        assert_eq!(router.resolve_handler(&qid, "measure"), None);
-    }
-
-    #[test]
-    fn handler_cleanup_on_disconnect() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_handler(pid, "compositor", "view", "measure");
-        router.register_handler(pid, "compositor", "text", "measure");
-        // Simulate disconnect cleanup.
-        router.handlers.retain(|_, &mut p| p != pid);
-        assert!(router.handlers.is_empty());
-    }
-
-    // ── reconcile_expansion slot parent tests ───────────────────
-
-    /// Build a state tree mimicking a scroll-view with app content in a slot:
-    ///
-    /// ```text
-    /// app:sv                          ← app-owned scroll-view
-    ///   app:sv::_                     ← SlotContent (default slot) [slot_ref → controls:vp::_]
-    ///     app:child                   ← app content inside the slot
-    ///
-    /// controls:sv-root                ← daemon expansion root
-    ///   controls:vp                   ← daemon viewport
-    ///     controls:vp::_              ← Slot placeholder [slot_ref → app:sv::_]
-    /// ```
-    fn setup_scroll_view_state(router: &mut Router) {
-        let app = ProcessId(1);
-        let daemon = ProcessId(2);
-
-        let sv = QualifiedId::parse("app:sv").unwrap();
-        let sv_slot = QualifiedId::parse("app:sv::_").unwrap();
-        let child = QualifiedId::parse("app:child").unwrap();
-        let root = QualifiedId::parse("controls:sv-root").unwrap();
-        let vp = QualifiedId::parse("controls:vp").unwrap();
-        let vp_slot = QualifiedId::parse("controls:vp::_").unwrap();
-
-        // App-side
-        router.state.upsert(
-            ObjectKind::Type("scroll-view".into()),
-            &sv,
-            &IndexMap::new(),
-            app,
-        );
-        router
-            .state
-            .upsert(ObjectKind::SlotContent, &sv_slot, &IndexMap::new(), app);
-        router.state.set_parent(&sv_slot, &sv);
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &child,
-            &IndexMap::new(),
-            app,
-        );
-        router.state.set_parent(&child, &sv_slot);
-
-        // Expansion-side
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &root,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&root, &sv);
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &vp,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&vp, &root);
-        router
-            .state
-            .upsert(ObjectKind::Slot, &vp_slot, &IndexMap::new(), daemon);
-        router.state.set_parent(&vp_slot, &vp);
-
-        // Bidirectional slot_ref links
-        router.state.set_slot_ref(&sv_slot, &vp_slot);
-        router.state.set_slot_ref(&vp_slot, &sv_slot);
-    }
-
-    #[test]
-    fn reconcile_expansion_slot_parent_no_false_destroy() {
-        // When reconciling a re-expansion with slot content inlined,
-        // app content whose old parent is a SlotContent node should NOT
-        // be treated as having changed parents — the SlotContent→Slot
-        // link means it's logically in the same position.
-        let mut router = Router::new();
-        setup_scroll_view_state(&mut router);
-
-        let sv = QualifiedId::parse("app:sv").unwrap();
-        let daemon = ProcessId(2);
-
-        // Effective commands after slot substitution: app:child is now
-        // directly under controls:vp (the slot was inlined).
-        let effective_cmds = parse(
-            "+view controls:sv-root { \
-               +view controls:vp { \
-                 +view app:child \
-               } \
-             }",
-        );
-
-        let delta = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-
-        // The delta should NOT contain a Destroy for app:child.
-        let has_destroy = delta
-            .iter()
-            .any(|cmd| matches!(cmd, Command::Destroy { id, .. } if id.as_ref() == "app:child"));
-        assert!(
-            !has_destroy,
-            "reconcile_expansion should not destroy app:child when its parent \
-             only changed due to slot inlining. Delta: {delta:?}"
-        );
-    }
-
-    #[test]
-    fn reconcile_expansion_slot_parent_preserves_slot_content_node() {
-        // The SlotContent node (app:sv::_) should survive reconciliation
-        // even though it doesn't appear in the effective_cmds (it's been
-        // inlined). It must remain in seen_qids or otherwise be preserved.
-        let mut router = Router::new();
-        setup_scroll_view_state(&mut router);
-
-        let sv = QualifiedId::parse("app:sv").unwrap();
-        let sv_slot = QualifiedId::parse("app:sv::_").unwrap();
-        let daemon = ProcessId(2);
-
-        let effective_cmds = parse(
-            "+view controls:sv-root { \
-               +view controls:vp { \
-                 +view app:child \
-               } \
-             }",
-        );
-
-        let _delta = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-
-        // The SlotContent node should still exist in the state tree.
-        assert!(
-            router.state.get(&sv_slot).is_some(),
-            "SlotContent node app:sv::_ should not be destroyed during reconciliation"
-        );
-    }
-
-    #[test]
-    fn reconcile_expansion_slot_content_parent_stable_across_reexpansions() {
-        // After reconciliation, slot-inlined content must remain parented
-        // under the SlotContent node in the state tree, so that
-        // collect_prior_slots can find it on subsequent re-expansions.
-        let mut router = Router::new();
-        setup_scroll_view_state(&mut router);
-
-        let sv = QualifiedId::parse("app:sv").unwrap();
-        let sv_slot = QualifiedId::parse("app:sv::_").unwrap();
-        let child = QualifiedId::parse("app:child").unwrap();
-        let daemon = ProcessId(2);
-
-        let effective_cmds = parse(
-            "+view controls:sv-root { \
-               +view controls:vp { \
-                 +view app:child \
-               } \
-             }",
-        );
-
-        // First re-expansion.
-        let delta1 = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-        assert!(
-            !delta1
-                .iter()
-                .any(|c| matches!(c, Command::Destroy { id, .. } if id.as_ref() == "app:child")),
-            "first reconciliation should not destroy app:child"
-        );
-
-        // Verify app:child is still parented under SlotContent.
-        let child_obj = router.state.get(&child).expect("app:child should exist");
-        assert_eq!(
-            child_obj.parent.as_ref(),
-            Some(&sv_slot),
-            "app:child should remain parented under SlotContent after reconciliation"
-        );
-
-        // Second re-expansion (simulates another @scroll-view patch).
-        let delta2 = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-        assert!(
-            !delta2
-                .iter()
-                .any(|c| matches!(c, Command::Destroy { id, .. } if id.as_ref() == "app:child")),
-            "second reconciliation should not destroy app:child either. Delta: {delta2:?}"
-        );
-    }
-
-    #[test]
-    fn reconcile_expansion_nested_claimed_type_preserved() {
-        // When a re-expansion contains a claimed type (e.g. +scrollbar inside
-        // scroll-view), the claimed type's expansion children should not be
-        // destroyed — they belong to a separate nested expansion.
-        let mut router = Router::new();
-        setup_scroll_view_state(&mut router);
-
-        let daemon = ProcessId(2);
-        let sv = QualifiedId::parse("app:sv").unwrap();
-
-        // Register "scrollbar" as a claimed type.
-        router.claims.insert("scrollbar".to_owned(), daemon);
-
-        // Add a scrollbar and its expansion children to the state tree
-        // (simulating a previous expansion that created them).
-        let sb = QualifiedId::parse("controls:sv-scrollbar-y").unwrap();
-        let sb_root = QualifiedId::parse("controls:sv-scrollbar-y-root").unwrap();
-        let sb_track = QualifiedId::parse("controls:sv-scrollbar-y-track").unwrap();
-        let sb_thumb = QualifiedId::parse("controls:sv-scrollbar-y-thumb").unwrap();
-
-        router.state.upsert(
-            ObjectKind::Type("scrollbar".into()),
-            &sb,
-            &IndexMap::new(),
-            daemon,
-        );
-        router
-            .state
-            .set_parent(&sb, &QualifiedId::parse("controls:sv-root").unwrap());
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &sb_root,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&sb_root, &sb);
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &sb_track,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&sb_track, &sb_root);
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &sb_thumb,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&sb_thumb, &sb_root);
-
-        // Effective commands after slot substitution: scrollbar appears as
-        // a raw claimed type (its expansion is handled separately).
-        let effective_cmds = parse(
-            "+view controls:sv-root { \
-               +view controls:vp { \
-                 +view app:child \
-               } \
-               +scrollbar controls:sv-scrollbar-y direction=vertical \
-             }",
-        );
-
-        let delta = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-
-        // Scrollbar expansion children should NOT be destroyed.
-        let destroyed_ids: Vec<_> = delta
-            .iter()
-            .filter_map(|cmd| match cmd {
-                Command::Destroy { id, .. } => Some(id.to_string()),
-                _ => None,
-            })
-            .collect();
-        assert!(
-            !destroyed_ids.contains(&"controls:sv-scrollbar-y-root".to_owned()),
-            "scrollbar expansion root should not be destroyed. Destroyed: {destroyed_ids:?}"
-        );
-        assert!(
-            !destroyed_ids.contains(&"controls:sv-scrollbar-y-track".to_owned()),
-            "scrollbar expansion track should not be destroyed. Destroyed: {destroyed_ids:?}"
-        );
-        assert!(
-            !destroyed_ids.contains(&"controls:sv-scrollbar-y-thumb".to_owned()),
-            "scrollbar expansion thumb should not be destroyed. Destroyed: {destroyed_ids:?}"
-        );
-    }
-
-    #[test]
-    fn reconcile_expansion_real_parent_change_still_detected() {
-        // When a daemon object genuinely moves to a different parent
-        // (not due to slot inlining), the parent change should still
-        // be detected and emit destroy+create.
-        let mut router = Router::new();
-        let daemon = ProcessId(2);
-
-        let sv = QualifiedId::parse("app:sv").unwrap();
-        let root = QualifiedId::parse("controls:root").unwrap();
-        let container = QualifiedId::parse("controls:container").unwrap();
-        let item = QualifiedId::parse("controls:item").unwrap();
-
-        router.state.upsert(
-            ObjectKind::Type("scroll-view".into()),
-            &sv,
-            &IndexMap::new(),
-            ProcessId(1),
-        );
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &root,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&root, &sv);
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &container,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&container, &root);
-        // item is currently under container
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &item,
-            &IndexMap::new(),
-            daemon,
-        );
-        router.state.set_parent(&item, &container);
-
-        // New expansion moves item from container to root.
-        let effective_cmds = parse(
-            "+view controls:root { \
-               +view controls:container \
-               +view controls:item \
-             }",
-        );
-
-        let delta = router.reconcile_expansion(&sv, daemon, &effective_cmds);
-
-        // Should detect the real parent change.
-        let has_destroy = delta.iter().any(
-            |cmd| matches!(cmd, Command::Destroy { id, .. } if id.as_ref() == "controls:item"),
-        );
-        assert!(
-            has_destroy,
-            "reconcile_expansion should detect real parent change for controls:item. Delta: {delta:?}"
-        );
-    }
-
-    // ── #tap / #untap registration tests ─────────────────────────
-
-    #[test]
-    fn register_tap() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_tap(pid, "compositor", "view", "scroll");
-        assert_eq!(
-            router.taps.get(&("view".to_owned(), "scroll".to_owned())),
-            Some(&vec![pid])
-        );
-    }
-
-    #[test]
-    fn register_tap_plural() {
-        let mut router = Router::new();
-        let pid1 = ProcessId(1);
-        let pid2 = ProcessId(2);
-        router.register_tap(pid1, "compositor", "view", "scroll");
-        router.register_tap(pid2, "compositor2", "view", "scroll");
-        let tappers = router
-            .taps
-            .get(&("view".to_owned(), "scroll".to_owned()))
-            .unwrap();
-        assert_eq!(tappers.len(), 2);
-        assert!(tappers.contains(&pid1));
-        assert!(tappers.contains(&pid2));
-    }
-
-    #[test]
-    fn register_tap_idempotent() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_tap(pid, "compositor", "view", "scroll");
-        router.register_tap(pid, "compositor", "view", "scroll");
-        assert_eq!(
-            router
-                .taps
-                .get(&("view".to_owned(), "scroll".to_owned()))
-                .unwrap()
-                .len(),
-            1
-        );
-    }
-
-    #[test]
-    fn unregister_tap() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_tap(pid, "compositor", "view", "scroll");
-        router.unregister_tap(pid, "compositor", "view", "scroll");
-        assert!(router.taps.is_empty());
-    }
-
-    #[test]
-    fn unregister_tap_preserves_others() {
-        let mut router = Router::new();
-        let pid1 = ProcessId(1);
-        let pid2 = ProcessId(2);
-        router.register_tap(pid1, "compositor", "view", "scroll");
-        router.register_tap(pid2, "compositor2", "view", "scroll");
-        router.unregister_tap(pid1, "compositor", "view", "scroll");
-        assert_eq!(
-            router.taps.get(&("view".to_owned(), "scroll".to_owned())),
-            Some(&vec![pid2])
-        );
-    }
-
-    #[test]
-    fn tap_cleanup_on_disconnect() {
-        let mut router = Router::new();
-        let pid = ProcessId(1);
-        router.register_tap(pid, "compositor", "view", "scroll");
-        router.register_tap(pid, "compositor", "text", "click");
-        // Simulate disconnect cleanup (same pattern as handle_disconnect).
-        for tappers in router.taps.values_mut() {
-            tappers.retain(|&p| p != pid);
-        }
-        router.taps.retain(|_, v| !v.is_empty());
-        assert!(router.taps.is_empty());
-    }
-
-    // ── #tap fan-out behavior tests ──────────────────────────────
-
-    use crate::channel::tracked_unbounded_channel;
-
-    /// Create a test Process with a channel pair for verifying sends.
-    fn make_test_process(
-        id: ProcessId,
-        name: &str,
-    ) -> (Process, crate::channel::TrackedUnboundedReceiver<WriteMsg>) {
-        let (tx, rx) = tracked_unbounded_channel(format!("test-{name}"), 512, 256);
-        let process = Process {
-            id,
-            name: name.to_owned(),
-            kind: ProcessKind::InProcess,
-            tx,
-        };
-        (process, rx)
-    }
-
-    /// Drain all WriteMsg::Byo commands from a receiver.
-    fn drain_byo(rx: &mut crate::channel::TrackedUnboundedReceiver<WriteMsg>) -> Vec<Vec<Command>> {
-        let mut all = Vec::new();
-        while let Ok(msg) = rx.try_recv() {
-            if let WriteMsg::Byo(cmds) = msg {
-                all.push((*cmds).clone());
-            }
-        }
-        all
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_basic() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(
-                sender,
-                "sender",
-                &EventKind::Scroll,
-                0,
-                "btn",
-                &[Prop::val("delta-y", "-20")],
-            )
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        assert_eq!(msgs.len(), 1, "tapper should receive exactly one tap copy");
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_no_self_send() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-
-        let (p1, mut rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        router.add_process(p1);
-        router.add_process(p2);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        // Sender also taps — should NOT receive its own event.
-        router.register_tap(sender, "sender", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx1);
-        assert!(
-            msgs.is_empty(),
-            "sender should not receive tap copy of its own event"
-        );
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_no_recipient_send() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, mut rx2) = make_test_process(owner, "owner");
-        router.add_process(p1);
-        router.add_process(p2);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        // Owner also taps — should NOT get duplicate.
-        router.register_tap(owner, "owner", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        // Owner gets exactly 1 message (the primary routed event), not 2.
-        let msgs = drain_byo(&mut rx2);
-        assert_eq!(
-            msgs.len(),
-            1,
-            "owner should get primary event only, no tap duplicate"
-        );
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_multiple_tappers() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper_a = ProcessId(3);
-        let tapper_b = ProcessId(4);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper_a, "tapper-a");
-        let (p4, mut rx4) = make_test_process(tapper_b, "tapper-b");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-        router.add_process(p4);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper_a, "tapper-a", "view", "scroll");
-        router.register_tap(tapper_b, "tapper-b", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        assert_eq!(drain_byo(&mut rx3).len(), 1, "tapper_a should receive tap");
-        assert_eq!(drain_byo(&mut rx4).len(), 1, "tapper_b should receive tap");
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_qualified_id() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        let cmds = &msgs[0];
-        // The tap copy should use the qualified ID "sender:btn".
-        match &cmds[0] {
-            Command::Event { id, .. } => {
-                assert_eq!(
-                    id.as_ref(),
-                    "sender:btn",
-                    "tap copy should use qualified ID"
-                );
-            }
-            other => panic!("expected Event, got {other:?}"),
+            });
         }
     }
+    ids
+}
 
-    #[tokio::test]
-    async fn tap_fan_out_has_tap_flag() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
+/// Look up a key in the control data of a kitty graphics payload.
+fn control_value<'a>(payload: &'a [u8], key: &str) -> Option<&'a str> {
+    let end = payload
+        .iter()
+        .position(|b| *b == b';')
+        .unwrap_or(payload.len());
+    std::str::from_utf8(&payload[..end])
+        .ok()?
+        .split(',')
+        .filter_map(|pair| pair.split_once('='))
+        .find(|(k, _)| k.trim() == key)
+        .map(|(_, v)| v.trim())
+}
 
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        let cmds = &msgs[0];
-        match &cmds[0] {
-            Command::Event { props, .. } => {
-                assert!(
-                    props
-                        .iter()
-                        .any(|p| matches!(p, Prop::Boolean { key } if key == "tap")),
-                    "tap copy should contain 'tap' flag prop"
-                );
-            }
-            other => panic!("expected Event, got {other:?}"),
-        }
+/// If a payload deletes all images, the delete mode that does the same for one:
+/// `i` for placements, `I` for the data as well.
+fn delete_all(payload: &[u8]) -> Option<char> {
+    if control_value(payload, "a") != Some("d") {
+        return None;
     }
-
-    #[tokio::test]
-    async fn tap_fan_out_preserves_seq() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 42, "btn", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        match &msgs[0][0] {
-            Command::Event { seq, .. } => {
-                assert_eq!(*seq, 42, "tap copy should preserve original sender's seq");
-            }
-            other => panic!("expected Event, got {other:?}"),
-        }
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_preserves_props() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(
-                sender,
-                "sender",
-                &EventKind::Scroll,
-                0,
-                "btn",
-                &[Prop::val("delta-y", "-20"), Prop::val("scroll-y", "100")],
-            )
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        match &msgs[0][0] {
-            Command::Event { props, .. } => {
-                assert!(
-                    props.iter().any(|p| matches!(p, Prop::Value { key, value } if key == "delta-y" && value == "-20")),
-                    "tap copy should preserve delta-y prop"
-                );
-                assert!(
-                    props.iter().any(|p| matches!(p, Prop::Value { key, value } if key == "scroll-y" && value == "100")),
-                    "tap copy should preserve scroll-y prop"
-                );
-            }
-            other => panic!("expected Event, got {other:?}"),
-        }
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_no_pending_ack() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, _rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "btn", &[])
-            .await;
-
-        // Only the primary routing should have a PendingAck (for owner), not the tapper.
-        let tapper_acks: Vec<_> = router
-            .pending_acks
-            .keys()
-            .filter(|(pid, _, _)| *pid == tapper)
-            .collect();
-        assert!(
-            tapper_acks.is_empty(),
-            "no PendingAck should exist for tapper"
-        );
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_unmatched_type() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        // Object type is "text", but tapper taps "view!scroll".
-        let qid = QualifiedId::parse("sender:label").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("text".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Scroll, 0, "label", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        assert!(
-            msgs.is_empty(),
-            "tapper should not receive event for unmatched type"
-        );
-    }
-
-    #[tokio::test]
-    async fn tap_fan_out_unmatched_event() {
-        let mut router = Router::new();
-        let sender = ProcessId(1);
-        let owner = ProcessId(2);
-        let tapper = ProcessId(3);
-
-        let (p1, _rx1) = make_test_process(sender, "sender");
-        let (p2, _rx2) = make_test_process(owner, "owner");
-        let (p3, mut rx3) = make_test_process(tapper, "tapper");
-        router.add_process(p1);
-        router.add_process(p2);
-        router.add_process(p3);
-
-        let qid = QualifiedId::parse("sender:btn").unwrap();
-        router.state.upsert(
-            ObjectKind::Type("view".into()),
-            &qid,
-            &IndexMap::new(),
-            owner,
-        );
-        // Tapper taps view!scroll, but event is click.
-        router.register_tap(tapper, "tapper", "view", "scroll");
-
-        router
-            .handle_event(sender, "sender", &EventKind::Click, 0, "btn", &[])
-            .await;
-
-        let msgs = drain_byo(&mut rx3);
-        assert!(
-            msgs.is_empty(),
-            "tapper should not receive event for unmatched event kind"
-        );
+    match control_value(payload, "d") {
+        None | Some("a") => Some('i'),
+        Some("A") => Some('I'),
+        _ => None,
     }
 }

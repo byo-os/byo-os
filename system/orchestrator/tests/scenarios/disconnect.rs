@@ -171,12 +171,11 @@ async fn app_disconnect_with_expansion_notifies_observers() {
 
     // Compositor should receive destroy for the expansion objects.
     // The source `-button app:save` is not observed (compositor observes view,text),
-    // so projection emits destroys for observed descendants.
+    // so it gets destroys for the topmost observed descendants.
     let destroy_s = recv_byo_raw(&mut compositor_rx);
     let destroy_cmds = byo::parser::parse(&destroy_s).unwrap();
 
-    // Should have destroys for observed descendants of the button.
-    // Deepest first: -text controls:save-label, then -view controls:save-root.
+    // The label is inside the root, so destroying the root covers it.
     let destroy_kinds: Vec<(&str, &str)> = destroy_cmds
         .iter()
         .filter_map(|cmd| match cmd {
@@ -185,18 +184,7 @@ async fn app_disconnect_with_expansion_notifies_observers() {
         })
         .collect();
 
-    assert!(
-        destroy_kinds
-            .iter()
-            .any(|(k, id)| *k == "view" && *id == "controls:save-root"),
-        "expected -view controls:save-root in destroys, got: {destroy_s}"
-    );
-    assert!(
-        destroy_kinds
-            .iter()
-            .any(|(k, id)| *k == "text" && *id == "controls:save-label"),
-        "expected -text controls:save-label in destroys, got: {destroy_s}"
-    );
+    assert_eq!(destroy_kinds, [("view", "controls:save-root")]);
 
     // Controls daemon should be notified about its expansion objects.
     let daemon_msg = recv_byo_raw(&mut controls_rx);
@@ -380,8 +368,7 @@ async fn daemon_disconnect_mid_expansion_releases_app() {
     send_byo(&mut router, pid(4), ".expand 0 { +view b }").await;
     let out = recv_byo_raw(&mut comp_rx);
     byo_assert_eq!(out,
-        +view app:queued
-        +view app:root { +view controls:b }
+        @view app:root { +view controls:b }
     );
 }
 

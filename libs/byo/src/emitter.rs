@@ -40,9 +40,7 @@ pub fn write_value<W: io::Write + ?Sized>(w: &mut W, value: &str) -> io::Result<
     };
     write!(w, "{quote}")?;
     let mut rest = value;
-    while let Some(i) =
-        rest.find(|c| c == quote || matches!(c, '\\' | '\n' | '\r' | '\t' | '\0' | '\x1b'))
-    {
+    while let Some(i) = rest.find([quote, '\\', '\n', '\r', '\t', '\0', '\x1b']) {
         w.write_all(&rest.as_bytes()[..i])?;
         // All of these are single-byte characters.
         match rest.as_bytes()[i] {

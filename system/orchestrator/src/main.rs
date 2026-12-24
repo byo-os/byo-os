@@ -111,8 +111,15 @@ async fn main() {
 
     // Main router loop.
     info!("entering router loop");
-    while let Some(msg) = router_rx.recv().await {
-        router.handle(msg).await;
+    let mut ticks = tokio::time::interval(std::time::Duration::from_secs(1));
+    loop {
+        tokio::select! {
+            msg = router_rx.recv() => match msg {
+                Some(msg) => router.handle(msg).await,
+                None => break,
+            },
+            now = ticks.tick() => router.check_timeouts(now.into_std()),
+        }
 
         // If all processes have disconnected, exit.
         if !router.has_processes() {

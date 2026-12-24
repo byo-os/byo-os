@@ -2,16 +2,19 @@ mod scenarios {
     pub mod anonymous;
     pub mod basic;
     pub mod cascade;
+    pub mod consistency;
     pub mod disconnect;
     pub mod event_routing;
     pub mod expansion;
     pub mod graphics;
+    pub mod isolation;
     pub mod late_connection;
     pub mod multi_app;
     pub mod nested_expansion;
     pub mod passthrough;
     pub mod projection;
     pub mod re_expansion;
+    pub mod slots;
     pub mod state_reduction;
 }
 

@@ -620,7 +620,9 @@ async fn destroy_then_create_not_re_expansion() {
     )
     .await;
 
-    // Controls receives a ?expand for the new save (initial, not re-expand).
+    // Controls hears that the old save is gone before it is asked about the new
+    // one, so that it starts afresh.
+    assert_eq!(recv_byo_raw(&mut controls_rx), "\n-button app:save");
     let expand_msg = recv_byo_raw(&mut controls_rx);
     assert!(
         expand_msg.contains("app:save"),
