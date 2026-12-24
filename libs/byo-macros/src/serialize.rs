@@ -218,8 +218,9 @@ fn serialize_command(cmd: &IrCommand, out: &mut String, indent: &str) -> Result<
         IrCommand::SlotBlock { name, children } => {
             out.push('\n');
             out.push_str(indent);
-            out.push('{');
+            out.push_str("::");
             out.push_str(&expect_literal(name, "slot name")?);
+            out.push_str(" {");
             let child_indent = format!("{indent}  ");
             serialize_commands_into(children, out, &child_indent)?;
             out.push('\n');
@@ -265,54 +266,33 @@ fn serialize_props(props: &[IrProp], out: &mut String) -> Result<(), String> {
     Ok(())
 }
 
-/// Write a value, quoting it in a way the parser can round-trip.
+/// Write a value, always quoted unless it is a plain word.
+///
+/// This crate can't use the emitter in `byo` (which depends on it), so it only
+/// needs to agree on what the parser accepts, not on the exact form.
 fn write_quoted_value(value: &str, out: &mut String) {
-    // Use the same quoting strategy as the emitter:
-    // - Bare if safe
-    // - Double-quote if no double quotes
-    // - Single-quote if no single quotes
-    // - Double-quote with escaping otherwise
-    if is_bare(value) {
+    let plain = value.starts_with(|c: char| c.is_ascii_alphanumeric() || c == '_')
+        && value
+            .bytes()
+            .all(|b| b.is_ascii_alphanumeric() || matches!(b, b'_' | b'-' | b'.' | b':' | b'/'));
+    if plain {
         out.push_str(value);
-    } else if !value.contains('"') {
-        out.push('"');
-        out.push_str(value);
-        out.push('"');
-    } else if !value.contains('\'') {
-        out.push('\'');
-        out.push_str(value);
-        out.push('\'');
-    } else {
-        out.push('"');
-        for ch in value.chars() {
-            match ch {
-                '"' => out.push_str("\\\""),
-                '\\' => out.push_str("\\\\"),
-                '\n' => out.push_str("\\n"),
-                '\r' => out.push_str("\\r"),
-                '\t' => out.push_str("\\t"),
-                '\0' => out.push_str("\\0"),
-                _ => out.push(ch),
-            }
-        }
-        out.push('"');
+        return;
     }
-}
-
-/// Same logic as the emitter's `is_bare`.
-fn is_bare(value: &str) -> bool {
-    !value.is_empty()
-        && value.bytes().all(|b| {
-            !b.is_ascii_whitespace()
-                && b != b'{'
-                && b != b'}'
-                && b != b'='
-                && b != b'"'
-                && b != b'\''
-                && b != b'~'
-                && b != b'\\'
-                && b != b','
-        })
+    out.push('"');
+    for ch in value.chars() {
+        match ch {
+            '"' => out.push_str("\\\""),
+            '\\' => out.push_str("\\\\"),
+            '\n' => out.push_str("\\n"),
+            '\r' => out.push_str("\\r"),
+            '\t' => out.push_str("\\t"),
+            '\0' => out.push_str("\\0"),
+            '\x1b' => out.push_str("\\e"),
+            _ => out.push(ch),
+        }
+    }
+    out.push('"');
 }
 
 fn expect_literal(val: &IrValue, context: &str) -> Result<String, String> {

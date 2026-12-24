@@ -195,17 +195,9 @@ impl Parser {
                 }
             }
             Some(TokenTree::Literal(lit)) => {
-                let s = lit.to_string();
+                let value = literal_value(lit)?;
                 self.pos += 1;
-                // String literal: strip quotes
-                if (s.starts_with('"') && s.ends_with('"'))
-                    || (s.starts_with('\'') && s.ends_with('\''))
-                {
-                    Ok(IrValue::Literal(s[1..s.len() - 1].to_string()))
-                } else {
-                    // Numeric literal or other — use as-is
-                    Ok(IrValue::Literal(s))
-                }
+                Ok(IrValue::Literal(value))
             }
             Some(TokenTree::Group(g)) if g.delimiter() == Delimiter::Brace => {
                 let stream = g.stream();
@@ -305,16 +297,9 @@ impl Parser {
                 }
             }
             Some(TokenTree::Literal(lit)) => {
-                let s = lit.to_string();
+                let value = literal_value(lit)?;
                 self.pos += 1;
-                if (s.starts_with('"') && s.ends_with('"'))
-                    || (s.starts_with('\'') && s.ends_with('\''))
-                {
-                    Ok(IrValue::Literal(s[1..s.len() - 1].to_string()))
-                } else {
-                    // Numeric literal — use the raw string representation
-                    Ok(IrValue::Literal(s))
-                }
+                Ok(IrValue::Literal(value))
             }
             Some(TokenTree::Group(g)) if g.delimiter() == Delimiter::Brace => {
                 let stream = g.stream();
@@ -854,6 +839,9 @@ impl Parser {
         match self.peek() {
             Some(TokenTree::Literal(lit)) => {
                 let s = lit.to_string();
+                if !s.bytes().all(|b| b.is_ascii_digit()) {
+                    return Err(format!("expected sequence number, found {s}"));
+                }
                 self.pos += 1;
                 Ok(IrValue::Literal(s))
             }
@@ -1665,5 +1653,19 @@ mod tests {
             }
             _ => panic!("expected Upsert with children"),
         }
+    }
+}
+
+/// The value a literal stands for: decoded text for strings, source text for
+/// numbers.
+fn literal_value(lit: &proc_macro2::Literal) -> Result<String, String> {
+    let src = lit.to_string();
+    match syn::parse_str::<syn::Lit>(&src) {
+        Ok(syn::Lit::Str(s)) => Ok(s.value()),
+        Ok(syn::Lit::Char(c)) => Ok(c.value().to_string()),
+        Ok(syn::Lit::Int(_) | syn::Lit::Float(_)) => Ok(src),
+        _ => Err(format!(
+            "unsupported literal {src}: use a string or a number"
+        )),
     }
 }

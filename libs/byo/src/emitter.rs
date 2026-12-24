@@ -9,56 +9,54 @@ use crate::protocol::{APC_START, Command, KITTY_GFX_PROTOCOL_ID, PROTOCOL_ID, Pr
 
 /// Returns `true` if `value` can be written bare (unquoted).
 ///
-/// A value must not start with a lexer operator character (except `-`, which
-/// the parser handles for negative numbers). Mid-word, most operators are
-/// fine (e.g. hyphens in `bg-zinc-700`, dots in `com.example.foo`), but
-/// certain characters (`#`, `,`, `~`, etc.) terminate bare words in the
-/// lexer and must be excluded everywhere.
+/// Bare values must lex back as a single word, so this excludes everything the
+/// lexer treats specially: operators and comments at the start, terminators
+/// anywhere, and control characters. A single leading `-` is fine (the parser
+/// joins it to the word that follows), but only before an ordinary character.
 pub fn is_bare(value: &str) -> bool {
-    !value.is_empty()
-        && !matches!(value.as_bytes()[0], b'+' | b'@' | b'!' | b'?' | b'.' | b'#')
-        && value.bytes().all(|b| {
-            !b.is_ascii_whitespace()
-                && b != b'{'
-                && b != b'}'
-                && b != b'='
-                && b != b'"'
-                && b != b'\''
-                && b != b'~'
-                && b != b'\\'
-                && b != b','
-                && b != b'#'
-                && b != b'?'
-        })
+    let word = value.strip_prefix('-').unwrap_or(value);
+    let Some(first) = word.bytes().next() else {
+        return false;
+    };
+    !matches!(first, b'+' | b'-' | b'@' | b'.' | b'/')
+        && word
+            .bytes()
+            .all(|b| !b.is_ascii_control() && !crate::lexer::is_special_or_ws(b))
 }
 
-/// Writes a prop value, auto-quoting when necessary.
+/// Writes a prop value, quoting and escaping when necessary.
 ///
-/// When the value contains both single and double quotes, falls back to
-/// double-quoting with backslash escaping.
+/// Values can hold arbitrary text from other processes. Whatever they contain,
+/// the output parses back to exactly the same value, and never contains a raw
+/// `ESC`, which could end the enclosing APC frame.
 pub fn write_value<W: io::Write + ?Sized>(w: &mut W, value: &str) -> io::Result<()> {
     if is_bare(value) {
-        write!(w, "{value}")
-    } else if !value.contains('"') {
-        write!(w, "\"{value}\"")
-    } else if !value.contains('\'') {
-        write!(w, "'{value}'")
-    } else {
-        // Both quote types present — double-quote with escaping
-        w.write_all(b"\"")?;
-        for ch in value.chars() {
-            match ch {
-                '"' => w.write_all(b"\\\"")?,
-                '\\' => w.write_all(b"\\\\")?,
-                '\n' => w.write_all(b"\\n")?,
-                '\r' => w.write_all(b"\\r")?,
-                '\t' => w.write_all(b"\\t")?,
-                '\0' => w.write_all(b"\\0")?,
-                _ => write!(w, "{ch}")?,
-            }
-        }
-        w.write_all(b"\"")
+        return w.write_all(value.as_bytes());
     }
+    let quote = if value.contains('"') && !value.contains('\'') {
+        '\''
+    } else {
+        '"'
+    };
+    write!(w, "{quote}")?;
+    let mut rest = value;
+    while let Some(i) =
+        rest.find(|c| c == quote || matches!(c, '\\' | '\n' | '\r' | '\t' | '\0' | '\x1b'))
+    {
+        w.write_all(&rest.as_bytes()[..i])?;
+        // All of these are single-byte characters.
+        match rest.as_bytes()[i] {
+            b'\n' => w.write_all(b"\\n")?,
+            b'\r' => w.write_all(b"\\r")?,
+            b'\t' => w.write_all(b"\\t")?,
+            b'\0' => w.write_all(b"\\0")?,
+            0x1b => w.write_all(b"\\e")?,
+            b => w.write_all(&[b'\\', b])?,
+        }
+        rest = &rest[i + 1..];
+    }
+    w.write_all(rest.as_bytes())?;
+    write!(w, "{quote}")
 }
 
 /// Trait for types that can be written as BYO protocol props.

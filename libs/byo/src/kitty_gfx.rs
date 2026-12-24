@@ -405,6 +405,8 @@ pub fn rewrite_ids(
         }
         first = false;
 
+        // Must accept exactly what `parse` accepts, or IDs slip through unmapped.
+        let pair = pair.trim();
         if let Some((key, value)) = pair.split_once('=') {
             match key {
                 "i" => {

@@ -74,7 +74,7 @@ dqstring   = '"' dqchar* '"'
 dqchar     = [^"\\] | escape
 sqstring   = "'" sqchar* "'"
 sqchar     = [^'\\] | escape
-escape     = '\\' ["'\\/nrt0]
+escape     = '\\' ["'\\/nrt0e]
 bare       = [^\s{}="'~\\,+\-@!?.#] [^\s{}="'~\\,!?]*
 
 # -- Atoms --
@@ -101,10 +101,17 @@ Supported in quoted strings only. Bare values do not support escaping
 | `\r`   | carriage return (U+000D)|
 | `\t`   | tab (U+0009)            |
 | `\0`   | null (U+0000)           |
+| `\e`   | escape (U+001B)         |
 
 Unrecognized escape sequences (e.g. `\q`) are parse errors.
 
+Always write ESC as `\e` inside values: a raw ESC followed by `\` ends the
+APC sequence.
+
 ## Structural notes
+
+- **Nesting limit.** Children, slot and response blocks can be nested at
+  most 256 levels deep. Deeper input is a parse error.
 
 - **Recursive children.** `children` is recursive in the grammar,
   enforcing balanced `{`/`}`. The parser emits flat `Push`/`Pop`

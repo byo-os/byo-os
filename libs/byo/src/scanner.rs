@@ -33,7 +33,13 @@ pub trait Handler {
 pub struct Scanner {
     state: ScanState,
     buf: Vec<u8>,
+    /// The current payload exceeded [`MAX_PAYLOAD`] and will be discarded.
+    oversized: bool,
 }
+
+/// Largest APC payload the scanner will buffer. Longer ones are discarded, so
+/// a missing terminator can't consume memory without limit.
+pub const MAX_PAYLOAD: usize = 64 * 1024 * 1024;
 
 #[derive(Debug, Default, PartialEq)]
 enum ScanState {
@@ -47,6 +53,25 @@ enum ScanState {
 impl Scanner {
     pub fn new() -> Self {
         Self::default()
+    }
+
+    fn start_apc(&mut self) {
+        self.state = ScanState::InApc;
+        self.buf.clear();
+        self.oversized = false;
+    }
+
+    fn push(&mut self, byte: u8) {
+        if self.oversized {
+            return;
+        }
+        if self.buf.len() < MAX_PAYLOAD {
+            self.buf.push(byte);
+        } else {
+            // Free the memory now; with no prefix byte the payload is ignored.
+            self.oversized = true;
+            self.buf = Vec::new();
+        }
     }
 
     /// Feed bytes into the scanner, dispatching events to the handler.
@@ -84,17 +109,20 @@ impl Scanner {
         if self.state == ScanState::EscSeen {
             if input[0] == b'_' {
                 // ESC _ → APC start
-                self.state = ScanState::InApc;
-                self.buf.clear();
+                self.start_apc();
                 passthrough_start = 1;
                 loop_start = 1;
-            } else {
-                // ESC + non-underscore → the ESC is passthrough
+            } else if input[0] == 0x1b {
+                // ESC ESC — the loop handles the second one
                 handler.on_passthrough(&[0x1b]);
                 self.state = ScanState::Ground;
-                // input[0] might itself be ESC, so let the loop handle it
-                passthrough_start = 0;
-                loop_start = 0;
+            } else {
+                // ESC + other → both are passthrough. Keep them together so
+                // nothing can be inserted between them downstream.
+                handler.on_passthrough(&[0x1b, input[0]]);
+                self.state = ScanState::Ground;
+                passthrough_start = 1;
+                loop_start = 1;
             }
         }
 
@@ -115,8 +143,11 @@ impl Scanner {
                     // EscSeen is resolved above, so i >= 1 here).
                     if byte == b'_' {
                         // ESC _ → APC start
-                        self.state = ScanState::InApc;
-                        self.buf.clear();
+                        self.start_apc();
+                    } else if byte == 0x1b {
+                        // ESC ESC — the first is passthrough, the second may
+                        // still introduce an APC.
+                        handler.on_passthrough(&[0x1b]);
                     } else {
                         // Not an APC — ESC and this byte are passthrough.
                         // Rewind passthrough_start to include the ESC.
@@ -128,12 +159,15 @@ impl Scanner {
                     if byte == 0x1b {
                         self.state = ScanState::InApcEsc;
                     } else {
-                        self.buf.push(byte);
+                        self.push(byte);
                     }
                 }
                 ScanState::InApcEsc => {
                     if byte == b'\\' {
                         // APC complete (ESC \) — dispatch based on prefix
+                        if self.oversized {
+                            tracing::warn!("discarding APC payload over {MAX_PAYLOAD} bytes");
+                        }
                         match self.buf.first().copied() {
                             Some(PROTOCOL_ID) => handler.on_byo(&self.buf[1..]),
                             Some(KITTY_GFX_PROTOCOL_ID) => handler.on_kitty_gfx(&self.buf[1..]),
@@ -142,10 +176,17 @@ impl Scanner {
                         self.buf.clear();
                         self.state = ScanState::Ground;
                         passthrough_start = i + 1;
+                    } else if byte == b'_' {
+                        // A new APC starts before the last one was terminated.
+                        // Drop the truncated one rather than merging them.
+                        tracing::warn!("discarding unterminated APC sequence");
+                        self.start_apc();
+                    } else if byte == 0x1b {
+                        self.push(0x1b);
                     } else {
                         // False alarm — ESC inside APC that isn't ST
-                        self.buf.push(0x1b);
-                        self.buf.push(byte);
+                        self.push(0x1b);
+                        self.push(byte);
                         self.state = ScanState::InApc;
                     }
                 }

@@ -106,6 +106,8 @@ pub enum ParseErrorKind {
     UnterminatedString,
     /// Unrecognized escape sequence (e.g. `\q`).
     InvalidEscape(char),
+    /// Blocks are nested more than [`MAX_DEPTH`](crate::parser::MAX_DEPTH) deep.
+    TooDeep,
     /// Unexpected byte that doesn't match any token pattern.
     UnexpectedByte(u8),
     /// Block comment reached end of input without closing `*/`.
@@ -127,6 +129,7 @@ impl fmt::Display for ParseErrorKind {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
             ParseErrorKind::UnterminatedString => write!(f, "unterminated string"),
+            ParseErrorKind::TooDeep => write!(f, "blocks nested too deeply"),
             ParseErrorKind::InvalidEscape(ch) => write!(f, "invalid escape sequence: \\{ch}"),
             ParseErrorKind::UnexpectedByte(b) => write!(f, "unexpected byte: 0x{b:02x}"),
             ParseErrorKind::UnterminatedComment => write!(f, "unterminated block comment"),
@@ -320,7 +323,7 @@ pub fn tokenize(input: &str) -> Result<Vec<Spanned<'_>>, ParseError> {
                         }
                         // Validate escape character
                         match bytes[i] {
-                            b'"' | b'\'' | b'\\' | b'/' | b'n' | b'r' | b't' | b'0' => {}
+                            b'"' | b'\'' | b'\\' | b'/' | b'n' | b'r' | b't' | b'0' | b'e' => {}
                             _ => {
                                 let ch = input[i..].chars().next().unwrap_or('?');
                                 return Err(ParseError {
@@ -419,7 +422,7 @@ pub fn tokenize(input: &str) -> Result<Vec<Spanned<'_>>, ParseError> {
 /// `?` and `!` ARE included — they're not valid in type names, IDs, or
 /// prop names, and terminating them allows `type?request` and `type!event`
 /// to tokenize as three tokens for `#handle` and `#tap` pragmas.
-fn is_special_or_ws(b: u8) -> bool {
+pub(crate) fn is_special_or_ws(b: u8) -> bool {
     b.is_ascii_whitespace()
         || matches!(
             b,
@@ -444,6 +447,7 @@ fn decode_escapes(s: &str) -> String {
                 'r' => out.push('\r'),
                 't' => out.push('\t'),
                 '0' => out.push('\0'),
+                'e' => out.push('\x1b'),
                 _ => unreachable!("validated by lexer"),
             }
         } else {

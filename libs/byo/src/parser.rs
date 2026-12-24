@@ -98,6 +98,10 @@ pub fn parse(input: &str) -> Result<Vec<Command>, ParseError> {
     parse_bytes(Bytes::copy_from_slice(input.as_bytes()))
 }
 
+/// Maximum nesting of `{ ... }` blocks. The parser is recursive, so input from
+/// other processes must not control how deep it goes.
+pub const MAX_DEPTH: usize = 256;
+
 // -- Parser internals ---------------------------------------------------------
 
 struct Parser<'a, 'tok> {
@@ -105,6 +109,8 @@ struct Parser<'a, 'tok> {
     source: Bytes,
     tokens: &'tok [Spanned<'a>],
     pos: usize,
+    /// Number of enclosing `{ ... }` blocks.
+    depth: usize,
 }
 
 impl<'a, 'tok> Parser<'a, 'tok> {
@@ -114,6 +120,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
             source,
             tokens,
             pos: 0,
+            depth: 0,
         }
     }
 
@@ -468,6 +475,25 @@ impl<'a, 'tok> Parser<'a, 'tok> {
         }
     }
 
+    /// Consume `{`, enforcing [`MAX_DEPTH`]. Returns its span.
+    fn open_block(&mut self) -> Result<Span, ParseError> {
+        let span = self.advance().span;
+        self.depth += 1;
+        if self.depth > MAX_DEPTH {
+            return Err(ParseError {
+                kind: ParseErrorKind::TooDeep,
+                span,
+            });
+        }
+        Ok(span)
+    }
+
+    /// Consume `}`.
+    fn close_block(&mut self) {
+        self.advance();
+        self.depth -= 1;
+    }
+
     /// Parse a mandatory body block (used by `.expand`).
     ///
     /// Unlike `parse_children`, this does **not** add `Push`/`Pop` to `cmds`.
@@ -479,7 +505,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                 token: Token::LBrace,
                 ..
             }) => {
-                let open_span = self.advance().span; // consume {
+                let open_span = self.open_block()?;
 
                 while !self.at_end() {
                     if matches!(
@@ -511,7 +537,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                     });
                 }
 
-                self.advance(); // consume }
+                self.close_block();
                 Ok(())
             }
             _ => Err(self.error(ParseErrorKind::Expected {
@@ -534,7 +560,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                 ..
             })
         ) {
-            let open_span = self.advance().span; // consume {
+            let open_span = self.open_block()?;
 
             cmds.push(Command::Push { slot: None });
 
@@ -568,7 +594,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                 });
             }
 
-            self.advance(); // consume }
+            self.close_block();
             cmds.push(Command::Pop);
         }
         Ok(())
@@ -610,7 +636,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                 token: Token::LBrace,
                 ..
             }) => {
-                let open_span = self.advance().span; // consume {
+                let open_span = self.open_block()?;
 
                 while !self.at_end() {
                     if matches!(
@@ -642,7 +668,7 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                     });
                 }
 
-                self.advance(); // consume }
+                self.close_block();
                 cmds.push(Command::Pop);
                 Ok(())
             }
@@ -706,6 +732,12 @@ impl<'a, 'tok> Parser<'a, 'tok> {
                     let name = self.expect_name()?;
                     props.push(Prop::remove(name));
                 }
+
+                // `::name { ... }` — a slot block after a childless sibling
+                Some(Spanned {
+                    token: Token::Word(w),
+                    ..
+                }) if w.starts_with("::") => break,
 
                 // name=value or bare name (boolean flag)
                 Some(Spanned {

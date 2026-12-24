@@ -148,11 +148,23 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
     }
 
     /// Set a parent-child relationship.
-    pub fn set_parent(&mut self, child: &K, parent: &K) {
-        debug_assert!(
-            child != parent && !self.collect_descendants(child).contains(parent),
-            "set_parent would create a cycle"
-        );
+    ///
+    /// Returns false and changes nothing if either object is missing, or if the
+    /// child is the parent itself or one of its ancestors.
+    pub fn set_parent(&mut self, child: &K, parent: &K) -> bool {
+        if !self.objects.contains_key(child) {
+            return false;
+        }
+        let mut ancestor = Some(parent);
+        while let Some(id) = ancestor {
+            if id == child {
+                return false;
+            }
+            match self.objects.get(id) {
+                Some(obj) => ancestor = obj.parent.as_ref(),
+                None => return false,
+            }
+        }
 
         // Remove from old parent's children list if reparenting.
         if let Some(old_parent) = self.objects.get(child).and_then(|obj| obj.parent.clone())
@@ -170,6 +182,7 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         if let Some(obj) = self.objects.get_mut(child) {
             obj.parent = Some(parent.clone());
         }
+        true
     }
 
     /// Destroy an object and all its descendants recursively.
@@ -266,20 +279,13 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
     /// Returns `(id, kind, data)` tuples for each descendant,
     /// useful for notification before a destroy cascades.
     pub fn descendants_info(&self, id: &K) -> Vec<(K, ObjectKind, D)> {
-        let mut result = Vec::new();
-        if let Some(obj) = self.objects.get(id) {
-            for child in &obj.children {
-                if let Some(child_obj) = self.objects.get(child) {
-                    result.push((
-                        child.clone(),
-                        child_obj.kind.clone(),
-                        child_obj.data.clone(),
-                    ));
-                }
-                result.extend(self.descendants_info(child));
-            }
-        }
-        result
+        self.collect_descendants(id)
+            .into_iter()
+            .filter_map(|id| {
+                let obj = self.objects.get(&id)?;
+                Some((id, obj.kind.clone(), obj.data.clone()))
+            })
+            .collect()
     }
 
     /// Remove all objects matching a predicate. Returns the removed IDs.
@@ -409,15 +415,17 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         }
     }
 
-    /// Collect all descendant IDs (depth-first).
+    /// Collect all descendant IDs (depth-first, parents before children).
     fn collect_descendants(&self, id: &K) -> Vec<K> {
         let mut result = Vec::new();
-        if let Some(obj) = self.objects.get(id) {
-            for child in &obj.children {
-                result.push(child.clone());
-                result.extend(self.collect_descendants(child));
+        let mut stack = vec![id];
+        while let Some(id) = stack.pop() {
+            if let Some(obj) = self.objects.get(id) {
+                stack.extend(obj.children.iter().rev());
             }
+            result.push(id.clone());
         }
+        result.remove(0); // `id` itself
         result
     }
 }
