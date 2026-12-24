@@ -9,7 +9,7 @@ use byo::parser::parse_bytes;
 use byo::protocol::PragmaKind;
 use byo::scanner::{Handler, Scanner};
 use bytes::Bytes;
-use std::io::{self, Read, Stdout};
+use std::io::{self, IsTerminal, Read, Stdout};
 use std::sync::{Arc, Mutex};
 
 use crate::id_map::IdMap;
@@ -25,6 +25,8 @@ pub enum StdinEvent {
     Byo(Vec<byo::Command>),
     /// Passthrough bytes destined for a named TTY entity.
     Tty { target: String, data: Vec<u8> },
+    /// Stdin was closed.
+    Closed,
     /// Raw kitty graphics payload, tagged with the current passthrough target.
     KittyGfx {
         payload: Vec<u8>,
@@ -62,13 +64,21 @@ impl StdoutEmitter {
     /// Send a framed BYO message via stdout.
     pub fn frame(&self, f: impl FnOnce(&mut Emitter<Stdout>) -> io::Result<()>) {
         let mut em = self.inner.lock().unwrap();
-        em.frame(f).unwrap();
+        exit_if_closed(em.frame(f));
     }
 
     /// Send a framed kitty graphics response via stdout.
     pub fn kitty_gfx_frame(&self, payload: &[u8]) {
         let mut em = self.inner.lock().unwrap();
-        em.kitty_gfx_frame(payload).unwrap();
+        exit_if_closed(em.kitty_gfx_frame(payload));
+    }
+}
+
+/// Without stdout there is nobody left to work for.
+fn exit_if_closed(result: io::Result<()>) {
+    if let Err(e) = result {
+        error!("can't write to stdout, exiting: {e}");
+        std::process::exit(1);
     }
 }
 
@@ -169,6 +179,12 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
             match stdin.lock().read(&mut buf) {
                 Ok(0) => {
                     debug!("stdin EOF");
+                    // The orchestrator is gone. But if stdout is a terminal,
+                    // someone is trying things out, and wants to see them.
+                    if !io::stdout().is_terminal() {
+                        let _ = handler.tx.send(StdinEvent::Closed);
+                        let _ = handler.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
+                    }
                     break;
                 }
                 Ok(n) => {
@@ -212,6 +228,7 @@ pub fn process_stdin_events(
     mut byo_messages: MessageWriter<ByoBatch>,
     mut deferred: ResMut<DeferredTtyEvents>,
     mut redraw: MessageWriter<RequestRedraw>,
+    mut exit: MessageWriter<AppExit>,
 ) {
     let rx = queue.rx.lock().unwrap();
     let mut got_events = false;
@@ -221,6 +238,10 @@ pub fn process_stdin_events(
             StdinEvent::Byo(commands) => {
                 debug!("received batch of {} commands", commands.len());
                 byo_messages.write(ByoBatch(commands));
+            }
+            StdinEvent::Closed => {
+                info!("stdin closed, exiting");
+                exit.write(AppExit::Success);
             }
             StdinEvent::Tty { target, data } => {
                 deferred.tty.push((target, data));

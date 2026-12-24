@@ -649,6 +649,11 @@ pub fn tick_scroll_physics(
         return;
     }
 
+    // Forget what was removed while it was still moving.
+    physics
+        .states
+        .retain(|entity, _| scroll_query.contains(*entity));
+
     // No sync from Bevy — our scroll_x/y is the source of truth.
     let synthetic_events = physics.tick(now, dt);
 

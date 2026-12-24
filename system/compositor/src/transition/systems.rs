@@ -1265,7 +1265,7 @@ fn check_val_clamped(
 
 /// Clamp a Val by min and max constraints. Only clamps when the constraint is the
 /// same variant (e.g. Px clamps Px, Percent clamps Percent). `Val::Auto` and
-/// mismatched variants are treated as "no constraint".
+/// mismatched variants are treated as "no constraint". As in CSS, min wins over max.
 fn clamp_val(val: Val, min: Val, max: Val) -> Val {
     match val {
         Val::Px(v) => {
@@ -1279,7 +1279,7 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
             } else {
                 f32::INFINITY
             };
-            Val::Px(v.clamp(lo, hi))
+            Val::Px(v.min(hi).max(lo))
         }
         Val::Percent(v) => {
             let lo = if let Val::Percent(m) = min {
@@ -1292,7 +1292,7 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
             } else {
                 f32::INFINITY
             };
-            Val::Percent(v.clamp(lo, hi))
+            Val::Percent(v.min(hi).max(lo))
         }
         other => other,
     }

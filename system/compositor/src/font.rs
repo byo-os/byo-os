@@ -198,13 +198,10 @@ impl FontStore {
         for part in css.split(',') {
             let trimmed = part.trim();
             // Strip quotes
-            let name = if (trimmed.starts_with('"') && trimmed.ends_with('"'))
-                || (trimmed.starts_with('\'') && trimmed.ends_with('\''))
-            {
-                &trimmed[1..trimmed.len() - 1]
-            } else {
-                trimmed
-            };
+            let name = ['"', '\'']
+                .iter()
+                .find_map(|q| trimmed.strip_prefix(*q)?.strip_suffix(*q))
+                .unwrap_or(trimmed);
             if !name.is_empty()
                 && let Some(canonical) = self.resolve_family(name)
             {
@@ -434,7 +431,7 @@ pub fn parse_font_stretch(s: &str) -> Option<f32> {
         "extra-expanded" => Some(150.0),
         "ultra-expanded" => Some(200.0),
         _ => {
-            let n = s.strip_suffix('%').unwrap_or(s).parse::<f32>().ok()?;
+            let n = crate::props::types::parse_f32(s.strip_suffix('%').unwrap_or(s))?;
             (n > 0.0).then_some(n)
         }
     }
@@ -451,7 +448,7 @@ pub fn parse_font_style(s: &str) -> Option<FontStyleRequest> {
             if let Some(rest) = lower.strip_prefix("oblique") {
                 let rest = rest.trim();
                 let deg_str = rest.strip_suffix("deg").unwrap_or(rest);
-                let angle = deg_str.trim().parse::<f32>().ok()?;
+                let angle = crate::props::types::parse_f32(deg_str.trim())?;
                 Some(FontStyleRequest::Oblique(angle))
             } else {
                 None

@@ -106,7 +106,27 @@ macro_rules! impl_read_prop_numeric {
     };
 }
 
-impl_read_prop_numeric!(f32, f64, i32, u32, i64, u64);
+impl_read_prop_numeric!(i32, u32, i64, u64);
+
+macro_rules! impl_read_prop_float {
+    ($($ty:ty),*) => {
+        $(
+            /// Infinity and NaN are ignored, like anything else that isn't a number.
+            impl ReadProp for $ty {
+                fn apply(&mut self, prop: &Prop) {
+                    if let Prop::Value { value, .. } = prop
+                        && let Ok(v) = value.parse::<$ty>()
+                        && v.is_finite()
+                    {
+                        *self = v;
+                    }
+                }
+            }
+        )*
+    };
+}
+
+impl_read_prop_float!(f32, f64);
 
 impl<T: ReadProp> ReadProp for Option<T> {
     fn apply(&mut self, prop: &Prop) {

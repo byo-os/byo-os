@@ -9,7 +9,6 @@ pub mod tailwind;
 use bevy::prelude::*;
 use bevy::ui::ScrollPosition;
 
-use crate::components::ByoOrder;
 use crate::components::ByoTty;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
@@ -725,6 +724,12 @@ fn scale_val(v: Val, factor: f32) -> Val {
     }
 }
 
+/// Limit a font size to what can be laid out and drawn. Glyphs are cached in
+/// textures, which can't be arbitrarily large.
+fn usable_font_size(size: f32) -> f32 {
+    size.clamp(1.0, 1000.0)
+}
+
 /// Resolve class + individual props for text. Individual props always override class-derived values.
 fn resolve_text_props(props: &TextProps) -> TextProps {
     let mut r = TextProps::default();
@@ -775,7 +780,7 @@ pub fn reconcile_text(
             **text = content.clone();
         }
         if let Some(size) = resolved.font_size {
-            font.font_size = size;
+            font.font_size = usable_font_size(size);
         }
         if let Some(ref c) = resolved.color {
             *color = TextColor(c.0);
@@ -832,10 +837,12 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
         .unwrap_or_default();
 
     ResolvedTtyProps {
-        font_size: props
-            .font_size
-            .or(class_props.font_size)
-            .unwrap_or(DEFAULT_FONT_SIZE),
+        font_size: usable_font_size(
+            props
+                .font_size
+                .or(class_props.font_size)
+                .unwrap_or(DEFAULT_FONT_SIZE),
+        ),
         scrollback: props
             .scrollback
             .or(class_props.scrollback)
@@ -1633,43 +1640,78 @@ fn propagate_pointer_events_none(
     }
 }
 
-/// Reorder children of a parent when any child's `ByoOrder` changes.
-pub fn reorder_children(
-    changed: Query<Entity, Changed<ByoOrder>>,
-    children_query: Query<&Children>,
-    parent_query: Query<&ChildOf>,
-    orders: Query<&ByoOrder>,
-    mut commands: Commands,
-) {
-    // Collect unique parents that need reordering
-    let mut parents_to_reorder = Vec::new();
-    for entity in &changed {
-        if let Ok(child_of) = parent_query.get(entity) {
-            let parent = child_of.parent();
-            if !parents_to_reorder.contains(&parent) {
-                parents_to_reorder.push(parent);
+/// PostUpdate system: keep sizes within what Bevy's layout can handle.
+///
+/// Sizes, padding and borders can't be negative, as in CSS. Bevy panics if they
+/// make a node smaller than nothing. They come from props as well as from
+/// transitions that overshoot, so this looks at the result.
+pub fn limit_node_sizes(mut nodes: Query<&mut Node, Changed<Node>>) {
+    /// Well over any screen, and small enough to calculate with.
+    const MAX: f32 = 1e6;
+
+    fn limit(val: &mut Val, min: f32) {
+        match val {
+            Val::Auto => {}
+            Val::Px(v)
+            | Val::Percent(v)
+            | Val::Vw(v)
+            | Val::Vh(v)
+            | Val::VMin(v)
+            | Val::VMax(v) => {
+                *v = if v.is_finite() {
+                    v.clamp(min, MAX)
+                } else {
+                    0.0
+                }
             }
         }
     }
 
-    for parent in parents_to_reorder {
-        let Ok(children) = children_query.get(parent) else {
-            continue;
-        };
-
-        let mut child_order: Vec<(Entity, i32)> = children
-            .iter()
-            .map(|e| {
-                let order = orders.get(e).map(|o| o.0).unwrap_or(0);
-                (e, order)
-            })
-            .collect();
-
-        // Stable sort by order
-        child_order.sort_by_key(|&(_, order)| order);
-
-        let sorted: Vec<Entity> = child_order.iter().map(|(e, _)| *e).collect();
-        commands.entity(parent).replace_children(&sorted);
+    for mut node in &mut nodes {
+        let node = &mut *node;
+        for val in [
+            &mut node.width,
+            &mut node.height,
+            &mut node.min_width,
+            &mut node.min_height,
+            &mut node.max_width,
+            &mut node.max_height,
+            &mut node.flex_basis,
+            &mut node.row_gap,
+            &mut node.column_gap,
+        ] {
+            limit(val, 0.0);
+        }
+        for rect in [&mut node.padding, &mut node.border] {
+            for val in [
+                &mut rect.left,
+                &mut rect.right,
+                &mut rect.top,
+                &mut rect.bottom,
+            ] {
+                limit(val, 0.0);
+            }
+        }
+        let margin = &mut node.margin;
+        for val in [
+            &mut margin.left,
+            &mut margin.right,
+            &mut margin.top,
+            &mut margin.bottom,
+            &mut node.left,
+            &mut node.right,
+            &mut node.top,
+            &mut node.bottom,
+        ] {
+            limit(val, -MAX);
+        }
+        for factor in [&mut node.flex_grow, &mut node.flex_shrink] {
+            *factor = if factor.is_finite() {
+                factor.clamp(0.0, MAX)
+            } else {
+                0.0
+            };
+        }
     }
 }
 

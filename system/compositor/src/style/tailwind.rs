@@ -4,6 +4,7 @@
 //! class by setting the corresponding field on [`ViewProps`]. Unknown classes
 //! are silently ignored.
 
+use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
 use crate::props::text::TextProps;
@@ -247,8 +248,8 @@ fn sizing_scale(s: &str, is_height: bool) -> Option<Val> {
 /// Parse a fraction like `1/2`, `2/3`, `3/4` into a percentage.
 fn parse_fraction(s: &str) -> Option<f32> {
     let (num, den) = s.split_once('/')?;
-    let n: f32 = num.parse().ok()?;
-    let d: f32 = den.parse().ok()?;
+    let n: f32 = parse_f32(num)?;
+    let d: f32 = parse_f32(den)?;
     if d == 0.0 {
         return None;
     }
@@ -269,7 +270,7 @@ fn parse_fraction(s: &str) -> Option<f32> {
 fn parse_color_class(value: &str) -> Option<Color> {
     // Check for opacity modifier first: value/opacity
     let (base, opacity) = if let Some((b, op)) = value.rsplit_once('/') {
-        let alpha: f32 = op.parse().ok()?;
+        let alpha: f32 = parse_f32(op)?;
         (b, Some(alpha / 100.0))
     } else {
         (value, None)
@@ -944,32 +945,32 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     if let Some(rest) = class.strip_prefix("border-") {
         // Directional border widths
         if let Some(suffix) = rest.strip_prefix("t-")
-            && let Ok(n) = suffix.parse::<f32>()
+            && let Some(n) = parse_f32(suffix)
         {
             ensure_rect(&mut props.border_width).top = Val::Px(n);
             return;
         }
         if let Some(suffix) = rest.strip_prefix("r-")
-            && let Ok(n) = suffix.parse::<f32>()
+            && let Some(n) = parse_f32(suffix)
         {
             ensure_rect(&mut props.border_width).right = Val::Px(n);
             return;
         }
         if let Some(suffix) = rest.strip_prefix("b-")
-            && let Ok(n) = suffix.parse::<f32>()
+            && let Some(n) = parse_f32(suffix)
         {
             ensure_rect(&mut props.border_width).bottom = Val::Px(n);
             return;
         }
         if let Some(suffix) = rest.strip_prefix("l-")
-            && let Ok(n) = suffix.parse::<f32>()
+            && let Some(n) = parse_f32(suffix)
         {
             ensure_rect(&mut props.border_width).left = Val::Px(n);
             return;
         }
 
         // Border width shorthand: border-0, border-2, border-4, border-8
-        if let Ok(n) = rest.parse::<f32>() {
+        if let Some(n) = parse_f32(rest) {
             props.border_width = Some(ByoRect(UiRect::all(Val::Px(n))));
             return;
         }
@@ -1125,7 +1126,7 @@ fn apply_2d_transform_class(
 /// Parse a scale class value: integer (percentage → f32) or arbitrary `[value]`.
 fn parse_scale_value(s: &str) -> Option<f32> {
     if let Some(inner) = s.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {
-        return inner.parse::<f32>().ok();
+        return parse_f32(inner);
     }
     s.parse::<u32>().ok().map(|n| n as f32 / 100.0)
 }
@@ -1137,7 +1138,7 @@ fn parse_rotation_value(s: &str) -> Option<f32> {
         return crate::props::types::parse_angle(inner);
     }
     // Bare integer → degrees
-    s.parse::<f32>().ok().map(|v| v.to_radians())
+    parse_f32(s).map(|v| v.to_radians())
 }
 
 // ---------------------------------------------------------------------------
@@ -1707,7 +1708,7 @@ fn parse_duration_class(s: &str) -> Option<f32> {
 /// Parse a PBR shorthand value: 0-100 → 0.0-1.0, or arbitrary `[value]`.
 fn parse_pbr_value(s: &str) -> Option<f32> {
     if let Some(inner) = s.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {
-        return inner.parse::<f32>().ok();
+        return parse_f32(inner);
     }
     s.parse::<u32>()
         .ok()
@@ -1717,7 +1718,7 @@ fn parse_pbr_value(s: &str) -> Option<f32> {
 /// Parse an arbitrary-only value: `[value]`.
 fn parse_arbitrary_value(s: &str) -> Option<f32> {
     let inner = s.strip_prefix('[')?.strip_suffix(']')?;
-    inner.parse::<f32>().ok()
+    parse_f32(inner)
 }
 
 // ---------------------------------------------------------------------------
@@ -2370,7 +2371,7 @@ mod tests {
     fn rotate_arbitrary_rad() {
         let p = props_from("rotate-[1.5708rad]");
         let got = p.rotate.unwrap().0;
-        assert!((got - 1.5708).abs() < 1e-4);
+        assert!((got - std::f32::consts::FRAC_PI_2).abs() < 1e-4);
     }
 
     #[test]

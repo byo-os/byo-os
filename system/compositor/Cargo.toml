@@ -13,3 +13,6 @@ toml.workspace = true
 winit = { version = "0.30", default-features = false }
 base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["png"] }
+
+[dev-dependencies]
+byo-orchestrator = { path = "../orchestrator" }

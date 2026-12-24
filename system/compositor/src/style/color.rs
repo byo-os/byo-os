@@ -1,5 +1,6 @@
 //! CSS color parser — hex, rgb(), rgba(), hsl(), hsla(), and named colors.
 
+use crate::props::types::parse_f32;
 use bevy::prelude::*;
 
 /// Parse a CSS color string into a Bevy `Color`.
@@ -36,6 +37,10 @@ pub fn parse_color(s: &str) -> Option<Color> {
 }
 
 fn parse_hex(hex: &str) -> Option<Color> {
+    // Below, the string is indexed by byte.
+    if !hex.bytes().all(|b| b.is_ascii_hexdigit()) {
+        return None;
+    }
     match hex.len() {
         // #rgb
         3 => {
@@ -127,40 +132,40 @@ fn parse_hsl_values(inner: &str) -> Option<Color> {
 /// Parse hue: bare number (degrees), or with `deg`/`turn`/`rad` suffix.
 fn parse_hue(s: &str) -> Option<f32> {
     if let Some(rest) = s.strip_suffix("deg") {
-        return rest.parse::<f32>().ok();
+        return parse_f32(rest);
     }
     if let Some(rest) = s.strip_suffix("turn") {
-        return rest.parse::<f32>().ok().map(|v| v * 360.0);
+        return parse_f32(rest).map(|v| v * 360.0);
     }
     if let Some(rest) = s.strip_suffix("rad") {
-        return rest.parse::<f32>().ok().map(|v| v.to_degrees());
+        return parse_f32(rest).map(|v| v.to_degrees());
     }
-    s.parse::<f32>().ok()
+    parse_f32(s)
 }
 
 /// Parse `"50%"` -> 0.5, or bare `"0.5"` -> 0.5
 fn parse_percent_or_fraction(s: &str) -> Option<f32> {
     if let Some(pct) = s.strip_suffix('%') {
-        return pct.parse::<f32>().ok().map(|v| (v / 100.0).clamp(0.0, 1.0));
+        return parse_f32(pct).map(|v| (v / 100.0).clamp(0.0, 1.0));
     }
-    s.parse::<f32>().ok().map(|v| v.clamp(0.0, 1.0))
+    parse_f32(s).map(|v| v.clamp(0.0, 1.0))
 }
 
 /// Parse `"255"` as 0..=255 -> 0.0..=1.0, or `"50%"` -> 0.5.
 /// Values above 1.0 are allowed for HDR emissive colors (e.g. `rgb(510, 0, 0)` -> 2.0).
 fn parse_color_component(s: &str) -> Option<f32> {
     if let Some(pct) = s.strip_suffix('%') {
-        return pct.parse::<f32>().ok().map(|v| (v / 100.0).max(0.0));
+        return parse_f32(pct).map(|v| (v / 100.0).max(0.0));
     }
-    s.parse::<f32>().ok().map(|v| (v / 255.0).max(0.0))
+    parse_f32(s).map(|v| (v / 255.0).max(0.0))
 }
 
 /// Parse alpha: `"0.5"` -> 0.5, `"50%"` -> 0.5
 fn parse_alpha_component(s: &str) -> Option<f32> {
     if let Some(pct) = s.strip_suffix('%') {
-        return pct.parse::<f32>().ok().map(|v| (v / 100.0).clamp(0.0, 1.0));
+        return parse_f32(pct).map(|v| (v / 100.0).clamp(0.0, 1.0));
     }
-    s.parse::<f32>().ok().map(|v| v.clamp(0.0, 1.0))
+    parse_f32(s).map(|v| v.clamp(0.0, 1.0))
 }
 
 /// HSL to RGB conversion. h in degrees, s and l in 0..1.

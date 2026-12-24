@@ -375,8 +375,8 @@ pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
 pub fn parse_physics_spring(s: &str) -> Option<(f32, f32)> {
     let inner = s.strip_prefix("physics-spring(")?.strip_suffix(')')?;
     let (a, b) = inner.split_once(',')?;
-    let stiffness = a.trim().parse::<f32>().ok()?;
-    let damping = b.trim().parse::<f32>().ok()?;
+    let stiffness = crate::props::types::parse_f32(a.trim())?;
+    let damping = crate::props::types::parse_f32(b.trim())?;
     Some((stiffness, damping))
 }
 
@@ -403,12 +403,12 @@ fn split_respecting_parens(s: &str, sep: char) -> Vec<&str> {
 /// Parse a CSS duration string: `"300ms"` -> 0.3, `"0.3s"` -> 0.3.
 pub fn parse_duration(s: &str) -> Option<f32> {
     if let Some(rest) = s.strip_suffix("ms") {
-        rest.parse::<f32>().ok().map(|v| v / 1000.0)
+        crate::props::types::parse_f32(rest).map(|v| v / 1000.0)
     } else if let Some(rest) = s.strip_suffix('s') {
-        rest.parse::<f32>().ok()
+        crate::props::types::parse_f32(rest)
     } else {
         // Bare number treated as ms
-        s.parse::<f32>().ok().map(|v| v / 1000.0)
+        crate::props::types::parse_f32(s).map(|v| v / 1000.0)
     }
 }
 
@@ -424,8 +424,8 @@ pub fn parse_easing(s: &str) -> Option<EaseFn> {
             // spring(stiffness,damping)
             if let Some(inner) = s.strip_prefix("spring(").and_then(|r| r.strip_suffix(')')) {
                 let (a, b) = inner.split_once(',')?;
-                let stiffness = a.trim().parse::<f32>().ok()?;
-                let damping = b.trim().parse::<f32>().ok()?;
+                let stiffness = crate::props::types::parse_f32(a.trim())?;
+                let damping = crate::props::types::parse_f32(b.trim())?;
                 return Some(EaseFn::spring(stiffness, damping));
             }
             return None;

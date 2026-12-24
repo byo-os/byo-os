@@ -11,6 +11,7 @@ use super::store::{
     DeletePlacementRequest, KittyGfxImage, KittyGfxImageStore, PendingUpload, PlacementRequest,
 };
 use crate::io::StdoutEmitter;
+use crate::render::layer::MAX_TEXTURE_SIZE;
 
 /// Process a single kitty graphics payload (called per-event from the unified stdin loop).
 pub fn process_single(
@@ -228,8 +229,8 @@ fn handle_transmit(
                 }
                 return;
             }
-            let expected = (w * h * 4) as usize;
-            if raw.len() != expected {
+            let expected = u64::from(w) * u64::from(h) * 4;
+            if raw.len() as u64 != expected {
                 warn!("RGBA size mismatch: expected {expected}, got {}", raw.len());
                 if cmd.quiet < 2 {
                     send_error(emitter, id, "EBADDATA: RGBA data size mismatch");
@@ -258,8 +259,8 @@ fn handle_transmit(
                 }
                 return;
             }
-            let expected = (w * h * 3) as usize;
-            if raw.len() != expected {
+            let expected = u64::from(w) * u64::from(h) * 3;
+            if raw.len() as u64 != expected {
                 warn!("RGB size mismatch: expected {expected}, got {}", raw.len());
                 if cmd.quiet < 2 {
                     send_error(emitter, id, "EBADDATA: RGB data size mismatch");
@@ -267,7 +268,7 @@ fn handle_transmit(
                 return;
             }
             // Convert RGB → RGBA (Bevy needs 4-channel)
-            let mut rgba = Vec::with_capacity((w * h * 4) as usize);
+            let mut rgba = Vec::with_capacity(raw.len() / 3 * 4);
             for chunk in raw.as_chunks::<3>().0 {
                 rgba.extend_from_slice(chunk);
                 rgba.push(255);
@@ -288,6 +289,13 @@ fn handle_transmit(
 
     let img_width = bevy_image.width();
     let img_height = bevy_image.height();
+    if img_width.max(img_height) > MAX_TEXTURE_SIZE {
+        warn!("image id={id} is too large: {img_width}x{img_height}");
+        if cmd.quiet < 2 {
+            send_error(emitter, id, "EINVAL: image too large");
+        }
+        return;
+    }
     let handle = images.add(bevy_image);
 
     info!("stored image id={id} ({img_width}x{img_height})");

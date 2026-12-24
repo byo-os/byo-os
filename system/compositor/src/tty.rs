@@ -16,6 +16,7 @@ use alacritty_terminal::vte::ansi::Color as AnsiColor;
 use crate::components::ByoTty;
 use crate::id_map::IdMap;
 use crate::props::tty::TtyProps;
+use crate::tree;
 
 /// Terminal dimensions for `alacritty_terminal`.
 struct TermSize {
@@ -83,9 +84,20 @@ pub struct TtyState {
     force_rebuild: bool,
 }
 
+/// Limit the size of a grid. A wide character needs two columns, and each cell
+/// takes memory.
+fn usable_grid(cols: usize, rows: usize) -> (usize, usize) {
+    (cols.clamp(2, 1000), rows.clamp(1, 1000))
+}
+
+/// Most lines of scrollback that a tty can have.
+const MAX_SCROLLBACK: usize = 10_000;
+
 impl TtyState {
     /// Create a new terminal state with the given dimensions and scrollback.
     pub fn new(cols: usize, rows: usize, scrollback: usize) -> Self {
+        let (cols, rows) = usable_grid(cols, rows);
+        let scrollback = scrollback.min(MAX_SCROLLBACK);
         let size = TermSize { cols, lines: rows };
         let config = TermConfig {
             scrolling_history: scrollback,
@@ -144,6 +156,7 @@ impl TtyState {
 
     /// Resize the terminal grid.
     pub fn resize(&mut self, cols: usize, rows: usize) {
+        let (cols, rows) = usable_grid(cols, rows);
         if cols != self.cols || rows != self.rows {
             self.cols = cols;
             self.rows = rows;
@@ -523,6 +536,7 @@ pub fn setup_root_tty(mut commands: Commands, mut id_map: ResMut<IdMap>) {
     let entity = commands
         .spawn((
             ByoTty,
+            tree::ByoNode::new(Some("/"), "tty"),
             tty_props,
             state,
             crate::kitty_gfx::placement::TtyPlacements::default(),

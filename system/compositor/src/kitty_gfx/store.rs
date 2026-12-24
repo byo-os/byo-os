@@ -114,17 +114,18 @@ impl KittyGfxImageStore {
         {
             // Track the max seen for auto-assign
             if id >= self.next_auto_id {
-                self.next_auto_id = id + 1;
+                self.next_auto_id = id.wrapping_add(1);
             }
             return id;
         }
-        // Auto-assign
-        if self.next_auto_id == 0 {
-            self.next_auto_id = 1;
+        // Auto-assign, skipping those in use once the counter has wrapped
+        loop {
+            let id = self.next_auto_id;
+            self.next_auto_id = id.wrapping_add(1);
+            if id != 0 && !self.images.contains_key(&id) {
+                return id;
+            }
         }
-        let id = self.next_auto_id;
-        self.next_auto_id += 1;
-        id
     }
 
     /// Store a completed image.

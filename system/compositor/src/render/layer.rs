@@ -1,15 +1,23 @@
 //! Layer render pipeline — render texture + Camera2d + 3D textured plane.
 
 use crate::components::LayerPlane;
-use crate::props::types::ByoTextureFormat;
+use crate::plugin::WorldScale;
+use crate::props::layer::LayerProps;
+use crate::props::types::{ByoTextureFormat, ByoVal};
+use crate::style::tailwind::{TransformStyle, apply_transform_classes};
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{ImageRenderTarget, RenderTarget};
+use bevy::ecs::lifecycle::HookContext;
+use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureUsages};
 use bevy::render::view::Hdr;
+use bevy::window::PrimaryWindow;
 
-/// Tracks the render pipeline entities for a layer.
+/// Tracks the render pipeline entities for a layer. They go away with it, and
+/// with them the texture and everything in the layer.
 #[derive(Component)]
+#[component(on_remove = despawn_layer_render)]
 #[allow(dead_code)]
 pub struct LayerRender {
     /// Handle to the render texture.
@@ -30,53 +38,89 @@ pub struct LayerRender {
     pub scale_factor: f32,
 }
 
-/// Creates the render pipeline for a layer and returns the LayerRender component.
-/// Call this from commands.rs when spawning a `+layer`.
-///
-/// `width`/`height` are logical pixel dimensions. The render texture is created
-/// at physical resolution (`width * scale_factor` x `height * scale_factor`) for
-/// HiDPI crispness. The 3D plane uses logical dimensions to match the Camera3d's
-/// ScalingMode::WindowSize coordinate space.
-#[allow(clippy::too_many_arguments)]
-pub fn spawn_layer_render(
-    commands: &mut Commands,
-    images: &mut Assets<Image>,
-    meshes: &mut Assets<Mesh>,
-    materials: &mut Assets<StandardMaterial>,
-    window_entity: Option<Entity>,
-    width: u32,
-    height: u32,
-    scale_factor: f32,
-    z_offset: f32,
-    world_scale: f32,
-    format: &ByoTextureFormat,
-) -> LayerRender {
-    // 1. Create render texture at physical pixel resolution for HiDPI.
-    let physical_width = (width as f32 * scale_factor) as u32;
-    let physical_height = (height as f32 * scale_factor) as u32;
-    let size = Extent3d {
-        width: physical_width,
-        height: physical_height,
-        depth_or_array_layers: 1,
+fn despawn_layer_render(mut world: DeferredWorld, context: HookContext) {
+    let Some(render) = world.get::<LayerRender>(context.entity) else {
+        return;
     };
-    let texture_format = format.to_wgpu();
-    let fill = vec![0u8; format.bytes_per_pixel()];
-    let mut image = Image::new_fill(
-        size,
+    let entities = [render.camera, render.ui_root, render.plane];
+    let mut commands = world.commands();
+    for entity in entities {
+        commands.entity(entity).try_despawn();
+    }
+}
+
+/// Largest side of a texture in physical pixels that every GPU we support has.
+/// Going over it is a fatal error in wgpu.
+pub const MAX_TEXTURE_SIZE: u32 = 8192;
+
+/// Limit a layer's logical size to what can be a texture: at least a pixel, and
+/// at most [`MAX_TEXTURE_SIZE`] physical pixels.
+fn usable_size(size: u32, scale_factor: f32) -> u32 {
+    let max = (MAX_TEXTURE_SIZE as f32 / scale_factor.max(1.0)) as u32;
+    size.clamp(1, max.max(1))
+}
+
+/// An empty texture for a layer, at physical pixel resolution for HiDPI.
+fn layer_texture(width: u32, height: u32, scale_factor: f32, format: &ByoTextureFormat) -> Image {
+    let physical = |size: u32| ((size as f32 * scale_factor) as u32).clamp(1, MAX_TEXTURE_SIZE);
+    let mut image = Image::new_uninit(
+        Extent3d {
+            width: physical(width),
+            height: physical(height),
+            depth_or_array_layers: 1,
+        },
         TextureDimension::D2,
-        &fill,
-        texture_format,
+        format.to_wgpu(),
         RenderAssetUsages::default(),
     );
     image.texture_descriptor.usage =
         TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST | TextureUsages::RENDER_ATTACHMENT;
-    let image_handle = images.add(image);
+    image
+}
+
+/// Creates the render pipeline for a layer and returns the LayerRender component.
+///
+/// `width` and `height` are logical pixel dimensions. The render texture is created
+/// at physical resolution (`width * scale_factor` x `height * scale_factor`) for
+/// HiDPI crispness. The 3D plane uses logical dimensions to match the Camera3d's
+/// ScalingMode::WindowSize coordinate space.
+pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender {
+    let scale_factor = world
+        .query_filtered::<&Window, With<PrimaryWindow>>()
+        .iter(world)
+        .next()
+        .map_or(1.0, |w| w.scale_factor());
+    let world_scale = world.resource::<WorldScale>().0;
+
+    // Parse class once — resolve width, height, format from class with wire overrides
+    let mut ts = TransformStyle::default();
+    if let Some(class) = &props.class {
+        apply_transform_classes(&mut ts, class);
+    }
+    let size = |val: Option<&ByoVal>, fallback: u32| {
+        let size = match val.map(|v| v.0) {
+            Some(Val::Px(px)) => px as u32,
+            _ => fallback,
+        };
+        usable_size(size, scale_factor)
+    };
+    let width = size(props.width.as_ref().or(ts.width.as_ref()), 1280);
+    let height = size(props.height.as_ref().or(ts.height.as_ref()), 720);
+    let format = props.format.clone().or(ts.format).unwrap_or_default();
+
+    // 1. Create render texture.
+    let image = world.resource_mut::<Assets<Image>>().add(layer_texture(
+        width,
+        height,
+        scale_factor,
+        &format,
+    ));
 
     // 2. Spawn Camera2d targeting the render texture.
     //    order: -1 ensures layer cameras render before main cameras.
     //    ImageRenderTarget.scale_factor tells Bevy's UI system the DPI scale
     //    so layout happens in logical pixels while rendering at physical resolution.
-    let mut camera_cmd = commands.spawn((
+    let mut camera = world.spawn((
         Camera2d,
         Camera {
             order: -1,
@@ -84,17 +128,17 @@ pub fn spawn_layer_render(
             ..default()
         },
         RenderTarget::Image(ImageRenderTarget {
-            handle: image_handle.clone(),
+            handle: image.clone(),
             scale_factor,
         }),
     ));
     if format.is_hdr() {
-        camera_cmd.insert(Hdr);
+        camera.insert(Hdr);
     }
-    let camera = camera_cmd.id();
+    let camera = camera.id();
 
     // 3. Spawn UI root node targeting this camera
-    let ui_root = commands
+    let ui_root = world
         .spawn((
             Node {
                 width: Val::Percent(100.0),
@@ -108,35 +152,37 @@ pub fn spawn_layer_render(
     // 4. Spawn 3D plane with the render texture as material.
     //    Plane uses world-scaled dimensions — logical pixels converted to meters
     //    via world_scale so Camera3d's perspective projection maps 1:1 at Z=0.
+    //    `reconcile_layers` places it.
     let half = Vec2::new(width as f32 / 2.0, height as f32 / 2.0) * world_scale;
-    let plane_mesh = meshes.add(Plane3d::new(Vec3::Z, half));
-    let plane_material = materials.add(StandardMaterial {
-        base_color_texture: Some(image_handle.clone()),
-        unlit: true,
-        double_sided: true,
-        alpha_mode: AlphaMode::Blend,
-        ..default()
-    });
-
-    let mut plane_cmd = commands.spawn((
-        LayerPlane,
-        Mesh3d(plane_mesh),
-        MeshMaterial3d(plane_material),
-        Transform::from_xyz(0.0, 0.0, z_offset * world_scale),
-    ));
-    if let Some(window) = window_entity {
-        plane_cmd.insert(ChildOf(window));
-    }
-    let plane = plane_cmd.id();
+    let mesh = world
+        .resource_mut::<Assets<Mesh>>()
+        .add(Plane3d::new(Vec3::Z, half));
+    let material = world
+        .resource_mut::<Assets<StandardMaterial>>()
+        .add(StandardMaterial {
+            base_color_texture: Some(image.clone()),
+            unlit: true,
+            double_sided: true,
+            alpha_mode: AlphaMode::Blend,
+            ..default()
+        });
+    let plane = world
+        .spawn((
+            LayerPlane,
+            Mesh3d(mesh),
+            MeshMaterial3d(material),
+            Transform::default(),
+        ))
+        .id();
 
     LayerRender {
-        image: image_handle,
+        image,
         camera,
         ui_root,
         plane,
         width,
         height,
-        format: format.clone(),
+        format,
         scale_factor,
     }
 }
@@ -152,31 +198,15 @@ pub fn resize_layer_render(
     meshes: &mut Assets<Mesh>,
     mesh_handles: &Query<&Mesh3d, With<LayerPlane>>,
 ) {
+    let new_width = usable_size(new_width, render.scale_factor);
+    let new_height = usable_size(new_height, render.scale_factor);
     if render.width == new_width && render.height == new_height {
         return;
     }
 
     // 1. Resize the render texture (same handle, replace contents).
-    let physical_width = (new_width as f32 * render.scale_factor) as u32;
-    let physical_height = (new_height as f32 * render.scale_factor) as u32;
-    let size = Extent3d {
-        width: physical_width,
-        height: physical_height,
-        depth_or_array_layers: 1,
-    };
-    let texture_format = render.format.to_wgpu();
-    let fill = vec![0u8; render.format.bytes_per_pixel()];
     if let Some(image) = images.get_mut(&render.image) {
-        *image = Image::new_fill(
-            size,
-            TextureDimension::D2,
-            &fill,
-            texture_format,
-            RenderAssetUsages::default(),
-        );
-        image.texture_descriptor.usage = TextureUsages::TEXTURE_BINDING
-            | TextureUsages::COPY_DST
-            | TextureUsages::RENDER_ATTACHMENT;
+        *image = layer_texture(new_width, new_height, render.scale_factor, &render.format);
     }
 
     // 2. Resize the 3D plane mesh (same handle, replace contents).

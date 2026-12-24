@@ -7,6 +7,12 @@ use bevy::prelude::*;
 use byo::Prop;
 use byo::props::{ReadProp, WriteProp};
 
+/// Parse a number. Infinity and NaN don't count: layout and rendering can't deal
+/// with them.
+pub fn parse_f32(s: &str) -> Option<f32> {
+    s.parse().ok().filter(|v: &f32| v.is_finite())
+}
+
 // ---------------------------------------------------------------------------
 // ByoVal — wraps bevy::Val
 // ---------------------------------------------------------------------------
@@ -51,25 +57,25 @@ pub fn parse_val(s: &str) -> Option<Val> {
         _ => {}
     }
     if let Some(rest) = s.strip_suffix("vmin") {
-        return rest.parse::<f32>().ok().map(Val::VMin);
+        return parse_f32(rest).map(Val::VMin);
     }
     if let Some(rest) = s.strip_suffix("vmax") {
-        return rest.parse::<f32>().ok().map(Val::VMax);
+        return parse_f32(rest).map(Val::VMax);
     }
     if let Some(rest) = s.strip_suffix("vw") {
-        return rest.parse::<f32>().ok().map(Val::Vw);
+        return parse_f32(rest).map(Val::Vw);
     }
     if let Some(rest) = s.strip_suffix("vh") {
-        return rest.parse::<f32>().ok().map(Val::Vh);
+        return parse_f32(rest).map(Val::Vh);
     }
     if let Some(rest) = s.strip_suffix('%') {
-        return rest.parse::<f32>().ok().map(Val::Percent);
+        return parse_f32(rest).map(Val::Percent);
     }
     if let Some(rest) = s.strip_suffix("px") {
-        return rest.parse::<f32>().ok().map(Val::Px);
+        return parse_f32(rest).map(Val::Px);
     }
     // Bare number -> Px
-    s.parse::<f32>().ok().map(Val::Px)
+    parse_f32(s).map(Val::Px)
 }
 
 // ---------------------------------------------------------------------------
@@ -107,28 +113,25 @@ impl WriteProp for ByoAngle {
 /// Parse an angle string, returning radians. Bare numbers default to degrees.
 pub fn parse_angle(s: &str) -> Option<f32> {
     if let Some(rest) = s.strip_suffix("tau") {
-        return rest.parse::<f32>().ok().map(|v| v * std::f32::consts::TAU);
+        return parse_f32(rest).map(|v| v * std::f32::consts::TAU);
     }
     if let Some(rest) = s.strip_suffix("turn") {
-        return rest.parse::<f32>().ok().map(|v| v * std::f32::consts::TAU);
+        return parse_f32(rest).map(|v| v * std::f32::consts::TAU);
     }
     if let Some(rest) = s.strip_suffix("grad") {
-        return rest
-            .parse::<f32>()
-            .ok()
-            .map(|v| v * std::f32::consts::TAU / 400.0);
+        return parse_f32(rest).map(|v| v * std::f32::consts::TAU / 400.0);
     }
     if let Some(rest) = s.strip_suffix("rad") {
-        return rest.parse::<f32>().ok();
+        return parse_f32(rest);
     }
     if let Some(rest) = s.strip_suffix("pi") {
-        return rest.parse::<f32>().ok().map(|v| v * std::f32::consts::PI);
+        return parse_f32(rest).map(|v| v * std::f32::consts::PI);
     }
     if let Some(rest) = s.strip_suffix("deg") {
-        return rest.parse::<f32>().ok().map(|v| v.to_radians());
+        return parse_f32(rest).map(|v| v.to_radians());
     }
     // Bare number → degrees (Tailwind/CSS convention)
-    s.parse::<f32>().ok().map(|v| v.to_radians())
+    parse_f32(s).map(|v| v.to_radians())
 }
 
 // ---------------------------------------------------------------------------
@@ -471,15 +474,6 @@ impl ByoTextureFormat {
             Self::Rgb10a2Unorm => TextureFormat::Rgb10a2Unorm,
             Self::Rgba16Float => TextureFormat::Rgba16Float,
             Self::Rgba32Float => TextureFormat::Rgba32Float,
-        }
-    }
-
-    /// Bytes-per-pixel for the format (used for zero-fill at creation).
-    pub fn bytes_per_pixel(&self) -> usize {
-        match self {
-            Self::Rgba8UnormSrgb | Self::Rgba8Unorm | Self::Rgb10a2Unorm => 4,
-            Self::Rgba16Float => 8,
-            Self::Rgba32Float => 16,
         }
     }
 
@@ -1035,7 +1029,7 @@ mod tests {
     #[test]
     fn parse_angle_rad_suffix() {
         let r = parse_angle("1.5708rad").unwrap();
-        assert!((r - 1.5708).abs() < 1e-4);
+        assert!((r - std::f32::consts::FRAC_PI_2).abs() < 1e-4);
     }
 
     #[test]

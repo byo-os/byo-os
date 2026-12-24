@@ -13,7 +13,10 @@ mod resize;
 mod scroll;
 mod scroll_message;
 mod style;
+#[cfg(test)]
+mod tests;
 mod transition;
+mod tree;
 mod tty;
 
 use std::f32::consts::FRAC_PI_6;
