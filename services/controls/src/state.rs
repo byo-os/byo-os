@@ -82,6 +82,12 @@ impl KindState {
     }
 }
 
+/// Parse a number from a prop. Infinity and NaN don't count: arithmetic on them
+/// gives nothing useful, and `clamp` panics.
+pub fn number(value: &str) -> Option<f64> {
+    value.parse().ok().filter(|v: &f64| v.is_finite())
+}
+
 /// Derive the prefix for a control's expansion IDs from its source ID.
 ///
 /// Expansion objects all live in this daemon's own namespace, so the prefix has
@@ -128,7 +134,7 @@ impl ControlState {
             .map(|e| EventSubscriptionSet::parse(e))
             .unwrap_or_default();
 
-        let disabled = props.contains_key("disabled");
+        let disabled = props.get("disabled").is_some_and(|v| v != "false");
 
         let kind_state = match kind {
             ControlKind::Button => KindState::Button {
@@ -151,9 +157,9 @@ impl ControlState {
             }
             ControlKind::Slider => {
                 let value = if let Some(v) = props.get("value") {
-                    v.parse().ok()
+                    number(v)
                 } else if let Some(v) = props.get("default-value") {
-                    v.parse().ok()
+                    number(v)
                 } else {
                     Some(Self::default_slider_value(props))
                 };
@@ -166,11 +172,11 @@ impl ControlState {
             ControlKind::Scrollbar => {
                 let content_size = props
                     .get("content-size")
-                    .and_then(|v| v.parse().ok())
+                    .and_then(|v| number(v))
                     .unwrap_or(0.0);
                 let viewport_size = props
                     .get("viewport-size")
-                    .and_then(|v| v.parse().ok())
+                    .and_then(|v| number(v))
                     .unwrap_or(0.0);
                 KindState::Scrollbar {
                     thumb_hover: false,
@@ -186,14 +192,8 @@ impl ControlState {
                 }
             }
             ControlKind::ScrollView => {
-                let scroll_x = props
-                    .get("scroll-x")
-                    .and_then(|v| v.parse().ok())
-                    .unwrap_or(0.0);
-                let scroll_y = props
-                    .get("scroll-y")
-                    .and_then(|v| v.parse().ok())
-                    .unwrap_or(0.0);
+                let scroll_x = props.get("scroll-x").and_then(|v| number(v)).unwrap_or(0.0);
+                let scroll_y = props.get("scroll-y").and_then(|v| number(v)).unwrap_or(0.0);
                 KindState::ScrollView { scroll_x, scroll_y }
             }
         };
@@ -282,7 +282,7 @@ impl ControlState {
             .get("events")
             .map(|e| EventSubscriptionSet::parse(e))
             .unwrap_or_default();
-        self.disabled = new_props.contains_key("disabled");
+        self.disabled = new_props.get("disabled").is_some_and(|v| v != "false");
 
         match &mut self.kind_state {
             KindState::Checkbox { checked, .. } => {
@@ -295,7 +295,7 @@ impl ControlState {
             KindState::Slider { value, .. } => {
                 // Controlled slider: update value from prop
                 if new_props.contains_key("value") {
-                    *value = new_props.get("value").and_then(|v| v.parse().ok());
+                    *value = new_props.get("value").and_then(|v| number(v));
                 }
                 // (Uncontrolled: keep existing internal value)
             }
@@ -305,18 +305,18 @@ impl ControlState {
                 ..
             } => {
                 // Update content/viewport sizes from props (arrive via reduced state)
-                if let Some(v) = new_props.get("content-size").and_then(|v| v.parse().ok()) {
+                if let Some(v) = new_props.get("content-size").and_then(|v| number(v)) {
                     *content_size = v;
                 }
-                if let Some(v) = new_props.get("viewport-size").and_then(|v| v.parse().ok()) {
+                if let Some(v) = new_props.get("viewport-size").and_then(|v| number(v)) {
                     *viewport_size = v;
                 }
             }
             KindState::ScrollView { scroll_x, scroll_y } => {
-                if let Some(v) = new_props.get("scroll-x").and_then(|v| v.parse().ok()) {
+                if let Some(v) = new_props.get("scroll-x").and_then(|v| number(v)) {
                     *scroll_x = v;
                 }
-                if let Some(v) = new_props.get("scroll-y").and_then(|v| v.parse().ok()) {
+                if let Some(v) = new_props.get("scroll-y").and_then(|v| number(v)) {
                     *scroll_y = v;
                 }
             }
@@ -327,14 +327,8 @@ impl ControlState {
     }
 
     fn default_slider_value(props: &HashMap<String, String>) -> f64 {
-        let min = props
-            .get("min")
-            .and_then(|v| v.parse::<f64>().ok())
-            .unwrap_or(0.0);
-        let max = props
-            .get("max")
-            .and_then(|v| v.parse::<f64>().ok())
-            .unwrap_or(100.0);
+        let min = props.get("min").and_then(|v| number(v)).unwrap_or(0.0);
+        let max = props.get("max").and_then(|v| number(v)).unwrap_or(100.0);
         (min + max) / 2.0
     }
 
@@ -389,25 +383,23 @@ impl ControlState {
 
     /// Get the slider min value.
     pub fn slider_min(&self) -> f64 {
-        self.props
-            .get("min")
-            .and_then(|v| v.parse().ok())
-            .unwrap_or(0.0)
+        self.props.get("min").and_then(|v| number(v)).unwrap_or(0.0)
     }
 
-    /// Get the slider max value.
+    /// Get the slider max value, which is never less than the min value.
     pub fn slider_max(&self) -> f64 {
         self.props
             .get("max")
-            .and_then(|v| v.parse().ok())
+            .and_then(|v| number(v))
             .unwrap_or(100.0)
+            .max(self.slider_min())
     }
 
     /// Get the slider step value.
     pub fn slider_step(&self) -> f64 {
         self.props
             .get("step")
-            .and_then(|v| v.parse().ok())
+            .and_then(|v| number(v))
             .unwrap_or(1.0)
     }
 
@@ -651,6 +643,53 @@ mod tests {
         let props = make_props(&[("label", "Save")]);
         let state = ControlState::new(ControlKind::Button, "save", &props);
         assert_eq!(state.id_prefix, "save");
+    }
+
+    #[test]
+    fn extreme_props_are_harmless() {
+        let values = [
+            "", "x", "-1", "0", "1e-300", "1e300", "NaN", "inf", "-inf", "50",
+        ];
+        let names = [
+            "min",
+            "max",
+            "step",
+            "value",
+            "content-size",
+            "viewport-size",
+        ];
+        let mut props = HashMap::new();
+        for a in values {
+            for b in values {
+                for (i, name) in names.iter().enumerate() {
+                    let value = [a, b][i % 2];
+                    props.insert(name.to_string(), value.to_string());
+                }
+                props.insert("scroll-position".into(), b.into());
+                for kind in [ControlKind::Slider, ControlKind::Scrollbar] {
+                    let mut state = ControlState::new(kind, "app:c", &props);
+                    state.update_props(&props);
+                    if let KindState::Scrollbar {
+                        scroll_overflow, ..
+                    } = &mut state.kind_state
+                    {
+                        *scroll_overflow = 30.0;
+                    }
+                    state.snap_slider_value(5.0);
+                    assert!((0.0..=100.0).contains(&state.slider_pct()));
+                    let mut em = byo::emitter::Emitter::new(Vec::new());
+                    crate::expand::expand_slider(&mut em, &state).unwrap();
+                    crate::expand::expand_scrollbar(&mut em, &state).unwrap();
+                }
+            }
+        }
+    }
+
+    #[test]
+    fn slider_with_min_above_max() {
+        let props = make_props(&[("min", "10"), ("max", "5")]);
+        let state = ControlState::new(ControlKind::Slider, "app:s", &props);
+        assert_eq!(state.snap_slider_value(7.0), 10.0);
     }
 
     #[test]

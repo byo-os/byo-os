@@ -326,7 +326,7 @@ fn scrollbar_thumb_geometry(state: &ControlState) -> (f64, f64) {
     let scroll_position = state
         .props
         .get("scroll-position")
-        .and_then(|v| v.parse::<f64>().ok())
+        .and_then(|v| crate::state::number(v))
         .unwrap_or(0.0);
     let overflow = *scroll_overflow;
 
@@ -349,7 +349,7 @@ fn scrollbar_thumb_geometry(state: &ControlState) -> (f64, f64) {
         let min_squeeze_pct = MIN_SQUEEZE_THUMB_PX / viewport_size * 100.0;
         let squeeze_ratio = (overflow.abs() / viewport_size).min(1.0);
         let squeeze_pct = thumb_pct * squeeze_ratio;
-        let squeezed_thumb = (thumb_pct - squeeze_pct).max(min_squeeze_pct);
+        let squeezed_thumb = (thumb_pct - squeeze_pct).max(min_squeeze_pct).min(100.0);
 
         if overflow > 0.0 {
             // Past end: thumb squeezes upward from the bottom

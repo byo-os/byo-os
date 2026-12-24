@@ -24,7 +24,7 @@ use crate::expand::{
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
     patch_slider_state, resolve_scrollbar_style,
 };
-use crate::state::{ControlKind, ControlState, Daemon, KindState};
+use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 
 /// Which sub-element of a scrollbar was targeted by an event.
 #[derive(Debug)]
@@ -128,16 +128,21 @@ impl StdinHandler {
             Some("scroll-view") => ControlKind::ScrollView,
             other => {
                 tracing::warn!("unknown control kind: {other:?}");
-                return Ok(());
+                // The app is waiting for an answer, even if it's nothing.
+                let mut em = Emitter::new(&mut self.stdout);
+                return em.frame(|em| em.expanded_with(seq, |_| Ok(())));
             }
         };
 
         // Update existing state or create new.
         // For re-expansions, preserve interaction state (hover, pressed, etc.)
         // and internal state (scroll positions, content/viewport sizes).
-        if let Some(existing) = self.daemon.get_mut(&source_qid) {
+        if let Some(existing) = self.daemon.get_mut(&source_qid)
+            && existing.kind() == control_kind
+        {
             existing.update_props(&prop_map);
         } else {
+            self.daemon.remove(&source_qid);
             let state = ControlState::new(control_kind, &source_qid, &prop_map);
             self.daemon.register(state);
         }
@@ -473,7 +478,7 @@ impl StdinHandler {
                     let max_scroll = (content_size - viewport_size).max(0.0);
 
                     let new_scroll = if track_size > 0.0 {
-                        (pos / track_size * max_scroll).clamp(0.0, max_scroll)
+                        (pos / track_size * max_scroll).min(max_scroll).max(0.0)
                     } else {
                         0.0
                     };
@@ -731,7 +736,9 @@ impl StdinHandler {
         let new_scroll = if scrollable_track > 0.0 {
             let scroll_per_pixel = max_scroll / scrollable_track;
             let delta = current_pos - drag_start_pos;
-            (drag_start_scroll + delta * scroll_per_pixel).clamp(0.0, max_scroll)
+            (drag_start_scroll + delta * scroll_per_pixel)
+                .min(max_scroll)
+                .max(0.0)
         } else {
             0.0
         };
@@ -1250,15 +1257,12 @@ impl StdinHandler {
     }
 
     fn handle_destroy(&mut self, id: &str) {
-        // The orchestrator sends -type {qualified_id} when the source is destroyed.
-        // Try direct lookup first, then check reverse map.
+        // The orchestrator sends `-type {qualified_id}` for the control as well as
+        // the objects of its expansion. Only the former matters: parts also go
+        // away when a control is expanded differently.
         if self.daemon.get(id).is_some() {
             info!("destroy control {id}");
             self.daemon.remove(id);
-        } else if let Some(source_qid) = self.daemon.resolve(id) {
-            let source_qid = source_qid.to_owned();
-            info!("destroy control {source_qid} (via expansion id {id})");
-            self.daemon.remove(&source_qid);
         }
     }
 }
@@ -1365,7 +1369,7 @@ fn ack_only(stdout: &mut Stdout, kind: &str, seq: u64) -> io::Result<()> {
 
 /// Read an f64 from a prop map, returning a default if missing or unparseable.
 fn get_f64(map: &HashMap<String, String>, key: &str, default: f64) -> f64 {
-    map.get(key).and_then(|v| v.parse().ok()).unwrap_or(default)
+    map.get(key).and_then(|v| number(v)).unwrap_or(default)
 }
 
 /// Convert a Prop slice to a HashMap for easy lookup.
