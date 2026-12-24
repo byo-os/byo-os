@@ -91,7 +91,7 @@ pub fn button_root_class(state: &ControlState) -> String {
 
 /// Emit the expansion for a button.
 pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
     let size = state.props.get("size").map(|s| s.as_str()).unwrap_or("md");
     let (_, text_size) = button_size_classes(size);
@@ -148,7 +148,7 @@ fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
 
 /// Emit the expansion for a checkbox.
 pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
     let checked = state.checked().unwrap_or(false);
 
@@ -188,7 +188,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
 
 /// Emit the expansion for a slider.
 pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
     let value = state.value().unwrap_or(50.0);
     let pct = state.slider_pct();
@@ -253,7 +253,7 @@ pub fn patch_button_state<W: io::Write>(
     em: &mut Emitter<W>,
     state: &ControlState,
 ) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let class = button_root_class(state);
     byo_write!(em, @view {format!("{id}-root")} class={class})
 }
@@ -263,7 +263,7 @@ pub fn patch_checkbox_state<W: io::Write>(
     em: &mut Emitter<W>,
     state: &ControlState,
 ) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let checked = state.checked().unwrap_or(false);
     let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
     let check_content = if checked { "\u{2713}" } else { "" };
@@ -279,7 +279,7 @@ pub fn patch_slider_state<W: io::Write>(
     em: &mut Emitter<W>,
     state: &ControlState,
 ) -> io::Result<()> {
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let value = state.value().unwrap_or(50.0);
     let pct = state.slider_pct();
 
@@ -445,7 +445,7 @@ pub fn expand_scrollbar<W: io::Write>(em: &mut Emitter<W>, state: &ControlState)
     else {
         return Ok(());
     };
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let is_vertical = state.is_vertical();
     let style = state.scrollbar_style();
 
@@ -582,7 +582,7 @@ pub fn patch_scrollbar_state<W: io::Write>(
     else {
         return Ok(());
     };
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let is_vertical = state.is_vertical();
     let style = state.scrollbar_style();
 
@@ -633,7 +633,7 @@ pub fn expand_scroll_view<W: io::Write>(
     else {
         return Ok(());
     };
-    let id = &state.local_id;
+    let id = &state.id_prefix;
     let direction = state
         .props
         .get("direction")
@@ -760,8 +760,8 @@ mod tests {
         let props = make_props(&[("label", "Save")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         let out = expand_to_string(|em| expand_button(em, &state));
-        assert!(out.contains("+view save-root"));
-        assert!(out.contains("+text save-label content=Save"));
+        assert!(out.contains("+view app_-save-root"));
+        assert!(out.contains("+text app_-save-label content=Save"));
         assert!(out.contains("bg-zinc-700"));
         assert!(out.contains("events="));
         assert!(out.contains("pointer-events=auto"));
@@ -790,10 +790,10 @@ mod tests {
         let props = make_props(&[("label", "Agree")]);
         let state = ControlState::new(ControlKind::Checkbox, "app:agree", &props);
         let out = expand_to_string(|em| expand_checkbox(em, &state));
-        assert!(out.contains("+view agree-root"));
-        assert!(out.contains("+view agree-box"));
-        assert!(out.contains("+text agree-check content=\"\""));
-        assert!(out.contains("+text agree-label content=Agree"));
+        assert!(out.contains("+view app_-agree-root"));
+        assert!(out.contains("+view app_-agree-box"));
+        assert!(out.contains("+text app_-agree-check content=\"\""));
+        assert!(out.contains("+text app_-agree-label content=Agree"));
         assert!(out.contains("border-zinc-500"));
     }
 
@@ -811,11 +811,11 @@ mod tests {
         let props = make_props(&[("label", "Volume")]);
         let state = ControlState::new(ControlKind::Slider, "app:vol", &props);
         let out = expand_to_string(|em| expand_slider(em, &state));
-        assert!(out.contains("+view vol-root"));
-        assert!(out.contains("+view vol-track"));
-        assert!(out.contains("+view vol-fill"));
-        assert!(out.contains("+text vol-label content=Volume"));
-        assert!(out.contains("+text vol-value content=50"));
+        assert!(out.contains("+view app_-vol-root"));
+        assert!(out.contains("+view app_-vol-track"));
+        assert!(out.contains("+view app_-vol-fill"));
+        assert!(out.contains("+text app_-vol-label content=Volume"));
+        assert!(out.contains("+text app_-vol-value content=50"));
         assert!(out.contains("width=50.0%"));
     }
 
@@ -840,9 +840,9 @@ mod tests {
         ]);
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
-        assert!(out.contains("+view sb-root"));
-        assert!(out.contains("+view sb-track"));
-        assert!(out.contains("+view sb-thumb"));
+        assert!(out.contains("+view controls_-sb-root"));
+        assert!(out.contains("+view controls_-sb-track"));
+        assert!(out.contains("+view controls_-sb-thumb"));
         assert!(out.contains("right-0 top-0 bottom-0"));
         assert!(out.contains("w-2")); // modern default: thin track
         assert!(out.contains("height=50.00%"));
@@ -903,17 +903,17 @@ mod tests {
         let state = ControlState::new(ControlKind::ScrollView, "app:content", &props);
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         eprintln!("=== SCROLL-VIEW EXPANSION ===\n{out}\n=== END ===");
-        assert!(out.contains("+view content-root"));
-        assert!(out.contains("+view content-viewport"));
+        assert!(out.contains("+view app_-content-root"));
+        assert!(out.contains("+view app_-content-viewport"));
         assert!(out.contains("overflow-y=scroll"));
         assert!(out.contains("overflow-x=hidden"));
         // No scroll-y in output: uncontrolled mode (compositor owns scroll position)
         assert!(!out.contains("scroll-y="));
         // Scroll events on root with forward() to viewport, resize on viewport
-        assert!(out.contains("events=\"scroll forward(content-viewport)\""));
+        assert!(out.contains("events=\"scroll forward(app_-content-viewport)\""));
         assert!(out.contains("events=resize"));
         assert!(out.contains("::_ {"));
-        assert!(out.contains("+scrollbar content-scrollbar-y"));
+        assert!(out.contains("+scrollbar app_-content-scrollbar-y"));
         assert!(out.contains("direction=vertical"));
     }
 
@@ -924,10 +924,10 @@ mod tests {
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         assert!(out.contains("overflow-x=scroll"));
         assert!(out.contains("overflow-y=hidden"));
-        assert!(out.contains("+scrollbar hscroll-scrollbar-x"));
+        assert!(out.contains("+scrollbar app_-hscroll-scrollbar-x"));
         assert!(out.contains("direction=horizontal"));
         // Should NOT have vertical scrollbar
-        assert!(!out.contains("+scrollbar hscroll-scrollbar-y"));
+        assert!(!out.contains("+scrollbar app_-hscroll-scrollbar-y"));
     }
 
     #[test]
@@ -937,8 +937,8 @@ mod tests {
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         assert!(out.contains("overflow-x=scroll"));
         assert!(out.contains("overflow-y=scroll"));
-        assert!(out.contains("+scrollbar both-scrollbar-y"));
-        assert!(out.contains("+scrollbar both-scrollbar-x"));
+        assert!(out.contains("+scrollbar app_-both-scrollbar-y"));
+        assert!(out.contains("+scrollbar app_-both-scrollbar-x"));
     }
 
     #[test]
@@ -946,7 +946,7 @@ mod tests {
         let props = make_props(&[("scrollbar", "none"), ("height", "400")]);
         let state = ControlState::new(ControlKind::ScrollView, "app:nosb", &props);
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
-        assert!(out.contains("+view nosb-viewport"));
+        assert!(out.contains("+view app_-nosb-viewport"));
         assert!(!out.contains("+scrollbar"));
     }
 
@@ -1039,7 +1039,7 @@ mod tests {
         let state = ControlState::new(ControlKind::ScrollView, "app:content", &props);
         let out = expand_to_string(|em| expand_scroll_view(em, &state));
         // Classic style should still emit scrollbar
-        assert!(out.contains("+scrollbar content-scrollbar-y"));
+        assert!(out.contains("+scrollbar app_-content-scrollbar-y"));
         assert!(out.contains("style=classic"));
     }
 

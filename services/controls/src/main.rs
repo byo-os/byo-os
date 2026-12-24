@@ -170,7 +170,7 @@ impl StdinHandler {
     ) -> io::Result<()> {
         info!("received event {}({seq}) target={id}", kind.as_str());
 
-        // Timer fire events use a naming convention: {scrollbar_local_id}-fade
+        // Timer fire events use a naming convention: {scrollbar_prefix}-fade
         if *kind == EventKind::Fire {
             return self.on_fire(seq, id);
         }
@@ -228,8 +228,8 @@ impl StdinHandler {
     }
 
     /// Determine if the event target is a scrollbar sub-element and which one.
-    fn scrollbar_target_kind(local_id: &str, expansion_id: &str) -> ScrollbarTarget {
-        match expansion_id.strip_prefix(local_id) {
+    fn scrollbar_target_kind(id_prefix: &str, expansion_id: &str) -> ScrollbarTarget {
+        match expansion_id.strip_prefix(id_prefix) {
             Some("-thumb") => ScrollbarTarget::Thumb,
             Some("-track") => ScrollbarTarget::Track,
             _ => ScrollbarTarget::Other,
@@ -260,7 +260,7 @@ impl StdinHandler {
                 fade_visible,
                 ..
             } => {
-                match Self::scrollbar_target_kind(&state.local_id, expansion_id) {
+                match Self::scrollbar_target_kind(&state.id_prefix, expansion_id) {
                     ScrollbarTarget::Thumb => *thumb_hover = true,
                     ScrollbarTarget::Track => *track_hover = true,
                     ScrollbarTarget::Other => {}
@@ -268,7 +268,7 @@ impl StdinHandler {
                 // Fade-in on hover and cancel any pending fade-out timer
                 if resolve_scrollbar_style(&state.props) == "modern" {
                     *fade_visible = true;
-                    fade_cancel_timer = Some(format!("{}-fade", state.local_id));
+                    fade_cancel_timer = Some(format!("{}-fade", state.id_prefix));
                 }
             }
             KindState::Button { hover, .. }
@@ -324,7 +324,7 @@ impl StdinHandler {
                 track_hover,
                 ..
             } => {
-                match Self::scrollbar_target_kind(&state.local_id, expansion_id) {
+                match Self::scrollbar_target_kind(&state.id_prefix, expansion_id) {
                     ScrollbarTarget::Thumb => {
                         *thumb_hover = false;
                         // Don't clear thumb_pressed here — it's cleared on PointerUp.
@@ -336,7 +336,7 @@ impl StdinHandler {
                 }
                 // Arm fade-out timer on leave (fade_visible stays true until timer fires)
                 if resolve_scrollbar_style(&state.props) == "modern" {
-                    fade_arm_timer = Some(format!("{}-fade", state.local_id));
+                    fade_arm_timer = Some(format!("{}-fade", state.id_prefix));
                 }
             }
             KindState::Button { hover, pressed }
@@ -391,7 +391,7 @@ impl StdinHandler {
         let is_scrollbar = state.kind() == ControlKind::Scrollbar;
 
         if is_scrollbar {
-            let target = Self::scrollbar_target_kind(&state.local_id, expansion_id);
+            let target = Self::scrollbar_target_kind(&state.id_prefix, expansion_id);
             match target {
                 ScrollbarTarget::Thumb => {
                     byo_read_props!(props,
@@ -497,7 +497,7 @@ impl StdinHandler {
                         if let Some(sv_qid) = &scroll_view_qid
                             && let Some(sv_state) = daemon.get(sv_qid)
                         {
-                            let sv_id = &sv_state.local_id;
+                            let sv_id = &sv_state.id_prefix;
                             if is_vertical {
                                 byo_write!(em,
                                     @view {format!("{sv_id}-viewport")}
@@ -555,7 +555,7 @@ impl StdinHandler {
         // Scrollbar thumb release
         if state.kind() == ControlKind::Scrollbar {
             let was_thumb = matches!(
-                Self::scrollbar_target_kind(&state.local_id, expansion_id),
+                Self::scrollbar_target_kind(&state.id_prefix, expansion_id),
                 ScrollbarTarget::Thumb
             );
             let is_vertical = state.is_vertical();
@@ -577,7 +577,7 @@ impl StdinHandler {
                 if let Some(ref sv_qid) = scroll_view_qid
                     && let Some(sv_state) = daemon.get(sv_qid)
                 {
-                    let sv_id = &sv_state.local_id;
+                    let sv_id = &sv_state.id_prefix;
                     if is_vertical {
                         byo_write!(em, @view {format!("{sv_id}-viewport")} ~scroll-y)?;
                     } else {
@@ -771,7 +771,7 @@ impl StdinHandler {
             if let Some(sv_qid) = &scroll_view_qid
                 && let Some(sv_state) = daemon.get(sv_qid)
             {
-                let sv_id = &sv_state.local_id;
+                let sv_id = &sv_state.id_prefix;
                 if is_vertical {
                     byo_write!(em,
                         @view {format!("{sv_id}-viewport")}
@@ -835,7 +835,7 @@ impl StdinHandler {
         );
 
         let wants_scroll = state.app_wants_event(&EventKind::Scroll);
-        let id = state.local_id.clone();
+        let id = state.id_prefix.clone();
 
         // Update scroll-view state from compositor-authoritative position
         let state = self.daemon.get_mut(source_qid).unwrap();
@@ -1029,8 +1029,8 @@ impl StdinHandler {
     }
 
     fn on_fire(&mut self, seq: u64, id: &str) -> io::Result<()> {
-        // Timer IDs follow the convention: {scrollbar_local_id}-fade
-        let scrollbar_local_id = match id.strip_suffix("-fade") {
+        // Timer IDs follow the convention: {scrollbar_prefix}-fade
+        let scrollbar_prefix = match id.strip_suffix("-fade") {
             Some(s) => s,
             None => {
                 info!("  fire: unknown timer {id}, ACK-only");
@@ -1039,14 +1039,14 @@ impl StdinHandler {
             }
         };
 
-        // Find the scrollbar by local_id
+        // Find the scrollbar by ID prefix
         let source_qid = self
             .daemon
             .controls
             .iter()
             .find(|(_, state)| {
                 matches!(state.kind_state, KindState::Scrollbar { .. })
-                    && state.local_id == scrollbar_local_id
+                    && state.id_prefix == scrollbar_prefix
             })
             .map(|(qid, _)| qid.clone());
 
@@ -1244,7 +1244,7 @@ impl StdinHandler {
             }
         };
 
-        let viewport_id = format!("{}-viewport", state.local_id);
+        let viewport_id = format!("{}-viewport", state.id_prefix);
         let mut em = Emitter::new(&mut self.stdout);
         em.frame(|em| em.message(kind.as_str(), &viewport_id, props))
     }
@@ -1314,7 +1314,7 @@ fn fade_in_scrollbar(daemon: &mut Daemon, qid: &str) -> Option<String> {
         if let KindState::Scrollbar { fade_visible, .. } = &mut sb.kind_state {
             *fade_visible = true;
         }
-        Some(format!("{}-fade", sb.local_id))
+        Some(format!("{}-fade", sb.id_prefix))
     } else {
         None
     }

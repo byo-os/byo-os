@@ -82,13 +82,32 @@ impl KindState {
     }
 }
 
+/// Derive the prefix for a control's expansion IDs from its source ID.
+///
+/// Expansion objects all live in this daemon's own namespace, so the prefix has
+/// to include the source client: otherwise `app1:save` and `app2:save` would
+/// both expand to `save-root`. Underscores in the client name are doubled, which
+/// makes the `_-` separator unambiguous (`a_-b:c` and `a:b_-c` stay distinct).
+fn expansion_prefix(source_qid: &str) -> String {
+    match source_qid.split_once(':') {
+        Some((client, local)) => format!("{}_-{local}", client.replace('_', "__")),
+        None => source_qid.to_owned(),
+    }
+}
+
+/// The local part of a qualified ID (after ':').
+fn local_part(qid: &str) -> &str {
+    qid.split_once(':').map_or(qid, |(_, local)| local)
+}
+
 /// State for a single control instance.
 #[derive(Debug)]
 pub struct ControlState {
     /// The source qualified ID (e.g. "app:save").
     pub source_qid: String,
-    /// The local part of the source ID (after ':'), used as prefix for expansion IDs.
-    pub local_id: String,
+    /// Prefix for this control's expansion IDs, unique per source object.
+    /// See [`expansion_prefix`].
+    pub id_prefix: String,
     /// Semantic props from the app (label, variant, etc.).
     pub props: HashMap<String, String>,
     /// Parsed event subscriptions from the app's `events` prop.
@@ -102,11 +121,7 @@ pub struct ControlState {
 impl ControlState {
     /// Create a new ControlState from an expand request.
     pub fn new(kind: ControlKind, source_qid: &str, props: &HashMap<String, String>) -> Self {
-        let local_id = source_qid
-            .split_once(':')
-            .map(|(_, id)| id)
-            .unwrap_or(source_qid)
-            .to_owned();
+        let id_prefix = expansion_prefix(source_qid);
 
         let app_events = props
             .get("events")
@@ -185,7 +200,7 @@ impl ControlState {
 
         Self {
             source_qid: source_qid.to_owned(),
-            local_id,
+            id_prefix,
             props: props.clone(),
             app_events,
             disabled,
@@ -427,7 +442,7 @@ impl ControlState {
 pub struct Daemon {
     /// Maps source qualified ID → ControlState.
     pub controls: HashMap<String, ControlState>,
-    /// Maps expansion local ID (e.g. "save-root") → source qualified ID (e.g. "app:save").
+    /// Maps expansion local ID (e.g. "app_-save-root") → source qualified ID (e.g. "app:save").
     pub reverse: HashMap<String, String>,
     /// Per-event-type outbound sequence counters for events emitted to apps.
     pub event_seqs: HashMap<String, u64>,
@@ -459,28 +474,29 @@ impl Daemon {
     /// Register a control and its expansion ID reverse mappings.
     pub fn register(&mut self, state: ControlState) {
         let source_qid = state.source_qid.clone();
-        let local_id = state.local_id.clone();
+        let id_prefix = state.id_prefix.clone();
         let kind = state.kind();
 
         // Register reverse mappings for all expansion IDs
         for suffix in kind.expansion_suffixes() {
-            let expansion_id = format!("{local_id}-{suffix}");
+            let expansion_id = format!("{id_prefix}-{suffix}");
             self.reverse.insert(expansion_id, source_qid.clone());
         }
 
         // Maintain scroll-view ↔ scrollbar index
         if kind == ControlKind::Scrollbar {
-            self.link_scrollbar(&local_id, &source_qid);
+            self.link_scrollbar(&source_qid);
         } else if kind == ControlKind::ScrollView {
-            self.link_scroll_view(&local_id, &source_qid);
+            self.link_scroll_view(&id_prefix, &source_qid);
         }
 
         self.controls.insert(source_qid, state);
     }
 
     /// Link a newly registered scrollbar to its parent scroll-view (if already registered).
-    fn link_scrollbar(&mut self, scrollbar_local_id: &str, scrollbar_qid: &str) {
-        let (parent_local, is_y) = if let Some(p) = scrollbar_local_id.strip_suffix("-scrollbar-y")
+    fn link_scrollbar(&mut self, scrollbar_qid: &str) {
+        let scrollbar_local_id = local_part(scrollbar_qid);
+        let (parent_prefix, is_y) = if let Some(p) = scrollbar_local_id.strip_suffix("-scrollbar-y")
         {
             (p, true)
         } else if let Some(p) = scrollbar_local_id.strip_suffix("-scrollbar-x") {
@@ -489,11 +505,12 @@ impl Daemon {
             return;
         };
 
-        // Find the scroll-view by local_id
+        // The scrollbar was created by the scroll-view's own expansion, so its
+        // local ID starts with the scroll-view's expansion prefix.
         let parent_qid = self
             .controls
             .values()
-            .find(|s| s.kind() == ControlKind::ScrollView && s.local_id == parent_local)
+            .find(|s| s.kind() == ControlKind::ScrollView && s.id_prefix == parent_prefix)
             .map(|s| s.source_qid.clone());
 
         if let Some(ref parent_qid) = parent_qid {
@@ -512,18 +529,18 @@ impl Daemon {
     }
 
     /// Link a newly registered scroll-view to any already-registered child scrollbars.
-    fn link_scroll_view(&mut self, scroll_view_local_id: &str, scroll_view_qid: &str) {
+    fn link_scroll_view(&mut self, scroll_view_prefix: &str, scroll_view_qid: &str) {
         let mut y_qid = None;
         let mut x_qid = None;
         for state in self.controls.values() {
             if state.kind() == ControlKind::Scrollbar
-                && let Some(parent) = state
-                    .local_id
+                && let local_id = local_part(&state.source_qid)
+                && let Some(parent) = local_id
                     .strip_suffix("-scrollbar-y")
-                    .or_else(|| state.local_id.strip_suffix("-scrollbar-x"))
-                && parent == scroll_view_local_id
+                    .or_else(|| local_id.strip_suffix("-scrollbar-x"))
+                && parent == scroll_view_prefix
             {
-                if state.local_id.ends_with("-y") {
+                if local_id.ends_with("-y") {
                     y_qid = Some(state.source_qid.clone());
                 } else {
                     x_qid = Some(state.source_qid.clone());
@@ -578,7 +595,7 @@ impl Daemon {
     pub fn remove(&mut self, source_qid: &str) {
         if let Some(state) = self.controls.remove(source_qid) {
             for suffix in state.kind().expansion_suffixes() {
-                let expansion_id = format!("{}-{suffix}", state.local_id);
+                let expansion_id = format!("{}-{suffix}", state.id_prefix);
                 self.reverse.remove(&expansion_id);
             }
             // Clean up scroll index
@@ -623,17 +640,17 @@ mod tests {
     }
 
     #[test]
-    fn control_state_local_id_extraction() {
+    fn expansion_prefix_includes_client() {
         let props = make_props(&[("label", "Save")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
-        assert_eq!(state.local_id, "save");
+        assert_eq!(state.id_prefix, "app_-save");
     }
 
     #[test]
     fn control_state_unqualified_id() {
         let props = make_props(&[("label", "Save")]);
         let state = ControlState::new(ControlKind::Button, "save", &props);
-        assert_eq!(state.local_id, "save");
+        assert_eq!(state.id_prefix, "save");
     }
 
     #[test]
@@ -721,9 +738,28 @@ mod tests {
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         daemon.register(state);
 
-        assert_eq!(daemon.resolve("save-root"), Some("app:save"));
-        assert_eq!(daemon.resolve("save-label"), Some("app:save"));
-        assert!(daemon.resolve("save-box").is_none()); // not a button suffix
+        assert_eq!(daemon.resolve("app_-save-root"), Some("app:save"));
+        assert_eq!(daemon.resolve("app_-save-label"), Some("app:save"));
+        assert!(daemon.resolve("app_-save-box").is_none()); // not a button suffix
+    }
+
+    #[test]
+    fn same_local_id_in_two_apps_resolves_separately() {
+        let mut daemon = Daemon::new();
+        let props = make_props(&[]);
+        for qid in ["app1:save", "app2:save"] {
+            daemon.register(ControlState::new(ControlKind::Button, qid, &props));
+        }
+        assert_eq!(daemon.resolve("app1_-save-root"), Some("app1:save"));
+        assert_eq!(daemon.resolve("app2_-save-root"), Some("app2:save"));
+    }
+
+    #[test]
+    fn expansion_prefix_is_unambiguous() {
+        let qids = ["a:b_-c", "a_-b:c", "a_:b", "a:_b", "a:-b", "a-:b", "a__:b"];
+        let prefixes: std::collections::HashSet<_> =
+            qids.iter().map(|q| expansion_prefix(q)).collect();
+        assert_eq!(prefixes.len(), qids.len(), "{prefixes:?}");
     }
 
     #[test]
@@ -733,9 +769,9 @@ mod tests {
         let state = ControlState::new(ControlKind::Checkbox, "app:check", &props);
         daemon.register(state);
 
-        assert!(daemon.resolve("check-root").is_some());
+        assert!(daemon.resolve("app_-check-root").is_some());
         daemon.remove("app:check");
-        assert!(daemon.resolve("check-root").is_none());
+        assert!(daemon.resolve("app_-check-root").is_none());
         assert!(daemon.get("app:check").is_none());
     }
 
@@ -774,7 +810,7 @@ mod tests {
         ]);
         daemon.register(ControlState::new(
             ControlKind::Scrollbar,
-            "controls:content-scrollbar-y",
+            "controls:app_-content-scrollbar-y",
             &sb_y_props,
         ));
 
@@ -785,33 +821,33 @@ mod tests {
         ]);
         daemon.register(ControlState::new(
             ControlKind::Scrollbar,
-            "controls:content-scrollbar-x",
+            "controls:app_-content-scrollbar-x",
             &sb_x_props,
         ));
 
         // Forward lookup: scroll-view → scrollbars
         let (y, x) = daemon.scroll_view_children("app:content");
-        assert_eq!(y.as_deref(), Some("controls:content-scrollbar-y"));
-        assert_eq!(x.as_deref(), Some("controls:content-scrollbar-x"));
+        assert_eq!(y.as_deref(), Some("controls:app_-content-scrollbar-y"));
+        assert_eq!(x.as_deref(), Some("controls:app_-content-scrollbar-x"));
 
         // Reverse lookup: scrollbar → scroll-view
         assert_eq!(
-            daemon.scrollbar_parent("controls:content-scrollbar-y"),
+            daemon.scrollbar_parent("controls:app_-content-scrollbar-y"),
             Some("app:content")
         );
         assert_eq!(
-            daemon.scrollbar_parent("controls:content-scrollbar-x"),
+            daemon.scrollbar_parent("controls:app_-content-scrollbar-x"),
             Some("app:content")
         );
 
         // Remove scrollbar-y → parent index updated
-        daemon.remove("controls:content-scrollbar-y");
+        daemon.remove("controls:app_-content-scrollbar-y");
         let (y, x) = daemon.scroll_view_children("app:content");
         assert_eq!(y, None);
-        assert_eq!(x.as_deref(), Some("controls:content-scrollbar-x"));
+        assert_eq!(x.as_deref(), Some("controls:app_-content-scrollbar-x"));
         assert!(
             daemon
-                .scrollbar_parent("controls:content-scrollbar-y")
+                .scrollbar_parent("controls:app_-content-scrollbar-y")
                 .is_none()
         );
 
@@ -819,7 +855,7 @@ mod tests {
         daemon.remove("app:content");
         assert!(
             daemon
-                .scrollbar_parent("controls:content-scrollbar-x")
+                .scrollbar_parent("controls:app_-content-scrollbar-x")
                 .is_none()
         );
     }
@@ -836,14 +872,14 @@ mod tests {
         ]);
         daemon.register(ControlState::new(
             ControlKind::Scrollbar,
-            "controls:list-scrollbar-y",
+            "controls:app_-list-scrollbar-y",
             &sb_props,
         ));
 
         // No parent yet
         assert!(
             daemon
-                .scrollbar_parent("controls:list-scrollbar-y")
+                .scrollbar_parent("controls:app_-list-scrollbar-y")
                 .is_none()
         );
 
@@ -856,10 +892,10 @@ mod tests {
         ));
 
         assert_eq!(
-            daemon.scrollbar_parent("controls:list-scrollbar-y"),
+            daemon.scrollbar_parent("controls:app_-list-scrollbar-y"),
             Some("app:list")
         );
         let (y, _) = daemon.scroll_view_children("app:list");
-        assert_eq!(y.as_deref(), Some("controls:list-scrollbar-y"));
+        assert_eq!(y.as_deref(), Some("controls:app_-list-scrollbar-y"));
     }
 }
