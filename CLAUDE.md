@@ -68,7 +68,8 @@ to all types:
 Type and ID are positional. Props follow as `key=value` pairs.
 Use `_` as the ID for anonymous objects (cannot be updated, deleted,
 or referenced — internally assigned a unique ID). Only `+` supports
-anonymous objects; `-` and `@` require a named ID.
+anonymous objects; `-` and `@` require a named ID. The orchestrator names
+them `_anon-...`; that prefix is reserved.
 
 `+` is a **full replace** — all props are set to exactly what's
 specified (idempotent). `@` is a **patch** — only mentioned props

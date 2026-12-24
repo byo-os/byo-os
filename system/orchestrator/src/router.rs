@@ -12,11 +12,13 @@ use indexmap::IndexMap;
 
 use byo::ByteStr;
 use byo::byo_vec;
-use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKind, ResponseKind};
+use byo::protocol::{
+    ANON, Command, EventKind, MessageKind, PragmaKind, Prop, RequestKind, ResponseKind,
+};
 use byo::tree::{ObjectKind, PropValue, props_to_map, props_to_patch};
 
 use crate::batch::{OutputQueue, PendingBatch};
-use crate::id::QualifiedId;
+use crate::id::{QualifiedId, anonymous_expansion_id, anonymous_id};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::state::ObjectTree;
 
@@ -109,6 +111,8 @@ pub struct Router {
     next_global_image_id: u32,
     /// Next global image number to allocate.
     next_global_image_number: u32,
+    /// Next number for naming app-created anonymous objects.
+    next_anonymous_id: u64,
     /// Buffered graphics payloads awaiting a `G` observer.
     /// Cleared once the first `G` observer subscribes.
     pending_graphics: Vec<(ProcessId, Vec<u8>)>,
@@ -141,6 +145,7 @@ impl Default for Router {
             graphics_maps: HashMap::new(),
             next_global_image_id: 1,
             next_global_image_number: 1,
+            next_anonymous_id: 0,
             pending_graphics: Vec::new(),
             pending_passthrough: Vec::new(),
         }
@@ -205,6 +210,17 @@ impl Router {
 
         // Remap $img(N) references in prop values to global IDs.
         self.remap_img_vars(from, &mut commands);
+
+        // Give anonymous objects an identity, so that from here on they behave
+        // like any other object.
+        for cmd in &mut commands {
+            if let Command::Upsert { id, .. } = cmd
+                && *id == ANON
+            {
+                *id = anonymous_id(self.next_anonymous_id).into();
+                self.next_anonymous_id += 1;
+            }
+        }
 
         // Process requests/ack/responses.
         let mut resync_pids: Vec<ProcessId> = Vec::new();
@@ -372,6 +388,7 @@ impl Router {
             self.forward_to_observers(&rewritten, from).await;
         } else {
             let mut batch = PendingBatch::new(from, client, commands);
+            batch.claims = self.claims.clone();
 
             for (subscriber, qid, expand_seq, expand_cmds, is_re_expand) in expand_msgs {
                 if is_re_expand {
@@ -800,6 +817,25 @@ impl Router {
         // Remove from name_to_id.
         self.name_to_id.retain(|_, &mut pid| pid != process);
         self.processes.remove(&process);
+
+        // --- Phase 4: Release batches that were waiting on this process ---
+        //
+        // Its expansions will never arrive. Flush the rest of each batch so the
+        // apps aren't blocked; the unexpanded objects stay in the state tree and
+        // are replayed when a daemon next claims their type.
+        let mut finished = Vec::new();
+        let mut waiting = Vec::new();
+        for mut batch in std::mem::take(&mut self.pending_batches) {
+            if batch.abandon_expansions(process, &name) && batch.is_ready() {
+                finished.push(batch);
+            } else {
+                waiting.push(batch);
+            }
+        }
+        self.pending_batches = waiting;
+        for batch in finished {
+            self.finish_batch(batch).await;
+        }
     }
 
     /// Handle a `#claim` pragma — claim ownership of a type (fire-and-forget).
@@ -895,6 +931,7 @@ impl Router {
 
             let mut batch = PendingBatch::new(from, client.to_owned(), replay_cmds);
             batch.is_replay = true;
+            batch.claims = self.claims.clone();
 
             for (qid, _kind) in &objects {
                 let expand_seq = self.next_expand_seq(from);
@@ -1457,22 +1494,36 @@ impl Router {
         body: &Option<Vec<Command>>,
     ) {
         // Look up the current depth of this expansion before recording.
-        let current_depth = self
+        let Some((source_qid, current_depth)) = self
             .pending_batches
             .iter()
             .flat_map(|b| b.pending_expands.iter())
             .find(|e| e.subscriber == from && e.seq == seq)
-            .map(|e| e.depth)
-            .unwrap_or(0);
+            .map(|e| (e.qid.clone(), e.depth))
+        else {
+            // The batch is gone, e.g. the app disconnected in the meantime.
+            tracing::debug!("{client}: .expand {seq} matches no pending expansion");
+            return;
+        };
 
         // Record qualified commands if body is present. The body from the
         // parser contains just the inner commands (no wrapping Push/Pop).
         if let Some(body_cmds) = body {
-            let qualified_cmds = crate::batch::qualify_commands(body_cmds, client);
+            let mut body_cmds = body_cmds.clone();
+            let mut anonymous_count = 0;
+            for cmd in &mut body_cmds {
+                if let Command::Upsert { id, .. } = cmd
+                    && *id == ANON
+                {
+                    *id = anonymous_expansion_id(&source_qid, anonymous_count).into();
+                    anonymous_count += 1;
+                }
+            }
+            let qualified_cmds = crate::batch::qualify_commands(&body_cmds, client);
 
             // Scan for nested daemon-owned types within the expansion.
             if current_depth < crate::batch::MAX_EXPANSION_DEPTH {
-                self.trigger_nested_expansions(from, seq, body_cmds, client, current_depth)
+                self.trigger_nested_expansions(from, seq, &body_cmds, client, current_depth)
                     .await;
             } else {
                 tracing::warn!(
@@ -1980,86 +2031,92 @@ impl Router {
 
         if batch.is_ready() {
             let batch = self.pending_batches.remove(idx);
-            let is_replay = batch.is_replay;
+            self.finish_batch(batch).await;
+        }
+    }
 
-            // Debug: log expansion keys before rewrite
-            tracing::trace!(
-                "batch ready — {} expansions: [{}]",
-                batch.expansions.len(),
-                batch
-                    .expansions
-                    .keys()
-                    .cloned()
-                    .collect::<Vec<_>>()
-                    .join(", ")
-            );
+    /// Rewrite and flush a batch whose expansions have all been resolved, then
+    /// release the output that was held back behind it.
+    async fn finish_batch(&mut self, batch: PendingBatch) {
+        let is_replay = batch.is_replay;
 
-            // Reconcile re-expansions using the per-expansion flag.
-            // For re-expansions, substitute slot contents (batch + prior state)
-            // into the daemon's expansion before reconciling.
-            let mut reconciliation_cmds: Vec<Command> = Vec::new();
-            for (source_qid_str, (daemon_pid, expansion_cmds, is_re_expand, _depth)) in
-                &batch.expansions
-            {
-                if *is_re_expand && let Some(source_qid) = QualifiedId::parse(source_qid_str) {
-                    // Collect slot contents from the batch's @ children
-                    let batch_slots = batch.collect_patch_slots(source_qid_str);
-                    // Collect prior slot contents from the state tree
-                    let prior_slots = crate::state::collect_prior_slots(&self.state, &source_qid);
-                    // Merge: batch overrides prior, unmentioned fall back to prior
-                    let merged = crate::batch::merge_slots(batch_slots, Some(prior_slots));
-                    // Substitute slots into the expansion
-                    let effective_cmds = if merged.is_empty() {
-                        expansion_cmds.clone()
-                    } else {
-                        crate::batch::substitute_slots(expansion_cmds, &merged)
-                    };
-                    let delta = self.reconcile_expansion(&source_qid, *daemon_pid, &effective_cmds);
-                    reconciliation_cmds.extend(delta);
-                }
+        // Debug: log expansion keys before rewrite
+        tracing::trace!(
+            "batch ready — {} expansions: [{}]",
+            batch.expansions.len(),
+            batch
+                .expansions
+                .keys()
+                .cloned()
+                .collect::<Vec<_>>()
+                .join(", ")
+        );
+
+        // Reconcile re-expansions using the per-expansion flag.
+        // For re-expansions, substitute slot contents (batch + prior state)
+        // into the daemon's expansion before reconciling.
+        let mut reconciliation_cmds: Vec<Command> = Vec::new();
+        for (source_qid_str, (daemon_pid, expansion_cmds, is_re_expand, _depth)) in
+            &batch.expansions
+        {
+            if *is_re_expand && let Some(source_qid) = QualifiedId::parse(source_qid_str) {
+                // Collect slot contents from the batch's @ children
+                let batch_slots = batch.collect_patch_slots(source_qid_str);
+                // Collect prior slot contents from the state tree
+                let prior_slots = crate::state::collect_prior_slots(&self.state, &source_qid);
+                // Merge: batch overrides prior, unmentioned fall back to prior
+                let merged = crate::batch::merge_slots(batch_slots, Some(prior_slots));
+                // Substitute slots into the expansion
+                let effective_cmds = if merged.is_empty() {
+                    expansion_cmds.clone()
+                } else {
+                    crate::batch::substitute_slots(expansion_cmds, &merged)
+                };
+                let delta = self.reconcile_expansion(&source_qid, *daemon_pid, &effective_cmds);
+                reconciliation_cmds.extend(delta);
             }
+        }
 
-            let (mut rewritten, claimed_destroys) = batch.rewrite(&self.claims);
+        let (mut rewritten, claimed_destroys) = batch.rewrite(&batch.claims);
 
-            // Handle cascade destroys BEFORE updating expansion state so that
-            // old expansion children are cleaned up before new ones are added.
-            self.handle_cascade_destroys(&claimed_destroys, &mut rewritten)
-                .await;
+        // Handle cascade destroys BEFORE updating expansion state so that
+        // old expansion children are cleaned up before new ones are added.
+        self.handle_cascade_destroys(&claimed_destroys, &mut rewritten)
+            .await;
 
-            // Update state tree with expansion nodes (for initial expansions).
-            self.update_expansion_state(&batch);
+        // Update state tree with expansion nodes (for initial expansions).
+        self.update_expansion_state(&batch);
 
-            // Link SlotContent ↔ Slot cross-references for all expansions.
-            for source_qid_str in batch.expansions.keys() {
-                if let Some(source_qid) = QualifiedId::parse(source_qid_str) {
-                    self.link_slot_refs(&source_qid);
-                }
+        // Link SlotContent ↔ Slot cross-references for all expansions.
+        for source_qid_str in batch.expansions.keys() {
+            if let Some(source_qid) = QualifiedId::parse(source_qid_str) {
+                self.link_slot_refs(&source_qid);
             }
+        }
 
-            // Append reconciliation output.
-            rewritten.extend(reconciliation_cmds);
+        // Append reconciliation output.
+        rewritten.extend(reconciliation_cmds);
 
-            let process_id = batch.from;
+        let process_id = batch.from;
 
-            if is_replay {
-                // Replay batch (from #claim): no original commands to rewrite.
-                // The expansion views are now in the state tree — resync all
-                // observers so they receive the expanded content.
-                let observer_pids: Vec<_> = self.observer_types.keys().copied().collect();
-                for pid in observer_pids {
-                    self.resync_observer(pid).await;
-                }
-            } else {
-                // Normal batch: forward rewritten output to observers.
-                self.forward_to_observers(&rewritten, process_id).await;
+        if is_replay {
+            // Replay batch (from #claim): no original commands to rewrite.
+            // The expansion views are now in the state tree — resync all
+            // observers so they receive the expanded content.
+            let observer_pids: Vec<_> = self.observer_types.keys().copied().collect();
+            for pid in observer_pids {
+                self.resync_observer(pid).await;
+            }
+        } else {
+            // Normal batch: forward rewritten output to observers.
+            self.forward_to_observers(&rewritten, process_id).await;
 
-                // Unblock the process output queue and flush.
-                if let Some(queue) = self.output_queues.get_mut(&process_id) {
-                    queue.unblock();
-                    let queued = queue.drain();
-                    for msg in queued {
-                        Box::pin(self.handle(msg)).await;
-                    }
+            // Unblock the process output queue and flush.
+            if let Some(queue) = self.output_queues.get_mut(&process_id) {
+                queue.unblock();
+                let queued = queue.drain();
+                for msg in queued {
+                    Box::pin(self.handle(msg)).await;
                 }
             }
         }

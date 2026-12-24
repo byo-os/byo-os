@@ -1,3 +1,4 @@
+use byo::byo_assert_eq;
 use byo::protocol::Command;
 
 use crate::{assert_no_message, mock_process, pid, recv_byo_raw, send_byo};
@@ -344,4 +345,83 @@ async fn disconnect_multiple_objects() {
     assert!(destroy_ids.contains(&"app:sidebar"), "missing app:sidebar");
     assert!(destroy_ids.contains(&"app:content"), "missing app:content");
     assert!(destroy_ids.contains(&"app:footer"), "missing app:footer");
+}
+
+/// A daemon that dies before answering `?expand` must not leave the app blocked,
+/// and the control must appear once a new daemon claims the type.
+#[tokio::test]
+async fn daemon_disconnect_mid_expansion_releases_app() {
+    let mut router = Router::new();
+    let (comp, mut comp_rx) = mock_process(1, "comp");
+    let (daemon, _daemon_rx) = mock_process(2, "controls");
+    let (app, _app_rx) = mock_process(3, "app");
+    router.add_process(comp);
+    router.add_process(daemon);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "+view root { +button save }").await;
+    send_byo(&mut router, pid(3), "+view queued").await;
+    assert_no_message(&mut comp_rx);
+
+    router
+        .handle(RouterMsg::Disconnected { process: pid(2) })
+        .await;
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out, +view app:root);
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out, +view app:queued);
+
+    let (daemon, mut daemon_rx) = mock_process(4, "controls");
+    router.add_process(daemon);
+    send_byo(&mut router, pid(4), "#claim button").await;
+    let req = recv_byo_raw(&mut daemon_rx);
+    byo_assert_eq!(req, ?expand 0 app:save kind=button);
+    send_byo(&mut router, pid(4), ".expand 0 { +view b }").await;
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out,
+        +view app:queued
+        +view app:root { +view controls:b }
+    );
+}
+
+/// A batch waiting on two daemons survives one of them dying: the other's
+/// expansion is still delivered, and destroys of the dead daemon's types stick.
+#[tokio::test]
+async fn daemon_disconnect_mid_expansion_keeps_other_daemon() {
+    let mut router = Router::new();
+    let (comp, mut comp_rx) = mock_process(1, "comp");
+    let (dead, _dead_rx) = mock_process(2, "controls");
+    let (live, _live_rx) = mock_process(3, "charts");
+    let (app, _app_rx) = mock_process(4, "app");
+    router.add_process(comp);
+    router.add_process(dead);
+    router.add_process(live);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "#claim chart").await;
+    send_byo(&mut router, pid(4), "+button old").await;
+    send_byo(&mut router, pid(2), ".expand 0 { +view old-root }").await;
+    let _ = recv_byo_raw(&mut comp_rx);
+
+    send_byo(&mut router, pid(4), "-button old +button b +chart c").await;
+    send_byo(&mut router, pid(2), ".expand 1 { +view b-root }").await;
+    router
+        .handle(RouterMsg::Disconnected { process: pid(2) })
+        .await;
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out, -view controls:old-root);
+
+    send_byo(&mut router, pid(3), ".expand 0 { +view c-root }").await;
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out, +view charts:c-root);
+
+    // Only the button that still exists is replayed.
+    let (daemon, mut daemon_rx) = mock_process(5, "controls");
+    router.add_process(daemon);
+    send_byo(&mut router, pid(5), "#claim button").await;
+    let req = recv_byo_raw(&mut daemon_rx);
+    byo_assert_eq!(req, ?expand 0 app:b kind=button);
+    assert_no_message(&mut daemon_rx);
 }

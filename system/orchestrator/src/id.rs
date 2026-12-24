@@ -108,6 +108,25 @@ pub fn qualify_into(buf: &mut String, client: &str, id: &str) {
     }
 }
 
+/// Local ID for the `n`th anonymous object a client has created.
+///
+/// Anonymous objects can't be referenced by their creator, but the orchestrator
+/// still needs an identity for them: to track their place in the state tree, to
+/// expand them, and to route events. The `_anon-` prefix is reserved.
+pub fn anonymous_id(n: u64) -> String {
+    format!("_anon-{n}")
+}
+
+/// Local ID for the `n`th anonymous object in the expansion of `source`.
+///
+/// Derived from the source rather than a counter, so re-expanding the same
+/// source yields the same IDs and reconciles instead of recreating everything.
+/// Underscores in the client name are doubled to keep `_-` unambiguous.
+pub fn anonymous_expansion_id(source: &QualifiedId, n: usize) -> String {
+    let client = source.client().replace('_', "__");
+    format!("_anon-{client}_-{}-{n}", source.local_id())
+}
+
 /// Dequalify a qualified ID for sending to a client.
 ///
 /// If the ID starts with `client:`, strips the prefix. Otherwise returns

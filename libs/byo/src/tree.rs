@@ -337,7 +337,8 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
     /// Apply parsed commands to the tree.
     ///
     /// Walks a `&[Command]` slice and calls upsert/patch/destroy/set_parent.
-    /// Tracks parent stack for Push/Pop. Skips anonymous (`_`) objects.
+    /// Tracks parent stack for Push/Pop. Skips anonymous (`_`) objects; their
+    /// named children attach to the nearest named ancestor.
     ///
     /// `make_key` converts bare `&str` IDs to `K`.
     /// `make_data` receives `(kind, id)` and returns per-object data.
@@ -347,20 +348,23 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
         make_key: impl Fn(&str) -> K,
         mut make_data: impl FnMut(&str, &str) -> D,
     ) {
-        let mut parent_stack: Vec<K> = Vec::new();
+        // `None` entries are blocks with no named ancestor. They are still pushed
+        // so that every Pop matches its Push.
+        let mut parent_stack: Vec<Option<K>> = Vec::new();
         let mut last_key: Option<K> = None;
 
         for cmd in commands {
             match cmd {
                 Command::Upsert { kind, id, props } => {
                     if *id == "_" {
+                        last_key = parent_stack.last().cloned().flatten();
                         continue;
                     }
                     let key = make_key(id);
                     let map = props_to_map(props);
                     let data = make_data(kind, id);
                     self.upsert(ObjectKind::Type(kind.to_string()), &key, &map, data);
-                    if let Some(parent) = parent_stack.last() {
+                    if let Some(Some(parent)) = parent_stack.last() {
                         self.set_parent(&key, parent);
                     }
                     last_key = Some(key);
@@ -378,18 +382,17 @@ impl<K: Eq + Hash + Clone + Display, D: Clone> ObjectTree<K, D> {
                         let key = make_key(name);
                         let data = make_data("_slot_content", name);
                         self.upsert(ObjectKind::SlotContent, &key, &IndexMap::new(), data);
-                        if let Some(parent) = parent_stack.last() {
+                        if let Some(Some(parent)) = parent_stack.last() {
                             self.set_parent(&key, parent);
                         }
-                        parent_stack.push(key.clone());
+                        parent_stack.push(Some(key.clone()));
                         last_key = Some(key);
-                    } else if let Some(ref key) = last_key {
-                        parent_stack.push(key.clone());
+                    } else {
+                        parent_stack.push(last_key.clone());
                     }
                 }
                 Command::Pop => {
-                    parent_stack.pop();
-                    last_key = parent_stack.last().cloned();
+                    last_key = parent_stack.pop().flatten();
                 }
                 Command::Patch { id, props, .. } => {
                     if *id == "_" {
@@ -902,6 +905,21 @@ mod tests {
         tree.set_parent(&key("child"), &key("parent"));
         assert!(tree.has_children(&key("parent")));
         assert!(!tree.has_children(&key("child")));
+    }
+
+    #[test]
+    fn apply_anonymous_parent_keeps_nesting() {
+        let mut tree: ObjectTree = ObjectTree::new();
+        let cmds = crate::parser::parse(
+            "+view _ { +view a } +view root { +view x +view _ { +view inner } +view y }",
+        )
+        .unwrap();
+        tree.apply(&cmds, |s| s.to_owned(), |_, _| ());
+        let parent = |id: &str| tree.get(&id.to_owned()).unwrap().parent.clone();
+        assert_eq!(parent("a"), None);
+        for id in ["x", "inner", "y"] {
+            assert_eq!(parent(id).as_deref(), Some("root"), "{id}");
+        }
     }
 
     #[test]

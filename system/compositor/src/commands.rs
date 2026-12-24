@@ -74,7 +74,16 @@ pub fn process_commands(
                     let id_str = id.as_ref();
                     let kind_str = kind.as_ref();
 
-                    let entity = if let Some(existing) = id_map.get_entity(id_str) {
+                    // Anonymous objects always create a new entity: they can't be
+                    // referenced, so they are never looked up or registered.
+                    let anonymous = id_str == byo::protocol::ANON;
+                    let existing = if anonymous {
+                        None
+                    } else {
+                        id_map.get_entity(id_str)
+                    };
+
+                    let entity = if let Some(existing) = existing {
                         match kind_str {
                             "view" => {
                                 if let Ok(mut vp) = views.get_mut(existing) {
@@ -131,7 +140,9 @@ pub fn process_commands(
                         )
                     };
 
-                    id_map.insert(id_str.to_string(), entity);
+                    if !anonymous {
+                        id_map.insert(id_str.to_string(), entity);
+                    }
                     info!("upsert {kind_str} {id_str:?} -> {entity:?}");
 
                     if let Some(order) = extract_order(props) {

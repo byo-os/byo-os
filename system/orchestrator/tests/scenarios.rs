@@ -1,4 +1,5 @@
 mod scenarios {
+    pub mod anonymous;
     pub mod basic;
     pub mod cascade;
     pub mod disconnect;

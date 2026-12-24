@@ -37,6 +37,10 @@ pub struct PendingBatch {
     pub pending_expands: Vec<PendingExpand>,
     /// QID → (daemon PID, qualified expansion commands, is_re_expand, depth) from daemons.
     pub expansions: HashMap<String, (ProcessId, Vec<Command>, bool, u32)>,
+    /// The claims in effect when the batch was routed. The state tree was updated
+    /// under these, so the rewrite must use them too, even if a daemon has since
+    /// disconnected or claimed more types.
+    pub claims: HashMap<String, ProcessId>,
     /// True if this is a replay batch (from `#claim` — daemon restart recovery).
     pub is_replay: bool,
 }
@@ -49,6 +53,7 @@ impl PendingBatch {
             commands,
             pending_expands: Vec::new(),
             expansions: HashMap::new(),
+            claims: HashMap::new(),
             is_replay: false,
         }
     }
@@ -94,6 +99,20 @@ impl PendingBatch {
             .position(|e| e.subscriber == subscriber && e.seq == seq)?;
         let expand = self.pending_expands.remove(pos);
         Some(expand.qid)
+    }
+
+    /// Drop everything this batch expects or has received from a daemon that
+    /// disconnected, including expansions of objects the daemon itself created.
+    ///
+    /// Returns true if the batch was still waiting on any of it.
+    pub fn abandon_expansions(&mut self, daemon: ProcessId, daemon_name: &str) -> bool {
+        let before = self.pending_expands.len();
+        self.pending_expands
+            .retain(|e| e.subscriber != daemon && !e.qid.is_owned_by(daemon_name));
+        self.expansions.retain(|qid, (owner, ..)| {
+            *owner != daemon && !QualifiedId::parse(qid).is_some_and(|q| q.is_owned_by(daemon_name))
+        });
+        self.pending_expands.len() != before
     }
 
     /// Check if this batch has a pending expand from the given subscriber/seq.

@@ -357,51 +357,6 @@ async fn multiple_expansions_one_batch() {
     );
 }
 
-/// Test 13: Anonymous objects bypass expansion entirely.
-///
-/// Expected flow:
-/// 1. Compositor observes `view,button`
-/// 2. Controls claims `button`
-/// 3. App sends `+button _ label="Save"` (anonymous, _ ID)
-/// 4. Anonymous objects bypass expansion entirely
-/// 5. Compositor gets `+button _ label="Save"` directly (ID stays `_`)
-///
-/// Note: `_` doesn't get qualified or expanded.
-#[tokio::test]
-async fn anonymous_not_expanded() {
-    let mut router = Router::new();
-    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
-    let (controls, mut controls_rx) = mock_process(2, "controls");
-    let (app, mut _app_rx) = mock_process(3, "app");
-    router.add_process(compositor);
-    router.add_process(controls);
-    router.add_process(app);
-
-    // Compositor observes both view and button so it receives the anonymous button directly.
-    send_byo(&mut router, pid(1), "#observe view,button").await;
-    send_byo(&mut router, pid(2), "#claim button").await;
-
-    // App sends anonymous button.
-    send_byo(&mut router, pid(3), "+button _ label=\"Save\"").await;
-
-    // Controls should NOT receive any ?expand request.
-    assert_no_message(&mut controls_rx);
-
-    // Compositor should receive the button directly with _ ID.
-    let s = recv_byo_raw(&mut compositor_rx);
-    let cmds = byo::parser::parse(&s).unwrap();
-    assert_eq!(cmds.len(), 1, "expected 1 command, got: {s}");
-    assert!(
-        matches!(
-            &cmds[0],
-            Command::Upsert { kind, id, props }
-            if *kind == "button" && *id == "_"
-               && props.iter().any(|p| matches!(p, Prop::Value { key, value } if *key == "label" && value.as_ref() == "Save"))
-        ),
-        "expected +button _ label=Save, got: {s}"
-    );
-}
-
 /// Test 14: Unclaim stops future expansion.
 ///
 /// Expected flow:
