@@ -102,6 +102,8 @@ pub struct Root {
     /// The mouse cursor over it.
     pub cursor: String,
     pub purpose: &'static str,
+    /// The seats that have their focus here. It comes back to it if the compositor crashes.
+    pub focused_by: String,
     /// Where the caret is, for input methods.
     pub caret: Option<Rectangle<i32, Logical>>,
     /// A menu, which a click elsewhere closes.
@@ -138,6 +140,7 @@ impl Root {
             radius: 0.0,
             cursor: String::new(),
             purpose: "",
+            focused_by: String::new(),
             caret: None,
             is_menu: false,
             is_modal: false,
@@ -384,6 +387,9 @@ impl Root {
                 input.push(Prop::flag("focusable"));
                 if self.is_focus_over() {
                     input.push(Prop::flag("focus-over"));
+                }
+                if !self.focused_by.is_empty() {
+                    input.push(Prop::val("autofocus", self.focused_by.as_str()));
                 }
                 if self.is_locked {
                     input.push(Prop::flag("pointer-lock"));

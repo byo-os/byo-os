@@ -242,6 +242,10 @@ impl State {
             }
             EventKind::Focus => {
                 let is_over = self.root(id).is_some_and(|r| r.is_focus_over());
+                if self.people[who].focus.last().is_some_and(|f| f == id) {
+                    // The compositor is another one, and won't say which keys were released.
+                    self.release_keys(who);
+                }
                 let focus = &mut self.people[who].focus;
                 if !is_over {
                     focus.clear();
@@ -611,6 +615,7 @@ impl State {
 
     /// Give the keyboard to whatever should have it now.
     pub fn update_focus(&mut self, who: usize) {
+        self.mark_focused();
         let person = &self.people[who];
         let id = person
             .focus
@@ -632,10 +637,30 @@ impl State {
             let seat = self.people[who].seat.clone();
             self.focus_changed(&seat, None);
             // Their releases go elsewhere.
-            for key in keyboard.pressed_keys() {
-                self.press(who, key, KeyState::Released);
+            self.release_keys(who);
+        }
+    }
+
+    fn release_keys(&mut self, who: usize) {
+        for key in self.people[who].keyboard.pressed_keys() {
+            self.press(who, key, KeyState::Released);
+        }
+    }
+
+    /// Say which windows have the focus.
+    fn mark_focused(&mut self) {
+        let mut changed = Vec::new();
+        for root in &mut self.roots {
+            let people = self.people.iter();
+            let people = people.filter(|p| p.focus.last() == Some(&root.id));
+            let seats: Vec<_> = people.map(|p| p.name.as_str()).collect();
+            let seats = seats.join(" ");
+            if root.focused_by != seats {
+                root.focused_by = seats;
+                changed.push(root.id.clone());
             }
         }
+        changed.iter().for_each(|id| self.refresh(id));
     }
 
     fn press(&mut self, who: usize, key: Keycode, state: KeyState) {
