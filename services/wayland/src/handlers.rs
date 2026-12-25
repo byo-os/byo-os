@@ -54,6 +54,11 @@ use smithay::{
     delegate_xdg_decoration, delegate_xdg_dialog, delegate_xdg_foreign, delegate_xdg_shell,
 };
 
+use smithay::reexports::wayland_protocols_misc::zwp_virtual_keyboard_v1::server::zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1;
+use smithay::wayland::virtual_keyboard::{
+    VirtualKeyboardManagerGlobalData, VirtualKeyboardManagerState,
+};
+
 use crate::content::Content;
 use crate::input::Focus;
 use crate::root::Role;
@@ -462,7 +467,13 @@ impl BufferHandler for State {
 smithay::delegate_alpha_modifier!(State);
 delegate_compositor!(State);
 smithay::delegate_content_type!(State);
-smithay::delegate_virtual_keyboard_manager!(State);
+// The keyboards themselves are in `input_method`.
+smithay::reexports::wayland_server::delegate_global_dispatch!(State: [
+    ZwpVirtualKeyboardManagerV1: VirtualKeyboardManagerGlobalData
+] => VirtualKeyboardManagerState);
+smithay::reexports::wayland_server::delegate_dispatch!(State: [
+    ZwpVirtualKeyboardManagerV1: ()
+] => VirtualKeyboardManagerState);
 delegate_cursor_shape!(State);
 smithay::delegate_data_control!(State);
 smithay::delegate_ext_data_control!(State);

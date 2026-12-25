@@ -16,6 +16,7 @@ mod from_x11;
 mod handlers;
 mod idle;
 mod input;
+mod input_method;
 mod keys;
 mod layer;
 mod lock;
@@ -53,7 +54,7 @@ const SOCKET: &str = "byo-0";
 
 impl State {
     /// Whether one of our own objects comes back, because we observe that type.
-    fn is_own(&self, id: &str) -> bool {
+    pub fn is_own(&self, id: &str) -> bool {
         id.split_once(':')
             .is_some_and(|(client, _)| client == self.client)
     }
@@ -66,6 +67,9 @@ impl State {
                 id,
                 props,
             } => {
+                if self.is_input_method(local(&id)) {
+                    return self.input_method_event(&kind, seq, local(&id), &props);
+                }
                 let answer = match kind.as_str() {
                     "ping" => true.into(),
                     _ => self.event(&kind, &id, &props),
@@ -119,6 +123,19 @@ impl State {
                 props,
                 ..
             } if kind == "screenshot" => self.captured(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "text-context" || kind == "measure" => {
+                let kind = if kind == "measure" {
+                    "measure"
+                } else {
+                    "text-context"
+                };
+                self.input_method_answer(kind, seq, &props);
+            }
             Command::Response {
                 kind: ResponseKind::Other(kind),
                 seq,

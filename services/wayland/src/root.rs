@@ -41,6 +41,8 @@ pub enum Role {
     /// A panel or something like that.
     Layer(LayerSurface),
     X11(X11Surface),
+    /// What an input method suggests.
+    Candidates,
 }
 
 /// A surface in a window.
@@ -167,7 +169,7 @@ impl Root {
     /// The type of the object that it is.
     pub fn kind(&self) -> &'static str {
         match &self.role {
-            Role::Popup(_) | Role::Layer(_) => "view",
+            Role::Popup(_) | Role::Layer(_) | Role::Candidates => "view",
             Role::X11(window) if window.is_override_redirect() => "view",
             _ => "app-window",
         }
@@ -198,12 +200,13 @@ impl Root {
         let has_buffer = Content::of(&self.surface, |c| c.has_buffer());
         let is_mapped = match &self.role {
             Role::X11(window) => has_buffer && window.is_mapped(),
+            Role::Candidates => has_buffer && self.is_active,
             _ => has_buffer,
         };
         self.is_mapped = is_mapped;
         let whole = Content::of(&self.surface, |c| c.size).to_i32_ceil();
         self.geometry = match &self.role {
-            Role::X11(_) | Role::Layer(_) => Rectangle::from_size(whole),
+            Role::X11(_) | Role::Layer(_) | Role::Candidates => Rectangle::from_size(whole),
             Role::Toplevel(_) | Role::Popup(_) => with_states(&self.surface, |states| {
                 let mut state = states.cached_state.get::<SurfaceCachedState>();
                 state.current().geometry
@@ -301,6 +304,7 @@ impl Root {
             props.push(length("height", size.h as f64));
             match &self.role {
                 Role::Popup(_) => {}
+                Role::Candidates => props.push(Prop::val("order", "1500000")),
                 Role::Layer(_) => {
                     let order = layer::order(layer::layer_of(&self.surface));
                     props.push(Prop::val("order", order));

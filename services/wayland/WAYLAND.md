@@ -27,6 +27,8 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
+| `zwp_input_method_v2`     | An `ime`, so that Fcitx and others work in all apps           |
+| `zwp_virtual_keyboard_v1` | Types into Wayland apps, and is a `keyboard` for others       |
 | `idle-notify`, `idle-inhibit` | `?idle` and `?active`, and the `keep-awake` prop          |
 | Clipboard                 | [`clipboard`](../../system/compositor/CLIPBOARD.md)           |
 
@@ -38,6 +40,14 @@ out which surface is meant.
 Wayland apps get key codes and a keymap, but events have the character that was typed. So the
 daemon starts with the keymap of the environment (`XKB_DEFAULT_LAYOUT`), and changes it when
 a key turns out to mean something else. Characters that no key has get one of their own.
+
+## Input methods
+
+Those that were made for Wayland get all keys, and type those again that they don't want. The
+`!ack` of a `!keydown` waits for that: `handled=false` if the key comes back, and
+`handled=true` if the input method has changed something instead, or says nothing for a
+quarter of a second. Its candidates are shown where `?text-context` and `?measure` say that
+the caret is.
 
 ## X11
 
@@ -52,6 +62,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `root.rs`: how a window or popup looks to the compositor
 - `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
+- `input_method.rs`: input methods and virtual keyboards
 - `timing.rs`, `color.rs`: for video
 - `taskbar.rs`: the list of windows, for panels
 - `capture.rs`: screenshots and recordings of the screen

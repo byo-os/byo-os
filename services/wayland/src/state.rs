@@ -51,6 +51,7 @@ use crate::clipboard::Clipboards;
 use crate::content::{Callbacks, Content};
 use crate::dmabuf::Gpu;
 use crate::input::Person;
+use crate::input_method::{self, InputMethods};
 use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
 use crate::sandbox::is_trusted;
@@ -107,6 +108,7 @@ pub struct State {
     pub surfaces: HashMap<u32, WlSurface>,
     pub people: Vec<Person>,
     pub text_inputs: Vec<TextInput>,
+    pub input_methods: InputMethods,
     pub x11: X11,
     pub gpu: Gpu,
     pub socket: String,
@@ -136,6 +138,7 @@ impl State {
         capture::create_globals(d);
         idle::create_globals(d);
         text_input::create_global(d);
+        input_method::create_global(d);
         color::create_global(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
@@ -194,6 +197,7 @@ impl State {
             surfaces: HashMap::new(),
             people: Vec::new(),
             text_inputs: Vec::new(),
+            input_methods: InputMethods::default(),
             x11: X11::default(),
             gpu: Gpu::default(),
             socket: String::new(),
@@ -404,7 +408,7 @@ impl State {
                 let _ = window.set_fullscreen(mode == "fullscreen");
                 self.configure_x11(&window, at, size);
             }
-            Role::Popup(_) | Role::Layer(_) => {}
+            Role::Popup(_) | Role::Layer(_) | Role::Candidates => {}
         }
         if is_active {
             // Those on top are last.
@@ -522,6 +526,7 @@ impl State {
                     }
                 }
                 Role::Layer(_) => self.arrange_layers(Some(surface)),
+                Role::Candidates => return self.candidates_changed(surface),
                 _ => {}
             }
         }

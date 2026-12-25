@@ -664,6 +664,11 @@ impl State {
         changed.iter().for_each(|id| self.refresh(id));
     }
 
+    pub fn press_and_release(&mut self, who: usize, key: Keycode) {
+        self.press(who, key, KeyState::Pressed);
+        self.press(who, key, KeyState::Released);
+    }
+
     fn press(&mut self, who: usize, key: Keycode, state: KeyState) {
         let keyboard = self.people[who].keyboard.clone();
         let serial = SERIAL_COUNTER.next_serial();
@@ -683,10 +688,23 @@ impl State {
         }
     }
 
+    /// The keymap with everything that was learned.
+    pub fn keymap(&self, who: usize) -> String {
+        let person = &self.people[who];
+        person.meanings.apply(&person.keymap)
+    }
+
+    /// A key means something else than expected. Returns the new keymap.
+    pub fn learn(&mut self, who: usize, key: Keycode, level: u32, meaning: xkb::Keysym) -> String {
+        self.people[who].meanings.learn(key, level, meaning);
+        self.update_keymap(who);
+        self.keymap(who)
+    }
+
     /// Send clients the keymap with everything that was learned.
     fn update_keymap(&mut self, who: usize) {
         let person = &self.people[who];
-        let keymap = person.meanings.apply(&person.keymap);
+        let keymap = self.keymap(who);
         let keyboard = person.keyboard.clone();
         let old = keyboard.modifier_state();
         if let Err(e) = keyboard.set_keymap_from_string(self, keymap) {
@@ -978,6 +996,7 @@ impl State {
         root.purpose = if field.is_enabled { field.purpose } else { "" };
         let id = root.id.clone();
         self.refresh(&id);
+        self.ask_contexts(&format!("{}:{id}-input", self.client));
     }
 
     /// `?text-context`: the text around the caret.
