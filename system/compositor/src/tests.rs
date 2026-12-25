@@ -103,11 +103,16 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .insert_resource(captures)
         .init_resource::<IdMap>()
         .init_resource::<KittyGfxImageStore>()
+        .init_resource::<buffer::Conversions>()
         .init_resource::<io::DeferredTtyEvents>()
         .init_resource::<scroll::ScrollPhysics>()
         .add_message::<ByoBatch>()
         .add_message::<RequestRedraw>()
-        .add_plugins((measure::MeasurePlugin, scroll_message::ScrollMessagePlugin))
+        .add_plugins((
+            measure::MeasurePlugin,
+            frame::FramePlugin,
+            scroll_message::ScrollMessagePlugin,
+        ))
         .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
     plugin::add_object_systems(&mut app);
     plugin::add_pointer_events(&mut app);
@@ -1661,4 +1666,88 @@ fn clipping_along_one_axis() {
         }",
     );
     app.update();
+}
+
+/// The parts of a buffer that the render world gets.
+fn read_buffer(app: &mut App, output: &Output, payload: &str) -> (Vec<Vec<u8>>, String) {
+    output.take_now();
+    app.world_mut()
+        .resource_mut::<buffer::Conversions>()
+        .0
+        .clear();
+    send(app, payload);
+    let conversions = &app.world().resource::<buffer::Conversions>().0;
+    let uploads = conversions.iter().flat_map(|c| c.data());
+    (uploads.collect(), output.take_now())
+}
+
+#[test]
+fn buffers_are_read_and_shown() {
+    let (mut app, output) = app_with_output();
+    // 2 x 4 pixels, with 4 bytes between the rows.
+    let path = std::env::temp_dir().join(format!("byo-buffer-{}", std::process::id()));
+    let pixels: Vec<u8> = (0..48).collect();
+    std::fs::write(&path, &pixels).unwrap();
+    let buffer = format!(
+        "+buffer a:b path=\"{}\" width=2 height=4 stride=12 frame=1",
+        path.display()
+    );
+    let row = |y: u8| (y * 12..y * 12 + 8).collect::<Vec<u8>>();
+    let rows = |rows: std::ops::Range<u8>| rows.flat_map(row).collect::<Vec<u8>>();
+
+    let (read, sent) = read_buffer(&mut app, &output, &buffer);
+    assert_eq!(read, [rows(0..4)]);
+    assert!(sent.contains(".release a:b frame=1"), "{sent}");
+
+    send(
+        &mut app,
+        "+view a:v width=9 height=9 background-image=\"$buf(a:b)\"",
+    );
+    let view = find(&app, "a:v").unwrap();
+    let shown = app.world().get::<ImageNode>(view).unwrap().image.clone();
+
+    // Only what is new, unless a frame is missing.
+    let next = "@buffer a:b frame=2 damage=\"0 1 1 1 1 3 1 9\"";
+    assert_eq!(read_buffer(&mut app, &output, next).0, [row(1), row(3)]);
+    let later = "@buffer a:b frame=4";
+    assert_eq!(read_buffer(&mut app, &output, later).0, [rows(0..4)]);
+    let part = "@buffer a:b frame=5 height=2 @view a:v background-image-source=\"1 0 1 1\"";
+    assert_eq!(read_buffer(&mut app, &output, part).0, [rows(0..2)]);
+    let image = app.world().get::<ImageNode>(view).unwrap();
+    assert_eq!(image.rect, Some(Rect::new(1.0, 0.0, 2.0, 1.0)));
+    assert_ne!(image.image, shown);
+
+    // Planes follow each other.
+    let yuv = "@buffer a:b frame=6 format=yuv420 width=4 height=2 ~stride ~damage";
+    let expected = [(0..8).collect(), vec![8, 9], vec![10, 11]];
+    assert_eq!(read_buffer(&mut app, &output, yuv).0, expected);
+
+    let too_large = "@buffer a:b frame=7 height=1000";
+    let (read, sent) = read_buffer(&mut app, &output, too_large);
+    assert_eq!(read.len(), 0);
+    assert!(sent.contains(".release a:b frame=7 error="), "{sent}");
+    std::fs::remove_file(path).unwrap();
+
+    send(&mut app, "-buffer a:b");
+    assert!(app.world().get::<ImageNode>(view).is_none());
+}
+
+#[test]
+fn frames_are_for_what_can_be_seen() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a:v width=9 height=9 hidden ?frame 0 a:v ?frame 1 a:nothing",
+    );
+    let sent = output.take_now();
+    assert!(sent.contains(".frame 1 error="), "{sent}");
+    let due = |app: &App| {
+        app.world()
+            .resource::<frame::FrameRequests>()
+            .visible
+            .clone()
+    };
+    assert!(due(&app).is_empty());
+    send(&mut app, "@view a:v ~hidden");
+    assert_eq!(due(&app), [0]);
 }

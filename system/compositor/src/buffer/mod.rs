@@ -1,0 +1,283 @@
+//! `buffer` objects: pictures in memory that a program shares, and draws into again and
+//! again. See `BUFFERS.md`.
+//!
+//! What is new in a frame is read as soon as the command is processed, so that the program
+//! gets its memory back at once. [`render`] then converts it to a texture that can be shown
+//! like any other image.
+
+mod format;
+mod memory;
+pub mod render;
+
+use bevy::asset::RenderAssetUsages;
+use bevy::prelude::*;
+use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
+use byo::{FromProps, ToProps};
+
+use crate::io::StdoutEmitter;
+use crate::render::layer::MAX_TEXTURE_SIZE;
+use crate::tree::ByoNode;
+use format::Format;
+use memory::Memory;
+
+#[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
+pub struct BufferProps {
+    pub shm: Option<String>,
+    pub path: Option<String>,
+    pub width: Option<u32>,
+    pub height: Option<u32>,
+    pub format: Option<String>,
+    /// Bytes per row, for each plane.
+    pub stride: Option<String>,
+    /// Where each plane begins.
+    pub offset: Option<String>,
+    /// Counts the pictures.
+    pub frame: Option<String>,
+    /// What is new since the last one: `x y width height`, repeatedly.
+    pub damage: Option<String>,
+    /// For YUV: `bt601`, `bt709` or `bt2020`.
+    pub color_matrix: Option<String>,
+    /// For YUV: `full` or `limited`.
+    pub color_range: Option<String>,
+}
+
+/// What a buffer looks like now.
+#[derive(Component, Default)]
+pub struct Picture {
+    /// What to show. There is none until something could be read.
+    pub image: Option<Handle<Image>>,
+    pub size: UVec2,
+    format: Option<Format>,
+    frame: Option<u64>,
+}
+
+/// Rows of a plane that are new.
+pub struct Upload {
+    plane: usize,
+    first_row: u32,
+    rows: u32,
+    /// Without gaps between the rows.
+    data: Vec<u8>,
+}
+
+/// What has to be drawn into the image of a buffer.
+pub struct Conversion {
+    buffer: Entity,
+    image: Handle<Image>,
+    size: UVec2,
+    format: Format,
+    uploads: Vec<Upload>,
+    /// From YUV to RGB, if it is that.
+    colors: Mat4,
+}
+
+#[cfg(test)]
+impl Conversion {
+    pub fn data(&self) -> impl Iterator<Item = Vec<u8>> {
+        self.uploads.iter().map(|u| u.data.clone())
+    }
+}
+
+/// For the render world.
+#[derive(Resource, Default)]
+pub struct Conversions(pub Vec<Conversion>);
+
+fn numbers<T: std::str::FromStr>(list: Option<&str>) -> Vec<T> {
+    let words = list.unwrap_or_default().split([' ', ',']);
+    words.filter_map(|word| word.parse().ok()).collect()
+}
+
+/// The first and last row (exclusive) of each part that is new. Parts that touch are one.
+fn damaged_rows(damage: Option<&str>, height: u32) -> Vec<(u32, u32)> {
+    let Some(damage) = damage else {
+        return vec![(0, height)];
+    };
+    let numbers: Vec<f64> = numbers(Some(damage));
+    let row = |v: f64| v.clamp(0.0, height as f64) as u32;
+    let mut rows: Vec<(u32, u32)> = (numbers.as_chunks::<4>().0.iter())
+        .map(|r| (row(r[1].floor()), row((r[1] + r[3]).ceil())))
+        .filter(|(from, to)| from < to)
+        .collect();
+    rows.sort_unstable();
+    let mut merged: Vec<(u32, u32)> = Vec::new();
+    for (from, to) in rows {
+        match merged.last_mut() {
+            Some(last) if from <= last.1 => last.1 = last.1.max(to),
+            _ => merged.push((from, to)),
+        }
+    }
+    merged
+}
+
+/// What to multiply (Y, U, V, 1) with to get RGB.
+fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32) -> Mat4 {
+    let (kr, kb) = match matrix {
+        Some("bt601") => (0.299, 0.114),
+        Some("bt2020") => (0.2627, 0.0593),
+        Some("bt709") => (0.2126, 0.0722),
+        // What players assume if nobody has told them.
+        _ if height < 720 => (0.299, 0.114),
+        _ => (0.2126, 0.0722),
+    };
+    let kg = 1.0 - kr - kb;
+    let (r, b) = (2.0 * (1.0 - kr), 2.0 * (1.0 - kb));
+    let convert = Mat4::from_cols(
+        Vec4::new(1.0, 1.0, 1.0, 0.0),
+        Vec4::new(0.0, -b * kb / kg, b, 0.0),
+        Vec4::new(r, -r * kr / kg, 0.0, 0.0),
+        Vec4::W,
+    );
+    let (black, y, uv) = match range {
+        Some("full") => (0.0, 1.0, 1.0),
+        _ => (16.0 / 255.0, 255.0 / 219.0, 255.0 / 224.0),
+    };
+    let middle = 128.0 / 255.0;
+    convert
+        * Mat4::from_scale(Vec3::new(y, uv, uv))
+        * Mat4::from_translation(-Vec3::new(black, middle, middle))
+}
+
+/// A texture that buffers are converted to.
+fn image(size: UVec2) -> Image {
+    let size = Extent3d {
+        width: size.x,
+        height: size.y,
+        depth_or_array_layers: 1,
+    };
+    let format = TextureFormat::Rgba8UnormSrgb;
+    let usage = RenderAssetUsages::RENDER_WORLD | RenderAssetUsages::MAIN_WORLD;
+    let mut image = Image::new_uninit(size, TextureDimension::D2, format, usage);
+    image.texture_descriptor.usage =
+        TextureUsages::TEXTURE_BINDING | TextureUsages::RENDER_ATTACHMENT | TextureUsages::COPY_SRC;
+    // Colors are written as they are in the buffer, which is encoded already.
+    image.texture_descriptor.view_formats = &[TextureFormat::Rgba8Unorm];
+    image
+}
+
+/// Read what is new. `whole` is for when it isn't known what was there before.
+fn read(props: &BufferProps, whole: bool) -> Result<(Format, UVec2, Vec<Upload>), String> {
+    let memory = match (&props.shm, &props.path) {
+        (Some(name), _) => Memory::Shm(name.clone()),
+        (_, Some(path)) => Memory::Path(path.clone()),
+        _ => return Err("no memory".into()),
+    };
+    let name = props.format.as_deref().unwrap_or("argb8888");
+    let format = Format::parse(name).ok_or_else(|| format!("unknown format {name}"))?;
+    let size = UVec2::new(props.width.unwrap_or(0), props.height.unwrap_or(0));
+    if size.min_element() == 0 || size.max_element() > MAX_TEXTURE_SIZE {
+        return Err("bad size".into());
+    }
+    let strides: Vec<u32> = numbers(props.stride.as_deref());
+    let offsets: Vec<u64> = numbers(props.offset.as_deref());
+    let damage = props.damage.as_deref().filter(|_| !whole);
+    let rows = damaged_rows(damage, size.y);
+
+    let source = memory.open().map_err(|e| e.to_string())?;
+    let mut uploads = Vec::new();
+    let mut end = 0;
+    for (i, plane) in format.planes.iter().enumerate() {
+        let of_plane = plane.size(size);
+        let tight = of_plane.x * plane.bytes_per_pixel;
+        let stride = strides.get(i).copied().unwrap_or(tight);
+        if stride < tight {
+            return Err("the stride is too small".into());
+        }
+        // Without an offset, planes follow each other.
+        let offset = offsets.get(i).copied().unwrap_or(end);
+        end = offset.saturating_add(stride as u64 * of_plane.y as u64);
+        for (from, to) in &rows {
+            let first_row = from / plane.step;
+            let rows = to.div_ceil(plane.step) - first_row;
+            // What comes after the last row may not exist.
+            let length = stride as usize * (rows as usize - 1) + tight as usize;
+            let mut data = vec![0; length];
+            let start = offset.saturating_add(first_row as u64 * stride as u64);
+            source.read(start, &mut data).map_err(|e| e.to_string())?;
+            if stride != tight {
+                for row in 1..rows as usize {
+                    let at = row * stride as usize;
+                    data.copy_within(at..at + tight as usize, row * tight as usize);
+                }
+                data.truncate(tight as usize * rows as usize);
+            }
+            uploads.push(Upload {
+                plane: i,
+                first_row,
+                rows,
+                data,
+            });
+        }
+    }
+    Ok((format, size, uploads))
+}
+
+/// Read a buffer that has just been changed, and tell the program that it may use its
+/// memory again.
+pub fn update(world: &mut World, entity: Entity) {
+    let Some(props) = world.get::<BufferProps>(entity).cloned() else {
+        return;
+    };
+    let Some(picture) = world.get::<Picture>(entity) else {
+        return;
+    };
+    if props.shm.is_none() && props.path.is_none() {
+        // There will be something later.
+        return;
+    }
+    let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
+    let (old_size, old_format) = (picture.size, picture.format);
+    let follows = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
+    let mut result = read(&props, !follows);
+    if follows && matches!(&result, Ok((f, s, _)) if *s != old_size || Some(*f) != old_format) {
+        result = read(&props, true);
+    }
+
+    let error = match result {
+        Ok((format, size, uploads)) => {
+            let old = world.get::<Picture>(entity).and_then(|p| p.image.clone());
+            let image = match old {
+                Some(image) if size == old_size => image,
+                _ => world.resource_mut::<Assets<Image>>().add(image(size)),
+            };
+            let matrix = props.color_matrix.as_deref();
+            let colors = yuv_to_rgb(matrix, props.color_range.as_deref(), size.y);
+            world.resource_mut::<Conversions>().0.push(Conversion {
+                buffer: entity,
+                image: image.clone(),
+                size,
+                format,
+                uploads,
+                colors,
+            });
+            world.entity_mut(entity).insert(Picture {
+                image: Some(image),
+                size,
+                format: Some(format),
+                frame,
+            });
+            None
+        }
+        Err(e) => {
+            // The next one can't build on this.
+            if let Some(mut picture) = world.get_mut::<Picture>(entity) {
+                picture.frame = None;
+            }
+            Some(e)
+        }
+    };
+    let id = world.get::<ByoNode>(entity).and_then(|n| n.id.clone());
+    let (Some(id), Some(emitter)) = (id, world.get_resource::<StdoutEmitter>()) else {
+        return;
+    };
+    if let Some(e) = &error {
+        warn!("can't read {id}: {e}");
+    }
+    let props: Vec<_> = [
+        frame.map(|f| byo::Prop::val("frame", f.to_string())),
+        error.map(|e| byo::Prop::val("error", e)),
+    ]
+    .into_iter()
+    .flatten()
+    .collect();
+    emitter.frame(|em| em.message("release", &id, &props));
+}

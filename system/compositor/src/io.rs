@@ -304,8 +304,9 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
     emitter.frame(|em| {
         byo::byo_write!(em,
             #observe view,text,layer,window,tty,G
-            #observe seat,keyboard,pointer,ime
+            #observe seat,keyboard,pointer,ime,buffer
             #handle view?measure,text?measure,layer?measure,window?measure
+            #handle view?frame,layer?frame,window?frame
             #handle view?scroll-to,view?scroll-by
             #handle view?reveal,text?reveal,layer?reveal
             #handle view?text-hit,text?text-hit

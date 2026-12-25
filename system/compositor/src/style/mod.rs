@@ -11,9 +11,11 @@ use bevy::prelude::*;
 use bevy::text::LineHeight;
 use bevy::ui::ScrollPosition;
 
+use crate::buffer::Picture;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
 use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size};
+use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
@@ -522,6 +524,28 @@ fn build_slicer(border: [f32; 4], image_scale: f32, repeat_mode: &str) -> Textur
     }
 }
 
+/// The buffer that a view shows, and which part of it.
+fn background_buffer(
+    props: &ViewProps,
+    ids: &IdMap,
+    buffers: &Query<&Picture>,
+) -> Option<(Handle<Image>, Option<Rect>)> {
+    let refs = byo::vars::scan(props.background_image.as_deref()?);
+    let buffer = refs.iter().find(|r| r.name == "buf")?;
+    let picture = buffers.get(ids.get_entity(buffer.args.trim())?).ok()?;
+    let image = picture.image.clone()?;
+    let source = props.background_image_source.as_deref().and_then(|source| {
+        let numbers: Vec<f32> = source.split(' ').filter_map(|n| n.parse().ok()).collect();
+        let [x, y, w, h] = numbers[..] else {
+            return None;
+        };
+        let all = Rect::from_corners(Vec2::ZERO, picture.size.as_vec2());
+        let part = Rect::new(x, y, x + w, y + h).intersect(all);
+        (!part.is_empty()).then_some(part)
+    });
+    Some((image, source))
+}
+
 /// The image that a view shows, and how.
 fn background_image(
     props: &ViewProps,
@@ -567,17 +591,27 @@ pub fn reconcile_view_images(
     mut commands: Commands,
     query: Query<(Entity, &ViewProps, &ComputedNode, Option<&ImageNode>), With<Node>>,
     store: Res<KittyGfxImageStore>,
+    ids: Res<IdMap>,
+    buffers: Query<&Picture>,
 ) {
     for (entity, props, computed, existing) in &query {
         if props.background_image.is_none() && existing.is_none() {
             continue;
         }
-        match background_image(props, computed, &store) {
-            Some((image, image_mode)) => {
-                if existing.is_none_or(|e| e.image != image || e.image_mode != image_mode) {
+        let shown = match background_buffer(props, &ids, &buffers) {
+            Some((image, source)) => Some((image, NodeImageMode::Stretch, source)),
+            None => background_image(props, computed, &store).map(|(i, m)| (i, m, None)),
+        };
+        match shown {
+            Some((image, image_mode, rect)) => {
+                let is_same = |e: &ImageNode| {
+                    e.image == image && e.image_mode == image_mode && e.rect == rect
+                };
+                if !existing.is_some_and(is_same) {
                     commands.entity(entity).insert(ImageNode {
                         image,
                         image_mode,
+                        rect,
                         visual_box: VisualBox::BorderBox,
                         ..default()
                     });

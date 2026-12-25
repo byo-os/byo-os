@@ -653,6 +653,19 @@ the layout, and is drawn on its own to be composited with effects such as
 `opacity` and `backdrop-blur`. See
 [`system/compositor/LAYERS.md`](system/compositor/LAYERS.md).
 
+### Buffers
+
+A program that draws by itself shares memory in a `buffer`, which any view can show with
+`background-image="$buf(id)"`. Only where the memory is goes over stdout, not what is in it:
+
+```
++buffer pixels path=/proc/123/fd/4 width=640 height=480 format=xrgb8888 frame=0
+@buffer pixels frame=1 damage="0 0 64 64"
+```
+
+`.release` says that the memory may be drawn to again, and the answer to `?frame` that it
+is time for the next one. See [`system/compositor/BUFFERS.md`](system/compositor/BUFFERS.md).
+
 ### Focus and keyboards
 
 The focus belongs to a `seat`: a person with their keyboards and pointers. There can be

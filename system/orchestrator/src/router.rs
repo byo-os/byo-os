@@ -289,7 +289,7 @@ impl Router {
                     mut props,
                     body,
                 } => {
-                    self.remap_images(from, &mut props, &HashSet::new());
+                    self.localize_references(from, &mut props, &HashSet::new());
                     self.handle_response(from, &kind_name, seq, &props, &body);
                 }
                 _ => unreachable!(),
@@ -315,7 +315,7 @@ impl Router {
             | Command::Request { props, .. }
             | Command::Message { props, .. } = cmd
             {
-                self.remap_images(from, props, &HashSet::new());
+                self.localize_references(from, props, &HashSet::new());
             }
             if let Command::Event { props, .. }
             | Command::Request { props, .. }
@@ -637,7 +637,7 @@ impl Router {
 
         for cmd in &mut body {
             if let Command::Upsert { props, .. } | Command::Patch { props, .. } = cmd {
-                self.remap_images(from, props, &expand.images);
+                self.localize_references(from, props, &expand.images);
             }
         }
 
@@ -1131,17 +1131,23 @@ impl Router {
         )
     }
 
-    /// Remap `$img(N)` references in props to the client's own images. Images in
-    /// `global` are not the client's, but were passed to it.
+    /// Make `$img(N)` and `$buf(id)` references in props refer to the client's own images
+    /// and buffers. Images in `global` are not the client's, but were passed to it.
     ///
     /// An image that hasn't been uploaded gets its global ID now, so it works
     /// once it is, and never shows another client's.
-    fn remap_images(&mut self, from: ProcessId, props: &mut [Prop], global: &HashSet<u32>) {
+    fn localize_references(&mut self, from: ProcessId, props: &mut [Prop], global: &HashSet<u32>) {
+        let client = self.processes.get(&from).map(|p| p.name.clone());
+        let client = client.unwrap_or_default();
         for prop in props {
             let Prop::Value { value, .. } = prop else {
                 continue;
             };
             let replaced = byo::vars::replace(value, |var| {
+                if var.name == "buf" {
+                    let id = crate::id::qualify(&client, var.args.trim());
+                    return Some(format!("$buf({id})"));
+                }
                 if var.name != "img" {
                     return None;
                 }

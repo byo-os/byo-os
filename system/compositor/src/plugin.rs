@@ -57,6 +57,8 @@ impl Plugin for ByoPlugin {
             )
             .add_plugins(measure::MeasurePlugin)
             .add_plugins(GroupPlugin)
+            .add_plugins(crate::frame::FramePlugin)
+            .add_plugins(crate::buffer::render::BufferPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
             .add_systems(
                 PostUpdate,

@@ -1,0 +1,69 @@
+# Buffers
+
+A `buffer` is a picture in memory that a program shares with the compositor. It is for
+programs that draw by themselves and often: videos, games, terminals, and windows of other
+systems. For pictures that rarely change, the Kitty graphics protocol is simpler, and it also
+works over a network.
+
+```
++buffer pixels path=/proc/123/fd/4 width=640 height=480 stride=2560 format=xrgb8888 frame=0
++view picture width=640 height=480 background-image="$buf(pixels)"
+```
+
+Everything still goes over stdin and stdout. They only say where the memory is, so the
+compositor has to run on the same machine, as a user that may open it.
+[`examples/buffer/plasma.py`](../../examples/buffer/plasma.py) is a complete program.
+
+## Props
+
+| Prop           | Meaning                                                                    |
+|----------------|----------------------------------------------------------------------------|
+| `shm`          | The name of a POSIX shared memory object, such as `/pixels`                |
+| `path`         | Or a file. `/proc/<pid>/fd/<n>` is one without a name, e.g. from `memfd_create` |
+| `width`, `height` | In pixels                                                               |
+| `format`       | See below. `argb8888` if there is none                                     |
+| `stride`       | Bytes from one row to the next, for each plane. Without gaps if left out   |
+| `offset`       | Where each plane begins. They follow each other if left out                |
+| `frame`        | A number that is one more for each new picture                             |
+| `damage`       | What is new in this frame: `x y width height` in pixels, for each part. Everything if left out |
+| `color-matrix` | For YUV: `bt601`, `bt709` or `bt2020`                                      |
+| `color-range`  | For YUV: `limited` (if left out) or `full`                                 |
+
+Formats have the names that they have in Wayland and `drm_fourcc.h`. In memory, `argb8888`
+is blue, green, red, alpha.
+
+- `argb8888`, `abgr8888`, `argb2101010`, `abgr2101010`, `abgr16161616f`. Colors are
+  multiplied by alpha, as is usual for these.
+- The same with `x` instead of `a`, which are opaque.
+- `nv12` and `yuv420`, for video.
+
+A view can show a part of a buffer: `background-image-source="x y width height"`.
+
+## New pictures
+
+```
+@buffer pixels frame=1 damage="0 0 64 64 100 0 20 20"
+@buffer pixels frame=2 ~damage path=/proc/123/fd/5
+```
+
+These are ordinary props. So a new picture appears together with everything else that is in
+the same batch, such as a new size of the view. And a compositor that starts later, or again
+after a crash, gets the current one. The whole buffer has to be right, not only what is in
+`damage`, as the compositor may have missed a frame.
+
+`.release pixels frame=1` tells the program that all up to that frame have been read, and that
+it may draw into the memory again. If that didn't work, there is an `error`. Those who don't
+want to wait use more than one piece of memory.
+
+## When to draw
+
+```
+?frame 0 picture                              program
+.frame 0 time=81234567 refresh=16666          compositor
+```
+
+The answer comes when a frame with what was sent before is on its way to the screen. It
+doesn't come while the object can't be seen. `time` is that of the system's monotonic clock,
+in microseconds, and `refresh` is the time between two frames of the screen.
+
+A program that sends its new picture together with the next `?frame` is as fast as the screen.

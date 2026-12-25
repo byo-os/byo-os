@@ -1,7 +1,9 @@
+mod buffer;
 mod commands;
 mod components;
 mod events;
 mod font;
+mod frame;
 mod id_map;
 mod io;
 mod kitty_gfx;

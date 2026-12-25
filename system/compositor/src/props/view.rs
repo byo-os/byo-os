@@ -64,6 +64,8 @@ pub struct ViewProps {
     pub scale_y: Option<f32>,
     // Background image (e.g. "$img(42)" or "$img(1 @1x, 2 @2x)")
     pub background_image: Option<String>,
+    // The part of a buffer to show: "x y width height" in its pixels
+    pub background_image_source: Option<String>,
     // 9-slice: border insets in logical px ("16" or "10 16 20 24")
     pub background_image_slice: Option<String>,
     // 9-slice: repeat mode ("stretch" or "tile")

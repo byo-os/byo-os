@@ -457,3 +457,20 @@ async fn passthrough_buffered_before_observer() {
     assert_eq!(data, b"early bytes");
     assert_no_message(&mut compositor_rx);
 }
+
+#[tokio::test]
+async fn buffers_are_those_of_the_client() {
+    let mut router = Router::new();
+    let (comp, mut comp_rx) = mock_process(1, "comp");
+    let (app, _app_rx) = mock_process(2, "app");
+    router.add_process(comp);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    let view = "+view v background-image=\"$buf(b)\" +view w background-image=\"$buf(other:b)\"";
+    send_byo(&mut router, pid(2), view).await;
+    let out = recv_byo_raw(&mut comp_rx);
+    assert!(
+        out.contains("$buf(app:b)") && out.contains("$buf(other:b)"),
+        "{out}"
+    );
+}
