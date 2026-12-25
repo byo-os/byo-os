@@ -46,7 +46,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 
 ## Files
 
-- `main.rs`: the loop, and what the orchestrator says
+- `lib.rs`: the loop, and what the orchestrator says
 - `state.rs`: windows, surfaces and frames
 - `root.rs`: how a window or popup looks to the compositor
 - `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface

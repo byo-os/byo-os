@@ -61,6 +61,7 @@ const YUV420: &[Plane] = &[
 ];
 
 impl Format {
+    #[cfg(target_os = "linux")]
     pub const NAMES: &[&str] = &[
         "argb8888",
         "xrgb8888",
