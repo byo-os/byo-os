@@ -1493,3 +1493,18 @@ fn window_keys_have_names_and_modifiers() {
     assert!(sent.contains("seat=compositor:seat"), "{sent}");
     assert!(!sent.contains("textinput"), "{sent}");
 }
+
+#[test]
+fn clipping_along_one_axis() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v width=100 height=50 class=\"px-3 border overflow-x-scroll\" {
+            +view a width=500 height=500 flex-shrink=0 class=\"bg-white opacity-50\"
+        }
+        +view w width=0 height=10 class=\"px-3 overflow-hidden\" {
+            +view b width=50 height=50 flex-shrink=0 class=\"bg-white opacity-50\"
+        }",
+    );
+    app.update();
+}

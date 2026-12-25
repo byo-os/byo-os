@@ -705,10 +705,19 @@ fn clipped(rect: Rect, clip: Option<&CalculatedClip>) -> Rect {
         return Rect::EMPTY;
     };
     clips.iter().fold(rect, |rect, clip| {
+        // It is infinite along an axis that doesn't clip, which one can't calculate with.
+        let far = Vec2::splat(1e6);
+        let clip_rect = Rect {
+            min: clip.rect.min.clamp(-far, far),
+            max: clip.rect.max.clamp(-far, far),
+        };
+        if clip_rect.is_empty() {
+            return Rect::EMPTY;
+        }
         let to_window = UiGlobalTransform::from(
-            clip.world_to_clip_local.inverse() * Affine2::from_translation(clip.rect.center()),
+            clip.world_to_clip_local.inverse() * Affine2::from_translation(clip_rect.center()),
         );
-        rect.intersect(aabb(&to_window, clip.rect.half_size()))
+        rect.intersect(aabb(&to_window, clip_rect.half_size()))
     })
 }
 
