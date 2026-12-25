@@ -144,6 +144,8 @@ pub struct PointerData {
     pub scroll_overflow_x: f64,
     /// Overscroll amount Y (negative = past start, positive = past end).
     pub scroll_overflow_y: f64,
+    /// How far a locked pointer would have moved.
+    pub movement: Option<(f64, f64)>,
 }
 
 impl PointerData {
@@ -180,6 +182,7 @@ impl PointerData {
             scroll_y: 0.0,
             scroll_overflow_x: 0.0,
             scroll_overflow_y: 0.0,
+            movement: None,
         }
     }
 }
@@ -686,7 +689,11 @@ impl Engine {
             // While waiting, only the latest position matters.
             Some(Event::Pointer(last)) if can_merge(last, &event) => {
                 let (dx, dy) = (last.pointer.scroll_delta_x, last.pointer.scroll_delta_y);
+                let moved = last.pointer.movement;
                 *last = event;
+                if let (Some(sum), Some((x, y))) = (&mut last.pointer.movement, moved) {
+                    *sum = (sum.0 + x, sum.1 + y);
+                }
                 last.pointer.scroll_delta_x += dx;
                 last.pointer.scroll_delta_y += dy;
             }
@@ -1092,6 +1099,7 @@ fn can_merge(old: &PointerEvent, new: &PointerEvent) -> bool {
     matches!(new.kind, EventKind::PointerMove | EventKind::Scroll)
         && old.kind == new.kind
         && old.for_capture == new.for_capture
+        && old.pointer.movement.is_some() == new.pointer.movement.is_some()
         && old.pointer.target == new.pointer.target
         && ids(old) == ids(new)
 }
@@ -1137,6 +1145,11 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
     // Viewport-relative position
     props.push(Prop::val("client-x", format!("{:.1}", pointer.client_x)));
     props.push(Prop::val("client-y", format!("{:.1}", pointer.client_y)));
+
+    if let Some((x, y)) = pointer.movement {
+        props.push(Prop::val("movement-x", format!("{x}")));
+        props.push(Prop::val("movement-y", format!("{y}")));
+    }
 
     // Button (only for down/up/click where button >= 0)
     if pointer.button >= 0 {

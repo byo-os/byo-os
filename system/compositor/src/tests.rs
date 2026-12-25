@@ -5,10 +5,10 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bevy::input::ButtonState;
-use bevy::input::mouse::MouseButtonInput;
+use bevy::input::mouse::{MouseButtonInput, MouseMotion};
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
-use bevy::window::{CursorMoved, PrimaryWindow, RequestRedraw, WindowEvent};
+use bevy::window::{CursorGrabMode, CursorMoved, PrimaryWindow, RequestRedraw, WindowEvent};
 use byo_orchestrator::process::ProcessId;
 use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
@@ -306,6 +306,50 @@ fn captured_pointer() {
     assert!(sent.contains(&"pointermove b x=52".into()), "{sent:?}");
 }
 
+#[test]
+fn locked_pointer() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view p class=flex {
+            +view a width=100 height=100 focusable events=\"pointermove, pointerdown\"
+            +view b width=100 height=100 pointer-lock focusable events=\"pointermove\"
+        }",
+    );
+    let grab = |app: &mut App| {
+        let mut options = app.world_mut().query::<&bevy::window::CursorOptions>();
+        options.single(app.world()).unwrap().grab_mode
+    };
+    let handled = "handled=true";
+    mouse(&mut app, 50.0, 50.0, None);
+    // It has to have the focus.
+    mouse(&mut app, 150.0, 50.0, None);
+    answer(&mut app, &output, handled);
+    send(&mut app, ".focus b");
+    app.update();
+    assert_eq!(grab(&mut app), CursorGrabMode::Locked);
+    for delta in [Vec2::new(3.0, -1.5), Vec2::new(4.0, 0.0)] {
+        app.world_mut().write_message(MouseMotion { delta });
+    }
+    mouse(&mut app, 50.0, 50.0, None);
+    let sent = output.take_now();
+    assert!(sent.contains("b x=50.0"), "{sent}");
+    assert!(sent.contains("movement-x=7 movement-y=-1.5"), "{sent}");
+    queue(&mut app, "!ack pointermove 2 handled=true");
+    mouse(
+        &mut app,
+        50.0,
+        50.0,
+        Some((MouseButton::Left, ButtonState::Pressed)),
+    );
+    let sent = answer(&mut app, &output, handled);
+    assert!(!sent.iter().any(|e| e.contains(" a ")), "{sent:?}");
+    // It ends with the focus.
+    send(&mut app, ".focus a");
+    app.update();
+    assert_eq!(grab(&mut app), CursorGrabMode::None);
+}
+
 /// The app may only get to ask for the pointer once it is released.
 #[test]
 fn capture_that_came_too_late() {
@@ -463,6 +507,7 @@ fn destroying_a_layer_destroys_all_of_it() {
     // The first time, Bevy creates things that it keeps.
     send(&mut app, "+layer l { +view v { +text t } }");
     send(&mut app, "-layer l");
+    app.update();
     let entities = app.world_mut().query::<Entity>().iter(app.world()).count();
     let images = app.world().resource::<Assets<Image>>().len();
 

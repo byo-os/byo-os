@@ -78,6 +78,8 @@ pub struct ViewProps {
     // Focus (see INPUT.md)
     pub focusable: bool,
     pub focus_over: bool,
+    // Get how far the mouse moves instead of where it is
+    pub pointer_lock: bool,
     pub autofocus: Option<String>,
     pub input_purpose: Option<String>,
     // Box shadow

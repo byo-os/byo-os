@@ -174,10 +174,16 @@ pub fn add_pointer_events(app: &mut App) {
     use events::observers;
     app.init_resource::<observers::PointerEnterState>()
         .init_resource::<observers::FrameCaptures>()
+        .init_resource::<events::lock::PointerLock>()
         .add_systems(First, observers::update_frame_captures)
         .add_systems(
             PreUpdate,
-            observers::apply_pointer_captures
+            (
+                observers::apply_pointer_captures,
+                events::lock::update_lock,
+                events::lock::send_movement,
+            )
+                .chain()
                 .after(generate_hovermap)
                 .before(pointer_events),
         )

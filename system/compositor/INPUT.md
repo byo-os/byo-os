@@ -75,6 +75,18 @@ A seat's next key waits until that is done. So what is typed after Tab, or after
 in an app that then moves the focus, goes to the right object. For that, send the
 `.focus` before the `!ack`, in an escape sequence of its own. Other seats don't wait.
 
+## Locked pointers
+
+Games and 3D editors care about how far the mouse moves, not where it is. While a view with
+the `pointer-lock` prop has the focus, and the pointer is over it when it gets that, the
+pointer stays where it is, and all of its events go to that view:
+
+```
+!pointermove 7 scene x=320.0 y=200.0 … movement-x=-12.5 movement-y=3
+```
+
+Set `cursor=none` to hide it. It ends when the view loses the focus or the prop.
+
 ## Text
 
 Something that takes text subscribes to `textinput` and doesn't look at keys for it. It

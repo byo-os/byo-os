@@ -130,6 +130,12 @@ impl Seats {
         }
     }
 
+    /// What has the focus of whoever uses the pointer.
+    pub fn pointer_focus(&self) -> Option<&str> {
+        let seat = self.seats.get(self.pointer_seat.as_ref()?)?;
+        Some(&seat.focus.last()?.target)
+    }
+
     fn own(&self, id: &str) -> String {
         format!("{}:{id}", self.client)
     }

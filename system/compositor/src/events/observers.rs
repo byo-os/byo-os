@@ -25,6 +25,7 @@ type ByoEntityFilter = Or<(
     With<ByoWindow>,
 )>;
 
+use super::lock::PointerLock;
 use super::seat::SeatInput;
 
 use super::engine::{
@@ -419,6 +420,7 @@ fn make_pointer_data(
         scroll_y: 0.0,
         scroll_overflow_x: 0.0,
         scroll_overflow_y: 0.0,
+        movement: None,
     }
 }
 
@@ -463,6 +465,7 @@ pub struct Dispatcher<'w, 's> {
     keys: Res<'w, ButtonInput<KeyCode>>,
     mouse_buttons: Res<'w, ButtonInput<MouseButton>>,
     captures: Res<'w, FrameCaptures>,
+    lock: Res<'w, PointerLock>,
     parent_query: Query<'w, 's, &'static ChildOf>,
     subs_query: Query<'w, 's, &'static EventSubscriptions>,
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
@@ -516,6 +519,49 @@ impl Dispatcher<'_, '_> {
         button: Option<Button>,
         only_if_captured: bool,
     ) {
+        let locked = self.lock.of(pointer_id);
+        // How far it has moved is sent instead.
+        if locked.is_some() && kind == EventKind::PointerMove {
+            return;
+        }
+        let position = locked.map_or(position, |(_, at)| at);
+        self.send_event(
+            entity,
+            kind,
+            pointer_id,
+            position,
+            button,
+            only_if_captured,
+            None,
+        );
+    }
+
+    /// The mouse has moved while `entity` has locked it.
+    pub fn send_movement(&self, entity: Entity, kind: EventKind, moved: Vec2) {
+        if let Some((_, at)) = self.lock.0 {
+            self.send_event(
+                entity,
+                kind,
+                &PointerId::Mouse,
+                at,
+                None,
+                false,
+                Some(moved),
+            );
+        }
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn send_event(
+        &self,
+        entity: Entity,
+        kind: EventKind,
+        pointer_id: &PointerId,
+        position: Vec2,
+        button: Option<Button>,
+        only_if_captured: bool,
+        movement: Option<Vec2>,
+    ) {
         let mut buttons = self.buttons(pointer_id);
         let bit = button.map_or(0, |b| b.bitmask());
         match (&kind, pointer_id) {
@@ -525,7 +571,7 @@ impl Dispatcher<'_, '_> {
             _ => {}
         }
         let (width, height) = compute_element_size(entity, &self.node_query);
-        let pointer = make_pointer_data(
+        let mut pointer = make_pointer_data(
             pointer_id,
             position,
             button.map_or(-1, |b| b.wire_value()),
@@ -538,8 +584,11 @@ impl Dispatcher<'_, '_> {
             height,
         );
 
+        pointer.movement = movement.map(|m| (m.x as f64, m.y as f64));
+
         // While captured, events go to one object, wherever the pointer is.
-        let spine = match self.captured_by(pointer.pointer_id) {
+        let locked = self.lock.of(pointer_id).map(|(entity, _)| entity);
+        let spine = match self.captured_by(pointer.pointer_id).or(locked) {
             Some(captured) => {
                 let (x, y, w, h) = compute_local_coords(
                     captured,
@@ -1029,12 +1078,16 @@ pub fn apply_pointer_captures(
         let Some(entity) = id_map.get_entity(target) else {
             continue;
         };
-        let hovered = hover_map.entry(pointer_id_from_i64(*id)).or_default();
-        // Only the entity matters to us.
-        let hit = hovered.drain().next().map(|(_, hit)| hit);
-        let hit = hit.unwrap_or(HitData::new(Entity::PLACEHOLDER, 0.0, None, None));
-        hovered.insert(entity, hit);
+        only_over(&mut hover_map, pointer_id_from_i64(*id), entity);
     }
+}
+
+pub(super) fn only_over(hover_map: &mut HoverMap, pointer: PointerId, entity: Entity) {
+    let hovered = hover_map.entry(pointer).or_default();
+    // Only the entity matters to us.
+    let hit = hovered.drain().next().map(|(_, hit)| hit);
+    let hit = hit.unwrap_or(HitData::new(Entity::PLACEHOLDER, 0.0, None, None));
+    hovered.insert(entity, hit);
 }
 
 /// End captures of pointers that aren't pressed. An app may ask for one when the
