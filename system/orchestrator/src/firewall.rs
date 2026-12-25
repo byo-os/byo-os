@@ -1,4 +1,5 @@
-//! What a program may do to others: a list of rules, of which the first that fits counts.
+//! What a program may do to others: a list of rules, of which the last that fits counts.
+//! So one can deny a lot and then allow some of it.
 //!
 //! What is its own, or what it renders for others, is always its own business. See `FIREWALL.md`.
 
@@ -7,7 +8,7 @@ use std::sync::Arc;
 
 use serde::Deserialize;
 
-/// The profile whose rules come after all others.
+/// The profile whose rules come before all others.
 const BASE: &str = "app";
 
 /// What a rule is about
@@ -219,7 +220,11 @@ impl Access {
     /// Whether `client` may do something with a type, or with a `part` of it, such as an event.
     /// `of` is whose object it is.
     pub fn may(&self, client: &str, action: Action, what: &str, part: &str, of: &str) -> bool {
-        let rule = self.rules.iter().find(|r| r.fits(action, what, part, of));
+        let rule = self
+            .rules
+            .iter()
+            .rev()
+            .find(|r| r.fits(action, what, part, of));
         if rule.is_some_and(|r| r.allows) {
             return true;
         }
@@ -256,7 +261,7 @@ impl Profiles {
 #[derive(Debug, Clone, Default, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Profile {
-    /// The rules of others, after its own
+    /// The rules of others, before its own
     #[serde(default)]
     include: Vec<String>,
     #[serde(default)]
@@ -300,43 +305,52 @@ impl Firewall {
         self
     }
 
-    /// The rules for a process: its own, those of its profiles, those of profiles that are for
-    /// its name, and then those for everyone.
+    /// The rules for a process: those for everyone, those of profiles that are for its name, those
+    /// of its own profiles, and then its own.
     pub fn access(
         &self,
         process: &str,
         rules: &[String],
         profiles: &Profiles,
     ) -> Result<Access, String> {
-        let parse = |rule: &String| Rule::parse(rule, &self.sets);
-        let mut all = rules.iter().map(parse).collect::<Result<Vec<_>, _>>()?;
+        let mut all = Vec::new();
+        let mut done = vec![];
         let matching = self.matches.iter().filter(|m| fits(&m.process, process));
         let matching = matching.flat_map(|m| m.profile.names());
-        let mut names: Vec<&str> = profiles
-            .names()
-            .iter()
-            .chain(matching)
-            .map(|n| &**n)
-            .collect();
-        names.push(BASE);
-        let mut done: Vec<&str> = Vec::new();
-        names.reverse();
-        while let Some(name) = names.pop() {
-            if done.contains(&name) {
-                continue;
-            }
-            done.push(name);
-            let profile = self.profile.get(name);
-            let profile = profile.ok_or_else(|| format!("there is no profile '{name}'"))?;
-            for rule in &profile.rules {
-                all.push(parse(rule).map_err(|e| format!("profile '{name}': {e}"))?);
-            }
-            names.extend(profile.include.iter().rev().map(|n| &**n));
+        let names = matching.chain(profiles.names()).map(|n| &**n);
+        for name in std::iter::once(BASE).chain(names) {
+            self.add(name, &mut all, &mut done)?;
+        }
+        for rule in rules {
+            all.push(Rule::parse(rule, &self.sets)?);
         }
         Ok(Access {
             rules: Arc::new(all),
             is_enforced: !self.log_only,
         })
+    }
+
+    /// Add the rules of a profile, after those that it includes. Each is only there once.
+    fn add<'a>(
+        &'a self,
+        name: &'a str,
+        all: &mut Vec<Rule>,
+        done: &mut Vec<&'a str>,
+    ) -> Result<(), String> {
+        if done.contains(&name) {
+            return Ok(());
+        }
+        done.push(name);
+        let profile = self.profile.get(name);
+        let profile = profile.ok_or_else(|| format!("there is no profile '{name}'"))?;
+        for other in &profile.include {
+            self.add(other, all, done)?;
+        }
+        for rule in &profile.rules {
+            let rule = Rule::parse(rule, &self.sets);
+            all.push(rule.map_err(|e| format!("profile '{name}': {e}"))?);
+        }
+        Ok(())
     }
 
     /// Find mistakes before anything starts.
@@ -417,7 +431,7 @@ mod tests {
     }
 
     #[test]
-    fn the_first_rule_counts() {
+    fn the_last_rule_counts() {
         let firewall = firewall(
             "[sets]\nnotes = 'notes,journal'
             [profile.typist]\ninclude = ['screen']
@@ -435,7 +449,17 @@ mod tests {
         assert!(typist.may("p", Action::Observe, "view", "", ""));
         assert!(!typist.may("p", Action::Observe, "tty", "", ""));
         assert!(!types(&access("app-other", &[]), "journal"));
-        // Its own come before all others.
+        // Block all of something, and then allow some of it.
+        let some = [
+            "deny event *!*",
+            "allow event tray-*!*",
+            "deny event *!scroll",
+        ];
+        let some = access("p", &some);
+        let sends = |kind, event| some.may("p", Action::Event, kind, event, "x");
+        assert!(sends("tray-item", "activate") && !sends("menu-item", "activate"));
+        assert!(!sends("tray-item", "scroll"));
+        // Its own come after all others.
         let own = access("app-typist", &["deny all"]);
         assert!(!own.may("p", Action::Make, "view", "", ""));
         let mut log_only = firewall.clone();

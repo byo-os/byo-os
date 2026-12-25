@@ -11,23 +11,23 @@ shown = "view,text,layer,window,tty,buffer,text-field,G"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 
-# What everyone gets, after their other rules
+# What everyone gets, before their other rules
 [profile.app]
 rules = [
-  "deny  make    @devices",
   "allow make    *",
+  "deny  make    @devices",
   "allow claim   *.*",
   "allow handle  *.*?*",
-  "deny  observe @shown,ime",
   "allow observe *",
-  "deny  event   app!*",
-  "deny  event   *!@typing,@pointing,focus,blur",
+  "deny  observe @shown,ime",
   "allow event   *!*",
+  "deny  event   *!@typing,@pointing,focus,blur",
+  "deny  event   app!*",
+  "allow ask     *?*",
+  "deny  ask     @devices,@shown?*",
+  "deny  ask     *?@focus",
   # Where something is, such as for a menu next to it
   "allow ask     *?measure",
-  "deny  ask     *?@focus",
-  "deny  ask     @devices,@shown?*",
-  "allow ask     *?*",
 ]
 
 # Input methods, keyboards on the screen, and remote control

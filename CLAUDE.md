@@ -733,7 +733,7 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 ### Who may do what
 
 The orchestrator has rules for what each program may do to others, such as `deny event
-*!keydown` or `allow claim button`, in profiles that `system.toml` gives to them. Apps can't type
+*!keydown` or `allow claim button`, in profiles that `system.toml` gives to them. The last one that fits counts. Apps can't type
 for others, see what they show, or claim types without a dot. A new daemon needs a rule for what
 it claims there. See [`system/orchestrator/FIREWALL.md`](system/orchestrator/FIREWALL.md).
 

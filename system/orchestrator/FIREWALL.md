@@ -1,27 +1,36 @@
 # What programs may do to others
 
 Everything that programs do to each other goes through the orchestrator, so it can say no. Each
-program has a list of rules for that, like in a firewall. The first one that fits counts, and if
-none does, it isn't allowed.
+program has a list of rules for that, like in a firewall. They are read in order, and a later one
+overrides those before it, so the last one that fits counts. If none does, it isn't allowed. So one
+can block a category, and then allow something in it:
 
 ```toml
 [[process]]
 name = "remote"
 command = "ssh server ./editor"
-profile = ["input", "notes-only"]
-rules = ["deny observe clipboard"]
+profile = "guest"
+rules = ["allow observe clipboard"]
 
-[profile.notes-only]
+[profile.guest]
 include = ["screen"]
-rules = ["allow event app!open to notes"]
+rules = [
+  "deny  observe *",
+  "allow observe appearance,theme",
+  "deny  event   *!*",
+  "allow event   tray-*!*",
+  "deny  event   *!scroll",
+]
 ```
 
 They come in this order:
 
-1. `rules` of the process in `system.toml`
-2. those of its `profile`, or several, each followed by those that it has in `include`
-3. those of each `[[match]]` for its name
-4. those of the profile `app`, which is for everyone
+1. the profile `app`, which is for everyone
+2. those of each `[[match]]` for its name
+3. its `profile`, or several, each after those that it has in `include`
+4. `rules` of the process in `system.toml`
+
+A profile that is there several times only counts the first time.
 
 What is its own is never restricted: its objects, and those of others that it renders, as it has
 claimed their type.
@@ -99,6 +108,6 @@ doesn't give it to input methods either. Terminals do this while a program asks 
   or of someone else.
 - Some things are open to everyone in `app`, as apps need them: pasting (`clipboard?paste`),
   opening files and apps (`opener?open`, `application?launch`), global `shortcut` objects, and
-  putting views into objects of others. Use a rule such as `deny ask clipboard?paste` for a
+  putting views into objects of others. A rule such as `deny ask clipboard?paste` is for a
   program that shouldn't.
 - Wayland and X11 apps are one client here: `wayland`.
