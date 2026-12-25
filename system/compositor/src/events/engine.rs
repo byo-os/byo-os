@@ -603,6 +603,8 @@ struct Engine {
     /// Keys (by seat, keyboard and code) whose press an input method has handled.
     /// It gets the release, too, and nobody else does.
     taken_keys: HashMap<(String, String, String), String>,
+    /// Keys that others than input methods know to be pressed.
+    known_keys: HashSet<(String, String, String)>,
     on_key_done: Box<dyn Fn(KeyDone) + Send>,
 }
 
@@ -629,6 +631,7 @@ impl Engine {
             late_acks: HashMap::new(),
             pointer_seat: String::new(),
             taken_keys: HashMap::new(),
+            known_keys: HashSet::new(),
             on_key_done,
         }
     }
@@ -726,6 +729,12 @@ impl Engine {
                 .remove(&(event.seat.clone(), keyboard, code))
         {
             event.spine.retain(|n| n.byo_id == ime);
+        }
+        if event.kind == EventKind::KeyUp
+            && let Some((keyboard, code)) = event.key.clone()
+        {
+            self.known_keys
+                .remove(&(event.seat.clone(), keyboard, code));
         }
         self.dispatch(id, Propagation::new(Event::Key(event)));
     }
@@ -936,19 +945,42 @@ impl Engine {
     }
 
     /// Presses that nobody handled insert their text.
-    fn complete_key(&mut self, id: &LaneId, event: KeyEvent, handled_by: Option<String>) {
+    fn complete_key(&mut self, id: &LaneId, mut event: KeyEvent, handled_by: Option<String>) {
+        let mut taken_away = None;
         if event.kind == EventKind::KeyDown
-            && let Some((keyboard, code)) = event.key
+            && let Some((keyboard, code)) = event.key.take()
         {
             let key = (event.seat.clone(), keyboard, code);
             match &handled_by {
                 Some(by) if event.imes.contains(by) => {
+                    if self.known_keys.remove(&key) {
+                        // It was held until an input method wanted it. For the others it is
+                        // released, or they would go on repeating it.
+                        let is_state = |p: &Prop| matches!(p.key(), "text" | "repeat");
+                        event.props.retain(|p| !is_state(p));
+                        event.spine.retain(|n| !event.imes.contains(&n.byo_id));
+                        taken_away = Some(KeyEvent {
+                            kind: EventKind::KeyUp,
+                            seat: event.seat.clone(),
+                            props: std::mem::take(&mut event.props),
+                            spine: std::mem::take(&mut event.spine),
+                            imes: Vec::new(),
+                            key: None,
+                            text: None,
+                            report: false,
+                        });
+                    }
                     self.taken_keys.insert(key, by.clone());
                 }
                 _ => {
                     self.taken_keys.remove(&key);
+                    self.known_keys.insert(key);
                 }
             }
+        }
+        if let Some(event) = taken_away {
+            let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
+            queue.push_front(Event::Key(event));
         }
         if handled_by.is_none()
             && let Some((spine, text)) = event.text
@@ -1590,6 +1622,27 @@ mod tests {
         t.ack(KeyUp, 0, false, false);
         assert_eq!(t.sent(), ["keydown 0 ime:i", "keyup 0 ime:i"]);
         assert_eq!(t.done.try_iter().count(), 2);
+    }
+
+    #[test]
+    fn keys_that_an_input_method_takes_later_are_released() {
+        use EventKind::{KeyDown, KeyUp};
+        let mut t = Test::new();
+        t.key(KeyDown, "s");
+        t.ack(KeyDown, 0, false, false);
+        t.ack(KeyDown, 1, true, false);
+        assert_eq!(t.sent(), ["keydown 0 ime:i", "keydown 1 a:b"]);
+        // It is still held, and now the input method wants it.
+        t.key(KeyDown, "s");
+        t.ack(KeyDown, 2, true, false);
+        assert_eq!(t.sent(), ["keydown 2 ime:i", "keyup 0 a:b"]);
+        t.ack(KeyUp, 0, true, false);
+        t.key(KeyDown, "s");
+        t.ack(KeyDown, 3, true, false);
+        t.key(KeyUp, "s");
+        assert_eq!(t.sent(), ["keydown 3 ime:i", "keyup 1 ime:i"]);
+        t.ack(KeyUp, 1, true, false);
+        assert_eq!(t.done.try_iter().count(), 4);
     }
 
     #[test]

@@ -68,6 +68,9 @@ takes at the edges of the screen. Maximized windows stay out of it. Those that a
 +reserve dock bottom=64
 ```
 
+What has to be in front of everything, such as the candidates of an input method, should have
+an `order` of more than 1000000.
+
 ## Keys
 
 | Key                   |                                       |

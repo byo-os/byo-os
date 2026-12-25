@@ -4,6 +4,7 @@
 //! them it is about is found out here.
 
 use std::borrow::Cow;
+use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::EventKind;
@@ -32,8 +33,15 @@ use crate::out::{flag, number, prop};
 use crate::root::{FAR, Role};
 use crate::state::{State, local, now};
 
-/// Milliseconds until a key repeats, and how often it does in a second.
-const REPEAT: (i32, i32) = (400, 30);
+/// How often a key repeats in a second.
+const REPEAT_RATE: i32 = 30;
+
+/// Milliseconds until a key repeats, until we have seen one do that.
+const REPEAT_DELAY: i32 = 660;
+
+/// How many milliseconds later clients should begin, so that an input method that wants the
+/// key can still take it from them.
+const REPEAT_LATER: i32 = 40;
 
 /// Pixels that the compositor scrolls for one step of a wheel.
 const WHEEL_STEP: f64 = 20.0;
@@ -53,6 +61,12 @@ pub struct Person {
     pub seat: Seat<State>,
     pub pointer: PointerHandle<State>,
     pub keyboard: KeyboardHandle<State>,
+    /// Whether they are told to repeat keys.
+    clients_repeat: bool,
+    /// Milliseconds until they do.
+    repeat_delay: i32,
+    /// The last key, and when it was pressed.
+    last_key: Option<(Keycode, Instant)>,
     /// The keymap without what was learned.
     keymap: Keymap,
     meanings: Meanings,
@@ -75,6 +89,22 @@ pub struct Person {
 }
 
 impl Person {
+    /// Tell clients whether and when to repeat keys.
+    fn send_repeats(&self) {
+        let rate = if self.clients_repeat { REPEAT_RATE } else { 0 };
+        self.keyboard.change_repeat_info(rate, self.repeat_delay);
+    }
+
+    /// The compositor has repeated a key for the first time after a while, which someone
+    /// may have chosen.
+    fn learn_delay(&mut self, after: Duration) {
+        let delay = (after.as_millis() as i32 + REPEAT_LATER).clamp(100, 3000);
+        if (delay - self.repeat_delay).abs() > REPEAT_LATER / 2 {
+            self.repeat_delay = delay;
+            self.send_repeats();
+        }
+    }
+
     /// Whether they hold a button of the pointer down.
     pub fn is_pressing(&self) -> bool {
         !self.buttons.is_empty()
@@ -127,7 +157,7 @@ impl State {
         let mut seat = self.seats.new_wl_seat(&self.display, local);
         let pointer = seat.add_pointer();
         // The layout is the one in the environment, as for the compositor.
-        let keyboard = seat.add_keyboard(Default::default(), REPEAT.0, REPEAT.1);
+        let keyboard = seat.add_keyboard(Default::default(), REPEAT_DELAY, REPEAT_RATE);
         let keyboard = keyboard.expect("there is a default keymap");
         let keymap = {
             let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
@@ -140,6 +170,9 @@ impl State {
             seat,
             pointer,
             keyboard,
+            clients_repeat: true,
+            repeat_delay: REPEAT_DELAY,
+            last_key: None,
             meanings: Meanings::new(&keymap),
             keymap,
             focus: Vec::new(),
@@ -581,13 +614,26 @@ impl State {
     }
 
     fn key_down(&mut self, who: usize, props: &[Prop]) -> bool {
-        if flag(props, "repeat") {
-            // Clients do that themselves.
-            return true;
-        }
         let key = prop(props, "key").unwrap_or_default();
         let text = prop(props, "text");
         let code = prop(props, "code").and_then(keycode);
+        let is_repeated = flag(props, "repeat");
+        let person = &mut self.people[who];
+        if !is_repeated {
+            person.last_key = code.map(|c| (c, Instant::now()));
+        } else if let Some((_, since)) = person.last_key.take_if(|k| Some(k.0) == code) {
+            person.learn_delay(since.elapsed());
+        }
+        if is_repeated {
+            let pressed = person.keyboard.pressed_keys();
+            if let Some(code) = code.filter(|c| pressed.contains(c)) {
+                if !person.clients_repeat {
+                    self.press(who, code, KeyState::Released);
+                    self.press(who, code, KeyState::Pressed);
+                }
+                return true;
+            }
+        }
         let is_modifier = matches!(
             key,
             "Shift" | "Control" | "Alt" | "AltGraph" | "Meta" | "Super" | "CapsLock" | "NumLock"
@@ -760,6 +806,19 @@ impl State {
                 }
             }
         }
+        self.update_repeats();
+    }
+
+    /// Clients repeat keys that are held by themselves. But an input method may want such a
+    /// key after a while, so in text fields it is done here, for as long as it doesn't.
+    fn update_repeats(&mut self) {
+        for who in 0..self.people.len() {
+            let clients_repeat = self.text_input(who).is_none();
+            let person = &mut self.people[who];
+            if std::mem::replace(&mut person.clients_repeat, clients_repeat) != clients_repeat {
+                person.send_repeats();
+            }
+        }
     }
 
     /// A client has said something about its text field.
@@ -770,7 +829,9 @@ impl State {
             return;
         };
         let field = input.field.clone();
-        let Some(surface) = input.surface().cloned() else {
+        let surface = input.surface().cloned();
+        self.update_repeats();
+        let Some(surface) = surface else {
             return;
         };
         let Some(root) = self.root_of(&surface) else {
@@ -802,7 +863,7 @@ impl State {
         ];
         if field.caret.is_some() {
             let id = target.strip_suffix("-input").unwrap_or(target);
-            answer.push(Prop::val("caret", format!("{id}-caret")));
+            answer.push(Prop::val("caret", format!("{}:{id}-caret", self.client)));
         }
         answer
     }

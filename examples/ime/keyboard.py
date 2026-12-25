@@ -61,7 +61,7 @@ class Keyboard:
         bottom = [key("k-emoji", "Emoji", "w-20"), key("k-space", "", "w-96")]
         bottom += [key("k-tab", "Tab", "w-20")]
         send(
-            f"""+view keyboard order=500
+            f"""+view keyboard order=950000
                 class="absolute bottom-0 left-0 w-full flex flex-col gap-1 p-2 bg-zinc-800"
             {{
                 +view picker-place class="flex justify-center"

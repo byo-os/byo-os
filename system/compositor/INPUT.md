@@ -69,6 +69,9 @@ others from the inside out, until one answers `handled=true`.
 - `text` is there if it would insert something.
 - `repeat`, `mod-shift`, `mod-ctrl`, `mod-alt` and `mod-meta` are flags.
 
+If an input method takes a key that the app knows to be pressed, because it is held, the app
+gets a `keyup`, and nothing about that key until it is pressed again.
+
 If nobody handles a press, it inserts its text, or moves the focus if it is Tab.
 
 A seat's next key waits until that is done. So what is typed after Tab, or after Enter

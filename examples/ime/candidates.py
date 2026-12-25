@@ -19,6 +19,7 @@ class Candidates:
     def show(self, items, selected, target, seat):
         if not self.items:
             self.position = None
+            self.target = target
             send(f"?text-context {self.seq} {target} seat={seat}")
             self.seq += 1
         self.items, self.selected = items, selected
@@ -30,11 +31,14 @@ class Candidates:
         self.items = []
 
     def respond(self, response):
-        if response.kind == "text-context" and response["caret"]:
-            send(f"?measure {response.seq} {response['caret']}")
+        if response.kind == "text-context":
+            # Some apps don't say where the caret is. Then show it at the bottom of them.
+            self.at_caret = bool(response["caret"])
+            send(f"?measure {response.seq} {response['caret'] or self.target}")
         elif response.kind == "measure" and response["x"]:
             bottom = float(response["y"]) + float(response["height"])
-            self.position = (float(response["x"]), bottom + 8)
+            below = 8 if self.at_caret else -56
+            self.position = (float(response["x"]) + 8, bottom + below)
             self.draw()
 
     def draw(self):
@@ -51,7 +55,7 @@ class Candidates:
                 }}"""
         send(
             "-view candidates",
-            f"""+view candidates left={x:.0f} top={y:.0f} order=1000
+            f"""+view candidates left={x:.0f} top={y:.0f} order=1500000
                 class="absolute flex gap-1 p-1 rounded-lg border border-zinc-600 bg-zinc-800"
             {{ {items} }}""",
         )
