@@ -447,3 +447,44 @@ async fn items_know_their_list() {
         "?expand 5 app:d kind=item in=app:l"
     );
 }
+
+/// What a daemon adds to its expansion later belongs to it like the rest.
+#[tokio::test]
+async fn additions_belong_to_the_expansion() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, _controls_rx) = mock_process(2, "controls");
+    let (app, _app_rx) = mock_process(3, "app");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim box").await;
+    send_byo(&mut router, pid(3), "+box b { +view icon }").await;
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 0 { +view root { +view old } }",
+    )
+    .await;
+    while compositor_rx.try_recv().is_ok() {}
+
+    // A place for the content of the app
+    let new = "-view old @view root { +view new { ::_ {} } }";
+    send_byo(&mut router, pid(2), new).await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("-view controls:old"), "{out}");
+    let (new, icon) = (out.find("+view controls:new"), out.find("+view app:icon"));
+    assert!(new.is_some() && new < icon, "{out}");
+
+    // The next expansion replaces all of it.
+    send_byo(&mut router, pid(3), "@box b x=1").await;
+    send_byo(
+        &mut router,
+        pid(2),
+        ".expand 1 { +view root { +view other } }",
+    )
+    .await;
+    let out = recv_byo_raw(&mut compositor_rx);
+    assert!(out.contains("-view controls:new"), "{out}");
+}

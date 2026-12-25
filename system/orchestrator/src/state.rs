@@ -223,12 +223,14 @@ impl ObjectTree {
                         continue;
                     };
                     let parent = blocks.last().and_then(|b| b.target.clone());
+                    let scope = parent.as_ref().and_then(|p| self.own_scope(author, p));
                     let added = self.upsert(
                         &qid,
                         Kind::Type(kind.to_string()),
                         props_to_map(props),
                         author.pid,
                         parent.as_ref(),
+                        scope.as_ref(),
                         changes,
                     );
                     match (added, blocks.last_mut()) {
@@ -273,9 +275,14 @@ impl ObjectTree {
                 }
                 Command::Push { slot: Some(name) } => {
                     let parent = blocks.last().and_then(|b| b.target.clone());
-                    // `::_ { ... }` is another way to write bare children.
+                    let scope = parent.as_ref().and_then(|p| self.own_scope(author, p));
+                    let is_control = |p: &QualifiedId| self.objects[p].expansion.is_some();
+                    let is_placeholder =
+                        scope.is_some() && !parent.as_ref().is_some_and(is_control);
+                    // `::_ { ... }` is another way to write bare children, unless it is
+                    // where a daemon wants those of someone else to be.
                     let target = match parent {
-                        Some(parent) if **name != *"_" => {
+                        Some(parent) if **name != *"_" || is_placeholder => {
                             let qid = parent.slot(name);
                             self.upsert(
                                 &qid,
@@ -283,6 +290,7 @@ impl ObjectTree {
                                 Props::new(),
                                 author.pid,
                                 Some(&parent),
+                                scope.as_ref(),
                                 changes,
                             )
                             .map(|_| qid)
@@ -310,6 +318,15 @@ impl ObjectTree {
                 _ => {}
             }
         }
+    }
+
+    /// The expansion that an object belongs to, if it is one of the author. What they put
+    /// there later is part of it, too.
+    fn own_scope(&self, author: Author, id: &QualifiedId) -> Option<QualifiedId> {
+        let object = self.objects.get(id)?;
+        let scope = object.scope.as_ref()?;
+        let expansion = self.objects.get(scope)?.expansion.as_ref()?;
+        (object.owner == author.pid && expansion.daemon == author.pid).then(|| scope.clone())
     }
 
     /// Remove what a `::name {}` or `::_ {}` block refers to: everything in a
@@ -488,7 +505,7 @@ impl ObjectTree {
         {
             tracing::warn!("expansion of {source} reuses {id}, which is already in use");
         }
-        self.upsert_in(id, kind, props, owner, Some(parent), Some(source), changes)
+        self.upsert(id, kind, props, owner, Some(parent), Some(source), changes)
             .is_some()
     }
 
@@ -581,20 +598,8 @@ impl ObjectTree {
     /// existing object stays where it is and a new one goes at the top level.
     ///
     /// Returns whether it is new to its parent, or `None` if refused.
-    fn upsert(
-        &mut self,
-        id: &QualifiedId,
-        kind: Kind,
-        props: Props,
-        owner: ProcessId,
-        parent: Option<&QualifiedId>,
-        changes: &mut Changes,
-    ) -> Option<bool> {
-        self.upsert_in(id, kind, props, owner, parent, None, changes)
-    }
-
     #[allow(clippy::too_many_arguments)]
-    fn upsert_in(
+    fn upsert(
         &mut self,
         id: &QualifiedId,
         kind: Kind,
