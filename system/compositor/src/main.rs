@@ -50,8 +50,14 @@ const CAMERA_3D_FOV: f32 = FRAC_PI_6;
 const LOGICAL_PPI: f32 = 96.0;
 
 fn main() {
-    let fonts = font::system_fonts();
     let fullscreen = std::env::args().any(|arg| arg == "--fullscreen");
+    if fullscreen {
+        // To draw a frame that isn't shown, winit asks D-Bus for the theme. That would start
+        // the desktop portals, which need byo-wayland, and that doesn't run yet.
+        // SAFETY: There are no other threads yet.
+        unsafe { std::env::set_var("DBUS_SESSION_BUS_ADDRESS", "disabled:") };
+    }
+    let fonts = font::system_fonts();
     App::new()
         .insert_resource(fonts)
         .add_plugins(

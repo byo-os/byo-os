@@ -21,5 +21,8 @@ done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
 install -Dm644 system/boot/byo-os.service "$root/usr/lib/systemd/system/byo-os.service"
 install -Dm644 system/boot/system.toml "$root/usr/share/byo-os/system.toml"
+install -Dm644 system/boot/byo-os.desktop "$root/usr/share/wayland-sessions/byo-os.desktop"
+install -Dm644 system/boot/byo-portals.conf \
+  "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
 mkdir -p "$root/usr/share/byo-os"
 cp -R assets "$root/usr/share/byo-os/"

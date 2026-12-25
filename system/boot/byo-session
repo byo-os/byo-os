@@ -15,5 +15,13 @@ if [ -z "${BYO_CONFIG:-}" ]; then
   export BYO_CONFIG
 fi
 
+# For programs that behave differently in each desktop, and so that byo-wayland tells D-Bus
+# about itself, which starts programs, too.
+export XDG_CURRENT_DESKTOP=BYO BYO_SESSION=1
+if [ -z "${DBUS_SESSION_BUS_ADDRESS:-}" ] && [ ! -S "${XDG_RUNTIME_DIR:-}/bus" ]; then
+  command -v dbus-run-session >/dev/null && bus="dbus-run-session --"
+fi
+
 # -s allows switching to another console with Ctrl+Alt+F2 and so on.
-exec cage -s -- byo-orchestrator "$@"
+# shellcheck disable=SC2086
+exec ${bus:-} cage -s -- byo-orchestrator "$@"

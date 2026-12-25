@@ -68,7 +68,8 @@ pub struct Captures {
 }
 
 pub fn create_globals(display: &DisplayHandle) {
-    display.create_global::<State, WlrManager, ()>(3, ());
+    // Version 3 is for GPU buffers.
+    display.create_global::<State, WlrManager, ()>(2, ());
     display.create_global::<State, SourceManager, ()>(1, ());
     display.create_global::<State, Manager, ()>(1, ());
 }
@@ -304,9 +305,6 @@ impl Dispatch<WlrManager, Last> for State {
         }
         let (width, height) = (area.size.w as u32, area.size.h as u32);
         frame.buffer(Format::Xrgb8888, width, height, width * 4);
-        if frame.version() >= 3 {
-            frame.buffer_done();
-        }
     }
 }
 

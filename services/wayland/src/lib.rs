@@ -151,6 +151,7 @@ impl State {
 
     /// Start the program from the command line, once apps can connect.
     pub fn start_program(&mut self) {
+        self.tell_dbus();
         let program = std::mem::take(&mut self.program);
         let Some((name, args)) = program.split_first() else {
             return;
@@ -158,23 +159,51 @@ impl State {
         let mut command = process::Command::new(name);
         command
             .args(args)
-            .env("WAYLAND_DISPLAY", &self.socket)
-            .env_remove("WAYLAND_SOCKET")
-            .env("XDG_SESSION_TYPE", "wayland")
-            .env("XDG_CURRENT_DESKTOP", "BYO")
             .env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
             // Otherwise what it prints would be commands of ours.
             .stdin(Stdio::null())
             .stdout(io::stderr());
-        match self.x11.display.filter(|_| self.x11.wm.is_some()) {
-            Some(display) => command.env("DISPLAY", format!(":{display}")),
-            None => command.env_remove("DISPLAY"),
-        };
+        self.set_environment(&mut command);
         match command.spawn() {
             // Don't leave a zombie.
             Ok(mut child) => drop(std::thread::spawn(move || child.wait())),
             Err(e) => tracing::error!("can't start {name}: {e}"),
         }
+    }
+}
+
+impl State {
+    /// D-Bus starts programs, too. Only do that if this is the session, and not a window in
+    /// that of another desktop.
+    fn tell_dbus(&self) {
+        if std::env::var_os("BYO_SESSION").is_none() {
+            return;
+        }
+        let names = ["WAYLAND_DISPLAY", "XDG_CURRENT_DESKTOP", "XDG_SESSION_TYPE"];
+        let mut command = process::Command::new("dbus-update-activation-environment");
+        command.arg("--systemd").args(names);
+        self.set_environment(&mut command);
+        if self.x11.display.is_some() {
+            command.arg("DISPLAY");
+        }
+        command.stdin(Stdio::null()).stdout(io::stderr());
+        match command.spawn() {
+            Ok(mut child) => drop(std::thread::spawn(move || child.wait())),
+            Err(e) => tracing::warn!("D-Bus doesn't know about us: {e}"),
+        }
+    }
+
+    /// What programs need to find us.
+    fn set_environment(&self, command: &mut process::Command) {
+        command
+            .env("WAYLAND_DISPLAY", &self.socket)
+            .env_remove("WAYLAND_SOCKET")
+            .env("XDG_SESSION_TYPE", "wayland")
+            .env("XDG_CURRENT_DESKTOP", "BYO");
+        match self.x11.display.filter(|_| self.x11.wm.is_some()) {
+            Some(display) => command.env("DISPLAY", format!(":{display}")),
+            None => command.env_remove("DISPLAY"),
+        };
     }
 }
 

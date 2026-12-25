@@ -16,6 +16,8 @@ systemctl enable byo-os.service
 systemctl set-default graphical.target
 ```
 
+Login managers offer it as a session, too.
+
 `install.sh /mnt/image` does the same for an image of a distribution that is being
 made. Besides what it copies, that needs
 
@@ -23,8 +25,10 @@ made. Besides what it copies, that needs
 - a Vulkan driver, e.g. `mesa-vulkan-drivers`
 - the libraries `libxkbcommon`, `libwayland-client`, `libfontconfig`, `libasound` and
   `libudev`
-
 - `xwayland`, for X11 apps
+- `xdg-desktop-portal-gtk`, for the file dialogs of some apps, and `xdg-desktop-portal-wlr`
+  0.8 or newer with PipeWire and WirePlumber, for sharing the screen in browsers. It asks
+  which one with `slurp`.
 
 It needs no fonts, since BYO/OS has its own.
 
