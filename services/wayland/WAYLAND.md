@@ -1,0 +1,58 @@
+# Wayland and X11 apps
+
+To existing apps, this daemon is a Wayland compositor, made with
+[Smithay](https://github.com/Smithay/smithay). To BYO/OS, it is a client like any other, that
+only talks over stdin and stdout. The compositor and orchestrator know nothing about Wayland.
+
+```sh
+byo-wayland [socket=byo-0] [X11 display] [-- program…]
+```
+
+The program is started when everything is ready. Others need `WAYLAND_DISPLAY=byo-0`, and
+`DISPLAY` for X11, which is in the log if it wasn't given.
+
+## What becomes what
+
+| Wayland                   | BYO/OS                                                        |
+|---------------------------|---------------------------------------------------------------|
+| `xdg_toplevel`            | `app-window`. The window daemon decides where it is, and draws the frame unless the app wants to |
+| `xdg_popup`               | A `view` in that of its parent                                |
+| Layer surface             | A `view` at the top level, and `reserve` for its space        |
+| `wl_surface`              | A `view`, whose background is its `buffer`                    |
+| Shared memory             | The same memory, through `/proc/<pid>/fd`. Nothing is copied before it gets to the GPU |
+| Frame callback, `wp_presentation` | `?frame`, with the time at which it was shown         |
+| `wl_buffer.release`       | `.release`                                                    |
+| `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
+| `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
+| Clipboard                 | [`clipboard`](../../system/compositor/CLIPBOARD.md)           |
+
+A window has one `input` view in front of its surfaces that gets all events. The daemon finds
+out which surface is meant.
+
+## Keyboards
+
+Wayland apps get key codes and a keymap, but events have the character that was typed. So the
+daemon starts with the keymap of the environment (`XKB_DEFAULT_LAYOUT`), and changes it when
+a key turns out to mean something else. Characters that no key has get one of their own.
+
+## X11
+
+The daemon starts Xwayland, and again if it ends. It is the window manager, too: X11
+windows are `app-window` as well, and menus and tooltips are views in front of everything.
+X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by themselves.
+
+## Files
+
+- `main.rs`: the loop, and what the orchestrator says
+- `state.rs`: windows, surfaces and frames
+- `root.rs`: how a window or popup looks to the compositor
+- `content.rs`, `shm.rs`: the buffer of a surface
+- `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
+- `handlers.rs`: what clients ask for
+- `layer.rs`, `drag.rs`, `clipboard.rs`, `xwayland.rs`
+
+## What is missing
+
+- Dragging between Wayland and X11 apps, or to those of BYO/OS
+- Touch and tablets, as the compositor doesn't have them
+- More than one screen

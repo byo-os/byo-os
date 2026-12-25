@@ -18,3 +18,10 @@ command = "byo-text"
 [[process]]
 name = "windows"
 command = "byo-windows"
+
+# Wayland and X11 apps. They need the display that it says when it starts. It can also start
+# them itself: args = ["byo-0", "1", "--", "foot"]
+[[process]]
+name = "wayland"
+command = "byo-wayland"
+args = ["byo-0", "1"]

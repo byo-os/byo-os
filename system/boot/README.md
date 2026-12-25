@@ -24,10 +24,19 @@ made. Besides what it copies, that needs
 - the libraries `libxkbcommon`, `libwayland-client`, `libfontconfig`, `libasound` and
   `libudev`
 
+- `xwayland`, for X11 apps
+
 It needs no fonts, since BYO/OS has its own.
 
 `/etc/byo-os/system.toml` says which programs run, if it exists, instead of
 [`system.toml`](system.toml).
+
+Wayland and X11 apps can be started from a terminal that was itself started by
+`byo-wayland`, see [`system.toml`](system.toml), or from anywhere with
+
+```sh
+WAYLAND_DISPLAY=byo-0 DISPLAY=:1 firefox
+```
 
 cage merges all keyboards into one, so several people can't type with one each yet.
 That needs a compositor that opens the display and the input devices by itself.

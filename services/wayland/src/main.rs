@@ -6,9 +6,11 @@
 
 mod clipboard;
 mod content;
+mod drag;
 mod handlers;
 mod input;
 mod keys;
+mod layer;
 mod out;
 mod root;
 mod shm;
@@ -18,6 +20,7 @@ mod xwayland;
 
 use std::io::{self, Read};
 use std::os::fd::AsFd;
+use std::process::{self, Stdio};
 
 use byo::parser::parse;
 use byo::protocol::{Command, RequestKind, ResponseKind};
@@ -108,6 +111,36 @@ impl State {
     }
 }
 
+impl State {
+    /// Start the program from the command line, once apps can connect.
+    pub fn start_program(&mut self) {
+        let program = std::mem::take(&mut self.program);
+        let Some((name, args)) = program.split_first() else {
+            return;
+        };
+        let mut command = process::Command::new(name);
+        command
+            .args(args)
+            .env("WAYLAND_DISPLAY", &self.socket)
+            .env_remove("WAYLAND_SOCKET")
+            .env("XDG_SESSION_TYPE", "wayland")
+            .env("XDG_CURRENT_DESKTOP", "BYO")
+            .env("ELECTRON_OZONE_PLATFORM_HINT", "auto")
+            // Otherwise what it prints would be commands of ours.
+            .stdin(Stdio::null())
+            .stdout(io::stderr());
+        match self.x11.display.filter(|_| self.x11.wm.is_some()) {
+            Some(display) => command.env("DISPLAY", format!(":{display}")),
+            None => command.env_remove("DISPLAY"),
+        };
+        match command.spawn() {
+            // Don't leave a zombie.
+            Ok(mut child) => drop(std::thread::spawn(move || child.wait())),
+            Err(e) => tracing::error!("can't start {name}: {e}"),
+        }
+    }
+}
+
 impl Handler for State {
     fn on_byo(&mut self, payload: &[u8]) {
         let commands = std::str::from_utf8(payload)
@@ -121,7 +154,12 @@ impl Handler for State {
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
-    let mut args = std::env::args().skip(1);
+    let mut args: Vec<String> = std::env::args().skip(1).collect();
+    let program = match args.iter().position(|a| a == "--") {
+        Some(at) => args.split_off(at).split_off(1),
+        None => Vec::new(),
+    };
+    let mut args = args.into_iter();
     let socket = args.next().unwrap_or(SOCKET.to_owned());
     let x11_display = args.next().map(|d| d.trim_start_matches(':').parse());
     let mut events: EventLoop<State> = EventLoop::try_new()?;
@@ -144,11 +182,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         )
     });
 
+    state.socket.clone_from(&socket);
     let socket = ListeningSocketSource::with_name(&socket)?;
     tracing::info!("listening on {:?}", socket.socket_name());
     handle.insert_source(socket, |stream, _, state| state.new_client(stream))?;
 
     state.x11.display = x11_display.transpose()?;
+    state.program = program;
     state.start_xwayland();
 
     let source = Generic::new(display, Interest::READ, Mode::Level);
@@ -168,7 +208,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         let count = unsafe { file.get_mut() }.read(&mut buffer)?;
         if count == 0 {
             // The orchestrator is gone.
-            std::process::exit(0);
+            process::exit(0);
         }
         scanner.feed(&buffer[..count], state);
         Ok(PostAction::Continue)
@@ -191,6 +231,6 @@ fn main() {
         .init();
     if let Err(e) = run() {
         tracing::error!("{e}");
-        std::process::exit(1);
+        process::exit(1);
     }
 }

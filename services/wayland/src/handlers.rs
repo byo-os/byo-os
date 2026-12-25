@@ -27,12 +27,12 @@ use smithay::wayland::output::OutputHandler;
 use smithay::wayland::pointer_constraints::PointerConstraintsHandler;
 use smithay::wayland::seat::WaylandFocus;
 use smithay::wayland::selection::data_device::{
-    ClientDndGrabHandler, DataDeviceHandler, DataDeviceState, ServerDndGrabHandler,
-    set_data_device_focus,
+    DataDeviceHandler, DataDeviceState, set_data_device_focus,
 };
 use smithay::wayland::selection::primary_selection::{
     PrimarySelectionHandler, PrimarySelectionState, set_primary_focus,
 };
+use smithay::wayland::selection::{ext_data_control, wlr_data_control};
 use smithay::wayland::shell::kde::decoration::{KdeDecorationHandler, KdeDecorationState};
 use smithay::wayland::shell::xdg::decoration::XdgDecorationHandler;
 use smithay::wayland::shell::xdg::dialog::XdgDialogHandler;
@@ -108,6 +108,17 @@ impl State {
         }
     }
 
+    pub fn move_popup(&mut self, popup: &PopupSurface, positioner: PositionerState) {
+        let geometry = self.place_popup(popup, positioner);
+        popup.with_pending_state(|state| {
+            state.positioner = positioner;
+            state.geometry = geometry;
+        });
+        if let Some(root) = self.root_of(popup.wl_surface()) {
+            root.at = geometry.loc.to_f64();
+        }
+    }
+
     fn seat_prop(&self, seat: &WlSeat) -> Vec<Prop> {
         let seat = Seat::from_resource(seat);
         let person = seat.and_then(|s| self.seat_of(&s));
@@ -153,15 +164,8 @@ impl XdgShellHandler for State {
     }
 
     fn reposition_request(&mut self, popup: PopupSurface, positioner: PositionerState, token: u32) {
-        let geometry = self.place_popup(&popup, positioner);
-        popup.with_pending_state(|state| {
-            state.positioner = positioner;
-            state.geometry = geometry;
-        });
+        self.move_popup(&popup, positioner);
         popup.send_repositioned(token);
-        if let Some(root) = self.root_of(popup.wl_surface()) {
-            root.at = geometry.loc.to_f64();
-        }
     }
 
     fn grab(&mut self, popup: PopupSurface, seat: WlSeat, _: Serial) {
@@ -391,8 +395,17 @@ impl PrimarySelectionHandler for State {
     }
 }
 
-impl ClientDndGrabHandler for State {}
-impl ServerDndGrabHandler for State {}
+impl ext_data_control::DataControlHandler for State {
+    fn data_control_state(&self) -> &ext_data_control::DataControlState {
+        &self.data_control
+    }
+}
+
+impl wlr_data_control::DataControlHandler for State {
+    fn data_control_state(&self) -> &wlr_data_control::DataControlState {
+        &self.wlr_data_control
+    }
+}
 
 impl OutputHandler for State {}
 
@@ -403,6 +416,8 @@ impl BufferHandler for State {
 
 delegate_compositor!(State);
 delegate_cursor_shape!(State);
+smithay::delegate_data_control!(State);
+smithay::delegate_ext_data_control!(State);
 delegate_data_device!(State);
 delegate_fractional_scale!(State);
 delegate_idle_inhibit!(State);

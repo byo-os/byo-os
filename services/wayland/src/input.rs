@@ -26,6 +26,7 @@ use smithay::wayland::seat::WaylandFocus;
 use smithay::xwayland::X11Surface;
 
 use crate::content::Content;
+use crate::drag::Drag;
 use crate::keys::{Meanings, keycode, symbol};
 use crate::out::{flag, number, prop};
 use crate::root::{FAR, Role};
@@ -55,8 +56,9 @@ pub struct Person {
     /// The keymap without what was learned.
     keymap: Keymap,
     meanings: Meanings,
-    /// The window that has the keyboard.
-    pub focus: Option<String>,
+    /// The window that has the keyboard, which is the last one. Launchers take it from
+    /// others only for a while.
+    pub focus: Vec<String>,
     /// The surface that has it. The keyboard can't be asked while it changes.
     focused: Option<WlSurface>,
     /// Menus that are open, the last one on top.
@@ -65,7 +67,8 @@ pub struct Person {
     /// The window that the pointer is over.
     hover: Option<String>,
     buttons: Vec<u32>,
-    last: Point<f64, Logical>,
+    pub last: Point<f64, Logical>,
+    pub drag: Option<Drag>,
 }
 
 impl Person {
@@ -136,13 +139,14 @@ impl State {
             keyboard,
             meanings: Meanings::new(&keymap),
             keymap,
-            focus: None,
+            focus: Vec::new(),
             focused: None,
             menus: Vec::new(),
             cursor: CursorImageStatus::default_named(),
             hover: None,
             buttons: Vec::new(),
             last: Point::default(),
+            drag: None,
         });
         let index = self.people.len() - 1;
         // Most keyboards that have a number pad use it for numbers.
@@ -187,15 +191,19 @@ impl State {
                 true.into()
             }
             EventKind::Focus => {
-                self.people[who].focus = Some(id.to_owned());
+                let is_over = self.root(id).is_some_and(|r| r.is_focus_over());
+                let focus = &mut self.people[who].focus;
+                if !is_over {
+                    focus.clear();
+                }
+                focus.retain(|f| f != id);
+                focus.push(id.to_owned());
                 self.update_focus(who);
                 true.into()
             }
             EventKind::Blur => {
-                if self.people[who].focus.as_deref() == Some(id) {
-                    self.people[who].focus = None;
-                    self.update_focus(who);
-                }
+                self.people[who].focus.retain(|f| f != id);
+                self.update_focus(who);
                 true.into()
             }
             EventKind::KeyDown => self.key_down(who, props).into(),
@@ -276,7 +284,11 @@ impl State {
             let parent = root.parent.as_ref().filter(|_| root.is_popup());
             next = parent.and_then(|p| self.roots.iter().find(|r| r.id == *p));
         }
-        let hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
+        let mut hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
+        let is_dragging = self.people[who].drag.is_some();
+        if is_dragging {
+            hit = self.surface_at(at);
+        }
 
         let person = &mut self.people[who];
         let pointer = person.pointer.clone();
@@ -304,6 +316,9 @@ impl State {
         pointer.motion(self, focus, &motion);
         if is_new {
             self.show_cursor(who);
+        }
+        if is_dragging {
+            self.show_drag(who);
         }
 
         let button = prop(props, "button").and_then(button_code);
@@ -362,6 +377,7 @@ impl State {
         if buttons.is_empty() {
             return;
         }
+        self.end_drag(who);
         let pointer = self.people[who].pointer.clone();
         pointer.unset_grab(self, SERIAL_COUNTER.next_serial(), millis());
         self.leave(who);
@@ -473,9 +489,7 @@ impl State {
                 person.hover = None;
                 person.buttons.clear();
             }
-            if person.focus.as_deref() == Some(id) {
-                person.focus = None;
-            }
+            person.focus.retain(|f| f != id);
             self.update_focus(who);
         }
     }
@@ -487,7 +501,7 @@ impl State {
         let person = &self.people[who];
         let id = person
             .focus
-            .as_ref()
+            .last()
             .map(|id| person.menus.last().unwrap_or(id));
         let root = id.and_then(|id| self.roots.iter().find(|r| r.id == *id));
         let focus = root.map(|r| match &r.role {

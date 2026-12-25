@@ -54,6 +54,16 @@ and `.close`.
 `.move` and `.resize` follow the pointer until its button is released, so they are for apps
 that draw their own title bar: send them when it is pressed.
 
+## Panels
+
+A bar or dock that windows shouldn't cover makes an object that says how much space it
+takes at the edges of the screen. Maximized windows stay out of it. Those that are
+`fullscreen` cover the panels, which should have an `order` from 500000 to 599999.
+
+```
++reserve dock bottom=64
+```
+
 ## Keys
 
 | Key                   |                                       |
@@ -62,3 +72,4 @@ that draw their own title bar: send them when it is pressed.
 | Alt+Shift+Tab         | The one that is furthest back         |
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half |
+| Super and dragging    | Move the window, wherever it is grabbed |

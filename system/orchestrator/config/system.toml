@@ -26,6 +26,12 @@ command = "cargo run -p byo-text"
 name = "windows"
 command = "cargo run -p byo-windows"
 
+# Wayland and X11 apps. After `--` is what it starts itself.
+[[process]]
+name = "wayland"
+command = "cargo run -p byo-wayland"
+# args = ["--", "byo-0", "1", "--", "foot"]
+
 # Apps launched at startup
 # [[process]]
 # name = "terminal"

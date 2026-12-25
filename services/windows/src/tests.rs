@@ -151,3 +151,30 @@ fn places_survive_a_crash() {
         "width=400 height=300 x=100 y=136",
     );
 }
+
+#[test]
+fn panels_keep_their_space() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.send(".maximize app:a");
+    let out = t.send("+reserve w:panels top=30 bottom=50");
+    has(&out, "width=1000 height=684");
+    assert_eq!(t.at("a"), (0.0, 30.0));
+    let order = t.window("a").order;
+    has(&t.send(".fullscreen app:a"), "width=1000 height=800");
+    assert!(t.window("a").order > 500_000);
+    t.send(".unfullscreen app:a");
+    assert_eq!(t.window("a").order, order);
+    has(&t.send("-reserve w:panels"), "width=1000 height=764");
+}
+
+#[test]
+fn super_moves_windows() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    let down = "!pointerdown 0 windows:app_-a-root seat=c:s button=0 client-x=200 client-y=200";
+    has(&t.send(&format!("{down} mod-meta")), "handled=true");
+    t.pointer("pointermove", "app_-a-root", 200, 200);
+    t.pointer("pointermove", "app_-a-root", 220, 230);
+    assert_eq!(t.at("a"), (120.0, 130.0));
+}

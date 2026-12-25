@@ -14,7 +14,7 @@ use byo::protocol::{Command, EventKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 
-use window::{BAR, Edges, Mode, Point, Size, Window};
+use window::{Area, BAR, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
 const MESSAGES: [&str; 10] = [
@@ -67,6 +67,9 @@ struct Drag {
     pointer: Point,
 }
 
+/// What is added to the order of windows that hide panels, which have up to 500000.
+const ABOVE_PANELS: i64 = 600_000;
+
 struct Daemon {
     out: Box<dyn Write>,
     windows: HashMap<String, Window>,
@@ -77,6 +80,8 @@ struct Daemon {
     /// All windows, those on top last.
     stack: Vec<String>,
     screen: Size,
+    /// Space at the edges that panels want for themselves: left, top, right and bottom.
+    reserved: HashMap<String, [f64; 4]>,
     drags: HashMap<String, Drag>,
     /// Next sequence number of each kind of event.
     sequences: HashMap<&'static str, u64>,
@@ -110,6 +115,7 @@ impl Daemon {
             saved: HashMap::new(),
             stack: Vec::new(),
             screen: Size::default(),
+            reserved: HashMap::new(),
             drags: HashMap::new(),
             sequences: HashMap::new(),
             placed: 0,
@@ -123,6 +129,23 @@ impl Daemon {
                     self.saved.insert(id.to_owned(), props);
                 }
                 Ok(())
+            }
+            Command::Upsert { kind, id, props } if kind == "reserve" => {
+                let sides = ["left", "top", "right", "bottom"];
+                let sides = sides.map(|s| number(&props, s).unwrap_or(0.0).max(0.0));
+                self.reserved.insert(id.to_string(), sides);
+                self.resize_screen(self.screen)
+            }
+            Command::Patch { kind, id, props } if kind == "reserve" => {
+                let sides = self.reserved.entry(id.to_string()).or_default();
+                for (side, name) in sides.iter_mut().zip(["left", "top", "right", "bottom"]) {
+                    *side = number(&props, name).unwrap_or(*side).max(0.0);
+                }
+                self.resize_screen(self.screen)
+            }
+            Command::Destroy { kind, id } if kind == "reserve" => {
+                self.reserved.remove(id.as_ref());
+                self.resize_screen(self.screen)
             }
             Command::Request {
                 kind,
@@ -180,7 +203,10 @@ impl Daemon {
             "unmaximize" if mode != Mode::Fullscreen => self.set_mode(id, Mode::Floating),
             "toggle-maximize" => self.toggle_maximized(id),
             "fullscreen" => self.set_mode(id, Mode::Fullscreen),
-            "unfullscreen" if mode == Mode::Fullscreen => self.set_mode(id, Mode::Floating),
+            "unfullscreen" if mode == Mode::Fullscreen => {
+                let mode = self.windows[id].mode_before;
+                self.set_mode(id, mode)
+            }
             "minimize" => self.minimize(id),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
@@ -259,9 +285,9 @@ impl Daemon {
         let window = &self.windows[id];
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         if bar_changed {
-            let screen = self.screen;
+            let (screen, free) = (self.screen, self.free());
             let window = self.windows.get_mut(id).expect("it is there");
-            let size = window.arrange(screen);
+            let size = window.arrange(screen, free);
             self.configure(id, size)?;
         }
         if !is_new {
@@ -274,28 +300,41 @@ impl Daemon {
         }
     }
 
+    fn free(&self) -> Area {
+        let most = |i: usize| self.reserved.values().map(|r| r[i]).fold(0.0, f64::max);
+        let (left, top) = (most(0), most(1));
+        Area {
+            at: Point { x: left, y: top },
+            size: Size {
+                w: (self.screen.w - left - most(2)).max(0.0),
+                h: (self.screen.h - top - most(3)).max(0.0),
+            },
+        }
+    }
+
     /// Find a place for a new window.
     fn place(&mut self, id: &str) {
-        let (screen, bar) = (self.screen, self.windows[id].bar());
+        let (free, bar) = (self.free(), self.windows[id].bar());
         let size = self.windows[id].size;
         let parent = self.windows[id].parent.clone();
         let parent = parent.and_then(|p| self.windows.get(&p));
         let (around, around_size) = match parent {
             Some(parent) => (parent.content(), parent.size),
-            None => (Point::default(), screen),
+            None => (free.at, free.size),
         };
         let shift = match parent {
             Some(_) => 0.0,
             None => (self.placed % 8) as f64 * CASCADE - CASCADE * 2.0,
         };
         self.placed += u32::from(parent.is_none());
-        let limit = |v: f64, size: f64, all: f64| v.min(all - size).max(0.0).round();
+        let limit =
+            |v: f64, size: f64, start: f64, all: f64| v.min(start + all - size).max(start).round();
         let x = around.x + (around_size.w - size.w) / 2.0 + shift;
         let y = around.y + (around_size.h - size.h - bar) / 2.0 + shift;
         let window = self.windows.get_mut(id).expect("it is there");
         window.at = Point {
-            x: limit(x, size.w, screen.w),
-            y: limit(y, size.h + bar, screen.h),
+            x: limit(x, size.w, free.at.x, free.size.w),
+            y: limit(y, size.h + bar, free.at.y, free.size.h),
         };
         window.is_placed = true;
     }
@@ -375,10 +414,15 @@ impl Daemon {
 
     /// Give all windows the `order` that they have in the stack.
     fn restack(&mut self) -> io::Result<()> {
+        let mut is_above_panels = false;
         for (i, id) in self.stack.clone().iter().enumerate() {
             let window = self.windows.get_mut(id).expect("it is there");
             // There is space for what isn't a window, below and in between.
-            let order = 1000 + 10 * i as i64;
+            let mut order = 1000 + 10 * i as i64;
+            is_above_panels |= window.mode == Mode::Fullscreen;
+            if is_above_panels {
+                order += ABOVE_PANELS;
+            }
             if window.order != order {
                 window.order = order;
                 self.write_position(id)?;
@@ -389,7 +433,7 @@ impl Daemon {
     }
 
     fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
-        let screen = self.screen;
+        let (screen, free) = (self.screen, self.free());
         let window = self.windows.get_mut(id).expect("checked by the caller");
         if window.mode == mode {
             return self.configure(id, None);
@@ -397,8 +441,12 @@ impl Daemon {
         if window.mode == Mode::Floating {
             window.floating = (window.at, window.size);
         }
+        if mode == Mode::Fullscreen {
+            window.mode_before = window.mode;
+        }
         window.mode = mode;
-        let size = window.arrange(screen);
+        let size = window.arrange(screen, free);
+        self.restack()?;
         self.write_position(id)?;
         self.save(id)?;
         self.configure(id, size)
@@ -455,7 +503,7 @@ impl Daemon {
     }
 
     fn drag(&mut self, seat: &str, to: Point) -> io::Result<()> {
-        let screen = self.screen;
+        let free = self.free();
         let Some(drag) = self.drags.get_mut(seat) else {
             return Ok(());
         };
@@ -500,7 +548,7 @@ impl Daemon {
             // The bar has to stay within reach.
             y: (drag.at.y + dy)
                 .round()
-                .clamp(0.0, (screen.h - BAR).max(0.0)),
+                .clamp(free.at.y, free.at.y + (free.size.h - BAR).max(0.0)),
         };
         self.write_position(&id)
     }
@@ -510,6 +558,7 @@ impl Daemon {
             return Ok(());
         };
         let id = drag.window;
+        let free = self.free();
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
         };
@@ -519,11 +568,11 @@ impl Daemon {
         let snaps = !was_resizing && window.resizable && !window.undecorated && has_moved;
         if snaps {
             let Point { x, y } = drag.pointer;
-            let mode = if y <= SNAP {
+            let mode = if y <= free.at.y + SNAP {
                 Some(Mode::Maximized)
-            } else if x <= SNAP {
+            } else if x <= free.at.x + SNAP {
                 Some(Mode::Left)
-            } else if x >= self.screen.w - SNAP {
+            } else if x >= free.at.x + free.size.w - SNAP {
                 Some(Mode::Right)
             } else {
                 None
@@ -558,6 +607,12 @@ impl Daemon {
         let seat = prop(props, "seat").unwrap_or_default();
         let is_primary = prop(props, "button") == Some("0");
         match (kind, part.as_str()) {
+            (EventKind::PointerDown, "root") if is_primary && flag(props, "mod-meta") => {
+                // Any part of it will do.
+                self.raise(&id)?;
+                self.grab(&id, seat, None)?;
+                Ok(true)
+            }
             (EventKind::PointerDown, "root") => {
                 // Whatever is below the pointer gets it, too.
                 self.raise(&id)?;
@@ -647,10 +702,11 @@ impl Daemon {
     fn resize_screen(&mut self, size: Size) -> io::Result<()> {
         let is_first = self.screen == Size::default();
         self.screen = size;
+        let free = self.free();
         for id in self.stack.clone() {
             let window = self.windows.get_mut(&id).expect("it is there");
             if window.mode != Mode::Floating {
-                let size = window.arrange(size);
+                let size = window.arrange(size, free);
                 self.write_position(&id)?;
                 self.configure(&id, size)?;
             } else if !window.is_placed {
@@ -690,6 +746,7 @@ fn main() {
             for name in MESSAGES {
                 em.handle(&format!("app-window?{name}"))?;
             }
+            em.observe("reserve")?;
             // Only there to know how large the screen is.
             byo_write!(em,
                 +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"

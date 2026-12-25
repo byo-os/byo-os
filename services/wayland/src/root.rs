@@ -18,10 +18,12 @@ use smithay::wayland::compositor::{
     RegionAttributes, SubsurfaceCachedState, SurfaceAttributes, TraversalAction, with_states,
     with_surface_tree_upward,
 };
+use smithay::wayland::shell::wlr_layer::LayerSurface;
 use smithay::wayland::shell::xdg::{PopupSurface, SurfaceCachedState, ToplevelSurface};
 use smithay::xwayland::X11Surface;
 
 use crate::content::{Callbacks, Content};
+use crate::layer;
 use crate::out::length;
 
 /// What an `input` view wants to know.
@@ -36,6 +38,8 @@ pub const FAR: f64 = 20_000.0;
 pub enum Role {
     Toplevel(ToplevelSurface),
     Popup(PopupSurface),
+    /// A panel or something like that.
+    Layer(LayerSurface),
     X11(X11Surface),
 }
 
@@ -137,10 +141,22 @@ impl Root {
     /// The type of the object that it is.
     pub fn kind(&self) -> &'static str {
         match &self.role {
-            Role::Popup(_) => "view",
+            Role::Popup(_) | Role::Layer(_) => "view",
             Role::X11(window) if window.is_override_redirect() => "view",
             _ => "app-window",
         }
+    }
+
+    fn takes_keys(&self) -> bool {
+        match &self.role {
+            Role::Layer(_) => layer::takes_keys(&self.surface),
+            _ => self.kind() == "app-window",
+        }
+    }
+
+    /// Whether what had the keyboard before gets it back.
+    pub fn is_focus_over(&self) -> bool {
+        matches!(self.role, Role::Layer(_)) && layer::wants_focus(&self.surface)
     }
 
     /// The surface at a point, and where that one begins.
@@ -160,7 +176,7 @@ impl Root {
         self.is_mapped = is_mapped;
         let whole = Content::of(&self.surface, |c| c.size).to_i32_ceil();
         self.geometry = match &self.role {
-            Role::X11(_) => Rectangle::from_size(whole),
+            Role::X11(_) | Role::Layer(_) => Rectangle::from_size(whole),
             Role::Toplevel(_) | Role::Popup(_) => with_states(&self.surface, |states| {
                 let mut state = states.cached_state.get::<SurfaceCachedState>();
                 state.current().geometry
@@ -256,8 +272,13 @@ impl Root {
             props.push(length("top", self.at.y));
             props.push(length("width", size.w as f64));
             props.push(length("height", size.h as f64));
-            if !self.is_popup() {
-                props.push(Prop::val("order", "1000000"));
+            match &self.role {
+                Role::Popup(_) => {}
+                Role::Layer(_) => {
+                    let order = layer::order(layer::layer_of(&self.surface));
+                    props.push(Prop::val("order", order));
+                }
+                _ => props.push(Prop::val("order", "1000000")),
             }
             return props;
         }
@@ -332,9 +353,12 @@ impl Root {
                 length("width", self.input.size.w),
                 length("height", self.input.size.h),
             ];
-            if self.kind() == "app-window" {
+            if self.takes_keys() {
                 input.push(Prop::val("events", format!("{EVENTS}, {KEY_EVENTS}")));
                 input.push(Prop::flag("focusable"));
+                if self.is_focus_over() {
+                    input.push(Prop::flag("focus-over"));
+                }
                 if !self.purpose.is_empty() {
                     input.push(Prop::val("input-purpose", self.purpose));
                 }

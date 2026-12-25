@@ -27,6 +27,13 @@ pub struct Size {
     pub h: f64,
 }
 
+/// The part of the screen that panels leave for windows.
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Area {
+    pub at: Point,
+    pub size: Size,
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum Mode {
     #[default]
@@ -113,6 +120,8 @@ pub struct Window {
     /// Where the app wanted it to be.
     asked: Option<Point>,
     pub mode: Mode,
+    /// What it goes back to from the full screen.
+    pub mode_before: Mode,
     /// Where it was, and the size of its content, before it was maximized.
     pub floating: (Point, Size),
     pub minimized: bool,
@@ -146,6 +155,7 @@ impl Window {
             is_placed: false,
             asked: None,
             mode: Mode::Floating,
+            mode_before: Mode::Floating,
             floating: Default::default(),
             minimized: false,
             active: false,
@@ -275,7 +285,7 @@ impl Window {
 
     /// Put it where its mode wants it to be. Returns how large its content should be, or
     /// `None` if that is up to the app.
-    pub fn arrange(&mut self, screen: Size) -> Option<Size> {
+    pub fn arrange(&mut self, screen: Size, free: Area) -> Option<Size> {
         self.dragged = None;
         let (at, size) = match self.mode {
             Mode::Floating => {
@@ -283,16 +293,15 @@ impl Window {
                 let size = self.floating.1;
                 return (size.w > 0.0).then_some(size);
             }
-            Mode::Maximized | Mode::Fullscreen => (Point::default(), screen),
+            Mode::Fullscreen => (Point::default(), screen),
+            Mode::Maximized => (free.at, free.size),
             Mode::Left | Mode::Right => {
-                let half = (screen.w / 2.0).floor();
-                let x = if self.mode == Mode::Left { 0.0 } else { half };
-                let w = if self.mode == Mode::Left {
-                    half
-                } else {
-                    screen.w - half
-                };
-                (Point { x, y: 0.0 }, Size { w, h: screen.h })
+                let half = (free.size.w / 2.0).floor();
+                let is_left = self.mode == Mode::Left;
+                let x = free.at.x + if is_left { 0.0 } else { half };
+                let w = if is_left { half } else { free.size.w - half };
+                let h = free.size.h;
+                (Point { x, y: free.at.y }, Size { w, h })
             }
         };
         self.at = at;

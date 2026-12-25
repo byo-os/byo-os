@@ -29,6 +29,9 @@ use smithay::wayland::presentation::{PresentationState, Refresh};
 use smithay::wayland::relative_pointer::RelativePointerManagerState;
 use smithay::wayland::selection::data_device::DataDeviceState;
 use smithay::wayland::selection::primary_selection::PrimarySelectionState;
+use smithay::wayland::selection::ext_data_control::DataControlState;
+use smithay::wayland::selection::wlr_data_control::DataControlState as WlrDataControlState;
+use smithay::wayland::shell::wlr_layer::WlrLayerShellState;
 use smithay::wayland::shell::kde::decoration::KdeDecorationState;
 use smithay::wayland::shell::xdg::decoration::XdgDecorationState;
 use smithay::wayland::shell::xdg::dialog::XdgDialogState;
@@ -69,10 +72,13 @@ pub struct State {
 
     pub compositor: CompositorState,
     pub shell: XdgShellState,
+    pub layer_shell: WlrLayerShellState,
     pub kde_decoration: KdeDecorationState,
     pub seats: SeatState<State>,
     pub data_device: DataDeviceState,
     pub primary_selection: PrimarySelectionState,
+    pub data_control: DataControlState,
+    pub wlr_data_control: WlrDataControlState,
     pub activation: XdgActivationState,
     pub foreign: XdgForeignState,
     pub shortcuts_inhibit: KeyboardShortcutsInhibitState,
@@ -80,6 +86,8 @@ pub struct State {
     pub output: Output,
     pub screen: Size<f64, Logical>,
     pub scale: f64,
+    /// What panels leave of it.
+    pub free: Rectangle<i32, Logical>,
 
     /// Those that were active last are at the end.
     pub roots: Vec<Root>,
@@ -88,6 +96,9 @@ pub struct State {
     pub people: Vec<Person>,
     pub text_inputs: Vec<TextInput>,
     pub x11: X11,
+    pub socket: String,
+    /// What to start when everything is ready.
+    pub program: Vec<String>,
     pub clipboards: Clipboards,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
@@ -126,26 +137,37 @@ impl State {
         );
         output.create_global::<Self>(d);
         use smithay::reexports::wayland_protocols_misc::server_decoration::server::org_kde_kwin_server_decoration_manager::Mode;
+        let primary_selection = PrimarySelectionState::new::<Self>(d);
         let mut state = Self {
             client,
             compositor: CompositorState::new_v6::<Self>(d),
             shell: XdgShellState::new::<Self>(d),
+            layer_shell: WlrLayerShellState::new::<Self>(d),
             kde_decoration: KdeDecorationState::new::<Self>(d, Mode::Server),
             seats: SeatState::new(),
             data_device: DataDeviceState::new::<Self>(d),
-            primary_selection: PrimarySelectionState::new::<Self>(d),
+            data_control: DataControlState::new::<Self, _>(d, Some(&primary_selection), |_| true),
+            wlr_data_control: WlrDataControlState::new::<Self, _>(
+                d,
+                Some(&primary_selection),
+                |_| true,
+            ),
+            primary_selection,
             activation: XdgActivationState::new::<Self>(d),
             foreign: XdgForeignState::new::<Self>(d),
             shortcuts_inhibit: KeyboardShortcutsInhibitState::new::<Self>(d),
             output,
             screen: (1280.0, 800.0).into(),
             scale: 1.0,
+            free: Rectangle::default(),
             roots: Vec::new(),
             next_root: 0,
             surfaces: HashMap::new(),
             people: Vec::new(),
             text_inputs: Vec::new(),
             x11: X11::default(),
+            socket: String::new(),
+            program: Vec::new(),
             clipboards: Clipboards::default(),
             frames: HashMap::new(),
             out,
@@ -170,6 +192,7 @@ impl State {
         for surface in surfaces {
             self.send_scale(&surface);
         }
+        self.arrange_layers(None);
     }
 
     fn set_output(&mut self) {
@@ -335,7 +358,7 @@ impl State {
                     tracing::warn!("can't configure an X11 window: {e}");
                 }
             }
-            Role::Popup(_) => {}
+            Role::Popup(_) | Role::Layer(_) => {}
         }
         if is_active {
             // Those on top are last.
@@ -387,6 +410,9 @@ impl State {
         if let Some(seq) = request {
             self.frames.insert(seq, (view, callbacks));
         }
+        if is_new && root.is_focus_over() {
+            self.out.message("focus", &format!("{id}-input"), &[]);
+        }
         let wishes = std::mem::take(&mut root.wishes);
         for wish in wishes.iter().filter(|_| is_new) {
             self.out.message(wish, id, &[]);
@@ -414,6 +440,10 @@ impl State {
             self.cursor_changed(surface);
             return;
         }
+        if compositor::get_role(surface) == Some("dnd_icon") {
+            self.drag_icon_changed(surface);
+            return;
+        }
         let screen = self.screen.to_i32_round();
         let Some(root) = self.root_of(surface) else {
             return;
@@ -435,6 +465,7 @@ impl State {
                         tracing::warn!("can't configure a popup: {e}");
                     }
                 }
+                Role::Layer(_) => self.arrange_layers(Some(surface)),
                 _ => {}
             }
         }

@@ -672,6 +672,19 @@ The window daemon owns `app-window`, and draws its frame. It says how large a wi
 be with `!configure`, and the app answers with a new size and content in the same batch.
 See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
+### Clipboard
+
+Whoever has copied something has a `clipboard` object with the types that there are. Others
+get the data with `?paste`. See
+[`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
+
+### Wayland and X11 apps
+
+`byo-wayland` is a Wayland compositor to its clients, and an ordinary client of the
+orchestrator otherwise: windows are `app-window`, what is in them is in `buffer` objects, and
+input comes as events. X11 apps run in Xwayland, which it is the window manager of. See
+[`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
+
 ### Focus and keyboards
 
 The focus belongs to a `seat`: a person with their keyboards and pointers. There can be
@@ -692,7 +705,7 @@ like `.move` and `.delete`, which keys are only bound to. See
 ```
 libs/       — Shared libraries (byo escape code lib, multi-language)
 system/     — Core infrastructure (compositor, orchestrator)
-services/   — System daemons (controls, text, menu, window manager)
+services/   — System daemons (controls, text, windows, Wayland)
 apps/       — Userland applications (any language)
 ```
 

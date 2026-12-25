@@ -77,6 +77,7 @@ impl State {
             Ok(started) => started,
             Err(e) => {
                 tracing::warn!("X11 apps won't work: can't start Xwayland: {e}");
+                self.start_program();
                 return;
             }
         };
@@ -88,7 +89,10 @@ impl State {
                     x11_socket,
                     display_number,
                 } => state.start_window_manager(x11_socket, display_number),
-                XWaylandEvent::Error => tracing::warn!("Xwayland has ended while it was starting"),
+                XWaylandEvent::Error => {
+                    tracing::warn!("Xwayland has ended while it was starting");
+                    state.start_program();
+                }
             });
         if let Err(e) = result {
             tracing::warn!("can't wait for Xwayland: {e}");
@@ -125,6 +129,7 @@ impl State {
         tracing::info!("X11 apps can use DISPLAY=:{number}");
         self.scale_x11();
         self.share_clipboard_with_x11();
+        self.start_program();
     }
 
     /// X11 has no scales. Windows are as large as they are in pixels, and apps draw larger
