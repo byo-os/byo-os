@@ -105,7 +105,11 @@ pub fn attach(world: &mut World, child: Entity, parent: Entity) {
         node.parent = Some(parent);
     }
     let container = container(world, parent, child);
-    world.entity_mut(child).insert(ChildOf(container));
+    // Among siblings, `sort_children` does what this does for the top level.
+    world
+        .entity_mut(child)
+        .remove::<ZIndex>()
+        .insert(ChildOf(container));
     place_layer(world, child);
 }
 

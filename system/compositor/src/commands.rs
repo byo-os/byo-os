@@ -366,8 +366,12 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         }
     }
     node.order = node.order_prop.or(node.class_order).unwrap_or(0);
-
+    let (order, is_root) = (node.order, node.parent.is_none());
     let kind = node.kind.clone();
+    // Objects without a parent aren't laid out with others, but may cover them.
+    if is_root && world.get::<Node>(entity).is_some() {
+        world.entity_mut(entity).insert(ZIndex(order));
+    }
     match kind.as_str() {
         "view" => set_component::<ViewProps>(world, entity, props, replace),
         "text" => set_component::<TextProps>(world, entity, props, replace),

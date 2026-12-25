@@ -801,6 +801,35 @@ fn layer_order_survives_transitions() {
 }
 
 #[test]
+fn order_at_the_top_level_decides_what_is_on_top() {
+    let mut app = app();
+    let size = "class=\"absolute w-full h-full\"";
+    let sent = format!("+view a order=5 {size} +view b {size} +view c class=order-9 +view p");
+    send(&mut app, &sent);
+    app.update();
+    let on_top = |app: &App| {
+        let stack = &app.world().resource::<bevy::ui::UiStack>().uinodes;
+        let at = |id| {
+            stack
+                .iter()
+                .position(|e| Some(*e) == app.world().resource::<IdMap>().get_entity(id))
+                .unwrap()
+        };
+        let mut ids = ["a", "b", "c"];
+        ids.sort_by_key(|id| at(id));
+        ids.join("")
+    };
+    assert_eq!(on_top(&app), "bac");
+    send(&mut app, "@view a order=10");
+    app.update();
+    assert_eq!(on_top(&app), "bca");
+    // In a parent, siblings are sorted instead.
+    send(&mut app, "@view p { +view a order=10 +view d order=20 }");
+    let a = app.world().resource::<IdMap>().get_entity("a").unwrap();
+    assert!(!app.world().entity(a).contains::<ZIndex>());
+}
+
+#[test]
 fn order_from_class() {
     let mut app = app();
     send(
