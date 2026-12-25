@@ -61,6 +61,8 @@ pub struct ClientState {
 impl smithay::reexports::wayland_server::backend::ClientData for ClientState {}
 
 pub struct State {
+    /// The name of this process, as others see it.
+    pub client: String,
     pub out: Out,
     pub display: DisplayHandle,
     pub handle: LoopHandle<'static, State>,
@@ -92,7 +94,12 @@ pub struct State {
 }
 
 impl State {
-    pub fn new(out: Out, display: DisplayHandle, handle: LoopHandle<'static, State>) -> Self {
+    pub fn new(
+        client: String,
+        out: Out,
+        display: DisplayHandle,
+        handle: LoopHandle<'static, State>,
+    ) -> Self {
         let d = &display;
         shm::create_global(d);
         text_input::create_global(d);
@@ -120,6 +127,7 @@ impl State {
         output.create_global::<Self>(d);
         use smithay::reexports::wayland_protocols_misc::server_decoration::server::org_kde_kwin_server_decoration_manager::Mode;
         let mut state = Self {
+            client,
             compositor: CompositorState::new_v6::<Self>(d),
             shell: XdgShellState::new::<Self>(d),
             kde_decoration: KdeDecorationState::new::<Self>(d, Mode::Server),

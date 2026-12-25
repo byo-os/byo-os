@@ -2,7 +2,8 @@
 //!
 //! Whoever has copied something has a `clipboard` object that says what kinds of data there
 //! are. Others ask for one of them with `?paste`. When someone else copies, the object goes
-//! away, so there is at most one for each seat. See `CLIPBOARD.md`.
+//! away, so there is at most one for each seat. See
+//! `system/compositor/CLIPBOARD.md`.
 
 use std::io::{Read, Write};
 use std::os::fd::OwnedFd;

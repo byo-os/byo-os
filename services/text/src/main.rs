@@ -36,6 +36,17 @@ enum HitKind {
     Word,
 }
 
+/// The kind of data that is copied from and into fields.
+const TEXT: &str = "text/plain;charset=utf-8";
+
+/// What someone has copied last.
+struct Clipboard {
+    /// The object that offers it to others.
+    id: String,
+    /// The text, if it was copied here. Otherwise its owner has to be asked.
+    text: Option<String>,
+}
+
 struct Daemon {
     out: Box<dyn Write>,
     /// The name of this process, for IDs that others are given.
@@ -48,7 +59,11 @@ struct Daemon {
     hits: HashMap<u64, Hit>,
     next_hit: u64,
     /// What each seat has copied.
-    clipboards: HashMap<String, String>,
+    clipboards: HashMap<String, Clipboard>,
+    /// Fields and seats that wait for the answer to a `?paste`.
+    pasting: HashMap<u64, (String, String)>,
+    /// How often something was copied here.
+    copies: u64,
     /// Next sequence number of each kind of event.
     sequences: HashMap<&'static str, u64>,
 }
@@ -101,6 +116,8 @@ impl Daemon {
             hits: HashMap::new(),
             next_hit: 0,
             clipboards: HashMap::new(),
+            pasting: HashMap::new(),
+            copies: 0,
             sequences: HashMap::new(),
         }
     }
@@ -114,6 +131,20 @@ impl Daemon {
                 }
                 Ok(())
             }
+            // Someone has copied something elsewhere.
+            Command::Upsert { kind, id, props } if kind == "clipboard" => {
+                let is_own = id.split_once(':').is_some_and(|(c, _)| c == self.client);
+                if is_own || flag(&props, "primary") {
+                    return Ok(());
+                }
+                let seat = prop(&props, "seat").unwrap_or_default().to_owned();
+                let id = id.to_string();
+                self.set_clipboard(seat, Clipboard { id, text: None })
+            }
+            Command::Destroy { kind, id } if kind == "clipboard" => {
+                self.clipboards.retain(|_, c| *c.id != *id);
+                Ok(())
+            }
             Command::Request {
                 kind,
                 seq,
@@ -124,6 +155,16 @@ impl Daemon {
                 match kind {
                     RequestKind::Expand => self.expand(seq, target, &props),
                     kind if kind.as_str() == "text-context" => self.context(seq, target, &props),
+                    kind if kind.as_str() == "paste" => {
+                        let id = target.split_once(':').map_or(target, |(_, id)| id);
+                        let mut clipboards = self.clipboards.values();
+                        let text = clipboards.find(|c| c.id == id).and_then(|c| c.text.clone());
+                        let mut em = Emitter::new(&mut self.out);
+                        em.frame(|em| match &text {
+                            Some(text) => byo_write!(em, .paste {seq} text={text.as_str()}),
+                            None => byo_write!(em, .paste {seq} error="not-found"),
+                        })
+                    }
                     kind => {
                         let kind = kind.as_str();
                         Emitter::new(&mut self.out)
@@ -156,6 +197,25 @@ impl Daemon {
                 props,
                 ..
             } if kind == "text-hit" => self.hit(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "paste" => {
+                let Some((id, seat)) = self.pasting.remove(&seq) else {
+                    return Ok(());
+                };
+                let field = self.fields.get_mut(&id);
+                let field = field.filter(|f| f.has(&seat));
+                let (Some(field), Some(text)) = (field, prop(&props, "text")) else {
+                    return Ok(());
+                };
+                let old = field.editor.text().to_owned();
+                field.editor.insert(&seat, text, 0, 0);
+                self.update(&id, &seat, false)?;
+                self.report(&id, &seat, old, false)
+            }
             // For the field, but the compositor only knows its parts.
             Command::Message {
                 kind,
@@ -267,9 +327,7 @@ impl Daemon {
                 let verb = Verb::from_key(props);
                 handled = verb.is_some();
                 if let Some(verb) = verb {
-                    let clipboard = self.clipboards.entry(seat.to_owned()).or_default();
-                    let secret = field.is_secret();
-                    verb.perform(&mut field.editor, seat, clipboard, secret);
+                    self.perform(verb, id, seat)?;
                 }
                 commit = !handled && prop(props, "key") == Some("Enter");
             }
@@ -324,11 +382,59 @@ impl Daemon {
             return Ok(());
         };
         let old = field.editor.text().to_owned();
-        let clipboard = self.clipboards.entry(seat.clone()).or_default();
-        let secret = field.is_secret();
-        verb.perform(&mut field.editor, &seat, clipboard, secret);
+        self.perform(verb, &id, &seat)?;
         self.update(&id, &seat, false)?;
         self.report(&id, &seat, old, false)
+    }
+
+    fn perform(&mut self, verb: Verb, id: &str, seat: &str) -> io::Result<()> {
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let clipboard = self.clipboards.get(seat);
+        if verb == Verb::Paste
+            && let Some(Clipboard {
+                id: from,
+                text: None,
+            }) = clipboard
+        {
+            let seq = self.next_hit;
+            self.next_hit += 1;
+            self.pasting.insert(seq, (id.to_owned(), seat.to_owned()));
+            let from = from.as_str();
+            return Emitter::new(&mut self.out)
+                .frame(|em| byo_write!(em, ?paste {seq} {from} type={TEXT}));
+        }
+        let text = clipboard.and_then(|c| c.text.as_deref());
+        let secret = field.is_secret();
+        let copied = verb.perform(&mut field.editor, seat, text.unwrap_or_default(), secret);
+        let Some(copied) = copied else {
+            return Ok(());
+        };
+        self.copies += 1;
+        let clipboard = Clipboard {
+            id: format!("copy{}", self.copies),
+            text: Some(copied),
+        };
+        self.set_clipboard(seat.to_owned(), clipboard)
+    }
+
+    /// Only who was the last to copy something offers it to others.
+    fn set_clipboard(&mut self, seat: String, new: Clipboard) -> io::Result<()> {
+        let offer = new.text.is_some().then(|| (new.id.clone(), seat.clone()));
+        let old = self.clipboards.insert(seat, new);
+        let old = old.filter(|c| c.text.is_some());
+        if old.is_none() && offer.is_none() {
+            return Ok(());
+        }
+        Emitter::new(&mut self.out).frame(|em| {
+            if let Some(old) = old {
+                em.destroy("clipboard", &old.id)?;
+            }
+            let Some((id, seat)) = offer else {
+                return Ok(());
+            };
+            let props = [Prop::val("seat", seat), Prop::val("types", TEXT)];
+            em.upsert("clipboard", &id, &props)
+        })
     }
 
     /// Have the orchestrator keep what would be lost if this process crashed.
@@ -437,6 +543,7 @@ fn main() {
         .frame(|em| {
             byo_write!(em,
                 #claim text-field
+                #observe clipboard
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

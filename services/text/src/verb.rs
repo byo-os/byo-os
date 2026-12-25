@@ -113,8 +113,15 @@ impl Verb {
         })
     }
 
-    /// Do it. `secret` text isn't copied, and doesn't say where its words are.
-    pub fn perform(self, editor: &mut Editor, seat: &str, clipboard: &mut String, secret: bool) {
+    /// Do it. Returns what was copied. `secret` text can't be, and doesn't say where its words
+    /// are.
+    pub fn perform(
+        self,
+        editor: &mut Editor,
+        seat: &str,
+        clipboard: &str,
+        secret: bool,
+    ) -> Option<String> {
         let step = |by| match by {
             Step::Word if secret => Step::All,
             by => by,
@@ -136,16 +143,18 @@ impl Verb {
             },
             Self::Cut | Self::Copy => {
                 if range.is_empty() || secret {
-                    return;
+                    return None;
                 }
-                *clipboard = editor.text()[range].to_owned();
+                let copied = editor.text()[range].to_owned();
                 if self == Self::Cut {
                     editor.delete(seat, Step::Character, false);
                 }
+                return Some(copied);
             }
             Self::Paste => editor.insert(seat, clipboard, 0, 0),
             Self::Undo => editor.undo(seat),
             Self::Redo => editor.redo(seat),
         }
+        None
     }
 }

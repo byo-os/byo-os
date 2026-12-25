@@ -245,3 +245,34 @@ fn passwords_are_not_saved() {
     let mut t = Test::new("purpose=password");
     has_not(&t.event("textinput", "text=secret"), "+state");
 }
+
+#[test]
+fn the_clipboard_is_shared() {
+    let mut t = Test::new("default-value=one");
+    t.event("keydown", "key=a mod-ctrl");
+    let types = "types=\"text/plain;charset=utf-8\"";
+    has(
+        &t.event("keydown", "key=c mod-ctrl"),
+        &format!("+clipboard copy1 seat=c:s {types}"),
+    );
+    has(
+        &t.send("?paste 7 text:copy1 type=text/plain"),
+        ".paste 7 text=one",
+    );
+    // Someone else copies something. What was selected last isn't the same.
+    has_not(
+        &t.send(&format!("+clipboard x:a seat=c:s {types} primary")),
+        "-clipboard",
+    );
+    has(
+        &t.send(&format!("+clipboard x:c seat=c:s {types}")),
+        "-clipboard copy1",
+    );
+    let out = t.event("keydown", "key=v mod-ctrl");
+    has(&out, "?paste 0 x:c type=\"text/plain;charset=utf-8\"");
+    has(&t.send(".paste 0 text=two"), "value=two");
+    has(&t.event("keydown", "key=x mod-ctrl"), "handled=true");
+    t.send("-clipboard x:c");
+    t.event("keydown", "key=v mod-ctrl");
+    assert_eq!(t.text(), "two");
+}

@@ -150,6 +150,15 @@ impl State {
         }
     }
 
+    /// Send Xwayland what Smithay has only queued. It forgets to do that for the clipboard,
+    /// but does it after changing the order of windows, even if there are none.
+    pub fn flush_x11(&mut self) {
+        if let Some(wm) = &mut self.x11.wm {
+            let none = std::iter::empty::<&X11Surface>();
+            let _ = wm.update_stacking_order_downwards(none);
+        }
+    }
+
     fn x11_root(&mut self, window: &X11Surface) -> Option<String> {
         let is_it = |r: &&crate::root::Root| matches!(&r.role, Role::X11(w) if w == window);
         self.roots.iter().find(is_it).map(|r| r.id.clone())

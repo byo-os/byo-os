@@ -35,6 +35,12 @@ use state::{State, local};
 const SOCKET: &str = "byo-0";
 
 impl State {
+    /// Whether one of our own objects comes back, because we observe that type.
+    fn is_own(&self, id: &str) -> bool {
+        id.split_once(':')
+            .is_some_and(|(client, _)| client == self.client)
+    }
+
     fn command(&mut self, command: Command) {
         match command {
             Command::Event {
@@ -85,11 +91,10 @@ impl State {
                 props,
                 ..
             } if kind == "paste" => self.pasted(seq, &props),
-            // Ours don't have the name of a client.
-            Command::Upsert { kind, id, props } if kind == "clipboard" && id.contains(':') => {
+            Command::Upsert { kind, id, props } if kind == "clipboard" && !self.is_own(&id) => {
                 self.offered_by_other(&id, &props);
             }
-            Command::Destroy { kind, id } if kind == "clipboard" && id.contains(':') => {
+            Command::Destroy { kind, id } if kind == "clipboard" => {
                 self.withdrawn_by_other(&id);
             }
             Command::Message {
@@ -122,7 +127,13 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let mut events: EventLoop<State> = EventLoop::try_new()?;
     let display: Display<State> = Display::new()?;
     let handle = events.handle();
-    let mut state = State::new(Out::new(io::stdout()), display.handle(), handle.clone());
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "wayland".into());
+    let mut state = State::new(
+        client,
+        Out::new(io::stdout()),
+        display.handle(),
+        handle.clone(),
+    );
 
     // Only there to know how large the screen is.
     state.out.batch(|em| {
@@ -164,6 +175,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     })?;
 
     events.run(None, &mut state, |state| {
+        state.flush_x11();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");
         }
@@ -175,7 +187,7 @@ fn main() {
     let filter = tracing_subscriber::EnvFilter::try_from_default_env();
     tracing_subscriber::fmt()
         .with_writer(io::stderr)
-        .with_env_filter(filter.unwrap_or_else(|_| "info".into()))
+        .with_env_filter(filter.unwrap_or_else(|_| "warn,byo_wayland=info".into()))
         .init();
     if let Err(e) = run() {
         tracing::error!("{e}");
