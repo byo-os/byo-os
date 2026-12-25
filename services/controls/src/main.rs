@@ -83,6 +83,10 @@ impl StdinHandler {
             } => {
                 self.handle_expand(seq, &targets, &props)?;
             }
+            // Whether this still runs.
+            Command::Event { kind, seq, .. } if kind.as_str() == "ping" => {
+                Emitter::new(&mut self.stdout).frame(|em| byo_write!(em, !ack ping {seq}))?;
+            }
             Command::Event {
                 kind,
                 seq,

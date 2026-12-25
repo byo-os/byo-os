@@ -62,6 +62,8 @@ impl Plugin for ByoPlugin {
                 PostUpdate,
                 resize::emit_resize_events.after(UiSystems::Layout),
             )
+            .add_systems(First, io::Pings::start_update)
+            .add_systems(Last, io::Pings::end_update)
             .add_systems(Update, scroll::track_scroll_touch_phase);
 
         add_object_systems(app);

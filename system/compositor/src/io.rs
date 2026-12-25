@@ -109,11 +109,76 @@ fn exit_if_closed(result: io::Result<()>) {
     }
 }
 
+/// Answers `!ping`, which asks whether this still runs.
+///
+/// While no window can be seen, there may be no updates for as long as that lasts, which is
+/// fine. What isn't is an update that doesn't end, so only during one the answer waits.
+#[derive(Resource, Clone)]
+pub struct Pings {
+    emitter: StdoutEmitter,
+    state: Arc<Mutex<PingState>>,
+}
+
+#[derive(Default)]
+struct PingState {
+    is_updating: bool,
+    waiting: Vec<u64>,
+}
+
+impl Pings {
+    pub fn new(emitter: StdoutEmitter) -> Self {
+        let state = Arc::default();
+        Self { emitter, state }
+    }
+
+    /// Take the pings out of `commands`, and answer them, now or later.
+    pub fn take(&self, commands: &mut Vec<byo::Command>) {
+        commands.retain(|command| match command {
+            byo::Command::Event { kind, seq, .. } if kind.as_str() == "ping" => {
+                self.state.lock().unwrap().waiting.push(*seq);
+                false
+            }
+            _ => true,
+        });
+        self.answer();
+    }
+
+    fn set_updating(&self, is_updating: bool) {
+        self.state.lock().unwrap().is_updating = is_updating;
+        self.answer();
+    }
+
+    fn answer(&self) {
+        let seqs = {
+            let mut state = self.state.lock().unwrap();
+            if state.is_updating {
+                return;
+            }
+            std::mem::take(&mut state.waiting)
+        };
+        for seq in seqs {
+            self.emitter
+                .frame(|em| byo::byo_write!(em, !ack ping {seq}));
+        }
+    }
+
+    /// The first system of an update.
+    pub fn start_update(pings: Res<Self>) {
+        pings.set_updating(true);
+    }
+
+    /// The last system of an update.
+    pub fn end_update(pings: Res<Self>) {
+        pings.set_updating(false);
+    }
+}
+
 /// Scanner handler that parses BYO payloads and sends them through a single
 /// ordered channel, then wakes the Bevy event loop for immediate processing.
 struct StdinHandler {
     tx: TrackedSender<StdinEvent>,
     event_loop_proxy: EventLoopProxy<WinitUserEvent>,
+    pings: Pings,
     /// Current passthrough target. `"/"` = root tty, empty = discard.
     pipe_target: String,
 }
@@ -123,8 +188,12 @@ impl Handler for StdinHandler {
         trace!("received payload ({} bytes)", payload.len());
         let bytes = Bytes::copy_from_slice(payload);
         match parse_bytes(bytes) {
-            Ok(commands) if !commands.is_empty() => {
+            Ok(mut commands) => {
                 trace!("parsed {} commands", commands.len());
+                self.pings.take(&mut commands);
+                if commands.is_empty() {
+                    return;
+                }
 
                 // Scan for redirect/unredirect pragmas and update pipe_target.
                 for cmd in &commands {
@@ -151,7 +220,6 @@ impl Handler for StdinHandler {
                     let _ = self.event_loop_proxy.send_event(WinitUserEvent::WakeUp);
                 }
             }
-            Ok(_) => {}
             Err(e) => {
                 warn!("parse error: {e}");
             }
@@ -191,12 +259,17 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
     // Clone the inner winit EventLoopProxy for the stdin thread
     let proxy: EventLoopProxy<WinitUserEvent> = (*event_loop_proxy).clone();
 
+    let emitter = StdoutEmitter::new();
+    let pings = Pings::new(emitter.clone());
+    commands.insert_resource(pings.clone());
+
     // Spawn stdin reader thread
     std::thread::spawn(move || {
         let mut scanner = Scanner::new();
         let mut handler = StdinHandler {
             tx,
             event_loop_proxy: proxy,
+            pings,
             pipe_target: "/".to_string(),
         };
         let stdin = io::stdin();
@@ -225,8 +298,6 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
             }
         }
     });
-
-    let emitter = StdoutEmitter::new();
 
     // Send observe subscription for compositor types (including tty and graphics)
     // and register as handler for measure requests
