@@ -1335,10 +1335,23 @@ impl Router {
         self.request_seqs.retain(|(pid, _), _| *pid != process);
 
         // Nobody is left to answer these, or to be answered.
-        self.pending_acks
-            .retain(|(pid, _, _), ack| *pid != process && ack.sender != process);
+        self.pending_acks.retain(|_, ack| ack.sender != process);
         self.pending_responses
-            .retain(|(pid, _, _), resp| *pid != process && resp.sender != process);
+            .retain(|_, resp| resp.sender != process);
+        let acks = self.pending_acks.extract_if(|(pid, ..), _| *pid == process);
+        let mut acks: Vec<_> = acks.map(|((_, kind, _), a)| (a, kind)).collect();
+        acks.sort_by_key(|(ack, _)| ack.sender_seq);
+        for (ack, kind) in acks {
+            let seq = ack.sender_seq;
+            let not_handled = byo_vec! { !ack {kind} {seq} handled=false };
+            self.send_to(ack.sender, WriteMsg::Byo(Arc::new(not_handled)));
+        }
+        let responses = (self.pending_responses).extract_if(|(pid, ..), _| *pid == process);
+        let mut responses: Vec<_> = responses.map(|((_, kind, _), r)| (r, kind)).collect();
+        responses.sort_by_key(|(response, _)| response.sender_seq);
+        for (response, kind) in responses {
+            self.send_request_error(response.sender, &kind, response.sender_seq);
+        }
 
         self.output_queues.remove(&process);
         self.passthrough_targets.remove(&process);

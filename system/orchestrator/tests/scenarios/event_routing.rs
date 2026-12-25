@@ -1,3 +1,4 @@
+use byo::byo_assert_eq;
 use byo::protocol::{Command, EventKind, Prop, RequestKind, ResponseKind};
 
 use crate::{assert_no_message, mock_process, pid, recv_byo_raw, send_byo};
@@ -275,7 +276,7 @@ async fn event_cross_daemon() {
 /// 1. Compositor sends `!click 0 app:btn` → routed to app
 /// 2. App disconnects before ACKing
 /// 3. No crash, pending ACK is cleaned up
-/// 4. Compositor receives destroy notification (not a stale ACK)
+/// 4. Compositor receives destroy notification, and that nobody handled the event
 #[tokio::test]
 async fn disconnect_cleans_pending_acks() {
     let mut router = Router::new();
@@ -305,7 +306,8 @@ async fn disconnect_cleans_pending_acks() {
         "expected -view app:btn, got: {destroy_s}"
     );
 
-    // No stale ACK — just the destroy notification above.
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, !ack click 0 handled=false);
     assert_no_message(&mut compositor_rx);
 }
 
@@ -500,7 +502,8 @@ async fn disconnect_cleans_pending_responses() {
         "expected -view app:surface, got: {destroy_s}"
     );
 
-    // No stale response — just the destroy notification above.
+    let out = recv_byo_raw(&mut compositor_rx);
+    byo_assert_eq!(out, .render-frame 0 error=unhandled);
     assert_no_message(&mut compositor_rx);
 }
 

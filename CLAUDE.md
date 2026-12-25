@@ -278,8 +278,9 @@ The orchestrator injects the following props during routing:
 Requests (`?`) and responses (`.`) handle daemon interactions.
 `?expand` expects a `.expand` response from the daemon.
 
-If nobody can handle a custom request, the orchestrator answers with
-`error=unhandled`.
+If nobody can handle a custom request, or whoever got it ends first, the
+orchestrator answers with `error=unhandled`. In the same way, events for a
+program that has ended get `handled=false`.
 
 **Standalone messages** (`.kind target`) are fire-and-forget
 imperatives directed at objects. Distinguished from responses on the

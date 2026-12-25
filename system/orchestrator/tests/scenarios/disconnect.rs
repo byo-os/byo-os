@@ -412,3 +412,34 @@ async fn daemon_disconnect_mid_expansion_keeps_other_daemon() {
     byo_assert_eq!(req, ?expand 0 app:b kind=button);
     assert_no_message(&mut daemon_rx);
 }
+
+/// Whoever waits for an answer from a process that is gone gets one.
+#[tokio::test]
+async fn waiting_ends_with_the_other_side() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (app, mut app_rx) = mock_process(2, "app");
+    router.add_process(compositor);
+    router.add_process(app);
+    send_byo(
+        &mut router,
+        pid(1),
+        "#observe view #handle view?frame +view own",
+    )
+    .await;
+    send_byo(&mut router, pid(2), "+view v ?frame 7 v ?frame 8 v").await;
+    send_byo(&mut router, pid(2), "!hint 3 compositor:own").await;
+    while compositor_rx.try_recv().is_ok() {}
+    assert_no_message(&mut app_rx);
+
+    router
+        .handle(RouterMsg::Disconnected { process: pid(1) })
+        .await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, !ack hint 3 handled=false);
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, .frame 7 error=unhandled);
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, .frame 8 error=unhandled);
+    assert_no_message(&mut app_rx);
+}
