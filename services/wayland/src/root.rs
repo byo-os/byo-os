@@ -77,6 +77,17 @@ impl Placed {
     }
 }
 
+/// What it looks like without a frame.
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Shape {
+    Rect,
+    /// That of what is drawn.
+    Alpha,
+}
+
+const MENU_SHADOW: &str = "0 6px 20px rgba(0,0,0,0.5)";
+const MENU_LINE: &str = "hairline rgba(0,0,0,0.6)";
+
 pub struct Root {
     pub id: String,
     pub role: Role,
@@ -101,6 +112,8 @@ pub struct Root {
     pub asked: Option<Point<i32, Logical>>,
     /// Whether we draw the frame.
     pub is_framed: bool,
+    /// What gets a shadow, if the app draws none itself.
+    shape: Option<Shape>,
     pub radius: f64,
     /// The mouse cursor over it.
     pub cursor: String,
@@ -142,6 +155,7 @@ impl Root {
             is_minimized: false,
             asked: None,
             is_framed: Content::of(&surface, |c| c.is_framed),
+            shape: None,
             radius: 0.0,
             cursor: String::new(),
             purpose: "",
@@ -242,12 +256,41 @@ impl Root {
             },
             |_, _, _| true,
         );
+        self.shape = self.find_shape(&surfaces);
         let bounds = surfaces.iter().filter_map(Placed::input_bounds);
         self.input = bounds.reduce(|a, b| a.merge(b)).unwrap_or_default();
         let old = std::mem::replace(&mut self.surfaces, surfaces);
         let mut old: Vec<_> = old.into_iter().map(|p| p.surface).collect();
         old.retain(|s| !self.surfaces.iter().any(|p| p.surface == *s));
         old
+    }
+
+    /// Apps that draw a shadow say how large they are without it.
+    fn find_shape(&self, surfaces: &[Placed]) -> Option<Shape> {
+        let main = surfaces.iter().find(|p| p.surface == self.surface)?;
+        let geometry = self.geometry.to_f64();
+        let is_larger = |a: f64, b: f64| a > b + 1.0;
+        if is_larger(main.rect.size.w, geometry.size.w)
+            || is_larger(main.rect.size.h, geometry.size.h)
+        {
+            return None;
+        }
+        // X11 has alpha only for apps that ask for it, and these are in another window.
+        if matches!(self.role, Role::X11(_)) || Content::of(&self.surface, |c| c.is_opaque()) {
+            return Some(Shape::Rect);
+        }
+        let is_opaque = with_states(&self.surface, |states| {
+            let mut attributes = states.cached_state.get::<SurfaceAttributes>();
+            let region = attributes.current().opaque_region.clone()?;
+            let (from, to) = (self.geometry.loc, self.geometry.loc + self.geometry.size);
+            let xs = [from.x, to.x - 1];
+            let mut corners = xs.into_iter().flat_map(|x| [(x, from.y), (x, to.y - 1)]);
+            Some(corners.all(|at| region.contains(at)))
+        });
+        Some(match is_opaque {
+            Some(true) => Shape::Rect,
+            _ => Shape::Alpha,
+        })
     }
 
     /// Everything about it that has changed.
@@ -304,7 +347,15 @@ impl Root {
             props.push(length("width", size.w as f64));
             props.push(length("height", size.h as f64));
             match &self.role {
-                Role::Popup(_) => {}
+                Role::Popup(_) => {
+                    let name = match self.shape {
+                        Some(Shape::Rect) => "box-shadow",
+                        Some(Shape::Alpha) => "drop-shadow",
+                        None => return props,
+                    };
+                    props.push(Prop::val(name, MENU_SHADOW));
+                    props.push(Prop::val("outline", MENU_LINE));
+                }
                 Role::Candidates => props.push(Prop::val("order", "1500000")),
                 Role::Layer(_) => {
                     let order = layer::order(layer::layer_of(&self.surface));
@@ -346,6 +397,11 @@ impl Root {
         }
         if !self.is_framed {
             props.push(Prop::val("decorations", "none"));
+            match self.shape {
+                Some(Shape::Rect) => props.push(Prop::val("shape", "rect")),
+                Some(Shape::Alpha) => props.push(Prop::val("shape", "alpha")),
+                None => {}
+            }
         }
         props
     }

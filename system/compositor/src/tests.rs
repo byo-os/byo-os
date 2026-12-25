@@ -17,7 +17,7 @@ use crate::components::LayerPlane;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
-use crate::render::group::{Backdrop, Group, GroupOrigin, NestedLayer};
+use crate::render::group::{Backdrop, Group, GroupOrigin, NestedLayer, ShadowBlur};
 use crate::render::layer::LayerRender;
 use crate::tree::ByoNode;
 use crate::*;
@@ -1277,6 +1277,39 @@ fn opacity_makes_a_group() {
         "@view v opacity=nan backdrop-blur=nan refraction=inf",
     );
     assert!(!has::<Group>(&app, "v"));
+}
+
+#[test]
+fn outlines_and_drop_shadows() {
+    let mut app = app();
+    let line = "outline=\"hairline black, inset 2px white\"";
+    send(
+        &mut app,
+        &format!("+view v {line} class=\"absolute left-[100px] top-[100px] w-[50px] h-[50px]\""),
+    );
+    app.update();
+    // The fast way, which changes nothing about the layout
+    assert!(!has::<Group>(&app, "v"));
+    assert_eq!(get::<ComputedNode>(&app, "v").outline_width(), 1.0);
+    assert_eq!(size(&app, "v"), Vec2::splat(50.0));
+
+    send(
+        &mut app,
+        "@view v background-color=red drop-shadow=\"0 10px 20px black\"",
+    );
+    app.update();
+    assert!(!has::<Outline>(&app, "v"));
+    let stand_in = get::<Group>(&app, "v").stand_in;
+    assert!(app.world().get::<ShadowBlur>(stand_in).is_some());
+    // 25 pixels of blur on each side, moved down by 10
+    let place = app.world().get::<UiGlobalTransform>(stand_in).unwrap();
+    let half = app.world().get::<ComputedNode>(stand_in).unwrap().size / 2.0;
+    let (min, max) = (place.translation - half, place.translation + half);
+    assert_eq!(min, Vec2::new(75.0, 85.0));
+    assert_eq!(max.y, 185.0);
+    send(&mut app, "@view v ~drop-shadow");
+    app.update();
+    assert!(!has::<Group>(&app, "v") && has::<Outline>(&app, "v"));
 }
 
 #[test]

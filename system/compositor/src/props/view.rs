@@ -90,6 +90,9 @@ pub struct ViewProps {
     pub tw_box_shadow: Option<Vec<ByoShadow>>,
     #[prop(skip)]
     pub tw_shadow_color: Option<Color>,
+    // The same, but of the shape of what is drawn, and lines around it
+    pub drop_shadow: Option<String>,
+    pub outline: Option<String>,
     // Transition
     pub transition: Option<String>,
     #[prop(skip)]

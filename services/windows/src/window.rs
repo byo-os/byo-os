@@ -109,6 +109,21 @@ const GRIPS: [(&str, &str); 8] = [
     ("bottomright", "nwse-resize"),
 ];
 
+/// Lines at the edge that are a single pixel of the screen, as on macOS. The outer one is dark,
+/// and the inner one light, so that windows stand out from each other in any color.
+const OUTER: &str = "hairline rgba(0,0,0,0.8)";
+const INNER: &str = "inset hairline rgba(255,255,255,0.06)";
+
+/// What a window without our frame looks like.
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Shape {
+    /// The app draws its own shadow.
+    Own,
+    Rect,
+    /// That of what is drawn.
+    Alpha,
+}
+
 pub struct Window {
     /// The start of the IDs of all parts of its frame.
     pub prefix: String,
@@ -116,6 +131,8 @@ pub struct Window {
     pub parent: Option<String>,
     /// The app draws the frame itself.
     pub undecorated: bool,
+    /// What it looks like if we don't draw the frame.
+    pub shape: Shape,
     pub resizable: bool,
     /// Its parent waits for it.
     pub modal: bool,
@@ -165,6 +182,7 @@ impl Window {
             title: String::new(),
             parent: None,
             undecorated: false,
+            shape: Shape::Own,
             resizable: true,
             modal: false,
             size: Size::default(),
@@ -248,6 +266,11 @@ impl Window {
         });
         let undecorated = prop(props, "decorations") == Some("none");
         self.undecorated = undecorated;
+        self.shape = match prop(props, "shape") {
+            Some("rect") => Shape::Rect,
+            Some("alpha") => Shape::Alpha,
+            _ => Shape::Own,
+        };
         self.resizable = !flag(props, "fixed");
         self.modal = flag(props, "modal");
         let size = |w, h| Size {
@@ -375,13 +398,50 @@ impl Window {
 
     fn frame_class(&self) -> String {
         let shown = if self.minimized { "hidden" } else { "" };
-        let look = match (self.undecorated, self.mode) {
-            (true, _) | (_, Mode::Fullscreen) => "",
-            (_, Mode::Floating) if self.active => "rounded-xl shadow-2xl",
-            (_, Mode::Floating) => "rounded-xl shadow-lg",
-            _ => "",
+        format!("absolute {shown} {}", self.corners())
+    }
+
+    fn corners(&self) -> &'static str {
+        match self.radius() > 0.0 {
+            true => "rounded-xl",
+            false => "",
+        }
+    }
+
+    /// The shadow and the line around it. Those of a rectangle cost next to nothing. For any
+    /// other shape, the window has to be drawn into a texture first.
+    fn edges(&self) -> [Prop; 3] {
+        let shadow = match self.active {
+            true => "0 22px 70px rgba(0,0,0,0.7)",
+            false => "0 10px 30px rgba(0,0,0,0.5)",
         };
-        format!("absolute {shown} {look}")
+        let shape = match self.mode {
+            Mode::Floating if self.undecorated => self.shape,
+            Mode::Floating => Shape::Rect,
+            _ => Shape::Own,
+        };
+        let (rect, alpha, outline) = match shape {
+            Shape::Rect => (shadow, "none", OUTER.to_owned()),
+            Shape::Alpha => ("none", shadow, format!("{OUTER}, {INNER}")),
+            Shape::Own => ("none", "none", "none".to_owned()),
+        };
+        [
+            Prop::val("box-shadow", rect),
+            Prop::val("drop-shadow", alpha),
+            Prop::val("outline", outline),
+        ]
+    }
+
+    /// The inner line of a rectangle, which is on top of what is in the window.
+    fn line_props(&self) -> [Prop; 2] {
+        let is_shown =
+            self.mode == Mode::Floating && (!self.undecorated || self.shape == Shape::Rect);
+        let class = format!(
+            "absolute left-0 top-0 w-full h-full pointer-events-none {}",
+            self.corners()
+        );
+        let outline = if is_shown { INNER } else { "none" };
+        [Prop::val("class", class), Prop::val("outline", outline)]
     }
 
     fn bar_class(&self) -> String {
@@ -417,6 +477,8 @@ impl Window {
         byo_write!(em,
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
+        em.patch("view", &root, &self.edges())?;
+        em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
         if self.bar() > 0.0 {
             let bar = format!("{}-bar", self.prefix);
             let title = format!("{}-title", self.prefix);
@@ -456,7 +518,7 @@ impl Window {
     pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let bar = self.bar();
-        let root = [
+        let mut root = vec![
             Prop::val("class", self.frame_class()),
             Prop::val("order", self.order.to_string()),
             Prop::val("events", self.events()),
@@ -465,6 +527,7 @@ impl Window {
             length("width", self.size.w),
             length("height", self.size.h + bar),
         ];
+        root.extend(self.edges());
         let content = [
             Prop::val("class", "absolute left-0"),
             length("top", bar),
@@ -479,6 +542,7 @@ impl Window {
                 em.slot_push("_")?;
                 em.pop()
             })?;
+            em.upsert("view", &part("line"), &self.line_props())?;
             let has_grips = self.resizable && self.mode == Mode::Floating;
             if has_grips && !self.undecorated {
                 self.expand_grips(em)?;

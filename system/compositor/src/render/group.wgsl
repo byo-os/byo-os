@@ -6,8 +6,14 @@ struct VertexOutput {
 }
 
 struct GroupParams {
+    quad: vec4<f32>,
     content: vec4<f32>,
     backdrop: vec4<f32>,
+    shadow: vec4<f32>,
+    shadow_color: vec4<f32>,
+    outer: vec4<f32>,
+    inner: vec4<f32>,
+    line_widths: vec2<f32>,
     to_node: vec4<f32>,
     to_node_offset: vec2<f32>,
     half_size: vec2<f32>,
@@ -24,6 +30,32 @@ struct GroupParams {
 @group(1) @binding(2) var content_sampler: sampler;
 @group(1) @binding(3) var backdrop: texture_2d<f32>;
 @group(1) @binding(4) var backdrop_sampler: sampler;
+@group(1) @binding(5) var shadow: texture_2d<f32>;
+@group(1) @binding(6) var shadow_sampler: sampler;
+
+// What is drawn in the group, which is nothing outside of its texture.
+fn content_at(window: vec2<f32>) -> vec4<f32> {
+    let uv = (window - params.content.xy) / params.content.zw;
+    let color = textureSampleLevel(content, content_sampler, uv, 0.0);
+    return select(vec4<f32>(0.0), color, all(uv >= vec2<f32>(0.0)) && all(uv <= vec2<f32>(1.0)));
+}
+
+// The least and the most alpha at a distance.
+fn alpha_around(window: vec2<f32>, distance: f32) -> vec2<f32> {
+    var result = vec2<f32>(1.0, 0.0);
+    for (var i = 0; i < 8; i++) {
+        let angle = f32(i) * 0.7853982;
+        let alpha = content_at(window + distance * vec2<f32>(cos(angle), sin(angle))).a;
+        result = vec2<f32>(min(result.x, alpha), max(result.y, alpha));
+    }
+    return result;
+}
+
+// Whether that is an edge. What is at least half opaque on all sides is inside, so that text in
+// a translucent window gets no lines. Neither do soft shadows.
+fn edge(alpha: vec2<f32>) -> f32 {
+    return min(2.0 * (alpha.y - alpha.x), 1.0) * (1.0 - min(2.0 * alpha.x, 1.0));
+}
 
 // Distance to the edge of the node, negative inside.
 fn distance_to_edge(at: vec2<f32>) -> f32 {
@@ -35,9 +67,13 @@ fn distance_to_edge(at: vec2<f32>) -> f32 {
 
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
-    var color = textureSampleLevel(content, content_sampler, in.uv, 0.0);
+    let window = params.quad.xy + in.uv * params.quad.zw;
+    var color = content_at(window);
+    if params.inner.a > 0.0 {
+        let line = params.inner.a * color.a * edge(alpha_around(window, params.line_widths.y));
+        color = vec4<f32>(mix(color.rgb, params.inner.rgb * color.a, line), color.a);
+    }
     if params.has_backdrop != 0u {
-        let window = params.content.xy + in.uv * params.content.zw;
         let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
         let at = to_node * window + params.to_node_offset;
         let distance = distance_to_edge(at);
@@ -64,6 +100,15 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
         let scale = max(length(to_node[0]), 0.0001);
         let coverage = clamp(0.5 - distance / scale, 0.0, 1.0);
         color += behind * coverage * (1.0 - color.a);
+    }
+    if params.outer.a > 0.0 {
+        let line = params.outer.a * edge(alpha_around(window, params.line_widths.x));
+        color += vec4<f32>(params.outer.rgb, 1.0) * line * (1.0 - color.a);
+    }
+    if params.shadow_color.a > 0.0 {
+        let uv = (window - params.shadow.xy) / params.shadow.zw;
+        let amount = params.shadow_color.a * textureSampleLevel(shadow, shadow_sampler, uv, 0.0).a;
+        color += vec4<f32>(params.shadow_color.rgb, 1.0) * amount * (1.0 - color.a);
     }
     // Colors are multiplied by alpha already.
     return color * params.opacity;

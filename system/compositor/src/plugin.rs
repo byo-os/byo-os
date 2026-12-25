@@ -156,6 +156,12 @@ pub fn add_object_systems(app: &mut App) {
     )
     .add_systems(
         PostUpdate,
+        group::update_outlines
+            .after(UiSystems::Prepare)
+            .before(UiSystems::Layout),
+    )
+    .add_systems(
+        PostUpdate,
         group::arrange_groups
             .after(UiSystems::PostLayout)
             .after(UiSystems::Stack)

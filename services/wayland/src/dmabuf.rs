@@ -48,6 +48,11 @@ const FORMATS: [(&str, Fourcc); 13] = [
     ("yuv420", Fourcc::Yuv420),
 ];
 
+pub fn has_alpha(code: Fourcc) -> bool {
+    let name = FORMATS.iter().find(|(_, c)| *c == code);
+    name.is_none_or(|(name, _)| name.starts_with('a'))
+}
+
 pub struct Gpu {
     state: DmabufState,
     syncobj: Option<DrmSyncobjState>,

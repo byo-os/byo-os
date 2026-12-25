@@ -6,6 +6,7 @@
 use bevy::prelude::*;
 
 use crate::props::types::{ByoShadow, parse_val};
+use crate::render::group::{DropShadow, Line, Outlines, Width};
 use crate::style::color::parse_color;
 
 /// Parse a CSS `box-shadow` value into a list of shadows.
@@ -29,6 +30,47 @@ pub fn parse_box_shadow(value: &str) -> Vec<ByoShadow> {
         .iter()
         .filter_map(|part| parse_single_shadow(part.trim()))
         .collect()
+}
+
+/// Parse a `drop-shadow`, which is written like a `box-shadow`. There is one, and all lengths
+/// are in pixels.
+pub fn parse_drop_shadow(value: &str) -> Option<DropShadow> {
+    let shadow = parse_box_shadow(value).into_iter().find(|s| !s.inset)?;
+    let px = |val| match val {
+        Val::Px(px) if f32::is_finite(px) => px,
+        _ => 0.0,
+    };
+    Some(DropShadow {
+        offset: Vec2::new(px(shadow.x_offset), px(shadow.y_offset)),
+        blur: px(shadow.blur_radius).clamp(0.0, 200.0) / 2.0,
+        color: shadow.color,
+    })
+}
+
+/// Parse an `outline`: `[inset] <width> <color>`, or one of each. The width `hairline` is a
+/// single pixel of the screen.
+pub fn parse_outline(value: &str) -> Outlines {
+    let mut outlines = Outlines::default();
+    for part in split_respecting_parens(value) {
+        let (mut width, mut color, mut inset) = (None, Color::BLACK, false);
+        for token in tokenize_shadow(part.trim()) {
+            if token == "inset" {
+                inset = true;
+            } else if token == "hairline" {
+                width = Some(Width::Hairline);
+            } else if let Some(Val::Px(px)) = try_parse_length(token) {
+                width = (px > 0.0 && px.is_finite()).then_some(Width::Px(px));
+            } else if let Some(c) = parse_color(token) {
+                color = c;
+            }
+        }
+        let line = width.map(|width| Line { width, color });
+        match inset {
+            true => outlines.inner = line,
+            false => outlines.outer = line,
+        }
+    }
+    outlines
 }
 
 /// Split by comma, but not inside parentheses.
@@ -149,6 +191,24 @@ fn try_parse_length(token: &str) -> Option<Val> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn outlines() {
+        let both = parse_outline("hairline rgba(0,0,0,0.5), inset 2px white");
+        let outer = both.outer.unwrap();
+        assert_eq!(outer.width, Width::Hairline);
+        assert_eq!(outer.color.alpha(), 0.5);
+        assert_eq!(both.inner.unwrap().width, Width::Px(2.0));
+        assert_eq!(parse_outline("none"), Outlines::default());
+        assert_eq!(parse_outline("0 black"), Outlines::default());
+    }
+
+    #[test]
+    fn drop_shadows() {
+        let shadow = parse_drop_shadow("0 22px 70px rgba(0,0,0,0.5)").unwrap();
+        assert_eq!((shadow.offset, shadow.blur), (Vec2::new(0.0, 22.0), 35.0));
+        assert_eq!(parse_drop_shadow("none"), None);
+    }
 
     #[test]
     fn parse_none() {

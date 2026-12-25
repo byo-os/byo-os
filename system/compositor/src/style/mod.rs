@@ -108,6 +108,8 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         pointer_events,
         cursor,
         box_shadow,
+        drop_shadow,
+        outline,
         tw_box_shadow,
         tw_shadow_color,
     );
@@ -395,6 +397,10 @@ fn style_node(
     }
 
     // What isn't animatable.
+    let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
+    style.effects.drop_shadow = drop_shadow;
+    let outlines = r.outline.as_deref().map(shadow::parse_outline);
+    style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();
     let node = &mut *style.node;
     node.display = r.display.as_ref().map_or(d.display, |v| v.to_bevy());

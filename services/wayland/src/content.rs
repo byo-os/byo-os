@@ -300,6 +300,19 @@ impl Content {
         self.release(u64::MAX);
     }
 
+    /// Whether its pixels have no alpha.
+    pub fn is_opaque(&self) -> bool {
+        let Some(attached) = &self.attached else {
+            return false;
+        };
+        self.alpha >= 1.0
+            && match &attached.pixels {
+                Pixels::Shm(shm) => shm.format.starts_with('x'),
+                Pixels::Gpu(dmabuf) => !dmabuf::has_alpha(dmabuf.format().code),
+                Pixels::Solid(_) => false,
+            }
+    }
+
     pub fn buffer_id(&self) -> String {
         format!("s{}", self.number)
     }

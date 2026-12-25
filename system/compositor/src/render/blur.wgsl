@@ -4,7 +4,8 @@ struct BlurParams {
     region: vec4<f32>,
     direction: vec2<f32>,
     sigma: f32,
-    padding: f32,
+    // There is nothing outside of the source, instead of more of its edge.
+    is_alone: f32,
 }
 
 @group(0) @binding(0) var source: texture_2d<f32>;
@@ -20,6 +21,10 @@ fn fragment(@builtin(position) _position: vec4<f32>, @location(0) uv: vec2<f32>)
     let center = params.region.xy + uv * params.region.zw;
     let half_pixel = 0.5 / size;
     if params.sigma <= 0.0 {
+        let at = center / size;
+        if params.is_alone != 0.0 && (any(at < vec2<f32>(0.0)) || any(at > vec2<f32>(1.0))) {
+            return vec4<f32>(0.0);
+        }
         return textureSampleLevel(source, source_sampler, clamp(center / size, half_pixel, 1.0 - half_pixel), 0.0);
     }
     // Beyond this, a pixel makes no visible difference.
@@ -32,7 +37,9 @@ fn fragment(@builtin(position) _position: vec4<f32>, @location(0) uv: vec2<f32>)
         let offset = f32(i) * step;
         let weight = exp(-0.5 * offset * offset / (params.sigma * params.sigma));
         let at = (center + params.direction * offset) / size;
-        sum += weight * textureSampleLevel(source, source_sampler, clamp(at, half_pixel, 1.0 - half_pixel), 0.0);
+        if params.is_alone == 0.0 || (all(at >= vec2<f32>(0.0)) && all(at <= vec2<f32>(1.0))) {
+            sum += weight * textureSampleLevel(source, source_sampler, clamp(at, half_pixel, 1.0 - half_pixel), 0.0);
+        }
         weights += weight;
     }
     return sum / weights;

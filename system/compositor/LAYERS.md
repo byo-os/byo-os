@@ -31,10 +31,24 @@ has one is drawn like a nested layer.
 | `backdrop-saturate` | `backdrop-saturate-150` | 1 leaves colors as they are |
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |
+| `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
+| `outline` | | with a `drop-shadow`, lines that follow the same shape |
 
-All can have transitions. "Behind" is what the same drawing has so far. In a view
+All but the last two can have transitions. "Behind" is what the same drawing has so far. In a view
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
+
+### Shadows and outlines
+
+`box-shadow` (`shadow-*`) and `outline` of an ordinary view are those of a rectangle with round
+corners. They cost next to nothing, so they are the ones to use if that is its shape.
+`drop-shadow` finds out the shape from what is drawn, for which the view has to be drawn into a
+texture. Lengths mean the same in both.
+
+`outline="hairline black, inset hairline white"` is a line around the edge and one inside of it.
+They take no space. `hairline` is a single pixel of the screen whatever its scale, and other
+widths are in `px`. Without a `drop-shadow`, a view only has the first of the two, and what is in
+the view covers an `inset` one.
 
 ## How it works
 
@@ -51,6 +65,9 @@ includes planes.
 - Pieces of glass share such a stop, unless one covers something that was drawn
   after it. These levels come from paint order and overlap. There are at most 3
   per drawing; glass beyond that sees what the last stop has.
+
+- Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
+  as large as the group with its shadow.
 
 To add an effect, add a field to `Effects`, pass it on in `GroupParams`, and use
 it in `group.wgsl`.

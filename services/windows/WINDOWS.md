@@ -22,6 +22,7 @@ other object:
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `decorations=none`          | The app draws the frame itself                             |
+| `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 
 ## Sizes

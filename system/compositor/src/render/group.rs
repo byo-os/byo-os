@@ -70,6 +70,48 @@ pub struct Effects {
     pub refraction: f32,
     /// How wide that edge is.
     pub bevel: f32,
+    /// The shadow of what is drawn, whatever shape it has.
+    pub drop_shadow: Option<DropShadow>,
+    /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
+    pub outlines: Outlines,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct DropShadow {
+    pub offset: Vec2,
+    /// Standard deviation.
+    pub blur: f32,
+    pub color: Color,
+}
+
+/// Lines that take no space.
+#[derive(Clone, Copy, Debug, Default, PartialEq)]
+pub struct Outlines {
+    pub outer: Option<Line>,
+    pub inner: Option<Line>,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct Line {
+    pub width: Width,
+    pub color: Color,
+}
+
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub enum Width {
+    Px(f32),
+    /// One pixel of the screen, whatever its scale.
+    Hairline,
+}
+
+impl Width {
+    /// In physical pixels.
+    fn physical(self, scale: f32) -> f32 {
+        match self {
+            Self::Px(px) => px * scale,
+            Self::Hairline => 1.0,
+        }
+    }
 }
 
 impl Default for Effects {
@@ -80,6 +122,8 @@ impl Default for Effects {
             backdrop_saturate: 1.0,
             refraction: 0.0,
             bevel: 16.0,
+            drop_shadow: None,
+            outlines: Outlines::default(),
         }
     }
 }
@@ -91,9 +135,29 @@ impl Effects {
     }
 
     fn needs_group(&self) -> bool {
-        self.opacity < 1.0 || self.has_backdrop()
+        self.opacity < 1.0 || self.has_backdrop() || self.drop_shadow.is_some()
+    }
+
+    /// Where the shadow of something is, with its blurred edge.
+    fn shadow_rect(&self, of: Rect, scale: f32) -> Option<Rect> {
+        let shadow = self.drop_shadow.filter(|_| !of.is_empty())?;
+        let offset = shadow.offset * scale;
+        let rect = of.inflate(shadow.blur * scale * SHADOW_REACH);
+        Some(Rect::from_corners(rect.min + offset, rect.max + offset))
+    }
+
+    /// What is drawn for something, with its shadow and outline.
+    fn drawn_rect(&self, of: Rect, scale: f32) -> Rect {
+        let Some(shadow) = self.shadow_rect(of, scale) else {
+            return of;
+        };
+        let line = self.outlines.outer.map_or(0.0, |l| l.width.physical(scale));
+        of.inflate(line.ceil()).union(shadow)
     }
 }
+
+/// Beyond this many standard deviations, one can't see a shadow. As in `blur.wgsl`.
+const SHADOW_REACH: f32 = 2.5;
 
 /// A layer that takes part in the layout of what it is in. It always has a group.
 #[derive(Component)]
@@ -138,6 +202,18 @@ pub struct Backdrop {
     pub level: usize,
 }
 
+/// On a stand-in: the content of the group has to be blurred for its shadow.
+#[derive(Component, Clone, PartialEq)]
+pub struct ShadowBlur {
+    pub image: Handle<Image>,
+    pub content: Handle<Image>,
+    /// What of the content to blur into the image, in physical pixels of the content. It
+    /// reaches beyond it.
+    pub region: Rect,
+    /// Standard deviation in physical pixels.
+    pub blur: f32,
+}
+
 /// Puts a group into the drawing of its parent.
 #[derive(Asset, TypePath, AsBindGroup, Clone)]
 pub struct GroupMaterial {
@@ -149,15 +225,27 @@ pub struct GroupMaterial {
     #[texture(3)]
     #[sampler(4)]
     backdrop: Option<Handle<Image>>,
+    #[texture(5)]
+    #[sampler(6)]
+    shadow: Option<Handle<Image>>,
 }
 
 /// All in physical pixels of the window. The same as in `group.wgsl`.
 #[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
 struct GroupParams {
+    /// What the stand-in covers.
+    quad: Vec4,
     /// The texture's position and size.
     content: Vec4,
     /// The same for the backdrop.
     backdrop: Vec4,
+    /// The same for the shadow, where it is drawn.
+    shadow: Vec4,
+    shadow_color: Vec4,
+    /// The colors of lines, and how wide they are.
+    outer: Vec4,
+    inner: Vec4,
+    line_widths: Vec2,
     /// From the window to coordinates that have the node's center at 0.
     to_node: Vec4,
     to_node_offset: Vec2,
@@ -241,6 +329,7 @@ pub fn update_groups(
             params: GroupParams::default(),
             content: image.clone(),
             backdrop: None,
+            shadow: None,
         });
         let stand_in = commands
             .spawn((
@@ -332,7 +421,7 @@ pub fn arrange_groups(
             &ComputedStackIndex,
             &InheritedVisibility,
             Option<&CalculatedClip>,
-            Option<&BoxShadow>,
+            (Option<&BoxShadow>, Option<&Outline>),
             Option<&BackgroundColor>,
             Option<&BorderColor>,
             Has<Text>,
@@ -354,6 +443,7 @@ pub fn arrange_groups(
             &mut ComputedUiTargetCamera,
             Option<&CalculatedClip>,
             Option<&Backdrop>,
+            Option<&ShadowBlur>,
         ),
         Without<Node>,
     >,
@@ -400,8 +490,18 @@ pub fn arrange_groups(
         if let Ok(mut target) = targets.get_mut(entity) {
             target.set_if_neq(target_camera(camera));
         }
-        if let Ok((node, transform, index, visible, clip, shadow, color, border, text, image)) =
-            nodes.get(entity)
+        if let Ok((
+            node,
+            transform,
+            index,
+            visible,
+            clip,
+            (shadow, outline),
+            color,
+            border,
+            text,
+            image,
+        )) = nodes.get(entity)
             && visible.get()
             && !node.is_empty()
         {
@@ -409,10 +509,13 @@ pub fn arrange_groups(
                 || image
                 || color.is_some_and(|c| !c.is_fully_transparent())
                 || border.is_some_and(|c| !c.is_fully_transparent())
+                || outline.is_some()
                 || shadow.is_some_and(|s| !s.is_empty());
             let is_glass = groups.get(entity).is_ok_and(|(_, e, _)| e.has_backdrop());
             if draws || is_glass {
                 let extra = shadow.map_or(0.0, |s| shadow_extent(s, node));
+                let line = node.outline_width() + node.outline_offset();
+                let extra = extra.max(line);
                 let rect = clipped(aabb(transform, node.size / 2.0 + extra), clip);
                 if let Some(group) = inside {
                     found[group].bounds = found[group].bounds.union(rect);
@@ -436,7 +539,12 @@ pub fn arrange_groups(
         .map(|(i, g)| (g.camera, i))
         .collect();
     for i in (0..found.len()).rev() {
-        let bounds = found[i].bounds;
+        let mut bounds = found[i].bounds;
+        if let (Ok((_, effects, _)), Ok(info)) =
+            (groups.get(found[i].entity), infos.get(found[i].entity))
+        {
+            bounds = effects.drawn_rect(bounds, info.scale_factor());
+        }
         let index = nodes.get(found[i].entity).map_or(0, |n| n.2.0);
         drawn
             .entry(found[i].parent_camera)
@@ -476,14 +584,24 @@ pub fn arrange_groups(
         let Ok((mut camera, mut target, mut origin)) = cameras.get_mut(group.camera) else {
             continue;
         };
-        let Ok((mut size, mut place, mut z, mut visible, mut parent, old_clip, old_backdrop)) =
-            stand_ins.get_mut(group.stand_in)
+        let Ok((
+            mut size,
+            mut place,
+            mut z,
+            mut visible,
+            mut parent,
+            old_clip,
+            old_backdrop,
+            old_shadow,
+        )) = stand_ins.get_mut(group.stand_in)
         else {
             continue;
         };
 
         let screen = Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2());
-        let bounds = arrangement.bounds.intersect(screen);
+        // What isn't on the screen can have a shadow that is.
+        let nearby = effects.drawn_rect(screen, info.scale_factor());
+        let bounds = arrangement.bounds.intersect(nearby.union(screen));
         let is_visible = !bounds.is_empty();
         visible.set_if_neq(if is_visible {
             InheritedVisibility::VISIBLE
@@ -496,6 +614,9 @@ pub fn arrange_groups(
         if !is_visible {
             if old_backdrop.is_some() {
                 commands.entity(group.stand_in).remove::<Backdrop>();
+            }
+            if old_shadow.is_some() {
+                commands.entity(group.stand_in).remove::<ShadowBlur>();
             }
             continue;
         }
@@ -545,10 +666,12 @@ pub fn arrange_groups(
         }
         origin.set_if_neq(GroupOrigin(region.min));
 
-        if size.size != region.size() {
-            size.size = region.size();
+        let quad = effects.drawn_rect(bounds, scale).union(region);
+        let quad = Rect::from_corners(quad.min.floor(), quad.max.ceil());
+        if size.size != quad.size() {
+            size.size = quad.size();
         }
-        place.set_if_neq(UiGlobalTransform::from_translation(region.center()));
+        place.set_if_neq(UiGlobalTransform::from_translation(quad.center()));
         z.set_if_neq(ComputedStackIndex(index.0));
         parent.set_if_neq(target_camera(arrangement.parent_camera));
         // The content is clipped already, but not what is seen through it.
@@ -593,11 +716,55 @@ pub fn arrange_groups(
             commands.entity(group.stand_in).remove::<Backdrop>();
         }
 
+        let mut shadow = None;
+        let mut new_shadow = false;
+        let shadow_rect = effects.shadow_rect(bounds, scale);
+        if let (Some(drop), Some(rect)) = (effects.drop_shadow, shadow_rect) {
+            let blur = drop.blur * scale;
+            let step = blur_step(blur);
+            let at = texture_region(rect, step);
+            let image = match old_shadow {
+                Some(old) => old.image.clone(),
+                None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
+            };
+            new_shadow = resize(
+                &mut images,
+                &image,
+                (at.size() / step).as_uvec2(),
+                TextureFormat::Rgba16Float,
+            );
+            let to_content = -drop.offset * scale - region.min;
+            let new = ShadowBlur {
+                image: image.clone(),
+                content: group.image.clone(),
+                region: Rect::from_corners(at.min + to_content, at.max + to_content),
+                blur,
+            };
+            if old_shadow != Some(&new) {
+                commands.entity(group.stand_in).insert(new);
+            }
+            shadow = Some((image, at, drop.color));
+        } else if old_shadow.is_some() {
+            commands.entity(group.stand_in).remove::<ShadowBlur>();
+        }
+        let is_shaped = shadow.is_some();
+        let line = |line: Option<Line>| match line.filter(|_| is_shaped) {
+            Some(line) => (as_linear(line.color), line.width.physical(scale)),
+            None => (Vec4::ZERO, 0.0),
+        };
+        let (outer, inner) = (line(effects.outlines.outer), line(effects.outlines.inner));
+
         let to_node = transform.try_inverse().unwrap_or_default();
         let as_vec4 = |r: Rect| r.min.extend(r.width()).extend(r.height());
         let radius = node.border_radius;
         let params = GroupParams {
+            quad: as_vec4(quad),
             content: as_vec4(region),
+            shadow: shadow.as_ref().map_or(Vec4::ONE, |s| as_vec4(s.1)),
+            shadow_color: shadow.as_ref().map_or(Vec4::ZERO, |s| as_linear(s.2)),
+            outer: outer.0,
+            inner: inner.0,
+            line_widths: Vec2::new(outer.1, inner.1),
             backdrop: backdrop.as_ref().map_or(Vec4::ONE, |b| as_vec4(b.region)),
             to_node: Vec4::from_array(to_node.matrix2.to_cols_array()),
             to_node_offset: to_node.translation,
@@ -616,11 +783,51 @@ pub fn arrange_groups(
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);
-        if (recreated || new_backdrop || old.is_none_or(|m| m.params != params))
+        if (recreated || new_backdrop || new_shadow || old.is_none_or(|m| m.params != params))
             && let Some(mut material) = materials.get_mut(&group.material)
         {
             material.params = params;
             material.backdrop = backdrop.map(|b| b.image);
+            material.shadow = shadow.map(|s| s.0);
+        }
+    }
+}
+
+fn as_linear(color: Color) -> Vec4 {
+    color.to_linear().to_vec4()
+}
+
+/// PostUpdate system: outlines of nodes, unless they follow the shape of a group. This runs
+/// before layout.
+pub fn update_outlines(
+    mut commands: Commands,
+    nodes: Query<(
+        Entity,
+        &Effects,
+        &ComputedUiRenderTargetInfo,
+        Option<&Outline>,
+    )>,
+) {
+    for (entity, effects, info, old) in &nodes {
+        let outlines = effects.outlines;
+        let new = if effects.drop_shadow.is_some() {
+            None
+        } else if let Some(line) = outlines.outer {
+            Some((line, 0.0))
+        } else {
+            outlines.inner.map(|line| (line, -1.0))
+        };
+        // Bevy multiplies lengths by the scale.
+        let scale = info.scale_factor().max(0.01);
+        let new = new.map(|(line, offset)| {
+            let width = line.width.physical(scale) / scale;
+            Outline::new(Val::Px(width), Val::Px(offset * width), line.color)
+        });
+        if old != new.as_ref() {
+            match new {
+                Some(outline) => commands.entity(entity).insert(outline),
+                None => commands.entity(entity).remove::<Outline>(),
+            };
         }
     }
 }

@@ -5,6 +5,8 @@
 //! what is drawn already. [`ui_pass`] replaces that. It interrupts the pass where
 //! the first glass of a level comes, blurs what is there into the textures of all
 //! glass of that level, and goes on. UI without glass is drawn as before.
+//!
+//! Shadows of groups are blurred the same way, but from what is in the group, before the pass.
 
 use bevy::asset::{embedded_asset, load_embedded_asset};
 use bevy::core_pipeline::FullscreenShader;
@@ -24,7 +26,7 @@ use bevy::render::{Extract, ExtractSchedule, Render, RenderApp, RenderStartup, R
 use bevy::ui::ComputedUiTargetCamera;
 use bevy::ui_render::{TransparentUi, UiCameraView, UiMaterialPlugin, UiViewTarget};
 
-use super::group::{Backdrop, GroupMaterial, GroupOrigin, blur_step};
+use super::group::{Backdrop, GroupMaterial, GroupOrigin, ShadowBlur, blur_step};
 
 pub struct GroupPlugin;
 
@@ -40,8 +42,12 @@ impl Plugin for GroupPlugin {
         render_app
             .init_resource::<Origins>()
             .init_resource::<Backdrops>()
+            .init_resource::<Shadows>()
             .add_systems(RenderStartup, init_blur_pipeline)
-            .add_systems(ExtractSchedule, (extract_origins, extract_backdrops))
+            .add_systems(
+                ExtractSchedule,
+                (extract_origins, extract_backdrops, extract_shadows),
+            )
             .add_systems(
                 Render,
                 (
@@ -112,6 +118,32 @@ struct BackdropRender {
     prepared: Option<PreparedBlur>,
 }
 
+/// The shadows to blur.
+#[derive(Resource, Default)]
+struct Shadows(Vec<ShadowRender>);
+
+struct ShadowRender {
+    shadow: ShadowBlur,
+    /// The camera that draws it.
+    target: MainEntity,
+    prepared: Option<PreparedBlur>,
+}
+
+fn extract_shadows(
+    mut shadows: ResMut<Shadows>,
+    stand_ins: Extract<Query<(&ShadowBlur, &ComputedUiTargetCamera, &InheritedVisibility)>>,
+) {
+    shadows.0.clear();
+    let visible = stand_ins.iter().filter(|(.., visible)| visible.get());
+    shadows.0.extend(visible.filter_map(|(shadow, target, _)| {
+        Some(ShadowRender {
+            shadow: shadow.clone(),
+            target: target.get()?.into(),
+            prepared: None,
+        })
+    }));
+}
+
 struct PreparedBlur {
     /// Uniforms of the horizontal and the vertical pass.
     uniforms: [Buffer; 2],
@@ -145,7 +177,8 @@ struct BlurParams {
     direction: Vec2,
     /// Standard deviation in pixels of the source.
     sigma: f32,
-    padding: f32,
+    /// 1 if there is nothing around the source, instead of more of its edge.
+    is_alone: f32,
 }
 
 const BLUR_FORMAT: TextureFormat = TextureFormat::Rgba16Float;
@@ -204,37 +237,30 @@ fn init_blur_pipeline(
 
 fn prepare_blurs(
     mut backdrops: ResMut<Backdrops>,
+    mut shadows: ResMut<Shadows>,
     origins: Res<Origins>,
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
     mut textures: ResMut<TextureCache>,
 ) {
-    for render in backdrops.0.values_mut() {
-        let Backdrop { region, blur, .. } = render.backdrop;
-        // The texture of what is behind begins at its own place.
-        let origin = origins.0.get(&render.target).copied().unwrap_or_default();
-        let source = region.min - origin;
+    let mut prepare = |region: Rect, blur: f32, is_alone: bool| {
         let step = blur_step(blur);
         // Only the first pass reduces the width, and only the second the height.
         let between = Vec2::new(region.width() / step, region.height());
-        let uniform = |params: BlurParams| {
-            let mut buffer = UniformBuffer::from(params);
+        let uniform = |region: Vec4, direction: Vec2| {
+            let mut buffer = UniformBuffer::from(BlurParams {
+                region,
+                direction,
+                sigma: blur,
+                is_alone: is_alone.into(),
+            });
             buffer.write_buffer(&device, &queue);
             buffer.buffer().expect("just written").clone()
         };
+        let source = region.min.extend(region.width()).extend(region.height());
         let uniforms = [
-            uniform(BlurParams {
-                region: source.extend(region.width()).extend(region.height()),
-                direction: Vec2::X,
-                sigma: blur,
-                padding: 0.0,
-            }),
-            uniform(BlurParams {
-                region: Vec4::new(0.0, 0.0, between.x, between.y),
-                direction: Vec2::Y,
-                sigma: blur,
-                padding: 0.0,
-            }),
+            uniform(source, Vec2::X),
+            uniform(Vec4::new(0.0, 0.0, between.x, between.y), Vec2::Y),
         ];
         let size = between.as_uvec2().max(UVec2::ONE);
         let between = textures.get(
@@ -254,7 +280,17 @@ fn prepare_blurs(
                 view_formats: &[],
             },
         );
-        render.prepared = Some(PreparedBlur { uniforms, between });
+        PreparedBlur { uniforms, between }
+    };
+    for render in backdrops.0.values_mut() {
+        let Backdrop { region, blur, .. } = render.backdrop;
+        // The texture of what is behind begins at its own place.
+        let origin = origins.0.get(&render.target).copied().unwrap_or_default();
+        let region = Rect::from_corners(region.min - origin, region.max - origin);
+        render.prepared = Some(prepare(region, blur, false));
+    }
+    for render in &mut shadows.0 {
+        render.prepared = Some(prepare(render.shadow.region, render.shadow.blur, true));
     }
 }
 
@@ -267,6 +303,7 @@ fn ui_pass(
     targets: Query<(&ViewTarget, &ExtractedCamera)>,
     phases: Res<ViewSortedRenderPhases<TransparentUi>>,
     backdrops: Res<Backdrops>,
+    shadows: Res<Shadows>,
     images: Res<RenderAssets<GpuImage>>,
     blur: Res<BlurPipeline>,
     pipelines: Res<PipelineCache>,
@@ -302,6 +339,22 @@ fn ui_pass(
         }
     }
 
+    if let Some(pipeline) = pipelines.get_render_pipeline(blur.pipeline) {
+        let camera = view.retained_view_entity.main_entity;
+        for render in shadows.0.iter().filter(|s| s.target == camera) {
+            if let (Some(prepared), Some(content), Some(image)) = (
+                &render.prepared,
+                images.get(&render.shadow.content),
+                images.get(&render.shadow.image),
+            ) {
+                let (source, output) = (&content.texture_view, &image.texture_view);
+                draw_blur(
+                    &mut ctx, &pipelines, &blur, pipeline, prepared, source, output,
+                );
+            }
+        }
+    }
+
     let end = (phase.items.len(), Vec::new());
     let mut from = 0;
     for (to, glass) in breaks.iter().chain([&end]) {
@@ -331,38 +384,51 @@ fn ui_pass(
             else {
                 continue;
             };
-            let between = &prepared.between.default_view;
-            let passes = [
-                (target.main_texture_view(), between),
-                (between, &image.texture_view),
-            ];
-            for ((source, output), uniform) in passes.into_iter().zip(&prepared.uniforms) {
-                let bind_group = ctx.render_device().create_bind_group(
-                    "byo_blur",
-                    &pipelines.get_bind_group_layout(&blur.layout),
-                    &BindGroupEntries::sequential((
-                        source,
-                        &blur.sampler,
-                        uniform.as_entire_binding(),
-                    )),
-                );
-                let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
-                    label: Some("byo_blur"),
-                    color_attachments: &[Some(RenderPassColorAttachment {
-                        view: output,
-                        depth_slice: None,
-                        resolve_target: None,
-                        ops: Operations::default(),
-                    })],
-                    depth_stencil_attachment: None,
-                    timestamp_writes: None,
-                    occlusion_query_set: None,
-                    multiview_mask: None,
-                });
-                pass.set_render_pipeline(pipeline);
-                pass.set_bind_group(0, &bind_group, &[]);
-                pass.draw(0..3, 0..1);
-            }
+            draw_blur(
+                &mut ctx,
+                &pipelines,
+                &blur,
+                pipeline,
+                prepared,
+                target.main_texture_view(),
+                &image.texture_view,
+            );
         }
+    }
+}
+
+fn draw_blur(
+    ctx: &mut RenderContext,
+    pipelines: &PipelineCache,
+    blur: &BlurPipeline,
+    pipeline: &RenderPipeline,
+    prepared: &PreparedBlur,
+    source: &TextureView,
+    output: &TextureView,
+) {
+    let between = &prepared.between.default_view;
+    let passes = [(source, between), (between, output)];
+    for ((source, output), uniform) in passes.into_iter().zip(&prepared.uniforms) {
+        let bind_group = ctx.render_device().create_bind_group(
+            "byo_blur",
+            &pipelines.get_bind_group_layout(&blur.layout),
+            &BindGroupEntries::sequential((source, &blur.sampler, uniform.as_entire_binding())),
+        );
+        let mut pass = ctx.begin_tracked_render_pass(RenderPassDescriptor {
+            label: Some("byo_blur"),
+            color_attachments: &[Some(RenderPassColorAttachment {
+                view: output,
+                depth_slice: None,
+                resolve_target: None,
+                ops: Operations::default(),
+            })],
+            depth_stencil_attachment: None,
+            timestamp_writes: None,
+            occlusion_query_set: None,
+            multiview_mask: None,
+        });
+        pass.set_render_pipeline(pipeline);
+        pass.set_bind_group(0, &bind_group, &[]);
+        pass.draw(0..3, 0..1);
     }
 }
