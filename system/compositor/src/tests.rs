@@ -4,9 +4,11 @@ use std::fmt::Write;
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
+use bevy::input::ButtonState;
+use bevy::input::mouse::MouseButtonInput;
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
-use bevy::window::RequestRedraw;
+use bevy::window::{CursorMoved, PrimaryWindow, RequestRedraw, WindowEvent};
 use byo_orchestrator::process::ProcessId;
 use byo_orchestrator::state::{Author, Changes, ObjectTree};
 use byo_orchestrator::view::View;
@@ -41,12 +43,21 @@ impl Output {
     }
 }
 
+impl Output {
+    /// Take what is there, if anything.
+    fn take_now(&self) -> String {
+        std::thread::sleep(Duration::from_millis(20));
+        String::from_utf8(std::mem::take(&mut *self.0.lock().unwrap())).unwrap()
+    }
+}
+
 fn app_with_output() -> (App, Output) {
     let (emitter, output) = io::StdoutEmitter::to_buffer();
     (app_with_emitter(emitter), Output(output))
 }
 
 fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
+    let captures = events::engine::CaptureState::default();
     let mut app = App::new();
     app.add_plugins((
         MinimalPlugins,
@@ -79,7 +90,8 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         )))
         .insert_resource(plugin::WorldScale(0.001))
         .insert_resource(emitter.clone())
-        .insert_resource(events::engine::spawn_engine(emitter, default()))
+        .insert_resource(events::engine::spawn_engine(emitter, captures.clone()))
+        .insert_resource(captures)
         .init_resource::<IdMap>()
         .init_resource::<KittyGfxImageStore>()
         .init_resource::<io::DeferredTtyEvents>()
@@ -89,6 +101,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_plugins((measure::MeasurePlugin, scroll_message::ScrollMessagePlugin))
         .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
     plugin::add_object_systems(&mut app);
+    plugin::add_pointer_events(&mut app);
     app.world_mut().spawn((
         Camera2d,
         Camera {
@@ -182,6 +195,122 @@ fn measure_answers_with_the_layout_of_this_frame() {
     );
     assert!(out.contains(".measure 1 error="), "{out}");
     assert!(out.contains(".measure 2 width=640.0 height=480.0"), "{out}");
+}
+
+/// Move the mouse, and press or release a button, as the window would report it.
+fn mouse(app: &mut App, x: f32, y: f32, button: Option<(MouseButton, ButtonState)>) {
+    let world = app.world_mut();
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .unwrap();
+    let moved = CursorMoved {
+        window,
+        position: Vec2::new(x, y),
+        delta: None,
+    };
+    world.write_message(WindowEvent::from(moved.clone()));
+    world.write_message(moved);
+    if let Some((button, state)) = button {
+        let input = MouseButtonInput {
+            button,
+            state,
+            window,
+        };
+        world.write_message(WindowEvent::from(input));
+        world.write_message(input);
+    }
+    app.update();
+    // Events that depend on what is under the pointer come a frame later.
+    app.update();
+}
+
+/// Acknowledge all events that were sent, until there are no more. Returns their
+/// kind, target and position.
+fn answer(app: &mut App, output: &Output, ack: &str) -> Vec<String> {
+    let mut events = Vec::new();
+    loop {
+        let sent = output.take_now();
+        if sent.is_empty() {
+            app.update();
+            return events;
+        }
+        for event in sent.split('!').skip(1) {
+            let words: Vec<&str> = event.split_whitespace().collect();
+            let x = words.iter().find(|w| w.starts_with("x="));
+            let x = x.map_or("", |x| x.trim_end_matches(".0"));
+            events.push(format!("{} {} {x}", words[0], words[2]));
+            queue(app, &format!("!ack {} {} {ack}", words[0], words[1]));
+            app.update();
+        }
+    }
+}
+
+#[test]
+fn captured_pointer() {
+    const LEFT: MouseButton = MouseButton::Left;
+    const RIGHT: MouseButton = MouseButton::Right;
+    use ButtonState::{Pressed, Released};
+
+    let (mut app, output) = app_with_output();
+    let kinds = "pointerdown, pointermove, pointerup, pointerenter, pointerleave";
+    send(
+        &mut app,
+        &format!(
+            "+view p class=flex {{
+                +view a width=100 height=100 events=\"{kinds}\"
+                +view b width=100 height=100 events=\"{kinds}\"
+            }}"
+        ),
+    );
+    let mut step = |x, button, ack: &str| {
+        mouse(&mut app, x, 50.0, button);
+        answer(&mut app, &output, ack)
+    };
+    let handled = "handled=true";
+    assert_eq!(
+        step(50.0, None, handled),
+        ["pointerenter a x=50", "pointermove a x=50"]
+    );
+    let sent = step(50.0, Some((LEFT, Pressed)), "handled=true capture=true");
+    assert!(sent.contains(&"pointerdown a x=50".into()), "{sent:?}");
+
+    // Over another object, and outside the window
+    assert_eq!(step(150.0, None, handled), ["pointermove a x=150"]);
+    assert_eq!(step(-30.0, None, handled), ["pointermove a x=-30"]);
+
+    // It lasts until all buttons are up.
+    let sent = step(-31.0, Some((RIGHT, Pressed)), handled);
+    assert_eq!(sent, ["pointermove a x=-31", "pointerdown a x=-31"]);
+    let sent = step(-32.0, Some((LEFT, Released)), handled);
+    assert_eq!(sent, ["pointermove a x=-32", "pointerup a x=-32"]);
+    assert_eq!(step(150.0, None, handled), ["pointermove a x=150"]);
+    let sent = step(151.0, Some((RIGHT, Released)), handled);
+    assert!(sent.contains(&"pointerup a x=151".into()), "{sent:?}");
+    let sent = step(152.0, None, handled);
+    assert!(sent.contains(&"pointermove b x=52".into()), "{sent:?}");
+}
+
+/// The app may only get to ask for the pointer once it is released.
+#[test]
+fn capture_that_came_too_late() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a width=100 height=100 events=\"pointerdown, pointermove\"",
+    );
+    mouse(&mut app, 50.0, 50.0, None);
+    answer(&mut app, &output, "handled=true");
+    let left = MouseButton::Left;
+    mouse(&mut app, 50.0, 50.0, Some((left, ButtonState::Pressed)));
+    mouse(&mut app, 50.0, 50.0, Some((left, ButtonState::Released)));
+    answer(&mut app, &output, "handled=true capture=true");
+    for _ in 0..5 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let captures = app.world().resource::<events::engine::CaptureState>();
+    assert_eq!(captures.snapshot(), []);
 }
 
 #[test]
@@ -550,10 +679,7 @@ fn removed_props_are_reset() {
     assert_eq!(get::<Node>(&app, "v").flex_direction, default());
     assert_eq!(get::<Text>(&app, "t").0, "");
     assert_eq!(get::<TextColor>(&app, "t").0, TextColor::default().0);
-    assert_eq!(
-        get::<TextFont>(&app, "t").font_size,
-        TextFont::default().font_size
-    );
+    assert_eq!(get::<TextFont>(&app, "t").font_size, FontSize::Px(20.0));
     assert_eq!(get::<TextLayout>(&app, "t").justify, default());
 
     let layer = get::<LayerRender>(&app, "l");
@@ -574,6 +700,63 @@ fn removed_props_are_reset() {
     assert_eq!(material.metallic, StandardMaterial::default().metallic);
     assert_eq!(material.base_color, Color::WHITE);
     assert!(material.base_color_texture.is_some());
+}
+
+#[test]
+fn corners_are_round() {
+    let mut app = app();
+    send(&mut app, "+view v width=50 height=50 border-radius=8");
+    let radius = get::<ComputedNode>(&app, "v").border_radius;
+    assert_eq!(radius.top_left, Vec2::splat(8.0));
+}
+
+#[test]
+fn background_images_dont_affect_layout() {
+    let mut app = app();
+    let sizes = |app: &App| ["a", "b", "c"].map(|id| size(app, id));
+    let view = |image: &str| {
+        format!(
+            "+view p class=\"flex flex-col\" width=500 height=400 {{
+                +view a width=300 height=300 class=p-4 {image}
+                +view b width=300 height=300 {image} background-image-repeat=tile
+                +view c {image}
+            }}"
+        )
+    };
+    send(&mut app, &view(""));
+    let without = sizes(&app);
+    assert!(without[0].y < 300.0);
+    graphics(&mut app, "a=t,f=32,s=2,v=1,i=7,q=2;AAAAAAAAAAA=");
+    send(&mut app, &view("background-image=\"$img(7)\""));
+    app.update();
+    assert!(has::<ImageNode>(&app, "c"));
+    assert_eq!(sizes(&app), without);
+}
+
+#[test]
+fn roots_dont_grow_with_their_content() {
+    let mut app = app();
+    let window = |app: &App| get::<ComputedUiRenderTargetInfo>(app, "r").physical_size();
+    let root = "+view r class=\"flex flex-col w-full h-full\" {
+        +view a width=9000 height=900 class=shrink-0
+    }";
+    send(&mut app, root);
+    assert_eq!(size(&app, "r"), window(&app).as_vec2());
+    // Inside something else, the usual minimum applies.
+    send(
+        &mut app,
+        "+view p class=flex width=100 height=100 { +view r }",
+    );
+    assert_eq!(get::<Node>(&app, "r").min_width, Val::Auto);
+    send(&mut app, "-view r +view q min-width=50");
+    assert_eq!(get::<Node>(&app, "q").min_width, Val::Px(50.0));
+    assert_eq!(get::<Node>(&app, "q").min_height, Val::ZERO);
+    // A view in a window isn't in a UI node either.
+    send(
+        &mut app,
+        "+window w width=300 height=200 { +view in-window class=\"w-full h-full\" }",
+    );
+    assert_eq!(get::<Node>(&app, "in-window").min_width, Val::ZERO);
 }
 
 #[test]

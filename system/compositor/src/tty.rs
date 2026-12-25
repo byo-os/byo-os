@@ -587,11 +587,11 @@ fn spawn_runs(
                 .id();
 
             let mut text_font = TextFont {
-                font_size: font.size,
+                font_size: FontSize::Px(font.size),
                 ..default()
             };
             if let Some(handle) = &font.handle {
-                text_font.font = handle.clone();
+                text_font.font = handle.clone().into();
             }
 
             let text_entity = commands
@@ -600,7 +600,7 @@ fn spawn_runs(
                     text_font,
                     TextColor(run.fg_color),
                     // Rounding must not make the end of a run wrap.
-                    TextLayout::new_with_no_wrap(),
+                    TextLayout::no_wrap(),
                     Pickable::IGNORE,
                     ChildOf(cell_entity),
                 ))

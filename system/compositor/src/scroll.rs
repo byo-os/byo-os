@@ -630,9 +630,9 @@ use crate::events::config::EventSubscriptions;
 use crate::events::engine::{EngineHandle, EngineInput, PointerData, PointerEvent, SpineNode};
 use crate::events::observers::{compute_element_size, find_scroll_event_target};
 use crate::id_map::IdMap;
+use bevy::input::{mouse::MouseWheel, touch::TouchPhase};
 use bevy::ui::ScrollPosition;
 use bevy::window::RequestRedraw;
-use bevy::winit::RawWinitWindowEvent;
 use byo::protocol::EventKind;
 
 /// ECS component that tracks the current overscroll visual offset for an entity.
@@ -756,7 +756,7 @@ pub fn tick_scroll_physics(
     }
 }
 
-/// System that reads raw winit events to track scroll gesture phase.
+/// System that tracks the phase of scroll gestures.
 ///
 /// On macOS, a trackpad scroll produces two TouchPhase cycles:
 ///   Started→Moved→Ended (user input) then Started→Moved→Ended (native momentum)
@@ -765,20 +765,14 @@ pub fn tick_scroll_physics(
 /// 1. Know when the finger is held (suppress spring snapback)
 /// 2. Detect native momentum (filter it out, use our own synthetic momentum)
 pub fn track_scroll_touch_phase(
-    mut raw_events: MessageReader<RawWinitWindowEvent>,
+    mut events: MessageReader<MouseWheel>,
     mut physics: ResMut<ScrollPhysics>,
 ) {
-    use winit::event::WindowEvent;
-
-    for raw in raw_events.read() {
-        if let WindowEvent::MouseWheel { phase, .. } = &raw.event {
-            match phase {
-                winit::event::TouchPhase::Started => physics.on_gesture_started(),
-                winit::event::TouchPhase::Moved => physics.on_gesture_moved(),
-                winit::event::TouchPhase::Ended | winit::event::TouchPhase::Cancelled => {
-                    physics.on_gesture_ended();
-                }
-            }
+    for event in events.read() {
+        match event.phase {
+            TouchPhase::Started => physics.on_gesture_started(),
+            TouchPhase::Moved => physics.on_gesture_moved(),
+            TouchPhase::Ended | TouchPhase::Canceled => physics.on_gesture_ended(),
         }
     }
 }

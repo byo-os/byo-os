@@ -168,7 +168,7 @@ impl FontStore {
             return Some(*width);
         }
         let data = &fonts.get(font)?.data;
-        let face = ttf_parser::Face::parse(data, 0).ok()?;
+        let face = ttf_parser::Face::parse(data.as_ref(), 0).ok()?;
         let advance = face.glyph_hor_advance(face.glyph_index('0')?)?;
         let width = f32::from(advance) / f32::from(face.units_per_em());
         if width <= 0.0 {

@@ -150,6 +150,18 @@ impl NodeStyleItem<'_, '_> {
         let node = &mut *self.node;
         match value {
             AnimatableValue::Val(v) => {
+                let radius = &mut node.border_radius;
+                let corner = match prop {
+                    P::BorderRadiusTopLeft => Some(&mut radius.top_left),
+                    P::BorderRadiusTopRight => Some(&mut radius.top_right),
+                    P::BorderRadiusBottomRight => Some(&mut radius.bottom_right),
+                    P::BorderRadiusBottomLeft => Some(&mut radius.bottom_left),
+                    _ => None,
+                };
+                if let Some(corner) = corner {
+                    *corner = CornerRadius::from(*v);
+                    return;
+                }
                 let field = match prop {
                     P::Width => &mut node.width,
                     P::Height => &mut node.height,
@@ -169,10 +181,6 @@ impl NodeStyleItem<'_, '_> {
                     P::BorderWidthRight => &mut node.border.right,
                     P::BorderWidthBottom => &mut node.border.bottom,
                     P::BorderWidthLeft => &mut node.border.left,
-                    P::BorderRadiusTopLeft => &mut node.border_radius.top_left,
-                    P::BorderRadiusTopRight => &mut node.border_radius.top_right,
-                    P::BorderRadiusBottomRight => &mut node.border_radius.bottom_right,
-                    P::BorderRadiusBottomLeft => &mut node.border_radius.bottom_left,
                     P::ColumnGap => &mut node.column_gap,
                     P::RowGap => &mut node.row_gap,
                     P::Left => &mut node.left,
@@ -236,10 +244,10 @@ fn node_values(r: &ViewProps) -> Values {
         (P::BorderWidthRight, border.right),
         (P::BorderWidthBottom, border.bottom),
         (P::BorderWidthLeft, border.left),
-        (P::BorderRadiusTopLeft, radius.top_left),
-        (P::BorderRadiusTopRight, radius.top_right),
-        (P::BorderRadiusBottomRight, radius.bottom_right),
-        (P::BorderRadiusBottomLeft, radius.bottom_left),
+        (P::BorderRadiusTopLeft, radius.top_left.x),
+        (P::BorderRadiusTopRight, radius.top_right.x),
+        (P::BorderRadiusBottomRight, radius.bottom_right.x),
+        (P::BorderRadiusBottomLeft, radius.bottom_left.x),
         (P::ColumnGap, gap(&r.column_gap, d.column_gap)),
         (P::RowGap, gap(&r.row_gap, d.row_gap)),
         (P::Left, val(&r.left, d.left)),
@@ -523,7 +531,8 @@ fn background_image(
             stretch_value: 1.0 / image_scale,
         }
     } else {
-        NodeImageMode::Auto
+        // Not `Auto`: a background doesn't affect the layout.
+        NodeImageMode::Stretch
     };
     Some((image, mode))
 }
@@ -547,6 +556,7 @@ pub fn reconcile_view_images(
                     commands.entity(entity).insert(ImageNode {
                         image,
                         image_mode,
+                        visual_box: VisualBox::BorderBox,
                         ..default()
                     });
                 }
@@ -558,6 +568,9 @@ pub fn reconcile_view_images(
         }
     }
 }
+
+/// Size of text that doesn't say otherwise.
+const DEFAULT_FONT_SIZE: f32 = 20.0;
 
 /// Limit a font size to what can be laid out and drawn. Glyphs are cached in
 /// textures, which can't be arbitrarily large.
@@ -626,8 +639,8 @@ pub fn reconcile_text(
         if text.0 != content {
             text.0 = content;
         }
-        let default = TextFont::default().font_size;
-        font.font_size = usable_font_size(resolved.font_size.unwrap_or(default));
+        let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE);
+        font.font_size = FontSize::Px(usable_font_size(size));
         *color = resolved
             .color
             .map_or(TextColor::default(), |c| TextColor(c.0));
@@ -665,7 +678,7 @@ pub fn reconcile_text(
             &default,
             &asset_server,
         ) {
-            font.font = handle;
+            font.font = handle.into();
         }
         font.weight = bevy::text::FontWeight(weight);
     }
@@ -963,7 +976,7 @@ pub fn reconcile_layers(
         for (prop, value) in active.values() {
             write_material_value(&mut material, prop, &value);
         }
-        if let Some(existing) = materials.get_mut(&handle.0) {
+        if let Some(mut existing) = materials.get_mut(&handle.0) {
             *existing = material;
         }
     }
@@ -1030,6 +1043,7 @@ pub(crate) fn resolve_translate_val(
         Val::Percent(pct) => own_size_px * pct / 100.0,
         // Viewport units are not meaningful in 3D space — treat as raw pixels
         Val::Vw(v) | Val::Vh(v) | Val::VMin(v) | Val::VMax(v) => v,
+        Val::Em(v) | Val::Rem(v) => v * 16.0,
         Val::Auto => 0.0,
     }
 }
@@ -1259,6 +1273,35 @@ pub fn inherit_pointer_events(
     }
 }
 
+/// PostUpdate system: let what isn't inside another UI node be smaller than its
+/// content.
+///
+/// Bevy puts it in a grid that is as large as the window or layer. The automatic
+/// minimum size of a grid item would make `w-full h-full` grow with the content.
+#[allow(clippy::type_complexity)]
+pub fn free_root_nodes(
+    mut nodes: Query<
+        (&mut Node, &ActiveTransitions, Option<&ChildOf>),
+        Or<(Changed<Node>, Changed<ByoNode>)>,
+    >,
+    ui: Query<(), With<ComputedNode>>,
+) {
+    use AnimatableProp as P;
+    for (mut node, active, parent) in &mut nodes {
+        let is_root = parent.is_none_or(|p| !ui.contains(p.parent()));
+        let min = |prop| match active.value(prop).and_then(|v| v.as_val()) {
+            None | Some(Val::Auto) if is_root => Val::ZERO,
+            None => Val::Auto,
+            Some(val) => val,
+        };
+        let (width, height) = (min(P::MinWidth), min(P::MinHeight));
+        if (node.min_width, node.min_height) != (width, height) {
+            node.min_width = width;
+            node.min_height = height;
+        }
+    }
+}
+
 /// PostUpdate system: keep sizes within what Bevy's layout can handle.
 ///
 /// Sizes, padding and borders can't be negative, as in CSS. Bevy panics if they
@@ -1276,7 +1319,9 @@ pub fn limit_node_sizes(mut nodes: Query<&mut Node, Changed<Node>>) {
             | Val::Vw(v)
             | Val::Vh(v)
             | Val::VMin(v)
-            | Val::VMax(v) => {
+            | Val::VMax(v)
+            | Val::Em(v)
+            | Val::Rem(v) => {
                 *v = if v.is_finite() {
                     v.clamp(min, MAX)
                 } else {

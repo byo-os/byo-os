@@ -22,8 +22,9 @@ mod tty;
 use std::f32::consts::FRAC_PI_6;
 
 use bevy::asset::AssetPlugin;
-use bevy::core_pipeline::tonemapping::Tonemapping;
+use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::light::GlobalAmbientLight;
+use bevy::pbr::ScreenSpaceTransmission;
 use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
 use bevy::window::PrimaryWindow;
@@ -78,7 +79,10 @@ fn setup(mut commands: Commands) {
     // glow around HDR emissive layers.
     commands.spawn((
         Camera3d::default(),
+        // Layers with `transmission-*` show what is behind them.
+        ScreenSpaceTransmission::default(),
         Tonemapping::None,
+        DebandDither::Disabled,
         Bloom::NATURAL,
         Projection::from(PerspectiveProjection {
             fov: CAMERA_3D_FOV,
@@ -99,7 +103,7 @@ fn setup(mut commands: Commands) {
     commands.spawn((
         DirectionalLight {
             illuminance: 2000.0,
-            shadows_enabled: false,
+            shadow_maps_enabled: false,
             ..default()
         },
         Transform::from_rotation(Quat::from_euler(EulerRot::XYZ, -0.7, 0.3, 0.0)),

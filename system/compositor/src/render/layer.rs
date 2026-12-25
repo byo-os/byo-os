@@ -6,12 +6,12 @@ use crate::props::layer::LayerProps;
 use crate::props::types::{ByoTextureFormat, ByoVal};
 use crate::style::tailwind::TransformStyle;
 use bevy::asset::RenderAssetUsages;
-use bevy::camera::{ImageRenderTarget, RenderTarget};
+use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget};
+use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureUsages};
-use bevy::render::view::Hdr;
 use bevy::window::PrimaryWindow;
 
 /// Tracks the render pipeline entities for a layer. They go away with it, and
@@ -138,6 +138,9 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
     //    so layout happens in logical pixels while rendering at physical resolution.
     let mut camera = world.spawn((
         Camera2d,
+        // The main camera does it, if at all. Here it would limit HDR layers.
+        Tonemapping::None,
+        DebandDither::Disabled,
         Camera {
             order: -1,
             clear_color: ClearColorConfig::Custom(Color::NONE),
@@ -159,6 +162,8 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
             Node {
                 width: Val::Percent(100.0),
                 height: Val::Percent(100.0),
+                min_width: Val::ZERO,
+                min_height: Val::ZERO,
                 ..default()
             },
             UiTargetCamera(camera),
@@ -215,14 +220,14 @@ pub fn resize_layer_render(
     }
 
     // 1. Resize the render texture (same handle, replace contents).
-    if let Some(image) = images.get_mut(&render.image) {
+    if let Some(mut image) = images.get_mut(&render.image) {
         *image = layer_texture(new_width, new_height, render.scale_factor, &render.format);
     }
 
     // 2. Resize the 3D plane mesh (same handle, replace contents).
     let half = Vec2::new(new_width as f32 / 2.0, new_height as f32 / 2.0) * world_scale;
     if let Ok(mesh3d) = mesh_handles.get(render.plane)
-        && let Some(mesh) = meshes.get_mut(&mesh3d.0)
+        && let Some(mut mesh) = meshes.get_mut(&mesh3d.0)
     {
         *mesh = Plane3d::new(Vec3::Z, half).mesh().build();
     }

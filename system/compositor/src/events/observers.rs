@@ -6,11 +6,12 @@ use std::collections::HashMap;
 use bevy::ecs::system::SystemParam;
 use bevy::input::keyboard::KeyCode;
 use bevy::input::mouse::{MouseButton, MouseScrollUnit};
-use bevy::picking::events::Scroll;
+use bevy::picking::backend::HitData;
+use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
-use bevy::window::{CursorLeft, CursorMoved};
+use bevy::window::CursorLeft;
 
 use crate::components::{ByoLayer, ByoText, ByoView, ByoWindow};
 use crate::events::config::EventSubscriptions;
@@ -511,7 +512,7 @@ impl Dispatcher<'_, '_> {
         pointer_id: &PointerId,
         position: Vec2,
         button: Option<Button>,
-        for_capture: bool,
+        only_if_captured: bool,
     ) {
         let mut buttons = self.buttons(pointer_id);
         let bit = button.map_or(0, |b| b.bitmask());
@@ -577,7 +578,7 @@ impl Dispatcher<'_, '_> {
         self.engine.send(EngineInput::Pointer(PointerEvent {
             path,
             clicks,
-            for_capture,
+            for_capture: only_if_captured,
             ..PointerEvent::new(kind, pointer, spine)
         }));
     }
@@ -596,47 +597,37 @@ pub fn update_frame_captures(state: Res<CaptureState>, mut captures: ResMut<Fram
 // Global observers
 // ---------------------------------------------------------------------------
 
-fn on_pointer_down(mut event: On<Pointer<Press>>, dispatcher: Dispatcher) {
+fn on_pointer_down(mut event: On<PointerPress>, dispatcher: Dispatcher) {
     event.propagate(false);
     dispatcher.send(
         event.entity,
         EventKind::PointerDown,
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         Some(bevy_button(event.button)),
         false,
     );
 }
 
-fn on_pointer_up(mut event: On<Pointer<Release>>, dispatcher: Dispatcher) {
+fn on_pointer_up(mut event: On<PointerRelease>, dispatcher: Dispatcher) {
     event.propagate(false);
-    // During active capture, handle_captured_pointer synthesizes PointerUp
-    let pointer_id = pointer_id_to_i64(&event.pointer_id);
-    if dispatcher.captured_by(pointer_id).is_some() {
-        return;
-    }
     dispatcher.send(
         event.entity,
         EventKind::PointerUp,
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         Some(bevy_button(event.button)),
         false,
     );
 }
 
-fn on_pointer_move(mut event: On<Pointer<Move>>, dispatcher: Dispatcher) {
+fn on_pointer_move(mut event: On<PointerMove>, dispatcher: Dispatcher) {
     event.propagate(false);
-    // During active capture, handle_captured_pointer synthesizes PointerMove
-    let pointer_id = pointer_id_to_i64(&event.pointer_id);
-    if dispatcher.captured_by(pointer_id).is_some() {
-        return;
-    }
     dispatcher.send(
         event.entity,
         EventKind::PointerMove,
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         None,
         false,
     );
@@ -644,7 +635,7 @@ fn on_pointer_move(mut event: On<Pointer<Move>>, dispatcher: Dispatcher) {
 
 #[allow(clippy::too_many_arguments)]
 fn on_pointer_over(
-    mut event: On<Pointer<Over>>,
+    mut event: On<PointerOver>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
     keys: Res<ButtonInput<KeyCode>>,
@@ -663,8 +654,8 @@ fn on_pointer_over(
 
     let (tw, th) = compute_element_size(event.entity, &node_query);
     let pointer = make_pointer_data(
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         -1,
         0,
         0.0,
@@ -678,7 +669,7 @@ fn on_pointer_over(
     // Build the full BYO ancestor chain for the new hover target.
     let ancestor_chain = build_ancestor_chain(event.entity, &id_map, &parent_query, &byo_entities);
 
-    let pointer_id = pointer_id_to_i64(&event.pointer_id);
+    let pointer_id = pointer_id_to_i64(&event.pointer.id);
     let prev_chain = enter_state.chains.entry(pointer_id).or_default();
 
     // Entities that left: in previous chain but not in new (leaf→root for pointerleave).
@@ -772,7 +763,7 @@ fn on_pointer_over(
 
 #[allow(clippy::too_many_arguments)]
 fn on_pointer_out(
-    mut event: On<Pointer<Out>>,
+    mut event: On<PointerOut>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
     keys: Res<ButtonInput<KeyCode>>,
@@ -787,8 +778,8 @@ fn on_pointer_out(
 
     let (tw, th) = compute_element_size(event.entity, &node_query);
     let pointer = make_pointer_data(
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         -1,
         0,
         0.0,
@@ -822,7 +813,7 @@ const SCROLL_LINE_HEIGHT: f32 = 20.0;
 
 #[allow(clippy::too_many_arguments)]
 fn on_pointer_scroll(
-    mut event: On<Pointer<Scroll>>,
+    mut event: On<PointerScroll>,
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
     keys: Res<ButtonInput<KeyCode>>,
@@ -949,8 +940,8 @@ fn on_pointer_scroll(
     let (overflow_x, overflow_y) = scroll_physics.overflow(scroll_entity);
 
     let mut pointer = make_pointer_data(
-        &event.pointer_id,
-        event.pointer_location.position,
+        &event.pointer.id,
+        event.pointer.position,
         -1,
         0,
         0.0,
@@ -1006,80 +997,67 @@ pub(crate) fn find_scroll_event_target(
 }
 
 // ---------------------------------------------------------------------------
-// Window-level capture pointer synthesis
+// Pointer captures
 // ---------------------------------------------------------------------------
 
-/// System that synthesizes PointerMove/PointerUp events during active pointer
-/// captures. Bevy's entity-level picking observers only fire when the cursor is
-/// over a pickable entity — during a drag over empty space (or outside the
-/// window), no events reach the propagation thread.
-///
-/// Bevy 0.20 has `PointerCaptureMap`, with which the observers fire for the
-/// captured entity. This system can go then.
-pub fn handle_captured_pointer(
-    dispatcher: Dispatcher,
-    mut cursor_moved: MessageReader<CursorMoved>,
-    touches: Res<Touches>,
-    windows: Query<&Window>,
-) {
-    let last_move = cursor_moved.read().last().map(|e| e.position);
+/// The opposite of [`pointer_id_to_i64`], for the pointers that windows have.
+fn pointer_id_from_i64(id: i64) -> PointerId {
+    match u64::try_from(id.wrapping_sub(TOUCH_ID_OFFSET)) {
+        Ok(finger) => PointerId::Touch(finger),
+        Err(_) => PointerId::Mouse,
+    }
+}
 
+/// Make Bevy see captured pointers over the object that captured them, wherever
+/// they are, even outside the window. So the observers get all their events.
+///
+/// This is what Bevy's `PointerCaptureMap` does, too, but it drops captures for
+/// the frame of any release. Ours last until all buttons are up.
+pub fn apply_pointer_captures(
+    captures: Res<FrameCaptures>,
+    id_map: Res<IdMap>,
+    mut hover_map: ResMut<HoverMap>,
+) {
+    for (id, target) in &captures.0 {
+        let Some(entity) = id_map.get_entity(target) else {
+            continue;
+        };
+        let hovered = hover_map.entry(pointer_id_from_i64(*id)).or_default();
+        // Only the entity matters to us.
+        let hit = hovered.drain().next().map(|(_, hit)| hit);
+        let hit = hit.unwrap_or(HitData::new(Entity::PLACEHOLDER, 0.0, None, None));
+        hovered.insert(entity, hit);
+    }
+}
+
+/// End captures of pointers that aren't pressed. An app may ask for one when the
+/// release has already happened, and it would last forever.
+pub fn release_stale_captures(dispatcher: Dispatcher, touches: Res<Touches>) {
     for (id, _) in &dispatcher.captures.0 {
         let Some(entity) = dispatcher.captured_by(*id) else {
             continue;
         };
-        let send = |pointer: &PointerId, kind, position, button| {
-            dispatcher.send(entity, kind, pointer, position, button, true);
-        };
-
-        if *id != pointer_id_to_i64(&PointerId::Mouse) {
-            // The engine releases the capture on the first one of these.
-            let touch = touches.iter().find(|t| touch_id_to_i64(t.id()) == *id);
-            if let Some(touch) = touch {
-                if touch.position() != touch.previous_position() {
-                    let pointer = PointerId::Touch(touch.id());
-                    send(&pointer, EventKind::PointerMove, touch.position(), None);
-                }
-            } else if let Ok(finger) = u64::try_from(*id - TOUCH_ID_OFFSET) {
-                let position = touches.get_released(finger).map(|t| t.position());
-                let position = position.unwrap_or_default();
-                let button = Some(Button::Primary);
-                let pointer = PointerId::Touch(finger);
-                send(&pointer, EventKind::PointerUp, position, button);
+        let pointer = pointer_id_from_i64(*id);
+        // If it was released in this frame, the observers have sent that.
+        let active = match pointer {
+            PointerId::Touch(finger) => {
+                touches.get_pressed(finger).is_some() || touches.just_released(finger)
             }
-            continue;
-        }
-
-        // Outside the window there is no position.
-        let mouse = &dispatcher.mouse_buttons;
-        let position = last_move
-            .or_else(|| windows.iter().next().and_then(|w| w.cursor_position()))
-            .unwrap_or_default();
-        if last_move.is_some() {
-            send(&PointerId::Mouse, EventKind::PointerMove, position, None);
-        }
-        let released: Vec<Button> = [
-            (MouseButton::Left, Button::Primary),
-            (MouseButton::Right, Button::Secondary),
-            (MouseButton::Middle, Button::Middle),
-        ]
-        .into_iter()
-        .filter(|(b, _)| mouse.just_released(*b))
-        .map(|(_, b)| b)
-        .collect();
-        for button in &released {
-            send(
-                &PointerId::Mouse,
-                EventKind::PointerUp,
-                position,
-                Some(*button),
-            );
-        }
-        // A release can happen before the app has asked for the capture. It
-        // must not last then.
-        if released.is_empty() && dispatcher.buttons(&PointerId::Mouse) == 0 {
+            _ => {
+                let mouse = &dispatcher.mouse_buttons;
+                dispatcher.buttons(&pointer) != 0 || mouse.get_just_released().next().is_some()
+            }
+        };
+        if !active {
             let button = Some(Button::Primary);
-            send(&PointerId::Mouse, EventKind::PointerUp, position, button);
+            dispatcher.send(
+                entity,
+                EventKind::PointerUp,
+                &pointer,
+                Vec2::ZERO,
+                button,
+                true,
+            );
         }
     }
 }

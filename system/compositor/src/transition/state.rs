@@ -71,7 +71,9 @@ impl AnimatableValue {
                 | Val::Vw(f)
                 | Val::Vh(f)
                 | Val::VMin(f)
-                | Val::VMax(f) => Some(*f),
+                | Val::VMax(f)
+                | Val::Em(f)
+                | Val::Rem(f) => Some(*f),
                 Val::Auto => None,
             },
             _ => None,
@@ -114,6 +116,8 @@ impl AnimatableValue {
                 Val::Vh(_) => Val::Vh(f),
                 Val::VMin(_) => Val::VMin(f),
                 Val::VMax(_) => Val::VMax(f),
+                Val::Em(_) => Val::Em(f),
+                Val::Rem(_) => Val::Rem(f),
                 Val::Auto => Val::Auto,
             }),
             other => other.clone(),

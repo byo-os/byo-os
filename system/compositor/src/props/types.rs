@@ -41,6 +41,8 @@ impl WriteProp for ByoVal {
             Val::Vh(v) => format!("{v}vh"),
             Val::VMin(v) => format!("{v}vmin"),
             Val::VMax(v) => format!("{v}vmax"),
+            Val::Em(v) => format!("{v}em"),
+            Val::Rem(v) => format!("{v}rem"),
         };
         out.push(Prop::val(key, s));
     }
@@ -260,10 +262,10 @@ fn parse_border_radius(s: &str) -> Option<BorderRadius> {
             let br = parse_val(parts[2])?;
             let bl = parse_val(parts[3])?;
             Some(BorderRadius {
-                top_left: tl,
-                top_right: tr,
-                bottom_right: br,
-                bottom_left: bl,
+                top_left: tl.into(),
+                top_right: tr.into(),
+                bottom_right: br.into(),
+                bottom_left: bl.into(),
             })
         }
         _ => None,

@@ -1,5 +1,6 @@
 //! BYO compositor plugin — registers resources, events, and systems.
 
+use bevy::picking::{events::pointer_events, hover::generate_hovermap};
 use bevy::prelude::*;
 use bevy::render::render_resource::PipelineCache;
 use bevy::render::{Render, RenderApp, RenderSystems};
@@ -31,9 +32,6 @@ pub struct ByoPlugin;
 impl Plugin for ByoPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<IdMap>()
-            .init_resource::<events::observers::PointerEnterState>()
-            .init_resource::<events::observers::FrameCaptures>()
-            .add_systems(First, events::observers::update_frame_captures)
             .init_resource::<kitty_gfx::store::KittyGfxImageStore>()
             .init_resource::<io::DeferredTtyEvents>()
             .init_resource::<scroll::ScrollPhysics>()
@@ -59,20 +57,12 @@ impl Plugin for ByoPlugin {
                 PostUpdate,
                 resize::emit_resize_events.after(UiSystems::Layout),
             )
-            .add_systems(
-                Update,
-                (
-                    scroll::track_scroll_touch_phase,
-                    events::observers::handle_cursor_left,
-                    events::observers::handle_captured_pointer,
-                ),
-            );
+            .add_systems(Update, scroll::track_scroll_touch_phase);
 
         add_object_systems(app);
         redraw_until_ready(app);
 
-        // Register global pointer event observers
-        events::observers::register_observers(app);
+        add_pointer_events(app);
     }
 }
 
@@ -135,6 +125,7 @@ pub fn add_object_systems(app: &mut App) {
             kitty_gfx::placement::reconcile_tty_placements,
             ApplyDeferred,
             style::apply_overscroll_offset,
+            style::free_root_nodes,
             style::limit_node_sizes,
             transition::systems::redraw_transitions,
         )
@@ -150,6 +141,28 @@ pub fn add_object_systems(app: &mut App) {
             scroll::tick_scroll_physics,
         ),
     );
+}
+
+/// The systems and observers that turn what pointers do into events.
+pub fn add_pointer_events(app: &mut App) {
+    use events::observers;
+    app.init_resource::<observers::PointerEnterState>()
+        .init_resource::<observers::FrameCaptures>()
+        .add_systems(First, observers::update_frame_captures)
+        .add_systems(
+            PreUpdate,
+            observers::apply_pointer_captures
+                .after(generate_hovermap)
+                .before(pointer_events),
+        )
+        .add_systems(
+            Update,
+            (
+                observers::handle_cursor_left,
+                observers::release_stale_captures,
+            ),
+        );
+    observers::register_observers(app);
 }
 
 /// Startup system: spawn the propagation engine thread.

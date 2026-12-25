@@ -85,10 +85,10 @@ pub fn tick_layer_transitions(
         if values
             .iter()
             .any(|(prop, _)| style::is_material_prop(*prop))
-            && let Some(material) = materials.get_mut(&material.0)
+            && let Some(mut material) = materials.get_mut(&material.0)
         {
             for (prop, value) in &values {
-                style::write_material_value(material, *prop, value);
+                style::write_material_value(&mut material, *prop, value);
             }
         }
     }

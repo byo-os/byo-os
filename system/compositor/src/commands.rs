@@ -401,6 +401,8 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 Node {
                     width: Val::Percent(100.0),
                     height: Val::Percent(100.0),
+                    min_width: Val::ZERO,
+                    min_height: Val::ZERO,
                     overflow: Overflow::clip(),
                     flex_direction: FlexDirection::Column,
                     align_items: AlignItems::Start,

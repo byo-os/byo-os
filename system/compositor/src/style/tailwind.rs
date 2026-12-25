@@ -928,7 +928,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
                 &mut radius.bottom_left,
             ];
             for (corner, _) in corners.into_iter().zip(which).filter(|(_, w)| *w) {
-                *corner = val;
+                *corner = val.into();
             }
         }
         return;
@@ -2153,8 +2153,8 @@ mod tests {
     fn rounded_per_corner() {
         let p = props_from("rounded-tl-lg rounded-br-sm");
         let br = p.border_radius.unwrap().0;
-        assert_eq!(br.top_left, Val::Px(8.0));
-        assert_eq!(br.bottom_right, Val::Px(2.0));
+        assert_eq!(br.top_left, Val::Px(8.0).into());
+        assert_eq!(br.bottom_right, Val::Px(2.0).into());
     }
 
     // ── Flex shorthands ───────────────────────────────────────────────
@@ -2306,7 +2306,7 @@ mod tests {
         let radius = |class: &str| props_from(class).border_radius.unwrap().0;
         assert_eq!(radius("rounded-t-lg"), BorderRadius::top(Val::Px(8.0)));
         assert_eq!(radius("rounded-l"), BorderRadius::left(Val::Px(4.0)));
-        assert_eq!(radius("rounded-tl").top_left, Val::Px(4.0));
+        assert_eq!(radius("rounded-tl").top_left, Val::Px(4.0).into());
         assert_eq!(radius("rounded-[5px]"), BorderRadius::all(Val::Px(5.0)));
     }
 
