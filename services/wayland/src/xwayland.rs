@@ -170,7 +170,10 @@ impl State {
         let Some(client) = self.x11.client.clone() else {
             return;
         };
-        let mut wm = match X11Wm::start_wm::<Self>(self.handle.clone(), socket, client) {
+        let started = crate::relay::start(socket, number)
+            .map_err(Into::into)
+            .and_then(|socket| X11Wm::start_wm::<Self>(self.handle.clone(), socket, client));
+        let mut wm = match started {
             Ok(wm) => wm,
             Err(e) => {
                 tracing::error!("can't be the window manager of Xwayland: {e}");
