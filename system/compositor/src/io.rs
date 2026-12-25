@@ -9,7 +9,7 @@ use byo::parser::parse_bytes;
 use byo::protocol::PragmaKind;
 use byo::scanner::{Handler, Scanner};
 use bytes::Bytes;
-use std::io::{self, IsTerminal, Read, Stdout};
+use std::io::{self, IsTerminal, Read, Write};
 use std::sync::{Arc, Mutex};
 
 use crate::id_map::IdMap;
@@ -48,21 +48,43 @@ pub struct DeferredTtyEvents {
     pub kitty_gfx: Vec<(Vec<u8>, String)>,
 }
 
+/// Where messages go: stdout, or a buffer in tests.
+type Output = Box<dyn Write + Send>;
+
 /// Resource wrapping a shared stdout emitter for sending BYO commands.
 #[derive(Resource, Clone)]
 pub struct StdoutEmitter {
-    inner: Arc<Mutex<Emitter<Stdout>>>,
+    inner: Arc<Mutex<Emitter<Output>>>,
 }
 
 impl StdoutEmitter {
     pub fn new() -> Self {
         Self {
-            inner: Arc::new(Mutex::new(Emitter::new(io::stdout()))),
+            inner: Arc::new(Mutex::new(Emitter::new(Box::new(io::stdout())))),
         }
     }
 
+    /// An emitter that writes to a buffer.
+    #[cfg(test)]
+    pub fn to_buffer() -> (Self, Arc<Mutex<Vec<u8>>>) {
+        struct Buffer(Arc<Mutex<Vec<u8>>>);
+        impl Write for Buffer {
+            fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+                self.0.lock().unwrap().extend_from_slice(data);
+                Ok(data.len())
+            }
+            fn flush(&mut self) -> io::Result<()> {
+                Ok(())
+            }
+        }
+        let buffer = Arc::<Mutex<Vec<u8>>>::default();
+        let emitter = Emitter::new(Box::new(Buffer(buffer.clone())) as Output);
+        let inner = Arc::new(Mutex::new(emitter));
+        (Self { inner }, buffer)
+    }
+
     /// Send a framed BYO message via stdout.
-    pub fn frame(&self, f: impl FnOnce(&mut Emitter<Stdout>) -> io::Result<()>) {
+    pub fn frame(&self, f: impl FnOnce(&mut Emitter<Output>) -> io::Result<()>) {
         let mut em = self.inner.lock().unwrap();
         exit_if_closed(em.frame(f));
     }

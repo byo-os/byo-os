@@ -1074,6 +1074,9 @@ pub fn apply_overscroll_offset(
     // When scroll-x/scroll-y props are set, they "lock" that axis —
     // override the physics position and kill momentum.
     for (entity, props) in &view_props_query {
+        if !physics.is_active(entity) {
+            continue;
+        }
         let resolved = resolve_view_props(props);
         if resolved.scroll_x.is_some() || resolved.scroll_y.is_some() {
             physics.apply_controlled(entity, resolved.scroll_x, resolved.scroll_y);

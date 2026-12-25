@@ -3,10 +3,11 @@
 
 use std::collections::HashMap;
 
+use bevy::ecs::system::SystemParam;
 use bevy::input::keyboard::KeyCode;
 use bevy::input::mouse::{MouseButton, MouseScrollUnit};
 use bevy::picking::events::Scroll;
-use bevy::picking::pointer::{Location, PointerId};
+use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
 use bevy::window::{CursorLeft, CursorMoved};
@@ -24,7 +25,8 @@ type ByoEntityFilter = Or<(
 )>;
 
 use super::engine::{
-    Button, CaptureState, EngineHandle, EngineInput, Modifiers, PointerData, PointerType, SpineNode,
+    Button, CaptureState, ClickSpines, EngineHandle, EngineInput, Modifiers, PointerData,
+    PointerEvent, PointerType, SpineNode,
 };
 
 use byo::protocol::EventKind;
@@ -326,11 +328,18 @@ pub(crate) fn compute_element_size(
     }
 }
 
+/// Keeps the IDs of fingers apart from that of the mouse.
+const TOUCH_ID_OFFSET: i64 = 100;
+
+fn touch_id_to_i64(id: u64) -> i64 {
+    (id as i64).wrapping_add(TOUCH_ID_OFFSET)
+}
+
 /// Convert Bevy PointerId to our i64 pointer ID.
 fn pointer_id_to_i64(id: &PointerId) -> i64 {
     match id {
         PointerId::Mouse => 1,
-        PointerId::Touch(tid) => *tid as i64 + 100, // offset to avoid collision with mouse
+        PointerId::Touch(tid) => touch_id_to_i64(*tid),
         PointerId::Custom(uuid) => uuid.as_u128() as i64,
     }
 }
@@ -367,7 +376,7 @@ fn read_modifiers(keys: &ButtonInput<KeyCode>) -> Modifiers {
 #[allow(clippy::too_many_arguments)]
 fn make_pointer_data(
     pointer_id: &PointerId,
-    location: &Location,
+    position: Vec2,
     button: i8,
     buttons: u16,
     pressure: f32,
@@ -379,8 +388,8 @@ fn make_pointer_data(
     PointerData {
         pointer_id: pointer_id_to_i64(pointer_id),
         pointer_type: pointer_id_to_type(pointer_id),
-        client_x: location.position.x as f64,
-        client_y: location.position.y as f64,
+        client_x: position.x as f64,
+        client_y: position.y as f64,
         button,
         buttons,
         pressure,
@@ -437,150 +446,199 @@ fn dispatch_pointer_event(
         ui_transforms,
     );
     if !spine.is_empty() {
-        engine.send(EngineInput::NewEvent {
-            kind,
-            pointer: Box::new(pointer),
-            spine,
-        });
+        engine.send(EngineInput::Pointer(PointerEvent::new(
+            kind, pointer, spine,
+        )));
     }
+}
+
+/// What the observers need to turn a hit into an event.
+#[derive(SystemParam)]
+pub struct Dispatcher<'w, 's> {
+    engine: Res<'w, EngineHandle>,
+    id_map: Res<'w, IdMap>,
+    keys: Res<'w, ButtonInput<KeyCode>>,
+    mouse_buttons: Res<'w, ButtonInput<MouseButton>>,
+    captures: Res<'w, FrameCaptures>,
+    parent_query: Query<'w, 's, &'static ChildOf>,
+    subs_query: Query<'w, 's, &'static EventSubscriptions>,
+    byo_entities: Query<'w, 's, (), ByoEntityFilter>,
+    node_query: Query<'w, 's, &'static ComputedNode>,
+    ui_transforms: Query<'w, 's, &'static UiGlobalTransform>,
+}
+
+impl Dispatcher<'_, '_> {
+    fn spine(&self, entity: Entity, kind: &EventKind, pointer: &PointerData) -> Vec<SpineNode> {
+        build_spine(
+            entity,
+            kind,
+            pointer,
+            &self.id_map,
+            &self.parent_query,
+            &self.subs_query,
+            &self.byo_entities,
+            &self.node_query,
+            &self.ui_transforms,
+        )
+    }
+
+    /// The object that has captured a pointer, as of the start of the frame.
+    fn captured_by(&self, pointer_id: i64) -> Option<Entity> {
+        let (_, id) = self.captures.0.iter().find(|(p, _)| *p == pointer_id)?;
+        self.id_map.get_entity(id)
+    }
+
+    /// Buttons that are down. A finger is one while it touches.
+    fn buttons(&self, pointer_id: &PointerId) -> u16 {
+        match pointer_id {
+            PointerId::Mouse => [
+                (MouseButton::Left, Button::Primary),
+                (MouseButton::Right, Button::Secondary),
+                (MouseButton::Middle, Button::Middle),
+            ]
+            .into_iter()
+            .filter(|(b, _)| self.mouse_buttons.pressed(*b))
+            .fold(0, |mask, (_, b)| mask | b.bitmask()),
+            _ => 0,
+        }
+    }
+
+    /// Send a press, release or move at `location` on `entity`.
+    fn send(
+        &self,
+        entity: Entity,
+        kind: EventKind,
+        pointer_id: &PointerId,
+        position: Vec2,
+        button: Option<Button>,
+        for_capture: bool,
+    ) {
+        let mut buttons = self.buttons(pointer_id);
+        let bit = button.map_or(0, |b| b.bitmask());
+        match (&kind, pointer_id) {
+            (EventKind::PointerDown, _) => buttons |= bit,
+            (EventKind::PointerUp, _) => buttons &= !bit,
+            (_, PointerId::Touch(_)) => buttons = 1,
+            _ => {}
+        }
+        let (width, height) = compute_element_size(entity, &self.node_query);
+        let pointer = make_pointer_data(
+            pointer_id,
+            position,
+            button.map_or(-1, |b| b.wire_value()),
+            buttons,
+            // Default for devices that don't measure it.
+            if buttons == 0 { 0.0 } else { 0.5 },
+            read_modifiers(&self.keys),
+            resolve_target_id(entity, &self.id_map, &self.parent_query),
+            width,
+            height,
+        );
+
+        // While captured, events go to one object, wherever the pointer is.
+        let spine = match self.captured_by(pointer.pointer_id) {
+            Some(captured) => {
+                let (x, y, w, h) = compute_local_coords(
+                    captured,
+                    pointer.client_x,
+                    pointer.client_y,
+                    &self.node_query,
+                    &self.ui_transforms,
+                );
+                let id = resolve_target_id(captured, &self.id_map, &self.parent_query);
+                vec![SpineNode::direct(id, x, y, w, h)]
+            }
+            None => self.spine(entity, &kind, &pointer),
+        };
+
+        // The engine has to know about all presses and releases, because it
+        // derives clicks and the end of captures from them.
+        let is_button = matches!(kind, EventKind::PointerDown | EventKind::PointerUp);
+        if spine.is_empty() && !is_button {
+            return;
+        }
+        let clicks = (kind == EventKind::PointerUp).then(|| {
+            Box::new(ClickSpines {
+                click: self.spine(entity, &EventKind::Click, &pointer),
+                aux_click: self.spine(entity, &EventKind::AuxClick, &pointer),
+                dbl_click: self.spine(entity, &EventKind::DblClick, &pointer),
+            })
+        });
+        let path = if is_button {
+            let chain =
+                build_ancestor_chain(entity, &self.id_map, &self.parent_query, &self.byo_entities);
+            chain
+                .into_iter()
+                .filter_map(|e| self.id_map.get_id(e).map(str::to_owned))
+                .collect()
+        } else {
+            Vec::new()
+        };
+        self.engine.send(EngineInput::Pointer(PointerEvent {
+            path,
+            clicks,
+            for_capture,
+            ..PointerEvent::new(kind, pointer, spine)
+        }));
+    }
+}
+
+/// Pointer captures as of the start of the frame. The engine changes them at any
+/// time, but the systems that split events between them have to agree.
+#[derive(Resource, Default)]
+pub struct FrameCaptures(Vec<(i64, String)>);
+
+pub fn update_frame_captures(state: Res<CaptureState>, mut captures: ResMut<FrameCaptures>) {
+    captures.0 = state.snapshot();
 }
 
 // ---------------------------------------------------------------------------
 // Global observers
 // ---------------------------------------------------------------------------
 
-#[allow(clippy::too_many_arguments)]
-fn on_pointer_down(
-    mut event: On<Pointer<Press>>,
-    engine: Res<EngineHandle>,
-    id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
-    parent_query: Query<&ChildOf>,
-    subs_query: Query<&EventSubscriptions>,
-    byo_entities: Query<(), ByoEntityFilter>,
-    node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
-) {
+fn on_pointer_down(mut event: On<Pointer<Press>>, dispatcher: Dispatcher) {
     event.propagate(false);
-    let btn = bevy_button(event.button);
-    let (tw, th) = compute_element_size(event.entity, &node_query);
-    let pointer = make_pointer_data(
-        &event.pointer_id,
-        &event.pointer_location,
-        btn.wire_value(),
-        btn.bitmask(),
-        0.5, // mouse default when pressed
-        read_modifiers(&keys),
-        resolve_target_id(event.entity, &id_map, &parent_query),
-        tw,
-        th,
-    );
-    dispatch_pointer_event(
+    dispatcher.send(
         event.entity,
         EventKind::PointerDown,
-        pointer,
-        &engine,
-        &id_map,
-        &parent_query,
-        &subs_query,
-        &byo_entities,
-        &node_query,
-        &ui_transforms,
+        &event.pointer_id,
+        event.pointer_location.position,
+        Some(bevy_button(event.button)),
+        false,
     );
 }
 
-#[allow(clippy::too_many_arguments)]
-fn on_pointer_up(
-    mut event: On<Pointer<Release>>,
-    engine: Res<EngineHandle>,
-    id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
-    capture_state: Res<CaptureState>,
-    parent_query: Query<&ChildOf>,
-    subs_query: Query<&EventSubscriptions>,
-    byo_entities: Query<(), ByoEntityFilter>,
-    node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
-) {
+fn on_pointer_up(mut event: On<Pointer<Release>>, dispatcher: Dispatcher) {
     event.propagate(false);
     // During active capture, handle_captured_pointer synthesizes PointerUp
-    if capture_state
-        .get(pointer_id_to_i64(&event.pointer_id))
-        .is_some()
-    {
+    let pointer_id = pointer_id_to_i64(&event.pointer_id);
+    if dispatcher.captured_by(pointer_id).is_some() {
         return;
     }
-    let btn = bevy_button(event.button);
-    let (tw, th) = compute_element_size(event.entity, &node_query);
-    let pointer = make_pointer_data(
-        &event.pointer_id,
-        &event.pointer_location,
-        btn.wire_value(),
-        0,
-        0.0,
-        read_modifiers(&keys),
-        resolve_target_id(event.entity, &id_map, &parent_query),
-        tw,
-        th,
-    );
-    dispatch_pointer_event(
+    dispatcher.send(
         event.entity,
         EventKind::PointerUp,
-        pointer,
-        &engine,
-        &id_map,
-        &parent_query,
-        &subs_query,
-        &byo_entities,
-        &node_query,
-        &ui_transforms,
+        &event.pointer_id,
+        event.pointer_location.position,
+        Some(bevy_button(event.button)),
+        false,
     );
 }
 
-#[allow(clippy::too_many_arguments)]
-fn on_pointer_move(
-    mut event: On<Pointer<Move>>,
-    engine: Res<EngineHandle>,
-    id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
-    capture_state: Res<CaptureState>,
-    parent_query: Query<&ChildOf>,
-    subs_query: Query<&EventSubscriptions>,
-    byo_entities: Query<(), ByoEntityFilter>,
-    node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
-) {
+fn on_pointer_move(mut event: On<Pointer<Move>>, dispatcher: Dispatcher) {
     event.propagate(false);
     // During active capture, handle_captured_pointer synthesizes PointerMove
-    if capture_state
-        .get(pointer_id_to_i64(&event.pointer_id))
-        .is_some()
-    {
+    let pointer_id = pointer_id_to_i64(&event.pointer_id);
+    if dispatcher.captured_by(pointer_id).is_some() {
         return;
     }
-    let (tw, th) = compute_element_size(event.entity, &node_query);
-    let pointer = make_pointer_data(
-        &event.pointer_id,
-        &event.pointer_location,
-        -1,
-        0,
-        0.0,
-        read_modifiers(&keys),
-        resolve_target_id(event.entity, &id_map, &parent_query),
-        tw,
-        th,
-    );
-    dispatch_pointer_event(
+    dispatcher.send(
         event.entity,
         EventKind::PointerMove,
-        pointer,
-        &engine,
-        &id_map,
-        &parent_query,
-        &subs_query,
-        &byo_entities,
-        &node_query,
-        &ui_transforms,
+        &event.pointer_id,
+        event.pointer_location.position,
+        None,
+        false,
     );
 }
 
@@ -606,7 +664,7 @@ fn on_pointer_over(
     let (tw, th) = compute_element_size(event.entity, &node_query);
     let pointer = make_pointer_data(
         &event.pointer_id,
-        &event.pointer_location,
+        event.pointer_location.position,
         -1,
         0,
         0.0,
@@ -661,11 +719,11 @@ fn on_pointer_over(
         })
         .collect();
     if !leave_spine.is_empty() {
-        engine.send(EngineInput::NewEvent {
-            kind: EventKind::PointerLeave,
-            pointer: Box::new(pointer.clone()),
-            spine: leave_spine,
-        });
+        engine.send(EngineInput::Pointer(PointerEvent::new(
+            EventKind::PointerLeave,
+            pointer.clone(),
+            leave_spine,
+        )));
     }
 
     // 2. pointerover (bubbles through the spine)
@@ -681,11 +739,11 @@ fn on_pointer_over(
         &ui_transforms,
     );
     if !over_spine.is_empty() {
-        engine.send(EngineInput::NewEvent {
-            kind: EventKind::PointerOver,
-            pointer: Box::new(pointer.clone()),
-            spine: over_spine,
-        });
+        engine.send(EngineInput::Pointer(PointerEvent::new(
+            EventKind::PointerOver,
+            pointer.clone(),
+            over_spine,
+        )));
     }
 
     // 3. pointerenter for entities newly entered (root→leaf, non-bubbling)
@@ -704,11 +762,11 @@ fn on_pointer_over(
         })
         .collect();
     if !enter_spine.is_empty() {
-        engine.send(EngineInput::NewEvent {
-            kind: EventKind::PointerEnter,
-            pointer: Box::new(pointer),
-            spine: enter_spine,
-        });
+        engine.send(EngineInput::Pointer(PointerEvent::new(
+            EventKind::PointerEnter,
+            pointer,
+            enter_spine,
+        )));
     }
 }
 
@@ -730,7 +788,7 @@ fn on_pointer_out(
     let (tw, th) = compute_element_size(event.entity, &node_query);
     let pointer = make_pointer_data(
         &event.pointer_id,
-        &event.pointer_location,
+        event.pointer_location.position,
         -1,
         0,
         0.0,
@@ -892,7 +950,7 @@ fn on_pointer_scroll(
 
     let mut pointer = make_pointer_data(
         &event.pointer_id,
-        &event.pointer_location,
+        event.pointer_location.position,
         -1,
         0,
         0.0,
@@ -954,125 +1012,74 @@ pub(crate) fn find_scroll_event_target(
 /// System that synthesizes PointerMove/PointerUp events during active pointer
 /// captures. Bevy's entity-level picking observers only fire when the cursor is
 /// over a pickable entity — during a drag over empty space (or outside the
-/// window), no events reach the propagation thread. This system uses
-/// window-level `CursorMoved` + `ButtonInput<MouseButton>` to fill the gap
-/// with proper element-local coordinates.
-#[allow(clippy::too_many_arguments)]
+/// window), no events reach the propagation thread.
+///
+/// Bevy 0.20 has `PointerCaptureMap`, with which the observers fire for the
+/// captured entity. This system can go then.
 pub fn handle_captured_pointer(
-    capture_state: Res<CaptureState>,
-    engine: Res<EngineHandle>,
-    id_map: Res<IdMap>,
-    keys: Res<ButtonInput<KeyCode>>,
-    mouse_buttons: Res<ButtonInput<MouseButton>>,
+    dispatcher: Dispatcher,
     mut cursor_moved: MessageReader<CursorMoved>,
+    touches: Res<Touches>,
     windows: Query<&Window>,
-    node_query: Query<&ComputedNode>,
-    ui_transforms: Query<&UiGlobalTransform>,
 ) {
-    if capture_state.is_empty() {
-        // Drain to avoid stale messages building up
-        cursor_moved.read().for_each(drop);
-        return;
-    }
+    let last_move = cursor_moved.read().last().map(|e| e.position);
 
-    // Collect last cursor position this frame
-    let last_move_pos = cursor_moved.read().last().map(|e| e.position);
-    let button_released = mouse_buttons.just_released(MouseButton::Left);
-
-    if last_move_pos.is_none() && !button_released {
-        return;
-    }
-
-    // Prefer last CursorMoved position, fall back to window cursor position
-    let position =
-        last_move_pos.or_else(|| windows.iter().next().and_then(|w| w.cursor_position()));
-
-    let modifiers = read_modifiers(&keys);
-
-    // No cursor position (cursor outside window). If the button was released,
-    // still synthesize PointerUp so the engine calls release_capture. Without
-    // this, dragging outside the window and releasing leaks the capture forever.
-    let Some(pos) = position else {
-        if button_released {
-            for (pointer_id, byo_id) in capture_state.snapshot() {
-                let mut pointer = PointerData::mouse(0.0, 0.0, true);
-                pointer.pointer_id = pointer_id;
-                pointer.button = Button::Primary.wire_value();
-                pointer.buttons = 0;
-                pointer.pressure = 0.0;
-                pointer.modifiers = modifiers;
-                pointer.target = byo_id.clone();
-                engine.send(EngineInput::NewEvent {
-                    kind: EventKind::PointerUp,
-                    pointer: Box::new(pointer),
-                    spine: vec![SpineNode::direct(byo_id, 0.0, 0.0, 0.0, 0.0)],
-                });
-            }
-        }
-        return;
-    };
-
-    // Compute buttons bitmask from current mouse state
-    let mut buttons: u16 = 0;
-    if mouse_buttons.pressed(MouseButton::Left) {
-        buttons |= 1;
-    }
-    if mouse_buttons.pressed(MouseButton::Right) {
-        buttons |= 2;
-    }
-    if mouse_buttons.pressed(MouseButton::Middle) {
-        buttons |= 4;
-    }
-
-    for (pointer_id, byo_id) in capture_state.snapshot() {
-        let Some(entity) = id_map.get_entity(&byo_id) else {
+    for (id, _) in &dispatcher.captures.0 {
+        let Some(entity) = dispatcher.captured_by(*id) else {
             continue;
         };
+        let send = |pointer: &PointerId, kind, position, button| {
+            dispatcher.send(entity, kind, pointer, position, button, true);
+        };
 
-        let (local_x, local_y, w, h) = compute_local_coords(
-            entity,
-            pos.x as f64,
-            pos.y as f64,
-            &node_query,
-            &ui_transforms,
-        );
-
-        let spine = vec![SpineNode::direct(byo_id.clone(), local_x, local_y, w, h)];
-
-        if last_move_pos.is_some() {
-            let mut pointer = PointerData::mouse(pos.x as f64, pos.y as f64, true);
-            pointer.pointer_id = pointer_id;
-            pointer.button = -1;
-            pointer.buttons = buttons;
-            pointer.pressure = if buttons > 0 { 0.5 } else { 0.0 };
-            pointer.modifiers = modifiers;
-            pointer.target = byo_id.clone();
-            pointer.target_width = w;
-            pointer.target_height = h;
-
-            engine.send(EngineInput::NewEvent {
-                kind: EventKind::PointerMove,
-                pointer: Box::new(pointer),
-                spine: spine.clone(),
-            });
+        if *id != pointer_id_to_i64(&PointerId::Mouse) {
+            // The engine releases the capture on the first one of these.
+            let touch = touches.iter().find(|t| touch_id_to_i64(t.id()) == *id);
+            if let Some(touch) = touch {
+                if touch.position() != touch.previous_position() {
+                    let pointer = PointerId::Touch(touch.id());
+                    send(&pointer, EventKind::PointerMove, touch.position(), None);
+                }
+            } else if let Ok(finger) = u64::try_from(*id - TOUCH_ID_OFFSET) {
+                let position = touches.get_released(finger).map(|t| t.position());
+                let position = position.unwrap_or_default();
+                let button = Some(Button::Primary);
+                let pointer = PointerId::Touch(finger);
+                send(&pointer, EventKind::PointerUp, position, button);
+            }
+            continue;
         }
 
-        if button_released {
-            let mut pointer = PointerData::mouse(pos.x as f64, pos.y as f64, true);
-            pointer.pointer_id = pointer_id;
-            pointer.button = Button::Primary.wire_value();
-            pointer.buttons = 0;
-            pointer.pressure = 0.0;
-            pointer.modifiers = modifiers;
-            pointer.target = byo_id.clone();
-            pointer.target_width = w;
-            pointer.target_height = h;
-
-            engine.send(EngineInput::NewEvent {
-                kind: EventKind::PointerUp,
-                pointer: Box::new(pointer),
-                spine,
-            });
+        // Outside the window there is no position.
+        let mouse = &dispatcher.mouse_buttons;
+        let position = last_move
+            .or_else(|| windows.iter().next().and_then(|w| w.cursor_position()))
+            .unwrap_or_default();
+        if last_move.is_some() {
+            send(&PointerId::Mouse, EventKind::PointerMove, position, None);
+        }
+        let released: Vec<Button> = [
+            (MouseButton::Left, Button::Primary),
+            (MouseButton::Right, Button::Secondary),
+            (MouseButton::Middle, Button::Middle),
+        ]
+        .into_iter()
+        .filter(|(b, _)| mouse.just_released(*b))
+        .map(|(_, b)| b)
+        .collect();
+        for button in &released {
+            send(
+                &PointerId::Mouse,
+                EventKind::PointerUp,
+                position,
+                Some(*button),
+            );
+        }
+        // A release can happen before the app has asked for the capture. It
+        // must not last then.
+        if released.is_empty() && dispatcher.buttons(&PointerId::Mouse) == 0 {
+            let button = Some(Button::Primary);
+            send(&PointerId::Mouse, EventKind::PointerUp, position, button);
         }
     }
 }
@@ -1116,11 +1123,11 @@ pub fn handle_cursor_left(
                 })
                 .collect();
             if !leave_spine.is_empty() {
-                engine.send(EngineInput::NewEvent {
-                    kind: EventKind::PointerLeave,
-                    pointer: Box::new(pointer),
-                    spine: leave_spine,
-                });
+                engine.send(EngineInput::Pointer(PointerEvent::new(
+                    EventKind::PointerLeave,
+                    pointer,
+                    leave_spine,
+                )));
             }
         }
     }

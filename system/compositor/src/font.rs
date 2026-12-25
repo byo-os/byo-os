@@ -158,6 +158,13 @@ impl FontStore {
         }
     }
 
+    /// Whether a font that something uses isn't there yet, but may come.
+    pub fn is_loading(&self, assets: &AssetServer) -> bool {
+        self.loaded
+            .values()
+            .any(|font| assets.get_load_state(font).is_some_and(|s| s.is_loading()))
+    }
+
     /// Resolve a specifier to a canonical family name (case-insensitive).
     /// Follows alias chains (preset -> family name -> canonical).
     pub fn resolve_family(&self, specifier: &str) -> Option<String> {

@@ -1,6 +1,7 @@
 //! Tests that run the compositor's systems without a window or GPU.
 
 use std::fmt::Write;
+use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bevy::prelude::*;
@@ -20,8 +21,33 @@ use crate::*;
 
 /// The compositor, minus what needs a display: Bevy's layout only.
 fn app() -> App {
+    app_with_emitter(io::StdoutEmitter::new())
+}
+
+/// What the compositor has written.
+struct Output(Arc<Mutex<Vec<u8>>>);
+
+impl Output {
+    /// Wait until there is something, and take it.
+    fn take(&self) -> String {
+        for _ in 0..200 {
+            let output = std::mem::take(&mut *self.0.lock().unwrap());
+            if !output.is_empty() {
+                return String::from_utf8(output).unwrap();
+            }
+            std::thread::sleep(Duration::from_millis(5));
+        }
+        String::new()
+    }
+}
+
+fn app_with_output() -> (App, Output) {
+    let (emitter, output) = io::StdoutEmitter::to_buffer();
+    (app_with_emitter(emitter), Output(output))
+}
+
+fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     let mut app = App::new();
-    let emitter = io::StdoutEmitter::new();
     app.add_plugins((
         MinimalPlugins,
         bevy::asset::AssetPlugin {
@@ -60,8 +86,7 @@ fn app() -> App {
         .init_resource::<scroll::ScrollPhysics>()
         .add_message::<ByoBatch>()
         .add_message::<RequestRedraw>()
-        .add_message::<measure::MeasureRequest>()
-        .add_message::<scroll_message::ScrollMessage>()
+        .add_plugins((measure::MeasurePlugin, scroll_message::ScrollMessagePlugin))
         .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
     plugin::add_object_systems(&mut app);
     app.world_mut().spawn((
@@ -136,6 +161,52 @@ fn show(app: &App, id: &str) -> String {
 
 fn count<T: Component>(app: &mut App) -> usize {
     app.world_mut().query::<&T>().iter(app.world()).count()
+}
+
+// -- messages ----------------------------------------------------------------
+
+#[test]
+fn measure_answers_with_the_layout_of_this_frame() {
+    let (mut app, output) = app_with_output();
+    queue(
+        &mut app,
+        "+view a:v width=100 height=50 { +view a:c width=300 height=80 flex-shrink=0 }
+         ?measure 0 a:v ?measure 1 a:nothing
+         +layer a:l width=640 height=480 ?measure 2 a:l",
+    );
+    app.update();
+    let out = output.take();
+    assert!(
+        out.contains(".measure 0 width=100.0 height=50.0 content-width=300.0"),
+        "{out}"
+    );
+    assert!(out.contains(".measure 1 error="), "{out}");
+    assert!(out.contains(".measure 2 width=640.0 height=480.0"), "{out}");
+}
+
+#[test]
+fn scroll_messages_stay_within_bounds() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a:v width=100 height=100 class=\"overflow-y-scroll\" {
+           +view a:c width=100 height=300 flex-shrink=0
+         }",
+    );
+    let v = find(&app, "a:v").unwrap();
+    let y = |app: &App| app.world().get::<ScrollPosition>(v).unwrap().y;
+
+    // The content grows in the same frame.
+    send(&mut app, "@view a:c height=400 .scroll-to a:v y=1000");
+    assert_eq!(y(&app), 300.0);
+    let out = output.take();
+    assert!(out.contains("!scroll 0 a:v"), "{out}");
+    assert!(out.contains("scroll-y=300.0"), "{out}");
+
+    // So that this works.
+    send(&mut app, ".scroll-by a:v dy=-50");
+    assert_eq!(y(&app), 250.0);
+    assert!(output.take().contains("!scroll 1 a:v"));
 }
 
 // -- commands ----------------------------------------------------------------

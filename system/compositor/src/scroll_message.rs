@@ -4,21 +4,21 @@
 //! in a PreUpdate system that runs after commands, so ScrollPosition state
 //! is updated before the frame's tick.
 //!
-//! After layout (PostUpdate, after `UiSystems::Prepare`), a follow-up system
-//! emits `!scroll` events for entities that were scrolled programmatically,
+//! After layout (PostUpdate, after `UiSystems::Layout`), a follow-up system
+//! keeps the position within bounds and emits `!scroll` events for entities that were scrolled programmatically,
 //! so daemons (e.g. controls) can update scrollbar visuals.
 
 use bevy::prelude::*;
 use bevy::ui::{ScrollPosition, UiSystems};
-use byo::byo_write;
-use byo::protocol::EventKind;
+use byo::protocol::{EventKind, Prop};
 
 use crate::events::config::EventSubscriptions;
+use crate::events::engine::{EngineHandle, EngineInput};
 use crate::events::observers::resolve_forward_target;
 use crate::id_map::IdMap;
-use crate::io::StdoutEmitter;
+use crate::props::view::ViewProps;
 use crate::resize;
-use crate::scroll::{OverscrollState, rubber_band};
+use crate::scroll::{OverscrollState, ScrollPhysics, rubber_band};
 
 pub struct ScrollMessagePlugin;
 
@@ -26,12 +26,11 @@ impl Plugin for ScrollMessagePlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<ScrollMessage>()
             .init_resource::<PendingScrollEvents>()
-            .init_resource::<ScrollSeqCounter>()
             .add_systems(
                 PreUpdate,
                 process_scroll_messages.after(crate::commands::process_commands),
             )
-            .add_systems(PostUpdate, emit_scroll_events.after(UiSystems::Prepare));
+            .add_systems(PostUpdate, finish_scroll_messages.after(UiSystems::Layout));
     }
 }
 
@@ -58,27 +57,25 @@ pub enum ScrollMessage {
     },
 }
 
-/// Entities that had their scroll position changed programmatically this frame.
-#[derive(Resource, Default)]
-struct PendingScrollEvents(Vec<Entity>);
-
-/// Monotonic sequence counter for programmatic `!scroll` events.
-#[derive(Resource, Default)]
-struct ScrollSeqCounter(u64);
-
-impl ScrollSeqCounter {
-    fn next(&mut self) -> u64 {
-        let seq = self.0;
-        self.0 += 1;
-        seq
-    }
+/// Where a message wants an entity to be.
+struct PendingScroll {
+    entity: Entity,
+    position: Vec2,
+    /// Whether to tell its owner. Other compositors already did.
+    notify: bool,
 }
 
+/// Entities that were scrolled by messages this frame.
+#[derive(Resource, Default)]
+struct PendingScrollEvents(Vec<PendingScroll>);
+
+#[allow(clippy::too_many_arguments)]
 fn process_scroll_messages(
     mut commands: Commands,
     mut messages: MessageReader<ScrollMessage>,
     id_map: Res<IdMap>,
     mut scroll_query: Query<&mut ScrollPosition>,
+    mut physics: ResMut<ScrollPhysics>,
     subs_query: Query<&EventSubscriptions>,
     mut pending: ResMut<PendingScrollEvents>,
     mut redraw: MessageWriter<bevy::window::RequestRedraw>,
@@ -124,11 +121,16 @@ fn process_scroll_messages(
         };
 
         if let Ok(mut sp) = scroll_query.get_mut(entity) {
+            // The bounds aren't known before layout, because the content may
+            // have grown in the same frame.
             sp.x = sx;
             sp.y = sy;
-            if !external && !pending.0.contains(&entity) {
-                pending.0.push(entity);
-            }
+            physics.stop(entity);
+            pending.0.push(PendingScroll {
+                entity,
+                position: Vec2::new(sx, sy),
+                notify: !external,
+            });
             // Apply overscroll visual offset if provided (from tap sync).
             if overflow_x.is_some() || overflow_y.is_some() {
                 let ox = overflow_x
@@ -153,49 +155,58 @@ fn process_scroll_messages(
     }
 }
 
-/// PostUpdate system: emit `!scroll` events for programmatically scrolled entities.
+/// PostUpdate system: put what messages scrolled within the bounds that layout
+/// found, and emit `!scroll` events for it.
 ///
-/// Runs after `UiSystems::Prepare` so `ComputedNode` has authoritative dimensions
-/// and `ScrollPosition` has been clamped by Bevy's layout.
-fn emit_scroll_events(
+/// Axes that the app controls with `scroll-x` or `scroll-y` stay where they are.
+/// Their event says where the message wanted them.
+fn finish_scroll_messages(
     mut pending: ResMut<PendingScrollEvents>,
-    mut seq_counter: ResMut<ScrollSeqCounter>,
     id_map: Res<IdMap>,
-    emitter: Res<StdoutEmitter>,
-    computed_query: Query<&ComputedNode>,
-    scroll_query: Query<&ScrollPosition>,
+    engine: Res<EngineHandle>,
+    mut query: Query<(&ComputedNode, &mut ScrollPosition, Option<&ViewProps>)>,
 ) {
-    if pending.0.is_empty() {
-        return;
-    }
-
-    for entity in pending.0.drain(..) {
-        let Some(byo_id) = id_map.get_id(entity) else {
+    let mut done = Vec::new();
+    // Only the last message for each matters.
+    for scroll in pending.0.drain(..).rev() {
+        if done.contains(&scroll.entity) {
+            continue;
+        }
+        done.push(scroll.entity);
+        let Ok((computed, mut position, props)) = query.get_mut(scroll.entity) else {
             continue;
         };
+        let (vw, vh, cw, ch) = resize::compute_dimensions(computed);
+        let max = Vec2::new((cw - vw) as f32, (ch - vh) as f32).max(Vec2::ZERO);
+        let wanted = scroll.position.clamp(Vec2::ZERO, max);
+        let mut allowed = wanted;
+        if let Some(props) = props {
+            let props = crate::style::resolve_view_props(props);
+            allowed.x = props.scroll_x.unwrap_or(allowed.x);
+            allowed.y = props.scroll_y.unwrap_or(allowed.y);
+        }
+        if position.0 != allowed {
+            position.0 = allowed;
+        }
 
-        let (vw, vh, cw, ch) = computed_query
-            .get(entity)
-            .map(resize::compute_dimensions)
-            .unwrap_or((0.0, 0.0, 0.0, 0.0));
-
-        let (sx, sy) = scroll_query
-            .get(entity)
-            .map(|sp| (sp.x as f64, sp.y as f64))
-            .unwrap_or((0.0, 0.0));
-
-        let seq = seq_counter.next();
-        emitter.frame(|em| {
-            byo_write!(em,
-                !scroll {seq} {byo_id}
-                    scroll-x={format!("{sx:.1}")}
-                    scroll-y={format!("{sy:.1}")}
-                    content-width={format!("{cw:.1}")}
-                    content-height={format!("{ch:.1}")}
-                    viewport-width={format!("{vw:.1}")}
-                    viewport-height={format!("{vh:.1}")}
-            )
-        });
+        let Some(byo_id) = id_map.get_id(scroll.entity) else {
+            continue;
+        };
+        if scroll.notify {
+            let props = [
+                ("scroll-x", wanted.x as f64),
+                ("scroll-y", wanted.y as f64),
+                ("content-width", cw),
+                ("content-height", ch),
+                ("viewport-width", vw),
+                ("viewport-height", vh),
+            ];
+            engine.send(EngineInput::Direct {
+                kind: EventKind::Scroll,
+                id: byo_id.to_owned(),
+                props: props.map(|(k, v)| Prop::val(k, format!("{v:.1}"))).into(),
+            });
+        }
     }
 }
 

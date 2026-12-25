@@ -4,11 +4,13 @@
 //! and ACKs from the stdin reader thread. It drives the W3C-style propagation
 //! model: capture phase (root → leaf), then bubble phase (leaf → root),
 //! emitting events one at a time and waiting for ACKs before proceeding.
+//! The next event of the same pointer waits until that is done.
 //!
 //! Non-bubbling events (pointerenter, pointerleave, focus, blur) are emitted
 //! directly without propagation.
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::mpsc::RecvTimeoutError;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
@@ -222,14 +224,56 @@ impl SpineNode {
     }
 }
 
+/// Spines for the events that a release may turn into.
+#[derive(Debug, Default)]
+pub struct ClickSpines {
+    pub click: Vec<SpineNode>,
+    pub aux_click: Vec<SpineNode>,
+    pub dbl_click: Vec<SpineNode>,
+}
+
+/// A pointer event to deliver.
+#[derive(Debug)]
+pub struct PointerEvent {
+    pub kind: EventKind,
+    pub pointer: Box<PointerData>,
+    /// Nodes that subscribe to the event, root → leaf.
+    pub spine: Vec<SpineNode>,
+    /// The object that was hit and all those it is in. For presses and
+    /// releases, which make a click on what they have in common.
+    pub path: Vec<String>,
+    /// For releases.
+    pub clicks: Option<Box<ClickSpines>>,
+    /// Made up for the object that has the pointer captured, so it means
+    /// nothing if there is no capture any more.
+    pub for_capture: bool,
+    /// When it happened, however long it has to wait for its turn.
+    pub at: Instant,
+}
+
+impl PointerEvent {
+    pub fn new(kind: EventKind, pointer: PointerData, spine: Vec<SpineNode>) -> Self {
+        Self {
+            kind,
+            pointer: Box::new(pointer),
+            spine,
+            path: Vec::new(),
+            clicks: None,
+            for_capture: false,
+            at: Instant::now(),
+        }
+    }
+}
+
 /// Messages sent to the propagation engine.
 pub enum EngineInput {
-    /// A new pointer event from Bevy's picking system.
-    NewEvent {
+    /// A new event from a pointer.
+    Pointer(PointerEvent),
+    /// An event for one object, which nobody waits for.
+    Direct {
         kind: EventKind,
-        pointer: Box<PointerData>,
-        /// Spine ordered root → leaf.
-        spine: Vec<SpineNode>,
+        id: String,
+        props: Vec<Prop>,
     },
     /// ACK received from the stdin reader thread.
     Ack {
@@ -267,7 +311,8 @@ impl CaptureState {
     pub fn get(&self, pointer_id: i64) -> Option<String> {
         self.0.lock().unwrap().get(&pointer_id).cloned()
     }
-    pub fn is_empty(&self) -> bool {
+    #[cfg(test)]
+    fn is_empty(&self) -> bool {
         self.0.lock().unwrap().is_empty()
     }
     pub fn snapshot(&self) -> Vec<(i64, String)> {
@@ -315,23 +360,16 @@ impl SeqCounters {
 }
 
 /// State of an in-flight propagation.
-struct InFlightPropagation {
-    kind: EventKind,
-    pointer: PointerData,
-    /// Full spine (root → leaf). Only nodes relevant to this event type.
-    spine: Vec<SpineNode>,
-    /// Current dispatch order: capture nodes then bubble nodes.
+struct Propagation {
+    event: PointerEvent,
+    /// Spine nodes to visit: capture phase, then bubble phase.
     dispatch_order: Vec<usize>,
     /// Current index into `dispatch_order`.
     current_step: usize,
-    /// Unique in-flight ID for this propagation (avoids cross-type seq collisions).
-    inflight_id: u64,
-    /// The ack_map key for the currently outstanding event (for timeout cleanup).
-    pending_ack_key: Option<(EventKind, u64)>,
-    /// When we sent the current event (for timeout).
-    sent_at: Option<Instant>,
-    /// Whether propagation was stopped.
-    stopped: bool,
+    /// The event we are waiting on an ACK for.
+    waiting_for: Option<(EventKind, u64)>,
+    /// When we sent it (for timeout).
+    sent_at: Instant,
     /// Forward nesting depth (for cycle detection). Max `MAX_FORWARD_DEPTH`.
     forward_depth: u32,
 }
@@ -339,7 +377,33 @@ struct InFlightPropagation {
 /// Maximum nesting depth for `forward()` event modifiers.
 const MAX_FORWARD_DEPTH: u32 = 4;
 
-impl InFlightPropagation {
+impl Propagation {
+    fn new(event: PointerEvent) -> Self {
+        // Capture phase: root → leaf, then bubble phase: leaf → root.
+        let capture = event.spine.iter().enumerate();
+        let bubble = event.spine.iter().enumerate().rev();
+        let dispatch_order = capture
+            .filter(|(_, node)| node.phase.includes_capture())
+            .chain(bubble.filter(|(_, node)| node.phase.includes_bubble()))
+            .map(|(i, _)| i)
+            .collect();
+        Self {
+            event,
+            dispatch_order,
+            current_step: 0,
+            waiting_for: None,
+            sent_at: Instant::now(),
+            forward_depth: 0,
+        }
+    }
+
+    /// The node whose turn it is.
+    fn current(&self) -> Option<&SpineNode> {
+        self.dispatch_order
+            .get(self.current_step)
+            .map(|i| &self.event.spine[*i])
+    }
+
     /// If the current spine node has a `forward_spine`, splice its nodes into
     /// `dispatch_order` right after `current_step` for inline nested dispatch.
     fn splice_forward(&mut self) {
@@ -347,18 +411,18 @@ impl InFlightPropagation {
             return;
         }
         let spine_idx = self.dispatch_order[self.current_step];
-        let forward_nodes = match self.spine[spine_idx].forward_spine.take() {
+        let forward_nodes = match self.event.spine[spine_idx].forward_spine.take() {
             Some(nodes) if !nodes.is_empty() => nodes,
             _ => return,
         };
 
         // Append forward spine nodes to the main spine
-        let base_idx = self.spine.len();
-        self.spine.extend(forward_nodes);
+        let base_idx = self.event.spine.len();
+        self.event.spine.extend(forward_nodes);
 
         // Build capture-then-bubble dispatch order for the forward nodes
         let mut forward_order = Vec::new();
-        let forwarded = || self.spine.iter().enumerate().skip(base_idx);
+        let forwarded = || self.event.spine.iter().enumerate().skip(base_idx);
         for (i, node) in forwarded() {
             if node.phase.includes_capture() {
                 forward_order.push(i);
@@ -379,16 +443,33 @@ impl InFlightPropagation {
     }
 }
 
-/// Tracks a pointer press to derive click/dblclick on release.
+/// A button that is held down.
 struct PressState {
-    /// Which button was pressed.
-    button: i8,
-    /// When the press occurred.
     pressed_at: Instant,
     /// Client coordinates at press (for distance threshold).
     client_x: f64,
     client_y: f64,
+    /// See [`PointerEvent::path`].
+    path: Vec<String>,
 }
+
+/// Which events have to be delivered one after another: all of a pointer. Scroll
+/// events may overtake others, so that a slow click handler doesn't stop it.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+struct LaneId {
+    pointer: i64,
+    scroll: bool,
+}
+
+#[derive(Default)]
+struct Lane {
+    /// The event that is being delivered, while it waits for an ACK.
+    current: Option<Propagation>,
+    queue: VecDeque<PointerEvent>,
+}
+
+/// Most late ACKs to look out for.
+const MAX_LATE_ACKS: usize = 1024;
 
 /// Tracks recent clicks for dblclick derivation.
 struct ClickState {
@@ -412,20 +493,25 @@ const DBLCLICK_DISTANCE_THRESHOLD: f64 = 10.0;
 struct Engine {
     emitter: StdoutEmitter,
     seq: SeqCounters,
-    /// Monotonic counter for unique in-flight propagation IDs.
-    next_inflight_id: u64,
-    /// In-flight propagations keyed by unique inflight_id.
-    in_flight: HashMap<u64, InFlightPropagation>,
-    /// Map from (event_kind, wire_seq) to the inflight_id.
-    ack_map: HashMap<(EventKind, u64), u64>,
+    lanes: HashMap<LaneId, Lane>,
+    /// Map from (event_kind, wire_seq) to the lane that waits for the ACK.
+    ack_map: HashMap<(EventKind, u64), LaneId>,
     /// Pointer capture state shared with ECS.
     capture_state: CaptureState,
-    /// Active press states per pointer ID.
-    press_states: HashMap<i64, PressState>,
+    /// Buttons that are down, per pointer ID.
+    presses: HashMap<i64, HashMap<i8, PressState>>,
     /// Recent click states per (pointer_id, target_id) for dblclick derivation.
     click_states: HashMap<(i64, String), ClickState>,
-    /// Deferred events to dispatch after current propagation completes.
-    deferred: Vec<(EventKind, PointerData, Vec<SpineNode>)>,
+    /// Clients that let an ACK time out. They still get events, but nobody
+    /// waits for them until they send an ACK.
+    unresponsive: HashSet<String>,
+    /// Events sent to such clients, and the client.
+    late_acks: HashMap<(EventKind, u64), String>,
+}
+
+/// The client that owns an object.
+fn client(byo_id: &str) -> &str {
+    byo_id.split_once(':').map_or("", |(client, _)| client)
 }
 
 impl Engine {
@@ -433,388 +519,382 @@ impl Engine {
         Self {
             emitter,
             seq: SeqCounters::default(),
-            next_inflight_id: 0,
-            in_flight: HashMap::new(),
+            lanes: HashMap::new(),
             ack_map: HashMap::new(),
             capture_state,
-            press_states: HashMap::new(),
+            presses: HashMap::new(),
             click_states: HashMap::new(),
-            deferred: Vec::new(),
+            unresponsive: HashSet::new(),
+            late_acks: HashMap::new(),
         }
     }
 
-    fn handle_new_event(&mut self, kind: EventKind, pointer: PointerData, spine: Vec<SpineNode>) {
-        if !kind.bubbles() {
+    /// Whether any event waits for an ACK.
+    fn is_waiting(&self) -> bool {
+        self.lanes.values().any(|l| l.current.is_some())
+    }
+
+    fn handle(&mut self, input: EngineInput) {
+        match input {
+            EngineInput::Pointer(event) => self.handle_pointer(event),
+            EngineInput::Direct { kind, id, props } => {
+                self.emit(&kind, &id, &props);
+            }
+            EngineInput::Ack {
+                kind,
+                seq,
+                handled,
+                capture,
+            } => self.handle_ack(kind, seq, handled, capture),
+            EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
+            EngineInput::Shutdown => {}
+        }
+    }
+
+    /// Send an event. Returns its sequence number.
+    fn emit(&mut self, kind: &EventKind, id: &str, props: &[Prop]) -> u64 {
+        let seq = self.seq.next(kind);
+        self.emitter
+            .frame(|em| em.event(kind.as_str(), seq, id, props));
+        seq
+    }
+
+    fn handle_pointer(&mut self, event: PointerEvent) {
+        let id = LaneId {
+            pointer: event.pointer.pointer_id,
+            scroll: event.kind == EventKind::Scroll,
+        };
+        let queue = &mut self.lanes.entry(id).or_default().queue;
+        match queue.back_mut() {
+            // While waiting, only the latest position matters.
+            Some(last) if can_merge(last, &event) => {
+                let (dx, dy) = (last.pointer.scroll_delta_x, last.pointer.scroll_delta_y);
+                *last = event;
+                last.pointer.scroll_delta_x += dx;
+                last.pointer.scroll_delta_y += dy;
+            }
+            _ => queue.push_back(event),
+        }
+        self.advance(id);
+    }
+
+    /// Deliver what is queued, until an event has to wait for an ACK.
+    fn advance(&mut self, id: LaneId) {
+        while let Some(lane) = self.lanes.get_mut(&id)
+            && lane.current.is_none()
+        {
+            let Some(event) = lane.queue.pop_front() else {
+                self.lanes.remove(&id);
+                return;
+            };
+            self.start(id, event);
+        }
+    }
+
+    fn start(&mut self, id: LaneId, mut event: PointerEvent) {
+        let pointer_id = event.pointer.pointer_id;
+        let captured_by = self.capture_state.get(pointer_id);
+        if event.for_capture && captured_by.is_none() {
+            return;
+        }
+
+        if event.kind == EventKind::PointerDown {
+            self.presses.entry(pointer_id).or_default().insert(
+                event.pointer.button,
+                PressState {
+                    pressed_at: event.at,
+                    client_x: event.pointer.client_x,
+                    client_y: event.pointer.client_y,
+                    path: std::mem::take(&mut event.path),
+                },
+            );
+        }
+
+        if !event.kind.bubbles() {
             // Non-bubbling events (pointerenter, pointerleave, focus, blur):
             // fire directly on each subscribed spine node, no propagation.
-            self.emit_non_bubbling(&kind, &pointer, &spine);
+            for node in &event.spine {
+                let props = build_event_props(&event.pointer, node, node.verbose);
+                self.emit(&event.kind, &node.byo_id, &props);
+            }
             return;
         }
 
-        if spine.is_empty() {
+        // A captured pointer only concerns the object that has it. Clicks go to
+        // what was pressed, though.
+        let clicked = matches!(
+            event.kind,
+            EventKind::Click | EventKind::AuxClick | EventKind::DblClick | EventKind::Scroll
+        );
+        if let Some(target) = captured_by
+            && !clicked
+        {
+            let node = event.spine.iter().find(|n| n.byo_id == target).cloned();
+            event.spine = vec![node.unwrap_or_else(|| {
+                let (x, y) = (event.pointer.client_x, event.pointer.client_y);
+                SpineNode::direct(target, x, y, 0.0, 0.0)
+            })];
+        }
+
+        self.dispatch(id, Propagation::new(event));
+    }
+
+    /// Send the event to the current node and those after it, until one has to
+    /// be waited for.
+    fn dispatch(&mut self, id: LaneId, mut prop: Propagation) {
+        while let Some(node) = prop.current() {
+            let kind = prop.event.kind.clone();
+            let props = build_event_props(&prop.event.pointer, node, node.verbose);
+            let (byo_id, passive) = (node.byo_id.clone(), node.passive);
+            let key = (kind.clone(), self.emit(&kind, &byo_id, &props));
+
+            if !passive {
+                if !self.unresponsive.contains(client(&byo_id)) {
+                    self.ack_map.insert(key.clone(), id);
+                    prop.waiting_for = Some(key);
+                    prop.sent_at = Instant::now();
+                    self.lanes.entry(id).or_default().current = Some(prop);
+                    return;
+                }
+                if self.late_acks.len() < MAX_LATE_ACKS {
+                    self.late_acks.insert(key, client(&byo_id).to_owned());
+                }
+            }
+            prop.splice_forward();
+            prop.current_step += 1;
+        }
+        self.complete(id, prop.event);
+    }
+
+    /// Take the event that a lane waits on, to go on with it.
+    fn take_current(&mut self, id: LaneId) -> Option<Propagation> {
+        let mut prop = self.lanes.get_mut(&id)?.current.take()?;
+        if let Some(key) = prop.waiting_for.take() {
+            self.ack_map.remove(&key);
+        }
+        Some(prop)
+    }
+
+    /// Go on with the next node.
+    fn skip_current(&mut self, id: LaneId, mut prop: Propagation) {
+        prop.splice_forward();
+        prop.current_step += 1;
+        self.dispatch(id, prop);
+        self.advance(id);
+    }
+
+    fn handle_ack(&mut self, kind: EventKind, seq: u64, handled: bool, capture: bool) {
+        let key = (kind, seq);
+        if let Some(client) = self.late_acks.remove(&key) {
+            info!("{client} responds again");
+            self.late_acks.retain(|_, c| *c != client);
+            self.unresponsive.remove(&client);
+        }
+        let Some(id) = self.ack_map.get(&key).copied() else {
+            return;
+        };
+        let Some(prop) = self.take_current(id) else {
+            return;
+        };
+
+        // Only a pointer with a button down can be captured.
+        if capture
+            && self.presses.contains_key(&id.pointer)
+            && let Some(node) = prop.current()
+            && self.capture_state.get(id.pointer).as_ref() != Some(&node.byo_id)
+        {
+            let target = node.byo_id.clone();
+            self.release_capture(id.pointer);
+            self.capture_state.insert(id.pointer, target.clone());
+            self.emit(
+                &EventKind::GotPointerCapture,
+                &target,
+                &[Prop::val("pointer-id", id.pointer.to_string())],
+            );
+        }
+
+        if handled {
+            self.complete(id, prop.event);
+            self.advance(id);
+        } else {
+            self.skip_current(id, prop);
+        }
+    }
+
+    /// Don't wait for an object that is gone, or send it anything else.
+    fn handle_destroyed(&mut self, byo_id: &str) {
+        for pointer_id in self.capture_state.entries_targeting(byo_id) {
+            self.release_capture(pointer_id);
+        }
+        let mut waiting = Vec::new();
+        for (id, lane) in &mut self.lanes {
+            for event in &mut lane.queue {
+                event.spine.retain(|n| n.byo_id != byo_id);
+            }
+            if let Some(prop) = &lane.current
+                && prop.current().is_some_and(|n| n.byo_id == byo_id)
+            {
+                waiting.push(*id);
+            }
+        }
+        for id in waiting {
+            if let Some(prop) = self.take_current(id) {
+                self.skip_current(id, prop);
+            }
+        }
+    }
+
+    /// Check for timed-out propagations and advance them.
+    fn check_timeouts(&mut self, now: Instant) {
+        let timed_out: Vec<LaneId> = self
+            .lanes
+            .iter()
+            .filter(|(_, lane)| {
+                let current = lane.current.as_ref();
+                current.is_some_and(|p| now.saturating_duration_since(p.sent_at) > ACK_TIMEOUT)
+            })
+            .map(|(id, _)| *id)
+            .collect();
+
+        for id in timed_out {
+            let key = self.lanes[&id]
+                .current
+                .as_ref()
+                .and_then(|p| p.waiting_for.clone());
+            let Some(prop) = self.take_current(id) else {
+                continue;
+            };
+            if let Some(node) = prop.current() {
+                warn!(
+                    "ACK timeout for {} on {}",
+                    prop.event.kind.as_str(),
+                    node.byo_id
+                );
+                let client = client(&node.byo_id).to_owned();
+                self.unresponsive.insert(client.clone());
+                self.late_acks.extend(key.map(|k| (k, client)));
+            }
+            self.skip_current(id, prop);
+        }
+
+        // Evict stale click_states (entries older than dblclick threshold + margin)
+        self.click_states.retain(|_, cs| {
+            now.saturating_duration_since(cs.clicked_at) < DBLCLICK_TIME_THRESHOLD * 2
+        });
+    }
+
+    /// Called when an event has been delivered. Releases end captures, and may
+    /// be clicks.
+    fn complete(&mut self, id: LaneId, event: PointerEvent) {
+        let pointer_id = id.pointer;
+        if event.kind == EventKind::PointerCancel {
+            self.presses.remove(&pointer_id);
+            self.release_capture(pointer_id);
+        }
+        if event.kind != EventKind::PointerUp {
             return;
         }
 
-        // Track press state for click derivation
-        if kind == EventKind::PointerDown && !spine.is_empty() {
-            self.press_states.insert(
-                pointer.pointer_id,
-                PressState {
-                    button: pointer.button,
-                    pressed_at: Instant::now(),
+        let press = self
+            .presses
+            .get_mut(&pointer_id)
+            .and_then(|p| p.remove(&event.pointer.button));
+        if event.pointer.buttons == 0 {
+            self.presses.remove(&pointer_id);
+            self.release_capture(pointer_id);
+        }
+
+        let Some(press) = press else { return };
+        let clicks = self.derive_clicks(event, press);
+        let queue = &mut self.lanes.entry(id).or_default().queue;
+        for click in clicks.into_iter().rev() {
+            queue.push_front(click);
+        }
+    }
+
+    /// The click/auxclick/dblclick events that a press and release make.
+    fn derive_clicks(&mut self, event: PointerEvent, press: PressState) -> Vec<PointerEvent> {
+        let PointerEvent {
+            pointer,
+            path,
+            clicks,
+            at,
+            ..
+        } = event;
+        let near =
+            |x: f64, y: f64, max: f64| (pointer.client_x - x).hypot(pointer.client_y - y) <= max;
+        if !near(press.client_x, press.client_y, CLICK_DISTANCE_THRESHOLD)
+            || at.saturating_duration_since(press.pressed_at) > CLICK_TIME_THRESHOLD
+        {
+            return Vec::new();
+        }
+
+        // The click is on the innermost object that was both pressed and
+        // released on.
+        let common = path.iter().zip(&press.path).take_while(|(a, b)| a == b);
+        let common: Vec<&String> = common.map(|(a, _)| a).collect();
+        let Some(target) = common.last().map(|t| t.to_string()) else {
+            return Vec::new();
+        };
+        let clicks = *clicks.unwrap_or_default();
+        let click = |kind, spine: Vec<SpineNode>| {
+            let spine = spine
+                .into_iter()
+                .filter(|n| common.contains(&&n.byo_id))
+                .collect();
+            let mut pointer = pointer.clone();
+            pointer.target = target.clone();
+            PointerEvent {
+                at,
+                ..PointerEvent::new(kind, *pointer, spine)
+            }
+        };
+
+        if pointer.button != 0 {
+            return vec![click(EventKind::AuxClick, clicks.aux_click)];
+        }
+        let mut events = vec![click(EventKind::Click, clicks.click)];
+        let key = (pointer.pointer_id, target.clone());
+        let is_double = self.click_states.remove(&key).is_some_and(|last| {
+            near(last.client_x, last.client_y, DBLCLICK_DISTANCE_THRESHOLD)
+                && at.saturating_duration_since(last.clicked_at) <= DBLCLICK_TIME_THRESHOLD
+        });
+        if is_double {
+            // Reset — next click starts fresh
+            events.push(click(EventKind::DblClick, clicks.dbl_click));
+        } else {
+            self.click_states.insert(
+                key,
+                ClickState {
+                    clicked_at: at,
                     client_x: pointer.client_x,
                     client_y: pointer.client_y,
                 },
             );
         }
-
-        // Check pointer capture: if captured, override spine to just the target
-        let effective_spine = if let Some(capture_id) = self.capture_state.get(pointer.pointer_id) {
-            // Find the capture target in the spine, or use it alone
-            if let Some(node) = spine.iter().find(|n| n.byo_id == *capture_id) {
-                vec![node.clone()]
-            } else {
-                // Capture target not in spine — still deliver to it
-                vec![SpineNode::direct(
-                    capture_id.clone(),
-                    pointer.client_x,
-                    pointer.client_y,
-                    0.0,
-                    0.0,
-                )]
-            }
-        } else {
-            spine
-        };
-
-        // Build dispatch order: capture phase (root→leaf), then bubble phase (leaf→root)
-        let mut dispatch_order = Vec::new();
-
-        // Capture phase: root → leaf
-        for (i, node) in effective_spine.iter().enumerate() {
-            if node.phase.includes_capture() {
-                dispatch_order.push(i);
-            }
-        }
-
-        // Bubble phase: leaf → root
-        for (i, node) in effective_spine.iter().enumerate().rev() {
-            if node.phase.includes_bubble() {
-                dispatch_order.push(i);
-            }
-        }
-
-        if dispatch_order.is_empty() {
-            // Even with no subscribers, derive click from pointerup
-            if kind == EventKind::PointerUp {
-                let inflight_id = self.next_inflight_id;
-                self.next_inflight_id += 1;
-                let prop = InFlightPropagation {
-                    kind,
-                    pointer,
-                    spine: effective_spine,
-                    dispatch_order: Vec::new(),
-                    current_step: 0,
-                    inflight_id,
-                    pending_ack_key: None,
-                    sent_at: None,
-                    stopped: false,
-                    forward_depth: 0,
-                };
-                self.on_propagation_complete(&prop);
-                self.drain_deferred();
-            }
-            return;
-        }
-
-        let inflight_id = self.next_inflight_id;
-        self.next_inflight_id += 1;
-
-        let mut propagation = InFlightPropagation {
-            kind,
-            pointer,
-            spine: effective_spine,
-            dispatch_order,
-            current_step: 0,
-            inflight_id,
-            pending_ack_key: None,
-            sent_at: None,
-            stopped: false,
-            forward_depth: 0,
-        };
-
-        // Start dispatching
-        self.dispatch_next(&mut propagation);
-
-        if !propagation.stopped && propagation.current_step < propagation.dispatch_order.len() {
-            // Still in-flight — store it keyed by unique inflight_id
-            self.in_flight.insert(inflight_id, propagation);
-        } else {
-            // Propagation completed immediately (all passive, or no non-passive subscribers)
-            self.on_propagation_complete(&propagation);
-            self.drain_deferred();
-        }
-    }
-
-    fn dispatch_next(&mut self, prop: &mut InFlightPropagation) {
-        if prop.stopped || prop.current_step >= prop.dispatch_order.len() {
-            return;
-        }
-
-        let spine_idx = prop.dispatch_order[prop.current_step];
-        let node = &prop.spine[spine_idx];
-        let seq = self.seq.next(&prop.kind);
-
-        // Build props
-        let props = build_event_props(&prop.pointer, node, node.verbose);
-
-        // Emit the event
-        let kind_str = prop.kind.as_str();
-        let id = node.byo_id.clone();
-        self.emitter
-            .frame(|em| em.event(kind_str, seq, &id, &props));
-
-        // Track: ack_map maps (kind, wire_seq) → inflight_id
-        let ack_key = (prop.kind.clone(), seq);
-        prop.pending_ack_key = Some(ack_key.clone());
-        prop.sent_at = Some(Instant::now());
-        self.ack_map.insert(ack_key, prop.inflight_id);
-
-        if node.passive {
-            // Passive: don't wait for ACK, advance immediately
-            // Splice forward spine before advancing (no ACK to trigger it)
-            prop.splice_forward();
-            prop.current_step += 1;
-            self.dispatch_next(prop);
-        }
-    }
-
-    fn handle_ack(&mut self, kind: EventKind, seq: u64, handled: bool, capture: bool) {
-        let ack_key = (kind, seq);
-        let Some(inflight_id) = self.ack_map.remove(&ack_key) else {
-            return;
-        };
-
-        let Some(mut prop) = self.in_flight.remove(&inflight_id) else {
-            return;
-        };
-
-        // Handle pointer capture request (idempotent — skip if already
-        // captured by the same target to avoid gotpointercapture floods).
-        if capture {
-            let spine_idx = prop.dispatch_order[prop.current_step];
-            let node = &prop.spine[spine_idx];
-            let already_captured = self
-                .capture_state
-                .get(prop.pointer.pointer_id)
-                .is_some_and(|id| id == node.byo_id);
-
-            if !already_captured {
-                self.capture_state
-                    .insert(prop.pointer.pointer_id, node.byo_id.clone());
-
-                // Emit gotpointercapture
-                let cap_seq = self.seq.next(&EventKind::GotPointerCapture);
-                let id = node.byo_id.clone();
-                self.emitter.frame(|em| {
-                    em.event(
-                        "gotpointercapture",
-                        cap_seq,
-                        &id,
-                        &[Prop::val("pointer-id", prop.pointer.pointer_id.to_string())],
-                    )
-                });
-            }
-        }
-
-        if handled {
-            // Stop propagation
-            prop.stopped = true;
-            self.on_propagation_complete(&prop);
-            self.drain_deferred();
-            return;
-        }
-
-        // Splice forward spine if the current node has one
-        prop.splice_forward();
-
-        // Advance to next step
-        prop.current_step += 1;
-        self.dispatch_next(&mut prop);
-
-        if !prop.stopped && prop.current_step < prop.dispatch_order.len() {
-            self.in_flight.insert(prop.inflight_id, prop);
-        } else {
-            // Propagation complete
-            self.on_propagation_complete(&prop);
-            self.drain_deferred();
-        }
-    }
-
-    fn emit_non_bubbling(&mut self, kind: &EventKind, pointer: &PointerData, spine: &[SpineNode]) {
-        // For non-bubbling events, just fire on each subscribed node directly
-        let kind_str = kind.as_str();
-        for node in spine {
-            let seq = self.seq.next(kind);
-            let props = build_event_props(pointer, node, node.verbose);
-            let id = node.byo_id.clone();
-            self.emitter
-                .frame(|em| em.event(kind_str, seq, &id, &props));
-        }
-    }
-
-    /// Check for timed-out in-flight propagations and advance them.
-    fn check_timeouts(&mut self) {
-        let now = Instant::now();
-        let timed_out: Vec<u64> = self
-            .in_flight
-            .iter()
-            .filter(|(_, prop)| {
-                prop.sent_at
-                    .is_some_and(|sent| now.duration_since(sent) > ACK_TIMEOUT)
-            })
-            .map(|(k, _)| *k)
-            .collect();
-
-        for inflight_id in timed_out {
-            if let Some(mut prop) = self.in_flight.remove(&inflight_id) {
-                // Remove from ack_map
-                if let Some(ref ack_key) = prop.pending_ack_key {
-                    self.ack_map.remove(ack_key);
-                }
-
-                warn!(
-                    "ACK timeout for {} on {}",
-                    prop.kind.as_str(),
-                    prop.spine
-                        .get(*prop.dispatch_order.get(prop.current_step).unwrap_or(&0))
-                        .map(|n| n.byo_id.as_str())
-                        .unwrap_or("?")
-                );
-
-                // Advance past the timed-out step
-                prop.current_step += 1;
-                self.dispatch_next(&mut prop);
-
-                if !prop.stopped && prop.current_step < prop.dispatch_order.len() {
-                    self.in_flight.insert(prop.inflight_id, prop);
-                } else {
-                    // Propagation complete (after timeout)
-                    self.on_propagation_complete(&prop);
-                }
-            }
-        }
-
-        // Evict stale click_states (entries older than dblclick threshold + margin)
-        self.click_states
-            .retain(|_, cs| cs.clicked_at.elapsed() < DBLCLICK_TIME_THRESHOLD * 2);
-
-        // Drain any deferred events from completions
-        self.drain_deferred();
-    }
-
-    /// Called when an in-flight propagation completes (all steps done or stopped).
-    /// Derives click/auxclick/dblclick events from pointerup completions.
-    fn on_propagation_complete(&mut self, prop: &InFlightPropagation) {
-        if prop.kind != EventKind::PointerUp {
-            return;
-        }
-
-        let Some(press) = self.press_states.remove(&prop.pointer.pointer_id) else {
-            return;
-        };
-
-        // Check distance and time thresholds
-        let dx = prop.pointer.client_x - press.client_x;
-        let dy = prop.pointer.client_y - press.client_y;
-        let dist = (dx * dx + dy * dy).sqrt();
-        let elapsed = press.pressed_at.elapsed();
-
-        if dist > CLICK_DISTANCE_THRESHOLD || elapsed > CLICK_TIME_THRESHOLD {
-            return;
-        }
-
-        // Derive click kind based on button
-        let click_kind = if press.button == 0 {
-            EventKind::Click
-        } else {
-            EventKind::AuxClick
-        };
-
-        // Use the pointerup's spine — click bubbles through the same path
-        self.deferred
-            .push((click_kind, prop.pointer.clone(), prop.spine.clone()));
-
-        // Check for dblclick (only primary button)
-        if press.button == 0 {
-            let target_id = prop
-                .spine
-                .last()
-                .map(|n| n.byo_id.clone())
-                .unwrap_or_default();
-            let key = (prop.pointer.pointer_id, target_id);
-
-            if let Some(prev_click) = self.click_states.get(&key) {
-                let click_dx = prop.pointer.client_x - prev_click.client_x;
-                let click_dy = prop.pointer.client_y - prev_click.client_y;
-                let click_dist = (click_dx * click_dx + click_dy * click_dy).sqrt();
-                let click_elapsed = prev_click.clicked_at.elapsed();
-
-                if click_dist <= DBLCLICK_DISTANCE_THRESHOLD
-                    && click_elapsed <= DBLCLICK_TIME_THRESHOLD
-                {
-                    self.deferred.push((
-                        EventKind::DblClick,
-                        prop.pointer.clone(),
-                        prop.spine.clone(),
-                    ));
-                    // Reset — next click starts fresh
-                    self.click_states.remove(&key);
-                    return;
-                }
-            }
-
-            // Record this click for future dblclick detection
-            let key = (
-                prop.pointer.pointer_id,
-                prop.spine
-                    .last()
-                    .map(|n| n.byo_id.clone())
-                    .unwrap_or_default(),
-            );
-            self.click_states.insert(
-                key,
-                ClickState {
-                    clicked_at: Instant::now(),
-                    client_x: prop.pointer.client_x,
-                    client_y: prop.pointer.client_y,
-                },
-            );
-        }
-    }
-
-    /// Drain and dispatch any deferred events (click/dblclick derived from pointerup).
-    fn drain_deferred(&mut self) {
-        let deferred = std::mem::take(&mut self.deferred);
-        for (kind, pointer, spine) in deferred {
-            self.handle_new_event(kind, pointer, spine);
-        }
+        events
     }
 
     /// Release pointer capture for a given pointer ID.
     fn release_capture(&mut self, pointer_id: i64) {
         if let Some(target_id) = self.capture_state.remove_and_get(pointer_id) {
-            let seq = self.seq.next(&EventKind::LostPointerCapture);
-            self.emitter.frame(|em| {
-                em.event(
-                    "lostpointercapture",
-                    seq,
-                    &target_id,
-                    &[Prop::val("pointer-id", pointer_id.to_string())],
-                )
-            });
+            self.emit(
+                &EventKind::LostPointerCapture,
+                &target_id,
+                &[Prop::val("pointer-id", pointer_id.to_string())],
+            );
         }
     }
+}
+
+/// Whether `new` makes `old`, which is still queued, irrelevant.
+fn can_merge(old: &PointerEvent, new: &PointerEvent) -> bool {
+    let ids = |e: &PointerEvent| e.spine.iter().map(|n| n.byo_id.clone()).collect::<Vec<_>>();
+    matches!(new.kind, EventKind::PointerMove | EventKind::Scroll)
+        && old.kind == new.kind
+        && old.for_capture == new.for_capture
+        && old.pointer.target == new.pointer.target
+        && ids(old) == ids(new)
 }
 
 /// Build wire-format props for a pointer event.
@@ -977,60 +1057,243 @@ pub fn spawn_engine(emitter: StdoutEmitter, capture_state: CaptureState) -> Engi
             loop {
                 // Block indefinitely when idle; use timeout only when
                 // ACKs are outstanding (need periodic timeout checks).
-                let result = if engine.in_flight.is_empty() {
-                    rx.recv()
-                        .map_err(|_| std::sync::mpsc::RecvTimeoutError::Disconnected)
-                } else {
+                let input = if engine.is_waiting() {
                     rx.recv_timeout(Duration::from_millis(50))
+                } else {
+                    rx.recv().map_err(|_| RecvTimeoutError::Disconnected)
                 };
-
-                match result {
-                    Ok(EngineInput::NewEvent {
-                        kind,
-                        pointer,
-                        spine,
-                    }) => {
-                        // Dispatch first (pointerup should still route to capture target),
-                        // then release capture afterwards.
-                        let should_release =
-                            matches!(kind, EventKind::PointerUp | EventKind::PointerCancel);
-                        let pointer_id = pointer.pointer_id;
-                        engine.handle_new_event(kind, *pointer, spine);
-                        if should_release {
-                            engine.release_capture(pointer_id);
-                        }
-                    }
-                    Ok(EngineInput::Ack {
-                        kind,
-                        seq,
-                        handled,
-                        capture,
-                    }) => {
-                        engine.handle_ack(kind, seq, handled, capture);
-                    }
-                    Ok(EngineInput::EntityDestroyed { byo_id }) => {
-                        // Release any captures targeting the destroyed entity.
-                        for pid in engine.capture_state.entries_targeting(&byo_id) {
-                            engine.release_capture(pid);
-                        }
-                    }
+                match input {
                     Ok(EngineInput::Shutdown) => {
                         info!("propagation engine shutting down");
                         break;
                     }
-                    Err(std::sync::mpsc::RecvTimeoutError::Timeout) => {}
-                    Err(std::sync::mpsc::RecvTimeoutError::Disconnected) => {
+                    Ok(input) => engine.handle(input),
+                    Err(RecvTimeoutError::Timeout) => {}
+                    Err(RecvTimeoutError::Disconnected) => {
                         debug!("propagation engine channel disconnected");
                         break;
                     }
                 }
-
-                if !engine.in_flight.is_empty() {
-                    engine.check_timeouts();
-                }
+                engine.check_timeouts(Instant::now());
             }
         })
         .expect("failed to spawn propagation engine thread");
 
     EngineHandle { tx }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    struct Test {
+        engine: Engine,
+        output: Arc<Mutex<Vec<u8>>>,
+    }
+
+    fn node(id: &str) -> SpineNode {
+        SpineNode::direct(id.into(), 0.0, 0.0, 10.0, 10.0)
+    }
+
+    fn event(kind: EventKind, spine: &[&str]) -> PointerEvent {
+        let mut pointer = PointerData::mouse(5.0, 5.0, true);
+        if matches!(kind, EventKind::PointerDown | EventKind::PointerUp) {
+            pointer.button = 0;
+        }
+        pointer.buttons = u16::from(kind == EventKind::PointerDown);
+        let mut event = PointerEvent::new(kind, pointer, spine.iter().map(|i| node(i)).collect());
+        event.path = vec!["a:root".into(), "a:b".into()];
+        event
+    }
+
+    fn release(spine: &[&str], click: &[&str]) -> PointerEvent {
+        PointerEvent {
+            clicks: Some(Box::new(ClickSpines {
+                click: click.iter().map(|i| node(i)).collect(),
+                ..default()
+            })),
+            ..event(EventKind::PointerUp, spine)
+        }
+    }
+
+    impl Test {
+        fn new() -> Self {
+            let (emitter, output) = StdoutEmitter::to_buffer();
+            Self {
+                engine: Engine::new(emitter, CaptureState::default()),
+                output,
+            }
+        }
+        fn pointer(&mut self, event: PointerEvent) {
+            self.engine.handle(EngineInput::Pointer(event));
+        }
+        fn ack(&mut self, kind: EventKind, seq: u64, handled: bool, capture: bool) {
+            self.engine.handle(EngineInput::Ack {
+                kind,
+                seq,
+                handled,
+                capture,
+            });
+        }
+        fn time_out(&mut self) {
+            self.engine.check_timeouts(Instant::now() + ACK_TIMEOUT * 2);
+        }
+        /// Events sent since the last call, as "kind seq id".
+        fn sent(&mut self) -> Vec<String> {
+            let output = std::mem::take(&mut *self.output.lock().unwrap());
+            let output = String::from_utf8(output).unwrap();
+            let events = output.split("\x1b_B").skip(1);
+            events
+                .map(|e| {
+                    let words: Vec<&str> = e.split_whitespace().take(3).collect();
+                    words.join(" ").trim_start_matches('!').to_owned()
+                })
+                .collect()
+        }
+    }
+
+    #[test]
+    fn click_without_pointer_events() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &[]));
+        t.pointer(release(&[], &["a:b"]));
+        assert_eq!(t.sent(), ["click 0 a:b"]);
+    }
+
+    #[test]
+    fn slow_ack_still_clicks() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &["a:b"]));
+        std::thread::sleep(Duration::from_millis(5));
+        t.pointer(release(&["a:b"], &["a:b"]));
+        assert_eq!(t.sent(), ["pointerdown 0 a:b"]);
+        // The app takes longer than a click may.
+        for press in t.engine.presses.values_mut().flat_map(|p| p.values_mut()) {
+            press.pressed_at += Duration::from_millis(1);
+        }
+        t.ack(EventKind::PointerDown, 0, true, false);
+        assert_eq!(t.sent(), ["pointerup 0 a:b"]);
+        t.ack(EventKind::PointerUp, 0, true, false);
+        assert_eq!(t.sent(), ["click 0 a:b"]);
+    }
+
+    #[test]
+    fn click_is_on_common_ancestor() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &[]));
+        let mut up = release(&[], &["a:root", "a:c"]);
+        up.path = vec!["a:root".into(), "a:c".into()];
+        t.pointer(up);
+        assert_eq!(t.sent(), ["click 0 a:root"]);
+    }
+
+    #[test]
+    fn events_wait_for_their_turn_and_moves_merge() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &["a:b"]));
+        for x in [1.0, 2.0, 3.0] {
+            let mut e = event(EventKind::PointerMove, &["a:b"]);
+            e.pointer.client_x = x;
+            t.pointer(e);
+        }
+        t.pointer(event(EventKind::PointerLeave, &["a:b"]));
+        assert_eq!(t.sent(), ["pointerdown 0 a:b"]);
+        // Scrolling goes on meanwhile.
+        t.pointer(event(EventKind::Scroll, &["a:s"]));
+        assert_eq!(t.sent(), ["scroll 0 a:s"]);
+        t.ack(EventKind::PointerDown, 0, true, false);
+        assert_eq!(t.sent(), ["pointermove 0 a:b"]);
+        t.ack(EventKind::PointerMove, 0, true, false);
+        assert_eq!(t.sent(), ["pointerleave 0 a:b"]);
+    }
+
+    #[test]
+    fn ack_from_passive_subscriber_is_ignored() {
+        let mut t = Test::new();
+        let mut e = event(EventKind::PointerDown, &["a:root", "a:b"]);
+        e.spine[1].passive = true;
+        t.pointer(e);
+        assert_eq!(t.sent(), ["pointerdown 0 a:b", "pointerdown 1 a:root"]);
+        t.ack(EventKind::PointerDown, 0, true, true);
+        assert!(t.engine.capture_state.is_empty());
+        assert!(t.engine.is_waiting());
+        t.ack(EventKind::PointerDown, 1, true, true);
+        assert_eq!(t.engine.capture_state.get(1).unwrap(), "a:root");
+    }
+
+    #[test]
+    fn capture_ends_with_the_last_button() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &["a:b"]));
+        // The release is there before the ACK that asks for the capture.
+        t.pointer(release(&[], &[]));
+        t.ack(EventKind::PointerDown, 0, true, true);
+        assert_eq!(
+            t.sent(),
+            [
+                "pointerdown 0 a:b",
+                "gotpointercapture 0 a:b",
+                "pointerup 0 a:b"
+            ]
+        );
+        t.ack(EventKind::PointerUp, 0, true, true);
+        assert_eq!(t.sent(), ["lostpointercapture 0 a:b"]);
+        assert!(t.engine.capture_state.is_empty());
+
+        // Without a button there is nothing to capture, and leftovers of the
+        // last capture mean nothing.
+        t.pointer(event(EventKind::PointerMove, &["a:b"]));
+        t.ack(EventKind::PointerMove, 0, true, true);
+        assert!(t.engine.capture_state.is_empty());
+        t.sent();
+        t.pointer(PointerEvent {
+            for_capture: true,
+            ..release(&["a:b"], &["a:b"])
+        });
+        assert_eq!(t.sent(), [""; 0]);
+    }
+
+    #[test]
+    fn destroyed_target_is_not_waited_for() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerDown, &["a:root", "a:b"]));
+        t.pointer(event(EventKind::PointerMove, &["a:b"]));
+        t.ack(EventKind::PointerDown, 0, false, true);
+        t.sent();
+        t.engine.handle(EngineInput::EntityDestroyed {
+            byo_id: "a:b".into(),
+        });
+        assert_eq!(t.sent(), ["lostpointercapture 0 a:b"]);
+        t.ack(EventKind::PointerDown, 1, true, false);
+        assert_eq!(t.sent(), [""; 0]);
+        assert!(!t.engine.is_waiting());
+    }
+
+    #[test]
+    fn hung_client_is_waited_for_once() {
+        let mut t = Test::new();
+        t.pointer(event(EventKind::PointerMove, &["ok:x", "hung:x"]));
+        t.time_out();
+        t.ack(EventKind::PointerMove, 1, false, false);
+        assert_eq!(t.sent(), ["pointermove 0 hung:x", "pointermove 1 ok:x"]);
+        t.pointer(event(EventKind::PointerMove, &["ok:x", "hung:x"]));
+        assert_eq!(t.sent(), ["pointermove 2 hung:x", "pointermove 3 ok:x"]);
+        t.ack(EventKind::PointerMove, 3, false, false);
+        // It is back.
+        t.ack(EventKind::PointerMove, 0, true, false);
+        t.pointer(event(EventKind::PointerMove, &["ok:x", "hung:x"]));
+        assert_eq!(t.sent(), ["pointermove 4 hung:x"]);
+    }
+
+    #[test]
+    fn double_click() {
+        let mut t = Test::new();
+        for _ in 0..2 {
+            t.pointer(event(EventKind::PointerDown, &[]));
+            let mut up = release(&[], &[]);
+            up.clicks.as_mut().unwrap().dbl_click = vec![node("a:b")];
+            t.pointer(up);
+        }
+        assert_eq!(t.sent(), ["dblclick 0 a:b"]);
+    }
 }

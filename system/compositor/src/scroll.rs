@@ -186,6 +186,10 @@ pub struct SyntheticScroll {
     pub content_height: f64,
     pub viewport_width: f64,
     pub viewport_height: f64,
+    /// Clamped scroll position.
+    pub scroll: (f64, f64),
+    /// How far past the bounds it is.
+    pub overflow: (f64, f64),
 }
 
 /// Per-entity overscroll visual offset (applied as UiTransform translation).
@@ -285,6 +289,16 @@ impl ScrollPhysics {
             .get(&entity)
             .map(|s| (s.overflow_x(), s.overflow_y()))
             .unwrap_or((0.0, 0.0))
+    }
+
+    /// Forget what an entity was doing, because it was put somewhere else.
+    pub fn stop(&mut self, entity: Entity) {
+        self.states.remove(&entity);
+    }
+
+    /// Whether an entity is being scrolled, or moves by itself.
+    pub fn is_active(&self, entity: Entity) -> bool {
+        self.states.contains_key(&entity)
     }
 
     /// Override physics state from controlled scroll props.
@@ -400,6 +414,8 @@ impl ScrollPhysics {
         let touch_held = self.touch_held();
 
         for (&entity, state) in &mut self.states {
+            let before = (state.scroll_x, state.scroll_y);
+            let mut momentum = (0.0, 0.0);
             match state.phase {
                 ScrollPhase::Active => {
                     // No spring during Active — overscroll accumulates freely
@@ -465,15 +481,7 @@ impl ScrollPhysics {
                         // Apply momentum delta (negated, same convention as on_raw_scroll)
                         state.scroll_x -= delta_x;
                         state.scroll_y -= delta_y;
-                        events.push(SyntheticScroll {
-                            entity,
-                            delta_x,
-                            delta_y,
-                            content_width: state.content_width,
-                            content_height: state.content_height,
-                            viewport_width: state.viewport_width,
-                            viewport_height: state.viewport_height,
-                        });
+                        momentum = (delta_x, delta_y);
                     }
 
                     // Spring scroll back toward [0, max] after release
@@ -490,6 +498,21 @@ impl ScrollPhysics {
                         to_remove.push(entity);
                     }
                 }
+            }
+
+            // Also while it springs back, or others would keep the overscroll.
+            if before != (state.scroll_x, state.scroll_y) {
+                events.push(SyntheticScroll {
+                    entity,
+                    delta_x: momentum.0,
+                    delta_y: momentum.1,
+                    content_width: state.content_width,
+                    content_height: state.content_height,
+                    viewport_width: state.viewport_width,
+                    viewport_height: state.viewport_height,
+                    scroll: (state.clamped_x(), state.clamped_y()),
+                    overflow: (state.overflow_x(), state.overflow_y()),
+                });
             }
         }
 
@@ -604,7 +627,7 @@ fn spring_toward_bounds(state: &mut EntityScrollState, dt: f64) {
 // ---------------------------------------------------------------------------
 
 use crate::events::config::EventSubscriptions;
-use crate::events::engine::{EngineHandle, EngineInput, PointerData, SpineNode};
+use crate::events::engine::{EngineHandle, EngineInput, PointerData, PointerEvent, SpineNode};
 use crate::events::observers::{compute_element_size, find_scroll_event_target};
 use crate::id_map::IdMap;
 use bevy::ui::ScrollPosition;
@@ -705,8 +728,8 @@ pub fn tick_scroll_physics(
         let (w, h) = compute_element_size(event_target, &node_query);
 
         // Read authoritative clamped position and overflow (compositor owns scroll state)
-        let (scroll_x, scroll_y) = physics.clamped_position(event.entity);
-        let (overflow_x, overflow_y) = physics.overflow(event.entity);
+        let (scroll_x, scroll_y) = event.scroll;
+        let (overflow_x, overflow_y) = event.overflow;
 
         let mut pointer = PointerData::mouse(0.0, 0.0, true);
         pointer.scroll_delta_x = event.delta_x;
@@ -725,11 +748,11 @@ pub fn tick_scroll_physics(
 
         let spine = vec![SpineNode::direct(target_byo_id.to_string(), 0.0, 0.0, w, h)];
 
-        engine.send(EngineInput::NewEvent {
-            kind: EventKind::Scroll,
-            pointer: Box::new(pointer),
+        engine.send(EngineInput::Pointer(PointerEvent::new(
+            EventKind::Scroll,
+            pointer,
             spine,
-        });
+        )));
     }
 }
 
