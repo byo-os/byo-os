@@ -138,19 +138,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Ack { kind, seq, props } => {
-                let has = |name| {
-                    props.iter().any(|p| match p {
-                        byo::Prop::Value { key, value } => key == name && value == "true",
-                        byo::Prop::Boolean { key } => key == name,
-                        _ => false,
-                    })
-                };
-                let ack = Ack {
-                    kind: kind.clone(),
-                    seq: *seq,
-                    handled: has("handled"),
-                    capture: has("capture"),
-                };
+                let ack = Ack::new(kind.clone(), *seq, props);
                 // What an input method sent before it comes first.
                 let inputs = world.get_resource::<Messages<SeatInput>>();
                 if inputs.is_some_and(|m| m.iter_current_update_messages().next().is_some()) {

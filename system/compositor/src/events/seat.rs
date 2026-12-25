@@ -11,6 +11,7 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::sync::Mutex;
 use std::sync::mpsc::Receiver;
+use std::time::{Duration, Instant};
 
 use bevy::ecs::message::MessageCursor;
 use bevy::input::ButtonState;
@@ -22,7 +23,7 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 use super::config::{EventSubscriptions, Phase};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use crate::id_map::IdMap;
-use crate::io::StdoutEmitter;
+use crate::io::{Overtaking, Received, StdoutEmitter};
 use crate::props::view::ViewProps;
 use crate::tree::ByoNode;
 
@@ -30,6 +31,9 @@ use crate::tree::ByoNode;
 pub const SEAT: &str = "seat";
 pub const KEYBOARD: &str = "keyboard";
 pub const POINTER: &str = "pointer";
+
+/// How long an update can take longer to deliver more than one key.
+const PATIENCE: Duration = Duration::from_millis(3);
 
 /// Props of what belongs to a seat: a `keyboard`, `pointer` or `ime`.
 #[derive(Component, Debug, Default, Clone, FromProps)]
@@ -164,8 +168,12 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         }
         run.finish_keys();
         run.start_keys();
+        run.finish_quickly();
         run.update_imes();
     });
+    if let Some(overtaking) = world.get_resource::<Overtaking>().cloned() {
+        overtaking.catch_up(&mut world.resource_mut::<Received>());
+    }
 }
 
 struct Run<'a> {
@@ -731,14 +739,37 @@ impl Run<'_> {
             receiver.try_iter().collect()
         };
         for done in done {
-            let Some(state) = self.seats.seats.get_mut(&done.seat) else {
-                continue;
-            };
-            if let Some(key) = state.current.take()
-                && !done.handled
-            {
-                self.default_action(&done.seat, &key);
+            self.finish_key(done);
+        }
+    }
+
+    fn finish_key(&mut self, done: KeyDone) {
+        let Some(state) = self.seats.seats.get_mut(&done.seat) else {
+            return;
+        };
+        if let Some(key) = state.current.take()
+            && !done.handled
+        {
+            self.default_action(&done.seat, &key);
+        }
+    }
+
+    /// Deliver as many keys as possible in this update. Most answers come at once.
+    fn finish_quickly(&mut self) {
+        let start = Instant::now();
+        while let Some(rest) = PATIENCE.checked_sub(start.elapsed()) {
+            let mut seats = self.seats.seats.values();
+            let is_behind = seats.any(|s| s.current.is_some() && !s.queue.is_empty());
+            let overtaking = self.world.get_resource::<Overtaking>();
+            if !is_behind || overtaking.is_none_or(|o| o.is_blocked()) {
+                return;
             }
+            let done = self.seats.done.lock().unwrap().recv_timeout(rest);
+            let Ok(done) = done else {
+                return;
+            };
+            self.finish_key(done);
+            self.start_keys();
         }
     }
 

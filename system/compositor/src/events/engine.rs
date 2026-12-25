@@ -328,6 +328,24 @@ pub struct Ack {
     pub capture: bool,
 }
 
+impl Ack {
+    pub fn new(kind: EventKind, seq: u64, props: &[Prop]) -> Self {
+        let has = |name| {
+            props.iter().any(|p| match p {
+                Prop::Value { key, value } => key == name && value == "true",
+                Prop::Boolean { key } => key == name,
+                Prop::Remove { .. } => false,
+            })
+        };
+        Self {
+            kind,
+            seq,
+            handled: has("handled"),
+            capture: has("capture"),
+        }
+    }
+}
+
 /// Messages sent to the propagation engine.
 pub enum EngineInput {
     /// A new event from a keyboard or input method.

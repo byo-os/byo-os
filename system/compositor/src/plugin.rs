@@ -38,6 +38,7 @@ impl Plugin for ByoPlugin {
         app.init_resource::<IdMap>()
             .init_resource::<kitty_gfx::store::KittyGfxImageStore>()
             .init_resource::<io::DeferredTtyEvents>()
+            .init_resource::<io::Received>()
             .init_resource::<scroll::ScrollPhysics>()
             .init_resource::<resize::ResizeSeqCounter>()
             .add_message::<ByoBatch>()
@@ -45,8 +46,9 @@ impl Plugin for ByoPlugin {
                 Startup,
                 (
                     font::setup_font_store,
-                    io::setup_io,
+                    |mut commands: Commands| commands.insert_resource(io::StdoutEmitter::new()),
                     setup_engine,
+                    io::setup_io,
                     tty::setup_root_tty,
                 )
                     .chain(),

@@ -10,8 +10,10 @@ use byo::protocol::PragmaKind;
 use byo::scanner::{Handler, Scanner};
 use bytes::Bytes;
 use std::io::{self, IsTerminal, Read, Write};
+use std::sync::atomic::{AtomicUsize, Ordering};
 use std::sync::{Arc, Mutex};
 
+use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat;
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
@@ -173,12 +175,78 @@ impl Pings {
     }
 }
 
+/// Lets answers to events overtake commands that can't make a difference for them.
+///
+/// Keys wait for the answer to the one before, because that may have moved the focus. If
+/// each took a frame, fast typing would lag behind.
+#[derive(Resource, Clone)]
+pub struct Overtaking {
+    engine: EngineHandle,
+    /// Batches with commands that can make a difference, which aren't carried out yet.
+    pending: Arc<AtomicUsize>,
+}
+
+impl Overtaking {
+    fn new(engine: EngineHandle) -> Self {
+        let pending = Arc::default();
+        Self { engine, pending }
+    }
+
+    /// Whether the focus, or what gets text, may be another one afterwards.
+    fn matters(commands: &[byo::Command]) -> bool {
+        commands.iter().any(|command| match command {
+            byo::Command::Message { .. } | byo::Command::Destroy { .. } => true,
+            byo::Command::Upsert { props, .. } => props.iter().any(|p| match p {
+                byo::Prop::Boolean { key } | byo::Prop::Value { key, .. } => key == "autofocus",
+                byo::Prop::Remove { .. } => false,
+            }),
+            _ => false,
+        })
+    }
+
+    /// Take the answers out of `commands`, if nothing that matters is before them.
+    fn take(&self, commands: &mut Vec<byo::Command>) {
+        if Self::matters(commands) {
+            self.pending.fetch_add(1, Ordering::SeqCst);
+            return;
+        }
+        if self.is_blocked() {
+            return;
+        }
+        commands.retain(|command| match command {
+            byo::Command::Ack {
+                kind, seq, props, ..
+            } => {
+                let ack = Ack::new(kind.clone(), *seq, props);
+                self.engine.send(EngineInput::Ack(ack));
+                false
+            }
+            _ => true,
+        });
+    }
+
+    pub fn is_blocked(&self) -> bool {
+        self.pending.load(Ordering::SeqCst) > 0
+    }
+
+    /// Everything that was received before this update has been carried out.
+    pub fn catch_up(&self, received: &mut Received) {
+        let count = std::mem::take(&mut received.0);
+        self.pending.fetch_sub(count, Ordering::SeqCst);
+    }
+}
+
+/// How many batches that matter were received in this update.
+#[derive(Resource, Default)]
+pub struct Received(usize);
+
 /// Scanner handler that parses BYO payloads and sends them through a single
 /// ordered channel, then wakes the Bevy event loop for immediate processing.
 struct StdinHandler {
     tx: TrackedSender<StdinEvent>,
     event_loop_proxy: EventLoopProxy<WinitUserEvent>,
     pings: Pings,
+    overtaking: Overtaking,
     /// Current passthrough target. `"/"` = root tty, empty = discard.
     pipe_target: String,
 }
@@ -191,6 +259,7 @@ impl Handler for StdinHandler {
             Ok(mut commands) => {
                 trace!("parsed {} commands", commands.len());
                 self.pings.take(&mut commands);
+                self.overtaking.take(&mut commands);
                 if commands.is_empty() {
                     return;
                 }
@@ -253,15 +322,22 @@ impl Handler for StdinHandler {
 
 /// Startup system: spawns the stdin reader thread, creates the stdout
 /// emitter, and sends the initial observe subscription.
-pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrapper>) {
+pub fn setup_io(
+    mut commands: Commands,
+    event_loop_proxy: Res<EventLoopProxyWrapper>,
+    engine: Res<EngineHandle>,
+    emitter: Res<StdoutEmitter>,
+) {
     let (tx, rx) = tracked_channel::<StdinEvent>("stdin", 1024, 512);
 
     // Clone the inner winit EventLoopProxy for the stdin thread
     let proxy: EventLoopProxy<WinitUserEvent> = (*event_loop_proxy).clone();
 
-    let emitter = StdoutEmitter::new();
+    let emitter = emitter.clone();
     let pings = Pings::new(emitter.clone());
     commands.insert_resource(pings.clone());
+    let overtaking = Overtaking::new(engine.clone());
+    commands.insert_resource(overtaking.clone());
 
     // Spawn stdin reader thread
     std::thread::spawn(move || {
@@ -270,6 +346,7 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
             tx,
             event_loop_proxy: proxy,
             pings,
+            overtaking,
             pipe_target: "/".to_string(),
         };
         let stdin = io::stdin();
@@ -322,7 +399,6 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
     });
 
     commands.insert_resource(StdinEventQueue { rx: Mutex::new(rx) });
-    commands.insert_resource(emitter);
 }
 
 /// PreUpdate system: drains the unified stdin event queue.
@@ -338,6 +414,7 @@ pub fn process_stdin_events(
     mut deferred: ResMut<DeferredTtyEvents>,
     mut redraw: MessageWriter<RequestRedraw>,
     mut exit: MessageWriter<AppExit>,
+    mut received: ResMut<Received>,
 ) {
     let rx = queue.rx.lock().unwrap();
     let mut got_events = false;
@@ -346,6 +423,7 @@ pub fn process_stdin_events(
         match event {
             StdinEvent::Byo(commands) => {
                 debug!("received batch of {} commands", commands.len());
+                received.0 += usize::from(Overtaking::matters(&commands));
                 byo_messages.write(ByoBatch(commands));
             }
             StdinEvent::Closed => {
