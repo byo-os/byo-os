@@ -37,12 +37,14 @@ use smithay::wayland::shell::xdg::decoration::XdgDecorationState;
 use smithay::wayland::shell::xdg::dialog::XdgDialogState;
 use smithay::wayland::shell::xdg::{PopupSurface, PositionerState, XdgShellState};
 use smithay::wayland::single_pixel_buffer::SinglePixelBufferState;
+use smithay::wayland::socket::ListeningSocketSource;
 use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
 use smithay::wayland::xdg_foreign::XdgForeignState;
 
 use crate::clipboard::Clipboards;
 use crate::content::{Callbacks, Content};
+use crate::dmabuf::Gpu;
 use crate::input::Person;
 use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
@@ -96,7 +98,10 @@ pub struct State {
     pub people: Vec<Person>,
     pub text_inputs: Vec<TextInput>,
     pub x11: X11,
+    pub gpu: Gpu,
     pub socket: String,
+    /// The socket until clients may use it.
+    pub listener: Option<ListeningSocketSource>,
     /// What to start when everything is ready.
     pub program: Vec<String>,
     pub clipboards: Clipboards,
@@ -166,7 +171,9 @@ impl State {
             people: Vec::new(),
             text_inputs: Vec::new(),
             x11: X11::default(),
+            gpu: Gpu::default(),
             socket: String::new(),
+            listener: None,
             program: Vec::new(),
             clipboards: Clipboards::default(),
             frames: HashMap::new(),
@@ -496,13 +503,30 @@ impl State {
     /// `.release`: the compositor has read a picture.
     pub fn release(&mut self, buffer: &str, props: &[Prop]) {
         let number = local(buffer).strip_prefix('s').and_then(|n| n.parse().ok());
-        let surface = number.and_then(|n: u32| self.surfaces.get(&n));
+        let surface = number.and_then(|n: u32| self.surfaces.get(&n).cloned());
         let frame = prop(props, "frame").and_then(|f| f.parse().ok());
         if let Some(error) = prop(props, "error") {
             tracing::warn!("the compositor can't show {buffer}: {error}");
+            // It may be another one that has to be allowed to.
+            self.later(State::ask_for_formats);
         }
         if let (Some(surface), Some(frame)) = (surface, frame) {
-            Content::of(surface, |c| c.release(frame));
+            Content::of(&surface, |c| c.release(frame));
+        }
+    }
+
+    /// Try something again that nobody could answer.
+    pub fn later(&mut self, f: impl FnOnce(&mut State) + 'static) {
+        let mut f = Some(f);
+        let timer = Timer::from_duration(RETRY);
+        let result = self.handle.insert_source(timer, move |_, _, state| {
+            if let Some(f) = f.take() {
+                f(state);
+            }
+            TimeoutAction::Drop
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't wait: {e}");
         }
     }
 
@@ -515,21 +539,13 @@ impl State {
         };
         let Some(time) = number(props, "time") else {
             // There is no compositor right now, or it doesn't have the object yet.
-            let retry = Timer::from_duration(RETRY);
-            let mut waiting = Some((view, callbacks));
-            let result = self.handle.insert_source(retry, move |_, _, state| {
-                if let Some((view, callbacks)) = waiting.take() {
-                    let seq = state.out.next("frame");
-                    state
-                        .out
-                        .batch(|em| em.request("frame", seq, &view, &[] as &[Prop]));
-                    state.frames.insert(seq, (view, callbacks));
-                }
-                TimeoutAction::Drop
+            self.later(move |state| {
+                let seq = state.out.next("frame");
+                state
+                    .out
+                    .batch(|em| em.request("frame", seq, &view, &[] as &[Prop]));
+                state.frames.insert(seq, (view, callbacks));
             });
-            if let Err(e) = result {
-                tracing::warn!("can't wait: {e}");
-            }
             return;
         };
         let refresh = number(props, "refresh").map_or(Refresh::Unknown, |us| {

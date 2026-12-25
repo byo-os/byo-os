@@ -20,6 +20,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | Layer surface             | A `view` at the top level, and `reserve` for its space        |
 | `wl_surface`              | A `view`, whose background is its `buffer`                    |
 | Shared memory             | The same memory, through `/proc/<pid>/fd`. Nothing is copied before it gets to the GPU |
+| Memory of the GPU (`linux-dmabuf`) | The same memory. Waiting for the GPU happens here, with explicit or implicit sync |
 | Frame callback, `wp_presentation` | `?frame`, with the time at which it was shown         |
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
@@ -46,7 +47,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `main.rs`: the loop, and what the orchestrator says
 - `state.rs`: windows, surfaces and frames
 - `root.rs`: how a window or popup looks to the compositor
-- `content.rs`, `shm.rs`: the buffer of a surface
+- `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `clipboard.rs`, `xwayland.rs`

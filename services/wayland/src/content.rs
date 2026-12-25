@@ -6,6 +6,8 @@ use std::sync::atomic::{AtomicU32, Ordering};
 
 use byo::Prop;
 use byo::emitter::Emitter;
+use smithay::backend::allocator::Buffer;
+use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::reexports::wayland_server::Resource;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
@@ -14,12 +16,15 @@ use smithay::utils::{Logical, Rectangle, Size};
 use smithay::wayland::compositor::{
     BufferAssignment, Damage, SurfaceAttributes, SurfaceData, with_states,
 };
+use smithay::wayland::dmabuf::get_dmabuf;
+use smithay::wayland::drm_syncobj::{DrmSyncPoint, DrmSyncobjCachedState};
 use smithay::wayland::presentation::{
     PresentationFeedbackCachedState, PresentationFeedbackCallback,
 };
 use smithay::wayland::single_pixel_buffer::get_single_pixel_buffer;
 use smithay::wayland::viewporter::ViewportCachedState;
 
+use crate::dmabuf;
 use crate::shm::ShmBuffer;
 
 /// Cursors can't be larger.
@@ -28,6 +33,7 @@ pub const MAX_CURSOR: i32 = 256;
 #[derive(Debug, Clone)]
 enum Pixels {
     Shm(ShmBuffer),
+    Gpu(Dmabuf),
     /// A single color, as red, green, blue, alpha.
     Solid([f32; 4]),
 }
@@ -36,21 +42,30 @@ enum Pixels {
 struct Attached {
     resource: WlBuffer,
     pixels: Pixels,
+    /// To tell the client that we are done with it, if it doesn't use the usual way.
+    release: Option<DrmSyncPoint>,
 }
 
 impl Attached {
-    fn new(resource: WlBuffer) -> Option<Self> {
+    fn new(resource: WlBuffer, release: Option<DrmSyncPoint>) -> Option<Self> {
         let pixels = if let Some(shm) = resource.data::<ShmBuffer>() {
             Pixels::Shm(shm.clone())
+        } else if let Ok(dmabuf) = get_dmabuf(&resource) {
+            Pixels::Gpu(dmabuf.clone())
         } else {
             Pixels::Solid(get_single_pixel_buffer(&resource).ok()?.rgba32f())
         };
-        Some(Self { resource, pixels })
+        Some(Self {
+            resource,
+            pixels,
+            release,
+        })
     }
 
     fn size(&self) -> (i32, i32) {
         match &self.pixels {
             Pixels::Shm(shm) => (shm.width, shm.height),
+            Pixels::Gpu(dmabuf) => (dmabuf.width() as i32, dmabuf.height() as i32),
             Pixels::Solid(_) => (1, 1),
         }
     }
@@ -135,7 +150,9 @@ impl Content {
         let viewport = *states.cached_state.get::<ViewportCachedState>().current();
         let is_attached = match attributes.buffer.take() {
             Some(BufferAssignment::NewBuffer(buffer)) => {
-                self.attached = Attached::new(buffer);
+                let mut sync = states.cached_state.get::<DrmSyncobjCachedState>();
+                let release = sync.current().release_point.take();
+                self.attached = Attached::new(buffer, release);
                 true
             }
             Some(BufferAssignment::Removed) => {
@@ -210,7 +227,14 @@ impl Content {
         let count = self.in_use.iter().take_while(|(f, _)| *f <= frame).count();
         let done: Vec<_> = self.in_use.drain(..count).collect();
         let mut released: Vec<WlBuffer> = Vec::new();
-        for (_, Attached { resource, .. }) in done {
+        for (_, attached) in done {
+            if let Some(point) = attached.release {
+                if let Err(e) = point.signal() {
+                    tracing::warn!("can't give a buffer back: {e}");
+                }
+                continue;
+            }
+            let resource = attached.resource;
             let is_used = self.in_use.iter().any(|(_, a)| a.resource == resource);
             if !is_used && !released.contains(&resource) {
                 resource.release();
@@ -236,21 +260,21 @@ impl Content {
         let Some(attached) = &self.attached else {
             return Ok(());
         };
-        let Pixels::Shm(shm) = &attached.pixels else {
+        let mut props = match &attached.pixels {
+            Pixels::Shm(shm) => vec![
+                Prop::val("path", shm.path()),
+                Prop::val("offset", shm.offsets()),
+                Prop::val("stride", shm.strides()),
+                Prop::val("format", shm.format),
+            ],
+            Pixels::Gpu(dmabuf) => dmabuf::props(dmabuf),
             // There is nothing that anyone would read.
-            let frame = self.frame;
-            self.release(frame);
-            return self.hide(em);
+            Pixels::Solid(_) => return self.hide(em),
         };
-        let mut props = vec![
-            Prop::val("path", shm.path()),
-            Prop::val("offset", shm.offsets()),
-            Prop::val("stride", shm.strides()),
-            Prop::val("width", shm.width.to_string()),
-            Prop::val("height", shm.height.to_string()),
-            Prop::val("format", shm.format),
-            Prop::val("frame", self.frame.to_string()),
-        ];
+        let (width, height) = attached.size();
+        props.push(Prop::val("width", width.to_string()));
+        props.push(Prop::val("height", height.to_string()));
+        props.push(Prop::val("frame", self.frame.to_string()));
         if !damage.is_empty() {
             let rects = damage.iter().map(|r| {
                 let (loc, size) = (r.loc, r.size);
@@ -260,6 +284,11 @@ impl Content {
         }
         self.is_shown = true;
         em.upsert("buffer", &self.buffer_id(), &props)
+    }
+
+    /// The next time, the picture is sent even if it isn't new.
+    pub fn send_again(&mut self) {
+        self.is_new = self.attached.is_some();
     }
 
     /// The buffer isn't needed any more.
@@ -283,7 +312,7 @@ impl Content {
                 let color = format!("#{r:02x}{g:02x}{b:02x}{alpha:02x}");
                 vec![Prop::val("background-color", color)]
             }
-            Some(Pixels::Shm(_)) => {
+            Some(Pixels::Shm(_) | Pixels::Gpu(_)) => {
                 let image = format!("$buf({})", self.buffer_id());
                 let mut props = vec![Prop::val("background-image", image)];
                 if let Some(Rectangle { loc, size }) = self.source {
@@ -296,9 +325,13 @@ impl Content {
         }
     }
 
-    /// As a mouse cursor, if it can be one.
+    /// As a mouse cursor, if there is a picture.
     pub fn cursor(&self, hotspot: (i32, i32)) -> Option<String> {
         let attached = self.attached.as_ref()?;
+        if matches!(attached.pixels, Pixels::Gpu(_)) {
+            // The compositor can't read these.
+            return Some("default".to_owned());
+        }
         let (width, height) = attached.size();
         if !matches!(attached.pixels, Pixels::Shm(_)) || width.max(height) > MAX_CURSOR {
             return None;

@@ -6,6 +6,7 @@
 
 mod clipboard;
 mod content;
+mod dmabuf;
 mod drag;
 mod handlers;
 mod input;
@@ -90,6 +91,11 @@ impl State {
             } if kind == "frame" => self.frame_done(seq, &props),
             Command::Response {
                 kind: ResponseKind::Other(kind),
+                props,
+                ..
+            } if kind == "buffer-formats" => self.formats_known(&props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
                 seq,
                 props,
                 ..
@@ -112,6 +118,21 @@ impl State {
 }
 
 impl State {
+    /// Clients can come now.
+    pub fn listen(&mut self) {
+        let Some(socket) = self.listener.take() else {
+            return;
+        };
+        tracing::info!("listening on {:?}", socket.socket_name());
+        let result = self
+            .handle
+            .insert_source(socket, |stream, _, state| state.new_client(stream));
+        if let Err(e) = result {
+            tracing::error!("nobody can connect: {e}");
+        }
+        self.start_xwayland();
+    }
+
     /// Start the program from the command line, once apps can connect.
     pub fn start_program(&mut self) {
         let program = std::mem::take(&mut self.program);
@@ -183,13 +204,10 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     });
 
     state.socket.clone_from(&socket);
-    let socket = ListeningSocketSource::with_name(&socket)?;
-    tracing::info!("listening on {:?}", socket.socket_name());
-    handle.insert_source(socket, |stream, _, state| state.new_client(stream))?;
-
+    state.listener = Some(ListeningSocketSource::with_name(&socket)?);
     state.x11.display = x11_display.transpose()?;
     state.program = program;
-    state.start_xwayland();
+    state.ask_for_formats();
 
     let source = Generic::new(display, Interest::READ, Mode::Level);
     handle.insert_source(source, |_, display, state| {

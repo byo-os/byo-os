@@ -75,6 +75,7 @@ impl CompositorHandler for State {
         let number = Content::of(surface, |c| c.number);
         self.surfaces.insert(number, surface.clone());
         self.send_scale(surface);
+        self.wait_for_gpu(surface);
     }
 
     fn commit(&mut self, surface: &WlSurface) {
