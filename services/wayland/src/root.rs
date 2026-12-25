@@ -139,6 +139,8 @@ pub struct Root {
     bus_sent: Vec<Prop>,
     /// Of the program
     pub pid: Option<i32>,
+    /// The number of the picture that the window has
+    pub icon: Option<u32>,
 }
 
 impl Root {
@@ -174,6 +176,7 @@ impl Root {
             body_sent: String::new(),
             bus_sent: Vec::new(),
             pid: None,
+            icon: None,
             surface,
         }
     }
@@ -373,15 +376,6 @@ impl Root {
             props.push(Prop::val("class", "absolute"));
             props.push(length("left", self.at.x));
             props.push(length("top", self.at.y));
-            let pid = match &self.role {
-                Role::X11(window) => window.pid().and_then(|p| i32::try_from(p).ok()),
-                _ => self.pid,
-            };
-            // X11 apps say it themselves.
-            props.extend(
-                pid.filter(|p| *p > 1)
-                    .map(|p| Prop::val("pid", p.to_string())),
-            );
             props.push(length("width", size.w as f64));
             props.push(length("height", size.h as f64));
             match &self.role {
@@ -407,6 +401,14 @@ impl Root {
         if !self.app.is_empty() {
             props.push(Prop::val("app-id", self.app.as_str()));
         }
+        let pid = match &self.role {
+            // Those say it themselves, as all come from Xwayland.
+            Role::X11(window) => window.pid().and_then(|p| i32::try_from(p).ok()),
+            _ => self.pid,
+        };
+        let pid = pid.filter(|p| *p > 1);
+        props.extend(pid.map(|p| Prop::val("pid", p.to_string())));
+        props.extend(self.icon.map(|i| Prop::val("icon", format!("$img({i})"))));
         props.push(length("width", size.w as f64));
         props.push(length("height", size.h as f64));
         let (min, max) = self.limits();

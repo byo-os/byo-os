@@ -291,6 +291,24 @@ impl State {
         self.roots.iter().find(is_it).map(|r| r.id.clone())
     }
 
+    /// Docks and so on show it if they don't know the app.
+    fn update_icon(&mut self, window: &X11Surface) {
+        let Some(id) = self.x11_root(window) else {
+            return;
+        };
+        let Some(extra) = &self.x11.extra else {
+            return;
+        };
+        let icon = extra.icon(window.window_id());
+        let icon = icon.map(|picture| self.out.upload(&picture));
+        let root = self.root(&id).expect("it was found");
+        let old = std::mem::replace(&mut root.icon, icon);
+        self.refresh(&id);
+        if let Some(old) = old {
+            self.out.delete(old);
+        }
+    }
+
     /// The window is about to be shown, or has changed.
     fn update_x11(&mut self, window: &X11Surface) {
         let Some(id) = self.x11_root(window) else {
@@ -384,6 +402,7 @@ impl State {
                 }
                 Wish::Activate { .. } => {}
                 Wish::Close => self.ask_x11(&window, "close", &[]),
+                Wish::Icon => self.update_icon(&window),
             }
         }
         for id in drawn {
@@ -500,6 +519,7 @@ impl XWaylandShellHandler for State {
                 Some(WmWindowType::DropdownMenu | WmWindowType::PopupMenu | WmWindowType::Menu)
             );
         self.update_x11(&window);
+        self.update_icon(&window);
     }
 }
 

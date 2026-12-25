@@ -4,6 +4,7 @@ use std::collections::HashMap;
 use std::io;
 use std::os::fd::{AsFd as _, OwnedFd};
 
+use byo_kit::icons::Picture;
 use smithay::utils::{Logical, Size};
 use smithay::xwayland::X11Surface;
 use x11rb::connection::Connection as _;
@@ -17,6 +18,12 @@ use x11rb::protocol::xproto::{
 use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
+/// How large icons are at most, in pixels
+const ICON: u32 = 96;
+
+/// How much is read of them. Some have one with 1024 pixels as well.
+const MOST_ICONS: u32 = 2 * 1024 * 1024;
+
 x11rb::atom_manager! {
     Atoms: AtomsCookie {
         COMPOUND_TEXT,
@@ -26,6 +33,7 @@ x11rb::atom_manager! {
         _NET_CURRENT_DESKTOP,
         _NET_NUMBER_OF_DESKTOPS,
         _NET_SUPPORTED,
+        _NET_WM_ICON,
         _NET_WM_SYNC_REQUEST,
         _NET_WM_SYNC_REQUEST_COUNTER,
         _XWAYLAND_ALLOW_COMMITS,
@@ -57,6 +65,8 @@ pub enum Wish {
         is_wanted: bool,
     },
     Close,
+    /// It has another icon.
+    Icon,
 }
 
 /// A window that tells when it has drawn itself in its new size. Xwayland doesn't show it
@@ -272,6 +282,10 @@ impl Connection {
                     self.correct_active()?;
                     continue;
                 }
+                Event::PropertyNotify(p) if p.atom == self.atoms._NET_WM_ICON => {
+                    self.wishes.push((p.window, Wish::Icon));
+                    continue;
+                }
                 _ => continue,
             };
             let is_it =
@@ -328,6 +342,18 @@ impl Connection {
         done.check()
     }
 
+    /// The icon of a window. After that, there is a wish if it changes.
+    pub fn icon(&self, window: u32) -> Option<Picture> {
+        let events = ChangeWindowAttributesAux::new().event_mask(EventMask::PROPERTY_CHANGE);
+        let _ = self.x11.change_window_attributes(window, &events);
+        let (name, kind) = (self.atoms._NET_WM_ICON, AtomEnum::CARDINAL);
+        let asked = self
+            .x11
+            .get_property(false, window, name, kind, 0, MOST_ICONS);
+        let reply = asked.ok()?.reply().ok()?;
+        best_icon(&reply.value32()?.collect::<Vec<_>>())
+    }
+
     /// The title, if it has the encoding that Smithay doesn't know.
     pub fn title(&self, window: &X11Surface) -> Option<String> {
         let (id, name) = (window.window_id(), AtomEnum::WM_NAME);
@@ -337,6 +363,39 @@ impl Connection {
         let title = title.ok()?.reply().ok()?;
         (title.type_ == self.atoms.COMPOUND_TEXT).then(|| compound_text(&title.value))
     }
+}
+
+/// There can be several, each with its width and height before the pixels.
+fn best_icon(mut data: &[u32]) -> Option<Picture> {
+    let mut best: Option<(u32, u32, &[u32])> = None;
+    while let [width, height, rest @ ..] = data {
+        let count = (*width as usize).checked_mul(*height as usize)?;
+        if count == 0 || count > rest.len() {
+            break;
+        }
+        let (pixels, others) = rest.split_at(count);
+        // The smallest that is large enough, or else the largest
+        let is_better = |old: u32| match old >= ICON {
+            true => (ICON..old).contains(width),
+            false => *width > old,
+        };
+        if best.is_none_or(|(old, ..)| is_better(old)) {
+            best = Some((*width, *height, pixels));
+        }
+        data = others;
+    }
+    let (width, height, pixels) = best?;
+    let rgba = pixels.iter().flat_map(|p| {
+        let [a, r, g, b] = p.to_be_bytes();
+        [r, g, b, a]
+    });
+    let rgba = rgba.collect();
+    let picture = Picture {
+        width,
+        height,
+        rgba,
+    };
+    Some(picture.shrink(ICON))
 }
 
 /// Decode the parts that are Latin-1 or UTF-8. Hardly anything has others these days.
@@ -361,7 +420,7 @@ fn compound_text(mut text: &[u8]) -> String {
 
 #[cfg(test)]
 mod tests {
-    use super::compound_text;
+    use super::{best_icon, compound_text};
 
     #[test]
     fn titles() {
@@ -371,5 +430,26 @@ mod tests {
             "A — B c"
         );
         assert_eq!(compound_text(b"\x1b"), "");
+    }
+
+    #[test]
+    fn icons() {
+        let icon = |side: u32| {
+            let pixels = std::iter::repeat_n(0x8011_2233, (side * side) as usize);
+            [side, side].into_iter().chain(pixels).collect::<Vec<u32>>()
+        };
+        let all = [icon(16), icon(128), icon(100), icon(48)].concat();
+        let best = best_icon(&all).unwrap();
+        assert_eq!((best.width, best.rgba.len()), (96, 96 * 96 * 4));
+        let small = best_icon(&[icon(16), icon(48)].concat()).unwrap();
+        assert_eq!(
+            (small.width, &small.rgba[..4]),
+            (48, &[0x11, 0x22, 0x33, 0x80][..])
+        );
+        // Broken ones
+        assert!(best_icon(&[]).is_none() && best_icon(&[0, 0]).is_none());
+        assert!(best_icon(&[u32::MAX, u32::MAX, 1]).is_none());
+        let cut = [icon(16), vec![64, 64, 1]].concat();
+        assert_eq!(best_icon(&cut).unwrap().width, 16);
     }
 }

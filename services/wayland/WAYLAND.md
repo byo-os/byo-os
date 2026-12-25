@@ -58,6 +58,7 @@ the caret is.
 
 The daemon starts Xwayland, and again if it ends. It is the window manager, too: X11
 windows are `app-window` as well, and menus and tooltips are views in front of everything.
+Those of X11 say an `icon` for apps that aren't installed (`_NET_WM_ICON`), such as those in Wine.
 X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by themselves.
 
 ## Files

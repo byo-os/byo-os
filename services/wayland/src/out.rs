@@ -5,12 +5,14 @@ use std::io::{self, Write};
 
 use byo::Prop;
 use byo::emitter::Emitter;
+use byo_kit::icons::Picture;
 
 /// Everything that goes to stdout.
 pub struct Out {
     to: Box<dyn Write>,
     /// The next sequence number of each kind of event or request.
     sequences: HashMap<&'static str, u64>,
+    images: u32,
 }
 
 impl Out {
@@ -18,6 +20,7 @@ impl Out {
         Self {
             to: Box::new(to),
             sequences: HashMap::new(),
+            images: 0,
         }
     }
 
@@ -40,6 +43,21 @@ impl Out {
         let next = self.sequences.entry(kind).or_default();
         *next += 1;
         *next - 1
+    }
+
+    /// Send a picture. Returns its number.
+    pub fn upload(&mut self, picture: &Picture) -> u32 {
+        self.images += 1;
+        if let Err(e) = byo_kit::out::upload(&mut self.to, self.images, picture) {
+            tracing::warn!("can't send a picture: {e}");
+        }
+        self.images
+    }
+
+    pub fn delete(&mut self, image: u32) {
+        let payload = format!("a=d,d=I,i={image},q=2");
+        // If nobody is there any more, the next command finds out.
+        let _ = Emitter::new(&mut self.to).kitty_gfx_frame(payload.as_bytes());
     }
 
     pub fn message(&mut self, kind: &str, target: &str, props: &[Prop]) {

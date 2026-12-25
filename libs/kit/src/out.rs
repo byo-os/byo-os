@@ -64,21 +64,7 @@ impl Out {
     pub fn upload(&mut self, picture: &Picture) -> Image {
         let id = self.next_image;
         self.next_image += 1;
-        let data = BASE64.encode(&picture.rgba);
-        let mut parts = data.as_bytes().chunks(PART).enumerate().peekable();
-        let mut result = Ok(());
-        while let Some((i, part)) = parts.next() {
-            let more = u8::from(parts.peek().is_some());
-            let (width, height) = (picture.width, picture.height);
-            let mut payload = match i {
-                0 => format!("a=t,i={id},f=32,s={width},v={height},q=1,m={more};"),
-                _ => format!("m={more};"),
-            }
-            .into_bytes();
-            payload.extend_from_slice(part);
-            let mut em = Emitter::new(&mut self.writer);
-            result = result.and_then(|()| em.kitty_gfx_frame(&payload));
-        }
+        let result = upload(&mut self.writer, id, picture);
         self.check(result);
         Image(id)
     }
@@ -88,6 +74,26 @@ impl Out {
         let result = Emitter::new(&mut self.writer).kitty_gfx_frame(payload.as_bytes());
         self.check(result);
     }
+}
+
+/// Send a picture. It has to be deleted when nobody needs it any more.
+pub fn upload(writer: &mut impl Write, id: u32, picture: &Picture) -> io::Result<()> {
+    let data = BASE64.encode(&picture.rgba);
+    let mut parts = data.as_bytes().chunks(PART).enumerate().peekable();
+    let mut result = Ok(());
+    while let Some((i, part)) = parts.next() {
+        let more = u8::from(parts.peek().is_some());
+        let (width, height) = (picture.width, picture.height);
+        let mut payload = match i {
+            0 => format!("a=t,i={id},f=32,s={width},v={height},q=1,m={more};"),
+            _ => format!("m={more};"),
+        }
+        .into_bytes();
+        payload.extend_from_slice(part);
+        let mut em = Emitter::new(&mut *writer);
+        result = result.and_then(|()| em.kitty_gfx_frame(&payload));
+    }
+    result
 }
 
 /// An image that was uploaded. It has to be given to [`Out::forget`] in the end.

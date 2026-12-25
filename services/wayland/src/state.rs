@@ -332,6 +332,9 @@ impl State {
         let mut root = self.roots.remove(index);
         self.unmap(&mut root);
         self.forget_root(&root.id);
+        if let Some(icon) = root.icon {
+            self.out.delete(icon);
+        }
     }
 
     /// It isn't on the screen any more.
