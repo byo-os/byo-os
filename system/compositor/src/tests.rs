@@ -1924,3 +1924,126 @@ fn seats_become_idle() {
         "{sent}"
     );
 }
+
+/// All that is sent until nothing else comes for a while. Events are answered with what
+/// `ack` says to them.
+fn talk(app: &mut App, output: &Output, ack: impl Fn(&str) -> &'static str) -> String {
+    let mut all = String::new();
+    for _ in 0..12 {
+        std::thread::sleep(Duration::from_millis(3));
+        app.update();
+        let sent = output.take_now();
+        for event in sent.split('!').skip(1) {
+            let words: Vec<&str> = event.split_whitespace().collect();
+            let answer = ack(event);
+            queue(app, &format!("!ack {} {} {answer}", words[0], words[1]));
+        }
+        all += &sent;
+    }
+    all
+}
+
+#[test]
+fn things_can_be_dragged() {
+    use bevy::input::keyboard::{Key, KeyboardInput};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view all class=\"flex flex-col\" {
+             +view a:from width=100 height=100 events=pointermove
+             +view b:to width=100 height=100 events=dragover { +view b:in width=100 height=50 }
+         }",
+    );
+    let press = Some((MouseButton::Left, ButtonState::Pressed));
+    let release = Some((MouseButton::Left, ButtonState::Released));
+    let takes = |event: &str| match event.starts_with("dragover") {
+        true => "handled=true action=move",
+        false => "handled=false",
+    };
+    let begin = |app: &mut App, props: &str| {
+        mouse(app, 50.0, 50.0, press);
+        talk(app, &output, takes);
+        send(
+            app,
+            &format!("+drag a:d types=image/png {props} {{ +view a:picture width=9 height=9 }}"),
+        );
+    };
+
+    begin(&mut app, "actions=\"copy,move\" x=-4 y=-4");
+    let sent = talk(&mut app, &output, takes);
+    assert!(
+        !sent.contains("dragtarget") && !sent.contains("dragend"),
+        "{sent}"
+    );
+    // What is below it doesn't get the pointer any more, only the drag.
+    mouse(&mut app, 50.0, 120.0, None);
+    let sent = talk(&mut app, &output, takes);
+    let over = "!dragover 0 b:to";
+    assert!(sent.contains(over), "{sent}");
+    assert!(sent.contains("types=image/png") && sent.contains("target=b:in"));
+    assert!(sent.contains("!dragtarget 0 a:d action=move"), "{sent}");
+    assert!(!sent.contains("pointermove"), "{sent}");
+    let node = app.world().get::<Node>(find(&app, "a:d").unwrap()).unwrap();
+    assert_eq!((node.left, node.top), (Val::Px(46.0), Val::Px(116.0)));
+
+    mouse(&mut app, 50.0, 50.0, None);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragleave 0 b:to drag=a:d"), "{sent}");
+    assert!(sent.contains("!dragtarget 1 a:d") && !sent.contains("action=move"));
+
+    mouse(&mut app, 50.0, 180.0, None);
+    mouse(&mut app, 50.0, 180.0, release);
+    let sent = talk(&mut app, &output, takes);
+    let drop = sent.find("!drop 0 b:to").expect(&sent);
+    assert!(sent[drop..].contains("action=move") && sent[drop..].contains("y=80"));
+    let end = sent.find("!dragend 0 a:d action=move target=b:to");
+    assert!(end.is_some_and(|end| end > drop), "{sent}");
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.is_empty(), "{sent}");
+    send(&mut app, "-drag a:d");
+
+    // Nobody wants it, or not in that way.
+    begin(&mut app, "");
+    mouse(&mut app, 50.0, 120.0, None);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragtarget 3 a:d action=copy"), "{sent}");
+    mouse(&mut app, 50.0, 120.0, release);
+    let sent = talk(&mut app, &output, |_| "handled=false");
+    assert!(sent.contains("!dragend 1 a:d") && !sent.contains("!drop"));
+
+    // The source or the escape key ends it.
+    for by_key in [false, true] {
+        send(&mut app, "-drag a:d");
+        begin(&mut app, "");
+        mouse(&mut app, 50.0, 120.0, None);
+        talk(&mut app, &output, takes);
+        if by_key {
+            let world = app.world_mut();
+            let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+            let window = windows.single(world).unwrap();
+            world.write_message(KeyboardInput {
+                key_code: KeyCode::Escape,
+                logical_key: Key::Escape,
+                state: ButtonState::Pressed,
+                text: None,
+                repeat: false,
+                window,
+            });
+        } else {
+            send(&mut app, "-drag a:d");
+        }
+        let sent = talk(&mut app, &output, takes);
+        assert!(
+            sent.contains("!dragleave") && !sent.contains("!drop"),
+            "{sent}"
+        );
+        assert_eq!(sent.contains("!dragend"), by_key, "{sent}");
+        mouse(&mut app, 50.0, 120.0, release);
+        talk(&mut app, &output, takes);
+    }
+
+    // It was already released.
+    send(&mut app, "+drag a:late types=text/plain");
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("a:late") && sent.contains("!dragend"));
+}

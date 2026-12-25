@@ -183,10 +183,12 @@ pub fn add_pointer_events(app: &mut App) {
     app.init_resource::<observers::PointerEnterState>()
         .init_resource::<observers::FrameCaptures>()
         .init_resource::<events::lock::PointerLock>()
+        .init_resource::<events::drag::Drags>()
         .add_systems(First, observers::update_frame_captures)
         .add_systems(
             PreUpdate,
             (
+                events::drag::update_drags,
                 observers::apply_pointer_captures,
                 events::lock::update_lock,
                 events::lock::send_movement,

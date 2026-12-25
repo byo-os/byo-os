@@ -36,23 +36,55 @@ pub struct Incoming {
     pub who: usize,
     /// The Wayland surface below the pointer, and where the pointer is on it.
     below: Option<(WlSurface, Point<f64, Logical>)>,
+    /// There isn't one, nor an X11 window. Someone else may be there.
+    is_outside: bool,
+    /// Someone else would take it.
+    others_accept: bool,
     is_covered: bool,
     /// The app's window, once it has found ours.
     source: Option<u32>,
     types: Vec<(u32, String)>,
-    kinds: Vec<String>,
+    pub kinds: Vec<String>,
     over: Option<Over>,
     is_dropped: bool,
 }
 
 /// The surface that knows about it.
-struct Over {
-    surface: WlSurface,
+pub struct Over {
+    pub surface: WlSurface,
     /// It is usually one. They have the same content.
-    devices: Vec<(WlDataDevice, WlDataOffer)>,
-    accepts: bool,
+    pub devices: Vec<(WlDataDevice, WlDataOffer)>,
+    pub accepts: bool,
     /// What it was told would happen.
-    action: DndAction,
+    pub action: DndAction,
+    /// What the keys that are down stand for.
+    pub proposed: DndAction,
+}
+
+impl Over {
+    pub fn enter(
+        display: &DisplayHandle,
+        surface: WlSurface,
+        at: Point<f64, Logical>,
+        kinds: &[String],
+        actions: DndAction,
+    ) -> Self {
+        Self {
+            devices: enter(display, &surface, at, kinds, actions),
+            surface,
+            accepts: false,
+            action: DndAction::None,
+            proposed: DndAction::Copy,
+        }
+    }
+
+    /// GTK answers every time it is told what would happen, so it only is when that changes.
+    pub fn choose(&mut self, offer: &WlDataOffer, action: DndAction) {
+        if self.action != action {
+            self.action = action;
+            offer.action(action);
+        }
+    }
 }
 
 /// Something that a Wayland app wants to have.
@@ -96,6 +128,8 @@ impl Incoming {
         Self {
             who,
             below: None,
+            is_outside: false,
+            others_accept: false,
             is_covered: false,
             source: None,
             types: Vec::new(),
@@ -103,6 +137,11 @@ impl Incoming {
             over: None,
             is_dropped: false,
         }
+    }
+
+    /// Whether the app has said what it is.
+    pub fn is_known(&self) -> bool {
+        self.source.is_some() && !self.kinds.is_empty()
     }
 
     fn leave(&mut self) {
@@ -153,12 +192,17 @@ impl Xdnd {
     }
 
     /// The pointer is over a Wayland surface, or not over one.
-    fn move_incoming(&mut self, below: Option<(WlSurface, Point<f64, Logical>)>) -> Result {
+    fn move_incoming(
+        &mut self,
+        below: Option<(WlSurface, Point<f64, Logical>)>,
+        is_outside: bool,
+    ) -> Result {
         let Some(incoming) = self.incoming.as_mut().filter(|i| !i.is_dropped) else {
             return Ok(());
         };
-        let is_covered = below.is_some();
+        let is_covered = below.is_some() || is_outside;
         incoming.below = below;
+        incoming.is_outside = is_outside;
         if incoming.is_covered != is_covered {
             incoming.is_covered = is_covered;
             if is_covered {
@@ -228,12 +272,8 @@ impl Xdnd {
                 }
             }
             (None, Some((surface, at))) if surface.is_alive() => {
-                incoming.over = Some(Over {
-                    surface: surface.clone(),
-                    devices: enter(display, surface, *at, &incoming.kinds),
-                    accepts: false,
-                    action: DndAction::None,
-                });
+                let (surface, kinds) = (surface.clone(), &incoming.kinds);
+                incoming.over = Some(Over::enter(display, surface, *at, kinds, DndAction::Copy));
             }
             _ => {}
         }
@@ -248,6 +288,7 @@ impl Xdnd {
             return Ok(());
         };
         let accepts = incoming.over.as_ref().is_some_and(|o| o.accepts);
+        let accepts = accepts || incoming.others_accept;
         // It should tell about every movement.
         let flags = 2 | u32::from(accepts);
         let action = if accepts {
@@ -258,6 +299,15 @@ impl Xdnd {
         let status = [self.window, flags, 0, 0, action];
         self.send(source, self.atoms.XdndStatus, status)?;
         Ok(())
+    }
+
+    /// Whether someone else than Wayland and X11 apps would take it.
+    pub fn others_accept(&mut self, accept: bool) -> Result {
+        match &mut self.incoming {
+            Some(incoming) => incoming.others_accept = accept,
+            None => return Ok(()),
+        }
+        self.tell_x11()
     }
 
     /// `XdndLeave`
@@ -279,6 +329,13 @@ impl Xdnd {
         let Some(incoming) = &mut self.incoming else {
             return Ok(());
         };
+        if incoming.others_accept {
+            // They say when they have it.
+            incoming.is_dropped = true;
+            self.x11.unmap_window(self.window)?;
+            self.x11.flush()?;
+            return Ok(());
+        }
         let over = incoming.over.as_ref().filter(|o| o.accepts);
         let Some(over) = over.filter(|o| o.surface.is_alive()) else {
             return self.finish_incoming(false);
@@ -294,7 +351,7 @@ impl Xdnd {
         Ok(())
     }
 
-    fn finish_incoming(&mut self, is_taken: bool) -> Result {
+    pub fn finish_incoming(&mut self, is_taken: bool) -> Result {
         if let Some(source) = self.incoming.as_ref().and_then(|i| i.source) {
             let action = if is_taken {
                 self.atoms.XdndActionCopy
@@ -319,13 +376,11 @@ impl Xdnd {
         Ok(())
     }
 
-    /// GTK answers every time it is told what would happen, so it only is when that changes.
     fn choose(&mut self, offer: &WlDataOffer, action: DndAction) {
         let over = self.incoming.as_mut().and_then(|i| i.over.as_mut());
         let over = over.filter(|o| o.devices.iter().any(|(_, o)| o == offer));
-        if let Some(over) = over.filter(|o| o.action != action) {
-            over.action = action;
-            offer.action(action);
+        if let Some(over) = over {
+            over.choose(offer, action);
         }
     }
 
@@ -350,6 +405,19 @@ impl Xdnd {
         let atom = incoming.types.iter().find(|(_, n)| Some(&**n) == kind);
         match atom {
             Some((kind, _)) => self.want(self.atoms.XdndSelection, *kind, file),
+            None => Ok(()),
+        }
+    }
+
+    /// Write what is dragged to a file.
+    pub fn receive_dragged(&mut self, kind: &str, file: OwnedFd) -> Result {
+        let types = self.incoming.iter().flat_map(|i| &i.types);
+        let atom = types
+            .clone()
+            .find(|(_, n)| n == kind)
+            .map(|(atom, _)| *atom);
+        match atom {
+            Some(atom) => self.want(self.atoms.XdndSelection, atom, file),
             None => Ok(()),
         }
     }
@@ -481,6 +549,7 @@ fn enter(
     surface: &WlSurface,
     at: Point<f64, Logical>,
     kinds: &[String],
+    actions: DndAction,
 ) -> Vec<(WlDataDevice, WlDataOffer)> {
     let Some(client) = surface.client() else {
         return Vec::new();
@@ -507,7 +576,7 @@ fn enter(
                 offer.offer(kind.clone());
             }
             if version >= 3 {
-                offer.source_actions(DndAction::Copy);
+                offer.source_actions(actions);
             }
             let serial = SERIAL_COUNTER.next_serial().into();
             device.enter(serial, surface, at.x, at.y, Some(&offer));
@@ -530,6 +599,12 @@ impl Dispatch<WlDataOffer, Offer> for State {
         _: &mut DataInit<'_, Self>,
     ) {
         use wl_data_offer::Request::*;
+        if state.visited(offer, &request) {
+            if let Receive { mime_type, fd } = request {
+                state.read_visit(offer, &mime_type, fd);
+            }
+            return;
+        }
         let Some(xdnd) = &mut state.x11.xdnd else {
             return;
         };
@@ -561,6 +636,9 @@ impl Dispatch<WlDataOffer, Offer> for State {
         offer: &WlDataOffer,
         _: &Offer,
     ) {
+        if state.visited(offer, &wl_data_offer::Request::Destroy) {
+            return;
+        }
         if let Some(xdnd) = &mut state.x11.xdnd {
             let _ = xdnd.done(offer);
         }
@@ -578,8 +656,11 @@ impl State {
         let below = self.surface_below(at, |r| !r.is_x11() || r.kind() != "view");
         let below = below.filter(|(.., id)| self.roots.iter().any(|r| r.id == *id && !r.is_x11()));
         let below = below.map(|(surface, origin, _)| (surface, at - origin));
+        let is_over_others = self.is_over_others(who);
+        let is_outside = is_over_others || self.surface_at(at).is_none();
+        let below = below.filter(|_| !is_over_others);
         if let Some(xdnd) = &mut self.x11.xdnd
-            && let Err(e) = xdnd.move_incoming(below)
+            && let Err(e) = xdnd.move_incoming(below, is_outside)
         {
             tracing::debug!("can't drag from an X11 app: {e}");
         }

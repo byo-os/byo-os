@@ -236,6 +236,22 @@ pub struct ClickSpines {
     pub dbl_click: Vec<SpineNode>,
 }
 
+/// What is dragged over an object.
+#[derive(Debug)]
+pub struct DragOver {
+    /// Its object.
+    pub id: String,
+    pub props: Vec<Prop>,
+}
+
+/// What came of a [`DragOver`].
+#[derive(Debug)]
+pub struct DragAnswer {
+    pub id: String,
+    /// Who would take it, and what they would do then.
+    pub target: Option<(String, Option<String>)>,
+}
+
 /// A pointer event to deliver.
 #[derive(Debug)]
 pub struct PointerEvent {
@@ -251,6 +267,8 @@ pub struct PointerEvent {
     /// Made up for the object that has the pointer captured, so it means
     /// nothing if there is no capture any more.
     pub for_capture: bool,
+    /// For `dragover`.
+    pub drag: Option<Box<DragOver>>,
     /// When it happened, however long it has to wait for its turn.
     pub at: Instant,
 }
@@ -264,6 +282,7 @@ impl PointerEvent {
             path: Vec::new(),
             clicks: None,
             for_capture: false,
+            drag: None,
             at: Instant::now(),
         }
     }
@@ -329,6 +348,8 @@ pub struct Ack {
     pub seq: u64,
     pub handled: bool,
     pub capture: bool,
+    /// What would happen to what is dragged.
+    pub action: Option<String>,
 }
 
 impl Ack {
@@ -345,6 +366,10 @@ impl Ack {
             seq,
             handled: has("handled"),
             capture: has("capture"),
+            action: props.iter().find_map(|p| match p {
+                Prop::Value { key, value } if key == "action" => Some(value.to_string()),
+                _ => None,
+            }),
         }
     }
 }
@@ -369,6 +394,12 @@ pub enum EngineInput {
         byo_id: String,
         pointer: Option<i64>,
     },
+    /// A pointer drags something from now on. If nobody has captured it, what is dragged does,
+    /// so that nothing else reacts to it.
+    Drag {
+        byo_id: String,
+        pointer: i64,
+    },
     /// An entity was destroyed — release any captures targeting it.
     EntityDestroyed {
         byo_id: String,
@@ -378,10 +409,21 @@ pub enum EngineInput {
     Shutdown,
 }
 
+/// The answers to `dragover`, for the ECS.
+#[derive(Clone, Default)]
+pub struct DragAnswers(Arc<Mutex<Vec<DragAnswer>>>);
+
+impl DragAnswers {
+    pub fn take(&self) -> Vec<DragAnswer> {
+        std::mem::take(&mut self.0.lock().unwrap())
+    }
+}
+
 /// Handle for sending messages to the propagation engine.
 #[derive(Resource, Clone)]
 pub struct EngineHandle {
     tx: TrackedSender<EngineInput>,
+    pub drag_answers: DragAnswers,
 }
 
 impl EngineHandle {
@@ -549,6 +591,8 @@ struct PressState {
 enum LaneId {
     Pointer(i64),
     Scroll(i64),
+    /// What a pointer drags.
+    Drag(i64),
     Keys(String),
 }
 
@@ -606,6 +650,9 @@ struct Engine {
     /// Keys that others than input methods know to be pressed.
     known_keys: HashSet<(String, String, String)>,
     on_key_done: Box<dyn Fn(KeyDone) + Send>,
+    /// Pointers that drag something, and what it is.
+    drags: HashMap<i64, String>,
+    drag_answers: DragAnswers,
 }
 
 /// The client that owns an object.
@@ -633,6 +680,8 @@ impl Engine {
             taken_keys: HashMap::new(),
             known_keys: HashSet::new(),
             on_key_done,
+            drags: HashMap::new(),
+            drag_answers: DragAnswers::default(),
         }
     }
 
@@ -659,7 +708,8 @@ impl Engine {
                 seq,
                 handled,
                 capture,
-            }) => self.handle_ack(kind, seq, handled, capture),
+                action,
+            }) => self.handle_ack(kind, seq, handled, capture, action),
             EngineInput::Capture { byo_id, pointer } => {
                 let pressed: Vec<i64> = self.presses.keys().copied().collect();
                 for id in pressed {
@@ -667,6 +717,16 @@ impl Engine {
                         self.capture(id, byo_id.clone());
                     }
                 }
+            }
+            EngineInput::Drag { byo_id, pointer } => {
+                for press in self.presses.get_mut(&pointer).into_iter().flatten() {
+                    // It can't be a click any more.
+                    press.1.path.clear();
+                }
+                if self.capture_state.get(pointer).is_none() {
+                    self.capture_state.insert(pointer, byo_id.clone());
+                }
+                self.drags.insert(pointer, byo_id);
             }
             EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
             EngineInput::Shutdown => {}
@@ -684,6 +744,7 @@ impl Engine {
     fn handle_pointer(&mut self, event: PointerEvent) {
         let pointer = event.pointer.pointer_id;
         let id = match event.kind {
+            EventKind::DragOver => LaneId::Drag(pointer),
             EventKind::Scroll => LaneId::Scroll(pointer),
             _ => LaneId::Pointer(pointer),
         };
@@ -772,16 +833,25 @@ impl Engine {
         // what was pressed, though.
         let clicked = matches!(
             event.kind,
-            EventKind::Click | EventKind::AuxClick | EventKind::DblClick | EventKind::Scroll
+            EventKind::Click
+                | EventKind::AuxClick
+                | EventKind::DblClick
+                | EventKind::Scroll
+                | EventKind::DragOver
         );
         if let Some(target) = captured_by
             && !clicked
         {
             let node = event.spine.iter().find(|n| n.byo_id == target).cloned();
-            event.spine = vec![node.unwrap_or_else(|| {
-                let (x, y) = (event.pointer.client_x, event.pointer.client_y);
-                SpineNode::direct(target, x, y, 0.0, 0.0)
-            })];
+            let is_dragged = self.drags.get(&pointer_id) == Some(&target);
+            event.spine = if is_dragged {
+                Vec::new()
+            } else {
+                vec![node.unwrap_or_else(|| {
+                    let (x, y) = (event.pointer.client_x, event.pointer.client_y);
+                    SpineNode::direct(target, x, y, 0.0, 0.0)
+                })]
+            };
         }
 
         self.dispatch(id, Propagation::new(Event::Pointer(event)));
@@ -793,7 +863,11 @@ impl Engine {
         while let Some(node) = prop.current() {
             let kind = prop.event.kind().clone();
             let props = match &prop.event {
-                Event::Pointer(event) => self.pointer_props(&event.pointer, node),
+                Event::Pointer(event) => {
+                    let mut props = self.pointer_props(&event.pointer, node);
+                    props.extend(event.drag.iter().flat_map(|d| d.props.iter().cloned()));
+                    props
+                }
                 Event::Key(event) => event.props.clone(),
             };
             let (byo_id, passive) = (node.byo_id.clone(), node.passive);
@@ -814,7 +888,7 @@ impl Engine {
             prop.splice_forward();
             prop.current_step += 1;
         }
-        self.complete(&id, prop.event, None);
+        self.complete(&id, prop.event, None, None);
     }
 
     fn pointer_props(&self, pointer: &PointerData, node: &SpineNode) -> Vec<Prop> {
@@ -842,7 +916,14 @@ impl Engine {
         self.advance(id);
     }
 
-    fn handle_ack(&mut self, kind: EventKind, seq: u64, handled: bool, capture: bool) {
+    fn handle_ack(
+        &mut self,
+        kind: EventKind,
+        seq: u64,
+        handled: bool,
+        capture: bool,
+        action: Option<String>,
+    ) {
         let key = (kind, seq);
         if let Some(client) = self.late_acks.remove(&key) {
             info!("{client} responds again");
@@ -867,7 +948,7 @@ impl Engine {
 
         if handled {
             let by = prop.current().map(|n| n.byo_id.clone());
-            self.complete(&id, prop.event, by);
+            self.complete(&id, prop.event, by, action);
             self.advance(id);
         } else {
             self.skip_current(id, prop);
@@ -937,8 +1018,20 @@ impl Engine {
     }
 
     /// Called when an event has been delivered, with who handled it.
-    fn complete(&mut self, id: &LaneId, event: Event, handled_by: Option<String>) {
+    fn complete(
+        &mut self,
+        id: &LaneId,
+        event: Event,
+        handled_by: Option<String>,
+        action: Option<String>,
+    ) {
         match event {
+            Event::Pointer(PointerEvent {
+                drag: Some(drag), ..
+            }) => self.drag_answers.0.lock().unwrap().push(DragAnswer {
+                id: drag.id,
+                target: handled_by.map(|by| (by, action)),
+            }),
             Event::Pointer(event) => self.complete_pointer(id, event),
             Event::Key(event) => self.complete_key(id, event, handled_by),
         }
@@ -1115,7 +1208,10 @@ impl Engine {
 
     /// Release pointer capture for a given pointer ID.
     fn release_capture(&mut self, pointer_id: i64) {
-        if let Some(target_id) = self.capture_state.remove_and_get(pointer_id) {
+        let dragged = self.drags.remove(&pointer_id);
+        if let Some(target_id) = self.capture_state.remove_and_get(pointer_id)
+            && dragged.as_ref() != Some(&target_id)
+        {
             self.emit(
                 &EventKind::LostPointerCapture,
                 &target_id,
@@ -1296,12 +1392,15 @@ pub fn spawn_engine(
     on_key_done: impl Fn(KeyDone) + Send + 'static,
 ) -> EngineHandle {
     let (tx, rx) = tracked_channel::<EngineInput>("events", 256, 128);
+    let drag_answers = DragAnswers::default();
+    let answers = drag_answers.clone();
 
     std::thread::Builder::new()
         .name("byo-propagation".into())
         .spawn(move || {
             info!("propagation engine started");
             let mut engine = Engine::new(emitter, capture_state, Box::new(on_key_done));
+            engine.drag_answers = answers;
 
             loop {
                 // Block indefinitely when idle; use timeout only when
@@ -1328,7 +1427,7 @@ pub fn spawn_engine(
         })
         .expect("failed to spawn propagation engine thread");
 
-    EngineHandle { tx }
+    EngineHandle { tx, drag_answers }
 }
 
 #[cfg(test)]
@@ -1403,6 +1502,7 @@ mod tests {
                 seq,
                 handled,
                 capture,
+                action: None,
             }));
         }
         fn time_out(&mut self) {

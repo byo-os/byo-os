@@ -29,6 +29,7 @@ use crate::out::length;
 /// What an `input` view wants to know.
 const EVENTS: &str =
     "pointerdown, pointermove, pointerup, pointerleave, lostpointercapture, scroll";
+const DRAG_EVENTS: &str = "dragover";
 const KEY_EVENTS: &str = "focus, blur, keydown, keyup, textinput, composition";
 
 /// How far the view reaches that finds out about clicks outside of a menu.
@@ -391,7 +392,10 @@ impl Root {
                 length("height", self.input.size.h),
             ];
             if self.takes_keys() {
-                input.push(Prop::val("events", format!("{EVENTS}, {KEY_EVENTS}")));
+                input.push(Prop::val(
+                    "events",
+                    format!("{EVENTS}, {DRAG_EVENTS}, {KEY_EVENTS}"),
+                ));
                 input.push(Prop::flag("focusable"));
                 if self.is_focus_over() {
                     input.push(Prop::flag("focus-over"));
@@ -406,7 +410,7 @@ impl Root {
                     input.push(Prop::val("input-purpose", self.purpose));
                 }
             } else {
-                input.push(Prop::val("events", EVENTS));
+                input.push(Prop::val("events", format!("{EVENTS}, {DRAG_EVENTS}")));
             }
             if !self.cursor.is_empty() {
                 input.push(Prop::val("cursor", self.cursor.as_str()));

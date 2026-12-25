@@ -73,12 +73,12 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `lock.rs`, `clipboard.rs`, `xwayland.rs`
 - `xdnd.rs` and `from_x11.rs`: dragging between Wayland and X11 apps
+- `bridge.rs`: dragging to and from the apps of BYO/OS
 - `relay.rs`: lets X11 windows be see-through
 - `x11.rs`: what Smithay's window manager for X11 leaves out
 
 ## What is missing
 
-- Dragging to or from the apps of BYO/OS
 - Touch and tablets, as the compositor doesn't have them
 - More than one screen
 - Buffers that are rotated or mirrored (`wl_surface.set_buffer_transform`)

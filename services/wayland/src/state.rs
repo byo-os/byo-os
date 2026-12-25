@@ -46,6 +46,7 @@ use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
 use smithay::wayland::xdg_foreign::XdgForeignState;
 
+use crate::bridge::Bridge;
 use crate::capture::Captures;
 use crate::clipboard::Clipboards;
 use crate::content::{Callbacks, Content};
@@ -113,6 +114,7 @@ pub struct State {
     pub text_inputs: Vec<TextInput>,
     pub input_methods: InputMethods,
     pub toplevel_drags: Vec<ToplevelDrag>,
+    pub bridge: Bridge,
     pub x11: X11,
     pub gpu: Gpu,
     pub socket: String,
@@ -207,6 +209,7 @@ impl State {
             text_inputs: Vec::new(),
             input_methods: InputMethods::default(),
             toplevel_drags: Vec::new(),
+            bridge: Bridge::default(),
             x11: X11::default(),
             gpu: Gpu::default(),
             socket: String::new(),

@@ -244,6 +244,18 @@ pub enum EventKind {
     // Scroll
     Scroll,
 
+    // Dragging something from one place to another
+    /// It is over an object, which says whether it would take it
+    DragOver,
+    /// It isn't over the object any more that would have taken it
+    DragLeave,
+    /// The object has to take it now
+    Drop,
+    /// For what is dragged: whether something would take it
+    DragTarget,
+    /// For what is dragged: whether something takes it now
+    DragEnd,
+
     // Keyboard events
     KeyDown,
     KeyUp,
@@ -289,6 +301,11 @@ impl EventKind {
             EventKind::AuxClick => "auxclick",
             EventKind::DblClick => "dblclick",
             EventKind::Scroll => "scroll",
+            EventKind::DragOver => "dragover",
+            EventKind::DragLeave => "dragleave",
+            EventKind::Drop => "drop",
+            EventKind::DragTarget => "dragtarget",
+            EventKind::DragEnd => "dragend",
             EventKind::KeyDown => "keydown",
             EventKind::KeyUp => "keyup",
             EventKind::TextInput => "textinput",
@@ -325,6 +342,11 @@ impl EventKind {
             "auxclick" => EventKind::AuxClick,
             "dblclick" => EventKind::DblClick,
             "scroll" => EventKind::Scroll,
+            "dragover" => EventKind::DragOver,
+            "dragleave" => EventKind::DragLeave,
+            "drop" => EventKind::Drop,
+            "dragtarget" => EventKind::DragTarget,
+            "dragend" => EventKind::DragEnd,
             "keydown" => EventKind::KeyDown,
             "keyup" => EventKind::KeyUp,
             "textinput" => EventKind::TextInput,
@@ -346,6 +368,10 @@ impl EventKind {
             self,
             EventKind::PointerEnter
                 | EventKind::PointerLeave
+                | EventKind::DragLeave
+                | EventKind::Drop
+                | EventKind::DragTarget
+                | EventKind::DragEnd
                 | EventKind::Focus
                 | EventKind::Blur
                 | EventKind::Resize
@@ -362,6 +388,10 @@ impl EventKind {
                 | EventKind::PointerCancel
                 | EventKind::GotPointerCapture
                 | EventKind::LostPointerCapture
+                | EventKind::DragLeave
+                | EventKind::Drop
+                | EventKind::DragTarget
+                | EventKind::DragEnd
                 | EventKind::Focus
                 | EventKind::Blur
                 | EventKind::Resize

@@ -9,6 +9,7 @@ use bevy::window::{
 };
 
 use crate::buffer::{KnownImages, Picture};
+use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::style::resolve_view_props;
@@ -102,6 +103,7 @@ pub fn update_cursor(
     mut known: Local<KnownImages>,
     mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
+    drags: Res<Drags>,
     mut windows: Query<(Entity, Option<&CursorIcon>, &mut CursorOptions), With<PrimaryWindow>>,
 ) {
     let Ok((window, icon, mut options)) = windows.single_mut() else {
@@ -111,8 +113,11 @@ pub fn update_cursor(
     let hits = hover.get(&PointerId::Mouse);
     let front = hits.and_then(|h| h.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth)));
     let mut entity = front.map(|(entity, _)| *entity);
-    let mut cursor = None;
-    while let Some(e) = entity {
+    let dragged = entity.and_then(|e| drags.cursor(e));
+    let mut cursor = dragged.map(|c| Cursor::Icon(c.into()));
+    while cursor.is_none()
+        && let Some(e) = entity
+    {
         if let Ok(props) = views.get(e)
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor

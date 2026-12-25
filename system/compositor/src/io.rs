@@ -381,7 +381,7 @@ pub fn setup_io(
     emitter.frame(|em| {
         byo::byo_write!(em,
             #observe view,text,layer,window,tty,G
-            #observe seat,keyboard,pointer,ime,buffer
+            #observe seat,keyboard,pointer,ime,buffer,drag
             #handle view?measure,text?measure,layer?measure,window?measure
             #handle view?frame,layer?frame,window?frame
             #handle view?buffer-formats,view?screenshot

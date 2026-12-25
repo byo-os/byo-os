@@ -28,6 +28,8 @@ pub struct Drag {
     is_shown: bool,
     /// The window that had the pointer is gone. The next one that gets an event takes it.
     pub is_loose: bool,
+    /// Whether one of our windows is below.
+    pub is_over_ours: bool,
     /// There was another one, and Smithay has yet to say that it is over.
     has_replaced: bool,
 }
@@ -44,8 +46,12 @@ impl ClientDndGrabHandler for State {
                 offset: Point::default(),
                 is_shown: false,
                 is_loose: false,
+                is_over_ours: false,
                 has_replaced,
             });
+        }
+        if let Some((who, source)) = who.zip(source.clone()) {
+            self.lend_from_wayland(who, source);
         }
         if let Some((xdnd, source)) = self.x11.xdnd.as_mut().zip(source)
             && let Some(who) = who
@@ -71,6 +77,7 @@ impl ServerDndGrabHandler for State {}
 impl State {
     pub fn end_drag(&mut self, who: usize) {
         self.let_go_of_dragged(who);
+        self.take_back_from(who);
         let Some(drag) = self.people[who].drag.take() else {
             return;
         };

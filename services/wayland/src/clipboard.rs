@@ -106,6 +106,13 @@ pub fn is_name(kind: &str) -> bool {
     !kind.is_empty() && kind.len() < 1000 && !kind.contains(['\0', ','])
 }
 
+fn open_pipe() -> Option<(OwnedFd, OwnedFd)> {
+    let (read, write) = pipe::pipe_with(pipe::PipeFlags::CLOEXEC).ok()?;
+    // It is faster this way, but not everyone may do that.
+    let _ = pipe::fcntl_setpipe_size(&write, 1 << 20);
+    Some((read, write))
+}
+
 /// Write it all, without anything else having to wait for whoever reads it.
 pub fn write_all(fd: OwnedFd, mut data: impl Read + Send + 'static) {
     std::thread::spawn(move || {
@@ -445,19 +452,23 @@ impl State {
                 None => Ok(()),
             },
             Owner::Other(id) => {
-                let is_inline = false;
-                self.ask_other(Waiting {
-                    fd,
-                    id,
-                    kind,
-                    is_inline,
-                });
+                self.ask_for(id, kind, fd);
                 Ok(())
             }
         };
         if let Err(e) = result {
             tracing::warn!("can't paste: {e}");
         }
+    }
+
+    /// Write what someone else has into a pipe.
+    pub fn ask_for(&mut self, id: String, kind: String, fd: OwnedFd) {
+        self.ask_other(Waiting {
+            fd,
+            id,
+            kind,
+            is_inline: false,
+        });
     }
 
     fn ask_other(&mut self, waiting: Waiting) {
@@ -495,8 +506,23 @@ impl State {
 
     /// `?paste`: someone else wants what one of our apps has copied.
     pub fn paste(&mut self, seq: u64, id: &str, props: &[Prop]) {
-        let offer = self.clipboards.offers.iter().find(|o| o.id == id).cloned();
         let wanted = prop(props, "type").unwrap_or(TEXT);
+        let mut pipe = None;
+        let open = || {
+            let (read, write) = open_pipe()?;
+            pipe = Some(read);
+            Some(write)
+        };
+        if let Some(kind) = self.read_lent(id, wanted, open) {
+            return match kind.zip(pipe) {
+                Some((kind, read)) => self.answer_from(seq, kind, read, flag(props, "inline")),
+                None => {
+                    let error = [Prop::val("error", "no-such-type")];
+                    self.out.batch(|em| em.response("paste", seq, &error));
+                }
+            };
+        }
+        let offer = self.clipboards.offers.iter().find(|o| o.id == id).cloned();
         let kind = offer.as_ref().and_then(|o| best_kind(&o.kinds, wanted));
         let refuse = |state: &mut Self, error: &str| {
             let error = [Prop::val("error", error)];
@@ -506,20 +532,23 @@ impl State {
             return refuse(self, "no-such-type");
         };
         let kind = kind.to_owned();
-        let Ok((read, write)) = pipe::pipe_with(pipe::PipeFlags::CLOEXEC) else {
+        let Some((read, write)) = open_pipe() else {
             return refuse(self, "failed");
         };
-        // It is faster this way, but not everyone may do that.
-        let _ = pipe::fcntl_setpipe_size(&write, 1 << 20);
         let target = match offer.is_primary {
             true => SelectionTarget::Primary,
             false => SelectionTarget::Clipboard,
         };
         self.read_clipboard(offer.person, target, kind.clone(), write);
+        self.answer_from(seq, kind, read, flag(props, "inline"));
+    }
+
+    /// Answer with what an app writes into a pipe.
+    fn answer_from(&mut self, seq: u64, kind: String, read: OwnedFd, is_inline: bool) {
         let mut reading = Reading {
             data: Vec::new(),
             stash: None,
-            is_inline: flag(props, "inline"),
+            is_inline,
             buffer: vec![0; 1 << 20],
         };
         let source = Generic::new(File::from(read), Interest::READ, Mode::Level);

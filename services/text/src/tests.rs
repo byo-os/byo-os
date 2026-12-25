@@ -300,10 +300,40 @@ fn the_clipboard_is_shared() {
         "-clipboard copy2",
     );
     let out = t.event("keydown", "key=v mod-ctrl");
-    has(&out, "?paste 0 x:c type=\"text/plain;charset=utf-8\"");
+    has(
+        &out,
+        "?paste 0 x:c type=\"text/plain;charset=utf-8,text/plain\"",
+    );
     has(&t.send(".paste 0 text=two"), "value=two");
     has(&t.event("keydown", "key=x mod-ctrl"), "handled=true");
     t.send("-clipboard x:c");
     t.event("keydown", "key=v mod-ctrl");
     assert_eq!(t.text(), "two");
+}
+
+#[test]
+fn text_can_be_dropped() {
+    let mut t = Test::new("default-value=ab");
+    let over = |types: &str, actions: &str| {
+        format!("!dragover 0 app_-f-root seat=c:s drag=x:d types=\"{types}\" actions=\"{actions}\"")
+    };
+    let out = t.send(&over("text/html,text/plain", "move,copy"));
+    has(&out, "!ack dragover 0 handled=true action=copy");
+    has(&t.send(&over("image/png", "copy")), "handled=false");
+    has(&t.send(&over("text/plain", "move")), "handled=false");
+
+    let drop = "!drop 0 app_-f-root seat=c:s drag=x:d action=copy client-x=5 client-y=6";
+    let out = t.send(drop);
+    has(&out, "?text-hit 0 app_-f-line client-x=5");
+    has(&out, ".focus app_-f-root seat=c:s");
+    // There is no character, so it goes to the end.
+    has(&t.send(".text-hit 0 error=not-found"), "?paste 1 x:d");
+    let out = t.send(".paste 1 type=text/plain text=c");
+    has(&out, "value=abc");
+    has(&out, ".dropped x:d action=copy");
+    t.send(drop);
+    t.send(".text-hit 2 error=not-found");
+    let out = t.send(".paste 3 error=failed");
+    has(&out, ".dropped x:d");
+    has_not(&out, "action");
 }

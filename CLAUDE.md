@@ -324,6 +324,7 @@ the protocol extensible.
 - `click`, `keydown`, `keyup`, `pointer`, `scroll`
 - `focus`, `blur`, `resize`
 - `textinput`, `composition` — finished and unfinished text to insert
+- `dragover`, `dragleave`, `drop`, `dragtarget`, `dragend` — dragging something
 
 **Event responses (`!`):**
 - `ack` — acknowledge a received event
@@ -350,7 +351,7 @@ the protocol extensible.
 - `expand` — expansion response with body
 
 **Future (reserved):**
-- `drag`, `drop`, `touch`, `gesture`, `paste`
+- `touch`, `gesture`, `paste`
 
 The orchestrator uses ACKs for **liveness detection** (`liveness.rs`).
 A program that hasn't answered anything for 5 seconds gets `!ping seq _`,
@@ -500,7 +501,7 @@ command always produces the same result regardless of prior state.
 | Prop value    | unquoted, `"..."`, or `'...'`| `0`, `move`, `"px-4 py-2"`, `'hi'`        |
 | Sequence num  | `[0-9]+`                     | `0`, `12`, `1042`                         |
 
-Unquoted prop values match `[^\s{}="'~\\]+`. Single and double quotes
+Unquoted prop values match `[^\s{}="'~\\,!?]+`, so lists need quotes. Single and double quotes
 are interchangeable. Quoted strings support backslash escape sequences
 (see [`GRAMMAR.md`](GRAMMAR.md)). Bare values do not support escaping.
 
@@ -679,11 +680,13 @@ The window daemon owns `app-window`, and draws its frame. It says how large a wi
 be with `!configure`, and the app answers with a new size and content in the same batch.
 See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
-### Clipboard
+### Clipboard, and drag and drop
 
 Whoever has copied something has a `clipboard` object with the MIME types that there are.
 Others get the data with `?paste`, only when they need it, as a `path` to shared memory or a
-file if it is large. If the owner ends, `byo-clipboard` takes over. See
+file if it is large. If the owner ends, `byo-clipboard` takes over. What someone drags is a
+`drag` object that works the same way. The objects below it get `!dragover`, and one per seat
+can be dragged. See
 [`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
 
 ### Wayland and X11 apps

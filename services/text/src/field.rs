@@ -390,7 +390,7 @@ impl Field {
                     Prop::val(
                         "events",
                         "focus,blur,keydown,textinput,composition,pointerdown,pointermove,\
-                         pointerup,lostpointercapture,dblclick",
+                         pointerup,lostpointercapture,dblclick,dragover",
                     )
                 }),
                 purpose.map(|p| Prop::val("input-purpose", p)),

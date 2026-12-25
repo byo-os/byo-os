@@ -1576,7 +1576,7 @@ impl Router {
     /// Resolve the target process for a custom request using 3-tier strategy.
     ///
     /// Returns `None` if no suitable handler is found or all candidates are
-    /// the sender (to prevent routing back to self).
+    /// the sender (to prevent routing back to self, except for data).
     fn resolve_request_handler(
         &self,
         from: ProcessId,
@@ -1592,8 +1592,9 @@ impl Router {
             return Some(pid);
         }
 
-        // Tier 2: Owner of the target object.
-        if owner_pid != from {
+        // Tier 2: Owner of the target object. One can also paste what one has copied oneself.
+        let is_data = matches!(obj_type, "clipboard" | "clipboard-item" | "drag");
+        if owner_pid != from || is_data {
             return Some(owner_pid);
         }
 

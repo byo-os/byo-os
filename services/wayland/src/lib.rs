@@ -6,6 +6,7 @@
 
 #![cfg(target_os = "linux")]
 
+mod bridge;
 mod capture;
 mod clipboard;
 mod color;
@@ -78,9 +79,12 @@ impl State {
                 };
                 let handled = if answer.handled { "true" } else { "false" };
                 let kind = kind.as_str();
-                self.out.batch(|em| match answer.capture {
-                    true => byo_write!(em, !ack {kind} {seq} handled={handled} capture=true),
-                    false => byo_write!(em, !ack {kind} {seq} handled={handled}),
+                self.out.batch(|em| match (answer.capture, answer.action) {
+                    (true, _) => byo_write!(em, !ack {kind} {seq} handled={handled} capture=true),
+                    (_, Some(action)) => {
+                        byo_write!(em, !ack {kind} {seq} handled={handled} action={action})
+                    }
+                    _ => byo_write!(em, !ack {kind} {seq} handled={handled}),
                 });
             }
             Command::Request {
@@ -158,7 +162,11 @@ impl State {
                 target,
                 props,
                 ..
-            } if kind.as_str() == "release" => self.release(&target, &props),
+            } => match kind.as_str() {
+                "release" => self.release(&target, &props),
+                "dropped" => self.taken_by_other(local(&target), &props),
+                _ => {}
+            },
             _ => {}
         }
     }
@@ -350,6 +358,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         state.update_taskbars();
         state.update_x11_sizes();
         state.update_xdnd();
+        state.lend_from_x11();
         state.flush_x11();
         state.check_clipboards();
         if let Err(e) = state.display.flush_clients() {

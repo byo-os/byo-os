@@ -22,6 +22,7 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 
 use super::config::{EventSubscriptions, Phase};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
+use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
 use crate::io::{Overtaking, Received, StdoutEmitter};
@@ -722,6 +723,11 @@ impl Run<'_> {
     }
 
     fn window_key(&mut self, input: KeyboardInput) {
+        let drags = self.world.get_resource::<Drags>();
+        if input.key_code == KeyCode::Escape && drags.is_some_and(|d| d.is_cancelled) {
+            // It was meant for what was being dragged.
+            return;
+        }
         let down = input.state == ButtonState::Pressed;
         let held = &mut self.seats.modifiers;
         if down {

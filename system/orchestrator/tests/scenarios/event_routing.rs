@@ -601,3 +601,26 @@ async fn messages_go_to_the_compositor_of_the_seat() {
     let s = recv_byo_raw(&mut app_rx);
     assert!(s.contains("!focus 0 v seat=two:s"), "{s}");
 }
+
+/// Dropping something in the program that it is from works like anywhere else.
+#[tokio::test]
+async fn own_data_can_be_pasted() {
+    let mut router = Router::new();
+    let (app, mut app_rx) = mock_process(1, "app");
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "+drag d types=text/plain +view v").await;
+
+    send_byo(&mut router, pid(1), "?paste 3 app:d type=text/plain").await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, ?paste 0 d type=text/plain);
+    send_byo(&mut router, pid(1), ".paste 0 text=hi").await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, .paste 3 text=hi);
+    send_byo(&mut router, pid(1), ".dropped app:d action=copy").await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, .dropped d action=copy);
+
+    send_byo(&mut router, pid(1), "?measure 0 v").await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, .measure 0 error=unhandled);
+}

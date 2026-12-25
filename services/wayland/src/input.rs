@@ -119,6 +119,10 @@ impl Person {
         }
     }
 
+    pub fn is_dragging_over_ours(&self) -> bool {
+        self.drag.as_ref().is_some_and(|d| d.is_over_ours)
+    }
+
     /// Whether they hold a button of the pointer down.
     pub fn is_pressing(&self) -> bool {
         !self.buttons.is_empty()
@@ -134,6 +138,8 @@ impl Person {
 pub struct Answer {
     pub handled: bool,
     pub capture: bool,
+    /// What would happen to what is dragged.
+    pub action: Option<&'static str>,
 }
 
 impl From<bool> for Answer {
@@ -141,6 +147,7 @@ impl From<bool> for Answer {
         Self {
             handled,
             capture: false,
+            action: None,
         }
     }
 }
@@ -216,6 +223,9 @@ impl State {
 
     /// Something happened to a part of a window: `w3-input`.
     pub fn event(&mut self, kind: &EventKind, target: &str, props: &[Prop]) -> Answer {
+        if matches!(kind, EventKind::DragTarget | EventKind::DragEnd) {
+            return self.lent_event(kind, local(target), props);
+        }
         let Some((id, part)) = local(target).rsplit_once('-') else {
             return self.window_event(kind, local(target), props);
         };
@@ -227,6 +237,8 @@ impl State {
             EventKind::PointerDown | EventKind::PointerUp | EventKind::PointerMove => {
                 self.pointer(who, kind, id, part, props)
             }
+            EventKind::DragOver => self.dragged_over(who, id, props),
+            EventKind::DragLeave | EventKind::Drop => self.drag_ended_over(kind, props),
             EventKind::Scroll => {
                 self.scroll(who, props);
                 true.into()
@@ -240,7 +252,9 @@ impl State {
             EventKind::LostPointerCapture => {
                 // Losing the capture isn't about any seat.
                 for who in 0..self.people.len() {
-                    if self.people[who].hover.as_deref() == Some(id) {
+                    let person = &self.people[who];
+                    // It also comes after a release.
+                    if person.is_pressing() && person.hover.as_deref() == Some(id) {
                         self.let_go(who);
                     }
                 }
@@ -356,6 +370,7 @@ impl State {
         let is_outside_x11_menu = is_outside && is_x11(id);
         if is_dragging {
             hit = self.surface_below(at, |r| !self.is_dragged(who, r));
+            hit = hit.filter(|_| !self.is_over_others(who));
         } else if is_outside_x11_menu {
             let menu = self.roots.iter().find(|r| r.id == id);
             let menu = menu.map(|r| (r.surface.clone(), at - on_body, r.id.clone()));
@@ -398,6 +413,9 @@ impl State {
         if is_new {
             self.show_cursor(who);
         }
+        if let Some(drag) = &mut self.people[who].drag {
+            drag.is_over_ours = over.is_some();
+        }
         if is_dragging {
             self.show_drag(who);
             self.move_dragged(who);
@@ -437,7 +455,10 @@ impl State {
                 if buttons.contains(&button) {
                     buttons.retain(|b| *b != button);
                     let is_dropped = is_dragging && buttons.is_empty();
-                    if is_dropped && self.drop_on_x11(who) {
+                    let is_over_ours = over.is_some();
+                    if is_dropped
+                        && (self.drop_elsewhere(who, is_over_ours) || self.drop_on_x11(who))
+                    {
                         self.people[who].dropping = Some(button);
                     } else {
                         self.button(&pointer, button, ButtonState::Released);

@@ -29,10 +29,11 @@ use super::lock::PointerLock;
 use super::seat::SeatInput;
 
 use super::engine::{
-    Button, CaptureState, ClickSpines, EngineHandle, EngineInput, Modifiers, PointerData,
+    Button, CaptureState, ClickSpines, DragOver, EngineHandle, EngineInput, Modifiers, PointerData,
     PointerEvent, PointerType, SpineNode,
 };
 
+use byo::Prop;
 use byo::protocol::EventKind;
 
 /// Tracks which entities each pointer is currently "inside" for proper
@@ -466,6 +467,7 @@ pub struct Dispatcher<'w, 's> {
     mouse_buttons: Res<'w, ButtonInput<MouseButton>>,
     captures: Res<'w, FrameCaptures>,
     lock: Res<'w, PointerLock>,
+    touches: Res<'w, Touches>,
     parent_query: Query<'w, 's, &'static ChildOf>,
     subs_query: Query<'w, 's, &'static EventSubscriptions>,
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
@@ -486,6 +488,63 @@ impl Dispatcher<'_, '_> {
             &self.node_query,
             &self.ui_transforms,
         )
+    }
+
+    pub fn engine(&self) -> &EngineHandle {
+        &self.engine
+    }
+
+    pub fn number(&self, pointer: &PointerId) -> i64 {
+        pointer_id_to_i64(pointer)
+    }
+
+    pub fn is_pointer(&self, pointer: &PointerId, id: i64) -> bool {
+        self.number(pointer) == id
+    }
+
+    pub fn is_pressed(&self, pointer: &PointerId) -> bool {
+        match pointer {
+            PointerId::Touch(finger) => self.touches.get_pressed(*finger).is_some(),
+            _ => self.buttons(pointer) != 0,
+        }
+    }
+
+    /// Something is dragged over `entity`.
+    pub fn drag_over(&self, entity: Option<Entity>, pointer: &PointerId, at: Vec2, drag: DragOver) {
+        let kind = EventKind::DragOver;
+        let target = entity.map(|e| resolve_target_id(e, &self.id_map, &self.parent_query));
+        let size = entity.map(|e| compute_element_size(e, &self.node_query));
+        let (width, height) = size.unwrap_or_default();
+        let pointer = make_pointer_data(
+            pointer,
+            at,
+            -1,
+            self.buttons(pointer),
+            0.0,
+            read_modifiers(&self.keys),
+            target.unwrap_or_default(),
+            width,
+            height,
+        );
+        let spine = entity.map(|entity| self.spine(entity, &kind, &pointer));
+        self.engine.send(EngineInput::Pointer(PointerEvent {
+            drag: Some(Box::new(drag)),
+            ..PointerEvent::new(kind, pointer, spine.unwrap_or_default())
+        }));
+    }
+
+    /// The position relative to an object.
+    pub fn place_on(&self, id: &str, at: Vec2) -> Vec<Prop> {
+        let Some(entity) = self.id_map.get_entity(id) else {
+            return Vec::new();
+        };
+        let (x, y) = (at.x as f64, at.y as f64);
+        let nodes = &self.node_query;
+        let (x, y, width, height) = compute_local_coords(entity, x, y, nodes, &self.ui_transforms);
+        let props = [("x", x), ("y", y), ("width", width), ("height", height)];
+        props
+            .map(|(name, value)| Prop::val(name, value.to_string()))
+            .into()
     }
 
     /// The object that has captured a pointer, as of the start of the frame.

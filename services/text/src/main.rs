@@ -13,7 +13,7 @@ use std::io::{self, Read, Write};
 
 use byo::emitter::Emitter;
 use byo::memory;
-use byo::mime::TEXT;
+use byo::mime::{self, TEXT};
 use byo::parser::parse;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, ResponseKind};
 use byo::scanner::{Handler, Scanner};
@@ -29,6 +29,17 @@ struct Hit {
     field: String,
     seat: String,
     kind: HitKind,
+    /// What was dropped there.
+    drag: Option<String>,
+}
+
+/// Someone who waits for text.
+struct Pasting {
+    /// ID of the field.
+    field: String,
+    seat: String,
+    /// What it is from, if it was dropped.
+    drag: Option<String>,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -38,7 +49,12 @@ enum HitKind {
     Word,
     /// Paste what was selected last there.
     Paste,
+    /// Insert what was dropped.
+    Drop,
 }
+
+/// Not everyone knows both names.
+const WANTED: &str = "text/plain;charset=utf-8,text/plain";
 
 /// More than this isn't pasted.
 const MAX_TEXT: u64 = 16 * 1024 * 1024;
@@ -68,7 +84,7 @@ struct Daemon {
     /// Not everyone wants the latter.
     has_primary: bool,
     /// Fields and seats that wait for the answer to a `?paste`.
-    pasting: HashMap<u64, (String, String)>,
+    pasting: HashMap<u64, Pasting>,
     /// How often something was copied here.
     copies: u64,
     /// Next sequence number of each kind of event.
@@ -194,10 +210,15 @@ impl Daemon {
                 };
                 // Move with the pointer until the button is up.
                 let capture = handled && kind == EventKind::PointerDown;
+                // Text can only be copied here.
+                let copy = handled && kind == EventKind::DragOver;
                 let handled = if handled { "true" } else { "false" };
                 Emitter::new(&mut self.out).frame(|em| {
                     let kind = kind.as_str();
-                    byo_write!(em, !ack {kind} {seq} handled={handled} if capture { capture=true })
+                    byo_write!(em,
+                        !ack {kind} {seq} handled={handled}
+                            if capture { capture=true } if copy { action=copy }
+                    )
                 })
             }
             Command::Response {
@@ -212,11 +233,10 @@ impl Daemon {
                 props,
                 ..
             } if kind == "paste" => {
-                let Some((id, seat)) = self.pasting.remove(&seq) else {
+                let Some(pasting) = self.pasting.remove(&seq) else {
                     return Ok(());
                 };
-                let field = self.fields.get_mut(&id);
-                let field = field.filter(|f| f.has(&seat));
+                let (id, seat) = (pasting.field, pasting.seat);
                 let read;
                 let text = match prop(&props, "path") {
                     Some(path) => match memory::read(path, MAX_TEXT) {
@@ -231,6 +251,12 @@ impl Daemon {
                     },
                     None => prop(&props, "text"),
                 };
+                if let Some(drag) = &pasting.drag {
+                    self.finish_drop(drag, text.is_some())?;
+                }
+                let field = self.fields.get_mut(&id);
+                // The focus may only come after it was dropped.
+                let field = field.filter(|f| f.has(&seat) || pasting.drag.is_some());
                 let (Some(field), Some(text)) = (field, text) else {
                     return Ok(());
                 };
@@ -384,6 +410,20 @@ impl Daemon {
                 }
                 return Ok(true);
             }
+            EventKind::DragOver => {
+                let kinds = prop(props, "types").unwrap_or_default().split(',');
+                let kinds: Vec<_> = kinds.map(|k| k.trim().to_owned()).collect();
+                let actions = prop(props, "actions").unwrap_or_default();
+                let can_copy = actions.split(',').any(|a| a.trim() == "copy");
+                return Ok(can_copy && mime::choose(&kinds, TEXT).is_some());
+            }
+            EventKind::Drop => {
+                self.ask_for_hit(id, seat, HitKind::Drop, props)?;
+                let root = format!("{}-root", id_prefix(id));
+                Emitter::new(&mut self.out)
+                    .frame(|em| em.message("focus", &root, &[Prop::val("seat", seat)]))?;
+                return Ok(true);
+            }
             EventKind::DblClick => {
                 self.ask_for_hit(id, seat, HitKind::Word, props)?;
                 return Ok(true);
@@ -427,7 +467,7 @@ impl Daemon {
             }) = clipboard
         {
             let from = from.clone();
-            return self.ask_for_text(id, seat, &from);
+            return self.ask_for_text(id, seat, &from, false);
         }
         let text = clipboard.and_then(|c| c.text.as_deref());
         let secret = field.is_secret();
@@ -444,11 +484,22 @@ impl Daemon {
     }
 
     /// Paste what someone else has copied, once it is there.
-    fn ask_for_text(&mut self, id: &str, seat: &str, from: &str) -> io::Result<()> {
+    fn finish_drop(&mut self, drag: &str, is_taken: bool) -> io::Result<()> {
+        let action = is_taken.then(|| Prop::val("action", "copy"));
+        let action: Vec<_> = action.into_iter().collect();
+        Emitter::new(&mut self.out).frame(|em| em.message("dropped", drag, &action))
+    }
+
+    fn ask_for_text(&mut self, id: &str, seat: &str, from: &str, is_drop: bool) -> io::Result<()> {
         let seq = self.next_hit;
         self.next_hit += 1;
-        self.pasting.insert(seq, (id.to_owned(), seat.to_owned()));
-        Emitter::new(&mut self.out).frame(|em| byo_write!(em, ?paste {seq} {from} type={TEXT}))
+        let pasting = Pasting {
+            field: id.to_owned(),
+            seat: seat.to_owned(),
+            drag: is_drop.then(|| from.to_owned()),
+        };
+        self.pasting.insert(seq, pasting);
+        Emitter::new(&mut self.out).frame(|em| byo_write!(em, ?paste {seq} {from} type={WANTED}))
     }
 
     /// What is selected can be pasted with the middle button.
@@ -477,7 +528,7 @@ impl Daemon {
         };
         let Some(text) = clipboard.text.clone() else {
             let from = clipboard.id.clone();
-            return self.ask_for_text(id, seat, &from);
+            return self.ask_for_text(id, seat, &from, false);
         };
         let field = self.fields.get_mut(id).expect("it was looked up");
         let old = field.editor.text().to_owned();
@@ -578,6 +629,7 @@ impl Daemon {
             field: id.to_owned(),
             seat: seat.to_owned(),
             kind,
+            drag: prop(props, "drag").map(str::to_owned),
         };
         self.hits.insert(seq, hit);
         let line = format!("{}-line", id_prefix(id));
@@ -592,11 +644,16 @@ impl Daemon {
             return Ok(());
         };
         let Some(field) = self.fields.get_mut(&hit.field) else {
+            if let Some(drag) = &hit.drag {
+                self.finish_drop(drag, false)?;
+            }
             return Ok(());
         };
         let index = number(props, "index").unwrap_or(0);
         let position = prop(props, "target").and_then(|t| field.position(t, index));
-        let Some(position) = position else {
+        // There may be nothing at that point.
+        let end = || (hit.kind == HitKind::Drop).then(|| field.editor.text().len());
+        let Some(position) = position.or_else(end) else {
             return Ok(());
         };
         let seat = &hit.seat;
@@ -608,6 +665,10 @@ impl Daemon {
         }
         match hit.kind {
             HitKind::Paste => self.paste_selection(&hit.field, seat),
+            HitKind::Drop => match &hit.drag {
+                Some(drag) => self.ask_for_text(&hit.field, seat, drag, true),
+                None => Ok(()),
+            },
             _ => self.update(&hit.field, seat, false),
         }
     }

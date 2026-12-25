@@ -1,4 +1,4 @@
-# Clipboard
+# Clipboard, and drag and drop
 
 Whoever has copied something makes an object that says so, and keeps the data until someone
 wants it:
@@ -112,3 +112,62 @@ has to:
 
 What it gets as a `path` it only opens. What is in memory goes to a disk if it is larger than
 64 MB. It keeps nothing that is `secret`.
+
+## Dragging
+
+What someone drags is like a clipboard, with the same `types`, `name`, `secret` and items, and
+the same `?paste`. Only how one finds out about it is different. Make the object while the
+pointer is pressed:
+
+```
++drag d1 seat=compositor:seat types="image/png,text/uri-list" actions="copy,move" x=-20 y=-20 {
+  +view d1-picture class="w-10 h-10 rounded"
+}
+```
+
+- What is in it follows the pointer, in front of everything else. `x` and `y` are where it is
+  relative to the pointer.
+- `actions` are `copy`, `move` and `link`. The first is used unless they hold Ctrl for `copy`,
+  Shift for `move`, or both for `link`. Without it, one can only copy.
+- Each seat can drag something of its own at the same time. `pointer-id` says with which finger,
+  if there are several.
+
+From then on, the pointer's events only go to whoever has captured it, and to nobody if that is
+no one. It is best to do that with `!ack pointerdown … capture=true`, because one only knows that
+it is a drag once the pointer has moved a bit.
+
+Objects that something can be dropped on have `dragover` in their `events`. It bubbles, and has
+what is needed to decide:
+
+```
+!dragover 5 inbox x=10 y=20 … drag=photos:d1 types="image/png,text/uri-list" actions="copy,move" action=copy seat=compositor:seat
+!ack dragover 5 handled=true action=copy
+```
+
+Whoever answers with `handled=true` would take it. `action` is what they would do, and is the
+one that was suggested if it isn't there. `!dragover` comes again and again, even if the pointer
+doesn't move, so the answer can change at any time. One can also use it to scroll.
+
+| Event         | To                   | When                                                      |
+|---------------|----------------------|-----------------------------------------------------------|
+| `dragleave`   | who would take it    | It isn't there any more                                   |
+| `drop`        | who would take it    | It was released there. It has the props of `dragover`     |
+| `dragtarget`  | the `drag`           | `action` has changed. Without it, nobody would take it    |
+| `dragend`     | the `drag`           | It was released, or cancelled if there is no `action`     |
+
+These don't need to be in `events`. After `!drop`, ask for what you want, and say so when you
+have it:
+
+```
+!drop 0 inbox drag=photos:d1 types="image/png,text/uri-list" action=copy x=10 y=20 …
+?paste 0 photos:d1 type="image/*"
+.paste 0 type=image/png path=/proc/88/fd/31
+.dropped photos:d1 action=copy
+```
+
+After `.dropped`, the owner destroys the `drag`, and also the original if the `action` is `move`.
+Without an `action`, it didn't work. If the drag was cancelled, the owner destroys it at
+`!dragend`. Destroying it while it is being dragged cancels it, as does the escape key.
+
+The Wayland daemon passes on drags between its apps and all others. Text fields take text. See
+[`examples/drag`](../../examples/drag/colors.py) for a program that does both.

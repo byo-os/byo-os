@@ -12,6 +12,7 @@ use byo::tree::arrange_children;
 
 use crate::buffer::{self, BufferProps};
 use crate::components::*;
+use crate::events::drag::{self, DragProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat::{SeatInput, SeatMember, Seats};
 use crate::frame::FrameRequests;
@@ -453,6 +454,7 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "keyboard" | "pointer" | "ime" => {
             set_component::<SeatMember>(world, entity, props, replace);
         }
+        "drag" => set_component::<DragProps>(world, entity, props, replace),
         _ => {}
     }
 }
@@ -558,6 +560,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(SeatMember::default());
         }
         "seat" => {}
+        "drag" => {
+            world.entity_mut(entity).insert(drag::parts());
+        }
         "buffer" => {
             let parts = (BufferProps::default(), buffer::Picture::default());
             world.entity_mut(entity).insert(parts);

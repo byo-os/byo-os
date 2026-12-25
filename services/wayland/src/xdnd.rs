@@ -74,6 +74,8 @@ pub struct Xdnd {
     pub incoming: Option<Incoming>,
     /// An app has ended that had the clipboard.
     has_owner_ended: bool,
+    /// Drags of others that an app has taken, or not.
+    finished: Vec<(String, bool)>,
     /// What Wayland apps want from an X11 app.
     pub wanted: Queue,
     /// When that was dropped, or 0 for now.
@@ -81,11 +83,17 @@ pub struct Xdnd {
 }
 
 /// Something that a Wayland app lets someone drag.
+enum Source {
+    Wayland(WlDataSource),
+    /// The `drag` of another client of the orchestrator.
+    Other(String),
+}
+
 struct Drag {
     number: u32,
     /// Whose pointer it is.
     who: usize,
-    source: WlDataSource,
+    source: Source,
     kinds: Vec<String>,
     /// What X11 calls them, and some more names for text.
     types: Vec<(u32, String)>,
@@ -141,6 +149,7 @@ impl Xdnd {
             count: 0,
             incoming: None,
             has_owner_ended: false,
+            finished: Vec::new(),
             wanted: Queue::new(),
             time: 0,
         })
@@ -155,8 +164,41 @@ impl Xdnd {
         who: usize,
         source: WlDataSource,
     ) -> Result<(), Box<dyn std::error::Error>> {
-        self.cancel()?;
         let kinds = with_source_metadata(&source, |m| m.mime_types.clone())?;
+        self.start_with(who, Source::Wayland(source), kinds)
+    }
+
+    /// Something of someone else is over one of our windows, if we don't know that already.
+    pub fn start_other(
+        &mut self,
+        who: usize,
+        id: &str,
+        kinds: &[String],
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        if self.has_other(id) {
+            return Ok(());
+        }
+        self.start_with(who, Source::Other(id.to_owned()), kinds.to_vec())
+    }
+
+    pub fn has_other(&self, id: &str) -> bool {
+        let drag = self.drag.as_ref();
+        drag.is_some_and(|d| matches!(&d.source, Source::Other(other) if other == id))
+    }
+
+    /// Whether the app below would take it.
+    pub fn accepts(&self) -> bool {
+        let target = self.drag.as_ref().and_then(|d| d.target.as_ref());
+        target.is_some_and(|t| t.accepts)
+    }
+
+    fn start_with(
+        &mut self,
+        who: usize,
+        source: Source,
+        kinds: Vec<String>,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        self.cancel()?;
         let names = with_names(&kinds);
         let atoms: Result<Vec<_>, _> = (names.iter())
             .map(|name| self.x11.intern_atom(false, name.as_bytes()))
@@ -267,14 +309,17 @@ impl Xdnd {
         let Some(drag) = self.drag.as_ref().filter(|d| !d.is_dropped) else {
             return;
         };
-        if !drag.source.is_alive() {
+        let Source::Wayland(source) = &drag.source else {
+            return;
+        };
+        if !source.is_alive() {
             return;
         }
         let accepts = drag.target.as_ref().is_some_and(|t| t.accepts);
         let kind = drag.kinds.first().filter(|_| accepts);
-        drag.source.target(kind.cloned());
-        if drag.source.version() >= 3 {
-            drag.source.action(match accepts {
+        source.target(kind.cloned());
+        if source.version() >= 3 {
+            source.action(match accepts {
                 true => DndAction::Copy,
                 false => DndAction::None,
             });
@@ -300,7 +345,12 @@ impl Xdnd {
         drag.is_dropped = true;
         let mut seen = HashSet::new();
         let mut wanted = Vec::new();
-        for (atom, name) in &drag.types {
+        // Others still have it later.
+        let types = match drag.source {
+            Source::Wayland(_) => &drag.types[..],
+            Source::Other(_) => &[],
+        };
+        for (atom, name) in types {
             // One of the names for the same thing is enough.
             let Some(kind) = best_kind(&drag.kinds, name) else {
                 continue;
@@ -333,7 +383,16 @@ impl Xdnd {
 
     /// It ends without anything being dropped.
     fn cancel(&mut self) -> Result<(), ConnectionError> {
-        match self.drag.take().and_then(|d| d.target) {
+        let drag = self.drag.take();
+        if let Some(Drag {
+            source: Source::Other(id),
+            is_dropped: true,
+            ..
+        }) = &drag
+        {
+            self.finished.push((id.clone(), false));
+        }
+        match drag.and_then(|d| d.target) {
             Some(t) => self.send(t.window, self.atoms.XdndLeave, [self.window, 0, 0, 0, 0]),
             None => Ok(()),
         }
@@ -401,8 +460,11 @@ impl Xdnd {
                     }
                     if message.type_ == self.atoms.XdndStatus {
                         self.status(data[1])?;
-                    } else if message.type_ == self.atoms.XdndFinished {
-                        self.drag = None;
+                    } else if message.type_ == self.atoms.XdndFinished
+                        && let Some(drag) = self.drag.take()
+                        && let Source::Other(id) = drag.source
+                    {
+                        self.finished.push((id, true));
                     }
                 }
                 Event::SelectionRequest(request) => {
@@ -579,6 +641,9 @@ impl State {
         let result = self.x11.xdnd.as_mut().map(|x| x.events(display, who));
         if let Some(xdnd) = &mut self.x11.xdnd {
             self.clipboards.has_x11_ended |= std::mem::take(&mut xdnd.has_owner_ended);
+            for (id, is_taken) in std::mem::take(&mut xdnd.finished) {
+                self.finish_visit(&id, is_taken.then_some("copy"));
+            }
         }
         self.load_dragged(result);
     }
@@ -595,13 +660,20 @@ impl State {
     /// Read what is dragged from its app.
     fn load(&mut self, (number, atom, kind): Wanted) {
         let drag = self.x11.xdnd.as_ref().and_then(|x| x.drag.as_ref());
-        let Some(source) = drag.map(|d| &d.source).filter(|s| s.is_alive()) else {
+        let Some(drag) = drag else {
             return;
         };
         let Ok((read, write)) = pipe::pipe_with(pipe::PipeFlags::CLOEXEC) else {
             return;
         };
-        source.send(kind, write.as_fd());
+        match &drag.source {
+            Source::Wayland(source) if source.is_alive() => source.send(kind, write.as_fd()),
+            Source::Wayland(_) => return,
+            Source::Other(id) => {
+                let id = id.clone();
+                self.ask_for(id, kind, write);
+            }
+        }
         let mut data = Vec::new();
         let source = Generic::new(std::fs::File::from(read), Interest::READ, Mode::Level);
         let result = self.handle.insert_source(source, move |_, file, state| {

@@ -1248,6 +1248,10 @@ fn apply_pbr_props(
 #[derive(Component, PartialEq)]
 pub struct OwnPointerEvents(ByoPointerEvents);
 
+impl OwnPointerEvents {
+    pub const NONE: Self = Self(ByoPointerEvents::None);
+}
+
 fn set_picking(
     commands: &mut Commands,
     entity: Entity,
