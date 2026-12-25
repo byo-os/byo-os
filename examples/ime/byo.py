@@ -4,7 +4,7 @@ import os
 import re
 import sys
 
-TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'|([^\s="\']+)|(=)')
+TOKEN = re.compile(r'"((?:[^"\\]|\\.)*)"|\'((?:[^\'\\]|\\.)*)\'|([^\s="\']+)|(=)', re.ASCII)
 
 
 def quote(value):
