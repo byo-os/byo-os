@@ -1,0 +1,11 @@
+[package]
+name = "byo-wayland"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+tracing.workspace = true
+tracing-subscriber = { workspace = true, features = ["env-filter"] }
+libc = "0.2"
+smithay = { version = "0.7", default-features = false, features = ["wayland_frontend", "xwayland", "desktop"] }

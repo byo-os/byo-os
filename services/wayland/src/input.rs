@@ -1,0 +1,829 @@
+//! Pointers and keyboards. Each seat is one for the clients, too.
+//!
+//! Events come from the `input` view of a window. It covers all of its surfaces, so which of
+//! them it is about is found out here.
+
+use std::borrow::Cow;
+
+use byo::Prop;
+use byo::protocol::EventKind;
+use smithay::backend::input::{Axis, AxisSource, ButtonState, KeyState};
+use smithay::input::Seat;
+use smithay::input::keyboard::{
+    FilterResult, KeyboardHandle, KeyboardTarget, Keycode, KeysymHandle, ModifiersState,
+    xkb::{self, Keymap},
+};
+use smithay::input::pointer::{
+    AxisFrame, ButtonEvent, CursorImageAttributes, CursorImageStatus, MotionEvent, PointerHandle,
+    RelativeMotionEvent,
+};
+use smithay::reexports::wayland_server::Resource;
+use smithay::reexports::wayland_server::backend::ObjectId;
+use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::utils::{IsAlive, Logical, Point, SERIAL_COUNTER, Serial};
+use smithay::wayland::compositor::with_states;
+use smithay::wayland::seat::WaylandFocus;
+use smithay::xwayland::X11Surface;
+
+use crate::content::Content;
+use crate::keys::{Meanings, keycode, symbol};
+use crate::out::{flag, number, prop};
+use crate::root::{FAR, Role};
+use crate::state::{State, local, now};
+
+/// Milliseconds until a key repeats, and how often it does in a second.
+const REPEAT: (i32, i32) = (400, 30);
+
+/// Pixels that the compositor scrolls for one step of a wheel.
+const WHEEL_STEP: f64 = 20.0;
+
+/// The same, as clients expect it.
+const CLIENT_WHEEL_STEP: f64 = 15.0;
+
+/// What has the keyboard.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Focus {
+    Wayland(WlSurface),
+    X11(X11Surface),
+}
+
+pub struct Person {
+    pub name: String,
+    pub seat: Seat<State>,
+    pointer: PointerHandle<State>,
+    pub keyboard: KeyboardHandle<State>,
+    /// The keymap without what was learned.
+    keymap: Keymap,
+    meanings: Meanings,
+    /// The window that has the keyboard.
+    pub focus: Option<String>,
+    /// The surface that has it. The keyboard can't be asked while it changes.
+    focused: Option<WlSurface>,
+    /// Menus that are open, the last one on top.
+    pub menus: Vec<String>,
+    cursor: CursorImageStatus,
+    /// The window that the pointer is over.
+    hover: Option<String>,
+    buttons: Vec<u32>,
+    last: Point<f64, Logical>,
+}
+
+/// What to say about an event.
+#[derive(Default, Clone, Copy, PartialEq, Debug)]
+pub struct Answer {
+    pub handled: bool,
+    pub capture: bool,
+}
+
+impl From<bool> for Answer {
+    fn from(handled: bool) -> Self {
+        Self {
+            handled,
+            capture: false,
+        }
+    }
+}
+
+fn millis() -> u32 {
+    now().as_millis() as u32
+}
+
+/// Linux' number for a button of the pointer.
+fn button_code(button: &str) -> Option<u32> {
+    match button {
+        "0" => Some(0x110),
+        "1" => Some(0x112),
+        "2" => Some(0x111),
+        "3" => Some(0x113),
+        "4" => Some(0x114),
+        _ => None,
+    }
+}
+
+impl State {
+    /// The index of a person, who may be new.
+    pub fn person(&mut self, name: &str) -> usize {
+        if let Some(index) = self.people.iter().position(|p| p.name == name) {
+            return index;
+        }
+        let local = local(name).to_owned();
+        let mut seat = self.seats.new_wl_seat(&self.display, local);
+        let pointer = seat.add_pointer();
+        // The layout is the one in the environment, as for the compositor.
+        let keyboard = seat.add_keyboard(Default::default(), REPEAT.0, REPEAT.1);
+        let keyboard = keyboard.expect("there is a default keymap");
+        let keymap = {
+            let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
+            let flags = xkb::KEYMAP_COMPILE_NO_FLAGS;
+            Keymap::new_from_names(&context, "", "", "", "", None, flags)
+        };
+        let keymap = keymap.expect("there is a default keymap");
+        self.people.push(Person {
+            name: name.to_owned(),
+            seat,
+            pointer,
+            keyboard,
+            meanings: Meanings::new(&keymap),
+            keymap,
+            focus: None,
+            focused: None,
+            menus: Vec::new(),
+            cursor: CursorImageStatus::default_named(),
+            hover: None,
+            buttons: Vec::new(),
+            last: Point::default(),
+        });
+        let index = self.people.len() - 1;
+        // Most keyboards that have a number pad use it for numbers.
+        let mods = ModifiersState {
+            num_lock: true,
+            ..Default::default()
+        };
+        self.people[index].keyboard.set_modifier_state(mods);
+        index
+    }
+
+    /// Something happened to a part of a window: `w3-input`.
+    pub fn event(&mut self, kind: &EventKind, target: &str, props: &[Prop]) -> Answer {
+        let Some((id, part)) = local(target).rsplit_once('-') else {
+            return self.window_event(kind, local(target), props);
+        };
+        if self.root(id).is_none() {
+            return false.into();
+        }
+        let who = self.person(prop(props, "seat").unwrap_or("compositor:seat"));
+        match kind {
+            EventKind::PointerDown | EventKind::PointerUp | EventKind::PointerMove => {
+                self.pointer(who, kind, id, part, props)
+            }
+            EventKind::Scroll => {
+                self.scroll(who, props);
+                true.into()
+            }
+            EventKind::PointerLeave => {
+                if self.people[who].buttons.is_empty() {
+                    self.leave(who);
+                }
+                false.into()
+            }
+            EventKind::LostPointerCapture => {
+                // Losing the capture isn't about any seat.
+                for who in 0..self.people.len() {
+                    if self.people[who].hover.as_deref() == Some(id) {
+                        self.let_go(who);
+                    }
+                }
+                true.into()
+            }
+            EventKind::Focus => {
+                self.people[who].focus = Some(id.to_owned());
+                self.update_focus(who);
+                true.into()
+            }
+            EventKind::Blur => {
+                if self.people[who].focus.as_deref() == Some(id) {
+                    self.people[who].focus = None;
+                    self.update_focus(who);
+                }
+                true.into()
+            }
+            EventKind::KeyDown => self.key_down(who, props).into(),
+            EventKind::KeyUp => self.key_up(who, props).into(),
+            EventKind::TextInput => {
+                self.insert_text(who, props);
+                true.into()
+            }
+            EventKind::Composition => {
+                self.compose(who, props);
+                true.into()
+            }
+            _ => false.into(),
+        }
+    }
+
+    fn window_event(&mut self, kind: &EventKind, id: &str, props: &[Prop]) -> Answer {
+        match (kind, id) {
+            (EventKind::Resize, "screen") => self.set_screen(props),
+            (EventKind::Other(name), id) => match name.as_ref() {
+                "configure" => self.configure(id, props),
+                "activate" if self.root(id).is_some() => {
+                    let seat = prop(props, "seat").map(|s| Prop::val("seat", s));
+                    let seat: Vec<_> = seat.into_iter().collect();
+                    self.out.message("focus", &format!("{id}-input"), &seat);
+                }
+                "close" => match self.root(id).map(|r| &r.role) {
+                    Some(Role::Toplevel(window)) => window.send_close(),
+                    Some(Role::X11(window)) => {
+                        if let Err(e) = window.close() {
+                            tracing::warn!("can't close an X11 window: {e}");
+                        }
+                    }
+                    _ => {}
+                },
+                _ => return false.into(),
+            },
+            _ => return false.into(),
+        }
+        true.into()
+    }
+
+    // -- Pointers ----------------------------------------------------------------
+
+    fn pointer(
+        &mut self,
+        who: usize,
+        kind: &EventKind,
+        id: &str,
+        part: &str,
+        props: &[Prop],
+    ) -> Answer {
+        let point = |x, y| {
+            let point = number(props, x).zip(number(props, y));
+            Point::<f64, Logical>::from(point.unwrap_or_default())
+        };
+        let at = point("client-x", "client-y");
+        let on_view = point("x", "y");
+        // Where the window is on the screen, and what is below the pointer.
+        let root = self.roots.iter().find(|r| r.id == id).expect("it is there");
+        let is_outside = part == "outside";
+        let on_body = match is_outside {
+            true => on_view - Point::from((FAR, FAR)),
+            false => on_view + root.input.loc,
+        };
+        let mut origin = at - on_body;
+        let mut hit = None;
+        let mut next = Some(root);
+        while let Some(root) = next {
+            hit = root
+                .hit(at - origin)
+                .map(|(surface, loc)| (surface, origin + loc, root));
+            if hit.is_some() || !is_outside {
+                break;
+            }
+            // The menu's parents get events, too.
+            origin -= root.at;
+            let parent = root.parent.as_ref().filter(|_| root.is_popup());
+            next = parent.and_then(|p| self.roots.iter().find(|r| r.id == *p));
+        }
+        let hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
+
+        let person = &mut self.people[who];
+        let pointer = person.pointer.clone();
+        let moved = at - std::mem::replace(&mut person.last, at);
+        let over = hit.as_ref().map(|(.., id)| id.clone());
+        let is_new = person.buttons.is_empty() && over.is_some() && over != person.hover;
+        if is_new {
+            person.hover = over;
+        }
+        let focus = hit.map(|(surface, loc, _)| (surface, loc));
+        let has_focus = focus.is_some();
+        if moved != Point::default() {
+            let motion = RelativeMotionEvent {
+                delta: moved,
+                delta_unaccel: moved,
+                utime: now().as_micros() as u64,
+            };
+            pointer.relative_motion(self, focus.clone(), &motion);
+        }
+        let motion = MotionEvent {
+            location: at,
+            serial: SERIAL_COUNTER.next_serial(),
+            time: millis(),
+        };
+        pointer.motion(self, focus, &motion);
+        if is_new {
+            self.show_cursor(who);
+        }
+
+        let button = prop(props, "button").and_then(button_code);
+        let mut answer = Answer::from(has_focus || !self.people[who].buttons.is_empty());
+        match (kind, button) {
+            (EventKind::PointerDown, _) if !has_focus && is_outside => {
+                // Close the menus.
+                self.dismiss(who);
+                answer.handled = true;
+            }
+            (EventKind::PointerDown, Some(button)) if has_focus => {
+                self.people[who].buttons.push(button);
+                self.button(&pointer, button, ButtonState::Pressed);
+                answer.capture = true;
+            }
+            (EventKind::PointerUp, Some(button)) => {
+                let buttons = &mut self.people[who].buttons;
+                if buttons.contains(&button) {
+                    buttons.retain(|b| *b != button);
+                    self.button(&pointer, button, ButtonState::Released);
+                    answer.handled = true;
+                }
+            }
+            _ => {}
+        }
+        pointer.frame(self);
+        answer
+    }
+
+    fn button(&mut self, pointer: &PointerHandle<Self>, button: u32, state: ButtonState) {
+        let event = ButtonEvent {
+            serial: SERIAL_COUNTER.next_serial(),
+            time: millis(),
+            button,
+            state,
+        };
+        pointer.button(self, &event);
+    }
+
+    /// The pointer isn't over any of our windows.
+    fn leave(&mut self, who: usize) {
+        let pointer = self.people[who].pointer.clone();
+        self.people[who].hover = None;
+        let motion = MotionEvent {
+            location: self.people[who].last,
+            serial: SERIAL_COUNTER.next_serial(),
+            time: millis(),
+        };
+        pointer.motion(self, None, &motion);
+        pointer.frame(self);
+    }
+
+    /// Someone else has taken over what is being dragged.
+    fn let_go(&mut self, who: usize) {
+        let buttons = std::mem::take(&mut self.people[who].buttons);
+        if buttons.is_empty() {
+            return;
+        }
+        let pointer = self.people[who].pointer.clone();
+        pointer.unset_grab(self, SERIAL_COUNTER.next_serial(), millis());
+        self.leave(who);
+        // Nobody gets these, but the pointer has to know.
+        for button in buttons {
+            self.button(&pointer, button, ButtonState::Released);
+        }
+    }
+
+    fn scroll(&mut self, who: usize, props: &[Prop]) {
+        let delta = |name| number(props, name).unwrap_or(0.0);
+        let (x, y) = (delta("delta-x"), delta("delta-y"));
+        let mut frame = AxisFrame::new(millis());
+        let is_step = |v: f64| (v / WHEEL_STEP).fract() == 0.0;
+        let is_wheel = is_step(x) && is_step(y);
+        frame = frame.source(if is_wheel {
+            AxisSource::Wheel
+        } else {
+            AxisSource::Continuous
+        });
+        for (axis, value) in [(Axis::Horizontal, x), (Axis::Vertical, y)] {
+            if value == 0.0 {
+                continue;
+            }
+            if is_wheel {
+                let steps = value / WHEEL_STEP;
+                frame = frame.v120(axis, (steps * 120.0) as i32);
+                frame = frame.value(axis, steps * CLIENT_WHEEL_STEP);
+            } else {
+                frame = frame.value(axis, value);
+            }
+        }
+        let pointer = self.people[who].pointer.clone();
+        pointer.axis(self, frame);
+        pointer.frame(self);
+    }
+
+    pub fn set_cursor(&mut self, seat: &Seat<Self>, cursor: CursorImageStatus) {
+        let Some(who) = self.people.iter().position(|p| p.seat == *seat) else {
+            return;
+        };
+        self.people[who].cursor = cursor;
+        self.show_cursor(who);
+    }
+
+    /// A surface that may be someone's cursor has a new picture.
+    pub fn cursor_changed(&mut self, surface: &WlSurface) {
+        self.out
+            .batch(|em| Content::of(surface, |c| c.write_buffer(em)));
+        let callbacks = Content::of(surface, |c| std::mem::take(&mut c.callbacks));
+        self.finish_soon(callbacks);
+        for who in 0..self.people.len() {
+            if self.people[who].cursor == CursorImageStatus::Surface(surface.clone()) {
+                self.show_cursor(who);
+            }
+        }
+    }
+
+    fn show_cursor(&mut self, who: usize) {
+        let person = &self.people[who];
+        let cursor = match &person.cursor {
+            CursorImageStatus::Hidden => "none".to_owned(),
+            CursorImageStatus::Named(icon) => icon.name().to_owned(),
+            CursorImageStatus::Surface(surface) if surface.is_alive() => {
+                let hotspot = with_states(surface, |states| {
+                    let data = states
+                        .data_map
+                        .get::<std::sync::Mutex<CursorImageAttributes>>();
+                    let hotspot = data.and_then(|d| d.lock().ok().map(|d| d.hotspot));
+                    hotspot.unwrap_or_default()
+                });
+                let cursor = Content::of(surface, |c| c.cursor((hotspot.x, hotspot.y)));
+                cursor.unwrap_or_else(|| "none".to_owned())
+            }
+            CursorImageStatus::Surface(_) => "default".to_owned(),
+        };
+        let Some(id) = person.hover.clone() else {
+            return;
+        };
+        if let Some(root) = self.root(&id)
+            && root.cursor != cursor
+        {
+            root.cursor = cursor;
+            self.refresh(&id);
+        }
+    }
+
+    // -- Menus -------------------------------------------------------------------
+
+    /// Close all menus of someone.
+    pub fn dismiss(&mut self, who: usize) {
+        for id in std::mem::take(&mut self.people[who].menus)
+            .into_iter()
+            .rev()
+        {
+            if let Some(Role::Popup(popup)) = self.root(&id).map(|r| &r.role) {
+                popup.send_popup_done();
+            }
+        }
+        self.update_focus(who);
+    }
+
+    /// A window or popup is gone.
+    pub fn forget_root(&mut self, id: &str) {
+        for who in 0..self.people.len() {
+            let person = &mut self.people[who];
+            person.menus.retain(|m| m != id);
+            if person.hover.as_deref() == Some(id) {
+                person.hover = None;
+                person.buttons.clear();
+            }
+            if person.focus.as_deref() == Some(id) {
+                person.focus = None;
+            }
+            self.update_focus(who);
+        }
+    }
+
+    // -- Keyboards ---------------------------------------------------------------
+
+    /// Give the keyboard to whatever should have it now.
+    pub fn update_focus(&mut self, who: usize) {
+        let person = &self.people[who];
+        let id = person
+            .focus
+            .as_ref()
+            .map(|id| person.menus.last().unwrap_or(id));
+        let root = id.and_then(|id| self.roots.iter().find(|r| r.id == *id));
+        let focus = root.map(|r| match &r.role {
+            Role::X11(window) => Focus::X11(window.clone()),
+            _ => Focus::Wayland(r.surface.clone()),
+        });
+        let keyboard = person.keyboard.clone();
+        if keyboard.current_focus() == focus {
+            return;
+        }
+        let is_gone = focus.is_none();
+        keyboard.set_focus(self, focus, SERIAL_COUNTER.next_serial());
+        if is_gone {
+            // Their releases go elsewhere.
+            for key in keyboard.pressed_keys() {
+                self.press(who, key, KeyState::Released);
+            }
+        }
+    }
+
+    fn press(&mut self, who: usize, key: Keycode, state: KeyState) {
+        let keyboard = self.people[who].keyboard.clone();
+        let serial = SERIAL_COUNTER.next_serial();
+        let forward =
+            |_: &mut Self, _: &ModifiersState, _: KeysymHandle<'_>| FilterResult::<()>::Forward;
+        keyboard.input(self, key, state, serial, millis(), forward);
+    }
+
+    fn set_modifiers(&mut self, who: usize, mods: ModifiersState) {
+        let person = &self.people[who];
+        let (keyboard, seat) = (person.keyboard.clone(), person.seat.clone());
+        if keyboard.set_modifier_state(mods) != 0
+            && let Some(focus) = keyboard.current_focus()
+        {
+            let mods = keyboard.modifier_state();
+            focus.modifiers(&seat, self, mods, SERIAL_COUNTER.next_serial());
+        }
+    }
+
+    /// Send clients the keymap with everything that was learned.
+    fn update_keymap(&mut self, who: usize) {
+        let person = &self.people[who];
+        let keymap = person.meanings.apply(&person.keymap);
+        let keyboard = person.keyboard.clone();
+        let old = keyboard.modifier_state();
+        if let Err(e) = keyboard.set_keymap_from_string(self, keymap) {
+            tracing::error!("can't change the keymap: {e}");
+        }
+        // Locks are lost with that.
+        let mut mods = keyboard.modifier_state();
+        (mods.caps_lock, mods.num_lock) = (old.caps_lock, old.num_lock);
+        self.set_modifiers(who, mods);
+    }
+
+    fn key_down(&mut self, who: usize, props: &[Prop]) -> bool {
+        if flag(props, "repeat") {
+            // Clients do that themselves.
+            return true;
+        }
+        let key = prop(props, "key").unwrap_or_default();
+        let text = prop(props, "text");
+        let code = prop(props, "code").and_then(keycode);
+        let is_modifier = matches!(
+            key,
+            "Shift" | "Control" | "Alt" | "AltGraph" | "Meta" | "Super" | "CapsLock" | "NumLock"
+        );
+        if !is_modifier {
+            self.match_modifiers(who, props);
+        }
+        let wanted = symbol(key);
+        let has_other_text = text.is_some_and(|t| t != key && !t.chars().all(char::is_control));
+        let Some(code) = code.filter(|_| !has_other_text) else {
+            // Something that no key does. Dead keys and AltGr can lead to that.
+            if let Some(text) = text.filter(|t| !t.is_empty()) {
+                self.type_text(who, text);
+                return true;
+            }
+            return false;
+        };
+        let Some(wanted) = wanted.filter(|_| !is_modifier) else {
+            self.press(who, code, KeyState::Pressed);
+            return true;
+        };
+        let differs = |a: xkb::Keysym| xkb::keysym_to_utf32(a) != xkb::keysym_to_utf32(wanted);
+        if !differs(self.meaning(who, code)) {
+            self.press(who, code, KeyState::Pressed);
+            return true;
+        }
+        let mut mods = self.people[who].keyboard.modifier_state();
+        if prop(props, "code").is_some_and(|c| c.starts_with("Numpad")) {
+            mods.num_lock = !mods.num_lock;
+            self.set_modifiers(who, mods);
+        } else {
+            // It may only be Caps Lock that we haven't heard of.
+            mods.caps_lock = !mods.caps_lock;
+            self.set_modifiers(who, mods);
+            if differs(self.meaning(who, code)) {
+                mods.caps_lock = !mods.caps_lock;
+                self.set_modifiers(who, mods);
+            }
+        }
+        if differs(self.meaning(who, code)) {
+            if mods.iso_level3_shift || mods.alt {
+                if let Some(text) = text.filter(|t| !t.is_empty()) {
+                    self.type_text(who, text);
+                    return true;
+                }
+            } else {
+                let is_upper = mods.shift;
+                self.people[who]
+                    .meanings
+                    .learn(code, is_upper as u32, wanted);
+                self.update_keymap(who);
+            }
+        }
+        self.press(who, code, KeyState::Pressed);
+        true
+    }
+
+    /// What a key means now.
+    fn meaning(&mut self, who: usize, key: Keycode) -> xkb::Keysym {
+        let keyboard = self.people[who].keyboard.clone();
+        keyboard.with_xkb_state(self, |context| {
+            let xkb = context
+                .xkb()
+                .lock()
+                .expect("nobody panics while they have it");
+            // SAFETY: No reference to it is kept.
+            unsafe { xkb.state() }.key_get_one_sym(key)
+        })
+    }
+
+    fn key_up(&mut self, who: usize, props: &[Prop]) -> bool {
+        let Some(code) = prop(props, "code").and_then(keycode) else {
+            return false;
+        };
+        let keyboard = &self.people[who].keyboard;
+        if !keyboard.pressed_keys().contains(&code) {
+            return false;
+        }
+        self.press(who, code, KeyState::Released);
+        true
+    }
+
+    /// Modifiers may have been pressed or released while something else had the focus.
+    fn match_modifiers(&mut self, who: usize, props: &[Prop]) {
+        let mut mods = self.people[who].keyboard.modifier_state();
+        let old = mods;
+        mods.shift = flag(props, "mod-shift");
+        mods.ctrl = flag(props, "mod-ctrl");
+        mods.alt = flag(props, "mod-alt") && !mods.iso_level3_shift;
+        mods.logo = flag(props, "mod-meta");
+        if mods != old {
+            self.set_modifiers(who, mods);
+        }
+    }
+
+    /// Type what there may be no key for.
+    fn type_text(&mut self, who: usize, text: &str) {
+        let mods = self.people[who].keyboard.modifier_state();
+        let none = ModifiersState {
+            caps_lock: false,
+            num_lock: mods.num_lock,
+            ..Default::default()
+        };
+        self.set_modifiers(who, none);
+        let mut keys = Vec::new();
+        let mut is_new = false;
+        for c in text.chars() {
+            if let Some((key, learned)) = self.people[who].meanings.key_for(c) {
+                is_new |= learned;
+                keys.push(key);
+            }
+        }
+        if is_new {
+            self.update_keymap(who);
+        }
+        for key in keys {
+            self.press(who, key, KeyState::Pressed);
+            self.press(who, key, KeyState::Released);
+        }
+        self.set_modifiers(who, mods);
+    }
+
+    // -- Text --------------------------------------------------------------------
+
+    fn text_input(&self, who: usize) -> Option<&crate::text_input::TextInput> {
+        let seat = &self.people[who].seat;
+        let mut inputs = self.text_inputs.iter();
+        inputs.find(|i| i.surface().is_some() && i.field.is_enabled && seat.owns(&i.seat))
+    }
+
+    fn insert_text(&mut self, who: usize, props: &[Prop]) {
+        let text = prop(props, "text").unwrap_or_default();
+        let count = |name| number(props, name).unwrap_or(0.0) as usize;
+        let (before, after) = (count("delete-before"), count("delete-after"));
+        if let Some(input) = self.text_input(who) {
+            input.insert(text, before, after);
+            return;
+        }
+        for (name, count) in [("Backspace", before), ("Delete", after)] {
+            let key = keycode(name).expect("it is one");
+            for _ in 0..count {
+                self.press(who, key, KeyState::Pressed);
+                self.press(who, key, KeyState::Released);
+            }
+        }
+        self.type_text(who, text);
+    }
+
+    fn compose(&mut self, who: usize, props: &[Prop]) {
+        let text = prop(props, "text").unwrap_or_default();
+        let cursor = number(props, "cursor").map(|c| c as usize);
+        if let Some(input) = self.text_input(who) {
+            input.compose(text, cursor);
+        }
+    }
+
+    pub fn set_focused(&mut self, seat: &Seat<Self>, surface: Option<WlSurface>) {
+        if let Some(person) = self.people.iter_mut().find(|p| p.seat == *seat) {
+            person.focused = surface;
+        }
+        self.update_text_inputs();
+    }
+
+    /// Tell clients whose text field gets text now.
+    pub fn update_text_inputs(&mut self) {
+        for person in &self.people {
+            for input in &mut self.text_inputs {
+                if person.seat.owns(&input.seat) {
+                    input.set_focus(person.focused.as_ref());
+                }
+            }
+        }
+    }
+
+    /// A client has said something about its text field.
+    pub fn text_field_changed(&mut self, resource: &impl Resource) {
+        let id = resource.id();
+        let mut inputs = self.text_inputs.iter();
+        let Some(input) = inputs.find(|i| i.resource.id() == id) else {
+            return;
+        };
+        let field = input.field.clone();
+        let Some(surface) = input.surface().cloned() else {
+            return;
+        };
+        let Some(root) = self.root_of(&surface) else {
+            return;
+        };
+        let place = root.surfaces.iter().find(|p| p.surface == surface);
+        let place = place.map_or(Point::default(), |p| p.rect.loc.to_i32_round());
+        root.caret = field.caret.filter(|_| field.is_enabled).map(|mut caret| {
+            caret.loc += place;
+            caret
+        });
+        root.purpose = if field.is_enabled { field.purpose } else { "" };
+        let id = root.id.clone();
+        self.refresh(&id);
+    }
+
+    /// `?text-context`: the text around the caret.
+    pub fn text_context(&mut self, target: &str, props: &[Prop]) -> Vec<Prop> {
+        let who = self.person(prop(props, "seat").unwrap_or("compositor:seat"));
+        let Some(input) = self.text_input(who) else {
+            return vec![Prop::val("error", "no-text")];
+        };
+        let field = &input.field;
+        let (start, end) = field.selection();
+        let mut answer = vec![
+            Prop::val("before", &field.text[..start]),
+            Prop::val("selected", &field.text[start..end]),
+            Prop::val("after", &field.text[end..]),
+        ];
+        if field.caret.is_some() {
+            let id = target.strip_suffix("-input").unwrap_or(target);
+            answer.push(Prop::val("caret", format!("{id}-caret")));
+        }
+        answer
+    }
+}
+
+impl IsAlive for Focus {
+    fn alive(&self) -> bool {
+        match self {
+            Self::Wayland(surface) => surface.alive(),
+            Self::X11(window) => window.alive(),
+        }
+    }
+}
+
+impl WaylandFocus for Focus {
+    fn wl_surface(&self) -> Option<Cow<'_, WlSurface>> {
+        match self {
+            Self::Wayland(surface) => Some(Cow::Borrowed(surface)),
+            Self::X11(window) => window.wl_surface().map(Cow::Owned),
+        }
+    }
+
+    fn same_client_as(&self, id: &ObjectId) -> bool {
+        self.wl_surface().is_some_and(|s| s.id().same_client_as(id))
+    }
+}
+
+macro_rules! both {
+    ($self:ident, $inner:ident => $e:expr) => {
+        match $self {
+            Self::Wayland($inner) => $e,
+            Self::X11($inner) => $e,
+        }
+    };
+}
+
+impl KeyboardTarget<State> for Focus {
+    fn enter(
+        &self,
+        seat: &Seat<State>,
+        state: &mut State,
+        keys: Vec<KeysymHandle<'_>>,
+        serial: Serial,
+    ) {
+        both!(self, inner => KeyboardTarget::enter(inner, seat, state, keys, serial))
+    }
+
+    fn leave(&self, seat: &Seat<State>, state: &mut State, serial: Serial) {
+        both!(self, inner => KeyboardTarget::leave(inner, seat, state, serial))
+    }
+
+    fn key(
+        &self,
+        seat: &Seat<State>,
+        state: &mut State,
+        key: KeysymHandle<'_>,
+        pressed: KeyState,
+        serial: Serial,
+        time: u32,
+    ) {
+        both!(self, inner => KeyboardTarget::key(inner, seat, state, key, pressed, serial, time))
+    }
+
+    fn modifiers(
+        &self,
+        seat: &Seat<State>,
+        state: &mut State,
+        modifiers: ModifiersState,
+        serial: Serial,
+    ) {
+        both!(self, inner => KeyboardTarget::modifiers(inner, seat, state, modifiers, serial))
+    }
+}

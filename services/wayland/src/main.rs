@@ -1,0 +1,160 @@
+//! BYO/OS Wayland Daemon
+//!
+//! Lets Wayland apps run as if they were made for BYO/OS. To them, it is a Wayland
+//! compositor. To everyone else, it is an ordinary client that has windows, and draws into
+//! them with buffers. See `WAYLAND.md`.
+
+mod content;
+mod handlers;
+mod input;
+mod keys;
+mod out;
+mod root;
+mod shm;
+mod state;
+mod text_input;
+
+use std::io::{self, Read};
+use std::os::fd::AsFd;
+
+use byo::parser::parse;
+use byo::protocol::{Command, RequestKind, ResponseKind};
+use byo::scanner::{Handler, Scanner};
+use byo::{ByteStr, byo_write};
+use smithay::reexports::calloop::generic::Generic;
+use smithay::reexports::calloop::{EventLoop, Interest, Mode, PostAction};
+use smithay::reexports::wayland_server::Display;
+use smithay::wayland::socket::ListeningSocketSource;
+
+use out::Out;
+use state::{State, local};
+
+/// The name of the socket, unless another one is given.
+const SOCKET: &str = "byo-0";
+
+impl State {
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let answer = match kind.as_str() {
+                    "ping" => true.into(),
+                    _ => self.event(&kind, &id, &props),
+                };
+                let handled = if answer.handled { "true" } else { "false" };
+                let kind = kind.as_str();
+                self.out.batch(|em| match answer.capture {
+                    true => byo_write!(em, !ack {kind} {seq} handled={handled} capture=true),
+                    false => byo_write!(em, !ack {kind} {seq} handled={handled}),
+                });
+            }
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map(ByteStr::as_ref).unwrap_or_default();
+                let answer = match &kind {
+                    RequestKind::Other(kind) if kind == "text-context" => {
+                        self.text_context(local(target), &props)
+                    }
+                    _ => vec![byo::Prop::val("error", "unhandled")],
+                };
+                let kind = kind.as_str();
+                self.out.batch(|em| em.response(kind, seq, &answer));
+            }
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "frame" => self.frame_done(seq, &props),
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "release" => self.release(&target, &props),
+            _ => {}
+        }
+    }
+}
+
+impl Handler for State {
+    fn on_byo(&mut self, payload: &[u8]) {
+        let commands = std::str::from_utf8(payload)
+            .map_err(|e| e.to_string())
+            .and_then(|p| parse(p).map_err(|e| e.to_string()));
+        match commands {
+            Ok(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Err(e) => tracing::warn!("can't parse: {e}"),
+        }
+    }
+}
+
+fn run() -> Result<(), Box<dyn std::error::Error>> {
+    let socket = std::env::args().nth(1).unwrap_or(SOCKET.to_owned());
+    let mut events: EventLoop<State> = EventLoop::try_new()?;
+    let display: Display<State> = Display::new()?;
+    let handle = events.handle();
+    let mut state = State::new(Out::new(io::stdout()), display.handle(), handle.clone());
+
+    // Only there to know how large the screen is.
+    state.out.batch(|em| {
+        byo_write!(em,
+            +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
+                order="-1000" events="resize"
+        )
+    });
+
+    let socket = ListeningSocketSource::with_name(&socket)?;
+    tracing::info!("listening on {:?}", socket.socket_name());
+    handle.insert_source(socket, |stream, _, state| state.new_client(stream))?;
+
+    let source = Generic::new(display, Interest::READ, Mode::Level);
+    handle.insert_source(source, |_, display, state| {
+        // SAFETY: It isn't dropped.
+        let display = unsafe { display.get_mut() };
+        display.dispatch_clients(state)?;
+        Ok(PostAction::Continue)
+    })?;
+
+    let stdin = io::stdin().as_fd().try_clone_to_owned()?;
+    let mut scanner = Scanner::new();
+    let source = Generic::new(std::fs::File::from(stdin), Interest::READ, Mode::Level);
+    handle.insert_source(source, move |_, file, state| {
+        let mut buffer = [0; 65536];
+        // SAFETY: It isn't closed.
+        let count = unsafe { file.get_mut() }.read(&mut buffer)?;
+        if count == 0 {
+            // The orchestrator is gone.
+            std::process::exit(0);
+        }
+        scanner.feed(&buffer[..count], state);
+        Ok(PostAction::Continue)
+    })?;
+
+    events.run(None, &mut state, |state| {
+        if let Err(e) = state.display.flush_clients() {
+            tracing::warn!("can't write to clients: {e}");
+        }
+    })?;
+    Ok(())
+}
+
+fn main() {
+    let filter = tracing_subscriber::EnvFilter::try_from_default_env();
+    tracing_subscriber::fmt()
+        .with_writer(io::stderr)
+        .with_env_filter(filter.unwrap_or_else(|_| "info".into()))
+        .init();
+    if let Err(e) = run() {
+        tracing::error!("{e}");
+        std::process::exit(1);
+    }
+}

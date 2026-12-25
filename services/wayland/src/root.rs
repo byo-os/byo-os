@@ -1,0 +1,382 @@
+//! Windows and popups: surfaces that aren't part of another one.
+//!
+//! A window is an `app-window`, whose only child is its `body`. That holds, from back to
+//! front, the `tree` with a view for each surface, the `input` view, which takes all events for
+//! them, and the popups, which look the same inside.
+//!
+//! All positions are relative to the body, which is where the client says that its window
+//! is without its shadow.
+
+use std::fmt::Write as _;
+use std::io::{self, Write};
+
+use byo::Prop;
+use byo::emitter::Emitter;
+use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::utils::{Logical, Point, Rectangle, Size};
+use smithay::wayland::compositor::{
+    RegionAttributes, SubsurfaceCachedState, SurfaceAttributes, TraversalAction, with_states,
+    with_surface_tree_upward,
+};
+use smithay::wayland::shell::xdg::{PopupSurface, SurfaceCachedState, ToplevelSurface};
+use smithay::xwayland::X11Surface;
+
+use crate::content::{Callbacks, Content};
+use crate::out::length;
+
+/// What an `input` view wants to know.
+const EVENTS: &str =
+    "pointerdown, pointermove, pointerup, pointerleave, lostpointercapture, scroll";
+const KEY_EVENTS: &str = "focus, blur, keydown, keyup, textinput, composition";
+
+/// How far the view reaches that finds out about clicks outside of a menu.
+pub const FAR: f64 = 20_000.0;
+
+#[derive(Debug, Clone)]
+pub enum Role {
+    Toplevel(ToplevelSurface),
+    Popup(PopupSurface),
+    X11(X11Surface),
+}
+
+/// A surface in a window.
+pub struct Placed {
+    pub surface: WlSurface,
+    pub rect: Rectangle<f64, Logical>,
+    region: Option<RegionAttributes>,
+}
+
+impl Placed {
+    fn takes_input_at(&self, at: Point<f64, Logical>) -> bool {
+        let is_inside = self.rect.contains(at);
+        let is_in = |r: &RegionAttributes| r.contains((at - self.rect.loc).to_i32_floor());
+        is_inside && self.region.as_ref().is_none_or(is_in)
+    }
+
+    /// The part that takes input, or one that is a bit larger.
+    fn input_bounds(&self) -> Option<Rectangle<f64, Logical>> {
+        let Some(region) = &self.region else {
+            return Some(self.rect);
+        };
+        let added = region
+            .rects
+            .iter()
+            .filter(|(kind, _)| matches!(kind, smithay::wayland::compositor::RectangleKind::Add));
+        let added = added.map(|(_, r)| r.to_f64()).reduce(|a, b| a.merge(b))?;
+        let shown = Rectangle::new((0.0, 0.0).into(), self.rect.size);
+        let mut part = added.intersection(shown)?;
+        part.loc += self.rect.loc;
+        Some(part)
+    }
+}
+
+pub struct Root {
+    pub id: String,
+    pub role: Role,
+    pub surface: WlSurface,
+    pub is_mapped: bool,
+    /// The window without its shadow, on its surface.
+    pub geometry: Rectangle<i32, Logical>,
+    /// From back to front.
+    pub surfaces: Vec<Placed>,
+    /// Where the body is on the screen, or on that of the parent of a popup.
+    pub at: Point<f64, Logical>,
+    /// The window that a popup or dialog belongs to.
+    pub parent: Option<String>,
+    pub title: String,
+    /// Whether we draw the frame.
+    pub is_framed: bool,
+    pub radius: f64,
+    /// The mouse cursor over it.
+    pub cursor: String,
+    pub purpose: &'static str,
+    /// Where the caret is, for input methods.
+    pub caret: Option<Rectangle<i32, Logical>>,
+    /// A menu, which a click elsewhere closes.
+    pub is_menu: bool,
+    /// The window can have that until it is there: sent as messages then.
+    pub wishes: Vec<&'static str>,
+    pub input: Rectangle<f64, Logical>,
+    /// What was sent, to not repeat it.
+    frame_sent: Vec<Prop>,
+    body_sent: String,
+}
+
+impl Root {
+    pub fn new(id: String, role: Role, surface: WlSurface) -> Self {
+        Self {
+            id,
+            role,
+            surface,
+            is_mapped: false,
+            geometry: Rectangle::default(),
+            surfaces: Vec::new(),
+            at: Point::default(),
+            parent: None,
+            title: String::new(),
+            is_framed: false,
+            radius: 0.0,
+            cursor: String::new(),
+            purpose: "",
+            caret: None,
+            is_menu: false,
+            wishes: Vec::new(),
+            input: Rectangle::default(),
+            frame_sent: Vec::new(),
+            body_sent: String::new(),
+        }
+    }
+
+    pub fn is_popup(&self) -> bool {
+        matches!(self.role, Role::Popup(_))
+    }
+
+    /// The type of the object that it is.
+    pub fn kind(&self) -> &'static str {
+        match &self.role {
+            Role::Popup(_) => "view",
+            Role::X11(window) if window.is_override_redirect() => "view",
+            _ => "app-window",
+        }
+    }
+
+    /// The surface at a point, and where that one begins.
+    pub fn hit(&self, at: Point<f64, Logical>) -> Option<(WlSurface, Point<f64, Logical>)> {
+        let mut surfaces = self.surfaces.iter().rev();
+        let hit = surfaces.find(|s| s.takes_input_at(at))?;
+        Some((hit.surface.clone(), hit.rect.loc))
+    }
+
+    /// Find out what it consists of now. Returns surfaces that aren't shown any more.
+    pub fn update(&mut self, callbacks: &mut Callbacks) -> Vec<WlSurface> {
+        let has_buffer = Content::of(&self.surface, |c| c.has_buffer());
+        let is_mapped = match &self.role {
+            Role::X11(window) => has_buffer && window.is_mapped(),
+            _ => has_buffer,
+        };
+        self.is_mapped = is_mapped;
+        let whole = Content::of(&self.surface, |c| c.size).to_i32_ceil();
+        self.geometry = match &self.role {
+            Role::X11(_) => Rectangle::from_size(whole),
+            Role::Toplevel(_) | Role::Popup(_) => with_states(&self.surface, |states| {
+                let mut state = states.cached_state.get::<SurfaceCachedState>();
+                state.current().geometry
+            })
+            .unwrap_or(Rectangle::from_size(whole)),
+        };
+
+        let mut surfaces: Vec<Placed> = Vec::new();
+        let origin = self.geometry.loc.to_f64().upscale(-1.0);
+        with_surface_tree_upward(
+            &self.surface,
+            origin,
+            |_, states, at: &Point<f64, Logical>| {
+                if !Content::with(states, |c| c.has_buffer()) {
+                    return TraversalAction::SkipChildren;
+                }
+                TraversalAction::DoChildren(*at + offset(states))
+            },
+            |surface, states, at| {
+                let (shown, size) = Content::with(states, |c| {
+                    callbacks.append(&mut c.callbacks);
+                    (c.has_buffer(), c.size)
+                });
+                if shown {
+                    let mut attributes = states.cached_state.get::<SurfaceAttributes>();
+                    surfaces.push(Placed {
+                        surface: surface.clone(),
+                        rect: Rectangle::new(*at + offset(states), size),
+                        region: attributes.current().input_region.clone(),
+                    });
+                }
+            },
+            |_, _, _| true,
+        );
+        let bounds = surfaces.iter().filter_map(Placed::input_bounds);
+        self.input = bounds.reduce(|a, b| a.merge(b)).unwrap_or_default();
+        let old = std::mem::replace(&mut self.surfaces, surfaces);
+        let mut old: Vec<_> = old.into_iter().map(|p| p.surface).collect();
+        old.retain(|s| !self.surfaces.iter().any(|p| p.surface == *s));
+        old
+    }
+
+    /// Everything about it that has changed.
+    pub fn write<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        for placed in &self.surfaces {
+            Content::of(&placed.surface, |c| c.write_buffer(em))?;
+        }
+        let frame = self.frame_props();
+        let body = {
+            let mut bytes = Vec::new();
+            self.write_body(&mut Emitter::new(&mut bytes))?;
+            String::from_utf8(bytes).map_err(io::Error::other)?
+        };
+        let kind = self.kind();
+        if self.frame_sent != frame {
+            let write = |em: &mut Emitter<W>| {
+                em.upsert_with(kind, &self.id, &frame, |em| em.raw(body.as_bytes()))
+            };
+            // A popup goes into its parent.
+            match self.parent.as_ref().filter(|_| self.is_popup()) {
+                Some(parent) => em.patch_with("view", &format!("{parent}-body"), &[], write)?,
+                None => write(em)?,
+            }
+        } else if self.body_sent != body {
+            em.raw(body.as_bytes())?;
+        }
+        self.frame_sent = frame;
+        self.body_sent = body;
+        Ok(())
+    }
+
+    /// The next time, everything is sent again.
+    pub fn forget(&mut self) {
+        self.frame_sent.clear();
+        self.body_sent.clear();
+    }
+
+    pub fn was_sent(&self) -> bool {
+        !self.frame_sent.is_empty()
+    }
+
+    /// What is in it is sent again the next time.
+    pub fn forget_body(&mut self) {
+        self.body_sent.clear();
+    }
+
+    fn frame_props(&self) -> Vec<Prop> {
+        let size = self.geometry.size;
+        let mut props = Vec::new();
+        if self.kind() == "view" {
+            props.push(Prop::val("class", "absolute"));
+            props.push(length("left", self.at.x));
+            props.push(length("top", self.at.y));
+            props.push(length("width", size.w as f64));
+            props.push(length("height", size.h as f64));
+            if !self.is_popup() {
+                props.push(Prop::val("order", "1000000"));
+            }
+            return props;
+        }
+        props.push(Prop::val("title", self.title.as_str()));
+        props.push(length("width", size.w as f64));
+        props.push(length("height", size.h as f64));
+        let (min, max) = self.limits();
+        for (name, value) in [
+            ("min-width", min.w),
+            ("min-height", min.h),
+            ("max-width", max.w),
+            ("max-height", max.h),
+        ] {
+            if value > 0 {
+                props.push(length(name, value as f64));
+            }
+        }
+        if min == max && min.w > 0 && min.h > 0 {
+            props.push(Prop::flag("fixed"));
+        }
+        if let Some(parent) = &self.parent {
+            props.push(Prop::val("parent", parent.as_str()));
+        }
+        if !self.is_framed {
+            props.push(Prop::val("decorations", "none"));
+        }
+        props
+    }
+
+    fn limits(&self) -> (Size<i32, Logical>, Size<i32, Logical>) {
+        match &self.role {
+            Role::X11(window) => (
+                window.min_size().unwrap_or_default(),
+                window.max_size().unwrap_or_default(),
+            ),
+            _ => with_states(&self.surface, |states| {
+                let mut state = states.cached_state.get::<SurfaceCachedState>();
+                (state.current().min_size, state.current().max_size)
+            }),
+        }
+    }
+
+    fn write_body<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.id);
+        let fill = [Prop::val("class", "absolute left-0 top-0 w-full h-full")];
+        em.upsert_with("view", &part("body"), &fill, |em| {
+            if self.is_menu {
+                let far = [
+                    Prop::val("class", "absolute"),
+                    length("left", -FAR),
+                    length("top", -FAR),
+                    length("width", 2.0 * FAR),
+                    length("height", 2.0 * FAR),
+                    Prop::val("events", EVENTS),
+                ];
+                em.upsert("view", &part("outside"), &far)?;
+            }
+            let none = [Prop::val("class", "absolute pointer-events-none")];
+            em.upsert_with("view", &part("tree"), &none, |em| {
+                self.surfaces
+                    .iter()
+                    .try_for_each(|p| self.write_surface(em, p))
+            })?;
+            let mut input = vec![
+                Prop::val("class", "absolute"),
+                length("left", self.input.loc.x),
+                length("top", self.input.loc.y),
+                length("width", self.input.size.w),
+                length("height", self.input.size.h),
+            ];
+            if self.kind() == "app-window" {
+                input.push(Prop::val("events", format!("{EVENTS}, {KEY_EVENTS}")));
+                input.push(Prop::flag("focusable"));
+                if !self.purpose.is_empty() {
+                    input.push(Prop::val("input-purpose", self.purpose));
+                }
+            } else {
+                input.push(Prop::val("events", EVENTS));
+            }
+            if !self.cursor.is_empty() {
+                input.push(Prop::val("cursor", self.cursor.as_str()));
+            }
+            em.upsert("view", &part("input"), &input)?;
+            let Some(caret) = self.caret else {
+                return Ok(());
+            };
+            let caret = [
+                Prop::val("class", "absolute pointer-events-none"),
+                length("left", caret.loc.x as f64),
+                length("top", caret.loc.y as f64),
+                length("width", caret.size.w.max(1) as f64),
+                length("height", caret.size.h.max(1) as f64),
+            ];
+            em.upsert("view", &part("caret"), &caret)
+        })
+    }
+
+    fn write_surface<W: Write>(&self, em: &mut Emitter<W>, placed: &Placed) -> io::Result<()> {
+        let Rectangle { loc, size } = placed.rect;
+        let mut class = String::from("absolute pointer-events-none");
+        // The frame has round corners.
+        if self.radius > 0.0 && placed.surface == self.surface {
+            let _ = write!(class, " rounded-b-[{}px]", self.radius);
+        }
+        let mut props = vec![
+            Prop::val("class", class),
+            length("left", loc.x),
+            length("top", loc.y),
+            length("width", size.w),
+            length("height", size.h),
+        ];
+        Content::of(&placed.surface, |c| {
+            props.extend(c.picture());
+            em.upsert("view", &c.view_id(), &props)
+        })
+    }
+}
+
+fn offset(states: &smithay::wayland::compositor::SurfaceData) -> Point<f64, Logical> {
+    if states.role != Some("subsurface") {
+        return Point::default();
+    }
+    let mut state = states.cached_state.get::<SubsurfaceCachedState>();
+    state.current().location.to_f64()
+}

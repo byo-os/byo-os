@@ -1,0 +1,309 @@
+//! What a surface shows. Each has a `buffer` and a `view` of the same number.
+
+use std::cell::RefCell;
+use std::io::{self, Write};
+use std::sync::atomic::{AtomicU32, Ordering};
+
+use byo::Prop;
+use byo::emitter::Emitter;
+use smithay::reexports::wayland_server::Resource;
+use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
+use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
+use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::utils::{Logical, Rectangle, Size};
+use smithay::wayland::compositor::{
+    BufferAssignment, Damage, SurfaceAttributes, SurfaceData, with_states,
+};
+use smithay::wayland::presentation::{
+    PresentationFeedbackCachedState, PresentationFeedbackCallback,
+};
+use smithay::wayland::single_pixel_buffer::get_single_pixel_buffer;
+use smithay::wayland::viewporter::ViewportCachedState;
+
+use crate::shm::ShmBuffer;
+
+/// Cursors can't be larger.
+pub const MAX_CURSOR: i32 = 256;
+
+#[derive(Debug, Clone)]
+enum Pixels {
+    Shm(ShmBuffer),
+    /// A single color, as red, green, blue, alpha.
+    Solid([f32; 4]),
+}
+
+#[derive(Debug, Clone)]
+struct Attached {
+    resource: WlBuffer,
+    pixels: Pixels,
+}
+
+impl Attached {
+    fn new(resource: WlBuffer) -> Option<Self> {
+        let pixels = if let Some(shm) = resource.data::<ShmBuffer>() {
+            Pixels::Shm(shm.clone())
+        } else {
+            Pixels::Solid(get_single_pixel_buffer(&resource).ok()?.rgba32f())
+        };
+        Some(Self { resource, pixels })
+    }
+
+    fn size(&self) -> (i32, i32) {
+        match &self.pixels {
+            Pixels::Shm(shm) => (shm.width, shm.height),
+            Pixels::Solid(_) => (1, 1),
+        }
+    }
+}
+
+/// What to tell the client when its picture is on the screen.
+#[derive(Default)]
+pub struct Callbacks {
+    pub frame: Vec<WlCallback>,
+    pub feedback: Vec<PresentationFeedbackCallback>,
+}
+
+impl Callbacks {
+    pub fn is_empty(&self) -> bool {
+        self.frame.is_empty() && self.feedback.is_empty()
+    }
+
+    pub fn append(&mut self, other: &mut Self) {
+        self.frame.append(&mut other.frame);
+        self.feedback.append(&mut other.feedback);
+    }
+}
+
+pub struct Content {
+    pub number: u32,
+    attached: Option<Attached>,
+    /// Those that the compositor may still have to read, by the number of the frame.
+    in_use: Vec<(u64, Attached)>,
+    frame: u64,
+    /// Whether the buffer has to be sent.
+    is_new: bool,
+    /// Whether there is a `buffer` object.
+    is_shown: bool,
+    damage: Vec<Rectangle<i32, Logical>>,
+    /// Pixels per unit.
+    scale: i32,
+    /// How large it is on the screen.
+    pub size: Size<f64, Logical>,
+    /// Which part of the buffer is shown, in pixels.
+    source: Option<Rectangle<f64, Logical>>,
+    pub callbacks: Callbacks,
+}
+
+impl Content {
+    fn new() -> Self {
+        static NUMBER: AtomicU32 = AtomicU32::new(0);
+        Self {
+            number: NUMBER.fetch_add(1, Ordering::Relaxed),
+            attached: None,
+            in_use: Vec::new(),
+            frame: 0,
+            is_new: false,
+            is_shown: false,
+            damage: Vec::new(),
+            scale: 1,
+            size: Size::default(),
+            source: None,
+            callbacks: Callbacks::default(),
+        }
+    }
+
+    /// Do something with the content of a surface.
+    pub fn with<T>(states: &SurfaceData, f: impl FnOnce(&mut Content) -> T) -> T {
+        let content = states.data_map.get_or_insert(|| RefCell::new(Self::new()));
+        f(&mut content.borrow_mut())
+    }
+
+    pub fn of<T>(surface: &WlSurface, f: impl FnOnce(&mut Content) -> T) -> T {
+        with_states(surface, |states| Self::with(states, f))
+    }
+
+    pub fn has_buffer(&self) -> bool {
+        self.attached.is_some()
+    }
+
+    /// Take over what the client has committed.
+    pub fn commit(&mut self, states: &SurfaceData) {
+        let mut attributes = states.cached_state.get::<SurfaceAttributes>();
+        let attributes = attributes.current();
+        self.scale = attributes.buffer_scale.max(1);
+        let viewport = *states.cached_state.get::<ViewportCachedState>().current();
+        let is_attached = match attributes.buffer.take() {
+            Some(BufferAssignment::NewBuffer(buffer)) => {
+                self.attached = Attached::new(buffer);
+                true
+            }
+            Some(BufferAssignment::Removed) => {
+                self.attached = None;
+                false
+            }
+            None => false,
+        };
+        self.callbacks.frame.append(&mut attributes.frame_callbacks);
+        let mut feedback = states.cached_state.get::<PresentationFeedbackCachedState>();
+        // What was there before won't be seen any more.
+        let old = std::mem::take(&mut self.callbacks.feedback);
+        old.into_iter().for_each(|f| f.discarded());
+        self.callbacks
+            .feedback
+            .append(&mut feedback.current().callbacks);
+
+        let damage = std::mem::take(&mut attributes.damage);
+        let Some(attached) = &self.attached else {
+            self.damage.clear();
+            return;
+        };
+        let scale = self.scale as f64;
+        let (width, height) = attached.size();
+        let full = Size::<f64, Logical>::from((width as f64 / scale, height as f64 / scale));
+        let source = viewport.src.unwrap_or(Rectangle::from_size(full));
+        self.size = match viewport.dst {
+            Some(size) => size.to_f64(),
+            None => source.size,
+        };
+        let pixels = Rectangle::new(source.loc.upscale(scale), source.size.upscale(scale));
+        self.source = viewport.src.map(|_| pixels);
+
+        if is_attached {
+            self.frame += 1;
+            self.is_new = true;
+            self.in_use.push((self.frame, attached.clone()));
+            let bounds = Rectangle::from_size(Size::<i32, Logical>::from((width, height)));
+            let size = self.size;
+            let damage = damage.into_iter().filter_map(|damage| {
+                let rect = match damage {
+                    Damage::Buffer(r) => {
+                        Rectangle::new((r.loc.x, r.loc.y).into(), (r.size.w, r.size.h).into())
+                    }
+                    Damage::Surface(r) => {
+                        let x = pixels.size.w / size.w.max(1.0);
+                        let y = pixels.size.h / size.h.max(1.0);
+                        let (loc, end) = (r.loc.to_f64(), (r.loc.to_f64() + r.size.to_f64()));
+                        let loc = ((loc.x * x + pixels.loc.x), (loc.y * y + pixels.loc.y));
+                        let end = ((end.x * x + pixels.loc.x), (end.y * y + pixels.loc.y));
+                        let limit = |v: f64| v.clamp(-1e9, 1e9) as i32;
+                        // Scaling mixes neighbors.
+                        let margin = if x == x.trunc() && y == y.trunc() {
+                            0
+                        } else {
+                            1
+                        };
+                        let loc = (limit(loc.0.floor()) - margin, limit(loc.1.floor()) - margin);
+                        let end = (limit(end.0.ceil()) + margin, limit(end.1.ceil()) + margin);
+                        Rectangle::from_extremities(loc, end)
+                    }
+                };
+                // `None` if it is outside.
+                rect.intersection(bounds)
+            });
+            self.damage.extend(damage);
+        }
+    }
+
+    /// The compositor has read all frames up to this one.
+    pub fn release(&mut self, frame: u64) {
+        let count = self.in_use.iter().take_while(|(f, _)| *f <= frame).count();
+        let done: Vec<_> = self.in_use.drain(..count).collect();
+        let mut released: Vec<WlBuffer> = Vec::new();
+        for (_, Attached { resource, .. }) in done {
+            let is_used = self.in_use.iter().any(|(_, a)| a.resource == resource);
+            if !is_used && !released.contains(&resource) {
+                resource.release();
+                released.push(resource);
+            }
+        }
+    }
+
+    pub fn buffer_id(&self) -> String {
+        format!("s{}", self.number)
+    }
+
+    pub fn view_id(&self) -> String {
+        format!("v{}", self.number)
+    }
+
+    /// Send the picture, if it is a new one.
+    pub fn write_buffer<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !std::mem::take(&mut self.is_new) {
+            return Ok(());
+        }
+        let damage = std::mem::take(&mut self.damage);
+        let Some(attached) = &self.attached else {
+            return Ok(());
+        };
+        let Pixels::Shm(shm) = &attached.pixels else {
+            // There is nothing that anyone would read.
+            let frame = self.frame;
+            self.release(frame);
+            return self.hide(em);
+        };
+        let mut props = vec![
+            Prop::val("path", shm.path()),
+            Prop::val("offset", shm.offsets()),
+            Prop::val("stride", shm.strides()),
+            Prop::val("width", shm.width.to_string()),
+            Prop::val("height", shm.height.to_string()),
+            Prop::val("format", shm.format),
+            Prop::val("frame", self.frame.to_string()),
+        ];
+        if !damage.is_empty() {
+            let rects = damage.iter().map(|r| {
+                let (loc, size) = (r.loc, r.size);
+                format!("{} {} {} {}", loc.x, loc.y, size.w, size.h)
+            });
+            props.push(Prop::val("damage", rects.collect::<Vec<_>>().join(" ")));
+        }
+        self.is_shown = true;
+        em.upsert("buffer", &self.buffer_id(), &props)
+    }
+
+    /// The buffer isn't needed any more.
+    pub fn hide<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        let frame = self.frame;
+        self.release(frame);
+        match std::mem::take(&mut self.is_shown) {
+            true => em.destroy("buffer", &self.buffer_id()),
+            false => Ok(()),
+        }
+    }
+
+    /// Props that make a view show it.
+    pub fn picture(&self) -> Vec<Prop> {
+        match self.attached.as_ref().map(|a| &a.pixels) {
+            Some(Pixels::Solid([r, g, b, a])) => {
+                // Colors are multiplied by alpha.
+                let part = |v: &f32| (v / a.max(1e-6) * 255.0).round().clamp(0.0, 255.0) as u8;
+                let alpha = (a * 255.0).round() as u8;
+                let (r, g, b) = (part(r), part(g), part(b));
+                let color = format!("#{r:02x}{g:02x}{b:02x}{alpha:02x}");
+                vec![Prop::val("background-color", color)]
+            }
+            Some(Pixels::Shm(_)) => {
+                let image = format!("$buf({})", self.buffer_id());
+                let mut props = vec![Prop::val("background-image", image)];
+                if let Some(Rectangle { loc, size }) = self.source {
+                    let source = format!("{} {} {} {}", loc.x, loc.y, size.w, size.h);
+                    props.push(Prop::val("background-image-source", source));
+                }
+                props
+            }
+            None => Vec::new(),
+        }
+    }
+
+    /// As a mouse cursor, if it can be one.
+    pub fn cursor(&self, hotspot: (i32, i32)) -> Option<String> {
+        let attached = self.attached.as_ref()?;
+        let (width, height) = attached.size();
+        if !matches!(attached.pixels, Pixels::Shm(_)) || width.max(height) > MAX_CURSOR {
+            return None;
+        }
+        let (x, y) = (hotspot.0 * self.scale, hotspot.1 * self.scale);
+        let (x, y) = (x.clamp(0, width - 1), y.clamp(0, height - 1));
+        Some(format!("$buf({}) {x} {y}", self.buffer_id()))
+    }
+}
