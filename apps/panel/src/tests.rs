@@ -1,7 +1,7 @@
 use super::*;
 
 fn panel() -> Panel<Vec<u8>> {
-    let mut panel = Panel::new(Vec::new(), None);
+    let mut panel = Panel::new(Vec::new());
     panel.start();
     panel.draw();
     sent(&mut panel);
@@ -12,7 +12,8 @@ fn sent(panel: &mut Panel<Vec<u8>>) -> String {
     let data = String::from_utf8(std::mem::take(&mut panel.out)).unwrap();
     // All of it has to be valid.
     for part in data.split("\x1b_B").skip(1) {
-        let part = part.strip_suffix("\x1b\\").unwrap();
+        // The logo comes after the first one.
+        let (part, _) = part.split_once("\x1b\\").unwrap();
         parse(part).unwrap_or_else(|e| panic!("{e}: {part}"));
     }
     data.split_whitespace().collect::<Vec<_>>().join(" ")
@@ -117,24 +118,68 @@ fn what_plays_is_shown() {
         out.contains("Other") && out.contains("-view player-1"),
         "{out}"
     );
+    feed(&mut panel, "+appearance s:look color-scheme=dark", now);
     let out = feed(&mut panel, "!click 2 scheme", now);
-    assert!(out.contains("@appearance look color-scheme=light"), "{out}");
+    assert!(out.contains(".set s:look color-scheme=light"), "{out}");
 }
 
 #[test]
-fn the_power_menu() {
+fn the_system_menu() {
     let (mut panel, now) = (panel(), Instant::now());
-    let out = feed(&mut panel, "!click 0 power seat=c:s", now);
-    assert!(out.contains("+popup power-menu at=power seat=c:s"), "{out}");
-    let out = feed(&mut panel, "!activate 0 do-1", now);
-    assert!(out.contains("?end 0 orchestrator:session"), "{out}");
-    let out = feed(&mut panel, "!activate 1 do-3", now);
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    let out = feed("+appearance s:look color-scheme=light");
+    assert!(out.contains("$img(3)"), "{out}");
+    let out = feed("!change 0 logo value=color type=string");
+    assert!(out.contains("$img(1)"), "{out}");
+    let out = feed("!pointerdown 0 title-0 button=0 seat=c:s");
     assert!(
-        out.contains("?start 1 orchestrator:session command=\"systemctl poweroff\" foreign"),
+        out.contains("+popup drop-0 at=title-0 bar=title-0 seat=c:s {"),
         "{out}"
     );
-    let out = feed(&mut panel, "!close 0 power-menu", now);
-    assert!(out.contains("-popup power-menu"), "{out}");
+    let out = feed("!activate 0 sys-about !close 0 drop-0");
+    assert!(out.contains("command=\"byo-preferences about\""), "{out}");
+    assert!(out.contains("-popup drop-0"), "{out}");
+    feed("+window-info w:1 window=app-preferences:about title=x");
+    let out = feed("!activate 1 sys-about");
+    assert!(out.contains(".activate app-preferences:about"), "{out}");
+
+    let out = feed("!activate 2 sys-off");
+    assert!(
+        out.contains("+app-window ask") && !out.contains("poweroff"),
+        "{out}"
+    );
+    let out = feed("!keydown 0 ask-body key=Escape");
+    assert!(
+        out.contains("-app-window ask") && !out.contains("?start"),
+        "{out}"
+    );
+    let out = feed("!activate 3 sys-logout !click 0 ask-yes");
+    assert!(out.contains("?end 1 orchestrator:session"), "{out}");
+}
+
+#[test]
+fn forcing_apps_to_quit() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed(
+        "+window-info w:1 window=app-n:main title=Notes +window-info w:2 window=wayland:w1 title=B pid=77
+         +window-info w:3 window=wayland:w2 title=C pid=77 +process orchestrator:app-n not-responding",
+    );
+    let out = feed("!activate 0 force-key");
+    assert!(out.contains("Notes (not responding)"), "{out}");
+    assert!(
+        out.contains("+view app1 ") && !out.contains("+view app2 "),
+        "{out}"
+    );
+    let out = feed("!click 0 app1 !click 1 force-do");
+    assert!(out.contains("command=\"kill -9 77\""), "{out}");
+    let out = feed("-window-info w:2 -window-info w:3");
+    assert!(
+        out.contains("-view app1") && out.contains("force-do disabled"),
+        "{out}"
+    );
+    let out = feed("!keydown 0 force-body key=ArrowDown !keydown 1 force-body key=Enter");
+    assert!(out.contains("process=orchestrator:app-n force"), "{out}");
 }
 
 #[test]

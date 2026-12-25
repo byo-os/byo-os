@@ -4,10 +4,10 @@
 
 mod bar;
 mod draw;
+mod system;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
-use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
@@ -26,7 +26,9 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 8] = [
+const OBSERVED: [&str; 10] = [
+    "process",
+    "application",
     "window-info",
     "notification",
     "action",
@@ -87,17 +89,16 @@ struct Panel<W: Write> {
     /// The next sequence number of requests
     requests: u64,
     scrolled: f64,
-    is_dark: bool,
     /// What is on the screen: each part with its ID.
     drawn: Vec<(&'static str, Vec<Part>)>,
     time: String,
-    /// Where the color scheme is kept.
-    file: Option<PathBuf>,
+    system: system::System,
+    /// The logo has its colors, instead of that of the text.
+    is_colorful: bool,
 }
 
 impl<W: Write> Panel<W> {
-    fn new(out: W, file: Option<PathBuf>) -> Self {
-        let scheme = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok());
+    fn new(out: W) -> Self {
         Self {
             out,
             tree: ObjectTree::new(),
@@ -111,10 +112,10 @@ impl<W: Write> Panel<W> {
             seqs: HashMap::new(),
             requests: 0,
             scrolled: 0.0,
-            is_dark: scheme.is_none_or(|s| s.trim() != "light"),
             drawn: Vec::new(),
             time: String::new(),
-            file,
+            system: system::System::default(),
+            is_colorful: false,
         }
     }
 
@@ -126,7 +127,6 @@ impl<W: Write> Panel<W> {
     }
 
     fn start(&mut self) {
-        let scheme = self.scheme();
         self.batch(|em| {
             em.observe_many(&OBSERVED)?;
             em.upsert(
@@ -134,16 +134,21 @@ impl<W: Write> Panel<W> {
                 "space",
                 &[Prop::val("top", draw::HEIGHT.to_string())],
             )?;
-            em.upsert("appearance", "look", &[Prop::val("color-scheme", scheme)])?;
             // Apps don't have to show theirs themselves then.
             em.upsert("menu-bar", "menus", &[])?;
             em.upsert("shortcut", "menu-key", &[Prop::val("keys", "Meta+F10")])?;
+            let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
+            em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;
+            let logo = [Prop::val("key", "logo"), Prop::val("domain", "panel")];
+            em.upsert("setting", "logo", &logo)?;
             em.raw(draw::FRAME.as_bytes())
         });
-    }
-
-    fn scheme(&self) -> &'static str {
-        if self.is_dark { "dark" } else { "light" }
+        for (i, logo) in draw::LOGOS.iter().enumerate() {
+            let logo = format!("\x1b_Ga=t,f=100,i={},q=2;{}\x1b\\", i + 1, logo.trim());
+            if let Err(e) = self.out.write_all(logo.as_bytes()) {
+                tracing::error!("can't write to stdout: {e}");
+            }
+        }
     }
 
     fn number(&mut self, id: &str) -> u32 {
@@ -224,6 +229,7 @@ impl<W: Write> Panel<W> {
         self.popups.retain(|id, _| tree.get(id).is_some());
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         if let Some((id, _)) = &self.open
+            && id != system::ID
             && !bar::titles(tree).iter().any(|t| t.id == *id)
         {
             self.open_title(None, None);
@@ -235,6 +241,9 @@ impl<W: Write> Panel<W> {
     /// The object that one of our views is for, such as `note-3`.
     fn object_of(&self, view: &str) -> Option<String> {
         let number: u32 = view.rsplit_once('-')?.1.parse().ok()?;
+        if number == system::NUMBER {
+            return Some(system::ID.to_owned());
+        }
         let found = self.numbers.iter().find(|(_, n)| **n == number);
         found.map(|(id, _)| id.clone())
     }
@@ -271,28 +280,23 @@ impl<W: Write> Panel<W> {
         match (kind, view) {
             ("activate", "menu-key") => {
                 let first = bar::titles(&self.tree).first().map(|t| t.id.clone());
-                return self.open_title(first, seat);
+                return self.open_title(first.or(Some(system::ID.to_owned())), seat);
+            }
+            ("change", "logo") => {
+                self.is_colorful = prop(props, "value") == Some("color");
+                return;
             }
             ("close", "menu") => return self.close_menu(seat),
-            ("close", "power-menu") => {
-                return self.batch(|em| em.destroy("popup", "power-menu"));
-            }
+            ("activate", "force-key") => return self.choose_system("force", seat),
             _ => {}
         }
         if kind == "activate"
-            && let Some(at) = view.strip_prefix("do-").and_then(|i| i.parse().ok())
-            && let Some((_, command)) = draw::POWER.get::<usize>(at)
+            && let Some(name) = view.strip_prefix("sys-")
         {
-            let (kind, props) = match *command {
-                "" => ("end", Vec::new()),
-                command => (
-                    "start",
-                    vec![Prop::val("command", command), Prop::flag("foreign")],
-                ),
-            };
-            let seq = self.requests;
-            self.requests += 1;
-            return self.batch(|em| em.request(kind, seq, "orchestrator:session", &props));
+            return self.choose_system(name, seat);
+        }
+        if self.system_event(kind, view, prop(props, "key").unwrap_or_default()) {
+            return;
         }
         if kind == "click" && button == "0" {
             match view {
@@ -303,10 +307,6 @@ impl<W: Write> Panel<W> {
                     return;
                 }
                 "scheme" => return self.toggle_scheme(),
-                "power" => {
-                    let menu = draw::power_menu(seat);
-                    return self.batch(|em| em.raw(menu.as_bytes()));
-                }
                 _ => {}
             }
         }
@@ -397,24 +397,36 @@ impl<W: Write> Panel<W> {
     /// Open one of the menus in the bar, instead of the one that is open.
     fn open_title(&mut self, id: Option<String>, seat: Option<&str>) {
         let old = self.open.take();
-        let number = |id: &String| self.numbers.get(id).copied();
+        let number = |id: &String| match id.as_str() {
+            system::ID => Some(system::NUMBER),
+            id => self.numbers.get(id).copied(),
+        };
         let gone = old.and_then(|(id, _)| number(&id));
         let titles = bar::titles(&self.tree);
         let new = id.and_then(|id| Some((number(&id)?, id)));
-        let all: Vec<_> = titles.iter().filter_map(|t| number(&t.id)).collect();
+        let all = titles.iter().filter_map(|t| number(&t.id));
+        let all: Vec<_> = std::iter::once(system::NUMBER).chain(all).collect();
         let all: Vec<_> = all.iter().map(|n| format!("title-{n}")).collect();
         self.batch(|em| {
             if let Some(gone) = gone {
                 em.destroy("popup", &format!("drop-{gone}"))?;
             }
             if let Some((number, id)) = &new {
+                let is_system = id == system::ID;
                 let mut props = vec![
-                    Prop::val("menu", id.clone()),
                     Prop::val("at", format!("title-{number}")),
                     Prop::val("bar", all.join(" ")),
                 ];
                 props.extend(seat.map(|s| Prop::val("seat", s)));
-                em.upsert("popup", &format!("drop-{number}"), &props)?;
+                let popup = format!("drop-{number}");
+                if is_system {
+                    em.upsert_with("popup", &popup, &props, |em| {
+                        em.raw(system::items().as_bytes())
+                    })?;
+                } else {
+                    props.insert(0, Prop::val("menu", id.clone()));
+                    em.upsert("popup", &popup, &props)?;
+                }
             }
             Ok(())
         });
@@ -445,16 +457,20 @@ impl<W: Write> Panel<W> {
         self.batch(|em| em.upsert("popup", "menu", &props));
     }
 
+    /// The colors of everything, which whoever has the settings knows
+    fn look(&self) -> Option<&Object> {
+        self.tree.objects_of_type("appearance").pop()
+    }
+
+    fn is_dark(&self) -> bool {
+        self.look()
+            .is_none_or(|l| text(l, "color-scheme") != "light")
+    }
+
     fn toggle_scheme(&mut self) {
-        self.is_dark = !self.is_dark;
-        let scheme = self.scheme();
-        let props = [Prop::val("color-scheme", scheme)];
-        self.batch(|em| em.patch("appearance", "look", &props));
-        if let Some(file) = &self.file {
-            let folder = file.parent().map_or(Ok(()), std::fs::create_dir_all);
-            if let Err(e) = folder.and_then(|()| std::fs::write(file, scheme)) {
-                tracing::warn!("can't keep the color scheme in {}: {e}", file.display());
-            }
+        let scheme = if self.is_dark() { "light" } else { "dark" };
+        if let Some(id) = self.look().map(|l| l.id.clone()) {
+            self.batch(|em| em.message("set", &id, &[Prop::val("color-scheme", scheme)]));
         }
     }
 
@@ -478,6 +494,7 @@ impl<W: Write> Panel<W> {
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
         self.show_menu();
+        self.draw_programs(false);
         let new = draw::all(self, &LOOK);
         let mut commands = String::new();
         for (place, parts) in &new {
@@ -537,10 +554,7 @@ fn read(commands: mpsc::Sender<Vec<Command>>) {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
-    let folder = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    let folder = folder.filter(|f| f.is_absolute());
-    let folder = folder.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".config")));
-    let mut panel = Panel::new(io::stdout(), folder.map(|f| f.join("byo-os/color-scheme")));
+    let mut panel = Panel::new(io::stdout());
     panel.start();
 
     let (sender, commands) = mpsc::channel();

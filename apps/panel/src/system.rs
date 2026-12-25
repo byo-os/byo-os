@@ -1,0 +1,341 @@
+//! The menu of the system, and what it asks before it does something.
+
+use std::fmt::Write;
+
+use byo::Prop;
+
+use crate::draw::quote;
+use crate::{Object, Panel, is, text};
+
+/// Its number, which nothing else gets
+pub const NUMBER: u32 = 0;
+/// Instead of the ID of a menu, which would have a client in it
+pub const ID: &str = "system";
+
+/// An item: its name, what it says, and its keys. Without a name it is a line.
+const ITEMS: [(&str, &str, &str); 11] = [
+    ("about", "About This Computer", ""),
+    ("", "", ""),
+    ("settings", "Settings…", ""),
+    ("", "", ""),
+    ("force", "Force Quit…", "Ctrl+Alt+Escape"),
+    ("", "", ""),
+    ("sleep", "Sleep", ""),
+    ("restart", "Restart…", ""),
+    ("off", "Shut Down…", ""),
+    ("", "", ""),
+    ("logout", "Log Out…", ""),
+];
+
+/// Something that ends everything: its name, a question, what else there is to say, a button,
+/// and the command. Without one, it is up to the orchestrator.
+struct End(
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+    &'static str,
+);
+const ENDS: [End; 3] = [
+    End(
+        "restart",
+        "Restart the computer?",
+        "All apps will close. What isn’t saved is lost.",
+        "Restart",
+        "systemctl reboot",
+    ),
+    End(
+        "off",
+        "Shut down the computer?",
+        "All apps will close. What isn’t saved is lost.",
+        "Shut Down",
+        "systemctl poweroff",
+    ),
+    End(
+        "logout",
+        "Log out?",
+        "All apps will close. What isn’t saved is lost.",
+        "Log Out",
+        "",
+    ),
+];
+
+pub fn items() -> String {
+    let mut out = String::new();
+    for (i, (name, label, keys)) in ITEMS.iter().enumerate() {
+        let _ = match *name {
+            "" => writeln!(out, "+menu-item sys-line{i} type=separator"),
+            name => {
+                let keys = match *keys {
+                    "" => String::new(),
+                    keys => format!(" shortcut={}", quote(keys)),
+                };
+                writeln!(out, "+menu-item sys-{name} label={}{keys}", quote(label))
+            }
+        };
+    }
+    out
+}
+
+/// One that can be ended
+#[derive(Debug, Clone, PartialEq)]
+struct Program {
+    name: String,
+    /// What ends it: the number of a process, or the name of one of the orchestrator
+    pid: Option<u32>,
+    process: String,
+    is_hanging: bool,
+}
+
+#[derive(Default)]
+pub struct System {
+    /// The question that is asked
+    asked: Option<usize>,
+    /// What the list has
+    programs: Option<Vec<Program>>,
+    chosen: Option<usize>,
+}
+
+/// Escape goes back, Enter does it.
+const BODY: &str = "events=keydown focusable autofocus
+    class=\"w-full h-full flex flex-col p-5 gap-2 bg-surface rounded-b-xl\"";
+
+impl<W: std::io::Write> Panel<W> {
+    pub(crate) fn choose_system(&mut self, name: &str, seat: Option<&str>) {
+        match name {
+            "about" | "settings" => self.show_preferences(name, seat),
+            "force" => self.open_programs(seat),
+            "sleep" => self.run("systemctl suspend"),
+            _ => {
+                let Some(i) = ENDS.iter().position(|e| e.0 == name) else {
+                    return;
+                };
+                let End(_, question, more, button, _) = &ENDS[i];
+                self.system.asked = Some(i);
+                let commands = format!(
+                    "+app-window ask title={button} width=400 height=150 resizable=false {{
+                        +view ask-body {BODY} {{
+                            +text ask-q content={} class=\"text-base font-semibold text-fg\"
+                            +text ask-m content={} class=\"text-sm text-fg-muted\"
+                            +view ask-space class=flex-1
+                            +view ask-row class=\"flex flex-row justify-end gap-2\" {{
+                                +button ask-no label=Cancel
+                                +button ask-yes label={button} variant=primary
+                            }}
+                        }}
+                    }}",
+                    quote(question),
+                    quote(more),
+                    button = quote(button),
+                );
+                self.show(&commands, "ask", seat);
+            }
+        }
+    }
+
+    fn show(&mut self, commands: &str, window: &str, seat: Option<&str>) {
+        self.batch(|em| {
+            em.raw(commands.as_bytes())?;
+            let seat = seat.map(|s| Prop::val("seat", s));
+            em.message("activate", window, seat.as_slice())
+        });
+    }
+
+    fn request(&mut self, kind: &str, props: &[Prop]) {
+        let seq = self.requests;
+        self.requests += 1;
+        self.batch(|em| em.request(kind, seq, "orchestrator:session", props));
+    }
+
+    /// Something that doesn't use the protocol
+    fn run(&mut self, command: &str) {
+        self.request(
+            "start",
+            &[Prop::val("command", command), Prop::flag("foreign")],
+        );
+    }
+
+    /// The window that is there already, or else a new one
+    fn show_preferences(&mut self, page: &str, seat: Option<&str>) {
+        let windows = self.tree.objects_of_type("window-info");
+        let mut targets = windows.iter().map(|w| text(w, "window"));
+        let is_it = |w: &str| {
+            let client = w.strip_suffix(page).and_then(|c| c.strip_suffix(':'));
+            client.is_some_and(|c| c.starts_with("app-preferences"))
+        };
+        match targets.find(|w| is_it(w)).map(str::to_owned) {
+            Some(window) => self.show("", &window, seat),
+            None => {
+                let command = format!("byo-preferences {page}");
+                let name = Prop::val("name", "preferences");
+                self.request("start", &[Prop::val("command", command), name]);
+            }
+        }
+    }
+
+    fn close_window(&mut self, id: &str) {
+        self.batch(|em| em.destroy("app-window", id));
+    }
+
+    /// The programs that have windows, those that hang first
+    fn programs(&self) -> Vec<Program> {
+        let processes = self.tree.objects_of_type("process");
+        let hanging = processes.iter().filter(|p| is(p, "not-responding"));
+        let hanging: Vec<&str> = hanging.map(|p| p.id.as_str()).collect();
+        let mut all: Vec<Program> = Vec::new();
+        for window in self.all("window-info") {
+            let client = text(window, "window").split(':').next().unwrap_or_default();
+            let process = format!("orchestrator:{client}");
+            // Not our own
+            let is_app = client.contains("app-") || is(window, "pid");
+            if !is_app || is(window, "parent") || text(window, "title").is_empty() {
+                continue;
+            }
+            let program = Program {
+                name: self.name_of(window),
+                pid: text(window, "pid").parse().ok().filter(|p| *p > 1),
+                is_hanging: hanging.contains(&process.as_str()),
+                process,
+            };
+            let is_same = |p: &Program| (p.pid, &p.process) == (program.pid, &program.process);
+            if !all.iter().any(is_same) {
+                all.push(program);
+            }
+        }
+        all.sort_by_key(|p| (!p.is_hanging, p.name.to_lowercase()));
+        all
+    }
+
+    /// What the app is called, or else what its window is
+    fn name_of(&self, window: &Object) -> String {
+        let id = text(window, "app-id").to_lowercase();
+        let apps = self.tree.objects_of_type("application");
+        let app = apps.into_iter().find(|a| {
+            let name = text(a, "app-id").to_lowercase();
+            !id.is_empty() && (name == id || name.rsplit('.').next() == Some(&id))
+        });
+        let name = app.map(|a| text(a, "name")).filter(|n| !n.is_empty());
+        name.unwrap_or(text(window, "title")).to_owned()
+    }
+
+    fn open_programs(&mut self, seat: Option<&str>) {
+        self.system.programs = Some(Vec::new());
+        self.system.chosen = None;
+        let commands = format!(
+            "+app-window force title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
+                +view force-body {BODY} {{
+                    +text force-m class=\"text-sm text-fg-muted\"
+                        content=\"If an app doesn’t respond, choose it and force it to quit.\"
+                    +view force-list class=\"flex-1 min-h-0 flex flex-col p-1 rounded-lg border border-line bg-field overflow-y-scroll\"
+                    +view force-row class=\"flex flex-row justify-end\" {{
+                        +button force-do label=\"Force Quit\" variant=primary disabled
+                    }}
+                }}
+            }}"
+        );
+        self.show(&commands, "force", seat);
+        self.draw_programs(true);
+    }
+
+    /// If the list is there, and something in it has changed
+    pub(crate) fn draw_programs(&mut self, is_new: bool) {
+        let Some(old) = &self.system.programs else {
+            return;
+        };
+        let new = self.programs();
+        if *old == new && !is_new {
+            return;
+        }
+        let chosen = self.system.chosen.take().and_then(|i| old.get(i));
+        let same = |p: &Program, c: &Program| (p.pid, &p.process) == (c.pid, &c.process);
+        let chosen = chosen.and_then(|c| new.iter().position(|p| same(p, c)));
+        self.system.chosen = chosen;
+        let gone = old.len();
+        let mut out = String::new();
+        for i in new.len()..gone {
+            let _ = writeln!(out, "-view app{i}");
+        }
+        let _ = write!(out, "@view force-list {{");
+        for (i, program) in new.iter().enumerate() {
+            let back = if Some(i) == chosen { "bg-selected" } else { "" };
+            let (note, color) = match program.is_hanging {
+                true => (" (not responding)", "text-danger"),
+                false => ("", "text-fg"),
+            };
+            let label = quote(&format!("{}{note}", program.name));
+            let _ = writeln!(
+                out,
+                "+view app{i} events=\"click, dblclick\"
+                    class=\"w-full h-8 shrink-0 px-2 rounded-md flex flex-row items-center {back}\" {{
+                    +text app{i}-t content={label} class=\"text-sm whitespace-nowrap {color}\"
+                }}"
+            );
+        }
+        let is_off = if chosen.is_some() {
+            "~disabled"
+        } else {
+            "disabled"
+        };
+        let _ = write!(out, "}} @button force-do {is_off}");
+        self.system.programs = Some(new);
+        self.batch(|em| em.raw(out.as_bytes()));
+    }
+
+    fn force(&mut self) {
+        let programs = self.system.programs.as_ref();
+        let Some(program) = programs.zip(self.system.chosen).and_then(|(p, i)| p.get(i)) else {
+            return;
+        };
+        match (program.pid, program.process.clone()) {
+            // Apps of Wayland and X11, which the orchestrator doesn't know
+            (Some(pid), _) => self.run(&format!("kill -9 {pid}")),
+            (None, process) => {
+                let props = [Prop::val("process", process), Prop::flag("force")];
+                self.request("end", &props);
+            }
+        }
+    }
+
+    /// What happens in our windows. Returns whether it was about them.
+    pub(crate) fn system_event(&mut self, kind: &str, view: &str, key: &str) -> bool {
+        match (kind, view, key) {
+            ("close", "ask", _) | ("click", "ask-no", _) | ("keydown", "ask-body", "Escape") => {
+                self.system.asked = None;
+                self.close_window("ask");
+            }
+            ("click", "ask-yes", _) | ("keydown", "ask-body", "Enter") => {
+                self.close_window("ask");
+                match self.system.asked.take().map(|i| ENDS[i].4) {
+                    Some("") => self.request("end", &[]),
+                    Some(command) => self.run(command),
+                    None => {}
+                }
+            }
+            ("close", "force", _) | ("keydown", "force-body", "Escape") => {
+                self.system = System::default();
+                self.close_window("force");
+            }
+            ("click", "force-do", _) | ("keydown", "force-body", "Enter") => self.force(),
+            ("keydown", "force-body", "ArrowDown" | "ArrowUp") => {
+                let count = self.system.programs.as_ref().map_or(0, Vec::len);
+                let last = count.saturating_sub(1);
+                self.system.chosen = Some(match (self.system.chosen, key) {
+                    (Some(i), "ArrowUp") => i.saturating_sub(1),
+                    (Some(i), _) => (i + 1).min(last),
+                    (None, _) => 0,
+                });
+                self.draw_programs(true);
+            }
+            ("click", _, _) => {
+                let i = view.strip_prefix("app").and_then(|i| i.parse().ok());
+                let Some(i) = i else {
+                    return false;
+                };
+                self.system.chosen = Some(i);
+                self.draw_programs(true);
+            }
+            _ => return false,
+        }
+        true
+    }
+}

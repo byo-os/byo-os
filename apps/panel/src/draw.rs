@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, is, text};
+use crate::{Object, Panel, is, system, text};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -93,7 +93,10 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         let is_open = panel.open.as_ref().is_some_and(|(id, _)| *id == t.id);
         title(&t, number(t.object), is_open, look)
     });
-    let left = titles.collect();
+    let is_open = panel.open.as_ref().is_some_and(|(id, _)| id == system::ID);
+    let left = std::iter::once(logo(panel, is_open, look))
+        .chain(titles)
+        .collect();
 
     let mut right: Vec<_> = last
         .map(|o| player(o, number(o), look))
@@ -109,7 +112,9 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     if !notifications.is_empty() {
         right.push(bell(notifications.len(), look));
     }
-    right.push(scheme(panel.is_dark, look));
+    if panel.look().is_some() {
+        right.push(scheme(panel.is_dark(), look));
+    }
     right.push(Part {
         id: "time".into(),
         commands: format!(
@@ -117,10 +122,6 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             quote(&panel.time),
             look.text
         ),
-    });
-    right.push(Part {
-        id: "power".into(),
-        commands: symbol("power", "⏻", look),
     });
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
@@ -154,6 +155,31 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     ]
 }
 
+/// In its colors, and in the color of text in the dark and in the light. They have the numbers
+/// 1 to 3.
+pub const LOGOS: [&str; 3] = [
+    include_str!("logo.b64"),
+    include_str!("logo-dark.b64"),
+    include_str!("logo-light.b64"),
+];
+
+/// For the menu of the system
+fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part {
+    let (image, class) = match (panel.is_colorful, panel.is_dark()) {
+        (true, _) => (1, "w-[38px] h-[16px] rounded-[3px]"),
+        (_, true) => (2, "w-[33px] h-[13px]"),
+        (_, false) => (3, "w-[33px] h-[13px]"),
+    };
+    let id = format!("title-{}", system::NUMBER);
+    let back = if is_open { look.button } else { "" };
+    let commands = format!(
+        "+view {id} events=pointerdown
+            class=\"flex items-center justify-center flex-none h-6 px-2 rounded {back}\" {{
+            +view {id}-i background-image=\"$img({image})\" class=\"{class}\" }}"
+    );
+    Part { id, commands }
+}
+
 /// One of the menu bar. That of the app stands out.
 fn title(title: &crate::bar::Title, number: u32, is_open: bool, look: &Look) -> Part {
     let id = format!("title-{number}");
@@ -176,27 +202,6 @@ fn symbol(id: &str, content: &str, look: &Look) -> String {
             +text {id}-t content={content} class=\"text-sm {}\" }}",
         look.text
     )
-}
-
-/// What one can do with the whole system: what it is called, and a command, or else it is up to
-/// the orchestrator.
-pub const POWER: [(&str, &str); 4] = [
-    ("Sleep", "systemctl suspend"),
-    ("Log out", ""),
-    ("Restart", "systemctl reboot"),
-    ("Shut down", "systemctl poweroff"),
-];
-
-/// The menu with that. Its items are `do-0` and so on.
-pub fn power_menu(seat: Option<&str>) -> String {
-    let seat = seat
-        .map(|s| format!("seat={}", quote(s)))
-        .unwrap_or_default();
-    let mut out = format!("+popup power-menu at=power {seat} {{");
-    for (i, (label, _)) in POWER.iter().enumerate() {
-        let _ = writeln!(out, "+menu-item do-{i} label={}", quote(label));
-    }
-    out + "}"
 }
 
 fn scheme(is_dark: bool, look: &Look) -> Part {
