@@ -201,3 +201,47 @@ fn verbs_do_what_keys_do() {
         assert_eq!(t.send(message), "");
     }
 }
+
+#[test]
+fn fields_survive_a_crash() {
+    let mut t = Test::new("default-value=ab");
+    t.event("textinput", "text=\"c d\"");
+    let out = t.event("keydown", "key=ArrowLeft mod-shift");
+    let line = out.lines().find(|l| l.contains("+state"));
+    let state = line.expect("nothing saved").trim().to_owned();
+    has(&state, "app_-f-state for=app:f text=\"abc d\"");
+
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send(&state);
+    let out = t.send("?expand 0 app:f kind=text-field default-value=ab");
+    // Whoever was there gets the focus again, and only then is there a caret.
+    has(&out, "autofocus=c:s");
+    has(&out, "content=abc\u{a0}d ");
+    has_not(&out, "-caret");
+    t.event("focus", "");
+    t.event("textinput", "text=x");
+    assert_eq!(t.text(), "abc x");
+
+    // Nobody is there any more.
+    has(&t.event("blur", ""), "~autofocus");
+    has(&t.send("-text-field app:f"), "-state app_-f-state");
+}
+
+#[test]
+fn values_that_the_app_has_set_since_the_crash_win() {
+    let state = "+state app_-f-state for=app:f text=typed committed=\"\" value=old";
+    for (value, text) in [("old", "typed"), ("new", "new")] {
+        let output = Output::default();
+        let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+        t.send(state);
+        t.send(&format!("?expand 0 app:f kind=text-field value={value}"));
+        assert_eq!(t.text(), text);
+    }
+}
+
+#[test]
+fn passwords_are_not_saved() {
+    let mut t = Test::new("purpose=password");
+    has_not(&t.event("textinput", "text=secret"), "+state");
+}

@@ -52,7 +52,11 @@ pub enum SeatInput {
     /// The compositor's pointer pressed an object.
     Press(Entity),
     /// There is a new object with the `autofocus` prop.
-    Autofocus(String),
+    Autofocus {
+        id: String,
+        /// Only for these, separated by spaces. Empty for the compositor's own.
+        seats: String,
+    },
     /// An answer to an event, which has to wait for the messages before it.
     Ack(Ack),
 }
@@ -587,8 +591,12 @@ impl Run<'_> {
                 self.send_to_engine(EngineInput::Ack(ack));
                 return;
             }
-            SeatInput::Autofocus(id) => {
+            SeatInput::Autofocus { id, seats } => {
+                // Other seats may belong to another compositor.
                 let seat = self.seats.own(SEAT);
+                if !seats.is_empty() && !seats.split_whitespace().any(|s| s == seat) {
+                    return;
+                }
                 // It never takes the focus away.
                 if let Some((_, level)) = self.level(&seat, &id)
                     && level == self.state(&seat).focus.len()

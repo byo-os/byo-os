@@ -14,7 +14,9 @@ It only changes when
 - Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
   the window, in the order of the tree.
 - a client asks for it, with `.focus` or `.blur`.
-- there is a new object with the `autofocus` prop, and nothing has the focus yet.
+- there is a new object with the `autofocus` prop, and nothing has the focus yet. With a
+  value, such as `autofocus="compositor:seat"`, it is only for those seats. The text daemon
+  uses that to give the focus back after a crash.
 - the object that has it is destroyed.
 
 The compositor makes these objects, and other clients can make more of them:

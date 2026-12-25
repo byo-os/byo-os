@@ -43,6 +43,8 @@ struct Daemon {
     fields: HashMap<String, Field>,
     /// Fields by the start of the IDs of their expansion.
     prefixes: HashMap<String, String>,
+    /// Fields from before a crash that nobody has asked for yet.
+    saved: HashMap<String, Vec<Prop>>,
     hits: HashMap<u64, Hit>,
     next_hit: u64,
     /// What each seat has copied.
@@ -95,6 +97,7 @@ impl Daemon {
             client,
             fields: HashMap::new(),
             prefixes: HashMap::new(),
+            saved: HashMap::new(),
             hits: HashMap::new(),
             next_hit: 0,
             clipboards: HashMap::new(),
@@ -104,6 +107,13 @@ impl Daemon {
 
     fn command(&mut self, command: Command) -> io::Result<()> {
         match command {
+            // What this process has saved before it crashed.
+            Command::Upsert { kind, props, .. } if kind == "state" => {
+                if let Some(id) = prop(&props, "for") {
+                    self.saved.insert(id.to_owned(), props);
+                }
+                Ok(())
+            }
             Command::Request {
                 kind,
                 seq,
@@ -171,10 +181,12 @@ impl Daemon {
                 None => Ok(()),
             },
             Command::Destroy { id, .. } => {
-                if self.fields.remove(id.as_ref()).is_some() {
-                    self.prefixes.remove(&id_prefix(&id));
-                }
-                Ok(())
+                self.saved.remove(id.as_ref());
+                let Some(field) = self.fields.remove(id.as_ref()) else {
+                    return Ok(());
+                };
+                self.prefixes.remove(&id_prefix(&id));
+                Emitter::new(&mut self.out).frame(|em| em.destroy("state", &field.state_id()))
             }
             _ => Ok(()),
         }
@@ -189,10 +201,13 @@ impl Daemon {
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
         self.prefixes.insert(id_prefix(id), id.to_owned());
-        let field = self
-            .fields
-            .entry(id.to_owned())
-            .or_insert_with(|| Field::new(id, props));
+        let field =
+            self.fields
+                .entry(id.to_owned())
+                .or_insert_with(|| match self.saved.remove(id) {
+                    Some(saved) => Field::restored(id, &saved),
+                    None => Field::new(id, props),
+                });
         field.set_props(props);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))
     }
@@ -316,6 +331,18 @@ impl Daemon {
         self.report(&id, &seat, old, false)
     }
 
+    /// Have the orchestrator keep what would be lost if this process crashed.
+    fn save(&mut self, id: &str) -> io::Result<()> {
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(());
+        };
+        let state = field.state_id();
+        let Some(props) = field.unsaved(id) else {
+            return Ok(());
+        };
+        Emitter::new(&mut self.out).frame(|em| em.upsert("state", &state, props))
+    }
+
     /// Show the new state of a field, and where the seat is in it.
     fn update(&mut self, id: &str, seat: &str, has_left: bool) -> io::Result<()> {
         let Some(field) = self.fields.get_mut(id) else {
@@ -328,7 +355,8 @@ impl Daemon {
                 return Ok(());
             }
             em.message("reveal", &caret, &[] as &[Prop])
-        })
+        })?;
+        self.save(id)
     }
 
     /// Tell the app about its content, if that has changed.
@@ -353,7 +381,7 @@ impl Daemon {
             Emitter::new(&mut self.out)
                 .frame(|em| byo_write!(em, !{kind} {seq} {id} value={value} seat={seat}))?;
         }
-        Ok(())
+        self.save(id)
     }
 
     fn ask_for_hit(

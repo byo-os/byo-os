@@ -1505,6 +1505,41 @@ fn autofocus_never_takes_the_focus_away() {
 }
 
 #[test]
+fn pings_wait_for_the_update_to_end() {
+    let (emitter, buffer) = io::StdoutEmitter::to_buffer();
+    let pings = io::Pings::new(emitter);
+    let output = || String::from_utf8(std::mem::take(&mut *buffer.lock().unwrap())).unwrap();
+    let ping = |payload: &str| {
+        let mut commands = byo::parser::parse(payload).unwrap();
+        pings.take(&mut commands);
+        commands.len()
+    };
+    let mut app = App::new();
+    app.insert_resource(pings.clone());
+    app.add_systems(Last, io::Pings::end_update);
+
+    assert_eq!(ping("!ping 0 _ +view a"), 1);
+    assert!(output().contains("!ack ping 0"));
+    // As if it was stuck in one.
+    app.add_systems(First, io::Pings::start_update);
+    app.world_mut().run_schedule(First);
+    assert_eq!(ping("!ping 1 _"), 0);
+    assert_eq!(output(), "");
+    app.world_mut().run_schedule(Last);
+    assert!(output().contains("!ack ping 1"));
+}
+
+#[test]
+fn autofocus_can_be_for_certain_seats() {
+    let (mut app, output) = app_with_output();
+    let view = |id, seats| format!("+view a:{id} autofocus=\"{seats}\" events=focus");
+    send(&mut app, &view("one", "other:seat"));
+    send(&mut app, &view("two", "other:seat compositor:seat"));
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:two"]);
+}
+
+#[test]
 fn window_keys_have_names_and_modifiers() {
     use bevy::input::keyboard::{Key, KeyboardInput};
     let (mut app, output) = app_with_output();

@@ -54,6 +54,12 @@ pub struct Field {
     pub committed: String,
     /// The `value` prop as it was last seen.
     value: Option<String>,
+    /// Seats that had the focus before this process crashed.
+    returning: Vec<String>,
+    /// The focus has been in the field.
+    touched: bool,
+    /// The props of the `state` object that is saved for it.
+    saved: Vec<Prop>,
     /// Contents that the app was told about, and may set as `value`.
     echoes: VecDeque<String>,
     /// Seats in the order they came, which decides on colors.
@@ -85,11 +91,74 @@ impl Field {
             props: Vec::new(),
             events: EventSubscriptionSet::default(),
             dragging: HashSet::new(),
+            returning: Vec::new(),
+            touched: false,
+            saved: Vec::new(),
             echoes: VecDeque::new(),
             seats: Vec::new(),
             starts: Vec::new(),
             shown: Vec::new(),
         }
+    }
+
+    /// What a field was like before a crash, from its [`Self::unsaved`].
+    pub fn restored(id: &str, saved: &[Prop]) -> Self {
+        let mut field = Self::new(id, &[]);
+        field
+            .editor
+            .set_text(prop(saved, "text").unwrap_or_default());
+        field.committed = prop(saved, "committed").unwrap_or_default().to_owned();
+        field.value = prop(saved, "value").map(str::to_owned);
+        for seat in prop(saved, "seats").unwrap_or_default().split(", ") {
+            let mut words = seat.split(' ');
+            let name = words.next().unwrap_or_default();
+            let mut position = || words.next()?.parse().ok();
+            if let (Some(anchor), Some(head)) = (position(), position()) {
+                field.editor.put_caret(name, anchor, false);
+                field.editor.put_caret(name, head, true);
+                field.returning.push(name.to_owned());
+            }
+        }
+        field.touched = true;
+        field
+    }
+
+    /// The ID of the object that [`Self::unsaved`] is for.
+    pub fn state_id(&self) -> String {
+        format!("{}-state", self.prefix)
+    }
+
+    /// Props with all that the app doesn't know, if they have changed. Passwords aren't
+    /// saved.
+    pub fn unsaved(&mut self, id: &str) -> Option<&[Prop]> {
+        if !self.touched || self.is_secret() {
+            return None;
+        }
+        let seats = self.seats.iter().filter_map(|name| {
+            let seat = self.editor.seats.get(name)?;
+            Some(format!("{name} {} {}", seat.anchor, seat.head))
+        });
+        let mut props = vec![
+            Prop::val("for", id),
+            Prop::val("text", self.editor.text()),
+            Prop::val("committed", self.committed.as_str()),
+            Prop::val("seats", seats.collect::<Vec<_>>().join(", ")),
+        ];
+        props.extend(self.value.as_deref().map(|v| Prop::val("value", v)));
+        (props != self.saved).then(|| {
+            self.saved = props;
+            &self.saved[..]
+        })
+    }
+
+    /// The seats that get the focus when the field is new to the compositor, because
+    /// that or this process has crashed. Until someone was there, the app decides.
+    fn autofocus(&self) -> Option<Prop> {
+        if !self.touched {
+            return flag(&self.props, "autofocus").then(|| Prop::flag("autofocus"));
+        }
+        let seats: Vec<_> = self.seats.iter().chain(&self.returning).cloned().collect();
+        (!seats.is_empty()).then(|| Prop::val("autofocus", seats.join(" ")))
     }
 
     pub fn set_props(&mut self, props: &[Prop]) {
@@ -129,6 +198,7 @@ impl Field {
     }
 
     pub fn focus(&mut self, seat: &str) {
+        self.touched = true;
         self.editor.seat(seat);
         if !self.has(seat) {
             self.seats.push(seat.to_owned());
@@ -315,7 +385,7 @@ impl Field {
             &[
                 Some(Prop::val("class", class)),
                 enabled.then(|| Prop::flag("focusable")),
-                flag(&self.props, "autofocus").then(|| Prop::flag("autofocus")),
+                self.autofocus(),
                 enabled.then(|| {
                     Prop::val(
                         "events",
@@ -349,7 +419,10 @@ impl Field {
             format!("{}-line", self.prefix),
         );
         let old = std::mem::take(&mut self.shown);
-        em.patch("view", &root, &[Prop::val("class", self.root_class())])?;
+        self.returning.clear();
+        let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
+        let class = Prop::val("class", self.root_class());
+        em.patch("view", &root, &[class, autofocus])?;
         em.patch_with("view", &line, &[] as &[Prop], |em| self.line(em))?;
         for (kind, id) in old {
             if !self.shown.iter().any(|(_, i)| *i == id) {

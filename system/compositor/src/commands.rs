@@ -420,9 +420,14 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 ActiveTransitions::default(),
             ));
             if let Some(id) = id
-                && props.iter().any(|p| p.key() == "autofocus")
+                && let Some(prop) = props.iter().find(|p| p.key() == "autofocus")
             {
-                world.write_message(SeatInput::Autofocus(id.to_owned()));
+                let seats = match prop {
+                    byo::Prop::Value { value, .. } => value.to_string(),
+                    _ => String::new(),
+                };
+                let id = id.to_owned();
+                world.write_message(SeatInput::Autofocus { id, seats });
             }
         }
         "text" => {
