@@ -257,7 +257,11 @@ impl State {
         self.arrange_layers(None);
     }
 
-    fn set_output(&mut self) {
+    pub fn set_output(&mut self) {
+        // It is only sent again to X11 if this has changed before.
+        if let Some(client) = &self.x11.client {
+            client_state(client).set_client_scale(self.scale);
+        }
         let pixels = self.screen.upscale(self.scale).to_i32_round();
         let mode = output::Mode {
             size: (pixels.w, pixels.h).into(),

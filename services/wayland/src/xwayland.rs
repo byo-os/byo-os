@@ -70,7 +70,7 @@ pub struct X11 {
     wm: Option<X11Wm>,
     is_running: bool,
     source: Option<RegistrationToken>,
-    client: Option<Client>,
+    pub client: Option<Client>,
     pub display: Option<u32>,
     extra: Option<Connection>,
     pub xdnd: Option<Xdnd>,
@@ -132,6 +132,7 @@ impl State {
             }
         };
         self.x11.client = Some(client);
+        self.set_output();
         let result = self
             .handle
             .insert_source(xwayland, |event, _, state| match event {
@@ -227,11 +228,20 @@ impl State {
             return;
         };
         client_state(client).set_client_scale(self.scale);
+        // Wine doesn't look at XSETTINGS, so `byo-toolkits` tells it.
+        let dpi = self.scale * self.xsettings.text_scale * DPI;
+        if let Some(display) = self.x11.display {
+            let props = [
+                Prop::val("name", format!(":{display}")),
+                Prop::val("dpi", dpi.round().to_string()),
+            ];
+            self.out.batch(|em| em.upsert("x11-display", "x11", &props));
+        }
         let Some(wm) = self.x11.wm() else {
             return;
         };
         let theme = &self.xsettings;
-        let dpi = (self.scale * theme.text_scale * DPI * 1024.0) as i32;
+        let dpi = (dpi * 1024.0) as i32;
         let whole = self.scale.floor().max(1.0);
         let settings = [
             ("Xft/DPI", dpi),
