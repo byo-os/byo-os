@@ -268,6 +268,8 @@ The orchestrator injects the following props during routing:
 
 - `kind=<type>` — added to `?expand` requests with the original
   object type being expanded
+- `in=<id>` — added to `?expand` requests if the object is directly in another one that the
+  same daemon renders, such as a `list-item` in its `list-view`
 - `seat` — in events, requests and messages, it is qualified like an ID
 - `tap` — boolean flag on event tap copies, indicating the event
   is a fire-and-forget eavesdrop copy (no ACK expected)
@@ -653,6 +655,12 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
   }
 \e\
 ```
+
+### Lists
+
+`list-view` and `grid-view` of the controls daemon place items and handle selecting them. The
+app says how many there are, and `!range` which of them it has to make, so they can be of any
+length. See [`services/controls/LISTS.md`](services/controls/LISTS.md).
 
 ### Layers
 

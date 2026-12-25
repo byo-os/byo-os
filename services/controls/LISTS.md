@@ -1,0 +1,66 @@
+# Lists
+
+The controls daemon owns `list-view` and `grid-view`. They place items, know which are
+selected, and handle the mouse and keyboard. They can be of any length: an app only makes
+the items that can be seen, or soon will be.
+
+```
++list-view files count=100000 item-height=28 selection=multiple class="flex-1" {
+  +list-item f0 index=0 { +text f0-name content="Documents" }
+  +list-item f1 index=1 { +text f1-name content="Music" }
+}
+```
+
+## Props
+
+| Prop | Of | Meaning |
+|---|---|---|
+| `count` | both | how many items there are, not how many objects |
+| `item-height` | both | in pixels, the same for all. 28 in lists, 112 in grids |
+| `item-width` | `grid-view` | at least, 112 by default. As many as fit are next to each other |
+| `selection` | both | `none`, `single` (default) or `multiple` |
+| `selected` | both | what is selected, see below. Counts only when it changes |
+| `class`, `width`, `height`, `autofocus` | both | as on views |
+
+A `list-item` has its place as `index`, from 0, and a `class` for what is in it. Its size and
+background are up to the list. It has to be directly in the list. What is in it can be anything.
+
+Sets of items are ranges with spaces between them, `"0-4 7 12-90"`, or `all`. So `selected`
+stays short even if someone selects a million items.
+
+## Events
+
+| Event | Meaning |
+|---|---|
+| `!range` | `first`, `last`: make the items from one to the other. Others can go |
+| `!select` | `selected`: all that are now, `current`: the last one, and the `seat` |
+| `!open` | `index`: double-clicked, or Enter |
+
+`!range` includes a screenful more on both sides, and comes again before that is used up.
+An app answers with one batch that destroys items that it doesn't need and adds the others:
+
+```
+!range 3 files first=40 last=95
+→ -list-item f0 -list-item f1 @list-view files { +list-item f40 index=40 { … } … }
+```
+
+If other data takes the place of the old, the app changes the items by itself, for the range
+it was last asked for. Changing `count` is enough for the list to ask if there are more.
+
+## Messages
+
+`.select files selected=7` selects, and scrolls there if it can't be seen. No `!select` comes
+back. `.reveal files index=7` only scrolls.
+
+## Input
+
+Click, Shift+click and Ctrl+click, arrows, Home, End, Page Up and Down, all with Shift,
+Ctrl+A and Enter. A press next to the items selects nothing. Another button than the first
+one selects the item only if it isn't yet, so a menu can be for all of them; it isn't handled,
+so an app gets it if it listens on the item's content or on something around the list. The same
+goes for keys that mean nothing to a list, such as letters or, in a tree, left and right.
+
+## Limits
+
+All items have the same size. Beyond 8 million pixels (285,000 items of 28), the rest can't be
+reached by scrolling. Seats share a selection. Dragging doesn't select.

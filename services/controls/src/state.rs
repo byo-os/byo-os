@@ -96,7 +96,7 @@ pub fn number(value: &str) -> Option<f64> {
 /// to include the source client: otherwise `app1:save` and `app2:save` would
 /// both expand to `save-root`. Underscores in the client name are doubled, which
 /// makes the `_-` separator unambiguous (`a_-b:c` and `a:b_-c` stay distinct).
-fn expansion_prefix(source_qid: &str) -> String {
+pub fn expansion_prefix(source_qid: &str) -> String {
     match source_qid.split_once(':') {
         Some((client, local)) => format!("{}_-{local}", client.replace('_', "__")),
         None => source_qid.to_owned(),
@@ -683,7 +683,7 @@ mod tests {
     }
 
     #[test]
-    fn expansion_prefix_includes_client() {
+    pub fn expansion_prefix_includes_client() {
         let props = make_props(&[("label", "Save")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         assert_eq!(state.id_prefix, "app_-save");
@@ -845,7 +845,7 @@ mod tests {
     }
 
     #[test]
-    fn expansion_prefix_is_unambiguous() {
+    pub fn expansion_prefix_is_unambiguous() {
         let qids = ["a:b_-c", "a_-b:c", "a_:b", "a:_b", "a:-b", "a-:b", "a__:b"];
         let prefixes: std::collections::HashSet<_> =
             qids.iter().map(|q| expansion_prefix(q)).collect();

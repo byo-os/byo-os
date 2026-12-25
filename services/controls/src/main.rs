@@ -6,6 +6,7 @@
 //! (`press`, `change`, `input`) for apps.
 
 mod expand;
+mod list;
 mod state;
 
 use std::collections::HashMap;
@@ -24,6 +25,7 @@ use crate::expand::{
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
     patch_slider_state, resolve_scrollbar_style,
 };
+use crate::list::Lists;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 
 /// Which sub-element of a scrollbar was targeted by an event.
@@ -37,6 +39,7 @@ enum ScrollbarTarget {
 /// Stdin handler that dispatches BYO commands to the daemon.
 struct StdinHandler {
     daemon: Daemon,
+    lists: Lists,
     stdout: Box<dyn Write>,
 }
 
@@ -69,6 +72,7 @@ impl StdinHandler {
     fn new(stdout: impl Write + 'static) -> Self {
         Self {
             daemon: Daemon::new(),
+            lists: Lists::default(),
             stdout: Box::new(stdout),
         }
     }
@@ -103,6 +107,15 @@ impl StdinHandler {
             } => {
                 self.handle_scroll_message(&kind, &target, &props)?;
             }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if matches!(kind.as_str(), "select" | "reveal") => {
+                self.lists
+                    .message(&mut self.stdout, kind.as_str(), &target, &props)?;
+            }
             Command::Destroy { id, .. } => {
                 self.handle_destroy(&id);
             }
@@ -124,6 +137,11 @@ impl StdinHandler {
 
         // Extract the `kind` prop to determine control type
         let prop_map = props_to_map(props);
+        if prop_map.get("kind").is_some_and(|k| Lists::is_ours(k)) {
+            return self
+                .lists
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
         let control_kind = match prop_map.get("kind").map(|s| s.as_str()) {
             Some("button") => ControlKind::Button,
             Some("checkbox") => ControlKind::Checkbox,
@@ -184,6 +202,16 @@ impl StdinHandler {
             return self.on_fire(seq, id);
         }
 
+        if let Some(owner) = self.lists.owner_of(id) {
+            let name = kind.as_str();
+            let handled = self
+                .lists
+                .on_event(&mut self.stdout, name, &owner, props)?
+                .to_string();
+            let mut em = Emitter::new(&mut self.stdout);
+            return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
+        }
+
         // Look up which control this expansion ID belongs to
         let source_qid = match self.daemon.resolve(id) {
             Some(qid) => qid.to_owned(),
@@ -230,9 +258,11 @@ impl StdinHandler {
             }
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
+                self.on_list_moved(&source_qid, props, true)?;
             }
             EventKind::Resize => {
                 self.on_resize(ack_kind, seq, &source_qid, props)?;
+                self.on_list_moved(&source_qid, props, false)?;
             }
             _ => {
                 let mut em = Emitter::new(&mut self.stdout);
@@ -241,6 +271,23 @@ impl StdinHandler {
         }
 
         Ok(())
+    }
+
+    /// If a scroll-view is that of a list, it shows other items now.
+    fn on_list_moved(&mut self, id: &str, props: &[Prop], is_scroll: bool) -> io::Result<()> {
+        let Some(owner) = self.lists.owner_of(id) else {
+            return Ok(());
+        };
+        byo_read_props!(props,
+            scroll_y: f64 = "scroll-y",
+            width: f64 = "width",
+            height: f64 = "height",
+        );
+        let (size, scroll) = match is_scroll {
+            true => (None, Some(scroll_y)),
+            false => (Some((width, height)), None),
+        };
+        self.lists.moved(&mut self.stdout, &owner, id, size, scroll)
     }
 
     /// Determine if the event target is a scrollbar sub-element and which one.
@@ -1203,6 +1250,9 @@ impl StdinHandler {
         // The orchestrator sends `-type {qualified_id}` for the control as well as
         // the objects of its expansion. Only the former matters: parts also go
         // away when a control is expanded differently.
+        if self.lists.destroy(id) {
+            return;
+        }
         if self.daemon.get(id).is_some() {
             info!("destroy control {id}");
             self.daemon.remove(id);
@@ -1371,7 +1421,9 @@ fn main() {
         em.frame(|em| {
             byo_write!(em,
                 #claim button, checkbox, slider, scrollbar, scroll-view
+                #claim list-view, grid-view, list-item
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
+                #handle list-view?select, list-view?reveal, grid-view?select, grid-view?reveal
             )
         })
         .expect("failed to claim types");
@@ -1548,5 +1600,90 @@ mod tests {
         has(&out, "!scroll 0 app:s scroll-x=0 scroll-y=450");
         has(&out, "top=9.00%");
         has_not(&out, "~scroll-y");
+    }
+
+    #[test]
+    fn lists() {
+        let mut t = Test::new();
+        let out =
+            t.send("?expand 0 app:l kind=list-view count=1000 item-height=20 selection=multiple");
+        assert!(out.contains("height=20000"), "{out}");
+        assert!(!out.contains("!range"), "{out}");
+        t.send("?expand 1 controls:app_-l-scroll kind=scroll-view");
+        let view = "controls_-app_-l-scroll-viewport";
+        let out = t.send(&format!("!resize 0 {view} width=300 height=100"));
+        assert!(out.contains("!range 0 app:l first=0 last=10"), "{out}");
+        for i in 0..4 {
+            let out = t.send(&format!(
+                "?expand {} app:i{i} kind=list-item in=app:l index={i}",
+                i + 2
+            ));
+            assert!(out.contains(&format!("top={}", i * 20)), "{out}");
+        }
+
+        // The app is asked again only once what it made isn't enough.
+        let scroll =
+            "content-height=20000 viewport-height=100 content-width=300 viewport-width=300";
+        let out = t.send(&format!("!scroll 0 {view} scroll-y=40 {scroll}"));
+        assert!(!out.contains("!range"), "{out}");
+        let out = t.send(&format!("!scroll 1 {view} scroll-y=1000 {scroll}"));
+        assert!(out.contains("!range 1 app:l first=45 last=60"), "{out}");
+        t.send(&format!("!scroll 2 {view} scroll-y=0 {scroll}"));
+
+        let item = |i| format!("app_-i{i}-root");
+        let out = t.send(&format!("!pointerdown 0 {} button=0 seat=c:s", item(1)));
+        assert!(
+            out.contains("!select 0 app:l selected=1 current=1 seat=c:s"),
+            "{out}"
+        );
+        assert!(out.contains("!ack pointerdown 0 handled=true"), "{out}");
+        let out = t.send(&format!("!pointerdown 1 {} button=0 mod-shift", item(3)));
+        assert!(out.contains("selected=1-3 current=3"), "{out}");
+        let out = t.send(&format!("!pointerdown 2 {} button=0 mod-ctrl", item(2)));
+        assert!(out.contains(r#"selected="1 3""#), "{out}");
+        // For a menu
+        let out = t.send(&format!("!pointerdown 3 {} button=2", item(3)));
+        assert!(
+            !out.contains("!select") && out.contains("handled=false"),
+            "{out}"
+        );
+        let out = t.send("!pointerdown 4 app_-l-root button=2");
+        assert!(!out.contains("!select"), "{out}");
+
+        let out = t.send("!keydown 0 app_-l-root key=End");
+        assert!(out.contains("selected=999"), "{out}");
+        assert!(out.contains(&format!(".scroll-to {view} y=19900")), "{out}");
+        let out = t.send("!keydown 1 app_-l-root key=ArrowRight");
+        assert!(out.contains("!ack keydown 1 handled=false"), "{out}");
+        let out = t.send("!keydown 2 app_-l-root key=Enter");
+        assert!(out.contains("!open 0 app:l index=999"), "{out}");
+
+        // Those that are gone aren't selected any more.
+        t.send("?expand 9 app:l kind=list-view count=3 item-height=20 selection=multiple");
+        let out = t.send("!keydown 3 app_-l-root key=a mod-ctrl");
+        assert!(out.contains("selected=0-2"), "{out}");
+    }
+
+    #[test]
+    fn grids() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:g kind=grid-view count=10 item-width=100 item-height=100 selected=0");
+        t.send("?expand 1 controls:app_-g-scroll kind=scroll-view");
+        let view = "controls_-app_-g-scroll-viewport";
+        let out = t.send(&format!("!resize 0 {view} width=420 height=150"));
+        assert!(out.contains("height=300"), "{out}");
+        let out = t.send("?expand 2 app:i kind=list-item in=app:g index=5");
+        assert!(
+            out.contains("left=107.5") || out.contains("left=107"),
+            "{out}"
+        );
+        let mut press = |key: &str| t.send(&format!("!keydown 0 app_-g-root key={key}"));
+        assert!(press("ArrowRight").contains("selected=1"));
+        assert!(press("ArrowDown").contains("selected=5"));
+        assert!(press("End").contains("selected=9"));
+        assert!(press("ArrowUp").contains("selected=5"));
+        assert!(press("ArrowRight").contains("selected=6"));
+        // Nothing is below it, but there is another row.
+        assert!(press("ArrowDown").contains("selected=9"));
     }
 }
