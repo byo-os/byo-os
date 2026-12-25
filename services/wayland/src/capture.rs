@@ -5,10 +5,11 @@ use std::collections::HashMap;
 use std::io;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
-use std::time::Duration;
+use std::time::{Duration, Instant};
 
 use byo::Prop;
 use smithay::output::Output;
+use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
 use smithay::reexports::wayland_protocols::ext::image_capture_source::v1::server::{
     ext_image_capture_source_v1::{self, ExtImageCaptureSourceV1 as Source},
     ext_output_image_capture_source_manager_v1::{
@@ -44,6 +45,10 @@ use crate::state::{State, now};
 
 type Area = Rectangle<i32, Physical>;
 
+/// How long a recording waits for something new. Then it gets the same picture again:
+/// `wf-recorder` can't be stopped while it waits, and a still end would be cut off.
+const STILL: Duration = Duration::from_secs(1);
+
 /// What the app has got before, to see whether anything is new.
 type Last = Arc<Mutex<Known>>;
 
@@ -68,11 +73,16 @@ struct Wish {
     has_pointer: bool,
     /// It is only answered once something has changed.
     waits_for_change: bool,
+    /// When it gets the same picture again.
+    until: Instant,
 }
 
 #[derive(Default)]
 pub struct Captures {
     wishes: HashMap<u64, Wish>,
+    /// What the compositor was asked for wishes that got the same picture again. The next
+    /// wish waits for that instead of asking once more.
+    asked: HashMap<u64, (Last, bool)>,
     sessions: Vec<Session>,
 }
 
@@ -184,19 +194,65 @@ impl State {
     }
 
     fn capture(&mut self, wish: Wish) {
-        let seq = self.out.next("screenshot");
-        let mut props = Vec::new();
-        props.extend(wish.has_pointer.then(|| Prop::flag("pointer")));
-        if wish.waits_for_change {
+        let since = {
             let last = wish.last.lock().expect("nobody panics with it");
-            props.extend(last.time.clone().map(|time| Prop::val("since", time)));
-        }
-        self.out
-            .batch(|em| em.request("screenshot", seq, "screen", &props));
+            last.time.clone().filter(|_| wish.waits_for_change)
+        };
+        let is_same = |_: &u64, (last, has_pointer): &mut (Last, bool)| {
+            since.is_some() && Arc::ptr_eq(last, &wish.last) && *has_pointer == wish.has_pointer
+        };
+        let asked = self.captures.asked.extract_if(is_same).next();
+        let is_still = since.is_some();
+        let seq = asked.map_or_else(
+            || {
+                let seq = self.out.next("screenshot");
+                let mut props = Vec::new();
+                props.extend(wish.has_pointer.then(|| Prop::flag("pointer")));
+                props.extend(since.map(|time| Prop::val("since", time)));
+                self.out
+                    .batch(|em| em.request("screenshot", seq, "screen", &props));
+                seq
+            },
+            |(seq, _)| seq,
+        );
+        let until = wish.until;
         self.captures.wishes.insert(seq, wish);
+        if !is_still {
+            return;
+        }
+        let timer = Timer::from_deadline(until);
+        let result = self.handle.insert_source(timer, move |_, _, state| {
+            state.capture_again(seq);
+            TimeoutAction::Drop
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't wait: {e}");
+        }
+    }
+
+    /// Nothing has changed for a while.
+    fn capture_again(&mut self, seq: u64) {
+        let Some(wish) = self.captures.wishes.remove(&seq) else {
+            return;
+        };
+        let asked = (wish.last.clone(), wish.has_pointer);
+        self.captures.asked.insert(seq, asked);
+        if !wish.is_alive() {
+            return;
+        }
+        let last = wish.last.lock().expect("nobody panics with it");
+        let length = wish.area.size.w as usize * wish.area.size.h as usize * 4;
+        let buffer = wish.buffer.data::<ShmBuffer>();
+        // The parts that a client asks for can have several sizes.
+        let buffer = buffer.filter(|_| last.picture.len() == length);
+        match buffer.map(|b| b.write(&last.picture)) {
+            Some(Ok(())) => wish.done((0, 0), now()),
+            _ => wish.fail(FailureReason::Unknown),
+        }
     }
 
     pub fn captured(&mut self, seq: u64, props: &[Prop]) {
+        self.captures.asked.remove(&seq);
         let Some(wish) = self.captures.wishes.remove(&seq) else {
             return;
         };
@@ -377,6 +433,7 @@ impl Dispatch<WlrFrame, WlrFrameData> for State {
             last: data.last.clone(),
             has_pointer: data.has_pointer,
             waits_for_change: has_damage,
+            until: Instant::now() + STILL,
         });
     }
 }
@@ -577,6 +634,7 @@ impl Dispatch<ExtFrame, ExtFrameData> for State {
                     last: data.last.clone(),
                     has_pointer: data.has_pointer,
                     waits_for_change: true,
+                    until: Instant::now() + STILL,
                 });
             }
             // All of it is written each time.
