@@ -27,7 +27,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
-| `zwp_text_input_v2`       | The same for Qt before 6.7                                    |
+| `zwp_text_input_v2`       | The same for older versions of Qt                                  |
 | `zwp_input_method_v2`     | An `ime`, so that Fcitx and others work in all apps           |
 | `zwp_virtual_keyboard_v1` | Types into Wayland apps, and is a `keyboard` for others       |
 | `xdg-toplevel-drag`       | Tabs that are torn off are windows at once, and move with the pointer |
