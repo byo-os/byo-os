@@ -121,6 +121,8 @@ pub struct Window {
     pub is_placed: bool,
     /// Where the app wanted it to be.
     asked: Option<Point>,
+    /// It has been somewhere before the daemon was started again.
+    is_restored: bool,
     pub mode: Mode,
     /// What it goes back to from the full screen.
     pub mode_before: Mode,
@@ -157,6 +159,7 @@ impl Window {
             at: Point::default(),
             is_placed: false,
             asked: None,
+            is_restored: false,
             mode: Mode::Floating,
             mode_before: Mode::Floating,
             floating: Default::default(),
@@ -188,7 +191,8 @@ impl Window {
         window.mode = Mode::parse(prop(saved, "mode").unwrap_or_default());
         window.minimized = flag(saved, "minimized");
         window.order = value("order") as i64;
-        window.is_placed = true;
+        window.is_placed = !flag(saved, "unplaced");
+        window.is_restored = window.is_placed;
         window
     }
 
@@ -208,6 +212,7 @@ impl Window {
             props.push(Prop::val(name, format!("{value}")));
         }
         props.extend(self.minimized.then(|| Prop::flag("minimized")));
+        props.extend((!self.is_placed).then(|| Prop::flag("unplaced")));
         props
     }
 
@@ -247,10 +252,12 @@ impl Window {
         }
         let asked = number(props, "x").zip(number(props, "y"));
         let asked = asked.map(|(x, y)| Point { x, y });
+        self.is_restored &= asked.is_some();
         let is_moved = asked != self.asked;
         if is_moved {
             self.asked = asked;
-            if let Some(at) = asked
+            let was_there = std::mem::take(&mut self.is_restored);
+            if let Some(at) = asked.filter(|_| !was_there)
                 && self.mode == Mode::Floating
             {
                 self.at = Point {

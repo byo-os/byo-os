@@ -210,3 +210,65 @@ fn super_moves_windows() {
     t.pointer("pointermove", "app_-a-root", 220, 230);
     assert_eq!(t.at("a"), (120.0, 130.0));
 }
+
+#[test]
+fn a_modal_dialog_gets_the_clicks() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400");
+    t.open("b", "width=400 height=300 parent=a modal");
+    let click = "!pointerdown 0 windows:app_-a-root button=0 seat=c:s";
+    let out = t.send(&format!("{click} target=app:content"));
+    has(&out, "!activate 2 app:b");
+    has(&out, "handled=true");
+    assert!(t.window("b").active);
+    // Its bar still works.
+    let out = t.send(&format!("{click} target=windows:app_-a-close"));
+    has(&out, "handled=false");
+    has(&t.send("!click 0 windows:app_-a-close"), "!close 0 app:a");
+}
+
+#[test]
+fn switching_between_apps() {
+    let mut t = Test::new();
+    t.open("c", "width=400 height=300");
+    t.open("a", "width=600 height=400");
+    t.open("b", "width=400 height=300 parent=a");
+    let tab = |w: &str| format!("!keydown 0 windows:app_-{w}-root key=Tab mod-alt seat=c:s");
+    has(&t.send(&tab("b")), "app:c seat=c:s");
+    // They come back together, the dialog in front.
+    has(&t.send(&tab("c")), "app:b seat=c:s");
+    assert!(t.window("a").order > t.window("c").order);
+}
+
+#[test]
+fn dialogs_are_minimized_with_their_window() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400");
+    t.open("b", "width=400 height=300 parent=a modal");
+    t.send(".minimize app:a");
+    assert!(t.window("a").minimized && t.window("b").minimized);
+    has(&t.send(".activate app:a"), "app:b");
+    assert!(!t.window("a").minimized && !t.window("b").minimized);
+}
+
+#[test]
+fn a_minimized_window_does_not_cover_panels() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.send(".fullscreen app:a");
+    t.open("b", "width=400 height=300");
+    t.send(".minimize app:a");
+    assert!(t.window("b").order < 500_000);
+}
+
+#[test]
+fn fullscreen_from_the_start() {
+    let mut t = Test::new();
+    t.send("+reserve w:panels top=30");
+    t.open("a", "");
+    t.send(".fullscreen app:a");
+    t.open("a", "width=1000 height=800");
+    assert_eq!(t.at("a"), (0.0, 0.0));
+    t.send(".unfullscreen app:a");
+    assert!(t.at("a").1 >= 30.0);
+}

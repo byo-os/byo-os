@@ -281,7 +281,7 @@ impl Daemon {
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
         if self.screen.w > 0.0 && window.size.w > 0.0 {
-            if !window.is_placed {
+            if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
             } else if is_moved {
                 size = self.fit(id);
@@ -424,17 +424,38 @@ impl Daemon {
         id.to_owned()
     }
 
+    /// The window that a dialog belongs to in the end, or the window itself.
+    fn group(&self, id: &str) -> String {
+        let mut id = id;
+        // Apps could make a circle.
+        for _ in 0..16 {
+            match self.windows.get(id).and_then(|w| w.parent.as_ref()) {
+                Some(parent) if self.windows.contains_key(parent) => id = parent,
+                _ => break,
+            }
+        }
+        id.to_owned()
+    }
+
     /// Bring a window to the front, and ask its app to take the focus.
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        let dialog = self.waits_for(id);
-        if dialog != id {
-            self.raise(id)?;
+        let group = self.group(id);
+        let mut shown = self.stack.clone();
+        shown.retain(|w| self.windows[w].minimized && self.is_in(w, &group));
+        for w in &shown {
+            self.windows.get_mut(w).expect("it is there").minimized = false;
         }
-        let id = dialog.as_str();
-        if let Some(window) = self.windows.get_mut(id) {
-            window.minimized = false;
-        }
+        let id = self.waits_for(id);
+        let id = id.as_str();
         self.raise(id)?;
+        if !shown.is_empty() {
+            self.restack()?;
+        }
+        for w in &shown {
+            self.write_position(w)?;
+            self.save(w)?;
+            self.configure(w, None)?;
+        }
         let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat));
         self.emit("activate", id, &seat.into_iter().collect::<Vec<_>>())
     }
@@ -455,12 +476,17 @@ impl Daemon {
         false
     }
 
-    /// Bring a window to the front, together with its dialogs.
+    /// Bring a window to the front, together with what it belongs to, and its dialogs.
     fn raise(&mut self, id: &str) -> io::Result<()> {
+        let group = self.group(id);
         let (mut above, mut stack): (Vec<_>, Vec<_>) =
-            (self.stack.iter().cloned()).partition(|w| self.is_in(w, id));
+            (self.stack.iter().cloned()).partition(|w| self.is_in(w, &group));
         // A window doesn't cover its own dialogs.
-        above.sort_by_key(|w| w != id);
+        above.sort_by_key(|w| match self.is_in(w, id) {
+            false => 0,
+            true if w == id => 1,
+            true => 2,
+        });
         stack.append(&mut above);
         let changed = stack != self.stack;
         self.stack = stack;
@@ -488,7 +514,7 @@ impl Daemon {
             let window = self.windows.get_mut(id).expect("it is there");
             // There is space for what isn't a window, below and in between.
             let mut order = 1000 + 10 * i as i64;
-            is_above_panels |= window.mode == Mode::Fullscreen;
+            is_above_panels |= window.mode == Mode::Fullscreen && !window.minimized;
             if is_above_panels {
                 order += ABOVE_PANELS;
             }
@@ -504,7 +530,8 @@ impl Daemon {
     fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
         let (screen, free) = (self.screen, self.free());
         let window = self.windows.get_mut(id).expect("checked by the caller");
-        if window.mode == mode {
+        let is_floating = matches!(mode, Mode::Floating | Mode::Fullscreen);
+        if window.mode == mode || (!window.resizable && !is_floating) {
             return self.configure(id, None);
         }
         if window.mode == Mode::Floating {
@@ -514,7 +541,11 @@ impl Daemon {
             window.mode_before = window.mode;
         }
         window.mode = mode;
-        let size = window.arrange(screen, free);
+        let mut size = window.arrange(screen, free);
+        if mode == Mode::Floating && !window.is_placed {
+            window.size = size.unwrap_or(window.size);
+            size = self.place(id).or(size);
+        }
         self.restack()?;
         self.write_position(id)?;
         self.save(id)?;
@@ -533,12 +564,21 @@ impl Daemon {
     }
 
     fn minimize(&mut self, id: &str) -> io::Result<()> {
-        let window = self.windows.get_mut(id).expect("checked by the caller");
-        window.minimized = true;
-        window.active = false;
-        self.write_position(id)?;
-        self.save(id)?;
-        self.configure(id, None)?;
+        let mut hidden = self.stack.clone();
+        // Its dialogs can't do without it.
+        hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
+        for w in &hidden {
+            let window = self.windows.get_mut(w).expect("it is there");
+            window.minimized = true;
+            window.active = false;
+        }
+        // It may have been in front of the panels.
+        self.restack()?;
+        for w in &hidden {
+            self.write_position(w)?;
+            self.save(w)?;
+            self.configure(w, None)?;
+        }
         let mut others = self.stack.iter().rev();
         match others.find(|w| !self.windows[*w].minimized).cloned() {
             Some(next) => self.activate(&next, ""),
@@ -608,6 +648,7 @@ impl Daemon {
             };
             window.mode = Mode::Floating;
             window.at = drag.at;
+            self.restack()?;
             self.configure(&id, (size.w > 0.0).then_some(size))?;
         }
         let window = self.windows.get_mut(&id).expect("it is there");
@@ -675,6 +716,22 @@ impl Daemon {
         let part = part.to_owned();
         let seat = prop(props, "seat").unwrap_or_default();
         let is_primary = prop(props, "button") == Some("0");
+        // What waits for a dialog doesn't get clicks. Its buttons work, and it can be moved.
+        let waits = !matches!(part.as_str(), "close" | "minimize" | "maximize")
+            && !flag(props, "mod-meta")
+            && self.waits_for(&id) != id;
+        if *kind == EventKind::PointerDown && waits {
+            self.activate(&id, seat)?;
+            // It comes here first, also if it is for our own bar.
+            let target = prop(props, "target").unwrap_or_default();
+            let target = target.split_once(':').map_or(target, |(_, id)| id);
+            let is_ours = self
+                .split(target)
+                .is_some_and(|(p, _)| p == self.windows[&id].prefix);
+            if part == "root" {
+                return Ok(!is_ours);
+            }
+        }
         match (kind, part.as_str()) {
             (EventKind::PointerDown, "root") if is_primary && flag(props, "mod-meta") => {
                 // Any part of it will do.
@@ -750,10 +807,13 @@ impl Daemon {
         let key = prop(props, "key").unwrap_or_default();
         match key {
             "Tab" if alt => {
+                // A window and its dialogs count as one.
+                let group = self.group(id);
+                let mut others = self.stack.iter().filter(|w| !self.is_in(w, &group));
                 let next = match flag(props, "mod-shift") {
                     // The one that has been at the back for the longest.
-                    true => self.stack.first().cloned(),
-                    false => self.stack.iter().rev().nth(1).cloned(),
+                    true => others.next().cloned(),
+                    false => others.next_back().cloned(),
                 };
                 if let Some(next) = next {
                     self.activate(&next, seat)?;
