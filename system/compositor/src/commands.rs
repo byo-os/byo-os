@@ -251,6 +251,20 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "capture" => {
+                if let Some(engine) = world.get_resource::<EngineHandle>() {
+                    engine.send(EngineInput::Capture {
+                        byo_id: target.to_string(),
+                        pointer: prop_f32(props, "pointer-id").map(|id| id as i64),
+                    });
+                }
+            }
+
+            byo::Command::Message {
                 kind: MessageKind::Reveal,
                 target,
                 ..

@@ -106,6 +106,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         background_image_repeat,
         events,
         pointer_events,
+        cursor,
         box_shadow,
         tw_box_shadow,
         tw_shadow_color,

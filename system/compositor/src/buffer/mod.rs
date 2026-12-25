@@ -17,7 +17,7 @@ use byo::{FromProps, ToProps};
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::tree::ByoNode;
-use format::Format;
+use format::{Format, Model};
 use memory::Memory;
 
 #[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
@@ -47,6 +47,8 @@ pub struct Picture {
     /// What to show. There is none until something could be read.
     pub image: Option<Handle<Image>>,
     pub size: UVec2,
+    /// The same with its pixels in memory, if it could be a cursor.
+    pub small: Option<Handle<Image>>,
     format: Option<Format>,
     frame: Option<u64>,
 }
@@ -135,6 +137,43 @@ fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32) -> Mat4 {
     convert
         * Mat4::from_scale(Vec3::new(y, uv, uv))
         * Mat4::from_translation(-Vec3::new(black, middle, middle))
+}
+
+/// Cursors aren't larger than this.
+const MAX_SMALL: u32 = 256;
+
+/// What a small buffer looks like, for uses that aren't drawn by the GPU.
+fn small_image(size: UVec2, format: &Format, uploads: &[Upload]) -> Option<Image> {
+    let [upload] = uploads else {
+        return None;
+    };
+    let is_whole = upload.rows == size.y && format.planes[0].bytes_per_pixel == 4;
+    if size.max_element() > MAX_SMALL || !is_whole {
+        return None;
+    }
+    let mut data = upload.data.clone();
+    for pixel in data.as_chunks_mut::<4>().0 {
+        if format.planes[0].texture == TextureFormat::Bgra8Unorm {
+            pixel.swap(0, 2);
+        }
+        match (format.model, pixel[3]) {
+            (Model::Rgbx, _) => pixel[3] = 255,
+            (_, 0 | 255) => {}
+            (_, a) => {
+                for color in &mut pixel[..3] {
+                    *color = (*color as u32 * 255 / a as u32).min(255) as u8;
+                }
+            }
+        }
+    }
+    let size = Extent3d {
+        width: size.x,
+        height: size.y,
+        depth_or_array_layers: 1,
+    };
+    let format = TextureFormat::Rgba8UnormSrgb;
+    let usage = RenderAssetUsages::MAIN_WORLD;
+    Some(Image::new(size, TextureDimension::D2, data, format, usage))
 }
 
 /// A texture that buffers are converted to.
@@ -227,7 +266,8 @@ pub fn update(world: &mut World, entity: Entity) {
     let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
     let (old_size, old_format) = (picture.size, picture.format);
     let follows = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
-    let mut result = read(&props, !follows);
+    let is_small = old_size.max_element() <= MAX_SMALL;
+    let mut result = read(&props, !follows || is_small);
     if follows && matches!(&result, Ok((f, s, _)) if *s != old_size || Some(*f) != old_format) {
         result = read(&props, true);
     }
@@ -239,6 +279,8 @@ pub fn update(world: &mut World, entity: Entity) {
                 Some(image) if size == old_size => image,
                 _ => world.resource_mut::<Assets<Image>>().add(image(size)),
             };
+            let small = small_image(size, &format, &uploads);
+            let small = small.map(|i| world.resource_mut::<Assets<Image>>().add(i));
             let matrix = props.color_matrix.as_deref();
             let colors = yuv_to_rgb(matrix, props.color_range.as_deref(), size.y);
             world.resource_mut::<Conversions>().0.push(Conversion {
@@ -252,6 +294,7 @@ pub fn update(world: &mut World, entity: Entity) {
             world.entity_mut(entity).insert(Picture {
                 image: Some(image),
                 size,
+                small,
                 format: Some(format),
                 frame,
             });

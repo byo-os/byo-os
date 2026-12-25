@@ -1684,19 +1684,19 @@ fn read_buffer(app: &mut App, output: &Output, payload: &str) -> (Vec<Vec<u8>>, 
 #[test]
 fn buffers_are_read_and_shown() {
     let (mut app, output) = app_with_output();
-    // 2 x 4 pixels, with 4 bytes between the rows.
+    // 2 x 300 pixels, with 4 bytes between the rows. Smaller ones are always read whole.
     let path = std::env::temp_dir().join(format!("byo-buffer-{}", std::process::id()));
-    let pixels: Vec<u8> = (0..48).collect();
+    let pixels: Vec<u8> = (0..3600).map(|i| i as u8).collect();
     std::fs::write(&path, &pixels).unwrap();
     let buffer = format!(
-        "+buffer a:b path=\"{}\" width=2 height=4 stride=12 frame=1",
+        "+buffer a:b path=\"{}\" width=2 height=300 stride=12 frame=1",
         path.display()
     );
-    let row = |y: u8| (y * 12..y * 12 + 8).collect::<Vec<u8>>();
-    let rows = |rows: std::ops::Range<u8>| rows.flat_map(row).collect::<Vec<u8>>();
+    let row = |y: usize| pixels[y * 12..y * 12 + 8].to_vec();
+    let rows = |rows: std::ops::Range<usize>| rows.flat_map(row).collect::<Vec<u8>>();
 
     let (read, sent) = read_buffer(&mut app, &output, &buffer);
-    assert_eq!(read, [rows(0..4)]);
+    assert_eq!(read, [rows(0..300)]);
     assert!(sent.contains(".release a:b frame=1"), "{sent}");
 
     send(
@@ -1707,12 +1707,12 @@ fn buffers_are_read_and_shown() {
     let shown = app.world().get::<ImageNode>(view).unwrap().image.clone();
 
     // Only what is new, unless a frame is missing.
-    let next = "@buffer a:b frame=2 damage=\"0 1 1 1 1 3 1 9\"";
+    let next = "@buffer a:b frame=2 damage=\"0 1 1 1 1 3 1 1\"";
     assert_eq!(read_buffer(&mut app, &output, next).0, [row(1), row(3)]);
     let later = "@buffer a:b frame=4";
-    assert_eq!(read_buffer(&mut app, &output, later).0, [rows(0..4)]);
-    let part = "@buffer a:b frame=5 height=2 @view a:v background-image-source=\"1 0 1 1\"";
-    assert_eq!(read_buffer(&mut app, &output, part).0, [rows(0..2)]);
+    assert_eq!(read_buffer(&mut app, &output, later).0, [rows(0..300)]);
+    let part = "@buffer a:b frame=5 height=257 @view a:v background-image-source=\"1 0 1 1\"";
+    assert_eq!(read_buffer(&mut app, &output, part).0, [rows(0..257)]);
     let image = app.world().get::<ImageNode>(view).unwrap();
     assert_eq!(image.rect, Some(Rect::new(1.0, 0.0, 2.0, 1.0)));
     assert_ne!(image.image, shown);
@@ -1722,7 +1722,7 @@ fn buffers_are_read_and_shown() {
     let expected = [(0..8).collect(), vec![8, 9], vec![10, 11]];
     assert_eq!(read_buffer(&mut app, &output, yuv).0, expected);
 
-    let too_large = "@buffer a:b frame=7 height=1000";
+    let too_large = "@buffer a:b frame=7 height=9000";
     let (read, sent) = read_buffer(&mut app, &output, too_large);
     assert_eq!(read.len(), 0);
     assert!(sent.contains(".release a:b frame=7 error="), "{sent}");
@@ -1750,4 +1750,45 @@ fn frames_are_for_what_can_be_seen() {
     assert!(due(&app).is_empty());
     send(&mut app, "@view a:v ~hidden");
     assert_eq!(due(&app), [0]);
+}
+
+#[test]
+fn cursors_are_those_of_what_the_pointer_is_over() {
+    use bevy::picking::{backend::HitData, hover::HoverMap, pointer::PointerId};
+    use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow, SystemCursorIcon};
+    let mut app = app();
+    let path = std::env::temp_dir().join(format!("byo-cursor-{}", std::process::id()));
+    std::fs::write(&path, [10, 20, 40, 128]).unwrap();
+    send(
+        &mut app,
+        &format!(
+            "+view a class=\"cursor-text\" {{ +view b +view c cursor=none +view d cursor=\"$buf(x) 9 0\" }}
+             +buffer x path=\"{}\" width=1 height=1",
+            path.display()
+        ),
+    );
+    std::fs::remove_file(path).unwrap();
+    let mut over = |id: &str| {
+        let hit = HitData::new(Entity::PLACEHOLDER, 0.0, None, None);
+        let entity = find(&app, id).unwrap();
+        let world = app.world_mut();
+        let hits = [(entity, hit)].into_iter().collect();
+        world
+            .resource_mut::<HoverMap>()
+            .insert(PointerId::Mouse, hits);
+        world.run_system_cached(cursor::update_cursor).unwrap();
+        let mut window =
+            world.query_filtered::<(&CursorIcon, &CursorOptions), With<PrimaryWindow>>();
+        let (icon, options) = window.single(world).unwrap();
+        (icon.clone(), options.visible)
+    };
+    let text = CursorIcon::from(SystemCursorIcon::Text);
+    assert_eq!(over("b"), (text.clone(), true));
+    assert_eq!(over("c"), (text, false));
+    let (CursorIcon::Custom(bevy::window::CustomCursor::Image(image)), true) = over("d") else {
+        panic!("not an image");
+    };
+    assert_eq!(image.hotspot, (0, 0));
+    let image = app.world().resource::<Assets<Image>>().get(&image.handle);
+    assert_eq!(image.unwrap().data.as_deref(), Some(&[79, 39, 19, 128][..]));
 }

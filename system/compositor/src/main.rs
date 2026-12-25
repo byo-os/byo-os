@@ -1,6 +1,7 @@
 mod buffer;
 mod commands;
 mod components;
+mod cursor;
 mod events;
 mod font;
 mod frame;

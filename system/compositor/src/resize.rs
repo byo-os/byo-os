@@ -18,6 +18,7 @@ pub struct PreviousSize {
     height: f64,
     content_width: f64,
     content_height: f64,
+    scale: f64,
 }
 
 /// Monotonic sequence counter for `!resize` events.
@@ -67,7 +68,7 @@ pub fn emit_resize_events(
     )>,
 ) {
     // Collect events to emit (avoid holding borrows during emission)
-    let mut events: Vec<(String, f64, f64, f64, f64)> = Vec::new();
+    let mut events: Vec<(String, [f64; 5])> = Vec::new();
 
     // --- First-time detection: insert PreviousSize and fire initial event ---
     for (entity, subs, computed) in &new_query {
@@ -79,17 +80,20 @@ pub fn emit_resize_events(
         };
 
         let (w, h, cw, ch) = compute_dimensions(computed);
+        // How many pixels of the screen one is.
+        let scale = 1.0 / computed.inverse_scale_factor.max(0.01) as f64;
 
         commands.entity(entity).insert(PreviousSize {
             width: w,
             height: h,
             content_width: cw,
             content_height: ch,
+            scale,
         });
 
         // Fire initial event if dimensions are non-zero
         if w > 0.0 || h > 0.0 {
-            events.push((byo_id.to_string(), w, h, cw, ch));
+            events.push((byo_id.to_string(), [w, h, cw, ch, scale]));
         }
     }
 
@@ -103,33 +107,38 @@ pub fn emit_resize_events(
         };
 
         let (w, h, cw, ch) = compute_dimensions(computed);
+        // How many pixels of the screen one is.
+        let scale = 1.0 / computed.inverse_scale_factor.max(0.01) as f64;
 
         let changed = (w - prev.width).abs() > MIN_CHANGE
             || (h - prev.height).abs() > MIN_CHANGE
             || (cw - prev.content_width).abs() > MIN_CHANGE
-            || (ch - prev.content_height).abs() > MIN_CHANGE;
+            || (ch - prev.content_height).abs() > MIN_CHANGE
+            || (scale - prev.scale).abs() > 0.001;
 
         if changed {
             prev.width = w;
             prev.height = h;
             prev.content_width = cw;
             prev.content_height = ch;
-            events.push((byo_id.to_string(), w, h, cw, ch));
+            prev.scale = scale;
+            events.push((byo_id.to_string(), [w, h, cw, ch, scale]));
         }
     }
 
     // --- Emit all resize events ---
     if !events.is_empty() {
-        for (byo_id, w, h, cw, ch) in &events {
+        for (byo_id, [w, h, cw, ch, _]) in &events {
             info!("resize event: {byo_id} {w:.1}x{h:.1} content={cw:.1}x{ch:.1}");
         }
-        for (byo_id, w, h, cw, ch) in events {
+        for (byo_id, [w, h, cw, ch, scale]) in events {
             let seq = seq_counter.next();
             let props = [
                 Prop::val("width", format!("{w:.1}")),
                 Prop::val("height", format!("{h:.1}")),
                 Prop::val("content-width", format!("{cw:.1}")),
                 Prop::val("content-height", format!("{ch:.1}")),
+                Prop::val("scale", format!("{scale}")),
             ];
             emitter.frame(|em| em.event("resize", seq, &byo_id, &props));
         }

@@ -343,6 +343,11 @@ pub enum EngineInput {
         props: Vec<Prop>,
     },
     Ack(Ack),
+    /// An object wants a pointer that is pressed, or all of them, from now on.
+    Capture {
+        byo_id: String,
+        pointer: Option<i64>,
+    },
     /// An entity was destroyed — release any captures targeting it.
     EntityDestroyed {
         byo_id: String,
@@ -631,6 +636,14 @@ impl Engine {
                 handled,
                 capture,
             }) => self.handle_ack(kind, seq, handled, capture),
+            EngineInput::Capture { byo_id, pointer } => {
+                let pressed: Vec<i64> = self.presses.keys().copied().collect();
+                for id in pressed {
+                    if pointer.is_none_or(|p| p == id) {
+                        self.capture(id, byo_id.clone());
+                    }
+                }
+            }
             EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
             EngineInput::Shutdown => {}
         }
@@ -814,16 +827,8 @@ impl Engine {
             && let LaneId::Pointer(pointer) = id
             && self.presses.contains_key(&pointer)
             && let Some(node) = prop.current()
-            && self.capture_state.get(pointer).as_ref() != Some(&node.byo_id)
         {
-            let target = node.byo_id.clone();
-            self.release_capture(pointer);
-            self.capture_state.insert(pointer, target.clone());
-            self.emit(
-                &EventKind::GotPointerCapture,
-                &target,
-                &[Prop::val("pointer-id", pointer.to_string())],
-            );
+            self.capture(pointer, node.byo_id.clone());
         }
 
         if handled {
@@ -1035,6 +1040,20 @@ impl Engine {
             );
         }
         events
+    }
+
+    /// Send a pointer's events only to `target` from now on.
+    fn capture(&mut self, pointer: i64, target: String) {
+        if self.capture_state.get(pointer).as_ref() == Some(&target) {
+            return;
+        }
+        self.release_capture(pointer);
+        self.capture_state.insert(pointer, target.clone());
+        self.emit(
+            &EventKind::GotPointerCapture,
+            &target,
+            &[Prop::val("pointer-id", pointer.to_string())],
+        );
     }
 
     /// Release pointer capture for a given pointer ID.
@@ -1407,6 +1426,26 @@ mod tests {
         assert!(t.engine.is_waiting());
         t.ack(EventKind::PointerDown, 1, true, true);
         assert_eq!(t.engine.capture_state.get(1).unwrap(), "a:root");
+    }
+
+    #[test]
+    fn captures_can_be_taken_over() {
+        let mut t = Test::new();
+        let take = || EngineInput::Capture {
+            byo_id: "wm:frame".into(),
+            pointer: None,
+        };
+        // There is nothing to take.
+        t.engine.handle(take());
+        assert!(t.engine.capture_state.is_empty());
+        t.pointer(event(EventKind::PointerDown, &["a:b"]));
+        t.ack(EventKind::PointerDown, 0, true, true);
+        t.sent();
+        t.engine.handle(take());
+        assert_eq!(
+            t.sent(),
+            ["lostpointercapture 0 a:b", "gotpointercapture 1 wm:frame"]
+        );
     }
 
     #[test]

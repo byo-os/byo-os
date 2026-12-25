@@ -73,6 +73,8 @@ pub struct ViewProps {
     // Input events
     pub events: Option<String>,
     pub pointer_events: Option<ByoPointerEvents>,
+    // What the mouse pointer looks like over it
+    pub cursor: Option<String>,
     // Focus (see INPUT.md)
     pub focusable: bool,
     pub focus_over: bool,

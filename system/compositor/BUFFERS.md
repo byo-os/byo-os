@@ -39,6 +39,10 @@ is blue, green, red, alpha.
 
 A view can show a part of a buffer: `background-image-source="x y width height"`.
 
+Small buffers, up to 256 pixels wide and high, can also be mouse cursors:
+`cursor="$buf(id) 4 5"`, where the numbers are the pixel that points. Otherwise, `cursor` is
+one of the names that CSS has, or `none`.
+
 ## New pictures
 
 ```

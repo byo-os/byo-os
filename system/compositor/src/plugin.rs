@@ -187,6 +187,7 @@ pub fn add_pointer_events(app: &mut App) {
             ),
         );
     observers::register_observers(app);
+    app.add_systems(PostUpdate, crate::cursor::update_cursor);
 }
 
 /// Focus and keys. This comes last, so that the focus can go to something that is

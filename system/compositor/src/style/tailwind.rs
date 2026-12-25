@@ -617,6 +617,10 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             props.pointer_events = Some(ByoPointerEvents::Auto);
             return;
         }
+        _ if class.starts_with("cursor-") => {
+            props.cursor = class.strip_prefix("cursor-").map(str::to_owned);
+            return;
+        }
 
         // Border (bare) — 1px all sides
         "border" => {

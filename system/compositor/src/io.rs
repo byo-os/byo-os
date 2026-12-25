@@ -308,6 +308,7 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
             #handle view?measure,text?measure,layer?measure,window?measure
             #handle view?frame,layer?frame,window?frame
             #handle view?scroll-to,view?scroll-by
+            #handle view?capture,layer?capture
             #handle view?reveal,text?reveal,layer?reveal
             #handle view?text-hit,text?text-hit
             #handle view?focus,view?blur,view?text,view?compose

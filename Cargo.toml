@@ -15,7 +15,7 @@ edition = "2024"
 [workspace.dependencies]
 byo = { path = "libs/byo" }
 byo-macros = { path = "libs/byo-macros" }
-bevy = { version = "0.20", features = ["ui", "bevy_pbr", "system_font_discovery"] }
+bevy = { version = "0.20", features = ["ui", "bevy_pbr", "system_font_discovery", "custom_cursor"] }
 tokio = { version = "1", features = ["full"] }
 serde = { version = "1", features = ["derive"] }
 toml = "0.8"
