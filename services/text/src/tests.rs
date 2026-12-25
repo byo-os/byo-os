@@ -247,26 +247,57 @@ fn passwords_are_not_saved() {
 }
 
 #[test]
+fn the_middle_button_pastes_what_was_selected() {
+    let hit = "!pointerdown 0 app_-f-root seat=c:s x=1 y=1 button=1";
+    let mut t = Test::new("default-value=ab");
+    let out = t.event("keydown", "key=a mod-ctrl");
+    has(
+        &out,
+        "+clipboard copy1 seat=c:s types=\"text/plain;charset=utf-8\" primary",
+    );
+    has_not(&t.event("keydown", "key=a mod-ctrl"), "clipboard");
+    has(&t.send("?paste 0 text:copy1 type=text/plain"), "text=ab");
+    // It is something else than what was copied.
+    t.event("keydown", "key=x mod-ctrl");
+    has(&t.event("keydown", "key=v mod-ctrl"), "value=ab");
+    has(&t.send(hit), "?text-hit 0");
+    has_not(&t.send(".text-hit 0 error=not-found"), "value");
+
+    let out = t.send("+clipboard x:p seat=c:s types=text/plain primary");
+    has(&out, "-clipboard copy1");
+    t.0.paste_selection("app:f", "c:s").unwrap();
+    has(&t.send(""), "?paste 1 x:p");
+    has(&t.send(".paste 1 text=c"), "value=abc");
+
+    t.0.has_primary = false;
+    has(&t.send(hit), "handled=false");
+    has_not(&t.event("keydown", "key=a mod-ctrl"), "clipboard");
+
+    let mut t = Test::new("default-value=ab purpose=password");
+    has_not(&t.event("keydown", "key=a mod-ctrl"), "clipboard");
+}
+
+#[test]
 fn the_clipboard_is_shared() {
     let mut t = Test::new("default-value=one");
     t.event("keydown", "key=a mod-ctrl");
     let types = "types=\"text/plain;charset=utf-8\"";
     has(
         &t.event("keydown", "key=c mod-ctrl"),
-        &format!("+clipboard copy1 seat=c:s {types}"),
+        &format!("+clipboard copy2 seat=c:s {types}"),
     );
     has(
-        &t.send("?paste 7 text:copy1 type=text/plain"),
+        &t.send("?paste 7 text:copy2 type=text/plain"),
         ".paste 7 text=one",
     );
     // Someone else copies something. What was selected last isn't the same.
     has_not(
         &t.send(&format!("+clipboard x:a seat=c:s {types} primary")),
-        "-clipboard",
+        "-clipboard copy2",
     );
     has(
         &t.send(&format!("+clipboard x:c seat=c:s {types}")),
-        "-clipboard copy1",
+        "-clipboard copy2",
     );
     let out = t.event("keydown", "key=v mod-ctrl");
     has(&out, "?paste 0 x:c type=\"text/plain;charset=utf-8\"");

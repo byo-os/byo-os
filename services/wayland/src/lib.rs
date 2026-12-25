@@ -287,7 +287,8 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         Some(at) => args.split_off(at).split_off(1),
         None => Vec::new(),
     };
-    let mut args = args.into_iter();
+    let has_primary = !args.iter().any(|a| a == "--no-primary");
+    let mut args = args.into_iter().filter(|a| !a.starts_with("--"));
     let socket = args.next().unwrap_or(SOCKET.to_owned());
     let x11_display = args.next().map(|d| d.trim_start_matches(':').parse());
     let mut events: EventLoop<State> = EventLoop::try_new()?;
@@ -299,6 +300,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         Out::new(io::stdout()),
         display.handle(),
         handle.clone(),
+        has_primary,
     );
 
     // Only there to know how large the screen is.
@@ -349,6 +351,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         state.update_x11_sizes();
         state.update_xdnd();
         state.flush_x11();
+        state.check_clipboards();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");
         }

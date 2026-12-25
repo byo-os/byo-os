@@ -6,9 +6,12 @@
 //! from another Wayland app. The X11 app still gets the pointer's events, as it needs them.
 
 use std::collections::VecDeque;
+use std::io::Write as _;
 use std::os::fd::OwnedFd;
 use std::time::{Duration, Instant};
 
+use byo::memory::Stash;
+use byo::mime::with_names;
 use smithay::reexports::wayland_server::protocol::wl_data_device::WlDataDevice;
 use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
 use smithay::reexports::wayland_server::protocol::wl_data_offer::{self, WlDataOffer};
@@ -22,7 +25,7 @@ use x11rb::protocol::xproto::{
     StackMode,
 };
 
-use crate::clipboard::{best_kind, is_name, with_text_names, write_all};
+use crate::clipboard::{best_kind, is_name, write_all};
 use crate::input::millis;
 use crate::state::State;
 use crate::xdnd::{MAX_SIZE, Xdnd};
@@ -58,11 +61,27 @@ pub struct Wanted {
     selection: u32,
     kind: u32,
     file: OwnedFd,
-    data: Vec<u8>,
+    data: Option<Stash>,
     /// It is too large to come at once.
     is_in_parts: bool,
     /// When something came the last time.
     since: Instant,
+}
+
+impl Wanted {
+    /// Returns whether there was space for it. A part of it would be worse than nothing.
+    fn add(&mut self, data: &[u8]) -> bool {
+        let stash = match self.data.take() {
+            Some(stash) => Ok(stash),
+            None => Stash::new(),
+        };
+        let result = stash.and_then(|mut s| s.write_all(data).map(|()| s));
+        if let Err(e) = &result {
+            tracing::warn!("can't paste from an X11 app: {e}");
+        }
+        self.data = result.ok();
+        self.data.is_some()
+    }
 }
 
 /// An app that doesn't answer shouldn't keep others from it.
@@ -359,7 +378,7 @@ impl Xdnd {
             selection,
             kind,
             file,
-            data: Vec::new(),
+            data: None,
             is_in_parts: false,
             since: Instant::now(),
         });
@@ -396,8 +415,12 @@ impl Xdnd {
     }
 
     fn next(&mut self) -> Result {
-        if let Some(wanted) = self.wanted.pop_front() {
-            write_all(wanted.file, wanted.data);
+        let wanted = self.wanted.pop_front();
+        if let Some((data, file)) = wanted.and_then(|w| w.data.zip(Some(w.file))) {
+            match data.into_file() {
+                Ok(data) => write_all(file, data),
+                Err(e) => tracing::warn!("can't paste from an X11 app: {e}"),
+            }
         }
         self.ask()
     }
@@ -416,7 +439,7 @@ impl Xdnd {
         if let Some(wanted) = self.wanted.front_mut() {
             wanted.is_in_parts = is_in_parts;
             if !is_in_parts {
-                wanted.data = data;
+                wanted.add(&data);
                 return self.next();
             }
         }
@@ -433,9 +456,8 @@ impl Xdnd {
         let (data, _) = self.take()?;
         let is_last = data.is_empty();
         if let Some(wanted) = self.wanted.front_mut() {
-            wanted.data.extend(data);
             wanted.since = Instant::now();
-            if is_last || wanted.data.len() > MAX_SIZE {
+            if is_last || !wanted.add(&data) {
                 return self.next();
             }
         }
@@ -473,7 +495,7 @@ fn enter(
     });
     let devices = ids.into_iter();
     let devices = devices.filter_map(|id| WlDataDevice::from_id(display, id).ok());
-    let kinds = with_text_names(kinds);
+    let kinds = with_names(kinds);
     devices
         .filter_map(|device| {
             let version = device.version();

@@ -295,15 +295,7 @@ impl State {
                     let seat: Vec<_> = seat.into_iter().collect();
                     self.out.message("focus", &format!("{id}-input"), &seat);
                 }
-                "close" => match self.root(id).map(|r| &r.role) {
-                    Some(Role::Toplevel(window)) => window.send_close(),
-                    Some(Role::X11(window)) => {
-                        if let Err(e) = window.close() {
-                            tracing::warn!("can't close an X11 window: {e}");
-                        }
-                    }
-                    _ => {}
-                },
+                "close" => self.close(id),
                 _ => return false.into(),
             },
             _ => return false.into(),

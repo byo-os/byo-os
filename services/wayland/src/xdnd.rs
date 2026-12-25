@@ -26,7 +26,9 @@ use x11rb::protocol::xproto::{
 use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
-use crate::clipboard::{best_kind, with_text_names};
+use byo::mime::with_names;
+
+use crate::clipboard::best_kind;
 use crate::from_x11::{Incoming, Queue};
 use crate::root::Role;
 use crate::state::State;
@@ -70,6 +72,8 @@ pub struct Xdnd {
     /// To tell drags apart.
     count: u32,
     pub incoming: Option<Incoming>,
+    /// An app has ended that had the clipboard.
+    has_owner_ended: bool,
     /// What Wayland apps want from an X11 app.
     pub wanted: Queue,
     /// When that was dropped, or 0 for now.
@@ -124,6 +128,10 @@ impl Xdnd {
         x11.xfixes_query_version(5, 0)?.reply()?;
         let owner = SelectionEventMask::SET_SELECTION_OWNER;
         x11.xfixes_select_selection_input(window, atoms.XdndSelection, owner)?;
+        // And when an app ends that has the clipboard.
+        let end = SelectionEventMask::SELECTION_WINDOW_DESTROY
+            | SelectionEventMask::SELECTION_CLIENT_CLOSE;
+        x11.xfixes_select_selection_input(window, atoms.CLIPBOARD, end)?;
         x11.flush()?;
         Ok(Self {
             x11,
@@ -132,6 +140,7 @@ impl Xdnd {
             drag: None,
             count: 0,
             incoming: None,
+            has_owner_ended: false,
             wanted: Queue::new(),
             time: 0,
         })
@@ -148,7 +157,7 @@ impl Xdnd {
     ) -> Result<(), Box<dyn std::error::Error>> {
         self.cancel()?;
         let kinds = with_source_metadata(&source, |m| m.mime_types.clone())?;
-        let names = with_text_names(&kinds);
+        let names = with_names(&kinds);
         let atoms: Result<Vec<_>, _> = (names.iter())
             .map(|name| self.x11.intern_atom(false, name.as_bytes()))
             .collect();
@@ -353,6 +362,12 @@ impl Xdnd {
         Ok(())
     }
 
+    /// The window of who has copied something.
+    pub fn clipboard_owner(&self) -> Option<u32> {
+        let owner = self.x11.get_selection_owner(self.atoms.CLIPBOARD);
+        Some(owner.ok()?.reply().ok()?.owner)
+    }
+
     /// Handle what has come from X11. Returns what has to be read. `who` may have started to
     /// drag something in an X11 app.
     pub fn events(
@@ -395,6 +410,9 @@ impl Xdnd {
                 }
                 Event::SelectionNotify(event) => check(self.got(event))?,
                 Event::PropertyNotify(event) => check(self.property_changed(&event))?,
+                Event::XfixesSelectionNotify(event) if event.selection == self.atoms.CLIPBOARD => {
+                    self.has_owner_ended = true;
+                }
                 Event::XfixesSelectionNotify(event) => match who {
                     Some(who) if event.owner != 0 && event.owner != self.window => {
                         check(self.begin(who))?;
@@ -559,6 +577,9 @@ impl State {
         let who = self.who_drags_x11();
         let display = &self.display;
         let result = self.x11.xdnd.as_mut().map(|x| x.events(display, who));
+        if let Some(xdnd) = &mut self.x11.xdnd {
+            self.clipboards.has_x11_ended |= std::mem::take(&mut xdnd.has_owner_ended);
+        }
         self.load_dragged(result);
     }
 
@@ -590,6 +611,10 @@ impl State {
             data.extend_from_slice(&buffer[..count]);
             if count > 0 && data.len() <= MAX_SIZE {
                 return Ok(PostAction::Continue);
+            }
+            if data.len() > MAX_SIZE {
+                // A part of it would be worse than nothing.
+                data.clear();
             }
             if let Some(xdnd) = &mut state.x11.xdnd {
                 let _ = xdnd.loaded(number, atom, std::mem::take(&mut data));

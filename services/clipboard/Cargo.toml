@@ -1,0 +1,10 @@
+[package]
+name = "byo-clipboard"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+base64 = "0.22"
+byo.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

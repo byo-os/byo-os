@@ -15,6 +15,11 @@ command = "byo-controls"
 name = "text"
 command = "byo-text"
 
+# Keeps what was copied if the app that has it ends
+[[process]]
+name = "clipboard"
+command = "byo-clipboard"
+
 [[process]]
 name = "windows"
 command = "byo-windows"

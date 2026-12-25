@@ -681,8 +681,9 @@ See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
 ### Clipboard
 
-Whoever has copied something has a `clipboard` object with the types that there are. Others
-get the data with `?paste`. See
+Whoever has copied something has a `clipboard` object with the MIME types that there are.
+Others get the data with `?paste`, only when they need it, as a `path` to shared memory or a
+file if it is large. If the owner ends, `byo-clipboard` takes over. See
 [`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
 
 ### Wayland and X11 apps

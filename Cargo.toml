@@ -5,6 +5,7 @@ members = [
     "libs/byo-macros",
     "system/compositor",
     "system/orchestrator",
+    "services/clipboard",
     "services/controls",
     "services/text",
     "services/wayland",

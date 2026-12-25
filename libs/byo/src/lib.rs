@@ -11,6 +11,8 @@ pub mod emitter;
 pub mod events;
 pub mod kitty_gfx;
 pub mod lexer;
+pub mod memory;
+pub mod mime;
 pub mod parser;
 pub mod props;
 pub mod protocol;

@@ -89,6 +89,8 @@ pub struct State {
     pub seats: SeatState<State>,
     pub data_device: DataDeviceState,
     pub primary_selection: PrimarySelectionState,
+    /// Whether the middle button pastes what was selected last.
+    pub has_primary: bool,
     pub data_control: DataControlState,
     pub wlr_data_control: WlrDataControlState,
     pub activation: XdgActivationState,
@@ -134,6 +136,7 @@ impl State {
         out: Out,
         display: DisplayHandle,
         handle: LoopHandle<'static, State>,
+        has_primary: bool,
     ) -> Self {
         let d = &display;
         shm::create_global(d);
@@ -171,9 +174,11 @@ impl State {
         );
         output.create_global::<Self>(d);
         use smithay::reexports::wayland_protocols_misc::server_decoration::server::org_kde_kwin_server_decoration_manager::Mode;
-        let primary_selection = PrimarySelectionState::new::<Self>(d);
+        let primary_selection =
+            PrimarySelectionState::new_with_filter::<Self, _>(d, move |_| has_primary);
         let mut state = Self {
             client,
+            has_primary,
             compositor: CompositorState::new_v6::<Self>(d),
             shell: XdgShellState::new::<Self>(d),
             layer_shell: WlrLayerShellState::new_with_filter::<Self, _>(d, is_trusted),
