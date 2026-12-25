@@ -1,0 +1,463 @@
+//! A bar at the top of the screen, with tray icons, what is playing, the time, and
+//! notifications below it. It is an ordinary client that observes the objects of
+//! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
+
+mod draw;
+
+use std::collections::{HashMap, HashSet};
+use std::io::{self, Read, Write};
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use byo::emitter::Emitter;
+use byo::parser::parse;
+use byo::protocol::{Command, EventKind};
+use byo::scanner::{Handler, Scanner};
+use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::{Prop, byo_write};
+
+use draw::{Look, Part};
+
+/// How long notifications are shown that don't say it.
+const TIMEOUT: Duration = Duration::from_secs(6);
+
+/// How far one has to scroll for one step of a wheel, in pixels.
+const STEP: f64 = 30.0;
+
+const OBSERVED: [&str; 7] = [
+    "notification",
+    "action",
+    "tray-item",
+    "menu",
+    "menu-item",
+    "media-player",
+    "appearance",
+];
+
+type Object = ObjectState;
+
+/// The value of a prop, or nothing.
+fn text<'a>(object: &'a Object, name: &str) -> &'a str {
+    match object.props.get(name) {
+        Some(PropValue::Str(value)) => value,
+        _ => "",
+    }
+}
+
+fn is(object: &Object, name: &str) -> bool {
+    object.props.contains_key(name)
+}
+
+fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+/// A notification that is shown by itself, not only in the list.
+#[derive(Debug, Default)]
+struct Popup {
+    /// When its time is over, and how much there is left while someone looks at it.
+    until: Option<Instant>,
+    left: Option<Duration>,
+}
+
+struct Panel<W: Write> {
+    out: W,
+    tree: ObjectTree,
+    /// Numbers for objects, as our own IDs can't have those of others in them. The newest are
+    /// last.
+    numbers: HashMap<String, u32>,
+    last: u32,
+    popups: HashMap<String, Popup>,
+    /// All notifications are shown.
+    is_list_open: bool,
+    /// The item whose menu we asked for, and the submenus that are open in it.
+    menu: Option<String>,
+    submenus: HashSet<String>,
+    /// The next sequence number of each kind of event.
+    seqs: HashMap<String, u64>,
+    scrolled: f64,
+    is_dark: bool,
+    /// What is on the screen: each part with its ID.
+    drawn: Vec<(&'static str, Vec<Part>)>,
+    time: String,
+    /// Where the color scheme is kept.
+    file: Option<PathBuf>,
+}
+
+impl<W: Write> Panel<W> {
+    fn new(out: W, file: Option<PathBuf>) -> Self {
+        let scheme = file.as_ref().and_then(|f| std::fs::read_to_string(f).ok());
+        Self {
+            out,
+            tree: ObjectTree::new(),
+            numbers: HashMap::new(),
+            last: 0,
+            popups: HashMap::new(),
+            is_list_open: false,
+            menu: None,
+            submenus: HashSet::new(),
+            seqs: HashMap::new(),
+            scrolled: 0.0,
+            is_dark: scheme.is_none_or(|s| s.trim() != "light"),
+            drawn: Vec::new(),
+            time: String::new(),
+            file,
+        }
+    }
+
+    fn batch(&mut self, write: impl FnOnce(&mut Emitter<&mut W>) -> io::Result<()>) {
+        let mut em = Emitter::new(&mut self.out);
+        if let Err(e) = em.frame(write) {
+            tracing::error!("can't write to stdout: {e}");
+        }
+    }
+
+    fn start(&mut self) {
+        let scheme = self.scheme();
+        self.batch(|em| {
+            em.observe_many(&OBSERVED)?;
+            em.upsert(
+                "reserve",
+                "space",
+                &[Prop::val("top", draw::HEIGHT.to_string())],
+            )?;
+            em.upsert("appearance", "look", &[Prop::val("color-scheme", scheme)])?;
+            em.raw(draw::FRAME.as_bytes())
+        });
+    }
+
+    fn scheme(&self) -> &'static str {
+        if self.is_dark { "dark" } else { "light" }
+    }
+
+    fn number(&mut self, id: &str) -> u32 {
+        if let Some(number) = self.numbers.get(id) {
+            return *number;
+        }
+        self.last += 1;
+        self.numbers.insert(id.to_owned(), self.last);
+        self.last
+    }
+
+    /// All of a type, in the order in which they came.
+    fn all(&self, kind: &str) -> Vec<&Object> {
+        let mut all = self.tree.objects_of_type(kind);
+        all.sort_by_key(|o| self.numbers.get(&o.id));
+        all
+    }
+
+    /// Tell the owner of an object what someone did with it.
+    fn tell(&mut self, kind: &str, target: &str, seat: Option<&str>, props: &[Prop]) {
+        let seq = self.seqs.entry(kind.to_owned()).or_default();
+        let number = *seq;
+        *seq += 1;
+        let mut props = props.to_vec();
+        props.extend(seat.map(|seat| Prop::val("seat", seat)));
+        self.batch(|em| em.event(kind, number, target, &props));
+    }
+
+    fn update(&mut self, commands: Vec<Command>, now: Instant) {
+        let mut objects = Vec::new();
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    let handled = !matches!(kind, EventKind::Scroll);
+                    let handled = handled.to_string();
+                    let name = kind.as_str().to_owned();
+                    self.batch(|em| byo_write!(em, !ack {&name} {seq} handled={handled}));
+                    self.event(&name, &id, &props, now);
+                }
+                Command::Upsert { .. }
+                | Command::Patch { .. }
+                | Command::Destroy { .. }
+                | Command::Push { .. }
+                | Command::Pop => objects.push(command),
+                _ => {}
+            }
+        }
+        for command in &objects {
+            if let Command::Upsert { kind, id, .. } = command {
+                self.number(id);
+                if kind == "notification" {
+                    self.popups.insert(id.to_string(), Popup::default());
+                }
+            }
+        }
+        self.tree.apply(&objects, str::to_owned, |_, _| ());
+        for (id, popup) in &mut self.popups {
+            if let Some(object) = self.tree.get(id)
+                && popup.until.is_none()
+                && popup.left.is_none()
+            {
+                popup.until = timeout(object).map(|t| now + t);
+            }
+        }
+
+        let tree = &self.tree;
+        self.numbers.retain(|id, _| tree.get(id).is_some());
+        self.popups.retain(|id, _| tree.get(id).is_some());
+        self.submenus.retain(|id| tree.get(id).is_some());
+        self.menu = self.menu.take().filter(|id| tree.get(id).is_some());
+        self.is_list_open &= !tree.objects_of_type("notification").is_empty();
+    }
+
+    /// The object that one of our views is for, such as `note-3`.
+    fn object_of(&self, view: &str) -> Option<String> {
+        let number: u32 = view.rsplit_once('-')?.1.parse().ok()?;
+        let found = self.numbers.iter().find(|(_, n)| **n == number);
+        found.map(|(id, _)| id.clone())
+    }
+
+    fn event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) {
+        // It may be qualified.
+        let view = view.rsplit(':').next().unwrap_or(view);
+        let seat = prop(props, "seat");
+        let button = prop(props, "button").unwrap_or("0");
+        if kind == "pointerdown" && matches!(view, "behind" | "bar") {
+            self.close_menu(seat);
+            self.is_list_open = false;
+            return;
+        }
+        if kind == "click" && button == "0" {
+            match view {
+                "bell" => {
+                    self.is_list_open = !self.is_list_open;
+                    // They have been seen now.
+                    self.popups.clear();
+                    return;
+                }
+                "scheme" => return self.toggle_scheme(),
+                _ => {}
+            }
+        }
+        let Some(id) = self.object_of(view) else {
+            return;
+        };
+        let part = view.split('-').next().unwrap_or(view);
+        match (part, kind, button) {
+            ("note", "pointerenter", _) => {
+                if let Some(popup) = self.popups.get_mut(&id)
+                    && let Some(until) = popup.until.take()
+                {
+                    // It shouldn't go the moment that someone has read it.
+                    let left = until.saturating_duration_since(now);
+                    popup.left = Some(left.max(Duration::from_secs(1)));
+                }
+            }
+            ("note", "pointerleave", _) => {
+                if let Some(popup) = self.popups.get_mut(&id)
+                    && let Some(left) = popup.left.take()
+                {
+                    popup.until = Some(now + left);
+                }
+            }
+            ("note", "click", "0") => {
+                if self.tree.get(&id).is_some_and(|o| is(o, "default")) {
+                    self.tell("activate", &id, seat, &[]);
+                }
+            }
+            ("action", "click", "0") => self.tell("activate", &id, seat, &[]),
+            ("close", "click", "0") => {
+                self.tell("close", &id, seat, &[Prop::val("reason", "dismissed")]);
+            }
+            ("play" | "next" | "previous" | "raise", "click", "0") => {
+                let event = match part {
+                    "play" => "play-pause",
+                    "raise" => "activate",
+                    other => other,
+                };
+                self.tell(event, &id, seat, &[]);
+            }
+            ("tray", "click", "0") => {
+                let is_menu = self.tree.get(&id).is_some_and(|o| is(o, "menu-only"));
+                let was_open = self.menu.as_ref() == Some(&id);
+                self.close_menu(seat);
+                if is_menu && !was_open {
+                    self.open_menu(id, seat);
+                } else if !is_menu {
+                    // Some have nothing but a menu to show then.
+                    self.menu = Some(id.clone());
+                    self.tell("activate", &id, seat, &[]);
+                }
+            }
+            ("tray", "pointerdown", "1") => self.tell("activate-secondary", &id, seat, &[]),
+            ("tray", "pointerdown", "2") => {
+                self.close_menu(seat);
+                self.open_menu(id, seat);
+            }
+            ("tray", "scroll", _) => {
+                let delta = prop(props, "delta-y").and_then(|d| d.parse::<f64>().ok());
+                self.scrolled += delta.unwrap_or(0.0);
+                let steps = (self.scrolled / STEP).trunc();
+                if steps != 0.0 {
+                    self.scrolled -= steps * STEP;
+                    self.tell(
+                        "scroll",
+                        &id,
+                        seat,
+                        &[Prop::val("delta-y", steps.to_string())],
+                    );
+                }
+            }
+            ("item", "click", "0") => {
+                let Some(item) = self.tree.get(&id).filter(|o| !is(o, "disabled")) else {
+                    return;
+                };
+                if !is(item, "submenu") && item.children.is_empty() {
+                    self.tell("activate", &id, seat, &[]);
+                    self.menu = None;
+                    self.submenus.clear();
+                } else if !self.submenus.remove(&id) {
+                    self.submenus.insert(id.clone());
+                    self.tell("open-menu", &id, seat, &[]);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn open_menu(&mut self, id: String, seat: Option<&str>) {
+        self.tell("open-menu", &id, seat, &[]);
+        self.menu = Some(id);
+    }
+
+    fn close_menu(&mut self, seat: Option<&str>) {
+        self.submenus.clear();
+        if let Some(id) = self.menu.take() {
+            self.tell("close-menu", &id, seat, &[]);
+        }
+    }
+
+    fn toggle_scheme(&mut self) {
+        self.is_dark = !self.is_dark;
+        let scheme = self.scheme();
+        let props = [Prop::val("color-scheme", scheme)];
+        self.batch(|em| em.patch("appearance", "look", &props));
+        if let Some(file) = &self.file {
+            let folder = file.parent().map_or(Ok(()), std::fs::create_dir_all);
+            if let Err(e) = folder.and_then(|()| std::fs::write(file, scheme)) {
+                tracing::warn!("can't keep the color scheme in {}: {e}", file.display());
+            }
+        }
+    }
+
+    /// Those whose time is over are only in the list any more, if they are worth it.
+    fn expire(&mut self, now: Instant) {
+        let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
+        let over = self.popups.iter().filter(|(_, p)| is_over(p));
+        let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
+        for id in over {
+            self.popups.remove(&id);
+            if self.tree.get(&id).is_some_and(|o| is(o, "transient")) {
+                self.tell("close", &id, None, &[Prop::val("reason", "expired")]);
+            }
+        }
+    }
+
+    fn next_expiry(&self) -> Option<Instant> {
+        self.popups.values().filter_map(|p| p.until).min()
+    }
+
+    /// Send what is different from what is on the screen.
+    fn draw(&mut self) {
+        let look = Look::new(self.is_dark);
+        let new = draw::all(self, &look);
+        let mut commands = String::new();
+        for (place, parts) in &new {
+            let old = self.drawn.iter().find(|(p, _)| p == place);
+            let old = old.map(|(_, parts)| parts.as_slice()).unwrap_or_default();
+            draw::difference(place, old, parts, &mut commands);
+        }
+        self.drawn = new;
+        if !commands.is_empty() {
+            self.batch(|em| em.raw(commands.as_bytes()));
+        }
+    }
+}
+
+fn timeout(notification: &Object) -> Option<Duration> {
+    match text(notification, "timeout").parse::<u64>() {
+        Ok(0) => None,
+        // Nobody can read anything faster.
+        Ok(ms) => Some(Duration::from_millis(ms.max(1000))),
+        Err(_) if text(notification, "urgency") == "critical" => None,
+        Err(_) => Some(TIMEOUT),
+    }
+}
+
+/// Reads what the orchestrator says.
+struct Input(mpsc::Sender<Vec<Command>>);
+
+impl Handler for Input {
+    fn on_byo(&mut self, payload: &[u8]) {
+        let commands = std::str::from_utf8(payload)
+            .map_err(|e| e.to_string())
+            .and_then(|p| parse(p).map_err(|e| e.to_string()));
+        match commands {
+            // Nobody listens any more if everything ends.
+            Ok(commands) => drop(self.0.send(commands)),
+            Err(e) => tracing::warn!("can't parse: {e}"),
+        }
+    }
+}
+
+fn read(commands: mpsc::Sender<Vec<Command>>) {
+    let mut scanner = Scanner::new();
+    let mut input = Input(commands);
+    let mut buffer = vec![0; 65536];
+    loop {
+        match io::stdin().read(&mut buffer) {
+            Ok(0) => break,
+            Ok(count) => scanner.feed(&buffer[..count], &mut input),
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => {
+                tracing::error!("can't read stdin: {e}");
+                break;
+            }
+        }
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let folder = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
+    let folder = folder.filter(|f| f.is_absolute());
+    let folder = folder.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(".config")));
+    let mut panel = Panel::new(io::stdout(), folder.map(|f| f.join("byo-os/color-scheme")));
+    panel.start();
+
+    let (sender, commands) = mpsc::channel();
+    std::thread::spawn(move || read(sender));
+    loop {
+        let time = jiff::Zoned::now();
+        panel.time = time.strftime("%a %-d %b  %H:%M").to_string();
+        panel.expire(Instant::now());
+        panel.draw();
+        let minute = Duration::from_secs(60 - time.second().clamp(0, 59) as u64);
+        let expiry = panel.next_expiry();
+        let expiry = expiry.map(|e| e.saturating_duration_since(Instant::now()));
+        match commands.recv_timeout(expiry.map_or(minute, |e| e.min(minute))) {
+            Ok(first) => {
+                panel.update(first, Instant::now());
+                // Whatever else there is, too, before it is drawn
+                while let Ok(more) = commands.try_recv() {
+                    panel.update(more, Instant::now());
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

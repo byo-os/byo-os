@@ -1,0 +1,16 @@
+[package]
+name = "byo-dbus"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+base64 = "0.22"
+futures-util = { version = "0.3", default-features = false }
+image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
+resvg = { version = "0.51", default-features = false }
+serde = "1"
+tokio.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+zbus = { version = "6.8", default-features = false, features = ["tokio", "proxy", "service"] }

@@ -32,6 +32,16 @@ name = "wayland"
 command = "cargo run -p byo-wayland"
 # args = ["--", "byo-0", "1", "--", "foot"]
 
+# Notifications, tray icons and so on of apps that use D-Bus
+[[process]]
+name = "dbus"
+command = "cargo run -p byo-dbus"
+
+# Shows them, and the time
+[[process]]
+name = "panel"
+command = "cargo run -p byo-panel"
+
 # Apps launched at startup
 # [[process]]
 # name = "terminal"

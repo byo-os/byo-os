@@ -1,0 +1,4 @@
+[portal]
+DBusName=org.freedesktop.impl.portal.desktop.byo
+Interfaces=org.freedesktop.impl.portal.Settings;
+UseIn=byo

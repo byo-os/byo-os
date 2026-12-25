@@ -41,7 +41,8 @@ Kitty graphics (`G`) commands are routed directly to the compositor,
 out-of-band from the BYO/OS (`B`) protocol. They upload/manage image
 data which the compositor holds as GPU-side resources. BYO/OS commands
 can then reference these resources via props (e.g. as view backgrounds,
-image fills, etc.). The two protocols are complementary: `G` manages
+image fills, etc.). IDs are local to a client. Those that others see in its objects are global,
+and can be used in their own. The two protocols are complementary: `G` manages
 pixel data, `B` manages the object tree that uses it.
 
 The orchestrator keeps uploaded images, up to 256 MB for each client, and sends them again
@@ -689,6 +690,14 @@ file if it is large. If the owner ends, `byo-clipboard` takes over. What someone
 can be dragged. See
 [`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
 
+### Notifications, tray icons and so on
+
+What programs tell the desktop are ordinary objects that others observe: `notification`,
+`tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
+dark. `byo-panel` shows them. `byo-dbus` makes the same objects for programs that use D-Bus. See
+[`services/DESKTOP.md`](services/DESKTOP.md) and
+[`services/dbus/DBUS.md`](services/dbus/DBUS.md).
+
 ### Wayland and X11 apps
 
 `byo-wayland` is a Wayland compositor to its clients, and an ordinary client of the
@@ -716,7 +725,7 @@ like `.move` and `.delete`, which keys are only bound to. See
 ```
 libs/       — Shared libraries (byo escape code lib, multi-language)
 system/     — Core infrastructure (compositor, orchestrator)
-services/   — System daemons (controls, text, windows, Wayland)
+services/   — System daemons (controls, text, windows, clipboard, Wayland, D-Bus)
 apps/       — Userland applications (any language)
 ```
 

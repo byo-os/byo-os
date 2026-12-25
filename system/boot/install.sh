@@ -15,7 +15,7 @@ case $profile in
 esac
 assets/fonts/fetch.sh
 
-for name in orchestrator compositor controls text clipboard windows wayland; do
+for name in orchestrator compositor controls text clipboard windows wayland dbus panel; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -24,5 +24,7 @@ install -Dm644 system/boot/system.toml "$root/usr/share/byo-os/system.toml"
 install -Dm644 system/boot/byo-os.desktop "$root/usr/share/wayland-sessions/byo-os.desktop"
 install -Dm644 system/boot/byo-portals.conf \
   "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
+install -Dm644 services/dbus/byo.portal \
+  "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
 mkdir -p "$root/usr/share/byo-os"
 cp -R assets "$root/usr/share/byo-os/"

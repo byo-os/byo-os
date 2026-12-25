@@ -1,0 +1,176 @@
+# What programs tell the desktop
+
+Notifications, tray icons, menus, what is playing and what everything should look like are
+ordinary objects. Whoever has something to tell makes one, as with the
+[clipboard](../system/compositor/CLIPBOARD.md). A panel, notification center or anything else
+that shows them is a program that observes them. Neither has to know about the other, and
+there can be several of each.
+
+`byo-dbus` makes the same objects for programs that use D-Bus, see
+[`DBUS.md`](dbus/DBUS.md). So a panel shows both alike, and programs for BYO/OS need no D-Bus.
+
+What is here applies to all of them:
+
+- The objects are at the top level, and nothing in them is drawn by the compositor.
+- What people do with an object comes to its owner as an event, with a `seat` if there is
+  one. The owner decides what happens, and answers with `!ack` as usual. So it is the owner
+  that destroys an object after `!close`, for example.
+- Images are `$img(…)` or `$buf(…)`. Observers can use them in their own views as they are.
+- Observers should be able to deal with props and values that they don't know.
+- When an owner ends, its objects are gone.
+
+| Types                         | For                                     | D-Bus               |
+|-------------------------------|-----------------------------------------|---------------------|
+| `notification`, `action`      | [Notifications](#notifications)         | `org.freedesktop.Notifications` |
+| `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
+| `menu`, `menu-item`           | [Menus](#menus)                         | `com.canonical.dbusmenu` |
+| `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
+| `media-player`                | [What is playing](#media-players)       | MPRIS               |
+| `file-dialog`                 | [Choosing files](#file-dialogs)         | not yet             |
+
+There is no type for these, as they exist already:
+
+- `?screenshot` for [pictures of the screen](../system/compositor/BUFFERS.md#screenshots)
+- The prop `keep-awake` of a view, and `?idle`, for
+  [when nobody is there](../system/compositor/INPUT.md)
+
+## Notifications
+
+```
++notification mail app="Mail" icon="$img(1)" summary="Ana" body="Lunch?" timeout=5000 default {
+  +action mail-reply label="Reply"
+  +action mail-delete label="Delete"
+}
+```
+
+| Prop       | Meaning                                                               |
+|------------|-----------------------------------------------------------------------|
+| `summary`  | The title, a single line                                              |
+| `body`     | The rest, as plain text that can have several lines                   |
+| `app`      | The name of the program for people, and `app-id` that for programs    |
+| `icon`     | That of the program or of the kind of message                         |
+| `image`    | What it is about, such as a photo of whoever has written              |
+| `urgency`  | `low`, `normal` or `critical`                                         |
+| `timeout`  | For how long to show it, in milliseconds. 0 is until someone closes it. Without it, that is up to whoever shows it |
+| `progress` | 0 to 100, for something that is going on                              |
+| `category` | Such as `email.arrived` or `device.added`                             |
+| `transient`| It isn't worth keeping in a list of old ones                          |
+| `default`  | Something happens if one clicks on it                                 |
+
+To change it, change the object. Those who show it should show it anew then only if it was
+replaced with `+`.
+
+```
+!activate 0 mail                   someone has clicked on it
+!activate 1 mail-reply             or on an action
+!close 0 mail reason=dismissed     it isn't shown any more: dismissed or expired
+```
+
+Whoever shows it says when its time is over, because it knows whether someone is just
+looking at it. The owner destroys the object then. After `!activate`, it does that, too,
+unless the notification is still of use.
+
+## Tray icons
+
+A program that runs without a window, or has something to say about its state:
+
+```
++tray-item sync app-id=cloud title="Cloud" icon="$img(1)" status=active tooltip="Up to date" has-menu
+```
+
+- `status` is `passive` if it can be hidden, `active`, or `attention`.
+- `menu-only` means that a click opens the menu, too.
+
+```
+!activate 0 sync                   a click
+!activate-secondary 0 sync         with the middle button
+!scroll 0 sync delta-y=1           one step of a wheel, down
+!open-menu 0 sync                  with the right button
+!close-menu 0 sync
+```
+
+After `!open-menu`, the owner puts a `menu` into it, and takes it away after `!close-menu`.
+It should do the same if there is only a menu to show after `!activate`.
+
+## Menus
+
+```
+@tray-item sync {
+  +menu sync-menu {
+    +menu-item sync-now label="Sync now"
+    +menu-item sync-auto label="Automatically" type=checkbox checked
+    +menu-item sync-line type=separator
+    +menu-item sync-more label="More" { +menu-item sync-quit label="Quit" shortcut="Ctrl+Q" }
+  }
+}
+```
+
+- `type` is `separator`, `checkbox` or `radio`, the latter two with `checked` if they are.
+- `disabled` ones are shown, but can't be chosen.
+- `icon` and `shortcut` are only there to be shown.
+- Items in an item are a submenu. If it should be filled only once it is opened, it is empty
+  and has the flag `submenu`, and gets `!open-menu` as well.
+
+`!activate` says that one was chosen. The owner closes the menu.
+
+A `menu` in an `app-window` is its menu bar. Its items are `File`, `Edit` and so on, and a
+panel can show that of the window that is active, or the window daemon in its frame.
+
+## Appearance
+
+```
++appearance look color-scheme=dark accent="#3b82f6"
+```
+
+| Prop             | Meaning                                                |
+|------------------|--------------------------------------------------------|
+| `color-scheme`   | `dark` or `light`. It is dark if nobody says otherwise |
+| `accent`         | A color for what is selected, as `#rrggbb`             |
+| `contrast`       | `high`, for those who need it                          |
+| `reduced-motion` | A flag: nothing should move unless it has to           |
+
+Whoever has the settings makes this object. Programs that draw something observe it. If there
+are several, the one that was made last counts.
+
+## Media players
+
+```
++media-player music app="Music" app-id=org.music title="Song" artist="Ana" album="First"
+  image="$img(2)" status=playing duration=215000 position=1200 can="pause next previous seek"
+```
+
+- `status` is `playing`, `paused` or `stopped`.
+- `duration` and `position` are in milliseconds. The position is the one when it was last
+  sent, which is each time that something changes but the time that goes by. `rate` is how
+  fast it plays, if it isn't 1.
+- `can` is what works: `play`, `pause`, `next`, `previous`, `seek` and `raise`.
+- `volume` is from 0 to 1, if it has its own.
+
+```
+!play 0 music           !pause 0 music        !play-pause 0 music      !stop 0 music
+!next 0 music           !previous 0 music     !seek 0 music position=60000
+!set-volume 0 music volume=0.5
+!activate 0 music                             its window should come to the front
+```
+
+A keyboard has the same keys. Whoever handles them sends the event to the player that was the
+last one to play.
+
+## File dialogs
+
+Not implemented yet. A program that wants a file from someone makes an object, and the
+program that has the dialogs answers with an event. This way, it can also be on another
+machine, or not be allowed to see any other files:
+
+```
++file-dialog open mode=open title="Open a picture" parent=editor multiple
+  filters="Pictures:*.png *.jpg;All:*"
+!select 0 open paths="/home/ana/a.png\n/home/ana/b.png" filter=Pictures
+!close 0 open
+```
+
+- `mode` is `open`, `save` or `folder`. `name` and `folder` are what to suggest.
+- `parent` is the window that waits for it.
+- `!select` has the paths, one per line, and `!close` means that nothing was chosen. The
+  program destroys the object after either.
+- Whoever shows the dialog claims `file-dialog`, so there is only one.

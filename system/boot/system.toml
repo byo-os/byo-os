@@ -30,3 +30,13 @@ command = "byo-windows"
 name = "wayland"
 command = "byo-wayland"
 args = ["byo-0", "1"]
+
+# Notifications, tray icons and so on of apps that use D-Bus. It ends if there is none.
+[[process]]
+name = "dbus"
+command = "byo-dbus"
+
+# Shows them, and the time
+[[process]]
+name = "panel"
+command = "byo-panel"
