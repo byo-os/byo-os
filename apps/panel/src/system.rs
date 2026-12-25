@@ -81,10 +81,20 @@ pub fn items() -> String {
 #[derive(Debug, Clone, PartialEq)]
 struct Program {
     name: String,
-    /// What ends it: the number of a process, or the name of one of the orchestrator
-    pid: Option<u32>,
-    process: String,
+    /// The `application` object. Whoever has that knows how to end it.
+    app: Option<String>,
+    /// What ends it otherwise: numbers of processes, or the names of those of the orchestrator
+    processes: Vec<(Option<u32>, String)>,
     is_hanging: bool,
+}
+
+impl Program {
+    fn is(&self, other: &Self) -> bool {
+        match (&self.app, &other.app) {
+            (None, None) => self.processes.iter().any(|p| other.processes.contains(p)),
+            (own, app) => own == app,
+        }
+    }
 }
 
 #[derive(Default)]
@@ -113,7 +123,7 @@ impl<W: std::io::Write> Panel<W> {
                 let End(_, question, more, button, _) = &ENDS[i];
                 self.system.asked = Some(i);
                 let commands = format!(
-                    "+app-window ask title={button} width=400 height=150 resizable=false {{
+                    "+app-window ask unlisted title={button} width=400 height=150 resizable=false {{
                         +view ask-body {BODY} {{
                             +text ask-q content={} class=\"text-base font-semibold text-fg\"
                             +text ask-m content={} class=\"text-sm text-fg-muted\"
@@ -142,9 +152,13 @@ impl<W: std::io::Write> Panel<W> {
     }
 
     fn request(&mut self, kind: &str, props: &[Prop]) {
+        self.ask(kind, "orchestrator:session", props);
+    }
+
+    fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) {
         let seq = self.requests;
         self.requests += 1;
-        self.batch(|em| em.request(kind, seq, "orchestrator:session", props));
+        self.batch(|em| em.request(kind, seq, target, props));
     }
 
     /// Something that doesn't use the protocol
@@ -157,6 +171,16 @@ impl<W: std::io::Write> Panel<W> {
 
     /// The window that is there already, or else a new one
     fn show_preferences(&mut self, page: &str, seat: Option<&str>) {
+        let apps = self.tree.objects_of_type("application");
+        let app = apps
+            .iter()
+            .find(|a| text(a, "app-id") == "org.byo.Preferences");
+        if let Some(app) = app.map(|a| a.id.clone()) {
+            let about = (page == "about").then(|| Prop::val("action", "about"));
+            let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
+            let props: Vec<Prop> = about.into_iter().chain(seat).collect();
+            return self.ask("launch", &app, &props);
+        }
         let windows = self.tree.objects_of_type("window-info");
         let mut targets = windows.iter().map(|w| text(w, "window"));
         let is_it = |w: &str| {
@@ -191,38 +215,58 @@ impl<W: std::io::Write> Panel<W> {
             if !is_app || is(window, "parent") || text(window, "title").is_empty() {
                 continue;
             }
+            let app = self.app_of(window);
+            let name = app.map(|a| text(a, "name")).filter(|n| !n.is_empty());
+            let pid = text(window, "pid").parse().ok().filter(|p| *p > 1);
             let program = Program {
-                name: self.name_of(window),
-                pid: text(window, "pid").parse().ok().filter(|p| *p > 1),
+                name: name.unwrap_or(text(window, "title")).to_owned(),
+                app: app.map(|a| a.id.clone()),
                 is_hanging: hanging.contains(&process.as_str()),
-                process,
+                processes: vec![(pid, process)],
             };
-            let is_same = |p: &Program| (p.pid, &p.process) == (program.pid, &program.process);
-            if !all.iter().any(is_same) {
-                all.push(program);
+            match all.iter_mut().find(|p| p.is(&program)) {
+                Some(same) => {
+                    same.is_hanging |= program.is_hanging;
+                    let new = program.processes.into_iter();
+                    let new: Vec<_> = new.filter(|p| !same.processes.contains(p)).collect();
+                    same.processes.extend(new);
+                }
+                None => all.push(program),
+            }
+        }
+        // Those without windows
+        for app in self.tree.objects_of_type("application") {
+            let is_there = all.iter().any(|p| p.app.as_ref() == Some(&app.id));
+            if is(app, "running") && !is(app, "hidden") && !is_there {
+                all.push(Program {
+                    name: text(app, "name").to_owned(),
+                    app: Some(app.id.clone()),
+                    processes: Vec::new(),
+                    is_hanging: false,
+                });
             }
         }
         all.sort_by_key(|p| (!p.is_hanging, p.name.to_lowercase()));
         all
     }
 
-    /// What the app is called, or else what its window is
-    fn name_of(&self, window: &Object) -> String {
-        let id = text(window, "app-id").to_lowercase();
-        let apps = self.tree.objects_of_type("application");
-        let app = apps.into_iter().find(|a| {
-            let name = text(a, "app-id").to_lowercase();
-            !id.is_empty() && (name == id || name.rsplit('.').next() == Some(&id))
+    /// The app that a window belongs to
+    fn app_of(&self, window: &Object) -> Option<&Object> {
+        let id = text(window, "app-id");
+        let apps = self.tree.objects_of_type("application").into_iter();
+        let ranked = apps.filter_map(|a| {
+            let rank = byo_kit::apps::rank(id, text(a, "app-id"), &a.id)?;
+            Some((rank, is(a, "hidden"), a))
         });
-        let name = app.map(|a| text(a, "name")).filter(|n| !n.is_empty());
-        name.unwrap_or(text(window, "title")).to_owned()
+        let best = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
+        best.map(|(.., app)| app)
     }
 
     fn open_programs(&mut self, seat: Option<&str>) {
         self.system.programs = Some(Vec::new());
         self.system.chosen = None;
         let commands = format!(
-            "+app-window force title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
+            "+app-window force unlisted title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
                         content=\"If an app doesn’t respond, choose it and force it to quit.\"
@@ -247,8 +291,7 @@ impl<W: std::io::Write> Panel<W> {
             return;
         }
         let chosen = self.system.chosen.take().and_then(|i| old.get(i));
-        let same = |p: &Program, c: &Program| (p.pid, &p.process) == (c.pid, &c.process);
-        let chosen = chosen.and_then(|c| new.iter().position(|p| same(p, c)));
+        let chosen = chosen.and_then(|c| new.iter().position(|p| p.is(c)));
         self.system.chosen = chosen;
         let gone = old.len();
         let mut out = String::new();
@@ -286,12 +329,18 @@ impl<W: std::io::Write> Panel<W> {
         let Some(program) = programs.zip(self.system.chosen).and_then(|(p, i)| p.get(i)) else {
             return;
         };
-        match (program.pid, program.process.clone()) {
-            // Apps of Wayland and X11, which the orchestrator doesn't know
-            (Some(pid), _) => self.run(&format!("kill -9 {pid}")),
-            (None, process) => {
-                let props = [Prop::val("process", process), Prop::flag("force")];
-                self.request("end", &props);
+        let program = program.clone();
+        if let Some(app) = program.app {
+            return self.ask("quit", &app, &[Prop::flag("force")]);
+        }
+        for (pid, process) in program.processes {
+            match pid {
+                // Apps of Wayland and X11, which the orchestrator doesn't know
+                Some(pid) => self.run(&format!("kill -9 {pid}")),
+                None => {
+                    let props = [Prop::val("process", process), Prop::flag("force")];
+                    self.request("end", &props);
+                }
             }
         }
     }

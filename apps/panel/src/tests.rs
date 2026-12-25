@@ -180,6 +180,22 @@ fn forcing_apps_to_quit() {
     );
     let out = feed("!keydown 0 force-body key=ArrowDown !keydown 1 force-body key=Enter");
     assert!(out.contains("process=orchestrator:app-n force"), "{out}");
+    // Apps are there once, also without windows.
+    let out = feed(
+        "-window-info w:1
+         +application a:x name=Xylo app-id=org.x.Xylo running +application a:y name=Yak running
+         +window-info w:4 window=wayland:w4 app-id=xylo title=A pid=80
+         +window-info w:5 window=wayland:w5 app-id=xylo title=B pid=81",
+    );
+    assert!(
+        out.contains("content=Xylo") && out.contains("content=Yak"),
+        "{out}"
+    );
+    let out = feed("!click 2 app0 !click 3 force-do");
+    assert!(out.contains("a:x force") && !out.contains("kill"), "{out}");
+    feed("+application a:p app-id=org.byo.Preferences");
+    let out = feed("!activate 5 sys-about");
+    assert!(out.contains("a:p action=about"), "{out}");
 }
 
 #[test]

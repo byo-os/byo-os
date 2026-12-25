@@ -287,6 +287,11 @@ impl<W: Write> Panel<W> {
                 return;
             }
             ("close", "menu") => return self.close_menu(seat),
+            ("activate", "ask" | "force") => {
+                let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
+                let body = format!("{view}-body");
+                return self.batch(|em| em.message("focus", &body, seat.as_slice()));
+            }
             ("activate", "force-key") => return self.choose_system("force", seat),
             _ => {}
         }
