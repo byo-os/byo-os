@@ -17,6 +17,7 @@ use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
 use crate::id::QualifiedId;
+use crate::images::{self, Images, Upload};
 use crate::liveness::{Liveness, PING};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::saved::Saved;
@@ -71,6 +72,13 @@ struct PendingResponse {
     /// When the request was forwarded (for future liveness timeout).
     #[allow(dead_code)]
     forwarded_at: Instant,
+}
+
+/// What `G` observers get.
+#[derive(Clone)]
+enum Graphics {
+    Upload(Arc<Upload>),
+    Other(Arc<Vec<u8>>),
 }
 
 /// Per-client kitty graphics ID translation table.
@@ -140,7 +148,9 @@ pub struct Router {
     uploads: HashMap<ProcessId, Vec<Vec<u8>>>,
     /// Buffered graphics payloads awaiting a `G` observer.
     /// Cleared once the first `G` observer subscribes.
-    pending_graphics: Vec<(ProcessId, String, Vec<u8>)>,
+    pending_graphics: Vec<(ProcessId, String, Graphics)>,
+    /// The images that were uploaded.
+    images: Images,
     saved: Saved,
     pub liveness: Liveness,
     /// Buffered passthrough payloads awaiting a `tty` observer.
@@ -177,6 +187,7 @@ impl Default for Router {
             saved: Saved::default(),
             liveness: Liveness::default(),
             pending_graphics: Vec::new(),
+            images: Images::default(),
             pending_passthrough: Vec::new(),
         }
     }
@@ -418,7 +429,12 @@ impl Router {
             PragmaKind::Observe(types) => {
                 for name in types {
                     tracing::info!("{client} observes type '{name}'");
-                    self.views.entry(from).or_default().observe(name);
+                    let view = self.views.entry(from).or_default();
+                    let is_new = !view.types().contains(name.as_ref());
+                    view.observe(name);
+                    if is_new && name == "G" {
+                        self.send_images(from);
+                    }
                 }
                 return true;
             }
@@ -1065,6 +1081,13 @@ impl Router {
 
     /// Handle a graphics payload — remap image IDs and forward to `G` observers.
     fn handle_graphics(&mut self, from: ProcessId, raw: Vec<u8>) {
+        let is_observer = (self.views.get(&from)).is_some_and(|v| v.types().contains("G"));
+        if is_observer && let Some(again) = self.images.answer(from, &raw) {
+            for (upload, again) in again {
+                self.send_upload(from, &upload, again);
+            }
+            return;
+        }
         let Some(RouterMsg::Graphics { raw, .. }) =
             self.hold_back(from, RouterMsg::Graphics { from, raw })
         else {
@@ -1090,9 +1113,23 @@ impl Router {
                 .get(&from)
                 .map_or(Vec::new(), GraphicsIdMap::ids);
             for id in ids {
-                self.forward_graphics(from, format!("a=d,d={delete},i={id},q=2").into_bytes());
+                let payload = format!("a=d,d={delete},i={id},q=2").into_bytes();
+                if let Some(command) = images::command(&payload) {
+                    self.images.delete(&command);
+                }
+                self.forward_graphics(from, payload);
             }
             return;
+        }
+
+        let command = images::command(&payload);
+        if let Some(command) = &command {
+            if images::is_reference(command) {
+                // Whoever gets it can perhaps open more than the client.
+                tracing::warn!("images can only be sent directly (pid={})", from.0);
+                return;
+            }
+            self.images.delete(command);
         }
 
         // Observers get the parts of an upload together: later ones don't say
@@ -1100,6 +1137,7 @@ impl Router {
         let more = match control_value(&payload, "m") {
             Some("1") => true,
             Some(_) => false,
+            None if command.as_ref().is_some_and(images::is_upload) => false,
             None => {
                 // Not part of an upload.
                 return self.forward_graphics(from, payload);
@@ -1123,7 +1161,14 @@ impl Router {
             tracing::warn!("discarding oversized image upload from pid={}", from.0);
             self.uploads.remove(&from);
         } else if !more {
-            for part in self.uploads.remove(&from).unwrap_or_default() {
+            let parts = self.uploads.remove(&from).unwrap_or_default();
+            let first = images::command(&parts[0]).filter(images::is_upload);
+            if let Some(id) = first.and_then(|c| c.image_id) {
+                let upload = self.images.add(from, id, parts);
+                let target = self.passthrough_target(from);
+                return self.forward_graphics_to(from, target, Graphics::Upload(upload));
+            }
+            for part in parts {
                 self.forward_graphics(from, part);
             }
         }
@@ -1131,23 +1176,45 @@ impl Router {
 
     fn forward_graphics(&mut self, from: ProcessId, payload: Vec<u8>) {
         let target = self.passthrough_target(from);
-        self.forward_graphics_to(from, target, payload);
+        self.forward_graphics_to(from, target, Graphics::Other(Arc::new(payload)));
     }
 
     /// Send graphics to the `G` observers. Images are shown in the tty that the
     /// client's passthrough goes to.
-    fn forward_graphics_to(&mut self, from: ProcessId, target: String, payload: Vec<u8>) {
+    fn forward_graphics_to(&mut self, from: ProcessId, target: String, graphics: Graphics) {
         let observers = self.observers_of("G");
         if observers.is_empty() {
             // No G observer yet — buffer for replay when one subscribes.
-            self.pending_graphics.push((from, target, payload));
+            self.pending_graphics.push((from, target, graphics));
             return;
         }
-        let payload = Arc::new(payload);
         for pid in observers {
             if pid != from {
                 self.switch_target(pid, &target);
-                self.send_to(pid, WriteMsg::Graphics(Arc::clone(&payload)));
+                match &graphics {
+                    Graphics::Upload(upload) => self.send_upload(pid, upload, false),
+                    Graphics::Other(payload) => {
+                        self.send_to(pid, WriteMsg::Graphics(Arc::clone(payload)));
+                    }
+                }
+            }
+        }
+    }
+
+    fn send_upload(&mut self, to: ProcessId, upload: &Arc<Upload>, again: bool) {
+        for payload in self.images.payloads(to, upload, again) {
+            self.send_to(to, WriteMsg::Graphics(payload));
+        }
+    }
+
+    /// Send all images to an observer that is new, except those that are still pending.
+    fn send_images(&mut self, to: ProcessId) {
+        for upload in self.images.for_new(to) {
+            let is_pending = self.pending_graphics.iter().any(
+                |(.., graphics)| matches!(graphics, Graphics::Upload(u) if Arc::ptr_eq(u, &upload)),
+            );
+            if !is_pending {
+                self.send_upload(to, &upload, true);
             }
         }
     }
@@ -1358,6 +1425,7 @@ impl Router {
 
         // Delete all images owned by this process.
         self.uploads.remove(&process);
+        self.images.remove_process(process);
         self.pending_graphics.retain(|(pid, ..)| *pid != process);
         if let Some(map) = self.graphics_maps.remove(&process)
             && !self.observers_of("G").is_empty()

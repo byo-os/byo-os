@@ -474,3 +474,125 @@ async fn buffers_are_those_of_the_client() {
         "{out}"
     );
 }
+
+/// All payloads that a process has got since.
+fn all_graphics(
+    rx: &mut byo_orchestrator::channel::TrackedUnboundedReceiver<WriteMsg>,
+) -> Vec<String> {
+    let mut all = Vec::new();
+    while let Ok(message) = rx.try_recv() {
+        if let WriteMsg::Graphics(raw) = message {
+            all.push(String::from_utf8((*raw).clone()).unwrap());
+        }
+    }
+    all
+}
+
+/// A compositor that starts again gets the images that are still there, but doesn't put
+/// them into a tty once more.
+#[tokio::test]
+async fn images_survive_the_compositor() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (app, mut _app_rx) = mock_process(2, "app");
+    let (other, mut _other_rx) = mock_process(3, "other");
+    router.add_process(compositor);
+    router.add_process(app);
+    router.add_process(other);
+    send_byo(&mut router, pid(1), "#observe G").await;
+    send_graphics(&mut router, pid(2), b"a=T,f=100,i=1,m=1;AAAA").await;
+    send_graphics(&mut router, pid(2), b"m=0;BBBB").await;
+    send_graphics(&mut router, pid(2), b"f=100,i=2;CCCC").await;
+    send_graphics(&mut router, pid(2), b"a=t,f=100,i=3;DDDD").await;
+    send_graphics(&mut router, pid(2), b"a=t,f=100,i=4;EEEE").await;
+    send_graphics(&mut router, pid(3), b"a=t,f=100,i=1;FFFF").await;
+    send_graphics(&mut router, pid(2), b"a=d,d=I,i=3").await;
+    // This only takes it out of the tty.
+    send_graphics(&mut router, pid(2), b"a=d,d=i,i=2").await;
+    let sent = all_graphics(&mut compositor_rx);
+    assert_eq!(sent.len(), 8);
+
+    router
+        .handle(RouterMsg::Disconnected { process: pid(1) })
+        .await;
+    router
+        .handle(RouterMsg::Disconnected { process: pid(3) })
+        .await;
+    send_graphics(&mut router, pid(2), b"a=T,f=100,i=5;GGGG").await;
+    let (compositor, mut compositor_rx) = mock_process(4, "compositor");
+    router.add_process(compositor);
+    send_byo(&mut router, pid(4), "#observe view #observe G").await;
+    let again = all_graphics(&mut compositor_rx);
+    let data: Vec<_> = again.iter().map(|p| p.split_once(';').unwrap().1).collect();
+    assert_eq!(data, ["AAAA", "BBBB", "CCCC", "EEEE", "GGGG"]);
+    assert_eq!(
+        extract_image_id(again[0].as_bytes()),
+        extract_image_id(sent[0].as_bytes())
+    );
+    assert!(again[0].contains("a=t") && again[2].contains("a=t"));
+    assert!(again[4].contains("a=T"), "it wasn't shown before");
+
+    send_byo(&mut router, pid(4), "#observe G").await;
+    assert_no_message(&mut compositor_rx);
+}
+
+/// Large images are in shared memory, unless the compositor can't open that.
+#[cfg(target_os = "linux")]
+#[tokio::test]
+async fn large_images_are_shared() {
+    let mut router = Router::new();
+    let (near, mut near_rx) = mock_process(1, "near");
+    let (far, mut far_rx) = mock_process(2, "far");
+    let (app, mut app_rx) = mock_process(3, "app");
+    router.add_process(near);
+    router.add_process(far);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe G").await;
+    send_byo(&mut router, pid(2), "#observe G").await;
+    let data = "QUJD".repeat(50_000);
+    let image = |id: u32| format!("a=T,f=100,i={id};{data}").into_bytes();
+    send_graphics(&mut router, pid(3), &image(1)).await;
+    send_graphics(&mut router, pid(3), &image(2)).await;
+
+    let near = all_graphics(&mut near_rx);
+    let far = all_graphics(&mut far_rx);
+    assert_eq!(near, far);
+    assert!(
+        near[0].contains("t=f") && near[0].len() < 200,
+        "{}",
+        near[0]
+    );
+    let ids: Vec<_> = near
+        .iter()
+        .map(|p| extract_image_id(p.as_bytes()).unwrap())
+        .collect();
+
+    // One of them reads both, even though the app has deleted the first one.
+    send_graphics(&mut router, pid(3), b"a=d,d=I,i=1").await;
+    for id in &ids {
+        send_graphics(&mut router, pid(1), format!("i={id};OK").as_bytes()).await;
+    }
+    assert_eq!(all_graphics(&mut near_rx).len(), 1);
+
+    let error = format!("i={};EBADF: No such file", ids[0]);
+    send_graphics(&mut router, pid(2), error.as_bytes()).await;
+    let error = format!("i={};EBADF: No such file", ids[1]);
+    send_graphics(&mut router, pid(2), error.as_bytes()).await;
+    let sent = all_graphics(&mut far_rx);
+    assert_eq!(sent.len(), 2, "the deletion and the second image");
+    assert!(sent[1].contains("a=T") && sent[1].ends_with(&data));
+    send_graphics(&mut router, pid(3), &image(3)).await;
+    assert!(all_graphics(&mut far_rx)[0].ends_with(&data));
+    assert!(all_graphics(&mut near_rx)[0].contains("t=f"));
+    assert_no_message(&mut app_rx);
+
+    // An app can't make the compositor read a file.
+    for payload in [
+        "a=t,t=f,i=9;L2V0Yw==",
+        "a=t,t=d,t=f,i=9;L2V0Yw==",
+        "a=q,t=s,i=9;eA==",
+    ] {
+        send_graphics(&mut router, pid(3), payload.as_bytes()).await;
+    }
+    assert_no_message(&mut near_rx);
+}

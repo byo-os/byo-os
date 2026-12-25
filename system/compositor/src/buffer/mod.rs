@@ -11,7 +11,7 @@ mod gpu;
 #[cfg(not(target_os = "linux"))]
 #[path = "no_gpu.rs"]
 mod gpu;
-mod memory;
+pub mod memory;
 pub mod render;
 
 use bevy::asset::RenderAssetUsages;

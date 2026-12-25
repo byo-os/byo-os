@@ -40,6 +40,16 @@ impl Source {
         }
     }
 
+    /// All of it, unless it is more than `limit`.
+    pub fn read_all(&self, limit: u64) -> io::Result<Vec<u8>> {
+        if self.size > limit {
+            return Err(io::Error::other("too large"));
+        }
+        let mut data = vec![0; self.size as usize];
+        self.read(0, &mut data)?;
+        Ok(data)
+    }
+
     pub fn read(&self, offset: u64, into: &mut [u8]) -> io::Result<()> {
         self.check(offset, into.len() as u64)?;
         // This isn't mapped, because access to what has been cut off in the meantime

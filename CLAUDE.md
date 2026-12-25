@@ -44,6 +44,12 @@ can then reference these resources via props (e.g. as view backgrounds,
 image fills, etc.). The two protocols are complementary: `G` manages
 pixel data, `B` manages the object tree that uses it.
 
+The orchestrator keeps uploaded images, up to 256 MB for each client, and sends them again
+to a compositor that restarts or joins late (`images.rs`). Large ones are in shared memory:
+`G` observers get the path of a file (`t=f`) and have to answer each with `i=<id>;OK` or an
+error. If one can't open them (`EBADF`), as it runs on another machine, it gets the data
+instead. Clients can only send the data itself.
+
 Multiple commands can be batched inside a single APC sequence.
 Whitespace and newlines between commands are ignored, allowing
 readable indentation.
@@ -450,9 +456,9 @@ equivalent of a single `+` with the final props. This enables:
 4. Daemon re-expands everything, compositor gets fresh subtrees
 
 The orchestrator starts processes that crash again (`supervisor.rs`), waiting longer
-each time. `restart` and `essential` in `system.toml` change that. Uploaded images and
-the past output of ttys aren't part of the state, so a compositor that restarts
-doesn't get them again.
+each time. `restart` and `essential` in `system.toml` change that. The past
+output of ttys isn't part of the state, so a compositor that restarts doesn't get it
+again, nor the images that were put into it.
 
 **Saved state:** What a client knows that nobody else does, such as text
 that was typed but not submitted, would be lost in a crash. It can have

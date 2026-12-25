@@ -637,6 +637,33 @@ fn wide_characters_in_a_tiny_tty() {
     }
 }
 
+/// Large images are in the memory of the orchestrator.
+#[test]
+fn an_image_from_a_file() {
+    use base64::Engine;
+    let mut app = app();
+    let path = std::env::temp_dir().join(format!("byo-image-{}", std::process::id()));
+    std::fs::write(&path, [255; 2 * 3 * 4]).unwrap();
+    let encoded = |path: &std::path::Path| {
+        base64::engine::general_purpose::STANDARD.encode(path.to_str().unwrap())
+    };
+    for (id, path) in [(1, path.as_path()), (2, "/nonexistent".as_ref())] {
+        app.world_mut()
+            .resource_mut::<io::DeferredTtyEvents>()
+            .0
+            .push(io::TtyEvent::KittyGfx {
+                target: "/".into(),
+                payload: format!("a=t,f=32,s=2,v=3,i={id},t=f,q=2;{}", encoded(path)).into(),
+            });
+    }
+    app.update();
+    std::fs::remove_file(&path).unwrap();
+    let store = app.world().resource::<KittyGfxImageStore>();
+    let image = store.get(1).unwrap();
+    assert_eq!((image.width, image.height), (2, 3));
+    assert!(store.get(2).is_none());
+}
+
 #[test]
 fn bad_images() {
     let mut app = app();

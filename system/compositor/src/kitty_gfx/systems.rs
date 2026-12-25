@@ -2,6 +2,7 @@
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
+use bevy::asset::RenderAssetUsages;
 use bevy::image::{Image, ImageFormat, ImageType};
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat};
@@ -10,8 +11,17 @@ use byo::kitty_gfx::{self, Action, Compression, DeleteTarget, Format, Transmissi
 use super::store::{
     DeletePlacementRequest, KittyGfxImage, KittyGfxImageStore, PendingUpload, PlacementRequest,
 };
+use crate::buffer::memory::Memory;
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
+
+/// The largest file that an image can come from.
+const MAX_FILE: u64 = 1024 * 1024 * 1024;
+
+fn read_file(path: &[u8]) -> std::io::Result<Vec<u8>> {
+    let path = std::str::from_utf8(path).map_err(std::io::Error::other)?;
+    Memory::Path(path.to_owned()).open()?.read_all(MAX_FILE)
+}
 
 /// Process a single kitty graphics payload (called per-event from the unified stdin loop).
 pub fn process_single(
@@ -160,22 +170,35 @@ fn handle_transmit(
         )
     };
 
-    // Only direct transmission for now
-    if cmd.transmission != Transmission::Direct {
-        warn!("unsupported transmission {:?}, ignoring", cmd.transmission);
-        if cmd.quiet == 0 {
-            send_error(emitter, id, "ENOTSUP: only direct transmission supported");
-        }
-        return;
-    }
-
     // Base64 decode
-    let raw = match BASE64.decode(&payload) {
+    let data = match BASE64.decode(&payload) {
         Ok(data) => data,
         Err(e) => {
             warn!("base64 decode error: {e}");
             if cmd.quiet < 2 {
                 send_error(emitter, id, &format!("EBADDATA: base64 decode error: {e}"));
+            }
+            return;
+        }
+    };
+    let raw = match cmd.transmission {
+        Transmission::Direct => data,
+        // The orchestrator has it, and also gives it to the next compositor. If we can't
+        // open it, it sends the data instead.
+        Transmission::File => match read_file(&data) {
+            Ok(data) => data,
+            Err(e) => {
+                warn!("can't read image id={id}: {e}");
+                if cmd.quiet < 2 {
+                    send_error(emitter, id, &format!("EBADF: {e}"));
+                }
+                return;
+            }
+        },
+        other => {
+            warn!("unsupported transmission {other:?}, ignoring");
+            if cmd.quiet < 2 {
+                send_error(emitter, id, "ENOTSUP: unsupported transmission medium");
             }
             return;
         }
@@ -186,7 +209,7 @@ fn handle_transmit(
         Compression::Zlib => {
             warn!("zlib not yet supported, ignoring");
             if cmd.quiet < 2 {
-                send_error(emitter, id, "ENOTSUP: zlib compression not yet supported");
+                send_error(emitter, id, "EINVAL: zlib compression not yet supported");
             }
             return;
         }
@@ -201,7 +224,7 @@ fn handle_transmit(
             default(),
             true,
             default(),
-            default(),
+            RenderAssetUsages::RENDER_WORLD,
         ) {
             Ok(img) => img,
             Err(e) => {
@@ -239,7 +262,7 @@ fn handle_transmit(
                 TextureDimension::D2,
                 raw,
                 TextureFormat::Rgba8UnormSrgb,
-                default(),
+                RenderAssetUsages::RENDER_WORLD,
             )
         }
         Format::Rgb => {
@@ -275,7 +298,7 @@ fn handle_transmit(
                 TextureDimension::D2,
                 rgba,
                 TextureFormat::Rgba8UnormSrgb,
-                default(),
+                RenderAssetUsages::RENDER_WORLD,
             )
         }
     };
