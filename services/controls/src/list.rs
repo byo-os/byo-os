@@ -624,11 +624,15 @@ impl Lists {
         Emitter::new(out).frame(|em| em.message("scroll-to", &viewport, &props))
     }
 
-    /// `.select` and `.reveal`
+    /// `.select`, `.reveal` and `.focus`
     pub fn message(&mut self, out: Out, kind: &str, id: &str, props: &[Prop]) -> io::Result<()> {
         let Some(list) = self.lists.get_mut(id) else {
             return Ok(());
         };
+        if kind == "focus" {
+            let root = format!("{}-root", list.prefix);
+            return Emitter::new(out).frame(|em| em.message("focus", &root, props));
+        }
         let index = match kind {
             "select" => {
                 list.select(text(props, "selected"));

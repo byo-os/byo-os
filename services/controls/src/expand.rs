@@ -388,11 +388,17 @@ fn scrollbar_thumb_bg(state: &ControlState, style: &str) -> &'static str {
         thumb_hover,
         track_hover,
         fade_visible,
+        content_size,
+        viewport_size,
         ..
     } = &state.kind_state
     else {
         return "bg-white/0";
     };
+    // There is nothing to scroll.
+    if content_size <= viewport_size {
+        return "bg-white/0";
+    }
     match style {
         "classic" => {
             if *thumb_pressed {

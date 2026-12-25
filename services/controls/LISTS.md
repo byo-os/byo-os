@@ -50,7 +50,7 @@ it was last asked for. Changing `count` is enough for the list to ask if there a
 ## Messages
 
 `.select files selected=7` selects, and scrolls there if it can't be seen. No `!select` comes
-back. `.reveal files index=7` only scrolls.
+back. `.reveal files index=7` only scrolls. `.focus files` works as for views.
 
 ## Input
 

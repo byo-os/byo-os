@@ -112,7 +112,7 @@ impl StdinHandler {
                 target,
                 props,
                 ..
-            } if matches!(kind.as_str(), "select" | "reveal") => {
+            } if matches!(kind.as_str(), "select" | "reveal" | "focus") => {
                 self.lists
                     .message(&mut self.stdout, kind.as_str(), &target, &props)?;
             }
@@ -1423,7 +1423,8 @@ fn main() {
                 #claim button, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
-                #handle list-view?select, list-view?reveal, grid-view?select, grid-view?reveal
+                #handle list-view?select, list-view?reveal, list-view?focus
+                #handle grid-view?select, grid-view?reveal, grid-view?focus
             )
         })
         .expect("failed to claim types");
