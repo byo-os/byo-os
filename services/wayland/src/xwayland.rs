@@ -22,6 +22,7 @@ use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 
 use crate::root::Role;
 use crate::state::{State, client_state};
+use crate::x11::Connection;
 
 /// How long to wait before XWayland is started again.
 const RESTART: Duration = Duration::from_secs(1);
@@ -55,6 +56,7 @@ pub struct X11 {
     pub wm: Option<X11Wm>,
     client: Option<Client>,
     pub display: Option<u32>,
+    extra: Option<Connection>,
 }
 
 impl State {
@@ -126,6 +128,9 @@ impl State {
         }
         self.x11.wm = Some(wm);
         self.x11.display = Some(number);
+        self.x11.extra = Connection::new(number)
+            .inspect_err(|e| tracing::warn!("can't connect to Xwayland: {e}"))
+            .ok();
         tracing::info!("X11 apps can use DISPLAY=:{number}");
         self.scale_x11();
         self.share_clipboard_with_x11();
@@ -185,8 +190,13 @@ impl State {
                 window.window_type(),
                 Some(WmWindowType::Splash | WmWindowType::Notification | WmWindowType::Tooltip)
             );
+        let mut title = window.title();
+        if title.is_empty() {
+            let extra = self.x11.extra.as_ref();
+            title = extra.and_then(|x| x.title(window)).unwrap_or_default();
+        }
         let root = self.root(&id).expect("it was found");
-        root.title = window.title();
+        root.title = title;
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
         self.refresh(&id);
@@ -252,6 +262,9 @@ impl XwmHandler for State {
     fn new_override_redirect_window(&mut self, _: XwmId, _: X11Surface) {}
 
     fn map_window_request(&mut self, _: XwmId, window: X11Surface) {
+        if let Some(Err(e)) = self.x11.extra.as_ref().map(|x| x.prepare(&window)) {
+            tracing::warn!("can't prepare an X11 window: {e}");
+        }
         if let Err(e) = window.set_mapped(true) {
             tracing::warn!("can't show an X11 window: {e}");
         }

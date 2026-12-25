@@ -53,7 +53,8 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
 - `timing.rs`, `color.rs`: for video
 - `handlers.rs`: what clients ask for
-- `layer.rs`, `drag.rs`, `clipboard.rs`, `xwayland.rs`
+- `layer.rs`, `drag.rs`, `lock.rs`, `clipboard.rs`, `xwayland.rs`
+- `x11.rs`: what Smithay's window manager for X11 leaves out
 
 ## What is missing
 

@@ -20,6 +20,7 @@ mod shm;
 mod state;
 mod text_input;
 mod timing;
+mod x11;
 mod xwayland;
 
 use std::io::{self, Read};
