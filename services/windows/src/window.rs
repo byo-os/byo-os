@@ -349,7 +349,11 @@ impl Window {
             Mode::Floating => "rounded-t-xl",
             _ => "",
         };
-        format!("relative flex-row items-center justify-center w-full {corners} {look}")
+        // The title is in the middle, unless there is hardly any space next to the buttons.
+        let right = if self.size.w < 300.0 { "pr-3" } else { "pr-18" };
+        format!(
+            "relative flex-row items-center justify-center w-full pl-18 {right} {corners} {look}"
+        )
     }
 
     /// Radius of the corners at the bottom, which the app has to round itself.
@@ -387,8 +391,8 @@ impl Window {
 
     fn title_class(&self) -> &'static str {
         match self.active {
-            true => "text-sm text-zinc-100",
-            false => "text-sm text-zinc-500",
+            true => "text-sm whitespace-nowrap text-zinc-100",
+            false => "text-sm whitespace-nowrap text-zinc-500",
         }
     }
 
@@ -448,7 +452,11 @@ impl Window {
         em.upsert_with("view", &part("bar"), &bar, |em| {
             let (title, class) = (self.title.as_str(), self.title_class());
             let (title_id, buttons) = (part("title"), part("buttons"));
-            byo_write!(em, +text {title_id} content={title} class={class})?;
+            // It isn't below the buttons if there is little space.
+            let clip = part("clip");
+            byo_write!(em, +view {clip} class="min-w-0 overflow-hidden pointer-events-none" {
+                +text {title_id} content={title} class={class}
+            })?;
             let props = [Prop::val("class", "absolute left-3 top-3 flex-row gap-2")];
             em.upsert_with("view", &buttons, &props, |em| {
                 for (button, class) in self.buttons() {

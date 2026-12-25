@@ -533,6 +533,9 @@ impl State {
             }
             Content::of(surface, |c| c.hide(em))
         });
+        // The compositor may be looking at the last picture right now.
+        let surface = surface.clone();
+        self.later(move |_| Content::of(&surface, Content::let_go));
     }
 
     /// `.release`: the compositor has read a picture.

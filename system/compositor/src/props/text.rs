@@ -13,6 +13,7 @@ pub struct TextProps {
     pub color: Option<ByoColor>,
     pub font_size: Option<f32>,
     pub text_align: Option<ByoTextAlign>,
+    pub white_space: Option<ByoWhiteSpace>,
     pub line_height: Option<f32>,
     /// CSS font-family list (e.g. `"Fira Code", monospace`).
     pub font_family: Option<String>,

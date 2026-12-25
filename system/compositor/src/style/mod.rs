@@ -654,6 +654,9 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
     if props.text_align.is_some() {
         r.text_align = props.text_align.clone();
     }
+    if props.white_space.is_some() {
+        r.white_space = props.white_space.clone();
+    }
     if props.line_height.is_some() {
         r.line_height = props.line_height;
     }
@@ -705,6 +708,10 @@ pub fn reconcile_text(
             .text_align
             .as_ref()
             .map_or(Justify::default(), |a| a.to_bevy());
+        layout.linebreak = resolved
+            .white_space
+            .as_ref()
+            .map_or(LineBreak::default(), |w| w.to_bevy());
         *line_height = match resolved.line_height {
             Some(factor) => LineHeight::RelativeToFont(factor.clamp(0.1, 100.0)),
             None => LineHeight::default(),

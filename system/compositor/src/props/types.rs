@@ -407,6 +407,14 @@ byo_enum! {
 }
 
 byo_enum! {
+    /// Whether lines are broken where the text doesn't fit.
+    ByoWhiteSpace => bevy::text::LineBreak {
+        Normal => "normal" => bevy::text::LineBreak::WordBoundary,
+        NoWrap => "nowrap" => bevy::text::LineBreak::NoWrap,
+    }
+}
+
+byo_enum! {
     ByoTextAlign => bevy::text::Justify {
         Left => "left" => bevy::text::Justify::Left,
         Center => "center" => bevy::text::Justify::Center,

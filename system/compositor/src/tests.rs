@@ -730,7 +730,7 @@ fn removed_props_are_reset() {
         &mut app,
         "+view v background-color=red rotate=45 translate-x=10 scale=2
             box-shadow=\"0 0 4px red\" flex-direction=column
-         +text t content=hi color=red font-size=30 text-align=center line-height=2
+         +text t content=hi color=red font-size=30 text-align=center white-space=nowrap line-height=2
          +layer l width=100 height=50 metallic=1 base-color=red order=5 translate-x=9",
     );
     send(&mut app, "+view v +text t +layer l");
@@ -742,6 +742,7 @@ fn removed_props_are_reset() {
     assert_eq!(get::<TextColor>(&app, "t").0, TextColor::default().0);
     assert_eq!(get::<TextFont>(&app, "t").font_size, FontSize::Px(20.0));
     assert_eq!(get::<TextLayout>(&app, "t").justify, default());
+    assert_eq!(get::<TextLayout>(&app, "t").linebreak, default());
 
     let layer = get::<LayerRender>(&app, "l");
     assert_eq!((layer.width, layer.height), (1280, 720));

@@ -52,6 +52,14 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Justified);
             return;
         }
+        "whitespace-normal" => {
+            props.white_space = Some(ByoWhiteSpace::Normal);
+            return;
+        }
+        "whitespace-nowrap" => {
+            props.white_space = Some(ByoWhiteSpace::NoWrap);
+            return;
+        }
         // Font style classes
         "italic" => {
             props.font_style = Some(ByoFontStyle(crate::font::FontStyleRequest::Italic));

@@ -261,6 +261,12 @@ impl Content {
         }
     }
 
+    /// The surface is gone, but something could still have a reference to it.
+    pub fn let_go(&mut self) {
+        self.attached = None;
+        self.release(u64::MAX);
+    }
+
     pub fn buffer_id(&self) -> String {
         format!("s{}", self.number)
     }
