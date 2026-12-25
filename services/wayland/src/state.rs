@@ -53,6 +53,7 @@ use crate::content::{Callbacks, Content};
 use crate::dmabuf::Gpu;
 use crate::input::Person;
 use crate::input_method::{self, InputMethods};
+use crate::menus::{self, MenuBars};
 use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
 use crate::sandbox::is_trusted;
@@ -127,6 +128,7 @@ pub struct State {
     pub clipboards: Clipboards,
     pub taskbars: Taskbars,
     pub captures: Captures,
+    pub menu_bars: MenuBars,
     pub idle: idle::Wishes,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
@@ -148,6 +150,7 @@ impl State {
         input_method::create_global(d);
         toplevel_drag::create_global(d);
         color::create_global(d);
+        menus::create_globals(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
         FractionalScaleManagerState::new::<Self>(d);
@@ -219,6 +222,7 @@ impl State {
             clipboards: Clipboards::default(),
             taskbars: Taskbars::new(&display),
             captures: Captures::default(),
+            menu_bars: MenuBars::default(),
             idle: idle::Wishes::new(),
             frames: HashMap::new(),
             out,
@@ -302,7 +306,13 @@ impl State {
         };
         let id = format!("{letter}{}", self.next_root);
         self.next_root += 1;
-        self.roots.push(Root::new(id, role, surface));
+        let client = surface
+            .client()
+            .filter(|_| matches!(role, Role::Toplevel(_)));
+        let pid = client.and_then(|c| c.get_credentials(&self.display).ok());
+        let mut root = Root::new(id, role, surface);
+        root.pid = pid.map(|c| c.pid);
+        self.roots.push(root);
         self.roots.last_mut().expect("just added")
     }
 
@@ -326,7 +336,12 @@ impl State {
         if !root.was_sent() {
             return;
         }
-        self.out.batch(|em| em.destroy(root.kind(), &root.id));
+        self.out.batch(|em| {
+            if root.has_bus() {
+                em.destroy("window-bus", &root.bus_id())?;
+            }
+            em.destroy(root.kind(), &root.id)
+        });
         root.forget();
     }
 

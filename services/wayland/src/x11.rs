@@ -29,6 +29,12 @@ x11rb::atom_manager! {
         _NET_WM_SYNC_REQUEST,
         _NET_WM_SYNC_REQUEST_COUNTER,
         _XWAYLAND_ALLOW_COMMITS,
+        _GTK_UNIQUE_BUS_NAME,
+        _GTK_MENUBAR_OBJECT_PATH,
+        _GTK_WINDOW_OBJECT_PATH,
+        _GTK_APPLICATION_OBJECT_PATH,
+        _KDE_NET_WM_APPMENU_SERVICE_NAME,
+        _KDE_NET_WM_APPMENU_OBJECT_PATH,
     }
 }
 
@@ -96,6 +102,38 @@ impl Connection {
     /// Becomes readable when there may be something for [`Self::drawn`].
     pub fn fd(&self) -> io::Result<OwnedFd> {
         self.x11.stream().as_fd().try_clone_to_owned()
+    }
+
+    /// Where it has its menus on D-Bus. Others can say that later, with the number of the window.
+    pub fn bus(&self, window: &X11Surface) -> Vec<byo::Prop> {
+        let id = window.window_id();
+        let atoms = &self.atoms;
+        let asked = [
+            ("service", atoms._GTK_UNIQUE_BUS_NAME),
+            ("service", atoms._KDE_NET_WM_APPMENU_SERVICE_NAME),
+            ("menu-bar", atoms._KDE_NET_WM_APPMENU_OBJECT_PATH),
+            ("gtk-menu-bar", atoms._GTK_MENUBAR_OBJECT_PATH),
+            ("gtk-window", atoms._GTK_WINDOW_OBJECT_PATH),
+            ("gtk-app", atoms._GTK_APPLICATION_OBJECT_PATH),
+        ];
+        // All are asked first, to wait only once.
+        let asked = asked.map(|(prop, atom)| {
+            let cookie = self
+                .x11
+                .get_property(false, id, atom, AtomEnum::ANY, 0, 256);
+            (prop, cookie)
+        });
+        let mut found = vec![("x11", id.to_string())];
+        for (prop, cookie) in asked {
+            let reply = cookie.ok().and_then(|c| c.reply().ok());
+            let text = reply.and_then(|r| String::from_utf8(r.value).ok());
+            if let Some(text) = text.filter(|t| !t.is_empty())
+                && !found.iter().any(|(p, _)| *p == prop)
+            {
+                found.push((prop, text));
+            }
+        }
+        crate::menus::props(found.iter().map(|(p, v)| (*p, v.as_str())))
     }
 
     fn supports_sync(&self, window: u32) -> Result<Option<Resize>, ReplyOrIdError> {

@@ -2,12 +2,14 @@
 //! them into the objects of `../DESKTOP.md`. See `DBUS.md`.
 
 mod files;
+mod gtk;
 mod markup;
 mod menu;
 mod notifications;
 mod players;
 mod settings;
 mod tray;
+mod windows;
 
 use std::io::{self, Read};
 
@@ -25,6 +27,7 @@ use notifications::Notifications;
 use players::Players;
 use settings::Settings;
 use tray::Tray;
+use windows::Windows;
 
 /// Something that happened to one of our objects.
 pub struct Event {
@@ -101,6 +104,9 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     let players = Players::new(out.clone());
     let settings = Settings::default();
     let files = Files::new(out.clone());
+    let windows = Windows::new(out.clone(), connection.clone());
+    // Those who show menu bars
+    let mut shown_by = Vec::new();
     // First the objects, so that nobody finds a name without them.
     let server = connection.object_server();
     server
@@ -109,6 +115,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     server.at(tray::PATH, tray.clone()).await?;
     server.at(settings::PATH, settings.clone()).await?;
     server.at(settings::PATH, files.clone()).await?;
+    server.at(windows::PATH, windows.clone()).await?;
     for name in [notifications::NAME, tray::NAME, settings::NAME] {
         claim(&connection, name).await;
     }
@@ -118,7 +125,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             tracing::warn!("can't look for media players: {e}");
         }
     });
-    out.batch(|em| em.observe("appearance"));
+    out.batch(|em| em.observe_many(&["appearance", "menu-bar", "window-bus"]));
 
     let closed = connection.closed();
     tokio::pin!(closed);
@@ -159,9 +166,10 @@ async fn run(connection: Connection) -> zbus::Result<()> {
                     target: target.clone(),
                     props,
                 };
-                match target.starts_with('t') {
-                    true => tray.event(&target, event),
-                    false => players.event(&target, event),
+                match target.chars().next() {
+                    Some('t') => tray.event(&target, event),
+                    Some('b') => windows.event(&target, event),
+                    _ => players.event(&target, event),
                 }
             }
             Command::Upsert { kind, id, props } if kind == "appearance" => {
@@ -172,6 +180,24 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
                 settings.change(&connection, &id, None, false).await;
+            }
+            Command::Upsert { kind, id, props } if kind == "window-bus" => {
+                windows.change(&id, Some(&props));
+            }
+            Command::Destroy { kind, id } if kind == "window-bus" => windows.change(&id, None),
+            // Apps don't show their menu bar themselves if there is the registrar.
+            Command::Upsert { kind, id, .. } if kind == "menu-bar" => {
+                if shown_by.is_empty() {
+                    claim(&connection, windows::NAME).await;
+                }
+                shown_by.retain(|s| *s != id);
+                shown_by.push(id);
+            }
+            Command::Destroy { kind, id } if kind == "menu-bar" => {
+                shown_by.retain(|s| *s != id);
+                if shown_by.is_empty() {
+                    let _ = connection.release_name(windows::NAME).await;
+                }
             }
             _ => {}
         }

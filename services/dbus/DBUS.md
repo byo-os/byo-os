@@ -19,6 +19,8 @@ one of these things, it leaves it to that one.
 | `org.freedesktop.Notifications`  | `notification`, `action`   | `src/notifications.rs`      |
 | `org.kde.StatusNotifierWatcher`  | `tray-item`                | `src/tray.rs`               |
 | `com.canonical.dbusmenu`         | `menu`, `menu-item`        | `src/menu.rs`               |
+| `com.canonical.AppMenu.Registrar`, `org.gtk.Menus` | `menu` with a `window` | `src/windows.rs`, `src/gtk.rs` |
+| `org.gtk.Actions`                | `app-actions`              | `src/gtk.rs`                |
 | `org.mpris.MediaPlayer2.*`       | `media-player`             | `src/players.rs`            |
 | `org.freedesktop.impl.portal.Settings` | `appearance`, which it observes | `src/settings.rs`  |
 | `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
@@ -28,14 +30,39 @@ one of these things, it leaves it to that one.
 - Icons are looked up in the usual themes and sent as images. Those with a single color are
   gray, which can be seen on light and dark.
 - Markup in notifications is removed, as the body is plain text.
-- Menus are only read when someone opens them.
+- Menus of tray icons are only read when someone opens them.
+
+## Menu bars
+
+`byo-wayland` has an object for each window that says which program it is from, and where it has
+its menus, if the app says so (`gtk_shell1`, `org_kde_kwin_appmenu`, or properties in X11):
+
+```
++window-bus w3-bus window=w3 pid=1234 service=:1.7 menu-bar=/MenuBar/1
++window-bus w4-bus window=w4 pid=1240 service=:1.8 gtk-menu-bar=/org/x/menus/menubar
+  gtk-app=/org/x gtk-window=/org/x/window/1
+```
+
+`byo-dbus` makes a [menu bar](../DESKTOP.md#menu-bars) of what it finds there. Older versions of
+Qt only tell the registrar, with a number that nobody else knows on Wayland. The program is the
+same then, and if it has several windows, their order.
+
+Apps with GTK say what they can do even if they have no menu bar. Others can use that, such as
+`byo-menus`:
+
+```
++app-actions b4-actions window=w4 names="app.quit win.save" disabled=win.undo checked=win.wrap
+!activate-action 0 b4-actions name=win.save
+```
+
+`checked` has `win.sort::name` for an action with several values, which are the `target` of
+`!activate-action`.
 
 ## What is missing
 
 - Portals for links, printing and so on are those of `xdg-desktop-portal-gtk`.
 - File dialogs aren't tied to the window that opened them, and don't show the extra `choices`
   that a few apps have.
-- Menu bars of windows, `com.canonical.AppMenu.Registrar`
 - Very old tray icons of X11 apps, with XEmbed
 - Sounds, links and inline replies in notifications
 - Icons of menu items, and pictures of songs that are on the web

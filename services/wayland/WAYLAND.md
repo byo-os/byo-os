@@ -34,6 +34,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `zwp_virtual_keyboard_v1` | Types into Wayland apps, and is a `keyboard` for others       |
 | `xdg-toplevel-drag`       | Tabs that are torn off are windows at once, and move with the pointer |
 | `idle-notify`, `idle-inhibit` | `?idle` and `?active`, and the `keep-awake` prop          |
+| `gtk_shell1`, `org_kde_kwin_appmenu` | `window-bus`, which says where the [menu bar](../dbus/DBUS.md#menu-bars) is |
 | Clipboard                 | [`clipboard`](../../system/compositor/CLIPBOARD.md)           |
 
 A window has one `input` view in front of its surfaces that gets all events. The daemon finds
@@ -70,6 +71,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `timing.rs`, `color.rs`: for video
 - `taskbar.rs`: the list of windows, for panels
 - `capture.rs`: screenshots and recordings of the screen
+- `menus.rs`: where windows have their menu bar
 - `sandbox.rs`: apps that may do less, such as those of Flatpak
 - `idle.rs`: apps that want to know whether someone is there
 - `handlers.rs`: what clients ask for

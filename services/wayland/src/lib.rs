@@ -21,6 +21,7 @@ mod input_method;
 mod keys;
 mod layer;
 mod lock;
+mod menus;
 mod out;
 mod relay;
 mod root;
@@ -154,6 +155,12 @@ impl State {
             }
             Command::Upsert { kind, id, props } if kind == "clipboard" && !self.is_own(&id) => {
                 self.offered_by_other(&id, &props);
+            }
+            Command::Upsert { kind, id, .. } if kind == "menu-bar" => {
+                self.menu_bars.change(&id, true);
+            }
+            Command::Destroy { kind, id } if kind == "menu-bar" => {
+                self.menu_bars.change(&id, false);
             }
             Command::Destroy { kind, id } if kind == "clipboard" => {
                 self.withdrawn_by_other(&id);
@@ -330,7 +337,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     // Only there to know how large the screen is.
     state.out.batch(|em| {
         byo_write!(em,
-            #observe clipboard
+            #observe clipboard #observe {"menu-bar"}
             +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
                 order="-1000" events="resize"
         )

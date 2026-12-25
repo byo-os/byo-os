@@ -22,6 +22,7 @@ use smithay::wayland::xwayland_shell::{XWaylandShellHandler, XWaylandShellState}
 use smithay::xwayland::xwm::{Reorder, ResizeEdge, WmWindowProperty, WmWindowType, XwmId};
 use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 
+use crate::content::Content;
 use crate::input::{Focus, Person};
 use crate::out::clean;
 use crate::root::Role;
@@ -295,6 +296,11 @@ impl State {
         if title.is_empty() {
             let extra = self.x11.extra.as_ref();
             title = extra.and_then(|x| x.title(window)).unwrap_or_default();
+        }
+        let extra = self.x11.extra.as_ref();
+        let bus = extra.map(|x| x.bus(window)).unwrap_or_default();
+        if let Some(surface) = window.wl_surface() {
+            Content::of(&surface, |c| c.bus = bus);
         }
         let root = self.root(&id).expect("it was found");
         root.title = clean(&title, MOST_TITLE);

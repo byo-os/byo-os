@@ -136,6 +136,9 @@ pub struct Root {
     /// What was sent, to not repeat it.
     frame_sent: Vec<Prop>,
     body_sent: String,
+    bus_sent: Vec<Prop>,
+    /// Of the program
+    pub pid: Option<i32>,
 }
 
 impl Root {
@@ -169,6 +172,8 @@ impl Root {
             input: Rectangle::default(),
             frame_sent: Vec::new(),
             body_sent: String::new(),
+            bus_sent: Vec::new(),
+            pid: None,
             surface,
         }
     }
@@ -319,6 +324,20 @@ impl Root {
         }
         self.frame_sent = frame;
         self.body_sent = body;
+        let mut bus = Content::of(&self.surface, |c| c.bus.clone());
+        bus.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
+        if self.parent.is_some() && !bus.is_empty() {
+            bus.push(Prop::flag("dialog"));
+        }
+        if kind == "app-window" && bus != self.bus_sent {
+            if bus.is_empty() {
+                em.destroy("window-bus", &self.bus_id())?;
+            } else {
+                let props = [vec![Prop::val("window", self.id.clone())], bus.clone()];
+                em.upsert("window-bus", &self.bus_id(), &props.concat())?;
+            }
+            self.bus_sent = std::mem::take(&mut bus);
+        }
         Ok(())
     }
 
@@ -326,6 +345,16 @@ impl Root {
     pub fn forget(&mut self) {
         self.frame_sent.clear();
         self.body_sent.clear();
+        self.bus_sent.clear();
+    }
+
+    pub fn bus_id(&self) -> String {
+        format!("{}-bus", self.id)
+    }
+
+    /// Whether others know where it is on D-Bus.
+    pub fn has_bus(&self) -> bool {
+        !self.bus_sent.is_empty()
     }
 
     pub fn was_sent(&self) -> bool {

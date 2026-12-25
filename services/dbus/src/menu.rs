@@ -1,4 +1,4 @@
-//! `com.canonical.dbusmenu`: the menus of tray icons.
+//! `com.canonical.dbusmenu`: the menus of tray icons, and the menu bars of many apps.
 
 use std::collections::HashMap;
 use std::io;
@@ -27,6 +27,18 @@ pub struct Item {
 }
 
 impl Item {
+    pub fn new(id: i32, props: Vec<Prop>, items: Vec<Item>) -> Self {
+        Self { id, props, items }
+    }
+
+    /// Those of everything that is in it.
+    pub fn ids(&self) -> std::collections::HashSet<i32> {
+        let inside = self.items.iter();
+        inside
+            .flat_map(|i| i.ids().into_iter().chain([i.id]))
+            .collect()
+    }
+
     fn read((id, props, items): Layout, depth: u32, left: &mut usize) -> Option<Self> {
         let get = |name: &str| props.get(name).map(|v| -> &Variant<'static> { v });
         let text = |name: &str| get(name).and_then(|v| <&str>::try_from(v).ok());
@@ -79,7 +91,7 @@ impl Item {
     }
 
     /// Write what is in it.
-    fn write_items(&self, em: &mut Emitter<impl io::Write>, prefix: &str) -> io::Result<()> {
+    pub fn write_items(&self, em: &mut Emitter<impl io::Write>, prefix: &str) -> io::Result<()> {
         for item in &self.items {
             let id = format!("{prefix}-m{}", item.id);
             em.upsert("menu-item", &id, &item.props)?;
@@ -101,7 +113,7 @@ impl Item {
 }
 
 /// An underscore marks the key for the next character. Two are one.
-fn label(text: &str) -> String {
+pub fn label(text: &str) -> String {
     let mut result = String::with_capacity(text.len());
     let mut chars = text.chars();
     while let Some(c) = chars.next() {
