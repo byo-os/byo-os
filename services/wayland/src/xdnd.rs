@@ -79,6 +79,8 @@ pub struct Xdnd {
 /// Something that a Wayland app lets someone drag.
 struct Drag {
     number: u32,
+    /// Whose pointer it is.
+    who: usize,
     source: WlDataSource,
     kinds: Vec<String>,
     /// What X11 calls them, and some more names for text.
@@ -139,8 +141,12 @@ impl Xdnd {
         self.x11.stream().as_fd().try_clone_to_owned()
     }
 
-    pub fn start(&mut self, source: WlDataSource) -> Result<(), Box<dyn std::error::Error>> {
-        self.leave()?;
+    pub fn start(
+        &mut self,
+        who: usize,
+        source: WlDataSource,
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        self.cancel()?;
         let kinds = with_source_metadata(&source, |m| m.mime_types.clone())?;
         let names = with_text_names(&kinds);
         let atoms: Result<Vec<_>, _> = (names.iter())
@@ -153,6 +159,7 @@ impl Xdnd {
         self.count += 1;
         self.drag = Some(Drag {
             number: self.count,
+            who,
             source,
             kinds,
             types,
@@ -174,10 +181,12 @@ impl Xdnd {
     /// The pointer is over a window of X11, or not over one.
     pub fn over(
         &mut self,
+        who: usize,
         window: Option<u32>,
         at: (i16, i16),
     ) -> Result<(), Box<dyn std::error::Error>> {
-        let Some(drag) = self.drag.as_ref().filter(|d| !d.is_dropped) else {
+        let drag = self.drag.as_ref().filter(|d| d.who == who);
+        let Some(drag) = drag.filter(|d| !d.is_dropped) else {
             return Ok(());
         };
         let old = drag.target.as_ref().map(|t| t.window);
@@ -265,8 +274,9 @@ impl Xdnd {
 
     /// The button is about to be released. Returns what to read before the app hears of it,
     /// because it thinks then that nobody wants anything.
-    pub fn drop(&mut self) -> Result<Vec<Wanted>, ConnectionError> {
-        let Some(drag) = self.drag.as_mut().filter(|d| !d.is_dropped) else {
+    pub fn drop(&mut self, who: usize) -> Result<Vec<Wanted>, ConnectionError> {
+        let drag = self.drag.as_mut().filter(|d| d.who == who);
+        let Some(drag) = drag.filter(|d| !d.is_dropped) else {
             return Ok(Vec::new());
         };
         let Some(target) = &drag.target else {
@@ -275,7 +285,7 @@ impl Xdnd {
         };
         let (window, accepts, is_waiting) = (target.window, target.accepts, target.is_waiting);
         if !accepts && !is_waiting {
-            self.leave()?;
+            self.cancel()?;
             return Ok(Vec::new());
         }
         drag.is_dropped = true;
@@ -297,14 +307,23 @@ impl Xdnd {
         Ok(wanted)
     }
 
-    /// Whether an app still has to write something that was dropped.
-    fn is_loading(&self) -> bool {
+    /// Who has dropped something that an app still has to write.
+    fn who_waits(&self) -> Option<usize> {
         let drag = self.drag.as_ref().filter(|d| d.is_dropped);
-        drag.is_some_and(|d| d.data.values().any(Option::is_none))
+        let drag = drag.filter(|d| d.data.values().any(Option::is_none));
+        drag.map(|d| d.who)
+    }
+
+    /// Someone doesn't drag it any more.
+    pub fn leave(&mut self, who: usize) -> Result<(), ConnectionError> {
+        match self.drag.as_ref().is_some_and(|d| d.who == who) {
+            true => self.cancel(),
+            false => Ok(()),
+        }
     }
 
     /// It ends without anything being dropped.
-    pub fn leave(&mut self) -> Result<(), ConnectionError> {
+    fn cancel(&mut self) -> Result<(), ConnectionError> {
         match self.drag.take().and_then(|d| d.target) {
             Some(t) => self.send(t.window, self.atoms.XdndLeave, [self.window, 0, 0, 0, 0]),
             None => Ok(()),
@@ -328,7 +347,7 @@ impl Xdnd {
         } else if is_dropped && accepts {
             self.send(window, self.atoms.XdndDrop, [self.window, 0, 0, 0, 0])?;
         } else if is_dropped {
-            self.leave()?;
+            self.cancel()?;
         }
         self.tell_source();
         Ok(())
@@ -342,6 +361,7 @@ impl Xdnd {
         who: Option<usize>,
     ) -> Result<Vec<Wanted>, ConnectionError> {
         let mut wanted = Vec::new();
+        check(self.give_up_late())?;
         while let Some(event) = self.x11.poll_for_event()? {
             match event {
                 Event::ClientMessage(message) => {
@@ -506,7 +526,7 @@ impl State {
             _ => None,
         });
         let at = self.people[who].last.upscale(self.scale);
-        if let Err(e) = xdnd.over(window, (at.x.round() as i16, at.y.round() as i16)) {
+        if let Err(e) = xdnd.over(who, window, (at.x.round() as i16, at.y.round() as i16)) {
             tracing::debug!("can't drag over an X11 window: {e}");
         }
     }
@@ -514,14 +534,22 @@ impl State {
     /// Something was dropped, maybe on an X11 app. Returns whether to wait with telling its app
     /// so, because GTK forgets what it was then.
     pub fn drop_on_x11(&mut self, who: usize) -> bool {
-        let result = self.x11.xdnd.as_mut().map(Xdnd::drop);
+        let result = self.x11.xdnd.as_mut().map(|x| x.drop(who));
         self.load_dragged(result);
-        if !self.x11.xdnd.as_ref().is_some_and(Xdnd::is_loading) {
+        let drag = self
+            .x11
+            .xdnd
+            .as_ref()
+            .filter(|x| x.who_waits() == Some(who));
+        let Some(number) = drag.map(|x| x.count) else {
             return false;
-        }
+        };
         let timer = Timer::from_duration(WRITING);
         let result = self.handle.insert_source(timer, move |_, _, state| {
-            state.release_dropped(who);
+            // There may be another one by now.
+            if state.x11.xdnd.as_ref().is_none_or(|x| x.count == number) {
+                state.release_dropped(who);
+            }
             TimeoutAction::Drop
         });
         result.is_ok()
@@ -565,10 +593,9 @@ impl State {
             }
             if let Some(xdnd) = &mut state.x11.xdnd {
                 let _ = xdnd.loaded(number, atom, std::mem::take(&mut data));
-                if !xdnd.is_loading() {
-                    for who in 0..state.people.len() {
-                        state.release_dropped(who);
-                    }
+                let waiting = xdnd.who_waits();
+                for who in (0..state.people.len()).filter(|who| Some(*who) != waiting) {
+                    state.release_dropped(who);
                 }
             }
             Ok(PostAction::Remove)

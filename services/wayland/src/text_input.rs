@@ -21,7 +21,11 @@ use wayland_protocols_plasma::text_input::v2::server::{
     },
 };
 
+use crate::out::clean;
 use crate::state::State;
+
+/// Longer text is sent in several parts, as a message can't have more than 4096 bytes.
+const MOST_TEXT: usize = 3500;
 
 /// What an app has said about its text field.
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -126,6 +130,7 @@ impl TextInput {
 
     /// Text that isn't finished, and where the caret is in it, in characters.
     pub fn compose(&self, text: &str, cursor: Option<usize>) {
+        let text = &*clean(text, MOST_TEXT);
         let bytes = |n: usize| text.char_indices().nth(n).map_or(text.len(), |(i, _)| i);
         let cursor = cursor.map_or(text.len(), bytes) as i32;
         match &self.port {
@@ -156,11 +161,20 @@ impl TextInput {
                 Port::V3(resource) => resource.delete_surrounding_text(before, after),
             }
         }
-        match &self.port {
-            Port::V2(resource) => resource.commit_string(text.to_owned()),
-            Port::V3(resource) => {
-                resource.commit_string(Some(text.to_owned()));
-                resource.done(self.serial);
+        let mut rest = text;
+        loop {
+            let (part, next) = rest.split_at(rest.floor_char_boundary(MOST_TEXT));
+            rest = next;
+            let part = clean(part, MOST_TEXT);
+            match &self.port {
+                Port::V2(resource) => resource.commit_string(part),
+                Port::V3(resource) => {
+                    resource.commit_string(Some(part));
+                    resource.done(self.serial);
+                }
+            }
+            if rest.is_empty() {
+                break;
             }
         }
     }
@@ -179,6 +193,12 @@ impl Field {
         let (a, b) = (place(self.cursor), place(self.anchor));
         (a.min(b), a.max(b))
     }
+}
+
+/// Clients can say anything, but it can't be so far away that we couldn't count to it.
+fn rectangle(numbers: [i32; 4]) -> Rectangle<i32, Logical> {
+    let [x, y, width, height] = numbers.map(|n| n.clamp(-1_000_000, 1_000_000));
+    Rectangle::new((x, y).into(), (width, height).into())
 }
 
 /// What it is called in `input-purpose`.
@@ -273,7 +293,7 @@ impl Dispatch<ZwpTextInputV3, ()> for State {
                 width,
                 height,
             } => {
-                pending.caret = Some(Rectangle::new((x, y).into(), (width, height).into()));
+                pending.caret = Some(rectangle([x, y, width, height]));
             }
             zwp_text_input_v3::Request::Commit => {
                 input.serial = input.serial.wrapping_add(1);
@@ -378,7 +398,7 @@ impl Dispatch<ZwpTextInputV2, ()> for State {
                 width,
                 height,
             } => {
-                pending.caret = Some(Rectangle::new((x, y).into(), (width, height).into()));
+                pending.caret = Some(rectangle([x, y, width, height]));
                 return;
             }
             Request::UpdateState { .. } => input.field = input.pending.clone(),

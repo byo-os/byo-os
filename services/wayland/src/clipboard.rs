@@ -78,6 +78,11 @@ pub fn best_kind<'a>(kinds: &'a [String], wanted: &str) -> Option<&'a str> {
         .map(|k| k.as_str())
 }
 
+/// Whether it is something that can be offered to Wayland clients.
+pub fn is_name(kind: &str) -> bool {
+    !kind.is_empty() && kind.len() < 1000 && !kind.contains('\0')
+}
+
 /// Text has several names. Those who only know one should be able to paste it.
 pub fn with_text_names(kinds: &[String]) -> Vec<String> {
     let mut all = kinds.to_vec();
@@ -115,7 +120,8 @@ impl State {
         let old = old.filter(|o| !matches!(o.owner, Owner::Other(_)));
         self.clipboards.next += 1;
         let number = self.clipboards.next;
-        let offer = new.map(|(owner, kinds)| {
+        let offer = new.map(|(owner, mut kinds)| {
+            kinds.retain(|k| is_name(k));
             let id = match &owner {
                 Owner::Other(id) => id.clone(),
                 _ => format!("c{number}"),

@@ -28,28 +28,39 @@ pub struct Drag {
     is_shown: bool,
     /// The window that had the pointer is gone. The next one that gets an event takes it.
     pub is_loose: bool,
+    /// There was another one, and Smithay has yet to say that it is over.
+    has_replaced: bool,
 }
 
 impl ClientDndGrabHandler for State {
     fn started(&mut self, source: Option<WlDataSource>, icon: Option<WlSurface>, seat: Seat<Self>) {
-        if let Some(person) = self.people.iter_mut().find(|p| p.seat == seat) {
-            person.drag = Some(Drag {
+        let who = self.people.iter().position(|p| p.seat == seat);
+        if let Some(who) = who {
+            let has_replaced = self.people[who].drag.is_some();
+            self.end_drag(who);
+            self.people[who].drag = Some(Drag {
                 source: source.clone(),
                 icon,
                 offset: Point::default(),
                 is_shown: false,
                 is_loose: false,
+                has_replaced,
             });
         }
         if let Some((xdnd, source)) = self.x11.xdnd.as_mut().zip(source)
-            && let Err(e) = xdnd.start(source)
+            && let Some(who) = who
+            && let Err(e) = xdnd.start(who, source)
         {
             tracing::warn!("can't drag this to X11 apps: {e}");
         }
     }
 
     fn dropped(&mut self, _: Option<WlSurface>, _: bool, seat: Seat<Self>) {
-        if let Some(who) = self.people.iter().position(|p| p.seat == seat) {
+        let Some(who) = self.people.iter().position(|p| p.seat == seat) else {
+            return;
+        };
+        let drag = self.people[who].drag.as_mut();
+        if !drag.is_some_and(|d| std::mem::take(&mut d.has_replaced)) {
             self.end_drag(who);
         }
     }
@@ -86,7 +97,9 @@ impl State {
             if let Some(drag) = &mut self.people[who].drag
                 && drag.icon.as_ref() == Some(surface)
             {
-                drag.offset += moved.unwrap_or_default();
+                let moved = moved.unwrap_or_default();
+                drag.offset.x = drag.offset.x.saturating_add(moved.x);
+                drag.offset.y = drag.offset.y.saturating_add(moved.y);
                 self.show_drag(who);
             }
         }

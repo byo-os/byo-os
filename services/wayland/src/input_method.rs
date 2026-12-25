@@ -6,6 +6,7 @@
 
 use std::collections::HashMap;
 use std::os::fd::OwnedFd;
+use std::os::unix::fs::FileExt as _;
 use std::time::Duration;
 
 use byo::protocol::EventKind;
@@ -37,7 +38,7 @@ use smithay::wayland::virtual_keyboard::{VirtualKeyboardManagerState, VirtualKey
 
 use crate::input::millis;
 use crate::keys::{code_name, key_name, keycode, symbol};
-use crate::out::{flag, number, prop};
+use crate::out::{clean, flag, number, prop};
 use crate::root::Role;
 use crate::sandbox::is_trusted;
 use crate::state::{State, local};
@@ -55,6 +56,12 @@ const SETTLED: Duration = Duration::from_millis(30);
 /// How much text around the caret to send, in bytes. A message can't have more than 4096.
 const MOST_TEXT: usize = 1900;
 
+/// Linux doesn't have more of them.
+const MOST_KEYS: u32 = 0x2ff;
+
+/// Keymaps are about 50 kB.
+const MOST_KEYMAP: u32 = 1 << 20;
+
 /// Bits that all keymaps have in common.
 const SHIFT: u32 = 1;
 const LOCK: u32 = 1 << 1;
@@ -68,8 +75,10 @@ pub struct InputMethods {
     all: Vec<InputMethod>,
     next: u32,
     keyboards: HashMap<ObjectId, VirtualKeyboard>,
-    /// What was asked, and for which of them.
-    questions: HashMap<(&'static str, u64), String>,
+    /// What was asked, for which of them, and what it served then.
+    questions: HashMap<(&'static str, u64), (String, String)>,
+    /// How many keyboards there were.
+    typed: u32,
 }
 
 struct InputMethod {
@@ -85,6 +94,8 @@ struct InputMethod {
     context: Context,
     /// How often it was told `done`.
     serial: u32,
+    /// What that was when it was told about this text field.
+    active_since: u32,
     edit: Edit,
     is_composing: bool,
     grab: Option<Keys>,
@@ -135,6 +146,8 @@ struct Waiting {
 }
 
 struct VirtualKeyboard {
+    /// The name of its object. Those of input methods don't have one.
+    id: Option<String>,
     state: xkb::State,
 }
 
@@ -180,9 +193,9 @@ impl Context {
         let selected = get("selected");
         let selected = if selected.len() > 200 { "" } else { selected };
         Self {
-            before: before[start..].to_owned(),
-            selected: selected.to_owned(),
-            after: after[..end].to_owned(),
+            before: clean(&before[start..], MOST_TEXT),
+            selected: clean(selected, MOST_TEXT),
+            after: clean(&after[..end], MOST_TEXT),
         }
     }
 }
@@ -237,6 +250,9 @@ impl InputMethod {
         self.resource.text_change_cause(ChangeCause::Other);
         self.context = context;
         self.done();
+        if is_new {
+            self.active_since = self.serial;
+        }
     }
 }
 
@@ -480,7 +496,11 @@ impl State {
     /// A key from the virtual keyboard of an input method: one that it doesn't want, or
     /// that it types.
     fn key_came_back(&mut self, id: &str, key: u32, state: &xkb::State) {
-        let code = Keycode::new(key + 8);
+        let code = code_of(key);
+        // The app has got these already.
+        if state.key_get_one_sym(code).is_modifier_key() {
+            return;
+        }
         let Some(method) = self.method(id) else {
             return;
         };
@@ -505,11 +525,13 @@ impl State {
     // -- Text --------------------------------------------------------------------
 
     fn ask_about(&mut self, kind: &'static str, id: &str, target: &str, props: &[Prop]) {
+        let served = self.method(id).and_then(|m| m.target());
+        let served = served.map(|t| t.id.clone()).unwrap_or_default();
         let seq = self.out.next(kind);
         self.out.batch(|em| em.request(kind, seq, target, props));
         self.input_methods
             .questions
-            .insert((kind, seq), id.to_owned());
+            .insert((kind, seq), (id.to_owned(), served));
     }
 
     /// Find out what the text around the caret is, and whether there is any.
@@ -556,9 +578,14 @@ impl State {
 
     /// `.text-context` or `.measure`.
     pub fn input_method_answer(&mut self, kind: &'static str, seq: u64, props: &[Prop]) {
-        let Some(id) = self.input_methods.questions.remove(&(kind, seq)) else {
+        let Some((id, served)) = self.input_methods.questions.remove(&(kind, seq)) else {
             return;
         };
+        let target = self.method(&id).and_then(|m| m.target());
+        if target.is_none_or(|t| t.id != served) {
+            // It is about something that doesn't have the focus any more.
+            return;
+        }
         if kind == "measure" {
             let get = |name| number(props, name);
             let caret = get("x").zip(get("y"));
@@ -600,11 +627,15 @@ impl State {
     }
 
     /// `commit`
-    fn apply_edit(&mut self, id: &str) {
+    fn apply_edit(&mut self, id: &str, serial: u32) {
         let Some(method) = self.method(id) else {
             return;
         };
         let edit = std::mem::take(&mut method.edit);
+        if (serial.wrapping_sub(method.active_since) as i32) < 0 {
+            // It was meant for the last text field.
+            return;
+        }
         let Some(target) = method.active_for.clone() else {
             return;
         };
@@ -772,6 +803,7 @@ impl Dispatch<Manager, ()> for State {
             active_for: None,
             context: Context::default(),
             serial: 0,
+            active_since: 0,
             edit: Edit::default(),
             is_composing: false,
             grab: None,
@@ -817,10 +849,13 @@ impl Dispatch<ZwpInputMethodV2, String> for State {
                 let Some(method) = state.method(id) else {
                     return;
                 };
-                method.popup = Some((resource, surface.clone()));
+                let old = method.popup.replace((resource, surface.clone()));
+                if let Some((_, old)) = old {
+                    state.remove_root(&old);
+                }
                 state.add_root(Role::Candidates, surface);
             }
-            Request::Commit { .. } => state.apply_edit(id),
+            Request::Commit { serial } => state.apply_edit(id, serial),
             request => {
                 let Some(edit) = state.method(id).map(|m| &mut m.edit) else {
                     return;
@@ -909,7 +944,7 @@ impl Dispatch<ZwpVirtualKeyboardV1, KeyboardData> for State {
         state: &mut Self,
         client: &Client,
         keyboard: &ZwpVirtualKeyboardV1,
-        request: zwp_virtual_keyboard_v1::Request,
+        mut request: zwp_virtual_keyboard_v1::Request,
         data: &KeyboardData,
         display: &DisplayHandle,
         data_init: &mut DataInit<'_, Self>,
@@ -918,19 +953,39 @@ impl Dispatch<ZwpVirtualKeyboardV1, KeyboardData> for State {
         let mut methods = state.input_methods.all.iter();
         let method = methods.find(|m| m.resource.client().is_some_and(|c| c.id() == client.id()));
         let method = method.map(|m| m.id.clone());
-        match &request {
+        match &mut request {
             Request::Keymap { fd, size, .. } => {
-                if let Some(keymap) = fd.try_clone().ok().and_then(|fd| read(fd, *size)) {
-                    let id = format!("typed{}", keyboard.id().protocol_id());
-                    if method.is_none() {
-                        let seat = [Prop::val("seat", "compositor:seat")];
-                        state.out.batch(|em| em.upsert("keyboard", &id, &seat));
+                let text = fd.try_clone().and_then(|fd| read(fd, *size));
+                let text = text.inspect_err(|e| tracing::warn!("can't read a keymap: {e}"));
+                let Some(keymap) = text.ok().and_then(|t| compile(&t)) else {
+                    return;
+                };
+                // Smithay would believe the client about the size, and that it stays the same.
+                let copy = KeymapFile::new(&keymap.get_keymap());
+                let copied = copy.with_fd(true, |copy, length| {
+                    if let Ok(copy) = copy.try_clone_to_owned() {
+                        (*fd, *size) = (copy, length as u32);
                     }
-                    let typed = VirtualKeyboard { state: keymap };
-                    let keyboards = &mut state.input_methods.keyboards;
-                    keyboards.insert(keyboard.id(), typed);
+                });
+                if copied.is_err() {
+                    return;
                 }
+                let methods = &mut state.input_methods;
+                let old = methods.keyboards.remove(&keyboard.id());
+                let mut id = old.and_then(|k| k.id);
+                if id.is_none() && method.is_none() {
+                    methods.typed += 1;
+                    let new = format!("typed{}", methods.typed);
+                    let seat = [Prop::val("seat", "compositor:seat")];
+                    state.out.batch(|em| em.upsert("keyboard", &new, &seat));
+                    id = Some(new);
+                }
+                let typed = VirtualKeyboard { id, state: keymap };
+                let keyboards = &mut state.input_methods.keyboards;
+                keyboards.insert(keyboard.id(), typed);
             }
+            // There are no such keys.
+            Request::Key { key, .. } if *key > MOST_KEYS => return,
             Request::Modifiers {
                 mods_depressed,
                 mods_latched,
@@ -957,7 +1012,7 @@ impl Dispatch<ZwpVirtualKeyboardV1, KeyboardData> for State {
                         Some(id) if *pressed == 1 => state.key_came_back(id, *key, &typed.state),
                         Some(_) => {}
                         None if !state.has_keyboard() => {
-                            state.type_elsewhere(keyboard, *key, *pressed == 1, &typed.state);
+                            state.type_elsewhere(&typed, *key, *pressed == 1);
                         }
                         None => {}
                     }
@@ -978,9 +1033,8 @@ impl Dispatch<ZwpVirtualKeyboardV1, KeyboardData> for State {
     }
 
     fn destroyed(state: &mut Self, _: ClientId, keyboard: &ZwpVirtualKeyboardV1, _: &KeyboardData) {
-        let id = keyboard.id();
-        if state.input_methods.keyboards.remove(&id).is_some() {
-            let id = format!("typed{}", id.protocol_id());
+        let typed = state.input_methods.keyboards.remove(&keyboard.id());
+        if let Some(id) = typed.and_then(|k| k.id) {
             state.out.batch(|em| em.destroy("keyboard", &id));
         }
     }
@@ -993,14 +1047,15 @@ impl State {
     }
 
     /// Type into something that isn't a Wayland app.
-    fn type_elsewhere(
-        &mut self,
-        keyboard: &ZwpVirtualKeyboardV1,
-        key: u32,
-        is_down: bool,
-        state: &xkb::State,
-    ) {
-        let code = Keycode::new(key + 8);
+    fn type_elsewhere(&mut self, keyboard: &VirtualKeyboard, key: u32, is_down: bool) {
+        let VirtualKeyboard {
+            id: Some(id),
+            state,
+        } = keyboard
+        else {
+            return;
+        };
+        let code = code_of(key);
         let Some(name) = key_name(state.key_get_one_sym(code)) else {
             return;
         };
@@ -1022,9 +1077,8 @@ impl State {
                 props.push(Prop::flag(name));
             }
         }
-        let id = format!("typed{}", keyboard.id().protocol_id());
         let kind = if is_down { "keydown" } else { "keyup" };
-        self.out.message(kind, &id, &props);
+        self.out.message(kind, id, &props);
     }
 }
 
@@ -1032,14 +1086,16 @@ fn code_of(key: u32) -> Keycode {
     Keycode::new(key + 8)
 }
 
-fn read(fd: OwnedFd, size: u32) -> Option<xkb::State> {
-    let context = xkb::Context::new(xkb::CONTEXT_NO_FLAGS);
-    let format = xkb::KEYMAP_FORMAT_TEXT_V1;
-    let flags = xkb::KEYMAP_COMPILE_NO_FLAGS;
-    // SAFETY: It is copied before anything else happens.
-    let keymap =
-        unsafe { Keymap::new_from_fd(&context, fd, size as usize, format, flags) }.ok()??;
-    Some(xkb::State::new(&keymap))
+/// The file may be shorter than the client says, or change at any time.
+fn read(fd: OwnedFd, size: u32) -> std::io::Result<String> {
+    if size > MOST_KEYMAP {
+        return Err(std::io::ErrorKind::FileTooLarge.into());
+    }
+    let mut text = vec![0; size as usize];
+    std::fs::File::from(fd).read_exact_at(&mut text, 0)?;
+    let end = text.iter().position(|b| *b == 0).unwrap_or(text.len());
+    text.truncate(end);
+    String::from_utf8(text).map_err(|_| std::io::ErrorKind::InvalidData.into())
 }
 
 #[cfg(test)]
@@ -1052,6 +1108,25 @@ mod tests {
         assert_eq!(chars_in("日本a".chars(), 7), 3);
         assert_eq!(chars_in("日本a".chars(), 100), 3);
         assert_eq!(chars_in("日本a".chars(), 4), 1, "not half of one");
+    }
+
+    #[test]
+    fn keymaps_are_not_longer_than_their_file() {
+        let map = "xkb_keymap {}\0";
+        let file = |size| {
+            let name = std::ffi::CString::new("test").unwrap();
+            // SAFETY: The name ends with 0, and nobody else has the file.
+            let file = unsafe {
+                let fd = libc::memfd_create(name.as_ptr(), libc::MFD_CLOEXEC);
+                <std::fs::File as std::os::fd::FromRawFd>::from_raw_fd(fd)
+            };
+            file.write_all_at(map.as_bytes(), 0).unwrap();
+            read(file.into(), size)
+        };
+        assert_eq!(file(map.len() as u32).unwrap(), "xkb_keymap {}");
+        assert_eq!(file(0).unwrap(), "");
+        assert!(file(4096).is_err());
+        assert!(file(u32::MAX).is_err());
     }
 
     #[test]

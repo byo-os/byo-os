@@ -23,6 +23,7 @@ use smithay::xwayland::xwm::{Reorder, ResizeEdge, WmWindowProperty, WmWindowType
 use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 
 use crate::input::{Focus, Person};
+use crate::out::clean;
 use crate::root::Role;
 use crate::state::{State, client_state};
 use crate::x11::{Connection, Wish};
@@ -36,6 +37,9 @@ const DRAWING: Duration = Duration::from_millis(500);
 
 /// Dots per inch at a scale of 1.
 const DPI: f64 = 96.0;
+
+/// Nobody can read more than this of a title.
+const MOST_TITLE: usize = 1000;
 
 /// The mouse cursor where apps don't say which one they want.
 const ARROW: [&str; 16] = [
@@ -273,8 +277,8 @@ impl State {
             title = extra.and_then(|x| x.title(window)).unwrap_or_default();
         }
         let root = self.root(&id).expect("it was found");
-        root.title = title;
-        root.app = window.class();
+        root.title = clean(&title, MOST_TITLE);
+        root.app = clean(&window.class(), MOST_TITLE);
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
         root.is_modal = window.is_popup(); // This is what Smithay calls it.
@@ -308,8 +312,14 @@ impl State {
 
     /// Find out which windows have drawn themselves in a new size.
     pub fn update_x11_sizes(&mut self) {
+        // Waiting for an answer can bring more events, and the loop doesn't wake up for them.
+        while self.handle_x11_events() {}
+    }
+
+    /// Returns whether there were any.
+    fn handle_x11_events(&mut self) -> bool {
         let Some(extra) = &mut self.x11.extra else {
-            return;
+            return false;
         };
         let drawn = extra.drawn().unwrap_or_else(|_| {
             // Xwayland has ended.
@@ -319,7 +329,9 @@ impl State {
         });
         let extra = self.x11.extra.as_mut();
         let wishes = extra.map(|x| std::mem::take(&mut x.wishes));
-        for (window, wish) in wishes.into_iter().flatten() {
+        let wishes = wishes.unwrap_or_default();
+        let has_any = !drawn.is_empty() || !wishes.is_empty();
+        for (window, wish) in wishes {
             let Some((window, _)) = self.x11_window(window) else {
                 continue;
             };
@@ -342,6 +354,7 @@ impl State {
                 self.configure_x11(&window, at, next);
             }
         }
+        has_any
     }
 
     pub fn configure_x11(

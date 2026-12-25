@@ -54,6 +54,13 @@ pub fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     })
 }
 
+/// Text as it can be sent to Wayland clients: without null characters, and not much more than
+/// `most` bytes, as a message can only have 4096.
+pub fn clean(text: &str, most: usize) -> String {
+    let text = &text[..text.floor_char_boundary(most)];
+    text.replace('\0', "")
+}
+
 pub fn flag(props: &[Prop], name: &str) -> bool {
     props.iter().any(|p| match p {
         Prop::Boolean { key } => key == name,
@@ -69,4 +76,16 @@ pub fn number(props: &[Prop], name: &str) -> Option<f64> {
 /// A length, as `left` or `width` take them.
 pub fn length(name: &'static str, value: f64) -> Prop {
     Prop::val(name, format!("{value}"))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn text_for_clients() {
+        assert_eq!(clean("a\0b\0", 10), "ab");
+        assert_eq!(clean("日本", 4), "日", "not half a character");
+        assert_eq!(clean("日本", 100), "日本");
+    }
 }

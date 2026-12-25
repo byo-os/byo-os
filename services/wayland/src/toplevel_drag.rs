@@ -137,7 +137,8 @@ impl Dispatch<XdgToplevelDragV1, ()> for State {
             return;
         };
         drag.window = Some(toplevel);
-        drag.offset = (x_offset, y_offset).into();
+        let [x, y] = [x_offset, y_offset].map(|n| n.clamp(-1_000_000, 1_000_000));
+        drag.offset = (x, y).into();
         for who in 0..state.people.len() {
             state.move_dragged(who);
         }

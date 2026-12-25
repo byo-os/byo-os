@@ -399,7 +399,8 @@ impl State {
             serial: SERIAL_COUNTER.next_serial(),
             time: millis(),
         };
-        if !is_locked {
+        // What was dropped can't go anywhere else.
+        if !is_locked && self.people[who].dropping.is_none() {
             pointer.motion(self, focus, &motion);
         }
         if is_new {
@@ -427,11 +428,11 @@ impl State {
                 answer.handled = true;
             }
             (EventKind::PointerDown, Some(button)) if has_focus => {
-                if let Some(xdnd) = &mut self.x11.xdnd {
-                    // The last one should have ended when the button was released.
-                    let _ = xdnd.end_incoming();
-                }
                 let is_first = !self.people[who].is_pressing();
+                if is_first && let Some(xdnd) = &mut self.x11.xdnd {
+                    // The last one should have ended when the button was released.
+                    let _ = xdnd.abort_incoming(who);
+                }
                 self.people[who].buttons.push(button);
                 let serial = self.button(&pointer, button, ButtonState::Pressed);
                 if is_first {
@@ -507,7 +508,8 @@ impl State {
         self.end_drag(who);
         if let Some(xdnd) = &mut self.x11.xdnd {
             // It fails if there is no Xwayland any more.
-            let _ = xdnd.leave();
+            let _ = xdnd.leave(who);
+            let _ = xdnd.abort_incoming(who);
         }
         // Without a place, nothing can be dropped there.
         self.leave(who);

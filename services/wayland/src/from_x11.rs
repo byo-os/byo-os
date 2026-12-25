@@ -22,7 +22,7 @@ use x11rb::protocol::xproto::{
     StackMode,
 };
 
-use crate::clipboard::{best_kind, with_text_names, write_all};
+use crate::clipboard::{best_kind, is_name, with_text_names, write_all};
 use crate::input::millis;
 use crate::state::State;
 use crate::xdnd::{MAX_SIZE, Xdnd};
@@ -95,24 +95,42 @@ impl Incoming {
     }
 }
 
+impl Drop for Incoming {
+    fn drop(&mut self) {
+        if !self.is_dropped {
+            self.leave();
+        }
+    }
+}
+
 impl Xdnd {
     /// An X11 app has something that can be dropped.
     pub fn begin(&mut self, who: usize) -> Result {
-        self.end_incoming()?;
+        match self.incoming.as_ref().is_some_and(|i| i.is_dropped) {
+            // The app has never said that it has everything.
+            true => self.finish_incoming(false)?,
+            false => self.end_incoming()?,
+        }
         self.incoming = Some(Incoming::new(who));
         Ok(())
     }
 
     /// It is over, whether it has been dropped or not.
     pub fn end_incoming(&mut self) -> Result {
-        if let Some(mut incoming) = self.incoming.take() {
-            if !incoming.is_dropped {
-                incoming.leave();
-            }
+        if self.incoming.take().is_some() {
             self.x11.unmap_window(self.window)?;
             self.x11.flush()?;
         }
         Ok(())
+    }
+
+    /// Whoever was dragging something doesn't any more. What was dropped may still be read.
+    pub fn abort_incoming(&mut self, who: usize) -> Result {
+        let mut incoming = self.incoming.iter();
+        match incoming.any(|i| i.who == who && !i.is_dropped) {
+            true => self.end_incoming(),
+            false => Ok(()),
+        }
     }
 
     /// The pointer is over a Wayland surface, or not over one.
@@ -152,7 +170,10 @@ impl Xdnd {
             types.iter().map(|t| self.x11.get_atom_name(*t)).collect();
         let mut named = Vec::new();
         for (atom, name) in types.into_iter().zip(names?) {
-            named.push((atom, String::from_utf8_lossy(&name.reply()?.name).into()));
+            let name = String::from_utf8_lossy(&name.reply()?.name).into_owned();
+            if is_name(&name) {
+                named.push((atom, name));
+            }
         }
         if let Some(incoming) = &mut self.incoming {
             incoming.leave();
@@ -333,7 +354,7 @@ impl Xdnd {
     }
 
     fn want(&mut self, selection: u32, kind: u32, file: OwnedFd) -> Result {
-        (self.wanted).pop_front_if(|w| w.since.elapsed() > PATIENCE);
+        self.give_up_late()?;
         self.wanted.push_back(Wanted {
             selection,
             kind,
@@ -346,6 +367,15 @@ impl Xdnd {
             self.ask()?;
         }
         Ok(())
+    }
+
+    /// Go on with the next one if an app doesn't answer.
+    pub fn give_up_late(&mut self) -> Result {
+        let late = |w: &mut Wanted| w.since.elapsed() > PATIENCE;
+        match self.wanted.pop_front_if(late) {
+            Some(_) => self.ask(),
+            None => Ok(()),
+        }
     }
 
     /// Ask for the first one that is wanted. The others have to wait, as they may be the same.
