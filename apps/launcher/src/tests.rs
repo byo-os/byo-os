@@ -1,0 +1,143 @@
+use byo::parser::parse;
+
+use super::*;
+
+struct Test<F> {
+    launcher: Launcher,
+    take: F,
+    now: Instant,
+}
+
+const APPS: &str = "
+    +application apps:a name=Alpha app-id=org.x.Alpha icon=$img(apps:1) categories=\"X WebBrowser\"
+    +application apps:b name=Beta app-id=beta comment=\"Like alpha\"
+    +application apps:h name=Hidden app-id=h hidden
+    +application apps:f name=Files app-id=f categories=FileManager";
+
+fn start() -> Test<impl Fn() -> String> {
+    let (out, take) = byo_kit::out::test_out();
+    let mut test = Test {
+        launcher: Launcher::new(out, None),
+        take,
+        now: Instant::now(),
+    };
+    test.send(APPS);
+    test
+}
+
+impl<F: Fn() -> String> Test<F> {
+    fn send(&mut self, payload: &str) -> String {
+        self.launcher.update(parse(payload).unwrap(), self.now);
+        self.launcher.draw();
+        (self.take)()
+    }
+
+    fn dock(&mut self) -> String {
+        let name = |i: &Item| format!("{}{}", i.app, i.windows.len());
+        let items = self.launcher.items();
+        items.iter().map(name).collect::<Vec<_>>().join(" ")
+    }
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[test]
+fn the_dock_has_what_is_kept_and_what_runs() {
+    let mut t = start();
+    // One of each kind to begin with
+    assert_eq!(t.dock(), "f0 a0");
+    t.send("+window-info w:1 window=x:1 app-id=alpha order=1");
+    t.send("+window-info w:2 window=x:2 app-id=BETA order=3 active");
+    t.send("+window-info w:3 window=x:3 app-id=unknown title=U order=2");
+    t.send("+window-info w:4 window=x:4 app-id=beta order=4 parent=x:2");
+    assert_eq!(t.dock(), "f0 a1 b1 unknown1");
+    let out = t.send("-window-info w:2 -window-info w:4");
+    has(&out, "-view app-");
+    assert_eq!(t.dock(), "f0 a1 unknown1");
+    t.launcher.keep("b", true);
+    t.launcher.keep("f", false);
+    assert_eq!(t.dock(), "a1 b0 unknown1");
+}
+
+#[test]
+fn clicks_in_the_dock() {
+    let mut t = start();
+    let a = t.launcher.number("a");
+    let click = format!("!click 0 app-{a} button=0 seat=c:s");
+    has(&t.send(&click), "?launch 0 apps:a seat=c:s");
+    // Only once, until it is there
+    assert!(!t.send(&click).contains("?launch"));
+    assert!(t.launcher.starting.contains_key("a"));
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 active");
+    assert!(t.launcher.starting.is_empty());
+    has(&t.send(&click), ".minimize x:1 seat=c:s");
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 minimized");
+    has(&t.send(&click), ".activate x:1");
+    t.send("+window-info w:2 window=x:2 app-id=org.x.alpha order=2 active");
+    has(&t.send(&click), ".activate x:1");
+    let middle = format!("!click 0 app-{a} button=1");
+    has(&t.send(&middle), "?launch 1 apps:a");
+    t.send(".launch 1 error=no app=apps:a");
+    assert!(t.launcher.starting.is_empty());
+}
+
+#[test]
+fn searching() {
+    let mut t = start();
+    let out = t.send("!activate 0 key seat=c:s");
+    has(&out, "+text-field query");
+    has(&out, "count=3");
+    has(
+        &t.send("!range 0 grid first=0 last=2"),
+        "+list-item cell-f index=2",
+    );
+    let out = t.send("!input 0 query value=al");
+    has(&out, "result-0");
+    has(&out, "+text result-1-name content=Beta");
+    assert!(!out.contains("result-2"));
+    t.send("!keydown 0 screen key=ArrowDown");
+    assert_eq!(t.launcher.current, 1);
+    let out = t.send("!keydown 1 screen key=Enter seat=c:s");
+    has(&out, "?launch 0 apps:b seat=c:s");
+    has(&out, "-view screen");
+    // What is used often comes first.
+    t.launcher.counts.insert("b".into(), 1000);
+    t.send("+window-info w:1 window=x:1 title=\"About alphabets\" !activate 1 key");
+    t.send("!input 1 query value=alph");
+    let names = [Found::App("apps:b".into()), Found::App("apps:a".into())];
+    let found = t.launcher.found();
+    assert_eq!(found.len(), 3);
+    assert!(names.iter().all(|n| found.contains(n)));
+    has(
+        &t.send("!keydown 2 screen key=Escape"),
+        "!ack keydown 2 handled=true",
+    );
+    assert!(!t.launcher.is_open);
+}
+
+#[test]
+fn menus_of_apps() {
+    let mut t = start();
+    t.send("@application apps:a { +action apps:a_new name=new label=\"New note\" }");
+    let a = t.launcher.number("a");
+    let press = format!("!pointerdown 0 app-{a} button=2 seat=c:s");
+    let out = t.send(&press);
+    has(&out, &format!("+popup menu at=app-{a} seat=c:s"));
+    has(&out, "+menu-item menu-1 label=\"New note\"");
+    has(&out, "+menu-item menu-2 label=\"Keep in dock\" checked");
+    has(
+        &t.send("!activate 0 menu-1 seat=c:s"),
+        "?launch 0 apps:a action=new",
+    );
+    t.send("!activate 1 menu-2");
+    assert_eq!(t.launcher.kept.clone().unwrap(), ["f"]);
+    has(&t.send("!close 0 menu"), "-popup menu");
+    t.send("+window-info w:1 window=x:1 title=T app-id=org.x.alpha order=1");
+    has(&t.send(&press), "+menu-item menu-0 label=T");
+    has(&t.send("!activate 2 menu-4"), ".close x:1");
+    let out = t.send("!pointerdown 1 pick-b button=2 client-x=5 client-y=6");
+    has(&out, "+popup menu x=5 y=6");
+}

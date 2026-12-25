@@ -1,0 +1,699 @@
+//! A dock with apps and windows, and a screen to find apps. It is an ordinary client: apps are
+//! `application` objects of `byo-apps`, and windows `window-info` objects of `byo-windows`.
+//! Any other program can do the same, instead of this one or as well.
+
+mod draw;
+mod find;
+
+use std::collections::HashMap;
+use std::io;
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use byo::protocol::Command;
+use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::{Prop, byo_write};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::get;
+
+const OBSERVED: [&str; 4] = ["application", "action", "window-info", "opener"];
+
+/// How long to wait for the window of an app that was started.
+const PATIENCE: Duration = Duration::from_secs(15);
+
+/// How many things are found at most.
+const MOST: usize = 8;
+
+type Object = ObjectState;
+
+fn text<'a>(object: &'a Object, name: &str) -> &'a str {
+    match object.props.get(name) {
+        Some(PropValue::Str(value)) => value,
+        _ => "",
+    }
+}
+
+fn is(object: &Object, name: &str) -> bool {
+    object.props.contains_key(name)
+}
+
+/// What is kept in files.
+struct Files {
+    /// The apps that are always in the dock, one per line
+    dock: PathBuf,
+    /// How often each was started
+    counts: PathBuf,
+}
+
+/// What one can choose while searching.
+#[derive(Debug, Clone, PartialEq)]
+enum Found {
+    App(String),
+    Window(String),
+}
+
+/// What is in the dock: an app, or windows of something that isn't installed.
+#[derive(Debug, Clone, PartialEq)]
+struct Item {
+    /// An `application`, or the `app-id` of its windows
+    app: String,
+    is_known: bool,
+    is_kept: bool,
+    /// `window-info` objects, those in front last
+    windows: Vec<String>,
+}
+
+/// What an item of a menu does.
+#[derive(Debug, Clone, PartialEq)]
+enum Does {
+    Show(String),
+    CloseAll(Vec<String>),
+    Launch(Option<String>),
+    Keep(bool),
+}
+
+struct Launcher {
+    out: SharedOut,
+    tree: ObjectTree,
+    files: Option<Files>,
+    /// Without their owner, as in `org_gnome_Calculator`. `None` until there are apps.
+    kept: Option<Vec<String>>,
+    counts: HashMap<String, u32>,
+    /// Apps without windows yet, by when they were started
+    starting: HashMap<String, Instant>,
+    /// Those in the dock that aren't kept there, in the order in which they came
+    order: Vec<String>,
+    /// The number of each app, as our own IDs can't have those of others in them
+    numbers: Vec<String>,
+    is_open: bool,
+    query: String,
+    current: usize,
+    /// The items of the grid that are needed.
+    range: (usize, usize),
+    hovered: Option<usize>,
+    seqs: HashMap<&'static str, u64>,
+    /// The app that a menu is about, and what its items do
+    menu: Option<(String, Vec<Does>)>,
+    dock: Parts,
+    results: Parts,
+    grid: Parts,
+}
+
+fn local(id: &str) -> &str {
+    id.rsplit(':').next().unwrap_or(id)
+}
+
+impl Launcher {
+    fn new(out: SharedOut, files: Option<Files>) -> Self {
+        let read = |path: &PathBuf| std::fs::read_to_string(path).ok();
+        let lines = files.as_ref().and_then(|f| read(&f.dock));
+        let kept = lines.map(|l| l.lines().map(str::to_owned).collect());
+        let counts = files.as_ref().and_then(|f| read(&f.counts));
+        let counts = counts.unwrap_or_default();
+        let counts = counts.lines().filter_map(|line| {
+            let (count, app) = line.split_once(' ')?;
+            Some((app.to_owned(), count.parse().ok()?))
+        });
+        Self {
+            out,
+            tree: ObjectTree::new(),
+            files,
+            kept,
+            counts: counts.collect(),
+            starting: HashMap::new(),
+            order: Vec::new(),
+            numbers: Vec::new(),
+            is_open: false,
+            query: String::new(),
+            current: 0,
+            range: (0, 0),
+            hovered: None,
+            seqs: HashMap::new(),
+            menu: None,
+            dock: Parts::default(),
+            results: Parts::default(),
+            grid: Parts::default(),
+        }
+    }
+
+    fn start(&self) {
+        self.out.batch(|em| {
+            em.observe_many(&OBSERVED)?;
+            em.upsert(
+                "reserve",
+                "space",
+                &[val("bottom", draw::HEIGHT.to_string())],
+            )?;
+            em.upsert("shortcut", "key", &[val("keys", "Meta Meta+Space")])
+        });
+        let mut page = Page::new(());
+        draw::frame(&mut page);
+        page.send(&self.out);
+    }
+
+    fn seq(&mut self, kind: &'static str) -> u64 {
+        let next = self.seqs.entry(kind).or_default();
+        *next += 1;
+        *next - 1
+    }
+
+    fn number(&mut self, app: &str) -> usize {
+        let known = self.numbers.iter().position(|a| a == app);
+        known.unwrap_or_else(|| {
+            self.numbers.push(app.to_owned());
+            self.numbers.len() - 1
+        })
+    }
+
+    /// Apps for people, by their names.
+    fn apps(&self) -> Vec<&Object> {
+        let mut apps = self.tree.objects_of_type("application");
+        apps.retain(|a| !is(a, "hidden") && !text(a, "name").is_empty());
+        apps.sort_by_cached_key(|a| (find::simplify(text(a, "name")), a.id.clone()));
+        apps
+    }
+
+    fn app(&self, name: &str) -> Option<&Object> {
+        let mut apps = self.tree.objects_of_type("application").into_iter();
+        apps.find(|a| local(&a.id) == name)
+    }
+
+    /// Which app a window belongs to. Some spell their name differently.
+    fn app_of(&self, window: &Object) -> Option<&Object> {
+        let id = text(window, "app-id").to_lowercase();
+        if id.is_empty() {
+            return None;
+        }
+        let apps = self.tree.objects_of_type("application");
+        let name = |a: &Object| text(a, "app-id").to_lowercase();
+        let last = |a: &Object| name(a).rsplit('.').next().map(str::to_owned);
+        let mut best: Vec<_> = apps
+            .into_iter()
+            .filter_map(|a| {
+                let rank = if name(a) == id {
+                    0
+                } else if local(&a.id).to_lowercase() == id {
+                    1
+                } else if last(a).as_ref() == Some(&id) {
+                    2
+                } else {
+                    return None;
+                };
+                Some((rank, is(a, "hidden"), a))
+            })
+            .collect();
+        best.sort_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
+        best.first().map(|(.., a)| *a)
+    }
+
+    fn items(&mut self) -> Vec<Item> {
+        let mut windows = self.tree.objects_of_type("window-info");
+        // Dialogs belong to their window.
+        windows.retain(|w| text(w, "parent").is_empty());
+        windows.sort_by_key(|w| text(w, "order").parse::<i64>().unwrap_or(0));
+        let kept = self.kept.clone().unwrap_or_default();
+        let kept = kept.into_iter().filter(|k| self.app(k).is_some());
+        let mut items: Vec<Item> = kept
+            .map(|app| Item {
+                app,
+                is_known: true,
+                is_kept: true,
+                windows: Vec::new(),
+            })
+            .collect();
+        let mut others: Vec<Item> = Vec::new();
+        for window in windows {
+            let app = self.app_of(window);
+            let name = app.map_or(text(window, "app-id"), |a| local(&a.id));
+            let mut all = items.iter_mut().chain(&mut others);
+            let id = window.id.clone();
+            match all.find(|i| i.app == name && i.is_known == app.is_some()) {
+                Some(item) => item.windows.push(id),
+                None => others.push(Item {
+                    app: name.to_owned(),
+                    is_known: app.is_some(),
+                    is_kept: false,
+                    windows: vec![id],
+                }),
+            }
+        }
+        for app in self.starting.keys() {
+            if !items.iter().chain(&others).any(|i| i.app == *app) {
+                others.push(Item {
+                    app: app.clone(),
+                    is_known: true,
+                    is_kept: false,
+                    windows: Vec::new(),
+                });
+            }
+        }
+        self.order.retain(|o| others.iter().any(|i| i.app == *o));
+        for item in &others {
+            if !self.order.contains(&item.app) {
+                self.order.push(item.app.clone());
+            }
+        }
+        others.sort_by_key(|i| self.order.iter().position(|o| *o == i.app));
+        items.extend(others);
+        items
+    }
+
+    /// Something of everything for the first time.
+    fn choose_kept(&self) -> Vec<String> {
+        let kinds = [
+            "FileManager",
+            "WebBrowser",
+            "TerminalEmulator",
+            "TextEditor",
+        ];
+        let apps = self.apps();
+        let mut chosen: Vec<String> = Vec::new();
+        for kind in kinds {
+            let is_it = |a: &&&Object| text(a, "categories").split(' ').any(|c| c == kind);
+            let is_new = |a: &&&Object| !chosen.iter().any(|c| c == local(&a.id));
+            if let Some(app) = apps.iter().filter(is_it).find(is_new) {
+                chosen.push(local(&app.id).to_owned());
+            }
+        }
+        chosen
+    }
+
+    fn found(&self) -> Vec<Found> {
+        if self.query.trim().is_empty() {
+            return Vec::new();
+        }
+        let mut found = Vec::new();
+        for app in self.apps() {
+            let names = ["name", "generic-name", "keywords", "comment"];
+            if let Some(rank) = find::rank(&names.map(|n| text(app, n)), &self.query) {
+                let count = self.counts.get(local(&app.id)).copied().unwrap_or(0);
+                // What someone uses often is probably meant, unless something else fits better.
+                let rank = rank + count.ilog2_or_zero() * 4;
+                found.push((rank, Found::App(app.id.clone())));
+            }
+        }
+        for window in self.tree.objects_of_type("window-info") {
+            if let Some(rank) = find::rank(&[text(window, "title")], &self.query) {
+                found.push((rank * 3 / 4, Found::Window(window.id.clone())));
+            }
+        }
+        found.sort_by_key(|(rank, _)| std::cmp::Reverse(*rank));
+        found.truncate(MOST);
+        found.into_iter().map(|(_, f)| f).collect()
+    }
+
+    fn open(&mut self, is_open: bool, seat: Option<&str>) {
+        if self.is_open == is_open {
+            return;
+        }
+        self.is_open = is_open;
+        self.query.clear();
+        self.current = 0;
+        self.range = (0, 0);
+        self.results.clear();
+        self.grid.clear();
+        let mut page = Page::new(());
+        match is_open {
+            true => {
+                draw::screen(self.apps().len(), &mut page);
+                page.focus("query", seat.unwrap_or_default());
+            }
+            false => page.remove("view", "screen"),
+        }
+        page.send(&self.out);
+    }
+
+    fn launch(&mut self, app: &str, action: Option<&str>, seat: Option<&str>, now: Instant) {
+        let Some(object) = self.app(app) else {
+            return;
+        };
+        let target = object.id.clone();
+        let count = self.counts.entry(app.to_owned()).or_default();
+        *count = count.saturating_add(1);
+        self.save_counts();
+        self.starting.insert(app.to_owned(), now);
+        let seq = self.seq("launch");
+        let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out
+            .batch(|em| em.request("launch", seq, &target, &props));
+    }
+
+    fn save_counts(&self) {
+        let lines = self
+            .counts
+            .iter()
+            .map(|(app, count)| format!("{count} {app}\n"));
+        if let Some(files) = &self.files {
+            write(&files.counts, &lines.collect::<String>());
+        }
+    }
+
+    /// What one can do with an app. `at` says where the menu goes.
+    fn open_menu(&mut self, app: &str, at: &[Prop], seat: Option<&str>) {
+        let items = self.items();
+        let item = items.iter().find(|i| i.app == app);
+        let windows = item.map(|i| i.windows.clone()).unwrap_or_default();
+        let known = self.app(app);
+        let mut all = Vec::new();
+        for window in windows.iter().filter_map(|w| self.tree.get(w)) {
+            let label = byo_kit::page::cut(text(window, "title"), 40);
+            all.push((Some(Does::Show(window.id.clone())), label, false));
+        }
+        let line = (None, String::new(), false);
+        if let Some(known) = known {
+            if !all.is_empty() {
+                all.push(line.clone());
+            }
+            let label = if windows.is_empty() {
+                "Open"
+            } else {
+                "New window"
+            };
+            all.push((Some(Does::Launch(None)), label.to_owned(), false));
+            for action in known.children.iter().filter_map(|c| self.tree.get(c)) {
+                let does = Does::Launch(Some(text(action, "name").to_owned()));
+                let label = text(action, "label").to_owned();
+                // Many say it themselves.
+                if !all.iter().any(|(_, l, _)| *l == label) {
+                    all.push((Some(does), label, false));
+                }
+            }
+            all.push(line.clone());
+            let is_kept = self.kept.iter().flatten().any(|k| k == app);
+            all.push((Some(Does::Keep(!is_kept)), "Keep in dock".into(), is_kept));
+        }
+        if !windows.is_empty() {
+            all.push(line);
+            let label = if windows.len() > 1 {
+                "Close all"
+            } else {
+                "Close"
+            };
+            all.push((Some(Does::CloseAll(windows)), label.to_owned(), false));
+        }
+        let mut page = Page::new(());
+        draw::menu(at, seat, &all, &mut page);
+        page.send(&self.out);
+        let does = all.into_iter().filter_map(|(does, ..)| does).collect();
+        self.menu = Some((app.to_owned(), does));
+        self.hovered = None;
+    }
+
+    fn do_it(&mut self, app: &str, does: Does, seat: Option<&str>, now: Instant) {
+        match does {
+            Does::Show(window) => self.tell_window("activate", &window, seat),
+            Does::CloseAll(windows) => {
+                for window in &windows {
+                    self.tell_window("close", window, seat);
+                }
+            }
+            Does::Launch(action) => {
+                self.open(false, seat);
+                self.launch(app, action.as_deref(), seat, now);
+            }
+            Does::Keep(is_kept) => self.keep(app, is_kept),
+        }
+    }
+
+    /// Whether an app is always in the dock.
+    fn keep(&mut self, app: &str, is_kept: bool) {
+        let kept = self.kept.get_or_insert_default();
+        kept.retain(|k| k != app);
+        if is_kept {
+            kept.push(app.to_owned());
+        }
+        if let Some(files) = &self.files {
+            let lines: String = kept.iter().map(|k| format!("{k}\n")).collect();
+            write(&files.dock, &lines);
+        }
+    }
+
+    fn tell_window(&self, message: &str, info: &String, seat: Option<&str>) {
+        let Some(info) = self.tree.get(info) else {
+            return;
+        };
+        let props: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
+        self.out
+            .batch(|em| em.message(message, text(info, "window"), &props));
+    }
+
+    /// Someone has clicked on something in the dock.
+    fn use_item(&mut self, item: &Item, seat: Option<&str>, now: Instant) {
+        let is_active = |w: &&String| self.tree.get(w).is_some_and(|w| is(w, "active"));
+        match (item.windows.iter().find(is_active), item.windows.last()) {
+            (Some(active), _) if item.windows.len() == 1 => {
+                self.tell_window("minimize", active, seat);
+            }
+            // The one that is furthest back, so that all get their turn
+            (Some(_), _) => self.tell_window("activate", &item.windows[0], seat),
+            (None, Some(last)) => self.tell_window("activate", last, seat),
+            (None, None) if !self.starting.contains_key(&item.app) => {
+                self.launch(&item.app, None, seat, now);
+            }
+            (None, None) => {}
+        }
+    }
+
+    fn choose(&mut self, found: &Found, seat: Option<&str>, now: Instant) {
+        self.open(false, seat);
+        match found {
+            Found::App(id) => self.launch(local(id), None, seat, now),
+            Found::Window(id) => self.tell_window("activate", id, seat),
+        }
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
+        let seat = get(props, "seat");
+        let button = get(props, "button").unwrap_or("0");
+        if let (Some(app), "pointerdown") = (view.strip_prefix("pick-"), kind) {
+            if button == "2" {
+                let at = ["x", "y"].map(|n| {
+                    let name = format!("client-{n}");
+                    val(n, get(props, &name).unwrap_or("0"))
+                });
+                self.open_menu(app, &at, seat);
+            }
+            return button == "2";
+        }
+        let (part, number) = match view.rsplit_once('-') {
+            Some((part, number)) => (part, number.parse::<usize>().ok()),
+            None => (view, None),
+        };
+        match (kind, part, number) {
+            ("activate", "key", _) => self.open(!self.is_open, seat),
+            ("click", "all", _) if button == "0" => self.open(!self.is_open, seat),
+            ("pointerdown", "screen", _) => self.open(false, seat),
+            ("pointerdown", "box", _) => {}
+            ("pointerenter", "app", _) => self.hovered = number,
+            ("pointerleave", "app", _) if self.hovered == number => self.hovered = None,
+            ("click", "app", Some(number)) => {
+                let Some(app) = self.numbers.get(number).cloned() else {
+                    return true;
+                };
+                self.open(false, seat);
+                if button == "1" {
+                    self.launch(&app, None, seat, now);
+                } else if let Some(item) = self.items().iter().find(|i| i.app == app) {
+                    self.use_item(item, seat, now);
+                }
+            }
+            ("pointerdown", "app", Some(number)) if button == "2" => {
+                if let Some(app) = self.numbers.get(number).cloned() {
+                    self.open_menu(&app, &[val("at", view)], seat);
+                }
+            }
+            ("pointerdown", "app", _) => return false,
+            ("activate", "menu", Some(at)) => {
+                let menu = self.menu.as_ref();
+                let chosen = menu.and_then(|(app, all)| Some((app.clone(), all.get(at)?.clone())));
+                if let Some((app, does)) = chosen {
+                    self.do_it(&app, does, seat, now);
+                }
+            }
+            ("close", "menu", _) => {
+                self.menu = None;
+                self.out.batch(|em| em.destroy("popup", "menu"));
+            }
+            ("click", "result", Some(at)) => {
+                if let Some(found) = self.found().get(at) {
+                    self.choose(found, seat, now);
+                }
+            }
+            ("input", "query", _) => {
+                get(props, "value")
+                    .unwrap_or_default()
+                    .clone_into(&mut self.query);
+                self.current = 0;
+            }
+            ("range", "grid", _) => {
+                let side = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
+                self.range = (side("first"), side("last") + 1);
+            }
+            ("open", "grid", _) => {
+                let index: Option<usize> = get(props, "index").and_then(|i| i.parse().ok());
+                let app = index.and_then(|i| self.apps().get(i).map(|a| a.id.clone()));
+                if let Some(app) = app {
+                    self.choose(&Found::App(app), seat, now);
+                }
+            }
+            ("select", "grid", _) => {}
+            ("keydown", "screen", _) => return self.key(props, seat, now),
+            _ => return false,
+        }
+        true
+    }
+
+    fn key(&mut self, props: &[Prop], seat: Option<&str>, now: Instant) -> bool {
+        let found = self.found();
+        match get(props, "key").unwrap_or_default() {
+            "Escape" => self.open(false, seat),
+            "ArrowDown" if found.is_empty() => {
+                let mut page = Page::new(());
+                page.message("select", "grid", &[val("selected", "0")]);
+                page.focus("grid", seat.unwrap_or_default());
+                page.send(&self.out);
+            }
+            "ArrowDown" => self.current = (self.current + 1) % found.len(),
+            "ArrowUp" if !found.is_empty() => {
+                self.current = (self.current + found.len() - 1) % found.len();
+            }
+            "Enter" => {
+                if let Some(found) = found.get(self.current) {
+                    self.choose(found, seat, now);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn update(&mut self, commands: Vec<Command>, now: Instant) {
+        let mut objects = Vec::new();
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    let kind = kind.as_str();
+                    let handled = self.event(kind, local(&id), &props, now).to_string();
+                    self.out
+                        .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
+                }
+                Command::Response { props, .. } => {
+                    if let (Some(app), Some(_)) = (get(&props, "app"), get(&props, "error")) {
+                        self.starting.remove(local(app));
+                    }
+                }
+                Command::Upsert { .. }
+                | Command::Patch { .. }
+                | Command::Destroy { .. }
+                | Command::Push { .. }
+                | Command::Pop => objects.push(command),
+                _ => {}
+            }
+        }
+        if objects.is_empty() {
+            return;
+        }
+        self.tree.apply(&objects, str::to_owned, |_, _| ());
+        if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
+            self.kept = Some(self.choose_kept());
+        }
+        let with_windows: Vec<String> = (self.items().into_iter())
+            .filter(|i| !i.windows.is_empty())
+            .map(|i| i.app)
+            .collect();
+        self.starting.retain(|app, _| !with_windows.contains(app));
+    }
+
+    fn draw(&mut self) {
+        let mut page = Page::new(());
+        let items = self.items();
+        let parts = draw::dock(self, &items);
+        self.dock.update("dock", parts, &mut page);
+        if self.is_open {
+            let count = self.apps().len();
+            let found = self.found();
+            self.current = self.current.min(found.len().saturating_sub(1));
+            let results = draw::results(self, &found);
+            let apps = draw::grid(self);
+            let has_query = !self.query.trim().is_empty();
+            draw::choose(has_query, found.is_empty(), count, &mut page);
+            self.results.update("results", results, &mut page);
+            self.grid.update_in("grid-view", "grid", apps, &mut page);
+        }
+        page.send(&self.out);
+    }
+}
+
+trait Log {
+    fn ilog2_or_zero(self) -> u32;
+}
+
+impl Log for u32 {
+    fn ilog2_or_zero(self) -> u32 {
+        self.checked_ilog2().map_or(0, |l| l + 1)
+    }
+}
+
+fn write(file: &PathBuf, content: &str) {
+    let folder = file.parent().map_or(Ok(()), std::fs::create_dir_all);
+    if let Err(e) = folder.and_then(|()| std::fs::write(file, content)) {
+        tracing::warn!("can't write {}: {e}", file.display());
+    }
+}
+
+fn folder(variable: &str, below_home: &str) -> Option<PathBuf> {
+    let folder = std::env::var_os(variable).map(PathBuf::from);
+    let folder = folder.filter(|f| f.is_absolute());
+    let folder = folder.or_else(|| Some(PathBuf::from(std::env::var_os("HOME")?).join(below_home)));
+    folder.map(|f| f.join("byo-os"))
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let config = folder("XDG_CONFIG_HOME", ".config");
+    let data = folder("XDG_STATE_HOME", ".local/state");
+    let files = config.zip(data).map(|(config, data)| Files {
+        dock: config.join("dock"),
+        counts: data.join("launches"),
+    });
+    let mut launcher = Launcher::new(SharedOut::new(io::stdout()), files);
+    launcher.start();
+    let (sender, inputs) = mpsc::channel();
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(commands)));
+    });
+    loop {
+        launcher.draw();
+        let first = launcher.starting.values().min();
+        let wait = first.map_or(Duration::from_secs(3600), |at| {
+            (*at + PATIENCE).saturating_duration_since(Instant::now())
+        });
+        match inputs.recv_timeout(wait) {
+            Ok(first) => {
+                launcher.update(first, Instant::now());
+                // Whatever else there is, too, before it is drawn
+                while let Ok(more) = inputs.try_recv() {
+                    launcher.update(more, Instant::now());
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => {
+                let now = Instant::now();
+                launcher.starting.retain(|_, at| *at + PATIENCE > now);
+            }
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
