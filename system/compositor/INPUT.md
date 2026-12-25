@@ -54,6 +54,22 @@ Events and messages name the seat they are about in the `seat` prop. An app for
 one person can ignore it. One that sends messages in response to an event should pass
 it on. Without it, messages are about the compositor's own seat.
 
+## Whether someone is there
+
+`?idle` is answered once nobody has used a seat for a while, in milliseconds. `?active` is
+answered when someone uses it again. That is what turns off the screen, or tells others that
+you are away:
+
+```
+?idle 0 compositor:seat after=300000
+.idle 0
+?active 0 compositor:seat
+.active 0
+```
+
+While a view with `keep-awake` can be seen, such as a video, every seat counts as used,
+unless the request has `only-input`.
+
 ## Keys
 
 `keydown` and `keyup` go to the object that has the focus, through everything that it

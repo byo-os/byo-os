@@ -111,6 +111,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_plugins((
             measure::MeasurePlugin,
             frame::FramePlugin,
+            idle::IdlePlugin,
             screenshot::ScreenshotPlugin,
             scroll_message::ScrollMessagePlugin,
         ))
@@ -1856,4 +1857,41 @@ fn cursors_are_those_of_what_the_pointer_is_over() {
     assert_eq!(image.hotspot, (0, 0));
     let image = app.world().resource::<Assets<Image>>().get(&image.handle);
     assert_eq!(image.unwrap().data.as_deref(), Some(&[79, 39, 19, 128][..]));
+}
+
+#[test]
+fn seats_become_idle() {
+    let (mut app, output) = app_with_output();
+    let mut wait = |app: &mut App| {
+        std::thread::sleep(Duration::from_millis(60));
+        app.update();
+        app.update();
+        output.take_now()
+    };
+    send(&mut app, "+view a:v width=9 height=9 keep-awake");
+    send(
+        &mut app,
+        "?idle 0 seat after=40 ?idle 1 seat after=40 only-input",
+    );
+    let sent = wait(&mut app);
+    assert!(
+        sent.contains(".idle 1") && !sent.contains(".idle 0"),
+        "{sent}"
+    );
+
+    // It begins when nobody can see it any more.
+    send(&mut app, "@view a:v hidden");
+    assert!(!output.take_now().contains(".idle"));
+    let sent = wait(&mut app);
+    assert!(sent.contains(".idle 0"), "{sent}");
+
+    send(&mut app, "?active 0 compositor:seat ?active 1 a:other");
+    let sent = wait(&mut app);
+    assert!(!sent.contains(".active"), "{sent}");
+    mouse(&mut app, 5.0, 5.0, None);
+    let sent = wait(&mut app);
+    assert!(
+        sent.contains(".active 0") && !sent.contains(".active 1"),
+        "{sent}"
+    );
 }

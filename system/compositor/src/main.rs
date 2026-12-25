@@ -6,6 +6,7 @@ mod events;
 mod font;
 mod frame;
 mod id_map;
+mod idle;
 mod io;
 mod kitty_gfx;
 mod measure;

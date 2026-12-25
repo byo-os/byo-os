@@ -1,6 +1,7 @@
 //! Command processing system — translates BYO commands into ECS operations.
 
 use std::collections::HashSet;
+use std::time::Duration;
 
 use bevy::ecs::component::Mutable;
 use bevy::ecs::message::MessageCursor;
@@ -12,9 +13,10 @@ use byo::tree::arrange_children;
 use crate::buffer::{self, BufferProps};
 use crate::components::*;
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
-use crate::events::seat::{SeatInput, SeatMember};
+use crate::events::seat::{SeatInput, SeatMember, Seats};
 use crate::frame::FrameRequests;
 use crate::id_map::IdMap;
+use crate::idle::{Idle, Wish};
 use crate::io::ByoBatch;
 use crate::measure::{MeasureRequest, TextHitRequest};
 use crate::props::layer::LayerProps;
@@ -180,6 +182,28 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     let mut requests = world.resource_mut::<ScreenshotRequests>();
                     requests.0.push((target.to_string(), *seq));
                 }
+            }
+
+            byo::Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } if matches!(kind.as_str(), "idle" | "active") => {
+                let seat = targets.first().map(ToString::to_string).unwrap_or_default();
+                let seat = match world.get_resource::<Seats>() {
+                    Some(seats) => seats.full_name(&seat),
+                    None => seat,
+                };
+                let after = prop_f32(props, "after").unwrap_or(0.0).max(0.0);
+                let wish = match kind.as_str() {
+                    // Longer ones are the same as never.
+                    "idle" => Wish::Idle(Duration::from_millis(after.min(1e10) as u64)),
+                    _ => Wish::Active,
+                };
+                let only_input = props.iter().any(|p| p.key() == "only-input");
+                let mut idle = world.resource_mut::<Idle>();
+                idle.ask(seat, *seq, wish, only_input);
             }
 
             byo::Command::Request {

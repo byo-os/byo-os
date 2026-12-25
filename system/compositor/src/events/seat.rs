@@ -23,6 +23,7 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 use super::config::{EventSubscriptions, Phase};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use crate::id_map::IdMap;
+use crate::idle::Idle;
 use crate::io::{Overtaking, Received, StdoutEmitter};
 use crate::props::view::ViewProps;
 use crate::tree::ByoNode;
@@ -137,8 +138,21 @@ impl Seats {
         Some(&seat.focus.last()?.target)
     }
 
+    /// The seat of whoever uses the pointer.
+    pub fn pointer_seat(&self) -> Option<&str> {
+        self.pointer_seat.as_deref().filter(|s| !s.is_empty())
+    }
+
     fn own(&self, id: &str) -> String {
         format!("{}:{id}", self.client)
+    }
+
+    /// The name of a seat in a request, which leaves out the compositor's own.
+    pub fn full_name(&self, id: &str) -> String {
+        match id.contains(':') {
+            true => id.to_owned(),
+            false => self.own(id),
+        }
     }
 }
 
@@ -164,6 +178,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         let mut run = Run {
             world,
             seats: &mut seats,
+            used: Vec::new(),
         };
         run.update_pointer_seat();
         run.forget_what_is_gone();
@@ -177,6 +192,10 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         run.start_keys();
         run.finish_quickly();
         run.update_imes();
+        let used = run.used;
+        if let Some(mut idle) = world.get_resource_mut::<Idle>() {
+            used.iter().for_each(|seat| idle.note(seat));
+        }
     });
     if let Some(overtaking) = world.get_resource::<Overtaking>().cloned() {
         overtaking.catch_up(&mut world.resource_mut::<Received>());
@@ -186,6 +205,8 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
 struct Run<'a> {
     world: &'a World,
     seats: &'a mut Seats,
+    /// Those that got keys.
+    used: Vec<String>,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -733,6 +754,7 @@ impl Run<'_> {
         let Some(seat) = self.seat_of_device(&key.keyboard) else {
             return;
         };
+        self.used.push(seat.clone());
         let queue = &mut self.state(&seat).queue;
         // Don't go on repeating after the key is up, just because an app is slow.
         let is_behind = queue

@@ -391,6 +391,7 @@ pub fn setup_io(
             #handle view?text-hit,text?text-hit
             #handle view?focus,view?blur,view?text,view?compose
             #handle layer?focus,layer?blur,layer?text,layer?compose
+            #handle seat?idle,seat?active
             #handle keyboard?keydown,keyboard?keyup
             #tap view!scroll
             +seat {seat::SEAT}
