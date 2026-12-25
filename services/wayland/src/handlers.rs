@@ -131,6 +131,7 @@ impl State {
     }
 
     fn set_framed(&mut self, surface: &WlSurface, is_framed: bool) {
+        Content::of(surface, |c| c.is_framed = is_framed);
         let Some(root) = self.root_of(surface) else {
             return;
         };
@@ -272,7 +273,18 @@ impl XdgShellHandler for State {
     }
 }
 
-impl XdgDialogHandler for State {}
+impl XdgDialogHandler for State {
+    fn modal_changed(&mut self, toplevel: ToplevelSurface, is_modal: bool) {
+        let Some(root) = self.root_of(toplevel.wl_surface()) else {
+            return;
+        };
+        root.is_modal = is_modal;
+        if root.is_mapped {
+            let id = root.id.clone();
+            self.refresh(&id);
+        }
+    }
+}
 
 impl XdgDecorationHandler for State {
     fn new_decoration(&mut self, toplevel: ToplevelSurface) {

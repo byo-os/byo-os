@@ -200,6 +200,7 @@ impl State {
         root.app = window.class();
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
+        root.is_modal = window.is_popup(); // This is what Smithay calls it.
         self.refresh(&id);
     }
 

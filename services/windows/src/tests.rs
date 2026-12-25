@@ -74,6 +74,25 @@ fn new_windows_are_active_and_on_top() {
 }
 
 #[test]
+fn dialogs_that_come_before_their_window() {
+    let mut t = Test::new();
+    t.open("b", "width=400 height=300 parent=app:a");
+    t.open("a", "width=600 height=400");
+    assert!(t.window("b").active && !t.window("a").active);
+    assert!(t.window("a").order < t.window("b").order);
+}
+
+#[test]
+fn a_modal_dialog_has_the_focus_of_its_window() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400");
+    t.open("b", "width=400 height=300 parent=a modal");
+    t.open("c", "width=400 height=300");
+    has(&t.send(".activate app:a"), "!activate 3 app:b");
+    assert!(t.window("b").active && t.window("a").order > t.window("c").order);
+}
+
+#[test]
 fn windows_that_are_too_large() {
     let mut t = Test::new();
     let out = t.open("a", "width=400 height=900");

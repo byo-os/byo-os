@@ -306,9 +306,16 @@ impl Daemon {
             return Ok(());
         }
         if was_restored {
-            self.restack()
-        } else {
-            self.activate(id, "")
+            return self.restack();
+        }
+        // Its dialogs may have been there first.
+        let is_dialog = |w: &&String| *w != id && self.is_in(w, id) && !self.windows[*w].minimized;
+        match self.stack.iter().rev().find(is_dialog).cloned() {
+            Some(dialog) => {
+                self.raise(id)?;
+                self.activate(&dialog, "")
+            }
+            None => self.activate(id, ""),
         }
     }
 
@@ -400,8 +407,30 @@ impl Daemon {
         Ok(())
     }
 
+    /// The window itself, or a dialog that it waits for.
+    fn waits_for(&self, id: &str) -> String {
+        let mut id = id;
+        // Apps could make a circle.
+        for _ in 0..16 {
+            let dialog = self.stack.iter().rev().find(|w| {
+                let window = &self.windows[*w];
+                window.modal && !window.minimized && window.parent.as_deref() == Some(id)
+            });
+            match dialog {
+                Some(dialog) => id = dialog,
+                None => break,
+            }
+        }
+        id.to_owned()
+    }
+
     /// Bring a window to the front, and ask its app to take the focus.
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        let dialog = self.waits_for(id);
+        if dialog != id {
+            self.raise(id)?;
+        }
+        let id = dialog.as_str();
         if let Some(window) = self.windows.get_mut(id) {
             window.minimized = false;
         }
@@ -711,7 +740,8 @@ impl Daemon {
     }
 
     fn emit_activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
-        self.emit("activate", id, &[Prop::val("seat", seat)])
+        let id = self.waits_for(id);
+        self.emit("activate", &id, &[Prop::val("seat", seat)])
     }
 
     /// Keys for windows, before the app gets them.

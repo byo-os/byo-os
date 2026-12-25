@@ -106,6 +106,8 @@ pub struct Root {
     pub caret: Option<Rectangle<i32, Logical>>,
     /// A menu, which a click elsewhere closes.
     pub is_menu: bool,
+    /// Its parent waits for it.
+    pub is_modal: bool,
     /// The app wants the pointer to stay where it is.
     pub is_locked: bool,
     /// The window can have that until it is there: sent as messages then.
@@ -121,7 +123,6 @@ impl Root {
         Self {
             id,
             role,
-            surface,
             is_mapped: false,
             geometry: Rectangle::default(),
             surfaces: Vec::new(),
@@ -133,17 +134,19 @@ impl Root {
             is_active: false,
             is_minimized: false,
             asked: None,
-            is_framed: false,
+            is_framed: Content::of(&surface, |c| c.is_framed),
             radius: 0.0,
             cursor: String::new(),
             purpose: "",
             caret: None,
             is_menu: false,
+            is_modal: false,
             is_locked: false,
             wishes: Vec::new(),
             input: Rectangle::default(),
             frame_sent: Vec::new(),
             body_sent: String::new(),
+            surface,
         }
     }
 
@@ -325,6 +328,9 @@ impl Root {
         }
         if let Some(parent) = &self.parent {
             props.push(Prop::val("parent", parent.as_str()));
+        }
+        if self.is_modal {
+            props.push(Prop::flag("modal"));
         }
         if !self.is_framed {
             props.push(Prop::val("decorations", "none"));

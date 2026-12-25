@@ -20,6 +20,7 @@ other object:
 | `fixed`                     | It can't be resized                                        |
 | `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
 | `parent`                    | The window that a dialog is about. It stays above that     |
+| `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `decorations=none`          | The app draws the frame itself                             |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 

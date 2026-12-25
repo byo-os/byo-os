@@ -109,6 +109,8 @@ pub struct Window {
     /// The app draws the frame itself.
     pub undecorated: bool,
     pub resizable: bool,
+    /// Its parent waits for it.
+    pub modal: bool,
     /// How large the content is, as the app says.
     pub size: Size,
     min: Size,
@@ -148,6 +150,7 @@ impl Window {
             parent: None,
             undecorated: false,
             resizable: true,
+            modal: false,
             size: Size::default(),
             min: MIN_SIZE,
             max: Size::default(),
@@ -220,6 +223,7 @@ impl Window {
         let undecorated = prop(props, "decorations") == Some("none");
         self.undecorated = undecorated;
         self.resizable = !flag(props, "fixed");
+        self.modal = flag(props, "modal");
         let size = |w, h| Size {
             w: number(props, w).unwrap_or(0.0).max(0.0),
             h: number(props, h).unwrap_or(0.0).max(0.0),

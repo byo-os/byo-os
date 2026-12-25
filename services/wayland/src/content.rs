@@ -113,6 +113,8 @@ pub struct Content {
     source: Option<Rectangle<f64, Logical>>,
     colors: Colors,
     alpha: f32,
+    /// Whether the client wants a frame around it, which it can say before it is a window.
+    pub is_framed: bool,
     pub callbacks: Callbacks,
 }
 
@@ -132,6 +134,7 @@ impl Content {
             source: None,
             colors: Colors::default(),
             alpha: 1.0,
+            is_framed: false,
             callbacks: Callbacks::default(),
         }
     }
