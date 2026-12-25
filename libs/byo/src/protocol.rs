@@ -503,6 +503,8 @@ pub enum MessageKind {
     ScrollTo,
     /// `.scroll-by` — adjust scroll position by delta
     ScrollBy,
+    /// `.reveal` — scroll what an object is in, so that it can be seen
+    Reveal,
     /// `.focus` — give an object the focus of a seat
     Focus,
     /// `.blur` — take the focus of a seat away from an object
@@ -527,6 +529,7 @@ impl MessageKind {
         match self {
             MessageKind::ScrollTo => "scroll-to",
             MessageKind::ScrollBy => "scroll-by",
+            MessageKind::Reveal => "reveal",
             MessageKind::Focus => "focus",
             MessageKind::Blur => "blur",
             MessageKind::Text => "text",
@@ -544,6 +547,7 @@ impl MessageKind {
         match s.as_ref() {
             "scroll-to" => MessageKind::ScrollTo,
             "scroll-by" => MessageKind::ScrollBy,
+            "reveal" => MessageKind::Reveal,
             "focus" => MessageKind::Focus,
             "blur" => MessageKind::Blur,
             "text" => MessageKind::Text,

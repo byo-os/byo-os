@@ -74,8 +74,8 @@ pub struct ViewProps {
     // Focus (see INPUT.md)
     pub focusable: bool,
     pub focus_over: bool,
+    pub autofocus: bool,
     pub input_purpose: Option<String>,
-    pub caret: Option<String>,
     // Box shadow
     pub box_shadow: Option<String>,
     #[prop(skip)]

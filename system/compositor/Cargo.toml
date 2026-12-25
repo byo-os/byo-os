@@ -11,6 +11,8 @@ alacritty_terminal = { version = "0.25", default-features = false }
 serde.workspace = true
 toml.workspace = true
 base64 = "0.22"
+# The version that Bevy uses
+parley = { version = "0.11", default-features = false }
 ttf-parser = "0.25"
 image = { version = "0.25", default-features = false, features = ["png"] }
 

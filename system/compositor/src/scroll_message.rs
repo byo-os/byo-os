@@ -9,7 +9,7 @@
 //! so daemons (e.g. controls) can update scrollbar visuals.
 
 use bevy::prelude::*;
-use bevy::ui::{ScrollPosition, UiSystems};
+use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform, UiSystems};
 use byo::protocol::{EventKind, Prop};
 
 use crate::events::config::EventSubscriptions;
@@ -30,7 +30,13 @@ impl Plugin for ScrollMessagePlugin {
                 PreUpdate,
                 process_scroll_messages.after(crate::commands::process_commands),
             )
-            .add_systems(PostUpdate, finish_scroll_messages.after(UiSystems::Layout));
+            .add_message::<Reveal>()
+            .add_systems(
+                PostUpdate,
+                (reveal, finish_scroll_messages)
+                    .chain()
+                    .after(UiSystems::Layout),
+            );
     }
 }
 
@@ -55,6 +61,73 @@ pub enum ScrollMessage {
         dx: f32,
         dy: f32,
     },
+}
+
+/// A `.reveal` message, with its target.
+#[derive(Message)]
+pub struct Reveal(pub String);
+
+/// Scroll what an object is in as little as it takes to see it.
+fn reveal(
+    mut messages: MessageReader<Reveal>,
+    id_map: Res<IdMap>,
+    nodes: Query<(&ComputedNode, &UiGlobalTransform)>,
+    scrollable: Query<(&Node, &ScrollPosition)>,
+    parents: Query<&ChildOf>,
+    mut pending: ResMut<PendingScrollEvents>,
+    mut redraw: MessageWriter<bevy::window::RequestRedraw>,
+) {
+    for Reveal(target) in messages.read() {
+        let Some(entity) = id_map.get_entity(target) else {
+            continue;
+        };
+        let bounds = |entity| {
+            let (node, transform) = nodes.get(entity).ok()?;
+            let rect = Rect::from_center_size(transform.translation, node.size());
+            Some((rect, node.inverse_scale_factor))
+        };
+        let Some((mut rect, _)) = bounds(entity) else {
+            continue;
+        };
+        for ancestor in parents.iter_ancestors(entity) {
+            let Ok((node, position)) = scrollable.get(ancestor) else {
+                continue;
+            };
+            let Some((view, scale)) = bounds(ancestor) else {
+                continue;
+            };
+            let along = |axis, start: f32, end: f32, view_start: f32, view_end: f32| match axis {
+                OverflowAxis::Scroll if start < view_start => start - view_start,
+                OverflowAxis::Scroll if end > view_end => (end - view_end).min(start - view_start),
+                _ => 0.0,
+            };
+            let delta = Vec2::new(
+                along(
+                    node.overflow.x,
+                    rect.min.x,
+                    rect.max.x,
+                    view.min.x,
+                    view.max.x,
+                ),
+                along(
+                    node.overflow.y,
+                    rect.min.y,
+                    rect.max.y,
+                    view.min.y,
+                    view.max.y,
+                ),
+            );
+            if delta != Vec2::ZERO {
+                pending.0.push(PendingScroll {
+                    entity: ancestor,
+                    position: position.0 + delta * scale,
+                    notify: true,
+                });
+                rect = Rect::from_center_size(rect.center() - delta, rect.size());
+                redraw.write(bevy::window::RequestRedraw);
+            }
+        }
+    }
 }
 
 /// Where a message wants an entity to be.

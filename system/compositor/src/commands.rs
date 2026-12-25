@@ -10,11 +10,11 @@ use byo::protocol::MessageKind;
 use byo::tree::arrange_children;
 
 use crate::components::*;
-use crate::events::engine::{EngineHandle, EngineInput};
+use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat::{SeatInput, SeatMember};
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
-use crate::measure::MeasureRequest;
+use crate::measure::{MeasureRequest, TextHitRequest};
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
@@ -22,7 +22,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::window::WindowRender;
-use crate::scroll_message::ScrollMessage;
+use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::tailwind::class_order;
 use crate::transition::state::ActiveTransitions;
 use crate::tree::{self, ByoNode};
@@ -136,21 +136,25 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Ack { kind, seq, props } => {
-                if let Some(engine) = world.get_resource::<EngineHandle>() {
-                    let handled = props.iter().any(|p| {
-                        matches!(p, byo::Prop::Value { key, value } if key.as_ref() == "handled" && value.as_ref() == "true")
-                            || matches!(p, byo::Prop::Boolean { key } if key.as_ref() == "handled")
-                    });
-                    let capture = props.iter().any(|p| {
-                        matches!(p, byo::Prop::Value { key, value } if key.as_ref() == "capture" && value.as_ref() == "true")
-                            || matches!(p, byo::Prop::Boolean { key } if key.as_ref() == "capture")
-                    });
-                    engine.send(EngineInput::Ack {
-                        kind: kind.clone(),
-                        seq: *seq,
-                        handled,
-                        capture,
-                    });
+                let has = |name| {
+                    props.iter().any(|p| match p {
+                        byo::Prop::Value { key, value } => key == name && value == "true",
+                        byo::Prop::Boolean { key } => key == name,
+                        _ => false,
+                    })
+                };
+                let ack = Ack {
+                    kind: kind.clone(),
+                    seq: *seq,
+                    handled: has("handled"),
+                    capture: has("capture"),
+                };
+                // What an input method sent before it comes first.
+                let inputs = world.get_resource::<Messages<SeatInput>>();
+                if inputs.is_some_and(|m| m.iter_current_update_messages().next().is_some()) {
+                    world.write_message(SeatInput::Ack(ack));
+                } else if let Some(engine) = world.get_resource::<EngineHandle>() {
+                    engine.send(EngineInput::Ack(ack));
                 }
             }
 
@@ -161,6 +165,22 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     world.write_message(MeasureRequest {
                         target: target.as_ref().to_string(),
                         seq: *seq,
+                    });
+                }
+            }
+
+            byo::Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } if kind.as_str() == "text-hit" => {
+                if let Some(target) = targets.first() {
+                    let point = |name| prop_f32(props, name).unwrap_or(0.0);
+                    world.write_message(TextHitRequest {
+                        target: target.to_string(),
+                        seq: *seq,
+                        point: Vec2::new(point("client-x"), point("client-y")),
                     });
                 }
             }
@@ -217,6 +237,14 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     dx: prop_f32(props, "dx").unwrap_or(0.0),
                     dy: prop_f32(props, "dy").unwrap_or(0.0),
                 });
+            }
+
+            byo::Command::Message {
+                kind: MessageKind::Reveal,
+                target,
+                ..
+            } => {
+                world.write_message(Reveal(target.to_string()));
             }
 
             byo::Command::Message {
@@ -387,6 +415,11 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 Effects::default(),
                 ActiveTransitions::default(),
             ));
+            if let Some(id) = id
+                && props.iter().any(|p| p.key() == "autofocus")
+            {
+                world.write_message(SeatInput::Autofocus(id.to_owned()));
+            }
         }
         "text" => {
             let props = TextProps::from_props(props);

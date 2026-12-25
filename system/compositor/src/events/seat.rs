@@ -20,7 +20,7 @@ use byo::FromProps;
 use byo::protocol::{EventKind, MessageKind, Prop};
 
 use super::config::{EventSubscriptions, Phase};
-use super::engine::{EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
+use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::props::view::ViewProps;
@@ -51,6 +51,10 @@ pub enum SeatInput {
     },
     /// The compositor's pointer pressed an object.
     Press(Entity),
+    /// There is a new object with the `autofocus` prop.
+    Autofocus(String),
+    /// An answer to an event, which has to wait for the messages before it.
+    Ack(Ack),
 }
 
 /// Something that waits for the keys before it.
@@ -303,13 +307,9 @@ impl Run<'_> {
             return;
         }
         let mut props = vec![Prop::val("target", target), Prop::val("seat", seat)];
-        if let Some(view) = self.entity(target).and_then(|e| self.view(e)) {
-            if let Some(purpose) = &view.input_purpose {
-                props.push(Prop::val("purpose", purpose.as_str()));
-            }
-            if let Some(caret) = &view.caret {
-                props.push(Prop::val("caret", relative_to(target, caret)));
-            }
+        let view = self.entity(target).and_then(|e| self.view(e));
+        if let Some(purpose) = view.and_then(|v| v.input_purpose.as_deref()) {
+            props.push(Prop::val("purpose", purpose));
         }
         self.send_to_engine(EngineInput::Key(KeyEvent {
             kind,
@@ -347,23 +347,29 @@ impl Run<'_> {
         }
     }
 
-    /// Give an object the focus. What had it loses it, unless the object is in a
-    /// `focus-over` that wasn't in the stack yet.
-    fn focus(&mut self, seat: &str, target: &str) {
-        let Some(entity) = self.entity(target) else {
-            warn!("can't focus {target:?}, which doesn't exist");
-            return;
-        };
-        let scope = self
-            .scope_of(entity)
-            .and_then(|e| self.id(e))
-            .map(str::to_owned);
+    /// The `focus-over` that an object is in, and the level of the stack where it would
+    /// have the focus.
+    fn level(&mut self, seat: &str, target: &str) -> Option<(Option<String>, usize)> {
+        let entity = self.entity(target)?;
+        let scope = self.scope_of(entity).and_then(|e| self.id(e));
+        let scope = scope.map(str::to_owned);
         let stack = &self.state(seat).focus;
         let level = match stack.iter().position(|f| f.scope == scope) {
             Some(level) => level,
             None if scope.is_none() => 0,
             None => stack.len(),
         };
+        Some((scope, level))
+    }
+
+    /// Give an object the focus. What had it loses it, unless the object is in a
+    /// `focus-over` that wasn't in the stack yet.
+    fn focus(&mut self, seat: &str, target: &str) {
+        let Some((scope, level)) = self.level(seat, target) else {
+            warn!("can't focus {target:?}, which doesn't exist");
+            return;
+        };
+        let stack = &self.state(seat).focus;
         if stack.get(level).is_some_and(|f| f.target == target) {
             self.unfocus(seat, level + 1);
             return;
@@ -577,6 +583,20 @@ impl Run<'_> {
                 }
                 return;
             }
+            SeatInput::Ack(ack) => {
+                self.send_to_engine(EngineInput::Ack(ack));
+                return;
+            }
+            SeatInput::Autofocus(id) => {
+                let seat = self.seats.own(SEAT);
+                // It never takes the focus away.
+                if let Some((_, level)) = self.level(&seat, &id)
+                    && level == self.state(&seat).focus.len()
+                {
+                    self.focus(&seat, &id);
+                }
+                return;
+            }
             SeatInput::Message {
                 kind,
                 target,
@@ -627,7 +647,13 @@ impl Run<'_> {
             (MessageKind::Text, Some(level)) => {
                 self.state(&seat).focus[level].composing.clear();
                 let text = prop(&props, "text").unwrap_or_default().to_owned();
-                let props = vec![Prop::val("text", text)];
+                let mut event = vec![Prop::val("text", text)];
+                for name in ["delete-before", "delete-after"] {
+                    if let Some(count) = prop(&props, name) {
+                        event.push(Prop::val(name, count));
+                    }
+                }
+                let props = event;
                 self.send_text(&seat, &target, EventKind::TextInput, props);
             }
             (MessageKind::Compose, Some(level)) => {
@@ -636,10 +662,14 @@ impl Run<'_> {
                 let cursor = prop(&props, "cursor").and_then(|c| c.parse().ok());
                 let cursor = cursor.unwrap_or(length).min(length);
                 self.state(&seat).focus[level].composing.clone_from(&text);
-                let props = vec![
+                let mut event = vec![
                     Prop::val("text", text),
                     Prop::val("cursor", cursor.to_string()),
                 ];
+                if let Some(spans) = prop(&props, "spans") {
+                    event.push(Prop::val("spans", spans));
+                }
+                let props = event;
                 self.send_text(&seat, &target, EventKind::Composition, props);
             }
             // It came too late: the text belongs to what had the focus.

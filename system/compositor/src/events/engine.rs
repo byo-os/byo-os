@@ -319,6 +319,15 @@ impl Event {
     }
 }
 
+/// The answer to an event.
+#[derive(Debug, Clone)]
+pub struct Ack {
+    pub kind: EventKind,
+    pub seq: u64,
+    pub handled: bool,
+    pub capture: bool,
+}
+
 /// Messages sent to the propagation engine.
 pub enum EngineInput {
     /// A new event from a keyboard or input method.
@@ -333,15 +342,11 @@ pub enum EngineInput {
         id: String,
         props: Vec<Prop>,
     },
-    /// ACK received from the stdin reader thread.
-    Ack {
-        kind: EventKind,
-        seq: u64,
-        handled: bool,
-        capture: bool,
-    },
+    Ack(Ack),
     /// An entity was destroyed — release any captures targeting it.
-    EntityDestroyed { byo_id: String },
+    EntityDestroyed {
+        byo_id: String,
+    },
     /// Shutdown the engine thread.
     #[allow(dead_code)]
     Shutdown,
@@ -620,12 +625,12 @@ impl Engine {
             EngineInput::Direct { kind, id, props } => {
                 self.emit(&kind, &id, &props);
             }
-            EngineInput::Ack {
+            EngineInput::Ack(Ack {
                 kind,
                 seq,
                 handled,
                 capture,
-            } => self.handle_ack(kind, seq, handled, capture),
+            }) => self.handle_ack(kind, seq, handled, capture),
             EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
             EngineInput::Shutdown => {}
         }
@@ -919,7 +924,8 @@ impl Engine {
             && let Some((spine, text)) = event.text
         {
             let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
-            queue.push_front(Event::Key(KeyEvent {
+            // An input method may have sent text of its own while it had the key.
+            queue.push_back(Event::Key(KeyEvent {
                 kind: EventKind::TextInput,
                 props: vec![
                     Prop::val("text", text),
@@ -1310,12 +1316,12 @@ mod tests {
             self.engine.handle(EngineInput::Pointer(event));
         }
         fn ack(&mut self, kind: EventKind, seq: u64, handled: bool, capture: bool) {
-            self.engine.handle(EngineInput::Ack {
+            self.engine.handle(EngineInput::Ack(Ack {
                 kind,
                 seq,
                 handled,
                 capture,
-            });
+            }));
         }
         fn time_out(&mut self) {
             self.engine.check_timeouts(Instant::now() + ACK_TIMEOUT * 2);

@@ -586,6 +586,14 @@ async fn messages_go_to_the_compositor_of_the_seat() {
         assert_no_message(&mut two_rx);
     }
 
+    // Keys go where the seat of their keyboard is.
+    send_byo(&mut router, pid(1), "#handle keyboard?keydown").await;
+    send_byo(&mut router, pid(3), "+keyboard k seat=two:s").await;
+    send_byo(&mut router, pid(3), ".keydown k key=a").await;
+    let s = recv_byo_raw(&mut two_rx);
+    assert!(s.contains(".keydown app:k key=a"), "{s}");
+    assert_no_message(&mut one_rx);
+
     send_byo(&mut router, pid(2), "!focus 0 app:v seat=s").await;
     let s = recv_byo_raw(&mut app_rx);
     assert!(s.contains("!focus 0 v seat=two:s"), "{s}");

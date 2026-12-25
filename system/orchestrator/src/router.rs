@@ -18,7 +18,7 @@ use byo::tree::{PropValue, map_to_props, props_to_map};
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
 use crate::id::QualifiedId;
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
-use crate::state::{Author, Changes, Kind, ObjectTree, Props, apply_patch};
+use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, apply_patch};
 use crate::view::View;
 
 /// How long a daemon may take to answer `?expand` before the app it holds up is
@@ -1577,7 +1577,7 @@ impl Router {
         // Where several compositors handle the same, the one whose seat it is about
         // has to.
         if self.lookup_handler(obj_type, kind) == Some(target_pid)
-            && let Some(compositor) = self.seat_compositor(props)
+            && let Some(compositor) = self.seat_compositor(props, obj, &qid)
             && self.observes(target_pid, "seat")
         {
             target_pid = compositor;
@@ -1594,13 +1594,24 @@ impl Router {
         view.is_some_and(|v| v.types().contains(kind))
     }
 
-    /// The compositor that made the seat in `props`. Other clients can make seats
-    /// too, and it is up to the handler what to do with those.
-    fn seat_compositor(&self, props: &[Prop]) -> Option<ProcessId> {
-        let seat = props.iter().find_map(|p| match p {
-            Prop::Value { key, value } if key == "seat" => QualifiedId::parse(value),
+    /// The compositor that made the seat which a command with `props` is about, or
+    /// else the seat that its target, such as a keyboard, belongs to. Other clients
+    /// can make seats too, and it is up to the handler what to do with those.
+    fn seat_compositor(
+        &self,
+        props: &[Prop],
+        target: &Object,
+        target_id: &QualifiedId,
+    ) -> Option<ProcessId> {
+        let named = props.iter().find_map(|p| match p {
+            Prop::Value { key, value } if key == "seat" => Some(value.to_string()),
             _ => None,
-        })?;
+        });
+        let of_target = || match target.props.get("seat") {
+            Some(PropValue::Str(seat)) => Some(crate::id::qualify(target_id.client(), seat)),
+            _ => None,
+        };
+        let seat = QualifiedId::parse(&named.or_else(of_target)?)?;
         let owner = self.state.get(&seat)?.owner;
         self.observes(owner, "seat").then_some(owner)
     }

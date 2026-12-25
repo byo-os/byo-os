@@ -1351,7 +1351,7 @@ fn input_methods_are_clients_like_others() {
 
     // It takes a key, and shows something else instead.
     let ime = |event: &str| match event {
-        "keydown i:m k" => (true, ".compose a:one text=か"),
+        "keydown i:m k" => (true, ".compose a:one text=か spans=\"0-1 raw\""),
         "keydown i:m Enter" => (true, ".text a:one text=蚊"),
         _ => (false, ""),
     };
@@ -1370,6 +1370,20 @@ fn input_methods_are_clients_like_others() {
         "keyup i:m x",
     ];
     assert_eq!(deliver(&mut app, &output, ime), expected);
+
+    // It ends the composition and lets the key through.
+    press(&mut app, "compositor:keyboard", "s", "s");
+    let sent = deliver(&mut app, &output, |event| match event {
+        "keydown i:m s" => (false, ".text a:one text=か"),
+        _ => (false, ""),
+    });
+    let expected = [
+        "keydown i:m s",
+        "textinput a:one か",
+        "textinput a:one s",
+        "keyup i:m s",
+    ];
+    assert_eq!(sent, expected);
 
     // What it hasn't finished isn't lost, whether the focus moves or it crashes.
     send(&mut app, ".compose a:one text=k .focus a:two");
@@ -1447,6 +1461,21 @@ fn focus_over_keeps_the_focus_below() {
 }
 
 #[test]
+fn autofocus_never_takes_the_focus_away() {
+    let (mut app, output) = app_with_output();
+    let events = "events=\"focus,blur\"";
+    send(&mut app, &format!("+view a:one autofocus {events}"));
+    send(&mut app, &format!("+view a:two autofocus {events}"));
+    // In a new focus-over, it goes on top.
+    send(
+        &mut app,
+        &format!("+view a:over focus-over {{ +view a:three autofocus {events} }}"),
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:one", "focus a:three"]);
+}
+
+#[test]
 fn window_keys_have_names_and_modifiers() {
     use bevy::input::keyboard::{Key, KeyboardInput};
     let (mut app, output) = app_with_output();
@@ -1492,6 +1521,67 @@ fn window_keys_have_names_and_modifiers() {
     assert!(sent.contains("key=\" \" code=Space target"), "{sent}");
     assert!(sent.contains("seat=compositor:seat"), "{sent}");
     assert!(!sent.contains("textinput"), "{sent}");
+}
+
+#[test]
+fn text_hit_finds_the_character_in_the_closest_line() {
+    let (mut app, output) = app_with_output();
+    let hit = |app: &mut App, id: &str, x: f32, y: f32| {
+        queue(app, &format!("?text-hit 0 {id} client-x={x} client-y={y}"));
+        app.update();
+        output.take()
+    };
+    send(
+        &mut app,
+        "+view a:v class=\"flex flex-col items-start\" { +text a:t content=\"mmméé\" +text a:u content=mm }",
+    );
+    // Fonts load in the background.
+    for _ in 0..100 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    queue(&mut app, "?measure 0 a:t");
+    app.update();
+    let measured = output.take();
+    let width = measured.split("width=").nth(1).unwrap();
+    let width: f32 = width.split(' ').next().unwrap().parse().unwrap();
+    assert!(width > 20.0, "{measured}");
+    assert!(measured.contains(" x=0.0 y=0.0"), "{measured}");
+    for (x, y, expected) in [
+        (0.0, 5.0, "target=a:t index=0"),
+        (width - 1.0, 5.0, "target=a:t index=5"),
+        (900.0, 5.0, "target=a:t index=5"),
+        (900.0, 700.0, "target=a:u index=2"),
+    ] {
+        let answer = hit(&mut app, "a:v", x, y);
+        assert!(answer.contains(expected), "{x} {y}: {answer}");
+    }
+    assert!(hit(&mut app, "a:x", 0.0, 0.0).contains("error="));
+}
+
+#[test]
+fn reveal_scrolls_as_little_as_possible() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=100 height=50 class=\"flex overflow-x-scroll\" {
+            +view a width=150 height=50 flex-shrink=0
+            +view b width=30 height=50 flex-shrink=0
+            +view c width=100 height=50 flex-shrink=0
+        }",
+    );
+    let v = find(&app, "v").unwrap();
+    let mut scrolled = |id: &str| {
+        send(&mut app, &format!(".reveal {id}"));
+        output.take_now();
+        app.world().get::<ScrollPosition>(v).unwrap().x
+    };
+    assert_eq!(scrolled("b"), 80.0);
+    assert_eq!(scrolled("b"), 80.0);
+    assert_eq!(scrolled("c"), 180.0);
+    assert_eq!(scrolled("b"), 150.0);
+    // The start of what is too big
+    assert_eq!(scrolled("a"), 0.0);
 }
 
 #[test]
