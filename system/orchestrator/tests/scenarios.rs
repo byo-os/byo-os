@@ -14,6 +14,7 @@ mod scenarios {
     pub mod passthrough;
     pub mod projection;
     pub mod re_expansion;
+    pub mod saved;
     pub mod slots;
     pub mod state_reduction;
 }

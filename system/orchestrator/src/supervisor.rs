@@ -2,19 +2,31 @@
 //!
 //! The router keeps the state of all objects, so a compositor or daemon that is new
 //! gets everything that its predecessor had.
+//!
+//! Each process that runs has a `process` object, by its name, for those who `#observe`
+//! them. It has the flag `not-responding` while that is so.
 
 use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel};
 use tracing::{error, info, warn};
 
-use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender};
+use byo::byo_vec;
+use byo::protocol::Command;
+
+use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
-use crate::process::{Exit, ProcessId, spawn_process};
+use crate::process::{Exit, Process, ProcessId, ProcessKind, signal, spawn_process};
 use crate::router::{Router, RouterMsg};
 
 /// How often a process may crash in a row before it counts as broken.
 const MAX_CRASHES: u32 = 5;
+
+/// After so many crashes in a row, what a process has saved may be the reason.
+const MAX_CRASHES_WITH_STATE: u32 = 2;
+
+/// How long processes may take to end when they are told to.
+const END_TIMEOUT: Duration = Duration::from_secs(2);
 
 /// How long to wait before starting processes again.
 #[derive(Debug, Clone, Copy)]
@@ -51,12 +63,15 @@ pub enum End {
     Done,
     /// An essential process keeps crashing.
     Broken,
+    /// It was told to.
+    Stopped,
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 enum State {
     Running {
         id: ProcessId,
+        system_id: Option<u32>,
         since: Instant,
     },
     /// It has ended, but the router may still have things of it.
@@ -92,6 +107,7 @@ impl Service {
 pub struct Supervisor {
     services: Vec<Service>,
     timing: Timing,
+    id: ProcessId,
     next_id: u32,
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
@@ -100,7 +116,7 @@ pub struct Supervisor {
 }
 
 impl Supervisor {
-    /// `next_id` is the first process ID that isn't in use.
+    /// `next_id` is the first process ID that isn't in use. The supervisor itself has it.
     pub fn new(
         processes: Vec<ProcessConfig>,
         timing: Timing,
@@ -118,7 +134,8 @@ impl Supervisor {
         Self {
             services: processes.into_iter().map(service).collect(),
             timing,
-            next_id,
+            id: ProcessId(next_id),
+            next_id: next_id + 1,
             router_tx,
             exit_tx,
             exit_rx,
@@ -126,14 +143,67 @@ impl Supervisor {
         }
     }
 
-    /// Run everything until there is nothing left to run.
+    /// Run everything until there is nothing left to run, or until `stop`.
     pub async fn run(
         mut self,
+        router: &mut Router,
+        router_rx: &mut TrackedUnboundedReceiver<RouterMsg>,
+        stop: impl Future<Output = ()>,
+    ) -> End {
+        // Nothing that it is sent matters.
+        let (tx, _) = tracked_unbounded_channel("write-orchestrator", 512, 256);
+        router.add_process(Process {
+            id: self.id,
+            name: "orchestrator".into(),
+            kind: ProcessKind::InProcess,
+            tx,
+        });
+        tokio::pin!(stop);
+        let end = tokio::select! {
+            end = self.supervise(router, router_rx) => end,
+            () = &mut stop => End::Stopped,
+        };
+        self.end_all().await;
+        end
+    }
+
+    /// End all processes that are left.
+    async fn end_all(&mut self) {
+        for force in [false, true] {
+            for service in &self.services {
+                if let State::Running {
+                    system_id: Some(system_id),
+                    ..
+                } = service.state
+                {
+                    signal(system_id, force);
+                }
+            }
+            let ended = async {
+                let is_running = |s: &Service| matches!(s.state, State::Running { .. });
+                while self.services.iter().any(is_running)
+                    && let Some(exit) = self.exit_rx.recv().await
+                {
+                    let is_it = |s: &&mut Service| matches!(s.state, State::Running { id, .. } if id == exit.process);
+                    if let Some(service) = self.services.iter_mut().find(is_it) {
+                        service.state = State::Ended;
+                    }
+                }
+            };
+            if tokio::time::timeout(END_TIMEOUT, ended).await.is_ok() {
+                return;
+            }
+        }
+    }
+
+    async fn supervise(
+        &mut self,
         router: &mut Router,
         router_rx: &mut TrackedUnboundedReceiver<RouterMsg>,
     ) -> End {
         let mut ticks = tokio::time::interval(Duration::from_secs(1));
         loop {
+            self.react_to_stuck(router);
             self.start_due(router, Instant::now());
             if let Some(end) = self.end {
                 return end;
@@ -159,6 +229,37 @@ impl Supervisor {
         }
     }
 
+    /// Show which processes don't respond, and end those that are to run again.
+    fn react_to_stuck(&self, router: &mut Router) {
+        for (process, is_stuck) in router.liveness.take_changes() {
+            let service = self.services.iter().find_map(|s| match s.state {
+                State::Running { id, system_id, .. } if id == process => Some((s, system_id)),
+                _ => None,
+            });
+            let Some((service, system_id)) = service else {
+                continue;
+            };
+            let name = service.config.name.as_str();
+            if !is_stuck {
+                info!("'{name}' responds again");
+                self.announce(router, byo_vec! { @process {name} ~not-responding });
+                continue;
+            }
+            warn!("'{name}' doesn't respond");
+            self.announce(router, byo_vec! { @process {name} not-responding });
+            if service.config.restart
+                && let Some(system_id) = system_id
+            {
+                signal(system_id, true);
+            }
+        }
+    }
+
+    fn announce(&self, router: &mut Router, commands: Vec<Command>) {
+        let from = self.id;
+        router.handle_now(RouterMsg::Byo { from, commands });
+    }
+
     fn next_start(&self) -> Option<Instant> {
         let starts = self.services.iter().filter_map(|s| match s.state {
             State::Waiting { start_at } => Some(start_at),
@@ -169,7 +270,7 @@ impl Supervisor {
 
     fn exited(&mut self, exit: Exit, now: Instant) {
         let service = self.services.iter_mut().find_map(|s| match s.state {
-            State::Running { id, since } if id == exit.process => Some((s, since)),
+            State::Running { id, since, .. } if id == exit.process => Some((s, since)),
             _ => None,
         });
         let Some((service, since)) = service else {
@@ -207,13 +308,18 @@ impl Supervisor {
     /// be gone from the router first.
     fn start_due(&mut self, router: &mut Router, now: Instant) {
         for i in 0..self.services.len() {
-            let service = &mut self.services[i];
-            if let State::Leaving { id, start_at } = service.state
+            if let State::Leaving { id, start_at } = self.services[i].state
                 && !router.has_process(id)
             {
-                service.state =
+                self.services[i].state =
                     start_at.map_or(State::Ended, |start_at| State::Waiting { start_at });
+                let name = self.services[i].config.name.as_str();
+                self.announce(router, byo_vec! { -process {name} });
+                if start_at.is_none() {
+                    router.forget_saved(name);
+                }
             }
+            let service = &self.services[i];
             if matches!(service.state, State::Waiting { start_at } if start_at <= now) {
                 self.start(i, router, now);
             }
@@ -225,6 +331,9 @@ impl Supervisor {
         self.next_id += 1;
         let service = &mut self.services[i];
         let config = &service.config;
+        if service.crashes > MAX_CRASHES_WITH_STATE {
+            router.forget_saved(&config.name);
+        }
         info!(
             "starting '{}' (id={}): {} {:?}",
             config.name, id.0, config.command, config.args
@@ -238,9 +347,15 @@ impl Supervisor {
             self.exit_tx.clone(),
         );
         match spawned {
-            Ok(process) => {
+            Ok((process, system_id)) => {
                 router.add_process(process);
-                service.state = State::Running { id, since: now };
+                service.state = State::Running {
+                    id,
+                    system_id,
+                    since: now,
+                };
+                let name = service.config.name.clone();
+                self.announce(router, byo_vec! { +process {name.as_str()} });
             }
             Err(e) => {
                 error!("can't start '{}': {e}", config.name);
@@ -259,7 +374,6 @@ impl Supervisor {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::channel::tracked_unbounded_channel;
     use crate::config::Config;
 
     const FAST: Timing = Timing {
@@ -277,6 +391,10 @@ mod tests {
 
     /// Run processes to the end. Returns that, and what they wrote to `$LOG`.
     async fn run(test: &str, config: &str) -> (End, String) {
+        run_until(test, config, std::future::pending()).await
+    }
+
+    async fn run_until(test: &str, config: &str, stop: impl Future<Output = ()>) -> (End, String) {
         let log =
             std::env::temp_dir().join(format!("byo-supervisor-{}-{test}", std::process::id()));
         std::fs::write(&log, "").unwrap();
@@ -285,9 +403,13 @@ mod tests {
         let (tx, mut rx) = tracked_unbounded_channel("router", 1024, 512);
         let supervisor = Supervisor::new(processes, FAST, 1, tx);
         let mut router = Router::new();
+        router.liveness.timing = crate::liveness::Timing {
+            quiet: Duration::ZERO,
+            answer: Duration::from_millis(1500),
+        };
         let end = tokio::time::timeout(
             Duration::from_secs(20),
-            supervisor.run(&mut router, &mut rx),
+            supervisor.run(&mut router, &mut rx, stop),
         );
         let end = end.await.expect("it doesn't end");
         let written = std::fs::read_to_string(&log).unwrap();
@@ -334,6 +456,38 @@ mod tests {
             "[[process]]\nname = \"a\"\ncommand = \"/no/such/program\"\nessential = true\n";
         let (end, _) = run("missing", &(missing.to_owned() + &other)).await;
         assert_eq!(end, End::Broken);
+    }
+
+    #[tokio::test]
+    async fn stuck_processes_start_again_with_what_they_saved() {
+        // The first time, it answers a ping, and then nothing any more. What it started
+        // has to go away, too. The second time, it prints what it gets.
+        let script = r"echo x >> $LOG
+            [ $(wc -l < $LOG) -ge 2 ] && { head -c 22 >> $LOG; exit; }
+            printf '\033_B#claim t +state s a=1 @state s b=2\033\\'
+            head -c 9 > /dev/null
+            printf '\033_B!ack ping 0\033\\'
+            sleep 60; echo never >> $LOG";
+        let (end, log) = run("stuck", &shell("a", script, "")).await;
+        assert_eq!(end, End::Done);
+        assert!(log.starts_with("x\nx\n"), "{log}");
+        assert!(log.contains("+state s a=1 b=2"), "{log}");
+    }
+
+    #[tokio::test]
+    async fn everything_ends_when_it_is_told_to() {
+        // One goes at once, and one doesn't want to.
+        let config = shell("a", "sleep 60; echo never >> $LOG", "")
+            + &shell(
+                "b",
+                "trap '' TERM; echo b >> $LOG; while :; do sleep 0.1; done",
+                "",
+            );
+        let start = Instant::now();
+        let stop = tokio::time::sleep(Duration::from_millis(500));
+        let (end, log) = run_until("told", &config, stop).await;
+        assert_eq!((end, log.as_str()), (End::Stopped, "b\n"));
+        assert!(start.elapsed() < Duration::from_secs(5));
     }
 
     #[test]

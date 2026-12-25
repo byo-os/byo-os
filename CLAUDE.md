@@ -321,6 +321,9 @@ the protocol extensible.
 **Event responses (`!`):**
 - `ack` — acknowledge a received event
 
+**From the orchestrator (`!`):**
+- `ping` — asks whether a program still responds: `!ping seq _`
+
 **Pragmas (`#`):**
 - `claim` — claim ownership of an object type
 - `unclaim` — release claim on an object type
@@ -342,9 +345,19 @@ the protocol extensible.
 **Future (reserved):**
 - `drag`, `drop`, `touch`, `gesture`, `paste`
 
-The orchestrator uses outstanding ACKs for **liveness detection** —
-if an app stops ACKing events within a timeout, it is considered
-unresponsive.
+The orchestrator uses ACKs for **liveness detection** (`liveness.rs`).
+A program that hasn't answered anything for 5 seconds gets `!ping seq _`,
+to be answered with `!ack ping seq` like any other event. It should
+come from the main loop, not from a thread that only reads, unless the
+main loop is waiting for something. If a
+program that has answered pings before doesn't for 10 seconds, it isn't
+responding. If it has `restart`, it is ended, and starts again. Programs
+that never took part in the protocol's exchanges aren't sent pings, and
+those that ignore them are left alone.
+
+For each program that runs, there is an `orchestrator:<name>` object of
+type `process`, with the flag `not-responding` while that is so. A window
+manager can `#observe process` to show it.
 
 #### Orchestrator frame coordination
 
@@ -439,6 +452,22 @@ The orchestrator starts processes that crash again (`supervisor.rs`), waiting lo
 each time. `restart` and `essential` in `system.toml` change that. Uploaded images and
 the past output of ttys aren't part of the state, so a compositor that restarts
 doesn't get them again.
+
+**Saved state:** What a client knows that nobody else does, such as text
+that was typed but not submitted, would be lost in a crash. It can have
+the orchestrator keep it in objects of the reserved type `state`:
+
+```
++state notes for=notes-app:title text="Shopping li"
+```
+
+These aren't part of the tree, and no observer sees them. If the client
+crashes, the next one of that name gets them all as `+state` before
+anything else, unless the object that one is `for` is gone. They are
+dropped when it ends by itself, after 3 crashes in a row (they may be the
+cause), or with the orchestrator, as they are only in memory. A client can
+have 16 MB of them. The text daemon keeps text, selections and focus there,
+but not passwords or the undo history.
 
 **Late daemon startup:** Apps can create daemon-owned types before
 the daemon has connected. The orchestrator buffers the commands.

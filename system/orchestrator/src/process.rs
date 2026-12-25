@@ -121,7 +121,8 @@ impl Handler for CollectHandler {
 /// - A writer task that receives `WriteMsg`s and writes to the child's stdin
 ///   with appropriate APC framing.
 ///
-/// `exit_tx` is told when the process has ended.
+/// `exit_tx` is told when the process has ended. Also returns the ID that the system
+/// has for the process, which leads a process group of its own.
 pub fn spawn_process(
     id: ProcessId,
     name: String,
@@ -129,12 +130,16 @@ pub fn spawn_process(
     args: &[String],
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
-) -> std::io::Result<Process> {
+) -> std::io::Result<(Process, Option<u32>)> {
     // Split the command string on whitespace so that commands like
     // "cargo run -p byo-compositor" work without requiring separate args.
     let parts: Vec<&str> = command.split_whitespace().collect();
     let (program, inline_args) = parts.split_first().unwrap_or((&command, &[]));
-    let mut child = TokioCommand::new(program)
+    let mut command = TokioCommand::new(program);
+    // So that [`signal`] also reaches what it starts, e.g. `cargo run`.
+    #[cfg(unix)]
+    command.process_group(0);
+    let mut child = command
         .args(inline_args)
         .args(args)
         .env("BYO_CLIENT", &name)
@@ -143,6 +148,7 @@ pub fn spawn_process(
         .stderr(Stdio::inherit())
         .spawn()?;
 
+    let system_id = child.id();
     let stdout = child.stdout.take().expect("child stdout piped");
     let stdin = child.stdin.take().expect("child stdin piped");
 
@@ -177,13 +183,26 @@ pub fn spawn_process(
         });
     });
 
-    Ok(Process {
+    let process = Process {
         id,
         name,
         kind: ProcessKind::Subprocess,
         tx: write_tx,
-    })
+    };
+    Ok((process, system_id))
 }
+
+/// End a process and those that it has started: by asking them to, or by `force`.
+/// It must not have been waited for yet.
+#[cfg(unix)]
+pub fn signal(system_id: u32, force: bool) {
+    let signal = if force { libc::SIGKILL } else { libc::SIGTERM };
+    // SAFETY: This has no requirements. The group belongs to the child.
+    unsafe { libc::killpg(system_id as libc::pid_t, signal) };
+}
+
+#[cfg(not(unix))]
+pub fn signal(_system_id: u32, _force: bool) {}
 
 async fn reader_task(
     process_id: ProcessId,

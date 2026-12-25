@@ -82,12 +82,34 @@ async fn main() {
     }
 
     let supervisor = Supervisor::new(config.process, Timing::default(), 2, router_tx);
-    let end = supervisor.run(&mut router, &mut router_rx).await;
+    let end = supervisor
+        .run(&mut router, &mut router_rx, told_to_stop())
+        .await;
 
     info!("byo-orchestrator exiting");
     if end == End::Broken {
         std::process::exit(1);
     }
+}
+
+/// Wait for a signal that asks to end, e.g. from Ctrl+C.
+async fn told_to_stop() {
+    #[cfg(unix)]
+    {
+        use tokio::signal::unix::{SignalKind, signal};
+        let listen = |kind| signal(kind).expect("can't listen for signals");
+        let mut interrupt = listen(SignalKind::interrupt());
+        let mut terminate = listen(SignalKind::terminate());
+        let mut hangup = listen(SignalKind::hangup());
+        tokio::select! {
+            _ = interrupt.recv() => {}
+            _ = terminate.recv() => {}
+            _ = hangup.recv() => {}
+        }
+    }
+    #[cfg(not(unix))]
+    let _ = tokio::signal::ctrl_c().await;
+    info!("told to stop");
 }
 
 /// Find the config file path. Checks:

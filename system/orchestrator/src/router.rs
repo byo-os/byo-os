@@ -17,7 +17,9 @@ use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
 use crate::id::QualifiedId;
+use crate::liveness::{Liveness, PING};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
+use crate::saved::Saved;
 use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, apply_patch};
 use crate::view::View;
 
@@ -139,6 +141,8 @@ pub struct Router {
     /// Buffered graphics payloads awaiting a `G` observer.
     /// Cleared once the first `G` observer subscribes.
     pending_graphics: Vec<(ProcessId, String, Vec<u8>)>,
+    saved: Saved,
+    pub liveness: Liveness,
     /// Buffered passthrough payloads awaiting a `tty` observer.
     /// Cleared once the first `tty` observer subscribes.
     /// (from, qualified_target, raw) — target captured at buffering time.
@@ -170,6 +174,8 @@ impl Default for Router {
             next_global_image_id: FIRST_GLOBAL_IMAGE,
             next_global_image_number: 1,
             uploads: HashMap::new(),
+            saved: Saved::default(),
+            liveness: Liveness::default(),
             pending_graphics: Vec::new(),
             pending_passthrough: Vec::new(),
         }
@@ -185,9 +191,23 @@ impl Router {
     pub fn add_process(&mut self, process: Process) {
         let id = process.id;
         let name = process.name.clone();
+        // Before anything else, so that it can use it for that.
+        let saved = self.saved.restore(&name, |subject| {
+            let subject = QualifiedId::parse(&crate::id::qualify(&name, subject));
+            subject.is_some_and(|id| self.state.get(&id).is_some())
+        });
+        if !saved.is_empty() {
+            tracing::info!("{name} gets back {} saved objects", saved.len());
+            let _ = process.tx.send(WriteMsg::Byo(Arc::new(saved)));
+        }
         self.output_queues.insert(id, OutputQueue::new());
         self.name_to_id.insert(name, id);
         self.processes.insert(id, process);
+    }
+
+    /// Forget what a client has saved for after a crash.
+    pub fn forget_saved(&mut self, client: &str) {
+        self.saved.forget(client);
     }
 
     /// Returns true if the router has any connected non-virtual processes.
@@ -212,7 +232,7 @@ impl Router {
         self.handle_now(msg);
     }
 
-    fn handle_now(&mut self, msg: RouterMsg) {
+    pub fn handle_now(&mut self, msg: RouterMsg) {
         match msg {
             RouterMsg::Byo { from, commands } => self.handle_byo(from, commands),
             RouterMsg::Graphics { from, raw } => self.handle_graphics(from, raw),
@@ -247,8 +267,15 @@ impl Router {
         let (answers, mut commands): (Vec<_>, Vec<_>) = commands
             .into_iter()
             .partition(|cmd| matches!(cmd, Command::Ack { .. } | Command::Response { .. }));
+        if !answers.is_empty() {
+            let is_pong =
+                |c: &Command| matches!(c, Command::Ack { kind, .. } if kind.as_str() == PING);
+            let pong = answers.iter().any(is_pong);
+            self.liveness.answered(from, pong, Instant::now());
+        }
         for cmd in answers {
             match cmd {
+                Command::Ack { kind, .. } if kind.as_str() == PING => {}
                 Command::Ack { kind, seq, props } => self.handle_ack(from, &kind, seq, &props),
                 Command::Response {
                     kind: ResponseKind::Expand,
@@ -297,6 +324,7 @@ impl Router {
                 qualify_seat(&client, props);
             }
         }
+        self.saved.take(&client, &mut commands);
         self.state.name_anonymous(&mut commands);
 
         let mut resync = false;
@@ -955,6 +983,22 @@ impl Router {
         for batch in finished {
             self.finish_batch(batch);
         }
+        self.ping(now);
+    }
+
+    /// Ask processes that have been silent whether they still respond.
+    fn ping(&mut self, now: Instant) {
+        // Those that others depend on are asked even if they never had to answer.
+        let handlers = self.claims.values().chain(self.handlers.values());
+        for id in self.views.keys().chain(handlers) {
+            if (self.processes.get(id)).is_some_and(|p| p.kind == ProcessKind::Subprocess) {
+                self.liveness.watch(*id, now);
+            }
+        }
+        for id in self.liveness.check(now) {
+            let seq = self.next_event_seq(id, PING);
+            self.send_commands(id, byo_vec! { !{PING} {seq} _ });
+        }
     }
 
     // -- Graphics and passthrough ---------------------------------------------
@@ -1253,6 +1297,7 @@ impl Router {
             }
         }
 
+        self.liveness.forget(process);
         self.name_to_id.retain(|_, pid| *pid != process);
         self.processes.remove(&process);
     }

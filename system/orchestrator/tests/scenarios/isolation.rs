@@ -131,6 +131,8 @@ async fn app_content_stays_with_the_app() {
 #[tokio::test]
 async fn unanswered_expansion_does_not_block_forever() {
     let (mut router, mut comp, ..) = setup().await;
+    // No pings.
+    router.liveness.timing.quiet = Duration::MAX;
     send_byo(
         &mut router,
         pid(APP),

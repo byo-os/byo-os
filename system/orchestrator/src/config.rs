@@ -18,7 +18,8 @@ pub struct ProcessConfig {
     pub command: String,
     #[serde(default)]
     pub args: Vec<String>,
-    /// Start it again if it crashes. It stays closed if it ends by itself.
+    /// Start it again if it crashes, or stops responding. It stays closed if it ends by
+    /// itself.
     #[serde(default = "yes")]
     pub restart: bool,
     /// Nothing works without it. If it ends or keeps crashing, everything does.
