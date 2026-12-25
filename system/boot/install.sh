@@ -1,0 +1,25 @@
+#!/bin/sh
+# Install BYO/OS, or put it into the file system of an image that is being made:
+#
+#   system/boot/install.sh [root of the file system]
+#
+# PROFILE=debug installs a debug build. See README.md for what else is needed.
+set -eu
+
+root=${1:-}
+cd "$(dirname "$0")/../.."
+profile=${PROFILE:-release}
+case $profile in
+  release) cargo build --workspace --release ;;
+  *) cargo build --workspace ;;
+esac
+assets/fonts/fetch.sh
+
+for name in orchestrator compositor controls text; do
+  install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
+done
+install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
+install -Dm644 system/boot/byo-os.service "$root/usr/lib/systemd/system/byo-os.service"
+install -Dm644 system/boot/system.toml "$root/usr/share/byo-os/system.toml"
+mkdir -p "$root/usr/share/byo-os"
+cp -R assets "$root/usr/share/byo-os/"

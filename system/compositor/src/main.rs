@@ -27,7 +27,7 @@ use bevy::light::GlobalAmbientLight;
 use bevy::pbr::ScreenSpaceTransmission;
 use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
-use bevy::window::PrimaryWindow;
+use bevy::window::{PrimaryWindow, WindowMode};
 use bevy::winit::WinitSettings;
 
 /// Vertical field of view for the 3D compositing camera (30°).
@@ -43,13 +43,24 @@ const CAMERA_3D_FOV: f32 = FRAC_PI_6;
 const LOGICAL_PPI: f32 = 96.0;
 
 fn main() {
+    let fonts = font::system_fonts();
+    let fullscreen = std::env::args().any(|arg| arg == "--fullscreen");
     App::new()
+        .insert_resource(fonts)
         .add_plugins(
             DefaultPlugins
                 .set(WindowPlugin {
                     primary_window: Some(Window {
                         title: "BYO/OS".into(),
                         resolution: (1280, 720).into(),
+                        mode: if fullscreen {
+                            WindowMode::BorderlessFullscreen(MonitorSelection::Current)
+                        } else {
+                            WindowMode::Windowed
+                        },
+                        // Some Wayland servers for a single program, such as cage,
+                        // leave space for a title bar even so.
+                        decorations: !fullscreen,
                         ..default()
                     }),
                     ..default()

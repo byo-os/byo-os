@@ -1,0 +1,19 @@
+#!/bin/sh
+# Run BYO/OS as the whole screen, from a text console or a login manager.
+#
+# cage is a Wayland server that shows a single program. It takes care of the
+# display and of input devices. When the orchestrator ends, so does the session.
+set -eu
+
+prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
+export PATH="$prefix/bin:$PATH"
+export BYO_ASSETS="${BYO_ASSETS:-$prefix/share/byo-os/assets}"
+if [ -z "${BYO_CONFIG:-}" ]; then
+  # What the machine's owner wrote wins.
+  BYO_CONFIG=/etc/byo-os/system.toml
+  [ -f "$BYO_CONFIG" ] || BYO_CONFIG=$prefix/share/byo-os/system.toml
+  export BYO_CONFIG
+fi
+
+# -s allows switching to another console with Ctrl+Alt+F2 and so on.
+exec cage -s -- byo-orchestrator "$@"

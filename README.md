@@ -28,5 +28,6 @@ system/compositor     Bevy/wgpu GPU renderer
 system/orchestrator   process manager + APC router
 services/controls     controls daemon (button, slider, checkbox)
 services/text         text daemon (text-field)
+system/boot           starts it as the whole screen, for a custom distribution
 examples/ime          input methods and an on-screen keyboard
 ```

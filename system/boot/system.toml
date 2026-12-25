@@ -1,0 +1,14 @@
+# What an installed system runs. Copy it to /etc/byo-os/system.toml to change it.
+
+[[process]]
+name = "compositor"
+command = "byo-compositor"
+args = ["--fullscreen"]
+
+[[process]]
+name = "controls"
+command = "byo-controls"
+
+[[process]]
+name = "text"
+command = "byo-text"

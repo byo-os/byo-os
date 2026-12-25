@@ -628,6 +628,20 @@ pub fn assets_dir() -> PathBuf {
     }
 }
 
+/// The fonts of the system. To be inserted before Bevy does it, because fontique 0.11
+/// panics if there is fontconfig, but not a single font. Then it gets ours to find.
+///
+/// Call this before there are other threads, because it may set a variable.
+pub fn system_fonts() -> FontCx {
+    std::panic::catch_unwind(FontCx::default).unwrap_or_else(|_| {
+        eprintln!("The system seems to have no fonts. Using only those of BYO/OS.");
+        let config = assets_dir().join("fonts/fontconfig.conf");
+        // SAFETY: There are no other threads yet that could read it.
+        unsafe { std::env::set_var("FONTCONFIG_FILE", config) };
+        FontCx::default()
+    })
+}
+
 /// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource, and tell the
 /// text engine about the fonts to fall back to. It reads those when it needs them.
 pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
