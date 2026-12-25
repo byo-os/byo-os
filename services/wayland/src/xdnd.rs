@@ -5,8 +5,10 @@
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Read as _};
 use std::os::fd::{AsFd as _, OwnedFd};
+use std::time::Duration;
 
 use smithay::reexports::calloop::generic::Generic;
+use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
 use smithay::reexports::calloop::{Interest, Mode, PostAction};
 use smithay::reexports::rustix::pipe;
 use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
@@ -34,6 +36,9 @@ const VERSION: u32 = 5;
 
 /// More than this isn't read from an app.
 pub const MAX_SIZE: usize = 64 << 20;
+
+/// How long an app can take to write what was dropped.
+const WRITING: Duration = Duration::from_secs(1);
 
 x11rb::atom_manager! {
     pub Atoms: AtomsCookie {
@@ -292,6 +297,12 @@ impl Xdnd {
         Ok(wanted)
     }
 
+    /// Whether an app still has to write something that was dropped.
+    fn is_loading(&self) -> bool {
+        let drag = self.drag.as_ref().filter(|d| d.is_dropped);
+        drag.is_some_and(|d| d.data.values().any(Option::is_none))
+    }
+
     /// It ends without anything being dropped.
     pub fn leave(&mut self) -> Result<(), ConnectionError> {
         match self.drag.take().and_then(|d| d.target) {
@@ -500,9 +511,20 @@ impl State {
         }
     }
 
-    pub fn drop_on_x11(&mut self) {
+    /// Something was dropped, maybe on an X11 app. Returns whether to wait with telling its app
+    /// so, because GTK forgets what it was then.
+    pub fn drop_on_x11(&mut self, who: usize) -> bool {
         let result = self.x11.xdnd.as_mut().map(Xdnd::drop);
         self.load_dragged(result);
+        if !self.x11.xdnd.as_ref().is_some_and(Xdnd::is_loading) {
+            return false;
+        }
+        let timer = Timer::from_duration(WRITING);
+        let result = self.handle.insert_source(timer, move |_, _, state| {
+            state.release_dropped(who);
+            TimeoutAction::Drop
+        });
+        result.is_ok()
     }
 
     pub fn update_xdnd(&mut self) {
@@ -543,6 +565,11 @@ impl State {
             }
             if let Some(xdnd) = &mut state.x11.xdnd {
                 let _ = xdnd.loaded(number, atom, std::mem::take(&mut data));
+                if !xdnd.is_loading() {
+                    for who in 0..state.people.len() {
+                        state.release_dropped(who);
+                    }
+                }
             }
             Ok(PostAction::Remove)
         });

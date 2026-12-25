@@ -93,9 +93,13 @@ pub struct Person {
     /// The window that their pointer is locked in.
     pub locked: Option<String>,
     pub buttons: Vec<u32>,
+    /// Of the first button that is down.
+    pressed: Serial,
     pub last: Point<f64, Logical>,
     pub last_on_body: Point<f64, Logical>,
     pub drag: Option<Drag>,
+    /// A button that was released to drop something, which its app doesn't know yet.
+    dropping: Option<u32>,
 }
 
 impl Person {
@@ -194,9 +198,11 @@ impl State {
             hover: None,
             locked: None,
             buttons: Vec::new(),
+            pressed: SERIAL_COUNTER.next_serial(),
             last: Point::default(),
             last_on_body: Point::default(),
             drag: None,
+            dropping: None,
         });
         let index = self.people.len() - 1;
         // Most keyboards that have a number pad use it for numbers.
@@ -315,6 +321,9 @@ impl State {
         part: &str,
         props: &[Prop],
     ) -> Answer {
+        if kind == &EventKind::PointerDown {
+            self.release_dropped(who);
+        }
         let point = |x, y| {
             let point = number(props, x).zip(number(props, y));
             Point::<f64, Logical>::from(point.unwrap_or_default())
@@ -344,12 +353,17 @@ impl State {
             next = parent.and_then(|p| self.roots.iter().find(|r| r.id == *p));
         }
         let mut hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
+        let is_loose = self.people[who].drag.as_ref().is_some_and(|d| d.is_loose);
+        if is_loose && kind == &EventKind::PointerMove && number(props, "buttons") == Some(0.0) {
+            // It was dropped where we don't get to know.
+            self.let_go(who);
+        }
         let is_dragging = self.people[who].drag.is_some();
         // An X11 app with an open menu gets all clicks, to close it.
         let is_x11 = |id: &str| self.roots.iter().any(|r| r.id == id && r.is_x11());
         let is_outside_x11_menu = is_outside && is_x11(id);
         if is_dragging {
-            hit = self.surface_at(at);
+            hit = self.surface_below(at, |r| !self.is_dragged(who, r));
         } else if is_outside_x11_menu {
             let menu = self.roots.iter().find(|r| r.id == id);
             let menu = menu.map(|r| (r.surface.clone(), at - on_body, r.id.clone()));
@@ -393,6 +407,7 @@ impl State {
         }
         if is_dragging {
             self.show_drag(who);
+            self.move_dragged(who);
             self.drag_over_x11(who, over.as_deref());
         }
 
@@ -400,6 +415,11 @@ impl State {
 
         let button = prop(props, "button").and_then(button_code);
         let mut answer = Answer::from(has_focus || !self.people[who].buttons.is_empty());
+        if is_loose && let Some(drag) = &mut self.people[who].drag {
+            drag.is_loose = false;
+            answer.capture = true;
+            self.people[who].hover = Some(id.to_owned());
+        }
         match (kind, button) {
             (EventKind::PointerDown, _) if !has_focus && is_outside => {
                 // Close the menus.
@@ -411,18 +431,24 @@ impl State {
                     // The last one should have ended when the button was released.
                     let _ = xdnd.end_incoming();
                 }
+                let is_first = !self.people[who].is_pressing();
                 self.people[who].buttons.push(button);
-                self.button(&pointer, button, ButtonState::Pressed);
+                let serial = self.button(&pointer, button, ButtonState::Pressed);
+                if is_first {
+                    self.people[who].pressed = serial;
+                }
                 answer.capture = true;
             }
             (EventKind::PointerUp, Some(button)) => {
                 let buttons = &mut self.people[who].buttons;
                 if buttons.contains(&button) {
                     buttons.retain(|b| *b != button);
-                    if is_dragging && buttons.is_empty() {
-                        self.drop_on_x11();
+                    let is_dropped = is_dragging && buttons.is_empty();
+                    if is_dropped && self.drop_on_x11(who) {
+                        self.people[who].dropping = Some(button);
+                    } else {
+                        self.button(&pointer, button, ButtonState::Released);
                     }
-                    self.button(&pointer, button, ButtonState::Released);
                     answer.handled = true;
                 }
                 // If it stays open anyway, it shouldn't be in the way.
@@ -437,14 +463,25 @@ impl State {
         answer
     }
 
-    fn button(&mut self, pointer: &PointerHandle<Self>, button: u32, state: ButtonState) {
+    fn button(&mut self, pointer: &PointerHandle<Self>, button: u32, state: ButtonState) -> Serial {
+        let serial = SERIAL_COUNTER.next_serial();
         let event = ButtonEvent {
-            serial: SERIAL_COUNTER.next_serial(),
+            serial,
             time: millis(),
             button,
             state,
         };
         pointer.button(self, &event);
+        serial
+    }
+
+    /// The app has written what was dropped.
+    pub fn release_dropped(&mut self, who: usize) {
+        if let Some(button) = self.people[who].dropping.take() {
+            let pointer = self.people[who].pointer.clone();
+            self.button(&pointer, button, ButtonState::Released);
+            pointer.frame(self);
+        }
     }
 
     /// The pointer isn't over any of our windows.
@@ -462,6 +499,7 @@ impl State {
 
     /// Someone else has taken over what is being dragged.
     fn let_go(&mut self, who: usize) {
+        self.release_dropped(who);
         let buttons = std::mem::take(&mut self.people[who].buttons);
         if buttons.is_empty() {
             return;
@@ -605,7 +643,12 @@ impl State {
             person.menus.retain(|m| m != id);
             person.focus.retain(|f| f != id);
             if person.hover.as_deref() == Some(id) {
-                self.let_go(who);
+                let is_pressing = person.is_pressing();
+                match &mut person.drag {
+                    // Moving the only tab of a window somewhere else closes the window.
+                    Some(drag) if is_pressing => drag.is_loose = true,
+                    _ => self.let_go(who),
+                }
                 self.people[who].hover = None;
             }
             self.update_focus(who);
@@ -632,7 +675,13 @@ impl State {
             return;
         }
         let is_gone = focus.is_none();
-        keyboard.set_focus(self, focus, SERIAL_COUNTER.next_serial());
+        // GTK starts a drag with the last serial that it has got, but only that of the button is
+        // valid. So a click that also gives the window the focus can't have two.
+        let serial = match person.is_pressing() {
+            true => person.pressed,
+            false => SERIAL_COUNTER.next_serial(),
+        };
+        keyboard.set_focus(self, focus, serial);
         if is_gone {
             // Smithay doesn't say so then.
             let seat = self.people[who].seat.clone();

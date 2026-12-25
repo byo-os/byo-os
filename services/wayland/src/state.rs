@@ -57,6 +57,7 @@ use crate::root::{Role, Root};
 use crate::sandbox::is_trusted;
 use crate::taskbar::Taskbars;
 use crate::text_input::TextInput;
+use crate::toplevel_drag::{self, ToplevelDrag};
 use crate::xwayland::X11;
 use crate::{capture, color, idle, shm, text_input, timing};
 
@@ -109,6 +110,7 @@ pub struct State {
     pub people: Vec<Person>,
     pub text_inputs: Vec<TextInput>,
     pub input_methods: InputMethods,
+    pub toplevel_drags: Vec<ToplevelDrag>,
     pub x11: X11,
     pub gpu: Gpu,
     pub socket: String,
@@ -139,6 +141,7 @@ impl State {
         idle::create_globals(d);
         text_input::create_global(d);
         input_method::create_global(d);
+        toplevel_drag::create_global(d);
         color::create_global(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
@@ -198,6 +201,7 @@ impl State {
             people: Vec::new(),
             text_inputs: Vec::new(),
             input_methods: InputMethods::default(),
+            toplevel_drags: Vec::new(),
             x11: X11::default(),
             gpu: Gpu::default(),
             socket: String::new(),

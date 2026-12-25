@@ -48,6 +48,8 @@ struct Over {
     /// It is usually one. They have the same content.
     devices: Vec<(WlDataDevice, WlDataOffer)>,
     accepts: bool,
+    /// What it was told would happen.
+    action: DndAction,
 }
 
 /// Something that a Wayland app wants to have.
@@ -190,6 +192,7 @@ impl Xdnd {
                     surface: surface.clone(),
                     devices: enter(display, surface, *at, &incoming.kinds),
                     accepts: false,
+                    action: DndAction::None,
                 });
             }
             _ => {}
@@ -242,6 +245,8 @@ impl Xdnd {
         };
         for (device, _) in over.devices.iter().filter(|d| d.0.is_alive()) {
             device.drop();
+            // GTK shows that it could be dropped until then.
+            device.leave();
         }
         incoming.is_dropped = true;
         self.x11.unmap_window(self.window)?;
@@ -272,6 +277,16 @@ impl Xdnd {
             self.tell_x11()?;
         }
         Ok(())
+    }
+
+    /// GTK answers every time it is told what would happen, so it only is when that changes.
+    fn choose(&mut self, offer: &WlDataOffer, action: DndAction) {
+        let over = self.incoming.as_mut().and_then(|i| i.over.as_mut());
+        let over = over.filter(|o| o.devices.iter().any(|(_, o)| o == offer));
+        if let Some(over) = over.filter(|o| o.action != action) {
+            over.action = action;
+            offer.action(action);
+        }
     }
 
     /// The app doesn't need it any more.
@@ -473,10 +488,11 @@ impl Dispatch<WlDataOffer, Offer> for State {
                 let can_copy = dnd_actions
                     .into_result()
                     .is_ok_and(|a| a.contains(DndAction::Copy));
-                offer.action(match can_copy {
+                let action = match can_copy {
                     true => DndAction::Copy,
                     false => DndAction::None,
-                });
+                };
+                xdnd.choose(offer, action);
                 Ok(())
             }
             Finish | Destroy => xdnd.done(offer),

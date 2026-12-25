@@ -21,19 +21,24 @@ use crate::state::State;
 const ORDER: &str = "2000000";
 
 pub struct Drag {
+    pub source: Option<WlDataSource>,
     icon: Option<WlSurface>,
     /// Where the icon is relative to the pointer.
     offset: Point<i32, Logical>,
     is_shown: bool,
+    /// The window that had the pointer is gone. The next one that gets an event takes it.
+    pub is_loose: bool,
 }
 
 impl ClientDndGrabHandler for State {
     fn started(&mut self, source: Option<WlDataSource>, icon: Option<WlSurface>, seat: Seat<Self>) {
         if let Some(person) = self.people.iter_mut().find(|p| p.seat == seat) {
             person.drag = Some(Drag {
+                source: source.clone(),
                 icon,
                 offset: Point::default(),
                 is_shown: false,
+                is_loose: false,
             });
         }
         if let Some((xdnd, source)) = self.x11.xdnd.as_mut().zip(source)
@@ -54,6 +59,7 @@ impl ServerDndGrabHandler for State {}
 
 impl State {
     pub fn end_drag(&mut self, who: usize) {
+        self.let_go_of_dragged(who);
         let Some(drag) = self.people[who].drag.take() else {
             return;
         };

@@ -29,6 +29,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
 | `zwp_input_method_v2`     | An `ime`, so that Fcitx and others work in all apps           |
 | `zwp_virtual_keyboard_v1` | Types into Wayland apps, and is a `keyboard` for others       |
+| `xdg-toplevel-drag`       | Tabs that are torn off are windows at once, and move with the pointer |
 | `idle-notify`, `idle-inhibit` | `?idle` and `?active`, and the `keep-awake` prop          |
 | Clipboard                 | [`clipboard`](../../system/compositor/CLIPBOARD.md)           |
 

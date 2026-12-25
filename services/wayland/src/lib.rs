@@ -28,6 +28,7 @@ mod state;
 mod taskbar;
 mod text_input;
 mod timing;
+mod toplevel_drag;
 mod x11;
 mod xdnd;
 mod xwayland;
