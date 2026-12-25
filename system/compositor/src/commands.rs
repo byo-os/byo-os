@@ -18,7 +18,7 @@ use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
-use crate::render::layer::spawn_layer_render;
+use crate::render::group::Effects;
 use crate::render::window::WindowRender;
 use crate::scroll_message::ScrollMessage;
 use crate::style::tailwind::class_order;
@@ -291,6 +291,7 @@ fn upsert(
     if let Some(parent) = added {
         tree::attach(world, entity, parent);
     }
+    tree::place_layer(world, entity);
     Some((entity, added.is_some()))
 }
 
@@ -320,7 +321,11 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     match kind.as_str() {
         "view" => set_component::<ViewProps>(world, entity, props, replace),
         "text" => set_component::<TextProps>(world, entity, props, replace),
-        "layer" => set_component::<LayerProps>(world, entity, props, replace),
+        "layer" => {
+            set_component::<LayerProps>(world, entity, props, replace);
+            set_component::<ViewProps>(world, entity, props, replace);
+            tree::place_layers_in(world, entity);
+        }
         "window" => set_component::<WindowProps>(world, entity, props, replace),
         "tty" => set_component::<TtyProps>(world, entity, props, replace),
         _ => {}
@@ -354,6 +359,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor::default(),
                 BorderColor::default(),
                 BoxShadow::default(),
+                Effects::default(),
                 ActiveTransitions::default(),
             ));
         }
@@ -369,13 +375,11 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             ));
         }
         "layer" => {
-            let props = LayerProps::from_props(props);
-            let render = spawn_layer_render(world, &props);
+            // `place_layer` adds the rest, which depends on where it is.
             world.entity_mut(entity).insert((
                 ByoLayer,
-                props,
-                render,
-                ActiveTransitions::default(),
+                LayerProps::from_props(props),
+                ViewProps::default(),
             ));
         }
         "window" => {
@@ -411,6 +415,7 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor(Color::NONE),
                 BorderColor::default(),
                 BoxShadow::default(),
+                Effects::default(),
                 ActiveTransitions::default(),
             ));
         }

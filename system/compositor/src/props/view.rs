@@ -50,6 +50,11 @@ pub struct ViewProps {
     pub order: Option<i32>,
     pub hidden: bool,
     pub opacity: Option<f32>,
+    // What is seen through it (logical px, except for the factor `saturate`)
+    pub backdrop_blur: Option<f32>,
+    pub backdrop_saturate: Option<f32>,
+    pub refraction: Option<f32>,
+    pub bevel: Option<f32>,
     // 2D transforms
     pub translate_x: Option<ByoVal>,
     pub translate_y: Option<ByoVal>,

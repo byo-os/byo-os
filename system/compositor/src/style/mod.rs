@@ -21,6 +21,7 @@ use crate::props::tty::TtyProps;
 use crate::props::types::*;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
+use crate::render::group::Effects;
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
@@ -82,6 +83,10 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         flex_basis,
         order,
         opacity,
+        backdrop_blur,
+        backdrop_saturate,
+        refraction,
+        bevel,
         translate_x,
         translate_y,
         rotate,
@@ -141,6 +146,7 @@ pub struct NodeStyle {
     border_color: &'static mut BorderColor,
     box_shadow: &'static mut BoxShadow,
     transform: &'static mut UiTransform,
+    effects: &'static mut Effects,
 }
 
 impl NodeStyleItem<'_, '_> {
@@ -200,6 +206,11 @@ impl NodeStyleItem<'_, '_> {
                 P::Rotate => self.transform.rotation = Rot2::radians(*v),
                 P::ScaleX => self.transform.scale.x = *v,
                 P::ScaleY => self.transform.scale.y = *v,
+                P::Opacity => self.effects.opacity = *v,
+                P::BackdropBlur => self.effects.backdrop_blur = *v,
+                P::BackdropSaturate => self.effects.backdrop_saturate = *v,
+                P::Refraction => self.effects.refraction = *v,
+                P::Bevel => self.effects.bevel = *v,
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -258,7 +269,17 @@ fn node_values(r: &ViewProps) -> Values {
         (P::TranslateX, val(&r.translate_x, Val::ZERO)),
         (P::TranslateY, val(&r.translate_y, Val::ZERO)),
     ];
+    let e = Effects::default();
+    let finite = |v: Option<f32>, default: f32| v.filter(|v| v.is_finite()).unwrap_or(default);
     let numbers = [
+        (P::Opacity, finite(r.opacity, e.opacity)),
+        (P::BackdropBlur, finite(r.backdrop_blur, e.backdrop_blur)),
+        (
+            P::BackdropSaturate,
+            finite(r.backdrop_saturate, e.backdrop_saturate),
+        ),
+        (P::Refraction, finite(r.refraction, e.refraction)),
+        (P::Bevel, finite(r.bevel, e.bevel)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),
@@ -543,7 +564,7 @@ fn background_image(
 /// uploaded or deleted at any time.
 pub fn reconcile_view_images(
     mut commands: Commands,
-    query: Query<(Entity, &ViewProps, &ComputedNode, Option<&ImageNode>)>,
+    query: Query<(Entity, &ViewProps, &ComputedNode, Option<&ImageNode>), With<Node>>,
     store: Res<KittyGfxImageStore>,
 ) {
     for (entity, props, computed, existing) in &query {
@@ -927,9 +948,12 @@ pub fn reconcile_windows(
 
 /// Reconcile `LayerProps` 3D transform + PBR material + size changes, and start
 /// transitions.
-#[allow(clippy::too_many_arguments)]
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn reconcile_layers(
-    mut layers: Query<(&LayerProps, &mut LayerRender, &mut ActiveTransitions), Changed<LayerProps>>,
+    mut layers: Query<
+        (&LayerProps, &mut LayerRender, &mut ActiveTransitions),
+        Or<(Changed<LayerProps>, Added<LayerRender>)>,
+    >,
     mut planes: Query<(&mut Transform, &MeshMaterial3d<StandardMaterial>), With<LayerPlane>>,
     mesh_handles: Query<&Mesh3d, With<LayerPlane>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
@@ -1215,11 +1239,19 @@ fn set_picking(
 
 /// Reconcile `events` and `pointer-events` props onto `EventSubscriptions` and
 /// `OwnPointerEvents` components.
+#[allow(clippy::type_complexity)]
 pub fn reconcile_picking(
     mut commands: Commands,
-    views: Query<(Entity, &ViewProps), Changed<ViewProps>>,
+    views: Query<(Entity, &ViewProps), (With<Node>, Changed<ViewProps>)>,
     texts: Query<(Entity, &TextProps), Changed<TextProps>>,
-    layers: Query<(Entity, &LayerProps), Changed<LayerProps>>,
+    // Nested layers count as views.
+    layers: Query<
+        (Entity, &LayerProps),
+        (
+            With<LayerRender>,
+            Or<(Changed<LayerProps>, Added<LayerRender>)>,
+        ),
+    >,
     windows: Query<(Entity, &WindowProps), Changed<WindowProps>>,
 ) {
     for (entity, props) in &views {

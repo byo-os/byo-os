@@ -644,6 +644,7 @@ pub fn setup_root_tty(mut commands: Commands, mut id_map: ResMut<IdMap>) {
             BackgroundColor::default(),
             BorderColor::default(),
             BoxShadow::default(),
+            crate::render::group::Effects::default(),
             crate::transition::state::ActiveTransitions::default(),
             GlobalZIndex(i32::MIN),
         ))

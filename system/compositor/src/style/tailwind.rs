@@ -896,6 +896,39 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
+    // What is seen through a view
+    if let Some(rest) = class.strip_prefix("backdrop-saturate-") {
+        props.backdrop_saturate = arbitrary_or(rest, |v| Some(v.parse::<f32>().ok()? / 100.0));
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("backdrop-blur") {
+        let named = |v: &str| {
+            Some(match v {
+                "-none" => 0.0,
+                "-xs" => 4.0,
+                "" | "-sm" => 8.0,
+                "-md" => 12.0,
+                "-lg" => 16.0,
+                "-xl" => 24.0,
+                "-2xl" => 40.0,
+                "-3xl" => 64.0,
+                _ => return None,
+            })
+        };
+        let value = rest.strip_prefix('-').unwrap_or(rest);
+        let blur = arbitrary(value).or_else(|| named(rest));
+        props.backdrop_blur = blur.or(props.backdrop_blur);
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("refraction-") {
+        props.refraction = arbitrary_or(rest, |v| v.parse().ok());
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("bevel-") {
+        props.bevel = arbitrary_or(rest, |v| v.parse().ok());
+        return;
+    }
+
     // Opacity: opacity-{0..100}
     if let Some(rest) = class.strip_prefix("opacity-") {
         if let Ok(n) = rest.parse::<u32>() {
@@ -1205,6 +1238,8 @@ fn parse_rotation_value(s: &str) -> Option<f32> {
 pub struct TransformStyle {
     // Layer format
     pub format: Option<ByoTextureFormat>,
+    /// Whether layers in this one are in 3D space.
+    pub preserve_3d: Option<bool>,
     // Sizing
     pub width: Option<ByoVal>,
     pub height: Option<ByoVal>,
@@ -1266,6 +1301,17 @@ impl TransformStyle {
     }
 }
 
+/// A number in brackets, with or without `px`.
+fn arbitrary(value: &str) -> Option<f32> {
+    let value = value.strip_prefix('[')?.strip_suffix(']')?;
+    let number: f32 = value.strip_suffix("px").unwrap_or(value).parse().ok()?;
+    number.is_finite().then_some(number)
+}
+
+fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32> {
+    arbitrary(value).or_else(|| other(value).filter(|v| v.is_finite()))
+}
+
 /// Apply transform + PBR shorthand classes for windows and layers.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
     for class in class_str.split_whitespace() {
@@ -1276,6 +1322,14 @@ pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
 fn apply_transform_class(style: &mut TransformStyle, class: &str) {
     // ── Layer format ─────────────────────────────────────────────────
     match class {
+        "transform-3d" => {
+            style.preserve_3d = Some(true);
+            return;
+        }
+        "transform-flat" => {
+            style.preserve_3d = Some(false);
+            return;
+        }
         "format-rgba8unorm-srgb" => {
             style.format = Some(ByoTextureFormat::Rgba8UnormSrgb);
             return;
@@ -2229,6 +2283,18 @@ mod tests {
     fn opacity_50() {
         let p = props_from("opacity-50");
         assert!((p.opacity.unwrap() - 0.5).abs() < 0.01);
+    }
+
+    #[test]
+    fn glass() {
+        let p = props_from("backdrop-blur-md backdrop-saturate-150 refraction-[30px] bevel-[24]");
+        assert_eq!(p.backdrop_blur, Some(12.0));
+        assert_eq!(p.backdrop_saturate, Some(1.5));
+        assert_eq!(p.refraction, Some(30.0));
+        assert_eq!(p.bevel, Some(24.0));
+        assert_eq!(props_from("backdrop-blur").backdrop_blur, Some(8.0));
+        assert_eq!(props_from("backdrop-blur-[3.5]").backdrop_blur, Some(3.5));
+        assert_eq!(props_from("backdrop-blur-huge").backdrop_blur, None);
     }
 
     #[test]

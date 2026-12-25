@@ -609,6 +609,14 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 \e\
 ```
 
+### Layers
+
+Views do layout, layers choose what is drawn into what. A `layer` at the top level
+or in a `window` is a plane in 3D space. Inside a view or layer it takes part in
+the layout, and is drawn on its own to be composited with effects such as
+`opacity` and `backdrop-blur`. See
+[`system/compositor/LAYERS.md`](system/compositor/LAYERS.md).
+
 ### Parsing layering
 
 - `byo` library: intercepts APC sequences, routes BYO/OS protocol messages

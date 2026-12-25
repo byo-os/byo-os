@@ -17,6 +17,7 @@ use crate::components::LayerPlane;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
+use crate::render::group::{Backdrop, Group, GroupOrigin, NestedLayer};
 use crate::render::layer::LayerRender;
 use crate::tree::ByoNode;
 use crate::*;
@@ -85,6 +86,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     ));
     app.init_asset::<TextureAtlasLayout>()
         .init_asset::<StandardMaterial>()
+        .init_asset::<render::group::GroupMaterial>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             30,
         )))
@@ -1005,4 +1007,179 @@ fn live_and_late_compositors_agree() {
             );
         }
     }
+}
+
+// -- nested layers and groups ------------------------------------------------
+
+fn drawn_by(app: &App, id: &str) -> Entity {
+    let camera = get::<ComputedUiTargetCamera>(app, id);
+    camera.get().unwrap()
+}
+
+/// The part of the window that a group's texture shows.
+fn drawn_at(app: &App, id: &str) -> Vec2 {
+    let camera = get::<Group>(app, id).camera;
+    app.world().get::<GroupOrigin>(camera).unwrap().0
+}
+
+#[test]
+fn nested_layers_take_part_in_layout() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view r class=\"flex flex-row items-start\" {
+            +view a width=100 height=20
+            +layer l class=\"p-4\" { +view in width=50 height=30 background-color=blue }
+            +view b width=100 height=20
+        }",
+    );
+    // It is as large as its content, and pushes what comes after it.
+    assert_eq!(size(&app, "l"), Vec2::new(82.0, 62.0));
+    let left = |app: &App, id: &str| {
+        let x = get::<UiGlobalTransform>(app, id).translation.x;
+        x - size(app, id).x / 2.0
+    };
+    assert_eq!(left(&app, "b"), 182.0);
+    assert_eq!(left(&app, "in"), 116.0);
+    assert!(!has::<LayerRender>(&app, "l"));
+
+    // It is drawn by itself, and the rest as before.
+    let window = drawn_by(&app, "r");
+    let group = get::<Group>(&app, "l").camera;
+    assert_ne!(window, group);
+    assert_eq!(["a", "b"].map(|id| drawn_by(&app, id)), [window; 2]);
+    assert_eq!(["l", "in"].map(|id| drawn_by(&app, id)), [group; 2]);
+    let stand_in = get::<Group>(&app, "l").stand_in;
+    let target = app.world().get::<ComputedUiTargetCamera>(stand_in);
+    assert_eq!(target.unwrap().get(), Some(window));
+
+    // Layers in layers, too, and inner ones are drawn first.
+    send(
+        &mut app,
+        "@view in { +layer l2 { +view in2 width=5 height=5 background-color=red } }",
+    );
+    let inner = get::<Group>(&app, "l2");
+    assert_eq!(drawn_by(&app, "in2"), inner.camera);
+    let target = app.world().get::<ComputedUiTargetCamera>(inner.stand_in);
+    assert_eq!(target.unwrap().get(), Some(group));
+    let order = |camera| app.world().get::<Camera>(camera).unwrap().order;
+    assert!(order(inner.camera) < order(group));
+    assert!(order(group) < order(window));
+    assert_eq!(drawn_at(&app, "l2"), Vec2::new(116.0, 16.0));
+}
+
+#[test]
+fn nested_layers_get_clicks() {
+    let (mut app, output) = app_with_output();
+    // One group at the top level, where Bevy looks for the camera to pick with.
+    send(
+        &mut app,
+        "+view r class=\"flex w-full h-full opacity-50\" events=click {
+            +view a width=100 height=100
+            +layer l width=100 height=100 {
+                +view b width=100 height=100 events=click
+            }
+        }",
+    );
+    let mut click = |x| {
+        let button = |state| Some((MouseButton::Left, state));
+        mouse(&mut app, x, 50.0, None);
+        mouse(&mut app, x, 50.0, button(ButtonState::Pressed));
+        mouse(&mut app, x, 50.0, button(ButtonState::Released));
+        answer(&mut app, &output, "handled=true")
+    };
+    assert_eq!(click(150.0), ["click b x=50"]);
+    assert_eq!(click(50.0), ["click r x=50"]);
+    assert_ne!(drawn_by(&app, "r"), drawn_by(&app, "b"));
+}
+
+#[test]
+fn layers_change_with_their_place() {
+    let mut app = app();
+    let is_plane = |app: &App, id| {
+        assert_ne!(has::<LayerRender>(app, id), has::<NestedLayer>(app, id));
+        assert_eq!(has::<Node>(app, id), has::<NestedLayer>(app, id));
+        has::<LayerRender>(app, id)
+    };
+    send(
+        &mut app,
+        "+view r +layer l { +view a +view b { +layer m } +view c order=-1 }",
+    );
+    assert!(is_plane(&app, "l"));
+    assert!(!is_plane(&app, "m"));
+    assert_eq!(show(&app, "l"), "l((c a b(m)))");
+
+    send(&mut app, "@view r { @layer l +layer l }");
+    assert!(!is_plane(&app, "l"));
+    assert_eq!(show(&app, "r"), "r(l(c a b(m)))");
+    assert_eq!(count::<LayerPlane>(&mut app), 0);
+
+    send(&mut app, "+window w { +layer l { @view a } }");
+    assert!(is_plane(&app, "l"));
+    assert_eq!(show(&app, "l"), "l((c a b(m)))");
+
+    // Layers in a layer are nested, unless it keeps them in 3D space.
+    send(&mut app, "@layer l { +layer n }");
+    assert!(!is_plane(&app, "n"));
+    send(&mut app, "@layer l transform-style=preserve-3d");
+    assert!(is_plane(&app, "n"));
+    let plane = |app: &App, id| get::<LayerRender>(app, id).plane;
+    let around = app.world().get::<ChildOf>(plane(&app, "n")).unwrap();
+    assert_eq!(around.parent(), plane(&app, "l"));
+    send(&mut app, "@layer l ~transform-style");
+    assert!(!is_plane(&app, "n"));
+    assert_eq!(count::<LayerRender>(&mut app), 1);
+
+    send(&mut app, "-window w -view r");
+    assert_eq!(count::<Group>(&mut app), 0);
+    assert_eq!(count::<GroupOrigin>(&mut app), 0);
+    assert_eq!(count::<LayerPlane>(&mut app), 0);
+}
+
+#[test]
+fn opacity_makes_a_group() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view r { +view v opacity=0.5 width=10 height=10 background-color=red { +text t content=x } }",
+    );
+    let window = drawn_by(&app, "r");
+    assert_eq!(drawn_by(&app, "t"), get::<Group>(&app, "v").camera);
+    let before = size(&app, "v");
+    send(&mut app, "@view v opacity=1");
+    assert!(!has::<Group>(&app, "v"));
+    assert_eq!(["v", "t"].map(|id| drawn_by(&app, id)), [window; 2]);
+    assert_eq!(size(&app, "v"), before);
+    assert_eq!(count::<GroupOrigin>(&mut app), 0);
+    // Moving something out of a group
+    send(&mut app, "@view v opacity=0.5");
+    send(&mut app, "@view r { +text t }");
+    assert_eq!(drawn_by(&app, "t"), window);
+    send(
+        &mut app,
+        "@view v opacity=nan backdrop-blur=nan refraction=inf",
+    );
+    assert!(!has::<Group>(&app, "v"));
+}
+
+#[test]
+fn glass_on_glass() {
+    let mut app = app();
+    let glass = "class=\"absolute backdrop-blur-md\" width=100 height=100";
+    send(
+        &mut app,
+        &format!(
+            "+view r class=\"w-full h-full bg-white\" {{
+                +view a {glass}
+                +view b {glass} left=200
+                +view c {glass} left=50
+            }}"
+        ),
+    );
+    let backdrop = |id| {
+        let stand_in = get::<Group>(&app, id).stand_in;
+        app.world().get::<Backdrop>(stand_in).unwrap()
+    };
+    assert_eq!(["a", "b", "c"].map(|id| backdrop(id).level), [0, 0, 1]);
+    assert_eq!(backdrop("a").blur, 12.0);
 }

@@ -6,8 +6,12 @@ use byo::{FromProps, ToProps};
 use super::types::*;
 
 /// Persistent component storing all BYO props for a `layer` entity.
-/// Layers own a render texture + Camera2d for 2D UI compositing,
-/// projected onto a 3D plane within their parent window.
+///
+/// At the top level or in a window, a layer is a plane in 3D space that its UI is
+/// projected onto ([`LayerRender`](crate::render::layer::LayerRender)). Inside UI,
+/// it is a node like a view, but drawn on its own
+/// ([`NestedLayer`](crate::render::group::NestedLayer)). That takes its layout
+/// from the same props as a view, so layers have `ViewProps` as well.
 #[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
 pub struct LayerProps {
     pub class: Option<String>,
@@ -30,6 +34,8 @@ pub struct LayerProps {
     pub rotate_y: Option<ByoAngle>,
     pub rotate_z: Option<ByoAngle>,
     pub scale_z: Option<f32>,
+    // `preserve-3d`: layers in this one are in 3D space, too, instead of in its layout
+    pub transform_style: Option<String>,
     // PBR material props
     pub base_color: Option<ByoColor>,
     pub emissive_color: Option<ByoColor>,

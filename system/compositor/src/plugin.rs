@@ -1,6 +1,8 @@
 //! BYO compositor plugin — registers resources, events, and systems.
 
-use bevy::picking::{events::pointer_events, hover::generate_hovermap};
+use bevy::asset::AssetEventSystems;
+use bevy::camera::visibility::VisibilitySystems;
+use bevy::picking::{PickingSystems, events::pointer_events, hover::generate_hovermap};
 use bevy::prelude::*;
 use bevy::render::render_resource::PipelineCache;
 use bevy::render::{Render, RenderApp, RenderSystems};
@@ -15,6 +17,8 @@ use crate::id_map::IdMap;
 use crate::io::{self, ByoBatch};
 use crate::kitty_gfx;
 use crate::measure;
+use crate::render::backdrop::GroupPlugin;
+use crate::render::group;
 use crate::resize;
 use crate::scroll;
 use crate::scroll_message;
@@ -52,6 +56,7 @@ impl Plugin for ByoPlugin {
                 io::process_stdin_events.before(commands::process_commands),
             )
             .add_plugins(measure::MeasurePlugin)
+            .add_plugins(GroupPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
             .add_systems(
                 PostUpdate,
@@ -127,10 +132,24 @@ pub fn add_object_systems(app: &mut App) {
             style::apply_overscroll_offset,
             style::free_root_nodes,
             style::limit_node_sizes,
+            group::update_groups,
+            ApplyDeferred,
             transition::systems::redraw_transitions,
         )
             .chain()
             .before(UiSystems::Prepare),
+    )
+    .add_systems(
+        PostUpdate,
+        group::arrange_groups
+            .after(UiSystems::PostLayout)
+            .after(UiSystems::Stack)
+            .after(VisibilitySystems::VisibilityPropagate)
+            .before(AssetEventSystems),
+    )
+    .add_systems(
+        PreUpdate,
+        group::pick_by_window.before(PickingSystems::Backend),
     )
     .add_systems(
         Update,

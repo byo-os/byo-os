@@ -15,7 +15,12 @@ use bevy::prelude::*;
 
 use crate::events::engine::{EngineHandle, EngineInput};
 use crate::id_map::IdMap;
-use crate::render::layer::LayerRender;
+use crate::props::layer::LayerProps;
+use crate::props::view::ViewProps;
+use crate::render::group::{Effects, Group, NestedLayer};
+use crate::render::layer::{LayerRender, spawn_layer_render};
+use crate::style::tailwind::TransformStyle;
+use crate::transition::state::ActiveTransitions;
 
 /// A BYO object's place in the object tree.
 ///
@@ -101,12 +106,91 @@ pub fn attach(world: &mut World, child: Entity, parent: Entity) {
     }
     let container = container(world, parent, child);
     world.entity_mut(child).insert(ChildOf(container));
-    // A layer's plane moves with what the layer is in (e.g. a window).
-    if let Some(plane) = world.get::<LayerRender>(child).map(|l| l.plane)
-        && let Ok(mut plane) = world.get_entity_mut(plane)
-    {
-        plane.insert(ChildOf(parent));
+    place_layer(world, child);
+}
+
+/// Make a layer what it has to be where it is, if it isn't: a node in the layout of
+/// its parent, or a plane in 3D space.
+pub fn place_layer(world: &mut World, layer: Entity) {
+    if world.get::<LayerProps>(layer).is_none() {
+        return;
     }
+    let parent = world.get::<ByoNode>(layer).and_then(|n| n.parent);
+    let nested = parent.is_some_and(|parent| {
+        let preserves_3d = world.get::<LayerRender>(parent).is_some()
+            && world.get::<LayerProps>(parent).is_some_and(preserves_3d);
+        let is_ui = world.get::<Node>(parent).is_some();
+        is_ui || (world.get::<LayerRender>(parent).is_some() && !preserves_3d)
+    });
+    let is_nested = world.get::<NestedLayer>(layer).is_some();
+    let is_plane = world.get::<LayerRender>(layer).is_some();
+
+    if nested != is_nested || nested == is_plane {
+        // What is in it moves along, and must not go away with the old root.
+        let children = world.get::<ByoNode>(layer).map(|n| n.children.clone());
+        let children = children.unwrap_or_default();
+        for child in &children {
+            world.entity_mut(*child).remove::<ChildOf>();
+        }
+        let mut entity = world.entity_mut(layer);
+        if nested {
+            entity.remove::<LayerRender>().insert((
+                NestedLayer,
+                Node::default(),
+                BackgroundColor::default(),
+                BorderColor::default(),
+                BoxShadow::default(),
+                Effects::default(),
+                ActiveTransitions::default(),
+            ));
+        } else {
+            entity.remove::<(NestedLayer, Group, Effects, ImageNode, BoxShadow)>();
+            entity.remove_with_requires::<Node>();
+            entity.insert(ActiveTransitions::default());
+            let props = world.get::<LayerProps>(layer).cloned();
+            let render = spawn_layer_render(world, &props.unwrap_or_default());
+            world.entity_mut(layer).insert(render);
+        }
+        if let Some(mut props) = world.get_mut::<ViewProps>(layer) {
+            props.set_changed();
+        }
+        for child in children {
+            let container = container(world, layer, child);
+            world.entity_mut(child).insert(ChildOf(container));
+        }
+        sort_children(world, layer);
+        place_layers_in(world, layer);
+    }
+
+    // As a UI node, a layer is in the UI root of a plane that it is in.
+    if let Some(parent) = parent {
+        let wanted = container(world, parent, layer);
+        if world.get::<ChildOf>(layer).map(|c| c.parent()) != Some(wanted) {
+            world.entity_mut(layer).insert(ChildOf(wanted));
+            sort_children(world, parent);
+        }
+        // A plane moves with what the layer is in: a window, or another plane.
+        let around = world.get::<LayerRender>(parent).map_or(parent, |l| l.plane);
+        if let Some(plane) = world.get::<LayerRender>(layer).map(|l| l.plane)
+            && let Ok(mut plane) = world.get_entity_mut(plane)
+        {
+            plane.insert(ChildOf(around));
+        }
+    }
+}
+
+/// Do that for layers directly in an object.
+pub fn place_layers_in(world: &mut World, parent: Entity) {
+    let children = world.get::<ByoNode>(parent).map(|n| n.children.clone());
+    for child in children.unwrap_or_default() {
+        place_layer(world, child);
+    }
+}
+
+fn preserves_3d(props: &LayerProps) -> bool {
+    let class = TransformStyle::from_class(props.class.as_deref());
+    let style = props.transform_style.as_deref();
+    style.map_or(class.preserve_3d.unwrap_or(false), |s| s == "preserve-3d")
 }
 
 fn detach(world: &mut World, child: Entity) {

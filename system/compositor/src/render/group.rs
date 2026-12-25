@@ -1,0 +1,781 @@
+//! Groups: parts of the UI that are drawn on their own and composited as a whole.
+//!
+//! Layout and drawing are separate. A nested layer, or a view with `opacity` or a
+//! backdrop effect, is an ordinary UI node: Bevy lays it out and picks it together
+//! with everything around it. Only where it is *drawn* differs. Its [`Group`] has a
+//! camera with a texture, and all nodes in it are drawn there instead of where
+//! their parent is drawn. In their place, a stand-in puts the texture into the
+//! parent's drawing, with [`Effects`] applied.
+//!
+//! ```text
+//! layout and clicks        drawing
+//! root                     root's camera: root, a, [stand-in of g], b
+//! ├ a                      g's camera:    g, c, d
+//! ├ g (group)
+//! │ ├ c
+//! │ └ d
+//! └ b
+//! ```
+//!
+//! All coordinates stay those of the window (or the plane of an outer layer). The
+//! texture is only as large as what is drawn, and the camera is moved to it when
+//! rendering (see [`super::backdrop`], which also renders what is behind glass).
+
+use std::collections::HashMap;
+
+use bevy::app::Propagate;
+use bevy::asset::RenderAssetUsages;
+use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget, RenderTargetInfo};
+use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
+use bevy::ecs::lifecycle::HookContext;
+use bevy::ecs::world::DeferredWorld;
+use bevy::math::Affine2;
+use bevy::prelude::*;
+use bevy::reflect::structs::Struct;
+use bevy::render::render_resource::{
+    AsBindGroup, BlendState, Extent3d, RenderPipelineDescriptor, ShaderType, TextureDimension,
+    TextureFormat, TextureUsages,
+};
+use bevy::shader::ShaderRef;
+use bevy::ui::{
+    CalculatedClip, ComputedStackIndex, ComputedUiRenderTargetInfo, ComputedUiTargetCamera,
+    UiGlobalTransform, UiStack,
+};
+use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+
+use super::layer::MAX_TEXTURE_SIZE;
+use crate::props::layer::LayerProps;
+use crate::props::types::ByoTextureFormat;
+use crate::style::tailwind::TransformStyle;
+
+/// Textures are a multiple of this in size, so that they don't change with every
+/// frame of a transition.
+const TEXTURE_STEP: f32 = 64.0;
+
+/// How often per camera what is behind glass is captured. Glass above that sees
+/// what the last capture has.
+const MAX_LEVELS: usize = 3;
+
+/// How something is put on top of what is behind it.
+///
+/// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
+/// into `group.wgsl`.
+#[derive(Component, Clone, Copy, Debug, PartialEq)]
+pub struct Effects {
+    pub opacity: f32,
+    /// Standard deviation of the blur of what is behind.
+    pub backdrop_blur: f32,
+    pub backdrop_saturate: f32,
+    /// How far the edge bends what is behind, as a lens would.
+    pub refraction: f32,
+    /// How wide that edge is.
+    pub bevel: f32,
+}
+
+impl Default for Effects {
+    fn default() -> Self {
+        Self {
+            opacity: 1.0,
+            backdrop_blur: 0.0,
+            backdrop_saturate: 1.0,
+            refraction: 0.0,
+            bevel: 16.0,
+        }
+    }
+}
+
+impl Effects {
+    /// Whether what is behind has to be known.
+    pub fn has_backdrop(&self) -> bool {
+        self.backdrop_blur > 0.0 || self.refraction != 0.0 || self.backdrop_saturate != 1.0
+    }
+
+    fn needs_group(&self) -> bool {
+        self.opacity < 1.0 || self.has_backdrop()
+    }
+}
+
+/// A layer that takes part in the layout of what it is in. It always has a group.
+#[derive(Component)]
+pub struct NestedLayer;
+
+/// The entities and assets that draw a group. They go away with it.
+#[derive(Component)]
+#[component(on_remove = despawn_group)]
+pub struct Group {
+    pub camera: Entity,
+    /// What stands in for the group where its parent is drawn. It isn't in the
+    /// layout: [`arrange_groups`] places it.
+    pub stand_in: Entity,
+    pub image: Handle<Image>,
+    pub material: Handle<GroupMaterial>,
+}
+
+fn despawn_group(mut world: DeferredWorld, context: HookContext) {
+    let Some(group) = world.get::<Group>(context.entity) else {
+        return;
+    };
+    let entities = [group.camera, group.stand_in];
+    let mut commands = world.commands();
+    for entity in entities {
+        commands.entity(entity).try_despawn();
+    }
+}
+
+/// On the camera of a group: the position of its texture in the window.
+#[derive(Component, Clone, Copy, Default, PartialEq)]
+pub struct GroupOrigin(pub Vec2);
+
+/// On a stand-in: what of the drawing so far has to be captured for it.
+#[derive(Component, Clone, PartialEq)]
+pub struct Backdrop {
+    pub image: Handle<Image>,
+    /// In physical pixels of the window.
+    pub region: Rect,
+    /// Standard deviation in physical pixels.
+    pub blur: f32,
+    /// Glass of a level sees what was drawn before the first one of that level.
+    pub level: usize,
+}
+
+/// Puts a group into the drawing of its parent.
+#[derive(Asset, TypePath, AsBindGroup, Clone)]
+pub struct GroupMaterial {
+    #[uniform(0)]
+    params: GroupParams,
+    #[texture(1)]
+    #[sampler(2)]
+    content: Handle<Image>,
+    #[texture(3)]
+    #[sampler(4)]
+    backdrop: Option<Handle<Image>>,
+}
+
+/// All in physical pixels of the window. The same as in `group.wgsl`.
+#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+struct GroupParams {
+    /// The texture's position and size.
+    content: Vec4,
+    /// The same for the backdrop.
+    backdrop: Vec4,
+    /// From the window to coordinates that have the node's center at 0.
+    to_node: Vec4,
+    to_node_offset: Vec2,
+    half_size: Vec2,
+    /// Top left, top right, bottom right, bottom left.
+    radius: Vec4,
+    opacity: f32,
+    saturate: f32,
+    refraction: f32,
+    bevel: f32,
+    has_backdrop: u32,
+}
+
+impl UiMaterial for GroupMaterial {
+    fn fragment_shader() -> ShaderRef {
+        "embedded://byo_compositor/render/group.wgsl".into()
+    }
+
+    fn specialize(descriptor: &mut RenderPipelineDescriptor, _: UiMaterialKey<Self>) {
+        // Drawing onto a transparent texture leaves colors multiplied by alpha.
+        let targets = descriptor.fragment.iter_mut().flat_map(|f| &mut f.targets);
+        for target in targets.flatten() {
+            target.blend = Some(BlendState::PREMULTIPLIED_ALPHA_BLENDING);
+        }
+    }
+}
+
+fn texture(size: UVec2, format: TextureFormat) -> Image {
+    let mut image = Image::new_uninit(
+        Extent3d {
+            width: size.x,
+            height: size.y,
+            depth_or_array_layers: 1,
+        },
+        TextureDimension::D2,
+        format,
+        RenderAssetUsages::RENDER_WORLD | RenderAssetUsages::MAIN_WORLD,
+    );
+    image.texture_descriptor.usage =
+        TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST | TextureUsages::RENDER_ATTACHMENT;
+    image
+}
+
+/// PostUpdate system: give groups to nodes that need one, and take them away again.
+#[allow(clippy::type_complexity)]
+pub fn update_groups(
+    mut commands: Commands,
+    nodes: Query<(Entity, &Effects, Has<NestedLayer>, Has<Group>), With<Node>>,
+    mut images: ResMut<Assets<Image>>,
+    mut materials: ResMut<Assets<GroupMaterial>>,
+) {
+    for (entity, effects, nested, has_group) in &nodes {
+        let needs_group = nested || effects.needs_group();
+        if needs_group == has_group {
+            continue;
+        }
+        if !needs_group {
+            commands.entity(entity).remove::<Group>();
+            continue;
+        }
+        let image = images.add(texture(UVec2::ONE, TextureFormat::Rgba8UnormSrgb));
+        let camera = commands
+            .spawn((
+                Camera2d,
+                // The camera that everything ends up in does it, if at all.
+                Tonemapping::None,
+                DebandDither::Disabled,
+                Camera {
+                    clear_color: ClearColorConfig::Custom(Color::NONE),
+                    is_active: false,
+                    ..default()
+                },
+                RenderTarget::Image(ImageRenderTarget {
+                    handle: image.clone(),
+                    scale_factor: 1.0,
+                }),
+                GroupOrigin::default(),
+            ))
+            .id();
+        let material = materials.add(GroupMaterial {
+            params: GroupParams::default(),
+            content: image.clone(),
+            backdrop: None,
+        });
+        let stand_in = commands
+            .spawn((
+                MaterialNode(material.clone()),
+                ComputedNode::default(),
+                UiGlobalTransform::default(),
+                InheritedVisibility::HIDDEN,
+            ))
+            // Bevy would lay it out if it had these.
+            .remove::<(Node, Visibility)>()
+            .id();
+        commands.entity(entity).insert(Group {
+            camera,
+            stand_in,
+            image,
+            material,
+        });
+    }
+}
+
+/// `UiStack` groups nodes that Bevy believes to share a camera, and picks them by
+/// the camera of the first one. Everything in a group has the coordinates of the
+/// window, so the window's camera is the right one for all.
+///
+/// This doesn't count as a change, because [`arrange_groups`] puts the camera
+/// back before anything is drawn.
+pub fn pick_by_window(
+    stack: Res<UiStack>,
+    parents: Query<&ChildOf>,
+    roots: Query<&Propagate<ComputedUiTargetCamera>>,
+    mut nodes: Query<&mut ComputedUiTargetCamera>,
+) {
+    for range in &stack.partition {
+        let Some(first) = stack.uinodes.get(range.start) else {
+            continue;
+        };
+        let root = parents.iter_ancestors(*first).last().unwrap_or(*first);
+        let root = std::iter::once(*first)
+            .chain(parents.iter_ancestors(*first))
+            .find(|e| roots.contains(*e))
+            .unwrap_or(root);
+        if let (Ok(base), Ok(mut camera)) = (roots.get(root), nodes.get_mut(*first)) {
+            *camera.bypass_change_detection() = base.0;
+        }
+    }
+}
+
+/// Bevy has no other way to make one. It would have to come from the parent.
+fn target_camera(camera: Entity) -> ComputedUiTargetCamera {
+    let mut target = ComputedUiTargetCamera::default();
+    let field = target.field_mut("camera");
+    match field.and_then(|f| f.try_downcast_mut::<Option<Entity>>()) {
+        Some(field) => *field = Some(camera),
+        None => unreachable!("Bevy's ComputedUiTargetCamera has changed"),
+    }
+    target
+}
+
+/// Something drawn by a camera.
+struct Drawn {
+    stack_index: u32,
+    rect: Rect,
+    /// The group that this stands in for.
+    group: Option<usize>,
+}
+
+/// What [`arrange_groups`] finds out about a group on its way through the tree.
+struct Arrangement {
+    entity: Entity,
+    camera: Entity,
+    /// The camera that draws the parent.
+    parent_camera: Entity,
+    /// The camera of the window, or of the plane of an outer layer.
+    base_camera: Entity,
+    depth: isize,
+    /// What the nodes in it cover.
+    bounds: Rect,
+}
+
+/// PostUpdate system: decide what is drawn where. This runs after layout.
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn arrange_groups(
+    roots: Query<(Entity, &Propagate<ComputedUiTargetCamera>), With<Node>>,
+    children: Query<&Children>,
+    nodes: Query<
+        (
+            &ComputedNode,
+            &UiGlobalTransform,
+            &ComputedStackIndex,
+            &InheritedVisibility,
+            Option<&CalculatedClip>,
+            Option<&BoxShadow>,
+            Option<&BackgroundColor>,
+            Option<&BorderColor>,
+            Has<Text>,
+            Has<ImageNode>,
+        ),
+        With<Node>,
+    >,
+    groups: Query<(&Group, &Effects, Option<&LayerProps>)>,
+    mut targets: Query<&mut ComputedUiTargetCamera, With<Node>>,
+    infos: Query<&ComputedUiRenderTargetInfo>,
+    hdr: Query<(), With<Hdr>>,
+    mut cameras: Query<(&mut Camera, &mut RenderTarget, &mut GroupOrigin)>,
+    mut stand_ins: Query<
+        (
+            &mut ComputedNode,
+            &mut UiGlobalTransform,
+            &mut ComputedStackIndex,
+            &mut InheritedVisibility,
+            &mut ComputedUiTargetCamera,
+            Option<&CalculatedClip>,
+            Option<&Backdrop>,
+        ),
+        Without<Node>,
+    >,
+    mut images: ResMut<Assets<Image>>,
+    mut materials: ResMut<Assets<GroupMaterial>>,
+    mut commands: Commands,
+    mut had_groups: Local<bool>,
+) {
+    // Without groups, Bevy's own choice of cameras is right.
+    if groups.is_empty() && !std::mem::take(&mut *had_groups) {
+        return;
+    }
+    *had_groups = !groups.is_empty();
+
+    let mut found: Vec<Arrangement> = Vec::new();
+    let mut drawn: HashMap<Entity, Vec<Drawn>> = HashMap::new();
+
+    // Parents come before their children. Each node knows the innermost group
+    // that it is in.
+    let mut todo: Vec<(Entity, Entity, Option<usize>)> = roots
+        .iter()
+        .filter_map(|(entity, camera)| Some((entity, camera.0.get()?, None)))
+        .collect();
+    while let Some((entity, base_camera, mut inside)) = todo.pop() {
+        let camera_of = |found: &Vec<Arrangement>, group: Option<usize>| {
+            group.map_or(base_camera, |g| found[g].camera)
+        };
+        if let Ok((group, ..)) = groups.get(entity) {
+            let (parent_camera, depth) = (
+                camera_of(&found, inside),
+                inside.map_or(0, |g| found[g].depth),
+            );
+            found.push(Arrangement {
+                entity,
+                camera: group.camera,
+                parent_camera,
+                base_camera,
+                depth: depth + 1,
+                bounds: Rect::EMPTY,
+            });
+            inside = Some(found.len() - 1);
+        }
+        let camera = camera_of(&found, inside);
+        if let Ok(mut target) = targets.get_mut(entity) {
+            target.set_if_neq(target_camera(camera));
+        }
+        if let Ok((node, transform, index, visible, clip, shadow, color, border, text, image)) =
+            nodes.get(entity)
+            && visible.get()
+            && !node.is_empty()
+        {
+            let draws = text
+                || image
+                || color.is_some_and(|c| !c.is_fully_transparent())
+                || border.is_some_and(|c| !c.is_fully_transparent())
+                || shadow.is_some_and(|s| !s.is_empty());
+            let is_glass = groups.get(entity).is_ok_and(|(_, e, _)| e.has_backdrop());
+            if draws || is_glass {
+                let extra = shadow.map_or(0.0, |s| shadow_extent(s, node));
+                let rect = clipped(aabb(transform, node.size / 2.0 + extra), clip);
+                if let Some(group) = inside {
+                    found[group].bounds = found[group].bounds.union(rect);
+                }
+                drawn.entry(camera).or_default().push(Drawn {
+                    stack_index: index.0,
+                    rect,
+                    group: None,
+                });
+            }
+        }
+        if let Ok(children) = children.get(entity) {
+            todo.extend(children.iter().map(|c| (c, base_camera, inside)));
+        }
+    }
+
+    // What is in a group is also in the groups around it. Outer ones come first.
+    let by_camera: HashMap<Entity, usize> = found
+        .iter()
+        .enumerate()
+        .map(|(i, g)| (g.camera, i))
+        .collect();
+    for i in (0..found.len()).rev() {
+        let bounds = found[i].bounds;
+        let index = nodes.get(found[i].entity).map_or(0, |n| n.2.0);
+        drawn
+            .entry(found[i].parent_camera)
+            .or_default()
+            .push(Drawn {
+                stack_index: index,
+                rect: bounds,
+                group: Some(i),
+            });
+        if let Some(parent) = by_camera.get(&found[i].parent_camera) {
+            found[*parent].bounds = found[*parent].bounds.union(bounds);
+        }
+    }
+
+    let is_glass = |i: usize| {
+        let group = groups.get(found[i].entity);
+        group.is_ok_and(|(_, effects, _)| effects.has_backdrop())
+    };
+    let mut levels = vec![0; found.len()];
+    for drawn in drawn.values_mut() {
+        drawn.sort_by_key(|d| d.stack_index);
+        for (group, level) in glass_levels(drawn, is_glass) {
+            levels[group] = level;
+        }
+    }
+
+    for (i, arrangement) in found.iter().enumerate() {
+        let Ok((group, effects, layer)) = groups.get(arrangement.entity) else {
+            continue;
+        };
+        let Ok((node, transform, index, _, clip, ..)) = nodes.get(arrangement.entity) else {
+            continue;
+        };
+        let Ok(info) = infos.get(arrangement.entity) else {
+            continue;
+        };
+        let Ok((mut camera, mut target, mut origin)) = cameras.get_mut(group.camera) else {
+            continue;
+        };
+        let Ok((mut size, mut place, mut z, mut visible, mut parent, old_clip, old_backdrop)) =
+            stand_ins.get_mut(group.stand_in)
+        else {
+            continue;
+        };
+
+        let screen = Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2());
+        let bounds = arrangement.bounds.intersect(screen);
+        let is_visible = !bounds.is_empty();
+        visible.set_if_neq(if is_visible {
+            InheritedVisibility::VISIBLE
+        } else {
+            InheritedVisibility::HIDDEN
+        });
+        if camera.is_active != is_visible {
+            camera.is_active = is_visible;
+        }
+        if !is_visible {
+            if old_backdrop.is_some() {
+                commands.entity(group.stand_in).remove::<Backdrop>();
+            }
+            continue;
+        }
+
+        // The texture covers whole pixels, so that text stays sharp.
+        let region = texture_region(bounds, 1.0);
+        let texture_size = region.size().as_uvec2();
+        let scale = info.scale_factor();
+        let format = layer
+            .and_then(|props| {
+                let class = TransformStyle::from_class(props.class.as_deref());
+                props.format.clone().or(class.format)
+            })
+            .unwrap_or(if hdr.contains(arrangement.base_camera) {
+                ByoTextureFormat::Rgba16Float
+            } else {
+                ByoTextureFormat::Rgba8UnormSrgb
+            });
+        let recreated = resize(&mut images, &group.image, texture_size, format.to_wgpu());
+        if hdr.contains(group.camera) != format.is_hdr() {
+            let mut camera = commands.entity(group.camera);
+            if format.is_hdr() {
+                camera.insert(Hdr);
+            } else {
+                camera.remove::<Hdr>();
+            }
+        }
+        // Bevy would only notice the new size in the next frame.
+        let camera_info = camera.computed.target_info.as_ref();
+        if camera_info.is_none_or(|i| i.physical_size != texture_size || i.scale_factor != scale) {
+            camera.computed.target_info = Some(RenderTargetInfo {
+                physical_size: texture_size,
+                scale_factor: scale,
+            });
+        }
+        if let RenderTarget::Image(image) = &*target
+            && image.scale_factor != scale
+        {
+            *target = RenderTarget::Image(ImageRenderTarget {
+                handle: group.image.clone(),
+                scale_factor: scale,
+            });
+        }
+        // Inner groups first, and all before the planes and the window.
+        if camera.order != -1 - arrangement.depth {
+            camera.order = -1 - arrangement.depth;
+        }
+        origin.set_if_neq(GroupOrigin(region.min));
+
+        if size.size != region.size() {
+            size.size = region.size();
+        }
+        place.set_if_neq(UiGlobalTransform::from_translation(region.center()));
+        z.set_if_neq(ComputedStackIndex(index.0));
+        parent.set_if_neq(target_camera(arrangement.parent_camera));
+        // The content is clipped already, but not what is seen through it.
+        if old_clip != clip {
+            let mut stand_in = commands.entity(group.stand_in);
+            match clip {
+                Some(clip) => stand_in.insert(clip.clone()),
+                None => stand_in.remove::<CalculatedClip>(),
+            };
+        }
+
+        let mut backdrop = None;
+        let mut new_backdrop = false;
+        if effects.has_backdrop() {
+            let blur = effects.backdrop_blur.max(0.0) * scale;
+            let edge = effects.refraction.abs() * scale + 2.0;
+            let glass = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen);
+            // The blur removes detail, so it doesn't need all pixels.
+            let step = blur_step(blur);
+            let region = texture_region(glass.inflate(edge), step);
+            let image = match old_backdrop {
+                Some(old) => old.image.clone(),
+                None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
+            };
+            new_backdrop = resize(
+                &mut images,
+                &image,
+                (region.size() / step).as_uvec2(),
+                TextureFormat::Rgba16Float,
+            );
+            let new = Backdrop {
+                image,
+                region,
+                blur,
+                level: levels[i],
+            };
+            if old_backdrop != Some(&new) {
+                commands.entity(group.stand_in).insert(new.clone());
+            }
+            backdrop = Some(new);
+        } else if old_backdrop.is_some() {
+            commands.entity(group.stand_in).remove::<Backdrop>();
+        }
+
+        let to_node = transform.try_inverse().unwrap_or_default();
+        let as_vec4 = |r: Rect| r.min.extend(r.width()).extend(r.height());
+        let radius = node.border_radius;
+        let params = GroupParams {
+            content: as_vec4(region),
+            backdrop: backdrop.as_ref().map_or(Vec4::ONE, |b| as_vec4(b.region)),
+            to_node: Vec4::from_array(to_node.matrix2.to_cols_array()),
+            to_node_offset: to_node.translation,
+            half_size: node.size / 2.0,
+            radius: Vec4::new(
+                radius.top_left.x,
+                radius.top_right.x,
+                radius.bottom_right.x,
+                radius.bottom_left.x,
+            ),
+            opacity: effects.opacity.clamp(0.0, 1.0),
+            saturate: effects.backdrop_saturate.max(0.0),
+            refraction: effects.refraction * scale,
+            bevel: (effects.bevel * scale).max(1.0),
+            has_backdrop: backdrop.is_some() as u32,
+        };
+        // A material holds on to the textures it was made with.
+        let old = materials.get(&group.material);
+        if (recreated || new_backdrop || old.is_none_or(|m| m.params != params))
+            && let Some(mut material) = materials.get_mut(&group.material)
+        {
+            material.params = params;
+            material.backdrop = backdrop.map(|b| b.image);
+        }
+    }
+}
+
+/// Decide which glass can share a capture of what is behind it. `drawn` is what one
+/// camera draws, in that order. Returns groups and their levels.
+///
+/// A new level begins where glass covers something that was drawn since the last
+/// capture. So any number of pieces of glass next to each other need one capture,
+/// and glass on glass needs two.
+fn glass_levels(drawn: &[Drawn], is_glass: impl Fn(usize) -> bool) -> Vec<(usize, usize)> {
+    let mut levels = Vec::new();
+    let mut captured: Option<usize> = None;
+    let mut level = 0;
+    for (i, item) in drawn.iter().enumerate() {
+        let Some(group) = item.group.filter(|g| is_glass(*g)) else {
+            continue;
+        };
+        let overlaps = |d: &Drawn| !d.rect.intersect(item.rect).is_empty();
+        match captured {
+            Some(first) if level + 1 >= MAX_LEVELS || !drawn[first..i].iter().any(overlaps) => {}
+            Some(_) => {
+                level += 1;
+                captured = Some(i);
+            }
+            None => captured = Some(i),
+        }
+        levels.push((group, level));
+    }
+    levels
+}
+
+/// Give an image another size or format. Returns whether that was necessary.
+fn resize(
+    images: &mut Assets<Image>,
+    handle: &Handle<Image>,
+    size: UVec2,
+    format: TextureFormat,
+) -> bool {
+    let is_right = images
+        .get(handle)
+        .is_some_and(|i| i.size() == size && i.texture_descriptor.format == format);
+    if !is_right && let Some(mut image) = images.get_mut(handle) {
+        *image = texture(size, format);
+    }
+    !is_right
+}
+
+/// How many pixels in a row become one in the texture of a blurred backdrop.
+pub fn blur_step(blur: f32) -> f32 {
+    match blur {
+        b if b >= 16.0 => 8.0,
+        b if b >= 8.0 => 4.0,
+        b if b >= 4.0 => 2.0,
+        _ => 1.0,
+    }
+}
+
+/// The part of the window that a texture has to cover for `rect` to be in it, if
+/// `step` pixels become one.
+fn texture_region(rect: Rect, step: f32) -> Rect {
+    let min = rect.min.floor();
+    let unit = TEXTURE_STEP.max(step);
+    let size = ((rect.max - min) / unit).ceil() * unit;
+    let size = size.clamp(Vec2::splat(unit), Vec2::splat(MAX_TEXTURE_SIZE as f32));
+    Rect::from_corners(min, min + size)
+}
+
+/// The rectangle that a transformed one is in.
+fn aabb(transform: &UiGlobalTransform, half: Vec2) -> Rect {
+    let m = transform.affine().matrix2;
+    let half = m.x_axis.abs() * half.x + m.y_axis.abs() * half.y;
+    Rect::from_center_half_size(transform.affine().translation, half)
+}
+
+/// What is left of a rectangle after clipping.
+fn clipped(rect: Rect, clip: Option<&CalculatedClip>) -> Rect {
+    let Some(clip) = clip else {
+        return rect;
+    };
+    let Some(clips) = clip.rects() else {
+        return Rect::EMPTY;
+    };
+    clips.iter().fold(rect, |rect, clip| {
+        let to_window = UiGlobalTransform::from(
+            clip.world_to_clip_local.inverse() * Affine2::from_translation(clip.rect.center()),
+        );
+        rect.intersect(aabb(&to_window, clip.rect.half_size()))
+    })
+}
+
+/// How far shadows reach beyond a node, in physical pixels.
+fn shadow_extent(shadows: &BoxShadow, node: &ComputedNode) -> f32 {
+    let scale = 1.0 / node.inverse_scale_factor;
+    let px = |val: Val| match val {
+        Val::Px(px) => px * scale,
+        Val::Percent(p) => p / 100.0 * node.size.max_element(),
+        _ => 0.0,
+    };
+    let reach = shadows.iter().map(|s| {
+        let offset = px(s.x_offset).abs().max(px(s.y_offset).abs());
+        offset + px(s.spread_radius).max(0.0) + 3.0 * px(s.blur_radius)
+    });
+    reach.fold(0.0, f32::max)
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn drawn(items: &[(f32, f32, bool)]) -> Vec<Drawn> {
+        let items = items.iter().enumerate();
+        items
+            .map(|(i, (from, to, glass))| Drawn {
+                stack_index: i as u32,
+                rect: Rect::new(*from, 0.0, *to, 10.0),
+                group: glass.then_some(i),
+            })
+            .collect()
+    }
+
+    fn levels(items: &[(f32, f32, bool)]) -> Vec<usize> {
+        let levels = glass_levels(&drawn(items), |_| true);
+        levels.into_iter().map(|(_, level)| level).collect()
+    }
+
+    #[test]
+    fn glass_shares_captures() {
+        let page = (0.0, 100.0, false);
+        // Next to each other
+        assert_eq!(
+            levels(&[page, (0.0, 10.0, true), (20.0, 30.0, true)]),
+            [0, 0]
+        );
+        // On top of each other
+        assert_eq!(
+            levels(&[page, (0.0, 20.0, true), (10.0, 30.0, true)]),
+            [0, 1]
+        );
+        // Something else in between only matters where it is
+        let between = (40.0, 50.0, false);
+        assert_eq!(
+            levels(&[page, (0.0, 10.0, true), between, (20.0, 30.0, true)]),
+            [0, 0]
+        );
+        assert_eq!(
+            levels(&[page, (0.0, 10.0, true), between, (45.0, 60.0, true)]),
+            [0, 1]
+        );
+        assert_eq!(levels(&[(0.0, 10.0, true); 5]), [0, 1, 2, 2, 2]);
+    }
+
+    #[test]
+    fn regions_cover_whole_pixels() {
+        let region = texture_region(Rect::new(10.5, 20.2, 90.0, 60.0), 1.0);
+        assert_eq!(region, Rect::new(10.0, 20.0, 138.0, 84.0));
+    }
+}
