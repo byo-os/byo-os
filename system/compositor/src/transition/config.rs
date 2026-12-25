@@ -146,9 +146,9 @@ impl EaseFn {
     /// - ζ = 1: critically damped (fastest settle, no bounce)
     /// - ζ > 1: overdamped (slow settle, no bounce)
     pub fn spring(stiffness: f32, damping: f32) -> Self {
-        let stiffness = stiffness.max(0.1);
+        let (stiffness, damping) = usable_spring(stiffness, damping);
         let omega0 = stiffness.sqrt();
-        let zeta = (damping / (2.0 * omega0)).max(0.01);
+        let zeta = damping / (2.0 * omega0);
         let settle_duration = compute_settle_time(omega0, zeta);
         Self::Spring {
             omega0,
@@ -207,52 +207,80 @@ impl EaseFn {
 // Analytical spring math
 // ---------------------------------------------------------------------------
 
-/// Evaluate a damped spring (mass=1) at real time `t`.
-/// Returns position starting from 0 and settling to 1.
-///
-/// Solution to: x'' + 2ζω₀x' + ω₀²x = ω₀² with x(0)=0, x'(0)=0.
-fn spring_eval(omega0: f32, zeta: f32, t: f32) -> f32 {
-    if t <= 0.0 {
-        return 0.0;
-    }
+/// Springs that take longer than this just stop.
+const MAX_SPRING_DURATION: f32 = 60.0;
 
-    if zeta < 1.0 - 1e-5 {
+/// Limit the parameters of a spring to those with which it settles in reasonable
+/// time and can be calculated.
+fn usable_spring(stiffness: f32, damping: f32) -> (f32, f32) {
+    let stiffness = stiffness.clamp(1.0, 1e5);
+    let critical = 2.0 * stiffness.sqrt();
+    // The offset has to shrink by a factor of e at least every 5 seconds, which
+    // takes damping, but too much of it slows the spring down.
+    let least = (0.05 * critical).max(0.4);
+    let most = (20.0 * critical).min(5.0 * stiffness);
+    (stiffness, damping.clamp(least, most))
+}
+
+/// Move a damped spring (mass=1) forward by `t` seconds. Takes the offset from its
+/// target and velocity, and returns the new ones.
+///
+/// This is the exact solution of x'' + damping·x' + stiffness·x = 0, so it works
+/// for steps of any size.
+pub fn spring_step(x: f32, v: f32, stiffness: f32, damping: f32, t: f32) -> (f32, f32) {
+    let [x, v, k, t] = [x, v, stiffness, t].map(f64::from);
+    let gamma = f64::from(damping) / 2.0;
+    let discriminant = gamma * gamma - k;
+    let (x, v) = if discriminant < -1e-6 * k {
         // Underdamped: oscillates while decaying
-        let omega_d = omega0 * (1.0 - zeta * zeta).sqrt();
-        let decay = (-zeta * omega0 * t).exp();
-        let cos_term = (omega_d * t).cos();
-        let sin_term = (zeta / (1.0 - zeta * zeta).sqrt()) * (omega_d * t).sin();
-        1.0 - decay * (cos_term + sin_term)
-    } else if zeta > 1.0 + 1e-5 {
+        let omega = (-discriminant).sqrt();
+        let (sin, cos) = (omega * t).sin_cos();
+        let decay = (-gamma * t).exp();
+        (
+            decay * (x * cos + (v + gamma * x) / omega * sin),
+            decay * (v * cos - (k * x + gamma * v) / omega * sin),
+        )
+    } else if discriminant > 1e-6 * k {
         // Overdamped: slow exponential approach, no oscillation
-        let s = (zeta * zeta - 1.0).sqrt();
-        let alpha = omega0 * s;
-        let decay = (-zeta * omega0 * t).exp();
-        1.0 - decay * ((alpha * t).cosh() + (zeta / s) * (alpha * t).sinh())
+        let fast = -(gamma + discriminant.sqrt());
+        let slow = k / fast;
+        let a = (v - fast * x) / (slow - fast);
+        let b = x - a;
+        let (a, b) = (a * (slow * t).exp(), b * (fast * t).exp());
+        (a + b, a * slow + b * fast)
     } else {
         // Critically damped: fastest non-oscillating approach
-        let decay = (-omega0 * t).exp();
-        1.0 - decay * (1.0 + omega0 * t)
-    }
+        let decay = (-gamma * t).exp();
+        let c = v + gamma * x;
+        (decay * (x + c * t), decay * (v - gamma * c * t))
+    };
+    (x as f32, v as f32)
+}
+
+/// Evaluate a damped spring (mass=1) at real time `t`.
+/// Returns position starting from 0 and settling to 1.
+fn spring_eval(omega0: f32, zeta: f32, t: f32) -> f32 {
+    1.0 + spring_step(-1.0, 0.0, omega0 * omega0, 2.0 * zeta * omega0, t).0
 }
 
 /// Compute the time at which a spring has effectively settled (amplitude < 0.1%).
 fn compute_settle_time(omega0: f32, zeta: f32) -> f32 {
-    let threshold = 0.001;
+    let threshold: f32 = 0.001;
 
-    if zeta < 1.0 {
+    let time = if zeta < 0.99 {
         // Underdamped: max envelope amplitude = 1/√(1-ζ²)
         // Settle when envelope × e^(-ζω₀t) < threshold
         let peak_amplitude = 1.0 / (1.0 - zeta * zeta).sqrt();
         (peak_amplitude / threshold).ln() / (zeta * omega0)
-    } else if (zeta - 1.0).abs() < 0.01 {
+    } else if zeta < 1.01 {
         // Critically damped: (1+ω₀t)·e^(-ω₀t), conservative 1.5× estimate
         1.5 * (-threshold.ln()) / omega0
     } else {
         // Overdamped: slower eigenvalue ω₀(ζ-√(ζ²-1)) dominates
-        let slower_rate = omega0 * (zeta - (zeta * zeta - 1.0).sqrt());
+        let slower_rate = omega0 / (zeta + (zeta * zeta - 1.0).sqrt());
         1.5 * (-threshold.ln()) / slower_rate
-    }
+    };
+    time.min(MAX_SPRING_DURATION)
 }
 
 /// Determines how a transition is animated.
@@ -294,6 +322,12 @@ impl TransitionConfig {
                         AnimatableProp::ScaleX
                         | AnimatableProp::ScaleY
                         | AnimatableProp::ScaleZ => props.contains(&AnimatableProp::Scale),
+                        // rotate is another name for rotate-z
+                        AnimatableProp::Rotate => props.contains(&AnimatableProp::RotateZ),
+                        AnimatableProp::RotateZ => props.contains(&AnimatableProp::Rotate),
+                        AnimatableProp::ColumnGap | AnimatableProp::RowGap => {
+                            props.contains(&AnimatableProp::Gap)
+                        }
                         _ => false,
                     }
             }
@@ -377,7 +411,7 @@ pub fn parse_physics_spring(s: &str) -> Option<(f32, f32)> {
     let (a, b) = inner.split_once(',')?;
     let stiffness = crate::props::types::parse_f32(a.trim())?;
     let damping = crate::props::types::parse_f32(b.trim())?;
-    Some((stiffness, damping))
+    Some(usable_spring(stiffness, damping))
 }
 
 /// Split a string by `sep`, but not inside parentheses.
@@ -449,6 +483,37 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
         ]));
     }
 
+    let sides = match s {
+        "padding" => vec![
+            AnimatableProp::PaddingTop,
+            AnimatableProp::PaddingRight,
+            AnimatableProp::PaddingBottom,
+            AnimatableProp::PaddingLeft,
+        ],
+        "margin" => vec![
+            AnimatableProp::MarginTop,
+            AnimatableProp::MarginRight,
+            AnimatableProp::MarginBottom,
+            AnimatableProp::MarginLeft,
+        ],
+        "border-width" => vec![
+            AnimatableProp::BorderWidthTop,
+            AnimatableProp::BorderWidthRight,
+            AnimatableProp::BorderWidthBottom,
+            AnimatableProp::BorderWidthLeft,
+        ],
+        "border-radius" => vec![
+            AnimatableProp::BorderRadiusTopLeft,
+            AnimatableProp::BorderRadiusTopRight,
+            AnimatableProp::BorderRadiusBottomRight,
+            AnimatableProp::BorderRadiusBottomLeft,
+        ],
+        _ => Vec::new(),
+    };
+    if !sides.is_empty() {
+        return Some(TransitionProperty::Properties(sides));
+    }
+
     let prop = match s {
         "width" => AnimatableProp::Width,
         "height" => AnimatableProp::Height,
@@ -497,21 +562,14 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
 
 /// Default property list for Tailwind `transition` class.
 pub fn tw_transition_default() -> TransitionProperty {
-    TransitionProperty::Properties(vec![
+    let mut props = vec![
         AnimatableProp::BackgroundColor,
         AnimatableProp::BorderColor,
         AnimatableProp::Opacity,
         AnimatableProp::BoxShadow,
-        AnimatableProp::TranslateX,
-        AnimatableProp::TranslateY,
-        AnimatableProp::TranslateZ,
-        AnimatableProp::RotateX,
-        AnimatableProp::RotateY,
-        AnimatableProp::RotateZ,
-        AnimatableProp::Scale,
-        AnimatableProp::ScaleX,
-        AnimatableProp::ScaleY,
-    ])
+    ];
+    props.extend_from_slice(TRANSFORM_3D_PROPS);
+    TransitionProperty::Properties(props)
 }
 
 /// Property list for Tailwind `transition-colors` class.
@@ -530,17 +588,7 @@ pub fn tw_transition_opacity() -> TransitionProperty {
 
 /// Property list for Tailwind `transition-transform` class (all transform props).
 pub fn tw_transition_transform() -> TransitionProperty {
-    TransitionProperty::Properties(vec![
-        AnimatableProp::TranslateX,
-        AnimatableProp::TranslateY,
-        AnimatableProp::TranslateZ,
-        AnimatableProp::RotateX,
-        AnimatableProp::RotateY,
-        AnimatableProp::RotateZ,
-        AnimatableProp::Scale,
-        AnimatableProp::ScaleX,
-        AnimatableProp::ScaleY,
-    ])
+    TransitionProperty::Properties(TRANSFORM_3D_PROPS.to_vec())
 }
 
 // ---------------------------------------------------------------------------

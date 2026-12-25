@@ -1724,6 +1724,7 @@ dependencies = [
  "image",
  "serde",
  "toml",
+ "ttf-parser",
  "winit",
 ]
 

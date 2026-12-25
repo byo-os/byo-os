@@ -7,7 +7,7 @@ use bevy::window::RequestRedraw;
 
 use super::store::{DeletePlacementRequest, KittyGfxImageStore};
 use crate::id_map::IdMap;
-use crate::props::tty::TtyProps;
+use crate::tty::CellSize;
 
 /// A single image placement entry within a TTY.
 struct PlacementEntry {
@@ -35,13 +35,14 @@ struct PlacementEntry {
 #[derive(Component, Default)]
 pub struct TtyPlacements {
     entries: HashMap<(u32, u32), PlacementEntry>,
-    /// Last computed cell width (for resize repositioning).
-    last_cell_w: f32,
-    /// Last computed cell height (for resize repositioning).
-    last_cell_h: f32,
 }
 
 impl TtyPlacements {
+    #[cfg(test)]
+    pub fn column(&self, image_id: u32, placement_id: u32) -> Option<usize> {
+        self.entries.get(&(image_id, placement_id)).map(|e| e.col)
+    }
+
     /// Remove all entries, returning entities to despawn.
     fn clear(&mut self) -> Vec<Entity> {
         self.entries
@@ -93,16 +94,23 @@ pub fn reconcile_tty_placements(
     mut commands: Commands,
     id_map: Res<IdMap>,
     mut store: ResMut<KittyGfxImageStore>,
-    mut placements_query: Query<(&TtyProps, &mut TtyPlacements)>,
+    mut placements_query: Query<(Ref<CellSize>, &mut TtyPlacements)>,
     mut nodes: Query<&mut Node>,
     mut redraw: MessageWriter<RequestRedraw>,
 ) {
-    let delete_requests = std::mem::take(&mut store.delete_requests);
-    let placement_requests = std::mem::take(&mut store.placement_requests);
-
-    if delete_requests.is_empty() && placement_requests.is_empty() {
-        return;
-    }
+    let mut changed = false;
+    let (delete_requests, placement_requests) =
+        if store.delete_requests.is_empty() && store.placement_requests.is_empty() {
+            // Not changed, so don't mark it as such.
+            default()
+        } else {
+            changed = true;
+            let store = &mut *store;
+            (
+                std::mem::take(&mut store.delete_requests),
+                std::mem::take(&mut store.placement_requests),
+            )
+        };
 
     // Process deletions
     for req in delete_requests {
@@ -140,7 +148,7 @@ pub fn reconcile_tty_placements(
             warn!("TTY {:?} not found in id_map", req.tty_id);
             continue;
         };
-        let Ok((tty_props, mut placements)) = placements_query.get_mut(tty_entity) else {
+        let Ok((cell, mut placements)) = placements_query.get_mut(tty_entity) else {
             warn!("entity {:?} missing TtyPlacements", tty_entity);
             continue;
         };
@@ -150,10 +158,7 @@ pub fn reconcile_tty_placements(
             continue;
         };
 
-        // Compute cell metrics from tty props
-        let resolved = crate::style::resolve_tty_props(tty_props);
-        let cell_w = resolved.font_size * 0.5;
-        let cell_h = resolved.font_size * 1.2;
+        let (cell_w, cell_h) = (cell.0.x, cell.0.y);
 
         // Compute position
         let left = req.cursor_col as f32 * cell_w + req.x_offset as f32;
@@ -190,6 +195,7 @@ pub fn reconcile_tty_placements(
                     ..default()
                 },
                 ZIndex(req.z_index),
+                Pickable::IGNORE,
                 ChildOf(tty_entity),
             ))
             .id();
@@ -207,30 +213,15 @@ pub fn reconcile_tty_placements(
                 rows: req.rows,
             },
         );
-
-        placements.last_cell_w = cell_w;
-        placements.last_cell_h = cell_h;
     }
 
-    // Resize repositioning: check if cell metrics changed for any TTY with placements
-    for (tty_props, mut placements) in &mut placements_query {
-        if placements.entries.is_empty() {
+    // Move and resize placements along with the cells
+    for (cell, placements) in &placements_query {
+        if !cell.is_changed() || placements.entries.is_empty() {
             continue;
         }
-
-        let resolved = crate::style::resolve_tty_props(tty_props);
-        let cell_w = resolved.font_size * 0.5;
-        let cell_h = resolved.font_size * 1.2;
-
-        if (cell_w - placements.last_cell_w).abs() < 0.01
-            && (cell_h - placements.last_cell_h).abs() < 0.01
-        {
-            continue;
-        }
-
-        // Cell metrics changed — reposition all placements
-        placements.last_cell_w = cell_w;
-        placements.last_cell_h = cell_h;
+        changed = true;
+        let (cell_w, cell_h) = (cell.0.x, cell.0.y);
 
         for entry in placements.entries.values() {
             if let Ok(mut node) = nodes.get_mut(entry.entity) {
@@ -246,7 +237,9 @@ pub fn reconcile_tty_placements(
         }
     }
 
-    redraw.write(RequestRedraw);
+    if changed {
+        redraw.write(RequestRedraw);
+    }
 }
 
 #[cfg(test)]

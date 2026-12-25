@@ -120,33 +120,23 @@ pub fn add_object_systems(app: &mut App) {
     .add_systems(
         PostUpdate,
         (
-            (
-                transition::systems::handle_view_transitions,
-                transition::systems::handle_window_transitions,
-                transition::systems::handle_layer_transitions,
-                transition::systems::handle_tty_transitions,
-            )
-                .chain(),
-            (
-                style::reconcile_views,
-                style::reconcile_view_images,
-                style::reconcile_view_transforms,
-                style::reconcile_text,
-                style::reconcile_tty_style,
-                style::reconcile_windows,
-                style::reconcile_layers,
-                style::reconcile_view_picking,
-                style::reconcile_text_picking,
-                style::reconcile_layer_picking,
-                style::reconcile_window_picking,
-                tty::resize_tty,
-                tty::reconcile_tty,
-                kitty_gfx::placement::reconcile_tty_placements,
-                ApplyDeferred,
-                style::apply_overscroll_offset,
-                style::limit_node_sizes,
-            )
-                .chain(),
+            style::reconcile_views,
+            style::reconcile_view_images,
+            style::reconcile_text,
+            tty::update_tty_fonts,
+            style::reconcile_tty_style,
+            style::reconcile_windows,
+            style::reconcile_layers,
+            style::reconcile_picking,
+            ApplyDeferred,
+            style::inherit_pointer_events,
+            tty::resize_tty,
+            tty::reconcile_tty,
+            kitty_gfx::placement::reconcile_tty_placements,
+            ApplyDeferred,
+            style::apply_overscroll_offset,
+            style::limit_node_sizes,
+            transition::systems::redraw_transitions,
         )
             .chain()
             .before(UiSystems::Prepare),
@@ -154,10 +144,9 @@ pub fn add_object_systems(app: &mut App) {
     .add_systems(
         Update,
         (
-            transition::systems::tick_view_transitions,
+            transition::systems::tick_node_transitions,
             transition::systems::tick_window_transitions,
             transition::systems::tick_layer_transitions,
-            transition::systems::tick_tty_transitions,
             scroll::tick_scroll_physics,
         ),
     );

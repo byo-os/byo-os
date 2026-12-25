@@ -4,7 +4,7 @@ use crate::components::LayerPlane;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::types::{ByoTextureFormat, ByoVal};
-use crate::style::tailwind::{TransformStyle, apply_transform_classes};
+use crate::style::tailwind::TransformStyle;
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{ImageRenderTarget, RenderTarget};
 use bevy::ecs::lifecycle::HookContext;
@@ -78,6 +78,32 @@ fn layer_texture(width: u32, height: u32, scale_factor: f32, format: &ByoTexture
     image
 }
 
+/// The logical size that a layer should have. Only pixels make sense for it.
+pub fn layer_size(props: &LayerProps, class: &TransformStyle) -> (u32, u32) {
+    let size = |prop: &Option<ByoVal>, class: &Option<ByoVal>, default: u32| match prop
+        .as_ref()
+        .or(class.as_ref())
+    {
+        Some(ByoVal(Val::Px(px))) => *px as u32,
+        _ => default,
+    };
+    (
+        size(&props.width, &class.width, 1280),
+        size(&props.height, &class.height, 720),
+    )
+}
+
+/// The material of a layer that has no props for it.
+pub fn layer_material(texture: Handle<Image>) -> StandardMaterial {
+    StandardMaterial {
+        base_color_texture: Some(texture),
+        unlit: true,
+        double_sided: true,
+        alpha_mode: AlphaMode::Blend,
+        ..default()
+    }
+}
+
 /// Creates the render pipeline for a layer and returns the LayerRender component.
 ///
 /// `width` and `height` are logical pixel dimensions. The render texture is created
@@ -92,21 +118,11 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
         .map_or(1.0, |w| w.scale_factor());
     let world_scale = world.resource::<WorldScale>().0;
 
-    // Parse class once — resolve width, height, format from class with wire overrides
-    let mut ts = TransformStyle::default();
-    if let Some(class) = &props.class {
-        apply_transform_classes(&mut ts, class);
-    }
-    let size = |val: Option<&ByoVal>, fallback: u32| {
-        let size = match val.map(|v| v.0) {
-            Some(Val::Px(px)) => px as u32,
-            _ => fallback,
-        };
-        usable_size(size, scale_factor)
-    };
-    let width = size(props.width.as_ref().or(ts.width.as_ref()), 1280);
-    let height = size(props.height.as_ref().or(ts.height.as_ref()), 720);
-    let format = props.format.clone().or(ts.format).unwrap_or_default();
+    let class = TransformStyle::from_class(props.class.as_deref());
+    let (width, height) = layer_size(props, &class);
+    let width = usable_size(width, scale_factor);
+    let height = usable_size(height, scale_factor);
+    let format = props.format.clone().or(class.format).unwrap_or_default();
 
     // 1. Create render texture.
     let image = world.resource_mut::<Assets<Image>>().add(layer_texture(
@@ -159,13 +175,7 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
         .add(Plane3d::new(Vec3::Z, half));
     let material = world
         .resource_mut::<Assets<StandardMaterial>>()
-        .add(StandardMaterial {
-            base_color_texture: Some(image.clone()),
-            unlit: true,
-            double_sided: true,
-            alpha_mode: AlphaMode::Blend,
-            ..default()
-        });
+        .add(layer_material(image.clone()));
     let plane = world
         .spawn((
             LayerPlane,

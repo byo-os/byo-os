@@ -26,9 +26,11 @@ pub struct ByoNode {
     /// `None` for anonymous objects.
     pub id: Option<String>,
     pub kind: String,
-    /// Value of the `order` prop. Siblings are laid out by it, and those that
-    /// have the same in document order.
+    /// Siblings are laid out by this, and those that have the same in document
+    /// order. It comes from the `order` prop, or else from the class.
     pub order: i32,
+    pub order_prop: Option<i32>,
+    pub class_order: Option<i32>,
     pub parent: Option<Entity>,
     /// Children in document order.
     pub children: Vec<Entity>,
@@ -40,6 +42,8 @@ impl ByoNode {
             id: id.map(str::to_owned),
             kind: kind.to_owned(),
             order: 0,
+            order_prop: None,
+            class_order: None,
             parent: None,
             children: Vec::new(),
         }

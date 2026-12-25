@@ -74,6 +74,9 @@ pub fn parse_val(s: &str) -> Option<Val> {
     if let Some(rest) = s.strip_suffix("px") {
         return parse_f32(rest).map(Val::Px);
     }
+    if let Some(rest) = s.strip_suffix("rem") {
+        return parse_f32(rest).map(|v| Val::Px(v * 16.0));
+    }
     // Bare number -> Px
     parse_f32(s).map(Val::Px)
 }
@@ -625,19 +628,6 @@ impl ByoShadow {
         }
     }
 
-    /// Create a `ByoShadow` from a Bevy `ShadowStyle`, doubling the blur
-    /// radius to convert from Bevy's sigma back to CSS convention.
-    pub fn from_shadow_style(s: &bevy::ui::ShadowStyle) -> Self {
-        Self {
-            color: s.color,
-            x_offset: s.x_offset,
-            y_offset: s.y_offset,
-            blur_radius: double_val(s.blur_radius),
-            spread_radius: s.spread_radius,
-            inset: false,
-        }
-    }
-
     /// Interpolate between two shadows at parameter `t` in [0, 1].
     /// Mismatched `inset` flags snap to `b` (CSS spec: discrete interpolation).
     pub fn interpolate(&self, b: &ByoShadow, t: f32) -> ByoShadow {
@@ -665,19 +655,6 @@ fn halve_val(v: Val) -> Val {
         Val::Vh(x) => Val::Vh(x * 0.5),
         Val::VMin(x) => Val::VMin(x * 0.5),
         Val::VMax(x) => Val::VMax(x * 0.5),
-        other => other,
-    }
-}
-
-/// Double a Val (Bevy sigma → CSS blur-radius).
-fn double_val(v: Val) -> Val {
-    match v {
-        Val::Px(x) => Val::Px(x * 2.0),
-        Val::Percent(x) => Val::Percent(x * 2.0),
-        Val::Vw(x) => Val::Vw(x * 2.0),
-        Val::Vh(x) => Val::Vh(x * 2.0),
-        Val::VMin(x) => Val::VMin(x * 2.0),
-        Val::VMax(x) => Val::VMax(x * 2.0),
         other => other,
     }
 }
@@ -977,39 +954,8 @@ mod tests {
     }
 
     #[test]
-    fn from_shadow_style_doubles_blur_radius() {
-        let style = bevy::ui::ShadowStyle {
-            color: Color::srgba(0.0, 0.0, 0.0, 0.5),
-            x_offset: Val::Px(0.0),
-            y_offset: Val::Px(4.0),
-            blur_radius: Val::Px(10.0), // Bevy sigma
-            spread_radius: Val::Px(0.0),
-        };
-        let shadow = ByoShadow::from_shadow_style(&style);
-        // Bevy sigma 10px → CSS blur-radius 20px
-        assert_eq!(shadow.blur_radius, Val::Px(20.0));
-        assert_eq!(shadow.y_offset, Val::Px(4.0));
-    }
-
-    #[test]
-    fn shadow_roundtrip_preserves_blur() {
-        let original = ByoShadow {
-            blur_radius: Val::Px(16.0),
-            ..ByoShadow::default()
-        };
-        let style = original.to_shadow_style();
-        let roundtrip = ByoShadow::from_shadow_style(&style);
-        assert_eq!(roundtrip.blur_radius, Val::Px(16.0));
-    }
-
-    #[test]
     fn halve_val_percent() {
         assert_eq!(halve_val(Val::Percent(50.0)), Val::Percent(25.0));
-    }
-
-    #[test]
-    fn double_val_auto_unchanged() {
-        assert_eq!(double_val(Val::Auto), Val::Auto);
     }
 
     // ── ByoAngle / parse_angle ──────────────────────────────────────

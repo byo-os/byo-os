@@ -58,6 +58,14 @@ fn handle_transmit(
     cursor_pos: (usize, usize),
     tty_target: &str,
 ) {
+    // The start of a new upload means the previous one was given up.
+    if let Some(pending) = &store.pending
+        && (cmd.describes_data || cmd.image_id.is_some_and(|id| id != pending.image_id))
+    {
+        warn!("upload of image id={} was never finished", pending.image_id);
+        store.pending = None;
+    }
+
     // Multi-chunk: accumulate payload
     if cmd.more {
         if let Some(ref mut pending) = store.pending {
@@ -110,23 +118,7 @@ fn handle_transmit(
         z_index,
         place_cursor,
         place_tty,
-    ) = if store.pending.is_some() {
-        // There's a pending multi-chunk upload.
-        // Only finalize it if this command looks like a genuine final
-        // chunk (no explicit image_id, or image_id matches pending).
-        // Commands with a mismatched image_id are likely stray responses
-        // from a terminal's kitty graphics handler — skip them entirely.
-        let pending_id = store.pending.as_ref().unwrap().image_id;
-        if cmd.image_id.is_some() && cmd.image_id != Some(pending_id) {
-            // Stray command with different image ID — ignore it
-            // to protect the in-progress upload.
-            debug!(
-                "ignoring stray command (id={:?}) during pending upload (id={pending_id})",
-                cmd.image_id
-            );
-            return;
-        }
-        let pending = store.pending.take().unwrap();
+    ) = if let Some(pending) = store.pending.take() {
         let mut payload = pending.payload;
         payload.extend_from_slice(&cmd.payload);
         (
@@ -412,31 +404,49 @@ fn handle_delete(
     tty_target: &str,
 ) {
     match cmd.delete {
-        Some(DeleteTarget::All { .. }) => {
+        Some(DeleteTarget::All { free }) => {
             info!("deleting all images");
-            store.delete_requests.push(DeletePlacementRequest::All {
+            store.delete_placements(DeletePlacementRequest::All {
                 tty_id: tty_target.to_string(),
             });
-            store.clear();
+            // Lowercase targets only delete placements, not the images.
+            if free {
+                store.clear();
+            }
         }
-        Some(DeleteTarget::ById { id, placement, .. }) => {
-            store.delete_requests.push(DeletePlacementRequest::ById {
+        Some(DeleteTarget::ById {
+            id,
+            placement,
+            free,
+        }) => {
+            store.delete_placements(DeletePlacementRequest::ById {
                 tty_id: tty_target.to_string(),
                 image_id: id,
                 placement_id: placement,
             });
             // Only remove from image store if no specific placement targeted
-            if placement.is_none() && store.remove(id) {
+            if free && placement.is_none() && store.remove(id) {
                 debug!("deleted image id={id}");
             }
         }
+        Some(DeleteTarget::ByNumber { number, free }) => {
+            let Some((id, _)) = store.get_by_number(number) else {
+                return;
+            };
+            store.delete_placements(DeletePlacementRequest::ById {
+                tty_id: tty_target.to_string(),
+                image_id: id,
+                placement_id: cmd.placement_id,
+            });
+            if free && cmd.placement_id.is_none() {
+                store.remove(id);
+            }
+        }
         Some(DeleteTarget::ByZIndex { z, .. }) => {
-            store
-                .delete_requests
-                .push(DeletePlacementRequest::ByZIndex {
-                    tty_id: tty_target.to_string(),
-                    z,
-                });
+            store.delete_placements(DeletePlacementRequest::ByZIndex {
+                tty_id: tty_target.to_string(),
+                z,
+            });
         }
         _ => {
             debug!("unhandled delete target {:?}", cmd.delete);

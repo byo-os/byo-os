@@ -96,6 +96,8 @@ pub struct FontStore {
     pub default_text_family: String,
     pub default_tty_family: String,
     loaded: HashMap<FontKey, Handle<Font>>,
+    /// See [`Self::digit_width`].
+    digit_widths: HashMap<AssetId<Font>, f32>,
 }
 
 impl FontStore {
@@ -155,7 +157,25 @@ impl FontStore {
             default_text_family,
             default_tty_family,
             loaded: HashMap::new(),
+            digit_widths: HashMap::new(),
         }
+    }
+
+    /// Width of a digit in em, which is that of all characters in a monospace font.
+    /// `None` while the font isn't loaded.
+    pub fn digit_width(&mut self, font: &Handle<Font>, fonts: &Assets<Font>) -> Option<f32> {
+        if let Some(width) = self.digit_widths.get(&font.id()) {
+            return Some(*width);
+        }
+        let data = &fonts.get(font)?.data;
+        let face = ttf_parser::Face::parse(data, 0).ok()?;
+        let advance = face.glyph_hor_advance(face.glyph_index('0')?)?;
+        let width = f32::from(advance) / f32::from(face.units_per_em());
+        if width <= 0.0 {
+            return None;
+        }
+        self.digit_widths.insert(font.id(), width);
+        Some(width)
     }
 
     /// Whether a font that something uses isn't there yet, but may come.

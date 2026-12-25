@@ -1002,7 +1002,10 @@ impl Router {
         let parts = self.uploads.entry(from).or_default();
         // The start of a new upload means the previous one was given up.
         if !parts.is_empty() && control_value(&payload, "a").is_some_and(|a| a != "f") {
-            let continues = control_value(&parts[0], "i") == control_value(&payload, "i");
+            let continues = control_value(&parts[0], "i") == control_value(&payload, "i")
+                && !["f", "s", "v"]
+                    .iter()
+                    .any(|key| control_value(&payload, key).is_some());
             if !continues {
                 parts.clear();
             }

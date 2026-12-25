@@ -128,6 +128,26 @@ impl KittyGfxImageStore {
         }
     }
 
+    /// Request to delete placements, including those that were requested before.
+    pub fn delete_placements(&mut self, delete: DeletePlacementRequest) {
+        self.placement_requests.retain(|p| match &delete {
+            DeletePlacementRequest::All { tty_id } => p.tty_id != *tty_id,
+            DeletePlacementRequest::ById {
+                tty_id,
+                image_id,
+                placement_id,
+            } => {
+                p.tty_id != *tty_id
+                    || p.image_id != *image_id
+                    || placement_id.is_some_and(|id| id != p.placement_id.unwrap_or(0))
+            }
+            DeletePlacementRequest::ByZIndex { tty_id, z } => {
+                p.tty_id != *tty_id || p.z_index != *z
+            }
+        });
+        self.delete_requests.push(delete);
+    }
+
     /// Store a completed image.
     pub fn insert(&mut self, id: u32, image: KittyGfxImage) {
         self.images.insert(id, image);

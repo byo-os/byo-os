@@ -21,7 +21,7 @@ use crate::props::window::WindowProps;
 use crate::render::layer::spawn_layer_render;
 use crate::render::window::WindowRender;
 use crate::scroll_message::ScrollMessage;
-use crate::transition::config::TransitionConfig;
+use crate::style::tailwind::class_order;
 use crate::transition::state::ActiveTransitions;
 use crate::tree::{self, ByoNode};
 use crate::tty::TtyState;
@@ -300,14 +300,21 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         return;
     };
     if replace {
-        node.order = 0;
+        node.order_prop = None;
+        node.class_order = None;
     }
-    for prop in props.iter().filter(|p| p.key() == "order") {
-        node.order = match prop {
-            byo::Prop::Value { value, .. } => value.parse().unwrap_or(0),
-            _ => 0,
+    for prop in props {
+        let value = match prop {
+            byo::Prop::Value { value, .. } => Some(value.as_ref()),
+            _ => None,
         };
+        match prop.key() {
+            "order" => node.order_prop = value.and_then(|v| v.parse().ok()),
+            "class" => node.class_order = value.and_then(class_order),
+            _ => {}
+        }
     }
+    node.order = node.order_prop.or(node.class_order).unwrap_or(0);
 
     let kind = node.kind.clone();
     match kind.as_str() {
@@ -347,7 +354,6 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor::default(),
                 BorderColor::default(),
                 BoxShadow::default(),
-                TransitionConfig::default(),
                 ActiveTransitions::default(),
             ));
         }
@@ -369,7 +375,6 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 ByoLayer,
                 props,
                 render,
-                TransitionConfig::default(),
                 ActiveTransitions::default(),
             ));
         }
@@ -382,7 +387,6 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 },
                 Transform::IDENTITY,
                 Visibility::default(),
-                TransitionConfig::default(),
                 ActiveTransitions::default(),
             ));
         }
@@ -405,7 +409,6 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 BackgroundColor(Color::NONE),
                 BorderColor::default(),
                 BoxShadow::default(),
-                TransitionConfig::default(),
                 ActiveTransitions::default(),
             ));
         }

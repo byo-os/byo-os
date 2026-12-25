@@ -6,10 +6,11 @@ pub mod palette;
 pub mod shadow;
 pub mod tailwind;
 
+use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
+use bevy::text::LineHeight;
 use bevy::ui::ScrollPosition;
 
-use crate::components::ByoTty;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
 use crate::kitty_gfx::store::KittyGfxImageStore;
@@ -17,13 +18,15 @@ use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
-use crate::props::types::{ByoAngle, ByoVal};
-use crate::props::types::{ByoColor, ByoOrderMode, ByoPointerEvents, ByoShadow};
+use crate::props::types::*;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
-use crate::render::layer::{LayerRender, resize_layer_render};
-use crate::transition::config::AnimatableProp;
-use crate::transition::state::ActiveTransitions;
+use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
+use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
+use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
+use crate::tree::ByoNode;
+use crate::tty::CellSize;
+use tailwind::TransformStyle;
 
 /// Default scale factor for order → z/depth-bias mapping.
 const DEFAULT_ORDER_SCALE: f32 = 0.001;
@@ -129,8 +132,267 @@ pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
     Vec::new()
 }
 
-/// Reconcile `ViewProps` changes onto Bevy `Node` + `BackgroundColor` etc.
-/// Skips fields that have active transitions (those are driven by tick_view_transitions).
+/// The components that style a UI node.
+#[derive(QueryData)]
+#[query_data(mutable)]
+pub struct NodeStyle {
+    node: &'static mut Node,
+    background: &'static mut BackgroundColor,
+    border_color: &'static mut BorderColor,
+    box_shadow: &'static mut BoxShadow,
+    transform: &'static mut UiTransform,
+}
+
+impl NodeStyleItem<'_, '_> {
+    /// Write the value of an animatable property.
+    pub fn write(&mut self, prop: AnimatableProp, value: &AnimatableValue) {
+        use AnimatableProp as P;
+        let node = &mut *self.node;
+        match value {
+            AnimatableValue::Val(v) => {
+                let field = match prop {
+                    P::Width => &mut node.width,
+                    P::Height => &mut node.height,
+                    P::MinWidth => &mut node.min_width,
+                    P::MaxWidth => &mut node.max_width,
+                    P::MinHeight => &mut node.min_height,
+                    P::MaxHeight => &mut node.max_height,
+                    P::PaddingTop => &mut node.padding.top,
+                    P::PaddingRight => &mut node.padding.right,
+                    P::PaddingBottom => &mut node.padding.bottom,
+                    P::PaddingLeft => &mut node.padding.left,
+                    P::MarginTop => &mut node.margin.top,
+                    P::MarginRight => &mut node.margin.right,
+                    P::MarginBottom => &mut node.margin.bottom,
+                    P::MarginLeft => &mut node.margin.left,
+                    P::BorderWidthTop => &mut node.border.top,
+                    P::BorderWidthRight => &mut node.border.right,
+                    P::BorderWidthBottom => &mut node.border.bottom,
+                    P::BorderWidthLeft => &mut node.border.left,
+                    P::BorderRadiusTopLeft => &mut node.border_radius.top_left,
+                    P::BorderRadiusTopRight => &mut node.border_radius.top_right,
+                    P::BorderRadiusBottomRight => &mut node.border_radius.bottom_right,
+                    P::BorderRadiusBottomLeft => &mut node.border_radius.bottom_left,
+                    P::ColumnGap => &mut node.column_gap,
+                    P::RowGap => &mut node.row_gap,
+                    P::Left => &mut node.left,
+                    P::Right => &mut node.right,
+                    P::Top => &mut node.top,
+                    P::Bottom => &mut node.bottom,
+                    P::FlexBasis => &mut node.flex_basis,
+                    P::TranslateX => &mut self.transform.translation.x,
+                    P::TranslateY => &mut self.transform.translation.y,
+                    _ => return,
+                };
+                *field = *v;
+            }
+            AnimatableValue::F32(v) => match prop {
+                P::FlexGrow => node.flex_grow = *v,
+                P::FlexShrink => node.flex_shrink = *v,
+                P::Rotate => self.transform.rotation = Rot2::radians(*v),
+                P::ScaleX => self.transform.scale.x = *v,
+                P::ScaleY => self.transform.scale.y = *v,
+                _ => {}
+            },
+            AnimatableValue::Color(c) => match prop {
+                P::BackgroundColor => *self.background = BackgroundColor(*c),
+                P::BorderColor => *self.border_color = BorderColor::all(*c),
+                _ => {}
+            },
+            AnimatableValue::ShadowList(shadows) => {
+                self.box_shadow.0 = shadows.iter().map(|s| s.to_shadow_style()).collect();
+            }
+        }
+    }
+}
+
+/// The values of all animatable properties of a view or tty.
+fn node_values(r: &ViewProps) -> Values {
+    use AnimatableProp as P;
+    let d = Node::default();
+    let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
+    let gap = |v: &Option<ByoVal>, default: Val| val(v, val(&r.gap, default));
+    let padding = r.padding.as_ref().map_or(d.padding, |r| r.0);
+    let margin = r.margin.as_ref().map_or(d.margin, |r| r.0);
+    let border = r.border_width.as_ref().map_or(d.border, |r| r.0);
+    let radius = r.border_radius.as_ref().map_or(d.border_radius, |r| r.0);
+    let scale = r.scale.unwrap_or(1.0);
+    let vals = [
+        (P::Width, val(&r.width, d.width)),
+        (P::Height, val(&r.height, d.height)),
+        (P::MinWidth, val(&r.min_width, d.min_width)),
+        (P::MaxWidth, val(&r.max_width, d.max_width)),
+        (P::MinHeight, val(&r.min_height, d.min_height)),
+        (P::MaxHeight, val(&r.max_height, d.max_height)),
+        (P::PaddingTop, padding.top),
+        (P::PaddingRight, padding.right),
+        (P::PaddingBottom, padding.bottom),
+        (P::PaddingLeft, padding.left),
+        (P::MarginTop, margin.top),
+        (P::MarginRight, margin.right),
+        (P::MarginBottom, margin.bottom),
+        (P::MarginLeft, margin.left),
+        (P::BorderWidthTop, border.top),
+        (P::BorderWidthRight, border.right),
+        (P::BorderWidthBottom, border.bottom),
+        (P::BorderWidthLeft, border.left),
+        (P::BorderRadiusTopLeft, radius.top_left),
+        (P::BorderRadiusTopRight, radius.top_right),
+        (P::BorderRadiusBottomRight, radius.bottom_right),
+        (P::BorderRadiusBottomLeft, radius.bottom_left),
+        (P::ColumnGap, gap(&r.column_gap, d.column_gap)),
+        (P::RowGap, gap(&r.row_gap, d.row_gap)),
+        (P::Left, val(&r.left, d.left)),
+        (P::Right, val(&r.right, d.right)),
+        (P::Top, val(&r.top, d.top)),
+        (P::Bottom, val(&r.bottom, d.bottom)),
+        (P::FlexBasis, val(&r.flex_basis, d.flex_basis)),
+        (P::TranslateX, val(&r.translate_x, Val::ZERO)),
+        (P::TranslateY, val(&r.translate_y, Val::ZERO)),
+    ];
+    let numbers = [
+        (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
+        (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
+        (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),
+        (P::ScaleX, r.scale_x.unwrap_or(scale)),
+        (P::ScaleY, r.scale_y.unwrap_or(scale)),
+    ];
+    let color = |c: &Option<ByoColor>| c.as_ref().map_or(Color::NONE, |c| c.0);
+    let colors = [
+        (P::BackgroundColor, color(&r.background_color)),
+        (P::BorderColor, color(&r.border_color)),
+    ];
+    let mut shadows = resolve_box_shadow(r);
+    shadows.retain(|s| !s.inset); // Bevy doesn't support inset shadows
+
+    let vals = vals.map(|(p, v)| (p, AnimatableValue::Val(v)));
+    let numbers = numbers.map(|(p, v)| (p, AnimatableValue::F32(v)));
+    let colors = colors.map(|(p, v)| (p, AnimatableValue::Color(v)));
+    let shadows = [(P::BoxShadow, AnimatableValue::ShadowList(shadows))];
+    vals.into_iter()
+        .chain(numbers)
+        .chain(colors)
+        .chain(shadows)
+        .collect()
+}
+
+/// Limit a value to the range that makes a difference to how a node looks.
+///
+/// Widths and heights stay within their minimum and maximum. We don't use the size
+/// from the last layout for them, because growing and shrinking happens after.
+/// Corners can't be rounder than half the node, which `rounded-full` relies on.
+fn visible_value(
+    prop: AnimatableProp,
+    value: &AnimatableValue,
+    values: &Values,
+    computed: &ComputedNode,
+) -> AnimatableValue {
+    use AnimatableProp as P;
+    let AnimatableValue::Val(val) = value else {
+        return value.clone();
+    };
+    let get = |prop| {
+        let found = values.iter().find(|(p, _)| *p == prop);
+        found.and_then(|(_, v)| v.as_val()).unwrap_or(Val::Auto)
+    };
+    AnimatableValue::Val(match prop {
+        P::Width => clamp_val(*val, get(P::MinWidth), get(P::MaxWidth)),
+        P::Height => clamp_val(*val, get(P::MinHeight), get(P::MaxHeight)),
+        P::BorderRadiusTopLeft
+        | P::BorderRadiusTopRight
+        | P::BorderRadiusBottomRight
+        | P::BorderRadiusBottomLeft => {
+            let size = computed.size * computed.inverse_scale_factor;
+            let size = size.min_element();
+            let radius = match val {
+                Val::Px(v) => *v,
+                Val::Percent(v) => v / 100.0 * size,
+                _ => return value.clone(),
+            };
+            Val::Px(radius.min(size / 2.0).max(0.0))
+        }
+        _ => *val,
+    })
+}
+
+/// Clamp a Val by min and max constraints. Only clamps when the constraint is the
+/// same variant (e.g. Px clamps Px, Percent clamps Percent). `Val::Auto` and
+/// mismatched variants are treated as "no constraint". As in CSS, min wins over max.
+fn clamp_val(val: Val, min: Val, max: Val) -> Val {
+    match val {
+        Val::Px(v) => {
+            let hi = if let Val::Px(m) = max { v.min(m) } else { v };
+            Val::Px(if let Val::Px(m) = min { hi.max(m) } else { hi })
+        }
+        Val::Percent(v) => {
+            let hi = if let Val::Percent(m) = max {
+                v.min(m)
+            } else {
+                v
+            };
+            Val::Percent(if let Val::Percent(m) = min {
+                hi.max(m)
+            } else {
+                hi
+            })
+        }
+        other => other,
+    }
+}
+
+/// Style a view or tty by its resolved props, and start transitions.
+fn style_node(
+    r: &ViewProps,
+    computed: &ComputedNode,
+    active: &mut ActiveTransitions,
+    style: &mut NodeStyleItem,
+) {
+    let config = build_transition_config(
+        &r.transition,
+        &r.tw_transition_property,
+        r.tw_transition_duration,
+        r.tw_transition_easing,
+        r.tw_transition_delay,
+    );
+    active.set_targets(&config, node_values(r), |prop, value, values| {
+        visible_value(prop, value, values, computed)
+    });
+    for (prop, value) in active.values() {
+        style.write(prop, &value);
+    }
+
+    // What isn't animatable.
+    let d = Node::default();
+    let node = &mut *style.node;
+    node.display = r.display.as_ref().map_or(d.display, |v| v.to_bevy());
+    node.flex_direction = r
+        .flex_direction
+        .as_ref()
+        .map_or(d.flex_direction, |v| v.to_bevy());
+    node.align_items = r
+        .align_items
+        .as_ref()
+        .map_or(d.align_items, |v| v.to_bevy());
+    node.align_self = r.align_self.as_ref().map_or(d.align_self, |v| v.to_bevy());
+    node.justify_content = r
+        .justify_content
+        .as_ref()
+        .map_or(d.justify_content, |v| v.to_bevy());
+    node.flex_wrap = r.flex_wrap.as_ref().map_or(d.flex_wrap, |v| v.to_bevy());
+    node.position_type = r.position.as_ref().map_or(d.position_type, |v| v.to_bevy());
+    // Per-axis overrides base
+    let overflow = |axis: &Option<ByoOverflow>, default| {
+        let value = axis.as_ref().or(r.overflow.as_ref());
+        value.map_or(default, |v| v.to_bevy())
+    };
+    node.overflow = Overflow {
+        x: overflow(&r.overflow_x, d.overflow.x),
+        y: overflow(&r.overflow_y, d.overflow.y),
+    };
+}
+
+/// Reconcile `ViewProps` changes onto Bevy `Node` + `BackgroundColor` etc., and
+/// start transitions.
 #[allow(clippy::type_complexity)]
 pub fn reconcile_views(
     mut commands: Commands,
@@ -138,212 +400,19 @@ pub fn reconcile_views(
         (
             Entity,
             &ViewProps,
-            &mut Node,
-            &mut BackgroundColor,
-            &mut BorderColor,
-            &mut BoxShadow,
+            &ComputedNode,
+            &mut ActiveTransitions,
+            NodeStyle,
             Option<&mut Visibility>,
-            Option<&ActiveTransitions>,
             Option<&ScrollPosition>,
         ),
         Changed<ViewProps>,
     >,
 ) {
-    for (
-        entity,
-        props,
-        mut node,
-        mut bg,
-        mut border_color,
-        mut box_shadow,
-        visibility,
-        active,
-        existing_scroll,
-    ) in &mut query
+    for (entity, props, computed, mut active, mut style, visibility, existing_scroll) in &mut query
     {
         let resolved = resolve_view_props(props);
-        let has = |p: AnimatableProp| active.is_some_and(|a| a.has(p));
-        let defaults = Node::default();
-
-        // Sizing
-        if !has(AnimatableProp::Width) {
-            node.width = resolved.width.as_ref().map_or(defaults.width, |v| v.0);
-        }
-        if !has(AnimatableProp::Height) {
-            node.height = resolved.height.as_ref().map_or(defaults.height, |v| v.0);
-        }
-        if !has(AnimatableProp::MinWidth) {
-            node.min_width = resolved
-                .min_width
-                .as_ref()
-                .map_or(defaults.min_width, |v| v.0);
-        }
-        if !has(AnimatableProp::MaxWidth) {
-            node.max_width = resolved
-                .max_width
-                .as_ref()
-                .map_or(defaults.max_width, |v| v.0);
-        }
-        if !has(AnimatableProp::MinHeight) {
-            node.min_height = resolved
-                .min_height
-                .as_ref()
-                .map_or(defaults.min_height, |v| v.0);
-        }
-        if !has(AnimatableProp::MaxHeight) {
-            node.max_height = resolved
-                .max_height
-                .as_ref()
-                .map_or(defaults.max_height, |v| v.0);
-        }
-
-        // Colors
-        if !has(AnimatableProp::BackgroundColor) {
-            *bg = resolved
-                .background_color
-                .as_ref()
-                .map_or(BackgroundColor::default(), |c| BackgroundColor(c.0));
-        }
-        if !has(AnimatableProp::BorderColor) {
-            *border_color = resolved
-                .border_color
-                .as_ref()
-                .map_or(BorderColor::default(), |c| BorderColor::all(c.0));
-        }
-
-        // Border
-        {
-            let border = resolved.border_width.as_ref().map(|r| &r.0);
-            if !has(AnimatableProp::BorderWidthTop) {
-                node.border.top = border.map_or(defaults.border.top, |r| r.top);
-            }
-            if !has(AnimatableProp::BorderWidthRight) {
-                node.border.right = border.map_or(defaults.border.right, |r| r.right);
-            }
-            if !has(AnimatableProp::BorderWidthBottom) {
-                node.border.bottom = border.map_or(defaults.border.bottom, |r| r.bottom);
-            }
-            if !has(AnimatableProp::BorderWidthLeft) {
-                node.border.left = border.map_or(defaults.border.left, |r| r.left);
-            }
-        }
-        {
-            let radius = resolved.border_radius.as_ref().map(|r| &r.0);
-            if !has(AnimatableProp::BorderRadiusTopLeft) {
-                node.border_radius.top_left =
-                    radius.map_or(defaults.border_radius.top_left, |r| r.top_left);
-            }
-            if !has(AnimatableProp::BorderRadiusTopRight) {
-                node.border_radius.top_right =
-                    radius.map_or(defaults.border_radius.top_right, |r| r.top_right);
-            }
-            if !has(AnimatableProp::BorderRadiusBottomRight) {
-                node.border_radius.bottom_right =
-                    radius.map_or(defaults.border_radius.bottom_right, |r| r.bottom_right);
-            }
-            if !has(AnimatableProp::BorderRadiusBottomLeft) {
-                node.border_radius.bottom_left =
-                    radius.map_or(defaults.border_radius.bottom_left, |r| r.bottom_left);
-            }
-        }
-
-        // Spacing
-        {
-            let padding = resolved.padding.as_ref().map(|r| &r.0);
-            if !has(AnimatableProp::PaddingTop) {
-                node.padding.top = padding.map_or(defaults.padding.top, |r| r.top);
-            }
-            if !has(AnimatableProp::PaddingRight) {
-                node.padding.right = padding.map_or(defaults.padding.right, |r| r.right);
-            }
-            if !has(AnimatableProp::PaddingBottom) {
-                node.padding.bottom = padding.map_or(defaults.padding.bottom, |r| r.bottom);
-            }
-            if !has(AnimatableProp::PaddingLeft) {
-                node.padding.left = padding.map_or(defaults.padding.left, |r| r.left);
-            }
-        }
-        {
-            let margin = resolved.margin.as_ref().map(|r| &r.0);
-            if !has(AnimatableProp::MarginTop) {
-                node.margin.top = margin.map_or(defaults.margin.top, |r| r.top);
-            }
-            if !has(AnimatableProp::MarginRight) {
-                node.margin.right = margin.map_or(defaults.margin.right, |r| r.right);
-            }
-            if !has(AnimatableProp::MarginBottom) {
-                node.margin.bottom = margin.map_or(defaults.margin.bottom, |r| r.bottom);
-            }
-            if !has(AnimatableProp::MarginLeft) {
-                node.margin.left = margin.map_or(defaults.margin.left, |r| r.left);
-            }
-        }
-
-        // Gap
-        if !has(AnimatableProp::ColumnGap) {
-            node.column_gap = resolved
-                .column_gap
-                .as_ref()
-                .or(resolved.gap.as_ref())
-                .map_or(defaults.column_gap, |v| v.0);
-        }
-        if !has(AnimatableProp::RowGap) {
-            node.row_gap = resolved
-                .row_gap
-                .as_ref()
-                .or(resolved.gap.as_ref())
-                .map_or(defaults.row_gap, |v| v.0);
-        }
-
-        // Layout (not animatable — always write immediately)
-        node.display = resolved
-            .display
-            .as_ref()
-            .map_or(defaults.display, |d| d.to_bevy());
-        node.flex_direction = resolved
-            .flex_direction
-            .as_ref()
-            .map_or(defaults.flex_direction, |d| d.to_bevy());
-        node.align_items = resolved
-            .align_items
-            .as_ref()
-            .map_or(defaults.align_items, |a| a.to_bevy());
-        node.align_self = resolved
-            .align_self
-            .as_ref()
-            .map_or(defaults.align_self, |a| a.to_bevy());
-        node.justify_content = resolved
-            .justify_content
-            .as_ref()
-            .map_or(defaults.justify_content, |j| j.to_bevy());
-        node.flex_wrap = resolved
-            .flex_wrap
-            .as_ref()
-            .map_or(defaults.flex_wrap, |w| w.to_bevy());
-        node.position_type = resolved
-            .position
-            .as_ref()
-            .map_or(defaults.position_type, |p| p.to_bevy());
-
-        // Overflow (per-axis overrides base)
-        {
-            let base = resolved.overflow.as_ref().map(|o| o.to_bevy());
-            let new_overflow = Overflow {
-                x: resolved
-                    .overflow_x
-                    .as_ref()
-                    .map(|o| o.to_bevy())
-                    .or(base)
-                    .unwrap_or(defaults.overflow.x),
-                y: resolved
-                    .overflow_y
-                    .as_ref()
-                    .map(|o| o.to_bevy())
-                    .or(base)
-                    .unwrap_or(defaults.overflow.y),
-            };
-            node.overflow = new_overflow;
-        }
+        style_node(&resolved, computed, &mut active, &mut style);
 
         // ScrollPosition — controlled vs uncontrolled scroll semantics.
         // When scroll_x/scroll_y props are set, they "lock" that axis (controlled mode).
@@ -373,44 +442,6 @@ pub fn reconcile_views(
                 .insert(ScrollPosition(Vec2::new(sx, sy)));
         }
 
-        // Position
-        if !has(AnimatableProp::Left) {
-            node.left = resolved.left.as_ref().map_or(defaults.left, |v| v.0);
-        }
-        if !has(AnimatableProp::Right) {
-            node.right = resolved.right.as_ref().map_or(defaults.right, |v| v.0);
-        }
-        if !has(AnimatableProp::Top) {
-            node.top = resolved.top.as_ref().map_or(defaults.top, |v| v.0);
-        }
-        if !has(AnimatableProp::Bottom) {
-            node.bottom = resolved.bottom.as_ref().map_or(defaults.bottom, |v| v.0);
-        }
-
-        // Flex
-        if !has(AnimatableProp::FlexGrow) {
-            node.flex_grow = resolved.flex_grow.unwrap_or(defaults.flex_grow);
-        }
-        if !has(AnimatableProp::FlexShrink) {
-            node.flex_shrink = resolved.flex_shrink.unwrap_or(defaults.flex_shrink);
-        }
-        if !has(AnimatableProp::FlexBasis) {
-            node.flex_basis = resolved
-                .flex_basis
-                .as_ref()
-                .map_or(defaults.flex_basis, |v| v.0);
-        }
-
-        // Box Shadow
-        if !has(AnimatableProp::BoxShadow) {
-            let shadows = resolve_box_shadow(&resolved);
-            box_shadow.0 = shadows
-                .iter()
-                .filter(|s| !s.inset) // Bevy doesn't support inset shadows
-                .map(|s| s.to_shadow_style())
-                .collect();
-        }
-
         // Visibility
         if let Some(mut vis) = visibility {
             *vis = if resolved.hidden {
@@ -421,21 +452,6 @@ pub fn reconcile_views(
         }
     }
 }
-
-/// Tracks which image ID and scale was selected for a view's background,
-/// so we can avoid redundant updates and re-evaluate on scale changes.
-#[derive(Component)]
-pub struct ResolvedBackgroundImage {
-    pub selected_id: u32,
-    pub at_scale: f32,
-    /// True when a synthetic child handles the image (HiDPI 9-slice).
-    pub uses_slice_child: bool,
-}
-
-/// Tracks the synthetic child entity used for HiDPI 9-slice backgrounds.
-/// Stored on the parent view entity for O(1) access without hierarchy traversal.
-#[derive(Component)]
-pub struct SliceBackgroundChild(pub Entity);
 
 /// Parse `background-image-slice` prop into per-side pixel values.
 /// Accepts CSS-like shorthand: "16", "10 20", "10 16 20 24" (top right bottom left).
@@ -455,10 +471,13 @@ fn parse_slice_border(s: &str) -> Option<[f32; 4]> {
 
 /// Build a `TextureSlicer` from logical-pixel border values and image scale.
 /// The border values are multiplied by `image_scale` to get source-pixel slice lines.
+/// Corners and tiles are drawn that much smaller again.
 /// Border order: [top, right, bottom, left] → min_inset = (left, top), max_inset = (right, bottom).
 fn build_slicer(border: [f32; 4], image_scale: f32, repeat_mode: &str) -> TextureSlicer {
     let scale_mode = match repeat_mode {
-        "tile" => SliceScaleMode::Tile { stretch_value: 1.0 },
+        "tile" => SliceScaleMode::Tile {
+            stretch_value: 1.0 / image_scale,
+        },
         _ => SliceScaleMode::Stretch,
     };
     let [top, right, bottom, left] = border;
@@ -469,258 +488,74 @@ fn build_slicer(border: [f32; 4], image_scale: f32, repeat_mode: &str) -> Textur
         },
         center_scale_mode: scale_mode,
         sides_scale_mode: scale_mode,
-        max_corner_scale: 1.0,
+        max_corner_scale: 1.0 / image_scale,
     }
+}
+
+/// The image that a view shows, and how.
+fn background_image(
+    props: &ViewProps,
+    computed: &ComputedNode,
+    store: &KittyGfxImageStore,
+) -> Option<(Handle<Image>, NodeImageMode)> {
+    let refs = byo::vars::scan(props.background_image.as_deref()?);
+    let img = refs.iter().find(|r| r.name == "img")?;
+
+    // Pick the density that fits the display best.
+    let display_scale = match computed.inverse_scale_factor {
+        s if s > 0.0 => 1.0 / s,
+        _ => 1.0,
+    };
+    let entries = byo::vars::parse_img_args(img.args)?;
+    let best = byo::vars::best_img_match(&entries, display_scale)?;
+    let image = store.get(best.id)?.handle.clone();
+    let image_scale = if best.scale > 0.0 { best.scale } else { 1.0 };
+
+    let slice = props.background_image_slice.as_deref();
+    let repeat = props.background_image_repeat.as_deref();
+    let repeat = repeat.unwrap_or("stretch");
+    let mode = if let Some(border) = slice.and_then(parse_slice_border) {
+        NodeImageMode::Sliced(build_slicer(border, image_scale, repeat))
+    } else if repeat == "tile" {
+        NodeImageMode::Tiled {
+            tile_x: true,
+            tile_y: true,
+            stretch_value: 1.0 / image_scale,
+        }
+    } else {
+        NodeImageMode::Auto
+    };
+    Some((image, mode))
 }
 
 /// Reconcile `background-image` prop → `ImageNode` component.
 ///
-/// Runs over all views with a `background_image` prop (not just Changed),
-/// because images may be uploaded after the view is created. Only does
-/// actual work when the state needs updating.
-///
-/// Three modes:
-/// 1. **No slice** — `ImageNode` on the view directly (stretches to fit).
-/// 2. **Slice + 1x image** — `ImageNode` with `NodeImageMode::Sliced` on the view.
-/// 3. **Slice + non-1x image** — synthetic child entity: oversized node + scale-down
-///    transform so 9-slice corners render at correct logical size with full resolution.
-#[allow(clippy::type_complexity)]
+/// Runs over all views, not just those that changed, because images may be
+/// uploaded or deleted at any time.
 pub fn reconcile_view_images(
     mut commands: Commands,
-    query: Query<(
-        Entity,
-        &ViewProps,
-        Option<&ImageNode>,
-        Option<&ResolvedBackgroundImage>,
-        Option<&SliceBackgroundChild>,
-        Option<&ComputedNode>,
-        Option<&Node>,
-    )>,
+    query: Query<(Entity, &ViewProps, &ComputedNode, Option<&ImageNode>)>,
     store: Res<KittyGfxImageStore>,
 ) {
-    for (entity, props, existing_image, resolved_bg, slice_child, computed_node, node) in &query {
-        let resolved = resolve_view_props(props);
-        match resolved.background_image {
-            Some(ref value) => {
-                // Scan for $img(...)
-                let refs = byo::vars::scan(value);
-                let img_ref = refs.iter().find(|r| r.name == "img");
-                let Some(var) = img_ref else { continue };
-
-                // Determine display scale from ComputedNode
-                let display_scale = computed_node
-                    .filter(|cn| cn.inverse_scale_factor > 0.0)
-                    .map_or(1.0, |cn| 1.0 / cn.inverse_scale_factor);
-
-                // Parse multi-density entries and pick best match
-                let Some(entries) = byo::vars::parse_img_args(var.args) else {
-                    continue;
-                };
-                let Some(best) = byo::vars::best_img_match(&entries, display_scale) else {
-                    continue;
-                };
-                let id = best.id;
-                let image_scale = best.scale;
-
-                // Parse slice props
-                let slice_border = resolved
-                    .background_image_slice
-                    .as_deref()
-                    .and_then(parse_slice_border);
-                let repeat_mode = resolved
-                    .background_image_repeat
-                    .as_deref()
-                    .unwrap_or("stretch");
-
-                // Decide which mode we need: synthetic child for non-1x images
-                // that use 9-slice or tiling (both are pixel-size-sensitive).
-                let needs_slice_child =
-                    image_scale != 1.0 && (slice_border.is_some() || repeat_mode == "tile");
-
-                // Check if already resolved to same state
-                if let Some(rbg) = resolved_bg
-                    && rbg.selected_id == id
-                    && rbg.at_scale == display_scale
-                    && rbg.uses_slice_child == needs_slice_child
-                    && (if needs_slice_child {
-                        slice_child.is_some()
-                    } else {
-                        existing_image.is_some()
-                    })
-                {
-                    continue;
-                }
-
-                let Some(kitty_img) = store.get(id) else {
-                    continue;
-                };
-
-                if needs_slice_child {
-                    // ── HiDPI synthetic child: oversize + scale-down ──
-                    let child_image_mode = if let Some(border) = slice_border {
-                        NodeImageMode::Sliced(build_slicer(border, image_scale, repeat_mode))
-                    } else {
-                        // Tiled without slice
-                        NodeImageMode::Tiled {
-                            tile_x: true,
-                            tile_y: true,
-                            stretch_value: 1.0,
-                        }
-                    };
-                    let inv_scale = 1.0 / image_scale;
-                    let pct = image_scale * 100.0; // 200% for @2x
-                    let offset_pct = (1.0 - image_scale) * 50.0; // -50% for @2x
-
-                    // Replicate border radius from parent (scaled up)
-                    let parent_border_radius = node.map_or(BorderRadius::DEFAULT, |n| {
-                        scale_border_radius(n.border_radius, image_scale)
-                    });
-                    // Replicate border width from parent (scaled up)
-                    let parent_border =
-                        node.map_or(UiRect::DEFAULT, |n| scale_ui_rect(n.border, image_scale));
-                    let parent_border_color =
-                        resolved.border_color.as_ref().map_or(Color::NONE, |c| c.0);
-
-                    let child_image_node = ImageNode {
-                        image: kitty_img.handle.clone(),
-                        image_mode: child_image_mode,
-                        ..default()
-                    };
-                    let child_node = Node {
-                        position_type: PositionType::Absolute,
-                        left: Val::Percent(offset_pct),
-                        top: Val::Percent(offset_pct),
-                        width: Val::Percent(pct),
-                        height: Val::Percent(pct),
-                        border: parent_border,
-                        border_radius: parent_border_radius,
-                        overflow: Overflow::clip(),
-                        ..default()
-                    };
-                    let child_transform = UiTransform {
-                        scale: Vec2::splat(inv_scale),
-                        ..default()
-                    };
-                    // Use i32::MIN to ensure it's behind everything, even negative z-indices
-                    let child_z = ZIndex(i32::MIN);
-                    let child_border_color = BorderColor::all(parent_border_color);
-
-                    if let Some(sc) = slice_child {
-                        // Update existing synthetic child
-                        commands.entity(sc.0).insert((
-                            child_image_node,
-                            child_node,
-                            child_transform,
-                            child_z,
-                            child_border_color,
-                        ));
-                    } else {
-                        // Spawn new synthetic child
-                        let child_entity = commands
-                            .spawn((
-                                child_image_node,
-                                child_node,
-                                child_transform,
-                                child_z,
-                                child_border_color,
-                                ChildOf(entity),
-                            ))
-                            .id();
-                        commands
-                            .entity(entity)
-                            .insert(SliceBackgroundChild(child_entity));
-                    }
-
-                    // Remove direct ImageNode from parent if present
-                    if existing_image.is_some() {
-                        commands.entity(entity).remove::<ImageNode>();
-                    }
-                } else {
-                    // ── Direct image on parent (no slice, or slice + 1x) ──
-                    let image_mode = if let Some(border) = slice_border {
-                        NodeImageMode::Sliced(build_slicer(border, 1.0, repeat_mode))
-                    } else if repeat_mode == "tile" {
-                        NodeImageMode::Tiled {
-                            tile_x: true,
-                            tile_y: true,
-                            stretch_value: 1.0,
-                        }
-                    } else {
-                        NodeImageMode::Auto
-                    };
-
+    for (entity, props, computed, existing) in &query {
+        if props.background_image.is_none() && existing.is_none() {
+            continue;
+        }
+        match background_image(props, computed, &store) {
+            Some((image, image_mode)) => {
+                if existing.is_none_or(|e| e.image != image || e.image_mode != image_mode) {
                     commands.entity(entity).insert(ImageNode {
-                        image: kitty_img.handle.clone(),
+                        image,
                         image_mode,
                         ..default()
                     });
-
-                    // Remove synthetic child if it was previously needed
-                    remove_slice_child(&mut commands, entity, slice_child);
-                }
-
-                // Update resolved state
-                commands.entity(entity).insert(ResolvedBackgroundImage {
-                    selected_id: id,
-                    at_scale: display_scale,
-                    uses_slice_child: needs_slice_child,
-                });
-            }
-            None => {
-                // Remove everything
-                if existing_image.is_some() || slice_child.is_some() {
-                    commands
-                        .entity(entity)
-                        .remove::<(ImageNode, ResolvedBackgroundImage)>();
-                    remove_slice_child(&mut commands, entity, slice_child);
                 }
             }
+            None if existing.is_some() => {
+                commands.entity(entity).remove::<ImageNode>();
+            }
+            None => {}
         }
-    }
-}
-
-/// Despawn the synthetic slice child and remove the tracking component.
-fn remove_slice_child(
-    commands: &mut Commands,
-    parent: Entity,
-    slice_child: Option<&SliceBackgroundChild>,
-) {
-    if let Some(sc) = slice_child {
-        commands.entity(sc.0).despawn();
-        commands.entity(parent).remove::<SliceBackgroundChild>();
-    }
-}
-
-/// Scale a `BorderRadius` by a factor (for replicating on oversized synthetic child).
-fn scale_border_radius(br: BorderRadius, factor: f32) -> BorderRadius {
-    BorderRadius {
-        top_left: scale_val(br.top_left, factor),
-        top_right: scale_val(br.top_right, factor),
-        bottom_right: scale_val(br.bottom_right, factor),
-        bottom_left: scale_val(br.bottom_left, factor),
-    }
-}
-
-/// Scale a `UiRect` by a factor (for replicating borders on synthetic child).
-fn scale_ui_rect(r: UiRect, factor: f32) -> UiRect {
-    UiRect {
-        top: scale_val(r.top, factor),
-        right: scale_val(r.right, factor),
-        bottom: scale_val(r.bottom, factor),
-        left: scale_val(r.left, factor),
-    }
-}
-
-/// Scale a `Val` by a factor. Px and Percent are multiplied; Auto is unchanged.
-fn scale_val(v: Val, factor: f32) -> Val {
-    match v {
-        Val::Px(x) => Val::Px(x * factor),
-        Val::Percent(x) => Val::Percent(x * factor),
-        Val::Vw(x) => Val::Vw(x * factor),
-        Val::Vh(x) => Val::Vh(x * factor),
-        Val::VMin(x) => Val::VMin(x * factor),
-        Val::VMax(x) => Val::VMax(x * factor),
-        other => other,
     }
 }
 
@@ -768,23 +603,42 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
 }
 
 /// Reconcile `TextProps` changes onto Bevy `Text` + `TextFont` + `TextColor`.
+#[allow(clippy::type_complexity)]
 pub fn reconcile_text(
-    mut query: Query<(&TextProps, &mut Text, &mut TextFont, &mut TextColor), Changed<TextProps>>,
+    mut query: Query<
+        (
+            &TextProps,
+            &mut Text,
+            &mut TextFont,
+            &mut TextColor,
+            &mut TextLayout,
+            &mut LineHeight,
+        ),
+        Changed<TextProps>,
+    >,
     mut font_store: ResMut<crate::font::FontStore>,
     asset_server: Res<AssetServer>,
 ) {
-    for (props, mut text, mut font, mut color) in &mut query {
+    for (props, mut text, mut font, mut color, mut layout, mut line_height) in &mut query {
         let resolved = resolve_text_props(props);
 
-        if let Some(ref content) = resolved.content {
-            **text = content.clone();
+        let content = resolved.content.unwrap_or_default();
+        if text.0 != content {
+            text.0 = content;
         }
-        if let Some(size) = resolved.font_size {
-            font.font_size = usable_font_size(size);
-        }
-        if let Some(ref c) = resolved.color {
-            *color = TextColor(c.0);
-        }
+        let default = TextFont::default().font_size;
+        font.font_size = usable_font_size(resolved.font_size.unwrap_or(default));
+        *color = resolved
+            .color
+            .map_or(TextColor::default(), |c| TextColor(c.0));
+        layout.justify = resolved
+            .text_align
+            .as_ref()
+            .map_or(Justify::default(), |a| a.to_bevy());
+        *line_height = match resolved.line_height {
+            Some(factor) => LineHeight::RelativeToFont(factor.clamp(0.1, 100.0)),
+            None => LineHeight::default(),
+        };
 
         // Resolve font family + weight + style + stretch
         let weight = resolved.font_weight.as_ref().map_or(400, |w| w.0);
@@ -853,201 +707,55 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
     }
 }
 
-/// Reconcile `TtyProps` class onto the tty's `Node`, `BackgroundColor`, `BorderColor`,
-/// and `BoxShadow`.
-///
-/// Parses the tailwind class string from `TtyProps.class` using the same parser as views.
-/// Only fields specified by the class are overridden; tty defaults (flex column, overflow clip,
-/// 100% size) set at spawn time are preserved for unspecified fields.
+/// Reconcile the `TtyProps` class onto the tty's `Node`, `BackgroundColor`, etc., and
+/// start transitions. The class is parsed as for views, but the defaults differ: a
+/// tty fills its parent, or has the size that its `cols` and `rows` need.
 #[allow(clippy::type_complexity)]
 pub fn reconcile_tty_style(
     mut query: Query<
         (
             &TtyProps,
-            &mut Node,
-            &mut BackgroundColor,
-            &mut BorderColor,
-            &mut BoxShadow,
-            Option<&ActiveTransitions>,
+            &CellSize,
+            &ComputedNode,
+            &mut ActiveTransitions,
+            NodeStyle,
         ),
-        (Changed<TtyProps>, With<ByoTty>),
+        Or<(Changed<TtyProps>, Changed<CellSize>)>,
     >,
 ) {
-    for (props, mut node, mut bg, mut border_color, mut box_shadow, active) in &mut query {
-        let has = |p: AnimatableProp| active.is_some_and(|a| a.has(p));
-        let defaults = Node::default();
-
-        // Parse TW classes into a temporary ViewProps
-        let mut resolved = ViewProps::default();
+    for (props, cell, computed, mut active, mut style) in &mut query {
+        let mut r = ViewProps::default();
         if let Some(ref class) = props.class {
-            tailwind::apply_classes(&mut resolved, class);
+            tailwind::apply_classes(&mut r, class);
         }
-        // Merge wire-level shadow/transition props from TtyProps
         if props.box_shadow.is_some() {
-            resolved.box_shadow.clone_from(&props.box_shadow);
+            r.box_shadow.clone_from(&props.box_shadow);
         }
         if props.transition.is_some() {
-            resolved.transition.clone_from(&props.transition);
-        }
-        // TW-derived shadow fields are already on `resolved` from apply_classes
-
-        // Sizing
-        node.width = resolved.width.as_ref().map_or(defaults.width, |v| v.0);
-        node.height = resolved.height.as_ref().map_or(defaults.height, |v| v.0);
-        node.min_width = resolved
-            .min_width
-            .as_ref()
-            .map_or(defaults.min_width, |v| v.0);
-        node.max_width = resolved
-            .max_width
-            .as_ref()
-            .map_or(defaults.max_width, |v| v.0);
-        node.min_height = resolved
-            .min_height
-            .as_ref()
-            .map_or(defaults.min_height, |v| v.0);
-        node.max_height = resolved
-            .max_height
-            .as_ref()
-            .map_or(defaults.max_height, |v| v.0);
-
-        // Colors
-        if !has(AnimatableProp::BackgroundColor) {
-            *bg = resolved
-                .background_color
-                .as_ref()
-                .map_or(BackgroundColor::default(), |c| BackgroundColor(c.0));
-        }
-        if !has(AnimatableProp::BorderColor) {
-            *border_color = resolved
-                .border_color
-                .as_ref()
-                .map_or(BorderColor::default(), |c| BorderColor::all(c.0));
+            r.transition.clone_from(&props.transition);
         }
 
-        // Border
-        node.border = resolved
-            .border_width
-            .as_ref()
-            .map_or(defaults.border, |r| r.0);
-        node.border_radius = resolved
-            .border_radius
-            .as_ref()
-            .map_or(defaults.border_radius, |r| r.0);
-
-        // Spacing
-        node.padding = resolved.padding.as_ref().map_or(defaults.padding, |r| r.0);
-        node.margin = resolved.margin.as_ref().map_or(defaults.margin, |r| r.0);
-
-        // Gap
-        node.column_gap = resolved
-            .column_gap
-            .as_ref()
-            .or(resolved.gap.as_ref())
-            .map_or(defaults.column_gap, |v| v.0);
-        node.row_gap = resolved
-            .row_gap
-            .as_ref()
-            .or(resolved.gap.as_ref())
-            .map_or(defaults.row_gap, |v| v.0);
-
-        // Layout — TTY defaults differ from Node::default(): rows must stack
-        // vertically (Column), left-align (Start), and clip overflow.
-        node.display = resolved
-            .display
-            .as_ref()
-            .map_or(defaults.display, |d| d.to_bevy());
-        node.flex_direction = resolved
-            .flex_direction
-            .as_ref()
-            .map_or(FlexDirection::Column, |d| d.to_bevy());
-        node.align_items = resolved
-            .align_items
-            .as_ref()
-            .map_or(AlignItems::Start, |a| a.to_bevy());
-        node.align_self = resolved
-            .align_self
-            .as_ref()
-            .map_or(defaults.align_self, |a| a.to_bevy());
-        node.justify_content = resolved
-            .justify_content
-            .as_ref()
-            .map_or(defaults.justify_content, |j| j.to_bevy());
-        node.flex_wrap = resolved
-            .flex_wrap
-            .as_ref()
-            .map_or(defaults.flex_wrap, |w| w.to_bevy());
-        node.position_type = resolved
-            .position
-            .as_ref()
-            .map_or(defaults.position_type, |p| p.to_bevy());
-
-        // Overflow — TTY default is clip (terminal content shouldn't overflow).
-        node.overflow = resolved.overflow.as_ref().map_or(Overflow::clip(), |o| {
-            let axis = o.to_bevy();
-            Overflow { x: axis, y: axis }
-        });
-
-        // Position
-        node.left = resolved.left.as_ref().map_or(defaults.left, |v| v.0);
-        node.right = resolved.right.as_ref().map_or(defaults.right, |v| v.0);
-        node.top = resolved.top.as_ref().map_or(defaults.top, |v| v.0);
-        node.bottom = resolved.bottom.as_ref().map_or(defaults.bottom, |v| v.0);
-
-        // Flex
-        node.flex_grow = resolved.flex_grow.unwrap_or(defaults.flex_grow);
-        node.flex_shrink = resolved.flex_shrink.unwrap_or(defaults.flex_shrink);
-        node.flex_basis = resolved
-            .flex_basis
-            .as_ref()
-            .map_or(defaults.flex_basis, |v| v.0);
-
-        // Box Shadow (resolved from TW classes + wire prop, same as views)
-        if !has(AnimatableProp::BoxShadow) {
-            let shadows = resolve_box_shadow(&resolved);
-            box_shadow.0 = shadows
-                .iter()
-                .filter(|s| !s.inset)
-                .map(|s| s.to_shadow_style())
-                .collect();
-        }
-    }
-}
-
-/// Reconcile `ViewProps` 2D transform changes onto `UiTransform`.
-/// Skips fields with active transitions.
-pub fn reconcile_view_transforms(
-    mut query: Query<
-        (&ViewProps, &mut UiTransform, Option<&ActiveTransitions>),
-        Changed<ViewProps>,
-    >,
-) {
-    for (props, mut ui_transform, active) in &mut query {
-        // If any 2D transform prop is transitioning, skip the entire transform write
-        // (tick_view_transitions handles per-field writes)
-        let has = |p: AnimatableProp| active.is_some_and(|a| a.has(p));
-        if has(AnimatableProp::TranslateX)
-            || has(AnimatableProp::TranslateY)
-            || has(AnimatableProp::Rotate)
-            || has(AnimatableProp::ScaleX)
-            || has(AnimatableProp::ScaleY)
-        {
-            continue;
-        }
-
-        let resolved = resolve_view_props(props);
-        let tx = resolved.translate_x.map_or(Val::Px(0.0), |v| v.0);
-        let ty = resolved.translate_y.map_or(Val::Px(0.0), |v| v.0);
-        let uniform_scale = resolved.scale.unwrap_or(1.0);
-        let sx = resolved.scale_x.unwrap_or(uniform_scale);
-        let sy = resolved.scale_y.unwrap_or(uniform_scale);
-        let rot_rad = resolved.rotate.as_ref().map_or(0.0, |a| a.0);
-
-        *ui_transform = UiTransform {
-            translation: Val2::new(tx, ty),
-            scale: Vec2::new(sx, sy),
-            rotation: Rot2::radians(rot_rad),
+        let tty = resolve_tty_props(props);
+        let border = r.border_width.as_ref().map_or(UiRect::ZERO, |b| b.0);
+        let padding = r.padding.as_ref().map_or(UiRect::ZERO, |p| p.0);
+        let px = |vals: [Val; 4]| -> f32 {
+            let px = vals.map(|v| if let Val::Px(v) = v { v.max(0.0) } else { 0.0 });
+            px.iter().sum()
         };
+        let extra = px([border.left, border.right, padding.left, padding.right]);
+        r.width.get_or_insert(ByoVal(match tty.cols {
+            Some(cols) => Val::Px(cols as f32 * cell.0.x + extra),
+            None => Val::Percent(100.0),
+        }));
+        let extra = px([border.top, border.bottom, padding.top, padding.bottom]);
+        r.height.get_or_insert(ByoVal(match tty.rows {
+            Some(rows) => Val::Px(rows as f32 * cell.0.y + extra),
+            None => Val::Percent(100.0),
+        }));
+        r.flex_direction.get_or_insert(ByoFlexDirection::Column);
+        r.align_items.get_or_insert(ByoAlignItems::Start);
+        r.overflow.get_or_insert(ByoOverflow::Clip);
+        style_node(&r, computed, &mut active, &mut style);
     }
 }
 
@@ -1064,10 +772,9 @@ pub fn apply_overscroll_offset(
     mut scroll_query: Query<&mut ScrollPosition>,
     mut overscroll_query: Query<(
         Entity,
-        &ViewProps,
         &mut UiTransform,
         &crate::scroll::OverscrollState,
-        Option<&ActiveTransitions>,
+        &ActiveTransitions,
     )>,
 ) {
     // Apply controlled scroll prop overrides to physics.
@@ -1095,32 +802,17 @@ pub fn apply_overscroll_offset(
     // Apply visual overscroll offset (or reset to base when overscroll clears).
     // We must NOT skip the (0,0) case — the UiTransform needs to be reset
     // to the base value when overscroll transitions from non-zero to zero.
-    for (entity, props, mut ui_transform, overscroll, active) in &mut overscroll_query {
-        let has = |p: AnimatableProp| active.is_some_and(|a| a.has(p));
-        if has(AnimatableProp::TranslateX) || has(AnimatableProp::TranslateY) {
-            let cur_x = match ui_transform.translation.x {
-                Val::Px(v) => v,
-                _ => 0.0,
-            };
-            let cur_y = match ui_transform.translation.y {
-                Val::Px(v) => v,
-                _ => 0.0,
-            };
-            ui_transform.translation.x = Val::Px(cur_x + overscroll.offset_x);
-            ui_transform.translation.y = Val::Px(cur_y + overscroll.offset_y);
-        } else {
-            let resolved = resolve_view_props(props);
-            let base_x = resolved.translate_x.map_or(0.0, |v| match v.0 {
-                Val::Px(px) => px,
-                _ => 0.0,
-            });
-            let base_y = resolved.translate_y.map_or(0.0, |v| match v.0 {
-                Val::Px(px) => px,
-                _ => 0.0,
-            });
-            ui_transform.translation.x = Val::Px(base_x + overscroll.offset_x);
-            ui_transform.translation.y = Val::Px(base_y + overscroll.offset_y);
-        }
+    for (entity, mut ui_transform, overscroll, active) in &mut overscroll_query {
+        let offset = |prop, offset: f32| {
+            let base = active.value(prop).and_then(|v| v.as_val());
+            match base.unwrap_or(Val::ZERO) {
+                Val::Px(px) => Val::Px(px + offset),
+                other if offset == 0.0 => other,
+                _ => Val::Px(offset),
+            }
+        };
+        ui_transform.translation.x = offset(AnimatableProp::TranslateX, overscroll.offset_x);
+        ui_transform.translation.y = offset(AnimatableProp::TranslateY, overscroll.offset_y);
 
         // Once overscroll is zero and UiTransform has been reset to base,
         // remove the component so we don't re-run this every frame.
@@ -1132,167 +824,197 @@ pub fn apply_overscroll_offset(
     }
 }
 
-/// Reconcile `WindowProps` 3D transform changes onto `Transform`.
-/// Skips when 3D transform props are actively transitioning.
-pub fn reconcile_windows(
-    mut query: Query<
-        (&WindowProps, &mut Transform, Option<&ActiveTransitions>),
-        Changed<WindowProps>,
-    >,
-    world_scale: Res<WorldScale>,
-) {
-    for (props, mut transform, active) in &mut query {
-        // Skip if any 3D transform is transitioning (tick handles it)
-        if active.is_some_and(|a| a.has_any_3d_transform()) {
-            continue;
-        }
-
-        let ts = resolve_transform_style(props.class.as_deref());
-        let (order, mode, scale) =
-            resolve_order(&ts, props.order, &props.order_mode, props.order_scale);
-        let order_z = match mode {
-            ByoOrderMode::TranslateZ => order * scale,
-            _ => 0.0,
+/// The values of a window's or layer's 3D transform. Props override classes, and
+/// `rotate-z` overrides `rotate`.
+macro_rules! transform_values {
+    ($props:expr, $class:expr, $own_size:expr) => {{
+        use AnimatableProp as P;
+        let (props, class, own_size) = ($props, $class, $own_size);
+        let translate = |v: &Option<ByoVal>, c: &Option<ByoVal>, own: f32| {
+            resolve_translate_val(v.as_ref(), c.as_ref(), own)
         };
-        // Resolve own size for self-relative translate %
-        let own_w = props
-            .width
-            .as_ref()
-            .or(ts.width.as_ref())
-            .map_or(0.0, |v| match v.0 {
-                Val::Px(px) => px,
-                _ => 0.0,
-            });
-        let own_h = props
-            .height
-            .as_ref()
-            .or(ts.height.as_ref())
-            .map_or(0.0, |v| match v.0 {
-                Val::Px(px) => px,
-                _ => 0.0,
-            });
-        *transform = resolve_3d_transform(
-            &ts,
-            props.translate_x.as_ref(),
-            props.translate_y.as_ref(),
-            props.translate_z,
-            props.rotate.as_ref(),
-            props.rotate_x.as_ref(),
-            props.rotate_y.as_ref(),
-            props.rotate_z.as_ref(),
-            props.scale,
-            props.scale_x,
-            props.scale_y,
-            props.scale_z,
-            (own_w, own_h),
-            order_z,
-            world_scale.0,
-        );
+        let angle = |v: &Option<ByoAngle>, c: &Option<ByoAngle>, default: f32| {
+            v.as_ref().or(c.as_ref()).map_or(default, |a| a.0)
+        };
+        let rotate = angle(&props.rotate, &class.rotate, 0.0);
+        let scale = props.scale.or(class.scale).unwrap_or(1.0);
+        [
+            (
+                P::TranslateX,
+                translate(&props.translate_x, &class.translate_x, own_size.0),
+            ),
+            (
+                P::TranslateY,
+                translate(&props.translate_y, &class.translate_y, own_size.1),
+            ),
+            (
+                P::TranslateZ,
+                props.translate_z.or(class.translate_z).unwrap_or(0.0),
+            ),
+            (P::RotateX, angle(&props.rotate_x, &class.rotate_x, 0.0)),
+            (P::RotateY, angle(&props.rotate_y, &class.rotate_y, 0.0)),
+            (P::RotateZ, angle(&props.rotate_z, &class.rotate_z, rotate)),
+            (P::ScaleX, props.scale_x.or(class.scale_x).unwrap_or(scale)),
+            (P::ScaleY, props.scale_y.or(class.scale_y).unwrap_or(scale)),
+            (P::ScaleZ, props.scale_z.or(class.scale_z).unwrap_or(scale)),
+        ]
+        .map(|(prop, value)| (prop, AnimatableValue::F32(value)))
+    }};
+}
+
+/// Build a 3D transform from the current values of its properties.
+///
+/// `order_z` is added to `translate-z`. `world_scale` converts pixel translations to
+/// meters (= 1.0 / pixels_per_meter).
+pub fn compose_transform(active: &ActiveTransitions, order_z: f32, world_scale: f32) -> Transform {
+    use AnimatableProp as P;
+    let vec = |x, y, z| Vec3::new(active.f32(x), active.f32(y), active.f32(z));
+    let rotation = vec(P::RotateX, P::RotateY, P::RotateZ);
+    Transform {
+        translation: vec(P::TranslateX, P::TranslateY, P::TranslateZ) * world_scale
+            + Vec3::Z * order_z,
+        rotation: Quat::from_euler(EulerRot::XYZ, rotation.x, rotation.y, rotation.z),
+        scale: vec(P::ScaleX, P::ScaleY, P::ScaleZ),
     }
 }
 
-/// Reconcile `LayerProps` 3D transform + PBR material + size changes.
-/// Skips transform/PBR fields that are actively transitioning.
-#[allow(clippy::type_complexity, clippy::too_many_arguments)]
+fn transform_config(transition: &Option<String>, class: &TransformStyle) -> TransitionConfig {
+    build_transition_config(
+        transition,
+        &class.tw_transition_property,
+        class.tw_transition_duration,
+        class.tw_transition_easing,
+        class.tw_transition_delay,
+    )
+}
+
+/// Reconcile `WindowProps` 3D transform changes onto `Transform`, and start
+/// transitions.
+pub fn reconcile_windows(
+    mut query: Query<(&WindowProps, &mut Transform, &mut ActiveTransitions), Changed<WindowProps>>,
+    world_scale: Res<WorldScale>,
+) {
+    for (props, mut transform, mut active) in &mut query {
+        let class = TransformStyle::from_class(props.class.as_deref());
+        // Own size, for self-relative translate %
+        let size = |v: &Option<ByoVal>, c: &Option<ByoVal>| match v.as_ref().or(c.as_ref()) {
+            Some(ByoVal(Val::Px(px))) => *px,
+            _ => 0.0,
+        };
+        let own_size = (
+            size(&props.width, &class.width),
+            size(&props.height, &class.height),
+        );
+        let values = transform_values!(props, &class, own_size);
+        let config = transform_config(&props.transition, &class);
+        active.set_targets(&config, values.into(), |_, v, _| v.clone());
+        *transform = compose_transform(&active, window_order_z(props, &class), world_scale.0);
+    }
+}
+
+/// Reconcile `LayerProps` 3D transform + PBR material + size changes, and start
+/// transitions.
+#[allow(clippy::too_many_arguments)]
 pub fn reconcile_layers(
-    mut layer_query: Query<
-        (&LayerProps, &mut LayerRender, Option<&ActiveTransitions>),
-        Changed<LayerProps>,
-    >,
-    mut transforms: Query<&mut Transform, With<LayerPlane>>,
-    material_handles: Query<&MeshMaterial3d<StandardMaterial>, With<LayerPlane>>,
+    mut layers: Query<(&LayerProps, &mut LayerRender, &mut ActiveTransitions), Changed<LayerProps>>,
+    mut planes: Query<(&mut Transform, &MeshMaterial3d<StandardMaterial>), With<LayerPlane>>,
     mesh_handles: Query<&Mesh3d, With<LayerPlane>>,
     mut materials: ResMut<Assets<StandardMaterial>>,
     mut images: ResMut<Assets<Image>>,
     mut meshes: ResMut<Assets<Mesh>>,
     world_scale: Res<WorldScale>,
 ) {
-    for (props, mut render, active) in &mut layer_query {
+    for (props, mut render, mut active) in &mut layers {
         // Parse class once for shared use across sizing, order, transforms, PBR
-        let cs = resolve_transform_style(props.class.as_deref());
+        let class = TransformStyle::from_class(props.class.as_deref());
 
         // Resize render texture + plane mesh if width/height changed
-        let new_width =
-            props
-                .width
-                .as_ref()
-                .or(cs.width.as_ref())
-                .map_or(render.width, |v| match v.0 {
-                    Val::Px(px) => px as u32,
-                    _ => render.width,
-                });
-        let new_height = props
-            .height
-            .as_ref()
-            .or(cs.height.as_ref())
-            .map_or(render.height, |v| match v.0 {
-                Val::Px(px) => px as u32,
-                _ => render.height,
-            });
+        let (width, height) = layer_size(props, &class);
         resize_layer_render(
             &mut render,
-            new_width,
-            new_height,
+            width,
+            height,
             world_scale.0,
             &mut images,
             &mut meshes,
             &mesh_handles,
         );
 
-        let (order, mode, scale) =
-            resolve_order(&cs, props.order, &props.order_mode, props.order_scale);
-
-        // Apply transform to the 3D plane entity (skip if transitioning)
-        if !active.is_some_and(|a| a.has_any_3d_transform()) {
-            let order_z = match mode {
-                ByoOrderMode::TranslateZ => order * scale,
-                _ => 0.0,
-            };
-            let t = resolve_3d_transform(
-                &cs,
-                props.translate_x.as_ref(),
-                props.translate_y.as_ref(),
-                props.translate_z,
-                props.rotate.as_ref(),
-                props.rotate_x.as_ref(),
-                props.rotate_y.as_ref(),
-                props.rotate_z.as_ref(),
-                props.scale,
-                props.scale_x,
-                props.scale_y,
-                props.scale_z,
-                (render.width as f32, render.height as f32),
-                order_z,
-                world_scale.0,
-            );
-
-            if let Ok(mut plane_transform) = transforms.get_mut(render.plane) {
-                *plane_transform = t;
-            }
+        let mut material = layer_material(render.image.clone());
+        apply_pbr_props(&mut material, props, &class, world_scale.0);
+        // Order-based depth-bias, unless there is an explicit one
+        let (order, mode, scale) = layer_order(props, &class);
+        if matches!(mode, ByoOrderMode::DepthBias)
+            && props.depth_bias.or(class.depth_bias).is_none()
+        {
+            material.depth_bias = order * scale;
         }
 
-        // Apply PBR material props + order-based depth-bias
-        if let Ok(mat_handle) = material_handles.get(render.plane)
-            && let Some(mat) = materials.get_mut(&mat_handle.0)
-        {
-            apply_pbr_props(mat, props, &cs, world_scale.0);
+        let own_size = (render.width as f32, render.height as f32);
+        let mut values = Values::from(transform_values!(props, &class, own_size));
+        values.extend(material_values(&material));
+        let config = transform_config(&props.transition, &class);
+        active.set_targets(&config, values, |_, v, _| v.clone());
 
-            // Order-based depth-bias (explicit depth_bias prop already applied by apply_pbr_props)
-            if matches!(mode, ByoOrderMode::DepthBias) && props.depth_bias.is_none() {
-                mat.depth_bias = order * scale;
-            }
+        let Ok((mut transform, handle)) = planes.get_mut(render.plane) else {
+            continue;
+        };
+        *transform = compose_transform(&active, layer_order_z(props, &class), world_scale.0);
+        for (prop, value) in active.values() {
+            write_material_value(&mut material, prop, &value);
+        }
+        if let Some(existing) = materials.get_mut(&handle.0) {
+            *existing = material;
         }
     }
 }
 
-/// Parse class string into a TransformStyle once, for shared use across
-/// transform, PBR, order, and sizing resolution.
-fn resolve_transform_style(class: Option<&str>) -> tailwind::TransformStyle {
-    let mut ts = tailwind::TransformStyle::default();
-    if let Some(class_str) = class {
-        tailwind::apply_transform_classes(&mut ts, class_str);
+/// The values of the animatable properties of a layer's material.
+fn material_values(m: &StandardMaterial) -> [(AnimatableProp, AnimatableValue); 5] {
+    use AnimatableProp as P;
+    let e = m.emissive;
+    let emissive = Color::srgba(e.red, e.green, e.blue, e.alpha);
+    [
+        (
+            P::PerceptualRoughness,
+            AnimatableValue::F32(m.perceptual_roughness),
+        ),
+        (P::Metallic, AnimatableValue::F32(m.metallic)),
+        (P::Reflectance, AnimatableValue::F32(m.reflectance)),
+        (P::BaseColor, AnimatableValue::Color(m.base_color)),
+        (P::EmissiveColor, AnimatableValue::Color(emissive)),
+    ]
+}
+
+pub fn is_material_prop(prop: AnimatableProp) -> bool {
+    use AnimatableProp as P;
+    matches!(
+        prop,
+        P::PerceptualRoughness | P::Metallic | P::Reflectance | P::BaseColor | P::EmissiveColor
+    )
+}
+
+/// Write one of the [`material_values`].
+pub fn write_material_value(
+    material: &mut StandardMaterial,
+    prop: AnimatableProp,
+    value: &AnimatableValue,
+) {
+    use AnimatableProp as P;
+    match (prop, value) {
+        (P::PerceptualRoughness, AnimatableValue::F32(v)) => material.perceptual_roughness = *v,
+        (P::Metallic, AnimatableValue::F32(v)) => material.metallic = *v,
+        (P::Reflectance, AnimatableValue::F32(v)) => material.reflectance = *v,
+        (P::BaseColor, AnimatableValue::Color(c)) => material.base_color = *c,
+        (P::EmissiveColor, AnimatableValue::Color(c)) => material.emissive = emissive_color(*c),
+        _ => {}
     }
-    ts
+}
+
+/// Emissive colors are linear, and can be brighter than white.
+fn emissive_color(color: Color) -> LinearRgba {
+    let c = color.to_srgba();
+    LinearRgba::new(c.red, c.green, c.blue, c.alpha)
 }
 
 /// Resolve a `ByoVal` to pixels given the element's own size along that axis.
@@ -1312,72 +1034,44 @@ pub(crate) fn resolve_translate_val(
     }
 }
 
-/// Shared 3D transform builder — uses pre-parsed TransformStyle for class values.
-/// Individual wire props always override class-derived values.
-/// `own_size` is the element's own (width, height) in protocol pixels — used for
-/// resolving `Val::Percent` (CSS translate % is self-relative).
-/// `order_z` is the z contribution from order (pre-computed by caller based on order-mode).
-/// `world_scale` converts pixel translations to meters (= 1.0 / pixels_per_meter).
-#[allow(clippy::too_many_arguments)]
-fn resolve_3d_transform(
-    ts: &tailwind::TransformStyle,
-    prop_tx: Option<&ByoVal>,
-    prop_ty: Option<&ByoVal>,
-    prop_tz: Option<f32>,
-    prop_rotate: Option<&ByoAngle>,
-    prop_rx: Option<&ByoAngle>,
-    prop_ry: Option<&ByoAngle>,
-    prop_rz: Option<&ByoAngle>,
-    prop_scale: Option<f32>,
-    prop_sx: Option<f32>,
-    prop_sy: Option<f32>,
-    prop_sz: Option<f32>,
-    own_size: (f32, f32),
-    order_z: f32,
-    world_scale: f32,
-) -> Transform {
-    // Individual props override class-derived values.
-    // Translations are in protocol pixels — convert to world meters.
-    let tx = resolve_translate_val(prop_tx, ts.translate_x.as_ref(), own_size.0) * world_scale;
-    let ty = resolve_translate_val(prop_ty, ts.translate_y.as_ref(), own_size.1) * world_scale;
-    let tz = prop_tz.or(ts.translate_z).unwrap_or(0.0) * world_scale + order_z;
-    let rot = prop_rotate.or(ts.rotate.as_ref()).map_or(0.0, |a| a.0);
-    let rx = prop_rx.or(ts.rotate_x.as_ref()).map_or(0.0, |a| a.0);
-    let ry = prop_ry.or(ts.rotate_y.as_ref()).map_or(0.0, |a| a.0);
-    // rotate-z overrides rotate shorthand
-    let rz = prop_rz.or(ts.rotate_z.as_ref()).map_or(rot, |a| a.0);
-    let uniform = prop_scale.or(ts.scale).unwrap_or(1.0);
-    let sx = prop_sx.or(ts.scale_x).unwrap_or(uniform);
-    let sy = prop_sy.or(ts.scale_y).unwrap_or(uniform);
-    let sz = prop_sz.or(ts.scale_z).unwrap_or(uniform);
+fn resolve_order(
+    class: &TransformStyle,
+    order: Option<i32>,
+    mode: &Option<ByoOrderMode>,
+    scale: Option<f32>,
+) -> (f32, ByoOrderMode, f32) {
+    let order = order.or(class.order).unwrap_or(0) as f32;
+    let mode = mode.as_ref().or(class.order_mode.as_ref());
+    let mode = mode.cloned().unwrap_or(ByoOrderMode::TranslateZ);
+    let scale = scale.or(class.order_scale).unwrap_or(DEFAULT_ORDER_SCALE);
+    (order, mode, scale)
+}
 
-    let rotation = Quat::from_euler(EulerRot::XYZ, rx, ry, rz);
+/// The order, order mode and order scale of a layer.
+fn layer_order(props: &LayerProps, class: &TransformStyle) -> (f32, ByoOrderMode, f32) {
+    resolve_order(class, props.order, &props.order_mode, props.order_scale)
+}
 
-    Transform {
-        translation: Vec3::new(tx, ty, tz),
-        rotation,
-        scale: Vec3::new(sx, sy, sz),
+fn order_z((order, mode, scale): (f32, ByoOrderMode, f32)) -> f32 {
+    match mode {
+        ByoOrderMode::TranslateZ => order * scale,
+        _ => 0.0,
     }
 }
 
-/// Resolve order parameters from class + wire props.
-/// Returns (order_f32, order_mode, order_scale).
-fn resolve_order<'a>(
-    ts: &'a tailwind::TransformStyle,
-    prop_order: Option<i32>,
-    prop_order_mode: &'a Option<ByoOrderMode>,
-    prop_order_scale: Option<f32>,
-) -> (f32, &'a ByoOrderMode, f32) {
-    static DEFAULT_MODE: ByoOrderMode = ByoOrderMode::TranslateZ;
-    let order = prop_order.or(ts.order).unwrap_or(0) as f32;
-    let mode = prop_order_mode
-        .as_ref()
-        .or(ts.order_mode.as_ref())
-        .unwrap_or(&DEFAULT_MODE);
-    let scale = prop_order_scale
-        .or(ts.order_scale)
-        .unwrap_or(DEFAULT_ORDER_SCALE);
-    (order, mode, scale)
+/// How far a layer is moved forward by its order.
+pub fn layer_order_z(props: &LayerProps, class: &TransformStyle) -> f32 {
+    order_z(layer_order(props, class))
+}
+
+/// How far a window is moved forward by its order.
+pub fn window_order_z(props: &WindowProps, class: &TransformStyle) -> f32 {
+    order_z(resolve_order(
+        class,
+        props.order,
+        &props.order_mode,
+        props.order_scale,
+    ))
 }
 
 /// Apply PBR material props from LayerProps onto a StandardMaterial.
@@ -1386,7 +1080,7 @@ fn resolve_order<'a>(
 fn apply_pbr_props(
     mat: &mut StandardMaterial,
     props: &LayerProps,
-    cs: &tailwind::TransformStyle,
+    cs: &TransformStyle,
     world_scale: f32,
 ) {
     // Helper: convert ByoColor to sRGB Color for base_color
@@ -1396,14 +1090,7 @@ fn apply_pbr_props(
 
     // Helper: convert ByoColor to LinearRgba for emissive
     fn resolve_emissive(prop: &Option<ByoColor>, class: Option<Color>) -> Option<LinearRgba> {
-        let color = prop.as_ref().map(|c| c.0).or(class)?;
-        let srgba = color.to_srgba();
-        Some(LinearRgba::new(
-            srgba.red,
-            srgba.green,
-            srgba.blue,
-            srgba.alpha,
-        ))
+        prop.as_ref().map(|c| c.0).or(class).map(emissive_color)
     }
 
     // Colors
@@ -1491,155 +1178,84 @@ fn apply_pbr_props(
     }
 }
 
-/// Reconcile `events` and `pointer-events` props onto `EventSubscriptions`
-/// and `Pickable` components for views.
-pub fn reconcile_view_picking(
-    mut commands: Commands,
-    query: Query<(Entity, &ViewProps), Changed<ViewProps>>,
-    children_query: Query<&Children>,
-    all_views: Query<&ViewProps>,
-) {
-    for (entity, props) in &query {
-        let resolved = resolve_view_props(props);
-        reconcile_picking_for_entity(
-            &mut commands,
-            entity,
-            resolved.events.as_deref(),
-            resolved.pointer_events.as_ref(),
-            &children_query,
-            &all_views,
-        );
-    }
-}
+/// An object's own `pointer-events`, if it has any. Otherwise it inherits them.
+#[derive(Component, PartialEq)]
+pub struct OwnPointerEvents(ByoPointerEvents);
 
-/// Reconcile `events` and `pointer-events` props for text elements.
-pub fn reconcile_text_picking(
-    mut commands: Commands,
-    query: Query<(Entity, &TextProps), Changed<TextProps>>,
-) {
-    for (entity, props) in &query {
-        apply_picking(
-            &mut commands,
-            entity,
-            props.events.as_deref(),
-            props.pointer_events.as_ref(),
-        );
-    }
-}
-
-/// Reconcile `events` and `pointer-events` props for layers.
-pub fn reconcile_layer_picking(
-    mut commands: Commands,
-    query: Query<(Entity, &LayerProps), Changed<LayerProps>>,
-) {
-    for (entity, props) in &query {
-        apply_picking(
-            &mut commands,
-            entity,
-            props.events.as_deref(),
-            props.pointer_events.as_ref(),
-        );
-    }
-}
-
-/// Reconcile `events` and `pointer-events` props for windows.
-pub fn reconcile_window_picking(
-    mut commands: Commands,
-    query: Query<(Entity, &WindowProps), Changed<WindowProps>>,
-) {
-    for (entity, props) in &query {
-        apply_picking(
-            &mut commands,
-            entity,
-            props.events.as_deref(),
-            props.pointer_events.as_ref(),
-        );
-    }
-}
-
-/// Set EventSubscriptions + Pickable on an entity (shared by text/layer/window picking).
-fn apply_picking(
+fn set_picking(
     commands: &mut Commands,
     entity: Entity,
     events: Option<&str>,
     pointer_events: Option<&ByoPointerEvents>,
 ) {
-    if let Some(events_str) = events {
-        commands
-            .entity(entity)
-            .insert(EventSubscriptions::parse(events_str));
-    } else {
-        commands.entity(entity).remove::<EventSubscriptions>();
-    }
-
-    match pointer_events.unwrap_or(&ByoPointerEvents::Auto) {
-        ByoPointerEvents::Auto => {
-            commands.entity(entity).remove::<Pickable>();
-        }
-        ByoPointerEvents::None => {
-            commands.entity(entity).insert(Pickable::IGNORE);
-        }
-    }
-}
-
-/// Shared logic: set EventSubscriptions + Pickable on an entity,
-/// and propagate pointer-events=none to children (CSS inheritance).
-fn reconcile_picking_for_entity(
-    commands: &mut Commands,
-    entity: Entity,
-    events: Option<&str>,
-    pointer_events: Option<&ByoPointerEvents>,
-    children_query: &Query<&Children>,
-    all_views: &Query<&ViewProps>,
-) {
-    // EventSubscriptions
-    if let Some(events_str) = events {
-        commands
-            .entity(entity)
-            .insert(EventSubscriptions::parse(events_str));
-    } else {
-        commands.entity(entity).remove::<EventSubscriptions>();
-    }
-
-    // Pickable (with CSS-like inheritance for pointer-events: none)
-    let pe = pointer_events.unwrap_or(&ByoPointerEvents::Auto);
-    match pe {
-        ByoPointerEvents::Auto => {
-            // Restore default pickability
-            commands.entity(entity).remove::<Pickable>();
-        }
-        ByoPointerEvents::None => {
-            commands.entity(entity).insert(Pickable::IGNORE);
-            // Propagate to children that don't have their own explicit pointer-events
-            propagate_pointer_events_none(commands, entity, children_query, all_views);
-        }
-    }
-}
-
-/// Recursively propagate pointer-events=none to descendants.
-/// Stops at children that have an explicit `pointer_events` prop set.
-fn propagate_pointer_events_none(
-    commands: &mut Commands,
-    parent: Entity,
-    children_query: &Query<&Children>,
-    all_views: &Query<&ViewProps>,
-) {
-    let Ok(children) = children_query.get(parent) else {
-        return;
+    let mut entity = commands.entity(entity);
+    match events {
+        Some(events) => entity.insert(EventSubscriptions::parse(events)),
+        None => entity.remove::<EventSubscriptions>(),
     };
-    for child in children.iter() {
-        // If this child has its own explicit pointer-events prop, respect it
-        if let Ok(child_props) = all_views.get(child)
-            && child_props.pointer_events.is_some()
-        {
-            // Child has explicit setting — don't override, but if it's also
-            // none, it will propagate when its own reconciliation runs
+    match pointer_events {
+        Some(value) => entity.insert(OwnPointerEvents(value.clone())),
+        None => entity.remove::<OwnPointerEvents>(),
+    };
+}
+
+/// Reconcile `events` and `pointer-events` props onto `EventSubscriptions` and
+/// `OwnPointerEvents` components.
+pub fn reconcile_picking(
+    mut commands: Commands,
+    views: Query<(Entity, &ViewProps), Changed<ViewProps>>,
+    texts: Query<(Entity, &TextProps), Changed<TextProps>>,
+    layers: Query<(Entity, &LayerProps), Changed<LayerProps>>,
+    windows: Query<(Entity, &WindowProps), Changed<WindowProps>>,
+) {
+    for (entity, props) in &views {
+        let r = resolve_view_props(props);
+        let events = r.events.as_deref();
+        set_picking(&mut commands, entity, events, r.pointer_events.as_ref());
+    }
+    for (entity, props) in &texts {
+        let events = props.events.as_deref();
+        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+    }
+    for (entity, props) in &layers {
+        let events = props.events.as_deref();
+        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+    }
+    for (entity, props) in &windows {
+        let events = props.events.as_deref();
+        set_picking(&mut commands, entity, events, props.pointer_events.as_ref());
+    }
+}
+
+/// Make objects pickable or not by their `pointer-events`, which are inherited as in
+/// CSS: `none` applies to everything inside, except where it is `auto` again.
+#[allow(clippy::type_complexity)]
+pub fn inherit_pointer_events(
+    mut commands: Commands,
+    changed: Query<(), Or<(Changed<ByoNode>, Changed<OwnPointerEvents>)>>,
+    mut removed: RemovedComponents<OwnPointerEvents>,
+    objects: Query<(Entity, &ByoNode, Option<&OwnPointerEvents>, Has<Pickable>)>,
+) {
+    // Always read these, so that old ones don't come up later.
+    if removed.read().count() == 0 && changed.is_empty() {
+        return;
+    }
+    let mut todo: Vec<(Entity, bool)> = objects
+        .iter()
+        .filter(|(_, node, ..)| node.parent.is_none())
+        .map(|(entity, ..)| (entity, true))
+        .collect();
+    while let Some((entity, inherited)) = todo.pop() {
+        let Ok((_, node, own, ignored)) = objects.get(entity) else {
             continue;
+        };
+        let pickable = own.map_or(inherited, |o| o.0 == ByoPointerEvents::Auto);
+        if pickable && ignored {
+            commands.entity(entity).remove::<Pickable>();
+        } else if !pickable && !ignored {
+            commands.entity(entity).insert(Pickable::IGNORE);
         }
-        // Inherit: set IGNORE on this child too
-        commands.entity(child).insert(Pickable::IGNORE);
-        // Recurse
-        propagate_pointer_events_none(commands, child, children_query, all_views);
+        todo.extend(node.children.iter().map(|c| (*c, pickable)));
     }
 }
 
@@ -1772,10 +1388,10 @@ mod tests {
         // max_inset = (right, bottom) = (20*2, 10*2) = (40, 20)
         assert_eq!(slicer.border.min_inset, Vec2::new(40.0, 20.0));
         assert_eq!(slicer.border.max_inset, Vec2::new(40.0, 20.0));
-        assert!(matches!(
-            slicer.center_scale_mode,
-            SliceScaleMode::Tile { .. }
-        ));
+        // Drawn at half the size of the source.
+        let tile = SliceScaleMode::Tile { stretch_value: 0.5 };
+        assert_eq!(slicer.center_scale_mode, tile);
+        assert_eq!(slicer.max_corner_scale, 0.5);
     }
 
     #[test]
@@ -1784,47 +1400,5 @@ mod tests {
         // min_inset = (left=24, top=10), max_inset = (right=16, bottom=20)
         assert_eq!(slicer.border.min_inset, Vec2::new(24.0, 10.0));
         assert_eq!(slicer.border.max_inset, Vec2::new(16.0, 20.0));
-    }
-
-    // ── scale helpers tests ──────────────────────────────────────
-
-    #[test]
-    fn scale_val_px() {
-        assert_eq!(scale_val(Val::Px(16.0), 2.0), Val::Px(32.0));
-    }
-
-    #[test]
-    fn scale_val_percent() {
-        assert_eq!(scale_val(Val::Percent(50.0), 2.0), Val::Percent(100.0));
-    }
-
-    #[test]
-    fn scale_val_auto_unchanged() {
-        assert_eq!(scale_val(Val::Auto, 3.0), Val::Auto);
-    }
-
-    #[test]
-    fn scale_border_radius_uniform() {
-        let br = BorderRadius::all(Val::Px(8.0));
-        let scaled = scale_border_radius(br, 2.0);
-        assert_eq!(scaled.top_left, Val::Px(16.0));
-        assert_eq!(scaled.top_right, Val::Px(16.0));
-        assert_eq!(scaled.bottom_right, Val::Px(16.0));
-        assert_eq!(scaled.bottom_left, Val::Px(16.0));
-    }
-
-    #[test]
-    fn scale_ui_rect_mixed() {
-        let r = UiRect {
-            top: Val::Px(4.0),
-            right: Val::Px(8.0),
-            bottom: Val::Px(12.0),
-            left: Val::Px(16.0),
-        };
-        let scaled = scale_ui_rect(r, 2.0);
-        assert_eq!(scaled.top, Val::Px(8.0));
-        assert_eq!(scaled.right, Val::Px(16.0));
-        assert_eq!(scaled.bottom, Val::Px(24.0));
-        assert_eq!(scaled.left, Val::Px(32.0));
     }
 }

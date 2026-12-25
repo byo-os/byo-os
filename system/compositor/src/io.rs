@@ -43,9 +43,13 @@ pub struct StdinEventQueue {
 /// Buffered TTY/KittyGfx events from `process_stdin_events` that need entity
 /// lookups. Processed after `process_commands` creates new entities.
 #[derive(Resource, Default)]
-pub struct DeferredTtyEvents {
-    pub tty: Vec<(String, Vec<u8>)>,
-    pub kitty_gfx: Vec<(Vec<u8>, String)>,
+pub struct DeferredTtyEvents(pub Vec<TtyEvent>);
+
+/// Something for a tty. These have to stay in order, because text moves the cursor
+/// to where an image goes.
+pub enum TtyEvent {
+    Text { target: String, data: Vec<u8> },
+    KittyGfx { target: String, payload: Vec<u8> },
 }
 
 /// Where messages go: stdout, or a buffer in tests.
@@ -266,13 +270,13 @@ pub fn process_stdin_events(
                 exit.write(AppExit::Success);
             }
             StdinEvent::Tty { target, data } => {
-                deferred.tty.push((target, data));
+                deferred.0.push(TtyEvent::Text { target, data });
             }
             StdinEvent::KittyGfx {
                 payload,
-                tty_target,
+                tty_target: target,
             } => {
-                deferred.kitty_gfx.push((payload, tty_target));
+                deferred.0.push(TtyEvent::KittyGfx { target, payload });
             }
         }
     }
@@ -295,32 +299,36 @@ pub fn process_deferred_tty(
     mut images: ResMut<Assets<Image>>,
     emitter: Res<StdoutEmitter>,
 ) {
-    for (target, data) in deferred.tty.drain(..) {
-        if let Some(entity) = id_map.get_entity(&target)
-            && let Ok(mut state) = ttys.get_mut(entity)
-        {
-            state.feed(&data);
-        } else {
-            warn!(
-                "TTY data for unknown target {target:?}, dropped {} bytes",
-                data.len()
-            );
-        }
+    if deferred.0.is_empty() {
+        return;
     }
-    for (payload, tty_target) in deferred.kitty_gfx.drain(..) {
-        let cursor_pos = id_map
-            .get_entity(&tty_target)
-            .and_then(|e| ttys.get(e).ok())
-            .map(|state| state.cursor_point())
-            .unwrap_or((0, 0));
-
-        crate::kitty_gfx::systems::process_single(
-            &payload,
-            &mut store,
-            &mut images,
-            &emitter,
-            cursor_pos,
-            &tty_target,
-        );
+    for event in deferred.0.drain(..) {
+        match event {
+            TtyEvent::Text { target, data } => {
+                let entity = id_map.get_entity(&target);
+                if let Some(mut state) = entity.and_then(|e| ttys.get_mut(e).ok()) {
+                    state.feed(&data);
+                } else {
+                    warn!(
+                        "TTY data for unknown target {target:?}, dropped {} bytes",
+                        data.len()
+                    );
+                }
+            }
+            TtyEvent::KittyGfx { target, payload } => {
+                let entity = id_map.get_entity(&target);
+                let cursor_pos = entity
+                    .and_then(|e| ttys.get(e).ok())
+                    .map_or((0, 0), |state| state.cursor_point());
+                crate::kitty_gfx::systems::process_single(
+                    &payload,
+                    &mut store,
+                    &mut images,
+                    &emitter,
+                    cursor_pos,
+                    &target,
+                );
+            }
+        }
     }
 }

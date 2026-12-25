@@ -2,9 +2,9 @@
 
 use bevy::prelude::*;
 
-use crate::props::types::ByoShadow;
+use crate::props::types::{ByoShadow, shadow_list_approx_eq};
 
-use super::config::{AnimatableProp, EaseFn, TRANSFORM_3D_PROPS};
+use super::config::{AnimatableProp, EaseFn, TransitionConfig, TransitionType, spring_step};
 
 /// A value that can be interpolated during a transition.
 #[derive(Debug, Clone)]
@@ -44,6 +44,7 @@ impl AnimatableValue {
         }
     }
 
+    #[cfg(test)]
     /// Extract Color value, returning None for other types.
     pub fn as_color(&self) -> Option<Color> {
         match self {
@@ -56,14 +57,6 @@ impl AnimatableValue {
     pub fn as_val(&self) -> Option<Val> {
         match self {
             AnimatableValue::Val(v) => Some(*v),
-            _ => None,
-        }
-    }
-
-    /// Extract shadow list, returning None for other types.
-    pub fn as_shadow_list(&self) -> Option<&Vec<ByoShadow>> {
-        match self {
-            AnimatableValue::ShadowList(v) => Some(v),
             _ => None,
         }
     }
@@ -82,6 +75,30 @@ impl AnimatableValue {
                 Val::Auto => None,
             },
             _ => None,
+        }
+    }
+
+    /// Whether there is anything between two values. If not, properties change
+    /// at once, as in CSS.
+    fn can_reach(&self, to: &AnimatableValue) -> bool {
+        match (self, to) {
+            (AnimatableValue::Val(a), AnimatableValue::Val(b)) => {
+                *a != Val::Auto && std::mem::discriminant(a) == std::mem::discriminant(b)
+            }
+            _ => std::mem::discriminant(self) == std::mem::discriminant(to),
+        }
+    }
+
+    /// Whether two values look the same.
+    fn approx_eq(&self, other: &AnimatableValue) -> bool {
+        match (self, other) {
+            (AnimatableValue::Val(a), AnimatableValue::Val(b)) => val_approx_eq(*a, *b),
+            (AnimatableValue::F32(a), AnimatableValue::F32(b)) => (a - b).abs() <= 0.001,
+            (AnimatableValue::Color(a), AnimatableValue::Color(b)) => color_approx_eq(*a, *b),
+            (AnimatableValue::ShadowList(a), AnimatableValue::ShadowList(b)) => {
+                shadow_list_approx_eq(a, b)
+            }
+            _ => false,
         }
     }
 
@@ -119,13 +136,10 @@ pub enum TransitionState {
     /// Velocity-based damped spring (ODE integration per frame).
     /// Supports retargeting: when target changes mid-animation, velocity is preserved.
     ///
-    /// The ODE integrator operates on raw `f32` (`current`, `velocity`).
-    /// `target` is an `AnimatableValue` that preserves the output type —
-    /// `F32` for raw float properties, `Val(Percent(x))` for percent fields, etc.
-    /// The target's inner f32 is extracted for the ODE; `current_value()` uses
-    /// `target.with_f32(current)` to reconstruct the correctly-typed output.
+    /// It keeps the distance from the target, because steps near a large target
+    /// may be too small for the value itself to change.
     PhysicsSpring {
-        current: f32,
+        offset: f32,
         velocity: f32,
         target: AnimatableValue,
         stiffness: f32,
@@ -148,17 +162,13 @@ impl ActiveTransition {
                 *elapsed += delta;
             }
             TransitionState::PhysicsSpring {
-                current,
+                offset,
                 velocity,
-                target,
                 stiffness,
                 damping,
+                ..
             } => {
-                // Semi-implicit Euler (symplectic — stable and simple)
-                let tgt = target.inner_f32().unwrap_or(*current);
-                let accel = -*stiffness * (*current - tgt) - *damping * *velocity;
-                *velocity += accel * delta;
-                *current += *velocity * delta;
+                (*offset, *velocity) = spring_step(*offset, *velocity, *stiffness, *damping, delta);
             }
         }
     }
@@ -182,17 +192,9 @@ impl ActiveTransition {
                 let eased = easing.sample(progress);
                 from.interpolate(to, eased)
             }
-            TransitionState::PhysicsSpring {
-                current, target, ..
-            } => target.with_f32(*current),
-        }
-    }
-
-    /// The final/target value this transition is animating towards.
-    pub fn final_value(&self) -> AnimatableValue {
-        match &self.state {
-            TransitionState::Eased { to, .. } => to.clone(),
-            TransitionState::PhysicsSpring { target, .. } => target.clone(),
+            TransitionState::PhysicsSpring { offset, target, .. } => {
+                target.with_f32(target.inner_f32().unwrap_or(0.0) + offset)
+            }
         }
     }
 
@@ -206,62 +208,151 @@ impl ActiveTransition {
                 ..
             } => *elapsed >= *delay_secs + *duration_secs,
             TransitionState::PhysicsSpring {
-                current,
+                offset,
                 velocity,
                 target,
                 ..
             } => {
-                let tgt = target.inner_f32().unwrap_or(*current);
-                (*current - tgt).abs() < 0.001 && velocity.abs() < 0.01
+                // A large f32 can't show anything closer than this.
+                let size = target.inner_f32().unwrap_or(0.0).abs();
+                let precision = (size * 1e-6).max(0.001);
+                offset.abs() <= precision && velocity.abs() <= precision * 10.0
             }
         }
     }
 }
 
-/// Component tracking all active transitions on an entity.
+/// Values of all animatable properties of an entity.
+pub type Values = Vec<(AnimatableProp, AnimatableValue)>;
+
+fn lookup(values: &Values, prop: AnimatableProp) -> Option<&AnimatableValue> {
+    values.iter().find(|(p, _)| *p == prop).map(|(_, v)| v)
+}
+
+/// Component tracking the animatable properties of an entity, and all active
+/// transitions between their values.
 #[derive(Component, Debug, Default)]
 pub struct ActiveTransitions {
-    pub transitions: Vec<ActiveTransition>,
+    transitions: Vec<ActiveTransition>,
+    /// What each property is according to the props, once transitions are over.
+    /// Empty until the props have been looked at.
+    targets: Values,
 }
 
 impl ActiveTransitions {
-    /// Check if a specific property has an active transition.
-    pub fn has(&self, prop: AnimatableProp) -> bool {
-        self.transitions.iter().any(|t| t.prop == prop)
+    /// Take the values that properties have according to new props, and start
+    /// transitions for those that changed. Those that didn't go on as before.
+    ///
+    /// `visible` limits a value to where it makes a difference, so that no time
+    /// is spent beyond. It gets all values that go with it. Transitions still
+    /// end at the real one.
+    pub fn set_targets(
+        &mut self,
+        config: &TransitionConfig,
+        targets: Values,
+        visible: impl Fn(AnimatableProp, &AnimatableValue, &Values) -> AnimatableValue,
+    ) {
+        let old = std::mem::replace(&mut self.targets, targets);
+        for (prop, target) in &self.targets {
+            let running = self.transitions.iter().position(|t| t.prop == *prop);
+            let rule = config.find_rule(*prop);
+            let before = lookup(&old, *prop);
+            if rule.is_some() && before.is_some_and(|b| b.approx_eq(target)) {
+                continue;
+            }
+            let running = running.map(|i| self.transitions.swap_remove(i));
+            let (Some(rule), Some(before)) = (rule, before) else {
+                continue;
+            };
+
+            let from = match &running {
+                Some(t) => t.current_value(),
+                None => visible(*prop, before, &old),
+            };
+            let to = visible(*prop, target, &self.targets);
+            if !from.can_reach(&to) || from.approx_eq(&to) {
+                continue;
+            }
+            let state = match rule.transition_type {
+                TransitionType::Eased {
+                    duration_secs,
+                    delay_secs,
+                    easing,
+                } if duration_secs + delay_secs > 0.0 => TransitionState::Eased {
+                    from,
+                    to,
+                    duration_secs,
+                    delay_secs,
+                    easing,
+                    elapsed: 0.0,
+                },
+                TransitionType::PhysicsSpring { stiffness, damping } => {
+                    // Springs only work for numbers.
+                    let (Some(from), Some(target)) = (from.inner_f32(), to.inner_f32()) else {
+                        continue;
+                    };
+                    // A spring that gets a new target keeps its velocity.
+                    let velocity = match running.map(|t| t.state) {
+                        Some(TransitionState::PhysicsSpring { velocity, .. }) => velocity,
+                        _ => 0.0,
+                    };
+                    TransitionState::PhysicsSpring {
+                        offset: from - target,
+                        velocity,
+                        target: to,
+                        stiffness,
+                        damping,
+                    }
+                }
+                _ => continue,
+            };
+            debug!("transition of {prop:?} started: {state:?}");
+            self.transitions
+                .push(ActiveTransition { prop: *prop, state });
+        }
     }
 
-    /// Check if any 3D transform property has an active transition.
-    pub fn has_any_3d_transform(&self) -> bool {
-        self.transitions
-            .iter()
-            .any(|t| TRANSFORM_3D_PROPS.contains(&t.prop))
+    /// Whether any transition is going on.
+    pub fn is_running(&self) -> bool {
+        !self.transitions.is_empty()
     }
 
-    /// Get the current interpolated f32 value for a property, if transitioning.
-    #[allow(dead_code)]
-    pub fn get_f32(&self, prop: AnimatableProp) -> Option<f32> {
-        self.transitions
-            .iter()
-            .find(|t| t.prop == prop)
-            .and_then(|t| t.current_value().as_f32())
+    /// Advance all transitions. Returns the new values of their properties.
+    pub fn tick(&mut self, delta: f32) -> Values {
+        let targets = &self.targets;
+        let mut values = Vec::new();
+        self.transitions.retain_mut(|t| {
+            t.tick(delta);
+            let done = t.is_complete();
+            let value = match lookup(targets, t.prop) {
+                Some(target) if done => target.clone(),
+                _ => t.current_value(),
+            };
+            values.push((t.prop, value));
+            !done
+        });
+        values
     }
 
-    /// Get the current interpolated Color value for a property, if transitioning.
-    #[allow(dead_code)]
-    pub fn get_color(&self, prop: AnimatableProp) -> Option<Color> {
-        self.transitions
-            .iter()
-            .find(|t| t.prop == prop)
-            .and_then(|t| t.current_value().as_color())
+    /// The current value of a property.
+    pub fn value(&self, prop: AnimatableProp) -> Option<AnimatableValue> {
+        let running = self.transitions.iter().find(|t| t.prop == prop);
+        match running {
+            Some(t) => Some(t.current_value()),
+            None => lookup(&self.targets, prop).cloned(),
+        }
     }
 
-    /// Get the current interpolated Val for a property, if transitioning.
-    #[allow(dead_code)]
-    pub fn get_val(&self, prop: AnimatableProp) -> Option<Val> {
-        self.transitions
+    /// The current values of all properties.
+    pub fn values(&self) -> impl Iterator<Item = (AnimatableProp, AnimatableValue)> {
+        self.targets
             .iter()
-            .find(|t| t.prop == prop)
-            .and_then(|t| t.current_value().as_val())
+            .filter_map(|(prop, _)| Some((*prop, self.value(*prop)?)))
+    }
+
+    /// The current value of a property that is a number, or 0.
+    pub fn f32(&self, prop: AnimatableProp) -> f32 {
+        self.value(prop).and_then(|v| v.as_f32()).unwrap_or(0.0)
     }
 }
 
@@ -332,88 +423,6 @@ pub fn color_approx_eq(a: Color, b: Color) -> bool {
         && (a.green - b.green).abs() < 0.005
         && (a.blue - b.blue).abs() < 0.005
         && (a.alpha - b.alpha).abs() < 0.005
-}
-
-/// Insert or update a timed (eased) transition in the list (upsert by prop).
-pub fn upsert_transition(
-    transitions: &mut Vec<ActiveTransition>,
-    prop: AnimatableProp,
-    from: AnimatableValue,
-    to: AnimatableValue,
-    duration_secs: f32,
-    delay_secs: f32,
-    easing: EaseFn,
-) {
-    let t = ActiveTransition {
-        prop,
-        state: TransitionState::Eased {
-            from,
-            to,
-            duration_secs,
-            delay_secs,
-            easing,
-            elapsed: 0.0,
-        },
-    };
-    if let Some(existing) = transitions.iter_mut().find(|e| e.prop == prop) {
-        *existing = t;
-    } else {
-        transitions.push(t);
-    }
-}
-
-/// Insert or retarget a physics spring transition (upsert by prop).
-///
-/// If an existing physics spring exists for this prop, only the target is updated
-/// (velocity and current position are preserved — this is the key retargeting behavior).
-/// If an eased transition exists, it is replaced with a new spring.
-///
-/// `target` is an `AnimatableValue` preserving the output type (e.g. `Val(Percent(80.0))`
-/// or `F32(100.0)`). The inner f32 is used for the ODE; the variant is preserved for output.
-pub fn upsert_physics_spring(
-    transitions: &mut Vec<ActiveTransition>,
-    prop: AnimatableProp,
-    current_f32: f32,
-    target: AnimatableValue,
-    stiffness: f32,
-    damping: f32,
-) {
-    if let Some(existing) = transitions.iter_mut().find(|e| e.prop == prop) {
-        match &mut existing.state {
-            TransitionState::PhysicsSpring {
-                target: t,
-                stiffness: k,
-                damping: d,
-                ..
-            } => {
-                // Retarget: preserve velocity and current position
-                *t = target;
-                *k = stiffness;
-                *d = damping;
-            }
-            _ => {
-                // Replace eased transition with new spring
-                existing.state = TransitionState::PhysicsSpring {
-                    current: current_f32,
-                    velocity: 0.0,
-                    target,
-                    stiffness,
-                    damping,
-                };
-            }
-        }
-    } else {
-        transitions.push(ActiveTransition {
-            prop,
-            state: TransitionState::PhysicsSpring {
-                current: current_f32,
-                velocity: 0.0,
-                target,
-                stiffness,
-                damping,
-            },
-        });
-    }
 }
 
 // ---------------------------------------------------------------------------
@@ -511,31 +520,6 @@ mod tests {
         assert!((v - 50.0).abs() < 0.01);
     }
 
-    #[test]
-    fn upsert_replaces_existing() {
-        let mut transitions = Vec::new();
-        upsert_transition(
-            &mut transitions,
-            AnimatableProp::Width,
-            AnimatableValue::F32(0.0),
-            AnimatableValue::F32(100.0),
-            1.0,
-            0.0,
-            EaseFn::Linear,
-        );
-        upsert_transition(
-            &mut transitions,
-            AnimatableProp::Width,
-            AnimatableValue::F32(50.0),
-            AnimatableValue::F32(200.0),
-            0.5,
-            0.0,
-            EaseFn::CubicOut,
-        );
-        assert_eq!(transitions.len(), 1);
-        assert_eq!(transitions[0].final_value().as_f32(), Some(200.0));
-    }
-
     // --- Physics spring tests ---
 
     #[test]
@@ -543,7 +527,7 @@ mod tests {
         let t = ActiveTransition {
             prop: AnimatableProp::TranslateX,
             state: TransitionState::PhysicsSpring {
-                current: 50.0,
+                offset: -50.0,
                 velocity: 10.0,
                 target: AnimatableValue::F32(100.0),
                 stiffness: 100.0,
@@ -551,7 +535,6 @@ mod tests {
             },
         };
         assert_eq!(t.current_value().as_f32(), Some(50.0));
-        assert_eq!(t.final_value().as_f32(), Some(100.0));
         assert!(!t.is_complete());
     }
 
@@ -560,7 +543,7 @@ mod tests {
         let t = ActiveTransition {
             prop: AnimatableProp::TranslateX,
             state: TransitionState::PhysicsSpring {
-                current: 100.0005,
+                offset: 0.0005,
                 velocity: 0.005,
                 target: AnimatableValue::F32(100.0),
                 stiffness: 100.0,
@@ -575,7 +558,7 @@ mod tests {
         let mut t = ActiveTransition {
             prop: AnimatableProp::TranslateX,
             state: TransitionState::PhysicsSpring {
-                current: 0.0,
+                offset: -100.0,
                 velocity: 0.0,
                 target: AnimatableValue::F32(100.0),
                 stiffness: 100.0,
@@ -594,307 +577,104 @@ mod tests {
         );
     }
 
-    #[test]
-    fn physics_spring_retarget_preserves_velocity() {
-        let mut transitions = Vec::new();
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::TranslateX,
-            0.0,
-            AnimatableValue::F32(100.0),
-            100.0,
-            12.0,
-        );
-        assert_eq!(transitions.len(), 1);
-
-        // Simulate a few ticks to build velocity
-        for _ in 0..10 {
-            transitions[0].tick(1.0 / 60.0);
+    fn config(transition: &str) -> TransitionConfig {
+        TransitionConfig {
+            rules: crate::transition::config::parse_transition_prop(transition),
         }
-        let TransitionState::PhysicsSpring {
-            velocity: vel_before,
-            current: pos_before,
-            ..
-        } = &transitions[0].state
-        else {
-            panic!()
-        };
-        let vel_before = *vel_before;
-        let pos_before = *pos_before;
-        assert!(
-            vel_before.abs() > 0.1,
-            "should have velocity, got {vel_before}"
-        );
-
-        // Retarget to a new position
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::TranslateX,
-            pos_before,
-            AnimatableValue::F32(200.0),
-            100.0,
-            12.0,
-        );
-        assert_eq!(transitions.len(), 1);
-
-        let TransitionState::PhysicsSpring {
-            velocity: vel_after,
-            current: pos_after,
-            ref target,
-            ..
-        } = transitions[0].state
-        else {
-            panic!()
-        };
-        // Velocity and position should be preserved
-        assert_eq!(vel_after, vel_before);
-        assert_eq!(pos_after, pos_before);
-        // Target should be updated
-        assert_eq!(target.as_f32(), Some(200.0));
     }
 
-    #[test]
-    fn upsert_physics_spring_new() {
-        let mut transitions = Vec::new();
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::TranslateX,
-            0.0,
-            AnimatableValue::F32(100.0),
-            100.0,
-            12.0,
-        );
-        assert_eq!(transitions.len(), 1);
-        let TransitionState::PhysicsSpring {
-            current,
-            velocity,
-            ref target,
-            ..
-        } = transitions[0].state
-        else {
-            panic!()
-        };
-        assert_eq!(current, 0.0);
-        assert_eq!(velocity, 0.0);
-        assert_eq!(target.as_f32(), Some(100.0));
+    fn set(active: &mut ActiveTransitions, transition: &str, props: &[(AnimatableProp, f32)]) {
+        let values = props.iter().map(|(p, v)| (*p, AnimatableValue::F32(*v)));
+        active.set_targets(&config(transition), values.collect(), |_, v, _| v.clone());
     }
 
-    // --- Shadow list interpolation tests ---
-
-    #[test]
-    fn interpolate_shadow_list_equal_length() {
-        let a = vec![ByoShadow {
-            color: Color::srgba(0.0, 0.0, 0.0, 0.1),
-            x_offset: Val::Px(0.0),
-            y_offset: Val::Px(0.0),
-            blur_radius: Val::Px(0.0),
-            spread_radius: Val::Px(0.0),
-            inset: false,
-        }];
-        let b = vec![ByoShadow {
-            color: Color::srgba(0.0, 0.0, 0.0, 0.1),
-            x_offset: Val::Px(0.0),
-            y_offset: Val::Px(10.0),
-            blur_radius: Val::Px(20.0),
-            spread_radius: Val::Px(0.0),
-            inset: false,
-        }];
-        let va = AnimatableValue::ShadowList(a);
-        let vb = AnimatableValue::ShadowList(b);
-        let mid = va.interpolate(&vb, 0.5);
-        let list = mid.as_shadow_list().unwrap();
-        assert_eq!(list.len(), 1);
-        assert_eq!(list[0].y_offset, Val::Px(5.0));
-        assert_eq!(list[0].blur_radius, Val::Px(10.0));
-    }
-
-    #[test]
-    fn interpolate_shadow_list_unequal_length() {
-        let a = vec![ByoShadow {
-            color: Color::srgba(0.0, 0.0, 0.0, 0.5),
-            x_offset: Val::Px(0.0),
-            y_offset: Val::Px(4.0),
-            blur_radius: Val::Px(6.0),
-            spread_radius: Val::Px(0.0),
-            inset: false,
-        }];
-        let b = vec![
-            ByoShadow {
-                color: Color::srgba(0.0, 0.0, 0.0, 0.5),
-                x_offset: Val::Px(0.0),
-                y_offset: Val::Px(4.0),
-                blur_radius: Val::Px(6.0),
-                spread_radius: Val::Px(0.0),
-                inset: false,
-            },
-            ByoShadow {
-                color: Color::srgba(1.0, 0.0, 0.0, 1.0),
-                x_offset: Val::Px(0.0),
-                y_offset: Val::Px(10.0),
-                blur_radius: Val::Px(20.0),
-                spread_radius: Val::Px(0.0),
-                inset: false,
-            },
-        ];
-        let va = AnimatableValue::ShadowList(a);
-        let vb = AnimatableValue::ShadowList(b);
-        let mid = va.interpolate(&vb, 1.0);
-        let list = mid.as_shadow_list().unwrap();
-        assert_eq!(list.len(), 2);
-        // Second shadow should be fully the target
-        assert_eq!(list[1].y_offset, Val::Px(10.0));
-    }
-
-    #[test]
-    fn interpolate_shadow_list_transparent_fadein() {
-        // From empty list to a single shadow
-        let a: Vec<ByoShadow> = vec![];
-        let b = vec![ByoShadow {
-            color: Color::srgba(0.0, 0.0, 0.0, 0.5),
-            x_offset: Val::Px(0.0),
-            y_offset: Val::Px(10.0),
-            blur_radius: Val::Px(20.0),
-            spread_radius: Val::Px(0.0),
-            inset: false,
-        }];
-        let va = AnimatableValue::ShadowList(a);
-        let vb = AnimatableValue::ShadowList(b);
-        let mid = va.interpolate(&vb, 0.5);
-        let list = mid.as_shadow_list().unwrap();
-        assert_eq!(list.len(), 1);
-        // y_offset should be halfway
-        assert_eq!(list[0].y_offset, Val::Px(5.0));
-        // alpha should be halfway from 0 to 0.5
-        let c = list[0].color.to_srgba();
-        assert!((c.alpha - 0.25).abs() < 0.02);
-    }
-
-    #[test]
-    fn upsert_physics_spring_replaces_eased() {
-        let mut transitions = Vec::new();
-        upsert_transition(
-            &mut transitions,
-            AnimatableProp::TranslateX,
-            AnimatableValue::F32(0.0),
-            AnimatableValue::F32(50.0),
-            0.3,
-            0.0,
-            EaseFn::Linear,
-        );
-        // Now replace with physics spring
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::TranslateX,
-            25.0,
-            AnimatableValue::F32(100.0),
-            100.0,
-            12.0,
-        );
-        assert_eq!(transitions.len(), 1);
-        assert!(matches!(
-            transitions[0].state,
-            TransitionState::PhysicsSpring { .. }
-        ));
-    }
-
-    // --- Physics spring Val variant tests ---
-
-    #[test]
-    fn physics_spring_val_percent() {
-        let t = ActiveTransition {
-            prop: AnimatableProp::Width,
-            state: TransitionState::PhysicsSpring {
-                current: 50.0,
-                velocity: 0.0,
-                target: AnimatableValue::Val(Val::Percent(80.0)),
-                stiffness: 100.0,
-                damping: 12.0,
-            },
-        };
-        assert_eq!(t.current_value().as_val(), Some(Val::Percent(50.0)));
-        assert_eq!(t.final_value().as_val(), Some(Val::Percent(80.0)));
-    }
-
-    #[test]
-    fn physics_spring_val_vw() {
-        let t = ActiveTransition {
-            prop: AnimatableProp::Width,
-            state: TransitionState::PhysicsSpring {
-                current: 25.0,
-                velocity: 0.0,
-                target: AnimatableValue::Val(Val::Vw(75.0)),
-                stiffness: 100.0,
-                damping: 12.0,
-            },
-        };
-        assert_eq!(t.current_value().as_val(), Some(Val::Vw(25.0)));
-        assert_eq!(t.final_value().as_val(), Some(Val::Vw(75.0)));
-    }
-
-    #[test]
-    fn physics_spring_retarget_preserves_variant() {
-        let mut transitions = Vec::new();
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::Width,
-            50.0,
-            AnimatableValue::Val(Val::Percent(80.0)),
-            100.0,
-            12.0,
-        );
-        // Simulate ticks
-        for _ in 0..10 {
-            transitions[0].tick(1.0 / 60.0);
+    fn run(active: &mut ActiveTransitions, seconds: f32) {
+        for _ in 0..(seconds * 60.0) as usize {
+            active.tick(1.0 / 60.0);
         }
-        // Retarget — target variant is preserved via the new AnimatableValue
-        upsert_physics_spring(
-            &mut transitions,
-            AnimatableProp::Width,
-            60.0,
-            AnimatableValue::Val(Val::Percent(90.0)),
-            100.0,
-            12.0,
-        );
-        // Should still emit Val::Percent
-        assert!(matches!(
-            transitions[0].current_value().as_val(),
-            Some(Val::Percent(_))
-        ));
-        assert_eq!(
-            transitions[0].final_value().as_val(),
-            Some(Val::Percent(90.0))
-        );
+    }
+
+    const X: AnimatableProp = AnimatableProp::TranslateX;
+    const Y: AnimatableProp = AnimatableProp::TranslateY;
+
+    #[test]
+    fn unrelated_changes_dont_disturb_transitions() {
+        let mut a = ActiveTransitions::default();
+        set(&mut a, "all 1s linear", &[(X, 0.0), (Y, 0.0)]);
+        assert!(!a.is_running());
+        set(&mut a, "all 1s linear", &[(X, 100.0), (Y, 0.0)]);
+        run(&mut a, 0.5);
+        set(&mut a, "all 1s linear", &[(X, 100.0), (Y, 50.0)]);
+        run(&mut a, 0.25);
+        assert!((a.f32(X) - 75.0).abs() < 1.0);
+        assert!((a.f32(Y) - 12.5).abs() < 1.0);
     }
 
     #[test]
-    fn animatable_value_inner_f32() {
-        assert_eq!(AnimatableValue::F32(42.0).inner_f32(), Some(42.0));
-        assert_eq!(AnimatableValue::Val(Val::Px(10.0)).inner_f32(), Some(10.0));
-        assert_eq!(
-            AnimatableValue::Val(Val::Percent(50.0)).inner_f32(),
-            Some(50.0)
-        );
-        assert_eq!(AnimatableValue::Val(Val::Vw(25.0)).inner_f32(), Some(25.0));
-        assert_eq!(AnimatableValue::Val(Val::Auto).inner_f32(), None);
-        assert_eq!(AnimatableValue::Color(Color::WHITE).inner_f32(), None);
+    fn transition_can_be_reverted_or_dropped() {
+        let mut a = ActiveTransitions::default();
+        set(&mut a, "all 1s linear", &[(X, 0.0)]);
+        set(&mut a, "all 1s linear", &[(X, 100.0)]);
+        run(&mut a, 0.5);
+        set(&mut a, "all 1s linear", &[(X, 0.0)]);
+        assert!((a.f32(X) - 50.0).abs() < 1.0);
+        run(&mut a, 1.1);
+        assert_eq!(a.f32(X), 0.0);
+        assert!(!a.is_running());
+
+        set(&mut a, "all 1s linear", &[(X, 100.0)]);
+        run(&mut a, 0.5);
+        set(&mut a, "", &[(X, 100.0)]);
+        assert!(!a.is_running());
+        assert_eq!(a.f32(X), 100.0);
     }
 
     #[test]
-    fn animatable_value_with_f32() {
-        let cases: &[(AnimatableValue, Val)] = &[
-            (AnimatableValue::Val(Val::Px(0.0)), Val::Px(99.0)),
-            (AnimatableValue::Val(Val::Percent(0.0)), Val::Percent(99.0)),
-            (AnimatableValue::Val(Val::Vw(0.0)), Val::Vw(99.0)),
-            (AnimatableValue::Val(Val::Vh(0.0)), Val::Vh(99.0)),
-            (AnimatableValue::Val(Val::VMin(0.0)), Val::VMin(99.0)),
-            (AnimatableValue::Val(Val::VMax(0.0)), Val::VMax(99.0)),
-        ];
-        for (input, expected) in cases {
-            assert_eq!(input.with_f32(99.0).as_val(), Some(*expected));
+    fn transition_ends_at_the_real_target() {
+        let mut a = ActiveTransitions::default();
+        let config = config("all 1s linear");
+        let limit = |_, v: &AnimatableValue, _: &Values| v.with_f32(v.as_f32().unwrap().min(10.0));
+        a.set_targets(&config, vec![(X, AnimatableValue::F32(0.0))], limit);
+        a.set_targets(&config, vec![(X, AnimatableValue::F32(9999.0))], limit);
+        run(&mut a, 0.5);
+        assert!((a.f32(X) - 5.0).abs() < 0.5);
+        run(&mut a, 0.6);
+        assert_eq!(a.f32(X), 9999.0);
+    }
+
+    #[test]
+    fn spring_keeps_velocity_with_new_target() {
+        let mut a = ActiveTransitions::default();
+        let spring = "all physics-spring(100,12)";
+        set(&mut a, spring, &[(X, 0.0)]);
+        set(&mut a, spring, &[(X, 100.0)]);
+        run(&mut a, 0.2);
+        let before = a.f32(X);
+        set(&mut a, spring, &[(X, -100.0)]);
+        a.tick(1.0 / 60.0);
+        assert!(a.f32(X) > before, "still moves the same way");
+        run(&mut a, 5.0);
+        assert_eq!(a.f32(X), -100.0);
+    }
+
+    #[test]
+    fn everything_settles() {
+        for k in ["0", "-5", "0.1", "100", "1e30"] {
+            for d in ["-1", "0", "0.001", "12", "20", "1e4", "1e30"] {
+                for kind in ["spring", "physics-spring"] {
+                    let transition = format!("all {kind}({k},{d})");
+                    let mut a = ActiveTransitions::default();
+                    set(&mut a, &transition, &[(X, 0.0)]);
+                    set(&mut a, &transition, &[(X, 1e6)]);
+                    for _ in 0..200 * 30 {
+                        a.tick(1.0 / 30.0);
+                        assert!(a.f32(X).is_finite(), "{transition}");
+                        assert!(a.f32(X).abs() <= 2.1e6, "{transition}: {}", a.f32(X));
+                    }
+                    assert!(!a.is_running(), "{transition}: {}", a.f32(X));
+                    assert_eq!(a.f32(X), 1e6);
+                }
+            }
         }
-        assert_eq!(
-            AnimatableValue::F32(0.0).with_f32(99.0).as_f32(),
-            Some(99.0)
-        );
     }
 }

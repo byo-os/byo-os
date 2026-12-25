@@ -458,8 +458,11 @@ fn bad_images() {
     ] {
         app.world_mut()
             .resource_mut::<io::DeferredTtyEvents>()
-            .kitty_gfx
-            .push((payload.into(), "/".into()));
+            .0
+            .push(io::TtyEvent::KittyGfx {
+                target: "/".into(),
+                payload: payload.into(),
+            });
         app.update();
         assert!(
             app.world()
@@ -473,17 +476,252 @@ fn bad_images() {
     for id in ["i=4294967295,", "", ""] {
         app.world_mut()
             .resource_mut::<io::DeferredTtyEvents>()
-            .kitty_gfx
-            .push((
-                format!("a=t,{id}f=32,s=1,v=1,q=2;AAAAAA==").into(),
-                "/".into(),
-            ));
+            .0
+            .push(io::TtyEvent::KittyGfx {
+                target: "/".into(),
+                payload: format!("a=t,{id}f=32,s=1,v=1,q=2;AAAAAA==").into(),
+            });
     }
     app.update();
     let store = app.world().resource::<KittyGfxImageStore>();
     for id in [u32::MAX, 1, 2] {
         assert!(store.get(id).is_some(), "{id}");
     }
+}
+
+// -- styling ----------------------------------------------------------------
+
+fn get<'a, T: Component>(app: &'a App, id: &str) -> &'a T {
+    app.world().get::<T>(find(app, id).unwrap()).unwrap()
+}
+
+fn has<T: Component>(app: &App, id: &str) -> bool {
+    app.world().get::<T>(find(app, id).unwrap()).is_some()
+}
+
+fn graphics(app: &mut App, payload: &str) {
+    let mut deferred = app.world_mut().resource_mut::<io::DeferredTtyEvents>();
+    deferred.0.push(io::TtyEvent::KittyGfx {
+        target: "/".into(),
+        payload: payload.into(),
+    });
+}
+
+/// The width and height of an object in the layout.
+fn size(app: &App, id: &str) -> Vec2 {
+    get::<ComputedNode>(app, id).size
+}
+
+#[test]
+fn patches_dont_disturb_transitions() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v width=100 height=10 transition=\"all 1s linear\"",
+    );
+    assert_eq!(get::<Node>(&app, "v").width, Val::Px(100.0));
+    send(&mut app, "@view v width=200");
+    let width = |app: &App| match get::<Node>(app, "v").width {
+        Val::Px(px) => px,
+        other => panic!("{other:?}"),
+    };
+    // Patch other things all the time: it must take as long as without.
+    for i in 0..10 {
+        send(&mut app, &format!("@view v height={i} data={i}"));
+    }
+    let width = width(&app);
+    assert!((155.0..175.0).contains(&width), "{width}");
+}
+
+#[test]
+fn removed_props_are_reset() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v background-color=red rotate=45 translate-x=10 scale=2
+            box-shadow=\"0 0 4px red\" flex-direction=column
+         +text t content=hi color=red font-size=30 text-align=center line-height=2
+         +layer l width=100 height=50 metallic=1 base-color=red order=5 translate-x=9",
+    );
+    send(&mut app, "+view v +text t +layer l");
+    assert_eq!(get::<BackgroundColor>(&app, "v").0, Color::NONE);
+    assert_eq!(*get::<UiTransform>(&app, "v"), UiTransform::default());
+    assert!(get::<BoxShadow>(&app, "v").0.is_empty());
+    assert_eq!(get::<Node>(&app, "v").flex_direction, default());
+    assert_eq!(get::<Text>(&app, "t").0, "");
+    assert_eq!(get::<TextColor>(&app, "t").0, TextColor::default().0);
+    assert_eq!(
+        get::<TextFont>(&app, "t").font_size,
+        TextFont::default().font_size
+    );
+    assert_eq!(get::<TextLayout>(&app, "t").justify, default());
+
+    let layer = get::<LayerRender>(&app, "l");
+    assert_eq!((layer.width, layer.height), (1280, 720));
+    let world = app.world();
+    assert_eq!(
+        *world.get::<Transform>(layer.plane).unwrap(),
+        Transform::IDENTITY
+    );
+    let material = &world
+        .get::<MeshMaterial3d<StandardMaterial>>(layer.plane)
+        .unwrap()
+        .0;
+    let material = world
+        .resource::<Assets<StandardMaterial>>()
+        .get(material)
+        .unwrap();
+    assert_eq!(material.metallic, StandardMaterial::default().metallic);
+    assert_eq!(material.base_color, Color::WHITE);
+    assert!(material.base_color_texture.is_some());
+}
+
+#[test]
+fn layer_order_survives_transitions() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+layer l class=order-5 transition=\"all 60ms linear\"",
+    );
+    let z = |app: &App| {
+        let plane = get::<LayerRender>(app, "l").plane;
+        app.world().get::<Transform>(plane).unwrap().translation.z
+    };
+    assert!((z(&app) - 0.005).abs() < 1e-6);
+    send(&mut app, "@layer l translate-x=100");
+    for _ in 0..5 {
+        assert!((z(&app) - 0.005).abs() < 1e-6, "{}", z(&app));
+        app.update();
+    }
+}
+
+#[test]
+fn order_from_class() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view p { +view a class=order-2 +view b +view c class=-order-1 +view d class=order-9 order=1 }",
+    );
+    assert_eq!(show(&app, "p"), "p(c b d a)");
+    send(&mut app, "@view d ~order @view a ~class");
+    assert_eq!(show(&app, "p"), "p(c a b d)");
+}
+
+#[test]
+fn background_images_come_and_go() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view v width=9 height=9 background-image=\"$img(7)\"",
+    );
+    assert!(!has::<ImageNode>(&app, "v"));
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=7,q=2;AAAAAA==");
+    app.update();
+    let first = get::<ImageNode>(&app, "v").image.clone();
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=7,q=2;/////w==");
+    app.update();
+    assert_ne!(get::<ImageNode>(&app, "v").image, first);
+    // Lowercase only deletes placements.
+    graphics(&mut app, "a=d,d=i,i=7");
+    app.update();
+    assert!(has::<ImageNode>(&app, "v"));
+    graphics(&mut app, "a=d,d=I,i=7");
+    app.update();
+    assert!(!has::<ImageNode>(&app, "v"));
+
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=7,q=2;AAAAAA==");
+    app.update();
+    assert!(has::<ImageNode>(&app, "v"));
+    send(&mut app, "@view v ~background-image");
+    assert!(!has::<ImageNode>(&app, "v"));
+}
+
+#[test]
+fn unfinished_uploads_are_dropped() {
+    let mut app = app();
+    graphics(&mut app, "a=t,f=32,s=1,v=2,i=1,q=2,m=1;AAAA");
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=2,q=2;AAAAAA==");
+    app.update();
+    let store = app.world().resource::<KittyGfxImageStore>();
+    assert!(store.get(1).is_none());
+    assert!(store.get(2).is_some());
+}
+
+#[test]
+fn pointer_events_are_inherited() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view a pointer-events=none { +view b { +text c } +view d pointer-events=auto { +view e } }",
+    );
+    let ignored = |app: &App| {
+        let ids = ["a", "b", "c", "d", "e"];
+        ids.map(|id| has::<Pickable>(app, id))
+    };
+    assert_eq!(ignored(&app), [true, true, true, false, false]);
+    // Into it, out of it, and changed.
+    send(&mut app, "+view f @view b { +view e } @view f { +text c }");
+    assert_eq!(ignored(&app), [true, true, false, false, true]);
+    send(&mut app, "@view a ~pointer-events");
+    assert_eq!(ignored(&app), [false; 5]);
+}
+
+#[test]
+fn tty_size_fits_cells() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view p width=500 height=300 { +tty y cols=20 rows=4 class=\"p-2 border\" +tty z class=p-2 }",
+    );
+    // Fonts load in the background.
+    for _ in 0..200 {
+        app.update();
+        std::thread::sleep(Duration::from_millis(1));
+    }
+    let cell = get::<tty::CellSize>(&app, "y").0;
+    let expected = cell * Vec2::new(20.0, 4.0) + 18.0;
+    assert!((size(&app, "y") - expected).abs().max_element() <= 1.0);
+
+    send(&mut app, "@tty y font-size=28");
+    app.update();
+    let bigger = get::<tty::CellSize>(&app, "y").0;
+    assert!((bigger - cell * 2.0).abs().max_element() < 0.01);
+
+    let grid = |app: &App, id| get::<tty::TtyState>(app, id).size();
+    assert_eq!(grid(&app, "y"), (20, 4));
+    let space = size(&app, "z") - 16.0;
+    let (cols, rows) = grid(&app, "z");
+    assert_eq!(cols, (space.x / cell.x + 0.01) as usize);
+    assert_eq!(rows, (space.y / cell.y + 0.01) as usize);
+    send(&mut app, "@tty z cols=5");
+    assert_eq!(grid(&app, "z").0, 5);
+}
+
+#[test]
+fn tty_text_and_images_keep_their_order() {
+    let mut app = app();
+    graphics(&mut app, "a=t,f=32,s=1,v=1,i=1,q=2;AAAAAA==");
+    let text = |app: &mut App, text: &str| {
+        let mut deferred = app.world_mut().resource_mut::<io::DeferredTtyEvents>();
+        deferred.0.push(io::TtyEvent::Text {
+            target: "/".into(),
+            data: text.into(),
+        });
+    };
+    graphics(&mut app, "a=p,i=1,p=1,q=2");
+    text(&mut app, "abc");
+    graphics(&mut app, "a=p,i=1,p=2,q=2");
+    text(&mut app, "def");
+    app.update();
+    let placements = get::<kitty_gfx::placement::TtyPlacements>(&app, "/");
+    assert_eq!(placements.column(1, 1), Some(0));
+    assert_eq!(placements.column(1, 2), Some(3));
+
+    graphics(&mut app, "a=p,i=1,p=3,q=2");
+    graphics(&mut app, "a=d,d=i,i=1,p=3");
+    app.update();
+    let placements = get::<kitty_gfx::placement::TtyPlacements>(&app, "/");
+    assert_eq!(placements.column(1, 3), None);
 }
 
 // -- live versus late --------------------------------------------------------

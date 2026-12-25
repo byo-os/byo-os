@@ -30,6 +30,9 @@ pub struct KittyGfxCommand {
     pub compression: Compression,
     /// More chunks follow (`m=1`).
     pub more: bool,
+    /// Whether it says what the data is (`f=`, `s=`, `v=`, `t=` or `o=`). Only the
+    /// first chunk of an upload does.
+    pub describes_data: bool,
     /// Source pixel width (`s=`).
     pub width: Option<u32>,
     /// Source pixel height (`v=`).
@@ -64,6 +67,7 @@ impl Default for KittyGfxCommand {
             transmission: Transmission::Direct,
             compression: Compression::None,
             more: false,
+            describes_data: false,
             width: None,
             height: None,
             columns: None,
@@ -233,6 +237,8 @@ pub fn parse(data: &[u8]) -> Result<KittyGfxCommand, ParseError> {
         let Some((key, value)) = pair.split_once('=') else {
             return Err(ParseError::InvalidControl(pair.to_string()));
         };
+
+        cmd.describes_data |= matches!(key, "f" | "s" | "v" | "t" | "o");
 
         match key {
             "a" => {
@@ -628,6 +634,12 @@ mod tests {
     #[test]
     fn error_unknown_format() {
         assert!(parse(b"f=99").is_err());
+    }
+
+    #[test]
+    fn chunks_after_the_first_dont_describe_data() {
+        assert!(parse(b"a=t,f=100,i=1,m=1;AAAA").unwrap().describes_data);
+        assert!(!parse(b"a=t,i=1,m=0;AAAA").unwrap().describes_data);
     }
 
     #[test]

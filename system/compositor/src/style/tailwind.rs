@@ -77,10 +77,32 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
         return;
     }
 
+    // Line height: leading-{name}, or a multiple of the font size
+    if let Some(rest) = class.strip_prefix("leading-") {
+        let arbitrary = rest.strip_prefix('[').and_then(|r| r.strip_suffix(']'));
+        let factor = match rest {
+            "none" => Some(1.0),
+            "tight" => Some(1.25),
+            "snug" => Some(1.375),
+            "normal" => Some(1.5),
+            "relaxed" => Some(1.625),
+            "loose" => Some(2.0),
+            _ => arbitrary.and_then(parse_f32),
+        };
+        props.line_height = factor.or(props.line_height);
+        return;
+    }
+
     // Text size: text-{size}
     if let Some(rest) = class.strip_prefix("text-") {
         // Check size names first
         if let Some(size) = text_size(rest) {
+            props.font_size = Some(size);
+            return;
+        }
+        // Arbitrary size: text-[14px]
+        let arbitrary = rest.strip_prefix('[').and_then(|r| r.strip_suffix(']'));
+        if let Some(Val::Px(size)) = arbitrary.and_then(parse_val) {
             props.font_size = Some(size);
             return;
         }
@@ -147,9 +169,9 @@ fn tw_font_family(class: &str) -> bool {
 
 /// Convert a Tailwind spacing token to a [`Val`].
 ///
-/// The Tailwind spacing scale maps integer `n` to `n * 4.0` px, with special
-/// fractional and named values. Arbitrary values in brackets (e.g. `[100px]`,
-/// `[50%]`) are also supported.
+/// The Tailwind spacing scale maps a number `n` to `n * 4.0` px. Fractions,
+/// `full`, `px` and arbitrary values in brackets (e.g. `[100px]`, `[50%]`) are also
+/// supported.
 ///
 /// Returns `None` if the token is not a recognized spacing value.
 pub fn spacing_scale(s: &str) -> Option<Val> {
@@ -158,44 +180,15 @@ pub fn spacing_scale(s: &str) -> Option<Val> {
         return parse_val(inner);
     }
 
-    // Named values
     match s {
         "px" => return Some(Val::Px(1.0)),
-        "0" => return Some(Val::Px(0.0)),
-        "0.5" => return Some(Val::Px(2.0)),
-        "1" => return Some(Val::Px(4.0)),
-        "1.5" => return Some(Val::Px(6.0)),
-        "2" => return Some(Val::Px(8.0)),
-        "2.5" => return Some(Val::Px(10.0)),
-        "3" => return Some(Val::Px(12.0)),
-        "3.5" => return Some(Val::Px(14.0)),
-        "4" => return Some(Val::Px(16.0)),
-        "5" => return Some(Val::Px(20.0)),
-        "6" => return Some(Val::Px(24.0)),
-        "7" => return Some(Val::Px(28.0)),
-        "8" => return Some(Val::Px(32.0)),
-        "9" => return Some(Val::Px(36.0)),
-        "10" => return Some(Val::Px(40.0)),
-        "11" => return Some(Val::Px(44.0)),
-        "12" => return Some(Val::Px(48.0)),
-        "14" => return Some(Val::Px(56.0)),
-        "16" => return Some(Val::Px(64.0)),
-        "20" => return Some(Val::Px(80.0)),
-        "24" => return Some(Val::Px(96.0)),
-        "28" => return Some(Val::Px(112.0)),
-        "32" => return Some(Val::Px(128.0)),
-        "36" => return Some(Val::Px(144.0)),
-        "40" => return Some(Val::Px(160.0)),
-        "44" => return Some(Val::Px(176.0)),
-        "48" => return Some(Val::Px(192.0)),
-        "52" => return Some(Val::Px(208.0)),
-        "56" => return Some(Val::Px(224.0)),
-        "60" => return Some(Val::Px(240.0)),
-        "64" => return Some(Val::Px(256.0)),
-        "72" => return Some(Val::Px(288.0)),
-        "80" => return Some(Val::Px(320.0)),
-        "96" => return Some(Val::Px(384.0)),
+        "full" => return Some(Val::Percent(100.0)),
         _ => {}
+    }
+    if s.bytes().all(|b| b.is_ascii_digit() || b == b'.')
+        && let Some(n) = parse_f32(s)
+    {
+        return Some(Val::Px(n * 4.0));
     }
 
     // Fractions
@@ -227,21 +220,45 @@ fn negate_val(val: Val, sign: f32) -> Val {
 // ---------------------------------------------------------------------------
 
 /// Extended sizing scale used by `w-`, `h-`, `min-w-`, etc.
-/// Adds `full`, `auto`, `screen`, `min`, `max` on top of spacing_scale.
+/// Adds `auto`, `screen` and sizes by content on top of spacing_scale.
 fn sizing_scale(s: &str, is_height: bool) -> Option<Val> {
     match s {
-        "full" => Some(Val::Percent(100.0)),
-        "auto" => Some(Val::Auto),
-        "screen" => {
-            if is_height {
-                Some(Val::Vh(100.0))
-            } else {
-                Some(Val::Vw(100.0))
-            }
-        }
-        "min" => Some(Val::VMin(100.0)),
-        "max" => Some(Val::VMax(100.0)),
-        _ => spacing_scale(s),
+        // Bevy has no sizes by content, but that is usually what `auto` is.
+        "auto" | "min" | "max" | "fit" | "none" => Some(Val::Auto),
+        "screen" if is_height => Some(Val::Vh(100.0)),
+        "screen" => Some(Val::Vw(100.0)),
+        "svw" | "lvw" | "dvw" => Some(Val::Vw(100.0)),
+        "svh" | "lvh" | "dvh" => Some(Val::Vh(100.0)),
+        _ => spacing_scale(s).or_else(|| container_size(s).filter(|_| !is_height)),
+    }
+}
+
+/// Widths by name, e.g. for `max-w-md`.
+fn container_size(s: &str) -> Option<Val> {
+    Some(Val::Px(match s {
+        "3xs" => 256.0,
+        "2xs" => 288.0,
+        "xs" => 320.0,
+        "sm" => 384.0,
+        "md" => 448.0,
+        "lg" => 512.0,
+        "xl" => 576.0,
+        "2xl" => 672.0,
+        "3xl" => 768.0,
+        "4xl" => 896.0,
+        "5xl" => 1024.0,
+        "6xl" => 1152.0,
+        "7xl" => 1280.0,
+        _ => return None,
+    }))
+}
+
+/// Spacing for margins and offsets, which can be `auto`, or negative if the class
+/// starts with a `-`.
+fn signed_spacing(s: &str, sign: f32) -> Option<Val> {
+    match s {
+        "auto" if sign > 0.0 => Some(Val::Auto),
+        _ => spacing_scale(s).map(|v| negate_val(v, sign)),
     }
 }
 
@@ -319,7 +336,7 @@ fn rounded_size(suffix: &str) -> Option<Val> {
         "2xl" => Val::Px(16.0),
         "3xl" => Val::Px(24.0),
         "full" => Val::Px(9999.0),
-        _ => return None,
+        _ => return parse_val(suffix.strip_prefix('[')?.strip_suffix(']')?),
     })
 }
 
@@ -366,17 +383,21 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             props.display = Some(ByoDisplay::None);
             return;
         }
+        "invisible" => {
+            props.hidden = true;
+            return;
+        }
         "inline-flex" => {
             props.display = Some(ByoDisplay::Flex);
             return;
         }
 
         // Position
-        "relative" => {
+        "relative" | "static" => {
             props.position = Some(ByoPositionType::Relative);
             return;
         }
-        "absolute" => {
+        "absolute" | "fixed" => {
             props.position = Some(ByoPositionType::Absolute);
             return;
         }
@@ -492,19 +513,19 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         }
 
         // Flex grow/shrink
-        "grow" => {
+        "grow" | "flex-grow" => {
             props.flex_grow = Some(1.0);
             return;
         }
-        "grow-0" => {
+        "grow-0" | "flex-grow-0" => {
             props.flex_grow = Some(0.0);
             return;
         }
-        "shrink" => {
+        "shrink" | "flex-shrink" => {
             props.flex_shrink = Some(1.0);
             return;
         }
-        "shrink-0" => {
+        "shrink-0" | "flex-shrink-0" => {
             props.flex_shrink = Some(0.0);
             return;
         }
@@ -544,7 +565,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             props.overflow = Some(ByoOverflow::Visible);
             return;
         }
-        "overflow-scroll" => {
+        "overflow-scroll" | "overflow-auto" => {
             props.overflow = Some(ByoOverflow::Scroll);
             return;
         }
@@ -562,7 +583,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             props.overflow_x = Some(ByoOverflow::Visible);
             return;
         }
-        "overflow-x-scroll" => {
+        "overflow-x-scroll" | "overflow-x-auto" => {
             props.overflow_x = Some(ByoOverflow::Scroll);
             return;
         }
@@ -578,7 +599,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             props.overflow_y = Some(ByoOverflow::Visible);
             return;
         }
-        "overflow-y-scroll" => {
+        "overflow-y-scroll" | "overflow-y-auto" => {
             props.overflow_y = Some(ByoOverflow::Scroll);
             return;
         }
@@ -849,50 +870,28 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
-    // Margin: mx-, my-, mt-, mr-, mb-, ml-, m-
-    if let Some(rest) = class.strip_prefix("mx-") {
-        if let Some(val) = spacing_scale(rest) {
-            let rect = ensure_rect(&mut props.margin);
-            rect.left = val;
-            rect.right = val;
+    // Margins and offsets, which can start with a `-`
+    let (name, sign) = match class.strip_prefix('-') {
+        Some(rest) => (rest, -1.0),
+        None => (class, 1.0),
+    };
+    if apply_position_class(props, name, sign) {
+        return;
+    }
+
+    // Both sizes: size-{value}
+    if let Some(rest) = class.strip_prefix("size-") {
+        if let Some(val) = sizing_scale(rest, false) {
+            props.width = Some(ByoVal(val));
+            props.height = Some(ByoVal(val));
         }
         return;
     }
-    if let Some(rest) = class.strip_prefix("my-") {
-        if let Some(val) = spacing_scale(rest) {
-            let rect = ensure_rect(&mut props.margin);
-            rect.top = val;
-            rect.bottom = val;
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("mt-") {
-        if let Some(val) = spacing_scale(rest) {
-            ensure_rect(&mut props.margin).top = val;
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("mr-") {
-        if let Some(val) = spacing_scale(rest) {
-            ensure_rect(&mut props.margin).right = val;
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("mb-") {
-        if let Some(val) = spacing_scale(rest) {
-            ensure_rect(&mut props.margin).bottom = val;
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("ml-") {
-        if let Some(val) = spacing_scale(rest) {
-            ensure_rect(&mut props.margin).left = val;
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("m-") {
-        if let Some(val) = spacing_scale(rest) {
-            props.margin = Some(ByoRect(UiRect::all(val)));
+
+    // Flex basis: basis-{value}
+    if let Some(rest) = class.strip_prefix("basis-") {
+        if let Some(val) = sizing_scale(rest, false) {
+            props.flex_basis = Some(ByoVal(val));
         }
         return;
     }
@@ -905,78 +904,66 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
-    // Border radius: rounded-{corner}-{size} and rounded-{size}
+    // Border radius: rounded-{side or corner}-{size} and rounded-{size}
     if let Some(rest) = class.strip_prefix("rounded-") {
-        // Per-corner: rounded-tl-, rounded-tr-, rounded-bl-, rounded-br-
-        if let Some(suffix) = rest.strip_prefix("tl-") {
-            if let Some(val) = rounded_size(suffix) {
-                ensure_border_radius(&mut props.border_radius).top_left = val;
+        let (corners, size) = rest.split_once('-').unwrap_or((rest, ""));
+        // Top left, top right, bottom right, bottom left
+        let (which, size) = match corners {
+            "tl" => ([true, false, false, false], size),
+            "tr" => ([false, true, false, false], size),
+            "br" => ([false, false, true, false], size),
+            "bl" => ([false, false, false, true], size),
+            "t" => ([true, true, false, false], size),
+            "r" => ([false, true, true, false], size),
+            "b" => ([false, false, true, true], size),
+            "l" => ([true, false, false, true], size),
+            _ => ([true; 4], rest),
+        };
+        if let Some(val) = rounded_size(size) {
+            let radius = ensure_border_radius(&mut props.border_radius);
+            let corners = [
+                &mut radius.top_left,
+                &mut radius.top_right,
+                &mut radius.bottom_right,
+                &mut radius.bottom_left,
+            ];
+            for (corner, _) in corners.into_iter().zip(which).filter(|(_, w)| *w) {
+                *corner = val;
             }
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("tr-") {
-            if let Some(val) = rounded_size(suffix) {
-                ensure_border_radius(&mut props.border_radius).top_right = val;
-            }
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("bl-") {
-            if let Some(val) = rounded_size(suffix) {
-                ensure_border_radius(&mut props.border_radius).bottom_left = val;
-            }
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("br-") {
-            if let Some(val) = rounded_size(suffix) {
-                ensure_border_radius(&mut props.border_radius).bottom_right = val;
-            }
-            return;
-        }
-        // All corners: rounded-{size}
-        if let Some(val) = rounded_size(rest) {
-            props.border_radius = Some(ByoBorderRadius(BorderRadius::all(val)));
         }
         return;
     }
 
-    // Border width (must come after border-color checks):
-    // border-t-{n}, border-r-{n}, border-b-{n}, border-l-{n}, border-{n}
+    // Border width: border-{side}, border-{side}-{n}, border-{n}
     // and border-{color}-{shade}[/{opacity}]
     if let Some(rest) = class.strip_prefix("border-") {
-        // Directional border widths
-        if let Some(suffix) = rest.strip_prefix("t-")
-            && let Some(n) = parse_f32(suffix)
-        {
-            ensure_rect(&mut props.border_width).top = Val::Px(n);
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("r-")
-            && let Some(n) = parse_f32(suffix)
-        {
-            ensure_rect(&mut props.border_width).right = Val::Px(n);
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("b-")
-            && let Some(n) = parse_f32(suffix)
-        {
-            ensure_rect(&mut props.border_width).bottom = Val::Px(n);
-            return;
-        }
-        if let Some(suffix) = rest.strip_prefix("l-")
-            && let Some(n) = parse_f32(suffix)
-        {
-            ensure_rect(&mut props.border_width).left = Val::Px(n);
-            return;
-        }
-
-        // Border width shorthand: border-0, border-2, border-4, border-8
-        if let Some(n) = parse_f32(rest) {
-            props.border_width = Some(ByoRect(UiRect::all(Val::Px(n))));
-            return;
-        }
-
-        // Border color: border-{color}-{shade}[/{opacity}]
-        if let Some(color) = parse_color_class(rest) {
+        let width = |s: &str| match s.strip_prefix('[').and_then(|s| s.strip_suffix(']')) {
+            Some(inner) => parse_val(inner),
+            None => parse_f32(s).map(Val::Px),
+        };
+        let (side, size) = rest.split_once('-').unwrap_or((rest, "1"));
+        // Top, right, bottom, left
+        let (which, size) = match side {
+            "t" => ([true, false, false, false], size),
+            "r" => ([false, true, false, false], size),
+            "b" => ([false, false, true, false], size),
+            "l" => ([false, false, false, true], size),
+            "x" => ([false, true, false, true], size),
+            "y" => ([true, false, true, false], size),
+            _ => ([true; 4], rest),
+        };
+        if let Some(val) = width(size) {
+            let border = ensure_rect(&mut props.border_width);
+            let sides = [
+                &mut border.top,
+                &mut border.right,
+                &mut border.bottom,
+                &mut border.left,
+            ];
+            for (side, _) in sides.into_iter().zip(which).filter(|(_, w)| *w) {
+                *side = val;
+            }
+        } else if let Some(color) = parse_color_class(rest) {
             props.border_color = Some(ByoColor(color));
         }
         return;
@@ -1001,40 +988,6 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
-    // Position offsets: top-, right-, bottom-, left-
-    if let Some(rest) = class.strip_prefix("top-") {
-        if let Some(val) = spacing_scale(rest) {
-            props.top = Some(ByoVal(val));
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("right-") {
-        if let Some(val) = spacing_scale(rest) {
-            props.right = Some(ByoVal(val));
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("bottom-") {
-        if let Some(val) = spacing_scale(rest) {
-            props.bottom = Some(ByoVal(val));
-        }
-        return;
-    }
-    if let Some(rest) = class.strip_prefix("left-") {
-        if let Some(val) = spacing_scale(rest) {
-            props.left = Some(ByoVal(val));
-        }
-        return;
-    }
-
-    // Order: order-{n}
-    if let Some(rest) = class.strip_prefix("order-")
-        && let Ok(n) = rest.parse::<i32>()
-    {
-        props.order = Some(n);
-        return;
-    }
-
     // Transition classes
     apply_transition_class(
         class,
@@ -1056,6 +1009,107 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     );
 
     // Unknown classes — silently ignored
+}
+
+/// Parse classes for margins, offsets and `order`. Returns whether it is one.
+fn apply_position_class(props: &mut ViewProps, class: &str, sign: f32) -> bool {
+    let Some((name, value)) = class.split_once('-') else {
+        return false;
+    };
+    // inset-x-4 and inset-y-4
+    let (name, value) = match (name, value.split_once('-')) {
+        ("inset", Some((axis @ ("x" | "y"), value))) => (axis, value),
+        _ => (name, value),
+    };
+    if name == "order" {
+        props.order = parse_order(value, sign).or(props.order.take());
+        return true;
+    }
+    let offset = signed_spacing(value, sign);
+
+    // Top, right, bottom, left
+    let margins = match name {
+        "m" => [true; 4],
+        "mx" => [false, true, false, true],
+        "my" => [true, false, true, false],
+        "mt" => [true, false, false, false],
+        "mr" => [false, true, false, false],
+        "mb" => [false, false, true, false],
+        "ml" => [false, false, false, true],
+        _ => [false; 4],
+    };
+    let offsets = match name {
+        "inset" => [true; 4],
+        "x" if class.starts_with("inset") => [false, true, false, true],
+        "y" if class.starts_with("inset") => [true, false, true, false],
+        "top" => [true, false, false, false],
+        "right" => [false, true, false, false],
+        "bottom" => [false, false, true, false],
+        "left" => [false, false, false, true],
+        _ => [false; 4],
+    };
+    if margins != [false; 4] {
+        if let Some(val) = offset {
+            let margin = ensure_rect(&mut props.margin);
+            let sides = [
+                &mut margin.top,
+                &mut margin.right,
+                &mut margin.bottom,
+                &mut margin.left,
+            ];
+            for (side, _) in sides.into_iter().zip(margins).filter(|(_, w)| *w) {
+                *side = val;
+            }
+        }
+        return true;
+    }
+    if offsets != [false; 4] {
+        if let Some(val) = offset {
+            let sides = [
+                &mut props.top,
+                &mut props.right,
+                &mut props.bottom,
+                &mut props.left,
+            ];
+            for (side, _) in sides.into_iter().zip(offsets).filter(|(_, w)| *w) {
+                *side = Some(ByoVal(val));
+            }
+        }
+        return true;
+    }
+    false
+}
+
+/// The value of an `order-{value}` class.
+fn parse_order(value: &str, sign: f32) -> Option<i32> {
+    match value {
+        "first" => Some(-9999),
+        "last" => Some(9999),
+        "none" => Some(0),
+        _ => {
+            let value = value
+                .strip_prefix('[')
+                .and_then(|v| v.strip_suffix(']'))
+                .unwrap_or(value);
+            let n = value.parse::<i32>().ok()?;
+            Some(if sign < 0.0 { n.saturating_neg() } else { n })
+        }
+    }
+}
+
+/// The order that classes give an object among its siblings.
+pub fn class_order(class: &str) -> Option<i32> {
+    let mut order = None;
+    for class in class.split_whitespace() {
+        let (class, sign) = match class.strip_prefix('-') {
+            Some(rest) => (rest, -1.0),
+            None => (class, 1.0),
+        };
+        if let Some(value) = class.strip_prefix("order-") {
+            order = parse_order(value, sign).or(order);
+        }
+    }
+    order
 }
 
 // ---------------------------------------------------------------------------
@@ -1202,6 +1256,14 @@ pub struct TransformStyle {
     // PBR: enum
     pub alpha_mode: Option<ByoAlphaMode>,
     pub cull_mode: Option<ByoCullMode>,
+}
+
+impl TransformStyle {
+    pub fn from_class(class: Option<&str>) -> Self {
+        let mut style = Self::default();
+        apply_transform_classes(&mut style, class.unwrap_or_default());
+        style
+    }
 }
 
 /// Apply transform + PBR shorthand classes for windows and layers.
@@ -2203,6 +2265,79 @@ mod tests {
         assert_eq!(p.padding.unwrap().0, UiRect::all(Val::Px(16.0)));
         assert_eq!(p.gap.unwrap().0, Val::Px(8.0));
         assert_eq!(p.border_radius.unwrap().0, BorderRadius::all(Val::Px(8.0)));
+    }
+
+    #[test]
+    fn auto_and_negative_margins() {
+        let margin = |class: &str| props_from(class).margin.unwrap().0;
+        assert_eq!(margin("mx-auto").left, Val::Auto);
+        assert_eq!(margin("mx-auto").top, Val::ZERO);
+        assert_eq!(margin("-mt-4").top, Val::Px(-16.0));
+        assert_eq!(margin("m-2 ml-[3px]").left, Val::Px(3.0));
+        assert_eq!(margin("m-2 ml-[3px]").right, Val::Px(8.0));
+    }
+
+    #[test]
+    fn insets() {
+        let p = props_from("inset-0 -left-2 inset-y-4");
+        assert_eq!(p.right.unwrap().0, Val::Px(0.0));
+        assert_eq!(p.left.unwrap().0, Val::Px(-8.0));
+        assert_eq!(p.top.unwrap().0, Val::Px(16.0));
+        assert_eq!(p.bottom.unwrap().0, Val::Px(16.0));
+        assert_eq!(props_from("top-1/2").top.unwrap().0, Val::Percent(50.0));
+        assert_eq!(props_from("-top-full").top.unwrap().0, Val::Percent(-100.0));
+    }
+
+    #[test]
+    fn sides_of_borders() {
+        let border = |class: &str| props_from(class).border_width.unwrap().0;
+        assert_eq!(border("border-t").top, Val::Px(1.0));
+        assert_eq!(border("border-t").left, Val::ZERO);
+        assert_eq!(
+            border("border border-b-0"),
+            UiRect {
+                bottom: Val::ZERO,
+                ..UiRect::all(Val::Px(1.0))
+            }
+        );
+        assert_eq!(border("border-x-2"), UiRect::horizontal(Val::Px(2.0)));
+        assert_eq!(border("border-[3px]"), UiRect::all(Val::Px(3.0)));
+
+        let radius = |class: &str| props_from(class).border_radius.unwrap().0;
+        assert_eq!(radius("rounded-t-lg"), BorderRadius::top(Val::Px(8.0)));
+        assert_eq!(radius("rounded-l"), BorderRadius::left(Val::Px(4.0)));
+        assert_eq!(radius("rounded-tl").top_left, Val::Px(4.0));
+        assert_eq!(radius("rounded-[5px]"), BorderRadius::all(Val::Px(5.0)));
+    }
+
+    #[test]
+    fn sizes() {
+        let p = props_from("size-4 basis-1/2");
+        assert_eq!(p.width.unwrap().0, Val::Px(16.0));
+        assert_eq!(p.height.unwrap().0, Val::Px(16.0));
+        assert_eq!(p.flex_basis.unwrap().0, Val::Percent(50.0));
+        assert_eq!(props_from("w-13").width.unwrap().0, Val::Px(52.0));
+        assert_eq!(props_from("w-[2rem]").width.unwrap().0, Val::Px(32.0));
+        assert_eq!(props_from("w-full w-max").width.unwrap().0, Val::Auto);
+        assert_eq!(props_from("max-w-md").max_width.unwrap().0, Val::Px(448.0));
+        assert_eq!(props_from("max-w-none").max_width.unwrap().0, Val::Auto);
+        assert!(props_from("w-NaN w-inf w-. w-md2").width.is_none());
+    }
+
+    #[test]
+    fn orders() {
+        assert_eq!(class_order("flex -order-2 p-4"), Some(-2));
+        assert_eq!(class_order("order-2 order-last"), Some(9999));
+        assert_eq!(class_order("border-2"), None);
+        assert_eq!(props_from("order-3").order, Some(3));
+    }
+
+    #[test]
+    fn arbitrary_text() {
+        let p = text_props_from("text-[14px] text-[#ff0000] leading-tight");
+        assert_eq!(p.font_size, Some(14.0));
+        assert_eq!(p.color.unwrap().0, Color::srgb_u8(255, 0, 0));
+        assert_eq!(p.line_height, Some(1.25));
     }
 
     #[test]

@@ -44,6 +44,8 @@ impl Dimensions for TermSize {
 struct CachedRun {
     cell_entity: Entity,
     text_entity: Entity,
+    col: usize,
+    cells: usize,
     text: String,
     fg: AnsiColor,
     bg: AnsiColor,
@@ -55,9 +57,42 @@ struct CachedRow {
     runs: Vec<CachedRun>,
 }
 
+/// A cell of the grid, as far as drawing it goes.
+#[derive(Clone, Copy)]
+struct GridCell<'a> {
+    c: char,
+    /// Characters that combine with `c`.
+    combining: &'a [char],
+    fg: AnsiColor,
+    bg: AnsiColor,
+    /// Whether it also takes the next cell.
+    wide: bool,
+}
+
+/// Size of a tty's cells in logical pixels.
+#[derive(Component, Debug, Clone, Copy, PartialEq)]
+pub struct CellSize(pub Vec2);
+
+impl Default for CellSize {
+    fn default() -> Self {
+        Self(Vec2::new(8.4, 16.8))
+    }
+}
+
+/// What a tty's text is drawn with.
+#[derive(Debug, Clone, Default, PartialEq)]
+struct TtyFont {
+    size: f32,
+    handle: Option<Handle<Font>>,
+    cell: Vec2,
+}
+
 /// A freshly-built run with pre-resolved Bevy colors.
 struct NewRun {
     text: String,
+    /// Where it starts, and how many columns it takes.
+    col: usize,
+    cells: usize,
     fg_ansi: AnsiColor,
     bg_ansi: AnsiColor,
     fg_color: Color,
@@ -70,6 +105,7 @@ struct NewRun {
 
 /// VTE processor + terminal state, stored as a Bevy component.
 #[derive(Component)]
+#[require(CellSize)]
 pub struct TtyState {
     term: Term<VoidListener>,
     processor: alacritty_terminal::vte::ansi::Processor,
@@ -78,9 +114,9 @@ pub struct TtyState {
     dirty: bool,
     /// Cached row/run entities for incremental reconciliation.
     rendered: Vec<CachedRow>,
-    /// Line height used for the cached rows (triggers rebuild if changed).
-    rendered_line_h: f32,
-    /// Set by resize() to force a full rebuild on next reconcile.
+    scrollback: usize,
+    font: TtyFont,
+    /// Set by resize() and font changes to force a full rebuild on next reconcile.
     force_rebuild: bool,
 }
 
@@ -111,7 +147,8 @@ impl TtyState {
             rows,
             dirty: true, // render on first frame
             rendered: Vec::new(),
-            rendered_line_h: 0.0,
+            scrollback,
+            font: TtyFont::default(),
             force_rebuild: false,
         }
     }
@@ -145,6 +182,23 @@ impl TtyState {
         self.dirty = true;
     }
 
+    #[cfg(test)]
+    pub fn size(&self) -> (usize, usize) {
+        (self.cols, self.rows)
+    }
+
+    /// Change how many lines are kept that scrolled out of view.
+    fn set_scrollback(&mut self, scrollback: usize) {
+        let scrollback = scrollback.min(MAX_SCROLLBACK);
+        if scrollback != self.scrollback {
+            self.scrollback = scrollback;
+            self.term.set_options(TermConfig {
+                scrolling_history: scrollback,
+                ..TermConfig::default()
+            });
+        }
+    }
+
     /// Read the current cursor position as (column, row).
     pub fn cursor_point(&self) -> (usize, usize) {
         let content = self.term.renderable_content();
@@ -172,65 +226,16 @@ impl TtyState {
 // Systems
 // ---------------------------------------------------------------------------
 
-/// PostUpdate system: calculates terminal grid size from layout dimensions.
-///
-/// If the tty has fixed `cols`/`rows` (via wire prop or class), those are used directly.
-/// Otherwise, dimensions are auto-calculated from the container's computed size and font metrics.
-pub fn resize_tty(
-    mut ttys: Query<(&ComputedNode, &TtyProps, &mut TtyState), Changed<ComputedNode>>,
-) {
-    for (computed, props, mut state) in &mut ttys {
-        let resolved = crate::style::resolve_tty_props(props);
-
-        let cols = if let Some(c) = resolved.cols {
-            c as usize
-        } else {
-            let sf = computed.inverse_scale_factor;
-            let logical_w = computed.size.x * sf;
-            let char_w = resolved.font_size * 0.5;
-            (logical_w / char_w).floor().max(1.0) as usize
-        };
-
-        let rows = if let Some(r) = resolved.rows {
-            r as usize
-        } else {
-            let sf = computed.inverse_scale_factor;
-            let logical_h = computed.size.y * sf;
-            let char_h = resolved.font_size * 1.2;
-            (logical_h / char_h).floor().max(1.0) as usize
-        };
-
-        state.resize(cols, rows);
-    }
-}
-
-/// PostUpdate system: incrementally reconciles text children for dirty TTY entities.
-///
-/// Reuses existing row/run entities when possible — only updates `Text`, `TextColor`,
-/// and `BackgroundColor` in place. Spawns/despawns entities only when the row count
-/// or run structure within a row actually changes.
-#[allow(clippy::too_many_arguments)]
-pub fn reconcile_tty(
-    mut commands: Commands,
-    mut ttys: Query<(Entity, &mut TtyState, &TtyProps), With<ByoTty>>,
-    mut texts: Query<&mut Text, Without<ByoTty>>,
-    mut text_colors: Query<&mut TextColor, Without<ByoTty>>,
-    mut bg_colors: Query<&mut BackgroundColor, Without<ByoTty>>,
-    mut redraw: MessageWriter<RequestRedraw>,
+/// PostUpdate system: resolves the font of each tty, which gives the size of its
+/// cells. Fonts load in the background, so that can change by itself.
+pub fn update_tty_fonts(
+    mut ttys: Query<(&TtyProps, &mut TtyState, &mut CellSize)>,
     mut font_store: ResMut<crate::font::FontStore>,
+    fonts: Res<Assets<Font>>,
     asset_server: Res<AssetServer>,
 ) {
-    let default_bg = AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Background);
-
-    for (entity, mut state, props) in &mut ttys {
-        if !state.dirty {
-            continue;
-        }
-        state.dirty = false;
-
+    for (props, mut state, mut cell_size) in &mut ttys {
         let resolved = crate::style::resolve_tty_props(props);
-        let font_size = resolved.font_size;
-        let line_h = font_size * 1.2;
 
         // Resolve tty font (default: ui-monospace / Fira Mono)
         let family_spec = resolved.font_family.as_deref().and_then(|spec| {
@@ -239,7 +244,7 @@ pub fn reconcile_tty(
                 .or_else(|| font_store.resolve_font_family_list(spec))
         });
         let default = font_store.default_tty_family.clone();
-        let font_handle = font_store.resolve_font(
+        let handle = font_store.resolve_font(
             family_spec.as_deref(),
             400,
             crate::font::FontStyleRequest::Normal,
@@ -247,16 +252,92 @@ pub fn reconcile_tty(
             &default,
             &asset_server,
         );
+        let advance = handle
+            .as_ref()
+            .and_then(|h| font_store.digit_width(h, &fonts))
+            .unwrap_or(DEFAULT_ADVANCE);
+        let size = resolved.font_size;
+        let cell = Vec2::new(size * advance, size * 1.2);
+        let font = TtyFont { size, handle, cell };
+        if state.font != font {
+            state.font = font;
+            state.force_rebuild = true;
+            state.dirty = true;
+        }
+        if state.scrollback != (resolved.scrollback as usize).min(MAX_SCROLLBACK) {
+            state.set_scrollback(resolved.scrollback as usize);
+        }
+        cell_size.set_if_neq(CellSize(cell));
+    }
+}
 
-        // Check if a full rebuild is needed (resize or font-size change).
-        let need_rebuild = state.force_rebuild || (line_h - state.rendered_line_h).abs() > 0.01;
-        if need_rebuild {
+/// How wide the characters of most monospace fonts are, in em.
+const DEFAULT_ADVANCE: f32 = 0.6;
+
+/// PostUpdate system: calculates terminal grid size from layout dimensions.
+///
+/// If the tty has fixed `cols`/`rows` (via wire prop or class), those are used directly.
+/// Otherwise, dimensions are auto-calculated from the container's computed size and font metrics.
+#[allow(clippy::type_complexity)]
+pub fn resize_tty(
+    mut ttys: Query<
+        (&ComputedNode, &TtyProps, &CellSize, &mut TtyState),
+        Or<(Changed<ComputedNode>, Changed<TtyProps>, Changed<CellSize>)>,
+    >,
+) {
+    for (computed, props, CellSize(cell), mut state) in &mut ttys {
+        let resolved = crate::style::resolve_tty_props(props);
+        // Without borders and padding
+        let space = computed.content_box().size() * computed.inverse_scale_factor;
+        // A bit more, so that a size that was made for a number of cells fits it.
+        let fitting = |space: f32, cell: f32| (space / cell + 0.01).floor().max(1.0) as usize;
+
+        let cols = match resolved.cols {
+            Some(cols) => cols as usize,
+            None => fitting(space.x, cell.x),
+        };
+        let rows = match resolved.rows {
+            Some(rows) => rows as usize,
+            None => fitting(space.y, cell.y),
+        };
+        // Before its first layout it has no size.
+        if computed.size() == Vec2::ZERO && (resolved.cols.is_none() || resolved.rows.is_none()) {
+            continue;
+        }
+        if (cols, rows) != (state.cols, state.rows) {
+            state.resize(cols, rows);
+        }
+    }
+}
+
+/// PostUpdate system: incrementally reconciles text children for dirty TTY entities.
+///
+/// Reuses existing row/run entities when possible — only updates `Text`, `TextColor`,
+/// and `BackgroundColor` in place. Spawns/despawns entities only when the row count
+/// or run structure within a row actually changes.
+pub fn reconcile_tty(
+    mut commands: Commands,
+    mut ttys: Query<(Entity, &mut TtyState), With<ByoTty>>,
+    mut texts: Query<&mut Text, Without<ByoTty>>,
+    mut text_colors: Query<&mut TextColor, Without<ByoTty>>,
+    mut cells: Query<(&mut Node, &mut BackgroundColor), Without<ByoTty>>,
+    mut redraw: MessageWriter<RequestRedraw>,
+) {
+    let default_bg = AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Background);
+
+    for (entity, mut state) in &mut ttys {
+        if !state.dirty {
+            continue;
+        }
+        state.dirty = false;
+        let font = state.font.clone();
+
+        if state.force_rebuild {
             for row in state.rendered.drain(..) {
                 commands.entity(row.entity).despawn();
             }
             state.force_rebuild = false;
         }
-        state.rendered_line_h = line_h;
 
         // Phase 1: build new row/run data from the terminal grid.
         // This borrows `state.term` via `renderable_content()`, so we collect
@@ -268,17 +349,14 @@ pub fn reconcile_tty(
             let num_rows = state.rows;
 
             // Collect cells into rows.
-            let mut rows: Vec<Vec<(char, AnsiColor, AnsiColor)>> = vec![
-                vec![
-                    (
-                        ' ',
-                        AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Foreground),
-                        default_bg,
-                    );
-                    num_cols
-                ];
-                num_rows
-            ];
+            let blank = GridCell {
+                c: ' ',
+                combining: &[],
+                fg: AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Foreground),
+                bg: default_bg,
+                wide: false,
+            };
+            let mut rows = vec![vec![blank; num_cols]; num_rows];
 
             for cell in content.display_iter {
                 let point = cell.point;
@@ -294,7 +372,14 @@ pub fn reconcile_tty(
                     } else {
                         (cell.fg, cell.bg)
                     };
-                    rows[row][col] = (cell.c, fg, bg);
+                    rows[row][col] = GridCell {
+                        // Tabs are in the grid so that they can be copied.
+                        c: if cell.c.is_control() { ' ' } else { cell.c },
+                        combining: cell.zerowidth().unwrap_or_default(),
+                        fg,
+                        bg,
+                        wide: flags.contains(CellFlags::WIDE_CHAR),
+                    };
                 }
             }
 
@@ -327,12 +412,17 @@ pub fn reconcile_tty(
                         }
                         state.rendered[i].runs[j].fg = new_r.fg_ansi;
                     }
-                    if state.rendered[i].runs[j].bg != new_r.bg_ansi {
-                        if let Ok(mut bc) = bg_colors.get_mut(cell_entity) {
-                            *bc = BackgroundColor(new_r.bg_color);
-                        }
-                        state.rendered[i].runs[j].bg = new_r.bg_ansi;
+                    let old = &mut state.rendered[i].runs[j];
+                    let moved = (old.col, old.cells) != (new_r.col, new_r.cells);
+                    if (old.bg != new_r.bg_ansi || moved)
+                        && let Ok((mut node, mut background)) = cells.get_mut(cell_entity)
+                    {
+                        *background = BackgroundColor(new_r.bg_color);
+                        *node = run_node(new_r, font.cell);
                     }
+                    old.bg = new_r.bg_ansi;
+                    old.col = new_r.col;
+                    old.cells = new_r.cells;
                 }
             } else {
                 // Different run count — rebuild this row's children.
@@ -340,27 +430,14 @@ pub fn reconcile_tty(
                 for old_run in &state.rendered[i].runs {
                     commands.entity(old_run.cell_entity).despawn();
                 }
-                state.rendered[i].runs = spawn_runs(
-                    &mut commands,
-                    row_entity,
-                    new_runs,
-                    font_size,
-                    line_h,
-                    font_handle.as_ref(),
-                );
+                state.rendered[i].runs = spawn_runs(&mut commands, row_entity, new_runs, &font);
             }
         }
 
         // Spawn new rows beyond old count.
         for new_runs in new_rows.iter().skip(old_count) {
-            let cached = spawn_full_row(
-                &mut commands,
-                entity,
-                new_runs,
-                font_size,
-                line_h,
-                font_handle.as_ref(),
-            );
+            let cols = state.cols;
+            let cached = spawn_full_row(&mut commands, entity, new_runs, cols, &font);
             state.rendered.push(cached);
         }
 
@@ -379,7 +456,7 @@ pub fn reconcile_tty(
 
 /// Build runs for all rows, pre-resolving AnsiColor → Bevy Color.
 fn build_all_runs(
-    rows: &[Vec<(char, AnsiColor, AnsiColor)>],
+    rows: &[Vec<GridCell>],
     colors: &alacritty_terminal::term::color::Colors,
     default_bg: &AnsiColor,
 ) -> Vec<Vec<NewRun>> {
@@ -389,8 +466,11 @@ fn build_all_runs(
 }
 
 /// Group consecutive same-styled cells into runs, trimming trailing blanks.
+///
+/// Wide characters get a run of their own: they come from another font, whose
+/// characters needn't be exactly two cells wide. So what follows isn't moved.
 fn build_row_runs(
-    row: &[(char, AnsiColor, AnsiColor)],
+    row: &[GridCell],
     colors: &alacritty_terminal::term::color::Colors,
     default_bg: &AnsiColor,
 ) -> Vec<NewRun> {
@@ -398,17 +478,19 @@ fn build_row_runs(
     let mut start = 0;
 
     while start < row.len() {
-        let (_, fg, bg) = row[start];
-        let mut end = start + 1;
-        while end < row.len() {
-            let (_, fg2, bg2) = row[end];
-            if fg == fg2 && bg == bg2 {
-                end += 1;
-            } else {
-                break;
-            }
-        }
-        let text: String = row[start..end].iter().map(|(c, ..)| c).collect();
+        let GridCell { fg, bg, wide, .. } = row[start];
+        let cells = if wide {
+            2.min(row.len() - start)
+        } else {
+            let same = |c: &&GridCell| c.fg == fg && c.bg == bg && !c.wide;
+            row[start..].iter().take_while(same).count()
+        };
+        let end = start + cells;
+        let drawn = if wide { start + 1 } else { end };
+        let text: String = row[start..drawn]
+            .iter()
+            .flat_map(|cell| std::iter::once(&cell.c).chain(cell.combining))
+            .collect();
         let fg_color = ansi_color_to_bevy(fg, colors);
         let bg_color = if bg != *default_bg {
             ansi_color_to_bevy(bg, colors)
@@ -417,6 +499,8 @@ fn build_row_runs(
         };
         runs.push(NewRun {
             text,
+            col: start,
+            cells,
             fg_ansi: fg,
             bg_ansi: bg,
             fg_color,
@@ -442,33 +526,45 @@ fn build_row_runs(
 // ---------------------------------------------------------------------------
 
 /// Spawn a complete row entity with its run children. Returns the cache entry.
+///
+/// None of these can be hit by the pointer, only the tty itself.
 fn spawn_full_row(
     commands: &mut Commands,
     tty_entity: Entity,
     runs: &[NewRun],
-    font_size: f32,
-    line_h: f32,
-    font: Option<&Handle<Font>>,
+    cols: usize,
+    font: &TtyFont,
 ) -> CachedRow {
     let row_entity = commands
         .spawn((
             Node {
-                display: Display::Flex,
-                flex_direction: FlexDirection::Row,
-                flex_wrap: FlexWrap::NoWrap,
-                height: Val::Px(line_h),
+                width: Val::Px(cols as f32 * font.cell.x),
+                height: Val::Px(font.cell.y),
+                flex_shrink: 0.0,
                 align_self: AlignSelf::FlexStart,
                 overflow: Overflow::clip(),
                 ..default()
             },
+            Pickable::IGNORE,
             ChildOf(tty_entity),
         ))
         .id();
 
-    let cached_runs = spawn_runs(commands, row_entity, runs, font_size, line_h, font);
+    let cached_runs = spawn_runs(commands, row_entity, runs, font);
     CachedRow {
         entity: row_entity,
         runs: cached_runs,
+    }
+}
+
+/// The node of a run: exactly the cells that it takes.
+fn run_node(run: &NewRun, cell: Vec2) -> Node {
+    Node {
+        position_type: PositionType::Absolute,
+        left: Val::Px(run.col as f32 * cell.x),
+        width: Val::Px(run.cells as f32 * cell.x),
+        height: Val::Px(cell.y),
+        ..default()
     }
 }
 
@@ -477,30 +573,25 @@ fn spawn_runs(
     commands: &mut Commands,
     row_entity: Entity,
     runs: &[NewRun],
-    font_size: f32,
-    line_h: f32,
-    font: Option<&Handle<Font>>,
+    font: &TtyFont,
 ) -> Vec<CachedRun> {
     runs.iter()
         .map(|run| {
             let cell_entity = commands
                 .spawn((
-                    Node {
-                        height: Val::Px(line_h),
-                        overflow: Overflow::clip(),
-                        ..default()
-                    },
+                    run_node(run, font.cell),
                     BackgroundColor(run.bg_color),
+                    Pickable::IGNORE,
                     ChildOf(row_entity),
                 ))
                 .id();
 
             let mut text_font = TextFont {
-                font_size,
+                font_size: font.size,
                 ..default()
             };
-            if let Some(f) = font {
-                text_font.font = f.clone();
+            if let Some(handle) = &font.handle {
+                text_font.font = handle.clone();
             }
 
             let text_entity = commands
@@ -508,6 +599,9 @@ fn spawn_runs(
                     Text::new(&run.text),
                     text_font,
                     TextColor(run.fg_color),
+                    // Rounding must not make the end of a run wrap.
+                    TextLayout::new_with_no_wrap(),
+                    Pickable::IGNORE,
                     ChildOf(cell_entity),
                 ))
                 .id();
@@ -515,6 +609,8 @@ fn spawn_runs(
             CachedRun {
                 cell_entity,
                 text_entity,
+                col: run.col,
+                cells: run.cells,
                 text: run.text.clone(),
                 fg: run.fg_ansi,
                 bg: run.bg_ansi,
@@ -530,7 +626,11 @@ fn spawn_runs(
 /// Spawn the implicit root tty entity — the default passthrough target.
 /// Absolutely positioned and transparent so normal views show through it.
 pub fn setup_root_tty(mut commands: Commands, mut id_map: ResMut<IdMap>) {
-    let tty_props = TtyProps::default();
+    // It also starts with a class, because its style is derived from that.
+    let tty_props = TtyProps {
+        class: Some("absolute".into()),
+        ..default()
+    };
     let resolved = crate::style::resolve_tty_props(&tty_props);
     let state = TtyState::new(80, 24, resolved.scrollback as usize);
     let entity = commands
@@ -540,15 +640,11 @@ pub fn setup_root_tty(mut commands: Commands, mut id_map: ResMut<IdMap>) {
             tty_props,
             state,
             crate::kitty_gfx::placement::TtyPlacements::default(),
-            Node {
-                position_type: PositionType::Absolute,
-                width: Val::Percent(100.0),
-                height: Val::Percent(100.0),
-                overflow: Overflow::clip(),
-                flex_direction: FlexDirection::Column,
-                align_items: AlignItems::Start,
-                ..default()
-            },
+            Node::default(),
+            BackgroundColor::default(),
+            BorderColor::default(),
+            BoxShadow::default(),
+            crate::transition::state::ActiveTransitions::default(),
             GlobalZIndex(i32::MIN),
         ))
         .id();
@@ -707,9 +803,16 @@ mod tests {
 
     /// Build runs from a manually-constructed row using a fresh terminal palette.
     fn test_runs(row: &[(char, AnsiColor, AnsiColor)]) -> Vec<NewRun> {
+        let row = row.iter().map(|&(c, fg, bg)| GridCell {
+            c,
+            combining: &[],
+            fg,
+            bg,
+            wide: false,
+        });
         let state = make_state(10, 1);
         let content = state.term.renderable_content();
-        build_row_runs(row, content.colors, &BG)
+        build_row_runs(&row.collect::<Vec<_>>(), content.colors, &BG)
     }
 
     // -----------------------------------------------------------------------
