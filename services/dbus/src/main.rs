@@ -1,6 +1,7 @@
 //! Programs that use D-Bus tell the desktop things in ways that all desktops know. This turns
 //! them into the objects of `../DESKTOP.md`. See `DBUS.md`.
 
+mod apps;
 mod files;
 mod gtk;
 mod markup;
@@ -125,7 +126,10 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             tracing::warn!("can't look for media players: {e}");
         }
     });
-    out.batch(|em| em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"]));
+    out.batch(|em| {
+        em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"])?;
+        em.upsert("app-bus", apps::ID, &[])
+    });
 
     let closed = connection.closed();
     tokio::pin!(closed);
@@ -172,6 +176,15 @@ async fn run(connection: Connection) -> zbus::Result<()> {
                     _ => players.event(&target, event),
                 }
             }
+            Command::Request {
+                kind, seq, props, ..
+            } => match kind.as_str() {
+                "tell-app" => apps::request(out.clone(), connection.clone(), seq, props),
+                kind => {
+                    let error = [Prop::val("error", "unhandled")];
+                    out.batch(|em| em.response(kind, seq, &error));
+                }
+            },
             Command::Upsert { kind, id, props } if kind == "appearance" => {
                 settings.change(&connection, &id, Some(&props), false).await;
             }

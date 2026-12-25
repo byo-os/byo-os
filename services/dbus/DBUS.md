@@ -21,6 +21,7 @@ one of these things, it leaves it to that one.
 | `com.canonical.dbusmenu`         | `menu`, `menu-item`        | `src/menu.rs`               |
 | `com.canonical.AppMenu.Registrar`, `org.gtk.Menus` | `menu` with a `window` | `src/windows.rs`, `src/gtk.rs` |
 | `org.gtk.Actions`                | `app-actions`              | `src/gtk.rs`                |
+| `org.freedesktop.Application`    | `app-bus`                  | `src/apps.rs`               |
 | `org.mpris.MediaPlayer2.*`       | `media-player`             | `src/players.rs`            |
 | `org.freedesktop.impl.portal.Settings` | `appearance`, which it observes | `src/settings.rs`  |
 | `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
@@ -66,3 +67,17 @@ Apps with GTK say what they can do even if they have no menu bar. Others can use
 - Very old tray icons of X11 apps, with XEmbed
 - Sounds, links and inline replies in notifications
 - Icons of menu items, and pictures of songs that are on the web
+
+## Apps that run
+
+Apps with `DBusActivatable=true` in their `.desktop` file can be told to open something instead of
+being started again. [`byo-apps`](../apps/APPS.md#one-app-however-many-processes) asks for it:
+
+```
++app-bus apps
+?tell-app 0 dbus:apps name=org.gnome.TextEditor urls="file:///home/ana/a.txt"
+?tell-app 1 dbus:apps name=org.gnome.TextEditor action=new-window
+.tell-app 1 error=not-running
+```
+
+With neither, the app is only activated. It is never started from here.
