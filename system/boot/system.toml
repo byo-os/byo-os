@@ -7,7 +7,7 @@ args = ["--fullscreen"]
 # Without it, one would see nothing. systemd starts everything anew then.
 essential = true
 
-# Has GTK and Qt apps look like the others
+# Has apps with GTK and Qt, and those in Wine, look like the others
 [[process]]
 name = "toolkits"
 command = "byo-toolkits"

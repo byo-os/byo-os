@@ -10,6 +10,7 @@ elsewhere:
 | libadwaita | its own CSS. It ignores themes, but reads `~/.config/gtk-4.0/gtk.css` | [`src/adwaita.css`](src/adwaita.css) |
 | Qt 5 and 6 | a style: a plugin in C++ that is loaded into the app | [`qt/style.cpp`](qt/style.cpp) |
 | Qt, for colors, fonts and icons | a platform theme, also a plugin | [`qt/theme.cpp`](qt/theme.cpp) |
+| Wine | a visual style of Windows: a file with bitmaps, and what they are for | [`src/wine.rs`](src/wine.rs) |
 
 Asking the controls daemon to draw each control isn't an option. A window can have hundreds, and
 the app has to know their size and draw them, with text of its own on top, before the next frame.
@@ -22,7 +23,8 @@ What is the same instead is what they are made of:
   So whoever changes one of them has to do it only in
   [`theme.rs`](../../system/compositor/src/style/theme.rs).
 - **What a control is made of**, such as a check mark in a box, is written down once in each
-  language. If a control gets a gradient, or a shadow, `gtk.css` and `style.cpp` need it, too.
+  language. If a control gets a gradient, or a shadow, `gtk.css`, `style.cpp` and `wine.rs` need it,
+  too.
 - **Fonts, icons and emoji** are the same files.
 
 ## When something changes
@@ -32,6 +34,38 @@ What is the same instead is what they are made of:
 - The plugins for Qt watch `$XDG_RUNTIME_DIR/byo-os/look.conf`.
 - Apps with libadwaita follow dark and light while they run, but see another accent color only when
   they start again.
+
+## Windows programs in Wine
+
+`byo-toolkits` makes a visual style out of the one that comes with Wine, so that it has all parts.
+Most of its bitmaps only get our colors. Buttons, check boxes, fields, scroll bars, sliders and so
+on are drawn anew, for just the DPI that the prefix has, so nothing is ever scaled.
+
+[`apply.exe`](wine/apply.c) then runs in the prefix and has Wine use it. It also sets:
+
+- `AppsUseLightTheme` and `SystemUsesLightTheme`, which are what newer Windows programs ask for,
+  directly or with functions such as `ShouldAppsUseDarkMode`, and the accent color
+- the fonts for `Segoe UI` and `MS Shell Dlg`, which is that of old dialogs
+- `LogPixels`: the DPI, from the scale of the screen and the size of text. `byo-wayland` says what it
+  is in an `x11-display` object, since Wine doesn't ask X11 for it.
+
+That happens for `~/.wine`, if there is one, when anything of it changes. Others have to be named:
+
+```sh
+byo-settings write wine prefixes -list "~/.wine" "/home/me/Games/prefix"
+byo-settings write wine prefixes ""        # none, so Wine stays as it is
+```
+
+What Wine 9, which this was tried with, can't do:
+
+- Programs that run already keep the colors of before, except for what they draw by themselves
+  after `WM_SETTINGCHANGE`. New ones are right.
+- It gives text on tabs no color if they have a theme, so it is black. While everything is dark, tabs
+  have none, and are drawn the old way with our colors.
+- Text of disabled items in menus has a white edge.
+- There is one DPI for all of a prefix. Programs that don't know about DPI stay small.
+
+`system/boot/install.sh` builds `apply.exe` if there is MinGW (`gcc-mingw-w64-x86-64`).
 
 ## What it says to others
 

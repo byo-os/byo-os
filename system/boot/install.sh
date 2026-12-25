@@ -43,6 +43,14 @@ for qt in 5 6; do
     echo "There is no Qt $qt to build for, so its apps look as they always do"
   fi
 done
+# What tells programs in Wine about it
+if command -v x86_64-w64-mingw32-gcc >/dev/null; then
+  mkdir -p "$root/usr/share/byo-os/wine"
+  x86_64-w64-mingw32-gcc -municode -mwindows -Os -s services/toolkits/wine/apply.c \
+    -o "$root/usr/share/byo-os/wine/apply.exe"
+else
+  echo "There is no MinGW, so programs in Wine look as they always do"
+fi
 
 # Other apps should have the same fonts, emoji and icons.
 mkdir -p "$root/usr/share/fonts" "$root/usr/share/icons" "$root/etc/fonts/conf.d"

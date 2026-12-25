@@ -717,10 +717,10 @@ anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `by
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
-### GTK and Qt
+### GTK, Qt and Wine
 
 `byo-toolkits` makes themes for them that look like our controls, with the colors, corners and
-sizes of the compositor's `theme` objects. If a control in `services/controls` gets something else
+sizes of the compositor's `theme` objects, and a visual style for Windows programs in Wine. If a control in `services/controls` gets something else
 than those, `services/toolkits` needs it, too. See [`services/toolkits/TOOLKITS.md`](services/toolkits/TOOLKITS.md).
 
 ### Settings

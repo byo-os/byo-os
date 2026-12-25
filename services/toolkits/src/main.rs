@@ -5,10 +5,12 @@
 
 mod gtk;
 mod qt;
+mod wine;
 
 use std::collections::BTreeMap;
 use std::io;
 use std::path::{Path, PathBuf};
+use std::sync::mpsc::Sender;
 
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
@@ -124,6 +126,44 @@ struct Toolkits {
     runtime: PathBuf,
     /// What was told: the name of the theme, and that of the icons
     told: (String, Option<String>, f64),
+    wine: Wine,
+}
+
+/// What Windows programs have to know as well
+struct Wine {
+    tasks: Sender<wine::Task>,
+    /// The setting with the folders, unless nobody has said yet what it is
+    prefixes: Option<String>,
+    /// Where Xwayland is, and how many dots per inch it has
+    x11: Option<(String, u32)>,
+    asked: Option<wine::Task>,
+}
+
+impl Wine {
+    fn new(tasks: Sender<wine::Task>) -> Self {
+        Self {
+            tasks,
+            prefixes: None,
+            x11: None,
+            asked: None,
+        }
+    }
+
+    fn update(&mut self, look: &Look) {
+        let (Some(prefixes), Some((display, dpi))) = (&self.prefixes, &self.x11) else {
+            return;
+        };
+        let task = wine::Task {
+            look: look.clone(),
+            display: display.clone(),
+            dpi: *dpi,
+            prefixes: wine::prefixes(prefixes),
+        };
+        if self.asked.as_ref() != Some(&task) {
+            self.asked = Some(task.clone());
+            let _ = self.tasks.send(task);
+        }
+    }
 }
 
 impl Toolkits {
@@ -142,7 +182,13 @@ impl Toolkits {
             environment.push(val("GDK_DEBUG", "portals"));
         }
         self.out.batch(|em| {
-            em.observe_many(&["theme", "appearance"])?;
+            em.observe_many(&["theme", "appearance", "x11-display"])?;
+            let prefixes = [
+                val("domain", "wine"),
+                val("key", "prefixes"),
+                val("default", "~/.wine"),
+            ];
+            em.upsert("setting", "prefixes", &prefixes)?;
             em.upsert("environment", "toolkits", &environment)
         });
     }
@@ -159,11 +205,27 @@ impl Toolkits {
                     let scale = byo_kit::props::number(&props, "text-scale");
                     self.text_scale = scale.unwrap_or(1.0).clamp(0.5, 3.0);
                 }
+                Command::Upsert { kind, props, .. } if kind == "x11-display" => {
+                    let dpi = byo_kit::props::number(&props, "dpi").unwrap_or(96.0) as u32;
+                    self.wine.x11 = get(&props, "name").map(|n| (n.to_owned(), dpi));
+                }
+                Command::Destroy { kind, .. } if kind == "x11-display" => self.wine.x11 = None,
+                Command::Event {
+                    kind, seq, props, ..
+                } => {
+                    let is_ours = kind.as_str() == "change";
+                    if is_ours {
+                        self.wine.prefixes = get(&props, "value").map(str::to_owned);
+                    }
+                    let handled = [val("handled", is_ours.to_string())];
+                    self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                }
                 _ => {}
             }
         }
         if self.look.is_complete() {
             self.show();
+            self.wine.update(&self.look);
         }
     }
 
@@ -218,6 +280,7 @@ fn main() {
         config,
         runtime: runtime.join("byo-os"),
         told: Default::default(),
+        wine: Wine::new(wine::start()),
     };
     toolkits.start();
     byo_kit::input::read(|commands| toolkits.update(commands));
@@ -231,6 +294,7 @@ mod tests {
     fn themes() {
         let folder = std::env::temp_dir().join(format!("byo-toolkits-{}", std::process::id()));
         let (out, take) = byo_kit::out::test_out();
+        let (tasks, asked) = std::sync::mpsc::channel();
         let mut toolkits = Toolkits {
             out,
             look: Look::default(),
@@ -241,6 +305,7 @@ mod tests {
             config: folder.join("config"),
             runtime: folder.join("run"),
             told: Default::default(),
+            wine: Wine::new(tasks),
         };
         let mut send = |text: &str| {
             toolkits.update(byo::parser::parse(text).unwrap());
@@ -274,6 +339,14 @@ mod tests {
         assert!(out.contains("gtk-theme=BYO-1 icon-theme=breeze"), "{out}");
         let look = std::fs::read_to_string(folder.join("run").join(qt::FILE)).unwrap();
         assert!(look.contains("icon-theme=breeze\n") && look.contains("surface=#fafafa\n"));
+
+        let out = send("+x11-display w:x11 name=:1 dpi=192 !change 0 prefixes value=/none");
+        assert!(out.contains("!ack change 0 handled=true"), "{out}");
+        let task = asked.try_recv().unwrap();
+        assert_eq!((task.display.as_str(), task.dpi), (":1", 192));
+        assert!(task.look.is_light && task.prefixes.is_empty());
+        send("+x11-display w:x11 name=:1 dpi=192");
+        assert!(asked.try_recv().is_err(), "it was the same");
 
         let own = folder.join("config/gtk-4.0/gtk.css");
         assert!(std::fs::read_to_string(&own).unwrap().contains("@import"));
