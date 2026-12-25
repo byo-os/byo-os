@@ -32,8 +32,9 @@ pub const SEAT: &str = "seat";
 pub const KEYBOARD: &str = "keyboard";
 pub const POINTER: &str = "pointer";
 
-/// How long an update can take longer to deliver more than one key.
-const PATIENCE: Duration = Duration::from_millis(3);
+/// How long an update can take longer to deliver more than one key: a quarter of what the
+/// last one took, within these limits.
+const PATIENCE: [Duration; 2] = [Duration::from_millis(3), Duration::from_millis(50)];
 
 /// Props of what belongs to a seat: a `keyboard`, `pointer` or `ime`.
 #[derive(Component, Debug, Default, Clone, FromProps)]
@@ -763,7 +764,9 @@ impl Run<'_> {
     /// Deliver as many keys as possible in this update. Most answers come at once.
     fn finish_quickly(&mut self) {
         let start = Instant::now();
-        while let Some(rest) = PATIENCE.checked_sub(start.elapsed()) {
+        let last = self.world.get_resource::<Time<Real>>().map(Time::delta);
+        let patience = (last.unwrap_or_default() / 4).clamp(PATIENCE[0], PATIENCE[1]);
+        while let Some(rest) = patience.checked_sub(start.elapsed()) {
             let mut seats = self.seats.seats.values();
             let is_behind = seats.any(|s| s.current.is_some() && !s.queue.is_empty());
             let overtaking = self.world.get_resource::<Overtaking>();
