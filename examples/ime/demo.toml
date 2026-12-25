@@ -7,11 +7,13 @@
 [[process]]
 name = "compositor"
 command = "cargo run -p byo-compositor"
+profile = "compositor"
 essential = true
 
 [[process]]
 name = "text"
 command = "cargo run -p byo-text"
+rules = ["allow claim text-field"]
 
 [[process]]
 name = "fields"
@@ -21,12 +23,15 @@ restart = false
 [[process]]
 name = "accents"
 command = "python3 examples/ime/accents.py"
+profile = "input"
 
 # Takes all letters until F8 turns it off.
 # [[process]]
 # name = "kana"
 # command = "python3 examples/ime/kana.py"
+# profile = "input"
 
 [[process]]
 name = "screen-keyboard"
 command = "python3 examples/ime/keyboard.py"
+profile = "input"

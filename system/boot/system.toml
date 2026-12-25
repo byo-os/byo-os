@@ -1,8 +1,11 @@
 # What an installed system runs. Copy it to /etc/byo-os/system.toml to change it.
+#
+# `profile` and `rules` are what a program may do to others. See FIREWALL.md.
 
 [[process]]
 name = "compositor"
 command = "byo-compositor"
+profile = "compositor"
 args = ["--fullscreen"]
 # Without it, one would see nothing. systemd starts everything anew then.
 essential = true
@@ -11,20 +14,23 @@ essential = true
 [[process]]
 name = "toolkits"
 command = "byo-toolkits"
-can-start = true
+rules = ["allow set *"]
 
 # What people have chosen, such as dark or light, and tells everyone
 [[process]]
 name = "settings"
 command = "byo-settings"
+rules = ["allow handle setting,appearance,key-bindings?*"]
 
 [[process]]
 name = "controls"
 command = "byo-controls"
+rules = ["allow claim button,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select"]
 
 [[process]]
 name = "text"
 command = "byo-text"
+rules = ["allow claim text-field"]
 
 # Keeps what was copied if the app that has it ends
 [[process]]
@@ -34,23 +40,27 @@ command = "byo-clipboard"
 [[process]]
 name = "windows"
 command = "byo-windows"
+rules = ["allow claim app-window"]
 
 # Views of folders, and dialogs for choosing files
 [[process]]
 name = "files"
 command = "byo-files"
+rules = ["allow claim file-view,file-browser,file-dialog,file-icon"]
 
 # Pictures of what is in files
 [[process]]
 name = "preview"
 command = "byo-preview"
+rules = ["allow claim thumbnail,file-preview"]
 
 # Wayland and X11 apps. They need the display that it says when it starts. It can also start
 # them itself: args = ["byo-0", "1", "--", "foot"]
 [[process]]
 name = "wayland"
 command = "byo-wayland"
-can-start = true
+profile = ["input", "screen"]
+rules = ["allow set *DISPLAY,XDG_*,ELECTRON_*"]
 args = ["byo-0", "1"]
 
 # Notifications, tray icons and so on of apps that use D-Bus. It ends if there is none.
@@ -67,19 +77,19 @@ command = "byo-popups"
 [[process]]
 name = "menus"
 command = "byo-menus"
-can-start = true
+rules = ["allow start *", "allow make keyboard", "allow ask keyboard?*"]
 
 # Which apps are installed. It starts them.
 [[process]]
 name = "apps"
 command = "byo-apps"
-can-start = true
+profile = "launcher"
 
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "byo-panel"
-can-start = true
+rules = ["allow start *", "allow end *"]
 
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]

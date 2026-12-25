@@ -6,6 +6,7 @@
 //! Each process that runs has a `process` object, by its name, for those who `#observe`
 //! them. It has the flag `not-responding` while that is so.
 
+use std::collections::HashMap;
 use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel};
@@ -14,8 +15,13 @@ use tracing::{error, info, warn};
 use byo::byo_vec;
 use byo::protocol::{Command, Prop};
 
+#[cfg(unix)]
+use crate::attach::Door;
 use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
+use crate::firewall::{Access, Action, Firewall, Profiles};
+#[cfg(unix)]
+use crate::process::attach_process;
 use crate::process::{Exit, Process, ProcessId, ProcessKind, WriteMsg, signal, spawn_process};
 use crate::router::{Router, RouterMsg};
 use crate::session::{self, Ask, Environment, Program};
@@ -124,6 +130,7 @@ impl Service {
 }
 
 pub struct Supervisor {
+    firewall: Firewall,
     services: Vec<Service>,
     timing: Timing,
     id: ProcessId,
@@ -136,6 +143,11 @@ pub struct Supervisor {
     inbox: TrackedUnboundedReceiver<WriteMsg>,
     inbox_tx: TrackedUnboundedSender<WriteMsg>,
     environment: Environment,
+    #[cfg(unix)]
+    door: Option<(Door, Profiles)>,
+    /// Those that came through it, and how many there were
+    attached: Vec<(ProcessId, String)>,
+    guests: u32,
 }
 
 impl Supervisor {
@@ -149,6 +161,7 @@ impl Supervisor {
         let (exit_tx, exit_rx) = unbounded_channel();
         let (inbox_tx, inbox) = tracked_unbounded_channel("write-orchestrator", 512, 256);
         Self {
+            firewall: Firewall::built_in(),
             services: processes.into_iter().map(Service::new).collect(),
             timing,
             id: ProcessId(next_id),
@@ -160,6 +173,83 @@ impl Supervisor {
             inbox,
             inbox_tx,
             environment: Environment::default(),
+            #[cfg(unix)]
+            door: None,
+            attached: Vec::new(),
+            guests: 0,
+        }
+    }
+
+    /// Have more rules than those that are there anyway.
+    pub fn guard(&mut self, firewall: Firewall) {
+        self.firewall = Firewall::built_in().with(firewall);
+    }
+
+    fn access(&self, name: &str, rules: &[String], profiles: &Profiles) -> Access {
+        let access = self.firewall.access(name, rules, profiles);
+        access.unwrap_or_else(|e| {
+            // The configuration was checked for this.
+            error!("{e}");
+            Access::none()
+        })
+    }
+
+    /// What a service may do, by the name of its process
+    fn access_of(&self, name: &str) -> Option<Access> {
+        let service = self.services.iter().find(|s| s.config.name == name)?;
+        let config = &service.config;
+        Some(self.access(name, &config.rules, &config.profile))
+    }
+
+    /// Let programs attach themselves. All that start from here are told where.
+    #[cfg(unix)]
+    pub fn attach_at(&mut self, door: Door, profiles: Profiles) {
+        info!(
+            "programs can attach themselves at {}",
+            door.path().display()
+        );
+        self.door = Some((door, profiles));
+    }
+
+    #[cfg(unix)]
+    async fn guest(door: Option<&(Door, Profiles)>) -> tokio::net::UnixStream {
+        match door {
+            Some((door, _)) => door.accept().await,
+            None => std::future::pending().await,
+        }
+    }
+
+    #[cfg(unix)]
+    fn attach(&mut self, stream: tokio::net::UnixStream, router: &mut Router) {
+        let id = ProcessId(self.next_id);
+        self.next_id += 1;
+        // Nobody else ever gets the same, nor what was saved for it.
+        self.guests += 1;
+        let name = format!("{}{}", crate::attach::PREFIX, self.guests);
+        let pid = stream.peer_cred().ok().and_then(|c| c.pid());
+        info!("'{name}' has attached itself (process {pid:?})");
+        let router_tx = self.router_tx.clone();
+        let profiles = self
+            .door
+            .as_ref()
+            .map(|(_, p)| p.clone())
+            .unwrap_or_default();
+        let access = self.access(&name, &[], &profiles);
+        let process = attach_process(id, name.clone(), stream, access, router_tx);
+        router.add_process(process);
+        let mut props = vec![Prop::flag("attached")];
+        props.extend(pid.map(|p| Prop::val("pid", p.to_string())));
+        self.announce(router, byo_vec! { +process {name.as_str()} {..props} });
+        self.attached.push((id, name));
+    }
+
+    fn forget_guests(&mut self, router: &mut Router) {
+        let is_gone = |(id, _): &mut (ProcessId, String)| !router.has_process(*id);
+        let gone: Vec<_> = self.attached.extract_if(.., is_gone).collect();
+        for (_, name) in gone {
+            info!("'{name}' is gone");
+            self.announce(router, byo_vec! { -process {name.as_str()} });
+            router.forget_saved(&name);
         }
     }
 
@@ -174,6 +264,7 @@ impl Supervisor {
             id: self.id,
             name: "orchestrator".into(),
             kind: ProcessKind::InProcess,
+            access: Access::all(),
             tx: self.inbox_tx.clone(),
         });
         self.announce(router, byo_vec! { #observe environment +session session });
@@ -224,6 +315,7 @@ impl Supervisor {
         loop {
             self.react_to_stuck(router);
             self.start_due(router, Instant::now());
+            self.forget_guests(router);
             if let Some(end) = self.end {
                 return end;
             }
@@ -238,10 +330,20 @@ impl Supervisor {
                 return End::Done;
             }
             let next_start = self.next_start();
+            #[cfg(unix)]
+            let guest = Self::guest(self.door.as_ref());
+            #[cfg(not(unix))]
+            let guest = std::future::pending::<()>();
             tokio::select! {
                 Some(msg) = router_rx.recv() => router.handle(msg).await,
                 Some(msg) = self.inbox.recv() => self.receive(msg, router),
                 Some(exit) = self.exit_rx.recv() => self.exited(exit, Instant::now()),
+                stream = guest => {
+                    #[cfg(unix)]
+                    self.attach(stream, router);
+                    #[cfg(not(unix))]
+                    let () = stream;
+                }
                 now = ticks.tick() => router.check_timeouts(now.into_std()),
                 () = tokio::time::sleep_until(next_start.unwrap_or_else(Instant::now).into()),
                     if next_start.is_some() => {}
@@ -257,6 +359,14 @@ impl Supervisor {
                 _ => None,
             });
             let Some((service, system_id)) = service else {
+                if let Some((_, name)) = self.attached.iter().find(|(id, _)| *id == process) {
+                    let name = name.as_str();
+                    let commands = match is_stuck {
+                        true => byo_vec! { @process {name} not-responding },
+                        false => byo_vec! { @process {name} ~not-responding },
+                    };
+                    self.announce(router, commands);
+                }
                 continue;
             };
             let name = service.config.name.as_str();
@@ -284,24 +394,41 @@ impl Supervisor {
         let WriteMsg::Byo(commands) = msg else {
             return;
         };
-        let may = |name: &str| {
-            let mut services = self.services.iter();
-            services.any(|s| s.config.name == name && s.config.can_start)
+        let asked: Vec<_> = commands.iter().filter_map(session::ask).collect();
+        let mut may = HashMap::new();
+        let mut environment = std::mem::take(&mut self.environment);
+        let mut may_set = |client: &str, variable: &str| {
+            let access = may
+                .entry(client.to_owned())
+                .or_insert_with(|| self.access_of(client));
+            let access = access.as_ref();
+            access.is_some_and(|a| a.may(client, Action::Set, variable, "", ""))
         };
-        self.environment.update(&commands, may);
-        for command in commands.iter() {
-            let Some((kind, seq, asked)) = session::ask(command) else {
-                continue;
-            };
+        environment.update(&commands, &mut may_set);
+        self.environment = environment;
+        for (kind, seq, asked) in asked {
             let sender = router.who_asked(self.id, &kind, seq);
-            let may = self.services.iter().any(|s| {
+            let sender = self.services.iter().find_map(|s| {
                 let is_it = matches!(s.state, State::Running { id, .. } if Some(id) == sender);
-                is_it && s.config.can_start
+                is_it.then(|| s.config.name.clone())
+            });
+            let may = sender.is_some_and(|name| {
+                let access = self.access_of(&name);
+                let what = match &asked {
+                    Ok(Ask::Start(program)) => (Action::Start, program.file()),
+                    Ok(Ask::End { process, .. }) => {
+                        (Action::End, process.clone().unwrap_or_default())
+                    }
+                    Err(_) => return true,
+                };
+                access.is_some_and(|a| a.may(&name, what.0, &what.1, "", ""))
             });
             let done = match asked {
                 Ok(_) if !may => Err("not-allowed".to_owned()),
                 Ok(Ask::Start(program)) => self.start_program(program, router),
-                Ok(Ask::End { process, force }) => self.end_program(process.as_deref(), force),
+                Ok(Ask::End { process, force }) => {
+                    self.end_program(process.as_deref(), force, router)
+                }
                 Err(e) => Err(e.to_owned()),
             };
             let props = match done {
@@ -345,12 +472,23 @@ impl Supervisor {
         }
     }
 
-    fn end_program(&mut self, name: Option<&str>, force: bool) -> Result<Vec<Prop>, String> {
+    fn end_program(
+        &mut self,
+        name: Option<&str>,
+        force: bool,
+        router: &mut Router,
+    ) -> Result<Vec<Prop>, String> {
         let Some(name) = name else {
             info!("told to end");
             self.end = Some(End::Stopped);
             return Ok(Vec::new());
         };
+        if let Some((process, _)) = self.attached.iter().find(|(_, n)| n == name) {
+            // Its input ends, which is when it should, too.
+            let process = *process;
+            router.handle_now(RouterMsg::Disconnected { process });
+            return Ok(Vec::new());
+        }
         let service = self.services.iter_mut().find(|s| s.config.name == name);
         match service.map(|s| &mut s.state) {
             Some(State::Running {
@@ -447,11 +585,20 @@ impl Supervisor {
     fn start(&mut self, i: usize, router: &mut Router, now: Instant) -> std::io::Result<()> {
         let id = ProcessId(self.next_id);
         self.next_id += 1;
+        let name = self.services[i].config.name.clone();
+        let access = self.access_of(&name).unwrap_or_else(Access::none);
         let service = &mut self.services[i];
         let config = &service.config;
         if service.crashes > MAX_CRASHES_WITH_STATE {
             router.forget_saved(&config.name);
         }
+        #[cfg(unix)]
+        let door = self.door.iter().map(|(door, _)| {
+            let path = door.path().to_string_lossy().into_owned();
+            (crate::attach::VARIABLE.to_owned(), path)
+        });
+        #[cfg(not(unix))]
+        let door = std::iter::empty();
         info!(
             "starting '{}' (id={}): {} {:?}",
             config.name, id.0, config.command, config.args
@@ -459,7 +606,8 @@ impl Supervisor {
         let spawned = spawn_process(
             id,
             config,
-            self.environment.all(),
+            access,
+            self.environment.all().chain(door),
             self.router_tx.clone(),
             self.exit_tx.clone(),
         );
@@ -589,7 +737,7 @@ mod tests {
             head -c 9 > /dev/null
             printf '\033_B!ack ping 0\033\\'
             sleep 60; echo never >> $LOG";
-        let (end, log) = run("stuck", &shell("a", script, "")).await;
+        let (end, log) = run("stuck", &shell("a", script, "rules = ['allow claim t']")).await;
         assert_eq!(end, End::Done);
         assert!(log.starts_with("x\nx\n"), "{log}");
         assert!(log.contains("+state s a=1 b=2"), "{log}");
@@ -622,7 +770,7 @@ mod tests {
         ) + &ask("?start 1 orchestrator:session command=/no/such/program")
             + "sleep 0.5;"
             + &ask("?end 0 orchestrator:session process=orchestrator:app-x");
-        let config = shell("a", &script, "can-start = true");
+        let config = shell("a", &script, "profile = 'launcher'");
         let (end, log) = run("start", &config).await;
         assert_eq!(end, End::Done);
         assert!(log.contains(".start 0 process=orchestrator:app-x"), "{log}");
@@ -634,6 +782,54 @@ mod tests {
         let script = ask("?start 0 orchestrator:session command=true");
         let (_, log) = run("no-start", &shell("a", &script, "")).await;
         assert!(log.contains(".start 0 error=not-allowed"), "{log}");
+    }
+
+    #[tokio::test]
+    async fn programs_attach_themselves() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let folder = std::env::temp_dir().join(format!("byo-attach-{}", std::process::id()));
+        let door = Door::open(&folder, "door").unwrap();
+        let path = door.path().to_owned();
+        let log = folder.join("log");
+        let script = r"printf '\033_B#observe process,note\033\\' ; echo $BYO_SOCKET > $LOG; cat >> $LOG; true";
+        let script = script.replace("$LOG", log.to_str().unwrap());
+        let processes = Config::parse(&shell("a", &script, "")).unwrap().process;
+        let (tx, mut rx) = tracked_unbounded_channel("router", 1024, 512);
+        let mut supervisor = Supervisor::new(processes, FAST, 1, tx);
+        supervisor.attach_at(door, Profiles::None);
+        let mut router = Router::new();
+        let guest = async {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            let mut guest = tokio::net::UnixStream::connect(&path).await.unwrap();
+            let commands =
+                b"\x1b_B+note n text=hi +ime spy ?start 0 orchestrator:session command=true\x1b\\";
+            guest.write_all(commands).await.unwrap();
+            let mut answer = vec![0; 1000];
+            let count = guest.read(&mut answer).await.unwrap();
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            drop(guest);
+            tokio::time::sleep(Duration::from_millis(300)).await;
+            String::from_utf8_lossy(&answer[..count]).into_owned()
+        };
+        let (answers, mut answer) = tokio::sync::oneshot::channel();
+        let stop = async { answers.send(guest.await).unwrap() };
+        assert_eq!(
+            supervisor.run(&mut router, &mut rx, stop).await,
+            End::Stopped
+        );
+        let answer = answer.try_recv().unwrap();
+        assert!(answer.contains(".start 0 error=not-allowed"), "{answer}");
+        let seen = std::fs::read_to_string(&log).unwrap();
+        assert!(seen.starts_with(path.to_str().unwrap()), "{seen}");
+        assert!(
+            seen.contains("+process orchestrator:attached-1 attached pid="),
+            "{seen}"
+        );
+        assert!(seen.contains("+note attached-1:n text=hi"), "{seen}");
+        assert!(seen.contains("-note attached-1:n"), "{seen}");
+        assert!(seen.contains("-process orchestrator:attached-1"), "{seen}");
+        assert!(!path.exists());
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

@@ -1,6 +1,9 @@
+#[cfg(unix)]
+pub mod attach;
 pub mod batch;
 pub mod channel;
 pub mod config;
+pub mod firewall;
 pub mod id;
 pub mod images;
 pub mod liveness;

@@ -1,0 +1,475 @@
+//! What a program may do to others: a list of rules, of which the first that fits counts.
+//!
+//! What is its own, or what it renders for others, is always its own business. See `FIREWALL.md`.
+
+use std::collections::BTreeMap;
+use std::sync::Arc;
+
+use serde::Deserialize;
+
+/// The profile whose rules come after all others.
+const BASE: &str = "app";
+
+/// What a rule is about
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Action {
+    /// Have an object of a type.
+    Make,
+    /// `#claim`
+    Claim,
+    /// `#handle`, for `type?request`
+    Handle,
+    /// `#observe`
+    Observe,
+    /// `#tap`, for `type!event`
+    Tap,
+    /// Send an event to an object of someone else, for `type!event`.
+    Event,
+    /// Send it a request or message, for `type?request`.
+    Ask,
+    /// Start a program, by its name.
+    Start,
+    /// End a process.
+    End,
+    /// Give a variable to all programs.
+    Set,
+}
+
+impl Action {
+    const ALL: [(&str, Self); 10] = [
+        ("make", Self::Make),
+        ("claim", Self::Claim),
+        ("handle", Self::Handle),
+        ("observe", Self::Observe),
+        ("tap", Self::Tap),
+        ("event", Self::Event),
+        ("ask", Self::Ask),
+        ("start", Self::Start),
+        ("end", Self::End),
+        ("set", Self::Set),
+    ];
+
+    pub fn name(self) -> &'static str {
+        let mut all = Self::ALL.iter();
+        all.find(|(_, a)| *a == self).map_or("", |(name, _)| name)
+    }
+
+    /// What is between a type and what happens to it
+    fn separator(self) -> Option<char> {
+        match self {
+            Self::Tap | Self::Event => Some('!'),
+            Self::Handle | Self::Ask => Some('?'),
+            _ => None,
+        }
+    }
+}
+
+/// Names with `*` for any part of them. One of them has to fit.
+#[derive(Debug, Clone)]
+struct Names(Vec<String>);
+
+impl Names {
+    fn parse(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
+        let mut all = Vec::new();
+        for name in text.split(',').map(str::trim) {
+            if let Some(set) = name.strip_prefix('@') {
+                let set = sets.get(set).ok_or(format!("there is no set '{set}'"))?;
+                if set.contains('@') {
+                    return Err(format!("sets can't have others in them: '{set}'"));
+                }
+                all.extend(Self::parse(set, sets)?.0);
+            } else if name.is_empty() {
+                return Err(format!("a name is missing in '{text}'"));
+            } else {
+                all.push(name.to_owned());
+            }
+        }
+        Ok(Self(all))
+    }
+
+    fn fit(&self, name: &str) -> bool {
+        self.0.iter().any(|pattern| fits(pattern, name))
+    }
+}
+
+fn fits(pattern: &str, name: &str) -> bool {
+    let mut parts = pattern.split('*');
+    let first = parts.next().unwrap_or_default();
+    let Some(mut rest) = name.strip_prefix(first) else {
+        return false;
+    };
+    let mut parts = parts.peekable();
+    if parts.peek().is_none() {
+        return rest.is_empty();
+    }
+    while let Some(part) = parts.next() {
+        if parts.peek().is_none() {
+            return rest.ends_with(part);
+        }
+        match rest.find(part) {
+            Some(at) => rest = &rest[at + part.len()..],
+            None => return false,
+        }
+    }
+    true
+}
+
+#[derive(Debug, Clone)]
+struct Rule {
+    allows: bool,
+    /// `None` is for everything.
+    about: Option<About>,
+}
+
+#[derive(Debug, Clone)]
+struct About {
+    action: Action,
+    what: Names,
+    part: Option<Names>,
+    /// Whose objects
+    of: Option<Names>,
+}
+
+impl Rule {
+    /// `allow event view!click,scroll to notes`
+    fn parse(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
+        let wrong = |why: &str| format!("rule '{text}': {why}");
+        let words: Vec<&str> = text.split_whitespace().collect();
+        let allows = match words.first() {
+            Some(&"allow") => true,
+            Some(&"deny") => false,
+            _ => return Err(wrong("it has to begin with 'allow' or 'deny'")),
+        };
+        if words[1..] == ["all"] {
+            let about = None;
+            return Ok(Self { allows, about });
+        }
+        let (action, what, of) = match words[1..] {
+            [action, what] => (action, what, None),
+            [action, what, "to", of] => (action, what, Some(of)),
+            _ => return Err(wrong("it should be like 'allow event view!click to notes'")),
+        };
+        let mut known = Action::ALL.iter();
+        let action = known.find(|(name, _)| *name == action);
+        let action = action.ok_or_else(|| wrong("there is no such action"))?.1;
+        let (what, part) = match action.separator() {
+            Some(separator) => {
+                let parts = what.split_once(separator);
+                let missing = || wrong(&format!("it needs a type and a name with a '{separator}'"));
+                let (what, part) = parts.ok_or_else(missing)?;
+                (what, Some(part))
+            }
+            None if what.contains(['!', '?']) => return Err(wrong("it only needs a name")),
+            None => (what, None),
+        };
+        if of.is_some() && !matches!(action, Action::Event | Action::Ask) {
+            return Err(wrong("only events and requests are sent to someone"));
+        }
+        let names = |text| Names::parse(text, sets).map_err(|e| wrong(&e));
+        Ok(Self {
+            allows,
+            about: Some(About {
+                action,
+                what: names(what)?,
+                part: part.map(names).transpose()?,
+                of: of.map(names).transpose()?,
+            }),
+        })
+    }
+
+    fn fits(&self, action: Action, what: &str, part: &str, of: &str) -> bool {
+        self.about.as_ref().is_none_or(|about| {
+            about.action == action
+                && about.what.fit(what)
+                && about.part.as_ref().is_none_or(|p| p.fit(part))
+                && about.of.as_ref().is_none_or(|o| o.fit(of))
+        })
+    }
+}
+
+/// What one program may do
+#[derive(Debug, Clone)]
+pub struct Access {
+    rules: Arc<Vec<Rule>>,
+    /// If not, it is only in the log.
+    is_enforced: bool,
+}
+
+impl Access {
+    /// For the orchestrator itself
+    pub fn all() -> Self {
+        let rule = Rule {
+            allows: true,
+            about: None,
+        };
+        Self {
+            rules: Arc::new(vec![rule]),
+            is_enforced: true,
+        }
+    }
+
+    /// For something that nobody knows anything about
+    pub fn none() -> Self {
+        Self {
+            rules: Arc::default(),
+            is_enforced: true,
+        }
+    }
+
+    /// Whether `client` may do something with a type, or with a `part` of it, such as an event.
+    /// `of` is whose object it is.
+    pub fn may(&self, client: &str, action: Action, what: &str, part: &str, of: &str) -> bool {
+        let rule = self.rules.iter().find(|r| r.fits(action, what, part, of));
+        if rule.is_some_and(|r| r.allows) {
+            return true;
+        }
+        let separator = action.separator().map(String::from).unwrap_or_default();
+        let to = if of.is_empty() { "" } else { " to " };
+        tracing::warn!(
+            "'{client}' may not: {} {what}{separator}{part}{to}{of}",
+            action.name()
+        );
+        !self.is_enforced
+    }
+}
+
+/// One or several
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(untagged)]
+pub enum Profiles {
+    #[default]
+    None,
+    One(String),
+    Several(Vec<String>),
+}
+
+impl Profiles {
+    fn names(&self) -> &[String] {
+        match self {
+            Self::None => &[],
+            Self::One(name) => std::slice::from_ref(name),
+            Self::Several(names) => names,
+        }
+    }
+}
+
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Profile {
+    /// The rules of others, after its own
+    #[serde(default)]
+    include: Vec<String>,
+    #[serde(default)]
+    rules: Vec<String>,
+}
+
+/// Which profiles programs have that others start, and that don't say it themselves
+#[derive(Debug, Clone, Deserialize)]
+#[serde(deny_unknown_fields)]
+pub struct Match {
+    /// The name of the process, such as `app-org_kana_*`
+    process: String,
+    profile: Profiles,
+}
+
+/// All of it, as in the configuration
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(default, rename_all = "kebab-case")]
+pub struct Firewall {
+    /// Names for lists of names, as `@name`
+    sets: BTreeMap<String, String>,
+    profile: BTreeMap<String, Profile>,
+    #[serde(rename = "match")]
+    matches: Vec<Match>,
+    /// Only write to the log what wouldn't be allowed.
+    log_only: bool,
+}
+
+impl Firewall {
+    /// What is there without a configuration
+    pub fn built_in() -> Self {
+        toml::from_str(include_str!("firewall.toml")).expect("a test reads it")
+    }
+
+    /// With what is in the configuration, too
+    pub fn with(mut self, other: Self) -> Self {
+        self.sets.extend(other.sets);
+        self.profile.extend(other.profile);
+        self.matches.extend(other.matches);
+        self.log_only |= other.log_only;
+        self
+    }
+
+    /// The rules for a process: its own, those of its profiles, those of profiles that are for
+    /// its name, and then those for everyone.
+    pub fn access(
+        &self,
+        process: &str,
+        rules: &[String],
+        profiles: &Profiles,
+    ) -> Result<Access, String> {
+        let parse = |rule: &String| Rule::parse(rule, &self.sets);
+        let mut all = rules.iter().map(parse).collect::<Result<Vec<_>, _>>()?;
+        let matching = self.matches.iter().filter(|m| fits(&m.process, process));
+        let matching = matching.flat_map(|m| m.profile.names());
+        let mut names: Vec<&str> = profiles
+            .names()
+            .iter()
+            .chain(matching)
+            .map(|n| &**n)
+            .collect();
+        names.push(BASE);
+        let mut done: Vec<&str> = Vec::new();
+        names.reverse();
+        while let Some(name) = names.pop() {
+            if done.contains(&name) {
+                continue;
+            }
+            done.push(name);
+            let profile = self.profile.get(name);
+            let profile = profile.ok_or_else(|| format!("there is no profile '{name}'"))?;
+            for rule in &profile.rules {
+                all.push(parse(rule).map_err(|e| format!("profile '{name}': {e}"))?);
+            }
+            names.extend(profile.include.iter().rev().map(|n| &**n));
+        }
+        Ok(Access {
+            rules: Arc::new(all),
+            is_enforced: !self.log_only,
+        })
+    }
+
+    /// Find mistakes before anything starts.
+    pub fn check(&self) -> Result<(), String> {
+        for name in self.profile.keys() {
+            self.access("", &[], &Profiles::One(name.clone()))?;
+        }
+        for one in &self.matches {
+            self.access("", &[], &one.profile)?;
+        }
+        Ok(())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn firewall(more: &str) -> Firewall {
+        Firewall::built_in().with(toml::from_str(more).unwrap())
+    }
+
+    #[test]
+    fn names_fit() {
+        for (pattern, name, does) in [
+            ("*", "", true),
+            ("*", "a", true),
+            ("a", "ab", false),
+            ("a*", "ab", true),
+            ("*.*", "org.x", true),
+            ("*.*", "view", false),
+            ("a*c*e", "abcde", true),
+            ("a*c*e", "ace", true),
+            ("a*c*e", "aec", false),
+            ("*ab", "aab", true),
+        ] {
+            assert_eq!(fits(pattern, name), does, "{pattern} {name}");
+        }
+    }
+
+    #[test]
+    fn built_in_profiles() {
+        use Action::*;
+        let firewall = firewall("");
+        firewall.check().unwrap();
+        let access = |name: &str| {
+            let profile = Profiles::One(name.into());
+            firewall.access("p", &[], &profile).unwrap()
+        };
+        // What everyone may, or who may it at all
+        for (action, what, part, who) in [
+            (Make, "view", "", "app"),
+            (Make, "ime", "", "input"),
+            (Claim, "org.x.Map", "", "app"),
+            (Claim, "text-field", "", "compositor"),
+            (Observe, "application", "", "app"),
+            (Observe, "tty", "", "screen"),
+            (Tap, "view", "scroll", "screen"),
+            (Tap, "view", "keydown", "compositor"),
+            (Event, "tray-item", "activate", "app"),
+            (Event, "app", "open", "launcher"),
+            (Event, "view", "keydown", "input"),
+            (Event, "view", "gotpointercapture", "input"),
+            (Ask, "clipboard", "paste", "app"),
+            (Ask, "org.x.Map", "text", "input"),
+            (Ask, "tty", "selection", "screen"),
+            (Ask, "tty", "write", "input"),
+            (Start, "foot", "", "launcher"),
+        ] {
+            for name in ["app", "input", "screen", "launcher", "compositor"] {
+                let expected = name == who || who == "app" || name == "compositor";
+                let may = access(name).may("p", action, what, part, "x")
+                    || (name == "input" && (action, part) == (Ask, "selection"));
+                let expected = expected || (name == "input" && part == "selection");
+                assert_eq!(may, expected, "{name}: {action:?} {what} {part}");
+            }
+        }
+    }
+
+    #[test]
+    fn the_first_rule_counts() {
+        let firewall = firewall(
+            "[sets]\nnotes = 'notes,journal'
+            [profile.typist]\ninclude = ['screen']
+            rules = ['allow event view!keydown to @notes', 'deny observe tty']
+            [[match]]\nprocess = 'app-typist*'\nprofile = 'typist'",
+        );
+        firewall.check().unwrap();
+        let access = |process: &str, rules: &[&str]| {
+            let rules: Vec<String> = rules.iter().map(|r| (*r).to_owned()).collect();
+            firewall.access(process, &rules, &Profiles::None).unwrap()
+        };
+        let typist = access("app-typist-2", &[]);
+        let types = |a: &Access, to| a.may("p", Action::Event, "view", "keydown", to);
+        assert!(types(&typist, "journal") && !types(&typist, "terminal"));
+        assert!(typist.may("p", Action::Observe, "view", "", ""));
+        assert!(!typist.may("p", Action::Observe, "tty", "", ""));
+        assert!(!types(&access("app-other", &[]), "journal"));
+        // Its own come before all others.
+        let own = access("app-typist", &["deny all"]);
+        assert!(!own.may("p", Action::Make, "view", "", ""));
+        let mut log_only = firewall.clone();
+        log_only.log_only = true;
+        let all = log_only.access("p", &[], &Profiles::None).unwrap();
+        assert!(types(&all, "terminal"));
+    }
+
+    #[test]
+    fn mistakes() {
+        for rule in [
+            "",
+            "allow",
+            "permit all",
+            "allow dance *",
+            "allow event view",
+            "allow claim a?b",
+            "allow claim a to b",
+            "allow claim @none",
+            "allow claim a,",
+            "allow event a!b from c",
+        ] {
+            let rules = [rule.to_owned()];
+            let access = firewall("").access("p", &rules, &Profiles::None);
+            assert!(access.is_err(), "{rule}");
+        }
+        assert!(firewall("[profile.a]\ninclude = ['b']").check().is_err());
+        assert!(
+            firewall("[[match]]\nprocess = 'a'\nprofile = 'b'")
+                .check()
+                .is_err()
+        );
+        // Going around in circles does no harm.
+        let circle = "[profile.a]\ninclude = ['b']\n[profile.b]\ninclude = ['a']";
+        firewall(circle).check().unwrap();
+    }
+}

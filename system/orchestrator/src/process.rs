@@ -8,7 +8,7 @@ use std::process::{ExitStatus, Stdio};
 use std::sync::Arc;
 use std::time::Duration;
 
-use tokio::io::{AsyncReadExt, AsyncWriteExt};
+use tokio::io::{AsyncRead, AsyncReadExt, AsyncWrite, AsyncWriteExt};
 use tokio::process::Command as TokioCommand;
 use tokio::sync::mpsc::UnboundedSender;
 
@@ -19,6 +19,7 @@ use byo::{APC_START, KITTY_GFX_PROTOCOL_ID, PROTOCOL_ID, ST};
 
 use crate::channel::{TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
+use crate::firewall::Access;
 use crate::router::RouterMsg;
 
 /// How long to keep reading the output of a child that has exited.
@@ -52,6 +53,8 @@ impl Exit {
 pub enum ProcessKind {
     /// Local child process (stdin/stdout pipes).
     Subprocess,
+    /// A program that has connected to the socket by itself.
+    Attached,
     /// In-process tokio task (e.g. timer service).
     InProcess,
 }
@@ -76,6 +79,7 @@ pub struct Process {
     pub id: ProcessId,
     pub name: String,
     pub kind: ProcessKind,
+    pub access: Access,
     pub tx: TrackedUnboundedSender<WriteMsg>,
 }
 
@@ -139,6 +143,7 @@ impl Handler for CollectHandler {
 pub fn spawn_process(
     id: ProcessId,
     config: &ProcessConfig,
+    access: Access,
     environment: impl Iterator<Item = (String, String)>,
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
@@ -211,9 +216,35 @@ pub fn spawn_process(
         id,
         name,
         kind: ProcessKind::Subprocess,
+        access,
         tx: write_tx,
     };
     Ok((Some(process), system_id))
+}
+
+/// A program that is at the other end of a socket. It is gone when that is closed.
+#[cfg(unix)]
+pub fn attach_process(
+    id: ProcessId,
+    name: String,
+    stream: tokio::net::UnixStream,
+    access: Access,
+    router_tx: TrackedUnboundedSender<RouterMsg>,
+) -> Process {
+    let (read, write) = stream.into_split();
+    let (tx, rx) = tracked_unbounded_channel::<WriteMsg>(format!("write-{name}"), 512, 256);
+    tokio::spawn(writer_task(write, rx));
+    tokio::spawn(async move {
+        reader_task(id, read, router_tx.clone()).await;
+        let _ = router_tx.send(RouterMsg::Disconnected { process: id });
+    });
+    Process {
+        id,
+        name,
+        kind: ProcessKind::Attached,
+        access,
+        tx,
+    }
 }
 
 /// End a process and those that it has started: by asking them to, or by `force`.
@@ -230,7 +261,7 @@ pub fn signal(_system_id: u32, _force: bool) {}
 
 async fn reader_task(
     process_id: ProcessId,
-    mut stdout: tokio::process::ChildStdout,
+    mut stdout: impl AsyncRead + Unpin,
     router_tx: TrackedUnboundedSender<RouterMsg>,
 ) {
     let mut scanner = Scanner::new();
@@ -252,7 +283,7 @@ async fn reader_task(
 }
 
 async fn writer_task(
-    mut stdin: tokio::process::ChildStdin,
+    mut stdin: impl AsyncWrite + Unpin,
     mut rx: crate::channel::TrackedUnboundedReceiver<WriteMsg>,
 ) {
     let mut frame = Vec::new();

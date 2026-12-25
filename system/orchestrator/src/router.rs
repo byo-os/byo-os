@@ -16,6 +16,7 @@ use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKi
 use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
+use crate::firewall::Action;
 use crate::id::QualifiedId;
 use crate::images::{self, Images, Upload};
 use crate::liveness::{Liveness, PING};
@@ -366,6 +367,18 @@ impl Router {
         }
 
         for cmd in &mut commands {
+            let (Command::Upsert { kind, .. }
+            | Command::Patch { kind, .. }
+            | Command::Destroy { kind, .. }) = cmd
+            else {
+                continue;
+            };
+            // It stays there under another name, as it can have others in it.
+            if !self.may(from, Action::Make, kind, "", "") {
+                *kind = format!("not-allowed.{kind}").into();
+            }
+        }
+        for cmd in &mut commands {
             if let Command::Upsert { props, .. }
             | Command::Patch { props, .. }
             | Command::Event { props, .. }
@@ -418,6 +431,9 @@ impl Router {
         match pragma {
             PragmaKind::Claim(types) => {
                 for name in types {
+                    if !self.may(from, Action::Claim, name, "", "") {
+                        continue;
+                    }
                     self.handle_claim(from, client, name);
                 }
             }
@@ -428,6 +444,9 @@ impl Router {
             }
             PragmaKind::Observe(types) => {
                 for name in types {
+                    if !self.may(from, Action::Observe, name, "", "") {
+                        continue;
+                    }
                     tracing::info!("{client} observes type '{name}'");
                     let view = self.views.entry(from).or_default();
                     let is_new = !view.types().contains(name.as_ref());
@@ -463,6 +482,11 @@ impl Router {
             }
             PragmaKind::Handle(targets) => {
                 for (type_name, request_kind) in targets {
+                    if !self.renders(from, Some(type_name.as_ref()))
+                        && !self.may(from, Action::Handle, type_name, request_kind, "")
+                    {
+                        continue;
+                    }
                     self.register_handler(from, client, type_name, request_kind);
                 }
             }
@@ -473,6 +497,9 @@ impl Router {
             }
             PragmaKind::Tap(targets) => {
                 for (type_name, event_kind) in targets {
+                    if !self.may(from, Action::Tap, type_name, event_kind, "") {
+                        continue;
+                    }
                     self.register_tap(from, client, type_name, event_kind);
                 }
             }
@@ -482,6 +509,33 @@ impl Router {
                 }
             }
             _ => {}
+        }
+        false
+    }
+
+    /// Whether the rules for a process allow something. If not, it says so in the log.
+    fn may(&self, from: ProcessId, action: Action, what: &str, part: &str, of: &str) -> bool {
+        let process = self.processes.get(&from);
+        process.is_some_and(|p| p.access.may(&p.name, action, what, part, of))
+    }
+
+    /// Whether a process draws objects of this type for others.
+    fn renders(&self, process: ProcessId, kind: Option<&str>) -> bool {
+        kind.is_some_and(|k| self.claims.get(k) == Some(&process))
+    }
+
+    /// Whether what goes to an object is about something that nobody else may know, such as a
+    /// password. Something around it can say that, too.
+    fn is_secret(&self, id: &QualifiedId) -> bool {
+        let mut next = Some(id);
+        while let Some(object) = next.and_then(|id| self.state.get(id)) {
+            let purpose = ["input-purpose", "purpose"].map(|name| object.props.get(name));
+            let is_password =
+                |p: &Option<&PropValue>| matches!(p, Some(PropValue::Str(p)) if p == "password");
+            if purpose.iter().any(is_password) {
+                return true;
+            }
+            next = object.parent.as_ref();
         }
         false
     }
@@ -1089,7 +1143,7 @@ impl Router {
         // Those that others depend on are asked even if they never had to answer.
         let handlers = self.claims.values().chain(self.handlers.values());
         for id in self.views.keys().chain(handlers) {
-            if (self.processes.get(id)).is_some_and(|p| p.kind == ProcessKind::Subprocess) {
+            if (self.processes.get(id)).is_some_and(|p| p.kind != ProcessKind::InProcess) {
                 self.liveness.watch(*id, now);
             }
         }
@@ -1712,6 +1766,17 @@ impl Router {
             return;
         }
 
+        let of = qid.client();
+        let kind_of_object = obj_type.as_deref().unwrap_or_default();
+        if !self.renders(from, obj_type.as_deref())
+            && !self.may(from, Action::Event, kind_of_object, kind.as_str(), of)
+        {
+            let kind = kind.as_str();
+            let not_handled = byo_vec! { !ack {kind} {seq} handled=false };
+            self.send_to(from, WriteMsg::Byo(Arc::new(not_handled)));
+            return;
+        }
+
         // Get the destination's client name for dequalification.
         let dest_client = match self.client_name(target_pid) {
             Some(n) => n.to_owned(),
@@ -1747,7 +1812,9 @@ impl Router {
         );
 
         // --- Tap fan-out: send read-only copies to tapping processes ---
-        if let Some(ref obj_type) = obj_type {
+        if let Some(ref obj_type) = obj_type
+            && !(is_typing(kind) && self.is_secret(&qid))
+        {
             let tappers: Vec<ProcessId> = self
                 .lookup_taps(obj_type, event_type)
                 .iter()
@@ -1829,6 +1896,10 @@ impl Router {
         let obj_type = obj.kind.as_type()?;
         let owner_pid = obj.owner;
 
+        let is_free = owner_pid == from || self.renders(from, Some(obj_type));
+        if !is_free && !self.may(from, Action::Ask, obj_type, kind, qid.client()) {
+            return None;
+        }
         let mut target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
         // Where several compositors handle the same, the one whose seat it is about
         // has to.
@@ -2135,4 +2206,11 @@ fn qualify_seat(client: &str, props: &mut [Prop]) {
             *value = crate::id::qualify(client, value).into();
         }
     }
+}
+
+/// Whether an event is what someone has typed
+fn is_typing(event: &EventKind) -> bool {
+    use EventKind::{Composition, KeyDown, KeyUp, TextInput};
+    matches!(event, KeyDown | KeyUp | TextInput | Composition)
+        || matches!(event.as_str(), "input" | "change")
 }

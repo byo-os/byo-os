@@ -4,6 +4,7 @@ use tracing::{error, info};
 
 use byo_orchestrator::channel::tracked_unbounded_channel;
 use byo_orchestrator::config::{Config, ProcessConfig};
+use byo_orchestrator::firewall::Access;
 use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use byo_orchestrator::router::{Router, RouterMsg};
 use byo_orchestrator::session::app_name;
@@ -67,6 +68,7 @@ async fn main() {
             id: timer_pid,
             name: "timer-service".to_string(),
             kind: ProcessKind::InProcess,
+            access: Access::all(),
             tx: timer_write_tx,
         });
         let timer_router_tx = router_tx.clone();
@@ -74,7 +76,15 @@ async fn main() {
         info!("spawned timer service (id={})", timer_pid.0);
     }
 
-    let supervisor = Supervisor::new(config.process, Timing::default(), 2, router_tx);
+    let mut supervisor = Supervisor::new(config.process, Timing::default(), 2, router_tx);
+    supervisor.guard(config.firewall);
+    #[cfg(unix)]
+    if let Some(profiles) = config.attach.profiles() {
+        match byo_orchestrator::attach::Door::open_default() {
+            Ok(door) => supervisor.attach_at(door, profiles),
+            Err(e) => tracing::warn!("no programs can attach themselves: {e}"),
+        }
+    }
     let end = supervisor
         .run(&mut router, &mut router_rx, told_to_stop())
         .await;

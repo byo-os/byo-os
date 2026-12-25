@@ -730,10 +730,18 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 `key-bindings` (whether ⌘ is used as on a Mac) are made from them. See
 [`services/settings/SETTINGS.md`](services/settings/SETTINGS.md).
 
+### Who may do what
+
+The orchestrator has rules for what each program may do to others, such as `deny event
+*!keydown` or `allow claim button`, in profiles that `system.toml` gives to them. Apps can't type
+for others, see what they show, or claim types without a dot. A new daemon needs a rule for what
+it claims there. See [`system/orchestrator/FIREWALL.md`](system/orchestrator/FIREWALL.md).
+
 ### Starting programs, and which apps there are
 
-Programs with `can-start = true` in `system.toml` can have the orchestrator start and end others,
-with `?start` and `?end`, and give variables to them in `environment` objects. See
+Programs with `profile = "launcher"` in `system.toml` can have the orchestrator start and end others,
+with `?start` and `?end`, and give variables to them in `environment` objects. Others can attach themselves over a
+socket with `byo-attach`. See
 [`system/orchestrator/SESSION.md`](system/orchestrator/SESSION.md). `byo-apps` does that for
 installed apps: each is an `application` object that takes `?launch`, and `?open` opens files and
 URLs. An app is one thing, however many processes it has. Ours only have one: they make an `app`

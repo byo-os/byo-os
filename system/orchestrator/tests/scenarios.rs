@@ -1,4 +1,5 @@
 mod scenarios {
+    pub mod access;
     pub mod anonymous;
     pub mod basic;
     pub mod cascade;
@@ -33,6 +34,7 @@ fn mock_process(id: u32, name: &str) -> (Process, TrackedUnboundedReceiver<Write
         id: ProcessId(id),
         name: name.to_string(),
         kind: byo_orchestrator::process::ProcessKind::Subprocess,
+        access: byo_orchestrator::firewall::Access::all(),
         tx,
     };
     (process, rx)

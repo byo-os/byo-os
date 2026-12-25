@@ -8,49 +8,58 @@
 [[process]]
 name = "compositor"
 command = "cargo run -p byo-compositor"
+profile = "compositor"
 # args = ["--fullscreen"]
 
 [[process]]
 name = "compositor2"
 command = "cargo run -p byo-compositor"
+profile = "compositor"
 
 # Has GTK and Qt apps look like the others
 [[process]]
 name = "toolkits"
 command = "cargo run -p byo-toolkits"
-can-start = true
+rules = ["allow set *"]
 
 # What people have chosen, such as dark or light
 [[process]]
 name = "settings"
 command = "cargo run -p byo-settings"
+rules = ["allow handle setting,appearance,key-bindings?*"]
 
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"
+rules = ["allow claim button,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select"]
 
 [[process]]
 name = "text"
 command = "cargo run -p byo-text"
+rules = ["allow claim text-field"]
 
 [[process]]
 name = "windows"
 command = "cargo run -p byo-windows"
+rules = ["allow claim app-window"]
 
 # Views of folders, dialogs for choosing files, and pictures of what is in them
 [[process]]
 name = "files"
 command = "cargo run -p byo-files"
+rules = ["allow claim file-view,file-browser,file-dialog,file-icon"]
 
 [[process]]
 name = "preview"
 command = "cargo run -p byo-preview"
+rules = ["allow claim thumbnail,file-preview"]
 
 # Wayland and X11 apps. After `--` is what it starts itself.
 [[process]]
 name = "wayland"
 command = "cargo run -p byo-wayland"
-can-start = true
+profile = ["input", "screen"]
+rules = ["allow set *DISPLAY,XDG_*,ELECTRON_*"]
 # args = ["--", "byo-0", "1", "--", "foot"]
 
 # Notifications, tray icons and so on of apps that use D-Bus
@@ -67,19 +76,19 @@ command = "cargo run -p byo-popups"
 [[process]]
 name = "menus"
 command = "cargo run -p byo-menus"
-can-start = true
+rules = ["allow start *", "allow make keyboard", "allow ask keyboard?*"]
 
 # Which apps are installed. It starts them.
 [[process]]
 name = "apps"
 command = "cargo run -p byo-apps"
-can-start = true
+profile = "launcher"
 
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
-can-start = true
+rules = ["allow start *", "allow end *"]
 
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]

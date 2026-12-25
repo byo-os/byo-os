@@ -7,15 +7,44 @@ use std::collections::BTreeMap;
 use serde::Deserialize;
 use std::path::Path;
 
+use crate::firewall::{Firewall, Profiles};
+
 /// Top-level config.
 #[derive(Debug, Deserialize)]
 pub struct Config {
+    #[serde(default)]
+    pub attach: Attach,
+    #[serde(flatten)]
+    pub firewall: Firewall,
     pub process: Vec<ProcessConfig>,
+}
+
+/// Whether programs can attach themselves, see `attach.rs`, or the profiles that they have then
+#[derive(Debug, Deserialize)]
+#[serde(untagged)]
+pub enum Attach {
+    May(bool),
+    With(Profiles),
+}
+
+impl Default for Attach {
+    fn default() -> Self {
+        Self::May(true)
+    }
+}
+
+impl Attach {
+    pub fn profiles(&self) -> Option<Profiles> {
+        match self {
+            Self::May(may) => may.then(Profiles::default),
+            Self::With(profiles) => Some(profiles.clone()),
+        }
+    }
 }
 
 /// A process to spawn and manage.
 #[derive(Debug, Clone, Default, Deserialize)]
-#[serde(rename_all = "kebab-case")]
+#[serde(rename_all = "kebab-case", deny_unknown_fields)]
 pub struct ProcessConfig {
     pub name: String,
     pub command: String,
@@ -28,9 +57,12 @@ pub struct ProcessConfig {
     /// Nothing works without it. If it ends or keeps crashing, everything does.
     #[serde(default)]
     pub essential: bool,
-    /// It may start and end other programs, see `session.rs`.
+    /// What it may do to others, see `firewall.rs`: lists of rules, and rules of its own that
+    /// come before those.
     #[serde(default)]
-    pub can_start: bool,
+    pub profile: Profiles,
+    #[serde(default)]
+    pub rules: Vec<String>,
     /// The folder to start it in, if not that of the orchestrator.
     #[serde(default)]
     pub folder: Option<String>,
@@ -56,12 +88,22 @@ impl Config {
     /// Parse config from a TOML string.
     pub fn parse(content: &str) -> Result<Self, ConfigError> {
         let config: Self = toml::from_str(content).map_err(ConfigError::Toml)?;
+        let firewall = Firewall::built_in().with(config.firewall.clone());
+        firewall.check().map_err(ConfigError::Rule)?;
+        for process in &config.process {
+            let access = firewall.access(&process.name, &process.rules, &process.profile);
+            access.map_err(|e| ConfigError::Rule(format!("{}: {e}", process.name)))?;
+        }
+        if let Some(profiles) = config.attach.profiles() {
+            let access = firewall.access("attached", &[], &profiles);
+            access.map_err(ConfigError::Rule)?;
+        }
         // These are objects of the orchestrator, as processes are by their names.
         let reserved = ["orchestrator", crate::session::SESSION];
         match config
             .process
             .iter()
-            .find(|p| reserved.contains(&p.name.as_str()))
+            .find(|p| reserved.contains(&p.name.as_str()) || p.name.starts_with("attached-"))
         {
             Some(process) => Err(ConfigError::Reserved(process.name.clone())),
             None => Ok(config),
@@ -74,6 +116,8 @@ pub enum ConfigError {
     Io(std::io::Error),
     Toml(toml::de::Error),
     Reserved(String),
+    /// A mistake in what programs may do
+    Rule(String),
 }
 
 impl std::fmt::Display for ConfigError {
@@ -81,6 +125,7 @@ impl std::fmt::Display for ConfigError {
         match self {
             ConfigError::Io(e) => write!(f, "config IO error: {e}"),
             ConfigError::Toml(e) => write!(f, "config parse error: {e}"),
+            ConfigError::Rule(e) => write!(f, "{e}"),
             ConfigError::Reserved(name) => write!(f, "no process can be called '{name}'"),
         }
     }
@@ -134,6 +179,26 @@ mod tests {
     #[test]
     fn parse_invalid_toml() {
         assert!(Config::parse("not valid toml [[[").is_err());
+    }
+
+    #[test]
+    fn rules() {
+        let process = "[[process]]\nname = 'a'\ncommand = 'a'\n";
+        for good in [
+            "",
+            "profile = 'input'\nrules = ['allow start foot']",
+            "[profile.x]\nrules = ['deny all']\n[[match]]\nprocess = 'app-*'\nprofile = 'x'",
+        ] {
+            Config::parse(&(process.to_owned() + good)).unwrap();
+        }
+        for bad in ["profile = 'x'", "rules = ['allow']", "can-start = true"] {
+            assert!(Config::parse(&(process.to_owned() + bad)).is_err(), "{bad}");
+        }
+        let attach = |value: &str| Config::parse(&format!("attach = {value}\n{process}"));
+        assert!(attach("false").unwrap().attach.profiles().is_none());
+        assert!(attach("'screen'").unwrap().attach.profiles().is_some());
+        assert!(attach("'x'").is_err());
+        Config::parse(include_str!("../../boot/system.toml")).unwrap();
     }
 
     #[test]

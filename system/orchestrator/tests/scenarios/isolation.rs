@@ -288,6 +288,7 @@ async fn timers_fire_once() {
         id: pid(9),
         name: "timer-service".into(),
         kind: ProcessKind::InProcess,
+        access: byo_orchestrator::firewall::Access::all(),
         tx,
     });
     tokio::spawn(byo_orchestrator::timer::timer_service(

@@ -29,8 +29,9 @@ The first one ends a program, or with `force`, doesn't give it any time. It work
 have a `process` object, even those that would start again if they crashed. Without `process`,
 everything ends, which is how one logs out.
 
-Only programs that have `can-start = true` in `system.toml` may do any of this. Others can run
-on another machine, and shouldn't be able to run programs on this one then.
+Only programs whose rules allow it may do any of this, such as with `profile = "launcher"` in
+`system.toml`. Others can run on another machine, and shouldn't be able to run programs on this
+one then. See [`FIREWALL.md`](FIREWALL.md).
 
 ## Variables for everyone
 
@@ -41,8 +42,8 @@ uses that to say where to connect to:
 +environment display WAYLAND_DISPLAY=byo-0 DISPLAY=:1
 ```
 
-They are gone when the object is, or the program that made it ends. This takes `can-start`, too.
-`env` in `system.toml` and `?start` counts more:
+They are gone when the object is, or the program that made it ends. This takes a rule, too,
+such as `allow set *DISPLAY`. `env` in `system.toml` and `?start` counts more:
 
 ```toml
 [[process]]
@@ -51,3 +52,22 @@ command = "byo-notes"
 folder = "/home/ana"
 env = { LANG = "de" }
 ```
+
+## Attaching
+
+Programs can also join by themselves, for example from a terminal, where stdin and stdout are for
+people. The orchestrator listens on a socket, and says where in `BYO_SOCKET`. What goes over it is
+the same as over stdin and stdout otherwise. `byo-attach` runs a program with it as both:
+
+```
+byo-attach ./my-app
+byo-attach ssh server ./my-app
+```
+
+These clients are called `attached-1` and so on, and are gone when they close the connection.
+They have a `process` object with the flag `attached`, and their `pid`. `?end` closes the
+connection. They don't start again, and may do what any app may, see
+[`FIREWALL.md`](FIREWALL.md).
+
+Only programs of the same person can connect. `attach = false` in `system.toml` turns it off, and
+`attach = "screen"` gives them that profile.

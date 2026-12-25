@@ -1,0 +1,60 @@
+# The rules that there are without any configuration. `system.toml` can have more, or others by
+# the same names. See FIREWALL.md.
+
+[sets]
+# Those who have one say what is typed.
+devices = "ime,keyboard,pointer,seat"
+typing = "keydown,keyup,textinput,composition"
+pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,drag*,drop"
+# What ends up on the screen, or in a field
+shown = "view,text,layer,window,tty,buffer,text-field,G"
+# What does something for the person who has the focus
+focus = "focus,blur,text,compose,keydown,keyup"
+
+# What everyone gets, after their other rules
+[profile.app]
+rules = [
+  "deny  make    @devices",
+  "allow make    *",
+  "allow claim   *.*",
+  "allow handle  *.*?*",
+  "deny  observe @shown,ime",
+  "allow observe *",
+  "deny  event   app!*",
+  "deny  event   *!@typing,@pointing,focus,blur",
+  "allow event   *!*",
+  # Where something is, such as for a menu next to it
+  "allow ask     *?measure",
+  "deny  ask     *?@focus",
+  "deny  ask     @devices,@shown?*",
+  "allow ask     *?*",
+]
+
+# Input methods, keyboards on the screen, and remote control
+[profile.input]
+rules = [
+  "allow make    @devices",
+  "allow event   *!@typing,@pointing,focus,blur",
+  "allow ask     @devices,@shown?*",
+  "allow ask     *?@focus",
+]
+
+# Screen readers, recorders and so on
+[profile.screen]
+rules = [
+  "allow observe @shown",
+  "allow ask     @shown?capture,screenshot,measure,frame,buffer-formats,selection,text-hit",
+  "allow tap     *!scroll",
+]
+
+# Those who start and end apps
+[profile.launcher]
+rules = [
+  "allow start   *",
+  "allow end     *",
+  "allow set     *",
+  "allow event   app!*",
+]
+
+[profile.compositor]
+rules = ["allow all"]

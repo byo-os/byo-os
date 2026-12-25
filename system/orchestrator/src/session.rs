@@ -7,7 +7,7 @@
 //! +environment display WAYLAND_DISPLAY=byo-0
 //! ```
 //!
-//! Only programs with `can-start = true` in the configuration may, because others can run on
+//! Only programs whose rules allow it may, because others can run on
 //! another machine, or be kept from this one for other reasons. See `SESSION.md`.
 
 use std::collections::BTreeMap;
@@ -117,24 +117,34 @@ pub fn answer(kind: &str, seq: u64, props: Vec<Prop>) -> Command {
 #[derive(Default)]
 pub struct Environment(BTreeMap<String, BTreeMap<String, String>>);
 
+impl Program {
+    /// What the program is called, without its folder
+    pub fn file(&self) -> String {
+        let first = self.command.first().map_or("", |c| c);
+        first.rsplit('/').next().unwrap_or_default().to_owned()
+    }
+}
+
 impl Environment {
-    /// `may` says whose objects count.
-    pub fn update(&mut self, commands: &[Command], may: impl Fn(&str) -> bool) {
+    /// `may` says who can set which variable.
+    pub fn update(&mut self, commands: &[Command], may: &mut dyn FnMut(&str, &str) -> bool) {
         for command in commands {
             match command {
                 Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
                     if kind.as_ref() == "environment" =>
                 {
                     let client = id.split_once(':').map_or("", |(client, _)| client);
-                    if !may(client) {
-                        tracing::warn!("'{client}' may not change the environment");
-                        continue;
-                    }
                     let object = self.0.entry(id.to_string()).or_default();
                     if matches!(command, Command::Upsert { .. }) {
                         object.clear();
                     }
                     for prop in props {
+                        let (Prop::Value { key, .. }
+                        | Prop::Boolean { key }
+                        | Prop::Remove { key }) = prop;
+                        if !may(client, key) {
+                            continue;
+                        }
                         match prop {
                             Prop::Value { key, value } => {
                                 object.insert(key.to_string(), value.to_string());
@@ -196,7 +206,7 @@ mod tests {
     fn environment() {
         let mut environment = Environment::default();
         let mut update = |payload| {
-            environment.update(&parse(payload), |c| c == "a");
+            environment.update(&parse(payload), &mut |c, _| c == "a");
             environment.all().collect::<Vec<_>>()
         };
         let pair = |k: &str, v: &str| (k.to_owned(), v.to_owned());

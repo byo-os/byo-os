@@ -79,7 +79,7 @@ What Wine 9, which this was tried with, can't do:
 `GTK_USE_PORTAL=1` (GTK 3) or `GDK_DEBUG=portals` (GTK 4), which are set if there is one. Then it
 uses our dialogs for files, too. The portal must have no other backend for settings than ours, see
 [`byo-portals.conf`](../../system/boot/byo-portals.conf). Qt gets `QT_QPA_PLATFORMTHEME=byo`.
-All of that is in an `environment` object, so this needs `can-start`.
+All of that is in an `environment` object, so this needs the rule `allow set *`.
 
 ## Your own
 

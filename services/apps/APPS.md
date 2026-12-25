@@ -123,5 +123,5 @@ MimeType=text/plain;
 X-BYO-Protocol=true
 ```
 
-`byo-apps` needs `can-start = true` in `system.toml`, see
+`byo-apps` needs `profile = "launcher"` in `system.toml`, see
 [`SESSION.md`](../../system/orchestrator/SESSION.md).

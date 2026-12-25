@@ -257,9 +257,10 @@ The same is good for menus, dialogs and command palettes.
 
 ## Trust
 
-Any client can make an `ime`, and see what is typed, or send `.text` and `.focus` to
-objects that aren't its own. This is no different from `#tap` or the rest of the
-protocol, which doesn't restrict any client so far.
+An `ime` sees what is typed, and `.text` and `.focus` put things where they don't belong. So
+only those with the profile `input` may have one, or send these to objects that aren't their own.
+Nobody gets what is typed into something with `input-purpose=password`, except whom it is for. See
+[`FIREWALL.md`](../orchestrator/FIREWALL.md).
 
 ## How it works
 
