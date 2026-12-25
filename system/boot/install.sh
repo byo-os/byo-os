@@ -14,6 +14,7 @@ case $profile in
   *) cargo build --workspace ;;
 esac
 assets/fonts/fetch.sh
+assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
 for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups menus settings toolkits panel launcher explorer preferences; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
