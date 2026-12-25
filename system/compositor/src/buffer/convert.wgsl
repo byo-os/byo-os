@@ -33,8 +33,11 @@ fn fragment(@builtin(position) position: vec4<f32>, @location(0) uv: vec2<f32>) 
     if params.model == 1u {
         return vec4<f32>(color.rgb, 1.0);
     }
-    if color.a <= 0.0 {
+    // Some programs draw light that covers less than it adds. That can't be shown, but
+    // covering a bit more is close.
+    let alpha = saturate(max(color.a, max(color.r, max(color.g, color.b))));
+    if alpha <= 0.0 {
         return vec4<f32>(0.0);
     }
-    return vec4<f32>(saturate(color.rgb / color.a), color.a);
+    return vec4<f32>(saturate(color.rgb / alpha), alpha);
 }
