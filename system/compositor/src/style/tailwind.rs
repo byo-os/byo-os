@@ -56,6 +56,10 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.white_space = Some(ByoWhiteSpace::Normal);
             return;
         }
+        "break-words" => {
+            props.white_space = Some(ByoWhiteSpace::BreakWord);
+            return;
+        }
         "whitespace-nowrap" => {
             props.white_space = Some(ByoWhiteSpace::NoWrap);
             return;

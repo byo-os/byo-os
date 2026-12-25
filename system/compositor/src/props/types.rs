@@ -410,6 +410,8 @@ byo_enum! {
     /// Whether lines are broken where the text doesn't fit.
     ByoWhiteSpace => bevy::text::LineBreak {
         Normal => "normal" => bevy::text::LineBreak::WordBoundary,
+        // Also inside words, if one is too long
+        BreakWord => "break-word" => bevy::text::LineBreak::WordOrCharacter,
         NoWrap => "nowrap" => bevy::text::LineBreak::NoWrap,
     }
 }
