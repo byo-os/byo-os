@@ -248,6 +248,11 @@ impl XWaylandShellHandler for State {
         let root = self.add_root(Role::X11(window.clone()), surface);
         root.at = at;
         root.wishes = wishes.iter().filter(|w| w.0).map(|w| w.1).collect();
+        root.is_menu = window.is_override_redirect()
+            && matches!(
+                window.window_type(),
+                Some(WmWindowType::DropdownMenu | WmWindowType::PopupMenu | WmWindowType::Menu)
+            );
         self.update_x11(&window);
     }
 }

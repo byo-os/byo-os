@@ -291,8 +291,15 @@ impl State {
         }
         let mut hit = hit.map(|(surface, loc, root)| (surface, loc, root.id.clone()));
         let is_dragging = self.people[who].drag.is_some();
+        // An X11 app with an open menu gets all clicks, to close it.
+        let is_x11 = |id: &str| self.roots.iter().any(|r| r.id == id && r.is_x11());
+        let is_outside_x11_menu = is_outside && is_x11(id);
         if is_dragging {
             hit = self.surface_at(at);
+        } else if is_outside_x11_menu {
+            let menu = self.roots.iter().find(|r| r.id == id);
+            let menu = menu.map(|r| (r.surface.clone(), at - on_body, r.id.clone()));
+            hit = self.surface_at(at).filter(|h| is_x11(&h.2)).or(menu);
         }
 
         let is_locked = hit.as_ref().is_some_and(|(s, ..)| self.is_locked(who, s));
@@ -352,6 +359,11 @@ impl State {
                     buttons.retain(|b| *b != button);
                     self.button(&pointer, button, ButtonState::Released);
                     answer.handled = true;
+                }
+                // If it stays open anyway, it shouldn't be in the way.
+                if is_outside_x11_menu && let Some(root) = self.root(id) {
+                    root.is_menu = false;
+                    self.refresh(id);
                 }
             }
             _ => {}

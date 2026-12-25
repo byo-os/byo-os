@@ -141,6 +141,10 @@ impl Root {
         matches!(self.role, Role::Popup(_))
     }
 
+    pub fn is_x11(&self) -> bool {
+        matches!(self.role, Role::X11(_))
+    }
+
     /// The type of the object that it is.
     pub fn kind(&self) -> &'static str {
         match &self.role {
