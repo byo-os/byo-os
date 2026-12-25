@@ -14,6 +14,7 @@ use alacritty_terminal::term::cell::Flags as CellFlags;
 use alacritty_terminal::vte::ansi::Color as AnsiColor;
 
 use crate::components::ByoTty;
+use crate::font::FontQuery;
 use crate::id_map::IdMap;
 use crate::props::tty::TtyProps;
 use crate::tree;
@@ -84,6 +85,8 @@ impl Default for CellSize {
 struct TtyFont {
     size: f32,
     handle: Option<Handle<Font>>,
+    /// The same with more fonts, for text that isn't ASCII.
+    fallback: Option<FontSource>,
     cell: Vec2,
 }
 
@@ -237,30 +240,27 @@ pub fn update_tty_fonts(
     for (props, mut state, mut cell_size) in &mut ttys {
         let resolved = crate::style::resolve_tty_props(props);
 
-        // Resolve tty font (default: ui-monospace / Fira Mono)
-        let family_spec = resolved.font_family.as_deref().and_then(|spec| {
-            font_store
-                .resolve_tailwind_class(spec)
-                .or_else(|| font_store.resolve_font_family_list(spec))
-        });
-        let default = font_store.default_tty_family.clone();
-        let handle = font_store.resolve_font(
-            family_spec.as_deref(),
-            400,
-            crate::font::FontStyleRequest::Normal,
-            100.0,
-            &default,
-            &asset_server,
-        );
+        // The cells have the size of the first font, so it has to be a known one.
+        let default = &font_store.default_tty_family;
+        let families = font_store.families(resolved.font_family.as_deref(), default);
+        let handle = families
+            .iter()
+            .find(|f| font_store.has(f))
+            .and_then(|f| font_store.resolve_font(f, &FontQuery::default(), &asset_server));
         let advance = handle
             .as_ref()
             .and_then(|h| font_store.digit_width(h, &fonts))
             .unwrap_or(DEFAULT_ADVANCE);
         let size = resolved.font_size;
         let cell = Vec2::new(size * advance, size * 1.2);
-        let font = TtyFont { size, handle, cell };
-        if state.font != font {
-            state.font = font;
+        if state.font.handle != handle || state.font.size != size || state.font.cell != cell {
+            let first = handle.clone();
+            state.font = TtyFont {
+                size,
+                handle,
+                fallback: first.map(|h| font_store.tty_font_source(h, &asset_server)),
+                cell,
+            };
             state.force_rebuild = true;
             state.dirty = true;
         }
@@ -590,7 +590,11 @@ fn spawn_runs(
                 font_size: FontSize::Px(font.size),
                 ..default()
             };
-            if let Some(handle) = &font.handle {
+            if !run.text.is_ascii()
+                && let Some(fallback) = &font.fallback
+            {
+                text_font.font = fallback.clone();
+            } else if let Some(handle) = &font.handle {
                 text_font.font = handle.clone().into();
             }
 

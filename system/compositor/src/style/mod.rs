@@ -13,6 +13,7 @@ use bevy::ui::ScrollPosition;
 
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
+use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size};
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
@@ -650,7 +651,7 @@ pub fn reconcile_text(
         ),
         Changed<TextProps>,
     >,
-    mut font_store: ResMut<crate::font::FontStore>,
+    mut font_store: ResMut<FontStore>,
     asset_server: Res<AssetServer>,
 ) {
     for (props, mut text, mut font, mut color, mut layout, mut line_height) in &mut query {
@@ -675,33 +676,18 @@ pub fn reconcile_text(
         };
 
         // Resolve font family + weight + style + stretch
-        let weight = resolved.font_weight.as_ref().map_or(400, |w| w.0);
-        let style = resolved
-            .font_style
-            .as_ref()
-            .map_or(crate::font::FontStyleRequest::Normal, |s| s.0);
-        let stretch = resolved.font_stretch.as_ref().map_or(100.0, |s| s.0);
-
-        // Resolve the font-family specifier. Tailwind class names (e.g. "font-mono")
-        // are resolved through the FontStore's tailwind map first.
-        let family_spec = resolved.font_family.as_deref().and_then(|spec| {
-            font_store
-                .resolve_tailwind_class(spec)
-                .or_else(|| font_store.resolve_font_family_list(spec))
-        });
-
-        let default = font_store.default_text_family.clone();
-        if let Some(handle) = font_store.resolve_font(
-            family_spec.as_deref(),
-            weight,
-            style,
-            stretch,
-            &default,
-            &asset_server,
-        ) {
-            font.font = handle.into();
-        }
-        font.weight = bevy::text::FontWeight(weight);
+        let style = resolved.font_style.as_ref();
+        let query = FontQuery {
+            weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
+            style: style.map_or(FontStyleRequest::Normal, |s| s.0),
+            stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
+        };
+        let default = &font_store.default_text_family;
+        let families = font_store.families(resolved.font_family.as_deref(), default);
+        let lang = props.lang.as_deref();
+        font.font = font_store.font_source(&families, &query, &text.0, lang, &asset_server);
+        font.font_variations = optical_size(size);
+        font.weight = bevy::text::FontWeight(query.weight);
     }
 }
 

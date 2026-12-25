@@ -2,17 +2,67 @@
 text = "system-ui"
 tty = "ui-monospace"
 
+# Where characters come from that a font doesn't have, as in macOS: the first of these
+# that has it. They are files in `noto` (see fetch.sh), or fonts of the system.
+[fallback]
+# Before the others, for text in a tty
+mono = ["JetBrains Mono"]
+families = [
+  "Noto Color Emoji",
+  "Noto Sans Symbols",
+  "Noto Sans Symbols 2",
+  "Noto Sans Math",
+  "Noto Sans Arabic",
+  "Noto Sans Hebrew",
+  "Noto Sans Thai",
+  "Noto Sans Devanagari",
+  "Noto Sans Bengali",
+  "Noto Sans Gujarati",
+  "Noto Sans Gurmukhi",
+  "Noto Sans Kannada",
+  "Noto Sans Malayalam",
+  "Noto Sans Oriya",
+  "Noto Sans Sinhala",
+  "Noto Sans Tamil",
+  "Noto Sans Telugu",
+  "Noto Sans Khmer",
+  "Noto Sans Lao",
+  "Noto Sans Myanmar",
+  "Noto Sans Armenian",
+  "Noto Sans Georgian",
+  "Noto Sans Ethiopic",
+]
+
+# Chinese, Japanese and Korean share characters, but write them differently. The
+# language decides which of these comes first. The rest stay in this order.
+[[fallback.han]]
+lang = "zh-Hans"
+family = "Noto Sans SC"
+
+[[fallback.han]]
+lang = "ja"
+family = "Noto Sans JP"
+
+[[fallback.han]]
+lang = "zh-Hant"
+family = "Noto Sans TC"
+
+[[fallback.han]]
+lang = "ko"
+family = "Noto Sans KR"
+
+# The names on the left are those of CSS. Comments say what macOS has.
 [presets]
-serif = "Liberation Serif"
-sans-serif = "Liberation Sans"
-monospace = "Liberation Mono"
+serif = "Liberation Serif" # Times
+sans-serif = "Liberation Sans" # Helvetica
+monospace = "Liberation Mono" # Courier
 cursive = "Felipa"
 fantasy = "Tangerine"
-system-ui = "Vend Sans"
-ui-serif = "DM Serif Text"
-ui-sans-serif = "Vend Sans"
-ui-monospace = "Fira Mono"
-ui-rounded = "Comfortaa"
+system-ui = "Inter" # SF Pro
+ui-serif = "Source Serif 4" # New York
+ui-sans-serif = "Inter" # SF Pro
+ui-monospace = "Geist Mono" # SF Mono
+ui-rounded = "Nunito" # SF Rounded
 code = "Fira Code"
 
 [tailwind]
@@ -29,6 +79,84 @@ font-ui-rounded = "ui-rounded"
 font-code = "code"
 
 # --- Families ---
+# Variable fonts have weights up to `max-weight`.
+
+[[family]]
+name = "Inter"
+
+[[family.variant]]
+file = "fonts/Inter.ttf"
+weight = 100
+max-weight = 900
+
+[[family.variant]]
+file = "fonts/Inter-Italic.ttf"
+weight = 100
+max-weight = 900
+italic = true
+
+# ---
+
+[[family]]
+name = "Geist Mono"
+aliases = ["GeistMono"]
+
+[[family.variant]]
+file = "fonts/GeistMono.ttf"
+weight = 100
+max-weight = 900
+
+[[family.variant]]
+file = "fonts/GeistMono-Italic.ttf"
+weight = 100
+max-weight = 900
+italic = true
+
+# ---
+
+[[family]]
+name = "JetBrains Mono"
+aliases = ["JetBrainsMono"]
+
+[[family.variant]]
+file = "fonts/JetBrainsMono.ttf"
+weight = 100
+max-weight = 800
+
+# ---
+
+[[family]]
+name = "Source Serif 4"
+aliases = ["SourceSerif4"]
+
+[[family.variant]]
+file = "fonts/SourceSerif4.ttf"
+weight = 200
+max-weight = 900
+
+[[family.variant]]
+file = "fonts/SourceSerif4-Italic.ttf"
+weight = 200
+max-weight = 900
+italic = true
+
+# ---
+
+[[family]]
+name = "Nunito"
+
+[[family.variant]]
+file = "fonts/Nunito.ttf"
+weight = 200
+max-weight = 1000
+
+[[family.variant]]
+file = "fonts/Nunito-Italic.ttf"
+weight = 200
+max-weight = 1000
+italic = true
+
+# ---
 
 [[family]]
 name = "Comfortaa"

@@ -55,7 +55,7 @@ fn main() {
                     ..default()
                 })
                 .set(AssetPlugin {
-                    file_path: "../../assets".to_string(),
+                    file_path: font::assets_dir().to_string_lossy().into_owned(),
                     ..default()
                 }),
         )

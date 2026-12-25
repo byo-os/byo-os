@@ -22,6 +22,9 @@ pub struct TextProps {
     pub font_style: Option<ByoFontStyle>,
     /// CSS font-stretch keyword or percentage.
     pub font_stretch: Option<ByoFontStretch>,
+    /// Language as in HTML (e.g. `ja`), which decides how to write characters that
+    /// several languages share. It is guessed without this.
+    pub lang: Option<String>,
     /// CSS-like event subscription string (e.g. `"click, pointerdown verbose"`).
     pub events: Option<String>,
     /// CSS pointer-events behavior (`auto` or `none`).

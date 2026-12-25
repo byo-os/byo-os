@@ -1,8 +1,11 @@
 //! Font store — TOML-based font registry with CSS Fonts Level 4 matching.
 
 use std::collections::HashMap;
+use std::path::PathBuf;
 
+use bevy::asset::io::file::FileAssetReader;
 use bevy::prelude::*;
+use bevy::text::{FontCx, FontVariationTag, FontVariations};
 use serde::Deserialize;
 
 // ---------------------------------------------------------------------------
@@ -12,6 +15,7 @@ use serde::Deserialize;
 #[derive(Deserialize)]
 struct FontRegistry {
     defaults: FontDefaults,
+    fallback: FontFallback,
     presets: HashMap<String, String>,
     tailwind: HashMap<String, String>,
     family: Vec<FontFamilyDef>,
@@ -21,6 +25,23 @@ struct FontRegistry {
 struct FontDefaults {
     text: String,
     tty: String,
+}
+
+/// Where characters come from that a font doesn't have.
+#[derive(Debug, Clone, Default, Deserialize)]
+struct FontFallback {
+    /// Before the others, for a tty.
+    mono: Vec<String>,
+    families: Vec<String>,
+    han: Vec<HanFont>,
+}
+
+/// A font for a language that writes the characters which it shares with others in its
+/// own way.
+#[derive(Debug, Clone, Deserialize)]
+struct HanFont {
+    lang: String,
+    family: String,
 }
 
 #[derive(Deserialize)]
@@ -36,6 +57,9 @@ struct FontVariantDef {
     file: String,
     #[serde(default = "default_weight")]
     weight: u16,
+    /// For a variable font, which has all weights from `weight` to this.
+    #[serde(rename = "max-weight")]
+    max_weight: Option<u16>,
     #[serde(default)]
     italic: bool,
     #[serde(default)]
@@ -68,6 +92,7 @@ pub enum FontStyleRequest {
 #[derive(Debug, Clone)]
 struct FontAxes {
     weight: u16,
+    max_weight: u16,
     italic: bool,
     slant: f32,
     stretch: f32,
@@ -95,6 +120,9 @@ pub struct FontStore {
     tailwind_map: HashMap<String, String>,
     pub default_text_family: String,
     pub default_tty_family: String,
+    fallback: FontFallback,
+    /// The language of the user, for [`Self::fallback`].
+    lang: String,
     loaded: HashMap<FontKey, Handle<Font>>,
     /// See [`Self::digit_width`].
     digit_widths: HashMap<AssetId<Font>, f32>,
@@ -116,6 +144,7 @@ impl FontStore {
                 .iter()
                 .map(|v| FontAxes {
                     weight: v.weight,
+                    max_weight: v.max_weight.unwrap_or(v.weight),
                     italic: v.italic,
                     slant: v.slant,
                     stretch: v.stretch,
@@ -156,6 +185,8 @@ impl FontStore {
             tailwind_map,
             default_text_family,
             default_tty_family,
+            fallback: registry.fallback,
+            lang: String::new(),
             loaded: HashMap::new(),
             digit_widths: HashMap::new(),
         }
@@ -219,23 +250,85 @@ impl FontStore {
         Self::resolve_chain(preset, &self.families, &self.aliases)
     }
 
-    /// Parse a CSS font-family list (e.g. `"Fira Code", monospace, sans-serif`)
-    /// and return the first resolved canonical family name.
-    pub fn resolve_font_family_list(&self, css: &str) -> Option<String> {
-        for part in css.split(',') {
+    /// Parse a CSS font-family list (e.g. `"Fira Code", monospace, sans-serif`). Names
+    /// that aren't in the registry stay as they are, since the system may know them.
+    pub fn parse_font_family_list(&self, css: &str) -> Vec<String> {
+        let parse = |part: &str| {
             let trimmed = part.trim();
             // Strip quotes
             let name = ['"', '\'']
                 .iter()
                 .find_map(|q| trimmed.strip_prefix(*q)?.strip_suffix(*q))
                 .unwrap_or(trimmed);
-            if !name.is_empty()
-                && let Some(canonical) = self.resolve_family(name)
-            {
-                return Some(canonical);
+            let family = self.resolve_family(name);
+            (!name.is_empty()).then(|| family.unwrap_or_else(|| name.to_owned()))
+        };
+        css.split(',').filter_map(parse).collect()
+    }
+
+    /// The families for a `font-family`, which may be a tailwind class, and then
+    /// the default.
+    pub fn families(&self, spec: Option<&str>, default: &str) -> Vec<String> {
+        let mut families = spec.map_or_else(Vec::new, |spec| {
+            let class = self.resolve_tailwind_class(spec);
+            class.map_or_else(|| self.parse_font_family_list(spec), |family| vec![family])
+        });
+        if !families.iter().any(|f| f == default) {
+            families.push(default.to_owned());
+        }
+        families
+    }
+
+    /// Where characters of a text come from that its font doesn't have.
+    fn fallback(&self, text: &str, lang: Option<&str>) -> Vec<FontSource> {
+        let lang = lang.and_then(han_lang).or_else(|| guess_lang(text));
+        let lang = lang.or_else(|| han_lang(&self.lang)).unwrap_or_default();
+        let (first, rest): (Vec<_>, Vec<_>) =
+            self.fallback.han.iter().partition(|h| h.lang == lang);
+        let han = first.into_iter().chain(rest).map(|h| &h.family);
+        let families = self.fallback.families.iter().chain(han);
+        families.map(FontSource::family).collect()
+    }
+
+    /// The fonts for a text: of each family, the one that matches best, and then the
+    /// fallback.
+    pub fn font_source(
+        &mut self,
+        families: &[String],
+        query: &FontQuery,
+        text: &str,
+        lang: Option<&str>,
+        asset_server: &AssetServer,
+    ) -> FontSource {
+        let mut sources = Vec::new();
+        for family in families {
+            if !self.families.contains_key(family) {
+                sources.push(FontSource::family(family));
+            } else if let Some(font) = self.resolve_font(family, query, asset_server) {
+                sources.push(font.into());
             }
         }
-        None
+        // All fonts have these.
+        if !text.is_ascii() {
+            sources.extend(self.fallback(text, lang));
+        }
+        FontSource::List(sources)
+    }
+
+    /// Like [`Self::font_source`], for text in a tty that isn't ASCII.
+    pub fn tty_font_source(
+        &mut self,
+        font: Handle<Font>,
+        asset_server: &AssetServer,
+    ) -> FontSource {
+        let mut sources = vec![font.into()];
+        for family in self.fallback.mono.clone() {
+            let family = family.to_lowercase();
+            let font = self.resolve_font(&family, &FontQuery::default(), asset_server);
+            sources.extend(font.map(FontSource::from));
+        }
+        sources.extend(self.fallback("", None));
+        FontSource::List(sources)
     }
 
     /// Find the best matching variant using CSS Fonts Level 4 algorithm.
@@ -340,7 +433,10 @@ impl FontStore {
 
         // Step 3: Weight matching
         // Exact match
-        if let Some(v) = style_filtered.iter().find(|v| v.weight == weight) {
+        if let Some(v) = style_filtered
+            .iter()
+            .find(|v| (v.weight..=v.max_weight).contains(&weight))
+        {
             return Some(v);
         }
 
@@ -386,39 +482,75 @@ impl FontStore {
         handle
     }
 
-    /// Full resolution pipeline: specifier -> family -> best match -> Handle<Font>.
-    /// Returns `None` only if the default family itself has no variants.
+    /// The font of a family that matches best, by [`Self::best_match`]. `None` if
+    /// the family isn't in the registry.
     pub fn resolve_font(
         &mut self,
-        family_spec: Option<&str>,
-        weight: u16,
-        style: FontStyleRequest,
-        stretch: f32,
-        default_family: &str,
+        family: &str,
+        query: &FontQuery,
         asset_server: &AssetServer,
     ) -> Option<Handle<Font>> {
-        // Try the specifier first (CSS font-family list or single name)
-        let canonical = family_spec
-            .and_then(|s| self.resolve_font_family_list(s))
-            .or_else(|| Some(default_family.to_string()));
-
-        let canonical = canonical?;
-
-        if let Some(axes) = self.best_match(&canonical, weight, style, stretch) {
-            let path = axes.file.clone();
-            return Some(self.get_or_load(&path, asset_server));
-        }
-
-        // Fallback: try default family
-        if canonical != default_family
-            && let Some(axes) = self.best_match(default_family, weight, style, stretch)
-        {
-            let path = axes.file.clone();
-            return Some(self.get_or_load(&path, asset_server));
-        }
-
-        None
+        let axes = self.best_match(family, query.weight, query.style, query.stretch)?;
+        let path = axes.file.clone();
+        Some(self.get_or_load(&path, asset_server))
     }
+
+    /// Whether the registry has a family.
+    pub fn has(&self, family: &str) -> bool {
+        self.families.contains_key(family)
+    }
+}
+
+/// What a font should be like.
+#[derive(Debug, Clone, Copy)]
+pub struct FontQuery {
+    pub weight: u16,
+    pub style: FontStyleRequest,
+    pub stretch: f32,
+}
+
+impl Default for FontQuery {
+    fn default() -> Self {
+        Self {
+            weight: default_weight(),
+            style: FontStyleRequest::Normal,
+            stretch: default_stretch(),
+        }
+    }
+}
+
+/// Variable fonts can have shapes for small and for large text.
+pub fn optical_size(font_size: f32) -> FontVariations {
+    FontVariations::builder()
+        .set(FontVariationTag::new(b"opsz"), font_size)
+        .build()
+}
+
+/// Which of the languages in `fallback.han` a BCP 47 tag or a POSIX locale means.
+fn han_lang(tag: &str) -> Option<&'static str> {
+    let tag = tag.split(['.', '@']).next()?.to_lowercase();
+    let mut parts = tag.split(['-', '_']);
+    match parts.next()? {
+        "ja" => Some("ja"),
+        "ko" => Some("ko"),
+        "yue" => Some("zh-Hant"),
+        "zh" => {
+            let traditional = parts.any(|p| matches!(p, "hant" | "tw" | "hk" | "mo"));
+            Some(if traditional { "zh-Hant" } else { "zh-Hans" })
+        }
+        _ => None,
+    }
+}
+
+/// Guess the language from characters that only one has. Chinese has none, except
+/// for those that spell its sounds in Taiwan.
+fn guess_lang(text: &str) -> Option<&'static str> {
+    text.chars().find_map(|c| match c {
+        '\u{3041}'..='\u{30ff}' | '\u{31f0}'..='\u{31ff}' => Some("ja"),
+        '\u{1100}'..='\u{11ff}' | '\u{3131}'..='\u{318e}' | '\u{ac00}'..='\u{d7a3}' => Some("ko"),
+        '\u{3105}'..='\u{312f}' => Some("zh-Hant"),
+        _ => None,
+    })
 }
 
 // ---------------------------------------------------------------------------
@@ -488,10 +620,47 @@ pub fn parse_font_style(s: &str) -> Option<FontStyleRequest> {
 // Startup system
 // ---------------------------------------------------------------------------
 
-/// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource.
-pub fn setup_font_store(mut commands: Commands) {
+/// Where the assets are: `BYO_ASSETS`, or else those in the repository.
+pub fn assets_dir() -> PathBuf {
+    match std::env::var_os("BYO_ASSETS") {
+        Some(dir) => std::path::absolute(&dir).unwrap_or(dir.into()),
+        None => FileAssetReader::get_base_path().join("../../assets"),
+    }
+}
+
+/// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource, and tell the
+/// text engine about the fonts to fall back to. It reads those when it needs them.
+pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
     let toml_bytes = include_str!("../../../assets/fonts/fonts.toml");
-    let store = FontStore::from_toml(toml_bytes);
+    let mut store = FontStore::from_toml(toml_bytes);
+    let locale = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
+    store.lang = ["LC_ALL", "LC_CTYPE", "LANG"]
+        .into_iter()
+        .find_map(locale)
+        .unwrap_or_default();
+
+    font_cx
+        .collection
+        .load_fonts_from_paths([assets_dir().join("fonts/noto")]);
+    let han = store.fallback.han.iter().map(|h| &h.family);
+    let missing: Vec<_> = store
+        .fallback
+        .families
+        .iter()
+        .chain(han)
+        .filter(|f| font_cx.collection.family_id(f).is_none())
+        .map(String::as_str)
+        .collect();
+    if !missing.is_empty() {
+        info!(
+            "some scripts depend on the system's fonts, run assets/fonts/fetch.sh to get: {}",
+            missing.join(", ")
+        );
+    }
+    // For emoji that aren't in the first font, whatever the text is.
+    if let Some(emoji) = store.fallback.families.first() {
+        let _ = font_cx.set_emoji_family(emoji);
+    }
     info!(
         "FontStore loaded: {} families, text default={}, tty default={}",
         store.families.len(),
@@ -517,8 +686,8 @@ mod tests {
     #[test]
     fn defaults_resolved() {
         let store = test_store();
-        assert_eq!(store.default_text_family, "vend sans");
-        assert_eq!(store.default_tty_family, "fira mono");
+        assert_eq!(store.default_text_family, "inter");
+        assert_eq!(store.default_tty_family, "geist mono");
     }
 
     #[test]
@@ -543,10 +712,10 @@ mod tests {
     #[test]
     fn resolve_preset() {
         let store = test_store();
-        assert_eq!(store.resolve_family("system-ui"), Some("vend sans".into()));
+        assert_eq!(store.resolve_family("system-ui"), Some("inter".into()));
         assert_eq!(
             store.resolve_family("ui-monospace"),
-            Some("fira mono".into())
+            Some("geist mono".into())
         );
         assert_eq!(
             store.resolve_family("serif"),
@@ -582,25 +751,83 @@ mod tests {
         );
         assert_eq!(
             store.resolve_tailwind_class("font-system"),
-            Some("vend sans".into())
+            Some("inter".into())
         );
     }
 
     #[test]
-    fn resolve_font_family_list() {
+    fn font_family_lists_keep_all_and_end_with_the_default() {
         let store = test_store();
         assert_eq!(
-            store.resolve_font_family_list("\"Fira Code\", monospace, sans-serif"),
-            Some("fira code".into())
+            store.families(Some("\"Fira Code\", 'Unknown Font', serif, "), "inter"),
+            ["fira code", "Unknown Font", "liberation serif", "inter"]
         );
         assert_eq!(
-            store.resolve_font_family_list("'Unknown Font', serif"),
-            Some("liberation serif".into())
+            store.families(Some("font-code"), "inter"),
+            ["fira code", "inter"]
+        );
+        assert_eq!(store.families(Some("system-ui"), "inter"), ["inter"]);
+        assert_eq!(store.families(None, "inter"), ["inter"]);
+    }
+
+    #[test]
+    fn languages_choose_between_han_fonts() {
+        let mut store = test_store();
+        let first = |store: &FontStore, text, lang| {
+            let all = store.fallback(text, lang);
+            assert_eq!(all.len(), 27);
+            all[23].clone()
+        };
+        assert_eq!(
+            first(&store, "漢字", None),
+            FontSource::family("Noto Sans SC")
         );
         assert_eq!(
-            store.resolve_font_family_list("NonExistent, AnotherFake"),
-            None
+            first(&store, "漢字です", None),
+            FontSource::family("Noto Sans JP")
         );
+        assert_eq!(
+            first(&store, "한자 漢字", None),
+            FontSource::family("Noto Sans KR")
+        );
+        assert_eq!(
+            first(&store, "漢字", Some("zh-TW")),
+            FontSource::family("Noto Sans TC")
+        );
+        // What the app says counts more than a guess, and that more than the locale.
+        store.lang = "ja_JP.UTF-8".into();
+        assert_eq!(
+            first(&store, "漢字", None),
+            FontSource::family("Noto Sans JP")
+        );
+        assert_eq!(
+            first(&store, "한자", None),
+            FontSource::family("Noto Sans KR")
+        );
+        assert_eq!(
+            first(&store, "です", Some("zh")),
+            FontSource::family("Noto Sans SC")
+        );
+    }
+
+    #[test]
+    fn variable_fonts_have_all_weights() {
+        let store = test_store();
+        for weight in [100, 450, 900, 1000] {
+            let italic = FontStyleRequest::Italic;
+            let font = store.best_match("inter", weight, italic, 100.0).unwrap();
+            assert_eq!(font.file, "fonts/Inter-Italic.ttf");
+        }
+    }
+
+    #[test]
+    fn fonts_of_the_registry_exist() {
+        for family in test_store().families.values() {
+            for variant in &family.variants {
+                let path = assets_dir().join(&variant.file);
+                assert!(path.exists(), "{path:?} is missing");
+            }
+        }
     }
 
     #[test]

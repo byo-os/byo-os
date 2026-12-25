@@ -9,6 +9,8 @@ A terminal-protocol-based desktop environment. All communication happens via ECM
 - On Linux, development files of a few libraries. On Debian and Ubuntu:
   `pkg-config libx11-dev libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
   libfontconfig1-dev`
+- `assets/fonts/fetch.sh` gets fonts for emoji and for scripts such as Chinese or Arabic
+  (70 MB). Without it, they depend on the fonts of the system
 
 ## Building
 

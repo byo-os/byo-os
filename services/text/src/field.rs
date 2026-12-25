@@ -178,6 +178,25 @@ impl Field {
         text.replace(' ', "\u{a0}")
     }
 
+    /// The `lang` prop, or else Japanese or Korean if there are characters that only
+    /// they have. The compositor guesses the same for each text by itself.
+    fn lang(&self) -> String {
+        let seats = self.editor.seats.values();
+        let composing = seats.filter_map(|s| Some(s.composition.as_ref()?.text.as_str()));
+        let guess = std::iter::once(self.editor.text())
+            .chain(composing)
+            .flat_map(str::chars)
+            .find_map(|c| match c {
+                '\u{3041}'..='\u{30ff}' => Some("ja"),
+                '\u{ac00}'..='\u{d7a3}' => Some("ko"),
+                _ => None,
+            });
+        prop(&self.props, "lang")
+            .or(guess)
+            .unwrap_or_default()
+            .into()
+    }
+
     fn parts(&self) -> Vec<Part> {
         let text = self.editor.text();
         let seats: Vec<_> = self
@@ -232,6 +251,8 @@ impl Field {
 
     fn line<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
         let parts = self.parts();
+        // Parts don't know what is around them, which can tell the language.
+        let lang = self.lang();
         self.starts.clear();
         self.shown.clear();
         for part in parts {
@@ -244,7 +265,7 @@ impl Field {
                     let class = format!("shrink-0 {class}");
                     byo_write!(em,
                         +view {around.as_str()} class={class} {
-                            +text {id.as_str()} content={text} class={TEXT}
+                            +text {id.as_str()} content={text} lang={lang.as_str()} class={TEXT}
                         }
                     )?;
                     self.shown.push(("view", around));
