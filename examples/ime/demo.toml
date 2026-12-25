@@ -7,6 +7,7 @@
 [[process]]
 name = "compositor"
 command = "cargo run -p byo-compositor"
+essential = true
 
 [[process]]
 name = "text"
@@ -15,6 +16,7 @@ command = "cargo run -p byo-text"
 [[process]]
 name = "fields"
 command = "python3 examples/ime/fields.py"
+restart = false
 
 [[process]]
 name = "accents"

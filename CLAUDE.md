@@ -435,6 +435,11 @@ equivalent of a single `+` with the final props. This enables:
    daemon's claimed types as `?expand` requests
 4. Daemon re-expands everything, compositor gets fresh subtrees
 
+The orchestrator starts processes that crash again (`supervisor.rs`), waiting longer
+each time. `restart` and `essential` in `system.toml` change that. Uploaded images and
+the past output of ttys aren't part of the state, so a compositor that restarts
+doesn't get them again.
+
 **Late daemon startup:** Apps can create daemon-owned types before
 the daemon has connected. The orchestrator buffers the commands.
 When the daemon subscribes, it receives the full replay. The UI

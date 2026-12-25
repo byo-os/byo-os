@@ -1,5 +1,9 @@
 # Every process has a name and command. The orchestrator spawns each
 # as a child process and communicates via stdin/stdout pipes.
+#
+# A process that crashes is started again, unless it has `restart = false`, which is
+# better for most apps. If one with `essential = true` ends or keeps crashing,
+# everything else ends, too.
 
 [[process]]
 name = "compositor"
@@ -22,3 +26,4 @@ command = "cargo run -p byo-text"
 # [[process]]
 # name = "terminal"
 # command = "byo-terminal"
+# restart = false

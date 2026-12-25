@@ -10,6 +10,7 @@ use std::time::Duration;
 
 use tokio::io::{AsyncReadExt, AsyncWriteExt};
 use tokio::process::Command as TokioCommand;
+use tokio::sync::mpsc::UnboundedSender;
 
 use bytes::Bytes;
 
@@ -25,6 +26,15 @@ const DRAIN_TIMEOUT: Duration = Duration::from_secs(1);
 /// Unique identifier for a managed process.
 #[derive(Debug, Copy, Clone, Eq, PartialEq, Hash)]
 pub struct ProcessId(pub u32);
+
+/// How a child process has ended.
+#[derive(Debug)]
+pub struct Exit {
+    pub process: ProcessId,
+    pub success: bool,
+    /// For the log, e.g. `exit status: 1`.
+    pub reason: String,
+}
 
 /// How a process is hosted/executed.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -110,12 +120,15 @@ impl Handler for CollectHandler {
 ///   and sends `RouterMsg`s to `router_tx`.
 /// - A writer task that receives `WriteMsg`s and writes to the child's stdin
 ///   with appropriate APC framing.
+///
+/// `exit_tx` is told when the process has ended.
 pub fn spawn_process(
     id: ProcessId,
     name: String,
     command: &str,
     args: &[String],
     router_tx: TrackedUnboundedSender<RouterMsg>,
+    exit_tx: UnboundedSender<Exit>,
 ) -> std::io::Result<Process> {
     // Split the command string on whitespace so that commands like
     // "cargo run -p byo-compositor" work without requiring separate args.
@@ -156,7 +169,12 @@ pub fn spawn_process(
             }
         }
         let _ = router_tx.send(RouterMsg::Disconnected { process: id });
-        let _ = child.wait().await;
+        let status = child.wait().await;
+        let _ = exit_tx.send(Exit {
+            process: id,
+            success: status.as_ref().is_ok_and(|s| s.success()),
+            reason: status.map_or_else(|e| e.to_string(), |s| s.to_string()),
+        });
     });
 
     Ok(Process {

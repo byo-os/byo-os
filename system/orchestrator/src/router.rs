@@ -197,6 +197,11 @@ impl Router {
             .any(|p| p.kind == ProcessKind::Subprocess)
     }
 
+    /// Whether a process is connected, or has left things to do.
+    pub fn has_process(&self, id: ProcessId) -> bool {
+        self.processes.contains_key(&id)
+    }
+
     /// Get the client name for a process ID.
     fn client_name(&self, id: ProcessId) -> Option<&str> {
         self.processes.get(&id).map(|p| p.name.as_str())

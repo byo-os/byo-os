@@ -4,6 +4,8 @@
 name = "compositor"
 command = "byo-compositor"
 args = ["--fullscreen"]
+# Without it, one would see nothing. systemd starts everything anew then.
+essential = true
 
 [[process]]
 name = "controls"

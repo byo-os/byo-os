@@ -18,6 +18,16 @@ pub struct ProcessConfig {
     pub command: String,
     #[serde(default)]
     pub args: Vec<String>,
+    /// Start it again if it crashes. It stays closed if it ends by itself.
+    #[serde(default = "yes")]
+    pub restart: bool,
+    /// Nothing works without it. If it ends or keeps crashing, everything does.
+    #[serde(default)]
+    pub essential: bool,
+}
+
+fn yes() -> bool {
+    true
 }
 
 impl Config {
@@ -71,6 +81,7 @@ mod tests {
         assert_eq!(config.process[0].command, "byo-compositor");
         assert!(config.process[0].args.is_empty());
         assert_eq!(config.process[1].name, "controls");
+        assert!(config.process[0].restart && !config.process[0].essential);
     }
 
     #[test]

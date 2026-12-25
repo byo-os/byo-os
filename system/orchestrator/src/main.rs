@@ -4,8 +4,9 @@ use tracing::{error, info};
 
 use byo_orchestrator::channel::tracked_unbounded_channel;
 use byo_orchestrator::config::{Config, ProcessConfig};
-use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg, spawn_process};
+use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use byo_orchestrator::router::{Router, RouterMsg};
+use byo_orchestrator::supervisor::{End, Supervisor, Timing};
 use byo_orchestrator::timer::timer_service;
 
 #[tokio::main]
@@ -51,6 +52,9 @@ async fn main() {
             name,
             command,
             args: extra_args,
+            // Someone is there to start it again.
+            restart: false,
+            essential: false,
         });
     }
 
@@ -59,39 +63,11 @@ async fn main() {
     // Central router channel — all process reader tasks send here.
     let (router_tx, mut router_rx) = tracked_unbounded_channel::<RouterMsg>("router", 1024, 512);
 
-    // Spawn all configured processes and register with the router.
     let mut router = Router::new();
-    let mut next_id = 1u32;
-
-    for proc_config in &config.process {
-        let pid = ProcessId(next_id);
-        next_id += 1;
-
-        info!(
-            "spawning process '{}': {} {:?}",
-            proc_config.name, proc_config.command, proc_config.args
-        );
-
-        match spawn_process(
-            pid,
-            proc_config.name.clone(),
-            &proc_config.command,
-            &proc_config.args,
-            router_tx.clone(),
-        ) {
-            Ok(process) => {
-                router.add_process(process);
-                info!("started process '{}' (id={})", proc_config.name, pid.0);
-            }
-            Err(e) => {
-                error!("failed to spawn '{}': {e}", proc_config.name);
-            }
-        }
-    }
 
     // Spawn the timer service (in-process, no subprocess).
     {
-        let timer_pid = ProcessId(next_id);
+        let timer_pid = ProcessId(1);
         let (timer_write_tx, timer_write_rx) =
             tracked_unbounded_channel::<WriteMsg>("write-timer-service", 512, 256);
         router.add_process(Process {
@@ -105,30 +81,13 @@ async fn main() {
         info!("spawned timer service (id={})", timer_pid.0);
     }
 
-    // Drop our copy of the sender — the router loop only needs the receiver.
-    // Reader tasks hold their own clones.
-    drop(router_tx);
-
-    // Main router loop.
-    info!("entering router loop");
-    let mut ticks = tokio::time::interval(std::time::Duration::from_secs(1));
-    loop {
-        tokio::select! {
-            msg = router_rx.recv() => match msg {
-                Some(msg) => router.handle(msg).await,
-                None => break,
-            },
-            now = ticks.tick() => router.check_timeouts(now.into_std()),
-        }
-
-        // If all processes have disconnected, exit.
-        if !router.has_processes() {
-            info!("all processes disconnected, shutting down");
-            break;
-        }
-    }
+    let supervisor = Supervisor::new(config.process, Timing::default(), 2, router_tx);
+    let end = supervisor.run(&mut router, &mut router_rx).await;
 
     info!("byo-orchestrator exiting");
+    if end == End::Broken {
+        std::process::exit(1);
+    }
 }
 
 /// Find the config file path. Checks:
