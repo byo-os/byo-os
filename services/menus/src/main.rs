@@ -363,7 +363,9 @@ impl Menus {
             menus.push((id, page.commands));
         };
 
-        let fallback = app_id.rsplit('.').next().unwrap_or_default();
+        // Windows programs have the names of their files.
+        let id = app_id.strip_suffix(".exe").unwrap_or(app_id);
+        let fallback = id.rsplit('.').next().unwrap_or_default();
         let name = app.map_or(fallback, |a| text(a, "name"));
         let name = if name.is_empty() {
             text(window, "title")
