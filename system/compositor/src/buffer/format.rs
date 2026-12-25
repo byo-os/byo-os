@@ -49,6 +49,11 @@ const NV12: &[Plane] = &[
     plane(TextureFormat::R8Unorm, 1, 1),
     plane(TextureFormat::Rg8Unorm, 2, 2),
 ];
+/// Ten bits, which are the upper ones of sixteen.
+const P010: &[Plane] = &[
+    plane(TextureFormat::R16Unorm, 2, 1),
+    plane(TextureFormat::Rg16Unorm, 4, 2),
+];
 const YUV420: &[Plane] = &[
     plane(TextureFormat::R8Unorm, 1, 1),
     plane(TextureFormat::R8Unorm, 1, 2),
@@ -68,6 +73,7 @@ impl Format {
         "abgr16161616f",
         "xbgr16161616f",
         "nv12",
+        "p010",
         "yuv420",
     ];
 
@@ -84,6 +90,7 @@ impl Format {
             "abgr16161616f" => (Model::Rgba, false, RGBA16F),
             "xbgr16161616f" => (Model::Rgbx, false, RGBA16F),
             "nv12" => (Model::Yuv2, false, NV12),
+            "p010" => (Model::Yuv2, false, P010),
             "yuv420" => (Model::Yuv3, false, YUV420),
             _ => return None,
         };
@@ -92,6 +99,13 @@ impl Format {
             swap,
             planes,
         })
+    }
+}
+
+impl Format {
+    /// Whether not all GPUs can use it.
+    pub fn is_rare(&self) -> bool {
+        self.planes[0].texture == TextureFormat::R16Unorm
     }
 }
 

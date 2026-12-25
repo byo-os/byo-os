@@ -36,7 +36,7 @@ is blue, green, red, alpha.
 - `argb8888`, `abgr8888`, `argb2101010`, `abgr2101010`, `abgr16161616f`. Colors are
   multiplied by alpha, as is usual for these.
 - The same with `x` instead of `a`, which are opaque.
-- `nv12` and `yuv420`, for video.
+- `nv12` and `yuv420`, for video, and `p010` with ten bits, if the GPU has that.
 
 A view can show a part of a buffer: `background-image-source="x y width height"`.
 

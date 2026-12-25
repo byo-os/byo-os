@@ -453,6 +453,9 @@ impl Support {
         let physical = adapter.raw_physical_device();
         let formats = Format::NAMES.iter().filter_map(|name| {
             let format = Format::parse(name)?;
+            if format.is_rare() && !device.features().contains(super::RARE_FORMATS) {
+                return None;
+            }
             let modifiers = modifiers_of(instance, physical, &format);
             (!modifiers.is_empty()).then_some((*name, modifiers))
         });

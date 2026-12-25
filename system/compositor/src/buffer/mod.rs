@@ -18,6 +18,7 @@ use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 use bevy::render::renderer::{RenderAdapter, RenderDevice};
+use bevy::render::settings::WgpuFeatures;
 use byo::{FromProps, ToProps};
 
 use crate::io::StdoutEmitter;
@@ -124,7 +125,7 @@ fn damaged_rows(damage: Option<&str>, height: u32) -> Vec<(u32, u32)> {
 }
 
 /// What to multiply (Y, U, V, 1) with to get RGB.
-fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32) -> Mat4 {
+fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32, is_10_bit: bool) -> Mat4 {
     let (kr, kb) = match matrix {
         Some("bt601") => (0.299, 0.114),
         Some("bt2020") => (0.2627, 0.0593),
@@ -141,15 +142,23 @@ fn yuv_to_rgb(matrix: Option<&str>, range: Option<&str>, height: u32) -> Mat4 {
         Vec4::new(r, -r * kr / kg, 0.0, 0.0),
         Vec4::W,
     );
-    let (black, y, uv) = match range {
-        Some("full") => (0.0, 1.0, 1.0),
-        _ => (16.0 / 255.0, 255.0 / 219.0, 255.0 / 224.0),
+    // The numbers as they are stored, for 0 to 1 in the texture.
+    let (steps, max) = match is_10_bit {
+        true => (65535.0 / 256.0, 255.75),
+        false => (255.0, 255.0),
     };
-    let middle = 128.0 / 255.0;
+    let (black, y, uv) = match range {
+        Some("full") => (0.0, steps / max, steps / max),
+        _ => (16.0 / steps, steps / 219.0, steps / 224.0),
+    };
+    let middle = 128.0 / steps;
     convert
         * Mat4::from_scale(Vec3::new(y, uv, uv))
         * Mat4::from_translation(-Vec3::new(black, middle, middle))
 }
+
+/// What formats with more than 8 bits in several planes need.
+const RARE_FORMATS: WgpuFeatures = WgpuFeatures::TEXTURE_FORMAT_16BIT_NORM;
 
 /// Cursors aren't larger than this.
 const MAX_SMALL: u32 = 256;
@@ -322,6 +331,13 @@ fn open(props: &BufferProps, modifier: &str) -> Result<Opened, String> {
     Ok((format, size, Vec::new(), Some(memory)))
 }
 
+fn can_use(world: &World, props: &BufferProps) -> bool {
+    let format = props.format.as_deref().and_then(Format::parse);
+    let device = world.get_resource::<RenderDevice>();
+    !format.is_some_and(|f| f.is_rare())
+        || device.is_none_or(|d| d.features().contains(RARE_FORMATS))
+}
+
 /// Read a buffer that has just been changed, and tell the program that it may use its
 /// memory again.
 pub fn update(world: &mut World, entity: Entity) {
@@ -339,6 +355,7 @@ pub fn update(world: &mut World, entity: Entity) {
     let (old_size, old_format) = (picture.size, picture.format);
     let follows = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
     let result = match &props.modifier {
+        _ if !can_use(world, &props) => Err("the GPU can't use this format".into()),
         Some(modifier) => open(&props, modifier),
         None => {
             let is_small = old_size.max_element() <= MAX_SMALL;
@@ -370,7 +387,12 @@ pub fn update(world: &mut World, entity: Entity) {
             let small = small_image(size, &format, &uploads);
             let small = small.map(|i| world.resource_mut::<Assets<Image>>().add(i));
             let matrix = props.color_matrix.as_deref();
-            let colors = yuv_to_rgb(matrix, props.color_range.as_deref(), size.y);
+            let colors = yuv_to_rgb(
+                matrix,
+                props.color_range.as_deref(),
+                size.y,
+                format.is_rare(),
+            );
             world.resource_mut::<Conversions>().0.push(Conversion {
                 buffer: entity,
                 image: image.clone(),
@@ -404,5 +426,28 @@ pub fn update(world: &mut World, entity: Entity) {
     };
     if let Some(release) = release {
         release.send(error);
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn colors_of_videos() {
+        let near = |color: Vec4, expected: Vec3| {
+            let difference = (color.truncate() - expected).abs().max_element();
+            assert!(difference < 0.005, "{color} isn't {expected}");
+        };
+        let bt709 = Some("bt709");
+        for (is_10_bit, unit) in [(false, 1.0_f32 / 255.0), (true, 256.0 / 65535.0)] {
+            let limited = yuv_to_rgb(bt709, None, 0, is_10_bit);
+            let color = |y: f32, u: f32, v: f32| Vec4::new(y * unit, u * unit, v * unit, 1.0);
+            near(limited * color(16.0, 128.0, 128.0), Vec3::ZERO);
+            near(limited * color(235.0, 128.0, 128.0), Vec3::ONE);
+            near(limited * color(62.6, 102.3, 240.0), Vec3::X);
+            let full = yuv_to_rgb(Some("bt601"), Some("full"), 0, is_10_bit);
+            near(full * color(76.2, 85.0, 255.5), Vec3::X);
+        }
     }
 }
