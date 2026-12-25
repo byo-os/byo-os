@@ -71,6 +71,11 @@ pub struct ViewProps {
     // Input events
     pub events: Option<String>,
     pub pointer_events: Option<ByoPointerEvents>,
+    // Focus (see INPUT.md)
+    pub focusable: bool,
+    pub focus_over: bool,
+    pub input_purpose: Option<String>,
+    pub caret: Option<String>,
     // Box shadow
     pub box_shadow: Option<String>,
     #[prop(skip)]

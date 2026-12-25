@@ -6,10 +6,12 @@ use bevy::ecs::component::Mutable;
 use bevy::ecs::message::MessageCursor;
 use bevy::prelude::*;
 use byo::props::FromProps;
+use byo::protocol::MessageKind;
 use byo::tree::arrange_children;
 
 use crate::components::*;
 use crate::events::engine::{EngineHandle, EngineInput};
+use crate::events::seat::{SeatInput, SeatMember};
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::measure::MeasureRequest;
@@ -217,6 +219,26 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 });
             }
 
+            byo::Command::Message {
+                kind:
+                    kind @ (MessageKind::Focus
+                    | MessageKind::Blur
+                    | MessageKind::Text
+                    | MessageKind::Compose
+                    | MessageKind::Assign
+                    | MessageKind::KeyDown
+                    | MessageKind::KeyUp),
+                target,
+                props,
+                ..
+            } => {
+                world.write_message(SeatInput::Message {
+                    kind: kind.clone(),
+                    target: target.to_string(),
+                    props: props.clone(),
+                });
+            }
+
             _ => {}
         }
     }
@@ -328,6 +350,9 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         }
         "window" => set_component::<WindowProps>(world, entity, props, replace),
         "tty" => set_component::<TtyProps>(world, entity, props, replace),
+        "keyboard" | "pointer" | "ime" => {
+            set_component::<SeatMember>(world, entity, props, replace);
+        }
         _ => {}
     }
 }
@@ -419,6 +444,10 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 ActiveTransitions::default(),
             ));
         }
+        "keyboard" | "pointer" | "ime" => {
+            world.entity_mut(entity).insert(SeatMember::default());
+        }
+        "seat" => {}
         _ => {
             world.entity_mut(entity).insert(Node::default());
         }

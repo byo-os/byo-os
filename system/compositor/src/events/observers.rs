@@ -25,6 +25,8 @@ type ByoEntityFilter = Or<(
     With<ByoWindow>,
 )>;
 
+use super::seat::SeatInput;
+
 use super::engine::{
     Button, CaptureState, ClickSpines, EngineHandle, EngineInput, Modifiers, PointerData,
     PointerEvent, PointerType, SpineNode,
@@ -597,8 +599,13 @@ pub fn update_frame_captures(state: Res<CaptureState>, mut captures: ResMut<Fram
 // Global observers
 // ---------------------------------------------------------------------------
 
-fn on_pointer_down(mut event: On<PointerPress>, dispatcher: Dispatcher) {
+fn on_pointer_down(
+    mut event: On<PointerPress>,
+    dispatcher: Dispatcher,
+    mut seats: MessageWriter<SeatInput>,
+) {
     event.propagate(false);
+    seats.write(SeatInput::Press(event.entity));
     dispatcher.send(
         event.entity,
         EventKind::PointerDown,

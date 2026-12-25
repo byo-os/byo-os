@@ -1,0 +1,833 @@
+//! Seats: who has the focus, and where keys go.
+//!
+//! A seat is a person, with their keyboards and pointers. Each has its own focus,
+//! which has nothing to do with that of others, or with what is on top. See
+//! `INPUT.md`.
+//!
+//! Keys of a seat are delivered one at a time: what one of them does, such as
+//! moving the focus, decides where the next goes. [`run_seats`] sends a key to the
+//! engine, which takes it through its spine, and goes on once that is done.
+
+use std::collections::{HashMap, HashSet, VecDeque};
+use std::sync::Mutex;
+use std::sync::mpsc::Receiver;
+
+use bevy::ecs::message::MessageCursor;
+use bevy::input::ButtonState;
+use bevy::input::keyboard::{Key, KeyCode, KeyboardInput};
+use bevy::prelude::*;
+use byo::FromProps;
+use byo::protocol::{EventKind, MessageKind, Prop};
+
+use super::config::{EventSubscriptions, Phase};
+use super::engine::{EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
+use crate::id_map::IdMap;
+use crate::io::StdoutEmitter;
+use crate::props::view::ViewProps;
+use crate::tree::ByoNode;
+
+/// Local IDs of the objects that the compositor makes.
+pub const SEAT: &str = "seat";
+pub const KEYBOARD: &str = "keyboard";
+pub const POINTER: &str = "pointer";
+
+/// Props of what belongs to a seat: a `keyboard`, `pointer` or `ime`.
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct SeatMember {
+    /// Without one, devices belong to the compositor's seat, and input methods to
+    /// all.
+    pub seat: Option<String>,
+    pub disabled: bool,
+}
+
+/// Something that happens to a seat.
+#[derive(Message, Clone)]
+pub enum SeatInput {
+    /// A message from another client.
+    Message {
+        kind: MessageKind,
+        target: String,
+        props: Vec<Prop>,
+    },
+    /// The compositor's pointer pressed an object.
+    Press(Entity),
+}
+
+/// Something that waits for the keys before it.
+#[derive(Debug)]
+enum Queued {
+    Key(KeyInput),
+    Focus(String),
+}
+
+#[derive(Debug, Clone, Default)]
+struct KeyInput {
+    down: bool,
+    repeat: bool,
+    keyboard: String,
+    /// What it means in the layout of the keyboard, as in the W3C's `key`.
+    key: String,
+    /// Which key it is, as in the W3C's `code`.
+    code: String,
+    text: Option<String>,
+    modifiers: Modifiers,
+}
+
+/// An object that has the focus. Those above it in the stack got theirs without
+/// taking it away.
+#[derive(Debug)]
+struct Focus {
+    target: String,
+    /// The `focus-over` object that it is in.
+    scope: Option<String>,
+    /// Text that an input method hasn't finished yet.
+    composing: String,
+    /// Input methods that know about it.
+    imes: Vec<String>,
+}
+
+#[derive(Debug, Default)]
+struct Seat {
+    /// Keys go to the last.
+    focus: Vec<Focus>,
+    queue: VecDeque<Queued>,
+    /// The key that is being delivered.
+    current: Option<KeyInput>,
+}
+
+#[derive(Resource)]
+pub struct Seats {
+    /// The name that the orchestrator knows the compositor by.
+    client: String,
+    seats: HashMap<String, Seat>,
+    done: Mutex<Receiver<KeyDone>>,
+    /// Modifiers that are down on the window's keyboard.
+    modifiers: HashSet<KeyCode>,
+    /// As the engine knows it.
+    pointer_seat: Option<String>,
+}
+
+impl Seats {
+    pub fn new(client: String, done: Receiver<KeyDone>) -> Self {
+        Self {
+            client,
+            seats: HashMap::new(),
+            done: Mutex::new(done),
+            modifiers: HashSet::new(),
+            pointer_seat: None,
+        }
+    }
+
+    fn own(&self, id: &str) -> String {
+        format!("{}:{id}", self.client)
+    }
+}
+
+/// The name that the orchestrator gave this process.
+pub fn client_name() -> String {
+    std::env::var("BYO_CLIENT").unwrap_or_else(|_| "compositor".into())
+}
+
+/// Where [`run_seats`] left off.
+#[derive(Default)]
+pub struct Cursors {
+    inputs: MessageCursor<SeatInput>,
+    keys: MessageCursor<KeyboardInput>,
+}
+
+pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
+    let inputs = world.resource::<Messages<SeatInput>>();
+    let inputs: Vec<SeatInput> = cursors.inputs.read(inputs).cloned().collect();
+    let keys = world.resource::<Messages<KeyboardInput>>();
+    let keys: Vec<KeyboardInput> = cursors.keys.read(keys).cloned().collect();
+
+    world.resource_scope(|world, mut seats: Mut<Seats>| {
+        let mut run = Run {
+            world,
+            seats: &mut seats,
+        };
+        run.update_pointer_seat();
+        run.forget_what_is_gone();
+        for input in inputs {
+            run.input(input);
+        }
+        for key in keys {
+            run.window_key(key);
+        }
+        run.finish_keys();
+        run.start_keys();
+        run.update_imes();
+    });
+}
+
+struct Run<'a> {
+    world: &'a World,
+    seats: &'a mut Seats,
+}
+
+fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+fn has_flag(props: &[Prop], name: &str) -> bool {
+    props.iter().any(|p| match p {
+        Prop::Boolean { key } => key == name,
+        Prop::Value { key, value } => key == name && value == "true",
+        _ => false,
+    })
+}
+
+/// `id` as an object of `owner`'s client means it.
+fn relative_to(owner: &str, id: &str) -> String {
+    match owner.split_once(':') {
+        Some((client, _)) if !id.contains(':') => format!("{client}:{id}"),
+        _ => id.to_owned(),
+    }
+}
+
+impl Run<'_> {
+    // -- objects -------------------------------------------------------------
+
+    fn entity(&self, id: &str) -> Option<Entity> {
+        self.world.resource::<IdMap>().get_entity(id)
+    }
+
+    fn node(&self, entity: Entity) -> Option<&ByoNode> {
+        self.world.get::<ByoNode>(entity)
+    }
+
+    fn id(&self, entity: Entity) -> Option<&str> {
+        self.node(entity)?.id.as_deref()
+    }
+
+    fn is_a(&self, id: &str, kind: &str) -> bool {
+        let node = self.entity(id).and_then(|e| self.node(e));
+        node.is_some_and(|n| n.kind == kind)
+    }
+
+    /// An object and all it is in, innermost first.
+    fn path(&self, entity: Entity) -> impl Iterator<Item = Entity> + '_ {
+        std::iter::successors(Some(entity), |e| {
+            let parent = self.node(*e).and_then(|n| n.parent);
+            // Not everything is an object, e.g. the rows of a tty.
+            parent.or_else(|| match self.node(*e) {
+                Some(_) => None,
+                None => self.world.get::<ChildOf>(*e).map(|c| c.parent()),
+            })
+        })
+    }
+
+    fn view(&self, entity: Entity) -> Option<&ViewProps> {
+        self.world.get::<ViewProps>(entity)
+    }
+
+    fn scope_of(&self, entity: Entity) -> Option<Entity> {
+        self.path(entity)
+            .find(|e| self.view(*e).is_some_and(|v| v.focus_over))
+    }
+
+    fn send_to_engine(&self, input: EngineInput) {
+        self.world.resource::<EngineHandle>().send(input);
+    }
+
+    // -- seats ---------------------------------------------------------------
+
+    /// The seat with that name, if there is one, or the compositor's own.
+    fn seat(&self, name: Option<&str>) -> Option<String> {
+        let own = self.seats.own(SEAT);
+        match name {
+            None => Some(own),
+            Some(name) if name == own || self.is_a(name, "seat") => Some(name.to_owned()),
+            Some(name) => {
+                warn!("there is no seat {name:?}");
+                None
+            }
+        }
+    }
+
+    fn seat_of_device(&self, id: &str) -> Option<String> {
+        let member = self
+            .entity(id)
+            .and_then(|e| self.world.get::<SeatMember>(e));
+        if member.is_some_and(|m| m.disabled) {
+            return None;
+        }
+        let seat = member.and_then(|m| m.seat.as_deref());
+        self.seat(seat.map(|s| relative_to(id, s)).as_deref())
+    }
+
+    fn state(&mut self, seat: &str) -> &mut Seat {
+        self.seats.seats.entry(seat.to_owned()).or_default()
+    }
+
+    fn update_pointer_seat(&mut self) {
+        let seat = self.seat_of_device(&self.seats.own(POINTER));
+        let seat = seat.unwrap_or_default();
+        if self.seats.pointer_seat.as_ref() != Some(&seat) {
+            self.seats.pointer_seat = Some(seat.clone());
+            self.send_to_engine(EngineInput::PointerSeat(seat));
+        }
+    }
+
+    fn forget_what_is_gone(&mut self) {
+        let names: Vec<String> = self.seats.seats.keys().cloned().collect();
+        for name in names {
+            if name != self.seats.own(SEAT) && !self.is_a(&name, "seat") {
+                self.unfocus(&name, 0);
+                self.seats.seats.remove(&name);
+                continue;
+            }
+            let focus = &self.seats.seats[&name].focus;
+            let gone = focus.iter().position(|f| self.entity(&f.target).is_none());
+            if let Some(level) = gone {
+                self.unfocus(&name, level);
+            }
+        }
+    }
+
+    // -- focus ---------------------------------------------------------------
+
+    /// Send an event about the focus on `target`, which nobody has to answer.
+    fn notify(&self, seat: &str, kind: EventKind, target: &str, ids: &[String]) {
+        let spine: Vec<SpineNode> = ids
+            .iter()
+            .map(|id| SpineNode {
+                passive: true,
+                ..SpineNode::direct(id.clone(), 0.0, 0.0, 0.0, 0.0)
+            })
+            .collect();
+        if spine.is_empty() {
+            return;
+        }
+        let mut props = vec![Prop::val("target", target), Prop::val("seat", seat)];
+        if let Some(view) = self.entity(target).and_then(|e| self.view(e)) {
+            if let Some(purpose) = &view.input_purpose {
+                props.push(Prop::val("purpose", purpose.as_str()));
+            }
+            if let Some(caret) = &view.caret {
+                props.push(Prop::val("caret", relative_to(target, caret)));
+            }
+        }
+        self.send_to_engine(EngineInput::Key(KeyEvent {
+            kind,
+            seat: seat.to_owned(),
+            props,
+            spine,
+            imes: Vec::new(),
+            key: None,
+            text: None,
+            report: false,
+        }));
+    }
+
+    /// Tell the object itself, if it wants to know.
+    fn notify_target(&self, seat: &str, kind: EventKind, target: &str) {
+        let subscriptions = self
+            .entity(target)
+            .and_then(|e| self.world.get::<EventSubscriptions>(e));
+        if subscriptions.is_some_and(|s| s.get(&kind).is_some()) {
+            self.notify(seat, kind, target, &[target.to_owned()]);
+        }
+    }
+
+    /// Take away the focus of a level and all that are above it.
+    fn unfocus(&mut self, seat: &str, level: usize) {
+        while self.state(seat).focus.len() > level {
+            // What was typed isn't lost.
+            let top = self.state(seat).focus.len() - 1;
+            self.finish_composition(seat, top);
+            let Some(focus) = self.state(seat).focus.pop() else {
+                return;
+            };
+            self.notify(seat, EventKind::Blur, &focus.target, &focus.imes);
+            self.notify_target(seat, EventKind::Blur, &focus.target);
+        }
+    }
+
+    /// Give an object the focus. What had it loses it, unless the object is in a
+    /// `focus-over` that wasn't in the stack yet.
+    fn focus(&mut self, seat: &str, target: &str) {
+        let Some(entity) = self.entity(target) else {
+            warn!("can't focus {target:?}, which doesn't exist");
+            return;
+        };
+        let scope = self
+            .scope_of(entity)
+            .and_then(|e| self.id(e))
+            .map(str::to_owned);
+        let stack = &self.state(seat).focus;
+        let level = match stack.iter().position(|f| f.scope == scope) {
+            Some(level) => level,
+            None if scope.is_none() => 0,
+            None => stack.len(),
+        };
+        if stack.get(level).is_some_and(|f| f.target == target) {
+            self.unfocus(seat, level + 1);
+            return;
+        }
+        self.unfocus(seat, level);
+        self.state(seat).focus.push(Focus {
+            target: target.to_owned(),
+            scope,
+            composing: String::new(),
+            imes: Vec::new(),
+        });
+        self.notify_target(seat, EventKind::Focus, target);
+    }
+
+    /// Objects that Tab goes through, in the order of the tree. They are in the
+    /// same `focus-over` or window as what has the focus.
+    fn tab_order(&self, seat: &Seat) -> Vec<Entity> {
+        let focused = seat.focus.last().and_then(|f| self.entity(&f.target));
+        let around = focused.and_then(|e| {
+            self.scope_of(e).or_else(|| {
+                self.path(e)
+                    .find(|e| self.node(*e).is_some_and(|n| n.kind == "window"))
+            })
+        });
+        let roots = match around {
+            Some(around) => vec![around],
+            None => {
+                let nodes = self.world.iter_entities();
+                let mut roots: Vec<Entity> = nodes
+                    .filter(|e| {
+                        let node = e.get::<ByoNode>();
+                        node.is_some_and(|n| {
+                            n.parent.is_none() && (focused.is_none() || n.kind != "window")
+                        })
+                    })
+                    .map(|e| e.id())
+                    .collect();
+                roots.sort_by_key(|e| (self.node(*e).map_or(0, |n| n.order), *e));
+                roots
+            }
+        };
+
+        let mut order = Vec::new();
+        let mut stack: Vec<Entity> = roots.iter().rev().copied().collect();
+        while let Some(entity) = stack.pop() {
+            let view = self.view(entity);
+            if !roots.contains(&entity) || around.is_none() {
+                let is_window = self.node(entity).is_some_and(|n| n.kind == "window");
+                let other_scope = is_window && focused.is_some();
+                if other_scope || view.is_some_and(|v| v.focus_over) {
+                    continue;
+                }
+            }
+            if view.is_some_and(|v| v.focusable) && self.is_visible(entity) {
+                order.push(entity);
+            }
+            if let Some(node) = self.node(entity) {
+                let mut children = node.children.clone();
+                children.sort_by_key(|c| self.node(*c).map_or(0, |n| n.order));
+                stack.extend(children.into_iter().rev());
+            }
+        }
+        order
+    }
+
+    fn is_visible(&self, entity: Entity) -> bool {
+        let visible = self.world.get::<InheritedVisibility>(entity);
+        let size = self.world.get::<ComputedNode>(entity);
+        visible.is_none_or(|v| v.get()) && size.is_none_or(|n| !n.is_empty())
+    }
+
+    fn move_focus(&mut self, seat: &str, backwards: bool) {
+        let order = self.tab_order(&self.seats.seats[seat]);
+        if order.is_empty() {
+            return;
+        }
+        let focused = self.state(seat).focus.last().map(|f| f.target.clone());
+        let focused = focused.and_then(|id| self.entity(&id));
+        let current = focused.and_then(|e| order.iter().position(|o| *o == e));
+        let next = match (current, backwards) {
+            (Some(i), false) => (i + 1) % order.len(),
+            (Some(i), true) => (i + order.len() - 1) % order.len(),
+            (None, false) => 0,
+            (None, true) => order.len() - 1,
+        };
+        if let Some(id) = self.id(order[next]).map(str::to_owned) {
+            self.focus(seat, &id);
+        }
+    }
+
+    // -- text ----------------------------------------------------------------
+
+    /// Nodes that a key event on `target` goes through, root → leaf.
+    fn spine(&self, target: &str, kind: &EventKind) -> Vec<SpineNode> {
+        let Some(entity) = self.entity(target) else {
+            return Vec::new();
+        };
+        let mut spine: Vec<SpineNode> = self
+            .path(entity)
+            .filter_map(|e| {
+                let sub = self.world.get::<EventSubscriptions>(e)?.get(kind)?;
+                Some(SpineNode {
+                    phase: sub.phase,
+                    passive: sub.passive,
+                    ..SpineNode::direct(self.id(e)?.to_owned(), 0.0, 0.0, 0.0, 0.0)
+                })
+            })
+            .collect();
+        spine.reverse();
+        spine
+    }
+
+    fn send_text(&self, seat: &str, target: &str, kind: EventKind, mut props: Vec<Prop>) {
+        let spine = self.spine(target, &kind);
+        props.push(Prop::val("seat", seat));
+        self.send_to_engine(EngineInput::Key(KeyEvent {
+            kind,
+            seat: seat.to_owned(),
+            props,
+            spine,
+            imes: Vec::new(),
+            key: None,
+            text: None,
+            report: false,
+        }));
+    }
+
+    /// Insert what an input method was composing, because it can't go on.
+    fn finish_composition(&mut self, seat: &str, level: usize) {
+        let focus = &mut self.state(seat).focus[level];
+        let text = std::mem::take(&mut focus.composing);
+        if !text.is_empty() {
+            let target = focus.target.clone();
+            let props = vec![Prop::val("text", text)];
+            self.send_text(seat, &target, EventKind::TextInput, props);
+        }
+    }
+
+    /// Input methods that serve what an object of a seat takes.
+    fn imes_for(&self, seat: &str, target: &str) -> Vec<String> {
+        let Some(entity) = self.entity(target) else {
+            return Vec::new();
+        };
+        let takes_text = self
+            .world
+            .get::<EventSubscriptions>(entity)
+            .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
+        let purpose = self.view(entity).and_then(|v| v.input_purpose.as_deref());
+        if !takes_text || purpose == Some("password") {
+            return Vec::new();
+        }
+        let mut imes: Vec<String> = self
+            .world
+            .iter_entities()
+            .filter_map(|e| {
+                let node = e.get::<ByoNode>().filter(|n| n.kind == "ime")?;
+                let member = e.get::<SeatMember>()?;
+                let id = node.id.as_deref()?;
+                let own = member.seat.as_deref().map(|s| relative_to(id, s));
+                let serves = !member.disabled && own.is_none_or(|s| s == seat);
+                serves.then(|| id.to_owned())
+            })
+            .collect();
+        imes.sort();
+        imes
+    }
+
+    /// Tell input methods what they have to do with from now on. They come and go,
+    /// and so does whether the object takes text.
+    fn update_imes(&mut self) {
+        let names: Vec<String> = self.seats.seats.keys().cloned().collect();
+        for seat in names {
+            for level in 0..self.seats.seats[&seat].focus.len() {
+                let focus = &self.seats.seats[&seat].focus[level];
+                let target = focus.target.clone();
+                let imes = self.imes_for(&seat, &target);
+                if imes == focus.imes {
+                    continue;
+                }
+                let only_in = |a: &[String], b: &[String]| -> Vec<String> {
+                    a.iter().filter(|i| !b.contains(i)).cloned().collect()
+                };
+                let left = only_in(&focus.imes, &imes);
+                let new = only_in(&imes, &focus.imes);
+                if !left.is_empty() {
+                    self.finish_composition(&seat, level);
+                }
+                let left: Vec<String> = left
+                    .into_iter()
+                    .filter(|i| self.entity(i).is_some())
+                    .collect();
+                self.notify(&seat, EventKind::Blur, &target, &left);
+                self.notify(&seat, EventKind::Focus, &target, &new);
+                self.state(&seat).focus[level].imes = imes;
+            }
+        }
+    }
+
+    // -- input ---------------------------------------------------------------
+
+    fn input(&mut self, input: SeatInput) {
+        let (kind, target, props) = match input {
+            SeatInput::Press(entity) => {
+                let focusable = self
+                    .path(entity)
+                    .find(|e| self.view(*e).is_some_and(|v| v.focusable));
+                let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
+                let seat = self.seat_of_device(&self.seats.own(POINTER));
+                if let (Some(id), Some(seat)) = (id, seat) {
+                    self.state(&seat).queue.push_back(Queued::Focus(id));
+                }
+                return;
+            }
+            SeatInput::Message {
+                kind,
+                target,
+                props,
+            } => (kind, target, props),
+        };
+        match kind {
+            MessageKind::Assign => {
+                // The orchestrator leaves out the compositor's own name.
+                let id = target.rsplit(':').next().unwrap_or(&target);
+                let seat = self.seat(Some(prop(&props, "seat").unwrap_or(&self.seats.own(SEAT))));
+                if let (KEYBOARD | POINTER, Some(seat)) = (id, seat) {
+                    let emitter = self.world.resource::<StdoutEmitter>();
+                    emitter.frame(|em| byo::byo_write!(em, @{id} {id} seat={seat.as_str()}));
+                }
+                return;
+            }
+            MessageKind::KeyDown | MessageKind::KeyUp => {
+                if self.is_a(&target, "keyboard") {
+                    self.queue_key(KeyInput {
+                        down: kind == MessageKind::KeyDown,
+                        repeat: has_flag(&props, "repeat"),
+                        keyboard: target,
+                        key: prop(&props, "key").unwrap_or("Unidentified").to_owned(),
+                        code: prop(&props, "code").unwrap_or_default().to_owned(),
+                        text: prop(&props, "text").map(str::to_owned),
+                        modifiers: Modifiers {
+                            shift: has_flag(&props, "mod-shift"),
+                            ctrl: has_flag(&props, "mod-ctrl"),
+                            alt: has_flag(&props, "mod-alt"),
+                            meta: has_flag(&props, "mod-meta"),
+                        },
+                    });
+                }
+                return;
+            }
+            _ => {}
+        }
+
+        let Some(seat) = self.seat(prop(&props, "seat")) else {
+            return;
+        };
+        let stack = &self.state(&seat).focus;
+        let level = stack.iter().position(|f| f.target == target);
+        match (kind, level) {
+            (MessageKind::Focus, _) => self.focus(&seat, &target),
+            (MessageKind::Blur, Some(level)) => self.unfocus(&seat, level),
+            (MessageKind::Text, Some(level)) => {
+                self.state(&seat).focus[level].composing.clear();
+                let text = prop(&props, "text").unwrap_or_default().to_owned();
+                let props = vec![Prop::val("text", text)];
+                self.send_text(&seat, &target, EventKind::TextInput, props);
+            }
+            (MessageKind::Compose, Some(level)) => {
+                let text = prop(&props, "text").unwrap_or_default().to_owned();
+                let length = text.chars().count();
+                let cursor = prop(&props, "cursor").and_then(|c| c.parse().ok());
+                let cursor = cursor.unwrap_or(length).min(length);
+                self.state(&seat).focus[level].composing.clone_from(&text);
+                let props = vec![
+                    Prop::val("text", text),
+                    Prop::val("cursor", cursor.to_string()),
+                ];
+                self.send_text(&seat, &target, EventKind::Composition, props);
+            }
+            // It came too late: the text belongs to what had the focus.
+            (kind, _) => debug!(".{} for {target:?} without focus", kind.as_str()),
+        }
+    }
+
+    fn window_key(&mut self, input: KeyboardInput) {
+        let down = input.state == ButtonState::Pressed;
+        let held = &mut self.seats.modifiers;
+        if down {
+            held.insert(input.key_code);
+        } else {
+            held.remove(&input.key_code);
+        }
+        let any = |keys: [KeyCode; 2]| keys.iter().any(|k| held.contains(k));
+        let modifiers = Modifiers {
+            shift: any([KeyCode::ShiftLeft, KeyCode::ShiftRight]),
+            ctrl: any([KeyCode::ControlLeft, KeyCode::ControlRight]),
+            alt: any([KeyCode::AltLeft, KeyCode::AltRight]),
+            meta: any([KeyCode::SuperLeft, KeyCode::SuperRight]),
+        };
+        self.queue_key(KeyInput {
+            down,
+            repeat: input.repeat,
+            keyboard: self.seats.own(KEYBOARD),
+            key: key_name(&input.logical_key),
+            code: code_name(&input.key_code),
+            text: input.text.map(|t| t.to_string()),
+            modifiers,
+        });
+    }
+
+    fn queue_key(&mut self, key: KeyInput) {
+        let Some(seat) = self.seat_of_device(&key.keyboard) else {
+            return;
+        };
+        let queue = &mut self.state(&seat).queue;
+        // Don't go on repeating after the key is up, just because an app is slow.
+        let is_behind = queue
+            .iter()
+            .any(|q| matches!(q, Queued::Key(k) if k.repeat && k.code == key.code));
+        if !(key.repeat && is_behind) {
+            queue.push_back(Queued::Key(key));
+        }
+    }
+
+    fn finish_keys(&mut self) {
+        let done: Vec<KeyDone> = {
+            let receiver = self.seats.done.lock().unwrap();
+            receiver.try_iter().collect()
+        };
+        for done in done {
+            let Some(state) = self.seats.seats.get_mut(&done.seat) else {
+                continue;
+            };
+            if let Some(key) = state.current.take()
+                && !done.handled
+            {
+                self.default_action(&done.seat, &key);
+            }
+        }
+    }
+
+    /// What a key does if nobody handles it, apart from inserting text.
+    fn default_action(&mut self, seat: &str, key: &KeyInput) {
+        let m = key.modifiers;
+        if key.down && key.key == "Tab" && !(m.ctrl || m.alt || m.meta) {
+            self.move_focus(seat, m.shift);
+        }
+    }
+
+    fn start_keys(&mut self) {
+        let names: Vec<String> = self.seats.seats.keys().cloned().collect();
+        for seat in names {
+            while self.state(&seat).current.is_none()
+                && let Some(next) = self.state(&seat).queue.pop_front()
+            {
+                match next {
+                    Queued::Focus(target) => self.focus(&seat, &target),
+                    Queued::Key(key) => self.start_key(&seat, key),
+                }
+            }
+        }
+    }
+
+    fn start_key(&mut self, seat: &str, key: KeyInput) {
+        let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
+            self.default_action(seat, &key);
+            return;
+        };
+        // Input methods that are new have to know the object first.
+        self.update_imes();
+        let kind = match key.down {
+            true => EventKind::KeyDown,
+            false => EventKind::KeyUp,
+        };
+        let imes = self.imes_for(seat, &target);
+        let mut spine: Vec<SpineNode> = imes
+            .iter()
+            .map(|id| SpineNode {
+                phase: Phase::Capture,
+                ..SpineNode::direct(id.clone(), 0.0, 0.0, 0.0, 0.0)
+            })
+            .collect();
+        spine.extend(self.spine(&target, &kind));
+
+        let text = key.text.as_ref().filter(|_| key.down && inserts_text(&key));
+        let text = text.map(|t| (self.spine(&target, &EventKind::TextInput), t.clone()));
+        // Don't take a frame for what nobody wants.
+        if spine.is_empty() && text.is_none() {
+            self.default_action(seat, &key);
+            return;
+        }
+        self.send_to_engine(EngineInput::Key(KeyEvent {
+            kind,
+            seat: seat.to_owned(),
+            props: key_props(seat, &target, &key),
+            spine,
+            imes,
+            key: Some((key.keyboard.clone(), key.code.clone())),
+            text,
+            report: true,
+        }));
+        self.state(seat).current = Some(key);
+    }
+}
+
+/// Whether the text of a key is meant to be inserted, not to be a shortcut.
+fn inserts_text(key: &KeyInput) -> bool {
+    let text = key.text.as_deref().unwrap_or_default();
+    let m = key.modifiers;
+    // Option is how to type many characters on a Mac.
+    let alt = m.alt && !cfg!(target_os = "macos");
+    !text.is_empty() && !text.contains(char::is_control) && !(m.ctrl || m.meta || alt)
+}
+
+fn key_props(seat: &str, target: &str, key: &KeyInput) -> Vec<Prop> {
+    let mut props = vec![
+        Prop::val("key", key.key.as_str()),
+        Prop::val("code", key.code.as_str()),
+    ];
+    if key.down && inserts_text(key) {
+        props.push(Prop::val("text", key.text.as_deref().unwrap_or_default()));
+    }
+    let m = key.modifiers;
+    let flags = [
+        (key.repeat, "repeat"),
+        (m.shift, "mod-shift"),
+        (m.ctrl, "mod-ctrl"),
+        (m.alt, "mod-alt"),
+        (m.meta, "mod-meta"),
+    ];
+    props.extend(
+        flags
+            .iter()
+            .filter(|(on, _)| *on)
+            .map(|(_, f)| Prop::flag(*f)),
+    );
+    props.push(Prop::val("target", target));
+    props.push(Prop::val("keyboard", key.keyboard.as_str()));
+    props.push(Prop::val("seat", seat));
+    props
+}
+
+/// The W3C's name for what a key means. Bevy's names are mostly the same.
+fn key_name(key: &Key) -> String {
+    match key {
+        Key::Character(text) => text.to_string(),
+        Key::Space => " ".into(),
+        Key::Super => "Meta".into(),
+        Key::Dead(_) => "Dead".into(),
+        Key::Unidentified(_) => "Unidentified".into(),
+        key => format!("{key:?}"),
+    }
+}
+
+/// The W3C's name for a key.
+fn code_name(code: &KeyCode) -> String {
+    match code {
+        KeyCode::SuperLeft => "MetaLeft".into(),
+        KeyCode::SuperRight => "MetaRight".into(),
+        KeyCode::Unidentified(native) => {
+            // Different keys have to stay different.
+            let digits = format!("{native:?}");
+            let digits: String = digits.chars().filter(char::is_ascii_digit).collect();
+            format!("Unidentified{digits}")
+        }
+        code => format!("{code:?}"),
+    }
+}

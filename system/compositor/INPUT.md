@@ -1,0 +1,170 @@
+# Keyboards, focus and text
+
+## Seats
+
+A **seat** is a person, with their keyboards and pointers. Each seat has its own
+focus. Several people can use the same screen, or the same app, at the same time, and
+one of them typing doesn't disturb the others.
+
+The focus has nothing to do with which window is on top, or with where the pointer is.
+It only changes when
+
+- someone presses an object with the `focusable` prop, or something in one. Pressing
+  anything else changes nothing, so a toolbar doesn't take the focus from the text.
+- Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
+  the window, in the order of the tree.
+- a client asks for it, with `.focus` or `.blur`.
+- the object that has it is destroyed.
+
+The compositor makes these objects, and other clients can make more of them:
+
+| Type       | Meaning               | Props                                             |
+|------------|-----------------------|---------------------------------------------------|
+| `seat`     | A person              |                                                   |
+| `keyboard` | A keyboard            | `seat`, `disabled`                                |
+| `pointer`  | The compositor's own  | `seat`, `disabled`                                |
+| `ime`      | An input method       | `seat` (all seats without it), `disabled`         |
+
+```
++seat bob
++keyboard usb2 seat=bob          a second keyboard, for Bob
+@keyboard usb2 seat=compositor:seat          and now it isn't his any more
+```
+
+`#observe seat,keyboard` finds all there are, e.g. for a settings app. `.assign` asks
+the owner of a device to give it to a seat:
+`.assign compositor:keyboard seat=players:bob`.
+
+The compositor's `keyboard` stands for all that are attached to it, because the
+library that it gets its keys from doesn't tell them apart. A client that can, or that
+gets keys from elsewhere, makes its own `keyboard` and sends what is pressed:
+
+```
+.keydown usb2 key=a code=KeyA text=a
+.keyup usb2 key=a code=KeyA
+```
+
+`key`, `code`, `text`, `repeat`, `mod-shift`, `mod-ctrl`, `mod-alt` and `mod-meta` are
+as in the events below. On-screen keyboards work like that, too.
+
+Events and messages name the seat they are about in the `seat` prop. An app for
+one person can ignore it. One that sends messages in response to an event should pass
+it on. Without it, messages are about the compositor's own seat.
+
+## Keys
+
+`keydown` and `keyup` go to the object that has the focus, through everything that it
+is in, like pointer events do: `capture` subscribers from the outside in, then the
+others from the inside out, until one answers `handled=true`.
+
+```
+!keydown 0 field key=a code=KeyA text=a target=field keyboard=compositor:keyboard seat=compositor:seat
+```
+
+- `key` is what the key means and `code` is which one it is, as in the
+  [W3C's specification](https://www.w3.org/TR/uievents-key/): `key=é code=Digit2`.
+- `text` is there if it would insert something.
+- `repeat`, `mod-shift`, `mod-ctrl`, `mod-alt` and `mod-meta` are flags.
+
+If nobody handles a press, it inserts its text, or moves the focus if it is Tab.
+
+A seat's next key waits until that is done. So what is typed after Tab, or after Enter
+in an app that then moves the focus, goes to the right object. For that, send the
+`.focus` before the `!ack`, in an escape sequence of its own. Other seats don't wait.
+
+## Text
+
+Something that takes text subscribes to `textinput` and doesn't look at keys for it. It
+gets text the same way whether it was typed, or came from an input method, an emoji
+picker, or voice recognition:
+
+```
+!textinput 0 field text=日本 seat=compositor:seat
+!composition 0 field text=にほ cursor=2 seat=compositor:seat
+```
+
+`composition` is text that an input method hasn't finished. Show it at the caret, usually
+underlined, without making it part of the content. It replaces the last one, and
+the next `textinput` replaces it. If `text` is empty, there is none any more.
+`cursor` is where the caret is in it, in characters.
+
+Two more props of the object tell input methods about it:
+
+- `input-purpose`: what it is for, e.g. `email` or `number`. With `password`, input
+  methods don't get to see any of it.
+- `caret`: the ID of an object that is where the caret is, so that they know where to
+  put a list of candidates.
+
+## Input methods
+
+An input method is a client like any other, and needs no support by the compositor or
+the apps. It makes an `ime`, and gets the events for it:
+
+```
++ime pinyin
+
+!focus 0 pinyin target=notes:field purpose=search caret=notes:caret seat=compositor:seat
+!keydown 0 pinyin key=n code=KeyN text=n target=notes:field …
+!blur 0 pinyin target=notes:field seat=compositor:seat
+```
+
+- `focus` and `blur` tell it which objects it serves. Only those that take text count.
+- It gets keys before the app does. `handled=true` keeps them from it, along with
+  their releases.
+- `.compose` and `.text` become the events above. They go to the object that they name:
+
+  ```
+  .compose notes:field text=你 seat=compositor:seat
+  .text notes:field text=你好 seat=compositor:seat
+  ```
+
+- It draws its own candidates. `?measure notes:caret` says where, or it puts them in the
+  tree there: `@view notes:caret { +view candidates class="absolute top-full" }`.
+
+As with keys, send these before the `!ack`, in an escape sequence of their own.
+
+If the focus moves while something is being composed, or the input method crashes, the
+unfinished text is inserted as it is. What the input method sends afterwards for an
+object that doesn't have the focus any more is ignored, so it never ends up elsewhere. An
+input method that doesn't answer is skipped after half a second.
+
+## Focus over focus
+
+An input method can have fields of its own: think of the search field of an emoji
+picker. It takes the keys, but the app's text field has to stay where the emoji go.
+
+For that, an object can have the `focus-over` prop. When something in it gets the focus,
+it goes on top of what had it, which doesn't lose it, and isn't told anything:
+
+```
++view picker focus-over {
+  +view search focusable events="textinput"
+}
+```
+
+- Keys go to the top. Tab stays in the `focus-over`.
+- `.text` and `.compose` work for all objects in the stack. So the picker can insert an
+  emoji into `notes:field` while its own field has the keys.
+- When the top loses the focus, by `.blur` or because it is destroyed, the one below has
+  it again.
+- When one further down loses it, those above do, too.
+- Focusing something else outside replaces the whole stack.
+
+Input methods are told of each with its own `focus` and `blur`, so they can also serve
+the search field.
+
+The same is good for menus, dialogs and command palettes.
+
+## Trust
+
+Any client can make an `ime`, and see what is typed, or send `.text` and `.focus` to
+objects that aren't its own. This is no different from `#tap` or the rest of the
+protocol, which doesn't restrict any client so far.
+
+## How it works
+
+[`seat.rs`](src/events/seat.rs) holds the seats, each with its stack of focuses and a
+queue of keys. It runs after layout, so new objects can get the focus at once. A key
+becomes a spine: the input methods, then the objects around the focus. The engine
+([`engine.rs`](src/events/engine.rs)) delivers it, waiting for each answer, and reports
+back. Then the seat starts the next.

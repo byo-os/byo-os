@@ -59,6 +59,8 @@ fn app_with_output() -> (App, Output) {
 
 fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     let captures = events::engine::CaptureState::default();
+    let (tx, rx) = std::sync::mpsc::channel();
+    let on_key_done = move |done| tx.send(done).unwrap_or_default();
     let mut app = App::new();
     app.add_plugins((
         MinimalPlugins,
@@ -92,7 +94,12 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         )))
         .insert_resource(plugin::WorldScale(0.001))
         .insert_resource(emitter.clone())
-        .insert_resource(events::engine::spawn_engine(emitter, captures.clone()))
+        .insert_resource(events::engine::spawn_engine(
+            emitter,
+            captures.clone(),
+            on_key_done,
+        ))
+        .insert_resource(events::seat::Seats::new("compositor".into(), rx))
         .insert_resource(captures)
         .init_resource::<IdMap>()
         .init_resource::<KittyGfxImageStore>()
@@ -104,6 +111,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));
     plugin::add_object_systems(&mut app);
     plugin::add_pointer_events(&mut app);
+    plugin::add_seats(&mut app);
     app.world_mut().spawn((
         Camera2d,
         Camera {
@@ -1182,4 +1190,306 @@ fn glass_on_glass() {
     };
     assert_eq!(["a", "b", "c"].map(|id| backdrop(id).level), [0, 0, 1]);
     assert_eq!(backdrop("a").blur, 12.0);
+}
+
+// -- seats -------------------------------------------------------------------
+
+/// Deliver all events, and answer those that `handles` returns something for:
+/// whether it was handled, and messages to send before the answer. Returns them as
+/// "kind id text".
+fn deliver(
+    app: &mut App,
+    output: &Output,
+    handles: impl Fn(&str) -> (bool, &'static str),
+) -> Vec<String> {
+    let mut events = Vec::new();
+    // Keys that nobody listens to take a few frames, too.
+    let mut quiet = 0;
+    while quiet < 5 {
+        app.update();
+        let sent = output.take_now();
+        quiet = if sent.is_empty() { quiet + 1 } else { 0 };
+        for event in sent
+            .split("\x1b_B")
+            .filter_map(|e| e.trim().strip_prefix('!'))
+        {
+            let words: Vec<&str> = event.split_whitespace().collect();
+            let word = |name: &str| {
+                let mut values = words.iter().filter_map(|w| w.strip_prefix(name));
+                values.next().map(|v| v.trim_matches('"').to_owned())
+            };
+            let text = word("text=").or(word("key="));
+            let mut line = format!("{} {}", words[0], words[2]);
+            if let Some(text) = text {
+                line += &format!(" {text}");
+            }
+            let (handled, messages) = handles(&line);
+            if !messages.is_empty() {
+                queue(app, messages);
+            }
+            let (kind, seq) = (words[0], words[1]);
+            queue(app, &format!("!ack {kind} {seq} handled={handled}"));
+            events.push(line);
+        }
+    }
+    events
+}
+
+fn unhandled(_: &str) -> (bool, &'static str) {
+    (false, "")
+}
+
+const FIELDS: &str = "
+    +seat compositor:seat +keyboard compositor:keyboard seat=seat
+    +view a:root {
+        +view a:one width=50 height=50 focusable events=\"textinput,composition,focus,blur\"
+        +view a:two width=50 height=50 focusable events=\"textinput,focus,blur\"
+    }";
+
+fn press(app: &mut App, keyboard: &str, key: &str, text: &str) {
+    let text = if text.is_empty() {
+        String::new()
+    } else {
+        format!("text={text}")
+    };
+    queue(
+        app,
+        &format!(".keydown {keyboard} key={key} code=Key{key} {text}"),
+    );
+    queue(app, &format!(".keyup {keyboard} key={key} code=Key{key}"));
+}
+
+#[test]
+fn seats_have_their_own_focus_and_keyboards() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "+seat b:bob +keyboard b:k seat=bob +keyboard b:k2 seat=compositor:seat
+         .focus a:one .focus a:two seat=b:bob",
+    );
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["focus a:one", "focus a:two"]);
+
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:one x"]);
+    press(&mut app, "b:k", "y", "y");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:two y"]);
+    // Two keyboards on one seat, and one that changes seats
+    press(&mut app, "b:k2", "z", "z");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:one z"]);
+    send(&mut app, "@keyboard b:k2 seat=bob");
+    press(&mut app, "b:k2", "z", "z");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:two z"]);
+
+    // Bob leaves. That is none of the other's business.
+    send(&mut app, "-seat b:bob");
+    assert_eq!(deliver(&mut app, &output, unhandled), ["blur a:two"]);
+    press(&mut app, "b:k", "y", "y");
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert_eq!(sent, ["textinput a:one x"]);
+}
+
+#[test]
+fn keys_after_tab_go_to_the_next_object() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(&mut app, ".focus a:one @view a:root events=keydown");
+    deliver(&mut app, &output, unhandled);
+    for (key, text) in [("p", "p"), ("Tab", ""), ("q", "q")] {
+        press(&mut app, "compositor:keyboard", key, text);
+    }
+    let sent = deliver(&mut app, &output, unhandled);
+    let expected = [
+        "keydown a:root p",
+        "textinput a:one p",
+        "keydown a:root Tab",
+        "blur a:one",
+        "focus a:two",
+        "keydown a:root q",
+        "textinput a:two q",
+    ];
+    assert_eq!(sent, expected);
+
+    // An app that handles a key keeps it from doing anything else.
+    press(&mut app, "compositor:keyboard", "Tab", "");
+    press(&mut app, "compositor:keyboard", "q", "q");
+    let sent = deliver(&mut app, &output, |_| (true, ""));
+    assert_eq!(sent, ["keydown a:root Tab", "keydown a:root q"]);
+}
+
+#[test]
+fn focus_stays_with_what_was_clicked_until_something_else_wants_it() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    let left = MouseButton::Left;
+    let mut click = |x| {
+        mouse(&mut app, x, 25.0, None);
+        mouse(&mut app, x, 25.0, Some((left, ButtonState::Pressed)));
+        mouse(&mut app, x, 25.0, Some((left, ButtonState::Released)));
+        deliver(&mut app, &output, unhandled)
+    };
+    assert_eq!(click(25.0), ["focus a:one"]);
+    assert_eq!(click(400.0), [""; 0]);
+    assert_eq!(click(75.0), ["blur a:one", "focus a:two"]);
+}
+
+#[test]
+fn input_methods_are_clients_like_others() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(&mut app, "+ime i:m .focus a:one");
+    assert_eq!(
+        deliver(&mut app, &output, unhandled),
+        ["focus a:one", "focus i:m"]
+    );
+
+    // It takes a key, and shows something else instead.
+    let ime = |event: &str| match event {
+        "keydown i:m k" => (true, ".compose a:one text=か"),
+        "keydown i:m Enter" => (true, ".text a:one text=蚊"),
+        _ => (false, ""),
+    };
+    press(&mut app, "compositor:keyboard", "k", "k");
+    press(&mut app, "compositor:keyboard", "Enter", "");
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let expected = [
+        "keydown i:m k",
+        "composition a:one か",
+        "keyup i:m k",
+        "keydown i:m Enter",
+        "textinput a:one 蚊",
+        "keyup i:m Enter",
+        "keydown i:m x",
+        "textinput a:one x",
+        "keyup i:m x",
+    ];
+    assert_eq!(deliver(&mut app, &output, ime), expected);
+
+    // What it hasn't finished isn't lost, whether the focus moves or it crashes.
+    send(&mut app, ".compose a:one text=k .focus a:two");
+    let expected = [
+        "composition a:one k",
+        "textinput a:one k",
+        "blur i:m",
+        "blur a:one",
+        "focus a:two",
+        "focus i:m",
+    ];
+    assert_eq!(deliver(&mut app, &output, unhandled), expected);
+    // This comes too late.
+    send(&mut app, ".text a:one text=蚊 .compose a:two text=q");
+    send(&mut app, "-ime i:m");
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let expected = ["textinput a:two q", "textinput a:two x"];
+    assert_eq!(deliver(&mut app, &output, unhandled), expected);
+
+    // Passwords are none of its business.
+    send(&mut app, "+ime i:m @view a:two input-purpose=password");
+    press(&mut app, "compositor:keyboard", "x", "x");
+    let sent = deliver(&mut app, &output, unhandled);
+    assert!(!sent.contains(&"keydown i:m x".into()), "{sent:?}");
+}
+
+/// An emoji picker has a search field, but the emoji go to the app's.
+#[test]
+fn focus_over_keeps_the_focus_below() {
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    let panel = "+view i:panel focus-over {
+            +view i:search width=50 height=50 focusable events=\"textinput,focus,blur\"
+            +view i:close width=50 height=50 focusable
+        }";
+    send(&mut app, &format!("{panel} .focus a:one"));
+    send(&mut app, ".focus i:search");
+    assert_eq!(
+        deliver(&mut app, &output, unhandled),
+        ["focus a:one", "focus i:search"]
+    );
+    press(&mut app, "compositor:keyboard", "c", "cat");
+    send(&mut app, ".text a:one text=🐈");
+    assert_eq!(
+        deliver(&mut app, &output, unhandled),
+        ["textinput a:one 🐈", "textinput i:search cat"]
+    );
+
+    // Tab stays in there. Without the search field, the app gets the keys again.
+    for _ in 0..2 {
+        press(&mut app, "compositor:keyboard", "Tab", "");
+    }
+    assert_eq!(
+        deliver(&mut app, &output, unhandled),
+        ["blur i:search", "focus i:search"]
+    );
+    send(&mut app, "-view i:panel");
+    press(&mut app, "compositor:keyboard", "x", "x");
+    assert_eq!(deliver(&mut app, &output, unhandled), ["textinput a:one x"]);
+
+    // It goes when what is below it does, and when the user goes on elsewhere.
+    for (gone, expected) in [
+        (
+            ".focus a:two",
+            &["blur i:search", "blur a:one", "focus a:two"][..],
+        ),
+        ("-view a:one", &["blur i:search"][..]),
+    ] {
+        send(&mut app, &format!("{panel} .focus a:one .focus i:search"));
+        deliver(&mut app, &output, unhandled);
+        send(&mut app, gone);
+        assert_eq!(deliver(&mut app, &output, unhandled), expected);
+        send(&mut app, "-view i:panel");
+    }
+}
+
+#[test]
+fn window_keys_have_names_and_modifiers() {
+    use bevy::input::keyboard::{Key, KeyboardInput};
+    let (mut app, output) = app_with_output();
+    send(&mut app, FIELDS);
+    send(
+        &mut app,
+        "@view a:one events=\"keydown,textinput\" .focus a:one",
+    );
+    let world = app.world_mut();
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .unwrap();
+    // Faster than a frame
+    for (key_code, logical_key, state) in [
+        (KeyCode::ControlLeft, Key::Control, ButtonState::Pressed),
+        (
+            KeyCode::KeyC,
+            Key::Character("c".into()),
+            ButtonState::Pressed,
+        ),
+        (KeyCode::ControlLeft, Key::Control, ButtonState::Released),
+        (KeyCode::Space, Key::Space, ButtonState::Pressed),
+    ] {
+        world.write_message(KeyboardInput {
+            key_code,
+            text: (state == ButtonState::Pressed && key_code == KeyCode::KeyC).then(|| "c".into()),
+            logical_key,
+            state,
+            repeat: false,
+            window,
+        });
+    }
+    app.update();
+    let mut sent = String::new();
+    for seq in 0..3 {
+        sent += &output.take();
+        send(&mut app, &format!("!ack keydown {seq} handled=false"));
+        std::thread::sleep(Duration::from_millis(20));
+        app.update();
+    }
+    assert!(sent.contains("key=c code=KeyC mod-ctrl"), "{sent}");
+    assert!(sent.contains("key=\" \" code=Space target"), "{sent}");
+    assert!(sent.contains("seat=compositor:seat"), "{sent}");
+    assert!(!sent.contains("textinput"), "{sent}");
 }

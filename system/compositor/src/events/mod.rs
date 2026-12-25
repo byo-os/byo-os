@@ -3,3 +3,4 @@
 pub mod config;
 pub mod engine;
 pub mod observers;
+pub mod seat;

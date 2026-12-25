@@ -261,6 +261,7 @@ The orchestrator injects the following props during routing:
 
 - `kind=<type>` — added to `?expand` requests with the original
   object type being expanded
+- `seat` — in events, requests and messages, it is qualified like an ID
 - `tap` — boolean flag on event tap copies, indicating the event
   is a fire-and-forget eavesdrop copy (no ACK expected)
 
@@ -285,7 +286,7 @@ imperatives directed at objects. Distinguished from responses on the
 wire by the absence of a sequence number — the token after the kind
 name starts with a letter (target ID) rather than a digit (seq).
 Routed using the same 3-tier handler resolution as requests but with
-no response expected. Use cases: `scroll-to-end`, `page-down`, etc.
+no response expected. Use cases: `scroll-to`, `focus`, `text`, etc.
 
 `?expand` carries the qualified ID and original props (e.g.
 `?expand 0 notes-app:save kind=button label="Save"`). The daemon
@@ -315,6 +316,7 @@ the protocol extensible.
 **Input events (`!`):**
 - `click`, `keydown`, `keyup`, `pointer`, `scroll`
 - `focus`, `blur`, `resize`
+- `textinput`, `composition` — finished and unfinished text to insert
 
 **Event responses (`!`):**
 - `ack` — acknowledge a received event
@@ -338,7 +340,7 @@ the protocol extensible.
 - `expand` — expansion response with body
 
 **Future (reserved):**
-- `drag`, `drop`, `touch`, `gesture`, `paste`, `ime`
+- `drag`, `drop`, `touch`, `gesture`, `paste`
 
 The orchestrator uses outstanding ACKs for **liveness detection** —
 if an app stops ACKing events within a timeout, it is considered
@@ -569,7 +571,7 @@ Events (compositor/daemon → app):
 ```
 \e_B
   !click 0 save
-  !keydown 0 key="a" mod="ctrl"
+  !keydown 0 sidebar key=a code=KeyA mod-ctrl seat=compositor:seat
   !pointer 5 content x=120 y=45 type=move
   !focus 0 sidebar
   !resize 0 surface width=1280 height=720
@@ -616,6 +618,14 @@ or in a `window` is a plane in 3D space. Inside a view or layer it takes part in
 the layout, and is drawn on its own to be composited with effects such as
 `opacity` and `backdrop-blur`. See
 [`system/compositor/LAYERS.md`](system/compositor/LAYERS.md).
+
+### Focus and keyboards
+
+The focus belongs to a `seat`: a person with their keyboards and pointers. There can be
+several, each with its own focus, which doesn't depend on what is on top. Input
+methods are ordinary clients that make an `ime` object, and get keys before the app
+does. Apps get text as `textinput`, wherever it comes from. See
+[`system/compositor/INPUT.md`](system/compositor/INPUT.md).
 
 ### Parsing layering
 

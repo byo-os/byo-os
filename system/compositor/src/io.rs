@@ -12,6 +12,7 @@ use bytes::Bytes;
 use std::io::{self, IsTerminal, Read, Write};
 use std::sync::{Arc, Mutex};
 
+use crate::events::seat;
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 
@@ -232,9 +233,16 @@ pub fn setup_io(mut commands: Commands, event_loop_proxy: Res<EventLoopProxyWrap
     emitter.frame(|em| {
         byo::byo_write!(em,
             #observe view,text,layer,window,tty,G
+            #observe seat,keyboard,pointer,ime
             #handle view?measure,text?measure,layer?measure,window?measure
             #handle view?scroll-to,view?scroll-by
+            #handle view?focus,view?blur,view?text,view?compose
+            #handle layer?focus,layer?blur,layer?text,layer?compose
+            #handle keyboard?keydown,keyboard?keyup
             #tap view!scroll
+            +seat {seat::SEAT}
+            +keyboard {seat::KEYBOARD} seat={seat::SEAT}
+            +pointer {seat::POINTER} seat={seat::SEAT}
         )
     });
 

@@ -68,6 +68,7 @@ impl Plugin for ByoPlugin {
         redraw_until_ready(app);
 
         add_pointer_events(app);
+        add_seats(app);
     }
 }
 
@@ -184,10 +185,35 @@ pub fn add_pointer_events(app: &mut App) {
     observers::register_observers(app);
 }
 
+/// Focus and keys. This comes last, so that the focus can go to something that is
+/// new, and see its props and layout.
+pub fn add_seats(app: &mut App) {
+    app.add_message::<events::seat::SeatInput>().add_systems(
+        PostUpdate,
+        events::seat::run_seats
+            .after(style::reconcile_picking)
+            .after(UiSystems::PostLayout)
+            .after(VisibilitySystems::VisibilityPropagate),
+    );
+}
+
 /// Startup system: spawn the propagation engine thread.
-fn setup_engine(mut commands: Commands, emitter: Res<io::StdoutEmitter>) {
+fn setup_engine(
+    mut commands: Commands,
+    emitter: Res<io::StdoutEmitter>,
+    proxy: Res<EventLoopProxyWrapper>,
+) {
     let capture_state = events::engine::CaptureState::default();
-    let handle = events::engine::spawn_engine(emitter.clone(), capture_state.clone());
+    let (tx, rx) = std::sync::mpsc::channel();
+    let proxy: EventLoopProxy<WinitUserEvent> = (**proxy).clone();
+    let on_key_done = move |done| {
+        if tx.send(done).is_ok() {
+            let _ = proxy.send_event(WinitUserEvent::WakeUp);
+        }
+    };
+    let handle = events::engine::spawn_engine(emitter.clone(), capture_state.clone(), on_key_done);
+    let client = events::seat::client_name();
+    commands.insert_resource(events::seat::Seats::new(client, rx));
     commands.insert_resource(capture_state);
     commands.insert_resource(handle);
 }

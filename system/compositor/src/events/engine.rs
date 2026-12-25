@@ -1,10 +1,11 @@
 //! Propagation engine — dedicated thread driving capture/bubble event dispatch.
 //!
-//! The engine receives new pointer events (with pre-built spines) from ECS
+//! The engine receives new pointer and key events (with pre-built spines) from ECS
 //! and ACKs from the stdin reader thread. It drives the W3C-style propagation
 //! model: capture phase (root → leaf), then bubble phase (leaf → root),
 //! emitting events one at a time and waiting for ACKs before proceeding.
-//! The next event of the same pointer waits until that is done.
+//! The next event of the same pointer, or of the keys of the same seat, waits until
+//! that is done.
 //!
 //! Non-bubbling events (pointerenter, pointerleave, focus, blur) are emitted
 //! directly without propagation.
@@ -265,8 +266,65 @@ impl PointerEvent {
     }
 }
 
+/// A key, or the text that keys make, for whatever a seat has its focus on.
+#[derive(Debug)]
+pub struct KeyEvent {
+    pub kind: EventKind,
+    pub seat: String,
+    pub props: Vec<Prop>,
+    /// Input methods, and then nodes that subscribe to the event, root → leaf.
+    pub spine: Vec<SpineNode>,
+    /// Which nodes are input methods.
+    pub imes: Vec<String>,
+    /// Keyboard and code of the key, for presses and releases.
+    pub key: Option<(String, String)>,
+    /// What to insert, and where, if nobody handles the press.
+    pub text: Option<(Vec<SpineNode>, String)>,
+    /// Whether the seat waits for [`KeyDone`].
+    pub report: bool,
+}
+
+/// A key event has been delivered, so the seat can go on with its next one.
+#[derive(Debug, PartialEq, Eq)]
+pub struct KeyDone {
+    pub seat: String,
+    pub handled: bool,
+}
+
+/// Something to deliver.
+#[derive(Debug)]
+enum Event {
+    Pointer(PointerEvent),
+    Key(KeyEvent),
+}
+
+impl Event {
+    fn kind(&self) -> &EventKind {
+        match self {
+            Event::Pointer(e) => &e.kind,
+            Event::Key(e) => &e.kind,
+        }
+    }
+    fn spine(&self) -> &[SpineNode] {
+        match self {
+            Event::Pointer(e) => &e.spine,
+            Event::Key(e) => &e.spine,
+        }
+    }
+    fn spine_mut(&mut self) -> &mut Vec<SpineNode> {
+        match self {
+            Event::Pointer(e) => &mut e.spine,
+            Event::Key(e) => &mut e.spine,
+        }
+    }
+}
+
 /// Messages sent to the propagation engine.
 pub enum EngineInput {
+    /// A new event from a keyboard or input method.
+    Key(KeyEvent),
+    /// The seat that the pointers belong to from now on.
+    PointerSeat(String),
     /// A new event from a pointer.
     Pointer(PointerEvent),
     /// An event for one object, which nobody waits for.
@@ -361,7 +419,7 @@ impl SeqCounters {
 
 /// State of an in-flight propagation.
 struct Propagation {
-    event: PointerEvent,
+    event: Event,
     /// Spine nodes to visit: capture phase, then bubble phase.
     dispatch_order: Vec<usize>,
     /// Current index into `dispatch_order`.
@@ -378,10 +436,10 @@ struct Propagation {
 const MAX_FORWARD_DEPTH: u32 = 4;
 
 impl Propagation {
-    fn new(event: PointerEvent) -> Self {
+    fn new(event: Event) -> Self {
         // Capture phase: root → leaf, then bubble phase: leaf → root.
-        let capture = event.spine.iter().enumerate();
-        let bubble = event.spine.iter().enumerate().rev();
+        let capture = event.spine().iter().enumerate();
+        let bubble = event.spine().iter().enumerate().rev();
         let dispatch_order = capture
             .filter(|(_, node)| node.phase.includes_capture())
             .chain(bubble.filter(|(_, node)| node.phase.includes_bubble()))
@@ -401,7 +459,7 @@ impl Propagation {
     fn current(&self) -> Option<&SpineNode> {
         self.dispatch_order
             .get(self.current_step)
-            .map(|i| &self.event.spine[*i])
+            .map(|i| &self.event.spine()[*i])
     }
 
     /// If the current spine node has a `forward_spine`, splice its nodes into
@@ -411,18 +469,18 @@ impl Propagation {
             return;
         }
         let spine_idx = self.dispatch_order[self.current_step];
-        let forward_nodes = match self.event.spine[spine_idx].forward_spine.take() {
+        let forward_nodes = match self.event.spine_mut()[spine_idx].forward_spine.take() {
             Some(nodes) if !nodes.is_empty() => nodes,
             _ => return,
         };
 
         // Append forward spine nodes to the main spine
-        let base_idx = self.event.spine.len();
-        self.event.spine.extend(forward_nodes);
+        let base_idx = self.event.spine().len();
+        self.event.spine_mut().extend(forward_nodes);
 
         // Build capture-then-bubble dispatch order for the forward nodes
         let mut forward_order = Vec::new();
-        let forwarded = || self.event.spine.iter().enumerate().skip(base_idx);
+        let forwarded = || self.event.spine().iter().enumerate().skip(base_idx);
         for (i, node) in forwarded() {
             if node.phase.includes_capture() {
                 forward_order.push(i);
@@ -453,19 +511,21 @@ struct PressState {
     path: Vec<String>,
 }
 
-/// Which events have to be delivered one after another: all of a pointer. Scroll
-/// events may overtake others, so that a slow click handler doesn't stop it.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
-struct LaneId {
-    pointer: i64,
-    scroll: bool,
+/// Which events have to be delivered one after another: all of a pointer, and all
+/// of a seat's keys. Scroll events may overtake others, so that a slow click handler
+/// doesn't stop it.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+enum LaneId {
+    Pointer(i64),
+    Scroll(i64),
+    Keys(String),
 }
 
 #[derive(Default)]
 struct Lane {
     /// The event that is being delivered, while it waits for an ACK.
     current: Option<Propagation>,
-    queue: VecDeque<PointerEvent>,
+    queue: VecDeque<Event>,
 }
 
 /// Most late ACKs to look out for.
@@ -507,6 +567,12 @@ struct Engine {
     unresponsive: HashSet<String>,
     /// Events sent to such clients, and the client.
     late_acks: HashMap<(EventKind, u64), String>,
+    /// The seat that the pointers belong to.
+    pointer_seat: String,
+    /// Keys (by seat, keyboard and code) whose press an input method has handled.
+    /// It gets the release, too, and nobody else does.
+    taken_keys: HashMap<(String, String, String), String>,
+    on_key_done: Box<dyn Fn(KeyDone) + Send>,
 }
 
 /// The client that owns an object.
@@ -515,7 +581,11 @@ fn client(byo_id: &str) -> &str {
 }
 
 impl Engine {
-    fn new(emitter: StdoutEmitter, capture_state: CaptureState) -> Self {
+    fn new(
+        emitter: StdoutEmitter,
+        capture_state: CaptureState,
+        on_key_done: Box<dyn Fn(KeyDone) + Send>,
+    ) -> Self {
         Self {
             emitter,
             seq: SeqCounters::default(),
@@ -526,6 +596,9 @@ impl Engine {
             click_states: HashMap::new(),
             unresponsive: HashSet::new(),
             late_acks: HashMap::new(),
+            pointer_seat: String::new(),
+            taken_keys: HashMap::new(),
+            on_key_done,
         }
     }
 
@@ -537,6 +610,13 @@ impl Engine {
     fn handle(&mut self, input: EngineInput) {
         match input {
             EngineInput::Pointer(event) => self.handle_pointer(event),
+            EngineInput::Key(event) => {
+                let id = LaneId::Keys(event.seat.clone());
+                let lane = self.lanes.entry(id.clone()).or_default();
+                lane.queue.push_back(Event::Key(event));
+                self.advance(id);
+            }
+            EngineInput::PointerSeat(seat) => self.pointer_seat = seat,
             EngineInput::Direct { kind, id, props } => {
                 self.emit(&kind, &id, &props);
             }
@@ -560,20 +640,21 @@ impl Engine {
     }
 
     fn handle_pointer(&mut self, event: PointerEvent) {
-        let id = LaneId {
-            pointer: event.pointer.pointer_id,
-            scroll: event.kind == EventKind::Scroll,
+        let pointer = event.pointer.pointer_id;
+        let id = match event.kind {
+            EventKind::Scroll => LaneId::Scroll(pointer),
+            _ => LaneId::Pointer(pointer),
         };
-        let queue = &mut self.lanes.entry(id).or_default().queue;
+        let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
         match queue.back_mut() {
             // While waiting, only the latest position matters.
-            Some(last) if can_merge(last, &event) => {
+            Some(Event::Pointer(last)) if can_merge(last, &event) => {
                 let (dx, dy) = (last.pointer.scroll_delta_x, last.pointer.scroll_delta_y);
                 *last = event;
                 last.pointer.scroll_delta_x += dx;
                 last.pointer.scroll_delta_y += dy;
             }
-            _ => queue.push_back(event),
+            _ => queue.push_back(Event::Pointer(event)),
         }
         self.advance(id);
     }
@@ -587,11 +668,26 @@ impl Engine {
                 self.lanes.remove(&id);
                 return;
             };
-            self.start(id, event);
+            match event {
+                Event::Pointer(event) => self.start_pointer(id.clone(), event),
+                Event::Key(event) => self.start_key(id.clone(), event),
+            }
         }
     }
 
-    fn start(&mut self, id: LaneId, mut event: PointerEvent) {
+    fn start_key(&mut self, id: LaneId, mut event: KeyEvent) {
+        if event.kind == EventKind::KeyUp
+            && let Some((keyboard, code)) = event.key.clone()
+            && let Some(ime) = self
+                .taken_keys
+                .remove(&(event.seat.clone(), keyboard, code))
+        {
+            event.spine.retain(|n| n.byo_id == ime);
+        }
+        self.dispatch(id, Propagation::new(Event::Key(event)));
+    }
+
+    fn start_pointer(&mut self, id: LaneId, mut event: PointerEvent) {
         let pointer_id = event.pointer.pointer_id;
         let captured_by = self.capture_state.get(pointer_id);
         if event.for_capture && captured_by.is_none() {
@@ -614,7 +710,7 @@ impl Engine {
             // Non-bubbling events (pointerenter, pointerleave, focus, blur):
             // fire directly on each subscribed spine node, no propagation.
             for node in &event.spine {
-                let props = build_event_props(&event.pointer, node, node.verbose);
+                let props = self.pointer_props(&event.pointer, node);
                 self.emit(&event.kind, &node.byo_id, &props);
             }
             return;
@@ -636,21 +732,24 @@ impl Engine {
             })];
         }
 
-        self.dispatch(id, Propagation::new(event));
+        self.dispatch(id, Propagation::new(Event::Pointer(event)));
     }
 
     /// Send the event to the current node and those after it, until one has to
     /// be waited for.
     fn dispatch(&mut self, id: LaneId, mut prop: Propagation) {
         while let Some(node) = prop.current() {
-            let kind = prop.event.kind.clone();
-            let props = build_event_props(&prop.event.pointer, node, node.verbose);
+            let kind = prop.event.kind().clone();
+            let props = match &prop.event {
+                Event::Pointer(event) => self.pointer_props(&event.pointer, node),
+                Event::Key(event) => event.props.clone(),
+            };
             let (byo_id, passive) = (node.byo_id.clone(), node.passive);
             let key = (kind.clone(), self.emit(&kind, &byo_id, &props));
 
             if !passive {
                 if !self.unresponsive.contains(client(&byo_id)) {
-                    self.ack_map.insert(key.clone(), id);
+                    self.ack_map.insert(key.clone(), id.clone());
                     prop.waiting_for = Some(key);
                     prop.sent_at = Instant::now();
                     self.lanes.entry(id).or_default().current = Some(prop);
@@ -663,12 +762,20 @@ impl Engine {
             prop.splice_forward();
             prop.current_step += 1;
         }
-        self.complete(id, prop.event);
+        self.complete(&id, prop.event, None);
+    }
+
+    fn pointer_props(&self, pointer: &PointerData, node: &SpineNode) -> Vec<Prop> {
+        let mut props = build_event_props(pointer, node, node.verbose);
+        if !self.pointer_seat.is_empty() {
+            props.push(Prop::val("seat", self.pointer_seat.as_str()));
+        }
+        props
     }
 
     /// Take the event that a lane waits on, to go on with it.
-    fn take_current(&mut self, id: LaneId) -> Option<Propagation> {
-        let mut prop = self.lanes.get_mut(&id)?.current.take()?;
+    fn take_current(&mut self, id: &LaneId) -> Option<Propagation> {
+        let mut prop = self.lanes.get_mut(id)?.current.take()?;
         if let Some(key) = prop.waiting_for.take() {
             self.ack_map.remove(&key);
         }
@@ -679,7 +786,7 @@ impl Engine {
     fn skip_current(&mut self, id: LaneId, mut prop: Propagation) {
         prop.splice_forward();
         prop.current_step += 1;
-        self.dispatch(id, prop);
+        self.dispatch(id.clone(), prop);
         self.advance(id);
     }
 
@@ -690,31 +797,33 @@ impl Engine {
             self.late_acks.retain(|_, c| *c != client);
             self.unresponsive.remove(&client);
         }
-        let Some(id) = self.ack_map.get(&key).copied() else {
+        let Some(id) = self.ack_map.get(&key).cloned() else {
             return;
         };
-        let Some(prop) = self.take_current(id) else {
+        let Some(prop) = self.take_current(&id) else {
             return;
         };
 
         // Only a pointer with a button down can be captured.
         if capture
-            && self.presses.contains_key(&id.pointer)
+            && let LaneId::Pointer(pointer) = id
+            && self.presses.contains_key(&pointer)
             && let Some(node) = prop.current()
-            && self.capture_state.get(id.pointer).as_ref() != Some(&node.byo_id)
+            && self.capture_state.get(pointer).as_ref() != Some(&node.byo_id)
         {
             let target = node.byo_id.clone();
-            self.release_capture(id.pointer);
-            self.capture_state.insert(id.pointer, target.clone());
+            self.release_capture(pointer);
+            self.capture_state.insert(pointer, target.clone());
             self.emit(
                 &EventKind::GotPointerCapture,
                 &target,
-                &[Prop::val("pointer-id", id.pointer.to_string())],
+                &[Prop::val("pointer-id", pointer.to_string())],
             );
         }
 
         if handled {
-            self.complete(id, prop.event);
+            let by = prop.current().map(|n| n.byo_id.clone());
+            self.complete(&id, prop.event, by);
             self.advance(id);
         } else {
             self.skip_current(id, prop);
@@ -729,16 +838,16 @@ impl Engine {
         let mut waiting = Vec::new();
         for (id, lane) in &mut self.lanes {
             for event in &mut lane.queue {
-                event.spine.retain(|n| n.byo_id != byo_id);
+                event.spine_mut().retain(|n| n.byo_id != byo_id);
             }
             if let Some(prop) = &lane.current
                 && prop.current().is_some_and(|n| n.byo_id == byo_id)
             {
-                waiting.push(*id);
+                waiting.push(id.clone());
             }
         }
         for id in waiting {
-            if let Some(prop) = self.take_current(id) {
+            if let Some(prop) = self.take_current(&id) {
                 self.skip_current(id, prop);
             }
         }
@@ -753,7 +862,7 @@ impl Engine {
                 let current = lane.current.as_ref();
                 current.is_some_and(|p| now.saturating_duration_since(p.sent_at) > ACK_TIMEOUT)
             })
-            .map(|(id, _)| *id)
+            .map(|(id, _)| id.clone())
             .collect();
 
         for id in timed_out {
@@ -761,13 +870,13 @@ impl Engine {
                 .current
                 .as_ref()
                 .and_then(|p| p.waiting_for.clone());
-            let Some(prop) = self.take_current(id) else {
+            let Some(prop) = self.take_current(&id) else {
                 continue;
             };
             if let Some(node) = prop.current() {
                 warn!(
                     "ACK timeout for {} on {}",
-                    prop.event.kind.as_str(),
+                    prop.event.kind().as_str(),
                     node.byo_id
                 );
                 let client = client(&node.byo_id).to_owned();
@@ -783,10 +892,57 @@ impl Engine {
         });
     }
 
-    /// Called when an event has been delivered. Releases end captures, and may
-    /// be clicks.
-    fn complete(&mut self, id: LaneId, event: PointerEvent) {
-        let pointer_id = id.pointer;
+    /// Called when an event has been delivered, with who handled it.
+    fn complete(&mut self, id: &LaneId, event: Event, handled_by: Option<String>) {
+        match event {
+            Event::Pointer(event) => self.complete_pointer(id, event),
+            Event::Key(event) => self.complete_key(id, event, handled_by),
+        }
+    }
+
+    /// Presses that nobody handled insert their text.
+    fn complete_key(&mut self, id: &LaneId, event: KeyEvent, handled_by: Option<String>) {
+        if event.kind == EventKind::KeyDown
+            && let Some((keyboard, code)) = event.key
+        {
+            let key = (event.seat.clone(), keyboard, code);
+            match &handled_by {
+                Some(by) if event.imes.contains(by) => {
+                    self.taken_keys.insert(key, by.clone());
+                }
+                _ => {
+                    self.taken_keys.remove(&key);
+                }
+            }
+        }
+        if handled_by.is_none()
+            && let Some((spine, text)) = event.text
+        {
+            let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
+            queue.push_front(Event::Key(KeyEvent {
+                kind: EventKind::TextInput,
+                props: vec![
+                    Prop::val("text", text),
+                    Prop::val("seat", event.seat.as_str()),
+                ],
+                seat: event.seat,
+                spine,
+                imes: Vec::new(),
+                key: None,
+                text: None,
+                report: event.report,
+            }));
+        } else if event.report {
+            (self.on_key_done)(KeyDone {
+                seat: event.seat,
+                handled: handled_by.is_some(),
+            });
+        }
+    }
+
+    /// Releases end captures, and may be clicks.
+    fn complete_pointer(&mut self, id: &LaneId, event: PointerEvent) {
+        let pointer_id = event.pointer.pointer_id;
         if event.kind == EventKind::PointerCancel {
             self.presses.remove(&pointer_id);
             self.release_capture(pointer_id);
@@ -806,9 +962,9 @@ impl Engine {
 
         let Some(press) = press else { return };
         let clicks = self.derive_clicks(event, press);
-        let queue = &mut self.lanes.entry(id).or_default().queue;
+        let queue = &mut self.lanes.entry(id.clone()).or_default().queue;
         for click in clicks.into_iter().rev() {
-            queue.push_front(click);
+            queue.push_front(Event::Pointer(click));
         }
     }
 
@@ -1045,14 +1201,19 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
 ///
 /// - `emitter`: shared stdout emitter for writing events
 /// - `capture_state`: shared capture state for ECS systems to read
-pub fn spawn_engine(emitter: StdoutEmitter, capture_state: CaptureState) -> EngineHandle {
+/// - `on_key_done`: called when a key event has been delivered
+pub fn spawn_engine(
+    emitter: StdoutEmitter,
+    capture_state: CaptureState,
+    on_key_done: impl Fn(KeyDone) + Send + 'static,
+) -> EngineHandle {
     let (tx, rx) = tracked_channel::<EngineInput>("events", 256, 128);
 
     std::thread::Builder::new()
         .name("byo-propagation".into())
         .spawn(move || {
             info!("propagation engine started");
-            let mut engine = Engine::new(emitter, capture_state);
+            let mut engine = Engine::new(emitter, capture_state, Box::new(on_key_done));
 
             loop {
                 // Block indefinitely when idle; use timeout only when
@@ -1089,6 +1250,7 @@ mod tests {
     struct Test {
         engine: Engine,
         output: Arc<Mutex<Vec<u8>>>,
+        done: std::sync::mpsc::Receiver<KeyDone>,
     }
 
     fn node(id: &str) -> SpineNode {
@@ -1119,10 +1281,30 @@ mod tests {
     impl Test {
         fn new() -> Self {
             let (emitter, output) = StdoutEmitter::to_buffer();
+            let (tx, done) = std::sync::mpsc::channel();
+            let on_key_done = Box::new(move |d| tx.send(d).unwrap());
             Self {
-                engine: Engine::new(emitter, CaptureState::default()),
+                engine: Engine::new(emitter, CaptureState::default(), on_key_done),
                 output,
+                done,
             }
+        }
+        /// Press or release A, with an input method.
+        fn key(&mut self, kind: EventKind, seat: &str) {
+            let ime = SpineNode {
+                phase: Phase::Capture,
+                ..node("ime:i")
+            };
+            self.engine.handle(EngineInput::Key(KeyEvent {
+                text: (kind == EventKind::KeyDown).then(|| (vec![node("a:b")], "a".into())),
+                kind,
+                seat: seat.into(),
+                props: Vec::new(),
+                spine: vec![ime, node("a:root"), node("a:b")],
+                imes: vec!["ime:i".into()],
+                key: Some(("k".into(), "KeyA".into())),
+                report: true,
+            }));
         }
         fn pointer(&mut self, event: PointerEvent) {
             self.engine.handle(EngineInput::Pointer(event));
@@ -1295,5 +1477,63 @@ mod tests {
             t.pointer(up);
         }
         assert_eq!(t.sent(), ["dblclick 0 a:b"]);
+    }
+
+    #[test]
+    fn keys_insert_text_unless_handled() {
+        use EventKind::{KeyDown, KeyUp, TextInput};
+        let mut t = Test::new();
+        t.key(KeyDown, "s");
+        assert_eq!(t.sent(), ["keydown 0 ime:i"]);
+        t.ack(KeyDown, 0, false, false);
+        t.ack(KeyDown, 1, false, false);
+        t.ack(KeyDown, 2, false, false);
+        assert_eq!(
+            t.sent(),
+            ["keydown 1 a:b", "keydown 2 a:root", "textinput 0 a:b"]
+        );
+        // The seat goes on once the text has arrived, too.
+        assert!(t.done.try_recv().is_err());
+        t.ack(TextInput, 0, true, false);
+        assert!(t.done.try_recv().unwrap().handled);
+
+        t.key(KeyUp, "s");
+        t.ack(KeyUp, 0, false, false);
+        t.ack(KeyUp, 1, true, false);
+        assert_eq!(t.sent(), ["keyup 0 ime:i", "keyup 1 a:b"]);
+        assert!(t.done.try_recv().unwrap().handled);
+    }
+
+    #[test]
+    fn input_methods_get_the_release_of_what_they_took() {
+        use EventKind::{KeyDown, KeyUp};
+        let mut t = Test::new();
+        t.key(KeyDown, "s");
+        t.ack(KeyDown, 0, true, false);
+        t.key(KeyUp, "s");
+        t.ack(KeyUp, 0, false, false);
+        assert_eq!(t.sent(), ["keydown 0 ime:i", "keyup 0 ime:i"]);
+        assert_eq!(t.done.try_iter().count(), 2);
+    }
+
+    #[test]
+    fn seats_do_not_wait_for_each_other() {
+        let mut t = Test::new();
+        t.key(EventKind::KeyDown, "one");
+        t.key(EventKind::KeyUp, "one");
+        t.key(EventKind::KeyDown, "two");
+        assert_eq!(t.sent(), ["keydown 0 ime:i", "keydown 1 ime:i"]);
+        t.ack(EventKind::KeyDown, 1, true, false);
+        assert_eq!(t.done.try_recv().unwrap().seat, "two");
+    }
+
+    #[test]
+    fn typing_survives_an_input_method_that_crashes() {
+        let mut t = Test::new();
+        t.key(EventKind::KeyDown, "s");
+        t.engine.handle(EngineInput::EntityDestroyed {
+            byo_id: "ime:i".into(),
+        });
+        assert_eq!(t.sent(), ["keydown 0 ime:i", "keydown 1 a:b"]);
     }
 }
