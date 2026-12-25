@@ -373,6 +373,15 @@ impl Root {
             props.push(Prop::val("class", "absolute"));
             props.push(length("left", self.at.x));
             props.push(length("top", self.at.y));
+            let pid = match &self.role {
+                Role::X11(window) => window.pid().and_then(|p| i32::try_from(p).ok()),
+                _ => self.pid,
+            };
+            // X11 apps say it themselves.
+            props.extend(
+                pid.filter(|p| *p > 1)
+                    .map(|p| Prop::val("pid", p.to_string())),
+            );
             props.push(length("width", size.w as f64));
             props.push(length("height", size.h as f64));
             match &self.role {

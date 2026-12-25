@@ -221,6 +221,7 @@ impl State {
 
     /// X11 has no scales. Windows are as large as they are in pixels, and apps draw larger
     /// if the resolution says so.
+    /// This tells X11 apps about the theme as well.
     pub fn scale_x11(&mut self) {
         let Some(client) = &self.x11.client else {
             return;
@@ -229,15 +230,19 @@ impl State {
         let Some(wm) = self.x11.wm() else {
             return;
         };
-        let dpi = (self.scale * DPI * 1024.0) as i32;
+        let theme = &self.xsettings;
+        let dpi = (self.scale * theme.text_scale * DPI * 1024.0) as i32;
         let whole = self.scale.floor().max(1.0);
         let settings = [
             ("Xft/DPI", dpi),
             ("Gdk/WindowScalingFactor", whole as i32),
             ("Gdk/UnscaledDPI", (dpi as f64 / whole) as i32),
+            ("Gtk/EnableAnimations", theme.is_moving.into()),
         ];
         let settings = settings.map(|(name, value)| (name.to_owned(), value.into()));
-        if let Err(e) = wm.set_xsettings(settings.into_iter()) {
+        let texts = theme.texts.iter();
+        let texts = texts.map(|(name, text)| ((*name).to_owned(), text.clone().into()));
+        if let Err(e) = wm.set_xsettings(settings.into_iter().chain(texts)) {
             tracing::warn!("can't tell X11 apps about the scale: {e}");
         }
     }

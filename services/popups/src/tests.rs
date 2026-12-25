@@ -192,3 +192,11 @@ fn lines_need_something_between_them() {
         .collect();
     assert_eq!(ids, ["b:x", "b:bl", "b:y"]);
 }
+
+#[test]
+fn keys_as_on_a_mac() {
+    let mut t = start();
+    t.send("+key-bindings s:k style=mac +popup b:p x=1 y=1 { +menu-item b:x label=X shortcut=Ctrl+Shift+N }");
+    let out = t.send("!resize 0 p1-l0 width=100 height=30");
+    has(&out, "⇧⌘N");
+}

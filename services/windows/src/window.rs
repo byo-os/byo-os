@@ -129,6 +129,8 @@ pub struct Window {
     pub prefix: String,
     pub title: String,
     pub app: String,
+    /// The process that it belongs to, if the orchestrator doesn't know it
+    pub pid: Option<u32>,
     pub parent: Option<String>,
     /// The app draws the frame itself.
     pub undecorated: bool,
@@ -182,6 +184,7 @@ impl Window {
             prefix: id_prefix(id),
             title: String::new(),
             app: String::new(),
+            pid: None,
             parent: None,
             undecorated: false,
             shape: Shape::Own,
@@ -261,6 +264,7 @@ impl Window {
     pub fn set_props(&mut self, id: &str, props: &[Prop]) -> bool {
         self.title = prop(props, "title").unwrap_or_default().to_owned();
         self.app = prop(props, "app-id").unwrap_or_default().to_owned();
+        self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
         self.parent = prop(props, "parent").map(|p| match p.contains(':') {
@@ -333,6 +337,7 @@ impl Window {
         ];
         let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
         let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
+        props.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
         props.push(Prop::val("order", self.order.to_string()));
         let flags = [("active", self.active), ("minimized", self.minimized)];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
@@ -423,7 +428,7 @@ impl Window {
 
     fn corners(&self) -> &'static str {
         match self.radius() > 0.0 {
-            true => "rounded-xl",
+            true => "rounded-window",
             false => "",
         }
     }
@@ -471,7 +476,7 @@ impl Window {
             "bg-titlebar-inactive border-line"
         };
         let corners = match self.mode {
-            Mode::Floating => "rounded-t-xl",
+            Mode::Floating => "rounded-t-window",
             _ => "",
         };
         // The title is in the middle, unless there is hardly any space next to the buttons.

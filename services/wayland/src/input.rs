@@ -4,7 +4,7 @@
 //! them it is about is found out here.
 
 use std::borrow::Cow;
-use std::collections::VecDeque;
+use std::collections::{HashMap, VecDeque};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
@@ -32,6 +32,7 @@ use smithay::xwayland::X11Surface;
 use crate::content::Content;
 use crate::drag::Drag;
 use crate::keys::{Meanings, keycode, symbol};
+use crate::mac_keys;
 use crate::out::{flag, number, prop};
 use crate::root::{FAR, Role};
 use crate::state::{State, local, now};
@@ -69,6 +70,8 @@ pub struct Person {
     pub keyboard: KeyboardHandle<State>,
     /// Whether they are told to repeat keys.
     clients_repeat: bool,
+    /// Keys that are pressed, and what apps got instead, by code
+    replaced: HashMap<String, String>,
     /// Whether AltGr is pressed.
     alt_gr: bool,
     /// Milliseconds until they do.
@@ -193,6 +196,7 @@ impl State {
             keyboard,
             clients_repeat: true,
             alt_gr: false,
+            replaced: HashMap::new(),
             repeat_delay: REPEAT_DELAY,
             last_key: None,
             to_type: VecDeque::new(),
@@ -285,8 +289,8 @@ impl State {
                 self.update_focus(who);
                 true.into()
             }
-            EventKind::KeyDown => self.key_down(who, props).into(),
-            EventKind::KeyUp => self.key_up(who, props).into(),
+            EventKind::KeyDown => self.key_pressed(who, props).into(),
+            EventKind::KeyUp => self.key_released(who, props).into(),
             EventKind::TextInput => {
                 self.insert_text(who, props);
                 true.into()
@@ -778,6 +782,40 @@ impl State {
         let mut mods = keyboard.modifier_state();
         (mods.caps_lock, mods.num_lock) = (old.caps_lock, old.num_lock);
         self.set_modifiers(who, mods);
+    }
+
+    /// Apps get other keys if people use those of a Mac.
+    fn key_pressed(&mut self, who: usize, props: &[Prop]) -> bool {
+        let other = self.has_mac_keys.then(|| {
+            let focus = self.people[who].focus.last();
+            let app = focus.and_then(|id| self.roots.iter().find(|r| r.id == *id));
+            let is_terminal = app.is_some_and(|r| mac_keys::is_terminal(&r.app));
+            mac_keys::translate(props, is_terminal)
+        });
+        let Some(other) = other.flatten() else {
+            return self.key_down(who, props);
+        };
+        let code = prop(props, "code").unwrap_or_default().to_owned();
+        let replaced = &mut self.people[who].replaced;
+        let old = replaced.insert(code, other.code.clone());
+        // It was another one before a modifier was pressed.
+        if let Some(old) = old.filter(|o| *o != other.code) {
+            self.key_up(who, &[Prop::val("code", old)]);
+        }
+        self.key_down(who, &other.props())
+    }
+
+    fn key_released(&mut self, who: usize, props: &[Prop]) -> bool {
+        let code = prop(props, "code").unwrap_or_default();
+        let Some(other) = self.people[who].replaced.remove(code) else {
+            return self.key_up(who, props);
+        };
+        let handled = self.key_up(who, &[Prop::val("code", other)]);
+        // What was sent instead may have had other modifiers than those that are pressed.
+        if matches!(prop(props, "key"), Some("Meta" | "Super")) {
+            self.match_modifiers(who, props);
+        }
+        handled
     }
 
     fn key_down(&mut self, who: usize, props: &[Prop]) -> bool {

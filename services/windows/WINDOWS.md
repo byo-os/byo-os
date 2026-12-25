@@ -81,7 +81,8 @@ can't be observed, as this daemon draws something else in its place.
 ```
 
 `parent` is there for dialogs, `minimized` is a flag, and those with a higher `order` are in
-front of others. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
+front of others. If the app isn't a program of the orchestrator, such as those of Wayland, the
+window says its process as `pid`. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
 
 ## Keys
 
@@ -92,3 +93,16 @@ front of others. The [messages](#messages) go to the `window`: `.activate notes-
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half |
 | Super and dragging    | Move the window, wherever it is grabbed |
+
+If the `key-bindings` object has `style=mac`, which it does by default (see
+[`SETTINGS.md`](../settings/SETTINGS.md)), these are different, and ⌘ is Super:
+
+| Key                   |                                       |
+|-----------------------|---------------------------------------|
+| ⌘Tab, ⇧⌘Tab           | As with Alt, which works as well      |
+| ⌘M                    | Minimize                              |
+| ⌘H, ⌘Q                | Minimize or close all windows of the app |
+| ⌃⌘F                   | Full screen, and back                 |
+| ⌃⌥ and arrows         | Maximize, restore, left and right half |
+
+⌘ with arrows is for moving in text then.

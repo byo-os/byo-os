@@ -14,11 +14,21 @@ use std::time::{Duration, Instant};
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
+use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 
-const OBSERVED: [&str; 4] = ["application", "action", "window-info", "opener"];
+const OBSERVED: [&str; 5] = [
+    "application",
+    "action",
+    "window-info",
+    "opener",
+    "key-bindings",
+];
+
+/// What opens it
+const KEYS: &str = "Meta Meta+Space";
 
 /// How long to wait for the window of an app that was started.
 const PATIENCE: Duration = Duration::from_secs(15);
@@ -96,6 +106,7 @@ struct Launcher {
     seqs: HashMap<&'static str, u64>,
     /// The app that a menu is about, and what its items do
     menu: Option<(String, Vec<Does>)>,
+    keys: KeyStyle,
     dock: Parts,
     results: Parts,
     grid: Parts,
@@ -132,6 +143,7 @@ impl Launcher {
             hovered: None,
             seqs: HashMap::new(),
             menu: None,
+            keys: KeyStyle::default(),
             dock: Parts::default(),
             results: Parts::default(),
             grid: Parts::default(),
@@ -146,7 +158,7 @@ impl Launcher {
                 "space",
                 &[val("bottom", draw::HEIGHT.to_string())],
             )?;
-            em.upsert("shortcut", "key", &[val("keys", "Meta Meta+Space")])
+            em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
         let mut page = Page::new(());
         draw::frame(&mut page);
@@ -611,6 +623,18 @@ impl Launcher {
             return;
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
+        let style = self.tree.objects_of_type("key-bindings").pop();
+        let keys = KeyStyle::from_name(style.map(|s| text(s, "style")));
+        if keys != self.keys {
+            self.keys = keys;
+            let keys = match keys {
+                // Command alone does nothing there.
+                KeyStyle::Mac => "Meta+Space",
+                KeyStyle::Pc => KEYS,
+            };
+            self.out
+                .batch(|em| em.upsert("shortcut", "key", &[val("keys", keys)]));
+        }
         if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
             self.kept = Some(self.choose_kept());
         }

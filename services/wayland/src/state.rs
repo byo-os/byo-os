@@ -129,6 +129,9 @@ pub struct State {
     pub taskbars: Taskbars,
     pub captures: Captures,
     pub menu_bars: MenuBars,
+    /// Whether people use Command as on a Mac.
+    pub has_mac_keys: bool,
+    pub xsettings: crate::xsettings::Settings,
     pub idle: idle::Wishes,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
@@ -223,6 +226,8 @@ impl State {
             taskbars: Taskbars::new(&display),
             captures: Captures::default(),
             menu_bars: MenuBars::default(),
+            has_mac_keys: false,
+            xsettings: Default::default(),
             idle: idle::Wishes::new(),
             frames: HashMap::new(),
             out,

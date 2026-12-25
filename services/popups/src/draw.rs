@@ -92,7 +92,7 @@ fn draw_level(
     let most = (screen.1 - 2.0 * EDGE).max(60.0);
     let class = format!(
         "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
-         flex-col p-1 rounded-xl bg-raised border border-line shadow-xl overflow-y-scroll {look}",
+         flex-col p-menu rounded-menu bg-raised border border-line shadow-xl overflow-y-scroll {look}",
         least.max(140.0)
     );
     let events = "resize, pointerdown, pointermove";
@@ -108,24 +108,36 @@ fn draw_level(
                 page.view(&id, "h-px mx-2 my-1 shrink-0 bg-line", |_| ());
                 continue;
             }
-            let is_current = level.current == Some(i);
-            draw_item(item, &id, is_current, has_marks, has_icons, page);
+            let look = Look {
+                is_current: level.current == Some(i),
+                has_marks,
+                has_icons,
+                keys: popups.keys,
+            };
+            draw_item(item, &id, look, page);
         }
         if items.is_empty() {
-            let class = "text-sm text-fg-faint px-2 py-1";
+            let class = "text-sm text-fg-faint px-item py-1";
             page.text(&format!("{}-none", level_id(number, index)), "Empty", class);
         }
     });
 }
 
-fn draw_item(
-    item: &Object,
-    id: &str,
+#[derive(Clone, Copy)]
+struct Look {
     is_current: bool,
     has_marks: bool,
     has_icons: bool,
-    page: &mut Page,
-) {
+    keys: byo_kit::keys::KeyStyle,
+}
+
+fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
+    let Look {
+        is_current,
+        has_marks,
+        has_icons,
+        keys,
+    } = look;
     let is_disabled = is(item, "disabled");
     let is_marked = is_current && !is_disabled;
     let back = if is_marked { "bg-accent" } else { "" };
@@ -135,7 +147,8 @@ fn draw_item(
         _ if is(item, "danger") => ("text-danger", "text-fg-muted"),
         _ => ("text-fg", "text-fg-muted"),
     };
-    let class = format!("flex-row items-center h-7 px-2 gap-2 rounded-md shrink-0 {back}");
+    let class =
+        format!("flex-row items-center h-item px-item gap-group rounded-item shrink-0 {back}");
     let props = [
         val("class", class),
         val("events", "click, pointerenter, pointerleave"),
@@ -162,12 +175,12 @@ fn draw_item(
         page.text(&format!("{id}-label"), &label, &class);
         page.view(&format!("{id}-space"), "grow", |_| ());
         let more = match has_more(item) {
-            true => "›",
-            false => text(item, "shortcut"),
+            true => "›".to_owned(),
+            false => keys.show(text(item, "shortcut")),
         };
         if !more.is_empty() {
             let class = format!("text-sm whitespace-nowrap pl-4 {faint}");
-            page.text(&format!("{id}-more"), more, &class);
+            page.text(&format!("{id}-more"), &more, &class);
         }
     });
 }

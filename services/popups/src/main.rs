@@ -12,6 +12,7 @@ use std::time::{Duration, Instant};
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
+use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
@@ -99,6 +100,7 @@ struct Popups {
     /// Which popup and level a `?measure` is for
     measures: HashMap<u64, (u32, Place)>,
     drawn: Parts,
+    keys: KeyStyle,
 }
 
 impl Popups {
@@ -112,12 +114,13 @@ impl Popups {
             seqs: HashMap::new(),
             measures: HashMap::new(),
             drawn: Parts::default(),
+            keys: KeyStyle::default(),
         }
     }
 
     fn start(&self) {
         self.out
-            .batch(|em| em.observe_many(&["popup", "menu", "menu-item"]));
+            .batch(|em| em.observe_many(&["popup", "menu", "menu-item", "key-bindings"]));
         let mut page = Page::new(());
         draw::frame(&mut page);
         page.send(&self.out);
@@ -565,6 +568,8 @@ impl Popups {
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         let tree = &self.tree;
+        let style = tree.objects_of_type("key-bindings").pop();
+        self.keys = KeyStyle::from_name(style.map(|s| text(s, "style")));
         self.popups.retain(|p| tree.get(&p.id).is_some());
         for popup in &mut self.popups {
             let gone = popup

@@ -14,6 +14,7 @@ use byo::parser::parse;
 use byo::protocol::{Command, EventKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
+use byo_kit::keys::KeyStyle;
 
 use window::{Area, BAR, Edges, Mode, Point, Size, Window};
 
@@ -89,6 +90,7 @@ struct Daemon {
     placed: u32,
     /// What others know about windows.
     told: HashMap<String, Vec<Prop>>,
+    keys: KeyStyle,
 }
 
 impl Handler for Daemon {
@@ -126,6 +128,7 @@ impl Daemon {
             sequences: HashMap::new(),
             placed: 0,
             told: HashMap::new(),
+            keys: KeyStyle::default(),
         }
     }
 
@@ -134,6 +137,14 @@ impl Daemon {
             Command::Upsert { kind, props, .. } if kind == "state" => {
                 if let Some(id) = prop(&props, "for") {
                     self.saved.insert(id.to_owned(), props);
+                }
+                Ok(())
+            }
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if kind == "key-bindings" =>
+            {
+                if let Some(style) = prop(&props, "style") {
+                    self.keys = KeyStyle::from_name(Some(style));
                 }
                 Ok(())
             }
@@ -877,6 +888,21 @@ impl Daemon {
             .find(|(prefix, _)| self.prefixes.contains_key(*prefix))
     }
 
+    /// All windows of the app that one belongs to, but no dialogs
+    fn same_app(&self, id: &str) -> Vec<String> {
+        let id = self.group(id);
+        let app = self.windows.get(&id).map(|w| w.app.clone());
+        let client = id.split(':').next();
+        let is_same = |w: &String| {
+            let window = &self.windows[w];
+            window.parent.is_none()
+                && w.split(':').next() == client
+                && Some(&window.app) == app.as_ref()
+                && (*w == id || !window.app.is_empty())
+        };
+        self.stack.iter().filter(|w| is_same(w)).cloned().collect()
+    }
+
     fn emit_activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
         let id = self.waits_for(id);
         self.used_by(&id, seat);
@@ -886,9 +912,43 @@ impl Daemon {
     /// Keys for windows, before the app gets them.
     fn key(&mut self, id: &str, seat: &str, props: &[Prop]) -> io::Result<bool> {
         let (alt, meta) = (flag(props, "mod-alt"), flag(props, "mod-meta"));
+        let ctrl = flag(props, "mod-ctrl");
         let key = prop(props, "key").unwrap_or_default();
+        if self.keys == KeyStyle::Mac {
+            // Command with arrows moves in text there.
+            match key {
+                _ if ctrl && alt && key.starts_with("Arrow") => {}
+                "f" if ctrl && meta => {
+                    let is_full = self.windows.get(id).map(|w| w.mode) == Some(Mode::Fullscreen);
+                    let mode = if is_full {
+                        Mode::Floating
+                    } else {
+                        Mode::Fullscreen
+                    };
+                    self.set_mode(id, mode)?;
+                    return Ok(true);
+                }
+                "m" if meta && !ctrl => {
+                    self.minimize(id, seat)?;
+                    return Ok(true);
+                }
+                "h" | "q" if meta && !ctrl && !flag(props, "mod-shift") => {
+                    for w in self.same_app(id) {
+                        match key {
+                            "h" => self.minimize(&w, seat)?,
+                            _ => self.emit("close", &w, &[])?,
+                        }
+                    }
+                    return Ok(true);
+                }
+                _ if key.starts_with("Arrow") => return Ok(false),
+                _ => {}
+            }
+        }
+        let is_mac = self.keys == KeyStyle::Mac;
+        let meta_or_both = meta || is_mac;
         match key {
-            "Tab" if alt => {
+            "Tab" if alt || (is_mac && meta) => {
                 // A window and its dialogs count as one.
                 let group = self.group(id);
                 let mut others = self.stack.iter().filter(|w| !self.is_in(w, &group));
@@ -902,10 +962,10 @@ impl Daemon {
                 }
             }
             "F4" if alt => self.emit("close", id, &[])?,
-            "ArrowUp" if meta => self.set_mode(id, Mode::Maximized)?,
-            "ArrowDown" if meta => self.set_mode(id, Mode::Floating)?,
-            "ArrowLeft" if meta => self.set_mode(id, Mode::Left)?,
-            "ArrowRight" if meta => self.set_mode(id, Mode::Right)?,
+            "ArrowUp" if meta_or_both => self.set_mode(id, Mode::Maximized)?,
+            "ArrowDown" if meta_or_both => self.set_mode(id, Mode::Floating)?,
+            "ArrowLeft" if meta_or_both => self.set_mode(id, Mode::Left)?,
+            "ArrowRight" if meta_or_both => self.set_mode(id, Mode::Right)?,
             _ => return Ok(false),
         }
         Ok(true)
@@ -960,6 +1020,7 @@ fn main() {
                 em.handle(&format!("app-window?{name}"))?;
             }
             em.observe("reserve")?;
+            em.observe("key-bindings")?;
             // Only there to know how large the screen is.
             byo_write!(em,
                 +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
