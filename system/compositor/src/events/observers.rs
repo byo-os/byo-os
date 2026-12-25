@@ -882,6 +882,7 @@ fn on_pointer_scroll(
     scroll_pos_query: Query<&ScrollPosition>,
     mut scroll_physics: ResMut<crate::scroll::ScrollPhysics>,
     time: Res<Time>,
+    windows: Query<&Window>,
 ) {
     // Stop bubbling — Bevy fires this observer for every entity in the
     // hit chain (deepest → root). We handle the event once on the first
@@ -900,7 +901,13 @@ fn on_pointer_scroll(
 
     // Convert scroll deltas to logical pixels
     let (delta_x, delta_y) = match event.unit {
-        MouseScrollUnit::Pixel => (event.x as f64, event.y as f64),
+        MouseScrollUnit::Pixel => {
+            let scale = windows
+                .iter()
+                .next()
+                .map_or(1.0, |w| w.scale_factor() as f64);
+            (event.x as f64 / scale, event.y as f64 / scale)
+        }
         MouseScrollUnit::Line => (
             event.x as f64 * SCROLL_LINE_HEIGHT as f64,
             event.y as f64 * SCROLL_LINE_HEIGHT as f64,

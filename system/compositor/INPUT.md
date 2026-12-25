@@ -94,6 +94,12 @@ A seat's next key waits until that is done. So what is typed after Tab, or after
 in an app that then moves the focus, goes to the right object. For that, send the
 `.focus` before the `!ack`, in an escape sequence of its own. Other seats don't wait.
 
+## Scrolling
+
+`delta-x` and `delta-y` of `!scroll` are how far the content should move to the right and
+down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
+is 20.
+
 ## Locked pointers
 
 Games and 3D editors care about how far the mouse moves, not where it is. While a view with

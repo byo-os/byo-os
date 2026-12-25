@@ -483,7 +483,8 @@ impl State {
     }
 
     fn scroll(&mut self, who: usize, props: &[Prop]) {
-        let delta = |name| number(props, name).unwrap_or(0.0);
+        // The compositor says how far the content moves, and Wayland how far the view does.
+        let delta = |name| number(props, name).map_or(0.0, |delta| -delta);
         let (x, y) = (delta("delta-x"), delta("delta-y"));
         let mut frame = AxisFrame::new(millis());
         let is_step = |v: f64| (v / WHEEL_STEP).fract() == 0.0;
