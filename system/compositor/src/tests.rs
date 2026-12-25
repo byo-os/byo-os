@@ -111,6 +111,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_message::<RequestRedraw>()
         .add_plugins((
             measure::MeasurePlugin,
+            terminal::TerminalPlugin,
             frame::FramePlugin,
             idle::IdlePlugin,
             screenshot::ScreenshotPlugin,
@@ -1002,7 +1003,7 @@ fn tty_size_fits_cells() {
     let bigger = get::<tty::CellSize>(&app, "y").0;
     assert!((bigger - cell * 2.0).abs().max_element() < 0.01);
 
-    let grid = |app: &App, id| get::<tty::TtyState>(app, id).size();
+    let grid = |app: &App, id| get::<tty::TtyState>(app, id).grid_size();
     assert_eq!(grid(&app, "y"), (20, 4));
     let space = size(&app, "z") - 16.0;
     let (cols, rows) = grid(&app, "z");
@@ -2177,4 +2178,53 @@ fn shortcuts_come_before_the_focus() {
         keys("+M +a -a -M"),
         "keydown key=Meta, keydown key=a, keyup key=a, keyup key=Meta"
     );
+}
+
+/// What a program in a terminal asks for gets to the owner of the tty.
+#[test]
+fn interactive_ttys() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view p width=500 height=300 { +tty y interactive caret=outline +tty z cols=9 rows=2 }",
+    );
+    let feed = |app: &mut App, id: &str, text: &str| {
+        let tty = find(app, id).unwrap();
+        let mut state = app.world_mut().get_mut::<tty::TtyState>(tty).unwrap();
+        state.feed(text.as_bytes());
+        app.update();
+    };
+    let handles = |app: &App| get::<tty::TtyState>(app, "y").has_caret_entity();
+    assert!(handles(&app));
+    feed(&mut app, "y", "\x1b[?25l");
+    assert!(!handles(&app));
+
+    // Line feeds are only that here.
+    feed(&mut app, "y", "ab\ncd");
+    assert_eq!(get::<tty::TtyState>(&app, "y").cursor_point(), (4, 1));
+    feed(&mut app, "z", "ab\ncd");
+    assert_eq!(get::<tty::TtyState>(&app, "z").cursor_point(), (2, 1));
+
+    send(
+        &mut app,
+        ".select y column=0 row=0 .extend y column=1.6 row=0",
+    );
+    let text = |app: &App| {
+        let state = get::<tty::TtyState>(app, "y");
+        state.term().selection_to_string()
+    };
+    assert_eq!(text(&app).as_deref(), Some("ab"));
+    send(&mut app, ".select y by=word column=2 row=1");
+    assert_eq!(text(&app).as_deref(), Some("cd"));
+    send(&mut app, ".select y by=none");
+    assert_eq!(text(&app), None);
+    feed(&mut app, "y", &"line\r\n".repeat(100));
+    let offset = |app: &App| {
+        let state = get::<tty::TtyState>(app, "y");
+        state.term().grid().display_offset()
+    };
+    send(&mut app, ".scroll y lines=7");
+    assert_eq!(offset(&app), 7);
+    send(&mut app, ".scroll y to=bottom");
+    assert_eq!(offset(&app), 0);
 }

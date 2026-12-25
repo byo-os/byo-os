@@ -238,6 +238,15 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 }
             }
 
+            byo::Command::Request {
+                kind, seq, targets, ..
+            } if kind.as_str() == "selection" => {
+                world.write_message(crate::terminal::SelectionRequest {
+                    target: targets.first().map(ToString::to_string).unwrap_or_default(),
+                    seq: *seq,
+                });
+            }
+
             // Tap copies of scroll events — apply scroll position from
             // another compositor to keep multi-compositor scroll in sync.
             byo::Command::Event {
@@ -289,6 +298,19 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                     target: target.as_ref().to_string(),
                     dx: prop_f32(props, "dx").unwrap_or(0.0),
                     dy: prop_f32(props, "dy").unwrap_or(0.0),
+                });
+            }
+
+            byo::Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if matches!(kind.as_str(), "select" | "extend" | "scroll") => {
+                world.write_message(crate::terminal::TtyMessage {
+                    target: target.to_string(),
+                    kind: kind.as_str().to_owned(),
+                    props: props.clone(),
                 });
             }
 

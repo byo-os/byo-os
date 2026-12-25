@@ -19,6 +19,7 @@ mod screenshot;
 mod scroll;
 mod scroll_message;
 mod style;
+mod terminal;
 #[cfg(test)]
 mod tests;
 mod transition;

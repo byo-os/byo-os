@@ -22,6 +22,11 @@ pub struct TtyProps {
     pub transition: Option<String>,
     /// CSS font-family list (e.g. `"Fira Code", monospace`).
     pub font_family: Option<String>,
+    /// There is a program behind it that hears of what is asked of the terminal.
+    pub interactive: bool,
+    /// How the place where one writes looks: `block`, `outline` or `none`. Programs can choose
+    /// another shape than a block.
+    pub caret: Option<String>,
 }
 
 /// Defaults applied at resolution time.

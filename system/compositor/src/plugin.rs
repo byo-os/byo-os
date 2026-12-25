@@ -24,6 +24,7 @@ use crate::resize;
 use crate::scroll;
 use crate::scroll_message;
 use crate::style;
+use crate::terminal;
 use crate::transition;
 use crate::tty;
 
@@ -58,7 +59,7 @@ impl Plugin for ByoPlugin {
                 PreUpdate,
                 io::process_stdin_events.before(commands::process_commands),
             )
-            .add_plugins(measure::MeasurePlugin)
+            .add_plugins((measure::MeasurePlugin, terminal::TerminalPlugin))
             .add_plugins(GroupPlugin)
             .add_plugins(crate::frame::FramePlugin)
             .add_plugins(crate::idle::IdlePlugin)
@@ -141,7 +142,7 @@ pub fn add_object_systems(app: &mut App) {
             ApplyDeferred,
             style::inherit_pointer_events,
             tty::resize_tty,
-            tty::reconcile_tty,
+            (terminal::tell_owners, tty::reconcile_tty).chain(),
             kitty_gfx::placement::reconcile_tty_placements,
             ApplyDeferred,
             style::apply_overscroll_offset,

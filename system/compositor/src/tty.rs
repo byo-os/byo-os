@@ -7,16 +7,18 @@ use bevy::prelude::*;
 use bevy::window::RequestRedraw;
 
 use alacritty_terminal::Term;
-use alacritty_terminal::event::VoidListener;
 use alacritty_terminal::grid::Dimensions;
 use alacritty_terminal::term::Config as TermConfig;
+use alacritty_terminal::term::TermMode;
 use alacritty_terminal::term::cell::Flags as CellFlags;
-use alacritty_terminal::vte::ansi::Color as AnsiColor;
+use alacritty_terminal::term::color::Colors;
+use alacritty_terminal::vte::ansi::{Color as AnsiColor, CursorShape, NamedColor, Rgb};
 
 use crate::components::ByoTty;
-use crate::font::FontQuery;
+use crate::font::{FontQuery, FontStyleRequest};
 use crate::id_map::IdMap;
 use crate::props::tty::TtyProps;
+use crate::terminal::{Listener, Told};
 use crate::tree;
 
 /// Terminal dimensions for `alacritty_terminal`.
@@ -50,6 +52,17 @@ struct CachedRun {
     text: String,
     fg: AnsiColor,
     bg: AnsiColor,
+    looks: Looks,
+}
+
+/// How text looks besides its color
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+struct Looks {
+    bold: bool,
+    italic: bool,
+    underline: bool,
+    strikeout: bool,
+    dim: bool,
 }
 
 /// Cached state for a rendered row.
@@ -68,6 +81,7 @@ struct GridCell<'a> {
     bg: AnsiColor,
     /// Whether it also takes the next cell.
     wide: bool,
+    looks: Looks,
 }
 
 /// Size of a tty's cells in logical pixels.
@@ -84,7 +98,8 @@ impl Default for CellSize {
 #[derive(Debug, Clone, Default, PartialEq)]
 struct TtyFont {
     size: f32,
-    handle: Option<Handle<Font>>,
+    /// Upright, bold, italic, and both
+    handles: [Option<Handle<Font>>; 4],
     /// The same with more fonts, for text that isn't ASCII.
     fallback: Option<FontSource>,
     cell: Vec2,
@@ -100,6 +115,7 @@ struct NewRun {
     bg_ansi: AnsiColor,
     fg_color: Color,
     bg_color: Color,
+    looks: Looks,
 }
 
 // ---------------------------------------------------------------------------
@@ -110,7 +126,16 @@ struct NewRun {
 #[derive(Component)]
 #[require(CellSize)]
 pub struct TtyState {
-    term: Term<VoidListener>,
+    term: Term<Listener>,
+    events: Listener,
+    pub told: Told,
+    /// It has a size that comes from the layout.
+    pub is_laid_out: bool,
+    /// Lines end with CR and LF, as a real terminal gets them.
+    is_raw: bool,
+    caret: Caret,
+    /// What shows where the caret is, if it isn't a block
+    caret_entity: Option<Entity>,
     processor: alacritty_terminal::vte::ansi::Processor,
     cols: usize,
     rows: usize,
@@ -121,6 +146,15 @@ pub struct TtyState {
     font: TtyFont,
     /// Set by resize() and font changes to force a full rebuild on next reconcile.
     force_rebuild: bool,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+enum Caret {
+    #[default]
+    None,
+    Outline,
+    /// As programs want it
+    Full,
 }
 
 /// Limit the size of a grid. A wide character needs two columns, and each cell
@@ -142,9 +176,16 @@ impl TtyState {
             scrolling_history: scrollback,
             ..TermConfig::default()
         };
-        let term = Term::new(config, &size, VoidListener);
+        let events = Listener::default();
+        let term = Term::new(config, &size, events.clone());
         Self {
             term,
+            events,
+            told: Told::default(),
+            is_laid_out: false,
+            is_raw: false,
+            caret: Caret::None,
+            caret_entity: None,
             processor: alacritty_terminal::vte::ansi::Processor::new(),
             cols,
             rows,
@@ -162,7 +203,7 @@ impl TtyState {
     /// driver's `onlcr` behaviour, since passthrough bypasses the real tty.
     pub fn feed(&mut self, data: &[u8]) {
         // Fast path: no newlines at all.
-        if !data.contains(&b'\n') {
+        if self.is_raw || !data.contains(&b'\n') {
             self.processor.advance(&mut self.term, data);
         } else {
             let mut start = 0;
@@ -185,9 +226,34 @@ impl TtyState {
         self.dirty = true;
     }
 
-    #[cfg(test)]
-    pub fn size(&self) -> (usize, usize) {
+    pub fn grid_size(&self) -> (usize, usize) {
         (self.cols, self.rows)
+    }
+
+    /// What programs in it have asked for since the last time
+    pub fn term_events(&self) -> Vec<alacritty_terminal::event::Event> {
+        self.events.take()
+    }
+
+    pub fn mode(&self) -> &TermMode {
+        self.term.mode()
+    }
+
+    pub fn term(&self) -> &Term<Listener> {
+        &self.term
+    }
+
+    pub fn term_mut(&mut self) -> &mut Term<Listener> {
+        &mut self.term
+    }
+
+    #[cfg(test)]
+    pub fn has_caret_entity(&self) -> bool {
+        self.caret_entity.is_some()
+    }
+
+    pub fn redraw(&mut self) {
+        self.dirty = true;
     }
 
     /// Change how many lines are kept that scrolled out of view.
@@ -243,21 +309,31 @@ pub fn update_tty_fonts(
         // The cells have the size of the first font, so it has to be a known one.
         let default = &font_store.default_tty_family;
         let families = font_store.families(resolved.font_family.as_deref(), default);
-        let handle = families
-            .iter()
-            .find(|f| font_store.has(f))
-            .and_then(|f| font_store.resolve_font(f, &FontQuery::default(), &asset_server));
+        let family = families.iter().find(|f| font_store.has(f));
+        let handles =
+            [(400, false), (700, false), (400, true), (700, true)].map(|(weight, italic)| {
+                let query = FontQuery {
+                    weight,
+                    style: match italic {
+                        true => FontStyleRequest::Italic,
+                        false => FontStyleRequest::Normal,
+                    },
+                    ..FontQuery::default()
+                };
+                font_store.resolve_font(family?, &query, &asset_server)
+            });
+        let handle = handles[0].clone();
         let advance = handle
             .as_ref()
             .and_then(|h| font_store.digit_width(h, &fonts))
             .unwrap_or(DEFAULT_ADVANCE);
         let size = resolved.font_size;
         let cell = Vec2::new(size * advance, size * 1.2);
-        if state.font.handle != handle || state.font.size != size || state.font.cell != cell {
+        if state.font.handles != handles || state.font.size != size || state.font.cell != cell {
             let first = handle.clone();
             state.font = TtyFont {
                 size,
-                handle,
+                handles,
                 fallback: first.map(|h| font_store.tty_font_source(h, &asset_server)),
                 cell,
             };
@@ -266,6 +342,16 @@ pub fn update_tty_fonts(
         }
         if state.scrollback != (resolved.scrollback as usize).min(MAX_SCROLLBACK) {
             state.set_scrollback(resolved.scrollback as usize);
+        }
+        let caret = match (props.caret.as_deref(), props.interactive) {
+            (Some("none"), _) | (None, false) => Caret::None,
+            (Some("outline"), _) => Caret::Outline,
+            _ => Caret::Full,
+        };
+        if state.caret != caret || state.is_raw != props.interactive {
+            state.caret = caret;
+            state.is_raw = props.interactive;
+            state.dirty = true;
         }
         cell_size.set_if_neq(CellSize(cell));
     }
@@ -304,6 +390,7 @@ pub fn resize_tty(
         if computed.size() == Vec2::ZERO && (resolved.cols.is_none() || resolved.rows.is_none()) {
             continue;
         }
+        state.is_laid_out = true;
         if (cols, rows) != (state.cols, state.rows) {
             state.resize(cols, rows);
         }
@@ -342,6 +429,7 @@ pub fn reconcile_tty(
         // Phase 1: build new row/run data from the terminal grid.
         // This borrows `state.term` via `renderable_content()`, so we collect
         // everything into owned data before touching `state.rendered`.
+        let mut caret = None;
         let new_rows = {
             let content = state.term.renderable_content();
             let colors = content.colors;
@@ -355,12 +443,16 @@ pub fn reconcile_tty(
                 fg: AnsiColor::Named(alacritty_terminal::vte::ansi::NamedColor::Foreground),
                 bg: default_bg,
                 wide: false,
+                looks: Looks::default(),
             };
             let mut rows = vec![vec![blank; num_cols]; num_rows];
 
+            // What scrolled out of view has negative lines.
+            let offset = content.display_offset as i32;
+            let selection = content.selection;
             for cell in content.display_iter {
                 let point = cell.point;
-                let row = point.line.0 as usize;
+                let row = (point.line.0 + offset) as usize;
                 let col = point.column.0;
                 if row < num_rows && col < num_cols {
                     let flags = cell.flags;
@@ -372,14 +464,39 @@ pub fn reconcile_tty(
                     } else {
                         (cell.fg, cell.bg)
                     };
+                    let bg = match selection {
+                        Some(s) if s.contains(point) => AnsiColor::Spec(SELECTED),
+                        _ => bg,
+                    };
+                    let is_hidden = flags.contains(CellFlags::HIDDEN);
                     rows[row][col] = GridCell {
                         // Tabs are in the grid so that they can be copied.
-                        c: if cell.c.is_control() { ' ' } else { cell.c },
+                        c: match cell.c.is_control() || is_hidden {
+                            true => ' ',
+                            false => cell.c,
+                        },
                         combining: cell.zerowidth().unwrap_or_default(),
                         fg,
                         bg,
                         wide: flags.contains(CellFlags::WIDE_CHAR),
+                        looks: Looks::of(flags),
                     };
+                }
+            }
+
+            let cursor = content.cursor;
+            let at = (cursor.point.line.0 + offset, cursor.point.column.0);
+            let shape = match state.caret {
+                Caret::None => CursorShape::Hidden,
+                Caret::Outline if cursor.shape != CursorShape::Hidden => CursorShape::HollowBlock,
+                _ => cursor.shape,
+            };
+            let cell = usize::try_from(at.0).ok().and_then(|r| rows.get_mut(r));
+            if let Some(cell) = cell.and_then(|r| r.get_mut(at.1)) {
+                match shape {
+                    CursorShape::Hidden => {}
+                    CursorShape::Block => (cell.fg, cell.bg) = (cell.bg, cell.fg),
+                    shape => caret = Some((shape, at.0 as usize, at.1, cell.wide)),
                 }
             }
 
@@ -394,7 +511,14 @@ pub fn reconcile_tty(
 
         // Update/reuse existing rows.
         for (i, new_runs) in new_rows.iter().enumerate().take(old_count.min(new_count)) {
-            if state.rendered[i].runs.len() == new_runs.len() {
+            let looks = |r: &CachedRun| r.looks;
+            if state.rendered[i].runs.len() == new_runs.len()
+                && state.rendered[i]
+                    .runs
+                    .iter()
+                    .map(looks)
+                    .eq(new_runs.iter().map(|r| r.looks))
+            {
                 // Same run structure — update components in place.
                 for (j, new_r) in new_runs.iter().enumerate() {
                     let text_entity = state.rendered[i].runs[j].text_entity;
@@ -446,7 +570,66 @@ pub fn reconcile_tty(
             commands.entity(row.entity).despawn();
         }
 
+        if let Some(old) = state.caret_entity.take() {
+            commands.entity(old).try_despawn();
+        }
+        if let Some((shape, row, col, wide)) = caret
+            && let Some(row) = state.rendered.get(row)
+        {
+            let row = row.entity;
+            let node = caret_node(shape, col, wide, font.cell);
+            let color = default_named_color(NamedColor::Cursor);
+            let is_hollow = shape == CursorShape::HollowBlock;
+            let back = if is_hollow { Color::NONE } else { color };
+            let entity = commands.spawn((
+                node,
+                BackgroundColor(back),
+                BorderColor::all(color),
+                Pickable::IGNORE,
+                ChildOf(row),
+            ));
+            state.caret_entity = Some(entity.id());
+        }
+
         redraw.write(RequestRedraw);
+    }
+}
+
+/// What is selected
+const SELECTED: Rgb = Rgb {
+    r: 38,
+    g: 79,
+    b: 140,
+};
+
+impl Looks {
+    fn of(flags: CellFlags) -> Self {
+        Self {
+            bold: flags.contains(CellFlags::BOLD),
+            italic: flags.contains(CellFlags::ITALIC),
+            underline: flags.intersects(CellFlags::ALL_UNDERLINES),
+            strikeout: flags.contains(CellFlags::STRIKEOUT),
+            dim: flags.contains(CellFlags::DIM),
+        }
+    }
+}
+
+fn caret_node(shape: CursorShape, col: usize, wide: bool, cell: Vec2) -> Node {
+    let width = if wide { cell.x * 2.0 } else { cell.x };
+    let line = (cell.y / 10.0).round().max(1.0);
+    let (width, height, border) = match shape {
+        CursorShape::Beam => (line, cell.y, 0.0),
+        CursorShape::Underline => (width, line, 0.0),
+        _ => (width, cell.y, 1.0),
+    };
+    Node {
+        position_type: PositionType::Absolute,
+        left: Val::Px(col as f32 * cell.x),
+        top: Val::Px(cell.y - height),
+        width: Val::Px(width),
+        height: Val::Px(height),
+        border: UiRect::all(Val::Px(border)),
+        ..default()
     }
 }
 
@@ -478,11 +661,17 @@ fn build_row_runs(
     let mut start = 0;
 
     while start < row.len() {
-        let GridCell { fg, bg, wide, .. } = row[start];
+        let GridCell {
+            fg,
+            bg,
+            wide,
+            looks,
+            ..
+        } = row[start];
         let cells = if wide {
             2.min(row.len() - start)
         } else {
-            let same = |c: &&GridCell| c.fg == fg && c.bg == bg && !c.wide;
+            let same = |c: &&GridCell| (c.fg, c.bg, c.looks) == (fg, bg, looks) && !c.wide;
             row[start..].iter().take_while(same).count()
         };
         let end = start + cells;
@@ -492,6 +681,10 @@ fn build_row_runs(
             .flat_map(|cell| std::iter::once(&cell.c).chain(cell.combining))
             .collect();
         let fg_color = ansi_color_to_bevy(fg, colors);
+        let fg_color = match looks.dim {
+            true => fg_color.with_alpha(0.6),
+            false => fg_color,
+        };
         let bg_color = if bg != *default_bg {
             ansi_color_to_bevy(bg, colors)
         } else {
@@ -505,13 +698,15 @@ fn build_row_runs(
             bg_ansi: bg,
             fg_color,
             bg_color,
+            looks,
         });
         start = end;
     }
 
     // Trim trailing whitespace-only runs with default styling.
     while let Some(run) = runs.last() {
-        if run.bg_ansi == *default_bg && run.text.chars().all(|c| c == ' ') {
+        let is_plain = !run.looks.underline && !run.looks.strikeout;
+        if is_plain && run.bg_ansi == *default_bg && run.text.chars().all(|c| c == ' ') {
             runs.pop();
         } else {
             break;
@@ -594,8 +789,15 @@ fn spawn_runs(
                 && let Some(fallback) = &font.fallback
             {
                 text_font.font = fallback.clone();
-            } else if let Some(handle) = &font.handle {
-                text_font.font = handle.clone().into();
+            } else {
+                let Looks { bold, italic, .. } = run.looks;
+                let handle = &font.handles[usize::from(bold) + 2 * usize::from(italic)];
+                if let Some(handle) = handle.as_ref().or(font.handles[0].as_ref()) {
+                    text_font.font = handle.clone().into();
+                }
+            }
+            if run.looks.bold {
+                text_font.weight = bevy::text::FontWeight(700);
             }
 
             let text_entity = commands
@@ -609,6 +811,13 @@ fn spawn_runs(
                     ChildOf(cell_entity),
                 ))
                 .id();
+            let mut text = commands.entity(text_entity);
+            if run.looks.underline {
+                text.insert(bevy::text::Underline);
+            }
+            if run.looks.strikeout {
+                text.insert(bevy::text::Strikethrough);
+            }
 
             CachedRun {
                 cell_entity,
@@ -618,6 +827,7 @@ fn spawn_runs(
                 text: run.text.clone(),
                 fg: run.fg_ansi,
                 bg: run.bg_ansi,
+                looks: run.looks,
             }
         })
         .collect()
@@ -682,6 +892,20 @@ fn ansi_color_to_bevy(
                 default_indexed_color(idx)
             }
         }
+    }
+}
+
+/// The color that a program asks for by its number. Those from 256 have names.
+pub fn palette_color(index: usize, state: &TtyState) -> Color {
+    let palette: &Colors = state.term.colors();
+    let known = (index < alacritty_terminal::term::color::COUNT).then(|| palette[index]);
+    if let Some(rgb) = known.flatten() {
+        return Color::srgb_u8(rgb.r, rgb.g, rgb.b);
+    }
+    match index {
+        0..=255 => default_indexed_color(index as u8),
+        257 => default_named_color(NamedColor::Background),
+        _ => default_named_color(NamedColor::Foreground),
     }
 }
 
@@ -755,7 +979,6 @@ fn default_indexed_color(idx: u8) -> Color {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use alacritty_terminal::vte::ansi::NamedColor;
 
     const FG: AnsiColor = AnsiColor::Named(NamedColor::Foreground);
     const BG: AnsiColor = AnsiColor::Named(NamedColor::Background);
@@ -814,6 +1037,7 @@ mod tests {
             fg,
             bg,
             wide: false,
+            looks: Looks::default(),
         });
         let state = make_state(10, 1);
         let content = state.term.renderable_content();
