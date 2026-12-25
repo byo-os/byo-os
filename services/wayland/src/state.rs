@@ -408,6 +408,7 @@ impl State {
                 let window = window.clone();
                 let at = root.at.to_i32_round();
                 let _ = window.set_activated(is_active);
+                self.x11.set_active(&window, is_active);
                 let _ = window.set_maximized(mode == "maximized");
                 let _ = window.set_fullscreen(mode == "fullscreen");
                 self.configure_x11(&window, at, size);

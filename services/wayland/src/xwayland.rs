@@ -25,7 +25,7 @@ use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 use crate::input::{Focus, Person};
 use crate::root::Role;
 use crate::state::{State, client_state};
-use crate::x11::Connection;
+use crate::x11::{Connection, Wish};
 use crate::xdnd::Xdnd;
 
 /// How long to wait before XWayland is started again.
@@ -74,6 +74,13 @@ pub struct X11 {
 impl X11 {
     pub fn wm(&mut self) -> Option<&mut X11Wm> {
         self.wm.as_mut().filter(|_| self.is_running)
+    }
+
+    /// Say which window is in front.
+    pub fn set_active(&mut self, window: &X11Surface, is_active: bool) {
+        if let Some(extra) = &mut self.extra {
+            extra.set_active(window, is_active);
+        }
     }
 
     /// The display that apps can use.
@@ -308,14 +315,19 @@ impl State {
             Vec::new()
         });
         let extra = self.x11.extra.as_mut();
-        let activations = extra.map(|x| std::mem::take(&mut x.activations));
-        for wish in activations.into_iter().flatten() {
+        let wishes = extra.map(|x| std::mem::take(&mut x.wishes));
+        for (window, wish) in wishes.into_iter().flatten() {
+            let Some((window, _)) = self.x11_window(window) else {
+                continue;
+            };
             let is_x11 = |p: &Person| matches!(p.keyboard.current_focus(), Some(Focus::X11(_)));
             // Others would lose the keyboard while someone types.
-            if (wish.is_wanted || self.people.iter().any(is_x11))
-                && let Some((window, _)) = self.x11_window(wish.window)
-            {
-                self.ask_x11(&window, "activate", &[]);
+            match wish {
+                Wish::Activate { is_wanted } if is_wanted || self.people.iter().any(is_x11) => {
+                    self.ask_x11(&window, "activate", &[]);
+                }
+                Wish::Activate { .. } => {}
+                Wish::Close => self.ask_x11(&window, "close", &[]),
             }
         }
         for id in drawn {
@@ -378,6 +390,7 @@ impl State {
     fn remove_x11(&mut self, window: &X11Surface) {
         if let Some(extra) = &mut self.x11.extra {
             extra.forget(window);
+            extra.set_active(window, false);
         }
         if let Some(id) = self.x11_root(window)
             && let Some(surface) = self.root(&id).map(|r| r.surface.clone())

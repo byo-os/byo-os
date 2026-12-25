@@ -22,6 +22,10 @@ x11rb::atom_manager! {
         COMPOUND_TEXT,
         WM_PROTOCOLS,
         _NET_ACTIVE_WINDOW,
+        _NET_CLOSE_WINDOW,
+        _NET_CURRENT_DESKTOP,
+        _NET_NUMBER_OF_DESKTOPS,
+        _NET_SUPPORTED,
         _NET_WM_SYNC_REQUEST,
         _NET_WM_SYNC_REQUEST_COUNTER,
         _XWAYLAND_ALLOW_COMMITS,
@@ -30,17 +34,23 @@ x11rb::atom_manager! {
 
 pub struct Connection {
     x11: RustConnection,
+    root: u32,
     atoms: Atoms,
+    /// The window in front, or 0 if that isn't one of X11.
+    active: u32,
     /// By the ID of the window. There is `None` for those that can't do it.
     resizes: HashMap<u32, Option<Resize>>,
-    /// Windows that want to come to the front.
-    pub activations: Vec<Activation>,
+    /// What apps want to happen to a window.
+    pub wishes: Vec<(u32, Wish)>,
 }
 
-pub struct Activation {
-    pub window: u32,
-    /// Whether someone has done something that led to it.
-    pub is_wanted: bool,
+pub enum Wish {
+    /// It should come to the front.
+    Activate {
+        /// Whether someone has done something that led to it.
+        is_wanted: bool,
+    },
+    Close,
 }
 
 /// A window that tells when it has drawn itself in its new size. Xwayland doesn't show it
@@ -62,14 +72,24 @@ impl Connection {
         x11.sync_initialize(3, 1)?.reply()?;
         // For what apps ask the window manager.
         let root = x11.setup().roots[screen].root;
-        let events = EventMask::SUBSTRUCTURE_NOTIFY;
+        let events = EventMask::SUBSTRUCTURE_NOTIFY | EventMask::PROPERTY_CHANGE;
         let events = ChangeWindowAttributesAux::new().event_mask(events);
         x11.change_window_attributes(root, &events)?.check()?;
+        // Programs that control windows, such as xdotool, look for these.
+        let (cardinal, atom) = (AtomEnum::CARDINAL, AtomEnum::ATOM);
+        let (count, current) = (atoms._NET_NUMBER_OF_DESKTOPS, atoms._NET_CURRENT_DESKTOP);
+        x11.change_property32(PropMode::REPLACE, root, count, cardinal, &[1])?;
+        x11.change_property32(PropMode::REPLACE, root, current, cardinal, &[0])?;
+        let more = [atoms._NET_CLOSE_WINDOW, count, current];
+        x11.change_property32(PropMode::APPEND, root, atoms._NET_SUPPORTED, atom, &more)?;
+        x11.flush()?;
         Ok(Self {
             x11,
+            root,
             atoms,
+            active: 0,
             resizes: HashMap::new(),
-            activations: Vec::new(),
+            wishes: Vec::new(),
         })
     }
 
@@ -158,6 +178,41 @@ impl Connection {
         self.x11.flush()
     }
 
+    /// Say which window is in front.
+    pub fn set_active(&mut self, window: &X11Surface, is_active: bool) {
+        let id = window.window_id();
+        match is_active {
+            true => self.active = id,
+            false if self.active == id => self.active = 0,
+            false => return,
+        }
+        let _ = self.write_active();
+    }
+
+    fn write_active(&self) -> Result<(), ConnectionError> {
+        let (name, kind) = (self.atoms._NET_ACTIVE_WINDOW, AtomEnum::WINDOW);
+        let active = [self.active];
+        self.x11
+            .change_property32(PropMode::REPLACE, self.root, name, kind, &active)?;
+        self.x11.flush()
+    }
+
+    /// Smithay always names the last window that something has happened to, even if it has just
+    /// lost the focus, or is only the root.
+    fn correct_active(&self) -> Result<(), ConnectionError> {
+        let (name, kind) = (self.atoms._NET_ACTIVE_WINDOW, AtomEnum::WINDOW);
+        let old = self.x11.get_property(false, self.root, name, kind, 0, 1)?;
+        let old = match old.reply() {
+            Ok(old) => old.value32().and_then(|mut v| v.next()),
+            Err(ReplyError::ConnectionError(e)) => return Err(e),
+            Err(_) => None,
+        };
+        match old == Some(self.active) {
+            true => Ok(()),
+            false => self.write_active(),
+        }
+    }
+
     /// The windows that have drawn themselves in their new size since the last time.
     pub fn drawn(&mut self) -> Result<Vec<u32>, ConnectionError> {
         let mut drawn = Vec::new();
@@ -166,11 +221,17 @@ impl Connection {
                 Event::SyncAlarmNotify(event) => event,
                 Event::ClientMessage(m) if m.type_ == self.atoms._NET_ACTIVE_WINDOW => {
                     let [source, time, ..] = m.data.as_data32();
-                    self.activations.push(Activation {
-                        window: m.window,
-                        // 2 is for taskbars and the like.
-                        is_wanted: source == 2 || time != 0,
-                    });
+                    // 2 is for taskbars and the like.
+                    let is_wanted = source == 2 || time != 0;
+                    self.wishes.push((m.window, Wish::Activate { is_wanted }));
+                    continue;
+                }
+                Event::ClientMessage(m) if m.type_ == self.atoms._NET_CLOSE_WINDOW => {
+                    self.wishes.push((m.window, Wish::Close));
+                    continue;
+                }
+                Event::PropertyNotify(p) if p.atom == self.atoms._NET_ACTIVE_WINDOW => {
+                    self.correct_active()?;
                     continue;
                 }
                 _ => continue,
