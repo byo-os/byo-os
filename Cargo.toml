@@ -6,6 +6,7 @@ members = [
     "system/compositor",
     "system/orchestrator",
     "services/controls",
+    "services/text",
 ]
 
 [workspace.package]

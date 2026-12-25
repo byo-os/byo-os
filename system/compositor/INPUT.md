@@ -14,6 +14,7 @@ It only changes when
 - Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
   the window, in the order of the tree.
 - a client asks for it, with `.focus` or `.blur`.
+- there is a new object with the `autofocus` prop, and nothing has the focus yet.
 - the object that has it is destroyed.
 
 The compositor makes these objects, and other clients can make more of them:
@@ -88,12 +89,29 @@ underlined, without making it part of the content. It replaces the last one, and
 the next `textinput` replaces it. If `text` is empty, there is none any more.
 `cursor` is where the caret is in it, in characters.
 
-Two more props of the object tell input methods about it:
+`spans` says what the parts of it are, so that they can look different:
 
-- `input-purpose`: what it is for, e.g. `email` or `number`. With `password`, input
-  methods don't get to see any of it.
-- `caret`: the ID of an object that is where the caret is, so that they know where to
-  put a list of candidates.
+```
+!composition 0 field text=私は日本語 cursor=5 spans="0-2 converted, 2-5 active" seat=…
+```
+
+| Kind         | Meaning                                                     |
+|--------------|-------------------------------------------------------------|
+| `raw`        | As it was typed. What isn't in any span is raw.             |
+| `converted`  | Turned into something else, which can still change          |
+| `active`     | What the keys that choose something else are about          |
+| `dead`       | An accent that waits for its letter                         |
+| `suggestion` | Not typed, but offered                                      |
+
+The positions are in characters, and the end isn't included. An input method says what
+the parts are, and whoever draws the text decides how they look. Ignore kinds that you
+don't know.
+
+A `textinput` can replace text, too: `delete-before` and `delete-after` are how many
+characters around the caret to delete first. That is how holding `e` turns it into `é`.
+
+The `input-purpose` prop of the object tells input methods what it is for, e.g. `email`
+or `number`. With `password`, they don't get to see any of it.
 
 ## Input methods
 
@@ -103,7 +121,7 @@ the apps. It makes an `ime`, and gets the events for it:
 ```
 +ime pinyin
 
-!focus 0 pinyin target=notes:field purpose=search caret=notes:caret seat=compositor:seat
+!focus 0 pinyin target=notes:field purpose=search seat=compositor:seat
 !keydown 0 pinyin key=n code=KeyN text=n target=notes:field …
 !blur 0 pinyin target=notes:field seat=compositor:seat
 ```
@@ -118,8 +136,19 @@ the apps. It makes an `ime`, and gets the events for it:
   .text notes:field text=你好 seat=compositor:seat
   ```
 
-- It draws its own candidates. `?measure notes:caret` says where, or it puts them in the
-  tree there: `@view notes:caret { +view candidates class="absolute top-full" }`.
+  `.compose` can have `cursor` and `spans`, and `.text` can have `delete-before` and
+  `delete-after`.
+
+- `?text-context` asks for the text around the caret, and for an object that is where the
+  caret is. Whoever draws the text answers. For a `text-field`, that is the text daemon:
+
+  ```
+  ?text-context 0 notes:field seat=compositor:seat
+  .text-context 0 before="I like " selected="" after="" caret=text:caret
+  ```
+
+- It draws its own candidates. `?measure` of the caret says where: `x` and `y` are in the
+  window.
 
 As with keys, send these before the `!ack`, in an escape sequence of their own.
 
@@ -127,6 +156,36 @@ If the focus moves while something is being composed, or the input method crashe
 unfinished text is inserted as it is. What the input method sends afterwards for an
 object that doesn't have the focus any more is ignored, so it never ends up elsewhere. An
 input method that doesn't answer is skipped after half a second.
+
+## Text fields
+
+The compositor knows nothing about carets, selections or undo. The text daemon
+([`services/text`](../../services/text)) does, for everyone:
+
+```
++text-field name value="Ada" placeholder="Name" events="input,change"
+```
+
+Its other props are `default-value`, `purpose`, `disabled` and `autofocus`. Each seat has
+its own caret, selection and undo history in it.
+
+Keys don't edit text themselves. They are bound to verbs, as in AppKit, and anyone can
+send those as messages:
+
+| Verb                             | Props                                              |
+|----------------------------------|----------------------------------------------------|
+| `.move`                          | `by`, `to`, and `extend` to take the selection along |
+| `.delete`                        | `by`, `to`                                         |
+| `.select`                        | `by`                                               |
+| `.cut` `.copy` `.paste`          |                                                    |
+| `.undo` `.redo`                  |                                                    |
+
+`by` is `character`, `word`, `line` or `all`. `to` is `forward` or `backward`:
+`.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+An app can draw its own text instead. The compositor helps with what depends on the
+layout: `?text-hit` says which character is at a point (`client-x`, `client-y`),
+`?measure` where an object is, and `.reveal` scrolls until one can be seen.
 
 ## Focus over focus
 

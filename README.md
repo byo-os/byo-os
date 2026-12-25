@@ -6,6 +6,9 @@ A terminal-protocol-based desktop environment. All communication happens via ECM
 
 - [rustup](https://rustup.rs) — the toolchain version is pinned in `rust-toolchain.toml`
   and installed automatically on first build
+- On Linux, development files of a few libraries. On Debian and Ubuntu:
+  `pkg-config libx11-dev libasound2-dev libudev-dev libwayland-dev libxkbcommon-dev
+  libfontconfig1-dev`
 
 ## Building
 
@@ -22,4 +25,6 @@ libs/byo              core protocol library (scanner, emitter, types)
 system/compositor     Bevy/wgpu GPU renderer
 system/orchestrator   process manager + APC router
 services/controls     controls daemon (button, slider, checkbox)
+services/text         text daemon (text-field)
+examples/ime          input methods and an on-screen keyboard
 ```

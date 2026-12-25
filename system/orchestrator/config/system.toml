@@ -14,9 +14,9 @@ command = "cargo run -p byo-compositor"
 name = "controls"
 command = "cargo run -p byo-controls"
 
-# [[process]]
-# name = "text"
-# command = "byo-text"
+[[process]]
+name = "text"
+command = "cargo run -p byo-text"
 
 # Apps launched at startup
 # [[process]]
