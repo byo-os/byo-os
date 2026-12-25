@@ -106,6 +106,12 @@ pub struct Conversions {
     failed: Vec<(Release, String)>,
 }
 
+impl Conversions {
+    pub fn is_waiting(&self) -> bool {
+        !(self.new.is_empty() && self.failed.is_empty())
+    }
+}
+
 fn numbers<T: std::str::FromStr>(list: Option<&str>) -> Vec<T> {
     let words = list.unwrap_or_default().split([' ', ',']);
     words.filter_map(|word| word.parse().ok()).collect()

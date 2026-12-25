@@ -168,7 +168,7 @@ fn frame_camera_3d(
     world_scale: Res<plugin::WorldScale>,
 ) {
     let Ok(window) = windows.single() else { return };
-    let Ok((mut transform, projection)) = cameras.single_mut() else {
+    let Ok((transform, projection)) = cameras.single_mut() else {
         return;
     };
     let Projection::Perspective(persp) = projection else {
@@ -177,6 +177,10 @@ fn frame_camera_3d(
 
     let height = window.height() * world_scale.0;
     if height > 0.0 {
-        transform.translation.z = (height / 2.0) / (persp.fov / 2.0).tan();
+        let z = (height / 2.0) / (persp.fov / 2.0).tan();
+        let position = transform.translation.with_z(z);
+        transform
+            .map_unchanged(|t| &mut t.translation)
+            .set_if_neq(position);
     }
 }

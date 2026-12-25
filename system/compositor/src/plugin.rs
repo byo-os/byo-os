@@ -19,6 +19,7 @@ use crate::kitty_gfx;
 use crate::measure;
 use crate::render::backdrop::GroupPlugin;
 use crate::render::group;
+use crate::render::skip::NeedsFrame;
 use crate::resize;
 use crate::scroll;
 use crate::scroll_message;
@@ -61,6 +62,7 @@ impl Plugin for ByoPlugin {
             .add_plugins(GroupPlugin)
             .add_plugins(crate::frame::FramePlugin)
             .add_plugins(crate::idle::IdlePlugin)
+            .add_plugins(crate::render::skip::SkipPlugin)
             .add_plugins(crate::screenshot::ScreenshotPlugin)
             .add_plugins(crate::buffer::render::BufferPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
@@ -101,11 +103,13 @@ fn redraw_until_ready(app: &mut App) {
         return;
     };
     let proxy: EventLoopProxy<WinitUserEvent> = (**proxy).clone();
+    let needs = app.world_mut().get_resource_or_init::<NeedsFrame>().clone();
     if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
         render_app.add_systems(
             Render,
             (move |pipelines: Res<PipelineCache>| {
                 if pipelines.waiting_pipelines().next().is_some() {
+                    needs.set();
                     let _ = proxy.send_event(WinitUserEvent::WakeUp);
                 }
             })

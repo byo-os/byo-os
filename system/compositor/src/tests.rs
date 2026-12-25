@@ -1862,7 +1862,7 @@ fn cursors_are_those_of_what_the_pointer_is_over() {
 #[test]
 fn seats_become_idle() {
     let (mut app, output) = app_with_output();
-    let mut wait = |app: &mut App| {
+    let wait = |app: &mut App| {
         std::thread::sleep(Duration::from_millis(60));
         app.update();
         app.update();
