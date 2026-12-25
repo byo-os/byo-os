@@ -666,6 +666,12 @@ A program that draws by itself shares memory in a `buffer`, which any view can s
 `.release` says that the memory may be drawn to again, and the answer to `?frame` that it
 is time for the next one. See [`system/compositor/BUFFERS.md`](system/compositor/BUFFERS.md).
 
+### Windows
+
+The window daemon owns `app-window`, and draws its frame. It says how large a window should
+be with `!configure`, and the app answers with a new size and content in the same batch.
+See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
+
 ### Focus and keyboards
 
 The focus belongs to a `seat`: a person with their keyboards and pointers. There can be

@@ -1,0 +1,64 @@
+# Windows
+
+The compositor knows nothing about windows of apps. This daemon claims `app-window`, draws
+the frame, and decides where a window is. The app puts its content into it like into any
+other object:
+
+```
++app-window notes title="Notes" width=420 height=260 {
+  +view body class="w-full h-full bg-zinc-900"
+}
+```
+
+[`examples/windows/notes.py`](../../examples/windows/notes.py) is a complete app.
+
+| Prop                        | Meaning                                                    |
+|-----------------------------|------------------------------------------------------------|
+| `title`                     |                                                            |
+| `width`, `height`           | Size of the content, without the frame                     |
+| `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
+| `fixed`                     | It can't be resized                                        |
+| `parent`                    | The window that a dialog is about. It stays above that     |
+| `decorations=none`          | The app draws the frame itself                             |
+| `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
+
+## Sizes
+
+Only the app changes the size of a window. When someone drags its edge, the daemon says how
+large it should be, and the app answers by drawing that and setting `width` and `height` in
+the same batch. So the frame never has another size than what is in it.
+
+```
+!configure 3 notes width=500 height=300 x=120 y=136 radius=12 mode=floating active resizing
+@app-window notes width=500 height=300 …
+```
+
+- Without `width` and `height`, the size is up to the app.
+- `x` and `y` are where its content is on the screen.
+- `radius` is that of the corners at the bottom, which the app has to round.
+- `mode` is `floating`, `maximized`, `fullscreen`, `left` or `right`.
+- `active`, `resizing` and `minimized` are flags.
+
+## Other events
+
+- `!close`: someone wants to close it. The app destroys the window, or asks first.
+- `!activate`: it came to the front, or is new. The app gives the focus to something in it,
+  with `.focus`, for the `seat` if there is one.
+
+## Messages
+
+Anyone can send these to a window: `.move`, `.resize edges=bottom-right`, `.maximize`,
+`.unmaximize`, `.toggle-maximize`, `.fullscreen`, `.unfullscreen`, `.minimize`, `.activate`
+and `.close`.
+
+`.move` and `.resize` follow the pointer until its button is released, so they are for apps
+that draw their own title bar: send them when it is pressed.
+
+## Keys
+
+| Key                   |                                       |
+|-----------------------|---------------------------------------|
+| Alt+Tab               | The window that was active before     |
+| Alt+Shift+Tab         | The one that is furthest back         |
+| Alt+F4                | Close                                 |
+| Super+arrows          | Maximize, restore, left and right half |

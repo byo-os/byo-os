@@ -1,0 +1,153 @@
+use std::cell::RefCell;
+use std::rc::Rc;
+
+use super::*;
+
+#[derive(Clone, Default)]
+struct Output(Rc<RefCell<Vec<u8>>>);
+
+impl Write for Output {
+    fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+        self.0.borrow_mut().extend_from_slice(data);
+        Ok(data.len())
+    }
+    fn flush(&mut self) -> io::Result<()> {
+        Ok(())
+    }
+}
+
+struct Test(Daemon, Output, u64);
+
+impl Test {
+    fn new() -> Self {
+        let output = Output::default();
+        let mut test = Self(Daemon::new(output.clone()), output, 0);
+        test.send("!resize 0 screen width=1000 height=800");
+        test
+    }
+
+    fn send(&mut self, payload: &str) -> String {
+        self.0.on_byo(payload.as_bytes());
+        String::from_utf8(self.1.0.take()).unwrap()
+    }
+
+    fn open(&mut self, name: &str, props: &str) -> String {
+        self.2 += 1;
+        let seq = self.2;
+        self.send(&format!("?expand {seq} app:{name} kind=app-window {props}"))
+    }
+
+    fn pointer(&mut self, kind: &str, part: &str, x: i32, y: i32) -> String {
+        self.send(&format!(
+            "!{kind} 0 {part} client-x={x} client-y={y} button=0 seat=c:s"
+        ))
+    }
+
+    fn window(&self, name: &str) -> &Window {
+        &self.0.windows[&format!("app:{name}")]
+    }
+
+    fn at(&self, name: &str) -> (f64, f64) {
+        let at = self.window(name).at;
+        (at.x, at.y)
+    }
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[test]
+fn new_windows_are_active_and_on_top() {
+    let mut t = Test::new();
+    has(&t.open("a", "width=400 height=300"), "!activate 0 app:a");
+    let out = t.open("b", "width=400 height=300 parent=a");
+    has(&out, " app:a x=236 y=204 radius=12 mode=floating\n");
+    assert!(t.window("b").active && !t.window("a").active);
+    // Dialogs stay above what they are about, and get the focus back from it.
+    t.pointer("pointerdown", "app_-a-root", 0, 0);
+    assert!(t.window("a").active);
+    assert!(t.window("a").order < t.window("b").order);
+    t.pointer("pointerdown", "app_-b-root", 0, 0);
+    has(&t.send("-app-window app:b"), "!activate 2 app:a");
+}
+
+#[test]
+fn moving_and_snapping() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    has(
+        &t.pointer("pointerdown", "app_-a-bar", 150, 110),
+        ".capture app_-a-root",
+    );
+    t.pointer("pointermove", "app_-a-root", 150, 110);
+    has(
+        &t.pointer("pointermove", "app_-a-root", 160, 130),
+        "left=110 top=120",
+    );
+    has(
+        &t.pointer("pointerup", "app_-a-root", 160, 130),
+        "x=110 y=156",
+    );
+
+    t.pointer("pointerdown", "app_-a-bar", 160, 130);
+    t.pointer("pointermove", "app_-a-root", 160, 130);
+    t.pointer("pointermove", "app_-a-root", 160, 2);
+    let out = t.pointer("pointerup", "app_-a-root", 160, 2);
+    has(
+        &out,
+        "width=1000 height=764 x=0 y=36 radius=0 mode=maximized",
+    );
+    // Dragging it away makes it as large as before, below the pointer.
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    t.pointer("pointerdown", "app_-a-bar", 500, 10);
+    t.pointer("pointermove", "app_-a-root", 500, 10);
+    let out = t.pointer("pointermove", "app_-a-root", 500, 40);
+    has(&out, "width=400 height=300");
+    assert_eq!(t.at("a"), (300.0, 22.0));
+}
+
+#[test]
+fn the_other_edge_stays_when_resizing() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136 min-width=350");
+    t.pointer("pointerdown", "app_-a-top-left", 100, 100);
+    t.pointer("pointermove", "app_-a-root", 100, 100);
+    let out = t.pointer("pointermove", "app_-a-root", 130, 90);
+    has(&out, "width=370 height=310");
+    // Nothing moves until the app has drawn something of that size.
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    has(
+        &t.open("a", "width=370 height=310 x=100 y=136 min-width=350"),
+        "left=130 top=90",
+    );
+    has(
+        &t.pointer("pointermove", "app_-a-root", 300, 90),
+        "width=350 height=310",
+    );
+    t.pointer("pointerup", "app_-a-root", 300, 90);
+    // It is late, but still knows which edge it was.
+    has(
+        &t.open("a", "width=350 height=310 x=100 y=136 min-width=350"),
+        "left=150",
+    );
+    assert!(!t.window("a").resizing);
+}
+
+#[test]
+fn places_survive_a_crash() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    let out = t.send(".maximize app:a");
+    let state = out.lines().rfind(|l| l.starts_with("+state")).unwrap();
+    let mut t = Test::new();
+    t.send(state);
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    assert_eq!(t.window("a").mode, Mode::Maximized);
+    has(
+        &t.send(".unmaximize app:a"),
+        "width=400 height=300 x=100 y=136",
+    );
+}

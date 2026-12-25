@@ -2183,6 +2183,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-windows"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "bytemuck"
 version = "1.25.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"

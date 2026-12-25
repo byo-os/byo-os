@@ -1,0 +1,476 @@
+//! A window: where it is, how large it should be, and its frame.
+
+use std::io::{self, Write};
+
+use byo::byo_write;
+use byo::emitter::Emitter;
+use byo::protocol::Prop;
+
+use crate::{flag, number, prop};
+
+/// Height of the title bar.
+pub const BAR: f64 = 36.0;
+/// How far from the edge a window can be grabbed to resize it.
+const GRIP: f64 = 6.0;
+/// No window gets smaller than this by dragging.
+const MIN_SIZE: Size = Size { w: 120.0, h: 60.0 };
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Point {
+    pub x: f64,
+    pub y: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Size {
+    pub w: f64,
+    pub h: f64,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Mode {
+    #[default]
+    Floating,
+    Maximized,
+    Fullscreen,
+    /// One half of the screen.
+    Left,
+    Right,
+}
+
+impl Mode {
+    pub fn name(self) -> &'static str {
+        match self {
+            Self::Floating => "floating",
+            Self::Maximized => "maximized",
+            Self::Fullscreen => "fullscreen",
+            Self::Left => "left",
+            Self::Right => "right",
+        }
+    }
+
+    fn parse(name: &str) -> Self {
+        match name {
+            "maximized" => Self::Maximized,
+            "fullscreen" => Self::Fullscreen,
+            "left" => Self::Left,
+            "right" => Self::Right,
+            _ => Self::Floating,
+        }
+    }
+}
+
+/// Which edges are being dragged.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Edges {
+    pub left: bool,
+    pub right: bool,
+    pub top: bool,
+    pub bottom: bool,
+}
+
+impl Edges {
+    /// From a name such as `top-left`.
+    pub fn parse(name: &str) -> Self {
+        let has = |edge| name.split('-').any(|e| e == edge);
+        Self {
+            left: has("left"),
+            right: has("right"),
+            top: has("top"),
+            bottom: has("bottom"),
+        }
+    }
+}
+
+/// The parts of the frame that resize, with the mouse cursor over them.
+const GRIPS: [(&str, &str); 8] = [
+    ("top", "ns-resize"),
+    ("bottom", "ns-resize"),
+    ("left", "ew-resize"),
+    ("right", "ew-resize"),
+    ("top-left", "nwse-resize"),
+    ("top-right", "nesw-resize"),
+    ("bottom-left", "nesw-resize"),
+    ("bottom-right", "nwse-resize"),
+];
+
+pub struct Window {
+    /// The start of the IDs of all parts of its frame.
+    pub prefix: String,
+    pub title: String,
+    pub parent: Option<String>,
+    /// The app draws the frame itself.
+    pub undecorated: bool,
+    pub resizable: bool,
+    /// How large the content is, as the app says.
+    pub size: Size,
+    min: Size,
+    max: Size,
+    /// Top left corner of the frame.
+    pub at: Point,
+    /// Whether it has been put somewhere.
+    pub is_placed: bool,
+    /// Where the app wanted it to be.
+    asked: Option<Point>,
+    pub mode: Mode,
+    /// Where it was, and the size of its content, before it was maximized.
+    pub floating: (Point, Size),
+    pub minimized: bool,
+    pub active: bool,
+    pub resizing: bool,
+    /// The edges that are or were dragged. What is opposite of them stays. The app may
+    /// only get to draw the last size after that has ended.
+    pub dragged: Option<Edges>,
+    pub order: i64,
+    /// While it is dragged.
+    pub is_grabbed: bool,
+}
+
+/// `app:main` → `app_-main`, which no other ID can become.
+pub fn id_prefix(id: &str) -> String {
+    id.replace('_', "__").replace(':', "_-")
+}
+
+impl Window {
+    pub fn new(id: &str) -> Self {
+        Self {
+            prefix: id_prefix(id),
+            title: String::new(),
+            parent: None,
+            undecorated: false,
+            resizable: true,
+            size: Size::default(),
+            min: MIN_SIZE,
+            max: Size::default(),
+            at: Point::default(),
+            is_placed: false,
+            asked: None,
+            mode: Mode::Floating,
+            floating: Default::default(),
+            minimized: false,
+            active: false,
+            resizing: false,
+            dragged: None,
+            order: 0,
+            is_grabbed: false,
+        }
+    }
+
+    pub fn restored(id: &str, saved: &[Prop]) -> Self {
+        let mut window = Self::new(id);
+        let value = |name| number(saved, name).unwrap_or(0.0);
+        window.at = Point {
+            x: value("x"),
+            y: value("y"),
+        };
+        let at = Point {
+            x: value("floating-x"),
+            y: value("floating-y"),
+        };
+        let size = Size {
+            w: value("floating-width"),
+            h: value("floating-height"),
+        };
+        window.floating = (at, size);
+        window.mode = Mode::parse(prop(saved, "mode").unwrap_or_default());
+        window.minimized = flag(saved, "minimized");
+        window.order = value("order") as i64;
+        window.is_placed = true;
+        window
+    }
+
+    /// Everything that the app doesn't know.
+    pub fn to_save(&self, id: &str) -> Vec<Prop> {
+        let mut props = vec![Prop::val("for", id), Prop::val("mode", self.mode.name())];
+        let (at, size) = self.floating;
+        for (name, value) in [
+            ("x", self.at.x),
+            ("y", self.at.y),
+            ("floating-x", at.x),
+            ("floating-y", at.y),
+            ("floating-width", size.w),
+            ("floating-height", size.h),
+            ("order", self.order as f64),
+        ] {
+            props.push(Prop::val(name, format!("{value}")));
+        }
+        props.extend(self.minimized.then(|| Prop::flag("minimized")));
+        props
+    }
+
+    pub fn set_props(&mut self, id: &str, props: &[Prop]) {
+        self.title = prop(props, "title").unwrap_or_default().to_owned();
+        // The app means one of its own.
+        let client = id.split_once(':').map_or("", |(client, _)| client);
+        self.parent = prop(props, "parent").map(|p| match p.contains(':') {
+            true => p.to_owned(),
+            false => format!("{client}:{p}"),
+        });
+        let undecorated = prop(props, "decorations") == Some("none");
+        self.undecorated = undecorated;
+        self.resizable = !flag(props, "fixed");
+        let size = |w, h| Size {
+            w: number(props, w).unwrap_or(0.0).max(0.0),
+            h: number(props, h).unwrap_or(0.0).max(0.0),
+        };
+        self.max = size("max-width", "max-height");
+        let min = size("min-width", "min-height");
+        self.min = Size {
+            w: min.w.max(MIN_SIZE.w),
+            h: min.h.max(MIN_SIZE.h),
+        };
+
+        let old = std::mem::replace(&mut self.size, size("width", "height"));
+        // It grows to where it is dragged.
+        if let Some(edges) = self.dragged {
+            if edges.left {
+                self.at.x += old.w - self.size.w;
+            }
+            if edges.top {
+                self.at.y += old.h - self.size.h;
+            }
+        }
+        let asked = number(props, "x").zip(number(props, "y"));
+        let asked = asked.map(|(x, y)| Point { x, y });
+        if asked != self.asked {
+            self.asked = asked;
+            if let Some(at) = asked
+                && self.mode == Mode::Floating
+            {
+                self.at = Point {
+                    x: at.x,
+                    y: at.y - self.bar(),
+                };
+                self.is_placed = true;
+            }
+        }
+    }
+
+    /// The height of the title bar, if there is one.
+    pub fn bar(&self) -> f64 {
+        match self.undecorated || self.mode == Mode::Fullscreen {
+            true => 0.0,
+            false => BAR,
+        }
+    }
+
+    /// The top left corner of the content.
+    pub fn content(&self) -> Point {
+        Point {
+            x: self.at.x,
+            y: self.at.y + self.bar(),
+        }
+    }
+
+    pub fn clamp(&self, size: Size) -> Size {
+        let limit = |v: f64, min: f64, max: f64| {
+            let v = if max > 0.0 { v.min(max) } else { v };
+            v.max(min).round()
+        };
+        Size {
+            w: limit(size.w, self.min.w, self.max.w),
+            h: limit(size.h, self.min.h, self.max.h),
+        }
+    }
+
+    /// Put it where its mode wants it to be. Returns how large its content should be, or
+    /// `None` if that is up to the app.
+    pub fn arrange(&mut self, screen: Size) -> Option<Size> {
+        self.dragged = None;
+        let (at, size) = match self.mode {
+            Mode::Floating => {
+                self.at = self.floating.0;
+                let size = self.floating.1;
+                return (size.w > 0.0).then_some(size);
+            }
+            Mode::Maximized | Mode::Fullscreen => (Point::default(), screen),
+            Mode::Left | Mode::Right => {
+                let half = (screen.w / 2.0).floor();
+                let x = if self.mode == Mode::Left { 0.0 } else { half };
+                let w = if self.mode == Mode::Left {
+                    half
+                } else {
+                    screen.w - half
+                };
+                (Point { x, y: 0.0 }, Size { w, h: screen.h })
+            }
+        };
+        self.at = at;
+        Some(Size {
+            w: size.w,
+            h: size.h - self.bar(),
+        })
+    }
+
+    /// Events are only asked for while they matter, as there are many of them.
+    fn events(&self) -> &'static str {
+        match self.is_grabbed {
+            true => {
+                "pointerdown capture, keydown capture, pointermove, pointerup, lostpointercapture"
+            }
+            false => "pointerdown capture, keydown capture",
+        }
+    }
+
+    fn frame_class(&self) -> String {
+        let shown = if self.minimized { "hidden" } else { "" };
+        let look = match (self.undecorated, self.mode) {
+            (true, _) | (_, Mode::Fullscreen) => "",
+            (_, Mode::Floating) if self.active => "rounded-xl shadow-2xl",
+            (_, Mode::Floating) => "rounded-xl shadow-lg",
+            _ => "",
+        };
+        format!("absolute {shown} {look}")
+    }
+
+    fn bar_class(&self) -> String {
+        let look = if self.active {
+            "bg-zinc-700 border-zinc-600"
+        } else {
+            "bg-zinc-800 border-zinc-700"
+        };
+        let corners = match self.mode {
+            Mode::Floating => "rounded-t-xl",
+            _ => "",
+        };
+        format!("relative flex-row items-center justify-center w-full {corners} {look}")
+    }
+
+    /// Radius of the corners at the bottom, which the app has to round itself.
+    pub fn radius(&self) -> f64 {
+        match (self.undecorated, self.mode) {
+            (false, Mode::Floating) => 12.0,
+            _ => 0.0,
+        }
+    }
+
+    pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let root = format!("{}-root", self.prefix);
+        let class = self.frame_class();
+        let (x, y) = (format!("{}", self.at.x), format!("{}", self.at.y));
+        let (order, events) = (self.order.to_string(), self.events());
+        byo_write!(em,
+            @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
+        )?;
+        if self.bar() > 0.0 {
+            let bar = format!("{}-bar", self.prefix);
+            let title = format!("{}-title", self.prefix);
+            let class = self.bar_class();
+            let title_class = self.title_class();
+            byo_write!(em,
+                @view {bar.as_str()} class={class}
+                @text {title.as_str()} class={title_class}
+            )?;
+            for (button, class) in self.buttons() {
+                let id = format!("{}-{button}", self.prefix);
+                byo_write!(em, @view {id.as_str()} class={class})?;
+            }
+        }
+        Ok(())
+    }
+
+    fn title_class(&self) -> &'static str {
+        match self.active {
+            true => "text-sm text-zinc-100",
+            false => "text-sm text-zinc-500",
+        }
+    }
+
+    fn buttons(&self) -> [(&'static str, String); 3] {
+        let button = |color: &str| {
+            let color = if self.active { color } else { "bg-zinc-600" };
+            format!("w-3 h-3 rounded-full {color}")
+        };
+        [
+            ("close", button("bg-red-500")),
+            ("minimize", button("bg-amber-400")),
+            ("maximize", button("bg-green-500")),
+        ]
+    }
+
+    pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let bar = self.bar();
+        let root = [
+            Prop::val("class", self.frame_class()),
+            Prop::val("order", self.order.to_string()),
+            Prop::val("events", self.events()),
+            length("left", self.at.x),
+            length("top", self.at.y),
+            length("width", self.size.w),
+            length("height", self.size.h + bar),
+        ];
+        let content = [
+            Prop::val("class", "absolute left-0"),
+            length("top", bar),
+            length("width", self.size.w),
+            length("height", self.size.h),
+        ];
+        em.upsert_with("view", &part("root"), &root, |em| {
+            if bar > 0.0 {
+                self.expand_bar(em)?;
+            }
+            em.upsert_with("view", &part("content"), &content, |em| {
+                em.slot_push("_")?;
+                em.pop()
+            })?;
+            let has_grips = self.resizable && self.mode == Mode::Floating;
+            if has_grips && !self.undecorated {
+                self.expand_grips(em)?;
+            }
+            Ok(())
+        })
+    }
+
+    fn expand_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let bar = [
+            Prop::val("class", self.bar_class()),
+            length("height", BAR),
+            Prop::val("events", "pointerdown,dblclick"),
+        ];
+        em.upsert_with("view", &part("bar"), &bar, |em| {
+            let (title, class) = (self.title.as_str(), self.title_class());
+            let (title_id, buttons) = (part("title"), part("buttons"));
+            byo_write!(em, +text {title_id} content={title} class={class})?;
+            let props = [Prop::val("class", "absolute left-3 top-3 flex-row gap-2")];
+            em.upsert_with("view", &buttons, &props, |em| {
+                for (button, class) in self.buttons() {
+                    let id = part(button);
+                    byo_write!(em, +view {id} class={class} events="pointerdown,click")?;
+                }
+                Ok(())
+            })
+        })
+    }
+
+    fn expand_grips<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let (w, h) = (self.size.w, self.size.h + self.bar());
+        for (name, cursor) in GRIPS {
+            let edges = Edges::parse(name);
+            // Most of it is outside, where it doesn't cover any content.
+            let along = |before: bool, after: bool, size: f64| match (before, after) {
+                (true, _) => (-GRIP, GRIP * 1.5),
+                (_, true) => (size - GRIP / 2.0, GRIP * 1.5),
+                _ => (GRIP, (size - GRIP * 2.0).max(0.0)),
+            };
+            let (x, width) = along(edges.left, edges.right, w);
+            let (y, height) = along(edges.top, edges.bottom, h);
+            let props = [
+                Prop::val("class", "absolute"),
+                length("left", x),
+                length("top", y),
+                length("width", width),
+                length("height", height),
+                Prop::val("cursor", cursor),
+                Prop::val("events", "pointerdown"),
+            ];
+            em.upsert("view", &format!("{}-{name}", self.prefix), &props)?;
+        }
+        Ok(())
+    }
+}
+
+fn length(name: &'static str, value: f64) -> Prop {
+    Prop::val(name, format!("{value}"))
+}

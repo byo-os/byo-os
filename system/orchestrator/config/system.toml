@@ -22,6 +22,10 @@ command = "cargo run -p byo-controls"
 name = "text"
 command = "cargo run -p byo-text"
 
+[[process]]
+name = "windows"
+command = "cargo run -p byo-windows"
+
 # Apps launched at startup
 # [[process]]
 # name = "terminal"

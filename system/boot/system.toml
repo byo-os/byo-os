@@ -14,3 +14,7 @@ command = "byo-controls"
 [[process]]
 name = "text"
 command = "byo-text"
+
+[[process]]
+name = "windows"
+command = "byo-windows"

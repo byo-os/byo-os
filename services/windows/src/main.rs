@@ -1,0 +1,716 @@
+//! BYO/OS Window Daemon
+//!
+//! Claims `app-window`: a window that people can move, resize and close. The app draws what
+//! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
+
+mod window;
+
+use std::collections::HashMap;
+use std::io::{self, Read, Write};
+
+use byo::emitter::Emitter;
+use byo::parser::parse;
+use byo::protocol::{Command, EventKind, Prop, RequestKind};
+use byo::scanner::{Handler, Scanner};
+use byo::{ByteStr, byo_write};
+
+use window::{BAR, Edges, Mode, Point, Size, Window};
+
+/// What other clients can ask for.
+const MESSAGES: [&str; 10] = [
+    "move",
+    "resize",
+    "maximize",
+    "unmaximize",
+    "fullscreen",
+    "unfullscreen",
+    "minimize",
+    "activate",
+    "close",
+    "toggle-maximize",
+];
+
+/// How close to the edge of the screen a window has to be dragged to fill it.
+const SNAP: f64 = 6.0;
+
+/// New windows are this far from each other.
+const CASCADE: f64 = 32.0;
+
+fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+fn flag(props: &[Prop], name: &str) -> bool {
+    props.iter().any(|p| match p {
+        Prop::Boolean { key } => key == name,
+        Prop::Value { key, value } => key == name && value != "false",
+        Prop::Remove { .. } => false,
+    })
+}
+
+fn number(props: &[Prop], name: &str) -> Option<f64> {
+    prop(props, name)?.parse().ok()
+}
+
+/// A window that someone moves or resizes.
+struct Drag {
+    window: String,
+    /// `None` to move it.
+    edges: Option<Edges>,
+    /// Where the pointer was, and where the window was and how large.
+    from: Option<Point>,
+    at: Point,
+    size: Size,
+    pointer: Point,
+}
+
+struct Daemon {
+    out: Box<dyn Write>,
+    windows: HashMap<String, Window>,
+    /// Windows by the start of the IDs of their frame.
+    prefixes: HashMap<String, String>,
+    /// Windows from before a crash that nobody has asked for yet.
+    saved: HashMap<String, Vec<Prop>>,
+    /// All windows, those on top last.
+    stack: Vec<String>,
+    screen: Size,
+    drags: HashMap<String, Drag>,
+    /// Next sequence number of each kind of event.
+    sequences: HashMap<&'static str, u64>,
+    placed: u32,
+}
+
+impl Handler for Daemon {
+    fn on_byo(&mut self, payload: &[u8]) {
+        let commands = std::str::from_utf8(payload)
+            .map_err(|e| e.to_string())
+            .and_then(|p| parse(p).map_err(|e| e.to_string()));
+        match commands {
+            Ok(commands) => {
+                for command in commands {
+                    if let Err(e) = self.command(command) {
+                        tracing::warn!("can't write: {e}");
+                    }
+                }
+            }
+            Err(e) => tracing::warn!("can't parse: {e}"),
+        }
+    }
+}
+
+impl Daemon {
+    fn new(out: impl Write + 'static) -> Self {
+        Self {
+            out: Box::new(out),
+            windows: HashMap::new(),
+            prefixes: HashMap::new(),
+            saved: HashMap::new(),
+            stack: Vec::new(),
+            screen: Size::default(),
+            drags: HashMap::new(),
+            sequences: HashMap::new(),
+            placed: 0,
+        }
+    }
+
+    fn command(&mut self, command: Command) -> io::Result<()> {
+        match command {
+            Command::Upsert { kind, props, .. } if kind == "state" => {
+                if let Some(id) = prop(&props, "for") {
+                    self.saved.insert(id.to_owned(), props);
+                }
+                Ok(())
+            }
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map(ByteStr::as_ref).unwrap_or_default();
+                if kind == RequestKind::Expand {
+                    return self.expand(seq, target, &props);
+                }
+                let kind = kind.as_str();
+                Emitter::new(&mut self.out)
+                    .frame(|em| byo_write!(em, .{kind} {seq} error=unhandled))
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let handled = self.event(&kind, &id, &props)?;
+                let handled = if handled { "true" } else { "false" };
+                let kind = kind.as_str();
+                Emitter::new(&mut self.out)
+                    .frame(|em| byo_write!(em, !ack {kind} {seq} handled={handled}))
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } => {
+                let id = target.to_string();
+                match self.windows.contains_key(&id) {
+                    true => self.message(kind.as_str(), &id, &props),
+                    false => Ok(()),
+                }
+            }
+            Command::Destroy { id, .. } => self.destroy(&id),
+            _ => Ok(()),
+        }
+    }
+
+    fn message(&mut self, kind: &str, id: &str, props: &[Prop]) -> io::Result<()> {
+        let seat = prop(props, "seat").unwrap_or_default();
+        let mode = self.windows[id].mode;
+        match kind {
+            "move" => self.grab(id, seat, None),
+            "resize" => {
+                let edges = Edges::parse(prop(props, "edges").unwrap_or("bottom-right"));
+                self.grab(id, seat, Some(edges))
+            }
+            "maximize" => self.set_mode(id, Mode::Maximized),
+            "unmaximize" if mode != Mode::Fullscreen => self.set_mode(id, Mode::Floating),
+            "toggle-maximize" => self.toggle_maximized(id),
+            "fullscreen" => self.set_mode(id, Mode::Fullscreen),
+            "unfullscreen" if mode == Mode::Fullscreen => self.set_mode(id, Mode::Floating),
+            "minimize" => self.minimize(id),
+            "activate" => self.activate(id, seat),
+            "close" => self.emit("close", id, &[]),
+            _ => Ok(()),
+        }
+    }
+
+    /// Send an event to the app.
+    fn emit(&mut self, kind: &'static str, id: &str, props: &[Prop]) -> io::Result<()> {
+        let next = self.sequences.entry(kind).or_default();
+        let seq = *next;
+        *next += 1;
+        Emitter::new(&mut self.out).frame(|em| em.event(kind, seq, id, props))
+    }
+
+    /// Tell the app what its window is like now, and how large its content should be.
+    fn configure(&mut self, id: &str, size: Option<Size>) -> io::Result<()> {
+        let window = &self.windows[id];
+        let mut props = Vec::new();
+        let mut value = |name, v: f64| props.push(Prop::val(name, format!("{v}")));
+        if let Some(size) = size {
+            value("width", size.w.max(1.0));
+            value("height", size.h.max(1.0));
+        }
+        value("x", window.content().x);
+        value("y", window.content().y);
+        value("radius", window.radius());
+        props.push(Prop::val("mode", window.mode.name()));
+        let flags = [
+            ("active", window.active),
+            ("minimized", window.minimized),
+            ("resizing", window.resizing),
+        ];
+        props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
+        self.emit("configure", id, &props)
+    }
+
+    fn save(&mut self, id: &str) -> io::Result<()> {
+        let Some(window) = self.windows.get(id) else {
+            return Ok(());
+        };
+        let state = format!("{}-state", window.prefix);
+        let props = window.to_save(id);
+        Emitter::new(&mut self.out).frame(|em| em.upsert("state", &state, &props))
+    }
+
+    fn write_position(&mut self, id: &str) -> io::Result<()> {
+        let window = &self.windows[id];
+        Emitter::new(&mut self.out).frame(|em| window.write_position(em))
+    }
+
+    fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
+        let is_new = !self.windows.contains_key(id);
+        if is_new {
+            let window = match self.saved.remove(id) {
+                Some(saved) => Window::restored(id, &saved),
+                None => Window::new(id),
+            };
+            self.prefixes.insert(window.prefix.clone(), id.to_owned());
+            self.windows.insert(id.to_owned(), window);
+            self.stack.push(id.to_owned());
+        }
+        let window = self.windows.get_mut(id).expect("just added");
+        let was_restored = is_new && window.is_placed;
+        let bar = window.bar();
+        window.set_props(id, props);
+        let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
+        if !window.is_placed && window.size.w > 0.0 && self.screen.w > 0.0 {
+            self.place(id);
+        }
+        if was_restored {
+            // Those that come back get into their old order.
+            let windows = &self.windows;
+            self.stack.sort_by_key(|w| windows[w].order);
+        }
+        let window = &self.windows[id];
+        Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
+        if bar_changed {
+            let screen = self.screen;
+            let window = self.windows.get_mut(id).expect("it is there");
+            let size = window.arrange(screen);
+            self.configure(id, size)?;
+        }
+        if !is_new {
+            return Ok(());
+        }
+        if was_restored {
+            self.restack()
+        } else {
+            self.activate(id, "")
+        }
+    }
+
+    /// Find a place for a new window.
+    fn place(&mut self, id: &str) {
+        let (screen, bar) = (self.screen, self.windows[id].bar());
+        let size = self.windows[id].size;
+        let parent = self.windows[id].parent.clone();
+        let parent = parent.and_then(|p| self.windows.get(&p));
+        let (around, around_size) = match parent {
+            Some(parent) => (parent.content(), parent.size),
+            None => (Point::default(), screen),
+        };
+        let shift = match parent {
+            Some(_) => 0.0,
+            None => (self.placed % 8) as f64 * CASCADE - CASCADE * 2.0,
+        };
+        self.placed += u32::from(parent.is_none());
+        let limit = |v: f64, size: f64, all: f64| v.min(all - size).max(0.0).round();
+        let x = around.x + (around_size.w - size.w) / 2.0 + shift;
+        let y = around.y + (around_size.h - size.h - bar) / 2.0 + shift;
+        let window = self.windows.get_mut(id).expect("it is there");
+        window.at = Point {
+            x: limit(x, size.w, screen.w),
+            y: limit(y, size.h + bar, screen.h),
+        };
+        window.is_placed = true;
+    }
+
+    fn destroy(&mut self, id: &str) -> io::Result<()> {
+        self.saved.remove(id);
+        let Some(window) = self.windows.remove(id) else {
+            return Ok(());
+        };
+        self.prefixes.remove(&window.prefix);
+        self.stack.retain(|w| w != id);
+        self.drags.retain(|_, d| d.window != id);
+        let state = format!("{}-state", window.prefix);
+        Emitter::new(&mut self.out).frame(|em| em.destroy("state", &state))?;
+        if window.active {
+            let parent = window.parent.filter(|p| self.windows.contains_key(p));
+            let mut others = self.stack.iter().rev();
+            let next = parent.or_else(|| others.find(|w| !self.windows[*w].minimized).cloned());
+            if let Some(next) = next {
+                return self.activate(&next, "");
+            }
+        }
+        Ok(())
+    }
+
+    /// Bring a window to the front, and ask its app to take the focus.
+    fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        if let Some(window) = self.windows.get_mut(id) {
+            window.minimized = false;
+        }
+        self.raise(id)?;
+        let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat));
+        self.emit("activate", id, &seat.into_iter().collect::<Vec<_>>())
+    }
+
+    /// Whether a window is `other`, or a dialog of it, or of one of those.
+    fn is_in(&self, window: &str, other: &str) -> bool {
+        let mut window = window;
+        // Apps could make a circle.
+        for _ in 0..16 {
+            if window == other {
+                return true;
+            }
+            match self.windows.get(window).and_then(|w| w.parent.as_ref()) {
+                Some(parent) => window = parent,
+                None => return false,
+            }
+        }
+        false
+    }
+
+    /// Bring a window to the front, together with its dialogs.
+    fn raise(&mut self, id: &str) -> io::Result<()> {
+        let (mut above, mut stack): (Vec<_>, Vec<_>) =
+            (self.stack.iter().cloned()).partition(|w| self.is_in(w, id));
+        // A window doesn't cover its own dialogs.
+        above.sort_by_key(|w| w != id);
+        stack.append(&mut above);
+        let changed = stack != self.stack;
+        self.stack = stack;
+        let active: Vec<(String, bool)> = (self.windows.iter())
+            .filter(|(w, window)| window.active != (*w == id))
+            .map(|(w, _)| (w.clone(), w == id))
+            .collect();
+        for (w, active) in &active {
+            self.windows.get_mut(w).expect("it is there").active = *active;
+        }
+        if changed || self.windows.get(id).is_some_and(|w| w.order == 0) {
+            self.restack()?;
+        }
+        for (w, _) in active {
+            self.write_position(&w)?;
+            self.configure(&w, None)?;
+        }
+        Ok(())
+    }
+
+    /// Give all windows the `order` that they have in the stack.
+    fn restack(&mut self) -> io::Result<()> {
+        for (i, id) in self.stack.clone().iter().enumerate() {
+            let window = self.windows.get_mut(id).expect("it is there");
+            // There is space for what isn't a window, below and in between.
+            let order = 1000 + 10 * i as i64;
+            if window.order != order {
+                window.order = order;
+                self.write_position(id)?;
+                self.save(id)?;
+            }
+        }
+        Ok(())
+    }
+
+    fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
+        let screen = self.screen;
+        let window = self.windows.get_mut(id).expect("checked by the caller");
+        if window.mode == mode {
+            return self.configure(id, None);
+        }
+        if window.mode == Mode::Floating {
+            window.floating = (window.at, window.size);
+        }
+        window.mode = mode;
+        let size = window.arrange(screen);
+        self.write_position(id)?;
+        self.save(id)?;
+        self.configure(id, size)
+    }
+
+    fn toggle_maximized(&mut self, id: &str) -> io::Result<()> {
+        if !self.windows[id].resizable {
+            return Ok(());
+        }
+        let mode = match self.windows[id].mode {
+            Mode::Floating => Mode::Maximized,
+            _ => Mode::Floating,
+        };
+        self.set_mode(id, mode)
+    }
+
+    fn minimize(&mut self, id: &str) -> io::Result<()> {
+        let window = self.windows.get_mut(id).expect("checked by the caller");
+        window.minimized = true;
+        window.active = false;
+        self.write_position(id)?;
+        self.save(id)?;
+        self.configure(id, None)?;
+        let mut others = self.stack.iter().rev();
+        match others.find(|w| !self.windows[*w].minimized).cloned() {
+            Some(next) => self.activate(&next, ""),
+            None => Ok(()),
+        }
+    }
+
+    /// Let a window follow the pointer of a seat until its button is released.
+    fn grab(&mut self, id: &str, seat: &str, edges: Option<Edges>) -> io::Result<()> {
+        let window = self.windows.get_mut(id).expect("checked by the caller");
+        if edges.is_some() && (window.mode != Mode::Floating || !window.resizable) {
+            return Ok(());
+        }
+        window.is_grabbed = true;
+        window.resizing = edges.is_some();
+        window.dragged = edges;
+        let drag = Drag {
+            window: id.to_owned(),
+            edges,
+            from: None,
+            at: window.at,
+            size: window.size,
+            pointer: Point::default(),
+        };
+        self.drags.insert(seat.to_owned(), drag);
+        let root = format!("{}-root", window.prefix);
+        Emitter::new(&mut self.out).frame(|em| {
+            window.write_position(em)?;
+            em.message("capture", &root, &[] as &[Prop])
+        })
+    }
+
+    fn drag(&mut self, seat: &str, to: Point) -> io::Result<()> {
+        let screen = self.screen;
+        let Some(drag) = self.drags.get_mut(seat) else {
+            return Ok(());
+        };
+        drag.pointer = to;
+        let from = *drag.from.get_or_insert(to);
+        let (dx, dy) = (to.x - from.x, to.y - from.y);
+        let id = drag.window.clone();
+        let Some(window) = self.windows.get_mut(&id) else {
+            return Ok(());
+        };
+        if let Some(edges) = drag.edges {
+            let along = |before: bool, after: bool, d: f64| match (before, after) {
+                (true, _) => -d,
+                (_, true) => d,
+                _ => 0.0,
+            };
+            let size = window.clamp(Size {
+                w: drag.size.w + along(edges.left, edges.right, dx),
+                h: drag.size.h + along(edges.top, edges.bottom, dy),
+            });
+            return self.configure(&id, Some(size));
+        }
+        if window.mode != Mode::Floating {
+            if dx.abs().max(dy.abs()) < 8.0 {
+                return Ok(());
+            }
+            // It gets smaller, and stays below the pointer.
+            let size = window.floating.1;
+            let part = ((to.x - window.at.x) / window.size.w.max(1.0)).clamp(0.0, 1.0);
+            drag.at = Point {
+                x: from.x - size.w * part,
+                y: from.y - BAR / 2.0,
+            };
+            window.mode = Mode::Floating;
+            window.at = drag.at;
+            self.configure(&id, (size.w > 0.0).then_some(size))?;
+        }
+        let window = self.windows.get_mut(&id).expect("it is there");
+        let drag = &self.drags[seat];
+        window.at = Point {
+            x: (drag.at.x + dx).round(),
+            // The bar has to stay within reach.
+            y: (drag.at.y + dy)
+                .round()
+                .clamp(0.0, (screen.h - BAR).max(0.0)),
+        };
+        self.write_position(&id)
+    }
+
+    fn drop(&mut self, seat: &str) -> io::Result<()> {
+        let Some(drag) = self.drags.remove(seat) else {
+            return Ok(());
+        };
+        let id = drag.window;
+        let Some(window) = self.windows.get_mut(&id) else {
+            return Ok(());
+        };
+        window.is_grabbed = false;
+        let was_resizing = std::mem::take(&mut window.resizing);
+        let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
+        let snaps = !was_resizing && window.resizable && !window.undecorated && has_moved;
+        if snaps {
+            let Point { x, y } = drag.pointer;
+            let mode = if y <= SNAP {
+                Some(Mode::Maximized)
+            } else if x <= SNAP {
+                Some(Mode::Left)
+            } else if x >= self.screen.w - SNAP {
+                Some(Mode::Right)
+            } else {
+                None
+            };
+            if let Some(mode) = mode {
+                window.at = drag.at;
+                return self.set_mode(&id, mode);
+            }
+        }
+        self.write_position(&id)?;
+        self.save(&id)?;
+        self.configure(&id, None)
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &EventKind, part: &str, props: &[Prop]) -> io::Result<bool> {
+        let part = part.split_once(':').map_or(part, |(_, id)| id);
+        if part == "screen" && *kind == EventKind::Resize {
+            self.resize_screen(Size {
+                w: number(props, "width").unwrap_or(0.0),
+                h: number(props, "height").unwrap_or(0.0),
+            })?;
+            return Ok(true);
+        }
+        let Some((prefix, part)) = part.split_once("-").and_then(|_| self.split(part)) else {
+            return Ok(false);
+        };
+        let Some(id) = self.prefixes.get(prefix).cloned() else {
+            return Ok(false);
+        };
+        let part = part.to_owned();
+        let seat = prop(props, "seat").unwrap_or_default();
+        let is_primary = prop(props, "button") == Some("0");
+        match (kind, part.as_str()) {
+            (EventKind::PointerDown, "root") => {
+                // Whatever is below the pointer gets it, too.
+                self.raise(&id)?;
+                Ok(false)
+            }
+            (EventKind::PointerDown, "bar") if is_primary => {
+                self.emit_activate(&id, seat)?;
+                self.grab(&id, seat, None)?;
+                Ok(true)
+            }
+            (EventKind::DblClick, "bar") => {
+                self.toggle_maximized(&id)?;
+                Ok(true)
+            }
+            (EventKind::PointerDown, "close" | "minimize" | "maximize") => Ok(true),
+            (EventKind::Click, "close") => self.emit("close", &id, &[]).map(|()| true),
+            (EventKind::Click, "minimize") => self.minimize(&id).map(|()| true),
+            (EventKind::Click, "maximize") => self.toggle_maximized(&id).map(|()| true),
+            (EventKind::PointerDown, edges) if is_primary => {
+                self.grab(&id, seat, Some(Edges::parse(edges)))?;
+                Ok(true)
+            }
+            (EventKind::PointerMove, "root") if self.drags.contains_key(seat) => {
+                let point = |name| number(props, name).unwrap_or(0.0);
+                let to = Point {
+                    x: point("client-x"),
+                    y: point("client-y"),
+                };
+                self.drag(seat, to)?;
+                Ok(true)
+            }
+            (EventKind::PointerUp | EventKind::LostPointerCapture, "root") => {
+                // Losing the capture isn't about any seat.
+                let seat = match prop(props, "seat") {
+                    Some(seat) => Some(seat.to_owned()),
+                    None => {
+                        let mut drags = self.drags.iter();
+                        drags.find(|(_, d)| d.window == id).map(|(s, _)| s.clone())
+                    }
+                };
+                let handled = seat.as_ref().is_some_and(|s| self.drags.contains_key(s));
+                self.drop(&seat.unwrap_or_default())?;
+                Ok(handled)
+            }
+            (EventKind::KeyDown, "root") => self.key(&id, seat, props),
+            _ => Ok(false),
+        }
+    }
+
+    /// `app_-main-bar` → `app_-main` and `bar`. Parts can have a `-`, too.
+    fn split<'a>(&self, part: &'a str) -> Option<(&'a str, &'a str)> {
+        let dashes = part.match_indices('-').map(|(i, _)| i).rev();
+        dashes
+            .map(|i| (&part[..i], &part[i + 1..]))
+            .find(|(prefix, _)| self.prefixes.contains_key(*prefix))
+    }
+
+    fn emit_activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        self.emit("activate", id, &[Prop::val("seat", seat)])
+    }
+
+    /// Keys for windows, before the app gets them.
+    fn key(&mut self, id: &str, seat: &str, props: &[Prop]) -> io::Result<bool> {
+        let (alt, meta) = (flag(props, "mod-alt"), flag(props, "mod-meta"));
+        let key = prop(props, "key").unwrap_or_default();
+        match key {
+            "Tab" if alt => {
+                let next = match flag(props, "mod-shift") {
+                    // The one that has been at the back for the longest.
+                    true => self.stack.first().cloned(),
+                    false => self.stack.iter().rev().nth(1).cloned(),
+                };
+                if let Some(next) = next {
+                    self.activate(&next, seat)?;
+                }
+            }
+            "F4" if alt => self.emit("close", id, &[])?,
+            "ArrowUp" if meta => self.set_mode(id, Mode::Maximized)?,
+            "ArrowDown" if meta => self.set_mode(id, Mode::Floating)?,
+            "ArrowLeft" if meta => self.set_mode(id, Mode::Left)?,
+            "ArrowRight" if meta => self.set_mode(id, Mode::Right)?,
+            _ => return Ok(false),
+        }
+        Ok(true)
+    }
+
+    fn resize_screen(&mut self, size: Size) -> io::Result<()> {
+        let is_first = self.screen == Size::default();
+        self.screen = size;
+        for id in self.stack.clone() {
+            let window = self.windows.get_mut(&id).expect("it is there");
+            if window.mode != Mode::Floating {
+                let size = window.arrange(size);
+                self.write_position(&id)?;
+                self.configure(&id, size)?;
+            } else if !window.is_placed {
+                if window.size.w > 0.0 {
+                    self.place(&id);
+                    self.write_position(&id)?;
+                    self.configure(&id, None)?;
+                }
+            } else {
+                // Keep the bar within reach.
+                let max = Point {
+                    x: (size.w - 80.0).max(0.0),
+                    y: (size.h - BAR).max(0.0),
+                };
+                if window.at.x > max.x || window.at.y > max.y {
+                    window.at.x = window.at.x.min(max.x);
+                    window.at.y = window.at.y.min(max.y);
+                    self.write_position(&id)?;
+                }
+            }
+        }
+        // Until there was a screen, nobody could have the focus.
+        let mut windows = self.stack.iter().rev();
+        match windows.find(|w| !self.windows[*w].minimized).cloned() {
+            Some(top) if is_first => self.activate(&top, ""),
+            _ => Ok(()),
+        }
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let mut daemon = Daemon::new(io::stdout());
+    Emitter::new(io::stdout())
+        .frame(|em| {
+            em.claim("app-window")?;
+            for name in MESSAGES {
+                em.handle(&format!("app-window?{name}"))?;
+            }
+            // Only there to know how large the screen is.
+            byo_write!(em,
+                +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
+                    order="-1000" events="resize"
+            )
+        })
+        .expect("can't write to stdout");
+
+    let mut scanner = Scanner::new();
+    let mut buffer = [0u8; 8192];
+    loop {
+        match io::stdin().lock().read(&mut buffer) {
+            Ok(0) => break,
+            Ok(n) => scanner.feed(&buffer[..n], &mut daemon),
+            Err(e) => {
+                tracing::warn!("can't read stdin: {e}");
+                break;
+            }
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
