@@ -165,8 +165,10 @@ theirs in the window, too.
 | `accent`         | A color for what is selected, as `#rrggbb`             |
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
+| `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
+| `icon-theme`     | The name of a folder with an icon theme                |
 
-Whoever has the settings makes this object. If there are several, the one that was made last
+[`byo-settings`](settings/SETTINGS.md) makes this object, and `.set` changes it. If there are several, the one that was made last
 counts. The compositor has [colors that follow it](../system/compositor/THEME.md), so programs
 that use those don't have to do anything. Others can observe it.
 

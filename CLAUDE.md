@@ -717,6 +717,19 @@ anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `by
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### GTK and Qt
+
+`byo-toolkits` makes themes for them that look like our controls, with the colors, corners and
+sizes of the compositor's `theme` objects. If a control in `services/controls` gets something else
+than those, `services/toolkits` needs it, too. See [`services/toolkits/TOOLKITS.md`](services/toolkits/TOOLKITS.md).
+
+### Settings
+
+`byo-settings` works like `defaults` on a Mac: domains with keys, in TOML files that people can
+edit. A `setting` object is told about one with `!change`, and `.set` changes it. `appearance` and
+`key-bindings` (whether ⌘ is used as on a Mac) are made from them. See
+[`services/settings/SETTINGS.md`](services/settings/SETTINGS.md).
+
 ### Starting programs, and which apps there are
 
 Programs with `can-start = true` in `system.toml` can have the orchestrator start and end others,
