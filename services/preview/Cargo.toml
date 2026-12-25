@@ -5,7 +5,7 @@ edition.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-icons.workspace = true
+byo-kit.workspace = true
 md-5 = "0.10"
 png = "0.18"
 tracing.workspace = true

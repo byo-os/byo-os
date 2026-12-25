@@ -8,12 +8,14 @@ use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
-use byo_icons::out::{flag, val};
+use byo_kit::out::{flag, val};
 
 use crate::folder::{
     Entry, Folders, Place, Sort, compare, describe_size, describe_time, home, matches,
 };
-use crate::page::{Page, flag_if, shorten};
+use crate::page::{Files as _, Page};
+use byo_kit::page::{flag_if, shorten};
+use byo_kit::props::{get, has};
 
 /// So many items are there right away, before the list says how many it can show.
 const FIRST: usize = 48;
@@ -92,17 +94,6 @@ impl Settings {
 fn is_false(prop: &Prop) -> bool {
     matches!(prop, Prop::Value { value, .. } if value == "false")
         || matches!(prop, Prop::Remove { .. })
-}
-
-pub fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
-    props.iter().find_map(|p| match p {
-        Prop::Value { key, value } if key == name => Some(value.as_ref()),
-        _ => None,
-    })
-}
-
-pub fn has(props: &[Prop], name: &str) -> bool {
-    props.iter().any(|p| p.key() == name)
 }
 
 pub fn patterns(text: &str) -> Vec<String> {
@@ -411,7 +402,7 @@ impl View {
 
     fn draw_bar(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
-        let class = "flex-row items-center gap-1 px-2 h-11 shrink-0 border-b border-zinc-800";
+        let class = "flex-row items-center gap-1 px-2 h-11 shrink-0 border-b border-line-faint";
         page.view(&id("bar"), class, |page| {
             let can = [
                 ("back", "‹", !self.past.is_empty()),
@@ -419,11 +410,7 @@ impl View {
                 ("up", "↑", self.path.parent().is_some()),
             ];
             for (name, sign, can) in can {
-                let color = if can {
-                    "text-zinc-200"
-                } else {
-                    "text-zinc-600"
-                };
+                let color = if can { "text-fg" } else { "text-fg-faint/60" };
                 let class = "w-7 h-7 items-center justify-center rounded-md";
                 page.press(&id(name), class, |page| {
                     let class = format!("text-lg {color}");
@@ -438,11 +425,7 @@ impl View {
                     let is_home = **path == *home();
                     let name = path.file_name().map(|n| shorten(&n.to_string_lossy(), 24));
                     let name = if is_home { Some("Home".into()) } else { name };
-                    let color = if i == 0 {
-                        "text-zinc-100"
-                    } else {
-                        "text-zinc-400"
-                    };
+                    let color = if i == 0 { "text-fg" } else { "text-fg-muted" };
                     let class = "px-1 rounded shrink-0";
                     page.press(&id(&format!("trail{i}")), class, |page| {
                         let class = format!("text-sm whitespace-nowrap {color}");
@@ -450,18 +433,18 @@ impl View {
                         page.text(&id(&format!("trail{i}-name")), name, &class);
                     });
                     if i > 0 {
-                        let class = "text-sm text-zinc-600";
+                        let class = "text-sm text-fg-faint/60";
                         page.text(&id(&format!("trail{i}-after")), "›", class);
                     }
                 }
             });
-            let class = "flex-row rounded-lg bg-zinc-800 p-0.5 shrink-0";
+            let class = "flex-row rounded-lg bg-hover p-0.5 shrink-0";
             page.view(&id("modes"), class, |page| {
                 for (mode, name, label) in MODES {
                     let is_on = mode == self.mode;
                     let (back, color) = match is_on {
-                        true => ("bg-zinc-600", "text-white"),
-                        false => ("", "text-zinc-400"),
+                        true => ("bg-control-hover", "text-fg"),
+                        false => ("", "text-fg-muted"),
                     };
                     let class = format!("px-2 py-1 rounded-md {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
@@ -476,11 +459,11 @@ impl View {
     fn draw_places(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
         let class =
-            "flex-col w-44 h-full p-2 gap-px shrink-0 border-r border-zinc-800 overflow-clip";
+            "flex-col w-44 h-full p-2 gap-px shrink-0 border-r border-line-faint overflow-clip";
         page.view(&id("places"), class, |page| {
             for (i, place) in self.places.iter().enumerate() {
                 let is_here = place.path == self.path;
-                let back = if is_here { "bg-zinc-700" } else { "" };
+                let back = if is_here { "bg-control" } else { "" };
                 let class = format!("flex-row items-center gap-2 px-2 h-7 rounded-md {back}");
                 page.press(&id(&format!("place{i}")), &class, |page| {
                     let icon = page.icons.named(&place.icons, SMALL);
@@ -492,7 +475,7 @@ impl View {
                         icon,
                     ];
                     page.put("view", &id(&format!("place{i}-icon")), &props);
-                    let class = "text-sm text-zinc-200 whitespace-nowrap";
+                    let class = "text-sm text-fg whitespace-nowrap";
                     let label = shorten(&place.label, 18);
                     page.text(&id(&format!("place{i}-label")), &label, class);
                 });
@@ -541,7 +524,7 @@ impl View {
 
     fn draw_header(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-by-{part}", self.prefix);
-        let class = "flex-row items-center h-7 px-3 gap-2 shrink-0 border-b border-zinc-800";
+        let class = "flex-row items-center h-7 px-3 gap-2 shrink-0 border-b border-line-faint";
         page.view(&id("all"), class, |page| {
             for (sort, label, class) in COLUMNS {
                 let sign = match (self.sort.0 == sort, self.sort.1) {
@@ -551,7 +534,7 @@ impl View {
                 };
                 page.press(&id(sort.name()), class, |page| {
                     let label = format!("{label}{sign}");
-                    let class = "text-xs text-zinc-400 whitespace-nowrap";
+                    let class = "text-xs text-fg-muted whitespace-nowrap";
                     page.text(&id(&format!("{}-label", sort.name())), &label, class);
                 });
             }
@@ -579,7 +562,7 @@ impl View {
         let focus = self.settings.others.iter().any(|p| p.key() == "autofocus");
         flag_if(&mut props, "autofocus", focus && pane.number == 1);
         let class = match is_column {
-            true => "relative flex-col h-full shrink-0 border-r border-zinc-800",
+            true => "relative flex-col h-full shrink-0 border-r border-line-faint",
             false => "relative flex-col flex-1 min-h-0 w-full",
         };
         let mut outer = vec![val("class", class)];
@@ -604,7 +587,7 @@ impl View {
         let class = "absolute left-0 top-16 w-full items-center justify-center pointer-events-none";
         page.view(&id, class, |page| {
             let note = pane.note.as_deref().unwrap_or_default();
-            page.text(&format!("{id}-text"), note, "text-sm text-zinc-500");
+            page.text(&format!("{id}-text"), note, "text-sm text-fg-faint");
         });
     }
 
@@ -645,9 +628,9 @@ impl View {
         let part = |name: &str| format!("{id}-{name}");
         let name = &entry.name;
         let color = if entry.is_hidden {
-            "text-zinc-500"
+            "text-fg-faint"
         } else {
-            "text-zinc-200"
+            "text-fg"
         };
         let class = match self.mode {
             Mode::Grid => "flex-col items-center p-2 gap-1",
@@ -667,7 +650,7 @@ impl View {
                     page.text(&part("n"), &shorten(name, 26), &class);
                 });
                 let sign = if entry.is_folder { "›" } else { "" };
-                page.text(&part("a"), sign, "text-sm text-zinc-500");
+                page.text(&part("a"), sign, "text-sm text-fg-faint");
             }
             Mode::List | Mode::Tree => {
                 page.view(&part("m"), COLUMNS[0].2, |page| {
@@ -684,7 +667,7 @@ impl View {
                         };
                         let class = "w-4 h-5 items-center justify-center shrink-0";
                         page.press(&part("t"), class, |page| {
-                            page.text(&part("ts"), sign, "text-base text-zinc-400");
+                            page.text(&part("ts"), sign, "text-base text-fg-muted");
                         });
                     }
                     page.icon(&part("i"), entry, SMALL);
@@ -698,7 +681,7 @@ impl View {
                 let time = describe_time(entry.modified, &jiff::Zoned::now());
                 for (sort, class, text) in [("s", COLUMNS[1].2, size), ("w", COLUMNS[2].2, time)] {
                     page.view(&part(sort), class, |page| {
-                        let class = "text-xs text-zinc-400 whitespace-nowrap";
+                        let class = "text-xs text-fg-muted whitespace-nowrap";
                         page.text(&part(&format!("{sort}t")), &text, class);
                     });
                 }
@@ -725,7 +708,7 @@ impl View {
         let class =
             "absolute left-0 top-0 w-full h-full p-6 bg-black/40 items-center justify-center";
         page.press(&id, class, |page| {
-            let class = "w-full h-full rounded-xl bg-zinc-900 border border-zinc-700 p-4";
+            let class = "w-full h-full rounded-xl bg-surface border border-line p-4";
             page.view(&format!("{id}-box"), class, |page| {
                 page.preview(&format!("{id}-file"), entry, "w-full h-full");
             });
@@ -905,7 +888,7 @@ impl View {
     pub fn focus(&mut self, seat: &str, page: &mut Page) {
         self.active = self.active.min(self.panes.len().saturating_sub(1));
         let id = self.pane_id(&self.panes[self.active]);
-        focus(&id, seat, page);
+        page.focus(&id, seat);
     }
 
     /// An event for one of its objects, which is named without the prefix.
@@ -1250,11 +1233,6 @@ impl View {
 }
 
 /// Give an object the focus of a seat, or of the first one if it isn't known.
-pub fn focus(id: &str, seat: &str, page: &mut Page) {
-    let seat = (!seat.is_empty()).then(|| val("seat", seat));
-    page.message("focus", id, seat.as_slice());
-}
-
 /// How lists show what there is to know about a file.
 const COLUMNS: [(Sort, &str, &str); 3] = [
     (

@@ -5,6 +5,7 @@ use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
 use bevy::input::ButtonState;
+use bevy::input::keyboard::{Key, KeyboardInput};
 use bevy::input::mouse::{MouseButtonInput, MouseMotion};
 use bevy::prelude::*;
 use bevy::time::TimeUpdateStrategy;
@@ -1654,7 +1655,6 @@ fn autofocus_can_be_for_certain_seats() {
 
 #[test]
 fn window_keys_have_names_and_modifiers() {
-    use bevy::input::keyboard::{Key, KeyboardInput};
     let (mut app, output) = app_with_output();
     send(&mut app, FIELDS);
     send(
@@ -1978,7 +1978,6 @@ fn talk(app: &mut App, output: &Output, ack: impl Fn(&str) -> &'static str) -> S
 
 #[test]
 fn things_can_be_dragged() {
-    use bevy::input::keyboard::{Key, KeyboardInput};
     let (mut app, output) = app_with_output();
     send(
         &mut app,
@@ -2079,4 +2078,103 @@ fn things_can_be_dragged() {
     send(&mut app, "+drag a:late types=text/plain");
     let sent = talk(&mut app, &output, takes);
     assert!(sent.contains("a:late") && sent.contains("!dragend"));
+}
+
+#[test]
+fn colors_follow_the_appearance() {
+    let mut app = app();
+    let color = |app: &App, id| {
+        let entity = find(app, id).unwrap();
+        app.world().get::<BackgroundColor>(entity).unwrap().0
+    };
+    send(
+        &mut app,
+        "+view a class=bg-surface +appearance x color-scheme=light",
+    );
+    let light = color(&app, "a");
+    // The last one counts, until it is gone.
+    send(&mut app, "+appearance y color-scheme=dark");
+    let dark = color(&app, "a");
+    assert_ne!(light, dark);
+    send(&mut app, "-appearance y");
+    assert_eq!(color(&app, "a"), light);
+    send(&mut app, "-appearance x");
+    assert_eq!(
+        color(&app, "a"),
+        dark,
+        "it is dark if nobody says otherwise"
+    );
+}
+
+#[test]
+fn shortcuts_come_before_the_focus() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+keyboard keyboard +seat seat +view v events=\"keydown, keyup\" focusable
+         +shortcut old keys=Meta+Space +shortcut s keys=\"Meta+Space F5\" +shortcut tap keys=Meta",
+    );
+    app.world_mut()
+        .write_message(events::seat::SeatInput::Autofocus {
+            id: "v".into(),
+            seats: String::new(),
+        });
+    app.update();
+    output.take_now();
+    let mut keys = |keys: &str| {
+        for key in keys.split(' ') {
+            let (logical_key, key_code) = match &key[1..] {
+                "M" => (Key::Super, KeyCode::SuperLeft),
+                "S" => (Key::Space, KeyCode::Space),
+                "F5" => (Key::F5, KeyCode::F5),
+                _ => (Key::Character("a".into()), KeyCode::KeyA),
+            };
+            let world = app.world_mut();
+            let mut windows = world.query_filtered::<Entity, With<PrimaryWindow>>();
+            let window = windows.single(world).unwrap();
+            let is_down = key.starts_with('+');
+            world.write_message(KeyboardInput {
+                key_code,
+                text: None,
+                logical_key,
+                state: if is_down {
+                    ButtonState::Pressed
+                } else {
+                    ButtonState::Released
+                },
+                repeat: false,
+                window,
+            });
+        }
+        let mut sent = Vec::new();
+        for _ in 0..12 {
+            app.update();
+            let out = output.take_now();
+            let lines = out.lines().filter(|l| l.contains('!'));
+            for line in lines.map(str::to_owned) {
+                let words: Vec<&str> = line.split_whitespace().collect();
+                let at = words.iter().position(|w| w.starts_with('!')).unwrap();
+                if words[at].starts_with("!key") {
+                    let kind = words[at].trim_start_matches('!');
+                    send(
+                        &mut app,
+                        &format!("!ack {kind} {} handled=true", words[at + 1]),
+                    );
+                    let key = words.iter().find(|w| w.starts_with("key=")).unwrap();
+                    sent.push(format!("{kind} {key}"));
+                } else if words[at] == "!activate" {
+                    sent.push(words[at + 2].to_owned());
+                }
+            }
+        }
+        sent.join(", ")
+    };
+    // The one that was made last gets it, and the app no part of the key.
+    assert_eq!(keys("+M +S -S -M"), "keydown key=Meta, s, keyup key=Meta");
+    assert_eq!(keys("+F5 -F5"), "s");
+    assert_eq!(keys("+M -M"), "keydown key=Meta, tap, keyup key=Meta");
+    assert_eq!(
+        keys("+M +a -a -M"),
+        "keydown key=Meta, keydown key=a, keyup key=a, keyup key=Meta"
+    );
 }

@@ -266,3 +266,22 @@ queue of keys. It runs after layout, so new objects can get the focus at once. A
 becomes a spine: the input methods, then the objects around the focus. The engine
 ([`engine.rs`](src/events/engine.rs)) delivers it, waiting for each answer, and reports
 back. Then the seat starts the next.
+
+## Shortcuts
+
+A `shortcut` is a key that works wherever the focus is. Whoever wants one makes an object:
+
+```
++shortcut search keys="Meta+Space Ctrl+Escape"
+!activate 0 search seat=compositor:seat
+```
+
+- `keys` has one or more, with spaces between them. Each is the `key` or `code` of the event,
+  after `Shift+`, `Ctrl+`, `Alt+` or `Meta+`, all of which have to match. `Space` is the space.
+- Without Ctrl, Alt or Meta, only keys that nobody types with will do: `F1`, `PrintScreen`,
+  `AudioVolumeUp`, `MediaPlayPause` and so on.
+- `Meta` alone is that key being pressed and released with nothing in between.
+- `repeat` is a flag: it happens again while the keys are held. `disabled` turns it off.
+
+Nobody else gets that key, not even input methods. If there are several for the same keys, the
+one that was made last counts.

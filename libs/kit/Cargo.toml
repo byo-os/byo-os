@@ -1,5 +1,5 @@
 [package]
-name = "byo-icons"
+name = "byo-kit"
 version = "0.1.0"
 edition.workspace = true
 

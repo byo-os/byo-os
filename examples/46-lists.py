@@ -19,11 +19,11 @@ def item(view, i):
     name = f"{view}-{i}"
     if view == "list":
         return f"""+list-item {name} index={i} class="flex-row items-center px-3" {{
-            +text {name}-t content="Item number {i}" class="text-sm text-zinc-200" }}"""
+            +text {name}-t content="Item number {i}" class="text-sm text-fg" }}"""
     color = ["bg-red-500", "bg-amber-500", "bg-emerald-500", "bg-sky-500"][i % 4]
     return f"""+list-item {name} index={i} class="flex-col items-center justify-center gap-2" {{
         +view {name}-v class="w-10 h-10 rounded-lg {color}"
-        +text {name}-t content="{i}" class="text-xs text-zinc-300" }}"""
+        +text {name}-t content="{i}" class="text-xs text-fg" }}"""
 
 
 def fill(view, first, last):
@@ -35,14 +35,14 @@ def fill(view, first, last):
 
 
 send(f"""
-+view root class="w-full h-full flex-col gap-2 p-4 bg-zinc-950" {{
++view root class="w-full h-full flex-col gap-2 p-4 bg-backdrop" {{
   +view both class="flex-1 min-h-0 flex-row gap-4" {{
     +list-view list count={COUNT} selection=multiple autofocus
-      class="w-72 h-full p-1 rounded-xl bg-zinc-900"
+      class="w-72 h-full p-1 rounded-xl bg-surface"
     +grid-view grid count={COUNT} selection=multiple item-width=96 item-height=88
-      class="flex-1 h-full p-1 rounded-xl bg-zinc-900"
+      class="flex-1 h-full p-1 rounded-xl bg-surface"
   }}
-  +text status content="Nothing is selected" class="text-sm text-zinc-400"
+  +text status content="Nothing is selected" class="text-sm text-fg-muted"
 }}""")
 
 data = b""

@@ -311,6 +311,7 @@ fn parse_color_class(value: &str) -> Option<Color> {
         "black" => Color::srgba_u8(0, 0, 0, 255),
         "white" => Color::srgba_u8(255, 255, 255, 255),
         "inherit" | "current" => return None,
+        _ if let Some(color) = super::theme::current().color(base) => color,
         _ => {
             // Arbitrary: [#hex] or [rgb(...)]
             if let Some(inner) = base.strip_prefix('[').and_then(|r| r.strip_suffix(']')) {

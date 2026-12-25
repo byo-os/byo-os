@@ -317,6 +317,18 @@ pub struct TransitionConfig {
 impl TransitionConfig {
     /// Find the first matching rule for a given property.
     pub fn find_rule(&self, prop: AnimatableProp) -> Option<&TransitionRule> {
+        // Some people get sick from things that move. What only fades is fine.
+        let is_fade = matches!(
+            prop,
+            AnimatableProp::BackgroundColor
+                | AnimatableProp::BorderColor
+                | AnimatableProp::TextColor
+                | AnimatableProp::Opacity
+                | AnimatableProp::BoxShadow
+        );
+        if !is_fade && crate::style::theme::current().has_reduced_motion {
+            return None;
+        }
         self.rules.iter().find(|r| match &r.property {
             TransitionProperty::All => true,
             TransitionProperty::Properties(props) => {

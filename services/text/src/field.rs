@@ -16,7 +16,7 @@ use crate::{flag, prop};
 
 /// Carets and selections of the seats in a field. The first is the usual one.
 const COLORS: [(&str, &str); 5] = [
-    ("bg-white", "bg-blue-500/60"),
+    ("bg-fg", "bg-selected"),
     ("bg-pink-400", "bg-pink-500/50"),
     ("bg-emerald-400", "bg-emerald-500/50"),
     ("bg-amber-400", "bg-amber-500/50"),
@@ -26,7 +26,7 @@ const COLORS: [(&str, &str); 5] = [
 /// How many values an app may be behind with echoing.
 const MAX_ECHOES: usize = 256;
 
-const TEXT: &str = "text-sm text-white";
+const TEXT: &str = "text-sm text-fg";
 
 /// A part of the line, from left to right.
 #[derive(Debug, PartialEq, Eq)]
@@ -358,13 +358,11 @@ impl Field {
 
     fn root_class(&self) -> String {
         let border = match self.seats.is_empty() {
-            true => "border-zinc-600",
-            false => "border-blue-500",
+            true => "border-line",
+            false => "border-accent",
         };
         let opacity = if self.is_disabled() { "opacity-50" } else { "" };
-        format!(
-            "flex items-center w-full h-9 px-3 rounded-lg border bg-zinc-900 {border} {opacity}"
-        )
+        format!("flex items-center w-full h-9 px-3 rounded-lg border bg-field {border} {opacity}")
     }
 
     fn is_disabled(&self) -> bool {
@@ -435,9 +433,9 @@ impl Field {
 
 fn span_class(kind: SpanKind) -> &'static str {
     match kind {
-        SpanKind::Raw => "border-b border-zinc-400",
-        SpanKind::Converted => "border-b border-white",
-        SpanKind::Active => "border-b-2 border-blue-400 bg-blue-500/30",
+        SpanKind::Raw => "border-b border-fg-muted",
+        SpanKind::Converted => "border-b border-fg",
+        SpanKind::Active => "border-b-2 border-accent bg-accent/30",
         SpanKind::Dead => "border-b border-amber-400 bg-amber-500/40",
         SpanKind::Suggestion => "opacity-50",
     }

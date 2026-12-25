@@ -8,8 +8,8 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 
 use byo::Prop;
-use byo_icons::out::{SharedOut, clean, flag, val};
-use byo_icons::types;
+use byo_kit::out::{SharedOut, clean, flag, val};
+use byo_kit::types;
 use tokio::sync::oneshot;
 use zbus::{Connection, OwnedObjectPath, OwnedVariant, Variant, interface};
 

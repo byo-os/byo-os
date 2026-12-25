@@ -22,6 +22,7 @@ use byo::protocol::{EventKind, MessageKind, Prop};
 
 use super::config::{EventSubscriptions, Phase};
 use super::engine::{Ack, EngineHandle, EngineInput, KeyDone, KeyEvent, Modifiers, SpineNode};
+use super::shortcut::{self, ShortcutProps};
 use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
@@ -108,6 +109,10 @@ struct Seat {
     queue: VecDeque<Queued>,
     /// The key that is being delivered.
     current: Option<KeyInput>,
+    /// Keys whose press was a shortcut, by keyboard and code. Nobody else hears of them.
+    taken: HashSet<(String, String)>,
+    /// A modifier that is a shortcut by itself, if nothing else happens until it is released.
+    tapped: Option<(String, Entity)>,
 }
 
 #[derive(Resource)]
@@ -619,6 +624,9 @@ impl Run<'_> {
                     .find(|e| self.view(*e).is_some_and(|v| v.focusable));
                 let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
                 let seat = self.seat_of_device(&self.seats.own(POINTER));
+                if let Some(seat) = &seat {
+                    self.state(seat).tapped = None;
+                }
                 if let (Some(id), Some(seat)) = (id, seat) {
                     self.state(&seat).queue.push_back(Queued::Focus(id));
                 }
@@ -835,7 +843,56 @@ impl Run<'_> {
         }
     }
 
+    /// Whether a key is a shortcut, or was when it was pressed.
+    fn shortcut(&mut self, seat: &str, key: &KeyInput) -> bool {
+        let held = (key.keyboard.clone(), key.code.clone());
+        let is_modifier = shortcut::is_modifier(&key.key);
+        if !key.down {
+            let state = self.state(seat);
+            if let Some((_, found)) = state.tapped.take_if(|(code, _)| *code == key.code) {
+                self.activate(seat, found);
+            }
+            return self.state(seat).taken.remove(&held);
+        }
+        if key.repeat && !self.state(seat).taken.contains(&held) {
+            return false;
+        }
+        // It says that it is held itself.
+        let modifiers = match is_modifier {
+            true => Modifiers::default(),
+            false => key.modifiers,
+        };
+        let found = shortcut::find(self.world, &key.key, &key.code, modifiers);
+        if is_modifier {
+            let is_first = self.state(seat).tapped.is_none();
+            let found = found.filter(|_| is_first && !key.repeat);
+            self.state(seat).tapped = found.map(|e| (key.code.clone(), e));
+            // It is still a modifier for everyone else.
+            return false;
+        }
+        self.state(seat).tapped = None;
+        let Some(found) = found else {
+            return key.repeat;
+        };
+        let repeats = self.world.get::<ShortcutProps>(found);
+        if !key.repeat || repeats.is_some_and(|s| s.repeat) {
+            self.activate(seat, found);
+        }
+        self.state(seat).taken.insert(held);
+        true
+    }
+
+    fn activate(&self, seat: &str, shortcut: Entity) {
+        if let Some(id) = self.id(shortcut) {
+            let kind = EventKind::Other("activate".into());
+            self.notify(seat, kind, id, &[id.to_owned()]);
+        }
+    }
+
     fn start_key(&mut self, seat: &str, key: KeyInput) {
+        if self.shortcut(seat, &key) {
+            return;
+        }
         let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {
             self.default_action(seat, &key);
             return;

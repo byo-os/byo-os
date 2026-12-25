@@ -222,8 +222,8 @@ impl List {
     fn item_props(&self, item: &Item) -> Vec<Prop> {
         let columns = self.columns();
         let look = match (self.selected.contains(item.index), self.has_focus) {
-            (true, true) => "bg-blue-500/50",
-            (true, false) => "bg-zinc-500/30",
+            (true, true) => "bg-selected",
+            (true, false) => "bg-selected-inactive",
             _ => "",
         };
         let mut props = Vec::new();

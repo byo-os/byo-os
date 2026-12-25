@@ -85,6 +85,8 @@ fn main() {
                     ..default()
                 }),
         )
+        // What an appearance has behind everything
+        .insert_resource(ClearColor(Color::srgb(0.035, 0.035, 0.043)))
         .insert_resource(WinitSettings::desktop_app())
         .insert_resource(plugin::WorldScale(1.0 / (LOGICAL_PPI * 39.3701)))
         .add_plugins(plugin::ByoPlugin)
@@ -112,7 +114,7 @@ fn setup(mut commands: Commands) {
             ..default()
         }),
         Camera {
-            clear_color: ClearColorConfig::Custom(Color::srgb(0.1, 0.1, 0.1)),
+            clear_color: ClearColorConfig::Default,
             ..default()
         },
         Transform::from_xyz(0.0, 0.0, 1.0), // updated by frame_camera_3d

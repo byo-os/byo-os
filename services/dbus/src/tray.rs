@@ -14,8 +14,8 @@ use zbus::{Connection, MatchRule, MessageStream, OwnedVariant, Variant, fdo, int
 use crate::markup::plain;
 use crate::menu::Menu;
 use crate::{Event, prop};
-use byo_icons::icons::{self, Picture};
-use byo_icons::out::{Image, SharedOut, clean, flag, val};
+use byo_kit::icons::{self, Picture};
+use byo_kit::out::{Image, SharedOut, clean, flag, val};
 
 pub const NAME: &str = "org.kde.StatusNotifierWatcher";
 pub const PATH: &str = "/StatusNotifierWatcher";

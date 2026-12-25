@@ -43,29 +43,15 @@ pub struct Look {
     line: &'static str,
 }
 
-impl Look {
-    pub fn new(is_dark: bool) -> Self {
-        if is_dark {
-            Self {
-                bar: "bg-zinc-900",
-                card: "bg-zinc-800 border border-zinc-700",
-                text: "text-zinc-100",
-                faint: "text-zinc-400",
-                button: "bg-zinc-700",
-                line: "bg-zinc-700",
-            }
-        } else {
-            Self {
-                bar: "bg-zinc-100",
-                card: "bg-white border border-zinc-300",
-                text: "text-zinc-900",
-                faint: "text-zinc-500",
-                button: "bg-zinc-200",
-                line: "bg-zinc-300",
-            }
-        }
-    }
-}
+/// The colors are those of whatever appearance there is.
+pub const LOOK: Look = Look {
+    bar: "bg-surface",
+    card: "bg-raised border border-line",
+    text: "text-fg",
+    faint: "text-fg-muted",
+    button: "bg-control",
+    line: "bg-line",
+};
 
 pub fn quote(value: &str) -> String {
     let mut quoted = Vec::new();
@@ -382,7 +368,7 @@ fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Lo
         let _ = writeln!(
             column,
             "+view progress-{number} class=\"h-1 mt-1 rounded overflow-hidden {}\" {{
-                +view done-{number} class=\"h-1 bg-blue-500\" width=\"{}%\" }}",
+                +view done-{number} class=\"h-1 bg-accent\" width=\"{}%\" }}",
             look.line,
             progress.clamp(0.0, 100.0)
         );

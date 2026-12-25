@@ -7,18 +7,17 @@
 mod make;
 
 use std::collections::{HashMap, VecDeque};
-use std::io::{self, Read, Write};
+use std::io::{self, Write};
 use std::path::PathBuf;
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Condvar, Mutex};
 
-use byo::parser::parse;
 use byo::protocol::RequestKind;
-use byo::scanner::{Handler, Scanner};
 use byo::{Command, Prop};
-use byo_icons::icons::Picture;
-use byo_icons::out::{Image, SharedOut, val};
-use byo_icons::types;
+use byo_kit::icons::Picture;
+use byo_kit::out::{Image, SharedOut, val};
+use byo_kit::props::get;
+use byo_kit::types;
 
 /// So much of a text is shown.
 const TEXT_LENGTH: u64 = 16 * 1024;
@@ -86,13 +85,6 @@ struct Previews {
     queue: Queue,
     shown: HashMap<String, Shown>,
     next: u64,
-}
-
-fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
-    props.iter().find_map(|p| match p {
-        Prop::Value { key, value } if key == name => Some(value.as_ref()),
-        _ => None,
-    })
 }
 
 fn make(job: &Job) -> Option<Made> {
@@ -304,7 +296,7 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
             em.upsert_with("view", &id, &[val("class", "w-full h-full")], |em| {
                 let class = [val("class", "w-full h-full")];
                 em.upsert_with("scroll-view", &format!("{id}-scroll"), &class, |em| {
-                    let class = "text-xs font-mono text-zinc-300 p-2";
+                    let class = "text-xs font-mono text-fg p-2";
                     let props = [val("content", &**text), val("class", class)];
                     em.upsert("text", &format!("{id}-text"), &props)
                 })
@@ -317,7 +309,7 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
                     em.slot_push("_")?;
                     em.pop()
                 })?;
-                let class = "text-xs text-center text-zinc-400";
+                let class = "text-xs text-center text-fg-muted";
                 let props = [val("content", &**facts), val("class", class)];
                 em.upsert("text", &format!("{id}-facts"), &props)
             })
@@ -345,39 +337,6 @@ fn work(queue: &Queue, sender: &Sender<Input>) {
     }
 }
 
-struct Commands(Sender<Input>);
-
-impl Handler for Commands {
-    fn on_byo(&mut self, payload: &[u8]) {
-        let commands = std::str::from_utf8(payload)
-            .map_err(|e| e.to_string())
-            .and_then(|p| parse(p).map_err(|e| e.to_string()));
-        match commands {
-            // Nobody listens any more if everything ends.
-            Ok(commands) => drop(self.0.send(Input::Commands(commands))),
-            Err(e) => tracing::warn!("can't parse: {e}"),
-        }
-    }
-}
-
-fn read(sender: Sender<Input>) {
-    let mut scanner = Scanner::new();
-    let mut commands = Commands(sender.clone());
-    let mut buffer = vec![0; 65536];
-    loop {
-        match io::stdin().read(&mut buffer) {
-            Ok(0) => break,
-            Ok(count) => scanner.feed(&buffer[..count], &mut commands),
-            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-            Err(e) => {
-                tracing::error!("can't read stdin: {e}");
-                break;
-            }
-        }
-    }
-    let _ = sender.send(Input::End);
-}
-
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
@@ -396,7 +355,11 @@ fn main() {
     previews
         .out
         .batch(|em| em.claim_many(&["thumbnail", "file-preview"]));
-    std::thread::spawn(move || read(sender));
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        let _ = sender.send(Input::End);
+    });
     for input in inputs {
         match input {
             Input::Commands(commands) => {

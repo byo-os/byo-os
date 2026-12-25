@@ -5,7 +5,7 @@ edition.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-icons.workspace = true
+byo-kit.workspace = true
 futures-util = { version = "0.3", default-features = false }
 serde = "1"
 tokio.workspace = true

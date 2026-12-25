@@ -26,10 +26,10 @@ def button(name, label):
 
 send(f"""
 +app-window main title="Files" width=900 height=560 min-width=560 min-height=300 {{
-  +view body class="w-full h-full flex-col bg-zinc-900 rounded-b-xl overflow-clip" {{
+  +view body class="w-full h-full flex-col bg-surface rounded-b-xl overflow-clip" {{
     {browser()}
-    +view foot class="flex-row items-center gap-1 px-3 py-1 shrink-0 border-t border-zinc-800" {{
-      +view status-box class="flex-1 min-w-0 overflow-clip" {{ +text status content="" class="text-xs text-zinc-400 whitespace-nowrap" }}
+    +view foot class="flex-row items-center gap-1 px-3 py-1 shrink-0 border-t border-line-faint" {{
+      +view status-box class="flex-1 min-w-0 overflow-clip" {{ +text status content="" class="text-xs text-fg-muted whitespace-nowrap" }}
       {button("open", "Open…")} {button("save", "Save…")} {button("folder", "Folder…")}
     }}
   }}

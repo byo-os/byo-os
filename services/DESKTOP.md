@@ -27,6 +27,8 @@ What is here applies to all of them:
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
+| `application`                 | [Installed apps](apps/APPS.md)          | `*.desktop` files   |
+| `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
 
 There is no type for these, as they exist already:
 
@@ -129,8 +131,9 @@ panel can show that of the window that is active, or the window daemon in its fr
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 
-Whoever has the settings makes this object. Programs that draw something observe it. If there
-are several, the one that was made last counts.
+Whoever has the settings makes this object. If there are several, the one that was made last
+counts. The compositor has [colors that follow it](../system/compositor/THEME.md), so programs
+that use those don't have to do anything. Others can observe it.
 
 ## Media players
 

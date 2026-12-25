@@ -15,6 +15,7 @@ use crate::components::*;
 use crate::events::drag::{self, DragProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat::{SeatInput, SeatMember, Seats};
+use crate::events::shortcut::ShortcutProps;
 use crate::frame::FrameRequests;
 use crate::id_map::IdMap;
 use crate::idle::{Idle, Wish};
@@ -30,6 +31,7 @@ use crate::render::window::WindowRender;
 use crate::screenshot::{ScreenshotRequest, ScreenshotRequests};
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::tailwind::class_order;
+use crate::style::theme::{AppearanceProps, Made};
 use crate::transition::state::ActiveTransitions;
 use crate::tree::{self, ByoNode};
 use crate::tty::TtyState;
@@ -455,6 +457,8 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
             set_component::<SeatMember>(world, entity, props, replace);
         }
         "drag" => set_component::<DragProps>(world, entity, props, replace),
+        "appearance" => set_component::<AppearanceProps>(world, entity, props, replace),
+        "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
         _ => {}
     }
 }
@@ -560,6 +564,16 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
             world.entity_mut(entity).insert(SeatMember::default());
         }
         "seat" => {}
+        "appearance" | "shortcut" => {
+            let mut all = world.query::<&Made>();
+            let last = all.iter(world).map(|m| m.0).max().unwrap_or(0);
+            let mut entity = world.entity_mut(entity);
+            entity.insert(Made(last + 1));
+            match kind {
+                "appearance" => entity.insert(AppearanceProps::default()),
+                _ => entity.insert(ShortcutProps::default()),
+            };
+        }
         "drag" => {
             world.entity_mut(entity).insert(drag::parts());
         }

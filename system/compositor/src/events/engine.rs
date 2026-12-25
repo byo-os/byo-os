@@ -81,7 +81,7 @@ impl Button {
 }
 
 /// Modifier key state at the time of the event.
-#[derive(Debug, Clone, Copy, Default)]
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
 pub struct Modifiers {
     pub shift: bool,
     pub ctrl: bool,

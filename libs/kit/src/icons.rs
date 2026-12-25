@@ -386,7 +386,7 @@ mod tests {
 
     #[test]
     fn icons_by_name() {
-        let root = std::env::temp_dir().join(format!("byo-icons-{}", std::process::id()));
+        let root = std::env::temp_dir().join(format!("byo-kit-{}", std::process::id()));
         let svg = |color| {
             format!(
                 "<svg xmlns='http://www.w3.org/2000/svg' width='8' height='4'>\

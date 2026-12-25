@@ -5,7 +5,7 @@ edition.workspace = true
 
 [dependencies]
 byo.workspace = true
-byo-icons.workspace = true
+byo-kit.workspace = true
 jiff = "0.2"
 notify = "8"
 tracing.workspace = true

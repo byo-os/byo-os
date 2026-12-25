@@ -3,11 +3,13 @@
 use std::path::{Path, PathBuf};
 
 use byo::Prop;
-use byo_icons::out::{flag, val};
+use byo_kit::out::{flag, val};
 
 use crate::folder::Folders;
-use crate::page::{Page, flag_if};
-use crate::view::{Settings, Told, View, focus, get, has, join_paths, patterns};
+use crate::page::Page;
+use crate::view::{Settings, Told, View, join_paths, patterns};
+use byo_kit::page::flag_if;
+use byo_kit::props::{get, has};
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Mode {
@@ -132,29 +134,29 @@ impl Dialog {
 
     fn focus(&mut self, seat: &str, page: &mut Page) {
         match (&self.question, self.mode) {
-            (Some(Question::NewFolder), _) => focus(&self.id("foot-folder-name"), seat, page),
-            (_, Mode::Save) => focus(&self.id("foot-name"), seat, page),
+            (Some(Question::NewFolder), _) => page.focus(&self.id("foot-folder-name"), seat),
+            (_, Mode::Save) => page.focus(&self.id("foot-name"), seat),
             _ => self.view.focus(seat, page),
         }
     }
 
     fn draw_outer(&self, page: &mut Page) {
         let corners = if self.has_corners { "rounded-b-xl" } else { "" };
-        let class = format!("w-full h-full flex-col bg-zinc-900 overflow-clip {corners}");
+        let class = format!("w-full h-full flex-col bg-surface overflow-clip {corners}");
         let props = [val("class", class), val("events", "keydown")];
         page.put("view", &self.id("outer"), &props);
     }
 
     fn draw_foot(&self, page: &mut Page) {
         let id = |part: &str| self.id(&format!("foot-{part}"));
-        let class = "flex-col shrink-0 border-t border-zinc-800 p-3 gap-2";
+        let class = "flex-col shrink-0 border-t border-line-faint p-3 gap-2";
         page.view(&id("all"), class, |page| {
             if let Some(question) = &self.question {
                 self.draw_question(question, page);
             }
             page.view(&id("row"), "flex-row items-center gap-2", |page| {
                 if self.mode == Mode::Save {
-                    page.text(&id("label"), "Name", "text-sm text-zinc-400");
+                    page.text(&id("label"), "Name", "text-sm text-fg-muted");
                     page.view(&id("name-box"), "flex-1", |page| {
                         let field = [
                             val("value", &*self.name),
@@ -167,11 +169,11 @@ impl Dialog {
                     let count = self.view.selected().len();
                     let text = match (count, self.view.single()) {
                         (0, _) => String::new(),
-                        (_, Some(one)) => crate::page::shorten(&one.name, 40),
+                        (_, Some(one)) => byo_kit::page::shorten(&one.name, 40),
                         (n, _) => format!("{n} selected"),
                     };
                     page.view(&id("space"), "flex-1 min-w-0 overflow-clip", |page| {
-                        let class = "text-sm text-zinc-400 whitespace-nowrap";
+                        let class = "text-sm text-fg-muted whitespace-nowrap";
                         page.text(&id("count"), &text, class);
                     });
                 }
@@ -196,9 +198,9 @@ impl Dialog {
 
     fn draw_question(&self, question: &Question, page: &mut Page) {
         let id = |part: &str| self.id(&format!("foot-{part}"));
-        let class = "flex-row items-center gap-2 p-2 rounded-lg bg-zinc-800";
+        let class = "flex-row items-center gap-2 p-2 rounded-lg bg-raised border border-line";
         page.view(&id("ask"), class, |page| {
-            let class = "text-sm text-zinc-200";
+            let class = "text-sm text-fg";
             let space = "flex-1 min-w-0 overflow-clip";
             match question {
                 Question::Replace(name) => {

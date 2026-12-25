@@ -3,16 +3,15 @@
 use std::collections::HashMap;
 
 use byo::Prop;
-use byo::emitter::Emitter;
-use byo_icons::icons;
-use byo_icons::out::{Image, SharedOut, flag, val};
-use byo_icons::types;
+use byo_kit::icons;
+use byo_kit::out::{Image, SharedOut, val};
+use byo_kit::types;
 
 use crate::folder::Entry;
 
 /// Icons of files, by the first of their names and by size.
 pub struct Icons {
-    out: SharedOut,
+    pub out: SharedOut,
     known: HashMap<(String, u32), Image>,
     /// Folders with a meaning.
     special: HashMap<std::path::PathBuf, &'static str>,
@@ -56,91 +55,17 @@ impl Icons {
     }
 }
 
-pub struct Page<'a> {
-    pub commands: Vec<u8>,
-    pub icons: &'a mut Icons,
+pub type Page<'a> = byo_kit::page::Page<&'a mut Icons>;
+
+/// What only pages with files have.
+pub trait Files {
+    fn icon(&mut self, id: &str, entry: &Entry, size: u32);
+    fn preview(&mut self, id: &str, entry: &Entry, class: &str);
 }
 
-impl<'a> Page<'a> {
-    pub fn new(icons: &'a mut Icons) -> Self {
-        let commands = Vec::new();
-        Self { commands, icons }
-    }
-
-    pub fn send(self) {
-        if !self.commands.is_empty() {
-            self.icons.out.lock().send(&self.commands);
-        }
-    }
-
-    /// Writing to memory doesn't fail.
-    pub fn write(&mut self, f: impl FnOnce(&mut Emitter<&mut Vec<u8>>) -> std::io::Result<()>) {
-        f(&mut Emitter::new(&mut self.commands)).expect("there is memory");
-    }
-
-    fn inside(&mut self, f: impl FnOnce(&mut Self)) {
-        self.commands.extend(b" {");
-        f(self);
-        self.commands.extend(b"\n}");
-    }
-
-    pub fn put(&mut self, kind: &str, id: &str, props: &[Prop]) {
-        self.write(|em| em.upsert(kind, id, props));
-    }
-
-    pub fn put_with(
-        &mut self,
-        kind: &str,
-        id: &str,
-        props: &[Prop],
-        children: impl FnOnce(&mut Self),
-    ) {
-        self.put(kind, id, props);
-        self.inside(children);
-    }
-
-    pub fn patch(&mut self, kind: &str, id: &str, props: &[Prop]) {
-        self.write(|em| em.patch(kind, id, props));
-    }
-
-    pub fn patch_with(&mut self, kind: &str, id: &str, children: impl FnOnce(&mut Self)) {
-        self.patch(kind, id, &[]);
-        self.inside(children);
-    }
-
-    pub fn remove(&mut self, kind: &str, id: &str) {
-        self.write(|em| em.destroy(kind, id));
-    }
-
-    pub fn message(&mut self, kind: &str, target: &str, props: &[Prop]) {
-        self.write(|em| em.message(kind, target, props));
-    }
-
-    pub fn view(&mut self, id: &str, class: &str, children: impl FnOnce(&mut Self)) {
-        self.put_with("view", id, &[val("class", class)], children);
-    }
-
-    /// Something that does something if it is pressed.
-    pub fn press(&mut self, id: &str, class: &str, children: impl FnOnce(&mut Self)) {
-        let props = [
-            val("class", class),
-            val("events", "pointerdown"),
-            val("cursor", "pointer"),
-        ];
-        self.put_with("view", id, &props, children);
-    }
-
-    pub fn text(&mut self, id: &str, content: &str, class: &str) {
-        // Names can have anything in them.
-        let content: String = content
-            .chars()
-            .map(|c| if c.is_control() { '\u{fffd}' } else { c })
-            .collect();
-        self.put("text", id, &[val("content", content), val("class", class)]);
-    }
-
+impl Files for Page<'_> {
     /// The icon of a file, or a picture of what is in it if it is large enough.
-    pub fn icon(&mut self, id: &str, entry: &Entry, size: u32) {
+    fn icon(&mut self, id: &str, entry: &Entry, size: u32) {
         let icon = self.icons.of(entry, size);
         let size_of = |mut props: Vec<Prop>| {
             props.push(val("width", size.to_string()));
@@ -166,7 +91,7 @@ impl<'a> Page<'a> {
     }
 
     /// Everything that there is to say about a file.
-    pub fn preview(&mut self, id: &str, entry: &Entry, class: &str) {
+    fn preview(&mut self, id: &str, entry: &Entry, class: &str) {
         let props = [
             val("path", entry.path.to_string_lossy()),
             val("type", entry.kind),
@@ -179,27 +104,8 @@ impl<'a> Page<'a> {
                 let icon = page.icons.of(entry, 64);
                 let size = [val("width", "64"), val("height", "64"), icon];
                 page.put("view", &format!("{id}-icon"), &size);
-                page.text(&format!("{id}-name"), &entry.name, "text-sm text-zinc-200");
+                page.text(&format!("{id}-name"), &entry.name, "text-sm text-fg");
             });
         });
     }
-}
-
-/// For flags that depend on something.
-pub fn flag_if(props: &mut Vec<Prop>, name: &str, is_set: bool) {
-    if is_set {
-        props.push(flag(name));
-    }
-}
-
-/// Without the middle, if it is too long. The end often says more than what comes before.
-pub fn shorten(name: &str, most: usize) -> String {
-    let count = name.chars().count();
-    if count <= most {
-        return name.to_owned();
-    }
-    let end = most / 3;
-    let start: String = name.chars().take(most - end - 1).collect();
-    let end: String = name.chars().skip(count - end).collect();
-    format!("{}…{end}", start.trim_end())
 }

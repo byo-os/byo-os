@@ -17,7 +17,7 @@ use byo::scanner::{Handler, Scanner};
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
 
-use draw::{Look, Part};
+use draw::{LOOK, Part};
 
 /// How long notifications are shown that don't say it.
 const TIMEOUT: Duration = Duration::from_secs(6);
@@ -369,8 +369,7 @@ impl<W: Write> Panel<W> {
 
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
-        let look = Look::new(self.is_dark);
-        let new = draw::all(self, &look);
+        let new = draw::all(self, &LOOK);
         let mut commands = String::new();
         for (place, parts) in &new {
             let old = self.drawn.iter().find(|(p, _)| p == place);

@@ -127,8 +127,8 @@ fn compositions_are_not_content() {
     for (part, text) in [("t0", "a"), ("t1", "x"), ("t2", "yz"), ("t3", "b")] {
         has(&out, &format!("+text app_-f-{part} content={text}"));
     }
-    has(&out, "border-zinc-400");
-    has(&out, "border-blue-400");
+    has(&out, "border-fg-muted");
+    has(&out, "border-accent");
     has_not(&out, "border-amber-400");
     let caret = out.find("+view app_-f-caret_c_s").unwrap();
     assert!(out.find("content=x").unwrap() < caret && caret < out.find("content=yz").unwrap());
@@ -167,8 +167,8 @@ fn everyone_has_a_caret() {
     has(&out, "bg-pink-400");
     let out = t.send(&format!("!blur 0 {ROOT} seat=d:s"));
     has(&out, "-view app_-f-caret_d_s");
-    has(&out, "border-blue-500");
-    has(&t.event("blur", ""), "border-zinc-600");
+    has(&out, "border-accent");
+    has(&t.event("blur", ""), "border-line");
 }
 
 #[test]

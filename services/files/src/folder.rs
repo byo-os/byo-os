@@ -8,7 +8,7 @@ use std::rc::Rc;
 use std::sync::mpsc::Sender;
 use std::time::{Duration, SystemTime};
 
-use byo_icons::types::{self, FOLDER};
+use byo_kit::types::{self, FOLDER};
 use notify::{RecursiveMode, Watcher};
 
 use crate::Input;

@@ -10,20 +10,19 @@ mod page;
 mod view;
 
 use std::collections::HashMap;
-use std::io::{self, Read};
+use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, Sender};
 
-use byo::parser::parse;
 use byo::protocol::RequestKind;
-use byo::scanner::{Handler, Scanner};
 use byo::{Command, Prop};
-use byo_icons::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, val};
 
 use crate::dialog::{Dialog, End, new_folder};
 use crate::folder::{Entry, Folders};
 use crate::page::{Icons, Page};
-use crate::view::{Settings, Told, View, get, has, join_paths};
+use crate::view::{Settings, Told, View, join_paths};
+use byo_kit::props::{get, has};
 
 /// What the main loop waits for.
 enum Input {
@@ -128,7 +127,7 @@ impl Files {
                 }
                 Object::Icon => {}
             }
-            page.send();
+            page.send(&self.out);
         }
         for id in told {
             self.tell(&id, vec![Told::Selected]);
@@ -237,13 +236,13 @@ impl Files {
             Some(Object::View(view)) => {
                 let mut told = Vec::new();
                 let handled = view.event(kind, part, props, folders, &mut page, &mut told);
-                page.send();
+                page.send(&self.out);
                 self.tell(&object, told);
                 handled
             }
             Some(Object::Dialog(dialog)) => {
                 let (handled, end) = dialog.event(kind, part, props, folders, &mut page);
-                page.send();
+                page.send(&self.out);
                 match end {
                     Some(End::Chosen(props)) => self.emit("select", &object, &props),
                     Some(End::Closed) => self.emit("close", &object, &[]),
@@ -287,7 +286,7 @@ impl Files {
             }
             _ => Vec::new(),
         };
-        page.send();
+        page.send(&self.out);
         self.tell(id, told);
     }
 
@@ -328,9 +327,9 @@ fn draw_icon(id: &str, props: &[Prop], page: &mut Page) {
         (None, Some(entry)) => page.icons.of(&entry, size),
         (kind, _) => {
             let name = path.as_deref().and_then(|p| p.file_name()?.to_str());
-            let by_name = || name.and_then(byo_icons::types::by_name);
+            let by_name = || name.and_then(byo_kit::types::by_name);
             let kind = kind.or_else(by_name).unwrap_or("application/octet-stream");
-            page.icons.named(&byo_icons::types::icons_of(kind), size)
+            page.icons.named(&byo_kit::types::icons_of(kind), size)
         }
     };
     let class = format!("shrink-0 {}", get(props, "class").unwrap_or_default());
@@ -340,41 +339,8 @@ fn draw_icon(id: &str, props: &[Prop], page: &mut Page) {
         val("class", class),
         icon,
     ];
-    page::flag_if(&mut all, "hidden", has(props, "hidden"));
+    byo_kit::page::flag_if(&mut all, "hidden", has(props, "hidden"));
     page.put("view", id, &all);
-}
-
-struct Commands(Sender<Input>);
-
-impl Handler for Commands {
-    fn on_byo(&mut self, payload: &[u8]) {
-        let commands = std::str::from_utf8(payload)
-            .map_err(|e| e.to_string())
-            .and_then(|p| parse(p).map_err(|e| e.to_string()));
-        match commands {
-            // Nobody listens any more if everything ends.
-            Ok(commands) => drop(self.0.send(Input::Commands(commands))),
-            Err(e) => tracing::warn!("can't parse: {e}"),
-        }
-    }
-}
-
-fn read(sender: Sender<Input>) {
-    let mut scanner = Scanner::new();
-    let mut commands = Commands(sender.clone());
-    let mut buffer = vec![0; 65536];
-    loop {
-        match io::stdin().read(&mut buffer) {
-            Ok(0) => break,
-            Ok(count) => scanner.feed(&buffer[..count], &mut commands),
-            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
-            Err(e) => {
-                tracing::error!("can't read stdin: {e}");
-                break;
-            }
-        }
-    }
-    let _ = sender.send(Input::End);
 }
 
 fn main() {
@@ -382,7 +348,11 @@ fn main() {
     let (sender, inputs) = mpsc::channel();
     let mut files = Files::new(SharedOut::new(io::stdout()), sender.clone());
     files.start();
-    std::thread::spawn(move || read(sender));
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        let _ = sender.send(Input::End);
+    });
     for input in inputs {
         if matches!(input, Input::End) {
             break;

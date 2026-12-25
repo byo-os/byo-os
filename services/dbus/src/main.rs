@@ -19,7 +19,7 @@ use tokio::sync::mpsc;
 use zbus::Connection;
 use zbus::fdo::{RequestNameFlags, RequestNameReply};
 
-use byo_icons::out::SharedOut;
+use byo_kit::out::SharedOut;
 use files::Files;
 use notifications::Notifications;
 use players::Players;

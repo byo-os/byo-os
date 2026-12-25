@@ -2,7 +2,9 @@ use std::path::Path;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
-use byo_icons::out::test_out;
+use byo_kit::out::test_out;
+
+use byo::parser::parse;
 
 use super::*;
 

@@ -20,29 +20,29 @@ struct ButtonStyle {
 fn button_style(variant: &str) -> ButtonStyle {
     match variant {
         "primary" => ButtonStyle {
-            base_bg: "bg-blue-500",
-            hover_bg: "bg-blue-400",
-            pressed_bg: "bg-blue-600",
-            text_color: "text-white",
+            base_bg: "bg-accent",
+            hover_bg: "bg-accent-hover",
+            pressed_bg: "bg-accent-pressed",
+            text_color: "text-on-accent",
         },
         "danger" => ButtonStyle {
-            base_bg: "bg-red-500",
-            hover_bg: "bg-red-400",
-            pressed_bg: "bg-red-600",
-            text_color: "text-white",
+            base_bg: "bg-danger",
+            hover_bg: "bg-danger-hover",
+            pressed_bg: "bg-danger-pressed",
+            text_color: "text-on-danger",
         },
         "ghost" => ButtonStyle {
             base_bg: "bg-transparent",
-            hover_bg: "bg-zinc-800",
-            pressed_bg: "bg-zinc-700",
-            text_color: "text-zinc-300",
+            hover_bg: "bg-hover",
+            pressed_bg: "bg-control",
+            text_color: "text-fg",
         },
         // "default" and anything else
         _ => ButtonStyle {
-            base_bg: "bg-zinc-700",
-            hover_bg: "bg-zinc-600",
-            pressed_bg: "bg-zinc-800",
-            text_color: "text-white",
+            base_bg: "bg-control",
+            hover_bg: "bg-control-hover",
+            pressed_bg: "bg-control-pressed",
+            text_color: "text-fg",
         },
     }
 }
@@ -129,18 +129,18 @@ fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
 
     if checked {
         if disabled {
-            class.push_str(" bg-blue-500 border-blue-500 opacity-50");
+            class.push_str(" bg-accent border-accent opacity-50");
         } else if hover {
-            class.push_str(" bg-blue-400 border-blue-400");
+            class.push_str(" bg-accent-hover border-accent-hover");
         } else {
-            class.push_str(" bg-blue-500 border-blue-500");
+            class.push_str(" bg-accent border-accent");
         }
     } else if disabled {
-        class.push_str(" border-zinc-500 opacity-50");
+        class.push_str(" border-line-strong opacity-50");
     } else if hover {
-        class.push_str(" border-zinc-400");
+        class.push_str(" border-fg-muted");
     } else {
-        class.push_str(" border-zinc-500");
+        class.push_str(" border-line-strong");
     }
 
     class
@@ -161,14 +161,14 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     let check_content = if checked { "\u{2713}" } else { "" };
 
     let check_class = if state.disabled {
-        "text-white/40 text-xs font-bold"
+        "text-on-accent/40 text-xs font-bold"
     } else {
-        "text-white text-xs font-bold"
+        "text-on-accent text-xs font-bold"
     };
     let label_class = if state.disabled {
-        "text-sm text-white/40"
+        "text-sm text-fg/40"
     } else {
-        "text-sm text-white"
+        "text-sm text-fg"
     };
 
     byo_write!(em,
@@ -199,24 +199,24 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     }
 
     let fill_bg = if state.disabled {
-        "bg-blue-500"
+        "bg-accent"
     } else if state.pressed() || state.hover() {
-        "bg-blue-400"
+        "bg-accent-hover"
     } else {
-        "bg-blue-500"
+        "bg-accent"
     };
 
     let value_display = format_value(value, state.slider_step());
 
     let label_class = if state.disabled {
-        "text-sm text-zinc-400/40"
+        "text-sm text-fg-muted/40"
     } else {
-        "text-sm text-zinc-400"
+        "text-sm text-fg-muted"
     };
     let value_class = if state.disabled {
-        "text-sm text-white/40"
+        "text-sm text-fg/40"
     } else {
-        "text-sm text-white"
+        "text-sm text-fg"
     };
 
     byo_write!(em,
@@ -225,7 +225,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
             }
-            +view {format!("{id}-track")} class="h-2 rounded-full bg-zinc-700"
+            +view {format!("{id}-track")} class="h-2 rounded-full bg-control"
                 if !state.disabled {
                     events="pointerdown,pointermove,pointerup"
                     pointer-events=auto
@@ -284,9 +284,9 @@ pub fn patch_slider_state<W: io::Write>(
     let pct = state.slider_pct();
 
     let fill_bg = if state.pressed() || state.hover() {
-        "bg-blue-400"
+        "bg-accent-hover"
     } else {
-        "bg-blue-500"
+        "bg-accent"
     };
 
     let value_display = format_value(value, state.slider_step());
@@ -393,32 +393,32 @@ fn scrollbar_thumb_bg(state: &ControlState, style: &str) -> &'static str {
         ..
     } = &state.kind_state
     else {
-        return "bg-white/0";
+        return "bg-fg/0";
     };
     // There is nothing to scroll.
     if content_size <= viewport_size {
-        return "bg-white/0";
+        return "bg-fg/0";
     }
     match style {
         "classic" => {
             if *thumb_pressed {
-                "bg-white/60"
+                "bg-fg/60"
             } else if *thumb_hover {
-                "bg-white/50"
+                "bg-fg/50"
             } else {
-                "bg-white/30"
+                "bg-fg/30"
             }
         }
         _ => {
             // Modern: color-alpha encodes fade visibility
             if !*fade_visible {
-                "bg-white/0"
+                "bg-fg/0"
             } else if *thumb_pressed {
-                "bg-white/60"
+                "bg-fg/60"
             } else if *thumb_hover || *track_hover {
-                "bg-white/50"
+                "bg-fg/50"
             } else {
-                "bg-white/30"
+                "bg-fg/30"
             }
         }
     }
@@ -519,7 +519,7 @@ fn scrollbar_classes_v(style: &str, hovered: bool, thumb_bg: &str) -> (String, S
     match style {
         "classic" => {
             let root = "absolute right-0 top-0 bottom-0 w-4 pointer-events-none".to_string();
-            let track = "w-full h-full rounded-full bg-zinc-800/50".to_string();
+            let track = "w-full h-full rounded-full bg-raised/50".to_string();
             let thumb =
                 format!("absolute w-full rounded-full {thumb_bg} transition-colors duration-100");
             (root, track, thumb)
@@ -534,7 +534,7 @@ fn scrollbar_classes_v(style: &str, hovered: bool, thumb_bg: &str) -> (String, S
             } else {
                 MODERN_TRACK_THIN_CLASS
             };
-            let track_bg = if hovered { " bg-zinc-800/50" } else { "" };
+            let track_bg = if hovered { " bg-raised/50" } else { "" };
             let track = format!("absolute right-0 top-0 bottom-0 {track_w} rounded-full{track_bg}");
             let thumb =
                 format!("absolute w-full rounded-full {thumb_bg} transition-colors duration-300");
@@ -548,7 +548,7 @@ fn scrollbar_classes_h(style: &str, hovered: bool, thumb_bg: &str) -> (String, S
     match style {
         "classic" => {
             let root = "absolute bottom-0 left-0 right-0 h-4 pointer-events-none".to_string();
-            let track = "h-full w-full rounded-full bg-zinc-800/50".to_string();
+            let track = "h-full w-full rounded-full bg-raised/50".to_string();
             let thumb =
                 format!("absolute h-full rounded-full {thumb_bg} transition-colors duration-100");
             (root, track, thumb)
@@ -563,7 +563,7 @@ fn scrollbar_classes_h(style: &str, hovered: bool, thumb_bg: &str) -> (String, S
             } else {
                 MODERN_TRACK_THIN_CLASS_H
             };
-            let track_bg = if hovered { " bg-zinc-800/50" } else { "" };
+            let track_bg = if hovered { " bg-raised/50" } else { "" };
             let track =
                 format!("absolute bottom-0 left-0 right-0 {track_h} rounded-full{track_bg}");
             let thumb =
@@ -764,7 +764,7 @@ mod tests {
         let out = expand_to_string(|em| expand_button(em, &state));
         assert!(out.contains("+view app_-save-root"));
         assert!(out.contains("+text app_-save-label content=Save"));
-        assert!(out.contains("bg-zinc-700"));
+        assert!(out.contains("bg-control"));
         assert!(out.contains("events="));
         assert!(out.contains("pointer-events=auto"));
     }
@@ -774,8 +774,8 @@ mod tests {
         let props = make_props(&[("label", "Save"), ("variant", "primary")]);
         let state = ControlState::new(ControlKind::Button, "app:save", &props);
         let out = expand_to_string(|em| expand_button(em, &state));
-        assert!(out.contains("bg-blue-500"));
-        assert!(out.contains("text-white"));
+        assert!(out.contains("bg-accent"));
+        assert!(out.contains("text-on-accent"));
     }
 
     #[test]
@@ -796,7 +796,7 @@ mod tests {
         assert!(out.contains("+view app_-agree-box"));
         assert!(out.contains("+text app_-agree-check content=\"\""));
         assert!(out.contains("+text app_-agree-label content=Agree"));
-        assert!(out.contains("border-zinc-500"));
+        assert!(out.contains("border-line-strong"));
     }
 
     #[test]
@@ -804,7 +804,7 @@ mod tests {
         let props = make_props(&[("label", "Agree"), ("checked", "true")]);
         let state = ControlState::new(ControlKind::Checkbox, "app:agree", &props);
         let out = expand_to_string(|em| expand_checkbox(em, &state));
-        assert!(out.contains("bg-blue-500"));
+        assert!(out.contains("bg-accent"));
         assert!(out.contains("\u{2713}"));
     }
 
@@ -1014,7 +1014,7 @@ mod tests {
         let state = ControlState::new(ControlKind::Scrollbar, "controls:sb", &props);
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         assert!(out.contains("w-4")); // classic: wider
-        assert!(out.contains("bg-zinc-800/50")); // classic: visible track bg
+        assert!(out.contains("bg-raised/50")); // classic: visible track bg
     }
 
     #[test]
@@ -1045,7 +1045,7 @@ mod tests {
         let out = expand_to_string(|em| expand_scrollbar(em, &state));
         // Both root and track are w-4 when hovered
         assert!(out.contains("w-4"));
-        assert!(out.contains("bg-zinc-800/50")); // track bg visible on hover
+        assert!(out.contains("bg-raised/50")); // track bg visible on hover
     }
 
     #[test]

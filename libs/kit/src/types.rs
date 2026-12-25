@@ -97,7 +97,7 @@ fn database() -> &'static Database {
 }
 
 /// Where programs put data for others, the most important last.
-pub(crate) fn data_folders() -> Vec<PathBuf> {
+pub fn data_folders() -> Vec<PathBuf> {
     let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
     let home = var("HOME").unwrap_or_default();
     let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
@@ -214,6 +214,37 @@ pub fn is_text(start: &[u8]) -> bool {
     };
     let is_control = |b: &u8| *b < 32 && !matches!(b, b'\t' | b'\n' | b'\r' | 0x0c | 0x1b);
     is_valid && !start.iter().any(is_control)
+}
+
+/// A type and those that it is one of, such as `text/plain` for the source of a program.
+pub fn with_parents(kind: &str) -> Vec<String> {
+    static PARENTS: OnceLock<HashMap<String, Vec<String>>> = OnceLock::new();
+    let parents = PARENTS.get_or_init(|| {
+        let mut parents: HashMap<String, Vec<String>> = HashMap::new();
+        for root in data_folders() {
+            let lines = std::fs::read_to_string(root.join("mime/subclasses")).unwrap_or_default();
+            for (kind, parent) in lines.lines().filter_map(|l| l.split_once(' ')) {
+                let all = parents.entry(kind.to_owned()).or_default();
+                all.push(parent.to_owned());
+            }
+        }
+        parents
+    });
+    let mut all = vec![kind.to_owned()];
+    let mut at = 0;
+    while let Some(kind) = all.get(at) {
+        let more = parents.get(kind).cloned().unwrap_or_default();
+        for parent in more {
+            if !all.contains(&parent) {
+                all.push(parent);
+            }
+        }
+        at += 1;
+    }
+    if kind.starts_with("text/") && !all.iter().any(|k| k == TEXT) {
+        all.push(TEXT.to_owned());
+    }
+    all
 }
 
 /// Names of icons, the most precise first.

@@ -10,8 +10,8 @@ use zbus::{Connection, MatchRule, MessageStream, OwnedVariant, Variant, fdo};
 
 use crate::notifications::number;
 use crate::{Event, prop};
-use byo_icons::icons::{self, LARGE};
-use byo_icons::out::{Image, SharedOut, clean, val};
+use byo_kit::icons::{self, LARGE};
+use byo_kit::out::{Image, SharedOut, clean, val};
 
 const PREFIX: &str = "org.mpris.MediaPlayer2";
 const PATH: &str = "/org/mpris/MediaPlayer2";

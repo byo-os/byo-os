@@ -9,8 +9,8 @@ use zbus::{Connection, OwnedVariant, Variant, interface};
 
 use crate::markup::plain;
 use crate::prop;
-use byo_icons::icons::{self, LARGE, Picture};
-use byo_icons::out::{Image, SharedOut, clean, flag, val};
+use byo_kit::icons::{self, LARGE, Picture};
+use byo_kit::out::{Image, SharedOut, clean, flag, val};
 
 pub const NAME: &str = "org.freedesktop.Notifications";
 pub const PATH: &str = "/org/freedesktop/Notifications";
@@ -342,7 +342,7 @@ impl Notifications {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use byo_icons::out::test_out;
+    use byo_kit::out::test_out;
 
     #[test]
     fn notifications_become_objects() {

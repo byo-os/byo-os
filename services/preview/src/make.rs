@@ -5,8 +5,8 @@ use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 use std::time::{Duration, Instant, SystemTime};
 
-use byo_icons::icons::{self, Picture};
-use byo_icons::types;
+use byo_kit::icons::{self, Picture};
+use byo_kit::types;
 use md5::{Digest, Md5};
 
 /// The largest picture that is read as a whole.

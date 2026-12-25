@@ -5,6 +5,7 @@ pub mod color;
 pub mod palette;
 pub mod shadow;
 pub mod tailwind;
+pub mod theme;
 
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
