@@ -163,7 +163,7 @@ pub fn derive_from_props(input: DeriveInput) -> TokenStream {
         .map(|f| {
             let ident = &f.ident;
             let wire_key = &f.wire_key;
-            quote! { #wire_key => ::byo::props::ReadProp::apply(&mut #ident, __prop), }
+            quote! { #wire_key => ::byo::props::read_prop(&mut #ident, __prop), }
         })
         .collect();
 
@@ -181,7 +181,7 @@ pub fn derive_from_props(input: DeriveInput) -> TokenStream {
         .map(|f| {
             let ident = &f.ident;
             let wire_key = &f.wire_key;
-            quote! { #wire_key => ::byo::props::ReadProp::apply(&mut self.#ident, __prop), }
+            quote! { #wire_key => ::byo::props::read_prop(&mut self.#ident, __prop), }
         })
         .collect();
 
@@ -338,13 +338,15 @@ fn derive_read_prop_enum(input: &DeriveInput) -> TokenStream {
 
     quote! {
         impl #impl_generics ::byo::props::ReadProp for #name #ty_generics #where_clause {
-            fn apply(&mut self, __prop: &::byo::Prop) {
-                if let ::byo::Prop::Value { value, .. } = __prop {
-                    match value.as_ref() {
-                        #(#match_arms)*
-                        _ => {}
-                    }
+            fn apply(&mut self, __prop: &::byo::Prop) -> bool {
+                let ::byo::Prop::Value { value, .. } = __prop else {
+                    return false;
+                };
+                match value.as_ref() {
+                    #(#match_arms)*
+                    _ => return false,
                 }
+                true
             }
         }
     }
@@ -388,8 +390,8 @@ fn derive_read_prop_newtype(input: &DeriveInput, _inner_ty: &syn::Type) -> Token
 
     quote! {
         impl #impl_generics ::byo::props::ReadProp for #name #ty_generics #where_clause {
-            fn apply(&mut self, __prop: &::byo::Prop) {
-                ::byo::props::ReadProp::apply(&mut self.0, __prop);
+            fn apply(&mut self, __prop: &::byo::Prop) -> bool {
+                ::byo::props::ReadProp::apply(&mut self.0, __prop)
             }
         }
     }

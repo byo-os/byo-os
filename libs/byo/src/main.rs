@@ -2,7 +2,6 @@ use std::io::{self, BufWriter, Read, Write};
 use std::process;
 
 use byo::emitter::{Emitter, write_props};
-use byo::lexer::{Token, tokenize};
 use byo::parser::parse;
 use byo::protocol::{APC_START, Command, PROTOCOL_ID, PragmaKind, Prop, ST};
 use byo::scanner::{Handler, Scanner};
@@ -102,17 +101,14 @@ impl Handler for RecordWriter<'_> {
         if self.err.is_some() {
             return;
         }
-        let s = match std::str::from_utf8(payload) {
-            Ok(s) => s,
+        // A bad batch only affects itself, as in the orchestrator.
+        let cmds = std::str::from_utf8(payload)
+            .map_err(|e| e.to_string())
+            .and_then(|s| parse(s).map_err(|e| e.to_string()));
+        let cmds = match cmds {
+            Ok(cmds) => cmds,
             Err(e) => {
-                self.err = Some(io::Error::new(io::ErrorKind::InvalidData, e));
-                return;
-            }
-        };
-        let cmds = match parse(s) {
-            Ok(c) => c,
-            Err(e) => {
-                self.err = Some(io::Error::new(io::ErrorKind::InvalidData, e));
+                eprintln!("byo: parse: skipped a batch: {e}");
                 return;
             }
         };
@@ -186,110 +182,43 @@ fn cmd_parse(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
 
 // -- prop ---------------------------------------------------------------------
 
-fn cmd_prop(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
-    let name = args.first().ok_or("prop: missing property name")?.as_str();
+/// Read a blob of props from stdin.
+fn read_props() -> Result<Vec<Prop>, Box<dyn std::error::Error>> {
     let mut input = String::new();
     io::stdin().read_to_string(&mut input)?;
-    let input = input.trim();
-    if input.is_empty() {
-        process::exit(1);
+    // What `byo parse` prints if there are none
+    if matches!(input.trim(), "" | "_") {
+        return Ok(Vec::new());
     }
-    let tokens = tokenize(input)?;
-    let mut i = 0;
-    while i < tokens.len() {
-        match &tokens[i].token {
-            Token::Tilde => {
-                // ~key (remove) — skip
-                i += if i + 1 < tokens.len() { 2 } else { 1 };
-            }
-            Token::Word(word) => {
-                if i + 1 < tokens.len() && matches!(tokens[i + 1].token, Token::Eq) {
-                    // key=value
-                    let is_match = *word == name;
-                    i += 2; // skip key and =
-                    if i < tokens.len() {
-                        if is_match {
-                            match &tokens[i].token {
-                                Token::Word(v) => {
-                                    println!("{v}");
-                                    return Ok(());
-                                }
-                                Token::Str(v) => {
-                                    println!("{v}");
-                                    return Ok(());
-                                }
-                                _ => {}
-                            }
-                        }
-                        i += 1; // skip value
-                    }
-                } else {
-                    // Boolean flag
-                    if *word == name {
-                        return Ok(());
-                    }
-                    i += 1;
-                }
-            }
-            _ => {
-                i += 1;
-            }
-        }
+    // Props can only be parsed as a part of a command.
+    match parse(&format!("@props props {input}"))?.as_slice() {
+        [Command::Patch { props, .. }] => Ok(props.clone()),
+        _ => Err("expected only props".into()),
     }
-    process::exit(1);
+}
+
+fn cmd_prop(args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
+    let name = args.first().ok_or("prop: missing property name")?.as_str();
+    // If there are several, the last one counts.
+    match read_props()?.iter().rfind(|p| p.key() == name) {
+        Some(Prop::Value { value, .. }) => println!("{value}"),
+        Some(Prop::Boolean { .. }) => {}
+        Some(Prop::Remove { .. }) | None => process::exit(1),
+    }
+    Ok(())
 }
 
 // -- props --------------------------------------------------------------------
 
 fn cmd_props(_args: &[String]) -> Result<(), Box<dyn std::error::Error>> {
-    let mut input = String::new();
-    io::stdin().read_to_string(&mut input)?;
-    let input = input.trim();
-    if input.is_empty() {
-        return Ok(());
-    }
-    let tokens = tokenize(input)?;
+    let props = read_props()?;
     let stdout = io::stdout();
     let mut out = BufWriter::new(stdout.lock());
-    let mut i = 0;
-    while i < tokens.len() {
-        match &tokens[i].token {
-            Token::Tilde => {
-                // ~key (remove)
-                if i + 1 < tokens.len() {
-                    if let Token::Word(key) = &tokens[i + 1].token {
-                        writeln!(out, "{key}\t\tremove")?;
-                    }
-                    i += 2;
-                } else {
-                    i += 1;
-                }
-            }
-            Token::Word(word) => {
-                if i + 1 < tokens.len() && matches!(tokens[i + 1].token, Token::Eq) {
-                    // key=value
-                    i += 2; // skip key and =
-                    if i < tokens.len() {
-                        let value = match &tokens[i].token {
-                            Token::Word(v) => *v,
-                            Token::Str(v) => v.as_ref(),
-                            _ => {
-                                i += 1;
-                                continue;
-                            }
-                        };
-                        writeln!(out, "{word}\t{value}\tvalue")?;
-                        i += 1;
-                    }
-                } else {
-                    // Boolean flag
-                    writeln!(out, "{word}\t\tflag")?;
-                    i += 1;
-                }
-            }
-            _ => {
-                i += 1;
-            }
+    for prop in &props {
+        match prop {
+            Prop::Value { key, value } => writeln!(out, "{key}\t{value}\tvalue")?,
+            Prop::Boolean { key } => writeln!(out, "{key}\t\tflag")?,
+            Prop::Remove { key } => writeln!(out, "{key}\t\tremove")?,
         }
     }
     out.flush()?;
@@ -511,7 +440,37 @@ fn serialize_body(cmds: &[Command]) -> String {
     let mut em = Emitter::new(&mut buf);
     em.commands(cmds).unwrap();
     let s = String::from_utf8(buf).unwrap();
-    s.split_whitespace().collect::<Vec<_>>().join(" ")
+    collapse_whitespace(&s)
+}
+
+/// Put commands on one line. Whitespace inside quotes is part of a value, and stays:
+/// the emitter escapes tabs and newlines there.
+fn collapse_whitespace(s: &str) -> String {
+    let mut out = String::with_capacity(s.len());
+    let mut quote = None;
+    let mut chars = s.trim().chars();
+    while let Some(c) = chars.next() {
+        match quote {
+            Some(q) => {
+                out.push(c);
+                if c == '\\' {
+                    out.extend(chars.next());
+                } else if c == q {
+                    quote = None;
+                }
+            }
+            None if c.is_whitespace() => {
+                if !out.ends_with(' ') {
+                    out.push(' ');
+                }
+            }
+            None => {
+                out.push(c);
+                quote = matches!(c, '"' | '\'').then_some(c);
+            }
+        }
+    }
+    out
 }
 
 // -- JSON output --------------------------------------------------------------

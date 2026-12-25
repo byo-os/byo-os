@@ -58,9 +58,10 @@ fn handle_transmit(
     cursor_pos: (usize, usize),
     tty_target: &str,
 ) {
-    // The start of a new upload means the previous one was given up.
+    // The start of a new upload means the previous one was given up. (Uploads that
+    // clients give up usually don't get here: the orchestrator collects the parts.)
     if let Some(pending) = &store.pending
-        && (cmd.describes_data || cmd.image_id.is_some_and(|id| id != pending.image_id))
+        && cmd.image_id.is_some_and(|id| id != pending.image_id)
     {
         warn!("upload of image id={} was never finished", pending.image_id);
         store.pending = None;

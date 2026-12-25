@@ -79,6 +79,27 @@ async fn same_local_id_maps_consistently() {
     assert_eq!(id1, id2, "same local ID should map to same global ID");
 }
 
+/// An upload that starts again replaces the one that was given up, even if it is for
+/// the same image.
+#[tokio::test]
+async fn restarted_upload_replaces_unfinished_one() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (app, mut _app_rx) = mock_process(2, "app");
+    router.add_process(compositor);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe G").await;
+
+    send_graphics(&mut router, pid(2), b"a=t,f=32,s=9,v=9,i=1,m=1;old").await;
+    send_graphics(&mut router, pid(2), b"a=t,f=32,s=1,v=1,i=1,m=1;new").await;
+    send_graphics(&mut router, pid(2), b"m=0;end").await;
+
+    let first = recv_graphics_raw(&mut compositor_rx);
+    let second = recv_graphics_raw(&mut compositor_rx);
+    assert!(first.ends_with(b";new"));
+    assert!(second.ends_with(b";end"));
+}
+
 /// Different local IDs from the same client get different global IDs.
 #[tokio::test]
 async fn different_local_ids_get_different_globals() {

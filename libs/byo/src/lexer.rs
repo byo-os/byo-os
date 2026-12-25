@@ -399,8 +399,9 @@ pub fn tokenize(input: &str) -> Result<Vec<Spanned<'_>>, ParseError> {
                 }
             }
             _ => {
-                // Bare word: consume until whitespace or special char
-                while i < bytes.len() && !is_special_or_ws(bytes[i]) {
+                // Bare word: consume until whitespace or special char.
+                // `#` only starts something at the start of a word.
+                while i < bytes.len() && (!is_special_or_ws(bytes[i]) || bytes[i] == b'#') {
                     i += 1;
                 }
                 tokens.push(Spanned {
@@ -566,6 +567,12 @@ mod tests {
     }
 
     #[test]
+    fn hash_inside_word() {
+        assert_eq!(toks("page.html#top"), vec![Token::Word("page.html#top")]);
+        assert_eq!(toks("#claim"), vec![Token::Hash, Token::Word("claim")]);
+    }
+
+    #[test]
     fn double_quoted_string_no_escapes() {
         assert_eq!(
             toks("\"hello world\""),
@@ -728,14 +735,6 @@ mod tests {
     #[test]
     fn hash_token() {
         assert_eq!(toks("#claim"), vec![Token::Hash, Token::Word("claim")]);
-    }
-
-    #[test]
-    fn hash_terminates_word() {
-        assert_eq!(
-            toks("view#claim"),
-            vec![Token::Word("view"), Token::Hash, Token::Word("claim")]
-        );
     }
 
     #[test]

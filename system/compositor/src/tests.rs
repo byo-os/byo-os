@@ -577,6 +577,18 @@ fn removed_props_are_reset() {
 }
 
 #[test]
+fn last_mention_of_a_prop_counts() {
+    let mut app = app();
+    send(&mut app, "+view v width=1 height=1");
+    send(&mut app, "@view v ~width width=5 height=9 ~height");
+    assert_eq!(get::<Node>(&app, "v").width, Val::Px(5.0));
+    assert_eq!(get::<Node>(&app, "v").height, Val::Auto);
+    // One that makes no sense leaves it to the class, not to zero.
+    send(&mut app, "@view v width=wide class=w-4");
+    assert_eq!(get::<Node>(&app, "v").width, Val::Px(16.0));
+}
+
+#[test]
 fn layer_order_survives_transitions() {
     let mut app = app();
     send(

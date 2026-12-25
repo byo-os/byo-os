@@ -53,7 +53,7 @@ while true; do
         fi
     done
 
-    printf '%s \e\\' "$CMD"
+    printf '%b \e\\' "$CMD"
 
     FRAME=$(( FRAME + 1 ))
     if [ "$ALL_DONE" = true ] && [ $FRAME -gt 200 ]; then

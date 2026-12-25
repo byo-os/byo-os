@@ -16,7 +16,20 @@ use crate::protocol::Prop;
 /// overwrite; for `Vec<T>`, each call appends.
 pub trait ReadProp: Default {
     /// Apply a single prop with a matching key to this field.
-    fn apply(&mut self, prop: &Prop);
+    ///
+    /// Returns `false` if there is no value in it that the type understands. The
+    /// prop then counts as unset: see [`read_prop`].
+    #[must_use]
+    fn apply(&mut self, prop: &Prop) -> bool;
+}
+
+/// Apply a prop to a field, which goes back to its default if the prop is removed or
+/// makes no sense. What was there before doesn't matter then, so that a patched
+/// struct is the same as one that is built from the final props.
+pub fn read_prop<T: ReadProp>(field: &mut T, prop: &Prop) {
+    if !field.apply(prop) {
+        *field = T::default();
+    }
 }
 
 /// Per-field trait: write a typed value as props.
@@ -67,26 +80,28 @@ impl<T: ToProps + ?Sized> ToProps for &T {
 // ---------------------------------------------------------------------------
 
 impl ReadProp for bool {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Boolean { .. } => *self = true,
+    fn apply(&mut self, prop: &Prop) -> bool {
+        *self = match prop {
+            Prop::Boolean { .. } => true,
             Prop::Value { value, .. } => match value.as_ref() {
-                "true" | "1" => *self = true,
-                "false" | "0" => *self = false,
-                _ => {}
+                "true" | "1" => true,
+                "false" | "0" => false,
+                _ => return false,
             },
-            Prop::Remove { .. } => *self = false,
-        }
+            Prop::Remove { .. } => return false,
+        };
+        true
     }
 }
 
 impl ReadProp for String {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => *self = value.to_string(),
-            Prop::Boolean { .. } => *self = "true".to_string(),
-            Prop::Remove { .. } => *self = String::new(),
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        *self = match prop {
+            Prop::Value { value, .. } => value.to_string(),
+            Prop::Boolean { .. } => "true".to_string(),
+            Prop::Remove { .. } => return false,
+        };
+        true
     }
 }
 
@@ -94,12 +109,11 @@ macro_rules! impl_read_prop_numeric {
     ($($ty:ty),*) => {
         $(
             impl ReadProp for $ty {
-                fn apply(&mut self, prop: &Prop) {
-                    if let Prop::Value { value, .. } = prop {
-                        if let Ok(v) = value.parse::<$ty>() {
-                            *self = v;
-                        }
-                    }
+                fn apply(&mut self, prop: &Prop) -> bool {
+                    let Prop::Value { value, .. } = prop else {
+                        return false;
+                    };
+                    value.parse().map(|v| *self = v).is_ok()
                 }
             }
         )*
@@ -111,15 +125,15 @@ impl_read_prop_numeric!(i32, u32, i64, u64);
 macro_rules! impl_read_prop_float {
     ($($ty:ty),*) => {
         $(
-            /// Infinity and NaN are ignored, like anything else that isn't a number.
+            /// Infinity and NaN aren't understood, like anything else that isn't a
+            /// number.
             impl ReadProp for $ty {
-                fn apply(&mut self, prop: &Prop) {
-                    if let Prop::Value { value, .. } = prop
-                        && let Ok(v) = value.parse::<$ty>()
-                        && v.is_finite()
-                    {
-                        *self = v;
-                    }
+                fn apply(&mut self, prop: &Prop) -> bool {
+                    let Prop::Value { value, .. } = prop else {
+                        return false;
+                    };
+                    let parsed = value.parse::<$ty>().ok().filter(|v| v.is_finite());
+                    parsed.map(|v| *self = v).is_some()
                 }
             }
         )*
@@ -129,26 +143,24 @@ macro_rules! impl_read_prop_float {
 impl_read_prop_float!(f32, f64);
 
 impl<T: ReadProp> ReadProp for Option<T> {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Remove { .. } => *self = None,
-            _ => {
-                let inner = self.get_or_insert_with(T::default);
-                inner.apply(prop);
-            }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        if matches!(prop, Prop::Remove { .. }) {
+            return false;
         }
+        self.get_or_insert_with(T::default).apply(prop)
     }
 }
 
 impl<T: ReadProp> ReadProp for Vec<T> {
-    fn apply(&mut self, prop: &Prop) {
+    fn apply(&mut self, prop: &Prop) -> bool {
         if matches!(prop, Prop::Remove { .. }) {
-            self.clear();
-            return;
+            return false;
         }
         let mut elem = T::default();
-        elem.apply(prop);
-        self.push(elem);
+        if elem.apply(prop) {
+            self.push(elem);
+        }
+        true
     }
 }
 
@@ -209,137 +221,155 @@ mod tests {
     // -----------------------------------------------------------------------
 
     #[test]
+    fn values_that_make_no_sense_count_as_unset() {
+        let mut v = None::<f32>;
+        read_prop(&mut v, &Prop::val("opacity", "50%"));
+        assert_eq!(v, None);
+        read_prop(&mut v, &Prop::val("opacity", "0.5"));
+        assert_eq!(v, Some(0.5));
+        read_prop(&mut v, &Prop::val("opacity", "NaN"));
+        assert_eq!(v, None);
+        let mut v = 5;
+        read_prop(&mut v, &Prop::flag("order"));
+        assert_eq!(v, 0);
+        let mut v = vec![1];
+        read_prop(&mut v, &Prop::val("n", "x"));
+        read_prop(&mut v, &Prop::val("n", "2"));
+        assert_eq!(v, [1, 2]);
+    }
+
+    #[test]
     fn read_bool_flag() {
         let mut v = false;
-        v.apply(&Prop::flag("hidden"));
+        read_prop(&mut v, &Prop::flag("hidden"));
         assert!(v);
     }
 
     #[test]
     fn read_bool_value_true() {
         let mut v = false;
-        v.apply(&Prop::val("hidden", "true"));
+        read_prop(&mut v, &Prop::val("hidden", "true"));
         assert!(v);
     }
 
     #[test]
     fn read_bool_value_one() {
         let mut v = false;
-        v.apply(&Prop::val("hidden", "1"));
+        read_prop(&mut v, &Prop::val("hidden", "1"));
         assert!(v);
     }
 
     #[test]
     fn read_bool_value_false() {
         let mut v = true;
-        v.apply(&Prop::val("hidden", "false"));
+        read_prop(&mut v, &Prop::val("hidden", "false"));
         assert!(!v);
     }
 
     #[test]
     fn read_bool_value_zero() {
         let mut v = true;
-        v.apply(&Prop::val("hidden", "0"));
+        read_prop(&mut v, &Prop::val("hidden", "0"));
         assert!(!v);
     }
 
     #[test]
     fn read_bool_remove() {
         let mut v = true;
-        v.apply(&Prop::remove("hidden"));
+        read_prop(&mut v, &Prop::remove("hidden"));
         assert!(!v);
     }
 
     #[test]
     fn read_string_value() {
         let mut v = String::new();
-        v.apply(&Prop::val("class", "w-64"));
+        read_prop(&mut v, &Prop::val("class", "w-64"));
         assert_eq!(v, "w-64");
     }
 
     #[test]
     fn read_string_boolean() {
         let mut v = String::new();
-        v.apply(&Prop::flag("hidden"));
+        read_prop(&mut v, &Prop::flag("hidden"));
         assert_eq!(v, "true");
     }
 
     #[test]
     fn read_string_remove() {
         let mut v = "hello".to_string();
-        v.apply(&Prop::remove("class"));
+        read_prop(&mut v, &Prop::remove("class"));
         assert_eq!(v, "");
     }
 
     #[test]
     fn read_option_string_value() {
         let mut v: Option<String> = None;
-        v.apply(&Prop::val("class", "w-64"));
+        read_prop(&mut v, &Prop::val("class", "w-64"));
         assert_eq!(v, Some("w-64".to_string()));
     }
 
     #[test]
     fn read_option_string_remove() {
         let mut v: Option<String> = Some("hello".to_string());
-        v.apply(&Prop::remove("class"));
+        read_prop(&mut v, &Prop::remove("class"));
         assert_eq!(v, None);
     }
 
     #[test]
     fn read_f32_value() {
         let mut v: f32 = 0.0;
-        v.apply(&Prop::val("opacity", "0.5"));
+        read_prop(&mut v, &Prop::val("opacity", "0.5"));
         assert!((v - 0.5).abs() < f32::EPSILON);
     }
 
     #[test]
-    fn read_f32_bad_parse_ignored() {
+    fn read_f32_bad_parse_resets() {
         let mut v: f32 = 1.0;
-        v.apply(&Prop::val("opacity", "not-a-number"));
-        assert!((v - 1.0).abs() < f32::EPSILON);
+        read_prop(&mut v, &Prop::val("opacity", "not-a-number"));
+        assert_eq!(v, 0.0);
     }
 
     #[test]
     fn read_option_f32_value() {
         let mut v: Option<f32> = None;
-        v.apply(&Prop::val("opacity", "0.75"));
+        read_prop(&mut v, &Prop::val("opacity", "0.75"));
         assert_eq!(v, Some(0.75));
     }
 
     #[test]
     fn read_option_f32_remove() {
         let mut v: Option<f32> = Some(1.0);
-        v.apply(&Prop::remove("opacity"));
+        read_prop(&mut v, &Prop::remove("opacity"));
         assert_eq!(v, None);
     }
 
     #[test]
     fn read_i32_value() {
         let mut v: i32 = 0;
-        v.apply(&Prop::val("order", "42"));
+        read_prop(&mut v, &Prop::val("order", "42"));
         assert_eq!(v, 42);
     }
 
     #[test]
     fn read_vec_string_repeated() {
         let mut v: Vec<String> = Vec::new();
-        v.apply(&Prop::val("tag", "blue"));
-        v.apply(&Prop::val("tag", "green"));
+        read_prop(&mut v, &Prop::val("tag", "blue"));
+        read_prop(&mut v, &Prop::val("tag", "green"));
         assert_eq!(v, vec!["blue".to_string(), "green".to_string()]);
     }
 
     #[test]
     fn read_vec_string_remove_clears() {
         let mut v: Vec<String> = vec!["a".to_string()];
-        v.apply(&Prop::remove("tag"));
+        read_prop(&mut v, &Prop::remove("tag"));
         assert!(v.is_empty());
     }
 
     #[test]
     fn read_vec_f32_repeated() {
         let mut v: Vec<f32> = Vec::new();
-        v.apply(&Prop::val("point", "1.5"));
-        v.apply(&Prop::val("point", "2.5"));
+        read_prop(&mut v, &Prop::val("point", "1.5"));
+        read_prop(&mut v, &Prop::val("point", "2.5"));
         assert_eq!(v, vec![1.5, 2.5]);
     }
 
@@ -440,7 +470,7 @@ mod tests {
         true.encode("hidden", &mut out);
         let mut v = false;
         for p in &out {
-            v.apply(p);
+            read_prop(&mut v, p);
         }
         assert!(v);
     }
@@ -452,7 +482,7 @@ mod tests {
         original.encode("class", &mut out);
         let mut v = String::new();
         for p in &out {
-            v.apply(p);
+            read_prop(&mut v, p);
         }
         assert_eq!(v, original);
     }
@@ -464,7 +494,7 @@ mod tests {
         original.encode("label", &mut out);
         let mut v: Option<String> = None;
         for p in &out {
-            v.apply(p);
+            read_prop(&mut v, p);
         }
         assert_eq!(v, original);
     }
@@ -476,7 +506,7 @@ mod tests {
         original.encode("tag", &mut out);
         let mut v: Vec<String> = Vec::new();
         for p in &out {
-            v.apply(p);
+            read_prop(&mut v, p);
         }
         assert_eq!(v, original);
     }

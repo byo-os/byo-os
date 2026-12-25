@@ -1,7 +1,7 @@
 //! Integration tests for `#[derive(FromProps)]`, `#[derive(ToProps)]`, and `{..spread}`.
 
 use byo::emitter::Emitter;
-use byo::props::{ReadProp, WriteProp};
+use byo::props::WriteProp;
 use byo::{FromProps, Prop, ToProps, byo_assert_eq, byo_write};
 
 // ---------------------------------------------------------------------------
@@ -336,14 +336,14 @@ enum RenamedVariant {
 #[test]
 fn enum_read_prop() {
     let mut v = Variant::Primary;
-    v.apply(&Prop::val("variant", "danger"));
+    byo::props::read_prop(&mut v, &Prop::val("variant", "danger"));
     assert_eq!(v, Variant::Danger);
 }
 
 #[test]
 fn enum_read_prop_unknown_ignored() {
     let mut v = Variant::Primary;
-    v.apply(&Prop::val("variant", "nonexistent"));
+    byo::props::read_prop(&mut v, &Prop::val("variant", "nonexistent"));
     assert_eq!(v, Variant::Primary);
 }
 
@@ -357,7 +357,7 @@ fn enum_write_prop() {
 #[test]
 fn enum_pascal_to_kebab() {
     let mut v = PascalMultiWord::PrimaryOutline;
-    v.apply(&Prop::val("style", "danger-filled"));
+    byo::props::read_prop(&mut v, &Prop::val("style", "danger-filled"));
     assert_eq!(v, PascalMultiWord::DangerFilled);
 
     let mut out = Vec::new();
@@ -368,7 +368,7 @@ fn enum_pascal_to_kebab() {
 #[test]
 fn enum_rename_variant() {
     let mut v = RenamedVariant::Normal;
-    v.apply(&Prop::val("kind", "cta"));
+    byo::props::read_prop(&mut v, &Prop::val("kind", "cta"));
     assert_eq!(v, RenamedVariant::CallToAction);
 
     let mut out = Vec::new();
@@ -383,7 +383,7 @@ fn enum_round_trip() {
     original.encode("v", &mut out);
     let mut restored = Variant::default();
     for p in &out {
-        restored.apply(p);
+        byo::props::read_prop(&mut restored, p);
     }
     assert_eq!(original, restored);
 }
@@ -421,15 +421,15 @@ struct Label(String);
 #[test]
 fn newtype_read_prop() {
     let mut v = Pixels::default();
-    v.apply(&Prop::val("width", "42.5"));
+    byo::props::read_prop(&mut v, &Prop::val("width", "42.5"));
     assert_eq!(v, Pixels(42.5));
 }
 
 #[test]
-fn newtype_read_prop_bad_parse() {
+fn newtype_read_prop_bad_parse_resets() {
     let mut v = Pixels(10.0);
-    v.apply(&Prop::val("width", "not-a-number"));
-    assert_eq!(v, Pixels(10.0)); // unchanged
+    byo::props::read_prop(&mut v, &Prop::val("width", "not-a-number"));
+    assert_eq!(v, Pixels(0.0));
 }
 
 #[test]
@@ -442,7 +442,7 @@ fn newtype_write_prop() {
 #[test]
 fn newtype_string() {
     let mut v = Label::default();
-    v.apply(&Prop::val("title", "Hello"));
+    byo::props::read_prop(&mut v, &Prop::val("title", "Hello"));
     assert_eq!(v, Label("Hello".to_string()));
 
     let mut out = Vec::new();

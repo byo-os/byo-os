@@ -22,16 +22,12 @@ pub fn parse_f32(s: &str) -> Option<f32> {
 pub struct ByoVal(pub Val);
 
 impl ReadProp for ByoVal {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(parsed) = parse_val(value.as_ref()) {
-                    self.0 = parsed;
-                }
-            }
-            Prop::Remove { .. } => self.0 = Val::Auto,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = parse_val(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -92,16 +88,12 @@ pub fn parse_val(s: &str) -> Option<Val> {
 pub struct ByoAngle(pub f32);
 
 impl ReadProp for ByoAngle {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(radians) = parse_angle(value.as_ref()) {
-                    self.0 = radians;
-                }
-            }
-            Prop::Remove { .. } => self.0 = 0.0,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = parse_angle(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -152,16 +144,12 @@ impl Default for ByoColor {
 }
 
 impl ReadProp for ByoColor {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(color) = crate::style::color::parse_color(value.as_ref()) {
-                    self.0 = color;
-                }
-            }
-            Prop::Remove { .. } => self.0 = Color::NONE,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = crate::style::color::parse_color(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -194,16 +182,12 @@ impl WriteProp for ByoColor {
 pub struct ByoRect(pub UiRect);
 
 impl ReadProp for ByoRect {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(rect) = parse_rect(value.as_ref()) {
-                    self.0 = rect;
-                }
-            }
-            Prop::Remove { .. } => self.0 = UiRect::DEFAULT,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = parse_rect(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -250,16 +234,12 @@ fn parse_rect(s: &str) -> Option<UiRect> {
 pub struct ByoBorderRadius(pub BorderRadius);
 
 impl ReadProp for ByoBorderRadius {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(br) = parse_border_radius(value.as_ref()) {
-                    self.0 = br;
-                }
-            }
-            Prop::Remove { .. } => self.0 = BorderRadius::DEFAULT,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = parse_border_radius(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -318,14 +298,16 @@ macro_rules! byo_enum {
         }
 
         impl ReadProp for $name {
-            fn apply(&mut self, prop: &Prop) {
-                if let Prop::Value { value, .. } = prop {
-                    match value.as_ref() {
-                        $($wire => *self = Self::$variant,)+
-                        _ => {}
-                    }
-                }
-            }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        match value.as_ref() {
+                    $($wire => *self = Self::$variant,)+
+            _ => return false,
+        }
+        true
+    }
         }
 
         impl WriteProp for $name {
@@ -513,15 +495,17 @@ impl ByoCullMode {
 }
 
 impl ReadProp for ByoCullMode {
-    fn apply(&mut self, prop: &Prop) {
-        if let Prop::Value { value, .. } = prop {
-            match value.as_ref() {
-                "none" => *self = Self::None,
-                "front" => *self = Self::Front,
-                "back" => *self = Self::Back,
-                _ => {}
-            }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        match value.as_ref() {
+            "none" => *self = Self::None,
+            "front" => *self = Self::Front,
+            "back" => *self = Self::Back,
+            _ => return false,
         }
+        true
     }
 }
 
@@ -551,16 +535,16 @@ pub enum ByoPointerEvents {
 }
 
 impl ReadProp for ByoPointerEvents {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => match value.as_ref() {
-                "auto" => *self = Self::Auto,
-                "none" => *self = Self::None,
-                _ => {}
-            },
-            Prop::Remove { .. } => *self = Self::Auto,
-            _ => {}
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        match value.as_ref() {
+            "auto" => *self = Self::Auto,
+            "none" => *self = Self::None,
+            _ => return false,
         }
+        true
     }
 }
 
@@ -736,16 +720,12 @@ impl Default for ByoFontWeight {
 }
 
 impl ReadProp for ByoFontWeight {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(w) = crate::font::parse_font_weight(value.as_ref()) {
-                    self.0 = w;
-                }
-            }
-            Prop::Remove { .. } => self.0 = 400,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = crate::font::parse_font_weight(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -770,16 +750,12 @@ impl Default for ByoFontStyle {
 }
 
 impl ReadProp for ByoFontStyle {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(s) = crate::font::parse_font_style(value.as_ref()) {
-                    self.0 = s;
-                }
-            }
-            Prop::Remove { .. } => self.0 = crate::font::FontStyleRequest::Normal,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = crate::font::parse_font_style(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -815,16 +791,12 @@ impl Default for ByoFontStretch {
 }
 
 impl ReadProp for ByoFontStretch {
-    fn apply(&mut self, prop: &Prop) {
-        match prop {
-            Prop::Value { value, .. } => {
-                if let Some(s) = crate::font::parse_font_stretch(value.as_ref()) {
-                    self.0 = s;
-                }
-            }
-            Prop::Remove { .. } => self.0 = 100.0,
-            _ => {}
-        }
+    fn apply(&mut self, prop: &Prop) -> bool {
+        let Prop::Value { value, .. } = prop else {
+            return false;
+        };
+        let parsed = crate::font::parse_font_stretch(value);
+        parsed.map(|v| self.0 = v).is_some()
     }
 }
 
@@ -904,7 +876,7 @@ mod tests {
     #[test]
     fn byo_val_read_write_round_trip() {
         let mut v = ByoVal::default();
-        v.apply(&Prop::val("width", "100"));
+        assert!(v.apply(&Prop::val("width", "100")));
         assert_eq!(v.0, Val::Px(100.0));
 
         let mut out = Vec::new();
@@ -915,7 +887,7 @@ mod tests {
     #[test]
     fn byo_display_read() {
         let mut d = ByoDisplay::default();
-        d.apply(&Prop::val("display", "grid"));
+        assert!(d.apply(&Prop::val("display", "grid")));
         assert!(matches!(d, ByoDisplay::Grid));
         assert!(matches!(d.to_bevy(), Display::Grid));
     }

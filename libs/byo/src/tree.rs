@@ -543,8 +543,12 @@ pub fn map_to_props(map: &IndexMap<String, PropValue>) -> Vec<Prop> {
 /// Convert parsed props to patch operations (set + remove).
 pub fn props_to_patch(props: &[Prop]) -> (IndexMap<String, PropValue>, Vec<String>) {
     let mut set = IndexMap::new();
-    let mut remove = Vec::new();
+    let mut remove: Vec<String> = Vec::new();
     for prop in props {
+        // The last mention of a key counts.
+        let key = prop.key();
+        set.shift_remove(key);
+        remove.retain(|k| k != key);
         match prop {
             Prop::Value { key, value } => {
                 set.insert(key.to_string(), PropValue::Str(value.to_string()));
@@ -994,6 +998,19 @@ mod tests {
         let (set, remove) = props_to_patch(&props);
         assert_eq!(set.len(), 2);
         assert_eq!(remove, vec!["tooltip"]);
+    }
+
+    #[test]
+    fn props_to_patch_last_mention_counts() {
+        let props = [
+            Prop::remove("a"),
+            Prop::val("a", "1"),
+            Prop::val("b", "1"),
+            Prop::remove("b"),
+        ];
+        let (set, remove) = props_to_patch(&props);
+        assert_eq!(set.keys().collect::<Vec<_>>(), ["a"]);
+        assert_eq!(remove, ["b"]);
     }
 
     #[test]
