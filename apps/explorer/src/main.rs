@@ -12,6 +12,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
+const APP: &str = "org.byo.Explorer";
 const SIZE: (&str, &str) = ("920", "580");
 
 /// The menu bar: titles with a name, a label and keys for each item. A dash is a line. Names that
@@ -114,7 +115,11 @@ fn title_of(path: &std::path::Path) -> String {
 
 impl Explorer {
     fn new(out: SharedOut) -> Self {
-        out.batch(|em| em.observe("opener"));
+        out.batch(|em| {
+            em.observe("opener")?;
+            // There is only one of us, which is told when someone wants something of it.
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
         Self {
             out,
             windows: Vec::new(),
@@ -140,7 +145,7 @@ impl Explorer {
         };
         let window = [
             val("title", title_of(&folder)),
-            val("app-id", "org.byo.Explorer"),
+            val("app-id", APP),
             val("width", SIZE.0),
             val("height", SIZE.1),
             val("min-width", "560"),
@@ -171,14 +176,13 @@ impl Explorer {
         self.windows.push((n, folder));
     }
 
-    /// Returns whether there is still a window.
-    fn close(&mut self, n: u64) -> bool {
+    /// This goes on without windows, so that the next one is there at once.
+    fn close(&mut self, n: u64) {
         self.windows.retain(|(w, _)| *w != n);
         self.page(|page| {
             page.remove("menu", &format!("bar{n}"));
             page.remove("app-window", &format!("w{n}"));
         });
-        !self.windows.is_empty()
     }
 
     /// Returns whether to go on.
@@ -203,10 +207,11 @@ impl Explorer {
                 id,
                 props,
             } => {
-                let (handled, goes_on) = self.event(kind.as_str(), &id, &props);
+                let quits = kind.as_str() == "quit" && id == "main";
+                let handled = quits || self.event(kind.as_str(), &id, &props);
                 let handled = [val("handled", handled.to_string())];
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
-                return goes_on;
+                return !quits;
             }
             _ => {}
         }
@@ -231,13 +236,10 @@ impl Explorer {
         }
     }
 
-    /// Someone chose something in the menu bar. Returns whether to go on.
-    fn do_item(&mut self, number: u64, name: &str, seat: &str) -> bool {
+    /// Someone chose something in the menu bar.
+    fn do_item(&mut self, number: u64, name: &str, seat: &str) {
         let (message, more) = match name {
-            "window" => {
-                self.open_another(number);
-                return true;
-            }
+            "window" => return self.open_another(number),
             "close" => return self.close(number),
             "back" | "forward" | "up" => (name, None),
             "home" => ("navigate", Some(val("path", home().to_string_lossy()))),
@@ -247,20 +249,41 @@ impl Explorer {
         let mut props: Vec<_> = more.into_iter().collect();
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
         self.page(|page| page.message(message, &format!("files{number}"), &props));
+    }
+
+    /// Returns whether it was handled.
+    fn app_event(&mut self, kind: &str, props: &[Prop]) -> bool {
+        match kind {
+            // Whoever asked shows the window in front, if there is one.
+            "activate" if !self.windows.is_empty() => return false,
+            "activate" => self.open(home()),
+            "action" if get(props, "name") == Some("new") => self.open(home()),
+            "open" => {
+                for path in get(props, "paths").unwrap_or_default().lines() {
+                    self.open(path.into());
+                }
+            }
+            _ => return false,
+        }
         true
     }
 
-    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> (bool, bool) {
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        if id == "main" {
+            return self.app_event(kind, props);
+        }
         if kind == "activate"
             && let Some((n, name)) = id.strip_prefix("do").and_then(|i| i.split_once('-'))
         {
             let seat = get(props, "seat").unwrap_or_default();
-            return (true, self.do_item(n.parse().unwrap_or(0), name, seat));
+            self.do_item(n.parse().unwrap_or(0), name, seat);
+            return true;
         }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
         match (part, kind) {
-            ("w", "close") => return (true, self.close(number)),
+            ("w", "close") => self.close(number),
             ("w", "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
                     let size = [val("width", width), val("height", height)];
@@ -298,14 +321,14 @@ impl Explorer {
             ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
                 match get(props, "key").unwrap_or_default() {
                     "n" => self.open_another(number),
-                    "w" => return (true, self.close(number)),
-                    _ => return (false, true),
+                    "w" => self.close(number),
+                    _ => return false,
                 }
             }
-            ("body", _) => return (false, true),
+            ("body", _) => return false,
             _ => {}
         }
-        (true, true)
+        true
     }
 }
 
@@ -362,9 +385,19 @@ mod tests {
         assert!(out.contains(".do files2 name=copy seat=c:s"), "{out}");
         let (out, _) = send(&mut explorer, "!activate 1 do2-up");
         assert!(out.contains(".up files2"), "{out}");
-        let (_, goes_on) = send(&mut explorer, "!close 0 w1");
-        assert!(goes_on);
+        // It goes on without windows, until it is told to end.
+        send(&mut explorer, "!close 0 w1");
+        let (out, _) = send(&mut explorer, "!activate 2 main");
+        assert!(out.contains("!ack activate 2 handled=false"), "{out}");
         let (_, goes_on) = send(&mut explorer, "!keydown 1 body2 key=w mod-ctrl");
-        assert!(!goes_on);
+        assert!(goes_on && explorer.windows.is_empty());
+        let (out, _) = send(&mut explorer, "!activate 3 main");
+        assert!(out.contains("+app-window w3 title="), "{out}");
+        let (out, _) = send(&mut explorer, "!open 1 main paths=\"/usr\n/etc\"");
+        assert!(
+            out.contains("w4 title=usr") && out.contains("w5 title=etc"),
+            "{out}"
+        );
+        assert!(!send(&mut explorer, "!quit 0 main").1);
     }
 }

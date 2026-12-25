@@ -25,6 +25,8 @@ const ACCENTS: [(&str, &str); 8] = [
 /// How large text can be
 const SCALES: (f64, f64) = (0.8, 1.6);
 
+const APP: &str = "org.byo.Preferences";
+
 struct App {
     out: SharedOut,
     look: Vec<Prop>,
@@ -129,7 +131,10 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
 
 impl App {
     fn new(out: SharedOut) -> Self {
-        out.batch(|em| em.observe_many(&["appearance", "key-bindings"]));
+        out.batch(|em| {
+            em.observe_many(&["appearance", "key-bindings"])?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
         Self {
             out,
             look: Vec::new(),
@@ -142,15 +147,19 @@ impl App {
         }
     }
 
-    fn open(&mut self, name: &'static str) {
-        self.windows.insert(name);
+    /// Open a window, or show it if it is there.
+    fn open(&mut self, name: &'static str, seat: Option<&str>) {
+        if !self.windows.insert(name) {
+            let seat: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
+            return self.out.batch(|em| em.message("activate", name, &seat));
+        }
         let (title, width, height) = match name {
             "about" => ("About This Computer", 380, 340),
             _ => ("Settings", 560, 580),
         };
         let mut window = vec![
             val("title", title),
-            val("app-id", "org.byo.Preferences"),
+            val("app-id", APP),
             val("width", width.to_string()),
             val("height", height.to_string()),
         ];
@@ -318,8 +327,24 @@ impl App {
         let closes = matches!(get(props, "key"), Some("w"))
             && (has(props, "mod-meta") || has(props, "mod-ctrl"));
         match (kind, id) {
+            ("quit", "main") => return false,
+            ("activate", "main") => self.open("settings", get(props, "seat")),
+            ("action", "main") if get(props, "name") == Some("about") => {
+                self.open("about", get(props, "seat"));
+            }
+            ("activate", window @ ("settings" | "about")) => {
+                let body = if window == "about" {
+                    "about-body"
+                } else {
+                    "body"
+                };
+                let mut page = Page::new(());
+                page.focus(body, get(props, "seat").unwrap_or_default());
+                page.send(&self.out);
+            }
             ("close", window) => return self.close(window),
             ("keydown", "body") if closes => return self.close("settings"),
+            ("keydown", "about-body") if closes => return self.close("about"),
             ("click", id) => {
                 if let Some(scheme) = id.strip_prefix("scheme-") {
                     self.set(&self.look_id, val("color-scheme", scheme));
@@ -424,8 +449,8 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut app = App::new(SharedOut::new(io::stdout()));
     match std::env::args().nth(1).as_deref() {
-        Some("about") => app.open("about"),
-        _ => app.open("settings"),
+        Some("about") => app.open("about", None),
+        _ => app.open("settings", None),
     }
     byo_kit::input::read(|commands| {
         if !app.update(commands) {
@@ -444,7 +469,7 @@ mod tests {
     fn settings() {
         let (out, take) = test_out();
         let mut app = App::new(out);
-        app.open("settings");
+        app.open("settings", None);
         let mut send = |text: &str| {
             let goes_on = app.update(parse(text).unwrap());
             (take(), goes_on)
@@ -467,6 +492,17 @@ mod tests {
         let (out, _) = send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
         assert!(out.contains("130 %"), "{out}");
         assert!(out.contains(".set s:look text-scale=1.3"), "{out}");
+        // One of us has all windows, and ends with the last.
+        assert!(
+            send("!action 0 main name=about")
+                .0
+                .contains("+app-window about")
+        );
+        let (out, _) = send("!activate 0 main seat=c:s");
+        assert!(out.contains(".activate settings seat=c:s"), "{out}");
+        let (out, _) = send("!activate 1 settings seat=c:s");
+        assert!(out.contains(".focus body seat=c:s"), "{out}");
+        assert!(send("!keydown 9 about-body key=w mod-meta").1);
         assert!(!send("!close 0 settings").1);
     }
 }

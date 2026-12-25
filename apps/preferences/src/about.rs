@@ -3,7 +3,7 @@
 use std::fs::read_to_string;
 
 use byo_kit::icons::decode;
-use byo_kit::out::{Image, val};
+use byo_kit::out::{Image, flag, val};
 use byo_kit::page::Page;
 
 const LOGO: &[u8] = include_bytes!("logo.png");
@@ -54,7 +54,13 @@ fn facts() -> Vec<(&'static str, String)> {
 
 pub fn draw(logo: Option<&Image>, page: &mut Page) {
     let class = "w-full h-full flex flex-col items-center p-6 gap-1 bg-surface rounded-b-xl";
-    page.view("about-body", class, |page| {
+    let props = [
+        val("class", class),
+        val("events", "keydown"),
+        flag("focusable"),
+        flag("autofocus"),
+    ];
+    page.put_with("view", "about-body", &props, |page| {
         if let Some(logo) = logo {
             let class = "w-[186px] h-[80px] rounded-lg shrink-0";
             page.put(
