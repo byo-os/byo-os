@@ -65,7 +65,10 @@ impl Defaults {
             let is_removed = |app: &App| removed.contains(&&app.id);
             all.retain(|a| !is_removed(a));
             let others = apps.iter().filter(|a| a.types.contains(kind));
-            all.extend(others.filter(|a| !is_removed(a)));
+            let mut others: Vec<&App> = others.filter(|a| !is_removed(a)).collect();
+            // Those made for this desktop, if nobody has said anything else
+            others.sort_by_key(|a| !a.is_native);
+            all.extend(others);
             for app in all {
                 if !found.iter().any(|a| a.id == app.id) {
                     found.push(app);

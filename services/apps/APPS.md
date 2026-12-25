@@ -18,6 +18,7 @@ something is installed, the objects change.
 | `keywords`, `categories` | To find it, with spaces between them                            |
 | `types`        | The MIME types that it can open, and `x-scheme-handler/https` for links  |
 | `app-id`       | What its [windows](../windows/WINDOWS.md) have as theirs                 |
+| `native`       | A flag: it was made for BYO/OS                                           |
 | `hidden`       | A flag: launchers shouldn't show it. It can open something, though       |
 
 ## Starting one

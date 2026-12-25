@@ -273,7 +273,15 @@ impl Launcher {
         for kind in kinds {
             let is_it = |a: &&&Object| text(a, "categories").split(' ').any(|c| c == kind);
             let is_new = |a: &&&Object| !chosen.iter().any(|c| c == local(&a.id));
-            if let Some(app) = apps.iter().filter(is_it).find(is_new) {
+            // The first, but better one that was made for this desktop
+            let best = |a: &&&Object| a.props.contains_key("native");
+            if let Some(app) = apps
+                .iter()
+                .rev()
+                .filter(is_it)
+                .filter(is_new)
+                .max_by_key(best)
+            {
                 chosen.push(local(&app.id).to_owned());
             }
         }

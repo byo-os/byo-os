@@ -4,7 +4,7 @@
 use std::collections::HashMap;
 use std::path::{Path, PathBuf};
 
-use byo_kit::icons::decode_uri;
+use byo_kit::uri;
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct App {
@@ -229,7 +229,7 @@ impl App {
 fn as_path(item: &str) -> String {
     match item.strip_prefix("file://") {
         // There can be a host before the path.
-        Some(uri) => decode_uri(&uri[uri.find('/').unwrap_or(0)..]),
+        Some(rest) => uri::decode(&rest[rest.find('/').unwrap_or(0)..]),
         None => item.to_owned(),
     }
 }

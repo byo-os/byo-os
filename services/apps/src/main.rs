@@ -107,6 +107,9 @@ fn props_of(app: &App) -> Vec<Prop> {
     if app.is_hidden {
         props.push(flag("hidden"));
     }
+    if app.is_native {
+        props.push(flag("native"));
+    }
     props
 }
 
@@ -439,7 +442,7 @@ fn kinds_of(item: &str) -> Vec<String> {
         return vec![format!("x-scheme-handler/{}", scheme.to_lowercase())];
     }
     let path = match item.strip_prefix("file://") {
-        Some(uri) => icons::decode_uri(&uri[uri.find('/').unwrap_or(0)..]),
+        Some(uri) => byo_kit::uri::decode(&uri[uri.find('/').unwrap_or(0)..]),
         None => item.to_owned(),
     };
     let path = Path::new(&path);
