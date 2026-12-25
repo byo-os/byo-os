@@ -38,6 +38,10 @@ use smithay::wayland::shell::xdg::dialog::XdgDialogState;
 use smithay::wayland::shell::xdg::{PopupSurface, PositionerState, XdgShellState};
 use smithay::wayland::single_pixel_buffer::SinglePixelBufferState;
 use smithay::wayland::socket::ListeningSocketSource;
+use smithay::wayland::alpha_modifier::AlphaModifierState;
+use smithay::wayland::content_type::ContentTypeState;
+use smithay::wayland::security_context::SecurityContextState;
+use smithay::wayland::virtual_keyboard::VirtualKeyboardManagerState;
 use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
 use smithay::wayland::xdg_foreign::XdgForeignState;
@@ -48,6 +52,8 @@ use crate::dmabuf::Gpu;
 use crate::input::Person;
 use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
+use crate::sandbox::is_trusted;
+use crate::taskbar::Taskbars;
 use crate::text_input::TextInput;
 use crate::xwayland::X11;
 use crate::{color, shm, text_input, timing};
@@ -61,6 +67,7 @@ const RETRY: Duration = Duration::from_millis(100);
 #[derive(Default)]
 pub struct ClientState {
     pub compositor: CompositorClientState,
+    pub is_sandboxed: bool,
 }
 
 impl smithay::reexports::wayland_server::backend::ClientData for ClientState {}
@@ -107,6 +114,7 @@ pub struct State {
     /// What to start when everything is ready.
     pub program: Vec<String>,
     pub clipboards: Clipboards,
+    pub taskbars: Taskbars,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
 }
@@ -133,6 +141,11 @@ impl State {
         PointerGesturesState::new::<Self>(d);
         IdleInhibitManagerState::new::<Self>(d);
         XdgDialogState::new::<Self>(d);
+        AlphaModifierState::new::<Self>(d);
+        // For screens that change with it, which there aren't.
+        ContentTypeState::new::<Self>(d);
+        SecurityContextState::new::<Self, _>(d, is_trusted);
+        VirtualKeyboardManagerState::new::<Self, _>(d, is_trusted);
         OutputManagerState::new_with_xdg_output::<Self>(d);
         let output = Output::new(
             "BYO-1".into(),
@@ -150,15 +163,15 @@ impl State {
             client,
             compositor: CompositorState::new_v6::<Self>(d),
             shell: XdgShellState::new::<Self>(d),
-            layer_shell: WlrLayerShellState::new::<Self>(d),
+            layer_shell: WlrLayerShellState::new_with_filter::<Self, _>(d, is_trusted),
             kde_decoration: KdeDecorationState::new::<Self>(d, Mode::Server),
             seats: SeatState::new(),
             data_device: DataDeviceState::new::<Self>(d),
-            data_control: DataControlState::new::<Self, _>(d, Some(&primary_selection), |_| true),
+            data_control: DataControlState::new::<Self, _>(d, Some(&primary_selection), is_trusted),
             wlr_data_control: WlrDataControlState::new::<Self, _>(
                 d,
                 Some(&primary_selection),
-                |_| true,
+                is_trusted,
             ),
             primary_selection,
             activation: XdgActivationState::new::<Self>(d),
@@ -180,6 +193,7 @@ impl State {
             listener: None,
             program: Vec::new(),
             clipboards: Clipboards::default(),
+            taskbars: Taskbars::new(&display),
             frames: HashMap::new(),
             out,
             display,
@@ -333,6 +347,9 @@ impl State {
         let has_new_radius = radius != root.radius;
         root.radius = radius;
         let mode = prop(props, "mode").unwrap_or_default();
+        root.mode = mode.to_owned();
+        root.is_active = is_active;
+        root.is_minimized = flag(props, "minimized");
         match &root.role {
             Role::Toplevel(toplevel) => {
                 // The app may have got another size since it was asked for one.
@@ -615,8 +632,11 @@ impl State {
         self.finish_soon(all);
     }
 
-    pub fn new_client(&mut self, stream: std::os::unix::net::UnixStream) {
-        let data = Arc::new(ClientState::default());
+    pub fn add_client(&mut self, stream: std::os::unix::net::UnixStream, is_sandboxed: bool) {
+        let data = Arc::new(ClientState {
+            is_sandboxed,
+            ..Default::default()
+        });
         if let Err(e) = self.display.insert_client(stream, data) {
             tracing::warn!("can't add a client: {e}");
         }

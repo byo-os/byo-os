@@ -18,6 +18,7 @@ other object:
 | `width`, `height`           | Size of the content, without the frame                     |
 | `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
 | `fixed`                     | It can't be resized                                        |
+| `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `decorations=none`          | The app draws the frame itself                             |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |

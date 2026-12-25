@@ -16,8 +16,10 @@ mod layer;
 mod lock;
 mod out;
 mod root;
+mod sandbox;
 mod shm;
 mod state;
+mod taskbar;
 mod text_input;
 mod timing;
 mod x11;
@@ -130,7 +132,7 @@ impl State {
         tracing::info!("listening on {:?}", socket.socket_name());
         let result = self
             .handle
-            .insert_source(socket, |stream, _, state| state.new_client(stream));
+            .insert_source(socket, |stream, _, state| state.add_client(stream, false));
         if let Err(e) = result {
             tracing::error!("nobody can connect: {e}");
         }
@@ -238,6 +240,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
 
     events.run(None, &mut state, |state| {
         state.update_locks();
+        state.update_taskbars();
         state.flush_x11();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");

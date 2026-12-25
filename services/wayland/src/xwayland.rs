@@ -197,6 +197,7 @@ impl State {
         }
         let root = self.root(&id).expect("it was found");
         root.title = title;
+        root.app = window.class();
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
         self.refresh(&id);
@@ -347,7 +348,7 @@ impl XwmHandler for State {
         use WmWindowProperty::*;
         if matches!(
             property,
-            Title | NormalHints | TransientFor | WindowType | MotifHints
+            Title | Class | NormalHints | TransientFor | WindowType | MotifHints
         ) {
             self.update_x11(&window);
         }

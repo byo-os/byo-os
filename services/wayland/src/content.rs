@@ -13,6 +13,7 @@ use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{Logical, Rectangle, Size};
+use smithay::wayland::alpha_modifier::AlphaModifierSurfaceCachedState;
 use smithay::wayland::compositor::{
     BufferAssignment, Damage, SurfaceAttributes, SurfaceData, with_states,
 };
@@ -111,6 +112,7 @@ pub struct Content {
     /// Which part of the buffer is shown, in pixels.
     source: Option<Rectangle<f64, Logical>>,
     colors: Colors,
+    alpha: f32,
     pub callbacks: Callbacks,
 }
 
@@ -129,6 +131,7 @@ impl Content {
             size: Size::default(),
             source: None,
             colors: Colors::default(),
+            alpha: 1.0,
             callbacks: Callbacks::default(),
         }
     }
@@ -153,6 +156,8 @@ impl Content {
         self.callbacks
             .barriers
             .extend(timing::take_barrier(surface, states));
+        let mut alpha = states.cached_state.get::<AlphaModifierSurfaceCachedState>();
+        self.alpha = alpha.current().multiplier_f32().unwrap_or(1.0);
         self.colors = *states.cached_state.get::<Colors>().current();
         let mut attributes = states.cached_state.get::<SurfaceAttributes>();
         let attributes = attributes.current();
@@ -314,6 +319,14 @@ impl Content {
 
     /// Props that make a view show it.
     pub fn picture(&self) -> Vec<Prop> {
+        let mut props = self.pixels();
+        if self.alpha < 1.0 {
+            props.push(Prop::val("opacity", format!("{}", self.alpha)));
+        }
+        props
+    }
+
+    fn pixels(&self) -> Vec<Prop> {
         match self.attached.as_ref().map(|a| &a.pixels) {
             Some(Pixels::Solid([r, g, b, a])) => {
                 // Colors are multiplied by alpha.

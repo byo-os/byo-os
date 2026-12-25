@@ -239,13 +239,20 @@ impl XdgShellHandler for State {
         self.ask(toplevel.wl_surface(), "minimize", &[]);
     }
 
+    fn app_id_changed(&mut self, toplevel: ToplevelSurface) {
+        self.title_changed(toplevel);
+    }
+
     fn title_changed(&mut self, toplevel: ToplevelSurface) {
-        let title = with_states(toplevel.wl_surface(), |states| {
+        let names = with_states(toplevel.wl_surface(), |states| {
             let data = states.data_map.get::<XdgToplevelSurfaceData>()?;
-            data.lock().ok()?.title.clone()
+            let data = data.lock().ok()?;
+            Some((data.title.clone(), data.app_id.clone()))
         });
+        let (title, app) = names.unwrap_or_default();
         if let Some(root) = self.root_of(toplevel.wl_surface()) {
             root.title = title.unwrap_or_default();
+            root.app = app.unwrap_or_default();
             if root.is_mapped {
                 let id = root.id.clone();
                 self.refresh(&id);
@@ -416,7 +423,10 @@ impl BufferHandler for State {
     fn buffer_destroyed(&mut self, _: &WlBuffer) {}
 }
 
+smithay::delegate_alpha_modifier!(State);
 delegate_compositor!(State);
+smithay::delegate_content_type!(State);
+smithay::delegate_virtual_keyboard_manager!(State);
 delegate_cursor_shape!(State);
 smithay::delegate_data_control!(State);
 smithay::delegate_ext_data_control!(State);

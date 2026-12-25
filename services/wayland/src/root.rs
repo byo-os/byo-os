@@ -88,6 +88,12 @@ pub struct Root {
     /// The window that a popup or dialog belongs to.
     pub parent: Option<String>,
     pub title: String,
+    /// The name of the app's .desktop file, or something like that.
+    pub app: String,
+    /// What the window daemon says about it.
+    pub mode: String,
+    pub is_active: bool,
+    pub is_minimized: bool,
     /// Where an X11 app wants it to be.
     pub asked: Option<Point<i32, Logical>>,
     /// Whether we draw the frame.
@@ -122,6 +128,10 @@ impl Root {
             at: Point::default(),
             parent: None,
             title: String::new(),
+            app: String::new(),
+            mode: String::new(),
+            is_active: false,
+            is_minimized: false,
             asked: None,
             is_framed: false,
             radius: 0.0,
@@ -290,6 +300,9 @@ impl Root {
             return props;
         }
         props.push(Prop::val("title", self.title.as_str()));
+        if !self.app.is_empty() {
+            props.push(Prop::val("app-id", self.app.as_str()));
+        }
         props.push(length("width", size.w as f64));
         props.push(length("height", size.h as f64));
         let (min, max) = self.limits();
