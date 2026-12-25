@@ -19,6 +19,8 @@ something is installed, the objects change.
 | `types`        | The MIME types that it can open, and `x-scheme-handler/https` for links  |
 | `app-id`       | What its [windows](../windows/WINDOWS.md) have as theirs                 |
 | `native`       | A flag: it was made for BYO/OS                                           |
+| `starting`     | A flag: it was started, but has nothing to show yet                      |
+| `running`      | A flag: it runs, with or without windows                                 |
 | `hidden`       | A flag: launchers shouldn't show it. It can open something, though       |
 
 ## Starting one
@@ -32,6 +34,58 @@ something is installed, the objects change.
 
 `paths` has one per line, and `url` is for something else than a file. The answer has an `error`
 if it doesn't work.
+
+## One app, however many processes
+
+To people, an app is one thing: one icon in the dock, and one "Quit". So `?launch` for one that
+runs already only shows it. What happens if it should do more, such as open a file, depends on
+the app:
+
+| The app                                  | If it runs already                                    |
+|------------------------------------------|-------------------------------------------------------|
+| Has an [`app`](#an-app-that-runs-only-once) object | Gets an event. There is never a second process |
+| Has `DBusActivatable=true`, as most with GTK do | Is told on D-Bus, by [`byo-dbus`](../dbus/DBUS.md#apps-that-run) |
+| Any other                                | Is started again                                      |
+
+Many of the last kind tell the first process and end, and `byo-apps` brings that one to the front
+then. If there really are two, their windows still belong to the same `application`.
+
+With `new`, there should be another window: `?launch 3 apps:gimp new`.
+
+```
+?quit 0 apps:gimp
+?quit 1 apps:gimp force
+?quit 2 apps:opener window=wayland:w3
+```
+
+`?quit` ends an app, with all processes that it has. Apps get `!quit` if they have an `app` object,
+and their windows get `!close` otherwise, so that they can ask whether to save something. `force`
+doesn't ask. With `window`, it is for whatever that window belongs to, even if it isn't installed.
+
+## An app that runs only once
+
+An app that was made for BYO/OS says which it is, and gets events then:
+
+```
++app main app-id=org.notes
+```
+
+| Event                                 | Meaning                                                   |
+|---------------------------------------|-----------------------------------------------------------|
+| `!activate 0 main`                    | Someone wants to see it: open a window if there is none   |
+| `!open 0 main paths="…" url=…`        | Open these, with one path per line                        |
+| `!action 0 main name=new`             | One of the actions in its `.desktop` file                 |
+| `!quit 0 main`                        | End, or ask first if something isn't saved                |
+
+All have a `seat` if a person did it. With `handled=false` for `!activate`, its window in front
+comes to the front, which is all that most need if they have one.
+
+An app decides itself when it ends. `byo-explorer` goes on without windows, so that the next one is
+there at once, and the dock still shows that it runs. `byo-preferences` ends with its last window.
+What someone wants while it is still starting is kept until it has its `app` object.
+
+Without that object, it is treated like any other app. The one who starts it has to be `byo-apps`:
+a program that someone runs by its path is a second one.
 
 ## Opening something
 

@@ -736,7 +736,9 @@ Programs with `can-start = true` in `system.toml` can have the orchestrator star
 with `?start` and `?end`, and give variables to them in `environment` objects. See
 [`system/orchestrator/SESSION.md`](system/orchestrator/SESSION.md). `byo-apps` does that for
 installed apps: each is an `application` object that takes `?launch`, and `?open` opens files and
-URLs. See [`services/apps/APPS.md`](services/apps/APPS.md).
+URLs. An app is one thing, however many processes it has. Ours only have one: they make an `app`
+object, and get `!activate`, `!open`, `!action` and `!quit` for it instead of being started again. See
+[`services/apps/APPS.md`](services/apps/APPS.md).
 
 ### Files
 

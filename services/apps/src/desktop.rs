@@ -27,6 +27,8 @@ pub struct App {
     pub needs_terminal: bool,
     /// It speaks our protocol.
     pub is_native: bool,
+    /// While it runs, one can tell it things on D-Bus.
+    pub has_bus: bool,
     command: String,
     folder: String,
     path: PathBuf,
@@ -158,6 +160,7 @@ impl App {
             is_hidden: is("NoDisplay"),
             needs_terminal: is("Terminal"),
             is_native: is("X-BYO-Protocol"),
+            has_bus: is("DBusActivatable"),
             command,
             folder: get(main, "Path"),
             path: path.to_owned(),
@@ -221,12 +224,20 @@ impl App {
         (!is_missing || !result.is_empty()).then_some(result)
     }
 
+    /// What its windows say as their `app-id`
+    pub fn window_id(&self) -> &str {
+        match self.window_class.is_empty() {
+            true => &self.id,
+            false => &self.window_class,
+        }
+    }
+
     pub fn folder(&self) -> Option<&str> {
         Some(self.folder.as_str()).filter(|f| !f.is_empty())
     }
 }
 
-fn as_path(item: &str) -> String {
+pub fn as_path(item: &str) -> String {
     match item.strip_prefix("file://") {
         // There can be a host before the path.
         Some(rest) => uri::decode(&rest[rest.find('/').unwrap_or(0)..]),
@@ -234,7 +245,7 @@ fn as_path(item: &str) -> String {
     }
 }
 
-fn as_url(item: &str) -> String {
+pub fn as_url(item: &str) -> String {
     if !item.starts_with('/') {
         return item.to_owned();
     }

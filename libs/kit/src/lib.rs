@@ -1,6 +1,7 @@
 //! What daemons and apps have in common that are written in Rust: reading and writing commands,
 //! icons and other pictures, and kinds of files.
 
+pub mod apps;
 pub mod icons;
 pub mod input;
 pub mod keys;

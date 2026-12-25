@@ -149,16 +149,7 @@ impl Written {
 fn starting_apps() {
     let written = Written::default();
     let (inputs, received) = mpsc::channel();
-    let mut apps = Apps {
-        out: SharedOut::new(written.clone()),
-        inputs,
-        shown: BTreeMap::new(),
-        defaults: Defaults::default(),
-        waiting: HashMap::new(),
-        starts: HashMap::new(),
-        next: 0,
-        languages: Vec::new(),
-    };
+    let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
     let b = app("org.a.B", "Name=B\nExec=b %f\nMimeType=x-scheme-handler/x\nIcon=/no\nActions=n\n[Desktop Action n]\nExec=b -n").unwrap();
     let found = BTreeMap::from([(object_id(&b.id), b)]);
     apps.show(found.clone());
@@ -175,9 +166,7 @@ fn starting_apps() {
     assert!(!written.take().contains("application"));
 
     let mut send = |payload: &str| {
-        for command in parse(payload).unwrap() {
-            apps.command(command);
-        }
+        apps.commands(parse(payload).unwrap(), Instant::now());
         written.take()
     };
     let out = send("?launch 4 org_a_B paths=\"/x\n/y z\"");
@@ -201,4 +190,186 @@ fn starting_apps() {
     let out = send("?apps 0 opener type=x-scheme-handler/x");
     assert!(out.contains("apps=apps:org_a_B"), "{out}");
     assert!(send("?launch 5 gone").contains(".launch 5 error=not-found"));
+}
+
+struct Test {
+    apps: Apps,
+    written: Written,
+    now: Instant,
+    _icons: mpsc::Receiver<Input>,
+}
+
+impl Test {
+    fn new() -> Self {
+        let written = Written::default();
+        let (inputs, icons) = mpsc::channel();
+        let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
+        let actions = "Actions=new;about;\n[Desktop Action new]\nExec=x new\n\
+                       [Desktop Action about]\nExec=x about";
+        let all = [
+            (
+                "org.a.Own",
+                format!("Exec=own %F\nX-BYO-Protocol=true\n{actions}"),
+            ),
+            ("org.a.Other", format!("Exec=other %F\n{actions}")),
+            ("org.a.Bus", "Exec=bus %U\nDBusActivatable=true".to_owned()),
+        ];
+        let all = all.map(|(id, content)| (object_id(id), app(id, &content).unwrap()));
+        apps.show(all.into());
+        written.take();
+        Self {
+            apps,
+            written,
+            now: Instant::now(),
+            _icons: icons,
+        }
+    }
+
+    fn send(&mut self, payload: &str) -> String {
+        self.apps.commands(parse(payload).unwrap(), self.now);
+        self.written.take()
+    }
+
+    fn wait(&mut self, seconds: f64) -> String {
+        self.now += Duration::from_secs_f64(seconds);
+        self.apps.refresh(self.now);
+        self.written.take()
+    }
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[track_caller]
+fn has_no(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part:?} is in {out}");
+}
+
+#[test]
+fn our_apps_run_only_once() {
+    let mut t = Test::new();
+    has(&t.send("?launch 0 org_a_Own"), "?start 0");
+    // Before the first one is there, and while it starts
+    has_no(&t.send("?launch 1 org_a_Own action=about"), "?start");
+    let out = t.send("+process orchestrator:app-own .start 0 process=orchestrator:app-own");
+    has(&out, ".launch 0 process=orchestrator:app-own");
+    has(&out, "@application org_a_Own ~running starting");
+    has_no(&t.send("?open 2 opener type=x"), "?start");
+    has_no(&t.send("?launch 3 org_a_Own paths=\"/a b\n/c\""), "?start");
+    let out = t.send("+app app-own:main app-id=org.a.Own");
+    has(&out, "!action 0 app-own:main name=about");
+    has(&out, "!open 0 app-own:main paths=\"/a b\\n/c\"");
+    has(&out, "running ~starting");
+    has(
+        &t.send("!ack action 0 handled=true"),
+        ".launch 1 process=orchestrator:app-own",
+    );
+
+    // It opens a window by itself if it has none, or else the one in front is shown.
+    has(
+        &t.send("?launch 4 org_a_Own seat=c:s"),
+        "!activate 0 app-own:main seat=c:s",
+    );
+    has(
+        &t.send("!ack activate 0 handled=false"),
+        ".launch 4 error=unhandled",
+    );
+    t.send(
+        "+window-info w:1 window=app-own:1 app-id=org.a.Own order=2
+            +window-info w:2 window=app-own:2 app-id=org.a.Own order=1",
+    );
+    t.send("?launch 5 org_a_Own seat=c:s");
+    has(
+        &t.send("!ack activate 1 handled=false"),
+        ".activate app-own:1 seat=c:s",
+    );
+    has(
+        &t.send("?launch 6 org_a_Own new"),
+        "!action 1 app-own:main name=new",
+    );
+    // Without windows, it still runs.
+    has_no(&t.send("-window-info w:1 -window-info w:2"), "running");
+    has(&t.send("?quit 0 org_a_Own"), "!quit 0 app-own:main");
+    // It ends while it is asked for something.
+    t.send("?launch 7 org_a_Own action=about");
+    let out = t.send("-app app-own:main -process orchestrator:app-own !ack action 2 handled=false");
+    has(&out, "command=\"x about\"");
+    has(&out, "@application org_a_Own ~running");
+}
+
+#[test]
+fn our_apps_without_an_object() {
+    let mut t = Test::new();
+    t.send("?launch 0 org_a_Own");
+    t.send("+process orchestrator:app-own .start 0 process=orchestrator:app-own ?launch 1 org_a_Own action=new");
+    // Now it is clear that it won't have one.
+    let out = t.send("+window-info w:1 window=app-own:1 order=1");
+    has(&out, "command=\"x new\"");
+    has(&out, "running ~starting");
+}
+
+#[test]
+fn others_may_run_more_than_once() {
+    let mut t = Test::new();
+    t.send("?launch 0 org_a_Other");
+    let out = t.send(
+        "+process orchestrator:app-x .start 0 process=orchestrator:app-x ?launch 1 org_a_Other",
+    );
+    has(&out, ".launch 1");
+    has_no(&out, "?start");
+    let window = "+window-info w:1 window=wayland:w1 app-id=other order=1 pid=77";
+    has(&t.send(window), "running ~starting");
+    // It is there.
+    let out = t.send("?launch 2 org_a_Other seat=c:s");
+    has(&out, ".activate wayland:w1 seat=c:s");
+    has_no(&out, "?start");
+    // The new one tells the old one, and ends.
+    has(&t.send("?launch 3 org_a_Other paths=/a"), "?start 1");
+    t.send("+process orchestrator:app-x-2 .start 1 process=orchestrator:app-x-2");
+    has_no(&t.send("-process orchestrator:app-x-2"), ".activate");
+    has(&t.wait(0.5), ".activate wayland:w1");
+    // The new one has a window.
+    has(&t.send("?launch 4 org_a_Other new"), "?start 2");
+    t.send("+process orchestrator:app-x-2 .start 2 process=orchestrator:app-x-2");
+    t.send("+window-info w:2 window=wayland:w2 app-id=other order=2 pid=78");
+    has_no(&t.wait(20.0), ".activate");
+
+    let out = t.send("?quit 0 org_a_Other");
+    has(&out, ".close wayland:w1");
+    has(&out, ".close wayland:w2");
+    t.send("-window-info w:1 -window-info w:2 -process orchestrator:app-x-2");
+    has_no(&t.wait(1.0), "?end");
+    has(
+        &t.wait(3.0),
+        "?end 3 orchestrator:session process=orchestrator:app-x",
+    );
+    has(&t.send("-process orchestrator:app-x"), "~running");
+
+    t.send("+window-info w:1 window=wayland:w1 app-id=other order=1 pid=77");
+    has(
+        &t.send("?quit 1 org_a_Other force"),
+        "command=\"kill -9 77\"",
+    );
+    // Something that isn't installed
+    t.send("+window-info w:3 window=wayland:w3 app-id=z.exe order=3");
+    let out = t.send("?quit 2 opener window=wayland:w3");
+    has(&out, ".close wayland:w3");
+    has_no(&out, ".close wayland:w1");
+}
+
+#[test]
+fn some_can_be_told_on_dbus() {
+    let mut t = Test::new();
+    t.send("+app-bus dbus:apps +window-info w:1 window=wayland:w1 app-id=org.a.Bus order=1");
+    let out = t.send("?launch 0 org_a_Bus paths=\"/a b\"");
+    has(
+        &out,
+        "?tell-app 0 dbus:apps name=org.a.Bus urls=file:///a%20b",
+    );
+    has(&t.send(".tell-app 0"), ".launch 0 app=apps:org_a_Bus");
+    has(&t.wait(0.5), ".activate wayland:w1");
+    t.send("?launch 1 org_a_Bus paths=/c");
+    has(&t.send(".tell-app 1 error=not-running"), "?start 2");
 }

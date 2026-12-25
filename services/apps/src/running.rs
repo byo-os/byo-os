@@ -1,0 +1,570 @@
+//! Which apps run, and what happens if one that runs is to be started. To people, an app is one
+//! thing, however many processes and windows it has.
+//!
+//! An app that was made for BYO/OS has an `app` object, and gets events for it instead of being
+//! started again. Others are, and either have another process then, or give what they have got to
+//! the one that runs already.
+
+use std::collections::HashSet;
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo::tree::{ObjectState, PropValue};
+use byo_kit::out::{flag, val};
+
+use super::Apps;
+
+/// How long an app may take until it has a window.
+pub const PATIENCE: Duration = Duration::from_secs(15);
+
+/// For the window of an app that has given what it got to one that runs already
+const HANDOVER: Duration = Duration::from_millis(400);
+
+/// How long an app without windows may take to end after it was told to.
+const FAREWELL: Duration = Duration::from_secs(3);
+
+/// Someone may have been asked whether to save something, and not want to end it after all.
+const CHANGED_MIND: Duration = Duration::from_secs(60);
+
+/// What someone wants an app to do, and who gets the answer.
+#[derive(Debug, Clone)]
+pub struct Wish {
+    pub kind: String,
+    pub seq: u64,
+    /// The ID of its object
+    pub app: String,
+    pub action: Option<String>,
+    /// Paths and URLs
+    pub items: Vec<String>,
+    /// A new window, if there is one already
+    pub is_new: bool,
+    pub seat: Option<String>,
+}
+
+impl Wish {
+    /// Only that it is there, and nothing else
+    fn is_plain(&self) -> bool {
+        self.action.is_none() && self.items.is_empty() && !self.is_new
+    }
+
+    fn seat(&self) -> Vec<Prop> {
+        let seat = self.seat.iter();
+        seat.map(|s| val("seat", s.as_str())).collect()
+    }
+}
+
+/// A process that we have started
+pub struct Started {
+    pub process: String,
+    pub app: String,
+    pub since: Instant,
+}
+
+/// It may tell the one that runs already, and that has to come to the front then.
+pub struct Handover {
+    pub wish: Wish,
+    /// Those that there were before
+    pub windows: HashSet<String>,
+    /// `None` if it is over with something else than a process
+    pub process: Option<String>,
+    pub due: Option<Instant>,
+    pub until: Instant,
+}
+
+/// An app that should end
+pub struct Leaving {
+    app: String,
+    since: Instant,
+    /// When its last window was closed
+    empty_since: Option<Instant>,
+}
+
+/// What everyone sees of an app
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Told {
+    pub is_running: bool,
+    pub is_starting: bool,
+}
+
+fn text<'a>(object: &'a ObjectState, name: &str) -> &'a str {
+    match object.props.get(name) {
+        Some(PropValue::Str(value)) => value,
+        _ => "",
+    }
+}
+
+fn client(id: &str) -> &str {
+    id.split(':').next().unwrap_or_default()
+}
+
+impl Apps {
+    /// The app that a window or an `app` object belongs to
+    fn app_of(&self, object: &ObjectState) -> Option<String> {
+        let id = text(object, "app-id");
+        let best = self.shown.iter().filter_map(|(object, shown)| {
+            let rank = byo_kit::apps::rank(id, shown.app.window_id(), object)?;
+            Some((rank, shown.app.is_hidden, object))
+        });
+        let best = best.min().map(|(.., object)| object.clone());
+        // It may not say it, but we have started it.
+        best.or_else(|| {
+            let of = match text(object, "window") {
+                "" => object.id.as_str(),
+                window => window,
+            };
+            let process = format!("orchestrator:{}", client(of));
+            let mut started = self.started.iter();
+            started
+                .find(|s| s.process == process)
+                .map(|s| s.app.clone())
+        })
+    }
+
+    /// The `window-info` objects of an app, the one in front last. Dialogs aren't windows.
+    fn windows_of(&self, app: &str) -> Vec<&ObjectState> {
+        let mut windows = self.tree.objects_of_type("window-info");
+        windows.retain(|w| text(w, "parent").is_empty());
+        windows.retain(|w| self.app_of(w).as_deref() == Some(app));
+        windows.sort_by_key(|w| text(w, "order").parse::<i64>().unwrap_or(0));
+        windows
+    }
+
+    fn window_ids(&self, app: &str) -> HashSet<String> {
+        self.windows_of(app).iter().map(|w| w.id.clone()).collect()
+    }
+
+    /// The object of a running app that takes events
+    fn native(&self, app: &str) -> Option<String> {
+        let objects = self.tree.objects_of_type("app");
+        let mut own = objects
+            .iter()
+            .filter(|o| self.app_of(o).as_deref() == Some(app));
+        own.next().map(|o| o.id.clone())
+    }
+
+    fn runs(&self, process: &str) -> bool {
+        self.tree.get(&process.to_owned()).is_some()
+    }
+
+    /// A process of an app that has nothing to show yet
+    fn is_starting(&self, app: &str, now: Instant) -> bool {
+        let mut started = self.started.iter().filter(|s| s.app == app);
+        started.any(|s| s.since + PATIENCE > now)
+            && self.windows_of(app).is_empty()
+            && self.native(app).is_none()
+    }
+
+    /// Whether someone waits for a process of an app right now, which has no name yet
+    fn is_asked_for(&self, app: &str) -> bool {
+        self.waiting.values().any(|w| w.wish.app == app)
+    }
+
+    pub fn wish(&mut self, mut wish: Wish, now: Instant) -> Result<(), String> {
+        let app = &self.shown.get(&wish.app).ok_or("not-found")?.app;
+        let (is_native, has_bus) = (app.is_native, app.has_bus);
+        if let Some(action) = &wish.action
+            && !app.actions.iter().any(|a| a.id == *action)
+        {
+            return Err("invalid".into());
+        }
+        if wish.is_new && !is_native && wish.action.is_none() && wish.items.is_empty() {
+            // Many only show the window that they have if they are just started again.
+            let mut actions = app.actions.iter().map(|a| &a.id);
+            let new = actions.find(|a| ["new-window", "NewWindow"].contains(&a.as_str()));
+            wish.action = new.cloned();
+        }
+        let is_starting = self.is_asked_for(&wish.app) || self.is_starting(&wish.app, now);
+        if is_native {
+            if let Some(object) = self.native(&wish.app) {
+                self.tell(&object, wish);
+                return Ok(());
+            }
+            if is_starting {
+                self.queue.push(wish);
+                return Ok(());
+            }
+        }
+        if wish.is_plain() {
+            if let Some(window) = self.windows_of(&wish.app).last() {
+                let window = text(window, "window").to_owned();
+                self.show_window(&window, &wish);
+                self.done(&wish, None);
+                return Ok(());
+            }
+            if is_starting {
+                self.done(&wish, None);
+                return Ok(());
+            }
+        }
+        let windows = self.window_ids(&wish.app);
+        if has_bus
+            && !windows.is_empty()
+            && let Some(bus) = self
+                .tree
+                .objects_of_type("app-bus")
+                .first()
+                .map(|b| b.id.clone())
+        {
+            self.tell_bus(&bus, wish);
+            return Ok(());
+        }
+        self.start(wish)
+    }
+
+    /// Someone who was asked says how it went.
+    pub fn done(&self, wish: &Wish, process: Option<&str>) {
+        let process = process.map(|p| val("process", p));
+        let mut props: Vec<Prop> = process.into_iter().collect();
+        props.push(val("app", format!("apps:{}", wish.app)));
+        self.answer(&wish.kind, wish.seq, &props);
+    }
+
+    pub fn failed(&self, wish: &Wish, error: &str) {
+        let props = [
+            val("error", error),
+            val("app", format!("apps:{}", wish.app)),
+        ];
+        self.answer(&wish.kind, wish.seq, &props);
+    }
+
+    fn show_window(&self, window: &str, wish: &Wish) {
+        self.out
+            .batch(|em| em.message("activate", window, &wish.seat()));
+    }
+
+    /// Have an app that runs do it.
+    fn tell(&mut self, object: &str, wish: Wish) {
+        let app = &self.shown[&wish.app].app;
+        let has_new = app.actions.iter().any(|a| a.id == "new");
+        let action = wish.action.as_deref();
+        let action = action.or((wish.is_new && has_new).then_some("new"));
+        let mut props = Vec::new();
+        let kind = if !wish.items.is_empty() {
+            let (urls, paths): (Vec<_>, Vec<_>) = wish.items.iter().partition(|i| is_url(i));
+            if !paths.is_empty() {
+                let paths: Vec<String> = paths.iter().map(|p| super::desktop::as_path(p)).collect();
+                props.push(val("paths", paths.join("\n")));
+            }
+            props.extend(urls.first().map(|u| val("url", u.as_str())));
+            "open"
+        } else if let Some(action) = action {
+            props.push(val("name", action));
+            "action"
+        } else {
+            "activate"
+        };
+        props.extend(wish.seat());
+        let seq = self.event(kind, object, &props);
+        self.asked.insert((kind, seq), wish);
+    }
+
+    fn event(&mut self, kind: &'static str, object: &str, props: &[Prop]) -> u64 {
+        let next = self.events.entry(kind).or_default();
+        let seq = *next;
+        *next += 1;
+        self.out.batch(|em| em.event(kind, seq, object, props));
+        seq
+    }
+
+    pub fn acknowledged(&mut self, kind: &str, seq: u64, is_handled: bool) {
+        let key = self.asked.keys().find(|(k, s)| *k == kind && *s == seq);
+        let Some(key) = key.copied() else {
+            return;
+        };
+        let wish = self.asked.remove(&key).expect("it was found");
+        let native = self.native(&wish.app);
+        let process = native.map(|o| format!("orchestrator:{}", client(&o)));
+        if !is_handled {
+            if process.is_none() {
+                // It ended before it could do it.
+                if let Err(e) = self.start(wish.clone()) {
+                    self.failed(&wish, &e);
+                }
+                return;
+            }
+            // Most don't care which window it is.
+            let window = self
+                .windows_of(&wish.app)
+                .last()
+                .map(|w| text(w, "window").to_owned());
+            match window.filter(|_| kind == "activate") {
+                Some(window) => self.show_window(&window, &wish),
+                None => return self.failed(&wish, "unhandled"),
+            }
+        }
+        self.done(&wish, process.as_deref());
+    }
+
+    /// Apps with GTK and so on say on D-Bus that they can do this.
+    fn tell_bus(&mut self, bus: &str, wish: Wish) {
+        let mut props = vec![val("name", self.shown[&wish.app].app.id.as_str())];
+        props.extend(wish.action.iter().map(|a| val("action", a.as_str())));
+        if !wish.items.is_empty() {
+            let urls: Vec<String> = wish
+                .items
+                .iter()
+                .map(|i| super::desktop::as_url(i))
+                .collect();
+            props.push(val("urls", urls.join("\n")));
+        }
+        let seq = self.next;
+        self.next += 1;
+        self.out
+            .batch(|em| em.request("tell-app", seq, bus, &props));
+        let handover = Handover {
+            windows: self.window_ids(&wish.app),
+            wish,
+            process: None,
+            due: None,
+            until: Instant::now() + PATIENCE,
+        };
+        self.on_bus.insert(seq, handover);
+    }
+
+    pub fn told_bus(&mut self, seq: u64, has_failed: bool, now: Instant) {
+        let Some(mut handover) = self.on_bus.remove(&seq) else {
+            return;
+        };
+        if has_failed {
+            if let Err(e) = self.start(handover.wish.clone()) {
+                self.failed(&handover.wish, &e);
+            }
+            return;
+        }
+        self.done(&handover.wish, None);
+        handover.due = Some(now + HANDOVER);
+        self.handovers.push(handover);
+    }
+
+    /// A process runs now.
+    pub fn has_started(&mut self, process: &str, wish: &Wish, now: Instant) {
+        let windows = self.window_ids(&wish.app);
+        self.started.push(Started {
+            process: process.to_owned(),
+            app: wish.app.clone(),
+            since: now,
+        });
+        if !windows.is_empty() {
+            self.handovers.push(Handover {
+                wish: wish.clone(),
+                windows,
+                process: Some(process.to_owned()),
+                due: None,
+                until: now + PATIENCE,
+            });
+        }
+    }
+
+    /// Have an app end, with all that it has. `app` is an object, or else a window of it.
+    pub fn quit(
+        &mut self,
+        app: &str,
+        window: Option<&str>,
+        force: bool,
+        now: Instant,
+    ) -> Result<(), String> {
+        let infos = self.tree.objects_of_type("window-info");
+        let info = window.and_then(|w| infos.iter().find(|i| text(i, "window") == w).copied());
+        let app = match info {
+            Some(info) => self.app_of(info),
+            None => Some(app.to_owned()),
+        };
+        let known = app.filter(|a| self.shown.contains_key(a));
+        let windows: Vec<&ObjectState> = match (&known, info) {
+            (Some(app), _) => self.windows_of(app),
+            // Nobody knows it, but its windows say the same.
+            (None, Some(info)) => {
+                let same = |w: &&ObjectState| {
+                    let is_same = |name| text(w, name) == text(info, name);
+                    is_same("app-id") && client(text(w, "window")) == client(text(info, "window"))
+                };
+                let is_alone = text(info, "app-id").is_empty();
+                let own = infos.into_iter().filter(same);
+                own.filter(|w| !is_alone || w.id == info.id).collect()
+            }
+            (None, None) => return Err("not-found".into()),
+        };
+        let mut processes: Vec<String> = Vec::new();
+        if let Some(app) = &known {
+            let started = self.started.iter().filter(|s| s.app == *app);
+            processes.extend(started.map(|s| s.process.clone()));
+        }
+        let native = known.as_ref().and_then(|a| self.native(a));
+        if force {
+            processes.extend(native.map(|o| format!("orchestrator:{}", client(&o))));
+            let pids: HashSet<u32> = windows
+                .iter()
+                .filter_map(|w| text(w, "pid").parse().ok())
+                .filter(|p| *p > 1)
+                .collect();
+            for window in &windows {
+                let process = format!("orchestrator:{}", client(text(window, "window")));
+                // That of others is for all of their windows.
+                if text(window, "pid").is_empty() && process.contains(":app-") {
+                    processes.push(process);
+                }
+            }
+            processes.sort();
+            processes.dedup();
+            for process in &processes {
+                self.end(process, true);
+            }
+            for pid in pids {
+                let props = [val("command", format!("kill -9 {pid}")), flag("foreign")];
+                let seq = self.next;
+                self.next += 1;
+                let session = "orchestrator:session";
+                self.out
+                    .batch(|em| em.request("start", seq, session, &props));
+            }
+            return Ok(());
+        }
+        if let Some(object) = native {
+            // It may still ask whether to save something.
+            self.event("quit", &object, &[]);
+            return Ok(());
+        }
+        let windows: Vec<String> = windows
+            .iter()
+            .map(|w| text(w, "window").to_owned())
+            .collect();
+        self.out.batch(|em| {
+            let mut windows = windows.iter();
+            windows.try_for_each(|w| em.message("close", w, &[] as &[Prop]))
+        });
+        if let Some(app) = known {
+            self.leaving.retain(|l| l.app != app);
+            self.leaving.push(Leaving {
+                app,
+                since: now,
+                empty_since: None,
+            });
+        }
+        Ok(())
+    }
+
+    fn end(&mut self, process: &str, force: bool) {
+        let mut props = vec![val("process", process)];
+        props.extend(force.then(|| flag("force")));
+        let seq = self.next;
+        self.next += 1;
+        let session = "orchestrator:session";
+        self.out.batch(|em| em.request("end", seq, session, &props));
+    }
+
+    /// Do what it is time for, and tell everyone what runs.
+    pub fn refresh(&mut self, now: Instant) {
+        let mut started = std::mem::take(&mut self.started);
+        started.retain(|s| self.runs(&s.process));
+        self.started = started;
+
+        for wish in std::mem::take(&mut self.queue) {
+            let is_starting = self.is_asked_for(&wish.app) || self.is_starting(&wish.app, now);
+            if let Some(object) = self.native(&wish.app) {
+                self.tell(&object, wish);
+            } else if is_starting {
+                self.queue.push(wish);
+            } else if let Err(e) = self.start(wish.clone()) {
+                // It has no `app` object, so there has to be another process.
+                self.failed(&wish, &e);
+            }
+        }
+
+        for mut handover in std::mem::take(&mut self.handovers) {
+            let windows = self.window_ids(&handover.wish.app);
+            let is_new = windows.iter().any(|w| !handover.windows.contains(w));
+            if is_new || handover.until <= now {
+                continue;
+            }
+            let is_over = handover.process.as_ref().is_some_and(|p| !self.runs(p));
+            if is_over && handover.due.is_none() {
+                handover.due = Some(now + HANDOVER);
+            }
+            if handover.due.is_none_or(|due| due > now) {
+                self.handovers.push(handover);
+            } else if let Some(window) = self.windows_of(&handover.wish.app).last() {
+                let window = text(window, "window").to_owned();
+                self.show_window(&window, &handover.wish);
+            }
+        }
+
+        for mut leaving in std::mem::take(&mut self.leaving) {
+            if !self.windows_of(&leaving.app).is_empty() {
+                leaving.empty_since = None;
+                if leaving.since + CHANGED_MIND > now {
+                    self.leaving.push(leaving);
+                }
+                continue;
+            }
+            let since = *leaving.empty_since.get_or_insert(now);
+            if since + FAREWELL > now {
+                self.leaving.push(leaving);
+                continue;
+            }
+            // Those that only hide their windows
+            let own = self.started.iter().filter(|s| s.app == leaving.app);
+            let own: Vec<String> = own.map(|s| s.process.clone()).collect();
+            own.iter().for_each(|process| self.end(process, false));
+        }
+
+        let mut news = Vec::new();
+        let objects = ["window-info", "app"].map(|kind| self.tree.objects_of_type(kind));
+        let objects = objects.iter().flatten();
+        let there: HashSet<String> = objects.filter_map(|o| self.app_of(o)).collect();
+        for (id, shown) in &self.shown {
+            let is_there = there.contains(id);
+            let mut own = self.started.iter().filter(|s| s.app == *id).peekable();
+            let has_process = own.peek().is_some();
+            let is_starting = !is_there && own.any(|s| s.since + PATIENCE > now);
+            let told = Told {
+                is_running: is_there || (has_process && !is_starting),
+                is_starting,
+            };
+            if told != shown.told {
+                news.push((id.clone(), told));
+            }
+        }
+        if news.is_empty() {
+            return;
+        }
+        self.out.batch(|em| {
+            for (id, told) in &news {
+                let set = |name: &'static str, is_on| match is_on {
+                    true => flag(name),
+                    false => Prop::remove(name),
+                };
+                let props = [
+                    set("running", told.is_running),
+                    set("starting", told.is_starting),
+                ];
+                em.patch("application", id, &props)?;
+            }
+            Ok(())
+        });
+        for (id, told) in news {
+            if let Some(shown) = self.shown.get_mut(&id) {
+                shown.told = told;
+            }
+        }
+    }
+
+    /// When to call `refresh` even if nothing happens
+    pub fn next_refresh(&self, now: Instant) -> Option<Instant> {
+        let started = self.started.iter().map(|s| s.since + PATIENCE);
+        let handovers = self.handovers.iter().map(|h| h.due.unwrap_or(h.until));
+        let leaving = self.leaving.iter();
+        let leaving = leaving.map(|l| {
+            l.empty_since
+                .map_or(l.since + CHANGED_MIND, |s| s + FAREWELL)
+        });
+        started
+            .chain(handovers)
+            .chain(leaving)
+            .filter(|t| *t > now)
+            .min()
+    }
+}
+
+fn is_url(item: &str) -> bool {
+    !item.starts_with('/') && !item.starts_with("file://") && item.contains(':')
+}

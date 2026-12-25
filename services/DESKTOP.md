@@ -32,6 +32,7 @@ What is here applies to all of them:
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
 | `popup`                       | [Menus that open somewhere](popups/POPUPS.md) |               |
 | `application`                 | [Installed apps](apps/APPS.md)          | `*.desktop` files   |
+| `app`                         | [An app that runs](apps/APPS.md#an-app-that-runs-only-once) | `org.freedesktop.Application`, by `app-bus` |
 | `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
 
 There is no type for these, as they exist already:
