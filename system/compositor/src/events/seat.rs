@@ -704,7 +704,10 @@ impl Run<'_> {
         let down = input.state == ButtonState::Pressed;
         let held = &mut self.seats.modifiers;
         if down {
-            held.insert(input.key_code);
+            // AltGr is there to type characters, unlike Alt.
+            if input.logical_key != Key::AltGraph {
+                held.insert(input.key_code);
+            }
         } else {
             held.remove(&input.key_code);
         }

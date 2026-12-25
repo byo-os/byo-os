@@ -63,6 +63,8 @@ pub struct Person {
     pub keyboard: KeyboardHandle<State>,
     /// Whether they are told to repeat keys.
     clients_repeat: bool,
+    /// Whether AltGr is pressed.
+    alt_gr: bool,
     /// Milliseconds until they do.
     repeat_delay: i32,
     /// The last key, and when it was pressed.
@@ -171,6 +173,7 @@ impl State {
             pointer,
             keyboard,
             clients_repeat: true,
+            alt_gr: false,
             repeat_delay: REPEAT_DELAY,
             last_key: None,
             meanings: Meanings::new(&keymap),
@@ -638,6 +641,15 @@ impl State {
             key,
             "Shift" | "Control" | "Alt" | "AltGraph" | "Meta" | "Super" | "CapsLock" | "NumLock"
         );
+        if key == "AltGraph" {
+            self.people[who].alt_gr = true;
+            let is_known =
+                code.is_some_and(|c| self.meaning(who, c) == xkb::Keysym::ISO_Level3_Shift);
+            if !is_known {
+                // It would be another Alt. We type what it leads to by ourselves.
+                return true;
+            }
+        }
         if !is_modifier {
             self.match_modifiers(who, props);
         }
@@ -651,6 +663,13 @@ impl State {
             }
             return false;
         };
+        // The text that dead keys lead to comes with the next key. If they lead to nothing,
+        // that has no meaning.
+        let is_composing = key == "Dead"
+            || (key == "Unidentified" && xkb::keysym_to_utf32(self.meaning(who, code)) >= 0x20);
+        if is_composing {
+            return true;
+        }
         let Some(wanted) = wanted.filter(|_| !is_modifier) else {
             self.press(who, code, KeyState::Pressed);
             return true;
@@ -674,7 +693,7 @@ impl State {
             }
         }
         if differs(self.meaning(who, code)) {
-            if mods.iso_level3_shift || mods.alt {
+            if self.people[who].alt_gr || mods.iso_level3_shift || mods.alt {
                 if let Some(text) = text.filter(|t| !t.is_empty()) {
                     self.type_text(who, text);
                     return true;
@@ -705,6 +724,9 @@ impl State {
     }
 
     fn key_up(&mut self, who: usize, props: &[Prop]) -> bool {
+        if prop(props, "key") == Some("AltGraph") {
+            self.people[who].alt_gr = false;
+        }
         let Some(code) = prop(props, "code").and_then(keycode) else {
             return false;
         };
