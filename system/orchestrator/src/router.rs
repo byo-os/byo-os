@@ -256,6 +256,45 @@ impl Router {
         }
     }
 
+    /// The unfinished batch that has to be finished before these commands: some of the
+    /// objects they name are in an expansion that is part of it, or earlier commands wait
+    /// for it, too.
+    fn batch_with_objects_of(
+        &mut self,
+        from: ProcessId,
+        client: &str,
+        commands: &[Command],
+    ) -> Option<&mut PendingBatch> {
+        let is_from = |m: &RouterMsg| matches!(m, RouterMsg::Byo { from: f, .. } if *f == from);
+        let named = |cmd: &Command| match cmd {
+            Command::Upsert { id, .. }
+            | Command::Patch { id, .. }
+            | Command::Destroy { id, .. } => Some(crate::id::qualify(client, id)),
+            Command::Message { target, .. } => Some(crate::id::qualify(client, target)),
+            Command::Request { targets, .. } => Some(crate::id::qualify(client, targets.first()?)),
+            _ => None,
+        };
+        let is_waited_for = |batch: &PendingBatch| {
+            let bodies = batch.received.iter().filter(|(e, _)| e.daemon == from);
+            let new: HashSet<String> = bodies
+                .flat_map(|(_, body)| body)
+                .filter_map(|cmd| match cmd {
+                    Command::Upsert { id, .. } => Some(crate::id::qualify(client, id)),
+                    _ => None,
+                })
+                .collect();
+            !new.is_empty()
+                && commands
+                    .iter()
+                    .filter_map(named)
+                    .any(|id| new.contains(&id))
+        };
+        // The latest, so that they stay in order.
+        let batches = self.pending_batches.iter_mut().rev();
+        let mut batches = batches.filter(|b| b.then.iter().any(is_from) || is_waited_for(b));
+        batches.next()
+    }
+
     /// Handle pre-parsed BYO commands from a process.
     fn handle_byo(&mut self, from: ProcessId, commands: Vec<Command>) {
         let Some(client) = self.client_name(from).map(str::to_owned) else {
@@ -307,6 +346,13 @@ impl Router {
         ) else {
             return;
         };
+
+        // A daemon that has answered can go on with what it has made, although it isn't
+        // there yet for as long as others haven't.
+        if let Some(batch) = self.batch_with_objects_of(from, &client, &commands) {
+            batch.then.push(RouterMsg::Byo { from, commands });
+            return;
+        }
 
         for cmd in &mut commands {
             if let Command::Upsert { props, .. }
@@ -699,6 +745,7 @@ impl Router {
     /// Apply a batch whose expansions have all been resolved, then release the
     /// output that was held back behind it.
     fn finish_batch(&mut self, mut batch: PendingBatch) {
+        let then = std::mem::take(&mut batch.then);
         let mut changes = Changes::default();
         // Commands that refer to an object the batch goes on to destroy.
         let mut early = Vec::new();
@@ -753,6 +800,10 @@ impl Router {
         }
 
         self.publish(&changes, batch.from);
+
+        for msg in then {
+            self.handle_now(msg);
+        }
 
         // Now that the objects exist, deliver what refers to them.
         if let Some(from) = batch.from

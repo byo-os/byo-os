@@ -308,3 +308,25 @@ async fn timers_fire_once() {
     send_byo(&mut router, pid(10), "#observe timer").await;
     assert_no_message(&mut late_rx);
 }
+
+/// A daemon goes on with what it has made, while another one still hasn't answered.
+#[tokio::test]
+async fn daemons_can_patch_what_is_not_there_yet() {
+    let (mut router, mut comp, mut ctl, ..) = setup().await;
+    let (other, _other_rx) = mock_process(9, "other");
+    router.add_process(other);
+    send_byo(&mut router, pid(9), "#claim slow").await;
+    send_byo(&mut router, pid(APP), "+button b +slow s").await;
+    recv_byo_raw(&mut ctl);
+    send_byo(&mut router, pid(CTL), ".expand 0 { +view r }").await;
+    send_byo(&mut router, pid(CTL), "@view r a=1").await;
+    send_byo(&mut router, pid(CTL), "+view own").await;
+    assert_no_message(&mut comp);
+    send_byo(&mut router, pid(9), ".expand 0 { +view t }").await;
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view ctl:r +view other:t);
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, @view ctl:r a=1);
+    let out = recv_byo_raw(&mut comp);
+    byo_assert_eq!(out, +view ctl:own);
+}

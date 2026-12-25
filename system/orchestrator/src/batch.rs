@@ -42,6 +42,8 @@ pub struct PendingBatch {
     pub waiting: Vec<PendingExpand>,
     /// Answers received so far.
     pub received: Vec<(PendingExpand, Vec<Command>)>,
+    /// What daemons have sent since that is about their expansions in `received`.
+    pub then: Vec<RouterMsg>,
 }
 
 /// Per-process output queue for ordering guarantees.
