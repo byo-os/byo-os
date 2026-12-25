@@ -247,6 +247,10 @@ pub enum EventKind {
     // Keyboard events
     KeyDown,
     KeyUp,
+    /// Text to insert, however it was typed
+    TextInput,
+    /// Text that an input method hasn't finished yet
+    Composition,
 
     // Focus events
     Focus,
@@ -287,6 +291,8 @@ impl EventKind {
             EventKind::Scroll => "scroll",
             EventKind::KeyDown => "keydown",
             EventKind::KeyUp => "keyup",
+            EventKind::TextInput => "textinput",
+            EventKind::Composition => "composition",
             EventKind::Focus => "focus",
             EventKind::Blur => "blur",
             EventKind::Resize => "resize",
@@ -321,6 +327,8 @@ impl EventKind {
             "scroll" => EventKind::Scroll,
             "keydown" => EventKind::KeyDown,
             "keyup" => EventKind::KeyUp,
+            "textinput" => EventKind::TextInput,
+            "composition" => EventKind::Composition,
             "focus" => EventKind::Focus,
             "blur" => EventKind::Blur,
             "resize" => EventKind::Resize,
@@ -495,6 +503,20 @@ pub enum MessageKind {
     ScrollTo,
     /// `.scroll-by` — adjust scroll position by delta
     ScrollBy,
+    /// `.focus` — give an object the focus of a seat
+    Focus,
+    /// `.blur` — take the focus of a seat away from an object
+    Blur,
+    /// `.text` — insert text into the object that has the focus
+    Text,
+    /// `.compose` — show unfinished text in the object that has the focus
+    Compose,
+    /// `.assign` — give a device to a seat
+    Assign,
+    /// `.keydown` — a key of a keyboard was pressed
+    KeyDown,
+    /// `.keyup` — a key of a keyboard was released
+    KeyUp,
     /// Custom message
     Other(ByteStr),
 }
@@ -505,6 +527,13 @@ impl MessageKind {
         match self {
             MessageKind::ScrollTo => "scroll-to",
             MessageKind::ScrollBy => "scroll-by",
+            MessageKind::Focus => "focus",
+            MessageKind::Blur => "blur",
+            MessageKind::Text => "text",
+            MessageKind::Compose => "compose",
+            MessageKind::Assign => "assign",
+            MessageKind::KeyDown => "keydown",
+            MessageKind::KeyUp => "keyup",
             MessageKind::Other(s) => s,
         }
     }
@@ -515,6 +544,13 @@ impl MessageKind {
         match s.as_ref() {
             "scroll-to" => MessageKind::ScrollTo,
             "scroll-by" => MessageKind::ScrollBy,
+            "focus" => MessageKind::Focus,
+            "blur" => MessageKind::Blur,
+            "text" => MessageKind::Text,
+            "compose" => MessageKind::Compose,
+            "assign" => MessageKind::Assign,
+            "keydown" => MessageKind::KeyDown,
+            "keyup" => MessageKind::KeyUp,
             _ => MessageKind::Other(s),
         }
     }
