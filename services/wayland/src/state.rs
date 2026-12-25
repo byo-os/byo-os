@@ -57,7 +57,7 @@ use crate::sandbox::is_trusted;
 use crate::taskbar::Taskbars;
 use crate::text_input::TextInput;
 use crate::xwayland::X11;
-use crate::{capture, color, shm, text_input, timing};
+use crate::{capture, color, idle, shm, text_input, timing};
 
 /// The monotonic clock, which the compositor uses, too.
 const CLOCK: u32 = libc::CLOCK_MONOTONIC as u32;
@@ -119,6 +119,7 @@ pub struct State {
     pub clipboards: Clipboards,
     pub taskbars: Taskbars,
     pub captures: Captures,
+    pub idle: idle::Wishes,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
 }
@@ -133,6 +134,7 @@ impl State {
         let d = &display;
         shm::create_global(d);
         capture::create_globals(d);
+        idle::create_globals(d);
         text_input::create_global(d);
         color::create_global(d);
         XdgDecorationState::new::<Self>(d);
@@ -201,6 +203,7 @@ impl State {
             clipboards: Clipboards::default(),
             taskbars: Taskbars::new(&display),
             captures: Captures::default(),
+            idle: idle::Wishes::new(),
             frames: HashMap::new(),
             out,
             display,
@@ -431,6 +434,9 @@ impl State {
             return;
         }
         let is_new = !was_mapped;
+        if is_new && let Role::X11(window) = &root.role {
+            root.is_grabbing = self.has_to_get_keys(window);
+        }
         // It ignores those that it knows.
         let surfaces = root.surfaces.iter().map(|p| &p.surface);
         surfaces.for_each(|s| self.output.enter(s));

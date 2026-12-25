@@ -406,9 +406,24 @@ impl KeyboardShortcutsInhibitHandler for State {
 }
 
 impl IdleInhibitHandler for State {
-    // The screen never turns off by itself so far.
-    fn inhibit(&mut self, _: WlSurface) {}
-    fn uninhibit(&mut self, _: WlSurface) {}
+    fn inhibit(&mut self, surface: WlSurface) {
+        Content::of(&surface, |c| c.keeps_awake += 1);
+        if let Some(id) = self.id_of(&surface) {
+            self.refresh(&id);
+        }
+    }
+
+    fn uninhibit(&mut self, surface: WlSurface) {
+        if !surface.is_alive() {
+            return;
+        }
+        Content::of(&surface, |c| {
+            c.keeps_awake = c.keeps_awake.saturating_sub(1)
+        });
+        if let Some(id) = self.id_of(&surface) {
+            self.refresh(&id);
+        }
+    }
 }
 
 // -- Clipboard and dragging ------------------------------------------------------

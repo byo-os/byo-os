@@ -102,6 +102,8 @@ pub struct Root {
     /// The mouse cursor over it.
     pub cursor: String,
     pub purpose: &'static str,
+    /// An X11 window without a window manager that wants the keyboard, such as a launcher.
+    pub is_grabbing: bool,
     /// The seats that have their focus here. It comes back to it if the compositor crashes.
     pub focused_by: String,
     /// Where the caret is, for input methods.
@@ -140,6 +142,7 @@ impl Root {
             radius: 0.0,
             cursor: String::new(),
             purpose: "",
+            is_grabbing: false,
             focused_by: String::new(),
             caret: None,
             is_menu: false,
@@ -173,13 +176,14 @@ impl Root {
     fn takes_keys(&self) -> bool {
         match &self.role {
             Role::Layer(_) => layer::takes_keys(&self.surface),
-            _ => self.kind() == "app-window",
+            _ => self.is_grabbing || self.kind() == "app-window",
         }
     }
 
     /// Whether what had the keyboard before gets it back.
     pub fn is_focus_over(&self) -> bool {
-        matches!(self.role, Role::Layer(_)) && layer::wants_focus(&self.surface)
+        self.is_grabbing
+            || (matches!(self.role, Role::Layer(_)) && layer::wants_focus(&self.surface))
     }
 
     /// The surface at a point, and where that one begins.
@@ -434,6 +438,9 @@ impl Root {
         ];
         Content::of(&placed.surface, |c| {
             props.extend(c.picture());
+            if c.keeps_awake > 0 {
+                props.push(Prop::flag("keep-awake"));
+            }
             em.upsert("view", &c.view_id(), &props)
         })
     }

@@ -14,6 +14,7 @@ mod dmabuf;
 mod drag;
 mod from_x11;
 mod handlers;
+mod idle;
 mod input;
 mod keys;
 mod layer;
@@ -118,6 +119,15 @@ impl State {
                 props,
                 ..
             } if kind == "screenshot" => self.captured(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "idle" || kind == "active" => {
+                let kind = if kind == "idle" { "idle" } else { "active" };
+                self.idle_changed(kind, seq, &props);
+            }
             Command::Upsert { kind, id, props } if kind == "clipboard" && !self.is_own(&id) => {
                 self.offered_by_other(&id, &props);
             }

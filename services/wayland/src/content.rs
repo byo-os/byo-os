@@ -117,6 +117,8 @@ pub struct Content {
     alpha: f32,
     /// Whether the client wants a frame around it, which it can say before it is a window.
     pub is_framed: bool,
+    /// How many objects of the app say that whoever sees this isn't idle.
+    pub keeps_awake: u32,
     pub callbacks: Callbacks,
     /// What tells us that the GPU is done, and whether it has. It may never be.
     waiting: Vec<(RegistrationToken, Rc<Cell<bool>>)>,
@@ -139,6 +141,7 @@ impl Content {
             colors: Colors::default(),
             alpha: 1.0,
             is_framed: false,
+            keeps_awake: 0,
             callbacks: Callbacks::default(),
             waiting: Vec::new(),
         }

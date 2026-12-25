@@ -83,6 +83,18 @@ impl X11 {
 }
 
 impl State {
+    /// Launchers such as `dmenu` grab the keyboard and expect to get it. Xwayland has it
+    /// already if another X11 app has the focus.
+    pub fn has_to_get_keys(&self, window: &X11Surface) -> bool {
+        let is_x11 = |p: &Person| matches!(p.keyboard.current_focus(), Some(Focus::X11(_)));
+        let is_menu = !matches!(
+            window.window_type(),
+            None | Some(WmWindowType::Normal | WmWindowType::Dialog)
+        );
+        let takes_input = window.hints().and_then(|h| h.input) != Some(false);
+        window.is_override_redirect() && !is_menu && takes_input && !self.people.iter().any(is_x11)
+    }
+
     pub fn start_xwayland(&mut self) {
         if self.x11.shell.is_none() {
             self.x11.shell = Some(XWaylandShellState::new::<Self>(&self.display));

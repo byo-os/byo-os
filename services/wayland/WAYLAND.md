@@ -27,6 +27,7 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
+| `idle-notify`, `idle-inhibit` | `?idle` and `?active`, and the `keep-awake` prop          |
 | Clipboard                 | [`clipboard`](../../system/compositor/CLIPBOARD.md)           |
 
 A window has one `input` view in front of its surfaces that gets all events. The daemon finds
@@ -55,6 +56,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `taskbar.rs`: the list of windows, for panels
 - `capture.rs`: screenshots and recordings of the screen
 - `sandbox.rs`: apps that may do less, such as those of Flatpak
+- `idle.rs`: apps that want to know whether someone is there
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `lock.rs`, `clipboard.rs`, `xwayland.rs`
 - `xdnd.rs` and `from_x11.rs`: dragging between Wayland and X11 apps
