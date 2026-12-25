@@ -1,0 +1,30 @@
+# Text fields, with two input methods and a keyboard on the screen.
+#
+#   BYO_CONFIG=examples/ime/demo.toml cargo run -p byo-orchestrator
+#
+# Every process is an ordinary client. Remove one, and the others go on without it.
+
+[[process]]
+name = "compositor"
+command = "cargo run -p byo-compositor"
+
+[[process]]
+name = "text"
+command = "cargo run -p byo-text"
+
+[[process]]
+name = "fields"
+command = "python3 examples/ime/fields.py"
+
+[[process]]
+name = "accents"
+command = "python3 examples/ime/accents.py"
+
+# Takes all letters until F8 turns it off.
+# [[process]]
+# name = "kana"
+# command = "python3 examples/ime/kana.py"
+
+[[process]]
+name = "screen-keyboard"
+command = "python3 examples/ime/keyboard.py"
