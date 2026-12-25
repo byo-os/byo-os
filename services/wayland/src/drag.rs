@@ -27,13 +27,18 @@ pub struct Drag {
 }
 
 impl ClientDndGrabHandler for State {
-    fn started(&mut self, _: Option<WlDataSource>, icon: Option<WlSurface>, seat: Seat<Self>) {
+    fn started(&mut self, source: Option<WlDataSource>, icon: Option<WlSurface>, seat: Seat<Self>) {
         if let Some(person) = self.people.iter_mut().find(|p| p.seat == seat) {
             person.drag = Some(Drag {
                 icon,
                 offset: Point::default(),
                 is_shown: false,
             });
+        }
+        if let Some((xdnd, source)) = self.x11.xdnd.as_mut().zip(source)
+            && let Err(e) = xdnd.start(source)
+        {
+            tracing::warn!("can't drag this to X11 apps: {e}");
         }
     }
 

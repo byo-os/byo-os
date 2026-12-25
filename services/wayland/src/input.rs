@@ -351,6 +351,7 @@ impl State {
         if is_new {
             person.hover = over;
         }
+        let over = hit.as_ref().map(|(.., id)| id.clone());
         let focus = hit.map(|(surface, loc, _)| (surface, loc));
         let has_focus = focus.is_some();
         if moved != Point::default() {
@@ -374,6 +375,7 @@ impl State {
         }
         if is_dragging {
             self.show_drag(who);
+            self.drag_over_x11(who, over.as_deref());
         }
 
         let button = prop(props, "button").and_then(button_code);
@@ -393,6 +395,9 @@ impl State {
                 let buttons = &mut self.people[who].buttons;
                 if buttons.contains(&button) {
                     buttons.retain(|b| *b != button);
+                    if is_dragging && buttons.is_empty() {
+                        self.drop_on_x11();
+                    }
                     self.button(&pointer, button, ButtonState::Released);
                     answer.handled = true;
                 }
@@ -438,6 +443,10 @@ impl State {
             return;
         }
         self.end_drag(who);
+        if let Some(xdnd) = &mut self.x11.xdnd {
+            // It fails if there is no Xwayland any more.
+            let _ = xdnd.leave();
+        }
         let pointer = self.people[who].pointer.clone();
         pointer.unset_grab(self, SERIAL_COUNTER.next_serial(), millis());
         self.leave(who);

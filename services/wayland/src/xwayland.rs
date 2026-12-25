@@ -25,6 +25,7 @@ use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 use crate::root::Role;
 use crate::state::{State, client_state};
 use crate::x11::Connection;
+use crate::xdnd::Xdnd;
 
 /// How long to wait before XWayland is started again.
 const RESTART: Duration = Duration::from_secs(1);
@@ -62,6 +63,7 @@ pub struct X11 {
     client: Option<Client>,
     pub display: Option<u32>,
     extra: Option<Connection>,
+    pub xdnd: Option<Xdnd>,
 }
 
 impl State {
@@ -136,7 +138,13 @@ impl State {
         self.x11.extra = Connection::new(number)
             .inspect_err(|e| tracing::warn!("can't connect to Xwayland: {e}"))
             .ok();
-        self.listen_x11();
+        self.x11.xdnd = Xdnd::new(number)
+            .inspect_err(|e| tracing::warn!("can't drag to X11 apps: {e}"))
+            .ok();
+        let extra = self.x11.extra.as_ref().and_then(|x| x.fd().ok());
+        self.listen_x11(extra, |x11| x11.extra.is_some());
+        let xdnd = self.x11.xdnd.as_ref().and_then(|x| x.fd().ok());
+        self.listen_x11(xdnd, |x11| x11.xdnd.is_some());
         tracing::info!("X11 apps can use DISPLAY=:{number}");
         self.scale_x11();
         self.share_clipboard_with_x11();
@@ -210,18 +218,17 @@ impl State {
         self.refresh(&id);
     }
 
-    /// Find out when windows have drawn themselves in a new size.
-    fn listen_x11(&mut self) {
-        let fd = self.x11.extra.as_ref().and_then(|x| x.fd().ok());
+    /// Wake up when a connection has something to read, for as long as it is there.
+    fn listen_x11(&mut self, fd: Option<OwnedFd>, is_there: fn(&X11) -> bool) {
         let Some(fd) = fd else {
             return;
         };
         // What there is to read is read after each turn of the loop.
         let source = Generic::new(fd, Interest::READ, Mode::Level);
-        let result = self.handle.insert_source(source, |_, _, state| {
-            Ok(match state.x11.extra {
-                Some(_) => PostAction::Continue,
-                None => PostAction::Remove,
+        let result = self.handle.insert_source(source, move |_, _, state| {
+            Ok(match is_there(&state.x11) {
+                true => PostAction::Continue,
+                false => PostAction::Remove,
             })
         });
         if let Err(e) = result {
@@ -229,6 +236,7 @@ impl State {
         }
     }
 
+    /// Find out which windows have drawn themselves in a new size.
     pub fn update_x11_sizes(&mut self) {
         let Some(extra) = &mut self.x11.extra else {
             return;
@@ -236,6 +244,7 @@ impl State {
         let drawn = extra.drawn().unwrap_or_else(|_| {
             // Xwayland has ended.
             self.x11.extra = None;
+            self.x11.xdnd = None;
             Vec::new()
         });
         for id in drawn {

@@ -26,6 +26,7 @@ mod taskbar;
 mod text_input;
 mod timing;
 mod x11;
+mod xdnd;
 mod xwayland;
 
 use std::io::{self, Read};
@@ -251,6 +252,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
         state.update_locks();
         state.update_taskbars();
         state.update_x11_sizes();
+        state.update_xdnd();
         state.flush_x11();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");

@@ -1,0 +1,488 @@
+//! Dragging something from a Wayland app to one of X11, with
+//! [XDND](https://freedesktop.org/wiki/Specifications/XDND/).
+//!
+//! X11 apps can't be the source yet: they don't see windows that aren't of X11.
+
+use std::collections::{HashMap, HashSet};
+use std::io::{self, Read as _};
+use std::os::fd::{AsFd as _, OwnedFd};
+
+use smithay::reexports::calloop::generic::Generic;
+use smithay::reexports::calloop::{Interest, Mode, PostAction};
+use smithay::reexports::rustix::pipe;
+use smithay::reexports::wayland_server::Resource as _;
+use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
+use smithay::reexports::wayland_server::protocol::wl_data_source::WlDataSource;
+use smithay::wayland::selection::data_device::with_source_metadata;
+use x11rb::connection::{Connection as _, RequestConnection as _};
+use x11rb::errors::ConnectionError;
+use x11rb::protocol::Event;
+use x11rb::protocol::xproto::{
+    AtomEnum, ClientMessageEvent, ConnectionExt as _, CreateWindowAux, EventMask, PropMode,
+    SELECTION_NOTIFY_EVENT, SelectionNotifyEvent, SelectionRequestEvent, WindowClass,
+};
+use x11rb::rust_connection::RustConnection;
+use x11rb::wrapper::ConnectionExt as _;
+
+use crate::clipboard::{best_kind, with_text_names};
+use crate::root::Role;
+use crate::state::State;
+
+/// The version of the protocol that we know.
+const VERSION: u32 = 5;
+
+/// More than this isn't read from an app.
+const MAX_SIZE: usize = 64 << 20;
+
+x11rb::atom_manager! {
+    Atoms: AtomsCookie {
+        TARGETS,
+        XdndAware,
+        XdndSelection,
+        XdndTypeList,
+        XdndEnter,
+        XdndPosition,
+        XdndStatus,
+        XdndLeave,
+        XdndDrop,
+        XdndFinished,
+        XdndActionCopy,
+    }
+}
+
+pub struct Xdnd {
+    x11: RustConnection,
+    atoms: Atoms,
+    /// It is never shown. Apps think that they get everything from it.
+    window: u32,
+    drag: Option<Drag>,
+    /// To tell drags apart.
+    count: u32,
+}
+
+/// Something that a Wayland app lets someone drag.
+struct Drag {
+    number: u32,
+    source: WlDataSource,
+    kinds: Vec<String>,
+    /// What X11 calls them, and some more names for text.
+    types: Vec<(u32, String)>,
+    /// By type. There is `None` until the app has written it.
+    data: HashMap<u32, Option<Vec<u8>>>,
+    /// Those that wait for data.
+    requests: Vec<SelectionRequestEvent>,
+    target: Option<Target>,
+    is_dropped: bool,
+}
+
+/// The window that it is over.
+struct Target {
+    window: u32,
+    accepts: bool,
+    /// It hasn't said what it thinks of the last position.
+    is_waiting: bool,
+    /// Where the pointer went in the meantime.
+    next: Option<(i16, i16)>,
+}
+
+/// A type that has to be read from the app: the drag, the type, and the app's name for it.
+type Wanted = (u32, u32, String);
+
+impl Xdnd {
+    pub fn new(display: u32) -> Result<Self, Box<dyn std::error::Error>> {
+        let (x11, screen) = RustConnection::connect(Some(&format!(":{display}")))?;
+        let atoms = Atoms::new(&x11)?.reply()?;
+        let window = x11.generate_id()?;
+        let root = x11.setup().roots[screen].root;
+        let (class, none) = (WindowClass::INPUT_ONLY, CreateWindowAux::new());
+        x11.create_window(0, window, root, -1, -1, 1, 1, 0, class, 0, &none)?
+            .check()?;
+        Ok(Self {
+            x11,
+            atoms,
+            window,
+            drag: None,
+            count: 0,
+        })
+    }
+
+    pub fn fd(&self) -> io::Result<OwnedFd> {
+        self.x11.stream().as_fd().try_clone_to_owned()
+    }
+
+    pub fn start(&mut self, source: WlDataSource) -> Result<(), Box<dyn std::error::Error>> {
+        self.leave()?;
+        let kinds = with_source_metadata(&source, |m| m.mime_types.clone())?;
+        let names = with_text_names(&kinds);
+        let atoms: Result<Vec<_>, _> = (names.iter())
+            .map(|name| self.x11.intern_atom(false, name.as_bytes()))
+            .collect();
+        let mut types = Vec::new();
+        for (name, atom) in names.into_iter().zip(atoms?) {
+            types.push((atom.reply()?.atom, name));
+        }
+        self.count += 1;
+        self.drag = Some(Drag {
+            number: self.count,
+            source,
+            kinds,
+            types,
+            data: HashMap::new(),
+            requests: Vec::new(),
+            target: None,
+            is_dropped: false,
+        });
+        Ok(())
+    }
+
+    fn send(&self, window: u32, kind: u32, data: [u32; 5]) -> Result<(), ConnectionError> {
+        let message = ClientMessageEvent::new(32, window, kind, data);
+        self.x11
+            .send_event(false, window, EventMask::NO_EVENT, message)?;
+        self.x11.flush()
+    }
+
+    /// The pointer is over a window of X11, or not over one.
+    pub fn over(
+        &mut self,
+        window: Option<u32>,
+        at: (i16, i16),
+    ) -> Result<(), Box<dyn std::error::Error>> {
+        let Some(drag) = self.drag.as_ref().filter(|d| !d.is_dropped) else {
+            return Ok(());
+        };
+        let old = drag.target.as_ref().map(|t| t.window);
+        if old != window {
+            if let Some(old) = old {
+                self.send(old, self.atoms.XdndLeave, [self.window, 0, 0, 0, 0])?;
+            }
+            let target = match window {
+                Some(window) => self.enter(window)?,
+                None => None,
+            };
+            if let Some(drag) = &mut self.drag {
+                drag.target = target;
+            }
+            self.tell_source();
+        }
+        let Some(target) = self.drag.as_mut().and_then(|d| d.target.as_mut()) else {
+            return Ok(());
+        };
+        if target.is_waiting {
+            target.next = Some(at);
+            return Ok(());
+        }
+        target.is_waiting = true;
+        let window = target.window;
+        self.send_position(window, at)?;
+        Ok(())
+    }
+
+    fn send_position(&self, window: u32, (x, y): (i16, i16)) -> Result<(), ConnectionError> {
+        let at = (x as u16 as u32) << 16 | y as u16 as u32;
+        let data = [self.window, 0, at, 0, self.atoms.XdndActionCopy];
+        self.send(window, self.atoms.XdndPosition, data)
+    }
+
+    fn enter(&self, window: u32) -> Result<Option<Target>, Box<dyn std::error::Error>> {
+        let Some(drag) = &self.drag else {
+            return Ok(None);
+        };
+        let atoms = &self.atoms;
+        let aware = self
+            .x11
+            .get_property(false, window, atoms.XdndAware, AtomEnum::ANY, 0, 1)?
+            .reply()?;
+        let Some(version) = aware.value32().and_then(|mut v| v.next()) else {
+            return Ok(None);
+        };
+        let version = version.min(VERSION);
+        self.x11
+            .set_selection_owner(self.window, atoms.XdndSelection, 0u32)?;
+        let types: Vec<u32> = drag.types.iter().map(|(atom, _)| *atom).collect();
+        let (list, kind) = (atoms.XdndTypeList, AtomEnum::ATOM);
+        self.x11
+            .change_property32(PropMode::REPLACE, self.window, list, kind, &types)?;
+        let first = |i: usize| types.get(i).copied().unwrap_or(0);
+        let flags = version << 24 | u32::from(types.len() > 3);
+        let data = [self.window, flags, first(0), first(1), first(2)];
+        self.send(window, atoms.XdndEnter, data)?;
+        Ok(Some(Target {
+            window,
+            accepts: false,
+            is_waiting: false,
+            next: None,
+        }))
+    }
+
+    /// Let the app show whether it could be dropped.
+    fn tell_source(&self) {
+        let Some(drag) = self.drag.as_ref().filter(|d| !d.is_dropped) else {
+            return;
+        };
+        if !drag.source.is_alive() {
+            return;
+        }
+        let accepts = drag.target.as_ref().is_some_and(|t| t.accepts);
+        let kind = drag.kinds.first().filter(|_| accepts);
+        drag.source.target(kind.cloned());
+        if drag.source.version() >= 3 {
+            drag.source.action(match accepts {
+                true => DndAction::Copy,
+                false => DndAction::None,
+            });
+        }
+    }
+
+    /// The button is about to be released. Returns what to read before the app hears of it,
+    /// because it thinks then that nobody wants anything.
+    pub fn drop(&mut self) -> Result<Vec<Wanted>, ConnectionError> {
+        let Some(drag) = self.drag.as_mut().filter(|d| !d.is_dropped) else {
+            return Ok(Vec::new());
+        };
+        let Some(target) = &drag.target else {
+            self.drag = None;
+            return Ok(Vec::new());
+        };
+        let (window, accepts, is_waiting) = (target.window, target.accepts, target.is_waiting);
+        if !accepts && !is_waiting {
+            self.leave()?;
+            return Ok(Vec::new());
+        }
+        drag.is_dropped = true;
+        let mut seen = HashSet::new();
+        let mut wanted = Vec::new();
+        for (atom, name) in &drag.types {
+            // One of the names for the same thing is enough.
+            let Some(kind) = best_kind(&drag.kinds, name) else {
+                continue;
+            };
+            if seen.insert(kind) && !drag.data.contains_key(atom) {
+                drag.data.insert(*atom, None);
+                wanted.push((drag.number, *atom, kind.to_owned()));
+            }
+        }
+        if !is_waiting {
+            self.send(window, self.atoms.XdndDrop, [self.window, 0, 0, 0, 0])?;
+        }
+        Ok(wanted)
+    }
+
+    /// It ends without anything being dropped.
+    pub fn leave(&mut self) -> Result<(), ConnectionError> {
+        match self.drag.take().and_then(|d| d.target) {
+            Some(t) => self.send(t.window, self.atoms.XdndLeave, [self.window, 0, 0, 0, 0]),
+            None => Ok(()),
+        }
+    }
+
+    fn status(&mut self, flags: u32) -> Result<(), ConnectionError> {
+        let Some(drag) = &mut self.drag else {
+            return Ok(());
+        };
+        let is_dropped = drag.is_dropped;
+        let Some(target) = &mut drag.target else {
+            return Ok(());
+        };
+        target.is_waiting = false;
+        target.accepts = flags & 1 != 0;
+        let (window, accepts, next) = (target.window, target.accepts, target.next.take());
+        if let Some(at) = next {
+            target.is_waiting = true;
+            self.send_position(window, at)?;
+        } else if is_dropped && accepts {
+            self.send(window, self.atoms.XdndDrop, [self.window, 0, 0, 0, 0])?;
+        } else if is_dropped {
+            self.leave()?;
+        }
+        self.tell_source();
+        Ok(())
+    }
+
+    /// Handle what has come from X11. Returns what has to be read.
+    pub fn events(&mut self) -> Result<Vec<Wanted>, ConnectionError> {
+        let mut wanted = Vec::new();
+        while let Some(event) = self.x11.poll_for_event()? {
+            match event {
+                Event::ClientMessage(message) => {
+                    let data = message.data.as_data32();
+                    let target = self.drag.as_ref().and_then(|d| d.target.as_ref());
+                    if message.format != 32 || target.is_none_or(|t| t.window != data[0]) {
+                        continue;
+                    }
+                    if message.type_ == self.atoms.XdndStatus {
+                        self.status(data[1])?;
+                    } else if message.type_ == self.atoms.XdndFinished {
+                        self.drag = None;
+                    }
+                }
+                Event::SelectionRequest(request) => {
+                    wanted.extend(self.requested(request)?);
+                }
+                _ => {}
+            }
+        }
+        Ok(wanted)
+    }
+
+    fn requested(
+        &mut self,
+        request: SelectionRequestEvent,
+    ) -> Result<Option<Wanted>, ConnectionError> {
+        let Some(drag) = &mut self.drag else {
+            self.answer(&request, None)?;
+            return Ok(None);
+        };
+        if request.target == self.atoms.TARGETS {
+            let mut types: Vec<u32> = drag.types.iter().map(|(atom, _)| *atom).collect();
+            types.push(request.target);
+            let bytes = types.iter().flat_map(|t| t.to_ne_bytes()).collect();
+            self.answer(&request, Some((AtomEnum::ATOM.into(), 32, bytes)))?;
+            return Ok(None);
+        }
+        let name = drag.types.iter().find(|(atom, _)| *atom == request.target);
+        let Some(kind) = name.and_then(|(_, name)| best_kind(&drag.kinds, name)) else {
+            self.answer(&request, None)?;
+            return Ok(None);
+        };
+        // It may be there with another name.
+        let same = drag.types.iter().find(|(atom, name)| {
+            drag.data.contains_key(atom) && best_kind(&drag.kinds, name) == Some(kind)
+        });
+        let atom = same.map_or(request.target, |(atom, _)| *atom);
+        let wanted = match drag.data.get(&atom) {
+            Some(Some(data)) => {
+                let data = data.clone();
+                self.answer(&request, Some((request.target, 8, data)))?;
+                return Ok(None);
+            }
+            Some(None) => None,
+            None => Some((drag.number, atom, kind.to_owned())),
+        };
+        if wanted.is_some() {
+            drag.data.insert(atom, None);
+        }
+        drag.requests.push(request);
+        Ok(wanted)
+    }
+
+    /// An app has written what it was asked for.
+    fn loaded(&mut self, number: u32, atom: u32, data: Vec<u8>) -> Result<(), ConnectionError> {
+        let Some(drag) = self.drag.as_mut().filter(|d| d.number == number) else {
+            return Ok(());
+        };
+        drag.data.insert(atom, Some(data));
+        for request in std::mem::take(&mut drag.requests) {
+            self.requested(request)?;
+        }
+        Ok(())
+    }
+
+    /// The answer has a type and the size of its units in bits.
+    fn answer(
+        &self,
+        request: &SelectionRequestEvent,
+        data: Option<(u32, u8, Vec<u8>)>,
+    ) -> Result<(), ConnectionError> {
+        // Old clients don't say which one.
+        let mut property = match request.property {
+            0 => request.target,
+            property => property,
+        };
+        let most = self.x11.maximum_request_bytes().saturating_sub(1024);
+        match data.filter(|(_, _, bytes)| bytes.len() <= most) {
+            Some((kind, format, bytes)) => {
+                let count = bytes.len() as u32 / (format as u32 / 8);
+                self.x11.change_property(
+                    PropMode::REPLACE,
+                    request.requestor,
+                    property,
+                    kind,
+                    format,
+                    count,
+                    &bytes,
+                )?;
+            }
+            None => property = 0,
+        }
+        let event = SelectionNotifyEvent {
+            response_type: SELECTION_NOTIFY_EVENT,
+            sequence: 0,
+            time: request.time,
+            requestor: request.requestor,
+            selection: request.selection,
+            target: request.target,
+            property,
+        };
+        self.x11
+            .send_event(false, request.requestor, EventMask::NO_EVENT, event)?;
+        self.x11.flush()
+    }
+}
+
+impl State {
+    /// Something is being dragged over the surface of a window or popup.
+    pub fn drag_over_x11(&mut self, who: usize, over: Option<&str>) {
+        let Some(xdnd) = &mut self.x11.xdnd else {
+            return;
+        };
+        let root = over.and_then(|id| self.roots.iter().find(|r| r.id == id));
+        let window = root.and_then(|r| match &r.role {
+            Role::X11(window) => Some(window.window_id()),
+            _ => None,
+        });
+        let at = self.people[who].last.upscale(self.scale);
+        if let Err(e) = xdnd.over(window, (at.x.round() as i16, at.y.round() as i16)) {
+            tracing::debug!("can't drag over an X11 window: {e}");
+        }
+    }
+
+    pub fn drop_on_x11(&mut self) {
+        let result = self.x11.xdnd.as_mut().map(Xdnd::drop);
+        self.load_dragged(result);
+    }
+
+    pub fn update_xdnd(&mut self) {
+        let result = self.x11.xdnd.as_mut().map(Xdnd::events);
+        self.load_dragged(result);
+    }
+
+    fn load_dragged(&mut self, wanted: Option<Result<Vec<Wanted>, ConnectionError>>) {
+        match wanted {
+            Some(Ok(wanted)) => wanted.into_iter().for_each(|w| self.load(w)),
+            // Xwayland has ended.
+            Some(Err(_)) => self.x11.xdnd = None,
+            None => {}
+        }
+    }
+
+    /// Read what is dragged from its app.
+    fn load(&mut self, (number, atom, kind): Wanted) {
+        let drag = self.x11.xdnd.as_ref().and_then(|x| x.drag.as_ref());
+        let Some(source) = drag.map(|d| &d.source).filter(|s| s.is_alive()) else {
+            return;
+        };
+        let Ok((read, write)) = pipe::pipe_with(pipe::PipeFlags::CLOEXEC) else {
+            return;
+        };
+        source.send(kind, write.as_fd());
+        let mut data = Vec::new();
+        let source = Generic::new(std::fs::File::from(read), Interest::READ, Mode::Level);
+        let result = self.handle.insert_source(source, move |_, file, state| {
+            let mut buffer = [0; 65536];
+            // SAFETY: It isn't closed.
+            let count = unsafe { file.get_mut() }.read(&mut buffer).unwrap_or(0);
+            data.extend_from_slice(&buffer[..count]);
+            if count > 0 && data.len() <= MAX_SIZE {
+                return Ok(PostAction::Continue);
+            }
+            if let Some(xdnd) = &mut state.x11.xdnd {
+                let _ = xdnd.loaded(number, atom, std::mem::take(&mut data));
+            }
+            Ok(PostAction::Remove)
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't read from an app: {e}");
+        }
+    }
+}

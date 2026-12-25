@@ -61,7 +61,7 @@ pub struct Clipboards {
 }
 
 /// Which kind to ask for if someone wants this one.
-fn best_kind<'a>(kinds: &'a [String], wanted: &str) -> Option<&'a str> {
+pub fn best_kind<'a>(kinds: &'a [String], wanted: &str) -> Option<&'a str> {
     if let Some(kind) = kinds.iter().find(|k| *k == wanted) {
         return Some(kind);
     }
@@ -77,7 +77,7 @@ fn best_kind<'a>(kinds: &'a [String], wanted: &str) -> Option<&'a str> {
 }
 
 /// Text has several names. Those who only know one should be able to paste it.
-fn with_text_names(kinds: &[String]) -> Vec<String> {
+pub fn with_text_names(kinds: &[String]) -> Vec<String> {
     let mut all = kinds.to_vec();
     if best_kind(kinds, TEXT).is_some() {
         for name in [TEXT, "text/plain", "UTF8_STRING", "STRING", "TEXT"] {
