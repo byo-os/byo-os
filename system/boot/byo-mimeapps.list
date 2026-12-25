@@ -1,0 +1,3 @@
+# Which apps open what, unless someone chooses others
+[Default Applications]
+inode/directory=byo-explorer.desktop

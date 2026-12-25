@@ -275,3 +275,171 @@ fn saving() {
     t.send("!press 3 files:v1-foot-yes");
     assert!(Path::new(&t.path("made")).is_dir());
 }
+
+/// A view of files that can be changed, in which `n2.txt` is selected
+fn editable(name: &str) -> Test {
+    // Nothing should get into the real one.
+    let trash = std::env::temp_dir().join(format!("byo-files-data-{}", std::process::id()));
+    // SAFETY: all tests set it to the same.
+    unsafe { std::env::set_var("XDG_DATA_HOME", trash) };
+    let mut t = Test::new(name);
+    let out = t.open("file-view", "editable multiple");
+    assert!(out.contains("draggable"), "{out}");
+    t.send("!select 0 files:v1-p1 selected=2");
+    t
+}
+
+#[test]
+fn renaming() {
+    let mut t = editable("rename");
+    let out = t.send("!keydown 0 files:v1-root key=F2 seat=c:s");
+    assert!(out.contains("+text-field v1-p1-r2-e value=n2.txt"), "{out}");
+    assert!(out.contains(".focus v1-p1-r2-e seat=c:s"), "{out}");
+    assert_eq!(out.matches(".move v1-p1-r2-e").count(), 4, "{out}");
+    t.send("!input 0 files:v1-p1-r2-e value=b");
+    let out = t.send("!change 0 files:v1-p1-r2-e value=\"new name.txt\"");
+    assert!(out.contains("-text-field v1-p1-r2-e"), "{out}");
+    let out = t.wait_for("!select");
+    assert!(out.contains("new name.txt"), "{out}");
+    let path = t.folder.join("new name.txt");
+    assert!(path.exists() && !t.folder.join("n2.txt").exists());
+
+    // And back
+    t.send("!keydown 1 files:v1-root key=z mod-ctrl");
+    t.wait_for("!select");
+    assert!(!path.exists() && t.folder.join("n2.txt").exists());
+    // There is one of that name.
+    t.send("!keydown 2 files:v1-root key=F2");
+    t.send("!change 1 files:v1-p1-r2-e value=n10.txt");
+    t.wait_for("!select");
+    assert_eq!(std::fs::read(t.folder.join("n10.txt")).unwrap(), b"x");
+    assert!(t.folder.join("n10 2.txt").exists());
+    t.send("!keydown 3 files:v1-root key=F2");
+    let out = t.send("!keydown 4 files:v1-root key=Escape");
+    assert!(
+        out.contains("-text-field") && !out.contains("status"),
+        "{out}"
+    );
+}
+
+#[test]
+fn deleting() {
+    let mut t = editable("delete");
+    t.send("!keydown 0 files:v1-root key=Delete");
+    t.wait_for("count=3");
+    assert!(!t.folder.join("n2.txt").exists());
+    t.send("!keydown 1 files:v1-root key=z mod-ctrl");
+    t.wait_for("count=4");
+    assert!(t.folder.join("n2.txt").exists());
+
+    t.send("!select 1 files:v1-p1 selected=2");
+    let out = t.send("!keydown 2 files:v1-root key=Delete mod-shift");
+    assert!(out.contains("+button v1-say-yes"), "{out}");
+    let out = t.send("!press 0 files:v1-say-no");
+    assert!(out.contains("-view v1-status"), "{out}");
+    assert!(t.folder.join("n2.txt").exists());
+    t.send("!keydown 3 files:v1-root key=Delete mod-shift");
+    t.send("!press 1 files:v1-say-yes");
+    t.wait_for("count=3");
+    assert!(!t.folder.join("n2.txt").exists());
+}
+
+#[test]
+fn copying() {
+    let mut t = editable("copy");
+    let out = t.send("!keydown 0 files:v1-root key=c mod-ctrl seat=c:s");
+    let types = "text/uri-list,x-special/gnome-copied-files,text/plain";
+    let copy = format!("types=\"{types}\" name=n2.txt seat=c:s");
+    assert!(out.contains(&copy), "{out}");
+    let id = out
+        .split("+clipboard ")
+        .nth(1)
+        .unwrap()
+        .split(' ')
+        .next()
+        .unwrap();
+    let out = t.send(&format!("?paste 0 {id} type=\"text/uri-list,*/*\""));
+    let uri = format!("file://{}", t.path("n2.txt"));
+    assert!(out.contains(&uri), "{out}");
+    t.send("!keydown 1 files:v1-root key=v mod-ctrl seat=c:s");
+    t.wait_for("n2 2.txt");
+
+    // Someone else has cut a file.
+    let out = t.send("+clipboard x:a seat=c:s types=text/uri-list");
+    assert!(out.contains(&format!("-clipboard {id}")), "{out}");
+    let out = t.send("!keydown 2 files:v1-root key=v mod-ctrl seat=c:s");
+    assert!(out.contains("?paste 0 x:a"), "{out}");
+    let from = t.path("b/in.txt");
+    let list = format!("cut\\nfile://{from}");
+    t.send(&format!(
+        ".paste 0 type=\"x-special/gnome-copied-files\" text=\"{list}\""
+    ));
+    t.wait_for("in.txt");
+    assert!(t.folder.join("in.txt").exists() && !t.folder.join("b/in.txt").exists());
+
+    // Or a picture
+    t.send("!keydown 3 files:v1-root key=v mod-ctrl seat=c:s");
+    t.send(".paste 1 type=image/png data=\"aGk=\"");
+    t.wait_for("Pasted.png");
+    assert_eq!(std::fs::read(t.folder.join("Pasted.png")).unwrap(), b"hi");
+}
+
+#[test]
+fn menus() {
+    let mut t = editable("menu");
+    t.send("+opener apps:opener +application apps:vi name=Vi icon=\"$img(3)\"");
+    let press = "!pointerdown 0 files:v1-root button=2 client-x=5 client-y=6 seat=c:s";
+    let out = t.send(&format!("{press} target=files:v1-p1-r2-n"));
+    assert!(out.contains("+popup v1-menu x=5 y=6 seat=c:s"), "{out}");
+    assert!(out.contains("+menu-item v1-do-rename"), "{out}");
+    assert!(out.contains("?apps 0 apps:opener"), "{out}");
+    let out = t.send(".apps 0 type=text/plain apps=\"apps:vi apps:gone\"");
+    assert!(out.contains("+menu-item v1-do-app0 label=Vi"), "{out}");
+    let out = t.send("!activate 0 files:v1-do-app0");
+    let paths = format!("?launch 1 apps:vi paths=\"{}\"", t.path("n2.txt"));
+    assert!(out.contains(&paths), "{out}");
+    let out = t.send("!close 0 files:v1-menu");
+    assert!(out.contains("-popup v1-menu"), "{out}");
+    // Next to the files
+    let out = t.send(&format!("{press} target=files:v1-p1"));
+    assert!(out.contains("+menu-item v1-do-folder"), "{out}");
+    t.send("!activate 1 files:v1-do-folder seat=c:s");
+    let out = t.wait_for("+text-field");
+    assert!(out.contains("value=\"New folder\""), "{out}");
+}
+
+#[test]
+fn dragging() {
+    let mut t = editable("drag");
+    let out = t.send("!dragstart 0 files:v1-p1 index=2 seat=c:s");
+    assert!(out.contains("+drag drag1"), "{out}");
+    let over = "files:v1-root drag=files:drag1 types=text/uri-list action=copy";
+    // It is there already.
+    let out = t.send(&format!("!dragover 0 {over} target=files:v1-p1"));
+    assert!(out.contains("handled=false"), "{out}");
+    let out = t.send(&format!("!dragover 1 {over} chosen target=files:v1-p1"));
+    assert!(out.contains("handled=true action=copy"), "{out}");
+    // Into the folder `b`
+    let out = t.send(&format!("!dragover 2 {over} target=files:v1-p1-r1-n"));
+    assert!(out.contains("handled=true action=move"), "{out}");
+    assert!(out.contains("@list-item v1-p1-r1"), "{out}");
+    let out = t.send("!drop 0 files:v1-root drag=files:drag1 action=move");
+    assert!(
+        out.contains("-view v1-over") && out.contains("-drag drag1"),
+        "{out}"
+    );
+    t.wait_for("count=3");
+    assert!(t.folder.join("b/n2.txt").exists());
+
+    // From someone else
+    let over = "files:v1-root drag=x:d types=\"text/uri-list\" action=move";
+    let out = t.send(&format!("!dragover 3 {over} target=files:v1-p1"));
+    assert!(out.contains("handled=true action=copy"), "{out}");
+    let out = t.send("!drop 1 files:v1-root drag=x:d action=copy");
+    assert!(out.contains("?paste 0 x:d"), "{out}");
+    let list = format!("file://{}", t.path("b/in.txt"));
+    let out = t.send(&format!(".paste 0 type=text/uri-list text=\"{list}\""));
+    assert!(out.contains(".dropped x:d action=copy"), "{out}");
+    t.wait_for("in.txt");
+    assert!(t.folder.join("b/in.txt").exists());
+}

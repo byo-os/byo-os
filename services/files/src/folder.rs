@@ -394,6 +394,10 @@ pub fn places() -> Vec<Place> {
         let label = path.file_name().unwrap_or_default().to_string_lossy();
         all.push(place(&label, path.clone(), icon));
     }
+    let trash = crate::ops::trash_files();
+    if trash.is_dir() || std::fs::create_dir_all(&trash).is_ok() {
+        all.push(place("Trash", trash, "user-trash"));
+    }
     all.push(place("Computer", "/".into(), "folder-root"));
     let user = std::env::var("USER").unwrap_or_default();
     let roots = ["/run/media", "/media"].map(|r| Path::new(r).join(&user));

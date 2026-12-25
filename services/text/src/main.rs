@@ -448,7 +448,9 @@ impl Daemon {
         };
         // Without a name, it can only be about the one who is there.
         let seat = prop(props, "seat").or(field.only_seat()).map(str::to_owned);
-        let Some(seat) = seat.filter(|s| field.has(s)) else {
+        // One can say what is selected before the focus gets there.
+        let is_early = matches!(verb, Verb::Move { .. } | Verb::Select(_));
+        let Some(seat) = seat.filter(|s| is_early || field.has(s)) else {
             return Ok(());
         };
         let old = field.editor.text().to_owned();
@@ -598,6 +600,7 @@ impl Daemon {
         };
         let text = field.editor.text().to_owned();
         let input = (text != old && field.wants(&EventKind::Input)).then_some("input");
+        let is_here = field.has(seat);
         let change = commit && text != field.committed && field.wants(&EventKind::Change);
         if input.is_some() {
             field.expect_echo(&text);
@@ -610,8 +613,10 @@ impl Daemon {
             let seq = *next;
             *next += 1;
             let value = text.as_str();
-            Emitter::new(&mut self.out)
-                .frame(|em| byo_write!(em, !{kind} {seq} {id} value={value} seat={seat}))?;
+            let mut props = vec![Prop::val("value", value), Prop::val("seat", seat)];
+            // It has lost the focus already otherwise.
+            props.extend((kind == "change" && is_here).then(|| Prop::flag("entered")));
+            Emitter::new(&mut self.out).frame(|em| em.event(kind, seq, id, &props))?;
         }
         self.save(id)
     }

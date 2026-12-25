@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Files
+GenericName=File manager
+Comment=Look at files, and copy, move or delete them
+Keywords=folder;explorer;finder;directory;
+Icon=system-file-manager
+Exec=byo-explorer %F
+Categories=System;FileManager;
+MimeType=inode/directory;
+StartupWMClass=org.byo.Explorer
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new;
+
+[Desktop Action new]
+Name=New window
+Exec=byo-explorer

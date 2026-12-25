@@ -182,7 +182,7 @@ pub fn decode(data: &[u8], size: u32) -> Option<Picture> {
 /// A name, a path or a `file:` URI, and maybe where the app has its own icons.
 pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     let path = match icon.strip_prefix("file://") {
-        Some(uri) => PathBuf::from(decode_uri(uri)),
+        Some(uri) => PathBuf::from(crate::uri::decode(uri)),
         None if icon.starts_with('/') => icon.into(),
         None => find(icon, own)?,
     };
@@ -247,18 +247,6 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
         height,
         rgba: rgba.collect(),
     })
-}
-
-pub fn decode_uri(uri: &str) -> String {
-    let mut bytes = Vec::new();
-    let mut rest = uri.as_bytes();
-    while let Some((first, after)) = rest.split_first() {
-        let code = (*first == b'%').then(|| std::str::from_utf8(after.get(..2)?).ok());
-        let code = code.flatten().and_then(|c| u8::from_str_radix(c, 16).ok());
-        rest = if code.is_some() { &after[2..] } else { after };
-        bytes.push(code.unwrap_or(*first));
-    }
-    String::from_utf8_lossy(&bytes).into_owned()
 }
 
 /// Folders with icons, and their size.

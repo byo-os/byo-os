@@ -1,0 +1,715 @@
+//! What several views, or other programs, have a part in: changing files, the clipboard, drags,
+//! and apps that can open something.
+
+use std::collections::HashMap;
+use std::os::unix::fs::MetadataExt;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::sync::mpsc::Sender;
+
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
+use byo::Prop;
+use byo_kit::out::val;
+use byo_kit::props::{get, has};
+use byo_kit::uri;
+
+use crate::folder::Entry;
+use crate::ops::{self, Done, Job};
+use crate::page::Page;
+use crate::view::{Act, Status, join_paths};
+use crate::{Files, Input, Object};
+
+/// Lists of files, for everyone
+const LIST: &str = "text/uri-list";
+
+/// The same, and whether they were cut
+const CUT_OR_COPIED: &str = "x-special/gnome-copied-files";
+
+/// What can be pasted: files, or else something that becomes one.
+const WANTED: &str =
+    "x-special/gnome-copied-files,text/uri-list,image/png,image/*,video/*,audio/*,text/plain";
+
+/// So much goes through the pipe. More is given as a file.
+const MAX_TEXT: usize = 64 * 1024;
+
+/// Which way something changes files
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Way {
+    New,
+    Undo,
+    Redo,
+}
+
+struct Running {
+    /// The object that it was done in
+    object: String,
+    stop: Arc<AtomicBool>,
+    way: Way,
+}
+
+struct Clip {
+    id: String,
+    /// The files, if they are ours, and whether they were cut
+    own: Option<(Vec<PathBuf>, bool)>,
+    name: Option<String>,
+}
+
+/// Something that was asked for with `?paste`
+struct Pasting {
+    object: String,
+    folder: PathBuf,
+    name: Option<String>,
+    drag: Option<String>,
+}
+
+pub struct Work {
+    sender: Sender<Input>,
+    next: u64,
+    running: HashMap<u64, Running>,
+    undo: Vec<Job>,
+    redo: Vec<Job>,
+    /// By seat
+    clips: HashMap<String, Clip>,
+    drags: HashMap<String, Vec<PathBuf>>,
+    /// Where each `drag` was last, and what would be done there
+    over: HashMap<String, (PathBuf, String)>,
+    pasting: HashMap<u64, Pasting>,
+    requests: u64,
+    /// Names and icons
+    apps: HashMap<String, (String, String)>,
+    opener: Option<String>,
+    /// The object with the menu, the file that it is for, and the apps in it
+    menu: Option<(String, PathBuf, Vec<String>)>,
+    /// What others may still have to open
+    open: std::collections::VecDeque<std::fs::File>,
+}
+
+impl Work {
+    pub fn new(sender: Sender<Input>) -> Self {
+        Self {
+            sender,
+            next: 0,
+            running: HashMap::new(),
+            undo: Vec::new(),
+            redo: Vec::new(),
+            clips: HashMap::new(),
+            drags: HashMap::new(),
+            over: HashMap::new(),
+            pasting: HashMap::new(),
+            requests: 0,
+            apps: HashMap::new(),
+            opener: None,
+            menu: None,
+            open: Default::default(),
+        }
+    }
+
+    fn number(&mut self) -> u64 {
+        self.next += 1;
+        self.next
+    }
+
+    /// What others have made
+    pub fn observe(&mut self, kind: &str, id: &str, props: &[Prop]) -> Option<String> {
+        let text = |name| get(props, name).unwrap_or_default().to_owned();
+        match kind {
+            "opener" => self.opener = Some(id.to_owned()),
+            "application" => {
+                self.apps
+                    .insert(id.to_owned(), (text("name"), text("icon")));
+            }
+            "clipboard" if !has(props, "primary") => {
+                let is_own = |c: &Clip| id.rsplit(':').next() == Some(&c.id) && c.own.is_some();
+                if self.clips.values().any(is_own) && id.starts_with("files:") {
+                    return None;
+                }
+                let clip = Clip {
+                    id: id.to_owned(),
+                    own: None,
+                    name: get(props, "name").map(str::to_owned),
+                };
+                // Only the last one counts, so ours goes.
+                let old = self.clips.insert(text("seat"), clip)?;
+                return old.own.is_some().then_some(old.id);
+            }
+            _ => {}
+        }
+        None
+    }
+
+    pub fn patch(&mut self, kind: &str, id: &str, props: &[Prop]) {
+        if let Some(app) = self.apps.get_mut(id).filter(|_| kind == "application") {
+            if let Some(name) = get(props, "name") {
+                name.clone_into(&mut app.0);
+            }
+            if let Some(icon) = get(props, "icon") {
+                icon.clone_into(&mut app.1);
+            }
+        }
+    }
+
+    pub fn forget(&mut self, kind: &str, id: &str) {
+        match kind {
+            "opener" => self.opener = None,
+            "application" => drop(self.apps.remove(id)),
+            "clipboard" => self.clips.retain(|_, c| c.id != id),
+            _ => {}
+        }
+    }
+}
+
+/// Whether both are on the same disk, so that moving is only another name.
+fn is_same_disk(a: &Path, b: &Path) -> bool {
+    let disk = |p: &Path| std::fs::metadata(p).map(|i| i.dev()).ok();
+    disk(a).is_some_and(|d| Some(d) == disk(b))
+}
+
+/// How others get files.
+fn types_of(paths: &[PathBuf], is_cut: bool) -> String {
+    let mut types = vec![LIST, CUT_OR_COPIED];
+    let single = if let [path] = paths {
+        Entry::of(path)
+    } else {
+        None
+    };
+    types.extend(single.filter(|e| !e.is_folder).map(|e| e.kind));
+    if !types.contains(&"text/plain") {
+        types.push("text/plain");
+    }
+    if is_cut {
+        types.push("application/x-kde-cutselection");
+    }
+    types.join(",")
+}
+
+impl Files {
+    /// Files should be other than they are.
+    pub fn run(&mut self, object: &str, job: Job) {
+        self.run_as(object, job, Way::New);
+    }
+
+    fn run_as(&mut self, object: &str, job: Job, way: Way) {
+        self.start_work(object, way, move |tell| ops::run(&job, tell));
+    }
+
+    fn start_work(
+        &mut self,
+        object: &str,
+        way: Way,
+        f: impl FnOnce(&mut dyn FnMut(Option<String>) -> bool) -> Done + Send + 'static,
+    ) {
+        let number = self.work.number();
+        let stop = Arc::new(AtomicBool::new(false));
+        let running = Running {
+            object: object.to_owned(),
+            stop: stop.clone(),
+            way,
+        };
+        self.work.running.insert(number, running);
+        let sender = self.work.sender.clone();
+        std::thread::spawn(move || {
+            let done = f(&mut |text| {
+                if let Some(text) = text {
+                    let _ = sender.send(Input::Progress(number, text));
+                }
+                !stop.load(Ordering::Relaxed)
+            });
+            let _ = sender.send(Input::Done(number, done));
+        });
+    }
+
+    pub fn progress(&mut self, number: u64, text: String) {
+        if let Some(running) = self.work.running.get(&number) {
+            let object = running.object.clone();
+            self.say(&object, Some(Status::Busy(text)));
+        }
+    }
+
+    pub fn done(&mut self, number: u64, done: Done) {
+        let Some(running) = self.work.running.remove(&number) else {
+            return;
+        };
+        if let Some(undo) = done.undo {
+            match running.way {
+                Way::New => {
+                    self.work.redo.clear();
+                    self.work.undo.push(undo);
+                }
+                Way::Redo => self.work.undo.push(undo),
+                Way::Undo => self.work.redo.push(undo),
+            }
+        }
+        // Stopping it isn't an error.
+        let error = done.error.filter(|e| !e.is_empty());
+        self.say(&running.object, error.map(Status::Error));
+        if !done.made.is_empty() {
+            self.expect(&running.object, done.made, None);
+        }
+    }
+
+    /// Read the folder of something new, and select it once it is there.
+    fn expect(&mut self, object: &str, made: Vec<PathBuf>, naming: Option<&str>) {
+        let changed = made.clone();
+        if let Some(Object::View(view)) = self.objects.get_mut(object) {
+            view.expect(made, naming.map(str::to_owned));
+        }
+        for path in changed {
+            self.folders.changed(&path);
+        }
+    }
+
+    fn say(&mut self, object: &str, status: Option<Status>) {
+        let mut page = Page::new(&mut self.icons);
+        if let Some(Object::View(view)) = self.objects.get_mut(object) {
+            view.say(status, &mut page);
+        }
+        page.send(&self.out);
+    }
+
+    pub fn act(&mut self, object: &str, act: Act, seat: &str) {
+        let Some(Object::View(view)) = self.objects.get(object) else {
+            return;
+        };
+        let (here, selected) = (view.here().to_owned(), view.selected().to_vec());
+        match act {
+            Act::Copy | Act::Cut => self.copy(seat, selected, act == Act::Cut),
+            Act::Paste => self.paste(object, here, seat),
+            Act::Duplicate => self.run(object, Job::Copy(selected, here)),
+            Act::NewFolder => match ops::new_folder(&here, "New folder") {
+                Ok(path) => {
+                    self.work.undo.push(Job::Trash(vec![path.clone()]));
+                    self.work.redo.clear();
+                    self.expect(object, vec![path], Some(seat));
+                }
+                Err(e) => self.say(object, Some(Status::Error(format!("No new folder: {e}")))),
+            },
+            Act::Restore => {
+                let back = selected
+                    .iter()
+                    .filter_map(|p| Some((p.clone(), ops::origin_of(p)?)));
+                let back: Vec<_> = back.collect();
+                match back.is_empty() {
+                    true => {
+                        let text = "Nobody knows where it was. It can be copied.".to_owned();
+                        self.say(object, Some(Status::Error(text)));
+                    }
+                    false => self.run(object, Job::Rename(back)),
+                }
+            }
+            Act::Undo => {
+                if let Some(job) = self.work.undo.pop() {
+                    self.run_as(object, job, Way::Undo);
+                }
+            }
+            Act::Redo => {
+                if let Some(job) = self.work.redo.pop() {
+                    self.run_as(object, job, Way::Redo);
+                }
+            }
+            Act::Drag => self.drag(seat, selected),
+            Act::Stop => {
+                let running = self.work.running.values();
+                for running in running.filter(|r| r.object == object) {
+                    running.stop.store(true, Ordering::Relaxed);
+                }
+            }
+            Act::Menu(at, for_files) => self.open_menu(object, at, for_files, seat),
+            // It destroys itself, see `event`.
+            Act::CloseMenu => self.work.menu = None,
+            Act::With(index) => {
+                if let Some((_, path, apps)) = &self.work.menu
+                    && let Some(app) = apps.get(index).cloned()
+                {
+                    let paths = path.to_string_lossy().into_owned();
+                    self.ask("launch", &app, &[val("paths", paths)]);
+                }
+            }
+        }
+    }
+
+    fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) -> u64 {
+        let seq = self.work.requests;
+        self.work.requests += 1;
+        self.out.batch(|em| em.request(kind, seq, target, props));
+        seq
+    }
+
+    fn open_menu(&mut self, object: &str, mut at: Vec<Prop>, for_files: bool, seat: &str) {
+        if !seat.is_empty() {
+            at.push(val("seat", seat));
+        }
+        let can_paste = self.work.clips.contains_key(seat);
+        let mut page = Page::new(&mut self.icons);
+        let Some(Object::View(view)) = self.objects.get(object) else {
+            return;
+        };
+        view.draw_menu(&at, for_files, can_paste, &mut page);
+        page.send(&self.out);
+        let file = view.single().filter(|e| for_files && !e.is_folder);
+        if let Some(file) = file {
+            let path = file.path.clone();
+            let paths = val("paths", path.to_string_lossy());
+            self.work.menu = Some((object.to_owned(), path, Vec::new()));
+            if let Some(opener) = self.work.opener.clone() {
+                self.ask("apps", &opener, &[paths]);
+            }
+        }
+    }
+
+    /// Which apps can open the file that the menu is for
+    pub fn answer_apps(&mut self, props: &[Prop]) {
+        let Some((object, _, apps)) = &mut self.work.menu else {
+            return;
+        };
+        let Some(Object::View(view)) = self.objects.get(object) else {
+            return;
+        };
+        let known = &self.work.apps;
+        let all = get(props, "apps").unwrap_or_default().split_whitespace();
+        *apps = all
+            .filter(|a| known.contains_key(*a))
+            .map(str::to_owned)
+            .collect();
+        if apps.is_empty() {
+            return;
+        }
+        let id = |name: &str| format!("{}-do-{name}", view.prefix);
+        let mut page = Page::new(&mut self.icons);
+        page.remove("menu-item", &id("none"));
+        page.patch_with("menu-item", &id("with"), |page| {
+            for (i, app) in apps.iter().enumerate() {
+                let (name, icon) = &known[app];
+                let mut props = vec![val("label", &**name)];
+                props.extend((!icon.is_empty()).then(|| val("icon", &**icon)));
+                page.put("menu-item", &id(&format!("app{i}")), &props);
+            }
+        });
+        page.send(&self.out);
+    }
+
+    // -- Clipboard --------------------------------------------------------------
+
+    fn copy(&mut self, seat: &str, paths: Vec<PathBuf>, is_cut: bool) {
+        if paths.is_empty() {
+            return;
+        }
+        let id = format!("copy{}", self.work.number());
+        let mut props = vec![val("types", types_of(&paths, is_cut))];
+        if let [path] = &paths[..] {
+            props.push(val(
+                "name",
+                path.file_name().unwrap_or_default().to_string_lossy(),
+            ));
+        }
+        if !seat.is_empty() {
+            props.push(val("seat", seat));
+        }
+        let clip = Clip {
+            id: id.clone(),
+            own: Some((paths, is_cut)),
+            name: None,
+        };
+        let old = self.work.clips.insert(seat.to_owned(), clip);
+        self.out.batch(|em| {
+            if let Some(old) = old.filter(|c| c.own.is_some()) {
+                em.destroy("clipboard", &old.id)?;
+            }
+            em.upsert("clipboard", &id, &props)
+        });
+    }
+
+    fn paste(&mut self, object: &str, folder: PathBuf, seat: &str) {
+        let Some(clip) = self.work.clips.get(seat) else {
+            return;
+        };
+        let (id, name) = (clip.id.clone(), clip.name.clone());
+        match clip.own.clone() {
+            Some((paths, true)) => {
+                // They can only be moved once.
+                self.work.clips.remove(seat);
+                self.out.batch(|em| em.destroy("clipboard", &id));
+                self.run(object, Job::Move(paths, folder));
+            }
+            Some((paths, false)) => self.run(object, Job::Copy(paths, folder)),
+            None => self.ask_for_files(object, folder, &id, name, false),
+        }
+    }
+
+    fn ask_for_files(
+        &mut self,
+        object: &str,
+        folder: PathBuf,
+        from: &str,
+        name: Option<String>,
+        is_drag: bool,
+    ) {
+        let seq = self.ask("paste", from, &[val("type", WANTED)]);
+        let pasting = Pasting {
+            object: object.to_owned(),
+            folder,
+            name,
+            drag: is_drag.then(|| from.to_owned()),
+        };
+        self.work.pasting.insert(seq, pasting);
+    }
+
+    /// What someone else has copied or dropped is there.
+    pub fn answer_paste(&mut self, seq: u64, props: &[Prop]) {
+        let Some(pasting) = self.work.pasting.remove(&seq) else {
+            return;
+        };
+        let is_there = self.take_pasted(&pasting, props);
+        if let Err(e) = &is_there {
+            let text = format!("That can't be pasted: {e}");
+            self.say(&pasting.object, Some(Status::Error(text)));
+        }
+        if let Some(drag) = pasting.drag {
+            // We only ever copy what belongs to others.
+            let action = is_there.is_ok().then(|| val("action", "copy"));
+            let action = action.as_slice();
+            self.out.batch(|em| em.message("dropped", &drag, action));
+        }
+    }
+
+    fn take_pasted(&mut self, pasting: &Pasting, props: &[Prop]) -> Result<(), String> {
+        const MAX_LIST: u64 = 32 << 20;
+        if let Some(error) = get(props, "error") {
+            return Err(error.replace('-', " "));
+        }
+        let kind = get(props, "type").unwrap_or("text/plain");
+        let is_list = byo::mime::is_same(kind, LIST) || kind == CUT_OR_COPIED;
+        let text = |e: std::io::Error| e.to_string();
+        let file = match get(props, "path") {
+            Some(path) => Some(byo::memory::open(path).map_err(text)?),
+            None => None,
+        };
+        let data = match (get(props, "text"), get(props, "data")) {
+            (Some(text), _) => text.as_bytes().to_vec(),
+            (_, Some(data)) => BASE64.decode(data).map_err(|e| e.to_string())?,
+            _ if is_list => {
+                let path = get(props, "path").ok_or("there is nothing in it")?;
+                byo::memory::read(path, MAX_LIST).map_err(text)?
+            }
+            _ => Vec::new(),
+        };
+        let folder = pasting.folder.clone();
+        if is_list {
+            let list = String::from_utf8_lossy(&data);
+            let is_cut = kind == CUT_OR_COPIED && list.lines().next() == Some("cut");
+            let paths = uri::to_paths(&list);
+            if paths.is_empty() {
+                return Err("there are no files in it".into());
+            }
+            let job = match is_cut {
+                true => Job::Move(paths, folder),
+                false => Job::Copy(paths, folder),
+            };
+            self.run(&pasting.object, job);
+            return Ok(());
+        }
+        let name = pasting
+            .name
+            .clone()
+            .filter(|n| !n.contains('/') && !n.is_empty());
+        let name = name.unwrap_or_else(|| {
+            let kind = kind.split(';').next().unwrap_or(kind);
+            let end = match kind {
+                "text/plain" => "txt",
+                "image/jpeg" => "jpg",
+                "image/svg+xml" => "svg",
+                other => other.rsplit('/').next().unwrap_or("bin"),
+            };
+            format!("Pasted.{end}")
+        });
+        self.start_work(&pasting.object, Way::New, move |_| {
+            let made = match file {
+                Some(file) => ops::write_new(&folder, &name, file),
+                None => ops::write_new(&folder, &name, &*data),
+            };
+            match made {
+                Ok(path) => Done {
+                    undo: Some(Job::Trash(vec![path.clone()])),
+                    made: vec![path],
+                    error: None,
+                },
+                Err(e) => Done {
+                    error: Some(format!("“{name}” can't be made: {e}")),
+                    ..Done::default()
+                },
+            }
+        });
+        Ok(())
+    }
+
+    /// Someone wants what was copied or is dragged.
+    pub fn give(&mut self, seq: u64, target: &str, props: &[Prop]) {
+        let id = target.split_once(':').map_or(target, |(_, id)| id);
+        let clips = self.work.clips.values().filter(|c| c.id == id);
+        let clip = clips.filter_map(|c| c.own.clone()).next();
+        let files = clip.or_else(|| Some((self.work.drags.get(id)?.clone(), false)));
+        let answer = files.map_or_else(
+            || vec![val("error", "failed")],
+            |(paths, is_cut)| self.content(&paths, is_cut, get(props, "type").unwrap_or("*/*")),
+        );
+        self.out.batch(|em| em.response("paste", seq, &answer));
+    }
+
+    fn content(&mut self, paths: &[PathBuf], is_cut: bool, wanted: &str) -> Vec<Prop> {
+        let types = types_of(paths, is_cut);
+        let types: Vec<&str> = types.split(',').collect();
+        let Some(kind) = byo::mime::choose(&types, wanted) else {
+            return vec![val("error", "no-such-type")];
+        };
+        let kind = kind.to_owned();
+        let own_kind = types.get(2).copied().filter(|_| paths.len() == 1);
+        let text = match &*kind {
+            LIST => uri::of_paths(paths),
+            CUT_OR_COPIED => {
+                let list = uri::of_paths(paths).replace('\r', "");
+                let action = if is_cut { "cut" } else { "copy" };
+                format!("{action}\n{}", list.trim_end())
+            }
+            "application/x-kde-cutselection" => "1".to_owned(),
+            other if Some(other) == own_kind && paths[0].is_file() => {
+                return vec![val("type", other), val("path", paths[0].to_string_lossy())];
+            }
+            _ => join_paths(paths),
+        };
+        let mut answer = vec![val("type", kind)];
+        if text.len() <= MAX_TEXT {
+            answer.push(val("text", text));
+            return answer;
+        }
+        let stash = byo::memory::Stash::new().and_then(|mut stash| {
+            std::io::Write::write_all(&mut stash, text.as_bytes())?;
+            stash.into_file()
+        });
+        match stash {
+            Ok(file) => {
+                answer.push(val("path", byo::memory::path_of(&file)));
+                self.work.open.push_back(file);
+                if self.work.open.len() > 4 {
+                    self.work.open.pop_front();
+                }
+                answer
+            }
+            Err(_) => vec![val("error", "failed")],
+        }
+    }
+
+    // -- Dragging ---------------------------------------------------------------
+
+    fn drag(&mut self, seat: &str, paths: Vec<PathBuf>) {
+        let Some(first) = paths.first().and_then(|p| Entry::of(p)) else {
+            return;
+        };
+        let id = format!("drag{}", self.work.number());
+        let mut props = vec![
+            val("types", types_of(&paths, false)),
+            val("actions", "copy,move"),
+            val("x", "10"),
+            val("y", "10"),
+        ];
+        if !seat.is_empty() {
+            props.push(val("seat", seat));
+        }
+        let text = match paths.len() {
+            1 => byo_kit::page::shorten(&first.name, 30),
+            count => format!("{count} files"),
+        };
+        let icon = self.icons.of(&first, 18);
+        let mut page = Page::new(&mut self.icons);
+        page.put_with("drag", &id, &props, |page| {
+            let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised \
+                         border border-line shadow-lg";
+            page.view(&format!("{id}-box"), class, |page| {
+                let size = [val("width", "18"), val("height", "18"), icon];
+                page.put("view", &format!("{id}-icon"), &size);
+                let class = "text-sm text-fg whitespace-nowrap";
+                page.text(&format!("{id}-text"), &text, class);
+            });
+        });
+        page.send(&self.out);
+        self.work.drags.insert(id, paths);
+    }
+
+    /// A `drag` of ours was let go. Whoever has taken it says so later.
+    pub fn end_drag(&mut self, id: &str, is_over: bool) {
+        if is_over && self.work.drags.remove(id).is_some() {
+            self.out.batch(|em| em.destroy("drag", id));
+        }
+    }
+
+    /// Something is dragged over a view. Returns what would be done with it, if it can be.
+    pub fn dragged_over(&mut self, object: &str, props: &[Prop]) -> Option<String> {
+        let Some(Object::View(view)) = self.objects.get_mut(object) else {
+            return None;
+        };
+        let drag = get(props, "drag")?;
+        let own = drag
+            .split_once(':')
+            .and_then(|(_, id)| self.work.drags.get(id));
+        let place = view.drop_at(get(props, "target").unwrap_or_default());
+        let place = place.and_then(|(folder, place)| {
+            let Some(paths) = own else {
+                let types: Vec<&str> = get(props, "types")?.split(',').collect();
+                byo::mime::choose(&types, WANTED)?;
+                return Some((folder, place, "copy"));
+            };
+            let is_near = || paths.iter().all(|p| is_same_disk(p, &folder));
+            let action = match get(props, "action").filter(|_| has(props, "chosen")) {
+                Some("copy") => "copy",
+                Some("move") => "move",
+                // Without a key, it is what one mostly wants.
+                _ if is_near() => "move",
+                _ => "copy",
+            };
+            let is_into_itself = paths.iter().any(|p| folder.starts_with(p));
+            let is_there = action == "move" && paths.iter().all(|p| p.parent() == Some(&folder));
+            (!is_into_itself && !is_there).then_some((folder, place, action))
+        });
+        let (over, place) = match place {
+            Some((folder, place, action)) => (Some((folder, action.to_owned())), Some(place)),
+            None => (None, None),
+        };
+        let mut page = Page::new(&mut self.icons);
+        view.show_over(place, &mut page);
+        page.send(&self.out);
+        let action = over.as_ref().map(|(_, action)| action.clone());
+        match over {
+            Some(over) => self.work.over.insert(drag.to_owned(), over),
+            None => self.work.over.remove(drag),
+        };
+        action
+    }
+
+    pub fn dropped(&mut self, object: &str, props: &[Prop]) {
+        self.leave(object);
+        let drag = get(props, "drag").unwrap_or_default();
+        let Some((folder, action)) = self.work.over.remove(drag) else {
+            return;
+        };
+        let local = drag.split_once(':').map_or(drag, |(_, id)| id);
+        match self.work.drags.get(local).cloned() {
+            Some(paths) => {
+                let job = match &*action {
+                    "move" => Job::Move(paths, folder),
+                    _ => Job::Copy(paths, folder),
+                };
+                self.run(object, job);
+                self.end_drag(local, true);
+            }
+            None => self.ask_for_files(object, folder, drag, None, true),
+        }
+    }
+
+    pub fn leave(&mut self, object: &str) {
+        let mut page = Page::new(&mut self.icons);
+        if let Some(Object::View(view)) = self.objects.get_mut(object) {
+            view.show_over(None, &mut page);
+        }
+        page.send(&self.out);
+    }
+}

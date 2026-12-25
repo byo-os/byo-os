@@ -13,6 +13,7 @@ use byo_kit::out::{flag, val};
 use crate::folder::{
     Entry, Folders, Place, Sort, compare, describe_size, describe_time, home, matches,
 };
+use crate::ops::Job;
 use crate::page::{Files as _, Page};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
@@ -25,6 +26,9 @@ const TYPING: Duration = Duration::from_millis(900);
 
 /// How wide a column is.
 const COLUMN: u32 = 230;
+
+/// What someone does in files that can be changed
+const EDITS: &str = "keydown, pointerdown, dragover";
 
 const SMALL: u32 = 18;
 const LARGE: u32 = 64;
@@ -61,6 +65,8 @@ pub struct Settings {
     pub is_multiple: bool,
     pub show_hidden: bool,
     pub only_folders: bool,
+    /// Files can be renamed, deleted and so on.
+    pub is_editable: bool,
     /// Patterns, any of which names have to match.
     pub filter: Vec<String>,
     pub sort: Option<(Sort, bool)>,
@@ -81,6 +87,7 @@ impl Settings {
             is_multiple: is("multiple"),
             show_hidden: is("show-hidden"),
             only_folders: is("only-folders"),
+            is_editable: is("editable"),
             filter: patterns(get("filter").unwrap_or_default()),
             sort: get("sort").map(|s| (Sort::parse(s), is("descending"))),
             class: get("class").unwrap_or_default().to_owned(),
@@ -89,6 +96,22 @@ impl Settings {
                 .collect(),
         }
     }
+}
+
+/// Folders that aren't called what their path says
+fn special_name(path: &Path) -> Option<&'static str> {
+    match path {
+        path if path == home() => Some("Home"),
+        path if path == crate::ops::trash_files() => Some("Trash"),
+        path if path.parent().is_none() => Some("Computer"),
+        _ => None,
+    }
+}
+
+/// What to call a folder
+pub fn name_of(path: &Path) -> String {
+    let name = || path.file_name().unwrap_or_default().to_string_lossy();
+    special_name(path).map_or_else(|| name().into_owned(), str::to_owned)
 }
 
 fn is_false(prop: &Prop) -> bool {
@@ -110,6 +133,36 @@ fn expand_home(path: &str) -> PathBuf {
     }
 }
 
+/// What one can do with the files that are selected, or the folder.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Act {
+    Copy,
+    Cut,
+    Paste,
+    Duplicate,
+    NewFolder,
+    Restore,
+    Undo,
+    Redo,
+    Drag,
+    /// Stop what is being done.
+    Stop,
+    /// Show what can be done. The props say where, and the flag whether it is for files.
+    Menu(Vec<Prop>, bool),
+    CloseMenu,
+    /// Open it with one of the apps that the menu has.
+    With(usize),
+}
+
+/// What is below the files, if there is something to say
+#[derive(Debug, Clone, PartialEq)]
+pub enum Status {
+    Busy(String),
+    Error(String),
+    /// Whether to really do it
+    Ask(String, Job),
+}
+
 /// What the view belongs to has to know.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Told {
@@ -119,48 +172,61 @@ pub enum Told {
     Open(PathBuf),
     /// It shows another folder.
     Moved,
+    /// Files should be other than they are.
+    Run(Job),
+    /// A seat wants something that others have a part in.
+    Act(Act, String),
 }
 
 #[derive(Debug, Clone, PartialEq)]
-struct Row {
-    entry: Rc<Entry>,
-    depth: usize,
+pub(crate) struct Row {
+    pub(crate) entry: Rc<Entry>,
+    pub(crate) depth: usize,
 }
 
 /// A list of files.
-struct Pane {
-    number: u64,
-    folder: PathBuf,
+pub(crate) struct Pane {
+    pub(crate) number: u64,
+    pub(crate) folder: PathBuf,
     /// Those in a tree that are.
-    open: HashSet<PathBuf>,
-    rows: Vec<Row>,
+    pub(crate) open: HashSet<PathBuf>,
+    pub(crate) rows: Vec<Row>,
     /// What to say if there are none.
-    note: Option<String>,
+    pub(crate) note: Option<String>,
     /// The items that the list wants, and those that there are.
-    range: (usize, usize),
-    made: HashSet<usize>,
+    pub(crate) range: (usize, usize),
+    pub(crate) made: HashSet<usize>,
 }
 
 pub struct View {
     /// All objects of it begin with that.
     pub prefix: String,
-    settings: Settings,
+    pub(crate) settings: Settings,
     pub path: PathBuf,
-    past: Vec<PathBuf>,
-    future: Vec<PathBuf>,
-    mode: Mode,
-    sort: (Sort, bool),
-    show_hidden: bool,
-    panes: Vec<Pane>,
+    pub(crate) past: Vec<PathBuf>,
+    pub(crate) future: Vec<PathBuf>,
+    pub(crate) mode: Mode,
+    pub(crate) sort: (Sort, bool),
+    pub(crate) show_hidden: bool,
+    pub(crate) panes: Vec<Pane>,
     /// The one that the keyboard is in.
-    active: usize,
-    next: u64,
+    pub(crate) active: usize,
+    pub(crate) next: u64,
     /// The number of what is in the middle.
-    body: u64,
-    selected: Vec<PathBuf>,
-    peek: bool,
-    typed: (String, Option<Instant>),
-    places: Vec<Place>,
+    pub(crate) body: u64,
+    pub(crate) selected: Vec<PathBuf>,
+    pub(crate) peek: bool,
+    pub(crate) typed: (String, Option<Instant>),
+    pub(crate) places: Vec<Place>,
+    /// The file that gets another name, and what was typed for that.
+    pub(crate) renaming: Option<(PathBuf, String)>,
+    /// What will be there soon, and is to be selected then
+    pub(crate) coming: Vec<PathBuf>,
+    /// Who wants to give it a name
+    pub(crate) naming: Option<String>,
+    pub(crate) status: Option<Status>,
+    /// The object that shows that something can be dropped on it
+    pub(crate) over: Option<String>,
 }
 
 impl View {
@@ -183,6 +249,11 @@ impl View {
             peek: false,
             typed: Default::default(),
             places: crate::folder::places(),
+            renaming: None,
+            coming: Vec::new(),
+            naming: None,
+            status: None,
+            over: None,
         };
         view.start();
         view
@@ -209,14 +280,14 @@ impl View {
         rows.map(|r| &*r.entry).find(|e| e.path == *path)
     }
 
-    fn list_kind(&self) -> &'static str {
+    pub(crate) fn list_kind(&self) -> &'static str {
         match self.mode {
             Mode::Grid => "grid-view",
             _ => "list-view",
         }
     }
 
-    fn pane_id(&self, pane: &Pane) -> String {
+    pub(crate) fn pane_id(&self, pane: &Pane) -> String {
         format!("{}-p{}", self.prefix, pane.number)
     }
 
@@ -307,6 +378,19 @@ impl View {
                 self.reload(i, folders, page);
             }
         }
+        let mut is_new = false;
+        if let Some(first) = self.coming.first()
+            && let Some(pane) = self.pane_with(first)
+        {
+            self.selected = std::mem::take(&mut self.coming);
+            let chosen = self.chosen(&self.panes[pane].rows);
+            let id = self.pane_id(&self.panes[pane]);
+            page.message("select", &id, &[val("selected", chosen)]);
+            is_new = true;
+            if let Some(seat) = self.naming.take() {
+                self.rename(&seat, page);
+            }
+        }
         let before = self.selected.len();
         let is_there = |p: &PathBuf| {
             let is_shown = |pane: &Pane| pane.rows.iter().any(|r| r.entry.path == *p);
@@ -319,7 +403,7 @@ impl View {
         if self.selected.is_empty() && self.peek {
             self.show_peek(false, page);
         }
-        before != self.selected.len()
+        is_new || before != self.selected.len()
     }
 
     /// Make the rows of a pane anew, and show what is different.
@@ -345,7 +429,7 @@ impl View {
     }
 
     /// Which rows are selected, in the way that lists say it.
-    fn chosen(&self, rows: &[Row]) -> String {
+    pub(crate) fn chosen(&self, rows: &[Row]) -> String {
         let selected: HashSet<&PathBuf> = self.selected.iter().collect();
         let mut text = String::new();
         let mut start = None;
@@ -375,7 +459,17 @@ impl View {
         self.load_all(folders);
         let id = |part: &str| format!("{}-{part}", self.prefix);
         let class = format!("relative flex-col overflow-clip {}", self.settings.class);
-        let mut props = vec![val("class", class), val("events", "keydown")];
+        let mut props = vec![
+            val("class", class),
+            val(
+                "events",
+                if self.settings.is_editable {
+                    EDITS
+                } else {
+                    "keydown"
+                },
+            ),
+        ];
         let sizes = self.settings.others.iter();
         props.extend(sizes.filter(|p| p.key() != "autofocus").cloned());
         page.put("view", &id("root"), &props);
@@ -394,6 +488,7 @@ impl View {
         }
         self.draw_body(page);
         page.commands.extend(b"\n}");
+        self.draw_status(page);
         if self.peek {
             self.draw_peek(page);
         }
@@ -419,12 +514,20 @@ impl View {
             }
             let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
             page.view(&id("trail"), class, |page| {
-                let all: Vec<&Path> = self.here().ancestors().collect();
+                let home = home();
+                let mut all: Vec<&Path> = self.here().ancestors().collect();
+                // What home is in says nothing.
+                if let Some(at) = all.iter().position(|p| **p == *home) {
+                    all.truncate(at + 1);
+                }
+                let trash = crate::ops::trash_files();
+                if let Some(at) = all.iter().position(|p| **p == *trash) {
+                    all.truncate(at + 1);
+                }
                 // The last few matter most.
                 for (i, path) in all.iter().enumerate().take(5).rev() {
-                    let is_home = **path == *home();
                     let name = path.file_name().map(|n| shorten(&n.to_string_lossy(), 24));
-                    let name = if is_home { Some("Home".into()) } else { name };
+                    let name = special_name(path).map(str::to_owned).or(name);
                     let color = if i == 0 { "text-fg" } else { "text-fg-muted" };
                     let class = "px-1 rounded shrink-0";
                     page.press(&id(&format!("trail{i}")), class, |page| {
@@ -560,6 +663,7 @@ impl View {
             props.push(val("selection", "multiple"));
         }
         let focus = self.settings.others.iter().any(|p| p.key() == "autofocus");
+        flag_if(&mut props, "draggable", self.settings.is_editable);
         flag_if(&mut props, "autofocus", focus && pane.number == 1);
         let class = match is_column {
             true => "relative flex-col h-full shrink-0 border-r border-line-faint",
@@ -621,7 +725,7 @@ impl View {
         });
     }
 
-    fn draw_row(&self, pane: &Pane, index: usize, page: &mut Page) {
+    pub(crate) fn draw_row(&self, pane: &Pane, index: usize, page: &mut Page) {
         let row = &pane.rows[index];
         let entry = &*row.entry;
         let id = format!("{}-r{index}", self.pane_id(pane));
@@ -638,6 +742,10 @@ impl View {
         };
         let props = [val("index", index.to_string()), val("class", class)];
         page.put_with("list-item", &id, &props, |page| match self.mode {
+            Mode::Grid if self.is_renaming(entry) => {
+                page.icon(&part("i"), entry, LARGE);
+                self.draw_field(&part("e"), "w-full", page);
+            }
             Mode::Grid => {
                 page.icon(&part("i"), entry, LARGE);
                 let class = format!("text-xs text-center break-words w-full {color}");
@@ -646,6 +754,9 @@ impl View {
             Mode::Columns => {
                 page.icon(&part("i"), entry, SMALL);
                 page.view(&part("m"), "flex-1 min-w-0 overflow-clip", |page| {
+                    if self.is_renaming(entry) {
+                        return self.draw_field(&part("e"), "w-full", page);
+                    }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 26), &class);
                 });
@@ -671,6 +782,9 @@ impl View {
                         });
                     }
                     page.icon(&part("i"), entry, SMALL);
+                    if self.is_renaming(entry) {
+                        return self.draw_field(&part("e"), "flex-1", page);
+                    }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 80), &class);
                 });
@@ -787,8 +901,22 @@ impl View {
 
     pub fn set_filter(&mut self, filter: Vec<String>, folders: &mut Folders, page: &mut Page) {
         self.settings.filter = filter;
+        self.reload_all(folders, page);
+    }
+
+    pub(crate) fn reload_all(&mut self, folders: &mut Folders, page: &mut Page) {
         for i in 0..self.panes.len() {
             self.reload(i, folders, page);
+        }
+    }
+
+    /// The other way around if it is sorted by that already
+    pub(crate) fn sort_by(&mut self, sort: Sort, folders: &mut Folders, page: &mut Page) {
+        self.sort = (sort, self.sort.0 == sort && !self.sort.1);
+        self.reload_all(folders, page);
+        if matches!(self.mode, Mode::List | Mode::Tree) {
+            let body = self.body_id();
+            page.patch_with("view", &body, |page| self.draw_header(page));
         }
     }
 
@@ -808,6 +936,9 @@ impl View {
     }
 
     fn arrive(&mut self) {
+        self.renaming = None;
+        self.naming = None;
+        self.coming.clear();
         self.selected.clear();
         self.start();
     }
@@ -905,6 +1036,9 @@ impl View {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let mut parts = part.split('-');
         let first = parts.next().unwrap_or_default();
+        if let Some(handled) = self.edit_event(kind, part, props, &seat, folders, page, told) {
+            return handled;
+        }
         let number = |text: &str| text.get(1..)?.parse::<u64>().ok();
         let pane = first
             .starts_with('p')
@@ -936,13 +1070,7 @@ impl View {
                 self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
             }
             ("by", Some(name)) => {
-                let sort = Sort::parse(name);
-                self.sort = (sort, self.sort.0 == sort && !self.sort.1);
-                for i in 0..self.panes.len() {
-                    self.reload(i, folders, page);
-                }
-                let body = self.body_id();
-                page.patch_with("view", &body, |page| self.draw_header(page));
+                self.sort_by(Sort::parse(name), folders, page);
                 Vec::new()
             }
             ("peek", _) => {
@@ -989,6 +1117,7 @@ impl View {
             "select" => {
                 let text = get(props, "selected").unwrap_or_default();
                 self.active = pane;
+                told.extend(self.finish_renaming(true, page));
                 self.select(pane, ranges(text), folders, page, told);
             }
             "open" => {
@@ -1004,6 +1133,7 @@ impl View {
                     false => told.push(Told::Open(entry.path.clone())),
                 }
             }
+            "dragstart" => told.push(Told::Act(Act::Drag, seat.to_owned())),
             _ => return false,
         }
         true
@@ -1094,6 +1224,11 @@ impl View {
         told: &mut Vec<Told>,
     ) -> bool {
         let key = get(props, "key").unwrap_or_default();
+        if self.settings.is_editable
+            && let Some(handled) = self.edit_key(key, props, seat, page, told)
+        {
+            return handled;
+        }
         let ctrl = has(props, "mod-ctrl") || has(props, "mod-meta");
         let alt = has(props, "mod-alt");
         let changes = match key {
@@ -1106,9 +1241,7 @@ impl View {
             }
             "h" if ctrl => {
                 self.show_hidden = !self.show_hidden;
-                for i in 0..self.panes.len() {
-                    self.reload(i, folders, page);
-                }
+                self.reload_all(folders, page);
                 return true;
             }
             "1" | "2" | "3" | "4" if ctrl => {

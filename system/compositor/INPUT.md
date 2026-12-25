@@ -205,7 +205,8 @@ The compositor knows nothing about carets, selections or undo. The text daemon
 +text-field name value="Ada" placeholder="Name" events="input,change"
 ```
 
-Its other props are `default-value`, `purpose`, `disabled` and `autofocus`. Each seat has
+`!input` comes with every change, and `!change` once someone is done: with the flag `entered` if
+that was with Enter, and without if the focus went elsewhere. Its other props are `default-value`, `purpose`, `disabled` and `autofocus`. Each seat has
 its own caret, selection and undo history in it.
 
 Keys don't edit text themselves. They are bound to verbs, as in AppKit, and anyone can

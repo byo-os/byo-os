@@ -7,3 +7,4 @@ pub mod out;
 pub mod page;
 pub mod props;
 pub mod types;
+pub mod uri;

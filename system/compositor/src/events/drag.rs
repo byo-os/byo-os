@@ -50,18 +50,20 @@ impl DragProps {
 
     /// What the keys that are down stand for, or else the first.
     fn action(&self, keys: &ButtonInput<KeyCode>) -> &str {
+        let first = || self.actions().next().unwrap_or("copy");
+        self.chosen(keys).unwrap_or_else(first)
+    }
+
+    fn chosen(&self, keys: &ButtonInput<KeyCode>) -> Option<&'static str> {
         let ctrl = keys.any_pressed([KeyCode::ControlLeft, KeyCode::ControlRight]);
         let shift = keys.any_pressed([KeyCode::ShiftLeft, KeyCode::ShiftRight]);
         let wanted = match (ctrl, shift) {
             (true, true) => "link",
             (true, false) => "copy",
             (false, true) => "move",
-            (false, false) => "",
+            (false, false) => return None,
         };
-        match self.can(wanted) {
-            true => wanted,
-            false => self.actions().next().unwrap_or("copy"),
-        }
+        self.can(wanted).then_some(wanted)
     }
 }
 
@@ -275,6 +277,7 @@ pub fn update_drags(
         if !drag.is_waiting {
             let hits = hover.get(&drag.pointer);
             let front = hits.and_then(|h| h.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth)));
+            let props_chosen = props.chosen(&keys).map(|_| Prop::flag("chosen"));
             let over = Over {
                 entity: front.map(|(entity, _)| *entity),
                 at: drag.at,
@@ -282,9 +285,11 @@ pub fn update_drags(
             };
             let is_same = |(last, at): &(Over, Instant)| *last == over && at.elapsed() < AGAIN;
             if drag.is_released || !drag.last.as_ref().is_some_and(is_same) {
+                let mut props = over_props(&drag.id, props, &over.action);
+                props.extend(props_chosen);
                 let about = DragOver {
                     id: drag.id.clone(),
-                    props: over_props(&drag.id, props, &over.action),
+                    props,
                 };
                 // It is answered, even if nobody wants to hear of it.
                 dispatcher.drag_over(over.entity, &drag.pointer, over.at, about);

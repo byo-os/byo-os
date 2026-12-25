@@ -1,0 +1,559 @@
+//! Copying, moving and deleting files. This can take long, so it runs in a thread of its own.
+//!
+//! Nothing here ever replaces a file. What would have the name of another gets a number.
+
+use std::fs::{self, File};
+use std::io::{self, Read, Write};
+use std::os::unix::ffi::OsStrExt;
+use std::os::unix::fs::{DirBuilderExt, MetadataExt};
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use rustix::fs::{CWD, RenameFlags, renameat_with};
+use rustix::io::Errno;
+
+use crate::folder::home;
+
+/// How much is copied at once, before one can stop it.
+const PART: u64 = 16 << 20;
+
+#[derive(Debug, Clone, PartialEq)]
+pub enum Job {
+    /// Into a folder
+    Copy(Vec<PathBuf>, PathBuf),
+    Move(Vec<PathBuf>, PathBuf),
+    /// From one name to another: renaming, and undoing something
+    Rename(Vec<(PathBuf, PathBuf)>),
+    Trash(Vec<PathBuf>),
+    /// For good
+    Delete(Vec<PathBuf>),
+}
+
+impl Job {
+    /// What it does, for people. `count` is how many it has done.
+    pub fn describe(&self, count: usize, size: u64) -> String {
+        let what = match self {
+            Self::Copy(..) => "Copying",
+            Self::Move(..) | Self::Rename(_) => "Moving",
+            Self::Trash(_) | Self::Delete(_) => "Deleting",
+        };
+        let count = match count {
+            0 | 1 => String::new(),
+            count => format!(" {count} files"),
+        };
+        match size {
+            0 => format!("{what}{count}…"),
+            size => format!(
+                "{what}{count}, {} so far…",
+                crate::folder::describe_size(size)
+            ),
+        }
+    }
+}
+
+#[derive(Debug, Default)]
+pub struct Done {
+    /// What there is now that wasn't there before
+    pub made: Vec<PathBuf>,
+    pub undo: Option<Job>,
+    pub error: Option<String>,
+}
+
+/// What is being done, and who wants to know about it.
+struct Work<'a> {
+    job: &'a Job,
+    /// Gets a text now and then, and says whether to go on.
+    tell: &'a mut dyn FnMut(Option<String>) -> bool,
+    count: usize,
+    size: u64,
+    told: Instant,
+}
+
+impl Work<'_> {
+    fn step(&mut self) -> io::Result<()> {
+        let is_time = self.told.elapsed() > Duration::from_millis(250);
+        if is_time {
+            self.told = Instant::now();
+        }
+        let text = is_time.then(|| self.job.describe(self.count, self.size));
+        match (self.tell)(text) {
+            true => Ok(()),
+            false => Err(io::ErrorKind::Interrupted.into()),
+        }
+    }
+}
+
+/// It stops at the first thing that doesn't work. What was done until then stays.
+pub fn run(job: &Job, tell: &mut dyn FnMut(Option<String>) -> bool) -> Done {
+    let mut work = Work {
+        job,
+        tell,
+        count: 0,
+        size: 0,
+        told: Instant::now(),
+    };
+    let mut done = Done::default();
+    let mut moved = Vec::new();
+    let mut each = |from: &Path, f: &mut dyn FnMut(&mut Work) -> io::Result<()>| {
+        let result = work.step().and_then(|()| f(&mut work));
+        let error = result.err()?;
+        if error.kind() == io::ErrorKind::Interrupted {
+            return Some(String::new());
+        }
+        let name = from.file_name().unwrap_or_default().to_string_lossy();
+        Some(format!("“{name}”: {}", describe(&error)))
+    };
+    match job {
+        Job::Copy(all, to) => {
+            done.error = all.iter().find_map(|from| {
+                each(from, &mut |work| {
+                    done.made.push(copy_into(from, to, work)?);
+                    Ok(())
+                })
+            });
+        }
+        Job::Move(all, to) => {
+            let is_there = |p: &&PathBuf| p.parent() == Some(to);
+            done.error = all.iter().filter(|p| !is_there(p)).find_map(|from| {
+                each(from, &mut |work| {
+                    check_inside(from, to)?;
+                    let new = move_as(from, to, &name_of(from)?, work)?;
+                    moved.push((new.clone(), from.clone()));
+                    Ok(())
+                })
+            });
+        }
+        Job::Rename(all) => {
+            done.error = all.iter().find_map(|(from, to)| {
+                each(from, &mut |work| {
+                    let folder = to.parent().ok_or(io::ErrorKind::InvalidInput)?;
+                    fs::create_dir_all(folder)?;
+                    let new = move_as(from, folder, &name_of(to)?, work)?;
+                    forget_trashed(from);
+                    moved.push((new.clone(), from.clone()));
+                    Ok(())
+                })
+            });
+        }
+        Job::Trash(all) => {
+            done.error = all.iter().find_map(|from| {
+                each(from, &mut |_| {
+                    moved.push((trash(from)?, from.clone()));
+                    Ok(())
+                })
+            });
+        }
+        Job::Delete(all) => {
+            done.error = all.iter().find_map(|from| {
+                each(from, &mut |_| {
+                    match fs::symlink_metadata(from)?.is_dir() {
+                        true => fs::remove_dir_all(from)?,
+                        false => fs::remove_file(from)?,
+                    }
+                    forget_trashed(from);
+                    Ok(())
+                })
+            });
+        }
+    }
+    if !moved.is_empty() {
+        if !matches!(job, Job::Trash(_)) {
+            done.made = moved.iter().map(|(new, _)| new.clone()).collect();
+        }
+        done.undo = Some(Job::Rename(moved));
+    } else if !done.made.is_empty() {
+        done.undo = Some(Job::Trash(done.made.clone()));
+    }
+    done
+}
+
+fn describe(error: &io::Error) -> String {
+    let text = match error.kind() {
+        io::ErrorKind::PermissionDenied => "you aren't allowed to do that",
+        io::ErrorKind::NotFound => "it isn't there any more",
+        io::ErrorKind::StorageFull => "there is no space left",
+        io::ErrorKind::ReadOnlyFilesystem => "nothing can be changed there",
+        io::ErrorKind::AlreadyExists => "there is something of that name already",
+        io::ErrorKind::InvalidFilename => "there can't be a file with that name",
+        _ => return error.to_string(),
+    };
+    text.to_owned()
+}
+
+fn name_of(path: &Path) -> io::Result<String> {
+    let name = path.file_name().and_then(|n| n.to_str());
+    let name = name.ok_or_else(|| io::Error::other("its name isn't valid"))?;
+    Ok(name.to_owned())
+}
+
+/// `name`, and then others that are like it: `a.txt`, `a 2.txt`, `a 3.txt`
+fn names(name: &str, is_folder: bool) -> impl Iterator<Item = String> {
+    let dot = match name.find(".tar.") {
+        Some(dot) => Some(dot),
+        None => name.rfind('.'),
+    };
+    let dot = dot.filter(|d| *d > 0 && !is_folder).unwrap_or(name.len());
+    let (start, end) = (name[..dot].to_owned(), name[dot..].to_owned());
+    let more = (2..10_000).map(move |i| format!("{start} {i}{end}"));
+    std::iter::once(name.to_owned()).chain(more)
+}
+
+/// Try something with one name after the other, until there is none like it yet.
+fn with_new_name(
+    folder: &Path,
+    name: &str,
+    is_folder: bool,
+    mut f: impl FnMut(&Path) -> io::Result<()>,
+) -> io::Result<PathBuf> {
+    for name in names(name, is_folder) {
+        let path = folder.join(name);
+        match f(&path) {
+            Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
+            result => return result.map(|()| path),
+        }
+    }
+    Err(io::ErrorKind::AlreadyExists.into())
+}
+
+/// Make a new file with something in it.
+pub fn write_new(folder: &Path, name: &str, mut data: impl Read) -> io::Result<PathBuf> {
+    let mut file = None;
+    let path = with_new_name(folder, name, false, |path| {
+        file = Some(File::create_new(path)?);
+        Ok(())
+    })?;
+    if let Some(mut file) = file
+        && let Err(e) = io::copy(&mut data, &mut file)
+    {
+        // Half of it is of no use.
+        let _ = fs::remove_file(&path);
+        return Err(e);
+    }
+    Ok(path)
+}
+
+pub fn new_folder(folder: &Path, name: &str) -> io::Result<PathBuf> {
+    with_new_name(folder, name, true, |path| fs::create_dir(path))
+}
+
+fn check_inside(from: &Path, to: &Path) -> io::Result<()> {
+    let from = fs::canonicalize(from.parent().unwrap_or(from))?.join(name_of(from)?);
+    match fs::canonicalize(to)?.starts_with(from) {
+        true => Err(io::Error::other("a folder can't be put into itself")),
+        false => Ok(()),
+    }
+}
+
+fn copy_into(from: &Path, to: &Path, work: &mut Work) -> io::Result<PathBuf> {
+    check_inside(from, to)?;
+    copy_as(from, to, &name_of(from)?, work)
+}
+
+fn copy_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Result<PathBuf> {
+    let is_folder = fs::symlink_metadata(from)?.is_dir();
+    let mut made = None;
+    let result = with_new_name(folder, name, is_folder, |path| {
+        copy(from, path, work, &mut made)
+    });
+    if let (Err(_), Some(path)) = (&result, made) {
+        // Nobody should take a part for the whole. It is what we have just made ourselves.
+        let _ = match is_folder {
+            true => fs::remove_dir_all(path),
+            false => fs::remove_file(path),
+        };
+    }
+    result
+}
+
+/// `made` is set once there is something at `to` that is ours.
+fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> io::Result<()> {
+    let info = fs::symlink_metadata(from)?;
+    let kind = info.file_type();
+    if kind.is_symlink() {
+        std::os::unix::fs::symlink(fs::read_link(from)?, to)?;
+        made.get_or_insert_with(|| to.to_owned());
+        return Ok(());
+    }
+    if kind.is_dir() {
+        fs::create_dir(to)?;
+        made.get_or_insert_with(|| to.to_owned());
+        for entry in fs::read_dir(from)? {
+            let entry = entry?;
+            copy(&entry.path(), &to.join(entry.file_name()), work, made).map_err(|e| {
+                // Something new in a new folder has every name for itself.
+                match e.kind() {
+                    io::ErrorKind::AlreadyExists => io::Error::other("it has changed meanwhile"),
+                    _ => e,
+                }
+            })?;
+        }
+    } else if kind.is_file() {
+        let mut source = File::open(from)?;
+        let mut target = File::create_new(to)?;
+        made.get_or_insert_with(|| to.to_owned());
+        loop {
+            let size = io::copy(&mut (&mut source).take(PART), &mut target)?;
+            work.size += size;
+            work.step()?;
+            if size == 0 {
+                break;
+            }
+        }
+        target.flush()?;
+    } else {
+        // Sockets and the like are only of use where they are.
+        return match made {
+            Some(_) => Ok(()),
+            None => Err(io::Error::other("it isn't an ordinary file")),
+        };
+    }
+    work.count += 1;
+    fs::set_permissions(to, info.permissions())?;
+    if let (Ok(time), Ok(file)) = (info.modified(), File::open(to)) {
+        // Not all disks can keep it.
+        let _ = file.set_modified(time);
+    }
+    Ok(())
+}
+
+fn move_as(from: &Path, folder: &Path, name: &str, work: &mut Work) -> io::Result<PathBuf> {
+    let is_folder = fs::symlink_metadata(from)?.is_dir();
+    let new = with_new_name(folder, name, is_folder, |to| rename(from, to));
+    match new {
+        // It is on another disk.
+        Err(e) if e.kind() == io::ErrorKind::CrossesDevices => {
+            let new = copy_as(from, folder, name, work)?;
+            match is_folder {
+                true => fs::remove_dir_all(from)?,
+                false => fs::remove_file(from)?,
+            }
+            Ok(new)
+        }
+        new => new,
+    }
+}
+
+fn rename(from: &Path, to: &Path) -> io::Result<()> {
+    // Another way to write the same name, on disks for which `a` is `A`
+    let is_same = || match (fs::symlink_metadata(from), fs::symlink_metadata(to)) {
+        (Ok(a), Ok(b)) => {
+            (a.dev(), a.ino()) == (b.dev(), b.ino()) && (a.is_dir() || a.nlink() == 1)
+        }
+        _ => false,
+    };
+    if from != to && is_same() {
+        return fs::rename(from, to);
+    }
+    match renameat_with(CWD, from, CWD, to, RenameFlags::NOREPLACE) {
+        // Not every kind of disk can do that.
+        Err(Errno::INVAL | Errno::NOSYS | Errno::NOTSUP) => match fs::symlink_metadata(to) {
+            Ok(_) => Err(io::ErrorKind::AlreadyExists.into()),
+            Err(_) => fs::rename(from, to),
+        },
+        result => Ok(result?),
+    }
+}
+
+// -- Trash ----------------------------------------------------------------------
+// As on other desktops: https://specifications.freedesktop.org/trash-spec/
+
+/// Where what was deleted at home is.
+pub fn trash_folder() -> PathBuf {
+    if cfg!(target_os = "macos") {
+        return home().join(".Trash");
+    }
+    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
+    let data = data.filter(|d| d.is_absolute());
+    data.unwrap_or_else(|| home().join(".local/share"))
+        .join("Trash")
+}
+
+/// Its files, of which the names can be different from before.
+pub fn trash_files() -> PathBuf {
+    match cfg!(target_os = "macos") {
+        true => trash_folder(),
+        false => trash_folder().join("files"),
+    }
+}
+
+fn make_private(folder: &Path) -> io::Result<()> {
+    let mut builder = fs::DirBuilder::new();
+    builder.recursive(true).mode(0o700).create(folder)
+}
+
+/// Returns where it is now.
+fn trash(path: &Path) -> io::Result<PathBuf> {
+    let name = name_of(path)?;
+    let info = fs::symlink_metadata(path)?;
+    let mut trash = trash_folder();
+    // That of the disk that it is on, as moving it to another could take long.
+    let mut top = None;
+    make_private(&trash)?;
+    if fs::metadata(&trash)?.dev() != info.dev() {
+        let is_on_it = |p: &&Path| fs::metadata(p).is_ok_and(|i| i.dev() == info.dev());
+        let folders = path.ancestors().skip(1);
+        let root = folders.take_while(is_on_it).last();
+        let root = root.ok_or_else(|| io::Error::other("this disk has no trash"))?;
+        let user = rustix::process::getuid().as_raw();
+        trash = root.join(format!(".Trash-{user}"));
+        top = Some(root.to_owned());
+        make_private(&trash)
+            .map_err(|_| io::Error::other("this disk has no trash, and none can be made"))?;
+        let made = fs::symlink_metadata(&trash)?;
+        if !made.is_dir() || made.uid() != user {
+            return Err(io::Error::other("the trash of this disk isn't yours"));
+        }
+    }
+    if cfg!(target_os = "macos") {
+        return with_new_name(&trash, &name, info.is_dir(), |to| rename(path, to));
+    }
+    let (files, infos) = (trash.join("files"), trash.join("info"));
+    make_private(&files)?;
+    make_private(&infos)?;
+    let origin = match &top {
+        Some(top) => path.strip_prefix(top).unwrap_or(path),
+        None => path,
+    };
+    let time = jiff::Zoned::now().strftime("%Y-%m-%dT%H:%M:%S").to_string();
+    let origin = byo_kit::uri::encode(origin.as_os_str().as_bytes());
+    let text = format!("[Trash Info]\nPath={origin}\nDeletionDate={time}\n");
+    with_new_name(&files, &name, info.is_dir(), |to| {
+        // Whoever makes this file first has the name.
+        let info = info_of(to).ok_or(io::ErrorKind::InvalidInput)?;
+        File::create_new(&info)?.write_all(text.as_bytes())?;
+        rename(path, to).inspect_err(|_| {
+            let _ = fs::remove_file(&info);
+        })
+    })
+}
+
+/// Where it says what a file in the trash was. `None` if it isn't in one.
+fn info_of(path: &Path) -> Option<PathBuf> {
+    let files = path.parent()?;
+    let trash = files.parent()?;
+    let name = trash.file_name()?.to_str()?;
+    let is_trash = files.file_name()? == "files" && (name == "Trash" || name.starts_with(".Trash"));
+    let mut info = path.file_name()?.to_owned();
+    info.push(".trashinfo");
+    is_trash.then(|| trash.join("info").join(info))
+}
+
+pub fn is_in_trash(path: &Path) -> bool {
+    path == trash_files() || path.starts_with(trash_files())
+}
+
+fn forget_trashed(path: &Path) {
+    // Only if it is really gone from there
+    if let Some(info) = info_of(path)
+        && fs::symlink_metadata(path).is_err()
+    {
+        let _ = fs::remove_file(info);
+    }
+}
+
+/// Where a file in the trash was before.
+pub fn origin_of(path: &Path) -> Option<PathBuf> {
+    let text = fs::read_to_string(info_of(path)?).ok()?;
+    let origin = text.lines().find_map(|l| l.strip_prefix("Path="))?;
+    let origin = PathBuf::from(byo_kit::uri::decode(origin));
+    if origin.is_absolute() {
+        return Some(origin);
+    }
+    // Next to the trash of that disk
+    let trash = path.parent()?.parent()?;
+    let is_simple = |c| matches!(c, std::path::Component::Normal(_));
+    let is_inside = origin.components().all(is_simple);
+    is_inside.then(|| Some(trash.parent()?.join(origin)))?
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn go(job: Job) -> Done {
+        run(&job, &mut |_| true)
+    }
+
+    #[test]
+    fn numbers_in_names() {
+        let second = |name, is_folder| names(name, is_folder).nth(1).unwrap();
+        assert_eq!(second("a.txt", false), "a 2.txt");
+        assert_eq!(second("a.tar.gz", false), "a 2.tar.gz");
+        assert_eq!(second(".hidden", false), ".hidden 2");
+        assert_eq!(second("v1.2", true), "v1.2 2");
+    }
+
+    #[test]
+    fn copying_and_moving() {
+        let root = std::env::temp_dir().join(format!("byo-ops-{}", std::process::id()));
+        let _ = fs::remove_dir_all(&root);
+        fs::create_dir_all(root.join("a/in")).unwrap();
+        fs::create_dir_all(root.join("b")).unwrap();
+        fs::write(root.join("a/in/x.txt"), "hello").unwrap();
+        fs::write(root.join("b/x.txt"), "other").unwrap();
+        std::os::unix::fs::symlink("in/x.txt", root.join("a/link")).unwrap();
+
+        // What is there stays.
+        let x = root.join("a/in/x.txt");
+        let done = go(Job::Copy(vec![x.clone()], root.join("b")));
+        assert_eq!(done.made, [root.join("b/x 2.txt")]);
+        assert_eq!(fs::read(root.join("b/x.txt")).unwrap(), b"other");
+        assert_eq!(fs::read(root.join("b/x 2.txt")).unwrap(), b"hello");
+        assert_eq!(done.undo, Some(Job::Trash(done.made)));
+
+        // Folders, with links as they are
+        let done = go(Job::Copy(vec![root.join("a")], root.join("b")));
+        assert_eq!(done.error, None);
+        assert_eq!(fs::read(root.join("b/a/in/x.txt")).unwrap(), b"hello");
+        let link = fs::read_link(root.join("b/a/link")).unwrap();
+        assert_eq!(link, Path::new("in/x.txt"));
+        let done = go(Job::Copy(vec![root.join("a")], root.join("a/in")));
+        assert!(done.error.unwrap().contains("into itself"));
+        assert!(!root.join("a/in/a").exists());
+        let done = go(Job::Move(vec![root.join("a")], root.join("a/in")));
+        assert!(done.error.unwrap().contains("into itself"));
+
+        // Moving, and back again
+        let done = go(Job::Move(vec![x.clone()], root.join("b")));
+        assert_eq!(done.made, [root.join("b/x 3.txt")]);
+        assert!(!x.exists());
+        go(done.undo.unwrap());
+        assert_eq!(fs::read(&x).unwrap(), b"hello");
+        assert!(!root.join("b/x 3.txt").exists());
+
+        // One that was stopped leaves nothing behind.
+        let mut left = 1;
+        let done = run(&Job::Copy(vec![x], root.join("b")), &mut |_| {
+            left -= 1;
+            left >= 0
+        });
+        assert_eq!(done.error.as_deref(), Some(""));
+        assert!(done.made.is_empty() && !root.join("b/x 3.txt").exists());
+
+        let done = go(Job::Delete(vec![root.join("nothing")]));
+        assert!(done.error.unwrap().contains("isn't there any more"));
+        fs::remove_dir_all(&root).unwrap();
+    }
+
+    #[test]
+    fn what_was_in_the_trash() {
+        let root = std::env::temp_dir().join(format!("byo-trash-{}", std::process::id()));
+        let trash = root.join("disk/.Trash-1000");
+        for part in ["files", "info"] {
+            fs::create_dir_all(trash.join(part)).unwrap();
+        }
+        let file = trash.join("files/a b.txt");
+        fs::write(&file, "x").unwrap();
+        assert_eq!(origin_of(&file), None);
+        let info = trash.join("info/a b.txt.trashinfo");
+        fs::write(&info, "[Trash Info]\nPath=some/a%20b.txt\n").unwrap();
+        let origin = origin_of(&file).unwrap();
+        assert_eq!(origin, root.join("disk/some/a b.txt"));
+        let done = go(Job::Rename(vec![(file, origin.clone())]));
+        assert_eq!((done.made, done.error), (vec![origin.clone()], None));
+        assert!(origin.exists() && !info.exists());
+        fs::write(&info, "[Trash Info]\nPath=../../etc/x\n").unwrap();
+        assert_eq!(origin_of(&trash.join("files/a b.txt")), None);
+        fs::remove_dir_all(&root).unwrap();
+    }
+}

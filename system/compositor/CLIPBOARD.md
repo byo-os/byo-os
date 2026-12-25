@@ -145,7 +145,7 @@ what is needed to decide:
 ```
 
 Whoever answers with `handled=true` would take it. `action` is what they would do, and is the
-one that was suggested if it isn't there. `!dragover` comes again and again, even if the pointer
+one that was suggested if it isn't there. The flag `chosen` says that someone holds a key for it. `!dragover` comes again and again, even if the pointer
 doesn't move, so the answer can change at any time. One can also use it to scroll.
 
 | Event         | To                   | When                                                      |

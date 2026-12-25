@@ -58,7 +58,7 @@ fn typing_tells_the_app() {
     has(&out, "!ack textinput 0 handled=true");
     has_not(&out, "!change");
     let out = t.event("keydown", "key=Enter");
-    has(&out, "!change 0 app:f value=abc");
+    has(&out, "!change 0 app:f value=abc seat=c:s entered");
     // The app may do something else with it.
     has(&out, "!ack keydown 0 handled=false");
     has_not(&t.event("blur", ""), "!change");

@@ -29,6 +29,7 @@ programs, and others can take their place by claiming the same types.
 | `multiple` | Several files can be selected |
 | `filter` | Patterns such as `"*.png *.jpg"`. Folders are always shown |
 | `only-folders`, `show-hidden` | |
+| `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
 | `class`, `width`, `height`, `autofocus` | as on views |
 
 People can change the first three themselves, so a prop counts only when the app gives it
@@ -38,7 +39,7 @@ another value. What is selected stays if the view changes.
 |---|---|
 | `!select` | `paths`: all files that are selected now, one per line |
 | `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves |
-| `!navigate` | `path`: another folder is shown |
+| `!navigate` | `path`: another folder is shown, and `name`: what to call it |
 
 Messages: `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
 is), `.new-folder name=` and `.focus`.
@@ -55,6 +56,31 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Left, Right | in trees, close and open folders. In columns, go to the next |
 | Ctrl+1 to Ctrl+4 | icons, list, tree, columns |
 | Ctrl+H | show hidden files |
+
+## Changing files
+
+With `editable`, a view does all of this by itself, and the app has nothing to do with it.
+[`apps/explorer`](../../apps/explorer) is just that, in a window.
+
+| Key | |
+|---|---|
+| F2 | another name |
+| Ctrl+C, Ctrl+X, Ctrl+V | copy, cut and paste, also to and from other programs. A picture or text that was copied becomes a file |
+| Ctrl+D | a copy next to it |
+| Ctrl+Shift+N | new folder |
+| Delete | move to the trash, which is the one that other desktops have, too |
+| Shift+Delete | delete for good, after a question |
+| Ctrl+Z, Ctrl+Shift+Z | undo and redo, except for that |
+
+The right button has a menu with these, and with the apps that can open a file. In the trash, it
+puts files back to where they were.
+
+Files can be dragged to folders, places at the side, other views and other programs. That moves
+them, or copies them if it is to another disk. Ctrl copies and Shift moves in any case. What
+comes from other programs is always copied.
+
+Nothing is ever replaced: a file gets a number if there is one with its name. If something goes
+wrong in the middle, what is only half there is removed, and the original stays.
 
 ## Dialogs
 
@@ -102,4 +128,6 @@ Thumbnails are shared with other programs, in `~/.cache/thumbnails`. Pictures ar
 - These are the files of the computer that the daemon runs on.
 - Names that aren't valid UTF-8 are shown, but can't be chosen. Paths with a line break can't be
   told from two.
-- Files can't be moved, renamed or deleted yet, and videos don't play in previews.
+- Videos don't play in previews.
+- Owners of files, and what they have besides their content, such as ACLs, aren't copied. What was
+  deleted for good can't be undone.

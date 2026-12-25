@@ -1,0 +1,255 @@
+//! Windows with files.
+//!
+//! All that one can do with files is up to the files daemon and its `file-browser`. This gives it
+//! a window, and opens files with the apps for them.
+
+use std::io;
+use std::path::PathBuf;
+
+use byo::protocol::ResponseKind;
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has};
+
+const SIZE: (&str, &str) = ("920", "580");
+
+struct Explorer {
+    out: SharedOut,
+    /// The numbers of the windows, and what is shown in them
+    windows: Vec<(u64, PathBuf)>,
+    next: u64,
+    requests: u64,
+    /// Knows which app opens what.
+    opener: Option<String>,
+}
+
+fn title_of(path: &std::path::Path) -> String {
+    let is_home = std::env::var_os("HOME").is_some_and(|h| path == h);
+    match path.file_name() {
+        _ if is_home => "Home".to_owned(),
+        Some(name) => name.to_string_lossy().into_owned(),
+        None => "Computer".to_owned(),
+    }
+}
+
+impl Explorer {
+    fn new(out: SharedOut) -> Self {
+        out.batch(|em| em.observe("opener"));
+        Self {
+            out,
+            windows: Vec::new(),
+            next: 0,
+            requests: 0,
+            opener: None,
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    /// A folder, or where a file is
+    fn open(&mut self, path: PathBuf) {
+        self.next += 1;
+        let n = self.next;
+        let folder = match path.is_dir() {
+            false => path.parent().map(PathBuf::from).unwrap_or_default(),
+            true => path.clone(),
+        };
+        let window = [
+            val("title", title_of(&folder)),
+            val("app-id", "org.byo.Explorer"),
+            val("width", SIZE.0),
+            val("height", SIZE.1),
+            val("min-width", "560"),
+            val("min-height", "300"),
+        ];
+        let browser = [
+            val("path", folder.to_string_lossy()),
+            val("view", "grid"),
+            val("class", "w-full h-full"),
+            flag("multiple"),
+            flag("editable"),
+            flag("autofocus"),
+        ];
+        self.page(|page| {
+            page.put_with("app-window", &format!("w{n}"), &window, |page| {
+                let class = "w-full h-full bg-surface rounded-b-xl overflow-clip";
+                let props = [val("class", class), val("events", "keydown")];
+                page.put_with("view", &format!("body{n}"), &props, |page| {
+                    page.put("file-browser", &format!("files{n}"), &browser);
+                });
+            });
+            if path != folder {
+                let path = [val("path", path.to_string_lossy())];
+                page.message("reveal", &format!("files{n}"), &path);
+            }
+        });
+        self.windows.push((n, folder));
+    }
+
+    /// Returns whether there is still a window.
+    fn close(&mut self, n: u64) -> bool {
+        self.windows.retain(|(w, _)| *w != n);
+        self.page(|page| page.remove("app-window", &format!("w{n}")));
+        !self.windows.is_empty()
+    }
+
+    /// Returns whether to go on.
+    fn update(&mut self, command: Command) -> bool {
+        match command {
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string());
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
+                if let Some(error) = get(&props, "error") {
+                    let text = match error {
+                        "no-app" => "There is no app that can open this file",
+                        other => other,
+                    };
+                    self.notify(text);
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let (handled, goes_on) = self.event(kind.as_str(), &id, &props);
+                let handled = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                return goes_on;
+            }
+            _ => {}
+        }
+        true
+    }
+
+    fn notify(&self, text: &str) {
+        let props = [
+            val("app", "Files"),
+            val("summary", text),
+            val("timeout", "5000"),
+        ];
+        self.out
+            .batch(|em| em.upsert("notification", "note", &props));
+    }
+
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> (bool, bool) {
+        let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
+        let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
+        match (part, kind) {
+            ("w", "close") => return (true, self.close(number)),
+            ("w", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", id, &size));
+                }
+            }
+            ("w", "activate") => {
+                let seat = get(props, "seat").unwrap_or_default();
+                self.page(|page| page.focus(&format!("files{number}"), seat));
+            }
+            ("files", "navigate") => {
+                let path = PathBuf::from(get(props, "path").unwrap_or_default());
+                let title = get(props, "name").map_or_else(|| title_of(&path), str::to_owned);
+                let title = [val("title", title)];
+                self.page(|page| page.patch("app-window", &format!("w{number}"), &title));
+                if let Some(window) = self.windows.iter_mut().find(|(n, _)| *n == number) {
+                    window.1 = path;
+                }
+            }
+            ("files", "open") => {
+                let path = val("paths", get(props, "path").unwrap_or_default());
+                match self.opener.clone() {
+                    Some(opener) => {
+                        let seq = self.requests;
+                        self.requests += 1;
+                        self.out
+                            .batch(|em| em.request("open", seq, &opener, &[path]));
+                    }
+                    None => self.notify("Nothing here opens files. Is byo-apps running?"),
+                }
+            }
+            ("note", "close") => {
+                self.out.batch(|em| em.destroy("notification", "note"));
+            }
+            ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
+                match get(props, "key").unwrap_or_default() {
+                    "n" => {
+                        let here = self.windows.iter().find(|(n, _)| *n == number);
+                        if let Some((_, path)) = here.cloned() {
+                            self.open(path);
+                        }
+                    }
+                    "w" => return (true, self.close(number)),
+                    _ => return (false, true),
+                }
+            }
+            ("body", _) => return (false, true),
+            _ => {}
+        }
+        (true, true)
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let mut explorer = Explorer::new(SharedOut::new(io::stdout()));
+    let home = || std::env::var_os("HOME").map_or("/".into(), PathBuf::from);
+    let mut paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    if paths.is_empty() {
+        paths.push(home());
+    }
+    for path in paths {
+        explorer.open(std::path::absolute(&path).unwrap_or(path));
+    }
+    byo_kit::input::read(|commands| {
+        for command in commands {
+            if !explorer.update(command) {
+                std::process::exit(0);
+            }
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo::parser::parse;
+    use byo_kit::out::test_out;
+
+    #[test]
+    fn windows() {
+        let (out, take) = test_out();
+        let mut explorer = Explorer::new(out);
+        let send = |explorer: &mut Explorer, text: &str| {
+            let goes_on = parse(text).unwrap().into_iter().all(|c| explorer.update(c));
+            (take(), goes_on)
+        };
+        explorer.open("/usr/bin".into());
+        let (out, _) = send(&mut explorer, "+opener apps:opener");
+        assert!(out.contains("+app-window w1 title=bin"), "{out}");
+        assert!(
+            out.contains("+file-browser files1 path=\"/usr/bin\""),
+            "{out}"
+        );
+        let (out, _) = send(&mut explorer, "!navigate 0 files1 path=\"/\"");
+        assert!(out.contains("@app-window w1 title=Computer"), "{out}");
+        let (out, _) = send(&mut explorer, "!open 0 files1 path=\"/a b\"");
+        assert!(out.contains("?open 0 apps:opener paths=\"/a b\""), "{out}");
+        let (out, _) = send(&mut explorer, ".open 0 error=no-app");
+        assert!(out.contains("+notification note"), "{out}");
+        let (out, _) = send(&mut explorer, "!keydown 0 body1 key=n mod-ctrl");
+        assert!(out.contains("+file-browser files2 path=\"/\""), "{out}");
+        let (_, goes_on) = send(&mut explorer, "!close 0 w1");
+        assert!(goes_on);
+        let (_, goes_on) = send(&mut explorer, "!keydown 1 body2 key=w mod-ctrl");
+        assert!(!goes_on);
+    }
+}

@@ -5,13 +5,16 @@
 //! whoever claims `thumbnail` and `file-preview`.
 
 mod dialog;
+mod edit;
 mod folder;
+mod ops;
 mod page;
 mod view;
+mod work;
 
 use std::collections::HashMap;
 use std::io;
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::mpsc::{self, Sender};
 
 use byo::protocol::RequestKind;
@@ -22,6 +25,7 @@ use crate::dialog::{Dialog, End, new_folder};
 use crate::folder::{Entry, Folders};
 use crate::page::{Icons, Page};
 use crate::view::{Settings, Told, View, join_paths};
+use crate::work::Work;
 use byo_kit::props::{get, has};
 
 /// What the main loop waits for.
@@ -30,6 +34,9 @@ enum Input {
     Read(PathBuf, Result<Vec<Entry>, String>),
     /// Something at a path isn't as it was.
     Changed(PathBuf),
+    /// How far something is, by its number
+    Progress(u64, String),
+    Done(u64, ops::Done),
     End,
 }
 
@@ -50,7 +57,11 @@ struct Files {
     numbers: HashMap<u64, String>,
     next: u64,
     sequences: HashMap<&'static str, u64>,
+    work: Work,
 }
+
+/// What others make that matters here
+const OBSERVED: [&str; 3] = ["application", "opener", "clipboard"];
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
@@ -69,6 +80,7 @@ impl Files {
         Self {
             icons: Icons::new(out.clone()),
             out,
+            work: Work::new(sender.clone()),
             folders: Folders::new(sender),
             objects: HashMap::new(),
             numbers: HashMap::new(),
@@ -80,6 +92,7 @@ impl Files {
     fn start(&self) {
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
+            em.observe_many(&OBSERVED)?;
             for kind in ["file-view", "file-browser"] {
                 for name in MESSAGES {
                     em.handle(&format!("{kind}?{name}"))?;
@@ -98,6 +111,8 @@ impl Files {
                     self.show_changes(&path);
                 }
             }
+            Input::Progress(number, text) => self.progress(number, text),
+            Input::Done(number, done) => self.done(number, done),
             Input::End => {}
         }
         let shown = &self.objects;
@@ -110,7 +125,7 @@ impl Files {
         });
     }
 
-    fn show_changes(&mut self, path: &std::path::Path) {
+    fn show_changes(&mut self, path: &Path) {
         let mut told = Vec::new();
         for (id, object) in &mut self.objects {
             let mut page = Page::new(&mut self.icons);
@@ -145,6 +160,7 @@ impl Files {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
                 match kind {
                     RequestKind::Expand => self.expand(seq, &target, &props),
+                    kind if kind.as_str() == "paste" => self.give(seq, &target, &props),
                     kind => self.out.batch(|em| {
                         let kind = kind.as_str();
                         em.response(kind, seq, &[val("error", "unhandled")])
@@ -157,9 +173,8 @@ impl Files {
                 id,
                 props,
             } => {
-                let handled = self.event(kind.as_str(), &id, &props);
-                let handled = [val("handled", handled.to_string())];
-                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                let answer = self.event(kind.as_str(), &id, &props);
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
             Command::Message {
                 kind,
@@ -167,6 +182,22 @@ impl Files {
                 props,
                 ..
             } => self.message(kind.as_str(), &target, &props),
+            Command::Response {
+                kind, seq, props, ..
+            } => match kind.as_str() {
+                "paste" => self.answer_paste(seq, &props),
+                "apps" => self.answer_apps(&props),
+                _ => {}
+            },
+            Command::Upsert { kind, id, props } => {
+                if let Some(old) = self.work.observe(&kind, &id, &props) {
+                    self.out.batch(|em| em.destroy("clipboard", &old));
+                }
+            }
+            Command::Patch { kind, id, props } => self.work.patch(&kind, &id, &props),
+            Command::Destroy { kind, id } if OBSERVED.contains(&&*kind) => {
+                self.work.forget(&kind, &id);
+            }
             Command::Destroy { id, .. } => {
                 if self.objects.remove(id.as_ref()).is_some() {
                     self.numbers.retain(|_, object| **object != *id);
@@ -217,7 +248,42 @@ impl Files {
             .batch(|em| em.expanded_with(seq, |em| em.raw(&commands)));
     }
 
-    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+    /// Returns what to answer.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Vec<Prop> {
+        let local = id.split_once(':').map_or(id, |(_, local)| local);
+        if local.starts_with("drag") {
+            if kind == "dragend" {
+                self.end_drag(local, get(props, "action").is_none());
+            }
+            return vec![val("handled", "true")];
+        }
+        if kind == "close" && local.ends_with("-menu") {
+            // Whether what it was for is still there or not
+            self.out.batch(|em| em.destroy("popup", local));
+        }
+        if matches!(kind, "dragover" | "dragleave" | "drop") {
+            let number = local.strip_prefix('v').and_then(|i| i.split_once('-'));
+            let object = number.and_then(|(n, _)| self.numbers.get(&n.parse().ok()?));
+            let object = object.cloned().unwrap_or_default();
+            let action = match kind {
+                "dragover" => self.dragged_over(&object, props),
+                "drop" => {
+                    self.dropped(&object, props);
+                    return vec![val("handled", "true")];
+                }
+                _ => {
+                    self.leave(&object);
+                    return vec![val("handled", "true")];
+                }
+            };
+            let mut answer = vec![val("handled", action.is_some().to_string())];
+            answer.extend(action.map(|a| val("action", a)));
+            return answer;
+        }
+        vec![val("handled", self.view_event(kind, id, props).to_string())]
+    }
+
+    fn view_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         // Whether this still runs
         if kind == "ping" {
             return true;
@@ -255,6 +321,11 @@ impl Files {
     }
 
     fn message(&mut self, kind: &str, id: &str, props: &[Prop]) {
+        if kind == "dropped" {
+            // Whoever has it did what there was to do, also if it was to be moved.
+            let id = id.split_once(':').map_or(id, |(_, id)| id);
+            return self.end_drag(id, true);
+        }
         let Some(Object::View(view)) = self.objects.get_mut(id) else {
             return;
         };
@@ -300,7 +371,12 @@ impl Files {
         for one in told {
             match one {
                 Told::Selected => self.emit("select", id, &[val("paths", &*selected)]),
-                Told::Moved => self.emit("navigate", id, &[val("path", &*here)]),
+                Told::Moved => {
+                    let name = view::name_of(Path::new(&here));
+                    self.emit("navigate", id, &[val("path", &*here), val("name", name)]);
+                }
+                Told::Run(job) => self.run(id, job),
+                Told::Act(act, seat) => self.act(id, act, &seat),
                 Told::Open(path) => {
                     self.emit("open", id, &[val("path", path.to_string_lossy())]);
                 }

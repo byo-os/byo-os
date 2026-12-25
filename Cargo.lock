@@ -2230,13 +2230,25 @@ dependencies = [
 ]
 
 [[package]]
-name = "byo-files"
+name = "byo-explorer"
 version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-files"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
  "jiff",
  "notify",
+ "rustix 1.1.3",
  "tracing",
  "tracing-subscriber",
 ]

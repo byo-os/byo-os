@@ -15,7 +15,7 @@ case $profile in
 esac
 assets/fonts/fetch.sh
 
-for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups panel launcher; do
+for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups panel launcher explorer; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -26,5 +26,8 @@ install -Dm644 system/boot/byo-portals.conf \
   "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
 install -Dm644 services/dbus/byo.portal \
   "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
+install -Dm644 apps/explorer/byo-explorer.desktop \
+  "$root/usr/share/applications/byo-explorer.desktop"
+install -Dm644 system/boot/byo-mimeapps.list "$root/usr/share/applications/byo-mimeapps.list"
 mkdir -p "$root/usr/share/byo-os"
 cp -R assets "$root/usr/share/byo-os/"
