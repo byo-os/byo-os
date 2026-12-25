@@ -7,6 +7,7 @@ pub mod liveness;
 pub mod process;
 pub mod router;
 pub mod saved;
+pub mod session;
 pub mod state;
 pub mod supervisor;
 pub mod timer;

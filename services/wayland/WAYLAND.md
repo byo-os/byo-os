@@ -9,7 +9,9 @@ byo-wayland [socket=byo-0] [X11 display] [-- program…]
 ```
 
 The program is started when everything is ready. Others need `WAYLAND_DISPLAY=byo-0`, and
-`DISPLAY` for X11, which is in the log if it wasn't given.
+`DISPLAY` for X11, which is in the log if it wasn't given. With `can-start = true` in
+`system.toml`, all that the orchestrator starts afterwards have these, see
+[`SESSION.md`](../../system/orchestrator/SESSION.md).
 
 ## What becomes what
 

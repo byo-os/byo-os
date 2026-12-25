@@ -39,6 +39,7 @@ command = "cargo run -p byo-preview"
 [[process]]
 name = "wayland"
 command = "cargo run -p byo-wayland"
+can-start = true
 # args = ["--", "byo-0", "1", "--", "foot"]
 
 # Notifications, tray icons and so on of apps that use D-Bus
@@ -46,10 +47,17 @@ command = "cargo run -p byo-wayland"
 name = "dbus"
 command = "cargo run -p byo-dbus"
 
+# Which apps are installed. It starts them.
+[[process]]
+name = "apps"
+command = "cargo run -p byo-apps"
+can-start = true
+
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
+can-start = true
 
 # Apps launched at startup
 # [[process]]

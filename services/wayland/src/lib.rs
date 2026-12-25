@@ -40,6 +40,7 @@ use std::os::fd::AsFd;
 use std::os::unix::process::CommandExt;
 use std::process::{self, Stdio};
 
+use byo::Prop;
 use byo::parser::parse;
 use byo::protocol::{Command, RequestKind, ResponseKind};
 use byo::scanner::{Handler, Scanner};
@@ -192,6 +193,7 @@ impl State {
 
     /// Start the program from the command line, once apps can connect.
     pub fn start_program(&mut self) {
+        self.tell_orchestrator();
         self.tell_dbus();
         let program = std::mem::take(&mut self.program);
         let Some((name, args)) = program.split_first() else {
@@ -224,6 +226,20 @@ impl State {
 }
 
 impl State {
+    /// Those that it starts from now on find us, if we may say so.
+    fn tell_orchestrator(&mut self) {
+        let mut props = vec![
+            Prop::val("WAYLAND_DISPLAY", self.socket.clone()),
+            Prop::val("XDG_SESSION_TYPE", "wayland"),
+            Prop::val("XDG_CURRENT_DESKTOP", "BYO"),
+            Prop::val("ELECTRON_OZONE_PLATFORM_HINT", "auto"),
+        ];
+        let display = self.x11.display();
+        props.extend(display.map(|d| Prop::val("DISPLAY", format!(":{d}"))));
+        self.out
+            .batch(|em| em.upsert("environment", "display", &props));
+    }
+
     /// D-Bus starts programs, too. Only do that if this is the session, and not a window in
     /// that of another desktop.
     fn tell_dbus(&self) {

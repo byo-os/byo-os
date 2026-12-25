@@ -1963,6 +1963,12 @@ impl Router {
         self.send_to(pending.sender, WriteMsg::Byo(Arc::new(response_cmds)));
     }
 
+    /// Who has sent a request that `handler` got, and hasn't answered yet.
+    pub fn who_asked(&self, handler: ProcessId, kind: &str, seq: u64) -> Option<ProcessId> {
+        let request = (handler, kind.to_owned(), seq);
+        self.pending_responses.get(&request).map(|r| r.sender)
+    }
+
     fn send_commands(&self, target: ProcessId, commands: Vec<Command>) {
         if !commands.is_empty() {
             self.send_to(target, WriteMsg::Byo(Arc::new(commands)));

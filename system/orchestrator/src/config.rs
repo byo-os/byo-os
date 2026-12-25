@@ -2,6 +2,8 @@
 //!
 //! Reads a TOML config file describing which processes to spawn.
 
+use std::collections::BTreeMap;
+
 use serde::Deserialize;
 use std::path::Path;
 
@@ -12,7 +14,8 @@ pub struct Config {
 }
 
 /// A process to spawn and manage.
-#[derive(Debug, Deserialize)]
+#[derive(Debug, Clone, Default, Deserialize)]
+#[serde(rename_all = "kebab-case")]
 pub struct ProcessConfig {
     pub name: String,
     pub command: String,
@@ -25,6 +28,18 @@ pub struct ProcessConfig {
     /// Nothing works without it. If it ends or keeps crashing, everything does.
     #[serde(default)]
     pub essential: bool,
+    /// It may start and end other programs, see `session.rs`.
+    #[serde(default)]
+    pub can_start: bool,
+    /// The folder to start it in, if not that of the orchestrator.
+    #[serde(default)]
+    pub folder: Option<String>,
+    /// Variables that only this one gets.
+    #[serde(default)]
+    pub env: BTreeMap<String, String>,
+    /// It doesn't use the protocol. What it writes to stdout goes to the log.
+    #[serde(default)]
+    pub foreign: bool,
 }
 
 fn yes() -> bool {
@@ -40,7 +55,17 @@ impl Config {
 
     /// Parse config from a TOML string.
     pub fn parse(content: &str) -> Result<Self, ConfigError> {
-        toml::from_str(content).map_err(ConfigError::Toml)
+        let config: Self = toml::from_str(content).map_err(ConfigError::Toml)?;
+        // These are objects of the orchestrator, as processes are by their names.
+        let reserved = ["orchestrator", crate::session::SESSION];
+        match config
+            .process
+            .iter()
+            .find(|p| reserved.contains(&p.name.as_str()))
+        {
+            Some(process) => Err(ConfigError::Reserved(process.name.clone())),
+            None => Ok(config),
+        }
     }
 }
 
@@ -48,6 +73,7 @@ impl Config {
 pub enum ConfigError {
     Io(std::io::Error),
     Toml(toml::de::Error),
+    Reserved(String),
 }
 
 impl std::fmt::Display for ConfigError {
@@ -55,6 +81,7 @@ impl std::fmt::Display for ConfigError {
         match self {
             ConfigError::Io(e) => write!(f, "config IO error: {e}"),
             ConfigError::Toml(e) => write!(f, "config parse error: {e}"),
+            ConfigError::Reserved(name) => write!(f, "no process can be called '{name}'"),
         }
     }
 }

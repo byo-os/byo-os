@@ -6,6 +6,7 @@ use byo_orchestrator::channel::tracked_unbounded_channel;
 use byo_orchestrator::config::{Config, ProcessConfig};
 use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use byo_orchestrator::router::{Router, RouterMsg};
+use byo_orchestrator::session::app_name;
 use byo_orchestrator::supervisor::{End, Supervisor, Timing};
 use byo_orchestrator::timer::timer_service;
 
@@ -38,23 +39,15 @@ async fn main() {
         let command = args[0].clone();
         let extra_args = args[1..].to_vec();
 
-        // Derive a process name from the command (basename without extension).
-        // Must be a valid BYO ID: starts with a letter, [a-zA-Z][a-zA-Z0-9_-]*.
-        // Uses "app" prefix to avoid collisions with system process names.
-        let raw_stem = std::path::Path::new(&command)
-            .file_stem()
-            .and_then(|s| s.to_str())
-            .unwrap_or("app");
-        let name = format!("app-{}", sanitize_id(raw_stem));
+        let name = app_name(&command);
 
         info!("adding CLI app '{name}': {command} {extra_args:?}");
         config.process.push(ProcessConfig {
             name,
             command,
             args: extra_args,
-            // Someone is there to start it again.
-            restart: false,
-            essential: false,
+            // `restart` is off, as someone is there to start it again.
+            ..Default::default()
         });
     }
 
@@ -142,15 +135,4 @@ fn find_config() -> PathBuf {
     }
 
     PathBuf::from("config/system.toml")
-}
-
-/// Sanitize a raw string into valid BYO ID characters (`[a-zA-Z0-9_-]`).
-///
-/// Keeps only alphanumeric, underscore, and hyphen characters.
-/// The caller is responsible for ensuring the final ID starts with a letter
-/// (e.g. by prepending a prefix like `"app-"`).
-fn sanitize_id(raw: &str) -> String {
-    raw.chars()
-        .filter(|c| c.is_ascii_alphanumeric() || *c == '_' || *c == '-')
-        .collect()
 }

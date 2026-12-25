@@ -4,7 +4,7 @@
 //! task (router → stdin). Communication uses raw bytes; the scanner splits
 //! them into BYO payloads, graphics payloads, and passthrough.
 
-use std::process::Stdio;
+use std::process::{ExitStatus, Stdio};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -18,6 +18,7 @@ use byo::scanner::{Handler, Scanner};
 use byo::{APC_START, KITTY_GFX_PROTOCOL_ID, PROTOCOL_ID, ST};
 
 use crate::channel::{TrackedUnboundedSender, tracked_unbounded_channel};
+use crate::config::ProcessConfig;
 use crate::router::RouterMsg;
 
 /// How long to keep reading the output of a child that has exited.
@@ -34,6 +35,16 @@ pub struct Exit {
     pub success: bool,
     /// For the log, e.g. `exit status: 1`.
     pub reason: String,
+}
+
+impl Exit {
+    fn new(process: ProcessId, status: std::io::Result<ExitStatus>) -> Self {
+        Self {
+            process,
+            success: status.as_ref().is_ok_and(|s| s.success()),
+            reason: status.map_or_else(|e| e.to_string(), |s| s.to_string()),
+        }
+    }
 }
 
 /// How a process is hosted/executed.
@@ -115,34 +126,52 @@ impl Handler for CollectHandler {
 
 /// Spawn a child process and start reader/writer tasks.
 ///
-/// Returns the `Process` handle (with the write channel) and spawns:
+/// Returns the `Process` handle (with the write channel), if it uses the protocol, and spawns:
 /// - A reader task that reads the child's stdout, runs it through `Scanner`,
 ///   and sends `RouterMsg`s to `router_tx`.
 /// - A writer task that receives `WriteMsg`s and writes to the child's stdin
 ///   with appropriate APC framing.
 ///
+/// `environment` are variables that it gets besides those of the orchestrator.
+///
 /// `exit_tx` is told when the process has ended. Also returns the ID that the system
 /// has for the process, which leads a process group of its own.
 pub fn spawn_process(
     id: ProcessId,
-    name: String,
-    command: &str,
-    args: &[String],
+    config: &ProcessConfig,
+    environment: impl Iterator<Item = (String, String)>,
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
-) -> std::io::Result<(Process, Option<u32>)> {
-    // Split the command string on whitespace so that commands like
-    // "cargo run -p byo-compositor" work without requiring separate args.
-    let parts: Vec<&str> = command.split_whitespace().collect();
-    let (program, inline_args) = parts.split_first().unwrap_or((&command, &[]));
+) -> std::io::Result<(Option<Process>, Option<u32>)> {
+    let name = config.name.clone();
+    // Commands like "cargo run -p byo-compositor" work without separate args.
+    let parts = shlex::split(&config.command).unwrap_or_default();
+    let Some((program, inline_args)) = parts.split_first() else {
+        return Err(std::io::ErrorKind::InvalidInput.into());
+    };
     let mut command = TokioCommand::new(program);
     // So that [`signal`] also reaches what it starts, e.g. `cargo run`.
     #[cfg(unix)]
     command.process_group(0);
-    let mut child = command
+    command
         .args(inline_args)
-        .args(args)
-        .env("BYO_CLIENT", &name)
+        .args(&config.args)
+        .envs(environment)
+        .envs(&config.env)
+        .env("BYO_CLIENT", &name);
+    if let Some(folder) = &config.folder {
+        command.current_dir(folder);
+    }
+    if config.foreign {
+        command.stdin(Stdio::null()).stdout(std::io::stderr());
+        let mut child = command.spawn()?;
+        let system_id = child.id();
+        tokio::spawn(async move {
+            let _ = exit_tx.send(Exit::new(id, child.wait().await));
+        });
+        return Ok((None, system_id));
+    }
+    let mut child = command
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit())
@@ -175,12 +204,7 @@ pub fn spawn_process(
             }
         }
         let _ = router_tx.send(RouterMsg::Disconnected { process: id });
-        let status = child.wait().await;
-        let _ = exit_tx.send(Exit {
-            process: id,
-            success: status.as_ref().is_ok_and(|s| s.success()),
-            reason: status.map_or_else(|e| e.to_string(), |s| s.to_string()),
-        });
+        let _ = exit_tx.send(Exit::new(id, child.wait().await));
     });
 
     let process = Process {
@@ -189,7 +213,7 @@ pub fn spawn_process(
         kind: ProcessKind::Subprocess,
         tx: write_tx,
     };
-    Ok((process, system_id))
+    Ok((Some(process), system_id))
 }
 
 /// End a process and those that it has started: by asking them to, or by `force`.

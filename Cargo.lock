@@ -2164,6 +2164,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-apps"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "notify",
+ "shlex",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-clipboard"
 version = "0.1.0"
 dependencies = [
@@ -2208,7 +2220,7 @@ name = "byo-dbus"
 version = "0.1.0"
 dependencies = [
  "byo",
- "byo-icons",
+ "byo-kit",
  "futures-util",
  "serde",
  "tokio",
@@ -2222,7 +2234,7 @@ name = "byo-files"
 version = "0.1.0"
 dependencies = [
  "byo",
- "byo-icons",
+ "byo-kit",
  "jiff",
  "notify",
  "tracing",
@@ -2230,7 +2242,7 @@ dependencies = [
 ]
 
 [[package]]
-name = "byo-icons"
+name = "byo-kit"
 version = "0.1.0"
 dependencies = [
  "base64 0.22.1",
@@ -2259,6 +2271,7 @@ dependencies = [
  "indexmap",
  "libc",
  "serde",
+ "shlex",
  "tokio",
  "toml 0.8.23",
  "tracing",
@@ -2280,7 +2293,7 @@ name = "byo-preview"
 version = "0.1.0"
 dependencies = [
  "byo",
- "byo-icons",
+ "byo-kit",
  "md-5",
  "png",
  "tracing",

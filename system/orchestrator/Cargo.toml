@@ -13,6 +13,7 @@ tracing-subscriber.workspace = true
 indexmap.workspace = true
 bytes.workspace = true
 base64 = "0.22"
+shlex = "1"
 
 [target.'cfg(unix)'.dependencies]
 libc = "0.2"

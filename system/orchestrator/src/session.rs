@@ -1,0 +1,210 @@
+//! What programs can ask of the orchestrator itself: to start and end others.
+//!
+//! ```text
+//! ?start 0 orchestrator:session name=notes command="byo-notes 'my notes.txt'"
+//! .start 0 process=orchestrator:app-notes
+//! ?end 1 orchestrator:session process=orchestrator:app-notes
+//! +environment display WAYLAND_DISPLAY=byo-0
+//! ```
+//!
+//! Only programs with `can-start = true` in the configuration may, because others can run on
+//! another machine, or be kept from this one for other reasons. See `SESSION.md`.
+
+use std::collections::BTreeMap;
+
+use byo::protocol::{Command, Prop, RequestKind, ResponseKind};
+
+/// The object that requests go to.
+pub const SESSION: &str = "session";
+
+#[derive(Debug, PartialEq)]
+pub enum Ask {
+    Start(Program),
+    /// A process by its name, or else everything.
+    End {
+        process: Option<String>,
+        force: bool,
+    },
+}
+
+#[derive(Debug, Default, PartialEq)]
+pub struct Program {
+    /// Something that is an ID, and not in use by others.
+    pub name: String,
+    pub command: Vec<String>,
+    pub environment: Vec<(String, String)>,
+    pub folder: Option<String>,
+    /// It doesn't use the protocol.
+    pub is_foreign: bool,
+}
+
+/// What a request is about. `None` if it isn't one of ours.
+pub fn ask(command: &Command) -> Option<(String, u64, Result<Ask, &'static str>)> {
+    let Command::Request {
+        kind: RequestKind::Other(kind),
+        seq,
+        props,
+        ..
+    } = command
+    else {
+        return None;
+    };
+    let ask = match kind.as_ref() {
+        "start" => program(props).map(Ask::Start),
+        "end" => Ok(Ask::End {
+            process: value(props, "process")
+                .map(|p| p.strip_prefix("orchestrator:").unwrap_or(p).to_owned()),
+            force: is_set(props, "force"),
+        }),
+        _ => Err("unhandled"),
+    };
+    Some((kind.to_string(), *seq, ask))
+}
+
+fn program(props: &[Prop]) -> Result<Program, &'static str> {
+    let words = |key| match value(props, key) {
+        Some(value) => shlex::split(value).ok_or("invalid"),
+        None => Ok(Vec::new()),
+    };
+    let command = words("command")?;
+    let first = command.first().ok_or("invalid")?;
+    let name = value(props, "name").unwrap_or(first);
+    let environment = words("env")?.into_iter().map(|word| {
+        let (key, value) = word.split_once('=').ok_or("invalid")?;
+        Ok((key.to_owned(), value.to_owned()))
+    });
+    Ok(Program {
+        name: app_name(name),
+        environment: environment.collect::<Result<_, _>>()?,
+        folder: value(props, "folder").map(str::to_owned),
+        is_foreign: is_set(props, "foreign"),
+        command,
+    })
+}
+
+/// A name for a process from what an app is called, such as `app-notes` for `/usr/bin/notes`.
+/// It is never one from the configuration, whose programs others may rely on.
+pub fn app_name(raw: &str) -> String {
+    let stem = std::path::Path::new(raw).file_stem();
+    let stem = stem.and_then(|s| s.to_str()).unwrap_or(raw);
+    let is_fine = |c: &char| c.is_ascii_alphanumeric() || matches!(c, '_' | '-');
+    let name: String = stem.chars().filter(is_fine).collect();
+    format!("app-{name}")
+}
+
+fn value<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key.as_ref() == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+fn is_set(props: &[Prop], name: &str) -> bool {
+    let is_it = |p: &Prop| matches!(p, Prop::Boolean { key } if key.as_ref() == name);
+    props.iter().any(is_it)
+}
+
+pub fn answer(kind: &str, seq: u64, props: Vec<Prop>) -> Command {
+    Command::Response {
+        kind: ResponseKind::Other(kind.to_owned().into()),
+        seq,
+        props,
+        body: None,
+    }
+}
+
+/// Variables that processes get when they start, from all `environment` objects.
+#[derive(Default)]
+pub struct Environment(BTreeMap<String, BTreeMap<String, String>>);
+
+impl Environment {
+    /// `may` says whose objects count.
+    pub fn update(&mut self, commands: &[Command], may: impl Fn(&str) -> bool) {
+        for command in commands {
+            match command {
+                Command::Upsert { kind, id, props } | Command::Patch { kind, id, props }
+                    if kind.as_ref() == "environment" =>
+                {
+                    let client = id.split_once(':').map_or("", |(client, _)| client);
+                    if !may(client) {
+                        tracing::warn!("'{client}' may not change the environment");
+                        continue;
+                    }
+                    let object = self.0.entry(id.to_string()).or_default();
+                    if matches!(command, Command::Upsert { .. }) {
+                        object.clear();
+                    }
+                    for prop in props {
+                        match prop {
+                            Prop::Value { key, value } => {
+                                object.insert(key.to_string(), value.to_string());
+                            }
+                            Prop::Boolean { key } | Prop::Remove { key } => {
+                                object.remove(key.as_ref());
+                            }
+                        }
+                    }
+                }
+                Command::Destroy { kind, id } if kind.as_ref() == "environment" => {
+                    self.0.remove(id.as_ref());
+                }
+                _ => {}
+            }
+        }
+    }
+
+    pub fn all(&self) -> impl Iterator<Item = (String, String)> {
+        let all = self.0.values().flatten();
+        all.map(|(k, v)| (k.clone(), v.clone()))
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    fn parse(payload: &str) -> Vec<Command> {
+        byo::parser::parse(payload).unwrap()
+    }
+
+    #[test]
+    fn requests() {
+        let get = |payload| ask(&parse(payload)[0]).unwrap().2;
+        let ask = get(
+            "?start 0 session command=\"/usr/bin/foot -e 'a b'\" env=\"A='1 2' B=\" folder=/tmp foreign",
+        );
+        let program = Program {
+            name: "app-foot".into(),
+            command: vec!["/usr/bin/foot".into(), "-e".into(), "a b".into()],
+            environment: vec![("A".into(), "1 2".into()), ("B".into(), String::new())],
+            folder: Some("/tmp".into()),
+            is_foreign: true,
+        };
+        assert_eq!(ask, Ok(Ask::Start(program)));
+        assert_eq!(get("?start 0 session"), Err("invalid"));
+        assert_eq!(get("?start 0 session command=\"a 'b\""), Err("invalid"));
+        assert_eq!(get("?start 0 session command=a env=b"), Err("invalid"));
+        assert_eq!(get("?dance 0 session"), Err("unhandled"));
+        let end = Ask::End {
+            process: Some("app-a".into()),
+            force: false,
+        };
+        assert_eq!(get("?end 0 session process=orchestrator:app-a"), Ok(end));
+    }
+
+    #[test]
+    fn environment() {
+        let mut environment = Environment::default();
+        let mut update = |payload| {
+            environment.update(&parse(payload), |c| c == "a");
+            environment.all().collect::<Vec<_>>()
+        };
+        let pair = |k: &str, v: &str| (k.to_owned(), v.to_owned());
+        assert_eq!(
+            update("+environment a:x A=1 B=2 +environment b:x C=3"),
+            [pair("A", "1"), pair("B", "2")]
+        );
+        assert_eq!(update("@environment a:x ~A B=3"), [pair("B", "3")]);
+        assert_eq!(update("-environment a:x"), []);
+    }
+}

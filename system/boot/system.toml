@@ -39,6 +39,7 @@ command = "byo-preview"
 [[process]]
 name = "wayland"
 command = "byo-wayland"
+can-start = true
 args = ["byo-0", "1"]
 
 # Notifications, tray icons and so on of apps that use D-Bus. It ends if there is none.
@@ -46,7 +47,14 @@ args = ["byo-0", "1"]
 name = "dbus"
 command = "byo-dbus"
 
+# Which apps are installed. It starts them.
+[[process]]
+name = "apps"
+command = "byo-apps"
+can-start = true
+
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "byo-panel"
+can-start = true

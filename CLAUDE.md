@@ -665,6 +665,12 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 app says how many there are, and `!range` which of them it has to make, so they can be of any
 length. See [`services/controls/LISTS.md`](services/controls/LISTS.md).
 
+### Colors
+
+Views should use colors by what they are for, such as `bg-surface`, `text-fg` and `bg-accent`.
+The compositor makes them dark or light, as the `appearance` object says. See
+[`system/compositor/THEME.md`](system/compositor/THEME.md).
+
 ### Layers
 
 Views do layout, layers choose what is drawn into what. A `layer` at the top level
@@ -709,6 +715,14 @@ dark. `byo-panel` shows them. `byo-dbus` makes the same objects for programs tha
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### Starting programs, and which apps there are
+
+Programs with `can-start = true` in `system.toml` can have the orchestrator start and end others,
+with `?start` and `?end`, and give variables to them in `environment` objects. See
+[`system/orchestrator/SESSION.md`](system/orchestrator/SESSION.md). `byo-apps` does that for
+installed apps: each is an `application` object that takes `?launch`, and `?open` opens files and
+URLs. See [`services/apps/APPS.md`](services/apps/APPS.md).
+
 ### Files
 
 `byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of
@@ -730,7 +744,8 @@ several, each with its own focus, which doesn't depend on what is on top. Input
 methods are ordinary clients that make an `ime` object, and get keys before the app
 does. Apps get text as `textinput`, wherever it comes from. The text daemon owns
 `text-field`, with a caret, selection and undo history per seat, and edits it with verbs
-like `.move` and `.delete`, which keys are only bound to. See
+like `.move` and `.delete`, which keys are only bound to. A `shortcut` object is a key that works
+wherever the focus is. See
 [`system/compositor/INPUT.md`](system/compositor/INPUT.md).
 
 ### Parsing layering
@@ -741,9 +756,9 @@ like `.move` and `.delete`, which keys are only bound to. See
 ## Directory Structure
 
 ```
-libs/       — Shared libraries (byo escape code lib, multi-language)
+libs/       — Shared libraries (byo escape code lib, and `kit` for daemons and apps in Rust)
 system/     — Core infrastructure (compositor, orchestrator)
-services/   — System daemons (controls, text, windows, clipboard, files, Wayland, D-Bus)
+services/   — System daemons (controls, text, windows, clipboard, files, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)
 ```
 

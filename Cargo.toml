@@ -7,6 +7,7 @@ members = [
     "libs/kit",
     "system/compositor",
     "system/orchestrator",
+    "services/apps",
     "services/clipboard",
     "services/controls",
     "services/dbus",

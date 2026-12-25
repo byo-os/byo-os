@@ -12,12 +12,13 @@ use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel};
 use tracing::{error, info, warn};
 
 use byo::byo_vec;
-use byo::protocol::Command;
+use byo::protocol::{Command, Prop};
 
 use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
-use crate::process::{Exit, Process, ProcessId, ProcessKind, signal, spawn_process};
+use crate::process::{Exit, Process, ProcessId, ProcessKind, WriteMsg, signal, spawn_process};
 use crate::router::{Router, RouterMsg};
+use crate::session::{self, Ask, Environment, Program};
 
 /// How often a process may crash in a row before it counts as broken.
 const MAX_CRASHES: u32 = 5;
@@ -74,6 +75,8 @@ enum State {
         id: ProcessId,
         system_id: Option<u32>,
         since: Instant,
+        /// Someone wants it to end, so it is done after that.
+        is_ending: bool,
     },
     /// It has ended, but the router may still have things of it.
     Leaving {
@@ -93,7 +96,22 @@ struct Service {
     crashes: u32,
 }
 
+impl State {
+    fn after(start_at: Option<Instant>) -> Self {
+        start_at.map_or(Self::Ended, |start_at| Self::Waiting { start_at })
+    }
+}
+
 impl Service {
+    fn new(config: ProcessConfig) -> Self {
+        let start_at = Instant::now();
+        Self {
+            config,
+            state: State::Waiting { start_at },
+            crashes: 0,
+        }
+    }
+
     /// Count a crash. Returns when to start again, if at all.
     fn crashed(&mut self, now: Instant, ran_for: Duration, timing: &Timing) -> Option<Instant> {
         if ran_for >= timing.healthy {
@@ -114,6 +132,10 @@ pub struct Supervisor {
     exit_tx: UnboundedSender<Exit>,
     exit_rx: UnboundedReceiver<Exit>,
     end: Option<End>,
+    /// What the router sends to the orchestrator itself.
+    inbox: TrackedUnboundedReceiver<WriteMsg>,
+    inbox_tx: TrackedUnboundedSender<WriteMsg>,
+    environment: Environment,
 }
 
 impl Supervisor {
@@ -125,15 +147,9 @@ impl Supervisor {
         router_tx: TrackedUnboundedSender<RouterMsg>,
     ) -> Self {
         let (exit_tx, exit_rx) = unbounded_channel();
-        let service = |config| Service {
-            config,
-            state: State::Waiting {
-                start_at: Instant::now(),
-            },
-            crashes: 0,
-        };
+        let (inbox_tx, inbox) = tracked_unbounded_channel("write-orchestrator", 512, 256);
         Self {
-            services: processes.into_iter().map(service).collect(),
+            services: processes.into_iter().map(Service::new).collect(),
             timing,
             id: ProcessId(next_id),
             next_id: next_id + 1,
@@ -141,6 +157,9 @@ impl Supervisor {
             exit_tx,
             exit_rx,
             end: None,
+            inbox,
+            inbox_tx,
+            environment: Environment::default(),
         }
     }
 
@@ -151,14 +170,13 @@ impl Supervisor {
         router_rx: &mut TrackedUnboundedReceiver<RouterMsg>,
         stop: impl Future<Output = ()>,
     ) -> End {
-        // Nothing that it is sent matters.
-        let (tx, _) = tracked_unbounded_channel("write-orchestrator", 512, 256);
         router.add_process(Process {
             id: self.id,
             name: "orchestrator".into(),
             kind: ProcessKind::InProcess,
-            tx,
+            tx: self.inbox_tx.clone(),
         });
+        self.announce(router, byo_vec! { #observe environment +session session });
         tokio::pin!(stop);
         let end = tokio::select! {
             end = self.supervise(router, router_rx) => end,
@@ -222,6 +240,7 @@ impl Supervisor {
             let next_start = self.next_start();
             tokio::select! {
                 Some(msg) = router_rx.recv() => router.handle(msg).await,
+                Some(msg) = self.inbox.recv() => self.receive(msg, router),
                 Some(exit) = self.exit_rx.recv() => self.exited(exit, Instant::now()),
                 now = ticks.tick() => router.check_timeouts(now.into_std()),
                 () = tokio::time::sleep_until(next_start.unwrap_or_else(Instant::now).into()),
@@ -261,6 +280,96 @@ impl Supervisor {
         router.handle_now(RouterMsg::Byo { from, commands });
     }
 
+    fn receive(&mut self, msg: WriteMsg, router: &mut Router) {
+        let WriteMsg::Byo(commands) = msg else {
+            return;
+        };
+        let may = |name: &str| {
+            let mut services = self.services.iter();
+            services.any(|s| s.config.name == name && s.config.can_start)
+        };
+        self.environment.update(&commands, may);
+        for command in commands.iter() {
+            let Some((kind, seq, asked)) = session::ask(command) else {
+                continue;
+            };
+            let sender = router.who_asked(self.id, &kind, seq);
+            let may = self.services.iter().any(|s| {
+                let is_it = matches!(s.state, State::Running { id, .. } if Some(id) == sender);
+                is_it && s.config.can_start
+            });
+            let done = match asked {
+                Ok(_) if !may => Err("not-allowed".to_owned()),
+                Ok(Ask::Start(program)) => self.start_program(program, router),
+                Ok(Ask::End { process, force }) => self.end_program(process.as_deref(), force),
+                Err(e) => Err(e.to_owned()),
+            };
+            let props = match done {
+                Ok(props) => props,
+                Err(e) => vec![Prop::val("error", e)],
+            };
+            self.announce(router, vec![session::answer(&kind, seq, props)]);
+        }
+    }
+
+    /// Start a program that someone has asked for. It doesn't start again by itself.
+    fn start_program(
+        &mut self,
+        program: Program,
+        router: &mut Router,
+    ) -> Result<Vec<Prop>, String> {
+        let is_free = |name: &str| self.services.iter().all(|s| s.config.name != name);
+        let more = (2..).map(|n| format!("{}-{n}", program.name));
+        let mut names = std::iter::once(program.name.clone()).chain(more);
+        let name = names.find(|n| is_free(n)).expect("there are enough");
+        let mut words = program.command.into_iter();
+        let first = words.next().unwrap_or_default();
+        let config = ProcessConfig {
+            name: name.clone(),
+            command: shlex::try_quote(&first)
+                .map_err(|e| e.to_string())?
+                .into_owned(),
+            args: words.collect(),
+            folder: program.folder,
+            env: program.environment.into_iter().collect(),
+            foreign: program.is_foreign,
+            ..Default::default()
+        };
+        self.services.push(Service::new(config));
+        match self.start(self.services.len() - 1, router, Instant::now()) {
+            Ok(()) => Ok(vec![Prop::val("process", format!("orchestrator:{name}"))]),
+            Err(e) => {
+                self.services.pop();
+                Err(e.to_string())
+            }
+        }
+    }
+
+    fn end_program(&mut self, name: Option<&str>, force: bool) -> Result<Vec<Prop>, String> {
+        let Some(name) = name else {
+            info!("told to end");
+            self.end = Some(End::Stopped);
+            return Ok(Vec::new());
+        };
+        let service = self.services.iter_mut().find(|s| s.config.name == name);
+        match service.map(|s| &mut s.state) {
+            Some(State::Running {
+                system_id,
+                is_ending,
+                ..
+            }) => {
+                *is_ending = true;
+                if let Some(system_id) = system_id {
+                    signal(*system_id, force);
+                }
+            }
+            Some(state @ State::Waiting { .. }) => *state = State::Ended,
+            Some(State::Leaving { start_at, .. }) => *start_at = None,
+            Some(State::Ended) | None => return Err("not-found".into()),
+        }
+        Ok(Vec::new())
+    }
+
     fn next_start(&self) -> Option<Instant> {
         let starts = self.services.iter().filter_map(|s| match s.state {
             State::Waiting { start_at } => Some(start_at),
@@ -271,14 +380,20 @@ impl Supervisor {
 
     fn exited(&mut self, exit: Exit, now: Instant) {
         let service = self.services.iter_mut().find_map(|s| match s.state {
-            State::Running { id, since, .. } if id == exit.process => Some((s, since)),
+            State::Running {
+                id,
+                since,
+                is_ending,
+                ..
+            } if id == exit.process => Some((s, since, is_ending)),
             _ => None,
         });
-        let Some((service, since)) = service else {
+        let Some((service, since, is_ending)) = service else {
             return;
         };
         let name = service.config.name.clone();
-        let start_at = if exit.success {
+        let is_done = exit.success || is_ending;
+        let start_at = if is_done {
             info!("'{name}' has ended");
             None
         } else {
@@ -291,7 +406,7 @@ impl Supervisor {
         };
         let essential = service.config.essential;
         if start_at.is_none() && essential {
-            self.end_without(&name, exit.success);
+            self.end_without(&name, is_done);
         }
     }
 
@@ -312,8 +427,7 @@ impl Supervisor {
             if let State::Leaving { id, start_at } = self.services[i].state
                 && !router.has_process(id)
             {
-                self.services[i].state =
-                    start_at.map_or(State::Ended, |start_at| State::Waiting { start_at });
+                self.services[i].state = State::after(start_at);
                 let name = self.services[i].config.name.as_str();
                 self.announce(router, byo_vec! { -process {name} });
                 if start_at.is_none() {
@@ -322,12 +436,15 @@ impl Supervisor {
             }
             let service = &self.services[i];
             if matches!(service.state, State::Waiting { start_at } if start_at <= now) {
-                self.start(i, router, now);
+                let _ = self.start(i, router, now);
             }
         }
+        // Those that someone has started could become many. They have names of their own.
+        let is_over = |s: &Service| matches!(s.state, State::Ended) && !s.config.restart;
+        self.services.retain(|s| !is_over(s));
     }
 
-    fn start(&mut self, i: usize, router: &mut Router, now: Instant) {
+    fn start(&mut self, i: usize, router: &mut Router, now: Instant) -> std::io::Result<()> {
         let id = ProcessId(self.next_id);
         self.next_id += 1;
         let service = &mut self.services[i];
@@ -341,32 +458,35 @@ impl Supervisor {
         );
         let spawned = spawn_process(
             id,
-            config.name.clone(),
-            &config.command,
-            &config.args,
+            config,
+            self.environment.all(),
             self.router_tx.clone(),
             self.exit_tx.clone(),
         );
         match spawned {
             Ok((process, system_id)) => {
-                router.add_process(process);
+                if let Some(process) = process {
+                    router.add_process(process);
+                }
                 service.state = State::Running {
                     id,
                     system_id,
                     since: now,
+                    is_ending: false,
                 };
                 let name = service.config.name.clone();
                 self.announce(router, byo_vec! { +process {name.as_str()} });
+                Ok(())
             }
             Err(e) => {
                 error!("can't start '{}': {e}", config.name);
                 let start_at = service.crashed(now, Duration::ZERO, &self.timing);
-                service.state =
-                    start_at.map_or(State::Ended, |start_at| State::Waiting { start_at });
+                service.state = State::after(start_at);
                 if start_at.is_none() && service.config.essential {
                     let name = service.config.name.clone();
                     self.end_without(&name, false);
                 }
+                Err(e)
             }
         }
     }
@@ -489,6 +609,31 @@ mod tests {
         let (end, log) = run_until("told", &config, stop).await;
         assert_eq!((end, log.as_str()), (End::Stopped, "b\n"));
         assert!(start.elapsed() < Duration::from_secs(5));
+    }
+
+    #[tokio::test]
+    async fn programs_start_others() {
+        // It waits for each answer.
+        let ask = |ask: &str| {
+            format!("printf '\\033_B{ask}\\033\\\\'; read -r l; read -r l; echo \"$l\" >> $LOG;")
+        };
+        let script = ask(
+            "+environment e X=7 ?start 0 orchestrator:session name=x command=\"sh -c \\\"echo \\\\\\$X >> $LOG; sleep 60\\\"\" foreign",
+        ) + &ask("?start 1 orchestrator:session command=/no/such/program")
+            + "sleep 0.5;"
+            + &ask("?end 0 orchestrator:session process=orchestrator:app-x");
+        let config = shell("a", &script, "can-start = true");
+        let (end, log) = run("start", &config).await;
+        assert_eq!(end, End::Done);
+        assert!(log.contains(".start 0 process=orchestrator:app-x"), "{log}");
+        assert!(log.contains(".start 1 error="), "{log}");
+        assert!(log.contains("\n7\n"), "{log}");
+        assert!(log.contains(".end 0"), "{log}");
+
+        // Others may not.
+        let script = ask("?start 0 orchestrator:session command=true");
+        let (_, log) = run("no-start", &shell("a", &script, "")).await;
+        assert!(log.contains(".start 0 error=not-allowed"), "{log}");
     }
 
     #[test]
