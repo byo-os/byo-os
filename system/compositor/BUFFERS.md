@@ -20,6 +20,7 @@ compositor has to run on the same machine, as a user that may open it.
 |----------------|----------------------------------------------------------------------------|
 | `shm`          | The name of a POSIX shared memory object, such as `/pixels`                |
 | `path`         | Or a file. `/proc/<pid>/fd/<n>` is one without a name, e.g. from `memfd_create` |
+| `modifier`     | The memory belongs to the GPU, see below                                   |
 | `width`, `height` | In pixels                                                               |
 | `format`       | See below. `argb8888` if there is none                                     |
 | `stride`       | Bytes from one row to the next, for each plane. Without gaps if left out   |
@@ -58,6 +59,36 @@ after a crash, gets the current one. The whole buffer has to be right, not only 
 `.release pixels frame=1` tells the program that all up to that frame have been read, and that
 it may draw into the memory again. If that didn't work, there is an `error`. Those who don't
 want to wait use more than one piece of memory.
+
+## Memory of the GPU
+
+What OpenGL, Vulkan or a video decoder have drawn can stay where it is. On Linux, such memory
+is a file descriptor, too: a `dmabuf`. Its `modifier` is a number that says how the driver has
+arranged the pixels. It decides whether `path`, `offset` and `stride` are read that way.
+
+```
++buffer game path=/proc/123/fd/9 modifier=0x100000000000002 width=1920 height=1080
+  stride=7680 offset=0 format=xrgb8888 frame=0
+```
+
+- `stride` and `offset` have one number for each piece that the driver has given out, which can
+  be more than there are planes. `path` has one for each, or one for all.
+- The picture has to be finished when the command is sent: wait for its fence first. Likewise,
+  `.release` is only sent when the GPU has read it.
+- `path` has to be `/proc/<pid>/fd/<n>`. The compositor takes the descriptor from the process,
+  as these can't be opened. Where only parents may do that (`kernel.yama.ptrace_scope=1`, as on
+  Ubuntu), the program has to allow it first, with `prctl(PR_SET_PTRACER, pid)`.
+
+What the GPU can use is the answer to a request, about any view:
+
+```
+?buffer-formats 0 picture
+.buffer-formats 0 pid=88 device=226:128 formats="argb8888:0x0,0x100000000000002 nv12:0x0"
+```
+
+`pid` is the one that takes the descriptors, and `device` the number of the device file that
+the memory should come from. `formats` is empty if there are none, for example without a Vulkan
+driver that has `VK_EXT_image_drm_format_modifier`.
 
 ## When to draw
 

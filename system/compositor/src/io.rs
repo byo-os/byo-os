@@ -384,6 +384,7 @@ pub fn setup_io(
             #observe seat,keyboard,pointer,ime,buffer
             #handle view?measure,text?measure,layer?measure,window?measure
             #handle view?frame,layer?frame,window?frame
+            #handle view?buffer-formats
             #handle view?scroll-to,view?scroll-by
             #handle view?capture,layer?capture
             #handle view?reveal,text?reveal,layer?reveal

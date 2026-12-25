@@ -15,7 +15,14 @@ base64 = "0.22"
 parley = { version = "0.11", default-features = false }
 ttf-parser = "0.25"
 libc = "0.2"
+# The version that Bevy uses
+wgpu = { version = "30", default-features = false }
 image = { version = "0.25", default-features = false, features = ["png"] }
+
+[target.'cfg(target_os = "linux")'.dependencies]
+# The version that wgpu uses
+wgpu = { version = "30", default-features = false, features = ["vulkan"] }
+ash = { version = "0.38", default-features = false }
 
 [dev-dependencies]
 byo-orchestrator = { path = "../orchestrator" }

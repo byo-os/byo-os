@@ -56,6 +56,21 @@ const YUV420: &[Plane] = &[
 ];
 
 impl Format {
+    pub const NAMES: &[&str] = &[
+        "argb8888",
+        "xrgb8888",
+        "abgr8888",
+        "xbgr8888",
+        "abgr2101010",
+        "xbgr2101010",
+        "argb2101010",
+        "xrgb2101010",
+        "abgr16161616f",
+        "xbgr16161616f",
+        "nv12",
+        "yuv420",
+    ];
+
     pub fn parse(name: &str) -> Option<Self> {
         let (model, swap, planes) = match name {
             "argb8888" => (Model::Rgba, false, BGRA),

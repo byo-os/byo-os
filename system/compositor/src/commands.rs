@@ -159,6 +159,10 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 }
             }
 
+            byo::Command::Request { kind, seq, .. } if kind.as_str() == "buffer-formats" => {
+                buffer::answer_formats(world, *seq);
+            }
+
             byo::Command::Request {
                 kind, seq, targets, ..
             } if kind.as_str() == "frame" => {

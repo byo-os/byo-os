@@ -1,23 +1,30 @@
 //! `buffer` objects: pictures in memory that a program shares, and draws into again and
 //! again. See `BUFFERS.md`.
 //!
-//! What is new in a frame is read as soon as the command is processed, so that the program
+//! Memory of the GPU is used where it is ([`gpu`]). Otherwise, what is new in a frame is read as soon as the command is processed, so that the program
 //! gets its memory back at once. [`render`] then converts it to a texture that can be shown
 //! like any other image.
 
 mod format;
+#[cfg(target_os = "linux")]
+mod gpu;
+#[cfg(not(target_os = "linux"))]
+#[path = "no_gpu.rs"]
+mod gpu;
 mod memory;
 pub mod render;
 
 use bevy::asset::RenderAssetUsages;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
+use bevy::render::renderer::{RenderAdapter, RenderDevice};
 use byo::{FromProps, ToProps};
 
 use crate::io::StdoutEmitter;
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::tree::ByoNode;
 use format::{Format, Model};
+use gpu::{GpuMemory, Support};
 use memory::Memory;
 
 #[derive(Component, Debug, Default, Clone, FromProps, ToProps)]
@@ -27,6 +34,8 @@ pub struct BufferProps {
     pub width: Option<u32>,
     pub height: Option<u32>,
     pub format: Option<String>,
+    /// How it is arranged, if it is memory of the GPU.
+    pub modifier: Option<String>,
     /// Bytes per row, for each plane.
     pub stride: Option<String>,
     /// Where each plane begins.
@@ -69,6 +78,9 @@ pub struct Conversion {
     size: UVec2,
     format: Format,
     uploads: Vec<Upload>,
+    /// Where the GPU can read it, instead of uploads.
+    memory: Option<GpuMemory>,
+    release: Option<Release>,
     /// From YUV to RGB, if it is that.
     colors: Mat4,
 }
@@ -193,6 +205,59 @@ fn image(size: UVec2) -> Image {
     image
 }
 
+fn check_format(props: &BufferProps) -> Result<(Format, UVec2), String> {
+    let name = props.format.as_deref().unwrap_or("argb8888");
+    let format = Format::parse(name).ok_or_else(|| format!("unknown format {name}"))?;
+    let size = UVec2::new(props.width.unwrap_or(0), props.height.unwrap_or(0));
+    if size.min_element() == 0 || size.max_element() > MAX_TEXTURE_SIZE {
+        return Err("bad size".into());
+    }
+    Ok((format, size))
+}
+
+/// Tells a program that its memory isn't used any more.
+#[derive(Clone)]
+pub struct Release {
+    emitter: StdoutEmitter,
+    id: String,
+    frame: Option<u64>,
+}
+
+impl Release {
+    fn send(&self, error: Option<String>) {
+        let id = &self.id;
+        if let Some(e) = &error {
+            warn!("can't read {id}: {e}");
+        }
+        let props: Vec<_> = [
+            self.frame.map(|f| byo::Prop::val("frame", f.to_string())),
+            error.map(|e| byo::Prop::val("error", e)),
+        ]
+        .into_iter()
+        .flatten()
+        .collect();
+        self.emitter.frame(|em| em.message("release", id, &props));
+    }
+}
+
+/// `?buffer-formats`: what programs can share that draw with the GPU.
+pub fn answer_formats(world: &World, seq: u64) {
+    let device = world.get_resource::<RenderDevice>();
+    let support = device.zip(world.get_resource::<RenderAdapter>());
+    let support = support.map(|(device, adapter)| Support::of(device, adapter));
+    let support = support.unwrap_or_default();
+    let mut props = vec![
+        byo::Prop::val("formats", support.list()),
+        byo::Prop::val("pid", std::process::id().to_string()),
+    ];
+    if let Some((major, minor)) = support.device {
+        props.push(byo::Prop::val("device", format!("{major}:{minor}")));
+    }
+    if let Some(emitter) = world.get_resource::<StdoutEmitter>() {
+        emitter.frame(|em| em.response("buffer-formats", seq, &props));
+    }
+}
+
 /// Read what is new. `whole` is for when it isn't known what was there before.
 fn read(props: &BufferProps, whole: bool) -> Result<(Format, UVec2, Vec<Upload>), String> {
     let memory = match (&props.shm, &props.path) {
@@ -200,12 +265,7 @@ fn read(props: &BufferProps, whole: bool) -> Result<(Format, UVec2, Vec<Upload>)
         (_, Some(path)) => Memory::Path(path.clone()),
         _ => return Err("no memory".into()),
     };
-    let name = props.format.as_deref().unwrap_or("argb8888");
-    let format = Format::parse(name).ok_or_else(|| format!("unknown format {name}"))?;
-    let size = UVec2::new(props.width.unwrap_or(0), props.height.unwrap_or(0));
-    if size.min_element() == 0 || size.max_element() > MAX_TEXTURE_SIZE {
-        return Err("bad size".into());
-    }
+    let (format, size) = check_format(props)?;
     let strides: Vec<u32> = numbers(props.stride.as_deref());
     let offsets: Vec<u64> = numbers(props.offset.as_deref());
     let damage = props.damage.as_deref().filter(|_| !whole);
@@ -250,6 +310,18 @@ fn read(props: &BufferProps, whole: bool) -> Result<(Format, UVec2, Vec<Upload>)
     Ok((format, size, uploads))
 }
 
+type Opened = (Format, UVec2, Vec<Upload>, Option<GpuMemory>);
+
+/// Memory of the GPU isn't read here.
+fn open(props: &BufferProps, modifier: &str) -> Result<Opened, String> {
+    let (format, size) = check_format(props)?;
+    let path = props.path.as_deref().ok_or("no path")?;
+    let strides: Vec<u64> = numbers(props.stride.as_deref());
+    let offsets: Vec<u64> = numbers(props.offset.as_deref());
+    let memory = GpuMemory::open(path, &offsets, &strides, modifier)?;
+    Ok((format, size, Vec::new(), Some(memory)))
+}
+
 /// Read a buffer that has just been changed, and tell the program that it may use its
 /// memory again.
 pub fn update(world: &mut World, entity: Entity) {
@@ -266,14 +338,30 @@ pub fn update(world: &mut World, entity: Entity) {
     let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
     let (old_size, old_format) = (picture.size, picture.format);
     let follows = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
-    let is_small = old_size.max_element() <= MAX_SMALL;
-    let mut result = read(&props, !follows || is_small);
-    if follows && matches!(&result, Ok((f, s, _)) if *s != old_size || Some(*f) != old_format) {
-        result = read(&props, true);
-    }
+    let result = match &props.modifier {
+        Some(modifier) => open(&props, modifier),
+        None => {
+            let is_small = old_size.max_element() <= MAX_SMALL;
+            let mut result = read(&props, !follows || is_small);
+            let is_other = |f: &Format, s: &UVec2| *s != old_size || Some(*f) != old_format;
+            if follows && matches!(&result, Ok((f, s, _)) if is_other(f, s)) {
+                result = read(&props, true);
+            }
+            result.map(|(format, size, uploads)| (format, size, uploads, None))
+        }
+    };
+    let id = world.get::<ByoNode>(entity).and_then(|n| n.id.clone());
+    let release = id
+        .zip(world.get_resource::<StdoutEmitter>())
+        .map(|(id, emitter)| Release {
+            emitter: emitter.clone(),
+            id,
+            frame,
+        });
 
     let error = match result {
-        Ok((format, size, uploads)) => {
+        Ok((format, size, uploads, memory)) => {
+            let is_read = memory.is_none();
             let old = world.get::<Picture>(entity).and_then(|p| p.image.clone());
             let image = match old {
                 Some(image) if size == old_size => image,
@@ -289,6 +377,9 @@ pub fn update(world: &mut World, entity: Entity) {
                 size,
                 format,
                 uploads,
+                memory,
+                // The GPU has to be done with it first.
+                release: release.clone().filter(|_| !is_read),
                 colors,
             });
             world.entity_mut(entity).insert(Picture {
@@ -298,6 +389,9 @@ pub fn update(world: &mut World, entity: Entity) {
                 format: Some(format),
                 frame,
             });
+            if !is_read {
+                return;
+            }
             None
         }
         Err(e) => {
@@ -308,19 +402,7 @@ pub fn update(world: &mut World, entity: Entity) {
             Some(e)
         }
     };
-    let id = world.get::<ByoNode>(entity).and_then(|n| n.id.clone());
-    let (Some(id), Some(emitter)) = (id, world.get_resource::<StdoutEmitter>()) else {
-        return;
-    };
-    if let Some(e) = &error {
-        warn!("can't read {id}: {e}");
+    if let Some(release) = release {
+        release.send(error);
     }
-    let props: Vec<_> = [
-        frame.map(|f| byo::Prop::val("frame", f.to_string())),
-        error.map(|e| byo::Prop::val("error", e)),
-    ]
-    .into_iter()
-    .flatten()
-    .collect();
-    emitter.frame(|em| em.message("release", &id, &props));
 }
