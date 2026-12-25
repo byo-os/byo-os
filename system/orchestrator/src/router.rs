@@ -1249,8 +1249,26 @@ impl Router {
         )
     }
 
+    /// Whether that is a global ID of another client's image, and not one that this one uses
+    /// itself.
+    fn is_of_other(&self, from: ProcessId, id: u32) -> bool {
+        let is_own = self
+            .graphics_maps
+            .get(&from)
+            .is_some_and(|m| m.id_map.contains_key(&id));
+        id >= FIRST_GLOBAL_IMAGE
+            && !is_own
+            && self
+                .graphics_maps
+                .values()
+                .any(|m| m.id_map.values().any(|i| *i == id))
+    }
+
     /// Make `$img(N)` and `$buf(id)` references in props refer to the client's own images
     /// and buffers. Images in `global` are not the client's, but were passed to it.
+    ///
+    /// Images of others stay as they are, so that a panel can show those of objects that it
+    /// observes.
     ///
     /// An image that hasn't been uploaded gets its global ID now, so it works
     /// once it is, and never shows another client's.
@@ -1271,7 +1289,7 @@ impl Router {
                 }
                 let mut entries = byo::vars::parse_img_args(var.args)?;
                 for entry in &mut entries {
-                    if !global.contains(&entry.id) {
+                    if !global.contains(&entry.id) && !self.is_of_other(from, entry.id) {
                         let map = self.graphics_maps.entry(from).or_default();
                         let next = &mut self.next_global_image_id;
                         entry.id = *map.id_map.entry(entry.id).or_insert_with(|| allocate(next));

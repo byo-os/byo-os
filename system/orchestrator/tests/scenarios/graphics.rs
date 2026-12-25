@@ -596,3 +596,39 @@ async fn large_images_are_shared() {
     }
     assert_no_message(&mut near_rx);
 }
+
+/// A panel can show the icons of the notifications that it observes.
+#[tokio::test]
+async fn images_of_others_can_be_shown() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (app, _app_rx) = mock_process(2, "app");
+    let (panel, mut panel_rx) = mock_process(3, "panel");
+    for process in [compositor, app, panel] {
+        router.add_process(process);
+    }
+    send_byo(&mut router, pid(1), "#observe view,G").await;
+    send_byo(&mut router, pid(3), "#observe notification").await;
+    send_graphics(&mut router, pid(2), b"a=t,i=1,f=32,s=1,v=1;AAAA").await;
+    send_byo(&mut router, pid(2), "+notification n icon=\"$img(1)\"").await;
+    let seen = recv_byo_raw(&mut panel_rx);
+    let icon = seen[seen.find("$img(").unwrap()..]
+        .split(')')
+        .next()
+        .unwrap()
+        .to_owned()
+        + ")";
+    while compositor_rx.try_recv().is_ok() {}
+
+    send_byo(
+        &mut router,
+        pid(3),
+        &format!("+view v background-image=\"{icon}\""),
+    )
+    .await;
+    let shown = recv_byo_raw(&mut compositor_rx);
+    assert!(shown.contains(&icon), "{shown}");
+    send_byo(&mut router, pid(3), "+view w background-image=\"$img(1)\"").await;
+    let shown = recv_byo_raw(&mut compositor_rx);
+    assert!(!shown.contains(&icon), "{shown}");
+}
