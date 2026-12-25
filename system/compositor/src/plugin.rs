@@ -131,7 +131,12 @@ pub fn add_object_systems(app: &mut App) {
     .add_systems(
         PostUpdate,
         (
-            (style::theme::update_theme, style::reconcile_views).chain(),
+            (
+                style::theme::update_theme,
+                style::theme::tell_theme,
+                style::reconcile_views,
+            )
+                .chain(),
             style::reconcile_view_images,
             style::reconcile_text,
             tty::update_tty_fonts,

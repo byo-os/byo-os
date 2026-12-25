@@ -55,7 +55,15 @@ impl Output {
 
 fn app_with_output() -> (App, Output) {
     let (emitter, output) = io::StdoutEmitter::to_buffer();
-    (app_with_emitter(emitter), Output(output))
+    let app = app_with_emitter(emitter);
+    let output = Output(output);
+    // What it says when it starts, such as which colors there are
+    output.take_now();
+    (app, output)
+}
+
+fn single(schedule: &mut Schedule) {
+    schedule.set_executor(bevy::ecs::schedule::SingleThreadedExecutor::new());
 }
 
 fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
@@ -121,6 +129,9 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     plugin::add_object_systems(&mut app);
     plugin::add_pointer_events(&mut app);
     plugin::add_seats(&mut app);
+    // The theme is that of a thread.
+    app.edit_schedule(PreUpdate, single)
+        .edit_schedule(PostUpdate, single);
     app.world_mut().spawn((
         Camera2d,
         Camera {
@@ -2105,6 +2116,48 @@ fn colors_follow_the_appearance() {
         dark,
         "it is dark if nobody says otherwise"
     );
+}
+
+#[test]
+fn others_can_know_the_colors() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+appearance x color-scheme=light accent='#ff0000'",
+    );
+    let out = output.take();
+    assert!(
+        out.contains("+theme theme-light color-scheme=light current"),
+        "{out}"
+    );
+    assert!(out.contains("accent=\"#ff0000\""), "{out}");
+    assert!(out.contains("surface=\"#fafafa\""), "{out}");
+    assert!(out.contains("control-radius=8"), "{out}");
+    assert!(out.contains("control-padding=16"), "{out}");
+    send(&mut app, "-appearance x");
+}
+
+#[test]
+fn classes_depend_on_the_appearance() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view a class=\"w-4 dark:w-8 light:contrast-more:w-12 h-control px-control rounded-menu\" +text t content=x class=text-base",
+    );
+    let width = |app: &App| get::<Node>(app, "a").width;
+    let size = |app: &App| get::<TextFont>(app, "t").font_size;
+    assert_eq!(width(&app), Val::Px(32.0));
+    send(&mut app, "+appearance x color-scheme=light text-scale=1.5");
+    assert_eq!(width(&app), Val::Px(16.0));
+    assert_eq!(size(&app), FontSize::Px(24.0));
+    assert_eq!(get::<Node>(&app, "a").height, Val::Px(51.0));
+    assert_eq!(get::<Node>(&app, "a").padding.left, Val::Px(16.0));
+    let round = BorderRadius::all(Val::Px(12.0));
+    assert_eq!(get::<Node>(&app, "a").border_radius, round);
+    send(&mut app, "@appearance x contrast=high ~text-scale");
+    assert_eq!(width(&app), Val::Px(48.0));
+    assert_eq!(size(&app), FontSize::Px(16.0));
+    send(&mut app, "-appearance x");
 }
 
 #[test]

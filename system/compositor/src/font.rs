@@ -102,6 +102,7 @@ struct FontAxes {
 /// A font family with its variants.
 #[derive(Debug, Clone)]
 struct FontFamily {
+    name: String,
     variants: Vec<FontAxes>,
 }
 
@@ -151,7 +152,8 @@ impl FontStore {
                     file: v.file.clone(),
                 })
                 .collect();
-            families.insert(canonical.clone(), FontFamily { variants });
+            let name = fam.name.clone();
+            families.insert(canonical.clone(), FontFamily { name, variants });
 
             // Register aliases
             for alias in &fam.aliases {
@@ -220,6 +222,12 @@ impl FontStore {
     /// Follows alias chains (preset -> family name -> canonical).
     pub fn resolve_family(&self, specifier: &str) -> Option<String> {
         Self::resolve_chain(&specifier.to_lowercase(), &self.families, &self.aliases)
+    }
+
+    /// What a family is called in what others read. We don't care for upper case.
+    pub fn name_of(&self, family: &str) -> String {
+        let found = self.families.get(family);
+        found.map_or_else(|| family.to_owned(), |f| f.name.clone())
     }
 
     /// Internal chain resolution.
@@ -655,14 +663,15 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
 
     font_cx
         .collection
-        .load_fonts_from_paths([assets_dir().join("fonts/noto")]);
+        .load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
     let han = store.fallback.han.iter().map(|h| &h.family);
     let missing: Vec<_> = store
         .fallback
         .families
         .iter()
         .chain(han)
-        .filter(|f| font_cx.collection.family_id(f).is_none())
+        // Noto has the same.
+        .filter(|f| *f != "Nudge Emoji" && font_cx.collection.family_id(f).is_none())
         .map(String::as_str)
         .collect();
     if !missing.is_empty() {
@@ -672,8 +681,10 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         );
     }
     // For emoji that aren't in the first font, whatever the text is.
-    if let Some(emoji) = store.fallback.families.first() {
-        let _ = font_cx.set_emoji_family(emoji);
+    let is_there = |f: &&String| font_cx.collection.family_id(f).is_some();
+    let emoji = store.fallback.families.iter().find(is_there).cloned();
+    if let Some(emoji) = emoji.filter(|e| e.contains("Emoji")) {
+        let _ = font_cx.set_emoji_family(&emoji);
     }
     info!(
         "FontStore loaded: {} families, text default={}, tty default={}",
@@ -789,8 +800,8 @@ mod tests {
         let mut store = test_store();
         let first = |store: &FontStore, text, lang| {
             let all = store.fallback(text, lang);
-            assert_eq!(all.len(), 27);
-            all[23].clone()
+            assert_eq!(all.len(), 28);
+            all[24].clone()
         };
         assert_eq!(
             first(&store, "漢字", None),

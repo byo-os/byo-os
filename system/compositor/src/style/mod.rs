@@ -706,7 +706,7 @@ pub fn reconcile_text(
         if text.0 != content {
             text.0 = content;
         }
-        let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE);
+        let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme::current().text_scale;
         font.font_size = FontSize::Px(usable_font_size(size));
         *color = resolved
             .color
@@ -764,7 +764,8 @@ pub fn resolve_tty_props(props: &TtyProps) -> ResolvedTtyProps {
             props
                 .font_size
                 .or(class_props.font_size)
-                .unwrap_or(DEFAULT_FONT_SIZE),
+                .unwrap_or(DEFAULT_FONT_SIZE)
+                * theme::current().text_scale,
         ),
         scrollback: props
             .scrollback

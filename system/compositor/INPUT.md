@@ -206,7 +206,8 @@ The compositor knows nothing about carets, selections or undo. The text daemon
 ```
 
 `!input` comes with every change, and `!change` once someone is done: with the flag `entered` if
-that was with Enter, and without if the focus went elsewhere. Its other props are `default-value`, `purpose`, `disabled` and `autofocus`. Each seat has
+that was with Enter, and without if the focus went elsewhere. Its other props are `default-value`, `purpose`, `disabled`,
+`autofocus`, and `variant=inline` for one that takes the place of a name while someone changes it. Each seat has
 its own caret, selection and undo history in it.
 
 Keys don't edit text themselves. They are bound to verbs, as in AppKit, and anyone can

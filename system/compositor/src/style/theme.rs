@@ -1,10 +1,8 @@
 //! Colors by what they are for, such as `bg-surface` and `text-fg`. What they look like depends
 //! on the `appearance` object: dark or light, the accent color, and so on. See `THEME.md`.
 
-use std::sync::RwLock;
-
 use bevy::prelude::*;
-use byo::FromProps;
+use byo::{FromProps, Prop};
 
 use super::palette::tailwind_color;
 use crate::props::layer::LayerProps;
@@ -17,7 +15,9 @@ use crate::props::view::ViewProps;
 pub struct Theme {
     pub is_light: bool,
     accent: Color,
-    has_contrast: bool,
+    pub has_contrast: bool,
+    /// How much larger all text is
+    pub text_scale: f32,
     pub has_reduced_motion: bool,
 }
 
@@ -28,15 +28,45 @@ const DEFAULT: Theme = Theme {
     is_light: false,
     accent: ACCENT,
     has_contrast: false,
+    text_scale: 1.0,
     has_reduced_motion: false,
 };
 
 /// Classes are resolved in many places. There is only one appearance for all of them.
-static CURRENT: RwLock<Theme> = RwLock::new(DEFAULT);
+#[cfg(not(test))]
+mod shared {
+    use super::{DEFAULT, Theme};
+    use std::sync::RwLock;
 
-pub fn current() -> Theme {
-    *CURRENT.read().expect("nobody panics with it")
+    static CURRENT: RwLock<Theme> = RwLock::new(DEFAULT);
+
+    pub fn current() -> Theme {
+        *CURRENT.read().expect("nobody panics with it")
+    }
+
+    pub fn set(theme: Theme) {
+        *CURRENT.write().expect("nobody panics with it") = theme;
+    }
 }
+
+/// Tests run at the same time, but each does everything in its own thread.
+#[cfg(test)]
+mod shared {
+    use super::{DEFAULT, Theme};
+    use std::cell::Cell;
+
+    thread_local!(static CURRENT: Cell<Theme> = const { Cell::new(DEFAULT) });
+
+    pub fn current() -> Theme {
+        CURRENT.get()
+    }
+
+    pub fn set(theme: Theme) {
+        CURRENT.set(theme);
+    }
+}
+
+pub use shared::current;
 
 /// Shades of zinc for dark, light, dark with high contrast, and light with that. 0 is white,
 /// and 1000 black.
@@ -104,12 +134,132 @@ impl Theme {
     }
 }
 
+/// How round corners are, in pixels, for classes such as `rounded-control`
+const CORNERS: [(&str, f32); 6] = [
+    // Buttons, and where one can write
+    ("control", 8.0),
+    ("check", 4.0),
+    // One of a list or a menu
+    ("item", 6.0),
+    ("menu", 12.0),
+    ("card", 12.0),
+    ("window", 12.0),
+];
+
+/// How large things are with text of the usual size, for classes such as `h-control`
+const SIZES: [(&str, f32); 4] = [
+    ("control", 34.0),
+    ("check", 20.0),
+    ("item", 28.0),
+    // Of sliders and progress bars
+    ("track", 8.0),
+];
+
+/// How far what is in something is from its edges, for classes such as `px-control`
+const PADDINGS: [(&str, f32); 5] = [
+    ("control", 16.0),
+    ("field", 12.0),
+    ("item", 8.0),
+    ("menu", 4.0),
+    // Between things that belong together, such as a box and its label
+    ("group", 8.0),
+];
+
+impl Theme {
+    pub fn padding(name: &str) -> Option<f32> {
+        Some(PADDINGS.iter().find(|(n, _)| *n == name)?.1)
+    }
+
+    pub fn corner(&self, name: &str) -> Option<f32> {
+        Some(CORNERS.iter().find(|(n, _)| *n == name)?.1)
+    }
+
+    /// What has text in it has to be larger if text is.
+    pub fn size(&self, name: &str) -> Option<f32> {
+        let (_, size) = SIZES.iter().find(|(n, _)| *n == name)?;
+        Some((size * self.text_scale).round())
+    }
+}
+
+/// The names of those that aren't in [`GRAYS`]
+const OTHERS: [&str; 11] = [
+    "accent",
+    "accent-hover",
+    "accent-pressed",
+    "on-accent",
+    "selected",
+    "danger",
+    "danger-hover",
+    "danger-pressed",
+    "on-danger",
+    "success",
+    "warning",
+];
+
+/// Tell programs that draw by themselves how everything looks: colors, corners, sizes, paddings
+/// and fonts. There is a `theme` object for the dark and one for the light. The one that counts is
+/// `current`.
+pub fn tell_theme(
+    mut told: Local<Option<(Theme, Vec<Prop>)>>,
+    emitter: Option<Res<crate::io::StdoutEmitter>>,
+    fonts: Option<Res<crate::font::FontStore>>,
+) {
+    let theme = current();
+    let mut same = Vec::new();
+    for (name, padding) in PADDINGS {
+        same.push(Prop::val(format!("{name}-padding"), padding.to_string()));
+    }
+    if let Some(fonts) = fonts {
+        // What controls have. It doesn't have the `text-scale` in it.
+        let size = super::tailwind::text_size("sm").unwrap_or(14.0);
+        same.push(Prop::val("font-size", size.to_string()));
+        for (key, family) in [
+            ("font", &fonts.default_text_family),
+            ("monospace-font", &fonts.default_tty_family),
+        ] {
+            same.push(Prop::val(key, fonts.name_of(family)));
+        }
+    }
+    let new = (theme, same);
+    if told.as_ref() == Some(&new) {
+        return;
+    }
+    let Some(emitter) = emitter else {
+        return;
+    };
+    let same = new.1.clone();
+    *told = Some(new);
+    emitter.frame(|em| {
+        for (scheme, is_light) in [("dark", false), ("light", true)] {
+            let this = Theme { is_light, ..theme };
+            let mut props = vec![Prop::val("color-scheme", scheme)];
+            props.extend((theme.is_light == is_light).then(|| Prop::flag("current")));
+            for name in GRAYS.iter().map(|(name, _)| name).chain(&OTHERS) {
+                if let Some(color) = this.color(name) {
+                    props.push(Prop::val(*name, color.to_srgba().to_hex().to_lowercase()));
+                }
+            }
+            for (name, radius) in CORNERS {
+                props.push(Prop::val(format!("{name}-radius"), radius.to_string()));
+            }
+            for (name, _) in SIZES {
+                let size = this.size(name).unwrap_or_default();
+                props.push(Prop::val(format!("{name}-size"), size.to_string()));
+            }
+            props.extend(same.iter().cloned());
+            em.upsert("theme", &format!("theme-{scheme}"), &props)?;
+        }
+        Ok(())
+    });
+}
+
 /// What an `appearance` object says.
 #[derive(Component, Debug, Default, Clone, FromProps)]
 pub struct AppearanceProps {
     pub color_scheme: Option<String>,
     pub accent: Option<ByoColor>,
     pub contrast: Option<String>,
+    pub text_scale: Option<f32>,
     pub reduced_motion: bool,
 }
 
@@ -126,6 +276,7 @@ impl From<&AppearanceProps> for Theme {
                 .as_ref()
                 .map_or(ACCENT, |c| c.0.with_alpha(1.0)),
             has_contrast: props.contrast.as_deref() == Some("high"),
+            text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
         }
     }
@@ -147,7 +298,7 @@ pub fn update_theme(
         return;
     }
     *shown = Some(theme);
-    *CURRENT.write().expect("nobody panics with it") = theme;
+    shared::set(theme);
     if let (Some(mut clear_color), Some(color)) = (clear_color, theme.color("backdrop")) {
         clear_color.0 = color;
     }

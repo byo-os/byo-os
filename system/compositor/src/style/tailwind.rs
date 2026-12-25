@@ -17,9 +17,33 @@ use crate::transition::config::{
     tw_transition_transform,
 };
 
+/// The classes that count with the current appearance, without what they depend on: with
+/// `dark:bg-black`, there is `bg-black` only in the dark.
+fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
+    let theme = super::theme::current();
+    class_str.split_whitespace().filter_map(move |mut class| {
+        // There can be several.
+        while let Some((variant, rest)) = class.split_once(':') {
+            let applies = match variant {
+                "dark" => !theme.is_light,
+                "light" => theme.is_light,
+                "contrast-more" => theme.has_contrast,
+                "motion-reduce" => theme.has_reduced_motion,
+                "motion-safe" => !theme.has_reduced_motion,
+                _ => break,
+            };
+            if !applies {
+                return None;
+            }
+            class = rest;
+        }
+        Some(class)
+    })
+}
+
 /// Apply all Tailwind utility classes in `class_str` to `props`.
 pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
-    for class in class_str.split_whitespace() {
+    for class in applicable(class_str) {
         apply_class(props, class);
     }
 }
@@ -28,7 +52,7 @@ pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
 ///
 /// Handles `text-{size}`, `text-{color}`, `text-{align}`, and `font-{weight}` classes.
 pub fn apply_text_classes(props: &mut TextProps, class_str: &str) {
-    for class in class_str.split_whitespace() {
+    for class in applicable(class_str) {
         apply_text_class(props, class);
     }
 }
@@ -126,7 +150,7 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
 }
 
 /// Map Tailwind text size class names to font sizes in px.
-fn text_size(name: &str) -> Option<f32> {
+pub fn text_size(name: &str) -> Option<f32> {
     Some(match name {
         "xs" => 12.0,
         "sm" => 14.0,
@@ -208,7 +232,7 @@ pub fn spacing_scale(s: &str) -> Option<Val> {
         return Some(Val::Percent(pct));
     }
 
-    None
+    super::theme::Theme::padding(s).map(Val::Px)
 }
 
 /// Negate a `Val`'s inner value by a sign multiplier.
@@ -241,7 +265,9 @@ fn sizing_scale(s: &str, is_height: bool) -> Option<Val> {
         "screen" => Some(Val::Vw(100.0)),
         "svw" | "lvw" | "dvw" => Some(Val::Vw(100.0)),
         "svh" | "lvh" | "dvh" => Some(Val::Vh(100.0)),
-        _ => spacing_scale(s).or_else(|| container_size(s).filter(|_| !is_height)),
+        _ => (super::theme::current().size(s).map(Val::Px))
+            .or_else(|| spacing_scale(s))
+            .or_else(|| container_size(s).filter(|_| !is_height)),
     }
 }
 
@@ -349,6 +375,7 @@ fn rounded_size(suffix: &str) -> Option<Val> {
         "2xl" => Val::Px(16.0),
         "3xl" => Val::Px(24.0),
         "full" => Val::Px(9999.0),
+        _ if !suffix.starts_with('[') => Val::Px(super::theme::current().corner(suffix)?),
         _ => return parse_val(suffix.strip_prefix('[')?.strip_suffix(']')?),
     })
 }
@@ -1331,7 +1358,7 @@ fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32>
 
 /// Apply transform + PBR shorthand classes for windows and layers.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
-    for class in class_str.split_whitespace() {
+    for class in applicable(class_str) {
         apply_transform_class(style, class);
     }
 }
