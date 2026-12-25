@@ -75,8 +75,9 @@ fn every_app_has_some() {
     assert!(!out.contains("+menu app "), "it is the same: {out}");
     has(&out, "+menu-item window-to-1 label=Two type=radio");
     let out = t.send("!activate 2 app-quit");
-    has(&out, ".close p:main");
-    has(&out, ".close p:two");
+    has(&out, "?quit 1 apps:p");
+    let out = t.send("+key-bindings s:k style=mac");
+    has(&out, "label=\"Quit Paint\" shortcut=Super+Q");
     let out = t.send("@window-info w:1 ~active");
     has(&out, "-menu app");
 }

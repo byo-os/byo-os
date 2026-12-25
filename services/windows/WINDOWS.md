@@ -19,6 +19,8 @@ other object:
 | `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
 | `fixed`                     | It can't be resized                                        |
 | `app-id`                    | The name of the app, as in `org.gnome.Calculator`          |
+| `unlisted`                  | A flag: docks don't show it, as it belongs to the desktop itself |
+| `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
 | `decorations=none`          | The app draws the frame itself                             |
@@ -82,7 +84,8 @@ can't be observed, as this daemon draws something else in its place.
 
 `parent` is there for dialogs, `minimized` is a flag, and those with a higher `order` are in
 front of others. If the app isn't a program of the orchestrator, such as those of Wayland, the
-window says its process as `pid`. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
+window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if
+nobody knows the app. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
 
 ## Keys
 
@@ -101,7 +104,8 @@ If the `key-bindings` object has `style=mac`, which it does by default (see
 |-----------------------|---------------------------------------|
 | ⌘Tab, ⇧⌘Tab           | As with Alt, which works as well      |
 | ⌘M                    | Minimize                              |
-| ⌘H, ⌘Q                | Minimize or close all windows of the app |
+| ⌘H                    | Minimize all windows of the app       |
+| ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |
 | ⌃⌘F                   | Full screen, and back                 |
 | ⌃⌥ and arrows         | Maximize, restore, left and right half |
 

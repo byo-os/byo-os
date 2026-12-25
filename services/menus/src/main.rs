@@ -21,7 +21,13 @@ use byo_kit::props::get;
 use define::{Bars, Item};
 use keys::Keys;
 
-const OBSERVED: [&str; 4] = ["window-info", "application", "action", "app-actions"];
+const OBSERVED: [&str; 5] = [
+    "key-bindings",
+    "window-info",
+    "application",
+    "action",
+    "app-actions",
+];
 
 /// Until the focus is where it was before the menu was open
 const PAUSE: Duration = Duration::from_millis(80);
@@ -39,6 +45,8 @@ enum Does {
     /// The object that has the action, and what it is called
     Action(String, String),
     Command(String),
+    /// An app with all that it has
+    Quit(String),
     /// Tell windows something.
     Window(Vec<String>, String),
     /// Start an app, or do one of its actions.
@@ -244,6 +252,11 @@ impl Menus {
                     windows.try_for_each(|w| em.message(&message, w, seat.as_slice()))
                 });
             }
+            Does::Quit(app) => {
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.request("quit", seq, &app, &[] as &[Prop]));
+            }
             Does::Launch(app, action) => {
                 let props = action.map(|a| val("action", a));
                 let seq = self.seq();
@@ -329,12 +342,17 @@ impl Menus {
         let of_app = || actions.iter().find(|a| !is(a, "window") && same(a));
         let actions = of_window.or_else(of_app).copied();
         let apps = self.tree.objects_of_type("application");
-        let is_app = |a: &&&Object| text(a, "app-id").eq_ignore_ascii_case(app_id);
-        let app = apps
-            .iter()
-            .filter(|a| is(a, "app-id"))
-            .find(is_app)
-            .copied();
+        let ranked = apps.iter().filter_map(|a| {
+            let rank = byo_kit::apps::rank(app_id, text(a, "app-id"), &a.id)?;
+            Some((rank, is(a, "hidden"), *a))
+        });
+        let app = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
+        let app = app.map(|(.., app)| app);
+        // The window daemon has these keys. With others, there are none for this.
+        let styles = self.tree.objects_of_type("key-bindings");
+        let is_mac = styles.first().is_some_and(|s| text(s, "style") == "mac");
+        let keys =
+            |keys| -> Vec<Prop> { is_mac.then(|| val("shortcut", keys)).into_iter().collect() };
         let bar = self.bars.find(app_id);
 
         let mut siblings: Vec<&Object> = windows.iter().filter(|w| same(w)).copied().collect();
@@ -392,15 +410,21 @@ impl Menus {
             if has_some {
                 Making::line(page, "app-line");
             }
-            making.item(page, "app-hide", &format!("Hide {name}"), &[], {
-                Some(Does::Window(all.clone(), "minimize".into()))
-            });
+            making.item(
+                page,
+                "app-hide",
+                &format!("Hide {name}"),
+                &keys("Super+H"),
+                { Some(Does::Window(all.clone(), "minimize".into())) },
+            );
             let quit = actions.filter(|a| has_action(a, "names", "app.quit"));
-            let quit = match quit {
-                Some(actions) => Does::Action(actions.id.clone(), "app.quit".into()),
-                None => Does::Window(all.clone(), "close".into()),
+            let quit = match (quit, app) {
+                (Some(actions), _) => Does::Action(actions.id.clone(), "app.quit".into()),
+                (None, Some(app)) => Does::Quit(app.id.clone()),
+                (None, None) => Does::Window(all.clone(), "close".into()),
             };
-            making.item(page, "app-quit", &format!("Quit {name}"), &[], Some(quit));
+            let label = format!("Quit {name}");
+            making.item(page, "app-quit", &label, &keys("Super+Q"), Some(quit));
         });
         if let Some(bar) = bar.filter(|b| !b.menu.is_empty()) {
             let priority = if bar.replace { "1" } else { "-1" };
@@ -422,7 +446,13 @@ impl Menus {
                 props.extend(is_on.then(|| flag("checked")));
                 props
             };
-            making.item(page, "window-min", "Minimize", &[], tell("minimize"));
+            making.item(
+                page,
+                "window-min",
+                "Minimize",
+                &keys("Super+M"),
+                tell("minimize"),
+            );
             let max = tell("toggle-maximize");
             making.item(page, "window-max", "Maximized", &on(is_max), max);
             making.item(page, "window-full", "Full screen", &on(is_full), tell(full));

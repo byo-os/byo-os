@@ -91,6 +91,9 @@ struct Daemon {
     /// What others know about windows.
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
+    /// Of `byo-apps`, and how often it was asked to end one
+    opener: Option<String>,
+    quits: u64,
 }
 
 impl Handler for Daemon {
@@ -129,6 +132,8 @@ impl Daemon {
             placed: 0,
             told: HashMap::new(),
             keys: KeyStyle::default(),
+            opener: None,
+            quits: 0,
         }
     }
 
@@ -138,6 +143,14 @@ impl Daemon {
                 if let Some(id) = prop(&props, "for") {
                     self.saved.insert(id.to_owned(), props);
                 }
+                Ok(())
+            }
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string());
+                Ok(())
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => {
+                self.opener = None;
                 Ok(())
             }
             Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
@@ -932,6 +945,16 @@ impl Daemon {
                     self.minimize(id, seat)?;
                     return Ok(true);
                 }
+                "q" if meta && !ctrl && !flag(props, "mod-shift") && self.opener.is_some() => {
+                    // It knows which processes there are, and what else the app has.
+                    let opener = self.opener.clone().unwrap_or_default();
+                    let window = [Prop::val("window", self.group(id))];
+                    self.quits += 1;
+                    let seq = self.quits;
+                    Emitter::new(&mut self.out)
+                        .frame(|em| em.request("quit", seq, &opener, &window))?;
+                    return Ok(true);
+                }
                 "h" | "q" if meta && !ctrl && !flag(props, "mod-shift") => {
                     for w in self.same_app(id) {
                         match key {
@@ -1021,6 +1044,7 @@ fn main() {
             }
             em.observe("reserve")?;
             em.observe("key-bindings")?;
+            em.observe("opener")?;
             // Only there to know how large the screen is.
             byo_write!(em,
                 +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"

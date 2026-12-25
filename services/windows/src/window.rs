@@ -131,6 +131,10 @@ pub struct Window {
     pub app: String,
     /// The process that it belongs to, if the orchestrator doesn't know it
     pub pid: Option<u32>,
+    /// An image, if the app isn't known by one
+    pub icon: Option<String>,
+    /// Docks don't show it, as it belongs to the desktop.
+    pub is_unlisted: bool,
     pub parent: Option<String>,
     /// The app draws the frame itself.
     pub undecorated: bool,
@@ -185,6 +189,8 @@ impl Window {
             title: String::new(),
             app: String::new(),
             pid: None,
+            icon: None,
+            is_unlisted: false,
             parent: None,
             undecorated: false,
             shape: Shape::Own,
@@ -265,6 +271,8 @@ impl Window {
         self.title = prop(props, "title").unwrap_or_default().to_owned();
         self.app = prop(props, "app-id").unwrap_or_default().to_owned();
         self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
+        self.icon = prop(props, "icon").map(str::to_owned);
+        self.is_unlisted = flag(props, "unlisted");
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
         self.parent = prop(props, "parent").map(|p| match p.contains(':') {
@@ -338,6 +346,8 @@ impl Window {
         let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
         let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
         props.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
+        props.extend(self.is_unlisted.then(|| Prop::flag("unlisted")));
+        props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
         props.push(Prop::val("order", self.order.to_string()));
         let flags = [("active", self.active), ("minimized", self.minimized)];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
