@@ -1,4 +1,4 @@
-//! `text-input-unstable-v3`: text from input methods.
+//! `text-input-unstable-v3`, and version 2 for older Qt apps: text from input methods.
 //!
 //! Smithay has this too, but only together with input methods that are Wayland clients. Ours
 //! are ordinary clients of the orchestrator, which know nothing about Wayland.
@@ -10,9 +10,16 @@ use smithay::reexports::wayland_protocols::wp::text_input::zv3::server::{
 use smithay::reexports::wayland_server::protocol::wl_seat::WlSeat;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{
-    Client, DataInit, Dispatch, DisplayHandle, GlobalDispatch, New, Resource, backend::ClientId,
+    Client, DataInit, Dispatch, DisplayHandle, GlobalDispatch, New, Resource,
+    backend::{ClientId, ObjectId},
 };
-use smithay::utils::{Logical, Rectangle};
+use smithay::utils::{Logical, Rectangle, SERIAL_COUNTER};
+use wayland_protocols_plasma::text_input::v2::server::{
+    zwp_text_input_manager_v2::{self, ZwpTextInputManagerV2},
+    zwp_text_input_v2::{
+        self, ContentHint, ContentPurpose as PurposeV2, PreeditStyle, ZwpTextInputV2,
+    },
+};
 
 use crate::state::State;
 
@@ -24,26 +31,60 @@ pub struct Field {
     /// In bytes.
     pub cursor: usize,
     pub anchor: usize,
+    /// It is empty if the app hasn't said it.
     pub purpose: &'static str,
     /// On the surface.
     pub caret: Option<Rectangle<i32, Logical>>,
 }
 
+/// What tells the client.
+enum Port {
+    V2(ZwpTextInputV2),
+    V3(ZwpTextInputV3),
+}
+
 pub struct TextInput {
-    pub resource: ZwpTextInputV3,
+    port: Port,
     pub seat: WlSeat,
     /// The surface that it was told about.
     entered: Option<WlSurface>,
     pending: Field,
     pub field: Field,
+    /// The surface with a text field, which version 2 may say before it has the focus.
+    enabled: Option<WlSurface>,
     /// How often the client has committed.
     serial: u32,
 }
 
+impl Port {
+    fn id(&self) -> ObjectId {
+        match self {
+            Self::V2(resource) => resource.id(),
+            Self::V3(resource) => resource.id(),
+        }
+    }
+}
+
 impl TextInput {
+    fn new(port: Port, seat: WlSeat) -> Self {
+        Self {
+            port,
+            seat,
+            entered: None,
+            pending: Field::default(),
+            field: Field::default(),
+            enabled: None,
+            serial: 0,
+        }
+    }
+
+    pub fn id(&self) -> ObjectId {
+        self.port.id()
+    }
+
     /// Tell the client which surface has the focus.
     pub fn set_focus(&mut self, surface: Option<&WlSurface>) {
-        let is_ours = |s: &&WlSurface| s.id().same_client_as(&self.resource.id());
+        let is_ours = |s: &&WlSurface| s.id().same_client_as(&self.id());
         let surface = surface.filter(is_ours);
         if self.entered.as_ref() == surface {
             return;
@@ -51,13 +92,31 @@ impl TextInput {
         if let Some(old) = self.entered.take()
             && old.is_alive()
         {
-            self.resource.leave(&old);
+            match &self.port {
+                Port::V2(resource) => resource.leave(SERIAL_COUNTER.next_serial().into(), &old),
+                Port::V3(resource) => resource.leave(&old),
+            }
         }
         self.field = Field::default();
         self.pending = Field::default();
         if let Some(surface) = surface {
-            self.resource.enter(surface);
+            match &self.port {
+                Port::V2(resource) => {
+                    resource.enter(SERIAL_COUNTER.next_serial().into(), surface);
+                }
+                Port::V3(resource) => resource.enter(surface),
+            }
             self.entered = Some(surface.clone());
+            self.check_enabled();
+        }
+    }
+
+    /// Version 2 says it only once, and not each time that the surface gets the focus.
+    fn check_enabled(&mut self) {
+        if matches!(self.port, Port::V2(_)) {
+            let is_enabled = self.entered.is_some() && self.entered == self.enabled;
+            self.pending.is_enabled = is_enabled;
+            self.field.is_enabled = is_enabled;
         }
     }
 
@@ -69,9 +128,18 @@ impl TextInput {
     pub fn compose(&self, text: &str, cursor: Option<usize>) {
         let bytes = |n: usize| text.char_indices().nth(n).map_or(text.len(), |(i, _)| i);
         let cursor = cursor.map_or(text.len(), bytes) as i32;
-        let text = (!text.is_empty()).then(|| text.to_owned());
-        self.resource.preedit_string(text, cursor, cursor);
-        self.resource.done(self.serial);
+        match &self.port {
+            Port::V2(resource) => {
+                resource.preedit_styling(0, text.len() as u32, PreeditStyle::Underline);
+                resource.preedit_cursor(cursor);
+                resource.preedit_string(text.to_owned(), String::new());
+            }
+            Port::V3(resource) => {
+                let text = (!text.is_empty()).then(|| text.to_owned());
+                resource.preedit_string(text, cursor, cursor);
+                resource.done(self.serial);
+            }
+        }
     }
 
     pub fn insert(&self, text: &str, delete_before: usize, delete_after: usize) {
@@ -82,11 +150,19 @@ impl TextInput {
             let bytes = |chars: &mut dyn Iterator<Item = char>| {
                 chars.map(char::len_utf8).sum::<usize>() as u32
             };
-            self.resource
-                .delete_surrounding_text(bytes(&mut { before }), bytes(&mut { after }));
+            let (before, after) = (bytes(&mut { before }), bytes(&mut { after }));
+            match &self.port {
+                Port::V2(resource) => resource.delete_surrounding_text(before, after),
+                Port::V3(resource) => resource.delete_surrounding_text(before, after),
+            }
         }
-        self.resource.commit_string(Some(text.to_owned()));
-        self.resource.done(self.serial);
+        match &self.port {
+            Port::V2(resource) => resource.commit_string(text.to_owned()),
+            Port::V3(resource) => {
+                resource.commit_string(Some(text.to_owned()));
+                resource.done(self.serial);
+            }
+        }
     }
 }
 
@@ -120,6 +196,7 @@ fn purpose_name(purpose: ContentPurpose) -> &'static str {
 
 pub fn create_global(display: &DisplayHandle) {
     display.create_global::<State, ZwpTextInputManagerV3, ()>(1, ());
+    display.create_global::<State, ZwpTextInputManagerV2, ()>(1, ());
 }
 
 impl GlobalDispatch<ZwpTextInputManagerV3, ()> for State {
@@ -147,14 +224,8 @@ impl Dispatch<ZwpTextInputManagerV3, ()> for State {
     ) {
         if let zwp_text_input_manager_v3::Request::GetTextInput { id, seat } = request {
             let resource = data_init.init(id, ());
-            state.text_inputs.push(TextInput {
-                resource,
-                seat,
-                entered: None,
-                pending: Field::default(),
-                field: Field::default(),
-                serial: 0,
-            });
+            let input = TextInput::new(Port::V3(resource), seat);
+            state.text_inputs.push(input);
             state.update_text_inputs();
         }
     }
@@ -171,7 +242,7 @@ impl Dispatch<ZwpTextInputV3, ()> for State {
         _: &mut DataInit<'_, Self>,
     ) {
         let mut inputs = state.text_inputs.iter_mut();
-        let Some(input) = inputs.find(|i| i.resource == *resource) else {
+        let Some(input) = inputs.find(|i| i.id() == resource.id()) else {
             return;
         };
         let pending = &mut input.pending;
@@ -208,7 +279,7 @@ impl Dispatch<ZwpTextInputV3, ()> for State {
                 input.serial = input.serial.wrapping_add(1);
                 if input.entered.is_some() {
                     input.field = input.pending.clone();
-                    state.text_field_changed(resource);
+                    state.text_field_changed(&resource.id());
                 }
             }
             _ => {}
@@ -216,6 +287,109 @@ impl Dispatch<ZwpTextInputV3, ()> for State {
     }
 
     fn destroyed(state: &mut Self, _: ClientId, resource: &ZwpTextInputV3, _: &()) {
-        state.text_inputs.retain(|i| i.resource != *resource);
+        state.text_inputs.retain(|i| i.id() != resource.id());
+    }
+}
+
+impl GlobalDispatch<ZwpTextInputManagerV2, ()> for State {
+    fn bind(
+        _: &mut Self,
+        _: &DisplayHandle,
+        _: &Client,
+        manager: New<ZwpTextInputManagerV2>,
+        _: &(),
+        data_init: &mut DataInit<'_, Self>,
+    ) {
+        data_init.init(manager, ());
+    }
+}
+
+impl Dispatch<ZwpTextInputManagerV2, ()> for State {
+    fn request(
+        state: &mut Self,
+        _: &Client,
+        _: &ZwpTextInputManagerV2,
+        request: zwp_text_input_manager_v2::Request,
+        _: &(),
+        _: &DisplayHandle,
+        data_init: &mut DataInit<'_, Self>,
+    ) {
+        if let zwp_text_input_manager_v2::Request::GetTextInput { id, seat } = request {
+            let resource = data_init.init(id, ());
+            let input = TextInput::new(Port::V2(resource), seat);
+            state.text_inputs.push(input);
+            state.update_text_inputs();
+        }
+    }
+}
+
+impl Dispatch<ZwpTextInputV2, ()> for State {
+    fn request(
+        state: &mut Self,
+        _: &Client,
+        resource: &ZwpTextInputV2,
+        request: zwp_text_input_v2::Request,
+        _: &(),
+        _: &DisplayHandle,
+        _: &mut DataInit<'_, Self>,
+    ) {
+        use zwp_text_input_v2::Request;
+        let mut inputs = state.text_inputs.iter_mut();
+        let Some(input) = inputs.find(|i| i.id() == resource.id()) else {
+            return;
+        };
+        let pending = &mut input.pending;
+        match request {
+            Request::Enable { surface } => {
+                input.enabled = Some(surface);
+                input.check_enabled();
+            }
+            Request::Disable { surface } => {
+                input.enabled.take_if(|s| *s == surface);
+                input.check_enabled();
+            }
+            Request::SetSurroundingText {
+                text,
+                cursor,
+                anchor,
+            } => {
+                pending.text = text;
+                pending.cursor = cursor.max(0) as usize;
+                pending.anchor = anchor.max(0) as usize;
+                return;
+            }
+            Request::SetContentType { hint, purpose } => {
+                let hint = hint.into_result().unwrap_or(ContentHint::None);
+                pending.purpose = match purpose.into_result() {
+                    _ if hint.contains(ContentHint::HiddenText) => "password",
+                    Ok(PurposeV2::Password) => "password",
+                    Ok(PurposeV2::Digits | PurposeV2::Number) => "number",
+                    Ok(PurposeV2::Phone) => "tel",
+                    Ok(PurposeV2::Url) => "url",
+                    Ok(PurposeV2::Email) => "email",
+                    Ok(PurposeV2::Terminal) => "terminal",
+                    _ => "text",
+                };
+                return;
+            }
+            Request::SetCursorRectangle {
+                x,
+                y,
+                width,
+                height,
+            } => {
+                pending.caret = Some(Rectangle::new((x, y).into(), (width, height).into()));
+                return;
+            }
+            Request::UpdateState { .. } => input.field = input.pending.clone(),
+            _ => return,
+        }
+        if input.entered.is_some() {
+            state.text_field_changed(&resource.id());
+        }
+    }
+
+    fn destroyed(state: &mut Self, _: ClientId, resource: &ZwpTextInputV2, _: &()) {
+        state.text_inputs.retain(|i| i.id() != resource.id());
     }
 }

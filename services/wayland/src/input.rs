@@ -1022,10 +1022,9 @@ impl State {
     }
 
     /// A client has said something about its text field.
-    pub fn text_field_changed(&mut self, resource: &impl Resource) {
-        let id = resource.id();
+    pub fn text_field_changed(&mut self, id: &ObjectId) {
         let mut inputs = self.text_inputs.iter();
-        let Some(input) = inputs.find(|i| i.resource.id() == id) else {
+        let Some(input) = inputs.find(|i| i.id() == *id) else {
             return;
         };
         let field = input.field.clone();
@@ -1042,7 +1041,11 @@ impl State {
             caret.loc += place;
             caret
         });
-        root.purpose = if field.is_enabled { field.purpose } else { "" };
+        root.purpose = match (field.is_enabled, field.purpose) {
+            (true, "") => "text",
+            (true, purpose) => purpose,
+            (false, _) => "",
+        };
         let id = root.id.clone();
         self.refresh(&id);
         self.ask_contexts(&format!("{}:{id}-input", self.client));
