@@ -50,7 +50,7 @@ use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
 use crate::text_input::TextInput;
 use crate::xwayland::X11;
-use crate::{shm, text_input};
+use crate::{color, shm, text_input, timing};
 
 /// The monotonic clock, which the compositor uses, too.
 const CLOCK: u32 = libc::CLOCK_MONOTONIC as u32;
@@ -88,6 +88,8 @@ pub struct State {
     pub output: Output,
     pub screen: Size<f64, Logical>,
     pub scale: f64,
+    /// The time between two frames.
+    pub refresh: Duration,
     /// What panels leave of it.
     pub free: Rectangle<i32, Logical>,
 
@@ -119,6 +121,7 @@ impl State {
         let d = &display;
         shm::create_global(d);
         text_input::create_global(d);
+        color::create_global(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
         FractionalScaleManagerState::new::<Self>(d);
@@ -164,6 +167,7 @@ impl State {
             output,
             screen: (1280.0, 800.0).into(),
             scale: 1.0,
+            refresh: Duration::from_micros(16_667),
             free: Rectangle::default(),
             roots: Vec::new(),
             next_root: 0,
@@ -181,6 +185,7 @@ impl State {
             display,
             handle,
         };
+        timing::create_globals(&state);
         // Until we know better.
         state.set_output();
         state.person("compositor:seat");
@@ -400,6 +405,9 @@ impl State {
             surfaces.for_each(|s| self.output.enter(s));
         }
         let view = Content::of(&root.surface, |c| c.view_id());
+        for waiting in &callbacks.barriers {
+            self.signal_later(waiting);
+        }
         let request = (!callbacks.is_empty()).then(|| self.out.next("frame"));
         self.out.batch(|em| {
             root.write(em)?;
@@ -440,7 +448,7 @@ impl State {
             surface,
             (),
             |_, _, _| compositor::TraversalAction::DoChildren(()),
-            |_, states, _| Content::with(states, |c| c.commit(states, client_scale)),
+            |surface, states, _| Content::with(states, |c| c.commit(surface, states, client_scale)),
             |_, _, _| true,
         );
         if compositor::get_role(surface) == Some("cursor_image") {
@@ -548,15 +556,22 @@ impl State {
             });
             return;
         };
-        let refresh = number(props, "refresh").map_or(Refresh::Unknown, |us| {
-            Refresh::fixed(Duration::from_micros(us as u64))
-        });
+        let refresh = match number(props, "refresh") {
+            Some(us) => {
+                self.refresh = Duration::from_micros(us as u64);
+                Refresh::fixed(self.refresh)
+            }
+            None => Refresh::Unknown,
+        };
         self.answer(callbacks, Duration::from_micros(time as u64), refresh);
     }
 
     fn answer(&mut self, callbacks: Callbacks, time: Duration, refresh: Refresh) {
         for callback in callbacks.frame {
             callback.done(time.as_millis() as u32);
+        }
+        for waiting in &callbacks.barriers {
+            self.signal(waiting);
         }
         for feedback in callbacks.feedback {
             feedback.presented(&self.output, time, refresh, 0, Kind::Vsync);

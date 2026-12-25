@@ -76,6 +76,7 @@ impl CompositorHandler for State {
         self.surfaces.insert(number, surface.clone());
         self.send_scale(surface);
         self.wait_for_gpu(surface);
+        self.wait_for_time(surface);
     }
 
     fn commit(&mut self, surface: &WlSurface) {

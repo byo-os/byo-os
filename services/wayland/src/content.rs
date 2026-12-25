@@ -24,8 +24,10 @@ use smithay::wayland::presentation::{
 use smithay::wayland::single_pixel_buffer::get_single_pixel_buffer;
 use smithay::wayland::viewporter::ViewportCachedState;
 
+use crate::color::Colors;
 use crate::dmabuf;
 use crate::shm::ShmBuffer;
+use crate::timing::{self, Waiting};
 
 /// Cursors can't be larger.
 pub const MAX_CURSOR: i32 = 256;
@@ -76,16 +78,18 @@ impl Attached {
 pub struct Callbacks {
     pub frame: Vec<WlCallback>,
     pub feedback: Vec<PresentationFeedbackCallback>,
+    pub barriers: Vec<Waiting>,
 }
 
 impl Callbacks {
     pub fn is_empty(&self) -> bool {
-        self.frame.is_empty() && self.feedback.is_empty()
+        self.frame.is_empty() && self.feedback.is_empty() && self.barriers.is_empty()
     }
 
     pub fn append(&mut self, other: &mut Self) {
         self.frame.append(&mut other.frame);
         self.feedback.append(&mut other.feedback);
+        self.barriers.append(&mut other.barriers);
     }
 }
 
@@ -106,6 +110,7 @@ pub struct Content {
     pub size: Size<f64, Logical>,
     /// Which part of the buffer is shown, in pixels.
     source: Option<Rectangle<f64, Logical>>,
+    colors: Colors,
     pub callbacks: Callbacks,
 }
 
@@ -123,6 +128,7 @@ impl Content {
             scale: 1,
             size: Size::default(),
             source: None,
+            colors: Colors::default(),
             callbacks: Callbacks::default(),
         }
     }
@@ -143,7 +149,11 @@ impl Content {
 
     /// Take over what the client has committed. X11 apps have pixels where others have units:
     /// `client_scale` of them.
-    pub fn commit(&mut self, states: &SurfaceData, client_scale: f64) {
+    pub fn commit(&mut self, surface: &WlSurface, states: &SurfaceData, client_scale: f64) {
+        self.callbacks
+            .barriers
+            .extend(timing::take_barrier(surface, states));
+        self.colors = *states.cached_state.get::<Colors>().current();
         let mut attributes = states.cached_state.get::<SurfaceAttributes>();
         let attributes = attributes.current();
         self.scale = attributes.buffer_scale.max(1);
@@ -274,6 +284,7 @@ impl Content {
         let (width, height) = attached.size();
         props.push(Prop::val("width", width.to_string()));
         props.push(Prop::val("height", height.to_string()));
+        props.extend(self.colors.props());
         props.push(Prop::val("frame", self.frame.to_string()));
         if !damage.is_empty() {
             let rects = damage.iter().map(|r| {

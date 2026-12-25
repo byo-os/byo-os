@@ -30,7 +30,7 @@ use crate::out::prop;
 use crate::state::State;
 
 /// Formats by the names that `buffer` has for them.
-const FORMATS: [(&str, Fourcc); 12] = [
+const FORMATS: [(&str, Fourcc); 13] = [
     ("argb8888", Fourcc::Argb8888),
     ("xrgb8888", Fourcc::Xrgb8888),
     ("abgr8888", Fourcc::Abgr8888),
@@ -42,6 +42,7 @@ const FORMATS: [(&str, Fourcc); 12] = [
     ("abgr16161616f", Fourcc::Abgr16161616f),
     ("xbgr16161616f", Fourcc::Xbgr16161616f),
     ("nv12", Fourcc::Nv12),
+    ("p010", Fourcc::P010),
     ("yuv420", Fourcc::Yuv420),
 ];
 

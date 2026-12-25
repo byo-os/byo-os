@@ -22,6 +22,8 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | Shared memory             | The same memory, through `/proc/<pid>/fd`. Nothing is copied before it gets to the GPU |
 | Memory of the GPU (`linux-dmabuf`) | The same memory. Waiting for the GPU happens here, with explicit or implicit sync |
 | Frame callback, `wp_presentation` | `?frame`, with the time at which it was shown         |
+| `fifo`, `commit-timing`   | A picture is held back until it is time for it                |
+| `color-representation`    | `color-matrix` and `color-range`                              |
 | `wl_buffer.release`       | `.release`                                                    |
 | `wl_seat`                 | A seat. Each person has their own focus, keyboard and pointer |
 | `zwp_text_input_v3`       | `textinput` and `composition`, so all input methods work. `?text-context` tells them about the text |
@@ -49,6 +51,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `root.rs`: how a window or popup looks to the compositor
 - `content.rs`, `shm.rs`, `dmabuf.rs`: the buffer of a surface
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
+- `timing.rs`, `color.rs`: for video
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `clipboard.rs`, `xwayland.rs`
 

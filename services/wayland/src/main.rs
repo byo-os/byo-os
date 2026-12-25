@@ -5,6 +5,7 @@
 //! them with buffers. See `WAYLAND.md`.
 
 mod clipboard;
+mod color;
 mod content;
 mod dmabuf;
 mod drag;
@@ -17,6 +18,7 @@ mod root;
 mod shm;
 mod state;
 mod text_input;
+mod timing;
 mod xwayland;
 
 use std::io::{self, Read};
