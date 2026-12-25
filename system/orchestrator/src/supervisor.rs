@@ -35,7 +35,8 @@ pub struct Timing {
     pub first: Duration,
     /// The longest that it gets.
     pub longest: Duration,
-    /// A process that ran for so long works. If it crashes, it is the first time.
+    /// A process that ran for so long works. If it crashes, it is the first time. This has
+    /// to be longer than it takes to notice that one doesn't respond.
     pub healthy: Duration,
 }
 
@@ -44,7 +45,7 @@ impl Default for Timing {
         Self {
             first: Duration::from_millis(250),
             longest: Duration::from_secs(30),
-            healthy: Duration::from_secs(10),
+            healthy: Duration::from_secs(30),
         }
     }
 }
@@ -508,8 +509,9 @@ mod tests {
             let start_at = service.crashed(now, Duration::from_secs(ran_for), &timing);
             (start_at.unwrap() - now).as_millis()
         };
-        assert_eq!([wait(0), wait(1), wait(9)], [250, 500, 1000]);
-        assert_eq!([wait(10), wait(0)], [250, 500]);
+        // The last one is what happens to those that got stuck right away.
+        assert_eq!([wait(0), wait(1), wait(18)], [250, 500, 1000]);
+        assert_eq!([wait(30), wait(0)], [250, 500]);
         for _ in 0..40 {
             wait(0);
         }

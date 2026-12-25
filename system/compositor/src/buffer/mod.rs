@@ -59,7 +59,7 @@ pub struct Picture {
     pub image: Option<Handle<Image>>,
     pub size: UVec2,
     /// The same with its pixels in memory, if it could be a cursor.
-    pub small: Option<Handle<Image>>,
+    pub small: Option<Image>,
     format: Option<Format>,
     frame: Option<u64>,
     /// Whether the last frame was memory of the GPU.
@@ -218,19 +218,16 @@ fn small_image(size: UVec2, format: &Format, uploads: &[Upload]) -> Option<Image
 
 /// The pixels of all cursors so far. Bevy keeps a cursor for each handle for good, so an
 /// animation must not have new ones each time.
-#[derive(Resource, Default)]
-struct KnownImages(HashMap<(UVec2, Vec<u8>), Handle<Image>>);
+#[derive(Default)]
+pub struct KnownImages(HashMap<(UVec2, Vec<u8>), Handle<Image>>);
 
-fn known_image(world: &mut World, image: Image) -> Handle<Image> {
-    let key = (image.size(), image.data.clone().unwrap_or_default());
-    let known = world.get_resource_or_init::<KnownImages>();
-    if let Some(handle) = known.0.get(&key) {
-        return handle.clone();
+impl KnownImages {
+    /// Only for what really is a cursor, as it is there for good.
+    pub fn handle(&mut self, images: &mut Assets<Image>, image: &Image) -> Handle<Image> {
+        let key = (image.size(), image.data.clone().unwrap_or_default());
+        let new = || images.add(image.clone());
+        self.0.entry(key).or_insert_with(new).clone()
     }
-    let handle = world.resource_mut::<Assets<Image>>().add(image);
-    let mut known = world.resource_mut::<KnownImages>();
-    known.0.insert(key, handle.clone());
-    handle
 }
 
 /// A texture that buffers are converted to.
@@ -398,7 +395,7 @@ pub fn update(world: &mut World, entity: Entity) {
     }
     let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
     let (old_size, old_format) = (picture.size, picture.format);
-    let is_next = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
+    let is_next = frame.is_some() && picture.frame.and_then(|f| f.checked_add(1)) == frame;
     let follows = is_next && !picture.is_gpu;
     let was_gpu = picture.was_gpu || props.modifier.is_some();
     let result = match &props.modifier {
@@ -432,7 +429,6 @@ pub fn update(world: &mut World, entity: Entity) {
                 _ => world.resource_mut::<Assets<Image>>().add(image(size)),
             };
             let small = small_image(size, &format, &uploads);
-            let small = small.map(|i| known_image(world, i));
             let matrix = props.color_matrix.as_deref();
             let colors = yuv_to_rgb(
                 matrix,

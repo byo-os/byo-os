@@ -1781,13 +1781,15 @@ fn buffers_are_read_and_shown() {
     assert!(sent.contains(".release a:b frame=8 error="), "{sent}");
 
     // The same picture is the same cursor.
+    let mut known = buffer::KnownImages::default();
     let mut cursor = |frame: u32, offset: u32| {
         let next = format!("@buffer a:b frame={frame} width=2 height=2 stride=8 offset={offset}");
         read_buffer(&mut app, &output, &next);
         let picture = app
             .world()
             .get::<buffer::Picture>(find(&app, "a:b").unwrap());
-        picture.unwrap().small.clone().unwrap()
+        let small = picture.unwrap().small.clone().unwrap();
+        known.handle(&mut app.world_mut().resource_mut::<Assets<Image>>(), &small)
     };
     let (first, second, again) = (cursor(9, 0), cursor(10, 4), cursor(11, 0));
     assert_ne!(first, second);

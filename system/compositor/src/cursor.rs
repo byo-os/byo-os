@@ -8,7 +8,7 @@ use bevy::window::{
     CursorIcon, CursorOptions, CustomCursor, CustomCursorImage, PrimaryWindow, SystemCursorIcon,
 };
 
-use crate::buffer::Picture;
+use crate::buffer::{KnownImages, Picture};
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::style::resolve_view_props;
@@ -62,7 +62,13 @@ fn system_icon(name: &str) -> Option<SystemCursorIcon> {
 }
 
 /// A name, `none`, or a buffer and which of its pixels points: `$buf(id) 4 5`.
-fn parse(cursor: &str, ids: &IdMap, pictures: &Query<&Picture>) -> Option<Cursor> {
+fn parse(
+    cursor: &str,
+    ids: &IdMap,
+    pictures: &Query<&Picture>,
+    known: &mut KnownImages,
+    images: &mut ResMut<Assets<Image>>,
+) -> Option<Cursor> {
     if cursor == "none" {
         return Some(Cursor::Hidden);
     }
@@ -79,7 +85,7 @@ fn parse(cursor: &str, ids: &IdMap, pictures: &Query<&Picture>) -> Option<Cursor
     let hotspot = (hotspot(picture.size.x), hotspot(picture.size.y));
     Some(Cursor::Icon(CursorIcon::Custom(CustomCursor::Image(
         CustomCursorImage {
-            handle: picture.small.clone()?,
+            handle: known.handle(images, picture.small.as_ref()?),
             hotspot,
             ..default()
         },
@@ -93,6 +99,8 @@ pub fn update_cursor(
     ids: Res<IdMap>,
     views: Query<&ViewProps>,
     pictures: Query<&Picture>,
+    mut known: Local<KnownImages>,
+    mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
     mut windows: Query<(Entity, Option<&CursorIcon>, &mut CursorOptions), With<PrimaryWindow>>,
 ) {
@@ -109,7 +117,7 @@ pub fn update_cursor(
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor
         {
-            cursor = parse(&name, &ids, &pictures);
+            cursor = parse(&name, &ids, &pictures, &mut known, &mut images);
             break;
         }
         entity = parents.get(e).ok().map(|p| p.parent());
