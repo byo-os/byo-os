@@ -14,6 +14,7 @@ use byo::Prop;
 
 use crate::content::Content;
 use crate::out::length;
+use crate::root::Root;
 use crate::state::State;
 
 /// In front of everything else.
@@ -122,8 +123,17 @@ impl State {
         &self,
         at: Point<f64, Logical>,
     ) -> Option<(WlSurface, Point<f64, Logical>, String)> {
+        self.surface_below(at, |_| true)
+    }
+
+    /// Only consider some of them.
+    pub fn surface_below(
+        &self,
+        at: Point<f64, Logical>,
+        is_it: impl Fn(&Root) -> bool,
+    ) -> Option<(WlSurface, Point<f64, Logical>, String)> {
         // Those on top are last.
-        let mut roots = self.roots.iter().filter(|r| r.is_mapped).rev();
+        let mut roots = self.roots.iter().filter(|r| r.is_mapped && is_it(r)).rev();
         roots.find_map(|root| {
             let origin = self.origin(&root.id);
             let (surface, place) = root.hit(at - origin)?;

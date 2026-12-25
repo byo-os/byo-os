@@ -1,0 +1,489 @@
+//! Dragging something from an X11 app to one of Wayland.
+//!
+//! X11 apps look for the window below the pointer by themselves, and tell it about what is
+//! being dragged. Where there is a Wayland window, we put an invisible one of X11 that covers
+//! everything, and pass on what it is told. Wayland apps don't see a difference to dragging
+//! from another Wayland app. The X11 app still gets the pointer's events, as it needs them.
+
+use std::collections::VecDeque;
+use std::os::fd::OwnedFd;
+
+use smithay::reexports::wayland_server::protocol::wl_data_device::WlDataDevice;
+use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
+use smithay::reexports::wayland_server::protocol::wl_data_offer::{self, WlDataOffer};
+use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::reexports::wayland_server::{Client, DataInit, Dispatch, DisplayHandle, Resource};
+use smithay::utils::{Logical, Point, SERIAL_COUNTER};
+use x11rb::connection::Connection as _;
+use x11rb::errors::ReplyError;
+use x11rb::protocol::xproto::{
+    AtomEnum, ConfigureWindowAux, ConnectionExt as _, PropertyNotifyEvent, SelectionNotifyEvent,
+    StackMode,
+};
+
+use crate::clipboard::{best_kind, with_text_names, write_all};
+use crate::input::millis;
+use crate::state::State;
+use crate::xdnd::{MAX_SIZE, Xdnd};
+
+/// A drag that an X11 app has started.
+pub struct Incoming {
+    /// Whose pointer it is.
+    pub who: usize,
+    /// The Wayland surface below the pointer, and where the pointer is on it.
+    below: Option<(WlSurface, Point<f64, Logical>)>,
+    is_covered: bool,
+    /// The app's window, once it has found ours.
+    source: Option<u32>,
+    types: Vec<(u32, String)>,
+    kinds: Vec<String>,
+    over: Option<Over>,
+    is_dropped: bool,
+}
+
+/// The surface that knows about it.
+struct Over {
+    surface: WlSurface,
+    /// It is usually one. They have the same content.
+    devices: Vec<(WlDataDevice, WlDataOffer)>,
+    accepts: bool,
+}
+
+/// Something that a Wayland app wants to have.
+pub struct Wanted {
+    kind: u32,
+    file: OwnedFd,
+    data: Vec<u8>,
+    /// It is too large to come at once.
+    is_in_parts: bool,
+}
+
+pub type Queue = VecDeque<Wanted>;
+
+type Result<T = (), E = ReplyError> = std::result::Result<T, E>;
+
+impl Incoming {
+    pub fn new(who: usize) -> Self {
+        Self {
+            who,
+            below: None,
+            is_covered: false,
+            source: None,
+            types: Vec::new(),
+            kinds: Vec::new(),
+            over: None,
+            is_dropped: false,
+        }
+    }
+
+    fn leave(&mut self) {
+        for (device, _) in self.over.take().into_iter().flat_map(|o| o.devices) {
+            if device.is_alive() {
+                device.leave();
+            }
+        }
+    }
+}
+
+impl Xdnd {
+    /// An X11 app has something that can be dropped.
+    pub fn begin(&mut self, who: usize) -> Result {
+        self.end_incoming()?;
+        self.incoming = Some(Incoming::new(who));
+        Ok(())
+    }
+
+    /// It is over, whether it has been dropped or not.
+    pub fn end_incoming(&mut self) -> Result {
+        if let Some(mut incoming) = self.incoming.take() {
+            if !incoming.is_dropped {
+                incoming.leave();
+            }
+            self.x11.unmap_window(self.window)?;
+            self.x11.flush()?;
+        }
+        Ok(())
+    }
+
+    /// The pointer is over a Wayland surface, or not over one.
+    fn move_incoming(&mut self, below: Option<(WlSurface, Point<f64, Logical>)>) -> Result {
+        let Some(incoming) = self.incoming.as_mut().filter(|i| !i.is_dropped) else {
+            return Ok(());
+        };
+        let is_covered = below.is_some();
+        incoming.below = below;
+        if incoming.is_covered != is_covered {
+            incoming.is_covered = is_covered;
+            if is_covered {
+                let top = ConfigureWindowAux::new().stack_mode(StackMode::ABOVE);
+                let top = top.x(0).y(0).width(u32::from(u16::MAX)).height(32767);
+                self.x11.configure_window(self.window, &top)?;
+                self.x11.map_window(self.window)?;
+            } else {
+                self.x11.unmap_window(self.window)?;
+            }
+            self.x11.flush()?;
+        }
+        Ok(())
+    }
+
+    /// `XdndEnter`
+    pub fn entered(&mut self, data: [u32; 5]) -> Result {
+        let mut types: Vec<u32> = data[2..].iter().copied().filter(|t| *t != 0).collect();
+        if data[1] & 1 != 0 {
+            let (list, kind) = (self.atoms.XdndTypeList, AtomEnum::ATOM);
+            let list = self
+                .x11
+                .get_property(false, data[0], list, kind, 0, 1024)?
+                .reply()?;
+            types = list.value32().into_iter().flatten().collect();
+        }
+        let names: std::result::Result<Vec<_>, _> =
+            types.iter().map(|t| self.x11.get_atom_name(*t)).collect();
+        let mut named = Vec::new();
+        for (atom, name) in types.into_iter().zip(names?) {
+            named.push((atom, String::from_utf8_lossy(&name.reply()?.name).into()));
+        }
+        if let Some(incoming) = &mut self.incoming {
+            incoming.leave();
+            incoming.source = Some(data[0]);
+            incoming.kinds = named.iter().map(|(_, n): &(_, String)| n.clone()).collect();
+            incoming.types = named;
+        }
+        Ok(())
+    }
+
+    fn is_from(&self, window: u32) -> bool {
+        self.incoming
+            .as_ref()
+            .is_some_and(|i| i.source == Some(window) && !i.is_dropped)
+    }
+
+    /// `XdndPosition`: the time has come to tell the Wayland app.
+    pub fn moved(&mut self, display: &DisplayHandle, data: [u32; 5]) -> Result {
+        if !self.is_from(data[0]) {
+            return Ok(());
+        }
+        let Some(incoming) = &mut self.incoming else {
+            return Ok(());
+        };
+        let known = incoming.over.as_ref().map(|o| &o.surface);
+        if known != incoming.below.as_ref().map(|(s, _)| s) {
+            incoming.leave();
+        }
+        match (&incoming.over, &incoming.below) {
+            (Some(over), Some((_, at))) => {
+                for (device, _) in over.devices.iter().filter(|d| d.0.is_alive()) {
+                    device.motion(millis(), at.x, at.y);
+                }
+            }
+            (None, Some((surface, at))) if surface.is_alive() => {
+                incoming.over = Some(Over {
+                    surface: surface.clone(),
+                    devices: enter(display, surface, *at, &incoming.kinds),
+                    accepts: false,
+                });
+            }
+            _ => {}
+        }
+        self.tell_x11()
+    }
+
+    fn tell_x11(&mut self) -> Result {
+        let Some(incoming) = &self.incoming else {
+            return Ok(());
+        };
+        let Some(source) = incoming.source else {
+            return Ok(());
+        };
+        let accepts = incoming.over.as_ref().is_some_and(|o| o.accepts);
+        // It should tell about every movement.
+        let flags = 2 | u32::from(accepts);
+        let action = if accepts {
+            self.atoms.XdndActionCopy
+        } else {
+            0
+        };
+        let status = [self.window, flags, 0, 0, action];
+        self.send(source, self.atoms.XdndStatus, status)?;
+        Ok(())
+    }
+
+    /// `XdndLeave`
+    pub fn left(&mut self, window: u32) {
+        if self.is_from(window)
+            && let Some(incoming) = &mut self.incoming
+        {
+            incoming.leave();
+            incoming.source = None;
+        }
+    }
+
+    /// `XdndDrop`
+    pub fn dropped(&mut self, window: u32, time: u32) -> Result {
+        if !self.is_from(window) {
+            return Ok(());
+        }
+        self.time = time;
+        let Some(incoming) = &mut self.incoming else {
+            return Ok(());
+        };
+        let over = incoming.over.as_ref().filter(|o| o.accepts);
+        let Some(over) = over.filter(|o| o.surface.is_alive()) else {
+            return self.finish_incoming(false);
+        };
+        for (device, _) in over.devices.iter().filter(|d| d.0.is_alive()) {
+            device.drop();
+        }
+        incoming.is_dropped = true;
+        self.x11.unmap_window(self.window)?;
+        self.x11.flush()?;
+        Ok(())
+    }
+
+    fn finish_incoming(&mut self, is_taken: bool) -> Result {
+        if let Some(source) = self.incoming.as_ref().and_then(|i| i.source) {
+            let action = if is_taken {
+                self.atoms.XdndActionCopy
+            } else {
+                0
+            };
+            let data = [self.window, u32::from(is_taken), action, 0, 0];
+            self.send(source, self.atoms.XdndFinished, data)?;
+        }
+        self.end_incoming()
+    }
+
+    fn accept(&mut self, offer: &WlDataOffer, accepts: bool) -> Result {
+        let over = self.incoming.as_mut().and_then(|i| i.over.as_mut());
+        let Some(over) = over.filter(|o| o.devices.iter().any(|(_, o)| o == offer)) else {
+            return Ok(());
+        };
+        if over.accepts != accepts {
+            over.accepts = accepts;
+            self.tell_x11()?;
+        }
+        Ok(())
+    }
+
+    /// The app doesn't need it any more.
+    fn done(&mut self, offer: &WlDataOffer) -> Result {
+        let Some(incoming) = &self.incoming else {
+            return Ok(());
+        };
+        let mut devices = incoming.over.iter().flat_map(|o| &o.devices);
+        match incoming.is_dropped && devices.any(|(_, o)| o == offer) {
+            true => self.finish_incoming(true),
+            false => Ok(()),
+        }
+    }
+
+    fn receive(&mut self, offer: &WlDataOffer, kind: &str, file: OwnedFd) -> Result {
+        let Some(incoming) = &self.incoming else {
+            return Ok(());
+        };
+        let mut devices = incoming.over.iter().flat_map(|o| &o.devices);
+        let kind = best_kind(&incoming.kinds, kind).filter(|_| devices.any(|(_, o)| o == offer));
+        let atom = incoming.types.iter().find(|(_, n)| Some(&**n) == kind);
+        let Some((kind, _)) = atom else {
+            return Ok(());
+        };
+        self.wanted.push_back(Wanted {
+            kind: *kind,
+            file,
+            data: Vec::new(),
+            is_in_parts: false,
+        });
+        if self.wanted.len() == 1 {
+            self.ask()?;
+        }
+        Ok(())
+    }
+
+    /// Ask for the first one that is wanted. The others have to wait, as they may be the same.
+    fn ask(&mut self) -> Result {
+        if let Some(wanted) = self.wanted.front() {
+            let (selection, place) = (self.atoms.XdndSelection, self.atoms.BYO_DROP);
+            self.x11.delete_property(self.window, place)?;
+            self.x11
+                .convert_selection(self.window, selection, wanted.kind, place, self.time)?;
+            self.x11.flush()?;
+        }
+        Ok(())
+    }
+
+    fn next(&mut self) -> Result {
+        if let Some(wanted) = self.wanted.pop_front() {
+            write_all(wanted.file, wanted.data);
+        }
+        self.ask()
+    }
+
+    /// The X11 app has answered.
+    pub fn got(&mut self, event: SelectionNotifyEvent) -> Result {
+        let is_ours = event.selection == self.atoms.XdndSelection;
+        if !is_ours || self.wanted.front().is_none_or(|w| w.kind != event.target) {
+            return Ok(());
+        }
+        if event.property == 0 {
+            return self.next();
+        }
+        let (data, kind) = self.take()?;
+        let is_in_parts = kind == self.atoms.INCR;
+        if let Some(wanted) = self.wanted.front_mut() {
+            wanted.is_in_parts = is_in_parts;
+            if !is_in_parts {
+                wanted.data = data;
+                return self.next();
+            }
+        }
+        Ok(())
+    }
+
+    /// There is another part.
+    pub fn property_changed(&mut self, event: &PropertyNotifyEvent) -> Result {
+        // It is 1 if it was deleted.
+        let is_new = event.atom == self.atoms.BYO_DROP && u8::from(event.state) == 0;
+        if !is_new || self.wanted.front().is_none_or(|w| !w.is_in_parts) {
+            return Ok(());
+        }
+        let (data, _) = self.take()?;
+        let is_last = data.is_empty();
+        if let Some(wanted) = self.wanted.front_mut() {
+            wanted.data.extend(data);
+            if is_last || wanted.data.len() > MAX_SIZE {
+                return self.next();
+            }
+        }
+        Ok(())
+    }
+
+    fn take(&self) -> Result<(Vec<u8>, u32)> {
+        let place = self.atoms.BYO_DROP;
+        let most = MAX_SIZE as u32 / 4;
+        let reply = self
+            .x11
+            .get_property(true, self.window, place, AtomEnum::ANY, 0, most)?
+            .reply()?;
+        Ok((reply.value, reply.type_))
+    }
+}
+
+/// Show a client what is over it.
+fn enter(
+    display: &DisplayHandle,
+    surface: &WlSurface,
+    at: Point<f64, Logical>,
+    kinds: &[String],
+) -> Vec<(WlDataDevice, WlDataOffer)> {
+    let Some(client) = surface.client() else {
+        return Vec::new();
+    };
+    // Smithay knows them, but doesn't tell.
+    let mut ids = Vec::new();
+    let backend = display.backend_handle();
+    let _ = backend.with_all_objects_for(client.id(), |id| {
+        if id.interface().name == WlDataDevice::interface().name {
+            ids.push(id);
+        }
+    });
+    let devices = ids.into_iter();
+    let devices = devices.filter_map(|id| WlDataDevice::from_id(display, id).ok());
+    let kinds = with_text_names(kinds);
+    devices
+        .filter_map(|device| {
+            let version = device.version();
+            let offer =
+                client.create_resource::<WlDataOffer, Offer, State>(display, version, Offer);
+            let offer = offer.ok()?;
+            device.data_offer(&offer);
+            for kind in &kinds {
+                offer.offer(kind.clone());
+            }
+            if version >= 3 {
+                offer.source_actions(DndAction::Copy);
+            }
+            let serial = SERIAL_COUNTER.next_serial().into();
+            device.enter(serial, surface, at.x, at.y, Some(&offer));
+            Some((device, offer))
+        })
+        .collect()
+}
+
+/// Marks the offers that aren't Smithay's.
+pub struct Offer;
+
+impl Dispatch<WlDataOffer, Offer> for State {
+    fn request(
+        state: &mut Self,
+        _: &Client,
+        offer: &WlDataOffer,
+        request: wl_data_offer::Request,
+        _: &Offer,
+        _: &DisplayHandle,
+        _: &mut DataInit<'_, Self>,
+    ) {
+        use wl_data_offer::Request::*;
+        let Some(xdnd) = &mut state.x11.xdnd else {
+            return;
+        };
+        let result = match request {
+            Accept { mime_type, .. } => xdnd.accept(offer, mime_type.is_some()),
+            Receive { mime_type, fd } => xdnd.receive(offer, &mime_type, fd),
+            SetActions { dnd_actions, .. } => {
+                let can_copy = dnd_actions
+                    .into_result()
+                    .is_ok_and(|a| a.contains(DndAction::Copy));
+                offer.action(match can_copy {
+                    true => DndAction::Copy,
+                    false => DndAction::None,
+                });
+                Ok(())
+            }
+            Finish | Destroy => xdnd.done(offer),
+            _ => Ok(()),
+        };
+        if let Err(e) = result {
+            tracing::debug!("can't drag from an X11 app: {e}");
+        }
+    }
+
+    fn destroyed(
+        state: &mut Self,
+        _: smithay::reexports::wayland_server::backend::ClientId,
+        offer: &WlDataOffer,
+        _: &Offer,
+    ) {
+        if let Some(xdnd) = &mut state.x11.xdnd {
+            let _ = xdnd.done(offer);
+        }
+    }
+}
+
+impl State {
+    /// Something from an X11 app is being dragged.
+    pub fn drag_from_x11(&mut self, who: usize, at: Point<f64, Logical>) {
+        let incoming = self.x11.xdnd.as_ref().and_then(|x| x.incoming.as_ref());
+        if incoming.is_none_or(|i| i.who != who) {
+            return;
+        }
+        // The picture of what is being dragged is probably there, too.
+        let below = self.surface_below(at, |r| !r.is_x11() || r.kind() != "view");
+        let below = below.filter(|(.., id)| self.roots.iter().any(|r| r.id == *id && !r.is_x11()));
+        let below = below.map(|(surface, origin, _)| (surface, at - origin));
+        if let Some(xdnd) = &mut self.x11.xdnd
+            && let Err(e) = xdnd.move_incoming(below)
+        {
+            tracing::debug!("can't drag from an X11 app: {e}");
+        }
+    }
+
+    /// Who is holding a button that they pressed in an X11 app.
+    pub fn who_drags_x11(&self) -> Option<usize> {
+        self.people.iter().position(|p| {
+            let hover = p.hover.as_ref();
+            !p.buttons.is_empty()
+                && hover.is_some_and(|id| self.roots.iter().any(|r| r.id == *id && r.is_x11()))
+        })
+    }
+}

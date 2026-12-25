@@ -1,7 +1,6 @@
 //! Dragging something from a Wayland app to one of X11, with
 //! [XDND](https://freedesktop.org/wiki/Specifications/XDND/).
-//!
-//! X11 apps can't be the source yet: they don't see windows that aren't of X11.
+//! The other direction is in `from_x11.rs`.
 
 use std::collections::{HashMap, HashSet};
 use std::io::{self, Read as _};
@@ -10,13 +9,14 @@ use std::os::fd::{AsFd as _, OwnedFd};
 use smithay::reexports::calloop::generic::Generic;
 use smithay::reexports::calloop::{Interest, Mode, PostAction};
 use smithay::reexports::rustix::pipe;
-use smithay::reexports::wayland_server::Resource as _;
 use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
 use smithay::reexports::wayland_server::protocol::wl_data_source::WlDataSource;
+use smithay::reexports::wayland_server::{DisplayHandle, Resource as _};
 use smithay::wayland::selection::data_device::with_source_metadata;
 use x11rb::connection::{Connection as _, RequestConnection as _};
-use x11rb::errors::ConnectionError;
+use x11rb::errors::{ConnectionError, ReplyError};
 use x11rb::protocol::Event;
+use x11rb::protocol::xfixes::{ConnectionExt as _, SelectionEventMask};
 use x11rb::protocol::xproto::{
     AtomEnum, ClientMessageEvent, ConnectionExt as _, CreateWindowAux, EventMask, PropMode,
     SELECTION_NOTIFY_EVENT, SelectionNotifyEvent, SelectionRequestEvent, WindowClass,
@@ -25,6 +25,7 @@ use x11rb::rust_connection::RustConnection;
 use x11rb::wrapper::ConnectionExt as _;
 
 use crate::clipboard::{best_kind, with_text_names};
+use crate::from_x11::{Incoming, Queue};
 use crate::root::Role;
 use crate::state::State;
 
@@ -32,10 +33,10 @@ use crate::state::State;
 const VERSION: u32 = 5;
 
 /// More than this isn't read from an app.
-const MAX_SIZE: usize = 64 << 20;
+pub const MAX_SIZE: usize = 64 << 20;
 
 x11rb::atom_manager! {
-    Atoms: AtomsCookie {
+    pub Atoms: AtomsCookie {
         TARGETS,
         XdndAware,
         XdndSelection,
@@ -47,17 +48,24 @@ x11rb::atom_manager! {
         XdndDrop,
         XdndFinished,
         XdndActionCopy,
+        INCR,
+        BYO_DROP,
     }
 }
 
 pub struct Xdnd {
-    x11: RustConnection,
-    atoms: Atoms,
-    /// It is never shown. Apps think that they get everything from it.
-    window: u32,
+    pub x11: RustConnection,
+    pub atoms: Atoms,
+    /// Nobody sees it. Apps think that they get everything from it.
+    pub window: u32,
     drag: Option<Drag>,
     /// To tell drags apart.
     count: u32,
+    pub incoming: Option<Incoming>,
+    /// What Wayland apps want from an X11 app.
+    pub wanted: Queue,
+    /// When that was dropped, or 0 for now.
+    pub time: u32,
 }
 
 /// Something that a Wayland app lets someone drag.
@@ -95,14 +103,27 @@ impl Xdnd {
         let window = x11.generate_id()?;
         let root = x11.setup().roots[screen].root;
         let (class, none) = (WindowClass::INPUT_ONLY, CreateWindowAux::new());
+        let none = none
+            .override_redirect(1)
+            .event_mask(EventMask::PROPERTY_CHANGE);
         x11.create_window(0, window, root, -1, -1, 1, 1, 0, class, 0, &none)?
             .check()?;
+        let (aware, kind) = (atoms.XdndAware, AtomEnum::ATOM);
+        x11.change_property32(PropMode::REPLACE, window, aware, kind, &[VERSION])?;
+        // To know when someone starts to drag something.
+        x11.xfixes_query_version(5, 0)?.reply()?;
+        let owner = SelectionEventMask::SET_SELECTION_OWNER;
+        x11.xfixes_select_selection_input(window, atoms.XdndSelection, owner)?;
+        x11.flush()?;
         Ok(Self {
             x11,
             atoms,
             window,
             drag: None,
             count: 0,
+            incoming: None,
+            wanted: Queue::new(),
+            time: 0,
         })
     }
 
@@ -135,7 +156,7 @@ impl Xdnd {
         Ok(())
     }
 
-    fn send(&self, window: u32, kind: u32, data: [u32; 5]) -> Result<(), ConnectionError> {
+    pub fn send(&self, window: u32, kind: u32, data: [u32; 5]) -> Result<(), ConnectionError> {
         let message = ClientMessageEvent::new(32, window, kind, data);
         self.x11
             .send_event(false, window, EventMask::NO_EVENT, message)?;
@@ -299,13 +320,32 @@ impl Xdnd {
         Ok(())
     }
 
-    /// Handle what has come from X11. Returns what has to be read.
-    pub fn events(&mut self) -> Result<Vec<Wanted>, ConnectionError> {
+    /// Handle what has come from X11. Returns what has to be read. `who` may have started to
+    /// drag something in an X11 app.
+    pub fn events(
+        &mut self,
+        display: &DisplayHandle,
+        who: Option<usize>,
+    ) -> Result<Vec<Wanted>, ConnectionError> {
         let mut wanted = Vec::new();
         while let Some(event) = self.x11.poll_for_event()? {
             match event {
                 Event::ClientMessage(message) => {
                     let data = message.data.as_data32();
+                    let kind = message.type_;
+                    let result = if kind == self.atoms.XdndEnter {
+                        self.entered(data)
+                    } else if kind == self.atoms.XdndPosition {
+                        self.moved(display, data)
+                    } else if kind == self.atoms.XdndDrop {
+                        self.dropped(data[0], data[2])
+                    } else {
+                        if kind == self.atoms.XdndLeave {
+                            self.left(data[0]);
+                        }
+                        Ok(())
+                    };
+                    check(result)?;
                     let target = self.drag.as_ref().and_then(|d| d.target.as_ref());
                     if message.format != 32 || target.is_none_or(|t| t.window != data[0]) {
                         continue;
@@ -319,6 +359,14 @@ impl Xdnd {
                 Event::SelectionRequest(request) => {
                     wanted.extend(self.requested(request)?);
                 }
+                Event::SelectionNotify(event) => check(self.got(event))?,
+                Event::PropertyNotify(event) => check(self.property_changed(&event))?,
+                Event::XfixesSelectionNotify(event) => match who {
+                    Some(who) if event.owner != 0 && event.owner != self.window => {
+                        check(self.begin(who))?;
+                    }
+                    _ => {}
+                },
                 _ => {}
             }
         }
@@ -420,6 +468,18 @@ impl Xdnd {
     }
 }
 
+/// Only a broken connection is bad. Windows can be gone at any time.
+fn check(result: Result<(), ReplyError>) -> Result<(), ConnectionError> {
+    match result {
+        Err(ReplyError::ConnectionError(e)) => Err(e),
+        Err(e) => {
+            tracing::debug!("can't drag from an X11 app: {e}");
+            Ok(())
+        }
+        Ok(()) => Ok(()),
+    }
+}
+
 impl State {
     /// Something is being dragged over the surface of a window or popup.
     pub fn drag_over_x11(&mut self, who: usize, over: Option<&str>) {
@@ -443,7 +503,9 @@ impl State {
     }
 
     pub fn update_xdnd(&mut self) {
-        let result = self.x11.xdnd.as_mut().map(Xdnd::events);
+        let who = self.who_drags_x11();
+        let display = &self.display;
+        let result = self.x11.xdnd.as_mut().map(|x| x.events(display, who));
         self.load_dragged(result);
     }
 

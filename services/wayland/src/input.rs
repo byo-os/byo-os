@@ -84,7 +84,7 @@ pub struct Person {
     pub hover: Option<String>,
     /// The window that their pointer is locked in.
     pub locked: Option<String>,
-    buttons: Vec<u32>,
+    pub buttons: Vec<u32>,
     pub last: Point<f64, Logical>,
     pub last_on_body: Point<f64, Logical>,
     pub drag: Option<Drag>,
@@ -133,7 +133,7 @@ impl From<bool> for Answer {
     }
 }
 
-fn millis() -> u32 {
+pub fn millis() -> u32 {
     now().as_millis() as u32
 }
 
@@ -378,6 +378,8 @@ impl State {
             self.drag_over_x11(who, over.as_deref());
         }
 
+        self.drag_from_x11(who, at);
+
         let button = prop(props, "button").and_then(button_code);
         let mut answer = Answer::from(has_focus || !self.people[who].buttons.is_empty());
         match (kind, button) {
@@ -387,6 +389,10 @@ impl State {
                 answer.handled = true;
             }
             (EventKind::PointerDown, Some(button)) if has_focus => {
+                if let Some(xdnd) = &mut self.x11.xdnd {
+                    // The last one should have ended when the button was released.
+                    let _ = xdnd.end_incoming();
+                }
                 self.people[who].buttons.push(button);
                 self.button(&pointer, button, ButtonState::Pressed);
                 answer.capture = true;

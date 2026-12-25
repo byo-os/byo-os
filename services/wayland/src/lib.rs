@@ -12,6 +12,7 @@ mod color;
 mod content;
 mod dmabuf;
 mod drag;
+mod from_x11;
 mod handlers;
 mod input;
 mod keys;

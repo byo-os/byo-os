@@ -90,7 +90,7 @@ pub fn with_text_names(kinds: &[String]) -> Vec<String> {
 }
 
 /// Write it all, without anything else having to wait for whoever reads it.
-fn write_all(fd: OwnedFd, data: Vec<u8>) {
+pub fn write_all(fd: OwnedFd, data: Vec<u8>) {
     std::thread::spawn(move || {
         let flags = fs::fcntl_getfl(&fd).unwrap_or(fs::OFlags::empty());
         let _ = fs::fcntl_setfl(&fd, flags - fs::OFlags::NONBLOCK);

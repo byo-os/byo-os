@@ -57,12 +57,12 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `sandbox.rs`: apps that may do less, such as those of Flatpak
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `lock.rs`, `clipboard.rs`, `xwayland.rs`
-- `xdnd.rs`: dragging from Wayland to X11 apps
+- `xdnd.rs` and `from_x11.rs`: dragging between Wayland and X11 apps
 - `x11.rs`: what Smithay's window manager for X11 leaves out
 
 ## What is missing
 
-- Dragging from X11 apps to those of Wayland, and to or from those of BYO/OS
+- Dragging to or from the apps of BYO/OS
 - Touch and tablets, as the compositor doesn't have them
 - More than one screen
 - The mouse pointer in recordings
