@@ -11,10 +11,12 @@ use std::time::Duration;
 use byo::Prop;
 use smithay::delegate_xwayland_shell;
 use smithay::input::pointer::CursorImageStatus;
+use smithay::reexports::calloop::generic::Generic;
 use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
+use smithay::reexports::calloop::{Interest, Mode, PostAction};
 use smithay::reexports::wayland_server::Client;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
-use smithay::utils::{Logical, Rectangle};
+use smithay::utils::{Logical, Point, Rectangle, Size};
 use smithay::wayland::selection::SelectionTarget;
 use smithay::wayland::xwayland_shell::{XWaylandShellHandler, XWaylandShellState};
 use smithay::xwayland::xwm::{Reorder, ResizeEdge, WmWindowProperty, WmWindowType, XwmId};
@@ -26,6 +28,9 @@ use crate::x11::Connection;
 
 /// How long to wait before XWayland is started again.
 const RESTART: Duration = Duration::from_secs(1);
+
+/// How long a window can take to draw itself in a new size.
+const DRAWING: Duration = Duration::from_millis(500);
 
 /// Dots per inch at a scale of 1.
 const DPI: f64 = 96.0;
@@ -131,6 +136,7 @@ impl State {
         self.x11.extra = Connection::new(number)
             .inspect_err(|e| tracing::warn!("can't connect to Xwayland: {e}"))
             .ok();
+        self.listen_x11();
         tracing::info!("X11 apps can use DISPLAY=:{number}");
         self.scale_x11();
         self.share_clipboard_with_x11();
@@ -204,7 +210,99 @@ impl State {
         self.refresh(&id);
     }
 
+    /// Find out when windows have drawn themselves in a new size.
+    fn listen_x11(&mut self) {
+        let fd = self.x11.extra.as_ref().and_then(|x| x.fd().ok());
+        let Some(fd) = fd else {
+            return;
+        };
+        // What there is to read is read after each turn of the loop.
+        let source = Generic::new(fd, Interest::READ, Mode::Level);
+        let result = self.handle.insert_source(source, |_, _, state| {
+            Ok(match state.x11.extra {
+                Some(_) => PostAction::Continue,
+                None => PostAction::Remove,
+            })
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't listen to Xwayland: {e}");
+        }
+    }
+
+    pub fn update_x11_sizes(&mut self) {
+        let Some(extra) = &mut self.x11.extra else {
+            return;
+        };
+        let drawn = extra.drawn().unwrap_or_else(|_| {
+            // Xwayland has ended.
+            self.x11.extra = None;
+            Vec::new()
+        });
+        for id in drawn {
+            let mut windows = self.roots.iter().filter_map(|r| match &r.role {
+                Role::X11(window) => Some((window.clone(), r.at.to_i32_round())),
+                _ => None,
+            });
+            let Some((window, at)) = windows.find(|(w, _)| w.window_id() == id) else {
+                continue;
+            };
+            let next = self.x11.extra.as_mut().and_then(|x| x.finish(&window));
+            if next.is_some() {
+                self.configure_x11(&window, at, next);
+            }
+        }
+    }
+
+    pub fn configure_x11(
+        &mut self,
+        window: &X11Surface,
+        at: Point<i32, Logical>,
+        size: Option<Size<i32, Logical>>,
+    ) {
+        let old = window.geometry();
+        let mut new = Rectangle::new(at, size.unwrap_or(old.size));
+        if let Some(extra) = &mut self.x11.extra {
+            if extra.resize_later(window, size) {
+                new.size = old.size;
+            } else if new.size != old.size {
+                match extra.resizing(window) {
+                    Ok(Some(value)) => self.wait_for_x11(window.clone(), value),
+                    Ok(None) => {}
+                    Err(e) => {
+                        tracing::debug!("can't resize an X11 window smoothly: {e}");
+                        extra.finish(window);
+                        extra.forget(window);
+                    }
+                }
+            }
+        }
+        if new != old
+            && let Err(e) = window.configure(new)
+        {
+            tracing::warn!("can't configure an X11 window: {e}");
+        }
+    }
+
+    /// Show a window anyway if it doesn't tell that it has drawn itself.
+    fn wait_for_x11(&mut self, window: X11Surface, value: u32) {
+        let timer = Timer::from_duration(DRAWING);
+        let result = self.handle.insert_source(timer, move |_, _, state| {
+            let extra = state.x11.extra.as_mut();
+            if let Some(size) = extra.and_then(|x| x.give_up(&window, value)) {
+                let at = window.geometry().loc;
+                state.configure_x11(&window, at, Some(size));
+            }
+            TimeoutAction::Drop
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't wait for an X11 window: {e}");
+        }
+    }
+
     fn remove_x11(&mut self, window: &X11Surface) {
+        if let Some(extra) = &mut self.x11.extra {
+            extra.forget(window);
+        }
         if let Some(id) = self.x11_root(window)
             && let Some(surface) = self.root(&id).map(|r| r.surface.clone())
         {
@@ -419,6 +517,7 @@ impl XwmHandler for State {
     fn disconnected(&mut self, _: XwmId) {
         tracing::warn!("Xwayland has ended");
         self.x11.wm = None;
+        self.x11.extra = None;
         self.x11.client = None;
         for person in &mut self.people {
             person.set_cursor(CursorImageStatus::default_named());

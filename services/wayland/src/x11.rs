@@ -1,21 +1,195 @@
 //! What Smithay's window manager leaves out, over a connection of our own.
 
+use std::collections::HashMap;
+use std::io;
+use std::os::fd::{AsFd as _, OwnedFd};
+
+use smithay::utils::{Logical, Size};
 use smithay::xwayland::X11Surface;
 use x11rb::connection::Connection as _;
-use x11rb::errors::ReplyError;
-use x11rb::protocol::xproto::{AtomEnum, ChangeWindowAttributesAux, ConnectionExt as _, Gravity};
+use x11rb::errors::{ConnectionError, ReplyError, ReplyOrIdError};
+use x11rb::protocol::Event;
+use x11rb::protocol::sync::{ConnectionExt as _, CreateAlarmAux, Int64, TESTTYPE, VALUETYPE};
+use x11rb::protocol::xproto::{
+    AtomEnum, ChangeWindowAttributesAux, ClientMessageEvent, ConnectionExt as _, EventMask,
+    Gravity, PropMode,
+};
 use x11rb::rust_connection::RustConnection;
+use x11rb::wrapper::ConnectionExt as _;
+
+x11rb::atom_manager! {
+    Atoms: AtomsCookie {
+        COMPOUND_TEXT,
+        WM_PROTOCOLS,
+        _NET_WM_SYNC_REQUEST,
+        _NET_WM_SYNC_REQUEST_COUNTER,
+        _XWAYLAND_ALLOW_COMMITS,
+    }
+}
 
 pub struct Connection {
     x11: RustConnection,
-    compound_text: u32,
+    atoms: Atoms,
+    /// By the ID of the window. There is `None` for those that can't do it.
+    resizes: HashMap<u32, Option<Resize>>,
+}
+
+/// A window that tells when it has drawn itself in its new size. Xwayland doesn't show it
+/// until then, because what is new would be black.
+struct Resize {
+    alarm: u32,
+    /// What its counter will be after the last request.
+    value: u32,
+    is_waiting: bool,
+    /// The size that it should get after that.
+    next: Option<Size<i32, Logical>>,
 }
 
 impl Connection {
     pub fn new(display: u32) -> Result<Self, Box<dyn std::error::Error>> {
         let (x11, _) = RustConnection::connect(Some(&format!(":{display}")))?;
-        let compound_text = x11.intern_atom(false, b"COMPOUND_TEXT")?.reply()?.atom;
-        Ok(Self { x11, compound_text })
+        let atoms = Atoms::new(&x11)?.reply()?;
+        // The server wants to know the version before anything else.
+        x11.sync_initialize(3, 1)?.reply()?;
+        Ok(Self {
+            x11,
+            atoms,
+            resizes: HashMap::new(),
+        })
+    }
+
+    /// Becomes readable when there may be something for [`Self::drawn`].
+    pub fn fd(&self) -> io::Result<OwnedFd> {
+        self.x11.stream().as_fd().try_clone_to_owned()
+    }
+
+    fn supports_sync(&self, window: u32) -> Result<Option<Resize>, ReplyOrIdError> {
+        let property = |name, kind| self.x11.get_property(false, window, name, kind, 0, 64);
+        let protocols = property(self.atoms.WM_PROTOCOLS, AtomEnum::ATOM)?;
+        let counter = property(self.atoms._NET_WM_SYNC_REQUEST_COUNTER, AtomEnum::CARDINAL)?;
+        let (protocols, counter) = (protocols.reply()?, counter.reply()?);
+        let mut protocols = protocols.value32().into_iter().flatten();
+        let counter = counter.value32().and_then(|mut v| v.next());
+        let has_it = protocols.any(|p| p == self.atoms._NET_WM_SYNC_REQUEST);
+        let Some(counter) = counter.filter(|_| has_it) else {
+            return Ok(None);
+        };
+        self.x11
+            .sync_set_counter(counter, Int64 { hi: 0, lo: 0 })?
+            .check()?;
+        let alarm = self.x11.generate_id()?;
+        // It goes off for each number.
+        let one = Int64 { hi: 0, lo: 1 };
+        let when = CreateAlarmAux::new()
+            .counter(counter)
+            .value_type(VALUETYPE::ABSOLUTE)
+            .value(one)
+            .test_type(TESTTYPE::POSITIVE_COMPARISON)
+            .delta(one)
+            .events(1);
+        self.x11.sync_create_alarm(alarm, &when)?.check()?;
+        Ok(Some(Resize {
+            alarm,
+            value: 0,
+            is_waiting: false,
+            next: None,
+        }))
+    }
+
+    /// Whether a window is still busy with its last size. It gets this one later.
+    pub fn resize_later(&mut self, window: &X11Surface, size: Option<Size<i32, Logical>>) -> bool {
+        match self.resizes.get_mut(&window.window_id()) {
+            Some(Some(resize)) if resize.is_waiting => {
+                resize.next = size.or(resize.next);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    /// A window is about to get another size. If it can tell when it has drawn that,
+    /// returns a number for [`Self::give_up`].
+    pub fn resizing(&mut self, window: &X11Surface) -> Result<Option<u32>, ReplyOrIdError> {
+        let id = window.window_id();
+        if !self.resizes.contains_key(&id) {
+            let resize = self.supports_sync(id)?;
+            self.resizes.insert(id, resize);
+        }
+        let Some(Some(resize)) = self.resizes.get_mut(&id) else {
+            return Ok(None);
+        };
+        resize.value += 1;
+        resize.is_waiting = true;
+        let value = resize.value;
+        self.allow_commits(window, false)?;
+        let data = [self.atoms._NET_WM_SYNC_REQUEST, 0, value, 0, 0];
+        let message = ClientMessageEvent::new(32, id, self.atoms.WM_PROTOCOLS, data);
+        // It has to be there before the new size, which comes over another connection.
+        self.x11
+            .send_event(false, id, EventMask::NO_EVENT, message)?
+            .check()?;
+        Ok(Some(value))
+    }
+
+    fn allow_commits(&self, window: &X11Surface, allowed: bool) -> Result<(), ConnectionError> {
+        // The window manager puts windows in others.
+        let window = window
+            .mapped_window_id()
+            .unwrap_or_else(|| window.window_id());
+        let (property, kind) = (self.atoms._XWAYLAND_ALLOW_COMMITS, AtomEnum::CARDINAL);
+        let value = [u32::from(allowed)];
+        self.x11
+            .change_property32(PropMode::REPLACE, window, property, kind, &value)?;
+        self.x11.flush()
+    }
+
+    /// The windows that have drawn themselves in their new size since the last time.
+    pub fn drawn(&mut self) -> Result<Vec<u32>, ConnectionError> {
+        let mut drawn = Vec::new();
+        while let Some(event) = self.x11.poll_for_event()? {
+            let Event::SyncAlarmNotify(event) = event else {
+                continue;
+            };
+            let is_it =
+                |r: &&mut Resize| r.alarm == event.alarm && event.counter_value.lo >= r.value;
+            let mut resizes = self.resizes.iter_mut();
+            let resize = resizes.find_map(|(id, r)| Some((id, r.as_mut().filter(is_it)?)));
+            if let Some((id, resize)) = resize
+                && std::mem::take(&mut resize.is_waiting)
+            {
+                drawn.push(*id);
+            }
+        }
+        Ok(drawn)
+    }
+
+    /// Show the window in its new size. Returns the one that it should get next.
+    pub fn finish(&mut self, window: &X11Surface) -> Option<Size<i32, Logical>> {
+        if let Err(e) = self.allow_commits(window, true) {
+            tracing::warn!("can't show an X11 window: {e}");
+        }
+        let resize = self.resizes.get_mut(&window.window_id())?;
+        resize.as_mut()?.next.take()
+    }
+
+    /// Don't wait for a window any longer, if it is still about this number, and never again.
+    pub fn give_up(&mut self, window: &X11Surface, value: u32) -> Option<Size<i32, Logical>> {
+        let slot = self.resizes.get(&window.window_id())?.as_ref()?;
+        if !slot.is_waiting || slot.value != value {
+            return None;
+        }
+        let next = self.finish(window);
+        self.forget(window);
+        self.resizes.insert(window.window_id(), None);
+        next
+    }
+
+    /// The window is gone.
+    pub fn forget(&mut self, window: &X11Surface) {
+        if let Some(Some(resize)) = self.resizes.remove(&window.window_id()) {
+            let _ = self.x11.sync_destroy_alarm(resize.alarm);
+            let _ = self.x11.flush();
+        }
     }
 
     /// Prepare a window for getting a frame. LibreOffice wants its own to stay where they are
@@ -37,7 +211,7 @@ impl Connection {
             .x11
             .get_property(false, id, name, AtomEnum::ANY, 0, 2048);
         let title = title.ok()?.reply().ok()?;
-        (title.type_ == self.compound_text).then(|| compound_text(&title.value))
+        (title.type_ == self.atoms.COMPOUND_TEXT).then(|| compound_text(&title.value))
     }
 }
 

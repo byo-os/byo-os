@@ -248,6 +248,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     events.run(None, &mut state, |state| {
         state.update_locks();
         state.update_taskbars();
+        state.update_x11_sizes();
         state.flush_x11();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");

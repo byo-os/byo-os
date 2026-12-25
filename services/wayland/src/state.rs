@@ -392,16 +392,10 @@ impl State {
             Role::X11(window) => {
                 let window = window.clone();
                 let at = root.at.to_i32_round();
-                let old = window.geometry();
-                let new = Rectangle::new(at, size.unwrap_or(old.size));
                 let _ = window.set_activated(is_active);
                 let _ = window.set_maximized(mode == "maximized");
                 let _ = window.set_fullscreen(mode == "fullscreen");
-                if new != old
-                    && let Err(e) = window.configure(new)
-                {
-                    tracing::warn!("can't configure an X11 window: {e}");
-                }
+                self.configure_x11(&window, at, size);
             }
             Role::Popup(_) | Role::Layer(_) => {}
         }
