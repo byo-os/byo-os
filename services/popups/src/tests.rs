@@ -100,13 +100,38 @@ fn submenus_wait_for_the_pointer() {
     t.send("!pointerenter 0 p1-l0-i3");
     assert_eq!(t.at(), [Some(3), None]);
     t.send(".measure 0 x=100 y=300 width=190 height=28 !resize 0 p1-l1 width=150 height=40");
+    // It is at 291, 295.
+    let go = |t: &mut Test<_>, x: i32, y: i32, more: &str| {
+        t.now += Duration::from_millis(50);
+        t.send(&format!("{more} client-x={x} client-y={y}"));
+    };
+    let at = |t: &Test<_>| t.popups.popups[0].levels[0].current;
+    go(&mut t, 200, 310, "!pointermove 0 p1-l0");
     // On the way to it
-    t.send("!pointerleave 0 p1-l0-i3 !pointerenter 0 p1-l0-i4 !pointerleave 0 p1-l0-i4");
-    t.send("!pointerenter 0 p1-l1-i0");
-    t.popups.wait(t.now + PATIENCE);
+    t.send("!pointerleave 0 p1-l0-i3");
+    go(&mut t, 230, 328, "!pointerenter 0 p1-l0-i4");
+    for i in 0..10 {
+        go(&mut t, 232 + i, 328, "!pointermove 0 p1-l0");
+        t.popups.wait(t.now);
+    }
+    assert_eq!(at(&t), Some(3));
+    t.send("!pointerleave 0 p1-l0-i4 !pointerenter 0 p1-l1-i0");
     assert_eq!(t.at(), [Some(3), Some(0)]);
-    t.send("!pointerleave 0 p1-l1-i0 !pointerenter 0 p1-l0-i4");
+    // They stopped on the way.
+    t.send("!pointerleave 0 p1-l1-i0");
+    t.now += Duration::from_secs(1);
+    go(&mut t, 200, 310, "!pointermove 0 p1-l0");
+    go(&mut t, 200, 310, "!pointermove 0 p1-l0");
+    go(&mut t, 230, 325, "!pointerenter 0 p1-l0-i4");
+    assert_eq!(at(&t), Some(3));
     t.popups.wait(t.now + PATIENCE);
+    assert_eq!(t.at(), [Some(4)]);
+    // Straight down, nobody has to wait.
+    t.send("!pointerenter 0 p1-l0-i3");
+    t.send(".measure 1 x=100 y=300 width=190 height=28");
+    t.now += Duration::from_secs(1);
+    go(&mut t, 200, 310, "!pointermove 0 p1-l0");
+    go(&mut t, 200, 335, "!pointerenter 0 p1-l0-i4");
     assert_eq!(t.at(), [Some(4)]);
     // A click doesn't wait.
     t.send("!click 0 p1-l0-i3 !click 0 p1-l1-i0");
@@ -125,4 +150,45 @@ fn the_menu_of_someone_else() {
     has(&t.send("!click 0 p1-l0-i0"), "!activate 0 b:i");
     t.send("+popup a:p menu=b:m at=gone");
     has(&t.send(".measure 1 error=not-found"), "!close 1 a:p");
+}
+
+#[test]
+fn menu_bars() {
+    let mut t = start();
+    t.send("+menu b:m { +menu-item b:f label=File { +menu-item b:n label=New } }");
+    let out = t.send("+popup a:p menu=b:f at=x bar=\"x y z\"");
+    has(&out, "?measure 0 a:x");
+    has(&out, "?measure 3 a:z");
+    has(&out, "!open-menu 0 b:f");
+    t.send(".measure 0 x=0 y=0 width=40 height=30 .measure 1 x=0 y=0 width=40 height=30");
+    t.send(".measure 2 x=40 y=0 width=40 height=30 .measure 3 error=not-found");
+    let out = t.send("!pointermove 0 p1 client-x=20 client-y=9");
+    assert!(!out.contains("!switch"), "{out}");
+    let out = t.send("!pointermove 0 p1 client-x=50 client-y=9");
+    has(&out, "!switch 0 a:p to=a:y");
+    let out = t.send("!pointermove 0 p1 client-x=51 client-y=9");
+    assert!(!out.contains("!switch"), "{out}");
+    has(&t.key("ArrowRight"), "!switch 1 a:p to=a:z");
+    has(&t.key("ArrowRight"), "!switch 2 a:p to=a:x");
+    has(&t.key("ArrowLeft"), "!switch 3 a:p to=a:z");
+    // An owner who doesn't answer can still get rid of it.
+    has(&t.key("Escape"), "!close 0 a:p");
+}
+
+#[test]
+fn lines_need_something_between_them() {
+    let mut t = start();
+    let line = |id: &str| format!("+menu-item b:{id} type=separator");
+    let [a, b, c, d] = ["al", "bl", "cl", "dl"].map(line);
+    t.send(&format!(
+        "+popup b:p x=1 y=1 {{ {a} +menu-item b:x label=X {b} {c} +menu-item b:y label=Y {d} }}"
+    ));
+    let popup = &t.popups.popups[0];
+    let ids: Vec<_> = t
+        .popups
+        .items(&popup.levels[0])
+        .iter()
+        .map(|i| i.id.clone())
+        .collect();
+    assert_eq!(ids, ["b:x", "b:bl", "b:y"]);
 }

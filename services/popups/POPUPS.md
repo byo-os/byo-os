@@ -20,6 +20,7 @@ What had it before has it again then.
 | `x`, `y`      | Or a point of the screen, as in `client-x` and `client-y` of events |
 | `menu`        | A `menu` object with the items, if they aren't in the popup. It can belong to someone else, such as that of a [tray icon](../DESKTOP.md#tray-icons) |
 | `seat`        | Who it is for, from the event that it is the answer to             |
+| `bar`         | The titles of a menu bar that `at` is one of, see [below](#menu-bars) |
 | `min-width`   | In pixels. `match-width` makes it at least as wide as `at`          |
 
 The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
@@ -35,6 +36,23 @@ be undone.
 destroys it. To show it again, make it again with `+`.
 
 Arrow keys, Home, End, Enter and Escape work, as do first letters.
+
+To get to an open submenu, the pointer goes over other items, as few people go straight to the
+side first. That doesn't change anything as long as it moves inside the triangle between where it
+was and the two corners of the submenu on that side. If it leaves that, the item below it is
+the current one at once, and if it stops there, after 300 ms.
+
+## Menu bars
+
+```
++popup file-menu menu=file at=file-title bar="file-title edit-title view-title"
+!switch 0 file-menu to=edit-title seat=compositor:seat
+```
+
+When the pointer goes to another title, or someone presses the left or right arrow key where
+there is no submenu, the owner gets `!switch`. It then destroys the popup, and makes that of the
+other title. `menu` can be an item, too, whose submenu is shown. If it has the flag `submenu`, it
+gets `!open-menu` first.
 
 For a button that shows one of several values, the controls daemon has `select`:
 

@@ -47,7 +47,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
         let props = [
             val("class", class),
-            val("events", "pointerdown, keydown"),
+            val("events", "pointerdown, pointermove, keydown"),
             flag("focusable"),
             flag("focus-over"),
         ];
@@ -95,7 +95,8 @@ fn draw_level(
          flex-col p-1 rounded-xl bg-raised border border-line shadow-xl overflow-y-scroll {look}",
         least.max(140.0)
     );
-    let props = [val("class", class), val("events", "resize, pointerdown")];
+    let events = "resize, pointerdown, pointermove";
+    let props = [val("class", class), val("events", events)];
     page.put_with("view", &level_id(number, index), &props, |page| {
         let has_marks = items
             .iter()

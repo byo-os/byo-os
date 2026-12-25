@@ -8,6 +8,34 @@ pub struct Rect {
     pub h: f64,
 }
 
+pub type Point = (f64, f64);
+
+impl Rect {
+    pub fn has(&self, (x, y): Point) -> bool {
+        (self.x..self.x + self.w).contains(&x) && (self.y..self.y + self.h).contains(&y)
+    }
+}
+
+/// Nobody moves in a straight line.
+const SLACK: f64 = 12.0;
+
+/// Whether someone who moved from one point to another is on the way to an open submenu: the
+/// second one is in the triangle between the first and the side of the submenu that is closer.
+pub fn aims_at(from: Point, to: Point, menu: Rect) -> bool {
+    let side = match menu.x >= from.0 {
+        true => menu.x,
+        false => menu.x + menu.w,
+    };
+    let (all, done) = (side - from.0, to.0 - from.0);
+    // It has to get closer, too.
+    if all == 0.0 || done / all <= 0.0 || done / all > 1.0 {
+        return false;
+    }
+    let at = |corner: f64| from.1 + (corner - from.1) * done / all;
+    let slack = SLACK.min(done.abs());
+    (at(menu.y) - slack..=at(menu.y + menu.h) + slack).contains(&to.1)
+}
+
 /// How close to the edges of the screen it may be.
 pub const EDGE: f64 = 8.0;
 
@@ -54,6 +82,27 @@ pub fn beside(item: Rect, size: (f64, f64), screen: (f64, f64)) -> (f64, f64) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn on_the_way_to_a_submenu() {
+        let menu = Rect {
+            x: 300.0,
+            y: 100.0,
+            w: 200.0,
+            h: 300.0,
+        };
+        let from = (200.0, 110.0);
+        assert!(aims_at(from, (230.0, 150.0), menu));
+        assert!(aims_at(from, (205.0, 112.0), menu));
+        // Down, away, or too steep
+        assert!(!aims_at(from, (200.0, 140.0), menu));
+        assert!(!aims_at(from, (190.0, 140.0), menu));
+        assert!(!aims_at(from, (205.0, 160.0), menu));
+        // One to the left
+        let from = (600.0, 390.0);
+        assert!(aims_at(from, (560.0, 350.0), menu));
+        assert!(!aims_at(from, (620.0, 350.0), menu));
+    }
 
     #[test]
     fn menus_stay_on_the_screen() {
