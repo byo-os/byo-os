@@ -57,6 +57,7 @@ struct Wish {
     buffer: WlBuffer,
     area: Area,
     last: Last,
+    has_pointer: bool,
     /// It is only answered once something has changed.
     waits_for_change: bool,
 }
@@ -176,9 +177,9 @@ impl State {
 
     fn capture(&mut self, wish: Wish) {
         let seq = self.out.next("screenshot");
-        let none: [Prop; 0] = [];
+        let pointer = wish.has_pointer.then(|| Prop::flag("pointer"));
         self.out
-            .batch(|em| em.request("screenshot", seq, "screen", &none));
+            .batch(|em| em.request("screenshot", seq, "screen", pointer.as_slice()));
         self.captures.wishes.insert(seq, wish);
     }
 
@@ -248,6 +249,7 @@ fn fits(buffer: &WlBuffer, size: Size<i32, Physical>) -> bool {
 // -- wlr-screencopy --------------------------------------------------------------------
 
 pub struct WlrFrameData {
+    has_pointer: bool,
     area: Area,
     last: Last,
 }
@@ -281,10 +283,15 @@ impl Dispatch<WlrManager, Last> for State {
     ) {
         use zwlr_screencopy_manager_v1::Request;
         let screen = state.screen_area();
-        let (frame, area) = match request {
-            Request::CaptureOutput { frame, .. } => (frame, screen),
+        let (frame, area, overlay_cursor) = match request {
+            Request::CaptureOutput {
+                frame,
+                overlay_cursor,
+                ..
+            } => (frame, screen, overlay_cursor),
             Request::CaptureOutputRegion {
                 frame,
+                overlay_cursor,
                 x,
                 y,
                 width,
@@ -293,12 +300,18 @@ impl Dispatch<WlrManager, Last> for State {
             } => {
                 let area = Rectangle::<i32, Logical>::new((x, y).into(), (width, height).into());
                 let area = area.to_f64().to_physical(state.scale).to_i32_round();
-                (frame, area.intersection(screen).unwrap_or_default())
+                let area = area.intersection(screen).unwrap_or_default();
+                (frame, area, overlay_cursor)
             }
             _ => return,
         };
         let last = last.clone();
-        let frame = data_init.init(frame, WlrFrameData { area, last });
+        let data = WlrFrameData {
+            has_pointer: overlay_cursor != 0,
+            area,
+            last,
+        };
+        let frame = data_init.init(frame, data);
         if area.is_empty() {
             return frame.failed();
         }
@@ -340,6 +353,7 @@ impl Dispatch<WlrFrame, WlrFrameData> for State {
             buffer,
             area: data.area,
             last: data.last.clone(),
+            has_pointer: data.has_pointer,
             waits_for_change: has_damage,
         });
     }
@@ -414,6 +428,7 @@ impl GlobalDispatch<Manager, ()> for State {
 /// What belongs to a session.
 #[derive(Default)]
 pub struct SessionData {
+    has_pointer: bool,
     last: Last,
     /// There may only be one at a time.
     frame: Mutex<Option<ExtFrame>>,
@@ -429,15 +444,22 @@ impl Dispatch<Manager, ()> for State {
         _: &DisplayHandle,
         data_init: &mut DataInit<'_, Self>,
     ) {
-        use ext_image_copy_capture_manager_v1::Request;
+        use ext_image_copy_capture_manager_v1::{Options, Request};
         match request {
-            Request::CreateSession { session, .. } => {
-                let session = data_init.init(session, SessionData::default());
+            Request::CreateSession {
+                session, options, ..
+            } => {
+                let options = options.into_result().unwrap_or(Options::empty());
+                let data = SessionData {
+                    has_pointer: options.contains(Options::PaintCursors),
+                    ..Default::default()
+                };
+                let session = data_init.init(session, data);
                 send_size(&session, state.screen_area().size);
                 state.captures.sessions.push(session);
             }
             Request::CreatePointerCursorSession { session, .. } => {
-                // It never enters, as we don't know what the pointer looks like.
+                // It never enters. The pointer can only be a part of the picture.
                 data_init.init(session, ());
             }
             _ => {}
@@ -463,6 +485,7 @@ impl Dispatch<CursorSession, ()> for State {
 }
 
 pub struct ExtFrameData {
+    has_pointer: bool,
     last: Last,
     buffer: Mutex<Option<WlBuffer>>,
     is_captured: Mutex<bool>,
@@ -481,6 +504,7 @@ impl Dispatch<Session, SessionData> for State {
         use ext_image_copy_capture_session_v1::{Error, Request};
         if let Request::CreateFrame { frame } = request {
             let new = ExtFrameData {
+                has_pointer: data.has_pointer,
                 last: data.last.clone(),
                 buffer: Mutex::default(),
                 is_captured: Mutex::default(),
@@ -529,6 +553,7 @@ impl Dispatch<ExtFrame, ExtFrameData> for State {
                     buffer,
                     area,
                     last: data.last.clone(),
+                    has_pointer: data.has_pointer,
                     waits_for_change: true,
                 });
             }

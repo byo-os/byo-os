@@ -11,6 +11,7 @@ mod io;
 mod kitty_gfx;
 mod measure;
 mod plugin;
+mod pointer;
 mod props;
 mod render;
 mod resize;

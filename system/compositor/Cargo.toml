@@ -23,6 +23,8 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 # The version that wgpu uses
 wgpu = { version = "30", default-features = false, features = ["vulkan"] }
 ash = { version = "0.38", default-features = false }
+# The version that winit uses
+xcursor = "0.3"
 
 [dev-dependencies]
 byo-orchestrator = { path = "../orchestrator" }

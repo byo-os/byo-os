@@ -112,6 +112,6 @@ The other way around, the compositor shares what is on the screen where a view i
 .screenshot 0 path=/proc/88/fd/31 width=1920 height=1080 stride=7680 format=xrgb8888 time=81234567
 ```
 
-It is that of the next frame, with everything that is in front of the view, but not the mouse
-pointer. For all of the screen, use a view that fills it. The program should open the memory
+It is that of the next frame, with everything that is in front of the view, but the mouse
+pointer only if it is asked for with the flag `pointer`. For all of the screen, use a view that fills it. The program should open the memory
 soon, as only the last few pictures are kept.

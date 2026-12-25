@@ -80,4 +80,4 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - Touch and tablets, as the compositor doesn't have them
 - More than one screen
 - Buffers that are rotated or mirrored (`wl_surface.set_buffer_transform`)
-- The mouse pointer in recordings
+- The mouse pointer in recordings apart from the picture

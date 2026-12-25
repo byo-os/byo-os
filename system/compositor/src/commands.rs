@@ -176,11 +176,15 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } if kind.as_str() == "screenshot" => {
                 if let Some(target) = targets.first() {
+                    let has_pointer = props.iter().any(|p| p.key() == "pointer");
                     let mut requests = world.resource_mut::<ScreenshotRequests>();
-                    requests.0.push((target.to_string(), *seq));
+                    requests.0.push((target.to_string(), *seq, has_pointer));
                 }
             }
 

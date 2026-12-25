@@ -1,15 +1,18 @@
 //! `?screenshot`: what is on the screen where a view is, as shared memory.
 
+use std::sync::Arc;
+
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::prelude::*;
 use bevy::render::render_resource::TextureFormat;
 use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::ui::{UiGlobalTransform, UiSystems};
-use bevy::window::RequestRedraw;
+use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow, RequestRedraw};
 
 use crate::frame::now;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
+use crate::pointer::Pointer;
 
 pub struct ScreenshotPlugin;
 
@@ -25,9 +28,9 @@ impl Plugin for ScreenshotPlugin {
     }
 }
 
-/// The target and sequence number of each request.
+/// The target and sequence number of each request, and whether it is with the pointer.
 #[derive(Resource, Default)]
-pub struct ScreenshotRequests(pub Vec<(String, u64)>);
+pub struct ScreenshotRequests(pub Vec<(String, u64, bool)>);
 
 /// How many frames can still be read.
 const KEPT: usize = 4;
@@ -38,19 +41,31 @@ struct Shared(std::collections::VecDeque<Vec<std::fs::File>>);
 
 /// Who gets which part of a picture.
 #[derive(Component)]
-struct Parts(Vec<(u64, URect)>);
+struct Parts {
+    /// Also whether it is with the pointer.
+    parts: Vec<(u64, URect, bool)>,
+    /// Where it is, and what it looks like.
+    pointer: Option<(IVec2, Arc<Pointer>)>,
+}
 
+/// The last pointer that was drawn. Recordings need the same one again and again.
+type Known = Option<(CursorIcon, f32, Option<Arc<Pointer>>)>;
+
+#[allow(clippy::too_many_arguments)]
 fn take(
     mut commands: Commands,
     mut requests: ResMut<ScreenshotRequests>,
     ids: Res<IdMap>,
     nodes: Query<(&ComputedNode, &UiGlobalTransform)>,
     waiting: Query<(), With<Parts>>,
+    windows: Query<(&Window, Option<&CursorIcon>, &CursorOptions), With<PrimaryWindow>>,
+    images: Res<Assets<Image>>,
+    mut known: Local<Known>,
     mut redraw: MessageWriter<RequestRedraw>,
     emitter: Res<StdoutEmitter>,
 ) {
     let mut parts = Vec::new();
-    for (target, seq) in std::mem::take(&mut requests.0) {
+    for (target, seq, has_pointer) in std::mem::take(&mut requests.0) {
         let node = ids.get_entity(&target).and_then(|e| nodes.get(e).ok());
         let Some((node, transform)) = node.filter(|(node, _)| !node.is_empty()) else {
             emitter.frame(|em| byo::byo_write!(em, .screenshot {seq} error="not-found"));
@@ -62,11 +77,23 @@ fn take(
         parts.push((
             seq,
             URect::from_corners(a.round().as_uvec2(), b.round().as_uvec2()),
+            has_pointer,
         ));
     }
     if !parts.is_empty() {
+        let window = windows.single().ok();
+        let window = window.filter(|w| w.2.visible && parts.iter().any(|p| p.2));
+        let pointer = window.and_then(|(window, icon, _)| {
+            let at = window.physical_cursor_position()?.as_ivec2();
+            let (icon, scale) = (icon.cloned().unwrap_or_default(), window.scale_factor());
+            if !matches!(&*known, Some((i, s, _)) if *i == icon && *s == scale) {
+                let pointer = Pointer::of(&icon, &images, scale).map(Arc::new);
+                *known = Some((icon, scale, pointer));
+            }
+            Some((at, known.as_ref()?.2.clone()?))
+        });
         commands
-            .spawn((Screenshot::primary_window(), Parts(parts)))
+            .spawn((Screenshot::primary_window(), Parts { parts, pointer }))
             .observe(answer);
         redraw.write(RequestRedraw);
     } else if !waiting.is_empty() {
@@ -86,9 +113,13 @@ fn answer(
     };
     let time = now().to_string();
     let mut files = Vec::new();
-    for (seq, part) in &parts.0 {
+    for (seq, part, has_pointer) in &parts.parts {
         let part = part.intersect(URect::from_corners(UVec2::ZERO, event.image.size()));
-        let picture = pixels(&event.image, part).and_then(|data| share(&data));
+        let mut picture = pixels(&event.image, part);
+        if let (Ok(data), Some((at, pointer)), true) = (&mut picture, &parts.pointer, has_pointer) {
+            pointer.draw(data, part.size(), part.min, *at);
+        }
+        let picture = picture.and_then(|data| share(&data));
         let file = match picture {
             Ok(file) => file,
             Err(e) => {
