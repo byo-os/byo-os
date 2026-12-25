@@ -124,6 +124,7 @@ pub fn spawn_process(
     let mut child = TokioCommand::new(program)
         .args(inline_args)
         .args(args)
+        .env("BYO_CLIENT", &name)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .stderr(Stdio::inherit())

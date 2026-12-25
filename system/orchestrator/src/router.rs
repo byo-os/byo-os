@@ -285,6 +285,12 @@ impl Router {
             {
                 self.remap_images(from, props, &HashSet::new());
             }
+            if let Command::Event { props, .. }
+            | Command::Request { props, .. }
+            | Command::Message { props, .. } = cmd
+            {
+                qualify_seat(&client, props);
+            }
         }
         self.state.name_anonymous(&mut commands);
 
@@ -1555,6 +1561,7 @@ impl Router {
         client: &str,
         kind: &str,
         target: &str,
+        props: &[Prop],
     ) -> Option<(ProcessId, String, String)> {
         use crate::id::{dequalify, qualify};
 
@@ -1566,12 +1573,36 @@ impl Router {
         let obj_type = obj.kind.as_type()?;
         let owner_pid = obj.owner;
 
-        let target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
+        let mut target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
+        // Where several compositors handle the same, the one whose seat it is about
+        // has to.
+        if self.lookup_handler(obj_type, kind) == Some(target_pid)
+            && let Some(compositor) = self.seat_compositor(props)
+            && self.observes(target_pid, "seat")
+        {
+            target_pid = compositor;
+        }
 
         let dest_client = self.client_name(target_pid)?.to_owned();
         let dequalified_target = dequalify(&dest_client, &qualified_id).to_owned();
 
         Some((target_pid, dest_client, dequalified_target))
+    }
+
+    fn observes(&self, process: ProcessId, kind: &str) -> bool {
+        let view = self.views.get(&process);
+        view.is_some_and(|v| v.types().contains(kind))
+    }
+
+    /// The compositor that made the seat in `props`. Other clients can make seats
+    /// too, and it is up to the handler what to do with those.
+    fn seat_compositor(&self, props: &[Prop]) -> Option<ProcessId> {
+        let seat = props.iter().find_map(|p| match p {
+            Prop::Value { key, value } if key == "seat" => QualifiedId::parse(value),
+            _ => None,
+        })?;
+        let owner = self.state.get(&seat)?.owner;
+        self.observes(owner, "seat").then_some(owner)
     }
 
     fn handle_request(
@@ -1584,7 +1615,7 @@ impl Router {
         props: &[Prop],
     ) {
         let Some((target_pid, _, dequalified_target)) =
-            self.resolve_dot_target(from, client, kind_name, target)
+            self.resolve_dot_target(from, client, kind_name, target, props)
         else {
             self.send_request_error(from, kind_name, seq);
             return;
@@ -1636,7 +1667,7 @@ impl Router {
         body: &Option<Vec<Command>>,
     ) {
         let Some((target_pid, _, dequalified_target)) =
-            self.resolve_dot_target(from, client, kind.as_str(), target)
+            self.resolve_dot_target(from, client, kind.as_str(), target, props)
         else {
             return;
         };
@@ -1788,5 +1819,16 @@ fn delete_all(payload: &[u8]) -> Option<char> {
         None | Some("a") => Some('i'),
         Some("A") => Some('I'),
         _ => None,
+    }
+}
+
+/// `seat` props refer to an object, so they are qualified like a target.
+fn qualify_seat(client: &str, props: &mut [Prop]) {
+    for prop in props {
+        if let Prop::Value { key, value } = prop
+            && key == "seat"
+        {
+            *value = crate::id::qualify(client, value).into();
+        }
     }
 }

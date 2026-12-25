@@ -550,3 +550,43 @@ async fn request_with_props() {
         _ => panic!("expected request, got: {s}"),
     }
 }
+
+/// `seat` props name an object, so they are qualified, and messages about a
+/// compositor's own seat go to that compositor.
+#[tokio::test]
+async fn messages_go_to_the_compositor_of_the_seat() {
+    let mut router = Router::new();
+    let (one, mut one_rx) = mock_process(1, "one");
+    let (two, mut two_rx) = mock_process(2, "two");
+    let (app, mut app_rx) = mock_process(3, "app");
+    router.add_process(one);
+    router.add_process(two);
+    router.add_process(app);
+    for (id, seat) in [(2, "s"), (1, "s")] {
+        let setup = format!("#observe view,seat #handle view?focus +seat {seat}");
+        send_byo(&mut router, pid(id), &setup).await;
+    }
+    send_byo(&mut router, pid(3), "+view v +seat guest").await;
+    while one_rx.try_recv().is_ok() {}
+    while two_rx.try_recv().is_ok() {}
+
+    send_byo(&mut router, pid(3), ".focus v seat=two:s").await;
+    let s = recv_byo_raw(&mut two_rx);
+    assert!(s.contains(".focus app:v seat=two:s"), "{s}");
+    assert_no_message(&mut one_rx);
+
+    // Someone else's seat, and none at all: whoever handles it.
+    for (sent, received) in [
+        (".focus v seat=guest", ".focus app:v seat=app:guest"),
+        (".focus v", ".focus app:v"),
+    ] {
+        send_byo(&mut router, pid(3), sent).await;
+        let s = recv_byo_raw(&mut one_rx);
+        assert!(s.contains(received), "{s}");
+        assert_no_message(&mut two_rx);
+    }
+
+    send_byo(&mut router, pid(2), "!focus 0 app:v seat=s").await;
+    let s = recv_byo_raw(&mut app_rx);
+    assert!(s.contains("!focus 0 v seat=two:s"), "{s}");
+}
