@@ -1,0 +1,1285 @@
+//! `file-view` and `file-browser`: folders as lists, icons, trees or columns.
+//!
+//! The lists themselves are `list-view` and `grid-view` objects of the controls daemon.
+
+use std::collections::HashSet;
+use std::path::{Path, PathBuf};
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo_icons::out::{flag, val};
+
+use crate::folder::{
+    Entry, Folders, Place, Sort, compare, describe_size, describe_time, home, matches,
+};
+use crate::page::{Page, flag_if, shorten};
+
+/// So many items are there right away, before the list says how many it can show.
+const FIRST: usize = 48;
+
+/// Letters that are typed faster than that are the start of one name.
+const TYPING: Duration = Duration::from_millis(900);
+
+/// How wide a column is.
+const COLUMN: u32 = 230;
+
+const SMALL: u32 = 18;
+const LARGE: u32 = 64;
+
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub enum Mode {
+    #[default]
+    List,
+    Grid,
+    Tree,
+    Columns,
+}
+
+const MODES: [(Mode, &str, &str); 4] = [
+    (Mode::Grid, "grid", "Icons"),
+    (Mode::List, "list", "List"),
+    (Mode::Tree, "tree", "Tree"),
+    (Mode::Columns, "columns", "Columns"),
+];
+
+impl Mode {
+    fn parse(name: &str) -> Self {
+        let mode = MODES.iter().find(|(_, n, _)| *n == name);
+        mode.map_or(Self::List, |m| m.0)
+    }
+}
+
+/// What an app or a dialog wants.
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Settings {
+    pub path: Option<PathBuf>,
+    pub mode: Option<Mode>,
+    pub is_browser: bool,
+    pub is_multiple: bool,
+    pub show_hidden: bool,
+    pub only_folders: bool,
+    /// Patterns, any of which names have to match.
+    pub filter: Vec<String>,
+    pub sort: Option<(Sort, bool)>,
+    pub class: String,
+    /// `width`, `height` and `autofocus`, as they are
+    pub others: Vec<Prop>,
+}
+
+impl Settings {
+    pub fn parse(props: &[Prop], is_browser: bool) -> Self {
+        let is = |name: &str| props.iter().any(|p| p.key() == name && !is_false(p));
+        let get = |name: &str| get(props, name);
+        let others = ["width", "height", "autofocus"];
+        Self {
+            path: get("path").map(expand_home),
+            mode: get("view").map(Mode::parse),
+            is_browser,
+            is_multiple: is("multiple"),
+            show_hidden: is("show-hidden"),
+            only_folders: is("only-folders"),
+            filter: patterns(get("filter").unwrap_or_default()),
+            sort: get("sort").map(|s| (Sort::parse(s), is("descending"))),
+            class: get("class").unwrap_or_default().to_owned(),
+            others: (props.iter().filter(|p| others.contains(&p.key())))
+                .cloned()
+                .collect(),
+        }
+    }
+}
+
+fn is_false(prop: &Prop) -> bool {
+    matches!(prop, Prop::Value { value, .. } if value == "false")
+        || matches!(prop, Prop::Remove { .. })
+}
+
+pub fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+pub fn has(props: &[Prop], name: &str) -> bool {
+    props.iter().any(|p| p.key() == name)
+}
+
+pub fn patterns(text: &str) -> Vec<String> {
+    let all = text.split([' ', ',', ';']).filter(|p| !p.is_empty());
+    all.map(str::to_owned).collect()
+}
+
+fn expand_home(path: &str) -> PathBuf {
+    match path.strip_prefix('~') {
+        Some(rest) if rest.is_empty() || rest.starts_with('/') => {
+            home().join(rest.trim_start_matches('/'))
+        }
+        _ => path.into(),
+    }
+}
+
+/// What the view belongs to has to know.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Told {
+    /// Something else is selected.
+    Selected,
+    /// Someone has double-clicked on a file.
+    Open(PathBuf),
+    /// It shows another folder.
+    Moved,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct Row {
+    entry: Rc<Entry>,
+    depth: usize,
+}
+
+/// A list of files.
+struct Pane {
+    number: u64,
+    folder: PathBuf,
+    /// Those in a tree that are.
+    open: HashSet<PathBuf>,
+    rows: Vec<Row>,
+    /// What to say if there are none.
+    note: Option<String>,
+    /// The items that the list wants, and those that there are.
+    range: (usize, usize),
+    made: HashSet<usize>,
+}
+
+pub struct View {
+    /// All objects of it begin with that.
+    pub prefix: String,
+    settings: Settings,
+    pub path: PathBuf,
+    past: Vec<PathBuf>,
+    future: Vec<PathBuf>,
+    mode: Mode,
+    sort: (Sort, bool),
+    show_hidden: bool,
+    panes: Vec<Pane>,
+    /// The one that the keyboard is in.
+    active: usize,
+    next: u64,
+    /// The number of what is in the middle.
+    body: u64,
+    selected: Vec<PathBuf>,
+    peek: bool,
+    typed: (String, Option<Instant>),
+    places: Vec<Place>,
+}
+
+impl View {
+    pub fn new(prefix: String, settings: Settings) -> Self {
+        let path = settings.path.clone().unwrap_or_else(home);
+        let mut view = Self {
+            prefix,
+            path,
+            past: Vec::new(),
+            future: Vec::new(),
+            mode: settings.mode.unwrap_or_default(),
+            sort: settings.sort.unwrap_or_default(),
+            show_hidden: settings.show_hidden,
+            settings,
+            panes: Vec::new(),
+            active: 0,
+            next: 0,
+            body: 0,
+            selected: Vec::new(),
+            peek: false,
+            typed: Default::default(),
+            places: crate::folder::places(),
+        };
+        view.start();
+        view
+    }
+
+    /// Whether it shows what is in a folder.
+    pub fn shows(&self, path: &Path) -> bool {
+        self.panes
+            .iter()
+            .any(|p| p.folder == path || p.open.contains(path))
+    }
+
+    /// The files that are selected.
+    pub fn selected(&self) -> &[PathBuf] {
+        &self.selected
+    }
+
+    /// The one that is, if it is only one.
+    pub fn single(&self) -> Option<&Entry> {
+        let [path] = &self.selected[..] else {
+            return None;
+        };
+        let rows = self.panes.iter().flat_map(|p| &p.rows);
+        rows.map(|r| &*r.entry).find(|e| e.path == *path)
+    }
+
+    fn list_kind(&self) -> &'static str {
+        match self.mode {
+            Mode::Grid => "grid-view",
+            _ => "list-view",
+        }
+    }
+
+    fn pane_id(&self, pane: &Pane) -> String {
+        format!("{}-p{}", self.prefix, pane.number)
+    }
+
+    fn new_pane(&mut self, folder: PathBuf) -> Pane {
+        self.next += 1;
+        Pane {
+            number: self.next,
+            folder,
+            open: HashSet::new(),
+            rows: Vec::new(),
+            note: None,
+            range: (0, FIRST - 1),
+            made: HashSet::new(),
+        }
+    }
+
+    /// Show the current folder anew.
+    fn start(&mut self) {
+        let pane = self.new_pane(self.path.clone());
+        self.panes = vec![pane];
+        self.active = 0;
+        self.body += 1;
+    }
+
+    // -- What is there ----------------------------------------------------------
+
+    fn load(&self, pane: &mut Pane, folders: &mut Folders) {
+        pane.rows.clear();
+        pane.note = self.load_folder(pane, &pane.folder.clone(), 0, folders);
+        if pane.note.is_none() && pane.rows.is_empty() {
+            let is_filtered = !self.settings.filter.is_empty() || self.settings.only_folders;
+            let note = match is_filtered {
+                true => "Nothing here that fits",
+                false => "Nothing here",
+            };
+            pane.note = Some(note.into());
+        }
+    }
+
+    /// Returns what is wrong.
+    fn load_folder(
+        &self,
+        pane: &mut Pane,
+        path: &Path,
+        depth: usize,
+        folders: &mut Folders,
+    ) -> Option<String> {
+        let Some(content) = folders.get(path) else {
+            return Some(String::new());
+        };
+        let entries = match &*content {
+            Ok(entries) => entries,
+            Err(e) => return Some(e.clone()),
+        };
+        let is_shown = |e: &&Rc<Entry>| {
+            let filter = &self.settings.filter;
+            let fits = || filter.is_empty() || filter.iter().any(|f| matches(f, &e.name));
+            (self.show_hidden || !e.is_hidden)
+                && (e.is_folder || !self.settings.only_folders && fits())
+        };
+        let mut entries: Vec<_> = entries.iter().filter(is_shown).cloned().collect();
+        let (sort, is_down) = self.sort;
+        entries.sort_by(|a, b| compare(a, b, sort, is_down));
+        for entry in entries {
+            // Links can lead back to where they are.
+            let inside =
+                (pane.open.contains(&entry.path) && depth < 64).then(|| entry.path.clone());
+            pane.rows.push(Row { entry, depth });
+            if let Some(inside) = inside {
+                self.load_folder(pane, &inside, depth + 1, folders);
+            }
+        }
+        None
+    }
+
+    fn load_all(&mut self, folders: &mut Folders) {
+        let mut panes = std::mem::take(&mut self.panes);
+        for pane in &mut panes {
+            self.load(pane, folders);
+        }
+        self.panes = panes;
+    }
+
+    /// Something in a folder has changed. Returns whether that concerns the selection.
+    pub fn changed(&mut self, path: &Path, folders: &mut Folders, page: &mut Page) -> bool {
+        for i in 0..self.panes.len() {
+            if self.panes[i].folder == path || self.panes[i].open.contains(path) {
+                self.reload(i, folders, page);
+            }
+        }
+        let before = self.selected.len();
+        let is_there = |p: &PathBuf| {
+            let is_shown = |pane: &Pane| pane.rows.iter().any(|r| r.entry.path == *p);
+            // It is in one that isn't shown any more, or not yet.
+            p.parent() != Some(path) || self.panes.iter().any(is_shown)
+        };
+        let mut selected = std::mem::take(&mut self.selected);
+        selected.retain(is_there);
+        self.selected = selected;
+        if self.selected.is_empty() && self.peek {
+            self.show_peek(false, page);
+        }
+        before != self.selected.len()
+    }
+
+    /// Make the rows of a pane anew, and show what is different.
+    fn reload(&mut self, index: usize, folders: &mut Folders, page: &mut Page) {
+        let mut pane = self.panes.remove(index);
+        let before = std::mem::take(&mut pane.rows);
+        let was = (self.chosen(&before), pane.note.clone());
+        self.load(&mut pane, folders);
+        let chosen = self.chosen(&pane.rows);
+        let id = self.pane_id(&pane);
+        if pane.rows != before {
+            let count = [val("count", pane.rows.len().to_string())];
+            page.patch(self.list_kind(), &id, &count);
+            self.fill(&mut pane, page, true);
+        }
+        if was.1 != pane.note {
+            self.draw_note(&pane, page);
+        }
+        if was.0 != chosen {
+            page.message("select", &id, &[val("selected", chosen)]);
+        }
+        self.panes.insert(index, pane);
+    }
+
+    /// Which rows are selected, in the way that lists say it.
+    fn chosen(&self, rows: &[Row]) -> String {
+        let selected: HashSet<&PathBuf> = self.selected.iter().collect();
+        let mut text = String::new();
+        let mut start = None;
+        for i in 0..=rows.len() {
+            let is_in = rows.get(i).is_some_and(|r| {
+                // In columns, those that lead to the next one
+                let is_open = || self.panes.iter().any(|p| p.folder == r.entry.path);
+                selected.contains(&r.entry.path) || self.mode == Mode::Columns && is_open()
+            });
+            match (is_in, start) {
+                (true, None) => start = Some(i),
+                (false, Some(first)) => {
+                    let space = if text.is_empty() { "" } else { " " };
+                    text += &format!("{space}{first}-{}", i - 1);
+                    start = None;
+                }
+                _ => {}
+            }
+        }
+        text
+    }
+
+    // -- How it looks -----------------------------------------------------------
+
+    /// All of it
+    pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) {
+        self.load_all(folders);
+        let id = |part: &str| format!("{}-{part}", self.prefix);
+        let class = format!("relative flex-col overflow-clip {}", self.settings.class);
+        let mut props = vec![val("class", class), val("events", "keydown")];
+        let sizes = self.settings.others.iter();
+        props.extend(sizes.filter(|p| p.key() != "autofocus").cloned());
+        page.put("view", &id("root"), &props);
+        page.commands.extend(b" {");
+        if self.settings.is_browser {
+            self.draw_bar(page);
+        }
+        page.put(
+            "view",
+            &id("mid"),
+            &[val("class", "flex-row flex-1 min-h-0")],
+        );
+        page.commands.extend(b" {");
+        if self.settings.is_browser {
+            self.draw_places(page);
+        }
+        self.draw_body(page);
+        page.commands.extend(b"\n}");
+        if self.peek {
+            self.draw_peek(page);
+        }
+        page.commands.extend(b"\n}");
+    }
+
+    fn draw_bar(&self, page: &mut Page) {
+        let id = |part: &str| format!("{}-{part}", self.prefix);
+        let class = "flex-row items-center gap-1 px-2 h-11 shrink-0 border-b border-zinc-800";
+        page.view(&id("bar"), class, |page| {
+            let can = [
+                ("back", "‹", !self.past.is_empty()),
+                ("forward", "›", !self.future.is_empty()),
+                ("up", "↑", self.path.parent().is_some()),
+            ];
+            for (name, sign, can) in can {
+                let color = if can {
+                    "text-zinc-200"
+                } else {
+                    "text-zinc-600"
+                };
+                let class = "w-7 h-7 items-center justify-center rounded-md";
+                page.press(&id(name), class, |page| {
+                    let class = format!("text-lg {color}");
+                    page.text(&id(&format!("{name}-sign")), sign, &class);
+                });
+            }
+            let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
+            page.view(&id("trail"), class, |page| {
+                let all: Vec<&Path> = self.here().ancestors().collect();
+                // The last few matter most.
+                for (i, path) in all.iter().enumerate().take(5).rev() {
+                    let is_home = **path == *home();
+                    let name = path.file_name().map(|n| shorten(&n.to_string_lossy(), 24));
+                    let name = if is_home { Some("Home".into()) } else { name };
+                    let color = if i == 0 {
+                        "text-zinc-100"
+                    } else {
+                        "text-zinc-400"
+                    };
+                    let class = "px-1 rounded shrink-0";
+                    page.press(&id(&format!("trail{i}")), class, |page| {
+                        let class = format!("text-sm whitespace-nowrap {color}");
+                        let name = name.as_deref().unwrap_or("Computer");
+                        page.text(&id(&format!("trail{i}-name")), name, &class);
+                    });
+                    if i > 0 {
+                        let class = "text-sm text-zinc-600";
+                        page.text(&id(&format!("trail{i}-after")), "›", class);
+                    }
+                }
+            });
+            let class = "flex-row rounded-lg bg-zinc-800 p-0.5 shrink-0";
+            page.view(&id("modes"), class, |page| {
+                for (mode, name, label) in MODES {
+                    let is_on = mode == self.mode;
+                    let (back, color) = match is_on {
+                        true => ("bg-zinc-600", "text-white"),
+                        false => ("", "text-zinc-400"),
+                    };
+                    let class = format!("px-2 py-1 rounded-md {back}");
+                    page.press(&id(&format!("mode-{name}")), &class, |page| {
+                        let class = format!("text-xs {color}");
+                        page.text(&id(&format!("mode-{name}-label")), label, &class);
+                    });
+                }
+            });
+        });
+    }
+
+    fn draw_places(&self, page: &mut Page) {
+        let id = |part: &str| format!("{}-{part}", self.prefix);
+        let class =
+            "flex-col w-44 h-full p-2 gap-px shrink-0 border-r border-zinc-800 overflow-clip";
+        page.view(&id("places"), class, |page| {
+            for (i, place) in self.places.iter().enumerate() {
+                let is_here = place.path == self.path;
+                let back = if is_here { "bg-zinc-700" } else { "" };
+                let class = format!("flex-row items-center gap-2 px-2 h-7 rounded-md {back}");
+                page.press(&id(&format!("place{i}")), &class, |page| {
+                    let icon = page.icons.named(&place.icons, SMALL);
+                    let size = SMALL.to_string();
+                    let props = [
+                        val("width", &*size),
+                        val("height", &*size),
+                        val("class", "shrink-0"),
+                        icon,
+                    ];
+                    page.put("view", &id(&format!("place{i}-icon")), &props);
+                    let class = "text-sm text-zinc-200 whitespace-nowrap";
+                    let label = shorten(&place.label, 18);
+                    page.text(&id(&format!("place{i}-label")), &label, class);
+                });
+            }
+        });
+    }
+
+    fn body_id(&self) -> String {
+        format!("{}-b{}", self.prefix, self.body)
+    }
+
+    /// The lists, in a new object
+    fn draw_body(&mut self, page: &mut Page) {
+        let chosen: Vec<String> = self.panes.iter().map(|p| self.chosen(&p.rows)).collect();
+        let mut panes = std::mem::take(&mut self.panes);
+        let id = self.body_id();
+        if self.mode == Mode::Columns {
+            let props = [
+                val("class", "flex-1 h-full"),
+                val("direction", "horizontal"),
+            ];
+            page.put_with("scroll-view", &id, &props, |page| {
+                page.view(&format!("{id}-row"), "flex-row h-full", |page| {
+                    for (pane, chosen) in panes.iter_mut().zip(&chosen) {
+                        self.draw_pane(pane, chosen, page);
+                    }
+                    self.draw_look(page);
+                });
+            });
+        } else {
+            page.view(
+                &id,
+                "relative flex-col flex-1 h-full overflow-clip",
+                |page| {
+                    if self.mode != Mode::Grid {
+                        self.draw_header(page);
+                    }
+                    for (pane, chosen) in panes.iter_mut().zip(&chosen) {
+                        self.draw_pane(pane, chosen, page);
+                    }
+                },
+            );
+        }
+        self.panes = panes;
+    }
+
+    fn draw_header(&self, page: &mut Page) {
+        let id = |part: &str| format!("{}-by-{part}", self.prefix);
+        let class = "flex-row items-center h-7 px-3 gap-2 shrink-0 border-b border-zinc-800";
+        page.view(&id("all"), class, |page| {
+            for (sort, label, class) in COLUMNS {
+                let sign = match (self.sort.0 == sort, self.sort.1) {
+                    (false, _) => "",
+                    (_, false) => " ↑",
+                    (_, true) => " ↓",
+                };
+                page.press(&id(sort.name()), class, |page| {
+                    let label = format!("{label}{sign}");
+                    let class = "text-xs text-zinc-400 whitespace-nowrap";
+                    page.text(&id(&format!("{}-label", sort.name())), &label, class);
+                });
+            }
+        });
+    }
+
+    fn draw_pane(&self, pane: &mut Pane, chosen: &str, page: &mut Page) {
+        let id = self.pane_id(pane);
+        let is_column = self.mode == Mode::Columns;
+        let mut props = vec![
+            val("count", pane.rows.len().to_string()),
+            val("selected", chosen),
+            val("class", "flex-1 min-h-0 w-full p-1"),
+        ];
+        match self.mode {
+            Mode::Grid => {
+                props.push(val("item-width", "112"));
+                props.push(val("item-height", "118"));
+            }
+            _ => props.push(val("item-height", "26")),
+        }
+        if self.settings.is_multiple {
+            props.push(val("selection", "multiple"));
+        }
+        let focus = self.settings.others.iter().any(|p| p.key() == "autofocus");
+        flag_if(&mut props, "autofocus", focus && pane.number == 1);
+        let class = match is_column {
+            true => "relative flex-col h-full shrink-0 border-r border-zinc-800",
+            false => "relative flex-col flex-1 min-h-0 w-full",
+        };
+        let mut outer = vec![val("class", class)];
+        if is_column {
+            outer.push(val("width", COLUMN.to_string()));
+        }
+        pane.made.clear();
+        page.put_with("view", &format!("{id}-pane"), &outer, |page| {
+            page.put_with(self.list_kind(), &id, &props, |page| {
+                let rows = pane.range.0..(pane.range.1 + 1).min(pane.rows.len());
+                for i in rows {
+                    self.draw_row(pane, i, page);
+                    pane.made.insert(i);
+                }
+            });
+            self.put_note(pane, page);
+        });
+    }
+
+    fn put_note(&self, pane: &Pane, page: &mut Page) {
+        let id = format!("{}-note", self.pane_id(pane));
+        let class = "absolute left-0 top-16 w-full items-center justify-center pointer-events-none";
+        page.view(&id, class, |page| {
+            let note = pane.note.as_deref().unwrap_or_default();
+            page.text(&format!("{id}-text"), note, "text-sm text-zinc-500");
+        });
+    }
+
+    fn draw_note(&self, pane: &Pane, page: &mut Page) {
+        let id = format!("{}-pane", self.pane_id(pane));
+        page.patch_with("view", &id, |page| self.put_note(pane, page));
+    }
+
+    /// Make the items that the list wants, and none that it doesn't.
+    fn fill(&self, pane: &mut Pane, page: &mut Page, is_new: bool) {
+        let wanted = pane.range.0..(pane.range.1 + 1).min(pane.rows.len());
+        let id = self.pane_id(pane);
+        let mut gone: Vec<usize> = pane.made.iter().copied().collect();
+        gone.retain(|i| !wanted.contains(i));
+        gone.sort_unstable();
+        for i in gone {
+            page.remove("list-item", &format!("{id}-r{i}"));
+            pane.made.remove(&i);
+        }
+        let new: Vec<usize> = wanted
+            .filter(|i| is_new || !pane.made.contains(i))
+            .collect();
+        if new.is_empty() {
+            return;
+        }
+        page.patch_with(self.list_kind(), &id, |page| {
+            for i in new {
+                self.draw_row(pane, i, page);
+                pane.made.insert(i);
+            }
+        });
+    }
+
+    fn draw_row(&self, pane: &Pane, index: usize, page: &mut Page) {
+        let row = &pane.rows[index];
+        let entry = &*row.entry;
+        let id = format!("{}-r{index}", self.pane_id(pane));
+        let part = |name: &str| format!("{id}-{name}");
+        let name = &entry.name;
+        let color = if entry.is_hidden {
+            "text-zinc-500"
+        } else {
+            "text-zinc-200"
+        };
+        let class = match self.mode {
+            Mode::Grid => "flex-col items-center p-2 gap-1",
+            _ => "flex-row items-center px-2 gap-2",
+        };
+        let props = [val("index", index.to_string()), val("class", class)];
+        page.put_with("list-item", &id, &props, |page| match self.mode {
+            Mode::Grid => {
+                page.icon(&part("i"), entry, LARGE);
+                let class = format!("text-xs text-center break-words w-full {color}");
+                page.text(&part("n"), &shorten(name, 30), &class);
+            }
+            Mode::Columns => {
+                page.icon(&part("i"), entry, SMALL);
+                page.view(&part("m"), "flex-1 min-w-0 overflow-clip", |page| {
+                    let class = format!("text-sm whitespace-nowrap {color}");
+                    page.text(&part("n"), &shorten(name, 26), &class);
+                });
+                let sign = if entry.is_folder { "›" } else { "" };
+                page.text(&part("a"), sign, "text-sm text-zinc-500");
+            }
+            Mode::List | Mode::Tree => {
+                page.view(&part("m"), COLUMNS[0].2, |page| {
+                    if self.mode == Mode::Tree {
+                        let space = [
+                            val("width", (row.depth * 16).to_string()),
+                            val("class", "shrink-0"),
+                        ];
+                        page.put("view", &part("d"), &space);
+                        let sign = match (entry.is_folder, pane.open.contains(&entry.path)) {
+                            (false, _) => "",
+                            (_, false) => "▸",
+                            (_, true) => "▾",
+                        };
+                        let class = "w-4 h-5 items-center justify-center shrink-0";
+                        page.press(&part("t"), class, |page| {
+                            page.text(&part("ts"), sign, "text-base text-zinc-400");
+                        });
+                    }
+                    page.icon(&part("i"), entry, SMALL);
+                    let class = format!("text-sm whitespace-nowrap {color}");
+                    page.text(&part("n"), &shorten(name, 80), &class);
+                });
+                let size = match entry.is_folder {
+                    true => String::new(),
+                    false => describe_size(entry.size),
+                };
+                let time = describe_time(entry.modified, &jiff::Zoned::now());
+                for (sort, class, text) in [("s", COLUMNS[1].2, size), ("w", COLUMNS[2].2, time)] {
+                    page.view(&part(sort), class, |page| {
+                        let class = "text-xs text-zinc-400 whitespace-nowrap";
+                        page.text(&part(&format!("{sort}t")), &text, class);
+                    });
+                }
+            }
+        });
+    }
+
+    /// Next to the columns, what the file is that was chosen in the last one
+    fn draw_look(&self, page: &mut Page) {
+        let id = format!("{}-look", self.prefix);
+        let Some(entry) = self.single().filter(|e| !e.is_folder) else {
+            return page.put("view", &id, &[flag("hidden")]);
+        };
+        page.view(&id, "w-72 h-full p-3 shrink-0", |page| {
+            page.preview(&format!("{id}-file"), entry, "w-full h-full");
+        });
+    }
+
+    fn draw_peek(&self, page: &mut Page) {
+        let id = format!("{}-peek", self.prefix);
+        let Some(entry) = self.single() else {
+            return;
+        };
+        let class =
+            "absolute left-0 top-0 w-full h-full p-6 bg-black/40 items-center justify-center";
+        page.press(&id, class, |page| {
+            let class = "w-full h-full rounded-xl bg-zinc-900 border border-zinc-700 p-4";
+            page.view(&format!("{id}-box"), class, |page| {
+                page.preview(&format!("{id}-file"), entry, "w-full h-full");
+            });
+        });
+    }
+
+    fn show_peek(&mut self, is_on: bool, page: &mut Page) {
+        let is_on = is_on && self.single().is_some();
+        if self.peek && !is_on {
+            page.remove("view", &format!("{}-peek", self.prefix));
+        }
+        self.peek = is_on;
+        if is_on {
+            let root = format!("{}-root", self.prefix);
+            page.patch_with("view", &root, |page| self.draw_peek(page));
+        }
+    }
+
+    /// Put new lists in the place of the old ones.
+    fn redraw(&mut self, old: u64, folders: &mut Folders, page: &mut Page) {
+        self.show_peek(false, page);
+        self.load_all(folders);
+        // Columns are in another kind of object.
+        for kind in ["view", "scroll-view"] {
+            page.remove(kind, &format!("{}-b{old}", self.prefix));
+        }
+        page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
+            if self.settings.is_browser {
+                self.draw_places(page);
+            }
+            self.draw_body(page);
+        });
+        self.redraw_bar(page);
+    }
+
+    fn redraw_bar(&self, page: &mut Page) {
+        if self.settings.is_browser {
+            // The path can have fewer parts now.
+            page.remove("view", &format!("{}-trail", self.prefix));
+            let root = format!("{}-root", self.prefix);
+            page.patch_with("view", &root, |page| self.draw_bar(page));
+        }
+    }
+
+    // -- What happens -----------------------------------------------------------
+
+    /// The app has other wishes. Everything has to be drawn anew then.
+    pub fn set(&mut self, settings: Settings) {
+        let old = std::mem::replace(&mut self.settings, settings);
+        // People can change these too, so only what is new counts.
+        if let Some(path) = &self.settings.path
+            && old.path != self.settings.path
+            && *path != self.path
+        {
+            let path = path.clone();
+            self.go(path);
+        }
+        if let Some(mode) = self
+            .settings
+            .mode
+            .filter(|_| old.mode != self.settings.mode)
+        {
+            self.set_mode(mode);
+        }
+        if let Some(sort) = self
+            .settings
+            .sort
+            .filter(|_| old.sort != self.settings.sort)
+        {
+            self.sort = sort;
+        }
+        if old.show_hidden != self.settings.show_hidden {
+            self.show_hidden = self.settings.show_hidden;
+        }
+    }
+
+    pub fn set_filter(&mut self, filter: Vec<String>, folders: &mut Folders, page: &mut Page) {
+        self.settings.filter = filter;
+        for i in 0..self.panes.len() {
+            self.reload(i, folders, page);
+        }
+    }
+
+    /// The folder that is shown, the last one in columns.
+    pub fn here(&self) -> &Path {
+        match (self.mode, self.panes.last()) {
+            (Mode::Columns, Some(pane)) => &pane.folder,
+            _ => &self.path,
+        }
+    }
+
+    fn go(&mut self, path: PathBuf) {
+        let before = std::mem::replace(&mut self.path, path);
+        self.past.push(before);
+        self.future.clear();
+        self.arrive();
+    }
+
+    fn arrive(&mut self) {
+        self.selected.clear();
+        self.start();
+    }
+
+    fn set_mode(&mut self, mode: Mode) {
+        self.path = self.here().to_owned();
+        self.mode = mode;
+        self.start();
+    }
+
+    /// Go to another folder, or show the same in another way.
+    pub fn change(
+        &mut self,
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        f: impl FnOnce(&mut Self),
+    ) -> Vec<Told> {
+        let (old, path, selected) = (self.body, self.here().to_owned(), self.selected.clone());
+        f(self);
+        let mut told = Vec::new();
+        if self.body != old {
+            self.redraw(old, folders, page);
+            if !seat.is_empty() {
+                self.focus(seat, page);
+            }
+        }
+        if selected != self.selected {
+            told.push(Told::Selected);
+        }
+        if path != self.here() {
+            told.push(Told::Moved);
+        }
+        told
+    }
+
+    pub fn navigate(&mut self, to: PathBuf) {
+        if to != self.path || self.panes.len() > 1 {
+            self.go(to);
+        }
+    }
+
+    pub fn back(&mut self) {
+        if let Some(path) = self.past.pop() {
+            self.future.push(std::mem::replace(&mut self.path, path));
+            self.arrive();
+        }
+    }
+
+    pub fn forward(&mut self) {
+        if let Some(path) = self.future.pop() {
+            self.past.push(std::mem::replace(&mut self.path, path));
+            self.arrive();
+        }
+    }
+
+    pub fn up(&mut self) {
+        let from = self.here().to_owned();
+        if let Some(parent) = from.parent() {
+            self.go(parent.to_owned());
+            // One sees where one was.
+            self.selected = vec![from];
+        }
+    }
+
+    /// Show where a file is.
+    pub fn reveal(&mut self, path: PathBuf) {
+        if let Some(folder) = path.parent() {
+            if folder != self.here() {
+                self.go(folder.to_owned());
+            } else {
+                self.start();
+            }
+            self.selected = vec![path];
+        }
+    }
+
+    pub fn focus(&mut self, seat: &str, page: &mut Page) {
+        self.active = self.active.min(self.panes.len().saturating_sub(1));
+        let id = self.pane_id(&self.panes[self.active]);
+        focus(&id, seat, page);
+    }
+
+    /// An event for one of its objects, which is named without the prefix.
+    /// Returns whether it was handled.
+    pub fn event(
+        &mut self,
+        kind: &str,
+        part: &str,
+        props: &[Prop],
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let mut parts = part.split('-');
+        let first = parts.next().unwrap_or_default();
+        let number = |text: &str| text.get(1..)?.parse::<u64>().ok();
+        let pane = first
+            .starts_with('p')
+            .then(|| number(first))
+            .flatten()
+            .and_then(|n| self.panes.iter().position(|p| p.number == n));
+        if let Some(pane) = pane {
+            if let Some(row) = parts.next() {
+                // The sign that opens a folder in a tree
+                let row = number(row).filter(|_| parts.next() == Some("t"));
+                let is_first = matches!(get(props, "button"), None | Some("0"));
+                return kind == "pointerdown"
+                    && is_first
+                    && row.is_some_and(|r| self.toggle(pane, r as usize, None, folders, page));
+            }
+            return self.list_event(kind, pane, props, &seat, folders, page, told);
+        }
+        if kind == "keydown" && first == "root" {
+            return self.key(props, &seat, folders, page, told);
+        }
+        if kind != "pointerdown" || !matches!(get(props, "button"), None | Some("0")) {
+            return false;
+        }
+        let changes = match (first, parts.next()) {
+            ("back", _) => self.change(&seat, folders, page, Self::back),
+            ("forward", _) => self.change(&seat, folders, page, Self::forward),
+            ("up", _) => self.change(&seat, folders, page, Self::up),
+            ("mode", Some(name)) => {
+                self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
+            }
+            ("by", Some(name)) => {
+                let sort = Sort::parse(name);
+                self.sort = (sort, self.sort.0 == sort && !self.sort.1);
+                for i in 0..self.panes.len() {
+                    self.reload(i, folders, page);
+                }
+                let body = self.body_id();
+                page.patch_with("view", &body, |page| self.draw_header(page));
+                Vec::new()
+            }
+            ("peek", _) => {
+                self.show_peek(false, page);
+                Vec::new()
+            }
+            (first, _) => {
+                let index = |start| first.strip_prefix(start)?.parse::<usize>().ok();
+                let place = index("place").and_then(|i| Some(self.places.get(i)?.path.clone()));
+                let trail = index("trail").and_then(|i| self.here().ancestors().nth(i));
+                let trail = trail.map(Path::to_owned);
+                match place.or(trail) {
+                    Some(path) => self.change(&seat, folders, page, |v| v.navigate(path)),
+                    None => return false,
+                }
+            }
+        };
+        told.extend(changes);
+        true
+    }
+
+    #[expect(clippy::too_many_arguments, reason = "all are needed for some event")]
+    fn list_event(
+        &mut self,
+        kind: &str,
+        pane: usize,
+        props: &[Prop],
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let number = |name| get(props, name)?.parse::<usize>().ok();
+        match kind {
+            "range" => {
+                let (Some(first), Some(last)) = (number("first"), number("last")) else {
+                    return false;
+                };
+                let mut taken = self.panes.remove(pane);
+                taken.range = (first, last.max(first));
+                self.fill(&mut taken, page, false);
+                self.panes.insert(pane, taken);
+            }
+            "select" => {
+                let text = get(props, "selected").unwrap_or_default();
+                self.active = pane;
+                self.select(pane, ranges(text), folders, page, told);
+            }
+            "open" => {
+                let row = number("index").and_then(|i| self.panes[pane].rows.get(i));
+                let Some(entry) = row.map(|r| r.entry.clone()) else {
+                    return false;
+                };
+                match entry.is_folder {
+                    true => {
+                        let path = entry.path.clone();
+                        told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
+                    }
+                    false => told.push(Told::Open(entry.path.clone())),
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn select(
+        &mut self,
+        pane: usize,
+        rows: Vec<(usize, usize)>,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) {
+        let all = &self.panes[pane].rows;
+        let rows = rows.into_iter().flat_map(|(first, last)| {
+            let end = last.saturating_add(1).min(all.len());
+            all.get(first..end).unwrap_or_default()
+        });
+        let selected: Vec<PathBuf> = rows.map(|r| r.entry.path.clone()).collect();
+        if selected == self.selected && self.mode != Mode::Columns {
+            return;
+        }
+        self.selected = selected;
+        told.push(Told::Selected);
+        if self.peek {
+            self.show_peek(true, page);
+        }
+        if self.mode != Mode::Columns {
+            return;
+        }
+        // What was open before goes, and what is open now comes next to it.
+        let before = self.here().to_owned();
+        for old in self.panes.split_off(pane + 1) {
+            page.remove("view", &format!("{}-p{}-pane", self.prefix, old.number));
+        }
+        let folder = self.single().filter(|e| e.is_folder);
+        let mut new = folder.map(|e| e.path.clone()).map(|p| self.new_pane(p));
+        if let Some(pane) = &mut new {
+            self.load(pane, folders);
+        }
+        page.remove("view", &format!("{}-look", self.prefix));
+        page.patch_with("view", &format!("{}-row", self.body_id()), |page| {
+            if let Some(pane) = &mut new {
+                self.draw_pane(pane, "", page);
+            }
+            self.draw_look(page);
+        });
+        self.panes.extend(new);
+        page.message("scroll-to", &self.body_id(), &[val("x", "100000")]);
+        if before != self.here() {
+            told.push(Told::Moved);
+            self.redraw_bar(page);
+        }
+    }
+
+    /// Open or close a folder in a tree. Returns whether there was something to do.
+    fn toggle(
+        &mut self,
+        pane: usize,
+        row: usize,
+        open: Option<bool>,
+        folders: &mut Folders,
+        page: &mut Page,
+    ) -> bool {
+        let Some(entry) = self.panes[pane].rows.get(row).map(|r| r.entry.clone()) else {
+            return false;
+        };
+        let is_open = self.panes[pane].open.contains(&entry.path);
+        if !entry.is_folder || open == Some(is_open) {
+            return false;
+        }
+        let set = &mut self.panes[pane].open;
+        match is_open {
+            // Those in it, too. Otherwise nobody would see that they are still watched.
+            true => set.retain(|p| !p.starts_with(&entry.path)),
+            false => drop(set.insert(entry.path.clone())),
+        }
+        self.reload(pane, folders, page);
+        true
+    }
+
+    fn key(
+        &mut self,
+        props: &[Prop],
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let key = get(props, "key").unwrap_or_default();
+        let ctrl = has(props, "mod-ctrl") || has(props, "mod-meta");
+        let alt = has(props, "mod-alt");
+        let changes = match key {
+            "ArrowUp" if alt || ctrl => self.change(seat, folders, page, Self::up),
+            "Backspace" => self.change(seat, folders, page, Self::up),
+            "ArrowLeft" if alt => self.change(seat, folders, page, Self::back),
+            "ArrowRight" if alt => self.change(seat, folders, page, Self::forward),
+            "ArrowLeft" | "ArrowRight" if !ctrl => {
+                return self.sideways(key == "ArrowRight", seat, folders, page, told);
+            }
+            "h" if ctrl => {
+                self.show_hidden = !self.show_hidden;
+                for i in 0..self.panes.len() {
+                    self.reload(i, folders, page);
+                }
+                return true;
+            }
+            "1" | "2" | "3" | "4" if ctrl => {
+                let mode = MODES[key.parse::<usize>().unwrap_or(1) - 1].0;
+                self.change(seat, folders, page, |v| v.set_mode(mode))
+            }
+            "Escape" if self.peek => {
+                self.show_peek(false, page);
+                return true;
+            }
+            " " if self.is_typing() => return self.type_letter(" ", folders, page, told),
+            " " if self.peek || self.single().is_some() => {
+                self.show_peek(!self.peek, page);
+                return true;
+            }
+            _ if ctrl || alt => return false,
+            _ => {
+                let text = get(props, "text").unwrap_or(key);
+                let is_letter = text.chars().count() == 1 && !text.contains(char::is_control);
+                return is_letter && self.type_letter(text, folders, page, told);
+            }
+        };
+        told.extend(changes);
+        true
+    }
+
+    fn is_typing(&self) -> bool {
+        self.typed.1.is_some_and(|t| t.elapsed() < TYPING)
+    }
+
+    /// Go to what begins with the letters that were typed.
+    fn type_letter(
+        &mut self,
+        letter: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        if !self.is_typing() {
+            self.typed.0.clear();
+        }
+        self.typed.0 += &letter.to_lowercase();
+        self.typed.1 = Some(Instant::now());
+        let typed = self.typed.0.clone();
+        let active = self.active.min(self.panes.len() - 1);
+        let rows = &self.panes[active].rows;
+        let found = rows
+            .iter()
+            .position(|r| r.entry.name.to_lowercase().starts_with(&typed));
+        if let Some(row) = found {
+            self.choose(active, row, folders, page, told);
+        }
+        true
+    }
+
+    /// Select a single row, and tell the list about it.
+    fn choose(
+        &mut self,
+        pane: usize,
+        row: usize,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) {
+        let id = self.pane_id(&self.panes[pane]);
+        self.active = pane;
+        self.select(pane, vec![(row, row)], folders, page, told);
+        page.message("select", &id, &[val("selected", row.to_string())]);
+    }
+
+    /// Left and right go to other columns, and open and close folders in trees.
+    fn sideways(
+        &mut self,
+        is_right: bool,
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let active = self.active.min(self.panes.len() - 1);
+        match (self.mode, is_right) {
+            (Mode::Columns, true) if active + 1 < self.panes.len() => {
+                let next = active + 1;
+                if !self.panes[next].rows.is_empty() {
+                    self.choose(next, 0, folders, page, told);
+                }
+                self.active = next;
+                self.focus(seat, page);
+            }
+            (Mode::Columns, false) if active > 0 => {
+                let from = self.panes[active].folder.clone();
+                let rows = &self.panes[active - 1].rows;
+                if let Some(row) = rows.iter().position(|r| r.entry.path == from) {
+                    self.choose(active - 1, row, folders, page, told);
+                }
+                self.active = active - 1;
+                self.focus(seat, page);
+            }
+            (Mode::Tree, _) => {
+                let rows = &self.panes[0].rows;
+                let last = self.selected.last();
+                let Some(at) = rows.iter().position(|r| Some(&r.entry.path) == last) else {
+                    return false;
+                };
+                if self.toggle(0, at, Some(is_right), folders, page) {
+                    return true;
+                }
+                let rows = &self.panes[0].rows;
+                let depth = rows[at].depth;
+                let to = match is_right {
+                    true => Some(at + 1).filter(|i| rows.get(*i).is_some_and(|r| r.depth > depth)),
+                    false => rows[..at].iter().rposition(|r| r.depth < depth),
+                };
+                if let Some(to) = to {
+                    self.choose(0, to, folders, page, told);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+}
+
+/// Give an object the focus of a seat, or of the first one if it isn't known.
+pub fn focus(id: &str, seat: &str, page: &mut Page) {
+    let seat = (!seat.is_empty()).then(|| val("seat", seat));
+    page.message("focus", id, seat.as_slice());
+}
+
+/// How lists show what there is to know about a file.
+const COLUMNS: [(Sort, &str, &str); 3] = [
+    (
+        Sort::Name,
+        "Name",
+        "flex-row items-center gap-1 flex-1 min-w-0 overflow-clip",
+    ),
+    (Sort::Size, "Size", "flex-row w-20 shrink-0 justify-end"),
+    (
+        Sort::Modified,
+        "Modified",
+        "flex-row w-32 shrink-0 justify-end",
+    ),
+];
+
+fn ranges(text: &str) -> Vec<(usize, usize)> {
+    let parse = |part: &str| {
+        let (first, last) = part.split_once('-').unwrap_or((part, part));
+        Some((first.parse().ok()?, last.parse().ok()?))
+    };
+    text.split(' ').filter_map(parse).collect()
+}
+
+/// The paths of files, in the way that events have them.
+pub fn join_paths(paths: &[PathBuf]) -> String {
+    let paths = paths.iter().map(|p| p.to_string_lossy());
+    paths.collect::<Vec<_>>().join("\n")
+}

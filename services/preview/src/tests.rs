@@ -1,0 +1,112 @@
+use byo_icons::out::test_out;
+
+use super::*;
+
+struct Test {
+    previews: Previews,
+    take: Box<dyn Fn() -> String>,
+}
+
+impl Test {
+    fn new() -> Self {
+        let (out, take) = test_out();
+        let previews = Previews {
+            out,
+            queue: Queue::default(),
+            shown: HashMap::new(),
+            next: 0,
+        };
+        let take = Box::new(take);
+        Self { previews, take }
+    }
+
+    fn send(&mut self, commands: &str) -> String {
+        let commands = parse(commands).unwrap();
+        commands.into_iter().for_each(|c| self.previews.command(c));
+        (self.take)()
+    }
+
+    /// What there is to do
+    fn jobs(&self) -> Vec<Job> {
+        self.previews.queue.0.lock().unwrap().drain(..).collect()
+    }
+}
+
+#[test]
+fn thumbnails() {
+    let mut t = Test::new();
+    let props = "kind=thumbnail path=/a.png size=64 modified=";
+    let out = t.send(&format!("?expand 0 files:t {props}1"));
+    assert!(out.contains("::_"), "the icon at first: {out}");
+    let old = t.jobs();
+    let out = t.send(&format!("?expand 1 files:t {props}1"));
+    assert!(
+        out.contains(".expand 1") && t.jobs().is_empty(),
+        "nothing new"
+    );
+    t.send(&format!("?expand 2 files:t {props}2"));
+    let new = t.jobs();
+    let picture = || {
+        Some(Made::Picture(Picture {
+            width: 128,
+            height: 64,
+            rgba: vec![0; 128 * 64 * 4],
+        }))
+    };
+    t.previews.made(&old[0], picture());
+    assert_eq!((t.take)(), "", "too late");
+    t.previews.made(&new[0], picture());
+    let out = (t.take)();
+    assert!(out.contains("a=t,i=1"), "{out}");
+    assert!(
+        out.contains("width=64.0") && out.contains("height=32.0"),
+        "{out}"
+    );
+    assert!(!out.contains("::_"), "{out}");
+    let out = t.send("-thumbnail files:t");
+    assert!(out.contains("a=d,d=I,i=1"), "{out}");
+}
+
+#[test]
+fn previews_of_text() {
+    let folder = std::env::temp_dir().join(format!("byo-text-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    std::fs::write(folder.join("a.txt"), "one\ttwo\r\nthree").unwrap();
+    let job = |name: &str| Job {
+        id: "x".into(),
+        path: folder.join(name),
+        kind: None,
+        size: None,
+        modified: String::new(),
+    };
+    let text = Made::Text("one    two\nthree".into());
+    assert_eq!(make(&job("a.txt")), Some(text));
+    assert_eq!(make(&job("")), Some(Made::Facts("1 items".into())));
+    assert_eq!(make(&job("none")), None);
+    std::fs::remove_dir_all(folder).unwrap();
+}
+
+#[test]
+fn previews_fit() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:p kind=file-preview path=/a.png");
+    assert!(out.contains("events=resize"), "{out}");
+    let job = t.jobs().remove(0);
+    let picture = Picture {
+        width: 100,
+        height: 50,
+        rgba: vec![0; 100 * 50 * 4],
+    };
+    t.previews.made(&job, Some(Made::Picture(picture)));
+    (t.take)();
+    let out = t.send("!resize 0 preview:p1-root width=60 height=20");
+    assert!(
+        out.contains("@view p1-picture width=40.0 height=20.0"),
+        "{out}"
+    );
+    let out = t.send("!resize 1 preview:p1-root width=600 height=200");
+    assert!(
+        out.contains("width=100.0 height=50.0"),
+        "not larger than it is: {out}"
+    );
+}

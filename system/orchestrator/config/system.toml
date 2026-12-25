@@ -26,6 +26,15 @@ command = "cargo run -p byo-text"
 name = "windows"
 command = "cargo run -p byo-windows"
 
+# Views of folders, dialogs for choosing files, and pictures of what is in them
+[[process]]
+name = "files"
+command = "cargo run -p byo-files"
+
+[[process]]
+name = "preview"
+command = "cargo run -p byo-preview"
+
 # Wayland and X11 apps. After `--` is what it starts itself.
 [[process]]
 name = "wayland"

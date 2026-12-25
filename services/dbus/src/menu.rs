@@ -8,7 +8,7 @@ use byo::emitter::Emitter;
 use zbus::{Connection, OwnedVariant, Proxy, Variant};
 
 use crate::notifications::number;
-use crate::out::{clean, flag, val};
+use byo_icons::out::{clean, flag, val};
 
 const INTERFACE: &str = "com.canonical.dbusmenu";
 

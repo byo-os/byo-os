@@ -3,6 +3,7 @@
 use std::path::{Path, PathBuf};
 use std::sync::OnceLock;
 
+use image::ImageDecoder;
 use resvg::{tiny_skia, usvg};
 
 /// What symbols are drawn with. Nobody says which color is behind them, and this can be seen on
@@ -21,8 +22,15 @@ pub const LARGE: u32 = 256;
 /// The largest file that is read.
 const MAX_FILE: u64 = 32 * 1024 * 1024;
 
+/// The longest side of a picture that is read.
+const MAX_SIDE: u32 = 16384;
+
 /// Themes to look in, the best first. All others are supposed to add to `hicolor`.
 const THEMES: [&str; 5] = ["hicolor", "Adwaita", "Papirus", "breeze", "gnome"];
+
+/// For files, it matters that they look alike. So these come first, and one theme is asked for
+/// all names before the next.
+const FILE_THEMES: [&str; 5] = ["Papirus", "breeze", "Adwaita", "gnome", "hicolor"];
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Picture {
@@ -81,7 +89,7 @@ impl Picture {
         Some(picture.shrink(SIZE))
     }
 
-    fn shrink(self, size: u32) -> Self {
+    pub fn shrink(self, size: u32) -> Self {
         if self.width.max(self.height) <= size {
             return self;
         }
@@ -102,6 +110,73 @@ impl From<image::DynamicImage> for Picture {
             rgba: image.into_raw(),
         }
     }
+}
+
+/// The icon for a kind of file, or for a folder with a certain name. There always is one.
+pub fn of_file(names: &[String], size: u32) -> Picture {
+    static FOLDERS: OnceLock<Vec<Folders>> = OnceLock::new();
+    let themes = FOLDERS.get_or_init(|| {
+        let roots = crate::types::data_folders();
+        let of = |theme: &str| {
+            let roots = roots.iter().rev();
+            let all = roots.flat_map(|r| folders_of(&r.join("icons").join(theme)));
+            let is_right = |(folder, _): &(PathBuf, u32)| {
+                let folder = folder.to_string_lossy();
+                !folder.contains("symbolic")
+                    && ["mime", "places"].iter().any(|p| folder.contains(p))
+            };
+            all.filter(is_right).collect()
+        };
+        FILE_THEMES.iter().map(|t| of(t)).collect()
+    });
+    let mut names = names.iter().filter(|n| !n.contains('/')).peekable();
+    let is_folder = names.peek().is_some_and(|n| n.contains("folder"));
+    let names: Vec<_> = names.collect();
+    let found = themes.iter().find_map(|theme| {
+        let path = names.iter().find_map(|name| find_in(name, theme))?;
+        read(&path, size).ok()
+    });
+    found.unwrap_or_else(|| own_icon(is_folder, &names, size))
+}
+
+/// Without any theme, there still are folders and sheets of paper.
+fn own_icon(is_folder: bool, names: &[&String], size: u32) -> Picture {
+    let is = |part: &str| names.iter().any(|n| n.contains(part));
+    let color = match () {
+        () if is("image") => "#22c55e",
+        () if is("video") => "#a855f7",
+        () if is("audio") => "#ec4899",
+        () if is("font") => "#f97316",
+        () if is("model") => "#14b8a6",
+        () if is("package") || is("zip") || is("compressed") => "#eab308",
+        () if is("pdf") => "#ef4444",
+        () if is("text") || is("json") || is("xml") => "#3b82f6",
+        () => "#71717a",
+    };
+    let shape = match is_folder {
+        true => "<path d='M4 14a5 5 0 0 1 5-5h14l6 6h26a5 5 0 0 1 5 5v5H4z' fill='#2f7fd6'/>\
+                 <rect x='4' y='20' width='56' height='36' rx='5' fill='#5aa7f2'/>"
+            .to_owned(),
+        false => format!(
+            "<path d='M12 8a5 5 0 0 1 5-5h22l13 13v40a5 5 0 0 1-5 5H17a5 5 0 0 1-5-5z' \
+             fill='#e4e4e7'/><path d='M39 3l13 13H43a4 4 0 0 1-4-4z' fill='#a1a1aa'/>\
+             <rect x='20' y='28' width='24' height='4' rx='2' fill='{color}'/>\
+             <rect x='20' y='37' width='24' height='4' rx='2' fill='{color}'/>\
+             <rect x='20' y='46' width='15' height='4' rx='2' fill='{color}'/>"
+        ),
+    };
+    let svg =
+        format!("<svg xmlns='http://www.w3.org/2000/svg' width='64' height='64'>{shape}</svg>");
+    draw(svg.as_bytes(), size, false).expect("it is valid")
+}
+
+/// Draw a file that is a picture. SVG is made as large as asked for, others at most.
+pub fn decode(data: &[u8], size: u32) -> Option<Picture> {
+    let start = String::from_utf8_lossy(&data[..data.len().min(1024)]).into_owned();
+    if start.contains("<svg") || data.starts_with(&[0x1f, 0x8b]) {
+        return draw(data, size, false).ok();
+    }
+    Some(decode_pixels(data).ok()?.shrink(size))
 }
 
 /// A name, a path or a `file:` URI, and maybe where the app has its own icons.
@@ -127,27 +202,39 @@ fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
     }
     let data = std::fs::read(path)?;
     if path.extension().is_none_or(|e| e != "svg") {
-        let mut reader = image::ImageReader::new(std::io::Cursor::new(&data));
-        let mut limits = image::Limits::default();
-        limits.max_image_width = Some(8192);
-        limits.max_image_height = Some(8192);
-        reader.limits(limits);
-        let image = reader.with_guessed_format()?.decode()?;
-        return Ok(Picture::from(image).shrink(size));
+        return Ok(decode_pixels(&data)?.shrink(size));
     }
     let data = match std::str::from_utf8(&data) {
         Ok(text) if text.contains("ColorScheme-Text") => text.replace(BREEZE.0, BREEZE.1).into(),
         _ => data,
     };
-    let tree = usvg::Tree::from_data(&data, &usvg::Options::default(), &Default::default())?;
-    let scale = size.min(SIZE) as f32 / tree.size().width().max(tree.size().height());
+    // These have a single color, which should be that of the text around them.
+    let is_symbolic = path.to_string_lossy().contains("symbolic");
+    draw(&data, size.min(SIZE), is_symbolic)
+}
+
+fn decode_pixels(data: &[u8]) -> Result<Picture, Box<dyn std::error::Error>> {
+    let mut reader = image::ImageReader::new(std::io::Cursor::new(data));
+    let mut limits = image::Limits::default();
+    limits.max_image_width = Some(MAX_SIDE);
+    limits.max_image_height = Some(MAX_SIDE);
+    reader.limits(limits);
+    let mut decoder = reader.with_guessed_format()?.into_decoder()?;
+    // Cameras save how they were held.
+    let turned = decoder.orientation()?;
+    let mut image = image::DynamicImage::from_decoder(decoder)?;
+    image.apply_orientation(turned);
+    Ok(image.into())
+}
+
+fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn std::error::Error>> {
+    let tree = usvg::Tree::from_data(data, &usvg::Options::default(), &Default::default())?;
+    let scale = size as f32 / tree.size().width().max(tree.size().height());
     let side = |length: f32| (length * scale).round().max(1.0) as u32;
     let (width, height) = (side(tree.size().width()), side(tree.size().height()));
     let mut pixels = tiny_skia::Pixmap::new(width, height).ok_or("too large")?;
     let transform = tiny_skia::Transform::from_scale(scale, scale);
     resvg::render(&tree, transform, &mut pixels.as_mut());
-    // These have a single color, which should be that of the text around them.
-    let is_symbolic = path.to_string_lossy().contains("symbolic");
     let rgba = pixels.pixels().iter().flat_map(|pixel| {
         let c = pixel.demultiply();
         match is_symbolic {
@@ -162,7 +249,7 @@ fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
     })
 }
 
-fn decode_uri(uri: &str) -> String {
+pub fn decode_uri(uri: &str) -> String {
     let mut bytes = Vec::new();
     let mut rest = uri.as_bytes();
     while let Some((first, after)) = rest.split_first() {
@@ -213,18 +300,15 @@ fn find_in(name: &str, folders: &Folders) -> Option<PathBuf> {
 }
 
 fn shared_folders() -> Folders {
-    let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
-    let home = var("HOME").unwrap_or_default();
-    let mut roots = vec![var("XDG_DATA_HOME").unwrap_or(format!("{home}/.local/share"))];
-    let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
-    roots.extend(shared.split(':').map(str::to_owned));
+    let mut roots = crate::types::data_folders();
+    roots.reverse();
     let mut all = Folders::new();
     for theme in THEMES {
         for root in &roots {
-            all.extend(folders_of(&Path::new(root).join("icons").join(theme)));
+            all.extend(folders_of(&root.join("icons").join(theme)));
         }
     }
-    all.extend(roots.iter().map(|r| (Path::new(r).join("pixmaps"), 48)));
+    all.extend(roots.iter().map(|r| (r.join("pixmaps"), 48)));
     all
 }
 
@@ -290,6 +374,14 @@ mod tests {
         assert_eq!(Picture::from_argb(2, 1, &[9, 1, 2, 3]), None);
         let large = Picture::from_argb(128, 64, &[255; 128 * 64 * 4]).unwrap();
         assert_eq!((large.width, large.height), (64, 32));
+    }
+
+    #[test]
+    fn own_icons() {
+        let name = |n: &str| own_icon(n == "folder", &[&n.to_owned()], 64);
+        let (folder, image, text) = (name("folder"), name("image-png"), name("text-plain"));
+        assert_eq!((folder.width, folder.height), (64, 64));
+        assert!(folder != image && image != text);
     }
 
     #[test]

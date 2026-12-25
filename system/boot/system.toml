@@ -24,6 +24,16 @@ command = "byo-clipboard"
 name = "windows"
 command = "byo-windows"
 
+# Views of folders, and dialogs for choosing files
+[[process]]
+name = "files"
+command = "byo-files"
+
+# Pictures of what is in files
+[[process]]
+name = "preview"
+command = "byo-preview"
+
 # Wayland and X11 apps. They need the display that it says when it starts. It can also start
 # them itself: args = ["byo-0", "1", "--", "foot"]
 [[process]]

@@ -156,6 +156,9 @@ other block, and unmentioned slots are preserved. An explicitly empty
 and `::_ { ... }` are the same thing: the default slot. The daemon is
 only asked to expand again if props change, not for new content.
 
+What a daemon puts into the objects of its expansion later, with ordinary commands, belongs to
+the expansion as well, until the next one.
+
 **Nested controls**: a slot block directly inside a claimed object in an
 expansion provides content for that object. Anywhere else in an
 expansion it is a placeholder. So a daemon can pass content on with
@@ -706,6 +709,13 @@ dark. `byo-panel` shows them. `byo-dbus` makes the same objects for programs tha
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 
+### Files
+
+`byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of
+files for everyone. `byo-preview` makes the pictures of what is in files (`thumbnail`,
+`file-preview`). They only know each other by these types. See
+[`services/files/FILES.md`](services/files/FILES.md).
+
 ### Wayland and X11 apps
 
 `byo-wayland` is a Wayland compositor to its clients, and an ordinary client of the
@@ -733,7 +743,7 @@ like `.move` and `.delete`, which keys are only bound to. See
 ```
 libs/       — Shared libraries (byo escape code lib, multi-language)
 system/     — Core infrastructure (compositor, orchestrator)
-services/   — System daemons (controls, text, windows, clipboard, Wayland, D-Bus)
+services/   — System daemons (controls, text, windows, clipboard, files, Wayland, D-Bus)
 apps/       — Userland applications (any language)
 ```
 

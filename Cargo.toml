@@ -4,11 +4,14 @@ members = [
     "apps/panel",
     "libs/byo",
     "libs/byo-macros",
+    "libs/icons",
     "system/compositor",
     "system/orchestrator",
     "services/clipboard",
     "services/controls",
     "services/dbus",
+    "services/files",
+    "services/preview",
     "services/text",
     "services/wayland",
     "services/windows",
@@ -19,6 +22,7 @@ edition = "2024"
 
 [workspace.dependencies]
 byo = { path = "libs/byo" }
+byo-icons = { path = "libs/icons" }
 byo-macros = { path = "libs/byo-macros" }
 bevy = { version = "0.20", features = ["ui", "bevy_pbr", "system_font_discovery", "custom_cursor"] }
 tokio = { version = "1", features = ["full"] }

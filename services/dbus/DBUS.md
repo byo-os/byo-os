@@ -21,6 +21,7 @@ one of these things, it leaves it to that one.
 | `com.canonical.dbusmenu`         | `menu`, `menu-item`        | `src/menu.rs`               |
 | `org.mpris.MediaPlayer2.*`       | `media-player`             | `src/players.rs`            |
 | `org.freedesktop.impl.portal.Settings` | `appearance`, which it observes | `src/settings.rs`  |
+| `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
 
 - Apps ask `xdg-desktop-portal` for the settings, which asks `byo-dbus`, as `byo.portal` and
   `system/boot/byo-portals.conf` say.
@@ -31,8 +32,9 @@ one of these things, it leaves it to that one.
 
 ## What is missing
 
-- Portals for files, links and so on are those of `xdg-desktop-portal-gtk`. The type
-  `file-dialog` isn't implemented yet.
+- Portals for links, printing and so on are those of `xdg-desktop-portal-gtk`.
+- File dialogs aren't tied to the window that opened them, and don't show the extra `choices`
+  that a few apps have.
 - Menu bars of windows, `com.canonical.AppMenu.Registrar`
 - Very old tray icons of X11 apps, with XEmbed
 - Sounds, links and inline replies in notifications

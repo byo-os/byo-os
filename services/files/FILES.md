@@ -1,0 +1,105 @@
+# Files
+
+`byo-files` shows files for everyone, so that they look and work the same everywhere. It has
+the names, sizes and icons. What is in files is shown by `byo-preview`. Both are ordinary
+programs, and others can take their place by claiming the same types.
+
+| Type | Claimed by | What it is |
+|---|---|---|
+| `file-view` | files | the files in a folder, as icons, list, tree or columns |
+| `file-browser` | files | the same, with places at the side and a bar at the top |
+| `file-dialog` | files | a window for choosing files |
+| `file-icon` | files | the icon of a file or a kind of files |
+| `thumbnail` | preview | a small picture of what is in a file |
+| `file-preview` | preview | a large one, or its text |
+
+[`examples/47-files.py`](../../examples/47-files.py) uses most of them.
+
+## Views
+
+```
++file-view files path="/home/ana/Pictures" view=grid multiple class="w-full h-full"
+```
+
+| Prop | Meaning |
+|---|---|
+| `path` | The folder. `~` is the home folder, which it also is without this |
+| `view` | `grid`, `list` (default), `tree` or `columns` |
+| `sort`, `descending` | `name` (default), `size`, `modified` or `kind` |
+| `multiple` | Several files can be selected |
+| `filter` | Patterns such as `"*.png *.jpg"`. Folders are always shown |
+| `only-folders`, `show-hidden` | |
+| `class`, `width`, `height`, `autofocus` | as on views |
+
+People can change the first three themselves, so a prop counts only when the app gives it
+another value. What is selected stays if the view changes.
+
+| Event | Meaning |
+|---|---|
+| `!select` | `paths`: all files that are selected now, one per line |
+| `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves |
+| `!navigate` | `path`: another folder is shown |
+
+Messages: `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
+is), `.new-folder name=` and `.focus`.
+
+Folders are watched, so what changes on the disk changes on the screen. The lists are those of
+the [controls daemon](../controls/LISTS.md), so folders can have any number of files.
+
+| Key | |
+|---|---|
+| Letters | go to the file that begins with them |
+| Space | look into the file, and close that again |
+| Backspace, Alt+Up | the folder that this one is in |
+| Alt+Left, Alt+Right | back and forward |
+| Left, Right | in trees, close and open folders. In columns, go to the next |
+| Ctrl+1 to Ctrl+4 | icons, list, tree, columns |
+| Ctrl+H | show hidden files |
+
+## Dialogs
+
+```
++file-dialog open mode=open title="Open a picture" parent=editor multiple
+  filters="Pictures:*.png *.jpg;All:*"
+!select 0 open paths="/home/ana/a.png\n/home/ana/b.png" filter=Pictures
+!close 0 open
+```
+
+- `mode` is `open`, `save` or `folder`. `name` and `folder` are what to suggest, `filter` the
+  name of the filter to begin with, and `accept` what the button says.
+- `parent` is the window that waits for it.
+- `!select` has the paths, one per line, and `!close` means that nothing was chosen. The app
+  destroys the object after either.
+- For `save`, people were asked already if they want to replace a file.
+
+It has to be at the top level, not in a window.
+
+## Icons
+
+`+file-icon i path="/home/ana/a.png" size=32` or `+file-icon i type=image/png`.
+
+Kinds of files come from the shared MIME database, and from how a file begins if its name says
+nothing. Icons are those of the first theme that has any (Papirus, Breeze, Adwaita, GNOME).
+Without any, simple ones are drawn.
+
+## Previews
+
+```
++thumbnail t path="/home/ana/a.png" size=64 modified=1766660000 { +view icon … }
++file-preview p path="/home/ana/a.png" class="w-full h-full"
+```
+
+What is in a `thumbnail` is shown until there is a picture, and stays if there is none. Without
+a program that claims the type, it is all there is. `type` can be given if it is known.
+`modified` can be anything that is different when the file is.
+
+Thumbnails are shared with other programs, in `~/.cache/thumbnails`. Pictures are read by
+`byo-preview` itself, videos and rare kinds of pictures with `ffmpeg`, and PDFs with
+`pdftoppm`, if they are installed.
+
+## Limits
+
+- These are the files of the computer that the daemon runs on.
+- Names that aren't valid UTF-8 are shown, but can't be chosen. Paths with a line break can't be
+  told from two.
+- Files can't be moved, renamed or deleted yet, and videos don't play in previews.

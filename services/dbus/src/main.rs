@@ -1,11 +1,10 @@
 //! Programs that use D-Bus tell the desktop things in ways that all desktops know. This turns
 //! them into the objects of `../DESKTOP.md`. See `DBUS.md`.
 
-mod icons;
+mod files;
 mod markup;
 mod menu;
 mod notifications;
-mod out;
 mod players;
 mod settings;
 mod tray;
@@ -20,8 +19,9 @@ use tokio::sync::mpsc;
 use zbus::Connection;
 use zbus::fdo::{RequestNameFlags, RequestNameReply};
 
+use byo_icons::out::SharedOut;
+use files::Files;
 use notifications::Notifications;
-use out::SharedOut;
 use players::Players;
 use settings::Settings;
 use tray::Tray;
@@ -100,6 +100,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     let tray = Tray::new(out.clone());
     let players = Players::new(out.clone());
     let settings = Settings::default();
+    let files = Files::new(out.clone());
     // First the objects, so that nobody finds a name without them.
     let server = connection.object_server();
     server
@@ -107,6 +108,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
         .await?;
     server.at(tray::PATH, tray.clone()).await?;
     server.at(settings::PATH, settings.clone()).await?;
+    server.at(settings::PATH, files.clone()).await?;
     for name in [notifications::NAME, tray::NAME, settings::NAME] {
         claim(&connection, name).await;
     }
@@ -146,6 +148,10 @@ async fn run(connection: Connection) -> zbus::Result<()> {
                     notifications
                         .event(&connection, &kind, &target, &props)
                         .await;
+                    continue;
+                }
+                if target.starts_with('f') {
+                    files.event(&kind, &target, props);
                     continue;
                 }
                 let event = Event {

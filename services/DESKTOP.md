@@ -26,7 +26,7 @@ What is here applies to all of them:
 | `menu`, `menu-item`           | [Menus](#menus)                         | `com.canonical.dbusmenu` |
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
-| `file-dialog`                 | [Choosing files](#file-dialogs)         | not yet             |
+| `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
 
 There is no type for these, as they exist already:
 
@@ -158,19 +158,14 @@ last one to play.
 
 ## File dialogs
 
-Not implemented yet. A program that wants a file from someone makes an object, and the
-program that has the dialogs answers with an event. This way, it can also be on another
-machine, or not be allowed to see any other files:
+A program that wants a file from someone makes an object, and the program that has the dialogs
+answers with an event. So it can also be on another machine, or not be allowed to see any other
+files:
 
 ```
-+file-dialog open mode=open title="Open a picture" parent=editor multiple
-  filters="Pictures:*.png *.jpg;All:*"
-!select 0 open paths="/home/ana/a.png\n/home/ana/b.png" filter=Pictures
-!close 0 open
++file-dialog open mode=open title="Open a picture" filters="Pictures:*.png *.jpg;All:*"
+!select 0 open paths="/home/ana/a.png" filter=Pictures
 ```
 
-- `mode` is `open`, `save` or `folder`. `name` and `folder` are what to suggest.
-- `parent` is the window that waits for it.
-- `!select` has the paths, one per line, and `!close` means that nothing was chosen. The
-  program destroys the object after either.
-- Whoever shows the dialog claims `file-dialog`, so there is only one.
+`byo-files` claims the type. It also has views of folders for apps. See
+[`files/FILES.md`](files/FILES.md).

@@ -46,6 +46,13 @@ impl SharedOut {
 }
 
 impl Out {
+    /// Commands that were written with an [`Emitter`] before.
+    pub fn send(&mut self, commands: &[u8]) {
+        let parts = [b"\x1b_B", commands, b"\x1b\\"];
+        let result = parts.iter().try_for_each(|p| self.writer.write_all(p));
+        self.check(result);
+    }
+
     fn check(&mut self, result: io::Result<()>) {
         if let Err(e) = result.and_then(|()| self.writer.flush()) {
             // Nobody is there any more.
@@ -107,8 +114,8 @@ pub fn clean(text: &str, limit: usize) -> String {
     text.chars().filter(shown).take(limit).collect()
 }
 
-/// Returns what was written since the last time.
-#[cfg(test)]
+/// For tests. Also returns what was written since the last time.
+#[doc(hidden)]
 pub fn test_out() -> (SharedOut, impl Fn() -> String) {
     #[derive(Clone, Default)]
     struct Buffer(Arc<Mutex<Vec<u8>>>);

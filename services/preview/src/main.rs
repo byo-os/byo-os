@@ -1,0 +1,412 @@
+//! Shows what is in files, small as `thumbnail` and large as `file-preview`.
+//! See `services/files/FILES.md`.
+//!
+//! This is a program of its own because files can be broken in ways that nobody has thought of.
+//! If it crashes, there only are icons for a moment.
+
+mod make;
+
+use std::collections::{HashMap, VecDeque};
+use std::io::{self, Read, Write};
+use std::path::PathBuf;
+use std::sync::mpsc::{self, Sender};
+use std::sync::{Arc, Condvar, Mutex};
+
+use byo::parser::parse;
+use byo::protocol::RequestKind;
+use byo::scanner::{Handler, Scanner};
+use byo::{Command, Prop};
+use byo_icons::icons::Picture;
+use byo_icons::out::{Image, SharedOut, val};
+use byo_icons::types;
+
+/// So much of a text is shown.
+const TEXT_LENGTH: u64 = 16 * 1024;
+const TEXT_LINES: usize = 300;
+
+/// How large a preview is made, in pixels.
+const PREVIEW: u32 = 1600;
+
+/// What has to be made.
+#[derive(Debug, Clone, PartialEq)]
+struct Job {
+    id: String,
+    path: PathBuf,
+    kind: Option<String>,
+    /// `None` for a preview
+    size: Option<u32>,
+    modified: String,
+}
+
+#[derive(Debug, PartialEq)]
+enum Made {
+    Picture(Picture),
+    Text(String),
+    /// What it is, for those that can't be shown
+    Facts(String),
+}
+
+enum Input {
+    Commands(Vec<Command>),
+    Made(Job, Option<Made>),
+    End,
+}
+
+/// The newest first: what someone has just scrolled to matters more than what they have passed.
+type Queue = Arc<(Mutex<VecDeque<Job>>, Condvar)>;
+
+struct Shown {
+    job: Job,
+    number: u64,
+    class: String,
+    content: Option<Content>,
+    /// How much space there is for a preview.
+    space: (f64, f64),
+}
+
+impl Shown {
+    /// How large a picture is shown: as large as fits, but not larger than it is.
+    fn fit(&self, width: u32, height: u32) -> [Prop; 2] {
+        let (width, height) = (f64::from(width), f64::from(height));
+        let space = self.job.size.map_or(self.space, |s| (s.into(), s.into()));
+        let scale = (space.0 / width).min(space.1 / height).min(1.0);
+        [("width", width), ("height", height)]
+            .map(|(name, side)| val(name, format!("{:.1}", (side * scale).max(1.0))))
+    }
+}
+
+enum Content {
+    Picture(Image, u32, u32),
+    Text(String),
+    Facts(String),
+}
+
+struct Previews {
+    out: SharedOut,
+    queue: Queue,
+    shown: HashMap<String, Shown>,
+    next: u64,
+}
+
+fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
+    props.iter().find_map(|p| match p {
+        Prop::Value { key, value } if key == name => Some(value.as_ref()),
+        _ => None,
+    })
+}
+
+fn make(job: &Job) -> Option<Made> {
+    let kind = match &job.kind {
+        Some(kind) => kind.clone(),
+        None => make::kind_of(&job.path).to_owned(),
+    };
+    if let Some(size) = job.size {
+        return make::thumbnail(&job.path, &kind, size * 2).map(Made::Picture);
+    }
+    if let Some(picture) = make::picture(&job.path, &kind, PREVIEW) {
+        return Some(Made::Picture(picture));
+    }
+    let start = make::start_of(&job.path, TEXT_LENGTH);
+    if !start.is_empty() && types::is_text(&start) {
+        let text = String::from_utf8_lossy(&start).replace("\r\n", "\n");
+        let text = text.trim_end_matches('\u{fffd}').replace('\t', "    ");
+        let is_shown = |c: &char| !c.is_control() || *c == '\n';
+        let lines: Vec<&str> = text.lines().take(TEXT_LINES).collect();
+        let text = lines.join("\n").chars().filter(is_shown).collect();
+        return Some(Made::Text(text));
+    }
+    let info = std::fs::metadata(&job.path).ok()?;
+    let facts = match info.is_dir() {
+        true => {
+            let count = std::fs::read_dir(&job.path).map_or(0, Iterator::count);
+            format!("{count} items")
+        }
+        false => format!("{kind}\n{} bytes", info.len()),
+    };
+    Some(Made::Facts(facts))
+}
+
+impl Previews {
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Request {
+                kind: RequestKind::Expand,
+                seq,
+                targets,
+                props,
+            } => {
+                let id = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                self.expand(seq, &id, &props);
+            }
+            Command::Request { kind, seq, .. } => self
+                .out
+                .batch(|em| em.response(kind.as_str(), seq, &[val("error", "unhandled")])),
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                if kind.as_str() == "resize" {
+                    self.resize(&id, &props);
+                }
+                let handled = [val("handled", "false")];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+            }
+            Command::Destroy { id, .. } => {
+                if let Some(shown) = self.shown.remove(id.as_ref()) {
+                    self.forget(shown.content);
+                    let mut queue = self.queue.0.lock().expect("nobody panics with it");
+                    queue.retain(|job| job.id != *id);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn resize(&mut self, id: &str, props: &[Prop]) {
+        let id = id.split_once(':').map_or(id, |(_, local)| local);
+        let number = id.strip_prefix('p').and_then(|i| i.strip_suffix("-root"));
+        let number = number.and_then(|n| n.parse::<u64>().ok());
+        let side = |name| get(props, name).and_then(|s| s.parse().ok()).unwrap_or(0.0);
+        let shown = self.shown.values_mut().find(|s| Some(s.number) == number);
+        let Some(shown) = shown else {
+            return;
+        };
+        shown.space = (side("width"), side("height"));
+        if let Some(Content::Picture(_, width, height)) = shown.content {
+            let size = shown.fit(width, height);
+            let id = format!("p{}-picture", shown.number);
+            self.out.batch(|em| em.patch("view", &id, &size));
+        }
+    }
+
+    fn forget(&self, content: Option<Content>) {
+        if let Some(Content::Picture(image, ..)) = content {
+            self.out.lock().forget(image);
+        }
+    }
+
+    fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
+        let is_thumbnail = get(props, "kind") == Some("thumbnail");
+        let size = get(props, "size").and_then(|s| s.parse().ok());
+        let job = Job {
+            id: id.to_owned(),
+            path: get(props, "path").unwrap_or_default().into(),
+            kind: get(props, "type").map(str::to_owned),
+            size: is_thumbnail.then(|| size.unwrap_or(64u32).clamp(8, 512)),
+            modified: get(props, "modified").unwrap_or_default().to_owned(),
+        };
+        let class = get(props, "class").unwrap_or_default().to_owned();
+        let old = self.shown.remove(id);
+        let is_new = old.as_ref().is_none_or(|o| o.job != job);
+        let number = old.as_ref().map(|o| o.number).unwrap_or_else(|| {
+            self.next += 1;
+            self.next
+        });
+        // If it is the same file, the old picture stays until there is a new one.
+        let is_same = old.as_ref().is_some_and(|o| o.job.path == job.path);
+        let space = old.as_ref().map_or((0.0, 0.0), |o| o.space);
+        let mut content = old.and_then(|o| o.content);
+        if !is_same {
+            self.forget(content.take());
+        }
+        let shown = Shown {
+            job: job.clone(),
+            number,
+            class,
+            content,
+            space,
+        };
+        self.out
+            .batch(|em| em.expanded_with(seq, |em| draw(em, &shown)));
+        self.shown.insert(id.to_owned(), shown);
+        if is_new && job.path.is_absolute() {
+            let (queue, wake) = &*self.queue;
+            let mut queue = queue.lock().expect("nobody panics with it");
+            queue.retain(|j| j.id != job.id);
+            queue.push_front(job);
+            wake.notify_one();
+        }
+    }
+
+    fn made(&mut self, job: &Job, made: Option<Made>) {
+        let is_wanted = self.shown.get(&job.id).is_some_and(|s| s.job == *job);
+        let (Some(made), true) = (made, is_wanted) else {
+            return;
+        };
+        let content = match made {
+            Made::Picture(picture) => {
+                let image = self.out.lock().upload(&picture);
+                Content::Picture(image, picture.width, picture.height)
+            }
+            Made::Text(text) => Content::Text(text),
+            Made::Facts(facts) => Content::Facts(facts),
+        };
+        let Some(shown) = self.shown.get_mut(&job.id) else {
+            return;
+        };
+        let before = shown.content.replace(content);
+        let shown = &self.shown[&job.id];
+        self.out.batch(|em| {
+            em.destroy("view", &format!("p{}", shown.number))?;
+            em.patch_with(
+                "view",
+                &format!("p{}-root", shown.number),
+                &[] as &[Prop],
+                |em| draw_content(em, shown),
+            )
+        });
+        self.forget(before);
+    }
+}
+
+type Em<'a, W> = &'a mut byo::emitter::Emitter<W>;
+
+fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
+    let class = match shown.job.size {
+        Some(_) => "relative items-center justify-center shrink-0".to_owned(),
+        None => format!(
+            "relative items-center justify-center overflow-clip {}",
+            shown.class
+        ),
+    };
+    let mut props = vec![val("class", class)];
+    if let Some(size) = shown.job.size {
+        props.push(val("width", size.to_string()));
+        props.push(val("height", size.to_string()));
+    } else {
+        props.push(val("events", "resize"));
+    }
+    em.upsert_with("view", &format!("p{}-root", shown.number), &props, |em| {
+        draw_content(em, shown)
+    })
+}
+
+fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
+    let id = format!("p{}", shown.number);
+    let center = [val("class", "items-center justify-center w-full h-full")];
+    match &shown.content {
+        // The icon that whoever wants it has put there
+        None => em.upsert_with("view", &id, &center, |em| {
+            em.slot_push("_")?;
+            em.pop()
+        }),
+        Some(Content::Picture(image, width, height)) => {
+            let mut props = vec![image.prop("background-image")];
+            props.extend(shown.fit(*width, *height));
+            props.push(val("class", "rounded-sm shrink-0"));
+            em.upsert_with("view", &id, &center, |em| {
+                em.upsert("view", &format!("{id}-picture"), &props)
+            })
+        }
+        Some(Content::Text(text)) => {
+            em.upsert_with("view", &id, &[val("class", "w-full h-full")], |em| {
+                let class = [val("class", "w-full h-full")];
+                em.upsert_with("scroll-view", &format!("{id}-scroll"), &class, |em| {
+                    let class = "text-xs font-mono text-zinc-300 p-2";
+                    let props = [val("content", &**text), val("class", class)];
+                    em.upsert("text", &format!("{id}-text"), &props)
+                })
+            })
+        }
+        Some(Content::Facts(facts)) => {
+            let class = "flex-col items-center justify-center gap-2 w-full h-full";
+            em.upsert_with("view", &id, &[val("class", class)], |em| {
+                em.upsert_with("view", &format!("{id}-slot"), &[] as &[Prop], |em| {
+                    em.slot_push("_")?;
+                    em.pop()
+                })?;
+                let class = "text-xs text-center text-zinc-400";
+                let props = [val("content", &**facts), val("class", class)];
+                em.upsert("text", &format!("{id}-facts"), &props)
+            })
+        }
+    }
+}
+
+fn work(queue: &Queue, sender: &Sender<Input>) {
+    loop {
+        let job = {
+            let (queue, wake) = &**queue;
+            let mut queue = queue.lock().expect("nobody panics with it");
+            loop {
+                match queue.pop_front() {
+                    Some(job) => break job,
+                    None => queue = wake.wait(queue).expect("nobody panics with it"),
+                }
+            }
+        };
+        // Decoders shouldn't panic, but the others can go on if one does.
+        let made = std::panic::catch_unwind(|| make(&job)).unwrap_or(None);
+        if sender.send(Input::Made(job, made)).is_err() {
+            break;
+        }
+    }
+}
+
+struct Commands(Sender<Input>);
+
+impl Handler for Commands {
+    fn on_byo(&mut self, payload: &[u8]) {
+        let commands = std::str::from_utf8(payload)
+            .map_err(|e| e.to_string())
+            .and_then(|p| parse(p).map_err(|e| e.to_string()));
+        match commands {
+            // Nobody listens any more if everything ends.
+            Ok(commands) => drop(self.0.send(Input::Commands(commands))),
+            Err(e) => tracing::warn!("can't parse: {e}"),
+        }
+    }
+}
+
+fn read(sender: Sender<Input>) {
+    let mut scanner = Scanner::new();
+    let mut commands = Commands(sender.clone());
+    let mut buffer = vec![0; 65536];
+    loop {
+        match io::stdin().read(&mut buffer) {
+            Ok(0) => break,
+            Ok(count) => scanner.feed(&buffer[..count], &mut commands),
+            Err(e) if e.kind() == io::ErrorKind::Interrupted => {}
+            Err(e) => {
+                tracing::error!("can't read stdin: {e}");
+                break;
+            }
+        }
+    }
+    let _ = sender.send(Input::End);
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let queue = Queue::default();
+    let threads = std::thread::available_parallelism().map_or(2, |n| n.get().div_ceil(2).min(4));
+    for _ in 0..threads {
+        let (queue, sender) = (queue.clone(), sender.clone());
+        std::thread::spawn(move || work(&queue, &sender));
+    }
+    let mut previews = Previews {
+        out: SharedOut::new(io::stdout()),
+        queue,
+        shown: HashMap::new(),
+        next: 0,
+    };
+    previews
+        .out
+        .batch(|em| em.claim_many(&["thumbnail", "file-preview"]));
+    std::thread::spawn(move || read(sender));
+    for input in inputs {
+        match input {
+            Input::Commands(commands) => {
+                commands.into_iter().for_each(|c| previews.command(c));
+            }
+            Input::Made(job, made) => previews.made(&job, made),
+            Input::End => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,0 +1,278 @@
+use std::path::Path;
+use std::sync::mpsc::Receiver;
+use std::time::{Duration, Instant};
+
+use byo_icons::out::test_out;
+
+use super::*;
+
+struct Test {
+    files: Files,
+    inputs: Receiver<Input>,
+    take: Box<dyn Fn() -> String>,
+    folder: PathBuf,
+}
+
+impl Drop for Test {
+    fn drop(&mut self) {
+        let _ = std::fs::remove_dir_all(&self.folder);
+    }
+}
+
+impl Test {
+    fn new(name: &str) -> Self {
+        let folder = std::env::temp_dir().join(format!("byo-files-{}-{name}", std::process::id()));
+        for part in ["b/c", "a"] {
+            std::fs::create_dir_all(folder.join(part)).unwrap();
+        }
+        for (name, content) in [
+            ("n10.txt", "x"),
+            ("n2.txt", "xxx"),
+            (".h", ""),
+            ("b/in.txt", ""),
+        ] {
+            std::fs::write(folder.join(name), content).unwrap();
+        }
+        let (out, take) = test_out();
+        let (sender, inputs) = mpsc::channel();
+        Self {
+            files: Files::new(out, sender),
+            inputs,
+            take: Box::new(take),
+            folder,
+        }
+    }
+
+    fn path(&self, name: &str) -> String {
+        self.folder.join(name).display().to_string()
+    }
+
+    fn send(&mut self, commands: &str) -> String {
+        self.files.update(Input::Commands(parse(commands).unwrap()));
+        (self.take)()
+    }
+
+    /// Until something with that in it was written, as folders are read in the background.
+    #[track_caller]
+    fn wait_for(&mut self, part: &str) -> String {
+        let end = Instant::now() + Duration::from_secs(10);
+        let mut all = String::new();
+        while !all.contains(part) {
+            let left = end.saturating_duration_since(Instant::now());
+            let input = self.inputs.recv_timeout(left);
+            self.files
+                .update(input.unwrap_or_else(|_| panic!("no {part:?} in {all}")));
+            all += &(self.take)();
+        }
+        all
+    }
+
+    fn open(&mut self, kind: &str, props: &str) -> String {
+        let path = self.folder.display();
+        let props = format!("?expand 0 app:f kind={kind} path=\"{path}\" {props}");
+        self.send(&props) + &self.wait_for("count=")
+    }
+}
+
+/// The names in the order that they were written.
+fn names(out: &str) -> Vec<&str> {
+    let all = [
+        "n10.txt",
+        "n2.txt",
+        ".h",
+        "in.txt",
+        "content=a",
+        "content=b",
+        "content=c",
+    ];
+    let mut found: Vec<_> = all
+        .iter()
+        .flat_map(|n| out.match_indices(n).map(|(i, _)| (i, *n)))
+        .collect();
+    found.sort();
+    let mut found: Vec<&str> = found.into_iter().map(|f| f.1).collect();
+    found.dedup();
+    found
+}
+
+#[test]
+fn lists_and_selections() {
+    let mut t = Test::new("lists");
+    let out = t.open("file-view", "multiple");
+    assert!(out.contains("count=4"), "{out}");
+    assert_eq!(names(&out), ["content=a", "content=b", "n2.txt", "n10.txt"]);
+
+    let out = t.send("!select 0 files:v1-p1 selected=2-3 current=3 seat=c:s");
+    let wanted = format!(
+        "!select 0 app:f paths=\"{}\\n{}\"",
+        t.path("n2.txt"),
+        t.path("n10.txt")
+    );
+    assert!(out.contains(&wanted), "{wanted} in {out}");
+    let out = t.send("!open 0 files:v1-p1 index=2");
+    assert!(
+        out.contains(&format!("!open 0 app:f path=\"{}\"", t.path("n2.txt")))
+            || out.contains(&format!("!open 0 app:f path={}", t.path("n2.txt"))),
+        "{out}"
+    );
+
+    // The other way round, folders still come first. The selection moves with its files.
+    let out = t.send("!pointerdown 0 files:v1-by-name button=0");
+    assert_eq!(names(&out), ["content=b", "content=a", "n10.txt", "n2.txt"]);
+
+    // Only what the list wants exists.
+    let out = t.send("!range 0 files:v1-p1 first=1 last=2");
+    assert!(
+        out.contains("-list-item v1-p1-r0") && out.contains("-list-item v1-p1-r3"),
+        "{out}"
+    );
+
+    let out = t.send("!keydown 0 files:v1-root key=h mod-ctrl");
+    assert!(out.contains("count=5"), "{out}");
+}
+
+#[test]
+fn going_places() {
+    let mut t = Test::new("places");
+    t.open("file-view", "");
+    let out = t.send("!open 0 files:v1-p1 index=1 seat=c:s");
+    assert!(
+        out.contains("!navigate 0 app:f path=") && out.contains("/b"),
+        "{out}"
+    );
+    assert!(
+        out.contains(".focus v1-p2 seat=c:s"),
+        "the new list has it: {out}"
+    );
+    t.wait_for("in.txt");
+    let out = t.send("!keydown 0 files:v1-root key=Backspace");
+    assert!(out.contains("!navigate 1 app:f"), "{out}");
+    let out = t.wait_for("count=");
+    assert!(out.contains("selected=1-1"), "where one was: {out}");
+    t.send("!keydown 1 files:v1-root key=ArrowLeft mod-alt");
+    t.wait_for("in.txt");
+    // The app repeats what it said at first, which isn't a wish to go back there.
+    let path = t.folder.display().to_string();
+    let out = t.send(&format!(
+        "?expand 1 app:f kind=file-view path=\"{path}\" class=x"
+    ));
+    assert!(out.contains("in.txt"), "{out}");
+}
+
+#[test]
+fn trees_and_columns() {
+    let mut t = Test::new("trees");
+    t.open("file-view", "view=tree");
+    t.send("!pointerdown 0 files:v1-p1-r1-t button=0");
+    let out = t.wait_for("in.txt");
+    assert!(out.contains("count=6"), "{out}");
+    t.send("!select 0 files:v1-p1 selected=1");
+    let out = t.send("!keydown 0 files:v1-root key=ArrowLeft");
+    assert!(out.contains("count=4"), "{out}");
+
+    t.send("!keydown 1 files:v1-root key=4 mod-ctrl");
+    let out = t.send("!select 1 files:v1-p2 selected=1");
+    assert!(out.contains("+list-view v1-p3"), "{out}");
+    t.wait_for("in.txt");
+    let out = t.send("!keydown 2 files:v1-root key=ArrowRight seat=c:s");
+    assert!(
+        out.contains(".focus v1-p3") || out.contains("+list-view v1-p4"),
+        "{out}"
+    );
+    let out = t.send("!select 2 files:v1-p2 selected=2");
+    assert!(out.contains("-view v1-p3-pane"), "{out}");
+    assert!(out.contains("+file-preview"), "{out}");
+}
+
+#[test]
+fn changes_on_the_disk() {
+    let mut t = Test::new("changes");
+    t.open("file-view", "");
+    std::fs::write(t.folder.join("n3.txt"), "").unwrap();
+    let out = t.wait_for("count=5");
+    assert!(out.contains("n3.txt"), "{out}");
+    t.send("!select 0 files:v1-p1 selected=3");
+    std::fs::remove_file(t.folder.join("n3.txt")).unwrap();
+    let out = t.wait_for("!select 1 app:f");
+    assert!(out.contains("count=4"), "{out}");
+    let out = t.send("-file-view app:f");
+    assert!(out.is_empty() && t.files.numbers.is_empty(), "{out}");
+}
+
+#[test]
+fn looking_into_files() {
+    let mut t = Test::new("peek");
+    t.open("file-view", "");
+    t.send("!select 0 files:v1-p1 selected=2");
+    let out = t.send("!keydown 0 files:v1-root key=\" \"");
+    assert!(out.contains("+file-preview v1-peek-file"), "{out}");
+    let out = t.send("!select 1 files:v1-p1 selected=3");
+    assert!(
+        out.contains("v1-peek-file") && out.contains("n10.txt"),
+        "{out}"
+    );
+    let out = t.send("!keydown 1 files:v1-root key=Escape");
+    assert!(out.contains("-view v1-peek"), "{out}");
+}
+
+#[test]
+fn folders_that_are_not_there() {
+    let mut t = Test::new("none");
+    t.send("?expand 0 app:f kind=file-view path=/not/there");
+    t.wait_for("This folder doesn't exist");
+}
+
+fn dialog(t: &mut Test, props: &str) {
+    let folder = t.folder.display();
+    t.send(&format!(
+        "?expand 0 app:d kind=file-dialog folder=\"{folder}\" {props}"
+    ));
+    t.wait_for("count=");
+}
+
+#[test]
+fn opening() {
+    let mut t = Test::new("open");
+    dialog(
+        &mut t,
+        "mode=open parent=main filters=\"Pictures:*.png;Text:*.txt\"",
+    );
+    let out = t.send("!press 0 files:v1-foot-filter");
+    assert!(
+        out.contains("count=4") && out.contains("label=Text"),
+        "{out}"
+    );
+    let out = t.send("!select 0 files:v1-p1 selected=2");
+    assert!(!out.contains("disabled"), "{out}");
+    let out = t.send("!press 1 files:v1-foot-accept");
+    let has_all = ["!select 0 app:d", "n2.txt", "filter=Text"];
+    assert!(has_all.iter().all(|p| out.contains(p)), "{out}");
+    let out = t.send("!close 0 files:v1-window");
+    assert!(out.contains("!close 0 app:d"), "{out}");
+}
+
+#[test]
+fn saving() {
+    let mut t = Test::new("save");
+    dialog(&mut t, "mode=save name=n2.txt");
+    let out = t.send("!press 0 files:v1-foot-accept");
+    assert!(
+        out.contains("already exists") && !out.contains("!select"),
+        "{out}"
+    );
+    let out = t.send("!input 0 files:v1-foot-name value=new.txt");
+    assert!(out.contains("-view v1-foot-ask"), "{out}");
+    let out = t.send("!keydown 0 files:v1-outer key=Enter");
+    assert!(
+        out.contains("!select 0 app:d") && out.contains("new.txt"),
+        "{out}"
+    );
+    t.send("!input 1 files:v1-foot-name value=\"../up\"");
+    let out = t.send("!press 1 files:v1-foot-accept");
+    assert!(!out.contains("!select"), "{out}");
+
+    t.send("!press 2 files:v1-foot-folder");
+    t.send("!input 2 files:v1-foot-folder-name value=made");
+    t.send("!press 3 files:v1-foot-yes");
+    assert!(Path::new(&t.path("made")).is_dir());
+}

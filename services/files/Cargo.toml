@@ -1,0 +1,12 @@
+[package]
+name = "byo-files"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-icons.workspace = true
+jiff = "0.2"
+notify = "8"
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,281 @@
+//! What kind of file something is, as a MIME type, and which icon it gets.
+//!
+//! This goes by the shared MIME database of freedesktop.org, or by a short table without it.
+
+use std::collections::HashMap;
+use std::path::PathBuf;
+use std::sync::OnceLock;
+
+pub const FOLDER: &str = "inode/directory";
+pub const TEXT: &str = "text/plain";
+pub const UNKNOWN: &str = "application/octet-stream";
+pub const PROGRAM: &str = "application/x-executable";
+
+/// For systems without a database.
+const COMMON: &[(&str, &str)] = &[
+    ("image/png", "png"),
+    ("image/jpeg", "jpg jpeg"),
+    ("image/gif", "gif"),
+    ("image/webp", "webp"),
+    ("image/svg+xml", "svg"),
+    ("image/bmp", "bmp"),
+    ("image/tiff", "tif tiff"),
+    ("image/avif", "avif"),
+    ("image/heif", "heic heif"),
+    ("audio/mpeg", "mp3"),
+    ("audio/flac", "flac"),
+    ("audio/ogg", "ogg oga opus"),
+    ("audio/x-wav", "wav"),
+    ("audio/mp4", "m4a"),
+    ("video/mp4", "mp4 m4v"),
+    ("video/x-matroska", "mkv"),
+    ("video/webm", "webm"),
+    ("video/quicktime", "mov"),
+    ("video/x-msvideo", "avi"),
+    ("application/pdf", "pdf"),
+    ("application/zip", "zip"),
+    ("application/x-compressed-tar", "tar.gz tgz"),
+    ("application/x-tar", "tar"),
+    ("application/gzip", "gz"),
+    ("application/x-7z-compressed", "7z"),
+    ("application/json", "json"),
+    ("application/xml", "xml"),
+    ("application/toml", "toml"),
+    ("application/yaml", "yaml yml"),
+    ("application/x-shellscript", "sh"),
+    ("application/x-desktop", "desktop"),
+    ("text/plain", "txt log conf cfg ini"),
+    ("text/markdown", "md markdown"),
+    ("text/html", "html htm"),
+    ("text/css", "css"),
+    ("text/csv", "csv"),
+    ("text/javascript", "js mjs"),
+    ("text/x-python", "py"),
+    ("text/rust", "rs"),
+    ("text/x-csrc", "c h"),
+    ("text/x-c++src", "cpp cc hpp"),
+    ("text/x-go", "go"),
+    ("text/x-java", "java"),
+    ("font/ttf", "ttf"),
+    ("font/otf", "otf"),
+    ("font/woff2", "woff2"),
+    ("model/gltf-binary", "glb"),
+    ("model/gltf+json", "gltf"),
+    ("model/stl", "stl"),
+    ("model/obj", "obj"),
+];
+
+#[derive(Default)]
+struct Database {
+    /// Whole names, and what comes after a dot, in small letters.
+    names: HashMap<String, (u32, String)>,
+    ends: HashMap<String, (u32, String)>,
+    /// Patterns with a star at the end.
+    starts: Vec<(String, u32, String)>,
+    /// Icons for whole groups of types.
+    generic: HashMap<String, String>,
+}
+
+fn database() -> &'static Database {
+    static DATABASE: OnceLock<Database> = OnceLock::new();
+    DATABASE.get_or_init(|| {
+        let mut all = Database::default();
+        for (kind, ends) in COMMON {
+            for end in ends.split(' ') {
+                all.add(0, kind, &format!("*.{end}"));
+            }
+        }
+        for root in data_folders().iter().rev() {
+            let read = |name| std::fs::read_to_string(root.join("mime").join(name));
+            all.read(
+                &read("globs2").unwrap_or_default(),
+                &read("generic-icons").unwrap_or_default(),
+            );
+        }
+        all
+    })
+}
+
+/// Where programs put data for others, the most important last.
+pub(crate) fn data_folders() -> Vec<PathBuf> {
+    let var = |name| std::env::var(name).ok().filter(|v| !v.is_empty());
+    let home = var("HOME").unwrap_or_default();
+    let shared = var("XDG_DATA_DIRS").unwrap_or("/usr/local/share:/usr/share".into());
+    let mut roots: Vec<PathBuf> = shared.split(':').rev().map(PathBuf::from).collect();
+    roots.push(var("XDG_DATA_HOME").map_or(PathBuf::from(home).join(".local/share"), Into::into));
+    roots
+}
+
+impl Database {
+    fn read(&mut self, globs: &str, generic: &str) {
+        for line in globs.lines().filter(|l| !l.starts_with('#')) {
+            let mut parts = line.splitn(4, ':');
+            let (Some(weight), Some(kind), Some(glob)) = (parts.next(), parts.next(), parts.next())
+            else {
+                continue;
+            };
+            self.add(weight.parse().unwrap_or(50), kind, glob);
+        }
+        for line in generic.lines() {
+            if let Some((kind, icon)) = line.split_once(':') {
+                let icon = icon.to_owned();
+                self.generic.entry(kind.to_owned()).or_insert(icon);
+            }
+        }
+    }
+
+    fn add(&mut self, weight: u32, kind: &str, glob: &str) {
+        let glob = glob.to_lowercase();
+        let is_plain = |text: &str| !text.contains(['*', '?', '[']);
+        let map = match glob.strip_prefix("*.") {
+            Some(end) if is_plain(end) => self.ends.entry(end.to_owned()),
+            _ if is_plain(&glob) => self.names.entry(glob),
+            _ => {
+                if let Some(start) = glob.strip_suffix('*').filter(|s| is_plain(s)) {
+                    self.starts
+                        .push((start.to_owned(), weight, kind.to_owned()));
+                }
+                return;
+            }
+        };
+        let best = map.or_insert_with(|| (weight, kind.to_owned()));
+        if best.0 < weight {
+            *best = (weight, kind.to_owned());
+        }
+    }
+
+    fn find(&self, name: &str) -> Option<&str> {
+        let name = name.to_lowercase();
+        if let Some((_, kind)) = self.names.get(&name) {
+            return Some(kind);
+        }
+        // The longest end is the most precise, as in `a.tar.gz`.
+        let mut ends = name.match_indices('.').map(|(i, _)| &name[i + 1..]);
+        if let Some((_, kind)) = ends.find_map(|end| self.ends.get(end)) {
+            return Some(kind);
+        }
+        let starts = self.starts.iter().filter(|(s, ..)| name.starts_with(s));
+        starts.max_by_key(|s| s.1).map(|(.., kind)| kind.as_str())
+    }
+}
+
+/// What a file is, by its name.
+pub fn by_name(name: &str) -> Option<&'static str> {
+    database().find(name)
+}
+
+/// Patterns for the names of files of a type, which can also be a group such as `image/*`.
+pub fn patterns_of(kind: &str) -> Vec<String> {
+    let is_it = |k: &str| match kind.strip_suffix('*') {
+        Some(start) => k.starts_with(start),
+        None => k == kind,
+    };
+    let all = database();
+    let ends = all.ends.iter().filter(|(_, (_, k))| is_it(k));
+    let names = all.names.iter().filter(|(_, (_, k))| is_it(k));
+    let mut patterns: Vec<_> = ends.map(|(end, _)| format!("*.{end}")).collect();
+    patterns.extend(names.map(|(name, _)| name.clone()));
+    patterns.sort();
+    patterns
+}
+
+/// What a file is, by how it starts.
+pub fn by_content(start: &[u8]) -> &'static str {
+    let starts: [(&[u8], &'static str); 14] = [
+        (b"\x89PNG", "image/png"),
+        (b"\xff\xd8\xff", "image/jpeg"),
+        (b"GIF8", "image/gif"),
+        (b"%PDF-", "application/pdf"),
+        (b"\x7fELF", PROGRAM),
+        (b"\xcf\xfa\xed\xfe", PROGRAM),
+        (b"PK\x03\x04", "application/zip"),
+        (b"\x1f\x8b", "application/gzip"),
+        (b"\xfd7zXZ", "application/x-xz"),
+        (b"\x28\xb5\x2f\xfd", "application/zstd"),
+        (b"OggS", "audio/ogg"),
+        (b"fLaC", "audio/flac"),
+        (b"SQLite format 3", "application/vnd.sqlite3"),
+        (b"#!", "application/x-shellscript"),
+    ];
+    if let Some((_, kind)) = starts.iter().find(|(s, _)| start.starts_with(s)) {
+        return kind;
+    }
+    match is_text(start) {
+        true => TEXT,
+        false => UNKNOWN,
+    }
+}
+
+/// Whether the start of a file is text. The last character may be cut off.
+pub fn is_text(start: &[u8]) -> bool {
+    let is_valid = match std::str::from_utf8(start) {
+        Ok(_) => true,
+        Err(e) => e.error_len().is_none() && start.len() - e.valid_up_to() < 4,
+    };
+    let is_control = |b: &u8| *b < 32 && !matches!(b, b'\t' | b'\n' | b'\r' | 0x0c | 0x1b);
+    is_valid && !start.iter().any(is_control)
+}
+
+/// Names of icons, the most precise first.
+pub fn icons_of(kind: &str) -> Vec<String> {
+    if kind == FOLDER {
+        return vec!["folder".into(), "inode-directory".into()];
+    }
+    let mut names = vec![kind.replace('/', "-")];
+    names.extend(database().generic.get(kind).cloned());
+    let group = kind.split('/').next().unwrap_or(kind);
+    names.push(match kind {
+        PROGRAM => "application-x-executable".into(),
+        _ if group == "application" || group == "inode" => "unknown".into(),
+        _ => format!("{group}-x-generic"),
+    });
+    names
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn by_names() {
+        let mut all = Database::default();
+        all.read(
+            "# comment\n50:image/png:*.png\n40:image/apng:*.png\n50:application/gzip:*.gz\n\
+             50:application/x-compressed-tar:*.tar.gz\n50:text/x-makefile:makefile\n\
+             10:text/x-readme:readme*\n50:text/x-c++src:*.C:cs\n",
+            "text/x-makefile:text-x-script\n",
+        );
+        assert_eq!(all.find("Photo.PNG"), Some("image/png"));
+        assert_eq!(all.find("a.b.tar.gz"), Some("application/x-compressed-tar"));
+        assert_eq!(all.find("a.gz"), Some("application/gzip"));
+        assert_eq!(all.find("Makefile"), Some("text/x-makefile"));
+        assert_eq!(all.find("README.now"), Some("text/x-readme"));
+        assert_eq!(all.find("nothing"), None);
+        assert_eq!(all.generic["text/x-makefile"], "text-x-script");
+    }
+
+    #[test]
+    fn patterns() {
+        assert!(patterns_of("image/png").contains(&"*.png".to_owned()));
+        let pictures = patterns_of("image/*");
+        assert!(pictures.contains(&"*.jpg".to_owned()) && !pictures.contains(&"*.mp4".to_owned()));
+        assert!(patterns_of("x/y").is_empty());
+    }
+
+    #[test]
+    fn by_contents() {
+        assert_eq!(by_content(b"\x89PNG\r\n"), "image/png");
+        assert_eq!(by_content("héllo".as_bytes()), TEXT);
+        assert_eq!(by_content(&"é".as_bytes()[..1]), TEXT, "cut off");
+        assert_eq!(by_content(b"\0\x01"), UNKNOWN);
+        assert_eq!(by_content(b""), TEXT);
+    }
+
+    #[test]
+    fn icon_names() {
+        assert_eq!(icons_of(FOLDER)[0], "folder");
+        let names = icons_of("audio/x-very-new");
+        assert_eq!(names[0], "audio-x-very-new");
+        assert_eq!(names.last().unwrap(), "audio-x-generic");
+    }
+}

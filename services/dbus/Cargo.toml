@@ -5,10 +5,8 @@ edition.workspace = true
 
 [dependencies]
 byo.workspace = true
-base64 = "0.22"
+byo-icons.workspace = true
 futures-util = { version = "0.3", default-features = false }
-image = { version = "0.25", default-features = false, features = ["jpeg", "png"] }
-resvg = { version = "0.51", default-features = false }
 serde = "1"
 tokio.workspace = true
 tracing.workspace = true
