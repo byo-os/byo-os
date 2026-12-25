@@ -5,7 +5,6 @@ use super::*;
 struct Test<F> {
     launcher: Launcher,
     take: F,
-    now: Instant,
 }
 
 const APPS: &str = "
@@ -19,7 +18,6 @@ fn start() -> Test<impl Fn() -> String> {
     let mut test = Test {
         launcher: Launcher::new(out, None),
         take,
-        now: Instant::now(),
     };
     test.send(APPS);
     test
@@ -27,7 +25,7 @@ fn start() -> Test<impl Fn() -> String> {
 
 impl<F: Fn() -> String> Test<F> {
     fn send(&mut self, payload: &str) -> String {
-        self.launcher.update(parse(payload).unwrap(), self.now);
+        self.launcher.update(parse(payload).unwrap());
         self.launcher.draw();
         (self.take)()
     }
@@ -53,6 +51,7 @@ fn the_dock_has_what_is_kept_and_what_runs() {
     t.send("+window-info w:2 window=x:2 app-id=BETA order=3 active");
     t.send("+window-info w:3 window=x:3 app-id=unknown title=U order=2");
     t.send("+window-info w:4 window=x:4 app-id=beta order=4 parent=x:2");
+    t.send("+window-info w:5 window=panel:force title=Quit order=5 unlisted");
     assert_eq!(t.dock(), "f0 a1 b1 unknown1");
     let out = t.send("-window-info w:2 -window-info w:4");
     has(&out, "-view app-");
@@ -69,19 +68,53 @@ fn clicks_in_the_dock() {
     let click = format!("!click 0 app-{a} button=0 seat=c:s");
     has(&t.send(&click), "?launch 0 apps:a seat=c:s");
     // Only once, until it is there
+    has(&t.send("@application apps:a starting"), "opacity-40");
     assert!(!t.send(&click).contains("?launch"));
-    assert!(t.launcher.starting.contains_key("a"));
     t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 active");
-    assert!(t.launcher.starting.is_empty());
+    has(
+        &t.send("@application apps:a ~starting running"),
+        "bg-accent",
+    );
     has(&t.send(&click), ".minimize x:1 seat=c:s");
     t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 minimized");
     has(&t.send(&click), ".activate x:1");
     t.send("+window-info w:2 window=x:2 app-id=org.x.alpha order=2 active");
     has(&t.send(&click), ".activate x:1");
-    let middle = format!("!click 0 app-{a} button=1");
-    has(&t.send(&middle), "?launch 1 apps:a");
-    t.send(".launch 1 error=no app=apps:a");
-    assert!(t.launcher.starting.is_empty());
+    let middle = format!("!auxclick 0 app-{a} button=1");
+    has(&t.send(&middle), "?launch 1 apps:a new");
+}
+
+#[test]
+fn apps_without_windows() {
+    let mut t = start();
+    // It runs, which can be seen, and can be ended.
+    let out = t.send("@application apps:b running @application apps:h running");
+    assert_eq!(t.dock(), "f0 a0 b0");
+    has(&out, "bg-fg-muted");
+    let b = t.launcher.number("b");
+    let out = t.send(&format!("!pointerdown 0 app-{b} button=2"));
+    has(&out, "+menu-item menu-0 label=Open");
+    has(&out, "+menu-item menu-2 label=Quit");
+    has(&t.send("!activate 0 menu-2"), "?quit 0 apps:b");
+    t.send("@application apps:b ~running");
+    assert_eq!(t.dock(), "f0 a0");
+}
+
+#[test]
+fn windows_without_an_app() {
+    let mut t = start();
+    t.send("+opener apps:opener");
+    let out = t.send(
+        "+window-info w:1 window=x:1 app-id=gal order=1 icon=$img(w:3)
+         +window-info w:2 window=x:2 app-id=gal order=2",
+    );
+    has(&out, "background-image=$img(w:3)");
+    let gal = t.launcher.number("gal");
+    let out = t.send(&format!("!pointerdown 0 app-{gal} button=2"));
+    has(&out, "+menu-item menu-2 label=Quit");
+    let out = t.send("!activate 0 menu-2");
+    has(&out, "?quit 0 apps:opener window=x:1");
+    has(&out, "?quit 1 apps:opener window=x:2");
 }
 
 #[test]
@@ -137,7 +170,12 @@ fn menus_of_apps() {
     has(&t.send("!close 0 menu"), "-popup menu");
     t.send("+window-info w:1 window=x:1 title=T app-id=org.x.alpha order=1");
     has(&t.send(&press), "+menu-item menu-0 label=T");
-    has(&t.send("!activate 2 menu-4"), ".close x:1");
+    has(&t.send("!activate 2 menu-4"), "?quit 0 apps:a");
+    // Ours say themselves if they can have another window.
+    t.send("@application apps:a native");
+    let out = t.send(&press);
+    assert!(!out.contains("New window"), "{out}");
+    has(&out, "+menu-item menu-1 label=\"New note\"");
     let out = t.send("!pointerdown 1 pick-b button=2 client-x=5 client-y=6");
     has(&out, "+popup menu x=5 y=6");
 }

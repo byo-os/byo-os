@@ -69,21 +69,26 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
         let windows = item.windows.iter().filter_map(|w| launcher.tree.get(w));
         let windows: Vec<&Object> = windows.collect();
         let is_active = windows.iter().any(|w| is(w, "active"));
-        let dot = match (windows.is_empty(), is_active) {
-            (true, _) => "",
+        // Some go on without windows.
+        let runs = !windows.is_empty() || app.is_some_and(|a| is(a, "running"));
+        let dot = match (runs, is_active) {
+            (false, _) => "",
             (_, true) => "bg-accent",
             _ => "bg-fg-muted",
         };
+        // Windows may have one if the app isn't known, as those of Wine do.
+        let with_icon = |o: &&&Object| !text(o, "icon").is_empty();
+        let pictured = app.iter().chain(&windows).find(with_icon).copied();
         let is_hovered = launcher.hovered == Some(number);
         let name = match (app, windows.first()) {
             (Some(app), _) => text(app, "name"),
             (None, Some(window)) if item.app.is_empty() => text(window, "title"),
             _ => &item.app,
         };
-        let is_starting = launcher.starting.contains_key(&item.app);
+        let is_starting = app.is_some_and(|a| is(a, "starting"));
         parts.push(Part::new("view", format!("app-{number}"), |id, page| {
             let class = "relative flex-col items-center p-1 gap-1";
-            let events = "click, pointerdown, pointerenter, pointerleave";
+            let events = "click, auxclick, pointerdown, pointerenter, pointerleave";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
                 let look = if is_starting {
@@ -92,7 +97,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
                     "opacity-100"
                 };
                 let class = format!("{ICON} transition-opacity duration-500 {look}");
-                icon(&format!("{id}-icon"), app, &class, page);
+                icon(&format!("{id}-icon"), pictured, &class, page);
                 let class = format!("w-1 h-1 rounded-full {dot}");
                 page.view(&format!("{id}-dot"), &class, |_| ());
                 let shown = if is_hovered { "flex" } else { "hidden" };

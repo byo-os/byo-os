@@ -8,14 +8,13 @@ mod find;
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
-use std::sync::mpsc::{self, RecvTimeoutError};
-use std::time::{Duration, Instant};
+use std::sync::mpsc;
 
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
 use byo_kit::keys::KeyStyle;
-use byo_kit::out::{SharedOut, val};
+use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 
@@ -29,9 +28,6 @@ const OBSERVED: [&str; 5] = [
 
 /// What opens it
 const KEYS: &str = "Meta Meta+Space";
-
-/// How long to wait for the window of an app that was started.
-const PATIENCE: Duration = Duration::from_secs(15);
 
 /// How many things are found at most.
 const MOST: usize = 8;
@@ -64,7 +60,7 @@ enum Found {
     Window(String),
 }
 
-/// What is in the dock: an app, or windows of something that isn't installed.
+/// What is in the dock: an app that is kept there or runs, or windows of something that isn't installed.
 #[derive(Debug, Clone, PartialEq)]
 struct Item {
     /// An `application`, or the `app-id` of its windows
@@ -79,8 +75,9 @@ struct Item {
 #[derive(Debug, Clone, PartialEq)]
 enum Does {
     Show(String),
-    CloseAll(Vec<String>),
-    Launch(Option<String>),
+    /// With an action, and whether to have another window
+    Launch(Option<String>, bool),
+    Quit,
     Keep(bool),
 }
 
@@ -91,8 +88,6 @@ struct Launcher {
     /// Without their owner, as in `org_gnome_Calculator`. `None` until there are apps.
     kept: Option<Vec<String>>,
     counts: HashMap<String, u32>,
-    /// Apps without windows yet, by when they were started
-    starting: HashMap<String, Instant>,
     /// Those in the dock that aren't kept there, in the order in which they came
     order: Vec<String>,
     /// The number of each app, as our own IDs can't have those of others in them
@@ -133,7 +128,6 @@ impl Launcher {
             files,
             kept,
             counts: counts.collect(),
-            starting: HashMap::new(),
             order: Vec::new(),
             numbers: Vec::new(),
             is_open: false,
@@ -192,38 +186,22 @@ impl Launcher {
         apps.find(|a| local(&a.id) == name)
     }
 
-    /// Which app a window belongs to. Some spell their name differently.
+    /// Which app a window belongs to
     fn app_of(&self, window: &Object) -> Option<&Object> {
-        let id = text(window, "app-id").to_lowercase();
-        if id.is_empty() {
-            return None;
-        }
-        let apps = self.tree.objects_of_type("application");
-        let name = |a: &Object| text(a, "app-id").to_lowercase();
-        let last = |a: &Object| name(a).rsplit('.').next().map(str::to_owned);
-        let mut best: Vec<_> = apps
-            .into_iter()
-            .filter_map(|a| {
-                let rank = if name(a) == id {
-                    0
-                } else if local(&a.id).to_lowercase() == id {
-                    1
-                } else if last(a).as_ref() == Some(&id) {
-                    2
-                } else {
-                    return None;
-                };
-                Some((rank, is(a, "hidden"), a))
-            })
-            .collect();
-        best.sort_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
-        best.first().map(|(.., a)| *a)
+        let id = text(window, "app-id");
+        let apps = self.tree.objects_of_type("application").into_iter();
+        let ranked = apps.filter_map(|a| {
+            let rank = byo_kit::apps::rank(id, text(a, "app-id"), &a.id)?;
+            Some((rank, is(a, "hidden"), a))
+        });
+        let best = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
+        best.map(|(.., app)| app)
     }
 
     fn items(&mut self) -> Vec<Item> {
         let mut windows = self.tree.objects_of_type("window-info");
-        // Dialogs belong to their window.
-        windows.retain(|w| text(w, "parent").is_empty());
+        // Dialogs belong to their window, and some to the desktop.
+        windows.retain(|w| text(w, "parent").is_empty() && !is(w, "unlisted"));
         windows.sort_by_key(|w| text(w, "order").parse::<i64>().unwrap_or(0));
         let kept = self.kept.clone().unwrap_or_default();
         let kept = kept.into_iter().filter(|k| self.app(k).is_some());
@@ -251,10 +229,12 @@ impl Launcher {
                 }),
             }
         }
-        for app in self.starting.keys() {
-            if !items.iter().chain(&others).any(|i| i.app == *app) {
+        for app in self.apps() {
+            let name = local(&app.id);
+            let runs = is(app, "running") || is(app, "starting");
+            if runs && !items.iter().chain(&others).any(|i| i.app == name) {
                 others.push(Item {
-                    app: app.clone(),
+                    app: name.to_owned(),
                     is_known: true,
                     is_kept: false,
                     windows: Vec::new(),
@@ -345,7 +325,8 @@ impl Launcher {
         page.send(&self.out);
     }
 
-    fn launch(&mut self, app: &str, action: Option<&str>, seat: Option<&str>, now: Instant) {
+    /// An app that runs is only shown, unless there should be another window.
+    fn launch(&mut self, app: &str, action: Option<&str>, is_new: bool, seat: Option<&str>) {
         let Some(object) = self.app(app) else {
             return;
         };
@@ -353,12 +334,42 @@ impl Launcher {
         let count = self.counts.entry(app.to_owned()).or_default();
         *count = count.saturating_add(1);
         self.save_counts();
-        self.starting.insert(app.to_owned(), now);
         let seq = self.seq("launch");
         let mut props: Vec<Prop> = action.map(|a| val("action", a)).into_iter().collect();
+        props.extend(is_new.then(|| flag("new")));
         props.extend(seat.map(|s| val("seat", s)));
         self.out
             .batch(|em| em.request("launch", seq, &target, &props));
+    }
+
+    /// End an app with everything that belongs to it.
+    fn quit(&mut self, app: &str) {
+        let items = self.items();
+        let Some(item) = items.iter().find(|i| i.app == app) else {
+            return;
+        };
+        let known = self.app(app).filter(|_| item.is_known);
+        let targets: Vec<(String, Vec<Prop>)> = match known {
+            Some(known) => vec![(known.id.clone(), Vec::new())],
+            None => {
+                // One that isn't installed is only known by its windows.
+                let openers = self.tree.objects_of_type("opener");
+                let Some(opener) = openers.first() else {
+                    return;
+                };
+                let windows = item.windows.iter().filter_map(|w| self.tree.get(w));
+                let of = |w: &Object| {
+                    let window = val("window", text(w, "window"));
+                    (opener.id.clone(), vec![window])
+                };
+                windows.map(of).collect()
+            }
+        };
+        for (target, props) in targets {
+            let seq = self.seq("quit");
+            self.out
+                .batch(|em| em.request("quit", seq, &target, &props));
+        }
     }
 
     fn save_counts(&self) {
@@ -387,32 +398,31 @@ impl Launcher {
             if !all.is_empty() {
                 all.push(line.clone());
             }
-            let label = if windows.is_empty() {
-                "Open"
-            } else {
-                "New window"
-            };
-            all.push((Some(Does::Launch(None)), label.to_owned(), false));
-            for action in known.children.iter().filter_map(|c| self.tree.get(c)) {
-                let does = Does::Launch(Some(text(action, "name").to_owned()));
-                let label = text(action, "label").to_owned();
-                // Many say it themselves.
-                if !all.iter().any(|(_, l, _)| *l == label) {
-                    all.push((Some(does), label, false));
-                }
+            let actions = known.children.iter().filter_map(|c| self.tree.get(c));
+            let mut actions: Vec<_> = actions
+                .map(|action| {
+                    let does = Does::Launch(Some(text(action, "name").to_owned()), false);
+                    (Some(does), text(action, "label").to_owned(), false)
+                })
+                .collect();
+            let is_new = |label: &str| label.eq_ignore_ascii_case("New window");
+            if windows.is_empty() {
+                all.push((Some(Does::Launch(None, false)), "Open".to_owned(), false));
+            } else if !is(known, "native") && !actions.iter().any(|(_, l, _)| is_new(l)) {
+                // Ours say themselves whether they can have more than one.
+                let does = Does::Launch(None, true);
+                all.push((Some(does), "New window".to_owned(), false));
             }
-            all.push(line.clone());
+            all.append(&mut actions);
+            if all.last() != Some(&line) {
+                all.push(line.clone());
+            }
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
             all.push((Some(Does::Keep(!is_kept)), "Keep in dock".into(), is_kept));
         }
-        if !windows.is_empty() {
+        if !windows.is_empty() || known.is_some_and(|a| is(a, "running")) {
             all.push(line);
-            let label = if windows.len() > 1 {
-                "Close all"
-            } else {
-                "Close"
-            };
-            all.push((Some(Does::CloseAll(windows)), label.to_owned(), false));
+            all.push((Some(Does::Quit), "Quit".to_owned(), false));
         }
         let mut page = Page::new(());
         draw::menu(at, seat, &all, &mut page);
@@ -422,17 +432,13 @@ impl Launcher {
         self.hovered = None;
     }
 
-    fn do_it(&mut self, app: &str, does: Does, seat: Option<&str>, now: Instant) {
+    fn do_it(&mut self, app: &str, does: Does, seat: Option<&str>) {
         match does {
             Does::Show(window) => self.tell_window("activate", &window, seat),
-            Does::CloseAll(windows) => {
-                for window in &windows {
-                    self.tell_window("close", window, seat);
-                }
-            }
-            Does::Launch(action) => {
+            Does::Quit => self.quit(app),
+            Does::Launch(action, is_new) => {
                 self.open(false, seat);
-                self.launch(app, action.as_deref(), seat, now);
+                self.launch(app, action.as_deref(), is_new, seat);
             }
             Does::Keep(is_kept) => self.keep(app, is_kept),
         }
@@ -461,7 +467,7 @@ impl Launcher {
     }
 
     /// Someone has clicked on something in the dock.
-    fn use_item(&mut self, item: &Item, seat: Option<&str>, now: Instant) {
+    fn use_item(&mut self, item: &Item, seat: Option<&str>) {
         let is_active = |w: &&String| self.tree.get(w).is_some_and(|w| is(w, "active"));
         match (item.windows.iter().find(is_active), item.windows.last()) {
             (Some(active), _) if item.windows.len() == 1 => {
@@ -470,23 +476,25 @@ impl Launcher {
             // The one that is furthest back, so that all get their turn
             (Some(_), _) => self.tell_window("activate", &item.windows[0], seat),
             (None, Some(last)) => self.tell_window("activate", last, seat),
-            (None, None) if !self.starting.contains_key(&item.app) => {
-                self.launch(&item.app, None, seat, now);
+            (None, None) => {
+                // Once is enough.
+                if !self.app(&item.app).is_some_and(|a| is(a, "starting")) {
+                    self.launch(&item.app, None, false, seat);
+                }
             }
-            (None, None) => {}
         }
     }
 
-    fn choose(&mut self, found: &Found, seat: Option<&str>, now: Instant) {
+    fn choose(&mut self, found: &Found, seat: Option<&str>) {
         self.open(false, seat);
         match found {
-            Found::App(id) => self.launch(local(id), None, seat, now),
+            Found::App(id) => self.launch(local(id), None, false, seat),
             Found::Window(id) => self.tell_window("activate", id, seat),
         }
     }
 
     /// Returns whether it was handled.
-    fn event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
+    fn event(&mut self, kind: &str, view: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat");
         let button = get(props, "button").unwrap_or("0");
         if let (Some(app), "pointerdown") = (view.strip_prefix("pick-"), kind) {
@@ -515,12 +523,16 @@ impl Launcher {
                     return true;
                 };
                 self.open(false, seat);
-                if button == "1" {
-                    self.launch(&app, None, seat, now);
-                } else if let Some(item) = self.items().iter().find(|i| i.app == app) {
-                    self.use_item(item, seat, now);
+                if let Some(item) = self.items().iter().find(|i| i.app == app) {
+                    self.use_item(item, seat);
                 }
             }
+            ("auxclick", "app", Some(number)) if button == "1" => {
+                if let Some(app) = self.numbers.get(number).cloned() {
+                    self.launch(&app, None, true, seat);
+                }
+            }
+            ("auxclick", "app", _) => return false,
             ("pointerdown", "app", Some(number)) if button == "2" => {
                 if let Some(app) = self.numbers.get(number).cloned() {
                     self.open_menu(&app, &[val("at", view)], seat);
@@ -531,7 +543,7 @@ impl Launcher {
                 let menu = self.menu.as_ref();
                 let chosen = menu.and_then(|(app, all)| Some((app.clone(), all.get(at)?.clone())));
                 if let Some((app, does)) = chosen {
-                    self.do_it(&app, does, seat, now);
+                    self.do_it(&app, does, seat);
                 }
             }
             ("close", "menu", _) => {
@@ -540,7 +552,7 @@ impl Launcher {
             }
             ("click", "result", Some(at)) => {
                 if let Some(found) = self.found().get(at) {
-                    self.choose(found, seat, now);
+                    self.choose(found, seat);
                 }
             }
             ("input", "query", _) => {
@@ -557,17 +569,17 @@ impl Launcher {
                 let index: Option<usize> = get(props, "index").and_then(|i| i.parse().ok());
                 let app = index.and_then(|i| self.apps().get(i).map(|a| a.id.clone()));
                 if let Some(app) = app {
-                    self.choose(&Found::App(app), seat, now);
+                    self.choose(&Found::App(app), seat);
                 }
             }
             ("select", "grid", _) => {}
-            ("keydown", "screen", _) => return self.key(props, seat, now),
+            ("keydown", "screen", _) => return self.key(props, seat),
             _ => return false,
         }
         true
     }
 
-    fn key(&mut self, props: &[Prop], seat: Option<&str>, now: Instant) -> bool {
+    fn key(&mut self, props: &[Prop], seat: Option<&str>) -> bool {
         let found = self.found();
         match get(props, "key").unwrap_or_default() {
             "Escape" => self.open(false, seat),
@@ -583,7 +595,7 @@ impl Launcher {
             }
             "Enter" => {
                 if let Some(found) = found.get(self.current) {
-                    self.choose(found, seat, now);
+                    self.choose(found, seat);
                 }
             }
             _ => return false,
@@ -591,7 +603,7 @@ impl Launcher {
         true
     }
 
-    fn update(&mut self, commands: Vec<Command>, now: Instant) {
+    fn update(&mut self, commands: Vec<Command>) {
         let mut objects = Vec::new();
         for command in commands {
             match command {
@@ -602,14 +614,9 @@ impl Launcher {
                     props,
                 } => {
                     let kind = kind.as_str();
-                    let handled = self.event(kind, local(&id), &props, now).to_string();
+                    let handled = self.event(kind, local(&id), &props).to_string();
                     self.out
                         .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
-                }
-                Command::Response { props, .. } => {
-                    if let (Some(app), Some(_)) = (get(&props, "app"), get(&props, "error")) {
-                        self.starting.remove(local(app));
-                    }
                 }
                 Command::Upsert { .. }
                 | Command::Patch { .. }
@@ -638,11 +645,6 @@ impl Launcher {
         if self.kept.is_none() && !self.tree.objects_of_type("application").is_empty() {
             self.kept = Some(self.choose_kept());
         }
-        let with_windows: Vec<String> = (self.items().into_iter())
-            .filter(|i| !i.windows.is_empty())
-            .map(|i| i.app)
-            .collect();
-        self.starting.retain(|app, _| !with_windows.contains(app));
     }
 
     fn draw(&mut self) {
@@ -704,26 +706,14 @@ fn main() {
         // Nobody listens any more if everything ends.
         byo_kit::input::read(|commands| drop(sender.send(commands)));
     });
-    loop {
-        launcher.draw();
-        let first = launcher.starting.values().min();
-        let wait = first.map_or(Duration::from_secs(3600), |at| {
-            (*at + PATIENCE).saturating_duration_since(Instant::now())
-        });
-        match inputs.recv_timeout(wait) {
-            Ok(first) => {
-                launcher.update(first, Instant::now());
-                // Whatever else there is, too, before it is drawn
-                while let Ok(more) = inputs.try_recv() {
-                    launcher.update(more, Instant::now());
-                }
-            }
-            Err(RecvTimeoutError::Timeout) => {
-                let now = Instant::now();
-                launcher.starting.retain(|_, at| *at + PATIENCE > now);
-            }
-            Err(RecvTimeoutError::Disconnected) => break,
+    launcher.draw();
+    while let Ok(first) = inputs.recv() {
+        launcher.update(first);
+        // Whatever else there is, too, before it is drawn
+        while let Ok(more) = inputs.try_recv() {
+            launcher.update(more);
         }
+        launcher.draw();
     }
 }
 
