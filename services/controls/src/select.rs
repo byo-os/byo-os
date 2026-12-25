@@ -1,0 +1,249 @@
+//! `select`: a button that shows one of several options, and a menu to choose another.
+
+use std::collections::HashMap;
+use std::io::{self, Write};
+
+use byo::emitter::Emitter;
+use byo::protocol::Prop;
+
+use crate::state::{Daemon, expansion_prefix};
+
+struct Select {
+    prefix: String,
+    props: HashMap<String, String>,
+    /// If the app doesn't say it itself
+    value: String,
+    hover: bool,
+    is_open: bool,
+}
+
+#[derive(Default)]
+pub struct Selects {
+    selects: HashMap<String, Select>,
+    /// By the start of the IDs of its parts
+    prefixes: HashMap<String, String>,
+}
+
+type Out<'a> = &'a mut dyn Write;
+
+impl Select {
+    /// The values and what they are called.
+    fn options(&self) -> Vec<(&str, &str)> {
+        let lines = self.props.get("options").map_or("", String::as_str).lines();
+        let lines = lines.filter(|l| !l.is_empty());
+        lines.map(|l| l.split_once('=').unwrap_or((l, l))).collect()
+    }
+
+    fn value(&self) -> &str {
+        self.props.get("value").unwrap_or(&self.value)
+    }
+
+    fn is_disabled(&self) -> bool {
+        self.props.contains_key("disabled")
+    }
+
+    fn part(&self, name: &str) -> String {
+        format!("{}-{name}", self.prefix)
+    }
+
+    fn root_props(&self) -> Vec<Prop> {
+        let get = |name| self.props.get(name).map_or("", String::as_str);
+        let back = match (self.is_disabled(), self.is_open || self.hover) {
+            (true, _) => "bg-control/40",
+            (_, true) => "bg-control-hover",
+            _ => "bg-control",
+        };
+        let class = format!(
+            "flex-row items-center gap-2 h-8 pl-3 pr-2 rounded-lg transition-colors duration-150 \
+             {back} {}",
+            get("class")
+        );
+        let events = "pointerdown, pointerenter, pointerleave, keydown";
+        let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
+        if !self.is_disabled() {
+            props.extend([Prop::flag("focusable"), Prop::val("cursor", "pointer")]);
+        }
+        for name in ["width", "autofocus"] {
+            if let Some(value) = self.props.get(name) {
+                props.push(Prop::val(name, value.clone()));
+            }
+        }
+        props
+    }
+
+    fn draw(&self, em: &mut Emitter<Vec<u8>>) -> io::Result<()> {
+        let options = self.options();
+        let chosen = options.iter().find(|(v, _)| *v == self.value());
+        let text = match chosen {
+            Some((_, label)) => label,
+            None => self.props.get("placeholder").map_or("", String::as_str),
+        };
+        let color = match (self.is_disabled(), chosen) {
+            (true, _) => "text-fg-faint",
+            (_, None) => "text-fg-muted",
+            _ => "text-fg",
+        };
+        em.upsert_with("view", &self.part("root"), &self.root_props(), |em| {
+            let class = [Prop::val("class", "flex-1 min-w-0 overflow-clip")];
+            em.upsert_with("view", &self.part("box"), &class, |em| {
+                let class = format!("text-sm whitespace-nowrap {color}");
+                let props = [
+                    Prop::val("content", text.to_owned()),
+                    Prop::val("class", class),
+                ];
+                em.upsert("text", &self.part("label"), &props)
+            })?;
+            let class = "text-xs text-fg-muted";
+            let props = [Prop::val("content", "▾"), Prop::val("class", class)];
+            em.upsert("text", &self.part("arrow"), &props)
+        })
+    }
+}
+
+fn frame(out: Out, write: impl FnOnce(&mut Emitter<Vec<u8>>) -> io::Result<()>) -> io::Result<()> {
+    let mut em = Emitter::new(Vec::new());
+    write(&mut em)?;
+    let commands = em.into_inner();
+    Emitter::new(out).frame(|em| em.raw(&commands))
+}
+
+impl Selects {
+    pub fn expand(
+        &mut self,
+        out: Out,
+        seq: u64,
+        id: &str,
+        props: HashMap<String, String>,
+    ) -> io::Result<()> {
+        let select = self.selects.entry(id.to_owned()).or_insert_with(|| {
+            let value = props.get("default-value").cloned().unwrap_or_default();
+            Select {
+                prefix: expansion_prefix(id),
+                props: HashMap::new(),
+                value,
+                hover: false,
+                is_open: false,
+            }
+        });
+        select.props = props;
+        self.prefixes.insert(select.prefix.clone(), id.to_owned());
+        frame(out, |em| {
+            let mut inside = Emitter::new(Vec::new());
+            select.draw(&mut inside)?;
+            em.expanded_with(seq, |em| em.raw(&inside.into_inner()))
+        })
+    }
+
+    /// The select that an object belongs to, and which part of it that is.
+    pub fn owner_of(&self, part: &str) -> Option<(String, String)> {
+        let part = part.rsplit(':').next().unwrap_or(part);
+        let mut dashes = part.match_indices('-').rev();
+        dashes.find_map(|(at, _)| {
+            let owner = self.prefixes.get(&part[..at])?;
+            Some((owner.clone(), part[at + 1..].to_owned()))
+        })
+    }
+
+    /// Returns whether it was handled.
+    pub fn on_event(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        kind: &str,
+        (id, part): &(String, String),
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let get = |name: &str| {
+            props.iter().find_map(|p| match p {
+                Prop::Value { key, value } if key == name => Some(value.as_ref()),
+                _ => None,
+            })
+        };
+        let Some(select) = self.selects.get_mut(id) else {
+            return Ok(false);
+        };
+        if select.is_disabled() && !select.is_open {
+            return Ok(false);
+        }
+        let seat = get("seat").map(|s| Prop::val("seat", s.to_owned()));
+        match (kind, part.as_str()) {
+            ("pointerenter", _) => select.hover = true,
+            ("pointerleave", _) => select.hover = false,
+            ("pointerdown", "root") if get("button").unwrap_or("0") != "0" => return Ok(false),
+            ("keydown", "root")
+                if !matches!(get("key"), Some("Enter" | " " | "ArrowDown" | "ArrowUp")) =>
+            {
+                return Ok(false);
+            }
+            ("pointerdown" | "keydown", "root") if !select.is_open => {
+                select.is_open = true;
+                let root = select.part("root");
+                let mut popup = vec![Prop::val("at", root), Prop::flag("match-width")];
+                popup.extend(seat);
+                return frame(out, |em| {
+                    em.patch("view", &select.part("root"), &select.root_props())?;
+                    em.upsert_with("popup", &select.part("popup"), &popup, |em| {
+                        for (i, (value, label)) in select.options().iter().enumerate() {
+                            let mut props = vec![
+                                Prop::val("label", (*label).to_owned()),
+                                Prop::val("type", "radio"),
+                            ];
+                            if *value == select.value() {
+                                props.push(Prop::flag("checked"));
+                            }
+                            em.upsert("menu-item", &select.part(&format!("option{i}")), &props)?;
+                        }
+                        Ok(())
+                    })
+                })
+                .map(|()| true);
+            }
+            ("activate", option) => {
+                let options = select.options();
+                let index = option.strip_prefix("option").and_then(|i| i.parse().ok());
+                let Some((value, _)) = index.and_then(|i: usize| options.get(i)) else {
+                    return Ok(true);
+                };
+                let value = (*value).to_owned();
+                if value == select.value() {
+                    return Ok(true);
+                }
+                select.value.clone_from(&value);
+                let mut props = vec![Prop::val("value", value)];
+                props.extend(seat);
+                let seq = daemon.next_seq("change");
+                return frame(out, |em| {
+                    // What an app says itself, it has to change itself.
+                    select.draw(em)?;
+                    em.event("change", seq, id, &props)
+                })
+                .map(|()| true);
+            }
+            ("close", _) => {
+                select.is_open = false;
+                return frame(out, |em| {
+                    em.destroy("popup", &select.part("popup"))?;
+                    em.patch("view", &select.part("root"), &select.root_props())
+                })
+                .map(|()| true);
+            }
+            _ => return Ok(false),
+        }
+        frame(out, |em| {
+            em.patch("view", &select.part("root"), &select.root_props())
+        })?;
+        Ok(true)
+    }
+
+    /// Returns whether it was one of ours.
+    pub fn destroy(&mut self, out: Out, id: &str) -> io::Result<bool> {
+        let Some(select) = self.selects.remove(id) else {
+            return Ok(false);
+        };
+        self.prefixes.remove(&select.prefix);
+        if select.is_open {
+            frame(out, |em| em.destroy("popup", &select.part("popup")))?;
+        }
+        Ok(true)
+    }
+}

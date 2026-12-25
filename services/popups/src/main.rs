@@ -1,0 +1,489 @@
+//! Shows menus for everyone: `popup` objects with `menu-item`s in them, or with a `menu` that
+//! someone else may have made. See `POPUPS.md`.
+
+mod draw;
+mod place;
+
+use std::collections::HashMap;
+use std::io;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
+
+use byo::protocol::Command;
+use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::{Prop, byo_write};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, number};
+
+use place::Rect;
+
+/// Someone who moves to an open submenu may pass other items on the way.
+const PATIENCE: Duration = Duration::from_millis(250);
+
+type Object = ObjectState;
+
+fn text<'a>(object: &'a Object, name: &str) -> &'a str {
+    match object.props.get(name) {
+        Some(PropValue::Str(value)) => value,
+        _ => "",
+    }
+}
+
+fn is(object: &Object, name: &str) -> bool {
+    object.props.contains_key(name)
+}
+
+fn is_separator(item: &Object) -> bool {
+    text(item, "type") == "separator"
+}
+
+fn has_more(item: &Object) -> bool {
+    is(item, "submenu") || !item.children.is_empty()
+}
+
+/// Whether one can choose it.
+fn is_usable(item: &Object) -> bool {
+    !is_separator(item) && !is(item, "disabled")
+}
+
+/// A menu, or a submenu of the one before it
+#[derive(Default)]
+struct Level {
+    /// The object with the items
+    menu: String,
+    /// What it is next to, once we know.
+    anchor: Option<Rect>,
+    size: Option<(f64, f64)>,
+    /// The index of the item that would be chosen
+    current: Option<usize>,
+}
+
+struct Popup {
+    id: String,
+    /// Our own IDs can't have those of others in them.
+    number: u32,
+    seat: Option<String>,
+    levels: Vec<Level>,
+    /// Someone was here, and the owner hasn't destroyed it yet.
+    is_closed: bool,
+    /// The next item, and when it is its turn.
+    next: Option<(Instant, usize, usize)>,
+}
+
+struct Popups {
+    out: SharedOut,
+    tree: ObjectTree,
+    /// The last one is in front.
+    popups: Vec<Popup>,
+    last: u32,
+    screen: (f64, f64),
+    seqs: HashMap<String, u64>,
+    /// Which popup and level a `?measure` is for
+    measures: HashMap<u64, (u32, usize)>,
+    drawn: Parts,
+}
+
+impl Popups {
+    fn new(out: SharedOut) -> Self {
+        Self {
+            out,
+            tree: ObjectTree::new(),
+            popups: Vec::new(),
+            last: 0,
+            screen: (0.0, 0.0),
+            seqs: HashMap::new(),
+            measures: HashMap::new(),
+            drawn: Parts::default(),
+        }
+    }
+
+    fn start(&self) {
+        self.out
+            .batch(|em| em.observe_many(&["popup", "menu", "menu-item"]));
+        let mut page = Page::new(());
+        draw::frame(&mut page);
+        page.send(&self.out);
+    }
+
+    fn seq(&mut self, kind: &str) -> u64 {
+        let next = self.seqs.entry(kind.to_owned()).or_default();
+        *next += 1;
+        *next - 1
+    }
+
+    /// The items of a level.
+    fn items(&self, level: &Level) -> Vec<&Object> {
+        let menu = self.tree.get(&level.menu);
+        let children = menu.map(|m| m.children.as_slice()).unwrap_or_default();
+        let items = children.iter().filter_map(|c| self.tree.get(c));
+        items
+            .filter(|c| c.kind.as_type() == Some("menu-item"))
+            .collect()
+    }
+
+    fn tell(&mut self, kind: &str, target: &str, seat: Option<String>, props: &[Prop]) {
+        let seq = self.seq(kind);
+        let mut props = props.to_vec();
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out.batch(|em| em.event(kind, seq, target, &props));
+    }
+
+    fn measure(&mut self, target: &str, popup: u32, level: usize) {
+        let seq = self.seq("?measure");
+        self.measures.insert(seq, (popup, level));
+        self.out.batch(|em| em.request("measure", seq, target, &[]));
+    }
+
+    fn popup(&mut self, number: u32) -> Option<&mut Popup> {
+        self.popups.iter_mut().find(|p| p.number == number)
+    }
+
+    fn open(&mut self, id: &String) {
+        let Some(object) = self.tree.get(id) else {
+            return;
+        };
+        let of = |name| Some(text(object, name)).filter(|v| !v.is_empty());
+        let side = |name| of(name).and_then(|v| v.parse::<f64>().ok());
+        let at = of("at").map(str::to_owned);
+        let anchor = at.is_none().then(|| Rect {
+            x: side("x").unwrap_or(0.0),
+            y: side("y").unwrap_or(0.0),
+            ..Rect::default()
+        });
+        // Their own objects, the owner doesn't have to say whose they are.
+        let whole = |name: &str| match (name.contains(':'), id.split_once(':')) {
+            (false, Some((client, _))) => format!("{client}:{name}"),
+            _ => name.to_owned(),
+        };
+        let at = at.map(|at| whole(&at));
+        let menu = of("menu").map_or(id.clone(), whole);
+        let seat = of("seat").map(str::to_owned);
+        self.popups.retain(|p| p.id != *id);
+        self.last += 1;
+        let number = self.last;
+        self.popups.push(Popup {
+            id: id.clone(),
+            number,
+            seat: seat.clone(),
+            levels: vec![Level {
+                menu,
+                anchor,
+                ..Level::default()
+            }],
+            is_closed: false,
+            next: None,
+        });
+        if let Some(at) = at {
+            self.measure(&at, number, 0);
+        }
+    }
+
+    /// Someone is done with a popup.
+    fn close(&mut self, number: u32, reason: &str) {
+        let Some(popup) = self.popup(number).filter(|p| !p.is_closed) else {
+            return;
+        };
+        popup.is_closed = true;
+        let (id, seat) = (popup.id.clone(), popup.seat.clone());
+        self.tell("close", &id, seat, &[val("reason", reason)]);
+    }
+
+    /// Make an item the current one, and show what is in it if `opens`.
+    fn select(&mut self, number: u32, level: usize, index: usize, opens: bool) {
+        let Some(popup) = self.popup(number) else {
+            return;
+        };
+        popup.next = None;
+        let Some(at) = popup.levels.get_mut(level) else {
+            return;
+        };
+        let was_current = at.current.replace(index) == Some(index);
+        let has_deeper = popup.levels.len() > level + 1;
+        if was_current && has_deeper {
+            return;
+        }
+        popup.levels.truncate(level + 1);
+        let seat = popup.seat.clone();
+        let popup = self.popups.iter().find(|p| p.number == number);
+        let items = popup
+            .map(|p| self.items(&p.levels[level]))
+            .unwrap_or_default();
+        let item = items.get(index).map(|i| (*i).clone());
+        let Some(item) = item.filter(|i| opens && is_usable(i) && has_more(i)) else {
+            return;
+        };
+        self.tell("open-menu", &item.id, seat, &[]);
+        let deeper = Level {
+            menu: item.id,
+            ..Level::default()
+        };
+        self.popup(number)
+            .expect("it was there")
+            .levels
+            .push(deeper);
+        self.measure(&draw::item_id(number, level, index), number, level + 1);
+    }
+
+    fn choose(&mut self, number: u32, level: usize, index: usize) {
+        let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
+            return;
+        };
+        let Some(at) = popup.levels.get(level) else {
+            return;
+        };
+        let seat = popup.seat.clone();
+        let Some(item) = self.items(at).get(index).map(|i| (*i).clone()) else {
+            return;
+        };
+        if !is_usable(&item) {
+            return;
+        }
+        if has_more(&item) {
+            self.select(number, level, index, true);
+            return;
+        }
+        self.tell("activate", &item.id, seat, &[]);
+        self.close(number, "done");
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
+        if (kind, view) == ("resize", "screen") {
+            let side = |name| number(props, name).unwrap_or(0.0);
+            self.screen = (side("width"), side("height"));
+            // Everything would be in the wrong place.
+            let open: Vec<u32> = self.popups.iter().map(|p| p.number).collect();
+            open.into_iter().for_each(|n| self.close(n, "dismissed"));
+            return true;
+        }
+        let Some((popup, level, index)) = draw::parse_id(view) else {
+            return false;
+        };
+        match (kind, level, index) {
+            ("pointerdown", None, _) => self.close(popup, "dismissed"),
+            // Nothing below it should get that.
+            ("pointerdown", ..) => {}
+            ("resize", Some(level), None) => {
+                let side = |name| number(props, name).unwrap_or(0.0);
+                let size = (side("width"), side("height"));
+                if let Some(popup) = self.popup(popup)
+                    && let Some(level) = popup.levels.get_mut(level)
+                {
+                    level.size = Some(size);
+                }
+            }
+            ("pointerenter", Some(level), Some(index)) => {
+                let Some(open) = self.popup(popup) else {
+                    return true;
+                };
+                let at = open.levels.get(level).and_then(|l| l.current);
+                if open.levels.len() > level + 1 && at != Some(index) {
+                    open.next = Some((now + PATIENCE, level, index));
+                } else {
+                    self.select(popup, level, index, true);
+                }
+            }
+            ("pointerleave", Some(_), Some(_)) => {
+                if let Some(open) = self.popup(popup) {
+                    open.next = None;
+                    // Only what leads to a submenu stays marked.
+                    if let Some(last) = open.levels.last_mut() {
+                        last.current = None;
+                    }
+                }
+            }
+            ("click", Some(level), Some(index)) => self.choose(popup, level, index),
+            ("keydown", None, _) => self.key(popup, get(props, "key").unwrap_or_default()),
+            _ => return false,
+        }
+        true
+    }
+
+    fn key(&mut self, number: u32, key: &str) {
+        let Some(popup) = self.popups.iter().find(|p| p.number == number) else {
+            return;
+        };
+        let level = popup.levels.len() - 1;
+        let last = &popup.levels[level];
+        let items = self.items(last);
+        let usable: Vec<usize> = (0..items.len()).filter(|i| is_usable(items[*i])).collect();
+        let current = last.current;
+        let at = usable.iter().position(|i| Some(*i) == current);
+        let to = match key {
+            "ArrowDown" => at.map_or(usable.first(), |at| usable.get((at + 1) % usable.len())),
+            "ArrowUp" => at.map_or(usable.last(), |at| {
+                usable.get((at + usable.len() - 1) % usable.len())
+            }),
+            "Home" => usable.first(),
+            "End" => usable.last(),
+            "Escape" | "ArrowLeft" if level > 0 => {
+                self.popup(number).expect("it was there").levels.pop();
+                return;
+            }
+            "Escape" | "Tab" => return self.close(number, "dismissed"),
+            "ArrowRight" | "Enter" | " " => {
+                let Some(current) = current else {
+                    return;
+                };
+                let opens = items.get(current).is_some_and(|i| has_more(i));
+                if opens {
+                    self.select(number, level, current, true);
+                    if let Some(popup) = self.popup(number)
+                        && popup.levels.len() == level + 2
+                    {
+                        popup.levels[level + 1].current = Some(0);
+                    }
+                } else if key != "ArrowRight" {
+                    self.choose(number, level, current);
+                }
+                return;
+            }
+            key if key.chars().count() == 1 => {
+                let key = key.to_lowercase();
+                let starts =
+                    |i: &&usize| text(items[**i], "label").to_lowercase().starts_with(&key);
+                let after = usable.iter().filter(|i| current.is_some_and(|c| **i > c));
+                let mut all = after.chain(&usable);
+                all.find(starts)
+            }
+            _ => return,
+        };
+        let Some(to) = to.copied() else {
+            return;
+        };
+        self.select(number, level, to, false);
+        let id = draw::item_id(number, level, to);
+        self.out.batch(|em| em.message("reveal", &id, &[]));
+    }
+
+    fn measured(&mut self, seq: u64, props: &[Prop]) {
+        let Some((popup, level)) = self.measures.remove(&seq) else {
+            return;
+        };
+        let side = |name| number(props, name);
+        let rect = (|| {
+            Some(Rect {
+                x: side("x")?,
+                y: side("y")?,
+                w: side("width")?,
+                h: side("height")?,
+            })
+        })();
+        if rect.is_none() {
+            // What it was for is gone.
+            return self.close(popup, "dismissed");
+        }
+        if let Some(popup) = self.popup(popup)
+            && let Some(level) = popup.levels.get_mut(level)
+        {
+            level.anchor = rect;
+        }
+    }
+
+    fn update(&mut self, commands: Vec<Command>, now: Instant) {
+        let mut objects = Vec::new();
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    let kind = kind.as_str();
+                    let view = id.rsplit(':').next().unwrap_or(&id);
+                    let handled = self.event(kind, view, &props, now).to_string();
+                    self.out
+                        .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
+                }
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "measure" => {
+                    self.measured(seq, &props);
+                }
+                Command::Upsert { .. }
+                | Command::Patch { .. }
+                | Command::Destroy { .. }
+                | Command::Push { .. }
+                | Command::Pop => objects.push(command),
+                _ => {}
+            }
+        }
+        if objects.is_empty() {
+            return;
+        }
+        self.tree.apply(&objects, str::to_owned, |_, _| ());
+        let tree = &self.tree;
+        self.popups.retain(|p| tree.get(&p.id).is_some());
+        for popup in &mut self.popups {
+            let gone = popup
+                .levels
+                .iter()
+                .position(|l| tree.get(&l.menu).is_none());
+            // A menu can still be on its way.
+            popup.levels.truncate(gone.unwrap_or(usize::MAX).max(1));
+        }
+        for command in &objects {
+            if let Command::Upsert { kind, id, .. } = command
+                && kind == "popup"
+            {
+                self.open(&id.to_string());
+            }
+        }
+    }
+
+    /// Show the item that the pointer has stayed on.
+    fn wait(&mut self, now: Instant) {
+        let is_due = |p: &&Popup| p.next.is_some_and(|(at, ..)| at <= now);
+        let due: Vec<_> = self.popups.iter().filter(is_due).collect();
+        let due: Vec<_> = due.iter().map(|p| (p.number, p.next)).collect();
+        for (number, next) in due {
+            if let Some((_, level, index)) = next {
+                self.select(number, level, index, true);
+            }
+        }
+    }
+
+    fn draw(&mut self) {
+        let shown = self.popups.iter().filter(|p| !p.is_closed);
+        let parts: Vec<_> = shown.flat_map(|p| draw::popup(self, p)).collect();
+        let is_new = |id: &str| !self.drawn.has(id);
+        let new: Vec<_> = (self.popups.iter())
+            .filter(|p| !p.is_closed && is_new(&draw::popup_id(p.number)))
+            .map(|p| (draw::popup_id(p.number), p.seat.clone()))
+            .collect();
+        let mut page = Page::new(());
+        self.drawn.update("all", parts, &mut page);
+        for (id, seat) in new {
+            page.focus(&id, seat.as_deref().unwrap_or_default());
+        }
+        page.send(&self.out);
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let mut popups = Popups::new(SharedOut::new(io::stdout()));
+    popups.start();
+    let (sender, inputs) = mpsc::channel();
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(commands)));
+    });
+    loop {
+        popups.draw();
+        let next = popups.popups.iter().filter_map(|p| Some(p.next?.0)).min();
+        let wait = next.map_or(Duration::from_secs(3600), |at| {
+            at.saturating_duration_since(Instant::now())
+        });
+        match inputs.recv_timeout(wait) {
+            Ok(commands) => popups.update(commands, Instant::now()),
+            Err(RecvTimeoutError::Timeout) => popups.wait(Instant::now()),
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

@@ -6,6 +6,8 @@ ordinary objects. Whoever has something to tell makes one, as with the
 that shows them is a program that observes them. Neither has to know about the other, and
 there can be several of each.
 
+`byo-panel` and `byo-launcher` are ones that come with the system.
+
 `byo-dbus` makes the same objects for programs that use D-Bus, see
 [`DBUS.md`](dbus/DBUS.md). So a panel shows both alike, and programs for BYO/OS need no D-Bus.
 
@@ -27,6 +29,7 @@ What is here applies to all of them:
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
+| `popup`                       | [Menus that open somewhere](popups/POPUPS.md) |               |
 | `application`                 | [Installed apps](apps/APPS.md)          | `*.desktop` files   |
 | `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
 
@@ -114,6 +117,8 @@ It should do the same if there is only a menu to show after `!activate`.
   and has the flag `submenu`, and gets `!open-menu` as well.
 
 `!activate` says that one was chosen. The owner closes the menu.
+
+Menus that an app opens somewhere, such as with the right button, are [popups](popups/POPUPS.md).
 
 A `menu` in an `app-window` is its menu bar. Its items are `File`, `Edit` and so on, and a
 panel can show that of the window that is active, or the window daemon in its frame.

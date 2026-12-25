@@ -10,12 +10,17 @@ use crate::out::{SharedOut, flag, val};
 pub struct Page<I = ()> {
     pub commands: Vec<u8>,
     pub icons: I,
+    /// The types and IDs of everything that was put here
+    made: Vec<(String, String)>,
 }
 
 impl<I> Page<I> {
     pub fn new(icons: I) -> Self {
-        let commands = Vec::new();
-        Self { commands, icons }
+        Self {
+            commands: Vec::new(),
+            icons,
+            made: Vec::new(),
+        }
     }
 
     pub fn send(self, out: &SharedOut) {
@@ -36,6 +41,7 @@ impl<I> Page<I> {
     }
 
     pub fn put(&mut self, kind: &str, id: &str, props: &[Prop]) {
+        self.made.push((kind.to_owned(), id.to_owned()));
         self.write(|em| em.upsert(kind, id, props));
     }
 
@@ -104,6 +110,15 @@ pub fn flag_if(props: &mut Vec<Prop>, name: &str, is_set: bool) {
     }
 }
 
+/// Without the end, if it is too long.
+pub fn cut(text: &str, most: usize) -> String {
+    if text.chars().count() <= most {
+        return text.to_owned();
+    }
+    let start: String = text.chars().take(most - 1).collect();
+    format!("{}…", start.trim_end())
+}
+
 /// Without the middle, if it is too long. The end often says more than what comes before.
 pub fn shorten(name: &str, most: usize) -> String {
     let count = name.chars().count();
@@ -114,4 +129,113 @@ pub fn shorten(name: &str, most: usize) -> String {
     let start: String = name.chars().take(most - end - 1).collect();
     let end: String = name.chars().skip(count - end).collect();
     format!("{}…{end}", start.trim_end())
+}
+
+/// Objects of which some change from time to time. Only those are sent then.
+#[derive(Default)]
+pub struct Parts(Vec<Part>);
+
+/// An object, with everything in it
+#[derive(Debug, Clone, PartialEq)]
+pub struct Part {
+    kind: &'static str,
+    id: String,
+    commands: Vec<u8>,
+    made: Vec<(String, String)>,
+}
+
+impl Part {
+    /// An object of a type, drawn by `f`, with everything in it.
+    pub fn new(kind: &'static str, id: impl Into<String>, f: impl FnOnce(&str, &mut Page)) -> Self {
+        let id = id.into();
+        let mut page = Page::new(());
+        f(&id, &mut page);
+        Self {
+            kind,
+            id,
+            commands: page.commands,
+            made: page.made,
+        }
+    }
+}
+
+impl Parts {
+    /// Have exactly these in the view `place`, which others may be in, too.
+    pub fn update<I>(&mut self, place: &str, new: Vec<Part>, page: &mut Page<I>) {
+        self.update_in("view", place, new, page);
+    }
+
+    /// The same for something else than a view.
+    pub fn update_in<I>(&mut self, kind: &str, place: &str, new: Vec<Part>, page: &mut Page<I>) {
+        if self.0 == new {
+            return;
+        }
+        for old in &self.0 {
+            let Some(new) = new.iter().find(|p| (p.kind, &p.id) == (old.kind, &old.id)) else {
+                page.remove(old.kind, &old.id);
+                continue;
+            };
+            // Those that are in others came after them.
+            for (kind, id) in old.made.iter().rev().filter(|m| !new.made.contains(m)) {
+                page.remove(kind, id);
+            }
+        }
+        page.patch_with(kind, place, |page| {
+            for part in &new {
+                // All are mentioned, for the order.
+                match self.0.contains(part) {
+                    true => page.patch(part.kind, &part.id, &[]),
+                    false => page.commands.extend(&part.commands),
+                }
+            }
+        });
+        self.0 = new;
+    }
+
+    pub fn has(&self, id: &str) -> bool {
+        self.0.iter().any(|p| p.id == id)
+    }
+
+    /// Where they were is gone.
+    pub fn clear(&mut self) {
+        self.0.clear();
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn only_what_changes_is_sent() {
+        let part =
+            |id: &str, class: &str| Part::new("view", id, |id, page| page.view(id, class, |_| ()));
+        let mut parts = Parts::default();
+        let mut update = |new| {
+            let mut page = Page::new(());
+            parts.update("all", new, &mut page);
+            String::from_utf8(page.commands).unwrap().replace('\n', " ")
+        };
+        let out = update(vec![part("a", "x"), part("b", "x")]);
+        assert_eq!(
+            out.trim(),
+            "@view all { +view a class=x { } +view b class=x { } }"
+        );
+        assert_eq!(update(vec![part("a", "x"), part("b", "x")]), "");
+        let out = update(vec![part("c", "x"), part("b", "y")]);
+        assert_eq!(
+            out.trim(),
+            "-view a @view all { +view c class=x { } +view b class=y { } }"
+        );
+        let out = update(vec![part("b", "y"), part("c", "x")]);
+        assert_eq!(out.trim(), "@view all { @view b @view c }");
+        let part = |ids: &[&str]| {
+            let draw = |id: &str, page: &mut Page| {
+                page.view(id, "", |p| ids.iter().for_each(|i| p.text(i, "t", "")));
+            };
+            Part::new("view", "a", draw)
+        };
+        update(vec![part(&["x", "y"])]);
+        assert!(update(vec![part(&["y", "z"])]).starts_with(" -text x"));
+    }
 }

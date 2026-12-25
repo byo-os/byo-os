@@ -2253,6 +2253,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-launcher"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-macros"
 version = "0.1.0"
 dependencies = [
@@ -2284,6 +2294,16 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "jiff",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-popups"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
  "tracing",
  "tracing-subscriber",
 ]

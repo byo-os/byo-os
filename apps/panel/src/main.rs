@@ -4,7 +4,7 @@
 
 mod draw;
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashMap;
 use std::io::{self, Read, Write};
 use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError};
@@ -74,11 +74,14 @@ struct Panel<W: Write> {
     popups: HashMap<String, Popup>,
     /// All notifications are shown.
     is_list_open: bool,
-    /// The item whose menu we asked for, and the submenus that are open in it.
-    menu: Option<String>,
-    submenus: HashSet<String>,
+    /// The item whose menu we asked for, and who wants to see it.
+    menu: Option<(String, Option<String>)>,
+    /// The menu that `byo-popups` shows for us
+    popup: Option<String>,
     /// The next sequence number of each kind of event.
     seqs: HashMap<String, u64>,
+    /// The next sequence number of requests
+    requests: u64,
     scrolled: f64,
     is_dark: bool,
     /// What is on the screen: each part with its ID.
@@ -99,8 +102,9 @@ impl<W: Write> Panel<W> {
             popups: HashMap::new(),
             is_list_open: false,
             menu: None,
-            submenus: HashSet::new(),
+            popup: None,
             seqs: HashMap::new(),
+            requests: 0,
             scrolled: 0.0,
             is_dark: scheme.is_none_or(|s| s.trim() != "light"),
             drawn: Vec::new(),
@@ -181,6 +185,11 @@ impl<W: Write> Panel<W> {
                 | Command::Destroy { .. }
                 | Command::Push { .. }
                 | Command::Pop => objects.push(command),
+                Command::Response { props, .. } => {
+                    if let Some(error) = prop(&props, "error") {
+                        tracing::warn!("the orchestrator says {error}");
+                    }
+                }
                 _ => {}
             }
         }
@@ -205,8 +214,7 @@ impl<W: Write> Panel<W> {
         let tree = &self.tree;
         self.numbers.retain(|id, _| tree.get(id).is_some());
         self.popups.retain(|id, _| tree.get(id).is_some());
-        self.submenus.retain(|id| tree.get(id).is_some());
-        self.menu = self.menu.take().filter(|id| tree.get(id).is_some());
+        self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         self.is_list_open &= !tree.objects_of_type("notification").is_empty();
     }
 
@@ -227,6 +235,28 @@ impl<W: Write> Panel<W> {
             self.is_list_open = false;
             return;
         }
+        match (kind, view) {
+            ("close", "menu") => return self.close_menu(seat),
+            ("close", "power-menu") => {
+                return self.batch(|em| em.destroy("popup", "power-menu"));
+            }
+            _ => {}
+        }
+        if kind == "activate"
+            && let Some(at) = view.strip_prefix("do-").and_then(|i| i.parse().ok())
+            && let Some((_, command)) = draw::POWER.get::<usize>(at)
+        {
+            let (kind, props) = match *command {
+                "" => ("end", Vec::new()),
+                command => (
+                    "start",
+                    vec![Prop::val("command", command), Prop::flag("foreign")],
+                ),
+            };
+            let seq = self.requests;
+            self.requests += 1;
+            return self.batch(|em| em.request(kind, seq, "orchestrator:session", &props));
+        }
         if kind == "click" && button == "0" {
             match view {
                 "bell" => {
@@ -236,6 +266,10 @@ impl<W: Write> Panel<W> {
                     return;
                 }
                 "scheme" => return self.toggle_scheme(),
+                "power" => {
+                    let menu = draw::power_menu(seat);
+                    return self.batch(|em| em.raw(menu.as_bytes()));
+                }
                 _ => {}
             }
         }
@@ -279,13 +313,13 @@ impl<W: Write> Panel<W> {
             }
             ("tray", "click", "0") => {
                 let is_menu = self.tree.get(&id).is_some_and(|o| is(o, "menu-only"));
-                let was_open = self.menu.as_ref() == Some(&id);
+                let was_open = self.menu.as_ref().is_some_and(|(m, _)| *m == id);
                 self.close_menu(seat);
                 if is_menu && !was_open {
                     self.open_menu(id, seat);
                 } else if !is_menu {
                     // Some have nothing but a menu to show then.
-                    self.menu = Some(id.clone());
+                    self.menu = Some((id.clone(), seat.map(str::to_owned)));
                     self.tell("activate", &id, seat, &[]);
                 }
             }
@@ -308,33 +342,43 @@ impl<W: Write> Panel<W> {
                     );
                 }
             }
-            ("item", "click", "0") => {
-                let Some(item) = self.tree.get(&id).filter(|o| !is(o, "disabled")) else {
-                    return;
-                };
-                if !is(item, "submenu") && item.children.is_empty() {
-                    self.tell("activate", &id, seat, &[]);
-                    self.menu = None;
-                    self.submenus.clear();
-                } else if !self.submenus.remove(&id) {
-                    self.submenus.insert(id.clone());
-                    self.tell("open-menu", &id, seat, &[]);
-                }
-            }
             _ => {}
         }
     }
 
     fn open_menu(&mut self, id: String, seat: Option<&str>) {
         self.tell("open-menu", &id, seat, &[]);
-        self.menu = Some(id);
+        self.menu = Some((id, seat.map(str::to_owned)));
     }
 
     fn close_menu(&mut self, seat: Option<&str>) {
-        self.submenus.clear();
-        if let Some(id) = self.menu.take() {
+        if let Some((id, _)) = self.menu.take() {
             self.tell("close-menu", &id, seat, &[]);
         }
+    }
+
+    /// Have the menu shown once it is there, for as long as it is.
+    fn show_menu(&mut self) {
+        let found = self.menu.as_ref().and_then(|(id, seat)| {
+            let children = self.tree.get(id)?.children.iter();
+            let mut objects = children.filter_map(|c| self.tree.get(c));
+            let menu = objects.find(|o| o.kind.as_type() == Some("menu"))?;
+            Some((menu.id.clone(), self.numbers.get(id)?, seat.clone()))
+        });
+        let menu = found.as_ref().map(|(menu, ..)| menu.clone());
+        if self.popup == menu {
+            return;
+        }
+        self.popup = menu;
+        let Some((menu, number, seat)) = found else {
+            return self.batch(|em| em.destroy("popup", "menu"));
+        };
+        let mut props = vec![
+            Prop::val("menu", menu),
+            Prop::val("at", format!("tray-{number}")),
+        ];
+        props.extend(seat.map(|s| Prop::val("seat", s)));
+        self.batch(|em| em.upsert("popup", "menu", &props));
     }
 
     fn toggle_scheme(&mut self) {
@@ -369,6 +413,7 @@ impl<W: Write> Panel<W> {
 
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
+        self.show_menu();
         let new = draw::all(self, &LOOK);
         let mut commands = String::new();
         for (place, parts) in &new {

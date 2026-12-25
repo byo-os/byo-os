@@ -7,6 +7,7 @@
 
 mod expand;
 mod list;
+mod select;
 mod state;
 
 use std::collections::HashMap;
@@ -26,6 +27,7 @@ use crate::expand::{
     patch_slider_state, resolve_scrollbar_style,
 };
 use crate::list::Lists;
+use crate::select::Selects;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
 
 /// Which sub-element of a scrollbar was targeted by an event.
@@ -40,6 +42,7 @@ enum ScrollbarTarget {
 struct StdinHandler {
     daemon: Daemon,
     lists: Lists,
+    selects: Selects,
     stdout: Box<dyn Write>,
 }
 
@@ -73,6 +76,7 @@ impl StdinHandler {
         Self {
             daemon: Daemon::new(),
             lists: Lists::default(),
+            selects: Selects::default(),
             stdout: Box::new(stdout),
         }
     }
@@ -117,7 +121,9 @@ impl StdinHandler {
                     .message(&mut self.stdout, kind.as_str(), &target, &props)?;
             }
             Command::Destroy { id, .. } => {
-                self.handle_destroy(&id);
+                if !self.selects.destroy(&mut self.stdout, &id)? {
+                    self.handle_destroy(&id);
+                }
             }
             _ => {}
         }
@@ -140,6 +146,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| Lists::is_ours(k)) {
             return self
                 .lists
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| k == "select") {
+            return self
+                .selects
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         let control_kind = match prop_map.get("kind").map(|s| s.as_str()) {
@@ -207,6 +218,16 @@ impl StdinHandler {
             let handled = self
                 .lists
                 .on_event(&mut self.stdout, name, &owner, props)?
+                .to_string();
+            let mut em = Emitter::new(&mut self.stdout);
+            return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
+        }
+
+        if let Some(owner) = self.selects.owner_of(id) {
+            let name = kind.as_str();
+            let handled = self
+                .selects
+                .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?
                 .to_string();
             let mut em = Emitter::new(&mut self.stdout);
             return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
@@ -1421,7 +1442,7 @@ fn main() {
         em.frame(|em| {
             byo_write!(em,
                 #claim button, checkbox, slider, scrollbar, scroll-view
-                #claim list-view, grid-view, list-item
+                #claim list-view, grid-view, list-item, select
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
                 #handle grid-view?select, grid-view?reveal, grid-view?focus
@@ -1663,6 +1684,46 @@ mod tests {
         t.send("?expand 9 app:l kind=list-view count=3 item-height=20 selection=multiple");
         let out = t.send("!keydown 3 app_-l-root key=a mod-ctrl");
         assert!(out.contains("selected=0-2"), "{out}");
+    }
+
+    #[test]
+    fn selects() {
+        let mut t = Test::new();
+        let props = "kind=select options=\"a=First\nb\nc=Third\" value=b class=w-40";
+        let out = t.send(&format!("?expand 3 app:s {props}"));
+        has(&out, ".expand 3 {");
+        has(&out, "content=b");
+        has(
+            &t.send("!pointerdown 0 app_-s-root button=2"),
+            "handled=false",
+        );
+        let out = t.send("!pointerdown 1 app_-s-root button=0 seat=c:s");
+        has(
+            &out,
+            "+popup app_-s-popup at=app_-s-root match-width seat=c:s",
+        );
+        has(&out, "+menu-item app_-s-option1 label=b type=radio checked");
+        has(&out, "+menu-item app_-s-option2 label=Third type=radio\n");
+        // It still has the value that the app gave it.
+        let out = t.send("!activate 0 app_-s-option2 seat=c:s");
+        has(&out, "!change 0 app:s value=c seat=c:s");
+        has(&out, "content=b");
+        has(&t.send("!close 0 app_-s-popup"), "-popup app_-s-popup");
+        has(
+            &t.send(&format!("?expand 4 app:s {props}").replace("value=b", "value=c")),
+            "Third",
+        );
+
+        // Without a value, it keeps what was chosen.
+        t.send("?expand 5 app:u kind=select options=\"a\nb\"");
+        t.send("!keydown 0 app_-u-root key=Enter");
+        has(&t.send("!activate 1 app_-u-option0"), "content=a");
+        has(&t.send("-select app:u"), "-popup app_-u-popup");
+        t.send("?expand 6 app:d kind=select options=a disabled");
+        has(
+            &t.send("!pointerdown 2 app_-d-root button=0"),
+            "handled=false",
+        );
     }
 
     #[test]

@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/launcher",
     "apps/panel",
     "libs/byo",
     "libs/byo-macros",
@@ -12,6 +13,7 @@ members = [
     "services/controls",
     "services/dbus",
     "services/files",
+    "services/popups",
     "services/preview",
     "services/text",
     "services/wayland",

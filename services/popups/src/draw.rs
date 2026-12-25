@@ -1,0 +1,172 @@
+//! What menus look like.
+
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part, cut};
+
+use crate::place::{self, EDGE};
+use crate::{Level, Object, Popup, Popups, has_more, is, is_separator, text};
+
+pub fn popup_id(popup: u32) -> String {
+    format!("p{popup}")
+}
+
+fn level_id(popup: u32, level: usize) -> String {
+    format!("p{popup}-l{level}")
+}
+
+pub fn item_id(popup: u32, level: usize, index: usize) -> String {
+    format!("p{popup}-l{level}-i{index}")
+}
+
+/// The popup, level and index that an ID is about.
+pub fn parse_id(id: &str) -> Option<(u32, Option<usize>, Option<usize>)> {
+    let mut parts = id.split('-');
+    let popup = parts.next()?.strip_prefix('p')?.parse().ok()?;
+    let level = parts.next().and_then(|l| l.strip_prefix('l')?.parse().ok());
+    let index = parts.next().and_then(|i| i.strip_prefix('i')?.parse().ok());
+    Some((popup, level, index))
+}
+
+pub fn frame(page: &mut Page) {
+    let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
+    let props = [
+        // Only there to know how large the screen is
+        val("order", "-1000"),
+        val("class", class),
+        val("events", "resize"),
+    ];
+    page.put("view", "screen", &props);
+    // In front of panels and windows, but not of input methods
+    let props = [val("order", "900000"), val("class", class)];
+    page.put_with("view", "all", &props, |_| ());
+}
+
+pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
+    let number = popup.number;
+    let behind = Part::new("view", popup_id(number), |id, page| {
+        let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
+        let props = [
+            val("class", class),
+            val("events", "pointerdown, keydown"),
+            flag("focusable"),
+            flag("focus-over"),
+        ];
+        page.put("view", id, &props);
+    });
+    let object = popups.tree.get(&popup.id);
+    let levels = popup.levels.iter().enumerate().map(|(i, level)| {
+        Part::new("view", level_id(number, i), |_, page| {
+            draw_level(popups, object, number, i, level, page);
+        })
+    });
+    std::iter::once(behind).chain(levels).collect()
+}
+
+fn draw_level(
+    popups: &Popups,
+    popup: Option<&Object>,
+    number: u32,
+    index: usize,
+    level: &Level,
+    page: &mut Page,
+) {
+    let items = popups.items(level);
+    let screen = popups.screen;
+    let at = match (level.anchor, level.size) {
+        (Some(anchor), Some(size)) if index == 0 => Some(place::below(anchor, size, screen)),
+        (Some(anchor), Some(size)) => Some(place::beside(anchor, size, screen)),
+        _ => None,
+    };
+    // Nobody sees it until we know how large it is.
+    let look = if at.is_some() {
+        "opacity-100"
+    } else {
+        "opacity-0"
+    };
+    let (x, y) = at.unwrap_or((EDGE, EDGE));
+    let least = popup.filter(|_| index == 0).map_or(0.0, |p| {
+        let own = text(p, "min-width").parse().unwrap_or(0.0);
+        let anchor = level.anchor.filter(|_| is(p, "match-width"));
+        anchor.map_or(own, |a| a.w.max(own))
+    });
+    let most = (screen.1 - 2.0 * EDGE).max(60.0);
+    let class = format!(
+        "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
+         flex-col p-1 rounded-xl bg-raised border border-line shadow-xl overflow-y-scroll {look}",
+        least.max(140.0)
+    );
+    let props = [val("class", class), val("events", "resize, pointerdown")];
+    page.put_with("view", &level_id(number, index), &props, |page| {
+        let has_marks = items
+            .iter()
+            .any(|i| matches!(text(i, "type"), "checkbox" | "radio") || is(i, "checked"));
+        let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
+        for (i, item) in items.iter().enumerate() {
+            let id = item_id(number, index, i);
+            if is_separator(item) {
+                page.view(&id, "h-px mx-2 my-1 shrink-0 bg-line", |_| ());
+                continue;
+            }
+            let is_current = level.current == Some(i);
+            draw_item(item, &id, is_current, has_marks, has_icons, page);
+        }
+        if items.is_empty() {
+            let class = "text-sm text-fg-faint px-2 py-1";
+            page.text(&format!("{}-none", level_id(number, index)), "Empty", class);
+        }
+    });
+}
+
+fn draw_item(
+    item: &Object,
+    id: &str,
+    is_current: bool,
+    has_marks: bool,
+    has_icons: bool,
+    page: &mut Page,
+) {
+    let is_disabled = is(item, "disabled");
+    let is_marked = is_current && !is_disabled;
+    let back = if is_marked { "bg-accent" } else { "" };
+    let (color, faint) = match (is_disabled, is_marked) {
+        (true, _) => ("text-fg-faint", "text-fg-faint"),
+        (_, true) => ("text-on-accent", "text-on-accent/70"),
+        _ if is(item, "danger") => ("text-danger", "text-fg-muted"),
+        _ => ("text-fg", "text-fg-muted"),
+    };
+    let class = format!("flex-row items-center h-7 px-2 gap-2 rounded-md shrink-0 {back}");
+    let props = [
+        val("class", class),
+        val("events", "click, pointerenter, pointerleave"),
+    ];
+    page.put_with("view", id, &props, |page| {
+        if has_marks {
+            let mark = match (is(item, "checked"), text(item, "type")) {
+                (true, "radio") => "•",
+                (true, _) => "✓",
+                _ => "",
+            };
+            page.view(&format!("{id}-mark"), "w-3 shrink-0", |page| {
+                page.text(&format!("{id}-mark-t"), mark, &format!("text-sm {color}"));
+            });
+        }
+        if has_icons {
+            let mut props = vec![val("class", "w-4 h-4 shrink-0")];
+            let icon = Some(text(item, "icon")).filter(|i| !i.is_empty());
+            props.extend(icon.map(|i| val("background-image", i)));
+            page.put("view", &format!("{id}-icon"), &props);
+        }
+        let class = format!("text-sm whitespace-nowrap shrink-0 {color}");
+        let label = cut(text(item, "label"), 60);
+        page.text(&format!("{id}-label"), &label, &class);
+        page.view(&format!("{id}-space"), "grow", |_| ());
+        let more = match has_more(item) {
+            true => "›",
+            false => text(item, "shortcut"),
+        };
+        if !more.is_empty() {
+            let class = format!("text-sm whitespace-nowrap pl-4 {faint}");
+            page.text(&format!("{id}-more"), more, &class);
+        }
+    });
+}

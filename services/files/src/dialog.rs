@@ -178,8 +178,13 @@ impl Dialog {
                     });
                 }
                 if self.filters.len() > 1 {
-                    let label = &self.filters[self.filter].0;
-                    self.button(page, "filter", label, "ghost", true);
+                    let names = self.filters.iter().enumerate();
+                    let options = names.map(|(i, (name, _))| format!("{i}={name}\n"));
+                    let props = [
+                        val("options", options.collect::<String>()),
+                        val("value", self.filter.to_string()),
+                    ];
+                    page.put("select", &self.id("foot-filter"), &props);
                 }
                 if self.mode != Mode::Open {
                     self.button(page, "folder", "New folder", "ghost", true);
@@ -407,8 +412,9 @@ impl Dialog {
                 self.focus(&seat, page);
                 None
             }
-            ("foot-filter", "press") => {
-                self.filter = (self.filter + 1) % self.filters.len();
+            ("foot-filter", "change") => {
+                let to = get(props, "value").and_then(|v| v.parse().ok());
+                self.filter = to.unwrap_or(0).min(self.filters.len() - 1);
                 let filter = self.filters[self.filter].1.clone();
                 self.view.set_filter(filter, folders, page);
                 self.redraw_foot(page);

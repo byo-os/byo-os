@@ -15,7 +15,7 @@ case $profile in
 esac
 assets/fonts/fetch.sh
 
-for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps panel; do
+for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups panel launcher; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"

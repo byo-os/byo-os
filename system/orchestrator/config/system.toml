@@ -47,6 +47,11 @@ can-start = true
 name = "dbus"
 command = "cargo run -p byo-dbus"
 
+# Menus of everything
+[[process]]
+name = "popups"
+command = "cargo run -p byo-popups"
+
 # Which apps are installed. It starts them.
 [[process]]
 name = "apps"
@@ -58,6 +63,11 @@ can-start = true
 name = "panel"
 command = "cargo run -p byo-panel"
 can-start = true
+
+# A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
+[[process]]
+name = "launcher"
+command = "cargo run -p byo-launcher"
 
 # Apps launched at startup
 # [[process]]

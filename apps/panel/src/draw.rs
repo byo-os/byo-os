@@ -10,7 +10,7 @@ use crate::{Object, Panel, is, text};
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
 
-/// The places. Those for the bar are in it, notifications and what closes menus are not.
+/// The places. Those for the bar are in it, notifications and what closes their list are not.
 pub const FRAME: &str = "
 +view bar order=550000 events=pointerdown
   class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
@@ -95,9 +95,8 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     let mut right = Vec::new();
     for item in panel.all("tray-item") {
         if text(item, "status") != "passive" {
-            let is_open = panel.menu.as_ref() == Some(&item.id);
-            let menu = is_open.then(|| menu(panel, item, look)).flatten();
-            right.push(tray_item(item, number(item), menu, look));
+            let is_open = panel.menu.as_ref().is_some_and(|(m, _)| *m == item.id);
+            right.push(tray_item(item, number(item), is_open, look));
         }
     }
     let notifications = panel.all("notification");
@@ -105,6 +104,10 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         right.push(bell(notifications.len(), look));
     }
     right.push(scheme(panel.is_dark, look));
+    right.push(Part {
+        id: "power".into(),
+        commands: symbol("power", "⏻", look),
+    });
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
     let shown = notifications.iter().rev().filter(|o| is_shown(o));
@@ -114,7 +117,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         notification(o, number(o), &actions, look)
     });
 
-    let is_open = panel.menu.is_some() || panel.is_list_open;
+    let is_open = panel.is_list_open;
     let behind = Part {
         id: "behind".into(),
         commands: "+view behind events=pointerdown
@@ -153,6 +156,27 @@ fn symbol(id: &str, content: &str, look: &Look) -> String {
             +text {id}-t content={content} class=\"text-sm {}\" }}",
         look.text
     )
+}
+
+/// What one can do with the whole system: what it is called, and a command, or else it is up to
+/// the orchestrator.
+pub const POWER: [(&str, &str); 4] = [
+    ("Sleep", "systemctl suspend"),
+    ("Log out", ""),
+    ("Restart", "systemctl reboot"),
+    ("Shut down", "systemctl poweroff"),
+];
+
+/// The menu with that. Its items are `do-0` and so on.
+pub fn power_menu(seat: Option<&str>) -> String {
+    let seat = seat
+        .map(|s| format!("seat={}", quote(s)))
+        .unwrap_or_default();
+    let mut out = format!("+popup power-menu at=power {seat} {{");
+    for (i, (label, _)) in POWER.iter().enumerate() {
+        let _ = writeln!(out, "+menu-item do-{i} label={}", quote(label));
+    }
+    out + "}"
 }
 
 fn scheme(is_dark: bool, look: &Look) -> Part {
@@ -220,7 +244,7 @@ fn player(object: &Object, number: u32, look: &Look) -> Part {
     Part { id, commands }
 }
 
-fn tray_item(object: &Object, number: u32, menu: Option<String>, look: &Look) -> Part {
+fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
     let id = format!("tray-{number}");
     let icon = match text(object, "icon") {
         "" => {
@@ -240,91 +264,15 @@ fn tray_item(object: &Object, number: u32, menu: Option<String>, look: &Look) ->
     };
     let back = match text(object, "status") {
         "attention" => "bg-red-500",
-        _ if menu.is_some() => look.button,
+        _ if is_open => look.button,
         _ => "",
     };
     let commands = format!(
         "+view {id} events=\"click, pointerdown, scroll\"
             class=\"relative flex items-center justify-center w-7 h-7 rounded {back}\"
-            {{ {icon} {} }}",
-        menu.unwrap_or_default()
+            {{ {icon} }}"
     );
     Part { id, commands }
-}
-
-/// The menu of an item, once it is there.
-fn menu<W: std::io::Write>(panel: &Panel<W>, item: &Object, look: &Look) -> Option<String> {
-    let objects = item.children.iter().filter_map(|c| panel.tree.get(c));
-    let menu = objects
-        .into_iter()
-        .find(|o| o.kind.as_type() == Some("menu"))?;
-    let mut inside = String::new();
-    items(panel, menu, 0, look, &mut inside);
-    let number = panel.numbers.get(&menu.id)?;
-    Some(format!(
-        "+view menu-{number} events=\"click, pointerdown\"
-            class=\"absolute top-[32px] right-0 min-w-[200px] flex flex-col p-1 rounded-lg
-                    shadow-lg {}\"
-            {{ {inside} }}",
-        look.card
-    ))
-}
-
-/// Those of submenus are below the one that they are in.
-fn items<W: std::io::Write>(
-    panel: &Panel<W>,
-    menu: &Object,
-    depth: usize,
-    look: &Look,
-    out: &mut String,
-) {
-    for item in menu.children.iter().filter_map(|c| panel.tree.get(c)) {
-        let Some(number) = panel.numbers.get(&item.id) else {
-            continue;
-        };
-        let kind = text(item, "type");
-        if kind == "separator" {
-            let class = look.line;
-            let _ = writeln!(out, "+view line-{number} class=\"h-px my-1 {class}\"");
-            continue;
-        }
-        let has_more = is(item, "submenu") || !item.children.is_empty();
-        let is_open = panel.submenus.contains(&item.id);
-        let mark = match (is(item, "checked"), kind) {
-            (true, "radio") => "•",
-            (true, _) => "✓",
-            _ => "",
-        };
-        let more = match (has_more, is_open) {
-            (true, true) => "−",
-            (true, false) => "+",
-            _ => text(item, "shortcut"),
-        };
-        let color = if is(item, "disabled") {
-            look.faint
-        } else {
-            look.text
-        };
-        let _ = writeln!(
-            out,
-            "+view item-{number} events=click
-                class=\"flex flex-row items-center gap-2 px-2 py-1 rounded\" {{
-                +view mark-{number} class=\"flex-none w-[{}px]\" {{
-                    +text mark-{number}-t content={} class=\"text-sm {color}\" }}
-                +text label-{number} content={} class=\"text-sm whitespace-nowrap {color}\"
-                +view space-{number} class=\"grow\"
-                +text more-{number} content={} class=\"text-xs whitespace-nowrap {}\"
-            }}",
-            12 + 12 * depth,
-            quote(mark),
-            quote(text(item, "label")),
-            quote(more),
-            look.faint
-        );
-        if is_open {
-            items(panel, item, depth + 1, look, out);
-        }
-    }
 }
 
 fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Look) -> Part {

@@ -85,22 +85,9 @@ fn menus_of_tray_items() {
     let menu = "@tray-item a:t { +menu a:m {
         +menu-item a:i label=More submenu { +menu-item a:q label=Quit } } }";
     let out = feed(&mut panel, menu, now);
-    assert!(
-        out.contains("content=More") && !out.contains("content=Quit"),
-        "{out}"
-    );
-    let out = feed(&mut panel, "!click 0 item-3", now);
-    assert!(
-        out.contains("!open-menu 1 a:i") && out.contains("content=Quit"),
-        "{out}"
-    );
-    let out = feed(&mut panel, "!click 0 item-4", now);
-    assert!(
-        out.contains("!activate 0 a:q") && out.contains("-view behind"),
-        "{out}"
-    );
-    feed(&mut panel, "!pointerdown 1 tray-1 button=2", now);
-    let out = feed(&mut panel, "!pointerdown 2 behind", now);
+    assert!(out.contains("+popup menu menu=a:m at=tray-1"), "{out}");
+    let out = feed(&mut panel, "!close 0 menu reason=done", now);
+    assert!(out.contains("-popup menu"), "{out}");
     assert!(out.contains("!close-menu 0 a:t"), "{out}");
     let out = feed(
         &mut panel,
@@ -132,4 +119,20 @@ fn what_plays_is_shown() {
     );
     let out = feed(&mut panel, "!click 2 scheme", now);
     assert!(out.contains("@appearance look color-scheme=light"), "{out}");
+}
+
+#[test]
+fn the_power_menu() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let out = feed(&mut panel, "!click 0 power seat=c:s", now);
+    assert!(out.contains("+popup power-menu at=power seat=c:s"), "{out}");
+    let out = feed(&mut panel, "!activate 0 do-1", now);
+    assert!(out.contains("?end 0 orchestrator:session"), "{out}");
+    let out = feed(&mut panel, "!activate 1 do-3", now);
+    assert!(
+        out.contains("?start 1 orchestrator:session command=\"systemctl poweroff\" foreign"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!close 0 power-menu", now);
+    assert!(out.contains("-popup power-menu"), "{out}");
 }

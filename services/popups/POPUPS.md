@@ -1,0 +1,48 @@
+# Menus that open somewhere
+
+An app that wants to show a menu makes a `popup` with the items in it:
+
+```
++popup actions at=save seat=compositor:seat {
+  +menu-item rename label="Rename…" shortcut=F2
+  +menu-item sort-line type=separator
+  +menu-item by-name label="By name" type=radio checked
+  +menu-item more label="More" { +menu-item info label="Properties" }
+}
+```
+
+`byo-popups` draws it in front of everything, and has the focus of that seat until it is closed.
+What had it before has it again then.
+
+| Prop          | Meaning                                                            |
+|---------------|--------------------------------------------------------------------|
+| `at`          | An object that it is about, such as a button. It is below that, or above if there is more space |
+| `x`, `y`      | Or a point of the screen, as in `client-x` and `client-y` of events |
+| `menu`        | A `menu` object with the items, if they aren't in the popup. It can belong to someone else, such as that of a [tray icon](../DESKTOP.md#tray-icons) |
+| `seat`        | Who it is for, from the event that it is the answer to             |
+| `min-width`   | In pixels. `match-width` makes it at least as wide as `at`          |
+
+The items are as in [`DESKTOP.md`](../DESKTOP.md#menus). `danger` is a flag for those that can't
+be undone.
+
+```
+!activate 0 rename seat=compositor:seat       someone chose this
+!open-menu 0 more seat=compositor:seat        opened a submenu, which can be filled now
+!close 0 actions reason=done                  it isn't shown any more: `done` or `dismissed`
+```
+
+`!activate` goes to whoever made the item, before `!close` to whoever made the popup, who
+destroys it. To show it again, make it again with `+`.
+
+Arrow keys, Home, End, Enter and Escape work, as do first letters.
+
+For a button that shows one of several values, the controls daemon has `select`:
+
+```
++select size value=m options="s=Small\nm=Medium\nl=Large"
+!change 0 size value=l
+```
+
+`options` has one per line: a value, and what it is called. The app sets `value` to the new one.
+Without `value`, `default-value` is the first one, and the control remembers what is chosen.
+`placeholder`, `disabled`, `width` and `class` are as for others.

@@ -239,11 +239,8 @@ fn opening() {
         &mut t,
         "mode=open parent=main filters=\"Pictures:*.png;Text:*.txt\"",
     );
-    let out = t.send("!press 0 files:v1-foot-filter");
-    assert!(
-        out.contains("count=4") && out.contains("label=Text"),
-        "{out}"
-    );
+    let out = t.send("!change 0 files:v1-foot-filter value=1");
+    assert!(out.contains("count=4") && out.contains("value=1"), "{out}");
     let out = t.send("!select 0 files:v1-p1 selected=2");
     assert!(!out.contains("disabled"), "{out}");
     let out = t.send("!press 1 files:v1-foot-accept");
