@@ -42,7 +42,9 @@ another value. What is selected stays if the view changes.
 | `!navigate` | `path`: another folder is shown, and `name`: what to call it |
 
 Messages: `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
-is), `.new-folder name=` and `.focus`.
+is), `.new-folder name=` and `.focus`. `.do name=` is for the menus of an app: it does what the
+keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
+`folder`, `rename`, `trash`, `hidden`, `peek`, `icons`, `list`, `tree` and `columns`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
 the [controls daemon](../controls/LISTS.md), so folders can have any number of files.

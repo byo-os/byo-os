@@ -65,13 +65,14 @@ const OBSERVED: [&str; 3] = ["application", "opener", "clipboard"];
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
-const MESSAGES: [&str; 7] = [
+const MESSAGES: [&str; 8] = [
     "back",
     "forward",
     "up",
     "navigate",
     "reveal",
     "new-folder",
+    "do",
     "focus",
 ];
 
@@ -343,6 +344,17 @@ impl Files {
             ("up", _) => view.change(seat, folders, &mut page, View::up),
             ("navigate", Some(p)) => view.change(seat, folders, &mut page, |v| v.navigate(p)),
             ("reveal", Some(p)) => view.change(seat, folders, &mut page, |v| v.reveal(p)),
+            ("do", _) => {
+                let Some((key, mods)) = edit::keys_of(get(props, "name").unwrap_or_default())
+                else {
+                    return;
+                };
+                let mut all = vec![val("key", key)];
+                all.extend(mods.iter().map(|m| byo_kit::out::flag(m)));
+                let mut told = Vec::new();
+                view.key(&all, seat, folders, &mut page, &mut told);
+                told
+            }
             ("new-folder", _) => {
                 match new_folder(view.here(), get(props, "name").unwrap_or("New folder")) {
                     Ok(p) => {

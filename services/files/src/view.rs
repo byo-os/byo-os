@@ -1215,7 +1215,7 @@ impl View {
         true
     }
 
-    fn key(
+    pub fn key(
         &mut self,
         props: &[Prop],
         seat: &str,

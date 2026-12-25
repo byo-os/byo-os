@@ -14,6 +14,85 @@ use byo_kit::props::{get, has};
 
 const SIZE: (&str, &str) = ("920", "580");
 
+/// The menu bar: titles with a name, a label and keys for each item. A dash is a line. Names that
+/// `do_item` doesn't know are for the `file-browser`.
+type Item = (&'static str, &'static str, &'static str);
+const LINE: Item = ("-", "", "");
+const MENUS: [(&str, &[Item]); 4] = [
+    (
+        "File",
+        &[
+            ("window", "New window", "Ctrl+N"),
+            ("folder", "New folder", "Ctrl+Shift+N"),
+            LINE,
+            ("rename", "Rename…", "F2"),
+            ("duplicate", "Duplicate", "Ctrl+D"),
+            ("trash", "Move to trash", "Delete"),
+            LINE,
+            ("close", "Close", "Ctrl+W"),
+        ],
+    ),
+    (
+        "Edit",
+        &[
+            ("undo", "Undo", "Ctrl+Z"),
+            ("redo", "Redo", "Ctrl+Shift+Z"),
+            LINE,
+            ("cut", "Cut", "Ctrl+X"),
+            ("copy", "Copy", "Ctrl+C"),
+            ("paste", "Paste", "Ctrl+V"),
+        ],
+    ),
+    (
+        "View",
+        &[
+            ("icons", "Icons", "Ctrl+1"),
+            ("list", "List", "Ctrl+2"),
+            ("tree", "Tree", "Ctrl+3"),
+            ("columns", "Columns", "Ctrl+4"),
+            LINE,
+            ("peek", "Look inside", "Space"),
+            ("hidden", "Hidden files", "Ctrl+H"),
+        ],
+    ),
+    (
+        "Go",
+        &[
+            ("back", "Back", "Alt+Left"),
+            ("forward", "Forward", "Alt+Right"),
+            ("up", "Up", "Alt+Up"),
+            LINE,
+            ("home", "Home", ""),
+            ("computer", "Computer", ""),
+        ],
+    ),
+];
+
+fn home() -> PathBuf {
+    std::env::var_os("HOME").map_or("/".into(), PathBuf::from)
+}
+
+fn draw_menus(n: u64, page: &mut Page) {
+    let bar = [val("window", format!("w{n}"))];
+    page.put_with("menu", &format!("bar{n}"), &bar, |page| {
+        for (title, items) in MENUS {
+            let id = format!("title{n}-{title}");
+            page.put_with("menu-item", &id, &[val("label", title)], |page| {
+                for (i, (name, label, keys)) in items.iter().enumerate() {
+                    if *name == "-" {
+                        let line = [val("type", "separator")];
+                        page.put("menu-item", &format!("line{n}-{title}-{i}"), &line);
+                        continue;
+                    }
+                    let mut props = vec![val("label", *label)];
+                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    page.put("menu-item", &format!("do{n}-{name}"), &props);
+                }
+            });
+        }
+    });
+}
+
 struct Explorer {
     out: SharedOut,
     /// The numbers of the windows, and what is shown in them
@@ -83,6 +162,7 @@ impl Explorer {
                     page.put("file-browser", &format!("files{n}"), &browser);
                 });
             });
+            draw_menus(n, page);
             if path != folder {
                 let path = [val("path", path.to_string_lossy())];
                 page.message("reveal", &format!("files{n}"), &path);
@@ -94,7 +174,10 @@ impl Explorer {
     /// Returns whether there is still a window.
     fn close(&mut self, n: u64) -> bool {
         self.windows.retain(|(w, _)| *w != n);
-        self.page(|page| page.remove("app-window", &format!("w{n}")));
+        self.page(|page| {
+            page.remove("menu", &format!("bar{n}"));
+            page.remove("app-window", &format!("w{n}"));
+        });
         !self.windows.is_empty()
     }
 
@@ -140,7 +223,40 @@ impl Explorer {
             .batch(|em| em.upsert("notification", "note", &props));
     }
 
+    /// Another window with the same folder
+    fn open_another(&mut self, number: u64) {
+        let here = self.windows.iter().find(|(n, _)| *n == number);
+        if let Some((_, path)) = here.cloned() {
+            self.open(path);
+        }
+    }
+
+    /// Someone chose something in the menu bar. Returns whether to go on.
+    fn do_item(&mut self, number: u64, name: &str, seat: &str) -> bool {
+        let (message, more) = match name {
+            "window" => {
+                self.open_another(number);
+                return true;
+            }
+            "close" => return self.close(number),
+            "back" | "forward" | "up" => (name, None),
+            "home" => ("navigate", Some(val("path", home().to_string_lossy()))),
+            "computer" => ("navigate", Some(val("path", "/"))),
+            _ => ("do", Some(val("name", name))),
+        };
+        let mut props: Vec<_> = more.into_iter().collect();
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.message(message, &format!("files{number}"), &props));
+        true
+    }
+
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> (bool, bool) {
+        if kind == "activate"
+            && let Some((n, name)) = id.strip_prefix("do").and_then(|i| i.split_once('-'))
+        {
+            let seat = get(props, "seat").unwrap_or_default();
+            return (true, self.do_item(n.parse().unwrap_or(0), name, seat));
+        }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
         match (part, kind) {
@@ -181,12 +297,7 @@ impl Explorer {
             }
             ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
                 match get(props, "key").unwrap_or_default() {
-                    "n" => {
-                        let here = self.windows.iter().find(|(n, _)| *n == number);
-                        if let Some((_, path)) = here.cloned() {
-                            self.open(path);
-                        }
-                    }
+                    "n" => self.open_another(number),
                     "w" => return (true, self.close(number)),
                     _ => return (false, true),
                 }
@@ -201,7 +312,6 @@ impl Explorer {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut explorer = Explorer::new(SharedOut::new(io::stdout()));
-    let home = || std::env::var_os("HOME").map_or("/".into(), PathBuf::from);
     let mut paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
     if paths.is_empty() {
         paths.push(home());
@@ -247,6 +357,11 @@ mod tests {
         assert!(out.contains("+notification note"), "{out}");
         let (out, _) = send(&mut explorer, "!keydown 0 body1 key=n mod-ctrl");
         assert!(out.contains("+file-browser files2 path=\"/\""), "{out}");
+        assert!(out.contains("+menu bar2 window=w2"), "{out}");
+        let (out, _) = send(&mut explorer, "!activate 0 do2-copy seat=c:s");
+        assert!(out.contains(".do files2 name=copy seat=c:s"), "{out}");
+        let (out, _) = send(&mut explorer, "!activate 1 do2-up");
+        assert!(out.contains(".up files2"), "{out}");
         let (_, goes_on) = send(&mut explorer, "!close 0 w1");
         assert!(goes_on);
         let (_, goes_on) = send(&mut explorer, "!keydown 1 body2 key=w mod-ctrl");

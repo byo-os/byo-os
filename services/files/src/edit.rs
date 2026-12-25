@@ -44,6 +44,30 @@ const TRASHED: [Item; 4] = [
 
 const TRASH: [Item; 1] = [("empty", "Empty trash…", "")];
 
+/// The keys for what an app can have done, for its own menus
+pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
+    const CTRL: &[&str] = &["mod-ctrl"];
+    const BOTH: &[&str] = &["mod-ctrl", "mod-shift"];
+    Some(match name {
+        "cut" => ("x", CTRL),
+        "copy" => ("c", CTRL),
+        "paste" => ("v", CTRL),
+        "duplicate" => ("d", CTRL),
+        "undo" => ("z", CTRL),
+        "redo" => ("z", BOTH),
+        "folder" => ("n", BOTH),
+        "rename" => ("F2", &[]),
+        "trash" => ("Delete", &[]),
+        "hidden" => ("h", CTRL),
+        "peek" => (" ", &[]),
+        "icons" => ("1", CTRL),
+        "list" => ("2", CTRL),
+        "tree" => ("3", CTRL),
+        "columns" => ("4", CTRL),
+        _ => return None,
+    })
+}
+
 const SORTS: [(Sort, &str); 4] = [
     (Sort::Name, "Name"),
     (Sort::Size, "Size"),

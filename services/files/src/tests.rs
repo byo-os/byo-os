@@ -443,3 +443,15 @@ fn dragging() {
     t.wait_for("in.txt");
     assert!(t.folder.join("b/in.txt").exists());
 }
+
+#[test]
+fn menus_of_the_app() {
+    let mut t = editable("do");
+    let out = t.send(".do app:f name=rename seat=c:s");
+    assert!(out.contains("+text-field v1-p1-r2-e"), "{out}");
+    t.send("!change 0 files:v1-p1-r2-e value=n2.txt");
+    t.send(".do app:f name=trash");
+    t.wait_for("!select");
+    assert!(!t.folder.join("n2.txt").exists());
+    assert_eq!(t.send(".do app:f name=nothing"), "");
+}
