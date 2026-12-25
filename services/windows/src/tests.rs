@@ -63,7 +63,7 @@ fn new_windows_are_active_and_on_top() {
     let mut t = Test::new();
     has(&t.open("a", "width=400 height=300"), "!activate 0 app:a");
     let out = t.open("b", "width=400 height=300 parent=a");
-    has(&out, " app:a x=236 y=204 radius=12 mode=floating\n");
+    has(&out, "x=236 y=204 radius=12 mode=floating\n");
     assert!(t.window("b").active && !t.window("a").active);
     // Dialogs stay above what they are about, and get the focus back from it.
     t.pointer("pointerdown", "app_-a-root", 0, 0);
@@ -71,6 +71,19 @@ fn new_windows_are_active_and_on_top() {
     assert!(t.window("a").order < t.window("b").order);
     t.pointer("pointerdown", "app_-b-root", 0, 0);
     has(&t.send("-app-window app:b"), "!activate 2 app:a");
+}
+
+#[test]
+fn windows_that_are_too_large() {
+    let mut t = Test::new();
+    let out = t.open("a", "width=400 height=900");
+    has(&out, "max-width=1000 max-height=764 width=400 height=764 ");
+    assert_eq!(t.at("a").1, 0.0);
+    let out = t.open("b", "width=400 height=900 fixed");
+    assert!(!out.contains(" height=764 x"), "{out}");
+    // The bar can be reached.
+    t.open("c", "width=400 height=300 x=10 y=0");
+    assert_eq!(t.at("c"), (10.0, 0.0));
 }
 
 #[test]

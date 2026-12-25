@@ -29,11 +29,13 @@ large it should be, and the app answers by drawing that and setting `width` and 
 the same batch. So the frame never has another size than what is in it.
 
 ```
-!configure 3 notes width=500 height=300 x=120 y=136 radius=12 mode=floating active resizing
+!configure 3 notes max-width=1280 max-height=684 width=500 height=300 x=120 y=136 radius=12 mode=floating active resizing
 @app-window notes width=500 height=300 …
 ```
 
 - Without `width` and `height`, the size is up to the app.
+- `max-width` and `max-height` are how large it can be to fit on the screen. A new window
+  that is larger is asked to be smaller.
 - `x` and `y` are where its content is on the screen.
 - `radius` is that of the corners at the bottom, which the app has to round.
 - `mode` is `floating`, `maximized`, `fullscreen`, `left` or `right`.

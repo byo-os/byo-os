@@ -327,15 +327,26 @@ impl State {
         root.at = place.map_or(root.at, Point::from);
         let size = number(props, "width").zip(number(props, "height"));
         let size = size.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
+        let most = number(props, "max-width").zip(number(props, "max-height"));
+        let most = most.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
         let radius = number(props, "radius").unwrap_or(0.0);
         let has_new_radius = radius != root.radius;
         root.radius = radius;
         let mode = prop(props, "mode").unwrap_or_default();
         match &root.role {
             Role::Toplevel(toplevel) => {
+                // The app may have got another size since it was asked for one.
+                let is = root.geometry.size;
+                let was = toplevel.current_state().size;
                 toplevel.with_pending_state(|state| {
-                    state.size = size.or(state.size);
-                    state.bounds = Some(screen);
+                    let is_done = mode == "floating" && state.size == was && !is.is_empty();
+                    let old = if is_done {
+                        was.and(Some(is))
+                    } else {
+                        state.size
+                    };
+                    state.size = size.or(old);
+                    state.bounds = Some(most.unwrap_or(screen));
                     let is_half = matches!(mode, "left" | "right");
                     for (name, is_set) in [
                         (WindowState::Activated, is_active),

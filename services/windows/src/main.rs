@@ -227,6 +227,11 @@ impl Daemon {
         let window = &self.windows[id];
         let mut props = Vec::new();
         let mut value = |name, v: f64| props.push(Prop::val(name, format!("{v}")));
+        let most = self.most(window);
+        if most.w > 0.0 && most.h > 0.0 {
+            value("max-width", most.w);
+            value("max-height", most.h);
+        }
         if let Some(size) = size {
             value("width", size.w.max(1.0));
             value("height", size.h.max(1.0));
@@ -272,10 +277,15 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("just added");
         let was_restored = is_new && window.is_placed;
         let bar = window.bar();
-        window.set_props(id, props);
+        let is_moved = window.set_props(id, props);
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
-        if !window.is_placed && window.size.w > 0.0 && self.screen.w > 0.0 {
-            self.place(id);
+        let mut size = None;
+        if self.screen.w > 0.0 && window.size.w > 0.0 {
+            if !window.is_placed {
+                size = self.place(id);
+            } else if is_moved {
+                size = self.fit(id);
+            }
         }
         if was_restored {
             // Those that come back get into their old order.
@@ -288,6 +298,8 @@ impl Daemon {
             let (screen, free) = (self.screen, self.free());
             let window = self.windows.get_mut(id).expect("it is there");
             let size = window.arrange(screen, free);
+            self.configure(id, size)?;
+        } else if size.is_some() {
             self.configure(id, size)?;
         }
         if !is_new {
@@ -312,10 +324,37 @@ impl Daemon {
         }
     }
 
-    /// Find a place for a new window.
-    fn place(&mut self, id: &str) {
+    /// How large the content of a window can be to fit on the screen.
+    fn most(&self, window: &Window) -> Size {
+        let Size { w, h } = self.free().size;
+        let h = (h - window.bar()).max(0.0);
+        Size { w, h }
+    }
+
+    /// Make a window smaller if it is too large, and its bar visible. Returns the size
+    /// that it should get.
+    fn fit(&mut self, id: &str) -> Option<Size> {
+        let free = self.free();
+        let most = self.most(&self.windows[id]);
+        let window = self.windows.get_mut(id).expect("it is there");
+        if window.mode != Mode::Floating {
+            return None;
+        }
+        window.at.y = window.at.y.max(free.at.y);
+        let is_too_large = window.size.w > most.w || window.size.h > most.h;
+        (window.resizable && is_too_large).then(|| {
+            window.clamp(Size {
+                w: window.size.w.min(most.w),
+                h: window.size.h.min(most.h),
+            })
+        })
+    }
+
+    /// Find a place for a new window. Returns the size that it should get if it is too large.
+    fn place(&mut self, id: &str) -> Option<Size> {
+        let new_size = self.fit(id);
         let (free, bar) = (self.free(), self.windows[id].bar());
-        let size = self.windows[id].size;
+        let size = new_size.unwrap_or(self.windows[id].size);
         let parent = self.windows[id].parent.clone();
         let parent = parent.and_then(|p| self.windows.get(&p));
         let (around, around_size) = match parent {
@@ -337,6 +376,7 @@ impl Daemon {
             y: limit(y, size.h + bar, free.at.y, free.size.h),
         };
         window.is_placed = true;
+        new_size
     }
 
     fn destroy(&mut self, id: &str) -> io::Result<()> {
@@ -711,9 +751,9 @@ impl Daemon {
                 self.configure(&id, size)?;
             } else if !window.is_placed {
                 if window.size.w > 0.0 {
-                    self.place(&id);
+                    let size = self.place(&id);
                     self.write_position(&id)?;
-                    self.configure(&id, None)?;
+                    self.configure(&id, size)?;
                 }
             } else {
                 // Keep the bar within reach.

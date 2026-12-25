@@ -208,7 +208,8 @@ impl Window {
         props
     }
 
-    pub fn set_props(&mut self, id: &str, props: &[Prop]) {
+    /// Returns whether the app wants it to be somewhere else.
+    pub fn set_props(&mut self, id: &str, props: &[Prop]) -> bool {
         self.title = prop(props, "title").unwrap_or_default().to_owned();
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
@@ -242,7 +243,8 @@ impl Window {
         }
         let asked = number(props, "x").zip(number(props, "y"));
         let asked = asked.map(|(x, y)| Point { x, y });
-        if asked != self.asked {
+        let is_moved = asked != self.asked;
+        if is_moved {
             self.asked = asked;
             if let Some(at) = asked
                 && self.mode == Mode::Floating
@@ -254,6 +256,7 @@ impl Window {
                 self.is_placed = true;
             }
         }
+        is_moved
     }
 
     /// The height of the title bar, if there is one.
