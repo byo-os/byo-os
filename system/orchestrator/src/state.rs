@@ -170,6 +170,23 @@ pub struct ObjectTree {
 }
 
 impl ObjectTree {
+    /// The object that `id` was drawn for, as a client sees it that has made that object, or
+    /// something around it. `None` if it isn't in an expansion, or the client has made it.
+    pub fn drawn_for(&self, id: &QualifiedId, client: ProcessId) -> Option<QualifiedId> {
+        let mut drawn_for = None;
+        let mut id = id.clone();
+        loop {
+            let object = self.objects.get(&id)?;
+            if object.owner == client {
+                return drawn_for;
+            }
+            id = match &object.scope {
+                Some(source) => drawn_for.insert(source.clone()).clone(),
+                None => object.parent.clone()?,
+            };
+        }
+    }
+
     pub fn get(&self, id: &QualifiedId) -> Option<&Object> {
         self.objects.get(id)
     }

@@ -1657,6 +1657,23 @@ impl Router {
     /// Qualifies the target ID, looks up the owner in the state tree,
     /// remaps the sequence number per-destination, and forwards with
     /// the dequalified target ID.
+    /// Nobody has to know what others draw for their objects. So if the `target` of an event is
+    /// in something that a daemon has drawn, it becomes the object that it was drawn for.
+    fn retarget(&self, receiver: ProcessId, props: &[Prop]) -> Vec<Prop> {
+        let mut props = props.to_vec();
+        let target = props.iter_mut().find_map(|p| match p {
+            Prop::Value { key, value } if *key == "target" => Some(value),
+            _ => None,
+        });
+        if let Some(target) = target
+            && let Some(id) = QualifiedId::parse(target)
+            && let Some(drawn_for) = self.state.drawn_for(&id, receiver)
+        {
+            *target = drawn_for.to_string().into();
+        }
+        props
+    }
+
     fn handle_event(
         &mut self,
         from: ProcessId,
@@ -1704,6 +1721,7 @@ impl Router {
         let event_type = kind.as_str();
         let remapped_seq = self.next_event_seq(target_pid, event_type);
         let dequalified_target = dequalify(&dest_client, &qualified_id);
+        let props = self.retarget(target_pid, props);
 
         tracing::info!(
             "handle_event: routing {event_type}({seq}) {qid} → pid={} as {event_type}({remapped_seq}) {dequalified_target}",

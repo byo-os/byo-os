@@ -215,11 +215,13 @@ impl StdinHandler {
 
         if let Some(owner) = self.lists.owner_of(id) {
             let name = kind.as_str();
-            let handled = self
-                .lists
-                .on_event(&mut self.stdout, name, &owner, props)?
-                .to_string();
+            let handled = self.lists.on_event(&mut self.stdout, name, &owner, props)?;
             let mut em = Emitter::new(&mut self.stdout);
+            if handled && name == "pointerdown" && self.lists.is_pressed(&owner) {
+                return em
+                    .frame(|em| byo_write!(em, !ack {name} {seq} handled="true" capture="true"));
+            }
+            let handled = handled.to_string();
             return em.frame(|em| byo_write!(em, !ack {name} {seq} handled={handled}));
         }
 

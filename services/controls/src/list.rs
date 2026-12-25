@@ -124,6 +124,9 @@ struct List {
     view: String,
     scroll: f64,
     /// The items that the app was last asked for.
+    /// Which item was pressed, and where, while it can still be dragged. The flag says that it was
+    /// selected before, maybe with others that are dragged as well.
+    pressed: Option<(usize, (f64, f64), bool)>,
     asked: Option<(usize, usize)>,
 }
 
@@ -334,6 +337,15 @@ impl List {
     }
 }
 
+/// How far one has to move something that is pressed until it is dragged.
+const FAR: f64 = 6.0;
+
+/// Where on the screen an event was
+fn place(props: &[Prop]) -> (f64, f64) {
+    let number = |name| text(props, name).parse().unwrap_or(0.0);
+    (number("client-x"), number("client-y"))
+}
+
 type Out<'a> = &'a mut dyn Write;
 
 impl Lists {
@@ -344,6 +356,12 @@ impl Lists {
     /// The list or item that an object of an expansion belongs to.
     pub fn owner_of(&self, part: &str) -> Option<String> {
         self.parts.get(local(part)).cloned()
+    }
+
+    /// Whether the list of an item has to know where the pointer goes.
+    pub fn is_pressed(&self, item: &str) -> bool {
+        let list = self.items.get(item).and_then(|i| self.lists.get(&i.list));
+        list.is_some_and(|l| l.pressed.is_some())
     }
 
     fn event(&mut self, out: Out, kind: &'static str, id: &str, props: &[Prop]) -> io::Result<()> {
@@ -379,7 +397,12 @@ impl Lists {
                 tracing::warn!("{id} is a list-item that isn't in a list");
             }
             let mut shown = item.shown.clone();
-            shown.push(Prop::val("events", "pointerdown, dblclick"));
+            let list = self.lists.get(&item.list);
+            let events = match list.is_some_and(|l| l.props.contains_key("draggable")) {
+                true => "pointerdown, pointermove, pointerup, dblclick",
+                false => "pointerdown, dblclick",
+            };
+            shown.push(Prop::val("events", events));
             self.parts.insert(format!("{prefix}-root"), id.to_owned());
             self.items.insert(id.to_owned(), item);
             return Emitter::new(out).frame(|em| {
@@ -406,6 +429,7 @@ impl Lists {
             view: String::new(),
             scroll: 0.0,
             asked: None,
+            pressed: None,
         });
         list.kind = kind;
         list.update(props);
@@ -559,9 +583,36 @@ impl Lists {
                 let is_primary = matches!(text(props, "button"), "" | "0");
                 // Others may open a menu for all that are selected.
                 handled = is_primary;
+                let is_plain = is_primary && !extend && !toggle;
+                let is_in = list.selected.contains(index);
+                list.pressed = (is_primary && list.props.contains_key("draggable"))
+                    .then(|| (index, place(props), is_plain && is_in));
+                // Then it could be about all that are selected.
+                if list.pressed.is_some_and(|(.., waits)| waits) {
+                    list.current = Some(index);
+                    self.refresh(out, &id)?;
+                    return Ok(true);
+                }
                 (is_primary || !list.selected.contains(index))
                     && list.choose(index, extend && is_primary, toggle && is_primary)
             }
+            ("pointermove", Some(_)) => {
+                let Some((from, (x, y), _)) = list.pressed else {
+                    return Ok(false);
+                };
+                let to_there = place(props);
+                if (to_there.0 - x).hypot(to_there.1 - y) >= FAR {
+                    list.pressed = None;
+                    let mut drag = vec![Prop::val("index", from.to_string())];
+                    drag.extend(seat);
+                    self.event(out, "dragstart", &id, &drag)?;
+                }
+                return Ok(true);
+            }
+            ("pointerup", Some(_)) => match list.pressed.take() {
+                Some((index, _, true)) => list.choose(index, false, false),
+                _ => return Ok(false),
+            },
             // Next to all of them
             ("pointerdown", None)
                 if !extend && !toggle && matches!(text(props, "button"), "" | "0") =>
@@ -576,6 +627,11 @@ impl Lists {
                 open.extend(seat);
                 self.event(out, "open", &id, &open)?;
                 return Ok(true);
+            }
+            // It is for something in an item.
+            ("keydown", _) if !matches!(local(text(props, "target")), t if t.is_empty() || t == format!("{}-root", list.prefix)) =>
+            {
+                return Ok(false);
             }
             ("keydown", _) => match text(props, "key") {
                 "Enter" if !toggle && list.current.is_some() => {

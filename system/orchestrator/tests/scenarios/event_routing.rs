@@ -624,3 +624,36 @@ async fn own_data_can_be_pasted() {
     let out = recv_byo_raw(&mut app_rx);
     byo_assert_eq!(out, .measure 0 error=unhandled);
 }
+
+/// An app doesn't see which part of a control an event was for, but the control.
+#[tokio::test]
+async fn targets_in_expansions() {
+    let mut router = Router::new();
+    let (compositor, mut compositor_rx) = mock_process(1, "compositor");
+    let (controls, mut controls_rx) = mock_process(2, "controls");
+    let (app, mut app_rx) = mock_process(3, "app");
+    router.add_process(compositor);
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    let ui = "+view all { +button save { +view mine } }";
+    send_byo(&mut router, pid(3), ui).await;
+    let _ = recv_byo_raw(&mut controls_rx);
+    let body = ".expand 0 { +view root { +view label ::_ {} } }";
+    send_byo(&mut router, pid(2), body).await;
+    let _ = recv_byo_raw(&mut compositor_rx);
+
+    let event = "!pointerdown 0 app:all target=controls:label x=1";
+    send_byo(&mut router, pid(1), event).await;
+    let s = recv_byo_raw(&mut app_rx);
+    assert!(s.contains("target=app:save"), "{s}");
+    let event = "!pointerdown 1 app:all target=app:mine";
+    send_byo(&mut router, pid(1), event).await;
+    let s = recv_byo_raw(&mut app_rx);
+    assert!(s.contains("target=app:mine"), "{s}");
+    let event = "!pointerdown 2 controls:root target=controls:label";
+    send_byo(&mut router, pid(1), event).await;
+    let s = recv_byo_raw(&mut controls_rx);
+    assert!(s.contains("target=controls:label"), "{s}");
+}

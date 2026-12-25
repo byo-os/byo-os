@@ -20,6 +20,7 @@ the items that can be seen, or soon will be.
 | `item-width` | `grid-view` | at least, 112 by default. As many as fit are next to each other |
 | `selection` | both | `none`, `single` (default) or `multiple` |
 | `selected` | both | what is selected, see below. Counts only when it changes |
+| `draggable` | both | `!dragstart` tells the app if someone drags an item |
 | `class`, `width`, `height`, `autofocus` | both | as on views |
 
 A `list-item` has its place as `index`, from 0, and a `class` for what is in it. Its size and
@@ -34,6 +35,7 @@ stays short even if someone selects a million items.
 |---|---|
 | `!range` | `first`, `last`: make the items from one to the other. Others can go |
 | `!select` | `selected`: all that are now, `current`: the last one, and the `seat` |
+| `!dragstart` | `index`, `seat`: the app makes a [`drag`](../../system/compositor/CLIPBOARD.md#dragging) with what is selected |
 | `!open` | `index`: double-clicked, or Enter |
 
 `!range` includes a screenful more on both sides, and comes again before that is used up.
