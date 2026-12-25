@@ -87,6 +87,8 @@ struct Daemon {
     /// Next sequence number of each kind of event.
     sequences: HashMap<&'static str, u64>,
     placed: u32,
+    /// What others know about windows.
+    told: HashMap<String, Vec<Prop>>,
 }
 
 impl Handler for Daemon {
@@ -104,6 +106,9 @@ impl Handler for Daemon {
             }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
+        if let Err(e) = self.tell() {
+            tracing::warn!("can't write: {e}");
+        }
     }
 }
 
@@ -120,6 +125,7 @@ impl Daemon {
             drags: HashMap::new(),
             sequences: HashMap::new(),
             placed: 0,
+            told: HashMap::new(),
         }
     }
 
@@ -188,6 +194,30 @@ impl Daemon {
             }
             Command::Destroy { id, .. } => self.destroy(&id),
             _ => Ok(()),
+        }
+    }
+
+    /// Have an object for each window say what it is like now. Those of the apps can't be
+    /// observed, as they are ours.
+    fn tell(&mut self) -> io::Result<()> {
+        let mut commands = Vec::new();
+        let mut em = Emitter::new(&mut commands);
+        let (windows, told) = (&self.windows, &mut self.told);
+        let name = |id: &str| format!("{}-info", window::id_prefix(id));
+        for id in told.keys().filter(|id| !windows.contains_key(*id)) {
+            em.destroy("window-info", &name(id))?;
+        }
+        told.retain(|id, _| windows.contains_key(id));
+        for id in &self.stack {
+            let info = windows[id].info(id);
+            if told.get(id) != Some(&info) {
+                em.upsert("window-info", &name(id), &info)?;
+                told.insert(id.clone(), info);
+            }
+        }
+        match commands.is_empty() {
+            true => Ok(()),
+            false => Emitter::new(&mut self.out).frame(|em| em.raw(&commands)),
         }
     }
 

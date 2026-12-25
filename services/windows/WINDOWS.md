@@ -72,6 +72,17 @@ takes at the edges of the screen. Maximized windows stay out of it. Those that a
 What has to be in front of everything, such as the candidates of an input method, should have
 an `order` of more than 1000000.
 
+There is a `window-info` for each window, for docks, task switchers and so on. An `app-window`
+can't be observed, as this daemon draws something else in its place.
+
+```
++window-info notes-app_-notes-info window=notes-app:notes title="Notes" app-id=org.notes
+  mode=floating order=1010 active
+```
+
+`parent` is there for dialogs, `minimized` is a flag, and those with a higher `order` are in
+front of others. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
+
 ## Keys
 
 | Key                   |                                       |

@@ -354,3 +354,18 @@ fn a_second_drag_ends_the_first() {
     assert!(!t.window("a").resizing && !t.window("a").is_grabbed);
     assert!(t.window("a-top").resizing);
 }
+
+#[test]
+fn others_know_about_windows() {
+    let mut t = Test::new();
+    let out = t.open("a", "width=400 height=300 title=A app-id=x.y");
+    has(
+        &out,
+        "+window-info app_-a-info window=app:a title=A app-id=x.y mode=floating order=",
+    );
+    let out = t.open("b", "width=400 height=300");
+    has(&out, "+window-info app_-a-info");
+    has(&t.send(".minimize app:b"), "minimized\n");
+    assert!(!t.send("!ack configure 0").contains("window-info"));
+    has(&t.send("-app-window app:b"), "-window-info app_-b-info");
+}

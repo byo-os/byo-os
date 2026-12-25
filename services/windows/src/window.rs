@@ -128,6 +128,7 @@ pub struct Window {
     /// The start of the IDs of all parts of its frame.
     pub prefix: String,
     pub title: String,
+    pub app: String,
     pub parent: Option<String>,
     /// The app draws the frame itself.
     pub undecorated: bool,
@@ -180,6 +181,7 @@ impl Window {
         Self {
             prefix: id_prefix(id),
             title: String::new(),
+            app: String::new(),
             parent: None,
             undecorated: false,
             shape: Shape::Own,
@@ -258,6 +260,7 @@ impl Window {
     /// Returns whether the app wants it to be somewhere else.
     pub fn set_props(&mut self, id: &str, props: &[Prop]) -> bool {
         self.title = prop(props, "title").unwrap_or_default().to_owned();
+        self.app = prop(props, "app-id").unwrap_or_default().to_owned();
         // The app means one of its own.
         let client = id.split_once(':').map_or("", |(client, _)| client);
         self.parent = prop(props, "parent").map(|p| match p.contains(':') {
@@ -317,6 +320,23 @@ impl Window {
             }
         }
         is_moved
+    }
+
+    /// What docks and so on know about it.
+    pub fn info(&self, id: &str) -> Vec<Prop> {
+        let texts = [
+            ("window", id),
+            ("title", &self.title),
+            ("app-id", &self.app),
+            ("parent", self.parent.as_deref().unwrap_or_default()),
+            ("mode", self.mode.name()),
+        ];
+        let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
+        let mut props: Vec<Prop> = texts.map(|(k, v)| Prop::val(k, v.to_owned())).collect();
+        props.push(Prop::val("order", self.order.to_string()));
+        let flags = [("active", self.active), ("minimized", self.minimized)];
+        props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
+        props
     }
 
     /// The height of the title bar, if there is one.
@@ -446,9 +466,9 @@ impl Window {
 
     fn bar_class(&self) -> String {
         let look = if self.active {
-            "bg-zinc-700 border-zinc-600"
+            "bg-titlebar border-line"
         } else {
-            "bg-zinc-800 border-zinc-700"
+            "bg-titlebar-inactive border-line"
         };
         let corners = match self.mode {
             Mode::Floating => "rounded-t-xl",
@@ -498,14 +518,18 @@ impl Window {
 
     fn title_class(&self) -> &'static str {
         match self.active {
-            true => "text-sm whitespace-nowrap text-zinc-100",
-            false => "text-sm whitespace-nowrap text-zinc-500",
+            true => "text-sm whitespace-nowrap text-fg",
+            false => "text-sm whitespace-nowrap text-fg-faint",
         }
     }
 
     fn buttons(&self) -> [(&'static str, String); 3] {
         let button = |color: &str| {
-            let color = if self.active { color } else { "bg-zinc-600" };
+            let color = if self.active {
+                color
+            } else {
+                "bg-control-hover"
+            };
             format!("w-3 h-3 rounded-full {color}")
         };
         [
