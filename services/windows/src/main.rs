@@ -276,7 +276,7 @@ impl Daemon {
         }
         let window = self.windows.get_mut(id).expect("just added");
         let was_restored = is_new && window.is_placed;
-        let bar = window.bar();
+        let (bar, was_placed) = (window.bar(), window.is_placed);
         let is_moved = window.set_props(id, props);
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
@@ -293,6 +293,7 @@ impl Daemon {
             self.stack.sort_by_key(|w| windows[w].order);
         }
         let window = &self.windows[id];
+        let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         if bar_changed {
             let (screen, free) = (self.screen, self.free());
@@ -303,7 +304,10 @@ impl Daemon {
             self.configure(id, size)?;
         }
         if !is_new {
-            return Ok(());
+            return match is_moved || is_placed != was_placed {
+                true => self.save(id),
+                false => Ok(()),
+            };
         }
         if was_restored {
             return self.restack();
@@ -830,6 +834,10 @@ impl Daemon {
     }
 
     fn resize_screen(&mut self, size: Size) -> io::Result<()> {
+        if size.w <= 0.0 || size.h <= 0.0 {
+            // Reserved space can be known before the screen is.
+            return Ok(());
+        }
         let is_first = self.screen == Size::default();
         self.screen = size;
         let free = self.free();
@@ -843,6 +851,7 @@ impl Daemon {
                 if window.size.w > 0.0 {
                     let size = self.place(&id);
                     self.write_position(&id)?;
+                    self.save(&id)?;
                     self.configure(&id, size)?;
                 }
             } else {

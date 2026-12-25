@@ -272,3 +272,21 @@ fn fullscreen_from_the_start() {
     t.send(".unfullscreen app:a");
     assert!(t.at("a").1 >= 30.0);
 }
+
+#[test]
+fn windows_come_back_before_the_screen_does() {
+    let mut t = Test::new();
+    // Apps can say how large a window is after they have opened it.
+    t.open("a", "title=a");
+    let out = t.open("a", "width=400 height=300");
+    let at = t.at("a");
+    let state = out.lines().rfind(|l| l.starts_with("+state")).unwrap();
+
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone()), output, 0);
+    t.send(state);
+    t.open("a", "width=400 height=300");
+    t.send("+reserve w:panels top=30");
+    t.send("!resize 0 screen width=1000 height=800");
+    assert_eq!(t.at("a"), at);
+}
