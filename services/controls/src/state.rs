@@ -46,6 +46,8 @@ pub enum KindState {
         hover: bool,
         pressed: bool,
         value: Option<f64>,
+        /// Where the user has dragged it to, which the app may not follow.
+        drag_value: Option<f64>,
     },
     Scrollbar {
         thumb_hover: bool,
@@ -167,6 +169,7 @@ impl ControlState {
                     hover: false,
                     pressed: false,
                     value,
+                    drag_value: None,
                 }
             }
             ControlKind::Scrollbar => {
@@ -249,6 +252,18 @@ impl ControlState {
         }
     }
 
+    /// Where a slider is for the user: at `value`, unless they drag it.
+    pub fn slider_position(&self) -> Option<f64> {
+        match &self.kind_state {
+            KindState::Slider {
+                pressed: true,
+                drag_value: Some(v),
+                ..
+            } => Some(*v),
+            _ => self.value(),
+        }
+    }
+
     /// Whether the scrollbar has any active interaction (hover or drag).
     pub fn is_scrollbar_active(&self) -> bool {
         matches!(
@@ -322,8 +337,40 @@ impl ControlState {
             }
             _ => {}
         }
+        if self.disabled {
+            self.release();
+        }
 
         self.props = new_props.clone();
+    }
+
+    /// Forget hover and press. A disabled control isn't told when they end.
+    fn release(&mut self) {
+        match &mut self.kind_state {
+            KindState::Button { hover, pressed }
+            | KindState::Checkbox { hover, pressed, .. }
+            | KindState::Slider { hover, pressed, .. } => {
+                *hover = false;
+                *pressed = false;
+            }
+            KindState::Scrollbar {
+                thumb_hover,
+                thumb_pressed,
+                track_hover,
+                ..
+            } => {
+                *thumb_hover = false;
+                *thumb_pressed = false;
+                *track_hover = false;
+            }
+            KindState::ScrollView { .. } => {}
+        }
+    }
+
+    /// Scroll position that the app insists on, if any.
+    pub fn controlled_scroll(&self, vertical: bool) -> Option<f64> {
+        let name = if vertical { "scroll-y" } else { "scroll-x" };
+        self.props.get(name).and_then(|v| number(v))
     }
 
     fn default_slider_value(props: &HashMap<String, String>) -> f64 {
@@ -423,7 +470,11 @@ impl ControlState {
         let clamped = raw.clamp(min, max);
         if step > 0.0 {
             let steps = ((clamped - min) / step).round();
-            (min + steps * step).clamp(min, max)
+            let value = min + steps * step;
+            // 0.3 instead of 0.30000000000000004.
+            let rounded = (value * 1e9).round() / 1e9;
+            let value = if value.abs() < 1e6 { rounded } else { value };
+            value.clamp(min, max)
         } else {
             clamped
         }

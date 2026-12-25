@@ -206,7 +206,7 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
         "bg-blue-500"
     };
 
-    let value_display = format_value(value);
+    let value_display = format_value(value, state.slider_step());
 
     let label_class = if state.disabled {
         "text-sm text-zinc-400/40"
@@ -239,13 +239,13 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     )
 }
 
-/// Format a numeric value for display: show integer if whole, else one decimal.
-fn format_value(v: f64) -> String {
-    if (v - v.round()).abs() < 0.01 {
-        format!("{}", v as i64)
-    } else {
-        format!("{v:.1}")
-    }
+/// Format a slider's value for display, with as many decimals as its steps have.
+fn format_value(v: f64, step: f64) -> String {
+    let step = step.to_string();
+    let decimals = step.split_once('.').map_or(0, |(_, d)| d.len());
+    let text = format!("{v:.*}", decimals.clamp(1, 6));
+    let text = text.trim_end_matches('0').trim_end_matches('.');
+    if text == "-0" { "0" } else { text }.to_owned()
 }
 
 /// Emit a patch for button hover/press state change (lightweight, no re-expand).
@@ -289,7 +289,7 @@ pub fn patch_slider_state<W: io::Write>(
         "bg-blue-500"
     };
 
-    let value_display = format_value(value);
+    let value_display = format_value(value, state.slider_step());
 
     byo_write!(em,
         @text {format!("{id}-value")} content={value_display.as_str()}
@@ -708,16 +708,12 @@ pub fn expand_scroll_view<W: io::Write>(
                     direction=vertical
                     style={scrollbar_style}
                     scroll-position={sv_scroll_y.to_string()}
-                    content-size="0"
-                    viewport-size="0"
             }
             if show_x {
                 +scrollbar {format!("{id}-scrollbar-x")}
                     direction=horizontal
                     style={scrollbar_style}
                     scroll-position={sv_scroll_x.to_string()}
-                    content-size="0"
-                    viewport-size="0"
             }
         }
     )
@@ -817,6 +813,19 @@ mod tests {
         assert!(out.contains("+text app_-vol-label content=Volume"));
         assert!(out.contains("+text app_-vol-value content=50"));
         assert!(out.contains("width=50.0%"));
+    }
+
+    #[test]
+    fn slider_readout() {
+        for (value, step, text) in [
+            (4.995, 1.0, "5"),
+            (0.25, 0.05, "0.25"),
+            (33.333, 1.0, "33.3"),
+            (-0.001, 1.0, "0"),
+            (100.0, 0.5, "100"),
+        ] {
+            assert_eq!(format_value(value, step), text);
+        }
     }
 
     #[test]

@@ -9,7 +9,7 @@ mod expand;
 mod state;
 
 use std::collections::HashMap;
-use std::io::{self, Read, Stdout};
+use std::io::{self, Read, Write};
 
 use byo::byo_read_props;
 use byo::byo_write;
@@ -37,7 +37,7 @@ enum ScrollbarTarget {
 /// Stdin handler that dispatches BYO commands to the daemon.
 struct StdinHandler {
     daemon: Daemon,
-    stdout: Stdout,
+    stdout: Box<dyn Write>,
 }
 
 impl Handler for StdinHandler {
@@ -66,10 +66,10 @@ impl Handler for StdinHandler {
 }
 
 impl StdinHandler {
-    fn new() -> Self {
+    fn new(stdout: impl Write + 'static) -> Self {
         Self {
             daemon: Daemon::new(),
-            stdout: io::stdout(),
+            stdout: Box::new(stdout),
         }
     }
 
@@ -205,11 +205,18 @@ impl StdinHandler {
             EventKind::PointerLeave => {
                 self.on_pointer_leave(ack_kind, seq, &source_qid, &expansion_id)?;
             }
+            // Only the primary button works controls. What the others do is up to
+            // whatever the control is in.
+            EventKind::PointerDown | EventKind::PointerUp if !is_primary_button(props) => {
+                let mut em = Emitter::new(&mut self.stdout);
+                em.frame(|em| byo_write!(em, !ack {ack_kind} {seq} handled=false))?;
+            }
             EventKind::PointerDown => {
                 self.on_pointer_down(ack_kind, seq, &source_qid, props, &expansion_id)?;
             }
-            EventKind::PointerUp => {
-                self.on_pointer_up(ack_kind, seq, &source_qid, &expansion_id)?;
+            // The capture can end without a release.
+            EventKind::PointerUp | EventKind::LostPointerCapture => {
+                self.on_pointer_up(ack_kind, seq, &source_qid)?;
             }
             EventKind::PointerMove => {
                 self.on_pointer_move(ack_kind, seq, &source_qid, props, &expansion_id)?;
@@ -344,12 +351,12 @@ impl StdinHandler {
                     fade_arm_timer = Some(format!("{}-fade", state.id_prefix));
                 }
             }
-            KindState::Button { hover, pressed }
-            | KindState::Checkbox { hover, pressed, .. }
-            | KindState::Slider { hover, pressed, .. } => {
+            KindState::Button { hover, pressed } | KindState::Checkbox { hover, pressed, .. } => {
                 *hover = false;
                 *pressed = false;
             }
+            // It has the pointer captured, so it is dragged outside too.
+            KindState::Slider { hover, .. } => *hover = false,
             _ => {}
         }
 
@@ -483,39 +490,13 @@ impl StdinHandler {
                         0.0
                     };
 
-                    // Update scrollbar state
-                    state
-                        .props
-                        .insert("scroll-position".to_string(), new_scroll.to_string());
-
-                    // Find the parent scroll-view to update
-                    let scroll_view_qid =
-                        self.daemon.scrollbar_parent(source_qid).map(str::to_owned);
-
-                    let daemon = &self.daemon;
-                    let state = daemon.get(source_qid).unwrap();
+                    let parent = self.scroll_to(source_qid, new_scroll);
+                    let state = self.daemon.get(source_qid).unwrap();
                     let mut em = Emitter::new(&mut self.stdout);
                     return em.frame(|em| {
                         byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
                         emit_visual_patch(em, state)?;
-                        // Also patch parent scroll-view viewport if found
-                        if let Some(sv_qid) = &scroll_view_qid
-                            && let Some(sv_state) = daemon.get(sv_qid)
-                        {
-                            let sv_id = &sv_state.id_prefix;
-                            if is_vertical {
-                                byo_write!(em,
-                                    @view {format!("{sv_id}-viewport")}
-                                        scroll-y={new_scroll.to_string()}
-                                )?;
-                            } else {
-                                byo_write!(em,
-                                    @view {format!("{sv_id}-viewport")}
-                                        scroll-x={new_scroll.to_string()}
-                                )?;
-                            }
-                        }
-                        Ok(())
+                        emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
                     });
                 }
                 ScrollbarTarget::Other => {}
@@ -524,9 +505,17 @@ impl StdinHandler {
         }
 
         match &mut state.kind_state {
-            KindState::Button { pressed, .. }
-            | KindState::Checkbox { pressed, .. }
-            | KindState::Slider { pressed, .. } => *pressed = true,
+            KindState::Button { pressed, .. } | KindState::Checkbox { pressed, .. } => {
+                *pressed = true
+            }
+            KindState::Slider {
+                pressed,
+                drag_value,
+                ..
+            } => {
+                *pressed = true;
+                *drag_value = None;
+            }
             _ => {}
         }
         if is_slider {
@@ -542,13 +531,7 @@ impl StdinHandler {
         }
     }
 
-    fn on_pointer_up(
-        &mut self,
-        ack_kind: &str,
-        ack_seq: u64,
-        source_qid: &str,
-        expansion_id: &str,
-    ) -> io::Result<()> {
+    fn on_pointer_up(&mut self, ack_kind: &str, ack_seq: u64, source_qid: &str) -> io::Result<()> {
         let state = match self.daemon.get_mut(source_qid) {
             Some(s) => s,
             None => return ack_only(&mut self.stdout, ack_kind, ack_seq),
@@ -558,43 +541,17 @@ impl StdinHandler {
         }
 
         // Scrollbar thumb release
-        if state.kind() == ControlKind::Scrollbar {
-            let was_thumb = matches!(
-                Self::scrollbar_target_kind(&state.id_prefix, expansion_id),
-                ScrollbarTarget::Thumb
-            );
-            let is_vertical = state.is_vertical();
-            if was_thumb && let KindState::Scrollbar { thumb_pressed, .. } = &mut state.kind_state {
-                *thumb_pressed = false;
-            }
-            let scroll_view_qid = if was_thumb {
-                self.daemon.scrollbar_parent(source_qid).map(str::to_owned)
-            } else {
-                None
-            };
-            let daemon = &self.daemon;
-            let state = daemon.get(source_qid).unwrap();
+        if let KindState::Scrollbar { thumb_pressed, .. } = &mut state.kind_state {
+            *thumb_pressed = false;
             let mut em = Emitter::new(&mut self.stdout);
             return em.frame(|em| {
                 byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
-                emit_visual_patch(em, state)?;
-                // Release controlled scroll on parent viewport
-                if let Some(ref sv_qid) = scroll_view_qid
-                    && let Some(sv_state) = daemon.get(sv_qid)
-                {
-                    let sv_id = &sv_state.id_prefix;
-                    if is_vertical {
-                        byo_write!(em, @view {format!("{sv_id}-viewport")} ~scroll-y)?;
-                    } else {
-                        byo_write!(em, @view {format!("{sv_id}-viewport")} ~scroll-x)?;
-                    }
-                }
-                Ok(())
+                emit_visual_patch(em, state)
             });
         }
 
         let was_slider_pressed = state.pressed() && state.kind() == ControlKind::Slider;
-        let value = state.value();
+        let value = state.slider_position();
         let wants_change = state.app_wants_event(&EventKind::Change);
         match &mut state.kind_state {
             KindState::Button { pressed, .. }
@@ -743,29 +700,8 @@ impl StdinHandler {
             0.0
         };
 
-        // Update scrollbar state
-        let state = self.daemon.get_mut(source_qid).unwrap();
-        state
-            .props
-            .insert("scroll-position".to_string(), new_scroll.to_string());
-
-        // Find parent scroll-view to update viewport
-        let scroll_view_qid = self.daemon.scrollbar_parent(source_qid).map(str::to_owned);
-
-        // Also update the scroll-view state
-        if let Some(ref sv_qid) = scroll_view_qid
-            && let Some(sv_state) = self.daemon.get_mut(sv_qid)
-            && let KindState::ScrollView { scroll_x, scroll_y } = &mut sv_state.kind_state
-        {
-            if is_vertical {
-                *scroll_y = new_scroll;
-            } else {
-                *scroll_x = new_scroll;
-            }
-        }
-
-        let daemon = &self.daemon;
-        let state = daemon.get(source_qid).unwrap();
+        let parent = self.scroll_to(source_qid, new_scroll);
+        let state = self.daemon.get(source_qid).unwrap();
         info!(
             "thumb_drag: scrollbar={source_qid} content={content_size:.0} viewport={viewport_size:.0} \
              track={track_size:.0} drag_start={drag_start_pos:.1} current={current_pos:.1} \
@@ -775,24 +711,28 @@ impl StdinHandler {
         em.frame(|em| {
             byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
             emit_visual_patch(em, state)?;
-            if let Some(sv_qid) = &scroll_view_qid
-                && let Some(sv_state) = daemon.get(sv_qid)
-            {
-                let sv_id = &sv_state.id_prefix;
-                if is_vertical {
-                    byo_write!(em,
-                        @view {format!("{sv_id}-viewport")}
-                            scroll-y={new_scroll.to_string()}
-                    )?;
-                } else {
-                    byo_write!(em,
-                        @view {format!("{sv_id}-viewport")}
-                            scroll-x={new_scroll.to_string()}
-                    )?;
-                }
-            }
-            Ok(())
+            emit_scroll_to(em, parent.as_deref(), is_vertical, new_scroll)
         })
+    }
+
+    /// Note that the user wants a scrollbar somewhere. Returns the prefix of the
+    /// scroll-view it belongs to, which has to be told.
+    fn scroll_to(&mut self, scrollbar: &str, position: f64) -> Option<String> {
+        let parent = self.daemon.scrollbar_parent(scrollbar).map(str::to_owned);
+        let id = parent.as_ref().and_then(|p| self.daemon.get(p));
+        let id = id.map(|s| s.id_prefix.clone());
+        let state = self.daemon.get(scrollbar);
+        let vertical = state.is_some_and(|s| s.is_vertical());
+        // If the app controls the position, the thumb moves when the app says so.
+        let controlled = parent.is_some_and(|p| {
+            let state = self.daemon.get(&p);
+            state.is_some_and(|s| s.controlled_scroll(vertical).is_some())
+        });
+        if !controlled && let Some(state) = self.daemon.get_mut(scrollbar) {
+            let position = position.to_string();
+            state.props.insert("scroll-position".to_string(), position);
+        }
+        id
     }
 
     fn on_scroll(
@@ -842,7 +782,9 @@ impl StdinHandler {
         );
 
         let wants_scroll = state.app_wants_event(&EventKind::Scroll);
-        let id = state.id_prefix.clone();
+        // Where it really is, if the app decides about it.
+        let shown_x = state.controlled_scroll(false).unwrap_or(scroll_x);
+        let shown_y = state.controlled_scroll(true).unwrap_or(scroll_y);
 
         // Update scroll-view state from compositor-authoritative position
         let state = self.daemon.get_mut(source_qid).unwrap();
@@ -851,8 +793,8 @@ impl StdinHandler {
             scroll_y: sy,
         } = &mut state.kind_state
         {
-            *sy = scroll_y;
-            *sx = scroll_x;
+            *sy = shown_y;
+            *sx = shown_x;
         }
 
         let scroll_seq = if wants_scroll {
@@ -869,7 +811,7 @@ impl StdinHandler {
                 qid,
                 content_height,
                 viewport_height,
-                Some(scroll_y),
+                Some(shown_y),
                 Some(overflow_y),
             );
         }
@@ -879,7 +821,7 @@ impl StdinHandler {
                 qid,
                 content_width,
                 viewport_width,
-                Some(scroll_x),
+                Some(shown_x),
                 Some(overflow_x),
             );
         }
@@ -910,15 +852,6 @@ impl StdinHandler {
             byo_write!(em, !ack {ack_kind} {ack_seq} handled={handled})?;
 
             emit_scrollbar_patches_and_timers(em, daemon, &axes)?;
-
-            // Release any controlled scroll props from a prior track click.
-            // This is harmless if the props aren't set (removing absent prop is a no-op).
-            if scroll_y_enabled {
-                byo_write!(em, @view {format!("{id}-viewport")} ~scroll-y)?;
-            }
-            if scroll_x_enabled {
-                byo_write!(em, @view {format!("{id}-viewport")} ~scroll-x)?;
-            }
 
             // Forward passive scroll event to app
             if let Some(seq) = scroll_seq {
@@ -1157,7 +1090,7 @@ impl StdinHandler {
         let min = state.slider_min();
         let max = state.slider_max();
         let wants_input = state.app_wants_event(&EventKind::Input);
-        let prev_value = state.value();
+        let prev_value = state.slider_position();
 
         // Compute raw value from pointer position
         let ratio = if width > 0.0 {
@@ -1170,6 +1103,12 @@ impl StdinHandler {
 
         // Skip if value hasn't changed (reduces pipe traffic during drag)
         let value_changed = prev_value.is_none_or(|v| (v - snapped).abs() > f64::EPSILON);
+
+        if let Some(state) = self.daemon.get_mut(source_qid)
+            && let KindState::Slider { drag_value, .. } = &mut state.kind_state
+        {
+            *drag_value = Some(snapped);
+        }
 
         if is_controlled {
             if wants_input && value_changed {
@@ -1278,13 +1217,35 @@ fn emit_visual_patch<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     }
 }
 
+/// Have the compositor scroll a scroll-view. Its `!scroll` event tells us, and
+/// then the app, where it ended up.
+fn emit_scroll_to<W: io::Write>(
+    em: &mut Emitter<W>,
+    scroll_view: Option<&str>,
+    vertical: bool,
+    position: f64,
+) -> io::Result<()> {
+    let Some(id) = scroll_view else {
+        return Ok(());
+    };
+    let axis = if vertical { "y" } else { "x" };
+    let props = [Prop::val(axis, position.to_string())];
+    em.message("scroll-to", &format!("{id}-viewport"), &props)
+}
+
+/// Whether a press or release is of the left mouse button, or a finger.
+fn is_primary_button(props: &[Prop]) -> bool {
+    byo_read_props!(props, button: i64 = "button" | 0);
+    button == 0
+}
+
 /// Update a child scrollbar's content/viewport dimensions and optionally scroll position.
 fn update_scrollbar_dimensions(
     daemon: &mut Daemon,
     qid: &str,
     content_size: f64,
     viewport_size: f64,
-    scroll_position: Option<f64>,
+    mut scroll_position: Option<f64>,
     overflow: Option<f64>,
 ) {
     let sb = daemon.get_mut(qid).unwrap();
@@ -1292,6 +1253,7 @@ fn update_scrollbar_dimensions(
         content_size: cs,
         viewport_size: vs,
         scroll_overflow: so,
+        thumb_pressed,
         ..
     } = &mut sb.kind_state
     {
@@ -1299,6 +1261,10 @@ fn update_scrollbar_dimensions(
         *vs = viewport_size;
         if let Some(overflow) = overflow {
             *so = overflow;
+        }
+        // While it is dragged, this is only what became of earlier positions.
+        if *thumb_pressed {
+            scroll_position = None;
         }
     }
     sb.props
@@ -1362,7 +1328,7 @@ fn emit_scrollbar_patches_and_timers<W: io::Write>(
 }
 
 /// Emit an ACK-only frame (no additional response).
-fn ack_only(stdout: &mut Stdout, kind: &str, seq: u64) -> io::Result<()> {
+fn ack_only(stdout: &mut dyn Write, kind: &str, seq: u64) -> io::Result<()> {
     let mut em = Emitter::new(stdout);
     em.frame(|em| byo_write!(em, !ack {kind} {seq} handled=true))
 }
@@ -1408,7 +1374,7 @@ fn main() {
     }
 
     // Main event loop
-    let mut handler = StdinHandler::new();
+    let mut handler = StdinHandler::new(io::stdout());
     let mut scanner = Scanner::new();
     let mut buf = [0u8; 8192];
 
@@ -1426,4 +1392,157 @@ fn main() {
     }
 
     info!("controls daemon exiting");
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use std::cell::RefCell;
+    use std::rc::Rc;
+
+    #[derive(Clone, Default)]
+    struct Output(Rc<RefCell<Vec<u8>>>);
+
+    impl Write for Output {
+        fn write(&mut self, data: &[u8]) -> io::Result<usize> {
+            self.0.borrow_mut().extend_from_slice(data);
+            Ok(data.len())
+        }
+        fn flush(&mut self) -> io::Result<()> {
+            Ok(())
+        }
+    }
+
+    struct Test(StdinHandler, Output);
+
+    impl Test {
+        fn new() -> Self {
+            let output = Output::default();
+            Self(StdinHandler::new(output.clone()), output)
+        }
+        /// Returns the answer.
+        fn send(&mut self, payload: &str) -> String {
+            self.0.on_byo(payload.as_bytes());
+            String::from_utf8(self.1.0.take()).unwrap()
+        }
+        /// A scroll-view that is 100 high, with content of `content`.
+        fn scroll_view(&mut self, props: &str) {
+            self.send(&format!("?expand 0 app:s kind=scroll-view {props}"));
+            self.send("?expand 1 controls:app_-s-scrollbar-y kind=scrollbar scroll-position=0");
+            self.send(&format!(
+                "!resize 0 {} width=100 height=100 content-width=100 content-height=1000",
+                "app_-s-viewport"
+            ));
+        }
+    }
+
+    const THUMB: &str = "controls_-app_-s-scrollbar-y-thumb";
+    const TRACK: &str = "controls_-app_-s-scrollbar-y-track";
+
+    fn has(out: &str, part: &str) {
+        assert!(out.contains(part), "no {part:?} in {out}");
+    }
+    fn has_not(out: &str, part: &str) {
+        assert!(!out.contains(part), "{part:?} in {out}");
+    }
+
+    #[test]
+    fn disabled_while_pressed() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:b kind=button");
+        t.send("!pointerdown 0 app_-b-root button=0");
+        t.send("?expand 1 app:b kind=button disabled");
+        t.send("?expand 2 app:b kind=button");
+        assert!(!t.0.daemon.get("app:b").unwrap().pressed());
+    }
+
+    #[test]
+    fn other_buttons_do_nothing() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:s kind=slider");
+        let out = t.send("!pointerdown 0 app_-s-track button=2 x=10 width=100");
+        has(&out, "handled=false");
+        has_not(&out, "capture");
+        has_not(&out, "!input");
+        // Nor do they end a drag.
+        t.send("!pointerdown 1 app_-s-track button=0 x=10 width=100");
+        t.send("!pointerup 0 app_-s-track button=2");
+        t.send("!pointerleave 0 app_-s-root");
+        has(
+            &t.send("!pointermove 0 app_-s-track x=20 width=100"),
+            "value=20",
+        );
+        has(
+            &t.send("!pointerup 1 app_-s-track button=0"),
+            "!change 0 app:s value=20",
+        );
+        has_not(&t.send("!lostpointercapture 0 app_-s-track"), "!change");
+    }
+
+    #[test]
+    fn controlled_slider_reports_what_the_user_wants() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:s kind=slider value=50");
+        has(
+            &t.send("!pointerdown 0 app_-s-track button=0 x=10 width=100"),
+            "!input 0 app:s value=10",
+        );
+        has_not(
+            &t.send("!pointermove 0 app_-s-track x=10 width=100"),
+            "!input",
+        );
+        has(
+            &t.send("!pointermove 1 app_-s-track x=50 width=100"),
+            "!input 1 app:s value=50",
+        );
+        t.send("!pointermove 2 app_-s-track x=80 width=100");
+        has(
+            &t.send("!pointerup 0 app_-s-track button=0"),
+            "!change 0 app:s value=80",
+        );
+    }
+
+    #[test]
+    fn scrollbar_survives_patches_of_its_scroll_view() {
+        let mut t = Test::new();
+        t.scroll_view("");
+        t.send("!scroll 0 app_-s-root scroll-y=450 content-height=1000 viewport-height=100");
+        let out = t.send("?expand 2 app:s kind=scroll-view class=x");
+        has(&out, "scroll-position=450");
+        has_not(&out, "content-size");
+        t.send("?expand 3 controls:app_-s-scrollbar-y kind=scrollbar scroll-position=450");
+        t.send(&format!(
+            "!pointerdown 0 {THUMB} button=0 client-y=50 height=10"
+        ));
+        // 90 px of track scroll by 900.
+        let out = t.send(&format!("!pointermove 0 {THUMB} client-y=51 height=10"));
+        has(&out, ".scroll-to app_-s-viewport y=460");
+    }
+
+    #[test]
+    fn scrollbar_input_reaches_the_app() {
+        let mut t = Test::new();
+        t.scroll_view("");
+        let out = t.send(&format!("!pointerdown 0 {TRACK} button=0 y=50 height=100"));
+        has(&out, ".scroll-to app_-s-viewport y=450");
+        has(&out, "top=45.00%");
+        // This is what the compositor answers.
+        let out = t
+            .send("!scroll 0 app_-s-viewport scroll-y=450 content-height=1000 viewport-height=100");
+        has(&out, "!scroll 0 app:s scroll-x=0 scroll-y=450");
+    }
+
+    #[test]
+    fn app_controls_scroll_position() {
+        let mut t = Test::new();
+        t.scroll_view("scroll-y=90");
+        let out = t.send(&format!("!pointerdown 0 {TRACK} button=0 y=50 height=100"));
+        has(&out, ".scroll-to app_-s-viewport y=450");
+        has_not(&out, "top=45.00%");
+        let out = t
+            .send("!scroll 0 app_-s-viewport scroll-y=450 content-height=1000 viewport-height=100");
+        has(&out, "!scroll 0 app:s scroll-x=0 scroll-y=450");
+        has(&out, "top=9.00%");
+        has_not(&out, "~scroll-y");
+    }
 }
