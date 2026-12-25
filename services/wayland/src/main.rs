@@ -4,6 +4,7 @@
 //! compositor. To everyone else, it is an ordinary client that has windows, and draws into
 //! them with buffers. See `WAYLAND.md`.
 
+mod capture;
 mod clipboard;
 mod color;
 mod content;
@@ -106,6 +107,12 @@ impl State {
                 props,
                 ..
             } if kind == "paste" => self.pasted(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "screenshot" => self.captured(seq, &props),
             Command::Upsert { kind, id, props } if kind == "clipboard" && !self.is_own(&id) => {
                 self.offered_by_other(&id, &props);
             }

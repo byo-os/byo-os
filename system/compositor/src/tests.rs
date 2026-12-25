@@ -111,6 +111,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_plugins((
             measure::MeasurePlugin,
             frame::FramePlugin,
+            screenshot::ScreenshotPlugin,
             scroll_message::ScrollMessagePlugin,
         ))
         .add_systems(Startup, (font::setup_font_store, tty::setup_root_tty));

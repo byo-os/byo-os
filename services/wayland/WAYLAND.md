@@ -53,6 +53,7 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - `input.rs`, `keys.rs`, `text_input.rs`: pointers, keyboards and text
 - `timing.rs`, `color.rs`: for video
 - `taskbar.rs`: the list of windows, for panels
+- `capture.rs`: screenshots and recordings of the screen
 - `sandbox.rs`: apps that may do less, such as those of Flatpak
 - `handlers.rs`: what clients ask for
 - `layer.rs`, `drag.rs`, `lock.rs`, `clipboard.rs`, `xwayland.rs`
@@ -63,3 +64,4 @@ X11 has no scales, so apps are told a resolution (`Xft.dpi`) and draw larger by 
 - Dragging between Wayland and X11 apps, or to those of BYO/OS
 - Touch and tablets, as the compositor doesn't have them
 - More than one screen
+- The mouse pointer in recordings

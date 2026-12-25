@@ -13,6 +13,7 @@ mod plugin;
 mod props;
 mod render;
 mod resize;
+mod screenshot;
 mod scroll;
 mod scroll_message;
 mod style;

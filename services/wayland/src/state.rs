@@ -46,6 +46,7 @@ use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
 use smithay::wayland::xdg_foreign::XdgForeignState;
 
+use crate::capture::Captures;
 use crate::clipboard::Clipboards;
 use crate::content::{Callbacks, Content};
 use crate::dmabuf::Gpu;
@@ -56,7 +57,7 @@ use crate::sandbox::is_trusted;
 use crate::taskbar::Taskbars;
 use crate::text_input::TextInput;
 use crate::xwayland::X11;
-use crate::{color, shm, text_input, timing};
+use crate::{capture, color, shm, text_input, timing};
 
 /// The monotonic clock, which the compositor uses, too.
 const CLOCK: u32 = libc::CLOCK_MONOTONIC as u32;
@@ -115,6 +116,7 @@ pub struct State {
     pub program: Vec<String>,
     pub clipboards: Clipboards,
     pub taskbars: Taskbars,
+    pub captures: Captures,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
 }
@@ -128,6 +130,7 @@ impl State {
     ) -> Self {
         let d = &display;
         shm::create_global(d);
+        capture::create_globals(d);
         text_input::create_global(d);
         color::create_global(d);
         XdgDecorationState::new::<Self>(d);
@@ -194,6 +197,7 @@ impl State {
             program: Vec::new(),
             clipboards: Clipboards::default(),
             taskbars: Taskbars::new(&display),
+            captures: Captures::default(),
             frames: HashMap::new(),
             out,
             display,
@@ -213,6 +217,7 @@ impl State {
         self.screen = size.map_or(self.screen, Size::from);
         self.scale = number(props, "scale").unwrap_or(self.scale);
         self.set_output();
+        self.send_capture_size();
         self.scale_x11();
         let surfaces: Vec<_> = self.surfaces.values().cloned().collect();
         for surface in surfaces {

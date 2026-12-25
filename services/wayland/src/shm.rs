@@ -3,7 +3,10 @@
 //! We never look at it, but tell the compositor where it is. Smithay's own implementation
 //! doesn't give out the file descriptors, so this is another one.
 
+use std::fs::File;
+use std::io;
 use std::os::fd::{AsRawFd, OwnedFd};
+use std::os::unix::fs::FileExt as _;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicI32, Ordering};
 
@@ -62,6 +65,18 @@ impl ShmBuffer {
             "yuv420" => format!("{} {1} {1}", self.stride, self.stride / 2),
             _ => self.stride.to_string(),
         }
+    }
+
+    /// Fill it with pixels that have no gaps between the rows.
+    pub fn write(&self, pixels: &[u8]) -> io::Result<()> {
+        // This isn't mapped, because the client could make it smaller in the meantime.
+        let file = File::from(self.pool.fd.try_clone()?);
+        let rows = pixels.chunks_exact(self.width as usize * 4);
+        for (i, row) in rows.take(self.height as usize).enumerate() {
+            let at = self.offset as u64 + i as u64 * self.stride as u64;
+            file.write_all_at(row, at)?;
+        }
+        Ok(())
     }
 
     /// Where each plane is.
