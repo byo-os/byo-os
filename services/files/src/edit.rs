@@ -89,7 +89,8 @@ impl View {
         let props = [
             val("value", &**name),
             val("events", "input,change"),
-            val("class", format!("text-sm {class}")),
+            val("variant", "inline"),
+            val("class", class),
         ];
         page.put("text-field", id, &props);
     }
@@ -357,7 +358,7 @@ impl View {
         Some(true)
     }
 
-    fn choose_item(
+    pub(crate) fn choose_item(
         &mut self,
         name: &str,
         seat: &str,
@@ -428,6 +429,9 @@ impl View {
         let is_some = !selected.is_empty();
         let lower = key.to_lowercase();
         match &*lower {
+            "backspace" if ctrl && is_trash => self.ask_to_delete(selected, page),
+            "backspace" if ctrl && is_some => told.push(Told::Run(Job::Trash(selected))),
+            "backspace" if ctrl => {}
             _ if alt => return None,
             "escape" if matches!(self.status, Some(Status::Ask(..) | Status::Error(_))) => {
                 self.say(None, page);

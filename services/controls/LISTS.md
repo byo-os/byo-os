@@ -23,7 +23,8 @@ the items that can be seen, or soon will be.
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
 | `class`, `width`, `height`, `autofocus` | both | as on views |
 
-A `list-item` has its place as `index`, from 0, and a `class` for what is in it. Its size and
+A `list-item` has its place as `index`, from 0, and a `class` for what is in it. With the flag
+`editing`, it doesn't look selected, such as while someone gives it another name. Its size and
 background are up to the list. It has to be directly in the list. What is in it can be anything.
 
 Sets of items are ranges with spaces between them, `"0-4 7 12-90"`, or `all`. So `selected`

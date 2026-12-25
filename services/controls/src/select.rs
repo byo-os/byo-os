@@ -54,7 +54,7 @@ impl Select {
             _ => "bg-control",
         };
         let class = format!(
-            "flex-row items-center gap-2 h-8 pl-3 pr-2 rounded-lg transition-colors duration-150 \
+            "flex-row items-center gap-group h-control pl-field pr-item rounded-control transition-colors duration-150 \
              {back} {}",
             get("class")
         );
@@ -93,9 +93,14 @@ impl Select {
                 ];
                 em.upsert("text", &self.part("label"), &props)
             })?;
-            let class = "text-xs text-fg-muted";
-            let props = [Prop::val("content", "▾"), Prop::val("class", class)];
-            em.upsert("text", &self.part("arrow"), &props)
+            let class = "w-4 h-4 shrink-0 flex items-center justify-center";
+            let class = [Prop::val("class", class)];
+            em.upsert_with("view", &self.part("arrow"), &class, |em| {
+                // Two edges of a box that is turned
+                let class = "w-[6px] h-[6px] border-r-[1.5px] border-b-[1.5px] border-fg-muted \
+                             rotate-45 -translate-y-[1.5px]";
+                em.upsert("view", &self.part("chevron"), &[Prop::val("class", class)])
+            })
         })
     }
 }

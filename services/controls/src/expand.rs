@@ -53,7 +53,7 @@ fn button_size_classes(size: &str) -> (&'static str, &'static str) {
         "sm" => ("px-3 py-1", "text-xs"),
         "lg" => ("px-6 py-3", "text-base"),
         // "md" and default
-        _ => ("px-4 py-2", "text-sm"),
+        _ => ("px-control h-control", "text-sm"),
     }
 }
 
@@ -79,7 +79,7 @@ pub fn button_root_class(state: &ControlState) -> String {
     };
 
     let mut class = format!(
-        "inline-flex items-center justify-center rounded-lg {bg} {pad} transition-colors duration-150"
+        "inline-flex items-center justify-center rounded-control {bg} {pad} transition-colors duration-150"
     );
 
     if state.disabled {
@@ -125,7 +125,8 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
 /// Build the checkbox box class string.
 fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
-    let mut class = String::from("w-5 h-5 rounded border-2 flex items-center justify-center");
+    let mut class =
+        String::from("w-check h-check rounded-check border-2 flex items-center justify-center");
 
     if checked {
         if disabled {
@@ -146,25 +147,32 @@ fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
     class
 }
 
+/// The tick, as two edges of a box that is turned. Characters aren't in the middle of what they
+/// are drawn into, and look different in each font. `services/toolkits` has the same shape.
+fn tick_class(checked: bool) -> &'static str {
+    match checked {
+        true => {
+            "w-[5.5px] h-[9px] shrink-0 border-r-2 border-b-2 border-on-accent rotate-45 \
+             -translate-y-[1.25px]"
+        }
+        false => "hidden",
+    }
+}
+
 /// Emit the expansion for a checkbox.
 pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     let id = &state.id_prefix;
     let label = state.props.get("label").map(|s| s.as_str()).unwrap_or("");
     let checked = state.checked().unwrap_or(false);
 
-    let mut root_class = String::from("inline-flex items-center gap-2");
+    let mut root_class = String::from("inline-flex items-center gap-group");
     if state.disabled {
         root_class.push_str(" opacity-50");
     }
 
     let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
-    let check_content = if checked { "\u{2713}" } else { "" };
+    let tick = tick_class(checked);
 
-    let check_class = if state.disabled {
-        "text-on-accent/40 text-xs font-bold"
-    } else {
-        "text-on-accent text-xs font-bold"
-    };
     let label_class = if state.disabled {
         "text-sm text-fg/40"
     } else {
@@ -179,7 +187,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
             }
         {
             +view {format!("{id}-box")} class={box_class} {
-                +text {format!("{id}-check")} content={check_content} class={check_class}
+                +view {format!("{id}-check")} class={tick}
             }
             +text {format!("{id}-label")} content={label} class={label_class}
         }
@@ -207,6 +215,11 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     };
 
     let value_display = format_value(value, state.slider_step());
+    // Apps can say it in their own way next to it.
+    let header_class = match state.props.contains_key("plain") {
+        true => "hidden",
+        false => "flex justify-between",
+    };
 
     let label_class = if state.disabled {
         "text-sm text-fg-muted/40"
@@ -221,11 +234,11 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class} {
-            +view {format!("{id}-header")} class="flex justify-between" {
+            +view {format!("{id}-header")} class={header_class} {
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
             }
-            +view {format!("{id}-track")} class="h-2 rounded-full bg-control"
+            +view {format!("{id}-track")} class="h-track rounded-full bg-control"
                 if !state.disabled {
                     events="pointerdown,pointermove,pointerup"
                     pointer-events=auto
@@ -266,11 +279,11 @@ pub fn patch_checkbox_state<W: io::Write>(
     let id = &state.id_prefix;
     let checked = state.checked().unwrap_or(false);
     let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
-    let check_content = if checked { "\u{2713}" } else { "" };
+    let tick = tick_class(checked);
 
     byo_write!(em,
         @view {format!("{id}-box")} class={box_class}
-        @text {format!("{id}-check")} content={check_content}
+        @view {format!("{id}-check")} class={tick}
     )
 }
 
@@ -794,7 +807,7 @@ mod tests {
         let out = expand_to_string(|em| expand_checkbox(em, &state));
         assert!(out.contains("+view app_-agree-root"));
         assert!(out.contains("+view app_-agree-box"));
-        assert!(out.contains("+text app_-agree-check content=\"\""));
+        assert!(out.contains("+view app_-agree-check class=hidden"));
         assert!(out.contains("+text app_-agree-label content=Agree"));
         assert!(out.contains("border-line-strong"));
     }
@@ -805,7 +818,7 @@ mod tests {
         let state = ControlState::new(ControlKind::Checkbox, "app:agree", &props);
         let out = expand_to_string(|em| expand_checkbox(em, &state));
         assert!(out.contains("bg-accent"));
-        assert!(out.contains("\u{2713}"));
+        assert!(out.contains("rotate-45"));
     }
 
     #[test]

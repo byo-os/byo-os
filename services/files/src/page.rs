@@ -32,6 +32,11 @@ impl Icons {
         }
     }
 
+    /// Load all of them again. Returns the old ones, which aren't needed after that.
+    pub fn forget(&mut self) -> Vec<Image> {
+        self.known.drain().map(|(_, image)| image).collect()
+    }
+
     /// A picture with one of these names, for a view of a size.
     pub fn named(&mut self, names: &[String], size: u32) -> Prop {
         let key = (names.first().cloned().unwrap_or_default(), size);

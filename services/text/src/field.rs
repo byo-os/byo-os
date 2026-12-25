@@ -362,7 +362,15 @@ impl Field {
             false => "border-accent",
         };
         let opacity = if self.is_disabled() { "opacity-50" } else { "" };
-        format!("flex items-center w-full h-9 px-3 rounded-lg border bg-field {border} {opacity}")
+        // One that takes the place of a name while someone changes it
+        if prop(&self.props, "variant") == Some("inline") {
+            return format!(
+                "flex items-center w-full h-6 px-1 rounded-check border-2 border-accent bg-raised {opacity}"
+            );
+        }
+        format!(
+            "flex items-center w-full h-control px-field rounded-control border bg-field {border} {opacity}"
+        )
     }
 
     fn is_disabled(&self) -> bool {

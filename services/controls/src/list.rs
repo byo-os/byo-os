@@ -135,6 +135,8 @@ struct Item {
     prefix: String,
     index: usize,
     class: String,
+    /// Someone changes it, so it doesn't look as if it were selected.
+    is_editing: bool,
     /// What it looks like now.
     shown: Vec<Prop>,
 }
@@ -224,7 +226,10 @@ impl List {
     /// What `item` looks like and where it is.
     fn item_props(&self, item: &Item) -> Vec<Prop> {
         let columns = self.columns();
-        let look = match (self.selected.contains(item.index), self.has_focus) {
+        let look = match (
+            self.selected.contains(item.index) && !item.is_editing,
+            self.has_focus,
+        ) {
             (true, true) => "bg-selected",
             (true, false) => "bg-selected-inactive",
             _ => "",
@@ -234,7 +239,7 @@ impl List {
         let corners = if self.is_grid() {
             "rounded-lg"
         } else {
-            "w-full rounded-md"
+            "w-full rounded-item"
         };
         let class = format!("absolute overflow-hidden {corners} {look} {}", item.class);
         props.push(Prop::val("class", class.trim().to_owned()));
@@ -388,6 +393,7 @@ impl Lists {
                 list,
                 prefix: prefix.clone(),
                 index: index.unwrap_or(0),
+                is_editing: props.contains_key("editing"),
                 class: props.remove("class").unwrap_or_default(),
                 shown: Vec::new(),
             };

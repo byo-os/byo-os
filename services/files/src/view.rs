@@ -740,7 +740,8 @@ impl View {
             Mode::Grid => "flex-col items-center p-2 gap-1",
             _ => "flex-row items-center px-2 gap-2",
         };
-        let props = [val("index", index.to_string()), val("class", class)];
+        let mut props = vec![val("index", index.to_string()), val("class", class)];
+        props.extend(self.is_renaming(entry).then(|| flag("editing")));
         page.put_with("list-item", &id, &props, |page| match self.mode {
             Mode::Grid if self.is_renaming(entry) => {
                 page.icon(&part("i"), entry, LARGE);
@@ -1232,6 +1233,13 @@ impl View {
         let ctrl = has(props, "mod-ctrl") || has(props, "mod-meta");
         let alt = has(props, "mod-alt");
         let changes = match key {
+            "[" if ctrl => self.change(seat, folders, page, Self::back),
+            "]" if ctrl => self.change(seat, folders, page, Self::forward),
+            // As on a Mac
+            "ArrowDown" if ctrl => {
+                self.choose_item("open", seat, folders, page, told);
+                return true;
+            }
             "ArrowUp" if alt || ctrl => self.change(seat, folders, page, Self::up),
             "Backspace" => self.change(seat, folders, page, Self::up),
             "ArrowLeft" if alt => self.change(seat, folders, page, Self::back),

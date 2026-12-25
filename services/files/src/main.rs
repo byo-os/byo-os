@@ -44,7 +44,8 @@ enum Input {
 enum Object {
     View(Box<View>),
     Dialog(Box<Dialog>),
-    Icon,
+    /// The start of its IDs, and what it is of
+    Icon(String, Vec<Prop>),
 }
 
 struct Files {
@@ -61,7 +62,7 @@ struct Files {
 }
 
 /// What others make that matters here
-const OBSERVED: [&str; 3] = ["application", "opener", "clipboard"];
+const OBSERVED: [&str; 4] = ["application", "opener", "clipboard", "appearance"];
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
@@ -121,7 +122,7 @@ impl Files {
             shown.values().any(|o| match o {
                 Object::View(view) => view.shows(path),
                 Object::Dialog(dialog) => dialog.view.shows(path),
-                Object::Icon => false,
+                Object::Icon(..) => false,
             })
         });
     }
@@ -141,7 +142,7 @@ impl Files {
                         dialog.told(vec![Told::Selected], &mut page);
                     }
                 }
-                Object::Icon => {}
+                Object::Icon(..) => {}
             }
             page.send(&self.out);
         }
@@ -190,6 +191,15 @@ impl Files {
                 "apps" => self.answer_apps(&props),
                 _ => {}
             },
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if kind == "appearance" =>
+            {
+                if let Some(theme) = get(&props, "icon-theme")
+                    && byo_kit::icons::set_theme(Some(theme))
+                {
+                    self.draw_again();
+                }
+            }
             Command::Upsert { kind, id, props } => {
                 if let Some(old) = self.work.observe(&kind, &id, &props) {
                     self.out.batch(|em| em.destroy("clipboard", &old));
@@ -208,13 +218,32 @@ impl Files {
         }
     }
 
+    /// With other icons
+    fn draw_again(&mut self) {
+        let old = self.icons.forget();
+        for object in self.objects.values_mut() {
+            let mut page = Page::new(&mut self.icons);
+            match object {
+                Object::View(view) => view.draw(&mut self.folders, &mut page),
+                Object::Dialog(dialog) => dialog.draw(&mut self.folders, &mut page),
+                Object::Icon(prefix, props) => draw_icon(prefix, props, &mut page),
+            }
+            page.send(&self.out);
+        }
+        for icon in old {
+            self.out.lock().forget(icon);
+        }
+    }
+
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
         let kind = get(props, "kind").unwrap_or_default().to_owned();
         let mut page = Page::new(&mut self.icons);
         if kind == "file-icon" {
-            self.objects.insert(id.to_owned(), Object::Icon);
             self.next += 1;
-            draw_icon(&format!("i{}", self.next), props, &mut page);
+            let prefix = format!("i{}", self.next);
+            draw_icon(&prefix, props, &mut page);
+            let icon = Object::Icon(prefix, props.to_vec());
+            self.objects.insert(id.to_owned(), icon);
         } else if kind == "file-dialog" {
             // What was chosen in it stays if the app changes its props.
             if !matches!(self.objects.get(id), Some(Object::Dialog(_))) {
