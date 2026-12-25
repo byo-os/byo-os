@@ -7,6 +7,17 @@ args = ["--fullscreen"]
 # Without it, one would see nothing. systemd starts everything anew then.
 essential = true
 
+# Has GTK and Qt apps look like the others
+[[process]]
+name = "toolkits"
+command = "byo-toolkits"
+can-start = true
+
+# What people have chosen, such as dark or light, and tells everyone
+[[process]]
+name = "settings"
+command = "byo-settings"
+
 [[process]]
 name = "controls"
 command = "byo-controls"

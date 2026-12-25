@@ -1,0 +1,282 @@
+//! Has apps with GTK and Qt look like those for BYO/OS. See `TOOLKITS.md`.
+//!
+//! The compositor says which colors there are, and this writes them down in the ways that these
+//! toolkits know.
+
+mod gtk;
+mod qt;
+
+use std::collections::BTreeMap;
+use std::io;
+use std::path::{Path, PathBuf};
+
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::props::{get, has};
+
+/// Buttons of windows are on the left, as those that the window daemon draws.
+const BUTTONS: &str = "close,minimize,maximize:";
+
+/// The colors by their names, as `#rrggbb` or `#rrggbbaa`
+pub type Colors = BTreeMap<String, String>;
+
+#[derive(Debug, Default, Clone, PartialEq)]
+pub struct Look {
+    pub dark: Colors,
+    pub light: Colors,
+    pub is_light: bool,
+    /// Corners, sizes and so on in pixels, such as `control-radius`
+    pub sizes: BTreeMap<String, f64>,
+    /// Those of text, and of code
+    pub fonts: [Option<String>; 2],
+}
+
+impl Look {
+    fn font_names(&self) -> [&str; 2] {
+        let [font, monospace] = &self.fonts;
+        [
+            font.as_deref().unwrap_or("Sans"),
+            monospace.as_deref().unwrap_or("Monospace"),
+        ]
+    }
+
+    /// How large text is. The others measure that in points.
+    fn points(&self) -> f64 {
+        self.sizes.get("font-size").unwrap_or(&14.0) * 0.75
+    }
+
+    fn set(&mut self, props: &[Prop]) {
+        let is_light = get(props, "color-scheme") == Some("light");
+        let colors = props.iter().filter_map(|p| match p {
+            Prop::Value { key, value } if value.starts_with('#') => {
+                Some((key.to_string(), value.to_string()))
+            }
+            _ => None,
+        });
+        let colors = colors.collect();
+        match is_light {
+            true => self.light = colors,
+            false => self.dark = colors,
+        }
+        if has(props, "current") {
+            self.sizes = props
+                .iter()
+                .filter_map(|p| match p {
+                    Prop::Value { key, value } => Some((key.to_string(), value.parse().ok()?)),
+                    _ => None,
+                })
+                .collect();
+            self.fonts = ["font", "monospace-font"].map(|k| get(props, k).map(str::to_owned));
+            self.is_light = is_light;
+        }
+    }
+
+    fn is_complete(&self) -> bool {
+        !self.dark.is_empty() && !self.light.is_empty()
+    }
+
+    pub fn current(&self) -> &Colors {
+        if self.is_light {
+            &self.light
+        } else {
+            &self.dark
+        }
+    }
+}
+
+/// Red, green, blue and alpha, from 0 to 1
+pub fn parse(color: &str) -> Option<[f64; 4]> {
+    let hex = color.strip_prefix('#')?;
+    let part = |i: usize| Some(f64::from(u8::from_str_radix(hex.get(i..i + 2)?, 16).ok()?) / 255.0);
+    let alpha = if hex.len() > 6 { part(6)? } else { 1.0 };
+    Some([part(0)?, part(2)?, part(4)?, alpha])
+}
+
+/// Write a file if something else is in it. Nobody ever finds half of it.
+pub fn write(path: &Path, text: &str) -> io::Result<()> {
+    if std::fs::read_to_string(path).is_ok_and(|old| old == text) {
+        return Ok(());
+    }
+    if let Some(folder) = path.parent() {
+        std::fs::create_dir_all(folder)?;
+    }
+    let new = path.with_extension(format!("new-{}", std::process::id()));
+    std::fs::write(&new, text)?;
+    std::fs::rename(&new, path)
+}
+
+/// `$XDG_…`, or a folder in the home folder
+fn folder(variable: &str, or: &str) -> Option<PathBuf> {
+    let path = std::env::var_os(variable).map(PathBuf::from);
+    let home = || Some(PathBuf::from(std::env::var_os("HOME")?).join(or));
+    path.filter(|p| p.is_absolute()).or_else(home)
+}
+
+struct Toolkits {
+    out: SharedOut,
+    look: Look,
+    written: Look,
+    icon_theme: Option<String>,
+    text_scale: f64,
+    data: PathBuf,
+    config: PathBuf,
+    /// For what changes all the time
+    runtime: PathBuf,
+    /// What was told: the name of the theme, and that of the icons
+    told: (String, Option<String>, f64),
+}
+
+impl Toolkits {
+    fn start(&self) {
+        let look = self.runtime.join(qt::FILE);
+        let mut environment = vec![
+            val("QT_QPA_PLATFORMTHEME", "byo"),
+            val("BYO_LOOK", look.to_string_lossy()),
+        ];
+        // GTK 3 doesn't ask otherwise, and gets our dialogs for files as well.
+        let service = "dbus-1/services/org.freedesktop.portal.Desktop.service";
+        let folders = byo_kit::types::data_folders();
+        if folders.iter().any(|f| f.join(service).exists()) {
+            // GTK 3, and GTK 4
+            environment.push(val("GTK_USE_PORTAL", "1"));
+            environment.push(val("GDK_DEBUG", "portals"));
+        }
+        self.out.batch(|em| {
+            em.observe_many(&["theme", "appearance"])?;
+            em.upsert("environment", "toolkits", &environment)
+        });
+    }
+
+    fn update(&mut self, commands: Vec<Command>) {
+        for command in commands {
+            match command {
+                Command::Upsert { kind, props, .. } if kind == "theme" => self.look.set(&props),
+                Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                    if kind == "appearance" =>
+                {
+                    let theme = get(&props, "icon-theme");
+                    self.icon_theme = theme.map(str::to_owned).or(self.icon_theme.take());
+                    let scale = byo_kit::props::number(&props, "text-scale");
+                    self.text_scale = scale.unwrap_or(1.0).clamp(0.5, 3.0);
+                }
+                _ => {}
+            }
+        }
+        if self.look.is_complete() {
+            self.show();
+        }
+    }
+
+    fn show(&mut self) {
+        if self.look != self.written {
+            match gtk::write_theme(&self.look, &self.data) {
+                Ok(name) => self.told.0 = name,
+                Err(e) => tracing::warn!("can't write the theme for GTK: {e}"),
+            }
+            if let Err(e) = gtk::write_adwaita(&self.look, &self.config) {
+                tracing::warn!("can't write the colors for libadwaita: {e}");
+            }
+            self.written = self.look.clone();
+        } else if self.told.1 == self.icon_theme && self.told.2 == self.text_scale {
+            return;
+        }
+        let icons = self.icon_theme.as_deref().unwrap_or("Nudge");
+        if let Err(e) = qt::write_look(&self.look, icons, self.text_scale, &self.runtime) {
+            tracing::warn!("can't write the colors for Qt: {e}");
+        }
+        self.told.1 = self.icon_theme.clone();
+        self.told.2 = self.text_scale;
+        let [font, monospace] = self.look.font_names();
+        let size = self.look.points();
+        let props = [
+            val("gtk-theme", self.told.0.as_str()),
+            val("icon-theme", icons),
+            val("font", format!("{font} {size}")),
+            val("monospace-font", format!("{monospace} {size}")),
+            val("window-buttons", BUTTONS),
+        ];
+        self.out
+            .batch(|em| em.upsert("toolkit-theme", "theme", &props));
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let data = folder("XDG_DATA_HOME", ".local/share");
+    let (Some(data), Some(config)) = (data, folder("XDG_CONFIG_HOME", ".config")) else {
+        tracing::error!("there is no folder for themes");
+        return;
+    };
+    let runtime = folder("XDG_RUNTIME_DIR", ".cache").unwrap_or_else(|| data.clone());
+    let mut toolkits = Toolkits {
+        out: SharedOut::new(io::stdout()),
+        look: Look::default(),
+        written: Look::default(),
+        icon_theme: None,
+        text_scale: 1.0,
+        data,
+        config,
+        runtime: runtime.join("byo-os"),
+        told: Default::default(),
+    };
+    toolkits.start();
+    byo_kit::input::read(|commands| toolkits.update(commands));
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn themes() {
+        let folder = std::env::temp_dir().join(format!("byo-toolkits-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut toolkits = Toolkits {
+            out,
+            look: Look::default(),
+            written: Look::default(),
+            icon_theme: None,
+            text_scale: 1.0,
+            data: folder.join("data"),
+            config: folder.join("config"),
+            runtime: folder.join("run"),
+            told: Default::default(),
+        };
+        let mut send = |text: &str| {
+            toolkits.update(byo::parser::parse(text).unwrap());
+            take()
+        };
+        let dark = "+theme c:d color-scheme=dark surface='#18181b' accent='#3b82f6' selected='#3b82f680' control-radius=8 control-size=34 control-padding=16 font=Inter font-size=14";
+        let light =
+            "+theme c:l color-scheme=light surface='#fafafa' accent='#3b82f6' control-radius=5";
+        assert_eq!(send(&format!("{dark} current")), "", "that isn't all");
+        let out = send(light);
+        assert!(out.contains("gtk-theme=BYO-1-dark"), "{out}");
+        let css = |name: &str, file: &str| {
+            let theme = folder.join("data/themes").join(name);
+            std::fs::read_to_string(theme.join(file)).unwrap()
+        };
+        let text = css("BYO-1-dark", "gtk-3.0/gtk.css");
+        assert!(
+            text.contains("@define-color byo_surface rgb(24,24,27);"),
+            "{text}"
+        );
+        assert!(text.contains("byo_selected rgba(59,130,246,0.50"), "{text}");
+
+        assert!(text.contains("border-radius: 8px;") && text.contains("min-height: 32px;"));
+
+        // Apps notice only another name.
+        let out = send(&format!("{dark} {light} current"));
+        assert!(out.contains("gtk-theme=BYO-1"), "{out}");
+        assert!(css("BYO-1", "gtk-4.0/gtk.css").contains("rgb(250,250,250)"));
+        assert!(css("BYO-1", "gtk-4.0/gtk-dark.css").contains("rgb(24,24,27)"));
+        let out = send("+appearance s:look icon-theme=breeze");
+        assert!(out.contains("gtk-theme=BYO-1 icon-theme=breeze"), "{out}");
+        let look = std::fs::read_to_string(folder.join("run").join(qt::FILE)).unwrap();
+        assert!(look.contains("icon-theme=breeze\n") && look.contains("surface=#fafafa\n"));
+
+        let own = folder.join("config/gtk-4.0/gtk.css");
+        assert!(std::fs::read_to_string(&own).unwrap().contains("@import"));
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+}

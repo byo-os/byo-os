@@ -15,7 +15,7 @@ case $profile in
 esac
 assets/fonts/fetch.sh
 
-for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups menus panel launcher explorer; do
+for name in orchestrator compositor controls text clipboard windows files preview wayland dbus apps popups menus settings toolkits panel launcher explorer preferences; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -28,8 +28,29 @@ install -Dm644 services/dbus/byo.portal \
   "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
 install -Dm644 apps/explorer/byo-explorer.desktop \
   "$root/usr/share/applications/byo-explorer.desktop"
+install -Dm644 apps/preferences/byo-preferences.desktop \
+  "$root/usr/share/applications/byo-preferences.desktop"
 install -Dm644 system/boot/byo-mimeapps.list "$root/usr/share/applications/byo-mimeapps.list"
 mkdir -p "$root/usr/share/byo-os"
 cp -R assets "$root/usr/share/byo-os/"
+# The look of Qt apps, for each Qt that can be built for
+for qt in 5 6; do
+  build=${CARGO_TARGET_DIR:-target}/qt$qt
+  if command -v cmake >/dev/null &&
+    cmake -S services/toolkits/qt -B "$build" -DQT=$qt >/dev/null 2>&1; then
+    cmake --build "$build" && DESTDIR=$root cmake --install "$build"
+  else
+    echo "There is no Qt $qt to build for, so its apps look as they always do"
+  fi
+done
+
+# Other apps should have the same fonts, emoji and icons.
+mkdir -p "$root/usr/share/fonts" "$root/usr/share/icons" "$root/etc/fonts/conf.d"
+ln -sfn ../byo-os/assets/fonts "$root/usr/share/fonts/byo-os"
+install -Dm644 assets/fonts/60-byo-emoji.conf "$root/etc/fonts/conf.d/60-byo-emoji.conf"
+if [ -d assets/nudge/icons ]; then
+  ln -sfn ../byo-os/assets/nudge "$root/usr/share/fonts/byo-os-nudge"
+  ln -sfn ../byo-os/assets/nudge/icons/Nudge "$root/usr/share/icons/Nudge"
+fi
 mkdir -p "$root/usr/share/byo-os/menus"
 cp services/menus/menus/*.toml "$root/usr/share/byo-os/menus/"

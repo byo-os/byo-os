@@ -3,6 +3,7 @@
 
 pub mod icons;
 pub mod input;
+pub mod keys;
 pub mod out;
 pub mod page;
 pub mod props;

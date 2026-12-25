@@ -14,6 +14,17 @@ command = "cargo run -p byo-compositor"
 name = "compositor2"
 command = "cargo run -p byo-compositor"
 
+# Has GTK and Qt apps look like the others
+[[process]]
+name = "toolkits"
+command = "cargo run -p byo-toolkits"
+can-start = true
+
+# What people have chosen, such as dark or light
+[[process]]
+name = "settings"
+command = "cargo run -p byo-settings"
+
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"

@@ -1,0 +1,108 @@
+/* For apps with libadwaita, which don't use themes. byo-toolkits puts what the colors are in front
+   of this. Apps read it only when they start, but follow the color scheme by themselves, so what
+   isn't the accent color works with both. */
+
+button {
+  border-radius: $control-radius;
+  font-weight: normal;
+}
+button.pill,
+button.circular {
+  border-radius: 9999px;
+}
+entry,
+spinbutton {
+  border-radius: $control-radius;
+}
+check {
+  border-radius: $check-radius;
+}
+check:checked {
+  -gtk-icon-source: -gtk-icontheme("byo-check-symbolic");
+}
+popover.menu > contents {
+  border-radius: $menu-radius;
+  padding: $menu-padding;
+}
+popover.menu modelbutton {
+  min-height: $item-size;
+  padding: 0 $item-padding;
+  border-radius: $item-radius;
+}
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected {
+  background: @accent_bg_color;
+  color: @accent_fg_color;
+}
+windowcontrols > button.close,
+windowcontrols > button.minimize,
+windowcontrols > button.maximize {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 2px;
+}
+windowcontrols > button.close > image,
+windowcontrols > button.minimize > image,
+windowcontrols > button.maximize > image {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  color: transparent;
+  -gtk-icon-size: 12px;
+}
+windowcontrols > button.close > image,
+windowcontrols > button.close:hover > image {
+  background: #ef4444;
+}
+windowcontrols > button.minimize > image,
+windowcontrols > button.minimize:hover > image {
+  background: #fbbf24;
+}
+windowcontrols > button.maximize > image,
+windowcontrols > button.maximize:hover > image {
+  background: #22c55e;
+}
+windowcontrols > button:backdrop > image {
+  background: alpha(currentColor, 0.25);
+}
+dropdown arrow,
+combobox arrow,
+menubutton arrow.down {
+  -gtk-icon-source: -gtk-icontheme("byo-chevron-down-symbolic");
+}
+/* They are next to each other, so the margins put one above the other. Chevrons
+   take the place of plus and minus. */
+spinbutton.horizontal > button.up,
+spinbutton.horizontal > button.down {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 3px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  -gtk-icon-transform: scale(0);
+}
+spinbutton.horizontal > button > image {
+  -gtk-icon-transform: scale(0);
+}
+spinbutton.horizontal > button.up {
+  margin: 0 0 $control-half -22px;
+  border-top-right-radius: $control-inside;
+  background-image: -gtk-icontheme("byo-chevron-up-symbolic");
+  background-position: center 3px;
+}
+spinbutton.horizontal > button.down {
+  margin: $control-half 0 0 0;
+  border-bottom-right-radius: $control-inside;
+  background-image: -gtk-icontheme("byo-chevron-down-symbolic");
+  background-position: center -3px;
+}
+spinbutton.horizontal > button:hover {
+  background-color: alpha(currentColor, 0.08);
+}
+spinbutton.horizontal > button:active {
+  background-color: alpha(currentColor, 0.16);
+}

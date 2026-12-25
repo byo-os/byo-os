@@ -1,0 +1,472 @@
+//! A window for the settings that `byo-settings` keeps, and one about this computer.
+
+mod about;
+
+use std::collections::BTreeSet;
+use std::io;
+
+use byo::{Command, Prop};
+use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has};
+
+/// Close to those of others, so that apps that only know a few find the right one
+const ACCENTS: [(&str, &str); 8] = [
+    ("#3b82f6", "Blue"),
+    ("#8b5cf6", "Purple"),
+    ("#ec4899", "Pink"),
+    ("#ef4444", "Red"),
+    ("#f97316", "Orange"),
+    ("#eab308", "Yellow"),
+    ("#22c55e", "Green"),
+    ("#71717a", "Gray"),
+];
+
+/// How large text can be
+const SCALES: (f64, f64) = (0.8, 1.6);
+
+struct App {
+    out: SharedOut,
+    look: Vec<Prop>,
+    look_id: Option<String>,
+    keys: Vec<Prop>,
+    keys_id: Option<String>,
+    logo: Option<Image>,
+    /// What is open: `settings` and `about`
+    windows: BTreeSet<&'static str>,
+    themes: Vec<(String, String)>,
+}
+
+/// Those that someone can choose: their folder, and what they are called
+fn icon_themes() -> Vec<(String, String)> {
+    let mut found = Vec::new();
+    for folder in byo_kit::types::data_folders() {
+        let entries = std::fs::read_dir(folder.join("icons"));
+        for entry in entries.into_iter().flatten().flatten() {
+            let Ok(index) = std::fs::read_to_string(entry.path().join("index.theme")) else {
+                continue;
+            };
+            let value = |name: &str| {
+                let mut lines = index.lines().filter_map(|l| l.split_once('='));
+                lines.find(|(n, _)| *n == name).map(|(_, v)| v.trim())
+            };
+            // Some only have cursors.
+            let has_icons = value("Directories").is_some_and(|d| !d.is_empty());
+            if value("Hidden") == Some("true") || !has_icons {
+                continue;
+            }
+            let id = entry.file_name().to_string_lossy().into_owned();
+            let name = value("Name").unwrap_or(&id).to_owned();
+            if id != "hicolor" && !found.iter().any(|(i, _)| *i == id) {
+                found.push((id, name));
+            }
+        }
+    }
+    found.sort_by_key(|(_, name)| name.to_lowercase());
+    found
+}
+
+/// A card with a title
+fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
+    page.text(&format!("{id}-t"), title, "text-sm font-semibold text-fg");
+    let class =
+        "w-full shrink-0 flex flex-col rounded-xl bg-raised border border-line px-4 py-1 mb-3";
+    page.view(id, class, rows);
+}
+
+/// What it is about, and what changes it
+fn row(id: &str, label: &str, note: &str, page: &mut Page, control: impl FnOnce(&mut Page)) {
+    let class = "w-full flex flex-row items-center gap-4 py-2 min-h-[48px]";
+    page.view(&format!("{id}-row"), class, |page| {
+        page.view(
+            &format!("{id}-what"),
+            "flex-1 min-w-0 flex flex-col",
+            |page| {
+                page.text(&format!("{id}-label"), label, "text-sm text-fg");
+                if !note.is_empty() {
+                    page.text(&format!("{id}-note"), note, "text-xs text-fg-muted");
+                }
+            },
+        );
+        control(page);
+    });
+}
+
+fn line(id: &str, page: &mut Page) {
+    page.view(id, "w-full h-px bg-line", |_| ());
+}
+
+/// A small window with the colors of a scheme
+fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
+    let (back, window, bar, text) = match scheme {
+        "dark" => ("bg-slate-800", "bg-zinc-900", "bg-zinc-700", "bg-zinc-500"),
+        _ => ("bg-sky-200", "bg-zinc-50", "bg-zinc-200", "bg-zinc-400"),
+    };
+    let ring = if is_chosen {
+        "border-accent"
+    } else {
+        "border-line"
+    };
+    let part = |name: &str| format!("{scheme}-{name}");
+    page.press(
+        &format!("scheme-{scheme}"),
+        "flex flex-col items-center gap-1",
+        |page| {
+            let class =
+                format!("w-[96px] h-[60px] rounded-lg border-2 {ring} {back} p-2 overflow-clip");
+            page.view(&part("back"), &class, |page| {
+                let class = format!("w-full h-full rounded {window} flex flex-col overflow-clip");
+                page.view(&part("window"), &class, |page| {
+                    page.view(&part("bar"), &format!("w-full h-2 {bar}"), |_| ());
+                    page.view(&part("a"), &format!("w-10 h-1 m-1 rounded {text}"), |_| ());
+                    page.view(&part("b"), "w-6 h-2 mx-1 rounded bg-accent", |_| ());
+                });
+            });
+            page.text(&part("label"), label, "text-xs text-fg-muted");
+        },
+    );
+}
+
+impl App {
+    fn new(out: SharedOut) -> Self {
+        out.batch(|em| em.observe_many(&["appearance", "key-bindings"]));
+        Self {
+            out,
+            look: Vec::new(),
+            look_id: None,
+            keys: Vec::new(),
+            keys_id: None,
+            logo: None,
+            windows: BTreeSet::new(),
+            themes: icon_themes(),
+        }
+    }
+
+    fn open(&mut self, name: &'static str) {
+        self.windows.insert(name);
+        let (title, width, height) = match name {
+            "about" => ("About This Computer", 380, 340),
+            _ => ("Settings", 560, 580),
+        };
+        let mut window = vec![
+            val("title", title),
+            val("app-id", "org.byo.Preferences"),
+            val("width", width.to_string()),
+            val("height", height.to_string()),
+        ];
+        if name == "about" {
+            window.push(val("resizable", "false"));
+            self.logo = self.logo.take().or_else(|| about::logo(&self.out));
+        } else {
+            window.extend([val("min-width", "460"), val("min-height", "300")]);
+        }
+        let mut page = Page::new(());
+        page.put_with("app-window", name, &window, |page| match name {
+            "about" => about::draw(self.logo.as_ref(), page),
+            _ => {
+                let class = "w-full h-full bg-surface rounded-b-xl overflow-clip";
+                let keys = [
+                    val("class", class),
+                    val("events", "keydown"),
+                    flag("focusable"),
+                    flag("autofocus"),
+                ];
+                page.put_with("view", "body", &keys, |page| {
+                    let class = "w-full h-full flex flex-col gap-2 p-5 overflow-y-scroll";
+                    page.view("content", class, |_| ());
+                });
+            }
+        });
+        page.send(&self.out);
+        self.draw();
+    }
+
+    fn draw(&self) {
+        if !self.windows.contains("settings") {
+            return;
+        }
+        let look = |name| get(&self.look, name).unwrap_or_default();
+        let mut page = Page::new(());
+        if self.look_id.is_some() {
+            page.remove("text", "nobody");
+        }
+        page.patch_with("view", "content", |page| {
+            if self.look_id.is_none() {
+                let text = "Nothing here keeps settings. Is byo-settings running?";
+                return page.text("nobody", text, "text-sm text-fg-muted");
+            }
+            card("looks", "Appearance", page, |page| {
+                row("scheme", "Colors", "", page, |page| {
+                    let is_light = look("color-scheme") == "light";
+                    page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
+                        preview("light", "Light", is_light, page);
+                        preview("dark", "Dark", !is_light, page);
+                    });
+                });
+                line("looks-1", page);
+                let accent = look("accent");
+                let name = ACCENTS.iter().find(|(a, _)| *a == accent);
+                let name = name.map_or(accent, |(_, name)| name);
+                row("accent", "Accent color", name, page, |page| {
+                    page.view("accents", "flex flex-row gap-2", |page| {
+                        for (i, (color, _)) in ACCENTS.iter().enumerate() {
+                            let ring = match *color == accent {
+                                true => "border-fg",
+                                false => "border-transparent",
+                            };
+                            let class = format!("w-6 h-6 p-[2px] rounded-full border-2 {ring}");
+                            page.press(&format!("accent-{i}"), &class, |page| {
+                                let id = format!("accent-{i}-c");
+                                let props = [
+                                    val("class", "w-full h-full rounded-full"),
+                                    val("background-color", *color),
+                                ];
+                                page.put("view", &id, &props);
+                            });
+                        }
+                    });
+                });
+                if !self.themes.is_empty() {
+                    line("looks-2", page);
+                    let options = self.themes.iter().map(|(id, name)| format!("{id}={name}"));
+                    let options: Vec<_> = options.collect();
+                    row(
+                        "icons",
+                        "Icons",
+                        "Apps show them when they start again",
+                        page,
+                        |page| {
+                            let props = [
+                                val("options", options.join("\n")),
+                                val("value", look("icon-theme")),
+                                val("class", "w-[180px]"),
+                                val("events", "change"),
+                            ];
+                            page.put("select", "icon-theme", &props);
+                        },
+                    );
+                }
+            });
+            card("reading", "Reading", page, |page| {
+                let scale: f64 = look("text-scale").parse().unwrap_or(1.0);
+                let percent = format!("{:.0} %", scale * 100.0);
+                row("scale", "Text size", &percent, page, |page| {
+                    let props = [
+                        val("min", SCALES.0.to_string()),
+                        val("max", SCALES.1.to_string()),
+                        val("step", "0.1"),
+                        val("value", scale.to_string()),
+                        val("events", "input,change"),
+                        flag("plain"),
+                    ];
+                    page.view("scale-box", "w-[180px] shrink-0 flex flex-col", |page| {
+                        page.put("slider", "text-scale", &props);
+                    });
+                });
+                line("reading-1", page);
+                let boxes = [
+                    ("contrast", "More contrast", look("contrast") == "high"),
+                    (
+                        "reduced-motion",
+                        "Less motion",
+                        has(&self.look, "reduced-motion"),
+                    ),
+                ];
+                for (i, (id, label, is_on)) in boxes.into_iter().enumerate() {
+                    if i > 0 {
+                        line("reading-2", page);
+                    }
+                    row(&format!("{id}-r"), label, "", page, |page| {
+                        let is_on = val("checked", is_on.to_string());
+                        page.put("checkbox", id, &[is_on, val("events", "change")]);
+                    });
+                }
+            });
+            if self.keys_id.is_some() {
+                card("typing", "Keyboard", page, |page| {
+                    let style = get(&self.keys, "style").unwrap_or("pc");
+                    let note = match style {
+                        "mac" => "⌘C copies, ⌘Q quits and ⌘Tab switches",
+                        _ => "Ctrl+C copies, Alt+F4 quits and Alt+Tab switches",
+                    };
+                    row("keys", "Shortcuts", note, page, |page| {
+                        let props = [
+                            val("options", "mac=As on a Mac\npc=As on a PC"),
+                            val("value", style),
+                            val("class", "w-[180px]"),
+                            val("events", "change"),
+                        ];
+                        page.put("select", "key-style", &props);
+                    });
+                });
+            }
+        });
+        page.send(&self.out);
+    }
+
+    fn set(&self, object: &Option<String>, prop: Prop) {
+        if let Some(id) = object {
+            self.out.batch(|em| em.message("set", id, &[prop]));
+        }
+    }
+
+    /// Returns whether to go on.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let id = id.rsplit(':').next().unwrap_or(id);
+        let value = get(props, "value").unwrap_or_default();
+        let is_checked = get(props, "checked") == Some("true");
+        let closes = matches!(get(props, "key"), Some("w"))
+            && (has(props, "mod-meta") || has(props, "mod-ctrl"));
+        match (kind, id) {
+            ("close", window) => return self.close(window),
+            ("keydown", "body") if closes => return self.close("settings"),
+            ("click", id) => {
+                if let Some(scheme) = id.strip_prefix("scheme-") {
+                    self.set(&self.look_id, val("color-scheme", scheme));
+                } else if let Some(i) = id.strip_prefix("accent-").and_then(|i| i.parse().ok())
+                    && let Some((color, _)) = ACCENTS.get::<usize>(i)
+                {
+                    self.set(&self.look_id, val("accent", *color));
+                }
+            }
+            ("input", "text-scale") => {
+                // Everything moves if it changes, so that has to wait until it is let go.
+                let percent = value.parse::<f64>().unwrap_or(1.0) * 100.0;
+                self.out.batch(|em| {
+                    em.patch("slider", "text-scale", &[val("value", value)])?;
+                    let percent = format!("{percent:.0} %");
+                    em.patch("text", "scale-note", &[val("content", percent)])
+                });
+            }
+            ("change", "text-scale") => {
+                let value = value.parse::<f64>().unwrap_or(1.0);
+                let value = (value * 10.0).round() / 10.0;
+                self.set(&self.look_id, val("text-scale", value.to_string()));
+            }
+            ("change", "icon-theme") => self.set(&self.look_id, val("icon-theme", value)),
+            ("change", "key-style") => self.set(&self.keys_id, val("style", value)),
+            ("change", "contrast") => {
+                let new = match is_checked {
+                    true => val("contrast", "high"),
+                    false => Prop::remove("contrast"),
+                };
+                self.set(&self.look_id, new);
+            }
+            ("change", "reduced-motion") => {
+                let new = match is_checked {
+                    true => flag("reduced-motion"),
+                    false => Prop::remove("reduced-motion"),
+                };
+                self.set(&self.look_id, new);
+            }
+            _ => {}
+        }
+        true
+    }
+
+    fn close(&mut self, window: &str) -> bool {
+        self.windows.retain(|w| *w != window);
+        self.out.batch(|em| em.destroy("app-window", window));
+        !self.windows.is_empty()
+    }
+
+    /// Returns whether to go on.
+    fn update(&mut self, commands: Vec<Command>) -> bool {
+        let mut has_changed = false;
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    self.out.batch(|em| em.ack(kind.as_str(), seq, &[]));
+                    if !self.event(kind.as_str(), &id, &props) {
+                        return false;
+                    }
+                }
+                Command::Upsert { kind, id, props } => {
+                    let (own, own_id) = match kind.as_ref() {
+                        "appearance" => (&mut self.look, &mut self.look_id),
+                        "key-bindings" => (&mut self.keys, &mut self.keys_id),
+                        _ => continue,
+                    };
+                    *own = props;
+                    *own_id = Some(id.to_string());
+                    has_changed = true;
+                }
+                Command::Patch { kind, props, .. } => {
+                    let own = match kind.as_ref() {
+                        "appearance" => &mut self.look,
+                        "key-bindings" => &mut self.keys,
+                        _ => continue,
+                    };
+                    for prop in props {
+                        own.retain(|p| p.key() != prop.key());
+                        if !matches!(prop, Prop::Remove { .. }) {
+                            own.push(prop);
+                        }
+                    }
+                    has_changed = true;
+                }
+                _ => {}
+            }
+        }
+        if has_changed {
+            self.draw();
+        }
+        true
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let mut app = App::new(SharedOut::new(io::stdout()));
+    match std::env::args().nth(1).as_deref() {
+        Some("about") => app.open("about"),
+        _ => app.open("settings"),
+    }
+    byo_kit::input::read(|commands| {
+        if !app.update(commands) {
+            std::process::exit(0);
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo::parser::parse;
+    use byo_kit::out::test_out;
+
+    #[test]
+    fn settings() {
+        let (out, take) = test_out();
+        let mut app = App::new(out);
+        app.open("settings");
+        let mut send = |text: &str| {
+            let goes_on = app.update(parse(text).unwrap());
+            (take(), goes_on)
+        };
+        let (out, _) = send(
+            "+appearance s:look color-scheme=dark accent='#ef4444' text-scale=1 reduced-motion
+             +key-bindings s:keys style=mac",
+        );
+        assert!(out.contains("content=Red"), "{out}");
+        assert!(
+            out.contains("+checkbox reduced-motion checked=true"),
+            "{out}"
+        );
+        let (out, _) = send("!click 0 scheme-light !click 1 accent-0");
+        assert!(out.contains(".set s:look color-scheme=light"), "{out}");
+        assert!(out.contains(".set s:look accent=\"#3b82f6\""), "{out}");
+        let (out, _) = send("!change 0 reduced-motion checked=false !change 1 key-style value=pc");
+        assert!(out.contains(".set s:look ~reduced-motion"), "{out}");
+        assert!(out.contains(".set s:keys style=pc"), "{out}");
+        let (out, _) = send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
+        assert!(out.contains("130 %"), "{out}");
+        assert!(out.contains(".set s:look text-scale=1.3"), "{out}");
+        assert!(!send("!close 0 settings").1);
+    }
+}

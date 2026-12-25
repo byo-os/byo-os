@@ -125,7 +125,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             tracing::warn!("can't look for media players: {e}");
         }
     });
-    out.batch(|em| em.observe_many(&["appearance", "menu-bar", "window-bus"]));
+    out.batch(|em| em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"]));
 
     let closed = connection.closed();
     tokio::pin!(closed);
@@ -180,6 +180,9 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             }
             Command::Destroy { kind, id } if kind == "appearance" => {
                 settings.change(&connection, &id, None, false).await;
+            }
+            Command::Upsert { kind, props, .. } if kind == "toolkit-theme" => {
+                settings.set_theme(&connection, &props).await;
             }
             Command::Upsert { kind, id, props } if kind == "window-bus" => {
                 windows.change(&id, Some(&props));

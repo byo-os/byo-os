@@ -2334,6 +2334,15 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-preferences"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-preview"
 version = "0.1.0"
 dependencies = [
@@ -2346,6 +2355,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-settings"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "notify",
+ "toml_edit 0.22.27",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-text"
 version = "0.1.0"
 dependencies = [
@@ -2353,6 +2374,16 @@ dependencies = [
  "tracing",
  "tracing-subscriber",
  "unicode-segmentation",
+]
+
+[[package]]
+name = "byo-toolkits"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -2376,6 +2407,7 @@ name = "byo-windows"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
  "tracing",
  "tracing-subscriber",
 ]

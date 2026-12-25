@@ -225,7 +225,11 @@ impl Apps {
         for icon in unused {
             self.out.lock().forget(icon);
         }
-        // This takes longer than everything else.
+        self.load_icons(icons);
+    }
+
+    /// This takes longer than everything else.
+    fn load_icons(&self, icons: Vec<(String, String)>) {
         let sender = self.inputs.clone();
         std::thread::spawn(move || {
             for (id, name) in icons {
@@ -271,6 +275,17 @@ impl Apps {
                     Ok(Some(props)) => self.answer(kind, seq, &props),
                     Ok(None) => {}
                     Err(e) => self.answer(kind, seq, &[val("error", e)]),
+                }
+            }
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if kind == "appearance" =>
+            {
+                if let Some(theme) = get(&props, "icon-theme")
+                    && icons::set_theme(Some(theme))
+                {
+                    let all = self.shown.iter();
+                    let all = all.map(|(id, s)| (id.clone(), s.app.icon.clone()));
+                    self.load_icons(all.collect());
                 }
             }
             // From the orchestrator, when something runs
@@ -503,7 +518,10 @@ fn main() {
         next: 0,
         languages: desktop::languages(),
     };
-    apps.out.batch(|em| em.upsert("opener", "opener", &[]));
+    apps.out.batch(|em| {
+        em.observe("appearance")?;
+        em.upsert("opener", "opener", &[])
+    });
     apps.read();
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.

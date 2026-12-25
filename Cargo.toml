@@ -4,6 +4,7 @@ members = [
     "apps/explorer",
     "apps/launcher",
     "apps/panel",
+    "apps/preferences",
     "libs/byo",
     "libs/byo-macros",
     "libs/kit",
@@ -16,8 +17,10 @@ members = [
     "services/files",
     "services/menus",
     "services/popups",
+    "services/settings",
     "services/preview",
     "services/text",
+    "services/toolkits",
     "services/wayland",
     "services/windows",
 ]

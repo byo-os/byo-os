@@ -3,11 +3,13 @@ text = "system-ui"
 tty = "ui-monospace"
 
 # Where characters come from that a font doesn't have, as in macOS: the first of these
-# that has it. They are files in `noto` (see fetch.sh), or fonts of the system.
+# that has it. They are files in `noto` and `../nudge` (see fetch.sh there), or fonts of the
+# system.
 [fallback]
 # Before the others, for text in a tty
 mono = ["JetBrains Mono"]
 families = [
+  "Nudge Emoji",
   "Noto Color Emoji",
   "Noto Sans Symbols",
   "Noto Sans Symbols 2",

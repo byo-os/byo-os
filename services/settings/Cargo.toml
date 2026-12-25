@@ -1,0 +1,12 @@
+[package]
+name = "byo-settings"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+notify = "8"
+toml_edit = "0.22"
+tracing.workspace = true
+tracing-subscriber.workspace = true

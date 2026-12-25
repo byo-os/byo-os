@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+GenericName=System settings
+Comment=Change how everything looks, and which keys do what
+Keywords=preferences;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;
+Icon=preferences-system
+Exec=byo-preferences
+Categories=Settings;System;
+StartupWMClass=org.byo.Preferences
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=about;
+
+[Desktop Action about]
+Name=About This Computer
+Exec=byo-preferences about

@@ -1,0 +1,849 @@
+/* For GTK 3 and 4. byo-toolkits puts what the colors are in front of this. Sizes and corners in
+   place of names with a $, both from the compositor. What isn't in here is as in Adwaita, and names
+   that a version doesn't have do nothing. Lines with a 3 or 4 at the end are only for that version. */
+
+/* What Adwaita and apps call them */
+@define-color theme_bg_color @byo_surface;
+@define-color theme_fg_color @byo_fg;
+@define-color theme_base_color @byo_field;
+@define-color theme_text_color @byo_fg;
+@define-color theme_selected_bg_color @byo_accent;
+@define-color theme_selected_fg_color @byo_on_accent;
+@define-color insensitive_bg_color @byo_surface;
+@define-color insensitive_fg_color @byo_fg_faint;
+@define-color insensitive_base_color @byo_surface;
+@define-color theme_unfocused_bg_color @byo_surface;
+@define-color theme_unfocused_fg_color @byo_fg;
+@define-color theme_unfocused_base_color @byo_field;
+@define-color theme_unfocused_text_color @byo_fg;
+@define-color theme_unfocused_selected_bg_color @byo_accent;
+@define-color theme_unfocused_selected_fg_color @byo_on_accent;
+@define-color borders @byo_line;
+@define-color unfocused_borders @byo_line;
+@define-color content_view_bg @byo_field;
+@define-color text_view_bg @byo_field;
+@define-color error_color @byo_danger;
+@define-color warning_color @byo_warning;
+@define-color success_color @byo_success;
+
+* {
+  -gtk-icon-shadow: none;
+  text-shadow: none;
+}
+
+window,
+window.background,
+.background,
+dialog {
+  background-color: @byo_surface;
+  color: @byo_fg;
+}
+.background.csd,
+window.csd {
+  border-radius: $window-radius;
+}
+window.csd.maximized,
+window.csd.fullscreen {
+  border-radius: 0;
+}
+decoration {
+  border-radius: $window-radius;
+}
+
+label {
+  text-shadow: none;
+}
+.dim-label,
+.subtitle {
+  color: @byo_fg_muted;
+  opacity: 1;
+}
+label:disabled {
+  color: @byo_fg_faint;
+}
+*:link,
+button.link,
+button.link:hover,
+label > link {
+  color: @byo_accent;
+}
+
+/* Title bars, with the buttons on the left as those of other windows */
+headerbar,
+.titlebar {
+  min-height: 36px;
+  padding: 0 8px;
+  background: @byo_titlebar;
+  color: @byo_fg;
+  border: none;
+  border-bottom: 1px solid @byo_line;
+  box-shadow: none;
+}
+headerbar:backdrop,
+.titlebar:backdrop {
+  background: @byo_titlebar_inactive;
+}
+window.csd > headerbar,
+window.csd > .titlebar,
+.background.csd > .titlebar {
+  border-radius: $window-radius $window-radius 0 0;
+}
+window.csd.maximized > .titlebar,
+window.csd.fullscreen > .titlebar {
+  border-radius: 0;
+}
+headerbar .title,
+.titlebar .title {
+  font-weight: normal;
+}
+headerbar button,
+headerbar entry,
+headerbar spinbutton,
+headerbar stackswitcher button {
+  min-height: 24px;
+  padding-top: 2px;
+  padding-bottom: 2px;
+  margin-top: 4px;
+  margin-bottom: 4px;
+}
+headerbar menubutton button {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+windowcontrols button.close,
+windowcontrols button.minimize,
+windowcontrols button.maximize,
+headerbar button.titlebutton,
+.titlebar button.titlebutton,
+headerbar.default-decoration button.titlebutton {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  margin: 0 2px;
+  border: none;
+  border-radius: 9999px;
+  box-shadow: none;
+  color: transparent;
+  -gtk-icon-size: 12px; /* 4 */
+}
+windowcontrols {
+  border-spacing: 4px; /* 4 */
+}
+windowcontrols button image,
+windowcontrols > button.close > image,
+windowcontrols > button.minimize > image,
+windowcontrols > button.maximize > image,
+headerbar button.titlebutton image {
+  min-width: 12px;
+  min-height: 12px;
+  padding: 0;
+  border-radius: 9999px;
+  background: none;
+  box-shadow: none;
+  color: transparent;
+}
+windowcontrols button.close,
+windowcontrols button.close:hover,
+button.titlebutton.close,
+button.titlebutton.close:hover {
+  background: #ef4444;
+}
+windowcontrols button.minimize,
+windowcontrols button.minimize:hover,
+button.titlebutton.minimize,
+button.titlebutton.minimize:hover {
+  background: #fbbf24;
+}
+windowcontrols button.maximize,
+windowcontrols button.maximize:hover,
+button.titlebutton.maximize,
+button.titlebutton.maximize:hover {
+  background: #22c55e;
+}
+windowcontrols button.close:active,
+windowcontrols button.minimize:active,
+windowcontrols button.maximize:active,
+button.titlebutton:active {
+  opacity: 0.7;
+}
+windowcontrols button:backdrop,
+button.titlebutton:backdrop {
+  background: @byo_control_hover;
+}
+
+/* Buttons */
+button {
+  min-height: $control-inner;
+  min-width: 20px;
+  padding: 0 $control-side;
+  border: 1px solid transparent;
+  border-radius: $control-radius;
+  background: @byo_control;
+  color: @byo_fg;
+  box-shadow: none;
+  text-shadow: none;
+  transition: background-color 150ms;
+}
+button:hover {
+  background: @byo_control_hover;
+  color: @byo_fg;
+}
+button:active,
+button:checked,
+button.toggle:checked,
+button.toggle:checked:hover {
+  background: @byo_control_pressed;
+  color: @byo_fg;
+}
+button:backdrop {
+  border-color: transparent;
+  background: @byo_control;
+  color: @byo_fg;
+  box-shadow: none;
+}
+button:disabled,
+button:disabled:backdrop {
+  background: alpha(@byo_control, 0.4);
+  border-color: transparent;
+  color: @byo_fg_faint;
+  box-shadow: none;
+}
+button.image-button {
+  min-width: $control-inner;
+  padding: 0;
+}
+button.text-button.image-button {
+  padding: 0 12px;
+}
+button.toggle:checked:disabled,
+button.toggle:checked:disabled:backdrop {
+  background: alpha(@byo_control_pressed, 0.4);
+  color: @byo_fg_faint;
+}
+button.suggested-action,
+button.default,
+button.suggested-action:backdrop {
+  background: @byo_accent;
+  color: @byo_on_accent;
+}
+button.suggested-action:hover,
+button.default:hover {
+  background: @byo_accent_hover;
+  color: @byo_on_accent;
+}
+button.suggested-action:active,
+button.default:active {
+  background: @byo_accent_pressed;
+  color: @byo_on_accent;
+}
+button.destructive-action,
+button.destructive-action:backdrop {
+  background: @byo_danger;
+  color: @byo_on_danger;
+}
+button.destructive-action:hover {
+  background: @byo_danger_hover;
+}
+button.destructive-action:active {
+  background: @byo_danger_pressed;
+}
+button.flat,
+button.flat:backdrop,
+.toolbar button,
+toolbar button,
+button.sidebar-button {
+  background: transparent;
+  border-color: transparent;
+  box-shadow: none;
+}
+button.flat:hover,
+.toolbar button:hover,
+toolbar button:hover,
+button.sidebar-button:hover {
+  background: @byo_hover;
+}
+button.flat:active,
+button.flat:checked,
+.toolbar button:active,
+.toolbar button:checked,
+toolbar button:active,
+toolbar button:checked {
+  background: @byo_control;
+}
+button:focus-visible,
+checkbutton:focus-visible > check,
+checkbutton:focus-visible > radio,
+switch:focus-visible {
+  outline: 2px solid alpha(@byo_accent, 0.7);
+  outline-offset: 1px;
+}
+.linked > button,
+.linked > entry,
+.linked > combobox > box > button,
+stackswitcher > button {
+  border-radius: 0;
+}
+.linked:not(.vertical) > button:first-child,
+.linked:not(.vertical) > entry:first-child,
+.linked:not(.vertical) > combobox:first-child > box > button,
+stackswitcher > button:first-child {
+  border-radius: $control-radius 0 0 $control-radius;
+}
+.linked:not(.vertical) > button:last-child,
+.linked:not(.vertical) > entry:last-child,
+.linked:not(.vertical) > combobox:last-child > box > button,
+stackswitcher > button:last-child {
+  border-radius: 0 $control-radius $control-radius 0;
+}
+.linked:not(.vertical) > button:only-child,
+.linked:not(.vertical) > entry:only-child {
+  border-radius: $control-radius;
+}
+stackswitcher > button:checked,
+stackswitcher > button.toggle:checked,
+stackswitcher > button.toggle:checked:hover,
+.linked > button:checked,
+.linked > button.toggle:checked,
+.linked > button.toggle:checked:hover {
+  background: @byo_accent;
+  color: @byo_on_accent;
+}
+
+/* The same chevrons as our own, instead of Adwaita's arrows. gtk.rs writes them as icons. */
+combobox arrow,
+dropdown arrow,
+menubutton arrow.down {
+  -gtk-icon-source: -gtk-icontheme("byo-chevron-down-symbolic");
+}
+menu menuitem arrow:dir(ltr), /* 3 */
+.menu menuitem arrow:dir(ltr), /* 3 */
+.context-menu menuitem arrow:dir(ltr), /* 3 */
+modelbutton.flat arrow.right {
+  -gtk-icon-source: -gtk-icontheme("byo-chevron-end-symbolic");
+}
+combobox button.combo,
+dropdown > button {
+  min-width: 0;
+  padding: 0 $item-side 0 $field-side;
+}
+combobox entry + button.combo,
+combobox > box > entry + button {
+  padding: 0 5px;
+}
+
+/* Where one can write */
+entry,
+spinbutton:not(.vertical),
+searchentry > text {
+  min-height: $control-inner;
+  padding: 0 $field-side;
+  border: 1px solid @byo_line;
+  border-radius: $control-radius;
+  background: @byo_field;
+  color: @byo_fg;
+  caret-color: @byo_fg;
+  box-shadow: none;
+  outline: none;
+}
+entry:focus,
+entry:focus-within,
+spinbutton:focus-within,
+spinbutton:focus {
+  border-color: @byo_accent;
+  box-shadow: none;
+  outline: none;
+}
+entry:disabled,
+spinbutton:disabled,
+spinbutton:not(.vertical):disabled {
+  background: @byo_surface;
+  color: @byo_fg_faint;
+}
+entry > text > placeholder {
+  color: @byo_fg_faint;
+  opacity: 1;
+}
+entry image {
+  color: @byo_fg_muted;
+}
+entry progress,
+entry > progress > trough > progress {
+  border-color: @byo_accent;
+}
+spinbutton:not(.vertical) {
+  padding: 0;
+}
+spinbutton:not(.vertical) entry,
+spinbutton:not(.vertical) > text {
+  min-height: $control-inner;
+  padding: 0 $field-side;
+  border: none;
+  background: transparent;
+}
+/* They are next to each other in both versions, so the margins put one above the other. Chevrons
+   take the place of plus and minus. */
+spinbutton:not(.vertical) button.up,
+spinbutton:not(.vertical) button.down {
+  min-width: 0;
+  min-height: 0;
+  padding: 0 3px;
+  border: none;
+  border-radius: 0;
+  background-color: transparent;
+  background-repeat: no-repeat;
+  background-size: 16px 16px;
+  color: @byo_fg_muted;
+  -gtk-icon-transform: scale(0);
+}
+spinbutton:not(.vertical) button > image {
+  -gtk-icon-transform: scale(0);
+}
+spinbutton:not(.vertical) button.up {
+  margin: 0 0 $control-half -22px;
+  border-top-right-radius: $control-inside;
+  background-image: -gtk-icontheme("byo-chevron-up-symbolic");
+  background-position: center 3px;
+}
+spinbutton:not(.vertical) button.down {
+  margin: $control-half 0 0 0;
+  border-bottom-right-radius: $control-inside;
+  background-image: -gtk-icontheme("byo-chevron-down-symbolic");
+  background-position: center -3px;
+}
+spinbutton:not(.vertical) button:hover {
+  background-color: @byo_hover;
+}
+spinbutton:not(.vertical) button:active {
+  background-color: @byo_control;
+}
+spinbutton:not(.vertical) button:disabled {
+  color: @byo_fg_faint;
+}
+headerbar spinbutton:not(.vertical) button.up {
+  margin-bottom: 13px;
+}
+headerbar spinbutton:not(.vertical) button.down {
+  margin-top: 13px;
+}
+textview,
+textview text,
+.view text,
+.view,
+iconview,
+treeview.view {
+  background-color: @byo_field;
+  color: @byo_fg;
+}
+textview border {
+  background-color: @byo_surface;
+}
+
+/* What is selected */
+selection,
+text > selection,
+textview text selection,
+entry selection,
+label > selection,
+.view text selection {
+  background-color: @byo_selected;
+  color: @byo_fg;
+}
+.view:selected,
+treeview.view:selected,
+iconview:selected,
+row:selected,
+listview > row:selected,
+columnview > listview > row:selected,
+gridview > child:selected,
+flowbox > flowboxchild:selected {
+  background-color: @byo_selected;
+  color: @byo_fg;
+}
+.view:selected:backdrop,
+treeview.view:selected:backdrop,
+row:selected:backdrop {
+  background-color: @byo_selected_inactive;
+  color: @byo_fg;
+}
+
+/* Check boxes and so on */
+check,
+radio {
+  min-width: $check-inner;
+  min-height: $check-inner;
+  padding: 0;
+  border: 2px solid @byo_line_strong;
+  background: transparent;
+  color: transparent;
+  box-shadow: none;
+  -gtk-icon-size: $check-inner; /* 4 */
+}
+check {
+  border-radius: $check-radius;
+}
+radio {
+  border-radius: 9999px;
+}
+check:hover,
+radio:hover {
+  border-color: @byo_fg_muted;
+  background: transparent;
+}
+check:checked,
+radio:checked,
+check:indeterminate,
+radio:indeterminate {
+  border-color: @byo_accent;
+  background: @byo_accent;
+  color: @byo_on_accent;
+}
+check:checked {
+  -gtk-icon-source: -gtk-icontheme("byo-check-symbolic");
+}
+check:checked:hover,
+radio:checked:hover {
+  border-color: @byo_accent_hover;
+  background: @byo_accent_hover;
+}
+check:disabled,
+radio:disabled {
+  opacity: 0.5;
+}
+switch {
+  min-height: 20px;
+  padding: 2px;
+  border: none;
+  border-radius: 9999px;
+  background: @byo_control_hover;
+  color: transparent;
+  box-shadow: none;
+}
+switch > slider,
+switch slider {
+  min-width: 20px;
+  min-height: 20px;
+  margin: 0;
+  border: none;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 1px 2px alpha(black, 0.3);
+}
+switch:checked {
+  background: @byo_accent;
+}
+switch:disabled {
+  opacity: 0.5;
+}
+
+/* Sliders and progress */
+scale {
+  padding: 8px;
+}
+scale > trough,
+scale trough {
+  min-height: $track-size;
+  min-width: $track-size;
+  border: none;
+  border-radius: 9999px;
+  background: @byo_control;
+  box-shadow: none;
+}
+scale trough > highlight,
+scale highlight {
+  border: none;
+  border-radius: 9999px;
+  background: @byo_accent;
+}
+scale trough > slider,
+scale slider {
+  min-width: 16px;
+  min-height: 16px;
+  margin: -4px;
+  border: none;
+  border-radius: 9999px;
+  background: white;
+  box-shadow: 0 1px 3px alpha(black, 0.4);
+}
+progressbar.horizontal > trough,
+progressbar.horizontal > trough > progress,
+levelbar.horizontal > trough > block,
+levelbar.horizontal trough block {
+  min-height: $track-size;
+}
+progressbar.vertical > trough,
+progressbar.vertical > trough > progress,
+levelbar.vertical > trough > block,
+levelbar.vertical trough block {
+  min-width: $track-size;
+}
+progressbar > trough,
+progressbar > trough > progress {
+  border: none;
+  border-radius: 9999px;
+  background: @byo_control;
+  box-shadow: none;
+}
+progressbar > trough > progress {
+  background: @byo_accent;
+}
+levelbar > trough,
+levelbar trough {
+  padding: 0;
+  border: none;
+  border-radius: 9999px;
+  background: transparent;
+  box-shadow: none;
+}
+levelbar block,
+levelbar block:not(.empty),
+levelbar > trough > block.filled {
+  border: none;
+  border-radius: 9999px;
+  background: @byo_accent;
+  box-shadow: none;
+}
+levelbar block.empty,
+levelbar > trough > block.empty {
+  background: @byo_control;
+}
+spinner {
+  color: @byo_fg_muted;
+}
+
+/* Scroll bars */
+scrollbar {
+  background: transparent;
+  border: none;
+}
+scrollbar trough {
+  background: transparent;
+  border: none;
+}
+scrollbar slider {
+  min-width: 6px;
+  min-height: 6px;
+  border: 3px solid transparent;
+  border-radius: 9999px;
+  background-color: alpha(@byo_fg, 0.3);
+  background-clip: padding-box;
+}
+scrollbar slider:hover {
+  background-color: alpha(@byo_fg, 0.5);
+}
+scrollbar slider:active {
+  background-color: alpha(@byo_fg, 0.6);
+}
+
+/* Menus */
+menu,
+.menu, /* 3 */
+.context-menu, /* 3 */
+popover.background, /* 3 */
+popover.menu > contents,
+popover > contents {
+  padding: $menu-padding;
+  border: 1px solid @byo_line;
+  border-radius: $menu-radius;
+  background: @byo_raised;
+  color: @byo_fg;
+  box-shadow: 0 8px 20px alpha(black, 0.25);
+}
+popover > arrow {
+  border: 1px solid @byo_line;
+  background: @byo_raised;
+}
+menuitem,
+menu > menuitem,
+.menu > menuitem,
+popover.menu modelbutton,
+popover modelbutton,
+modelbutton.flat {
+  min-height: $item-size;
+  min-width: 40px;
+  padding: 0 $item-padding;
+  border-radius: $item-radius;
+  color: @byo_fg;
+  background: transparent;
+}
+menuitem:hover,
+menu > menuitem:hover,
+menu > menuitem:selected,
+popover.menu modelbutton:hover,
+popover.menu modelbutton:selected,
+popover modelbutton:hover,
+modelbutton.flat:hover {
+  background: @byo_accent;
+  color: @byo_on_accent;
+}
+menuitem:hover > *,
+popover.menu modelbutton:hover > *,
+popover.menu modelbutton:selected > * {
+  color: @byo_on_accent;
+}
+menuitem:disabled,
+modelbutton:disabled {
+  color: @byo_fg_faint;
+}
+menuitem accelerator,
+modelbutton accelerator {
+  color: @byo_fg_muted;
+}
+menuitem:hover accelerator,
+modelbutton:hover accelerator {
+  color: alpha(@byo_on_accent, 0.7);
+}
+menubar {
+  background: @byo_surface;
+  color: @byo_fg;
+  box-shadow: none;
+}
+menubar > item,
+menubar > menuitem {
+  padding: 4px 8px;
+  border-radius: $item-radius;
+}
+menubar > item:selected,
+menubar > menuitem:hover {
+  background: @byo_control;
+  color: @byo_fg;
+  box-shadow: none;
+}
+menu separator,
+separator {
+  min-height: 1px;
+  min-width: 1px;
+  background: @byo_line;
+}
+menu separator {
+  margin: 4px 8px;
+}
+tooltip,
+tooltip.background,
+tooltip > contents {
+  padding: 4px 8px;
+  border: 1px solid @byo_line;
+  border-radius: $control-radius;
+  background: @byo_raised;
+  color: @byo_fg;
+  box-shadow: none;
+}
+
+/* Parts of windows */
+frame > border,
+scrolledwindow.frame,
+.frame {
+  border: 1px solid @byo_line;
+  border-radius: $control-radius;
+}
+frame > border.flat,
+.frame.flat {
+  border-style: none;
+}
+scrolledwindow.frame {
+  border-radius: 0;
+}
+list,
+listview,
+columnview,
+treeview {
+  background-color: @byo_field;
+  color: @byo_fg;
+  border-color: @byo_line;
+}
+list > row:hover,
+listview > row:hover,
+row.activatable:hover {
+  background-color: @byo_hover;
+}
+list > row.activatable:selected:hover,
+listview > row:selected:hover {
+  background-color: @byo_selected;
+}
+list.boxed-list,
+list.rich-list.frame,
+.card {
+  border: 1px solid @byo_line;
+  border-radius: $card-radius;
+  background: @byo_raised;
+  box-shadow: none;
+}
+.navigation-sidebar,
+.sidebar,
+stacksidebar list,
+placessidebar list {
+  background-color: @byo_raised;
+  border-color: @byo_line;
+}
+treeview.view header button,
+columnview > header > button {
+  min-height: 0;
+  padding: 4px 8px;
+  border: none;
+  border-bottom: 1px solid @byo_line;
+  border-radius: 0;
+  background: @byo_surface;
+  color: @byo_fg_muted;
+}
+notebook,
+notebook > stack:not(:only-child) {
+  background: @byo_surface;
+}
+notebook.frame {
+  border: 1px solid @byo_line;
+  border-radius: $control-radius;
+}
+notebook > header {
+  padding: 4px;
+  border: none;
+  border-bottom: 1px solid @byo_line;
+  background: transparent;
+}
+notebook > header tab {
+  min-height: 20px;
+  margin: 0 2px;
+  padding: 4px 12px;
+  border: none;
+  border-radius: $control-radius;
+  background: transparent;
+  color: @byo_fg_muted;
+  box-shadow: none;
+}
+notebook > header.top > tabs > tab:hover,
+notebook > header.bottom > tabs > tab:hover,
+notebook > header.left > tabs > tab:hover,
+notebook > header.right > tabs > tab:hover {
+  background: @byo_hover;
+  color: @byo_fg;
+  box-shadow: none;
+}
+notebook > header tab:checked,
+notebook > header.top > tabs > tab:checked,
+notebook > header.bottom > tabs > tab:checked,
+notebook > header.left > tabs > tab:checked,
+notebook > header.right > tabs > tab:checked {
+  background: @byo_control;
+  color: @byo_fg;
+  box-shadow: none;
+}
+notebook > header tab button.flat {
+  min-width: 16px;
+  min-height: 16px;
+  padding: 0;
+}
+actionbar > revealer > box,
+.toolbar,
+toolbar,
+searchbar > revealer > box,
+statusbar {
+  background: @byo_surface;
+  color: @byo_fg;
+  border-color: @byo_line;
+  box-shadow: none;
+}
+paned > separator {
+  background: @byo_line;
+}
+infobar > revealer > box {
+  background: @byo_raised;
+  color: @byo_fg;
+}

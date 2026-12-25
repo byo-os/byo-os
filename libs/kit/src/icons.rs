@@ -1,7 +1,8 @@
 //! Icons, by name, from files, and as pixels.
 
+use std::collections::HashMap;
 use std::path::{Path, PathBuf};
-use std::sync::OnceLock;
+use std::sync::{Arc, LazyLock, Mutex, OnceLock, RwLock};
 
 use image::ImageDecoder;
 use resvg::{tiny_skia, usvg};
@@ -25,7 +26,31 @@ const MAX_FILE: u64 = 32 * 1024 * 1024;
 /// The longest side of a picture that is read.
 const MAX_SIDE: u32 = 16384;
 
-/// Themes to look in, the best first. All others are supposed to add to `hicolor`.
+/// The theme that people have chosen, or that of the system until someone says so
+static CHOSEN: RwLock<String> = RwLock::new(String::new());
+const DEFAULT: &str = "Nudge";
+
+/// Use what `icon-theme` of the `appearance` object says. Returns whether icons are different now.
+pub fn set_theme(name: Option<&str>) -> bool {
+    let name = name.filter(|n| !n.contains('/') && !n.starts_with('.'));
+    let name = name.unwrap_or(DEFAULT);
+    let old = chosen();
+    if let Ok(mut chosen) = CHOSEN.write() {
+        name.clone_into(&mut chosen);
+    }
+    old != name
+}
+
+fn chosen() -> String {
+    let name = CHOSEN.read().map(|c| c.clone()).unwrap_or_default();
+    if name.is_empty() {
+        DEFAULT.to_owned()
+    } else {
+        name
+    }
+}
+
+/// Themes to look in after that, the best first. All others are supposed to add to `hicolor`.
 const THEMES: [&str; 5] = ["hicolor", "Adwaita", "Papirus", "breeze", "gnome"];
 
 /// For files, it matters that they look alike. So these come first, and one theme is asked for
@@ -114,26 +139,22 @@ impl From<image::DynamicImage> for Picture {
 
 /// The icon for a kind of file, or for a folder with a certain name. There always is one.
 pub fn of_file(names: &[String], size: u32) -> Picture {
-    static FOLDERS: OnceLock<Vec<Folders>> = OnceLock::new();
-    let themes = FOLDERS.get_or_init(|| {
-        let roots = crate::types::data_folders();
-        let of = |theme: &str| {
-            let roots = roots.iter().rev();
-            let all = roots.flat_map(|r| folders_of(&r.join("icons").join(theme)));
-            let is_right = |(folder, _): &(PathBuf, u32)| {
-                let folder = folder.to_string_lossy();
-                !folder.contains("symbolic")
-                    && ["mime", "places"].iter().any(|p| folder.contains(p))
-            };
-            all.filter(is_right).collect()
-        };
-        FILE_THEMES.iter().map(|t| of(t)).collect()
+    let is_right = |folder: &Path| {
+        let folder = folder.to_string_lossy();
+        !folder.contains("symbolic") && ["mime", "places"].iter().any(|p| folder.contains(p))
+    };
+    let chosen = chosen();
+    let themes = std::iter::once(chosen.as_str()).chain(FILE_THEMES);
+    let mut themes = themes.map(|t| {
+        let mut all = theme(t).as_ref().clone();
+        all.retain(|(folder, _)| is_right(folder));
+        all
     });
     let mut names = names.iter().filter(|n| !n.contains('/')).peekable();
     let is_folder = names.peek().is_some_and(|n| n.contains("folder"));
     let names: Vec<_> = names.collect();
-    let found = themes.iter().find_map(|theme| {
-        let path = names.iter().find_map(|name| find_in(name, theme))?;
+    let found = themes.find_map(|theme| {
+        let path = names.iter().find_map(|name| find_in(name, &theme))?;
         read(&path, size).ok()
     });
     found.unwrap_or_else(|| own_icon(is_folder, &names, size))
@@ -259,6 +280,7 @@ fn find(name: &str, own: Option<&Path>) -> Option<PathBuf> {
     }
     let own = own.map(own_folders).unwrap_or_default();
     let shared = FOLDERS.get_or_init(shared_folders);
+    let chosen = theme(&chosen());
     // The start of a name is the name of something more general.
     let mut names = vec![name];
     let base = name.trim_end_matches("-symbolic");
@@ -266,6 +288,7 @@ fn find(name: &str, own: Option<&Path>) -> Option<PathBuf> {
     names.insert(1, base);
     names.into_iter().find_map(|name| {
         find_in(name, &own)
+            .or_else(|| find_in(name, &chosen))
             .or_else(|| find_in(name, shared))
             .or_else(|| {
                 let symbolic = format!("{name}-symbolic");
@@ -287,17 +310,23 @@ fn find_in(name: &str, folders: &Folders) -> Option<PathBuf> {
     Some(files.min_by_key(rank)?.0)
 }
 
+/// The folders of a theme, wherever they are
+fn theme(name: &str) -> Arc<Folders> {
+    static KNOWN: LazyLock<Mutex<HashMap<String, Arc<Folders>>>> = LazyLock::new(Mutex::default);
+    let mut known = KNOWN.lock().expect("nobody panics with it");
+    let found = known.entry(name.to_owned()).or_insert_with(|| {
+        // Those of the person come last in the list, and count most.
+        let roots = crate::types::data_folders().into_iter().rev();
+        let all = roots.flat_map(|r| folders_of(&r.join("icons").join(name)));
+        Arc::new(all.collect())
+    });
+    found.clone()
+}
+
 fn shared_folders() -> Folders {
-    let mut roots = crate::types::data_folders();
-    roots.reverse();
-    let mut all = Folders::new();
-    for theme in THEMES {
-        for root in &roots {
-            all.extend(folders_of(&root.join("icons").join(theme)));
-        }
-    }
-    all.extend(roots.iter().map(|r| (r.join("pixmaps"), 48)));
-    all
+    let all = THEMES.iter().flat_map(|t| theme(t).as_ref().clone());
+    let roots = crate::types::data_folders().into_iter().rev();
+    all.chain(roots.map(|r| (r.join("pixmaps"), 48))).collect()
 }
 
 /// Apps have them in a folder, or in one that is like those of all.
