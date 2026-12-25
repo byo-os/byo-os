@@ -15,9 +15,8 @@ pub const FRAME: &str = "
 +view bar order=550000 events=pointerdown
   class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
-  +view left class=\"flex flex-row items-center flex-1 basis-0 gap-2 min-w-0\"
-  +view middle class=\"flex flex-row items-center flex-none\"
-  +view right class=\"flex flex-row items-center justify-end flex-1 basis-0 gap-1\"
+  +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
+  +view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
 }
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
@@ -90,9 +89,16 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     let paused = |o: &&&Object| text(o, "status") == "paused";
     let last = players.iter().rfind(playing);
     let last = last.or_else(|| players.iter().rfind(paused));
-    let left = last.map(|o| player(o, number(o), look));
+    let titles = crate::bar::titles(&panel.tree).into_iter().map(|t| {
+        let is_open = panel.open.as_ref().is_some_and(|(id, _)| *id == t.id);
+        title(&t, number(t.object), is_open, look)
+    });
+    let left = titles.collect();
 
-    let mut right = Vec::new();
+    let mut right: Vec<_> = last
+        .map(|o| player(o, number(o), look))
+        .into_iter()
+        .collect();
     for item in panel.all("tray-item") {
         if text(item, "status") != "passive" {
             let is_open = panel.menu.as_ref().is_some_and(|(m, _)| *m == item.id);
@@ -104,6 +110,14 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         right.push(bell(notifications.len(), look));
     }
     right.push(scheme(panel.is_dark, look));
+    right.push(Part {
+        id: "time".into(),
+        commands: format!(
+            "+view time class=\"px-2\" {{ +text clock content={} class=\"text-sm {}\" }}",
+            quote(&panel.time),
+            look.text
+        ),
+    });
     right.push(Part {
         id: "power".into(),
         commands: symbol("power", "⏻", look),
@@ -131,22 +145,28 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             look.bar
         ),
     };
-    let time = Part {
-        id: "time".into(),
-        commands: format!(
-            "+view time {{ +text clock content={} class=\"text-sm {}\" }}",
-            quote(&panel.time),
-            look.text
-        ),
-    };
     vec![
         ("back-place", vec![back]),
         ("under", is_open.then_some(behind).into_iter().collect()),
-        ("left", left.into_iter().collect()),
-        ("middle", vec![time]),
+        ("left", left),
         ("right", right),
         ("notes", notes.collect()),
     ]
+}
+
+/// One of the menu bar. That of the app stands out.
+fn title(title: &crate::bar::Title, number: u32, is_open: bool, look: &Look) -> Part {
+    let id = format!("title-{number}");
+    let back = if is_open { look.button } else { "" };
+    let weight = if title.is_app { "font-semibold" } else { "" };
+    let commands = format!(
+        "+view {id} events=pointerdown
+            class=\"flex items-center flex-none h-6 px-2 rounded {back}\" {{
+            +text {id}-t content={} class=\"text-sm whitespace-nowrap {weight} {}\" }}",
+        quote(title.label),
+        look.text
+    );
+    Part { id, commands }
 }
 
 /// A button with a single character.

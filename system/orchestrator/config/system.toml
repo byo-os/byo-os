@@ -52,6 +52,12 @@ command = "cargo run -p byo-dbus"
 name = "popups"
 command = "cargo run -p byo-popups"
 
+# What is in the menu bar for apps that have none
+[[process]]
+name = "menus"
+command = "cargo run -p byo-menus"
+can-start = true
+
 # Which apps are installed. It starts them.
 [[process]]
 name = "apps"

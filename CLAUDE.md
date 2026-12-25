@@ -711,7 +711,9 @@ can be dragged. See
 
 What programs tell the desktop are ordinary objects that others observe: `notification`,
 `tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
-dark. `byo-panel` shows them. `byo-dbus` makes the same objects for programs that use D-Bus. See
+dark. `byo-panel` shows them, and the menu bar of the active window (a `menu` with `window`).
+`byo-popups` draws all menus. `byo-menus` has menu bars for apps without one, from files that
+anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `byo-dbus` makes the same objects for programs that use D-Bus. See
 [`services/DESKTOP.md`](services/DESKTOP.md) and
 [`services/dbus/DBUS.md`](services/dbus/DBUS.md).
 

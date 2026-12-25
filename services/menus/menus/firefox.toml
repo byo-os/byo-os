@@ -1,0 +1,69 @@
+# Firefox and its relatives only have their own menu button on Wayland.
+app-id = ["firefox*", "org.mozilla.firefox", "librewolf", "zen*"]
+
+[[menu]]
+label = "File"
+items = [
+  { label = "New tab", shortcut = "Ctrl+T" },
+  { label = "New window", shortcut = "Ctrl+N" },
+  { label = "New private window", shortcut = "Ctrl+Shift+P" },
+  { label = "Open file…", shortcut = "Ctrl+O" },
+  { separator = true },
+  { label = "Save page as…", shortcut = "Ctrl+S" },
+  { label = "Print…", shortcut = "Ctrl+P" },
+  { separator = true },
+  { label = "Close tab", shortcut = "Ctrl+W" },
+]
+
+[[menu]]
+label = "Edit"
+items = [
+  { label = "Undo", shortcut = "Ctrl+Z" },
+  { label = "Redo", shortcut = "Ctrl+Shift+Z" },
+  { separator = true },
+  { label = "Cut", shortcut = "Ctrl+X" },
+  { label = "Copy", shortcut = "Ctrl+C" },
+  { label = "Paste", shortcut = "Ctrl+V" },
+  { separator = true },
+  { label = "Select all", shortcut = "Ctrl+A" },
+  { separator = true },
+  { label = "Find…", shortcut = "Ctrl+F" },
+]
+
+[[menu]]
+label = "View"
+items = [
+  { label = "Zoom in", shortcut = "Ctrl++" },
+  { label = "Zoom out", shortcut = "Ctrl+-" },
+  { label = "Normal size", shortcut = "Ctrl+0" },
+  { separator = true },
+  { label = "Reload", shortcut = "Ctrl+R" },
+  { label = "Full screen", shortcut = "F11" },
+]
+
+[[menu]]
+label = "Go"
+items = [
+  { label = "Back", shortcut = "Alt+Left" },
+  { label = "Forward", shortcut = "Alt+Right" },
+  { label = "Home", shortcut = "Alt+Home" },
+  { separator = true },
+  { label = "Address bar", shortcut = "Ctrl+L" },
+  { label = "Reopen closed tab", shortcut = "Ctrl+Shift+T" },
+  { label = "History", shortcut = "Ctrl+H" },
+  { label = "Downloads", shortcut = "Ctrl+Shift+Y" },
+]
+
+[[menu]]
+label = "Bookmarks"
+items = [
+  { label = "Add this page…", shortcut = "Ctrl+D" },
+  { label = "All bookmarks", shortcut = "Ctrl+Shift+O" },
+]
+
+[[menu]]
+label = "Tools"
+items = [
+  { label = "Developer tools", shortcut = "Ctrl+Shift+I" },
+  { label = "View source", shortcut = "Ctrl+U" },
+]

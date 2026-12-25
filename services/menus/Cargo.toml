@@ -1,0 +1,13 @@
+[package]
+name = "byo-menus"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+notify = "8"
+serde = { version = "1", features = ["derive"] }
+toml.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

@@ -1,0 +1,499 @@
+//! Menus for the window that is active: those that every app has, and those that people have
+//! written for an app that has none, or not the ones that they want. See `MENUS.md`.
+//!
+//! Whoever shows menu bars finds them like those that apps make themselves.
+
+mod define;
+mod keys;
+
+use std::collections::HashMap;
+use std::io;
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant};
+
+use byo::tree::{ObjectState, ObjectTree, PropValue};
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::get;
+
+use define::{Bars, Item};
+use keys::Keys;
+
+const OBSERVED: [&str; 4] = ["window-info", "application", "action", "app-actions"];
+
+/// Until the focus is where it was before the menu was open
+const PAUSE: Duration = Duration::from_millis(80);
+
+enum Input {
+    Commands(Vec<Command>),
+    /// A definition isn't as it was.
+    Changed,
+}
+
+/// What an item does
+#[derive(Debug, Clone, PartialEq)]
+enum Does {
+    Press(Keys),
+    /// The object that has the action, and what it is called
+    Action(String, String),
+    Command(String),
+    /// Tell windows something.
+    Window(Vec<String>, String),
+    /// Start an app, or do one of its actions.
+    Launch(String, Option<String>),
+}
+
+type Object = ObjectState;
+
+fn text<'a>(object: &'a Object, name: &str) -> &'a str {
+    match object.props.get(name) {
+        Some(PropValue::Str(value)) => value,
+        _ => "",
+    }
+}
+
+fn is(object: &Object, name: &str) -> bool {
+    object.props.contains_key(name)
+}
+
+struct Menus {
+    out: SharedOut,
+    tree: ObjectTree,
+    bars: Bars,
+    folders: Vec<PathBuf>,
+    /// The commands of each menu that is there now
+    shown: Vec<(&'static str, Vec<u8>)>,
+    does: HashMap<String, Does>,
+    requests: u64,
+    /// The number of the keyboard of each seat
+    keyboards: Vec<String>,
+    pressed: Vec<(Instant, String, Keys)>,
+}
+
+/// A menu that is being made
+struct Making<'a> {
+    window: &'a Object,
+    actions: Option<&'a Object>,
+    does: &'a mut HashMap<String, Does>,
+}
+
+impl Making<'_> {
+    fn item(&mut self, page: &mut Page, id: &str, label: &str, more: &[Prop], does: Option<Does>) {
+        let mut props = vec![val("label", label)];
+        props.extend_from_slice(more);
+        match does {
+            Some(does) => drop(self.does.insert(id.to_owned(), does)),
+            None => props.push(flag("disabled")),
+        }
+        page.put("menu-item", id, &props);
+    }
+
+    fn line(page: &mut Page, id: &str) {
+        page.put("menu-item", id, &[val("type", "separator")]);
+    }
+
+    /// Those that someone has written
+    fn defined(&mut self, page: &mut Page, prefix: &str, items: &[Item]) {
+        for (i, item) in items.iter().enumerate() {
+            let id = format!("{prefix}-{i}");
+            if item.separator {
+                Self::line(page, &id);
+                continue;
+            }
+            if !item.items.is_empty() {
+                let label = [val("label", &*item.label)];
+                page.put("menu-item", &id, &label);
+                page.patch_with("menu-item", &id, |page| {
+                    self.defined(page, &id, &item.items);
+                });
+                continue;
+            }
+            let mut more = Vec::new();
+            more.extend(item.shortcut.as_ref().map(|s| val("shortcut", &**s)));
+            if let Some(action) = &item.action
+                && let Some(actions) = self.actions
+            {
+                let is_on = text(actions, "checked").split(' ').any(|c| c == action);
+                more.extend(is_on.then(|| flag("checked")));
+            }
+            let does = self.does(item);
+            self.item(page, &id, &item.label, &more, does);
+        }
+    }
+
+    /// `None` if it can't be done now.
+    fn does(&self, item: &Item) -> Option<Does> {
+        let window = || vec![text(self.window, "window").to_owned()];
+        if let Some(command) = &item.command {
+            return Some(Does::Command(command.clone()));
+        }
+        if let Some(message) = &item.window {
+            return Some(Does::Window(window(), message.clone()));
+        }
+        if let Some(action) = &item.action {
+            match self.actions {
+                Some(actions) if has_action(actions, "names", action) => {
+                    return Some(Does::Action(actions.id.clone(), action.clone()));
+                }
+                // This one makes no sense now.
+                Some(actions) if has_action(actions, "disabled", action) => return None,
+                // Not all apps say everything that they can do. There may be a key.
+                _ => {}
+            }
+        }
+        let keys = item.keys.as_ref().or(item.shortcut.as_ref())?;
+        keys::parse(keys).map(Does::Press)
+    }
+}
+
+fn has_action(actions: &Object, list: &str, name: &str) -> bool {
+    let name = name.split("::").next().unwrap_or(name);
+    text(actions, list).split(' ').any(|n| n == name)
+}
+
+impl Menus {
+    fn new(out: SharedOut, folders: Vec<PathBuf>) -> Self {
+        Self {
+            out,
+            tree: ObjectTree::new(),
+            bars: Bars::read(&folders),
+            folders,
+            shown: Vec::new(),
+            does: HashMap::new(),
+            requests: 0,
+            keyboards: Vec::new(),
+            pressed: Vec::new(),
+        }
+    }
+
+    fn update(&mut self, input: Input, now: Instant) {
+        let commands = match input {
+            Input::Commands(commands) => commands,
+            Input::Changed => {
+                self.bars = Bars::read(&self.folders);
+                return;
+            }
+        };
+        let mut objects = Vec::new();
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    let handled = [val("handled", "true")];
+                    self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                    if kind.as_str() == "activate" {
+                        let id = id.split_once(':').map_or(&*id, |(_, id)| id);
+                        self.activate(id, get(&props, "seat").unwrap_or_default(), now);
+                    }
+                }
+                Command::Response { props, .. } => {
+                    if let Some(error) = get(&props, "error") {
+                        tracing::warn!("that didn't work: {error}");
+                    }
+                }
+                Command::Upsert { .. }
+                | Command::Patch { .. }
+                | Command::Destroy { .. }
+                | Command::Push { .. }
+                | Command::Pop => objects.push(command),
+                _ => {}
+            }
+        }
+        self.tree.apply(&objects, str::to_owned, |_, _| ());
+    }
+
+    fn activate(&mut self, id: &str, seat: &str, now: Instant) {
+        let Some(does) = self.does.get(id).cloned() else {
+            return;
+        };
+        match does {
+            Does::Press(keys) => self.pressed.push((now + PAUSE, seat.to_owned(), keys)),
+            Does::Action(actions, name) => {
+                let (name, target) = match name.split_once("::") {
+                    Some((name, target)) => (name.to_owned(), Some(target.to_owned())),
+                    None => (name, None),
+                };
+                let mut props = vec![val("name", name)];
+                props.extend(target.map(|t| val("target", t)));
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.event("activate-action", seq, &actions, &props));
+            }
+            Does::Command(command) => {
+                let command = format!("sh -c '{}'", command.replace('\'', "'\\''"));
+                let props = [
+                    val("command", command),
+                    val("name", "menu"),
+                    flag("foreign"),
+                ];
+                let seq = self.seq();
+                let session = "orchestrator:session";
+                self.out
+                    .batch(|em| em.request("start", seq, session, &props));
+            }
+            Does::Window(windows, message) => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.out.batch(|em| {
+                    let mut windows = windows.iter();
+                    windows.try_for_each(|w| em.message(&message, w, seat.as_slice()))
+                });
+            }
+            Does::Launch(app, action) => {
+                let props = action.map(|a| val("action", a));
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.request("launch", seq, &app, props.as_slice()));
+            }
+        }
+    }
+
+    fn seq(&mut self) -> u64 {
+        self.requests += 1;
+        self.requests - 1
+    }
+
+    /// Press what it is time for. Returns when the next is.
+    fn press(&mut self, now: Instant) -> Option<Instant> {
+        let is_due = |(at, ..): &(Instant, String, Keys)| *at <= now;
+        let (due, later) = std::mem::take(&mut self.pressed)
+            .into_iter()
+            .partition(is_due);
+        self.pressed = later;
+        let due: Vec<_> = due;
+        for (_, seat, keys) in due {
+            let known = self.keyboards.iter().position(|s| *s == seat);
+            let number = known.unwrap_or_else(|| {
+                let id = format!("keys-{}", self.keyboards.len());
+                let props = (!seat.is_empty()).then(|| val("seat", &*seat));
+                self.out
+                    .batch(|em| em.upsert("keyboard", &id, props.as_slice()));
+                self.keyboards.push(seat);
+                self.keyboards.len() - 1
+            });
+            let id = format!("keys-{number}");
+            self.out.batch(|em| {
+                keys.strokes().iter().try_for_each(|(is_down, props)| {
+                    let kind = if *is_down { "keydown" } else { "keyup" };
+                    em.message(kind, &id, props)
+                })
+            });
+        }
+        self.pressed.iter().map(|(at, ..)| *at).min()
+    }
+
+    /// Have the menus that the active window needs.
+    fn draw(&mut self) {
+        let mut does = HashMap::new();
+        let new = self.menus(&mut does).unwrap_or_default();
+        self.does = does;
+        if new == self.shown {
+            return;
+        }
+        let mut page = Page::new(());
+        for (id, commands) in &self.shown {
+            if !new.contains(&(id, commands.clone())) {
+                page.remove("menu", id);
+            }
+        }
+        for menu in &new {
+            if !self.shown.contains(menu) {
+                page.commands.extend(&menu.1);
+            }
+        }
+        page.send(&self.out);
+        self.shown = new;
+    }
+
+    fn menus(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
+        let windows = self.tree.objects_of_type("window-info");
+        let window = *windows.iter().find(|w| is(w, "active"))?;
+        // A dialog has those of the window that it is about.
+        let parent = windows
+            .iter()
+            .find(|w| text(w, "window") == text(window, "parent"));
+        let window = parent
+            .filter(|p| is(p, "window"))
+            .copied()
+            .unwrap_or(window);
+        let app_id = text(window, "app-id");
+        let target = text(window, "window");
+        let same = |o: &&Object| !app_id.is_empty() && text(o, "app-id") == app_id;
+        let actions = self.tree.objects_of_type("app-actions");
+        let of_window = actions.iter().find(|a| text(a, "window") == target);
+        let of_app = || actions.iter().find(|a| !is(a, "window") && same(a));
+        let actions = of_window.or_else(of_app).copied();
+        let apps = self.tree.objects_of_type("application");
+        let is_app = |a: &&&Object| text(a, "app-id").eq_ignore_ascii_case(app_id);
+        let app = apps
+            .iter()
+            .filter(|a| is(a, "app-id"))
+            .find(is_app)
+            .copied();
+        let bar = self.bars.find(app_id);
+
+        let mut siblings: Vec<&Object> = windows.iter().filter(|w| same(w)).copied().collect();
+        siblings.retain(|w| !is(w, "parent"));
+        siblings.sort_by(|a, b| a.id.cmp(&b.id));
+        let all: Vec<String> = match siblings.is_empty() {
+            true => vec![target.to_owned()],
+            false => siblings
+                .iter()
+                .map(|w| text(w, "window").to_owned())
+                .collect(),
+        };
+        let mut making = Making {
+            window,
+            actions,
+            does,
+        };
+        let one = || vec![target.to_owned()];
+        let tell = |message: &str| Some(Does::Window(one(), message.to_owned()));
+        let mut menus = Vec::new();
+        let mut menu = |id, props: &[Prop], f: &mut dyn FnMut(&mut Page)| {
+            let mut page = Page::new(());
+            let window = val("window", target);
+            let props: Vec<_> = [window].iter().chain(props).cloned().collect();
+            page.put_with("menu", id, &props, f);
+            menus.push((id, page.commands));
+        };
+
+        let fallback = app_id.rsplit('.').next().unwrap_or_default();
+        let name = app.map_or(fallback, |a| text(a, "name"));
+        let name = if name.is_empty() {
+            text(window, "title")
+        } else {
+            name
+        };
+        let props = [val("standard", "app"), val("label", name)];
+        menu("app", &props, &mut |page| {
+            let mut has_some = false;
+            if let Some(app) = app {
+                let children = app.children.iter().filter_map(|c| self.tree.get(c));
+                let children = children.filter(|c| c.kind.as_type() == Some("action"));
+                for (i, action) in children.enumerate() {
+                    let does = Does::Launch(app.id.clone(), Some(text(action, "name").into()));
+                    let id = format!("app-start-{i}");
+                    making.item(page, &id, text(action, "label"), &[], Some(does));
+                    has_some = true;
+                }
+            }
+            if let Some(bar) = bar.filter(|b| !b.app.is_empty()) {
+                making.defined(page, "app-own", &bar.app);
+                has_some = true;
+            }
+            if has_some {
+                Making::line(page, "app-line");
+            }
+            making.item(page, "app-hide", &format!("Hide {name}"), &[], {
+                Some(Does::Window(all.clone(), "minimize".into()))
+            });
+            let quit = actions.filter(|a| has_action(a, "names", "app.quit"));
+            let quit = match quit {
+                Some(actions) => Does::Action(actions.id.clone(), "app.quit".into()),
+                None => Does::Window(all.clone(), "close".into()),
+            };
+            making.item(page, "app-quit", &format!("Quit {name}"), &[], Some(quit));
+        });
+        if let Some(bar) = bar.filter(|b| !b.menu.is_empty()) {
+            let priority = if bar.replace { "1" } else { "-1" };
+            menu("bar", &[val("priority", priority)], &mut |page| {
+                making.defined(page, "bar", &bar.menu);
+            });
+        }
+        let props = [val("standard", "window"), val("label", "Window")];
+        menu("window", &props, &mut |page| {
+            let is_full = text(window, "mode") == "fullscreen";
+            let is_max = text(window, "mode") == "maximized";
+            let full = if is_full {
+                "unfullscreen"
+            } else {
+                "fullscreen"
+            };
+            let on = |is_on: bool| -> Vec<Prop> {
+                let mut props = vec![val("type", "checkbox")];
+                props.extend(is_on.then(|| flag("checked")));
+                props
+            };
+            making.item(page, "window-min", "Minimize", &[], tell("minimize"));
+            let max = tell("toggle-maximize");
+            making.item(page, "window-max", "Maximized", &on(is_max), max);
+            making.item(page, "window-full", "Full screen", &on(is_full), tell(full));
+            making.item(page, "window-close", "Close", &[], tell("close"));
+            if siblings.len() > 1 {
+                Making::line(page, "window-line");
+                for (i, other) in siblings.iter().enumerate() {
+                    let mut props = vec![val("type", "radio")];
+                    props.extend((other.id == window.id).then(|| flag("checked")));
+                    let to = vec![text(other, "window").to_owned()];
+                    let does = Does::Window(to, "activate".into());
+                    let id = format!("window-to-{i}");
+                    making.item(page, &id, text(other, "title"), &props, Some(does));
+                }
+            }
+        });
+        Some(menus)
+    }
+}
+
+/// Read definitions again when someone changes them.
+fn watch(folders: &[PathBuf], sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
+    use notify::Watcher;
+    let mut watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
+        if event.is_ok_and(|e| !e.kind.is_access()) {
+            let _ = sender.send(Input::Changed);
+        }
+    })
+    .ok()?;
+    for (i, folder) in folders.iter().enumerate() {
+        if i == 0 {
+            // So that one can start to write some without starting anything again.
+            let _ = std::fs::create_dir_all(folder);
+        }
+        if folder.is_dir()
+            && let Err(e) = watcher.watch(folder, notify::RecursiveMode::NonRecursive)
+        {
+            tracing::warn!("can't watch {}: {e}", folder.display());
+        }
+    }
+    Some(watcher)
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let folders = define::folders();
+    let (sender, inputs) = mpsc::channel();
+    let _watcher = watch(&folders, sender.clone());
+    let mut menus = Menus::new(SharedOut::new(io::stdout()), folders);
+    menus.out.batch(|em| em.observe_many(&OBSERVED));
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        std::process::exit(0);
+    });
+    loop {
+        let next = menus.press(Instant::now());
+        let wait = next.map_or(Duration::from_secs(3600), |at| {
+            at.saturating_duration_since(Instant::now())
+        });
+        match inputs.recv_timeout(wait) {
+            Ok(input) => {
+                menus.update(input, Instant::now());
+                while let Ok(more) = inputs.try_recv() {
+                    menus.update(more, Instant::now());
+                }
+                menus.draw();
+            }
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;

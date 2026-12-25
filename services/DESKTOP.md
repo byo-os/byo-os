@@ -25,7 +25,8 @@ What is here applies to all of them:
 |-------------------------------|-----------------------------------------|---------------------|
 | `notification`, `action`      | [Notifications](#notifications)         | `org.freedesktop.Notifications` |
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
-| `menu`, `menu-item`           | [Menus](#menus)                         | `com.canonical.dbusmenu` |
+| `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
+| `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars) | `org.gtk.Actions` |
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
@@ -120,8 +121,37 @@ It should do the same if there is only a menu to show after `!activate`.
 
 Menus that an app opens somewhere, such as with the right button, are [popups](popups/POPUPS.md).
 
-A `menu` in an `app-window` is its menu bar. Its items are `File`, `Edit` and so on, and a
-panel can show that of the window that is active, or the window daemon in its frame.
+## Menu bars
+
+A `menu` with a `window` is the menu bar of that window. Its items are `File`, `Edit` and so on:
+
+```
++menu bar window=main {
+  +menu-item file label="File" {
+    +menu-item new label="New" shortcut="Ctrl+N"
+  }
+}
+```
+
+`byo-panel` shows that of the active window at the top of the screen. A dialog has that of its
+parent.
+
+| Prop       | Meaning                                                               |
+|------------|-----------------------------------------------------------------------|
+| `window`   | The `app-window`                                                      |
+| `app-id`   | Or, without `window`, that of all windows with this `app-id`          |
+| `priority` | A number, 0 without it. Only the menu bar with the highest is shown   |
+| `standard` | `app` or `window`: it isn't a menu bar, but a single menu that every app has, before or after the others. `label` is what it is called |
+
+Keys still go to the app, as `shortcut` only says what to show. A title with the flag `submenu`
+gets `!open-menu` before it is shown.
+
+The standard menus come from [`byo-menus`](menus/MENUS.md), and so do menu bars for apps that have
+none, which anyone can write. Those of apps with GTK and Qt come from
+[`byo-dbus`](dbus/DBUS.md#menu-bars).
+
+Whoever shows menu bars has a `menu-bar` object. As long as there is one, these apps don't show
+theirs in the window, too.
 
 ## Appearance
 

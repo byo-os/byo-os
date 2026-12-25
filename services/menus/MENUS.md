@@ -1,0 +1,59 @@
+# Menus for every app
+
+`byo-menus` adds to the [menu bar](../DESKTOP.md#menu-bars) what apps don't have themselves:
+
+- A menu with the name of the app: what its `.desktop` file offers, hiding it, and quitting
+- A menu for its windows
+- Menu bars that someone has written for apps that have none, or not the one that they want
+
+Apps with menu bars of their own don't need any of this. Those with GTK and Qt come from
+[`byo-dbus`](../dbus/DBUS.md#menu-bars).
+
+## Writing one
+
+Put a file into `~/.config/byo-os/menus`, with the name of the app, such as
+`org.gnome.TextEditor.toml`. It is used as soon as it is saved.
+
+```toml
+# Without this, it is the name of the file. `*` is anything.
+app-id = ["org.gnome.TextEditor"]
+
+# In the menu with the name of the app
+app = [{ label = "Settings", shortcut = "Ctrl+,", action = "app.preferences" }]
+
+[[menu]]
+label = "File"
+items = [
+  { label = "New tab", shortcut = "Ctrl+T" },
+  { label = "Save", shortcut = "Ctrl+S", action = "win.save" },
+  { separator = true },
+  { label = "More", items = [
+    { label = "Show the folder", command = "xdg-open ~/Documents" },
+    { label = "Close", window = "close" },
+  ] },
+]
+```
+
+An item does one of these:
+
+| Key        | What happens                                                              |
+|------------|---------------------------------------------------------------------------|
+| `command`  | A command for the shell                                                   |
+| `window`   | A message to the window, such as `close`, `minimize`, `toggle-maximize` or `fullscreen`. See [`WINDOWS.md`](../windows/WINDOWS.md) |
+| `action`   | Something that the app says it can do, as many with GTK do. It is gray while it can't, and has a check mark while it is on. `win.sort::name` is an action with a value. If the app doesn't know it, the keys are used |
+| `keys`     | These are pressed, as if someone did it                                   |
+| `shortcut` | It is shown, and pressed if there is none of the others                   |
+
+`replace = true` shows it even if the app has a menu bar of its own.
+
+Which app it is, and what it can do, is in the objects `window-info` and `app-actions`. To see
+them:
+
+```
+printf '\033_B #observe window-info,app-actions \033\\'
+```
+
+from any program that the orchestrator has started.
+
+[`menus/`](menus) has those that come with BYO/OS, for some apps of GNOME and for browsers. They
+are in `/usr/share/byo-os/menus`. One in `~/.config` counts more.

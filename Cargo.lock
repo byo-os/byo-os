@@ -2284,6 +2284,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-menus"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "notify",
+ "serde",
+ "toml 0.8.23",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-orchestrator"
 version = "0.1.0"
 dependencies = [
@@ -2352,7 +2365,9 @@ dependencies = [
  "smithay",
  "tracing",
  "tracing-subscriber",
+ "wayland-backend",
  "wayland-protocols-plasma",
+ "wayland-scanner",
  "x11rb",
 ]
 

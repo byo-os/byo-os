@@ -1,0 +1,55 @@
+# GNOME apps have no menu bar, but keys for most of what they do.
+app-id = ["org.gnome.Evince", "evince"]
+app = [
+  { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
+]
+
+[[menu]]
+label = "File"
+items = [
+  { label = "Open…", shortcut = "Ctrl+O" },
+  { label = "Open a copy", shortcut = "Ctrl+N" },
+  { label = "Save as…", shortcut = "Ctrl+S" },
+  { separator = true },
+  { label = "Print…", shortcut = "Ctrl+P" },
+  { separator = true },
+  { label = "Close", shortcut = "Ctrl+W" },
+]
+
+[[menu]]
+label = "Edit"
+items = [
+  { label = "Copy", shortcut = "Ctrl+C" },
+  { label = "Select all", shortcut = "Ctrl+A" },
+  { separator = true },
+  { label = "Find…", shortcut = "Ctrl+F" },
+  { label = "Find next", shortcut = "Ctrl+G" },
+  { label = "Find previous", shortcut = "Ctrl+Shift+G" },
+]
+
+[[menu]]
+label = "View"
+items = [
+  { label = "Zoom in", shortcut = "Ctrl++" },
+  { label = "Zoom out", shortcut = "Ctrl+-" },
+  { label = "Normal size", shortcut = "Ctrl+0" },
+  { separator = true },
+  { label = "Rotate left", shortcut = "Ctrl+Left" },
+  { label = "Rotate right", shortcut = "Ctrl+Right" },
+  { separator = true },
+  { label = "Side pane", shortcut = "F9" },
+  { label = "Presentation", shortcut = "F5" },
+  { label = "Full screen", shortcut = "F11" },
+  { label = "Reload", shortcut = "Ctrl+R" },
+]
+
+[[menu]]
+label = "Go"
+items = [
+  { label = "Previous page", shortcut = "Ctrl+PageUp" },
+  { label = "Next page", shortcut = "Ctrl+PageDown" },
+  { label = "First page", shortcut = "Ctrl+Home" },
+  { label = "Last page", shortcut = "Ctrl+End" },
+  { separator = true },
+  { label = "Go to page…", shortcut = "Ctrl+L" },
+]

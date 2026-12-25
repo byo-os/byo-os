@@ -1,0 +1,25 @@
+# GNOME apps have no menu bar, but keys for most of what they do.
+app-id = ["org.gnome.Calculator"]
+app = [
+  { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
+]
+
+[[menu]]
+label = "Edit"
+items = [
+  { label = "Undo", shortcut = "Ctrl+Z" },
+  { label = "Redo", shortcut = "Ctrl+Shift+Z" },
+  { separator = true },
+  { label = "Copy", shortcut = "Ctrl+C" },
+  { label = "Paste", shortcut = "Ctrl+V" },
+]
+
+[[menu]]
+label = "Mode"
+items = [
+  { label = "Basic", shortcut = "Alt+B" },
+  { label = "Advanced", shortcut = "Alt+A" },
+  { label = "Financial", shortcut = "Alt+F" },
+  { label = "Programming", shortcut = "Alt+P" },
+  { label = "Keyboard", shortcut = "Alt+K" },
+]

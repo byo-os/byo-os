@@ -1,0 +1,61 @@
+# GNOME apps have no menu bar, but keys for most of what they do.
+app-id = ["org.gnome.Nautilus"]
+app = [
+  { label = "Preferences", shortcut = "Ctrl+,", action = "app.preferences" },
+  { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
+]
+
+[[menu]]
+label = "File"
+items = [
+  { label = "New window", shortcut = "Ctrl+N" },
+  { label = "New tab", shortcut = "Ctrl+T" },
+  { label = "New folder…", shortcut = "Ctrl+Shift+N" },
+  { separator = true },
+  { label = "Rename…", shortcut = "F2" },
+  { label = "Move to trash", shortcut = "Delete" },
+  { label = "Properties", shortcut = "Alt+Enter" },
+  { separator = true },
+  { label = "Close tab", shortcut = "Ctrl+W" },
+]
+
+[[menu]]
+label = "Edit"
+items = [
+  { label = "Undo", shortcut = "Ctrl+Z" },
+  { label = "Redo", shortcut = "Ctrl+Shift+Z" },
+  { separator = true },
+  { label = "Cut", shortcut = "Ctrl+X" },
+  { label = "Copy", shortcut = "Ctrl+C" },
+  { label = "Paste", shortcut = "Ctrl+V" },
+  { separator = true },
+  { label = "Select all", shortcut = "Ctrl+A" },
+  { separator = true },
+  { label = "Search", shortcut = "Ctrl+F" },
+]
+
+[[menu]]
+label = "View"
+items = [
+  { label = "List", shortcut = "Ctrl+1" },
+  { label = "Grid", shortcut = "Ctrl+2" },
+  { separator = true },
+  { label = "Zoom in", shortcut = "Ctrl++" },
+  { label = "Zoom out", shortcut = "Ctrl+-" },
+  { label = "Normal size", shortcut = "Ctrl+0" },
+  { separator = true },
+  { label = "Hidden files", shortcut = "Ctrl+H" },
+  { label = "Sidebar", shortcut = "F9" },
+  { label = "Reload", shortcut = "F5" },
+]
+
+[[menu]]
+label = "Go"
+items = [
+  { label = "Back", shortcut = "Alt+Left" },
+  { label = "Forward", shortcut = "Alt+Right" },
+  { label = "Up", shortcut = "Alt+Up" },
+  { label = "Home", shortcut = "Alt+Home" },
+  { separator = true },
+  { label = "Enter a location…", shortcut = "Ctrl+L" },
+]

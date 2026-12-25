@@ -136,3 +136,60 @@ fn the_power_menu() {
     let out = feed(&mut panel, "!close 0 power-menu", now);
     assert!(out.contains("-popup power-menu"), "{out}");
 }
+
+#[test]
+fn menu_bars() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    // Both an app and someone else have one.
+    feed(
+        "+window-info w:1 window=a:main app-id=org.x.A active
+         +window-info w:2 window=a:about app-id=org.x.A parent=a:main
+         +menu m:app window=a:main standard=app label=Aa { +menu-item m:quit label=Quit }
+         +menu m:window window=a:main standard=window label=Window
+         +menu m:bar window=a:main priority=-1 { +menu-item m:f label=Wrong }",
+    );
+    let out = feed(
+        "+menu a:bar window=main { +menu-item a:f label=File { +menu-item a:n label=New }
+            +menu-item a:e label=Edit }",
+    );
+    assert!(out.contains("content=File"), "{out}");
+    assert!(!out.contains("+view title-3 "), "it is as before: {out}");
+    let shown = |out: &str| {
+        let parts = out.split("content=").skip(1);
+        let words = parts.map(|p| p.split(' ').next().unwrap().to_owned());
+        words.collect::<Vec<_>>()
+    };
+    let out = feed("-window-info w:1");
+    assert!(out.contains("-view title-"), "{out}");
+    let out = feed("+window-info w:1 window=a:main app-id=org.x.A @window-info w:2 active");
+    assert_eq!(
+        shown(&out),
+        ["Aa", "File", "Edit", "Window"],
+        "a dialog has the same"
+    );
+
+    let title = |out: &str, label: &str| {
+        let at = out.find(&format!("content={label} ")).unwrap();
+        let start = out[..at].rfind("+view title-").unwrap() + "+view title-".len();
+        out[start..].split(' ').next().unwrap().to_owned()
+    };
+    let (file, edit) = (title(&out, "File"), title(&out, "Edit"));
+    let out = feed(&format!("!pointerdown 0 title-{file} button=0 seat=c:s"));
+    let popup = format!("+popup drop-{file} menu=a:f at=title-{file} bar=\"title-");
+    assert!(out.contains(&popup) && out.contains("seat=c:s"), "{out}");
+    let out = feed(&format!("!switch 0 drop-{file} to=p:title-{edit}"));
+    assert!(
+        out.contains(&format!("-popup drop-{file} +popup drop-{edit}")),
+        "{out}"
+    );
+    // The old one says goodbye.
+    let out = feed(&format!("!close 0 drop-{file}"));
+    assert!(!out.contains("-popup"), "{out}");
+    let out = feed(&format!("!close 1 drop-{edit}"));
+    assert!(out.contains(&format!("-popup drop-{edit}")), "{out}");
+    let out = feed("!activate 0 menu-key");
+    assert!(out.contains("+popup drop-"), "{out}");
+    let out = feed("@window-info w:2 ~active");
+    assert!(out.contains("-popup drop-"), "{out}");
+}

@@ -52,6 +52,12 @@ command = "byo-dbus"
 name = "popups"
 command = "byo-popups"
 
+# What is in the menu bar for apps that have none
+[[process]]
+name = "menus"
+command = "byo-menus"
+can-start = true
+
 # Which apps are installed. It starts them.
 [[process]]
 name = "apps"

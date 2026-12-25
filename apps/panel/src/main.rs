@@ -2,6 +2,7 @@
 //! notifications below it. It is an ordinary client that observes the objects of
 //! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
 
+mod bar;
 mod draw;
 
 use std::collections::HashMap;
@@ -25,7 +26,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 7] = [
+const OBSERVED: [&str; 8] = [
+    "window-info",
     "notification",
     "action",
     "tray-item",
@@ -78,6 +80,8 @@ struct Panel<W: Write> {
     menu: Option<(String, Option<String>)>,
     /// The menu that `byo-popups` shows for us
     popup: Option<String>,
+    /// The item of the menu bar whose menu is open, and for whom
+    open: Option<(String, Option<String>)>,
     /// The next sequence number of each kind of event.
     seqs: HashMap<String, u64>,
     /// The next sequence number of requests
@@ -103,6 +107,7 @@ impl<W: Write> Panel<W> {
             is_list_open: false,
             menu: None,
             popup: None,
+            open: None,
             seqs: HashMap::new(),
             requests: 0,
             scrolled: 0.0,
@@ -130,6 +135,9 @@ impl<W: Write> Panel<W> {
                 &[Prop::val("top", draw::HEIGHT.to_string())],
             )?;
             em.upsert("appearance", "look", &[Prop::val("color-scheme", scheme)])?;
+            // Apps don't have to show theirs themselves then.
+            em.upsert("menu-bar", "menus", &[])?;
+            em.upsert("shortcut", "menu-key", &[Prop::val("keys", "Meta+F10")])?;
             em.raw(draw::FRAME.as_bytes())
         });
     }
@@ -215,6 +223,12 @@ impl<W: Write> Panel<W> {
         self.numbers.retain(|id, _| tree.get(id).is_some());
         self.popups.retain(|id, _| tree.get(id).is_some());
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
+        if let Some((id, _)) = &self.open
+            && !bar::titles(tree).iter().any(|t| t.id == *id)
+        {
+            self.open_title(None, None);
+        }
+        let tree = &self.tree;
         self.is_list_open &= !tree.objects_of_type("notification").is_empty();
     }
 
@@ -235,7 +249,30 @@ impl<W: Write> Panel<W> {
             self.is_list_open = false;
             return;
         }
+        if let Some(at) = view.strip_prefix("title-") {
+            if kind == "pointerdown" && button == "0" {
+                let title = self.object_of(&format!("title-{at}"));
+                self.open_title(title, seat);
+            }
+            return;
+        }
+        if view.starts_with("drop-") {
+            // One that has been replaced may still say something.
+            let is_it = self.object_of(view) == self.open.as_ref().map(|(id, _)| id.clone());
+            if is_it && kind == "close" {
+                self.open_title(None, None);
+            } else if is_it && kind == "switch" {
+                let to = prop(props, "to").unwrap_or_default();
+                let title = self.object_of(to.rsplit(':').next().unwrap_or(to));
+                self.open_title(title, seat);
+            }
+            return;
+        }
         match (kind, view) {
+            ("activate", "menu-key") => {
+                let first = bar::titles(&self.tree).first().map(|t| t.id.clone());
+                return self.open_title(first, seat);
+            }
             ("close", "menu") => return self.close_menu(seat),
             ("close", "power-menu") => {
                 return self.batch(|em| em.destroy("popup", "power-menu"));
@@ -355,6 +392,33 @@ impl<W: Write> Panel<W> {
         if let Some((id, _)) = self.menu.take() {
             self.tell("close-menu", &id, seat, &[]);
         }
+    }
+
+    /// Open one of the menus in the bar, instead of the one that is open.
+    fn open_title(&mut self, id: Option<String>, seat: Option<&str>) {
+        let old = self.open.take();
+        let number = |id: &String| self.numbers.get(id).copied();
+        let gone = old.and_then(|(id, _)| number(&id));
+        let titles = bar::titles(&self.tree);
+        let new = id.and_then(|id| Some((number(&id)?, id)));
+        let all: Vec<_> = titles.iter().filter_map(|t| number(&t.id)).collect();
+        let all: Vec<_> = all.iter().map(|n| format!("title-{n}")).collect();
+        self.batch(|em| {
+            if let Some(gone) = gone {
+                em.destroy("popup", &format!("drop-{gone}"))?;
+            }
+            if let Some((number, id)) = &new {
+                let mut props = vec![
+                    Prop::val("menu", id.clone()),
+                    Prop::val("at", format!("title-{number}")),
+                    Prop::val("bar", all.join(" ")),
+                ];
+                props.extend(seat.map(|s| Prop::val("seat", s)));
+                em.upsert("popup", &format!("drop-{number}"), &props)?;
+            }
+            Ok(())
+        });
+        self.open = new.map(|(_, id)| (id, seat.map(str::to_owned)));
     }
 
     /// Have the menu shown once it is there, for as long as it is.
