@@ -400,3 +400,50 @@ async fn unclaim_stops_expansion() {
         "expected +button app:save label=Save, got: {s}"
     );
 }
+
+/// A daemon learns which of its own controls another one is in.
+#[tokio::test]
+async fn items_know_their_list() {
+    let mut router = Router::new();
+    let (controls, mut controls_rx) = mock_process(1, "controls");
+    let (app, _app_rx) = mock_process(2, "app");
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#claim list,item").await;
+    let batch = "+list l { +item a ::_ { +item b in=x } +view v { +item c } }";
+    send_byo(&mut router, pid(2), batch).await;
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 0 app:l kind=list"
+    );
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 1 app:a kind=item in=app:l"
+    );
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 2 app:b kind=item in=app:l"
+    );
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 3 app:c kind=item"
+    );
+    for seq in 0..4 {
+        send_byo(
+            &mut router,
+            pid(1),
+            &format!(".expand {seq} {{ +view e{seq} {{ ::_ {{}} }} }}"),
+        )
+        .await;
+    }
+    while controls_rx.try_recv().is_ok() {}
+    send_byo(&mut router, pid(2), "@item b x=1 @list l { +item d }").await;
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 4 app:b kind=item in=app:l x=1"
+    );
+    assert_eq!(
+        recv_byo_raw(&mut controls_rx).trim(),
+        "?expand 5 app:d kind=item in=app:l"
+    );
+}

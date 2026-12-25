@@ -605,20 +605,45 @@ impl Router {
             }
         }
 
+        let containers = containers(author, &batch.commands);
         drafts
             .into_iter()
             .filter_map(|(source, draft)| {
                 let draft = draft.filter(|d| d.changed)?;
                 let daemon = *self.claims.get(&draft.kind)?;
+                let inside = self.inside(&source, daemon, &containers);
                 (daemon != from).then_some(Planned {
                     daemon,
                     source,
                     kind: draft.kind,
                     props: draft.props,
                     replaced: draft.replaced,
+                    inside,
                 })
             })
             .collect()
+    }
+
+    /// What an object is going to be in, if the daemon that renders it renders that, too.
+    fn inside(
+        &self,
+        id: &QualifiedId,
+        daemon: ProcessId,
+        containers: &HashMap<QualifiedId, (QualifiedId, String)>,
+    ) -> Option<QualifiedId> {
+        let is_its = |kind: &str| self.claims.get(kind) == Some(&daemon);
+        if let Some((outer, kind)) = containers.get(id) {
+            return is_its(kind).then(|| outer.clone());
+        }
+        let mut outer = self.state.get(id)?.parent.as_ref()?;
+        loop {
+            let object = self.state.get(outer)?;
+            match &object.kind {
+                Kind::Type(kind) => return is_its(kind).then(|| outer.clone()),
+                // A slot
+                _ => outer = object.parent.as_ref()?,
+            }
+        }
     }
 
     /// Tell a daemon that a control it renders is gone, when a new one with the
@@ -646,14 +671,16 @@ impl Router {
             kind,
             props,
             replaced,
+            inside,
         } = planned;
         let seq = self.next_expand_seq(daemon);
-        // `kind` is ours; the object's own prop of that name can't be passed on.
+        // `kind` and `in` are ours; the object's own props of that name can't be passed on.
         let mut request = vec![Prop::val("kind", kind.as_str())];
+        request.extend(inside.map(|id| Prop::val("in", id.as_str())));
         request.extend(
             map_to_props(&props)
                 .into_iter()
-                .filter(|p| p.key() != "kind"),
+                .filter(|p| !matches!(p.key(), "kind" | "in")),
         );
         self.send_to(
             daemon,
@@ -705,6 +732,7 @@ impl Router {
 
         // The expansion may contain controls itself.
         let author = self.author(from, client);
+        let containers = containers(author, &body);
         let nested: Vec<Planned> = body
             .iter()
             .filter_map(|cmd| {
@@ -724,9 +752,11 @@ impl Router {
                 });
                 let replaced =
                     current.is_some_and(|o| expand.replaced || o.kind.as_type() != Some(&**kind));
+                let inside = self.inside(&source, daemon, &containers);
                 (!same || replaced).then(|| Planned {
                     daemon,
                     source,
+                    inside,
                     kind: kind.to_string(),
                     props,
                     replaced,
@@ -988,6 +1018,7 @@ impl Router {
                 kind: kind.to_owned(),
                 props: obj.props.clone(),
                 replaced: false,
+                inside: self.inside(id, daemon, &HashMap::new()),
             };
             self.request_expansion(&mut batch, planned, 0);
         }
@@ -1987,6 +2018,37 @@ struct Planned {
     props: Props,
     /// The object takes the place of an earlier one with the same ID.
     replaced: bool,
+    /// The object that it is in, if the daemon renders that, too.
+    inside: Option<QualifiedId>,
+}
+
+/// The objects that the objects of a batch are put into, and their types.
+fn containers(author: Author, commands: &[Command]) -> HashMap<QualifiedId, (QualifiedId, String)> {
+    let mut found = HashMap::new();
+    let mut open: Vec<Option<(QualifiedId, String)>> = Vec::new();
+    let mut last = None;
+    for command in commands {
+        match command {
+            Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } => {
+                last = match id.contains(':') {
+                    true => QualifiedId::parse(id),
+                    false => author.own_id(id),
+                }
+                .map(|id| (id, kind.to_string()));
+                if let (Some((id, _)), Some(Some(outer))) = (&last, open.last()) {
+                    found.insert(id.clone(), outer.clone());
+                }
+            }
+            // What is in a slot is in the object as well.
+            Command::Push { slot: Some(_) } => open.push(open.last().cloned().flatten()),
+            Command::Push { slot: None } => open.push(last.take()),
+            Command::Pop => {
+                open.pop();
+            }
+            _ => {}
+        }
+    }
+    found
 }
 
 /// Take the next ID from a counter, skipping 0.
