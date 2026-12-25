@@ -13,6 +13,7 @@ mod handlers;
 mod input;
 mod keys;
 mod layer;
+mod lock;
 mod out;
 mod root;
 mod shm;
@@ -235,6 +236,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     })?;
 
     events.run(None, &mut state, |state| {
+        state.update_locks();
         state.flush_x11();
         if let Err(e) = state.display.flush_clients() {
             tracing::warn!("can't write to clients: {e}");

@@ -51,7 +51,7 @@ pub enum Focus {
 pub struct Person {
     pub name: String,
     pub seat: Seat<State>,
-    pointer: PointerHandle<State>,
+    pub pointer: PointerHandle<State>,
     pub keyboard: KeyboardHandle<State>,
     /// The keymap without what was learned.
     keymap: Keymap,
@@ -65,9 +65,12 @@ pub struct Person {
     pub menus: Vec<String>,
     cursor: CursorImageStatus,
     /// The window that the pointer is over.
-    hover: Option<String>,
+    pub hover: Option<String>,
+    /// The window that their pointer is locked in.
+    pub locked: Option<String>,
     buttons: Vec<u32>,
     pub last: Point<f64, Logical>,
+    pub last_on_body: Point<f64, Logical>,
     pub drag: Option<Drag>,
 }
 
@@ -144,8 +147,10 @@ impl State {
             menus: Vec::new(),
             cursor: CursorImageStatus::default_named(),
             hover: None,
+            locked: None,
             buttons: Vec::new(),
             last: Point::default(),
+            last_on_body: Point::default(),
             drag: None,
         });
         let index = self.people.len() - 1;
@@ -290,9 +295,14 @@ impl State {
             hit = self.surface_at(at);
         }
 
+        let is_locked = hit.as_ref().is_some_and(|(s, ..)| self.is_locked(who, s));
         let person = &mut self.people[who];
         let pointer = person.pointer.clone();
-        let moved = at - std::mem::replace(&mut person.last, at);
+        let mut moved = at - std::mem::replace(&mut person.last, at);
+        if number(props, "movement-x").is_some() {
+            moved = point("movement-x", "movement-y");
+        }
+        person.last_on_body = on_body;
         let over = hit.as_ref().map(|(.., id)| id.clone());
         let is_new = person.buttons.is_empty() && over.is_some() && over != person.hover;
         if is_new {
@@ -313,7 +323,9 @@ impl State {
             serial: SERIAL_COUNTER.next_serial(),
             time: millis(),
         };
-        pointer.motion(self, focus, &motion);
+        if !is_locked {
+            pointer.motion(self, focus, &motion);
+        }
         if is_new {
             self.show_cursor(who);
         }

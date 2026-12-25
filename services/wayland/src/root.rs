@@ -100,6 +100,8 @@ pub struct Root {
     pub caret: Option<Rectangle<i32, Logical>>,
     /// A menu, which a click elsewhere closes.
     pub is_menu: bool,
+    /// The app wants the pointer to stay where it is.
+    pub is_locked: bool,
     /// The window can have that until it is there: sent as messages then.
     pub wishes: Vec<&'static str>,
     pub input: Rectangle<f64, Logical>,
@@ -127,6 +129,7 @@ impl Root {
             purpose: "",
             caret: None,
             is_menu: false,
+            is_locked: false,
             wishes: Vec::new(),
             input: Rectangle::default(),
             frame_sent: Vec::new(),
@@ -358,6 +361,9 @@ impl Root {
                 input.push(Prop::flag("focusable"));
                 if self.is_focus_over() {
                     input.push(Prop::flag("focus-over"));
+                }
+                if self.is_locked {
+                    input.push(Prop::flag("pointer-lock"));
                 }
                 if !self.purpose.is_empty() {
                     input.push(Prop::val("input-purpose", self.purpose));
