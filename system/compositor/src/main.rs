@@ -25,6 +25,7 @@ mod tty;
 use std::f32::consts::FRAC_PI_6;
 
 use bevy::asset::AssetPlugin;
+use bevy::camera::Hdr;
 use bevy::core_pipeline::tonemapping::{DebandDither, Tonemapping};
 use bevy::light::GlobalAmbientLight;
 use bevy::pbr::ScreenSpaceTransmission;
@@ -32,6 +33,8 @@ use bevy::post_process::bloom::Bloom;
 use bevy::prelude::*;
 use bevy::window::{PrimaryWindow, WindowMode};
 use bevy::winit::WinitSettings;
+
+use components::LayerPlane;
 
 /// Vertical field of view for the 3D compositing camera (30°).
 /// Narrow enough for near-orthographic behavior at Z≈0, wide enough
@@ -77,27 +80,22 @@ fn main() {
         .insert_resource(plugin::WorldScale(1.0 / (LOGICAL_PPI * 39.3701)))
         .add_plugins(plugin::ByoPlugin)
         .add_systems(Startup, setup)
-        .add_systems(Update, frame_camera_3d)
+        .add_systems(Update, (frame_camera_3d, update_effects))
         .run();
 }
 
 fn setup(mut commands: Commands) {
-    // Camera2d for direct UI rendering (views without explicit layer)
-    commands.spawn(Camera2d);
-
     // Camera3d (perspective) for 3D compositing of window/layer planes.
+    // Views that aren't in a layer are drawn on top of what it sees.
     // Positioned so a plane at Z=0 maps 1:1 with logical pixels — objects
     // near Z=0 look orthographic, but layers spread in Z get natural
     // perspective foreshortening.
-    // Tonemapping::None preserves exact UI texture colors. Bloom adds
-    // glow around HDR emissive layers.
+    // Tonemapping::None preserves exact UI texture colors.
     commands.spawn((
         Camera3d::default(),
-        // Layers with `transmission-*` show what is behind them.
-        ScreenSpaceTransmission::default(),
         Tonemapping::None,
         DebandDither::Disabled,
-        Bloom::NATURAL,
+        Msaa::Off, // see `update_effects`
         Projection::from(PerspectiveProjection {
             fov: CAMERA_3D_FOV,
             near: 0.01,
@@ -105,7 +103,6 @@ fn setup(mut commands: Commands) {
             ..default()
         }),
         Camera {
-            order: 1,
             clear_color: ClearColorConfig::Custom(Color::srgb(0.1, 0.1, 0.1)),
             ..default()
         },
@@ -127,6 +124,31 @@ fn setup(mut commands: Commands) {
         brightness: 100.0,
         ..default()
     });
+}
+
+/// Bloom makes HDR emissive layers glow, those with `transmission-*` show what is behind
+/// them, and tilted ones have smooth edges. All of that is slow, so it is only done while
+/// there are any.
+fn update_effects(
+    mut commands: Commands,
+    planes: Query<(), With<LayerPlane>>,
+    cameras: Query<(Entity, Has<Bloom>), With<Camera3d>>,
+) {
+    let has_planes = !planes.is_empty();
+    for (camera, has_effects) in &cameras {
+        let mut camera = commands.entity(camera);
+        match (has_planes, has_effects) {
+            (true, false) => {
+                let effects = (Bloom::NATURAL, ScreenSpaceTransmission::default());
+                camera.insert((effects, Msaa::default()));
+            }
+            (false, true) => {
+                camera.remove::<(Bloom, Hdr, ScreenSpaceTransmission)>();
+                camera.insert(Msaa::Off);
+            }
+            _ => {}
+        }
+    }
 }
 
 /// Positions Camera3d so a plane at Z=0 maps 1:1 with logical pixels.
