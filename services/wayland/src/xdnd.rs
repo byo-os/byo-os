@@ -49,6 +49,9 @@ x11rb::atom_manager! {
         XdndFinished,
         XdndActionCopy,
         INCR,
+        CLIPBOARD,
+        UTF8_STRING,
+        TEXT,
         BYO_DROP,
     }
 }

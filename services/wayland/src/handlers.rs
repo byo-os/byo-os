@@ -180,6 +180,11 @@ impl XdgShellHandler for State {
         };
         root.is_menu = true;
         let id = root.id.clone();
+        let client = popup.wl_surface().client();
+        if client.is_none_or(|c| !self.is_in_use(&c.id())) {
+            popup.send_popup_done();
+            return;
+        }
         self.people[who].menus.push(id);
         self.update_focus(who);
     }
@@ -329,6 +334,10 @@ impl KdeDecorationHandler for State {
 impl XdgActivationHandler for State {
     fn activation_state(&mut self) -> &mut XdgActivationState {
         &mut self.activation
+    }
+
+    fn token_created(&mut self, _: XdgActivationToken, data: XdgActivationTokenData) -> bool {
+        data.client_id.is_some_and(|c| self.is_in_use(&c))
     }
 
     fn request_activation(

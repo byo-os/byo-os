@@ -32,6 +32,7 @@ mod xwayland;
 
 use std::io::{self, Read};
 use std::os::fd::AsFd;
+use std::os::unix::process::CommandExt;
 use std::process::{self, Stdio};
 
 use byo::parser::parse;
@@ -143,7 +144,9 @@ impl State {
         tracing::info!("listening on {:?}", socket.socket_name());
         let result = self
             .handle
-            .insert_source(socket, |stream, _, state| state.add_client(stream, false));
+            .insert_source(sandbox::Patient(socket), |stream, _, state| {
+                state.add_client(stream, false);
+            });
         if let Err(e) = result {
             tracing::error!("nobody can connect: {e}");
         }
@@ -165,6 +168,16 @@ impl State {
             .stdin(Stdio::null())
             .stdout(io::stderr());
         self.set_environment(&mut command);
+        if let Some(limit) = self.file_limit {
+            // Some programs can't deal with more.
+            // SAFETY: This can be called after a fork.
+            unsafe {
+                command.pre_exec(move || {
+                    libc::setrlimit(libc::RLIMIT_NOFILE, &limit);
+                    Ok(())
+                })
+            };
+        }
         match command.spawn() {
             // Don't leave a zombie.
             Ok(mut child) => drop(std::thread::spawn(move || child.wait())),
@@ -184,7 +197,7 @@ impl State {
         let mut command = process::Command::new("dbus-update-activation-environment");
         command.arg("--systemd").args(names);
         self.set_environment(&mut command);
-        if self.x11.display.is_some() {
+        if self.x11.display().is_some() {
             command.arg("DISPLAY");
         }
         command.stdin(Stdio::null()).stdout(io::stderr());
@@ -201,7 +214,7 @@ impl State {
             .env_remove("WAYLAND_SOCKET")
             .env("XDG_SESSION_TYPE", "wayland")
             .env("XDG_CURRENT_DESKTOP", "BYO");
-        match self.x11.display.filter(|_| self.x11.wm.is_some()) {
+        match self.x11.display() {
             Some(display) => command.env("DISPLAY", format!(":{display}")),
             None => command.env_remove("DISPLAY"),
         };
@@ -216,6 +229,25 @@ impl Handler for State {
         match commands {
             Ok(commands) => commands.into_iter().for_each(|c| self.command(c)),
             Err(e) => tracing::warn!("can't parse: {e}"),
+        }
+    }
+}
+
+/// Every picture of every app is an open file. Returns how many there could be before.
+fn allow_many_files() -> io::Result<libc::rlimit> {
+    // SAFETY: It gets the right kind of data.
+    unsafe {
+        let mut limit: libc::rlimit = std::mem::zeroed();
+        if libc::getrlimit(libc::RLIMIT_NOFILE, &mut limit) != 0 {
+            return Err(io::Error::last_os_error());
+        }
+        let more = libc::rlimit {
+            rlim_cur: limit.rlim_max,
+            ..limit
+        };
+        match libc::setrlimit(libc::RLIMIT_NOFILE, &more) {
+            0 => Ok(limit),
+            _ => Err(io::Error::last_os_error()),
         }
     }
 }
@@ -253,6 +285,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     state.listener = Some(ListeningSocketSource::with_name(&socket)?);
     state.x11.display = x11_display.transpose()?;
     state.program = program;
+    state.file_limit = allow_many_files()
+        .inspect_err(|e| tracing::warn!("can't have more files open: {e}"))
+        .ok();
     state.ask_for_formats();
 
     let source = Generic::new(display, Interest::READ, Mode::Level);
@@ -279,6 +314,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     })?;
 
     events.run(None, &mut state, |state| {
+        state.update_repeats();
         state.update_locks();
         state.update_taskbars();
         state.update_x11_sizes();

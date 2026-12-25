@@ -50,6 +50,8 @@ struct Offer {
     kinds: Vec<String>,
     /// The object that tells others about it, if it isn't theirs.
     id: String,
+    /// To tell it from what was there before.
+    number: u32,
 }
 
 #[derive(Default)]
@@ -111,13 +113,12 @@ impl State {
         let old = self.clipboards.offers.iter().position(is_it);
         let old = old.map(|index| self.clipboards.offers.remove(index));
         let old = old.filter(|o| !matches!(o.owner, Owner::Other(_)));
+        self.clipboards.next += 1;
+        let number = self.clipboards.next;
         let offer = new.map(|(owner, kinds)| {
             let id = match &owner {
                 Owner::Other(id) => id.clone(),
-                _ => {
-                    self.clipboards.next += 1;
-                    format!("c{}", self.clipboards.next)
-                }
+                _ => format!("c{number}"),
             };
             Offer {
                 person,
@@ -125,6 +126,7 @@ impl State {
                 owner,
                 kinds,
                 id,
+                number,
             }
         });
         let name = self.people[person].name.clone();
@@ -151,8 +153,8 @@ impl State {
         if owner != Some(Owner::Wayland) {
             let (display, seat) = (self.display.clone(), self.people[person].seat.clone());
             match (kinds.clone(), is_primary) {
-                (Some(kinds), false) => set_data_device_selection(&display, &seat, kinds, ()),
-                (Some(kinds), true) => set_primary_selection(&display, &seat, kinds, ()),
+                (Some(kinds), false) => set_data_device_selection(&display, &seat, kinds, number),
+                (Some(kinds), true) => set_primary_selection(&display, &seat, kinds, number),
                 (None, false) => clear_data_device_selection(&display, &seat),
                 (None, true) => clear_primary_selection(&display, &seat),
             }
@@ -163,7 +165,7 @@ impl State {
     }
 
     fn tell_x11(&mut self, is_primary: bool, kinds: Option<Vec<String>>) {
-        let Some(wm) = &mut self.x11.wm else {
+        let Some(wm) = self.x11.wm() else {
             return;
         };
         let target = match is_primary {
@@ -238,12 +240,10 @@ impl State {
             Owner::Wayland => {
                 request_data_device_client_selection(&seat, kind, fd).map_err(Into::into)
             }
-            Owner::X11 => {
-                let handle = self.handle.clone();
-                let wm = self.x11.wm.as_mut();
-                wm.map_or(Ok(()), |wm| wm.send_selection(target, kind, fd, handle))
-                    .map_err(Into::into)
-            }
+            Owner::X11 => match &mut self.x11.xdnd {
+                Some(x11) => x11.paste(is_primary, &kind, fd).map_err(Into::into),
+                None => Ok(()),
+            },
             Owner::Other(id) => {
                 let seq = self.out.next("paste");
                 let props = [Prop::val("type", kind)];
@@ -317,7 +317,8 @@ impl State {
 }
 
 impl SelectionHandler for State {
-    type SelectionUserData = ();
+    /// The number of the offer. Clients can keep an old one.
+    type SelectionUserData = u32;
 
     fn new_selection(
         &mut self,
@@ -339,9 +340,12 @@ impl SelectionHandler for State {
         kind: String,
         fd: OwnedFd,
         seat: Seat<Self>,
-        _: &(),
+        number: &u32,
     ) {
-        if let Some(person) = self.people.iter().position(|p| p.seat == seat) {
+        let person = self.people.iter().position(|p| p.seat == seat);
+        let is_primary = target == SelectionTarget::Primary;
+        let is_now = |p: &usize| (self.offer(*p, is_primary)).is_some_and(|o| o.number == *number);
+        if let Some(person) = person.filter(is_now) {
             self.read_clipboard(person, target, kind, fd);
         }
     }

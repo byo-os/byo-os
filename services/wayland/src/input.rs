@@ -4,12 +4,14 @@
 //! them it is about is found out here.
 
 use std::borrow::Cow;
+use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo::protocol::EventKind;
 use smithay::backend::input::{Axis, AxisSource, ButtonState, KeyState};
 use smithay::input::Seat;
+use smithay::input::SeatHandler as _;
 use smithay::input::keyboard::{
     FilterResult, KeyboardHandle, KeyboardTarget, Keycode, KeysymHandle, ModifiersState,
     xkb::{self, Keymap},
@@ -18,8 +20,9 @@ use smithay::input::pointer::{
     AxisFrame, ButtonEvent, CursorImageAttributes, CursorImageStatus, MotionEvent, PointerHandle,
     RelativeMotionEvent,
 };
+use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
 use smithay::reexports::wayland_server::Resource;
-use smithay::reexports::wayland_server::backend::ObjectId;
+use smithay::reexports::wayland_server::backend::{ClientId, ObjectId};
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{IsAlive, Logical, Point, SERIAL_COUNTER, Serial};
 use smithay::wayland::compositor::with_states;
@@ -49,6 +52,9 @@ const WHEEL_STEP: f64 = 20.0;
 /// The same, as clients expect it.
 const CLIENT_WHEEL_STEP: f64 = 15.0;
 
+/// How long apps have to find out what a key means, before that changes.
+const TYPING: Duration = Duration::from_millis(50);
+
 /// What has the keyboard.
 #[derive(Debug, Clone, PartialEq)]
 pub enum Focus {
@@ -69,6 +75,8 @@ pub struct Person {
     repeat_delay: i32,
     /// The last key, and when it was pressed.
     last_key: Option<(Keycode, Instant)>,
+    /// Text that there are no keys for right now.
+    to_type: VecDeque<char>,
     /// The keymap without what was learned.
     keymap: Keymap,
     meanings: Meanings,
@@ -176,6 +184,7 @@ impl State {
             alt_gr: false,
             repeat_delay: REPEAT_DELAY,
             last_key: None,
+            to_type: VecDeque::new(),
             meanings: Meanings::new(&keymap),
             keymap,
             focus: Vec::new(),
@@ -239,7 +248,12 @@ impl State {
                 }
                 focus.retain(|f| f != id);
                 focus.push(id.to_owned());
-                self.update_focus(who);
+                let has_others_menu =
+                    (self.people[who].menus.iter()).any(|m| self.window_of(m) != id);
+                match has_others_menu {
+                    true => self.dismiss(who),
+                    false => self.update_focus(who),
+                }
                 true.into()
             }
             EventKind::Blur => {
@@ -453,6 +467,8 @@ impl State {
             // It fails if there is no Xwayland any more.
             let _ = xdnd.leave();
         }
+        // Without a place, nothing can be dropped there.
+        self.leave(who);
         let pointer = self.people[who].pointer.clone();
         pointer.unset_grab(self, SERIAL_COUNTER.next_serial(), millis());
         self.leave(who);
@@ -542,6 +558,28 @@ impl State {
 
     // -- Menus -------------------------------------------------------------------
 
+    /// The window that a menu belongs to, or the window itself.
+    fn window_of<'a>(&'a self, id: &'a str) -> &'a str {
+        let mut id = id;
+        while let Some(root) = self.roots.iter().find(|r| r.id == id && r.is_popup())
+            && let Some(parent) = &root.parent
+        {
+            id = parent;
+        }
+        id
+    }
+
+    /// Whether someone is using a client now. Others don't get to take the keyboard.
+    pub fn is_in_use(&self, client: &ClientId) -> bool {
+        self.people.iter().any(|person| {
+            let hover = person.hover.as_ref();
+            let hover = hover.and_then(|id| self.roots.iter().find(|r| r.id == *id));
+            let surfaces = [person.focused.as_ref(), hover.map(|r| &r.surface)];
+            let mut clients = surfaces.into_iter().flatten().filter_map(|s| s.client());
+            clients.any(|c| c.id() == *client)
+        })
+    }
+
     /// Close all menus of someone.
     pub fn dismiss(&mut self, who: usize) {
         for id in std::mem::take(&mut self.people[who].menus)
@@ -560,11 +598,11 @@ impl State {
         for who in 0..self.people.len() {
             let person = &mut self.people[who];
             person.menus.retain(|m| m != id);
-            if person.hover.as_deref() == Some(id) {
-                person.hover = None;
-                person.buttons.clear();
-            }
             person.focus.retain(|f| f != id);
+            if person.hover.as_deref() == Some(id) {
+                self.let_go(who);
+                self.people[who].hover = None;
+            }
             self.update_focus(who);
         }
     }
@@ -590,6 +628,9 @@ impl State {
         let is_gone = focus.is_none();
         keyboard.set_focus(self, focus, SERIAL_COUNTER.next_serial());
         if is_gone {
+            // Smithay doesn't say so then.
+            let seat = self.people[who].seat.clone();
+            self.focus_changed(&seat, None);
             // Their releases go elsewhere.
             for key in keyboard.pressed_keys() {
                 self.press(who, key, KeyState::Released);
@@ -768,6 +809,15 @@ impl State {
 
     /// Type what there may be no key for.
     fn type_text(&mut self, who: usize, text: &str) {
+        let is_typing = !self.people[who].to_type.is_empty();
+        self.people[who].to_type.extend(text.chars());
+        if !is_typing {
+            self.type_some(who);
+        }
+    }
+
+    /// Type as much as there are keys for at once.
+    fn type_some(&mut self, who: usize) {
         let mods = self.people[who].keyboard.modifier_state();
         let none = ModifiersState {
             caps_lock: false,
@@ -777,11 +827,17 @@ impl State {
         self.set_modifiers(who, none);
         let mut keys = Vec::new();
         let mut is_new = false;
-        for c in text.chars() {
-            if let Some((key, learned)) = self.people[who].meanings.key_for(c) {
-                is_new |= learned;
-                keys.push(key);
+        let person = &mut self.people[who];
+        while let Some(c) = person.to_type.front() {
+            match person.meanings.key_for(*c, &keys) {
+                Some((key, learned)) => {
+                    is_new |= learned;
+                    keys.push(key);
+                }
+                None if keys.is_empty() => {}
+                None => break,
             }
+            person.to_type.pop_front();
         }
         if is_new {
             self.update_keymap(who);
@@ -791,6 +847,20 @@ impl State {
             self.press(who, key, KeyState::Released);
         }
         self.set_modifiers(who, mods);
+        if self.people[who].to_type.is_empty() {
+            return;
+        }
+        // X11 apps only look at what a key means when they get to it. It shouldn't be
+        // something else by then.
+        let timer = Timer::from_duration(TYPING);
+        let result = self.handle.insert_source(timer, move |_, _, state| {
+            state.type_some(who);
+            TimeoutAction::Drop
+        });
+        if let Err(e) = result {
+            tracing::warn!("can't wait: {e}");
+            self.people[who].to_type.clear();
+        }
     }
 
     // -- Text --------------------------------------------------------------------
@@ -843,12 +913,12 @@ impl State {
                 }
             }
         }
-        self.update_repeats();
     }
 
     /// Clients repeat keys that are held by themselves. But an input method may want such a
     /// key after a while, so in text fields it is done here, for as long as it doesn't.
-    fn update_repeats(&mut self) {
+    /// This can't be done while the focus changes, as Smithay would wait for itself.
+    pub fn update_repeats(&mut self) {
         for who in 0..self.people.len() {
             let clients_repeat = self.text_input(who).is_none();
             let person = &mut self.people[who];
@@ -867,7 +937,6 @@ impl State {
         };
         let field = input.field.clone();
         let surface = input.surface().cloned();
-        self.update_repeats();
         let Some(surface) = surface else {
             return;
         };

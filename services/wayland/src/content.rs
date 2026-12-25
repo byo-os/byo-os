@@ -1,13 +1,15 @@
 //! What a surface shows. Each has a `buffer` and a `view` of the same number.
 
-use std::cell::RefCell;
+use std::cell::{Cell, RefCell};
 use std::io::{self, Write};
+use std::rc::Rc;
 use std::sync::atomic::{AtomicU32, Ordering};
 
 use byo::Prop;
 use byo::emitter::Emitter;
 use smithay::backend::allocator::Buffer;
 use smithay::backend::allocator::dmabuf::Dmabuf;
+use smithay::reexports::calloop::RegistrationToken;
 use smithay::reexports::wayland_server::Resource;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
@@ -116,6 +118,8 @@ pub struct Content {
     /// Whether the client wants a frame around it, which it can say before it is a window.
     pub is_framed: bool,
     pub callbacks: Callbacks,
+    /// What tells us that the GPU is done, and whether it has. It may never be.
+    waiting: Vec<(RegistrationToken, Rc<Cell<bool>>)>,
 }
 
 impl Content {
@@ -136,6 +140,7 @@ impl Content {
             alpha: 1.0,
             is_framed: false,
             callbacks: Callbacks::default(),
+            waiting: Vec::new(),
         }
     }
 
@@ -147,6 +152,17 @@ impl Content {
 
     pub fn of<T>(surface: &WlSurface, f: impl FnOnce(&mut Content) -> T) -> T {
         with_states(surface, |states| Self::with(states, f))
+    }
+
+    pub fn waits_for_gpu(&mut self, token: RegistrationToken, is_done: Rc<Cell<bool>>) {
+        self.waiting.retain(|(_, is_done)| !is_done.get());
+        self.waiting.push((token, is_done));
+    }
+
+    /// What isn't needed any more, as the surface is gone.
+    pub fn stop_waiting(&mut self) -> Vec<RegistrationToken> {
+        let waiting = self.waiting.drain(..).filter(|(_, is_done)| !is_done.get());
+        waiting.map(|(token, _)| token).collect()
     }
 
     pub fn has_buffer(&self) -> bool {
@@ -318,8 +334,10 @@ impl Content {
 
     /// The buffer isn't needed any more.
     pub fn hide<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
-        let frame = self.frame;
-        self.release(frame);
+        // If it is shown again, that is needed.
+        let is_kept = matches!(&self.attached, Some(a) if !matches!(a.pixels, Pixels::Solid(_)));
+        self.release(self.frame - u64::from(is_kept));
+        self.is_new = is_kept;
         match std::mem::take(&mut self.is_shown) {
             true => em.destroy("buffer", &self.buffer_id()),
             false => Ok(()),
@@ -369,8 +387,16 @@ impl Content {
         if !matches!(attached.pixels, Pixels::Shm(_)) || width.max(height) > MAX_CURSOR {
             return None;
         }
-        let (x, y) = (hotspot.0 * self.scale, hotspot.1 * self.scale);
-        let (x, y) = (x.clamp(0, width - 1), y.clamp(0, height - 1));
+        // From units to pixels.
+        let shown = Rectangle::from_size((width as f64, height as f64).into());
+        let shown = self.source.unwrap_or(shown);
+        let pixel = |v: i32, size: f64, start: f64, length: f64, most: i32| {
+            let pixel = start + v as f64 * length / size.max(1.0);
+            (pixel.round() as i32).clamp(0, most - 1)
+        };
+        let (loc, size) = (shown.loc, shown.size);
+        let x = pixel(hotspot.0, self.size.w, loc.x, size.w, width);
+        let y = pixel(hotspot.1, self.size.h, loc.y, size.h, height);
         Some(format!("$buf({}) {x} {y}", self.buffer_id()))
     }
 }

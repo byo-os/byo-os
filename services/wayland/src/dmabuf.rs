@@ -4,7 +4,9 @@
 //! compositor, so it is asked first. Clients that connected before that wouldn't find out
 //! about it, so nobody can connect until there is an answer.
 
+use std::cell::Cell;
 use std::os::fd::{AsRawFd, BorrowedFd, OwnedFd};
+use std::rc::Rc;
 
 use byo::Prop;
 use smithay::backend::allocator::dmabuf::Dmabuf;
@@ -224,12 +226,16 @@ impl State {
             };
             if let Some(Ok((blocker, source))) = acquire.map(|a| a.generate_blocker()) {
                 let ready = ready.clone();
+                let is_done = Rc::new(Cell::new(false));
+                let done = is_done.clone();
                 let waiting = handle.insert_source(source, move |_, _, state| {
+                    done.set(true);
                     ready(state);
                     Ok(())
                 });
-                if waiting.is_ok() {
+                if let Ok(token) = waiting {
                     add_blocker(surface, blocker);
+                    Content::of(surface, |c| c.waits_for_gpu(token, is_done));
                 }
                 return;
             }

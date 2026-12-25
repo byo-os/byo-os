@@ -114,6 +114,8 @@ pub struct State {
     pub listener: Option<ListeningSocketSource>,
     /// What to start when everything is ready.
     pub program: Vec<String>,
+    /// How many files programs may have open.
+    pub file_limit: Option<libc::rlimit>,
     pub clipboards: Clipboards,
     pub taskbars: Taskbars,
     pub captures: Captures,
@@ -195,6 +197,7 @@ impl State {
             socket: String::new(),
             listener: None,
             program: Vec::new(),
+            file_limit: None,
             clipboards: Clipboards::default(),
             taskbars: Taskbars::new(&display),
             captures: Captures::default(),
@@ -230,7 +233,8 @@ impl State {
         let pixels = self.screen.upscale(self.scale).to_i32_round();
         let mode = output::Mode {
             size: (pixels.w, pixels.h).into(),
-            refresh: 60_000,
+            // In thousandths of a hertz.
+            refresh: (1e12 / self.refresh.as_nanos().max(1) as f64).round() as i32,
         };
         for old in self.output.modes() {
             if old != mode {
@@ -295,16 +299,16 @@ impl State {
     /// It isn't on the screen any more.
     fn unmap(&mut self, root: &mut Root) {
         root.is_mapped = false;
+        let view = Content::of(&root.surface, |c| c.view_id());
+        self.finish(|id| id == view);
+        root.surfaces
+            .iter()
+            .for_each(|p| self.output.leave(&p.surface));
         if !root.was_sent() {
             return;
         }
         self.out.batch(|em| em.destroy(root.kind(), &root.id));
         root.forget();
-        self.finish(|id| {
-            root.surfaces
-                .iter()
-                .any(|p| Content::of(&p.surface, |c| c.view_id()) == id)
-        });
     }
 
     /// The position of a window or popup on the screen.
@@ -427,10 +431,10 @@ impl State {
             return;
         }
         let is_new = !was_mapped;
-        if is_new {
-            let surfaces = root.surfaces.iter().map(|p| &p.surface);
-            surfaces.for_each(|s| self.output.enter(s));
-        }
+        // It ignores those that it knows.
+        let surfaces = root.surfaces.iter().map(|p| &p.surface);
+        surfaces.for_each(|s| self.output.enter(s));
+        gone.iter().for_each(|s| self.output.leave(s));
         let view = Content::of(&root.surface, |c| c.view_id());
         for waiting in &callbacks.barriers {
             self.signal_later(waiting);
@@ -491,13 +495,17 @@ impl State {
             return;
         };
         let id = root.id.clone();
-        if root.surface == *surface {
+        let is_main = root.surface == *surface;
+        let is_hidden = is_main && root.is_mapped && !Content::of(surface, |c| c.has_buffer());
+        let is_layer = matches!(root.role, Role::Layer(_));
+        if is_main {
             match &root.role {
+                // To be shown again, it has to be configured again.
+                Role::Toplevel(toplevel) if is_hidden => toplevel.reset_initial_configure_sent(),
+                Role::Popup(popup) if is_hidden => popup.reset_initial_configure_sent(),
+                Role::Layer(_) if is_hidden => crate::layer::reset(surface),
                 Role::Toplevel(toplevel) => {
-                    let has_buffer = Content::of(surface, |c| c.has_buffer());
-                    if root.is_mapped && !has_buffer {
-                        toplevel.reset_initial_configure_sent();
-                    } else if !toplevel.is_initial_configure_sent() {
+                    if !toplevel.is_initial_configure_sent() {
                         toplevel.with_pending_state(|s| s.bounds = Some(screen));
                         toplevel.send_configure();
                     }
@@ -512,6 +520,10 @@ impl State {
             }
         }
         self.refresh(&id);
+        if is_hidden && is_layer {
+            // It doesn't need its space any more.
+            self.arrange_layers(None);
+        }
     }
 
     pub fn surface_destroyed(&mut self, surface: &WlSurface) {
@@ -533,6 +545,9 @@ impl State {
             }
             Content::of(surface, |c| c.hide(em))
         });
+        for token in Content::of(surface, Content::stop_waiting) {
+            self.handle.remove(token);
+        }
         // The compositor may be looking at the last picture right now.
         let surface = surface.clone();
         self.later(move |_| Content::of(&surface, Content::let_go));
@@ -578,6 +593,11 @@ impl State {
         let Some(time) = number(props, "time") else {
             // There is no compositor right now, or it doesn't have the object yet.
             self.later(move |state| {
+                let is_it = |r: &Root| Content::of(&r.surface, |c| c.view_id()) == view;
+                if !state.roots.iter().any(|r| r.is_mapped && is_it(r)) {
+                    state.finish_soon(callbacks);
+                    return;
+                }
                 let seq = state.out.next("frame");
                 state
                     .out
@@ -588,7 +608,11 @@ impl State {
         };
         let refresh = match number(props, "refresh") {
             Some(us) => {
+                let old = self.refresh.as_secs_f64();
                 self.refresh = Duration::from_micros(us as u64);
+                if (self.refresh.as_secs_f64() / old - 1.0).abs() > 0.01 {
+                    self.set_output();
+                }
                 Refresh::fixed(self.refresh)
             }
             None => Refresh::Unknown,

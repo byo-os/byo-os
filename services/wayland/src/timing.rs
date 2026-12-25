@@ -4,6 +4,7 @@
 use std::time::Duration;
 
 use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
+use smithay::reexports::rustix::fs::Timespec;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::reexports::wayland_server::{Client, Resource};
 use smithay::utils::{Monotonic, Time};
@@ -81,7 +82,12 @@ impl State {
                 return;
             };
             // It is seen at the end of the frame that comes after it.
-            let time = Duration::from(Time::<Monotonic>::from(time));
+            // Clients can say anything.
+            let time = Timespec::from(Time::<Monotonic>::from(time));
+            let Ok(nanos @ 0..1_000_000_000) = u32::try_from(time.tv_nsec) else {
+                return;
+            };
+            let time = Duration::new(time.tv_sec.max(0) as u64, nanos);
             let delay = time.saturating_sub(now() + state.refresh);
             if delay.is_zero() {
                 return;

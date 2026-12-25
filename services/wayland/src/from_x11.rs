@@ -7,6 +7,7 @@
 
 use std::collections::VecDeque;
 use std::os::fd::OwnedFd;
+use std::time::{Duration, Instant};
 
 use smithay::reexports::wayland_server::protocol::wl_data_device::WlDataDevice;
 use smithay::reexports::wayland_server::protocol::wl_data_device_manager::DndAction;
@@ -51,12 +52,19 @@ struct Over {
 
 /// Something that a Wayland app wants to have.
 pub struct Wanted {
+    /// Where it is: what is being dragged, or a clipboard.
+    selection: u32,
     kind: u32,
     file: OwnedFd,
     data: Vec<u8>,
     /// It is too large to come at once.
     is_in_parts: bool,
+    /// When something came the last time.
+    since: Instant,
 }
+
+/// An app that doesn't answer shouldn't keep others from it.
+const PATIENCE: Duration = Duration::from_secs(5);
 
 pub type Queue = VecDeque<Wanted>;
 
@@ -285,14 +293,39 @@ impl Xdnd {
         let mut devices = incoming.over.iter().flat_map(|o| &o.devices);
         let kind = best_kind(&incoming.kinds, kind).filter(|_| devices.any(|(_, o)| o == offer));
         let atom = incoming.types.iter().find(|(_, n)| Some(&**n) == kind);
-        let Some((kind, _)) = atom else {
-            return Ok(());
+        match atom {
+            Some((kind, _)) => self.want(self.atoms.XdndSelection, *kind, file),
+            None => Ok(()),
+        }
+    }
+
+    /// Write what is in a clipboard to a file.
+    pub fn paste(&mut self, is_primary: bool, kind: &str, file: OwnedFd) -> Result {
+        let selection = match is_primary {
+            true => AtomEnum::PRIMARY.into(),
+            false => self.atoms.CLIPBOARD,
         };
+        let kind = match kind {
+            // This is how Smithay calls them.
+            "text/plain;charset=utf-8" => self.atoms.UTF8_STRING,
+            "text/plain" => self.atoms.TEXT,
+            kind => {
+                let atom = self.x11.intern_atom(false, kind.as_bytes())?;
+                atom.reply()?.atom
+            }
+        };
+        self.want(selection, kind, file)
+    }
+
+    fn want(&mut self, selection: u32, kind: u32, file: OwnedFd) -> Result {
+        (self.wanted).pop_front_if(|w| w.since.elapsed() > PATIENCE);
         self.wanted.push_back(Wanted {
-            kind: *kind,
+            selection,
+            kind,
             file,
             data: Vec::new(),
             is_in_parts: false,
+            since: Instant::now(),
         });
         if self.wanted.len() == 1 {
             self.ask()?;
@@ -302,11 +335,16 @@ impl Xdnd {
 
     /// Ask for the first one that is wanted. The others have to wait, as they may be the same.
     fn ask(&mut self) -> Result {
-        if let Some(wanted) = self.wanted.front() {
-            let (selection, place) = (self.atoms.XdndSelection, self.atoms.BYO_DROP);
+        if let Some(wanted) = self.wanted.front_mut() {
+            wanted.since = Instant::now();
+            let (selection, place) = (wanted.selection, self.atoms.BYO_DROP);
+            let time = match selection == self.atoms.XdndSelection {
+                true => self.time,
+                false => 0,
+            };
             self.x11.delete_property(self.window, place)?;
             self.x11
-                .convert_selection(self.window, selection, wanted.kind, place, self.time)?;
+                .convert_selection(self.window, selection, wanted.kind, place, time)?;
             self.x11.flush()?;
         }
         Ok(())
@@ -321,8 +359,8 @@ impl Xdnd {
 
     /// The X11 app has answered.
     pub fn got(&mut self, event: SelectionNotifyEvent) -> Result {
-        let is_ours = event.selection == self.atoms.XdndSelection;
-        if !is_ours || self.wanted.front().is_none_or(|w| w.kind != event.target) {
+        let is_it = |w: &Wanted| w.kind == event.target && w.selection == event.selection;
+        if !self.wanted.front().is_some_and(is_it) {
             return Ok(());
         }
         if event.property == 0 {
@@ -351,6 +389,7 @@ impl Xdnd {
         let is_last = data.is_empty();
         if let Some(wanted) = self.wanted.front_mut() {
             wanted.data.extend(data);
+            wanted.since = Instant::now();
             if is_last || wanted.data.len() > MAX_SIZE {
                 return self.next();
             }

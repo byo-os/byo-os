@@ -29,13 +29,32 @@ pub fn order(layer: Layer) -> &'static str {
 }
 
 fn state_of(surface: &WlSurface) -> LayerSurfaceCachedState {
-    with_states(surface, |states| {
+    let mut state = with_states(surface, |states| {
         *states
             .cached_state
             .get::<LayerSurfaceCachedState>()
             .current()
-    })
+    });
+    // Clients can say anything.
+    let limit = |v: &mut i32| *v = (*v).clamp(-MOST, MOST);
+    let margin = &mut state.margin;
+    let numbers = [
+        &mut margin.left,
+        &mut margin.top,
+        &mut margin.right,
+        &mut margin.bottom,
+        &mut state.size.w,
+        &mut state.size.h,
+    ];
+    numbers.into_iter().for_each(limit);
+    if let ExclusiveZone::Exclusive(size) = &mut state.exclusive_zone {
+        *size = (*size).min(MOST as u32);
+    }
+    state
 }
+
+/// No screen is that large.
+const MOST: i32 = 1 << 20;
 
 pub fn layer_of(surface: &WlSurface) -> Layer {
     state_of(surface).layer
@@ -43,6 +62,16 @@ pub fn layer_of(surface: &WlSurface) -> Layer {
 
 pub fn takes_keys(surface: &WlSurface) -> bool {
     state_of(surface).keyboard_interactivity != KeyboardInteractivity::None
+}
+
+/// The next commit is like the first one.
+pub fn reset(surface: &WlSurface) {
+    with_states(surface, |states| {
+        let data = states.data_map.get::<LayerSurfaceData>();
+        if let Some(mut data) = data.and_then(|d| d.lock().ok()) {
+            data.initial_configure_sent = false;
+        }
+    });
 }
 
 /// Whether it gets the keyboard as soon as it is there.

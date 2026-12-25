@@ -13,7 +13,7 @@ use smithay::delegate_xwayland_shell;
 use smithay::input::pointer::CursorImageStatus;
 use smithay::reexports::calloop::generic::Generic;
 use smithay::reexports::calloop::timer::{TimeoutAction, Timer};
-use smithay::reexports::calloop::{Interest, Mode, PostAction};
+use smithay::reexports::calloop::{Interest, Mode, PostAction, RegistrationToken};
 use smithay::reexports::wayland_server::Client;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{Logical, Point, Rectangle, Size};
@@ -22,6 +22,7 @@ use smithay::wayland::xwayland_shell::{XWaylandShellHandler, XWaylandShellState}
 use smithay::xwayland::xwm::{Reorder, ResizeEdge, WmWindowProperty, WmWindowType, XwmId};
 use smithay::xwayland::{X11Surface, X11Wm, XWayland, XWaylandEvent, XwmHandler};
 
+use crate::input::{Focus, Person};
 use crate::root::Role;
 use crate::state::{State, client_state};
 use crate::x11::Connection;
@@ -59,11 +60,26 @@ const ARROW: [&str; 16] = [
 #[derive(Default)]
 pub struct X11 {
     pub shell: Option<XWaylandShellState>,
-    pub wm: Option<X11Wm>,
+    /// It stays there after Xwayland has ended, until there is a new one. Smithay may still
+    /// ask for it.
+    wm: Option<X11Wm>,
+    is_running: bool,
+    source: Option<RegistrationToken>,
     client: Option<Client>,
     pub display: Option<u32>,
     extra: Option<Connection>,
     pub xdnd: Option<Xdnd>,
+}
+
+impl X11 {
+    pub fn wm(&mut self) -> Option<&mut X11Wm> {
+        self.wm.as_mut().filter(|_| self.is_running)
+    }
+
+    /// The display that apps can use.
+    pub fn display(&self) -> Option<u32> {
+        self.display.filter(|_| self.is_running)
+    }
 }
 
 impl State {
@@ -87,6 +103,7 @@ impl State {
             Err(e) => {
                 tracing::warn!("X11 apps won't work: can't start Xwayland: {e}");
                 self.start_program();
+                self.restart_xwayland();
                 return;
             }
         };
@@ -101,10 +118,32 @@ impl State {
                 XWaylandEvent::Error => {
                     tracing::warn!("Xwayland has ended while it was starting");
                     state.start_program();
+                    state.restart_xwayland();
                 }
             });
+        match result {
+            Ok(source) => self.x11.source = Some(source),
+            Err(e) => tracing::warn!("can't wait for Xwayland: {e}"),
+        }
+    }
+
+    /// Try again after a while, unless it has never worked.
+    fn restart_xwayland(&mut self) {
+        if self.x11.wm.is_none() {
+            return;
+        }
+        let result = self
+            .handle
+            .insert_source(Timer::from_duration(RESTART), |_, _, state| {
+                // This gives the display free.
+                if let Some(old) = state.x11.source.take() {
+                    state.handle.remove(old);
+                }
+                state.start_xwayland();
+                TimeoutAction::Drop
+            });
         if let Err(e) = result {
-            tracing::warn!("can't wait for Xwayland: {e}");
+            tracing::warn!("can't start Xwayland again: {e}");
         }
     }
 
@@ -116,6 +155,7 @@ impl State {
             Ok(wm) => wm,
             Err(e) => {
                 tracing::error!("can't be the window manager of Xwayland: {e}");
+                self.start_program();
                 return;
             }
         };
@@ -134,6 +174,7 @@ impl State {
             tracing::warn!("can't set the cursor of Xwayland: {e}");
         }
         self.x11.wm = Some(wm);
+        self.x11.is_running = true;
         self.x11.display = Some(number);
         self.x11.extra = Connection::new(number)
             .inspect_err(|e| tracing::warn!("can't connect to Xwayland: {e}"))
@@ -158,7 +199,7 @@ impl State {
             return;
         };
         client_state(client).set_client_scale(self.scale);
-        let Some(wm) = &mut self.x11.wm else {
+        let Some(wm) = self.x11.wm() else {
             return;
         };
         let dpi = (self.scale * DPI * 1024.0) as i32;
@@ -177,7 +218,7 @@ impl State {
     /// Send Xwayland what Smithay has only queued. It forgets to do that for the clipboard,
     /// but does it after changing the order of windows, even if there are none.
     pub fn flush_x11(&mut self) {
-        if let Some(wm) = &mut self.x11.wm {
+        if let Some(wm) = self.x11.wm() {
             let none = std::iter::empty::<&X11Surface>();
             let _ = wm.update_stacking_order_downwards(none);
         }
@@ -236,6 +277,13 @@ impl State {
         }
     }
 
+    fn x11_window(&self, id: u32) -> Option<(X11Surface, Point<i32, Logical>)> {
+        self.roots.iter().find_map(|r| match &r.role {
+            Role::X11(w) if w.window_id() == id => Some((w.clone(), r.at.to_i32_round())),
+            _ => None,
+        })
+    }
+
     /// Find out which windows have drawn themselves in a new size.
     pub fn update_x11_sizes(&mut self) {
         let Some(extra) = &mut self.x11.extra else {
@@ -247,12 +295,19 @@ impl State {
             self.x11.xdnd = None;
             Vec::new()
         });
+        let extra = self.x11.extra.as_mut();
+        let activations = extra.map(|x| std::mem::take(&mut x.activations));
+        for wish in activations.into_iter().flatten() {
+            let is_x11 = |p: &Person| matches!(p.keyboard.current_focus(), Some(Focus::X11(_)));
+            // Others would lose the keyboard while someone types.
+            if (wish.is_wanted || self.people.iter().any(is_x11))
+                && let Some((window, _)) = self.x11_window(wish.window)
+            {
+                self.ask_x11(&window, "activate", &[]);
+            }
+        }
         for id in drawn {
-            let mut windows = self.roots.iter().filter_map(|r| match &r.role {
-                Role::X11(window) => Some((window.clone(), r.at.to_i32_round())),
-                _ => None,
-            });
-            let Some((window, at)) = windows.find(|(w, _)| w.window_id() == id) else {
+            let Some((window, at)) = self.x11_window(id) else {
                 continue;
             };
             let next = self.x11.extra.as_mut().and_then(|x| x.finish(&window));
@@ -525,21 +580,14 @@ impl XwmHandler for State {
 
     fn disconnected(&mut self, _: XwmId) {
         tracing::warn!("Xwayland has ended");
-        self.x11.wm = None;
+        self.x11.is_running = false;
         self.x11.extra = None;
+        self.x11.xdnd = None;
         self.x11.client = None;
         for person in &mut self.people {
             person.set_cursor(CursorImageStatus::default_named());
         }
-        let result = self
-            .handle
-            .insert_source(Timer::from_duration(RESTART), |_, _, state| {
-                state.start_xwayland();
-                TimeoutAction::Drop
-            });
-        if let Err(e) = result {
-            tracing::warn!("can't start Xwayland again: {e}");
-        }
+        self.restart_xwayland();
     }
 }
 

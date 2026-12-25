@@ -203,7 +203,8 @@ impl Meanings {
     }
 
     /// A key that types a character, which it may have to learn. Returns whether it did.
-    pub fn key_for(&mut self, c: char) -> Option<(Keycode, bool)> {
+    /// Those in `used` have to keep their meaning.
+    pub fn key_for(&mut self, c: char, used: &[Keycode]) -> Option<(Keycode, bool)> {
         let symbol = match c {
             '\n' => Keysym::Return,
             '\t' => Keysym::Tab,
@@ -215,8 +216,10 @@ impl Meanings {
         if let Some(code) = self.learned.iter().find_map(has) {
             return Some((Keycode::new(code), false));
         }
-        let code = *self.spare.get(self.next % self.spare.len().max(1))?;
-        self.next += 1;
+        let count = self.spare.len();
+        let mut spare = (self.next..self.next + count).map(|i| (i, self.spare[i % count]));
+        let (index, code) = spare.find(|(_, code)| !used.contains(&Keycode::new(*code)))?;
+        self.next = index + 1;
         self.learned.insert((code, 0), symbol);
         Some((Keycode::new(code), true))
     }
@@ -313,9 +316,9 @@ mod tests {
         let mut meanings = Meanings::new(&base);
         let keys: Vec<_> = "日本😀\n"
             .chars()
-            .map(|c| meanings.key_for(c).unwrap().0)
+            .map(|c| meanings.key_for(c, &[]).unwrap().0)
             .collect();
-        assert_eq!(meanings.key_for('本'), Some((keys[1], false)));
+        assert_eq!(meanings.key_for('本', &[]), Some((keys[1], false)));
         let state = xkb::State::new(&compile(meanings.apply(&base)));
         let text: String = keys.iter().map(|k| state.key_get_utf8(*k)).collect();
         assert_eq!(text, "日本😀\r");

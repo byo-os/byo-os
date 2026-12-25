@@ -21,6 +21,7 @@ x11rb::atom_manager! {
     Atoms: AtomsCookie {
         COMPOUND_TEXT,
         WM_PROTOCOLS,
+        _NET_ACTIVE_WINDOW,
         _NET_WM_SYNC_REQUEST,
         _NET_WM_SYNC_REQUEST_COUNTER,
         _XWAYLAND_ALLOW_COMMITS,
@@ -32,6 +33,14 @@ pub struct Connection {
     atoms: Atoms,
     /// By the ID of the window. There is `None` for those that can't do it.
     resizes: HashMap<u32, Option<Resize>>,
+    /// Windows that want to come to the front.
+    pub activations: Vec<Activation>,
+}
+
+pub struct Activation {
+    pub window: u32,
+    /// Whether someone has done something that led to it.
+    pub is_wanted: bool,
 }
 
 /// A window that tells when it has drawn itself in its new size. Xwayland doesn't show it
@@ -47,14 +56,20 @@ struct Resize {
 
 impl Connection {
     pub fn new(display: u32) -> Result<Self, Box<dyn std::error::Error>> {
-        let (x11, _) = RustConnection::connect(Some(&format!(":{display}")))?;
+        let (x11, screen) = RustConnection::connect(Some(&format!(":{display}")))?;
         let atoms = Atoms::new(&x11)?.reply()?;
         // The server wants to know the version before anything else.
         x11.sync_initialize(3, 1)?.reply()?;
+        // For what apps ask the window manager.
+        let root = x11.setup().roots[screen].root;
+        let events = EventMask::SUBSTRUCTURE_NOTIFY;
+        let events = ChangeWindowAttributesAux::new().event_mask(events);
+        x11.change_window_attributes(root, &events)?.check()?;
         Ok(Self {
             x11,
             atoms,
             resizes: HashMap::new(),
+            activations: Vec::new(),
         })
     }
 
@@ -147,8 +162,18 @@ impl Connection {
     pub fn drawn(&mut self) -> Result<Vec<u32>, ConnectionError> {
         let mut drawn = Vec::new();
         while let Some(event) = self.x11.poll_for_event()? {
-            let Event::SyncAlarmNotify(event) = event else {
-                continue;
+            let event = match event {
+                Event::SyncAlarmNotify(event) => event,
+                Event::ClientMessage(m) if m.type_ == self.atoms._NET_ACTIVE_WINDOW => {
+                    let [source, time, ..] = m.data.as_data32();
+                    self.activations.push(Activation {
+                        window: m.window,
+                        // 2 is for taskbars and the like.
+                        is_wanted: source == 2 || time != 0,
+                    });
+                    continue;
+                }
+                _ => continue,
             };
             let is_it =
                 |r: &&mut Resize| r.alarm == event.alarm && event.counter_value.lo >= r.value;
