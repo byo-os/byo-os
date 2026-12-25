@@ -126,8 +126,9 @@ impl Content {
         self.attached.is_some()
     }
 
-    /// Take over what the client has committed.
-    pub fn commit(&mut self, states: &SurfaceData) {
+    /// Take over what the client has committed. X11 apps have pixels where others have units:
+    /// `client_scale` of them.
+    pub fn commit(&mut self, states: &SurfaceData, client_scale: f64) {
         let mut attributes = states.cached_state.get::<SurfaceAttributes>();
         let attributes = attributes.current();
         self.scale = attributes.buffer_scale.max(1);
@@ -157,7 +158,7 @@ impl Content {
             self.damage.clear();
             return;
         };
-        let scale = self.scale as f64;
+        let scale = self.scale as f64 * client_scale;
         let (width, height) = attached.size();
         let full = Size::<f64, Logical>::from((width as f64 / scale, height as f64 / scale));
         let source = viewport.src.unwrap_or(Rectangle::from_size(full));

@@ -84,6 +84,8 @@ pub struct Root {
     /// The window that a popup or dialog belongs to.
     pub parent: Option<String>,
     pub title: String,
+    /// Where an X11 app wants it to be.
+    pub asked: Option<Point<i32, Logical>>,
     /// Whether we draw the frame.
     pub is_framed: bool,
     pub radius: f64,
@@ -114,6 +116,7 @@ impl Root {
             at: Point::default(),
             parent: None,
             title: String::new(),
+            asked: None,
             is_framed: false,
             radius: 0.0,
             cursor: String::new(),
@@ -274,6 +277,10 @@ impl Root {
         }
         if min == max && min.w > 0 && min.h > 0 {
             props.push(Prop::flag("fixed"));
+        }
+        if let Some(at) = self.asked {
+            props.push(length("x", at.x as f64));
+            props.push(length("y", at.y as f64));
         }
         if let Some(parent) = &self.parent {
             props.push(Prop::val("parent", parent.as_str()));

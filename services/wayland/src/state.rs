@@ -38,11 +38,13 @@ use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
 use smithay::wayland::xdg_foreign::XdgForeignState;
 
+use crate::clipboard::Clipboards;
 use crate::content::{Callbacks, Content};
 use crate::input::Person;
 use crate::out::{Out, flag, number, prop};
 use crate::root::{Role, Root};
 use crate::text_input::TextInput;
+use crate::xwayland::X11;
 use crate::{shm, text_input};
 
 /// The monotonic clock, which the compositor uses, too.
@@ -83,6 +85,8 @@ pub struct State {
     pub surfaces: HashMap<u32, WlSurface>,
     pub people: Vec<Person>,
     pub text_inputs: Vec<TextInput>,
+    pub x11: X11,
+    pub clipboards: Clipboards,
     /// Who waits for which frame: the object, and what to tell them.
     frames: HashMap<u64, (String, Callbacks)>,
 }
@@ -133,6 +137,8 @@ impl State {
             surfaces: HashMap::new(),
             people: Vec::new(),
             text_inputs: Vec::new(),
+            x11: X11::default(),
+            clipboards: Clipboards::default(),
             frames: HashMap::new(),
             out,
             display,
@@ -151,6 +157,7 @@ impl State {
         self.screen = size.map_or(self.screen, Size::from);
         self.scale = number(props, "scale").unwrap_or(self.scale);
         self.set_output();
+        self.scale_x11();
         let surfaces: Vec<_> = self.surfaces.values().cloned().collect();
         for surface in surfaces {
             self.send_scale(&surface);
@@ -386,11 +393,13 @@ impl State {
         if is_sync_subsurface(surface) {
             return;
         }
+        let client = surface.client();
+        let client_scale = client.map_or(1.0, |c| client_state(&c).client_scale());
         with_surface_tree_upward(
             surface,
             (),
             |_, _, _| compositor::TraversalAction::DoChildren(()),
-            |_, states, _| Content::with(states, |c| c.commit(states)),
+            |_, states, _| Content::with(states, |c| c.commit(states, client_scale)),
             |_, _, _| true,
         );
         if compositor::get_role(surface) == Some("cursor_image") {

@@ -4,6 +4,7 @@
 //! compositor. To everyone else, it is an ordinary client that has windows, and draws into
 //! them with buffers. See `WAYLAND.md`.
 
+mod clipboard;
 mod content;
 mod handlers;
 mod input;
@@ -13,6 +14,7 @@ mod root;
 mod shm;
 mod state;
 mod text_input;
+mod xwayland;
 
 use std::io::{self, Read};
 use std::os::fd::AsFd;
@@ -59,6 +61,9 @@ impl State {
                 props,
             } => {
                 let target = targets.first().map(ByteStr::as_ref).unwrap_or_default();
+                if kind.as_str() == "paste" {
+                    return self.paste(seq, local(target), &props);
+                }
                 let answer = match &kind {
                     RequestKind::Other(kind) if kind == "text-context" => {
                         self.text_context(local(target), &props)
@@ -74,6 +79,19 @@ impl State {
                 props,
                 ..
             } if kind == "frame" => self.frame_done(seq, &props),
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "paste" => self.pasted(seq, &props),
+            // Ours don't have the name of a client.
+            Command::Upsert { kind, id, props } if kind == "clipboard" && id.contains(':') => {
+                self.offered_by_other(&id, &props);
+            }
+            Command::Destroy { kind, id } if kind == "clipboard" && id.contains(':') => {
+                self.withdrawn_by_other(&id);
+            }
             Command::Message {
                 kind,
                 target,
@@ -98,7 +116,9 @@ impl Handler for State {
 }
 
 fn run() -> Result<(), Box<dyn std::error::Error>> {
-    let socket = std::env::args().nth(1).unwrap_or(SOCKET.to_owned());
+    let mut args = std::env::args().skip(1);
+    let socket = args.next().unwrap_or(SOCKET.to_owned());
+    let x11_display = args.next().map(|d| d.trim_start_matches(':').parse());
     let mut events: EventLoop<State> = EventLoop::try_new()?;
     let display: Display<State> = Display::new()?;
     let handle = events.handle();
@@ -107,6 +127,7 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     // Only there to know how large the screen is.
     state.out.batch(|em| {
         byo_write!(em,
+            #observe clipboard
             +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
                 order="-1000" events="resize"
         )
@@ -115,6 +136,9 @@ fn run() -> Result<(), Box<dyn std::error::Error>> {
     let socket = ListeningSocketSource::with_name(&socket)?;
     tracing::info!("listening on {:?}", socket.socket_name());
     handle.insert_source(socket, |stream, _, state| state.new_client(stream))?;
+
+    state.x11.display = x11_display.transpose()?;
+    state.start_xwayland();
 
     let source = Generic::new(display, Interest::READ, Mode::Level);
     handle.insert_source(source, |_, display, state| {

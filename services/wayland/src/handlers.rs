@@ -1,7 +1,5 @@
 //! What the protocols of clients ask for.
 
-use std::os::fd::OwnedFd;
-
 use byo::Prop;
 use smithay::input::pointer::{CursorImageStatus, PointerHandle};
 use smithay::input::{Seat, SeatHandler, SeatState};
@@ -35,7 +33,6 @@ use smithay::wayland::selection::data_device::{
 use smithay::wayland::selection::primary_selection::{
     PrimarySelectionHandler, PrimarySelectionState, set_primary_focus,
 };
-use smithay::wayland::selection::{SelectionHandler, SelectionSource, SelectionTarget};
 use smithay::wayland::shell::kde::decoration::{KdeDecorationHandler, KdeDecorationState};
 use smithay::wayland::shell::xdg::decoration::XdgDecorationHandler;
 use smithay::wayland::shell::xdg::dialog::XdgDialogHandler;
@@ -381,15 +378,6 @@ impl IdleInhibitHandler for State {
 }
 
 // -- Clipboard and dragging ------------------------------------------------------
-
-impl SelectionHandler for State {
-    type SelectionUserData = ();
-
-    fn new_selection(&mut self, _: SelectionTarget, _: Option<SelectionSource>, _: Seat<Self>) {}
-
-    fn send_selection(&mut self, _: SelectionTarget, _: String, _: OwnedFd, _: Seat<Self>, _: &()) {
-    }
-}
 
 impl DataDeviceHandler for State {
     fn data_device_state(&self) -> &DataDeviceState {

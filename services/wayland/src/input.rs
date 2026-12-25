@@ -68,6 +68,17 @@ pub struct Person {
     last: Point<f64, Logical>,
 }
 
+impl Person {
+    /// Whether they hold a button of the pointer down.
+    pub fn is_pressing(&self) -> bool {
+        !self.buttons.is_empty()
+    }
+
+    pub fn set_cursor(&mut self, cursor: CursorImageStatus) {
+        self.cursor = cursor;
+    }
+}
+
 /// What to say about an event.
 #[derive(Default, Clone, Copy, PartialEq, Debug)]
 pub struct Answer {
