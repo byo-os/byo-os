@@ -15,6 +15,7 @@ mod memory;
 pub mod render;
 
 use bevy::asset::RenderAssetUsages;
+use bevy::platform::collections::HashMap;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureFormat, TextureUsages};
 use bevy::render::renderer::{RenderAdapter, RenderDevice};
@@ -61,6 +62,10 @@ pub struct Picture {
     pub small: Option<Handle<Image>>,
     format: Option<Format>,
     frame: Option<u64>,
+    /// Whether the last frame was memory of the GPU.
+    is_gpu: bool,
+    /// Whether any frame was. The GPU may still use that when there is another one.
+    was_gpu: bool,
 }
 
 /// Rows of a plane that are new.
@@ -95,7 +100,11 @@ impl Conversion {
 
 /// For the render world.
 #[derive(Resource, Default)]
-pub struct Conversions(pub Vec<Conversion>);
+pub struct Conversions {
+    pub new: Vec<Conversion>,
+    /// Those that have failed. This is said after the GPU is done with what was before.
+    failed: Vec<(Release, String)>,
+}
 
 fn numbers<T: std::str::FromStr>(list: Option<&str>) -> Vec<T> {
     let words = list.unwrap_or_default().split([' ', ',']);
@@ -168,7 +177,11 @@ fn small_image(size: UVec2, format: &Format, uploads: &[Upload]) -> Option<Image
     let [upload] = uploads else {
         return None;
     };
-    let is_whole = upload.rows == size.y && format.planes[0].bytes_per_pixel == 4;
+    let has_bytes = matches!(
+        format.planes[0].texture,
+        TextureFormat::Bgra8Unorm | TextureFormat::Rgba8Unorm
+    );
+    let is_whole = upload.rows == size.y && has_bytes;
     if size.max_element() > MAX_SMALL || !is_whole {
         return None;
     }
@@ -195,6 +208,23 @@ fn small_image(size: UVec2, format: &Format, uploads: &[Upload]) -> Option<Image
     let format = TextureFormat::Rgba8UnormSrgb;
     let usage = RenderAssetUsages::MAIN_WORLD;
     Some(Image::new(size, TextureDimension::D2, data, format, usage))
+}
+
+/// The pixels of all cursors so far. Bevy keeps a cursor for each handle for good, so an
+/// animation must not have new ones each time.
+#[derive(Resource, Default)]
+struct KnownImages(HashMap<(UVec2, Vec<u8>), Handle<Image>>);
+
+fn known_image(world: &mut World, image: Image) -> Handle<Image> {
+    let key = (image.size(), image.data.clone().unwrap_or_default());
+    let known = world.get_resource_or_init::<KnownImages>();
+    if let Some(handle) = known.0.get(&key) {
+        return handle.clone();
+    }
+    let handle = world.resource_mut::<Assets<Image>>().add(image);
+    let mut known = world.resource_mut::<KnownImages>();
+    known.0.insert(key, handle.clone());
+    handle
 }
 
 /// A texture that buffers are converted to.
@@ -297,11 +327,20 @@ fn read(props: &BufferProps, whole: bool) -> Result<(Format, UVec2, Vec<Upload>)
             let first_row = from / plane.step;
             let rows = to.div_ceil(plane.step) - first_row;
             // What comes after the last row may not exist.
-            let length = stride as usize * (rows as usize - 1) + tight as usize;
-            let mut data = vec![0; length];
+            let length = stride as u64 * (rows as u64 - 1) + tight as u64;
             let start = offset.saturating_add(first_row as u64 * stride as u64);
-            source.read(start, &mut data).map_err(|e| e.to_string())?;
-            if stride != tight {
+            source.check(start, length).map_err(|e| e.to_string())?;
+            let mut data;
+            if stride > tight.saturating_mul(2) {
+                // Most of it isn't needed, and could be more than there is memory.
+                data = vec![0; tight as usize * rows as usize];
+                for (row, data) in data.chunks_exact_mut(tight as usize).enumerate() {
+                    let start = start + row as u64 * stride as u64;
+                    source.read(start, data).map_err(|e| e.to_string())?;
+                }
+            } else {
+                data = vec![0; length as usize];
+                source.read(start, &mut data).map_err(|e| e.to_string())?;
                 for row in 1..rows as usize {
                     let at = row * stride as usize;
                     data.copy_within(at..at + tight as usize, row * tight as usize);
@@ -353,7 +392,9 @@ pub fn update(world: &mut World, entity: Entity) {
     }
     let frame: Option<u64> = props.frame.as_deref().and_then(|f| f.parse().ok());
     let (old_size, old_format) = (picture.size, picture.format);
-    let follows = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
+    let is_next = frame.is_some() && picture.frame.map(|f| f + 1) == frame;
+    let follows = is_next && !picture.is_gpu;
+    let was_gpu = picture.was_gpu || props.modifier.is_some();
     let result = match &props.modifier {
         _ if !can_use(world, &props) => Err("the GPU can't use this format".into()),
         Some(modifier) => open(&props, modifier),
@@ -378,14 +419,14 @@ pub fn update(world: &mut World, entity: Entity) {
 
     let error = match result {
         Ok((format, size, uploads, memory)) => {
-            let is_read = memory.is_none();
+            let is_gpu = memory.is_some();
             let old = world.get::<Picture>(entity).and_then(|p| p.image.clone());
             let image = match old {
                 Some(image) if size == old_size => image,
                 _ => world.resource_mut::<Assets<Image>>().add(image(size)),
             };
             let small = small_image(size, &format, &uploads);
-            let small = small.map(|i| world.resource_mut::<Assets<Image>>().add(i));
+            let small = small.map(|i| known_image(world, i));
             let matrix = props.color_matrix.as_deref();
             let colors = yuv_to_rgb(
                 matrix,
@@ -393,7 +434,7 @@ pub fn update(world: &mut World, entity: Entity) {
                 size.y,
                 format.is_rare(),
             );
-            world.resource_mut::<Conversions>().0.push(Conversion {
+            world.resource_mut::<Conversions>().new.push(Conversion {
                 buffer: entity,
                 image: image.clone(),
                 size,
@@ -401,7 +442,7 @@ pub fn update(world: &mut World, entity: Entity) {
                 uploads,
                 memory,
                 // The GPU has to be done with it first.
-                release: release.clone().filter(|_| !is_read),
+                release: release.clone().filter(|_| was_gpu),
                 colors,
             });
             world.entity_mut(entity).insert(Picture {
@@ -410,8 +451,10 @@ pub fn update(world: &mut World, entity: Entity) {
                 small,
                 format: Some(format),
                 frame,
+                is_gpu,
+                was_gpu,
             });
-            if !is_read {
+            if was_gpu {
                 return;
             }
             None
@@ -420,6 +463,12 @@ pub fn update(world: &mut World, entity: Entity) {
             // The next one can't build on this.
             if let Some(mut picture) = world.get_mut::<Picture>(entity) {
                 picture.frame = None;
+                picture.was_gpu = was_gpu;
+            }
+            if was_gpu {
+                let failed = release.map(|r| (r, e));
+                world.resource_mut::<Conversions>().failed.extend(failed);
+                return;
             }
             Some(e)
         }

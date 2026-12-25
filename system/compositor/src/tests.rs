@@ -1720,10 +1720,10 @@ fn read_buffer(app: &mut App, output: &Output, payload: &str) -> (Vec<Vec<u8>>, 
     output.take_now();
     app.world_mut()
         .resource_mut::<buffer::Conversions>()
-        .0
+        .new
         .clear();
     send(app, payload);
-    let conversions = &app.world().resource::<buffer::Conversions>().0;
+    let conversions = &app.world().resource::<buffer::Conversions>().new;
     let uploads = conversions.iter().flat_map(|c| c.data());
     (uploads.collect(), output.take_now())
 }
@@ -1773,6 +1773,24 @@ fn buffers_are_read_and_shown() {
     let (read, sent) = read_buffer(&mut app, &output, too_large);
     assert_eq!(read.len(), 0);
     assert!(sent.contains(".release a:b frame=7 error="), "{sent}");
+    // Whatever is said about the memory, no more is allocated than there is.
+    let wide = "@buffer a:b frame=8 height=9 format=argb8888 stride=4000000000";
+    let (read, sent) = read_buffer(&mut app, &output, wide);
+    assert_eq!(read.len(), 0);
+    assert!(sent.contains(".release a:b frame=8 error="), "{sent}");
+
+    // The same picture is the same cursor.
+    let mut cursor = |frame: u32, offset: u32| {
+        let next = format!("@buffer a:b frame={frame} width=2 height=2 stride=8 offset={offset}");
+        read_buffer(&mut app, &output, &next);
+        let picture = app
+            .world()
+            .get::<buffer::Picture>(find(&app, "a:b").unwrap());
+        picture.unwrap().small.clone().unwrap()
+    };
+    let (first, second, again) = (cursor(9, 0), cursor(10, 4), cursor(11, 0));
+    assert_ne!(first, second);
+    assert_eq!(first, again);
     std::fs::remove_file(path).unwrap();
 
     send(&mut app, "-buffer a:b");

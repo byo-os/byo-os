@@ -23,11 +23,21 @@ pub struct Import {
 }
 
 impl Import {
-    pub fn new(_: &RenderDevice, memory: &GpuMemory, _: Format, _: UVec2) -> Result<Self, String> {
+    pub fn new(
+        _: &RenderDevice,
+        _: &Support,
+        memory: &GpuMemory,
+        _: Format,
+        _: UVec2,
+    ) -> Result<Self, String> {
         match *memory {}
     }
 
     pub fn is_of(&self, _: &GpuMemory, _: Format, _: UVec2) -> bool {
+        match self.never {}
+    }
+
+    pub fn is_like(&self, _: Format, _: UVec2) -> bool {
         match self.never {}
     }
 }

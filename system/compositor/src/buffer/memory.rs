@@ -32,11 +32,16 @@ pub struct Source {
 }
 
 impl Source {
-    pub fn read(&self, offset: u64, into: &mut [u8]) -> io::Result<()> {
-        let end = offset.checked_add(into.len() as u64);
-        if end.is_none_or(|end| end > self.size) {
-            return Err(io::Error::other("the memory is too small"));
+    /// Whether there is as much as someone says.
+    pub fn check(&self, offset: u64, length: u64) -> io::Result<()> {
+        match offset.checked_add(length) {
+            Some(end) if end <= self.size => Ok(()),
+            _ => Err(io::Error::other("the memory is too small")),
         }
+    }
+
+    pub fn read(&self, offset: u64, into: &mut [u8]) -> io::Result<()> {
+        self.check(offset, into.len() as u64)?;
         // This isn't mapped, because access to what has been cut off in the meantime
         // would end the process.
         #[cfg(target_os = "linux")]

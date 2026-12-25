@@ -10,13 +10,13 @@ use bevy::prelude::*;
 use bevy::render::render_asset::{RenderAssets, prepare_assets};
 use bevy::render::render_resource::binding_types::{sampler, texture_2d, uniform_buffer};
 use bevy::render::render_resource::*;
-use bevy::render::renderer::{RenderDevice, RenderQueue};
+use bevy::render::renderer::{RenderAdapter, RenderDevice, RenderQueue};
 use bevy::render::texture::GpuImage;
 use bevy::render::{ExtractSchedule, MainWorld, Render, RenderApp, RenderStartup, RenderSystems};
 
 use wgpu::SubmissionIndex;
 
-use super::gpu::{self, Import};
+use super::gpu::{self, Import, Support};
 use super::{BufferProps, Conversion, Conversions, Release, format::Format};
 
 pub struct BufferPlugin;
@@ -50,7 +50,13 @@ impl Plugin for BufferPlugin {
 
 /// Conversions that aren't done yet. The first ones have to wait for the shader.
 #[derive(Resource, Default)]
-struct Waiting(Vec<Conversion>);
+struct Waiting {
+    conversions: Vec<Conversion>,
+    done: Done,
+}
+
+/// What to tell programs, and what has gone wrong.
+type Done = Vec<(Release, Option<String>)>;
 
 /// The textures that memory is copied to, for each buffer.
 #[derive(Resource, Default)]
@@ -65,12 +71,12 @@ const MAX_IMPORTS: usize = 6;
 
 /// Tells programs when the GPU doesn't read their memory any more.
 #[derive(Resource)]
-struct Releases(Sender<(SubmissionIndex, Vec<Release>)>);
+struct Releases(Sender<(SubmissionIndex, Done)>);
 
 impl FromWorld for Releases {
     fn from_world(world: &mut World) -> Self {
         let device = world.resource::<RenderDevice>().clone();
-        let (sender, receiver) = channel::<(SubmissionIndex, Vec<Release>)>();
+        let (sender, receiver) = channel::<(SubmissionIndex, Done)>();
         // Waiting in a system would hold up the next frame.
         let wait = move || {
             for (submission, releases) in receiver {
@@ -81,7 +87,7 @@ impl FromWorld for Releases {
                 if let Err(e) = done {
                     warn!("can't wait for the GPU: {e}");
                 }
-                releases.iter().for_each(|r| r.send(None));
+                releases.into_iter().for_each(|(r, e)| r.send(e));
             }
         };
         let thread = std::thread::Builder::new().name("buffer-release".into());
@@ -102,12 +108,14 @@ fn extract(
     mut buffers: ResMut<Buffers>,
     mut imports: ResMut<Imports>,
 ) {
-    let mut new = std::mem::take(&mut world.resource_mut::<Conversions>().0);
-    waiting.0.append(&mut new);
+    let new = std::mem::take(&mut *world.resource_mut::<Conversions>());
+    waiting.conversions.extend(new.new);
+    let failed = new.failed.into_iter().map(|(r, e)| (r, Some(e)));
+    waiting.done.extend(failed);
     let exists = |buffer: Entity| world.get::<BufferProps>(buffer).is_some();
     buffers.0.retain(|buffer, _| exists(*buffer));
     imports.0.retain(|buffer, _| exists(*buffer));
-    waiting.0.retain(|c| exists(c.buffer));
+    waiting.conversions.retain(|c| exists(c.buffer));
 }
 
 /// The same as in `convert.wgsl`.
@@ -242,53 +250,59 @@ fn convert(
     device: Res<RenderDevice>,
     queue: Res<RenderQueue>,
     releases: Res<Releases>,
+    adapter: Res<RenderAdapter>,
+    mut support: Local<Option<Support>>,
 ) {
-    if waiting.0.is_empty() {
+    if waiting.conversions.is_empty() && waiting.done.is_empty() {
         return;
     }
     let Some(pipeline) = pipelines.get_render_pipeline(convert.pipeline) else {
         return;
     };
-    let waiting = std::mem::take(&mut waiting.0);
+    let mut done = std::mem::take(&mut waiting.done);
+    let waiting = std::mem::take(&mut waiting.conversions);
     // Where several frames of a buffer have come together, only the last one is drawn.
     let mut last = EntityHashMap::default();
     for (i, conversion) in waiting.iter().enumerate() {
         last.insert(conversion.buffer, i);
     }
     let mut used: Vec<(Entity, usize)> = Vec::new();
-    let mut done = Vec::new();
     let mut encoder = device.create_command_encoder(&default());
     for (i, conversion) in waiting.iter().enumerate() {
         let (size, format) = (conversion.size, conversion.format);
         let is_last = last[&conversion.buffer] == i;
+        done.extend(conversion.release.clone().map(|r| (r, None)));
         let views: Vec<&TextureView> = if let Some(memory) = &conversion.memory {
             if !is_last {
-                // The release of the last one is for all before it.
                 continue;
             }
             let imports = imports.0.entry(conversion.buffer).or_default();
             let known = imports.iter().position(|i| i.is_of(memory, format, size));
             let import = match known.and_then(|i| imports.remove(i)) {
                 Some(import) => Ok(import),
-                None => Import::new(&device, memory, format, size),
+                None => {
+                    // What it had before it was resized doesn't come back.
+                    imports.retain(|i| i.is_like(format, size));
+                    let support = support.get_or_insert_with(|| Support::of(&device, &adapter));
+                    Import::new(&device, support, memory, format, size)
+                }
             };
             match import {
                 Ok(import) => imports.push_back(import),
                 Err(e) => {
-                    conversion
-                        .release
-                        .iter()
-                        .for_each(|r| r.send(Some(e.clone())));
+                    if let (Some(_), Some((_, error))) = (&conversion.release, done.last_mut()) {
+                        *error = Some(e);
+                    }
                     continue;
                 }
             }
-            done.extend(conversion.release.clone());
             if imports.len() > MAX_IMPORTS {
                 imports.pop_front();
             }
             used.push((conversion.buffer, imports.len() - 1));
             imports[imports.len() - 1].views.iter().collect()
         } else {
+            imports.0.remove(&conversion.buffer);
             let source = buffers.0.entry(conversion.buffer);
             let source = source.or_insert_with(|| new_source(&device, size, format));
             if source.size != size || source.format != format {
@@ -344,16 +358,15 @@ fn convert(
         pass.set_bind_group(0, &bind_group, &[]);
         pass.draw(0..3, 0..1);
     }
-    if used.is_empty() {
-        queue.submit([encoder.finish()]);
-        return;
-    }
     let used: Vec<&Import> = used.iter().map(|(b, i)| &imports.0[b][*i]).collect();
     let submission = queue.submit([
         gpu::hand_over(&device, &used, true),
         encoder.finish(),
         gpu::hand_over(&device, &used, false),
     ]);
+    if done.is_empty() {
+        return;
+    }
     if releases.0.send((submission, done)).is_err() {
         error!("nobody can be told that the GPU is done");
     }

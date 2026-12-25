@@ -29,12 +29,12 @@ impl Plugin for ScreenshotPlugin {
 #[derive(Resource, Default)]
 pub struct ScreenshotRequests(pub Vec<(String, u64)>);
 
-/// How many of the last pictures can still be read.
+/// How many frames can still be read.
 const KEPT: usize = 4;
 
-/// The memory of the last pictures. Whoever has opened one can keep it for longer.
+/// The memory of the pictures of the last frames. Whoever has opened one can keep it for longer.
 #[derive(Resource, Default)]
-struct Shared(std::collections::VecDeque<std::fs::File>);
+struct Shared(std::collections::VecDeque<Vec<std::fs::File>>);
 
 /// Who gets which part of a picture.
 #[derive(Component)]
@@ -85,6 +85,7 @@ fn answer(
         return;
     };
     let time = now().to_string();
+    let mut files = Vec::new();
     for (seq, part) in &parts.0 {
         let part = part.intersect(URect::from_corners(UVec2::ZERO, event.image.size()));
         let picture = pixels(&event.image, part).and_then(|data| share(&data));
@@ -103,10 +104,11 @@ fn answer(
             byo::byo_write!(em, .screenshot {*seq} path={path} width={width} height={height}
                 stride={stride} format=xrgb8888 time={time.as_str()})
         });
-        shared.0.push_back(file);
-        while shared.0.len() > KEPT {
-            shared.0.pop_front();
-        }
+        files.push(file);
+    }
+    shared.0.push_back(files);
+    while shared.0.len() > KEPT {
+        shared.0.pop_front();
     }
 }
 

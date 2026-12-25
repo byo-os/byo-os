@@ -166,10 +166,15 @@ pub struct Import {
 impl Import {
     pub fn new(
         device: &RenderDevice,
+        support: &Support,
         memory: &GpuMemory,
         format: Format,
         size: UVec2,
     ) -> Result<Self, String> {
+        // Vulkan wouldn't have to notice.
+        if !support.allows(&format, memory) {
+            return Err("the GPU can't use this arrangement".into());
+        }
         let planes = import(device.wgpu_device(), memory, &format, size)?;
         let views = planes.iter().map(|p| p.texture.create_view(&default()));
         Ok(Self {
@@ -182,7 +187,11 @@ impl Import {
     }
 
     pub fn is_of(&self, memory: &GpuMemory, format: Format, size: UVec2) -> bool {
-        self.size == size && self.format == format && self.key == memory.key()
+        self.is_like(format, size) && self.key == memory.key()
+    }
+
+    pub fn is_like(&self, format: Format, size: UVec2) -> bool {
+        self.size == size && self.format == format
     }
 }
 
@@ -435,8 +444,8 @@ pub fn hand_over(device: &RenderDevice, imports: &[&Import], to_us: bool) -> Com
 pub struct Support {
     /// The device file that programs should use, by its major and minor number.
     pub device: Option<(i64, i64)>,
-    /// Formats with their modifiers.
-    pub formats: Vec<(&'static str, Vec<u64>)>,
+    /// Formats with their modifiers, and how many pieces those need.
+    formats: Vec<(&'static str, Vec<(u64, u32)>)>,
 }
 
 impl Support {
@@ -465,10 +474,21 @@ impl Support {
         }
     }
 
+    fn allows(&self, format: &Format, memory: &GpuMemory) -> bool {
+        // Each plane of a video is a picture for itself.
+        let pieces = match format.planes.len() {
+            1 => memory.pieces.len(),
+            _ => 1,
+        };
+        let mut formats = self.formats.iter();
+        let known = formats.find(|(name, _)| Format::parse(name).as_ref() == Some(format));
+        known.is_some_and(|(_, m)| m.contains(&(memory.modifier, pieces as u32)))
+    }
+
     /// `argb8888:0x0,0x100000000000001 nv12:0x0`
     pub fn list(&self) -> String {
         let formats = self.formats.iter().map(|(name, modifiers)| {
-            let modifiers: Vec<_> = modifiers.iter().map(|m| format!("{m:#x}")).collect();
+            let modifiers: Vec<_> = modifiers.iter().map(|(m, _)| format!("{m:#x}")).collect();
             format!("{name}:{}", modifiers.join(","))
         });
         formats.collect::<Vec<_>>().join(" ")
@@ -500,8 +520,8 @@ fn modifiers_of(
     instance: &ash::Instance,
     physical: vk::PhysicalDevice,
     format: &Format,
-) -> Vec<u64> {
-    let mut common: Option<Vec<u64>> = None;
+) -> Vec<(u64, u32)> {
+    let mut common: Option<Vec<(u64, u32)>> = None;
     for plane in format.planes {
         let Some(plane_format) = vulkan_format(plane.texture) else {
             return Vec::new();
@@ -526,7 +546,7 @@ fn plane_modifiers(
     physical: vk::PhysicalDevice,
     format: vk::Format,
     is_single: bool,
-) -> Vec<u64> {
+) -> Vec<(u64, u32)> {
     let list = |modifiers: Option<&mut [vk::DrmFormatModifierPropertiesEXT]>| {
         let mut list = vk::DrmFormatModifierPropertiesListEXT::default();
         if let Some(modifiers) = modifiers {
@@ -548,8 +568,8 @@ fn plane_modifiers(
         .iter()
         .filter(|m| m.drm_format_modifier_tiling_features.contains(needed))
         .filter(|m| !is_single || m.drm_format_modifier_plane_count == 1)
-        .map(|m| m.drm_format_modifier)
-        .filter(|m| can_import(instance, physical, format, *m))
+        .map(|m| (m.drm_format_modifier, m.drm_format_modifier_plane_count))
+        .filter(|(m, _)| can_import(instance, physical, format, *m))
         .collect()
 }
 
