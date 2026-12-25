@@ -1,6 +1,7 @@
 //! A window: where it is, how large it should be, and its frame.
 
 use std::io::{self, Write};
+use std::time::{Duration, Instant};
 
 use byo::byo_write;
 use byo::emitter::Emitter;
@@ -67,6 +68,12 @@ impl Mode {
     }
 }
 
+/// How much of the width of a window has to be on the screen.
+const REACHABLE: f64 = 80.0;
+
+/// How long an app can take to draw the size that its window was dragged to.
+const LAST_SIZE: Duration = Duration::from_secs(1);
+
 /// Which edges are being dragged.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Edges {
@@ -77,9 +84,9 @@ pub struct Edges {
 }
 
 impl Edges {
-    /// From a name such as `top-left`.
+    /// From a name such as `top-left` or `topleft`.
     pub fn parse(name: &str) -> Self {
-        let has = |edge| name.split('-').any(|e| e == edge);
+        let has = |edge| name.contains(edge);
         Self {
             left: has("left"),
             right: has("right"),
@@ -89,16 +96,17 @@ impl Edges {
     }
 }
 
-/// The parts of the frame that resize, with the mouse cursor over them.
+/// The parts of the frame that resize, with the mouse cursor over them. There is no dash in
+/// them, as `top-left` could also be the left of a window whose ID ends with `-top`.
 const GRIPS: [(&str, &str); 8] = [
     ("top", "ns-resize"),
     ("bottom", "ns-resize"),
     ("left", "ew-resize"),
     ("right", "ew-resize"),
-    ("top-left", "nwse-resize"),
-    ("top-right", "nesw-resize"),
-    ("bottom-left", "nesw-resize"),
-    ("bottom-right", "nwse-resize"),
+    ("topleft", "nwse-resize"),
+    ("topright", "nesw-resize"),
+    ("bottomleft", "nesw-resize"),
+    ("bottomright", "nwse-resize"),
 ];
 
 pub struct Window {
@@ -134,6 +142,12 @@ pub struct Window {
     /// The edges that are or were dragged. What is opposite of them stays. The app may
     /// only get to draw the last size after that has ended.
     pub dragged: Option<Edges>,
+    /// When that has ended.
+    pub dropped: Option<Instant>,
+    /// The size that its content should have, until the app draws again.
+    pub wanted: Option<Size>,
+    /// Who used it last.
+    pub seat: String,
     pub order: i64,
     /// While it is dragged.
     pub is_grabbed: bool,
@@ -167,6 +181,9 @@ impl Window {
             active: false,
             resizing: false,
             dragged: None,
+            dropped: None,
+            wanted: None,
+            seat: String::new(),
             order: 0,
             is_grabbed: false,
         }
@@ -189,6 +206,7 @@ impl Window {
         };
         window.floating = (at, size);
         window.mode = Mode::parse(prop(saved, "mode").unwrap_or_default());
+        window.mode_before = Mode::parse(prop(saved, "mode-before").unwrap_or_default());
         window.minimized = flag(saved, "minimized");
         window.order = value("order") as i64;
         window.is_placed = !flag(saved, "unplaced");
@@ -199,6 +217,9 @@ impl Window {
     /// Everything that the app doesn't know.
     pub fn to_save(&self, id: &str) -> Vec<Prop> {
         let mut props = vec![Prop::val("for", id), Prop::val("mode", self.mode.name())];
+        if self.mode == Mode::Fullscreen {
+            props.push(Prop::val("mode-before", self.mode_before.name()));
+        }
         let (at, size) = self.floating;
         for (name, value) in [
             ("x", self.at.x),
@@ -241,6 +262,11 @@ impl Window {
         };
 
         let old = std::mem::replace(&mut self.size, size("width", "height"));
+        self.wanted = None;
+        if self.dropped.is_some_and(|d| d.elapsed() > LAST_SIZE) {
+            // Now it changes for other reasons.
+            (self.dragged, self.dropped) = (None, None);
+        }
         // It grows to where it is dragged.
         if let Some(edges) = self.dragged {
             if edges.left {
@@ -295,6 +321,18 @@ impl Window {
             w: limit(size.w, self.min.w, self.max.w),
             h: limit(size.h, self.min.h, self.max.h),
         }
+    }
+
+    /// Put it where at least a part of the bar can be reached.
+    pub fn keep_reachable(&mut self, free: Area) {
+        let Size { w, h } = free.size;
+        let end = Point {
+            x: free.at.x + (w - REACHABLE).max(0.0),
+            y: free.at.y + (h - BAR).max(0.0),
+        };
+        let start = free.at.x + (REACHABLE - self.size.w).min(0.0);
+        self.at.x = self.at.x.min(end.x).max(start);
+        self.at.y = self.at.y.min(end.y).max(free.at.y);
     }
 
     /// Put it where its mode wants it to be. Returns how large its content should be, or

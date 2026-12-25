@@ -7,6 +7,7 @@ mod window;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
+use std::time::Instant;
 
 use byo::emitter::Emitter;
 use byo::parser::parse;
@@ -207,7 +208,7 @@ impl Daemon {
                 let mode = self.windows[id].mode_before;
                 self.set_mode(id, mode)
             }
-            "minimize" => self.minimize(id),
+            "minimize" => self.minimize(id, seat),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
             _ => Ok(()),
@@ -224,6 +225,9 @@ impl Daemon {
 
     /// Tell the app what its window is like now, and how large its content should be.
     fn configure(&mut self, id: &str, size: Option<Size>) -> io::Result<()> {
+        if let Some(window) = self.windows.get_mut(id).filter(|_| size.is_some()) {
+            window.wanted = size;
+        }
         let window = &self.windows[id];
         let mut props = Vec::new();
         let mut value = |name, v: f64| props.push(Prop::val(name, format!("{v}")));
@@ -351,7 +355,7 @@ impl Daemon {
         if window.mode != Mode::Floating {
             return None;
         }
-        window.at.y = window.at.y.max(free.at.y);
+        window.keep_reachable(free);
         let is_too_large = window.size.w > most.w || window.size.h > most.h;
         (window.resizable && is_too_large).then(|| {
             window.clamp(Size {
@@ -400,12 +404,14 @@ impl Daemon {
         self.drags.retain(|_, d| d.window != id);
         let state = format!("{}-state", window.prefix);
         Emitter::new(&mut self.out).frame(|em| em.destroy("state", &state))?;
+        // It may have been why others are in front of the panels.
+        self.restack()?;
         if window.active {
             let parent = window.parent.filter(|p| self.windows.contains_key(p));
             let mut others = self.stack.iter().rev();
             let next = parent.or_else(|| others.find(|w| !self.windows[*w].minimized).cloned());
             if let Some(next) = next {
-                return self.activate(&next, "");
+                return self.activate(&next, &window.seat);
             }
         }
         Ok(())
@@ -451,6 +457,7 @@ impl Daemon {
         }
         let id = self.waits_for(id);
         let id = id.as_str();
+        self.used_by(id, seat);
         self.raise(id)?;
         if !shown.is_empty() {
             self.restack()?;
@@ -462,6 +469,12 @@ impl Daemon {
         }
         let seat = (!seat.is_empty()).then(|| Prop::val("seat", seat));
         self.emit("activate", id, &seat.into_iter().collect::<Vec<_>>())
+    }
+
+    fn used_by(&mut self, id: &str, seat: &str) {
+        if let Some(window) = self.windows.get_mut(id).filter(|_| !seat.is_empty()) {
+            seat.clone_into(&mut window.seat);
+        }
     }
 
     /// Whether a window is `other`, or a dialog of it, or of one of those.
@@ -539,16 +552,25 @@ impl Daemon {
             return self.configure(id, None);
         }
         if window.mode == Mode::Floating {
-            window.floating = (window.at, window.size);
+            window.floating = (window.at, window.wanted.unwrap_or(window.size));
         }
         if mode == Mode::Fullscreen {
             window.mode_before = window.mode;
         }
         window.mode = mode;
         let mut size = window.arrange(screen, free);
-        if mode == Mode::Floating && !window.is_placed {
-            window.size = size.unwrap_or(window.size);
-            size = self.place(id).or(size);
+        // The app may not have drawn the last one that it was asked for.
+        window.wanted = None;
+        if mode == Mode::Floating {
+            let old = window.size;
+            window.size = size.unwrap_or(old);
+            // The screen may have been larger.
+            let smaller = match window.is_placed {
+                true => self.fit(id),
+                false => self.place(id),
+            };
+            size = smaller.or(size);
+            self.windows.get_mut(id).expect("it is there").size = old;
         }
         self.restack()?;
         self.write_position(id)?;
@@ -567,10 +589,11 @@ impl Daemon {
         self.set_mode(id, mode)
     }
 
-    fn minimize(&mut self, id: &str) -> io::Result<()> {
+    fn minimize(&mut self, id: &str, seat: &str) -> io::Result<()> {
         let mut hidden = self.stack.clone();
         // Its dialogs can't do without it.
         hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
+        let had_active = hidden.iter().any(|w| self.windows[w].active);
         for w in &hidden {
             let window = self.windows.get_mut(w).expect("it is there");
             window.minimized = true;
@@ -585,20 +608,28 @@ impl Daemon {
         }
         let mut others = self.stack.iter().rev();
         match others.find(|w| !self.windows[*w].minimized).cloned() {
-            Some(next) => self.activate(&next, ""),
-            None => Ok(()),
+            Some(next) if had_active => self.activate(&next, seat),
+            _ => Ok(()),
         }
     }
 
     /// Let a window follow the pointer of a seat until its button is released.
     fn grab(&mut self, id: &str, seat: &str, edges: Option<Edges>) -> io::Result<()> {
+        if let Some(old) = self.drags.remove(seat).map(|d| d.window) {
+            // Such as with another finger.
+            self.let_go(&old);
+            if old != id {
+                self.write_position(&old)?;
+                self.configure(&old, None)?;
+            }
+        }
         let window = self.windows.get_mut(id).expect("checked by the caller");
         if edges.is_some() && (window.mode != Mode::Floating || !window.resizable) {
             return Ok(());
         }
         window.is_grabbed = true;
         window.resizing = edges.is_some();
-        window.dragged = edges;
+        (window.dragged, window.dropped) = (edges, None);
         let drag = Drag {
             window: id.to_owned(),
             edges,
@@ -628,6 +659,10 @@ impl Daemon {
             return Ok(());
         };
         if let Some(edges) = drag.edges {
+            if window.mode != Mode::Floating {
+                // It has got another one meanwhile.
+                return Ok(());
+            }
             let along = |before: bool, after: bool, d: f64| match (before, after) {
                 (true, _) => -d,
                 (_, true) => d,
@@ -667,17 +702,28 @@ impl Daemon {
         self.write_position(&id)
     }
 
+    /// Someone doesn't drag it any more. Others still may.
+    fn let_go(&mut self, id: &str) {
+        let mut drags = self.drags.values().filter(|d| d.window == id);
+        let is_resizing = drags.clone().any(|d| d.edges.is_some());
+        let is_grabbed = drags.next().is_some();
+        if let Some(window) = self.windows.get_mut(id) {
+            (window.is_grabbed, window.resizing) = (is_grabbed, is_resizing);
+            window.dropped = (!is_resizing).then(Instant::now);
+        }
+    }
+
     fn drop(&mut self, seat: &str) -> io::Result<()> {
         let Some(drag) = self.drags.remove(seat) else {
             return Ok(());
         };
         let id = drag.window;
         let free = self.free();
+        self.let_go(&id);
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
         };
-        window.is_grabbed = false;
-        let was_resizing = std::mem::take(&mut window.resizing);
+        let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
         let snaps = !was_resizing && window.resizable && !window.undecorated && has_moved;
         if snaps {
@@ -745,6 +791,7 @@ impl Daemon {
             }
             (EventKind::PointerDown, "root") => {
                 // Whatever is below the pointer gets it, too.
+                self.used_by(&id, seat);
                 self.raise(&id)?;
                 Ok(false)
             }
@@ -759,7 +806,7 @@ impl Daemon {
             }
             (EventKind::PointerDown, "close" | "minimize" | "maximize") => Ok(true),
             (EventKind::Click, "close") => self.emit("close", &id, &[]).map(|()| true),
-            (EventKind::Click, "minimize") => self.minimize(&id).map(|()| true),
+            (EventKind::Click, "minimize") => self.minimize(&id, seat).map(|()| true),
             (EventKind::Click, "maximize") => self.toggle_maximized(&id).map(|()| true),
             (EventKind::PointerDown, edges) if is_primary => {
                 self.grab(&id, seat, Some(Edges::parse(edges)))?;
@@ -802,6 +849,7 @@ impl Daemon {
 
     fn emit_activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
         let id = self.waits_for(id);
+        self.used_by(&id, seat);
         self.emit("activate", &id, &[Prop::val("seat", seat)])
     }
 
@@ -855,15 +903,11 @@ impl Daemon {
                     self.configure(&id, size)?;
                 }
             } else {
-                // Keep the bar within reach.
-                let max = Point {
-                    x: (size.w - 80.0).max(0.0),
-                    y: (size.h - BAR).max(0.0),
-                };
-                if window.at.x > max.x || window.at.y > max.y {
-                    window.at.x = window.at.x.min(max.x);
-                    window.at.y = window.at.y.min(max.y);
+                let old = window.at;
+                window.keep_reachable(free);
+                if window.at != old {
                     self.write_position(&id)?;
+                    self.save(&id)?;
                 }
             }
         }

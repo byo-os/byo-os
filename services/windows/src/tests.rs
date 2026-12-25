@@ -290,3 +290,67 @@ fn windows_come_back_before_the_screen_does() {
     t.send("!resize 0 screen width=1000 height=800");
     assert_eq!(t.at("a"), at);
 }
+
+#[test]
+fn windows_stay_on_the_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=5000 y=5000");
+    assert_eq!(t.at("a"), (920.0, 764.0));
+    t.open("b", "width=400 height=300 x=-3000 y=136");
+    assert_eq!(t.at("b"), (-320.0, 100.0));
+    t.send(".maximize app:a");
+    t.send("!resize 0 screen width=600 height=400");
+    has(&t.send(".unmaximize app:a"), "width=400 height=300");
+    assert_eq!(t.at("a"), (520.0, 364.0));
+    // A panel doesn't cover the bar.
+    t.open("c", "width=400 height=300 x=10 y=36");
+    t.send("+reserve w:panels top=30");
+    assert_eq!(t.at("c"), (10.0, 30.0));
+}
+
+#[test]
+fn what_was_not_drawn_yet_is_restored() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.send(".maximize app:a");
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    t.send(".unmaximize app:a");
+    // The app is slow.
+    t.send(".maximize app:a");
+    has(&t.send(".unmaximize app:a"), "width=400 height=300");
+}
+
+#[test]
+fn fullscreen_windows_leave_the_panels() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.send(".fullscreen app:a");
+    t.open("b", "width=400 height=300");
+    assert!(t.window("b").order > 500_000);
+    t.send("-app-window app:a");
+    assert!(t.window("b").order < 500_000);
+}
+
+#[test]
+fn each_seat_has_its_own_windows() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    t.send(".activate app:b seat=x:bob");
+    has(&t.send(".minimize app:b seat=x:bob"), "app:a seat=x:bob");
+    // It wasn't active, so nobody loses the focus.
+    t.open("c", "width=400 height=300");
+    assert!(!t.send(".minimize app:a").contains("!activate"));
+}
+
+#[test]
+fn a_second_drag_ends_the_first() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.open("a-top", "width=400 height=300 x=500 y=136");
+    t.pointer("pointerdown", "app_-a-topleft", 100, 100);
+    assert!(t.window("a").resizing);
+    t.pointer("pointerdown", "app_-a-top-left", 500, 200);
+    assert!(!t.window("a").resizing && !t.window("a").is_grabbed);
+    assert!(t.window("a-top").resizing);
+}
