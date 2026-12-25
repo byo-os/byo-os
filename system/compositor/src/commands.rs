@@ -26,7 +26,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::window::WindowRender;
-use crate::screenshot::ScreenshotRequests;
+use crate::screenshot::{ScreenshotRequest, ScreenshotRequests};
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::tailwind::class_order;
 use crate::transition::state::ActiveTransitions;
@@ -183,8 +183,17 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             } if kind.as_str() == "screenshot" => {
                 if let Some(target) = targets.first() {
                     let has_pointer = props.iter().any(|p| p.key() == "pointer");
+                    let since = props.iter().find_map(|p| match p {
+                        byo::Prop::Value { key, value } if key == "since" => value.parse().ok(),
+                        _ => None,
+                    });
                     let mut requests = world.resource_mut::<ScreenshotRequests>();
-                    requests.0.push((target.to_string(), *seq, has_pointer));
+                    requests.0.push(ScreenshotRequest {
+                        target: target.to_string(),
+                        seq: *seq,
+                        has_pointer,
+                        since,
+                    });
                 }
             }
 

@@ -17,6 +17,7 @@ use bevy::core_pipeline::prepass::PreviousViewData;
 use bevy::ecs::archetype::Archetype;
 use bevy::ecs::change_detection::Tick;
 use bevy::ecs::component::ComponentId;
+use bevy::ecs::observer::{ObservedBy, Observer};
 use bevy::ecs::resource::IsResource;
 use bevy::light::Cascades;
 use bevy::light::cluster::Clusters;
@@ -25,15 +26,17 @@ use bevy::picking::pointer::{PointerInteraction, PointerLocation};
 use bevy::platform::collections::HashSet;
 use bevy::prelude::*;
 use bevy::render::pipelined_rendering::RenderExtractApp;
+use bevy::render::view::screenshot::{Captured, Capturing, Screenshot};
 use bevy::time::TimeReceiver;
 use bevy::transform::components::TransformTreeChanged;
 use bevy::ui::{ComputedUiRenderTargetInfo, ComputedUiTargetCamera};
-use bevy::window::{CursorIcon, WindowOccluded};
+use bevy::window::{CursorIcon, RequestRedraw, WindowOccluded};
 use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
 use crate::render::group::GroupMaterial;
+use crate::screenshot::{Parts, ScreenshotRequests};
 
 /// For how long something may be missing from the screen at most.
 const CORRECTED_AFTER: Duration = Duration::from_millis(250);
@@ -48,11 +51,21 @@ impl NeedsFrame {
     }
 }
 
+/// When frames were drawn, in microseconds of the monotonic clock.
+#[derive(Resource, Default, Clone, Copy)]
+pub struct Drawn {
+    pub last: u64,
+    /// The last one that may look different from the one before.
+    pub new: u64,
+}
+
 pub struct SkipPlugin;
 
 impl Plugin for SkipPlugin {
     fn build(&self, app: &mut App) {
-        app.init_resource::<NeedsFrame>();
+        app.init_resource::<NeedsFrame>()
+            .init_resource::<Drawn>()
+            .add_systems(First, forget_redraws);
     }
 
     fn finish(&self, app: &mut App) {
@@ -73,6 +86,13 @@ impl Plugin for SkipPlugin {
     }
 }
 
+/// Bevy keeps these for several frames, and updates again for each time that it sees them.
+/// That would be as often as it can, as an update that draws nothing doesn't wait either.
+fn forget_redraws(mut redraws: ResMut<Messages<RequestRedraw>>) {
+    // The event loop has seen them after the last update.
+    redraws.clear();
+}
+
 /// The last frame that was drawn.
 #[derive(Default)]
 struct Last {
@@ -90,11 +110,25 @@ impl Last {
         let now = Instant::now();
         let is_late = (self.skipped).is_some_and(|since| now - since >= CORRECTED_AFTER);
         // Both have to be asked, as they remember what they have said.
-        let is_asked_for = is_asked_for(world);
+        let has_other_picture = has_other_picture(world);
         let has_other_window = self.has_other_window(world);
-        if is_late || is_asked_for || has_other_window || self.has_changed(world) {
+        let is_new = has_other_picture || has_other_window || self.has_changed(world);
+        if is_new || is_late || is_asked_for(world) {
             self.tick = Some(world.change_tick());
             self.skipped = None;
+            let now = crate::frame::now();
+            world.resource_mut::<Drawn>().last = now;
+            if is_new {
+                world.resource_mut::<Drawn>().new = now;
+                if !world.resource::<ScreenshotRequests>().0.is_empty() {
+                    // They wait for something new, so this is the right frame.
+                    let result = world.run_system_cached(crate::screenshot::take);
+                    if let Err(e) = result {
+                        warn!("can't take a screenshot: {e}");
+                    }
+                    wake(world);
+                }
+            }
             return true;
         }
         if self.skipped.is_none() {
@@ -138,6 +172,13 @@ impl Last {
         self.ignore::<PointerInteraction>(world);
         self.ignore::<PointerLocation>(world);
         self.ignore::<CursorIcon>(world);
+        // Those of the screenshots.
+        self.ignore::<Screenshot>(world);
+        self.ignore::<Capturing>(world);
+        self.ignore::<Captured>(world);
+        self.ignore::<Parts>(world);
+        self.ignore::<ObservedBy>(world);
+        self.ignore::<Observer>(world);
         let mut removed = world.removed_components().iter();
         let has_removed = removed.any(|(id, messages)| {
             // Resources are taken out of the world for a while when they are used.
@@ -180,11 +221,17 @@ impl Last {
     }
 }
 
-fn is_asked_for(world: &World) -> bool {
+/// Someone wants a frame, even if it looks the same.
+fn is_asked_for(world: &mut World) -> bool {
+    let mut screenshots = world.query_filtered::<(), (With<Screenshot>, Without<Capturing>)>();
+    screenshots.iter(world).next().is_some()
+        || !world.resource::<FrameRequests>().visible.is_empty()
+}
+
+fn has_other_picture(world: &World) -> bool {
     let needs_frame = &world.resource::<NeedsFrame>().0;
     needs_frame.swap(false, Ordering::Relaxed)
         || world.resource::<Conversions>().is_waiting()
-        || !world.resource::<FrameRequests>().visible.is_empty()
         || has_messages::<WindowOccluded>(world)
         || has_messages::<AssetEvent<Image>>(world)
         || has_messages::<AssetEvent<Mesh>>(world)
@@ -197,6 +244,12 @@ fn is_asked_for(world: &World) -> bool {
 fn has_messages<M: Message>(world: &World) -> bool {
     let messages = world.get_resource::<Messages<M>>();
     messages.is_some_and(|m| m.iter_current_update_messages().next().is_some())
+}
+
+fn wake(world: &World) {
+    if let Some(proxy) = world.get_resource::<EventLoopProxyWrapper>() {
+        let _ = proxy.send_event(WinitUserEvent::WakeUp);
+    }
 }
 
 /// Update once more in a moment, even if nothing happens.
@@ -224,6 +277,8 @@ mod tests {
         world.init_resource::<NeedsFrame>();
         world.init_resource::<Conversions>();
         world.init_resource::<FrameRequests>();
+        world.init_resource::<ScreenshotRequests>();
+        world.init_resource::<Drawn>();
         let mut last = Last::default();
         assert!(last.needs_frame(&mut world), "the first one");
         world.clear_trackers();
@@ -250,8 +305,20 @@ mod tests {
         world.despawn(node);
         world.resource::<NeedsFrame>().set();
         check(&mut world, "asked for");
+        let new = world.resource::<Drawn>().new;
         world.resource_mut::<FrameRequests>().visible.push(1);
         assert!(last.needs_frame(&mut world));
+        assert_eq!(world.resource::<Drawn>().new, new, "it looks the same");
+        world.resource_mut::<FrameRequests>().visible.clear();
+        world.clear_trackers();
+
+        let screenshot = world.spawn(Screenshot::primary_window()).id();
+        assert!(last.needs_frame(&mut world), "a screenshot");
+        world.entity_mut(screenshot).insert(Capturing);
+        assert!(!last.needs_frame(&mut world), "it is on its way");
+        world.despawn(screenshot);
+        assert!(!last.needs_frame(&mut world), "it is done");
+        assert_eq!(world.resource::<Drawn>().new, new, "it looks the same");
     }
 
     #[test]

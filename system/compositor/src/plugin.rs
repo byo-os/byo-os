@@ -107,8 +107,10 @@ fn redraw_until_ready(app: &mut App) {
     if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
         render_app.add_systems(
             Render,
-            (move |pipelines: Res<PipelineCache>| {
-                if pipelines.waiting_pipelines().next().is_some() {
+            (move |pipelines: Res<PipelineCache>, mut was_waiting: Local<bool>| {
+                // The last ones are only used in the next frame.
+                let is_waiting = pipelines.waiting_pipelines().next().is_some();
+                if std::mem::replace(&mut *was_waiting, is_waiting) || is_waiting {
                     needs.set();
                     let _ = proxy.send_event(WinitUserEvent::WakeUp);
                 }

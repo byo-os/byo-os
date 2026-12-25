@@ -115,3 +115,7 @@ The other way around, the compositor shares what is on the screen where a view i
 It is that of the next frame, with everything that is in front of the view, but the mouse
 pointer only if it is asked for with the flag `pointer`. For all of the screen, use a view that fills it. The program should open the memory
 soon, as only the last few pictures are kept.
+
+To record the screen, ask for the next picture with `since` and the `time` of the last one.
+The answer comes once there is something new on the screen, or with `pointer`, once that has
+moved.

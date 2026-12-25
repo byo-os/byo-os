@@ -3,6 +3,7 @@
 
 use std::collections::HashMap;
 use std::io;
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
@@ -44,7 +45,14 @@ use crate::state::{State, now};
 type Area = Rectangle<i32, Physical>;
 
 /// What the app has got before, to see whether anything is new.
-type Last = Arc<Mutex<Vec<u8>>>;
+type Last = Arc<Mutex<Known>>;
+
+#[derive(Default)]
+struct Known {
+    picture: Vec<u8>,
+    /// When the compositor drew it. It may have drawn it again since.
+    time: Option<String>,
+}
 
 enum Frame {
     Wlr { frame: WlrFrame, has_damage: bool },
@@ -177,9 +185,14 @@ impl State {
 
     fn capture(&mut self, wish: Wish) {
         let seq = self.out.next("screenshot");
-        let pointer = wish.has_pointer.then(|| Prop::flag("pointer"));
+        let mut props = Vec::new();
+        props.extend(wish.has_pointer.then(|| Prop::flag("pointer")));
+        if wish.waits_for_change {
+            let last = wish.last.lock().expect("nobody panics with it");
+            props.extend(last.time.clone().map(|time| Prop::val("since", time)));
+        }
         self.out
-            .batch(|em| em.request("screenshot", seq, "screen", pointer.as_slice()));
+            .batch(|em| em.request("screenshot", seq, "screen", &props));
         self.captures.wishes.insert(seq, wish);
     }
 
@@ -202,10 +215,11 @@ impl State {
             return wish.fail(FailureReason::BufferConstraints);
         };
         let mut last = wish.last.lock().expect("nobody panics with it");
-        let changed = changed_rows(&last, &part, wish.area.size.w as usize);
+        let changed = changed_rows(&last.picture, &part, wish.area.size.w as usize);
+        last.time = prop(props, "time").map(str::to_owned);
         if changed.is_none() && wish.waits_for_change {
             drop(last);
-            return self.later(|state| state.capture(wish));
+            return self.capture(wish);
         }
         let result = match wish.buffer.data::<ShmBuffer>() {
             Some(buffer) => buffer.write(&part),
@@ -215,7 +229,7 @@ impl State {
             tracing::warn!("can't write a screenshot: {e}");
             return wish.fail(FailureReason::BufferConstraints);
         }
-        *last = part;
+        last.picture = part;
         let micros = prop(props, "time").and_then(|t| t.parse().ok());
         let time = micros.map_or_else(now, Duration::from_micros);
         wish.done(changed.unwrap_or_default(), time);
@@ -252,6 +266,7 @@ pub struct WlrFrameData {
     has_pointer: bool,
     area: Area,
     last: Last,
+    is_used: AtomicBool,
 }
 
 impl GlobalDispatch<WlrManager, ()> for State {
@@ -298,6 +313,8 @@ impl Dispatch<WlrManager, Last> for State {
                 height,
                 ..
             } => {
+                let [x, y] = [x, y].map(|n| n.clamp(-1_000_000, 1_000_000));
+                let [width, height] = [width, height].map(|n| n.clamp(0, 1_000_000));
                 let area = Rectangle::<i32, Logical>::new((x, y).into(), (width, height).into());
                 let area = area.to_f64().to_physical(state.scale).to_i32_round();
                 let area = area.intersection(screen).unwrap_or_default();
@@ -310,6 +327,7 @@ impl Dispatch<WlrManager, Last> for State {
             has_pointer: overlay_cursor != 0,
             area,
             last,
+            is_used: AtomicBool::new(false),
         };
         let frame = data_init.init(frame, data);
         if area.is_empty() {
@@ -340,6 +358,10 @@ impl Dispatch<WlrFrame, WlrFrameData> for State {
             Request::CopyWithDamage { buffer } => (buffer, true),
             _ => return,
         };
+        if data.is_used.swap(true, Ordering::Relaxed) {
+            frame.post_error(Error::AlreadyUsed, "there is a picture in it already");
+            return;
+        }
         if !fits(&buffer, data.area.size) {
             frame.post_error(
                 Error::InvalidBuffer,
