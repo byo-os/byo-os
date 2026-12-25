@@ -85,7 +85,7 @@ impl ShmBuffer {
         match self.format {
             "nv12" => format!("{} {luma}", self.offset),
             "yuv420" => {
-                let chroma = (self.stride / 2) as i64 * ((self.height + 1) / 2) as i64;
+                let chroma = (self.stride / 2) as i64 * ((self.height as i64 + 1) / 2);
                 format!("{} {luma} {}", self.offset, luma + chroma)
             }
             _ => self.offset.to_string(),

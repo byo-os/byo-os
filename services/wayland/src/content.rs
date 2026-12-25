@@ -1,19 +1,19 @@
 //! What a surface shows. Each has a `buffer` and a `view` of the same number.
 
-use std::cell::{Cell, RefCell};
+use std::cell::RefCell;
 use std::io::{self, Write};
-use std::rc::Rc;
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use byo::Prop;
 use byo::emitter::Emitter;
 use smithay::backend::allocator::Buffer;
 use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::reexports::calloop::RegistrationToken;
-use smithay::reexports::wayland_server::Resource;
 use smithay::reexports::wayland_server::protocol::wl_buffer::WlBuffer;
 use smithay::reexports::wayland_server::protocol::wl_callback::WlCallback;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::reexports::wayland_server::{Client, Resource};
 use smithay::utils::{Logical, Rectangle, Size};
 use smithay::wayland::alpha_modifier::AlphaModifierSurfaceCachedState;
 use smithay::wayland::compositor::{
@@ -34,6 +34,14 @@ use crate::timing::{self, Waiting};
 
 /// Cursors can't be larger.
 pub const MAX_CURSOR: i32 = 256;
+
+/// A picture that the GPU still draws.
+pub struct GpuWait {
+    pub token: RegistrationToken,
+    pub client: Client,
+    /// Also if the surface is gone, and nobody looks any more.
+    pub is_done: Arc<AtomicBool>,
+}
 
 #[derive(Debug, Clone)]
 enum Pixels {
@@ -121,7 +129,7 @@ pub struct Content {
     pub keeps_awake: u32,
     pub callbacks: Callbacks,
     /// What tells us that the GPU is done, and whether it has. It may never be.
-    waiting: Vec<(RegistrationToken, Rc<Cell<bool>>)>,
+    waiting: Vec<GpuWait>,
 }
 
 impl Content {
@@ -157,15 +165,17 @@ impl Content {
         with_states(surface, |states| Self::with(states, f))
     }
 
-    pub fn waits_for_gpu(&mut self, token: RegistrationToken, is_done: Rc<Cell<bool>>) {
-        self.waiting.retain(|(_, is_done)| !is_done.get());
-        self.waiting.push((token, is_done));
+    pub fn waits_for_gpu(&mut self, wait: GpuWait) {
+        self.waiting.retain(|w| !w.is_done.load(Ordering::Relaxed));
+        self.waiting.push(wait);
     }
 
     /// What isn't needed any more, as the surface is gone.
-    pub fn stop_waiting(&mut self) -> Vec<RegistrationToken> {
-        let waiting = self.waiting.drain(..).filter(|(_, is_done)| !is_done.get());
-        waiting.map(|(token, _)| token).collect()
+    pub fn stop_waiting(&mut self) -> Vec<GpuWait> {
+        // The parent may wait for the same.
+        let waiting = self.waiting.drain(..);
+        let waiting = waiting.filter(|w| !w.is_done.swap(true, Ordering::Relaxed));
+        waiting.collect()
     }
 
     pub fn has_buffer(&self) -> bool {
@@ -215,12 +225,16 @@ impl Content {
         let scale = self.scale as f64 * client_scale;
         let (width, height) = attached.size();
         let full = Size::<f64, Logical>::from((width as f64 / scale, height as f64 / scale));
-        let source = viewport.src.unwrap_or(Rectangle::from_size(full));
+        // Smithay only converts the size of the surface for X11 apps, and not this.
+        let source = viewport.src.map(|src| {
+            let scale = self.scale as f64;
+            Rectangle::new(src.loc.upscale(scale), src.size.upscale(scale))
+        });
+        let pixels = source.unwrap_or(Rectangle::from_size(full.upscale(scale)));
         self.size = match viewport.dst {
             Some(size) => size.to_f64(),
-            None => source.size,
+            None => pixels.size.downscale(scale),
         };
-        let pixels = Rectangle::new(source.loc.upscale(scale), source.size.upscale(scale));
         self.source = viewport.src.map(|_| pixels);
 
         if is_attached {

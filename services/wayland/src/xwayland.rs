@@ -250,6 +250,26 @@ impl State {
         }
     }
 
+    /// Tell Xwayland that a window is in front now, together with its dialogs.
+    pub fn raise_x11(&mut self, id: &str) {
+        let is_above = |r: &&crate::root::Root| r.id == id || r.parent.as_deref() == Some(id);
+        let mut above: Vec<_> = self.roots.iter().filter(is_above).collect();
+        above.sort_by_key(|r| r.id != id);
+        let windows = above.into_iter().filter_map(|r| match &r.role {
+            Role::X11(window) if r.is_mapped => Some(window.clone()),
+            _ => None,
+        });
+        let windows: Vec<_> = windows.collect();
+        let Some(wm) = self.x11.wm() else {
+            return;
+        };
+        for window in windows {
+            if let Err(e) = wm.raise_window(&window) {
+                tracing::warn!("can't raise an X11 window: {e}");
+            }
+        }
+    }
+
     fn x11_root(&mut self, window: &X11Surface) -> Option<String> {
         let is_it = |r: &&crate::root::Root| matches!(&r.role, Role::X11(w) if w == window);
         self.roots.iter().find(is_it).map(|r| r.id.clone())

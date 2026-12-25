@@ -357,6 +357,7 @@ impl State {
         };
         let is_active = flag(props, "active");
         let root = &mut self.roots[index];
+        let was_active = root.is_active;
         let place = number(props, "x").zip(number(props, "y"));
         root.at = place.map_or(root.at, Point::from);
         let size = number(props, "width").zip(number(props, "height"));
@@ -407,6 +408,10 @@ impl State {
             Role::X11(window) => {
                 let window = window.clone();
                 let at = root.at.to_i32_round();
+                if place.is_some() && root.asked.is_some_and(|asked| asked != at) {
+                    // It has been moved since, and the app may ask for the same again.
+                    root.asked = None;
+                }
                 let _ = window.set_activated(is_active);
                 self.x11.set_active(&window, is_active);
                 let _ = window.set_maximized(mode == "maximized");
@@ -419,6 +424,9 @@ impl State {
             // Those on top are last.
             let root = self.roots.remove(index);
             self.roots.push(root);
+            if !was_active {
+                self.raise_x11(id);
+            }
         }
         if has_new_radius {
             self.refresh(id);
@@ -433,10 +441,19 @@ impl State {
         let mut callbacks = Callbacks::default();
         let mut root = self.roots.remove(index);
         let was_mapped = root.is_mapped;
-        let gone = root.update(&mut callbacks);
+        let mut gone = root.update(&mut callbacks);
+        // It may be part of another window now.
+        let is_elsewhere =
+            |s: &WlSurface| (self.roots.iter()).any(|r| r.surfaces.iter().any(|p| p.surface == *s));
+        gone.retain(|s| !is_elsewhere(s));
         if !root.is_mapped {
             if was_mapped {
                 self.unmap(&mut root);
+                gone.iter().for_each(|s| self.output.leave(s));
+                self.out.batch(|em| {
+                    let mut gone = gone.iter().filter(|s| s.is_alive());
+                    gone.try_for_each(|s| Content::of(s, |c| c.hide(em)))
+                });
             }
             self.roots.insert(index, root);
             self.finish_soon(callbacks);
@@ -561,9 +578,7 @@ impl State {
             }
             Content::of(surface, |c| c.hide(em))
         });
-        for token in Content::of(surface, Content::stop_waiting) {
-            self.handle.remove(token);
-        }
+        self.stop_waiting(surface);
         // The compositor may be looking at the last picture right now.
         let surface = surface.clone();
         self.later(move |_| Content::of(&surface, Content::let_go));

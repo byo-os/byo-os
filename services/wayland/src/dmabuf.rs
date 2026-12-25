@@ -4,20 +4,20 @@
 //! compositor, so it is asked first. Clients that connected before that wouldn't find out
 //! about it, so nobody can connect until there is an answer.
 
-use std::cell::Cell;
 use std::os::fd::{AsRawFd, BorrowedFd, OwnedFd};
-use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use byo::Prop;
 use smithay::backend::allocator::dmabuf::Dmabuf;
 use smithay::backend::allocator::{Buffer, Format, Fourcc, Modifier};
 use smithay::backend::drm::{DrmDeviceFd, DrmNode};
 use smithay::reexports::calloop::Interest;
-use smithay::reexports::wayland_server::Resource;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
+use smithay::reexports::wayland_server::{Client, Resource};
 use smithay::utils::DeviceFd;
 use smithay::wayland::compositor::{
-    BufferAssignment, CompositorHandler, SurfaceAttributes, add_blocker, add_pre_commit_hook,
+    Blocker, BlockerState, BufferAssignment, SurfaceAttributes, add_blocker, add_pre_commit_hook,
     with_states,
 };
 use smithay::wayland::dmabuf::{
@@ -27,9 +27,9 @@ use smithay::wayland::drm_syncobj::{
     DrmSyncobjCachedState, DrmSyncobjHandler, DrmSyncobjState, supports_syncobj_eventfd,
 };
 
-use crate::content::Content;
+use crate::content::{Content, GpuWait};
 use crate::out::prop;
-use crate::state::State;
+use crate::state::{State, client_state};
 
 /// Formats by the names that `buffer` has for them.
 const FORMATS: [(&str, Fourcc); 13] = [
@@ -203,6 +203,21 @@ impl State {
         roots.iter().for_each(|id| self.refresh(id));
     }
 
+    /// The surface doesn't wait for the GPU any more. Others that did so together with it can
+    /// go on.
+    pub fn stop_waiting(&mut self, surface: &WlSurface) {
+        let waiting = Content::of(surface, Content::stop_waiting);
+        for GpuWait { token, client, .. } in waiting {
+            self.handle.remove(token);
+            self.later(move |state| state.unblock(&client));
+        }
+    }
+
+    fn unblock(&mut self, client: &Client) {
+        let display = self.display.clone();
+        client_state(client).blocker_cleared(self, &display);
+    }
+
     /// What a client commits is only looked at when the GPU has drawn it.
     pub fn wait_for_gpu(&mut self, surface: &WlSurface) {
         add_pre_commit_hook::<Self, _>(surface, |state, _, surface| {
@@ -219,23 +234,27 @@ impl State {
                 return;
             };
             let handle = state.handle.clone();
-            let ready = move |state: &mut State| {
-                let display = state.display.clone();
-                let compositor = state.client_compositor_state(&client);
-                compositor.blocker_cleared(state, &display);
-            };
+            let waiting_client = client.clone();
+            let ready = move |state: &mut State| state.unblock(&client);
             if let Some(Ok((blocker, source))) = acquire.map(|a| a.generate_blocker()) {
                 let ready = ready.clone();
-                let is_done = Rc::new(Cell::new(false));
+                let is_done = Arc::new(AtomicBool::new(false));
                 let done = is_done.clone();
                 let waiting = handle.insert_source(source, move |_, _, state| {
-                    done.set(true);
+                    done.store(true, Ordering::Relaxed);
                     ready(state);
                     Ok(())
                 });
                 if let Ok(token) = waiting {
-                    add_blocker(surface, blocker);
-                    Content::of(surface, |c| c.waits_for_gpu(token, is_done));
+                    let is_over = is_done.clone();
+                    add_blocker(surface, UnlessOver { blocker, is_over });
+                    Content::of(surface, |c| {
+                        c.waits_for_gpu(GpuWait {
+                            token,
+                            client: waiting_client,
+                            is_done,
+                        })
+                    });
                 }
                 return;
             }
@@ -250,6 +269,21 @@ impl State {
                 }
             }
         });
+    }
+}
+
+/// Nobody looks whether the GPU is done once the surface is gone.
+struct UnlessOver<B> {
+    blocker: B,
+    is_over: Arc<AtomicBool>,
+}
+
+impl<B: Blocker> Blocker for UnlessOver<B> {
+    fn state(&self) -> BlockerState {
+        match self.is_over.load(Ordering::Relaxed) {
+            true => BlockerState::Released,
+            false => self.blocker.state(),
+        }
     }
 }
 
