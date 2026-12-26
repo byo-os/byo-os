@@ -50,6 +50,52 @@ decoration {
   border-radius: $window-radius;
 }
 
+/* Of windows that can't have a shadow of their own, as in X11. We draw one. */
+.solid-csd decoration,
+.solid-csd decoration:backdrop,
+window.solid-csd,
+window.solid-csd:backdrop {
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+}
+.solid-csd headerbar,
+.solid-csd .titlebar {
+  margin: 0;
+}
+
+/* Questions, with buttons like those everywhere else instead of ones from edge to edge */
+messagedialog .titlebar,
+messagedialog .titlebar:backdrop,
+window.dialog.message .titlebar,
+window.dialog.message .titlebar:backdrop {
+  background: @byo_surface;
+  border: none;
+}
+messagedialog .dialog-action-area,
+messagedialog.csd .dialog-action-area,
+window.dialog.message.csd .dialog-action-area {
+  padding: 4px 6px 10px;
+}
+messagedialog .dialog-action-area button,
+messagedialog .dialog-action-area button:first-child,
+messagedialog .dialog-action-area button:last-child,
+messagedialog .dialog-action-area.linked > button,
+messagedialog .dialog-action-area.linked:not(.vertical) > button:first-child,
+messagedialog .dialog-action-area.linked:not(.vertical) > button:last-child,
+messagedialog.csd .dialog-action-area button,
+messagedialog.csd .dialog-action-area button:first-child,
+messagedialog.csd .dialog-action-area button:last-child,
+window.dialog.message.csd .dialog-action-area button,
+window.dialog.message.csd .dialog-action-area button:first-child,
+window.dialog.message.csd .dialog-action-area button:last-child {
+  margin: 0 4px;
+  padding: 4px 14px;
+  border: 1px solid transparent;
+  border-radius: $control-radius;
+}
+
 label {
   text-shadow: none;
 }
@@ -90,6 +136,40 @@ window.csd > .titlebar,
 }
 window.csd.maximized > .titlebar,
 window.csd.fullscreen > .titlebar {
+  border-radius: 0;
+}
+/* There is something next to them, or they are sheets. */
+.tiled decoration,
+.tiled decoration:backdrop,
+messagedialog.csd.tiled decoration {
+  margin: 0;
+  box-shadow: none;
+}
+window.csd.tiled,
+.background.csd.tiled,
+window.csd.tiled > .titlebar,
+window.csd.tiled > headerbar,
+.background.csd.tiled > .titlebar,
+window.csd.tiled-top,
+.background.csd.tiled-top,
+window.csd.tiled-top > .titlebar,
+window.csd.tiled-top > headerbar,
+.background.csd.tiled-top > .titlebar,
+window.csd.tiled-right,
+.background.csd.tiled-right,
+window.csd.tiled-right > .titlebar,
+window.csd.tiled-right > headerbar,
+.background.csd.tiled-right > .titlebar,
+window.csd.tiled-bottom,
+.background.csd.tiled-bottom,
+window.csd.tiled-bottom > .titlebar,
+window.csd.tiled-bottom > headerbar,
+.background.csd.tiled-bottom > .titlebar,
+window.csd.tiled-left,
+.background.csd.tiled-left,
+window.csd.tiled-left > .titlebar,
+window.csd.tiled-left > headerbar,
+.background.csd.tiled-left > .titlebar {
   border-radius: 0;
 }
 headerbar .title,

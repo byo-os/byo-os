@@ -1,12 +1,16 @@
 // The platform theme: fonts, colors, icons and which style to use. All else, such as menu bars on
 // D-Bus and tray icons, is as for any Unix.
 
+#include "files.h"
 #include "look.h"
+#include "shell.h"
 
 #include <QApplication>
 #include <QEvent>
+#include <QPointer>
 #include <QStyle>
 #include <QWidget>
+#include <QWindow>
 #include <private/qgenericunixthemes_p.h>
 #if QT_VERSION >= QT_VERSION_CHECK(6, 0, 0)
 #include <QStyleHints>
@@ -21,6 +25,8 @@ public:
     Theme()
     {
         load();
+        if (auto *app = QCoreApplication::instance())
+            app->installEventFilter(this);
         connect(&m_look, &Look::changed, this, [this] {
             load();
             QIcon::setThemeName(m_look.text("icon-theme", QStringLiteral("Nudge")));
@@ -88,6 +94,35 @@ public:
         return m_look.isDark() ? Appearance::Dark : Appearance::Light;
     }
 #endif
+
+    bool usePlatformNativeDialog(DialogType type) const override
+    {
+        if (type == FileDialog)
+            return ::FileDialog::isThere();
+        return QGenericUnixTheme::usePlatformNativeDialog(type);
+    }
+
+    QPlatformDialogHelper *createPlatformDialogHelper(DialogType type) const override
+    {
+        if (type == FileDialog && ::FileDialog::isThere())
+            return new ::FileDialog;
+        return QGenericUnixTheme::createPlatformDialogHelper(type);
+    }
+
+    bool eventFilter(QObject *object, QEvent *event) override
+    {
+#if QT_VERSION < QT_VERSION_CHECK(6, 8, 0)
+        if (event->type() == QEvent::Show && object->isWindowType()) {
+            auto *window = static_cast<QWindow *>(object);
+            if (window->modality() != Qt::NonModal && window->transientParent()) {
+                // It has no surface yet.
+                const auto say = [window = QPointer<QWindow>(window)] { Shell::setModal(window); };
+                QMetaObject::invokeMethod(window, say, Qt::QueuedConnection);
+            }
+        }
+#endif
+        return QObject::eventFilter(object, event);
+    }
 
 private:
     void load()

@@ -97,6 +97,8 @@ What Wine 9, which this was tried with, can't do:
 `GTK_USE_PORTAL=1` (GTK 3) or `GDK_DEBUG=portals` (GTK 4), which are set if there is one. Then it
 uses our dialogs for files, too. The portal must have no other backend for settings than ours, see
 [`byo-portals.conf`](../../system/boot/byo-portals.conf). Qt gets `QT_QPA_PLATFORMTHEME=byo`.
+Our plugin for Qt uses the portal for file dialogs, too, and tells Wayland which dialogs are modal, which Qt itself only
+does since 6.8. So they are [sheets](../windows/WINDOWS.md#sheets).
 All of that is in an `environment` object, so this needs the rule `allow set *`.
 
 ## Mouse pointers
@@ -120,5 +122,6 @@ cmake -S services/toolkits/qt -B build -DQT=6 && cmake --build build && cmake --
 
 It needs the headers of Qt, including the private ones (`qt6-base-dev` and `qt6-base-private-dev`,
 or `qtbase5-dev` and `qtbase5-private-dev`), and works only with the version of Qt that it was built
-with. `system/boot/install.sh` does it for each Qt that has them. Without the plugins, Qt apps look
+with. With those of Wayland (`libwayland-dev` and `wayland-protocols`), dialogs belong to their windows there.
+`system/boot/install.sh` does it for each Qt that has them. Without the plugins, Qt apps look
 like they do anywhere else.
