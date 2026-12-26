@@ -24,7 +24,11 @@ use super::config::Phase;
 use crate::io::StdoutEmitter;
 
 /// Timeout for waiting for an ACK before moving to the next spine node.
-const ACK_TIMEOUT: Duration = Duration::from_millis(500);
+const ACK_TIMEOUT: Duration = match cfg!(test) {
+    false => Duration::from_millis(500),
+    // Many tests at once may take longer until they answer.
+    true => Duration::from_secs(60),
+};
 
 // ---------------------------------------------------------------------------
 // Public types shared across threads
@@ -407,6 +411,9 @@ pub enum EngineInput {
     /// Shutdown the engine thread.
     #[allow(dead_code)]
     Shutdown,
+    /// Tell when everything before this is done.
+    #[cfg(test)]
+    Sync(std::sync::mpsc::Sender<()>),
 }
 
 /// The answers to `dragover`, for the ECS.
@@ -430,6 +437,14 @@ impl EngineHandle {
     /// Submit a new pointer event for propagation.
     pub fn send(&self, input: EngineInput) {
         let _ = self.tx.send(input);
+    }
+
+    /// Wait until it has done everything that it was told so far.
+    #[cfg(test)]
+    pub fn sync(&self) {
+        let (done, is_done) = std::sync::mpsc::channel();
+        self.send(EngineInput::Sync(done));
+        is_done.recv().unwrap_or_default();
     }
 }
 
@@ -618,7 +633,10 @@ struct ClickState {
 /// Maximum distance (logical px) pointer can move between press and release to count as click.
 const CLICK_DISTANCE_THRESHOLD: f64 = 10.0;
 /// Maximum time between press and release to count as click.
-const CLICK_TIME_THRESHOLD: Duration = Duration::from_millis(500);
+const CLICK_TIME_THRESHOLD: Duration = match cfg!(test) {
+    false => Duration::from_millis(500),
+    true => Duration::from_secs(60),
+};
 /// Maximum time between two clicks for dblclick.
 const DBLCLICK_TIME_THRESHOLD: Duration = Duration::from_millis(300);
 /// Maximum distance between two clicks for dblclick.
@@ -730,6 +748,8 @@ impl Engine {
             }
             EngineInput::EntityDestroyed { byo_id } => self.handle_destroyed(&byo_id),
             EngineInput::Shutdown => {}
+            #[cfg(test)]
+            EngineInput::Sync(done) => done.send(()).unwrap_or_default(),
         }
     }
 

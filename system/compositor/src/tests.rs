@@ -29,7 +29,7 @@ fn app() -> App {
 }
 
 /// What the compositor has written.
-struct Output(Arc<Mutex<Vec<u8>>>);
+struct Output(Arc<Mutex<Vec<u8>>>, events::engine::EngineHandle);
 
 impl Output {
     /// Wait until there is something, and take it.
@@ -49,6 +49,8 @@ impl Output {
     /// Take what is there, if anything.
     fn take_now(&self) -> String {
         std::thread::sleep(Duration::from_millis(20));
+        // Its thread may have to wait for others.
+        self.1.sync();
         String::from_utf8(std::mem::take(&mut *self.0.lock().unwrap())).unwrap()
     }
 }
@@ -56,7 +58,11 @@ impl Output {
 fn app_with_output() -> (App, Output) {
     let (emitter, output) = io::StdoutEmitter::to_buffer();
     let app = app_with_emitter(emitter);
-    let output = Output(output);
+    let engine = app
+        .world()
+        .resource::<events::engine::EngineHandle>()
+        .clone();
+    let output = Output(output, engine);
     // What it says when it starts, such as which colors there are
     output.take_now();
     (app, output)
@@ -1937,7 +1943,7 @@ fn cursors_are_those_of_what_the_pointer_is_over() {
 fn seats_become_idle() {
     let (mut app, output) = app_with_output();
     let wait = |app: &mut App| {
-        std::thread::sleep(Duration::from_millis(60));
+        std::thread::sleep(Duration::from_millis(450));
         app.update();
         app.update();
         output.take_now()
@@ -1945,7 +1951,7 @@ fn seats_become_idle() {
     send(&mut app, "+view a:v width=9 height=9 keep-awake");
     send(
         &mut app,
-        "?idle 0 seat after=40 ?idle 1 seat after=40 only-input",
+        "?idle 0 seat after=400 ?idle 1 seat after=400 only-input",
     );
     let sent = wait(&mut app);
     assert!(
@@ -2054,6 +2060,20 @@ fn things_can_be_dragged() {
     mouse(&mut app, 50.0, 120.0, release);
     let sent = talk(&mut app, &output, |_| "handled=false");
     assert!(sent.contains("!dragend 1 a:d") && !sent.contains("!drop"));
+
+    // A late answer about another place doesn't count.
+    send(&mut app, "-drag a:d");
+    begin(&mut app, "");
+    talk(&mut app, &output, takes);
+    mouse(&mut app, 50.0, 120.0, None);
+    mouse(&mut app, 50.0, 50.0, None);
+    mouse(&mut app, 50.0, 50.0, release);
+    let sent = talk(&mut app, &output, takes);
+    assert!(sent.contains("!dragover"), "{sent}");
+    assert!(
+        sent.contains("!dragend 2 a:d") && !sent.contains("!drop"),
+        "{sent}"
+    );
 
     // The source or the escape key ends it.
     for by_key in [false, true] {

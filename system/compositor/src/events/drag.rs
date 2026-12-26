@@ -87,6 +87,8 @@ struct Drag {
     /// Nobody has answered the last one yet.
     is_waiting: bool,
     is_released: bool,
+    /// What is below it was asked after that, so it is about where it was released.
+    is_asked_last: bool,
 }
 
 /// What is being dragged now.
@@ -186,6 +188,7 @@ pub fn update_drags(
             last: None,
             is_waiting: false,
             is_released: false,
+            is_asked_last: false,
         };
         // Each seat only drags one thing.
         if pointer.is_some() {
@@ -242,7 +245,7 @@ pub fn update_drags(
         {
             drag.at = at;
         }
-        let is_last = drag.is_released && !drag.is_waiting;
+        let is_last = drag.is_asked_last && !drag.is_waiting;
         drag.is_released |= !dispatcher.is_pressed(&drag.pointer);
         if is_last || is_cancelled {
             if is_cancelled {
@@ -295,6 +298,7 @@ pub fn update_drags(
                 dispatcher.drag_over(over.entity, &drag.pointer, over.at, about);
                 drag.last = Some((over, Instant::now()));
                 drag.is_waiting = true;
+                drag.is_asked_last = drag.is_released;
             }
         }
         redraw.write(RequestRedraw);
