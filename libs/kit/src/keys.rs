@@ -32,7 +32,7 @@ impl KeyStyle {
     /// How to show keys such as `Ctrl+Shift+N`, which is what apps say. On a Mac, that is ⇧⌘N.
     pub fn show(self, keys: &str) -> String {
         if self == Self::Pc || keys.is_empty() {
-            return keys.to_owned();
+            return keys.replace("Control+", "Ctrl+");
         }
         // The plus can be a key itself.
         let (mods, key) = match keys.strip_suffix("++") {
@@ -45,7 +45,9 @@ impl KeyStyle {
             let at = match name.to_lowercase().as_str() {
                 "alt" | "option" => 1,
                 "shift" => 2,
-                "ctrl" | "control" | "meta" | "super" | "cmd" => 3,
+                // What is really Control there, unlike Ctrl
+                "control" => 0,
+                "ctrl" | "meta" | "super" | "cmd" => 3,
                 // Something that we don't know
                 _ => return keys.to_owned(),
             };
@@ -98,6 +100,7 @@ mod tests {
         let show = |keys| KeyStyle::Mac.show(keys);
         assert_eq!(show("Ctrl+Shift+N"), "⇧⌘N");
         assert_eq!(show("Ctrl+Alt+s"), "⌥⌘S");
+        assert_eq!(show("Control+Alt+Left"), "⌃⌥←");
         assert_eq!(show("Ctrl++"), "⌘+");
         assert_eq!(show("Shift+Del"), "⇧⌦");
         assert_eq!(show("Alt+Left"), "⌘[");

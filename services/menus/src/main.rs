@@ -86,23 +86,23 @@ struct Menus {
 /// Parts of the screen that a window can fill, with what they are called and their keys. See
 /// `WINDOWS.md`. There is a line for each empty one.
 const TILES: [(&str, &str, &str); 17] = [
-    ("left", "Left half", "Ctrl+Alt+Left"),
-    ("right", "Right half", "Ctrl+Alt+Right"),
+    ("left", "Left half", "Control+Alt+Left"),
+    ("right", "Right half", "Control+Alt+Right"),
     ("top", "Top half", ""),
     ("bottom", "Bottom half", ""),
     ("", "", ""),
-    ("top-left", "Top left", "Ctrl+Alt+U"),
-    ("top-right", "Top right", "Ctrl+Alt+I"),
-    ("bottom-left", "Bottom left", "Ctrl+Alt+J"),
-    ("bottom-right", "Bottom right", "Ctrl+Alt+K"),
+    ("top-left", "Top left", "Control+Alt+U"),
+    ("top-right", "Top right", "Control+Alt+I"),
+    ("bottom-left", "Bottom left", "Control+Alt+J"),
+    ("bottom-right", "Bottom right", "Control+Alt+K"),
     ("", "", ""),
-    ("left-third", "Left third", "Ctrl+Alt+D"),
-    ("center-third", "Center third", "Ctrl+Alt+F"),
-    ("right-third", "Right third", "Ctrl+Alt+G"),
-    ("left-two-thirds", "Left two thirds", "Ctrl+Alt+E"),
-    ("right-two-thirds", "Right two thirds", "Ctrl+Alt+T"),
+    ("left-third", "Left third", "Control+Alt+D"),
+    ("center-third", "Center third", "Control+Alt+F"),
+    ("right-third", "Right third", "Control+Alt+G"),
+    ("left-two-thirds", "Left two thirds", "Control+Alt+E"),
+    ("right-two-thirds", "Right two thirds", "Control+Alt+T"),
     ("", "", ""),
-    ("center", "Center", "Ctrl+Alt+C"),
+    ("center", "Center", "Control+Alt+C"),
 ];
 
 /// A menu that is being made
