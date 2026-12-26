@@ -5,6 +5,7 @@ members = [
     "apps/agenda",
     "apps/browser",
     "apps/keyring",
+    "apps/licenses",
     "apps/commands",
     "apps/desktop",
     "apps/explorer",

@@ -2,7 +2,7 @@
 
 `byo-menus` adds to the [menu bar](../DESKTOP.md#menu-bars) what apps don't have themselves:
 
-- A menu with the name of the app: what its `.desktop` file offers, hiding it, and quitting
+- A menu with the name of the app: a window about it with its [credits](../../apps/licenses/LICENSES.md), what its `.desktop` file offers, hiding it, and quitting
 - A menu for its windows
 - Menu bars that someone has written for apps that have none, or not the one that they want
 

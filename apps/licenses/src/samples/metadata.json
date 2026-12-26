@@ -1,0 +1,549 @@
+{
+ "packages": [
+  {
+   "name": "byo-one",
+   "version": "0.1.0",
+   "id": "path+file://ROOT/byo-one#0.1.0",
+   "license": null,
+   "license_file": null,
+   "description": null,
+   "source": null,
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "bin"
+     ],
+     "crate_types": [
+      "bin"
+     ],
+     "name": "byo-one",
+     "src_path": "ROOT/byo-one/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/byo-one/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "byo-two",
+   "version": "0.1.0",
+   "id": "path+file://ROOT/byo-two#0.1.0",
+   "license": null,
+   "license_file": null,
+   "description": null,
+   "source": null,
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "byo-two",
+     "src_path": "ROOT/byo-two/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    },
+    {
+     "kind": [
+      "bin"
+     ],
+     "crate_types": [
+      "bin"
+     ],
+     "name": "byo-two",
+     "src_path": "ROOT/byo-two/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/byo-two/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "byo-lib",
+   "version": "0.1.0",
+   "id": "path+file://ROOT/byo-lib#0.1.0",
+   "license": null,
+   "license_file": null,
+   "description": null,
+   "source": null,
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "byo-lib",
+     "src_path": "ROOT/byo-lib/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/byo-lib/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "left",
+   "version": "1.2.3",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#left@1.2.3",
+   "license": "MIT OR Apache-2.0",
+   "license_file": null,
+   "description": " Something to the left\n of others. ",
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "left",
+     "src_path": "ROOT/left/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/left/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [
+    "Ana Lima <ana@example.org>"
+   ],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": "https://example.org/left",
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "deeper",
+   "version": "0.4.0",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#deeper@0.4.0",
+   "license": "MIT",
+   "license_file": null,
+   "description": null,
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "deeper",
+     "src_path": "ROOT/deeper/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/deeper/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [
+    "Bo Ek <bo@example.org>"
+   ],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": "https://example.org/deeper",
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "macros",
+   "version": "1.0.0",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#macros@1.0.0",
+   "license": "MIT",
+   "license_file": null,
+   "description": null,
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "proc-macro"
+     ],
+     "crate_types": [
+      "proc-macro"
+     ],
+     "name": "macros",
+     "src_path": "ROOT/macros/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/macros/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "for-macros",
+   "version": "1.0.0",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#for-macros@1.0.0",
+   "license": "MIT",
+   "license_file": null,
+   "description": null,
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "for-macros",
+     "src_path": "ROOT/for-macros/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/for-macros/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "only-tests",
+   "version": "1.0.0",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#only-tests@1.0.0",
+   "license": "GPL-3.0-only",
+   "license_file": null,
+   "description": null,
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "only-tests",
+     "src_path": "ROOT/only-tests/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/only-tests/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  },
+  {
+   "name": "only-build",
+   "version": "1.0.0",
+   "id": "registry+https://github.com/rust-lang/crates.io-index#only-build@1.0.0",
+   "license": "MIT",
+   "license_file": null,
+   "description": null,
+   "source": "registry+https://github.com/rust-lang/crates.io-index",
+   "dependencies": [],
+   "targets": [
+    {
+     "kind": [
+      "lib"
+     ],
+     "crate_types": [
+      "lib"
+     ],
+     "name": "only-build",
+     "src_path": "ROOT/only-build/src/lib.rs",
+     "edition": "2021",
+     "doc": true,
+     "doctest": false,
+     "test": true
+    }
+   ],
+   "features": {},
+   "manifest_path": "ROOT/only-build/Cargo.toml",
+   "metadata": null,
+   "publish": null,
+   "authors": [],
+   "categories": [],
+   "keywords": [],
+   "readme": null,
+   "repository": null,
+   "homepage": null,
+   "documentation": null,
+   "edition": "2021",
+   "links": null,
+   "default_run": null,
+   "rust_version": null
+  }
+ ],
+ "workspace_members": [
+  "path+file://ROOT/byo-one#0.1.0",
+  "path+file://ROOT/byo-two#0.1.0",
+  "path+file://ROOT/byo-lib#0.1.0"
+ ],
+ "workspace_default_members": [],
+ "resolve": {
+  "nodes": [
+   {
+    "id": "path+file://ROOT/byo-one#0.1.0",
+    "dependencies": [
+     "path+file://ROOT/byo-lib#0.1.0",
+     "registry+https://github.com/rust-lang/crates.io-index#macros@1.0.0",
+     "registry+https://github.com/rust-lang/crates.io-index#only-tests@1.0.0"
+    ],
+    "deps": [
+     {
+      "name": "byo_lib",
+      "pkg": "path+file://ROOT/byo-lib#0.1.0",
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       }
+      ]
+     },
+     {
+      "name": "macros",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#macros@1.0.0",
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       }
+      ]
+     },
+     {
+      "name": "only_tests",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#only-tests@1.0.0",
+      "dep_kinds": [
+       {
+        "kind": "dev",
+        "target": null
+       }
+      ]
+     }
+    ],
+    "features": []
+   },
+   {
+    "id": "path+file://ROOT/byo-two#0.1.0",
+    "dependencies": [],
+    "deps": [],
+    "features": []
+   },
+   {
+    "id": "path+file://ROOT/byo-lib#0.1.0",
+    "dependencies": [
+     "registry+https://github.com/rust-lang/crates.io-index#left@1.2.3"
+    ],
+    "deps": [
+     {
+      "name": "left",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#left@1.2.3",
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       },
+       {
+        "kind": "dev",
+        "target": null
+       }
+      ]
+     }
+    ],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#left@1.2.3",
+    "dependencies": [
+     "registry+https://github.com/rust-lang/crates.io-index#deeper@0.4.0",
+     "registry+https://github.com/rust-lang/crates.io-index#only-build@1.0.0"
+    ],
+    "deps": [
+     {
+      "name": "deeper",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#deeper@0.4.0",
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       }
+      ]
+     },
+     {
+      "name": "only_build",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#only-build@1.0.0",
+      "dep_kinds": [
+       {
+        "kind": "build",
+        "target": null
+       }
+      ]
+     }
+    ],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#deeper@0.4.0",
+    "dependencies": [],
+    "deps": [],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#macros@1.0.0",
+    "dependencies": [
+     "registry+https://github.com/rust-lang/crates.io-index#for-macros@1.0.0"
+    ],
+    "deps": [
+     {
+      "name": "for_macros",
+      "pkg": "registry+https://github.com/rust-lang/crates.io-index#for-macros@1.0.0",
+      "dep_kinds": [
+       {
+        "kind": null,
+        "target": null
+       }
+      ]
+     }
+    ],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#for-macros@1.0.0",
+    "dependencies": [],
+    "deps": [],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#only-tests@1.0.0",
+    "dependencies": [],
+    "deps": [],
+    "features": []
+   },
+   {
+    "id": "registry+https://github.com/rust-lang/crates.io-index#only-build@1.0.0",
+    "dependencies": [],
+    "deps": [],
+    "features": []
+   }
+  ],
+  "root": null
+ },
+ "target_directory": "ROOT/target",
+ "version": 1,
+ "workspace_root": "ROOT",
+ "metadata": null
+}

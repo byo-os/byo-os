@@ -30,6 +30,9 @@ const OBSERVED: [&str; 6] = [
     "app-actions",
 ];
 
+/// The app that knows what others are made of, and has a window about each
+const LICENSES: &str = "org.byo.Licenses";
+
 /// Until the focus is where it was before the menu was open
 const PAUSE: Duration = Duration::from_millis(80);
 
@@ -54,6 +57,8 @@ enum Does {
     Window(Vec<String>, String),
     /// Start an app, or do one of its actions.
     Launch(String, Option<String>),
+    /// The app that shows windows about others, and which it is about
+    About(String, String),
 }
 
 type Object = ObjectState;
@@ -313,6 +318,13 @@ impl Menus {
                 self.out
                     .batch(|em| em.request("launch", seq, &app, props.as_slice()));
             }
+            Does::About(licenses, app_id) => {
+                let mut props = vec![val("url", format!("about:{app_id}"))];
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.request("launch", seq, &licenses, &props));
+            }
         }
     }
 
@@ -438,7 +450,23 @@ impl Menus {
             name
         };
         let props = [val("standard", "app"), val("label", name)];
+        // Those that weren't made for us have such a window themselves, if they want one.
+        let mut apps = self.tree.objects_of_type("application").into_iter();
+        let licenses = apps.find(|a| text(a, "app-id") == LICENSES);
+        let is_ours = |a: &&Object| is(a, "native") && !text(a, "app-id").is_empty();
+        let has_about = |a: &Object| {
+            let children = a.children.iter().filter_map(|c| self.tree.get(c));
+            let mut actions = children.filter(|c| c.kind.as_type() == Some("action"));
+            actions.any(|c| text(c, "name") == "about")
+        };
+        let about = app.filter(|a| is_ours(a) && !has_about(a));
         menu("app", &props, &mut |page| {
+            if let (Some(app), Some(licenses)) = (about, licenses) {
+                let does = Does::About(licenses.id.clone(), text(app, "app-id").to_owned());
+                let label = format!("About {name}");
+                making.item(page, "app-about", &label, &[], Some(does));
+                Making::line(page, "app-about-line");
+            }
             let mut has_some = false;
             if let Some(app) = app {
                 let children = app.children.iter().filter_map(|c| self.tree.get(c));

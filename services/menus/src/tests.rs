@@ -136,3 +136,35 @@ fn those_that_someone_has_written() {
     let out = t.send("@window-info w:1 ~active +window-info w:2 window=n:d parent=n:main active");
     assert!(!out.contains("+menu"), "{out}");
 }
+
+#[test]
+fn our_apps_have_a_window_about_them() {
+    let mut t = start("about");
+    let window = "+window-info w:1 window=v:main title=V app-id=org.byo.Viewer active";
+    let viewer = "+application apps:byo-viewer name=Viewer app-id=org.byo.Viewer native";
+    let out = t.send(&format!("{viewer} {window}"));
+    assert!(!out.contains("app-about"), "nobody can show it: {out}");
+    let out = t.send("+application apps:byo-licenses name=Licenses app-id=org.byo.Licenses native");
+    has(&out, "+menu-item app-about label=\"About Viewer\"");
+    let first = out.find("+menu-item").unwrap();
+    assert!(out[first..].starts_with("+menu-item app-about "), "{out}");
+    has(
+        &t.send("!activate 0 app-about seat=c:s"),
+        "?launch 0 apps:byo-licenses url=about:org.byo.Viewer seat=c:s",
+    );
+
+    // One that has such an action itself keeps it, and doesn't need another.
+    let out = t.send(&format!(
+        "{viewer} {{ +action apps:byo-viewer_about name=about label=\"About This Computer\" }}"
+    ));
+    has(&out, "label=\"About This Computer\"");
+    assert!(!out.contains("app-about "), "{out}");
+
+    // One that wasn't made for us
+    let out = t.send(
+        "+application apps:gimp name=GIMP app-id=gimp
+            @window-info w:1 app-id=gimp",
+    );
+    has(&out, "label=GIMP");
+    assert!(!out.contains("app-about "), "{out}");
+}

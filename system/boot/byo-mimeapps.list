@@ -61,6 +61,7 @@ text/calendar=byo-agenda.desktop
 x-scheme-handler/byo-calendar=byo-agenda.desktop
 text/html=byo-browser.desktop
 application/xhtml+xml=byo-browser.desktop
+x-scheme-handler/about=byo-licenses.desktop
 x-scheme-handler/http=byo-browser.desktop
 x-scheme-handler/https=byo-browser.desktop
 text/plain=byo-editor.desktop

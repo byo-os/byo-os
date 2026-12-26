@@ -775,6 +775,12 @@ them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CA
 text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3. `byo-task-manager` shows processes, how busy the
 computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
 
+### Licenses
+
+`byo-licenses` shows who made what is in BYO/OS and on the computer, and under which licenses. It also has the windows
+about our apps (`about:<app-id>`). `byo-licenses-collect` writes the list of what we ship. What cargo doesn't know belongs
+into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/LICENSES.md).
+
 ### Passwords
 
 `byo-passwords` keeps them in encrypted files, which KeePass and its relatives can open, too, and asks for the password of

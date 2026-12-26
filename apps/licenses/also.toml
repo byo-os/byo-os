@@ -1,0 +1,261 @@
+# What we ship or use that cargo doesn't know about, for byo-licenses-collect. LICENSES.md says what each field means.
+# If nobody has written down a license, leave it empty and say so in the note, instead of guessing.
+
+# The project itself. There is no license in the repository yet, so nothing is claimed. Once there is one, write
+# `license = "…"` and `copyright = "Copyright …"` here: windows about our apps show the copyright.
+[project]
+
+# Packages of cargo that need more than they say themselves
+
+[[crate]]
+name = "bevy_text"
+note = "This is a changed copy: a text with a glyph that has no picture is shown without that glyph. The change is marked with BYO/OS."
+
+[[crate]]
+name = "wayland-protocols-plasma"
+license = "MIT AND LGPL-2.1-or-later AND MIT-CMU"
+note = "The Rust code has the MIT license. The descriptions of the protocols, which other code is made from, are by KDE and others, and have licenses of their own."
+skip = ["plasma-wayland-protocols/autotests", "plasma-wayland-protocols/cmake"]
+
+[[crate]]
+name = "spellbook"
+# These dictionaries are only for its tests.
+skip = ["vendor"]
+
+# In every program
+
+[[entry]]
+name = "Rust standard library"
+group = "code"
+license = "MIT OR Apache-2.0"
+in = ["*"]
+authors = ["The Rust Project contributors"]
+homepage = "https://www.rust-lang.org"
+summary = "What every program in Rust is built on."
+texts = ["$RUST/licenses/MIT.txt", "$RUST/licenses/Apache-2.0.txt"]
+
+# Fonts and pictures
+
+[[entry]]
+name = "Comfortaa"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/alexeiva/comfortaa"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-Comfortaa.txt"]
+
+[[entry]]
+name = "DM Serif Text"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+summary = "A font."
+texts = ["assets/fonts/LICENSE-DMSerifText.txt"]
+
+[[entry]]
+name = "Felipa"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+summary = "A font."
+texts = ["assets/fonts/LICENSE-Felipa.txt"]
+
+[[entry]]
+name = "Fira Code"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/tonsky/FiraCode"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-FiraCode.txt"]
+
+[[entry]]
+name = "Fira Mono"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+summary = "A font."
+texts = ["assets/fonts/LICENSE-FiraMono.txt"]
+
+[[entry]]
+name = "Geist Mono"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/vercel/geist-font"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-GeistMono.txt"]
+
+[[entry]]
+name = "Inter"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/rsms/inter"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-Inter.txt"]
+
+[[entry]]
+name = "JetBrains Mono"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/JetBrains/JetBrainsMono"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-JetBrainsMono.txt"]
+
+[[entry]]
+name = "Liberation Sans, Serif and Mono"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+summary = "Fonts."
+texts = ["assets/fonts/LICENSE-LiberationFonts.txt"]
+
+[[entry]]
+name = "Noto fonts, Noto Color Emoji and BYO Symbols"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/notofonts"
+summary = "Fonts for all other scripts, emoji and signs."
+note = "Most of them are a download of their own. BYO Symbols is a small part of Noto Sans Symbols, Symbols 2 and Math."
+texts = ["assets/fonts/LICENSE-Noto.txt"]
+
+[[entry]]
+name = "Nunito"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/googlefonts/nunito"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-Nunito.txt"]
+
+[[entry]]
+name = "Source Serif 4"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/adobe-fonts/source-serif"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-SourceSerif4.txt"]
+
+[[entry]]
+name = "Tangerine"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+summary = "A font."
+texts = ["assets/fonts/LICENSE-Tangerine.txt"]
+
+[[entry]]
+name = "Vend Sans"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/ktkm/Vend-Sans"
+summary = "A font."
+texts = ["assets/fonts/LICENSE-VendSans.txt"]
+
+[[entry]]
+name = "Nudge symbols"
+group = "art"
+license = "MIT"
+in = ["byo-icons"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Small pictures for buttons, lists and menus."
+note = "Some have flags of flag-icons in them, which has the MIT license, too."
+needs = "assets/nudge/symbols/Nudge/names.json"
+texts = ["assets/nudge/symbols/Nudge/LICENSE", "assets/nudge/symbols/Nudge/LICENSE.flag-icons"]
+
+[[entry]]
+name = "Nudge emoji and icons"
+group = "art"
+in = ["byo-compositor", "byo-icons"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Emoji, and icons of apps, files and folders."
+note = "The files don’t say which license they have. The symbols from the same place have the MIT license."
+needs = "assets/nudge/NudgeEmoji.ttf"
+
+# Data
+
+[[entry]]
+name = "Unicode characters and their names"
+version = "17"
+group = "data"
+license = "Unicode-3.0"
+in = ["byo-characters"]
+homepage = "https://www.unicode.org"
+summary = "Names, scripts and blocks of all characters, and words to find them with, from Unicode and CLDR."
+texts = ["services/characters/data/LICENSE.txt"]
+
+# These are downloads: they are only shown if they are there. `downloads` are files in ~/.local/share.
+
+[[entry]]
+name = "Japanese dictionary of Mozc"
+group = "data"
+license = "BSD-3-Clause"
+in = ["byo-input"]
+homepage = "https://github.com/google/mozc"
+summary = "Words, kanji and signs for typing Japanese."
+note = "It has parts of IPAdic, ICOT and the Okinawa dictionary, with notices of their own."
+downloads = ["byo/input/licences/mozc.txt", "byo/input/licences/mozc-dictionary.txt"]
+
+[[entry]]
+name = "Pinyin dictionary of Android, and OpenCC"
+group = "data"
+license = "Apache-2.0"
+in = ["byo-input"]
+authors = ["The Android Open Source Project"]
+homepage = "https://github.com/BYVoid/OpenCC"
+summary = "Words for typing Chinese, and traditional characters."
+note = "They were changed: both are parts of one dictionary now. They come from libgooglepinyin and opencc-python-reimplemented."
+downloads = ["byo/input/licences/apache-2.0.txt", "byo/input/licences/README.txt"]
+
+[[entry]]
+name = "jieba"
+group = "data"
+license = "MIT"
+in = ["byo-input"]
+homepage = "https://github.com/fxsjy/jieba"
+summary = "More words for typing Chinese."
+downloads = ["byo/input/licences/jieba.txt"]
+
+[[entry]]
+name = "pypinyin"
+group = "data"
+license = "MIT"
+in = ["byo-input"]
+homepage = "https://github.com/mozillazg/python-pinyin"
+summary = "How Chinese characters are read, with tones."
+downloads = ["byo/input/licences/pypinyin.txt"]
+
+[[entry]]
+name = "open-gram"
+group = "data"
+license = "CC-BY-SA-3.0"
+in = ["byo-input"]
+homepage = "https://sourceforge.net/projects/open-gram/"
+summary = "Which Chinese words follow each other."
+note = "It was changed: sequences of three words are left out, and numbers are rounded. It is a file of its own, which has to stay under this license."
+downloads = ["byo/input/licences/open-gram.txt"]
+
+# What our programs work with, but which isn't in the installation
+
+[[entry]]
+name = "Ladybird"
+version = "2026.52.0"
+group = "extra"
+in = ["byo-browser"]
+homepage = "https://ladybird.org"
+summary = "The engine of the browser."
+note = "It is a download of its own, exactly as Ladybird has released it. Its license isn’t part of what we have. The website says more."
+
+[[entry]]
+name = "libmpv"
+group = "extra"
+in = ["byo-media"]
+homepage = "https://mpv.io"
+summary = "Plays videos and music."
+note = "It isn’t a part of BYO/OS. If mpv is installed on this computer, it is used, and its license is with the installed software."

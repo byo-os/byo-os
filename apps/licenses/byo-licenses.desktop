@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Licenses
+GenericName=Open source credits
+Comment=See who made the software and fonts on this computer, and what one may do with them
+Keywords=license;licence;copyright;credits;open source;free software;legal;about;attribution;
+Icon=text-x-copying
+X-BYO-Icon=sf:checkmark.seal.fill
+Exec=byo-licenses %u
+Categories=System;Utility;
+MimeType=x-scheme-handler/about;
+StartupWMClass=org.byo.Licenses
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

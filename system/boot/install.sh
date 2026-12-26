@@ -16,9 +16,11 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files archives icons hardware search preview media characters input conversion-build wayland dbus calendar passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda browser keyring calculator editor notes font-book icon-browser character-map task-manager config-editor device-info open; do
+for name in orchestrator attach compositor controls text clipboard windows files archives icons hardware search preview media characters input conversion-build wayland dbus calendar passwords lock fonts apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda browser keyring calculator editor notes font-book icon-browser character-map task-manager config-editor device-info licenses open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
+# Who has made what is in it, for the app that shows that
+"${CARGO_TARGET_DIR:-target}/$profile/byo-licenses-collect" --root . "$root/usr/share/byo-os/licenses.json"
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
 install -Dm755 system/boot/byo-greeter "$root/usr/bin/byo-greeter"
 install -Dm644 system/boot/greeter.toml "$root/usr/share/byo-os/greeter.toml"
@@ -31,7 +33,7 @@ install -Dm644 system/boot/byo-portals.conf \
   "$root/usr/share/xdg-desktop-portal/byo-portals.conf"
 install -Dm644 services/dbus/byo.portal \
   "$root/usr/share/xdg-desktop-portal/portals/byo.portal"
-for name in explorer preferences terminal viewer agenda browser keyring player calculator editor notes font-book icon-browser character-map task-manager config-editor device-info; do
+for name in explorer preferences terminal viewer agenda browser keyring player calculator editor notes font-book icon-browser character-map task-manager config-editor device-info licenses; do
   install -Dm644 "apps/$name/byo-$name.desktop" "$root/usr/share/applications/byo-$name.desktop"
 done
 # Only programs in our sessions find these, see byo-session.

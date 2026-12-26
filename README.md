@@ -54,6 +54,7 @@ assets/nudge/fetch.sh && assets/nudge/fetch.sh --user   # optional, emoji and ic
 cargo build --workspace
 mkdir -p target/share/applications                      # so that the launcher finds our apps
 cp apps/*/*.desktop target/share/applications/
+target/debug/byo-licenses-collect                       # who made what, for the app Licenses
 PATH="$PWD/target/debug:$PATH" XDG_DATA_DIRS="$PWD/target/share" cargo run -p byo-orchestrator
 ```
 
