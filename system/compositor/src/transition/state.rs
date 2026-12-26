@@ -80,6 +80,18 @@ impl AnimatableValue {
         }
     }
 
+    /// If this is a length of 0, the same in the unit of another.
+    fn zero_like(&self, other: &AnimatableValue) -> AnimatableValue {
+        match (self, other) {
+            (AnimatableValue::Val(a), AnimatableValue::Val(b))
+                if *a != Val::Auto && *b != Val::Auto && self.inner_f32() == Some(0.0) =>
+            {
+                other.with_f32(0.0)
+            }
+            _ => self.clone(),
+        }
+    }
+
     /// Whether there is anything between two values. If not, properties change
     /// at once, as in CSS.
     fn can_reach(&self, to: &AnimatableValue) -> bool {
@@ -274,6 +286,8 @@ impl ActiveTransitions {
                 None => visible(*prop, before, &old),
             };
             let to = visible(*prop, target, &self.targets);
+            // Nothing is nothing in any unit.
+            let (from, to) = (from.zero_like(&to), to.zero_like(&from));
             if !from.can_reach(&to) || from.approx_eq(&to) {
                 continue;
             }
@@ -314,6 +328,11 @@ impl ActiveTransitions {
             self.transitions
                 .push(ActiveTransition { prop: *prop, state });
         }
+    }
+
+    /// Whether nobody has looked at the props yet.
+    pub fn is_new(&self) -> bool {
+        self.targets.is_empty()
     }
 
     /// Whether any transition is going on.

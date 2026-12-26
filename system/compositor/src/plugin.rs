@@ -27,6 +27,7 @@ use crate::scroll_message;
 use crate::style;
 use crate::terminal;
 use crate::transition;
+use crate::tree;
 use crate::tty;
 
 /// Conversion factor from protocol pixel coordinates to 3D world units (meters).
@@ -143,6 +144,7 @@ pub fn add_object_systems(app: &mut App) {
                 style::breakpoint::inherit,
                 style::safe::inherit_safe_areas,
                 style::reconcile_views,
+                tree::remove_left,
             )
                 .chain(),
             style::reconcile_view_images,

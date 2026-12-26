@@ -121,6 +121,12 @@ pub struct ViewProps {
     // The same, but of the shape of what is drawn, and lines around it
     pub drop_shadow: Option<String>,
     pub outline: Option<String>,
+    // Classes for where transitions start when it is new, and where they end when it is
+    // destroyed (see LAYERS.md)
+    pub enter: Option<String>,
+    pub exit: Option<String>,
+    #[prop(skip)]
+    pub is_leaving: bool,
     // Transition
     pub transition: Option<String>,
     #[prop(skip)]

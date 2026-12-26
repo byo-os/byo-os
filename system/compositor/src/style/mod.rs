@@ -423,6 +423,38 @@ fn clamp_val(val: Val, min: Val, max: Val) -> Val {
     }
 }
 
+/// The same, but as some classes say, whatever the props are. Only what is good for something to
+/// come from or go to counts.
+fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
+    let mut other = ViewProps {
+        safe: resolved.safe,
+        widths: resolved.widths,
+        ..ViewProps::default()
+    };
+    tailwind::apply_classes(&mut other, classes);
+    let mut r = resolved.clone();
+    macro_rules! merge {
+        ($($field:ident),* $(,)?) => {
+            $(if other.$field.is_some() { r.$field = other.$field.clone(); })*
+        };
+    }
+    merge!(
+        opacity,
+        translate_x,
+        translate_y,
+        scale,
+        scale_x,
+        scale_y,
+        rotate,
+        width,
+        height,
+        max_width,
+        max_height,
+        background_color,
+    );
+    r
+}
+
 /// Style a view or tty by its resolved props, and start transitions.
 fn style_node(
     r: &ViewProps,
@@ -499,6 +531,14 @@ pub fn reconcile_views(
     for (entity, props, computed, mut active, mut style, visibility, existing_scroll) in &mut query
     {
         let resolved = resolve_view_props(props);
+        if let Some(enter) = props.enter.as_deref().filter(|_| active.is_new()) {
+            let start = with_classes(&resolved, enter);
+            style_node(&start, computed, &mut active, &mut style);
+        }
+        let resolved = match props.exit.as_deref().filter(|_| props.is_leaving) {
+            Some(exit) => with_classes(&resolved, exit),
+            None => resolved,
+        };
         style_node(&resolved, computed, &mut active, &mut style);
         let corners = resolved.border_radius.map(|r| r.concentric);
         concentric::mark(&mut commands, entity, corners.unwrap_or_default());

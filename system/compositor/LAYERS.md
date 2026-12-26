@@ -39,6 +39,23 @@ All but the last two can have transitions. "Behind" is what the same drawing has
 with `opacity`, that is only what is in the view, as in CSS. In the window, it
 includes planes.
 
+### Coming and going
+
+`enter` has classes for where a view comes from when it is new, and `exit` for where it goes when it is destroyed. How
+long that takes is up to its `transition`:
+
+```
++view sheet class="absolute w-80 translate-y-0 transition-transform duration-200" enter="-translate-y-full"
+  exit="-translate-y-full opacity-0"
+```
+
+- `opacity`, `translate-*`, `scale-*`, `rotate`, `w-*`, `h-*`, `max-w-*`, `max-h-*` and the background color can be in
+  them.
+- What was destroyed is only drawn from then on, for 2 seconds at most. It gets no events, and its ID can be used
+  for something else at once. It still takes space in the layout, unless it is `absolute`.
+- `exit` also works for what is directly in something that is destroyed, such as a view that is cut off by the one
+  around it. Otherwise, everything goes at once with what it is in.
+
 ### Shadows and outlines
 
 `box-shadow` (`shadow-*`) and `outline` of an ordinary view are those of a rectangle with round

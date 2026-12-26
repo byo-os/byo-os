@@ -2680,3 +2680,80 @@ fn concentric_corners() {
         assert_eq!(radii(&app, id), [12.0; 4], "{id}");
     }
 }
+
+/// How far down something is drawn, in its own height
+fn moved(app: &App, entity: Entity) -> f32 {
+    match app
+        .world()
+        .get::<UiTransform>(entity)
+        .unwrap()
+        .translation
+        .y
+    {
+        Val::Percent(y) => y,
+        Val::Px(0.0) => 0.0,
+        other => panic!("{other:?}"),
+    }
+}
+
+#[test]
+fn views_come_and_go() {
+    let mut app = app();
+    let sheet = "+view clip class=overflow-clip {
+        +view sheet class=\"h-10 translate-y-0 transition-all duration-300 ease-linear\"
+            enter=-translate-y-full exit=\"-translate-y-full opacity-0\" events=pointerdown {
+            +text t content=Hello
+        }
+    }";
+    send(&mut app, sheet);
+    let entity = find(&app, "sheet").unwrap();
+    let at = moved(&app, entity);
+    assert!((-100.0..-80.0).contains(&at), "{at}");
+    (0..12).for_each(|_| app.update());
+    assert_eq!(moved(&app, entity), 0.0);
+    // It only comes once.
+    send(&mut app, sheet);
+    assert_eq!(moved(&app, entity), 0.0);
+
+    // Its ID is free at once, and it goes on without anyone being able to reach it.
+    send(&mut app, "-view clip");
+    assert!(find(&app, "sheet").is_none() && find(&app, "t").is_none());
+    let at = moved(&app, entity);
+    assert!((-40.0..0.0).contains(&at), "{at}");
+    assert_eq!(
+        app.world()
+            .get::<crate::props::view::ViewProps>(entity)
+            .unwrap()
+            .events,
+        None
+    );
+    send(&mut app, sheet);
+    let new = find(&app, "sheet").unwrap();
+    assert_ne!(new, entity);
+    (0..12).for_each(|_| app.update());
+    assert!(app.world().get_entity(entity).is_err());
+    assert_eq!(moved(&app, new), 0.0);
+
+    // It goes with what it is in.
+    send(
+        &mut app,
+        "+view all { +view it transition=\"opacity 9s\" exit=opacity-0 }",
+    );
+    let it = find(&app, "it").unwrap();
+    send(&mut app, "-view it");
+    assert!(app.world().get_entity(it).is_ok());
+    // Its siblings don't put it somewhere else.
+    send(&mut app, "@view all { +view other order=-1 }");
+    assert!(app.world().get::<ChildOf>(it).is_some());
+    send(&mut app, "-view all");
+    assert!(app.world().get_entity(it).is_err());
+    // It doesn't take forever.
+    send(
+        &mut app,
+        "+view it transition=\"opacity 9s\" exit=opacity-0",
+    );
+    let it = find(&app, "it").unwrap();
+    send(&mut app, "-view it");
+    (0..80).for_each(|_| app.update());
+    assert!(app.world().get_entity(it).is_err());
+}

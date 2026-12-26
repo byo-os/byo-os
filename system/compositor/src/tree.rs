@@ -16,6 +16,8 @@ use bevy::prelude::*;
 use crate::events::engine::{EngineHandle, EngineInput};
 use crate::id_map::IdMap;
 use crate::props::layer::LayerProps;
+use crate::props::text::TextProps;
+use crate::props::types::ByoPointerEvents;
 use crate::props::view::ViewProps;
 use crate::render::group::{Effects, Group, NestedLayer};
 use crate::render::layer::{LayerRender, spawn_layer_render};
@@ -54,6 +56,17 @@ impl ByoNode {
         }
     }
 }
+
+/// It is destroyed, but still drawn until its transitions are over. Nobody else can tell that it is
+/// there.
+#[derive(Component)]
+pub struct Leaving {
+    /// How much longer it can take, in seconds
+    left: f32,
+}
+
+/// Nothing is drawn for longer than this once it is destroyed.
+const LEAVES: f32 = 2.0;
 
 fn forget_id(mut world: DeferredWorld, context: HookContext) {
     let entity = context.entity;
@@ -215,10 +228,99 @@ fn detach(world: &mut World, child: Entity) {
     }
 }
 
-/// Destroy an object with everything in it.
+/// Destroy an object with everything in it. If it has an `exit`, or something directly in it, that is
+/// still seen.
 pub fn destroy(world: &mut World, entity: Entity) {
-    detach(world, entity);
-    world.despawn(entity);
+    if world.get::<Leaving>(entity).is_some() {
+        return;
+    }
+    let mut leaving = vec![entity];
+    leaving.extend(children_of(world, entity));
+    leaving.retain(|e| {
+        world
+            .get::<ViewProps>(*e)
+            .is_some_and(|p| p.exit.is_some() && !p.is_leaving)
+    });
+    // What was never drawn has nowhere to go from.
+    let is_new = |e: &Entity| {
+        let active = world.get::<ActiveTransitions>(*e);
+        active.is_none_or(ActiveTransitions::is_new)
+    };
+    if leaving.is_empty() || leaving.iter().all(is_new) {
+        detach(world, entity);
+        world.despawn(entity);
+        return;
+    }
+    let mut inside = vec![entity];
+    while let Some(next) = inside.pop() {
+        inside.extend(children_of(world, next));
+        retire(world, next);
+    }
+    for e in leaving {
+        if let Some(mut props) = world.get_mut::<ViewProps>(e) {
+            props.is_leaving = true;
+        }
+    }
+    if let Some(mut props) = world.get_mut::<ViewProps>(entity) {
+        props.pointer_events = Some(ByoPointerEvents::None);
+    }
+    world.entity_mut(entity).insert(Leaving { left: LEAVES });
+}
+
+fn children_of(world: &World, entity: Entity) -> Vec<Entity> {
+    let node = world.get::<ByoNode>(entity);
+    node.map(|n| n.children.clone()).unwrap_or_default()
+}
+
+/// Forget the ID of something that is only drawn from now on, and whatever it would react to.
+fn retire(world: &mut World, entity: Entity) {
+    let id = world
+        .get_mut::<ByoNode>(entity)
+        .and_then(|mut n| n.id.take());
+    if let Some(id) = id
+        && world.resource::<IdMap>().get_entity(&id) == Some(entity)
+    {
+        world.resource_mut::<IdMap>().remove_by_id(&id);
+        if let Some(engine) = world.get_resource::<EngineHandle>() {
+            engine.send(EngineInput::EntityDestroyed { byo_id: id });
+        }
+    }
+    if let Some(mut props) = world.get_mut::<ViewProps>(entity) {
+        (props.events, props.pointer_events) = (None, None);
+        (props.focusable, props.autofocus) = (false, None);
+        props.keep_awake = false;
+    }
+    if let Some(mut props) = world.get_mut::<TextProps>(entity) {
+        (props.events, props.pointer_events) = (None, None);
+    }
+    if let Some(mut props) = world.get_mut::<LayerProps>(entity) {
+        (props.events, props.pointer_events) = (None, None);
+    }
+}
+
+/// Despawn what has left.
+pub fn remove_left(world: &mut World) {
+    let delta = world.resource::<Time>().delta_secs();
+    let mut leaving = world.query::<(Entity, &mut Leaving)>();
+    let all: Vec<(Entity, bool)> = leaving
+        .iter_mut(world)
+        .map(|(entity, mut leaving)| {
+            leaving.left -= delta;
+            (entity, leaving.left <= 0.0)
+        })
+        .collect();
+    for (entity, is_late) in all {
+        let runs = |e: &Entity| {
+            let active = world.get::<ActiveTransitions>(*e);
+            active.is_some_and(ActiveTransitions::is_running)
+        };
+        let is_moving = runs(&entity) || children_of(world, entity).iter().any(runs);
+        // One that it was in can be gone since.
+        if (is_late || !is_moving) && world.get_entity(entity).is_ok() {
+            detach(world, entity);
+            world.despawn(entity);
+        }
+    }
 }
 
 /// Bring the Bevy children of `parent` in line with the order of its objects.
