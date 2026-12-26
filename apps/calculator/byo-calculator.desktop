@@ -13,7 +13,7 @@ OnlyShowIn=BYO;
 Actions=regular;scientific;programmer;
 
 [Desktop Action regular]
-Name=Regular
+Name=Basic
 Exec=byo-calculator
 
 [Desktop Action scientific]

@@ -195,6 +195,8 @@ pub fn root_class(button: &ControlState) -> String {
     let back = match (is_alone && !button.disabled, tone(button)) {
         (true, Some("accent")) => "bg-accent mirror-60 film-20",
         (true, Some("danger")) => "bg-danger mirror-60 film-20",
+        // Deeper than the others
+        (true, Some("quiet")) => "bg-black/15 dark:bg-black/45 mirror-50 film-20",
         (true, _) => "bg-control/50",
         (false, _) => "",
     };
@@ -283,11 +285,11 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         let color = match tone(button) {
             Some("accent") => "text-on-accent",
             Some("danger") => "text-on-danger",
+            _ if button.disabled => "text-fg/35",
             _ => "text-fg",
         };
-        let look = format!(
-            "relative {size} font-medium {color} whitespace-nowrap pointer-events-none {faint}"
-        );
+        let look =
+            format!("relative {size} font-medium {color} whitespace-nowrap pointer-events-none");
         let label = [Prop::val("content", label), class(look)];
         em.upsert("text", &part(button, "label"), &label)
     })

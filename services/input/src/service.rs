@@ -752,7 +752,11 @@ impl Service {
                     .map(|i| i + question.ahead),
                 target: question.target,
             });
-            return self.measure(&question.seat);
+            // It is measured again once the text has its new layout.
+            let later = person.measure_at;
+            self.measure(&question.seat);
+            self.person(&question.seat).measure_at = later;
+            return;
         }
         let side = |name| number(props, name);
         let rect = (|| {

@@ -35,7 +35,7 @@ impl Mode {
 
     pub fn label(self) -> &'static str {
         match self {
-            Self::Regular => "Regular",
+            Self::Regular => "Basic",
             Self::Scientific => "Scientific",
             Self::Programmer => "Programmer",
         }

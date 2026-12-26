@@ -43,7 +43,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         "View",
         &[
-            ("regular", "Regular", "Ctrl+1"),
+            ("regular", "Basic", "Ctrl+1"),
             ("scientific", "Scientific", "Ctrl+2"),
             ("programmer", "Programmer", "Ctrl+3"),
             LINE,
@@ -70,7 +70,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
 /// The size of the window without the tape. The keys of the simple one are round then.
 pub fn size(mode: Mode) -> (f64, f64) {
     match mode {
-        Mode::Regular => (232.0, 376.0),
+        Mode::Regular => (244.0, 384.0),
         Mode::Scientific => (500.0, 300.0),
         Mode::Programmer => (400.0, 540.0),
     }
@@ -79,7 +79,7 @@ pub fn size(mode: Mode) -> (f64, f64) {
 /// The smallest one
 pub fn least(mode: Mode) -> (f64, f64) {
     match mode {
-        Mode::Regular => (216.0, 330.0),
+        Mode::Regular => (236.0, 340.0),
         Mode::Scientific => (460.0, 280.0),
         Mode::Programmer => (380.0, 500.0),
     }
@@ -167,7 +167,7 @@ fn bar(app: &App) -> Vec<Part> {
                 val("variant", "bubble"),
                 // Next to it, there is hardly any space in the simple one.
                 class(match mode {
-                    Mode::Regular => "w-24",
+                    Mode::Regular => "w-[88px]",
                     Mode::Scientific => "w-28",
                     Mode::Programmer => "w-36",
                 }),
@@ -426,6 +426,10 @@ fn key(app: &App, key: Key) -> Part {
         // All keys of a row are as wide and as high as each other.
         class("flex-1 h-full min-w-0 p-0 rounded-full"),
     ];
+    let is_quiet = matches!(name, "clear" | "sign" | "percent" | "backspace");
+    if kind == Kind::Function || is_quiet {
+        props.push(val("tone", "quiet"));
+    }
     if kind == Kind::Operator {
         props.push(val("tone", "accent"));
     }

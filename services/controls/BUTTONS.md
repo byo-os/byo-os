@@ -21,7 +21,8 @@ It sends `!press`, with the `seat` that did it.
 In a [`toolbar`](TOOLBARS.md), buttons are bubbles by themselves.
 
 With `variant=bubble`, a button is a [bubble](../../system/compositor/RELIEF.md#bubbles), as in the toolbar of Files. If it
-is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger` gives it a color. A [`select`](CONTROLS.md)
+is `disabled`, there is only the outline of that. `tone=accent` or `tone=danger` gives it a color, and
+`tone=quiet` makes it darker, for what is less important than those next to it. A [`select`](CONTROLS.md)
 and a `text-field` can have `variant=bubble`, too, to be next to them. Several that belong together share one in a `button-group`:
 
 ```

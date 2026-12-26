@@ -35,7 +35,7 @@ fn a_window() {
     let out = t.send("");
     assert!(out.contains("#observe clipboard"), "{out}");
     assert!(out.contains("+app main app-id=org.byo.Calculator"), "{out}");
-    assert!(out.contains("width=232 height=376"), "{out}");
+    assert!(out.contains("width=244 height=384"), "{out}");
     assert!(
         out.contains("+button key-7") && !out.contains("key-sin"),
         "{out}"
@@ -128,7 +128,7 @@ fn the_tape() {
     let mut t = Test::new();
     t.type_in("1 + 2 = 4 * 5 =");
     let out = t.send("!keydown 0 body key=b mod-ctrl");
-    assert!(out.contains("width=452 height=376"), "{out}");
+    assert!(out.contains("width=464 height=384"), "{out}");
     let out = t.send("!range 0 tape first=0 last=5");
     assert!(out.contains("+list-item item-2 index=0"), "{out}");
     assert!(out.contains("+list-item item-1 index=1"), "{out}");

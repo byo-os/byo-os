@@ -770,6 +770,10 @@ impl Lists {
                 if width != list.columns[at].width {
                     list.columns[at].width = width;
                     self.show_widths(out, &id, at)?;
+                    // The first one may have more or less space now.
+                    if at > 0 {
+                        self.show_widths(out, &id, 0)?;
+                    }
                 }
             }
             ("pointerup" | "lostpointercapture", true) => {
