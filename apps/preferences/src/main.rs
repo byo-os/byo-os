@@ -1,14 +1,17 @@
 //! A window for the settings that `byo-settings` keeps, and one about this computer.
 
 mod about;
+mod hardware;
 
 use std::collections::BTreeSet;
 use std::io;
 
 use byo::{Command, Prop};
 use byo_kit::out::{Image, SharedOut, flag, val};
-use byo_kit::page::Page;
+use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
+
+use hardware::Hardware;
 
 /// Close to those of others, so that apps that only know a few find the right one
 /// The first isn't a color: things keep their own.
@@ -75,6 +78,12 @@ struct App {
     /// What is open: `settings` and `about`
     windows: BTreeSet<&'static str>,
     themes: Vec<(String, String)>,
+    hardware: Hardware,
+    /// Which of [`PAGES`] is shown, and whether that is all there is space for
+    page: &'static str,
+    is_in_page: bool,
+    parts: Parts,
+    side: Parts,
 }
 
 /// Those that someone can choose: their folder, and what they are called
@@ -105,6 +114,29 @@ fn icon_themes() -> Vec<(String, String)> {
     found.sort_by_key(|(_, name)| name.to_lowercase());
     found
 }
+
+/// The pages: their name, title and picture
+const PAGES: [(&str, &str, &str); 7] = [
+    (
+        "looks",
+        "Appearance",
+        "sf:paintbrush.fill fd:preferences-desktop-theme",
+    ),
+    (
+        "desktop",
+        "Desktop",
+        "sf:display fd:preferences-desktop-wallpaper",
+    ),
+    ("keys", "Keyboard", "sf:keyboard.fill fd:input-keyboard"),
+    ("network", "Network", "sf:wifi fd:network-wireless"),
+    ("bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth"),
+    (
+        "sound",
+        "Sound",
+        "sf:speaker.wave.2.fill fd:audio-volume-high",
+    ),
+    ("power", "Power", "sf:battery.100 fd:battery"),
+];
 
 /// A card with a title
 fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
@@ -171,6 +203,7 @@ impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
             em.observe_many(&["appearance", "key-bindings"])?;
+            em.observe_many(&hardware::KINDS)?;
             for (name, default) in [("buttons", "left"), ("handle", "auto")] {
                 let props = [
                     val("domain", "windows"),
@@ -201,6 +234,11 @@ impl App {
             logo: None,
             windows: BTreeSet::new(),
             themes: icon_themes(),
+            hardware: Hardware::default(),
+            page: PAGES[0].0,
+            is_in_page: false,
+            parts: Parts::default(),
+            side: Parts::default(),
         }
     }
 
@@ -212,7 +250,7 @@ impl App {
         }
         let (title, width, height) = match name {
             "about" => ("About This Computer", 380, 340),
-            _ => ("Settings", 560, 580),
+            _ => ("Settings", 780, 580),
         };
         let mut window = vec![
             val("title", title),
@@ -224,7 +262,7 @@ impl App {
             window.push(val("resizable", "false"));
             self.logo = self.logo.take().or_else(|| about::logo(&self.out));
         } else {
-            window.extend([val("min-width", "460"), val("min-height", "300")]);
+            window.extend([val("min-width", "340"), val("min-height", "300")]);
         }
         let mut page = Page::new(());
         page.put_with("app-window", name, &window, |page| match name {
@@ -238,207 +276,295 @@ impl App {
                     flag("autofocus"),
                 ];
                 page.put_with("view", "body", &keys, |page| {
-                    let class = "w-full h-full flex flex-col gap-2 p-5 overflow-y-scroll";
-                    page.view("content", class, |_| ());
+                    let nav = [
+                        val("title", PAGES[0].1),
+                        val("showing", "sidebar"),
+                        val("sidebar-width", "200"),
+                        val("class", "w-full h-full"),
+                    ];
+                    page.put_with("navigation-view", "nav", &nav, |page| {
+                        page.slot("sidebar", |page| {
+                            page.view("side", "w-full h-full flex flex-col gap-0.5 p-2", |_| ());
+                        });
+                        let class = "w-full h-full flex flex-col p-5 overflow-y-scroll";
+                        page.view("content", class, |_| ());
+                    });
                 });
             }
         });
         page.send(&self.out);
+        self.parts.clear();
+        self.side.clear();
         self.draw();
     }
 
-    fn draw(&self) {
+    fn draw(&mut self) {
         if !self.windows.contains("settings") {
             return;
         }
-        let look = |name| get(&self.look, name).unwrap_or_default();
-        let mut page = Page::new(());
-        if self.look_id.is_some() {
-            page.remove("text", "nobody");
+        let pages = PAGES.iter().filter(|(name, ..)| self.hardware.has(name));
+        let pages: Vec<_> = pages.collect();
+        if !pages.iter().any(|(name, ..)| *name == self.page) {
+            self.page = PAGES[0].0;
         }
-        page.patch_with("view", "content", |page| {
-            if self.look_id.is_none() {
-                let text = "Nothing here keeps settings. Is byo-settings running?";
-                return page.text("nobody", text, "text-sm text-fg-muted");
-            }
-            card("looks", "Appearance", page, |page| {
-                row("scheme", "Colors", "", page, |page| {
-                    let is_light = look("color-scheme") == "light";
-                    page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
-                        preview("light", "Light", is_light, page);
-                        preview("dark", "Dark", !is_light, page);
-                    });
+        let side = pages.iter().map(|(name, title, icon)| {
+            let is_chosen = *name == self.page;
+            Part::new("view", format!("go-{name}"), |id, page| {
+                let back = match is_chosen {
+                    true => "@xl:bg-control",
+                    false => "",
+                };
+                let class = format!(
+                    "w-full shrink-0 flex flex-row items-center gap-2.5 px-2 h-9 rounded-lg {back}"
+                );
+                page.press(id, &class, |page| {
+                    let props = [val("name", *icon), val("size", "22")];
+                    page.put("icon", &format!("{id}-i"), &props);
+                    page.text(&format!("{id}-t"), title, "text-sm text-fg");
                 });
-                line("looks-1", page);
-                let accent = look("accent");
-                let name = ACCENTS.iter().find(|(a, _)| *a == accent);
-                let name = name.map_or(accent, |(_, name)| name);
-                row("accent", "Accent color", name, page, |page| {
-                    page.view("accents", "flex flex-row gap-2", |page| {
-                        for (i, (color, _)) in ACCENTS.iter().enumerate() {
-                            let ring = match *color == accent {
-                                true => "border-fg",
-                                false => "border-transparent",
-                            };
-                            let class = format!("w-6 h-6 p-[2px] rounded-full border-2 {ring}");
-                            page.press(&format!("accent-{i}"), &class, |page| {
-                                let id = format!("accent-{i}-c");
-                                if *color == "multicolor" {
-                                    return multicolor(&id, page);
-                                }
-                                let props = [
-                                    val("class", "w-full h-full rounded-full"),
-                                    val("background-color", *color),
-                                ];
-                                page.put("view", &id, &props);
-                            });
-                        }
-                    });
+            })
+        });
+        let side: Vec<_> = side.collect();
+        let shown = Part::new("view", format!("page-{}", self.page), |id, page| {
+            page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
+                self.draw_page(page);
+            });
+        });
+        let title = pages.iter().find(|(name, ..)| *name == self.page);
+        let mut page = Page::new(());
+        let nav = [
+            val("title", title.map_or("", |(_, title, _)| title)),
+            val(
+                "showing",
+                if self.is_in_page {
+                    "content"
+                } else {
+                    "sidebar"
+                },
+            ),
+        ];
+        page.patch("navigation-view", "nav", &nav);
+        self.side.update("side", side, &mut page);
+        self.parts.update("content", vec![shown], &mut page);
+        if let Some((field, seat)) = self.hardware.focus.take() {
+            page.focus(&field, &seat);
+        }
+        page.send(&self.out);
+    }
+
+    fn draw_page(&self, page: &mut Page) {
+        if self.look_id.is_none() && matches!(self.page, "looks" | "desktop" | "keys") {
+            let text = "Nothing here keeps settings. Is byo-settings running?";
+            return page.text("nobody", text, "text-sm text-fg-muted");
+        }
+        match self.page {
+            "looks" => self.draw_looks(page),
+            "desktop" => self.draw_desktop(page),
+            "keys" => self.draw_keys(page),
+            name => self.hardware.draw(name, page),
+        }
+    }
+
+    fn draw_looks(&self, page: &mut Page) {
+        let look = |name| get(&self.look, name).unwrap_or_default();
+        card("looks", "Appearance", page, |page| {
+            row("scheme", "Colors", "", page, |page| {
+                let is_light = look("color-scheme") == "light";
+                page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
+                    preview("light", "Light", is_light, page);
+                    preview("dark", "Dark", !is_light, page);
                 });
-                if !self.themes.is_empty() {
-                    line("looks-2", page);
-                    let options = self.themes.iter().map(|(id, name)| format!("{id}={name}"));
-                    let options: Vec<_> = options.collect();
-                    row(
-                        "icons",
-                        "Icons",
-                        "Apps show them when they start again",
-                        page,
-                        |page| {
+            });
+            line("looks-1", page);
+            let accent = look("accent");
+            let name = ACCENTS.iter().find(|(a, _)| *a == accent);
+            let name = name.map_or(accent, |(_, name)| name);
+            row("accent", "Accent color", name, page, |page| {
+                page.view("accents", "flex flex-row gap-2", |page| {
+                    for (i, (color, _)) in ACCENTS.iter().enumerate() {
+                        let ring = match *color == accent {
+                            true => "border-fg",
+                            false => "border-transparent",
+                        };
+                        let class = format!("w-6 h-6 p-[2px] rounded-full border-2 {ring}");
+                        page.press(&format!("accent-{i}"), &class, |page| {
+                            let id = format!("accent-{i}-c");
+                            if *color == "multicolor" {
+                                return multicolor(&id, page);
+                            }
                             let props = [
-                                val("options", options.join("\n")),
-                                val("value", look("icon-theme")),
-                                val("class", "w-[180px]"),
-                                val("events", "change"),
+                                val("class", "w-full h-full rounded-full"),
+                                val("background-color", *color),
                             ];
-                            page.put("select", "icon-theme", &props);
-                        },
-                    );
-                }
-            });
-            card("back", "Desktop", page, |page| {
-                let [wallpaper, fit, icons, stacks] = &self.desktop;
-                let name = wallpaper.rsplit('/').next().unwrap_or_default();
-                let note = if name.is_empty() { "Bubbles" } else { name };
-                row("wall", "Wallpaper", note, page, |page| {
-                    let buttons = [("wall-own", "Bubbles"), ("wall-choose", "Choose…")];
-                    let shown = usize::from(name.is_empty());
-                    for (id, label) in &buttons[shown..] {
-                        page.put("button", id, &[val("label", *label), val("size", "sm")]);
-                    }
-                    if shown == 1 {
-                        page.remove("button", "wall-own");
+                            page.put("view", &id, &props);
+                        });
                     }
                 });
-                line("back-1", page);
-                row("fit", "Size of the picture", "", page, |page| {
-                    let options = "cover=Fill the screen\ncontain=Show all of it\n\
-                                   center=In the middle\ntile=Next to each other";
-                    let props = [
-                        val("options", options),
-                        val("value", fit.as_str()),
-                        val("class", "w-[180px]"),
-                        val("events", "change"),
-                    ];
-                    page.put("select", "wall-fit", &props);
-                });
-                let boxes = [
-                    ("files-icons", "Files on the desktop", icons),
-                    ("files-stacks", "Files of a kind in stacks", stacks),
-                ];
-                for (i, (id, label, value)) in boxes.into_iter().enumerate() {
-                    line(&format!("back-{}", i + 2), page);
-                    row(&format!("{id}-r"), label, "", page, |page| {
-                        let props = [val("checked", value.as_str()), val("events", "change")];
-                        page.put("checkbox", id, &props);
-                    });
-                }
             });
-            card("reading", "Reading", page, |page| {
-                let scale: f64 = look("text-scale").parse().unwrap_or(1.0);
-                let percent = format!("{:.0} %", scale * 100.0);
-                row("scale", "Text size", &percent, page, |page| {
-                    let props = [
-                        val("min", SCALES.0.to_string()),
-                        val("max", SCALES.1.to_string()),
-                        val("step", "0.1"),
-                        val("value", scale.to_string()),
-                        val("events", "input,change"),
-                        flag("plain"),
-                    ];
-                    page.view("scale-box", "w-[180px] shrink-0 flex flex-col", |page| {
-                        page.put("slider", "text-scale", &props);
-                    });
-                });
-                line("reading-1", page);
-                let boxes = [
-                    ("contrast", "More contrast", look("contrast") == "high"),
-                    (
-                        "reduced-motion",
-                        "Less motion",
-                        has(&self.look, "reduced-motion"),
-                    ),
-                ];
-                for (i, (id, label, is_on)) in boxes.into_iter().enumerate() {
-                    if i > 0 {
-                        line("reading-2", page);
-                    }
-                    row(&format!("{id}-r"), label, "", page, |page| {
-                        let is_on = val("checked", is_on.to_string());
-                        page.put("checkbox", id, &[is_on, val("events", "change")]);
-                    });
-                }
-            });
-            card("frames", "Windows", page, |page| {
-                let choices = [
-                    (
-                        "window-buttons",
-                        "Buttons",
-                        "left=Left\nright=Right",
-                        &self.buttons,
-                    ),
-                    (
-                        "window-handle",
-                        "Bar at the bottom",
-                        "auto=With touch\nalways=Always\nnever=Never",
-                        &self.handle,
-                    ),
-                ];
-                for (i, (id, label, options, value)) in choices.into_iter().enumerate() {
-                    if i > 0 {
-                        line("frames-1", page);
-                    }
-                    row(&format!("{id}-r"), label, "", page, |page| {
+            if !self.themes.is_empty() {
+                line("looks-2", page);
+                let options = self.themes.iter().map(|(id, name)| format!("{id}={name}"));
+                let options: Vec<_> = options.collect();
+                row(
+                    "icons",
+                    "Icons",
+                    "Apps show them when they start again",
+                    page,
+                    |page| {
                         let props = [
-                            val("options", options),
-                            val("value", value.as_str()),
+                            val("options", options.join("\n")),
+                            val("value", look("icon-theme")),
                             val("class", "w-[180px]"),
                             val("events", "change"),
                         ];
-                        page.put("select", id, &props);
-                    });
-                }
+                        page.put("select", "icon-theme", &props);
+                    },
+                );
+            }
+        });
+        card("reading", "Reading", page, |page| {
+            let scale: f64 = look("text-scale").parse().unwrap_or(1.0);
+            let percent = format!("{:.0} %", scale * 100.0);
+            row("scale", "Text size", &percent, page, |page| {
+                let props = [
+                    val("min", SCALES.0.to_string()),
+                    val("max", SCALES.1.to_string()),
+                    val("step", "0.1"),
+                    val("value", scale.to_string()),
+                    val("events", "input,change"),
+                    flag("plain"),
+                ];
+                page.view("scale-box", "w-[180px] shrink-0 flex flex-col", |page| {
+                    page.put("slider", "text-scale", &props);
+                });
             });
-            if self.keys_id.is_some() {
-                card("typing", "Keyboard", page, |page| {
-                    let style = get(&self.keys, "style").unwrap_or("pc");
-                    let note = match style {
-                        "mac" => "⌘C copies, ⌘Q quits and ⌘Tab switches",
-                        _ => "Ctrl+C copies, Alt+F4 quits and Alt+Tab switches",
-                    };
-                    row("keys", "Shortcuts", note, page, |page| {
-                        let props = [
-                            val("options", "mac=As on a Mac\npc=As on a PC"),
-                            val("value", style),
-                            val("class", "w-[180px]"),
-                            val("events", "change"),
-                        ];
-                        page.put("select", "key-style", &props);
-                    });
+            line("reading-1", page);
+            let boxes = [
+                ("contrast", "More contrast", look("contrast") == "high"),
+                (
+                    "reduced-motion",
+                    "Less motion",
+                    has(&self.look, "reduced-motion"),
+                ),
+            ];
+            for (i, (id, label, is_on)) in boxes.into_iter().enumerate() {
+                if i > 0 {
+                    line("reading-2", page);
+                }
+                row(&format!("{id}-r"), label, "", page, |page| {
+                    let is_on = val("checked", is_on.to_string());
+                    page.put("checkbox", id, &[is_on, val("events", "change")]);
                 });
             }
         });
-        page.send(&self.out);
+    }
+
+    fn draw_desktop(&self, page: &mut Page) {
+        card("back", "Desktop", page, |page| {
+            let [wallpaper, fit, icons, stacks] = &self.desktop;
+            let name = wallpaper.rsplit('/').next().unwrap_or_default();
+            let note = if name.is_empty() { "Bubbles" } else { name };
+            row("wall", "Wallpaper", note, page, |page| {
+                let buttons = [("wall-own", "Bubbles"), ("wall-choose", "Choose…")];
+                let shown = usize::from(name.is_empty());
+                for (id, label) in &buttons[shown..] {
+                    page.put("button", id, &[val("label", *label), val("size", "sm")]);
+                }
+            });
+            line("back-1", page);
+            row("fit", "Size of the picture", "", page, |page| {
+                let options = "cover=Fill the screen\ncontain=Show all of it\n\
+                                   center=In the middle\ntile=Next to each other";
+                let props = [
+                    val("options", options),
+                    val("value", fit.as_str()),
+                    val("class", "w-[180px]"),
+                    val("events", "change"),
+                ];
+                page.put("select", "wall-fit", &props);
+            });
+            let boxes = [
+                ("files-icons", "Files on the desktop", icons),
+                ("files-stacks", "Files of a kind in stacks", stacks),
+            ];
+            for (i, (id, label, value)) in boxes.into_iter().enumerate() {
+                line(&format!("back-{}", i + 2), page);
+                row(&format!("{id}-r"), label, "", page, |page| {
+                    let props = [val("checked", value.as_str()), val("events", "change")];
+                    page.put("checkbox", id, &props);
+                });
+            }
+        });
+        card("frames", "Windows", page, |page| {
+            let choices = [
+                (
+                    "window-buttons",
+                    "Buttons",
+                    "left=Left\nright=Right",
+                    &self.buttons,
+                ),
+                (
+                    "window-handle",
+                    "Bar at the bottom",
+                    "auto=With touch\nalways=Always\nnever=Never",
+                    &self.handle,
+                ),
+            ];
+            for (i, (id, label, options, value)) in choices.into_iter().enumerate() {
+                if i > 0 {
+                    line("frames-1", page);
+                }
+                row(&format!("{id}-r"), label, "", page, |page| {
+                    let props = [
+                        val("options", options),
+                        val("value", value.as_str()),
+                        val("class", "w-[180px]"),
+                        val("events", "change"),
+                    ];
+                    page.put("select", id, &props);
+                });
+            }
+        });
+    }
+
+    fn draw_keys(&self, page: &mut Page) {
+        card("typing", "Keyboard", page, |page| {
+            let style = get(&self.keys, "style").unwrap_or("pc");
+            let note = match style {
+                "mac" => "⌘C copies, ⌘Q quits and ⌘Tab switches",
+                _ => "Ctrl+C copies, Alt+F4 quits and Alt+Tab switches",
+            };
+            row("keys", "Shortcuts", note, page, |page| {
+                let props = [
+                    val("options", "mac=As on a Mac\npc=As on a PC"),
+                    val("value", style),
+                    val("class", "w-[180px]"),
+                    val("events", "change"),
+                ];
+                page.put("select", "key-style", &props);
+            });
+        });
+    }
+
+    fn go(&mut self, name: &str) {
+        if let Some((name, ..)) = PAGES.iter().find(|(n, ..)| *n == name) {
+            self.page = name;
+            self.is_in_page = true;
+            self.hardware.enter(name, &self.out);
+            self.draw();
+        }
+    }
+
+    /// The next page, or the one before
+    fn go_by(&mut self, step: isize) {
+        let pages = PAGES.iter().map(|(name, ..)| *name);
+        let pages: Vec<_> = pages.filter(|name| self.hardware.has(name)).collect();
+        let at = pages
+            .iter()
+            .position(|name| *name == self.page)
+            .unwrap_or(0);
+        let at = at.saturating_add_signed(step).min(pages.len() - 1);
+        self.go(pages[at]);
     }
 
     /// Change one of [`DESKTOP`]. Nobody tells us about that again.
@@ -464,7 +590,18 @@ impl App {
         let is_checked = get(props, "checked") == Some("true");
         let closes = matches!(get(props, "key"), Some("w"))
             && (has(props, "mod-meta") || has(props, "mod-ctrl"));
+        if self.hardware.event(kind, id, props, &self.out) {
+            self.draw();
+            return true;
+        }
         match (kind, id) {
+            ("pointerdown", id) if id.starts_with("go-") => self.go(&id["go-".len()..]),
+            ("keydown", "body") if matches!(get(props, "key"), Some("ArrowDown")) => self.go_by(1),
+            ("keydown", "body") if matches!(get(props, "key"), Some("ArrowUp")) => self.go_by(-1),
+            ("back", "nav") => {
+                self.is_in_page = false;
+                self.draw();
+            }
             ("quit", "main") => return false,
             ("activate", "main") => self.open("settings", get(props, "seat")),
             ("action", "main") if get(props, "name") == Some("about") => {
@@ -511,7 +648,7 @@ impl App {
             ("close", window) => return self.close(window),
             ("keydown", "body") if closes => return self.close("settings"),
             ("keydown", "about-body") if closes => return self.close("about"),
-            ("click", id) => {
+            ("pointerdown", id) => {
                 if let Some(scheme) = id.strip_prefix("scheme-") {
                     self.set(&self.look_id, val("color-scheme", scheme));
                 } else if let Some(i) = id.strip_prefix("accent-").and_then(|i| i.parse().ok())
@@ -595,6 +732,18 @@ impl App {
                         return false;
                     }
                 }
+                Command::Upsert { ref kind, .. }
+                | Command::Patch { ref kind, .. }
+                | Command::Destroy { ref kind, .. }
+                    if hardware::KINDS.contains(&kind.as_ref()) =>
+                {
+                    self.hardware.update(command);
+                    has_changed = true;
+                }
+                Command::Response { seq, props, .. } => {
+                    self.hardware.answer(seq, &props);
+                    has_changed = true;
+                }
                 Command::Upsert { kind, id, props } => {
                     let (own, own_id) = match kind.as_ref() {
                         "appearance" => (&mut self.look, &mut self.look_id),
@@ -667,7 +816,8 @@ mod tests {
             out.contains("+checkbox reduced-motion checked=true"),
             "{out}"
         );
-        let (out, _) = send("!click 0 scheme-light !click 1 accent-1 !click 2 accent-0");
+        let (out, _) =
+            send("!pointerdown 0 scheme-light !pointerdown 1 accent-1 !pointerdown 2 accent-0");
         assert!(out.contains(".set s:look color-scheme=light"), "{out}");
         assert!(out.contains(".set s:look accent=\"#3b82f6\""), "{out}");
         assert!(out.contains(".set s:look accent=multicolor"), "{out}");
@@ -677,6 +827,11 @@ mod tests {
         let (out, _) = send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
         assert!(out.contains("130 %"), "{out}");
         assert!(out.contains(".set s:look text-scale=1.3"), "{out}");
+        let (out, _) = send("!pointerdown 3 go-desktop");
+        assert!(
+            out.contains("-view page-looks") && out.contains("showing=content"),
+            "{out}"
+        );
         let (out, _) = send("!press 0 wall-choose");
         assert!(out.contains("+file-dialog wall-file mode=open"), "{out}");
         let (out, _) = send("!select 0 wall-file paths=\"/a/b c.png\"");
@@ -699,5 +854,57 @@ mod tests {
         assert!(out.contains(".focus body seat=c:s"), "{out}");
         assert!(send("!keydown 9 about-body key=w mod-meta").1);
         assert!(!send("!close 0 settings").1);
+    }
+
+    #[test]
+    fn hardware_pages() {
+        let (out, take) = test_out();
+        let mut app = App::new(out);
+        app.open("settings", None);
+        let mut send = |text: &str| {
+            app.update(parse(text).unwrap());
+            take()
+        };
+        let out = send(
+            "+radio h:wifi kind=wifi name=Wi-Fi on
+             +network h:net1 kind=wifi name=Home state=available strength=80 secure
+             +audio-device h:sound3 name=Loud direction=output volume=0.5 chosen",
+        );
+        assert!(
+            out.contains("+view go-network") && !out.contains("go-power"),
+            "{out}"
+        );
+        let out = send("!pointerdown 0 go-network");
+        assert!(
+            out.contains(".scan h:wifi") && out.contains("content=Home"),
+            "{out}"
+        );
+        // It asks for the password first, and again if that is wrong.
+        let out = send("!press 0 connect-net1 seat=c:s");
+        assert!(out.contains("+text-field password-net1"), "{out}");
+        assert!(out.contains(".focus password-net1 seat=c:s"), "{out}");
+        send("!input 0 password-net1 value=wrong");
+        let out = send("!change 0 password-net1 value=wrong entered");
+        assert!(out.contains("?connect 0 h:net1 password=wrong"), "{out}");
+        let out = send(".connect 0 error=password");
+        assert!(out.contains("The password isn't right"), "{out}");
+        assert!(out.contains("+text-field password-net1"), "{out}");
+        let out = send("+network h:net1 kind=wifi name=Home state=connected saved");
+        assert!(out.contains("+button disconnect-net1"), "{out}");
+        assert!(send("!press 1 disconnect-net1").contains(".disconnect h:net1"));
+
+        // A slider stays where it is until the new value is known.
+        send("!pointerdown 1 go-sound");
+        let out = send("!input 1 level-sound3 value=0.8");
+        assert!(
+            out.contains(".set h:sound3 volume=0.8") && out.contains("80 %"),
+            "{out}"
+        );
+        let out = send("+audio-device h:sound3 name=Loud direction=output volume=0.7 chosen");
+        assert!(!out.contains("70 %"), "{out}");
+        send("!change 1 level-sound3 value=0.9");
+        let out = send("+audio-device h:sound3 name=Loud direction=output volume=0.9 chosen muted");
+        assert!(out.contains("content=Muted"), "{out}");
+        assert!(send("!change 2 radio-wifi checked=false").contains(".set h:wifi on=false"));
     }
 }
