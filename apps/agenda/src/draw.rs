@@ -757,7 +757,19 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
                 let (number, class) = look(day);
                 let name = if days == 1 { "%A" } else { "%a" };
                 let name = day.strftime(name).to_string();
-                page.text(&format!("name-{i}-t"), &name, "text-xs text-fg-muted");
+                let class = "text-xs text-fg-muted";
+                if days == 1 || number.is_empty() {
+                    page.text(&format!("name-{i}-t"), &name, class);
+                } else {
+                    // There is hardly any space next to the number in small windows.
+                    page.view(&format!("name-{i}-long"), "hidden @3xl:flex", |page| {
+                        page.text(&format!("name-{i}-t"), &name, class);
+                    });
+                    let letter: String = name.chars().take(1).collect();
+                    page.view(&format!("name-{i}-short"), "flex @3xl:hidden", |page| {
+                        page.text(&format!("name-{i}-l"), &letter, class);
+                    });
+                }
                 if !number.is_empty() {
                     let (back, text) = class.split_once('|').unwrap_or(("", &class));
                     let class = format!(
