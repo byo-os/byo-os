@@ -32,6 +32,7 @@ members = [
     "system/compositor",
     "system/orchestrator",
     "services/apps",
+    "services/archives",
     "services/calendar",
     "services/lock",
     "services/passwords",

@@ -12,14 +12,17 @@ use std::time::{Duration, Instant};
 use byo::Prop;
 use byo_kit::out::{flag, val};
 
+use crate::banner::Banner;
 use crate::folder::{
-    Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time, home,
-    matches, search_of, search_path,
+    Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time,
+    home, matches, search_of, search_path,
 };
 use crate::ops::Job;
 use crate::page::{Files as _, Page};
-use crate::panel::{Hover, Panel, short_path};
+use crate::panel::{Hover, Panel};
 use crate::peek::Peek;
+use crate::place::{self, describe as short_path};
+use crate::sources::Question;
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
 
@@ -86,6 +89,8 @@ pub struct Settings {
     pub is_multiple: bool,
     pub show_hidden: bool,
     pub only_folders: bool,
+    /// What is in archives is of no use, as whoever wants to know what was chosen needs a path.
+    pub only_local: bool,
     /// Files can be renamed, deleted and so on.
     pub is_editable: bool,
     /// It is the background of everything: folders open elsewhere, and names are on a picture.
@@ -130,6 +135,7 @@ impl Settings {
             is_multiple: is("multiple"),
             show_hidden: is("show-hidden"),
             only_folders: is("only-folders"),
+            only_local: false,
             is_editable: is("editable"),
             is_desktop: is("desktop"),
             has_dark_names: get("desktop") == Some("dark"),
@@ -189,8 +195,7 @@ fn special_name(path: &Path) -> Option<&'static str> {
 
 /// What to call a folder
 pub fn name_of(path: &Path) -> String {
-    let name = || path.file_name().unwrap_or_default().to_string_lossy();
-    special_name(path).map_or_else(|| name().into_owned(), str::to_owned)
+    special_name(path).map_or_else(|| place::name_of(path), str::to_owned)
 }
 
 fn is_false(prop: &Prop) -> bool {
@@ -240,6 +245,10 @@ pub enum Act {
     CloseMenu,
     /// Open it with one of the apps that the menu has.
     With(usize),
+    /// Ask for a folder, and extract archives or files in them to it.
+    ExtractTo(Vec<PathBuf>),
+    /// Answer a question of a source, or don't.
+    Reply(u64, bool),
 }
 
 /// What is below the files, if there is something to say
@@ -249,6 +258,8 @@ pub enum Status {
     Error(String),
     /// Whether to really do it
     Ask(String, Job),
+    /// Something that a source has to know
+    Question(Question),
 }
 
 /// What the view belongs to has to know.
@@ -328,6 +339,8 @@ pub struct View {
     pub(crate) body: u64,
     pub(crate) selected: Vec<PathBuf>,
     pub(crate) peek: Option<Peek>,
+    /// Who did something here last, and when
+    pub(crate) last: Option<(String, Instant)>,
     pub(crate) typed: (String, Option<Instant>),
     pub(crate) places: Vec<Place>,
     /// The file that gets another name, and what was typed for that.
@@ -355,6 +368,12 @@ pub struct View {
     /// A key that comes from the field for searching. It isn't for the files, but text follows only
     /// if nobody has handled it.
     pub(crate) for_field: Option<String>,
+    /// What is above the files in an archive and so on
+    pub(crate) banner: Option<Banner>,
+    /// The name and password that someone types for a source
+    pub(crate) login: (String, String),
+    /// The archive that someone looks into, and what is in it once that is known
+    pub(crate) inside: Option<(PathBuf, Option<Rc<Content>>)>,
 }
 
 impl View {
@@ -376,6 +395,9 @@ impl View {
             came_from: None,
             holds_name: false,
             for_field: None,
+            banner: None,
+            login: Default::default(),
+            inside: None,
             settings,
             panes: Vec::new(),
             active: 0,
@@ -383,6 +405,7 @@ impl View {
             body: 0,
             selected: Vec::new(),
             peek: None,
+            last: None,
             typed: Default::default(),
             places: crate::folder::places(),
             renaming: None,
@@ -397,9 +420,30 @@ impl View {
 
     /// Whether it shows what is in a folder.
     pub fn shows(&self, path: &Path) -> bool {
+        self.lists(path) || self.inside.as_ref().is_some_and(|(p, _)| p == path)
+    }
+
+    /// The same, and it isn't only a look into an archive.
+    pub fn lists(&self, path: &Path) -> bool {
         self.panes
             .iter()
             .any(|p| p.folder == path || p.open.contains(path))
+    }
+
+    /// Where one gets to by opening something, if it is a folder or something like one
+    pub(crate) fn leads_to(&self, entry: &Entry) -> Option<PathBuf> {
+        if entry.is_folder {
+            return Some(entry.path.clone());
+        }
+        let is_wanted = entry.opens && !self.settings.only_local;
+        entry.mount.clone().filter(|_| is_wanted)
+    }
+
+    /// What is known about a file that is shown
+    pub(crate) fn entry_of(&self, path: &Path) -> Option<&Rc<Entry>> {
+        let rows = self.panes.iter().flat_map(|p| &p.rows);
+        let mut files = rows.flat_map(Row::files);
+        files.find(|e| e.path == path)
     }
 
     /// The files that are selected.
@@ -534,8 +578,8 @@ impl View {
         }
         for entry in entries {
             // Links can lead back to where they are.
-            let inside =
-                (pane.open.contains(&entry.path) && depth < 64).then(|| entry.path.clone());
+            let inside = self.leads_to(&entry);
+            let inside = inside.filter(|p| depth < 64 && pane.open.contains(p));
             pane.rows.push(Row {
                 entry,
                 depth,
@@ -558,6 +602,9 @@ impl View {
 
     /// Something in a folder has changed. Returns whether that concerns the selection.
     pub fn changed(&mut self, path: &Path, folders: &mut Folders, page: &mut Page) -> bool {
+        if self.inside.as_ref().is_some_and(|(p, _)| p == path) {
+            self.show_peek(true, folders, page);
+        }
         for i in 0..self.panes.len() {
             if self.panes[i].folder == path || self.panes[i].open.contains(path) {
                 self.reload(i, folders, page);
@@ -586,7 +633,7 @@ impl View {
         selected.retain(is_there);
         self.selected = selected;
         if self.selected.is_empty() && self.peek.is_some() {
-            self.show_peek(false, page);
+            self.close_peek(page);
         }
         is_new || before != self.selected.len()
     }
@@ -631,7 +678,10 @@ impl View {
         for i in 0..=rows.len() {
             let is_in = rows.get(i).is_some_and(|r| {
                 // In columns, those that lead to the next one
-                let is_open = || self.panes.iter().any(|p| p.folder == r.entry.path);
+                let is_open = || {
+                    let to = self.leads_to(&r.entry);
+                    to.is_some_and(|to| self.panes.iter().any(|p| p.folder == to))
+                };
                 let mut files = r.files().iter();
                 !r.files().is_empty() && files.all(|f| selected.contains(&f.path))
                     || self.mode == Mode::Columns && is_open()
@@ -699,7 +749,13 @@ impl View {
         if self.settings.is_browser {
             self.draw_places(page);
         }
+        self.banner = self.banner_now(page);
+        let class = "flex-col flex-1 min-w-0 h-full";
+        page.put("view", &id("main"), &[val("class", class)]);
+        page.commands.extend(b" {");
+        self.draw_banner(page);
         self.draw_body(page);
+        page.commands.extend(b"\n}");
         self.draw_panel(page);
         page.commands.extend(b"\n}");
         if self.settings.is_browser {
@@ -740,7 +796,7 @@ impl View {
                 button(page, "forward", look, unless(forward).into_iter().collect());
             });
             let mut props = vec![val("name", "up")];
-            let has_parent = self.search().is_some() || self.path.parent().is_some();
+            let has_parent = self.search().is_some() || place::above(&self.path).is_some();
             props.extend(unless(has_parent));
             let look = ["sf:arrow.up.folder fd:go-up", "Enclosing Folder"];
             button(page, "up", look, props);
@@ -778,19 +834,21 @@ impl View {
                     return;
                 }
                 let home = home();
-                let mut all: Vec<&Path> = self.here().ancestors().collect();
+                let mut all = place::trail(self.here());
                 // What home is in says nothing.
-                if let Some(at) = all.iter().position(|p| **p == *home) {
+                if let Some(at) = all.iter().position(|p| *p == home) {
                     all.truncate(at + 1);
                 }
                 let trash = crate::ops::trash_files();
-                if let Some(at) = all.iter().position(|p| **p == *trash) {
+                if let Some(at) = all.iter().position(|p| *p == trash) {
                     all.truncate(at + 1);
                 }
                 // The last few matter most.
                 for (i, path) in all.iter().enumerate().take(5).rev() {
-                    let name = path.file_name().map(|n| shorten(&n.to_string_lossy(), 24));
-                    let name = special_name(path).map(str::to_owned).or(name);
+                    let name = shorten(&name_of(path), 24);
+                    let outside = all.get(i + 1);
+                    let is_mount =
+                        !place::is_local(path) && outside.is_none_or(|p| place::is_local(p));
                     let color = if i == 0 { "text-fg" } else { "text-fg-muted" };
                     let class = "flex-row items-center gap-1 px-1 rounded shrink-0";
                     let events = match i {
@@ -804,7 +862,12 @@ impl View {
                     ];
                     props.extend((i == 0).then(|| flag("draggable")));
                     page.put_with("view", &id(&format!("trail{i}")), &props, |page| {
-                        if i == 0 {
+                        if is_mount {
+                            // One sees where the archive begins.
+                            let icon = page.icons.of_mount(path);
+                            let id = id(&format!("trail{i}-icon"));
+                            page.named(&id, &icon, SMALL, "pointer-events-none");
+                        } else if i == 0 {
                             // It stands for the folder, and can be dragged.
                             let icon = match self.places.iter().find(|p| p.path == *path) {
                                 Some(place) => place.icons.join(" mime:"),
@@ -814,8 +877,7 @@ impl View {
                             page.named(&id("trail0-icon"), &icon, SMALL, "pointer-events-none");
                         }
                         let class = format!("text-sm whitespace-nowrap {color}");
-                        let name = name.as_deref().unwrap_or("Computer");
-                        page.text(&id(&format!("trail{i}-name")), name, &class);
+                        page.text(&id(&format!("trail{i}-name")), &name, &class);
                     });
                     if i > 0 {
                         let class = "text-sm text-fg-faint/60";
@@ -894,7 +956,7 @@ impl View {
         let id = self.body_id();
         if self.mode == Mode::Columns {
             let props = [
-                val("class", "flex-1 h-full"),
+                val("class", "flex-1 min-h-0 w-full"),
                 val("direction", "horizontal"),
             ];
             page.put_with("scroll-view", &id, &props, |page| {
@@ -908,7 +970,7 @@ impl View {
         } else {
             page.view(
                 &id,
-                "relative flex-col flex-1 min-w-0 h-full overflow-clip",
+                "relative flex-col flex-1 min-h-0 w-full overflow-clip",
                 |page| {
                     for (pane, chosen) in panes.iter_mut().zip(&chosen) {
                         self.draw_pane(pane, chosen, page);
@@ -1085,7 +1147,7 @@ impl View {
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 26), &class);
                 });
-                let sign = if entry.is_folder { "›" } else { "" };
+                let sign = self.leads_to(entry).map_or("", |_| "›");
                 page.text(&part("a"), sign, "text-sm text-fg-faint");
             }
             Mode::List | Mode::Tree => {
@@ -1096,10 +1158,10 @@ impl View {
                             val("class", "shrink-0"),
                         ];
                         page.put("view", &part("d"), &space);
-                        let sign = match (entry.is_folder, pane.open.contains(&entry.path)) {
-                            (false, _) => "",
-                            (_, false) => "▸",
-                            (_, true) => "▾",
+                        let sign = match self.leads_to(entry) {
+                            None => "",
+                            Some(to) if pane.open.contains(&to) => "▾",
+                            Some(_) => "▸",
                         };
                         let class = "w-4 h-5 items-center justify-center shrink-0";
                         page.press(&part("t"), class, |page| {
@@ -1176,7 +1238,7 @@ impl View {
     /// Next to the columns, what the file is that was chosen in the last one
     fn draw_look(&self, page: &mut Page) {
         let id = format!("{}-look", self.prefix);
-        let Some(entry) = self.single().filter(|e| !e.is_folder) else {
+        let Some(entry) = self.single().filter(|e| self.leads_to(e).is_none()) else {
             return page.put("view", &id, &[flag("hidden")]);
         };
         page.view(&id, "w-72 h-full p-3 shrink-0", |page| {
@@ -1185,24 +1247,78 @@ impl View {
     }
 
     /// A window that shows what is in the chosen file, or none
-    fn show_peek(&mut self, is_on: bool, page: &mut Page) {
+    fn show_peek(&mut self, is_on: bool, folders: &mut Folders, page: &mut Page) {
         let id = format!("{}-peek", self.prefix);
-        if !is_on || self.single().is_none() {
-            if self.peek.take().is_some() {
-                page.remove("app-window", &id);
-            }
-            return;
+        let Some(entry) = self.single().filter(|_| is_on).cloned() else {
+            return self.close_peek(page);
+        };
+        let was_inside = self.inside.take().is_some();
+        self.inside = entry.mount.clone().map(|place| {
+            let content = folders.get(&place);
+            (place, content)
+        });
+        // What is in an archive looks different each time.
+        if self.peek.is_some() && (was_inside || self.inside.is_some()) {
+            page.remove("view", &format!("{id}-box"));
         }
         let mut peek = self.peek.take().unwrap_or_default();
-        if let Some(entry) = self.single() {
-            peek.draw(&id, self.settings.window.as_deref(), entry, page);
-        }
+        let parent = self.settings.window.as_deref();
+        peek.draw(&id, parent, &entry, page, |page| match &self.inside {
+            Some((_, content)) => self.draw_inside(&entry, content.as_deref(), page),
+            None => {
+                let plays = [flag("autoplay")];
+                page.preview(&format!("{id}-file"), &entry, "w-full h-full", &plays);
+            }
+        });
         self.peek = Some(peek);
+    }
+
+    fn close_peek(&mut self, page: &mut Page) {
+        self.inside = None;
+        if self.peek.take().is_some() {
+            page.remove("app-window", &format!("{}-peek", self.prefix));
+        }
+    }
+
+    /// The copy of a file that is needed to show what is in it is there.
+    pub fn copied(&mut self, path: &Path, page: &mut Page) {
+        for pane in &self.panes {
+            let row = pane.rows.iter().position(|r| {
+                let mut files = r.stack.iter().flat_map(|s| &s.files);
+                r.entry.path == path || files.any(|f| f.path == path)
+            });
+            if let Some(row) = row.filter(|r| pane.made.contains(r)) {
+                page.patch_with(self.list_kind(), &self.pane_id(pane), |page| {
+                    self.draw_row(pane, row, page);
+                });
+            }
+        }
+        let Some(entry) = self.single().filter(|e| e.path == path) else {
+            return;
+        };
+        let mut show = |place: &str, file: &str, more: &[Prop]| {
+            page.patch_with("view", &format!("{}-{place}", self.prefix), |page| {
+                let id = format!("{}-{file}", self.prefix);
+                page.preview(&id, entry, "w-full h-full", more);
+            });
+        };
+        if self.peek.is_some() && self.inside.is_none() {
+            show("peek-box", "peek-file", &[flag("autoplay")]);
+        }
+        if self.mode == Mode::Columns && self.leads_to(entry).is_none() {
+            show("look", "look-file", &[]);
+        }
+        if self.panel.is_some() {
+            show("info-top", "info-file", &[]);
+        }
     }
 
     /// What isn't in the view itself goes with it.
     pub fn end(&mut self, page: &mut Page) {
-        self.show_peek(false, page);
+        self.close_peek(page);
+        if matches!(self.status, Some(Status::Question(_))) {
+            self.set_status(None, page);
+        }
     }
 
     /// Put new lists in the place of the old ones.
@@ -1212,7 +1328,7 @@ impl View {
     }
 
     fn redraw_body(&mut self, old: u64, folders: &mut Folders, page: &mut Page) {
-        self.show_peek(false, page);
+        self.close_peek(page);
         self.load_all(folders);
         // Columns are in another kind of object.
         for kind in ["view", "scroll-view"] {
@@ -1222,10 +1338,13 @@ impl View {
             if self.settings.is_browser {
                 self.draw_places(page);
             }
-            self.draw_body(page);
+            page.patch("view", &format!("{}-main", self.prefix), &[]);
             if self.panel.is_some() {
                 page.patch("view", &format!("{}-info", self.prefix), &[]);
             }
+        });
+        page.patch_with("view", &format!("{}-main", self.prefix), |page| {
+            self.draw_body(page);
         });
     }
 
@@ -1360,10 +1479,12 @@ impl View {
         }
     }
 
-    /// Search in the folder that is shown, or show it again.
+    /// Search in the folder that is shown, or show it again. Only what is on this computer can be
+    /// searched.
     fn toggle_search(&mut self) {
         match self.search() {
             Some(_) => self.up(),
+            None if !place::is_local(self.here()) => {}
             None => self.go(search_path(self.here(), "")),
         }
     }
@@ -1378,7 +1499,9 @@ impl View {
             Some(_) => Vec::new(),
             None => self.change("", folders, page, Self::toggle_search),
         };
-        page.focus(&format!("{}-query", self.prefix), seat);
+        if self.search().is_some() {
+            page.focus(&format!("{}-query", self.prefix), seat);
+        }
         told
     }
 
@@ -1504,9 +1627,8 @@ impl View {
         if self.search().is_some() {
             return self.go(self.here().to_owned());
         }
-        let from = self.here().to_owned();
-        if let Some(parent) = from.parent() {
-            self.go(parent.to_owned());
+        if let Some((parent, from)) = place::above(self.here()) {
+            self.go(parent);
             // One sees where one was.
             self.selected = vec![from];
         }
@@ -1514,9 +1636,9 @@ impl View {
 
     /// Show where a file is.
     pub fn reveal(&mut self, path: PathBuf) {
-        if let Some(folder) = path.parent() {
+        if let Some((folder, path)) = place::above(&path) {
             if folder != self.shown_path() {
-                self.go(folder.to_owned());
+                self.go(folder);
             } else {
                 self.start();
             }
@@ -1542,6 +1664,9 @@ impl View {
         told: &mut Vec<Told>,
     ) -> bool {
         let before = self.options();
+        if let Some(seat) = get(props, "seat") {
+            self.last = Some((seat.to_owned(), Instant::now()));
+        }
         let handled = self.any_event(kind, part, props, folders, page, told);
         self.finish(&before, page, told);
         handled
@@ -1606,8 +1731,9 @@ impl View {
                 self.focus(&seat, page);
                 return true;
             }
+            (_, "say" | "say-body") => return self.login_event(kind, props, &seat, page, told),
             ("close", "peek") => {
-                self.show_peek(false, page);
+                self.close_peek(page);
                 return true;
             }
             ("keydown", "find") => return self.search_key(props, &seat, folders, page, told),
@@ -1652,8 +1778,8 @@ impl View {
             (first, _) => {
                 let index = |start| first.strip_prefix(start)?.parse::<usize>().ok();
                 let place = index("place").and_then(|i| Some(self.places.get(i)?.path.clone()));
-                let trail = index("trail").and_then(|i| self.here().ancestors().nth(i));
-                let trail = trail.map(Path::to_owned);
+                let trail =
+                    index("trail").and_then(|i| place::trail(self.here()).into_iter().nth(i));
                 match place.or(trail) {
                     Some(path) => self.change(&seat, folders, page, |v| v.navigate(path)),
                     None => return false,
@@ -1706,12 +1832,12 @@ impl View {
                     self.reload(pane, folders, page);
                     return true;
                 }
-                match entry.is_folder && !self.settings.is_desktop {
-                    true => {
-                        let path = entry.path.clone();
+                let to = self.leads_to(&entry);
+                match to.filter(|_| !self.settings.is_desktop) {
+                    Some(path) => {
                         told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                     }
-                    false => told.push(Told::Open(entry.path.clone())),
+                    None => told.push(Told::Open(entry.path.clone())),
                 }
             }
             "dragstart" => told.push(Told::Act(Act::Drag, seat.to_owned())),
@@ -1751,7 +1877,7 @@ impl View {
         self.selected = selected;
         told.push(Told::Selected);
         if self.peek.is_some() {
-            self.show_peek(true, page);
+            self.show_peek(true, folders, page);
         }
         if self.mode != Mode::Columns {
             return;
@@ -1761,8 +1887,8 @@ impl View {
         for old in self.panes.split_off(pane + 1) {
             page.remove("view", &format!("{}-p{}-pane", self.prefix, old.number));
         }
-        let folder = self.single().filter(|e| e.is_folder);
-        let mut new = folder.map(|e| e.path.clone()).map(|p| self.new_pane(p));
+        let folder = self.single().and_then(|e| self.leads_to(e));
+        let mut new = folder.map(|p| self.new_pane(p));
         if let Some(pane) = &mut new {
             self.load(pane, folders);
         }
@@ -1793,15 +1919,18 @@ impl View {
         let Some(entry) = self.panes[pane].rows.get(row).map(|r| r.entry.clone()) else {
             return false;
         };
-        let is_open = self.panes[pane].open.contains(&entry.path);
-        if !entry.is_folder || open == Some(is_open) {
+        let Some(to) = self.leads_to(&entry) else {
+            return false;
+        };
+        let is_open = self.panes[pane].open.contains(&to);
+        if open == Some(is_open) {
             return false;
         }
         let set = &mut self.panes[pane].open;
         match is_open {
             // Those in it, too. Otherwise nobody would see that they are still watched.
-            true => set.retain(|p| !p.starts_with(&entry.path)),
-            false => drop(set.insert(entry.path.clone())),
+            true => set.retain(|p| !place::is_inside(p, &to)),
+            false => drop(set.insert(to)),
         }
         self.reload(pane, folders, page);
         true
@@ -1871,13 +2000,13 @@ impl View {
                 self.change(seat, folders, page, |v| v.set_mode(mode))
             }
             "Escape" if self.peek.is_some() => {
-                self.show_peek(false, page);
+                self.close_peek(page);
                 return true;
             }
             "Escape" if self.search().is_some() => self.change(seat, folders, page, Self::up),
             " " if self.is_typing() => return self.type_letter(" ", folders, page, told),
             " " if self.peek.is_some() || self.single().is_some() => {
-                self.show_peek(self.peek.is_none(), page);
+                self.show_peek(self.peek.is_none(), folders, page);
                 return true;
             }
             _ if ctrl || alt => return false,
@@ -1957,7 +2086,8 @@ impl View {
             (Mode::Columns, false) if active > 0 => {
                 let from = self.panes[active].folder.clone();
                 let rows = &self.panes[active - 1].rows;
-                if let Some(row) = rows.iter().position(|r| r.entry.path == from) {
+                let leads = |r: &Row| self.leads_to(&r.entry).as_ref() == Some(&from);
+                if let Some(row) = rows.iter().position(leads) {
                     self.choose(active - 1, row, folders, page, told);
                 }
                 self.active = active - 1;

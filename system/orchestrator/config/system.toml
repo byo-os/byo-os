@@ -48,7 +48,13 @@ rules = ["allow claim app-window"]
 [[process]]
 name = "files"
 command = "cargo run -p byo-files"
-rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search?*"]
+rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search,file-source?*", "allow observe file-mount,file-progress"]
+
+# What is in archives, for byo-files
+[[process]]
+name = "archives"
+command = "cargo run -p byo-archives"
+profile = "file-source"
 
 [[process]]
 name = "icons"

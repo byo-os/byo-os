@@ -41,6 +41,10 @@ rules = [
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
   "allow ask     *?measure",
+  # Files of others can be read through them, and their names say what someone has.
+  "deny  make    file-source,file-mount,file-progress",
+  "deny  observe file-mount,file-progress",
+  "deny  ask     file-source?*",
 ]
 
 # Input methods, keyboards on the screen, and remote control
@@ -100,3 +104,7 @@ rules = ["allow ask session?output,type,size"]
 
 [profile.compositor]
 rules = ["allow all"]
+
+# Shows files of other places, see services/files/FILES.md
+[profile.file-source]
+rules = ["allow make file-source,file-mount,file-progress"]

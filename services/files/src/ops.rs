@@ -14,6 +14,7 @@ use rustix::fs::{CWD, RenameFlags, renameat_with};
 use rustix::io::Errno;
 
 use crate::folder::home;
+use crate::place::{self, names};
 
 /// How much is copied at once, before one can stop it.
 const PART: u64 = 16 << 20;
@@ -28,29 +29,42 @@ pub enum Job {
     Trash(Vec<PathBuf>),
     /// For good
     Delete(Vec<PathBuf>),
+    // Only sources can do the rest, see `transfer`.
+    /// All that is in archives, next to them or in a folder
+    Extract(Vec<PathBuf>, Option<PathBuf>),
+    /// Make an archive of a kind in a folder.
+    Compress(Vec<PathBuf>, PathBuf, &'static str),
+    /// A new folder in another one
+    Folder(PathBuf),
+    /// Copies on this computer, for programs that need a path
+    Fetch(Vec<PathBuf>),
 }
 
 impl Job {
-    fn what(&self) -> &'static str {
+    pub fn what(&self) -> &'static str {
         match self {
             Self::Copy(..) => "Copying",
             Self::Move(..) | Self::Rename(_) => "Moving",
             Self::Trash(_) | Self::Delete(_) => "Deleting",
+            Self::Extract(..) => "Extracting",
+            Self::Compress(..) => "Compressing",
+            Self::Folder(_) => "Making a folder",
+            Self::Fetch(_) => "Copying",
         }
     }
 
     /// What it does, and where to, for people who look at something else
     pub fn title(&self) -> (String, String) {
-        let name = |p: &Path| {
-            p.file_name()
-                .unwrap_or_default()
-                .to_string_lossy()
-                .into_owned()
-        };
+        let name = place::name_of;
         let (count, first, to) = match self {
             Self::Copy(all, to) | Self::Move(all, to) => (all.len(), all.first(), Some(to)),
             Self::Rename(all) => (all.len(), all.first().map(|(from, _)| from), None),
-            Self::Trash(all) | Self::Delete(all) => (all.len(), all.first(), None),
+            Self::Trash(all) | Self::Delete(all) | Self::Fetch(all) => {
+                (all.len(), all.first(), None)
+            }
+            Self::Extract(all, to) => (all.len(), all.first(), to.as_ref()),
+            Self::Compress(all, ..) => (all.len(), all.first(), None),
+            Self::Folder(to) => return (self.what().to_owned(), format!("In “{}”", name(to))),
         };
         let files = match first {
             Some(first) if count == 1 => format!("“{}”", name(first)),
@@ -86,6 +100,12 @@ pub struct Done {
     pub made: Vec<PathBuf>,
     pub undo: Option<Job>,
     pub error: Option<String>,
+    /// What people should know although it worked
+    pub note: Option<String>,
+    /// Folders of sources that aren't as they were. Those on this computer are watched.
+    pub changed: Vec<PathBuf>,
+    /// The copies of what `Job::Fetch` has, in the same order
+    pub copies: Vec<PathBuf>,
 }
 
 /// How far something is
@@ -260,6 +280,8 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
                 })
             });
         }
+        // Those that only sources can do don't get here.
+        Job::Extract(..) | Job::Compress(..) | Job::Folder(_) | Job::Fetch(_) => {}
     }
     if !moved.is_empty() {
         if !matches!(job, Job::Trash(_)) {
@@ -272,7 +294,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
     done
 }
 
-fn describe(error: &io::Error) -> String {
+pub fn describe(error: &io::Error) -> String {
     let text = match error.kind() {
         io::ErrorKind::PermissionDenied => "you aren't allowed to do that",
         io::ErrorKind::NotFound => "it isn't there any more",
@@ -291,18 +313,6 @@ fn name_of(path: &Path) -> io::Result<String> {
     Ok(name.to_owned())
 }
 
-/// `name`, and then others that are like it: `a.txt`, `a 2.txt`, `a 3.txt`
-fn names(name: &str, is_folder: bool) -> impl Iterator<Item = String> {
-    let dot = match name.find(".tar.") {
-        Some(dot) => Some(dot),
-        None => name.rfind('.'),
-    };
-    let dot = dot.filter(|d| *d > 0 && !is_folder).unwrap_or(name.len());
-    let (start, end) = (name[..dot].to_owned(), name[dot..].to_owned());
-    let more = (2..10_000).map(move |i| format!("{start} {i}{end}"));
-    std::iter::once(name.to_owned()).chain(more)
-}
-
 /// Try something with one name after the other, until there is none like it yet.
 fn with_new_name(
     folder: &Path,
@@ -318,6 +328,12 @@ fn with_new_name(
         }
     }
     Err(io::ErrorKind::AlreadyExists.into())
+}
+
+/// Give something a place in a folder of the same disk, where nothing has its name yet.
+pub fn put_into(folder: &Path, name: &str, from: &Path) -> io::Result<PathBuf> {
+    let is_folder = fs::symlink_metadata(from)?.is_dir();
+    with_new_name(folder, name, is_folder, |to| rename(from, to))
 }
 
 /// Make a new file with something in it.

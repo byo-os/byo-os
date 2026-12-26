@@ -48,10 +48,11 @@ another value. What is selected stays if the view changes.
 
 | `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size` and `info`. An app that wants to keep that gives it to its next view |
 
-Messages: `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
+Messages: `.open path=` (as if it was double-clicked), `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
 is), `.new-folder name=` and `.focus`. `.do name=` is for the menus of an app: it does what the
 keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
-`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`.
+`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`,
+and for [archives](#archives) `contents`, `extract`, `extract-to`, `compress` and `compress-tar`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
 the [controls daemon](../controls/LISTS.md), so folders can have any number of files.
@@ -141,6 +142,9 @@ wrong in the middle, what is only half there is removed, and the original stays.
 
 It has to be at the top level, not in a window.
 
+Dialogs only offer files that are on this computer, as apps need a path that they can open.
+What is in an archive has to be extracted first.
+
 ## Icons
 
 `+file-icon i path="/home/ana/a.png" size=32` or `+file-icon i type=image/png`.
@@ -180,9 +184,146 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 | `autoplay` | Videos and music play at once                                       |
 | `events` | With `load`, it says what there is: `!load 0 p type=application/pdf pages=2 sizes="794x1123,794x1123"`. The sizes are in pixels, without zoom. Text and so on has no pages |
 
+## Archives
+
+What opening an archive does is the setting `open-archives` in the [domain](../settings/SETTINGS.md) `files`:
+
+- `extract` (default), as on a Mac: everything in it gets next to it. If that is a single file or
+  folder, it is that, and otherwise a folder with the name of the archive. If there is one
+  already, the new one gets a number.
+- `browse`, as on Windows: the same view shows what is in it, like a folder. A bar at the top says
+  that this is an archive, how large it is, and whether it can only be read, and has a button that
+  extracts all of it. Files can be dragged and copied out of it, and also into it if it can be
+  changed.
+
+Both are always in the menu of the right button: “Show contents”, “Extract here”, “Extract to…” and
+“Compress”, which makes `name.zip`, or `Archive.zip` of several files. Space shows a list of what is in an
+archive. In the trash, archives are only looked into.
+
+`byo-files` doesn't know anything about archives. All of this is done by a source,
+[`byo-archives`](../archives/ARCHIVES.md), and without that, archives are files like any other.
+
+## Sources
+
+Files don't have to be on a disk. Another program can show them, such as what is in an archive, on a
+server, or at a cloud provider. `byo-files` asks it for lists and files, and does the rest: views,
+dragging, questions, names that are taken, and `task` objects.
+
+Wherever there is a path in this document, there can also be a place: `scheme:` with a path. The scheme is that of
+the source, and what comes after it is the source's own business, except that `/` is between folders, and
+names are written as they are, without `%20`. With `scheme://host/…`, it is somewhere else, not on
+this computer.
+
+### What a source makes
+
+```
++file-source main scheme=archive mounts="application/zip,application/x-tar"
+  makes="application/zip" can="read write make move remove" nested
++file-mount m1 place="archive:/home/ana/a.zip" name=a.zip icon=application/zip
+  note="ZIP archive" size=1234 version=17 can=read quick
++file-progress p5 work=5 done=1000 total=5000
+```
+
+`file-source` is there for as long as the program runs. The first one that has a scheme gets it.
+
+| Prop | |
+|---|---|
+| `scheme` | How its places begin. Small letters, digits, `+`, `-` and `.` |
+| `mounts` | The types of files that can be looked into. The place of what is in one is `scheme:` with its path |
+| `makes` | The types that `?create` can make |
+| `can` | What of `read`, `write`, `make`, `move` and `remove` is possible at all. What isn't there isn't offered. Without `move`, files are read, written with another name, and removed |
+| `nested` | Files in its own places can be looked into as well |
+
+`file-mount` says what there is to know about one archive, server or account. It is optional, and
+only counts for schemes of the same program.
+
+| Prop | |
+|---|---|
+| `place` | Where it begins. All that is below belongs to it |
+| `name`, `icon` | What people see. The icon is that of a type, such as `folder-remote` or `application/zip` |
+| `note` | What it is, in a few words |
+| `size`, `free` | In bytes |
+| `can` | as above, but only for this one |
+| `version` | Anything. If it is another one, files have changed, and what is shown is listed again |
+| `changed` | Only these folders have changed, one per line |
+| `quick` | Single files can be read quickly, so there are thumbnails and previews of them |
+| `sidebar` | It is shown at the side, also if nobody has opened it |
+
+### What it is asked
+
+All requests go to its `file-source`, and have a number in `work`. Several can come at once, and none should
+hold up the others. There is no time limit.
+
+| Request | Answer |
+|---|---|
+| `?list place=` | what is in a folder, see below |
+| `?info places=` | `size` and `files`: how much it is with everything in it, as far as that is known |
+| `?read places= to=` | Copies them into an empty folder on this computer, each with its own last name, and all that is in it. `left-out` is how many things there were that can't be copied |
+| `?write paths= names= to=` | Copies files and folders of this computer into a folder, with these names |
+| `?make place=` | a new folder |
+| `?move places= names= to=` | gives them these names in this folder, which can be the one that they are in |
+| `?remove places=` | for good, with all that is in them |
+| `?create paths= to= type=` | makes a new file of a type that is in `makes`, with these files in it |
+| `?login place= password=` | also with `name`, if it asked for one |
+
+Lists of places, paths and names have one per line. If a place itself is a file of `mounts`, `?read`
+copies the file, or what is in it if the place ends with `/`. The root of something is always a folder with
+its name.
+
+If a name is taken, the answer is `exists`. `byo-files` looks for free names before it asks.
+
+```
+?list 0 archives:main work=3 place="archive:/home/ana/a.zip"
+.list 0 entries="d - 1766660000 docs\nf 1234 1766660000 a%20picture.png"
+```
+
+There is a line for each file: `f`, `d` for folders or `l` for links, its size, when it was changed in seconds since
+1970, and its name as in a URI. What isn't known is `-`. Long lists can be in a file or
+[shared memory](../../system/compositor/CLIPBOARD.md) at `path` instead. If there is more, the answer
+has `next`, with anything in it, and it is asked again with the same `next`. What is there already is shown
+meanwhile.
+
+Two messages come without an answer:
+
+- `.shown places=` has all places of the source that are on the screen now. For these, it should have
+  `file-mount` objects, and look for changes. An empty one means that nobody looks any more, so connections can be closed.
+- `.cancel work=`: nobody wants that any more. The request has to be answered in any case, with
+  `cancelled`.
+
+What takes long can say how far it is with a `file-progress`, with `work`, and `done` and `total` in bytes.
+It ends with the request.
+
+### Errors
+
+An answer with `error` has one of these words. `message` can say it better, in a sentence for people without a period.
+
+| Word | |
+|---|---|
+| `login` | It needs a password, or with `asks="name password"`, a name as well. The view asks for them, sends `?login`, and then the same request again. If that gets `login` for an answer, they were wrong |
+| `ask` | It could be a bad idea, and `message` says why. If people want it anyway, the request comes again with `sure` |
+| `gone` | There is nothing |
+| `denied`, `read-only` | It isn't allowed, or not possible for anybody |
+| `offline` | There is no connection. Once it is back, another `version` has everything listed again, and so does sending `+file-source` again |
+| `exists` | The name is taken |
+| `full` | There is no space left |
+| `unsupported` | It can't do that |
+| `damaged` | What is there makes no sense |
+| `cancelled` | after `.cancel` |
+
+If a request fails, nothing of it may be left behind.
+
+### Who may be one
+
+A source sees the paths of files that are opened with it, and can put anything on the screen as a file. So
+only programs with the [profile](../../system/orchestrator/FIREWALL.md) `file-source` can make these objects. Nobody but `byo-files`
+may ask them, as they could read files for others that those can't read themselves. Passwords are only sent to the source, and
+`byo-files` doesn't keep them.
+
 ## Limits
 
-- These are the files of the computer that the daemon runs on.
+- Files are those of the computer that the daemon runs on, and what [sources](#sources) show.
+- In places of sources, one can't search, there is no trash, and files that are opened are copies:
+  what is changed in them doesn't get back.
 - Names that aren't valid UTF-8 are shown, but can't be chosen. Paths with a line break can't be
   told from two.
 - Owners of files, and what they have besides their content, such as ACLs, aren't copied. What was

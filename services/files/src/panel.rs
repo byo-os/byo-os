@@ -2,7 +2,7 @@
 //! the places at the side that people have chosen themselves.
 
 use std::os::unix::fs::PermissionsExt;
-use std::path::{Path, PathBuf};
+use std::path::PathBuf;
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
@@ -12,8 +12,10 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
 
-use crate::folder::{Entry, Folders, describe_kind, describe_size, describe_time, home};
+use crate::folder::{Entry, Folders, Place, describe_kind, describe_size, describe_time};
 use crate::page::{Files as _, Page};
+use crate::place::{self, describe as short_path};
+use crate::sources::Sources;
 use crate::view::{Act, Mode, Told, View};
 
 /// How long something has to be held over a folder until that opens
@@ -171,7 +173,15 @@ impl View {
                 let size = size_and_count(panel.measured.as_ref(), &panel.paths);
                 return page.text(&id("-size"), &size, "text-xs text-fg-muted");
             };
-            let Some(entry) = Entry::of(path) else {
+            let entry = match place::is_local(path) {
+                true => Entry::of(path),
+                // Without a source, all that is known is what it has said before.
+                false => match self.entry_of(path) {
+                    Some(entry) => Some(Entry::clone(entry)),
+                    None => Some(Entry::folder(path)),
+                },
+            };
+            let Some(entry) = entry else {
                 return;
             };
             page.view(&id("-top"), "w-full h-44 shrink-0", |page| {
@@ -314,10 +324,8 @@ impl View {
         let is_place = id.contains("-place");
         let told = match self.mode {
             Mode::Tree if !is_place => {
-                let row = self.panes[0]
-                    .rows
-                    .iter()
-                    .position(|r| r.entry.path == *path);
+                let mut rows = self.panes[0].rows.iter();
+                let row = rows.position(|r| self.leads_to(&r.entry).as_ref() == Some(path));
                 if let Some(row) = row {
                     self.toggle(0, row, Some(true), folders, page);
                 }
@@ -364,9 +372,22 @@ impl View {
         });
     }
 
+    /// Those that sources want to have at the side
+    pub fn add_places(&mut self, sources: &Sources) {
+        let mounts = sources.at_side().into_iter();
+        let mounts = mounts.filter(|_| !self.settings.only_local);
+        self.places.extend(mounts.map(|mount| Place {
+            label: mount.name,
+            path: mount.place,
+            icons: vec![mount.icon, "folder-remote".to_owned()],
+            can_go: false,
+        }));
+    }
+
     /// There are others now.
     pub fn renew_places(&mut self, page: &mut Page) {
         self.places = crate::folder::places();
+        self.add_places(&page.icons.sources);
         if self.settings.is_browser {
             page.remove("view", &format!("{}-places", self.prefix));
             page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
@@ -435,14 +456,6 @@ fn is_ours(info: &std::fs::Metadata) -> bool {
     us.is_root() || std::os::unix::fs::MetadataExt::uid(info) == us.as_raw()
 }
 
-pub fn short_path(path: &Path) -> String {
-    match path.strip_prefix(home()) {
-        Ok(rest) if rest.as_os_str().is_empty() => "Home".to_owned(),
-        Ok(rest) => format!("~/{}", rest.display()),
-        Err(_) => path.display().to_string(),
-    }
-}
-
 fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {
     let Some(measured) = measured else {
         return "…".to_owned();
@@ -450,7 +463,7 @@ fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {
     let more = if measured.is_done { "" } else { "…" };
     let size = describe_size(measured.size);
     match paths {
-        [path] if !path.is_dir() => size,
+        [path] if !path.is_dir() && measured.files <= 1 => size,
         _ if measured.files == 1 => format!("{size}, 1 file{more}"),
         _ => format!("{size}, {} files{more}", measured.files),
     }

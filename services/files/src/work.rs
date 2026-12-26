@@ -16,10 +16,14 @@ use byo_kit::out::{clean, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
+use crate::dialog::End;
 use crate::folder::{Bookmarks, Entry};
 use crate::ops::{self, Control, Done, Job, Progress};
 use crate::page::{Files as _, Page};
 use crate::panel::{Measured, measure};
+use crate::place;
+use crate::sources::{Asker, Reply, Who};
+use crate::transfer;
 use crate::view::{Act, Status, join_paths};
 use crate::{Files, Input, Object};
 
@@ -54,6 +58,22 @@ struct Running {
     title: (String, String),
     /// There is a `task` for it.
     is_shown: bool,
+    /// Sources can only be stopped.
+    can_pause: bool,
+    then: Then,
+}
+
+/// What happens once something is done
+#[derive(Debug, Default)]
+enum Then {
+    #[default]
+    Nothing,
+    /// A seat gives what was made a name.
+    Name(String),
+    /// The app opens the copies, of which the first belongs to that place.
+    Open(PathBuf),
+    /// They are the answer to a request for some type.
+    Give(u64, String),
 }
 
 /// How long something takes before everyone is told about it
@@ -211,12 +231,33 @@ fn types_of(paths: &[PathBuf], is_cut: bool) -> String {
 impl Files {
     /// Files should be other than they are.
     pub fn run(&mut self, object: &str, job: Job) {
-        self.run_as(object, job, Way::New);
+        if let (Job::Trash(paths), true) = (&job, job.without_trash()) {
+            let mut page = Page::new(&mut self.icons);
+            if let Some(Object::View(view)) = self.objects.get_mut(object) {
+                view.ask_to_delete(paths.clone(), &mut page);
+            }
+            return page.send(&self.out);
+        }
+        self.run_as(object, job, Way::New, Then::Nothing);
     }
 
-    fn run_as(&mut self, object: &str, job: Job, way: Way) {
-        let title = job.title();
-        self.start_work(object, way, title, move |tell| ops::run(&job, tell));
+    fn run_as(&mut self, object: &str, job: Job, way: Way, then: Then) {
+        let (sources, view) = (self.sources.clone(), object.to_owned());
+        let (title, is_local) = (job.title(), job.is_local());
+        let run = move |tell: &mut dyn FnMut(Option<Progress>) -> bool| {
+            transfer::run(&job, &sources, &view, tell)
+        };
+        self.start_work(object, way, title, (is_local, then), run);
+    }
+
+    /// Have a copy of a file made that a program can open.
+    pub fn fetch_to_open(&mut self, object: &str, path: PathBuf) {
+        let job = Job::Fetch(vec![path.clone()]);
+        self.run_as(object, job, Way::New, Then::Open(path));
+    }
+
+    pub fn complain(&mut self, object: &str, text: String) {
+        self.say(object, Some(Status::Error(text)));
     }
 
     fn start_work(
@@ -224,6 +265,7 @@ impl Files {
         object: &str,
         way: Way,
         title: (String, String),
+        (can_pause, then): (bool, Then),
         f: impl FnOnce(&mut dyn FnMut(Option<Progress>) -> bool) -> Done + Send + 'static,
     ) {
         let number = self.work.number();
@@ -235,6 +277,8 @@ impl Files {
             started: Instant::now(),
             title,
             is_shown: false,
+            can_pause,
+            then,
         };
         self.work.running.insert(number, running);
         let sender = self.work.sender.clone();
@@ -266,13 +310,17 @@ impl Files {
             } else {
                 running.is_shown = true;
                 let (title, status) = &running.title;
+                let can = match running.can_pause {
+                    true => "pause cancel",
+                    false => "cancel",
+                };
                 props.extend([
                     val("title", clean(title, 200)),
                     val("status", clean(status, 200)),
                     val("unit", "bytes"),
                     val("icon", "fd:edit-copy"),
                     val("app-id", "byo-explorer"),
-                    val("can", "pause cancel"),
+                    val("can", can),
                 ]);
                 self.out.batch(|em| em.upsert("task", &id, &props));
             }
@@ -328,9 +376,36 @@ impl Files {
                 None => em.destroy("task", &id),
             });
         }
-        self.say(&running.object, error.map(Status::Error));
+        let changed: std::collections::BTreeSet<_> = done.changed.into_iter().collect();
+        self.folders.refresh(&Vec::from_iter(changed));
+        let is_right = error.is_none() && !is_stopped;
+        let says = error.or(done.note).map(Status::Error);
+        self.say(&running.object, says);
+        let naming = match running.then {
+            Then::Name(seat) => Some(seat),
+            Then::Open(place) => {
+                if let Some(copy) = done.copies.first() {
+                    let path = [val("path", copy.to_string_lossy())];
+                    self.emit("open", &running.object, &path);
+                    let root = place::root_of(&place).unwrap_or_default();
+                    let root = place::name_of(&root);
+                    let text = format!("This is a copy. Changes to it don't get into “{root}”.");
+                    self.complain(&running.object, text);
+                }
+                None
+            }
+            Then::Give(seq, wanted) => {
+                let answer = match is_right {
+                    true => self.content(&done.copies, false, &wanted),
+                    false => vec![val("error", "failed")],
+                };
+                self.out.batch(|em| em.response("paste", seq, &answer));
+                None
+            }
+            Then::Nothing => None,
+        };
         if !done.made.is_empty() {
-            self.expect(&running.object, done.made, None);
+            self.expect(&running.object, done.made, naming.as_deref());
         }
     }
 
@@ -340,8 +415,9 @@ impl Files {
         if let Some(Object::View(view)) = self.objects.get_mut(object) {
             view.expect(made, naming.map(str::to_owned));
         }
-        for path in changed {
-            self.folders.changed(&path);
+        // Places of sources are read again already.
+        for path in changed.iter().filter(|p| place::is_local(p)) {
+            self.folders.changed(path);
         }
     }
 
@@ -364,6 +440,10 @@ impl Files {
             Act::MoveHere => self.paste(object, here, seat, true),
             Act::CopyPath => self.copy_text(seat, join_paths(&selected)),
             Act::Duplicate => self.run(object, Job::Copy(selected, here)),
+            Act::NewFolder if !place::is_local(&here) => {
+                let then = Then::Name(seat.to_owned());
+                self.run_as(object, Job::Folder(here), Way::New, then);
+            }
             Act::NewFolder => match ops::new_folder(&here, "New folder") {
                 Ok(path) => {
                     self.work.undo.push(Job::Trash(vec![path.clone()]));
@@ -387,16 +467,18 @@ impl Files {
             }
             Act::Undo => {
                 if let Some(job) = self.work.undo.pop() {
-                    self.run_as(object, job, Way::Undo);
+                    self.run_as(object, job, Way::Undo, Then::Nothing);
                 }
             }
             Act::Redo => {
                 if let Some(job) = self.work.redo.pop() {
-                    self.run_as(object, job, Way::Redo);
+                    self.run_as(object, job, Way::Redo, Then::Nothing);
                 }
             }
-            Act::Drag => self.drag(seat, selected),
-            Act::DragFolder => self.drag(seat, vec![here]),
+            Act::Drag => self.drag(object, seat, selected),
+            Act::DragFolder => self.drag(object, seat, vec![here]),
+            Act::ExtractTo(files) => self.ask_where(object, files),
+            Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
             Act::PlaceMenu(mut at, index) => {
                 at.extend((!seat.is_empty()).then(|| val("seat", seat)));
@@ -426,6 +508,71 @@ impl Files {
         }
     }
 
+    /// Someone has answered a question of a source, or doesn't want to.
+    fn reply(&mut self, object: &str, number: u64, is_yes: bool) {
+        let Some(Object::View(view)) = self.objects.get_mut(object) else {
+            return;
+        };
+        let (name, password) = std::mem::take(&mut view.login);
+        let reply = is_yes.then_some(Reply { name, password });
+        self.sources.reply(number, reply);
+        // Others may show it, too.
+        self.each_view(|_, view, page| view.answered(number, page));
+    }
+
+    /// Have someone choose a folder that archives, or files in them, are extracted to.
+    fn ask_where(&mut self, object: &str, files: Vec<PathBuf>) {
+        let (Some(first), Some(Object::View(view))) = (files.first(), self.objects.get(object))
+        else {
+            return;
+        };
+        let next_to = place::local_of(first).unwrap_or(first).ancestors();
+        let folder = next_to.skip(1).find(|p| p.is_dir());
+        let mut props = vec![
+            val("mode", "folder"),
+            val("title", "Extract to"),
+            val("accept", "Extract"),
+        ];
+        props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
+        let window = view.settings.window.as_deref();
+        props.extend(window.map(|w| val("parent", w)));
+        let id = format!("ask{}", self.work.number());
+        self.out.batch(|em| em.upsert("file-dialog", &id, &props));
+        self.extracting.insert(id, (object.to_owned(), files));
+    }
+
+    /// One of our own dialogs, of which we wouldn't be told by the orchestrator
+    pub fn is_own_dialog(&self, id: &str) -> bool {
+        let local = id.split_once(':').map_or(id, |(_, id)| id);
+        self.extracting.contains_key(local)
+    }
+
+    pub fn end_dialog(&mut self, id: &str, end: &End) {
+        let local = id.split_once(':').map_or(id, |(_, id)| id);
+        let Some((object, files)) = self.extracting.remove(local) else {
+            return;
+        };
+        self.objects.remove(id);
+        self.numbers.retain(|_, object| **object != *id);
+        self.out.batch(|em| em.destroy("file-dialog", local));
+        let End::Chosen(props) = end else {
+            return;
+        };
+        let to = get(props, "paths").and_then(|p| p.lines().next());
+        let Some(to) = to.map(PathBuf::from) else {
+            return;
+        };
+        // Files that are in an archive go there as they are.
+        let is_whole = |p: &PathBuf| place::is_local(p) || place::root_of(p).as_ref() == Some(p);
+        self.run(
+            &object,
+            match files.iter().all(is_whole) {
+                true => Job::Extract(files, Some(to)),
+                false => Job::Copy(files, to),
+            },
+        );
+    }
+
     /// Have folders at the side of all views, or not any more.
     fn favor(&mut self, object: &str, paths: &[PathBuf], is_shown: bool) {
         let done = paths.iter().try_for_each(|p| Bookmarks::set(p, is_shown));
@@ -447,6 +594,23 @@ impl Files {
     /// Find out how large something is, in a thread of its own.
     pub fn measure(&mut self, object: &str, paths: Vec<PathBuf>, stop: Arc<AtomicBool>) {
         let (sender, object) = (self.work.sender.clone(), object.to_owned());
+        if paths.iter().any(|p| !place::is_local(p)) {
+            let sources = self.sources.clone();
+            std::thread::spawn(move || {
+                let mut goes_on = |_: Option<Progress>| !stop.load(Ordering::Relaxed);
+                let mut asker = Asker::new(&sources, Who::Nobody, "", &mut goes_on);
+                // Without an answer, it stays unknown.
+                if let Ok((size, files)) = asker.info(&paths) {
+                    let measured = Measured {
+                        size,
+                        files,
+                        is_done: true,
+                    };
+                    let _ = sender.send(Input::Measured(object, paths, measured));
+                }
+            });
+            return;
+        }
         std::thread::spawn(move || {
             let tell = |measured: &Measured| {
                 let input = Input::Measured(object.clone(), paths.clone(), measured.clone());
@@ -476,6 +640,8 @@ impl Files {
         view.draw_menu(&at, for_files, can_paste, &mut page);
         page.send(&self.out);
         let file = view.single().filter(|e| for_files && !e.is_folder);
+        // Apps can only open what has a path.
+        let file = file.filter(|e| place::is_local(&e.path));
         if let Some(file) = file {
             let path = file.path.clone();
             let paths = val("paths", path.to_string_lossy());
@@ -526,10 +692,7 @@ impl Files {
         let id = format!("copy{}", self.work.number());
         let mut props = vec![val("types", types_of(&paths, is_cut))];
         if let [path] = &paths[..] {
-            props.push(val(
-                "name",
-                path.file_name().unwrap_or_default().to_string_lossy(),
-            ));
+            props.push(val("name", place::name_of(path)));
         }
         if !seat.is_empty() {
             props.push(val("seat", seat));
@@ -676,7 +839,16 @@ impl Files {
             format!("Pasted.{end}")
         });
         let title = ("Pasting".to_owned(), String::new());
-        self.start_work(&pasting.object, Way::New, title, move |_| {
+        let (sources, view) = (self.sources.clone(), pasting.object.clone());
+        let is_local = place::is_local(&folder);
+        let more = (is_local, Then::Nothing);
+        self.start_work(&pasting.object, Way::New, title, more, move |tell| {
+            if !is_local {
+                return match file {
+                    Some(file) => transfer::write_new(&folder, &name, file, &sources, &view, tell),
+                    None => transfer::write_new(&folder, &name, &*data, &sources, &view, tell),
+                };
+            }
             let made = match file {
                 Some(file) => ops::write_new(&folder, &name, file),
                 None => ops::write_new(&folder, &name, &*data),
@@ -685,7 +857,7 @@ impl Files {
                 Ok(path) => Done {
                     undo: Some(Job::Trash(vec![path.clone()])),
                     made: vec![path],
-                    error: None,
+                    ..Done::default()
                 },
                 Err(e) => Done {
                     error: Some(format!("“{name}” can't be made: {e}")),
@@ -707,9 +879,17 @@ impl Files {
         let clips = self.work.clips.values().filter(|c| c.id == id);
         let clip = clips.filter_map(|c| c.own.clone()).next();
         let files = clip.or_else(|| Some((self.work.drags.get(id)?.clone(), false)));
+        let wanted = get(props, "type").unwrap_or("*/*");
+        if let Some((paths, _)) = &files
+            && paths.iter().any(|p| !place::is_local(p))
+        {
+            // Others need files that they can read.
+            let then = Then::Give(seq, wanted.to_owned());
+            return self.run_as("", Job::Fetch(paths.clone()), Way::New, then);
+        }
         let answer = files.map_or_else(
             || vec![val("error", "failed")],
-            |(paths, is_cut)| self.content(&paths, is_cut, get(props, "type").unwrap_or("*/*")),
+            |(paths, is_cut)| self.content(&paths, is_cut, wanted),
         );
         self.out.batch(|em| em.response("paste", seq, &answer));
     }
@@ -759,8 +939,22 @@ impl Files {
 
     // -- Dragging ---------------------------------------------------------------
 
-    fn drag(&mut self, seat: &str, paths: Vec<PathBuf>) {
-        let Some(first) = paths.first().and_then(|p| Entry::of(p)) else {
+    fn drag(&mut self, object: &str, seat: &str, paths: Vec<PathBuf>) {
+        let Some(path) = paths.first() else {
+            return;
+        };
+        let view = match self.objects.get(object) {
+            Some(Object::View(view)) => Some(view),
+            _ => None,
+        };
+        let first = match place::is_local(path) {
+            true => Entry::of(path),
+            false => {
+                let known = view.and_then(|v| v.entry_of(path));
+                Some(known.map_or_else(|| Entry::folder(path), |e| Entry::clone(e)))
+            }
+        };
+        let Some(first) = first else {
             return;
         };
         let id = format!("drag{}", self.work.number());
@@ -808,8 +1002,14 @@ impl Files {
         let own = drag
             .split_once(':')
             .and_then(|(_, id)| self.work.drags.get(id));
-        let place = view.drop_at(get(props, "target").unwrap_or_default());
-        let place = place.and_then(|(folder, place)| {
+        let target = view.drop_at(get(props, "target").unwrap_or_default());
+        // Archives also open if nothing can be put into them.
+        let archive = target
+            .clone()
+            .filter(|(folder, _)| !place::is_local(folder));
+        let sources = &self.sources;
+        let target = target.filter(|(folder, _)| sources.can(folder, "write"));
+        let place = target.and_then(|(folder, place)| {
             let Some(paths) = own else {
                 if folder.as_os_str().is_empty() {
                     return None;
@@ -823,7 +1023,10 @@ impl Files {
                 let is_right = paths.iter().all(|p| p.is_dir());
                 return is_right.then_some((folder, place, "copy"));
             }
-            let is_near = || paths.iter().all(|p| is_same_disk(p, &folder));
+            let is_near = || {
+                let mut all = paths.iter();
+                all.all(|p| transfer::is_same_mount(p, &folder) || is_same_disk(p, &folder))
+            };
             let action = match get(props, "action").filter(|_| has(props, "chosen")) {
                 Some("copy") => "copy",
                 Some("move") => "move",
@@ -831,7 +1034,7 @@ impl Files {
                 _ if is_near() => "move",
                 _ => "copy",
             };
-            let is_into_itself = paths.iter().any(|p| folder.starts_with(p));
+            let is_into_itself = paths.iter().any(|p| place::is_inside(&folder, p));
             let is_there = action == "move" && paths.iter().all(|p| p.parent() == Some(&folder));
             (!is_into_itself && !is_there).then_some((folder, place, action))
         });
@@ -842,6 +1045,7 @@ impl Files {
         let mut page = Page::new(&mut self.icons);
         let at = over.as_ref().zip(place.as_ref());
         let at = at.map(|((folder, _), (_, id))| (folder.clone(), id.clone()));
+        let at = at.or_else(|| archive.map(|(folder, (_, id))| (folder, id)));
         view.show_over(place, &mut page);
         let told = view.hover(at.as_ref(), &mut self.folders, &mut page);
         page.send(&self.out);

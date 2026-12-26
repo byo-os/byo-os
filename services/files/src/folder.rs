@@ -1,7 +1,7 @@
 //! What is in folders, and how it is described.
 
 use std::cmp::Ordering;
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::ffi::{OsStr, OsString};
 use std::io::{self, Read};
 use std::os::unix::ffi::OsStrExt;
@@ -15,6 +15,8 @@ use byo_kit::types::{self, FOLDER};
 use notify::{RecursiveMode, Watcher};
 
 use crate::Input;
+use crate::place;
+use crate::sources::{Asker, Sources, Who};
 use byo_kit::folders;
 pub use byo_kit::folders::{home, special as special_folders};
 
@@ -30,6 +32,10 @@ pub struct Entry {
     pub size: u64,
     pub modified: Option<SystemTime>,
     pub kind: &'static str,
+    /// Where one can see what is in it, if a source can show that
+    pub mount: Option<PathBuf>,
+    /// Opening it goes there, as if it were a folder.
+    pub opens: bool,
 }
 
 impl Entry {
@@ -50,6 +56,17 @@ impl Entry {
             size: 0,
             modified: None,
             kind: types::UNKNOWN,
+            mount: None,
+            opens: false,
+        }
+    }
+
+    /// A folder about which nobody has said anything else yet
+    pub fn folder(path: &Path) -> Self {
+        Self {
+            is_folder: true,
+            kind: FOLDER,
+            ..Self::group(&place::name_of(path), path.to_owned())
         }
     }
 
@@ -83,6 +100,8 @@ impl Entry {
             path,
             is_folder,
             kind,
+            mount: None,
+            opens: false,
         }
     }
 }
@@ -133,6 +152,9 @@ pub struct Folders {
     known: HashMap<PathBuf, Known>,
     sender: Sender<Input>,
     watcher: Option<notify::RecommendedWatcher>,
+    sources: Sources,
+    /// Opening an archive goes into it.
+    pub browses: bool,
 }
 
 #[derive(Default)]
@@ -144,7 +166,7 @@ struct Known {
 }
 
 impl Folders {
-    pub fn new(sender: Sender<Input>) -> Self {
+    pub fn new(sender: Sender<Input>, sources: Sources) -> Self {
         let changes = sender.clone();
         let watcher = notify::recommended_watcher(move |event: notify::Result<notify::Event>| {
             let Ok(event) = event else {
@@ -163,6 +185,8 @@ impl Folders {
             known: HashMap::new(),
             sender,
             watcher: watcher.ok(),
+            sources,
+            browses: false,
         }
     }
 
@@ -171,6 +195,7 @@ impl Folders {
         if !self.known.contains_key(path) {
             self.known.insert(path.to_owned(), Known::default());
             if search_of(path).is_none()
+                && place::is_local(path)
                 && let Some(watcher) = &mut self.watcher
                 && let Err(e) = watcher.watch(path, RecursiveMode::NonRecursive)
             {
@@ -198,6 +223,9 @@ impl Folders {
             });
             return;
         }
+        if !place::is_local(&path) {
+            return self.ask_for(path, is_again);
+        }
         std::thread::spawn(move || {
             // More changes often follow, as when many files are copied.
             if is_again {
@@ -209,6 +237,22 @@ impl Folders {
                 io::ErrorKind::NotADirectory => "This isn't a folder".to_owned(),
                 _ => format!("This folder can't be read: {e}"),
             });
+            let _ = sender.send(Input::Read(path, content));
+        });
+    }
+
+    /// Have a source say what is in a folder. It can take long, so what is there first comes first.
+    fn ask_for(&self, path: PathBuf, is_again: bool) {
+        let (sender, sources) = (self.sender.clone(), self.sources.clone());
+        std::thread::spawn(move || {
+            let mut always = |_: Option<crate::ops::Progress>| true;
+            let mut asker = Asker::new(&sources, Who::Viewers, "", &mut always);
+            let content = asker.list(&path, |part| {
+                if !is_again {
+                    let _ = sender.send(Input::Part(path.clone(), part.to_vec()));
+                }
+            });
+            let content = content.map_err(|e| e.text());
             let _ = sender.send(Input::Read(path, content));
         });
     }
@@ -235,15 +279,74 @@ impl Folders {
         };
         known.is_reading = false;
         let is_old = known.is_old;
-        let content = content.map(|all| all.into_iter().map(Rc::new).collect());
-        let is_new = known.content.as_deref() != Some(&content);
-        if is_new {
-            known.content = Some(Rc::new(content));
-        }
+        let is_new = self.put(path, content);
         if is_old {
             self.start_reading(path);
         }
         is_new
+    }
+
+    /// The first of what is in a folder. The rest comes later.
+    pub fn read_part(&mut self, path: &Path, entries: Vec<Entry>) -> bool {
+        self.known.contains_key(path) && self.put(path, Ok(entries))
+    }
+
+    fn put(&mut self, path: &Path, content: Result<Vec<Entry>, String>) -> bool {
+        let content: Content = content.map(|all| {
+            let all = all.into_iter().map(|e| Rc::new(self.marked(e)));
+            all.collect()
+        });
+        let Some(known) = self.known.get_mut(path) else {
+            return false;
+        };
+        let is_new = known.content.as_deref() != Some(&content);
+        if is_new {
+            known.content = Some(Rc::new(content));
+        }
+        is_new
+    }
+
+    /// With where one can see what is in it
+    fn marked(&self, mut entry: Entry) -> Entry {
+        let mount = (!entry.is_folder).then(|| self.sources.mount_for(entry.kind, &entry.path));
+        entry.mount = mount.flatten();
+        // In an archive, there is nothing next to it that it could be extracted to.
+        entry.opens = entry.mount.is_some() && (self.browses || !place::is_local(&entry.path));
+        entry
+    }
+
+    /// Other sources are there, or files open in another way. Returns the folders that are
+    /// different because of that.
+    pub fn mark_again(&mut self) -> Vec<PathBuf> {
+        let mut changed = Vec::new();
+        for path in self.known.keys().cloned().collect::<Vec<_>>() {
+            match self.known[&path].content.as_deref() {
+                Some(Ok(entries)) => {
+                    let entries = entries.iter().map(|e| Entry::clone(e)).collect();
+                    if self.put(&path, Ok(entries)) {
+                        changed.push(path);
+                    }
+                }
+                Some(Err(_)) if !place::is_local(&path) => self.start_reading(&path),
+                _ => {}
+            }
+        }
+        changed
+    }
+
+    /// Files at some places of sources aren't as they were.
+    pub fn refresh(&mut self, places: &[PathBuf]) {
+        let is_in = |p: &&PathBuf| !place::is_local(p) && places.iter().any(|o| p.starts_with(o));
+        let all: Vec<PathBuf> = self.known.keys().filter(is_in).cloned().collect();
+        for path in all {
+            self.start_reading(&path);
+        }
+    }
+
+    /// Those that sources show
+    pub fn places(&self) -> HashSet<PathBuf> {
+        let all = self.known.keys().filter(|p| !place::is_local(p));
+        all.cloned().collect()
     }
 
     /// Forget those that aren't shown any more.
@@ -251,7 +354,10 @@ impl Folders {
         let watcher = &mut self.watcher;
         self.known.retain(|path, _| {
             let keep = is_shown(path);
-            if !keep && let Some(watcher) = watcher {
+            if !keep
+                && place::is_local(path)
+                && let Some(watcher) = watcher
+            {
                 let _ = watcher.unwatch(path);
             }
             keep

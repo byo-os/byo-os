@@ -4,14 +4,22 @@ use std::collections::HashMap;
 
 use byo::Prop;
 use byo_kit::out::val;
-use byo_kit::types::FOLDER;
+use byo_kit::types::{self, FOLDER};
 
 use crate::folder::Entry;
+use crate::place;
+use crate::sources::Sources;
+
+/// Files of sources that are larger than that aren't copied only to show a picture of them.
+const MAX_SMALL: u64 = 16 << 20;
+const MAX_LARGE: u64 = 64 << 20;
 
 /// Which icons files have. `byo-icons` draws them.
 pub struct Icons {
     /// Folders with a meaning
     special: HashMap<std::path::PathBuf, &'static str>,
+    /// Those know about places, and have copies of files for whoever shows what is in them.
+    pub sources: Sources,
 }
 
 /// What is worth a look at small size.
@@ -20,9 +28,30 @@ fn has_thumbnail(kind: &str) -> bool {
 }
 
 impl Icons {
-    pub fn new() -> Self {
+    pub fn new(sources: Sources) -> Self {
         let special = crate::folder::special_folders().into_iter().collect();
-        Self { special }
+        Self { special, sources }
+    }
+
+    /// The icon of an archive that is shown like a folder, of a server and so on
+    pub fn of_mount(&self, place: &std::path::Path) -> String {
+        let own = self.sources.mount(place).filter(|m| m.place == place);
+        if let Some(mount) = own.filter(|m| !m.icon.is_empty()) {
+            return format!("mime:{}", mount.icon);
+        }
+        format!(
+            "mime:{}",
+            types::by_name(&place::name_of(place)).unwrap_or(FOLDER)
+        )
+    }
+
+    /// Where whoever shows what is in a file can read it, if it is there
+    fn path_for(&self, entry: &Entry, limit: u64) -> Option<String> {
+        let path = match place::is_local(&entry.path) {
+            true => entry.path.clone(),
+            false => self.sources.copy_of(entry, limit)?,
+        };
+        Some(path.to_string_lossy().into_owned())
     }
 
     /// The names of the icon of a file, the best first
@@ -55,8 +84,9 @@ impl Files for Page<'_> {
     /// The icon of a file, or a picture of what is in it if it is large enough.
     fn icon(&mut self, id: &str, entry: &Entry, size: u32) {
         let names = self.icons.of(entry);
-        let path = entry.path.to_str().filter(|_| has_thumbnail(entry.kind));
-        let Some(path) = path.filter(|_| size >= 32) else {
+        let is_wanted = has_thumbnail(entry.kind) && size >= 32 && entry.path.to_str().is_some();
+        let path = is_wanted.then(|| self.icons.path_for(entry, MAX_SMALL));
+        let Some(path) = path.flatten() else {
             return self.named(id, &names, size, "");
         };
         let props = [
@@ -73,20 +103,25 @@ impl Files for Page<'_> {
 
     /// Everything that there is to say about a file.
     fn preview(&mut self, id: &str, entry: &Entry, class: &str, more: &[Prop]) {
-        let mut props = vec![
-            val("path", entry.path.to_string_lossy()),
-            val("type", entry.kind),
-            val("modified", entry.time().to_string()),
-            val("class", class),
-        ];
-        props.extend_from_slice(more);
-        self.put_with("file-preview", id, &props, |page| {
+        let plain = |page: &mut Self| {
             let class = format!("flex-col items-center justify-center gap-3 {class}");
             page.view(&format!("{id}-plain"), &class, |page| {
                 let names = page.icons.of(entry);
                 page.named(&format!("{id}-icon"), &names, 64, "");
                 page.text(&format!("{id}-name"), &entry.name, "text-sm text-fg");
             });
-        });
+        };
+        // It may come later, or never if that takes long.
+        let Some(path) = self.icons.path_for(entry, MAX_LARGE) else {
+            return self.view(id, class, plain);
+        };
+        let mut props = vec![
+            val("path", path),
+            val("type", entry.kind),
+            val("modified", entry.time().to_string()),
+            val("class", class),
+        ];
+        props.extend_from_slice(more);
+        self.put_with("file-preview", id, &props, plain);
     }
 }

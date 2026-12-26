@@ -74,6 +74,7 @@ impl Dialog {
             is_browser: true,
             is_multiple: has(props, "multiple") && mode != Mode::Save,
             only_folders: mode == Mode::Folder,
+            only_local: true,
             filter: filters.get(filter).map_or(Vec::new(), |f| f.1.clone()),
             class: "flex-1 min-h-0 w-full".into(),
             others: match mode {

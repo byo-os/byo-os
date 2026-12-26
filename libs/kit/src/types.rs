@@ -64,6 +64,14 @@ const COMMON: &[(&str, &str)] = &[
     ("model/gltf+json", "gltf"),
     ("model/stl", "stl"),
     ("model/obj", "obj"),
+    ("application/vnd.rar", "rar"),
+    ("application/x-bzip2-compressed-tar", "tar.bz2 tbz2"),
+    ("application/x-xz-compressed-tar", "tar.xz txz"),
+    ("application/x-zstd-compressed-tar", "tar.zst"),
+    ("application/x-bzip2", "bz2"),
+    ("application/x-xz", "xz"),
+    ("application/zstd", "zst"),
+    ("application/vnd.ms-cab-compressed", "cab"),
 ];
 
 #[derive(Default)]
@@ -195,7 +203,7 @@ pub fn patterns_of(kind: &str) -> Vec<String> {
 
 /// What a file is, by how it starts.
 pub fn by_content(start: &[u8]) -> &'static str {
-    let starts: [(&[u8], &'static str); 14] = [
+    let starts: [(&[u8], &'static str); 18] = [
         (b"\x89PNG", "image/png"),
         (b"\xff\xd8\xff", "image/jpeg"),
         (b"GIF8", "image/gif"),
@@ -204,6 +212,10 @@ pub fn by_content(start: &[u8]) -> &'static str {
         (b"\xcf\xfa\xed\xfe", PROGRAM),
         (b"PK\x03\x04", "application/zip"),
         (b"\x1f\x8b", "application/gzip"),
+        (b"7z\xbc\xaf\x27\x1c", "application/x-7z-compressed"),
+        (b"Rar!\x1a\x07", "application/vnd.rar"),
+        (b"BZh", "application/x-bzip2"),
+        (b"MSCF\0\0\0\0", "application/vnd.ms-cab-compressed"),
         (b"\xfd7zXZ", "application/x-xz"),
         (b"\x28\xb5\x2f\xfd", "application/zstd"),
         (b"OggS", "audio/ogg"),

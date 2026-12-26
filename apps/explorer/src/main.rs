@@ -30,6 +30,8 @@ const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("rename", "Rename…", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
+            ("compress", "Compress", ""),
+            ("*compress-tar", "Compress as tar.gz", ""),
             ("trash", "Move to trash", "Delete"),
             ("*delete", "Delete for good…", "Shift+Delete"),
             LINE,
@@ -168,6 +170,42 @@ fn suggestions(here: &std::path::Path, text: &str) -> Vec<PathBuf> {
     found
 }
 
+/// Files that `byo-files` can look into, or extract. The `.desktop` file says the same.
+const ARCHIVES: [&str; 16] = [
+    "application/zip",
+    "application/x-7z-compressed",
+    "application/vnd.rar",
+    "application/x-rar",
+    "application/x-tar",
+    "application/x-compressed-tar",
+    "application/x-bzip-compressed-tar",
+    "application/x-bzip2-compressed-tar",
+    "application/x-xz-compressed-tar",
+    "application/x-zstd-compressed-tar",
+    "application/gzip",
+    "application/x-bzip",
+    "application/x-bzip2",
+    "application/x-xz",
+    "application/zstd",
+    "application/vnd.ms-cab-compressed",
+];
+
+fn is_archive(path: &std::path::Path) -> bool {
+    let name = path.file_name().unwrap_or_default().to_string_lossy();
+    let kind = byo_kit::types::by_name(&name);
+    kind.is_some_and(|k| ARCHIVES.contains(&k))
+}
+
+/// Whether it is something like `archive:/a.zip/docs`, which `byo-files` knows about, and not a
+/// path of this computer
+fn is_place(path: &std::path::Path) -> bool {
+    let scheme = path.to_str().and_then(|p| p.split_once(":/"));
+    scheme.is_some_and(|(s, _)| {
+        let is_right = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || "+-.".contains(c);
+        s.starts_with(|c: char| c.is_ascii_lowercase()) && s.chars().all(is_right)
+    })
+}
+
 fn title_of(path: &std::path::Path) -> String {
     let is_home = std::env::var_os("HOME").is_some_and(|h| path == h);
     match path.file_name() {
@@ -206,11 +244,11 @@ impl Explorer {
         page.send(&self.out);
     }
 
-    /// A folder, or where a file is
+    /// A folder, or where a file is. Archives open there, in the way that people have chosen.
     fn open(&mut self, path: PathBuf) {
         self.next += 1;
         let n = self.next;
-        let folder = match path.is_dir() {
+        let folder = match path.is_dir() || is_place(&path) {
             false => path.parent().map(PathBuf::from).unwrap_or_default(),
             true => path.clone(),
         };
@@ -258,8 +296,9 @@ impl Explorer {
             ];
             page.put("commands", &format!("go{n}"), &props);
             if path != folder {
+                let kind = if is_archive(&path) { "open" } else { "reveal" };
                 let path = [val("path", path.to_string_lossy())];
-                page.message("reveal", &format!("files{n}"), &path);
+                page.message(kind, &format!("files{n}"), &path);
             }
         });
         self.windows.push((n, folder));
@@ -507,7 +546,11 @@ fn main() {
         paths.push(home());
     }
     for path in paths {
-        explorer.open(std::path::absolute(&path).unwrap_or(path));
+        let path = match is_place(&path) {
+            true => path,
+            false => std::path::absolute(&path).unwrap_or(path),
+        };
+        explorer.open(path);
     }
     byo_kit::input::read(|commands| {
         for command in commands {
@@ -587,6 +630,17 @@ mod tests {
             out.contains("w5 title=usr") && out.contains("w6 title=etc"),
             "{out}"
         );
+        let (out, _) = send(&mut explorer, "!open 2 main paths=\"/x/a.zip\n/x/b.txt\"");
+        assert!(out.contains(".open files7 path=\"/x/a.zip\""), "{out}");
+        assert!(out.contains(".reveal files8 path=\"/x/b.txt\""), "{out}");
+        // Another window with what is in an archive
+        send(
+            &mut explorer,
+            "!navigate 1 files7 path=\"archive:/x/a.zip/docs\" name=docs",
+        );
+        let (out, _) = send(&mut explorer, "!keydown 6 body7 key=n mod-ctrl");
+        assert!(out.contains("archive:/x/a.zip/docs"), "{out}");
+        assert!(out.contains("+app-window w9 title=docs"), "{out}");
         assert!(!send(&mut explorer, "!quit 0 main").1);
     }
 }

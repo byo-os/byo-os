@@ -203,11 +203,37 @@ impl From<image::DynamicImage> for Picture {
 
 /// The icon for a kind of file, or for a folder with a certain name. There always is one.
 pub fn of_file(names: &[String], size: u32) -> Picture {
-    let found = files_of_kind(names, size).find_map(|path| read(&path, size).ok());
+    let is_nudge = |path: &PathBuf| path.iter().any(|part| part == DEFAULT);
+    let found = files_of_kind(names, size).find_map(|path| {
+        // It has a box for everything that has something in it, but few archives are packages.
+        let own = (is_archive(names) && is_nudge(&path)).then(|| symbol("doc.zipper", size));
+        own.flatten().or_else(|| read(&path, size).ok())
+    });
     found.unwrap_or_else(|| {
         let names: Vec<_> = names.iter().filter(|n| !n.contains('/')).collect();
         let is_folder = names.first().is_some_and(|n| n.contains("folder"));
         own_icon(is_folder, &names, size)
+    })
+}
+
+/// Whether these names of an icon are for files such as `.zip` and `.tar.gz`
+fn is_archive(names: &[String]) -> bool {
+    const KINDS: [&str; 11] = [
+        "zip",
+        "gzip",
+        "bzip",
+        "bzip2",
+        "xz",
+        "zstd",
+        "7z",
+        "rar",
+        "tar",
+        "compress",
+        "compressed",
+    ];
+    let first = names.iter().find(|n| !n.contains('/'));
+    first.is_some_and(|name| {
+        name.starts_with("application-") && name.split(['-', '.']).any(|p| KINDS.contains(&p))
     })
 }
 
@@ -829,6 +855,13 @@ mod tests {
             "{row:?}"
         );
         assert_eq!(picture.clone().shrink(64), picture, "it fits already");
+    }
+
+    #[test]
+    fn archives() {
+        let names = |n: &str| is_archive(&[n.to_owned(), "package-x-generic".to_owned()]);
+        assert!(names("application-zip") && names("application-x-compressed-tar"));
+        assert!(!names("application-vnd.debian.binary-package") && !names("text-x-tar"));
     }
 
     #[test]

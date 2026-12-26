@@ -65,12 +65,13 @@ fn multicolor(id: &str, page: &mut Page) {
 }
 
 /// Domains, keys, and what they are by default
-const SETTINGS: [(&str, &str, &str); 7] = [
+const SETTINGS: [(&str, &str, &str); 8] = [
     ("desktop", "wallpaper", ""),
     ("desktop", "fit", "cover"),
     ("desktop", "icons", "true"),
     ("desktop", "stacks", "false"),
     ("text", "spelling", "auto"),
+    ("files", "open-archives", "extract"),
     ("lock", "after", "10"),
     ("lock", "sleep", "true"),
 ];
@@ -571,6 +572,16 @@ impl App {
                     page.put("checkbox", id, &props);
                 });
             }
+            line("back-4", page);
+            row("archives-r", "Opening an archive", "", page, |page| {
+                let props = [
+                    val("options", "extract=Extracts it\nbrowse=Shows what is in it"),
+                    val("value", self.desktop[5].as_str()),
+                    val("class", "w-[180px]"),
+                    val("events", "change"),
+                ];
+                page.put("select", "files-archives", &props);
+            });
         });
         card("frames", "Windows", page, |page| {
             let choices = [
@@ -790,6 +801,7 @@ impl App {
             }
             ("close", "wall-file") => self.out.batch(|em| em.destroy("file-dialog", "wall-file")),
             ("change", "wall-fit") => self.set_desktop("fit", value),
+            ("change", "files-archives") => self.set_desktop("open-archives", value),
             ("change", "files-icons") => self.set_desktop("icons", &is_checked.to_string()),
             ("change", "lock-after") => self.set_desktop("after", value),
             ("change", "lock-sleep") => self.set_desktop("sleep", &is_checked.to_string()),

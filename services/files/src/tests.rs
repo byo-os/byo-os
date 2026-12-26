@@ -1,4 +1,6 @@
+use std::cell::RefCell;
 use std::path::Path;
+use std::rc::Rc;
 use std::sync::mpsc::Receiver;
 use std::time::{Duration, Instant};
 
@@ -8,11 +10,13 @@ use byo::parser::parse;
 
 use super::*;
 
-struct Test {
-    files: Files,
-    inputs: Receiver<Input>,
-    take: Box<dyn Fn() -> String>,
-    folder: PathBuf,
+pub(super) struct Test {
+    pub(super) files: Files,
+    pub(super) inputs: Receiver<Input>,
+    pub(super) take: Box<dyn Fn() -> String>,
+    pub(super) folder: PathBuf,
+    /// All that `take` has returned
+    pub(super) log: Rc<RefCell<String>>,
 }
 
 impl Drop for Test {
@@ -22,7 +26,7 @@ impl Drop for Test {
 }
 
 impl Test {
-    fn new(name: &str) -> Self {
+    pub(super) fn new(name: &str) -> Self {
         let folder = std::env::temp_dir().join(format!("byo-files-{}-{name}", std::process::id()));
         for part in ["b/c", "a"] {
             std::fs::create_dir_all(folder.join(part)).unwrap();
@@ -37,28 +41,36 @@ impl Test {
         }
         let (out, take) = test_out();
         let (sender, inputs) = mpsc::channel();
+        let log = Rc::new(RefCell::new(String::new()));
+        let written = log.clone();
+        let take = move || {
+            let out = take();
+            written.borrow_mut().push_str(&out);
+            out
+        };
         Self {
             files: Files::new(out, sender),
             inputs,
             take: Box::new(take),
             folder,
+            log,
         }
     }
 
-    fn path(&self, name: &str) -> String {
+    pub(super) fn path(&self, name: &str) -> String {
         self.folder.join(name).display().to_string()
     }
 
-    fn send(&mut self, commands: &str) -> String {
+    pub(super) fn send(&mut self, commands: &str) -> String {
         self.files.update(Input::Commands(parse(commands).unwrap()));
         (self.take)()
     }
 
     /// Until something with that in it was written, as folders are read in the background.
     #[track_caller]
-    fn wait_for(&mut self, part: &str) -> String {
+    pub(super) fn wait_for(&mut self, part: &str) -> String {
         let end = Instant::now() + Duration::from_secs(10);
-        let mut all = String::new();
+        let mut all = (self.take)();
         while !all.contains(part) {
             let left = end.saturating_duration_since(Instant::now());
             let input = self.inputs.recv_timeout(left);
@@ -69,7 +81,7 @@ impl Test {
         all
     }
 
-    fn open(&mut self, kind: &str, props: &str) -> String {
+    pub(super) fn open(&mut self, kind: &str, props: &str) -> String {
         let path = self.folder.display();
         let props = format!("?expand 0 app:f kind={kind} path=\"{path}\" {props}");
         self.send(&props) + &self.wait_for("count=")

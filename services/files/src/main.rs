@@ -4,6 +4,7 @@
 //! It only knows what files are called and how large they are. What is in them is shown by
 //! whoever claims `thumbnail` and `file-preview`.
 
+mod banner;
 mod dialog;
 mod edit;
 mod folder;
@@ -11,6 +12,9 @@ mod ops;
 mod page;
 mod panel;
 mod peek;
+mod place;
+mod sources;
+mod transfer;
 mod view;
 mod work;
 
@@ -25,8 +29,10 @@ use byo_kit::out::{SharedOut, val};
 
 use crate::dialog::{Dialog, End, new_folder};
 use crate::folder::{Entry, Folders};
+use crate::ops::Job;
 use crate::page::{Icons, Page};
 use crate::panel::Measured;
+use crate::sources::{Change, Sources, Who};
 use crate::view::{Settings, Told, View, join_paths};
 use crate::work::Work;
 use byo_kit::props::{get, has};
@@ -35,6 +41,8 @@ use byo_kit::props::{get, has};
 enum Input {
     Commands(Vec<Command>),
     Read(PathBuf, Result<Vec<Entry>, String>),
+    /// The first of what is there, if the rest takes longer
+    Part(PathBuf, Vec<Entry>),
     /// Someone wants to see what fits a search. The flag is whether files have changed since.
     Search(PathBuf, bool),
     /// Something at a path isn't as it was.
@@ -44,6 +52,12 @@ enum Input {
     Done(u64, ops::Done),
     /// How large all is that a view has selected
     Measured(String, Vec<PathBuf>, Measured),
+    /// There is a copy of a file, to show what is in it.
+    Copied(PathBuf),
+    /// Sources want to know something from people.
+    Questions,
+    /// Nobody has to say anything to that question any more.
+    Answered(u64),
     End,
 }
 
@@ -69,6 +83,10 @@ struct Files {
     /// The object that finds files, and what it was asked for
     finder: Option<String>,
     searches: HashMap<u64, PathBuf>,
+    sources: Sources,
+    /// Our own dialogs, the views that they are for, and what is to be extracted to what someone
+    /// chooses in them
+    extracting: HashMap<String, (String, Vec<PathBuf>)>,
     sender: Sender<Input>,
 }
 
@@ -76,11 +94,23 @@ struct Files {
 const FOUND: &str = "300";
 
 /// What others make that matters here
-const OBSERVED: [&str; 4] = ["application", "opener", "clipboard", "search"];
+const OBSERVED: [&str; 7] = [
+    "application",
+    "opener",
+    "clipboard",
+    "search",
+    "file-source",
+    "file-mount",
+    "file-progress",
+];
+
+/// Whether opening an archive extracts it or goes into it
+const OPEN_ARCHIVES: &str = "open-archives";
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
-const MESSAGES: [&str; 8] = [
+const MESSAGES: [&str; 9] = [
+    "open",
     "back",
     "forward",
     "up",
@@ -93,11 +123,14 @@ const MESSAGES: [&str; 8] = [
 
 impl Files {
     fn new(out: SharedOut, sender: Sender<Input>) -> Self {
+        let sources = Sources::new(out.clone(), sender.clone());
         Self {
-            icons: Icons::new(),
+            icons: Icons::new(sources.clone()),
             out,
             work: Work::new(sender.clone()),
-            folders: Folders::new(sender.clone()),
+            folders: Folders::new(sender.clone(), sources.clone()),
+            sources,
+            extracting: HashMap::new(),
             finder: None,
             searches: HashMap::new(),
             sender,
@@ -112,6 +145,12 @@ impl Files {
         self.out.batch(|em| {
             em.claim_many(&TYPES)?;
             em.observe_many(&OBSERVED)?;
+            let archives = [
+                val("domain", "files"),
+                val("key", OPEN_ARCHIVES),
+                val("default", "extract"),
+            ];
+            em.upsert("setting", OPEN_ARCHIVES, &archives)?;
             for kind in ["file-view", "file-browser"] {
                 for name in MESSAGES {
                     em.handle(&format!("{kind}?{name}"))?;
@@ -129,6 +168,16 @@ impl Files {
                 if self.folders.read(&path, content) {
                     self.show_changes(&path);
                 }
+            }
+            Input::Part(path, entries) => {
+                if self.folders.read_part(&path, entries) {
+                    self.show_changes(&path);
+                }
+            }
+            Input::Copied(path) => self.each_view(|_, view, page| view.copied(&path, page)),
+            Input::Questions => {}
+            Input::Answered(number) => {
+                self.each_view(|_, view, page| view.answered(number, page));
             }
             Input::Progress(number, progress) => self.progress(number, progress),
             Input::Search(path, is_again) => self.search(path, is_again),
@@ -153,6 +202,54 @@ impl Files {
                 Object::Icon => false,
             })
         });
+        self.sources.show(&self.folders.places());
+        let questions = self.sources.questions(|question| match &question.who {
+            Who::View(id) => shown.contains_key(id),
+            _ => shown.values().any(|o| match o {
+                Object::View(view) => view.lists(&question.place),
+                _ => false,
+            }),
+        });
+        self.each_view(|id, view, page| {
+            view.ask(id, &questions, page);
+            view.update_banner(page);
+        });
+    }
+
+    fn each_view(&mut self, mut f: impl FnMut(&str, &mut View, &mut Page)) {
+        let mut page = Page::new(&mut self.icons);
+        for (id, object) in &mut self.objects {
+            if let Object::View(view) = object {
+                f(id, view, &mut page);
+            }
+        }
+        page.send(&self.out);
+    }
+
+    /// What sources have, or say about it, is something else now.
+    fn sources_changed(&mut self, change: Change) {
+        match change {
+            Change::Sources => self.mark_again(),
+            Change::Places(places) => self.folders.refresh(&places),
+            Change::Facts => {}
+        }
+        let at_side = self.sources.at_side();
+        self.each_view(|_, view, page| {
+            let shown = view.places.iter().filter(|p| !place::is_local(&p.path));
+            let is_same = shown
+                .map(|p| (&p.path, &p.label))
+                .eq(at_side.iter().map(|m| (&m.place, &m.name)));
+            if !is_same {
+                view.renew_places(page);
+            }
+        });
+    }
+
+    /// Archives may be something that one can go into now, or not any more.
+    fn mark_again(&mut self) {
+        for path in self.folders.mark_again() {
+            self.show_changes(&path);
+        }
     }
 
     /// Have files searched. They come as if they were read from a folder.
@@ -160,6 +257,11 @@ impl Files {
         let Some((text, folder)) = folder::search_of(&path) else {
             return;
         };
+        if !place::is_local(folder) {
+            let error = "Only folders on this computer can be searched".to_owned();
+            let _ = self.sender.send(Input::Read(path, Err(error)));
+            return;
+        }
         let Some(finder) = &self.finder else {
             let error = "Nothing that can search is running".to_owned();
             let _ = self.sender.send(Input::Read(path, Err(error)));
@@ -258,8 +360,21 @@ impl Files {
                 "paste" => self.answer_paste(seq, &props),
                 "search" => self.found(seq, &props),
                 "apps" => self.answer_apps(&props),
+                kind if sources::REQUESTS.contains(&kind) => self.sources.answered(seq, props),
                 _ => {}
             },
+            Command::Upsert { kind, id, props } if sources::KINDS.contains(&&*kind) => {
+                let change = self.sources.observe(&kind, &id, &props, false);
+                self.sources_changed(change);
+            }
+            Command::Patch { kind, id, props } if sources::KINDS.contains(&&*kind) => {
+                let change = self.sources.observe(&kind, &id, &props, true);
+                self.sources_changed(change);
+            }
+            Command::Destroy { kind, id } if sources::KINDS.contains(&&*kind) => {
+                let change = self.sources.forget(&kind, &id);
+                self.sources_changed(change);
+            }
             Command::Upsert { kind, id, .. } if kind == "search" => {
                 self.finder = Some(id.to_string());
             }
@@ -322,7 +437,8 @@ impl Files {
             } else {
                 self.next += 1;
                 self.numbers.insert(self.next, id.to_owned());
-                let view = View::new(format!("v{}", self.next), settings);
+                let mut view = View::new(format!("v{}", self.next), settings);
+                view.add_places(&page.icons.sources);
                 self.objects
                     .insert(id.to_owned(), Object::View(Box::new(view)));
             }
@@ -342,6 +458,11 @@ impl Files {
         let local = id.split_once(':').map_or(id, |(_, local)| local);
         if local.starts_with("job") {
             self.task_event(kind, local);
+            return vec![val("handled", "true")];
+        }
+        if local == OPEN_ARCHIVES {
+            self.folders.browses = get(props, "value") == Some("browse");
+            self.mark_again();
             return vec![val("handled", "true")];
         }
         if local.starts_with("drag") {
@@ -408,6 +529,9 @@ impl Files {
                 let (handled, end) = dialog.event(kind, part, props, folders, &mut page);
                 page.send(&self.out);
                 match end {
+                    Some(end) if self.is_own_dialog(&object) => {
+                        self.end_dialog(&object, &end);
+                    }
                     Some(End::Chosen(props)) => self.emit("select", &object, &props),
                     Some(End::Closed) => self.emit("close", &object, &[]),
                     None => {}
@@ -429,6 +553,13 @@ impl Files {
         };
         let seat = get(props, "seat").unwrap_or_default();
         let path = get(props, "path").map(PathBuf::from);
+        if kind == "open" {
+            return self.open_path(id, path.unwrap_or_default(), seat);
+        }
+        if kind == "new-folder" && !place::is_local(view.here()) {
+            let job = Job::Folder(view.here().to_owned());
+            return self.run(id, job);
+        }
         let folders = &mut self.folders;
         let mut page = Page::new(&mut self.icons);
         let before = view.options();
@@ -447,9 +578,16 @@ impl Files {
                 Vec::new()
             }
             ("do", _) => {
-                let Some((key, mods)) = edit::keys_of(get(props, "name").unwrap_or_default())
-                else {
-                    return;
+                let name = get(props, "name").unwrap_or_default();
+                let Some((key, mods)) = edit::keys_of(name) else {
+                    // These have no keys.
+                    let mut told = Vec::new();
+                    if edit::ARCHIVES.contains(&name) && view.settings.is_editable {
+                        view.choose_item(name, seat, folders, &mut page, &mut told);
+                    }
+                    view.finish(&before, &mut page, &mut told);
+                    page.send(&self.out);
+                    return self.tell(id, told);
                 };
                 let mut all = vec![val("key", key)];
                 all.extend(mods.iter().map(|m| byo_kit::out::flag(m)));
@@ -483,6 +621,10 @@ impl Files {
         };
         let here = view.here().to_string_lossy().into_owned();
         let mut name = view::name_of(view.here());
+        let root = place::root_of(view.here());
+        if let Some(root) = root.filter(|r| r != view.here()) {
+            name = format!("{name} – {}", place::name_of(&root));
+        }
         if let Some((text, _)) = view.search() {
             name = match text.trim() {
                 "" => format!("Search in {name}"),
@@ -505,11 +647,70 @@ impl Files {
                     }
                 }
                 Told::Measure(paths, stop) => self.measure(id, paths, stop),
-                Told::Open(path) => {
-                    self.emit("open", id, &[val("path", path.to_string_lossy())]);
-                }
+                Told::Open(path) => self.open(id, path),
             }
         }
+    }
+
+    /// Someone opens a file. What is in an archive is for us, everything else for the app.
+    fn open(&mut self, id: &str, path: PathBuf) {
+        let Some(Object::View(view)) = self.objects.get(id) else {
+            return;
+        };
+        let Settings {
+            is_editable,
+            is_desktop,
+            ..
+        } = view.settings;
+        if !place::is_local(&path) {
+            let to = view.entry_of(&path).and_then(|e| view.leads_to(e));
+            return match to {
+                Some(to) => self.go(id, to, ""),
+                None => self.fetch_to_open(id, path),
+            };
+        }
+        let mount = Entry::of(&path).and_then(|e| self.sources.mount_for(e.kind, &path));
+        // Whoever opens it from the desktop gets another window for what is in it.
+        let is_ours = is_editable && !(is_desktop && self.folders.browses);
+        match mount.filter(|_| is_ours) {
+            Some(mount) => self.open_archive(id, path, mount, ""),
+            None => self.emit("open", id, &[val("path", path.to_string_lossy())]),
+        }
+    }
+
+    /// The app wants something opened in a view.
+    fn open_path(&mut self, id: &str, path: PathBuf, seat: &str) {
+        if !place::is_local(&path) || path.is_dir() {
+            return self.go(id, path, seat);
+        }
+        let mount = Entry::of(&path).and_then(|e| self.sources.mount_for(e.kind, &path));
+        match mount {
+            Some(mount) => self.open_archive(id, path, mount, seat),
+            None => {
+                let name = place::name_of(&path);
+                self.complain(id, format!("Nothing here can look into “{name}”"));
+            }
+        }
+    }
+
+    fn open_archive(&mut self, id: &str, file: PathBuf, mount: PathBuf, seat: &str) {
+        // Nobody wants new files in the trash.
+        match self.folders.browses || ops::is_in_trash(&file) {
+            true => self.go(id, mount, seat),
+            false => self.run(id, Job::Extract(vec![file], None)),
+        }
+    }
+
+    fn go(&mut self, id: &str, path: PathBuf, seat: &str) {
+        let Some(Object::View(view)) = self.objects.get_mut(id) else {
+            return;
+        };
+        let mut page = Page::new(&mut self.icons);
+        let before = view.options();
+        let mut told = view.change(seat, &mut self.folders, &mut page, |v| v.navigate(path));
+        view.finish(&before, &mut page, &mut told);
+        page.send(&self.out);
+        self.tell(id, told);
     }
 
     fn emit(&mut self, kind: &'static str, id: &str, props: &[Prop]) {
@@ -551,6 +752,7 @@ fn main() {
     let (sender, inputs) = mpsc::channel();
     let mut files = Files::new(SharedOut::new(io::stdout()), sender.clone());
     files.start();
+    std::thread::spawn(sources::clean_up);
     std::thread::spawn(move || {
         // Nobody listens any more if everything ends.
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
@@ -562,7 +764,11 @@ fn main() {
         }
         files.update(input);
     }
+    sources::remove_own_copies();
 }
 
 #[cfg(test)]
 mod tests;
+
+#[cfg(test)]
+mod sources_tests;

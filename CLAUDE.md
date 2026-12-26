@@ -858,6 +858,10 @@ music. `byo-media` does the playing, as `media-view`, with libmpv, also in a `fi
 [`services/media/MEDIA.md`](services/media/MEDIA.md). See
 [`services/files/FILES.md`](services/files/FILES.md).
 
+Files can also be from a *source*: another program with a `file-source`, which `byo-files` asks for lists and copies, so
+paths can be places such as `archive:/home/ana/a.zip/docs`. `byo-archives` is one, for zip, tar, 7z and rar. See “Sources” in
+FILES.md and [`services/archives/ARCHIVES.md`](services/archives/ARCHIVES.md).
+
 ### Wayland and X11 apps
 
 `byo-wayland` is a Wayland compositor to its clients, and an ordinary client of the

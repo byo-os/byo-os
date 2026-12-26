@@ -12,7 +12,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::props::{get, has};
 
 use crate::folder::Entry;
-use crate::page::{Files, Page};
+use crate::page::Page;
 
 type Size = (f64, f64);
 
@@ -87,8 +87,15 @@ impl Peek {
         props
     }
 
-    /// Show a file, or another one.
-    pub fn draw(&mut self, id: &str, parent: Option<&str>, entry: &Entry, page: &mut Page) {
+    /// Show a file, or another one. `content` draws what is in it.
+    pub fn draw(
+        &mut self,
+        id: &str,
+        parent: Option<&str>,
+        entry: &Entry,
+        page: &mut Page,
+        content: impl FnOnce(&mut Page),
+    ) {
         let is_picture = entry.kind.starts_with("image/");
         self.picture = is_picture.then(|| dimensions(&entry.path)).flatten();
         let size = size_of(entry, self.picture, self.most);
@@ -110,14 +117,7 @@ impl Peek {
         page.put_with("app-window", id, &props, |page| {
             let class = "w-full h-full bg-surface rounded-b-concentric overflow-clip \
                          items-center justify-center";
-            page.view(&format!("{id}-box"), class, |page| {
-                page.preview(
-                    &format!("{id}-file"),
-                    entry,
-                    "w-full h-full",
-                    &[flag("autoplay")],
-                );
-            });
+            page.view(&format!("{id}-box"), class, content);
         });
     }
 

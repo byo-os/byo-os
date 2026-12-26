@@ -1,14 +1,19 @@
 //! What a view does with files besides showing them: renaming, menus, and what is dropped on it.
 
 use std::path::{Path, PathBuf};
+use std::time::Duration;
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
+use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
 
 use crate::folder::{Entry, Folders, Sort};
 use crate::ops::{self, Job};
-use crate::page::Page;
+use crate::page::{Files as _, Page};
+use crate::place;
+use crate::sources::{Question, Wants, Who};
+use crate::transfer::{TAR, ZIP};
 use crate::view::{Act, Mode, Status, Told, View};
 
 /// Pairs of these are what menus have.
@@ -16,14 +21,22 @@ type Item = (&'static str, &'static str, &'static str);
 
 /// Files that are selected
 /// Those that begin with a star are there with Alt, for the one before them.
-const FILES: [Item; 13] = [
+/// How long after doing something someone still waits for what comes of it
+const SOON: Duration = Duration::from_secs(5);
+
+const FILES: [Item; 18] = [
     ("open", "Open", "Enter"),
     ("with", "Open with", ""),
+    ("contents", "Show contents", ""),
+    ("extract", "Extract here", ""),
+    ("extract-to", "Extract to…", ""),
     ("", "", ""),
     ("cut", "Cut", "Ctrl+X"),
     ("copy", "Copy", "Ctrl+C"),
     ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
     ("duplicate", "Duplicate", "Ctrl+D"),
+    ("compress", "Compress", ""),
+    ("*compress-tar", "Compress as tar.gz", ""),
     ("", "", ""),
     ("rename", "Rename…", "F2"),
     ("trash", "Move to trash", "Delete"),
@@ -44,6 +57,22 @@ const FOLDER: [Item; 9] = [
     ("info", "Information", "Ctrl+I"),
 ];
 
+/// Files that a source shows, such as those in an archive
+const PLACED: [Item; 12] = [
+    ("open", "Open", "Enter"),
+    ("extract-to", "Copy to…", ""),
+    ("", "", ""),
+    ("cut", "Cut", "Ctrl+X"),
+    ("copy", "Copy", "Ctrl+C"),
+    ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
+    ("duplicate", "Duplicate", "Ctrl+D"),
+    ("", "", ""),
+    ("rename", "Rename…", "F2"),
+    ("delete", "Delete for good…", "Delete"),
+    ("", "", ""),
+    ("info", "Information", "Ctrl+I"),
+];
+
 const TRASHED: [Item; 4] = [
     ("restore", "Put back", ""),
     ("copy", "Copy", "Ctrl+C"),
@@ -52,6 +81,15 @@ const TRASHED: [Item; 4] = [
 ];
 
 const TRASH: [Item; 1] = [("empty", "Empty trash…", "")];
+
+/// What an app can also have done, without keys for it
+pub const ARCHIVES: [&str; 5] = [
+    "contents",
+    "extract",
+    "extract-to",
+    "compress",
+    "compress-tar",
+];
 
 /// The keys for what an app can have done, for its own menus
 pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
@@ -92,6 +130,20 @@ pub(crate) const SORTS: [(Sort, &str); 4] = [
     (Sort::Modified, "Modified"),
     (Sort::Kind, "Kind"),
 ];
+
+impl Status {
+    /// What someone has to type, and what it is called
+    fn fields(&self) -> &'static [(&'static str, &'static str)] {
+        match self {
+            Status::Question(q) => match q.wants {
+                Wants::Yes => &[],
+                Wants::Password => &[("password", "Password")],
+                Wants::NameAndPassword => &[("name", "Name"), ("password", "Password")],
+            },
+            _ => &[],
+        }
+    }
+}
 
 impl View {
     pub(crate) fn is_renaming(&self, entry: &Entry) -> bool {
@@ -141,6 +193,11 @@ impl View {
         let Some(entry) = self.single() else {
             return;
         };
+        let sources = &page.icons.sources;
+        if !sources.can(&entry.path, "move") && !sources.can(&entry.path, "remove") {
+            let text = "Nothing can be changed here".to_owned();
+            return self.say(Some(Status::Error(text)), page);
+        }
         let (path, name, is_folder) = (entry.path.clone(), entry.name.clone(), entry.is_folder);
         let Some((pane, row, id)) = self.row_of(&path) else {
             return;
@@ -200,19 +257,171 @@ impl View {
     // -- What is below ----------------------------------------------------------
 
     pub fn say(&mut self, status: Option<Status>, page: &mut Page) {
+        // Someone waits for the answer, and nothing goes on without it.
+        if matches!(self.status, Some(Status::Question(_)))
+            && !matches!(status, Some(Status::Question(_)))
+        {
+            return;
+        }
+        self.set_status(status, page);
+    }
+
+    /// Show the first of these questions that it can, unless there is one already.
+    pub fn ask(&mut self, id: &str, questions: &[Question], page: &mut Page) {
+        if matches!(self.status, Some(Status::Question(_))) {
+            return;
+        }
+        let is_for_us = |q: &&Question| match &q.who {
+            Who::View(view) => view == id,
+            Who::Viewers => self.lists(&q.place),
+            Who::Nobody => false,
+        };
+        if let Some(question) = questions.iter().find(is_for_us) {
+            self.say(Some(Status::Question(question.clone())), page);
+            // Whoever has just opened it can type at once, but someone who does something else by
+            // now shouldn't be interrupted.
+            let status = Status::Question(question.clone());
+            let Some((field, _)) = status.fields().first() else {
+                return;
+            };
+            if let Some((seat, _)) = self.last.as_ref().filter(|l| l.1.elapsed() < SOON) {
+                page.focus(&format!("{}-say-{field}", self.prefix), seat);
+            }
+        }
+    }
+
+    /// A question has an answer, maybe from another view.
+    pub fn answered(&mut self, number: u64, page: &mut Page) {
+        if let Some(Status::Question(q)) = &self.status
+            && q.number == number
+        {
+            let had_fields = q.wants != Wants::Yes;
+            self.login = Default::default();
+            self.set_status(None, page);
+            // It was in the field.
+            if let Some((seat, _)) = self
+                .last
+                .clone()
+                .filter(|l| had_fields && l.1.elapsed() < SOON)
+            {
+                self.focus(&seat, page);
+            }
+        }
+    }
+
+    pub(crate) fn set_status(&mut self, status: Option<Status>, page: &mut Page) {
         if self.status == status {
             return;
         }
-        if self.status.is_some() {
-            page.remove("view", &format!("{}-status", self.prefix));
+        match &self.status {
+            None => {}
+            Some(status) if status.fields().is_empty() => {
+                page.remove("view", &format!("{}-status", self.prefix));
+            }
+            Some(_) => page.remove("app-window", &format!("{}-say", self.prefix)),
         }
         self.status = status;
+        self.draw_login(page);
         let root = format!("{}-root", self.prefix);
         page.patch_with("view", &root, |page| {
             self.draw_status(page);
             // It is below this, so before it.
             page.patch("view", &format!("{}-mid", self.prefix), &[]);
         });
+    }
+
+    /// A sheet of the window that asks for a password. Without a window, it is one itself.
+    fn draw_login(&self, page: &mut Page) {
+        let Some(Status::Question(question)) = &self.status else {
+            return;
+        };
+        let fields = self.status.as_ref().map_or(&[][..], Status::fields);
+        if fields.is_empty() {
+            return;
+        }
+        let id = |part: &str| format!("{}-say{part}", self.prefix);
+        let root = place::root_of(&question.place).unwrap_or(question.place.clone());
+        let title = format!("Unlock “{}”", shorten(&place::name_of(&root), 40));
+        let height = 126 + 40 * fields.len();
+        let mut window = vec![
+            val("title", &*title),
+            flag("sheet"),
+            flag("modal"),
+            flag("unlisted"),
+            val("width", "400"),
+            val("height", height.to_string()),
+        ];
+        let parent = self.settings.window.as_deref();
+        window.extend(parent.map(|p| val("parent", p)));
+        let body = [
+            val(
+                "class",
+                "w-full h-full flex-row gap-4 p-4 bg-surface rounded-concentric overflow-clip",
+            ),
+            val("events", "keydown"),
+        ];
+        page.put_with("app-window", &id(""), &window, |page| {
+            page.put_with("view", &id("-body"), &body, |page| {
+                let icon = page.icons.of_mount(&root);
+                page.named(&id("-icon"), &icon, 48, "");
+                page.view(&id("-form"), "flex-1 min-w-0 flex-col gap-2", |page| {
+                    let class = "w-full text-base font-semibold text-fg break-words";
+                    page.text(&id("-title"), &title, class);
+                    let class = "w-full text-sm text-fg-muted break-words";
+                    page.text(&id("-text"), &question.text, class);
+                    for (i, (name, label)) in fields.iter().enumerate() {
+                        let mut props = vec![
+                            val("placeholder", *label),
+                            val("events", "input,change"),
+                            val("spelling", "off"),
+                            val("class", "w-full shrink-0"),
+                        ];
+                        byo_kit::page::flag_if(&mut props, "autofocus", i == 0);
+                        props.extend((*name == "password").then(|| val("purpose", "password")));
+                        page.put("text-field", &id(&format!("-{name}")), &props);
+                    }
+                    page.view(&id("-space"), "flex-1", |_| ());
+                    let class = "w-full shrink-0 flex-row justify-end gap-2";
+                    page.view(&id("-buttons"), class, |page| {
+                        for (name, label, variant) in
+                            [("no", "Cancel", "default"), ("yes", "Unlock", "primary")]
+                        {
+                            let props = [val("label", label), val("variant", variant)];
+                            page.put("button", &id(&format!("-{name}")), &props);
+                        }
+                    });
+                });
+            });
+        });
+    }
+
+    /// Something happened to the window that asks for a password.
+    pub(crate) fn login_event(
+        &mut self,
+        kind: &str,
+        props: &[Prop],
+        seat: &str,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let id = format!("{}-say", self.prefix);
+        match kind {
+            "configure" => {
+                let size = |name| Some(val(name, get(props, name)?));
+                let size: Vec<_> = ["width", "height"].into_iter().filter_map(size).collect();
+                page.patch("app-window", &id, &size);
+            }
+            "activate" => {
+                let fields = self.status.as_ref().map_or(&[][..], Status::fields);
+                if let Some((name, _)) = fields.first() {
+                    page.focus(&format!("{id}-{name}"), seat);
+                }
+            }
+            "close" => self.dismiss(seat, page, told),
+            "keydown" if get(props, "key") == Some("Escape") => self.dismiss(seat, page, told),
+            _ => return false,
+        }
+        true
     }
 
     pub(crate) fn draw_status(&self, page: &mut Page) {
@@ -224,6 +433,11 @@ impl View {
             Some(Status::Ask(text, _)) => (
                 text,
                 &[("no", "Cancel", "default"), ("yes", "Delete", "danger")],
+            ),
+            Some(status) if !status.fields().is_empty() => return,
+            Some(Status::Question(Question { text, .. })) => (
+                text,
+                &[("no", "Cancel", "default"), ("yes", "Go on", "primary")],
             ),
         };
         let class = "flex-row items-center gap-2 px-3 h-11 shrink-0 border-t border-line";
@@ -250,11 +464,11 @@ impl View {
         });
     }
 
-    fn ask_to_delete(&mut self, paths: Vec<PathBuf>, page: &mut Page) {
+    pub(crate) fn ask_to_delete(&mut self, paths: Vec<PathBuf>, page: &mut Page) {
         let text = match &paths[..] {
             [] => return,
             [path] => {
-                let name = path.file_name().unwrap_or_default().to_string_lossy();
+                let name = place::name_of(path);
                 format!("Delete “{name}”? It can't be brought back.")
             }
             all => format!("Delete {} files? They can't be brought back.", all.len()),
@@ -292,9 +506,9 @@ impl View {
         let id = self.pane_id(pane);
         let folder = row
             .map(|r| (r, &pane.rows[r].entry))
-            .filter(|(_, e)| e.is_folder);
+            .and_then(|(r, e)| Some((r, self.leads_to(e)?)));
         Some(match folder {
-            Some((row, entry)) => (entry.path.clone(), ("list-item", format!("{id}-r{row}"))),
+            Some((row, path)) => (path, ("list-item", format!("{id}-r{row}"))),
             None => (pane.folder.clone(), ("view", format!("{id}-pane"))),
         })
     }
@@ -337,12 +551,30 @@ impl View {
         match (kind, part) {
             ("close", "menu") => told.push(act(Act::CloseMenu)),
             ("press", "say-stop") => told.push(act(Act::Stop)),
-            ("press", "say-no") => self.say(None, page),
-            ("press", "say-yes") => {
-                if let Some(Status::Ask(_, job)) = self.status.clone() {
+            ("press", "say-no") => self.dismiss(seat, page, told),
+            ("press", "say-yes") => match self.status.clone() {
+                Some(Status::Ask(_, job)) => {
                     self.say(None, page);
                     told.push(Told::Run(job));
                 }
+                Some(Status::Question(q)) => told.push(act(Act::Reply(q.number, true))),
+                _ => {}
+            },
+            ("input" | "change", "say-name" | "say-password") => {
+                let value = get(props, "value").unwrap_or_default();
+                match part {
+                    "say-name" => value.clone_into(&mut self.login.0),
+                    _ => value.clone_into(&mut self.login.1),
+                }
+                if has(props, "entered")
+                    && let Some(Status::Question(q)) = &self.status
+                {
+                    told.push(act(Act::Reply(q.number, true)));
+                }
+            }
+            ("press", "extract-all") => {
+                let root = place::root_of(self.here())?;
+                told.push(act(Act::ExtractTo(vec![root])));
             }
             ("input", _) if part.ends_with("-e") => {
                 if let Some((_, name)) = &mut self.renaming {
@@ -402,6 +634,16 @@ impl View {
         Some(true)
     }
 
+    /// Nobody wants what the line below the files asks or says.
+    fn dismiss(&mut self, seat: &str, page: &mut Page, told: &mut Vec<Told>) {
+        match &self.status {
+            Some(Status::Question(q)) => {
+                told.push(Told::Act(Act::Reply(q.number, false), seat.to_owned()));
+            }
+            _ => self.say(None, page),
+        }
+    }
+
     pub(crate) fn choose_item(
         &mut self,
         name: &str,
@@ -413,13 +655,24 @@ impl View {
         let act = |act| Told::Act(act, seat.to_owned());
         let selected = self.selected.clone();
         match name {
-            "open" => match self.single() {
-                Some(entry) if entry.is_folder && !self.settings.is_desktop => {
-                    let path = entry.path.clone();
+            "open" => match self.single().and_then(|e| self.leads_to(e)) {
+                Some(path) if !self.settings.is_desktop => {
                     told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                 }
                 _ => told.extend(selected.into_iter().map(Told::Open)),
             },
+            "contents" => {
+                if let Some(path) = self.single().and_then(|e| e.mount.clone()) {
+                    told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
+                }
+            }
+            "extract" => told.push(Told::Run(Job::Extract(selected, None))),
+            "extract-to" => told.push(act(Act::ExtractTo(selected))),
+            "compress" | "compress-tar" if !selected.is_empty() => {
+                let kind = if name == "compress" { ZIP } else { TAR };
+                let here = self.here().to_owned();
+                told.push(Told::Run(Job::Compress(selected, here, kind)));
+            }
             "cut" => told.push(act(Act::Cut)),
             "copy" => told.push(act(Act::Copy)),
             "paste" => told.push(act(Act::Paste)),
@@ -495,8 +748,13 @@ impl View {
             "c" if ctrl && alt && is_some => told.push(act(Act::CopyPath)),
             "v" if ctrl && alt && !is_trash => told.push(act(Act::MoveHere)),
             _ if alt => return None,
-            "escape" if matches!(self.status, Some(Status::Ask(..) | Status::Error(_))) => {
-                self.say(None, page);
+            "escape"
+                if matches!(
+                    self.status,
+                    Some(Status::Ask(..) | Status::Error(_) | Status::Question(_))
+                ) =>
+            {
+                self.dismiss(seat, page, told);
             }
             "f2" if !is_trash => self.rename(seat, page),
             "delete" if shift || is_trash => self.ask_to_delete(selected, page),
@@ -523,7 +781,9 @@ impl View {
     /// What can be done, as a menu. Apps for "Open with" come later.
     pub fn draw_menu(&self, at: &[Prop], for_files: bool, can_paste: bool, page: &mut Page) {
         let is_trash = ops::is_in_trash(self.here());
+        let is_placed = !place::is_local(self.here());
         let items: &[Item] = match (is_trash, for_files) {
+            (false, true) if is_placed => &PLACED,
             (false, true) => &FILES,
             (false, false) => &FOLDER,
             (true, true) => &TRASHED,
@@ -532,6 +792,10 @@ impl View {
         let is_single = self.selected.len() == 1;
         let is_folder = self.single().is_some_and(|e| e.is_folder);
         let is_file = self.single().is_some_and(|e| !e.is_folder);
+        let mut chosen = self.selected.iter().map(|p| self.entry_of(p));
+        let are_archives = chosen.all(|e| e.is_some_and(|e| e.mount.is_some()));
+        let sources = page.icons.sources.clone();
+        let can = |what| sources.can(self.here(), what);
         page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
             for (i, (name, label, shortcut)) in items.iter().enumerate() {
                 if name.is_empty() {
@@ -546,8 +810,18 @@ impl View {
                     "column" if !matches!(self.mode, Mode::List | Mode::Tree) => continue,
                     // There is no place for it on the desktop.
                     "info" if self.settings.is_desktop => continue,
-                    "rename" => is_single,
-                    "paste" | "*move-here" => can_paste,
+                    // There is no window for what is in it.
+                    "contents" if self.settings.is_desktop || !is_single => continue,
+                    "contents" | "extract" if !are_archives => continue,
+                    "extract-to" if !are_archives && !is_placed => continue,
+                    "compress" if !sources.makes(ZIP) => continue,
+                    "*compress-tar" if !sources.makes(TAR) => continue,
+                    "rename" => is_single && (can("move") || can("remove")),
+                    "cut" => can("move") || can("remove"),
+                    "delete" => can("remove"),
+                    "duplicate" => can("write"),
+                    "folder" => can("make"),
+                    "paste" | "*move-here" => can_paste && can("write"),
                     _ => true,
                 };
                 let mut props = vec![val("label", *label), val("shortcut", *shortcut)];
