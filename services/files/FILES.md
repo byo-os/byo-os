@@ -59,7 +59,7 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Key | |
 |---|---|
 | Letters | go to the file that begins with them |
-| Space | look into the file, and close that again |
+| Space | look into the file, in a window of its own, and close that again. The arrow keys still go to the next one |
 | Backspace, Alt+Up | the folder that this one is in |
 | Alt+Left, Alt+Right | back and forward |
 | Left, Right | in trees, close and open folders. In columns, go to the next |

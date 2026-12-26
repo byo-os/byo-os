@@ -19,6 +19,7 @@ use crate::folder::{
 use crate::ops::Job;
 use crate::page::{Files as _, Page};
 use crate::panel::{Hover, Panel, short_path};
+use crate::peek::Peek;
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
 
@@ -326,7 +327,7 @@ pub struct View {
     /// The number of what is in the middle.
     pub(crate) body: u64,
     pub(crate) selected: Vec<PathBuf>,
-    pub(crate) peek: bool,
+    pub(crate) peek: Option<Peek>,
     pub(crate) typed: (String, Option<Instant>),
     pub(crate) places: Vec<Place>,
     /// The file that gets another name, and what was typed for that.
@@ -381,7 +382,7 @@ impl View {
             next: 0,
             body: 0,
             selected: Vec::new(),
-            peek: false,
+            peek: None,
             typed: Default::default(),
             places: crate::folder::places(),
             renaming: None,
@@ -584,7 +585,7 @@ impl View {
         let mut selected = std::mem::take(&mut self.selected);
         selected.retain(is_there);
         self.selected = selected;
-        if self.selected.is_empty() && self.peek {
+        if self.selected.is_empty() && self.peek.is_some() {
             self.show_peek(false, page);
         }
         is_new || before != self.selected.len()
@@ -703,9 +704,6 @@ impl View {
         page.commands.extend(b"\n}");
         if self.settings.is_browser {
             self.draw_bar(page);
-        }
-        if self.peek {
-            self.draw_peek(page);
         }
         page.commands.extend(b"\n}");
         told
@@ -1185,32 +1183,25 @@ impl View {
         });
     }
 
-    fn draw_peek(&self, page: &mut Page) {
+    /// A window that shows what is in the chosen file, or none
+    fn show_peek(&mut self, is_on: bool, page: &mut Page) {
         let id = format!("{}-peek", self.prefix);
-        let Some(entry) = self.single() else {
+        if !is_on || self.single().is_none() {
+            if self.peek.take().is_some() {
+                page.remove("app-window", &id);
+            }
             return;
-        };
-        let class =
-            "absolute left-0 top-0 w-full h-full p-6 bg-black/40 items-center justify-center";
-        page.press(&id, class, |page| {
-            let class = "w-full h-full max-w-[960px] max-h-[680px] rounded-xl bg-surface border \
-                         border-line p-4";
-            page.view(&format!("{id}-box"), class, |page| {
-                page.preview(&format!("{id}-file"), entry, "w-full h-full");
-            });
-        });
+        }
+        let mut peek = self.peek.take().unwrap_or_default();
+        if let Some(entry) = self.single() {
+            peek.draw(&id, self.settings.window.as_deref(), entry, page);
+        }
+        self.peek = Some(peek);
     }
 
-    fn show_peek(&mut self, is_on: bool, page: &mut Page) {
-        let is_on = is_on && self.single().is_some();
-        if self.peek && !is_on {
-            page.remove("view", &format!("{}-peek", self.prefix));
-        }
-        self.peek = is_on;
-        if is_on {
-            let root = format!("{}-root", self.prefix);
-            page.patch_with("view", &root, |page| self.draw_peek(page));
-        }
+    /// What isn't in the view itself goes with it.
+    pub fn end(&mut self, page: &mut Page) {
+        self.show_peek(false, page);
     }
 
     /// Put new lists in the place of the old ones.
@@ -1603,6 +1594,21 @@ impl View {
             return self.key(props, &seat, folders, page, told);
         }
         match (kind, part) {
+            ("configure", "peek") => {
+                if let Some(peek) = &mut self.peek {
+                    peek.configure(&format!("{}-peek", self.prefix), props, page);
+                }
+                return true;
+            }
+            // The keyboard stays here.
+            ("activate", "peek") => {
+                self.focus(&seat, page);
+                return true;
+            }
+            ("close", "peek") => {
+                self.show_peek(false, page);
+                return true;
+            }
             ("keydown", "find") => return self.search_key(props, &seat, folders, page, told),
             ("input", "query") => {
                 let text = get(props, "value").unwrap_or_default();
@@ -1641,10 +1647,6 @@ impl View {
             ("look", _) => self.start_search(&seat, folders, page),
             ("mode", Some(name)) => {
                 self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
-            }
-            ("peek", _) => {
-                self.show_peek(false, page);
-                Vec::new()
             }
             (first, _) => {
                 let index = |start| first.strip_prefix(start)?.parse::<usize>().ok();
@@ -1747,7 +1749,7 @@ impl View {
         }
         self.selected = selected;
         told.push(Told::Selected);
-        if self.peek {
+        if self.peek.is_some() {
             self.show_peek(true, page);
         }
         if self.mode != Mode::Columns {
@@ -1867,14 +1869,14 @@ impl View {
                 let mode = MODES[key.parse::<usize>().unwrap_or(1) - 1].0;
                 self.change(seat, folders, page, |v| v.set_mode(mode))
             }
-            "Escape" if self.peek => {
+            "Escape" if self.peek.is_some() => {
                 self.show_peek(false, page);
                 return true;
             }
             "Escape" if self.search().is_some() => self.change(seat, folders, page, Self::up),
             " " if self.is_typing() => return self.type_letter(" ", folders, page, told),
-            " " if self.peek || self.single().is_some() => {
-                self.show_peek(!self.peek, page);
+            " " if self.peek.is_some() || self.single().is_some() => {
+                self.show_peek(self.peek.is_none(), page);
                 return true;
             }
             _ if ctrl || alt => return false,

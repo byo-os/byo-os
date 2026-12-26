@@ -10,6 +10,7 @@ mod folder;
 mod ops;
 mod page;
 mod panel;
+mod peek;
 mod view;
 mod work;
 
@@ -273,7 +274,12 @@ impl Files {
                 self.work.forget(&kind, &id);
             }
             Command::Destroy { id, .. } => {
-                if self.objects.remove(id.as_ref()).is_some() {
+                if let Some(object) = self.objects.remove(id.as_ref()) {
+                    if let Object::View(mut view) = object {
+                        let mut page = Page::new(&mut self.icons);
+                        view.end(&mut page);
+                        page.send(&self.out);
+                    }
                     self.numbers.retain(|_, object| **object != *id);
                 }
             }

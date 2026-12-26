@@ -210,14 +210,25 @@ fn looking_into_files() {
     t.open("file-view", "");
     t.send("!select 0 files:v1-p1 selected=2");
     let out = t.send("!keydown 0 files:v1-root key=\" \"");
-    assert!(out.contains("+file-preview v1-peek-file"), "{out}");
+    assert!(
+        out.contains("+app-window v1-peek title=") && out.contains("+file-preview v1-peek-file"),
+        "{out}"
+    );
+    // It is resized around its middle.
+    t.send("!configure 0 files:v1-peek x=100 y=100 max-width=1280 max-height=700");
     let out = t.send("!select 1 files:v1-p1 selected=3");
     assert!(
         out.contains("v1-peek-file") && out.contains("n10.txt"),
         "{out}"
     );
     let out = t.send("!keydown 1 files:v1-root key=Escape");
-    assert!(out.contains("-view v1-peek"), "{out}");
+    assert!(out.contains("-app-window v1-peek"), "{out}");
+    t.send("!keydown 2 files:v1-root key=\" \"");
+    let out = t.send("!close 0 files:v1-peek");
+    assert!(out.contains("-app-window v1-peek"), "{out}");
+    t.send("!keydown 3 files:v1-root key=\" \"");
+    let out = t.send("-file-view app:f");
+    assert!(out.contains("-app-window v1-peek"), "{out}");
 }
 
 #[test]
