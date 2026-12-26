@@ -96,6 +96,8 @@ in an app that then moves the focus, goes to the right object. For that, send th
 
 ## Scrolling
 
+Views with `overflow-y-scroll` or `overflow-x-scroll` scroll by themselves. `events=scroll` is only for
+who wants to know about it.
 `delta-x` and `delta-y` of `!scroll` are how far the content should move to the right and
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.

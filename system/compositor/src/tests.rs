@@ -420,6 +420,59 @@ fn scroll_messages_stay_within_bounds() {
     assert!(output.take().contains("!scroll 1 a:v"));
 }
 
+#[test]
+fn views_scroll_even_if_nobody_is_told() {
+    use crate::events::observers::Scrolling;
+    let mut app = app();
+    send(
+        &mut app,
+        "+view page events=scroll width=300 height=300 {
+           +view list width=100 height=100 class=\"overflow-y-scroll\" {
+             +view short width=50 height=50 flex-shrink=0 class=\"overflow-y-scroll\"
+             +view long width=50 height=300 flex-shrink=0
+           }
+           +view control events=\"scroll forward(inner)\" {
+             +view inner width=100 height=100 class=\"overflow-y-scroll\" {
+               +view content width=50 height=300 flex-shrink=0
+             }
+           }
+         }",
+    );
+    let name = |app: &App, entity| {
+        app.world()
+            .resource::<IdMap>()
+            .get_id(entity)
+            .unwrap()
+            .to_owned()
+    };
+    let mut scrolls = |id: &str, delta: (f64, f64)| {
+        let entity = find(&app, id).unwrap();
+        let found = app
+            .world_mut()
+            .run_system_cached_with(
+                |In((entity, delta)): In<(Entity, (f64, f64))>,
+                 scrolling: Scrolling,
+                 parents: Query<&ChildOf>| {
+                    let (told, view) = scrolling.find(entity, delta, &parents)?;
+                    Some((told, view, scrolling.listener(view, &parents)))
+                },
+                (entity, delta),
+            )
+            .unwrap();
+        let (told, view, listener) = found.unwrap();
+        assert_eq!(told, listener);
+        (told.map(|e| name(&app, e)), name(&app, view))
+    };
+    let some = |id: &str| Some(id.to_owned());
+    let down = (0.0, -10.0);
+    assert_eq!(scrolls("long", down), (None, "list".to_owned()));
+    assert_eq!(scrolls("short", down), (None, "list".to_owned()));
+    let right = scrolls("long", (-10.0, 0.0));
+    assert_eq!(right, (some("page"), "page".to_owned()));
+    let inner = scrolls("content", down);
+    assert_eq!(inner, (some("control"), "inner".to_owned()));
+}
+
 // -- commands ----------------------------------------------------------------
 
 #[test]
@@ -1993,10 +2046,26 @@ fn frames_are_for_what_can_be_seen() {
     assert_eq!(due(&app), [0]);
 }
 
+/// What the pointer looks like over a view, and whether it can be seen
+fn cursor_over(app: &mut App, id: &str) -> (bevy::window::CursorIcon, bool) {
+    use bevy::picking::{backend::HitData, hover::HoverMap, pointer::PointerId};
+    use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow};
+    let hit = HitData::new(Entity::PLACEHOLDER, 0.0, None, None);
+    let entity = find(app, id).unwrap();
+    let world = app.world_mut();
+    let hits = [(entity, hit)].into_iter().collect();
+    world
+        .resource_mut::<HoverMap>()
+        .insert(PointerId::Mouse, hits);
+    world.run_system_cached(cursor::update_cursor).unwrap();
+    let mut window = world.query_filtered::<(&CursorIcon, &CursorOptions), With<PrimaryWindow>>();
+    let (icon, options) = window.single(world).unwrap();
+    (icon.clone(), options.visible)
+}
+
 #[test]
 fn cursors_are_those_of_what_the_pointer_is_over() {
-    use bevy::picking::{backend::HitData, hover::HoverMap, pointer::PointerId};
-    use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow, SystemCursorIcon};
+    use bevy::window::{CursorIcon, SystemCursorIcon};
     let mut app = app();
     let path = std::env::temp_dir().join(format!("byo-cursor-{}", std::process::id()));
     std::fs::write(&path, [10, 20, 40, 128]).unwrap();
@@ -2009,29 +2078,32 @@ fn cursors_are_those_of_what_the_pointer_is_over() {
         ),
     );
     std::fs::remove_file(path).unwrap();
-    let mut over = |id: &str| {
-        let hit = HitData::new(Entity::PLACEHOLDER, 0.0, None, None);
-        let entity = find(&app, id).unwrap();
-        let world = app.world_mut();
-        let hits = [(entity, hit)].into_iter().collect();
-        world
-            .resource_mut::<HoverMap>()
-            .insert(PointerId::Mouse, hits);
-        world.run_system_cached(cursor::update_cursor).unwrap();
-        let mut window =
-            world.query_filtered::<(&CursorIcon, &CursorOptions), With<PrimaryWindow>>();
-        let (icon, options) = window.single(world).unwrap();
-        (icon.clone(), options.visible)
+    // They are pictures of ours.
+    let size = |app: &App, icon: &CursorIcon| {
+        let CursorIcon::Custom(bevy::window::CustomCursor::Image(image)) = icon else {
+            panic!("not an image");
+        };
+        let image = app.world().resource::<Assets<Image>>().get(&image.handle);
+        image.unwrap().size().x
     };
-    let text = CursorIcon::from(SystemCursorIcon::Text);
-    assert_eq!(over("b"), (text.clone(), true));
-    assert_eq!(over("c"), (text, false));
-    let (CursorIcon::Custom(bevy::window::CustomCursor::Image(image)), true) = over("d") else {
+    let (text, is_visible) = cursor_over(&mut app, "b");
+    assert!(is_visible);
+    assert_eq!(cursor_over(&mut app, "c"), (text.clone(), false));
+    let (CursorIcon::Custom(bevy::window::CustomCursor::Image(image)), true) =
+        cursor_over(&mut app, "d")
+    else {
         panic!("not an image");
     };
     assert_eq!(image.hotspot, (0, 0));
     let image = app.world().resource::<Assets<Image>>().get(&image.handle);
     assert_eq!(image.unwrap().data.as_deref(), Some(&[79, 39, 19, 128][..]));
+    assert_eq!(size(&app, &text), 32);
+    send(&mut app, "+appearance look pointer-size=2");
+    let (large, _) = cursor_over(&mut app, "b");
+    assert_eq!(size(&app, &large), 64);
+    send(&mut app, "+appearance look pointer-theme=system");
+    let (system, _) = cursor_over(&mut app, "b");
+    assert_eq!(system, SystemCursorIcon::Text.into());
 }
 
 #[test]

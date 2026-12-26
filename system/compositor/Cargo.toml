@@ -5,6 +5,8 @@ edition.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-pointers.workspace = true
+raw-window-handle = "0.6"
 bevy.workspace = true
 bytes.workspace = true
 alacritty_terminal = { version = "0.25", default-features = false }

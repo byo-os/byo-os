@@ -217,6 +217,10 @@ theirs in the window, too.
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
 | `icon-theme`     | The name of a folder with an icon theme                |
+| `pointer-size`   | How much larger the mouse pointer is, up to `4`        |
+| `pointer-color`  | Its color. Otherwise it is black, with a white outline |
+| `pointer-shake`  | With `off`, it doesn't get larger when it is shaken    |
+| `pointer-theme`  | With `system`, the pointers are those of the system (from `XCURSOR_THEME`) instead of ours |
 
 [`byo-settings`](settings/SETTINGS.md) makes this object, and `.set` changes it. If there are several, the one that was made last
 counts. The compositor has [colors that follow it](../system/compositor/THEME.md), so programs

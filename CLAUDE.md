@@ -832,7 +832,7 @@ wherever the focus is. See
 ## Directory Structure
 
 ```
-libs/       — Shared libraries (byo escape code lib, and `kit` for daemons and apps in Rust)
+libs/       — Shared libraries (byo escape code lib, `kit` for daemons and apps in Rust, `pointers` with the shapes of mouse pointers)
 system/     — Core infrastructure (compositor, orchestrator)
 services/   — System daemons (controls, text, windows, clipboard, files, icons, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)

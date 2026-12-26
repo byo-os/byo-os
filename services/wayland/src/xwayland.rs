@@ -247,6 +247,7 @@ impl State {
             ("Xft/DPI", dpi),
             ("Gdk/WindowScalingFactor", whole as i32),
             ("Gdk/UnscaledDPI", (dpi as f64 / whole) as i32),
+            ("Gtk/CursorThemeSize", (theme.cursor_size * whole) as i32),
             ("Gtk/EnableAnimations", theme.is_moving.into()),
         ];
         let settings = settings.map(|(name, value)| (name.to_owned(), value.into()));

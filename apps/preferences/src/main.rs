@@ -28,6 +28,17 @@ const ACCENTS: [(&str, &str); 9] = [
 ];
 
 /// How large text can be
+/// Sizes of the mouse pointer, and colors that it can have
+const POINTER_SIZES: (f64, f64) = (1.0, 4.0);
+const POINTER_COLORS: [(&str, &str); 6] = [
+    ("", "Black"),
+    ("#ffffff", "White"),
+    ("#ef4444", "Red"),
+    ("#f59e0b", "Orange"),
+    ("#22c55e", "Green"),
+    ("#3b82f6", "Blue"),
+];
+
 const SCALES: (f64, f64) = (0.8, 1.6);
 
 /// A circle with a quarter in each of several colors
@@ -359,7 +370,10 @@ impl App {
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         match self.page {
-            "looks" => self.draw_looks(page),
+            "looks" => {
+                self.draw_looks(page);
+                self.draw_pointer(page);
+            }
             "desktop" => self.draw_desktop(page),
             "keys" => self.draw_keys(page),
             name => self.hardware.draw(name, page),
@@ -457,6 +471,57 @@ impl App {
                     page.put("checkbox", id, &[is_on, val("events", "change")]);
                 });
             }
+        });
+    }
+
+    fn draw_pointer(&self, page: &mut Page) {
+        let look = |key| get(&self.look, key).unwrap_or_default();
+        card("pointer", "Pointer", page, |page| {
+            let size: f64 = look("pointer-size").parse().unwrap_or(1.0);
+            let percent = format!("{:.0} %", size * 100.0);
+            row("pointer-size", "Size", &percent, page, |page| {
+                let props = [
+                    val("min", POINTER_SIZES.0.to_string()),
+                    val("max", POINTER_SIZES.1.to_string()),
+                    val("step", "0.25"),
+                    val("value", size.to_string()),
+                    val("events", "input,change"),
+                    flag("plain"),
+                ];
+                page.view("pointer-box", "w-[180px] shrink-0 flex flex-col", |page| {
+                    page.put("slider", "pointer-size", &props);
+                });
+            });
+            line("pointer-1", page);
+            row("pointer-color-r", "Color", "", page, |page| {
+                let chosen = look("pointer-color");
+                let chosen = POINTER_COLORS.iter().position(|(c, _)| *c == chosen);
+                page.view("pointer-colors", "flex flex-row gap-2", |page| {
+                    for (i, (color, name)) in POINTER_COLORS.iter().enumerate() {
+                        let fill = if color.is_empty() { "#18181b" } else { color };
+                        let ring = match chosen.unwrap_or_default() == i {
+                            true => "border-2 border-accent",
+                            false => "border border-line-strong",
+                        };
+                        let props = [
+                            val(
+                                "class",
+                                format!("w-6 h-6 rounded-full shrink-0 bg-[{fill}] {ring}"),
+                            ),
+                            val("events", "pointerdown"),
+                            val("aria-label", *name),
+                        ];
+                        page.put("view", &format!("pointer-color-{i}"), &props);
+                    }
+                });
+            });
+            line("pointer-2", page);
+            let note = "It gets larger if you move it back and forth quickly";
+            row("pointer-shake-r", "Shake to find", note, page, |page| {
+                let is_on = look("pointer-shake") != "off";
+                let props = [val("checked", is_on.to_string()), val("events", "change")];
+                page.put("switch", "pointer-shake", &props);
+            });
         });
     }
 
@@ -682,11 +747,34 @@ impl App {
             ("pointerdown", id) => {
                 if let Some(scheme) = id.strip_prefix("scheme-") {
                     self.set(&self.look_id, val("color-scheme", scheme));
+                } else if let Some(i) = id.strip_prefix("pointer-color-")
+                    && let Some((color, _)) =
+                        i.parse().ok().and_then(|i: usize| POINTER_COLORS.get(i))
+                {
+                    let prop = match color.is_empty() {
+                        true => Prop::remove("pointer-color"),
+                        false => val("pointer-color", *color),
+                    };
+                    self.set(&self.look_id, prop);
                 } else if let Some(i) = id.strip_prefix("accent-").and_then(|i| i.parse().ok())
                     && let Some((color, _)) = ACCENTS.get::<usize>(i)
                 {
                     self.set(&self.look_id, val("accent", *color));
                 }
+            }
+            ("input", "pointer-size") => {
+                let percent = value.parse::<f64>().unwrap_or(1.0) * 100.0;
+                let percent = format!("{percent:.0} %");
+                self.out.batch(|em| {
+                    em.patch("slider", "pointer-size", &[val("value", value)])?;
+                    em.patch("text", "pointer-size-note", &[val("content", percent)])
+                });
+                self.set(&self.look_id, val("pointer-size", value));
+            }
+            ("change", "pointer-size") => self.set(&self.look_id, val("pointer-size", value)),
+            ("change", "pointer-shake") => {
+                let value = if is_checked { "on" } else { "off" };
+                self.set(&self.look_id, val("pointer-shake", value));
             }
             ("input", "text-scale") => {
                 // Everything moves if it changes, so that has to wait until it is let go.
@@ -862,6 +950,15 @@ mod tests {
         let (out, _) = send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
         assert!(out.contains("130 %"), "{out}");
         assert!(out.contains(".set s:look text-scale=1.3"), "{out}");
+        let (out, _) = send(
+            "!change 1 pointer-shake checked=false !pointerdown 4 pointer-color-2 !pointerdown 5 pointer-color-0",
+        );
+        assert!(out.contains(".set s:look pointer-shake=off"), "{out}");
+        assert!(
+            out.contains(".set s:look pointer-color=\"#ef4444\""),
+            "{out}"
+        );
+        assert!(out.contains(".set s:look ~pointer-color"), "{out}");
         let (out, _) = send("!pointerdown 3 go-desktop");
         assert!(
             out.contains("-view page-looks") && out.contains("showing=content"),

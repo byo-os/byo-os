@@ -89,6 +89,7 @@ What Wine 9, which this was tried with, can't do:
 ```
 +toolkit-theme theme gtk-theme=BYO-1-dark icon-theme=Nudge font="Inter 10.5"
   monospace-font="Geist Mono 10.5" window-buttons="close,minimize,maximize:"
+  cursor-theme=BYO-pointers cursor-size=24
 ```
 
 [`byo-dbus`](../dbus/DBUS.md) tells it to Wayland apps, with the Settings portal, and
@@ -97,6 +98,13 @@ What Wine 9, which this was tried with, can't do:
 uses our dialogs for files, too. The portal must have no other backend for settings than ours, see
 [`byo-portals.conf`](../../system/boot/byo-portals.conf). Qt gets `QT_QPA_PLATFORMTHEME=byo`.
 All of that is in an `environment` object, so this needs the rule `allow set *`.
+
+## Mouse pointers
+
+Wayland apps usually only say which one they want, and the compositor draws it. GTK 3, older Qt and
+X11 apps draw them themselves, from the theme `BYO-pointers`, which this writes to
+`~/.local/share/icons` with the same shapes (from `libs/pointers`). They get it with `XCURSOR_THEME`,
+`XCURSOR_SIZE` (if they aren't as large as usual), the portal and XSETTINGS. If the color changes, those that run already keep the old one.
 
 ## Your own
 

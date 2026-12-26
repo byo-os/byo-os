@@ -626,9 +626,8 @@ fn spring_toward_bounds(state: &mut EntityScrollState, dt: f64) {
 // Bevy system: tick scroll physics and dispatch synthetic events
 // ---------------------------------------------------------------------------
 
-use crate::events::config::EventSubscriptions;
 use crate::events::engine::{EngineHandle, EngineInput, PointerData, PointerEvent, SpineNode};
-use crate::events::observers::{compute_element_size, find_scroll_event_target};
+use crate::events::observers::{Scrolling, compute_element_size};
 use crate::id_map::IdMap;
 use bevy::input::{mouse::MouseWheel, touch::TouchPhase};
 use bevy::ui::ScrollPosition;
@@ -659,7 +658,7 @@ pub fn tick_scroll_physics(
     engine: Res<EngineHandle>,
     id_map: Res<IdMap>,
     node_query: Query<&ComputedNode>,
-    subs_query: Query<&EventSubscriptions>,
+    scrolling: Scrolling,
     parent_query: Query<&ChildOf>,
     scroll_query: Query<(Entity, &ScrollPosition), With<Node>>,
     mut overscroll_query: Query<&mut OverscrollState>,
@@ -716,8 +715,7 @@ pub fn tick_scroll_physics(
 
     for event in synthetic_events {
         // The event.entity is the viewport (has ScrollPosition).
-        let Some(event_target) = find_scroll_event_target(event.entity, &parent_query, &subs_query)
-        else {
+        let Some(event_target) = scrolling.listener(event.entity, &parent_query) else {
             continue;
         };
 

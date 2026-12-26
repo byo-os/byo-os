@@ -124,13 +124,16 @@ impl Theme {
             ("font", GNOME, "font-name"),
             ("font", GNOME, "document-font-name"),
             ("monospace-font", GNOME, "monospace-font-name"),
+            ("cursor-theme", GNOME, "cursor-theme"),
             ("window-buttons", WINDOWS, "button-layout"),
         ];
         let found = known.into_iter().filter_map(|(prop, namespace, key)| {
             let value = byo_kit::props::get(&self.0, prop)?.to_owned();
             Some((namespace, key, value.into()))
         });
-        found.collect()
+        let size = byo_kit::props::number(&self.0, "cursor-size");
+        let size = size.map(|size| (GNOME, "cursor-size", (size as i32).into()));
+        found.chain(size).collect()
     }
 }
 

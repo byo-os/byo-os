@@ -9,6 +9,8 @@ pub struct Settings {
     pub texts: Vec<(&'static str, String)>,
     pub text_scale: f64,
     pub is_moving: bool,
+    /// How large the mouse pointer is without scaling
+    pub cursor_size: f64,
 }
 
 impl Default for Settings {
@@ -17,6 +19,7 @@ impl Default for Settings {
             texts: Vec::new(),
             text_scale: 1.0,
             is_moving: true,
+            cursor_size: 24.0,
         }
     }
 }
@@ -34,10 +37,12 @@ impl Settings {
             ("Net/ThemeName", "gtk-theme"),
             ("Net/IconThemeName", "icon-theme"),
             ("Gtk/FontName", "font"),
+            ("Gtk/CursorThemeName", "cursor-theme"),
             ("Gtk/DecorationLayout", "window-buttons"),
         ];
         let texts = known.into_iter();
         let texts = texts.filter_map(|(name, key)| Some((name, prop(props, key)?.to_owned())));
         self.texts = texts.collect();
+        self.cursor_size = number(props, "cursor-size").unwrap_or(24.0);
     }
 }

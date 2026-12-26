@@ -950,6 +950,7 @@ fn on_pointer_scroll(
     style_node_query: Query<&Node>,
     ui_transforms: Query<&UiGlobalTransform>,
     scroll_pos_query: Query<&ScrollPosition>,
+    scrolling: Scrolling,
     mut scroll_physics: ResMut<crate::scroll::ScrollPhysics>,
     time: Res<Time>,
     windows: Query<&Window>,
@@ -989,25 +990,11 @@ fn on_pointer_scroll(
         target, event.entity, event.unit, event.x, event.y
     );
 
-    // Find the nearest ancestor with a scroll event subscription.
-    let Some(event_target) = find_scroll_event_target(event.entity, &parent_query, &subs_query)
+    let Some((event_target, scroll_entity)) =
+        scrolling.find(event.entity, (delta_x, delta_y), &parent_query)
     else {
         return;
     };
-
-    // If the event target has forward(), resolve the forward target as the
-    // scroll entity (it has ScrollPosition + overflow:scroll). Otherwise
-    // the event target itself is the scroll entity.
-    let scroll_entity = subs_query
-        .get(event_target)
-        .ok()
-        .and_then(|subs| subs.get(&EventKind::Scroll))
-        .and_then(|sub| sub.forward_target.as_ref())
-        .and_then(|fwd_id| {
-            let byo_id = id_map.get_id(event_target)?;
-            resolve_forward_target(fwd_id, byo_id, &id_map)
-        })
-        .unwrap_or(event_target);
 
     debug!(
         "raw_scroll: event_target={:?} scroll_entity={:?} byo_id={} (hit={:?})",
@@ -1071,6 +1058,9 @@ fn on_pointer_scroll(
     // Read authoritative clamped position and overflow from scroll physics
     let (scroll_x, scroll_y) = scroll_physics.clamped_position(scroll_entity);
     let (overflow_x, overflow_y) = scroll_physics.overflow(scroll_entity);
+    let Some(event_target) = event_target else {
+        return;
+    };
 
     let mut pointer = make_pointer_data(
         &event.pointer.id,
@@ -1109,24 +1099,68 @@ fn on_pointer_scroll(
     );
 }
 
-/// Walk up from `entity` to find the nearest ancestor with a Scroll event
-/// subscription (e.g. the scroll-view root with `events="scroll forward(...)"`).
-pub(crate) fn find_scroll_event_target(
-    entity: Entity,
-    parent_query: &Query<&ChildOf>,
-    subs_query: &Query<&EventSubscriptions>,
-) -> Option<Entity> {
-    let mut current = Some(entity);
-    while let Some(e) = current {
-        if subs_query
-            .get(e)
-            .is_ok_and(|s| s.get(&EventKind::Scroll).is_some())
-        {
-            return Some(e);
-        }
-        current = parent_query.get(e).ok().map(|c| c.parent());
+/// What scrolls, and who is told about it
+#[derive(SystemParam)]
+pub struct Scrolling<'w, 's> {
+    subscriptions: Query<'w, 's, &'static EventSubscriptions>,
+    nodes: Query<'w, 's, (&'static Node, &'static ComputedNode)>,
+    ids: Res<'w, IdMap>,
+}
+
+impl Scrolling<'_, '_> {
+    /// What scrolls if this gets the events for it, such as one in it with `forward()`
+    fn view_of(&self, entity: Entity) -> Option<Entity> {
+        let subscriptions = self.subscriptions.get(entity).ok()?;
+        let subscription = subscriptions.get(&EventKind::Scroll)?;
+        let forward = subscription.forward_target.as_ref().and_then(|target| {
+            let id = self.ids.get_id(entity)?;
+            resolve_forward_target(target, id, &self.ids)
+        });
+        Some(forward.unwrap_or(entity))
     }
-    None
+
+    /// Whether there is more to see in it in this direction
+    fn has_more(&self, entity: Entity, delta: (f64, f64)) -> bool {
+        self.nodes.get(entity).is_ok_and(|(node, computed)| {
+            let more = computed.content_size() - computed.size();
+            match delta.0.abs() > delta.1.abs() {
+                true => node.overflow.x == OverflowAxis::Scroll && more.x > 0.5,
+                false => node.overflow.y == OverflowAxis::Scroll && more.y > 0.5,
+            }
+        })
+    }
+
+    /// The nearest object that wants to know if something is scrolled there, and what scrolls.
+    /// Views that can scroll do that even if nobody wants to know.
+    pub fn find(
+        &self,
+        entity: Entity,
+        delta: (f64, f64),
+        parents: &Query<&ChildOf>,
+    ) -> Option<(Option<Entity>, Entity)> {
+        let mut alone = None;
+        for entity in std::iter::once(entity).chain(parents.iter_ancestors(entity)) {
+            if let Some(view) = self.view_of(entity) {
+                return match alone {
+                    Some(inner) if inner != view => Some((None, inner)),
+                    _ => Some((Some(entity), view)),
+                };
+            }
+            if alone.is_none() && self.has_more(entity, delta) {
+                alone = Some(entity);
+            }
+        }
+        alone.map(|view| (None, view))
+    }
+
+    /// Who is told that a view scrolls
+    pub fn listener(&self, view: Entity, parents: &Query<&ChildOf>) -> Option<Entity> {
+        std::iter::once(view)
+            .chain(parents.iter_ancestors(view))
+            .find_map(|entity| Some((entity, self.view_of(entity)?)))
+            .filter(|(_, found)| *found == view)
+            .map(|(entity, _)| entity)
+    }
 }
 
 // ---------------------------------------------------------------------------

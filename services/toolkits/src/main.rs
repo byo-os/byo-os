@@ -19,6 +19,10 @@ use byo_kit::props::{get, has};
 /// Where the plugins for GTK are
 const GTK: &str = "/usr/lib/byo-os/gtk";
 
+/// The name of our theme of mouse pointers, and how large they are without scaling
+const POINTERS: &str = "BYO-pointers";
+const POINTER_SIZE: f64 = 24.0;
+
 /// Buttons of windows, on the right or left, as those that the window daemon draws
 const BUTTONS: [&str; 2] = [":minimize,maximize,close", "close,minimize,maximize:"];
 
@@ -117,6 +121,29 @@ fn folder(variable: &str, or: &str) -> Option<PathBuf> {
     path.filter(|p| p.is_absolute()).or_else(home)
 }
 
+/// What the mouse pointer should look like
+#[derive(Debug, Clone, PartialEq)]
+struct Pointer {
+    size: u32,
+    look: byo_pointers::Look,
+    /// Ours, instead of what the system has
+    is_ours: bool,
+}
+
+impl Pointer {
+    fn new(props: &[Prop]) -> Self {
+        let color = get(props, "pointer-color").and_then(parse);
+        let color =
+            color.map(|c| byo_pointers::Look::colored([c[0], c[1], c[2]].map(|c| c as f32)));
+        let size = byo_kit::props::number(props, "pointer-size").unwrap_or(1.0);
+        Self {
+            size: (size.clamp(0.5, 4.0) * POINTER_SIZE).round() as u32,
+            look: color.unwrap_or_default(),
+            is_ours: get(props, "pointer-theme") != Some("system"),
+        }
+    }
+}
+
 struct Toolkits {
     out: SharedOut,
     look: Look,
@@ -128,9 +155,12 @@ struct Toolkits {
     /// For what changes all the time
     runtime: PathBuf,
     /// What was told: the name of the theme, and that of the icons
-    told: (String, Option<String>, f64, bool),
+    told: (String, Option<String>, f64, bool, Pointer),
     /// The buttons of windows are on the left.
     is_left: bool,
+    pointer: Pointer,
+    /// Variables for programs that are started
+    environment: Vec<Prop>,
     wine: Wine,
 }
 
@@ -172,7 +202,7 @@ impl Wine {
 }
 
 impl Toolkits {
-    fn start(&self) {
+    fn start(&mut self) {
         let look = self.runtime.join(qt::FILE);
         let mut environment = vec![
             val("QT_QPA_PLATFORMTHEME", "byo"),
@@ -217,9 +247,31 @@ impl Toolkits {
                 val("key", "buttons"),
                 val("default", "left"),
             ];
-            em.upsert("setting", "buttons", &buttons)?;
-            em.upsert("environment", "toolkits", &environment)
+            em.upsert("setting", "buttons", &buttons)
         });
+        self.environment = environment;
+        self.set_pointer(Pointer::new(&[]));
+    }
+
+    /// Have others draw the same pointers.
+    fn set_pointer(&mut self, pointer: Pointer) {
+        let folder = self.data.join("icons").join(POINTERS);
+        if pointer.is_ours
+            && let Err(e) = byo_pointers::xcursor::write_theme(&folder, POINTERS, &pointer.look)
+        {
+            tracing::warn!("can't write the theme of pointers: {e}");
+        }
+        let mut environment = self.environment.clone();
+        if pointer.is_ours {
+            environment.push(val("XCURSOR_THEME", POINTERS));
+            // X11 apps choose one that fits the screen otherwise.
+            if f64::from(pointer.size) != POINTER_SIZE {
+                environment.push(val("XCURSOR_SIZE", pointer.size.to_string()));
+            }
+        }
+        self.pointer = pointer;
+        self.out
+            .batch(|em| em.upsert("environment", "toolkits", &environment));
     }
 
     fn update(&mut self, commands: Vec<Command>) {
@@ -229,6 +281,10 @@ impl Toolkits {
                 Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
                     if kind == "appearance" =>
                 {
+                    let pointer = Pointer::new(&props);
+                    if pointer != self.pointer {
+                        self.set_pointer(pointer);
+                    }
                     let theme = get(&props, "icon-theme");
                     self.icon_theme = theme.map(str::to_owned).or(self.icon_theme.take());
                     let scale = byo_kit::props::number(&props, "text-scale");
@@ -276,6 +332,7 @@ impl Toolkits {
         } else if self.told.1 == self.icon_theme
             && self.told.2 == self.text_scale
             && self.told.3 == self.is_left
+            && self.told.4 == self.pointer
         {
             return;
         }
@@ -286,15 +343,20 @@ impl Toolkits {
         self.told.1 = self.icon_theme.clone();
         self.told.2 = self.text_scale;
         self.told.3 = self.is_left;
+        self.told.4 = self.pointer.clone();
         let [font, monospace] = self.look.font_names();
         let size = self.look.points();
-        let props = [
+        let mut props = vec![
             val("gtk-theme", self.told.0.as_str()),
             val("icon-theme", icons),
             val("font", format!("{font} {size}")),
             val("monospace-font", format!("{monospace} {size}")),
             val("window-buttons", BUTTONS[usize::from(self.is_left)]),
         ];
+        if self.pointer.is_ours {
+            props.push(val("cursor-theme", POINTERS));
+            props.push(val("cursor-size", self.pointer.size.to_string()));
+        }
         self.out
             .batch(|em| em.upsert("toolkit-theme", "theme", &props));
     }
@@ -317,8 +379,10 @@ fn main() {
         data,
         config,
         runtime: runtime.join("byo-os"),
-        told: Default::default(),
+        told: (String::new(), None, 0.0, false, Pointer::new(&[])),
         is_left: true,
+        pointer: Pointer::new(&[]),
+        environment: Vec::new(),
         wine: Wine::new(wine::start()),
     };
     toolkits.start();
@@ -343,8 +407,10 @@ mod tests {
             data: folder.join("data"),
             config: folder.join("config"),
             runtime: folder.join("run"),
-            told: Default::default(),
+            told: (String::new(), None, 0.0, false, Pointer::new(&[])),
             is_left: true,
+            pointer: Pointer::new(&[]),
+            environment: Vec::new(),
             wine: Wine::new(tasks),
         };
         let mut send = |text: &str| {
@@ -379,6 +445,24 @@ mod tests {
         assert!(out.contains("gtk-theme=BYO-1 icon-theme=breeze"), "{out}");
         let look = std::fs::read_to_string(folder.join("run").join(qt::FILE)).unwrap();
         assert!(look.contains("icon-theme=breeze\n") && look.contains("surface=#fafafa\n"));
+
+        let look = "+appearance s:look icon-theme=breeze";
+        let out = send(&format!("{look} pointer-size=1.5 pointer-color='#ffffff'"));
+        assert!(
+            out.contains("XCURSOR_THEME=BYO-pointers XCURSOR_SIZE=36"),
+            "{out}"
+        );
+        assert!(
+            out.contains("cursor-theme=BYO-pointers cursor-size=36"),
+            "{out}"
+        );
+        assert!(
+            folder
+                .join("data/icons/BYO-pointers/cursors/left_ptr")
+                .exists()
+        );
+        let out = send(&format!("{look} pointer-theme=system"));
+        assert!(!out.contains("CURSOR") && !out.contains("cursor"), "{out}");
 
         let out = send("+x11-display w:x11 name=:1 dpi=192 !change 0 prefixes value=/none");
         assert!(out.contains("!ack change 0 handled=true"), "{out}");

@@ -1,0 +1,8 @@
+[package]
+name = "byo-pointers"
+version = "0.1.0"
+edition.workspace = true
+description = "The shapes of our mouse pointers"
+
+[dependencies]
+resvg = { version = "0.51", default-features = false }

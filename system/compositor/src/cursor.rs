@@ -1,18 +1,26 @@
 //! What the mouse pointer looks like: the `cursor` prop of what it is over, or of what
-//! that is in.
+//! that is in. Its shapes are ours, from `byo-pointers`. It grows when someone shakes it, to be found.
 
+use std::collections::{HashMap, VecDeque};
+use std::time::Duration;
+
+use bevy::ecs::system::SystemParam;
 use bevy::picking::hover::HoverMap;
 use bevy::picking::pointer::PointerId;
 use bevy::prelude::*;
 use bevy::window::{
-    CursorIcon, CursorOptions, CustomCursor, CustomCursorImage, PrimaryWindow, SystemCursorIcon,
+    CursorIcon, CursorMoved, CursorOptions, CustomCursor, CustomCursorImage, PrimaryWindow,
+    RawHandleWrapper, RequestRedraw, SystemCursorIcon,
 };
+use byo_pointers::Look;
+use raw_window_handle::RawWindowHandle;
 
 use crate::buffer::{KnownImages, Picture};
 use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
 use crate::style::resolve_view_props;
+use crate::style::theme::{AppearanceProps, Made};
 
 #[derive(Debug, Clone, PartialEq)]
 enum Cursor {
@@ -93,6 +101,231 @@ fn parse(
     ))))
 }
 
+/// How much larger it is when it has been shaken
+const GROWN: f32 = 4.0;
+
+/// How many sizes it has on the way there
+const STEPS: f32 = 12.0;
+
+/// How often one has to turn around, within what time, and how far one has to go in between
+const TURNS: usize = 4;
+const SHAKE: Duration = Duration::from_millis(650);
+const STROKE: f32 = 30.0;
+
+/// How long it stays large when nobody shakes it any more
+const REST: Duration = Duration::from_millis(350);
+
+/// How many pictures there are of what turns, and how many of them in a second
+const RING: f32 = 24.0;
+const SPEED: f32 = 1.0;
+
+/// Whether someone moves the pointer back and forth
+#[derive(Default)]
+struct Shaking {
+    /// When it turned around
+    turns: VecDeque<Duration>,
+    is_right: bool,
+    /// The place that is furthest in that direction
+    furthest: f32,
+    /// How large it is, from 0 to 1
+    grown: f32,
+    last: Duration,
+}
+
+impl Shaking {
+    fn moved(&mut self, x: f32, now: Duration) {
+        let further = if self.is_right {
+            x - self.furthest
+        } else {
+            self.furthest - x
+        };
+        if further >= 0.0 {
+            self.furthest = x;
+        } else if further < -STROKE {
+            self.is_right = !self.is_right;
+            self.furthest = x;
+            self.turns.push_back(now);
+        }
+        while self
+            .turns
+            .front()
+            .is_some_and(|t| now.saturating_sub(*t) > SHAKE)
+        {
+            self.turns.pop_front();
+        }
+        if self.turns.len() >= TURNS {
+            self.last = now;
+        }
+    }
+
+    /// Returns how much larger it is, and whether that is still changing.
+    fn grow(&mut self, now: Duration, passed: Duration) -> (f32, bool) {
+        let is_shaken = !self.last.is_zero() && now.saturating_sub(self.last) < REST;
+        let target = f32::from(u8::from(is_shaken));
+        self.grown += (target - self.grown) * (1.0 - (-passed.as_secs_f32() * 14.0).exp());
+        if (target - self.grown).abs() < 0.5 / STEPS {
+            self.grown = target;
+        }
+        let step = (self.grown * STEPS).round() / STEPS;
+        (1.0 + (GROWN - 1.0) * step, is_shaken || self.grown > 0.0)
+    }
+}
+
+/// Which picture: the shape, how large it is, and how far it has turned
+type Key = (&'static str, u32, u32);
+
+/// The pictures of our shapes
+#[derive(Default)]
+struct Shapes {
+    look: Look,
+    /// winit doesn't multiply colors by alpha for X11, although that expects it.
+    is_multiplied: bool,
+    made: HashMap<Key, (Handle<Image>, (u16, u16))>,
+}
+
+impl Shapes {
+    fn icon(&mut self, key: Key, images: &mut Assets<Image>) -> Option<CursorIcon> {
+        let (name, scale, turn) = key;
+        // Those that are large are only there for a moment.
+        if self.made.len() > 200 {
+            self.made.clear();
+        }
+        if !self.made.contains_key(&key) {
+            let scale = scale as f32 / 100.0;
+            let picture = byo_pointers::draw(name, scale, &self.look, turn as f32 / RING)?;
+            let mut pixels = picture.pixels;
+            // They get multiplied by alpha again.
+            let all = pixels.as_chunks_mut::<4>().0.iter_mut();
+            for pixel in all.filter(|_| !self.is_multiplied) {
+                let alpha = u32::from(pixel[3]).max(1);
+                for color in &mut pixel[..3] {
+                    *color = (u32::from(*color) * 255 / alpha).min(255) as u8;
+                }
+            }
+            let size = bevy::render::render_resource::Extent3d {
+                width: picture.width,
+                height: picture.height,
+                ..default()
+            };
+            let image = Image::new(
+                size,
+                bevy::render::render_resource::TextureDimension::D2,
+                pixels,
+                bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+                bevy::asset::RenderAssetUsages::MAIN_WORLD,
+            );
+            let (x, y) = picture.hotspot;
+            self.made
+                .insert(key, (images.add(image), (x as u16, y as u16)));
+        }
+        let (handle, hotspot) = self.made.get(&key)?.clone();
+        let image = CustomCursorImage {
+            handle,
+            hotspot,
+            ..default()
+        };
+        Some(CursorIcon::Custom(CustomCursor::Image(image)))
+    }
+}
+
+/// The name of one of ours for a cursor of the system
+fn name_of(icon: SystemCursorIcon) -> &'static str {
+    use SystemCursorIcon as I;
+    match icon {
+        I::ContextMenu => "context-menu",
+        I::Help => "help",
+        I::Pointer => "pointer",
+        I::Progress => "progress",
+        I::Wait => "wait",
+        I::Cell => "cell",
+        I::Crosshair => "crosshair",
+        I::Text => "text",
+        I::VerticalText => "vertical-text",
+        I::Alias => "alias",
+        I::Copy => "copy",
+        I::NoDrop => "no-drop",
+        I::NotAllowed => "not-allowed",
+        I::Grab => "grab",
+        I::Grabbing => "grabbing",
+        I::EResize | I::WResize | I::EwResize => "ew-resize",
+        I::NResize | I::SResize | I::NsResize => "ns-resize",
+        I::NeResize | I::SwResize | I::NeswResize => "nesw-resize",
+        I::NwResize | I::SeResize | I::NwseResize => "nwse-resize",
+        I::ColResize => "col-resize",
+        I::RowResize => "row-resize",
+        I::Move | I::AllScroll => "all-scroll",
+        I::ZoomIn => "zoom-in",
+        I::ZoomOut => "zoom-out",
+        _ => "default",
+    }
+}
+
+/// How pointers should look
+#[derive(SystemParam)]
+pub struct Pointers<'w, 's> {
+    appearances: Query<'w, 's, (&'static AppearanceProps, &'static Made)>,
+    moves: MessageReader<'w, 's, CursorMoved>,
+    handles: Query<'w, 's, &'static RawHandleWrapper, With<PrimaryWindow>>,
+    time: Res<'w, Time<Real>>,
+    redraw: MessageWriter<'w, RequestRedraw>,
+    shapes: Local<'s, Shapes>,
+    shaking: Local<'s, Shaking>,
+}
+
+impl Pointers<'_, '_> {
+    fn icon(&mut self, icon: CursorIcon, density: f32, images: &mut Assets<Image>) -> CursorIcon {
+        let last = self.appearances.iter().max_by_key(|(_, made)| made.0);
+        let props = last.map(|(props, _)| props.clone()).unwrap_or_default();
+        let now = self.time.elapsed();
+        for moved in self.moves.read() {
+            self.shaking.moved(moved.position.x, now);
+        }
+        let (mut larger, is_moving) = self.shaking.grow(now, self.time.delta());
+        if props.pointer_shake.as_deref() == Some("off") {
+            larger = 1.0;
+        } else if is_moving {
+            self.redraw.write(RequestRedraw);
+        }
+        let name = match icon {
+            CursorIcon::System(_)
+                if props.pointer_theme.as_deref() == Some("system") && larger == 1.0 =>
+            {
+                return icon;
+            }
+            CursorIcon::System(icon) => name_of(icon),
+            // Those of programs only have one size.
+            _ if larger == 1.0 => return icon,
+            _ => "default",
+        };
+        let look = props.pointer_color.map_or_else(Look::default, |color| {
+            let color = color.0.to_srgba();
+            Look::colored([color.red, color.green, color.blue])
+        });
+        let handle = self.handles.single().map(|h| h.get_window_handle());
+        let is_multiplied = matches!(
+            handle,
+            Ok(RawWindowHandle::Xlib(_) | RawWindowHandle::Xcb(_))
+        );
+        if self.shapes.look != look || self.shapes.is_multiplied != is_multiplied {
+            *self.shapes = Shapes {
+                look,
+                is_multiplied,
+                ..default()
+            };
+        }
+        let mut turn = 0;
+        if byo_pointers::is_animated(name) {
+            turn = (now.as_secs_f32() * SPEED * RING) as u32 % RING as u32;
+            self.redraw.write(RequestRedraw);
+        }
+        let size = props.pointer_size.unwrap_or(1.0).clamp(0.5, 4.0);
+        let scale = (size * larger * density * 100.0).round() as u32;
+        self.shapes
+            .icon((name, scale, turn), images)
+            .unwrap_or(icon)
+    }
+}
+
 #[allow(clippy::too_many_arguments)]
 pub fn update_cursor(
     mut commands: Commands,
@@ -104,14 +337,19 @@ pub fn update_cursor(
     mut images: ResMut<Assets<Image>>,
     parents: Query<&ChildOf>,
     drags: Res<Drags>,
-    mut windows: Query<(Entity, Option<&CursorIcon>, &mut CursorOptions), With<PrimaryWindow>>,
+    mut pointers: Pointers,
+    mut windows: Query<
+        (Entity, &Window, Option<&CursorIcon>, &mut CursorOptions),
+        With<PrimaryWindow>,
+    >,
 ) {
-    let Ok((window, icon, mut options)) = windows.single_mut() else {
+    let Ok((entity, window, icon, mut options)) = windows.single_mut() else {
         return;
     };
     // The one in front.
     let hits = hover.get(&PointerId::Mouse);
     let front = hits.and_then(|h| h.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth)));
+    let primary = entity;
     let mut entity = front.map(|(entity, _)| *entity);
     let dragged = entity.and_then(|e| drags.cursor(e));
     let mut cursor = dragged.map(|c| Cursor::Icon(c.into()));
@@ -132,9 +370,48 @@ pub fn update_cursor(
     if options.visible != visible {
         options.visible = visible;
     }
-    if let Cursor::Icon(new) = cursor
-        && icon != Some(&new)
-    {
-        commands.entity(window).insert(new);
+    if let Cursor::Icon(new) = cursor {
+        let new = pointers.icon(new, window.scale_factor(), &mut images);
+        if icon != Some(&new) {
+            commands.entity(primary).insert(new);
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn shaking() {
+        let ms = Duration::from_millis;
+        let mut s = Shaking::default();
+        // Once to the right, and slowly back and forth
+        for i in 0..100 {
+            s.moved(i as f32 * 10.0, ms(1000 + i * 4));
+        }
+        for i in 0..10 {
+            s.moved((i % 2) as f32 * 100.0, ms(2000 + i * 400));
+        }
+        assert_eq!(s.grow(ms(6000), ms(16)), (1.0, false));
+        // Trembling isn't that, either.
+        for i in 0..50 {
+            s.moved(500.0 + (i % 2) as f32 * 9.0, ms(7000 + i * 20));
+        }
+        assert_eq!(s.grow(ms(8000), ms(16)), (1.0, false));
+        for i in 0..8 {
+            s.moved(500.0 + (i % 2) as f32 * 90.0, ms(9000 + i * 90));
+        }
+        let sizes: Vec<_> = (0..20)
+            .map(|i| s.grow(ms(9640 + i * 16), ms(16)).0)
+            .collect();
+        assert!(
+            sizes.is_sorted() && sizes[1] < 3.0 && sizes[19] == GROWN,
+            "{sizes:?}"
+        );
+        let sizes: Vec<_> = (0..40)
+            .map(|i| s.grow(ms(10_100 + i * 16), ms(16)).0)
+            .collect();
+        assert!(sizes[1] > 2.0 && sizes[39] == 1.0, "{sizes:?}");
     }
 }

@@ -2205,11 +2205,13 @@ dependencies = [
  "bevy",
  "byo",
  "byo-orchestrator",
+ "byo-pointers",
  "bytes",
  "image",
  "libc",
  "naga",
  "parley",
+ "raw-window-handle",
  "serde",
  "toml 0.8.23",
  "ttf-parser",
@@ -2371,6 +2373,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-pointers"
+version = "0.1.0"
+dependencies = [
+ "resvg",
+]
+
+[[package]]
 name = "byo-popups"
 version = "0.1.0"
 dependencies = [
@@ -2456,6 +2465,7 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
+ "byo-pointers",
  "tracing",
  "tracing-subscriber",
 ]

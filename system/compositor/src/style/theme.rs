@@ -272,6 +272,13 @@ pub struct AppearanceProps {
     pub contrast: Option<String>,
     pub text_scale: Option<f32>,
     pub reduced_motion: bool,
+    /// How much larger the mouse pointer is
+    pub pointer_size: Option<f32>,
+    pub pointer_color: Option<ByoColor>,
+    /// `system` is for those that the system has, instead of ours.
+    pub pointer_theme: Option<String>,
+    /// With `off`, it doesn't grow when someone shakes it.
+    pub pointer_shake: Option<String>,
 }
 
 /// Which of several objects was made last. That one counts.
