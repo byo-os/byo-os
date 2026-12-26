@@ -78,13 +78,8 @@ pub fn button_root_class(state: &ControlState) -> String {
         style.base_bg
     };
 
-    // In a toolbar it is raised, and flat in the content.
-    let relief = match state.pressed() && !state.disabled {
-        true => "chrome:-relief-1",
-        false => "chrome:relief-2",
-    };
     let mut class = format!(
-        "inline-flex items-center justify-center rounded-control {bg} {relief} {pad} transition-all duration-150"
+        "inline-flex items-center justify-center rounded-control {bg} {pad} transition-colors duration-150"
     );
 
     if state.disabled {

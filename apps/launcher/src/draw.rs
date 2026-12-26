@@ -19,7 +19,7 @@ pub fn frame(page: &mut Page) {
     let props = [val("order", "550000"), val("class", class)];
     page.put_with("view", "bar", &props, |page| {
         let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/70 backdrop-blur-xl \
-                     relief-2 shadow-lg pointer-events-auto";
+                     border border-line/60 shadow-lg pointer-events-auto";
         page.put_with("layer", "glass", &[val("class", class)], |page| {
             page.view("dock", "flex-row items-end gap-1", |_| ());
         });
@@ -41,7 +41,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
         let props = [val("class", class), val("events", "click")];
         page.put_with("view", id, &props, |page| {
             let class = format!(
-                "{ICON} bg-control relief-2 flex-row flex-wrap items-center \
+                "{ICON} bg-control flex-row flex-wrap items-center \
                                  justify-center content-center gap-1 p-2"
             );
             page.view("all-icon", &class, |page| {

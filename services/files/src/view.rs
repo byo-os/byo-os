@@ -507,9 +507,8 @@ impl View {
             ];
             for (name, sign, can) in can {
                 let color = if can { "text-fg" } else { "text-fg-faint/60" };
-                let back = if can { "bg-control relief-2" } else { "" };
-                let class = format!("w-7 h-7 items-center justify-center rounded-md {back}");
-                page.press(&id(name), &class, |page| {
+                let class = "w-7 h-7 items-center justify-center rounded-md";
+                page.press(&id(name), class, |page| {
                     let class = format!("text-lg {color}");
                     page.text(&id(&format!("{name}-sign")), sign, &class);
                 });
@@ -543,12 +542,12 @@ impl View {
                     }
                 }
             });
-            let class = "flex-row rounded-lg bg-hover -relief-1 p-0.5 shrink-0";
+            let class = "flex-row rounded-lg bg-hover p-0.5 shrink-0";
             page.view(&id("modes"), class, |page| {
                 for (mode, name, label) in MODES {
                     let is_on = mode == self.mode;
                     let (back, color) = match is_on {
-                        true => ("bg-raised dark:bg-control-hover relief-[1.5]", "text-fg"),
+                        true => ("bg-control-hover", "text-fg"),
                         false => ("", "text-fg-muted"),
                     };
                     let class = format!("px-2 py-1 rounded-concentric {back}");

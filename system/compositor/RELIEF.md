@@ -1,8 +1,8 @@
 # Relief
 
-What belongs to the frame of an app, such as buttons in toolbars and those of windows, is raised and
-lit. Content is flat. So one can tell them apart without lines or glass between them, and they look
-like they are made by the same people as our icons.
+Views can be raised from what is below them, or pressed into it, and are lit then, with the material of our
+icons. Only the buttons of windows are. All else on the desktop is flat, toolbars and the dock included:
+don't use it for more without a reason.
 
 ```
 +view bar surface=chrome class="flex-row" {
@@ -20,8 +20,8 @@ like they are made by the same people as our icons.
 
 - It needs a background color, and has the corners of the view. `relief` can have transitions, so what
   is pressed can go down and spring back.
-- Buttons and selects of the controls daemon use `chrome:`. So the same `button` is raised in a
-  toolbar and flat in a form, and no app has to ask for it.
+- `chrome:` is for looks that a control only has in the frame of an app, such as a toolbar. Title bars have
+  `surface=chrome`. Nothing uses the variant now.
 - What is raised has a small shadow, unless it has another `box-shadow`. It is fainter in the light.
 
 ## The look

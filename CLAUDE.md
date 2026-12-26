@@ -673,8 +673,8 @@ The compositor makes them dark or light, as the `appearance` object says. See
 
 ### Relief
 
-What belongs to the frame of an app (`surface=chrome`) is raised and lit like our icons, and content is
-flat. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
+Everything is flat, except for the buttons of windows: they are raised and lit like our icons, with
+`relief`. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
 
 ### Layers
 
