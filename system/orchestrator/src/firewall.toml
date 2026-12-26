@@ -52,7 +52,7 @@ rules = [
 [profile.screen]
 rules = [
   "allow observe @shown",
-  "allow ask     @shown?capture,screenshot,measure,frame,buffer-formats,selection,text-hit",
+  "allow ask     @shown?capture,screenshot,measure,frame,buffer-formats,selection,text-hit,text-move",
   "allow tap     *!scroll",
 ]
 

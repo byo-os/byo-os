@@ -217,9 +217,26 @@ The compositor knows nothing about carets, selections or undo. The text daemon
 ```
 
 `!input` comes with every change, and `!change` once someone is done: with the flag `entered` if
-that was with Enter, and without if the focus went elsewhere. Its other props are `default-value`, `purpose`, `disabled`,
-`autofocus`, and `variant=inline` for one that takes the place of a name while someone changes it. Each seat has
-its own caret, selection and undo history in it.
+that was with Enter, and without if the focus went elsewhere. Each seat has its own caret, selection and undo
+history in it.
+
+| Prop            |                                                                                     |
+|-----------------|-------------------------------------------------------------------------------------|
+| `value`         | What is in it. If the app doesn't say anything new, what people type stays          |
+| `default-value` | What is in it at first                                                              |
+| `placeholder`   | What is shown while it is empty                                                     |
+| `purpose`       | Such as `password`                                                                  |
+| `multiline`     | It can have several lines                                                           |
+| `rows`          | How many of them can be seen, 4 if it doesn't say                                   |
+| `grow`          | It gets higher with what is in it. `rows` is the least, and `class="max-h-40"` the most |
+| `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
+| `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
+| `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor |
+| `class`         | More classes for the field, such as its size                                        |
+| `disabled`      |                                                                                     |
+| `autofocus`     |                                                                                     |
+
+A double click selects a word, and another one the paragraph.
 
 Keys don't edit text themselves. They are bound to verbs, as in AppKit, and anyone can
 send those as messages:
@@ -228,12 +245,33 @@ send those as messages:
 |----------------------------------|----------------------------------------------------|
 | `.move`                          | `by`, `to`, and `extend` to take the selection along |
 | `.delete`                        | `by`, `to`                                         |
+| `.kill`                          | The same, but it can be yanked                     |
+| `.yank`                          | Insert what was killed last, or with `other`, replace that with what was killed before |
 | `.select`                        | `by`                                               |
+| `.newline` `.open`               | Break the line, before or after the caret          |
+| `.transpose`                     | `by` `character` or `word`: exchange the two around the caret |
+| `.case`                          | `to` `upper`, `lower` or `title`                   |
 | `.cut` `.copy` `.paste`          |                                                    |
 | `.undo` `.redo`                  |                                                    |
 
-`by` is `character`, `word`, `line` or `all`. `to` is `forward` or `backward`:
+`by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
+with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+### Which keys
+
+`byo-settings write keys text-editing emacs` changes them in all fields at once, as does the page “Keyboard” of
+the settings:
+
+- `standard`: those of a Mac or a PC, as [`style`](../../services/settings/SETTINGS.md#keys-as-on-a-mac-or-not)
+  says. A Mac also has some of Emacs everywhere: ⌃A, ⌃E, ⌃F, ⌃B, ⌃N, ⌃P, ⌃D, ⌃H, ⌃K, ⌃Y, ⌃T and ⌃O.
+- `emacs`: these, and `C-w`, `M-w`, `C-SPC`, `C-g`, `C-v`, `M-v`, `C-/`, `M-f`, `M-b`, `M-d`, `M-DEL`, `M-y`, `M-t`,
+  `M-u`, `M-l`, `M-c`, `M-<`, `M->`, `M-{` and `M-}`. What is killed in a row is yanked together.
+- `vim`: in fields with several lines, which start in normal mode. There are insert, replace, visual and visual line
+  mode, counts, operators (`d c y > < gu gU g~`) with motions and text objects (`iw`, `a"`, `i(`, `ip` …), `f t ; ,`,
+  `/ ? n N * #`, `%`, `r`, `J`, `p`, `u`, `^R` and `.`. A corner says which mode it is. What is yanked is on the
+  clipboard as well, but what is deleted isn't. `p` puts what was copied elsewhere, if that was later. ⌘C and so on,
+  or Ctrl+C with `pc`, are what they are everywhere.
 
 An app can draw its own text instead. The compositor helps with what depends on the
 layout: `?text-hit` says which character is at a point (`client-x`, `client-y`),

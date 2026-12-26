@@ -621,7 +621,8 @@ impl State {
         let target = method.active_for.clone();
         let caret = prop(props, "caret").map(str::to_owned).or(target);
         if let Some(caret) = caret {
-            self.ask_about("measure", id, &caret, &[]);
+            let index = prop(props, "caret-index").map(|i| Prop::val("index", i));
+            self.ask_about("measure", id, &caret, &Vec::from_iter(index));
         }
         self.show_candidates(id);
     }

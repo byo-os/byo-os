@@ -1,17 +1,21 @@
 //! A text field, and what it looks like.
 //!
-//! The text is split wherever a selection or caret begins or ends, into parts that
-//! are laid out in a row.
+//! What is between two line breaks is a `text` of its own. Carets and so on are marks in it, which the
+//! compositor draws where they belong. See its `TEXT.md`.
 
-use std::collections::{BTreeSet, HashSet, VecDeque};
+use std::collections::{HashMap, HashSet, VecDeque};
 use std::io::{self, Write};
+use std::ops::Range;
+use std::time::Instant;
 
 use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::events::EventSubscriptionSet;
 use byo::protocol::{EventKind, Prop};
 
-use crate::edit::{Composition, Editor, SpanKind};
+use crate::edit::{Editor, SpanKind};
+use crate::verb::{Habit, Keys};
+use crate::vim::Vim;
 use crate::{flag, prop};
 
 /// Carets and selections of the seats in a field. The first is the usual one.
@@ -26,21 +30,44 @@ const COLORS: [(&str, &str); 5] = [
 /// How many values an app may be behind with echoing.
 const MAX_ECHOES: usize = 256;
 
-const TEXT: &str = "text-sm text-fg";
+const TEXT: &str = "text-sm text-fg leading-[1.4]";
 
-/// A part of the line, from left to right.
-#[derive(Debug, PartialEq, Eq)]
-enum Part {
-    Text {
-        /// Where it is in the content. `None` for what isn't part of it.
-        start: Option<usize>,
-        text: String,
-        class: String,
-    },
-    Caret {
-        id: String,
-        color: &'static str,
-    },
+/// All of the text is saved whenever it changes, so there is an end to that.
+const MAX_SAVED: usize = 1 << 20;
+
+/// How high a line is, in pixels
+const LINE: usize = 20;
+
+/// A `text`: what is between two line breaks, and unfinished text in that
+#[derive(Debug, Clone, PartialEq, Eq)]
+struct Paragraph {
+    /// It keeps this while others come and go around it.
+    number: u64,
+    /// Where it starts in the content, and how long it is
+    start: usize,
+    len: usize,
+    /// Unfinished text in it: after which character of the content, and how many it has
+    composed: Vec<(usize, usize)>,
+    content: String,
+    marks: String,
+    spans: String,
+    class: &'static str,
+}
+
+/// What a seat is doing in the field, besides where it is
+#[derive(Default)]
+pub struct Person {
+    /// Where the caret wants to be in lines when it goes up and down
+    pub goal: Option<f32>,
+    /// Moving selects, as after C-Space in Emacs.
+    pub is_marking: bool,
+    /// What was yanked just now, and which one that is of those that were killed
+    pub yanked: Option<(Range<usize>, usize)>,
+    /// Something was killed just now, so what follows belongs to it.
+    pub is_killing: bool,
+    pub vim: Vim,
+    /// When a word was selected with the pointer. Another click then is for the line.
+    pub clicked: Option<Instant>,
 }
 
 pub struct Field {
@@ -64,10 +91,12 @@ pub struct Field {
     echoes: VecDeque<String>,
     /// Seats in the order they came, which decides on colors.
     seats: Vec<String>,
-    /// Positions of the texts that are shown, by index.
-    starts: Vec<Option<usize>>,
-    /// IDs of the parts that are shown.
-    shown: Vec<(&'static str, String)>,
+    /// What is shown
+    paragraphs: Vec<Paragraph>,
+    next: u64,
+    has_status: bool,
+    pub people: HashMap<String, Person>,
+    keys: Keys,
 }
 
 /// IDs of all parts are in the namespace of the daemon, so they have to say which
@@ -82,7 +111,7 @@ pub fn id_prefix(id: &str) -> String {
 impl Field {
     pub fn new(id: &str, props: &[Prop]) -> Self {
         let text = prop(props, "value").or(prop(props, "default-value"));
-        let editor = Editor::new(text.unwrap_or_default());
+        let editor = Editor::new(text.unwrap_or_default(), flag(props, "multiline"));
         Self {
             prefix: id_prefix(id),
             committed: editor.text().to_owned(),
@@ -96,14 +125,18 @@ impl Field {
             saved: Vec::new(),
             echoes: VecDeque::new(),
             seats: Vec::new(),
-            starts: Vec::new(),
-            shown: Vec::new(),
+            paragraphs: Vec::new(),
+            next: 0,
+            has_status: false,
+            people: HashMap::new(),
+            keys: Keys::default(),
         }
     }
 
     /// What a field was like before a crash, from its [`Self::unsaved`].
     pub fn restored(id: &str, saved: &[Prop]) -> Self {
         let mut field = Self::new(id, &[]);
+        field.editor.is_multiline = flag(saved, "multiline");
         field
             .editor
             .set_text(prop(saved, "text").unwrap_or_default());
@@ -129,10 +162,14 @@ impl Field {
     }
 
     /// Props with all that the app doesn't know, if they have changed. Passwords aren't
-    /// saved.
+    /// saved. What was saved has to go if there are none, as the text is too long by now.
     pub fn unsaved(&mut self, id: &str) -> Option<&[Prop]> {
         if !self.touched || self.is_secret() {
             return None;
+        }
+        if self.editor.text().len() > MAX_SAVED {
+            let had_some = !std::mem::take(&mut self.saved).is_empty();
+            return had_some.then_some(&[]);
         }
         let seats = self.seats.iter().filter_map(|name| {
             let seat = self.editor.seats.get(name)?;
@@ -145,6 +182,7 @@ impl Field {
             Prop::val("seats", seats.collect::<Vec<_>>().join(", ")),
         ];
         props.extend(self.value.as_deref().map(|v| Prop::val("value", v)));
+        props.extend(self.editor.is_multiline.then(|| Prop::flag("multiline")));
         (props != self.saved).then(|| {
             self.saved = props;
             &self.saved[..]
@@ -163,6 +201,7 @@ impl Field {
 
     pub fn set_props(&mut self, props: &[Prop]) {
         self.props = props.to_vec();
+        self.editor.is_multiline = flag(props, "multiline");
         self.events = EventSubscriptionSet::parse(prop(props, "events").unwrap_or("input, change"));
         let value = prop(props, "value").map(str::to_owned);
         if value == self.value {
@@ -197,7 +236,42 @@ impl Field {
         prop(&self.props, "purpose") == Some("password")
     }
 
+    pub fn has_flag(&self, name: &str) -> bool {
+        flag(&self.props, name)
+    }
+
+    pub fn set_keys(&mut self, keys: Keys) {
+        if keys != self.keys {
+            for (seat, person) in &mut self.people {
+                person.vim.reset(&mut self.editor, seat);
+            }
+            self.keys = keys;
+        }
+    }
+
+    pub fn has_vim(&self) -> bool {
+        self.keys.habit == Habit::Vim && self.editor.is_multiline && !self.is_secret()
+    }
+
+    pub fn person(&mut self, seat: &str) -> &mut Person {
+        self.people.entry(seat.to_owned()).or_default()
+    }
+
+    /// The pointer or a message has moved the caret of a seat.
+    pub fn moved(&mut self, seat: &str) {
+        let has_vim = self.has_vim();
+        let person = self.people.entry(seat.to_owned()).or_default();
+        person.goal = None;
+        person.is_marking = false;
+        person.yanked = None;
+        person.is_killing = false;
+        if has_vim {
+            person.vim.sync(&mut self.editor, seat);
+        }
+    }
+
     pub fn focus(&mut self, seat: &str) {
+        self.people.entry(seat.to_owned()).or_default();
         self.touched = true;
         self.editor.seat(seat);
         if !self.has(seat) {
@@ -217,26 +291,53 @@ impl Field {
     }
 
     pub fn blur(&mut self, seat: &str) {
+        if let Some(mut person) = self.people.remove(seat) {
+            person.vim.reset(&mut self.editor, seat);
+        }
         self.editor.seats.remove(seat);
         self.dragging.remove(seat);
         self.seats.retain(|s| s != seat);
     }
 
-    pub fn caret_id(&self, seat: &str) -> String {
-        // Not split at the last dash like those of other parts, but nobody asks.
-        format!("{}-caret_{}", self.prefix, seat.replace(':', "_"))
+    fn text_id(&self, number: u64) -> String {
+        format!("{}-t{number}", self.prefix)
+    }
+
+    /// The `text` that a position is in, and the character in that
+    pub fn place_of(&self, position: usize) -> Option<(String, usize)> {
+        let is_before = |p: &&Paragraph| p.start <= position;
+        let paragraph = self.paragraphs.iter().rev().find(is_before)?;
+        let end = position.min(paragraph.start + paragraph.len);
+        let text = self.editor.text().get(paragraph.start..end)?;
+        let index = text.chars().count();
+        let before = paragraph.composed.iter().filter(|(at, _)| *at < index);
+        let composed: usize = before.map(|(_, len)| len).sum();
+        Some((self.text_id(paragraph.number), index + composed))
+    }
+
+    /// Where the caret of a seat is, in the same way. It can be in unfinished text.
+    pub fn caret_of(&self, seat: &str) -> Option<(String, usize)> {
+        let selection = self.editor.seats.get(seat)?;
+        let (id, index) = self.place_of(selection.head)?;
+        let inside = selection.composition.as_ref().map_or(0, |c| c.cursor);
+        Some((id, index + inside))
     }
 
     /// Where in the content the character `index` of a part is.
     pub fn position(&self, part: &str, index: usize) -> Option<usize> {
         let (_, name) = part.rsplit_once('-')?;
-        let start = (*self
-            .starts
-            .get(name.strip_prefix('t')?.parse::<usize>().ok()?)?)?;
-        Some(
-            self.editor
-                .after(start.min(self.editor.text().len()), index),
-        )
+        let number = name.strip_prefix('t')?.parse().ok()?;
+        let paragraph = self.paragraphs.iter().find(|p| p.number == number)?;
+        let mut before = 0;
+        for (at, len) in &paragraph.composed {
+            if index > at + before {
+                before += (index - at - before).min(*len);
+            }
+        }
+        let end = paragraph.start + paragraph.len;
+        let end = end.min(self.editor.text().len());
+        let start = paragraph.start.min(end);
+        Some(self.editor.after(start, index - before).min(end))
     }
 
     /// What is shown for a piece of text.
@@ -244,7 +345,11 @@ impl Field {
         if self.is_secret() {
             return "•".repeat(text.chars().count());
         }
-        // Spaces at the end of a part would have no width.
+        if self.editor.is_multiline {
+            // There is no font with tabs. This is about as wide.
+            return text.replace('\t', "\u{2003}");
+        }
+        // Lines don't end at these.
         text.replace(' ', "\u{a0}")
     }
 
@@ -267,7 +372,8 @@ impl Field {
             .into()
     }
 
-    fn parts(&self) -> Vec<Part> {
+    /// Everything as it should be shown, without numbers
+    fn wanted(&self) -> Vec<Paragraph> {
         let text = self.editor.text();
         let seats: Vec<_> = self
             .seats
@@ -275,84 +381,156 @@ impl Field {
             .filter_map(|s| Some((s, self.editor.seats.get(s)?)))
             .zip(COLORS.iter().cycle())
             .collect();
-        let mut splits = BTreeSet::from([0, text.len()]);
-        splits.extend(seats.iter().flat_map(|((_, s), _)| [s.anchor, s.head]));
-
-        let mut parts = Vec::new();
-        let mut composing = false;
-        let splits: Vec<usize> = splits.into_iter().collect();
-        for (i, split) in splits.iter().enumerate() {
-            for ((seat, selection), (color, _)) in &seats {
-                if selection.head != *split {
+        let mut all = Vec::new();
+        let mut start = 0;
+        for line in text.split('\n') {
+            let end = start + line.len();
+            let count = |to: usize| text[start..to].chars().count();
+            let mut content = self.shown_text(line);
+            let mut marks: Vec<String> = Vec::new();
+            let mut spans: Vec<String> = Vec::new();
+            // Unfinished text, from left to right
+            let mut composing: Vec<_> = seats
+                .iter()
+                .filter(|((_, s), _)| (start..=end).contains(&s.head))
+                .filter_map(|((_, s), _)| Some((count(s.head), s.composition.as_ref()?)))
+                .collect();
+            composing.sort_by_key(|(at, _)| *at);
+            let mut composed: Vec<(usize, usize)> = Vec::new();
+            for (at, composition) in composing {
+                let before: usize = composed.iter().map(|(_, len)| len).sum();
+                let at_byte = content.char_indices().nth(at + before);
+                let at_byte = at_byte.map_or(content.len(), |(i, _)| i);
+                let new = composition.text.replace(' ', "\u{a0}");
+                content.insert_str(at_byte, &new);
+                let len = new.chars().count();
+                compose(composition, at + before, len, &mut marks, &mut spans);
+                composed.push((at, len));
+            }
+            // Where a character of the content is shown, after what is composed there or not
+            let shift = |index: usize, is_after: bool| {
+                let is_there = |at: usize| at < index || (is_after && at == index);
+                let before = composed.iter().filter(|(at, _)| is_there(*at));
+                index + before.map(|(_, len)| len).sum::<usize>()
+            };
+            for ((seat, selection), (caret, back)) in &seats {
+                let range = selection.range();
+                if range.start < range.end && range.start <= end && range.end > start {
+                    let from = shift(count(range.start.max(start)), true);
+                    let to = shift(count(range.end.min(end)), false);
+                    // One sees that empty lines are selected as well.
+                    let to = if line.is_empty() { from + 1 } else { to };
+                    marks.push(format!("{from}-{to} {back}"));
+                }
+                let person = self.people.get(*seat).filter(|_| self.has_vim());
+                let block = person.and_then(|p| p.vim.block(&self.editor, seat));
+                let at = block.unwrap_or(selection.head);
+                if !(start..=end).contains(&at) {
                     continue;
                 }
-                let caret = Part::Caret {
-                    id: self.caret_id(seat),
-                    color,
-                };
-                match &selection.composition {
-                    Some(composition) => {
-                        composing = true;
-                        compose(composition, caret, &mut parts);
+                let inside = selection.composition.as_ref().map_or(0, |c| c.cursor);
+                let index = shift(count(at), false) + inside;
+                marks.push(match block {
+                    Some(_) if line.is_empty() || at < end => {
+                        format!("{index}-{} {caret}/50 rounded-sm", index + 1)
                     }
-                    None => parts.push(caret),
-                }
+                    Some(_) => format!("{index} w-[8px] {caret}/50"),
+                    None => format!("{index} {caret}"),
+                });
             }
-            let Some(end) = splits.get(i + 1) else { break };
-            let selected = seats.iter().find(|((_, s), _)| {
-                let range = s.range();
-                range.start <= *split && *end <= range.end
+            all.push(Paragraph {
+                number: 0,
+                start,
+                len: line.len(),
+                composed,
+                content,
+                marks: marks.join(", "),
+                spans: spans.join(", "),
+                class: "",
             });
-            parts.push(Part::Text {
-                start: Some(*split),
-                text: self.shown_text(&text[*split..*end]),
-                class: selected.map_or(String::new(), |(_, (_, color))| (*color).to_owned()),
-            });
+            start = end + 1;
         }
-        if text.is_empty() && !composing {
-            parts.push(Part::Text {
-                start: Some(0),
-                text: prop(&self.props, "placeholder").unwrap_or_default().into(),
-                class: "opacity-50".into(),
-            });
+        if let [only] = &mut all[..]
+            && only.content.is_empty()
+        {
+            let placeholder = prop(&self.props, "placeholder").unwrap_or_default();
+            placeholder.clone_into(&mut only.content);
+            only.class = "text-fg-faint";
         }
-        parts
+        for paragraph in &mut all {
+            // It would have no height otherwise.
+            if paragraph.content.is_empty() {
+                paragraph.content.push(' ');
+            }
+        }
+        all
     }
 
-    fn line<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
-        let parts = self.parts();
+    /// Show the paragraphs, those that are new, or have changed. With `is_new`, that is all of them.
+    fn lines<W: Write>(&mut self, em: &mut Emitter<W>, is_new: bool) -> io::Result<()> {
         // Parts don't know what is around them, which can tell the language.
         let lang = self.lang();
-        self.starts.clear();
-        self.shown.clear();
-        for part in parts {
-            match part {
-                Part::Text { start, text, class } => {
-                    let i = self.starts.len();
-                    self.starts.push(start);
-                    let around = format!("{}-s{i}", self.prefix);
-                    let id = format!("{}-t{i}", self.prefix);
-                    let class = format!("shrink-0 {class}");
-                    byo_write!(em,
-                        +view {around.as_str()} class={class} {
-                            +text {id.as_str()} content={text} lang={lang.as_str()} class={TEXT}
-                        }
-                    )?;
-                    self.shown.push(("view", around));
-                }
-                // It takes no space, so that the text doesn't move with it.
-                Part::Caret { id, color } => {
-                    let bar = format!("{id}-bar");
-                    let class = format!("absolute top-0 left-[-1px] w-[2px] h-5 {color}");
-                    byo_write!(em,
-                        +view {id.as_str()} class="relative shrink-0 w-0 h-5" {
-                            +view {bar.as_str()} class={class}
-                        }
-                    )?;
-                    self.shown.push(("view", id));
-                }
+        let mut wanted = self.wanted();
+        let old = std::mem::take(&mut self.paragraphs);
+        // What is the same at the start and at the end stays what it is.
+        let is_same = |(a, b): &(&Paragraph, &Paragraph)| a.content == b.content;
+        let least = old.len().min(wanted.len());
+        let first = old.iter().zip(&wanted).take_while(is_same).count();
+        let last = old.iter().rev().zip(wanted.iter().rev());
+        let last = last.take(least - first).take_while(is_same).count();
+        let (old_end, new_end) = (old.len() - last, wanted.len() - last);
+        for (i, paragraph) in wanted.iter_mut().enumerate() {
+            let known = match i {
+                i if i >= new_end => old.get(old_end + i - new_end),
+                i if i < old_end => old.get(i),
+                _ => None,
+            };
+            paragraph.number = known.map_or(u64::MAX, |p| p.number);
+            if known.is_none() {
+                paragraph.number = self.next;
+                self.next += 1;
             }
         }
+        let is_known = |number: u64| !is_new && old.iter().any(|p| p.number == number);
+        for paragraph in &old {
+            if !wanted.iter().any(|p| p.number == paragraph.number) {
+                em.destroy("text", &self.text_id(paragraph.number))?;
+            }
+        }
+        let shape = match self.editor.is_multiline {
+            true => "break-words w-full",
+            false => "whitespace-nowrap shrink-0",
+        };
+        for (i, paragraph) in wanted.iter().enumerate() {
+            let id = self.text_id(paragraph.number);
+            let known = old.iter().find(|p| p.number == paragraph.number);
+            let known = known.filter(|_| !is_new);
+            let looks =
+                |p: &Paragraph| (p.content.clone(), p.marks.clone(), p.spans.clone(), p.class);
+            if known.is_some_and(|k| looks(k) == looks(paragraph)) {
+                // Something new goes next to it.
+                let next = wanted.get(i + 1).is_some_and(|n| !is_known(n.number));
+                let before = i > 0 && !is_known(wanted[i - 1].number);
+                if next || before {
+                    em.patch("text", &id, &[] as &[Prop])?;
+                }
+                continue;
+            }
+            let class = format!("{shape} {TEXT} {}", paragraph.class);
+            let mut props = vec![
+                Prop::val("content", paragraph.content.as_str()),
+                Prop::val("class", class),
+            ];
+            let more = [
+                ("lang", &lang),
+                ("marks", &paragraph.marks),
+                ("spans", &paragraph.spans),
+            ];
+            let more = more.into_iter().filter(|(_, v)| !v.is_empty());
+            props.extend(more.map(|(k, v)| Prop::val(k, v.as_str())));
+            em.upsert("text", &id, &props)?;
+        }
+        self.paragraphs = wanted;
         Ok(())
     }
 
@@ -362,14 +540,82 @@ impl Field {
             false => "border-accent",
         };
         let opacity = if self.is_disabled() { "opacity-50" } else { "" };
+        let class = prop(&self.props, "class").unwrap_or_default();
+        let variant = prop(&self.props, "variant");
+        if self.editor.is_multiline {
+            // For one that is all that there is in a window, or a part of it
+            return match variant {
+                Some("plain") => {
+                    format!(
+                        "relative flex-col w-full h-full min-h-0 overflow-clip {opacity} {class}"
+                    )
+                }
+                _ => format!(
+                    "relative flex-col shrink-0 w-full overflow-clip rounded-control border bg-field \
+                     {border} {opacity} {class}"
+                ),
+            };
+        }
         // One that takes the place of a name while someone changes it
-        if prop(&self.props, "variant") == Some("inline") {
+        if variant == Some("inline") {
             return format!(
-                "flex items-center w-full h-6 px-1 rounded-check border-2 border-accent bg-raised {opacity}"
+                "flex items-center w-full h-6 px-1 rounded-check border-2 border-accent bg-raised \
+                 {opacity} {class}"
             );
         }
         format!(
-            "flex items-center w-full h-control px-field rounded-control border bg-field {border} {opacity}"
+            "flex items-center w-full h-control px-field rounded-control border bg-field {border} \
+             {opacity} {class}"
+        )
+    }
+
+    /// How high it is, unless its class says so
+    fn height(&self) -> Option<Prop> {
+        let is_plain = prop(&self.props, "variant") == Some("plain");
+        if !self.editor.is_multiline || is_plain {
+            return None;
+        }
+        let rows = prop(&self.props, "rows").and_then(|r| r.parse::<usize>().ok());
+        let height = (rows.unwrap_or(4).clamp(1, 200) * LINE + 14).to_string();
+        // It grows with what is in it.
+        let name = if self.has_flag("grow") {
+            "min-height"
+        } else {
+            "height"
+        };
+        Some(Prop::val(name, height))
+    }
+
+    fn line_class(&self) -> &'static str {
+        let is_plain = prop(&self.props, "variant") == Some("plain");
+        match self.editor.is_multiline {
+            false => "flex items-center w-full h-full overflow-x-scroll",
+            true if is_plain => "flex-col flex-1 min-h-0 w-full px-4 py-3 overflow-y-scroll",
+            // As high as what is in it
+            true if self.has_flag("grow") => {
+                "flex-col shrink min-h-0 w-full px-field py-1.5 overflow-y-scroll"
+            }
+            true => "flex-col flex-1 min-h-0 w-full px-field py-1.5 overflow-y-scroll",
+        }
+    }
+
+    /// What Vim waits for, in a corner
+    fn status<W: Write>(&mut self, em: &mut Emitter<W>) -> io::Result<()> {
+        let id = format!("{}-status", self.prefix);
+        let person = self.seats.first().and_then(|s| self.people.get(s));
+        let status = person.filter(|_| self.has_vim()).map(|p| p.vim.status());
+        let Some(status) = status else {
+            if std::mem::take(&mut self.has_status) {
+                em.destroy("view", &id)?;
+            }
+            return Ok(());
+        };
+        self.has_status = true;
+        let text = format!("{id}-text");
+        byo_write!(em,
+            +view {id.as_str()} class="absolute right-2 bottom-1.5 px-1.5 py-0.5 rounded-md bg-raised border border-line-faint pointer-events-none" {
+                +text {text.as_str()} content={status.as_str()} class="text-xs text-fg-muted"
+            }
         )
     }
 
@@ -390,6 +636,7 @@ impl Field {
             &root,
             &[
                 Some(Prop::val("class", class)),
+                self.height(),
                 enabled.then(|| Prop::flag("focusable")),
                 self.autofocus(),
                 enabled.then(|| {
@@ -405,15 +652,9 @@ impl Field {
             .flatten()
             .collect::<Vec<_>>(),
             |em| {
-                em.upsert_with(
-                    "view",
-                    &line,
-                    &[Prop::val(
-                        "class",
-                        "flex items-center w-full h-full overflow-x-scroll",
-                    )],
-                    |em| self.line(em),
-                )
+                let class = [Prop::val("class", self.line_class())];
+                em.upsert_with("view", &line, &class, |em| self.lines(em, true))?;
+                self.status(em)
             },
         )
     }
@@ -424,52 +665,46 @@ impl Field {
             format!("{}-root", self.prefix),
             format!("{}-line", self.prefix),
         );
-        let old = std::mem::take(&mut self.shown);
         self.returning.clear();
         let autofocus = self.autofocus().unwrap_or(Prop::remove("autofocus"));
         let class = Prop::val("class", self.root_class());
-        em.patch("view", &root, &[class, autofocus])?;
-        em.patch_with("view", &line, &[] as &[Prop], |em| self.line(em))?;
-        for (kind, id) in old {
-            if !self.shown.iter().any(|(_, i)| *i == id) {
-                em.destroy(kind, &id)?;
-            }
-        }
-        Ok(())
+        em.patch_with("view", &root, &[class, autofocus], |em| self.status(em))?;
+        em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false))
     }
 }
 
-fn span_class(kind: SpanKind) -> &'static str {
+fn mark_class(kind: SpanKind) -> &'static str {
     match kind {
         SpanKind::Raw => "border-b border-fg-muted",
         SpanKind::Converted => "border-b border-fg",
         SpanKind::Active => "border-b-2 border-accent bg-accent/30",
         SpanKind::Dead => "border-b border-amber-400 bg-amber-500/40",
-        SpanKind::Suggestion => "opacity-50",
+        SpanKind::Suggestion => "",
     }
 }
 
-/// Show unfinished text in the styles of its parts, with the caret in it.
-fn compose(composition: &Composition, caret: Part, parts: &mut Vec<Part>) {
-    let chars: Vec<char> = composition.text.chars().collect();
-    let ends = composition.spans.iter().flat_map(|(r, _)| [r.start, r.end]);
-    let mut splits = BTreeSet::from([0, chars.len(), composition.cursor]);
-    splits.extend(ends.map(|end| end.min(chars.len())));
-    let splits: Vec<usize> = splits.into_iter().collect();
-    let mut caret = Some(caret);
-    for (i, split) in splits.iter().enumerate() {
-        if *split == composition.cursor {
-            parts.extend(caret.take());
+/// Unfinished text that starts at a character, in the styles of its parts
+fn compose(
+    composition: &crate::edit::Composition,
+    at: usize,
+    len: usize,
+    marks: &mut Vec<String>,
+    spans: &mut Vec<String>,
+) {
+    let mut from = 0;
+    while from < len {
+        let mut all = composition.spans.iter();
+        let here = all.find(|(range, _)| range.contains(&from));
+        let kind = here.map_or(SpanKind::Raw, |(_, kind)| *kind);
+        // Up to where something else starts
+        let ends = composition.spans.iter().flat_map(|(r, _)| [r.start, r.end]);
+        let end = ends.filter(|e| *e > from).min().unwrap_or(len).min(len);
+        let range = format!("{}-{}", at + from, at + end);
+        if kind == SpanKind::Suggestion {
+            spans.push(format!("{range} text-fg-faint"));
+        } else {
+            marks.push(format!("{range} {}", mark_class(kind)));
         }
-        if let Some(end) = splits.get(i + 1) {
-            let text: String = chars[*split..*end].iter().collect();
-            let mut spans = composition.spans.iter();
-            let kind = spans.find(|(range, _)| range.contains(split));
-            parts.push(Part::Text {
-                start: None,
-                text: text.replace(' ', "\u{a0}"),
-                class: span_class(kind.map_or(SpanKind::Raw, |(_, kind)| *kind)).into(),
-            });
-        }
+        from = end;
     }
 }

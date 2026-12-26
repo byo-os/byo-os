@@ -1,15 +1,17 @@
 //! BYO/OS Text Daemon
 //!
-//! Claims `text-field`: a line of text that people can edit. It knows how editing
+//! Claims `text-field`: text that people can edit. It knows how editing
 //! works, and the compositor where the glyphs are. Each seat has its own caret,
 //! selection and history, even in the same field. See `INPUT.md`.
 
 mod edit;
 mod field;
 mod verb;
+mod vim;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
+use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::memory;
@@ -19,9 +21,10 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, Response
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 
-use crate::edit::{Composition, parse_spans};
+use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, id_prefix};
-use crate::verb::Verb;
+use crate::verb::{Keys, Verb};
+use crate::vim::{Copied, Input, Register};
 
 /// Why the compositor was asked for the character at a point.
 struct Hit {
@@ -32,6 +35,51 @@ struct Hit {
     /// What was dropped there.
     drag: Option<String>,
 }
+
+/// A verb that waits for the compositor to say where the caret goes.
+struct Going {
+    /// ID of the field.
+    field: String,
+    seat: String,
+    verb: Verb,
+    /// The key that it is for. The next one only comes once this is answered.
+    key: Option<u64>,
+}
+
+/// What a seat has killed, yanked and so on, in any field
+#[derive(Default)]
+struct Pocket {
+    /// The last one comes last.
+    killed: Vec<String>,
+    /// What Vim has deleted or yanked
+    register: Option<Register>,
+    /// Something was copied since then.
+    has_copied: bool,
+}
+
+/// What became of an event
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Handled {
+    Yes,
+    No,
+    /// It is answered once the compositor has said something.
+    Later,
+}
+
+impl From<bool> for Handled {
+    fn from(is_handled: bool) -> Self {
+        match is_handled {
+            true => Self::Yes,
+            false => Self::No,
+        }
+    }
+}
+
+/// How many killed texts are kept
+const MAX_KILLED: usize = 60;
+
+/// Two clicks within this time after selecting a word are for more.
+const CLICK: Duration = Duration::from_millis(500);
 
 /// Someone who waits for text.
 struct Pasting {
@@ -47,6 +95,8 @@ enum HitKind {
     Move,
     Extend,
     Word,
+    /// All up to the line breaks
+    Paragraph,
     /// Paste what was selected last there.
     Paste,
     /// Insert what was dropped.
@@ -89,6 +139,9 @@ struct Daemon {
     copies: u64,
     /// Next sequence number of each kind of event.
     sequences: HashMap<&'static str, u64>,
+    going: HashMap<u64, Going>,
+    pockets: HashMap<String, Pocket>,
+    keys: Keys,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -108,6 +161,11 @@ fn flag(props: &[Prop], name: &str) -> bool {
 
 fn number(props: &[Prop], name: &str) -> Option<usize> {
     prop(props, name)?.parse().ok()
+}
+
+/// Whether it is for something that programs do, and not for typing.
+fn is_shortcut(props: &[Prop]) -> bool {
+    ["mod-ctrl", "mod-meta"].iter().any(|m| flag(props, m))
 }
 
 impl Handler for Daemon {
@@ -143,6 +201,9 @@ impl Daemon {
             pasting: HashMap::new(),
             copies: 0,
             sequences: HashMap::new(),
+            going: HashMap::new(),
+            pockets: HashMap::new(),
+            keys: Keys::default(),
         }
     }
 
@@ -154,6 +215,12 @@ impl Daemon {
                     self.saved.insert(id.to_owned(), props);
                 }
                 Ok(())
+            }
+            Command::Upsert { kind, props, .. } if kind == "key-bindings" => {
+                self.set_keys(Keys::from_props(&props))
+            }
+            Command::Destroy { kind, .. } if kind == "key-bindings" => {
+                self.set_keys(Keys::default())
             }
             // Someone has copied something elsewhere.
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
@@ -205,22 +272,17 @@ impl Daemon {
             } => {
                 let field = self.field_of(&id);
                 let handled = match field {
-                    Some(field) => self.event(&kind, &field, &props)?,
-                    None => false,
+                    Some(field) => self.event(&kind, &field, &props, seq)?,
+                    None => Handled::No,
                 };
-                // Move with the pointer until the button is up.
-                let capture = handled && kind == EventKind::PointerDown;
-                // Text can only be copied here.
-                let copy = handled && kind == EventKind::DragOver;
-                let handled = if handled { "true" } else { "false" };
-                Emitter::new(&mut self.out).frame(|em| {
-                    let kind = kind.as_str();
-                    byo_write!(em,
-                        !ack {kind} {seq} handled={handled}
-                            if capture { capture=true } if copy { action=copy }
-                    )
-                })
+                self.acknowledge(&kind, seq, handled)
             }
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } if kind == "text-move" => self.arrive(seq, &props),
             Command::Response {
                 kind: ResponseKind::Other(kind),
                 seq,
@@ -262,6 +324,7 @@ impl Daemon {
                 };
                 let old = field.editor.text().to_owned();
                 field.editor.insert(&seat, text, 0, 0);
+                field.moved(&seat);
                 self.update(&id, &seat, false)?;
                 self.report(&id, &seat, old, false)
             }
@@ -301,6 +364,38 @@ impl Daemon {
         }
     }
 
+    fn acknowledge(&mut self, kind: &EventKind, seq: u64, handled: Handled) -> io::Result<()> {
+        // Move with the pointer until the button is up.
+        let capture = handled == Handled::Yes && *kind == EventKind::PointerDown;
+        // Text can only be copied here.
+        let copy = handled == Handled::Yes && *kind == EventKind::DragOver;
+        let handled = match handled {
+            Handled::Yes => "true",
+            Handled::No => "false",
+            Handled::Later => return Ok(()),
+        };
+        Emitter::new(&mut self.out).frame(|em| {
+            let kind = kind.as_str();
+            byo_write!(em,
+                !ack {kind} {seq} handled={handled}
+                    if capture { capture=true } if copy { action=copy }
+            )
+        })
+    }
+
+    fn set_keys(&mut self, keys: Keys) -> io::Result<()> {
+        if keys == self.keys {
+            return Ok(());
+        }
+        self.keys = keys;
+        let fields = self.fields.values_mut();
+        for field in fields {
+            field.set_keys(keys);
+            Emitter::new(&mut self.out).frame(|em| field.update(em))?;
+        }
+        Ok(())
+    }
+
     /// The field that a part belongs to.
     fn field_of(&self, part: &str) -> Option<String> {
         let part = part.split_once(':').map_or(part, |(_, id)| id);
@@ -318,6 +413,7 @@ impl Daemon {
                     None => Field::new(id, props),
                 });
         field.set_props(props);
+        field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))
     }
 
@@ -328,8 +424,9 @@ impl Daemon {
         let (Some(field), Some(seat)) = (field, prop(props, "seat")) else {
             return em.frame(|em| byo_write!(em, .text-context {seq} error="not-found"));
         };
-        let caret = format!("{}:{}", self.client, field.caret_id(seat));
         let range = field.editor.seat(seat).range();
+        let (caret, index) = field.caret_of(seat).unwrap_or_default();
+        let (caret, index) = (format!("{}:{caret}", self.client), index.to_string());
         let (text, secret) = (field.editor.text(), field.is_secret());
         let part = |range| if secret { "" } else { &text[range] };
         let (before, after) = (part(0..range.start), part(range.end..text.len()));
@@ -337,15 +434,20 @@ impl Daemon {
         em.frame(|em| {
             byo_write!(em,
                 .text-context {seq} before={before} selected={selected} after={after}
-                    caret={caret.as_str()}
+                    caret={caret.as_str()} caret-index={index.as_str()}
             )
         })
     }
 
-    /// Returns whether it was handled.
-    fn event(&mut self, kind: &EventKind, id: &str, props: &[Prop]) -> io::Result<bool> {
+    fn event(
+        &mut self,
+        kind: &EventKind,
+        id: &str,
+        props: &[Prop],
+        seq: u64,
+    ) -> io::Result<Handled> {
         let (Some(field), Some(seat)) = (self.fields.get_mut(id), prop(props, "seat")) else {
-            return Ok(false);
+            return Ok(Handled::No);
         };
         let old = field.editor.text().to_owned();
         let mut commit = false;
@@ -360,7 +462,22 @@ impl Daemon {
                 let text = prop(props, "text").unwrap_or_default();
                 let around = |name| number(props, name).unwrap_or(0);
                 let (before, after) = (around("delete-before"), around("delete-after"));
-                field.editor.insert(seat, text, before, after);
+                let replaced = match field.has_vim() {
+                    true => {
+                        let vim = &mut field.person(seat).vim;
+                        vim.typed(text);
+                        let vim = std::mem::take(vim);
+                        let replaced = vim.replaces(&field.editor, seat, text);
+                        field.person(seat).vim = vim;
+                        replaced
+                    }
+                    false => 0,
+                };
+                field.editor.insert(seat, text, before, after + replaced);
+                let is_inserting = field.person(seat).vim.is_inserting();
+                if !(field.has_vim() && is_inserting) {
+                    field.moved(seat);
+                }
             }
             EventKind::Composition => {
                 let text = prop(props, "text").unwrap_or_default().to_owned();
@@ -373,11 +490,12 @@ impl Daemon {
                 });
             }
             EventKind::KeyDown => {
-                let verb = Verb::from_key(props);
-                handled = verb.is_some();
-                if let Some(verb) = verb {
-                    self.perform(verb, id, seat)?;
+                let result = self.key(id, seat, props, Some(seq))?;
+                if result == Handled::Later {
+                    // `arrive` does the rest.
+                    return Ok(result);
                 }
+                handled = result == Handled::Yes;
                 commit = !handled && prop(props, "key") == Some("Enter");
             }
             EventKind::PointerDown => {
@@ -385,56 +503,61 @@ impl Daemon {
                     Some("0") => {}
                     Some("1") if self.has_primary => {
                         self.ask_for_hit(id, seat, HitKind::Paste, props)?;
-                        return Ok(true);
+                        return Ok(Handled::Yes);
                     }
-                    _ => return Ok(false),
+                    _ => return Ok(Handled::No),
                 }
-                field.dragging.insert(seat.to_owned());
+                let clicked = field.person(seat).clicked.take();
                 let kind = match flag(props, "mod-shift") {
+                    _ if clicked.is_some_and(|c| c.elapsed() < CLICK) => HitKind::Paragraph,
                     true => HitKind::Extend,
                     false => HitKind::Move,
                 };
+                if kind != HitKind::Paragraph {
+                    field.dragging.insert(seat.to_owned());
+                }
                 self.ask_for_hit(id, seat, kind, props)?;
-                return Ok(true);
+                return Ok(Handled::Yes);
             }
             EventKind::PointerMove => {
                 let is_asking = self.hits.values().any(|h| h.field == id && h.seat == seat);
                 if field.dragging.contains(seat) && !is_asking {
                     self.ask_for_hit(id, seat, HitKind::Extend, props)?;
                 }
-                return Ok(true);
+                return Ok(Handled::Yes);
             }
             EventKind::PointerUp | EventKind::LostPointerCapture => {
                 if field.dragging.remove(seat) {
                     self.offer_selection(id, seat)?;
                 }
-                return Ok(true);
+                return Ok(Handled::Yes);
             }
             EventKind::DragOver => {
                 let kinds = prop(props, "types").unwrap_or_default().split(',');
                 let kinds: Vec<_> = kinds.map(|k| k.trim().to_owned()).collect();
                 let actions = prop(props, "actions").unwrap_or_default();
                 let can_copy = actions.split(',').any(|a| a.trim() == "copy");
-                return Ok(can_copy && mime::choose(&kinds, TEXT).is_some());
+                return Ok((can_copy && mime::choose(&kinds, TEXT).is_some()).into());
             }
             EventKind::Drop => {
                 self.ask_for_hit(id, seat, HitKind::Drop, props)?;
                 let root = format!("{}-root", id_prefix(id));
                 Emitter::new(&mut self.out)
                     .frame(|em| em.message("focus", &root, &[Prop::val("seat", seat)]))?;
-                return Ok(true);
+                return Ok(Handled::Yes);
             }
             EventKind::DblClick => {
+                field.person(seat).clicked = Some(Instant::now());
                 self.ask_for_hit(id, seat, HitKind::Word, props)?;
-                return Ok(true);
+                return Ok(Handled::Yes);
             }
-            _ => return Ok(false),
+            _ => return Ok(Handled::No),
         }
         if handled {
             self.update(id, seat, kind == &EventKind::Blur)?;
         }
         self.report(id, seat, old, commit)?;
-        Ok(handled)
+        Ok(handled.into())
     }
 
     /// A verb that someone has sent for a field, or for the part that has the focus.
@@ -454,35 +577,298 @@ impl Daemon {
             return Ok(());
         };
         let old = field.editor.text().to_owned();
-        self.perform(verb, &id, &seat)?;
+        if self.perform(verb, &id, &seat, None)? == Handled::Later {
+            return Ok(());
+        }
+        if let Some(field) = self.fields.get_mut(&id).filter(|f| f.has_vim()) {
+            field.moved(&seat);
+        }
         self.update(&id, &seat, false)?;
         self.report(&id, &seat, old, false)
     }
 
-    fn perform(&mut self, verb: Verb, id: &str, seat: &str) -> io::Result<()> {
+    /// A key in a field. `seq` is that of the event, if there is one.
+    fn key(
+        &mut self,
+        id: &str,
+        seat: &str,
+        props: &[Prop],
+        seq: Option<u64>,
+    ) -> io::Result<Handled> {
         let field = self.fields.get_mut(id).expect("it was looked up");
-        let clipboard = self.clipboards.get(&(seat.to_owned(), false));
-        if verb == Verb::Paste
-            && let Some(Clipboard {
-                id: from,
-                text: None,
-            }) = clipboard
-        {
-            let from = from.clone();
-            return self.ask_for_text(id, seat, &from, false);
+        let is_multiline = field.editor.is_multiline;
+        if field.has_vim() {
+            let handled = self.vim_key(id, seat, props)?;
+            let field = self.fields.get_mut(id).expect("it was looked up");
+            if handled || !field.person(seat).vim.is_inserting() && !is_shortcut(props) {
+                return Ok(handled.into());
+            }
         }
-        let text = clipboard.and_then(|c| c.text.as_deref());
-        let secret = field.is_secret();
-        let copied = verb.perform(&mut field.editor, seat, text.unwrap_or_default(), secret);
-        let Some(copied) = copied else {
-            return Ok(());
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let key = prop(props, "key").unwrap_or_default();
+        let has_mod = ["mod-ctrl", "mod-meta", "mod-alt", "mod-shift"]
+            .iter()
+            .any(|m| flag(props, m));
+        if key == "Enter" && is_multiline && field.has_flag("submit") && !has_mod {
+            return Ok(Handled::No);
+        }
+        let verb = match key {
+            "Tab" if is_multiline && field.has_flag("tabs") && !has_mod => Some(Verb::Insert("\t")),
+            // To stop selecting. Then it is for others.
+            "Escape" if field.person(seat).is_marking => Some(Verb::Mark(false)),
+            _ => Verb::from_key(props, self.keys, is_multiline),
         };
+        match verb {
+            Some(verb) => self.perform(verb, id, seat, seq),
+            None => Ok(Handled::No),
+        }
+    }
+
+    /// Returns whether Vim has done something with it.
+    fn vim_key(&mut self, id: &str, seat: &str, props: &[Prop]) -> io::Result<bool> {
+        let clipboard = self.clipboards.get(&(seat.to_owned(), false));
+        let pocket = self.pockets.entry(seat.to_owned()).or_default();
+        let copied = match clipboard.filter(|_| pocket.has_copied) {
+            None => Copied::Nothing,
+            Some(Clipboard { text: None, .. }) => Copied::Elsewhere,
+            Some(Clipboard { text: Some(t), .. }) => Copied::Text(t.clone()),
+        };
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        // The two are borrowed at once.
+        let mut vim = std::mem::take(&mut field.person(seat).vim);
+        let old = pocket.register.clone();
+        let register = &mut pocket.register;
+        let outcome = vim.key(&mut field.editor, seat, props, register, &copied);
+        if pocket.register != old {
+            pocket.has_copied = false;
+        }
+        if !outcome.replay.is_empty() {
+            vim.set_replaying(true);
+        }
+        field.person(seat).vim = vim;
+        for input in &outcome.replay {
+            match input {
+                Input::Key(props) => {
+                    self.key(id, seat, props, None)?;
+                }
+                Input::Text(text) => {
+                    let field = self.fields.get_mut(id).expect("it was looked up");
+                    let mut vim = std::mem::take(&mut field.person(seat).vim);
+                    vim.typed(text);
+                    let after = vim.replaces(&field.editor, seat, text);
+                    field.person(seat).vim = vim;
+                    field.editor.insert(seat, text, 0, after);
+                }
+            }
+        }
+        if !outcome.replay.is_empty() {
+            let field = self.fields.get_mut(id).expect("it was looked up");
+            field.person(seat).vim.set_replaying(false);
+        }
+        if let Some(copied) = outcome.copied {
+            self.copy(seat, copied)?;
+            self.pockets.entry(seat.to_owned()).or_default().has_copied = false;
+        }
+        if outcome.paste
+            && let Some(from) = self.clipboards.get(&(seat.to_owned(), false))
+        {
+            let from = from.id.clone();
+            self.ask_for_text(id, seat, &from, false)?;
+        }
+        Ok(outcome.is_handled)
+    }
+
+    /// Offer something to others.
+    fn copy(&mut self, seat: &str, text: String) -> io::Result<()> {
         self.copies += 1;
         let clipboard = Clipboard {
             id: format!("copy{}", self.copies),
-            text: Some(copied),
+            text: Some(text),
         };
         self.set_clipboard((seat.to_owned(), false), clipboard)
+    }
+
+    /// Do it, or ask the compositor first. `seq` is that of the key that it is for.
+    fn perform(
+        &mut self,
+        verb: Verb,
+        id: &str,
+        seat: &str,
+        seq: Option<u64>,
+    ) -> io::Result<Handled> {
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let person = field.person(seat);
+        let verb = match verb {
+            Verb::Move { by, forwards, .. } if person.is_marking => Verb::Move {
+                by,
+                forwards,
+                extend: true,
+            },
+            verb => verb,
+        };
+        if !field.editor.is_multiline {
+            return self.perform_at(verb, id, seat, None);
+        }
+        let range = field.editor.seat(seat).range();
+        let Some((by, forwards)) = verb.needs_layout() else {
+            return self.perform_at(verb, id, seat, None);
+        };
+        let from = match verb {
+            // It goes on from the side where one is going.
+            Verb::Move { extend: false, .. } if by != Step::Line && !range.is_empty() => {
+                if forwards { range.end } else { range.start }
+            }
+            Verb::Move { .. } => field.editor.seat(seat).head,
+            // The selection is all that goes.
+            _ if !range.is_empty() => return self.perform_at(verb, id, seat, None),
+            _ => field.editor.seat(seat).head,
+        };
+        let Some((text, index)) = field.place_of(from) else {
+            return self.perform_at(verb, id, seat, None);
+        };
+        let going = Going {
+            field: id.to_owned(),
+            seat: seat.to_owned(),
+            verb,
+            key: seq,
+        };
+        // Only the target would be qualified by itself.
+        let text = format!("{}:{text}", self.client);
+        let goal = field.person(seat).goal.map(|x| x.to_string());
+        let goal = goal.filter(|_| by != Step::Line);
+        let seq = self.next_hit;
+        self.next_hit += 1;
+        self.going.insert(seq, going);
+        let line = format!("{}-line", id_prefix(id));
+        let by = match by {
+            Step::Page => "page",
+            Step::Line => "edge",
+            _ => "line",
+        };
+        let to = if forwards { "forward" } else { "backward" };
+        Emitter::new(&mut self.out).frame(|em| {
+            byo_write!(em,
+                ?text-move {seq} {line.as_str()} text={text.as_str()} index={index.to_string()}
+                    by={by} to={to} if let Some(x) = &goal { x={x.as_str()} }
+            )
+        })?;
+        Ok(Handled::Later)
+    }
+
+    /// The compositor has said where the caret goes.
+    fn arrive(&mut self, seq: u64, props: &[Prop]) -> io::Result<()> {
+        let Some(going) = self.going.remove(&seq) else {
+            return Ok(());
+        };
+        let (id, seat, verb) = (going.field, going.seat, going.verb);
+        if let Some(field) = self.fields.get_mut(&id).filter(|f| f.has(&seat)) {
+            let index = number(props, "index").unwrap_or(0);
+            let place = prop(props, "target").and_then(|t| field.position(t, index));
+            let is_vertical = verb.needs_layout().is_some_and(|(by, _)| by != Step::Line);
+            // As on a Mac, going up in the first line leads to its start.
+            let place = match verb.needs_layout() {
+                Some((_, forwards)) if is_vertical && flag(props, "end") => Some(if forwards {
+                    field.editor.text().len()
+                } else {
+                    0
+                }),
+                _ => place,
+            };
+            let old = field.editor.text().to_owned();
+            self.perform_at(verb, &id, &seat, place)?;
+            let field = self.fields.get_mut(&id).expect("it is still there");
+            let goal = prop(props, "x").and_then(|x| x.parse().ok());
+            field.person(&seat).goal = goal.filter(|_| is_vertical && !flag(props, "end"));
+            self.update(&id, &seat, false)?;
+            self.report(&id, &seat, old, false)?;
+        }
+        match going.key {
+            Some(seq) => self.acknowledge(&EventKind::KeyDown, seq, Handled::Yes),
+            None => Ok(()),
+        }
+    }
+
+    /// `place` is where to go, if the compositor has been asked.
+    fn perform_at(
+        &mut self,
+        verb: Verb,
+        id: &str,
+        seat: &str,
+        place: Option<usize>,
+    ) -> io::Result<Handled> {
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let person = field.person(seat);
+        person.goal = None;
+        let was_killing = std::mem::take(&mut person.is_killing);
+        let yanked = person.yanked.take();
+        if !matches!(verb, Verb::Move { .. }) {
+            person.is_marking = verb == Verb::Mark(true);
+        }
+        match verb {
+            Verb::Mark(_) => {
+                let head = field.editor.seat(seat).head;
+                field.editor.put_caret(seat, head, false);
+                return Ok(Handled::Yes);
+            }
+            Verb::Yank | Verb::YankOther => {
+                self.yank(id, seat, yanked.filter(|_| verb == Verb::YankOther));
+                return Ok(Handled::Yes);
+            }
+            _ => {}
+        }
+        let clipboard = self.clipboards.get(&(seat.to_owned(), false));
+        if verb == Verb::Paste {
+            match clipboard {
+                Some(Clipboard { text: Some(t), .. }) => field.editor.insert(seat, t, 0, 0),
+                Some(Clipboard { id: from, .. }) => {
+                    let from = from.clone();
+                    self.ask_for_text(id, seat, &from, false)?;
+                }
+                None => {}
+            }
+            return Ok(Handled::Yes);
+        }
+        let secret = field.is_secret();
+        let taken = verb.perform(&mut field.editor, seat, place, secret);
+        if let Some((text, is_after)) = taken.killed {
+            field.person(seat).is_killing = true;
+            let killed = &mut self.pockets.entry(seat.to_owned()).or_default().killed;
+            match killed.last_mut().filter(|_| was_killing) {
+                Some(last) if is_after => last.push_str(&text),
+                Some(last) => last.insert_str(0, &text),
+                None => {
+                    if killed.len() == MAX_KILLED {
+                        killed.remove(0);
+                    }
+                    killed.push(text);
+                }
+            }
+        }
+        if let Some(copied) = taken.copied {
+            self.copy(seat, copied)?;
+        }
+        Ok(Handled::Yes)
+    }
+
+    /// Insert what was killed last, or in place of what was `yanked`, what was killed before that.
+    fn yank(&mut self, id: &str, seat: &str, yanked: Option<(std::ops::Range<usize>, usize)>) {
+        let killed = self.pockets.get(seat).map_or(&[][..], |p| &p.killed);
+        let field = self.fields.get_mut(id).expect("it was looked up");
+        let which = match &yanked {
+            Some((_, last)) => (last + killed.len() - 1) % killed.len().max(1),
+            None => killed.len().wrapping_sub(1),
+        };
+        let Some(text) = killed.get(which) else {
+            return;
+        };
+        if let Some((range, _)) = yanked {
+            field.editor.put_caret(seat, range.start, false);
+            field.editor.put_caret(seat, range.end, true);
+        }
+        let start = field.editor.seat(seat).range().start;
+        field.editor.insert(seat, text, 0, 0);
+        let end = field.editor.seat(seat).head;
+        field.person(seat).yanked = Some((start..end, which));
     }
 
     /// Paste what someone else has copied, once it is there.
@@ -542,6 +928,9 @@ impl Daemon {
     /// Only who was the last to copy something offers it to others.
     fn set_clipboard(&mut self, key: (String, bool), new: Clipboard) -> io::Result<()> {
         let is_primary = key.1;
+        if !is_primary {
+            self.pockets.entry(key.0.clone()).or_default().has_copied = true;
+        }
         let offer = new.text.is_some().then(|| (new.id.clone(), key.0.clone()));
         let old = self.clipboards.insert(key, new);
         let old = old.filter(|c| c.text.is_some());
@@ -570,7 +959,10 @@ impl Daemon {
         let Some(props) = field.unsaved(id) else {
             return Ok(());
         };
-        Emitter::new(&mut self.out).frame(|em| em.upsert("state", &state, props))
+        Emitter::new(&mut self.out).frame(|em| match props {
+            [] => em.destroy("state", &state),
+            _ => em.upsert("state", &state, props),
+        })
     }
 
     /// Show the new state of a field, and where the seat is in it.
@@ -578,13 +970,14 @@ impl Daemon {
         let Some(field) = self.fields.get_mut(id) else {
             return Ok(());
         };
-        let caret = field.caret_id(seat);
         Emitter::new(&mut self.out).frame(|em| {
             field.update(em)?;
-            if has_left {
-                return Ok(());
+            match field.caret_of(seat).filter(|_| !has_left) {
+                Some((id, index)) => {
+                    em.message("reveal", &id, &[Prop::val("index", index.to_string())])
+                }
+                None => Ok(()),
             }
-            em.message("reveal", &caret, &[] as &[Prop])
         })?;
         self.save(id)?;
         match has_left {
@@ -664,10 +1057,12 @@ impl Daemon {
         let seat = &hit.seat;
         match hit.kind {
             HitKind::Word => field.editor.select_word(seat, position),
+            HitKind::Paragraph => field.editor.select_paragraph(seat, position),
             kind => field
                 .editor
                 .put_caret(seat, position, kind == HitKind::Extend),
         }
+        field.moved(seat);
         match hit.kind {
             HitKind::Paste => self.paste_selection(&hit.field, seat),
             HitKind::Drop => match &hit.drag {
@@ -688,7 +1083,7 @@ fn main() {
         .frame(|em| {
             byo_write!(em,
                 #claim text-field
-                #observe clipboard
+                #observe clipboard,key-bindings
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
             for name in verb::NAMES {

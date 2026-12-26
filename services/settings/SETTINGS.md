@@ -77,7 +77,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | Domain       | Object                        | Keys                                       |
 |--------------|-------------------------------|--------------------------------------------|
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
-| `keys`       | `key-bindings settings:keys`  | `style`, see below                         |
+| `keys`       | `key-bindings settings:keys`  | `style`, see below, and `text-editing`     |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
@@ -107,3 +107,6 @@ Programs for BYO/OS get the keys as they are, with `mod-meta`, and should treat 
 works, too.
 
 Menus say `shortcut="Ctrl+Shift+N"`, as always. Whoever draws them shows ⇧⌘N.
+
+`text-editing` is `standard`, `emacs` or `vim`. See
+[`INPUT.md`](../../system/compositor/INPUT.md#which-keys).

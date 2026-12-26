@@ -34,7 +34,8 @@ class Candidates:
         if response.kind == "text-context":
             # Some apps don't say where the caret is. Then show it at the bottom of them.
             self.at_caret = bool(response["caret"])
-            send(f"?measure {response.seq} {response['caret'] or self.target}")
+            index = f" index={response['caret-index']}" if response["caret-index"] else ""
+            send(f"?measure {response.seq} {response['caret'] or self.target}{index}")
         elif response.kind == "measure" and response["x"]:
             bottom = float(response["y"]) + float(response["height"])
             below = 8 if self.at_caret else -56

@@ -102,17 +102,24 @@ fn clicks_and_drags_select() {
     has(&out, "?text-hit 1");
     // One question at a time
     has_not(&t.event("pointermove", "client-x=21"), "?text-hit");
-    // It has been split at the caret by now.
-    let out = t.send(".text-hit 1 target=text:app_-f-t1 index=2");
-    has(&out, "+text app_-f-t1 content=ne");
+    let out = t.send(".text-hit 1 target=text:app_-f-t0 index=3");
+    has(&out, "marks=\"1-3 bg-");
     t.event("pointerup", "button=0");
     has_not(&t.event("pointermove", "client-x=30"), "?text-hit");
     t.event("textinput", "text=X");
     assert_eq!(t.text(), "oX two");
     t.event("dblclick", "client-x=50");
-    t.send(".text-hit 2 target=text:app_-f-t1 index=2");
+    t.send(".text-hit 2 target=text:app_-f-t0 index=5");
+    // Once more, for all of it
+    t.event("pointerdown", "button=0 client-x=50");
+    t.send(".text-hit 3 target=text:app_-f-t0 index=5");
     t.event("keydown", "key=Backspace");
-    assert_eq!(t.text(), "oX ");
+    assert_eq!(t.text(), "");
+    t.event("textinput", "text=\"a b\"");
+    t.event("dblclick", "client-x=50");
+    t.send(".text-hit 4 target=text:app_-f-t0 index=2");
+    t.event("keydown", "key=Backspace");
+    assert_eq!(t.text(), "a ");
 }
 
 #[test]
@@ -124,18 +131,16 @@ fn compositions_are_not_content() {
         "text=xyz cursor=1 spans=\"1-9 active, 7 oops, 3-1 dead\"",
     );
     has_not(&out, "!input");
-    for (part, text) in [("t0", "a"), ("t1", "x"), ("t2", "yz"), ("t3", "b")] {
-        has(&out, &format!("+text app_-f-{part} content={text}"));
-    }
-    has(&out, "border-fg-muted");
-    has(&out, "border-accent");
+    has(&out, "+text app_-f-t0 content=axyzb");
+    has(&out, "1-2 border-b border-fg-muted");
+    has(&out, "2-4 border-b-2 border-accent");
     has_not(&out, "border-amber-400");
-    let caret = out.find("+view app_-f-caret_c_s").unwrap();
-    assert!(out.find("content=x").unwrap() < caret && caret < out.find("content=yz").unwrap());
+    has(&out, "2 bg-fg\"");
+    has(&out, ".reveal app_-f-t0 index=2");
     assert_eq!(t.text(), "ab");
     let out = t.event("textinput", "text=Q delete-before=1");
     has(&out, "value=Qb");
-    has(&out, "-view app_-f-s3");
+    has(&out, "content=Qb");
 }
 
 #[test]
@@ -147,7 +152,7 @@ fn context_for_input_methods() {
         &out,
         ".text-context 7 before=\"one \" selected=two after=\"\"",
     );
-    has(&out, "caret=text:app_-f-caret_c_s");
+    has(&out, "caret=text:app_-f-t0 caret-index=4");
     // Passwords stay secret.
     let mut t = Test::new("default-value=hunter2 purpose=password");
     let out = t.send(&format!("?text-context 7 {ROOT} seat=c:s"));
@@ -162,11 +167,9 @@ fn everyone_has_a_caret() {
     t.send(&format!("!focus 1 {ROOT} seat=d:s"));
     t.send(&format!("!keydown 0 {ROOT} key=Home seat=d:s"));
     let out = t.event("textinput", "text=d");
-    has(&out, "app_-f-caret_c_s");
-    has(&out, "app_-f-caret_d_s");
-    has(&out, "bg-pink-400");
+    has(&out, "marks=\"4 bg-fg, 0 bg-pink-400\"");
     let out = t.send(&format!("!blur 0 {ROOT} seat=d:s"));
-    has(&out, "-view app_-f-caret_d_s");
+    has(&out, "marks=\"4 bg-fg\"");
     has(&out, "border-accent");
     has(&t.event("blur", ""), "border-line");
 }
@@ -195,7 +198,7 @@ fn verbs_do_what_keys_do() {
     // Nobody is there, or knows what that is.
     for message in [
         ".delete app:f seat=d:s",
-        ".delete app:f by=paragraph",
+        ".delete app:f by=oops",
         ".delete app:other",
     ] {
         assert_eq!(t.send(message), "");
@@ -218,7 +221,7 @@ fn fields_survive_a_crash() {
     // Whoever was there gets the focus again, and only then is there a caret.
     has(&out, "autofocus=c:s");
     has(&out, "content=abc\u{a0}d ");
-    has_not(&out, "-caret");
+    has_not(&out, "marks");
     t.event("focus", "");
     t.event("textinput", "text=x");
     assert_eq!(t.text(), "abc x");
@@ -336,4 +339,136 @@ fn text_can_be_dropped() {
     let out = t.send(".paste 3 error=failed");
     has(&out, ".dropped x:d");
     has_not(&out, "action");
+}
+
+const LINES: &str = "multiline default-value=\"one\\ntwo\\nthree\"";
+
+#[test]
+fn paragraphs_keep_their_ids() {
+    let mut t = Test::new(LINES);
+    t.event("keydown", "key=Home mod-ctrl");
+    let out = t.event("keydown", "key=End");
+    // The end of a line depends on where it wraps.
+    has(
+        &out,
+        "?text-move 0 app_-f-line text=text:app_-f-t0 index=0 by=edge to=forward",
+    );
+    has_not(&out, "!ack");
+    let out = t.send(".text-move 0 target=text:app_-f-t0 index=3");
+    has(&out, "marks=\"3 bg-fg\"");
+    has(&out, "!ack keydown 0 handled=true");
+    let out = t.event("keydown", "key=Enter");
+    assert_eq!(t.text(), "one\n\ntwo\nthree");
+    has(&out, "+text app_-f-t3 content=\" \"");
+    has_not(&out, "content=two");
+    has_not(&out, "-text");
+    let out = t.event("keydown", "key=Delete");
+    assert_eq!(t.text(), "one\ntwo\nthree");
+    assert_eq!(out.matches("-text app").count(), 1);
+}
+
+#[test]
+fn up_and_down() {
+    let mut t = Test::new(LINES);
+    let out = t.event("keydown", "key=ArrowUp");
+    has(&out, "text=text:app_-f-t2 index=5 by=line to=backward");
+    t.send(".text-move 0 target=text:app_-f-t1 index=3 x=40");
+    // It wants to be where it was.
+    let out = t.event("keydown", "key=ArrowUp mod-shift");
+    has(&out, "text=text:app_-f-t1 index=3 by=line to=backward x=40");
+    t.send(".text-move 1 target=text:app_-f-t0 index=3 x=40");
+    t.event("textinput", "text=\"!\"");
+    assert_eq!(t.text(), "one!\nthree");
+    // Up from the first line, one gets to the start.
+    t.event("keydown", "key=ArrowUp");
+    t.send(".text-move 2 target=text:app_-f-t0 index=4 end");
+    t.event("textinput", "text=x");
+    assert_eq!(t.text(), "xone!\nthree");
+    // With one line, they are for the app.
+    let mut t = Test::new("");
+    has(&t.event("keydown", "key=ArrowUp"), "handled=false");
+}
+
+#[test]
+fn enter_can_submit() {
+    let mut t = Test::new("multiline submit");
+    t.event("textinput", "text=a");
+    let out = t.event("keydown", "key=Enter");
+    has(&out, "!change 0 app:f value=a seat=c:s entered");
+    t.event("keydown", "key=Enter mod-shift");
+    assert_eq!(t.text(), "a\n");
+}
+
+#[test]
+fn emacs_keys() {
+    let mut t = Test::new("multiline default-value=\"one two\\nthree\"");
+    t.send("+key-bindings settings:keys style=pc text-editing=emacs");
+    t.event("keydown", "key=< mod-alt mod-shift");
+    // Killing goes on where it was, and takes the line break along.
+    t.event("keydown", "key=d mod-alt");
+    t.event("keydown", "key=k mod-ctrl");
+    t.event("keydown", "key=k mod-ctrl");
+    assert_eq!(t.text(), "three");
+    t.event("keydown", "key=e mod-ctrl");
+    t.event("keydown", "key=Backspace mod-alt");
+    t.event("keydown", "key=y mod-ctrl");
+    assert_eq!(t.text(), "three");
+    t.event("keydown", "key=y mod-alt");
+    assert_eq!(t.text(), "one two\n");
+    // Select from a mark on, and take that.
+    t.event("keydown", "key=\" \" mod-ctrl");
+    t.event("keydown", "key=b mod-alt");
+    t.event("keydown", "key=w mod-ctrl");
+    assert_eq!(t.text(), "one ");
+}
+
+#[test]
+fn a_mac_has_some_of_them() {
+    let mut t = Test::new("default-value=\"one two\"");
+    t.send("+key-bindings settings:keys style=mac");
+    t.event("keydown", "key=a mod-ctrl");
+    t.event("keydown", "key=k mod-ctrl");
+    assert_eq!(t.text(), "");
+    t.event("keydown", "key=y mod-ctrl");
+    assert_eq!(t.text(), "one two");
+}
+
+#[test]
+fn vim_keys() {
+    let mut t = Test::new(LINES);
+    let out = t.send("+key-bindings settings:keys style=mac text-editing=vim");
+    has(&out, "content=Normal");
+    let key = |t: &mut Test, key: &str| t.event("keydown", &format!("key={key} text={key}"));
+    key(&mut t, "g");
+    has(&key(&mut t, "g"), "marks=\"0-1 bg-fg/50 rounded-sm\"");
+    // Letters aren't typed.
+    has(&key(&mut t, "d"), "handled=true");
+    key(&mut t, "d");
+    assert_eq!(t.text(), "two\nthree");
+    has(&key(&mut t, "A"), "content=Insert");
+    has(&key(&mut t, "x"), "handled=false");
+    t.event("textinput", "text=x");
+    t.event("keydown", "key=Escape");
+    key(&mut t, "j");
+    key(&mut t, "\".\"");
+    assert_eq!(t.text(), "twox\nthreex");
+    // What was yanked can be pasted elsewhere, and the other way around.
+    key(&mut t, "y");
+    has(&key(&mut t, "y"), "+clipboard copy1");
+    has(
+        &t.send("?paste 0 text:copy1 type=text/plain"),
+        "text=\"threex\\n\"",
+    );
+    t.send("+clipboard x:c seat=c:s types=text/plain");
+    has(&key(&mut t, "p"), "?paste 0 x:c");
+    t.send(".paste 0 text=\"!\"");
+    assert_eq!(t.text(), "twox\nthreex!");
+    // ⌘Z is what it is everywhere.
+    t.event("keydown", "key=z mod-meta");
+    assert_eq!(t.text(), "twox\nthreex");
+    has(&t.event("blur", ""), "-view app_-f-status");
+    // One line is too small for that.
+    let mut t = Test::new("");
+    t.send("+key-bindings settings:keys text-editing=vim");
+    has(&t.event("keydown", "key=d"), "handled=false");
 }

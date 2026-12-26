@@ -78,12 +78,30 @@ impl Selection {
     }
 }
 
+/// How far to go
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Step {
     Character,
     Word,
+    /// To the start or end of what is in one line on the screen. Only the compositor knows where those
+    /// are if the text can wrap.
+    Line,
+    /// Up or down
+    Row,
+    Page,
+    /// To the start or end of what is between two line breaks
+    Paragraph,
+    /// The same, but on to the next one from there
+    Block,
     /// To the start or end of everything.
     All,
+}
+
+impl Step {
+    /// Whether it depends on where lines wrap
+    pub fn needs_layout(self) -> bool {
+        matches!(self, Self::Line | Self::Row | Self::Page)
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -106,22 +124,40 @@ struct Edit {
     id: u64,
     /// The one that it has reverted.
     reverts: Option<u64>,
+    /// Those with the same number are undone together.
+    group: Option<u64>,
 }
 
 #[derive(Debug, Default)]
 pub struct Editor {
     text: String,
+    /// It can have line breaks.
+    pub is_multiline: bool,
+    /// The number of what seats are doing at the moment, if all of that is to be undone together
+    groups: BTreeMap<String, u64>,
     pub seats: BTreeMap<String, Selection>,
     history: Vec<Edit>,
     next_id: u64,
 }
 
 impl Editor {
-    pub fn new(text: &str) -> Self {
+    pub fn new(text: &str, is_multiline: bool) -> Self {
         Self {
-            text: one_line(text),
+            text: clean(text, is_multiline),
+            is_multiline,
             ..Self::default()
         }
+    }
+
+    /// What a seat does until [`Self::end_group`] is undone together.
+    pub fn begin_group(&mut self, seat: &str) {
+        let id = self.next_id;
+        self.next_id += 1;
+        self.groups.entry(seat.to_owned()).or_insert(id);
+    }
+
+    pub fn end_group(&mut self, seat: &str) {
+        self.groups.remove(seat);
     }
 
     pub fn text(&self) -> &str {
@@ -130,7 +166,7 @@ impl Editor {
 
     /// Replace everything, on behalf of the app.
     pub fn set_text(&mut self, text: &str) {
-        self.text = one_line(text);
+        self.text = clean(text, self.is_multiline);
         self.history.clear();
         let Self { text, seats, .. } = self;
         for selection in seats.values_mut() {
@@ -172,12 +208,29 @@ impl Editor {
 
     // -- moving ---------------------------------------------------------------
 
-    fn step(&self, from: usize, step: Step, forwards: bool) -> usize {
+    /// Where the paragraph that a position is in starts and ends
+    pub fn paragraph(&self, at: usize) -> Range<usize> {
+        let start = self.text[..at].rfind('\n').map_or(0, |i| i + 1);
+        let end = self.text[at..]
+            .find('\n')
+            .map_or(self.text.len(), |i| at + i);
+        start..end
+    }
+
+    pub fn step(&self, from: usize, step: Step, forwards: bool) -> usize {
         let text = &self.text;
+        let paragraph = self.paragraph(from);
         let mut cursor = GraphemeCursor::new(from, text.len(), true);
         match (step, forwards) {
             (Step::All, true) => text.len(),
             (Step::All, false) => 0,
+            (Step::Line | Step::Paragraph | Step::Row | Step::Page, true) => paragraph.end,
+            (Step::Line | Step::Paragraph | Step::Row | Step::Page, false) => paragraph.start,
+            (Step::Block, true) if paragraph.end > from => paragraph.end,
+            (Step::Block, true) if from == text.len() => from,
+            (Step::Block, true) => self.paragraph(from + 1).end,
+            (Step::Block, false) if paragraph.start < from => paragraph.start,
+            (Step::Block, false) => self.paragraph(from.saturating_sub(1)).start,
             (Step::Character, true) => cursor
                 .next_boundary(text, 0)
                 .ok()
@@ -221,6 +274,13 @@ impl Editor {
         self.put_caret(seat, self.text.len(), true);
     }
 
+    /// Select all between two line breaks, and the second.
+    pub fn select_paragraph(&mut self, seat: &str, position: usize) {
+        let range = self.paragraph(position);
+        self.put_caret(seat, range.start, false);
+        self.put_caret(seat, (range.end + 1).min(self.text.len()), true);
+    }
+
     /// Select the word at a position, or what is between words.
     pub fn select_word(&mut self, seat: &str, position: usize) {
         let mut words = self.text.split_word_bound_indices();
@@ -254,7 +314,7 @@ impl Editor {
         }
     }
 
-    fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
+    pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
         if range.is_empty() && inserted.is_empty() {
             return;
         }
@@ -268,8 +328,10 @@ impl Editor {
                 edit.reverted = true;
             }
         }
+        let group = self.groups.get(seat).copied();
         // Undo words, not letters.
         if let Some(last) = self.history.last_mut()
+            && last.group == group
             && last.seat == seat
             && last.kind == Kind::Do
             && !last.reverted
@@ -290,6 +352,7 @@ impl Editor {
             reverted: false,
             id: 0,
             reverts: None,
+            group,
         });
     }
 
@@ -307,10 +370,12 @@ impl Editor {
         self.seat(seat).composition = None;
         let range = self.seat(seat).range();
         let range = self.before(range.start, before)..self.after(range.end, after);
-        self.edit(seat, range, &one_line(text));
+        let text = clean(text, self.is_multiline);
+        self.edit(seat, range, &text);
     }
 
     /// Delete the selection, or else one step.
+    #[cfg(test)]
     pub fn delete(&mut self, seat: &str, step: Step, forwards: bool) {
         let selection = self.seat(seat).clone();
         let mut range = selection.range();
@@ -322,20 +387,31 @@ impl Editor {
     }
 
     pub fn undo(&mut self, seat: &str) {
-        self.revert(seat, Kind::Do);
+        self.revert_group(seat, Kind::Do);
     }
 
     pub fn redo(&mut self, seat: &str) {
-        self.revert(seat, Kind::Undo);
+        self.revert_group(seat, Kind::Undo);
+    }
+
+    fn last_group(&self, seat: &str, kind: Kind) -> Option<u64> {
+        let mut edits = self.history.iter().rev();
+        let last = edits.find(|e| e.seat == seat && e.kind == kind && !e.reverted);
+        last?.group
+    }
+
+    fn revert_group(&mut self, seat: &str, kind: Kind) {
+        let group = self.last_group(seat, kind);
+        while self.revert(seat, kind) && group.is_some() && self.last_group(seat, kind) == group {}
     }
 
     /// Revert the seat's last edit of a kind. Those of others stay, unless they have
-    /// changed the same text, in which case this does nothing.
-    fn revert(&mut self, seat: &str, kind: Kind) {
+    /// changed the same text, in which case this does nothing. Returns whether it did.
+    fn revert(&mut self, seat: &str, kind: Kind) -> bool {
         let mut edits = self.history.iter().enumerate().rev();
         let last = edits.find(|(_, e)| e.seat == seat && e.kind == kind && !e.reverted);
         let Some((index, edit)) = last else {
-            return;
+            return false;
         };
         let edit = edit.clone();
 
@@ -355,7 +431,7 @@ impl Editor {
         }
         let range = at..at + edit.inserted.len();
         if self.text.get(range.clone()) != Some(edit.inserted.as_str()) {
-            return;
+            return false;
         }
         self.replace(range, &edit.removed);
         self.put_caret(seat, at + edit.removed.len(), false);
@@ -371,6 +447,7 @@ impl Editor {
             reverts: Some(edit.id),
             ..edit
         });
+        true
     }
 }
 
@@ -387,9 +464,14 @@ fn boundary(text: &str, index: usize) -> usize {
     }
 }
 
-/// There is only one line so far.
-fn one_line(text: &str) -> String {
-    text.replace("\r\n", " ").replace(char::is_control, " ")
+/// Without what one can't see. Fields with one line have no line breaks.
+fn clean(text: &str, is_multiline: bool) -> String {
+    let text = text.replace("\r\n", "\n");
+    if !is_multiline {
+        return text.replace(char::is_control, " ");
+    }
+    let text = text.replace('\r', "\n");
+    text.replace(|c: char| c.is_control() && !matches!(c, '\n' | '\t'), " ")
 }
 
 #[cfg(test)]
@@ -397,7 +479,7 @@ mod tests {
     use super::*;
 
     fn editor(text: &str) -> Editor {
-        let mut editor = Editor::new(text);
+        let mut editor = Editor::new(text, false);
         editor.seat("a");
         editor
     }
@@ -495,6 +577,47 @@ mod tests {
         assert_eq!(e.text(), "zero one two!");
     }
 
+    #[test]
+    fn paragraphs() {
+        let mut e = Editor::new("one\r\n\n\tthree\u{7}", true);
+        assert_eq!(e.text(), "one\n\n\tthree ");
+        e.put_caret("a", 1, false);
+        let mut go = |step, forwards| {
+            e.move_caret("a", step, forwards, false);
+            head(&e, "a")
+        };
+        assert_eq!(go(Step::Paragraph, true), 3);
+        assert_eq!(go(Step::Paragraph, true), 3);
+        assert_eq!(go(Step::Block, true), 4);
+        assert_eq!(go(Step::Block, true), 12);
+        assert_eq!(go(Step::Block, true), 12);
+        assert_eq!(go(Step::Block, false), 5);
+        assert_eq!(go(Step::Block, false), 4);
+        assert_eq!(go(Step::Block, false), 0);
+        assert_eq!(go(Step::Block, false), 0);
+        e.select_paragraph("a", 1);
+        assert_eq!(e.seats["a"].range(), 0..4);
+    }
+
+    #[test]
+    fn groups_are_undone_together() {
+        let mut e = editor("");
+        e.insert("a", "x", 0, 0);
+        e.begin_group("a");
+        e.insert("a", "one ", 0, 0);
+        e.insert("a", " two", 0, 0);
+        e.delete("a", Step::Character, false);
+        e.end_group("a");
+        assert_eq!(e.text(), "xone  tw");
+        e.undo("a");
+        assert_eq!(e.text(), "x");
+        e.redo("a");
+        assert_eq!(e.text(), "xone  tw");
+        e.undo("a");
+        e.undo("a");
+        assert_eq!(e.text(), "");
+    }
+
     /// Whatever happens, positions stay valid and nothing panics.
     #[test]
     fn random_edits() {
@@ -515,11 +638,17 @@ mod tests {
             "🇧",
             "🇷",
         ];
-        let steps = [Step::Character, Step::Word, Step::All];
-        let mut e = editor("");
+        let steps = [
+            Step::Character,
+            Step::Word,
+            Step::All,
+            Step::Block,
+            Step::Line,
+        ];
+        let mut e = Editor::new("", true);
         for _ in 0..20_000 {
             let seat = ["a", "b", "c"][random(3)];
-            let (step, yes, extend) = (steps[random(3)], random(2) == 0, random(2) == 0);
+            let (step, yes, extend) = (steps[random(5)], random(2) == 0, random(2) == 0);
             match random(9) {
                 0..4 => e.insert(
                     seat,

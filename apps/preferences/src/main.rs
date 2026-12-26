@@ -543,6 +543,22 @@ impl App {
                 ];
                 page.put("select", "key-style", &props);
             });
+            line("typing-1", page);
+            let habit = get(&self.keys, "text-editing").unwrap_or("standard");
+            let note = match habit {
+                "emacs" => "⌃K kills, ⌃Y yanks and ⌃Space sets the mark",
+                "vim" => "Modes and motions, in fields with several lines",
+                _ => "",
+            };
+            row("text-editing-r", "Editing text", note, page, |page| {
+                let props = [
+                    val("options", "standard=Standard\nemacs=Emacs\nvim=Vim"),
+                    val("value", habit),
+                    val("class", "w-[180px]"),
+                    val("events", "change"),
+                ];
+                page.put("select", "text-editing", &props);
+            });
         });
     }
 
@@ -699,6 +715,7 @@ impl App {
                 self.draw();
             }
             ("change", "key-style") => self.set(&self.keys_id, val("style", value)),
+            ("change", "text-editing") => self.set(&self.keys_id, val("text-editing", value)),
             ("change", "contrast") => {
                 let new = match is_checked {
                     true => val("contrast", "high"),
