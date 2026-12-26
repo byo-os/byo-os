@@ -46,7 +46,7 @@ rules = ["allow claim app-window"]
 [[process]]
 name = "files"
 command = "byo-files"
-rules = ["allow claim file-view,file-browser,file-dialog,file-icon"]
+rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask search?*"]
 
 # Icons by name
 [[process]]
@@ -90,6 +90,11 @@ rules = ["allow start *", "allow make keyboard", "allow ask keyboard?*"]
 name = "apps"
 command = "byo-apps"
 profile = "launcher"
+
+# Finds files, by their names and by what is in them
+[[process]]
+name = "search"
+command = "byo-search"
 
 # Sound, networks, Bluetooth, the battery and how bright the screen is
 [[process]]

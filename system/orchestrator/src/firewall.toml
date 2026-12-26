@@ -31,6 +31,8 @@ rules = [
   "deny  ask     *?@focus",
   "deny  ask     @hardware?*",
   "deny  ask     system-menu?*",
+  # Answers have parts of files.
+  "deny  ask     search?*",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
@@ -62,6 +64,7 @@ rules = [
   "allow set     *",
   "allow event   app!*",
   "allow ask     system-menu?*",
+  "allow ask     search?*",
 ]
 
 # Changes the volume, networks and so on

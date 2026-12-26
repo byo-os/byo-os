@@ -19,6 +19,7 @@ members = [
     "services/dbus",
     "services/files",
     "services/hardware",
+    "services/search",
     "services/icons",
     "services/menus",
     "services/popups",

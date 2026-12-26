@@ -2402,6 +2402,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-search"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-settings"
 version = "0.1.0"
 dependencies = [

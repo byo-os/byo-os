@@ -755,6 +755,11 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` and `?connect`. See
 [`services/hardware/HARDWARE.md`](services/hardware/HARDWARE.md).
 
+### Search
+
+`byo-search` finds files by name and content (from the index of LocalSearch, if it is there), with
+`?search 0 search:files text=…`. See [`services/search/SEARCH.md`](services/search/SEARCH.md).
+
 ### Who may do what
 
 The orchestrator has rules for what each program may do to others, such as `deny event
