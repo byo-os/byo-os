@@ -190,7 +190,11 @@ impl View {
         }
         self.status = status;
         let root = format!("{}-root", self.prefix);
-        page.patch_with("view", &root, |page| self.draw_status(page));
+        page.patch_with("view", &root, |page| {
+            self.draw_status(page);
+            // It is below this, so before it.
+            page.patch("view", &format!("{}-mid", self.prefix), &[]);
+        });
     }
 
     pub(crate) fn draw_status(&self, page: &mut Page) {

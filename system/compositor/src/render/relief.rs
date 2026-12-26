@@ -1,6 +1,8 @@
 //! Relief: views that are raised from what is below, or pressed into it, with an edge that a lamp
 //! shines on. See `RELIEF.md`.
 //!
+//! Bubbles are drawn here as well.
+//!
 //! Only the edge is drawn, over the background, so it costs one small quad, and no texture as an
 //! effect of a group would.
 
@@ -32,6 +34,9 @@ struct Params {
     lean: Vec2,
     height: f32,
     edge: f32,
+    bubble: f32,
+    is_light: f32,
+    film: f32,
 }
 
 impl UiMaterial for ReliefMaterial {
@@ -100,7 +105,9 @@ pub fn draw_reliefs(
         .and_then(Window::physical_cursor_position);
     let pointer = pointer.filter(|_| !theme::current().has_reduced_motion);
     for (entity, effects, background, node, transform, old) in &nodes {
-        let is_flat = effects.relief.abs() < 0.01 || background.0.is_fully_transparent();
+        let bubble = effects.bubble.clamp(0.0, 1.0);
+        let is_raised = effects.relief.abs() >= 0.01 && !background.0.is_fully_transparent();
+        let is_flat = !is_raised && bubble < 0.01;
         if is_flat {
             if old.is_some() {
                 commands
@@ -117,6 +124,9 @@ pub fn draw_reliefs(
             lean: lean(transform.translation, pointer, scale),
             height,
             edge: edge(height).clamp(1.0, half.max(1.0)),
+            bubble,
+            film: effects.film.clamp(0.0, 1.0),
+            is_light: f32::from(u8::from(theme::current().is_light)),
         };
         let Some(old) = old else {
             let material = materials.add(ReliefMaterial { params });

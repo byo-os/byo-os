@@ -26,6 +26,7 @@ struct GroupParams {
     mirror: f32,
     edge: f32,
     reach: f32,
+    bubble: f32,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -68,6 +69,47 @@ fn distance_to_edge(at: vec2<f32>) -> f32 {
     return min(max(corner.x, corner.y), 0.0) + length(max(corner, vec2<f32>(0.0))) - radius;
 }
 
+// A bubble mirrors all around it: what is right next to it is squeezed into the rim, and what is
+// farther away gets more and more space towards the middle, along a hyperbola.
+fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f32>, color: vec4<f32>) -> vec4<f32> {
+    let scale = max(length(to_node[0]), 0.0001);
+    let radius = min(params.half_size.x, params.half_size.y);
+    // 0 at the rim, 1 in the middle
+    let depth = max(-distance, 0.0) / radius;
+    let e = vec2<f32>(0.5, 0.0);
+    let slope = transpose(to_node) * vec2<f32>(
+        distance_to_edge(at + e.xy) - distance_to_edge(at - e.xy),
+        distance_to_edge(at + e.yx) - distance_to_edge(at - e.yx),
+    );
+    let outwards = slope / max(length(slope), 0.0001);
+    let rim = window + outwards * (max(-distance, 0.0) / scale + 1.0);
+    // What is squeezed is smeared, too, so this looks at a range of distances.
+    var seen = vec3<f32>(0.0);
+    var near = 0.0;
+    for (var i = 0; i < 9; i++) {
+        let sample = clamp(depth + (f32(i) - 4.0) * 0.012, 0.0, 0.75) / 0.75;
+        let far = params.reach * sample * 1.4 / (sample + 0.4);
+        let place = (rim + outwards * min(far, params.reach) - params.backdrop.xy) / params.backdrop.zw;
+        seen += textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb / 9.0;
+        near += clamp(1.0 - far / params.reach, 0.0, 1.0) / 9.0;
+    }
+    // It is thin, so one hardly sees gray things in it, but colors.
+    let gray = dot(seen, vec3<f32>(0.2126, 0.7152, 0.0722));
+    let image = max(mix(vec3<f32>(gray), seen, 1.2), vec3<f32>(0.0));
+    let high = max(image.r, max(image.g, image.b));
+    let low = min(image.r, min(image.g, image.b));
+    let vivid = (high - low) / max(high, 0.05);
+    // Fresnel: it mirrors the most where one sees it at a flat angle, and hardly where it faces
+    // the viewer. A real film has a much steeper curve, but one couldn't see anything in it.
+    let fresnel = pow(1.0 - min(depth, 1.0), 2.5);
+    let most = params.mirror * params.bubble * fresnel * (0.2 + 0.8 * vivid) * smoothstep(0.0, 0.3, near);
+    // Light adds to what is there. Something bright has no room for more, and would only become
+    // white, so there it takes on the color.
+    let bright = smoothstep(0.2, 0.7, dot(color.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)));
+    let tint = mix(vec3<f32>(1.0), image / max(high, 0.05), min(most, 1.0) * bright);
+    return vec4<f32>(color.rgb * tint + image * 0.45 * most * (1.0 - bright) * color.a, color.a);
+}
+
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     let window = params.quad.xy + in.uv * params.quad.zw;
@@ -106,7 +148,7 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
         // The steep part of a raised edge mirrors what is next to it: the closer to the rim, the
         // closer that is. As in our icons, that is only seen where the lamp doesn't shine.
         let steep = 1.0 + distance / params.edge;
-        if params.mirror > 0.0 && steep > 0.0 && distance < 0.5 {
+        if params.mirror > 0.0 && params.bubble == 0.0 && params.mirror > 0.0 && steep > 0.0 && distance < 0.5 {
             let e = vec2<f32>(0.5, 0.0);
             let slope = vec2<f32>(
                 distance_to_edge(at + e.xy) - distance_to_edge(at - e.xy),
@@ -123,6 +165,9 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
             color = vec4<f32>(mix(color.rgb, image * color.a, amount), color.a);
         }
         color += behind * coverage * (1.0 - color.a);
+        if params.mirror > 0.0 && params.bubble > 0.0 && distance < 0.5 {
+            color = in_bubble(window, at, distance, to_node, color);
+        }
     }
     if params.outer.a > 0.0 {
         let line = params.outer.a * edge(alpha_around(window, params.line_widths.x));

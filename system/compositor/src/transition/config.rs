@@ -50,6 +50,8 @@ pub enum AnimatableProp {
     Bevel,
     Relief,
     Mirror,
+    Bubble,
+    Film,
     // 2D transforms (f32)
     TranslateX,
     TranslateY,
@@ -556,6 +558,8 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
         "bevel" => AnimatableProp::Bevel,
         "relief" => AnimatableProp::Relief,
         "mirror" => AnimatableProp::Mirror,
+        "bubble" => AnimatableProp::Bubble,
+        "film" => AnimatableProp::Film,
         "background-color" => AnimatableProp::BackgroundColor,
         "border-color" => AnimatableProp::BorderColor,
         "translate-x" => AnimatableProp::TranslateX,

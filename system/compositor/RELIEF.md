@@ -1,7 +1,7 @@
 # Relief
 
 Views can be raised from what is below them, or pressed into it, and are lit then, with the material of our
-icons. Only the buttons of windows are. All else on the desktop is flat, toolbars and the dock included:
+icons. Only the buttons of windows are. Buttons in toolbars can be [bubbles](#bubbles). All else on the desktop is flat:
 don't use it for more without a reason.
 
 ```
@@ -14,7 +14,9 @@ don't use it for more without a reason.
 | Prop | Class | Meaning |
 |---|---|---|
 | `relief` | `relief-2`, `-relief-1`, `relief-[1.5]` | how far a view is raised, or pressed in if negative, in px. 0 is flat |
-| `mirror` | `mirror-25` | how much the edge of something raised mirrors what is around it, up to 1 (100 in the class) |
+| `mirror` | `mirror-25` | how much the edge of something raised, or a bubble, mirrors what is around it, up to 1 (100 in the class) |
+| `bubble` | `bubble`, `bubble-40` | how much a view looks like a soap bubble, up to 1 (100 in the class) |
+| `film` | `film-60` | how strong the colors of a bubble are, up to 1 (100 in the class) |
 | `surface` | | `chrome` or `content`: what everything in a view belongs to, until one in it says otherwise |
 | | `chrome:relief-2` | any class, only in `chrome` |
 
@@ -40,6 +42,24 @@ The color of the view is what the middle of its face has in the end. What is pre
 
 The light leans to the pointer if it is within 240 px, but not with `reduced-motion`.
 
+## Bubbles
+
+`bubble` is that of our emoji 🫧: clear, with a film in all colors that is the strongest at the edge, and a bit
+brighter towards the lamp at the upper left. The colors move a bit with the pointer, as the light does. It is
+drawn over the background, and doesn't need one. It is made for `rounded-full`, but follows any corners, and how
+wide the film is depends on the shorter side. What is in the view is on top of it, so leave some space at the edge.
+Buttons in the toolbar of Files have it, and none if they can't be used. In the dark the film is fainter and
+deeper: one only sees the light that it reflects.
+
+With `mirror`, a bubble reflects what is up to 150 px away in all directions: what is right next to it
+is squeezed into the rim, and what is farther away gets more space towards the middle, along a hyperbola. That is
+the strongest at the rim and gone in the middle, where one looks right through it (Fresnel). It is light that is
+added, except that something bright, which has no room for more, takes on the color instead.
+A bubble can have up to `mirror-200`, and `film-60` makes the film fainter, so that one sees more of what it reflects.
+
+It can only mirror what is drawn before it, so a toolbar has to come after what is below it, as in a
+`flex-col-reverse`.
+
 ## How it works
 
 `src/render/relief.rs` and `relief.wgsl`. The background is drawn as always. A material on the same view
@@ -48,5 +68,4 @@ relief.
 
 `mirror` is an [effect](LAYERS.md#effects), as `backdrop-blur` is, and uses the same picture of what is behind.
 But it looks at what is next to the edge, and only on the steep part of it that faces away from the lamp. It costs as much as blurring
-does. Only the buttons of windows have it: they are black, so it shows there. Elsewhere there is rarely
-anything colorful enough nearby to be worth it.
+does. The buttons of windows have it, as they are black, so it shows there, and [bubbles](#bubbles).

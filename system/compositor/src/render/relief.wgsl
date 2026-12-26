@@ -22,6 +22,12 @@ struct Relief {
     // All in physical pixels
     height: f32,
     edge: f32,
+    // How much it is a bubble
+    bubble: f32,
+    // Whether everything is light, 0 or 1
+    is_light: f32,
+    // How strong the colors of a bubble are
+    film: f32,
 }
 
 @group(1) @binding(0) var<uniform> relief: Relief;
@@ -62,6 +68,25 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     let at = in.uv * in.size - half;
     let radii = in.border_radius_x;
     let distance = distance_to_edge(at, half, radii);
+    // As the background below is smoothed
+    let coverage = clamp(0.5 - distance, 0.0, 1.0);
+    var below = vec4<f32>(0.0);
+    if relief.height != 0.0 {
+        below = raised(at, half, radii, distance);
+    }
+    if relief.bubble <= 0.0 {
+        return below * coverage;
+    }
+    var film = vec4<f32>(0.0);
+    for (var i = 0; i < 4; i++) {
+        let offset = vec2<f32>(f32(i % 2), f32(i / 2)) * 0.5 - 0.25;
+        film += bubble(at + offset, half, radii) * 0.25;
+    }
+    film *= relief.bubble;
+    return (film + below * (1.0 - film.a)) * coverage;
+}
+
+fn raised(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>, distance: f32) -> vec4<f32> {
     // Nothing changes quickly on the face.
     if distance < -relief.edge - 1.0 {
         return lit(at, half, radii);
@@ -72,8 +97,7 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
         let offset = vec2<f32>(f32(i % 4), f32(i / 4)) * 0.25 - 0.375;
         sum += lit(at + offset, half, radii);
     }
-    // As the background below is smoothed
-    return sum / 16.0 * clamp(0.5 - distance, 0.0, 1.0);
+    return sum / 16.0;
 }
 
 fn to_srgb(c: vec3<f32>) -> vec3<f32> {
@@ -159,4 +183,65 @@ fn lit(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
     // Something translucent still has a solid edge, unless it is about to vanish.
     let added = max(seen - color * kept, vec3<f32>(0.0)) * alpha;
     return vec4<f32>(added, 1.0 - kept) * smoothstep(0.0, 0.2, alpha);
+}
+
+// How much of a color there is at an angle, in degrees
+fn hue_at(angle: f32, center: f32) -> f32 {
+    let away = (fract((angle - center + 180.0) / 360.0) * 360.0 - 180.0) / 40.0;
+    return exp(-away * away);
+}
+
+fn over(top: vec3<f32>, amount: f32, below: vec4<f32>) -> vec4<f32> {
+    return vec4<f32>(to_linear(top) * amount, amount) + below * (1.0 - amount);
+}
+
+// A soap bubble, as in our emoji: clear in the middle, with a film at the edge that has all
+// colors, and what it reflects of the lamp and of what is below.
+fn bubble(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
+    let radius = min(half.x, half.y);
+    let distance = distance_to_edge(at, half, radii);
+    // 0 in the middle, 1 at the edge
+    let r = clamp(1.0 + distance / radius, 0.0, 1.0);
+    let e = vec2<f32>(0.5, 0.0);
+    let outwards = vec2<f32>(
+        distance_to_edge(at + e.xy, half, radii) - distance_to_edge(at - e.xy, half, radii),
+        distance_to_edge(at + e.yx, half, radii) - distance_to_edge(at - e.yx, half, radii),
+    );
+    // Counterclockwise from the right. The film moves a bit with the light.
+    let angle = degrees(atan2(-outwards.y, outwards.x + 0.00001));
+    let swirl = angle + (relief.lean.x - relief.lean.y) * 60.0;
+
+    let pixel = 1.0 / radius;
+    // In the dark, one only sees the light that it reflects, not the film itself.
+    let light = relief.is_light;
+    var seen = over(vec3<f32>(0.78, 0.89, 0.98), mix(0.02, 0.05 + 0.10 * r * r, light), vec4<f32>(0.0));
+
+    let pink = hue_at(swirl, 30.0);
+    let white = hue_at(swirl, 100.0);
+    let sky = hue_at(swirl, 150.0);
+    let violet = hue_at(swirl, 215.0);
+    let mint = hue_at(swirl, 290.0);
+    let cream = hue_at(swirl, 340.0);
+    let all = (pink * vec3<f32>(1.0, 0.706, 0.863)
+        + white * vec3<f32>(1.0)
+        + sky * vec3<f32>(0.749, 0.910, 1.0)
+        + violet * vec3<f32>(0.784, 0.706, 1.0)
+        + mint * vec3<f32>(0.561, 0.910, 0.878)
+        + cream * vec3<f32>(1.0, 0.910, 0.659))
+        / (pink + white + sky + violet + mint + cream);
+    // The strongest at the edge, and gone well before the middle
+    let deep = pow(all * vec3<f32>(0.90, 0.92, 1.0), vec3<f32>(2.2));
+    let film = mix(deep, all, light);
+    let falloff = clamp((r - 0.55) / 0.45, 0.0, 1.0);
+    seen = over(film, relief.film * mix(0.42, 0.95, light) * pow(falloff, mix(3.6, 3.0, light)), seen);
+    let line = mix(film, vec3<f32>(0.42, 0.56, 0.86), light);
+    seen = over(line, mix(0.5, 1.0, relief.film) * 0.40 * smoothstep(1.0 - max(0.04, pixel * 0.7), 1.0, r), seen);
+
+    // Where the lamp is, the edge is a bit brighter, and a little on the other side, where the
+    // light leaves it. Neither has a shape of its own.
+    let turned = angle - relief.lean.x * 20.0;
+    let rim = relief.film * pow(falloff, 4.0);
+    let lamp = hue_at(turned, 130.0);
+    let back = hue_at(turned, 310.0);
+    return over(vec3<f32>(1.0), rim * mix(0.2, 0.6, light) * (lamp + 0.35 * back), seen);
 }

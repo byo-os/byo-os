@@ -62,6 +62,11 @@ const MIRROR_BLUR: f32 = 3.0;
 /// How far beyond an edge one sees in it, as a multiple of its width
 const MIRROR_REACH: f32 = 2.0;
 
+/// The same for bubbles, which mirror what is up to that far away, in logical pixels. Their
+/// middle is squeezed, so more detail would only flicker there.
+const BUBBLE_BLUR: f32 = 5.0;
+const BUBBLE_REACH: f32 = 150.0;
+
 /// How something is put on top of what is behind it.
 ///
 /// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
@@ -80,6 +85,10 @@ pub struct Effects {
     pub mirror: f32,
     /// How far it is raised, or sunken if negative. See `relief.rs`.
     pub relief: f32,
+    /// How much it looks like a soap bubble, up to 1. See `relief.rs`.
+    pub bubble: f32,
+    /// How strong the colors of the film of a bubble are, up to 1.
+    pub film: f32,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
@@ -134,6 +143,8 @@ impl Default for Effects {
             bevel: 16.0,
             mirror: 0.0,
             relief: 0.0,
+            bubble: 0.0,
+            film: 1.0,
             drop_shadow: None,
             outlines: Outlines::default(),
         }
@@ -149,9 +160,9 @@ impl Effects {
             || self.mirrors()
     }
 
-    /// Only what is raised has an edge to mirror something.
+    /// Only what is raised has an edge to mirror something, and bubbles.
     fn mirrors(&self) -> bool {
-        self.mirror > 0.0 && self.relief > 0.0
+        self.mirror > 0.0 && (self.relief > 0.0 || self.bubble > 0.0)
     }
 
     fn needs_group(&self) -> bool {
@@ -281,6 +292,8 @@ struct GroupParams {
     /// Of the relief, and how far beyond it one sees
     edge: f32,
     reach: f32,
+    /// If this isn't 0, it mirrors like a bubble, and `reach` is in pixels.
+    bubble: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -712,6 +725,7 @@ pub fn arrange_groups(
         if effects.has_backdrop() {
             // The coat is rough, so it doesn't mirror anything sharply.
             let (least, reach) = match effects.mirrors() {
+                true if effects.bubble > 0.0 => (BUBBLE_BLUR, BUBBLE_REACH),
                 true => (
                     MIRROR_BLUR,
                     super::relief::edge(effects.relief) * MIRROR_REACH,
@@ -813,11 +827,15 @@ pub fn arrange_groups(
             bevel: (effects.bevel * scale).max(1.0),
             has_backdrop: backdrop.is_some() as u32,
             mirror: match effects.mirrors() {
-                true => effects.mirror.min(1.0),
+                true => effects.mirror.min(2.0),
                 false => 0.0,
             },
             edge: (super::relief::edge(effects.relief) * scale).max(1.0),
-            reach: MIRROR_REACH,
+            reach: match effects.bubble > 0.0 {
+                true => BUBBLE_REACH * scale,
+                false => MIRROR_REACH,
+            },
+            bubble: effects.bubble.clamp(0.0, 1.0),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

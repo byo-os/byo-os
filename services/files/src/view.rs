@@ -466,7 +466,10 @@ impl View {
     pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) {
         self.load_all(folders);
         let id = |part: &str| format!("{}-{part}", self.prefix);
-        let class = format!("relative flex-col overflow-clip {}", self.settings.class);
+        let class = format!(
+            "relative flex-col-reverse overflow-clip {}",
+            self.settings.class
+        );
         let mut props = vec![
             val("class", class),
             val(
@@ -482,9 +485,9 @@ impl View {
         props.extend(sizes.filter(|p| p.key() != "autofocus").cloned());
         page.put("view", &id("root"), &props);
         page.commands.extend(b" {");
-        if self.settings.is_browser {
-            self.draw_bar(page);
-        }
+        // From the bottom to the top: the buttons in the bar mirror what is below them, so that has
+        // to be drawn before.
+        self.draw_status(page);
         page.put(
             "view",
             &id("mid"),
@@ -496,7 +499,9 @@ impl View {
         }
         self.draw_body(page);
         page.commands.extend(b"\n}");
-        self.draw_status(page);
+        if self.settings.is_browser {
+            self.draw_bar(page);
+        }
         if self.peek {
             self.draw_peek(page);
         }
@@ -522,9 +527,10 @@ impl View {
                 ("up", "sf:arrow.up fd:go-up", self.path.parent().is_some()),
             ];
             for (name, icon, can) in can {
+                // Only what can be pressed is a bubble.
                 let (back, faint) = match can {
-                    true => ("bg-control", ""),
-                    false => ("bg-hover", "opacity-35"),
+                    true => ("bg-control/50 bubble mirror-160 film-60", ""),
+                    false => ("", "opacity-35"),
                 };
                 let class = format!("w-8 h-8 items-center justify-center rounded-full {back}");
                 page.press(&id(name), &class, |page| {
@@ -560,16 +566,16 @@ impl View {
                     }
                 }
             });
-            let class = "flex-row rounded-full bg-hover p-0.5 shrink-0";
+            let class = "flex-row rounded-full bg-hover bubble mirror-160 film-60 p-1 shrink-0";
             page.view(&id("modes"), class, |page| {
                 for (mode, name, icon) in MODES {
                     let back = match mode == self.mode {
-                        true => "bg-control-hover",
+                        true => "bg-accent/25",
                         false => "",
                     };
-                    let class = format!("w-9 h-7 items-center justify-center rounded-full {back}");
+                    let class = format!("w-9 h-6 items-center justify-center rounded-full {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
-                        page.named(&id(&format!("mode-{name}-icon")), icon, 22, "");
+                        page.named(&id(&format!("mode-{name}-icon")), icon, 20, "");
                     });
                 }
             });
