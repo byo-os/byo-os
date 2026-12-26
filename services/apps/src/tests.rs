@@ -373,3 +373,35 @@ fn some_can_be_told_on_dbus() {
     t.send("?launch 1 org_a_Bus paths=/c");
     has(&t.send(".tell-app 1 error=not-running"), "?start 2");
 }
+
+#[test]
+fn programs_that_need_a_terminal() {
+    let mut t = Test::new();
+    let terminal = "Exec=term %F\nX-BYO-Protocol=true\nStartupWMClass=org.byo.Terminal";
+    let all = [
+        ("byo-terminal", terminal),
+        ("top", "Exec=top 'a b'\nTerminal=true"),
+    ];
+    let all = all.map(|(id, content)| (object_id(id), app(id, content).unwrap()));
+    t.apps.show(all.into());
+    t.written.take();
+    let out = t.send("?launch 0 top");
+    has(&out, "name=byo-terminal command=\"term -e top 'a b'\"");
+    has_no(&out, "foreign");
+    let out = t.send("+process orchestrator:app-t .start 0 process=orchestrator:app-t");
+    has(
+        &out,
+        ".launch 0 process=orchestrator:app-t app=apps:byo-terminal",
+    );
+    // It is only told if it runs already.
+    t.send("+app app-t:main app-id=org.byo.Terminal");
+    let out = t.send("?launch 1 top");
+    has(&out, "!run 0 app-t:main command=\"top 'a b'\"");
+    has_no(&out, "?start");
+    has(&t.send("!ack run 0 handled=true"), ".launch 1 app=apps:top");
+    t.send("?launch 2 top");
+    has(
+        &t.send("!ack run 1 handled=false"),
+        ".launch 2 error=failed",
+    );
+}

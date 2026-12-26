@@ -6,7 +6,8 @@
 set -eu
 
 prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
-export PATH="$prefix/bin:$PATH"
+# The first has our own xdg-open.
+export PATH="$prefix/lib/byo-os/bin:$prefix/bin:$PATH"
 export BYO_ASSETS="${BYO_ASSETS:-$prefix/share/byo-os/assets}"
 if [ -z "${BYO_CONFIG:-}" ]; then
   # What the machine's owner wrote wins.

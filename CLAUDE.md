@@ -748,6 +748,12 @@ URLs. An app is one thing, however many processes it has. Ours only have one: th
 object, and get `!activate`, `!open`, `!action` and `!quit` for it instead of being started again. See
 [`services/apps/APPS.md`](services/apps/APPS.md).
 
+### Terminals
+
+What programs in a terminal write is data, never commands: it goes to an `interactive` `tty` with
+`?write`, in base64. Never pass output of others on as it is. `byo-terminal` does this. See
+[`system/compositor/TERMINAL.md`](system/compositor/TERMINAL.md).
+
 ### Files
 
 `byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of

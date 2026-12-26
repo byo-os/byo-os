@@ -134,7 +134,7 @@ impl Apps {
     }
 
     /// The object of a running app that takes events
-    fn native(&self, app: &str) -> Option<String> {
+    pub fn native(&self, app: &str) -> Option<String> {
         let objects = self.tree.objects_of_type("app");
         let mut own = objects
             .iter()
@@ -258,7 +258,7 @@ impl Apps {
         self.asked.insert((kind, seq), wish);
     }
 
-    fn event(&mut self, kind: &'static str, object: &str, props: &[Prop]) -> u64 {
+    pub fn event(&mut self, kind: &'static str, object: &str, props: &[Prop]) -> u64 {
         let next = self.events.entry(kind).or_default();
         let seq = *next;
         *next += 1;
@@ -272,6 +272,13 @@ impl Apps {
             return;
         };
         let wish = self.asked.remove(&key).expect("it was found");
+        if kind == "run" {
+            // This was for the terminal that it runs in.
+            return match is_handled {
+                true => self.done(&wish, None),
+                false => self.failed(&wish, "failed"),
+            };
+        }
         let native = self.native(&wish.app);
         let process = native.map(|o| format!("orchestrator:{}", client(&o)));
         if !is_handled {

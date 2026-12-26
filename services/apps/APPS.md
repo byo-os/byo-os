@@ -75,6 +75,7 @@ An app that was made for BYO/OS says which it is, and gets events then:
 | `!activate 0 main`                    | Someone wants to see it: open a window if there is none   |
 | `!open 0 main paths="…" url=…`        | Open these, with one path per line                        |
 | `!action 0 main name=new`             | One of the actions in its `.desktop` file                 |
+| `!run 0 main command=… folder=…`      | Only for `byo-terminal`: run this in a new window         |
 | `!quit 0 main`                        | End, or ask first if something isn't saved                |
 
 All have a `seat` if a person did it. With `handled=false` for `!activate`, its window in front
@@ -108,6 +109,11 @@ for menus such as "Open with":
 
 Which one is the best is in `mimeapps.list`, as with other desktops, so apps agree on it.
 
+Programs that know nothing of this use `xdg-open`. In our sessions, that is `byo-open`, which asks
+the `opener` over the [socket](../../system/orchestrator/SESSION.md#attaching). `open` is the same.
+It is in `/usr/lib/byo-os/bin`, which only our sessions have in their `PATH`, and gives everything
+to the next `xdg-open` elsewhere.
+
 ## Installing an app for BYO/OS
 
 Its file needs `X-BYO-Protocol=true`. Everything else is started with nothing on stdin, and is
@@ -122,6 +128,9 @@ Exec=byo-notes %f
 MimeType=text/plain;
 X-BYO-Protocol=true
 ```
+
+With `Terminal=true`, it runs in a window of `byo-terminal`, or in `$TERMINAL` if someone wants
+another.
 
 `byo-apps` needs `profile = "launcher"` in `system.toml`, see
 [`SESSION.md`](../../system/orchestrator/SESSION.md).

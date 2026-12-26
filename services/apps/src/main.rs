@@ -33,7 +33,10 @@ const QUIET: Duration = Duration::from_millis(500);
 /// What we are called in files of apps.
 const DESKTOPS: [&str; 2] = ["BYO", "X-BYO"];
 
-/// Those that can run something else in them, the best first, with what comes before that.
+/// The window class of ours
+const OWN_TERMINAL: &str = "org.byo.Terminal";
+
+/// Others that can run something else in them, the best first, with what comes before that.
 const TERMINALS: [(&str, &[&str]); 7] = [
     ("xdg-terminal-exec", &[]),
     ("foot", &[]),
@@ -455,11 +458,74 @@ impl Apps {
         found.iter().map(|a| object_id(&a.id)).collect()
     }
 
+    /// The object of `byo-terminal`, unless someone wants another
+    fn own_terminal(&self) -> Option<String> {
+        if std::env::var("TERMINAL").is_ok_and(|t| !t.is_empty()) {
+            return None;
+        }
+        let mut shown = self.shown.iter();
+        let found = shown.find(|(_, s)| s.app.window_id() == OWN_TERMINAL)?;
+        Some(found.0.clone())
+    }
+
+    /// Run these in windows of our terminal, which only runs once.
+    fn start_in(
+        &mut self,
+        terminal: String,
+        commands: Vec<Vec<String>>,
+        mut wish: Wish,
+    ) -> Result<(), String> {
+        let folder = self.shown[&wish.app].app.folder();
+        let folder = folder.map(|f| val("folder", f));
+        let mut left = Vec::new();
+        for command in commands {
+            let words = shlex::try_join(command.iter().map(String::as_str));
+            left.push(words.map_err(|e| e.to_string())?);
+        }
+        if let Some(object) = self.native(&terminal) {
+            let mut last = None;
+            for command in left {
+                let mut props = vec![val("command", command)];
+                props.extend(folder.clone());
+                last = Some(self.event("run", &object, &props));
+            }
+            if let Some(seq) = last {
+                self.asked.insert(("run", seq), wish);
+            }
+            return Ok(());
+        }
+        let words = self.shown[&terminal].app.commands(None, &[]);
+        let words = words.and_then(|w| w.into_iter().next()).ok_or("invalid")?;
+        let words = shlex::try_join(words.iter().map(String::as_str)).map_err(|e| e.to_string())?;
+        wish.app = terminal;
+        let first = self.next;
+        self.next += left.len() as u64;
+        self.out.batch(|em| {
+            for (seq, command) in (first..).zip(&left) {
+                self.starts.insert(seq, first);
+                let command = format!("{words} -e {command}");
+                let mut props = vec![val("name", wish.app.as_str()), val("command", command)];
+                props.extend(folder.clone());
+                em.request("start", seq, "orchestrator:session", &props)?;
+            }
+            Ok(())
+        });
+        let left = left.len();
+        self.waiting.insert(first, Waiting { wish, left });
+        Ok(())
+    }
+
     /// Start another process of an app.
     fn start(&mut self, wish: Wish) -> Result<(), String> {
         let app = &self.shown.get(&wish.app).ok_or("not-found")?.app;
         let action = wish.action.as_deref();
         let mut commands = app.commands(action, &wish.items).ok_or("invalid")?;
+        if app.needs_terminal
+            && let Some(own) = self.own_terminal()
+        {
+            return self.start_in(own, commands, wish);
+        }
+        let app = &self.shown[&wish.app].app;
         if app.needs_terminal {
             let terminal = terminal().ok_or("no-terminal")?;
             for command in &mut commands {
