@@ -15,6 +15,8 @@ font=f4742b55ac15de21b9d85bd852a9081c17e1ca287b751e6ded4b6f6e334130eb
 icons=b9f6696ebc01875825fa1606ee205fef53435e7060ea35f19b596a020b1e6cac
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
+ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
+mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
 
 if [ "${1:-}" = --user ]; then
@@ -39,7 +41,7 @@ unpack() {
 }
 
 if [ -n "${1:-}" ]; then
-  cp "$1/dist/NudgeEmoji.ttf" "$dir/NudgeEmoji.ttf"
+  cp "$1/dist/NudgeEmoji.ttf" "$1/LICENSE" "$1/OFL.txt" "$dir/"
   unpack "$1/dist/NudgeIcons.tar.xz" "$1" icons index.theme
   if [ -f "$1/dist/NudgeSymbols.tar.xz" ]; then
     unpack "$1/dist/NudgeSymbols.tar.xz" "$1" symbols names.json
@@ -60,6 +62,15 @@ get() {
   }
 }
 
+# The font has the one, and all else the other.
+for file in "$ofl OFL.txt" "$mit LICENSE"; do
+  name=${file#* }
+  if ! is "${file%% *}" "$dir/$name"; then
+    get "${file%% *}" "$name" "${later%/dist}"
+    chmod 644 "$part/$name"
+    mv "$part/$name" "$dir/$name"
+  fi
+done
 if ! is "$font" "$dir/NudgeEmoji.ttf"; then
   get "$font" NudgeEmoji.ttf
   chmod 644 "$part/NudgeEmoji.ttf"

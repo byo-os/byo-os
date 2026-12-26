@@ -81,8 +81,7 @@ texts = ["assets/fonts/LICENSE-Inter.txt"]
 
 A `[[crate]]` changes what cargo says about a package: `license`, `note`, and `skip` for folders in it that we don't use.
 
-`[project]` is about BYO/OS itself, with `license` and `copyright`. It is empty, as there is no license in the repository
-yet. Once `copyright` is there, the windows about our apps show it.
+`[project]` is about BYO/OS itself, with `license` and `copyright`. The windows about our apps show the latter.
 
 ## Usual texts
 

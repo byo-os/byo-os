@@ -65,3 +65,11 @@ downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple sil
 
 These need Linux: Wayland and X11 apps, the lock and login screens, and sound, networks, Bluetooth and the
 battery in the panel. macOS takes some keys before we get them, such as ⌘Tab, ⌘Space and ⌃⌘Q.
+
+## License
+
+BYO/OS is licensed under either of the [MIT license](LICENSE-MIT) or the [Apache License, Version 2.0](LICENSE-APACHE), as you
+prefer. Anything that you contribute is licensed in the same way, unless you say otherwise.
+
+What it is made of has licenses of its own, such as the fonts in [`assets/fonts`](assets/fonts) and what is in
+[`third_party`](third_party). The app Licenses shows all of them.

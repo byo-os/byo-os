@@ -21,6 +21,9 @@ for name in orchestrator attach compositor controls text clipboard windows files
 done
 # Who has made what is in it, for the app that shows that
 "${CARGO_TARGET_DIR:-target}/$profile/byo-licenses-collect" --root . "$root/usr/share/byo-os/licenses.json"
+for name in LICENSE-MIT LICENSE-APACHE; do
+  install -Dm644 "$name" "$root/usr/share/licenses/byo-os/$name"
+done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
 install -Dm755 system/boot/byo-greeter "$root/usr/bin/byo-greeter"
 install -Dm644 system/boot/greeter.toml "$root/usr/share/byo-os/greeter.toml"

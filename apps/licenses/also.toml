@@ -1,9 +1,10 @@
 # What we ship or use that cargo doesn't know about, for byo-licenses-collect. LICENSES.md says what each field means.
 # If nobody has written down a license, leave it empty and say so in the note, instead of guessing.
 
-# The project itself. There is no license in the repository yet, so nothing is claimed. Once there is one, write
-# `license = "…"` and `copyright = "Copyright …"` here: windows about our apps show the copyright.
+# The project itself. Windows about our apps show the copyright.
 [project]
+license = "MIT OR Apache-2.0"
+copyright = "Copyright © 2026 Marco Buono"
 
 # Packages of cargo that need more than they say themselves
 
@@ -170,13 +171,24 @@ needs = "assets/nudge/symbols/Nudge/names.json"
 texts = ["assets/nudge/symbols/Nudge/LICENSE", "assets/nudge/symbols/Nudge/LICENSE.flag-icons"]
 
 [[entry]]
-name = "Nudge emoji and icons"
+name = "Nudge Emoji"
 group = "art"
+license = "OFL-1.1"
 in = ["byo-compositor", "byo-icons"]
 homepage = "https://github.com/coreh/emoji-font"
-summary = "Emoji, and icons of apps, files and folders."
-note = "The files don’t say which license they have. The symbols from the same place have the MIT license."
+summary = "A font with emoji."
 needs = "assets/nudge/NudgeEmoji.ttf"
+texts = ["assets/nudge/OFL.txt"]
+
+[[entry]]
+name = "Nudge icons"
+group = "art"
+license = "MIT"
+in = ["byo-icons"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Icons of apps, files and folders."
+needs = "assets/nudge/icons/version"
+texts = ["assets/nudge/LICENSE"]
 
 # Data
 
