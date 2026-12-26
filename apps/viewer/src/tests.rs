@@ -172,3 +172,306 @@ fn fingers() {
     let out = t.send("!dblclick 1 all1 x=500 y=250");
     assert!(out.contains("width=500 height=250"), "{out}");
 }
+
+/// A window with a picture of 400 by 200, while someone draws on it
+fn marking(path: &Path) -> Test {
+    let mut t = Test::new();
+    t.0.open(vec![path.to_owned()]);
+    t.send("!resize 0 stage1 width=500 height=400");
+    let kind = types::by_name(&name_of(path)).unwrap();
+    let sizes = match kind == PDF {
+        true => "200x300,200x300,200x300",
+        false => "400x200",
+    };
+    t.send(&format!(
+        "!load 0 pic1-1-0 type=\"{kind}\" pages=1 sizes=\"{sizes}\""
+    ));
+    let out = t.send("!press 0 do1-markup");
+    assert!(out.contains("+annotation-view marks1-1-0"), "{out}");
+    assert!(out.contains("-file-preview pic1-1-0"), "{out}");
+    assert!(
+        out.contains("+toolbar pens1") && out.contains("+button tool1-pen"),
+        "{out}"
+    );
+    t
+}
+
+/// The number of the last request
+fn asked(t: &Test) -> u64 {
+    t.0.requests
+}
+
+#[test]
+fn drawing_on_pages() {
+    let mut t = marking(Path::new("/none/a.pdf"));
+    let out = t.send("!change 0 marks1-1-0 data=one undo");
+    assert!(
+        out.contains("+state kept1-1 path=\"/none/a.pdf\" page=1 data=one"),
+        "{out}"
+    );
+    assert!(out.contains("data=one") && out.contains("Edited"), "{out}");
+    t.send("!change 1 marks1-1-1 data=two undo");
+    // Undoing goes from page to page.
+    let out = t.send("!keydown 0 body1 key=z mod-ctrl");
+    assert!(out.contains("data=\"+page _ number=2\""), "{out}");
+    let out = t.send("!activate 0 do1-undo-m");
+    assert!(out.contains("data=\"+page _ number=1\""), "{out}");
+    assert!(!out.contains("Edited"), "{out}");
+    let out = t.send("!keydown 1 body1 key=z mod-ctrl");
+    assert!(out.contains("!ack keydown 1 handled=false"), "{out}");
+    t.send("!press 1 do1-redo !press 2 do1-redo");
+
+    // Turning isn't saved, so it isn't possible now.
+    assert!(!t.send("!press 3 do1-right").contains("turn="));
+    // Escape ends drawing, but what is there can still be seen.
+    let out = t.send("!keydown 2 body1 key=Escape");
+    assert!(
+        out.contains("read-only") && out.contains("-toolbar pens1"),
+        "{out}"
+    );
+    let out = t.send("!keydown 3 body1 key=s mod-ctrl");
+    let seq = asked(&t);
+    assert!(
+        out.contains(&format!("?save {seq} marks1-1-0 data=\"one\\ntwo\"")),
+        "{out}"
+    );
+    assert!(out.contains("to=\"/none/a.pdf\""), "{out}");
+    let out = t.send(&format!(".save {seq} path=\"/none/a.pdf\""));
+    assert!(
+        out.contains("-state kept1-1") && out.contains("-state kept1-2"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+file-preview pic1-1-0") && out.contains("modified=1"),
+        "{out}"
+    );
+    t.send("!close 0 w1");
+    assert!(!t.2, "nothing would be lost");
+}
+
+#[test]
+fn what_one_draws_with() {
+    let mut t = marking(Path::new("/none/a.pdf"));
+    let out = t.send("!press 1 tool1-marker");
+    assert!(
+        out.contains("tool=marker") && out.contains("color=\"#ffd600\""),
+        "{out}"
+    );
+    let out = t.send("!change 0 color1 value=\"#00ff00\"");
+    assert!(out.contains("color=\"#00ff00\""), "{out}");
+    assert!(!out.contains(".do "), "nothing is selected: {out}");
+    // Only one mark is selected, on whichever page.
+    let out = t.send("!select 0 marks1-1-0 selected");
+    assert!(!out.contains(".do "), "{out}");
+    let out = t.send("!select 1 marks1-1-1 selected");
+    assert!(out.contains(".do marks1-1-0 name=deselect"), "{out}");
+    t.send("!select 2 marks1-1-0");
+    let out = t.send("!change 1 width1 value=8");
+    assert!(out.contains(".do marks1-1-1 name=width value=8"), "{out}");
+    let out = t.send("!press 2 do1-delete");
+    assert!(out.contains(".do marks1-1-1 name=delete"), "{out}");
+    // Fingers still work, and a double click only draws.
+    let out = t.send("!pinch 0 hold1 phase=start x=100 y=100");
+    assert!(out.contains("!ack pinch 0 handled=true"), "{out}");
+    let out = t.send("!pinch 1 hold1 phase=move scale=2 x=100 y=100");
+    assert!(
+        out.contains("scale=2.00000") && !out.contains("+annotation-view marks1-1-0"),
+        "{out}"
+    );
+    t.send("!pinch 2 hold1 phase=end x=100 y=100");
+    let out = t.send("!dblclick 0 all1 x=10 y=10");
+    assert!(out.contains("!ack dblclick 0 handled=false"), "{out}");
+}
+
+#[test]
+fn closing_asks_first() {
+    let mut t = marking(Path::new("/none/a.png"));
+    t.send("!change 0 marks1-1-0 data=one");
+    let out = t.send("!close 0 w1");
+    assert!(
+        out.contains("+app-window question1") && out.contains("sheet"),
+        "{out}"
+    );
+    let out = t.send("!keydown 0 questionbody1 key=Escape");
+    assert!(
+        out.contains("-app-window question1") && !out.contains("-app-window w1"),
+        "{out}"
+    );
+    t.send("!close 1 w1");
+    let out = t.send("!press 1 answer1-save");
+    assert!(out.contains("read-only"), "{out}");
+    let seq = asked(&t);
+    let out = t.send(&format!(".save {seq} error=\"There is no space\""));
+    assert!(
+        out.contains("There is no space") && !out.contains("-app-window w1"),
+        "{out}"
+    );
+    t.send("!press 2 answer1-cancel !quit 0 main");
+    assert!(t.2, "it still asks");
+    t.send("!press 3 answer1-save");
+    let seq = asked(&t);
+    let out = t.send(&format!(".save {seq} path=\"/none/a.png\" flattened"));
+    assert!(out.contains("-app-window w1") && !t.2, "{out}");
+
+    let mut t = marking(Path::new("/none/a.png"));
+    t.send("!change 0 marks1-1-0 data=one !quit 0 main");
+    let out = t.send("!press 1 answer1-discard");
+    assert!(out.contains("-state kept1-1") && !t.2, "{out}");
+}
+
+#[test]
+fn other_files_and_copies() {
+    let folder = folder("copies");
+    for name in ["a.gif", "b.gif"] {
+        std::fs::write(folder.join(name), "GIF").unwrap();
+    }
+    let mut t = marking(&folder.join("a.gif"));
+    // Without marks, it is copied as it is.
+    let out = t.send("!activate 0 do1-save-copy-m");
+    assert!(
+        out.contains("+file-dialog save1") && out.contains("name=\"a copy.gif\""),
+        "{out}"
+    );
+    let to = folder.join("c.gif");
+    t.send(&format!("!select 0 save1 paths=\"{}\"", to.display()));
+    assert_eq!(std::fs::read(&to).unwrap(), b"GIF");
+
+    // Nobody can write these with marks, so it is a PNG.
+    t.send("!change 0 marks1-1-0 data=one");
+    let out = t.send("!keydown 0 body1 key=s mod-ctrl");
+    assert!(out.contains("name=\"a copy.png\""), "{out}");
+    t.send(&format!(
+        "!select 1 save1 paths=\"{}\"",
+        folder.join("a copy.png").display()
+    ));
+    let seq = asked(&t);
+    let out = t.send(&format!(
+        ".save {seq} path=\"{}\" flattened",
+        folder.join("a copy.png").display()
+    ));
+    assert!(out.contains("-state kept1-1"), "{out}");
+    assert!(
+        out.contains("data=one") && !out.contains("Edited"),
+        "it can still be seen: {out}"
+    );
+
+    // Arrows are for marks, and the buttons ask.
+    let out = t.send("!keydown 1 body1 key=ArrowRight");
+    assert!(!out.contains("title="), "{out}");
+    t.send("!change 1 marks1-1-0 data=two");
+    let out = t.send("!press 1 do1-next");
+    assert!(out.contains("+app-window question1"), "{out}");
+    let out = t.send("!press 2 answer1-discard");
+    assert!(
+        out.contains("title=b.gif") && out.contains("+file-preview pic1-2-0"),
+        "{out}"
+    );
+    std::fs::remove_dir_all(folder).unwrap();
+}
+
+#[test]
+fn marks_from_before_a_crash() {
+    let mut t = Test::new();
+    t.0.ask();
+    let out = t.send(
+        "+state kept2-1 path=\"/none/a.pdf\" page=1 data=one \
+         +state kept2-3 path=\"/none/a.pdf\" page=3 data=three \
+         +state kept1-1 path=\"/none/b.pdf\" page=1 data=other",
+    );
+    assert!(out.contains("-file-dialog ask0"), "{out}");
+    assert!(
+        out.contains("+app-window w2") && out.contains("+app-window w1"),
+        "{out}"
+    );
+    assert!(!out.contains("+app-window w3"), "{out}");
+    let load = "type=application/pdf pages=3 sizes=\"200x300,200x300,200x300\"";
+    t.send("!resize 0 stage2 width=500 height=400");
+    let out = t.send(&format!("!load 0 pic2-1-0 {load}"));
+    assert!(
+        out.contains("+annotation-view marks2-1-0") && out.contains("data=one"),
+        "{out}"
+    );
+    let out = t.send("!close 0 w2");
+    assert!(out.contains("+app-window question2"), "{out}");
+    // Another file has that window already.
+    let mut t = Test::new();
+    t.0.open(vec!["/none/c.pdf".into()]);
+    let out = t.send("+state kept1-1 path=\"/none/a.pdf\" page=1 data=one");
+    assert!(
+        out.contains("-state kept1-1") && out.contains("+state kept2-1"),
+        "{out}"
+    );
+}
+
+#[test]
+fn printing() {
+    let mut t = marking(Path::new("/none/a.pdf"));
+    let out = t.send("!keydown 0 body1 key=p mod-ctrl");
+    assert!(
+        out.contains("+print-dialog print1") && out.contains(" path=\"/none/a.pdf\""),
+        "{out}"
+    );
+    let out = t.send("!print 0 print1 printer=Office copies=1");
+    assert!(out.contains("-print-dialog print1"), "{out}");
+    // With marks, it is what one sees.
+    t.send("!change 0 marks1-1-0 data=one");
+    let out = t.send("!keydown 1 body1 key=p mod-ctrl");
+    assert!(
+        out.contains("?save") && !out.contains("+print-dialog") && !out.contains(" to="),
+        "{out}"
+    );
+    let seq = asked(&t);
+    let out = t.send(&format!(".save {seq} path=\"/tmp/x.pdf\""));
+    assert!(
+        out.contains("+print-dialog print1") && out.contains(" path=\"/tmp/x.pdf\""),
+        "{out}"
+    );
+    assert!(out.contains("Edited"), "it isn't saved: {out}");
+}
+
+#[test]
+fn cropping() {
+    let folder = folder("crop");
+    let (path, new) = (folder.join("a.png"), folder.join("new"));
+    std::fs::write(&path, "old").unwrap();
+    std::fs::write(&new, "new").unwrap();
+    let mut t = marking(&path);
+    let out = t.send("!keydown 0 body1 key=k mod-ctrl");
+    assert!(
+        out.contains("+image-picker crop1") && out.contains("format=png"),
+        "{out}"
+    );
+    let select = format!(
+        "!select 0 crop1 path=\"{}\" type=image/png width=1 height=1",
+        new.display()
+    );
+    let out = t.send(&select);
+    assert!(
+        out.contains("-image-picker crop1") && out.contains("+app-window question1"),
+        "{out}"
+    );
+    assert_eq!(std::fs::read(&path).unwrap(), b"old");
+    let out = t.send("!press 1 answer1-replace");
+    assert_eq!(std::fs::read(&path).unwrap(), b"new");
+    assert!(!new.exists());
+    assert!(
+        out.contains("+file-preview pic1-1-0") && out.contains("modified=1"),
+        "{out}"
+    );
+
+    std::fs::write(&new, "newer").unwrap();
+    t.send("!keydown 1 body1 key=k mod-ctrl");
+    t.send(&select);
+    let out = t.send("!press 2 answer1-copy");
+    assert!(out.contains("name=\"a copy.png\""), "{out}");
+    let copy = folder.join("a copy.png");
+    let out = t.send(&format!("!select 1 save1 paths=\"{}\"", copy.display()));
+    assert_eq!(std::fs::read(&copy).unwrap(), b"newer");
+    assert!(out.contains("+app-window w2"), "{out}");
+    std::fs::remove_dir_all(folder).unwrap();
+
+    // Pages of paper can't be cropped.
+    let mut t = marking(Path::new("/none/a.pdf"));
+    let out = t.send("!keydown 0 body1 key=k mod-ctrl");
+    assert!(!out.contains("+image-picker"), "{out}");
+}

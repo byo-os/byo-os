@@ -3,18 +3,27 @@
 //! What is in files is read and drawn by the preview daemon, as `file-preview`. This is only about
 //! where things are: the pages that can be seen, how large they are, and which file is next.
 
-mod layout;
+//! Marks are drawn and saved by the pickers daemon, page by page, with an `annotation-view` in the place of each
+//! `file-preview`. What was drawn on all of them, and undoing it, is in `marks.rs`.
 
-use std::collections::BTreeMap;
+mod dialogs;
+mod layout;
+mod marks;
+mod tools;
+
+use std::collections::{BTreeMap, HashMap};
 use std::io;
 use std::path::{Path, PathBuf};
 
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
-use byo_kit::page::{Page, Part, Parts};
+use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
 use byo_kit::types;
+use dialogs::{After, Dialog, Question};
 use layout::{Document, Look, Spot, Zoom};
+use marks::Marks;
+use tools::{Can, Pen};
 
 const APP: &str = "org.byo.Viewer";
 const SIZE: (&str, &str) = ("900", "640");
@@ -24,19 +33,41 @@ const FILTERS: &str = "Pictures and documents:*.png *.jpg *.jpeg *.gif *.webp *.
 
 const PDF: &str = "application/pdf";
 
+/// Pictures that can be written, by how their names end, and what the pickers daemon calls that
+const WRITABLE: [(&str, &str); 4] = [
+    ("png", "png"),
+    ("jpg", "jpeg"),
+    ("jpeg", "jpeg"),
+    ("webp", "webp"),
+];
+
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
-const MENUS: [(&str, &[Item]); 4] = [
+const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
             ("open", "Open…", "Ctrl+O"),
             LINE,
+            ("save", "Save", "Ctrl+S"),
+            ("save-copy", "Save a copy…", "Ctrl+Shift+S"),
+            LINE,
+            ("print", "Print…", "Ctrl+P"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),
-    ("Edit", &[("copy", "Copy", "Ctrl+C")]),
+    (
+        "Edit",
+        &[
+            ("undo", "Undo", "Ctrl+Z"),
+            ("redo", "Redo", "Ctrl+Shift+Z"),
+            LINE,
+            ("copy", "Copy", "Ctrl+C"),
+            ("delete", "Delete the mark", "Delete"),
+        ],
+    ),
     (
         "View",
         &[
@@ -51,6 +82,16 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("sidebar", "Sidebar", "Ctrl+B"),
             ("toolbar", "Customize toolbar…", ""),
             ("full", "Full screen", "Ctrl+Shift+F"),
+        ],
+    ),
+    (
+        "Tools",
+        &[
+            ("markup", "Mark up", "Ctrl+Shift+A"),
+            ("fill", "Filled shapes", ""),
+            ("sign", "New signature…", ""),
+            LINE,
+            ("crop", "Crop…", "Ctrl+K"),
         ],
     ),
     (
@@ -79,6 +120,37 @@ fn name_of(path: &Path) -> String {
     name.to_string_lossy().into_owned()
 }
 
+/// What a picture can be written as in its place
+fn format_of(path: &Path) -> Option<&'static str> {
+    let ending = path.extension()?.to_str()?.to_ascii_lowercase();
+    let found = WRITABLE.iter().find(|(e, _)| *e == ending);
+    found.map(|(_, format)| *format)
+}
+
+fn is_same_file(a: &Path, b: &Path) -> bool {
+    a == b || std::fs::canonicalize(a).is_ok_and(|a| std::fs::canonicalize(b).is_ok_and(|b| a == b))
+}
+
+/// Have what is in one file in another as well. That keeps its permissions, and links to it stay links. Nothing is
+/// lost if it goes wrong.
+fn write_over(from: &Path, to: &Path) -> io::Result<()> {
+    let data = std::fs::read(from)?;
+    let to = std::fs::canonicalize(to).unwrap_or_else(|_| to.to_owned());
+    let new = to.with_file_name(format!(".{}.{}.new", name_of(&to), std::process::id()));
+    let write = || {
+        std::fs::write(&new, data)?;
+        if let Ok(old) = std::fs::metadata(&to) {
+            std::fs::set_permissions(&new, old.permissions())?;
+        }
+        std::fs::rename(&new, &to)
+    };
+    let written = write();
+    if written.is_err() {
+        let _ = std::fs::remove_file(&new);
+    }
+    written
+}
+
 /// The pictures in the folder of one, as one sees them there, and which it is
 fn siblings(path: &Path) -> (Vec<PathBuf>, usize) {
     let folder = path.parent().unwrap_or(Path::new("/"));
@@ -89,6 +161,14 @@ fn siblings(path: &Path) -> (Vec<PathBuf>, usize) {
     match found.iter().position(|p| p == path) {
         Some(at) => (found, at),
         None => (vec![path.to_owned()], 0),
+    }
+}
+
+/// What a window has that was opened with one file, and which it is. A picture is there with all others next to it.
+fn files_with(path: PathBuf) -> (Vec<PathBuf>, usize) {
+    match types::by_name(&name_of(&path)) == Some(PDF) {
+        true => (vec![path], 0),
+        false => siblings(&path),
     }
 }
 
@@ -151,9 +231,49 @@ struct Window {
     /// Our word counts about where it is scrolled to, until the next frame.
     is_pinned: bool,
     is_full: bool,
+    /// It is something that one can draw on.
+    can_mark: bool,
+    /// Someone draws on it.
+    is_marking: bool,
+    marks: Marks,
+    pen: Pen,
+    /// The page with a mark that is selected
+    selected: Option<u32>,
+    /// The marks are being written.
+    is_saving: bool,
+    tools: Parts,
+    dialog: Option<Dialog>,
+    /// How often we have changed files
+    versions: HashMap<PathBuf, u64>,
 }
 
 impl Window {
+    /// Whether the views of pages are those for marks
+    fn has_marks(&self) -> bool {
+        self.is_marking || !self.marks.is_empty()
+    }
+
+    /// For the views of a file that was changed
+    fn version(&self, path: &Path) -> Option<Prop> {
+        let version = self.versions.get(path)?;
+        Some(val("modified", version.to_string()))
+    }
+
+    fn is_picture(&self) -> bool {
+        self.can_mark && !self.document.is_paper
+    }
+
+    fn can(&self) -> Can {
+        let is_free = self.is_marking && !self.is_saving;
+        let (undo, redo) = self.marks.can();
+        Can {
+            draw: is_free,
+            undo: undo && !self.is_saving,
+            redo: redo && !self.is_saving,
+            delete: is_free && self.selected.is_some(),
+        }
+    }
+
     fn path(&self) -> &Path {
         &self.files[self.at]
     }
@@ -226,6 +346,21 @@ impl Window {
     }
 }
 
+/// What happens to a file with marks once it is written
+enum Then {
+    /// It is in the place of the old one, or a copy.
+    Go(After),
+    Print,
+    Crop,
+}
+
+/// Someone writes the marks into a file.
+struct Saving {
+    n: u64,
+    round: u64,
+    then: Then,
+}
+
 struct Viewer {
     out: SharedOut,
     windows: BTreeMap<u64, Window>,
@@ -236,7 +371,11 @@ struct Viewer {
     /// The windows that wait for the next frame, by the number of the request
     frames: BTreeMap<u64, u64>,
     requests: u64,
+    /// By the number of the request
+    saving: BTreeMap<u64, Saving>,
     has_motion: bool,
+    /// Everything should end, but there may still be questions.
+    is_quitting: bool,
 }
 
 impl Viewer {
@@ -253,7 +392,9 @@ impl Viewer {
             copied: None,
             frames: BTreeMap::new(),
             requests: 0,
+            saving: BTreeMap::new(),
             has_motion: true,
+            is_quitting: false,
         }
     }
 
@@ -264,15 +405,17 @@ impl Viewer {
     }
 
     fn open(&mut self, paths: Vec<PathBuf>) {
-        let (files, at) = match &paths[..] {
-            [] => return,
-            // One picture is there with all others next to it.
-            [path] if types::by_name(&name_of(path)) != Some(PDF) => siblings(path),
-            [_] => (paths, 0),
-            _ => (paths, 0),
+        let (files, at) = match <[PathBuf; 1]>::try_from(paths) {
+            Ok([path]) => files_with(path),
+            Err(paths) if paths.is_empty() => return,
+            Err(paths) => (paths, 0),
         };
         self.next += 1;
-        let n = self.next;
+        self.open_as(self.next, files, at);
+    }
+
+    /// Open a window with this number.
+    fn open_as(&mut self, n: u64, files: Vec<PathBuf>, at: usize) {
         let window = [
             val("title", ""),
             val("app-id", APP),
@@ -297,6 +440,7 @@ impl Viewer {
                         ),
                     ];
                     page.put("toolbar", &format!("bar{n}"), &bar);
+                    page.view(&format!("tools{n}"), "hidden", |_| ());
                     page.view(
                         &format!("rest{n}"),
                         "w-full flex-1 min-h-0 flex-row",
@@ -341,20 +485,32 @@ impl Viewer {
             zooming: None,
             is_pinned: false,
             is_full: false,
+            can_mark: false,
+            is_marking: false,
+            marks: Marks::default(),
+            pen: Pen::default(),
+            selected: None,
+            is_saving: false,
+            tools: Parts::default(),
+            dialog: None,
+            versions: HashMap::new(),
         };
         self.windows.insert(n, window);
         self.show(n, at);
     }
 
-    /// Show another one of the files.
+    /// Show another one of the files. What was drawn on the last one is gone.
     fn show(&mut self, n: u64, at: usize) {
+        if self.windows.get(&n).is_none_or(|w| at >= w.files.len()) {
+            return;
+        }
+        self.forget_marks(n);
         let Some(window) = self.windows.get_mut(&n) else {
             return;
         };
-        if at >= window.files.len() {
-            return;
-        }
         window.at = at;
+        window.can_mark = false;
+        window.is_marking = false;
         window.round += 1;
         window.document = Document::default();
         window.zoom = Zoom::Fit;
@@ -393,6 +549,8 @@ impl Viewer {
             is_drawing: kind.starts_with("image/svg"),
             turn: window.document.turn,
         };
+        window.can_mark = !window.document.pages.is_empty()
+            && (window.document.is_paper || kind.starts_with("image/"));
         self.draw(n);
     }
 
@@ -407,6 +565,7 @@ impl Viewer {
         };
         let mut page = Page::new(());
         draw_bar(n, window, &mut page);
+        draw_tools(n, window, &mut page);
         draw_sidebar(n, window, &mut page);
         draw_stage(n, window, &mut page);
         more(&mut page);
@@ -654,8 +813,8 @@ impl Viewer {
             return;
         };
         if !window.has_pages() {
-            if to != window.at {
-                self.show(n, to);
+            if to != window.at && to < window.files.len() {
+                self.leave(n, After::Show(to));
             }
             return;
         }
@@ -679,8 +838,17 @@ impl Viewer {
             "smaller" => self.change(n, zoom(Zoom::Times(layout::step(scale, false)))),
             "actual" => self.change(n, zoom(Zoom::Times(1.0))),
             "fit" => self.change(n, zoom(Zoom::Fit)),
+            // One can't draw on turned pages, and turning isn't saved.
+            "right" | "left" if window.has_marks() => return false,
             "right" => self.change(n, |w| w.document.turn = (w.document.turn + 90) % 360),
             "left" => self.change(n, |w| w.document.turn = (w.document.turn + 270) % 360),
+            "markup" => return self.mark_up(n),
+            "undo" | "redo" => return self.undo(n, name == "undo"),
+            "delete" | "sign" | "fill" => return self.tell_marks(n, name),
+            "save" => return self.save(n, After::Nothing),
+            "save-copy" => return self.save_copy(n, After::Nothing),
+            "print" => return self.print(n),
+            "crop" => return self.crop(n),
             "previous" => self.go(n, here.saturating_sub(1)),
             "next" => self.go(n, here + 1),
             "first" => self.go(n, 0),
@@ -718,9 +886,559 @@ impl Viewer {
                 self.is_asking = true;
                 self.page(|page| page.put("file-dialog", &format!("ask{n}"), &props));
             }
-            "close" => self.close(n),
+            "close" => self.leave(n, After::Close),
             _ => return false,
         }
+        true
+    }
+
+    // -- Marks ------------------------------------------------------------------------------
+
+    fn mark_up(&mut self, n: u64) -> bool {
+        let Some(window) = self.windows.get(&n).filter(|w| w.can_mark) else {
+            return false;
+        };
+        let is_turned = window.document.turn != 0;
+        let change = |window: &mut Window| {
+            window.is_marking = !window.is_marking;
+            window.selected = None;
+            window.document.turn = 0;
+        };
+        if is_turned {
+            self.change(n, change);
+            return true;
+        }
+        self.settle(n);
+        if let Some(window) = self.windows.get_mut(&n) {
+            change(window);
+        }
+        self.draw(n);
+        true
+    }
+
+    fn undo(&mut self, n: u64, is_undo: bool) -> bool {
+        let Some(window) = self.windows.get_mut(&n).filter(|w| !w.is_saving) else {
+            return false;
+        };
+        let page = match is_undo {
+            true => window.marks.undo(),
+            false => window.marks.redo(),
+        };
+        let Some(page) = page else {
+            return false;
+        };
+        self.keep(n, page);
+        self.draw(n);
+        true
+    }
+
+    /// Something that the view of a page does with its marks
+    fn tell_marks(&mut self, n: u64, name: &str) -> bool {
+        let Some(window) = self.windows.get_mut(&n).filter(|w| w.can().draw) else {
+            return false;
+        };
+        let page = match (name, window.selected) {
+            (_, Some(page)) => page,
+            ("sign", None) => window.page() as u32 + 1,
+            ("fill", None) => {
+                window.pen.is_filled = !window.pen.is_filled;
+                self.draw(n);
+                return true;
+            }
+            _ => return false,
+        };
+        let view = view_of(n, window, page);
+        self.page(|page| page.message("do", &view, &[val("name", name)]));
+        true
+    }
+
+    /// The pen is another one, and so is the mark that is selected.
+    fn set_pen(&mut self, n: u64, name: &str, value: &str) {
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        match name {
+            "color" => window.pen.set_color(value),
+            _ => value.clone_into(&mut window.pen.width),
+        }
+        let view = window.selected.map(|page| view_of(n, window, page));
+        self.draw_with(n, |page| {
+            if let Some(view) = view {
+                page.message("do", &view, &[val("name", name), val("value", value)]);
+            }
+        });
+    }
+
+    /// What the view of a page says
+    fn marks_event(&mut self, n: u64, kind: &str, rest: &str, props: &[Prop]) -> bool {
+        let Some(window) = self.windows.get_mut(&n) else {
+            return false;
+        };
+        let place = rest.split_once('-');
+        let place = place.and_then(|(r, i)| Some((r.parse::<u64>().ok()?, i.parse::<u32>().ok()?)));
+        let Some((_, index)) = place.filter(|(round, _)| *round == window.round) else {
+            return false;
+        };
+        let page = index + 1;
+        match kind {
+            "load" => {
+                if let Some(data) = get(props, "data") {
+                    window.marks.found(page, data);
+                }
+            }
+            "change" => {
+                let Some(data) = get(props, "data") else {
+                    return false;
+                };
+                window.marks.change(page, data, has(props, "unfinished"));
+                self.keep(n, page);
+                self.draw(n);
+            }
+            "select" => {
+                let old = window.selected;
+                let new = has(props, "selected").then_some(page);
+                if new.is_none() && old != Some(page) {
+                    return true;
+                }
+                window.selected = new;
+                // Only one at a time, whichever page it is on
+                let other = old.filter(|o| *o != page);
+                let other = other.map(|page| view_of(n, window, page));
+                self.draw_with(n, |page| {
+                    if let Some(view) = other {
+                        page.message("do", &view, &[val("name", "deselect")]);
+                    }
+                });
+            }
+            "tool" => {
+                get(props, "value")
+                    .unwrap_or_default()
+                    .clone_into(&mut window.pen.tool);
+                self.draw(n);
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// What was drawn survives a crash of ours.
+    fn keep(&self, n: u64, page: u32) {
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        let props = [
+            val("path", window.path().to_string_lossy()),
+            val("page", page.to_string()),
+            val("data", window.marks.get(page).unwrap_or_default()),
+        ];
+        self.page(|out| out.put("state", &format!("kept{n}-{page}"), &props));
+    }
+
+    /// Nothing of it would be lost any more.
+    fn drop_kept(&self, n: u64) {
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        self.page(|out| {
+            for page in window.marks.pages() {
+                out.remove("state", &format!("kept{n}-{page}"));
+            }
+        });
+    }
+
+    fn forget_marks(&mut self, n: u64) {
+        self.drop_kept(n);
+        if let Some(window) = self.windows.get_mut(&n) {
+            window.marks = Marks::default();
+            window.selected = None;
+            window.is_saving = false;
+        }
+    }
+
+    /// Marks from before a crash, on one page. Their windows come back with them.
+    fn restore(&mut self, id: &str, props: &[Prop]) {
+        let place = id
+            .strip_prefix("kept")
+            .and_then(|rest| rest.split_once('-'));
+        let old = place.and_then(|(n, _)| n.parse::<u64>().ok());
+        let page = number(props, "page").map(|p| p as u32);
+        let (Some(old), Some(page), Some(path), Some(data)) =
+            (old, page, get(props, "path"), get(props, "data"))
+        else {
+            return self.page(|page| page.remove("state", id));
+        };
+        let path = PathBuf::from(path);
+        // All pages of a window have the same path, and one that was opened with it again will do.
+        let found = self.windows.iter().find(|(_, w)| w.path() == path);
+        let n = found.map(|(n, _)| *n).unwrap_or_else(|| {
+            let n = match self.windows.contains_key(&old) {
+                true => self.next + 1,
+                false => old,
+            };
+            self.next = self.next.max(n);
+            let (files, at) = files_with(path);
+            self.open_as(n, files, at);
+            n
+        });
+        if n != old {
+            self.page(|page| page.remove("state", id));
+        }
+        if let Some(window) = self.windows.get_mut(&n) {
+            window.is_marking = true;
+            window.marks.restore(page, data);
+        }
+        // There is something to look at now.
+        if std::mem::take(&mut self.is_asking) {
+            self.page(|page| page.remove("file-dialog", "ask0"));
+        }
+        self.keep(n, page);
+        self.draw(n);
+    }
+
+    // -- Saving, printing and cropping ------------------------------------------------------
+
+    /// Do something that ends what is there, but ask first if marks would be lost.
+    fn leave(&mut self, n: u64, after: After) {
+        match self.windows.get(&n).is_some_and(|w| w.marks.is_changed()) {
+            true => self.open_dialog(n, Dialog::Ask(Question::Unsaved(after))),
+            false => self.go_on(n, after),
+        }
+    }
+
+    fn go_on(&mut self, n: u64, after: After) {
+        match after {
+            After::Nothing => self.draw(n),
+            After::Show(at) => self.show(n, at),
+            After::Close => {
+                self.close(n);
+                if self.is_quitting {
+                    self.quit();
+                }
+            }
+        }
+    }
+
+    /// End everything, one window after the other.
+    fn quit(&mut self) {
+        self.is_quitting = true;
+        let all: Vec<u64> = self.windows.keys().copied().collect();
+        for n in all {
+            let is_changed = self.windows.get(&n).is_some_and(|w| w.marks.is_changed());
+            if is_changed {
+                self.page(|page| page.message("activate", &format!("w{n}"), &[]));
+                return self.leave(n, After::Close);
+            }
+            self.close(n);
+        }
+    }
+
+    fn open_dialog(&mut self, n: u64, dialog: Dialog) {
+        self.close_dialog(n);
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        let path = window.path().to_owned();
+        let (kind, id) = dialog.object(n);
+        let mut props = vec![val("parent", format!("w{n}"))];
+        let mut page = Page::new(());
+        match &dialog {
+            Dialog::Ask(question) => {
+                question.draw(n, APP, &name_of(&path), &mut page);
+            }
+            Dialog::SaveMarks(_) | Dialog::SaveCrop(_) => {
+                let start = path.file_stem().unwrap_or_default().to_string_lossy();
+                let is_kept = window.marks.is_empty() && matches!(dialog, Dialog::SaveMarks(_));
+                let ending = match path.extension().map(|e| e.to_string_lossy()) {
+                    // As it is written, if that is possible
+                    Some(ending) if is_kept || format_of(&path).is_some() => ending.into_owned(),
+                    _ if window.document.is_paper => "pdf".to_owned(),
+                    _ => "png".to_owned(),
+                };
+                props.extend([
+                    val("mode", "save"),
+                    val("title", "Save a copy"),
+                    val("accept", "Save"),
+                    val("name", format!("{start} copy.{ending}")),
+                ]);
+                let folder = path.parent().unwrap_or(Path::new("/"));
+                props.push(val("folder", folder.to_string_lossy()));
+                page.put(kind, &id, &props);
+            }
+            // These are opened by those who know what is in them.
+            Dialog::Print | Dialog::Crop => {}
+        }
+        window.dialog = Some(dialog);
+        page.send(&self.out);
+    }
+
+    fn close_dialog(&mut self, n: u64) -> Option<Dialog> {
+        let dialog = self.windows.get_mut(&n)?.dialog.take()?;
+        let (kind, id) = dialog.object(n);
+        self.page(|page| page.remove(kind, &id));
+        Some(dialog)
+    }
+
+    fn fail(&mut self, n: u64, title: &str, why: &str) {
+        self.is_quitting = false;
+        let question = Question::Error(title.to_owned(), why.to_owned());
+        self.open_dialog(n, Dialog::Ask(question));
+    }
+
+    /// Save into the file, or a copy if it is of a kind that can't be written.
+    fn save(&mut self, n: u64, after: After) -> bool {
+        let Some(window) = self.windows.get(&n).filter(|w| !w.marks.is_empty()) else {
+            return false;
+        };
+        let path = window.path().to_owned();
+        match window.document.is_paper || format_of(&path).is_some() {
+            true => self.write_marks(n, Some(path), Then::Go(after)),
+            false => self.save_copy(n, after),
+        }
+    }
+
+    fn save_copy(&mut self, n: u64, after: After) -> bool {
+        let is_there = self.windows.get(&n).is_some_and(|w| w.can_mark);
+        if is_there {
+            self.open_dialog(n, Dialog::SaveMarks(after));
+        }
+        is_there
+    }
+
+    /// A copy of the file as it is, as nobody has drawn on it
+    fn copy_file(&mut self, n: u64, to: &Path) {
+        let Some(path) = self.windows.get(&n).map(|w| w.path().to_owned()) else {
+            return;
+        };
+        let kind = |path: &Path| types::by_name(&name_of(path));
+        if kind(&path) != kind(to) {
+            let why = format!("It has to be of the same kind as “{}”.", name_of(&path));
+            return self.fail(n, "The copy can’t be saved", &why);
+        }
+        if is_same_file(&path, to) {
+            return;
+        }
+        if let Err(e) = write_over(&path, to) {
+            self.fail(n, "The copy can’t be saved", &e.to_string());
+        }
+    }
+
+    /// Have the marks written into a file. Without a path, it is one for a moment.
+    fn write_marks(&mut self, n: u64, to: Option<PathBuf>, then: Then) -> bool {
+        let Some(window) = self.windows.get_mut(&n).filter(|w| !w.is_saving) else {
+            return false;
+        };
+        window.is_saving = true;
+        let round = window.round;
+        // The first page is always there.
+        let view = view_of(n, window, 1);
+        let mut props = vec![val("data", window.marks.all())];
+        props.extend(to.map(|to| val("to", to.to_string_lossy())));
+        // Nothing can be drawn that wouldn't be in the file.
+        self.draw(n);
+        self.requests += 1;
+        let seq = self.requests;
+        self.saving.insert(seq, Saving { n, round, then });
+        self.out.batch(|em| em.request("save", seq, &view, &props));
+        true
+    }
+
+    fn written(&mut self, seq: u64, props: &[Prop]) {
+        let Some(Saving { n, round, then }) = self.saving.remove(&seq) else {
+            return;
+        };
+        let Some(window) = self.windows.get_mut(&n).filter(|w| w.round == round) else {
+            return;
+        };
+        window.is_saving = false;
+        let path = match (get(props, "path"), get(props, "error")) {
+            (Some(path), None) => PathBuf::from(path),
+            (_, error) => {
+                let why = match error {
+                    None | Some("unhandled") => "The program that draws on pictures isn’t running.",
+                    Some(why) => why,
+                };
+                self.draw(n);
+                return self.fail(n, "This can’t be saved", why);
+            }
+        };
+        let is_over = is_same_file(&path, window.path());
+        match then {
+            Then::Go(after) => {
+                match is_over {
+                    true => self.has_changed(n),
+                    false => {
+                        self.drop_kept(n);
+                        if let Some(window) = self.windows.get_mut(&n) {
+                            window.marks.saved();
+                        }
+                    }
+                }
+                self.go_on(n, after);
+            }
+            Then::Print => {
+                self.draw(n);
+                self.open_print(n, &path);
+            }
+            Then::Crop => {
+                self.draw(n);
+                self.open_crop(n, &path);
+            }
+        }
+    }
+
+    /// The file that is shown is another one now, which has all marks.
+    fn has_changed(&mut self, n: u64) {
+        self.forget_marks(n);
+        if let Some(window) = self.windows.get_mut(&n) {
+            let path = window.path().to_owned();
+            *window.versions.entry(path).or_default() += 1;
+        }
+    }
+
+    fn print(&mut self, n: u64) -> bool {
+        let Some(window) = self.windows.get(&n).filter(|w| w.can_mark) else {
+            return false;
+        };
+        let path = window.path().to_owned();
+        match window.marks.is_empty() {
+            true => self.open_print(n, &path),
+            // What one sees is what is printed.
+            false => return self.write_marks(n, None, Then::Print),
+        }
+        true
+    }
+
+    fn open_print(&mut self, n: u64, path: &Path) {
+        self.open_dialog(n, Dialog::Print);
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        let is_paper = window.document.is_paper;
+        let props = [
+            val("parent", format!("w{n}")),
+            val("title", name_of(window.path())),
+            val("page", (window.page() + 1).to_string()),
+            val(
+                if is_paper { "path" } else { "paths" },
+                path.to_string_lossy(),
+            ),
+        ];
+        self.page(|page| page.put("print-dialog", &format!("print{n}"), &props));
+    }
+
+    fn crop(&mut self, n: u64) -> bool {
+        let Some(window) = self.windows.get(&n).filter(|w| w.is_picture()) else {
+            return false;
+        };
+        let path = window.path().to_owned();
+        match window.marks.is_empty() {
+            true => self.open_crop(n, &path),
+            false => return self.write_marks(n, None, Then::Crop),
+        }
+        true
+    }
+
+    fn open_crop(&mut self, n: u64, path: &Path) {
+        self.open_dialog(n, Dialog::Crop);
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        let props = [
+            val("parent", format!("w{n}")),
+            val("title", "Crop"),
+            val("accept", "Crop"),
+            val("path", path.to_string_lossy()),
+            val("format", format_of(window.path()).unwrap_or("png")),
+        ];
+        self.page(|page| page.put("image-picker", &format!("crop{n}"), &props));
+    }
+
+    /// The picker has made a new picture.
+    fn cropped(&mut self, n: u64, picture: PathBuf) {
+        let path = self.windows.get(&n).map(Window::path);
+        match path.is_some_and(|p| format_of(p).is_some()) {
+            true => self.open_dialog(n, Dialog::Ask(Question::Crop(picture))),
+            false => self.open_dialog(n, Dialog::SaveCrop(picture)),
+        }
+    }
+
+    fn save_crop(&mut self, n: u64, picture: &Path, to: &Path) {
+        if let Err(e) = write_over(picture, to) {
+            return self.fail(n, "The picture can’t be saved", &e.to_string());
+        }
+        let _ = std::fs::remove_file(picture);
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        if !is_same_file(to, window.path()) {
+            return self.open(vec![to.to_owned()]);
+        }
+        window.is_marking = false;
+        self.has_changed(n);
+        self.draw(n);
+    }
+
+    /// What someone has said to a dialog. Without anything, it was closed.
+    fn answered(&mut self, n: u64, answer: Option<&str>) {
+        let Some(dialog) = self.close_dialog(n) else {
+            return;
+        };
+        let Some(answer) = answer else {
+            self.is_quitting = false;
+            // The list may say that something else is selected.
+            return self.draw(n);
+        };
+        match dialog {
+            Dialog::Ask(Question::Unsaved(after)) => match answer {
+                "save" => {
+                    self.save(n, after);
+                }
+                _ => {
+                    self.forget_marks(n);
+                    self.go_on(n, after);
+                }
+            },
+            Dialog::Ask(Question::Crop(picture)) => match answer {
+                "copy" => self.open_dialog(n, Dialog::SaveCrop(picture)),
+                _ => {
+                    let path = self.windows.get(&n).map(|w| w.path().to_owned());
+                    if let Some(path) = path {
+                        self.save_crop(n, &picture, &path);
+                    }
+                }
+            },
+            Dialog::Ask(Question::Error(..)) | Dialog::Print => {}
+            Dialog::SaveMarks(after) => {
+                if self.windows.get(&n).is_some_and(|w| w.marks.is_empty()) {
+                    return self.copy_file(n, Path::new(answer));
+                }
+                self.write_marks(n, Some(answer.into()), Then::Go(after));
+            }
+            Dialog::SaveCrop(picture) => self.save_crop(n, &picture, Path::new(answer)),
+            Dialog::Crop => self.cropped(n, answer.into()),
+        }
+    }
+
+    fn dialog_event(&mut self, n: u64, part: &str, kind: &str, rest: &str, props: &[Prop]) -> bool {
+        let Some(dialog) = self.windows.get(&n).and_then(|w| w.dialog.as_ref()) else {
+            return false;
+        };
+        let answer = match (part, kind) {
+            ("save" | "crop", "select") => {
+                let path = get(props, "path").or_else(|| get(props, "paths")?.lines().next());
+                path.filter(|p| !p.is_empty())
+            }
+            ("answer", "press") => Some(rest),
+            ("questionbody", "keydown") => match (get(props, "key"), dialog) {
+                (Some("Escape"), _) => None,
+                (Some("Enter"), Dialog::Ask(question)) => question.answers().last().map(|a| a.0),
+                _ => return false,
+            },
+            ("save" | "crop" | "print" | "question", "close") | ("print", "print") => None,
+            _ => return false,
+        };
+        let answer = answer.filter(|a| *a != "cancel").map(str::to_owned);
+        self.answered(n, answer.as_deref());
         true
     }
 
@@ -755,6 +1473,8 @@ impl Viewer {
     }
 
     fn close(&mut self, n: u64) {
+        self.close_dialog(n);
+        self.drop_kept(n);
         self.windows.remove(&n);
         self.page(|page| {
             page.remove("menu", &format!("menu{n}"));
@@ -783,12 +1503,19 @@ impl Viewer {
                 let handled = self.event(kind.as_str(), &id, &props);
                 let handled = [val("handled", handled.to_string())];
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
-                let is_done = self.windows.is_empty() && !self.is_asking;
-                return !is_done && !(kind.as_str() == "quit" && id == "main");
+                return !self.is_done();
             }
             Command::Response {
                 kind, seq, props, ..
             } if kind.as_str() == "frame" => self.frame(seq, number(&props, "time")),
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "save" => {
+                self.written(seq, &props);
+                // The window may only have waited for that.
+                return !self.is_done();
+            }
+            Command::Upsert { kind, id, props } if kind == "state" => self.restore(&id, &props),
             Command::Upsert { kind, props, .. } if kind == "appearance" => {
                 self.has_motion = !has(&props, "reduced-motion");
             }
@@ -804,6 +1531,10 @@ impl Viewer {
         true
     }
 
+    fn is_done(&self) -> bool {
+        self.windows.is_empty() && (!self.is_asking || self.is_quitting)
+    }
+
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
@@ -812,6 +1543,7 @@ impl Viewer {
             match kind {
                 "open" => self.open(paths.map(PathBuf::from).collect()),
                 "activate" if self.windows.is_empty() => self.ask(),
+                "quit" => self.quit(),
                 _ => return false,
             }
             return true;
@@ -827,9 +1559,27 @@ impl Viewer {
             }
             ("body", "keydown") => return self.key(n, props, seat),
             ("pic", "load") => self.loaded(n, props),
-            ("w", "close") => self.close(n),
-            ("w", "configure") => {
+            ("marks", _) => return self.marks_event(n, kind, rest, props),
+            ("tool", "press") => {
                 if let Some(window) = self.windows.get_mut(&n) {
+                    rest.clone_into(&mut window.pen.tool);
+                }
+                self.draw(n);
+            }
+            // While someone still chooses a color, nothing has it yet.
+            ("color", "input") => {}
+            ("color" | "width", "change") => {
+                self.set_pen(n, part, get(props, "value").unwrap_or_default());
+            }
+            ("question", "activate") => {
+                self.page(|page| page.focus(&format!("questionbody{n}"), seat));
+            }
+            ("save" | "crop" | "print" | "answer" | "questionbody", _) | ("question", "close") => {
+                return self.dialog_event(n, part, kind, rest, props);
+            }
+            ("w", "close") => self.leave(n, After::Close),
+            ("w" | "question", "configure") => {
+                if let Some(window) = self.windows.get_mut(&n).filter(|_| part == "w") {
                     window.is_full = get(props, "mode") == Some("fullscreen");
                 }
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -904,6 +1654,10 @@ impl Viewer {
                 }
             }
             ("hold", "pinch") => return self.pinch(n, props),
+            // Dots are drawn fast.
+            ("all", "dblclick") if self.windows.get(&n).is_some_and(|w| w.is_marking) => {
+                return false;
+            }
             ("all", "dblclick") => {
                 let scroll = self.windows.get(&n).map_or((0.0, 0.0), |w| w.scroll);
                 let at = |name| number(props, name).unwrap_or(0.0);
@@ -952,7 +1706,10 @@ impl Viewer {
         let space = window.space.1;
         let is_wider = window.document.place(window.scale()).1.0 > window.space.0 + 0.5;
         let is_paper = window.document.is_paper;
+        // Without a mark that they move, arrows shouldn't end what someone is drawing.
+        let is_drawing = window.is_marking && !window.has_pages();
         let action = match get(props, "key").unwrap_or_default() {
+            "Escape" if window.is_marking => "markup",
             "ArrowLeft" if is_wider => return self.scrolled(n, (-60.0, 0.0)),
             "ArrowRight" if is_wider => return self.scrolled(n, (60.0, 0.0)),
             "ArrowUp" if is_paper || window.is_larger() => return self.scrolled(n, (0.0, -60.0)),
@@ -966,6 +1723,12 @@ impl Viewer {
                     space - 40.0
                 };
                 return self.scrolled(n, (0.0, by));
+            }
+            "ArrowLeft" | "ArrowUp" | "PageUp" | "Backspace" | "ArrowRight" | "ArrowDown"
+            | "PageDown" | " " | "Home" | "End"
+                if is_drawing =>
+            {
+                return false;
             }
             "ArrowLeft" | "ArrowUp" | "PageUp" | "Backspace" => "previous",
             "ArrowRight" | "ArrowDown" | "PageDown" | " " => "next",
@@ -988,6 +1751,26 @@ impl Viewer {
         self.scroll_by(n, by);
         true
     }
+}
+
+/// The ID of the view with the marks of a page
+fn view_of(n: u64, window: &Window, page: u32) -> String {
+    format!("marks{n}-{}-{}", window.round, page.saturating_sub(1))
+}
+
+/// What one can draw with, while one does
+fn draw_tools(n: u64, window: &mut Window, page: &mut Page) {
+    let id = format!("tools{n}");
+    let class = if window.is_marking {
+        "w-full shrink-0"
+    } else {
+        "hidden"
+    };
+    let bar = window
+        .is_marking
+        .then(|| tools::draw(n, &window.pen, &window.can()));
+    page.patch("view", &id, &[val("class", class)]);
+    window.tools.update(&id, bar.into_iter().collect(), page);
 }
 
 fn draw_menus(n: u64, page: &mut Page) {
@@ -1069,6 +1852,10 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 let line = if note.is_empty() { "" } else { "  ·  " };
                 note += &format!("{line}{width} × {height}");
             }
+            if window.marks.is_changed() {
+                let line = if note.is_empty() { "" } else { "  ·  " };
+                note += &format!("{line}Edited");
+            }
             page.text(&format!("note{n}"), &note, "text-xs text-fg-muted truncate");
         });
         let percent = window.percent();
@@ -1107,8 +1894,13 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 );
             },
         );
+        let mut markup = vec![val("name", "markup")];
+        markup.extend(unless(window.can_mark));
+        flag_if(&mut markup, "selected", window.is_marking);
+        let icon = "sf:pencil.tip.crop.circle fd:draw-freehand";
+        button(page, "markup", icon, "Mark up", &markup);
         let mut turn = vec![val("name", "turn")];
-        turn.extend(unless(is_known));
+        turn.extend(unless(is_known && !window.has_marks()));
         button(
             page,
             "right",
@@ -1137,6 +1929,9 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 "sf:1.magnifyingglass fd:zoom-original",
                 "Actual size",
             ),
+            ("crop", "sf:crop fd:transform-crop", "Crop…"),
+            ("print", "sf:printer fd:document-print", "Print…"),
+            ("save", "sf:square.and.arrow.down fd:document-save", "Save"),
             ("copy", "sf:doc.on.doc fd:edit-copy", "Copy"),
             ("open", "sf:folder fd:document-open", "Open…"),
             (
@@ -1210,20 +2005,26 @@ fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
                     true => (window.path(), (i + 1).to_string()),
                     false => (&*window.files[i], name_of(&window.files[i])),
                 };
+                let version = window.version(path);
                 let path = val("path", path.to_string_lossy());
                 let picture = format!("{id}-pic");
                 match has_pages {
                     true => {
-                        let props = [
+                        let mut props = vec![
                             path,
                             val("page", (i + 1).to_string()),
                             val("detail", "200"),
                             val("turn", window.document.turn.to_string()),
                             val("class", "w-full flex-1 min-h-0"),
                         ];
+                        props.extend(version);
                         page.put("file-preview", &picture, &props);
                     }
-                    false => page.put("thumbnail", &picture, &[path, val("size", "88")]),
+                    false => {
+                        let mut props = vec![path, val("size", "88")];
+                        props.extend(version);
+                        page.put("thumbnail", &picture, &props);
+                    }
                 }
                 page.text(
                     &format!("{id}-t"),
@@ -1240,11 +2041,33 @@ fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
 fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
     let round = window.round;
     let path = window.path().to_string_lossy().into_owned();
+    let version = window.version(window.path());
+    let has_marks = window.has_marks() && !window.document.pages.is_empty();
+    let can_draw = window.can().draw;
+    let (marks, pen) = (&window.marks, &window.pen);
     let picture = |page: &mut Page, index: usize, more: &[Prop]| {
         let mut props = vec![val("path", &*path), val("class", "w-full h-full")];
-        props.extend((index == 0).then(|| val("events", "load")));
+        props.extend(version.clone());
         props.extend_from_slice(more);
-        page.put("file-preview", &format!("pic{n}-{round}-{index}"), &props);
+        if !has_marks {
+            props.extend((index == 0).then(|| val("events", "load")));
+            page.put("file-preview", &format!("pic{n}-{round}-{index}"), &props);
+            return;
+        }
+        let number = index as u32 + 1;
+        props.extend(marks.get(number).map(|data| val("data", data)));
+        props.extend([
+            val("tool", &*pen.tool),
+            val("color", pen.color()),
+            val("width", &*pen.width),
+            val("fill", pen.is_filled.to_string()),
+        ]);
+        flag_if(&mut props, "read-only", !can_draw);
+        page.put(
+            "annotation-view",
+            &format!("marks{n}-{round}-{index}"),
+            &props,
+        );
     };
     let all = format!("all{n}");
     if window.document.pages.is_empty() {
@@ -1308,11 +2131,11 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
                     val("height", place.height.to_string()),
                 ];
                 page.put_with("view", id, &props, |page| {
-                    let more = [
+                    let mut more = vec![
                         val("page", (place.index + 1).to_string()),
-                        val("turn", turn.to_string()),
                         val("detail", layout::detail(place, 6400).to_string()),
                     ];
+                    more.extend((!has_marks).then(|| val("turn", turn.to_string())));
                     picture(page, place.index, &more);
                 });
             },
