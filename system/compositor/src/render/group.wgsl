@@ -87,6 +87,10 @@ fn waves(at: vec2<f32>) -> f32 {
         + 0.2 * sin((bent.x - bent.y) / 8.0);
 }
 
+// How much of a reflection there is with a light theme. On something white, colors stand out a lot
+// more than on something dark, above all those of a wallpaper that isn't pale itself.
+const REFLECTION_IN_LIGHT: f32 = 0.22;
+
 // A bubble mirrors all around it. What is right next to it is squeezed into the rim, along a
 // hyperbola. What is farther away, up to `reach`, gets the space from there to the middle, so it
 // is seen on top of what is in the bubble.
@@ -125,7 +129,8 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     // Fresnel: it mirrors the most where one sees it at a flat angle, and hardly where it faces
     // the viewer. A real film has a much steeper curve, but one couldn't see anything in it.
     let fresnel = pow(1.0 - min(depth, 1.0), mix(1.1, 0.8, large));
-    let most = params.mirror * fresnel * mix(0.2 + 0.8 * vivid, 1.0, 0.8 * large) * smoothstep(0.0, 0.3, near);
+    let strongest = params.mirror * fresnel * mix(0.2 + 0.8 * vivid, 1.0, 0.8 * large) * smoothstep(0.0, 0.3, near);
+    let most = min(strongest, mix(2.0, 1.0, params.is_light)) * mix(1.0, REFLECTION_IN_LIGHT, params.is_light);
     // Light adds to what is there. Something bright has no room for more, and would only become
     // white, so there it takes on the color.
     // There is text on large ones, which has to stay as dark or as bright as it is. So all of
