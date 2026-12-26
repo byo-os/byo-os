@@ -48,8 +48,9 @@ The light leans to the pointer if it is within 240 px, but not with `reduced-mot
 brighter towards the lamp at the upper left. The colors move a bit with the pointer, as the light does. It is
 drawn over the background, and doesn't need one. It is made for `rounded-full`, but follows any corners, and how
 wide the film is depends on the shorter side. What is in the view is on top of it, so leave some space at the edge.
-Buttons in the toolbar of Files have it, and none if they can't be used. In the dark the film is fainter and
-deeper: one only sees the light that it reflects.
+Buttons in the toolbar of Files have it, and only an outline if they can't be used. In the dark the film is
+deeper, as one only sees the light that it reflects, and all of a bubble is fainter, as light stands out more there
+(`bubble_strength` in `relief.rs`).
 
 With `mirror`, a bubble reflects what is up to 150 px away in all directions: what is right next to it
 is squeezed into the rim, and what is farther away gets more space towards the middle, along a hyperbola. That is

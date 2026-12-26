@@ -52,6 +52,15 @@ impl UiMaterial for ReliefMaterial {
     }
 }
 
+/// How much one sees of a bubble. In the dark, the same light stands out much more.
+pub fn bubble_strength(bubble: f32) -> f32 {
+    let most = match theme::current().is_light {
+        true => 0.7,
+        false => 0.3,
+    };
+    bubble.clamp(0.0, 1.0) * most
+}
+
 /// How wide the edge of something is, in logical pixels
 pub fn edge(relief: f32) -> f32 {
     relief.abs() * EDGE
@@ -105,7 +114,7 @@ pub fn draw_reliefs(
         .and_then(Window::physical_cursor_position);
     let pointer = pointer.filter(|_| !theme::current().has_reduced_motion);
     for (entity, effects, background, node, transform, old) in &nodes {
-        let bubble = effects.bubble.clamp(0.0, 1.0);
+        let bubble = bubble_strength(effects.bubble);
         let is_raised = effects.relief.abs() >= 0.01 && !background.0.is_fully_transparent();
         let is_flat = !is_raised && bubble < 0.01;
         if is_flat {

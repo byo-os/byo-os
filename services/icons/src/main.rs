@@ -10,6 +10,10 @@ use byo_kit::out::{Image, SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
+mod tint;
+
+use tint::Tint;
+
 /// So many pictures stay in memory that nobody shows now.
 const SPARE: usize = 200;
 
@@ -18,8 +22,9 @@ const MOST_NAMES: usize = 16;
 
 const OBSERVED: [&str; 2] = ["appearance", "application"];
 
-/// A name with its prefix, as in `sf:arrow.left`, and how large it is on the screen
-type Key = (String, u32);
+/// A name with its prefix, as in `sf:arrow.left`, how large it is on the screen, and whether it
+/// has the accent color
+type Key = (String, u32, bool);
 
 struct Known {
     /// `None` if there is no such icon
@@ -33,6 +38,7 @@ struct Shown {
     number: u64,
     names: Vec<String>,
     size: u32,
+    has_accent: bool,
     class: String,
     is_hidden: bool,
 }
@@ -48,6 +54,8 @@ struct Icons {
     known: HashMap<Key, Known>,
     /// The icons of apps, by the names of their objects
     apps: HashMap<String, String>,
+    /// What the accent color changes, if it isn't the usual one
+    tint: Option<Tint>,
     /// By the ID of the object of the app
     shown: HashMap<String, Shown>,
     next: u64,
@@ -66,6 +74,7 @@ impl Icons {
             out,
             known: HashMap::new(),
             apps: HashMap::new(),
+            tint: None,
             shown: HashMap::new(),
             next: 0,
             clock: 0,
@@ -103,9 +112,13 @@ impl Icons {
                 if let Some(theme) = get(&props, "icon-theme")
                     && icons::set_theme(Some(theme))
                 {
-                    let old: Vec<_> = self.known.drain().filter_map(|(_, k)| k.image).collect();
-                    self.draw_again(|_| true);
-                    old.into_iter().for_each(|i| self.out.lock().forget(i));
+                    self.load_again(|_| true, |_| true);
+                }
+                if let Some(accent) = get(&props, "accent")
+                    && self.tint != Tint::new(accent)
+                {
+                    self.tint = Tint::new(accent);
+                    self.load_again(|(.., has_accent)| *has_accent, |shown| shown.has_accent);
                 }
             }
             Command::Destroy { kind, id } if kind == "application" => self.app(&id, None),
@@ -138,6 +151,7 @@ impl Icons {
             number,
             names: names_of(get(props, "name").unwrap_or_default()),
             size: size.unwrap_or(16u32).clamp(8, 512),
+            has_accent: has(props, "accent"),
             class: get(props, "class").unwrap_or_default().to_owned(),
             is_hidden: has(props, "hidden"),
         };
@@ -151,6 +165,14 @@ impl Icons {
         body.extend(b"\n}");
         self.out.lock().send(&body);
         self.clean();
+    }
+
+    /// Forget some pictures, and draw what may have them again.
+    fn load_again(&mut self, is_old: impl Fn(&Key) -> bool, has_it: impl Fn(&Shown) -> bool) {
+        let old: Vec<_> = self.known.extract_if(|key, _| is_old(key)).collect();
+        self.draw_again(has_it);
+        let images = old.into_iter().filter_map(|(_, known)| known.image);
+        images.for_each(|image| self.out.lock().forget(image));
     }
 
     fn draw_again(&mut self, is_other: impl Fn(&Shown) -> bool) {
@@ -176,7 +198,7 @@ impl Icons {
             val("class", format!("shrink-0 {}", shown.class)),
         ];
         flag_if(&mut props, "hidden", shown.is_hidden);
-        let found = self.find(&shown.names, shown.size);
+        let found = self.find(&shown.names, shown.size, shown.has_accent);
         let id = format!("i{}", shown.number);
         page.put_with("view", &id, &props, |page| {
             let id = format!("{id}-in");
@@ -203,7 +225,7 @@ impl Icons {
     }
 
     /// The first of the names that there is something for
-    fn find(&mut self, names: &[String], size: u32) -> Option<Found> {
+    fn find(&mut self, names: &[String], size: u32, has_accent: bool) -> Option<Found> {
         self.clock += 1;
         let mut rest = names;
         while let [name, others @ ..] = rest {
@@ -215,7 +237,7 @@ impl Icons {
                 match self.apps.get(app) {
                     Some(icon) => {
                         let image = val("background-image", &**icon);
-                        return Some(Found::Picture(image, (name.clone(), size)));
+                        return Some(Found::Picture(image, (name.clone(), size, false)));
                     }
                     None => continue,
                 }
@@ -227,7 +249,7 @@ impl Icons {
                 all = names_joined(name, &others[..count]);
                 rest = &others[count..];
             }
-            if let Some(found) = self.picture((all, size)) {
+            if let Some(found) = self.picture((all, size, has_accent)) {
                 return Some(found);
             }
         }
@@ -236,11 +258,14 @@ impl Icons {
 
     fn picture(&mut self, key: Key) -> Option<Found> {
         if !self.known.contains_key(&key) {
-            let (name, size) = &key;
+            let (name, size, has_accent) = &key;
             // Twice as large, for screens with a higher resolution
-            let picture = icons::by_name(name, size * 2);
+            let mut picture = icons::by_name(name, size * 2);
             if picture.is_none() {
                 tracing::debug!("there is no icon {name}");
+            }
+            if let (Some(picture), Some(tint), true) = (&mut picture, self.tint, has_accent) {
+                tint.apply(&mut picture.rgba);
             }
             let image = picture.map(|p| self.out.lock().upload(&p));
             self.known.insert(key.clone(), Known { image, used: 0 });
@@ -259,7 +284,9 @@ impl Icons {
         let shown: Vec<_> = self.shown.values().cloned().collect();
         let mut needed = std::collections::HashSet::new();
         for shown in shown {
-            if let Some(Found::Picture(_, key)) = self.find(&shown.names, shown.size) {
+            if let Some(Found::Picture(_, key)) =
+                self.find(&shown.names, shown.size, shown.has_accent)
+            {
                 needed.insert(key);
             }
         }

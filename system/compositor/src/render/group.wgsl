@@ -83,11 +83,13 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     );
     let outwards = slope / max(length(slope), 0.0001);
     let rim = window + outwards * (max(-distance, 0.0) / scale + 1.0);
-    // What is squeezed is smeared, too, so this looks at a range of distances.
+    // This is sharp at the rim, where it only looks at what is squeezed into a pixel, and gets
+    // smeared more towards the middle.
+    let step = 0.11 / radius + 0.03 * depth;
     var seen = vec3<f32>(0.0);
     var near = 0.0;
     for (var i = 0; i < 9; i++) {
-        let sample = clamp(depth + (f32(i) - 4.0) * 0.012, 0.0, 0.75) / 0.75;
+        let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 0.75) / 0.75;
         let far = params.reach * sample * 1.4 / (sample + 0.4);
         let place = (rim + outwards * min(far, params.reach) - params.backdrop.xy) / params.backdrop.zw;
         seen += textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb / 9.0;
@@ -102,12 +104,12 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     // Fresnel: it mirrors the most where one sees it at a flat angle, and hardly where it faces
     // the viewer. A real film has a much steeper curve, but one couldn't see anything in it.
     let fresnel = pow(1.0 - min(depth, 1.0), 2.5);
-    let most = params.mirror * params.bubble * fresnel * (0.2 + 0.8 * vivid) * smoothstep(0.0, 0.3, near);
+    let most = params.mirror * fresnel * (0.2 + 0.8 * vivid) * smoothstep(0.0, 0.3, near);
     // Light adds to what is there. Something bright has no room for more, and would only become
     // white, so there it takes on the color.
     let bright = smoothstep(0.2, 0.7, dot(color.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)));
-    let tint = mix(vec3<f32>(1.0), image / max(high, 0.05), min(most, 1.0) * bright);
-    return vec4<f32>(color.rgb * tint + image * 0.45 * most * (1.0 - bright) * color.a, color.a);
+    let tint = mix(vec3<f32>(1.0), image / max(high, 0.05), params.bubble * min(most, 1.0) * bright);
+    return vec4<f32>(color.rgb * tint + image * 0.45 * params.bubble * most * (1.0 - bright) * color.a, color.a);
 }
 
 @fragment

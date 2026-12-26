@@ -62,9 +62,9 @@ const MIRROR_BLUR: f32 = 3.0;
 /// How far beyond an edge one sees in it, as a multiple of its width
 const MIRROR_REACH: f32 = 2.0;
 
-/// The same for bubbles, which mirror what is up to that far away, in logical pixels. Their
-/// middle is squeezed, so more detail would only flicker there.
-const BUBBLE_BLUR: f32 = 5.0;
+/// The same for bubbles, which mirror what is up to that far away, in logical pixels. The
+/// shader blurs that more towards the middle.
+const BUBBLE_BLUR: f32 = 2.0;
 const BUBBLE_REACH: f32 = 150.0;
 
 /// How something is put on top of what is behind it.
@@ -835,7 +835,7 @@ pub fn arrange_groups(
                 true => BUBBLE_REACH * scale,
                 false => MIRROR_REACH,
             },
-            bubble: effects.bubble.clamp(0.0, 1.0),
+            bubble: super::relief::bubble_strength(effects.bubble),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

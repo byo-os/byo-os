@@ -88,3 +88,21 @@ fn pictures_that_nobody_shows_are_forgotten() {
     let all = written();
     assert!(all.contains("a=d,d=I,i=2,") && !all.contains("a=d,d=I,i=1,"));
 }
+
+#[test]
+fn icons_with_the_accent_color_change_with_it() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    say(
+        &mut icons,
+        "?expand 0 a:x kind=icon name=mime:text/plain accent size=8 \
+         ?expand 1 a:y kind=icon name=mime:text/plain size=8 \
+         +appearance settings:look accent='#3b82f6'",
+    );
+    let first = written();
+    assert!(!first.contains("-view"), "it is the usual one: {first}");
+    say(&mut icons, "@appearance settings:look accent='#ec4899'");
+    let pink = written();
+    assert!(pink.contains("-view i1-in") && pink.contains("a=d,d=I,i=1,"));
+    assert!(!pink.contains("-view i2-in"), "{pink}");
+}

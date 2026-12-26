@@ -513,30 +513,31 @@ impl View {
         // In a window without a title bar, the buttons are next to it.
         let class = "flex-row items-center gap-1 px-safe-top-or-2 h-safe-top-or-11 shrink-0 border-b border-line-faint";
         page.view(&id("bar"), class, |page| {
-            let can = [
-                (
-                    "back",
-                    "sf:arrow.left fd:go-previous",
-                    !self.past.is_empty(),
-                ),
-                (
-                    "forward",
-                    "sf:arrow.right fd:go-next",
-                    !self.future.is_empty(),
-                ),
-                ("up", "sf:arrow.up fd:go-up", self.path.parent().is_some()),
-            ];
-            for (name, icon, can) in can {
-                // Only what can be pressed is a bubble.
-                let (back, faint) = match can {
-                    true => ("bg-control/50 bubble mirror-160 film-60", ""),
-                    false => ("", "opacity-35"),
-                };
-                let class = format!("w-8 h-8 items-center justify-center rounded-full {back}");
+            // Only what can be pressed is a bubble. Otherwise there is just its outline.
+            let look = |can| match can {
+                true => "bg-control/50 bubble mirror-160 film-60",
+                false => "border border-line/60",
+            };
+            let button = |page: &mut Page, name: &str, icon: &str, can: bool, class: &str| {
+                let class = format!("h-8 items-center justify-center rounded-full {class}");
                 page.press(&id(name), &class, |page| {
-                    page.named(&id(&format!("{name}-icon")), icon, 24, faint);
+                    let faint = if can { "" } else { "opacity-35" };
+                    page.button_icon(&id(&format!("{name}-icon")), icon, 24, faint);
                 });
-            }
+            };
+            let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
+            let class = format!(
+                "flex-row w-20 h-8 shrink-0 items-center rounded-full {}",
+                look(back || forward)
+            );
+            page.view(&id("past"), &class, |page| {
+                button(page, "back", "sf:arrow.left fd:go-previous", back, "flex-1");
+                let icon = "sf:arrow.right fd:go-next";
+                button(page, "forward", icon, forward, "flex-1");
+            });
+            let up = self.path.parent().is_some();
+            let class = format!("w-8 shrink-0 {}", look(up));
+            button(page, "up", "sf:arrow.up.folder fd:go-up", up, &class);
             let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
             page.view(&id("trail"), class, |page| {
                 let home = home();
@@ -570,12 +571,12 @@ impl View {
             page.view(&id("modes"), class, |page| {
                 for (mode, name, icon) in MODES {
                     let back = match mode == self.mode {
-                        true => "bg-accent/25",
+                        true => "bg-accent/25 bubble",
                         false => "",
                     };
                     let class = format!("w-9 h-6 items-center justify-center rounded-full {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
-                        page.named(&id(&format!("mode-{name}-icon")), icon, 20, "");
+                        page.button_icon(&id(&format!("mode-{name}-icon")), icon, 20, "");
                     });
                 }
             });
