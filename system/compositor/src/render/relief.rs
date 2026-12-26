@@ -15,7 +15,7 @@ use crate::props::types::ByoShadow;
 use crate::style::theme;
 
 /// How wide the edge is for its height
-const EDGE: f32 = 2.75;
+const EDGE: f32 = 1.45;
 
 /// The light leans to the pointer within this distance, in logical pixels.
 const REACH: f32 = 240.0;
@@ -47,16 +47,21 @@ impl UiMaterial for ReliefMaterial {
     }
 }
 
+/// How wide the edge of something is, in logical pixels
+pub fn edge(relief: f32) -> f32 {
+    relief.abs() * EDGE
+}
+
 /// The shadow of something raised, if it has no other. It only just lifts it, and is even
 /// fainter if everything is light.
 pub fn shadow(relief: f32) -> Option<ByoShadow> {
     let (alpha, size) = match theme::current().is_light {
-        true => (0.1, 0.75),
-        false => (0.3, 1.0),
+        true => (0.16, 0.75),
+        false => (0.4, 1.0),
     };
     let lift = (0.7 + 0.22 * relief.min(6.0)) * size;
     (relief > 0.0).then(|| ByoShadow {
-        color: Color::srgba(0.0, 0.0, 0.0, alpha),
+        color: Color::srgba(0.16, 0.13, 0.24, alpha),
         x_offset: Val::Px(0.45 * lift),
         y_offset: Val::Px(0.7 * lift),
         blur_radius: Val::Px(1.6 * lift),
@@ -111,7 +116,7 @@ pub fn draw_reliefs(
             color: background.0.to_linear().to_vec4(),
             lean: lean(transform.translation, pointer, scale),
             height,
-            edge: (height.abs() * EDGE).clamp(1.0, half.max(1.0)),
+            edge: edge(height).clamp(1.0, half.max(1.0)),
         };
         let Some(old) = old else {
             let material = materials.add(ReliefMaterial { params });

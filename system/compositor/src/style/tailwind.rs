@@ -977,6 +977,11 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         props.relief = height.map(|h| h * sign).or(props.relief);
         return;
     }
+    if let Some(rest) = class.strip_prefix("mirror-") {
+        let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
+        props.mirror = percent.map(|p| p / 100.0).or(props.mirror);
+        return;
+    }
     if let Some(rest) = class.strip_prefix("bevel-") {
         props.bevel = arbitrary_or(rest, |v| v.parse().ok());
         return;
@@ -3082,6 +3087,7 @@ mod tests {
     fn relief_depends_on_the_surface() {
         assert_eq!(props_from("relief-2").relief, Some(2.0));
         assert_eq!(props_from("-relief-[1.5]").relief, Some(-1.5));
+        assert_eq!(props_from("mirror-40").mirror, Some(0.4));
         assert_eq!(props_from("chrome:relief-2").relief, None);
         let mut props = ViewProps::default();
         props.safe.is_chrome = true;

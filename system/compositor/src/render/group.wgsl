@@ -23,6 +23,9 @@ struct GroupParams {
     refraction: f32,
     bevel: f32,
     has_backdrop: u32,
+    mirror: f32,
+    edge: f32,
+    reach: f32,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -99,6 +102,26 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
         // Distances are those of the node, which may be scaled.
         let scale = max(length(to_node[0]), 0.0001);
         let coverage = clamp(0.5 - distance / scale, 0.0, 1.0);
+
+        // The steep part of a raised edge mirrors what is next to it: the closer to the rim, the
+        // closer that is. As in our icons, that is only seen where the lamp doesn't shine.
+        let steep = 1.0 + distance / params.edge;
+        if params.mirror > 0.0 && steep > 0.0 && distance < 0.5 {
+            let e = vec2<f32>(0.5, 0.0);
+            let slope = vec2<f32>(
+                distance_to_edge(at + e.xy) - distance_to_edge(at - e.xy),
+                distance_to_edge(at + e.yx) - distance_to_edge(at - e.yx),
+            );
+            let outwards = transpose(to_node) * slope;
+            let far = (1.0 - min(steep, 1.0)) * params.edge * params.reach / scale;
+            let from_edge = max(-distance, 0.0) / scale;
+            let mirrored = window + outwards / max(length(outwards), 0.0001) * (from_edge + min(far, params.edge / scale));
+            let place = (mirrored - params.backdrop.xy) / params.backdrop.zw;
+            let image = textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb;
+            let away = dot(outwards / max(length(outwards), 0.0001), vec2<f32>(0.635, 0.773));
+            let amount = params.mirror * min(steep, 1.0) * smoothstep(0.0, 1.0, away);
+            color = vec4<f32>(mix(color.rgb, image * color.a, amount), color.a);
+        }
         color += behind * coverage * (1.0 - color.a);
     }
     if params.outer.a > 0.0 {

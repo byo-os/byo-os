@@ -56,6 +56,12 @@ const TEXTURE_STEP: f32 = 64.0;
 /// what the last capture has.
 const MAX_LEVELS: usize = 3;
 
+/// The least blur of what is mirrored, in logical pixels
+const MIRROR_BLUR: f32 = 3.0;
+
+/// How far beyond an edge one sees in it, as a multiple of its width
+const MIRROR_REACH: f32 = 2.0;
+
 /// How something is put on top of what is behind it.
 ///
 /// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
@@ -70,6 +76,8 @@ pub struct Effects {
     pub refraction: f32,
     /// How wide that edge is.
     pub bevel: f32,
+    /// How much its raised edge mirrors what is around it, up to 1.
+    pub mirror: f32,
     /// How far it is raised, or sunken if negative. See `relief.rs`.
     pub relief: f32,
     /// The shadow of what is drawn, whatever shape it has.
@@ -124,6 +132,7 @@ impl Default for Effects {
             backdrop_saturate: 1.0,
             refraction: 0.0,
             bevel: 16.0,
+            mirror: 0.0,
             relief: 0.0,
             drop_shadow: None,
             outlines: Outlines::default(),
@@ -134,7 +143,15 @@ impl Default for Effects {
 impl Effects {
     /// Whether what is behind has to be known.
     pub fn has_backdrop(&self) -> bool {
-        self.backdrop_blur > 0.0 || self.refraction != 0.0 || self.backdrop_saturate != 1.0
+        self.backdrop_blur > 0.0
+            || self.refraction != 0.0
+            || self.backdrop_saturate != 1.0
+            || self.mirrors()
+    }
+
+    /// Only what is raised has an edge to mirror something.
+    fn mirrors(&self) -> bool {
+        self.mirror > 0.0 && self.relief > 0.0
     }
 
     fn needs_group(&self) -> bool {
@@ -260,6 +277,10 @@ struct GroupParams {
     refraction: f32,
     bevel: f32,
     has_backdrop: u32,
+    mirror: f32,
+    /// Of the relief, and how far beyond it one sees
+    edge: f32,
+    reach: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -689,8 +710,16 @@ pub fn arrange_groups(
         let mut backdrop = None;
         let mut new_backdrop = false;
         if effects.has_backdrop() {
-            let blur = effects.backdrop_blur.max(0.0) * scale;
-            let edge = effects.refraction.abs() * scale + 2.0;
+            // The coat is rough, so it doesn't mirror anything sharply.
+            let (least, reach) = match effects.mirrors() {
+                true => (
+                    MIRROR_BLUR,
+                    super::relief::edge(effects.relief) * MIRROR_REACH,
+                ),
+                false => (0.0, 0.0),
+            };
+            let blur = effects.backdrop_blur.max(least) * scale;
+            let edge = effects.refraction.abs().max(reach) * scale + 2.0;
             let glass = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen);
             // The blur removes detail, so it doesn't need all pixels.
             let step = blur_step(blur);
@@ -783,6 +812,12 @@ pub fn arrange_groups(
             refraction: effects.refraction * scale,
             bevel: (effects.bevel * scale).max(1.0),
             has_backdrop: backdrop.is_some() as u32,
+            mirror: match effects.mirrors() {
+                true => effects.mirror.min(1.0),
+                false => 0.0,
+            },
+            edge: (super::relief::edge(effects.relief) * scale).max(1.0),
+            reach: MIRROR_REACH,
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

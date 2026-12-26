@@ -1,7 +1,7 @@
 // The edge of something raised, lit by a lamp at the upper left. See `relief.rs`.
 //
 // This is drawn over the background, and says how that changes: how much darker it gets, and what
-// is added. So flat parts keep their color, and text on them stays readable.
+// is added.
 
 // What Bevy's vertex shader for materials gives
 struct VertexOutput {
@@ -26,32 +26,23 @@ struct Relief {
 
 @group(1) @binding(0) var<uniform> relief: Relief;
 
-const ROUGHNESS: f32 = 0.42;
-const LAMP: vec3<f32> = vec3<f32>(-0.46, -0.56, 0.69);
+// Where the light comes from
+const LAMP: vec2<f32> = vec2<f32>(-0.635, -0.773);
+
+// Measured in our icons, as factors of sRGB values: how much brighter an edge is that faces the
+// lamp, how much darker one is that faces away, and how much the face between them changes to
+// each side.
+const LIGHT: f32 = 0.15;
+const SHADE: f32 = 0.62;
+const FACE: f32 = 0.045;
+// What is black can't get brighter by a factor.
+const GLOSS: f32 = 0.022;
 
 fn distance_to_edge(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
     let side = select(radii.xw, radii.yz, at.x > 0.0);
     let radius = min(select(side.x, side.y, at.y > 0.0), min(half.x, half.y));
     let corner = abs(at) - half + radius;
     return min(max(corner.x, corner.y), 0.0) + length(max(corner, vec2<f32>(0.0))) - radius;
-}
-
-// Like the side of a squircle: steep at the rim, and smooth where it gets flat
-fn height_at(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
-    let rest = 1.0 - clamp(-distance_to_edge(at, half, radii) / relief.edge, 0.0, 1.0);
-    return relief.height * pow(max(1.0 - pow(rest, 3.2), 0.0), 1.0 / 3.2);
-}
-
-// GGX, with the light only as strong as it falls onto the surface
-fn highlight(normal: vec3<f32>, light: vec3<f32>, a: f32) -> f32 {
-    let halfway = normalize(light + vec3<f32>(0.0, 0.0, 1.0));
-    let n = max(dot(normal, halfway), 0.0);
-    let d = n * n * (a * a - 1.0) + 1.0;
-    let falls = max(dot(normal, light), 0.0);
-    let seen = max(normal.z, 0.05);
-    let k = a * 0.5;
-    let shadowed = (falls * (1.0 - k) + k) * (seen * (1.0 - k) + k) * 4.0;
-    return min(a * a / (3.1416 * d * d) * falls / shadowed, 9.0);
 }
 
 @fragment
@@ -75,29 +66,26 @@ fn lit(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
     let coverage = smoothstep(0.0, 0.2, alpha);
     let color = relief.color.rgb * alpha;
 
+    let strength = clamp(abs(relief.height), 0.0, 1.0) * sign(relief.height);
+    let lamp = normalize(LAMP + relief.lean) * strength;
+
+    // How steep it is here, and to which side
+    let steep = clamp(1.0 + distance_to_edge(at, half, radii) / relief.edge, 0.0, 1.0);
     let e = vec2<f32>(0.5, 0.0);
-    var slope = vec2<f32>(
-        height_at(at + e.xy, half, radii) - height_at(at - e.xy, half, radii),
-        height_at(at + e.yx, half, radii) - height_at(at - e.yx, half, radii),
+    let outwards = vec2<f32>(
+        distance_to_edge(at + e.xy, half, radii) - distance_to_edge(at - e.xy, half, radii),
+        distance_to_edge(at + e.yx, half, radii) - distance_to_edge(at - e.yx, half, radii),
     );
-    slope *= min(1.0, 3.5 / max(length(slope), 0.001));
-    let normal = normalize(vec3<f32>(-slope, 1.0));
-    let tilt = smoothstep(0.0, 0.35, length(slope));
-    let light = normalize(LAMP + vec3<f32>(relief.lean, 0.0));
+    let facing = dot(outwards, lamp);
 
-    let ambient = 0.38;
-    let kept = (ambient + max(dot(normal, light), 0.0)) / (ambient + light.z);
-
-    // A clear coat: the lamp, and faintly the rest of the room
-    let facing = normalize(light + vec3<f32>(0.0, 0.0, 1.0)).z;
-    let fresnel = 0.05 + 0.95 * pow(1.0 - facing, 5.0);
-    let mirrored = reflect(vec3<f32>(0.0, 0.0, -1.0), normal);
-    let soft = 0.12 + ROUGHNESS * 0.6;
-    let lamp = smoothstep(0.86 - soft, 0.86 + ROUGHNESS * 0.4, dot(mirrored, light));
-    let sky = smoothstep(-0.2 - ROUGHNESS, 0.5, -mirrored.y);
-    let room = (0.9 * lamp + 0.12 * sky) * 0.55 * tilt;
-    let shine = highlight(normal, light, ROUGHNESS * ROUGHNESS) * 0.8 * tilt;
-    var added = vec3<f32>(fresnel * shine * 2.2 + (0.15 + pow(1.0 - normal.z, 3.0) * 0.35) * room);
+    let across = at / half;
+    var factor = 1.0 + FACE * dot(across, sign(LAMP)) * strength;
+    factor *= 1.0 + LIGHT * max(facing, 0.0) * steep;
+    // What is pressed in isn't as deep as it is wide.
+    let shade = SHADE * select(1.0, 0.45, strength < 0.0);
+    factor *= 1.0 - shade * max(-facing, 0.0) * pow(steep, 1.2);
+    let kept = pow(factor, 2.2);
+    var added = vec3<f32>(GLOSS * max(facing, 0.0) * steep) * (1.0 - color);
 
     // Less of it than there was leaves less of what is below, and more is added.
     added += color * max(kept - 1.0, 0.0);

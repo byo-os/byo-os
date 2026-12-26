@@ -97,6 +97,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         refraction,
         bevel,
         relief,
+        mirror,
         translate_x,
         translate_y,
         rotate,
@@ -226,6 +227,7 @@ impl NodeStyleItem<'_, '_> {
                 P::Refraction => self.effects.refraction = *v,
                 P::Bevel => self.effects.bevel = *v,
                 P::Relief => self.effects.relief = *v,
+                P::Mirror => self.effects.mirror = *v,
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -299,6 +301,7 @@ fn node_values(r: &ViewProps) -> Values {
         (P::Refraction, finite(r.refraction, e.refraction)),
         (P::Bevel, finite(r.bevel, e.bevel)),
         (P::Relief, finite(r.relief, e.relief)),
+        (P::Mirror, finite(r.mirror, e.mirror)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),

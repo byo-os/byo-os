@@ -257,9 +257,9 @@ impl Window {
         em.upsert_with("view", &part("buttons"), &props, |em| {
             // It slides out from behind the dots.
             let (color, open_width) = match is_open {
-                true => ("bg-black relief-2", width),
+                true => ("bg-black relief-2 mirror-15", width),
                 false => (
-                    "bg-black/0",
+                    "bg-black/0 mirror-0",
                     (buttons.len() as f64 - 1.0) * DOTS + CELL + 2.0 * END,
                 ),
             };
