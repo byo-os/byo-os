@@ -758,6 +758,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         let zoom = [
             val("name", "percent"),
             val("label", "Percent"),
+            val("sample", "100 %"),
             val("priority", "-1"),
         ];
         page.put_with("toolbar-item", &format!("percent{n}"), &zoom, |page| {

@@ -17,6 +17,10 @@ const GROUP_LINES: &str = "group:separators";
 const ORDER: &str = "bar:order";
 const HIDDEN: &str = "bar:hidden";
 const IN_BAR: &str = "bar:in";
+const HELD: &str = "bar:held";
+
+/// It is only to look at.
+const SAMPLE: &str = "bar:sample";
 
 fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
@@ -44,6 +48,10 @@ pub fn put_at(props: &mut HashMap<String, String>, place: Place) {
     props.insert(IN_BAR.to_owned(), String::new());
     props.remove(ORDER);
     props.remove(HIDDEN);
+    props.remove(HELD);
+    if place.is_held {
+        props.insert(HELD.to_owned(), String::new());
+    }
     if let Some(order) = place.order {
         props.insert(ORDER.to_owned(), order.to_string());
     }
@@ -106,11 +114,52 @@ fn group_class(group: &ControlState) -> String {
     format!("flex-row h-8 shrink-0 rounded-full overflow-clip {back} {look} {class} {shown}")
 }
 
+/// While something is dragged, there is only the space for it.
 fn hidden(state: &ControlState) -> &'static str {
-    match state.props.contains_key(HIDDEN) {
-        true => "hidden",
-        false => "",
+    let is = |name| state.props.contains_key(name);
+    match (is(HIDDEN), is(HELD)) {
+        (true, _) => "hidden",
+        (_, true) => "opacity-0",
+        _ => "",
     }
+}
+
+/// How buttons look in a toolbar, without being any. `group` has the props of one that they are in.
+pub fn draw_sample<W: Write>(
+    em: &mut Emitter<W>,
+    id: &str,
+    group: Option<&HashMap<String, String>>,
+    buttons: &[HashMap<String, String>],
+) -> io::Result<()> {
+    let sample = |kind, id: &str, props: &HashMap<String, String>| {
+        let mut props = props.clone();
+        // It can be used, wherever it is now.
+        for name in ["disabled", ORDER, HIDDEN, HELD] {
+            props.remove(name);
+        }
+        props.insert("variant".to_owned(), "bubble".to_owned());
+        props.insert(SAMPLE.to_owned(), String::new());
+        ControlState::new(kind, id, &props)
+    };
+    let draw = |em: &mut Emitter<W>, group: Option<&ControlState>| {
+        for (n, props) in buttons.iter().enumerate() {
+            let mut button = sample(ControlKind::Button, &format!("{id}-b{n}"), props);
+            button.props.remove(IN_BAR);
+            if let Some(group) = group {
+                put_into(&mut button.props, group);
+            }
+            expand_button(em, &button)?;
+        }
+        Ok(())
+    };
+    let Some(group) = group else {
+        return draw(em, None);
+    };
+    let mut group = sample(ControlKind::ButtonGroup, id, group);
+    group.props.remove(IN_BAR);
+    em.upsert_with("view", &part(&group, "root"), &group_props(&group), |em| {
+        draw(em, Some(&group))
+    })
 }
 
 fn group_props(group: &ControlState) -> Vec<Prop> {
@@ -175,7 +224,7 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     if button.disabled && !resizes.is_empty() {
         root.push(Prop::val("events", "resize"));
     }
-    if !button.disabled {
+    if !button.disabled && !props.contains_key(SAMPLE) {
         root.extend([
             Prop::val(
                 "events",

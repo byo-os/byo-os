@@ -717,6 +717,8 @@ The window daemon owns `app-window`, and draws its frame. It says how large a wi
 be with `!configure`, and the app answers with a new size and content in the same batch.
 See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
+A dialog about one window is a `sheet` of it, which hangs below its toolbar.
+
 With `decorations=overlay`, the content fills the window, and the buttons are on top of it. What
 covers something is its safe area, which all that is inside inherits: use classes such as `pb-safe` and
 `px-safe-top-or-2` instead of numbers. See

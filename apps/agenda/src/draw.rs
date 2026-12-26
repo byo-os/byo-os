@@ -243,11 +243,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         });
     });
     let find = Part::new("toolbar-item", "search", |id, page| {
-        let props = [
-            val("label", "Search"),
-            val("icon", "sf:magnifyingglass fd:edit-find"),
-            val("priority", "-1"),
-        ];
+        let props = [val("label", "Search"), flag("field"), val("priority", "-1")];
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("placeholder", "Search"),

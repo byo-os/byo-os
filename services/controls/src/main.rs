@@ -2140,35 +2140,56 @@ mod tests {
         t.send(BAR);
         let out = t.send(".customize app:bar seat=c:s");
         assert!(out.contains("parent=app:w"), "{out}");
-        assert!(out.contains("+view bars_-in0-title"), "{out}");
-        assert!(out.contains("+view bars_-out0-print"), "{out}");
-        // From below to the first place
-        t.send("!pointerdown 0 bars_-out0-print button=0 client-x=10 client-y=200 x=5 y=5");
-        let out = t.send("!pointermove 0 bars_-out0-print client-x=30 client-y=150 x=25 y=5");
+        assert!(!out.contains("modal"), "{out}");
+        // What is in the toolbar can be dragged, and doesn't do anything else.
+        assert!(
+            out.contains("@view app_-title-root {\n+view bars_-in0-title-on"),
+            "{out}"
+        );
+        // What isn't is in the window, and looks as it would there.
+        assert!(out.contains("+view bars_-out0-print "), "{out}");
+        assert!(out.contains("+view bars_-out0-print-s-b0-root"), "{out}");
+        assert!(!out.contains("+view bars_-out0-title"), "{out}");
+        t.send("!resize 0 app_-title-root width=100 height=32");
+        t.send("!resize 0 app_-past-root width=80 height=32");
+        t.send("!pointerdown 0 bars_-out0-print-grab button=0 client-x=10 client-y=200");
+        let out = t.send("!pointermove 0 bars_-out0-print-grab client-x=30 client-y=150");
         assert!(out.contains("+drag bars_-drag "), "{out}");
-        let over = "x=2 types=application/x-byo-toolbar-item drag=controls:bars_-drag";
-        let out = t.send(&format!("!dragover 0 bars_-in0-title {over}"));
+        assert!(!out.contains("pointerenter"), "it isn't in the way: {out}");
+        let over = "types=application/x-byo-toolbar-item drag=controls:bars_-drag";
+        // Before the middle of the first
+        let out = t.send(&format!("!dragover 0 app_-bar-row x=20 {over}"));
         assert!(out.contains("handled=true action=move"), "{out}");
         assert!(out.contains("@view app_-print-root order=1 "), "{out}");
+        assert!(
+            out.contains("opacity-0"),
+            "there is only a space for it: {out}"
+        );
         assert!(!out.contains(".set"), "{out}");
-        let out = t.send("!drop 0 bars_-in0-print");
+        let out = t.send(&format!("!drop 0 app_-bar-row x=20 {over}"));
         assert!(
             out.contains(".set bars_-set-0 value=\"print\\ntitle\\nspace\\npast\\nnew\" type=list"),
             "{out}"
         );
         assert!(out.contains("-drag bars_-drag"), "{out}");
+        assert!(out.contains("+view bars_-in0-print-on"), "{out}");
         // The title has to stay.
-        t.send("!pointerdown 1 bars_-in0-title button=0 client-x=10 client-y=20");
-        t.send("!pointermove 1 bars_-in0-title client-x=10 client-y=50");
-        let out = t.send(&format!("!dragover 1 bars_-outside {over}"));
+        t.send("!pointerdown 1 bars_-in0-title-on button=0 client-x=10 client-y=20");
+        t.send("!pointermove 1 bars_-in0-title-on client-x=10 client-y=50");
+        let out = t.send(&format!("!dragover 1 bars_-body {over}"));
         assert!(out.contains("handled=false"), "{out}");
         let out = t.send("!dragend 0 bars_-drag");
         assert!(out.contains("-drag bars_-drag"), "{out}");
         // Keys do the same.
-        let out = t.send("!keydown 0 bars_-in0-print key=ArrowRight seat=c:s");
+        let out = t.send("!keydown 0 bars_-in0-print-on key=ArrowRight seat=c:s");
         assert!(out.contains("value=\"title\\nprint\\n"), "{out}");
-        assert!(out.contains(".focus bars_-in0-print seat=c:s"), "{out}");
-        let out = t.send("!keydown 1 bars_-in0-print key=Enter");
+        assert!(out.contains(".focus bars_-in0-print-on seat=c:s"), "{out}");
+        // Others are dragged out into the window.
+        t.send("!pointerdown 2 bars_-in0-print-on button=0 client-x=10 client-y=20");
+        t.send("!pointermove 2 bars_-in0-print-on client-x=10 client-y=90");
+        let out = t.send(&format!("!dragover 2 bars_-body {over}"));
+        assert!(out.contains("+view bars_-out0-print "), "{out}");
+        let out = t.send(&format!("!drop 1 bars_-body {over}"));
         assert!(
             out.contains(".unset bars_-set-0"),
             "as it was at first: {out}"
@@ -2177,5 +2198,6 @@ mod tests {
         t.send("?expand 9 controls:bars_-done kind=button label=Done");
         let out = t.send("!click 0 controls_-bars_-done-root seat=c:s");
         assert!(out.contains("-app-window bars_-window"), "{out}");
+        assert!(out.contains("-view bars_-in0-title-on"), "{out}");
     }
 }

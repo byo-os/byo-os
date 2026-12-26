@@ -135,7 +135,12 @@ pub enum Decorations {
     Overlay,
     /// The app does it itself.
     None,
+    /// It hangs below the title bar or toolbar of its parent, and is a part of that.
+    Sheet,
 }
+
+/// Between a sheet and what it hangs below
+const SHEET_GAP: f64 = 6.0;
 
 /// What a window without our frame looks like.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -173,6 +178,8 @@ pub struct Window {
     /// What it looks like if we don't draw the frame.
     pub shape: Shape,
     pub resizable: bool,
+    /// It should be a sheet, if its parent is there.
+    pub wants_sheet: bool,
     /// Its parent waits for it.
     pub modal: bool,
     /// How large the content is, as the app says.
@@ -247,6 +254,7 @@ impl Window {
             usage: Use::default(),
             shape: Shape::Own,
             resizable: true,
+            wants_sheet: false,
             modal: false,
             size: Size::default(),
             min: MIN_SIZE,
@@ -363,6 +371,7 @@ impl Window {
             Some("alpha") => Shape::Alpha,
             _ => Shape::Own,
         };
+        self.wants_sheet = flag(props, "sheet") && self.parent.is_some();
         self.resizable = !flag(props, "fixed");
         self.modal = flag(props, "modal");
         let size = |w, h| Size {
@@ -435,6 +444,25 @@ impl Window {
     /// The app draws the frame itself.
     pub fn is_undecorated(&self) -> bool {
         self.decorations == Decorations::None
+    }
+
+    pub fn is_sheet(&self) -> bool {
+        self.decorations == Decorations::Sheet
+    }
+
+    /// Where a sheet of this size goes that belongs to this window
+    pub fn place_for_sheet(&self, size: Size, free: Area) -> Point {
+        let bar = match (self.decorations, self.place) {
+            (Decorations::Overlay, _) => self.bar_height,
+            (_, Some([_, top, _, height])) => top + height,
+            _ => self.bar(),
+        };
+        let x = self.at.x + (self.size.w - size.w) / 2.0;
+        let end = free.at.x + (free.size.w - size.w).max(0.0);
+        Point {
+            x: x.min(end).max(free.at.x).round(),
+            y: (self.at.y + bar + SHEET_GAP).round(),
+        }
     }
 
     /// The height of the title bar, if there is one.

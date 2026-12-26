@@ -1,15 +1,17 @@
 //! The window to change what is in a toolbar. See `TOOLBARS.md`.
 //!
-//! It shows what is in the toolbar, and what else could be. Things are dragged from one to the other,
-//! and the toolbar follows at once. Each can also be moved with the arrow keys, and put in or taken
-//! out with Enter.
+//! It shows what else there is, as it would look in the toolbar. While it is open, things can be
+//! dragged from it into the toolbar itself, to another place there, and back. Each can also be moved
+//! with the arrow keys, and put in or taken out with Enter.
 
+use std::collections::HashMap;
 use std::io;
 
 use byo::protocol::Prop;
 
 use crate::bars::{Answer, Bars, COMMON, Em, Item, Out, frame, get, is_common};
 use crate::state::{Daemon, number};
+use crate::toolbar;
 
 const WINDOW: &str = "bars_-window";
 const DRAG: &str = "bars_-drag";
@@ -20,7 +22,9 @@ const TYPE: &str = "application/x-byo-toolbar-item";
 /// How far the pointer moves until something is dragged
 const FAR: f64 = 4.0;
 
-const SIZE: (f64, f64) = (560.0, 400.0);
+const SIZE: (f64, f64) = (560.0, 300.0);
+
+const EVENTS: &str = "pointerdown,pointermove,pointerup,lostpointercapture,keydown";
 
 pub struct Dialog {
     /// Whose things they are
@@ -29,7 +33,16 @@ pub struct Dialog {
     size: (f64, f64),
     /// The tiles that there are, to know which ones are gone
     drawn: Vec<String>,
+    /// What is on top of the things in the toolbar, so that they are dragged and not pressed
+    covers: Vec<String>,
     held: Option<Held>,
+}
+
+impl Dialog {
+    /// Where in the toolbar the thing is that someone drags
+    pub fn held_at(&self) -> Option<usize> {
+        self.held.as_ref().filter(|h| h.is_dragged)?.at
+    }
 }
 
 /// What someone has pressed, and maybe drags
@@ -53,32 +66,41 @@ fn ids(start: &str, names: &[String]) -> Vec<String> {
     names.iter().enumerate().map(id).collect()
 }
 
-/// What something looks like here
+/// What something looks like
 struct Look {
-    icons: Vec<String>,
     label: String,
+    /// The buttons that it is
+    buttons: Vec<HashMap<String, String>>,
+    /// The group that these are in
+    group: Option<HashMap<String, String>>,
+    /// What to show for other things
+    icon: String,
+    sample: String,
+    is_field: bool,
 }
 
 fn look_of(bars: &Bars, daemon: &Daemon, bar: &str, name: &str) -> Look {
-    let common = COMMON.iter().find(|c| c.0 == name);
-    if let Some((_, label)) = common {
-        let (icons, label) = (Vec::new(), (*label).to_owned());
-        return Look { icons, label };
-    }
     let item = bars.bars.get(bar).and_then(|b| b.item(name));
+    let get = |name| item.map_or("", |i: &Item| i.get(name)).to_owned();
+    let common = COMMON.iter().find(|c| c.0 == name);
+    let props = |id: &String| Some(daemon.get(id)?.props.clone());
     let buttons = item.map(|i| bars.buttons_of(i)).unwrap_or_default();
-    let prop = |id: &String, prop: &str| daemon.get(id)?.props.get(prop).cloned();
-    let mut icons: Vec<_> = buttons.iter().filter_map(|b| prop(b, "icon")).collect();
-    let get = |name| item.map_or("", |i: &Item| i.get(name));
-    if !get("icon").is_empty() {
-        icons = vec![get("icon").to_owned()];
-    }
-    let label = match get("label") {
-        "" => name,
-        label => label,
+    let label = match (common, get("label")) {
+        (Some((_, label)), _) => (*label).to_owned(),
+        (_, label) if label.is_empty() => name.to_owned(),
+        (_, label) => label,
     };
-    let label = label.to_owned();
-    Look { icons, label }
+    let group = item.filter(|i| i.kind == "button-group");
+    Look {
+        buttons: buttons.iter().filter_map(props).collect(),
+        group: group.and_then(|g| props(&g.id)),
+        icon: get("icon"),
+        sample: Some(get("sample"))
+            .filter(|s| !s.is_empty())
+            .unwrap_or_else(|| label.clone()),
+        is_field: item.is_some_and(|i| i.is("field")),
+        label,
+    }
 }
 
 fn class(class: impl Into<String>) -> Prop {
@@ -90,58 +112,65 @@ fn text(em: &mut Em, id: &str, content: &str, look: &str) -> io::Result<()> {
     em.upsert("text", id, &props)
 }
 
-/// One thing. In the toolbar, those with icons have no text, as there.
-fn draw_tile(
-    em: &mut Em,
-    id: &str,
-    name: &str,
-    look: &Look,
-    is_inside: bool,
-    is_faint: bool,
-) -> io::Result<()> {
-    let has_label = !is_inside || look.icons.is_empty();
-    let (back, has_label) = match name {
-        "flexible-space" if is_inside => ("w-16 border border-dashed border-line-strong", false),
-        "space" if is_inside => ("w-7 border border-dashed border-line-strong", false),
-        "separator" if is_inside => ("w-5 hover:bg-hover", false),
-        _ => ("px-2.5 bg-control hover:bg-control-hover", has_label),
+/// Something as it is in the toolbar, but only to look at
+fn draw_sample(em: &mut Em, id: &str, name: &str, look: &Look) -> io::Result<()> {
+    if !look.buttons.is_empty() {
+        return toolbar::draw_sample(em, id, look.group.as_ref(), &look.buttons);
+    }
+    let dashed = "h-8 rounded-lg border border-dashed border-line-strong";
+    let back = match name {
+        "flexible-space" => return em.upsert("view", id, &[class(format!("w-20 {dashed}"))]),
+        "space" => return em.upsert("view", id, &[class(format!("w-6 {dashed}"))]),
+        "separator" => return em.upsert("view", id, &[class("w-px h-6 bg-line-strong")]),
+        _ if look.is_field => "w-32 px-2.5 rounded-control bg-raised border border-line",
+        _ => "",
     };
-    let faint = if is_faint { "opacity-40" } else { "" };
+    let back = class(format!("h-8 shrink-0 flex-row items-center gap-1.5 {back}"));
+    em.upsert_with("view", id, &[back], |em| {
+        if !look.icon.is_empty() && !look.is_field {
+            let icon = [
+                Prop::val("name", look.icon.clone()),
+                Prop::val("size", "20"),
+                Prop::flag("accent"),
+            ];
+            em.upsert("icon", &format!("{id}-i"), &icon)?;
+        }
+        let color = match look.is_field {
+            true => "text-fg-muted",
+            false => "font-medium text-fg",
+        };
+        let look_ = format!("text-sm whitespace-nowrap {color}");
+        text(em, &format!("{id}-t"), &look.sample, &look_)
+    })
+}
+
+/// One thing that isn't in the toolbar, with what it is called
+fn draw_tile(em: &mut Em, id: &str, name: &str, look: &Look) -> io::Result<()> {
+    let back = "relative shrink-0 min-w-16 flex-col items-center gap-1 px-2 py-1.5";
+    em.upsert_with("view", id, &[class(back)], |em| {
+        let place = "h-9 flex-row items-center justify-center";
+        em.upsert_with("view", &format!("{id}-look"), &[class(place)], |em| {
+            draw_sample(em, &format!("{id}-s"), name, look)
+        })?;
+        let label = "text-xs text-fg-muted whitespace-nowrap";
+        text(em, &format!("{id}-label"), &look.label, label)?;
+        draw_cover(
+            em,
+            &format!("{id}-grab"),
+            "inset-0 rounded-lg hover:bg-hover",
+        )
+    })
+}
+
+/// What gets the events of something, so that it doesn't do what it usually does
+fn draw_cover(em: &mut Em, id: &str, look: &str) -> io::Result<()> {
     let props = [
-        class(format!(
-            "h-9 shrink-0 flex-row items-center justify-center gap-1.5 rounded-lg {back} {faint}"
-        )),
-        Prop::val(
-            "events",
-            "pointerdown, pointermove, pointerup, lostpointercapture, dragover, keydown",
-        ),
+        class(format!("absolute {look}")),
+        Prop::val("events", EVENTS),
         Prop::val("cursor", "grab"),
         Prop::flag("focusable"),
     ];
-    em.upsert_with("view", id, &props, |em| {
-        for (i, icon) in look.icons.iter().take(4).enumerate() {
-            let props = [
-                Prop::val("name", icon.clone()),
-                Prop::val("size", "20"),
-                Prop::flag("accent"),
-                class("pointer-events-none"),
-            ];
-            em.upsert("icon", &format!("{id}-i{i}"), &props)?;
-        }
-        if name == "separator" {
-            let line = "w-px h-5 bg-line-strong pointer-events-none";
-            em.upsert("view", &format!("{id}-line"), &[class(line)])?;
-        }
-        if name == "flexible-space" {
-            let arrow = "text-sm text-fg-muted pointer-events-none";
-            text(em, &format!("{id}-arrow"), "↔", arrow)?;
-        }
-        if has_label {
-            let look_ = "text-sm text-fg whitespace-nowrap pointer-events-none";
-            text(em, &format!("{id}-label"), &look.label, look_)?;
-        }
-        Ok(())
-    })
+    em.upsert("view", id, &props)
 }
 
 impl Bars {
@@ -167,12 +196,13 @@ impl Bars {
             window if window.contains(':') => Some(window.to_owned()),
             window => Some(format!("{client}:{window}")),
         };
-        self.close_dialog(out)?;
+        self.close_dialog(out, daemon)?;
         self.dialog = Some(Dialog {
             bar: id.to_owned(),
             name,
             size: SIZE,
             drawn: Vec::new(),
+            covers: Vec::new(),
             held: None,
         });
         let mut window = vec![
@@ -180,26 +210,72 @@ impl Bars {
             Prop::val("width", SIZE.0.to_string()),
             Prop::val("height", SIZE.1.to_string()),
             Prop::val("min-width", "400"),
-            Prop::val("min-height", "320"),
+            Prop::val("min-height", "240"),
         ];
         if let Some(parent) = parent {
-            window.extend([Prop::val("parent", parent), Prop::flag("modal")]);
+            // It isn't modal, as one can drag things in the toolbar itself.
+            window.extend([Prop::val("parent", parent), Prop::flag("sheet")]);
         }
         window.extend(get(props, "seat").map(|s| Prop::val("seat", s.to_owned())));
         frame(out, |em| em.upsert("app-window", WINDOW, &window))?;
+        self.arrange(out, daemon, id)?;
         self.draw_dialog(out, daemon)
     }
 
-    pub fn close_dialog(&mut self, out: Out) -> io::Result<()> {
-        match self.dialog.take() {
-            Some(dialog) => frame(out, |em| {
-                if dialog.held.is_some_and(|h| h.is_dragged) {
-                    em.destroy("drag", DRAG)?;
-                }
-                em.destroy("app-window", WINDOW)
-            }),
-            None => Ok(()),
+    pub fn close_dialog(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
+        let Some(dialog) = self.dialog.take() else {
+            return Ok(());
+        };
+        frame(out, |em| {
+            if dialog.held.is_some_and(|h| h.is_dragged) {
+                em.destroy("drag", DRAG)?;
+            }
+            // Those of a toolbar that is gone are, too.
+            if self.bars.contains_key(&dialog.bar) {
+                let mut covers = dialog.covers.iter();
+                covers.try_for_each(|id| em.destroy("view", id))?;
+            }
+            em.destroy("app-window", WINDOW)
+        })?;
+        self.arrange(out, daemon, &dialog.bar)
+    }
+
+    /// Put something on top of each thing in the toolbar to drag it with.
+    pub fn draw_covers(&mut self, out: Out) -> io::Result<()> {
+        let Some(dialog) = &self.dialog else {
+            return Ok(());
+        };
+        let Some(bar) = self.bars.get(&dialog.bar) else {
+            return Ok(());
+        };
+        let inside = self.inside(dialog);
+        let views = bar.views(&inside, self.custom(&dialog.name).is_some());
+        let ids = ids("in", &inside).into_iter();
+        let covers = ids.zip(views).zip(&inside);
+        let covers: Vec<_> = covers
+            .filter_map(|((id, view), name)| Some((format!("{id}-on"), view?, name)))
+            .collect();
+        let drawn: Vec<String> = covers.iter().map(|c| c.0.clone()).collect();
+        frame(out, |em| {
+            let mut gone = dialog.covers.iter().filter(|c| !drawn.contains(c));
+            gone.try_for_each(|id| em.destroy("view", id))?;
+            for (id, view, name) in &covers {
+                let look = match (name.as_str(), bar.item(name).map(|i| i.kind.as_str())) {
+                    // It is only a line.
+                    ("separator", _) => {
+                        "left-[-8px] right-[-8px] top-[-6px] bottom-[-6px] rounded-md hover:bg-hover"
+                    }
+                    (_, Some("button" | "button-group")) => "inset-0 rounded-full",
+                    _ => "inset-0 rounded-lg hover:bg-hover",
+                };
+                em.patch_with("view", view, &[], |em| draw_cover(em, id, look))?;
+            }
+            Ok(())
+        })?;
+        if let Some(dialog) = &mut self.dialog {
+            dialog.covers = drawn;
         }
+        Ok(())
     }
 
     fn inside(&self, dialog: &Dialog) -> Vec<String> {
@@ -223,57 +299,61 @@ impl Bars {
         };
         let inside = self.inside(dialog);
         let outside = self.outside(dialog, &inside);
-        let held = dialog.held.as_ref().filter(|h| h.is_dragged);
+        // Those that don't fit in the toolbar can still be moved or taken out.
+        let bar = self.bars.get(&dialog.bar);
+        let is_over = |name: &String| bar.is_some_and(|b| b.over.contains(name));
         let look = |name: &str| look_of(self, daemon, &dialog.bar, name);
-        let (ids_in, ids_out) = (ids("in", &inside), ids("out", &outside));
-        let drawn = [ids_in.clone(), ids_out.clone()].concat();
+        let over = ids("in", &inside).into_iter().zip(&inside);
+        let over: Vec<_> = over.filter(|(_, name)| is_over(name)).collect();
+        let more: Vec<_> = ids("out", &outside).into_iter().zip(&outside).collect();
+        let mut drawn: Vec<String> = [&over, &more]
+            .into_iter()
+            .flatten()
+            .map(|t| t.0.clone())
+            .collect();
+        if !over.is_empty() {
+            drawn.push("bars_-over".to_owned());
+        }
         frame(out, |em| {
             let mut gone = dialog.drawn.iter().filter(|d| !drawn.contains(d));
             gone.try_for_each(|id| em.destroy("view", id))?;
             em.patch_with("app-window", WINDOW, &[], |em| {
-                let body = "w-full h-full flex-col gap-2 p-4 bg-surface rounded-b-concentric \
+                let body = "w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric \
                             overflow-clip";
                 let body = [
                     class(body),
-                    Prop::val("events", "keydown"),
+                    Prop::val("events", "keydown,dragover"),
                     Prop::flag("focusable"),
                 ];
                 em.upsert_with("view", "bars_-body", &body, |em| {
-                    let caption = "text-xs font-semibold text-fg-muted";
-                    text(em, "bars_-t1", "In the toolbar", caption)?;
-                    let boxed = |look: &str| {
-                        [
-                            class(format!("w-full flex-row items-start p-3 rounded-xl {look}")),
-                            Prop::val("events", "dragover"),
-                        ]
-                    };
-                    let look_in = boxed("min-h-[62px] shrink-0 bg-raised border border-line");
+                    let hint = "Drag what you want into the toolbar, and out of it what you don’t.";
+                    text(em, "bars_-hint", hint, "text-sm text-fg-muted")?;
                     // Lines that are only as high as what is in them
-                    let lines = [class("w-full flex-row flex-wrap items-center gap-2")];
-                    em.upsert_with("view", "bars_-inside", &look_in, |em| {
-                        em.upsert_with("view", "bars_-lines1", &lines, |em| {
-                            for (n, name) in inside.iter().enumerate() {
-                                let is_held = held.is_some_and(|h| h.at == Some(n));
-                                draw_tile(em, &ids_in[n], name, &look(name), true, is_held)?;
-                            }
-                            Ok(())
-                        })
-                    })?;
-                    text(em, "bars_-t2", "More", &format!("{caption} pt-2"))?;
-                    let look_out = boxed("flex-1 min-h-0 bg-control/30");
-                    em.upsert_with("view", "bars_-outside", &look_out, |em| {
-                        em.upsert_with("view", "bars_-lines2", &lines, |em| {
-                            for (n, name) in outside.iter().enumerate() {
-                                draw_tile(em, &ids_out[n], name, &look(name), false, false)?;
-                            }
-                            Ok(())
-                        })
-                    })?;
-                    let foot = "w-full shrink-0 flex-row items-center gap-2 pt-2";
+                    let lines = [class("w-full flex-row flex-wrap items-center gap-1")];
+                    em.upsert_with(
+                        "view",
+                        "bars_-more",
+                        &[class("w-full flex-1 min-h-0 flex-row items-start")],
+                        |em| {
+                            em.upsert_with("view", "bars_-lines", &lines, |em| {
+                                let mut more = more.iter();
+                                more.try_for_each(|(id, name)| draw_tile(em, id, name, &look(name)))
+                            })
+                        },
+                    )?;
+                    if !over.is_empty() {
+                        let look_ = "w-full shrink-0 flex-col gap-1 pt-2 border-t border-line";
+                        em.upsert_with("view", "bars_-over", &[class(look_)], |em| {
+                            let hint = "In the toolbar, but there is no space for it now";
+                            text(em, "bars_-over-t", hint, "text-xs text-fg-muted")?;
+                            em.upsert_with("view", "bars_-over-lines", &lines, |em| {
+                                let mut over = over.iter();
+                                over.try_for_each(|(id, name)| draw_tile(em, id, name, &look(name)))
+                            })
+                        })?;
+                    }
+                    let foot = "w-full shrink-0 flex-row items-center justify-end gap-2";
                     em.upsert_with("view", "bars_-foot", &[class(foot)], |em| {
-                        let hint = "Drag things into the toolbar, out of it, or to another place.";
-                        let look = "flex-1 min-w-0 truncate text-xs text-fg-muted";
-                        text(em, "bars_-hint", hint, look)?;
                         let mut usual = vec![Prop::val("label", "Use default")];
                         if self.custom(&dialog.name).is_none() {
                             usual.push(Prop::flag("disabled"));
@@ -344,9 +424,9 @@ impl Bars {
         let outside = self.outside(dialog, &inside);
         let number_at = |name: &str| get(props, name).and_then(number).unwrap_or(0.0);
         let index = |start: &str, names: &[String]| {
+            let part = part.strip_suffix("-on").or(part.strip_suffix("-grab"));
             let ids = ids(start, names);
-            ids.iter()
-                .position(|id| id.strip_prefix("bars_-") == Some(part))
+            ids.iter().position(|id| id.strip_prefix("bars_-") == part)
         };
         let (at_in, at_out) = (index("in", &inside), index("out", &outside));
         let item = match (at_in, at_out) {
@@ -356,7 +436,7 @@ impl Bars {
         };
         let point = (number_at("client-x"), number_at("client-y"));
         match (kind, part) {
-            ("close", "window") | ("press", "done") => self.close_dialog(out)?,
+            ("close", "window") | ("press", "done") => self.close_dialog(out, daemon)?,
             ("activate", "window") => {
                 let seat = get(props, "seat").map(|s| Prop::val("seat", s.to_owned()));
                 frame(out, |em| em.message("focus", "bars_-body", seat.as_slice()))?;
@@ -406,21 +486,24 @@ impl Bars {
                 }
                 held.is_dragged = true;
                 let item = held.item.clone();
+                let look = look_of(self, daemon, &bar, &item);
+                // The pointer is in the middle of it.
+                let half = sample_width(&look, &item) / 2.0;
                 let mut drag = vec![
                     Prop::val("types", TYPE),
                     Prop::val("actions", "move"),
-                    Prop::val("x", (-number_at("x")).to_string()),
-                    Prop::val("y", (-number_at("y")).to_string()),
+                    Prop::val("x", (-half).to_string()),
+                    Prop::val("y", "-16"),
                 ];
                 for name in ["seat", "pointer-id"] {
                     drag.extend(get(props, name).map(|v| Prop::val(name, v.to_owned())));
                 }
-                let look = look_of(self, daemon, &bar, &item);
                 frame(out, |em| {
                     em.upsert_with("drag", DRAG, &drag, |em| {
-                        draw_tile(em, "bars_-dragged", &item, &look, at_in.is_some(), false)
+                        draw_sample(em, "bars_-dragged", &item, &look)
                     })
                 })?;
+                self.arrange(out, daemon, &bar)?;
                 self.draw_dialog(out, daemon)?;
             }
             ("pointerup" | "lostpointercapture", _) => {
@@ -435,42 +518,19 @@ impl Bars {
                     }
                 }
             }
+            // Anywhere in the window is out of the toolbar.
             ("dragover", _) => {
                 let held = self.dialog.as_ref().and_then(|d| d.held.as_ref());
-                let is_it = get(props, "types").is_some_and(|t| t.contains(TYPE));
-                let Some(held) = held.filter(|h| is_it && h.is_dragged) else {
+                let Some(held) = held.filter(|h| h.is_dragged && is_ours(props)) else {
                     return Ok(false.into());
                 };
-                let to = match (at_in, part) {
-                    (Some(n), _) if held.at == Some(n) => held.at,
-                    (Some(n), _) => {
-                        // Beyond the middle of another one, it goes to its other side.
-                        let middle =
-                            tile_width(&look_of(self, daemon, &bar, &inside[n]), &inside[n]);
-                        let is_after = number_at("x") > middle / 2.0;
-                        let before = held.at.is_some_and(|at| at < n);
-                        Some(n + usize::from(is_after) - usize::from(before))
-                    }
-                    // Next to all of them
-                    (_, "inside") if held.at.is_some() => held.at,
-                    (_, "inside") => Some(inside.len()),
-                    _ if self.is_always(&bar, &held.item) => return Ok(false.into()),
-                    _ => None,
-                };
-                self.place(out, daemon, to, false)?;
-                return Ok(Answer {
-                    handled: true,
-                    captures: false,
-                    action: Some("move"),
-                });
+                if self.is_always(&bar, &held.item) {
+                    return Ok(false.into());
+                }
+                self.place(out, daemon, None, false)?;
+                return Ok(moved());
             }
-            ("drop", _) => {
-                let at = self.dialog.as_ref().and_then(|d| d.held.as_ref()?.at);
-                self.place(out, daemon, at, true)?;
-                self.dialog.as_mut().expect("it is open").held = None;
-                frame(out, |em| em.destroy("drag", DRAG))?;
-                self.draw_dialog(out, daemon)?;
-            }
+            ("drop", _) => self.drop_held(out, daemon)?,
             ("dragend", "drag") if get(props, "action").is_none() => {
                 let held = self.dialog.as_mut().and_then(|d| d.held.take());
                 if let Some(held) = held {
@@ -484,7 +544,7 @@ impl Bars {
                 let mut all = inside.clone();
                 let to = match (key, at_in, at_out) {
                     ("Escape", ..) => {
-                        self.close_dialog(out)?;
+                        self.close_dialog(out, daemon)?;
                         return Ok(true.into());
                     }
                     ("ArrowLeft", Some(n), _) if n > 0 => {
@@ -503,11 +563,17 @@ impl Bars {
                     }
                     ("Enter" | " ", _, Some(n)) => {
                         all.push(outside[n].clone());
-                        Some(all.len() - 1)
+                        None
                     }
                     _ => return Ok(false.into()),
                 };
-                let id = to.map(|to| ids("in", &all).swap_remove(to));
+                let mut id = to.map(|to| format!("{}-on", ids("in", &all).swap_remove(to)));
+                // The next one is at the same place in the window.
+                if let (Some(n), Some(dialog)) = (at_out, &self.dialog) {
+                    let ids = ids("out", &self.outside(dialog, &all));
+                    let next = ids.get(n).or(ids.last());
+                    id = next.map(|id| format!("{id}-grab"));
+                }
                 self.change(out, daemon, &name, Some(all), true)?;
                 self.draw_dialog(out, daemon)?;
                 if let Some(id) = id {
@@ -519,15 +585,81 @@ impl Bars {
         }
         Ok(true.into())
     }
+
+    fn drop_held(&mut self, out: Out, daemon: &mut Daemon) -> io::Result<()> {
+        let at = self.dialog.as_ref().and_then(|d| d.held.as_ref()?.at);
+        self.place(out, daemon, at, true)?;
+        let Some(dialog) = &mut self.dialog else {
+            return Ok(());
+        };
+        dialog.held = None;
+        let bar = dialog.bar.clone();
+        frame(out, |em| em.destroy("drag", DRAG))?;
+        self.arrange(out, daemon, &bar)?;
+        self.draw_dialog(out, daemon)
+    }
+
+    /// Something is dragged over the toolbar itself.
+    pub fn on_bar(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        kind: &str,
+        id: &str,
+        part: &str,
+        props: &[Prop],
+    ) -> io::Result<Answer> {
+        let dialog = self.dialog.as_ref().filter(|d| d.bar == id);
+        let held = dialog.and_then(|d| Some((d, d.held.as_ref()?)));
+        let Some((dialog, held)) = held.filter(|(_, h)| h.is_dragged && is_ours(props)) else {
+            return Ok(false.into());
+        };
+        match kind {
+            "dragover" => {
+                let shown = self.inside(dialog);
+                let is_custom = self.custom(&dialog.name).is_some();
+                let x = get(props, "x").and_then(number).unwrap_or(0.0);
+                let to = match part {
+                    "row" => self.bars[id].place_at(x, &shown, held.at, is_custom),
+                    // Next to all of them
+                    _ => held.at.unwrap_or(shown.len()),
+                };
+                self.place(out, daemon, Some(to), false)?;
+                return Ok(moved());
+            }
+            "drop" => self.drop_held(out, daemon)?,
+            _ => {}
+        }
+        Ok(true.into())
+    }
 }
 
-/// About how wide a tile in the toolbar is
-fn tile_width(look: &Look, name: &str) -> f64 {
-    match (name, look.icons.len().min(4)) {
-        ("flexible-space", _) => 64.0,
-        ("space", _) => 28.0,
-        ("separator", _) => 20.0,
-        (_, 0) => 20.0 + 7.0 * look.label.chars().count() as f64,
-        (_, icons) => 14.0 + 26.0 * icons as f64,
+fn is_ours(props: &[Prop]) -> bool {
+    get(props, "types").is_some_and(|t| t.contains(TYPE))
+}
+
+fn moved() -> Answer {
+    Answer {
+        handled: true,
+        captures: false,
+        action: Some("move"),
+    }
+}
+
+/// About how wide something is
+fn sample_width(look: &Look, name: &str) -> f64 {
+    let text = |text: &str| 7.0 * text.chars().count() as f64;
+    let button = |props: &HashMap<String, String>| match props.get("icon") {
+        Some(_) if look.group.is_some() => 40.0,
+        Some(_) => 32.0,
+        None => 24.0 + props.get("label").map_or(0.0, |l| text(l)),
+    };
+    match name {
+        "flexible-space" => 80.0,
+        "space" => 24.0,
+        "separator" => 1.0,
+        _ if look.is_field => 128.0,
+        _ if !look.buttons.is_empty() => look.buttons.iter().map(button).sum(),
+        _ => text(&look.sample) + if look.icon.is_empty() { 0.0 } else { 26.0 },
     }
 }

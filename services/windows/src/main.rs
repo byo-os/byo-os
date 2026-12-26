@@ -447,7 +447,8 @@ impl Daemon {
 
     fn write_position(&mut self, id: &str) -> io::Result<()> {
         let window = &self.windows[id];
-        Emitter::new(&mut self.out).frame(|em| window.write_position(em))
+        Emitter::new(&mut self.out).frame(|em| window.write_position(em))?;
+        self.hang_sheets(id)
     }
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
@@ -467,6 +468,14 @@ impl Daemon {
         let (bar, was_placed) = (window.bar(), window.is_placed);
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let is_moved = window.set_props(id, props);
+        let parent = window.parent.clone().filter(|_| window.wants_sheet);
+        // Apps could make a circle.
+        if parent.is_some_and(|p| self.windows.contains_key(&p) && !self.is_in(&p, id)) {
+            let window = self.windows.get_mut(id).expect("just added");
+            window.decorations = Decorations::Sheet;
+            window.mode = Mode::Floating;
+        }
+        let window = self.windows.get_mut(id).expect("just added");
         // Nobody else wanted that, such as someone who drags an edge.
         let is_own_size = !is_new
             && was_placed
@@ -476,7 +485,10 @@ impl Daemon {
             && window.size != old_size;
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
-        if self.screen.w > 0.0 && window.size.w > 0.0 {
+        if window.is_sheet() {
+            window.is_placed = true;
+            size = self.hang(id);
+        } else if self.screen.w > 0.0 && window.size.w > 0.0 {
             if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
             } else if is_moved {
@@ -514,6 +526,7 @@ impl Daemon {
         let window = &self.windows[id];
         let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
+        self.hang_sheets(id)?;
         if bar_changed {
             let (screen, free) = (self.screen, self.free());
             let window = self.windows.get_mut(id).expect("it is there");
@@ -556,9 +569,51 @@ impl Daemon {
 
     /// How large the content of a window can be to fit on the screen.
     fn most(&self, window: &Window) -> Size {
-        let Size { w, h } = self.free().size;
-        let h = (h - window.bar()).max(0.0);
+        let Area { at, size } = self.free();
+        let Size { w, h } = size;
+        let h = match window.is_sheet() {
+            true => (at.y + h - window.at.y).max(0.0),
+            false => (h - window.bar()).max(0.0),
+        };
         Size { w, h }
+    }
+
+    /// Put a sheet where its parent is. Returns the size that it should get if it is too large.
+    fn hang(&mut self, id: &str) -> Option<Size> {
+        let free = self.free();
+        let window = &self.windows[id];
+        let parent = self.windows.get(window.parent.as_ref()?)?;
+        let at = parent.place_for_sheet(window.size, free);
+        self.windows.get_mut(id)?.at = at;
+        let window = &self.windows[id];
+        let most = self.most(window);
+        let is_too_large = window.size.w > most.w || window.size.h > most.h;
+        (self.screen.w > 0.0 && window.resizable && is_too_large).then(|| {
+            window.clamp(Size {
+                w: window.size.w.min(most.w),
+                h: window.size.h.min(most.h),
+            })
+        })
+    }
+
+    fn sheets_of(&self, id: &str) -> Vec<String> {
+        let is_one = |w: &&String| {
+            let window = &self.windows[*w];
+            window.is_sheet() && window.parent.as_deref() == Some(id)
+        };
+        self.stack.iter().filter(is_one).cloned().collect()
+    }
+
+    /// A window is somewhere else, so its sheets are, too.
+    fn hang_sheets(&mut self, id: &str) -> io::Result<()> {
+        for sheet in self.sheets_of(id) {
+            let before = self.windows[&sheet].at;
+            self.hang(&sheet);
+            if self.windows[&sheet].at != before {
+                self.write_position(&sheet)?;
+            }
+        }
+        Ok(())
     }
 
     /// Make a window smaller if it is too large, and its bar visible. Returns the size
@@ -684,6 +739,19 @@ impl Daemon {
         id.to_owned()
     }
 
+    /// The window that something is a sheet of, or the window itself
+    fn with_sheet(&self, id: &str) -> String {
+        let mut id = id;
+        while let Some(window) = self.windows.get(id).filter(|w| w.is_sheet()) {
+            // They can't make a circle, as the parent was there first.
+            match window.parent.as_ref() {
+                Some(parent) if self.windows.contains_key(parent) => id = parent,
+                _ => break,
+            }
+        }
+        id.to_owned()
+    }
+
     /// Bring a window to the front, and ask its app to take the focus.
     fn activate(&mut self, id: &str, seat: &str) -> io::Result<()> {
         let group = self.group(id);
@@ -788,6 +856,9 @@ impl Daemon {
     fn set_mode(&mut self, id: &str, mode: Mode) -> io::Result<()> {
         let (screen, free) = (self.screen, self.free());
         let window = self.windows.get_mut(id).expect("checked by the caller");
+        if window.is_sheet() {
+            return Ok(());
+        }
         let is_floating = matches!(mode, Mode::Floating | Mode::Fullscreen);
         if window.mode == mode || (!window.resizable && !is_floating) {
             return self.configure(id, None);
@@ -838,6 +909,7 @@ impl Daemon {
     }
 
     fn minimize(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        let id = &self.with_sheet(id);
         let mut hidden = self.stack.clone();
         // Its dialogs can't do without it.
         hidden.retain(|w| self.is_in(w, id) && !self.windows[w].minimized);
@@ -875,6 +947,12 @@ impl Daemon {
         edges: Option<Edges>,
         pending: Option<Point>,
     ) -> io::Result<()> {
+        // A sheet can't be moved alone.
+        let id = match edges {
+            None => &*self.with_sheet(id),
+            Some(_) if self.windows[id].is_sheet() => return Ok(()),
+            Some(_) => id,
+        };
         if let Some(old) = self.drags.remove(seat).map(|d| d.window) {
             // Such as with another finger.
             self.let_go(&old);
@@ -1044,7 +1122,9 @@ impl Daemon {
         }
         self.write_position(&id)?;
         self.save(&id)?;
-        self.configure(&id, None)
+        self.configure(&id, None)?;
+        let sheets = self.sheets_of(&id);
+        sheets.iter().try_for_each(|s| self.configure(s, None))
     }
 
     /// Someone has changed a setting.

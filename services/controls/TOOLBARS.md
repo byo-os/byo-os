@@ -37,7 +37,7 @@ Its `class` says how large it is, and what is around it. The one above is at the
 | Prop | Of | Meaning |
 |---|---|---|
 | `label` | all | what it is called where people choose |
-| `icon` | items | how it looks there. Buttons have their own |
+| `sample`, `icon`, `field` | items | [how it looks there](#changing-it) |
 | `name` | all | what it is saved as, if that isn't its ID, such as if that has the number of a window in it |
 | `hidden` | all | not there, unless someone puts it there |
 | `always` | all | nobody can take it out |
@@ -56,8 +56,12 @@ People do that with the right button of the pointer, or from the menu of the app
 .customize bar seat=compositor:seat
 ```
 
-That opens a window with what is in the toolbar, and what else could be, to drag from one to the other. Arrow keys move
-things there, and Enter puts them in or takes them out.
+While that is open, everything in the toolbar can be dragged to another place, or out of it. The rest of what there is
+is in a [sheet](../windows/WINDOWS.md#sheets) below, as it would look in the toolbar, and can be dragged into it, or put there with a
+click. Arrow keys move what has the focus, and Enter puts it in or takes it out.
+
+Buttons look like themselves there. For a `toolbar-item`, `sample` is a text to show, such as `sample="100 %"`, instead of the
+`label`, and `icon` is next to it. With the flag `field`, that is in a text field.
 
 The app isn't told, and goes on as if everything was as it says. The order and what is hidden are in the
 [settings](../settings/SETTINGS.md), in the domain `toolbars`:

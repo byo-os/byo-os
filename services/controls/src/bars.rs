@@ -48,6 +48,10 @@ pub struct Item {
 pub struct Place {
     pub order: Option<usize>,
     pub is_hidden: bool,
+    /// Someone drags it, so there is only the space for it.
+    pub is_held: bool,
+    /// Its toolbar is being changed.
+    pub is_open: bool,
 }
 
 impl Place {
@@ -93,14 +97,13 @@ impl Item {
     fn look(&self) -> Vec<Prop> {
         let own = self.get("class");
         let class = match self.name() {
-            "flexible-space" => "flex-1 h-px".to_owned(),
-            "space" => "w-4 h-px shrink-0".to_owned(),
-            "separator" => "w-px h-5 shrink-0 bg-line".to_owned(),
+            name if is_common(name) => common_class(name, self.place.is_open).to_owned(),
             _ if self.is("flexible") => format!("flex-row items-center flex-1 min-w-0 {own}"),
             _ => format!("flex-row items-center shrink-0 {own}"),
         };
         let class = match self.place.is_hidden {
             true => "hidden".to_owned(),
+            false if self.place.is_held => format!("{class} opacity-0"),
             false => class,
         };
         let mut props = vec![Prop::val("class", class), Prop::val("events", "resize")];
@@ -120,6 +123,19 @@ impl Item {
     }
 }
 
+/// Those that aren't seen usually are while a toolbar is changed.
+fn common_class(name: &str, is_open: bool) -> &'static str {
+    match (name, is_open) {
+        ("flexible-space", false) => "flex-1 h-px",
+        ("flexible-space", true) => {
+            "flex-1 min-w-4 h-8 rounded-lg border border-dashed border-line-strong"
+        }
+        ("space", false) => "w-4 h-px shrink-0",
+        ("space", true) => "w-4 h-8 shrink-0 rounded-md border border-dashed border-line-strong",
+        _ => "w-px h-5 shrink-0 bg-line",
+    }
+}
+
 pub fn is_common(name: &str) -> bool {
     COMMON.iter().any(|c| c.0 == name)
 }
@@ -134,8 +150,10 @@ pub struct Bar {
     width: f64,
     /// How many spaces and lines there are that the app doesn't have
     extras: Vec<String>,
+    extra_widths: Vec<f64>,
     /// The names of those that there is no space for
-    over: HashSet<String>,
+    pub over: HashSet<String>,
+    is_open: bool,
     has_more: bool,
     menu: Option<&'static str>,
 }
@@ -145,7 +163,7 @@ impl Bar {
         self.props.get(name).map_or("", String::as_str)
     }
 
-    fn part(&self, name: &str) -> String {
+    pub fn part(&self, name: &str) -> String {
         format!("{}-{name}", self.prefix)
     }
 
@@ -218,6 +236,60 @@ impl Bar {
         over
     }
 
+    /// The view of each thing that is shown, by its name
+    pub fn views(&self, shown: &[String], is_custom: bool) -> Vec<Option<String>> {
+        let mut extras = 0;
+        let mut used: Vec<&str> = Vec::new();
+        let view = |name: &String| {
+            if is_custom && is_common(name) {
+                extras += 1;
+                return Some(self.part(&format!("ex{}", extras - 1)));
+            }
+            let mut items = self.items.iter().filter(|i| i.name() == name);
+            let item = items.find(|i| !i.is_common() || !used.contains(&i.id.as_str()))?;
+            used.push(&item.id);
+            (!self.over.contains(name)).then(|| item.part())
+        };
+        shown.iter().map(view).collect()
+    }
+
+    /// Where something goes that is held at `x`, if it is `at` there now. It goes past others in the
+    /// middle of them.
+    pub fn place_at(&self, x: f64, shown: &[String], at: Option<usize>, is_custom: bool) -> usize {
+        let views = self.views(shown, is_custom);
+        let (mut left, mut place, mut others) = (0.0, 0, 0);
+        for (n, view) in views.iter().enumerate() {
+            let is_held = at == Some(n);
+            if let Some(view) = view {
+                let mut extras = self.extra_widths.iter().enumerate();
+                let extra = extras.find(|(i, _)| *view == self.part(&format!("ex{i}")));
+                let width = match extra {
+                    Some((_, width)) => *width,
+                    None => {
+                        let item = self.items.iter().find(|i| i.part() == *view);
+                        item.map_or(0.0, |i| i.width)
+                    }
+                };
+                if !is_held && x > left + width / 2.0 {
+                    place = others + 1;
+                }
+                left += width + GAP;
+            }
+            others += usize::from(!is_held);
+        }
+        place
+    }
+
+    fn row_props(&self) -> [Prop; 2] {
+        let (class, events) = match self.is_open {
+            // Things can be dropped above and below, too.
+            true => ("h-full", "resize,dragover"),
+            false => ("", "resize"),
+        };
+        let class = format!("flex-row flex-1 min-w-0 items-center gap-2 {class}");
+        [Prop::val("class", class), Prop::val("events", events)]
+    }
+
     fn root_props(&self) -> [Prop; 2] {
         let class = format!(
             "min-h-8 shrink-0 flex-row items-center gap-2 {}",
@@ -225,19 +297,33 @@ impl Bar {
         );
         [
             Prop::val("class", class),
-            Prop::val("events", "pointerdown"),
+            Prop::val(
+                "events",
+                match self.is_open {
+                    true => "pointerdown,dragover",
+                    false => "pointerdown",
+                },
+            ),
         ]
     }
 
-    fn draw_extras(&self, em: &mut Em, extras: &[(usize, &str)]) -> io::Result<()> {
+    /// `held` is the order of the one that is dragged.
+    fn draw_extras(
+        &self,
+        em: &mut Em,
+        extras: &[(usize, &str)],
+        held: Option<usize>,
+    ) -> io::Result<()> {
         for (n, (order, name)) in extras.iter().enumerate() {
-            let class = match *name {
-                "space" => "w-4 h-px shrink-0",
-                "separator" => "w-px h-5 shrink-0 bg-line",
-                _ => "flex-1 h-px",
+            let class = common_class(name, self.is_open);
+            let faint = if held == Some(*order) {
+                "opacity-0"
+            } else {
+                ""
             };
             let props = [
-                Prop::val("class", class),
+                Prop::val("class", format!("{class} {faint}")),
+                Prop::val("events", "resize"),
                 Prop::val("order", order.to_string()),
             ];
             em.upsert("view", &self.part(&format!("ex{n}")), &props)?;
@@ -403,7 +489,9 @@ impl Bars {
             items: Vec::new(),
             width: 0.0,
             extras: Vec::new(),
+            extra_widths: Vec::new(),
             over: HashSet::new(),
+            is_open: false,
             has_more: false,
             menu: None,
         });
@@ -430,11 +518,7 @@ impl Bars {
         frame(out, |em| {
             em.expanded_with(seq, |em| {
                 em.upsert_with("view", &bar.part("root"), &bar.root_props(), |em| {
-                    let row = [
-                        Prop::val("class", "flex-row flex-1 min-w-0 items-center gap-2"),
-                        Prop::val("events", "resize"),
-                    ];
-                    em.upsert_with("view", &bar.part("row"), &row, |em| {
+                    em.upsert_with("view", &bar.part("row"), &bar.row_props(), |em| {
                         em.slot_push("_")?;
                         em.pop()
                     })
@@ -511,7 +595,7 @@ impl Bars {
         }
     }
 
-    fn arrange(&mut self, out: Out, daemon: &mut Daemon, id: &str) -> io::Result<()> {
+    pub fn arrange(&mut self, out: Out, daemon: &mut Daemon, id: &str) -> io::Result<()> {
         let Some(bar) = self.bars.get(id) else {
             return Ok(());
         };
@@ -524,8 +608,17 @@ impl Bars {
             let item = bar.item(n);
             item.is_some_and(|i| !self.buttons_of(i).is_empty())
         });
+        let dialog = self.dialog.as_ref().filter(|d| d.bar == id);
+        let is_open = dialog.is_some();
+        let held = dialog.and_then(Dialog::held_at);
+        let held_name = held.and_then(|h| shown.get(h)).cloned();
         let bar = self.bars.get_mut(id).expect("it was there");
         frame(out, |em| {
+            if bar.is_open != is_open {
+                bar.is_open = is_open;
+                em.patch("view", &bar.part("root"), &bar.root_props())?;
+                em.patch("view", &bar.part("row"), &bar.row_props())?;
+            }
             for item in &mut bar.items {
                 let name = item.name().to_owned();
                 let at = shown.iter().position(|n| *n == name);
@@ -534,14 +627,20 @@ impl Bars {
                     true if item.is_common() => Place {
                         order: None,
                         is_hidden: true,
+                        is_held: false,
+                        is_open,
                     },
                     true => Place {
                         order: at.map(|a| a + 1),
                         is_hidden: at.is_none() || over.contains(&name),
+                        is_held: held_name.as_ref() == Some(&name),
+                        is_open,
                     },
                     false => Place {
                         order: None,
                         is_hidden: item.is("hidden") || over.contains(&name),
+                        is_held: !item.is_common() && held_name.as_ref() == Some(&name),
+                        is_open,
                     },
                 };
                 if item.place == place {
@@ -561,14 +660,19 @@ impl Bars {
             let extras = shown.iter().enumerate();
             let extras = extras.filter(|(_, n)| is_custom && is_common(n));
             let extras: Vec<_> = extras.map(|(at, n)| (at + 1, n.as_str())).collect();
-            let names: Vec<String> = extras.iter().map(|(at, n)| format!("{at} {n}")).collect();
+            let names = extras.iter().map(|(at, n)| {
+                let is_held = held.is_some_and(|h| h + 1 == *at);
+                format!("{at} {n} {is_open} {is_held}")
+            });
+            let names: Vec<String> = names.collect();
             if names != bar.extras {
                 for n in extras.len()..bar.extras.len() {
                     em.destroy("view", &bar.part(&format!("ex{n}")))?;
                 }
                 em.patch_with("view", &bar.part("row"), &[], |em| {
-                    bar.draw_extras(em, &extras)
+                    bar.draw_extras(em, &extras, held.map(|h| h + 1))
                 })?;
+                bar.extra_widths.resize(extras.len(), 0.0);
                 bar.extras = names;
             }
             if has_more != bar.has_more {
@@ -582,7 +686,11 @@ impl Bars {
             }
             bar.over = over;
             Ok(())
-        })
+        })?;
+        match is_open {
+            true => self.draw_covers(out),
+            false => Ok(()),
+        }
     }
 
     fn arrange_all(&mut self, out: Out, daemon: &mut Daemon, name: &str) -> io::Result<()> {
@@ -689,6 +797,18 @@ impl Bars {
                 bar.width = width + if bar.has_more { MORE } else { 0.0 };
                 self.arrange(out, daemon, id)?;
             }
+            ("resize", part) => {
+                let extra = part
+                    .strip_prefix("ex")
+                    .and_then(|n| n.parse::<usize>().ok());
+                let width = get(props, "width").and_then(number).unwrap_or(0.0);
+                if let Some(extra) = extra.and_then(|n| bar.extra_widths.get_mut(n)) {
+                    *extra = width;
+                }
+            }
+            ("dragover" | "dragleave" | "drop", _) => {
+                return self.on_bar(out, daemon, kind, id, part, props);
+            }
             // What isn't about the toolbar is for the window, which can be moved with it.
             ("pointerdown", "root") => {
                 if get(props, "button") != Some("2") || bar.get("name").is_empty() {
@@ -792,7 +912,7 @@ impl Bars {
             }
             self.places.retain(|_, b| b != id);
             if self.dialog.as_ref().is_some_and(|d| d.bar == id) {
-                self.close_dialog(out)?;
+                self.close_dialog(out, daemon)?;
             }
         }
         let prefix = expansion_prefix(id);

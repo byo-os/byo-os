@@ -24,6 +24,7 @@ other object:
 | `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
+| `sheet`                     | With a `parent`: it is a [sheet](#sheets)                  |
 | `decorations=overlay`       | There is no title bar. [Our buttons](#our-buttons-on-your-content) are on top of the content |
 | `bar-height`                | With that: how high the part with the buttons is. 36 without it |
 | `decorations=none`          | The app draws the frame itself                             |
@@ -51,6 +52,27 @@ the same batch. So the frame never has another size than what is in it.
   `decorations=overlay`. `rounded-b-concentric` or `rounded-concentric` does that by itself.
 - `mode` is `floating`, `maximized`, `fullscreen`, `left` or `right`.
 - `active`, `resizing` and `minimized` are flags.
+
+## Sheets
+
+A dialog that is about one window only can be a sheet of it, with the flag `sheet`. It hangs below the title bar or
+toolbar of its `parent` and moves with that. It has no title bar and no buttons, so there should be one in it to close it,
+and Escape should do that, too.
+
+```
++app-window ask parent=w sheet modal width=360 height=140 {
+  +view ask-body class="w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric overflow-clip" { … }
+}
+```
+
+- With `modal`, nothing else in the window can be used. Without it, everything can, such as the toolbar while that is
+  changed.
+- It can't be moved, maximized or minimized by itself. That is done to its window instead.
+- `max-height` in `!configure` is how much space there is below the bar.
+- `title` is still what screen readers and so on know it as.
+- If its parent isn't there, it is an ordinary window.
+
+File dialogs with a `parent` are sheets.
 
 ## Our buttons on your content
 

@@ -830,3 +830,51 @@ fn dragging_from_a_window_behind_others() {
     t.pointer("click", "app_-a-root", 0, 0);
     assert!(t.window("a").active);
 }
+
+#[test]
+fn sheets_hang_below_the_bar_of_their_window() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    let out = t.open("b", "width=300 height=200 parent=a sheet modal");
+    // The bar is 36 high, and there is a gap.
+    assert_eq!(t.at("b"), (250.0, 142.0));
+    assert!(!out.contains("app_-b-bar") && !out.contains("app_-b-close"));
+    has(&out, "app_-b-content");
+    // It moves with its window, whichever of them is dragged.
+    t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    t.pointer("pointermove", "app_-a-root", 150, 110);
+    let out = t.pointer("pointermove", "app_-a-root", 160, 130);
+    has(&out, "@view app_-b-root ");
+    assert_eq!(t.at("b"), (260.0, 162.0));
+    t.pointer("pointerup", "app_-a-root", 160, 130);
+    has(&t.send(".move app:b seat=c:s"), ".capture app_-a-root");
+    t.pointer("pointerup", "app_-a-root", 160, 130);
+    // It has no modes of its own, and stays in the middle.
+    t.send(".maximize app:b");
+    assert_eq!(t.window("b").mode, Mode::Floating);
+    t.open("b", "width=400 height=200 parent=a sheet modal");
+    assert_eq!(t.at("b"), (210.0, 162.0));
+    t.send(".maximize app:a");
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    assert_eq!(t.at("b"), (300.0, 42.0));
+    // As large as there is space below the bar
+    let out = t.open("c", "width=400 height=900 parent=a sheet");
+    has(&out, "width=400 height=758 ");
+    t.send(".minimize app:b");
+    assert!(t.window("a").minimized);
+    // Nor can windows be sheets of each other.
+    t.open("a", "width=600 height=400 parent=b sheet");
+    assert!(!t.window("a").is_sheet() && t.window("b").is_sheet());
+    // One that has no parent is an ordinary window.
+    let out = t.open("d", "width=300 height=200 parent=nobody sheet");
+    has(&out, "app_-d-bar");
+}
+
+#[test]
+fn sheets_leave_a_toolbar_visible() {
+    let mut t = Test::new();
+    let look = "decorations=overlay bar-height=50";
+    t.open("a", &format!("width=600 height=400 x=100 y=100 {look}"));
+    t.open("b", "width=300 height=200 parent=a sheet");
+    assert_eq!(t.at("b"), (250.0, 156.0));
+}

@@ -121,7 +121,7 @@ impl Dialog {
             val("min-height", "320"),
         ];
         if let Some(parent) = &self.parent {
-            props.extend([val("parent", &**parent), flag("modal")]);
+            props.extend([val("parent", &**parent), flag("modal"), flag("sheet")]);
         }
         page.put("app-window", &self.id("window"), &props);
         page.commands.extend(b" {");
@@ -141,7 +141,11 @@ impl Dialog {
     }
 
     fn draw_outer(&self, page: &mut Page) {
-        let corners = if self.has_corners { "rounded-b-xl" } else { "" };
+        let corners = if self.has_corners {
+            "rounded-concentric"
+        } else {
+            ""
+        };
         let class = format!("w-full h-full flex-col bg-surface overflow-clip {corners}");
         let props = [val("class", class), val("events", "keydown")];
         page.put("view", &self.id("outer"), &props);
