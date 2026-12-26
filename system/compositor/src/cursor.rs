@@ -319,6 +319,12 @@ impl Pointers<'_, '_> {
             self.redraw.write(RequestRedraw);
         }
         let size = props.pointer_size.unwrap_or(1.0).clamp(0.5, 4.0);
+        // Otherwise, they would be too large there.
+        #[cfg(target_os = "macos")]
+        let density = match crate::cursor_mac::set_density(density) {
+            true => density,
+            false => 1.0,
+        };
         let scale = (size * larger * density * 100.0).round() as u32;
         self.shapes
             .icon((name, scale, turn), images)

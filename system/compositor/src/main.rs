@@ -2,6 +2,8 @@ mod buffer;
 mod commands;
 mod components;
 mod cursor;
+#[cfg(target_os = "macos")]
+mod cursor_mac;
 mod events;
 mod font;
 mod frame;

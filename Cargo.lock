@@ -2293,6 +2293,8 @@ dependencies = [
  "image",
  "libc",
  "naga",
+ "objc2 0.6.4",
+ "objc2-core-foundation",
  "parley",
  "raw-window-handle",
  "serde",
