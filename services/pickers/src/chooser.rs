@@ -595,7 +595,7 @@ impl Chooser {
         }
         let crayons = Part::new("view", self.id("box"), |id, page| {
             let props = [
-                val("class", "relative shrink-0 rounded-lg"),
+                val("class", "relative shrink-0 rounded-b-md overflow-clip"),
                 val("width", px(width)),
                 val("height", px(height)),
                 val("events", "pointerdown,keydown"),
@@ -860,7 +860,8 @@ impl Chooser {
             }
             ("pointerdown", "box") => {
                 let at = number(props, "x").zip(number(props, "y"));
-                if let Some(crayon) = at.and_then(|(x, y)| crayons::at(x, y)) {
+                if let Some(crayon) = at.and_then(|(x, y)| crayons::at(x, y, |c| cx.saved.uses(c)))
+                {
                     return self.take_crayon(crayon, cx);
                 }
             }

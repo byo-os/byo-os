@@ -5,6 +5,7 @@ use std::io::{self, Write};
 use std::path::{Path, PathBuf};
 
 use crate::color::Color;
+use crate::crayons;
 
 /// How many are remembered
 const RECENT: usize = 22;
@@ -129,7 +130,8 @@ impl Saved {
             palette.colors.iter().for_each(|c| line("color", &c.hex()));
         }
         for (i, uses) in self.crayons.iter().enumerate().filter(|(_, n)| **n > 0) {
-            line("crayon", &format!("{i} {uses}"));
+            // By its color, as it could be in another place in the next version
+            line("crayon", &format!("{} {uses}", crayons::color(i).hex()));
         }
         text
     }
@@ -157,8 +159,12 @@ impl Saved {
                 }
                 ("crayon", _) => {
                     let parts = value.split_once(' ');
-                    let parts = parts.and_then(|(i, n)| Some((i.parse().ok()?, n.parse().ok()?)));
-                    if let Some((i, uses)) = parts.filter(|(i, _): &(usize, u32)| *i < 1000) {
+                    let parts = parts.and_then(|(color, n)| {
+                        let mut all = 0..crayons::ALL.len();
+                        let i = all.find(|i| crayons::color(*i).hex() == color)?;
+                        Some((i, n.parse::<u32>().ok()?))
+                    });
+                    if let Some((i, uses)) = parts {
                         saved.crayons.resize(saved.crayons.len().max(i + 1), 0);
                         saved.crayons[i] = uses;
                     }
@@ -224,7 +230,9 @@ mod tests {
         saved.wear(7);
         saved.wear(7);
         assert_eq!(Saved::read(&saved.write()), saved);
-        let odd = Saved::read("recent x\ncolor #fff\ncrayon 9999999 1\ncrayon a\nwhat\n");
+        let odd = Saved::read(
+            "recent x\ncolor #fff\ncrayon 9999999 1\ncrayon #123456 2\ncrayon a\nwhat\n",
+        );
         assert_eq!(odd, Saved::default());
     }
 

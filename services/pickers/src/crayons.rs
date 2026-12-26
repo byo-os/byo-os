@@ -9,18 +9,19 @@ use crate::color::Color;
 
 pub const IN_ROW: usize = 10;
 
-/// How far apart they are, and how far a row is in front of the one behind it
-pub const APART: f64 = 28.0;
-pub const BEHIND: f64 = 42.0;
+/// How far apart they are, and how far a row is in front of the one behind it. Every other row is
+/// half of one to the right, so its tips are between those behind it.
+pub const APART: f64 = 22.0;
+const BEHIND: f64 = 28.0;
 
 /// How high the picture of one is
-pub const HEIGHT: f64 = 96.0;
+pub const HEIGHT: f64 = 88.0;
+
+/// How much of the first row can be seen. The rest is in the box.
+const SEEN: f64 = 62.0;
 
 /// How far one comes out of the box that is chosen
-pub const LIFT: f64 = 10.0;
-
-/// The space above the tip of a new one
-const ABOVE: f64 = 6.0;
+pub const LIFT: f64 = 8.0;
 
 /// After how many uses there is less of one. Each piece takes longer than the last one.
 const WEAR: [u32; 9] = [2, 5, 9, 15, 23, 34, 48, 66, 90];
@@ -54,22 +55,22 @@ pub const ALL: [(&str, u32); 60] = [
     ("Fuchsia hedge", 0xd62598),
     ("Bubble gum", 0xff9ccd),
     ("Orchid", 0xd87fd9),
-    ("Grape soda", 0x8e3bb8),
-    ("Aubergine", 0x471f56),
+    ("Wisteria", 0xc8b8f2),
     ("Lavender field", 0xa99be0),
     ("Violet hour", 0x5b45c4),
-    ("Wisteria", 0xc8b8f2),
+    ("Grape soda", 0x8e3bb8),
+    ("Aubergine", 0x471f56),
     ("Plum cake", 0x683a5e),
     ("Midnight train", 0x151f45),
     ("School uniform", 0x233a78),
-    ("Swimming pool", 0x35a7e0),
-    ("Cornflower", 0x5c86ea),
     ("Blueprint", 0x1d4fb8),
+    ("Cornflower", 0x5c86ea),
+    ("Swimming pool", 0x35a7e0),
     ("Clear sky", 0x8fceff),
     ("Glacier", 0xcdecf7),
+    ("Harbor fog", 0x8fa8b3),
     ("Lagoon", 0x12b5b0),
     ("Peacock", 0x0b6e78),
-    ("Harbor fog", 0x8fa8b3),
     ("Toffee", 0xb06f2e),
     ("Terracotta", 0xc46a48),
     ("Cinnamon stick", 0x8c4a25),
@@ -106,27 +107,48 @@ pub fn stage(uses: u32) -> usize {
 /// Where the left and the top of the space of a crayon are. Its picture is as high as all are.
 pub fn place(crayon: usize) -> (f64, f64) {
     let (row, column) = (crayon / IN_ROW, crayon % IN_ROW);
-    (column as f64 * APART, LIFT + row as f64 * BEHIND)
+    let aside = (row % 2) as f64 * APART / 2.0;
+    (column as f64 * APART + aside, LIFT + row as f64 * BEHIND)
 }
 
 /// How much space all of them take
 pub fn size() -> (f64, f64) {
     let rows = ALL.len().div_ceil(IN_ROW);
     (
-        IN_ROW as f64 * APART,
-        LIFT + (rows - 1) as f64 * BEHIND + HEIGHT,
+        (IN_ROW as f64 + 0.5) * APART,
+        LIFT + (rows - 1) as f64 * BEHIND + SEEN,
     )
 }
 
-/// The one that is seen at a point. A row hides what is behind it.
-pub fn at(x: f64, y: f64) -> Option<usize> {
+/// The one that is seen at a point, or else the nearest one in the row that is there. `uses` says how short each is.
+pub fn at(x: f64, y: f64, uses: impl Fn(usize) -> u32) -> Option<usize> {
     let (width, height) = size();
     if !(0.0..width).contains(&x) || !(0.0..height).contains(&y) {
         return None;
     }
     let rows = ALL.len().div_ceil(IN_ROW);
-    let row = ((y - LIFT - ABOVE) / BEHIND).max(0.0) as usize;
-    Some(row.min(rows - 1) * IN_ROW + (x / APART) as usize)
+    let in_row = |row: usize| {
+        let (left, _) = place(row * IN_ROW);
+        let column = ((x - left) / APART).max(0.0) as usize;
+        row * IN_ROW + column.min(IN_ROW - 1)
+    };
+    let is_seen = |crayon: &usize| {
+        let (left, top) = place(*crayon);
+        pictures().get(stage(uses(*crayon))).is_some_and(|picture| {
+            let scale = f64::from(picture.height) / HEIGHT;
+            let middle = f64::from(picture.width) / 2.0;
+            let x = middle + (x - left - APART / 2.0) * scale;
+            let y = (y - top) * scale;
+            let is_in = (0.0..f64::from(picture.width)).contains(&x)
+                && (0.0..f64::from(picture.height)).contains(&y);
+            let pixel = (y as usize * picture.width as usize + x as usize) * 4 + 3;
+            is_in && picture.rgba[pixel] > 128
+        })
+    };
+    // Those in front hide the others.
+    let seen = (0..rows).rev().map(in_row).find(is_seen);
+    let row = ((y - LIFT) / BEHIND).max(0.0) as usize;
+    Some(seen.unwrap_or_else(|| in_row(row.min(rows - 1))))
 }
 
 /// The next one in some direction, for the arrow keys
@@ -279,15 +301,21 @@ mod tests {
 
     #[test]
     fn where_they_are() {
+        // The middle of the paper, just above the tips in front of it
         for crayon in 0..ALL.len() {
             let (x, y) = place(crayon);
-            assert_eq!(at(x + APART / 2.0, y + ABOVE + 10.0), Some(crayon));
+            assert_eq!(at(x + APART / 2.0, y + 26.0, |_| 0), Some(crayon));
         }
-        // The last row can be seen down to the floor.
+        // One sees what is behind a stub.
+        let (x, y) = place(IN_ROW);
+        let tip = (x + APART / 2.0 + 3.0, y + 11.0);
+        assert_eq!(at(tip.0, tip.1, |_| 0), Some(IN_ROW));
+        let behind = at(tip.0, tip.1, |c| if c == IN_ROW { 1000 } else { 0 });
+        assert!(behind.unwrap() < 2, "{behind:?}");
         let (width, height) = size();
-        assert_eq!(at(width - 1.0, height - 1.0), Some(59));
-        assert_eq!(at(width, 5.0), None);
-        assert_eq!(at(-1.0, 5.0), None);
+        assert_eq!(at(width - 5.0, height - 1.0, |_| 0), Some(59));
+        assert_eq!(at(width, 5.0, |_| 0), None);
+        assert_eq!(at(-1.0, 5.0, |_| 0), None);
         assert_eq!(step(0, "ArrowLeft"), None);
         assert_eq!(step(12, "ArrowDown"), Some(22));
         assert_eq!(step(55, "ArrowDown"), None);
