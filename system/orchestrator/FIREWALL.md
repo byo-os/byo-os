@@ -98,6 +98,7 @@ websites and folders can, too. If an app could choose something there, it could 
 |---------------------------------------------|----------------------------------------------------------|
 | `deny ask application?share`                | `byo-share`, once someone has chosen the app            |
 | `deny event app-actions!*`                  | `byo-menus`, which tells the owner of the focus what was chosen, and only `activate-action` |
+| `deny event shortcut!*`                     | The compositor, when someone presses the keys |
 | `deny event menu-item!activate`             | `byo-popups` and `byo-commands`, where people choose it, and `byo-menus`, for items of the app that are in its menus |
 
 Another program that shows menus needs `allow event menu-item!activate`, too.

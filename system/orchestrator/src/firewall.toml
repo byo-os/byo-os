@@ -41,6 +41,8 @@ rules = [
   # The same goes for the menu of a field, a website or a folder. Only where people choose something,
   # such as in `byo-popups`, this is known.
   "deny  event   menu-item!activate",
+  # Keys that work everywhere, such as for locking the screen, are pressed by people.
+  "deny  event   shortcut!*",
   "allow ask     *?*",
   # Only once someone has chosen the app
   "deny  ask     application?share",

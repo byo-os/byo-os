@@ -544,6 +544,7 @@ mod tests {
             );
         }
         assert!(!does(&app));
+        assert!(!app.may("p", Action::Event, "shortcut", "activate", "lock"));
         // Tray icons and so on are open to everyone.
         assert!(app.may("p", Action::Event, "tray-item", "activate", "dbus"));
         for config in [ours, boot] {
