@@ -40,7 +40,8 @@ The symbols are those of Nudge: only the names are those of Apple, the drawings 
 
 ## How it works
 
-Each picture is sent to the compositor once, twice as large as it is shown, however many programs have it. Some
+Each picture is sent to the compositor once, twice as large as it is shown, however many programs have it. It is
+made smaller with a sharp filter (Lanczos), and small ones get more contrast at their lines (`Picture::shrink` in `libs/kit`). Some
 that nobody shows any more stay there for later. If someone chooses another theme (`icon-theme` of
 [`appearance`](../DESKTOP.md)), all are drawn again.
 

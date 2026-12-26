@@ -57,6 +57,10 @@ const THEMES: [&str; 5] = ["hicolor", "Adwaita", "Papirus", "breeze", "gnome"];
 /// all names before the next.
 const FILE_THEMES: [&str; 5] = ["Papirus", "breeze", "Adwaita", "gnome", "hicolor"];
 
+/// Icons up to this size are made sharper, and how much. They are twice as large as they are shown.
+const SHARPENED: u32 = 72;
+const SHARPER: f32 = 0.7;
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Picture {
     pub width: u32,
@@ -118,12 +122,55 @@ impl Picture {
         if self.width.max(self.height) <= size {
             return self;
         }
-        let image = image::RgbaImage::from_raw(self.width, self.height, self.rgba);
+        // Colors count as much as one sees of them. Otherwise those of transparent pixels would
+        // leave a fringe.
+        let pixels = self.rgba.as_chunks::<4>().0.iter();
+        let pixels = pixels.flat_map(|pixel| {
+            let [r, g, b, a] = pixel.map(|c| f32::from(c) / 255.0);
+            [r * a, g * a, b * a, a]
+        });
+        let image = image::Rgba32FImage::from_raw(self.width, self.height, pixels.collect());
         let image = image.expect("the size was checked");
-        image::DynamicImage::from(image)
-            .thumbnail(size, size)
-            .into()
+        let ratio = f64::from(size) / f64::from(self.width.max(self.height));
+        let to = |n: u32| ((f64::from(n) * ratio).round() as u32).max(1);
+        let (width, height) = (to(self.width), to(self.height));
+        let filter = image::imageops::FilterType::Lanczos3;
+        let mut image = image::imageops::resize(&image, width, height, filter);
+        if size <= SHARPENED {
+            image = sharpen(&image);
+        }
+        let rgba = image.pixels().flat_map(|pixel| {
+            let [r, g, b, a] = pixel.0;
+            let a = a.clamp(0.0, 1.0);
+            let color = [r, g, b].map(|c| if a > 0.0 { c / a } else { 0.0 });
+            [color[0], color[1], color[2], a].map(|c| (c * 255.0).round() as u8)
+        });
+        Self {
+            width,
+            height,
+            rgba: rgba.collect(),
+        }
     }
+}
+
+/// Lines in small icons are hardly as wide as a pixel, so they need more contrast to be seen.
+fn sharpen(image: &image::Rgba32FImage) -> image::Rgba32FImage {
+    let at = |x: u32, y: u32, dx: i32, dy: i32| {
+        let x = x.saturating_add_signed(dx).min(image.width() - 1);
+        let y = y.saturating_add_signed(dy).min(image.height() - 1);
+        image.get_pixel(x, y).0
+    };
+    image::Rgba32FImage::from_fn(image.width(), image.height(), |x, y| {
+        // How much it differs from what is around it
+        let mut around = [0.0; 4];
+        for (dx, dy) in (-1..=1).flat_map(|dy| (-1..=1).map(move |dx| (dx, dy))) {
+            let weight = [0.25, 0.125, 0.0625][(i32::abs(dx) + i32::abs(dy)) as usize];
+            let pixel = at(x, y, dx, dy);
+            (0..4).for_each(|i| around[i] += pixel[i] * weight);
+        }
+        let pixel = at(x, y, 0, 0);
+        image::Rgba([0, 1, 2, 3].map(|i| pixel[i] + (pixel[i] - around[i]) * SHARPER))
+    })
 }
 
 impl From<image::DynamicImage> for Picture {
@@ -480,5 +527,30 @@ mod tests {
         assert_eq!(load(&uri), Some(picture));
         assert_eq!(load("../a"), None);
         std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn small_icons_are_sharp_and_have_no_fringe() {
+        // Red on the left. What is transparent is white, which nobody should see.
+        let pixels = (0..64 * 64).flat_map(|i| match i % 64 < 32 {
+            true => [255, 0, 0, 255],
+            false => [255, 255, 255, 0],
+        });
+        let picture = Picture {
+            width: 64,
+            height: 64,
+            rgba: pixels.collect(),
+        };
+        let small = picture.clone().shrink(20);
+        assert_eq!((small.width, small.height), (20, 20));
+        for [r, g, _, a] in small.rgba.as_chunks::<4>().0 {
+            assert!(*a < 8 || (*r > 250 && *g < 5), "{r} {g} {a}");
+        }
+        let row: Vec<u8> = small.rgba[3..80].iter().step_by(4).copied().collect();
+        assert!(
+            row[..9].iter().all(|a| *a > 240) && row[11..].iter().all(|a| *a < 15),
+            "{row:?}"
+        );
+        assert_eq!(picture.clone().shrink(64), picture, "it fits already");
     }
 }
