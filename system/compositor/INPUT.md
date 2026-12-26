@@ -289,6 +289,8 @@ A `shortcut` is a key that works wherever the focus is. Whoever wants one makes 
   `AudioVolumeUp`, `MediaPlayPause` and so on.
 - `Meta` alone is that key being pressed and released with nothing in between.
 - `repeat` is a flag: it happens again while the keys are held. `disabled` turns it off.
+- With `hold`, there is a `!release` once Ctrl, Alt and Meta aren't held any more. That is for
+  switching between apps, where the last one that was reached counts.
 
 Nobody else gets that key, not even input methods. If there are several for the same keys, the
 one that was made last counts.

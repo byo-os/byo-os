@@ -113,6 +113,8 @@ struct Seat {
     taken: HashSet<(String, String)>,
     /// A modifier that is a shortcut by itself, if nothing else happens until it is released.
     tapped: Option<(String, Entity)>,
+    /// Shortcuts that want to know when their modifiers are released.
+    held: Vec<Entity>,
 }
 
 #[derive(Resource)]
@@ -852,6 +854,14 @@ impl Run<'_> {
             if let Some((_, found)) = state.tapped.take_if(|(code, _)| *code == key.code) {
                 self.activate(seat, found);
             }
+            let Modifiers {
+                ctrl, alt, meta, ..
+            } = key.modifiers;
+            if is_modifier && !(ctrl || alt || meta) {
+                for found in std::mem::take(&mut self.state(seat).held) {
+                    self.tell(seat, found, "release");
+                }
+            }
             return self.state(seat).taken.remove(&held);
         }
         if key.repeat && !self.state(seat).taken.contains(&held) {
@@ -878,13 +888,21 @@ impl Run<'_> {
         if !key.repeat || repeats.is_some_and(|s| s.repeat) {
             self.activate(seat, found);
         }
+        let holds = self.world.get::<ShortcutProps>(found);
+        if holds.is_some_and(|s| s.hold) && !self.state(seat).held.contains(&found) {
+            self.state(seat).held.push(found);
+        }
         self.state(seat).taken.insert(held);
         true
     }
 
     fn activate(&self, seat: &str, shortcut: Entity) {
+        self.tell(seat, shortcut, "activate");
+    }
+
+    fn tell(&self, seat: &str, shortcut: Entity, kind: &'static str) {
         if let Some(id) = self.id(shortcut) {
-            let kind = EventKind::Other("activate".into());
+            let kind = EventKind::Other(kind.into());
             self.notify(seat, kind, id, &[id.to_owned()]);
         }
     }

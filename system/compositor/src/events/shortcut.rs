@@ -17,6 +17,8 @@ pub struct ShortcutProps {
     pub keys: Option<String>,
     /// It happens again while they are held.
     pub repeat: bool,
+    /// It gets `!release` when Ctrl, Alt and Meta aren't held any more.
+    pub hold: bool,
     pub disabled: bool,
 }
 

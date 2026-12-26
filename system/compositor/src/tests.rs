@@ -2187,7 +2187,8 @@ fn shortcuts_come_before_the_focus() {
     send(
         &mut app,
         "+keyboard keyboard +seat seat +view v events=\"keydown, keyup\" focusable
-         +shortcut old keys=Meta+Space +shortcut s keys=\"Meta+Space F5\" +shortcut tap keys=Meta",
+         +shortcut old keys=Meta+Space +shortcut s keys=\"Meta+Space F5\" +shortcut tap keys=Meta
+         +shortcut held keys=\"Meta+F5\" hold",
     );
     app.world_mut()
         .write_message(events::seat::SeatInput::Autofocus {
@@ -2239,6 +2240,8 @@ fn shortcuts_come_before_the_focus() {
                     sent.push(format!("{kind} {key}"));
                 } else if words[at] == "!activate" {
                     sent.push(words[at + 2].to_owned());
+                } else if words[at] == "!release" {
+                    sent.push(format!("release {}", words[at + 2]));
                 }
             }
         }
@@ -2251,6 +2254,11 @@ fn shortcuts_come_before_the_focus() {
     assert_eq!(
         keys("+M +a -a -M"),
         "keydown key=Meta, keydown key=a, keyup key=a, keyup key=Meta"
+    );
+    // It is over once Meta is released, however often it was pressed.
+    assert_eq!(
+        keys("+M +F5 -F5 +F5 -F5 -M"),
+        "keydown key=Meta, held, held, release held, keyup key=Meta"
     );
 }
 
