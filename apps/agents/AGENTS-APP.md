@@ -1,0 +1,80 @@
+# Agents
+
+`byo-agents` talks to coding agents that run as programs on this computer: Claude Code, Codex, Antigravity (`agy`),
+Grok Build, and any other that speaks the [Agent Client Protocol](https://agentclientprotocol.com) (ACP). The app is
+the client. It starts the agent, and both send JSON-RPC over stdin and stdout, one message per line.
+
+(This file isn't called `AGENTS.md`, as tools would read that as instructions.)
+
+## How agents are started
+
+The first command whose program is installed counts. `npx` gets the package from npm if it isn't here yet, and the
+sheet for a new session says so and shows the command before anything starts.
+
+| Agent | Commands | From |
+|---|---|---|
+| Claude Code | `claude-agent-acp`, or `npx -y @agentclientprotocol/claude-agent-acp` | [README of the adapter](https://github.com/agentclientprotocol/claude-agent-acp) |
+| Codex | `codex-acp`, or `npx -y @agentclientprotocol/codex-acp` | [README of the adapter](https://github.com/agentclientprotocol/codex-acp) |
+| Antigravity | `agy acp` | [its documentation](https://antigravity.google/docs/cli/acp) |
+| Grok Build | `grok agent stdio`, or `npx -y @xai-official/grok agent stdio` | [its documentation](https://docs.x.ai/build/cli/headless-scripting), and the registry for `npx` |
+
+These are from their documentation in December 2026. None of them was started with this app yet.
+
+Programs are looked for in `PATH`, and then where installers put them, such as `~/.local/bin` and
+`/opt/homebrew/bin`, as an app that was started from the desktop often doesn't have those.
+
+*Agent › Add an agent…* takes a name, a command and variables. *Add from the registry…* loads
+[the list of the protocol](https://agentclientprotocol.com/get-started/registry) with `curl`, when someone opens it, and
+shows those that `npx` or `uvx` can start. Others are archives with programs, which this app doesn't install.
+
+## What it has of the protocol
+
+Version 1, from [the specification](https://agentclientprotocol.com/protocol/v1/overview) and
+[its schema](https://raw.githubusercontent.com/agentclientprotocol/agent-client-protocol/main/schema/v1/schema.json).
+
+- `initialize`, `authenticate`, `logout`, and signing in within a terminal
+- `session/new`, `load`, `resume`, `list`, `close`, `prompt`, `cancel`, `set_mode` and `set_config_option`
+- all of `session/update`: messages, thoughts, tools, plans, commands, modes, options, titles and usage
+- `session/request_permission`, `fs/*`, `terminal/*`, and `elicitation/create` with forms and addresses
+
+There is one process for each agent, for all of its sessions. It ends when no session needs it.
+
+Not there: MCP servers of our own, deleting sessions at the agent, sound, and version 2, which is a draft.
+
+## What is allowed
+
+An agent is a program with all rights of the person who starts it. The app can only decide about what the agent asks it
+for, and says so when a session begins.
+
+- What it asks permission for is shown completely: the command, files, changes, and whatever else it was given. Its own
+  title is marked as its own words. Characters that one can't see are shown as `⟨U+202E⟩`. Nothing is answered by itself.
+  If the agent offers "always", it remembers that itself. No key allows something.
+- It can read and write files in the folder of the session. Everything else is asked about, and links count as what they
+  point to. Files that say what programs may do, such as `.git`, `.vscode` or `.envrc`, can only be written after asking.
+- Commands that it has us run are asked about, unless someone has just allowed exactly the same one, in the folder and
+  without variables. "Always this command" is for that session only, and isn't saved.
+- What commands write only goes to a `tty`, with `?write`. What such a terminal answers, or wants to copy, is ignored.
+- Links are shown completely before they open, and only `http` and `https` do. Pictures from the web aren't loaded.
+
+Signing in is up to the agent. Variables that look like keys can't be saved with an agent, and neither messages nor what
+agents write to stderr is logged.
+
+## What is saved
+
+In `$XDG_DATA_HOME/byo-os/agents`, or `~/.local/share/byo-os/agents`: `agents.json` has the agents that someone has added,
+and `sessions.json` which sessions there were, with their titles. What was said is only with the agent, which tells it
+again if it can. Text that wasn't sent is in `state` objects, so it survives a crash.
+
+## The code
+
+| File | |
+|---|---|
+| `rpc.rs` | JSON-RPC with a process |
+| `link.rs` | What agents want, and what we want from them |
+| `session.rs` | A conversation, from its updates |
+| `asks.rs` | Permissions and forms |
+| `paths.rs`, `diff.rs`, `markdown.rs`, `words.rs`, `compose.rs` | Files, changes and text |
+| `pty.rs` | Commands in terminals |
+| `agents.rs`, `store.rs` | Which agents there are, and what is saved |
+| `stage.rs`, `draw.rs` | What it looks like |
+| `tests.rs` | The whole app with a small agent, which is the test program itself |

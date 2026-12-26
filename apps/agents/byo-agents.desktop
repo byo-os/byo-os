@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Agents
+GenericName=Coding agents
+Comment=Work with Claude Code, Codex, Antigravity, Grok Build and others
+Keywords=ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;
+Icon=applications-development
+X-BYO-Icon=sf:sparkles
+Exec=byo-agents %F
+Categories=Development;
+StartupWMClass=org.byo.Agents
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new;
+
+[Desktop Action new]
+Name=New session
+Exec=byo-agents

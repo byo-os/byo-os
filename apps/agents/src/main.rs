@@ -1,0 +1,1780 @@
+//! Talks to agents that run as programs on this computer, with the Agent Client Protocol.
+//!
+//! An agent does what it wants on its own: it is a program with all rights of the person. What it asks us for,
+//! though, is only done if someone has allowed it, and everything it says is only data here. See
+//! `AGENTS-APP.md`.
+
+mod agents;
+mod asks;
+mod compose;
+mod diff;
+mod draw;
+mod link;
+mod markdown;
+mod paths;
+mod pty;
+mod rpc;
+mod session;
+mod stage;
+mod store;
+mod words;
+
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::io;
+use std::ops::Range;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant};
+
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, base64, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has, number};
+
+use agents::{Agent, Entry};
+use asks::{Ask, Entered};
+use compose::{Attachment, Message, Sign};
+use link::{Link, Terminal};
+use pty::{Output, Pty};
+use session::{Setting, Talk};
+use store::{Known, Store};
+
+const APP: &str = "org.byo.Agents";
+
+const TEXT: &str = "text/plain;charset=utf-8";
+const LIST: &str = "text/uri-list";
+
+/// It isn't drawn more often than that, however fast an agent writes.
+const FRAME: Duration = Duration::from_millis(50);
+
+/// What is over sooner isn't worth a `task`.
+const MOMENT: Duration = Duration::from_secs(2);
+
+/// How long the list of files in a folder is used
+const FRESH: Duration = Duration::from_secs(30);
+
+/// How long it can take until something is saved
+const SAVED: Duration = Duration::from_secs(3);
+
+/// Larger things aren't pasted.
+const LARGEST_PASTE: u64 = 20 << 20;
+
+/// So many are offered while someone writes.
+const MOST_OFFERS: usize = 8;
+
+enum Input {
+    Commands(Vec<Command>),
+    Agent(u64, rpc::Event),
+    /// Of a command that runs for an agent
+    Output(u64, Output),
+    /// Of the terminal for signing in
+    SignIn(u64, Output),
+    Files(PathBuf, Vec<String>),
+    Registry(Result<Vec<Entry>, String>),
+    /// Nobody is there any more.
+    End,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+enum State {
+    /// It is only known here. The agent doesn't have it open.
+    Asleep,
+    Starting,
+    Ready,
+    Working,
+    /// Someone has to sign in to the agent.
+    SignedOut,
+    /// It doesn't go on, and why
+    Broken(String),
+}
+
+/// A session
+struct Chat {
+    agent: String,
+    folder: PathBuf,
+    /// Its name at the agent
+    session: Option<String>,
+    link: Option<u64>,
+    /// The link that it was opened with
+    live: Option<u64>,
+    state: State,
+    /// Since when it does what it does
+    since: Instant,
+    talk: Talk,
+    title: String,
+    /// When something was last said, in seconds since 1970
+    time: i64,
+    is_unread: bool,
+    is_stopping: bool,
+
+    draft: String,
+    with: Vec<Attachment>,
+    caret: usize,
+    /// The field gets another ID whenever we change what is in it, with this in it at first.
+    round: u64,
+    first: String,
+
+    queue: Vec<Message>,
+    sent: Option<Message>,
+    /// What is always allowed in this session
+    rules: BTreeSet<String>,
+    /// A command that someone has just allowed
+    approved: Option<String>,
+    /// How many items are shown
+    shown: usize,
+    /// Whether someone has opened the plan again after it was worked on
+    shows_plan: bool,
+}
+
+impl Chat {
+    fn new(agent: String, folder: PathBuf) -> Self {
+        Self {
+            agent,
+            folder,
+            session: None,
+            link: None,
+            live: None,
+            state: State::Asleep,
+            since: Instant::now(),
+            talk: Talk::default(),
+            title: String::new(),
+            time: now(),
+            is_unread: false,
+            is_stopping: false,
+            draft: String::new(),
+            with: Vec::new(),
+            caret: 0,
+            round: 0,
+            first: String::new(),
+            queue: Vec::new(),
+            sent: None,
+            rules: BTreeSet::new(),
+            approved: None,
+            shown: stage::SHOWN,
+            shows_plan: false,
+        }
+    }
+
+    /// Have the field show what the draft is now.
+    fn renew_field(&mut self) {
+        self.round += 1;
+        self.first.clone_from(&self.draft);
+        self.caret = self.draft.chars().count();
+    }
+
+    fn name(&self) -> &str {
+        match self.title.is_empty() {
+            true => "New session",
+            false => &self.title,
+        }
+    }
+}
+
+/// What is offered while someone writes `/` or `@`
+struct Offers {
+    range: Range<usize>,
+    /// What is inserted, how it is called, and more about it
+    all: Vec<(String, String, String)>,
+    at: usize,
+}
+
+enum Sheet {
+    New {
+        agent: String,
+        folder: String,
+        /// What the field gets, which isn't what someone has typed since then
+        first: String,
+        error: String,
+    },
+    SignIn {
+        link: u64,
+        error: String,
+        is_waiting: bool,
+    },
+    Terminal {
+        link: u64,
+        command: String,
+        pty: Pty,
+        has_app_cursor: bool,
+    },
+    Add {
+        name: String,
+        command: String,
+        variables: String,
+        error: String,
+    },
+    Registry {
+        /// `None` until it is there
+        found: Option<Result<Vec<Entry>, String>>,
+        query: String,
+        chosen: Option<String>,
+    },
+    Agents,
+    /// Before a link is opened
+    Address(String),
+    Quit,
+}
+
+/// What the list on the side shows
+#[derive(Debug, Clone, PartialEq)]
+enum Row {
+    /// An agent and a folder
+    Group(String, PathBuf),
+    Session(u64),
+}
+
+enum Asked {
+    /// Files that were dropped, with their `drag`
+    Dropped(String),
+    /// A picture, or files
+    Pasted(String),
+    /// Which link was clicked
+    Link,
+    Nothing,
+}
+
+struct App {
+    out: SharedOut,
+    client: String,
+    sender: Sender<Input>,
+    store: Store,
+    agents: Vec<Agent>,
+    links: BTreeMap<u64, Link>,
+    chats: BTreeMap<u64, Chat>,
+    asks: Vec<Ask>,
+    terminals: BTreeMap<u64, Terminal>,
+    /// For numbers of all of these
+    next: u64,
+    current: Option<u64>,
+    /// An agent has to start before it can be asked for its earlier sessions.
+    wants_earlier: Option<(String, Option<PathBuf>)>,
+    /// What is wrong with a form
+    form_error: Option<(u64, String)>,
+
+    asked: HashMap<u64, Asked>,
+    seq: u64,
+    opener: Option<String>,
+    /// What can be pasted, by the seat, with its types
+    clips: HashMap<String, (String, String)>,
+    copied: Option<(String, String)>,
+
+    is_open: bool,
+    is_active: bool,
+    is_minimized: bool,
+    width: f64,
+    query: String,
+    /// Which rows the list wants
+    range: (usize, usize),
+    shows_thoughts: bool,
+    offers: Option<Offers>,
+    /// Someone doesn't want any for what begins there.
+    refused: Option<usize>,
+    files: HashMap<PathBuf, (Instant, Arc<Vec<String>>)>,
+    sheet: Option<Sheet>,
+    is_sheet_new: bool,
+    /// The file dialog is for the folder of a new session.
+    picks_folder: bool,
+    /// Sessions with a `task`, and with a notification
+    tasks: BTreeMap<u64, Vec<Prop>>,
+    notes: BTreeSet<u64>,
+    view: draw::View,
+    is_dirty: bool,
+    is_ending: bool,
+    /// Something has happened since then that may have to be saved.
+    is_unsaved: bool,
+    saved: Instant,
+}
+
+fn now() -> i64 {
+    jiff::Timestamp::now().as_second()
+}
+
+/// Whether it can be opened in the browser. Others could start programs.
+fn is_website(address: &str) -> bool {
+    let start = address.split_once("://").map(|(s, _)| s.to_lowercase());
+    matches!(start.as_deref(), Some("http" | "https"))
+}
+
+fn has_files(props: &[Prop]) -> bool {
+    let types = get(props, "types").unwrap_or_default().split(',');
+    types.map(str::trim).any(|t| byo::mime::is_same(t, LIST))
+}
+
+/// The text of an answer to `?paste`, or the bytes
+fn pasted(props: &[Prop]) -> Vec<u8> {
+    match (get(props, "text"), get(props, "path")) {
+        (Some(text), _) => text.as_bytes().to_vec(),
+        (_, Some(path)) => byo::memory::read(path, LARGEST_PASTE).unwrap_or_default(),
+        _ => Vec::new(),
+    }
+}
+
+impl App {
+    fn new(out: SharedOut, client: String, sender: Sender<Input>, folder: PathBuf) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["opener", "clipboard"])?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        let mut store = Store::new(folder);
+        let known = store.sessions();
+        let mut app = Self {
+            out,
+            client,
+            sender,
+            agents: store.agents(),
+            store,
+            links: BTreeMap::new(),
+            chats: BTreeMap::new(),
+            asks: Vec::new(),
+            terminals: BTreeMap::new(),
+            next: 0,
+            current: None,
+            wants_earlier: None,
+            form_error: None,
+            asked: HashMap::new(),
+            seq: 0,
+            opener: None,
+            clips: HashMap::new(),
+            copied: None,
+            is_open: false,
+            is_active: false,
+            is_minimized: false,
+            width: 0.0,
+            query: String::new(),
+            range: (0, 0),
+            shows_thoughts: false,
+            offers: None,
+            refused: None,
+            files: HashMap::new(),
+            sheet: None,
+            is_sheet_new: false,
+            picks_folder: false,
+            tasks: BTreeMap::new(),
+            notes: BTreeSet::new(),
+            view: draw::View::default(),
+            is_dirty: true,
+            is_ending: false,
+            is_unsaved: false,
+            saved: Instant::now(),
+        };
+        known.into_iter().for_each(|k| app.remember(k));
+        app
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn ask(&mut self, kind: &str, target: &str, props: &[Prop], what: Asked) {
+        self.seq += 1;
+        let seq = self.seq;
+        self.asked.insert(seq, what);
+        self.out.batch(|em| em.request(kind, seq, target, props));
+    }
+
+    fn agent(&self, id: &str) -> Option<&Agent> {
+        self.agents.iter().find(|a| a.id == id)
+    }
+
+    fn agent_name<'a>(&'a self, id: &'a str) -> &'a str {
+        self.agent(id).map_or(id, |a| &a.name)
+    }
+
+    fn chat(&self) -> Option<&Chat> {
+        self.chats.get(&self.current?)
+    }
+
+    fn chat_mut(&mut self) -> Option<&mut Chat> {
+        self.chats.get_mut(&self.current?)
+    }
+
+    /// Whether someone looks at it
+    fn is_seen(&self, key: u64) -> bool {
+        self.is_open && self.is_active && !self.is_minimized && self.current == Some(key)
+    }
+
+    fn is_busy(&self) -> bool {
+        let is_it = |c: &Chat| matches!(c.state, State::Working | State::Starting);
+        self.chats.values().any(is_it)
+    }
+
+    /// A message of ours that isn't about a session
+    fn tell(&self, title: &str, body: &str) {
+        let note = [
+            val("app", "Agents"),
+            val("app-id", APP),
+            val("summary", title),
+            val("body", words::line(&words::reveal(body), 300)),
+            flag("transient"),
+        ];
+        self.page(|page| page.put("notification", "note", &note));
+    }
+
+    /// Say that an agent waits, if nobody looks at it.
+    fn announce(&mut self, ask: &Ask) {
+        let Some(key) = ask.session.filter(|key| !self.is_seen(*key)) else {
+            return;
+        };
+        let Some(chat) = self.chats.get(&key) else {
+            return;
+        };
+        let title = format!("{} waits for your answer", self.agent_name(&chat.agent));
+        let note = [
+            val("app", "Agents"),
+            val("app-id", APP),
+            val("summary", title),
+            val("body", format!("{}\n{}", chat.name(), ask.summary())),
+            flag("default"),
+        ];
+        self.notes.insert(key);
+        self.page(|page| page.put("notification", &format!("asks-{key}"), &note));
+    }
+
+    // Windows
+
+    fn open(&mut self) {
+        if self.is_open {
+            return self.page(|page| page.message("activate", "w", &[]));
+        }
+        self.is_open = true;
+        self.is_active = true;
+        self.page(draw::window);
+        if self.chats.is_empty() {
+            self.new_session(None);
+        }
+        if let Some(chat) = self.chat_mut() {
+            chat.renew_field();
+        }
+        self.is_dirty = true;
+    }
+
+    fn close(&mut self) {
+        self.is_open = false;
+        self.sheet = None;
+        self.offers = None;
+        self.view.reset();
+        self.page(|page| {
+            page.remove("menu", "bar");
+            page.remove("app-window", "w");
+        });
+        // Agents go on with what they do, and those that have nothing to do can go.
+        if !self.is_busy() {
+            self.is_ending = true;
+        }
+    }
+
+    fn draw(&mut self) {
+        self.is_dirty = false;
+        self.show_tasks();
+        if self.is_open {
+            let mut page = Page::new(());
+            draw::all(self, &mut page);
+            page.send(&self.out);
+        }
+        // They go on without a window, too.
+        self.show_terminals();
+    }
+
+    /// Give a terminal what it should show. It goes only there, as nothing in it is a command for us.
+    fn show_output(&mut self, name: &str, data: &[u8]) {
+        if !data.is_empty() {
+            let data = [val("data", base64(data))];
+            self.ask("write", &format!("tty-{name}"), &data, Asked::Nothing);
+        }
+    }
+
+    fn show_terminals(&mut self) {
+        let shown = self.view.terminals.clone();
+        let mut data = Vec::new();
+        for (number, terminal) in &mut self.terminals {
+            let is_shown = shown.contains(number);
+            let is_new = is_shown && !self.view.written.contains(number);
+            let new = terminal.take(is_new);
+            if is_shown {
+                data.push((*number, new));
+            }
+        }
+        self.view.written = shown;
+        for (number, data) in data {
+            self.show_output(&number.to_string(), &data);
+        }
+    }
+
+    /// A `task` for each session that works
+    fn show_tasks(&mut self) {
+        let works = |c: &Chat| c.state == State::Working && c.since.elapsed() >= MOMENT;
+        let mut new = BTreeMap::new();
+        for (key, chat) in self.chats.iter().filter(|(_, c)| works(c)) {
+            let waits = self.asks.iter().find(|a| a.session == Some(*key));
+            let status = match (waits, chat.talk.doing()) {
+                (Some(ask), _) => ask.summary(),
+                (None, Some(tool)) => words::line(&tool.title, 120),
+                (None, None) => String::new(),
+            };
+            let state = if waits.is_some() {
+                "waiting"
+            } else {
+                "running"
+            };
+            let title = format!("{}: {}", self.agent_name(&chat.agent), chat.name());
+            let props = vec![
+                val("title", title),
+                val("status", status),
+                val("state", state),
+                val("app-id", APP),
+                val("can", "cancel"),
+                flag("default"),
+            ];
+            new.insert(*key, props);
+        }
+        let old = std::mem::take(&mut self.tasks);
+        let has_ask = |key: &u64| self.asks.iter().any(|a| a.session == Some(*key));
+        let (notes, gone) = std::mem::take(&mut self.notes)
+            .into_iter()
+            .partition::<BTreeSet<u64>, _>(has_ask);
+        self.notes = notes;
+        self.page(|page| {
+            for key in old.keys().filter(|k| !new.contains_key(*k)) {
+                page.remove("task", &format!("task-{key}"));
+            }
+            for (key, props) in new.iter().filter(|(k, p)| old.get(*k) != Some(*p)) {
+                page.put("task", &format!("task-{key}"), props);
+            }
+            for key in gone {
+                page.remove("notification", &format!("asks-{key}"));
+            }
+        });
+        self.tasks = new;
+    }
+
+    fn close_sheet(&mut self) {
+        match self.sheet.take() {
+            Some(Sheet::SignIn { link, .. }) => self.cancel_sign_in(link),
+            Some(_) => {}
+            None => return,
+        }
+        self.is_dirty = true;
+        self.tidy_links();
+        self.focus("");
+    }
+
+    fn open_sheet(&mut self, sheet: Sheet) {
+        self.close_sheet();
+        self.sheet = Some(sheet);
+        self.is_sheet_new = true;
+        self.is_dirty = true;
+    }
+
+    /// To where one writes
+    fn focus(&mut self, seat: &str) {
+        if !self.is_open || self.sheet.is_some() {
+            return;
+        }
+        // It may not be there yet.
+        self.draw();
+        let place = match (self.current, self.chat()) {
+            (Some(key), Some(chat)) => format!("say-{key}-{}", chat.round),
+            _ => "body".to_owned(),
+        };
+        self.page(|page| page.focus(&place, seat));
+    }
+
+    // Sessions
+
+    fn choose(&mut self, key: Option<u64>) {
+        if self.current != key {
+            self.offers = None;
+            self.refused = None;
+            self.current = key;
+            self.view.leave();
+            if let Some(chat) = self.chat_mut() {
+                chat.renew_field();
+                chat.shown = stage::SHOWN;
+            }
+        }
+        if let Some(chat) = self.chat_mut() {
+            chat.is_unread = false;
+        }
+        self.is_dirty = true;
+    }
+
+    /// One that there was, unless it is there already
+    fn remember(&mut self, known: Known) {
+        let is_it = |c: &&mut Chat| c.agent == known.agent && c.session.as_ref() == Some(&known.id);
+        if let Some(chat) = self.chats.values_mut().find(is_it) {
+            if chat.title.is_empty() {
+                chat.title = known.title;
+            }
+            return;
+        }
+        self.next += 1;
+        let mut chat = Chat::new(known.agent, known.folder);
+        chat.session = Some(known.id);
+        chat.title = known.title;
+        chat.time = known.time;
+        self.chats.insert(self.next, chat);
+    }
+
+    /// Ask with which agent, and where.
+    fn new_session(&mut self, folder: Option<PathBuf>) {
+        let last = self.chat().or(self.chats.values().max_by_key(|c| c.time));
+        let agent = last.map(|c| c.agent.clone());
+        let is_there = |a: &&Agent| a.launch(None).is_some();
+        let first = self.agents.iter().find(is_there).or(self.agents.first());
+        let agent = agent.or(first.map(|a| a.id.clone()));
+        let folder = folder.or(last.map(|c| c.folder.clone()));
+        let folder = folder.map_or(String::new(), |f| paths::show(&f));
+        self.open_sheet(Sheet::New {
+            agent: agent.unwrap_or_default(),
+            first: folder.clone(),
+            folder,
+            error: String::new(),
+        });
+    }
+
+    fn start(&mut self, agent: String, folder: PathBuf) {
+        self.next += 1;
+        let key = self.next;
+        self.chats.insert(key, Chat::new(agent, folder));
+        self.choose(Some(key));
+        self.begin(key);
+        self.focus("");
+    }
+
+    fn start_from_sheet(&mut self) {
+        let Some(Sheet::New {
+            agent,
+            folder,
+            error,
+            ..
+        }) = &mut self.sheet
+        else {
+            return;
+        };
+        let path = paths::from_text(folder);
+        *error = match (path.is_absolute(), path.is_dir()) {
+            _ if folder.trim().is_empty() => "Choose a folder first.".to_owned(),
+            (true, true) => {
+                let (agent, path) = (agent.clone(), path);
+                self.close_sheet();
+                return self.start(agent, path);
+            }
+            _ => "There is no such folder.".to_owned(),
+        };
+    }
+
+    fn send(&mut self) {
+        let Some(key) = self.current else {
+            return;
+        };
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        let message = Message {
+            text: std::mem::take(&mut chat.draft),
+            with: std::mem::take(&mut chat.with),
+        };
+        if message.is_empty() {
+            chat.draft = message.text;
+            return;
+        }
+        chat.queue.push(message);
+        chat.renew_field();
+        self.offers = None;
+        self.view.follow();
+        self.keep_draft(key);
+        self.pump(key);
+        self.focus("");
+    }
+
+    fn attach(&mut self, paths: Vec<PathBuf>) {
+        if let Some(chat) = self.chat_mut() {
+            for path in paths {
+                let file = Attachment::File(path);
+                if !chat.with.contains(&file) {
+                    chat.with.push(file);
+                }
+            }
+        }
+        self.is_dirty = true;
+    }
+
+    /// Folders are for new sessions, files for the one that is there.
+    fn open_paths(&mut self, paths: Vec<PathBuf>) {
+        let (folders, files): (Vec<_>, Vec<_>) = paths.into_iter().partition(|p| p.is_dir());
+        if let Some(folder) = folders.into_iter().next() {
+            self.new_session(Some(folder));
+        }
+        if !files.is_empty() {
+            self.attach(files);
+        }
+    }
+
+    /// What is written but not sent survives a crash of ours.
+    fn keep_draft(&self, key: u64) {
+        let id = format!("draft-{key}");
+        let Some(chat) = self.chats.get(&key).filter(|c| !c.draft.is_empty()) else {
+            return self.page(|page| page.remove("state", &id));
+        };
+        let mut props = vec![
+            val("agent", &*chat.agent),
+            val("folder", chat.folder.to_string_lossy()),
+            val("text", &*chat.draft),
+        ];
+        props.extend(chat.session.as_ref().map(|s| val("session", &**s)));
+        self.page(|page| page.put("state", &id, &props));
+    }
+
+    fn restore_draft(&mut self, id: &str, props: &[Prop]) {
+        self.page(|page| page.remove("state", id));
+        let text = |name: &str| get(props, name).unwrap_or_default().to_owned();
+        let (agent, session, draft) = (text("agent"), get(props, "session"), text("text"));
+        let is_it = |c: &Chat| c.agent == agent && c.session.as_deref() == session;
+        let found = self
+            .chats
+            .iter()
+            .find(|(_, c)| session.is_some() && is_it(c));
+        let key = found.map(|(key, _)| *key).unwrap_or_else(|| {
+            self.next += 1;
+            let mut chat = Chat::new(agent.clone(), text("folder").into());
+            chat.session = session.map(str::to_owned);
+            self.chats.insert(self.next, chat);
+            self.next
+        });
+        if let Some(chat) = self.chats.get_mut(&key) {
+            chat.draft = draft;
+            chat.renew_field();
+        }
+        if matches!(self.sheet, Some(Sheet::New { .. })) {
+            self.close_sheet();
+        }
+        self.choose(Some(key));
+        self.keep_draft(key);
+    }
+
+    fn save(&mut self) {
+        let known = |c: &Chat| {
+            Some(Known {
+                agent: c.agent.clone(),
+                id: c.session.clone()?,
+                folder: c.folder.clone(),
+                title: c.title.clone(),
+                time: c.time,
+            })
+        };
+        // Those in which nothing was said yet aren't worth it.
+        let is_used = |c: &&Chat| !c.title.is_empty();
+        let all: Vec<_> = self
+            .chats
+            .values()
+            .filter(is_used)
+            .filter_map(known)
+            .collect();
+        self.store.save_sessions(&all);
+        self.saved = Instant::now();
+        self.is_unsaved = false;
+    }
+
+    /// In groups by folder and agent. What was used last comes first.
+    fn rows(&self) -> Vec<Row> {
+        let query = byo_kit::find::simplify(self.query.trim());
+        let is_shown = |c: &Chat| {
+            let folder = paths::show(&c.folder);
+            let texts = [c.name(), folder.as_str(), self.agent_name(&c.agent)];
+            query.is_empty()
+                || byo_kit::find::rank(&texts, &query).is_some()
+                || c.talk.contains(&query)
+        };
+        let mut groups: BTreeMap<(&Path, &str), Vec<(i64, u64)>> = BTreeMap::new();
+        for (key, chat) in self.chats.iter().filter(|(_, c)| is_shown(c)) {
+            let group = groups
+                .entry((chat.folder.as_path(), chat.agent.as_str()))
+                .or_default();
+            group.push((chat.time, *key));
+        }
+        let mut groups: Vec<_> = groups.into_iter().collect();
+        for (_, chats) in &mut groups {
+            chats.sort_unstable_by(|a, b| b.cmp(a));
+        }
+        groups.sort_by_key(|(_, chats)| std::cmp::Reverse(chats[0]));
+        let rows = groups.into_iter().flat_map(|((folder, agent), chats)| {
+            let head = Row::Group(agent.to_owned(), folder.to_owned());
+            let chats = chats.into_iter().map(|(_, key)| Row::Session(key));
+            std::iter::once(head).chain(chats)
+        });
+        rows.collect()
+    }
+
+    fn step(&mut self, by: isize) {
+        let rows = self.rows();
+        let sessions = rows.iter().filter_map(|r| match r {
+            Row::Session(key) => Some(*key),
+            Row::Group(..) => None,
+        });
+        let all: Vec<u64> = sessions.collect();
+        let at = all.iter().position(|k| Some(*k) == self.current);
+        let to = at.map_or(Some(0), |at| at.checked_add_signed(by));
+        if let Some(key) = to.and_then(|to| all.get(to)) {
+            self.choose(Some(*key));
+            self.focus("");
+        }
+    }
+
+    // Writing
+
+    /// Look whether something can be offered for what is before the caret.
+    fn offer(&mut self) {
+        let old = self.offers.take().map_or(0, |o| o.at);
+        let Some(chat) = self.chat() else {
+            return;
+        };
+        let Some((sign, range, query)) = compose::token(&chat.draft, chat.caret) else {
+            self.refused = None;
+            return;
+        };
+        if self.refused == Some(range.start) {
+            return;
+        }
+        let all: Vec<_> = match sign {
+            Sign::Command => {
+                let find = |o: &&session::Offer| {
+                    query.is_empty() || byo_kit::find::rank(&[o.name.as_str()], &query).is_some()
+                };
+                let show = |o: &session::Offer| {
+                    let about = match o.hint.is_empty() {
+                        true => o.about.clone(),
+                        false => format!("{} ({})", o.about, o.hint),
+                    };
+                    let name = format!("/{}", o.name);
+                    (format!("{name} "), name, words::line(&about, 160))
+                };
+                let offers = chat.talk.offers.iter().filter(find);
+                offers.take(MOST_OFFERS).map(show).collect()
+            }
+            Sign::File => {
+                let folder = chat.folder.clone();
+                let files = self.files_of(&folder);
+                let show = |path: &str| {
+                    let path = Path::new(path);
+                    let name = path.file_name().unwrap_or(path.as_os_str());
+                    let name = words::reveal(&name.to_string_lossy());
+                    let parent = path.parent().unwrap_or(Path::new(""));
+                    let place = words::reveal(&parent.to_string_lossy());
+                    (compose::mention(&path.to_string_lossy()), name, place)
+                };
+                let best = compose::best(&files, &query, MOST_OFFERS);
+                best.into_iter().map(show).collect()
+            }
+        };
+        if !all.is_empty() {
+            let at = old.min(all.len() - 1);
+            self.offers = Some(Offers { range, all, at });
+        }
+    }
+
+    /// The files of a folder as far as they are known. They are looked for again if that was long ago.
+    fn files_of(&mut self, folder: &Path) -> Arc<Vec<String>> {
+        let known = self.files.get(folder);
+        let is_fresh = known.is_some_and(|(time, _)| time.elapsed() < FRESH);
+        let files = known.map(|(_, files)| files.clone()).unwrap_or_default();
+        if !is_fresh {
+            let new = (Instant::now(), files.clone());
+            self.files.insert(folder.to_owned(), new);
+            let (sender, folder) = (self.sender.clone(), folder.to_owned());
+            std::thread::spawn(move || {
+                let files = compose::files(&folder);
+                let _ = sender.send(Input::Files(folder, files));
+            });
+        }
+        files
+    }
+
+    fn insert(&mut self, at: usize, seat: &str) {
+        let (Some(offers), Some(key)) = (self.offers.take(), self.current) else {
+            return;
+        };
+        let Some((text, ..)) = offers.all.get(at) else {
+            return;
+        };
+        let Some(chat) = self.chats.get(&key) else {
+            return;
+        };
+        let mut props = vec![
+            val("text", &**text),
+            val(
+                "ranges",
+                format!("{}-{}", offers.range.start, offers.range.end),
+            ),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let field = format!("say-{key}-{}", chat.round);
+        self.page(|page| page.message("replace", &field, &props));
+        self.is_dirty = true;
+    }
+
+    /// Keys while someone writes, before the field gets them
+    fn composer_key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let has_mod = ["mod-ctrl", "mod-alt", "mod-meta"]
+            .iter()
+            .any(|m| has(props, m));
+        let key = get(props, "key").unwrap_or_default();
+        if has_mod || has(props, "mod-shift") {
+            return false;
+        }
+        if let Some(offers) = &mut self.offers {
+            let count = offers.all.len();
+            match key {
+                "ArrowDown" => offers.at = (offers.at + 1) % count,
+                "ArrowUp" => offers.at = (offers.at + count - 1) % count,
+                "Enter" | "Tab" => {
+                    let at = offers.at;
+                    self.insert(at, seat);
+                }
+                "Escape" => {
+                    self.refused = Some(offers.range.start);
+                    self.offers = None;
+                }
+                _ => return false,
+            }
+            return true;
+        }
+        if key == "Enter" {
+            self.send();
+            return true;
+        }
+        false
+    }
+
+    // The clipboard and links
+
+    fn copy(&mut self, text: String, seat: &str) {
+        if text.is_empty() {
+            return;
+        }
+        self.clips.remove(seat);
+        self.next += 1;
+        let id = format!("copy{}", self.next);
+        let mut props = vec![val("types", TEXT)];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let old = self.copied.replace((id.clone(), text));
+        self.page(|page| {
+            page.put("clipboard", &id, &props);
+            if let Some((old, _)) = old {
+                page.remove("clipboard", &old);
+            }
+        });
+    }
+
+    /// A picture or files that were copied elsewhere
+    fn paste(&mut self, seat: &str) {
+        let Some((clip, types)) = self.clips.get(seat).cloned() else {
+            return;
+        };
+        let has = |wanted: &str| {
+            types
+                .split(',')
+                .any(|t| byo::mime::is_same(t.trim(), wanted))
+        };
+        let known = [LIST, "image/png", "image/jpeg", "image/webp", "image/gif"];
+        if let Some(kind) = known.into_iter().find(|k| has(k)) {
+            let asked = Asked::Pasted(kind.to_owned());
+            self.ask("paste", &clip, &[val("type", kind)], asked);
+        }
+    }
+
+    fn open_website(&mut self, address: &str) {
+        let Some(opener) = self.opener.clone().filter(|_| is_website(address)) else {
+            return;
+        };
+        self.ask("open", &opener, &[val("url", address)], Asked::Nothing);
+    }
+
+    fn responded(&mut self, seq: u64, props: &[Prop]) {
+        match self.asked.remove(&seq) {
+            Some(Asked::Dropped(drag)) => {
+                let list = String::from_utf8_lossy(&pasted(props)).into_owned();
+                let paths = byo_kit::uri::to_paths(&list);
+                let action = (!paths.is_empty()).then(|| val("action", "copy"));
+                self.page(|page| page.message("dropped", &drag, action.as_slice()));
+                self.open_paths(paths);
+            }
+            Some(Asked::Pasted(kind)) if kind == LIST => {
+                let list = String::from_utf8_lossy(&pasted(props)).into_owned();
+                self.attach(byo_kit::uri::to_paths(&list));
+            }
+            Some(Asked::Pasted(_)) => {
+                let data = pasted(props);
+                // What it really is counts.
+                if let (Some(kind), Some(chat)) = (compose::picture_type(&data), self.chat_mut()) {
+                    chat.with.push(Attachment::Picture(kind.to_owned(), data));
+                }
+            }
+            Some(Asked::Link) => {
+                let target = get(props, "target").unwrap_or_default();
+                let target = target.rsplit(':').next().unwrap_or_default();
+                let index = number(props, "index").unwrap_or(-1.0);
+                let links = self.view.links.get(target).into_iter().flatten();
+                let is_in = |r: &Range<usize>| index >= r.start as f64 && index <= r.end as f64;
+                let found = links.into_iter().find(|(range, _)| is_in(range));
+                if let Some((_, address)) = found.cloned() {
+                    self.open_sheet(Sheet::Address(address));
+                }
+            }
+            Some(Asked::Nothing) | None => {}
+        }
+        self.is_dirty = true;
+    }
+
+    // Commands and events
+
+    /// Something from the menu or the toolbar. Returns whether there was something to do.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        match name {
+            "new" | "new-too" | "new-here" => self.new_session(None),
+            "here" => {
+                let Some(chat) = self.chat() else {
+                    return false;
+                };
+                let (agent, folder) = (chat.agent.clone(), chat.folder.clone());
+                self.start(agent, folder);
+            }
+            "earlier" => {
+                let Some(chat) = self.chat() else {
+                    return false;
+                };
+                let (agent, folder) = (chat.agent.clone(), chat.folder.clone());
+                self.list_earlier(&agent, Some(folder));
+            }
+            "attach" => {
+                if self.current.is_none() {
+                    return false;
+                }
+                self.picks_folder = false;
+                self.pick("open", "w");
+            }
+            "paste-files" => self.paste(seat),
+            "forget" => {
+                let Some(key) = self.current else {
+                    return false;
+                };
+                self.let_go(key);
+                self.page(|page| page.remove("state", &format!("draft-{key}")));
+                self.choose(None);
+            }
+            "close" => self.close(),
+            "copy-answer" => {
+                let text = self.chat().and_then(|c| c.talk.last_answer());
+                let Some(text) = text.map(str::to_owned) else {
+                    return false;
+                };
+                self.copy(text, seat);
+            }
+            "copy-all" => {
+                let text = self.chat().map(|c| c.talk.to_text());
+                self.copy(text.unwrap_or_default(), seat);
+            }
+            "find" => {
+                if self.is_narrow() {
+                    self.choose(None);
+                    self.draw();
+                }
+                self.page(|page| page.focus("find", seat));
+            }
+            "send" => self.send(),
+            "stop" => {
+                let Some(key) = self.current else {
+                    return false;
+                };
+                self.stop(key);
+            }
+            "go-on" => {
+                let Some(key) = self.current else {
+                    return false;
+                };
+                self.begin(key);
+                self.focus(seat);
+            }
+            "waiting" => {
+                let mut waiting = self.asks.iter().filter_map(|a| a.session);
+                let next = waiting.find(|key| Some(*key) != self.current);
+                let Some(key) = next else {
+                    return false;
+                };
+                self.choose(Some(key));
+            }
+            "next" => self.step(1),
+            "previous" => self.step(-1),
+            "end" => self.view.follow(),
+            "more" => {
+                if let Some(chat) = self.chat_mut() {
+                    chat.shown += stage::SHOWN;
+                }
+            }
+            "sign-in" => {
+                let Some(link) = self.chat().and_then(|c| c.link) else {
+                    return false;
+                };
+                self.sheet = None;
+                self.sign_in(link);
+            }
+            "sign-out" => {
+                let Some(link) = self.chat().and_then(|c| c.link) else {
+                    return false;
+                };
+                self.sign_out(link);
+            }
+            "add" => self.open_sheet(Sheet::Add {
+                name: String::new(),
+                command: String::new(),
+                variables: String::new(),
+                error: String::new(),
+            }),
+            "registry" => {
+                self.open_sheet(Sheet::Registry {
+                    found: None,
+                    query: String::new(),
+                    chosen: None,
+                });
+                let sender = self.sender.clone();
+                std::thread::spawn(move || {
+                    let _ = sender.send(Input::Registry(agents::fetch_registry()));
+                });
+            }
+            "agents" => self.open_sheet(Sheet::Agents),
+            "thoughts" => self.shows_thoughts = !self.shows_thoughts,
+            "toolbar" => {
+                let props = [val("seat", seat)];
+                self.page(|page| page.message("customize", "bar-top", &props));
+            }
+            "back" => self.choose(None),
+            _ => return false,
+        }
+        self.is_dirty = true;
+        true
+    }
+
+    /// Show a file dialog.
+    fn pick(&mut self, mode: &str, parent: &str) {
+        let mut props = vec![val("mode", mode), val("parent", parent)];
+        match mode {
+            "folder" => props.push(val("title", "Where should the agent work?")),
+            _ => props.extend([flag("multiple"), val("title", "Attach files")]),
+        }
+        if let Some(chat) = self.chat() {
+            props.push(val("folder", chat.folder.to_string_lossy()));
+        }
+        self.page(|page| page.put("file-dialog", "ask", &props));
+    }
+
+    /// A button of a sheet
+    fn sheet_act(&mut self, name: &str, seat: &str) {
+        self.is_dirty = true;
+        match (name, &mut self.sheet) {
+            ("folder", Some(Sheet::New { .. })) => {
+                self.picks_folder = true;
+                self.pick("folder", "sheet");
+            }
+            ("yes", Some(Sheet::New { .. })) => self.start_from_sheet(),
+            (
+                "yes",
+                Some(Sheet::Add {
+                    name,
+                    command,
+                    variables,
+                    error,
+                }),
+            ) => {
+                let id = agents::new_id(&self.agents, name);
+                match agents::from_form(&id, name, command, variables) {
+                    Ok(agent) => self.add_agent(agent),
+                    Err(e) => *error = e,
+                }
+            }
+            (
+                "yes",
+                Some(Sheet::Registry {
+                    found: Some(Ok(all)),
+                    chosen,
+                    ..
+                }),
+            ) => {
+                let entry = all.iter().find(|e| Some(&e.agent.id) == chosen.as_ref());
+                if let Some(agent) = entry.map(|e| e.agent.clone()) {
+                    self.add_agent(agent);
+                }
+            }
+            ("yes", Some(Sheet::Address(address))) => {
+                let address = address.clone();
+                self.close_sheet();
+                self.open_website(&address);
+            }
+            ("copy", Some(Sheet::Address(address))) => {
+                let address = address.clone();
+                self.close_sheet();
+                self.copy(address, seat);
+            }
+            ("yes", Some(Sheet::Quit)) => self.is_ending = true,
+            ("add" | "registry", _) => {
+                self.act(name, seat);
+            }
+            ("no", _) => self.close_sheet(),
+            _ => {}
+        }
+    }
+
+    fn add_agent(&mut self, agent: Agent) {
+        let id = agent.id.clone();
+        self.agents.retain(|a| a.id != id);
+        self.agents.push(agent);
+        self.save_agents();
+        self.new_session(None);
+        if let Some(Sheet::New { agent, .. }) = &mut self.sheet {
+            *agent = id;
+        }
+    }
+
+    fn save_agents(&mut self) {
+        if let Err(e) = self.store.save_agents(&self.agents) {
+            self.tell("The list of agents couldn’t be saved", &e.to_string());
+        }
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        let value = get(props, "value").unwrap_or_default();
+        self.is_dirty = true;
+        match (id, kind) {
+            ("main", "open") => {
+                self.open();
+                let paths = get(props, "paths").unwrap_or_default().lines();
+                self.open_paths(paths.map(PathBuf::from).collect());
+            }
+            ("main", "activate") => self.open(),
+            ("main", "action") => {
+                self.open();
+                return self.act(get(props, "name").unwrap_or_default(), seat);
+            }
+            ("main", "quit") => {
+                if !self.is_busy() {
+                    self.is_ending = true;
+                    return true;
+                }
+                self.open();
+                self.open_sheet(Sheet::Quit);
+            }
+            ("note", "close" | "activate") => {
+                self.page(|page| page.remove("notification", "note"));
+            }
+            ("w", "close") => self.close(),
+            ("w", "configure") => {
+                self.is_active = has(props, "active");
+                self.is_minimized = has(props, "minimized");
+                if let Some(key) = self.current.filter(|key| self.is_seen(*key))
+                    && let Some(chat) = self.chats.get_mut(&key)
+                {
+                    chat.is_unread = false;
+                }
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", "w", &size));
+                }
+            }
+            ("w", "activate") => self.focus(seat),
+            ("sheet", "close") => self.close_sheet(),
+            ("sheet", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", "sheet", &size));
+                }
+            }
+            ("sheet-body", "keydown") => return self.sheet_key(props, seat),
+            ("body", "keydown") => return self.key(props, seat),
+            ("body", "resize") => self.width = number(props, "width").unwrap_or(0.0),
+            ("body", "dragover") => return has_files(props),
+            ("body", "drop") => {
+                let drag = get(props, "drag").unwrap_or_default().to_owned();
+                self.ask(
+                    "paste",
+                    &drag.clone(),
+                    &[val("type", LIST)],
+                    Asked::Dropped(drag),
+                );
+            }
+            ("composer", "keydown") => return self.composer_key(props, seat),
+            ("talk", "scroll") => self.view.scrolled(props),
+            ("talk", "resize") => self.view.resized(props),
+            ("ask", "select" | "close") => {
+                self.page(|page| page.remove("file-dialog", "ask"));
+                let paths = get(props, "paths").unwrap_or_default().lines();
+                let paths: Vec<_> = paths.map(PathBuf::from).collect();
+                match &mut self.sheet {
+                    Some(Sheet::New {
+                        folder,
+                        first,
+                        error,
+                        ..
+                    }) if self.picks_folder => {
+                        if let Some(path) = paths.first() {
+                            *folder = paths::show(path);
+                            first.clone_from(folder);
+                            error.clear();
+                        }
+                    }
+                    _ => self.attach(paths),
+                }
+            }
+            ("find", "input") => value.clone_into(&mut self.query),
+            ("list", "range") => {
+                let at = |name| number(props, name).unwrap_or(0.0) as usize;
+                self.range = (at("first"), at("last") + 1);
+            }
+            ("list", "select" | "open") => {
+                let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
+                let row = at.and_then(|i| self.rows().get(i).cloned());
+                match row {
+                    Some(Row::Session(key)) => self.choose(Some(key)),
+                    // Only those with something in them can be chosen.
+                    _ => self.view.reselect(),
+                }
+                if kind == "open" {
+                    self.act("go-on", seat);
+                }
+            }
+            ("offers", "select" | "open") => {
+                let at = get(props, "selected").and_then(|s| s.parse().ok());
+                if let Some(at) = at {
+                    self.insert(at, seat);
+                }
+            }
+            _ => return self.part_event(kind, id, props, seat),
+        }
+        true
+    }
+
+    /// The same for those with more in their IDs
+    fn part_event(&mut self, kind: &str, id: &str, props: &[Prop], seat: &str) -> bool {
+        let value = get(props, "value").unwrap_or_default();
+        let Some((start, rest)) = id.split_once('-') else {
+            return false;
+        };
+        let numbers: Vec<Option<u64>> = rest.split('-').map(|n| n.parse().ok()).collect();
+        let at = |i: usize| numbers.get(i).copied().flatten();
+        let place = |i: usize| at(i).map_or(usize::MAX, |n| n as usize);
+        match (start, kind) {
+            ("do" | "menu", "press" | "activate") => return self.act(rest, seat),
+            ("sheet", "press") => self.sheet_act(rest, seat),
+            ("asks", "activate") => {
+                self.open();
+                self.choose(at(0).filter(|key| self.chats.contains_key(key)));
+                let seat = [val("seat", seat)];
+                self.page(|page| page.message("activate", "w", &seat));
+            }
+            ("asks", "close") => {
+                let key = at(0).unwrap_or(0);
+                self.notes.remove(&key);
+                self.page(|page| page.remove("notification", id));
+            }
+            ("task", "activate") => {
+                self.open();
+                self.choose(at(0).filter(|key| self.chats.contains_key(key)));
+            }
+            ("task", "cancel") => self.stop(at(0).unwrap_or(0)),
+            ("say", "input") => {
+                let (Some(key), Some(round)) = (at(0), at(1)) else {
+                    return false;
+                };
+                let chat = self.chats.get_mut(&key).filter(|c| c.round == round);
+                let Some(chat) = chat else {
+                    return false;
+                };
+                value.clone_into(&mut chat.draft);
+                self.keep_draft(key);
+                self.offer();
+            }
+            ("say", "selection") => {
+                let round = at(1);
+                let chat = at(0).and_then(|key| self.chats.get_mut(&key));
+                if let Some(chat) = chat.filter(|c| Some(c.round) == round) {
+                    chat.caret = number(props, "caret").unwrap_or(0.0) as usize;
+                    self.offer();
+                }
+            }
+            ("without", "press") => {
+                let i = place(0);
+                if let Some(chat) = self.chat_mut().filter(|c| i < c.with.len()) {
+                    chat.with.remove(i);
+                }
+            }
+            ("knob", "change") => {
+                let (Some(key), i) = (self.current, place(0)) else {
+                    return false;
+                };
+                let knob = self.chat().and_then(|c| c.talk.knobs.get(i));
+                let new = match knob.map(|k| &k.setting) {
+                    Some(Setting::One { choices, .. }) => {
+                        let chosen = value.parse().ok().and_then(|i: usize| choices.get(i));
+                        chosen.map(|(value, ..)| Setting::One {
+                            value: value.clone(),
+                            choices: Vec::new(),
+                        })
+                    }
+                    Some(Setting::Flag(_)) => Some(Setting::Flag(is_on(props))),
+                    None => None,
+                };
+                if let Some(new) = new {
+                    self.set_knob(key, i, &new);
+                }
+            }
+            ("plans", "pointerdown") => {
+                if let Some(chat) = self.chat_mut() {
+                    chat.shows_plan = !chat.shows_plan;
+                }
+            }
+            ("fold", "pointerdown") => {
+                let shows_thoughts = self.shows_thoughts;
+                if let (Some(item), Some(chat)) = (at(0), self.chat_mut()) {
+                    chat.talk.change(item, |item| {
+                        let is_open = stage::is_open(item, shows_thoughts);
+                        item.is_open = Some(!is_open);
+                    });
+                }
+            }
+            ("copy", "press") => {
+                let Some(text) = self.view.codes.get(id).cloned() else {
+                    return false;
+                };
+                self.copy(text, seat);
+            }
+            ("prose", "click") => {
+                let point = ["client-x", "client-y"];
+                let point = point.map(|n| val(n, get(props, n).unwrap_or("0")));
+                self.ask("text-hit", id, &point, Asked::Link);
+            }
+            ("ans", "press") => {
+                self.answer(at(0).unwrap_or(0), place(1));
+                self.focus(seat);
+            }
+            ("fin", "input") => {
+                let entered = Entered::Text(value.to_owned());
+                self.entered(at(0).unwrap_or(0), place(1), entered);
+            }
+            ("fsw", "change") => {
+                let entered = Entered::Flag(is_on(props));
+                self.entered(at(0).unwrap_or(0), place(1), entered);
+            }
+            ("fse", "change") => {
+                let chosen = value.parse().ok().into_iter().collect();
+                self.entered(at(0).unwrap_or(0), place(1), Entered::Chosen(chosen));
+            }
+            ("fch", "change") => self.check(at(0).unwrap_or(0), place(1), place(2), is_on(props)),
+            ("way", "press") => {
+                if let Some(Sheet::SignIn { link, .. }) = self.sheet {
+                    self.sign_in_with(link, place(0));
+                }
+            }
+            ("unadd", "press") => {
+                let i = place(0);
+                if self.agents.get(i).is_some_and(|a| a.is_own) {
+                    self.agents.remove(i);
+                    self.save_agents();
+                }
+            }
+            ("new" | "add" | "reg", "input" | "change" | "select" | "open") => {
+                return self.sheet_event(kind, id, props, seat);
+            }
+            ("tty", "grid") => {
+                let size = |name| number(props, name).unwrap_or(0.0).clamp(1.0, 1000.0) as u16;
+                let (cols, rows) = (size("cols"), size("rows"));
+                match (&self.sheet, at(0)) {
+                    (Some(Sheet::Terminal { pty, .. }), None) => pty.resize(cols, rows),
+                    (_, Some(number)) => {
+                        if let Some(terminal) = self.terminals.get(&number) {
+                            terminal.resize(cols, rows);
+                        }
+                    }
+                    _ => {}
+                }
+            }
+            ("tty", "mode") if rest == "login" => {
+                if let Some(Sheet::Terminal { has_app_cursor, .. }) = &mut self.sheet {
+                    *has_app_cursor = has(props, "app-cursor");
+                }
+            }
+            ("term", "keydown") => {
+                let Some(Sheet::Terminal {
+                    pty,
+                    has_app_cursor,
+                    ..
+                }) = &self.sheet
+                else {
+                    return false;
+                };
+                let Some(data) = pty::key(props, *has_app_cursor) else {
+                    return false;
+                };
+                pty.write(data);
+            }
+            ("term", "textinput") => {
+                if let Some(Sheet::Terminal { pty, .. }) = &self.sheet {
+                    let text = get(props, "text").unwrap_or_default();
+                    pty.write(text.replace('\n', "\r").into_bytes());
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// One of several in a form
+    fn check(&mut self, ask: u64, field: usize, option: usize, is_on: bool) {
+        let about = self.asks.iter().find(|a| a.id == ask).map(|a| &a.about);
+        let Some(asks::About::Form { fields, .. }) = about else {
+            return;
+        };
+        if let Some(Entered::Chosen(chosen)) = fields.get(field).map(|f| &f.entered) {
+            let mut chosen = chosen.clone();
+            match is_on {
+                true => chosen.insert(option),
+                false => chosen.remove(&option),
+            };
+            self.entered(ask, field, Entered::Chosen(chosen));
+        }
+    }
+
+    /// Fields of sheets
+    fn sheet_event(&mut self, kind: &str, id: &str, props: &[Prop], seat: &str) -> bool {
+        let value = get(props, "value").unwrap_or_default();
+        let is_entered = has(props, "entered");
+        match (id, &mut self.sheet) {
+            ("new-agent", Some(Sheet::New { agent, error, .. })) => {
+                let chosen = value.parse().ok().and_then(|i: usize| self.agents.get(i));
+                if let Some(chosen) = chosen {
+                    agent.clone_from(&chosen.id);
+                    error.clear();
+                }
+            }
+            ("new-folder", Some(Sheet::New { folder, error, .. })) => {
+                // What was wrong with the old one doesn't matter any more.
+                if folder != value {
+                    error.clear();
+                }
+                value.clone_into(folder);
+                if is_entered {
+                    self.start_from_sheet();
+                }
+            }
+            ("add-name", Some(Sheet::Add { name, .. })) => value.clone_into(name),
+            ("add-command", Some(Sheet::Add { command, .. })) => value.clone_into(command),
+            ("add-variables", Some(Sheet::Add { variables, .. })) => value.clone_into(variables),
+            ("reg-find", Some(Sheet::Registry { query, .. })) => value.clone_into(query),
+            (
+                "reg-list",
+                Some(Sheet::Registry {
+                    found: Some(Ok(all)),
+                    query,
+                    chosen,
+                }),
+            ) => {
+                let shown = draw::found_in(all, query);
+                let at = get(props, "selected").and_then(|s| s.parse::<usize>().ok());
+                *chosen = at.and_then(|i| Some(shown.get(i)?.agent.id.clone()));
+                if kind == "open" {
+                    self.sheet_act("yes", seat);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    fn sheet_key(&mut self, props: &[Prop], seat: &str) -> bool {
+        match (get(props, "key").unwrap_or_default(), &self.sheet) {
+            // It can mean something to the program there.
+            ("Escape", Some(Sheet::Terminal { .. })) => return false,
+            ("Escape", _) => self.close_sheet(),
+            ("Enter", Some(Sheet::New { .. } | Sheet::Quit)) => self.sheet_act("yes", seat),
+            _ => return false,
+        }
+        true
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let is_it = |keys: &str| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props);
+        if let Some((name, ..)) = items.find(|(_, _, keys)| is_it(keys)) {
+            return self.act(name, seat);
+        }
+        match get(props, "key").unwrap_or_default() {
+            "Escape" if self.is_narrow() && self.current.is_some() => self.choose(None),
+            _ => return false,
+        }
+        true
+    }
+
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Response { seq, props, .. } => self.responded(seq, &props),
+            Command::Request {
+                kind, seq, targets, ..
+            } => {
+                let target = targets.first().map_or("", |t| t.as_ref());
+                let target = target.rsplit(':').next().unwrap_or_default();
+                let text = self.copied.as_ref().filter(|(id, _)| id == target);
+                let answer = match text {
+                    Some((_, text)) if kind.as_str() == "paste" => {
+                        vec![val("type", TEXT), val("text", &**text)]
+                    }
+                    _ => vec![val("error", "unhandled")],
+                };
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let is_handled = self.event(kind.as_str(), &id, &props);
+                let mut answer = vec![val("handled", is_handled.to_string())];
+                if is_handled && kind.as_str() == "dragover" {
+                    answer.push(val("action", "copy"));
+                }
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
+            }
+            Command::Upsert { kind, id, props } => match &*kind {
+                "opener" => self.opener = Some(id.to_string()),
+                "clipboard" => self.clipboard(&id, &props),
+                "state" => self.restore_draft(&id, &props),
+                _ => {}
+            },
+            Command::Destroy { kind, id } if kind == "clipboard" => {
+                self.clips.retain(|_, (clip, _)| *clip != *id);
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => self.opener = None,
+            _ => {}
+        }
+    }
+
+    /// Someone has copied something.
+    fn clipboard(&mut self, id: &str, props: &[Prop]) {
+        let is_own = id.split_once(':').is_none_or(|(c, _)| c == self.client);
+        if is_own || has(props, "primary") {
+            return;
+        }
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let types = get(props, "types").unwrap_or_default().to_owned();
+        self.clips.insert(seat, (id.to_owned(), types));
+        // There is only one at a time.
+        if let Some((old, _)) = self.copied.take() {
+            self.page(|page| page.remove("clipboard", &old));
+        }
+    }
+
+    fn input(&mut self, input: Input) {
+        self.is_unsaved = true;
+        match input {
+            Input::Commands(commands) => {
+                return commands.into_iter().for_each(|c| self.command(c));
+            }
+            Input::Agent(link, event) => self.agent_event(link, event),
+            Input::Output(number, output) => self.output(number, output),
+            Input::SignIn(link, output) => {
+                // What it writes needs a place first.
+                if self.is_sheet_new {
+                    self.draw();
+                }
+                self.sign_in_output(link, output);
+            }
+            Input::Files(folder, files) => {
+                self.files.insert(folder, (Instant::now(), Arc::new(files)));
+                self.offer();
+            }
+            Input::Registry(result) => {
+                if let Some(Sheet::Registry { found, .. }) = &mut self.sheet {
+                    *found = Some(result);
+                }
+            }
+            Input::End => self.is_ending = true,
+        }
+        self.is_dirty = true;
+        // It only went on for what was still to be done.
+        if !self.is_open && !self.is_busy() {
+            self.is_ending = true;
+        }
+    }
+
+    /// How long nothing has to be done
+    fn wait(&self, drawn: Instant) -> Duration {
+        if self.is_dirty {
+            FRAME.saturating_sub(drawn.elapsed())
+        } else if self.is_busy() {
+            Duration::from_secs(1)
+        } else if self.is_unsaved {
+            SAVED
+        } else {
+            Duration::from_secs(3600)
+        }
+    }
+
+    fn tick(&mut self) {
+        // How long it works is shown.
+        self.is_dirty |= self.is_busy();
+        if self.is_unsaved && self.saved.elapsed() >= SAVED {
+            self.save();
+        }
+    }
+}
+
+fn is_on(props: &[Prop]) -> bool {
+    match get(props, "checked") {
+        Some(value) => value != "false",
+        None => has(props, "checked"),
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "agents".into());
+    let out = SharedOut::new(io::stdout());
+    let mut app = App::new(out, client, sender.clone(), Store::folder());
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        let _ = sender.send(Input::End);
+    });
+    let args = std::env::args_os().skip(1);
+    let paths: Vec<_> = args.filter_map(|a| std::path::absolute(a).ok()).collect();
+    app.open();
+    app.open_paths(paths);
+    let mut drawn = Instant::now();
+    while !app.is_ending {
+        match inputs.recv_timeout(app.wait(drawn)) {
+            Ok(input) => {
+                app.input(input);
+                // Everything that has come by now, so that it is drawn only once
+                for input in inputs.try_iter().take(500) {
+                    app.input(input);
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => app.tick(),
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+        if app.is_dirty && drawn.elapsed() >= FRAME {
+            app.draw();
+            drawn = Instant::now();
+        }
+    }
+    app.save();
+}
+
+#[cfg(test)]
+mod tests;

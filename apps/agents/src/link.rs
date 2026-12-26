@@ -1,0 +1,1360 @@
+//! Talking to agents that run: starting them, what they answer, and what they want from us.
+
+use std::collections::HashMap;
+use std::path::{Path, PathBuf};
+use std::time::Instant;
+
+use serde_json::{Value, json};
+
+use crate::agents::{self, Agent};
+use crate::asks::{self, About, Ask, Entered};
+use crate::compose::Message;
+use crate::paths::{self, Place};
+use crate::pty::{self, Exit, Output, Pty, Tail};
+use crate::rpc::{self, Connection, Event, Failure, Launch};
+use crate::session::{Content, Setting, Tool};
+use crate::store::Known;
+use crate::words;
+use crate::{App, Input, Sheet, State};
+
+/// The version of the protocol. Agents answer with the one that they speak.
+const VERSION: u64 = 1;
+
+/// So many earlier sessions are asked for at most.
+const MOST_EARLIER: usize = 200;
+
+/// Updates about sessions that we don't know yet
+const MOST_EARLY: usize = 100;
+
+/// A way to sign in
+#[derive(Debug, Clone, PartialEq)]
+pub struct Method {
+    pub id: String,
+    pub name: String,
+    pub about: String,
+    /// More arguments and variables for the agent, which asks in a terminal then
+    pub terminal: Option<(Vec<String>, Vec<(String, String)>)>,
+}
+
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Abilities {
+    pub loads: bool,
+    pub resumes: bool,
+    pub lists: bool,
+    pub closes: bool,
+    pub pictures: bool,
+    pub signs_out: bool,
+}
+
+/// What a request was for
+#[derive(Debug, Clone, PartialEq)]
+pub enum Wanted {
+    Begin,
+    New(u64),
+    Load(u64),
+    Resume(u64),
+    Prompt(u64),
+    Mode(u64, String),
+    Knob(u64),
+    Earlier(Option<PathBuf>, usize),
+    SignIn,
+    SignOut,
+}
+
+/// An agent that runs, for all sessions with it
+pub struct Link {
+    pub agent: String,
+    connection: Connection,
+    pub is_ready: bool,
+    pub can: Abilities,
+    pub methods: Vec<Method>,
+    waiting: HashMap<u64, Wanted>,
+    early: Vec<(String, Value)>,
+    /// How it was started
+    launch: Launch,
+}
+
+/// A command that runs for an agent, or that did
+pub struct Terminal {
+    pub link: u64,
+    pub chat: u64,
+    pub command: String,
+    pty: Option<Pty>,
+    tail: Tail,
+    pub exit: Option<Exit>,
+    /// Requests that want to know when it ends
+    waiting: Vec<Value>,
+    /// What isn't shown yet
+    pending: Vec<u8>,
+    /// How much of it still holds up the program
+    held: usize,
+    is_released: bool,
+}
+
+impl Terminal {
+    /// What is new for the one that shows it, or everything if nothing was there before
+    pub fn take(&mut self, is_new: bool) -> Vec<u8> {
+        if let Some(pty) = &self.pty {
+            pty.arrived(std::mem::take(&mut self.held));
+        }
+        let pending = std::mem::take(&mut self.pending);
+        match is_new {
+            true => self.tail.bytes(),
+            false => pending,
+        }
+    }
+
+    pub fn resize(&self, cols: u16, rows: u16) {
+        if let Some(pty) = &self.pty {
+            pty.resize(cols, rows);
+        }
+    }
+
+    fn exit_status(&self) -> Value {
+        let exit = self.exit.unwrap_or_default();
+        json!({"exitCode": exit.code, "signal": exit.signal.map(|s| s.to_string())})
+    }
+}
+
+fn read_methods(value: &Value) -> Vec<Method> {
+    let method = |v: &Value| {
+        let id = v["id"].as_str()?.to_owned();
+        let terminal = (v["type"] == "terminal").then(|| {
+            let words = v["args"].as_array().into_iter().flatten();
+            let words = words.filter_map(|w| Some(w.as_str()?.to_owned()));
+            let variables = v["env"].as_object().into_iter().flatten();
+            let variables =
+                variables.filter_map(|(k, v)| Some((k.clone(), v.as_str()?.to_owned())));
+            (words.collect(), variables.collect::<Vec<_>>())
+        });
+        let is_dangerous = |(_, variables): &(Vec<String>, Vec<(String, String)>)| {
+            variables.iter().any(|(name, _)| agents::is_dangerous(name))
+        };
+        if terminal.as_ref().is_some_and(is_dangerous) {
+            return None;
+        }
+        Some(Method {
+            name: words::line(v["name"].as_str().unwrap_or(&id), 80),
+            about: words::line(v["description"].as_str().unwrap_or_default(), 300),
+            id,
+            terminal,
+        })
+    };
+    let all = value.as_array().into_iter().flatten();
+    all.filter_map(method).collect()
+}
+
+fn read_abilities(value: &Value) -> Abilities {
+    let sessions = &value["sessionCapabilities"];
+    Abilities {
+        loads: value["loadSession"] == true,
+        resumes: sessions["resume"].is_object(),
+        lists: sessions["list"].is_object(),
+        closes: sessions["close"].is_object(),
+        pictures: value["promptCapabilities"]["image"] == true,
+        signs_out: value["auth"]["logout"].is_object(),
+    }
+}
+
+fn hello() -> Value {
+    json!({
+        "protocolVersion": VERSION,
+        "clientCapabilities": {
+            "fs": {"readTextFile": true, "writeTextFile": true},
+            "terminal": true,
+            "auth": {"terminal": true},
+            "elicitation": {"form": {}, "url": {}},
+            "plan": {},
+            "session": {"configOptions": {"boolean": {}}},
+        },
+        "clientInfo": {
+            "name": "byo-agents",
+            "title": "Agents",
+            "version": env!("CARGO_PKG_VERSION"),
+        },
+    })
+}
+
+/// Why a file can't be read or written, for the agent
+fn trouble(e: &std::io::Error) -> Failure {
+    let code = match e.kind() {
+        std::io::ErrorKind::NotFound => rpc::NO_SUCH_THING,
+        _ => rpc::FAILED,
+    };
+    Failure::new(code, e.to_string())
+}
+
+fn wrong(what: &str) -> Failure {
+    Failure::new(rpc::WRONG, what)
+}
+
+impl App {
+    // Starting
+
+    /// Have the agent run. Returns the number of its link.
+    fn connect(&mut self, id: &str) -> Result<u64, String> {
+        if let Some((link, _)) = self.links.iter().find(|(_, l)| l.agent == id) {
+            return Ok(*link);
+        }
+        let agent = self
+            .agent(id)
+            .ok_or("This agent isn’t in the list any more.")?;
+        let home = byo_kit::folders::home();
+        let Some((launch, _)) = agent.launch(Some(home)) else {
+            let Agent { name, website, .. } = agent;
+            let more = match website.is_empty() {
+                true => String::new(),
+                false => format!(" How to get it is on {website}"),
+            };
+            return Err(format!("{name} isn’t installed.{more}"));
+        };
+        self.next += 1;
+        let link = self.next;
+        let sender = self.sender.clone();
+        let tell = move |event| sender.send(Input::Agent(link, event)).is_ok();
+        let connection = Connection::start(&launch, tell).map_err(|e| e.to_string())?;
+        let new = Link {
+            agent: id.to_owned(),
+            connection,
+            is_ready: false,
+            can: Abilities::default(),
+            methods: Vec::new(),
+            waiting: HashMap::new(),
+            early: Vec::new(),
+            launch,
+        };
+        self.links.insert(link, new);
+        self.request(link, "initialize", hello(), Wanted::Begin);
+        Ok(link)
+    }
+
+    fn request(&mut self, link: u64, method: &str, params: Value, wanted: Wanted) {
+        if let Some(link) = self.links.get_mut(&link) {
+            let id = link.connection.request(method, params);
+            link.waiting.insert(id, wanted);
+        }
+    }
+
+    fn reply(&self, link: u64, id: &Value, result: Result<Value, Failure>) {
+        if let Some(link) = self.links.get(&link) {
+            link.connection.answer(id, result);
+        }
+    }
+
+    /// Start a session, or go on with it.
+    pub fn begin(&mut self, key: u64) {
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        if matches!(chat.state, State::Starting | State::Ready | State::Working) {
+            return;
+        }
+        if !chat.folder.is_dir() {
+            let folder = paths::show(&chat.folder);
+            chat.state = State::Broken(format!("The folder {folder} isn’t there."));
+            return;
+        }
+        chat.state = State::Starting;
+        chat.since = Instant::now();
+        let agent = chat.agent.clone();
+        let link = self.connect(&agent);
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        match link {
+            Ok(link) => {
+                chat.link = Some(link);
+                if self.links.get(&link).is_some_and(|l| l.is_ready) {
+                    self.open_session(key);
+                }
+            }
+            Err(e) => chat.state = State::Broken(e),
+        }
+    }
+
+    /// The agent is ready, so it can be asked for the session.
+    fn open_session(&mut self, key: u64) {
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        let Some((number, link)) = chat.link.and_then(|l| Some((l, self.links.get(&l)?))) else {
+            return;
+        };
+        if chat.live == Some(number) {
+            chat.state = State::Ready;
+            return self.pump(key);
+        }
+        let folder = chat.folder.to_string_lossy().into_owned();
+        let Some(session) = chat.session.clone() else {
+            let params = json!({"cwd": folder, "mcpServers": []});
+            return self.request(number, "session/new", params, Wanted::New(key));
+        };
+        let can = link.can;
+        let params = json!({"sessionId": session, "cwd": folder, "mcpServers": []});
+        // If all of it is here, it only has to go on.
+        if can.resumes && (!chat.talk.items.is_empty() || !can.loads) {
+            if chat.talk.items.is_empty() {
+                chat.talk
+                    .note("What was said before can’t be shown.", false);
+            }
+            self.request(number, "session/resume", params, Wanted::Resume(key));
+        } else if can.loads {
+            chat.talk.items.clear();
+            chat.talk.plans.clear();
+            chat.talk.is_loading = true;
+            self.request(number, "session/load", params, Wanted::Load(key));
+        } else {
+            let why = "This agent can’t go on with earlier sessions.";
+            chat.state = State::Broken(why.to_owned());
+        }
+    }
+
+    /// Send the next message, if it can be.
+    pub fn pump(&mut self, key: u64) {
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        if chat.queue.is_empty() {
+            return;
+        }
+        match chat.state {
+            State::Ready => {}
+            State::Working | State::Starting => return,
+            _ => return self.begin(key),
+        }
+        let (Some(link), Some(session)) = (chat.link, chat.session.clone()) else {
+            return;
+        };
+        let message = chat.queue.remove(0);
+        let pictures = self.links.get(&link).is_some_and(|l| l.can.pictures);
+        let blocks = message.blocks(&chat.folder, pictures);
+        if blocks.is_empty() {
+            chat.talk.note("This agent doesn’t take pictures.", true);
+            return;
+        }
+        if chat.title.is_empty() {
+            chat.title = words::line(&message.text, 80);
+        }
+        let with = message.with.iter().map(|a| a.name()).collect();
+        chat.talk.ask(message.text.trim().to_owned(), with);
+        chat.sent = Some(message);
+        chat.state = State::Working;
+        chat.is_stopping = false;
+        chat.shows_plan = false;
+        chat.since = Instant::now();
+        chat.time = crate::now();
+        let params = json!({"sessionId": session, "prompt": blocks});
+        self.request(link, "session/prompt", params, Wanted::Prompt(key));
+    }
+
+    /// Have it stop what it does. What waits to be sent goes back to where it was written.
+    pub fn stop(&mut self, key: u64) {
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        let waiting: Vec<Message> = chat.queue.drain(..).collect();
+        for message in waiting {
+            let texts = [message.text.trim(), chat.draft.trim()];
+            let texts: Vec<_> = texts.into_iter().filter(|t| !t.is_empty()).collect();
+            chat.draft = texts.join("\n\n");
+            chat.with.extend(message.with);
+        }
+        chat.renew_field();
+        let link = chat.link;
+        match chat.state {
+            State::Working => {
+                chat.is_stopping = true;
+                let session = chat.session.clone();
+                if let Some(link) = link.and_then(|l| self.links.get(&l)) {
+                    let params = json!({"sessionId": session});
+                    link.connection.notify("session/cancel", params);
+                }
+                self.cancel_asks(|ask| ask.session == Some(key));
+            }
+            State::Starting => {
+                chat.state = State::Asleep;
+                chat.link = None;
+                self.tidy_links();
+            }
+            _ => {}
+        }
+    }
+
+    /// End agents that nobody needs any more.
+    pub fn tidy_links(&mut self) {
+        let is_used = |number: &u64| self.chats.values().any(|c| c.link == Some(*number));
+        let is_signing_in = |number: &u64| match &self.sheet {
+            Some(Sheet::SignIn { link, .. } | Sheet::Terminal { link, .. }) => link == number,
+            _ => false,
+        };
+        let is_asked = |l: &Link| {
+            let is_next = self
+                .wants_earlier
+                .as_ref()
+                .is_some_and(|(a, _)| *a == l.agent);
+            is_next || l.waiting.values().any(|w| matches!(w, Wanted::Earlier(..)))
+        };
+        let gone = self
+            .links
+            .iter()
+            .filter(|(number, link)| !is_used(number) && !is_signing_in(number) && !is_asked(link));
+        for number in gone.map(|(n, _)| *n).collect::<Vec<_>>() {
+            self.links.remove(&number);
+            self.asks.retain(|a| a.connection != number);
+        }
+    }
+
+    /// Forget a session here. The agent still has it.
+    pub fn let_go(&mut self, key: u64) {
+        self.cancel_asks(|ask| ask.session == Some(key));
+        self.terminals.retain(|_, t| t.chat != key);
+        let Some(chat) = self.chats.remove(&key) else {
+            return;
+        };
+        if let Some(link) = chat.link.and_then(|l| self.links.get_mut(&l))
+            && let Some(session) = chat.session
+        {
+            let params = json!({"sessionId": session});
+            if chat.state == State::Working {
+                link.connection.notify("session/cancel", params.clone());
+            }
+            if link.can.closes {
+                // Nobody waits for the answer.
+                link.connection.request("session/close", params);
+            }
+        }
+        self.tidy_links();
+    }
+
+    // What they say
+
+    pub fn agent_event(&mut self, link: u64, event: Event) {
+        match event {
+            Event::Message(rpc::Message::Answer { id, result }) => {
+                let wanted = self.links.get_mut(&link);
+                let wanted = wanted.and_then(|l| l.waiting.remove(&id.as_u64()?));
+                if let Some(wanted) = wanted {
+                    self.answered(link, wanted, result);
+                }
+            }
+            Event::Message(rpc::Message::Notice { method, params }) => {
+                if method == "session/update" {
+                    self.update(link, &params);
+                }
+            }
+            Event::Message(rpc::Message::Request { id, method, params }) => {
+                self.asked_by(link, id, &method, &params);
+            }
+            Event::Ended(why) => self.ended(link, &why),
+        }
+    }
+
+    fn ended(&mut self, link: u64, why: &str) {
+        let Some(old) = self.links.remove(&link) else {
+            return;
+        };
+        if self
+            .wants_earlier
+            .take_if(|(a, _)| *a == old.agent)
+            .is_some()
+        {
+            self.tell("There is no list of earlier sessions", &words::reveal(why));
+        }
+        self.asks.retain(|a| a.connection != link);
+        self.terminals
+            .retain(|_, t| t.link != link || t.exit.is_some());
+        let why = words::reveal(why);
+        for chat in self.chats.values_mut().filter(|c| c.link == Some(link)) {
+            chat.link = None;
+            chat.talk.end();
+            chat.sent = None;
+            chat.state = State::Broken(why.clone());
+            chat.is_unread = true;
+        }
+        if let Some(Sheet::SignIn {
+            link: l,
+            error,
+            is_waiting,
+        }) = &mut self.sheet
+            && *l == link
+        {
+            *error = why;
+            *is_waiting = false;
+        }
+    }
+
+    fn chat_of(&self, link: u64, session: &Value) -> Option<u64> {
+        let session = session.as_str()?;
+        let is_it = |c: &crate::Chat| c.link == Some(link) && c.session.as_deref() == Some(session);
+        self.chats
+            .iter()
+            .find(|(_, c)| is_it(c))
+            .map(|(key, _)| *key)
+    }
+
+    fn update(&mut self, link: u64, params: &Value) {
+        let session = &params["sessionId"];
+        let Some(key) = self.chat_of(link, session) else {
+            // It can be about one that we only get to know in a moment.
+            if let (Some(link), Some(session)) = (self.links.get_mut(&link), session.as_str())
+                && link.early.len() < MOST_EARLY
+            {
+                link.early
+                    .push((session.to_owned(), params["update"].clone()));
+            }
+            return;
+        };
+        if let Some(chat) = self.chats.get_mut(&key) {
+            chat.talk.update(&params["update"]);
+            if !chat.talk.title.is_empty() {
+                chat.title = words::line(&chat.talk.title, 80);
+            }
+        }
+    }
+
+    fn begun(&mut self, link: u64, key: u64, result: &Value) {
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        if let Some(session) = result["sessionId"].as_str() {
+            chat.session = Some(session.to_owned());
+        }
+        chat.talk.begin(result);
+        chat.live = Some(link);
+        chat.state = State::Ready;
+        let early = self
+            .links
+            .get_mut(&link)
+            .map(|l| std::mem::take(&mut l.early));
+        for (session, update) in early.unwrap_or_default() {
+            self.update(link, &json!({"sessionId": session, "update": update}));
+        }
+        self.pump(key);
+    }
+
+    fn answered(&mut self, link: u64, wanted: Wanted, result: Result<Value, Failure>) {
+        if let Err(e) = &result
+            && e.code == rpc::NEEDS_LOGIN
+            && self.needs_login(link, &wanted)
+        {
+            return;
+        }
+        match (wanted, result) {
+            (Wanted::Begin, Ok(result)) => self.introduced(link, &result),
+            (Wanted::Begin, Err(e)) => {
+                self.ended(link, &format!("It can’t be started: {}", e.message));
+            }
+            (Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key), Ok(result)) => {
+                self.begun(link, key, &result);
+            }
+            (Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key), Err(e)) => {
+                if let Some(chat) = self.chats.get_mut(&key) {
+                    chat.talk.end();
+                    chat.link = None;
+                    chat.state = State::Broken(words::reveal(&e.message));
+                }
+                self.tidy_links();
+            }
+            (Wanted::Prompt(key), result) => self.finished(key, result),
+            (Wanted::Mode(key, mode), Ok(_)) => {
+                if let Some(chat) = self.chats.get_mut(&key) {
+                    chat.talk.set_mode(&mode);
+                }
+            }
+            (Wanted::Knob(key), Ok(result)) => {
+                if let Some(chat) = self.chats.get_mut(&key) {
+                    chat.talk.set_knobs(&result["configOptions"]);
+                }
+            }
+            (Wanted::Mode(key, _) | Wanted::Knob(key), Err(e)) => {
+                if let Some(chat) = self.chats.get_mut(&key) {
+                    chat.talk.note(words::plain(&e.message), true);
+                }
+            }
+            (Wanted::Earlier(folder, count), Ok(result)) => {
+                self.earlier(link, folder, count, &result);
+            }
+            (Wanted::Earlier(..), Err(e)) => {
+                self.tell("There is no list of earlier sessions", &e.message);
+                self.tidy_links();
+            }
+            (Wanted::SignIn, Ok(_)) => self.signed_in(),
+            (Wanted::SignIn, Err(e)) => {
+                if let Some(Sheet::SignIn {
+                    error, is_waiting, ..
+                }) = &mut self.sheet
+                {
+                    *error = words::reveal(&e.message);
+                    *is_waiting = false;
+                }
+            }
+            (Wanted::SignOut, Ok(_)) => self.tell("You are signed out", ""),
+            (Wanted::SignOut, Err(e)) => self.tell("You couldn’t be signed out", &e.message),
+        }
+    }
+
+    /// Someone has to sign in first. Returns whether that is what is wrong for a session.
+    fn needs_login(&mut self, link: u64, wanted: &Wanted) -> bool {
+        let (Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key) | Wanted::Prompt(key)) =
+            wanted
+        else {
+            return false;
+        };
+        let Some(chat) = self.chats.get_mut(key) else {
+            return true;
+        };
+        if let Some(sent) = chat.sent.take() {
+            // It is sent again afterwards.
+            chat.queue.insert(0, sent);
+            while let Some(item) = chat.talk.items.pop() {
+                if matches!(item.content, Content::Question { .. }) {
+                    break;
+                }
+            }
+        }
+        chat.talk.end();
+        chat.state = State::SignedOut;
+        let is_seen = self.current == Some(*key) && self.is_open;
+        if is_seen && self.sheet.is_none() {
+            self.sign_in(link);
+        }
+        true
+    }
+
+    fn introduced(&mut self, link: u64, result: &Value) {
+        let version = result["protocolVersion"].as_u64();
+        if version != Some(VERSION) {
+            let version = version.map_or("another".to_owned(), |v| v.to_string());
+            let why = format!(
+                "It speaks version {version} of the protocol, and this app only {VERSION}."
+            );
+            return self.ended(link, &why);
+        }
+        if let Some(link) = self.links.get_mut(&link) {
+            link.is_ready = true;
+            link.can = read_abilities(&result["agentCapabilities"]);
+            link.methods = read_methods(&result["authMethods"]);
+        }
+        let is_waiting = |c: &crate::Chat| c.link == Some(link) && c.state == State::Starting;
+        let waiting = self.chats.iter().filter(|(_, c)| is_waiting(c));
+        for key in waiting.map(|(k, _)| *k).collect::<Vec<_>>() {
+            self.open_session(key);
+        }
+        let agent = self.links.get(&link).map(|l| l.agent.clone());
+        let wanted = self
+            .wants_earlier
+            .take_if(|(a, _)| Some(&*a) == agent.as_ref());
+        if let Some((agent, folder)) = wanted {
+            self.list_earlier(&agent, folder);
+        }
+    }
+
+    fn finished(&mut self, key: u64, result: Result<Value, Failure>) {
+        self.cancel_asks(|ask| ask.session == Some(key));
+        let is_seen = self.is_seen(key);
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return;
+        };
+        chat.talk.end();
+        chat.sent = None;
+        chat.approved = None;
+        chat.state = State::Ready;
+        chat.time = crate::now();
+        chat.is_unread = !is_seen;
+        match result {
+            Ok(result) => {
+                let note = match result["stopReason"].as_str().unwrap_or_default() {
+                    "max_tokens" => "It has reached how much it can write at once.",
+                    "max_turn_requests" => "It has reached how much it can do at once.",
+                    "refusal" => "It doesn’t want to go on with this.",
+                    "cancelled" => "Stopped",
+                    _ => "",
+                };
+                if !note.is_empty() {
+                    chat.talk.note(note, false);
+                }
+            }
+            Err(_) if chat.is_stopping => chat.talk.note("Stopped", false),
+            Err(e) => chat.talk.note(words::reveal(&e.message), true),
+        }
+        chat.is_stopping = false;
+        self.pump(key);
+    }
+
+    // Earlier sessions
+
+    pub fn list_earlier(&mut self, agent: &str, folder: Option<PathBuf>) {
+        let link = match self.connect(agent) {
+            Ok(link) => link,
+            Err(e) => return self.tell("There is no list of earlier sessions", &e),
+        };
+        let Some(found) = self.links.get(&link) else {
+            return;
+        };
+        if !found.is_ready {
+            self.wants_earlier = Some((agent.to_owned(), folder));
+            return;
+        }
+        if !found.can.lists {
+            self.tell(
+                "There is no list of earlier sessions",
+                "This agent doesn’t have one.",
+            );
+            return self.tidy_links();
+        }
+        let params = match &folder {
+            Some(folder) => json!({"cwd": folder.to_string_lossy()}),
+            None => json!({}),
+        };
+        self.request(link, "session/list", params, Wanted::Earlier(folder, 0));
+    }
+
+    fn earlier(&mut self, link: u64, folder: Option<PathBuf>, count: usize, result: &Value) {
+        let Some(agent) = self.links.get(&link).map(|l| l.agent.clone()) else {
+            return;
+        };
+        let sessions = result["sessions"].as_array().into_iter().flatten();
+        let mut count = count;
+        for session in sessions {
+            count += 1;
+            let (Some(id), Some(cwd)) = (session["sessionId"].as_str(), session["cwd"].as_str())
+            else {
+                continue;
+            };
+            let time = session["updatedAt"].as_str().unwrap_or_default();
+            let time = time.parse::<jiff::Timestamp>().map_or(0, |t| t.as_second());
+            self.remember(Known {
+                agent: agent.clone(),
+                id: id.to_owned(),
+                folder: cwd.into(),
+                title: words::line(session["title"].as_str().unwrap_or_default(), 80),
+                time,
+            });
+        }
+        match result["nextCursor"].as_str() {
+            Some(cursor) if count < MOST_EARLIER => {
+                let mut params = json!({"cursor": cursor});
+                if let Some(folder) = &folder {
+                    params["cwd"] = json!(folder.to_string_lossy());
+                }
+                self.request(link, "session/list", params, Wanted::Earlier(folder, count));
+            }
+            _ => {
+                if count == 0 {
+                    self.tell("There are no earlier sessions", "");
+                }
+                self.tidy_links();
+            }
+        }
+    }
+
+    // Signing in
+
+    /// Show the ways to do that.
+    pub fn sign_in(&mut self, link: u64) {
+        self.sheet = Some(Sheet::SignIn {
+            link,
+            error: String::new(),
+            is_waiting: false,
+        });
+        self.is_sheet_new = true;
+    }
+
+    pub fn sign_in_with(&mut self, number: u64, at: usize) {
+        let Some(link) = self.links.get(&number) else {
+            return;
+        };
+        let Some(method) = link.methods.get(at).cloned() else {
+            return;
+        };
+        let Some((words, variables)) = method.terminal else {
+            let params = json!({"methodId": method.id});
+            self.request(number, "authenticate", params, Wanted::SignIn);
+            if let Some(Sheet::SignIn {
+                error, is_waiting, ..
+            }) = &mut self.sheet
+            {
+                error.clear();
+                *is_waiting = true;
+            }
+            return;
+        };
+        let mut launch = link.launch.clone();
+        launch.words.extend(words);
+        launch.variables.extend(variables);
+        let sender = self.sender.clone();
+        let tell = move |output| sender.send(Input::SignIn(number, output)).is_ok();
+        let command = asks::command_of(&launch);
+        match Pty::start(&launch, pty::SIZE, tell) {
+            Ok(pty) => {
+                self.sheet = Some(Sheet::Terminal {
+                    link: number,
+                    command,
+                    pty,
+                    has_app_cursor: false,
+                });
+                self.is_sheet_new = true;
+            }
+            Err(e) => {
+                if let Some(Sheet::SignIn { error, .. }) = &mut self.sheet {
+                    *error = e.to_string();
+                }
+            }
+        }
+    }
+
+    pub fn cancel_sign_in(&mut self, number: u64) {
+        self.cancel_asks(|ask| ask.connection == number && ask.session.is_none());
+        let Some(link) = self.links.get_mut(&number) else {
+            return;
+        };
+        let waiting = link.waiting.iter().find(|(_, w)| **w == Wanted::SignIn);
+        if let Some(id) = waiting.map(|(id, _)| *id) {
+            link.waiting.remove(&id);
+            let params = json!({"requestId": id});
+            link.connection.notify("$/cancel_request", params);
+        }
+    }
+
+    /// What the terminal for it shows, and its end
+    pub fn sign_in_output(&mut self, number: u64, output: Output) {
+        let Some(Sheet::Terminal { link, pty, .. }) = &self.sheet else {
+            return;
+        };
+        if *link != number {
+            return;
+        }
+        match output {
+            Output::Data(data) => {
+                pty.arrived(data.len());
+                self.show_output("login", &data);
+            }
+            Output::Ended(exit) if exit.code == Some(0) => {
+                // It only looks at who is signed in when it starts.
+                let sessions = self.chats.values_mut().filter(|c| c.link == Some(number));
+                for chat in sessions {
+                    chat.link = None;
+                    if chat.state == State::Working {
+                        chat.talk.end();
+                        chat.talk.note("It was started anew.", false);
+                    }
+                    if chat.state != State::SignedOut {
+                        chat.state = State::Asleep;
+                    }
+                }
+                self.links.remove(&number);
+                self.asks.retain(|a| a.connection != number);
+                self.close_sheet();
+                self.retry();
+            }
+            Output::Ended(_) => {
+                self.sign_in(number);
+                if let Some(Sheet::SignIn { error, .. }) = &mut self.sheet {
+                    "That didn’t work, or was cancelled.".clone_into(error);
+                }
+            }
+        }
+    }
+
+    fn signed_in(&mut self) {
+        if matches!(self.sheet, Some(Sheet::SignIn { .. })) {
+            self.close_sheet();
+        }
+        self.retry();
+    }
+
+    /// Those that waited for someone to sign in can go on.
+    fn retry(&mut self) {
+        let waiting = self
+            .chats
+            .iter()
+            .filter(|(_, c)| c.state == State::SignedOut);
+        for key in waiting.map(|(k, _)| *k).collect::<Vec<_>>() {
+            self.begin(key);
+        }
+    }
+
+    pub fn sign_out(&mut self, link: u64) {
+        self.request(link, "logout", json!({}), Wanted::SignOut);
+    }
+
+    // Options
+
+    pub fn set_knob(&mut self, key: u64, at: usize, value: &Setting) {
+        let Some(chat) = self.chats.get(&key) else {
+            return;
+        };
+        let (Some(link), Some(knob)) = (chat.link, chat.talk.knobs.get(at)) else {
+            return;
+        };
+        let session = &chat.session;
+        match (&knob.id, value) {
+            (None, Setting::One { value, .. }) => {
+                let params = json!({"sessionId": session, "modeId": value});
+                let wanted = Wanted::Mode(key, value.clone());
+                self.request(link, "session/set_mode", params, wanted);
+            }
+            (Some(id), value) => {
+                let mut params = json!({"sessionId": session, "configId": id});
+                match value {
+                    Setting::One { value, .. } => params["value"] = json!(value),
+                    Setting::Flag(on) => {
+                        params["type"] = json!("boolean");
+                        params["value"] = json!(on);
+                    }
+                }
+                self.request(link, "session/set_config_option", params, Wanted::Knob(key));
+            }
+            (None, Setting::Flag(_)) => {}
+        }
+    }
+
+    // What they want
+
+    fn asked_by(&mut self, link: u64, id: Value, method: &str, params: &Value) {
+        let session = self.chat_of(link, &params["sessionId"]);
+        let result = match (method, session) {
+            ("elicitation/create", _) => self.elicit(link, session, &id, params),
+            ("session/request_permission", Some(key)) => self.may_it(link, key, &id, params),
+            ("fs/read_text_file", Some(key)) => self.read_for(link, key, &id, params),
+            ("fs/write_text_file", Some(key)) => self.write_for(link, key, &id, params),
+            ("terminal/create", Some(key)) => self.run_for(link, key, &id, params),
+            (method, Some(key)) if method.starts_with("terminal/") => {
+                self.terminal_for(key, &id, &method["terminal/".len()..], params)
+            }
+            (method, None) if method.starts_with("session/") || method.starts_with("fs/") => {
+                Err(Failure::new(rpc::NO_SUCH_THING, "There is no such session"))
+            }
+            _ => Err(Failure::new(rpc::NOT_FOUND, "Method not found")),
+        };
+        match result {
+            // Someone has to answer first.
+            Ok(None) => {}
+            Ok(Some(result)) => self.reply(link, &id, Ok(result)),
+            Err(e) => self.reply(link, &id, Err(e)),
+        }
+    }
+
+    fn put_ask(&mut self, connection: u64, session: Option<u64>, request: &Value, about: About) {
+        self.next += 1;
+        let ask = Ask {
+            id: self.next,
+            connection,
+            session,
+            request: request.clone(),
+            about,
+        };
+        self.announce(&ask);
+        self.asks.push(ask);
+        let shows_login = matches!(self.sheet, Some(Sheet::SignIn { .. }));
+        if session.is_none() && !shows_login {
+            self.sign_in(connection);
+        }
+    }
+
+    fn may_it(&mut self, link: u64, key: u64, id: &Value, params: &Value) -> Answer {
+        let choices = asks::choices(&params["options"]);
+        if choices.is_empty() {
+            return Err(wrong("There is nothing to choose from"));
+        }
+        let Some(chat) = self.chats.get_mut(&key) else {
+            return Err(wrong("There is no such session"));
+        };
+        if chat.is_stopping {
+            return Ok(Some(json!({"outcome": {"outcome": "cancelled"}})));
+        }
+        let call = &params["toolCall"];
+        let mut update = call.clone();
+        if let Some(update) = update.as_object_mut() {
+            update.insert("sessionUpdate".to_owned(), json!("tool_call_update"));
+        }
+        chat.talk.update(&update);
+        // What was said about it before belongs to it, too.
+        let known = call["toolCallId"]
+            .as_str()
+            .and_then(|id| chat.talk.tool(id));
+        let tool = known.cloned().unwrap_or_else(|| Tool::read(call));
+        let about = About::Tool {
+            tool: Box::new(tool),
+            choices,
+        };
+        self.put_ask(link, Some(key), id, about);
+        Ok(None)
+    }
+
+    /// Whether someone has said "always" for something like that
+    fn is_allowed(&self, key: u64, about: &About) -> bool {
+        let rule = asks::rule(about);
+        let chat = self.chats.get(&key);
+        chat.zip(rule)
+            .is_some_and(|(chat, rule)| chat.rules.contains(&rule))
+    }
+
+    fn place(&self, key: u64, params: &Value) -> Result<Place, Failure> {
+        let path = params["path"]
+            .as_str()
+            .ok_or_else(|| wrong("There is no path"))?;
+        let chat = self
+            .chats
+            .get(&key)
+            .ok_or_else(|| wrong("There is no such session"))?;
+        paths::place(&chat.folder, Path::new(path)).map_err(|e| trouble(&e))
+    }
+
+    fn read_for(&mut self, link: u64, key: u64, id: &Value, params: &Value) -> Answer {
+        let place = self.place(key, params)?;
+        let is_outside = matches!(place, Place::Outside(_));
+        let about = About::Read {
+            path: place.path().to_owned(),
+            line: params["line"].as_u64(),
+            limit: params["limit"].as_u64(),
+        };
+        if is_outside && !self.is_allowed(key, &about) {
+            self.put_ask(link, Some(key), id, about);
+            return Ok(None);
+        }
+        self.perform(link, key, &about).map(Some)
+    }
+
+    fn write_for(&mut self, link: u64, key: u64, id: &Value, params: &Value) -> Answer {
+        let place = self.place(key, params)?;
+        let text = params["content"]
+            .as_str()
+            .ok_or_else(|| wrong("There is no content"))?;
+        let path = place.path().to_owned();
+        let is_inside = matches!(place, Place::Inside(_));
+        let about = About::Write {
+            old: (!is_inside)
+                .then(|| paths::read(&path, None, None).ok())
+                .flatten(),
+            path,
+            text: text.to_owned(),
+            is_rule: matches!(place, Place::Rule(_)),
+        };
+        if !is_inside && !self.is_allowed(key, &about) {
+            self.put_ask(link, Some(key), id, about);
+            return Ok(None);
+        }
+        self.perform(link, key, &about).map(Some)
+    }
+
+    fn run_for(&mut self, link: u64, key: u64, id: &Value, params: &Value) -> Answer {
+        let command = params["command"].as_str().filter(|c| !c.trim().is_empty());
+        let command = command.ok_or_else(|| wrong("There is no command"))?;
+        let args = params["args"].as_array().into_iter().flatten();
+        let args: Vec<String> = args.filter_map(|a| Some(a.as_str()?.to_owned())).collect();
+        let said = match args.is_empty() {
+            true => command.to_owned(),
+            false => words::command(command, &args),
+        };
+        // Some say all of it in one line, as in a shell.
+        let is_line = args.is_empty() && command.contains(char::is_whitespace);
+        let (program, args) = match is_line {
+            true => ("/bin/sh", vec!["-c".to_owned(), command.to_owned()]),
+            false => (command, args),
+        };
+        let variables = params["env"].as_array().into_iter().flatten();
+        let variable = |v: &Value| {
+            Some((
+                v["name"].as_str()?.to_owned(),
+                v["value"].as_str()?.to_owned(),
+            ))
+        };
+        let variables: Vec<_> = variables.filter_map(variable).collect();
+        let chat = self
+            .chats
+            .get_mut(&key)
+            .ok_or_else(|| wrong("There is no such session"))?;
+        let folder = params["cwd"]
+            .as_str()
+            .map_or(chat.folder.clone(), PathBuf::from);
+        let folder = paths::resolve(&folder).map_err(|e| trouble(&e))?;
+        let is_inside = paths::resolve(&chat.folder).is_ok_and(|own| folder.starts_with(own));
+        // Someone has just allowed exactly this, which then counts once.
+        let was_approved = is_inside
+            && variables.is_empty()
+            && chat.approved.take_if(|a| a.trim() == said.trim()).is_some();
+        let about = About::Run {
+            launch: Box::new(Launch {
+                program: program.into(),
+                words: args,
+                variables,
+                folder: Some(folder),
+            }),
+            limit: params["outputByteLimit"].as_u64(),
+        };
+        if !was_approved && !self.is_allowed(key, &about) {
+            self.put_ask(link, Some(key), id, about);
+            return Ok(None);
+        }
+        self.perform(link, key, &about).map(Some)
+    }
+
+    /// Do what is allowed, and return the answer for the agent.
+    fn perform(&mut self, link: u64, key: u64, about: &About) -> Result<Value, Failure> {
+        // While someone was thinking, it may have become a link to something else.
+        let check = |path: &Path| match paths::resolve(path) {
+            Ok(now) if now == path => Ok(()),
+            Ok(_) => Err(Failure::new(rpc::FAILED, "The file has changed its place")),
+            Err(e) => Err(trouble(&e)),
+        };
+        match about {
+            About::Read { path, line, limit } => {
+                check(path)?;
+                let text = paths::read(path, *line, *limit).map_err(|e| trouble(&e))?;
+                Ok(json!({ "content": text }))
+            }
+            About::Write { path, text, .. } => {
+                check(path)?;
+                paths::write(path, text).map_err(|e| trouble(&e))?;
+                Ok(json!({}))
+            }
+            About::Run { launch, limit } => {
+                self.next += 1;
+                let number = self.next;
+                let sender = self.sender.clone();
+                let tell = move |output| sender.send(Input::Output(number, output)).is_ok();
+                let pty = Pty::start(launch, pty::SIZE, tell).map_err(|e| trouble(&e))?;
+                let terminal = Terminal {
+                    link,
+                    chat: key,
+                    command: asks::command_of(launch),
+                    pty: Some(pty),
+                    tail: Tail::new(*limit),
+                    exit: None,
+                    waiting: Vec::new(),
+                    pending: Vec::new(),
+                    held: 0,
+                    is_released: false,
+                };
+                self.terminals.insert(number, terminal);
+                Ok(json!({"terminalId": format!("t{number}")}))
+            }
+            _ => Err(wrong("That can’t be done")),
+        }
+    }
+
+    pub fn terminal_number(id: &str) -> Option<u64> {
+        id.strip_prefix('t')?.parse().ok()
+    }
+
+    fn terminal_for(&mut self, key: u64, id: &Value, what: &str, params: &Value) -> Answer {
+        let number = params["terminalId"]
+            .as_str()
+            .and_then(Self::terminal_number);
+        let terminal = number.and_then(|n| self.terminals.get_mut(&n));
+        let Some(terminal) = terminal.filter(|t| t.chat == key) else {
+            return Err(Failure::new(
+                rpc::NO_SUCH_THING,
+                "There is no such terminal",
+            ));
+        };
+        match what {
+            "output" => {
+                let (text, is_cut) = terminal.tail.text();
+                let mut answer = json!({"output": text, "truncated": is_cut});
+                if terminal.exit.is_some() {
+                    answer["exitStatus"] = terminal.exit_status();
+                }
+                Ok(Some(answer))
+            }
+            "wait_for_exit" => {
+                if terminal.exit.is_some() {
+                    return Ok(Some(terminal.exit_status()));
+                }
+                terminal.waiting.push(id.clone());
+                Ok(None)
+            }
+            "kill" => {
+                if let Some(pty) = &terminal.pty {
+                    pty.kill();
+                }
+                Ok(Some(json!({})))
+            }
+            "release" => {
+                // What it has written can still be seen.
+                if let Some(pty) = &terminal.pty {
+                    pty.kill();
+                }
+                terminal.is_released = true;
+                if terminal.exit.is_some() {
+                    terminal.pty = None;
+                }
+                Ok(Some(json!({})))
+            }
+            _ => Err(Failure::new(rpc::NOT_FOUND, "Method not found")),
+        }
+    }
+
+    /// What a command of an agent has written, and its end
+    pub fn output(&mut self, number: u64, output: Output) {
+        let Some(terminal) = self.terminals.get_mut(&number) else {
+            return;
+        };
+        match output {
+            Output::Data(data) => {
+                terminal.held += data.len();
+                terminal.tail.push(&data);
+                terminal.pending.extend(data);
+                // Nobody could read all of that, anyway.
+                if let Some(more @ 1..) = terminal.pending.len().checked_sub(pty::MOST_KEPT) {
+                    terminal.pending.drain(..more);
+                }
+            }
+            Output::Ended(exit) => {
+                terminal.exit = Some(exit);
+                if terminal.is_released {
+                    terminal.pty = None;
+                }
+                let status = terminal.exit_status();
+                let waiting = std::mem::take(&mut terminal.waiting);
+                let (link, chat) = (terminal.link, terminal.chat);
+                for id in waiting {
+                    self.reply(link, &id, Ok(status.clone()));
+                }
+                if let Some(chat) = self.chats.get_mut(&chat) {
+                    chat.talk.touch(&format!("t{number}"));
+                }
+            }
+        }
+    }
+
+    fn elicit(&mut self, link: u64, session: Option<u64>, id: &Value, params: &Value) -> Answer {
+        let message = words::plain(params["message"].as_str().unwrap_or_default());
+        let about = match params["mode"].as_str() {
+            Some("url") => {
+                let address = params["url"].as_str().unwrap_or_default();
+                if !crate::is_website(address) {
+                    return Err(wrong("This address can’t be opened"));
+                }
+                About::Website {
+                    message,
+                    address: address.to_owned(),
+                }
+            }
+            Some("form") | None => {
+                let fields = asks::fields(&params["requestedSchema"]);
+                let fields = fields.ok_or_else(|| wrong("There are fields of unknown types"))?;
+                About::Form { message, fields }
+            }
+            Some(_) => return Err(wrong("Unknown mode")),
+        };
+        self.put_ask(link, session, id, about);
+        Ok(None)
+    }
+
+    // Answers of the person
+
+    pub fn cancel_asks(&mut self, is_it: impl Fn(&Ask) -> bool) {
+        let all = std::mem::take(&mut self.asks).into_iter();
+        let (gone, left): (Vec<Ask>, Vec<Ask>) = all.partition(is_it);
+        self.asks = left;
+        for ask in gone {
+            self.reply(ask.connection, &ask.request, ask.cancelled());
+        }
+    }
+
+    /// Someone has pressed one of the buttons of what was asked.
+    pub fn answer(&mut self, id: u64, choice: usize) {
+        let Some(at) = self.asks.iter().position(|a| a.id == id) else {
+            return;
+        };
+        let refused = || Failure::new(rpc::FAILED, "The user doesn’t allow this");
+        let ask = self.asks[at].clone();
+        let chat = ask.session.and_then(|key| self.chats.get_mut(&key));
+        let result = match (&ask.about, choice) {
+            (About::Tool { tool, choices }, choice) => {
+                let Some(choice) = choices.get(choice) else {
+                    return;
+                };
+                if let Some(chat) = chat {
+                    let is_yes = matches!(choice.kind, asks::Kind::Allow | asks::Kind::AllowAlways);
+                    chat.approved = tool.command().filter(|_| is_yes);
+                }
+                Ok(json!({"outcome": {"outcome": "selected", "optionId": choice.id}}))
+            }
+            (About::Form { fields, .. }, 0) => match asks::content(fields) {
+                Ok(content) => Ok(content),
+                Err(e) => {
+                    self.form_error = Some((id, e));
+                    return;
+                }
+            },
+            (About::Website { address, .. }, 0) => {
+                let address = address.clone();
+                self.open_website(&address);
+                Ok(json!({"action": "accept"}))
+            }
+            (About::Form { .. } | About::Website { .. }, _) => Ok(json!({"action": "decline"})),
+            (about, 0 | 1) => {
+                if let (1, Some(chat), Some(rule)) = (choice, chat, ask.rule()) {
+                    chat.rules.insert(rule);
+                }
+                match ask.session {
+                    Some(key) => self.perform(ask.connection, key, about),
+                    None => Err(refused()),
+                }
+            }
+            _ => Err(refused()),
+        };
+        self.asks.remove(at);
+        self.reply(ask.connection, &ask.request, result);
+        self.allow_others();
+    }
+
+    /// Those that wait for the same are answered, too, if it is always allowed.
+    fn allow_others(&mut self) {
+        let is_fine = |a: &Ask| a.session.is_some_and(|key| self.is_allowed(key, &a.about));
+        let fine: Vec<Ask> = self.asks.iter().filter(|a| is_fine(a)).cloned().collect();
+        for ask in fine {
+            self.asks.retain(|a| a.id != ask.id);
+            if let Some(key) = ask.session {
+                let result = self.perform(ask.connection, key, &ask.about);
+                self.reply(ask.connection, &ask.request, result);
+            }
+        }
+    }
+
+    /// Someone has filled in something.
+    pub fn entered(&mut self, id: u64, at: usize, entered: Entered) {
+        let ask = self.asks.iter_mut().find(|a| a.id == id);
+        if let Some(About::Form { fields, .. }) = ask.map(|a| &mut a.about)
+            && let Some(field) = fields.get_mut(at)
+        {
+            field.entered = entered;
+        }
+    }
+}
+
+/// The answer to a request, or `None` if it comes later
+type Answer = Result<Option<Value>, Failure>;
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn signing_in() {
+        let methods = read_methods(&json!([
+            {"id": "a", "name": "Account", "description": "In the browser"},
+            {"id": "t", "name": "Terminal", "type": "terminal", "args": ["login"],
+             "env": {"MODE": "x"}},
+            {"id": "bad", "name": "Bad", "type": "terminal", "env": {"LD_PRELOAD": "/x"}},
+            {"name": "without an ID"},
+        ]));
+        let ids: Vec<_> = methods.iter().map(|m| m.id.as_str()).collect();
+        assert_eq!(ids, ["a", "t"]);
+        let terminal = (vec!["login".into()], vec![("MODE".into(), "x".into())]);
+        assert_eq!(methods[1].terminal, Some(terminal));
+    }
+
+    #[test]
+    fn abilities() {
+        let can = read_abilities(&json!({
+            "loadSession": true,
+            "promptCapabilities": {"image": false},
+            "sessionCapabilities": {"list": {}, "resume": null},
+        }));
+        assert!(can.loads && can.lists && !can.resumes && !can.pictures && !can.closes);
+    }
+}
