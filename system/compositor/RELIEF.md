@@ -60,6 +60,8 @@ With `mirror`, a bubble reflects what is up to 150 px away in all directions: wh
 is squeezed into the rim, and what is farther away gets more space towards the middle, along a hyperbola. That is
 the strongest at the rim and gone in the middle, where one looks right through it (Fresnel). It is light that is
 added, except that something bright, which has no room for more, takes on the color instead.
+A large one that is bright takes on colors as pastels, but only a part of how dark something is, as text next to
+a menu would look like dirt on its edge.
 Large ones show it sharper, and gray things as well. It is blurred by 2 px, and by 1 px
 if there is a `backdrop-blur`, which is only for what is behind.
 A bubble can have up to `mirror-200`, and `film-60` makes the film fainter, so that one sees more of what it reflects.
