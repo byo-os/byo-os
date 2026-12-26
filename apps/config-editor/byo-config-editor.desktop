@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Config Editor
+GenericName=Settings of all programs
+Comment=Shows and changes everything that programs keep in their settings
+Keywords=settings;registry;defaults;preferences;config;toml;
+Icon=preferences-other
+Exec=byo-config-editor %F
+Categories=Settings;System;
+StartupWMClass=org.byo.ConfigEditor
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

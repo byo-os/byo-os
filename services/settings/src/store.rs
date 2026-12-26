@@ -1,11 +1,11 @@
 //! The files that settings are in: one for each domain, with others below it that count if it
 //! doesn't have a key.
 
-use std::collections::HashMap;
+use std::collections::{BTreeSet, HashMap};
 use std::io;
 use std::path::{Path, PathBuf};
 
-use toml_edit::{Array, DocumentMut, Item, Value};
+use toml_edit::{Array, DocumentMut, Item, TableLike, Value};
 
 /// What counts if nobody, not even whoever made the system, has said anything else
 const BUILT_IN: [(&str, &str, &str); 5] = [
@@ -46,7 +46,7 @@ impl Setting {
                 });
                 Self::new("list", texts.collect::<Vec<_>>().join("\n"))
             }
-            other => Self::new("string", other.to_string().trim()),
+            other => Self::new("toml", other.to_string().trim()),
         })
     }
 
@@ -62,6 +62,7 @@ impl Setting {
                 let lines = text.split('\n').filter(|l| !l.is_empty());
                 Value::Array(lines.collect::<Array>())
             }
+            "toml" => text.parse().ok()?,
             _ => text.as_str().into(),
         })
     }
@@ -79,7 +80,7 @@ impl Setting {
 
 /// `None` for those that aren't one of ours. They become names of files.
 pub fn kind_of(name: &str) -> Option<&'static str> {
-    let mut kinds = ["string", "number", "bool", "list"].into_iter();
+    let mut kinds = ["string", "number", "bool", "list", "toml"].into_iter();
     kinds.find(|k| *k == name)
 }
 
@@ -88,11 +89,93 @@ fn is_name(name: &str) -> bool {
     name.starts_with(|c: char| c.is_ascii_alphanumeric()) && name.chars().all(is_good)
 }
 
+/// All that there is to know about a domain
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Domain {
+    /// What the person has chosen, as it is in the file, if there is one
+    pub own: Option<String>,
+    /// What counts without that: a line for each key
+    pub base: String,
+    /// Those in `base` that come from the domain `global`
+    pub global: Vec<String>,
+    /// What is wrong with the file. Then `own` is what it was before.
+    pub mistake: Option<String>,
+}
+
+/// What to do with a key, which can be in a table
+pub enum Edit {
+    Put(Value),
+    Remove,
+    /// It stays where it is.
+    Rename(String),
+}
+
+/// Put a value into a table. What is behind the old one in the line stays.
+fn put(table: &mut dyn TableLike, key: &str, mut value: Value) {
+    value.decor_mut().clear();
+    match table.get_mut(key).and_then(Item::as_value_mut) {
+        Some(old) => {
+            let decor = old.decor().clone();
+            *old = value;
+            *old.decor_mut() = decor;
+        }
+        None => drop(table.insert(key, Item::Value(value))),
+    }
+}
+
+/// Everything behind it has to be put there again, as a table can't change the name of a key.
+fn rename(table: &mut dyn TableLike, old: &str, new: &str) {
+    let names = table.iter().map(|(name, _)| name.to_owned());
+    let names: Vec<String> = names.skip_while(|n| n != old).collect();
+    for name in names {
+        // The comments before it
+        let decor = table.key(&name).map(|k| k.leaf_decor().clone());
+        let Some(item) = table.remove(&name) else {
+            continue;
+        };
+        let name = if name == old { new } else { &name };
+        table.insert(name, item);
+        if let Some((mut key, decor)) = table.key_mut(name).zip(decor) {
+            *key.leaf_decor_mut() = decor;
+        }
+    }
+}
+
+fn change(document: &mut DocumentMut, path: &[String], edit: Edit) -> Result<(), String> {
+    let (key, tables) = path.split_last().ok_or("there is no key")?;
+    let mut table: &mut dyn TableLike = document.as_table_mut();
+    for name in tables {
+        if !table.contains_key(name) {
+            if !matches!(edit, Edit::Put(_)) {
+                return Err(format!("there is no “{name}”"));
+            }
+            // Only a value can be in a table that is a value itself.
+            table.insert(name, Item::Value(Value::InlineTable(Default::default())));
+        }
+        let item = table.get_mut(name).and_then(Item::as_table_like_mut);
+        table = item.ok_or_else(|| format!("“{name}” isn't a table"))?;
+    }
+    match edit {
+        Edit::Put(value) => put(table, key, value),
+        _ if !table.contains_key(key) => return Err(format!("there is no “{key}”")),
+        Edit::Remove => drop(table.remove(key)),
+        Edit::Rename(new) if table.contains_key(&new) => {
+            return Err(format!("there is a “{new}” already"));
+        }
+        Edit::Rename(new) => rename(table, key, &new),
+    }
+    Ok(())
+}
+
 pub struct Store {
     /// That of the person is the first, and the only one that is written to.
     folders: Vec<PathBuf>,
     /// By folder and domain
     documents: HashMap<(usize, String), DocumentMut>,
+    /// What is wrong with files of the person
+    mistakes: HashMap<String, String>,
+    /// It is another one each time that something could be different.
+    version: u64,
 }
 
 impl Store {
@@ -100,6 +183,8 @@ impl Store {
         let mut store = Self {
             folders,
             documents: HashMap::new(),
+            mistakes: HashMap::new(),
+            version: 0,
         };
         store.read();
         store
@@ -119,13 +204,19 @@ impl Store {
         &self.folders
     }
 
-    fn file(&self, domain: &str) -> Option<PathBuf> {
+    pub fn version(&self) -> u64 {
+        self.version
+    }
+
+    pub fn file(&self, domain: &str) -> Option<PathBuf> {
         Some(self.folders.first()?.join(format!("{domain}.toml")))
     }
 
     /// Read all files again. Those that are broken stay as they were.
     pub fn read(&mut self) {
         let mut new = HashMap::new();
+        self.mistakes.clear();
+        self.version += 1;
         for (i, folder) in self.folders.iter().enumerate() {
             let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
             for path in entries.map(|e| e.path()) {
@@ -143,6 +234,9 @@ impl Store {
                     Ok(document) => drop(new.insert(key, document)),
                     Err(e) => {
                         tracing::warn!("{}: {e}", path.display());
+                        if i == 0 {
+                            self.mistakes.insert(name.to_owned(), e);
+                        }
                         let old = self.documents.remove(&key);
                         new.extend(old.map(|o| (key, o)));
                     }
@@ -184,11 +278,122 @@ impl Store {
 
     pub fn domains(&self) -> Vec<String> {
         let written = self.documents.keys().map(|(_, domain)| domain.clone());
+        let written = written.chain(self.mistakes.keys().cloned());
         let built_in = BUILT_IN.iter().map(|(domain, ..)| (*domain).to_owned());
         let mut all: Vec<_> = written.chain(built_in).collect();
         all.sort();
         all.dedup();
         all
+    }
+
+    /// Everything about one, for those who want to show or change all of it
+    pub fn domain(&self, domain: &str) -> Domain {
+        let document = |i: usize, domain: &str| self.documents.get(&(i, domain.to_owned()));
+        let own = document(0, domain);
+        // Those of the domain, and then those of `global`, as in `get`. The own file isn't among them.
+        let lower = (1..self.folders.len()).filter_map(|i| document(i, domain));
+        let global = (0..self.folders.len()).filter(|_| domain != GLOBAL);
+        let global = global.filter_map(|i| document(i, GLOBAL));
+        let mut base = DocumentMut::new();
+        let mut names = BTreeSet::new();
+        let layers = lower.map(|d| (d, false)).chain(global.map(|d| (d, true)));
+        for (document, is_global) in layers {
+            for (key, item) in document.iter() {
+                if base.contains_key(key) {
+                    continue;
+                }
+                let Ok(mut value) = item.clone().into_value() else {
+                    continue;
+                };
+                value.decor_mut().clear();
+                base.insert(key, Item::Value(value));
+                if is_global {
+                    names.insert(key.to_owned());
+                }
+            }
+        }
+        for (_, key, value) in BUILT_IN.iter().filter(|(d, ..)| *d == domain) {
+            let value = Setting::new(Setting::guess(value), *value).write();
+            if let Some(value) = value.filter(|_| !base.contains_key(key)) {
+                base.insert(key, Item::Value(value));
+            }
+        }
+        Domain {
+            own: own.map(ToString::to_string),
+            base: base.to_string(),
+            global: names.into_iter().collect(),
+            mistake: self.mistakes.get(domain).cloned(),
+        }
+    }
+
+    /// The text of a file that may be changed, and where it is
+    fn begin(&mut self, domain: &str) -> Result<(PathBuf, String), String> {
+        if !is_name(domain) {
+            return Err(format!("there can't be a domain “{domain}”"));
+        }
+        let file = self.file(domain).ok_or("there is no folder for settings")?;
+        // Someone may have changed it just now.
+        self.read();
+        if let Some(mistake) = self.mistakes.get(domain) {
+            return Err(format!("the file has a mistake in it: {mistake}"));
+        }
+        let document = self.documents.get(&(0, domain.to_owned()));
+        Ok((file, document.map(ToString::to_string).unwrap_or_default()))
+    }
+
+    /// Change a key, which can be in tables. Returns what was in the file, and what is in it now.
+    pub fn edit(
+        &mut self,
+        domain: &str,
+        path: &[String],
+        edit: Edit,
+    ) -> Result<(String, String), String> {
+        let first = path.first().map_or("", String::as_str);
+        let new = match &edit {
+            Edit::Rename(new) if path.len() == 1 => new.as_str(),
+            _ => first,
+        };
+        // Programs couldn't ask for others.
+        if let Some(name) = [first, new].into_iter().find(|n| !is_name(n)) {
+            return Err(format!("there can't be a “{name}” in “{domain}”"));
+        }
+        let (file, before) = self.begin(domain)?;
+        let id = (0, domain.to_owned());
+        let mut document = self.documents.get(&id).cloned().unwrap_or_default();
+        change(&mut document, path, edit)?;
+        let after = document.to_string();
+        write(&file, &after).map_err(|e| format!("can't write {}: {e}", file.display()))?;
+        self.documents.insert(id, document);
+        self.version += 1;
+        Ok((before, after))
+    }
+
+    /// Have another text in the file, or no file if there is none. With `was`, only if that is what
+    /// is in it.
+    pub fn replace(
+        &mut self,
+        domain: &str,
+        text: &str,
+        was: Option<&str>,
+    ) -> Result<(String, String), String> {
+        let (file, before) = self.begin(domain)?;
+        if was.is_some_and(|w| w != before) {
+            return Err("changed".into());
+        }
+        let document: DocumentMut = text.parse().map_err(|e| format!("{e}"))?;
+        let id = (0, domain.to_owned());
+        let done = match text.is_empty() {
+            true if !file.exists() => Ok(()),
+            true => std::fs::remove_file(&file),
+            false => write(&file, text),
+        };
+        done.map_err(|e| format!("can't write {}: {e}", file.display()))?;
+        match text.is_empty() {
+            true => drop(self.documents.remove(&id)),
+            false => drop(self.documents.insert(id, document)),
+        }
+        self.version += 1;
+        Ok((before, text.to_owned()))
     }
 
     /// Change one, or go back to what it is without the person's own with `None`.
@@ -204,20 +409,13 @@ impl Store {
             Some(new) => {
                 let wrong = || format!("“{}” isn't a {}", new.value, new.kind);
                 let value = new.write().ok_or_else(wrong)?;
-                match document.get_mut(key).and_then(Item::as_value_mut) {
-                    // What is behind it in the line stays.
-                    Some(old) => {
-                        let decor = old.decor().clone();
-                        *old = value;
-                        *old.decor_mut() = decor;
-                    }
-                    None => drop(document.insert(key, Item::Value(value))),
-                }
+                put(document.as_table_mut(), key, value);
             }
         }
         let text = document.to_string();
         write(&file, &text).map_err(|e| format!("can't write {}: {e}", file.display()))?;
         self.documents.insert(id, document);
+        self.version += 1;
         Ok(())
     }
 }
@@ -280,6 +478,77 @@ mod tests {
         assert!(store.set("../x", "a", None).is_err());
         let wrong = Setting::new("number", "many");
         assert!(store.set("dock", "size", Some(wrong)).is_err());
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn whole_domains() {
+        let folder = std::env::temp_dir().join(format!("byo-domains-{}", std::process::id()));
+        let folders = ["own", "system"].map(|f| folder.join(f));
+        folders
+            .iter()
+            .for_each(|f| std::fs::create_dir_all(f).unwrap());
+        let write = |folder: usize, name: &str, text: &str| {
+            std::fs::write(folders[folder].join(name), text).unwrap();
+        };
+        write(
+            1,
+            "dock.toml",
+            "size = 48 # pixels\n[edge]\nside = \"left\"\n",
+        );
+        write(0, "global.toml", "wheel = 3\nsize = 5\n");
+        let own = "# mine\nsize = 64 # large\n\n[edge]\n# far\ngap = 2 # px\nside = 'top'\n";
+        write(0, "dock.toml", own);
+        let mut store = Store::new(folders.to_vec());
+        let dock = store.domain("dock");
+        assert_eq!(dock.own.as_deref(), Some(own));
+        assert_eq!(
+            dock.base,
+            "size = 48\nedge = { side = \"left\" }\nwheel = 3\n"
+        );
+        assert_eq!(dock.global, ["wheel"]);
+        assert!(store.domain("keys").base.contains("style = \"mac\""));
+        assert_eq!(store.domain("keys").own, None);
+
+        let path = |text: &str| text.split('/').map(str::to_owned).collect::<Vec<_>>();
+        let value = |text: &str| Edit::Put(text.parse().unwrap());
+        let (before, after) = store.edit("dock", &path("edge/gap"), value("3")).unwrap();
+        assert_eq!(before, own);
+        assert_eq!(after, own.replace("gap = 2 #", "gap = 3 #"));
+        let rename = Edit::Rename("space".into());
+        let (_, after) = store.edit("dock", &path("edge/gap"), rename).unwrap();
+        assert_eq!(after, own.replace("gap = 2 #", "space = 3 #"));
+        let (_, after) = store
+            .edit("dock", &path("edge/side"), Edit::Remove)
+            .unwrap();
+        assert!(after.ends_with("space = 3 # px\n"), "{after}");
+        let date = value("2026-12-24");
+        let (_, after) = store.edit("dock", &path("more/when"), date).unwrap();
+        assert!(after.contains("more = { when = 2026-12-24 }"), "{after}");
+        assert_eq!(store.get("dock", "more").unwrap().kind, "toml");
+
+        for (wrong, edit) in [
+            ("size/a", value("1")),
+            ("none", Edit::Remove),
+            ("size", Edit::Rename("more".into())),
+            ("size", Edit::Rename("a b".into())),
+            ("a b", value("1")),
+        ] {
+            assert!(store.edit("dock", &path(wrong), edit).is_err(), "{wrong}");
+        }
+        assert!(store.replace("dock", "a = ", None).is_err());
+        assert!(store.replace("dock", own, Some("other")).is_err());
+        assert!(store.replace("../x", own, None).is_err());
+        let (before, _) = store.replace("dock", own, Some(&after)).unwrap();
+        assert_eq!(before, after);
+        store.replace("dock", "", None).unwrap();
+        assert!(!folders[0].join("dock.toml").exists());
+        assert_eq!(store.get("dock", "size").unwrap().value, "48");
+        // What is in a file with a mistake isn't lost.
+        write(0, "new.toml", "a = ");
+        assert!(store.edit("new", &path("b"), value("1")).is_err());
+        assert!(store.domain("new").mistake.is_some());
+        assert!(store.domains().contains(&"new".to_owned()));
         std::fs::remove_dir_all(folder).unwrap();
     }
 }

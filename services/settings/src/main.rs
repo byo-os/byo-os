@@ -4,7 +4,7 @@
 mod command;
 mod store;
 
-use std::collections::BTreeMap;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::PathBuf;
 use std::process::ExitCode;
@@ -15,7 +15,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::props::get;
 
-use store::{Setting, Store, kind_of};
+use store::{Domain, Edit, Setting, Store, kind_of};
 
 /// Domains that everyone sees as an object: its type, and what it is called
 const OBJECTS: [(&str, &str, &str); 2] = [
@@ -37,6 +37,13 @@ struct Wish {
     told: Option<Option<Setting>>,
 }
 
+/// A `settings-domain` object
+struct Listed {
+    id: String,
+    version: u64,
+    domain: Domain,
+}
+
 struct Settings {
     out: SharedOut,
     store: Store,
@@ -44,6 +51,12 @@ struct Settings {
     shown: [Vec<Prop>; OBJECTS.len()],
     wishes: BTreeMap<String, Wish>,
     changes: u64,
+    /// By their names
+    listed: BTreeMap<String, Listed>,
+    /// How many there were, for their IDs
+    count: u64,
+    /// The version of the store that these are from
+    listed_from: Option<u64>,
 }
 
 impl Wish {
@@ -68,6 +81,9 @@ impl Settings {
             shown: Default::default(),
             wishes: BTreeMap::new(),
             changes: 0,
+            listed: BTreeMap::new(),
+            count: 0,
+            listed_from: None,
         }
     }
 
@@ -79,7 +95,8 @@ impl Settings {
             for (_, kind, _) in OBJECTS {
                 em.handle(&format!("{kind}?set"))?;
             }
-            Ok(())
+            // Those who ask for whole domains ask this.
+            em.upsert("settings", "all", &[])
         });
     }
 
@@ -124,6 +141,88 @@ impl Settings {
             self.out.batch(|em| em.event("change", seq, id, &props));
             wish.told = Some(found);
         }
+        self.show_domains();
+    }
+
+    /// There is an object for each domain, which has another version if anything in it changes.
+    fn show_domains(&mut self) {
+        if self.listed_from == Some(self.store.version()) {
+            return;
+        }
+        self.listed_from = Some(self.store.version());
+        let names: BTreeSet<String> = self.store.domains().into_iter().collect();
+        self.listed.retain(|name, listed| {
+            let is_there = names.contains(name);
+            if !is_there {
+                self.out
+                    .batch(|em| em.destroy("settings-domain", &listed.id));
+            }
+            is_there
+        });
+        for name in names {
+            let domain = self.store.domain(&name);
+            let version = match self.listed.get(&name) {
+                Some(old) if old.domain == domain => continue,
+                Some(old) => old.version + 1,
+                None => 0,
+            };
+            let id = self.listed.get(&name).map(|l| l.id.clone());
+            let id = id.unwrap_or_else(|| {
+                self.count += 1;
+                format!("domain-{}", self.count)
+            });
+            let file = self.store.file(&name).unwrap_or_default();
+            let mut props = vec![
+                val("name", &*name),
+                val("version", version.to_string()),
+                val("path", file.to_string_lossy()),
+            ];
+            props.extend(domain.own.is_some().then(|| flag("own")));
+            props.extend(domain.mistake.as_ref().map(|m| val("mistake", &**m)));
+            self.out
+                .batch(|em| em.upsert("settings-domain", &id, &props));
+            let listed = Listed {
+                id,
+                version,
+                domain,
+            };
+            self.listed.insert(name, listed);
+        }
+    }
+
+    /// `?read` and `?edit` for whole domains, see `SETTINGS.md`
+    fn answer(&mut self, kind: &str, props: &[Prop]) -> Result<Vec<Prop>, String> {
+        let domain = get(props, "domain").ok_or("there is no domain")?;
+        if kind == "read" {
+            let found = self.store.domain(domain);
+            let mut answer = vec![
+                val("base", found.base),
+                val("global", found.global.join("\n")),
+            ];
+            answer.extend(found.own.map(|o| val("own", o)));
+            answer.extend(found.mistake.map(|m| val("mistake", m)));
+            return Ok(answer);
+        }
+        let (before, after) = match get(props, "key") {
+            None => {
+                let text = get(props, "text").ok_or("there is neither a key nor a text")?;
+                self.store.replace(domain, text, get(props, "was"))?
+            }
+            Some(key) => {
+                let path = toml_edit::Key::parse(key).map_err(|e| e.to_string())?;
+                let path: Vec<String> = path.iter().map(|k| k.get().to_owned()).collect();
+                let edit = match (get(props, "to"), get(props, "value")) {
+                    (Some(to), _) => Edit::Rename(to.to_owned()),
+                    (None, Some(value)) => {
+                        let value = value.parse::<toml_edit::Value>();
+                        Edit::Put(value.map_err(|e| e.to_string())?)
+                    }
+                    (None, None) => Edit::Remove,
+                };
+                self.store.edit(domain, &path, edit)?
+            }
+        };
+        Ok(vec![val("before", before), val("after", after)])
     }
 
     /// `.set theme value=light` for a `setting`
@@ -210,6 +309,17 @@ impl Settings {
                 }
                 Command::Destroy { kind, id } if kind == "setting" => {
                     self.wishes.remove(&*id);
+                }
+                Command::Request {
+                    kind, seq, props, ..
+                } => {
+                    let answer = match kind.as_str() {
+                        "read" | "edit" => self.answer(kind.as_str(), &props),
+                        _ => Err("unhandled".into()),
+                    };
+                    let answer = answer.unwrap_or_else(|e| vec![val("error", e)]);
+                    self.out
+                        .batch(|em| em.response(kind.as_str(), seq, &answer));
                 }
                 Command::Event { kind, seq, .. } => {
                     self.out.batch(|em| em.ack(kind.as_str(), seq, &[]));
@@ -333,6 +443,42 @@ mod tests {
         );
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn whole_domains() {
+        let folder = std::env::temp_dir().join(format!("byo-whole-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]));
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let out = send("+setting a:x domain=dock key=size");
+        assert!(
+            out.contains("+settings-domain domain-2 name=keys version=0"),
+            "{out}"
+        );
+        let out = send("?edit 0 settings:all domain=dock key=size value=\"64\"");
+        assert!(out.contains(".edit 0 before=\"\" after="), "{out}");
+        assert!(out.contains("a:x value=64 type=number"), "{out}");
+        assert!(out.contains("domain-3 name=dock version=0"), "{out}");
+        let out = send("?read 1 settings:all domain=dock");
+        assert!(out.contains("own=\"size = 64"), "{out}");
+        let out = send("?edit 2 settings:all domain=dock key='edge.\"a b\"' value='[1, 2]'");
+        assert!(out.contains("name=dock version=1"), "{out}");
+        let text = std::fs::read_to_string(folder.join("dock.toml")).unwrap();
+        assert_eq!(text, "size = 64\nedge = { \"a b\" = [1, 2] }\n");
+        let out = send("?edit 3 settings:all domain=dock key=size to=width");
+        assert!(out.contains("a:x unset"), "{out}");
+        let out = send("?edit 4 settings:all domain=dock text='a = 1' was=b");
+        assert!(out.contains(".edit 4 error=changed"), "{out}");
+        assert!(send("?edit 5 settings:all domain=dock key=a value='{'").contains("error="));
+        assert!(send("?other 6 settings:all").contains("error=unhandled"));
+        let out = send("?edit 7 settings:all domain=dock text=''");
+        assert!(out.contains("-settings-domain domain-3"), "{out}");
         std::fs::remove_dir_all(folder).unwrap();
     }
 }

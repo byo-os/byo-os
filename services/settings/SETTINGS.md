@@ -37,12 +37,13 @@ byo-settings read appearance                    # all of a domain
 byo-settings read appearance accent
 byo-settings write appearance color-scheme light
 byo-settings write notes recent -list a.txt b.txt
+byo-settings write notes window -toml '{ width = 400 }'
 byo-settings delete appearance accent           # as it was by default
 byo-settings domains
 ```
 
 The type of a value is that which it had before, or else `write` finds out what it looks like.
-`-string`, `-number`, `-bool` and `-list` say it. It works without BYO/OS running, too.
+`-string`, `-number`, `-bool` and `-list` say it, and `-toml` is for all else, such as tables and dates. It works without BYO/OS running, too.
 
 ## For programs
 
@@ -64,11 +65,44 @@ then each time that it changes:
 | `default` | What to say if nobody has chosen anything. It isn't written anywhere |
 
 `!change` has the `value`, and its `type`: `string`, `number`, `bool` or `list`, which has an
-entry in each line. With `unset`, there is no such setting, and `value` is the `default`, if any.
+entry in each line. It is `toml` for tables, dates and so on, which `value` has as they are written in a file. With `unset`, there is no such setting, and `value` is the `default`, if any.
 
 `.set` changes it. `type` is optional, as for the command. Whoever sends it isn't told about it
 again, but all others are. If it can't be written, or isn't of that type, `!change` says what it
 is instead.
+
+### Whole domains
+
+A program that shows or changes all that there is, such as `byo-config-editor`, asks the object
+`settings:all`. For each domain there is another one, whose `version` changes with everything in it:
+
+```
++settings settings:all
++settings-domain settings:domain-3 name=dock version=4 path="/home/ana/.config/byo-os/settings/dock.toml" own
+?read 0 settings:all domain=dock
+.read 0 own="size = 64\n" base="size = 48\nwheel = 3\n" global=wheel
+```
+
+- `own` is the text of the person's file, which there may not be yet. The flag `own` says so, too.
+- `base` is what counts without that, also in TOML. The keys in `global`, one per line, are only there because
+  they are in the domain `global`.
+- `mistake` says what is wrong with the file. `own` is what was in it before then, and it can't be changed.
+
+```
+?edit 0 settings:all domain=dock key=size value="64"
+?edit 1 settings:all domain=dock key="edge.gap" value="[1, 2]"
+?edit 2 settings:all domain=dock key=size to=width
+?edit 3 settings:all domain=dock key=width
+?edit 4 settings:all domain=dock text="size = 48\n" was="size = 64\n"
+.edit 4 before="size = 64\n" after="size = 48\n"
+```
+
+- `key` and `value` are as in a TOML file. So a dot goes into a table, and a key that has one itself is in quotes.
+- `to` gives the key another name, without the tables that it is in. With neither, it is removed.
+- `text` is for the whole file. If it is empty, there is no file any more. With `was`, it is only changed if
+  that is what was in it, and the `error` is `changed` otherwise. So one can undo something without losing what
+  others have done since.
+- If it doesn't work, there is an `error`, and nothing is different.
 
 ## What everyone needs
 

@@ -7,7 +7,8 @@ byo-settings                                    the daemon
 byo-settings domains                            all domains
 byo-settings read <domain> [<key>]              one value, or all of a domain
 byo-settings write <domain> <key> [-t] <value>  change one. -t is its type: -string, -number,
-                                                -bool or -list with any number of values
+                                                -bool, -list with any number of values, or
+                                                -toml for a table, a date and so on
 byo-settings delete <domain> <key>              have it as it is by default
 ";
 
@@ -64,6 +65,9 @@ mod tests {
         assert_eq!(run("read dock").unwrap(), "apps = a, b\nversion = 3\n");
         let text = std::fs::read_to_string(folder.join("dock.toml")).unwrap();
         assert!(text.contains("version = \"3\""), "{text}");
+        run("write dock edge -toml {gap=2}").unwrap();
+        assert_eq!(run("read dock edge").unwrap(), "{gap=2}\n");
+        assert!(run("write dock edge -toml {gap").is_err());
         run("delete dock apps").unwrap();
         assert!(run("read dock apps").is_err() && run("write dock").is_err());
         assert_eq!(run("domains").unwrap(), "appearance\ndock\nkeys\n");
