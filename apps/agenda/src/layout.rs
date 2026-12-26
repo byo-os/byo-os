@@ -1,76 +1,7 @@
 //! Where events are: next to each other in a week, and below each other in a month.
 
-use jiff::ToSpan;
-use jiff::civil::{Date, DateTime, Weekday};
-
-/// Something that happens, on the clock here
-#[derive(Debug, Clone, PartialEq)]
-pub struct Event {
-    pub id: String,
-    /// Which one it is, if it repeats
-    pub at: String,
-    pub calendar: String,
-    pub title: String,
-    pub place: String,
-    pub start: DateTime,
-    pub end: DateTime,
-    pub is_all_day: bool,
-}
-
-pub fn days_between(from: Date, to: Date) -> i32 {
-    (to - from).get_days()
-}
-
-pub fn plus(date: Date, days: i32) -> Date {
-    date.checked_add(days.days()).unwrap_or(date)
-}
-
-/// Minutes since the start of a day
-pub fn minutes(from: Date, time: DateTime) -> i32 {
-    let clock = time.time();
-    days_between(from, time.date()) * 1440
-        + i32::from(clock.hour()) * 60
-        + i32::from(clock.minute())
-}
-
-pub fn after(from: Date, minutes: i32) -> DateTime {
-    let start = from.to_datetime(jiff::civil::Time::MIN);
-    start
-        .checked_add(i64::from(minutes).minutes())
-        .unwrap_or(start)
-}
-
-impl Event {
-    /// The last day that it is on
-    pub fn last(&self) -> Date {
-        let is_midnight = self.end.time() == jiff::civil::Time::MIN && self.end > self.start;
-        match is_midnight {
-            true => plus(self.end.date(), -1),
-            false => self.end.date(),
-        }
-    }
-
-    /// It is with whole days, not at an hour.
-    pub fn is_bar(&self) -> bool {
-        self.is_all_day
-            || minutes(self.start.date(), self.end) - minutes(self.start.date(), self.start) >= 1440
-    }
-
-    /// Whether it is the same one, maybe at another time
-    pub fn is(&self, other: &Self) -> bool {
-        self.id == other.id && self.at == other.at
-    }
-}
-
-pub fn week_of(date: Date, first: Weekday) -> Date {
-    let back = i32::from(first.until(date.weekday()));
-    plus(date, -back)
-}
-
-/// The first day of six weeks with the whole month in them
-pub fn month_of(date: Date, first: Weekday) -> Date {
-    week_of(date.first_of_month(), first)
-}
+pub use byo_kit::dates::{Event, after, days_between, minutes, month_of, plus, week_of};
+use jiff::civil::Date;
 
 /// The rows of things that each go from one column to another, both with them
 pub fn lanes(items: &[(i32, i32)]) -> Vec<usize> {

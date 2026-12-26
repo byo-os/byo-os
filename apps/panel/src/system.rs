@@ -155,7 +155,7 @@ impl<W: std::io::Write> Panel<W> {
         self.ask(kind, "orchestrator:session", props);
     }
 
-    fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) {
+    pub fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) {
         let seq = self.requests;
         self.requests += 1;
         self.batch(|em| em.request(kind, seq, target, props));

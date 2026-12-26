@@ -138,3 +138,28 @@ fn search_and_calendars() {
     let out = t.send("!open 0 main url=\"byo-calendar:2027-03-01\"");
     assert!(out.contains("content=\"March 2027\""), "{out}");
 }
+
+#[test]
+fn new_events_are_in_the_calendar_used_last() {
+    let mut t = Test::new();
+    t.send("+calendar c:in-y label=Work color=\"#445566\" order=1");
+    let out = t.send("!press 0 do-new");
+    assert!(
+        out.contains("?put") && out.contains("calendar=in-x"),
+        "{out}"
+    );
+    t.send("!change 0 last value=in-y");
+    let out = t.send("!press 1 do-new");
+    assert!(out.contains("calendar=in-y"), "{out}");
+}
+
+#[test]
+fn no_view_takes_the_place_of_the_app() {
+    let (out, take) = test_out();
+    let mut agenda = Agenda::new(out, "2026-12-24T10:20".parse().unwrap());
+    agenda.open();
+    let out = take();
+    // Another type with the same ID would replace it, and it would be started again.
+    assert!(out.contains("+app main "), "{out}");
+    assert!(!out.contains("+view main "), "{out}");
+}

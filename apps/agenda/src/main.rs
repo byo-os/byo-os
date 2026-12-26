@@ -15,6 +15,7 @@ use std::time::Duration;
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::dates::{first_day, read_time};
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
@@ -108,6 +109,8 @@ struct Agenda {
     next: u64,
     /// The calendar whose name is being changed
     renaming: Option<String>,
+    /// The calendar for new events, if it is still there
+    last: String,
     /// The one with an open menu
     menu: Option<String>,
     /// Whether the hours have to go to the morning
@@ -121,13 +124,6 @@ struct Agenda {
 }
 
 /// `2026-12-24` or `2026-12-24T18:00`
-fn read_time(text: &str) -> Option<(DateTime, bool)> {
-    match text.contains('T') {
-        true => Some((text.parse().ok()?, false)),
-        false => Some((text.parse::<Date>().ok()?.to_datetime(Time::MIN), true)),
-    }
-}
-
 fn write_time(time: DateTime, is_all_day: bool) -> String {
     let format = if is_all_day {
         "%Y-%m-%d"
@@ -135,63 +131,6 @@ fn write_time(time: DateTime, is_all_day: bool) -> String {
         "%Y-%m-%dT%H:%M"
     };
     time.strftime(format).to_string()
-}
-
-/// The events in an answer
-fn read_events(props: &[Prop]) -> Vec<Event> {
-    if get(props, "count").is_none_or(|c| c == "0") {
-        return Vec::new();
-    }
-    let column = |name| {
-        get(props, name)
-            .unwrap_or_default()
-            .split('\n')
-            .map(str::to_owned)
-    };
-    let mut at = column("at");
-    let mut calendars = column("calendars");
-    let mut titles = column("titles");
-    let mut places = column("places");
-    let mut starts = column("starts");
-    let mut ends = column("ends");
-    let mut next = |id: String| {
-        let (at, calendar) = (at.next()?, calendars.next()?);
-        let (title, place) = (titles.next()?, places.next()?);
-        let (start, end) = (starts.next()?, ends.next()?);
-        let ((start, is_all_day), (end, _)) = (read_time(&start)?, read_time(&end)?);
-        Some(Event {
-            id,
-            at,
-            calendar,
-            title,
-            place,
-            start,
-            end,
-            is_all_day,
-        })
-    };
-    column("ids").map_while(&mut next).collect()
-}
-
-/// The day that weeks begin with, where someone is
-fn first_day() -> Weekday {
-    let names = ["LC_ALL", "LC_TIME", "LANG"];
-    let place = names
-        .iter()
-        .find_map(|n| std::env::var(n).ok().filter(|v| !v.is_empty()));
-    let place = place.unwrap_or_default();
-    let country = place
-        .split(['.', '@'])
-        .next()
-        .and_then(|p| p.split_once('_'));
-    match country.map(|c| c.1) {
-        Some(
-            "US" | "CA" | "MX" | "BR" | "CO" | "PE" | "VE" | "JP" | "KR" | "TW" | "HK" | "IN"
-            | "IL" | "ZA" | "PH" | "TH" | "SA" | "SG",
-        ) => Weekday::Sunday,
-        Some("EG" | "AE" | "IR" | "QA" | "KW") => Weekday::Saturday,
-        _ => Weekday::Monday,
-    }
 }
 
 impl Agenda {
@@ -204,7 +143,10 @@ impl Agenda {
                 val("key", "week-starts-on"),
                 val("default", "auto"),
             ];
-            em.upsert("setting", "first", &first)
+            em.upsert("setting", "first", &first)?;
+            // The calendar that was chosen last
+            let last = [val("domain", "calendar"), val("key", "last-used")];
+            em.upsert("setting", "last", &last)
         });
         Self {
             out,
@@ -229,6 +171,7 @@ impl Agenda {
             asked: HashMap::new(),
             next: 0,
             renaming: None,
+            last: String::new(),
             menu: None,
             is_new: true,
             bar: Parts::default(),
@@ -409,8 +352,10 @@ impl Agenda {
             val("end", write_time(end, is_all_day)),
         ];
         // Not in one that can't be seen
-        let mut all = self.calendars.iter();
-        let calendar = all.find(|c| !c.is_hidden && !c.is_read_only);
+        let all = self.calendars.iter();
+        let mut all = all.filter(|c| !c.is_hidden && !c.is_read_only);
+        let last = all.clone().find(|c| c.id == self.last);
+        let calendar = last.or_else(|| all.next());
         props.extend(calendar.map(|c| val("calendar", &*c.id)));
         if !is_all_day {
             props.push(val("remind", "10"));
@@ -592,14 +537,14 @@ impl Agenda {
         }
         match asked {
             Asked::Events => {
-                self.events = read_events(props);
+                self.events = Event::read_all(props);
                 if let Some(chosen) = &mut self.chosen
                     && let Some(new) = self.events.iter().find(|e| e.is(chosen))
                 {
                     *chosen = new.clone();
                 }
             }
-            Asked::Results => self.results = read_events(props),
+            Asked::Results => self.results = Event::read_all(props),
             Asked::Details => {
                 let text = |name: &str| get(props, name).unwrap_or_default().to_owned();
                 let times = read_time(&text("start")).zip(read_time(&text("end")));
@@ -685,6 +630,7 @@ impl Agenda {
             }
             ("main", "activate") => self.open(),
             ("main", _) => return false,
+            ("last", "change") => value.clone_into(&mut self.last),
             ("first", "change") => {
                 self.first = match value {
                     "monday" => Weekday::Monday,
@@ -1064,6 +1010,8 @@ impl Agenda {
             }
             "calendar" => {
                 self.scope = "all";
+                value.clone_into(&mut self.last);
+                self.page(|page| page.message("set", "last", &[val("value", value)]));
                 self.change(&event, &[val("calendar", value)]);
             }
             "remind" => self.change(&event, &[val("remind", value.replace("none", ""))]),

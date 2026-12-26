@@ -2331,6 +2331,7 @@ dependencies = [
  "base64 0.22.1",
  "byo",
  "image",
+ "jiff",
  "resvg",
  "tracing",
 ]

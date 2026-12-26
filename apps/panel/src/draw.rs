@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, controls, is, system, tasks, text};
+use crate::{Object, Panel, calendar, controls, is, system, tasks, text};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -139,7 +139,13 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         keeps: false,
         id: "time".into(),
         commands: format!(
-            "+view time class=\"px-2\" {{ +text clock content={} class=\"text-sm {}\" }}",
+            "+view time events=click class=\"flex items-center flex-none h-6 px-2 rounded {}\" {{
+                +text clock content={} class=\"text-sm {}\" }}",
+            if panel.calendar.is_open {
+                look.button
+            } else {
+                ""
+            },
             quote(&panel.time),
             look.text
         ),
@@ -165,6 +171,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     });
 
     let is_open = panel.is_list_open || panel.are_tasks_open || panel.controls.is_open;
+    let is_open = is_open || panel.calendar.is_open;
     let behind = Part {
         keeps: false,
         id: "behind".into(),
@@ -184,6 +191,10 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         .controls
         .is_open
         .then(|| controls::card(&panel.controls, &panel.tree, look));
+    let calendar = &panel.calendar;
+    let month = calendar
+        .is_open
+        .then(|| calendar::card(calendar, &panel.tree, look));
     let hint = controls::hint(&panel.controls, &panel.tree, look);
     vec![
         ("back-place", vec![back]),
@@ -192,7 +203,11 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         ("right", right),
         (
             "notes",
-            card.into_iter().chain(cards).chain(notes).collect(),
+            card.into_iter()
+                .chain(month)
+                .chain(cards)
+                .chain(notes)
+                .collect(),
         ),
         ("hints", hint.into_iter().collect()),
     ]

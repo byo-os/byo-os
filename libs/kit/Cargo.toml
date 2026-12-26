@@ -7,5 +7,6 @@ edition.workspace = true
 byo.workspace = true
 base64 = "0.22"
 image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
+jiff = "0.2"
 resvg = { version = "0.51", default-features = false }
 tracing.workspace = true

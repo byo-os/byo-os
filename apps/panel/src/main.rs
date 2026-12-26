@@ -2,6 +2,7 @@
 //! notifications below it. It is an ordinary client that observes the objects of
 //! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
 
+mod calendar;
 mod controls;
 mod draw;
 mod system;
@@ -28,7 +29,7 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 18] = [
+const OBSERVED: [&str; 20] = [
     "process",
     "application",
     "window-info",
@@ -47,6 +48,8 @@ const OBSERVED: [&str; 18] = [
     "battery",
     "backlight",
     "power-profile",
+    "calendars",
+    "calendar",
 ];
 
 type Object = ObjectState;
@@ -107,6 +110,7 @@ struct Panel<W: Write> {
     time: String,
     system: system::System,
     controls: controls::Controls,
+    calendar: calendar::Calendar,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -132,6 +136,7 @@ impl<W: Write> Panel<W> {
             time: String::new(),
             system: system::System::default(),
             controls: controls::Controls::default(),
+            calendar: calendar::Calendar::default(),
             is_colorful: false,
         }
     }
@@ -167,6 +172,12 @@ impl<W: Write> Panel<W> {
             }
             let logo = [Prop::val("key", "logo"), Prop::val("domain", "panel")];
             em.upsert("setting", "logo", &logo)?;
+            let first = [
+                Prop::val("domain", "calendar"),
+                Prop::val("key", "week-starts-on"),
+                Prop::val("default", "auto"),
+            ];
+            em.upsert("setting", "first-day", &first)?;
             em.raw(draw::FRAME.as_bytes())
         });
         for (i, logo) in draw::LOGOS.iter().enumerate() {
@@ -233,6 +244,9 @@ impl<W: Write> Panel<W> {
                     let name = prop(&props, "name").unwrap_or_default();
                     self.choose_system(name, prop(&props, "seat"));
                 }
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "events" => self.calendar.answer(seq, &props),
                 Command::Response { props, .. } => {
                     if let Some(error) = prop(&props, "error") {
                         tracing::warn!("the orchestrator says {error}");
@@ -250,6 +264,13 @@ impl<W: Write> Panel<W> {
             }
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
+        let is_calendars = |c: &Command| {
+            matches!(c, Command::Upsert { kind, .. } | Command::Patch { kind, .. }
+                if kind == "calendars" || kind == "calendar")
+        };
+        if self.calendar.is_open && objects.iter().any(is_calendars) {
+            self.ask_events();
+        }
         for command in &objects {
             if let Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } = command
                 && kind == "task"
@@ -311,6 +332,10 @@ impl<W: Write> Panel<W> {
             self.is_list_open = false;
             self.are_tasks_open = false;
             self.controls.is_open = false;
+            self.calendar.is_open = false;
+            return;
+        }
+        if self.calendar_event(kind, view, seat) {
             return;
         }
         if self.control_event(kind, view, props, now) {
@@ -344,6 +369,10 @@ impl<W: Write> Panel<W> {
                 self.is_colorful = prop(props, "value") == Some("color");
                 return;
             }
+            ("change", "first-day") => {
+                let value = prop(props, "value").unwrap_or_default();
+                return self.calendar.set_first(value);
+            }
             ("close", "menu") => return self.close_menu(seat),
             ("activate", "ask" | "force") => {
                 let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
@@ -366,6 +395,7 @@ impl<W: Write> Panel<W> {
                 "bell" => {
                     self.is_list_open = !self.is_list_open;
                     self.controls.is_open = false;
+                    self.calendar.is_open = false;
                     self.are_tasks_open = false;
                     // They have been seen now.
                     self.popups.clear();
@@ -374,6 +404,7 @@ impl<W: Write> Panel<W> {
                 "tasks" => {
                     self.are_tasks_open = !self.are_tasks_open;
                     self.controls.is_open = false;
+                    self.calendar.is_open = false;
                     self.is_list_open = false;
                     self.popups.retain(|id, _| !self.paces.contains_key(id));
                     return;
@@ -470,6 +501,40 @@ impl<W: Write> Panel<W> {
         }
     }
 
+    fn ask_events(&mut self) {
+        let props = self.calendar.ask(self.requests);
+        self.ask("events", "calendar:all", &props);
+    }
+
+    /// The clock, and what it opens. Returns whether it was about that.
+    fn calendar_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
+        let is_press = matches!(kind, "click" | "press");
+        if view == "time" && is_press {
+            self.is_list_open = false;
+            self.are_tasks_open = false;
+            self.controls.is_open = false;
+            if self.calendar.is_open {
+                self.calendar.is_open = false;
+            } else {
+                self.calendar.open();
+                self.ask_events();
+            }
+            return true;
+        }
+        if !view.starts_with("cal-") {
+            return false;
+        }
+        if is_press && (view == "cal-app" || view.starts_with("cal-row-")) {
+            let mut props = vec![Prop::val("url", self.calendar.link(view))];
+            props.extend(seat.map(|seat| Prop::val("seat", seat)));
+            self.calendar.is_open = false;
+            self.ask("open", "apps:opener", &props);
+        } else if is_press && self.calendar.turn(view) {
+            self.ask_events();
+        }
+        true
+    }
+
     /// Volume, networks and so on. Returns whether it was about that.
     fn control_event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
         let seat = prop(props, "seat").map(str::to_owned);
@@ -488,6 +553,7 @@ impl<W: Write> Panel<W> {
             match kind {
                 "click" => {
                     self.controls.is_open = !self.controls.is_open;
+                    self.calendar.is_open = false;
                     self.is_list_open = false;
                     self.are_tasks_open = false;
                     Vec::new()
@@ -708,6 +774,7 @@ fn main() {
     std::thread::spawn(move || read(sender));
     loop {
         let time = jiff::Zoned::now();
+        panel.calendar.now = time.datetime();
         panel.time = time.strftime("%a %-d %b  %H:%M").to_string();
         panel.expire(Instant::now());
         panel.draw();

@@ -3,6 +3,7 @@
 
 pub mod apps;
 pub mod bar;
+pub mod dates;
 pub mod find;
 pub mod folders;
 pub mod icons;

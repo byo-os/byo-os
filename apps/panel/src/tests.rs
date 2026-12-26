@@ -363,3 +363,49 @@ fn volume_and_networks() {
     let out = feed(&mut panel, "!pointerdown 0 behind", at(1900));
     assert!(out.contains("-view ctl"), "{out}");
 }
+
+#[test]
+fn the_clock_opens_a_calendar() {
+    let (mut panel, now) = (panel(), Instant::now());
+    panel.calendar.now = "2026-12-24T12:00".parse().unwrap();
+    feed(&mut panel, "!change 0 first-day value=monday", now);
+    let out = feed(&mut panel, "!click 0 time", now);
+    assert!(
+        out.contains("?events 0 calendar:all from=2026-11-30 to=2027-01-11"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+view cal ") && out.contains("No events"),
+        "{out}"
+    );
+    let events =
+        ".events 0 count=3 ids=\"a\\nb\\nc\" at=\"\\n\\n\" calendars=\"in-w\\nin-w\\nin-w\"
+        titles=\"Over\\nDinner\\nTrip\" places=\"\\n\\n\"
+        starts=\"2026-12-24T09:00\\n2026-12-24T18:00\\n2026-12-25\"
+        ends=\"2026-12-24T10:00\\n2026-12-24T21:00\\n2026-12-27\"
+        +calendar calendar:in-w color='#123456'";
+    let out = feed(&mut panel, events, now);
+    assert!(
+        out.contains("content=Dinner") && !out.contains("content=Over"),
+        "{out}"
+    );
+    assert!(
+        out.contains("content=Tomorrow") && out.contains("\"#123456\""),
+        "{out}"
+    );
+    // Other days only have their own.
+    let out = feed(&mut panel, "!click 1 cal-day-26", now);
+    assert!(
+        out.contains("content=\"Saturday, 26 December\"") && !out.contains("content=Dinner"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!press 0 cal-next", now);
+    assert!(out.contains("from=2026-12-28"), "{out}");
+    assert!(out.contains("content=\"January 2027\""), "{out}");
+    let out = feed(&mut panel, "!press 1 cal-app", now);
+    assert!(
+        out.contains("?open") && out.contains("byo-calendar:2027-01-01"),
+        "{out}"
+    );
+    assert!(out.contains("-view cal"), "{out}");
+}

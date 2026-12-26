@@ -91,7 +91,7 @@ pub fn window(page: &mut Page) {
         let props = [val("class", class), val("events", "keydown,resize"), flag("focusable")];
         page.put_with("view", "body", &props, |page| {
             page.view("side", "hidden", |_| ());
-            page.view("main", "flex-1 min-w-0 h-full flex-col", |page| {
+            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
                 let class = "w-full h-safe-top-or-13 shrink-0 flex-row items-center gap-2 px-safe-top-or-3 \
                              border-b border-line-faint";
                 page.view("bar-top", class, |_| ());
@@ -130,7 +130,7 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     } else {
         "0 inherit inherit inherit"
     };
-    page.patch("view", "main", &[val("safe-corners", corners)]);
+    page.patch("view", "right", &[val("safe-corners", corners)]);
     let side = side_parts(agenda);
     agenda.side.update("side", side, page);
     let is_month = agenda.mode == Mode::Month;
@@ -392,7 +392,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
     };
     let wide = [val("class", "w-full shrink-0")];
     let flexible = [val("class", "flex-1 min-w-0"), val("spelling", "off")];
-    let short = [val("class", "w-[60px] shrink-0"), val("spelling", "off")];
+    let short = [val("class", "w-[66px] shrink-0"), val("spelling", "off")];
     Part::new("view", "event", |id, page| {
         let class = "w-full flex-1 min-h-0 overflow-y-scroll flex flex-col px-3 pt-1 pb-3 gap-2";
         page.view(id, class, |page| {
@@ -669,6 +669,11 @@ fn draw_event(
             val("background-color", color),
         ];
         page.put("view", &format!("{id}-edge"), &edge);
+        // Dots would be all that one sees in one that is narrow.
+        let (inset, cut) = match shown.width < 72.0 {
+            true => ("px-1", "whitespace-nowrap"),
+            false => ("px-1.5", "truncate max-w-full"),
+        };
         let class = if shown.height < 30.0 {
             "flex-row items-center gap-1.5"
         } else {
@@ -676,13 +681,16 @@ fn draw_event(
         };
         page.view(
             &format!("{id}-in"),
-            &format!("flex flex-1 min-w-0 px-1.5 {class}"),
+            &format!("flex flex-1 min-w-0 overflow-clip {inset} {class}"),
             |page| {
                 page.text(
                     &format!("{id}-t"),
                     title,
-                    &format!("text-xs font-semibold truncate max-w-full {text}"),
+                    &format!("text-xs font-semibold {cut} {text}"),
                 );
+                if shown.height < 30.0 && shown.width < 130.0 {
+                    return;
+                }
                 let about = match event.place.as_str() {
                     "" => format!("{time} – {}", event.end.strftime("%H:%M")),
                     place => format!("{time}  ·  {place}"),
@@ -690,7 +698,7 @@ fn draw_event(
                 page.text(
                     &format!("{id}-h"),
                     &about,
-                    &format!("text-xs truncate max-w-full {faint}"),
+                    &format!("text-xs {cut} {faint}"),
                 );
             },
         );
