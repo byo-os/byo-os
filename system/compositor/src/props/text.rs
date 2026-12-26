@@ -31,6 +31,12 @@ pub struct TextProps {
     pub lang: Option<String>,
     /// Something dark behind it, 1 px lower, for text on pictures
     pub text_shadow: Option<bool>,
+    pub underline: Option<bool>,
+    pub line_through: Option<bool>,
+    /// Parts in other styles, such as `0-5 font-bold, 7-9 text-accent`, in characters
+    pub spans: Option<String>,
+    /// What is drawn behind or over it, such as `3 bg-fg, 5-9 bg-selected`
+    pub marks: Option<String>,
     /// CSS-like event subscription string (e.g. `"click, pointerdown verbose"`).
     pub events: Option<String>,
     /// CSS pointer-events behavior (`auto` or `none`).

@@ -692,6 +692,11 @@ the layout, and is drawn on its own to be composited with effects such as
 `opacity` and `backdrop-blur`. See
 [`system/compositor/LAYERS.md`](system/compositor/LAYERS.md).
 
+### Text
+
+A `text` can have parts in other styles with `spans="0-5 font-bold"`, and carets, selections and so on with
+`marks="3 bg-fg, 0-2 bg-selected"`. See [`system/compositor/TEXT.md`](system/compositor/TEXT.md).
+
 ### Buffers
 
 A program that draws by itself shares memory in a `buffer`, which any view can show with

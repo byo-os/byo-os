@@ -7,25 +7,21 @@ use bevy::prelude::*;
 use bevy::text::ComputedTextBlock;
 use bevy::ui::{UiGlobalTransform, UiSystems};
 use bevy::window::PrimaryWindow;
-use parley::Cursor;
 
 use crate::components::ByoWindow;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
+use crate::props::text::TextProps;
 use crate::render::layer::LayerRender;
 use crate::resize::compute_dimensions;
-use crate::tree::ByoNode;
+use crate::text::caret_in_window;
 
 pub struct MeasurePlugin;
 
 impl Plugin for MeasurePlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<MeasureRequest>()
-            .add_message::<TextHitRequest>()
-            .add_systems(
-                PostUpdate,
-                (respond_to_measures, respond_to_text_hits).after(UiSystems::PostLayout),
-            );
+            .add_systems(PostUpdate, respond_to_measures.after(UiSystems::PostLayout));
     }
 }
 
@@ -34,6 +30,8 @@ impl Plugin for MeasurePlugin {
 pub struct MeasureRequest {
     pub target: String,
     pub seq: u64,
+    /// Not about all of a text, but the caret before this character
+    pub index: Option<usize>,
 }
 
 /// PostUpdate system: responds to buffered `?measure` requests with
@@ -47,9 +45,35 @@ fn respond_to_measures(
     layers: Query<&LayerRender>,
     windows: Query<&Window, With<PrimaryWindow>>,
     parts: Query<&ByoWindow>,
+    texts: Query<(
+        &TextProps,
+        &ComputedTextBlock,
+        &ComputedNode,
+        &UiGlobalTransform,
+    )>,
     emitter: Res<StdoutEmitter>,
 ) {
     for req in requests.read() {
+        if let Some(index) = req.index {
+            let text = id_map
+                .get_entity(&req.target)
+                .and_then(|e| texts.get(e).ok());
+            let caret = text.map(|(props, block, node, transform)| {
+                let content = props.content.as_deref().unwrap_or_default();
+                let rect = caret_in_window(content, block, node, transform, index);
+                let scale = node.inverse_scale_factor;
+                [rect.width(), rect.height(), rect.min.x, rect.min.y]
+                    .map(|v| format!("{:.1}", v * scale))
+            });
+            let seq = req.seq;
+            emitter.frame(|em| match &caret {
+                Some([w, h, x, y]) => byo::byo_write!(em,
+                    .measure {seq} width={w.as_str()} height={h.as_str()} x={x.as_str()} y={y.as_str()}
+                ),
+                None => byo::byo_write!(em, .measure {seq} error="not-found"),
+            });
+            continue;
+        }
         // Whoever asks waits for an answer, even if there is nothing to say.
         let size = id_map.get_entity(&req.target).and_then(|entity| {
             if let Ok(layer) = layers.get(entity) {
@@ -86,62 +110,6 @@ fn respond_to_measures(
                 .measure {seq} width={w} height={h} content-width={cw} content-height={ch}
                     if let Some([x, y]) = &origin { x={x.as_str()} y={y.as_str()} }
             )
-        });
-    }
-}
-
-/// A buffered `?text-hit` request: where in the text of an object is this point?
-#[derive(Message)]
-pub struct TextHitRequest {
-    pub target: String,
-    pub seq: u64,
-    /// In logical pixels, relative to the window, like `client-x` in events.
-    pub point: Vec2,
-}
-
-/// Answer with the text in the target that is closest to the point, and the number
-/// of characters before it. Clicks next to a line or behind its end count, too.
-fn respond_to_text_hits(
-    mut requests: MessageReader<TextHitRequest>,
-    id_map: Res<IdMap>,
-    objects: Query<&ByoNode>,
-    texts: Query<(&Text, &ComputedTextBlock, &ComputedNode, &UiGlobalTransform)>,
-    emitter: Res<StdoutEmitter>,
-) {
-    for request in requests.read() {
-        let mut closest: Option<(f32, &str, usize)> = None;
-        let mut stack: Vec<Entity> = id_map.get_entity(&request.target).into_iter().collect();
-        while let Some(entity) = stack.pop() {
-            let Ok(object) = objects.get(entity) else {
-                continue;
-            };
-            stack.extend(&object.children);
-            let Ok((text, block, node, transform)) = texts.get(entity) else {
-                continue;
-            };
-            let Some(id) = object.id.as_deref() else {
-                continue;
-            };
-            let point = request.point / node.inverse_scale_factor;
-            let point = transform.inverse().transform_point2(point);
-            let half = node.size() / 2.0;
-            let distance = (point.abs() - half).max(Vec2::ZERO);
-            // Lines matter more than how far away it is in one.
-            let distance = distance.y * 1e4 + distance.x;
-            if closest.is_some_and(|(d, ..)| d <= distance) {
-                continue;
-            }
-            let point = point + half - node.content_inset().min_inset;
-            let cursor = Cursor::from_point(block.buffer(), point.x, point.y);
-            let before = text.get(..cursor.index()).unwrap_or(text);
-            closest = Some((distance, id, before.chars().count()));
-        }
-        let seq = request.seq;
-        emitter.frame(|em| match closest {
-            Some((_, id, index)) => {
-                byo::byo_write!(em, .text-hit {seq} target={id} index={index.to_string()})
-            }
-            None => byo::byo_write!(em, .text-hit {seq} error="not-found"),
         });
     }
 }

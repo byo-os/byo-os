@@ -30,6 +30,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
+use crate::text::Marks;
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
 use crate::tree::ByoNode;
@@ -730,7 +731,58 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
     if props.font_stretch.is_some() {
         r.font_stretch = props.font_stretch.clone();
     }
+    r.underline = props.underline.or(r.underline);
+    r.line_through = props.line_through.or(r.line_through);
     r
+}
+
+/// A part of a text that has another style than its beginning
+#[derive(Component)]
+pub struct SpanPart;
+
+/// Font, color and line height of a text with these props
+fn text_style(
+    resolved: &TextProps,
+    content: &str,
+    lang: Option<&str>,
+    font_store: &mut FontStore,
+    asset_server: &AssetServer,
+) -> (TextFont, TextColor, LineHeight) {
+    let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme::current().text_scale;
+    let style = resolved.font_style.as_ref();
+    let query = FontQuery {
+        weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
+        style: style.map_or(FontStyleRequest::Normal, |s| s.0),
+        stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
+    };
+    let usual = &font_store.default_text_family;
+    let families = font_store.families(resolved.font_family.as_deref(), usual);
+    let font = TextFont {
+        font: font_store.font_source(&families, &query, content, lang, asset_server),
+        font_size: FontSize::Px(usable_font_size(size)),
+        font_variations: optical_size(size),
+        weight: bevy::text::FontWeight(query.weight),
+        ..default()
+    };
+    let color = resolved.color.as_ref();
+    let color = color.map_or(TextColor::default(), |c| TextColor(c.0));
+    let line_height = match resolved.line_height {
+        Some(factor) => LineHeight::RelativeToFont(factor.clamp(0.1, 100.0)),
+        None => LineHeight::default(),
+    };
+    (font, color, line_height)
+}
+
+/// Lines below and through text
+fn decorate(resolved: &TextProps, mut entity: EntityCommands) {
+    match resolved.underline {
+        Some(true) => entity.insert(Underline),
+        _ => entity.remove::<Underline>(),
+    };
+    match resolved.line_through {
+        Some(true) => entity.insert(Strikethrough),
+        _ => entity.remove::<Strikethrough>(),
+    };
 }
 
 /// Reconcile `TextProps` changes onto Bevy `Text` + `TextFont` + `TextColor`.
@@ -745,14 +797,28 @@ pub fn reconcile_text(
             &mut TextColor,
             &mut TextLayout,
             &mut LineHeight,
+            Option<&Children>,
+            Option<&Marks>,
         ),
         Changed<TextProps>,
     >,
+    spans: Query<(), With<SpanPart>>,
     mut font_store: ResMut<FontStore>,
     asset_server: Res<AssetServer>,
     mut commands: Commands,
 ) {
-    for (entity, props, mut text, mut font, mut color, mut layout, mut line_height) in &mut query {
+    for (
+        entity,
+        props,
+        mut text,
+        mut font,
+        mut color,
+        mut layout,
+        mut line_height,
+        children,
+        marks,
+    ) in &mut query
+    {
         let resolved = resolve_text_props(props);
         let shadow = bevy::ui::widget::TextShadow {
             offset: Vec2::new(0.0, 1.0),
@@ -766,16 +832,6 @@ pub fn reconcile_text(
                     .remove::<bevy::ui::widget::TextShadow>(),
             ),
         }
-
-        let content = resolved.content.unwrap_or_default();
-        if text.0 != content {
-            text.0 = content;
-        }
-        let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme::current().text_scale;
-        font.font_size = FontSize::Px(usable_font_size(size));
-        *color = resolved
-            .color
-            .map_or(TextColor::default(), |c| TextColor(c.0));
         layout.justify = resolved
             .text_align
             .as_ref()
@@ -784,24 +840,43 @@ pub fn reconcile_text(
             .white_space
             .as_ref()
             .map_or(LineBreak::default(), |w| w.to_bevy());
-        *line_height = match resolved.line_height {
-            Some(factor) => LineHeight::RelativeToFont(factor.clamp(0.1, 100.0)),
-            None => LineHeight::default(),
-        };
 
-        // Resolve font family + weight + style + stretch
-        let style = resolved.font_style.as_ref();
-        let query = FontQuery {
-            weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
-            style: style.map_or(FontStyleRequest::Normal, |s| s.0),
-            stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
-        };
-        let default = &font_store.default_text_family;
-        let families = font_store.families(resolved.font_family.as_deref(), default);
+        let new = Marks::new(props.marks.as_deref().unwrap_or_default(), props.widths);
+        if marks.map_or(new != Marks::default(), |old| *old != new) {
+            commands.entity(entity).insert(new);
+        }
+
+        for child in children.into_iter().flatten() {
+            if spans.contains(*child) {
+                commands.entity(*child).despawn();
+            }
+        }
+        let content = resolved.content.as_deref().unwrap_or_default();
         let lang = props.lang.as_deref();
-        font.font = font_store.font_source(&families, &query, &text.0, lang, &asset_server);
-        font.font_variations = optical_size(size);
-        font.weight = bevy::text::FontWeight(query.weight);
+        let class = props.class.as_deref().unwrap_or_default();
+        let parts = crate::text::split(content, props.spans.as_deref().unwrap_or_default());
+        for (i, (range, classes)) in parts.into_iter().enumerate() {
+            let part = &content[range];
+            let resolved = match classes.is_empty() {
+                true => resolved.clone(),
+                false => resolve_text_props(&TextProps {
+                    class: Some(format!("{class} {classes}")),
+                    ..props.clone()
+                }),
+            };
+            let style = text_style(&resolved, part, lang, &mut font_store, &asset_server);
+            if i == 0 {
+                if text.0 != part {
+                    part.clone_into(&mut text.0);
+                }
+                (*font, *color, *line_height) = style;
+                decorate(&resolved, commands.entity(entity));
+            } else {
+                let span = (SpanPart, TextSpan::new(part), style, ChildOf(entity));
+                let span = commands.spawn(span).id();
+                decorate(&resolved, commands.entity(span));
+            }
+        }
     }
 }
 

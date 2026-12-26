@@ -19,8 +19,8 @@ use crate::events::shortcut::ShortcutProps;
 use crate::frame::FrameRequests;
 use crate::id_map::IdMap;
 use crate::idle::{Idle, Wish};
-use crate::io::ByoBatch;
-use crate::measure::{MeasureRequest, TextHitRequest};
+use crate::io::{ByoBatch, StdoutEmitter};
+use crate::measure::MeasureRequest;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
 use crate::props::tty::TtyProps;
@@ -32,6 +32,7 @@ use crate::screenshot::{ScreenshotRequest, ScreenshotRequests};
 use crate::scroll_message::{Reveal, ScrollMessage};
 use crate::style::tailwind::class_order;
 use crate::style::theme::{AppearanceProps, Made};
+use crate::text::TextRequest;
 use crate::transition::state::ActiveTransitions;
 use crate::tree::{self, ByoNode};
 use crate::tty::TtyState;
@@ -155,12 +156,16 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             }
 
             byo::Command::Request {
-                kind, seq, targets, ..
+                kind,
+                seq,
+                targets,
+                props,
             } if kind.as_str() == "measure" => {
                 if let Some(target) = targets.first() {
                     world.write_message(MeasureRequest {
                         target: target.as_ref().to_string(),
                         seq: *seq,
+                        index: prop_f32(props, "index").map(|i| i as usize),
                     });
                 }
             }
@@ -230,11 +235,26 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             } if kind.as_str() == "text-hit" => {
                 if let Some(target) = targets.first() {
                     let point = |name| prop_f32(props, name).unwrap_or(0.0);
-                    world.write_message(TextHitRequest {
+                    world.write_message(TextRequest::Hit {
                         target: target.to_string(),
                         seq: *seq,
                         point: Vec2::new(point("client-x"), point("client-y")),
                     });
+                }
+            }
+
+            byo::Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } if kind.as_str() == "text-move" => {
+                let target = targets.first().map(ToString::to_string).unwrap_or_default();
+                match TextRequest::new_move(*seq, target, props) {
+                    Some(request) => drop(world.write_message(request)),
+                    None => world
+                        .resource::<StdoutEmitter>()
+                        .frame(|em| byo::byo_write!(em, .text-move {*seq} error="invalid")),
                 }
             }
 
@@ -348,9 +368,13 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
             byo::Command::Message {
                 kind: MessageKind::Reveal,
                 target,
+                props,
                 ..
             } => {
-                world.write_message(Reveal(target.to_string()));
+                world.write_message(Reveal(
+                    target.to_string(),
+                    prop_f32(props, "index").map(|i| i as usize),
+                ));
             }
 
             byo::Command::Message {

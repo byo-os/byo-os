@@ -60,7 +60,11 @@ impl Plugin for ByoPlugin {
                 PreUpdate,
                 io::process_stdin_events.before(commands::process_commands),
             )
-            .add_plugins((measure::MeasurePlugin, terminal::TerminalPlugin))
+            .add_plugins((
+                measure::MeasurePlugin,
+                crate::text::MarksPlugin,
+                terminal::TerminalPlugin,
+            ))
             .add_plugins(GroupPlugin)
             .add_plugins(crate::frame::FramePlugin)
             .add_plugins(crate::idle::IdlePlugin)

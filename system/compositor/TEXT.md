@@ -1,0 +1,53 @@
+# Text
+
+A `text` has its words in `content`, and looks as `class` says. It can wrap into several lines, unless it has
+`whitespace-nowrap`. All positions in it are numbers of characters, as people who write programs count them
+(Unicode code points).
+
+## Parts in other styles
+
+```
++text t content="Not everything is bold" spans="18-22 font-bold, 4-14 italic text-accent"
+```
+
+`spans` are ranges, without the end, with more classes for them. Where they overlap, all of them count. Weights,
+families, sizes and colors of text work, `italic`, `underline` and `line-through`.
+
+## Marks
+
+What is drawn behind or over text without changing where anything is:
+
+```
++text t content="Hello wrold" marks="3 bg-fg, 0-2 bg-selected, 6-11 border-b-2 border-dotted border-danger"
+```
+
+- A range gets a background, with `bg-…` and `rounded-…`, behind the text, and a line below, with `border-b-…`
+  and `border-…`. With `border-dotted`, it is made of dots, as below words that may be wrong. In text with several lines,
+  each has its part.
+- A single number is a place between characters, such as a caret: `3 w-[1px] bg-fg`. It is 2 px wide otherwise.
+
+## Asking where something is
+
+These wait for the layout, so they are right even if the text has changed in the same batch.
+
+| | |
+|---|---|
+| `?text-hit 0 view client-x=… client-y=…` | Which text in that object, and which character, is closest to a point: `target` and `index` |
+| `?text-move 0 view text=id index=5 by=line to=forward` | Where the caret would be after moving, see below |
+| `?measure 0 text index=5` | The place and size of a caret before that character, in the window |
+| `.reveal text index=5` | Scroll until that can be seen |
+
+`?text-move` is for up and down, as only the compositor knows where lines wrap. `by` is `line`, `page` (what fits
+into the view) or `edge`, for the start or end of a line. `to` is `forward` or `backward`, and there can be a
+`count`. It goes from one text in the view to the next, in the order that they are in:
+
+```
+.text-move 0 target=id index=12 x=84.5
+```
+
+Give it that `x` the next time, so that the caret stays in its column when it goes through short lines. With the flag
+`end`, there was nothing further.
+
+Text with the class `select-none`, such as numbers of lines, is left out of all this.
+
+What people type into is a `text-field`, see [`INPUT.md`](INPUT.md#text-fields).

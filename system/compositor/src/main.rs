@@ -22,6 +22,7 @@ mod style;
 mod terminal;
 #[cfg(test)]
 mod tests;
+mod text;
 mod transition;
 mod tree;
 mod tty;

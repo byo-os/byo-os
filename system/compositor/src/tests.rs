@@ -126,6 +126,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
         .add_message::<RequestRedraw>()
         .add_plugins((
             measure::MeasurePlugin,
+            text::MarksPlugin,
             terminal::TerminalPlugin,
             frame::FramePlugin,
             idle::IdlePlugin,
@@ -1753,6 +1754,99 @@ fn text_hit_finds_the_character_in_the_closest_line() {
         assert!(answer.contains(expected), "{x} {y}: {answer}");
     }
     assert!(hit(&mut app, "a:x", 0.0, 0.0).contains("error="));
+}
+
+/// The value of a prop in what was written
+fn value(out: &str, name: &str) -> f32 {
+    let rest = out
+        .split(&format!(" {name}="))
+        .nth(1)
+        .unwrap_or_else(|| panic!("no {name}: {out}"));
+    let end = rest.find([' ', '\n', '\x1b']).unwrap_or(rest.len());
+    rest[..end].parse().unwrap()
+}
+
+#[test]
+fn moving_in_text() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=120 height=200 class=\"flex-col items-stretch\" {
+            +text a class=text-sm content=\"one two three four five six seven\"
+            +text dot class=\"text-sm select-none\" content=x
+            +text b class=text-sm content=mm
+            +text c class=\"text-sm\" content=\"mm mm mm\" spans=\"0-4 font-bold underline, 3-5 text-red-500\"
+                marks=\"2 bg-fg, 3-8 bg-selected border-b-2 border-dotted border-danger\"
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let mut ask = |payload: &str| {
+        queue(&mut app, payload);
+        app.update();
+        output.take()
+    };
+    // It has several lines, and the carets are in them.
+    let first = ask("?measure 0 a index=0");
+    let last = ask("?measure 0 a index=33");
+    assert!(
+        value(&last, "y") >= value(&first, "y") + value(&first, "height"),
+        "{last}"
+    );
+    let all = ask("?measure 0 a");
+    assert!(value(&all, "height") >= 2.0 * value(&first, "height"));
+
+    let mut go = |text: &str, index: usize, more: &str| {
+        ask(&format!("?text-move 0 v text={text} index={index} {more}"))
+    };
+    // Along the lines, and to the next text, but not to what can't be selected
+    let out = go("a", 0, "to=forward");
+    assert!(
+        out.contains("target=a") && value(&out, "index") > 5.0,
+        "{out}"
+    );
+    let end = go("a", 0, "by=edge to=forward");
+    // Before the space that the line ends with
+    let second = value(&out, "index");
+    assert_eq!(value(&end, "index") + 1.0, second, "{end}");
+    assert_eq!(
+        value(
+            &go("a", second as usize + 1, "by=edge to=backward"),
+            "index"
+        ),
+        second
+    );
+    let out = go("a", 33, "to=forward");
+    assert!(out.contains("target=b index=2"), "{out}");
+    let out = go("b", 0, "to=backward x=0");
+    assert!(out.contains("target=a") && !out.contains(" end"), "{out}");
+    let out = go("a", 3, "to=backward count=3");
+    assert!(
+        out.contains("target=a index=3") && out.contains(" end"),
+        "{out}"
+    );
+    let out = go("a", 0, "to=forward by=page");
+    assert!(out.contains("target=c"), "{out}");
+    assert!(go("dot", 0, "").contains("error="));
+
+    // Spans don't change what the text is.
+    let out = ask("?text-hit 0 c client-x=999 client-y=999");
+    assert!(out.contains("target=c index=8"), "{out}");
+    let c = find(&app, "c").unwrap();
+    assert_eq!(app.world().get::<Text>(c).unwrap().0, "mm ");
+    assert_eq!(app.world().get::<Children>(c).unwrap().len(), 3);
+    let drawn = &app.world().get::<text::DrawnMarks>(c).unwrap().0;
+    assert!(drawn.len() > 5, "{drawn:?}");
+    assert!(
+        drawn[0].rect.width() == 2.0 && drawn[0].rect.height() > 10.0,
+        "{drawn:?}"
+    );
+    send(&mut app, "@text c ~spans ~marks content=m");
+    assert_eq!(app.world().get::<Text>(c).unwrap().0, "m");
+    assert!(app.world().get::<Children>(c).is_none_or(|c| c.is_empty()));
+    assert!(app.world().get::<text::DrawnMarks>(c).unwrap().0.is_empty());
 }
 
 #[test]

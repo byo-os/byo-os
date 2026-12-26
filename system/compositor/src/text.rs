@@ -1,0 +1,665 @@
+//! What a `text` can have besides words in one style: `spans` in others, and `marks`, which are drawn
+//! behind or over it without changing where words are, such as carets and selections. Others can
+//! also ask where something is in it. See `TEXT.md`.
+
+use std::ops::Range;
+
+use bevy::math::Affine2;
+use bevy::prelude::*;
+use bevy::render::{Extract, ExtractSchedule, RenderApp};
+use bevy::text::{ComputedTextBlock, TextBrush};
+use bevy::ui::{
+    CalculatedClip, ComputedStackIndex, ComputedUiTargetCamera, ResolvedBorderRadius,
+    UiGlobalTransform, UiSystems,
+};
+use bevy::ui_render::{
+    ExtractedUiItem, ExtractedUiNode, ExtractedUiNodes, NodeType, RenderUiSystems, UiCameraMap,
+    stack_z_offsets,
+};
+use parley::{Affinity, BoundingBox, Cursor, Layout, Selection};
+
+use crate::id_map::IdMap;
+use crate::io::StdoutEmitter;
+use crate::props::text::TextProps;
+use crate::props::types::{ByoColor, ByoRect};
+use crate::props::view::ViewProps;
+use crate::style::breakpoint::Widths;
+use crate::style::tailwind;
+use crate::tree::ByoNode;
+
+pub struct MarksPlugin;
+
+impl Plugin for MarksPlugin {
+    fn build(&self, app: &mut App) {
+        app.add_message::<TextRequest>().add_systems(
+            PostUpdate,
+            (place_marks, answer_requests).after(UiSystems::PostLayout),
+        );
+        if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
+            render_app.add_systems(
+                ExtractSchedule,
+                extract_marks.in_set(RenderUiSystems::ExtractTextBackgrounds),
+            );
+        }
+    }
+}
+
+// -- What is where ---------------------------------------------------------------
+
+/// Ranges with classes, such as `0-5 font-bold, 7 bg-fg`. A single number is a place between two
+/// characters. What isn't understood is left out.
+pub fn parse_ranges(text: &str) -> impl Iterator<Item = (Range<usize>, &str)> {
+    text.split(',').filter_map(|part| {
+        let part = part.trim();
+        let (range, classes) = part.split_once(char::is_whitespace).unwrap_or((part, ""));
+        let (start, end) = range.split_once('-').unwrap_or((range, range));
+        let (start, end) = (start.parse().ok()?, end.parse().ok()?);
+        (start <= end).then_some((start..end, classes.trim()))
+    })
+}
+
+/// Where the character with a number starts, in bytes
+fn byte_of(text: &str, index: usize) -> usize {
+    let mut starts = text.char_indices().map(|(i, _)| i);
+    starts.nth(index).unwrap_or(text.len())
+}
+
+/// The text in parts that have the same classes. There is always one.
+pub fn split(text: &str, spans: &str) -> Vec<(Range<usize>, String)> {
+    let all: Vec<_> = parse_ranges(spans)
+        .map(|(r, classes)| (byte_of(text, r.start)..byte_of(text, r.end), classes))
+        .filter(|(r, _)| !r.is_empty())
+        .collect();
+    let mut ends: Vec<usize> = all.iter().flat_map(|(r, _)| [r.start, r.end]).collect();
+    ends.extend([0, text.len()]);
+    ends.sort_unstable();
+    ends.dedup();
+    let mut parts: Vec<(Range<usize>, String)> = Vec::new();
+    for pair in ends.windows(2) {
+        let range = pair[0]..pair[1];
+        let covering = all.iter().filter(|(r, _)| r.contains(&range.start));
+        let classes = covering.map(|(_, c)| *c).collect::<Vec<_>>().join(" ");
+        match parts.last_mut() {
+            Some((last, same)) if *same == classes => last.end = range.end,
+            _ => parts.push((range, classes)),
+        }
+    }
+    if parts.is_empty() {
+        parts.push((0..0, String::new()));
+    }
+    parts
+}
+
+/// The box of a caret between two characters, in the text
+fn caret_box(layout: &Layout<TextBrush>, byte: usize) -> Rect {
+    let cursor = Cursor::from_byte_index(layout, byte, Affinity::Downstream);
+    rect_of(cursor.geometry(layout, 0.0))
+}
+
+fn rect_of(b: BoundingBox) -> Rect {
+    Rect::new(b.x0 as f32, b.y0 as f32, b.x1 as f32, b.y1 as f32)
+}
+
+/// Everything about a text that has been laid out
+type Laid = (
+    &'static ByoNode,
+    &'static TextProps,
+    &'static ComputedTextBlock,
+    &'static ComputedNode,
+    &'static UiGlobalTransform,
+);
+
+type LaidItem<'a> = (
+    &'a ByoNode,
+    &'a TextProps,
+    &'a ComputedTextBlock,
+    &'a ComputedNode,
+    &'a UiGlobalTransform,
+);
+
+fn content<'a>((_, props, ..): &LaidItem<'a>) -> &'a str {
+    props.content.as_deref().unwrap_or_default()
+}
+
+/// From the text to the window, in physical pixels
+fn to_window((_, _, _, node, transform): &LaidItem) -> Affine2 {
+    Affine2::from(**transform) * Affine2::from_translation(node.content_box().min)
+}
+
+/// Where the caret would be before a character, in the window
+pub fn caret_in_window(
+    content: &str,
+    block: &ComputedTextBlock,
+    node: &ComputedNode,
+    transform: &UiGlobalTransform,
+    index: usize,
+) -> Rect {
+    let rect = caret_box(block.buffer(), byte_of(content, index));
+    let to = Affine2::from(*transform) * Affine2::from_translation(node.content_box().min);
+    Rect::from_corners(to.transform_point2(rect.min), to.transform_point2(rect.max))
+}
+
+// -- Marks -----------------------------------------------------------------------
+
+/// What marks look like, from their classes
+#[derive(Component, Default, Clone, PartialEq, Debug)]
+#[require(DrawnMarks)]
+pub struct Marks(Vec<Mark>);
+
+#[derive(Clone, PartialEq, Debug)]
+struct Mark {
+    /// In characters
+    range: Range<usize>,
+    color: Option<Color>,
+    /// A line below it, how thick that is, and whether it is made of dots
+    line: Option<(Color, f32, bool)>,
+    radius: f32,
+    /// How wide it is if it is a place, and not a range
+    width: f32,
+}
+
+impl Marks {
+    pub fn new(marks: &str, widths: Widths) -> Self {
+        Self(
+            parse_ranges(marks)
+                .map(|(range, classes)| Mark::new(range, classes, widths))
+                .collect(),
+        )
+    }
+}
+
+fn pixels(val: Option<Val>) -> Option<f32> {
+    match val {
+        Some(Val::Px(px)) => Some(px),
+        _ => None,
+    }
+}
+
+impl Mark {
+    fn new(range: Range<usize>, classes: &str, widths: Widths) -> Self {
+        let mut props = ViewProps {
+            widths,
+            ..default()
+        };
+        tailwind::apply_classes(&mut props, classes);
+        let color = |c: &Option<ByoColor>| c.as_ref().map(|c| c.0);
+        let below = |rect: &ByoRect| pixels(Some(rect.0.bottom)).filter(|w| *w > 0.0);
+        let line = props.border_width.as_ref().and_then(below).map(|width| {
+            let is_dotted = classes.split_whitespace().any(|c| c == "border-dotted");
+            let color = color(&props.border_color).unwrap_or(Color::WHITE);
+            (color, width, is_dotted)
+        });
+        Self {
+            range,
+            color: color(&props.background_color),
+            line,
+            radius: props
+                .border_radius
+                .as_ref()
+                .and_then(|r| pixels(Some(r.radius.top_left.x)))
+                .unwrap_or(0.0),
+            width: pixels(props.width.as_ref().map(|w| w.0)).unwrap_or(2.0),
+        }
+    }
+}
+
+/// A rectangle to draw for a text, in physical pixels from its corner
+#[derive(Clone, PartialEq, Debug)]
+pub struct Drawn {
+    pub rect: Rect,
+    color: Color,
+    radius: f32,
+    /// Lines and carets are over the text.
+    is_over: bool,
+}
+
+#[derive(Component, Default, Debug)]
+pub struct DrawnMarks(pub Vec<Drawn>);
+
+/// PostUpdate system: see where marks are, once the text has its place.
+#[allow(clippy::type_complexity)]
+fn place_marks(
+    mut texts: Query<
+        (
+            &TextProps,
+            &Marks,
+            &ComputedTextBlock,
+            &ComputedNode,
+            &mut DrawnMarks,
+            &mut TextColor,
+        ),
+        Or<(
+            Changed<Marks>,
+            Changed<ComputedTextBlock>,
+            Changed<ComputedNode>,
+        )>,
+    >,
+) {
+    for (props, marks, block, node, mut drawn, mut color) in &mut texts {
+        let text = props.content.as_deref().unwrap_or_default();
+        let scale = 1.0 / node.inverse_scale_factor;
+        let all = marks.0.iter();
+        let new: Vec<_> = all
+            .flat_map(|m| m.draw(text, block.buffer(), scale))
+            .collect();
+        if new != drawn.0 {
+            drawn.0 = new;
+            // Only what Bevy knows to have changed is drawn again.
+            color.set_changed();
+        }
+    }
+}
+
+impl Mark {
+    fn draw(&self, text: &str, layout: &Layout<TextBrush>, scale: f32) -> Vec<Drawn> {
+        let (start, end) = (
+            byte_of(text, self.range.start),
+            byte_of(text, self.range.end),
+        );
+        let mut drawn = Vec::new();
+        let mut draw = |rect: Rect, color, radius, is_over| {
+            drawn.push(Drawn {
+                rect,
+                color,
+                radius,
+                is_over,
+            });
+        };
+        if start == end {
+            if self.range.is_empty()
+                && let Some(color) = self.color
+            {
+                let caret = caret_box(layout, start);
+                let width = (self.width * scale).round().max(1.0);
+                // It takes the place of no letter, so it is half in both.
+                let x = (caret.min.x - width / 2.0).round();
+                let rect = Rect::new(x, caret.min.y, x + width, caret.max.y);
+                draw(rect, color, self.radius * scale, true);
+            }
+            return drawn;
+        }
+        let at = |byte| Cursor::from_byte_index(layout, byte, Affinity::Downstream);
+        for (part, _) in Selection::new(at(start), at(end)).geometry(layout) {
+            let rect = rect_of(part);
+            if let Some(color) = self.color {
+                draw(rect, color, self.radius * scale, false);
+            }
+            let Some((color, width, is_dotted)) = self.line else {
+                continue;
+            };
+            let width = (width * scale).round().max(1.0);
+            let line = Rect::new(rect.min.x, rect.max.y - width, rect.max.x, rect.max.y);
+            if !is_dotted {
+                draw(line, color, 0.0, true);
+                continue;
+            }
+            let count = (line.width() / (2.0 * width)).round().max(1.0);
+            // The dots go from one end to the other.
+            let step = (line.width() - width) / (count - 1.0).max(1.0);
+            for i in 0..(count as usize).min(1000) {
+                let min = line.min + Vec2::new(step * i as f32, 0.0);
+                let dot = Rect::from_corners(min, min + Vec2::splat(width));
+                draw(dot, color, width / 2.0, true);
+            }
+        }
+        drawn
+    }
+}
+
+#[allow(clippy::type_complexity)]
+fn extract_marks(
+    mut commands: Commands,
+    mut extracted: ResMut<ExtractedUiNodes>,
+    texts: Extract<
+        Query<(
+            &DrawnMarks,
+            &ComputedNode,
+            &ComputedStackIndex,
+            &UiGlobalTransform,
+            &InheritedVisibility,
+            Option<&CalculatedClip>,
+            &ComputedUiTargetCamera,
+        )>,
+    >,
+    camera_map: Extract<UiCameraMap>,
+) {
+    let mut cameras = camera_map.get_mapper();
+    let extracted = &mut *extracted;
+    for changed in &extracted.changed {
+        let Ok((marks, node, stack, transform, visibility, clip, camera)) =
+            texts.get(changed.entity())
+        else {
+            continue;
+        };
+        if !visibility.get() || node.is_empty() || marks.0.is_empty() {
+            continue;
+        }
+        let Some(camera) = cameras.map(camera) else {
+            continue;
+        };
+        let to_window =
+            Affine2::from(*transform) * Affine2::from_translation(node.content_box().min);
+        let (_, nodes) = extracted
+            .uinodes
+            .entry(*changed)
+            .or_insert_with(|| (camera, Default::default()));
+        for mark in &marks.0 {
+            let offset = match mark.is_over {
+                true => stack_z_offsets::TEXT_CURSOR,
+                false => stack_z_offsets::TEXT_SELECTION,
+            };
+            let node = ExtractedUiNode {
+                z_order: stack.0 as f32 + offset,
+                clip: clip.cloned(),
+                image: AssetId::default(),
+                transform: to_window * Affine2::from_translation(mark.rect.center()),
+                item: ExtractedUiItem::Node {
+                    color: mark.color.to_linear(),
+                    rect: Rect {
+                        min: Vec2::ZERO,
+                        max: mark.rect.size(),
+                    },
+                    atlas_scaling: None,
+                    flip_x: false,
+                    flip_y: false,
+                    border: bevy::sprite::BorderRect::ZERO,
+                    border_radius: ResolvedBorderRadius {
+                        top_left: Vec2::splat(mark.radius),
+                        top_right: Vec2::splat(mark.radius),
+                        bottom_right: Vec2::splat(mark.radius),
+                        bottom_left: Vec2::splat(mark.radius),
+                    },
+                    node_type: NodeType::Rect,
+                },
+            };
+            nodes.insert(commands.spawn_empty().id(), node);
+        }
+    }
+}
+
+// -- Questions ---------------------------------------------------------------------
+
+/// Where one can go from a place in a text
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Way {
+    /// Up or down by so many lines
+    Lines(isize),
+    /// Up or down by what fits into the object that all is in
+    Page(isize),
+    /// To the start or the end of the line
+    Edge(bool),
+}
+
+/// `?text-hit` and `?text-move`, which wait for the layout.
+#[derive(Message)]
+pub enum TextRequest {
+    /// Where in the text of an object is this point?
+    Hit {
+        target: String,
+        seq: u64,
+        /// In logical pixels, relative to the window, like `client-x` in events
+        point: Vec2,
+    },
+    /// Where would the caret be after moving?
+    Move {
+        /// All texts that one can get to are in it.
+        target: String,
+        seq: u64,
+        /// The text that the caret is in, and where
+        text: String,
+        index: usize,
+        way: Way,
+        /// Where it would like to be in the line, relative to the window
+        x: Option<f32>,
+    },
+}
+
+impl TextRequest {
+    /// What a `?text-move` asks for
+    pub fn new_move(seq: u64, target: String, props: &[byo::Prop]) -> Option<Self> {
+        let get = |name: &str| {
+            props.iter().find_map(|p| match p {
+                byo::Prop::Value { key, value } if key == name => Some(value.as_ref()),
+                _ => None,
+            })
+        };
+        let is_down = get("to") != Some("backward");
+        let count = get("count").and_then(|c| c.parse().ok()).unwrap_or(1);
+        let count = if is_down { count } else { -count };
+        Some(Self::Move {
+            target,
+            seq,
+            text: get("text")?.to_owned(),
+            index: get("index")?.parse().ok()?,
+            way: match get("by").unwrap_or("line") {
+                "line" => Way::Lines(count),
+                "page" => Way::Page(count),
+                "edge" => Way::Edge(is_down),
+                _ => return None,
+            },
+            x: get("x").and_then(|x| x.parse().ok()),
+        })
+    }
+}
+
+/// The texts in an object in the order that they are read, without those that can't be selected
+fn texts_in(root: Entity, objects: &Query<&ByoNode>, texts: &Query<Laid>) -> Vec<Entity> {
+    let mut found = Vec::new();
+    let mut stack = vec![root];
+    while let Some(entity) = stack.pop() {
+        let Ok(object) = objects.get(entity) else {
+            continue;
+        };
+        stack.extend(object.children.iter().rev());
+        if object.id.is_some() && texts.get(entity).is_ok_and(|t| !is_fixed(t.1)) {
+            found.push(entity);
+        }
+    }
+    found
+}
+
+fn is_fixed(props: &TextProps) -> bool {
+    let classes = props.class.as_deref().unwrap_or_default();
+    classes.split_whitespace().any(|c| c == "select-none")
+}
+
+/// The character at a point in a line. At its end, the one before the space that it ends with, as
+/// what follows that is in the next line.
+fn index_in_line(text: &LaidItem, line: usize, x: f32) -> usize {
+    let layout = text.2.buffer();
+    let content = content(text);
+    let Some(line) = layout.get(line) else {
+        return 0;
+    };
+    let metrics = line.metrics();
+    let y = (metrics.block_min_coord + metrics.block_max_coord) / 2.0;
+    let at = Cursor::from_point(layout, x, y).index();
+    let end = line.text_range().end;
+    let at = if at >= end && end < content.len() {
+        let before = content[..end].chars().next_back();
+        end - before.map_or(0, char::len_utf8)
+    } else {
+        at
+    };
+    content.get(..at).unwrap_or(content).chars().count()
+}
+
+/// Which line of a text a character is in
+fn line_of(layout: &Layout<TextBrush>, byte: usize) -> usize {
+    let caret = caret_box(layout, byte).center().y;
+    let is_after = |l: &parley::Line<TextBrush>| l.metrics().block_max_coord > caret;
+    let line = layout.lines().position(|l| is_after(&l));
+    line.unwrap_or(layout.len().saturating_sub(1))
+}
+
+/// PostUpdate system: answer `?text-hit` and `?text-move`.
+fn answer_requests(
+    mut requests: MessageReader<TextRequest>,
+    id_map: Res<IdMap>,
+    objects: Query<&ByoNode>,
+    texts: Query<Laid>,
+    nodes: Query<&ComputedNode>,
+    emitter: Res<StdoutEmitter>,
+) {
+    for request in requests.read() {
+        let (TextRequest::Hit { target, .. } | TextRequest::Move { target, .. }) = request;
+        let root = id_map.get_entity(target);
+        let all = root.map_or(Vec::new(), |r| texts_in(r, &objects, &texts));
+        match request {
+            TextRequest::Hit { seq, point, .. } => {
+                let found = hit(&all, &texts, *point);
+                emitter.frame(|em| match found {
+                    Some((id, index)) => {
+                        byo::byo_write!(em, .text-hit {*seq} target={id} index={index.to_string()})
+                    }
+                    None => byo::byo_write!(em, .text-hit {*seq} error="not-found"),
+                });
+            }
+            TextRequest::Move {
+                seq,
+                text,
+                index,
+                way,
+                x,
+                ..
+            } => {
+                let height = root.and_then(|r| nodes.get(r).ok()).map(|n| n.size().y);
+                let from = id_map.get_entity(text);
+                let from = from.and_then(|e| all.iter().position(|a| *a == e));
+                let found = from.and_then(|from| {
+                    let height = height.unwrap_or(0.0);
+                    go(&all, &texts, from, *index, *way, *x, height)
+                });
+                emitter.frame(|em| match found {
+                    Some((id, index, x, is_end)) => byo::byo_write!(em,
+                        .text-move {*seq} target={id} index={index.to_string()}
+                            x={format!("{x:.1}")} if is_end { end }
+                    ),
+                    None => byo::byo_write!(em, .text-move {*seq} error="not-found"),
+                });
+            }
+        }
+    }
+}
+
+/// The text that is closest to a point, and the number of characters before it. Clicks next to a
+/// line or behind its end count, too.
+fn hit<'a>(all: &[Entity], texts: &'a Query<Laid>, point: Vec2) -> Option<(&'a str, usize)> {
+    let mut closest: Option<(f32, &str, usize)> = None;
+    for text in all.iter().filter_map(|e| texts.get(*e).ok()) {
+        let (object, _, block, node, transform) = text;
+        let point = point / node.inverse_scale_factor;
+        let point = transform.inverse().transform_point2(point);
+        let half = node.size() / 2.0;
+        let distance = (point.abs() - half).max(Vec2::ZERO);
+        // Lines matter more than how far away it is in one.
+        let distance = distance.y * 1e4 + distance.x;
+        if closest.is_some_and(|(d, ..)| d <= distance) {
+            continue;
+        }
+        let point = point - node.content_box().min;
+        let layout = block.buffer();
+        let lines = layout.lines();
+        let line = lines
+            .take_while(|l| l.metrics().block_max_coord <= point.y)
+            .count();
+        let line = line.min(layout.len().saturating_sub(1));
+        let id = object.id.as_deref()?;
+        closest = Some((distance, id, index_in_line(&text, line, point.x)));
+    }
+    closest.map(|(_, id, index)| (id, index))
+}
+
+/// Returns the text, the character in it, where that should be in the next line, and whether one
+/// couldn't go that far.
+fn go<'a>(
+    all: &[Entity],
+    texts: &'a Query<Laid>,
+    mut at: usize,
+    index: usize,
+    way: Way,
+    goal: Option<f32>,
+    height: f32,
+) -> Option<(&'a str, usize, f32, bool)> {
+    let mut text = texts.get(all[at]).ok()?;
+    let mut layout = text.2.buffer();
+    let caret = caret_box(layout, byte_of(content(&text), index));
+    let mut line = line_of(layout, byte_of(content(&text), index));
+    let scale = text.3.inverse_scale_factor;
+    let here = to_window(&text).transform_point2(caret.center()).x * scale;
+    let id = |text: &LaidItem<'a>| text.0.id.as_deref();
+    let count = match way {
+        Way::Edge(is_end) => {
+            let x = if is_end { f32::MAX } else { f32::MIN };
+            let x = x / 4.0;
+            return Some((id(&text)?, index_in_line(&text, line, x), here, false));
+        }
+        Way::Lines(count) => count,
+        Way::Page(count) => {
+            let lines = (height / caret.height().max(1.0)).floor() as isize - 1;
+            count * lines.max(1)
+        }
+    };
+    let goal = goal.unwrap_or(here);
+    let mut is_end = false;
+    for _ in 0..count.unsigned_abs().min(100_000) {
+        let is_down = count > 0;
+        if is_down && line + 1 < layout.len() {
+            line += 1;
+        } else if !is_down && line > 0 {
+            line -= 1;
+        } else {
+            let next = if is_down {
+                at.checked_add(1)
+            } else {
+                at.checked_sub(1)
+            };
+            let Some(next) = next.filter(|n| *n < all.len()) else {
+                is_end = true;
+                break;
+            };
+            at = next;
+            text = texts.get(all[at]).ok()?;
+            layout = text.2.buffer();
+            line = if is_down {
+                0
+            } else {
+                layout.len().saturating_sub(1)
+            };
+        }
+    }
+    let point = Vec2::new(goal / scale, text.4.translation.y);
+    let x = to_window(&text).inverse().transform_point2(point).x;
+    Some((id(&text)?, index_in_line(&text, line, x), goal, is_end))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn ranges_of_classes() {
+        let all: Vec<_> = parse_ranges("0-2 a b, 4 c,x-3 d, 5-4 e, 1-3").collect();
+        assert_eq!(all, [(0..2, "a b"), (4..4, "c"), (1..3, "")]);
+    }
+
+    #[test]
+    fn parts_with_the_same_classes() {
+        let split = |text, spans| -> Vec<(String, String)> {
+            let parts = split(text, spans).into_iter();
+            parts.map(|(r, c)| (text[r].to_owned(), c)).collect()
+        };
+        let part = |text: &str, class: &str| (text.to_owned(), class.to_owned());
+        assert_eq!(split("", "0-3 a"), [part("", "")]);
+        assert_eq!(
+            split("héllo", "1-3 a, 2-9 b"),
+            [
+                part("h", ""),
+                part("é", "a"),
+                part("l", "a b"),
+                part("lo", "b")
+            ]
+        );
+        assert_eq!(split("ab", "0-1 a, 1-2 a"), [part("ab", "a")]);
+    }
+}

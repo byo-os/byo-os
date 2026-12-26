@@ -82,6 +82,12 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Left);
             return;
         }
+        "underline" => props.underline = Some(true),
+        "no-underline" => {
+            props.underline = Some(false);
+            props.line_through = Some(false);
+        }
+        "line-through" => props.line_through = Some(true),
         "text-shadow" => props.text_shadow = Some(true),
         "text-center" => {
             props.text_align = Some(ByoTextAlign::Center);

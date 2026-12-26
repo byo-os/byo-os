@@ -16,9 +16,12 @@ use crate::events::config::EventSubscriptions;
 use crate::events::engine::{EngineHandle, EngineInput};
 use crate::events::observers::resolve_forward_target;
 use crate::id_map::IdMap;
+use crate::props::text::TextProps;
 use crate::props::view::ViewProps;
 use crate::resize;
 use crate::scroll::{OverscrollState, ScrollPhysics, rubber_band};
+use crate::text::caret_in_window;
+use bevy::text::ComputedTextBlock;
 
 pub struct ScrollMessagePlugin;
 
@@ -35,7 +38,7 @@ impl Plugin for ScrollMessagePlugin {
                 PostUpdate,
                 (reveal, finish_scroll_messages)
                     .chain()
-                    .after(UiSystems::Layout),
+                    .after(UiSystems::PostLayout),
             );
     }
 }
@@ -63,21 +66,31 @@ pub enum ScrollMessage {
     },
 }
 
-/// A `.reveal` message, with its target.
+/// A `.reveal` message, with its target, and a character if it is about that.
 #[derive(Message)]
-pub struct Reveal(pub String);
+pub struct Reveal(pub String, pub Option<usize>);
 
 /// Scroll what an object is in as little as it takes to see it.
+#[allow(
+    clippy::too_many_arguments,
+    reason = "all of them say where something is"
+)]
 fn reveal(
     mut messages: MessageReader<Reveal>,
     id_map: Res<IdMap>,
     nodes: Query<(&ComputedNode, &UiGlobalTransform)>,
     scrollable: Query<(&Node, &ScrollPosition)>,
     parents: Query<&ChildOf>,
+    texts: Query<(
+        &TextProps,
+        &ComputedTextBlock,
+        &ComputedNode,
+        &UiGlobalTransform,
+    )>,
     mut pending: ResMut<PendingScrollEvents>,
     mut redraw: MessageWriter<bevy::window::RequestRedraw>,
 ) {
-    for Reveal(target) in messages.read() {
+    for Reveal(target, index) in messages.read() {
         let Some(entity) = id_map.get_entity(target) else {
             continue;
         };
@@ -89,6 +102,12 @@ fn reveal(
         let Some((mut rect, _)) = bounds(entity) else {
             continue;
         };
+        if let Some(index) = index
+            && let Ok((props, block, node, transform)) = texts.get(entity)
+        {
+            let content = props.content.as_deref().unwrap_or_default();
+            rect = caret_in_window(content, block, node, transform, *index);
+        }
         for ancestor in parents.iter_ancestors(entity) {
             let Ok((node, position)) = scrollable.get(ancestor) else {
                 continue;

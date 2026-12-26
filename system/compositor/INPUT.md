@@ -193,10 +193,11 @@ the apps. It makes an `ime`, and gets the events for it:
 
   ```
   ?text-context 0 notes:field seat=compositor:seat
-  .text-context 0 before="I like " selected="" after="" caret=text:caret
+  .text-context 0 before="I like " selected="" after="" caret=text:t0 caret-index=7
   ```
 
-- It draws its own candidates. `?measure` of the caret says where: `x` and `y` are in the
+- It draws its own candidates. `?measure` of the caret says where, with `index` if there is a
+  `caret-index` in the answer: `x` and `y` are in the
   window.
 
 As with keys, send these before the `!ack`, in an escape sequence of their own.
