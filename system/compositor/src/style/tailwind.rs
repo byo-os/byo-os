@@ -103,6 +103,7 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
         }
         "whitespace-normal" => {
             props.white_space = Some(ByoWhiteSpace::Normal);
+            props.is_cut = false;
             return;
         }
         "break-words" => {
@@ -111,6 +112,12 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
         }
         "whitespace-nowrap" => {
             props.white_space = Some(ByoWhiteSpace::NoWrap);
+            return;
+        }
+        // On one line, with an ellipsis if there isn't enough space
+        "truncate" | "text-ellipsis" => {
+            props.white_space = Some(ByoWhiteSpace::NoWrap);
+            props.is_cut = true;
             return;
         }
         // Font style classes

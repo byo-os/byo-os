@@ -13,6 +13,9 @@ pub struct TextProps {
     /// How much space there is around it, for classes such as `md:text-lg`
     #[prop(skip)]
     pub widths: crate::style::breakpoint::Widths,
+    /// With `truncate`, it ends with an ellipsis if there isn't enough space.
+    #[prop(skip)]
+    pub is_cut: bool,
     pub color: Option<ByoColor>,
     pub font_size: Option<f32>,
     pub text_align: Option<ByoTextAlign>,

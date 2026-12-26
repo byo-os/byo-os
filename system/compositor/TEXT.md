@@ -4,6 +4,10 @@ A `text` has its words in `content`, and looks as `class` says. It can wrap into
 `whitespace-nowrap`. All positions in it are numbers of characters, as people who write programs count them
 (Unicode code points).
 
+With `truncate`, it is on one line, and ends with an ellipsis if there isn't enough space. Classes for where it is
+among others work as for views: `flex-1`, `shrink-0`, `w-24`, `max-w-full`, `self-end`, margins and paddings. For a
+background, a border or a height, put it into a view.
+
 ## Parts in other styles
 
 ```

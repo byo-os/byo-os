@@ -7,7 +7,7 @@ use std::ops::Range;
 use bevy::math::Affine2;
 use bevy::prelude::*;
 use bevy::render::{Extract, ExtractSchedule, RenderApp};
-use bevy::text::{ComputedTextBlock, TextBrush};
+use bevy::text::{ComputedTextBlock, PositionedGlyph, TextBrush, TextLayoutInfo};
 use bevy::ui::{
     CalculatedClip, ComputedStackIndex, ComputedUiTargetCamera, ResolvedBorderRadius,
     UiGlobalTransform, UiSystems,
@@ -33,7 +33,7 @@ impl Plugin for MarksPlugin {
     fn build(&self, app: &mut App) {
         app.add_message::<TextRequest>().add_systems(
             PostUpdate,
-            (place_marks, answer_requests).after(UiSystems::PostLayout),
+            (shorten, place_marks, answer_requests).after(UiSystems::PostLayout),
         );
         if let Some(render_app) = app.get_sub_app_mut(RenderApp) {
             render_app.add_systems(
@@ -216,6 +216,88 @@ pub struct Drawn {
 #[derive(Component, Default, Debug)]
 pub struct DrawnMarks(pub Vec<Drawn>);
 
+/// Text that ends with an ellipsis if there isn't enough space, with `truncate`
+#[derive(Component)]
+#[require(Dots)]
+pub struct Cut;
+
+/// The ellipsis, which isn't there if it fits
+#[derive(Component, Default, Debug)]
+pub struct Dots(pub Vec<Drawn>);
+
+/// PostUpdate system: leave out letters that don't fit, and draw three dots instead.
+///
+/// The layout is still that of the whole text, so the space that it would like to have is known.
+/// It gets all letters again if its size changes.
+#[allow(clippy::type_complexity)]
+fn shorten(
+    mut texts: Query<
+        (
+            &TextLayout,
+            &ComputedTextBlock,
+            &ComputedNode,
+            &mut TextLayoutInfo,
+            &mut Dots,
+            &mut TextColor,
+        ),
+        (
+            With<Cut>,
+            Or<(Changed<TextLayoutInfo>, Changed<TextColor>, Added<Cut>)>,
+        ),
+    >,
+) {
+    for (layout, block, node, mut info, mut dots, mut color) in &mut texts {
+        let width = node.content_box().width();
+        // On a single line, Bevy doesn't look at how much space there is, so it is always at the left.
+        let is_new = info.is_changed();
+        let info = info.bypass_change_detection();
+        let mut new = Vec::new();
+        for (i, line) in block.buffer().lines().enumerate() {
+            let metrics = line.metrics();
+            let long = metrics.advance - metrics.trailing_whitespace;
+            let letters = info
+                .glyphs
+                .iter_mut()
+                .filter(|g| g.line_index as usize == i);
+            if long <= width + 0.5 {
+                let shift = match layout.justify {
+                    Justify::Center => (width - long) / 2.0,
+                    Justify::Right | Justify::End => width - long,
+                    _ => 0.0,
+                };
+                if is_new && shift > 0.0 {
+                    letters.for_each(|g| g.position.x += shift.round());
+                }
+                continue;
+            }
+            let size = metrics.ascent;
+            let (dot, step) = ((size * 0.13).max(1.0), (size * 0.29).max(2.0));
+            let most = width - 3.0 * step;
+            let end_of = |g: &PositionedGlyph| g.position.x + g.atlas_info.rect.width() / 2.0;
+            info.glyphs
+                .retain(|g| g.line_index as usize != i || end_of(g) <= most);
+            let left = info.glyphs.iter().filter(|g| g.line_index as usize == i);
+            let end = left.map(end_of).fold(0.0, f32::max);
+            for n in 0..3 {
+                let min = Vec2::new(
+                    end + step * n as f32 + (step - dot) / 2.0 + 1.0,
+                    metrics.baseline - dot,
+                );
+                new.push(Drawn {
+                    rect: Rect::from_corners(min, min + Vec2::splat(dot)),
+                    color: color.0,
+                    radius: dot / 2.0,
+                    is_over: true,
+                });
+            }
+        }
+        if new != dots.0 {
+            dots.0 = new;
+            color.set_changed();
+        }
+    }
+}
+
 /// PostUpdate system: see where marks are, once the text has its place.
 #[allow(clippy::type_complexity)]
 fn place_marks(
@@ -312,7 +394,8 @@ fn extract_marks(
     mut extracted: ResMut<ExtractedUiNodes>,
     texts: Extract<
         Query<(
-            &DrawnMarks,
+            Option<&DrawnMarks>,
+            Option<&Dots>,
             &ComputedNode,
             &ComputedStackIndex,
             &UiGlobalTransform,
@@ -326,12 +409,14 @@ fn extract_marks(
     let mut cameras = camera_map.get_mapper();
     let extracted = &mut *extracted;
     for changed in &extracted.changed {
-        let Ok((marks, node, stack, transform, visibility, clip, camera)) =
+        let Ok((marks, dots, node, stack, transform, visibility, clip, camera)) =
             texts.get(changed.entity())
         else {
             continue;
         };
-        if !visibility.get() || node.is_empty() || marks.0.is_empty() {
+        let marks = marks.map_or(&[][..], |m| &m.0);
+        let dots = dots.map_or(&[][..], |d| &d.0);
+        if !visibility.get() || node.is_empty() || (marks.is_empty() && dots.is_empty()) {
             continue;
         }
         let Some(camera) = cameras.map(camera) else {
@@ -343,7 +428,7 @@ fn extract_marks(
             .uinodes
             .entry(*changed)
             .or_insert_with(|| (camera, Default::default()));
-        for mark in &marks.0 {
+        for mark in marks.iter().chain(dots) {
             let offset = match mark.is_over {
                 true => stack_z_offsets::TEXT_CURSOR,
                 false => stack_z_offsets::TEXT_SELECTION,

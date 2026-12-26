@@ -1809,6 +1809,52 @@ fn text_hit_finds_the_character_in_the_closest_line() {
     assert!(hit(&mut app, "a:x", 0.0, 0.0).contains("error="));
 }
 
+#[test]
+fn text_that_is_cut_off() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view v width=100 height=200 class=\"flex-col items-center\" {
+            +view row class=\"w-full flex-row\" {
+                +text a class=\"truncate flex-1\" content=\"one two-three four five six seven\"
+                +text b class=\"w-6 ml-2 shrink-0\" content=x
+            }
+            +text c class=truncate content=\"one two-three four five six seven\"
+            +text d class=truncate content=ok
+        }",
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let mut ask = |id: &str| {
+        queue(&mut app, &format!("?measure 0 {id}"));
+        app.update();
+        let out = output.take();
+        (value(&out, "width"), value(&out, "height"))
+    };
+    let line = ask("d").1;
+    assert_eq!(ask("a"), (68.0, line));
+    assert_eq!(ask("b").0, 24.0);
+    assert_eq!(ask("c"), (100.0, line));
+    assert!(ask("d").0 < 50.0);
+    let world = app.world_mut();
+    let mut all = world.query::<(
+        &crate::props::text::TextProps,
+        &crate::text::Dots,
+        &ComputedNode,
+        &bevy::text::TextLayoutInfo,
+    )>();
+    for (props, dots, node, info) in all.iter(world) {
+        let is_long = props.content.as_deref() != Some("ok");
+        assert_eq!(dots.0.len(), if is_long { 3 } else { 0 });
+        let ends = dots.0.iter().map(|d| d.rect.max.x);
+        assert!(ends.fold(0.0, f32::max) <= node.size.x);
+        let last = info.glyphs.iter().map(|g| g.position.x).fold(0.0, f32::max);
+        assert!(last > 0.0 && last < node.size.x);
+    }
+}
+
 /// The value of a prop in what was written
 fn value(out: &str, name: &str) -> f32 {
     let rest = out

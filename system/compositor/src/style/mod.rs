@@ -30,7 +30,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
-use crate::text::Marks;
+use crate::text::{Cut, Dots, Marks};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
 use crate::tree::ByoNode;
@@ -773,6 +773,40 @@ fn text_style(
     (font, color, line_height)
 }
 
+/// Where text is among others. What a view would draw, such as its background, isn't for text.
+fn place_text(props: &TextProps, is_cut: bool, node: &mut Mut<Node>) {
+    let mut r = ViewProps {
+        widths: props.widths,
+        ..default()
+    };
+    tailwind::apply_classes(&mut r, props.class.as_deref().unwrap_or_default());
+    let d = Node::default();
+    let val = |v: &Option<ByoVal>, default: Val| v.as_ref().map_or(default, |v| v.0);
+    // Less than its words need is fine then.
+    let (min, max) = match is_cut {
+        true => (Val::ZERO, Val::Percent(100.0)),
+        false => (d.min_width, d.max_width),
+    };
+    let new = Node {
+        width: val(&r.width, d.width),
+        min_width: val(&r.min_width, min),
+        max_width: val(&r.max_width, max),
+        flex_basis: val(&r.flex_basis, d.flex_basis),
+        flex_grow: r.flex_grow.unwrap_or(d.flex_grow),
+        flex_shrink: r.flex_shrink.unwrap_or(d.flex_shrink),
+        align_self: r.align_self.as_ref().map_or(d.align_self, |a| a.to_bevy()),
+        margin: r.margin.as_ref().map_or(d.margin, |m| m.0),
+        padding: r.padding.as_ref().map_or(d.padding, |p| p.0),
+        // Others look after these.
+        position_type: node.position_type,
+        display: node.display,
+        ..(**node).clone()
+    };
+    if new != **node {
+        **node = new;
+    }
+}
+
 /// Lines below and through text
 fn decorate(resolved: &TextProps, mut entity: EntityCommands) {
     match resolved.underline {
@@ -797,8 +831,10 @@ pub fn reconcile_text(
             &mut TextColor,
             &mut TextLayout,
             &mut LineHeight,
+            &mut Node,
             Option<&Children>,
             Option<&Marks>,
+            Has<Cut>,
         ),
         Changed<TextProps>,
     >,
@@ -815,8 +851,10 @@ pub fn reconcile_text(
         mut color,
         mut layout,
         mut line_height,
+        mut node,
         children,
         marks,
+        was_cut,
     ) in &mut query
     {
         let resolved = resolve_text_props(props);
@@ -840,6 +878,13 @@ pub fn reconcile_text(
             .white_space
             .as_ref()
             .map_or(LineBreak::default(), |w| w.to_bevy());
+
+        place_text(props, resolved.is_cut, &mut node);
+        match (resolved.is_cut, was_cut) {
+            (true, false) => drop(commands.entity(entity).insert(Cut)),
+            (false, true) => drop(commands.entity(entity).remove::<(Cut, Dots)>()),
+            _ => {}
+        }
 
         let new = Marks::new(props.marks.as_deref().unwrap_or_default(), props.widths);
         if marks.map_or(new != Marks::default(), |old| *old != new) {
