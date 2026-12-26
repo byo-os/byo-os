@@ -8,6 +8,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::controls::{Look, Use};
+use crate::tiles::Tile;
 use crate::{flag, number, prop};
 
 /// Height of the title bar.
@@ -42,9 +43,8 @@ pub enum Mode {
     Floating,
     Maximized,
     Fullscreen,
-    /// One half of the screen.
-    Left,
-    Right,
+    /// A part of the screen, such as one half
+    Tile(Tile),
 }
 
 impl Mode {
@@ -53,8 +53,7 @@ impl Mode {
             Self::Floating => "floating",
             Self::Maximized => "maximized",
             Self::Fullscreen => "fullscreen",
-            Self::Left => "left",
-            Self::Right => "right",
+            Self::Tile(tile) => tile.name(),
         }
     }
 
@@ -62,10 +61,21 @@ impl Mode {
         match name {
             "maximized" => Self::Maximized,
             "fullscreen" => Self::Fullscreen,
-            "left" => Self::Left,
-            "right" => Self::Right,
-            _ => Self::Floating,
+            _ => Tile::parse(name).map_or(Self::Floating, Self::Tile),
         }
+    }
+
+    /// What a window fills in it, unless it can be anywhere
+    pub fn area(self, screen: Size, free: Area) -> Option<Area> {
+        Some(match self {
+            Self::Floating => return None,
+            Self::Maximized => free,
+            Self::Tile(tile) => tile.within(free),
+            Self::Fullscreen => Area {
+                at: Point::default(),
+                size: screen,
+            },
+        })
     }
 }
 
@@ -438,26 +448,30 @@ impl Window {
         self.at.y = self.at.y.min(end.y).max(free.at.y);
     }
 
+    /// An app may not be able to get as small as the part of the screen that it should fill. Then it
+    /// covers more of the others, rather than being outside of the screen.
+    pub fn keep_in_tile(&mut self, screen: Size, free: Area) {
+        let Mode::Tile(_) = self.mode else {
+            return;
+        };
+        let Some(area) = self.mode.area(screen, free) else {
+            return;
+        };
+        let fit = |at: f64, size: f64, start: f64, all: f64| at.min(start + all - size).max(start);
+        self.at = Point {
+            x: fit(area.at.x, self.size.w, free.at.x, free.size.w),
+            y: fit(area.at.y, self.size.h + self.bar(), free.at.y, free.size.h),
+        };
+    }
+
     /// Put it where its mode wants it to be. Returns how large its content should be, or
     /// `None` if that is up to the app.
     pub fn arrange(&mut self, screen: Size, free: Area) -> Option<Size> {
         self.dragged = None;
-        let (at, size) = match self.mode {
-            Mode::Floating => {
-                self.at = self.floating.0;
-                let size = self.floating.1;
-                return (size.w > 0.0).then_some(size);
-            }
-            Mode::Fullscreen => (Point::default(), screen),
-            Mode::Maximized => (free.at, free.size),
-            Mode::Left | Mode::Right => {
-                let half = (free.size.w / 2.0).floor();
-                let is_left = self.mode == Mode::Left;
-                let x = free.at.x + if is_left { 0.0 } else { half };
-                let w = if is_left { half } else { free.size.w - half };
-                let h = free.size.h;
-                (Point { x, y: free.at.y }, Size { w, h })
-            }
+        let Some(Area { at, size }) = self.mode.area(screen, free) else {
+            self.at = self.floating.0;
+            let size = self.floating.1;
+            return (size.w > 0.0).then_some(size);
         };
         self.at = at;
         Some(Size {

@@ -83,6 +83,28 @@ struct Menus {
     pressed: Vec<(Instant, String, Keys)>,
 }
 
+/// Parts of the screen that a window can fill, with what they are called and their keys. See
+/// `WINDOWS.md`. There is a line for each empty one.
+const TILES: [(&str, &str, &str); 17] = [
+    ("left", "Left half", "Ctrl+Alt+Left"),
+    ("right", "Right half", "Ctrl+Alt+Right"),
+    ("top", "Top half", ""),
+    ("bottom", "Bottom half", ""),
+    ("", "", ""),
+    ("top-left", "Top left", "Ctrl+Alt+U"),
+    ("top-right", "Top right", "Ctrl+Alt+I"),
+    ("bottom-left", "Bottom left", "Ctrl+Alt+J"),
+    ("bottom-right", "Bottom right", "Ctrl+Alt+K"),
+    ("", "", ""),
+    ("left-third", "Left third", "Ctrl+Alt+D"),
+    ("center-third", "Center third", "Ctrl+Alt+F"),
+    ("right-third", "Right third", "Ctrl+Alt+G"),
+    ("left-two-thirds", "Left two thirds", "Ctrl+Alt+E"),
+    ("right-two-thirds", "Right two thirds", "Ctrl+Alt+T"),
+    ("", "", ""),
+    ("center", "Center", "Ctrl+Alt+C"),
+];
+
 /// A menu that is being made
 struct Making<'a> {
     window: &'a Object,
@@ -250,9 +272,16 @@ impl Menus {
             }
             Does::Window(windows, message) => {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                // Such as `tile to=left`
+                let mut words = message.split_whitespace();
+                let kind = words.next().unwrap_or_default();
+                let props = words
+                    .filter_map(|w| w.split_once('='))
+                    .map(|(k, v)| val(k, v));
+                let props: Vec<_> = props.chain(seat).collect();
                 self.out.batch(|em| {
                     let mut windows = windows.iter();
-                    windows.try_for_each(|w| em.message(&message, w, seat.as_slice()))
+                    windows.try_for_each(|w| em.message(kind, w, &props))
                 });
             }
             Does::Quit(app) => {
@@ -468,6 +497,24 @@ impl Menus {
             let max = tell("toggle-maximize");
             making.item(page, "window-max", "Maximized", &on(is_max), max);
             making.item(page, "window-full", "Full screen", &on(is_full), tell(full));
+            page.put(
+                "menu-item",
+                "window-tile",
+                &[val("label", "Move and resize")],
+            );
+            page.patch_with("menu-item", "window-tile", |page| {
+                for (i, (to, label, keys)) in TILES.iter().enumerate() {
+                    if to.is_empty() {
+                        Making::line(page, &format!("window-tile-line{i}"));
+                        continue;
+                    }
+                    let mut props = Vec::new();
+                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend((text(window, "mode") == *to).then(|| flag("checked")));
+                    let does = tell(&format!("tile to={to}"));
+                    making.item(page, &format!("window-tile-{to}"), label, &props, does);
+                }
+            });
             making.item(page, "window-close", "Close", &[], tell("close"));
             if siblings.len() > 1 {
                 Making::line(page, "window-line");

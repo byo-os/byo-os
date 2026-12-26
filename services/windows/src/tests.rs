@@ -539,3 +539,78 @@ fn files_in_the_title_bar() {
     );
     has(&t.send(".dropped windows:file1 action=copy"), "-drag file1");
 }
+
+#[test]
+fn windows_snap_where_they_are_dropped() {
+    let mut t = Test::new();
+    t.send("+reserve w:panels top=30 bottom=50");
+    t.open("a", "width=400 height=300 x=100 y=200");
+    let mode = |t: &Test| t.window("a").mode.name();
+    t.pointer("pointerdown", "app_-a-bar", 200, 190);
+    let out = t.pointer("pointermove", "app_-a-root", 2, 400);
+    has(&out, "+view snap-hint");
+    has(&out, "left=0 top=30 width=500 height=720");
+    // The corners are for quarters.
+    has(
+        &t.pointer("pointermove", "app_-a-root", 2, 40),
+        "height=360",
+    );
+    let out = t.pointer("pointermove", "app_-a-root", 300, 400);
+    has(&out, "-view snap-hint");
+    t.pointer("pointermove", "app_-a-root", 998, 740);
+    let out = t.pointer("pointerup", "app_-a-root", 998, 740);
+    has(&out, "-view snap-hint");
+    has(&out, "width=500 height=324 x=500 y=426");
+    assert_eq!(mode(&t), "bottom-right");
+    // It gets its old size back.
+    t.pointer("pointerdown", "app_-a-bar", 600, 400);
+    t.pointer("pointermove", "app_-a-root", 600, 400);
+    has(
+        &t.pointer("pointermove", "app_-a-root", 600, 300),
+        "width=400 height=300",
+    );
+    // The second layout, the tile at the right
+    has(
+        &t.pointer("pointermove", "app_-a-root", 500, 40),
+        "+view snap-picker",
+    );
+    let out = t.pointer("pointermove", "app_-a-root", 440, 80);
+    has(&out, "left=666 top=30 width=334 height=720");
+    let out = t.pointer("pointerup", "app_-a-root", 440, 80);
+    has(&out, "-view snap-picker");
+    assert_eq!(mode(&t), "right-third");
+}
+
+#[test]
+fn keys_for_tiles() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    let press = |t: &mut Test, key: &str, code: &str| {
+        t.send(&format!(
+            "!keydown 0 app_-a-root key={key} code={code} mod-ctrl mod-alt seat=c:s"
+        ));
+        t.window("a").mode.name()
+    };
+    assert_eq!(press(&mut t, "ArrowLeft", "ArrowLeft"), "left");
+    assert_eq!(press(&mut t, "ArrowUp", "ArrowUp"), "top-left");
+    assert_eq!(press(&mut t, "ArrowRight", "ArrowRight"), "top-right");
+    assert_eq!(press(&mut t, "ArrowDown", "ArrowDown"), "right");
+    assert_eq!(press(&mut t, "g", "KeyG"), "right-third");
+    assert_eq!(press(&mut t, "Enter", "Enter"), "maximized");
+    assert_eq!(press(&mut t, "ArrowDown", "ArrowDown"), "floating");
+    has(
+        &t.send(".tile app:a to=left-two-thirds"),
+        "mode=left-two-thirds",
+    );
+    t.send(".tile app:a to=nowhere");
+    assert_eq!(t.window("a").mode.name(), "left-two-thirds");
+}
+
+#[test]
+fn large_windows_stay_on_the_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 min-width=700");
+    t.send(".tile app:a to=right");
+    let out = t.open("a", "width=700 height=764 min-width=700");
+    has(&out, "left=300 top=0 width=700");
+}

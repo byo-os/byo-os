@@ -71,6 +71,10 @@ fn every_app_has_some() {
         ".minimize p:main seat=c:s",
     );
     // Another window of it
+    has(
+        &t.send("!activate 1 window-tile-left-third seat=c:s"),
+        ".tile p:main to=left-third seat=c:s",
+    );
     let out = t.send("+window-info w:2 window=p:two title=Two app-id=org.x.Paint");
     assert!(!out.contains("+menu app "), "it is the same: {out}");
     has(&out, "+menu-item window-to-1 label=Two type=radio");

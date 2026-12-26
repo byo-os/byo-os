@@ -5,6 +5,7 @@
 
 mod controls;
 mod proxy;
+mod tiles;
 mod window;
 
 use std::collections::HashMap;
@@ -19,10 +20,12 @@ use byo::{ByteStr, byo_write};
 use byo_kit::keys::KeyStyle;
 
 use controls::{Look, MENU, Side, Use};
+use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
-const MESSAGES: [&str; 10] = [
+const MESSAGES: [&str; 11] = [
+    "tile",
     "move",
     "resize",
     "maximize",
@@ -34,9 +37,6 @@ const MESSAGES: [&str; 10] = [
     "close",
     "toggle-maximize",
 ];
-
-/// How close to the edge of the screen a window has to be dragged to fill it.
-const SNAP: f64 = 6.0;
 
 /// New windows are this far from each other.
 const CASCADE: f64 = 32.0;
@@ -123,6 +123,7 @@ struct Daemon {
     opener: Option<String>,
     quits: u64,
     proxies: proxy::Proxies,
+    snap: Snap,
 }
 
 impl Handler for Daemon {
@@ -168,6 +169,7 @@ impl Daemon {
             opener: None,
             quits: 0,
             proxies: proxy::Proxies::default(),
+            snap: Snap::default(),
         }
     }
 
@@ -314,6 +316,10 @@ impl Daemon {
                 let mode = self.windows[id].mode_before;
                 self.set_mode(id, mode)
             }
+            "tile" => match prop(props, "to").and_then(Tile::parse) {
+                Some(tile) => self.set_mode(id, Mode::Tile(tile)),
+                None => Ok(()),
+            },
             "minimize" => self.minimize(id, seat),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
@@ -406,7 +412,9 @@ impl Daemon {
             let windows = &self.windows;
             self.stack.sort_by_key(|w| windows[w].order);
         }
-        let window = &self.windows[id];
+        let (screen, free) = (self.screen, self.free());
+        let window = self.windows.get_mut(id).expect("just added");
+        window.keep_in_tile(screen, free);
         let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         if bar_changed {
@@ -835,7 +843,12 @@ impl Daemon {
                 .round()
                 .clamp(free.at.y, free.at.y + (free.size.h - BAR).max(0.0)),
         };
-        self.write_position(&id)
+        let snaps = window.resizable;
+        self.write_position(&id)?;
+        match snaps {
+            true => self.show_snap(&id, seat, to),
+            false => Ok(()),
+        }
     }
 
     /// Someone doesn't drag it any more. Others still may.
@@ -854,7 +867,6 @@ impl Daemon {
             return Ok(());
         };
         let id = drag.window;
-        let free = self.free();
         self.let_go(&id);
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
@@ -872,18 +884,10 @@ impl Daemon {
         }
         let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
-        let snaps = !was_resizing && window.resizable && !window.is_undecorated() && has_moved;
+        let snaps = !was_resizing && window.resizable && has_moved;
         if snaps {
-            let Point { x, y } = drag.pointer;
-            let mode = if y <= free.at.y + SNAP {
-                Some(Mode::Maximized)
-            } else if x <= free.at.x + SNAP {
-                Some(Mode::Left)
-            } else if x >= free.at.x + free.size.w - SNAP {
-                Some(Mode::Right)
-            } else {
-                None
-            };
+            let mode = self.end_snap(seat)?;
+            let window = self.windows.get_mut(&id).expect("it is there");
             if let Some(mode) = mode {
                 window.at = drag.at;
                 return self.set_mode(&id, mode);
@@ -953,8 +957,8 @@ impl Daemon {
             "close" => self.emit("close", id, &[]),
             "minimize" => self.minimize(id, seat),
             "maximize" => self.toggle_maximized(id),
-            "left" => self.set_mode(id, half(Mode::Left)),
-            "right" => self.set_mode(id, half(Mode::Right)),
+            "left" => self.set_mode(id, half(Mode::Tile(Tile::LEFT))),
+            "right" => self.set_mode(id, half(Mode::Tile(Tile::RIGHT))),
             _ => Ok(()),
         }
     }
@@ -1266,7 +1270,7 @@ impl Daemon {
             }
         }
         let is_mac = self.keys == KeyStyle::Mac;
-        let meta_or_both = meta || is_mac;
+        let for_arrows = meta || (ctrl && alt);
         match key {
             "Tab" if alt || (is_mac && meta) => {
                 // A window and its dialogs count as one.
@@ -1282,10 +1286,16 @@ impl Daemon {
                 }
             }
             "F4" if alt => self.emit("close", id, &[])?,
-            "ArrowUp" if meta_or_both => self.set_mode(id, Mode::Maximized)?,
-            "ArrowDown" if meta_or_both => self.set_mode(id, Mode::Floating)?,
-            "ArrowLeft" if meta_or_both => self.set_mode(id, Mode::Left)?,
-            "ArrowRight" if meta_or_both => self.set_mode(id, Mode::Right)?,
+            _ if for_arrows && key.starts_with("Arrow") => {
+                let mode = self.windows.get(id).map(|w| w.mode).unwrap_or_default();
+                self.set_mode(id, towards(mode, key))?;
+            }
+            _ if ctrl && alt && !meta => {
+                let Some(mode) = by_key(prop(props, "code").unwrap_or_default()) else {
+                    return Ok(false);
+                };
+                self.set_mode(id, mode)?;
+            }
             _ => return Ok(false),
         }
         Ok(true)

@@ -421,17 +421,22 @@ impl State {
                     };
                     state.size = size.or(old);
                     state.bounds = Some(most.unwrap_or(screen));
-                    let is_half = matches!(mode, "left" | "right");
+                    // Those of a part of the screen say in their names which edges they are at.
+                    let is_tile = !matches!(
+                        mode,
+                        "floating" | "maximized" | "fullscreen" | "center" | ""
+                    );
+                    let at = |other: &str| is_tile && !mode.contains(other);
                     for (name, is_set) in [
                         (WindowState::Activated, is_active),
                         (WindowState::Resizing, flag(props, "resizing")),
                         (WindowState::Suspended, flag(props, "minimized")),
                         (WindowState::Maximized, mode == "maximized"),
                         (WindowState::Fullscreen, mode == "fullscreen"),
-                        (WindowState::TiledLeft, mode == "left"),
-                        (WindowState::TiledRight, mode == "right"),
-                        (WindowState::TiledTop, is_half),
-                        (WindowState::TiledBottom, is_half),
+                        (WindowState::TiledLeft, at("right")),
+                        (WindowState::TiledRight, at("left")),
+                        (WindowState::TiledTop, at("bottom")),
+                        (WindowState::TiledBottom, at("top")),
                     ] {
                         match is_set {
                             true => state.states.set(name),

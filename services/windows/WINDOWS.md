@@ -94,8 +94,15 @@ minimizes it. Usually it is only there once someone has used touch.
 ## Messages
 
 Anyone can send these to a window: `.move`, `.resize edges=bottom-right`, `.maximize`,
-`.unmaximize`, `.toggle-maximize`, `.fullscreen`, `.unfullscreen`, `.minimize`, `.activate`
+`.unmaximize`, `.toggle-maximize`, `.tile to=left-third`, `.fullscreen`, `.unfullscreen`, `.minimize`, `.activate`
 and `.close`.
+
+`.tile` lets a window fill a part of the screen: `left`, `right`, `top`, `bottom`, `top-left`,
+`top-right`, `bottom-left`, `bottom-right`, `left-third`, `center-third`, `right-third`,
+`left-two-thirds`, `right-two-thirds` or `center`. That is its `mode` then. People get there with
+[keys](#keys), with the menu Window, or by dragging it to an edge or a corner of the screen, which
+shows what it will fill. Close to the middle of the top edge, there is a picker with layouts to drop
+it on.
 
 `.move` and `.resize` follow the pointer until its button is released, so they are for apps
 that draw their own title bar: send them when it is pressed.
@@ -135,7 +142,7 @@ nobody knows the app. The [messages](#messages) go to the `window`: `.activate n
 | Alt+Tab               | The window that was active before     |
 | Alt+Shift+Tab         | The one that is furthest back         |
 | Alt+F4                | Close                                 |
-| Super+arrows          | Maximize, restore, left and right half |
+| Super+arrows          | Maximize, restore, left and right half. Two after each other are for a quarter |
 | Super and dragging    | Move the window, wherever it is grabbed |
 
 If the `key-bindings` object has `style=mac`, which it does by default (see
@@ -148,6 +155,10 @@ If the `key-bindings` object has `style=mac`, which it does by default (see
 | ⌘H                    | Minimize all windows of the app       |
 | ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |
 | ⌃⌘F                   | Full screen, and back                 |
-| ⌃⌥ and arrows         | Maximize, restore, left and right half |
+| ⌃⌥ and arrows         | Maximize, restore, left and right half. Two after each other are for a quarter |
+| ⌃⌥ and U, I, J, K     | Quarters. All of these with ⌃⌥ work in either style |
+| ⌃⌥ and D, F, G        | Thirds                                |
+| ⌃⌥ and E, T           | Two thirds, at the left or right      |
+| ⌃⌥C, ⌃⌥↩, ⌃⌥⌫         | Center, maximize, restore             |
 
 ⌘ with arrows is for moving in text then.
