@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<protocol name="byo_window_controls_v1">
+  <description summary="where the buttons of a window go in its own title bar">
+    Apps that draw their own title bar have buttons in it that look different from those of all
+    other windows. With this, they leave that place empty, and the desktop puts its own there.
+  </description>
+  <interface name="byo_window_controls_v1" version="1">
+    <request name="destroy" type="destructor">
+      <description summary="what was said about windows stays"/>
+    </request>
+    <request name="set">
+      <description summary="where the place for the buttons is">
+        In coordinates of the surface, at once. The buttons are in the middle of it. If the width is
+        0, there is no such place, and the app has no buttons or draws its own.
+      </description>
+      <arg name="surface" type="object" interface="wl_surface"/>
+      <arg name="x" type="int"/>
+      <arg name="y" type="int"/>
+      <arg name="width" type="int"/>
+      <arg name="height" type="int"/>
+      <arg name="buttons" type="string" summary="some of close, minimize and maximize, with commas"/>
+    </request>
+  </interface>
+</protocol>

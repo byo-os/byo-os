@@ -26,6 +26,8 @@ other object:
 | `decorations=overlay`       | There is no title bar. [Our buttons](#our-buttons-on-your-content) are on top of the content |
 | `bar-height`                | With that: how high the part with the buttons is. 36 without it |
 | `decorations=none`          | The app draws the frame itself                             |
+| `controls`                  | With that: a place in it for our buttons, as `"x y width height"` |
+| `buttons`                   | Which there are, if not all of `"close,minimize,maximize"` |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
 

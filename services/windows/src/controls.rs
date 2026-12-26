@@ -139,7 +139,15 @@ impl Window {
             buttons = vec!["close", "minimize"];
             buttons.extend(self.resizable.then_some("maximize"));
         }
+        if let Some(names) = &self.buttons {
+            buttons.retain(|b| names.iter().any(|n| n == b));
+        }
         buttons
+    }
+
+    /// The app draws the title bar, and has left a place in it for our buttons.
+    pub fn has_place(&self) -> bool {
+        self.is_undecorated() && self.place.is_some()
     }
 
     /// The height of the part at the top with the buttons, if the app draws below them
@@ -185,6 +193,7 @@ impl Window {
         let around = match self.decorations {
             Decorations::Bar if self.bar() > 0.0 => part("bar"),
             Decorations::Overlay => part("root"),
+            _ if self.has_place() => part("root"),
             _ => return Ok(()),
         };
         em.patch_with("view", &around, &[] as &[Prop], |em| {
@@ -203,15 +212,23 @@ impl Window {
         let inset = self.inset();
         let side = if self.look.is_right { "right" } else { "left" };
         let is_open = self.usage.is_open;
-        let hidden = match self.bar().max(self.strip()) > 0.0 {
+        let place = self.place.filter(|_| self.has_place());
+        let (x, y) = match place {
+            Some([x, y, w, h]) => (
+                (x + (w - width) / 2.0).round(),
+                (y + (h - TRAY) / 2.0).round(),
+            ),
+            None => (inset, inset),
+        };
+        let hidden = match place.is_some() || self.bar().max(self.strip()) > 0.0 {
             true => "",
             false => "hidden",
         };
         let props = [
             Prop::val("class", format!("absolute flex-row {hidden}")),
             Prop::val("events", "pointerenter,pointerleave"),
-            Prop::val("top", inset.to_string()),
-            Prop::val(side, inset.to_string()),
+            Prop::val("top", y.to_string()),
+            Prop::val(if place.is_some() { "left" } else { side }, x.to_string()),
             Prop::val("width", width.to_string()),
             Prop::val("height", TRAY.to_string()),
         ];

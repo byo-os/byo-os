@@ -50,6 +50,10 @@ for qt in 5 6; do
     echo "There is no Qt $qt to build for, so its apps look as they always do"
   fi
 done
+# What tells us where GTK apps have their buttons
+if command -v wayland-scanner >/dev/null && command -v cc >/dev/null; then
+  services/toolkits/gtk/build.sh "$root/usr/lib/byo-os/gtk"
+fi
 # What tells programs in Wine about it
 if command -v x86_64-w64-mingw32-gcc >/dev/null; then
   mkdir -p "$root/usr/share/byo-os/wine"

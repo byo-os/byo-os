@@ -107,6 +107,8 @@ impl Callbacks {
 pub struct Content {
     /// Where the window has its menus on D-Bus.
     pub bus: Vec<byo::Prop>,
+    /// Where buttons go in its own title bar
+    pub controls: Option<crate::controls::Controls>,
     pub number: u32,
     attached: Option<Attached>,
     /// Those that the compositor may still have to read, by the number of the frame.
@@ -139,6 +141,7 @@ impl Content {
         static NUMBER: AtomicU32 = AtomicU32::new(0);
         Self {
             bus: Vec::new(),
+            controls: None,
             number: NUMBER.fetch_add(1, Ordering::Relaxed),
             attached: None,
             in_use: Vec::new(),

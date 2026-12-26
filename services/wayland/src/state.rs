@@ -154,6 +154,7 @@ impl State {
         toplevel_drag::create_global(d);
         color::create_global(d);
         menus::create_globals(d);
+        crate::controls::create_global(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
         FractionalScaleManagerState::new::<Self>(d);

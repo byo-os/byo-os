@@ -478,3 +478,20 @@ fn the_triangle_points_to_the_dock() {
     let out = t.send("+reserve panel:bar top=32 +reserve launcher:space left=80 dock");
     has(&out, "rotate=90deg");
 }
+
+/// An app can draw a title bar, and leave a place in it for our buttons.
+#[test]
+fn a_place_for_the_buttons() {
+    let mut t = Test::new();
+    let own = "width=400 height=300 decorations=none";
+    assert!(!t.open("a", own).contains("app_-a-buttons"));
+    let place = format!("{own} controls=\"8 10 70 26\" buttons=\"close,minimize\"");
+    let out = t.open("a", &place);
+    has(&out, "top=11 left=15 width=56 height=24");
+    has(&out, "app_-a-minimize ");
+    assert!(!out.contains("app_-a-maximize"), "{out}");
+    has(
+        &t.pointer("click", "app_-a-close", 20, 20),
+        "!close 0 app:a",
+    );
+}

@@ -11,6 +11,7 @@ mod capture;
 mod clipboard;
 mod color;
 mod content;
+mod controls;
 mod dmabuf;
 mod drag;
 mod from_x11;

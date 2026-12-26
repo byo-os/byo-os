@@ -151,6 +151,10 @@ pub struct Window {
     pub decorations: Decorations,
     /// How high the part with the buttons is, if they are on top of the content.
     pub bar_height: f64,
+    /// Where our buttons go in a title bar that the app draws: left, top, width and height
+    pub place: Option<[f64; 4]>,
+    /// The buttons that there are, if not all
+    pub buttons: Option<Vec<String>>,
     pub look: Look,
     pub usage: Use,
     /// What it looks like if we don't draw the frame.
@@ -209,6 +213,8 @@ impl Window {
             parent: None,
             decorations: Decorations::Bar,
             bar_height: BAR,
+            place: None,
+            buttons: None,
             look: Look::default(),
             usage: Use::default(),
             shape: Shape::Own,
@@ -305,6 +311,12 @@ impl Window {
         self.bar_height = number(props, "bar-height")
             .unwrap_or(BAR)
             .clamp(24.0, 200.0);
+        self.place = prop(props, "controls").and_then(|place| {
+            let numbers: Vec<f64> = place.split(' ').filter_map(|v| v.parse().ok()).collect();
+            numbers.try_into().ok()
+        });
+        let names = prop(props, "buttons").map(|b| b.split(',').map(str::trim));
+        self.buttons = names.map(|names| names.map(str::to_owned).collect());
         self.shape = match prop(props, "shape") {
             Some("rect") => Shape::Rect,
             Some("alpha") => Shape::Alpha,
@@ -613,6 +625,8 @@ impl Window {
             if self.decorations == Decorations::Overlay {
                 self.draw_buttons(em)?;
                 self.draw_handle(em)?;
+            } else if self.has_place() {
+                self.draw_buttons(em)?;
             }
             let has_grips = self.resizable && self.mode == Mode::Floating;
             if has_grips && !self.is_undecorated() {

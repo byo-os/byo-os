@@ -16,7 +16,10 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has};
 
-/// Buttons of windows are on the left, as those that the window daemon draws.
+/// Where the plugins for GTK are
+const GTK: &str = "/usr/lib/byo-os/gtk";
+
+/// Buttons of windows, on the right or left, as those that the window daemon draws
 const BUTTONS: [&str; 2] = [":minimize,maximize,close", "close,minimize,maximize:"];
 
 /// The colors by their names, as `#rrggbb` or `#rrggbbaa`
@@ -182,6 +185,24 @@ impl Toolkits {
             // GTK 3, and GTK 4
             environment.push(val("GTK_USE_PORTAL", "1"));
             environment.push(val("GDK_DEBUG", "portals"));
+        }
+        // What tells us where they have their buttons
+        let modules = std::env::var_os("BYO_GTK_PATH").unwrap_or_else(|| GTK.into());
+        let modules = PathBuf::from(modules);
+        let (old, new) = (
+            modules.join("libbyo-gtk3.so"),
+            modules.join("4.0.0/immodules"),
+        );
+        let with_others = |name: &str, path: &Path| {
+            let others = std::env::var(name).ok().filter(|o| !o.is_empty());
+            let others = others.map(|o| format!(":{o}")).unwrap_or_default();
+            val(name, format!("{}{others}", path.display()))
+        };
+        if old.exists() {
+            environment.push(with_others("GTK_MODULES", &old));
+        }
+        if new.exists() {
+            environment.push(with_others("GTK_PATH", &modules));
         }
         self.out.batch(|em| {
             em.observe_many(&["theme", "appearance", "x11-display"])?;

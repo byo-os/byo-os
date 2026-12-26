@@ -437,6 +437,11 @@ impl Root {
         }
         if !self.is_framed {
             props.push(Prop::val("decorations", "none"));
+            let start = self.geometry.loc;
+            let controls = Content::of(&self.surface, |c| {
+                c.controls.as_ref().map(|c| c.props(start))
+            });
+            props.extend(controls.into_iter().flatten());
             match self.shape {
                 Some(Shape::Rect) => props.push(Prop::val("shape", "rect")),
                 Some(Shape::Alpha) => props.push(Prop::val("shape", "alpha")),

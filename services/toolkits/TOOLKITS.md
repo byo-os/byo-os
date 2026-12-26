@@ -27,6 +27,20 @@ What is the same instead is what they are made of:
   too.
 - **Fonts, icons and emoji** are the same files.
 
+## Buttons of windows
+
+Apps with GTK draw their own title bars, so CSS could only make their buttons look similar to ours.
+Instead, [`gtk/controls.c`](gtk/controls.c) is loaded into them. It hides their buttons, and tells
+`byo-wayland` where they are, with
+[`byo-window-controls-v1`](../wayland/protocols/byo-window-controls-v1.xml). That becomes `controls` of the
+[`app-window`](../windows/WINDOWS.md), and the window daemon puts its own there.
+
+- GTK 3 loads what is in `GTK_MODULES`, and GTK 4 looks for input methods in `GTK_PATH`. `byo-toolkits` says
+  where these are: `/usr/lib/byo-os/gtk`, or `BYO_GTK_PATH` to try others.
+- `gtk/build.sh <folder>` builds them, and `system/boot/install.sh` does that, if there is what it needs.
+- Without it, in X11 or in a sandbox, apps have the buttons of the theme. They have the same dots and shapes,
+  but don't move, and in GTK 3 there is no tray around them.
+
 ## When something changes
 
 - GTK reads a theme again if its name changes. So there are `BYO-1` and `BYO-2` (and those with `-dark`) in
