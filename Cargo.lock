@@ -2471,6 +2471,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-viewer"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-wayland"
 version = "0.1.0"
 dependencies = [

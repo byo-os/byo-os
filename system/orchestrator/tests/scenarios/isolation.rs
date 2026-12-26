@@ -331,3 +331,24 @@ async fn daemons_can_patch_what_is_not_there_yet() {
     let out = recv_byo_raw(&mut comp);
     byo_assert_eq!(out, +view ctl:own);
 }
+
+/// A daemon that has answered can tell the app something while others haven't.
+#[tokio::test]
+async fn events_wait_for_their_objects() {
+    let mut router = Router::new();
+    let (quick, _quick_rx) = mock_process(1, "quick");
+    let (slow, _slow_rx) = mock_process(2, "slow");
+    let (app, mut app_rx) = mock_process(3, "app");
+    router.add_process(quick);
+    router.add_process(slow);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#claim picture").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(&mut router, pid(3), "+picture p { +button b }").await;
+    send_byo(&mut router, pid(1), ".expand 0 { +view p }").await;
+    send_byo(&mut router, pid(1), "!load 0 app:p pages=3").await;
+    assert_no_message(&mut app_rx);
+    send_byo(&mut router, pid(2), ".expand 0 { +view b }").await;
+    let out = recv_byo_raw(&mut app_rx);
+    byo_assert_eq!(out, !load 0 p pages=3);
+}

@@ -10,6 +10,7 @@ use std::rc::Rc;
 use std::sync::mpsc::Sender;
 use std::time::{Duration, SystemTime};
 
+pub use byo_kit::find::compare_names;
 use byo_kit::types::{self, FOLDER};
 use notify::{RecursiveMode, Watcher};
 
@@ -347,33 +348,6 @@ pub fn compare(a: &Entry, b: &Entry, sort: Sort, is_down: bool) -> Ordering {
     };
     let order = if is_down { order.reverse() } else { order };
     b.is_folder.cmp(&a.is_folder).then(order)
-}
-
-/// As people would sort them: `a2` before `A10`.
-pub fn compare_names(a: &str, b: &str) -> Ordering {
-    let (mut x, mut y) = (a.chars().peekable(), b.chars().peekable());
-    loop {
-        let (Some(&c), Some(&d)) = (x.peek(), y.peek()) else {
-            let order = x.peek().is_some().cmp(&y.peek().is_some());
-            return order.then_with(|| a.cmp(b));
-        };
-        let order = if c.is_ascii_digit() && d.is_ascii_digit() {
-            let number = |chars: &mut std::iter::Peekable<std::str::Chars>| {
-                let digits = std::iter::from_fn(|| chars.next_if(char::is_ascii_digit));
-                let digits: String = digits.collect();
-                digits.trim_start_matches('0').to_owned()
-            };
-            let (m, n) = (number(&mut x), number(&mut y));
-            m.len().cmp(&n.len()).then(m.cmp(&n))
-        } else {
-            x.next();
-            y.next();
-            c.to_lowercase().cmp(d.to_lowercase())
-        };
-        if order.is_ne() {
-            return order;
-        }
-    }
 }
 
 /// Whether a name is like a pattern with `*` and `?`. Large and small letters are the same.

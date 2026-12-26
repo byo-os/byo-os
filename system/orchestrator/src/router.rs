@@ -307,6 +307,21 @@ impl Router {
         batches.next()
     }
 
+    /// The latest batch that waits, and has a new object in it.
+    fn batch_that_makes(&mut self, id: &QualifiedId) -> Option<&mut PendingBatch> {
+        let index = self.pending_batches.iter().rposition(|batch| {
+            let client = batch.from.and_then(|pid| self.client_name(pid));
+            client == Some(id.client())
+                && batch.commands.iter().any(|cmd| match cmd {
+                    Command::Upsert { id: new, .. } => {
+                        client.is_some_and(|c| crate::id::qualify(c, new) == id.as_str())
+                    }
+                    _ => false,
+                })
+        })?;
+        self.pending_batches.get_mut(index)
+    }
+
     /// Handle pre-parsed BYO commands from a process.
     fn handle_byo(&mut self, from: ProcessId, commands: Vec<Command>) {
         let Some(client) = self.client_name(from).map(str::to_owned) else {
@@ -1752,6 +1767,18 @@ impl Router {
         let (target_pid, obj_type) = match self.state.get(&qid) {
             Some(obj) => (obj.owner, obj.kind.as_type().map(|s| s.to_owned())),
             None => {
+                // Whoever draws it can know it before it is there, as others haven't answered yet.
+                if let Some(batch) = self.batch_that_makes(&qid) {
+                    let event = Command::Event {
+                        kind: kind.clone(),
+                        seq,
+                        id: qualified_id.into(),
+                        props: props.to_vec(),
+                    };
+                    let commands = vec![event];
+                    batch.then.push(RouterMsg::Byo { from, commands });
+                    return;
+                }
                 tracing::warn!(
                     "handle_event: {qid} not in state tree (event={} from={client})",
                     kind.as_str()

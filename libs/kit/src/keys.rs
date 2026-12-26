@@ -91,6 +91,40 @@ impl KeyStyle {
     }
 }
 
+/// Whether a `keydown` is one of the shortcuts that menus show, such as `Ctrl+Shift+N`. The first
+/// one that fits counts if there are several.
+pub fn is_shortcut(keys: &str, props: &[Prop]) -> bool {
+    let (mods, key) = match keys.strip_suffix("++") {
+        Some(mods) => (mods, "+"),
+        None => keys.rsplit_once('+').unwrap_or(("", keys)),
+    };
+    let wants = |names: &[&str]| {
+        let mut mods = mods.split('+').map(|m| m.trim().to_lowercase());
+        mods.any(|m| names.contains(&m.as_str()))
+    };
+    let has = |name| crate::props::has(props, name);
+    let pressed = crate::props::get(props, "key").unwrap_or_default();
+    let name = match key.trim().to_lowercase().as_str() {
+        "left" => "arrowleft".to_owned(),
+        "right" => "arrowright".to_owned(),
+        "up" => "arrowup".to_owned(),
+        "down" => "arrowdown".to_owned(),
+        "return" => "enter".to_owned(),
+        "space" => " ".to_owned(),
+        "del" => "delete".to_owned(),
+        "esc" => "escape".to_owned(),
+        other => other.to_owned(),
+    };
+    // Plus is on another key with Shift on most keyboards, and people don't care.
+    let is_plus = name == "+" && matches!(pressed, "+" | "=");
+    let has_symbol = name.chars().all(|c| !c.is_alphanumeric()) && name != " ";
+    (is_plus || pressed.to_lowercase() == name)
+        && wants(&["ctrl", "control", "meta", "super", "cmd"])
+            == (has("mod-ctrl") || has("mod-meta"))
+        && wants(&["alt", "option"]) == has("mod-alt")
+        && (has_symbol || wants(&["shift"]) == has("mod-shift"))
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -109,5 +143,27 @@ mod tests {
         assert_eq!(show("Hyper+x"), "Hyper+x");
         assert_eq!(show("Alt+Return"), "⌥↩");
         assert_eq!(KeyStyle::Pc.show("Ctrl+S"), "Ctrl+S");
+    }
+
+    #[test]
+    fn shortcuts() {
+        let press = |text: &str| {
+            let all = byo::parser::parse(&format!("!keydown 0 x {text}")).unwrap();
+            match all.into_iter().next() {
+                Some(byo::Command::Event { props, .. }) => props,
+                _ => panic!("not an event"),
+            }
+        };
+        assert!(is_shortcut(
+            "Ctrl+Shift+N",
+            &press("key=N mod-ctrl mod-shift")
+        ));
+        assert!(!is_shortcut("Ctrl+N", &press("key=N mod-ctrl mod-shift")));
+        assert!(is_shortcut("Ctrl++", &press("key='=' mod-meta")));
+        assert!(is_shortcut("Ctrl+0", &press("key=0 mod-ctrl")));
+        assert!(is_shortcut("Alt+Left", &press("key=ArrowLeft mod-alt")));
+        assert!(!is_shortcut("Alt+Left", &press("key=ArrowLeft")));
+        assert!(is_shortcut("Space", &press("key=' '")));
+        assert!(is_shortcut("F2", &press("key=F2")));
     }
 }

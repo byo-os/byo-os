@@ -53,7 +53,7 @@ pub fn thumbnail(path: &Path, kind: &str, size: u32) -> Option<Picture> {
         .iter()
         .find(|(s, _)| *s >= size)
         .map_or(size, |s| s.0);
-    let picture = picture(path, kind, made)?;
+    let picture = picture(path, kind, made, 1)?;
     // Small ones are quick to make.
     if let Some(cache) = cache.filter(|_| picture.width.max(picture.height) >= 128) {
         cache.write(&picture);
@@ -61,18 +61,85 @@ pub fn thumbnail(path: &Path, kind: &str, size: u32) -> Option<Picture> {
     Some(picture.shrink(size))
 }
 
-/// A picture of a file, without keeping it.
-pub fn picture(path: &Path, kind: &str, size: u32) -> Option<Picture> {
+/// The sizes of all pages of a document, or that of a picture, in pixels without zoom
+pub fn pages(path: &Path, kind: &str) -> Vec<(u32, u32)> {
+    if kind == "application/pdf" {
+        let text = output("pdfinfo", &["-f", "1", "-l", "100000"], path, &[]);
+        return parse_pages(&String::from_utf8_lossy(&text.unwrap_or_default()));
+    }
+    let is_small = std::fs::metadata(path).is_ok_and(|i| i.is_file() && i.len() <= MAX_FILE);
+    if !kind.starts_with("image/") || !is_small {
+        return Vec::new();
+    }
+    let data = std::fs::read(path).ok();
+    data.and_then(|d| icons::dimensions(&d))
+        .into_iter()
+        .collect()
+}
+
+/// `Page    1 size: 595.28 x 841.89 pts (A4)`, and how it is turned in another line
+fn parse_pages(text: &str) -> Vec<(u32, u32)> {
+    let mut pages: Vec<(u32, u32)> = Vec::new();
+    for line in text.lines() {
+        let words: Vec<&str> = line.split_whitespace().collect();
+        match words[..] {
+            ["Page", _, "size:", width, "x", height, ..] => {
+                let side = |side: &str| {
+                    let points = side.parse::<f64>().unwrap_or(0.0).clamp(1.0, 20_000.0);
+                    (points * 96.0 / 72.0).round() as u32
+                };
+                pages.push((side(width), side(height)));
+            }
+            ["Page", _, "rot:", "90" | "270"] => {
+                if let Some(page) = pages.last_mut() {
+                    *page = (page.1, page.0);
+                }
+            }
+            _ => {}
+        }
+    }
+    pages
+}
+
+/// Turn it to the right, by 90, 180 or 270 degrees.
+pub fn turn(picture: Picture, degrees: u32) -> Picture {
+    let (width, height) = (picture.width as usize, picture.height as usize);
+    let (new_width, new_height) = match degrees {
+        90 | 270 => (height, width),
+        180 => (width, height),
+        _ => return picture,
+    };
+    let old = picture.rgba.as_chunks::<4>().0;
+    let mut rgba = Vec::with_capacity(picture.rgba.len());
+    for y in 0..new_height {
+        for x in 0..new_width {
+            let (x, y) = match degrees {
+                90 => (y, height - 1 - x),
+                180 => (width - 1 - x, height - 1 - y),
+                _ => (width - 1 - y, x),
+            };
+            rgba.extend(old[y * width + x]);
+        }
+    }
+    Picture {
+        width: new_width as u32,
+        height: new_height as u32,
+        rgba,
+    }
+}
+
+/// A picture of a file, or of one of its pages, without keeping it.
+pub fn picture(path: &Path, kind: &str, size: u32, page: u32) -> Option<Picture> {
     let info = std::fs::metadata(path).ok().filter(|i| i.is_file())?;
     if kind == "application/pdf" {
-        let size = size.to_string();
+        let (size, page) = (size.to_string(), page.to_string());
         let args = [
             "-png",
             "-singlefile",
             "-f",
-            "1",
+            &page,
             "-l",
-            "1",
+            &page,
             "-scale-to",
             &size,
         ];
@@ -109,6 +176,11 @@ pub fn picture(path: &Path, kind: &str, size: u32) -> Option<Picture> {
 
 /// Run a program that writes a PNG.
 fn run(name: &str, before: &[&str], path: &Path, after: &[&str], size: u32) -> Option<Picture> {
+    icons::decode(&output(name, before, path, after)?, size)
+}
+
+/// What a program writes about a file
+fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Option<Vec<u8>> {
     // A name that begins with a dash or `http:` isn't an option or an address.
     let path = std::path::absolute(path).ok()?;
     let mut child = Command::new(name)
@@ -141,8 +213,7 @@ fn run(name: &str, before: &[&str], path: &Path, after: &[&str], size: u32) -> O
             }
         }
     }
-    let data = reader.join().ok()??;
-    icons::decode(&data, size)
+    reader.join().ok()?
 }
 
 /// Where a thumbnail is, as in the thumbnail specification of freedesktop.org.
@@ -267,9 +338,34 @@ mod tests {
     }
 
     #[test]
+    fn sizes_of_pages() {
+        let text = "Pages:   2\nPage    1 size: 72 x 144 pts\nPage    1 rot:  0\n\
+                    Page    2 size: 720 x 540 pts (letter)\nPage    2 rot:  90\n";
+        assert_eq!(parse_pages(text), [(96, 192), (720, 960)]);
+    }
+
+    #[test]
+    fn turning() {
+        let picture = || Picture {
+            width: 3,
+            height: 1,
+            rgba: [1, 2, 3].iter().flat_map(|c| [*c; 4]).collect(),
+        };
+        let colors = |degrees| {
+            let turned = turn(picture(), degrees);
+            let first: Vec<u8> = turned.rgba.iter().step_by(4).copied().collect();
+            (turned.width, first)
+        };
+        assert_eq!(colors(0), (3, vec![1, 2, 3]));
+        assert_eq!(colors(90), (1, vec![1, 2, 3]));
+        assert_eq!(colors(180), (3, vec![3, 2, 1]));
+        assert_eq!(colors(270), (1, vec![3, 2, 1]));
+    }
+
+    #[test]
     fn nothing_from_what_is_none() {
-        assert_eq!(picture(Path::new("/"), "image/png", 64), None);
-        assert_eq!(picture(Path::new("/dev/null"), "video/mp4", 64), None);
+        assert_eq!(picture(Path::new("/"), "image/png", 64, 1), None);
+        assert_eq!(picture(Path::new("/dev/null"), "video/mp4", 64, 1), None);
         assert!(start_of(Path::new("/dev/zero"), 10).is_empty());
     }
 }

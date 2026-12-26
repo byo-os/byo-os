@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal open; do
+for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -33,6 +33,8 @@ install -Dm644 apps/preferences/byo-preferences.desktop \
   "$root/usr/share/applications/byo-preferences.desktop"
 install -Dm644 apps/terminal/byo-terminal.desktop \
   "$root/usr/share/applications/byo-terminal.desktop"
+install -Dm644 apps/viewer/byo-viewer.desktop \
+  "$root/usr/share/applications/byo-viewer.desktop"
 # Only programs in our sessions find these, see byo-session.
 mkdir -p "$root/usr/lib/byo-os/bin"
 ln -sfn ../../../bin/byo-open "$root/usr/lib/byo-os/bin/xdg-open"

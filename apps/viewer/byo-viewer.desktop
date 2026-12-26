@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Viewer
+GenericName=Viewer for pictures and documents
+Comment=Look at pictures and PDF files
+Keywords=image;photo;pdf;preview;document;
+Icon=image-x-generic
+Exec=byo-viewer %F
+Categories=Graphics;Viewer;
+MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/svg+xml;image/svg+xml-compressed;image/x-icon;image/vnd.microsoft.icon;image/avif;image/heif;image/heic;image/jxl;image/x-exr;image/x-tga;image/x-portable-pixmap;image/x-portable-anymap;image/vnd.adobe.photoshop;application/pdf;
+StartupWMClass=org.byo.Viewer
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

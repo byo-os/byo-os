@@ -69,6 +69,33 @@ pub fn rank(texts: &[&str], query: &str) -> Option<u32> {
     (count > 0).then(|| total / count)
 }
 
+/// As people would sort them: `a2` before `A10`.
+pub fn compare_names(a: &str, b: &str) -> std::cmp::Ordering {
+    let (mut x, mut y) = (a.chars().peekable(), b.chars().peekable());
+    loop {
+        let (Some(&c), Some(&d)) = (x.peek(), y.peek()) else {
+            let order = x.peek().is_some().cmp(&y.peek().is_some());
+            return order.then_with(|| a.cmp(b));
+        };
+        let order = if c.is_ascii_digit() && d.is_ascii_digit() {
+            let number = |chars: &mut std::iter::Peekable<std::str::Chars>| {
+                let digits = std::iter::from_fn(|| chars.next_if(char::is_ascii_digit));
+                let digits: String = digits.collect();
+                digits.trim_start_matches('0').to_owned()
+            };
+            let (m, n) = (number(&mut x), number(&mut y));
+            m.len().cmp(&n.len()).then(m.cmp(&n))
+        } else {
+            x.next();
+            y.next();
+            c.to_lowercase().cmp(d.to_lowercase())
+        };
+        if order.is_ne() {
+            return order;
+        }
+    }
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;

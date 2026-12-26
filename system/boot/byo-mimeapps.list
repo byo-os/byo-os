@@ -1,3 +1,23 @@
 # Which apps open what, unless someone chooses others
 [Default Applications]
 inode/directory=byo-explorer.desktop
+image/png=byo-viewer.desktop
+image/jpeg=byo-viewer.desktop
+image/gif=byo-viewer.desktop
+image/webp=byo-viewer.desktop
+image/bmp=byo-viewer.desktop
+image/tiff=byo-viewer.desktop
+image/svg+xml=byo-viewer.desktop
+image/svg+xml-compressed=byo-viewer.desktop
+image/x-icon=byo-viewer.desktop
+image/vnd.microsoft.icon=byo-viewer.desktop
+image/avif=byo-viewer.desktop
+image/heif=byo-viewer.desktop
+image/heic=byo-viewer.desktop
+image/jxl=byo-viewer.desktop
+image/x-exr=byo-viewer.desktop
+image/x-tga=byo-viewer.desktop
+image/x-portable-pixmap=byo-viewer.desktop
+image/x-portable-anymap=byo-viewer.desktop
+image/vnd.adobe.photoshop=byo-viewer.desktop
+application/pdf=byo-viewer.desktop

@@ -160,6 +160,15 @@ Thumbnails are shared with other programs, in `~/.cache/thumbnails`. Pictures ar
 `byo-preview` itself, videos and rare kinds of pictures with `ffmpeg`, and PDFs with
 `pdftoppm`, if they are installed.
 
+A `file-preview` can show more than the first page, for apps such as `byo-viewer`:
+
+| Prop     |                                                                             |
+|----------|-----------------------------------------------------------------------------|
+| `page`   | Which one, from 1                                                           |
+| `detail` | How many pixels its longer side should have. It fills its space then, even if it is larger than the picture |
+| `turn`   | 90, 180 or 270 degrees to the right                                         |
+| `events` | With `load`, it says what there is: `!load 0 p type=application/pdf pages=2 sizes="794x1123,794x1123"`. The sizes are in pixels, without zoom. Text and so on has no pages |
+
 ## Limits
 
 - These are the files of the computer that the daemon runs on.

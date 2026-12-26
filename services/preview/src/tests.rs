@@ -17,6 +17,7 @@ impl Test {
             queue: Queue::default(),
             shown: HashMap::new(),
             next: 0,
+            events: 0,
         };
         let take = Box::new(take);
         Self { previews, take }
@@ -80,6 +81,10 @@ fn previews_of_text() {
         kind: None,
         size: None,
         modified: String::new(),
+        page: 1,
+        detail: None,
+        turn: 0,
+        tells: false,
     };
     let text = Made::Text("one    two\nthree".into());
     assert_eq!(make(&job("a.txt")), Some(text));
@@ -111,4 +116,27 @@ fn previews_fit() {
         out.contains("width=100.0 height=50.0"),
         "not larger than it is: {out}"
     );
+}
+
+#[test]
+fn pages_and_sizes() {
+    let mut t = Test::new();
+    let props = "kind=file-preview path=/a.pdf page=3 detail=2000 turn=-90 events=load";
+    t.send(&format!("?expand 0 app:p {props}"));
+    let job = t.jobs().remove(0);
+    assert_eq!((job.page, job.detail, job.turn), (3, Some(2000), 270));
+    t.previews.tell(&job, &[(10, 20), (30, 40)]);
+    let out = (t.take)();
+    assert!(
+        out.contains("!load 0 app:p type=application/pdf pages=2 sizes=\"10x20,30x40\""),
+        "{out}"
+    );
+    let picture = Picture {
+        width: 100,
+        height: 50,
+        rgba: vec![0; 100 * 50 * 4],
+    };
+    t.previews.made(&job, Some(Made::Picture(picture)));
+    let out = t.send("!resize 1 preview:p1-root width=600 height=600");
+    assert!(out.contains("width=600.0 height=300.0"), "it fills: {out}");
 }

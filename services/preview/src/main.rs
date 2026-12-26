@@ -16,7 +16,7 @@ use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, val};
-use byo_kit::props::get;
+use byo_kit::props::{get, number};
 use byo_kit::types;
 
 /// So much of a text is shown.
@@ -25,6 +25,9 @@ const TEXT_LINES: usize = 300;
 
 /// How large a preview is made, in pixels.
 const PREVIEW: u32 = 1600;
+
+/// The largest picture that can be asked for
+const MOST: u32 = 8192;
 
 /// What has to be made.
 #[derive(Debug, Clone, PartialEq)]
@@ -35,6 +38,12 @@ struct Job {
     /// `None` for a preview
     size: Option<u32>,
     modified: String,
+    page: u32,
+    /// How many pixels the longer side should have, instead of all that fits
+    detail: Option<u32>,
+    turn: u32,
+    /// Whoever wants it is told what there is.
+    tells: bool,
 }
 
 #[derive(Debug, PartialEq)]
@@ -48,6 +57,8 @@ enum Made {
 enum Input {
     Commands(Vec<Command>),
     Made(Job, Option<Made>),
+    /// The sizes of its pages
+    Pages(Job, Vec<(u32, u32)>),
     End,
 }
 
@@ -68,7 +79,11 @@ impl Shown {
     fn fit(&self, width: u32, height: u32) -> [Prop; 2] {
         let (width, height) = (f64::from(width), f64::from(height));
         let space = self.job.size.map_or(self.space, |s| (s.into(), s.into()));
-        let scale = (space.0 / width).min(space.1 / height).min(1.0);
+        let most = match self.job.detail {
+            Some(_) => f64::INFINITY,
+            None => 1.0,
+        };
+        let scale = (space.0 / width).min(space.1 / height).min(most);
         [("width", width), ("height", height)]
             .map(|(name, side)| val(name, format!("{:.1}", (side * scale).max(1.0))))
     }
@@ -85,6 +100,8 @@ struct Previews {
     queue: Queue,
     shown: HashMap<String, Shown>,
     next: u64,
+    /// The number of the next event
+    events: u64,
 }
 
 fn make(job: &Job) -> Option<Made> {
@@ -95,8 +112,9 @@ fn make(job: &Job) -> Option<Made> {
     if let Some(size) = job.size {
         return make::thumbnail(&job.path, &kind, size * 2).map(Made::Picture);
     }
-    if let Some(picture) = make::picture(&job.path, &kind, PREVIEW) {
-        return Some(Made::Picture(picture));
+    let size = job.detail.unwrap_or(PREVIEW);
+    if let Some(picture) = make::picture(&job.path, &kind, size, job.page) {
+        return Some(Made::Picture(make::turn(picture, job.turn)));
     }
     let start = make::start_of(&job.path, TEXT_LENGTH);
     if !start.is_empty() && types::is_text(&start) {
@@ -188,6 +206,10 @@ impl Previews {
             kind: get(props, "type").map(str::to_owned),
             size: is_thumbnail.then(|| size.unwrap_or(64u32).clamp(8, 512)),
             modified: get(props, "modified").unwrap_or_default().to_owned(),
+            page: number(props, "page").map_or(1, |p| (p as u32).max(1)),
+            detail: number(props, "detail").map(|d| (d as u32).clamp(16, MOST)),
+            turn: number(props, "turn").map_or(0, |t| (t as i64).rem_euclid(360) as u32),
+            tells: get(props, "events").is_some_and(|e| e.contains("load")),
         };
         let class = get(props, "class").unwrap_or_default().to_owned();
         let old = self.shown.remove(id);
@@ -220,6 +242,28 @@ impl Previews {
             queue.push_front(job);
             wake.notify_one();
         }
+    }
+
+    /// Tell whoever asked for it what there is in a file.
+    fn tell(&mut self, job: &Job, pages: &[(u32, u32)]) {
+        if self
+            .shown
+            .get(&job.id)
+            .is_none_or(|s| s.job.path != job.path)
+        {
+            return;
+        }
+        let kind = job.kind.clone();
+        let kind = kind.unwrap_or_else(|| make::kind_of(&job.path).to_owned());
+        let sizes = pages.iter().map(|(w, h)| format!("{w}x{h}"));
+        let props = [
+            val("type", kind),
+            val("pages", pages.len().to_string()),
+            val("sizes", sizes.collect::<Vec<_>>().join(",")),
+        ];
+        self.out
+            .batch(|em| em.event("load", self.events, &job.id, &props));
+        self.events += 1;
     }
 
     fn made(&mut self, job: &Job, made: Option<Made>) {
@@ -329,6 +373,13 @@ fn work(queue: &Queue, sender: &Sender<Input>) {
                 }
             }
         };
+        if job.tells {
+            let pages = std::panic::catch_unwind(|| {
+                let kind = job.kind.as_deref();
+                make::pages(&job.path, kind.unwrap_or_else(|| make::kind_of(&job.path)))
+            });
+            let _ = sender.send(Input::Pages(job.clone(), pages.unwrap_or_default()));
+        }
         // Decoders shouldn't panic, but the others can go on if one does.
         let made = std::panic::catch_unwind(|| make(&job)).unwrap_or(None);
         if sender.send(Input::Made(job, made)).is_err() {
@@ -351,6 +402,7 @@ fn main() {
         queue,
         shown: HashMap::new(),
         next: 0,
+        events: 0,
     };
     previews
         .out
@@ -366,6 +418,7 @@ fn main() {
                 commands.into_iter().for_each(|c| previews.command(c));
             }
             Input::Made(job, made) => previews.made(&job, made),
+            Input::Pages(job, pages) => previews.tell(&job, &pages),
             Input::End => break,
         }
     }

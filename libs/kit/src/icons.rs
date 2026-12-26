@@ -247,6 +247,24 @@ pub fn decode(data: &[u8], size: u32) -> Option<Picture> {
     Some(decode_pixels(data).ok()?.shrink(size))
 }
 
+/// How wide and high a picture in a file is, without reading all of it
+pub fn dimensions(data: &[u8]) -> Option<(u32, u32)> {
+    let start = String::from_utf8_lossy(&data[..data.len().min(1024)]).into_owned();
+    if start.contains("<svg") || data.starts_with(&[0x1f, 0x8b]) {
+        let size = usvg::Tree::from_data(data, &usvg::Options::default(), &Default::default());
+        let size = size.ok()?.size().to_int_size();
+        return Some((size.width(), size.height()));
+    }
+    let reader = image::ImageReader::new(std::io::Cursor::new(data));
+    let mut decoder = reader.with_guessed_format().ok()?.into_decoder().ok()?;
+    let (width, height) = decoder.dimensions();
+    use image::metadata::Orientation as O;
+    Some(match decoder.orientation().ok()? {
+        O::Rotate90 | O::Rotate270 | O::Rotate90FlipH | O::Rotate270FlipH => (height, width),
+        _ => (width, height),
+    })
+}
+
 /// A name, a path or a `file:` URI, and maybe where the app has its own icons.
 pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     let path = match icon.strip_prefix("file://") {

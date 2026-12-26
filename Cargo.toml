@@ -8,6 +8,7 @@ members = [
     "apps/panel",
     "apps/preferences",
     "apps/terminal",
+    "apps/viewer",
     "libs/byo",
     "libs/byo-macros",
     "libs/kit",
