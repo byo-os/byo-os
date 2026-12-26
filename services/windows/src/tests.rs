@@ -113,6 +113,20 @@ fn windows_that_are_too_large() {
 }
 
 #[test]
+fn windows_that_grow_by_themselves() {
+    let mut t = Test::new();
+    let place = "x=500 y=436";
+    t.open("a", &format!("width=400 height=300 {place}"));
+    t.open("a", &format!("width=450 height=300 {place}"));
+    assert_eq!(t.at("a"), (500.0, 400.0));
+    t.open("a", &format!("width=700 height=600 {place}"));
+    assert_eq!(t.at("a"), (300.0, 164.0));
+    let out = t.open("a", &format!("width=1200 height=600 {place}"));
+    has(&out, " width=1000 height=600 ");
+    assert_eq!(t.at("a"), (0.0, 164.0));
+}
+
+#[test]
 fn moving_and_snapping() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300 x=100 y=136");

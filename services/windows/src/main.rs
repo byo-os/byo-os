@@ -465,7 +465,15 @@ impl Daemon {
         let window = self.windows.get_mut(id).expect("just added");
         let was_restored = is_new && window.is_placed;
         let (bar, was_placed) = (window.bar(), window.is_placed);
+        let (old_size, was_asked) = (window.size, window.wanted.is_some());
         let is_moved = window.set_props(id, props);
+        // Nobody else wanted that, such as someone who drags an edge.
+        let is_own_size = !is_new
+            && was_placed
+            && !was_asked
+            && window.dragged.is_none()
+            && window.mode == Mode::Floating
+            && window.size != old_size;
         let bar_changed = bar != window.bar() && window.mode != Mode::Floating;
         let mut size = None;
         if self.screen.w > 0.0 && window.size.w > 0.0 {
@@ -473,6 +481,9 @@ impl Daemon {
                 size = self.place(id);
             } else if is_moved {
                 size = self.fit(id);
+            } else if is_own_size {
+                size = self.fit(id);
+                self.keep_visible(id, old_size, size);
             }
         }
         if was_restored {
@@ -512,7 +523,7 @@ impl Daemon {
             self.configure(id, size)?;
         }
         if !is_new {
-            return match is_moved || is_placed != was_placed {
+            return match is_moved || is_own_size || is_placed != was_placed {
                 true => self.save(id),
                 false => Ok(()),
             };
@@ -567,6 +578,26 @@ impl Daemon {
                 h: window.size.h.min(most.h),
             })
         })
+    }
+
+    /// An app has made its window larger by itself, so it may go over the edges now. What was on
+    /// the screen stays there, and what fits on it isn't cut off.
+    fn keep_visible(&mut self, id: &str, old: Size, new: Option<Size>) {
+        let free = self.free();
+        let window = self.windows.get_mut(id).expect("it is there");
+        let (size, bar) = (new.unwrap_or(window.size), window.bar());
+        let shift = |at: f64, old: f64, new: f64, start: f64, all: f64| {
+            let was_visible = at >= start && at + old <= start + all;
+            match was_visible {
+                true => at.min(start + all - new).max(start).round(),
+                false => at,
+            }
+        };
+        let (at, area) = (window.at, free.size);
+        window.at = Point {
+            x: shift(at.x, old.w, size.w, free.at.x, area.w),
+            y: shift(at.y, old.h + bar, size.h + bar, free.at.y, area.h),
+        };
     }
 
     /// Find a place for a new window. Returns the size that it should get if it is too large.
