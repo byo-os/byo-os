@@ -402,52 +402,31 @@ fn icon_of_license(id: &str) -> Option<String> {
         LazyLock::new(|| byo_kit::icons::file_of("license-mit", 16).is_some());
     HAS_ANY.then(|| {
         format!(
-            "fd:{} {}",
-            picture_of(id),
+            "{} {}",
+            pictures_of(id),
             icon_of_kind(byo_licenses::spdx::kind_of(id))
         )
     })
 }
 
-fn picture_of(id: &str) -> &'static str {
-    // The first that fits, so those that start like others come before them
-    const PICTURES: [(&str, &str); 32] = [
-        ("mit", "license-mit"),
-        ("x11", "license-mit"),
-        ("apache", "license-apache"),
-        ("bsd", "license-bsd"),
-        ("0bsd", "license-bsd"),
-        ("isc", "license-isc"),
-        ("zlib", "license-zlib"),
-        ("libpng", "license-zlib"),
-        ("bsl", "license-bsl"),
-        ("boost", "license-bsl"),
-        ("unicode", "license-unicode"),
-        ("ofl", "license-ofl"),
-        ("cc0", "license-cc0"),
-        ("cc-pddc", "license-cc0"),
-        ("cc-", "license-cc"),
-        ("agpl", "license-agpl"),
-        ("lgpl", "license-lgpl"),
-        ("gpl", "license-gpl"),
-        ("gfdl", "license-gfdl"),
-        ("mpl", "license-mpl"),
-        ("epl", "license-epl"),
-        ("eupl", "license-epl"),
-        ("cddl", "license-epl"),
-        ("artistic", "license-artistic"),
-        ("perl", "license-artistic"),
-        ("unlicense", "license-unlicense"),
-        ("wtfpl", "license-unlicense"),
-        ("public-domain", "license-public-domain"),
-        ("public domain", "license-public-domain"),
-        ("expat", "license-mit"),
-        ("mozilla", "license-mpl"),
-        ("creative", "license-cc"),
-    ];
-    let id = id.to_lowercase();
-    let found = PICTURES.iter().find(|(start, _)| id.starts_with(start));
-    found.map_or("license-other", |(_, picture)| picture)
+/// Names for the picture, the most exact one first: for `LGPL-2.1-or-later`, those with 2.1, with 2 and without a version.
+fn pictures_of(id: &str) -> String {
+    let id = id.to_lowercase().replace([' ', '.'], "-");
+    let id = id.trim_end_matches("-or-later").trim_end_matches("-only");
+    let id = match id.split('-').next() {
+        Some("expat") => "mit",
+        Some("boost") => "bsl",
+        Some("libpng") => "zlib",
+        Some("mozilla") => "mpl",
+        Some("perl") => "artistic",
+        _ => id,
+    };
+    let names = std::iter::successors(Some(id), |id: &&str| {
+        let (start, _) = id.rsplit_once('-')?;
+        (*id != "public-domain").then_some(start)
+    });
+    let names: Vec<_> = names.map(|n| format!("fd:license-{n}")).collect();
+    names.join(" ")
 }
 
 fn icon_of_source(source: Source) -> &'static str {
@@ -1112,15 +1091,15 @@ mod tests {
 
     #[test]
     fn pictures_of_licenses() {
-        for (id, picture) in [
-            ("MIT-0", "license-mit"),
-            ("LGPL-2.1-or-later", "license-lgpl"),
-            ("CC0-1.0", "license-cc0"),
-            ("CC-BY-SA-3.0", "license-cc"),
-            ("0BSD", "license-bsd"),
-            ("TCL", "license-other"),
+        for (id, names) in [
+            ("MIT-0", "mit-0 mit"),
+            ("LGPL-2.1-or-later", "lgpl-2-1 lgpl-2 lgpl"),
+            ("CC-BY-SA-3.0", "cc-by-sa-3-0 cc-by-sa-3 cc-by-sa cc-by cc"),
+            ("Expat", "mit"),
+            ("Public domain", "public-domain"),
         ] {
-            assert_eq!(picture_of(id), picture, "{id}");
+            let names = names.split(' ').map(|n| format!("fd:license-{n}"));
+            assert_eq!(pictures_of(id), names.collect::<Vec<_>>().join(" "), "{id}");
         }
     }
 

@@ -34,42 +34,9 @@ simpler there, not only smaller. They are shown on light and dark backgrounds.
 
 ## 3. Licenses
 
-For the app Licenses, which uses them as soon as they are there. They are shown at 16, 24 and 48 pixels. All should be one
-family, such as seals or certificates with a sign on them, and not the logos of those who wrote the licenses, as these are
-trademarks.
-
-Kinds of licenses. Their colors are those of the bar in the app, so these should be the main ones here, too:
-
-| Name | Color | Picture | Now |
-|------|-------|---------|-----|
-| `license-permissive` | sky blue, `#0ea5e9` | Do what you want, but keep the notice: an open padlock or a thumb up | 👍 |
-| `license-weak-copyleft` | amber, `#f59e0b` | Changes to it stay open, what is around it doesn't have to: a branch, or an arrow around a part of something | A branch |
-| `license-copyleft` | violet, `#8b5cf6` | All that contains it stays open: a mirrored © or arrows in a circle | Two arrows |
-| `license-public-domain` | green, `#10b981` | No conditions: a crossed out ©, or a globe | A globe |
-| `license-other` | gray, `#a1a1aa` | Unknown, or with terms of its own: a question mark | A question mark |
-
-The most usual licenses, each in the color of its kind:
-
-| Name | For | On it |
-|------|-----|-------|
-| `license-mit` | MIT, MIT-0, X11 | “MIT” |
-| `license-apache` | Apache-2.0 | A feather |
-| `license-bsd` | BSD with 2, 3 and 4 clauses, 0BSD | “BSD” |
-| `license-isc` | ISC | “ISC” |
-| `license-zlib` | Zlib, libpng | Something that is squeezed |
-| `license-bsl` | BSL-1.0 (Boost) | An arrow up |
-| `license-unicode` | Unicode | “U+” |
-| `license-ofl` | OFL-1.1, for fonts | “Aa” |
-| `license-cc` | CC-BY and others of Creative Commons | “cc” |
-| `license-gpl` | GPL | “GPL” |
-| `license-agpl` | AGPL | “GPL” with a cloud or a network |
-| `license-lgpl` | LGPL | “GPL”, a part of it only |
-| `license-gfdl` | GFDL, for documents | A book |
-| `license-mpl` | MPL-2.0 | “MPL” |
-| `license-epl` | EPL, EUPL, CDDL | “EPL” |
-| `license-artistic` | Artistic, Perl | A palette |
-| `license-cc0` | CC0-1.0 | “0” |
-| `license-unlicense` | Unlicense, WTFPL | A crossed out page |
+These are drawn. Licenses looks for `license-` and the identifier of SPDX, in lower case and with `-` instead of a dot, and leaves
+out parts at the end until there is one: `license-lgpl-2-1`, `license-lgpl-2`, `license-lgpl`. The last one is that of the
+kind: `license-permissive`, `license-weak-copyleft`, `license-copyleft`, `license-public-domain` or `license-other`.
 
 ## 4. Kinds of files
 
