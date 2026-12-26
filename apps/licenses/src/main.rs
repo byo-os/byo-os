@@ -824,7 +824,17 @@ impl App {
                         self.page(|page| page.focus("list", seat));
                     }
                 }
-                (Some(("kind" | "seg", key)), "pointerdown") => {
+                (Some(("over", "bar")), "change") => {
+                    // Nothing, if the chosen one was pressed again
+                    let kind = spdx::Kind::from_key(value).or(match &self.filter.license {
+                        Some(License::Kind(kind)) => Some(*kind),
+                        _ => None,
+                    });
+                    if let Some(kind) = kind {
+                        self.toggle(&What::License(License::Kind(kind)));
+                    }
+                }
+                (Some(("kind", key)), "pointerdown") => {
                     if let Some(kind) = spdx::Kind::from_key(key) {
                         self.toggle(&What::License(License::Kind(kind)));
                     }

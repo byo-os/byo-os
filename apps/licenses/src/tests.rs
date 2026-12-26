@@ -221,15 +221,15 @@ fn the_overview_filters_as_well() {
     has_all(
         &out,
         &[
-            "+view seg-permissive",
-            "width=40.00%",
+            "+share-bar over-bar",
+            "permissive=2 blue",
             "+view kind-copyleft",
         ],
     );
-    let out = t.send("!pointerdown 0 seg-permissive");
+    let out = t.send("!change 0 over-bar value=permissive");
     assert_eq!(t.shown(), ["one", "two"]);
     // The others are still there, to choose them instead.
-    has_all(&out, &["+view seg-copyleft", "opacity-30"]);
+    has_all(&out, &["copyleft=", "value=permissive"]);
     t.send("!pointerdown 1 kind-copyleft");
     assert_eq!(t.shown(), ["bash"]);
     t.send("!pointerdown 2 kind-copyleft");

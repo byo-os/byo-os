@@ -293,6 +293,7 @@ fn top(app: &App) -> Vec<Part> {
         Part::new("text-field", app.field(), |id, page| {
             let props = [
                 val("placeholder", "Search"),
+                val("variant", "bubble"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -329,18 +330,22 @@ fn rows(app: &mut App, page: &mut Page) {
     let items = range.map(|i| {
         let row = &app.rows[i];
         Part::new("list-item", format!("r-{i}"), |id, page| {
-            let space = ["pl-2", "pl-5", "pl-8"][usize::from(row.depth.min(2))];
-            let look = match (&row.what, row.depth) {
-                (What::Heading, _) => "text-xs font-semibold text-fg-muted",
-                (What::AllHolders, _) => "text-sm text-fg-muted",
-                (_, 0) => "text-sm font-semibold text-fg",
+            // What belongs to something else is below its name, not its icon.
+            let space = match (&row.what, row.depth) {
+                (What::Place(Place::Source(_)), _) => "pl-6",
+                (What::License(License::Id(_)) | What::AllHolders, _) => "pl-8",
+                _ => "pl-2",
+            };
+            let look = match &row.what {
+                What::Heading => "text-xs font-semibold text-fg-muted",
+                What::AllHolders => "text-sm text-fg-muted",
                 _ => "text-sm text-fg",
             };
             let class = format!("w-full h-full flex-row items-center gap-2 pr-2 {space}");
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| {
-                if let What::License(License::Kind(kind)) = &row.what {
-                    dot(&format!("{id}-dot"), *kind, page);
+                if let Some(name) = icon_of_row(app, row) {
+                    icon(&format!("{id}-icon"), &name, 16, page);
                 }
                 let look = format!("{look} flex-1 min-w-0 truncate");
                 page.text(&format!("{id}-label"), &row.label, &look);
@@ -355,20 +360,123 @@ fn rows(app: &mut App, page: &mut Page) {
     app.parts.rows.update_in("list-view", "rows", items, page);
 }
 
-/// The color of a kind of licenses. These can be told apart by people who see colors differently, on light and on dark.
-fn color(kind: Kind) -> &'static str {
+/// The color of a kind of licenses, as a class and for a `share-bar`
+fn color(kind: Kind) -> (&'static str, &'static str) {
     match kind {
-        Kind::Permissive => "bg-sky-600",
-        Kind::Weak => "bg-amber-600",
-        Kind::Copyleft => "bg-violet-500",
-        Kind::PublicDomain => "bg-emerald-600",
-        Kind::Other => "bg-fg-faint",
+        Kind::Permissive => ("bg-sky-500", "blue"),
+        Kind::Weak => ("bg-amber-500", "orange"),
+        Kind::Copyleft => ("bg-violet-500", "purple"),
+        Kind::PublicDomain => ("bg-emerald-500", "green"),
+        Kind::Other => ("bg-fg-faint", "gray"),
     }
 }
 
 fn dot(id: &str, kind: Kind, page: &mut Page) {
-    let class = format!("w-2.5 h-2.5 shrink-0 rounded-full {}", color(kind));
+    let class = format!("w-2.5 h-2.5 shrink-0 rounded-full {}", color(kind).0);
     page.view(id, &class, |_| ());
+}
+
+fn icon(id: &str, name: &str, size: u32, page: &mut Page) {
+    let props = [
+        val("name", name),
+        val("size", size.to_string()),
+        val("class", "shrink-0"),
+    ];
+    page.put("icon", id, &props);
+}
+
+fn icon_of_kind(kind: Kind) -> &'static str {
+    match kind {
+        Kind::Permissive => "sf:hand.thumbsup.fill",
+        Kind::Weak => "sf:arrow.triangle.branch",
+        Kind::Copyleft => "sf:arrow.triangle.2.circlepath",
+        Kind::PublicDomain => "sf:globe",
+        Kind::Other => "sf:questionmark.circle.fill",
+    }
+}
+
+fn icon_of_source(source: Source) -> &'static str {
+    match source {
+        Source::Code => "sf:chevron.left.forwardslash.chevron.right fd:text-x-script",
+        Source::Art => "sf:photo.on.rectangle.angled fd:image-x-generic",
+        Source::Data => "sf:books.vertical.fill fd:x-office-address-book",
+        Source::Extra => "sf:puzzlepiece.extension.fill",
+        Source::Homebrew => "sf:mug.fill fd:package-x-generic",
+        _ => "sf:shippingbox.fill fd:package-x-generic",
+    }
+}
+
+/// A person, several, or a company
+fn icon_of_holder(name: &str) -> &'static str {
+    let name = name.to_lowercase();
+    let has = |all: &[&str]| {
+        let mut words = name.split(|c: char| !c.is_alphanumeric());
+        words.any(|w| all.contains(&w))
+    };
+    if has(&[
+        "inc",
+        "corp",
+        "corporation",
+        "ltd",
+        "limited",
+        "llc",
+        "gmbh",
+        "ag",
+        "ab",
+        "foundation",
+        "company",
+        "co",
+        "university",
+        "institute",
+        "laboratories",
+        "s",
+        "bv",
+        "oy",
+    ]) {
+        "sf:building.2.fill"
+    } else if has(&[
+        "authors",
+        "contributors",
+        "developers",
+        "project",
+        "team",
+        "others",
+        "community",
+        "members",
+    ]) {
+        "sf:person.2.fill"
+    } else {
+        "sf:person.fill"
+    }
+}
+
+/// Those with a window have one of their own.
+fn icon_of_program(app: &App, at: usize) -> String {
+    let own = app
+        .catalog
+        .programs
+        .get(at)
+        .filter(|p| !p.app_id.is_empty());
+    let found = own.and_then(|p| app.apps.iter().find(|(_, a)| a.app_id == p.app_id));
+    match found {
+        Some((id, _)) => format!("app:{}", id.rsplit(':').next().unwrap_or(id)),
+        None => "sf:gearshape.fill fd:application-x-executable".to_owned(),
+    }
+}
+
+fn icon_of_row(app: &App, row: &crate::rows::Row) -> Option<String> {
+    let name = match &row.what {
+        What::Place(Place::Everything) => "sf:square.stack.3d.up.fill",
+        What::Place(Place::Shipped) => "sf:square.grid.2x2.fill",
+        What::Place(Place::Computer) => "sf:desktopcomputer fd:computer",
+        What::Place(Place::Source(source)) => icon_of_source(*source),
+        What::Place(Place::Program(at)) => return Some(icon_of_program(app, *at)),
+        What::License(License::Kind(kind)) => icon_of_kind(*kind),
+        What::Holder(_) => icon_of_holder(&row.label),
+        // Those below a kind
+        What::License(_) | What::AllHolders | What::Heading => return None,
+    };
+    Some(name.to_owned())
 }
 
 /// What is above the list: the filters, and whether something is missing
@@ -492,20 +600,34 @@ fn middle(app: &mut App, page: &mut Page) {
     let items = range.filter_map(|i| {
         let package = app.catalog.get(app.shown[i])?;
         Some(Part::new("list-item", format!("i-{i}"), |id, page| {
-            let class = "w-full h-full flex-col justify-center gap-0.5 px-2";
+            let class = "w-full h-full flex-row items-center gap-2.5 px-2";
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| {
-                let class = "w-full flex-row items-center gap-2";
-                page.view(&format!("{id}-row"), class, |page| {
-                    let class = "text-sm text-fg truncate flex-1 min-w-0";
-                    page.text(&format!("{id}-name"), &package.name, class);
-                    if !package.version.is_empty() {
-                        let class = "text-xs text-fg-faint shrink-0";
-                        page.text(&format!("{id}-version"), &cut(&package.version, 18), class);
-                    }
+                icon(
+                    &format!("{id}-icon"),
+                    icon_of_source(package.source),
+                    24,
+                    page,
+                );
+                let class = "flex-1 min-w-0 flex-col gap-0.5";
+                page.view(&format!("{id}-texts"), class, |page| {
+                    let class = "w-full flex-row items-center gap-2";
+                    page.view(&format!("{id}-row"), class, |page| {
+                        let class = "text-sm text-fg truncate flex-1 min-w-0";
+                        page.text(&format!("{id}-name"), &package.name, class);
+                        if !package.version.is_empty() {
+                            let class = "text-xs text-fg-faint shrink-0";
+                            let version = cut(&package.version, 14);
+                            page.text(&format!("{id}-version"), &version, class);
+                        }
+                    });
+                    let class = "w-full flex-row items-center gap-1.5";
+                    page.view(&format!("{id}-about"), class, |page| {
+                        dot(&format!("{id}-dot"), package.kind, page);
+                        let class = format!("{SMALL} truncate flex-1 min-w-0");
+                        page.text(&format!("{id}-license"), &license_label(package), &class);
+                    });
                 });
-                let class = format!("{SMALL} truncate w-full");
-                page.text(&format!("{id}-license"), &license_label(package), &class);
             });
         }))
     });
@@ -619,13 +741,19 @@ fn head(app: &App, package: &Package) -> Part {
         // The text needs space, too.
         let class = "w-full shrink-0 max-h-[50%] flex-col gap-1.5 px-5 pt-1 pb-3 overflow-y-scroll";
         page.view(id, class, |page| {
-            let class = "text-lg font-semibold text-fg w-full break-words shrink-0";
-            let title = format!("{} {}", package.name, package.version);
-            page.text("head-name", title.trim(), class);
-            if !package.summary.is_empty() {
-                let class = "text-sm text-fg-muted w-full break-words shrink-0";
-                page.text("head-summary", &package.summary, class);
-            }
+            let class = "w-full shrink-0 flex-row items-center gap-3";
+            page.view("head-top", class, |page| {
+                icon("head-icon", icon_of_source(package.source), 48, page);
+                page.view("head-names", "flex-1 min-w-0 flex-col", |page| {
+                    let class = "text-lg font-semibold text-fg w-full break-words";
+                    let title = format!("{} {}", package.name, package.version);
+                    page.text("head-name", title.trim(), class);
+                    if !package.summary.is_empty() {
+                        let class = "text-sm text-fg-muted w-full break-words";
+                        page.text("head-summary", &package.summary, class);
+                    }
+                });
+            });
             page.view(
                 "head-license",
                 "w-full flex-row items-center gap-2 shrink-0",
@@ -680,7 +808,6 @@ fn overview(app: &App) -> Part {
         Some(License::Kind(kind)) => Some(*kind),
         _ => None,
     };
-    let is_faint = |kind: Kind| chosen.is_some_and(|c| c != kind);
     let share = |n: usize, of: usize| 100.0 * n as f64 / of.max(1) as f64;
     Part::new("view", "overview", |id, page| {
         let class = "w-full h-full flex-col gap-3 px-6 pt-2 pb-6 overflow-y-scroll";
@@ -694,20 +821,17 @@ fn overview(app: &App) -> Part {
             if total == 0 {
                 return;
             }
-            let class = "w-full h-5 shrink-0 flex-row gap-[2px] rounded-md overflow-clip";
-            page.view("over-bar", class, |page| {
-                for (kind, n) in &counts.kinds {
-                    let faint = if is_faint(*kind) { "opacity-30" } else { "" };
-                    let class = format!("h-full shrink min-w-[4px] {} {faint}", color(*kind));
-                    let props = [
-                        val("class", class.trim_end()),
-                        val("width", format!("{:.2}%", share(*n, total))),
-                        val("events", "pointerdown"),
-                        val("cursor", "pointer"),
-                    ];
-                    page.put("view", &format!("seg-{}", kind.key()), &props);
-                }
-            });
+            let options = counts.kinds.iter();
+            let options =
+                options.map(|(k, n)| format!("{}={n} {} {}", k.key(), color(*k).1, k.label()));
+            let options: Vec<_> = options.collect();
+            let props = [
+                val("options", options.join("\n")),
+                val("value", chosen.map_or("", Kind::key)),
+                flag("selectable"),
+                val("class", "w-full shrink-0"),
+            ];
+            page.put("share-bar", "over-bar", &props);
             page.view("over-legend", "w-full flex-col shrink-0", |page| {
                 for (kind, n) in &counts.kinds {
                     legend(*kind, *n, share(*n, total), chosen == Some(*kind), page);
@@ -741,7 +865,7 @@ fn line_class(is_chosen: bool) -> String {
 fn legend(kind: Kind, n: usize, percent: f64, is_chosen: bool, page: &mut Page) {
     let id = format!("kind-{}", kind.key());
     page.press(&id, &line_class(is_chosen), |page| {
-        dot(&format!("{id}-dot"), kind, page);
+        icon(&format!("{id}-icon"), icon_of_kind(kind), 24, page);
         page.view(&format!("{id}-names"), "flex-1 min-w-0 flex-col", |page| {
             page.text(
                 &format!("{id}-name"),
@@ -754,6 +878,7 @@ fn legend(kind: Kind, n: usize, percent: f64, is_chosen: bool, page: &mut Page) 
                 &format!("{SMALL} truncate"),
             );
         });
+        dot(&format!("{id}-dot"), kind, page);
         let class = "text-sm text-fg shrink-0";
         page.text(&format!("{id}-count"), &thousands(n), class);
         let percent = match percent {
@@ -774,6 +899,7 @@ fn legend(kind: Kind, n: usize, percent: f64, is_chosen: bool, page: &mut Page) 
 fn maker(i: usize, name: &str, n: usize, percent: f64, is_chosen: bool, page: &mut Page) {
     let id = format!("top-{i}");
     page.press(&id, &line_class(is_chosen), |page| {
+        icon(&format!("{id}-icon"), icon_of_holder(name), 16, page);
         let class = "text-sm text-fg truncate flex-1 min-w-0";
         page.text(&format!("{id}-name"), name, class);
         page.view(
@@ -781,7 +907,7 @@ fn maker(i: usize, name: &str, n: usize, percent: f64, is_chosen: bool, page: &m
             "w-28 h-2 shrink-0 flex-row",
             |page| {
                 let props = [
-                    val("class", "h-full min-w-[2px] rounded-full bg-fg-muted"),
+                    val("class", "h-full min-w-[4px] rounded-full bg-accent"),
                     val("width", format!("{percent:.1}%")),
                 ];
                 page.put("view", &format!("{id}-bar"), &props);
