@@ -166,6 +166,11 @@ MimeType=text/plain;
 X-BYO-Protocol=true
 ```
 
+`X-BYO-Icon` is an icon that counts more than `Icon` here, if it is there, by a name as in
+[`ICONS.md`](../icons/ICONS.md), such as `sf:globe.fill`, or
+`emoji:🌎+🕸` for an emoji of Nudge around another. `emoji:here` is the globe with the time zone of
+the computer.
+
 With `Terminal=true`, it runs in a window of `byo-terminal`, or in `$TERMINAL` if someone wants
 another.
 

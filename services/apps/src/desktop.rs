@@ -14,6 +14,8 @@ pub struct App {
     pub generic_name: String,
     pub comment: String,
     pub icon: String,
+    /// What to use instead if it is there, like the `name` of an `icon` object
+    pub own_icon: String,
     pub keywords: String,
     pub categories: String,
     /// The MIME types that it can open
@@ -152,6 +154,7 @@ impl App {
             generic_name: local(main, "GenericName"),
             comment: local(main, "Comment"),
             icon: local(main, "Icon"),
+            own_icon: get(main, "X-BYO-Icon"),
             keywords: list(&local(main, "Keywords")).collect::<Vec<_>>().join(" "),
             categories: list(&get(main, "Categories")).collect::<Vec<_>>().join(" "),
             types: list(&types).map(str::to_owned).collect(),

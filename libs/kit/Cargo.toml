@@ -10,3 +10,4 @@ image = { version = "0.25", default-features = false, features = ["bmp", "gif", 
 jiff = "0.2"
 resvg = { version = "0.51", default-features = false }
 tracing.workspace = true
+ttf-parser = "0.25"

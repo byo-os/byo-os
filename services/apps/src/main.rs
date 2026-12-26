@@ -228,7 +228,7 @@ impl Apps {
                     Some(shown) if shown.app == app => shown,
                     shown => {
                         let mut icon = shown.and_then(|s| {
-                            if s.app.icon == app.icon {
+                            if s.app.icon == app.icon && s.app.own_icon == app.own_icon {
                                 return s.icon;
                             }
                             unused.extend(s.icon);
@@ -237,7 +237,9 @@ impl Apps {
                         let mut props = props_of(&app);
                         match &icon {
                             Some(icon) => props.push(icon.prop("icon")),
-                            None => icons.push((id.clone(), app.icon.clone())),
+                            None => {
+                                icons.push((id.clone(), app.icon.clone(), app.own_icon.clone()))
+                            }
                         }
                         em.upsert("application", &id, &props)?;
                         let actions = app.actions.iter().map(|a| {
@@ -275,16 +277,15 @@ impl Apps {
     }
 
     /// This takes longer than everything else.
-    fn load_icons(&self, icons: Vec<(String, String)>) {
+    fn load_icons(&self, icons: Vec<(String, String, String)>) {
         let sender = self.inputs.clone();
         std::thread::spawn(move || {
-            for (id, name) in icons {
+            for (id, name, own) in icons {
                 let names = [name.as_str(), "application-x-executable"];
                 let names = names.iter().filter(|n| !n.is_empty());
-                let picture = names
-                    .filter_map(|n| icons::load(n, None, ICON))
-                    .map(|p| p.shrink(ICON))
-                    .next();
+                let picture = icons::by_name(&own, ICON)
+                    .or_else(|| names.filter_map(|n| icons::load(n, None, ICON)).next())
+                    .map(|p| p.shrink(ICON));
                 let _ = sender.send(Input::Icon(id, name, picture));
             }
         });
@@ -356,7 +357,8 @@ impl Apps {
                     && icons::set_theme(Some(theme))
                 {
                     let all = self.shown.iter();
-                    let all = all.map(|(id, s)| (id.clone(), s.app.icon.clone()));
+                    let all =
+                        all.map(|(id, s)| (id.clone(), s.app.icon.clone(), s.app.own_icon.clone()));
                     self.load_icons(all.collect());
                 }
             }

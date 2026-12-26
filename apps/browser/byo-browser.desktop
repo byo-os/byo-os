@@ -5,6 +5,7 @@ GenericName=Web Browser
 Comment=Shows websites, with the engine of Ladybird
 Keywords=web;internet;www;website;ladybird;html;
 Icon=web-browser
+X-BYO-Icon=emoji:here+🕸
 Exec=byo-browser %U
 Categories=Network;WebBrowser;
 MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;

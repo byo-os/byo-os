@@ -23,6 +23,9 @@ pub const LARGE: u32 = 256;
 /// The largest file that is read.
 const MAX_FILE: u64 = 32 * 1024 * 1024;
 
+/// SVG can be drawn as large as anyone wants.
+const MOST_DRAWN: u32 = 1024;
+
 /// The longest side of a picture that is read.
 const MAX_SIDE: u32 = 16384;
 
@@ -41,7 +44,8 @@ pub fn set_theme(name: Option<&str>) -> bool {
     old != name
 }
 
-fn chosen() -> String {
+/// What the theme is called that people have chosen
+pub fn chosen() -> String {
     let name = CHOSEN.read().map(|c| c.clone()).unwrap_or_default();
     if name.is_empty() {
         DEFAULT.to_owned()
@@ -118,6 +122,19 @@ impl Picture {
         Some(picture.shrink(SIZE))
     }
 
+    /// As a file. `None` if the pixels aren't as many as they should be.
+    pub fn to_png(&self) -> Option<Vec<u8>> {
+        let mut data = Vec::new();
+        let kind = image::ExtendedColorType::Rgba8;
+        if self.rgba.len() as u64 != u64::from(self.width) * u64::from(self.height) * 4 {
+            return None;
+        }
+        let encoder = image::codecs::png::PngEncoder::new(&mut data);
+        image::ImageEncoder::write_image(encoder, &self.rgba, self.width, self.height, kind)
+            .ok()?;
+        Some(data)
+    }
+
     pub fn shrink(self, size: u32) -> Self {
         if self.width.max(self.height) <= size {
             return self;
@@ -186,25 +203,50 @@ impl From<image::DynamicImage> for Picture {
 
 /// The icon for a kind of file, or for a folder with a certain name. There always is one.
 pub fn of_file(names: &[String], size: u32) -> Picture {
-    let is_right = |folder: &Path| {
-        let folder = folder.to_string_lossy();
-        !folder.contains("symbolic") && ["mime", "places"].iter().any(|p| folder.contains(p))
-    };
+    let found = files_of_kind(names, size).find_map(|path| read(&path, size).ok());
+    found.unwrap_or_else(|| {
+        let names: Vec<_> = names.iter().filter(|n| !n.contains('/')).collect();
+        let is_folder = names.first().is_some_and(|n| n.contains("folder"));
+        own_icon(is_folder, &names, size)
+    })
+}
+
+/// Whether a folder of a theme has icons of files
+pub fn is_for_files(folder: &Path) -> bool {
+    let folder = folder.to_string_lossy();
+    !folder.contains("symbolic") && ["mime", "places"].iter().any(|p| folder.contains(p))
+}
+
+/// The icon in each theme that has one, the best theme first
+fn files_of_kind(names: &[String], size: u32) -> impl Iterator<Item = PathBuf> {
+    let names: Vec<_> = names.iter().filter(|n| !n.contains('/')).collect();
+    themes_for_files().into_iter().filter_map(move |name| {
+        let mut all = theme(&name).as_ref().clone();
+        all.retain(|(folder, _)| is_for_files(folder));
+        names.iter().find_map(|name| find_in(name, &all, size))
+    })
+}
+
+fn with_chosen(others: &[&str]) -> Vec<String> {
     let chosen = chosen();
-    let themes = std::iter::once(chosen.as_str()).chain(FILE_THEMES);
-    let mut themes = themes.map(|t| {
-        let mut all = theme(t).as_ref().clone();
-        all.retain(|(folder, _)| is_right(folder));
-        all
-    });
-    let mut names = names.iter().filter(|n| !n.contains('/')).peekable();
-    let is_folder = names.peek().is_some_and(|n| n.contains("folder"));
-    let names: Vec<_> = names.collect();
-    let found = themes.find_map(|theme| {
-        let path = names.iter().find_map(|name| find_in(name, &theme))?;
-        read(&path, size).ok()
-    });
-    found.unwrap_or_else(|| own_icon(is_folder, &names, size))
+    let others = others.iter().filter(|t| **t != chosen);
+    let others: Vec<_> = others.map(|t| (*t).to_owned()).collect();
+    std::iter::once(chosen).chain(others).collect()
+}
+
+/// The themes that icons are looked for in, in this order
+pub fn themes() -> Vec<String> {
+    with_chosen(&THEMES)
+}
+
+/// The same for icons of files
+pub fn themes_for_files() -> Vec<String> {
+    with_chosen(&FILE_THEMES)
+}
+
+/// The same for symbols
+pub fn themes_of_symbols() -> Vec<String> {
+    with_chosen(&[DEFAULT])
 }
 
 /// Without any theme, there still are folders and sheets of paper.
@@ -270,7 +312,7 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     let path = match icon.strip_prefix("file://") {
         Some(uri) => PathBuf::from(crate::uri::decode(uri)),
         None if icon.starts_with('/') => icon.into(),
-        None => find(icon, own)?,
+        None => find(icon, own, size)?,
     };
     match read(&path, size) {
         Ok(picture) => Some(picture),
@@ -292,41 +334,196 @@ pub fn by_name(name: &str, size: u32) -> Option<Picture> {
     match name.split_once(':') {
         Some(("sf", name)) => symbol(name, size),
         Some(("fd", name)) => in_theme(name),
-        Some(("mime", _)) => {
-            let names = name.split(' ').filter_map(|n| n.strip_prefix("mime:"));
-            let names = names.flat_map(|kind| match kind.contains('/') {
-                true => crate::types::icons_of(kind),
-                false => vec![kind.to_owned()],
-            });
-            Some(of_file(&names.collect::<Vec<_>>(), size))
-        }
+        Some(("emoji", text)) => emoji(text, size),
+        Some(("mime", _)) => Some(of_file(&kinds_in(name), size)),
         Some(_) => None,
         None => in_theme(name).or_else(|| symbol(name, size)),
     }
 }
 
+/// An emoji as a picture, which is how Nudge has them. It isn't there without that font. Of two
+/// with a `+` between them, the second is around the first, such as a web around a globe.
+/// `here` is the globe that shows where someone is.
+fn emoji(text: &str, size: u32) -> Option<Picture> {
+    let fonts = crate::types::data_folders()
+        .into_iter()
+        .rev()
+        .flat_map(|f| {
+            ["fonts/NudgeEmoji.ttf", "fonts/byo-os-nudge/NudgeEmoji.ttf"].map(|n| f.join(n))
+        });
+    let data = fonts.into_iter().find_map(|f| std::fs::read(f).ok())?;
+    let face = ttf_parser::Face::parse(&data, 0).ok()?;
+    let draw = |text: &str| {
+        let text = match text {
+            "here" => globe(jiff::Zoned::now().offset().seconds()),
+            text => text,
+        };
+        let glyph = face.glyph_index(text.chars().next()?)?;
+        let image = face.glyph_raster_image(glyph, u16::MAX)?;
+        decode(image.data, LARGE)
+    };
+    let picture = match text.split_once('+') {
+        Some((below, above)) => wrap(draw(below)?, &draw(above)?),
+        None => draw(text)?,
+    };
+    Some(picture.shrink(size))
+}
+
+/// The side of the world with a time zone, by how many seconds it is ahead of UTC
+fn globe(offset: i32) -> &'static str {
+    match offset {
+        ..-5400 => "🌎",
+        // From the Azores to the Gulf
+        -5400..=14400 => "🌍",
+        _ => "🌏",
+    }
+}
+
+/// Put a picture around a ball, with its center near the top, with a shadow and a bit lighter.
+fn wrap(mut below: Picture, above: &Picture) -> Picture {
+    const LIGHTER: f32 = 0.45;
+    const SHADOW: (f32, [f32; 3]) = (0.42, [10.0, 30.0, 70.0]);
+    /// How far around the ball it reaches from its center, and where that is
+    const REACH: f32 = 2.04;
+    const TILT: f32 = -0.87;
+    const TURN: f32 = 0.26;
+
+    let (wide, high) = (above.width as f32, above.height as f32);
+    // What is at a place on the ball, between the pixels. Colors count as much as they can be
+    // seen.
+    let at = |x: f32, y: f32| {
+        let mut sum = [0.0; 4];
+        let far = x * x + y * y;
+        if far > 1.0 {
+            return sum;
+        }
+        let z = (1.0 - far).sqrt();
+        let (x, z) = (
+            x * TURN.cos() - z * TURN.sin(),
+            x * TURN.sin() + z * TURN.cos(),
+        );
+        let (y, z) = (
+            y * TILT.cos() - z * TILT.sin(),
+            y * TILT.sin() + z * TILT.cos(),
+        );
+        let away = z.clamp(-1.0, 1.0).acos() / REACH / x.hypot(y).max(1e-6);
+        let x = (x * away + 1.0) * wide / 2.0 - 0.5;
+        let y = (y * away + 1.0) * high / 2.0 - 0.5;
+        for (dx, dy) in [(0.0, 0.0), (1.0, 0.0), (0.0, 1.0), (1.0, 1.0)] {
+            let (px, py) = (x.floor() + dx, y.floor() + dy);
+            if px < 0.0 || py < 0.0 || px >= wide || py >= high {
+                continue;
+            }
+            let share = (1.0 - (x - px).abs()) * (1.0 - (y - py).abs());
+            let i = (py as usize * above.width as usize + px as usize) * 4;
+            let alpha = f32::from(above.rgba[i + 3]) / 255.0 * share;
+            for c in 0..3 {
+                let color = f32::from(above.rgba[i + c]);
+                sum[c] += (color + (255.0 - color) * LIGHTER) * alpha;
+            }
+            sum[3] += alpha;
+        }
+        sum
+    };
+    // Where the ball is in the picture, without the shadow that it has itself
+    let row = below.width as usize;
+    let solid = below.rgba.as_chunks::<4>().0.iter().enumerate();
+    let solid = solid
+        .filter(|(_, p)| p[3] > 250)
+        .map(|(i, _)| (i % row, i / row));
+    let edges = solid.fold(None, |edges, (x, y)| {
+        let (l, t, r, b) = edges.unwrap_or((x, y, x, y));
+        Some((l.min(x), t.min(y), r.max(x), b.max(y)))
+    });
+    let Some((left, top, right, bottom)) = edges else {
+        return below;
+    };
+    let center = (
+        (left + right + 1) as f32 / 2.0,
+        (top + bottom + 1) as f32 / 2.0,
+    );
+    let radius = (
+        (right - left + 1) as f32 / 2.0,
+        (bottom - top + 1) as f32 / 2.0,
+    );
+    for (i, pixel) in below.rgba.as_chunks_mut::<4>().0.iter_mut().enumerate() {
+        let (mut color, mut shade) = ([0.0; 4], 0.0);
+        // The edges of what gets thinner at the sides need more than one place.
+        for step in 0..9 {
+            let x = (i % row) as f32 + ((step % 3) as f32 + 0.5) / 3.0;
+            let y = (i / row) as f32 + ((step / 3) as f32 + 0.5) / 3.0;
+            let (x, y) = ((x - center.0) / radius.0, (y - center.1) / radius.1);
+            let dark = 0.62 + 0.38 * ((1.0 - x * x - y * y).max(0.0).sqrt() * 1.5).min(1.0);
+            let here = at(x, y);
+            for c in 0..3 {
+                color[c] += here[c] * dark / 9.0;
+            }
+            color[3] += here[3] / 9.0;
+            shade += at(x - 0.03, y - 0.035)[3] * SHADOW.0 / 9.0;
+        }
+        for c in 0..3 {
+            let dim = f32::from(pixel[c]) * (1.0 - shade) + SHADOW.1[c] * shade;
+            pixel[c] = (dim * (1.0 - color[3]) + color[c]).round() as u8;
+        }
+    }
+    below
+}
+
+/// What the icons can be called for all the `mime:` in a name
+fn kinds_in(name: &str) -> Vec<String> {
+    let kinds = name.split(' ').filter_map(|n| n.strip_prefix("mime:"));
+    let names = kinds.flat_map(|kind| match kind.contains('/') {
+        true => crate::types::icons_of(kind),
+        false => vec![kind.to_owned()],
+    });
+    names.collect()
+}
+
+/// The file that [`by_name`] reads. `None` if there is no such icon, or if it isn't from a file.
+pub fn file_of(name: &str, size: u32) -> Option<PathBuf> {
+    let symbol = |name: &str| symbol_files(name, size).into_iter().find(|f| f.is_file());
+    match name.split_once(':') {
+        Some(("sf", name)) => symbol(name),
+        Some(("fd", name)) => find(name, None, size),
+        Some(("mime", _)) => files_of_kind(&kinds_in(name), size).next(),
+        Some(_) => None,
+        None => find(name, None, size).or_else(|| symbol(name)),
+    }
+}
+
 /// A picture for one of the names of SF Symbols, in `symbols/<theme>/<size>` of the data folders
 fn symbol(name: &str, size: u32) -> Option<Picture> {
+    let mut files = symbol_files(name, size).into_iter();
+    files.find_map(|f| read(&f, size).ok())
+}
+
+/// Where a symbol can be, the best place first
+fn symbol_files(name: &str, size: u32) -> Vec<PathBuf> {
     if name.is_empty() || name.contains('/') || name.starts_with('.') {
-        return None;
+        return Vec::new();
     }
-    let themes = [chosen(), DEFAULT.to_owned()];
-    let roots = || crate::types::data_folders().into_iter().rev();
-    let all = themes
-        .iter()
-        .flat_map(|t| roots().map(move |r| r.join("symbols").join(t)));
-    all.into_iter().find_map(|folder| {
-        // The smallest that is large enough, or else the largest
-        let sizes = std::fs::read_dir(&folder).ok()?.flatten();
-        let mut sizes: Vec<u32> = sizes
-            .filter_map(|f| f.file_name().to_str()?.parse().ok())
-            .collect();
-        sizes.sort_by_key(|s| (*s < size, s.abs_diff(size)));
-        let files = sizes
-            .iter()
-            .map(|s| folder.join(s.to_string()).join(format!("{name}.png")));
-        files.into_iter().find_map(|f| read(&f, size).ok())
-    })
+    let themes = themes_of_symbols();
+    let all = themes.iter().flat_map(|theme| {
+        let mut folders = symbols(theme);
+        // The smallest that is large enough, or else the largest, in each place
+        for sizes in folders.chunk_by_mut(|(a, _), (b, _)| a.parent() == b.parent()) {
+            sizes.sort_by_key(|(_, s)| (*s < size, s.abs_diff(size)));
+        }
+        folders
+    });
+    all.map(|(folder, _)| folder.join(format!("{name}.png")))
+        .collect()
+}
+
+/// The folders with the symbols of a theme, and their sizes
+pub fn symbols(theme: &str) -> Folders {
+    let roots = crate::types::data_folders().into_iter().rev();
+    let folders = roots.flat_map(|root| {
+        let folder = root.join("symbols").join(theme);
+        let entries = std::fs::read_dir(folder).into_iter().flatten().flatten();
+        entries.filter_map(|e| Some((e.path(), e.file_name().to_str()?.parse().ok()?)))
+    });
+    folders.collect()
 }
 
 fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
@@ -344,7 +541,7 @@ fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
     };
     // These have a single color, which should be that of the text around them.
     let is_symbolic = path.to_string_lossy().contains("symbolic");
-    draw(&data, size.min(SIZE), is_symbolic)
+    draw(&data, size.min(MOST_DRAWN), is_symbolic)
 }
 
 fn decode_pixels(data: &[u8]) -> Result<Picture, Box<dyn std::error::Error>> {
@@ -384,9 +581,9 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 }
 
 /// Folders with icons, and their size.
-type Folders = Vec<(PathBuf, u32)>;
+pub type Folders = Vec<(PathBuf, u32)>;
 
-fn find(name: &str, own: Option<&Path>) -> Option<PathBuf> {
+fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     static FOLDERS: OnceLock<Folders> = OnceLock::new();
     if name.is_empty() || name.contains('/') || name.starts_with('.') {
         return None;
@@ -400,31 +597,39 @@ fn find(name: &str, own: Option<&Path>) -> Option<PathBuf> {
     names.extend(base.match_indices('-').rev().map(|(i, _)| &base[..i]));
     names.insert(1, base);
     names.into_iter().find_map(|name| {
-        find_in(name, &own)
-            .or_else(|| find_in(name, &chosen))
-            .or_else(|| find_in(name, shared))
+        find_in(name, &own, size)
+            .or_else(|| find_in(name, &chosen, size))
+            .or_else(|| find_in(name, shared, size))
             .or_else(|| {
                 let symbolic = format!("{name}-symbolic");
-                find_in(&symbolic, shared)
+                find_in(&symbolic, shared, size)
             })
     })
 }
 
-fn find_in(name: &str, folders: &Folders) -> Option<PathBuf> {
+fn find_in(name: &str, folders: &Folders, size: u32) -> Option<PathBuf> {
+    let wanted = size.max(SIZE);
     let files = folders.iter().flat_map(|(folder, size)| {
-        ["svg", "png"].map(|end| (folder.join(format!("{name}.{end}")), *size))
+        ["svg", "png"].map(|end| {
+            // What isn't made for a small size can be drawn in any.
+            let size = match end == "svg" && *size >= SIZE {
+                true => wanted.max(*size),
+                false => *size,
+            };
+            (folder.join(format!("{name}.{end}")), size)
+        })
     });
     let files = files.filter(|(path, _)| path.is_file());
     // The smallest that is large enough, or else the largest.
     let rank = |(_, size): &(PathBuf, u32)| match *size {
-        size if size >= SIZE => (0, size),
-        size => (1, SIZE - size),
+        size if size >= wanted => (0, size),
+        size => (1, wanted - size),
     };
     Some(files.min_by_key(rank)?.0)
 }
 
 /// The folders of a theme, wherever they are
-fn theme(name: &str) -> Arc<Folders> {
+pub fn theme(name: &str) -> Arc<Folders> {
     static KNOWN: LazyLock<Mutex<HashMap<String, Arc<Folders>>>> = LazyLock::new(Mutex::default);
     let mut known = KNOWN.lock().expect("nobody panics with it");
     let found = known.entry(name.to_owned()).or_insert_with(|| {
@@ -466,6 +671,19 @@ fn folders_of(theme: &Path) -> Folders {
     // The order that they are read in can be any.
     all.sort();
     all
+}
+
+/// What the icons in a folder of a theme are for, such as `actions` for `48x48/actions` and for
+/// `actions/48`
+pub fn context_of(folder: &Path) -> Option<String> {
+    let mut parts = [Some(folder), folder.parent()].into_iter().flatten();
+    let part = parts.find(|p| size_of(p).is_none())?;
+    let name = part.file_name()?.to_str()?.to_lowercase();
+    Some(if name == "mimes" {
+        "mimetypes".into()
+    } else {
+        name
+    })
 }
 
 fn size_of(folder: &Path) -> Option<u32> {
@@ -548,6 +766,47 @@ mod tests {
     }
 
     #[test]
+    fn large_ones_are_from_large_files() {
+        let root = std::env::temp_dir().join(format!("byo-kit-large-{}", std::process::id()));
+        for path in ["16x16/apps/a.svg", "64x64/apps/a.png", "256x256/apps/a.png"] {
+            let path = root.join(path);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, "").unwrap();
+        }
+        let folders = folders_of(&root);
+        let find = |size| find_in("a", &folders, size).unwrap();
+        assert_eq!(find(32), root.join("64x64/apps/a.png"));
+        assert_eq!(find(65), root.join("256x256/apps/a.png"));
+        std::fs::create_dir_all(root.join("scalable/apps")).unwrap();
+        std::fs::write(root.join("scalable/apps/a.svg"), "").unwrap();
+        let find = |size| find_in("a", &folders_of(&root), size).unwrap();
+        assert_eq!(find(32), root.join("64x64/apps/a.png"));
+        assert_eq!(find(128), root.join("scalable/apps/a.svg"));
+        std::fs::remove_dir_all(root).unwrap();
+    }
+
+    #[test]
+    fn what_folders_are_for() {
+        let context = |path: &str| context_of(Path::new(path)).unwrap();
+        assert_eq!(context("/x/Nudge/48x48/actions"), "actions");
+        assert_eq!(context("/x/breeze/mimetypes/22"), "mimetypes");
+        assert_eq!(context("/x/hicolor/symbolic/apps"), "apps");
+        assert_eq!(context("/x/hicolor/48x48@2x/Mimes"), "mimetypes");
+    }
+
+    #[test]
+    fn png() {
+        let mut picture = Picture {
+            width: 2,
+            height: 1,
+            rgba: vec![255, 0, 0, 255, 0, 0, 255, 128],
+        };
+        assert_eq!(decode(&picture.to_png().unwrap(), 2), Some(picture.clone()));
+        picture.rgba.pop();
+        assert_eq!(picture.to_png(), None);
+    }
+
+    #[test]
     fn small_icons_are_sharp_and_have_no_fringe() {
         // Red on the left. What is transparent is white, which nobody should see.
         let pixels = (0..64 * 64).flat_map(|i| match i % 64 < 32 {
@@ -570,5 +829,31 @@ mod tests {
             "{row:?}"
         );
         assert_eq!(picture.clone().shrink(64), picture, "it fits already");
+    }
+
+    #[test]
+    fn sides_of_the_world() {
+        let of = |hours: f32| globe((hours * 3600.0) as i32);
+        assert_eq!([-10.0, -8.0, -3.0, -2.5].map(of), ["🌎"; 4]);
+        assert_eq!([-1.0, 0.0, 2.0, 4.0].map(of), ["🌍"; 4]);
+        assert_eq!([5.5, 8.0, 9.0, 12.75].map(of), ["🌏"; 4]);
+    }
+
+    #[test]
+    fn a_picture_on_another() {
+        let picture = |n: u32, color: [u8; 4]| Picture {
+            width: n,
+            height: n,
+            rgba: color.repeat((n * n) as usize),
+        };
+        let mut below = picture(24, [0, 0, 200, 255]);
+        below.rgba[3] = 0;
+        let clear = wrap(below.clone(), &picture(8, [9, 9, 9, 0]));
+        assert_eq!(clear.rgba, below.rgba);
+        let both = wrap(below.clone(), &picture(8, [255, 255, 255, 255]));
+        let middle = (12 * 24 + 12) * 4;
+        assert_eq!(both.rgba[middle..middle + 4], [255, 255, 255, 255]);
+        // It is only on the ball, and what was clear stays so.
+        assert_eq!(both.rgba[..8], below.rgba[..8]);
     }
 }
