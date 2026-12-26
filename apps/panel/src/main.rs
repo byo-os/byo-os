@@ -2,7 +2,6 @@
 //! notifications below it. It is an ordinary client that observes the objects of
 //! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
 
-mod bar;
 mod draw;
 mod system;
 
@@ -17,6 +16,7 @@ use byo::protocol::{Command, EventKind};
 use byo::scanner::{Handler, Scanner};
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
+use byo_kit::bar;
 
 use draw::{LOOK, Part};
 

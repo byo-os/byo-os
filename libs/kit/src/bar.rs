@@ -2,7 +2,7 @@
 
 use byo::tree::ObjectTree;
 
-use crate::{Object, is, text};
+use crate::objects::{Object, is, text};
 
 /// A menu in the bar
 pub struct Title<'a> {
@@ -15,7 +15,7 @@ pub struct Title<'a> {
 }
 
 /// An ID in a prop is that of the client who wrote it if it doesn't say whose it is.
-fn whole(id: &str, of: &Object) -> String {
+pub fn whole(id: &str, of: &Object) -> String {
     match of.id.split_once(':') {
         Some((client, _)) if !id.contains(':') => format!("{client}:{id}"),
         _ => id.to_owned(),
@@ -23,7 +23,7 @@ fn whole(id: &str, of: &Object) -> String {
 }
 
 /// The window whose menus are shown: the active one, or that which it is a dialog of.
-fn window(tree: &ObjectTree) -> Option<&Object> {
+pub fn window(tree: &ObjectTree) -> Option<&Object> {
     let windows = tree.objects_of_type("window-info");
     let mut window = *windows.iter().find(|w| is(w, "active"))?;
     // There could be a circle.

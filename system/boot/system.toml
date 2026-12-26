@@ -102,6 +102,11 @@ rules = ["allow start *", "allow end *"]
 name = "desktop"
 command = "byo-desktop"
 
+# Finds what the active app can do, with a key
+[[process]]
+name = "commands"
+command = "byo-commands"
+
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]
 name = "launcher"

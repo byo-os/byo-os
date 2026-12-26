@@ -3,7 +3,6 @@
 //! Any other program can do the same, instead of this one or as well.
 
 mod draw;
-mod find;
 
 use std::collections::HashMap;
 use std::io;
@@ -13,6 +12,7 @@ use std::sync::mpsc;
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
+use byo_kit::find;
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};

@@ -2,9 +2,12 @@
 //! icons and other pictures, and kinds of files.
 
 pub mod apps;
+pub mod bar;
+pub mod find;
 pub mod icons;
 pub mod input;
 pub mod keys;
+pub mod objects;
 pub mod out;
 pub mod page;
 pub mod props;

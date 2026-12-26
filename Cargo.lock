@@ -2186,6 +2186,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-commands"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-compositor"
 version = "0.1.0"
 dependencies = [

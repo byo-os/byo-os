@@ -18,6 +18,7 @@ const SIZE: (&str, &str) = ("920", "580");
 /// The menu bar: titles with a name, a label and keys for each item. A dash is a line. Names that
 /// `do_item` doesn't know are for the `file-browser`.
 type Item = (&'static str, &'static str, &'static str);
+// Those with a star are there with Alt, for the one before them.
 const LINE: Item = ("-", "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
@@ -29,8 +30,10 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("rename", "Rename…", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("trash", "Move to trash", "Delete"),
+            ("*delete", "Delete for good…", "Shift+Delete"),
             LINE,
             ("close", "Close", "Ctrl+W"),
+            ("*close-all", "Close all", "Ctrl+Alt+W"),
         ],
     ),
     (
@@ -41,7 +44,9 @@ const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("cut", "Cut", "Ctrl+X"),
             ("copy", "Copy", "Ctrl+C"),
+            ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
             ("paste", "Paste", "Ctrl+V"),
+            ("*move-here", "Move here", "Ctrl+Alt+V"),
         ],
     ),
     (
@@ -86,6 +91,8 @@ fn draw_menus(n: u64, page: &mut Page) {
                         continue;
                     }
                     let mut props = vec![val("label", *label)];
+                    props.extend(name.starts_with('*').then(|| flag("alternate")));
+                    let name = name.trim_start_matches('*');
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
                     page.put("menu-item", &format!("do{n}-{name}"), &props);
                 }
@@ -102,6 +109,39 @@ struct Explorer {
     requests: u64,
     /// Knows which app opens what.
     opener: Option<String>,
+    /// The folders that the command bar has
+    found: Vec<PathBuf>,
+}
+
+/// Folders whose names begin with what someone has typed, which can be a path.
+fn suggestions(here: &std::path::Path, text: &str) -> Vec<PathBuf> {
+    const MOST: usize = 8;
+    let text = match text.strip_prefix('~') {
+        Some(rest) => format!("{}{rest}", home().display()),
+        None => text.to_owned(),
+    };
+    if text.trim().is_empty() {
+        return Vec::new();
+    }
+    let (folder, start) = match text.rsplit_once('/') {
+        Some((folder, start)) => (here.join(format!("{folder}/")), start),
+        None => (here.to_owned(), &*text),
+    };
+    let start = start.to_lowercase();
+    let entries = std::fs::read_dir(&folder).into_iter().flatten().flatten();
+    let fits = |path: &PathBuf| {
+        let name = path.file_name().unwrap_or_default().to_string_lossy();
+        let name = name.to_lowercase();
+        name.starts_with(&start) && (start.starts_with('.') || !name.starts_with('.'))
+    };
+    let mut found: Vec<_> = entries.map(|e| e.path()).filter(fits).collect();
+    found.retain(|p| p.is_dir());
+    found.sort();
+    if start.is_empty() && folder.is_dir() {
+        found.insert(0, folder);
+    }
+    found.truncate(MOST);
+    found
 }
 
 fn title_of(path: &std::path::Path) -> String {
@@ -126,6 +166,7 @@ impl Explorer {
             next: 0,
             requests: 0,
             opener: None,
+            found: Vec::new(),
         }
     }
 
@@ -171,6 +212,12 @@ impl Explorer {
                 });
             });
             draw_menus(n, page);
+            let props = [
+                val("window", format!("w{n}")),
+                val("title", "Go to"),
+                flag("asks"),
+            ];
+            page.put("commands", &format!("go{n}"), &props);
             if path != folder {
                 let path = [val("path", path.to_string_lossy())];
                 page.message("reveal", &format!("files{n}"), &path);
@@ -184,8 +231,14 @@ impl Explorer {
         self.windows.retain(|(w, _)| *w != n);
         self.page(|page| {
             page.remove("menu", &format!("bar{n}"));
+            page.remove("commands", &format!("go{n}"));
             page.remove("app-window", &format!("w{n}"));
         });
+    }
+
+    fn close_all(&mut self) {
+        let all: Vec<u64> = self.windows.iter().map(|(n, _)| *n).collect();
+        all.into_iter().for_each(|n| self.close(n));
     }
 
     /// Returns whether to go on.
@@ -231,6 +284,33 @@ impl Explorer {
             .batch(|em| em.upsert("notification", "note", &props));
     }
 
+    /// The command bar wants to know which folders there are for what someone has typed.
+    fn suggest(&mut self, number: u64, text: &str) {
+        let here = self.windows.iter().find(|(n, _)| *n == number);
+        let here = here.map(|(_, path)| path.clone()).unwrap_or_default();
+        let found = suggestions(&here, text);
+        self.page(|page| {
+            // Those that there were are gone with it.
+            page.remove("commands", &format!("go{number}"));
+            let props = [
+                val("window", format!("w{number}")),
+                val("title", "Go to"),
+                flag("asks"),
+            ];
+            page.put_with("commands", &format!("go{number}"), &props, |page| {
+                for (i, path) in found.iter().enumerate() {
+                    let props = [
+                        val("label", title_of(path)),
+                        val("detail", path.to_string_lossy()),
+                        val("icon", "mime:inode/directory"),
+                    ];
+                    page.put("command", &format!("to{number}-{i}"), &props);
+                }
+            });
+        });
+        self.found = found;
+    }
+
     /// Another window with the same folder
     fn open_another(&mut self, number: u64) {
         let here = self.windows.iter().find(|(n, _)| *n == number);
@@ -244,6 +324,7 @@ impl Explorer {
         let (message, more) = match name {
             "window" => return self.open_another(number),
             "close" => return self.close(number),
+            "close-all" => return self.close_all(),
             "back" | "forward" | "up" => (name, None),
             "home" => ("navigate", Some(val("path", home().to_string_lossy()))),
             "computer" => ("navigate", Some(val("path", "/"))),
@@ -286,6 +367,19 @@ impl Explorer {
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
         match (part, kind) {
+            ("go", "query") => self.suggest(number, get(props, "text").unwrap_or_default()),
+            ("to", "activate") => {
+                let rest = id
+                    .split_once('-')
+                    .and_then(|(_, i)| i.parse::<usize>().ok());
+                // The number of the window is before that.
+                let number = id[at..].split('-').next().unwrap_or_default();
+                let Some(path) = rest.and_then(|i| self.found.get(i)) else {
+                    return false;
+                };
+                let props = [val("path", path.to_string_lossy())];
+                self.page(|page| page.message("navigate", &format!("files{number}"), &props));
+            }
             ("w", "close") => self.close(number),
             ("w", "configure") => {
                 if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
@@ -324,6 +418,7 @@ impl Explorer {
             ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
                 match get(props, "key").unwrap_or_default() {
                     "n" => self.open_another(number),
+                    "w" if has(props, "mod-alt") => self.close_all(),
                     "w" => self.close(number),
                     _ => return false,
                 }
@@ -388,6 +483,13 @@ mod tests {
         assert!(out.contains(".do files2 name=copy seat=c:s"), "{out}");
         let (out, _) = send(&mut explorer, "!activate 1 do2-up");
         assert!(out.contains(".up files2"), "{out}");
+        let (out, _) = send(&mut explorer, "!query 0 go2 text=\"/us\"");
+        assert!(
+            out.contains("+command to2-0 label=usr detail=\"/usr\""),
+            "{out}"
+        );
+        let (out, _) = send(&mut explorer, "!activate 9 to2-0");
+        assert!(out.contains(".navigate files2 path=\"/usr\""), "{out}");
         // It goes on without windows, until it is told to end.
         send(&mut explorer, "!close 0 w1");
         let (out, _) = send(&mut explorer, "!activate 2 main");

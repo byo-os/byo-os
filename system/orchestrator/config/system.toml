@@ -100,6 +100,11 @@ rules = ["allow start *", "allow end *"]
 name = "desktop"
 command = "cargo run -p byo-desktop"
 
+# Finds what the active app can do, with a key
+[[process]]
+name = "commands"
+command = "cargo run -p byo-commands"
+
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]
 name = "launcher"

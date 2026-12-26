@@ -89,7 +89,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     let paused = |o: &&&Object| text(o, "status") == "paused";
     let last = players.iter().rfind(playing);
     let last = last.or_else(|| players.iter().rfind(paused));
-    let titles = crate::bar::titles(&panel.tree).into_iter().map(|t| {
+    let titles = byo_kit::bar::titles(&panel.tree).into_iter().map(|t| {
         let is_open = panel.open.as_ref().is_some_and(|(id, _)| *id == t.id);
         title(&t, number(t.object), is_open, look)
     });
@@ -181,7 +181,7 @@ fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part
 }
 
 /// One of the menu bar. That of the app stands out.
-fn title(title: &crate::bar::Title, number: u32, is_open: bool, look: &Look) -> Part {
+fn title(title: &byo_kit::bar::Title, number: u32, is_open: bool, look: &Look) -> Part {
     let id = format!("title-{number}");
     let back = if is_open { look.button } else { "" };
     let weight = if title.is_app { "font-semibold" } else { "" };
