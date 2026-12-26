@@ -51,7 +51,7 @@ impl Test {
         let for_engine = sent.clone();
         let start = move |_: &Look| {
             let fake = Fake {
-                schema: Schema::parse(hub::SCHEMA),
+                schema: hub::schema(),
                 sent: for_engine.clone(),
                 views: RefCell::new(100),
             };
@@ -194,13 +194,18 @@ fn keys_are_for_the_page_first() {
     t.send("+key-bindings k:x style=mac");
     t.send("!keydown 2 page-2 key=a code=KeyA mod-meta");
     let event = t.got("view_enqueue_key_event");
-    assert_eq!(event.get("event").get("modifiers").number(), 2.0);
+    // On a Mac, the engine knows ⌘ itself.
+    let (command, line_start) = match platform::HAS_MAC_KEYS {
+        true => (8.0, "Key_Left"),
+        false => (2.0, "Key_Home"),
+    };
+    assert_eq!(event.get("event").get("modifiers").number(), command);
     t.send("!keydown 3 page-2 key=ArrowLeft code=ArrowLeft mod-meta");
     t.send("!keyup 0 page-2 key=ArrowLeft code=ArrowLeft");
     let sent = t.sent();
     assert!(
         sent.iter()
-            .all(|(_, v)| v.get("event").get("key").text() == "Key_Home"),
+            .all(|(_, v)| v.get("event").get("key").text() == line_start),
         "{sent:?}"
     );
     // Text only goes to where it is wanted.

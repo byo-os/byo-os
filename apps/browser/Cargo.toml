@@ -4,7 +4,7 @@ version = "0.1.0"
 edition.workspace = true
 
 # On other systems, it is empty, so that the workspace can be built there.
-[target.'cfg(target_os = "linux")'.dependencies]
+[target.'cfg(any(target_os = "linux", target_os = "macos"))'.dependencies]
 base64 = "0.22"
 byo.workspace = true
 byo-kit.workspace = true
@@ -12,3 +12,6 @@ libc = "0.2"
 serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true
+
+[target.'cfg(target_os = "macos")'.dependencies]
+memmap2 = "0.9"

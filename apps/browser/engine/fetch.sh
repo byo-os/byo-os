@@ -1,49 +1,82 @@
 #!/bin/sh
 # Download the engine of the browser, which is a release of Ladybird (https://ladybird.org), to
 # ~/.local/share/byo/ladybird-<version>, or the folder that is given. The version has to be the one of the schema next to
-# this file, as others speak another language.
+# this file, as others speak another language. This is for Linux, and for macOS on Apple silicon.
 set -eu
 
 version=2026.52.0
 folder=${1:-${XDG_DATA_HOME:-$HOME/.local/share}/byo/ladybird-$version}
-case $(uname -m) in
-  x86_64)
-    arch=amd64
+packages=https://apt.ladybird.org/pool/main/l/ladybird
+case $(uname -s)-$(uname -m) in
+  Linux-x86_64)
+    url=$packages/ladybird_$version-1~ubuntu24.04_amd64.deb
     sum=e1c109e171b4823e6c3787ed115e298590d44a332598a8ac2ab6bfda1a68c242
     ;;
-  aarch64)
-    arch=arm64
+  Linux-aarch64)
+    url=$packages/ladybird_$version-1~ubuntu24.04_arm64.deb
     sum=0a2133b4fe84bca557b63e610fe57da60ed7a906261bb8a88b055843ae8c362a
     ;;
+  Darwin-arm64)
+    url=https://download.ladybird.org/macos/$version/ladybird-$version-macOS-arm64.dmg
+    sum=7e20ada469e84aa1a3bc729f174030b9f7e64556cc5f8c784dd761d61cb770ff
+    ;;
   *)
-    echo "There is no Ladybird for $(uname -m)" >&2
+    echo "There is no Ladybird for $(uname -s) on $(uname -m)" >&2
     exit 1
     ;;
 esac
-hub=$folder/libexec/ladybird-hub
+case $(uname -s) in
+  Darwin)
+    hub=$folder/Ladybird.app/Contents/MacOS/ladybird-hub
+    check="shasum -a 256"
+    needs="macOS 14.4"
+    ;;
+  *)
+    hub=$folder/libexec/ladybird-hub
+    check=sha256sum
+    needs="glibc 2.39"
+    ;;
+esac
 if [ -x "$hub" ]; then
   exit 0
 fi
 mkdir -p "$(dirname "$folder")"
 new=$(mktemp -d "$folder.XXXXXX")
-trap 'rm -rf "$new"' EXIT INT TERM
-url=https://apt.ladybird.org/pool/main/l/ladybird/ladybird_$version-1~ubuntu24.04_$arch.deb
-curl -fsSL --retry 3 -o "$new/ladybird.deb" "$url"
-if ! echo "$sum  $new/ladybird.deb" | sha256sum -c - >/dev/null 2>&1; then
+is_open=
+clean() {
+  # The disk image on macOS. If it can't be closed, what is in it must not be removed.
+  if [ -n "$is_open" ]; then
+    hdiutil detach -quiet "$new/disk" || hdiutil detach -quiet -force "$new/disk" || return 0
+  fi
+  rm -rf "$new"
+}
+trap clean EXIT
+trap 'exit 1' INT TERM
+curl -fsSL --retry 3 -o "$new/ladybird" "$url"
+if ! echo "$sum  $new/ladybird" | $check -c - >/dev/null 2>&1; then
   echo "What was downloaded isn't what it should be" >&2
   exit 1
 fi
-# A .deb is an archive of `ar`, with one of `tar` in it.
 mkdir "$new/out"
-if command -v dpkg-deb >/dev/null; then
-  dpkg-deb -x "$new/ladybird.deb" "$new/out"
+if [ "$(uname -s)" = Darwin ]; then
+  mkdir "$new/disk"
+  hdiutil attach -quiet -readonly -nobrowse -noautoopen -mountpoint "$new/disk" "$new/ladybird"
+  is_open=yes
+  # This keeps what belongs to the signature.
+  ditto "$new/disk/Ladybird.app" "$new/out/Ladybird.app"
+  mv "$new/out" "$folder"
 else
-  (cd "$new" && ar x ladybird.deb)
-  tar -xf "$new"/data.tar.* -C "$new/out"
+  # A .deb is an archive of `ar`, with one of `tar` in it.
+  if command -v dpkg-deb >/dev/null; then
+    dpkg-deb -x "$new/ladybird" "$new/out"
+  else
+    (cd "$new" && ar x ladybird)
+    tar -xf "$new"/data.tar.* -C "$new/out"
+  fi
+  mv "$new/out/opt/ladybird" "$folder"
 fi
-mv "$new/out/opt/ladybird" "$folder"
 "$hub" --version >&2 || {
-  echo "It can't be started here. It needs glibc 2.39 or newer" >&2
+  echo "It can't be started here. It needs $needs or newer" >&2
   rm -rf "$folder"
   exit 1
 }

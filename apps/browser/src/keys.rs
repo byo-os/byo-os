@@ -64,6 +64,22 @@ fn symbol(c: char) -> Option<&'static str> {
     })
 }
 
+/// The engine knows the keys of a Mac on a Mac, so those of someone who is used to others have to be written in them:
+/// Control is ⌘, except for moving by words, which is Option. `None` if it stays as it is.
+pub fn for_a_mac(props: &[Prop]) -> Option<Vec<Prop>> {
+    if !has(props, "mod-ctrl") || has(props, "mod-meta") || has(props, "mod-alt") {
+        return None;
+    }
+    let is_by_word = matches!(
+        get(props, "key"),
+        Some("ArrowLeft" | "ArrowRight" | "Backspace" | "Delete")
+    );
+    let other = if is_by_word { "mod-alt" } else { "mod-meta" };
+    let is_control = |p: &Prop| matches!(p, Prop::Boolean { key } if &**key == "mod-ctrl");
+    let kept = props.iter().filter(|p| !is_control(p)).cloned();
+    Some(kept.chain([Prop::flag(other)]).collect())
+}
+
 /// Which `Web::UIEvents::KeyCode` it is. `code` says at which side, if there are two.
 fn name(key: &str, code: &str) -> String {
     let side = if code.ends_with("Right") {
@@ -256,7 +272,7 @@ pub fn cursor(name: &str) -> &'static str {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::wire::{Kind, Schema, Writer};
+    use crate::wire::{Kind, Writer};
 
     fn props(text: &str) -> Vec<Prop> {
         match byo::parser::parse(&format!("!x 0 x {text}"))
@@ -270,7 +286,7 @@ mod tests {
 
     /// The engine has to know all names.
     fn check(kind: &str, value: &Value) {
-        let schema = Schema::parse(crate::hub::SCHEMA);
+        let schema = crate::hub::schema();
         Writer::default()
             .value(&schema, &Kind::Named(kind.into()), value)
             .unwrap();
@@ -326,6 +342,17 @@ mod tests {
             assert!(!name(&c.to_string(), "").ends_with("Invalid"));
             check("Web::UIEvents::KeyCode", &name(&c.to_string(), "").into());
         }
+    }
+
+    #[test]
+    fn control_on_a_mac() {
+        let bits = |text: &str| for_a_mac(&props(text)).map(|p| modifiers(&p));
+        assert_eq!(bits("key=c mod-ctrl mod-shift"), Some(12));
+        assert_eq!(bits("key=ArrowLeft mod-ctrl"), Some(1));
+        assert_eq!(bits("key=c"), None);
+        assert_eq!(bits("key=c mod-meta"), None);
+        // This is text on some keyboards.
+        assert_eq!(bits("key=q mod-ctrl mod-alt"), None);
     }
 
     #[test]

@@ -1,11 +1,11 @@
-#[cfg(target_os = "linux")]
+#[cfg(any(target_os = "linux", target_os = "macos"))]
 fn main() {
     byo_browser::main();
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 fn main() {
     eprintln!(
-        "The browser only works on Linux, as its engine shares memory in ways that others don't have."
+        "The browser only works on Linux and macOS, as its engine works differently elsewhere."
     );
 }

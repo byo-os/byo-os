@@ -218,11 +218,11 @@ fn color(text: &str) -> Option<u32> {
 #[cfg(test)]
 mod tests {
     use super::*;
-    use crate::wire::{Schema, Writer};
+    use crate::wire::Writer;
 
     #[test]
     fn the_engine_understands_all_answers() {
-        let schema = Schema::parse(crate::hub::SCHEMA);
+        let schema = crate::hub::schema();
         let request = |name: &str| record! { name: Value::Choice(name.into(), 0) };
         let all = [
             Ask::Alert("x".into()),

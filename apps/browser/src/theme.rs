@@ -1,9 +1,8 @@
 //! The colors that pages ask for by name, such as `AccentColor`, and that of selected text.
 
-use std::io::Write;
-use std::os::fd::OwnedFd;
+use std::sync::Arc;
 
-use crate::hub::memory;
+use crate::platform;
 use crate::record;
 use crate::wire::Value;
 
@@ -65,9 +64,8 @@ pub fn theme(is_dark: bool, accent: u32) -> Value {
     // Flags, of which the first means none, and to a multiple of 4
     bytes.extend([0, u8::from(is_dark), 0, 0]);
     let size = bytes.len() as u64;
-    let Ok(mut file) = memory(c"theme", libc::MFD_ALLOW_SEALING) else {
+    let Ok(file) = platform::memory(&bytes) else {
         return record! {};
     };
-    let _ = file.write_all(&bytes);
-    record! { data: Some(record! { size: size, file: OwnedFd::from(file) }) }
+    record! { data: Some(record! { size: size, file: Value::File(Arc::new(file)) }) }
 }

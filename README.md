@@ -57,9 +57,10 @@ cp apps/*/*.desktop target/share/applications/
 PATH="$PWD/target/debug:$PATH" XDG_DATA_DIRS="$PWD/target/share" cargo run -p byo-orchestrator
 ```
 
-The player needs mpv: `brew install mpv`.
+The player needs mpv: `brew install mpv`. The browser needs the engine of Ladybird, which `apps/browser/engine/fetch.sh`
+downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple silicon).
 
 `RUST_LOG=byo_compositor=debug` (or `byo_controls`, `byo_orchestrator`) shows every object and event.
 
-These need Linux: Wayland and X11 apps, the browser, the lock and login screens, and sound, networks, Bluetooth and the
+These need Linux: Wayland and X11 apps, the lock and login screens, and sound, networks, Bluetooth and the
 battery in the panel. macOS takes some keys before we get them, such as ⌘Tab, ⌘Space and ⌃⌘Q.

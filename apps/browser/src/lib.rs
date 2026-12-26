@@ -1,5 +1,5 @@
 //! A web browser: the engine of Ladybird, with windows of ours. See `BROWSER.md`.
-#![cfg(target_os = "linux")]
+#![cfg(any(target_os = "linux", target_os = "macos"))]
 
 mod address;
 mod asks;
@@ -9,6 +9,7 @@ mod frames;
 mod hub;
 mod keys;
 mod places;
+mod platform;
 mod tab;
 mod theme;
 mod wire;

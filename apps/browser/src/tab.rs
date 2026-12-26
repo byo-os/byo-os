@@ -1,8 +1,7 @@
 //! A tab: a page of the engine, or one of ours that has none.
 
 use std::collections::{HashMap, VecDeque};
-use std::os::fd::OwnedFd;
-use std::sync::Arc;
+use std::rc::Rc;
 use std::time::Instant;
 
 use byo::Prop;
@@ -11,6 +10,7 @@ use byo_kit::out::Image;
 use crate::address;
 use crate::asks::Ask;
 use crate::frames::Frames;
+use crate::platform::Pixels;
 use crate::wire::Value;
 
 /// The address of the page with all of the history, which we draw
@@ -52,7 +52,7 @@ pub struct Tab {
     pub about: Option<Value>,
     /// The menu of a `select` that is open, by the number of the request
     pub picking: Option<u64>,
-    pub cursor: Option<Arc<OwnedFd>>,
+    pub cursor: Option<Rc<Pixels>>,
     pub background: Option<u32>,
     pub filling: Option<Filling>,
     /// How many matches there are, and which one it is at

@@ -8,6 +8,8 @@ use std::collections::HashMap;
 use std::os::fd::OwnedFd;
 use std::sync::Arc;
 
+use crate::platform::{self, Handle};
+
 /// How something is written
 #[derive(Debug, Clone, PartialEq)]
 pub enum Kind {
@@ -72,7 +74,7 @@ pub enum Value {
     Float(f64),
     Text(String),
     Bytes(Vec<u8>),
-    File(Arc<OwnedFd>),
+    File(Arc<Handle>),
     /// The name in the schema, and the number
     Choice(String, i128),
     List(Vec<Value>),
@@ -187,7 +189,7 @@ from! {
     &str => v: Text(v.to_owned()),
     String => v: Text(v),
     Vec<u8> => v: Bytes(v),
-    OwnedFd => v: File(Arc::new(v)),
+    OwnedFd => v: File(Arc::new(platform::handle(v))),
     Vec<Value> => v: List(v),
 }
 
@@ -392,7 +394,7 @@ impl Schema {
 #[derive(Debug, Default)]
 pub struct Writer {
     pub bytes: Vec<u8>,
-    pub files: Vec<Arc<OwnedFd>>,
+    pub files: Vec<Arc<Handle>>,
 }
 
 impl Writer {
@@ -530,11 +532,11 @@ impl Writer {
 /// Reads a message, which comes from a process that may do anything.
 pub struct Reader<'a> {
     bytes: &'a [u8],
-    files: std::collections::VecDeque<OwnedFd>,
+    files: std::collections::VecDeque<Handle>,
 }
 
 impl<'a> Reader<'a> {
-    pub fn new(bytes: &'a [u8], files: Vec<OwnedFd>) -> Self {
+    pub fn new(bytes: &'a [u8], files: Vec<Handle>) -> Self {
         Self {
             bytes,
             files: files.into(),
@@ -673,10 +675,7 @@ impl<'a> Reader<'a> {
 #[cfg(test)]
 mod tests {
     use super::*;
-
-    fn schema() -> Schema {
-        Schema::parse(crate::hub::SCHEMA)
-    }
+    use crate::hub::schema;
 
     #[test]
     fn nothing_is_missing_in_the_schema() {

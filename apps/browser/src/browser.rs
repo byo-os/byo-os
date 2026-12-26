@@ -3,7 +3,6 @@
 use std::collections::HashMap;
 use std::os::fd::OwnedFd;
 use std::path::{Path, PathBuf};
-use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use base64::Engine as _;
@@ -19,7 +18,7 @@ use crate::asks::Ask;
 use crate::places::{Mark, Places, Visited};
 use crate::tab::{Filling, HISTORY, Tab};
 use crate::wire::Value;
-use crate::{address, draw, frames, keys, record, theme};
+use crate::{address, draw, frames, keys, platform, record, theme};
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
@@ -1698,7 +1697,7 @@ impl Browser {
                     },
                     file => match file.get("file_or_contents") {
                         Value::Variant(0, file) => match &**file {
-                            Value::File(file) => read_all(file),
+                            Value::File(file) => platform::contents(file, MOST_COPIED),
                             _ => Vec::new(),
                         },
                         other => match other {
@@ -2261,8 +2260,8 @@ impl Browser {
         let id = format!("pointer-{t}");
         let place = format!("page-{t}");
         match own {
-            Some(((props, file), hotspot)) => {
-                tab.cursor = Some(file);
+            Some(((props, pixels), hotspot)) => {
+                tab.cursor = Some(pixels);
                 let at = format!(
                     "$buf({id}) {} {}",
                     hotspot.get("x").number(),
@@ -2396,7 +2395,7 @@ impl Browser {
                 .and_then(|m| m.duration_since(std::time::UNIX_EPOCH).ok())
                 .map(|d| d.as_millis() as i64);
             let name = Path::new(path).file_name()?.to_string_lossy().into_owned();
-            let file = Value::Variant(0, Box::new(Value::File(Arc::new(OwnedFd::from(file)))));
+            let file = Value::Variant(0, Box::new(OwnedFd::from(file).into()));
             Some(record! { name: name, file_or_contents: file, last_modified: modified })
         });
         let files: Vec<Value> = files.collect();
@@ -2841,10 +2840,12 @@ impl Browser {
             self.view(t, "view_exit_fullscreen", record! {});
         }
         let code = get(props, "code").unwrap_or_default().to_owned();
-        let other = (self.keys == KeyStyle::Mac && is_down)
-            .then(|| mac_keys::translate(props, false))
-            .flatten()
-            .map(|o| o.props());
+        let other = match (self.keys == KeyStyle::Mac, platform::HAS_MAC_KEYS) {
+            _ if !is_down => None,
+            (true, false) => mac_keys::translate(props, false).map(|o| o.props()),
+            (false, true) => keys::for_a_mac(props),
+            _ => None,
+        };
         let sent = match is_down {
             true => {
                 let sent = other.unwrap_or_else(|| props.to_vec());
@@ -3558,15 +3559,6 @@ impl Browser {
 pub fn downloads() -> PathBuf {
     let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
     std::env::var_os("XDG_DOWNLOAD_DIR").map_or_else(|| home.join("Downloads"), PathBuf::from)
-}
-
-fn read_all(file: &OwnedFd) -> Vec<u8> {
-    let mut data = Vec::new();
-    let path = format!("/proc/self/fd/{}", std::os::fd::AsRawFd::as_raw_fd(file));
-    if let Ok(file) = std::fs::File::open(path) {
-        let _ = std::io::Read::read_to_end(&mut std::io::Read::take(file, MOST_COPIED), &mut data);
-    }
-    data
 }
 
 /// The data of an answer to `?paste`

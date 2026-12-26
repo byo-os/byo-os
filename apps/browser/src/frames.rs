@@ -3,17 +3,17 @@
 //! There are a few pieces of memory for each page. The engine draws into one, says that it is the one to show now, and
 //! gets the one before that back, once the compositor has read it.
 
-use std::os::fd::{AsRawFd, OwnedFd};
-use std::sync::Arc;
+use std::rc::Rc;
 
 use byo::Prop;
 use byo_kit::out::val;
 
+use crate::platform::Pixels;
 use crate::wire::Value;
 
 struct Store {
     id: i32,
-    file: Arc<OwnedFd>,
+    pixels: Rc<Pixels>,
     size: (i32, i32),
     format: &'static str,
     /// Its colors are not multiplied by alpha.
@@ -25,7 +25,7 @@ struct Waiting {
     frame: u64,
     /// Whom to give it back to. Those of an older set are only kept open.
     back: Option<Back>,
-    _file: Arc<OwnedFd>,
+    _pixels: Rc<Pixels>,
 }
 
 /// Memory that the engine may draw into again: that of which page, and which one
@@ -68,29 +68,29 @@ fn format(bitmap: &Value) -> Option<&'static str> {
 }
 
 fn store(id: &Value, image: &Value) -> Option<Store> {
+    let id = id.number() as i32;
+    // Pages are like this on macOS.
+    if let Value::File(surface) = image {
+        let (pixels, size) = Pixels::of_surface(surface)?;
+        return Some(Store {
+            id,
+            pixels: Rc::new(pixels),
+            size,
+            format: "argb8888",
+            is_straight: false,
+        });
+    }
     let bitmap = image.get("data");
     let Value::File(file) = bitmap.get("file") else {
         return None;
     };
     let size = size(bitmap.get("size"));
-    let bytes = i64::from(size.0) * i64::from(size.1) * 4;
-    // SAFETY: Descriptors stay open while they are borrowed.
-    let length = unsafe {
-        let mut stat: libc::stat = std::mem::zeroed();
-        if libc::fstat(file.as_raw_fd(), &raw mut stat) == -1 {
-            0
-        } else {
-            stat.st_size
-        }
-    };
-    let is_right = size.0 > 0 && size.1 > 0 && length >= bytes;
-    let is_straight = bitmap.get("alpha_type").id() == 1;
-    is_right.then_some(Store {
-        id: id.number() as i32,
-        file: file.clone(),
+    Some(Store {
+        id,
+        pixels: Rc::new(Pixels::new(file, size)?),
         size,
         format: format(bitmap)?,
-        is_straight,
+        is_straight: bitmap.get("alpha_type").id() == 1,
     })
 }
 
@@ -103,7 +103,7 @@ impl Frames {
             .collect()
     }
 
-    fn file(&self, id: i32) -> Option<&Store> {
+    fn store(&self, id: i32) -> Option<&Store> {
         self.stores.iter().find(|s| s.id == id)
     }
 
@@ -115,14 +115,14 @@ impl Frames {
         // What is shown stays until there is something new.
         let old = self
             .front
-            .and_then(|id| self.file(id))
+            .and_then(|id| self.store(id))
             .zip(self.front_frame);
         if let Some((store, frame)) = old {
-            let file = store.file.clone();
+            let pixels = store.pixels.clone();
             self.waiting.push(Waiting {
                 frame,
                 back: None,
-                _file: file,
+                _pixels: pixels,
             });
         }
         self.stores = Self::read(value);
@@ -148,15 +148,15 @@ impl Frames {
             .collect();
         for id in &ids {
             if let Some((store, frame)) = self
-                .file(*id)
+                .store(*id)
                 .zip(self.front_frame)
                 .filter(|(s, _)| Some(s.id) == self.front)
             {
-                let file = store.file.clone();
+                let pixels = store.pixels.clone();
                 self.waiting.push(Waiting {
                     frame,
                     back: None,
-                    _file: file,
+                    _pixels: pixels,
                 });
             }
         }
@@ -170,23 +170,27 @@ impl Frames {
     pub fn present(&mut self, value: &Value) -> Option<Back> {
         let id = value.get("bitmap_id").number() as i32;
         let page = value.get("page_id").id();
-        if self.file(id).is_none() || self.front == Some(id) && self.front_frame.is_some() {
+        if self.store(id).is_none() || self.front == Some(id) && self.front_frame.is_some() {
             return Some(Back { page, id });
         }
         self.size = size(value.get("size"));
         self.ratio = value.get("device_pixel_ratio").number().max(0.1);
         let old = self.front.replace(id).filter(|old| *old != id);
         let frame = self.front_frame.take();
+        if frame.is_none() {
+            // One was left out, so what is new in the next one isn't all.
+            self.stores.iter().for_each(|s| s.pixels.change(None));
+        }
         let back = Back {
             page: self.page,
             id: old?,
         };
-        match frame.and_then(|frame| Some((frame, self.file(back.id)?.file.clone()))) {
-            Some((frame, file)) => {
+        match frame.and_then(|frame| Some((frame, self.store(back.id)?.pixels.clone()))) {
+            Some((frame, pixels)) => {
                 self.waiting.push(Waiting {
                     frame,
                     back: Some(back),
-                    _file: file,
+                    _pixels: pixels,
                 });
                 None
             }
@@ -197,19 +201,6 @@ impl Frames {
     /// The `buffer` with it, and only what is different if it is known.
     pub fn show(&mut self, damage: Option<&Value>) -> Option<Vec<Prop>> {
         let store = self.stores.iter().find(|s| Some(s.id) == self.front)?;
-        self.frame += 1;
-        self.front_frame = Some(self.frame);
-        let mut props = vec![
-            val(
-                "path",
-                format!("/proc/{}/fd/{}", std::process::id(), store.file.as_raw_fd()),
-            ),
-            val("width", store.size.0.to_string()),
-            val("height", store.size.1.to_string()),
-            val("stride", (store.size.0 * 4).to_string()),
-            val("format", store.format),
-            val("frame", self.frame.to_string()),
-        ];
         let part = damage.map(|d| {
             let side = |name: &str| d.get(name).number() as i32;
             // In both, as it can be a little more than there is
@@ -220,11 +211,23 @@ impl Frames {
             );
             (left, top, right - left, bottom - top)
         });
+        let part = part.filter(|(.., width, height)| *width > 0 && *height > 0);
+        // It is new for the others, too, which have an older picture.
+        self.stores.iter().for_each(|s| s.pixels.change(part));
+        let place = store.pixels.prop()?;
+        self.frame += 1;
+        self.front_frame = Some(self.frame);
+        let mut props = vec![
+            place,
+            val("width", store.size.0.to_string()),
+            val("height", store.size.1.to_string()),
+            val("stride", (store.size.0 * 4).to_string()),
+            val("format", store.format),
+            val("frame", self.frame.to_string()),
+        ];
         props.push(match part {
-            Some((x, y, width, height)) if width > 0 && height > 0 => {
-                val("damage", format!("{x} {y} {width} {height}"))
-            }
-            _ => Prop::remove("damage"),
+            Some((x, y, width, height)) => val("damage", format!("{x} {y} {width} {height}")),
+            None => Prop::remove("damage"),
         });
         Some(props)
     }
@@ -246,9 +249,7 @@ pub fn picture(image: &Value) -> Option<byo_kit::icons::Picture> {
     if width > 512 || height > 512 {
         return None;
     }
-    let mut bytes = vec![0; width as usize * height as usize * 4];
-    let file = std::fs::File::from(store.file.try_clone().ok()?);
-    std::os::unix::fs::FileExt::read_exact_at(&file, &mut bytes, 0).ok()?;
+    let mut bytes = store.pixels.bytes()?;
     if store.format.ends_with("bgr8888") {
         bytes
             .as_chunks_mut::<4>()
@@ -276,31 +277,32 @@ pub fn picture(image: &Value) -> Option<byo_kit::icons::Picture> {
     })
 }
 
-/// A cursor that a page has drawn: the `buffer` with it, which has to stay open
-pub fn cursor(image: &Value) -> Option<(Vec<Prop>, Arc<OwnedFd>)> {
+/// A cursor that a page has drawn: the `buffer` with it, which has to stay
+pub fn cursor(image: &Value) -> Option<(Vec<Prop>, Rc<Pixels>)> {
     let store = store(&Value::Int(0), image).filter(|s| s.size.0 <= 256 && s.size.1 <= 256)?;
     let props = vec![
-        val(
-            "path",
-            format!("/proc/{}/fd/{}", std::process::id(), store.file.as_raw_fd()),
-        ),
+        store.pixels.prop()?,
         val("width", store.size.0.to_string()),
         val("height", store.size.1.to_string()),
         val("format", store.format),
         val("frame", "0"),
     ];
-    Some((props, store.file))
+    Some((props, store.pixels))
 }
 
 #[cfg(test)]
 mod tests {
+    use std::sync::Arc;
+
     use super::*;
     use crate::record;
 
+    fn memory(length: usize) -> Value {
+        Value::File(Arc::new(crate::platform::memory(&vec![0; length]).unwrap()))
+    }
+
     fn image() -> Value {
-        let file = crate::hub::memory(c"test", 0).unwrap();
-        file.set_len(4 * 4 * 4).unwrap();
-        let data = record! { file: OwnedFd::from(file), size: record! { width: 4, height: 4 }, format: 2u32, alpha_type: 0u32 };
+        let data = record! { file: memory(4 * 4 * 4), size: record! { width: 4, height: 4 }, format: 2u32, alpha_type: 0u32 };
         record! { data: Some(data) }
     }
 
@@ -348,9 +350,9 @@ mod tests {
 
     #[test]
     fn too_little_memory_is_refused() {
-        let file = crate::hub::memory(c"test", 0).unwrap();
-        file.set_len(10).unwrap();
-        let data = record! { file: OwnedFd::from(file), size: record! { width: 4, height: 4 }, format: 2u32 };
+        // Some systems only have whole pages of memory.
+        let data =
+            record! { file: memory(10), size: record! { width: 400, height: 400 }, format: 2u32 };
         assert!(store(&Value::Int(1), &record! { data: Some(data) }).is_none());
         assert_eq!(picture(&image()).unwrap().rgba.len(), 64);
     }
