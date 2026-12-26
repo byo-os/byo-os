@@ -43,10 +43,18 @@ pub enum Mode {
 }
 
 const MODES: [(Mode, &str, &str); 4] = [
-    (Mode::Grid, "grid", "Icons"),
-    (Mode::List, "list", "List"),
-    (Mode::Tree, "tree", "Tree"),
-    (Mode::Columns, "columns", "Columns"),
+    (Mode::Grid, "grid", "sf:square.grid.2x2 fd:view-grid"),
+    (Mode::List, "list", "sf:list.bullet fd:view-list"),
+    (
+        Mode::Tree,
+        "tree",
+        "sf:list.bullet.indent fd:view-list-tree",
+    ),
+    (
+        Mode::Columns,
+        "columns",
+        "sf:rectangle.split.3x1 fd:view-column",
+    ),
 ];
 
 impl Mode {
@@ -501,16 +509,23 @@ impl View {
         let class = "flex-row items-center gap-1 px-safe-top-or-2 h-safe-top-or-11 shrink-0 border-b border-line-faint";
         page.view(&id("bar"), class, |page| {
             let can = [
-                ("back", "‹", !self.past.is_empty()),
-                ("forward", "›", !self.future.is_empty()),
-                ("up", "↑", self.path.parent().is_some()),
+                (
+                    "back",
+                    "sf:arrow.left fd:go-previous",
+                    !self.past.is_empty(),
+                ),
+                (
+                    "forward",
+                    "sf:arrow.right fd:go-next",
+                    !self.future.is_empty(),
+                ),
+                ("up", "sf:arrow.up fd:go-up", self.path.parent().is_some()),
             ];
-            for (name, sign, can) in can {
-                let color = if can { "text-fg" } else { "text-fg-faint/60" };
+            for (name, icon, can) in can {
+                let faint = if can { "" } else { "opacity-35" };
                 let class = "w-7 h-7 items-center justify-center rounded-md";
                 page.press(&id(name), class, |page| {
-                    let class = format!("text-lg {color}");
-                    page.text(&id(&format!("{name}-sign")), sign, &class);
+                    page.named(&id(&format!("{name}-icon")), icon, 22, faint);
                 });
             }
             let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
@@ -544,16 +559,15 @@ impl View {
             });
             let class = "flex-row rounded-lg bg-hover p-0.5 shrink-0";
             page.view(&id("modes"), class, |page| {
-                for (mode, name, label) in MODES {
-                    let is_on = mode == self.mode;
-                    let (back, color) = match is_on {
-                        true => ("bg-control-hover", "text-fg"),
-                        false => ("", "text-fg-muted"),
+                for (mode, name, icon) in MODES {
+                    let back = match mode == self.mode {
+                        true => "bg-control-hover",
+                        false => "",
                     };
-                    let class = format!("px-2 py-1 rounded-concentric {back}");
+                    let class =
+                        format!("w-8 h-6 items-center justify-center rounded-concentric {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
-                        let class = format!("text-xs {color}");
-                        page.text(&id(&format!("mode-{name}-label")), label, &class);
+                        page.named(&id(&format!("mode-{name}-icon")), icon, 18, "");
                     });
                 }
             });
@@ -570,15 +584,8 @@ impl View {
                 let back = if is_here { "bg-control" } else { "" };
                 let class = format!("flex-row items-center gap-2 px-2 h-7 rounded-md {back}");
                 page.press(&id(&format!("place{i}")), &class, |page| {
-                    let icon = page.icons.named(&place.icons, SMALL);
-                    let size = SMALL.to_string();
-                    let props = [
-                        val("width", &*size),
-                        val("height", &*size),
-                        val("class", "shrink-0"),
-                        icon,
-                    ];
-                    page.put("view", &id(&format!("place{i}-icon")), &props);
+                    let names: Vec<_> = place.icons.iter().map(|n| format!("mime:{n}")).collect();
+                    page.named(&id(&format!("place{i}-icon")), &names.join(" "), SMALL, "");
                     let class = "text-sm text-fg whitespace-nowrap";
                     let label = shorten(&place.label, 18);
                     page.text(&id(&format!("place{i}-label")), &label, class);

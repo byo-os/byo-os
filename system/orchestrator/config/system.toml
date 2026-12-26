@@ -50,6 +50,11 @@ command = "cargo run -p byo-files"
 rules = ["allow claim file-view,file-browser,file-dialog,file-icon"]
 
 [[process]]
+name = "icons"
+command = "cargo run -p byo-icons"
+rules = ["allow claim icon"]
+
+[[process]]
 name = "preview"
 command = "cargo run -p byo-preview"
 rules = ["allow claim thumbnail,file-preview"]

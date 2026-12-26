@@ -2255,6 +2255,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-icons"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-kit"
 version = "0.1.0"
 dependencies = [

@@ -768,6 +768,11 @@ Every app that was started from the desktop has a console, which its menu can sh
 terminal for what it writes to stderr, or all of stdin and stdout, if it doesn't use the protocol.
 See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 
+### Icons
+
+Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
+`byo-icons` draws them. See [`services/icons/ICONS.md`](services/icons/ICONS.md).
+
 ### Files
 
 `byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of
@@ -804,7 +809,7 @@ wherever the focus is. See
 ```
 libs/       — Shared libraries (byo escape code lib, and `kit` for daemons and apps in Rust)
 system/     — Core infrastructure (compositor, orchestrator)
-services/   — System daemons (controls, text, windows, clipboard, files, apps, Wayland, D-Bus)
+services/   — System daemons (controls, text, windows, clipboard, files, icons, apps, Wayland, D-Bus)
 apps/       — Userland applications (any language)
 ```
 

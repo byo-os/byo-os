@@ -21,4 +21,6 @@ __pycache__/
 # Got by assets/nudge/fetch.sh
 /assets/nudge/icons/
 /assets/nudge/icons.new/
+/assets/nudge/symbols/
+/assets/nudge/symbols.new/
 /assets/nudge/NudgeEmoji.ttf

@@ -17,7 +17,7 @@ use byo_kit::uri;
 
 use crate::folder::Entry;
 use crate::ops::{self, Done, Job};
-use crate::page::Page;
+use crate::page::{Files as _, Page};
 use crate::view::{Act, Status, join_paths};
 use crate::{Files, Input, Object};
 
@@ -619,14 +619,13 @@ impl Files {
             1 => byo_kit::page::shorten(&first.name, 30),
             count => format!("{count} files"),
         };
-        let icon = self.icons.of(&first, 18);
+        let names = self.icons.of(&first);
         let mut page = Page::new(&mut self.icons);
         page.put_with("drag", &id, &props, |page| {
             let class = "flex-row items-center gap-2 px-2 py-1 rounded-lg bg-raised \
                          border border-line shadow-lg";
             page.view(&format!("{id}-box"), class, |page| {
-                let size = [val("width", "18"), val("height", "18"), icon];
-                page.put("view", &format!("{id}-icon"), &size);
+                page.named(&format!("{id}-icon"), &names, 18, "");
                 let class = "text-sm text-fg whitespace-nowrap";
                 page.text(&format!("{id}-text"), &text, class);
             });

@@ -216,6 +216,54 @@ pub fn load(icon: &str, own: Option<&Path>, size: u32) -> Option<Picture> {
     }
 }
 
+/// An icon by a name that says which set it is from: `sf:arrow.left` for symbols, `fd:go-previous`
+/// for those of icon themes, or `mime:image/png` for kinds of files. There can be several of
+/// `mime:`. Without a prefix, it is in a theme or a symbol. See `ICONS.md`.
+pub fn by_name(name: &str, size: u32) -> Option<Picture> {
+    let in_theme = |name: &str| {
+        let is_name = !name.contains('/') && !name.starts_with("file:");
+        load(name, None, size).filter(|_| is_name)
+    };
+    match name.split_once(':') {
+        Some(("sf", name)) => symbol(name, size),
+        Some(("fd", name)) => in_theme(name),
+        Some(("mime", _)) => {
+            let names = name.split(' ').filter_map(|n| n.strip_prefix("mime:"));
+            let names = names.flat_map(|kind| match kind.contains('/') {
+                true => crate::types::icons_of(kind),
+                false => vec![kind.to_owned()],
+            });
+            Some(of_file(&names.collect::<Vec<_>>(), size))
+        }
+        Some(_) => None,
+        None => in_theme(name).or_else(|| symbol(name, size)),
+    }
+}
+
+/// A picture for one of the names of SF Symbols, in `symbols/<theme>/<size>` of the data folders
+fn symbol(name: &str, size: u32) -> Option<Picture> {
+    if name.is_empty() || name.contains('/') || name.starts_with('.') {
+        return None;
+    }
+    let themes = [chosen(), DEFAULT.to_owned()];
+    let roots = || crate::types::data_folders().into_iter().rev();
+    let all = themes
+        .iter()
+        .flat_map(|t| roots().map(move |r| r.join("symbols").join(t)));
+    all.into_iter().find_map(|folder| {
+        // The smallest that is large enough, or else the largest
+        let sizes = std::fs::read_dir(&folder).ok()?.flatten();
+        let mut sizes: Vec<u32> = sizes
+            .filter_map(|f| f.file_name().to_str()?.parse().ok())
+            .collect();
+        sizes.sort_by_key(|s| (*s < size, s.abs_diff(size)));
+        let files = sizes
+            .iter()
+            .map(|s| folder.join(s.to_string()).join(format!("{name}.png")));
+        files.into_iter().find_map(|f| read(&f, size).ok())
+    })
+}
+
 fn read(path: &Path, size: u32) -> Result<Picture, Box<dyn std::error::Error>> {
     let info = std::fs::metadata(path)?;
     if !info.is_file() || info.len() > MAX_FILE {

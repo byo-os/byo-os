@@ -48,6 +48,12 @@ name = "files"
 command = "byo-files"
 rules = ["allow claim file-view,file-browser,file-dialog,file-icon"]
 
+# Icons by name
+[[process]]
+name = "icons"
+command = "byo-icons"
+rules = ["allow claim icon"]
+
 # Pictures of what is in files
 [[process]]
 name = "preview"

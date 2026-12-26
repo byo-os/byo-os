@@ -1,0 +1,295 @@
+//! Icons for everyone, by name. See `ICONS.md`.
+
+use std::collections::HashMap;
+use std::io;
+
+use byo::protocol::RequestKind;
+use byo::{Command, Prop};
+use byo_kit::icons;
+use byo_kit::out::{Image, SharedOut, val};
+use byo_kit::page::{Page, flag_if};
+use byo_kit::props::{get, has};
+
+/// So many pictures stay in memory that nobody shows now.
+const SPARE: usize = 200;
+
+/// Names after that aren't looked for.
+const MOST_NAMES: usize = 16;
+
+const OBSERVED: [&str; 2] = ["appearance", "application"];
+
+/// A name with its prefix, as in `sf:arrow.left`, and how large it is on the screen
+type Key = (String, u32);
+
+struct Known {
+    /// `None` if there is no such icon
+    image: Option<Image>,
+    /// When it was last used
+    used: u64,
+}
+
+#[derive(Debug, Clone, PartialEq)]
+struct Shown {
+    number: u64,
+    names: Vec<String>,
+    size: u32,
+    class: String,
+    is_hidden: bool,
+}
+
+/// What a name stands for
+enum Found {
+    Picture(Prop, Key),
+    Text(String),
+}
+
+struct Icons {
+    out: SharedOut,
+    known: HashMap<Key, Known>,
+    /// The icons of apps, by the names of their objects
+    apps: HashMap<String, String>,
+    /// By the ID of the object of the app
+    shown: HashMap<String, Shown>,
+    next: u64,
+    clock: u64,
+}
+
+/// The names without those that can't be right
+fn names_of(text: &str) -> Vec<String> {
+    let names = text.split_whitespace().take(MOST_NAMES);
+    names.map(str::to_owned).collect()
+}
+
+impl Icons {
+    fn new(out: SharedOut) -> Self {
+        Self {
+            out,
+            known: HashMap::new(),
+            apps: HashMap::new(),
+            shown: HashMap::new(),
+            next: 0,
+            clock: 0,
+        }
+    }
+
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Request {
+                kind: RequestKind::Expand,
+                seq,
+                targets,
+                props,
+            } => {
+                let id = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                self.expand(seq, &id, &props);
+            }
+            Command::Request { kind, seq, .. } => self
+                .out
+                .batch(|em| em.response(kind.as_str(), seq, &[val("error", "unhandled")])),
+            Command::Event { kind, seq, .. } => self
+                .out
+                .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "false")])),
+            Command::Upsert { kind, id, props } if kind == "application" => {
+                self.app(&id, get(&props, "icon"));
+            }
+            Command::Patch { kind, id, props } if kind == "application" => {
+                if let Some(icon) = get(&props, "icon") {
+                    self.app(&id, Some(icon));
+                }
+            }
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if kind == "appearance" =>
+            {
+                if let Some(theme) = get(&props, "icon-theme")
+                    && icons::set_theme(Some(theme))
+                {
+                    let old: Vec<_> = self.known.drain().filter_map(|(_, k)| k.image).collect();
+                    self.draw_again(|_| true);
+                    old.into_iter().for_each(|i| self.out.lock().forget(i));
+                }
+            }
+            Command::Destroy { kind, id } if kind == "application" => self.app(&id, None),
+            Command::Destroy { id, .. } => {
+                self.shown.remove(id.as_ref());
+            }
+            _ => {}
+        }
+    }
+
+    fn app(&mut self, id: &str, icon: Option<&str>) {
+        let name = id.split_once(':').map_or(id, |(_, local)| local);
+        let old = match icon {
+            Some(icon) => self.apps.insert(name.to_owned(), icon.to_owned()),
+            None => self.apps.remove(name),
+        };
+        if old.as_deref() != icon {
+            let name = format!("app:{name}");
+            self.draw_again(|shown| shown.names.contains(&name));
+        }
+    }
+
+    fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
+        let size = get(props, "size").and_then(|s| s.parse().ok());
+        let number = self.shown.get(id).map(|s| s.number).unwrap_or_else(|| {
+            self.next += 1;
+            self.next
+        });
+        let shown = Shown {
+            number,
+            names: names_of(get(props, "name").unwrap_or_default()),
+            size: size.unwrap_or(16u32).clamp(8, 512),
+            class: get(props, "class").unwrap_or_default().to_owned(),
+            is_hidden: has(props, "hidden"),
+        };
+        self.shown.insert(id.to_owned(), shown.clone());
+        let mut page = Page::new(());
+        self.draw(&shown, &mut page);
+        let commands = page.commands;
+        // Pictures have been sent already, so they are there when this arrives.
+        let mut body = format!("\n.expand {seq} {{").into_bytes();
+        body.extend(commands);
+        body.extend(b"\n}");
+        self.out.lock().send(&body);
+        self.clean();
+    }
+
+    fn draw_again(&mut self, is_other: impl Fn(&Shown) -> bool) {
+        let shown: Vec<_> = self
+            .shown
+            .values()
+            .filter(|s| is_other(s))
+            .cloned()
+            .collect();
+        let mut page = Page::new(());
+        for shown in &shown {
+            page.remove("view", &format!("i{}-in", shown.number));
+            self.draw(shown, &mut page);
+        }
+        page.send(&self.out);
+    }
+
+    fn draw(&mut self, shown: &Shown, page: &mut Page) {
+        let size = shown.size.to_string();
+        let mut props = vec![
+            val("width", &*size),
+            val("height", &*size),
+            val("class", format!("shrink-0 {}", shown.class)),
+        ];
+        flag_if(&mut props, "hidden", shown.is_hidden);
+        let found = self.find(&shown.names, shown.size);
+        let id = format!("i{}", shown.number);
+        page.put_with("view", &id, &props, |page| {
+            let id = format!("{id}-in");
+            let class = "w-full h-full items-center justify-center";
+            match found {
+                Some(Found::Picture(image, _)) => {
+                    page.put("view", &id, &[val("class", "w-full h-full"), image]);
+                }
+                Some(Found::Text(text)) => page.view(&id, class, |page| {
+                    // Emoji are a bit wider than the size of their font.
+                    let size = f64::from(shown.size) * 0.8;
+                    let class = format!("text-[{size:.0}px] leading-none");
+                    page.text(&format!("{id}-text"), &text, &class);
+                }),
+                // What whoever wants the icon has put there
+                None => page.view(&id, class, |page| {
+                    page.write(|em| {
+                        em.slot_push("_")?;
+                        em.pop()
+                    });
+                }),
+            }
+        });
+    }
+
+    /// The first of the names that there is something for
+    fn find(&mut self, names: &[String], size: u32) -> Option<Found> {
+        self.clock += 1;
+        let mut rest = names;
+        while let [name, others @ ..] = rest {
+            rest = others;
+            if let Some(emoji) = name.strip_prefix("emoji:") {
+                return Some(Found::Text(emoji.to_owned()));
+            }
+            if let Some(app) = name.strip_prefix("app:") {
+                match self.apps.get(app) {
+                    Some(icon) => {
+                        let image = val("background-image", &**icon);
+                        return Some(Found::Picture(image, (name.clone(), size)));
+                    }
+                    None => continue,
+                }
+            }
+            let mut all = name.clone();
+            if name.starts_with("mime:") {
+                // They should look alike, so a theme is asked for all of them before the next.
+                let count = others.iter().take_while(|n| n.starts_with("mime:")).count();
+                all = names_joined(name, &others[..count]);
+                rest = &others[count..];
+            }
+            if let Some(found) = self.picture((all, size)) {
+                return Some(found);
+            }
+        }
+        None
+    }
+
+    fn picture(&mut self, key: Key) -> Option<Found> {
+        if !self.known.contains_key(&key) {
+            let (name, size) = &key;
+            // Twice as large, for screens with a higher resolution
+            let picture = icons::by_name(name, size * 2);
+            if picture.is_none() {
+                tracing::debug!("there is no icon {name}");
+            }
+            let image = picture.map(|p| self.out.lock().upload(&p));
+            self.known.insert(key.clone(), Known { image, used: 0 });
+        }
+        let known = self.known.get_mut(&key)?;
+        known.used = self.clock;
+        let image = known.image.as_ref()?.prop("background-image");
+        Some(Found::Picture(image, key))
+    }
+
+    /// Forget what hasn't been used for the longest time, and isn't shown.
+    fn clean(&mut self) {
+        if self.known.len() <= SPARE + self.shown.len() {
+            return;
+        }
+        let shown: Vec<_> = self.shown.values().cloned().collect();
+        let mut needed = std::collections::HashSet::new();
+        for shown in shown {
+            if let Some(Found::Picture(_, key)) = self.find(&shown.names, shown.size) {
+                needed.insert(key);
+            }
+        }
+        let spare = self.known.iter().filter(|(key, _)| !needed.contains(*key));
+        let mut spare: Vec<_> = spare.map(|(key, k)| (k.used, key.clone())).collect();
+        spare.sort();
+        // Half of them, so that this isn't done each time.
+        for (_, key) in spare.iter().take(spare.len().saturating_sub(SPARE / 2)) {
+            if let Some(image) = self.known.remove(key).and_then(|k| k.image) {
+                self.out.lock().forget(image);
+            }
+        }
+    }
+}
+
+fn names_joined(first: &str, others: &[String]) -> String {
+    let others = others.iter().map(String::as_str);
+    let all: Vec<&str> = std::iter::once(first).chain(others).collect();
+    all.join(" ")
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let mut icons = Icons::new(SharedOut::new(io::stdout()));
+    icons.out.batch(|em| {
+        em.claim_many(&["icon"])?;
+        em.observe_many(&OBSERVED)
+    });
+    byo_kit::input::read(|commands| commands.into_iter().for_each(|c| icons.command(c)));
+}
+
+#[cfg(test)]
+mod tests;

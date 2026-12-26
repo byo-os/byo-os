@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files preview wayland dbus apps popups menus settings toolkits panel launcher explorer preferences terminal open; do
+for name in orchestrator attach compositor controls text clipboard windows files icons preview wayland dbus apps popups menus settings toolkits panel launcher explorer preferences terminal open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -70,6 +70,10 @@ install -Dm644 assets/fonts/60-byo-emoji.conf "$root/etc/fonts/conf.d/60-byo-emo
 if [ -d assets/nudge/icons ]; then
   ln -sfn ../byo-os/assets/nudge "$root/usr/share/fonts/byo-os-nudge"
   ln -sfn ../byo-os/assets/nudge/icons/Nudge "$root/usr/share/icons/Nudge"
+fi
+if [ -d assets/nudge/symbols ]; then
+  mkdir -p "$root/usr/share/symbols"
+  ln -sfn ../byo-os/assets/nudge/symbols/Nudge "$root/usr/share/symbols/Nudge"
 fi
 mkdir -p "$root/usr/share/byo-os/menus"
 cp services/menus/menus/*.toml "$root/usr/share/byo-os/menus/"

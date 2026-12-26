@@ -45,7 +45,7 @@ enum Object {
     View(Box<View>),
     Dialog(Box<Dialog>),
     /// The start of its IDs, and what it is of
-    Icon(String, Vec<Prop>),
+    Icon,
 }
 
 struct Files {
@@ -62,7 +62,7 @@ struct Files {
 }
 
 /// What others make that matters here
-const OBSERVED: [&str; 4] = ["application", "opener", "clipboard", "appearance"];
+const OBSERVED: [&str; 3] = ["application", "opener", "clipboard"];
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
@@ -80,7 +80,7 @@ const MESSAGES: [&str; 8] = [
 impl Files {
     fn new(out: SharedOut, sender: Sender<Input>) -> Self {
         Self {
-            icons: Icons::new(out.clone()),
+            icons: Icons::new(),
             out,
             work: Work::new(sender.clone()),
             folders: Folders::new(sender),
@@ -122,7 +122,7 @@ impl Files {
             shown.values().any(|o| match o {
                 Object::View(view) => view.shows(path),
                 Object::Dialog(dialog) => dialog.view.shows(path),
-                Object::Icon(..) => false,
+                Object::Icon => false,
             })
         });
     }
@@ -142,7 +142,7 @@ impl Files {
                         dialog.told(vec![Told::Selected], &mut page);
                     }
                 }
-                Object::Icon(..) => {}
+                Object::Icon => {}
             }
             page.send(&self.out);
         }
@@ -191,15 +191,6 @@ impl Files {
                 "apps" => self.answer_apps(&props),
                 _ => {}
             },
-            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
-                if kind == "appearance" =>
-            {
-                if let Some(theme) = get(&props, "icon-theme")
-                    && byo_kit::icons::set_theme(Some(theme))
-                {
-                    self.draw_again();
-                }
-            }
             Command::Upsert { kind, id, props } => {
                 if let Some(old) = self.work.observe(&kind, &id, &props) {
                     self.out.batch(|em| em.destroy("clipboard", &old));
@@ -218,23 +209,6 @@ impl Files {
         }
     }
 
-    /// With other icons
-    fn draw_again(&mut self) {
-        let old = self.icons.forget();
-        for object in self.objects.values_mut() {
-            let mut page = Page::new(&mut self.icons);
-            match object {
-                Object::View(view) => view.draw(&mut self.folders, &mut page),
-                Object::Dialog(dialog) => dialog.draw(&mut self.folders, &mut page),
-                Object::Icon(prefix, props) => draw_icon(prefix, props, &mut page),
-            }
-            page.send(&self.out);
-        }
-        for icon in old {
-            self.out.lock().forget(icon);
-        }
-    }
-
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
         let kind = get(props, "kind").unwrap_or_default().to_owned();
         let mut page = Page::new(&mut self.icons);
@@ -242,8 +216,7 @@ impl Files {
             self.next += 1;
             let prefix = format!("i{}", self.next);
             draw_icon(&prefix, props, &mut page);
-            let icon = Object::Icon(prefix, props.to_vec());
-            self.objects.insert(id.to_owned(), icon);
+            self.objects.insert(id.to_owned(), Object::Icon);
         } else if kind == "file-dialog" {
             // What was chosen in it stays if the app changes its props.
             if !matches!(self.objects.get(id), Some(Object::Dialog(_))) {
@@ -440,24 +413,23 @@ fn draw_icon(id: &str, props: &[Prop], page: &mut Page) {
     let path = get(props, "path").map(PathBuf::from);
     let entry = path.as_deref().and_then(Entry::of);
     let kind = get(props, "type");
-    let icon = match (kind, entry) {
-        (None, Some(entry)) => page.icons.of(&entry, size),
+    let names = match (kind, entry) {
+        (None, Some(entry)) => page.icons.of(&entry),
         (kind, _) => {
             let name = path.as_deref().and_then(|p| p.file_name()?.to_str());
             let by_name = || name.and_then(byo_kit::types::by_name);
             let kind = kind.or_else(by_name).unwrap_or("application/octet-stream");
-            page.icons.named(&byo_kit::types::icons_of(kind), size)
+            format!("mime:{kind}")
         }
     };
-    let class = format!("shrink-0 {}", get(props, "class").unwrap_or_default());
+    let class = get(props, "class").unwrap_or_default();
     let mut all = vec![
-        val("width", size.to_string()),
-        val("height", size.to_string()),
+        val("name", names),
+        val("size", size.to_string()),
         val("class", class),
-        icon,
     ];
     byo_kit::page::flag_if(&mut all, "hidden", has(props, "hidden"));
-    page.put("view", id, &all);
+    page.put("icon", id, &all);
 }
 
 fn main() {
