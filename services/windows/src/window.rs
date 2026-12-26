@@ -141,8 +141,11 @@ pub enum Decorations {
 
 /// How much space there is next to a sheet and below it, for its shadow. Above it, it is cut off, so
 /// that it comes out of what it hangs below.
-const SHEET_SIDE: f64 = 110.0;
-const SHEET_BELOW: f64 = 140.0;
+const SHEET_SIDE: f64 = 40.0;
+const SHEET_BELOW: f64 = 50.0;
+
+/// How high the title bars are that apps draw themselves, if they don't say where our buttons go
+const OWN_BAR: f64 = 40.0;
 
 /// What a window without our frame looks like.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -456,7 +459,9 @@ impl Window {
     pub fn place_for_sheet(&self, size: Size, free: Area) -> Point {
         let bar = match (self.decorations, self.place) {
             (Decorations::Overlay, _) => self.bar_height,
-            (_, Some([_, top, _, height])) => top + height,
+            // The buttons are in the middle of it.
+            (Decorations::None, Some([_, top, _, height])) => 2.0 * top + height,
+            (Decorations::None, _) if self.mode != Mode::Fullscreen => OWN_BAR,
             _ => self.bar(),
         };
         let x = self.at.x + (self.size.w - size.w) / 2.0;
@@ -569,6 +574,9 @@ impl Window {
     /// other shape, the window has to be drawn into a texture first.
     fn edges(&self) -> [Prop; 3] {
         let shadow = match self.active {
+            // It isn't far above its window.
+            true if self.is_sheet() => "0 6px 18px rgba(0,0,0,0.35)",
+            false if self.is_sheet() => "0 4px 12px rgba(0,0,0,0.25)",
             true => "0 22px 70px rgba(0,0,0,0.7)",
             false => "0 10px 30px rgba(0,0,0,0.5)",
         };

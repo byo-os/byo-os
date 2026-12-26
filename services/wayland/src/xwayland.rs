@@ -3,6 +3,7 @@
 //! XWayland is an X server that is a Wayland client. We are its window manager, too: it says
 //! which surface belongs to which window, and what the windows want.
 
+use std::collections::HashSet;
 use std::os::fd::OwnedFd;
 use std::os::unix::net::UnixStream;
 use std::process::Stdio;
@@ -64,6 +65,8 @@ const ARROW: [&str; 16] = [
 
 #[derive(Default)]
 pub struct X11 {
+    /// Windows whose parents had to wait for them from the start
+    modal: HashSet<u32>,
     pub shell: Option<XWaylandShellState>,
     /// It stays there after Xwayland has ended, until there is a new one. Smithay may still
     /// ask for it.
@@ -336,12 +339,13 @@ impl State {
         if let Some(surface) = window.wl_surface() {
             Content::of(&surface, |c| c.bus = bus);
         }
+        let is_modal = self.x11.modal.contains(&window.window_id());
         let root = self.root(&id).expect("it was found");
         root.title = clean(&title, MOST_TITLE);
         root.app = clean(&window.class(), MOST_TITLE);
         root.parent = parent.filter(|p| *p != id);
         root.is_framed = has_frame;
-        root.is_modal = window.is_popup(); // This is what Smithay calls it.
+        root.is_modal = is_modal || window.is_popup(); // This is what Smithay calls it.
         self.refresh(&id);
     }
 
@@ -537,6 +541,11 @@ impl XwmHandler for State {
         if let Some(Err(e)) = self.x11.extra.as_ref().map(|x| x.prepare(&window)) {
             tracing::warn!("can't prepare an X11 window: {e}");
         }
+        let id = window.window_id();
+        let is_modal = (self.x11.extra.as_ref()).is_some_and(|x| x.is_modal(id));
+        if is_modal {
+            self.x11.modal.insert(id);
+        }
         if let Err(e) = window.set_mapped(true) {
             tracing::warn!("can't show an X11 window: {e}");
         }
@@ -554,10 +563,12 @@ impl XwmHandler for State {
         if !window.is_override_redirect() {
             let _ = window.set_mapped(false);
         }
+        self.x11.modal.remove(&window.window_id());
         self.remove_x11(&window);
     }
 
     fn destroyed_window(&mut self, _: XwmId, window: X11Surface) {
+        self.x11.modal.remove(&window.window_id());
         self.remove_x11(&window);
     }
 

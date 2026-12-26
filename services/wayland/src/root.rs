@@ -12,6 +12,7 @@ use std::io::{self, Write};
 
 use byo::Prop;
 use byo::emitter::Emitter;
+use smithay::reexports::wayland_protocols::xdg::shell::server::xdg_toplevel::State as WindowState;
 use smithay::reexports::wayland_server::protocol::wl_surface::WlSurface;
 use smithay::utils::{Logical, Point, Rectangle, Size};
 use smithay::wayland::compositor::{
@@ -128,6 +129,8 @@ pub struct Root {
     pub is_menu: bool,
     /// Its parent waits for it.
     pub is_modal: bool,
+    /// What others can make dialogs for it with, see `foreign.rs`
+    pub handles: Vec<String>,
     /// The app wants the pointer to stay where it is.
     pub is_locked: bool,
     /// The window can have that until it is there: sent as messages then.
@@ -169,6 +172,7 @@ impl Root {
             caret: None,
             is_menu: false,
             is_modal: false,
+            handles: Vec::new(),
             is_locked: false,
             wishes: Vec::new(),
             input: Rectangle::default(),
@@ -178,6 +182,30 @@ impl Root {
             pid: None,
             icon: None,
             surface,
+        }
+    }
+
+    /// Whether it should come out of its parent, which waits for it
+    pub fn is_sheet(&self) -> bool {
+        self.is_modal && self.parent.is_some() && self.kind() == "app-window"
+    }
+
+    /// Apps leave out their shadow and round corners if there is something next to all edges. A
+    /// sheet has its own, and they should know that before they draw it for the first time.
+    pub fn update_sheet(&self) {
+        let Role::Toplevel(toplevel) = &self.role else {
+            return;
+        };
+        if self.is_sheet() {
+            toplevel.with_pending_state(|state| {
+                state.states.set(WindowState::TiledLeft);
+                state.states.set(WindowState::TiledRight);
+                state.states.set(WindowState::TiledTop);
+                state.states.set(WindowState::TiledBottom);
+            });
+            if toplevel.is_initial_configure_sent() {
+                toplevel.send_pending_configure();
+            }
         }
     }
 
@@ -329,6 +357,9 @@ impl Root {
         self.body_sent = body;
         let mut bus = Content::of(&self.surface, |c| c.bus.clone());
         bus.extend(self.pid.map(|p| Prop::val("pid", p.to_string())));
+        if !self.handles.is_empty() {
+            bus.push(Prop::val("handles", self.handles.join(" ")));
+        }
         if self.parent.is_some() && !bus.is_empty() {
             bus.push(Prop::flag("dialog"));
         }
@@ -435,6 +466,9 @@ impl Root {
         if self.is_modal {
             props.push(Prop::flag("modal"));
         }
+        if self.is_sheet() {
+            props.push(Prop::flag("sheet"));
+        }
         if !self.is_framed {
             props.push(Prop::val("decorations", "none"));
             let start = self.geometry.loc;
@@ -479,8 +513,16 @@ impl Root {
                 ];
                 em.upsert("view", &part("outside"), &far)?;
             }
-            let none = [Prop::val("class", "absolute pointer-events-none")];
-            em.upsert_with("view", &part("tree"), &none, |em| {
+            // Some apps draw a shadow around it in any case.
+            let class = match self.is_sheet() {
+                true => format!(
+                    "absolute w-full h-full overflow-clip rounded-b-[{}px] pointer-events-none",
+                    self.radius
+                ),
+                false => "absolute pointer-events-none".to_owned(),
+            };
+            let tree = [Prop::val("class", class)];
+            em.upsert_with("view", &part("tree"), &tree, |em| {
                 self.surfaces
                     .iter()
                     .try_for_each(|p| self.write_surface(em, p))

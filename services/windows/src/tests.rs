@@ -874,6 +874,29 @@ fn sheets_hang_below_the_bar_of_their_window() {
 }
 
 #[test]
+fn dialogs_of_other_toolkits_are_sheets() {
+    let mut t = Test::new();
+    // The app draws its title bar, with a place for our buttons in the middle of it.
+    t.open(
+        "a",
+        "width=600 height=400 decorations=none controls=\"8 6 84 24\"",
+    );
+    let (_, top) = t.at("a");
+    let out = t.open(
+        "b",
+        "width=300 height=200 parent=a sheet modal decorations=none controls=\"8 6 84 24\" shape=rect",
+    );
+    assert_eq!(t.at("b").1, top + 36.0);
+    // It can only be closed.
+    assert!(
+        out.contains("-b-close") && !out.contains("-b-minimize"),
+        "{out}"
+    );
+    let out = t.open("c", "width=300 height=200 parent=a sheet modal");
+    assert!(!out.contains("-c-close"), "{out}");
+}
+
+#[test]
 fn sheets_leave_a_toolbar_visible() {
     let mut t = Test::new();
     let look = "decorations=overlay bar-height=50";

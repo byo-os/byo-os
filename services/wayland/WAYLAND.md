@@ -18,6 +18,8 @@ The program is started when everything is ready. Others need `WAYLAND_DISPLAY=by
 | Wayland                   | BYO/OS                                                        |
 |---------------------------|---------------------------------------------------------------|
 | `xdg_toplevel`            | `app-window`. The window daemon decides where it is, and draws the frame unless the app wants to |
+| Modal dialog (`xdg-dialog`, `gtk_shell1`, `_NET_WM_STATE_MODAL`) | A [sheet](../windows/WINDOWS.md#sheets) of its parent |
+| `xdg-foreign`             | `handles` in the `window-bus`, and `parent`                   |
 | `xdg_popup`               | A `view` in that of its parent                                |
 | Layer surface             | A `view` at the top level, and `reserve` for its space        |
 | `wl_surface`              | A `view`, whose background is its `buffer`                    |

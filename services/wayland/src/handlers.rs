@@ -44,14 +44,13 @@ use smithay::wayland::tablet_manager::TabletSeatHandler;
 use smithay::wayland::xdg_activation::{
     XdgActivationHandler, XdgActivationState, XdgActivationToken, XdgActivationTokenData,
 };
-use smithay::wayland::xdg_foreign::{XdgForeignHandler, XdgForeignState};
 use smithay::{
     delegate_compositor, delegate_cursor_shape, delegate_data_device, delegate_fractional_scale,
     delegate_idle_inhibit, delegate_kde_decoration, delegate_keyboard_shortcuts_inhibit,
     delegate_output, delegate_pointer_constraints, delegate_pointer_gestures,
     delegate_presentation, delegate_primary_selection, delegate_relative_pointer, delegate_seat,
     delegate_single_pixel_buffer, delegate_viewporter, delegate_xdg_activation,
-    delegate_xdg_decoration, delegate_xdg_dialog, delegate_xdg_foreign, delegate_xdg_shell,
+    delegate_xdg_decoration, delegate_xdg_dialog, delegate_xdg_shell,
 };
 
 use smithay::reexports::wayland_protocols_misc::zwp_virtual_keyboard_v1::server::zwp_virtual_keyboard_manager_v1::ZwpVirtualKeyboardManagerV1;
@@ -275,6 +274,7 @@ impl XdgShellHandler for State {
         let parent = toplevel.parent().and_then(|p| self.id_of(&p));
         if let Some(root) = self.root_of(toplevel.wl_surface()) {
             root.parent = parent;
+            root.update_sheet();
             if root.is_mapped {
                 let id = root.id.clone();
                 self.refresh(&id);
@@ -289,6 +289,7 @@ impl XdgDialogHandler for State {
             return;
         };
         root.is_modal = is_modal;
+        root.update_sheet();
         if root.is_mapped {
             let id = root.id.clone();
             self.refresh(&id);
@@ -355,12 +356,6 @@ impl XdgActivationHandler for State {
             let seat = data.serial.map(|(_, seat)| self.seat_prop(&seat));
             self.ask(&surface, "activate", &seat.unwrap_or_default());
         }
-    }
-}
-
-impl XdgForeignHandler for State {
-    fn xdg_foreign_state(&mut self) -> &mut XdgForeignState {
-        &mut self.foreign
     }
 }
 
@@ -494,5 +489,4 @@ delegate_viewporter!(State);
 delegate_xdg_activation!(State);
 delegate_xdg_decoration!(State);
 delegate_xdg_dialog!(State);
-delegate_xdg_foreign!(State);
 delegate_xdg_shell!(State);

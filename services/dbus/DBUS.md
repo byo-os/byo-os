@@ -49,6 +49,9 @@ its menus, if the app says so (`gtk_shell1`, `org_kde_kwin_appmenu`, or properti
 Qt only tell the registrar, with a number that nobody else knows on Wayland. The program is the
 same then, and if it has several windows, their order.
 
+Apps say which window a file dialog is for with a handle that they got from `xdg-foreign`. It is in
+`handles` there, and the dialog is a [sheet](../windows/WINDOWS.md#sheets) of that window.
+
 Apps with GTK say what they can do even if they have no menu bar. Others can use that, such as
 `byo-menus`:
 
@@ -63,8 +66,7 @@ Apps with GTK say what they can do even if they have no menu bar. Others can use
 ## What is missing
 
 - Portals for links, printing and so on are those of `xdg-desktop-portal-gtk`.
-- File dialogs aren't tied to the window that opened them, and don't show the extra `choices`
-  that a few apps have.
+- File dialogs don't show the extra `choices` that a few apps have.
 - Very old tray icons of X11 apps, with XEmbed
 - Sounds, links and inline replies in notifications
 - Icons of menu items, and pictures of songs that are on the web

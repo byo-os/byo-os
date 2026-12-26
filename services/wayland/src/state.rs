@@ -44,7 +44,6 @@ use smithay::wayland::security_context::SecurityContextState;
 use smithay::wayland::virtual_keyboard::VirtualKeyboardManagerState;
 use smithay::wayland::viewporter::ViewporterState;
 use smithay::wayland::xdg_activation::XdgActivationState;
-use smithay::wayland::xdg_foreign::XdgForeignState;
 
 use crate::bridge::Bridge;
 use crate::capture::Captures;
@@ -96,7 +95,6 @@ pub struct State {
     pub data_control: DataControlState,
     pub wlr_data_control: WlrDataControlState,
     pub activation: XdgActivationState,
-    pub foreign: XdgForeignState,
     pub shortcuts_inhibit: KeyboardShortcutsInhibitState,
 
     pub output: Output,
@@ -155,6 +153,7 @@ impl State {
         color::create_global(d);
         menus::create_globals(d);
         crate::controls::create_global(d);
+        crate::foreign::create_globals(d);
         XdgDecorationState::new::<Self>(d);
         ViewporterState::new::<Self>(d);
         FractionalScaleManagerState::new::<Self>(d);
@@ -202,7 +201,6 @@ impl State {
             ),
             primary_selection,
             activation: XdgActivationState::new::<Self>(d),
-            foreign: XdgForeignState::new::<Self>(d),
             shortcuts_inhibit: KeyboardShortcutsInhibitState::new::<Self>(d),
             output,
             screen: (1280.0, 800.0).into(),
@@ -400,6 +398,7 @@ impl State {
         let size = size.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
         let most = number(props, "max-width").zip(number(props, "max-height"));
         let most = most.map(|(w, h)| Size::<i32, Logical>::from((w as i32, h as i32)));
+        let is_sheet = flag(props, "sheet");
         let radius = number(props, "radius").unwrap_or(0.0);
         let has_new_radius = radius != root.radius;
         root.radius = radius;
@@ -426,7 +425,7 @@ impl State {
                         mode,
                         "floating" | "maximized" | "fullscreen" | "center" | ""
                     );
-                    let at = |other: &str| is_tile && !mode.contains(other);
+                    let at = |other: &str| is_sheet || is_tile && !mode.contains(other);
                     for (name, is_set) in [
                         (WindowState::Activated, is_active),
                         (WindowState::Resizing, flag(props, "resizing")),

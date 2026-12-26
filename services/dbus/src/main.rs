@@ -106,9 +106,9 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     let tray = Tray::new(out.clone());
     let players = Players::new(out.clone());
     let settings = Settings::default();
-    let files = Files::new(out.clone());
     let jobs = Jobs::new(out.clone());
     let windows = Windows::new(out.clone(), connection.clone());
+    let files = Files::new(out.clone(), windows.clone());
     // Those who show menu bars
     let mut shown_by = Vec::new();
     // First the objects, so that nobody finds a name without them.

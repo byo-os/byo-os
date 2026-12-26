@@ -194,6 +194,9 @@ impl Window {
             buttons = vec!["close", "minimize"];
             buttons.extend(self.resizable.then_some("maximize"));
         }
+        if self.is_sheet() {
+            buttons.retain(|b| *b == "close");
+        }
         if let Some(names) = &self.buttons {
             buttons.retain(|b| names.iter().any(|n| n == b));
         }
@@ -202,7 +205,7 @@ impl Window {
 
     /// The app draws the title bar, and has left a place in it for our buttons.
     pub fn has_place(&self) -> bool {
-        self.is_undecorated() && self.place.is_some()
+        (self.is_undecorated() || self.is_sheet()) && self.place.is_some()
     }
 
     /// The height of the part at the top with the buttons, if the app draws below them

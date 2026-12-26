@@ -431,6 +431,7 @@ impl Daemon {
             ("active", window.active),
             ("minimized", window.minimized),
             ("resizing", window.resizing),
+            ("sheet", window.is_sheet()),
         ];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         self.emit("configure", id, &props)

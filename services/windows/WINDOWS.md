@@ -72,7 +72,9 @@ and Escape should do that, too.
 - `title` is still what screen readers and so on know it as.
 - If its parent isn't there, it is an ordinary window.
 
-File dialogs with a `parent` are sheets.
+File dialogs with a `parent` are sheets, and so are modal dialogs of apps for Wayland and X11. If those have a title bar of
+their own, that is a part of it, with a button to close it. Those with ours have to do without, so they have to be
+closed with their own buttons or a key.
 
 ## Our buttons on your content
 

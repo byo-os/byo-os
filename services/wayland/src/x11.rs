@@ -34,6 +34,8 @@ x11rb::atom_manager! {
         _NET_NUMBER_OF_DESKTOPS,
         _NET_SUPPORTED,
         _NET_WM_ICON,
+        _NET_WM_STATE,
+        _NET_WM_STATE_MODAL,
         _NET_WM_SYNC_REQUEST,
         _NET_WM_SYNC_REQUEST_COUNTER,
         _XWAYLAND_ALLOW_COMMITS,
@@ -107,6 +109,16 @@ impl Connection {
             resizes: HashMap::new(),
             wishes: Vec::new(),
         })
+    }
+
+    /// Whether a window that isn't shown yet says that its parent has to wait for it. Smithay only
+    /// knows about this if it changes later, and overwrites it.
+    pub fn is_modal(&self, window: u32) -> bool {
+        let state = self.atoms._NET_WM_STATE;
+        let cookie = (self.x11).get_property(false, window, state, AtomEnum::ATOM, 0, 64);
+        let reply = cookie.ok().and_then(|c| c.reply().ok());
+        let mut states = reply.iter().filter_map(|r| r.value32()).flatten();
+        states.any(|s| s == self.atoms._NET_WM_STATE_MODAL)
     }
 
     /// Becomes readable when there may be something for [`Self::drawn`].

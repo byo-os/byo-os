@@ -106,6 +106,7 @@ impl State {
         let surface = surface.upgrade().ok();
         if let Some(root) = surface.and_then(|s| self.root_of(&s)) {
             root.is_modal = is_modal;
+            root.update_sheet();
             if root.is_mapped {
                 let id = root.id.clone();
                 self.refresh(&id);

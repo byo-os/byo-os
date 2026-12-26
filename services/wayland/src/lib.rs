@@ -14,6 +14,7 @@ mod content;
 mod controls;
 mod dmabuf;
 mod drag;
+mod foreign;
 mod from_x11;
 mod handlers;
 mod idle;

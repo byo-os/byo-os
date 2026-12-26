@@ -14,6 +14,7 @@ use tokio::sync::oneshot;
 use zbus::{Connection, OwnedObjectPath, OwnedVariant, Variant, interface};
 
 use crate::prop;
+use crate::windows::Windows;
 
 /// A name, and patterns (0) or MIME types (1)
 type Filter = (String, Vec<(u32, String)>);
@@ -27,6 +28,7 @@ type Waiting = HashMap<String, oneshot::Sender<Option<Vec<Prop>>>>;
 #[derive(Clone)]
 pub struct Files {
     out: SharedOut,
+    windows: Windows,
     waiting: Arc<Mutex<(u64, Waiting)>>,
 }
 
@@ -120,9 +122,13 @@ fn uri_of(path: &Path) -> String {
 }
 
 impl Files {
-    pub fn new(out: SharedOut) -> Self {
+    pub fn new(out: SharedOut, windows: Windows) -> Self {
         let waiting = Arc::default();
-        Self { out, waiting }
+        Self {
+            out,
+            windows,
+            waiting,
+        }
     }
 
     /// An event for a dialog
@@ -186,9 +192,16 @@ impl Files {
         &self,
         connection: &Connection,
         handle: OwnedObjectPath,
+        parent: &str,
         mut props: Vec<Prop>,
         options: &Options,
     ) -> Response {
+        // It is a sheet of that window, which can't be used until it is closed.
+        if get(options, "modal") != Some(false)
+            && let Some(window) = self.windows.find(parent).await
+        {
+            props.push(val("parent", window));
+        }
         let filters: Vec<Filter> = get(options, "filters").unwrap_or_default();
         let current: Option<Filter> = get(options, "current_filter");
         let shown = filters_prop(&filters);
@@ -256,7 +269,7 @@ impl Files {
         &self,
         handle: OwnedObjectPath,
         _app_id: &str,
-        _parent_window: &str,
+        parent: &str,
         title: &str,
         options: Options,
         #[zbus(connection)] connection: &Connection,
@@ -266,14 +279,15 @@ impl Files {
         if get(&options, "multiple") == Some(true) {
             props.push(flag("multiple"));
         }
-        self.choose(connection, handle, props, &options).await
+        self.choose(connection, handle, parent, props, &options)
+            .await
     }
 
     async fn save_file(
         &self,
         handle: OwnedObjectPath,
         _app_id: &str,
-        _parent_window: &str,
+        parent: &str,
         title: &str,
         mut options: Options,
         #[zbus(connection)] connection: &Connection,
@@ -292,20 +306,22 @@ impl Files {
         if let Some(name) = name.or_else(|| get(&options, "current_name")) {
             props.push(val("name", clean(&name, 255)));
         }
-        self.choose(connection, handle, props, &options).await
+        self.choose(connection, handle, parent, props, &options)
+            .await
     }
 
     async fn save_files(
         &self,
         handle: OwnedObjectPath,
         _app_id: &str,
-        _parent_window: &str,
+        parent: &str,
         title: &str,
         options: Options,
         #[zbus(connection)] connection: &Connection,
     ) -> Response {
         let props = titled("folder", title);
-        self.choose(connection, handle, props, &options).await
+        self.choose(connection, handle, parent, props, &options)
+            .await
     }
 }
 

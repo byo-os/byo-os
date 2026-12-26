@@ -79,6 +79,8 @@ type Task = (JoinHandle<()>, mpsc::UnboundedSender<Event>);
 
 struct Window {
     number: u32,
+    /// What the app calls it if it asks for a dialog
+    handles: Vec<String>,
     place: Place,
     /// Where the menus are that are shown
     used: Place,
@@ -167,12 +169,16 @@ impl Windows {
         match props {
             Some(props) => {
                 let place = Place::new(id, props);
+                let handles = prop(props, "handles").unwrap_or_default();
+                let handles = handles.split(' ').map(str::to_owned).collect();
                 if let Some(window) = all.windows.get_mut(id) {
                     window.place = place;
+                    window.handles = handles;
                 } else {
                     all.last += 1;
                     let window = Window {
                         number: all.last,
+                        handles,
                         place,
                         used: Place::default(),
                         task: None,
@@ -187,6 +193,28 @@ impl Windows {
             }
         }
         self.settle(&mut all);
+    }
+
+    /// The window that a portal is told about, such as `wayland:0123abc` or `x11:1a2b`. An app may
+    /// have asked for that only just now, so this waits for a moment.
+    pub async fn find(&self, parent: &str) -> Option<String> {
+        let (kind, handle) = parent.split_once(':').filter(|(_, h)| !h.is_empty())?;
+        let x11 = u32::from_str_radix(handle.trim_start_matches("0x"), 16).ok();
+        for _ in 0..10 {
+            {
+                let all = self.all.lock().expect("nobody panics with it");
+                let found = all.windows.values().find(|w| match kind {
+                    "wayland" => w.handles.iter().any(|h| h == handle),
+                    "x11" => x11.is_some() && w.place.x11 == x11,
+                    _ => false,
+                });
+                if let Some(window) = found {
+                    return Some(window.place.window.clone());
+                }
+            }
+            tokio::time::sleep(Duration::from_millis(30)).await;
+        }
+        None
     }
 
     /// Begin again with all windows whose menus are elsewhere now.
@@ -462,6 +490,7 @@ mod tests {
         let mut add = |number: u32, props: &[Prop]| {
             let window = Window {
                 number,
+                handles: Vec::new(),
                 place: Place::new("w:x", props),
                 used: Place::default(),
                 task: None,
