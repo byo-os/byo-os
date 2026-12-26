@@ -6,6 +6,7 @@ members = [
     "apps/explorer",
     "apps/launcher",
     "apps/panel",
+    "apps/player",
     "apps/preferences",
     "apps/terminal",
     "apps/viewer",

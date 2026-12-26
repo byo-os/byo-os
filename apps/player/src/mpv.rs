@@ -1,0 +1,401 @@
+//! What plays: libmpv. It is loaded while this runs, so nothing is needed to build this, and
+//! people get told what is missing.
+//!
+//! It draws into our memory, which the compositor reads. See `BUFFERS.md`.
+
+use std::ffi::{CStr, CString, c_char, c_int, c_void};
+use std::fs::File;
+use std::io;
+use std::sync::mpsc::Sender;
+use std::sync::{Arc, Condvar, Mutex};
+
+use byo_kit::out::{SharedOut, val};
+use libloading::Library;
+use memmap2::MmapMut;
+
+const NAMES: [&str; 3] = ["libmpv.so.2", "libmpv.so.1", "libmpv.2.dylib"];
+
+/// What it says by itself. Everything comes as text.
+#[derive(Debug, Clone, PartialEq)]
+pub enum Event {
+    Changed(String, Option<String>),
+    /// A file is open, and one can ask for what is in it.
+    Loaded,
+    /// It is over, with an error if it couldn't be played.
+    Ended(Option<String>),
+}
+
+type Handle = *mut c_void;
+
+#[repr(C)]
+struct RawEvent {
+    id: c_int,
+    error: c_int,
+    number: u64,
+    data: *mut c_void,
+}
+
+#[repr(C)]
+struct RawProperty {
+    name: *const c_char,
+    format: c_int,
+    data: *mut c_void,
+}
+
+#[repr(C)]
+struct RawEnd {
+    reason: c_int,
+    error: c_int,
+}
+
+#[repr(C)]
+struct Param {
+    kind: c_int,
+    data: *mut c_void,
+}
+
+mod event {
+    pub const SHUTDOWN: i32 = 1;
+    pub const END_FILE: i32 = 7;
+    pub const FILE_LOADED: i32 = 8;
+    pub const PROPERTY_CHANGE: i32 = 22;
+    /// Why a file has ended
+    pub const ERROR: i32 = 4;
+}
+
+mod param {
+    pub const END: i32 = 0;
+    pub const API: i32 = 1;
+    pub const SIZE: i32 = 17;
+    pub const FORMAT: i32 = 18;
+    pub const STRIDE: i32 = 19;
+    pub const POINTER: i32 = 20;
+}
+
+const FORMAT_STRING: c_int = 1;
+const HAS_FRAME: u64 = 1;
+
+/// The functions that we use, as in `mpv/client.h` and `mpv/render.h`
+struct Functions {
+    command_async: unsafe extern "C" fn(Handle, u64, *const *const c_char) -> c_int,
+    get: unsafe extern "C" fn(Handle, *const c_char) -> *mut c_char,
+    free: unsafe extern "C" fn(*mut c_void),
+    wait: unsafe extern "C" fn(Handle, f64) -> *const RawEvent,
+    error: unsafe extern "C" fn(c_int) -> *const c_char,
+    update: unsafe extern "C" fn(Handle) -> u64,
+    render: unsafe extern "C" fn(Handle, *mut Param) -> c_int,
+    // The functions are in it.
+    _library: Library,
+}
+
+pub struct Mpv {
+    functions: Functions,
+    handle: Handle,
+    render: Handle,
+    frames: Frames,
+}
+
+// SAFETY: libmpv may be used from any thread. Only one uses `render`.
+unsafe impl Send for Mpv {}
+// SAFETY: See above.
+unsafe impl Sync for Mpv {}
+
+/// What the thread that draws waits for
+#[derive(Default)]
+struct State {
+    is_new: bool,
+    size: (u32, u32),
+    /// All frames up to that one were read.
+    released: u64,
+    /// The compositor needs the same picture again.
+    again: bool,
+}
+
+#[derive(Default, Clone)]
+pub struct Frames(Arc<(Mutex<State>, Condvar)>);
+
+impl Frames {
+    fn change(&self, f: impl FnOnce(&mut State)) {
+        f(&mut self.0.0.lock().expect("nobody panics with it"));
+        self.0.1.notify_one();
+    }
+
+    /// How large the picture is
+    pub fn resize(&self, size: (u32, u32)) {
+        self.change(|s| {
+            s.again |= s.size != size;
+            s.size = size;
+        });
+    }
+
+    /// The compositor has read all up to a frame.
+    pub fn release(&self, frame: u64) {
+        self.change(|s| s.released = s.released.max(frame));
+    }
+}
+
+/// Our side of that: pieces of memory, and the last frame that was in each
+struct Memory {
+    file: File,
+    map: MmapMut,
+    frame: u64,
+}
+
+fn text(text: &str) -> CString {
+    CString::new(text.replace('\0', "")).expect("there is no zero in it")
+}
+
+impl Mpv {
+    pub fn new(options: &[(&str, &str)]) -> Result<Self, String> {
+        // SAFETY: It does nothing when it is loaded that could be wrong here.
+        let library = NAMES
+            .iter()
+            .find_map(|name| unsafe { Library::new(name).ok() });
+        let library = library.ok_or("Install libmpv to play something.")?;
+        macro_rules! function {
+            ($name:literal) => {
+                // SAFETY: The types are those of the headers.
+                *unsafe { library.get($name) }.map_err(|e| format!("another libmpv: {e}"))?
+            };
+        }
+        let create: unsafe extern "C" fn() -> Handle = function!(b"mpv_create");
+        let set: unsafe extern "C" fn(Handle, *const c_char, *const c_char) -> c_int =
+            function!(b"mpv_set_option_string");
+        let start: unsafe extern "C" fn(Handle) -> c_int = function!(b"mpv_initialize");
+        let create_render: unsafe extern "C" fn(*mut Handle, Handle, *mut Param) -> c_int =
+            function!(b"mpv_render_context_create");
+        let on_update: unsafe extern "C" fn(
+            Handle,
+            unsafe extern "C" fn(*mut c_void),
+            *mut c_void,
+        ) = function!(b"mpv_render_context_set_update_callback");
+        let functions = Functions {
+            command_async: function!(b"mpv_command_async"),
+            get: function!(b"mpv_get_property_string"),
+            free: function!(b"mpv_free"),
+            wait: function!(b"mpv_wait_event"),
+            error: function!(b"mpv_error_string"),
+            update: function!(b"mpv_render_context_update"),
+            render: function!(b"mpv_render_context_render"),
+            _library: library,
+        };
+        // SAFETY: The strings live until each call is over, and `handle` until the end.
+        unsafe {
+            let handle = create();
+            if handle.is_null() {
+                return Err("libmpv doesn't start".into());
+            }
+            for (name, value) in options {
+                if set(handle, text(name).as_ptr(), text(value).as_ptr()) < 0 {
+                    tracing::warn!("libmpv doesn't know {name}={value}");
+                }
+            }
+            if start(handle) < 0 {
+                return Err("libmpv doesn't start".into());
+            }
+            let mut render = std::ptr::null_mut();
+            let mut params = [
+                Param {
+                    kind: param::API,
+                    data: c"sw".as_ptr() as *mut c_void,
+                },
+                Param {
+                    kind: param::END,
+                    data: std::ptr::null_mut(),
+                },
+            ];
+            if create_render(&mut render, handle, params.as_mut_ptr()) < 0 {
+                return Err("this libmpv can't draw into memory".into());
+            }
+            let frames = Frames::default();
+            // It is there for as long as the process.
+            let data = Box::into_raw(Box::new(frames.clone()));
+            on_update(render, is_new, data.cast());
+            Ok(Self {
+                functions,
+                handle,
+                render,
+                frames,
+            })
+        }
+    }
+
+    pub fn frames(&self) -> Frames {
+        self.frames.clone()
+    }
+
+    /// Have it do something. It isn't done yet when this returns.
+    pub fn command(&self, words: &[&str]) {
+        let words: Vec<CString> = words.iter().map(|w| text(w)).collect();
+        let mut args: Vec<*const c_char> = words.iter().map(|w| w.as_ptr()).collect();
+        args.push(std::ptr::null());
+        // SAFETY: It copies the words.
+        unsafe { (self.functions.command_async)(self.handle, 0, args.as_ptr()) };
+    }
+
+    /// Ask for something about what plays.
+    pub fn get(&self, name: &str) -> Option<String> {
+        // SAFETY: It is a string that ends with a zero, and ours until we free it.
+        unsafe {
+            let value = (self.functions.get)(self.handle, text(name).as_ptr());
+            if value.is_null() {
+                return None;
+            }
+            let copy = CStr::from_ptr(value).to_string_lossy().into_owned();
+            (self.functions.free)(value.cast());
+            Some(copy)
+        }
+    }
+
+    /// Tell about these from now on, in a thread of its own.
+    pub fn listen<T: From<Event> + Send + 'static>(
+        self: &Arc<Self>,
+        names: &[&str],
+        to: Sender<T>,
+    ) {
+        type Observe = unsafe extern "C" fn(Handle, u64, *const c_char, c_int) -> c_int;
+        // SAFETY: As in `new`.
+        let observe = unsafe {
+            self.functions
+                ._library
+                .get::<Observe>(b"mpv_observe_property")
+        };
+        if let Ok(observe) = observe {
+            for name in names {
+                // SAFETY: It copies the name.
+                unsafe { observe(self.handle, 0, text(name).as_ptr(), FORMAT_STRING) };
+            }
+        }
+        let mpv = self.clone();
+        std::thread::spawn(move || {
+            while let Some(event) = mpv.next() {
+                if event.is_some_and(|event| to.send(event.into()).is_err()) {
+                    break;
+                }
+            }
+        });
+    }
+
+    /// `None` if it ends
+    fn next(&self) -> Option<Option<Event>> {
+        // SAFETY: The event and what is in it are valid until the next call, and only this thread
+        // calls it.
+        unsafe {
+            let event = &*(self.functions.wait)(self.handle, -1.0);
+            Some(match event.id {
+                event::SHUTDOWN => return None,
+                event::FILE_LOADED => Some(Event::Loaded),
+                event::END_FILE => {
+                    let end = &*event.data.cast::<RawEnd>();
+                    let error = (end.reason == event::ERROR).then(|| {
+                        let text = CStr::from_ptr((self.functions.error)(end.error));
+                        text.to_string_lossy().into_owned()
+                    });
+                    Some(Event::Ended(error))
+                }
+                event::PROPERTY_CHANGE => {
+                    let property = &*event.data.cast::<RawProperty>();
+                    let name = CStr::from_ptr(property.name).to_string_lossy().into_owned();
+                    let value = (property.format == FORMAT_STRING).then(|| {
+                        let value = *property.data.cast::<*const c_char>();
+                        CStr::from_ptr(value).to_string_lossy().into_owned()
+                    });
+                    Some(Event::Changed(name, value))
+                }
+                _ => None,
+            })
+        }
+    }
+
+    /// Draw all pictures into a `buffer`, in a thread of its own.
+    pub fn draw(self: &Arc<Self>, out: SharedOut, id: &'static str) {
+        let mpv = self.clone();
+        std::thread::spawn(move || {
+            if let Err(e) = mpv.draw_all(&out, id) {
+                tracing::error!("can't draw: {e}");
+            }
+        });
+    }
+
+    fn draw_all(&self, out: &SharedOut, id: &str) -> io::Result<()> {
+        let (mut memory, mut current): (Vec<Memory>, _) = (Vec::new(), (0, 0));
+        // The compositor may not have opened the last one of these yet.
+        let mut _old = Vec::new();
+        let mut frame = 0;
+        let (state, wake) = &*self.frames.0;
+        // There is a picture that wasn't drawn yet.
+        let mut is_due = false;
+        loop {
+            let (size, released) = {
+                let mut state = state.lock().expect("nobody panics with it");
+                loop {
+                    if std::mem::take(&mut state.is_new) {
+                        // SAFETY: It is only used here.
+                        is_due |= unsafe { (self.functions.update)(self.render) } & HAS_FRAME != 0;
+                    }
+                    is_due |= std::mem::take(&mut state.again);
+                    let is_free = |m: &Memory| m.frame <= state.released;
+                    let has_space = state.size != current || memory.iter().any(is_free);
+                    if is_due && has_space && state.size.0 > 0 {
+                        break (state.size, state.released);
+                    }
+                    state = wake.wait(state).expect("nobody panics with it");
+                }
+            };
+            is_due = false;
+            let stride = (size.0 as usize * 4).next_multiple_of(64);
+            if size != current {
+                current = size;
+                _old = std::mem::take(&mut memory);
+                memory = (0..3)
+                    .map(|_| {
+                        let file = byo::memory::anonymous()?;
+                        file.set_len((stride * size.1 as usize) as u64)?;
+                        // SAFETY: Nobody makes it smaller.
+                        let map = unsafe { MmapMut::map_mut(&file)? };
+                        let frame = 0;
+                        Ok(Memory { file, map, frame })
+                    })
+                    .collect::<io::Result<_>>()?;
+            }
+            let free = memory.iter_mut().find(|m| m.frame <= released);
+            let Some(memory) = free else {
+                continue;
+            };
+            let sides = [size.0 as c_int, size.1 as c_int];
+            let mut params = [
+                (param::SIZE, sides.as_ptr().cast::<c_void>()),
+                (param::FORMAT, c"bgr0".as_ptr().cast()),
+                (param::STRIDE, (&raw const stride).cast()),
+                (param::POINTER, memory.map.as_mut_ptr().cast_const().cast()),
+                (param::END, std::ptr::null()),
+            ]
+            .map(|(kind, data)| Param {
+                kind,
+                data: data.cast_mut(),
+            });
+            // SAFETY: There are as many bytes as that needs, and it is over when this returns.
+            if unsafe { (self.functions.render)(self.render, params.as_mut_ptr()) } < 0 {
+                continue;
+            }
+            frame += 1;
+            memory.frame = frame;
+            let props = [
+                val("path", byo::memory::path_of(&memory.file)),
+                val("width", size.0.to_string()),
+                val("height", size.1.to_string()),
+                val("stride", stride.to_string()),
+                val("format", "xrgb8888"),
+                val("frame", frame.to_string()),
+            ];
+            out.batch(|em| em.upsert("buffer", id, &props));
+        }
+    }
+}
+
+/// There is a new picture. This must not call anything of libmpv.
+unsafe extern "C" fn is_new(data: *mut c_void) {
+    // SAFETY: `new` gives it this, and nobody frees it.
+    let frames = unsafe { &*data.cast::<Frames>() };
+    frames.change(|s| s.is_new = true);
+}

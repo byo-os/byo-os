@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Player
+GenericName=Player for videos and music
+Comment=Watch videos and listen to music
+Keywords=video;music;audio;movie;film;song;sound;
+Icon=multimedia-player
+Exec=byo-player %U
+Categories=AudioVideo;Audio;Video;Player;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/mp2t;video/3gpp;video/x-flv;video/x-ms-wmv;video/x-m4v;video/x-ogm+ogg;video/x-theora+ogg;audio/mpeg;audio/mp4;audio/flac;audio/ogg;audio/x-vorbis+ogg;audio/x-opus+ogg;audio/opus;audio/aac;audio/x-wav;audio/vnd.wave;audio/x-aiff;audio/x-ms-wma;audio/webm;audio/x-matroska;audio/x-m4b;audio/x-ape;audio/x-musepack;audio/x-wavpack;audio/x-mpegurl;audio/x-scpls;application/ogg;
+StartupWMClass=org.byo.Player
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

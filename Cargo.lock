@@ -2373,6 +2373,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-player"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "libloading",
+ "memmap2",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-pointers"
 version = "0.1.0"
 dependencies = [
