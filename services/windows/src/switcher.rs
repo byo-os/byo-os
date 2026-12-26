@@ -216,7 +216,7 @@ impl Daemon {
         page.put_with("view", "switcher", &around, |page| {
             let class = "flex-row flex-wrap justify-center max-w-[90%] p-3 gap-1 rounded-[26px] \
                          bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
-                         backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 film-60 \
+                         backdrop-blur-[8px] bubble dark:bubble-200 mirror-90 dark:mirror-200 film-60 \
                          dark:film-40 ripple shadow-xl";
             page.view("switcher-all", class, |page| {
                 for (i, w) in switcher.windows.iter().enumerate() {

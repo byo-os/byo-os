@@ -23,7 +23,7 @@ pub fn frame(page: &mut Page) {
     ];
     page.put_with("view", "bar", &props, |page| {
         let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/85 dark:bg-surface/95 \
-                     contrast-more:bg-surface backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 \
+                     contrast-more:bg-surface backdrop-blur-[8px] bubble dark:bubble-200 mirror-90 dark:mirror-200 \
                      film-60 dark:film-40 ripple shadow-lg pointer-events-auto";
         let glass = [val("class", class), val("events", "dragover")];
         page.put_with("layer", "glass", &glass, |page| {
@@ -137,7 +137,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
 
 /// What everything that opens above the dock looks like
 const PANEL: &str = "rounded-[22px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
-                     backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 film-60 dark:film-40 \
+                     backdrop-blur-[8px] bubble dark:bubble-200 mirror-90 dark:mirror-200 film-60 dark:film-40 \
                      ripple shadow-xl overflow-clip";
 
 /// The kinds of apps: a name, an icon, and the categories that they have in their files

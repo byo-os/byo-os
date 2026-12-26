@@ -16,8 +16,8 @@ pub fn frame(page: &mut Page) {
     ];
     page.put_with("view", "screen", &props, |page| {
         let class = "w-[600px] max-w-[94%] flex-col p-menu gap-1 rounded-2xl bg-raised/90 \
-                     dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[1px] bubble \
-                     dark:bubble-200 mirror-200 film-60 dark:film-40 ripple shadow-xl";
+                     dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[8px] bubble \
+                     dark:bubble-200 mirror-90 dark:mirror-200 film-60 dark:film-40 ripple shadow-xl";
         let props = [val("class", class), val("events", "pointerdown, scroll")];
         page.put_with("layer", "box", &props, |page| {
             let props = [

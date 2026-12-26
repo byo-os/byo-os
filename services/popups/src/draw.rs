@@ -92,8 +92,8 @@ fn draw_level(
     let most = (screen.1 - 2.0 * EDGE).max(60.0);
     let class = format!(
         "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
-         flex-col p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[1px] \
-         bubble dark:bubble-200 mirror-200 film-60 dark:film-40 ripple shadow-xl overflow-y-scroll
+         flex-col p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[8px] \
+         bubble dark:bubble-200 mirror-90 dark:mirror-200 film-60 dark:film-40 ripple shadow-xl overflow-y-scroll
          {look}",
         least.max(140.0)
     );

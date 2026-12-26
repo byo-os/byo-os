@@ -121,6 +121,7 @@ struct BackdropRender {
     /// The camera that draws what is behind.
     target: MainEntity,
     prepared: Option<PreparedBlur>,
+    prepared_reflection: Option<PreparedBlur>,
 }
 
 /// The shadows to blur.
@@ -168,6 +169,7 @@ fn extract_backdrops(
                 backdrop: backdrop.clone(),
                 target: target.get()?.into(),
                 prepared: None,
+                prepared_reflection: None,
             };
             Some((MainEntity::from(entity), render))
         }));
@@ -293,6 +295,8 @@ fn prepare_blurs(
         let origin = origins.0.get(&render.target).copied().unwrap_or_default();
         let region = Rect::from_corners(region.min - origin, region.max - origin);
         render.prepared = Some(prepare(region, blur, false));
+        let reflection = render.backdrop.reflection.as_ref();
+        render.prepared_reflection = reflection.map(|(_, blur)| prepare(region, *blur, false));
     }
     for render in &mut shadows.0 {
         render.prepared = Some(prepare(render.shadow.region, render.shadow.blur, true));
@@ -384,20 +388,20 @@ fn ui_pass(
             continue;
         };
         for render in glass {
-            let (Some(prepared), Some(image)) =
-                (&render.prepared, images.get(&render.backdrop.image))
-            else {
-                continue;
-            };
-            draw_blur(
-                &mut ctx,
-                &pipelines,
-                &blur,
-                pipeline,
-                prepared,
-                target.main_texture_view(),
-                &image.texture_view,
-            );
+            let reflection = render.backdrop.reflection.as_ref().map(|(image, _)| image);
+            let blurs = [
+                (&render.prepared, Some(&render.backdrop.image)),
+                (&render.prepared_reflection, reflection),
+            ];
+            for (prepared, image) in blurs {
+                let image = image.and_then(|i| images.get(i));
+                if let (Some(prepared), Some(image)) = (prepared, image) {
+                    let (source, output) = (target.main_texture_view(), &image.texture_view);
+                    draw_blur(
+                        &mut ctx, &pipelines, &blur, pipeline, prepared, source, output,
+                    );
+                }
+            }
         }
     }
 }

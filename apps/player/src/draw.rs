@@ -219,8 +219,8 @@ fn controls<E>(player: &Player<E>) -> Part {
                      pointer-events-none";
         page.view(id, class, |page| {
             let class = "w-full max-w-[640px] flex flex-col gap-1 px-6 pt-4 pb-2.5 rounded-2xl \
-                         bg-raised/85 dark:bg-raised/90 contrast-more:bg-raised backdrop-blur-[2px] \
-                         bubble dark:bubble-200 mirror-200 film-60 dark:film-40 ripple shadow-xl \
+                         bg-raised/85 dark:bg-raised/90 contrast-more:bg-raised backdrop-blur-[8px] \
+                         bubble dark:bubble-200 mirror-90 dark:mirror-200 film-60 dark:film-40 ripple shadow-xl \
                          pointer-events-auto";
             // What is pressed next to a button isn't for the video.
             let props = [val("class", class), val("events", "click,dblclick")];

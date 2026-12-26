@@ -60,7 +60,8 @@ With `mirror`, a bubble reflects what is up to 150 px away in all directions: wh
 is squeezed into the rim, and what is farther away gets more space towards the middle, along a hyperbola. That is
 the strongest at the rim and gone in the middle, where one looks right through it (Fresnel). It is light that is
 added, except that something bright, which has no room for more, takes on the color instead.
-Large ones show it sharper, and gray things as well. It is blurred by 2 px, or as much as `backdrop-blur` says.
+Large ones show it sharper, and gray things as well. It is blurred by 2 px, and by 1 px
+if there is a `backdrop-blur`, which is only for what is behind.
 A bubble can have up to `mirror-200`, and `film-60` makes the film fainter, so that one sees more of what it reflects.
 
 It can only mirror what is drawn before it, so a toolbar has to come after what is below it, as in a
@@ -69,7 +70,7 @@ It can only mirror what is drawn before it, so a toolbar has to come after what 
 ## Ripples
 
 `ripple` bends what is behind a view as if there were water with waves in between, which catch a bit of light.
-Menus and the dock have it, with hardly any blur, so that reflections stay sharp: one sees that there is something behind them, but it has no
+Menus and the dock have it with a blur, which reflections don't get: one sees that there is something behind them, but it has no
 shape that would get in the way of reading. Most of that is up to the background, which should be rather opaque. The waves
 don't move. It is an [effect](LAYERS.md#effects) like `backdrop-blur`, and works with or without a bubble.
 

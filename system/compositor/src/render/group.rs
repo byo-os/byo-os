@@ -67,6 +67,9 @@ const MIRROR_REACH: f32 = 2.0;
 const BUBBLE_BLUR: f32 = 2.0;
 const BUBBLE_REACH: f32 = 150.0;
 
+/// What bubbles mirror stays this sharp, however blurred what is behind them is
+const REFLECTION_BLUR: f32 = 1.0;
+
 /// As far as ripples bend what is behind them, in logical pixels, see the shader
 const RIPPLES: f32 = 40.0;
 
@@ -236,6 +239,8 @@ pub struct Backdrop {
     pub region: Rect,
     /// Standard deviation in physical pixels.
     pub blur: f32,
+    /// The same with another blur, for what is mirrored, if that differs
+    pub reflection: Option<(Handle<Image>, f32)>,
     /// Glass of a level sees what was drawn before the first one of that level.
     pub level: usize,
 }
@@ -266,6 +271,10 @@ pub struct GroupMaterial {
     #[texture(5)]
     #[sampler(6)]
     shadow: Option<Handle<Image>>,
+    /// What is mirrored, which is the backdrop or another one of the same size
+    #[texture(7)]
+    #[sampler(8)]
+    reflection: Option<Handle<Image>>,
 }
 
 /// All in physical pixels of the window. The same as in `group.wgsl`.
@@ -378,6 +387,7 @@ pub fn update_groups(
             content: image.clone(),
             backdrop: None,
             shadow: None,
+            reflection: None,
         });
         let stand_in = commands
             .spawn((
@@ -768,10 +778,24 @@ pub fn arrange_groups(
                 (region.size() / step).as_uvec2(),
                 TextureFormat::Rgba16Float,
             );
+            let sharp = REFLECTION_BLUR * scale;
+            let is_apart = effects.mirrors() && effects.bubble > 0.0 && blur > 2.0 * sharp;
+            let reflection = is_apart.then(|| {
+                let old = old_backdrop.and_then(|b| b.reflection.as_ref());
+                let image = match old {
+                    Some((old, _)) => old.clone(),
+                    None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
+                };
+                let size = (region.size() / blur_step(sharp)).as_uvec2();
+                new_backdrop |= resize(&mut images, &image, size, TextureFormat::Rgba16Float);
+                (image, sharp)
+            });
+            new_backdrop |= old_backdrop.is_some_and(|b| b.reflection.is_some() != is_apart);
             let new = Backdrop {
                 image,
                 region,
                 blur,
+                reflection,
                 level: levels[i],
             };
             if old_backdrop != Some(&new) {
@@ -869,6 +893,10 @@ pub fn arrange_groups(
             && let Some(mut material) = materials.get_mut(&group.material)
         {
             material.params = params;
+            material.reflection = backdrop.as_ref().map(|b| match &b.reflection {
+                Some((image, _)) => image.clone(),
+                None => b.image.clone(),
+            });
             material.backdrop = backdrop.map(|b| b.image);
             material.shadow = shadow.map(|s| s.0);
         }

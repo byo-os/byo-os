@@ -39,6 +39,8 @@ struct GroupParams {
 @group(1) @binding(4) var backdrop_sampler: sampler;
 @group(1) @binding(5) var shadow: texture_2d<f32>;
 @group(1) @binding(6) var shadow_sampler: sampler;
+@group(1) @binding(7) var reflection: texture_2d<f32>;
+@group(1) @binding(8) var reflection_sampler: sampler;
 
 // What is drawn in the group, which is nothing outside of its texture.
 fn content_at(window: vec2<f32>) -> vec4<f32> {
@@ -110,7 +112,7 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
         let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 1.0);
         let far = params.reach * (0.15 * sample / (sample + 0.05) + 0.857 * sample * sample);
         let place = (rim + outwards * min(far, params.reach) - params.backdrop.xy) / params.backdrop.zw;
-        seen += textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb / 9.0;
+        seen += textureSampleLevel(reflection, reflection_sampler, place, 0.0).rgb / 9.0;
         near += clamp(1.0 - far / params.reach, 0.0, 1.0) / 9.0;
     }
     // It is thin, so one hardly sees gray things in it, but colors. That is not so in large ones.
