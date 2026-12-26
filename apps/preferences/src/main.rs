@@ -259,7 +259,7 @@ impl App {
             val("height", height.to_string()),
         ];
         if name == "about" {
-            window.push(val("resizable", "false"));
+            window.push(flag("fixed"));
             self.logo = self.logo.take().or_else(|| about::logo(&self.out));
         } else {
             window.extend([val("min-width", "340"), val("min-height", "300")]);
@@ -603,6 +603,14 @@ impl App {
                 self.draw();
             }
             ("quit", "main") => return false,
+            ("configure", "settings") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    let mut page = Page::new(());
+                    page.patch("app-window", id, &size);
+                    page.send(&self.out);
+                }
+            }
             ("activate", "main") => self.open("settings", get(props, "seat")),
             ("action", "main") if get(props, "name") == Some("about") => {
                 self.open("about", get(props, "seat"));
@@ -865,6 +873,11 @@ mod tests {
             app.update(parse(text).unwrap());
             take()
         };
+        let out = send("!configure 0 settings width=500 height=400 !configure 1 settings active");
+        assert!(
+            out.contains("@app-window settings width=500 height=400"),
+            "{out}"
+        );
         let out = send(
             "+radio h:wifi kind=wifi name=Wi-Fi on
              +network h:net1 kind=wifi name=Home state=available strength=80 secure
