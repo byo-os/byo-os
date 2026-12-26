@@ -10,6 +10,7 @@ use byo::protocol::EventKind;
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum ControlKind {
     Button,
+    ButtonGroup,
     Checkbox,
     Slider,
     Scrollbar,
@@ -22,6 +23,7 @@ impl ControlKind {
     pub fn expansion_suffixes(self) -> &'static [&'static str] {
         match self {
             Self::Button => &["root", "label"],
+            Self::ButtonGroup => &["root"],
             Self::Checkbox => &["root", "box", "check", "label"],
             Self::Slider => &["root", "track", "fill", "header", "label", "value"],
             Self::Scrollbar => &["root", "track", "thumb"],
@@ -33,6 +35,7 @@ impl ControlKind {
 /// Kind-specific state for a control instance.
 #[derive(Debug)]
 pub enum KindState {
+    ButtonGroup,
     Button {
         hover: bool,
         pressed: bool,
@@ -76,6 +79,7 @@ impl KindState {
     pub fn kind(&self) -> ControlKind {
         match self {
             Self::Button { .. } => ControlKind::Button,
+            Self::ButtonGroup => ControlKind::ButtonGroup,
             Self::Checkbox { .. } => ControlKind::Checkbox,
             Self::Slider { .. } => ControlKind::Slider,
             Self::Scrollbar { .. } => ControlKind::Scrollbar,
@@ -139,6 +143,7 @@ impl ControlState {
         let disabled = props.get("disabled").is_some_and(|v| v != "false");
 
         let kind_state = match kind {
+            ControlKind::ButtonGroup => KindState::ButtonGroup,
             ControlKind::Button => KindState::Button {
                 hover: false,
                 pressed: false,
@@ -363,7 +368,7 @@ impl ControlState {
                 *thumb_pressed = false;
                 *track_hover = false;
             }
-            KindState::ScrollView { .. } => {}
+            KindState::ButtonGroup | KindState::ScrollView { .. } => {}
         }
     }
 
@@ -400,7 +405,7 @@ impl ControlState {
                 KindState::ScrollView { .. } => {
                     *kind == EventKind::Scroll || *kind == EventKind::Resize
                 }
-                KindState::Scrollbar { .. } => false,
+                KindState::ButtonGroup | KindState::Scrollbar { .. } => false,
             };
         }
         self.app_events.contains(kind)

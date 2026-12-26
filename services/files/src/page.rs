@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 
-use byo_kit::out::{flag, val};
+use byo_kit::out::val;
 use byo_kit::types::FOLDER;
 
 use crate::folder::Entry;
@@ -39,8 +39,6 @@ pub type Page<'a> = byo_kit::page::Page<&'a mut Icons>;
 pub trait Files {
     /// An icon by its names, as `byo-icons` knows them.
     fn named(&mut self, id: &str, names: &str, size: u32, class: &str);
-    /// The same in the accent color, for buttons
-    fn button_icon(&mut self, id: &str, names: &str, size: u32, class: &str);
     fn icon(&mut self, id: &str, entry: &Entry, size: u32);
     fn preview(&mut self, id: &str, entry: &Entry, class: &str);
 }
@@ -49,17 +47,6 @@ impl Files for Page<'_> {
     fn named(&mut self, id: &str, names: &str, size: u32, class: &str) {
         let size = size.to_string();
         let props = [val("name", names), val("size", size), val("class", class)];
-        self.put("icon", id, &props);
-    }
-
-    fn button_icon(&mut self, id: &str, names: &str, size: u32, class: &str) {
-        let size = size.to_string();
-        let props = [
-            val("name", names),
-            val("size", size),
-            val("class", class),
-            flag("accent"),
-        ];
         self.put("icon", id, &props);
     }
 

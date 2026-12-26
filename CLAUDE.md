@@ -673,8 +673,9 @@ The compositor makes them dark or light, as the `appearance` object says. See
 
 ### Relief
 
-Everything is flat, except for the buttons of windows and those in toolbars, which are bubbles, with
-`bubble`. Views can also be raised and lit like our icons, with `relief`, but nothing is now. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
+Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are
+bubbles, with `bubble`. For toolbars there is `button-group`, see
+[`services/controls/BUTTONS.md`](services/controls/BUTTONS.md). Views can also be raised and lit like our icons, with `relief`, but nothing is now. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
 
 ### Layers
 

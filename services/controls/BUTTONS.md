@@ -1,0 +1,44 @@
+# Buttons
+
+```
++button save label="Save" variant=primary
+```
+
+| Prop | Meaning |
+|---|---|
+| `label` | what is on it. Give one with an `icon`, too, for those who can't see that |
+| `variant` | `default`, `primary`, `danger`, `ghost` or `bubble` |
+| `size` | `sm`, `md` or `lg` |
+| `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
+| `disabled` | |
+
+It sends `!press`, with the `seat` that did it.
+
+## In toolbars
+
+With `variant=bubble`, a button is a [bubble](../../system/compositor/RELIEF.md#bubbles), as in the toolbar of Files. If it
+is `disabled`, there is only the outline of that. Several that belong together share one in a `button-group`:
+
+```
++button-group past separators {
+  +button back icon="sf:arrow.left fd:go-previous" label="Back"
+  +button forward icon="sf:arrow.right fd:go-next" label="Forward" disabled
+}
++button-group modes size=sm {
+  +button grid icon="sf:square.grid.2x2 fd:view-grid" label="Grid" selected
+  +button list icon="sf:list.bullet fd:view-list" label="List"
+}
+```
+
+| Prop | Of | Meaning |
+|---|---|---|
+| `separators` | group | lines between the buttons, for those that each do something. Leave them out where one is `selected` |
+| `size` | group | `sm` has smaller icons, for more than two or three |
+| `disabled` | group | it is only an outline. Buttons need their own `disabled` |
+| `class` | group | for the view around them |
+| `selected` | button | the one that counts has a bubble of its own. The app decides which one that is |
+
+The buttons are ordinary ones, each with its own events. Text instead of icons works, too.
+
+Bubbles only mirror what is drawn before them, so a toolbar has to come after what is below it, see
+[`RELIEF.md`](../../system/compositor/RELIEF.md#bubbles).

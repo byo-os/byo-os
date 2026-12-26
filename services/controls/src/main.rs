@@ -9,6 +9,7 @@ mod expand;
 mod list;
 mod select;
 mod state;
+mod toolbar;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -142,7 +143,7 @@ impl StdinHandler {
         };
 
         // Extract the `kind` prop to determine control type
-        let prop_map = props_to_map(props);
+        let mut prop_map = props_to_map(props);
         if prop_map.get("kind").is_some_and(|k| Lists::is_ours(k)) {
             return self
                 .lists
@@ -155,6 +156,7 @@ impl StdinHandler {
         }
         let control_kind = match prop_map.get("kind").map(|s| s.as_str()) {
             Some("button") => ControlKind::Button,
+            Some("button-group") => ControlKind::ButtonGroup,
             Some("checkbox") => ControlKind::Checkbox,
             Some("slider") => ControlKind::Slider,
             Some("scrollbar") => ControlKind::Scrollbar,
@@ -166,6 +168,13 @@ impl StdinHandler {
                 return em.frame(|em| em.expanded_with(seq, |_| Ok(())));
             }
         };
+
+        if control_kind == ControlKind::Button
+            && let Some(group) = prop_map.get("in").and_then(|id| self.daemon.get(id))
+            && group.kind() == ControlKind::ButtonGroup
+        {
+            toolbar::put_into(&mut prop_map, group);
+        }
 
         // Update existing state or create new.
         // For re-expansions, preserve interaction state (hover, pressed, etc.)
@@ -187,7 +196,9 @@ impl StdinHandler {
         let mut em = Emitter::new(&mut self.stdout);
         em.frame(|em| {
             em.expanded_with(seq, |em| match control_kind {
+                ControlKind::Button if toolbar::is_ours(state) => toolbar::expand_button(em, state),
                 ControlKind::Button => expand_button(em, state),
+                ControlKind::ButtonGroup => toolbar::expand_group(em, state),
                 ControlKind::Checkbox => expand_checkbox(em, state),
                 ControlKind::Slider => expand_slider(em, state),
                 ControlKind::Scrollbar => expand_scrollbar(em, state),
@@ -277,7 +288,7 @@ impl StdinHandler {
                 self.on_pointer_move(ack_kind, seq, &source_qid, props, &expansion_id)?;
             }
             EventKind::Click => {
-                self.on_click(ack_kind, seq, &source_qid)?;
+                self.on_click(ack_kind, seq, &source_qid, props)?;
             }
             EventKind::Scroll => {
                 self.on_scroll(ack_kind, seq, &source_qid, props)?;
@@ -684,7 +695,13 @@ impl StdinHandler {
         self.handle_slider_pointer(ack_kind, ack_seq, props, source_qid, false)
     }
 
-    fn on_click(&mut self, ack_kind: &str, ack_seq: u64, source_qid: &str) -> io::Result<()> {
+    fn on_click(
+        &mut self,
+        ack_kind: &str,
+        ack_seq: u64,
+        source_qid: &str,
+        props: &[Prop],
+    ) -> io::Result<()> {
         let state = match self.daemon.get(source_qid) {
             Some(s) => s,
             None => return ack_only(&mut self.stdout, ack_kind, ack_seq),
@@ -703,7 +720,12 @@ impl StdinHandler {
                 em.frame(|em| {
                     byo_write!(em, !ack {ack_kind} {ack_seq} handled=true)?;
                     if let Some(seq) = press_seq {
-                        byo_write!(em, !press {seq} {source_qid})?;
+                        let seat: Vec<_> = props
+                            .iter()
+                            .filter(|p| p.key() == "seat")
+                            .cloned()
+                            .collect();
+                        em.event("press", seq, source_qid, &seat)?;
                     }
                     Ok(())
                 })?;
@@ -711,7 +733,10 @@ impl StdinHandler {
             ControlKind::Checkbox => {
                 self.handle_checkbox_click(ack_kind, ack_seq, source_qid)?;
             }
-            ControlKind::Slider | ControlKind::Scrollbar | ControlKind::ScrollView => {
+            ControlKind::ButtonGroup
+            | ControlKind::Slider
+            | ControlKind::Scrollbar
+            | ControlKind::ScrollView => {
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
         }
@@ -1286,7 +1311,9 @@ impl StdinHandler {
 /// Emit a visual patch for the current state of a control.
 fn emit_visual_patch<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) -> io::Result<()> {
     match state.kind() {
+        ControlKind::Button if toolbar::is_ours(state) => toolbar::patch_button(em, state),
         ControlKind::Button => patch_button_state(em, state),
+        ControlKind::ButtonGroup => toolbar::patch_group(em, state),
         ControlKind::Checkbox => patch_checkbox_state(em, state),
         ControlKind::Slider => patch_slider_state(em, state),
         ControlKind::Scrollbar => patch_scrollbar_state(em, state),
@@ -1443,7 +1470,7 @@ fn main() {
         let mut em = Emitter::new(&mut stdout);
         em.frame(|em| {
             byo_write!(em,
-                #claim button, checkbox, slider, scrollbar, scroll-view
+                #claim button, button-group, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item, select
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
@@ -1749,5 +1776,43 @@ mod tests {
         assert!(press("ArrowRight").contains("selected=6"));
         // Nothing is below it, but there is another row.
         assert!(press("ArrowDown").contains("selected=9"));
+    }
+
+    /// Several buttons share a bubble, and know that they are in it.
+    #[test]
+    fn button_group() {
+        let mut t = Test::new();
+        let group = t.send("?expand 0 app:past kind=button-group separators");
+        assert!(group.contains("bubble") && group.contains("::_"), "{group}");
+        let back = t.send(
+            "?expand 1 app:back kind=button in=app:past icon='sf:arrow.left' label=Back disabled",
+        );
+        assert!(
+            back.contains("+icon ") && back.contains("name=sf:arrow.left"),
+            "{back}"
+        );
+        assert!(
+            back.contains("-line") && !back.contains("pointerdown"),
+            "{back}"
+        );
+        let forward =
+            t.send("?expand 2 app:forward kind=button in=app:past label=Forward selected");
+        assert!(forward.contains("content=Forward") && forward.contains("bg-accent/25"));
+        let root = "app_-forward-root";
+        let out = t.send(&format!("!click 0 {root} seat=c:s"));
+        assert!(
+            out.contains("!press ") && out.contains("app:forward"),
+            "{out}"
+        );
+        // With nothing to press, there is only an outline, and others look as always.
+        let group = t.send("?expand 3 app:past kind=button-group disabled");
+        assert!(
+            group.contains("border-line") && !group.contains("bubble"),
+            "{group}"
+        );
+        let plain = t.send("?expand 4 app:save kind=button label=Save");
+        assert!(plain.contains("rounded-control"), "{plain}");
+        let alone = t.send("?expand 5 app:up kind=button variant=bubble icon='fd:go-up'");
+        assert!(alone.contains("w-8") && !alone.contains("-line"), "{alone}");
     }
 }
