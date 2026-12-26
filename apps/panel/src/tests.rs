@@ -311,3 +311,53 @@ fn tasks() {
     let out = feed(&mut panel, "-task files:job1", at(13100));
     assert!(out.contains("-view tasks"), "{out}");
 }
+
+#[test]
+fn volume_and_networks() {
+    let (mut panel, start) = (panel(), Instant::now());
+    let at = |ms| start + Duration::from_millis(ms);
+    let objects = "+audio-device h:s1 name=Loud direction=output volume=0.5 chosen
+                   +radio h:wifi kind=wifi on +network h:n1 kind=wifi name=Home state=connected
+                   +battery h:b level=15 state=discharging left=3900";
+    let out = feed(&mut panel, objects, start);
+    assert!(
+        out.contains("+view controls") && out.contains("15 %"),
+        "{out}"
+    );
+    let out = feed(
+        &mut panel,
+        "!activate 0 key-louder !activate 1 key-louder",
+        at(0),
+    );
+    assert!(
+        out.contains(".set h:s1 volume=0.55") && out.contains("volume=0.6"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+view hint ") && out.contains("width=\"60%\""),
+        "{out}"
+    );
+    feed(
+        &mut panel,
+        "+audio-device h:s1 name=Loud direction=output volume=0.6 chosen",
+        at(50),
+    );
+    let out = feed(&mut panel, "!ack x 0", at(1500));
+    assert!(out.contains("-view hint"), "{out}");
+    let out = feed(&mut panel, "!click 0 controls", at(1600));
+    assert!(
+        out.contains("+view ctl ") && out.contains("content=Home"),
+        "{out}"
+    );
+    assert!(out.contains("1 h 5 min left"), "{out}");
+    let out = feed(&mut panel, "!input 0 ctl-volume value=0.2", at(1700));
+    assert!(out.contains(".set h:s1 volume=0.2"), "{out}");
+    assert!(
+        out.contains("value=0.2") && !out.contains("-view ctl"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!change 0 ctl-wifi checked=false", at(1800));
+    assert!(out.contains(".set h:wifi on=false"), "{out}");
+    let out = feed(&mut panel, "!pointerdown 0 behind", at(1900));
+    assert!(out.contains("-view ctl"), "{out}");
+}

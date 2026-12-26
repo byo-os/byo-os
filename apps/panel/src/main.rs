@@ -2,6 +2,7 @@
 //! notifications below it. It is an ordinary client that observes the objects of
 //! `services/DESKTOP.md`. Any other program can do the same, instead of this one or as well.
 
+mod controls;
 mod draw;
 mod system;
 mod tasks;
@@ -27,7 +28,7 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 11] = [
+const OBSERVED: [&str; 18] = [
     "process",
     "application",
     "window-info",
@@ -39,6 +40,13 @@ const OBSERVED: [&str; 11] = [
     "media-player",
     "appearance",
     "task",
+    "audio-device",
+    "radio",
+    "network",
+    "bluetooth-device",
+    "battery",
+    "backlight",
+    "power-profile",
 ];
 
 type Object = ObjectState;
@@ -98,6 +106,7 @@ struct Panel<W: Write> {
     drawn: Vec<(&'static str, Vec<Part>)>,
     time: String,
     system: system::System,
+    controls: controls::Controls,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -122,6 +131,7 @@ impl<W: Write> Panel<W> {
             drawn: Vec::new(),
             time: String::new(),
             system: system::System::default(),
+            controls: controls::Controls::default(),
             is_colorful: false,
         }
     }
@@ -146,6 +156,13 @@ impl<W: Write> Panel<W> {
             em.upsert("shortcut", "menu-key", &[Prop::val("keys", "Meta+F10")])?;
             let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
             em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;
+            for (name, key) in controls::KEYS {
+                em.upsert(
+                    "shortcut",
+                    &format!("key-{name}"),
+                    &[Prop::val("keys", key)],
+                )?;
+            }
             let logo = [Prop::val("key", "logo"), Prop::val("domain", "panel")];
             em.upsert("setting", "logo", &logo)?;
             em.raw(draw::FRAME.as_bytes())
@@ -282,6 +299,10 @@ impl<W: Write> Panel<W> {
             self.close_menu(seat);
             self.is_list_open = false;
             self.are_tasks_open = false;
+            self.controls.is_open = false;
+            return;
+        }
+        if self.control_event(kind, view, props, now) {
             return;
         }
         if let Some(at) = view.strip_prefix("title-") {
@@ -333,6 +354,7 @@ impl<W: Write> Panel<W> {
             match view {
                 "bell" => {
                     self.is_list_open = !self.is_list_open;
+                    self.controls.is_open = false;
                     self.are_tasks_open = false;
                     // They have been seen now.
                     self.popups.clear();
@@ -340,6 +362,7 @@ impl<W: Write> Panel<W> {
                 }
                 "tasks" => {
                     self.are_tasks_open = !self.are_tasks_open;
+                    self.controls.is_open = false;
                     self.is_list_open = false;
                     self.popups.retain(|id, _| !self.paces.contains_key(id));
                     return;
@@ -436,6 +459,60 @@ impl<W: Write> Panel<W> {
         }
     }
 
+    /// Volume, networks and so on. Returns whether it was about that.
+    fn control_event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
+        let seat = prop(props, "seat").map(str::to_owned);
+        let orders = if let Some(key) = view.strip_prefix("key-") {
+            if matches!(key, "play-pause" | "next" | "previous") {
+                let players = self.all("media-player");
+                let playing = players.iter().rfind(|p| text(p, "status") == "playing");
+                let player = playing.or(players.last()).map(|p| p.id.clone());
+                if let Some(player) = player {
+                    self.tell(key, &player, seat.as_deref(), &[]);
+                }
+                return true;
+            }
+            self.controls.key(key, &self.tree, now)
+        } else if view == "controls" {
+            match kind {
+                "click" => {
+                    self.controls.is_open = !self.controls.is_open;
+                    self.is_list_open = false;
+                    self.are_tasks_open = false;
+                    Vec::new()
+                }
+                // As a wheel over the volume does it elsewhere
+                _ => {
+                    let delta = prop(props, "delta-y").and_then(|d| d.parse::<f64>().ok());
+                    self.scrolled += delta.unwrap_or(0.0);
+                    if self.scrolled.abs() < STEP {
+                        return true;
+                    }
+                    let key = if self.scrolled < 0.0 {
+                        "louder"
+                    } else {
+                        "quieter"
+                    };
+                    self.scrolled = 0.0;
+                    self.controls.key(key, &self.tree, now)
+                }
+            }
+        } else if view == "ctl-settings" {
+            self.controls.is_open = false;
+            self.choose_system("settings", seat.as_deref());
+            Vec::new()
+        } else if view.starts_with("ctl-") {
+            self.controls.event(kind, view, props, &self.tree, now)
+        } else {
+            return false;
+        };
+        self.batch(|em| {
+            let mut orders = orders.iter();
+            orders.try_for_each(|o| em.message(o.kind, &o.target, &o.props))
+        });
+        true
+    }
+
     fn open_menu(&mut self, id: String, seat: Option<&str>) {
         self.tell("open-menu", &id, seat, &[]);
         self.menu = Some((id, seat.map(str::to_owned)));
@@ -529,6 +606,7 @@ impl<W: Write> Panel<W> {
 
     /// Those whose time is over are only in the list any more, if they are worth it.
     fn expire(&mut self, now: Instant) {
+        self.controls.expire(now);
         let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
         let over = self.popups.iter().filter(|(_, p)| is_over(p));
         let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
@@ -545,7 +623,8 @@ impl<W: Write> Panel<W> {
     }
 
     fn next_expiry(&self) -> Option<Instant> {
-        self.popups.values().filter_map(|p| p.until).min()
+        let popups = self.popups.values().filter_map(|p| p.until);
+        popups.chain(self.controls.next_expiry()).min()
     }
 
     /// Send what is different from what is on the screen.

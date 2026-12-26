@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, is, system, tasks, text};
+use crate::{Object, Panel, controls, is, system, tasks, text};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -21,6 +21,8 @@ pub const FRAME: &str = "
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
   class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
++view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full flex flex-row
+  justify-center pointer-events-none\"
 ";
 
 /// How many notifications there is room for.
@@ -36,7 +38,7 @@ pub struct Part {
 }
 
 impl Part {
-    fn new(id: impl Into<String>, commands: String) -> Self {
+    pub fn new(id: impl Into<String>, commands: String) -> Self {
         Self {
             id: id.into(),
             commands,
@@ -129,6 +131,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     if !notifications.is_empty() {
         right.push(bell(notifications.len(), look));
     }
+    right.extend(controls::button(&panel.controls, &panel.tree, look));
     if panel.look().is_some() {
         right.push(scheme(panel.is_dark(), look));
     }
@@ -161,7 +164,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         notification(o, number(o), &actions, look)
     });
 
-    let is_open = panel.is_list_open || panel.are_tasks_open;
+    let is_open = panel.is_list_open || panel.are_tasks_open || panel.controls.is_open;
     let behind = Part {
         keeps: false,
         id: "behind".into(),
@@ -177,12 +180,21 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             look.bar
         ),
     };
+    let card = panel
+        .controls
+        .is_open
+        .then(|| controls::card(&panel.controls, &panel.tree, look));
+    let hint = controls::hint(&panel.controls, &panel.tree, look);
     vec![
         ("back-place", vec![back]),
         ("under", is_open.then_some(behind).into_iter().collect()),
         ("left", left),
         ("right", right),
-        ("notes", cards.into_iter().chain(notes).collect()),
+        (
+            "notes",
+            card.into_iter().chain(cards).chain(notes).collect(),
+        ),
+        ("hints", hint.into_iter().collect()),
     ]
 }
 
