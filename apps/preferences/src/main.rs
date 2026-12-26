@@ -2,6 +2,7 @@
 
 mod about;
 mod hardware;
+mod typing;
 
 use std::collections::BTreeSet;
 use std::io;
@@ -12,6 +13,7 @@ use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
 
 use hardware::Hardware;
+use typing::Typing;
 
 /// Close to those of others, so that apps that only know a few find the right one
 /// The first isn't a color: things keep their own.
@@ -93,6 +95,7 @@ struct App {
     windows: BTreeSet<&'static str>,
     themes: Vec<(String, String)>,
     hardware: Hardware,
+    typing: Typing,
     /// Which of [`PAGES`] is shown, and whether that is all there is space for
     page: &'static str,
     is_in_page: bool,
@@ -236,6 +239,8 @@ impl App {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let typing = Typing::default();
+        typing.start(&out);
         Self {
             out,
             look: Vec::new(),
@@ -249,6 +254,7 @@ impl App {
             windows: BTreeSet::new(),
             themes: icon_themes(),
             hardware: Hardware::default(),
+            typing,
             page: PAGES[0].0,
             is_in_page: false,
             parts: Parts::default(),
@@ -338,17 +344,7 @@ impl App {
                 });
             })
         });
-        let config = Part::new("view", "config-line", |id, page| {
-            page.view(id, "shrink-0 mt-2 px-2 flex", |page| {
-                let props = [
-                    val("label", "All settings…"),
-                    val("size", "sm"),
-                    val("variant", "ghost"),
-                ];
-                page.put("button", "config", &props);
-            });
-        });
-        let side: Vec<_> = side.chain([config]).collect();
+        let side: Vec<_> = side.collect();
         let shown = Part::new("view", format!("page-{}", self.page), |id, page| {
             page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
                 self.draw_page(page);
@@ -681,6 +677,7 @@ impl App {
                 page.put("switch", "spelling", &[is_on, val("events", "change")]);
             });
         });
+        self.typing.draw(page);
     }
 
     fn go(&mut self, name: &str) {
@@ -734,7 +731,9 @@ impl App {
         let is_checked = get(props, "checked") == Some("true");
         let closes = matches!(get(props, "key"), Some("w"))
             && (has(props, "mod-meta") || has(props, "mod-ctrl"));
-        if self.hardware.event(kind, id, props, &self.out) {
+        if self.hardware.event(kind, id, props, &self.out)
+            || self.typing.event(kind, id, props, &self.out)
+        {
             self.draw();
             return true;
         }
@@ -759,6 +758,9 @@ impl App {
             ("action", "main") if get(props, "name") == Some("about") => {
                 self.open("about", get(props, "seat"));
             }
+            ("action", "main") if get(props, "name") == Some("config") => {
+                self.launch("config-editor", get(props, "seat"));
+            }
             ("activate", window @ ("settings" | "about")) => {
                 let body = if window == "about" {
                     "about-body"
@@ -770,7 +772,6 @@ impl App {
                 page.send(&self.out);
             }
             ("press", "about-more") => self.launch("device-info", get(props, "seat")),
-            ("press", "config") => self.launch("config-editor", get(props, "seat")),
             ("press", "wall-own") => self.set_desktop("wallpaper", ""),
             ("press", "wall-choose") => {
                 let props = [
@@ -925,6 +926,12 @@ impl App {
                     self.hardware.update(command);
                     has_changed = true;
                 }
+                Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }
+                    if kind == "input-methods" =>
+                {
+                    self.typing.update(command);
+                    has_changed = true;
+                }
                 Command::Response { seq, props, .. } => {
                     self.hardware.answer(seq, &props);
                     has_changed = true;
@@ -1054,6 +1061,48 @@ mod tests {
         assert!(out.contains(".focus body seat=c:s"), "{out}");
         assert!(send("!keydown 9 about-body key=w mod-meta").1);
         assert!(!send("!close 0 settings").1);
+    }
+
+    #[test]
+    fn languages() {
+        let (out, take) = test_out();
+        let mut app = App::new(out);
+        app.open("settings", None);
+        let mut send = |text: &str| {
+            app.update(parse(text).unwrap());
+            take()
+        };
+        send(
+            "+appearance s:look color-scheme=dark +key-bindings s:keys style=mac
+             !pointerdown 0 go-keys",
+        );
+        let out = send(
+            "+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\\nkorean=Korean\" missing=Japanese",
+        );
+        assert!(out.contains("+button source-remove-abc"), "{out}");
+        assert!(out.contains("japanese=Japanese\\nkorean=Korean"), "{out}");
+        assert!(!out.contains("typing-predictions"), "{out}");
+        let out = send("!change 0 source-add value=japanese");
+        assert!(
+            out.contains(".set input-sources value=\"abc\\njapanese\" type=list"),
+            "{out}"
+        );
+        assert!(
+            out.contains("+switch typing-predictions checked=true"),
+            "{out}"
+        );
+        assert!(!out.contains("typing-shift-switches"), "{out}");
+        let out = send("!press 0 source-up-japanese");
+        assert!(out.contains("value=\"japanese\\nabc\""), "{out}");
+        let out = send("!press 1 source-remove-abc");
+        assert!(out.contains("value=japanese type=list"), "{out}");
+        let out =
+            send("!change 1 typing-learn checked=false !press 2 input-forget !press 3 input-fetch");
+        assert!(out.contains(".set input-learn value=false"), "{out}");
+        assert!(
+            out.contains(".forget i:all") && out.contains(".fetch i:all"),
+            "{out}"
+        );
     }
 
     #[test]
