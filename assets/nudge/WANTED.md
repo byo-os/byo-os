@@ -32,7 +32,46 @@ simpler there, not only smaller. They are shown on light and dark backgrounds.
 | `org.byo.CharacterMap` | **Character Map.** Keys or tiles with letters of several scripts and a symbol, such as Ω, あ, é and ★ | 🔣 |
 | `x-office-calendar-blank` | The calendar of 📅 without a month and a day, so that we can write today's on it | It always is 17 July |
 
-## 3. Kinds of files
+## 3. Licenses
+
+For the app Licenses, which uses them as soon as they are there. They are shown at 16, 24 and 48 pixels. All should be one
+family, such as seals or certificates with a sign on them, and not the logos of those who wrote the licenses, as these are
+trademarks.
+
+Kinds of licenses. Their colors are those of the bar in the app, so these should be the main ones here, too:
+
+| Name | Color | Picture | Now |
+|------|-------|---------|-----|
+| `license-permissive` | sky blue, `#0ea5e9` | Do what you want, but keep the notice: an open padlock or a thumb up | 👍 |
+| `license-weak-copyleft` | amber, `#f59e0b` | Changes to it stay open, what is around it doesn't have to: a branch, or an arrow around a part of something | A branch |
+| `license-copyleft` | violet, `#8b5cf6` | All that contains it stays open: a mirrored © or arrows in a circle | Two arrows |
+| `license-public-domain` | green, `#10b981` | No conditions: a crossed out ©, or a globe | A globe |
+| `license-other` | gray, `#a1a1aa` | Unknown, or with terms of its own: a question mark | A question mark |
+
+The most usual licenses, each in the color of its kind:
+
+| Name | For | On it |
+|------|-----|-------|
+| `license-mit` | MIT, MIT-0, X11 | “MIT” |
+| `license-apache` | Apache-2.0 | A feather |
+| `license-bsd` | BSD with 2, 3 and 4 clauses, 0BSD | “BSD” |
+| `license-isc` | ISC | “ISC” |
+| `license-zlib` | Zlib, libpng | Something that is squeezed |
+| `license-bsl` | BSL-1.0 (Boost) | An arrow up |
+| `license-unicode` | Unicode | “U+” |
+| `license-ofl` | OFL-1.1, for fonts | “Aa” |
+| `license-cc` | CC-BY and others of Creative Commons | “cc” |
+| `license-gpl` | GPL | “GPL” |
+| `license-agpl` | AGPL | “GPL” with a cloud or a network |
+| `license-lgpl` | LGPL | “GPL”, a part of it only |
+| `license-gfdl` | GFDL, for documents | A book |
+| `license-mpl` | MPL-2.0 | “MPL” |
+| `license-epl` | EPL, EUPL, CDDL | “EPL” |
+| `license-artistic` | Artistic, Perl | A palette |
+| `license-cc0` | CC0-1.0 | “0” |
+| `license-unlicense` | Unlicense, WTFPL | A crossed out page |
+
+## 4. Kinds of files
 
 All of these look like plain text (📄) now, or like any picture or video. All are the same page as the archive.
 
@@ -57,7 +96,7 @@ All of these look like plain text (📄) now, or like any picture or video. All 
 | `application-x-ms-dos-executable` `application-x-msi` | A window with four panes, for Windows programs |
 | `application-x-sharedlib` | A piece of a puzzle |
 
-## 4. Folders
+## 5. Folders
 
 Ours all are the same yellow 📁 in the sidebar. These are that folder with a small, embossed picture on
 the front that can still be recognized at 16 pixels.
@@ -66,7 +105,7 @@ the front that can still be recognized at 16 pixels.
 note), `folder-videos` (film), `folder-templates` (a ruler), `folder-publicshare` (people), `folder-recent` (a
 clock)
 
-## 5. Symbols
+## 6. Symbols
 
 For the symbols (`symbols/Nudge`), with names as in SF Symbols: `ipad`, `iphone`, `macmini.fill`, `applewatch`,
 `airpods`, `homepod.fill`. And `bluetooth` (its rune), which SF Symbols doesn't have; we show `wave.3.right`.

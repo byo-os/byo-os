@@ -387,12 +387,67 @@ fn icon(id: &str, name: &str, size: u32, page: &mut Page) {
 
 fn icon_of_kind(kind: Kind) -> &'static str {
     match kind {
-        Kind::Permissive => "sf:hand.thumbsup.fill",
-        Kind::Weak => "sf:arrow.triangle.branch",
-        Kind::Copyleft => "sf:arrow.triangle.2.circlepath",
-        Kind::PublicDomain => "sf:globe",
-        Kind::Other => "sf:questionmark.circle.fill",
+        Kind::Permissive => "fd:license-permissive sf:hand.thumbsup.fill",
+        Kind::Weak => "fd:license-weak-copyleft sf:arrow.triangle.branch",
+        Kind::Copyleft => "fd:license-copyleft sf:arrow.triangle.2.circlepath",
+        Kind::PublicDomain => "fd:license-public-domain sf:globe",
+        Kind::Other => "fd:license-other sf:questionmark.circle.fill",
     }
+}
+
+/// The picture for a license, if the theme has those. See `assets/nudge/WANTED.md`.
+fn icon_of_license(id: &str) -> Option<String> {
+    use std::sync::LazyLock;
+    static HAS_ANY: LazyLock<bool> =
+        LazyLock::new(|| byo_kit::icons::file_of("license-mit", 16).is_some());
+    HAS_ANY.then(|| {
+        format!(
+            "fd:{} {}",
+            picture_of(id),
+            icon_of_kind(byo_licenses::spdx::kind_of(id))
+        )
+    })
+}
+
+fn picture_of(id: &str) -> &'static str {
+    // The first that fits, so those that start like others come before them
+    const PICTURES: [(&str, &str); 32] = [
+        ("mit", "license-mit"),
+        ("x11", "license-mit"),
+        ("apache", "license-apache"),
+        ("bsd", "license-bsd"),
+        ("0bsd", "license-bsd"),
+        ("isc", "license-isc"),
+        ("zlib", "license-zlib"),
+        ("libpng", "license-zlib"),
+        ("bsl", "license-bsl"),
+        ("boost", "license-bsl"),
+        ("unicode", "license-unicode"),
+        ("ofl", "license-ofl"),
+        ("cc0", "license-cc0"),
+        ("cc-pddc", "license-cc0"),
+        ("cc-", "license-cc"),
+        ("agpl", "license-agpl"),
+        ("lgpl", "license-lgpl"),
+        ("gpl", "license-gpl"),
+        ("gfdl", "license-gfdl"),
+        ("mpl", "license-mpl"),
+        ("epl", "license-epl"),
+        ("eupl", "license-epl"),
+        ("cddl", "license-epl"),
+        ("artistic", "license-artistic"),
+        ("perl", "license-artistic"),
+        ("unlicense", "license-unlicense"),
+        ("wtfpl", "license-unlicense"),
+        ("public-domain", "license-public-domain"),
+        ("public domain", "license-public-domain"),
+        ("expat", "license-mit"),
+        ("mozilla", "license-mpl"),
+        ("creative", "license-cc"),
+    ];
+    let id = id.to_lowercase();
+    let found = PICTURES.iter().find(|(start, _)| id.starts_with(start));
+    found.map_or("license-other", |(_, picture)| picture)
 }
 
 fn icon_of_source(source: Source) -> &'static str {
@@ -473,8 +528,8 @@ fn icon_of_row(app: &App, row: &crate::rows::Row) -> Option<String> {
         What::Place(Place::Program(at)) => return Some(icon_of_program(app, *at)),
         What::License(License::Kind(kind)) => icon_of_kind(*kind),
         What::Holder(_) => icon_of_holder(&row.label),
-        // Those below a kind
-        What::License(_) | What::AllHolders | What::Heading => return None,
+        What::License(License::Id(id)) => return icon_of_license(id),
+        What::AllHolders | What::Heading => return None,
     };
     Some(name.to_owned())
 }
@@ -1054,6 +1109,20 @@ pub fn about(app: &mut App, page: &mut Page) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pictures_of_licenses() {
+        for (id, picture) in [
+            ("MIT-0", "license-mit"),
+            ("LGPL-2.1-or-later", "license-lgpl"),
+            ("CC0-1.0", "license-cc0"),
+            ("CC-BY-SA-3.0", "license-cc"),
+            ("0BSD", "license-bsd"),
+            ("TCL", "license-other"),
+        ] {
+            assert_eq!(picture_of(id), picture, "{id}");
+        }
+    }
 
     #[test]
     fn numbers() {
