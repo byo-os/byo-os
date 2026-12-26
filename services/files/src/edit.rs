@@ -15,21 +15,25 @@ use crate::view::{Act, Status, Told, View};
 type Item = (&'static str, &'static str, &'static str);
 
 /// Files that are selected
-const FILES: [Item; 9] = [
+/// Those that begin with a star are there with Alt, for the one before them.
+const FILES: [Item; 11] = [
     ("open", "Open", "Enter"),
     ("with", "Open with", ""),
     ("", "", ""),
     ("cut", "Cut", "Ctrl+X"),
     ("copy", "Copy", "Ctrl+C"),
+    ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
     ("duplicate", "Duplicate", "Ctrl+D"),
     ("", "", ""),
     ("rename", "Rename…", "F2"),
     ("trash", "Move to trash", "Delete"),
+    ("*delete", "Delete for good…", "Shift+Delete"),
 ];
 
-const FOLDER: [Item; 5] = [
+const FOLDER: [Item; 6] = [
     ("folder", "New folder", "Ctrl+Shift+N"),
     ("paste", "Paste", "Ctrl+V"),
+    ("*move-here", "Move here", "Ctrl+Alt+V"),
     ("", "", ""),
     ("sort", "Sort by", ""),
     ("hidden", "Show hidden files", "Ctrl+H"),
@@ -47,10 +51,14 @@ const TRASH: [Item; 1] = [("empty", "Empty trash…", "")];
 /// The keys for what an app can have done, for its own menus
 pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
     const CTRL: &[&str] = &["mod-ctrl"];
+    const ALT: &[&str] = &["mod-ctrl", "mod-alt"];
     const BOTH: &[&str] = &["mod-ctrl", "mod-shift"];
     Some(match name {
         "cut" => ("x", CTRL),
         "copy" => ("c", CTRL),
+        "copy-path" => ("c", ALT),
+        "move-here" => ("v", ALT),
+        "delete" => ("Delete", &["mod-shift"]),
         "paste" => ("v", CTRL),
         "duplicate" => ("d", CTRL),
         "undo" => ("z", CTRL),
@@ -383,6 +391,8 @@ impl View {
             "cut" => told.push(act(Act::Cut)),
             "copy" => told.push(act(Act::Copy)),
             "paste" => told.push(act(Act::Paste)),
+            "copy-path" => told.push(act(Act::CopyPath)),
+            "move-here" => told.push(act(Act::MoveHere)),
             "duplicate" => told.push(act(Act::Duplicate)),
             "folder" => told.push(act(Act::NewFolder)),
             "restore" => told.push(act(Act::Restore)),
@@ -436,6 +446,8 @@ impl View {
             "backspace" if ctrl && is_trash => self.ask_to_delete(selected, page),
             "backspace" if ctrl && is_some => told.push(Told::Run(Job::Trash(selected))),
             "backspace" if ctrl => {}
+            "c" if ctrl && alt && is_some => told.push(act(Act::CopyPath)),
+            "v" if ctrl && alt && !is_trash => told.push(act(Act::MoveHere)),
             _ if alt => return None,
             "escape" if matches!(self.status, Some(Status::Ask(..) | Status::Error(_))) => {
                 self.say(None, page);
@@ -483,11 +495,13 @@ impl View {
                 let is_on = match *name {
                     "with" if !is_file => continue,
                     "rename" => is_single,
-                    "paste" => can_paste,
+                    "paste" | "*move-here" => can_paste,
                     _ => true,
                 };
                 let mut props = vec![val("label", *label), val("shortcut", *shortcut)];
                 byo_kit::page::flag_if(&mut props, "disabled", !is_on);
+                byo_kit::page::flag_if(&mut props, "alternate", name.starts_with('*'));
+                let name = &name.trim_start_matches('*');
                 byo_kit::page::flag_if(&mut props, "danger", *name == "delete");
                 if *name == "hidden" {
                     props.push(val("type", "checkbox"));

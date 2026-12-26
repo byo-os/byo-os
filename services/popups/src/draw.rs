@@ -47,7 +47,7 @@ pub fn popup(popups: &Popups, popup: &Popup) -> Vec<Part> {
         let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
         let props = [
             val("class", class),
-            val("events", "pointerdown, pointermove, keydown"),
+            val("events", "pointerdown, pointermove, keydown, keyup"),
             flag("focusable"),
             flag("focus-over"),
         ];

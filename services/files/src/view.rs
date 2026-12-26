@@ -187,6 +187,9 @@ pub enum Act {
     Copy,
     Cut,
     Paste,
+    CopyPath,
+    /// Paste, but the originals go
+    MoveHere,
     Duplicate,
     NewFolder,
     Restore,

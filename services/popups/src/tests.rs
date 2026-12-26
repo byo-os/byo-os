@@ -200,3 +200,30 @@ fn keys_as_on_a_mac() {
     let out = t.send("!resize 0 p1-l0 width=100 height=30");
     has(&out, "⇧⌘N");
 }
+
+#[test]
+fn others_with_alt() {
+    let mut t = start();
+    let out = t.send(
+        "+popup a:p x=1 y=1 {
+            +menu-item a:trash label=Trash
+            +menu-item a:delete label=Delete alternate
+            +menu-item a:extra label=Extra alternate=more
+            +menu-item a:info label=Info
+        }",
+    );
+    assert!(!out.contains("Delete") && !out.contains("Extra"), "{out}");
+    t.send("!pointerenter 0 p1-l0-i1");
+    let out = t.send("!keydown 0 p1 key=Alt mod-alt");
+    has(&out, "Delete");
+    has(&out, "Extra");
+    assert_eq!(t.at(), [Some(2)], "still that with Info");
+    has(&t.send("!click 0 p1-l0-i0"), "!activate 0 a:delete");
+    let mut t = start();
+    t.send("+popup a:p x=1 y=1 { +menu-item a:x label=X +menu-item a:y label=Y alternate }");
+    has(
+        &t.send("!pointermove 0 p1 client-x=1 client-y=1 mod-alt"),
+        "content=Y",
+    );
+    has(&t.send("!keyup 0 p1 key=Alt"), "content=X");
+}

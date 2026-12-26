@@ -101,6 +101,8 @@ struct Popups {
     measures: HashMap<u64, (u32, Place)>,
     drawn: Parts,
     keys: KeyStyle,
+    /// Whether someone holds Alt or Option, which shows others of the items
+    has_alt: bool,
 }
 
 impl Popups {
@@ -115,6 +117,7 @@ impl Popups {
             measures: HashMap::new(),
             drawn: Parts::default(),
             keys: KeyStyle::default(),
+            has_alt: false,
         }
     }
 
@@ -140,6 +143,12 @@ impl Popups {
         let mut shown: Vec<&Object> = Vec::new();
         for item in items.filter(|c| c.kind.as_type() == Some("menu-item")) {
             let is_line = |o: &Object| text(o, "type") == "separator";
+            match (is(item, "alternate"), self.has_alt) {
+                (true, false) => continue,
+                // It takes the place of the one before it.
+                (true, true) if text(item, "alternate") != "more" => drop(shown.pop()),
+                _ => {}
+            }
             if !is_line(item) || shown.last().is_some_and(|last| !is_line(last)) {
                 shown.push(item);
             }
@@ -188,6 +197,10 @@ impl Popups {
         let bar: Vec<_> = bar.map(|b| (whole(b), None)).collect();
         let seat = of("seat").map(str::to_owned);
         self.popups.retain(|p| p.id != *id);
+        if self.popups.is_empty() {
+            // Nobody has told us since.
+            self.has_alt = false;
+        }
         self.last += 1;
         let number = self.last;
         self.popups.push(Popup {
@@ -356,6 +369,35 @@ impl Popups {
         self.close(number, "done");
     }
 
+    /// Someone has pressed or released it. What was the current item still is, or what is in its
+    /// place.
+    fn set_alt(&mut self, has_alt: bool) {
+        if self.has_alt == has_alt {
+            return;
+        }
+        let current = |popups: &Self| -> Vec<Vec<Option<(usize, String)>>> {
+            let of = |l: &Level| {
+                let items = popups.items(l);
+                l.current.and_then(|i| Some((i, items.get(i)?.id.clone())))
+            };
+            let popups = popups.popups.iter();
+            popups.map(|p| p.levels.iter().map(of).collect()).collect()
+        };
+        let before = current(self);
+        self.has_alt = has_alt;
+        for (at, levels) in before.into_iter().enumerate() {
+            for (level, was) in levels.into_iter().enumerate() {
+                let items = self.items(&self.popups[at].levels[level]);
+                let new = was.map(|(index, id)| {
+                    let same = items.iter().position(|i| i.id == id);
+                    // Those that come first are there either way.
+                    same.unwrap_or(index.min(items.len().saturating_sub(1)))
+                });
+                self.popups[at].levels[level].current = new;
+            }
+        }
+    }
+
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, view: &str, props: &[Prop], now: Instant) -> bool {
         if (kind, view) == ("resize", "screen") {
@@ -369,7 +411,12 @@ impl Popups {
         let Some((popup, level, index)) = draw::parse_id(view) else {
             return false;
         };
+        let alt = (get(props, "key") == Some("Alt")).then_some(kind == "keydown");
+        if alt.is_some() || kind.starts_with("pointer") || kind.starts_with("key") {
+            self.set_alt(alt.unwrap_or(byo_kit::props::has(props, "mod-alt")));
+        }
         match (kind, level, index) {
+            ("keyup", ..) => {}
             ("pointerdown", None, _) => self.close(popup, "dismissed"),
             ("pointermove", None, _) => {
                 let point = self.follow(popup, props, now);

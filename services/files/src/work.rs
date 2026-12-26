@@ -54,6 +54,8 @@ struct Clip {
     /// The files, if they are ours, and whether they were cut
     own: Option<(Vec<PathBuf>, bool)>,
     name: Option<String>,
+    /// Or a text of ours
+    text: Option<String>,
 }
 
 /// Something that was asked for with `?paste`
@@ -62,6 +64,14 @@ struct Pasting {
     folder: PathBuf,
     name: Option<String>,
     drag: Option<String>,
+    /// The originals go.
+    moves: bool,
+}
+
+impl Clip {
+    fn is_own(&self) -> bool {
+        self.own.is_some() || self.text.is_some()
+    }
 }
 
 pub struct Work {
@@ -121,7 +131,7 @@ impl Work {
                     .insert(id.to_owned(), (text("name"), text("icon")));
             }
             "clipboard" if !has(props, "primary") => {
-                let is_own = |c: &Clip| id.rsplit(':').next() == Some(&c.id) && c.own.is_some();
+                let is_own = |c: &Clip| id.rsplit(':').next() == Some(&c.id) && c.is_own();
                 if self.clips.values().any(is_own) && id.starts_with("files:") {
                     return None;
                 }
@@ -129,10 +139,11 @@ impl Work {
                     id: id.to_owned(),
                     own: None,
                     name: get(props, "name").map(str::to_owned),
+                    text: None,
                 };
                 // Only the last one counts, so ours goes.
                 let old = self.clips.insert(text("seat"), clip)?;
-                return old.own.is_some().then_some(old.id);
+                return old.is_own().then_some(old.id);
             }
             _ => {}
         }
@@ -275,7 +286,9 @@ impl Files {
         let (here, selected) = (view.here().to_owned(), view.selected().to_vec());
         match act {
             Act::Copy | Act::Cut => self.copy(seat, selected, act == Act::Cut),
-            Act::Paste => self.paste(object, here, seat),
+            Act::Paste => self.paste(object, here, seat, false),
+            Act::MoveHere => self.paste(object, here, seat, true),
+            Act::CopyPath => self.copy_text(seat, join_paths(&selected)),
             Act::Duplicate => self.run(object, Job::Copy(selected, here)),
             Act::NewFolder => match ops::new_folder(&here, "New folder") {
                 Ok(path) => {
@@ -407,33 +420,54 @@ impl Files {
             props.push(val("seat", seat));
         }
         let clip = Clip {
-            id: id.clone(),
+            id,
             own: Some((paths, is_cut)),
             name: None,
+            text: None,
         };
+        self.put_clip(seat, clip, &props);
+    }
+
+    fn copy_text(&mut self, seat: &str, text: String) {
+        if text.is_empty() {
+            return;
+        }
+        let mut props = vec![val("types", "text/plain")];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let clip = Clip {
+            id: format!("copy{}", self.work.number()),
+            own: None,
+            name: None,
+            text: Some(text),
+        };
+        self.put_clip(seat, clip, &props);
+    }
+
+    fn put_clip(&mut self, seat: &str, clip: Clip, props: &[Prop]) {
+        let id = clip.id.clone();
         let old = self.work.clips.insert(seat.to_owned(), clip);
         self.out.batch(|em| {
-            if let Some(old) = old.filter(|c| c.own.is_some()) {
+            if let Some(old) = old.filter(Clip::is_own) {
                 em.destroy("clipboard", &old.id)?;
             }
-            em.upsert("clipboard", &id, &props)
+            em.upsert("clipboard", &id, props)
         });
     }
 
-    fn paste(&mut self, object: &str, folder: PathBuf, seat: &str) {
+    fn paste(&mut self, object: &str, folder: PathBuf, seat: &str, moves: bool) {
         let Some(clip) = self.work.clips.get(seat) else {
             return;
         };
         let (id, name) = (clip.id.clone(), clip.name.clone());
         match clip.own.clone() {
-            Some((paths, true)) => {
+            Some((paths, is_cut)) if is_cut || moves => {
                 // They can only be moved once.
                 self.work.clips.remove(seat);
                 self.out.batch(|em| em.destroy("clipboard", &id));
                 self.run(object, Job::Move(paths, folder));
             }
-            Some((paths, false)) => self.run(object, Job::Copy(paths, folder)),
-            None => self.ask_for_files(object, folder, &id, name, false),
+            Some((paths, _)) => self.run(object, Job::Copy(paths, folder)),
+            None => self.ask_for_files(object, folder, &id, name, false, moves),
         }
     }
 
@@ -444,6 +478,7 @@ impl Files {
         from: &str,
         name: Option<String>,
         is_drag: bool,
+        moves: bool,
     ) {
         let seq = self.ask("paste", from, &[val("type", WANTED)]);
         let pasting = Pasting {
@@ -451,6 +486,7 @@ impl Files {
             folder,
             name,
             drag: is_drag.then(|| from.to_owned()),
+            moves,
         };
         self.work.pasting.insert(seq, pasting);
     }
@@ -497,7 +533,8 @@ impl Files {
         let folder = pasting.folder.clone();
         if is_list {
             let list = String::from_utf8_lossy(&data);
-            let is_cut = kind == CUT_OR_COPIED && list.lines().next() == Some("cut");
+            let is_cut =
+                pasting.moves || kind == CUT_OR_COPIED && list.lines().next() == Some("cut");
             let paths = uri::to_paths(&list);
             if paths.is_empty() {
                 return Err("there are no files in it".into());
@@ -546,6 +583,11 @@ impl Files {
     /// Someone wants what was copied or is dragged.
     pub fn give(&mut self, seq: u64, target: &str, props: &[Prop]) {
         let id = target.split_once(':').map_or(target, |(_, id)| id);
+        let text = self.work.clips.values().find(|c| c.id == id);
+        if let Some(text) = text.and_then(|c| c.text.clone()) {
+            let answer = [val("type", "text/plain"), val("text", text)];
+            return self.out.batch(|em| em.response("paste", seq, &answer));
+        }
         let clips = self.work.clips.values().filter(|c| c.id == id);
         let clip = clips.filter_map(|c| c.own.clone()).next();
         let files = clip.or_else(|| Some((self.work.drags.get(id)?.clone(), false)));
@@ -700,7 +742,7 @@ impl Files {
                 self.run(object, job);
                 self.end_drag(local, true);
             }
-            None => self.ask_for_files(object, folder, drag, None, true),
+            None => self.ask_for_files(object, folder, drag, None, true, false),
         }
     }
 

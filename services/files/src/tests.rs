@@ -392,12 +392,24 @@ fn menus() {
     let out = t.send(&format!("{press} target=files:v1-p1-r2-n"));
     assert!(out.contains("+popup v1-menu x=5 y=6 seat=c:s"), "{out}");
     assert!(out.contains("+menu-item v1-do-rename"), "{out}");
+    let delete = "+menu-item v1-do-delete label=\"Delete for good…\"";
+    assert!(out.contains(delete) && out.contains(" alternate"), "{out}");
     assert!(out.contains("?apps 0 apps:opener"), "{out}");
     let out = t.send(".apps 0 type=text/plain apps=\"apps:vi apps:gone\"");
     assert!(out.contains("+menu-item v1-do-app0 label=Vi"), "{out}");
     let out = t.send("!activate 0 files:v1-do-app0");
     let paths = format!("?launch 1 apps:vi paths=\"{}\"", t.path("n2.txt"));
     assert!(out.contains(&paths), "{out}");
+    let out = t.send("!activate 5 files:v1-do-copy-path seat=c:s");
+    assert!(
+        out.contains("+clipboard copy1 types=text/plain seat=c:s"),
+        "{out}"
+    );
+    let out = t.send("?paste 3 files:copy1 type=text/plain");
+    assert!(
+        out.contains(&format!("text=\"{}\"", t.path("n2.txt"))),
+        "{out}"
+    );
     let out = t.send("!close 0 files:v1-menu");
     assert!(out.contains("-popup v1-menu"), "{out}");
     // Next to the files

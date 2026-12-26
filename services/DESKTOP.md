@@ -26,6 +26,7 @@ What is here applies to all of them:
 | `notification`, `action`      | [Notifications](#notifications)         | `org.freedesktop.Notifications` |
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
 | `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
+| `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
 | `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars) | `org.gtk.Actions` |
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
@@ -113,6 +114,8 @@ It should do the same if there is only a menu to show after `!activate`.
 ```
 
 - `type` is `separator`, `checkbox` or `radio`, the latter two with `checked` if they are.
+- An item with the flag `alternate` is only there while someone holds Alt or ⌥, in the place of the
+  one before it: “Delete for good…” for “Move to trash”. With `alternate=more`, it is there as well.
 - `disabled` ones are shown, but can't be chosen.
 - `icon` and `shortcut` are only there to be shown.
 - Items in an item are a submenu. If it should be filled only once it is opened, it is empty
