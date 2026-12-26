@@ -390,7 +390,7 @@ impl Window {
                 "absolute left-0 bottom-0 w-full h-14 flex-row justify-center items-end pointer-events-none {hidden}"
             ),
         )];
-        em.upsert_with("view", &part("bottom"), &around, |em| {
+        em.upsert_with("view", &part("swipe"), &around, |em| {
             // Fingers need more than what one sees.
             let (class, events) = match is_open {
                 true => ("w-52 h-full pb-2", "pointerdown"),

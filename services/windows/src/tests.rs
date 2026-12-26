@@ -496,3 +496,20 @@ fn a_place_for_the_buttons() {
         "!close 0 app:a",
     );
 }
+
+#[test]
+fn all_parts_of_a_window_have_their_own_id() {
+    let mut t = Test::new();
+    for (name, props) in [("a", "decorations=overlay"), ("b", "")] {
+        let out = t.open(name, &format!("width=400 height=300 {props}"));
+        let out = out.split(".expand ").nth(1).unwrap();
+        let out = out.split('\x1b').next().unwrap();
+        let mut ids: Vec<&str> = out.split("+view ").skip(1).collect();
+        ids.iter_mut()
+            .for_each(|i| *i = i.split_whitespace().next().unwrap());
+        assert!(ids.len() > 10, "{out}");
+        ids.sort_unstable();
+        let twice: Vec<_> = ids.windows(2).filter(|w| w[0] == w[1]).collect();
+        assert!(twice.is_empty(), "{twice:?}");
+    }
+}
