@@ -571,7 +571,8 @@ impl View {
             page.view(&id("modes"), class, |page| {
                 for (mode, name, icon) in MODES {
                     let back = match mode == self.mode {
-                        true => "bg-accent/25 bubble",
+                        true => "bg-accent/25 multicolor:bg-control-hover/60 multicolor:light:bg-raised/80 \
+                                 bubble film-60",
                         false => "",
                     };
                     let class = format!("w-9 h-6 items-center justify-center rounded-full {back}");

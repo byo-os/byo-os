@@ -3,10 +3,10 @@
 //! This is done in Oklab, where colors that look as light as each other are. In others, a yellow
 //! folder and the blue arrow on it would become the same color.
 
-/// The accent color that our symbols are made for
-const DEFAULT: [u8; 3] = [0x3b, 0x82, 0xf6];
+/// The blue of our symbols
+const BLUE: [u8; 3] = [0x3b, 0x82, 0xf6];
 
-/// How to get from the usual accent color to another
+/// How to get from the blue of our symbols to the accent color
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Tint {
     /// The direction of its hue
@@ -18,15 +18,12 @@ pub struct Tint {
 }
 
 impl Tint {
-    /// `None` for the usual color, or one that can't be read
+    /// `None` if it isn't a color, as `multicolor`, with which icons stay as they are
     pub fn new(accent: &str) -> Option<Self> {
         let hex = accent.strip_prefix('#').filter(|h| h.len() == 6)?;
         let all = u32::from_str_radix(hex, 16).ok()?;
         let rgb = [(all >> 16) as u8, (all >> 8) as u8, all as u8];
-        if rgb == DEFAULT {
-            return None;
-        }
-        let ([light, a, b], [old_light, old_a, old_b]) = (to_oklab(rgb), to_oklab(DEFAULT));
+        let ([light, a, b], [old_light, old_a, old_b]) = (to_oklab(rgb), to_oklab(BLUE));
         let chroma = a.hypot(b);
         Some(Self {
             hue: [a / chroma.max(1e-6), b / chroma.max(1e-6)],
@@ -50,22 +47,37 @@ impl Tint {
         let [light, a, b] = to_oklab(rgb);
         let light = light.clamp(0.0, 1.0).powf(self.light);
         let chroma = a.hypot(b) * self.chroma;
-        let at = |chroma: f32| to_linear([light, self.hue[0] * chroma, self.hue[1] * chroma]);
-        let fits = |rgb: [f32; 3]| rgb.iter().all(|c| (-0.001..=1.001).contains(c));
-        // Not all hues can be as colorful when they are this light.
-        let (mut least, mut most) = (0.0, chroma);
-        if fits(at(most)) {
-            least = most;
-        } else {
-            for _ in 0..10 {
-                let middle = (least + most) / 2.0;
-                match fits(at(middle)) {
-                    true => least = middle,
-                    false => most = middle,
-                }
+        let most = self.most_chroma(light, chroma);
+        // Yellow is colorful where it is almost as light as white, which others aren't. So what is
+        // that light gets darker for some of the color that there would be no room for.
+        let share = ((light - 0.65) / 0.2).clamp(0.0, 1.0);
+        let light = light - (chroma - most) * share;
+        self.linear(light, self.most_chroma(light, chroma))
+            .map(to_srgb)
+    }
+
+    fn linear(self, light: f32, chroma: f32) -> [f32; 3] {
+        to_linear([light, self.hue[0] * chroma, self.hue[1] * chroma])
+    }
+
+    /// Not all hues can be as colorful when they are this light.
+    fn most_chroma(self, light: f32, wanted: f32) -> f32 {
+        let fits = |chroma| {
+            let rgb = self.linear(light, chroma);
+            rgb.iter().all(|c| (-0.001..=1.001).contains(c))
+        };
+        if fits(wanted) {
+            return wanted;
+        }
+        let (mut least, mut most) = (0.0, wanted);
+        for _ in 0..10 {
+            let middle = (least + most) / 2.0;
+            match fits(middle) {
+                true => least = middle,
+                false => most = middle,
             }
         }
-        at(least).map(to_srgb)
+        least
     }
 }
 
@@ -112,11 +124,16 @@ mod tests {
     }
 
     #[test]
-    fn the_usual_accent_becomes_the_other_one() {
-        for accent in [[0xec, 0x48, 0x99], [0x22, 0xc5, 0x5e], [0x71, 0x71, 0x7a]] {
+    fn blue_becomes_the_accent() {
+        for accent in [
+            BLUE,
+            [0xec, 0x48, 0x99],
+            [0x22, 0xc5, 0x5e],
+            [0x71, 0x71, 0x7a],
+        ] {
             let [r, g, b] = accent;
             let tint = Tint::new(&format!("#{r:02x}{g:02x}{b:02x}")).unwrap();
-            let new = tint.color(DEFAULT);
+            let new = tint.color(BLUE);
             assert!(is_near(new, accent), "{accent:?} {new:?}");
         }
     }
@@ -125,9 +142,9 @@ mod tests {
     fn all_colors_get_the_hue_but_stay_apart() {
         let tint = Tint::new("#ec4899").unwrap();
         // The yellow of a folder, and an arrow on it
-        let (folder, arrow) = (tint.color([255, 222, 90]), tint.color(DEFAULT));
+        let (folder, arrow) = (tint.color([255, 222, 90]), tint.color(BLUE));
         assert!(folder[0] > folder[1] && folder[2] > folder[1], "{folder:?}");
-        assert!(folder[1] > arrow[1] + 60, "{folder:?} {arrow:?}");
+        assert!(folder[1] > arrow[1] + 50, "{folder:?} {arrow:?}");
         // Gray, black and white have no hue, and what can't be seen stays.
         assert!(is_near(tint.color([255; 3]), [255; 3]));
         assert!(is_near(tint.color([0; 3]), [0; 3]));
@@ -137,8 +154,8 @@ mod tests {
     }
 
     #[test]
-    fn the_usual_accent_and_nonsense_do_nothing() {
-        for accent in ["#3b82f6", "#3B82F6", "blue", "", "#12", "#ééé"] {
+    fn what_is_no_color_does_nothing() {
+        for accent in ["multicolor", "blue", "", "#12", "#ééé"] {
             assert_eq!(Tint::new(accent), None, "{accent}");
         }
     }

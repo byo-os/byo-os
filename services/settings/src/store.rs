@@ -10,7 +10,7 @@ use toml_edit::{Array, DocumentMut, Item, Value};
 /// What counts if nobody, not even whoever made the system, has said anything else
 const BUILT_IN: [(&str, &str, &str); 5] = [
     ("appearance", "color-scheme", "dark"),
-    ("appearance", "accent", "#3b82f6"),
+    ("appearance", "accent", "multicolor"),
     ("appearance", "text-scale", "1"),
     ("appearance", "icon-theme", "Nudge"),
     ("keys", "style", "mac"),

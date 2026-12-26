@@ -27,6 +27,7 @@ pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
             let applies = match variant {
                 "dark" => !theme.is_light,
                 "light" => theme.is_light,
+                "multicolor" => theme.is_multicolor,
                 "contrast-more" => theme.has_contrast,
                 "motion-reduce" => theme.has_reduced_motion,
                 "motion-safe" => !theme.has_reduced_motion,

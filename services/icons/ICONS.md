@@ -12,7 +12,7 @@ there are, read files or keep pictures. It is an ordinary client that claims `ic
 | `name` | names of icons, the best first. The first one that there is counts |
 | `size` | in px, 16 if it isn't there. It takes up as much space even without a picture |
 | `class` | for the view around it, such as `opacity-50` |
-| `accent` | in the accent color, if people have chosen another than the usual one, as in toolbars |
+| `accent` | in the accent color, if people have chosen one, as in toolbars |
 | `hidden` | |
 
 ## Names
@@ -45,6 +45,5 @@ that nobody shows any more stay there for later. If someone chooses another them
 [`appearance`](../DESKTOP.md)), all are drawn again.
 
 With `accent`, all colors get the hue of the accent color (`tint.rs`). How light they look stays, so icons have as much
-depth as before, and a folder is still lighter than the arrow on it. A gray accent makes them gray. The usual accent is
-the blue of the symbols, so with that they stay as they are. If someone chooses another one, only these icons are drawn
-again.
+depth as before, and a folder is still lighter than the arrow on it. A gray accent makes them gray. If the accent
+is `multicolor`, they keep their own colors. If someone chooses another one, only these icons are drawn again.

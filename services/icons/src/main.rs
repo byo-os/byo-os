@@ -54,7 +54,7 @@ struct Icons {
     known: HashMap<Key, Known>,
     /// The icons of apps, by the names of their objects
     apps: HashMap<String, String>,
-    /// What the accent color changes, if it isn't the usual one
+    /// What the accent color changes, if there is one
     tint: Option<Tint>,
     /// By the ID of the object of the app
     shown: HashMap<String, Shown>,

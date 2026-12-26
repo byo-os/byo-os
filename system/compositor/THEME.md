@@ -84,6 +84,7 @@ A class can have what it depends on in front of it, or several of these:
 | | Counts |
 |---|---|
 | `dark:`, `light:` | with that `color-scheme` |
+| `multicolor:` | without an accent color that someone has chosen |
 | `contrast-more:` | with `contrast=high` |
 | `motion-reduce:`, `motion-safe:` | with and without `reduced-motion` |
 

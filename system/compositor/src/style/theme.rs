@@ -15,6 +15,8 @@ use crate::props::view::ViewProps;
 pub struct Theme {
     pub is_light: bool,
     accent: Color,
+    /// Nobody has chosen an accent color, so what has its own colors keeps them.
+    pub is_multicolor: bool,
     pub has_contrast: bool,
     /// How much larger all text is
     pub text_scale: f32,
@@ -27,6 +29,7 @@ const ACCENT: Color = Color::srgb(0.231, 0.51, 0.965);
 const DEFAULT: Theme = Theme {
     is_light: false,
     accent: ACCENT,
+    is_multicolor: true,
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
@@ -275,6 +278,8 @@ impl From<&AppearanceProps> for Theme {
                 .accent
                 .as_ref()
                 .map_or(ACCENT, |c| c.0.with_alpha(1.0)),
+            // `multicolor` isn't a color.
+            is_multicolor: props.accent.is_none(),
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
@@ -342,5 +347,19 @@ mod tests {
         };
         assert_eq!(on(ACCENT), Color::WHITE);
         assert_ne!(on(Color::srgb(1.0, 0.9, 0.2)), Color::WHITE);
+    }
+
+    #[test]
+    fn without_a_color_it_is_multicolor() {
+        for (accent, is_multicolor) in
+            [("multicolor", true), ("#ec4899", false), ("#3b82f6", false)]
+        {
+            // Something else was chosen before.
+            let mut props = AppearanceProps::from_props(&[Prop::val("accent", "#ff0000")]);
+            props.apply_props(&[Prop::val("accent", accent)]);
+            let theme = Theme::from(&props);
+            assert_eq!(theme.is_multicolor, is_multicolor, "{accent}");
+            assert_eq!(theme.accent == ACCENT, accent == "multicolor", "{accent}");
+        }
     }
 }

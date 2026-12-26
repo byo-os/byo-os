@@ -97,10 +97,10 @@ fn icons_with_the_accent_color_change_with_it() {
         &mut icons,
         "?expand 0 a:x kind=icon name=mime:text/plain accent size=8 \
          ?expand 1 a:y kind=icon name=mime:text/plain size=8 \
-         +appearance settings:look accent='#3b82f6'",
+         +appearance settings:look accent=multicolor",
     );
     let first = written();
-    assert!(!first.contains("-view"), "it is the usual one: {first}");
+    assert!(!first.contains("-view"), "they stay as they are: {first}");
     say(&mut icons, "@appearance settings:look accent='#ec4899'");
     let pink = written();
     assert!(pink.contains("-view i1-in") && pink.contains("a=d,d=I,i=1,"));

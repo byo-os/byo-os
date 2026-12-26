@@ -163,7 +163,7 @@ theirs in the window, too.
 | Prop             | Meaning                                                |
 |------------------|--------------------------------------------------------|
 | `color-scheme`   | `dark` or `light`. It is dark if nobody says otherwise |
-| `accent`         | A color for what is selected, as `#rrggbb`             |
+| `accent`         | A color for what is selected, as `#rrggbb`. With `multicolor` that is blue, and icons and so on have their own colors |
 | `contrast`       | `high`, for those who need it                          |
 | `reduced-motion` | A flag: nothing should move unless it has to           |
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |

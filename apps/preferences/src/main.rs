@@ -11,7 +11,9 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
 /// Close to those of others, so that apps that only know a few find the right one
-const ACCENTS: [(&str, &str); 8] = [
+/// The first isn't a color: things keep their own.
+const ACCENTS: [(&str, &str); 9] = [
+    ("multicolor", "Multicolor"),
     ("#3b82f6", "Blue"),
     ("#8b5cf6", "Purple"),
     ("#ec4899", "Pink"),
@@ -24,6 +26,27 @@ const ACCENTS: [(&str, &str); 8] = [
 
 /// How large text can be
 const SCALES: (f64, f64) = (0.8, 1.6);
+
+/// A circle with a quarter in each of several colors
+fn multicolor(id: &str, page: &mut Page) {
+    // A corner can't be rounder than half of a view, so each is a whole circle that is cut.
+    const QUARTERS: [(&str, &str); 4] = [
+        ("left-0 top-0", "bg-pink-500"),
+        ("right-0 top-0", "bg-yellow-400"),
+        ("left-0 bottom-0", "bg-blue-500"),
+        ("right-0 bottom-0", "bg-green-500"),
+    ];
+    page.view(id, "relative w-full h-full pointer-events-none", |page| {
+        for (i, (place, color)) in QUARTERS.into_iter().enumerate() {
+            let class = format!("absolute w-2 h-2 overflow-clip pointer-events-none {place}");
+            page.view(&format!("{id}{i}"), &class, |page| {
+                let class =
+                    format!("absolute w-4 h-4 rounded-full pointer-events-none {place} {color}");
+                page.view(&format!("{id}{i}-c"), &class, |_| {});
+            });
+        }
+    });
+}
 
 const APP: &str = "org.byo.Preferences";
 
@@ -239,6 +262,9 @@ impl App {
                             let class = format!("w-6 h-6 p-[2px] rounded-full border-2 {ring}");
                             page.press(&format!("accent-{i}"), &class, |page| {
                                 let id = format!("accent-{i}-c");
+                                if *color == "multicolor" {
+                                    return multicolor(&id, page);
+                                }
                                 let props = [
                                     val("class", "w-full h-full rounded-full"),
                                     val("background-color", *color),
@@ -544,9 +570,10 @@ mod tests {
             out.contains("+checkbox reduced-motion checked=true"),
             "{out}"
         );
-        let (out, _) = send("!click 0 scheme-light !click 1 accent-0");
+        let (out, _) = send("!click 0 scheme-light !click 1 accent-1 !click 2 accent-0");
         assert!(out.contains(".set s:look color-scheme=light"), "{out}");
         assert!(out.contains(".set s:look accent=\"#3b82f6\""), "{out}");
+        assert!(out.contains(".set s:look accent=multicolor"), "{out}");
         let (out, _) = send("!change 0 reduced-motion checked=false !change 1 key-style value=pc");
         assert!(out.contains(".set s:look ~reduced-motion"), "{out}");
         assert!(out.contains(".set s:keys style=pc"), "{out}");
