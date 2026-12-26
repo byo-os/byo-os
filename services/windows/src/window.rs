@@ -140,6 +140,8 @@ pub struct Window {
     /// The start of the IDs of all parts of its frame.
     pub prefix: String,
     pub title: String,
+    /// The file that is shown in it, or nothing
+    pub path: String,
     pub app: String,
     /// The process that it belongs to, if the orchestrator doesn't know it
     pub pid: Option<u32>,
@@ -206,6 +208,7 @@ impl Window {
         Self {
             prefix: id_prefix(id),
             title: String::new(),
+            path: String::new(),
             app: String::new(),
             pid: None,
             icon: None,
@@ -293,6 +296,7 @@ impl Window {
     /// Returns whether the app wants it to be somewhere else.
     pub fn set_props(&mut self, id: &str, props: &[Prop]) -> bool {
         self.title = prop(props, "title").unwrap_or_default().to_owned();
+        self.path = prop(props, "path").unwrap_or_default().to_owned();
         self.app = prop(props, "app-id").unwrap_or_default().to_owned();
         self.pid = prop(props, "pid").and_then(|p| p.parse().ok());
         self.icon = prop(props, "icon").map(str::to_owned);
@@ -649,6 +653,20 @@ impl Window {
             let title_id = part("title");
             // It isn't below the buttons if there is little space.
             let clip = part("clip");
+            if !self.path.is_empty() {
+                let props = [
+                    Prop::val("class", "shrink-0 mr-1.5"),
+                    Prop::val("events", "pointerdown,pointermove,pointerup"),
+                ];
+                em.upsert_with("view", &part("proxy"), &props, |em| {
+                    let icon = [
+                        Prop::val("path", self.path.clone()),
+                        Prop::val("size", "18"),
+                        Prop::val("class", "pointer-events-none"),
+                    ];
+                    em.upsert("file-icon", &part("file"), &icon)
+                })?;
+            }
             byo_write!(em, +view {clip} class="min-w-0 overflow-hidden pointer-events-none" {
                 +text {title_id} content={title} class={class}
             })?;

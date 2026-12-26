@@ -15,6 +15,7 @@ other object:
 | Prop                        | Meaning                                                    |
 |-----------------------------|------------------------------------------------------------|
 | `title`                     |                                                            |
+| `path`                      | The file that it shows. Its icon is next to the title, and can be dragged to a folder or another app |
 | `width`, `height`           | Size of the content, without the frame                     |
 | `min-width`, `min-height`, `max-width`, `max-height` | Limits for resizing               |
 | `fixed`                     | It can't be resized                                        |

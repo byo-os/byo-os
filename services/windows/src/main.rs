@@ -4,6 +4,7 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod controls;
+mod proxy;
 mod window;
 
 use std::collections::HashMap;
@@ -121,6 +122,7 @@ struct Daemon {
     /// Of `byo-apps`, and how often it was asked to end one
     opener: Option<String>,
     quits: u64,
+    proxies: proxy::Proxies,
 }
 
 impl Handler for Daemon {
@@ -165,6 +167,7 @@ impl Daemon {
             dock: None,
             opener: None,
             quits: 0,
+            proxies: proxy::Proxies::default(),
         }
     }
 
@@ -225,6 +228,9 @@ impl Daemon {
                     return self.expand(seq, target, &props);
                 }
                 let kind = kind.as_str();
+                if let Some(answer) = self.give_file(target, &props).filter(|_| kind == "paste") {
+                    return Emitter::new(&mut self.out).frame(|em| em.response(kind, seq, &answer));
+                }
                 Emitter::new(&mut self.out)
                     .frame(|em| byo_write!(em, .{kind} {seq} error=unhandled))
             }
@@ -254,6 +260,9 @@ impl Daemon {
                 ..
             } => {
                 let id = target.to_string();
+                if kind.as_str() == "dropped" {
+                    return self.end_file(&id, true);
+                }
                 match self.windows.contains_key(&id) {
                     true => self.message(kind.as_str(), &id, &props),
                     false => Ok(()),
@@ -1056,6 +1065,9 @@ impl Daemon {
             })?;
             return Ok(true);
         }
+        if let Some(handled) = self.drag_event(kind, part, props) {
+            return handled;
+        }
         let Some((prefix, part)) = part.split_once("-").and_then(|_| self.split(part)) else {
             return Ok(false);
         };
@@ -1090,6 +1102,9 @@ impl Daemon {
             if part == "root" {
                 return Ok(!is_ours);
             }
+        }
+        if part == "proxy" {
+            return self.proxy_event(kind, &id, props);
         }
         if let Some(handled) = self.control_event(kind, &id, &part, props)? {
             return Ok(handled);

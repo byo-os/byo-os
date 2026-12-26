@@ -513,3 +513,29 @@ fn all_parts_of_a_window_have_their_own_id() {
         assert!(twice.is_empty(), "{twice:?}");
     }
 }
+
+#[test]
+fn files_in_the_title_bar() {
+    let mut t = Test::new();
+    let out = t.open(
+        "a",
+        "width=400 height=300 x=100 y=100 path=\"/tmp/a b.txt\"",
+    );
+    has(&out, "+file-icon app_-a-file path=\"/tmp/a b.txt\"");
+    t.pointer("pointerdown", "app_-a-proxy", 200, 80);
+    let moved = |t: &mut Test, x: i32| {
+        t.send(&format!(
+            "!pointermove 0 app_-a-proxy client-x={x} client-y=80 buttons=1 seat=c:s"
+        ))
+    };
+    assert!(!moved(&mut t, 202).contains("+drag"));
+    has(&moved(&mut t, 210), "+drag file1 types=");
+    assert!(!moved(&mut t, 220).contains("+drag"));
+    let out = t.send("?paste 0 windows:file1 type=text/uri-list");
+    has(&out, "text=\"file:///tmp/a%20b.txt");
+    has(
+        &t.send("!dragend 0 windows:file1 action=copy"),
+        "handled=true",
+    );
+    has(&t.send(".dropped windows:file1 action=copy"), "-drag file1");
+}
