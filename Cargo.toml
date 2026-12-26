@@ -57,14 +57,19 @@ tracing-subscriber = "0.3"
 indexmap = "2"
 bytes = "1"
 
+# The desktop is hardly usable without this. It makes the first build slower, but not later ones,
+# as what we depend on rarely changes.
+[profile.dev]
+opt-level = 1
+debug = "line-tables-only"
+
+# What a debugger needs to know about them is most of what is in `target` otherwise.
+[profile.dev.package."*"]
+opt-level = 3
+debug = false
+
 # It asserts what clients have to do right.
 [profile.dev.package.smithay]
 debug-assertions = false
 overflow-checks = false
 
-# Opening files with passwords takes a while on purpose, but not that long.
-[profile.dev.package.argon2]
-opt-level = 3
-
-[profile.dev.package.blake2]
-opt-level = 3
