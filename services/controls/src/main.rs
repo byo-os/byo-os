@@ -5,6 +5,8 @@
 //! for hover/press visual states and synthesizes semantic events
 //! (`press`, `change`, `input`) for apps.
 
+mod bars;
+mod customize;
 mod expand;
 mod forms;
 mod list;
@@ -23,6 +25,7 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use tracing::info;
 
+use crate::bars::Bars;
 use crate::expand::{
     expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider,
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
@@ -47,6 +50,7 @@ struct StdinHandler {
     lists: Lists,
     selects: Selects,
     forms: Forms,
+    bars: Bars,
     stdout: Box<dyn Write>,
 }
 
@@ -82,6 +86,7 @@ impl StdinHandler {
             lists: Lists::default(),
             selects: Selects::default(),
             forms: Forms::default(),
+            bars: Bars::default(),
             stdout: Box::new(stdout),
         }
     }
@@ -95,6 +100,11 @@ impl StdinHandler {
                 props,
             } => {
                 self.handle_expand(seq, &targets, &props)?;
+            }
+            Command::Request { kind, seq, .. } => {
+                let error = [Prop::val("error", "unhandled")];
+                Emitter::new(&mut self.stdout)
+                    .frame(|em| em.response(kind.as_str(), seq, &error))?;
             }
             // Whether this still runs.
             Command::Event { kind, seq, .. } if kind.as_str() == "ping" => {
@@ -125,8 +135,18 @@ impl StdinHandler {
                 self.lists
                     .message(&mut self.stdout, kind.as_str(), &target, &props)?;
             }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "customize" => {
+                self.bars
+                    .customize(&mut self.stdout, &mut self.daemon, &target, &props)?;
+            }
             Command::Destroy { id, .. } => {
-                if !self.selects.destroy(&mut self.stdout, &id)?
+                if !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
+                    && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
                 {
                     self.handle_destroy(&id);
@@ -165,6 +185,15 @@ impl StdinHandler {
                 .forms
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
+        if prop_map.get("kind").is_some_and(|k| Bars::is_ours(k)) {
+            return self.bars.expand(
+                &mut self.stdout,
+                &mut self.daemon,
+                seq,
+                &source_qid,
+                prop_map,
+            );
+        }
         let control_kind = match prop_map.get("kind").map(|s| s.as_str()) {
             Some("button") => ControlKind::Button,
             Some("button-group") => ControlKind::ButtonGroup,
@@ -185,6 +214,17 @@ impl StdinHandler {
             && group.kind() == ControlKind::ButtonGroup
         {
             toolbar::put_into(&mut prop_map, group);
+            self.bars.join_group(&source_qid, &group.source_qid);
+        }
+        let name = match control_kind {
+            ControlKind::Button => "button",
+            ControlKind::ButtonGroup => "button-group",
+            _ => "",
+        };
+        if !name.is_empty()
+            && let Some(place) = self.bars.join(&source_qid, name, &prop_map)
+        {
+            toolbar::put_at(&mut prop_map, place);
         }
 
         // Update existing state or create new.
@@ -218,7 +258,8 @@ impl StdinHandler {
         })?;
 
         info!("expanded {control_kind:?} {source_qid}");
-        Ok(())
+        self.bars
+            .arrange_around(&mut self.stdout, &mut self.daemon, &source_qid)
     }
 
     fn handle_event(
@@ -242,6 +283,21 @@ impl StdinHandler {
             return Emitter::new(&mut self.stdout).frame(|em| {
                 byo_write!(em, !ack {name} {seq} handled={handled}
                     if captures { capture="true" })
+            });
+        }
+
+        // One in a toolbar can have an ID that begins like that of a part of it.
+        let is_control = self.daemon.resolve(id).is_some();
+        if let Some(owner) = self.bars.owner_of(id).filter(|_| !is_control) {
+            let name = kind.as_str();
+            let answer =
+                self.bars
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            let handled = answer.handled.to_string();
+            return Emitter::new(&mut self.stdout).frame(|em| {
+                byo_write!(em, !ack {name} {seq} handled={handled}
+                    if answer.captures { capture="true" }
+                    if let Some(action) = answer.action { action={action} })
             });
         }
 
@@ -298,6 +354,11 @@ impl StdinHandler {
         let ack_kind = kind.as_str();
 
         let expansion_id = id.to_owned();
+
+        if *kind == EventKind::Resize && id.ends_with("-root") {
+            self.bars
+                .measure(&mut self.stdout, &mut self.daemon, &source_qid, props)?;
+        }
 
         match kind {
             EventKind::PointerEnter => {
@@ -749,6 +810,12 @@ impl StdinHandler {
             ControlKind::Button if self.forms.owner_of(source_qid).is_some() => {
                 let owner = self.forms.owner_of(source_qid).unwrap_or_default();
                 self.forms
+                    .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
+            ControlKind::Button if self.bars.owner_of(source_qid).is_some() => {
+                let owner = self.bars.owner_of(source_qid).unwrap_or_default();
+                self.bars
                     .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
@@ -1515,7 +1582,8 @@ fn main() {
                 #claim button, button-group, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item, select
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar
-                #claim navigation-view
+                #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
+                #handle toolbar?customize
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
                 #handle grid-view?select, grid-view?reveal, grid-view?focus
@@ -2001,5 +2069,113 @@ mod tests {
         assert!(plain.contains("rounded-control"), "{plain}");
         let alone = t.send("?expand 5 app:up kind=button variant=bubble icon='fd:go-up'");
         assert!(alone.contains("w-8") && !alone.contains("-line"), "{alone}");
+    }
+
+    const BAR: &str = "?expand 0 app:bar kind=toolbar name=org.a window=w
+        ?expand 1 app:title kind=toolbar-item in=app:bar label=Title flexible always
+        ?expand 2 app:gap kind=toolbar-space in=app:bar
+        ?expand 3 app:past kind=button-group in=app:bar label=Go
+        ?expand 4 app:back kind=button in=app:past label=Back
+        ?expand 5 app:on kind=button in=app:past label=On disabled
+        ?expand 6 app:new kind=button in=app:bar label=New icon=x
+        ?expand 7 app:print kind=button in=app:bar label=Print hidden";
+
+    /// Things are where people want them, without the app knowing about it.
+    #[test]
+    fn toolbar() {
+        let mut t = Test::new();
+        let out = t.send(BAR);
+        assert!(
+            out.contains("+setting bars_-set-0 domain=toolbars key=org.a"),
+            "{out}"
+        );
+        // It is in the toolbar, so it is a bubble, and not there unless someone wants it.
+        let print = &out[out.find("+view app_-print-root").unwrap()..];
+        assert!(print.contains("hidden\""), "{out}");
+        let out = t.send("!change 0 bars_-set-0 value=\"new\\nspace\\ntitle\\n-past\"");
+        for part in [
+            "@view app_-new-root order=1 ",
+            "@view app_-title-root ",
+            "order=3",
+            "+view app_-bar-ex0 ",
+            "@view app_-gap-root class=hidden",
+        ] {
+            assert!(out.contains(part), "{part}: {out}");
+        }
+        let past = &out[out.find("@view app_-past-root ~order").unwrap()..];
+        assert!(past.contains("hidden\""), "{out}");
+        // Another version of the app has something new, that nobody has decided about.
+        let out = t.send("?expand 8 app:zoom kind=button in=app:bar label=Zoom");
+        assert!(out.contains("@view app_-zoom-root order=2 "), "{out}");
+    }
+
+    #[test]
+    fn narrow_toolbar() {
+        let mut t = Test::new();
+        t.send(BAR);
+        t.send("!resize 0 app_-past-root width=80 !resize 1 app_-new-root width=60");
+        // 48 + 16 + 80 + 60, and three times 8 between them
+        let out = t.send("!resize 2 app_-bar-row width=228");
+        assert!(!out.contains("app_-bar-more"), "{out}");
+        let out = t.send("!resize 3 app_-bar-row width=227");
+        assert!(out.contains("+button app_-bar-more"), "{out}");
+        assert!(out.contains("@view app_-new-root ~order"), "{out}");
+        assert!(!out.contains("@view app_-past-root"), "{out}");
+        t.send("?expand 9 controls:app_-bar-more kind=button variant=bubble");
+        let out = t.send("!click 0 controls_-app_-bar-more-root seat=c:s");
+        assert!(
+            out.contains("+menu-item app_-bar-do-new label=New"),
+            "{out}"
+        );
+        let out = t.send("!activate 0 app_-bar-do-new seat=c:s");
+        assert!(out.contains("app:new seat=c:s"), "{out}");
+        // The row is smaller with the button in it, but that isn't less space.
+        let out = t.send("!resize 4 app_-bar-row width=188");
+        assert!(out.contains("-view app_-bar-end"), "{out}");
+    }
+
+    #[test]
+    fn customize_toolbar() {
+        let mut t = Test::new();
+        t.send(BAR);
+        let out = t.send(".customize app:bar seat=c:s");
+        assert!(out.contains("parent=app:w"), "{out}");
+        assert!(out.contains("+view bars_-in0-title"), "{out}");
+        assert!(out.contains("+view bars_-out0-print"), "{out}");
+        // From below to the first place
+        t.send("!pointerdown 0 bars_-out0-print button=0 client-x=10 client-y=200 x=5 y=5");
+        let out = t.send("!pointermove 0 bars_-out0-print client-x=30 client-y=150 x=25 y=5");
+        assert!(out.contains("+drag bars_-drag "), "{out}");
+        let over = "x=2 types=application/x-byo-toolbar-item drag=controls:bars_-drag";
+        let out = t.send(&format!("!dragover 0 bars_-in0-title {over}"));
+        assert!(out.contains("handled=true action=move"), "{out}");
+        assert!(out.contains("@view app_-print-root order=1 "), "{out}");
+        assert!(!out.contains(".set"), "{out}");
+        let out = t.send("!drop 0 bars_-in0-print");
+        assert!(
+            out.contains(".set bars_-set-0 value=\"print\\ntitle\\nspace\\npast\\nnew\" type=list"),
+            "{out}"
+        );
+        assert!(out.contains("-drag bars_-drag"), "{out}");
+        // The title has to stay.
+        t.send("!pointerdown 1 bars_-in0-title button=0 client-x=10 client-y=20");
+        t.send("!pointermove 1 bars_-in0-title client-x=10 client-y=50");
+        let out = t.send(&format!("!dragover 1 bars_-outside {over}"));
+        assert!(out.contains("handled=false"), "{out}");
+        let out = t.send("!dragend 0 bars_-drag");
+        assert!(out.contains("-drag bars_-drag"), "{out}");
+        // Keys do the same.
+        let out = t.send("!keydown 0 bars_-in0-print key=ArrowRight seat=c:s");
+        assert!(out.contains("value=\"title\\nprint\\n"), "{out}");
+        assert!(out.contains(".focus bars_-in0-print seat=c:s"), "{out}");
+        let out = t.send("!keydown 1 bars_-in0-print key=Enter");
+        assert!(
+            out.contains(".unset bars_-set-0"),
+            "as it was at first: {out}"
+        );
+        // Its own events don't come back to it.
+        t.send("?expand 9 controls:bars_-done kind=button label=Done");
+        let out = t.send("!click 0 controls_-bars_-done-root seat=c:s");
+        assert!(out.contains("-app-window bars_-window"), "{out}");
     }
 }

@@ -223,7 +223,7 @@ passthrough routing.
 A claim means the daemon receives:
 - All `?expand` requests when any app creates/updates that type
 - All input events targeted at objects of that type
-- Excludes events originating from the daemon itself
+- Also for those that the daemon itself makes, such as a button in a window of its own
 
 **Observe** is plural — multiple processes can observe the same type.
 Observers receive the final expanded output. Use cases:
@@ -681,8 +681,9 @@ The compositor makes them dark or light, as the `appearance` object says. See
 ### Relief
 
 Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are
-bubbles, with `bubble`. For toolbars there is `button-group`, see
-[`services/controls/BUTTONS.md`](services/controls/BUTTONS.md). Views can also be raised and lit like our icons, with `relief`, but nothing is now. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
+bubbles, with `bubble`. A `toolbar` has buttons, groups of them and other things, which people can change without the
+app knowing about it, see [`services/controls/TOOLBARS.md`](services/controls/TOOLBARS.md) and
+[`BUTTONS.md`](services/controls/BUTTONS.md). Views can also be raised and lit like our icons, with `relief`, but nothing is now. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
 
 ### Layers
 

@@ -6,11 +6,17 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
-use crate::state::ControlState;
+use crate::bars::Place;
+use crate::state::{ControlKind, ControlState};
 
 /// What a button in a group knows about that. An app can't use names like these.
 const GROUP_SIZE: &str = "group:size";
 const GROUP_LINES: &str = "group:separators";
+
+/// Where something is in a toolbar
+const ORDER: &str = "bar:order";
+const HIDDEN: &str = "bar:hidden";
+const IN_BAR: &str = "bar:in";
 
 fn is_set(props: &HashMap<String, String>, name: &str) -> bool {
     props.get(name).is_some_and(|v| v != "false")
@@ -33,10 +39,46 @@ pub fn put_into(props: &mut HashMap<String, String>, group: &ControlState) {
     }
 }
 
+/// Tell something about its place in a toolbar.
+pub fn put_at(props: &mut HashMap<String, String>, place: Place) {
+    props.insert(IN_BAR.to_owned(), String::new());
+    props.remove(ORDER);
+    props.remove(HIDDEN);
+    if let Some(order) = place.order {
+        props.insert(ORDER.to_owned(), order.to_string());
+    }
+    if place.is_hidden {
+        props.insert(HIDDEN.to_owned(), String::new());
+    }
+}
+
+/// Its place has changed.
+pub fn patch_place<W: Write>(
+    em: &mut Emitter<W>,
+    state: &ControlState,
+    place: Place,
+) -> io::Result<()> {
+    let class = match state.kind() {
+        ControlKind::ButtonGroup => group_class(state),
+        _ => root_class(state),
+    };
+    let mut props = place.props();
+    props.push(Prop::val("class", class));
+    em.patch("view", &part(state, "root"), &props)
+}
+
+/// Those of the root of something that may be in a toolbar
+fn place_props(props: &HashMap<String, String>) -> Option<Prop> {
+    let order = props.get(ORDER)?;
+    Some(Prop::val("order", order.clone()))
+}
+
 /// Whether a button looks as they do here
 pub fn is_ours(button: &ControlState) -> bool {
     let props = &button.props;
-    props.contains_key(GROUP_SIZE) || props.get("variant").is_some_and(|v| v == "bubble")
+    props.contains_key(GROUP_SIZE)
+        || props.contains_key(IN_BAR)
+        || props.get("variant").is_some_and(|v| v == "bubble")
 }
 
 pub fn expand_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::Result<()> {
@@ -50,7 +92,7 @@ pub fn patch_group<W: Write>(em: &mut Emitter<W>, group: &ControlState) -> io::R
     em.patch("view", &part(group, "root"), &group_props(group))
 }
 
-fn group_props(group: &ControlState) -> [Prop; 1] {
+fn group_class(group: &ControlState) -> String {
     let class = group.props.get("class").map_or("", String::as_str);
     // The line of the first button is cut off, as it is to the left of it.
     let look = look(group.disabled);
@@ -60,8 +102,24 @@ fn group_props(group: &ControlState) -> [Prop; 1] {
         (_, true) => "bg-control/50",
         _ => "bg-hover",
     };
-    let class = format!("flex-row h-8 shrink-0 rounded-full overflow-clip {back} {look} {class}");
-    [Prop::val("class", class)]
+    let shown = hidden(group);
+    format!("flex-row h-8 shrink-0 rounded-full overflow-clip {back} {look} {class} {shown}")
+}
+
+fn hidden(state: &ControlState) -> &'static str {
+    match state.props.contains_key(HIDDEN) {
+        true => "hidden",
+        false => "",
+    }
+}
+
+fn group_props(group: &ControlState) -> Vec<Prop> {
+    let mut props = vec![Prop::val("class", group_class(group))];
+    if group.props.contains_key(IN_BAR) {
+        props.push(Prop::val("events", "resize"));
+    }
+    props.extend(place_props(&group.props));
+    props
 }
 
 fn part(state: &ControlState, name: &str) -> String {
@@ -83,7 +141,8 @@ pub fn root_class(button: &ControlState) -> String {
         false => "",
     };
     format!(
-        "relative flex-row h-8 shrink-0 items-center justify-center rounded-full {width} {back} {look}"
+        "relative flex-row h-8 shrink-0 items-center justify-center rounded-full {width} {back} {look} {}",
+        hidden(button)
     )
 }
 
@@ -107,11 +166,20 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
     let props = &button.props;
     let class = |class: String| Prop::val("class", class);
     let mut root = vec![class(root_class(button))];
+    let resizes = if props.contains_key(IN_BAR) {
+        ",resize"
+    } else {
+        ""
+    };
+    root.extend(place_props(props));
+    if button.disabled && !resizes.is_empty() {
+        root.push(Prop::val("events", "resize"));
+    }
     if !button.disabled {
         root.extend([
             Prop::val(
                 "events",
-                "pointerdown,pointerup,pointerenter,pointerleave,click",
+                format!("pointerdown,pointerup,pointerenter,pointerleave,click{resizes}"),
             ),
             Prop::val("pointer-events", "auto"),
         ]);

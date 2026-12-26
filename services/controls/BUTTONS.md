@@ -16,6 +16,8 @@ It sends `!press`, with the `seat` that did it.
 
 ## In toolbars
 
+In a [`toolbar`](TOOLBARS.md), buttons are bubbles by themselves.
+
 With `variant=bubble`, a button is a [bubble](../../system/compositor/RELIEF.md#bubbles), as in the toolbar of Files. If it
 is `disabled`, there is only the outline of that. Several that belong together share one in a `button-group`:
 

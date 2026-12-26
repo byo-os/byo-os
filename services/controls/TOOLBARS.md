@@ -1,0 +1,69 @@
+# Toolbars
+
+A `toolbar` has what an app wants to have at hand, and people can change what is in it:
+
+```
++toolbar bar name="org.byo.Agenda" window=w class="w-full h-safe-top-or-12 px-safe-top-or-3" {
+  +toolbar-item title label="Title" flexible always { +text heading content="December 2026" }
+  +button-group steps label="Go" separators {
+    +button back icon="sf:chevron.left fd:go-previous" label="Previous"
+    +button next icon="sf:chevron.right fd:go-next" label="Next"
+  }
+  +toolbar-separator
+  +toolbar-item search label="Search" priority=-1 { +text-field find placeholder="Search" }
+  +toolbar-space flexible
+  +button new icon="sf:plus fd:list-add" label="New event"
+  +button print icon="sf:printer fd:document-print" label="Print" hidden
+}
+```
+
+It is a control like any other: it can be anywhere, at the bottom or in the middle of something, and there can be several.
+Its `class` says how large it is, and what is around it. The one above is at the top of a window with
+`decorations=overlay`, next to the [buttons of the window](../../system/compositor/SAFE_AREAS.md).
+
+| Prop of a `toolbar` | |
+|---|---|
+| `name` | What changes to it are saved as. All with the same name have the same things in them. Without it, nobody can change it |
+| `window` | The window that it is in, for the one to change it |
+| `class` | |
+
+## What is in it
+
+- `button` and `button-group`, as [always](BUTTONS.md). They are bubbles here.
+- `toolbar-item` for anything else.
+- `toolbar-space`, which is 16 px wide, or takes all that is left if it is `flexible`.
+- `toolbar-separator`, a line.
+
+| Prop | Of | Meaning |
+|---|---|---|
+| `label` | all | what it is called where people choose |
+| `icon` | items | how it looks there. Buttons have their own |
+| `name` | all | what it is saved as, if that isn't its ID, such as if that has the number of a window in it |
+| `hidden` | all | not there, unless someone puts it there |
+| `always` | all | nobody can take it out |
+| `flexible` | items, spaces | as wide as there is space |
+| `min-width` | items | for flexible ones, in pixels. It is 48 |
+| `priority` | all | 0. Those with less go first if there isn't enough space |
+
+If there isn't enough space, the last ones go, and there is a button with a menu of theirs. The app doesn't have
+to know: it gets the same `!press`. What isn't a button can't be in the menu.
+
+## Changing it
+
+People do that with the right button of the pointer, or from the menu of the app, which sends:
+
+```
+.customize bar seat=compositor:seat
+```
+
+That opens a window with what is in the toolbar, and what else could be, to drag from one to the other. Arrow keys move
+things there, and Enter puts them in or takes them out.
+
+The app isn't told, and goes on as if everything was as it says. The order and what is hidden are in the
+[settings](../settings/SETTINGS.md), in the domain `toolbars`:
+
+```toml
+"org.byo.Agenda" = ["title", "new", "flexible-space", "steps", "-search"]
+```
+
+Those with a `-` were taken out. What is in neither is new in the app, and goes to where that has it.
