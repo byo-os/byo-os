@@ -23,6 +23,7 @@ one of these things, it leaves it to that one.
 | `org.gtk.Actions`                | `app-actions`              | `src/gtk.rs`                |
 | `org.freedesktop.Application`    | `app-bus`                  | `src/apps.rs`               |
 | `org.mpris.MediaPlayer2.*`       | `media-player`             | `src/players.rs`            |
+| `org.kde.JobViewServerV2`, `com.canonical.Unity.LauncherEntry` | `task` | `src/jobs.rs`  |
 | `org.freedesktop.impl.portal.Settings` | `appearance`, which it observes | `src/settings.rs`  |
 | `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
 

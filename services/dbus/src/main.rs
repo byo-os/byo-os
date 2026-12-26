@@ -4,6 +4,7 @@
 mod apps;
 mod files;
 mod gtk;
+mod jobs;
 mod markup;
 mod menu;
 mod notifications;
@@ -24,6 +25,7 @@ use zbus::fdo::{RequestNameFlags, RequestNameReply};
 
 use byo_kit::out::SharedOut;
 use files::Files;
+use jobs::Jobs;
 use notifications::Notifications;
 use players::Players;
 use settings::Settings;
@@ -105,6 +107,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     let players = Players::new(out.clone());
     let settings = Settings::default();
     let files = Files::new(out.clone());
+    let jobs = Jobs::new(out.clone());
     let windows = Windows::new(out.clone(), connection.clone());
     // Those who show menu bars
     let mut shown_by = Vec::new();
@@ -117,7 +120,8 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     server.at(settings::PATH, settings.clone()).await?;
     server.at(settings::PATH, files.clone()).await?;
     server.at(windows::PATH, windows.clone()).await?;
-    for name in [notifications::NAME, tray::NAME, settings::NAME] {
+    server.at(jobs::PATH, jobs.clone()).await?;
+    for name in [notifications::NAME, tray::NAME, settings::NAME, jobs::NAME] {
         claim(&connection, name).await;
     }
     let watching = players.clone().watch(connection.clone());
@@ -126,6 +130,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
             tracing::warn!("can't look for media players: {e}");
         }
     });
+    tokio::spawn(jobs.clone().watch(connection.clone()));
     out.batch(|em| {
         em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"])?;
         em.upsert("app-bus", apps::ID, &[])
@@ -159,6 +164,10 @@ async fn run(connection: Connection) -> zbus::Result<()> {
                     notifications
                         .event(&connection, &kind, &target, &props)
                         .await;
+                    continue;
+                }
+                if target.starts_with('j') {
+                    jobs.event(&connection, &kind, &target).await;
                     continue;
                 }
                 if target.starts_with('f') {
