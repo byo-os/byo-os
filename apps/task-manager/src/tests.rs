@@ -1,0 +1,318 @@
+use std::sync::mpsc::Receiver;
+
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+
+struct Test {
+    manager: Manager,
+    take: Box<dyn Fn() -> String>,
+    orders: Receiver<Order>,
+    gpus: Receiver<bool>,
+    goes_on: bool,
+}
+
+fn process(pid: u32, parent: u32, name: &str, cpu: f64) -> Process {
+    Process {
+        pid,
+        parent: Some(parent),
+        name: name.into(),
+        user: if pid == 1 { "root" } else { "ana" }.into(),
+        is_own: pid != 1,
+        cpu,
+        weight: cpu,
+        memory: 50_000_000,
+        started: 1000 + u64::from(pid),
+    }
+}
+
+fn sample(processes: Option<Vec<Process>>) -> Sample {
+    Sample {
+        at: Instant::now(),
+        chip: String::new(),
+        cpu: 12.0,
+        cores: vec![12.0],
+        memory: (8_000_000_000, 16_000_000_000),
+        swap: (0, 0),
+        disk: (0, 0),
+        network: (0, 0),
+        uptime: 100,
+        processes,
+    }
+}
+
+const OBJECTS: &str = "+process orchestrator:app-web pid=10 +process orchestrator:controls pid=30
+    +process orchestrator:app-odd pid=40
+    +application apps:web name=Web app-id=org.web running";
+
+impl Test {
+    fn new(tab: Tab) -> Self {
+        let (out, take) = test_out();
+        let (sender, orders) = mpsc::channel();
+        let (gpu_sender, gpus) = mpsc::channel();
+        let mut manager = Manager::new(out, sender, gpu_sender);
+        manager.open(tab);
+        let mut test = Self {
+            manager,
+            take: Box::new(take),
+            orders,
+            gpus,
+            goes_on: true,
+        };
+        test.send(OBJECTS);
+        test
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        self.goes_on &= self.manager.commands(parse(text).unwrap(), Instant::now());
+        (self.take)()
+    }
+
+    fn sample(&mut self, change: impl FnOnce(&mut Vec<Process>)) -> String {
+        let mut processes = vec![
+            process(1, 0, "init", 0.0),
+            process(10, 1, "web", 3.0),
+            process(11, 10, "web-page", 20.0),
+            process(20, 1, "bash", 1.0),
+            process(30, 1, "byo-controls", 0.0),
+            process(40, 1, "odd", 0.0),
+        ];
+        change(&mut processes);
+        self.manager.news(News::Sample(sample(Some(processes))));
+        (self.take)()
+    }
+
+    /// The pids that are told to end
+    fn victims(&self) -> Vec<(u32, bool)> {
+        let orders = self.orders.try_iter();
+        let victims = orders.filter_map(|o| match o {
+            Order::End(victim) => Some((victim.pid, victim.force)),
+            _ => None,
+        });
+        victims.collect()
+    }
+
+    fn names(&self) -> Vec<&str> {
+        self.manager.rows.iter().map(|r| &*r.node.name).collect()
+    }
+
+    fn place(&self, name: &str) -> usize {
+        self.names().iter().position(|n| *n == name).unwrap()
+    }
+}
+
+#[test]
+fn apps() {
+    let mut t = Test::new(Tab::Apps);
+    t.send("!range 0 list1 first=0 last=30");
+    let out = t.sample(|_| ());
+    assert_eq!(t.names(), ["Web", "BYO/OS", "odd"]);
+    assert!(out.contains("count=3"), "{out}");
+    assert!(out.contains("name=\"app:web "), "{out}");
+    assert!(out.contains("content=\"23.0 %\""), "{out}");
+    assert!(
+        out.contains("6 processes  ·  CPU 12 %  ·  Memory 8.0 of 16.0 GB"),
+        "{out}"
+    );
+
+    let out = t.send("!pointerdown 0 list1-t0 button=0");
+    assert_eq!(t.names(), ["Web", "web-page", "web", "BYO/OS", "odd"]);
+    assert!(out.contains("!ack pointerdown 0 handled=true"), "{out}");
+    t.send("!select 0 list1 selected=1 current=1 !keydown 0 body key=ArrowLeft");
+    assert_eq!(t.manager.chosen, [Key::Group("apps:web".into())]);
+    t.send("!keydown 1 body key=ArrowLeft");
+    assert_eq!(t.names(), ["Web", "BYO/OS", "odd"]);
+
+    // It asks first, and `byo-apps` does the rest.
+    let out = t.send("!press 0 do-end");
+    assert!(
+        out.contains("End “Web”?") && !out.contains("?quit"),
+        "{out}"
+    );
+    let out = t.send("!press 1 sheet-yes seat=c:s");
+    assert!(out.contains("?quit 0 apps:web seat=c:s"), "{out}");
+    assert!(out.contains("-app-window sheet"), "{out}");
+    assert!(t.victims().is_empty());
+    t.send(".quit 0 error=not-found");
+    assert_eq!(t.victims(), [(10, false)], "it has to be done here then");
+
+    let at = t.place("odd");
+    t.send(&format!("!select 1 list1 selected={at} !press 2 do-end"));
+    let out = t.send("!keydown 2 sheet-body key=Enter");
+    let end = "?end 0 orchestrator:session process=orchestrator:app-odd";
+    assert!(out.contains(end), "{out}");
+}
+
+#[test]
+fn parts_of_the_system() {
+    let mut t = Test::new(Tab::Apps);
+    t.sample(|_| ());
+    let at = t.place("BYO/OS");
+    let out = t.send(&format!("!select 0 list1 selected={at} !press 0 do-force"));
+    assert!(!out.contains("+app-window"), "not all at once: {out}");
+    t.send(&format!("!open 0 list1 index={at}"));
+    let at = t.place("controls");
+    t.send(&format!("!select 1 list1 selected={at}"));
+    assert!(!t.manager.can_end(false) && t.manager.can_end(true));
+    let out = t.send("!activate 0 menu-force");
+    assert!(out.contains("part of BYO/OS"), "{out}");
+    let out = t.send("!keydown 0 sheet-body key=Enter");
+    assert!(!out.contains("-app-window"), "not by accident: {out}");
+    t.send("!press 1 sheet-yes");
+    assert_eq!(t.victims(), [(30, true)]);
+}
+
+#[test]
+fn processes() {
+    let mut t = Test::new(Tab::Processes);
+    t.send("!range 0 list1 first=0 last=30");
+    t.sample(|_| ());
+    assert_eq!(t.names()[..3], ["web-page", "web", "bash"]);
+    t.send("!select 0 list1 selected=2 current=2");
+    // It stays chosen, wherever it is then.
+    let out = t.sample(|all| all[3].cpu = 90.0);
+    assert_eq!(t.names()[0], "bash");
+    assert!(out.contains("selected=0"), "{out}");
+    let out = t.sample(|all| all[3].cpu = 0.0);
+    let at = t.place("bash");
+    assert!(at == 0 || out.contains(&format!("selected={at}")), "{out}");
+    t.send("!press 0 do-force !press 1 sheet-yes");
+    assert_eq!(t.victims(), [(20, true)]);
+    let out = t.sample(|all| drop(all.remove(3)));
+    assert!(
+        t.manager.chosen.is_empty() && out.contains("count=5"),
+        "{out}"
+    );
+
+    // Not someone else's
+    let at = t.place("init");
+    let out = t.send(&format!("!select 1 list1 selected={at} !press 2 do-end"));
+    assert!(!out.contains("+app-window sheet"), "{out}");
+
+    let out = t.send("!input 0 find value=web");
+    assert_eq!(t.names().len(), 2);
+    assert!(out.contains("count=2"), "{out}");
+    let out = t.send("!input 1 find value=\"\" !press 3 do-tree");
+    assert!(out.contains(".set opt-tree value=true"), "{out}");
+    let depths: Vec<_> = t
+        .manager
+        .rows
+        .iter()
+        .map(|r| (&*r.node.name, r.depth))
+        .collect();
+    assert_eq!(depths[0], ("init", 0));
+    assert!(depths.contains(&("web-page", 2)), "{depths:?}");
+
+    let out = t.send("!sort 0 list1 column=name");
+    assert!(out.contains("sort=name ~descending"), "{out}");
+    assert!(out.contains(".set opt-descending value=false"), "{out}");
+    let out = t.send("!select 2 list1 selected=1 !pointerdown 0 list1-around button=2 client-x=5 client-y=6 seat=c:s");
+    assert!(out.contains("+popup popup x=5 y=6 seat=c:s"), "{out}");
+    assert!(out.contains("+menu-item pop-end label=End…"), "{out}");
+}
+
+#[test]
+fn details() {
+    let mut t = Test::new(Tab::Processes);
+    t.sample(|_| ());
+    t.send("!select 0 list1 selected=0 !open 0 list1 index=0");
+    let asked = t.orders.try_iter().any(|o| matches!(o, Order::Details(11)));
+    assert!(asked);
+    let details = sampler::Details {
+        pid: 11,
+        name: "web-page".into(),
+        parent: Some(10),
+        command: vec!["web-page".into(), "my file".into()],
+        started: 1000,
+        ..Default::default()
+    };
+    t.manager.news(News::Details(Box::new(details)));
+    let out = t.send("");
+    assert!(
+        out.contains("+app-window sheet") && out.contains("web (10)"),
+        "{out}"
+    );
+    assert!(out.contains("web-page 'my file'"), "{out}");
+    let out = t.send("!keydown 0 sheet-body key=Escape");
+    assert!(out.contains("-app-window sheet"), "{out}");
+}
+
+#[test]
+fn only_measured_if_someone_looks() {
+    let mut t = Test::new(Tab::Apps);
+    let watched = |t: &mut Test, text: &str| {
+        t.send(text);
+        let orders = t.orders.try_iter().filter_map(|o| match o {
+            Order::Watch(new) => Some(new),
+            _ => None,
+        });
+        (orders.last(), t.gpus.try_iter().last())
+    };
+    assert_eq!(watched(&mut t, ""), (Some(Some(true)), None));
+    let hidden = watched(&mut t, "!configure 0 w x=1 y=1 minimized");
+    assert_eq!(hidden, (Some(None), None));
+    let shown = watched(&mut t, "!configure 1 w x=1 y=1");
+    assert_eq!(shown, (Some(Some(true)), None));
+    let other = watched(&mut t, "!keydown 0 body key=3 mod-meta");
+    assert_eq!(other, (Some(Some(false)), Some(true)));
+    t.manager.news(News::Sample(sample(None)));
+    let out = t.send("");
+    assert!(out.contains("+view cpu-all-area"), "{out}");
+    let back = watched(&mut t, "!press 0 do-apps");
+    assert_eq!(back, (Some(Some(true)), Some(false)));
+    assert!(t.goes_on);
+    t.send("!close 0 w");
+    assert!(!t.goes_on);
+}
+
+#[test]
+fn tasks() {
+    let mut t = Test::new(Tab::Apps);
+    t.send("+task files:job1 title=\"Copying 3 files\" app-id=org.web done=1 total=4 unit=bytes can=\"pause cancel\"");
+    let out = t.send("!action 0 main name=tasks seat=c:s");
+    assert!(out.contains(".activate w seat=c:s"), "{out}");
+    assert!(
+        out.contains("Copying 3 files") && out.contains("content=Web"),
+        "{out}"
+    );
+    assert!(
+        out.contains("+progress-bar task-1-bar") && out.contains("value=0.2500"),
+        "{out}"
+    );
+    assert!(out.contains("+view rate-1 "), "{out}");
+    let out = t.send("!press 0 hold-1 seat=c:s");
+    assert!(out.contains("!pause 0 files:job1 seat=c:s"), "{out}");
+    let out = t.send("@task files:job1 state=paused");
+    assert!(
+        out.contains("label=Resume") && out.contains("paused"),
+        "{out}"
+    );
+    let out = t.send("!press 1 hold-1 !press 2 cancel-1");
+    assert!(out.contains("!resume 0 files:job1"), "{out}");
+    assert!(out.contains("!cancel 0 files:job1"), "{out}");
+    t.manager.tick();
+    let out = t.send("-task files:job1");
+    assert!(
+        out.contains("Cancelled at ") && out.contains("Nothing takes long"),
+        "{out}"
+    );
+    let out = t.send("!press 3 do-clear");
+    assert!(out.contains("-view past"), "{out}");
+    let out = t.send("!activate 0 main");
+    assert!(out.contains("!ack activate 0 handled=false"), "{out}");
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new(Tab::Apps);
+    let out = t.send("!change 0 opt-widths value=\"name=300 cpu=90\"");
+    assert!(out.contains("+list-view list2 "), "{out}");
+    assert!(out.contains("name=Name 300\\ncpu=CPU 90 right"), "{out}");
+    let out = t.send("!change 0 opt-sort value=memory !change 1 opt-descending value=false");
+    assert!(out.contains("sort=memory"), "{out}");
+    assert_eq!(t.manager.sort, (Sort::Memory, false));
+    let first = |all: &[&str]| first_tab(all.iter().map(|a| (*a).to_owned()));
+    assert_eq!(first(&["--tasks"]), Tab::Tasks);
+    assert_eq!(first(&["tasks"]), Tab::Apps);
+}

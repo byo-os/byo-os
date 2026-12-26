@@ -178,6 +178,19 @@ impl<W: std::io::Write> Panel<W> {
         );
     }
 
+    /// All tasks, in Task Manager
+    pub fn show_tasks(&mut self, seat: Option<&str>) {
+        let apps = self.tree.objects_of_type("application");
+        let app = apps
+            .iter()
+            .find(|a| text(a, "app-id") == "org.byo.TaskManager");
+        if let Some(app) = app.map(|a| a.id.clone()) {
+            let mut props = vec![Prop::val("action", "tasks")];
+            props.extend(seat.map(|s| Prop::val("seat", s.to_owned())));
+            self.ask("launch", &app, &props);
+        }
+    }
+
     /// The window that is there already, or else a new one
     fn show_preferences(&mut self, page: &str, seat: Option<&str>) {
         let apps = self.tree.objects_of_type("application");

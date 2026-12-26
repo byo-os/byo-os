@@ -160,7 +160,8 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         let app = byo_kit::apps::find(apps, o);
         tasks::card(o, app, number(o), pace, look)
     });
-    let cards: Vec<_> = cards.collect();
+    let more = panel.are_tasks_open.then(|| tasks::more(look));
+    let cards: Vec<_> = cards.chain(more).collect();
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
     let shown = notifications.iter().rev().filter(|o| is_shown(o));

@@ -391,6 +391,10 @@ impl<W: Write> Panel<W> {
         if self.system_event(kind, view, prop(props, "key").unwrap_or_default()) {
             return;
         }
+        if kind == "press" && view == "tasks-app" {
+            self.are_tasks_open = false;
+            return self.show_tasks(seat);
+        }
         if kind == "click" && button == "0" {
             match view {
                 "bell" => {

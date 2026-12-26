@@ -197,6 +197,19 @@ pub fn button(tasks: &[&Object], is_open: bool, look: &Look) -> Part {
     }
 }
 
+/// Below all of them: the page of Task Manager that has more about them
+pub fn more(look: &Look) -> Part {
+    let commands = format!(
+        "+view tasks-more class=\"flex flex-col p-1.5 ml-10 rounded-xl shadow-lg pointer-events-auto {}\" {{
+            +button tasks-app label=\"Open Task Manager\" size=sm variant=ghost events=press }}",
+        look.card
+    );
+    Part {
+        keeps: true,
+        ..Part::new("tasks-more", commands)
+    }
+}
+
 /// One of them. Everything in it is always there, so that it can change while someone is about
 /// to press one of the buttons.
 pub fn card(task: &Object, app: Option<&Object>, number: u32, pace: &Pace, look: &Look) -> Part {

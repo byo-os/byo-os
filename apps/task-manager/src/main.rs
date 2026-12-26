@@ -1,0 +1,1036 @@
+//! Shows what runs, how busy the computer is, and what takes long, and ends what someone wants to end.
+//!
+//! What processes do comes from a thread that measures it while there is a window that can be seen. Which
+//! of them are apps comes from the objects of the orchestrator and `byo-apps`, see `groups.rs`.
+
+mod draw;
+mod gpu;
+mod groups;
+mod history;
+mod perf;
+mod plot;
+mod sampler;
+mod table;
+mod tasks;
+mod words;
+
+use std::collections::{HashMap, HashSet};
+use std::io;
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
+
+use byo::tree::ObjectTree;
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, has, number};
+
+use gpu::Gpu;
+use groups::{Group, Kind};
+use perf::Performance;
+use plot::Texts;
+use sampler::{News, Order, Process, Sample, Victim};
+use table::{Key, Row, Sort, View};
+use tasks::Tasks;
+
+const APP: &str = "org.byo.TaskManager";
+
+const OBSERVED: [&str; 5] = ["process", "application", "app", "window-info", "task"];
+
+/// The settings, in the domain `task-manager`
+const OPTIONS: [&str; 4] = ["sort", "descending", "widths", "tree"];
+
+/// How much of the last value stays, for sorting
+const SMOOTH: f64 = 0.5;
+
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Tab {
+    Apps,
+    Processes,
+    Performance,
+    Tasks,
+}
+
+impl Tab {
+    /// With what they are called in actions and arguments, and for people
+    const ALL: [(Self, &'static str, &'static str); 4] = [
+        (Self::Apps, "apps", "Apps"),
+        (Self::Processes, "processes", "Processes"),
+        (Self::Performance, "performance", "Performance"),
+        (Self::Tasks, "tasks", "Tasks"),
+    ];
+
+    fn parse(name: &str) -> Option<Self> {
+        let mut all = Self::ALL.iter();
+        all.find(|(_, n, _)| *n == name).map(|(tab, ..)| *tab)
+    }
+
+    fn name(self) -> &'static str {
+        let mut all = Self::ALL.iter();
+        all.find(|(tab, ..)| *tab == self)
+            .map_or("", |(_, n, _)| *n)
+    }
+
+    /// Whether it has the list
+    fn is_table(self) -> bool {
+        matches!(self, Self::Apps | Self::Processes)
+    }
+}
+
+/// What there is on the page with the list
+struct Table {
+    /// The ID, which is another one for each new list
+    id: String,
+    /// The items that it wants
+    range: (usize, usize),
+    items: Parts,
+    /// What the list has as chosen, and what we have said last
+    selected: String,
+    told: String,
+}
+
+/// What ends something
+#[derive(Debug, Clone, PartialEq)]
+enum Way {
+    /// `byo-apps` knows how.
+    App(String),
+    /// The orchestrator has started it.
+    Program(String),
+    /// The orchestrator starts it again if it crashes. If it was told to end it, it wouldn't.
+    System,
+    Signal,
+}
+
+/// Something that is chosen
+#[derive(Debug, Clone, PartialEq)]
+struct Target {
+    name: String,
+    way: Way,
+    /// The processes, with when they have started
+    pids: Vec<(u32, u64)>,
+    is_own: bool,
+}
+
+/// The dialog that is open
+#[derive(Debug, PartialEq)]
+enum Sheet {
+    Info,
+    End { targets: Vec<Target>, force: bool },
+}
+
+struct Manager {
+    out: SharedOut,
+    orders: Sender<Order>,
+    gpu_orders: Sender<bool>,
+    tree: ObjectTree,
+    is_open: bool,
+    is_minimized: bool,
+    tab: Tab,
+    is_tree: bool,
+    sort: (Sort, bool),
+    widths: String,
+    query: String,
+    processes: Vec<Process>,
+    groups: Vec<Group>,
+    owners: HashMap<u32, usize>,
+    /// What was opened in the list of apps, and closed in the tree of processes
+    turned: [HashSet<Key>; 2],
+    rows: Vec<Row>,
+    /// Where each was
+    places: HashMap<Key, usize>,
+    chosen: Vec<Key>,
+    performance: Performance,
+    tasks: Tasks,
+    /// The page that is drawn
+    shown: Option<Tab>,
+    table: Option<Table>,
+    lists: u64,
+    bar: Parts,
+    menus: Parts,
+    texts: Texts,
+    sheet: Option<Sheet>,
+    /// What the threads were told to do
+    watched: (Option<bool>, bool),
+    next: HashMap<&'static str, u64>,
+    /// What was asked to end what, and by force
+    asked: HashMap<(&'static str, u64), (Target, bool)>,
+}
+
+impl Manager {
+    fn new(out: SharedOut, orders: Sender<Order>, gpu_orders: Sender<bool>) -> Self {
+        out.batch(|em| {
+            em.observe_many(&OBSERVED)?;
+            for name in OPTIONS {
+                let props = [val("domain", "task-manager"), val("key", name)];
+                em.upsert("setting", &format!("opt-{name}"), &props)?;
+            }
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        Self {
+            out,
+            orders,
+            gpu_orders,
+            tree: ObjectTree::new(),
+            is_open: false,
+            is_minimized: false,
+            tab: Tab::Apps,
+            is_tree: false,
+            sort: (Sort::Cpu, true),
+            widths: String::new(),
+            query: String::new(),
+            processes: Vec::new(),
+            groups: Vec::new(),
+            owners: HashMap::new(),
+            turned: Default::default(),
+            rows: Vec::new(),
+            places: HashMap::new(),
+            chosen: Vec::new(),
+            performance: Performance::default(),
+            tasks: Tasks::default(),
+            shown: None,
+            table: None,
+            lists: 0,
+            bar: Parts::default(),
+            menus: Parts::default(),
+            texts: Texts::default(),
+            sheet: None,
+            watched: (None, false),
+            next: HashMap::new(),
+            asked: HashMap::new(),
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn open(&mut self, tab: Tab) {
+        if !self.is_open {
+            self.is_open = true;
+            self.page(draw::window);
+        }
+        self.go(tab);
+    }
+
+    fn go(&mut self, tab: Tab) {
+        if tab != self.tab {
+            self.tab = tab;
+            self.chosen.clear();
+            self.places.clear();
+        }
+        self.arrange();
+        self.watch();
+        self.draw();
+    }
+
+    /// Tell the threads whether anyone wants to know something.
+    fn watch(&mut self) {
+        let is_seen = self.is_open && !self.is_minimized;
+        let new = (
+            is_seen.then(|| self.tab.is_table()),
+            is_seen && self.tab == Tab::Performance,
+        );
+        // If a thread is gone, there is nothing new from it.
+        if new.0 != self.watched.0 {
+            let _ = self.orders.send(Order::Watch(new.0));
+        }
+        if new.1 != self.watched.1 {
+            let _ = self.gpu_orders.send(new.1);
+        }
+        self.watched = new;
+    }
+
+    // -- What there is ------------------------------------------------------------
+
+    fn news(&mut self, news: News) {
+        match news {
+            News::Sample(sample) => self.learn(sample),
+            News::Details(details) => {
+                if self.sheet.is_some() || !self.is_open {
+                    return;
+                }
+                let parent = self
+                    .processes
+                    .iter()
+                    .find(|p| Some(p.pid) == details.parent);
+                let now = SystemTime::now().duration_since(UNIX_EPOCH);
+                let now = now.map_or(0, |d| d.as_secs());
+                let parent = parent.map(|p| p.name.as_str());
+                self.page(|page| draw::info(&details, parent, now, page));
+                self.sheet = Some(Sheet::Info);
+            }
+            News::Failed(victim) => {
+                let title = format!("“{}” could not be ended", victim.name);
+                self.notify(&title, "You may not end it.");
+            }
+        }
+    }
+
+    fn learn(&mut self, mut sample: Sample) {
+        if let Some(mut processes) = sample.processes.take() {
+            let old = self.processes.iter();
+            let old: HashMap<_, _> = old.map(|p| ((p.pid, p.started), p.weight)).collect();
+            for process in &mut processes {
+                if let Some(old) = old.get(&(process.pid, process.started)) {
+                    process.weight = old * SMOOTH + process.cpu * (1.0 - SMOOTH);
+                }
+            }
+            self.processes = processes;
+        }
+        self.performance.learn(sample);
+        self.arrange();
+        self.draw();
+    }
+
+    fn learn_gpus(&mut self, gpus: Vec<Gpu>) {
+        self.performance.learn_gpus(gpus, Instant::now());
+    }
+
+    /// Have the rows of the list as they should be now.
+    fn arrange(&mut self) {
+        if !self.tab.is_table() {
+            return;
+        }
+        self.groups = groups::collect(&self.tree);
+        self.owners = groups::owners(&self.processes, &self.groups);
+        let (processes, groups, owners) = (&self.processes, &self.groups, &self.owners);
+        let nodes = match (self.tab, self.is_tree) {
+            // Even before the first sample, one knows what they are called.
+            (Tab::Apps, _) => table::apps(processes, groups, owners),
+            (_, true) => table::tree(table::list(processes, groups, owners), processes),
+            _ => table::list(processes, groups, owners),
+        };
+        let view = View {
+            sort: self.sort.0,
+            is_down: self.sort.1,
+            query: self.query.trim(),
+            is_open: self.tab == Tab::Processes,
+            turned: &self.turned[usize::from(self.tab == Tab::Processes)],
+            places: &self.places,
+        };
+        self.rows = view.rows(nodes);
+        let keys = self.rows.iter().enumerate();
+        self.places = keys.map(|(i, r)| (r.node.key.clone(), i)).collect();
+        self.chosen.retain(|key| self.places.contains_key(key));
+    }
+
+    fn chosen_rows(&self) -> impl Iterator<Item = &Row> {
+        let places = self.chosen.iter().filter_map(|key| self.places.get(key));
+        places.filter_map(|at| self.rows.get(*at))
+    }
+
+    /// The process to show more about
+    fn chosen_pid(&self) -> Option<u32> {
+        match self.chosen.len() {
+            1 => self.chosen_rows().next()?.node.pid,
+            _ => None,
+        }
+    }
+
+    /// What ending the chosen ones is about. `None` if something can't be ended.
+    fn targets(&self) -> Option<Vec<Target>> {
+        let targets = self.chosen_rows().map(|row| self.target(row));
+        let targets: Vec<Target> = targets.collect::<Option<_>>()?;
+        (!targets.is_empty()).then_some(targets)
+    }
+
+    fn target(&self, row: &Row) -> Option<Target> {
+        let started = |pid: u32| {
+            let process = self.processes.iter().find(|p| p.pid == pid)?;
+            Some((pid, process.started))
+        };
+        let (way, pids) = match &row.node.key {
+            Key::System => return None,
+            Key::Group(id) => {
+                let group = self.groups.iter().find(|g| g.id == *id)?;
+                let way = match group.kind {
+                    Kind::App => Way::App(id.clone()),
+                    Kind::Program => Way::Program(id.clone()),
+                    Kind::System => Way::System,
+                };
+                (way, group.roots.clone())
+            }
+            Key::Process(pid) => {
+                let processes = self.tree.objects_of_type("process");
+                let mut processes = processes.into_iter();
+                let text = pid.to_string();
+                let object = processes.find(|p| byo_kit::objects::text(p, "pid") == text);
+                let way = match object {
+                    Some(object) if groups::is_system(object) => Way::System,
+                    Some(object) => Way::Program(object.id.clone()),
+                    None => Way::Signal,
+                };
+                (way, vec![*pid])
+            }
+        };
+        Some(Target {
+            name: row.node.name.clone(),
+            way,
+            pids: pids.into_iter().filter_map(started).collect(),
+            is_own: row.node.is_own,
+        })
+    }
+
+    /// Whether all that is chosen belongs to whoever uses this, and can be ended like that.
+    fn can_end(&self, force: bool) -> bool {
+        let is_possible = |t: &Target| {
+            let has_process = !t.pids.is_empty() || !matches!(t.way, Way::System | Way::Signal);
+            t.is_own && has_process && (force || t.way != Way::System)
+        };
+        self.targets()
+            .is_some_and(|all| all.iter().all(is_possible))
+    }
+
+    // -- Ending -------------------------------------------------------------------
+
+    fn ask_to_end(&mut self, force: bool) {
+        if self.sheet.is_some() || !self.can_end(force) {
+            return;
+        }
+        let Some(targets) = self.targets() else {
+            return;
+        };
+        let names: Vec<_> = targets.iter().map(|t| t.name.clone()).collect();
+        let has_system = targets.iter().any(|t| t.way == Way::System);
+        self.page(|page| draw::ask(&names, force, has_system, page));
+        self.sheet = Some(Sheet::End { targets, force });
+    }
+
+    fn end(&mut self, target: Target, force: bool, seat: &str) {
+        let mut props = Vec::new();
+        byo_kit::page::flag_if(&mut props, "force", force);
+        let (kind, object) = match &target.way {
+            Way::App(id) => {
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                ("quit", id.clone())
+            }
+            Way::Program(process) => {
+                props.push(val("process", &**process));
+                ("end", "orchestrator:session".to_owned())
+            }
+            Way::System | Way::Signal => return self.signal(&target, force),
+        };
+        let next = self.next.entry(kind).or_default();
+        let seq = *next;
+        *next += 1;
+        self.asked.insert((kind, seq), (target, force));
+        self.out.batch(|em| em.request(kind, seq, &object, &props));
+    }
+
+    fn signal(&self, target: &Target, force: bool) {
+        for (pid, started) in &target.pids {
+            let victim = Victim {
+                pid: *pid,
+                started: *started,
+                name: target.name.clone(),
+                force,
+            };
+            let _ = self.orders.send(Order::End(victim));
+        }
+    }
+
+    /// Whoever was asked to end something says what came of it.
+    fn answer(&mut self, kind: &str, seq: u64, props: &[Prop]) {
+        let kind = match kind {
+            "quit" => "quit",
+            "end" => "end",
+            _ => return,
+        };
+        let Some((target, force)) = self.asked.remove(&(kind, seq)) else {
+            return;
+        };
+        let Some(error) = get(props, "error") else {
+            return;
+        };
+        tracing::warn!("can't end '{}' with ?{kind}: {error}", target.name);
+        match target.pids.is_empty() {
+            true => {
+                let title = format!("“{}” could not be ended", target.name);
+                self.notify(&title, "Nobody knows its process.");
+            }
+            // It may still be ours.
+            false => self.signal(&target, force),
+        }
+    }
+
+    fn notify(&self, title: &str, body: &str) {
+        let props = [
+            val("app", "Task Manager"),
+            val("app-id", APP),
+            val("summary", title),
+            val("body", body),
+        ];
+        self.page(|page| page.put("notification", "note", &props));
+    }
+
+    fn close_sheet(&mut self) {
+        if self.sheet.take().is_some() {
+            self.page(|page| page.remove("app-window", "sheet"));
+            self.focus("");
+        }
+    }
+
+    /// Someone has said yes.
+    fn confirm(&mut self, seat: &str) {
+        let sheet = self.sheet.take();
+        self.page(|page| page.remove("app-window", "sheet"));
+        if let Some(Sheet::End { targets, force }) = sheet {
+            for target in targets {
+                self.end(target, force, seat);
+            }
+        }
+        self.focus(seat);
+    }
+
+    // -- Drawing ------------------------------------------------------------------
+
+    fn draw(&mut self) {
+        if !self.is_open {
+            return;
+        }
+        let mut page = Page::new(());
+        let bar = draw::bar(self);
+        self.bar.update_in("toolbar", "bar-top", bar, &mut page);
+        let menus = draw::menus(self);
+        self.menus.update_in("menu", "bar", menus, &mut page);
+        if self.shown != Some(self.tab) {
+            self.draw_frame(&mut page);
+        }
+        match self.tab {
+            Tab::Apps | Tab::Processes => self.draw_table(&mut page),
+            Tab::Performance => self
+                .performance
+                .draw("page-performance", "graphs", &mut page),
+            Tab::Tasks => self.tasks.draw("tasks", &self.tree, &mut page),
+        }
+        page.send(&self.out);
+    }
+
+    /// Another page, still without what is in it
+    fn draw_frame(&mut self, page: &mut Page) {
+        if let Some(table) = self.table.take() {
+            page.remove("view", &format!("{}-around", table.id));
+            page.remove("view", &format!("{}-foot", table.id));
+        } else if let Some(old) = self.shown {
+            page.remove("view", &format!("page-{}", old.name()));
+        }
+        self.performance.redraw();
+        self.tasks.redraw();
+        self.shown = Some(self.tab);
+        if self.tab.is_table() {
+            self.lists += 1;
+            let id = format!("list{}", self.lists);
+            page.patch_with("view", "stage", |page| draw::table(&id, &self.widths, page));
+            self.table = Some(Table {
+                id,
+                range: (0, 0),
+                items: Parts::default(),
+                selected: String::new(),
+                told: String::new(),
+            });
+            return;
+        }
+        page.patch_with("view", "stage", |page| {
+            let class = "w-full flex-1 min-h-0 flex-col overflow-y-scroll";
+            page.view(&format!("page-{}", self.tab.name()), class, |page| {
+                if self.tab == Tab::Tasks {
+                    let class = "w-full flex-col gap-3 p-4 pb-safe-or-4 shrink-0 @container";
+                    page.view("tasks", class, |_| ());
+                }
+            });
+        });
+    }
+
+    fn draw_table(&mut self, page: &mut Page) {
+        let status = draw::status(self);
+        let mut places: Vec<usize> = self
+            .chosen
+            .iter()
+            .filter_map(|key| self.places.get(key).copied())
+            .collect();
+        places.sort_unstable();
+        let selected = table::ranges(&places);
+        let Some(table) = &mut self.table else {
+            return;
+        };
+        self.texts
+            .set(&format!("{}-status", table.id), &status, page);
+        let mut props = vec![val("count", self.rows.len().to_string())];
+        props.extend(draw::sort_props(self.sort.0, self.sort.1));
+        if selected != table.selected {
+            // The list only looks at it if it is something else than what we have said last.
+            let is_same = selected == table.told;
+            table.told = if is_same {
+                format!("{selected} ")
+            } else {
+                selected.clone()
+            };
+            table.selected = selected;
+        }
+        props.push(val("selected", &*table.told));
+        page.patch("list-view", &table.id, &props);
+        let count = self.rows.len();
+        let range = table.range.0.min(count)..table.range.1.min(count);
+        let can_open = self.rows.iter().any(|r| r.is_open.is_some());
+        let items = range.map(|i| draw::row(&table.id, i, &self.rows[i], can_open));
+        let items = items.collect();
+        table.items.update_in("list-view", &table.id, items, page);
+    }
+
+    // -- What people do -----------------------------------------------------------
+
+    fn focus(&self, seat: &str) {
+        let place = self.table.as_ref().map_or("body", |t| &t.id);
+        self.page(|page| page.focus(place, seat));
+    }
+
+    /// Something from the menu, the toolbar or a key. Returns whether there is such a thing.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        if let Some(tab) = Tab::parse(name) {
+            self.go(tab);
+            self.focus(seat);
+            return true;
+        }
+        match name {
+            "info" => self.ask_details(),
+            "end" => self.ask_to_end(false),
+            "force" => self.ask_to_end(true),
+            "find" if self.tab.is_table() => self.page(|page| page.focus("find", seat)),
+            "find" => {}
+            "list" | "tree" if self.tab == Tab::Processes => {
+                self.is_tree = name == "tree";
+                self.places.clear();
+                self.set("tree", &self.is_tree.to_string());
+                self.arrange();
+                self.draw();
+            }
+            "list" | "tree" => {}
+            "clear" => {
+                self.tasks.clear_past();
+                self.draw();
+            }
+            "toolbar" => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
+            }
+            "close" => self.is_open = false,
+            _ => return false,
+        }
+        true
+    }
+
+    fn ask_details(&self) {
+        if let Some(pid) = self.chosen_pid().filter(|_| self.sheet.is_none()) {
+            let _ = self.orders.send(Order::Details(pid));
+        }
+    }
+
+    /// Keep a setting.
+    fn set(&self, name: &str, value: &str) {
+        let value = [val("value", value)];
+        self.page(|page| page.message("set", &format!("opt-{name}"), &value));
+    }
+
+    /// A setting is something else now.
+    fn changed(&mut self, name: &str, value: &str) {
+        match name {
+            "sort" => self.sort.0 = Sort::parse(value).unwrap_or(self.sort.0),
+            "descending" if !value.is_empty() => self.sort.1 = value == "true",
+            "tree" => self.is_tree = value == "true",
+            "widths" if self.widths != value => {
+                let is_first = self.widths.is_empty();
+                value.clone_into(&mut self.widths);
+                // Only a new list looks at them, and one that someone uses should stay.
+                if is_first && self.tab.is_table() {
+                    self.shown = None;
+                    self.remake_table();
+                }
+            }
+            _ => return,
+        }
+        self.arrange();
+        self.draw();
+    }
+
+    fn remake_table(&mut self) {
+        if let Some(table) = self.table.take() {
+            self.page(|page| {
+                page.remove("view", &format!("{}-around", table.id));
+                page.remove("view", &format!("{}-foot", table.id));
+            });
+        }
+    }
+
+    /// Open or close what is below a row. Returns whether there is something.
+    fn turn(&mut self, at: usize, is_open: Option<bool>) -> bool {
+        let Some(row) = self.rows.get(at) else {
+            return false;
+        };
+        let Some(was_open) = row.is_open.filter(|was| is_open != Some(*was)) else {
+            return false;
+        };
+        let turned = &mut self.turned[usize::from(self.tab == Tab::Processes)];
+        let key = row.node.key.clone();
+        // In the tree of processes, those that are closed are remembered.
+        match was_open == (self.tab == Tab::Processes) {
+            true => turned.insert(key),
+            false => turned.remove(&key),
+        };
+        self.arrange();
+        self.draw();
+        true
+    }
+
+    /// Left and right close and open, or go to what it is below.
+    fn turn_by_key(&mut self, key: &str) -> bool {
+        let [chosen] = &self.chosen[..] else {
+            return false;
+        };
+        let Some(at) = self.places.get(chosen).copied() else {
+            return false;
+        };
+        if self.turn(at, Some(key == "ArrowRight")) {
+            return true;
+        }
+        let to = match key {
+            "ArrowRight" if self.rows[at].is_open.is_some() => at + 1,
+            "ArrowLeft" => {
+                let depth = self.rows[at].depth;
+                match self.rows[..at].iter().rposition(|r| r.depth < depth) {
+                    Some(parent) => parent,
+                    None => return false,
+                }
+            }
+            _ => return false,
+        };
+        self.chosen = vec![self.rows[to].node.key.clone()];
+        self.draw();
+        if let Some(table) = &self.table {
+            let index = [val("index", to.to_string())];
+            self.page(|page| page.message("reveal", &table.id, &index));
+        }
+        true
+    }
+
+    /// Returns whether it was handled.
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let found =
+            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        if let Some((name, ..)) = found {
+            return self.act(name, seat);
+        }
+        if ["mod-ctrl", "mod-alt", "mod-meta"]
+            .iter()
+            .any(|m| has(props, m))
+        {
+            return false;
+        }
+        let is_in_field = get(props, "target").is_some_and(|t| groups::local(t) == "find");
+        match get(props, "key").unwrap_or_default() {
+            key @ ("ArrowLeft" | "ArrowRight") if !is_in_field && self.tab.is_table() => {
+                self.turn_by_key(key)
+            }
+            "Delete" if !is_in_field => self.act("end", seat),
+            // From the search to what it has found
+            "ArrowDown" | "Enter" | "Escape" if is_in_field => {
+                self.focus(seat);
+                true
+            }
+            _ => false,
+        }
+    }
+
+    fn table_event(&mut self, kind: &str, props: &[Prop]) -> bool {
+        let Some(table) = &mut self.table else {
+            return false;
+        };
+        match kind {
+            "range" => {
+                let at = |name| number(props, name).unwrap_or(0.0) as usize;
+                table.range = (at("first"), at("last") + 1);
+                self.draw();
+            }
+            "select" => {
+                let selected = get(props, "selected").unwrap_or_default();
+                selected.clone_into(&mut table.selected);
+                let places = table::parse_ranges(selected, self.rows.len());
+                let keys = places.iter().map(|i| self.rows[*i].node.key.clone());
+                self.chosen = keys.collect();
+                self.draw();
+            }
+            "open" => {
+                let at = number(props, "index").unwrap_or(0.0) as usize;
+                // Those with something below them show that, others more about themselves.
+                if self.tab == Tab::Processes || !self.turn(at, None) {
+                    self.ask_details();
+                }
+            }
+            "sort" => {
+                let column = get(props, "column").and_then(Sort::parse);
+                self.sort = (column.unwrap_or(self.sort.0), has(props, "descending"));
+                self.places.clear();
+                self.set("sort", self.sort.0.name());
+                self.set("descending", &self.sort.1.to_string());
+                self.arrange();
+                self.draw();
+            }
+            "columns" => {
+                let widths = get(props, "widths").unwrap_or_default();
+                widths.clone_into(&mut self.widths);
+                self.set("widths", widths);
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Someone wants something of the app.
+    fn app_event(&mut self, kind: &str, props: &[Prop], seat: &str) -> bool {
+        match kind {
+            // Whoever asks shows the window, which there is as long as this runs.
+            "activate" => return false,
+            "quit" => {}
+            "action" => {
+                let Some(tab) = get(props, "name").and_then(Tab::parse) else {
+                    return false;
+                };
+                self.open(tab);
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.page(|page| page.message("activate", "w", seat.as_slice()));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        if self.table.as_ref().is_some_and(|t| t.id == id) {
+            return self.table_event(kind, props);
+        }
+        match (id, kind) {
+            ("main", _) => return self.app_event(kind, props, seat),
+            ("w", "close") => self.is_open = false,
+            ("w", "activate") => match self.sheet {
+                Some(_) => self.page(|page| page.focus("sheet-body", seat)),
+                None => self.focus(seat),
+            },
+            ("w" | "sheet", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", id, &size));
+                }
+                if id == "w" {
+                    self.is_minimized = has(props, "minimized");
+                    self.watch();
+                }
+            }
+            ("sheet", "activate") => self.page(|page| page.focus("sheet-body", seat)),
+            ("sheet", "close") | ("sheet-no", "press") => self.close_sheet(),
+            ("sheet-yes", "press") => self.confirm(seat),
+            ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
+                "Escape" => self.close_sheet(),
+                "Enter" if self.sheet == Some(Sheet::Info) => self.close_sheet(),
+                "Enter" if matches!(self.sheet, Some(Sheet::End { force: false, .. })) => {
+                    self.confirm(seat);
+                }
+                _ => return false,
+            },
+            ("body", "keydown") => return self.key(props, seat),
+            ("find", "input") => {
+                let value = get(props, "value").unwrap_or_default();
+                value.clone_into(&mut self.query);
+                self.arrange();
+                self.draw();
+            }
+            ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("note", "close") => self.page(|page| page.remove("notification", "note")),
+            _ => return self.part_event(kind, id, props, seat),
+        }
+        true
+    }
+
+    /// The same for those with more in their IDs
+    fn part_event(&mut self, kind: &str, id: &str, props: &[Prop], seat: &str) -> bool {
+        let Some((start, rest)) = id.split_once('-') else {
+            return false;
+        };
+        match (start, kind) {
+            ("do" | "menu" | "pop", "press" | "activate") => return self.act(rest, seat),
+            ("opt", "change") => {
+                let value = get(props, "value").unwrap_or_default();
+                self.changed(rest, value);
+            }
+            ("hold" | "cancel" | "show", "press") => {
+                let Some((task, event)) = self.tasks.press(id) else {
+                    return false;
+                };
+                let next = self.next.entry(event).or_default();
+                let seq = *next;
+                *next += 1;
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.out
+                    .batch(|em| em.event(event, seq, &task, seat.as_slice()));
+                self.draw();
+            }
+            (_, "pointerdown") if rest == "around" => {
+                if get(props, "button") != Some("2") || self.chosen.is_empty() {
+                    return false;
+                }
+                let mut at = vec![
+                    val("x", get(props, "client-x").unwrap_or("0")),
+                    val("y", get(props, "client-y").unwrap_or("0")),
+                ];
+                at.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                self.page(|page| draw::popup(self, &at, page));
+            }
+            (_, "pointerdown") => {
+                let at = rest.strip_prefix('t').and_then(|at| at.parse().ok());
+                let is_first = matches!(get(props, "button"), None | Some("0"));
+                return is_first && at.is_some_and(|at| self.turn(at, None));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Returns whether to go on.
+    fn command(&mut self, command: Command) -> bool {
+        match command {
+            Command::Response {
+                kind, seq, props, ..
+            } => self.answer(kind.as_str(), seq, &props),
+            Command::Request { kind, seq, .. } => {
+                let error = [val("error", "unhandled")];
+                self.out.batch(|em| em.response(kind.as_str(), seq, &error));
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let handled = self.event(kind.as_str(), &id, &props);
+                let handled = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                return self.is_open && !(kind.as_str() == "quit" && id == "main");
+            }
+            _ => {}
+        }
+        true
+    }
+
+    /// Returns whether to go on.
+    fn commands(&mut self, commands: Vec<Command>, now: Instant) -> bool {
+        let is_object = |c: &&Command| {
+            matches!(
+                c,
+                Command::Upsert { .. }
+                    | Command::Patch { .. }
+                    | Command::Destroy { .. }
+                    | Command::Push { .. }
+                    | Command::Pop
+            )
+        };
+        let objects: Vec<_> = commands.iter().filter(is_object).cloned().collect();
+        if !objects.is_empty() {
+            self.tree.apply(&objects, str::to_owned, |_, _| ());
+            self.learn_tasks(&objects, now);
+            // What has windows changes often, so the list only follows with the next sample. It
+            // can't wait for that at the start.
+            if self.rows.is_empty() {
+                self.arrange();
+            }
+            if self.rows.is_empty() || self.tab == Tab::Tasks || self.processes.is_empty() {
+                self.draw();
+            }
+        }
+        commands.into_iter().all(|c| self.command(c))
+    }
+
+    fn learn_tasks(&mut self, objects: &[Command], now: Instant) {
+        for command in objects {
+            if let Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } = command
+                && *kind == "task"
+                && let Some(task) = self.tree.get(&id.to_string())
+            {
+                self.tasks.learn(task, now);
+            }
+        }
+        let time = jiff::Zoned::now().strftime("%H:%M").to_string();
+        self.tasks.forget(&self.tree, &time);
+    }
+
+    /// A second went by.
+    fn tick(&mut self) {
+        self.tasks.tick();
+        if self.tab == Tab::Tasks && !self.is_minimized {
+            self.draw();
+        }
+    }
+}
+
+enum Input {
+    Commands(Vec<Command>),
+    News(News),
+    Gpus(Vec<Gpu>),
+    /// Nobody says anything any more.
+    End,
+}
+
+/// The page that someone wants to begin with
+fn first_tab(mut arguments: impl Iterator<Item = String>) -> Tab {
+    let tab = arguments.find_map(|a| Tab::parse(a.strip_prefix("--")?));
+    tab.unwrap_or(Tab::Apps)
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let (orders, taken) = mpsc::channel();
+    let (gpu_orders, gpu_taken) = mpsc::channel();
+    let news = sender.clone();
+    std::thread::spawn(move || sampler::run(&taken, |n| drop(news.send(Input::News(n)))));
+    let news = sender.clone();
+    std::thread::spawn(move || gpu::watch(&gpu_taken, |g| drop(news.send(Input::Gpus(g)))));
+    let mut manager = Manager::new(SharedOut::new(io::stdout()), orders, gpu_orders);
+    manager.open(first_tab(std::env::args().skip(1)));
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        drop(sender.send(Input::End));
+    });
+    const SECOND: Duration = Duration::from_secs(1);
+    let mut due = Instant::now() + SECOND;
+    loop {
+        let now = Instant::now();
+        if manager.tasks.is_empty() {
+            due = now + SECOND;
+        } else if due <= now {
+            manager.tick();
+            // It doesn't catch up on what it has missed while the computer slept.
+            due = now + SECOND;
+        }
+        let wait = match manager.tasks.is_empty() {
+            true => Duration::from_secs(3600),
+            false => due.saturating_duration_since(now),
+        };
+        match inputs.recv_timeout(wait) {
+            Ok(Input::Commands(commands)) => {
+                if !manager.commands(commands, Instant::now()) {
+                    break;
+                }
+            }
+            Ok(Input::News(news)) => manager.news(news),
+            Ok(Input::Gpus(gpus)) => manager.learn_gpus(gpus),
+            Err(RecvTimeoutError::Timeout) => {}
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests;
