@@ -1,0 +1,10 @@
+[package]
+name = "byo-characters"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

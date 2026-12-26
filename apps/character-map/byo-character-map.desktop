@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Character Map
+GenericName=Characters and emoji
+Comment=Find emoji, symbols and letters, and copy them
+Keywords=emoji;symbol;unicode;character;letter;arrow;accent;font;smiley;
+Icon=accessories-character-map
+Exec=byo-character-map %u
+Categories=Utility;
+StartupWMClass=org.byo.CharacterMap
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

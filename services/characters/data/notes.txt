@@ -1,0 +1,6263 @@
+0	NUL		NULL
+1	SOH		START OF HEADING
+2	STX		START OF TEXT
+3	ETX		END OF TEXT
+4	EOT		END OF TRANSMISSION
+5	ENQ		ENQUIRY
+6	ACK		ACKNOWLEDGE
+7	BEL		ALERT|BELL
+8	BS		BACKSPACE
+9	HT	Tab	CHARACTER TABULATION|HORIZONTAL TABULATION|horizontal tabulation (HT)|tab
+A	LF	NewLine	LINE FEED|NEW LINE|END OF LINE|LINE FEED (LF)|new line (NL)|end of line (EOL)
+B	VT		LINE TABULATION|VERTICAL TABULATION|vertical tabulation (VT)
+C	FF		FORM FEED|FORM FEED (FF)
+D	CR		CARRIAGE RETURN|CARRIAGE RETURN (CR)
+E	SO		SHIFT OUT|LOCKING-SHIFT ONE
+F	SI		SHIFT IN|LOCKING-SHIFT ZERO
+10	DLE		DATA LINK ESCAPE
+11	DC1		DEVICE CONTROL ONE
+12	DC2		DEVICE CONTROL TWO
+13	DC3		DEVICE CONTROL THREE
+14	DC4		DEVICE CONTROL FOUR
+15	NAK		NEGATIVE ACKNOWLEDGE
+16	SYN		SYNCHRONOUS IDLE
+17	ETB		END OF TRANSMISSION BLOCK
+18	CAN		CANCEL
+19	EOM		END OF MEDIUM
+1A	SUB		SUBSTITUTE	FFFD
+1B	ESC		ESCAPE
+1C	FS		INFORMATION SEPARATOR FOUR|FILE SEPARATOR|file separator (FS)
+1D	GS		INFORMATION SEPARATOR THREE|GROUP SEPARATOR|group separator (GS)
+1E	RS		INFORMATION SEPARATOR TWO|RECORD SEPARATOR|record separator (RS)
+1F	US		INFORMATION SEPARATOR ONE|UNIT SEPARATOR|unit separator (US)
+20	SP			00A0 200B 202F 2060 2420 2422 2423 3000 FEFF
+21		excl	factorial|bang	00A1 01C3 203C 203D 26A0 2757 2762 2E53 A71D	exclamation mark|bang|exclamation|mark|point
+22		quot	double quote	02BA 02DD 02EE 030B 030E 05F4 201C 201D 2033 3003
+23		num	pound sign (weight)|hashtag, hash|crosshatch, octothorpe	2114 2116 2317 266F 29E3	hash sign|hash|hashtag|lb|number|pound|sign
+24		dollar	milréis, escudo	00A2 00A4 20B1 1F4B2	dollar|money|peso|USD
+25		percnt		066A 2030 2031 2052	percent|cent|per|per-cent
+26		amp	and	204A 214B 1F674	ampersand|and|et
+27		apos	apostrophe-quote (1.0)|single quote|APL quote	02B9 02BC 02C8 0301 030D 05F3 2018 2019 2032 A78C	typewriter apostrophe|apostrophe|quote|single|typewriter
+28		lpar	opening parenthesis (1.0)
+29		rpar	closing parenthesis (1.0)		close parenthesis|bracket|close|paren|parens|parenthesis|round
+2A		ast	star	066D 203B 2042 204E 2051 20F0 2217 26B9 2731 A673 1F7B6	asterisk|star|wildcard
+2B		plus		02D6 2212 2795 FB29 1F7A2	plus sign|add|plus|sign
+2C		comma	the use as decimal or thousands separator is locale dependent	060C 066B 201A 2E12 2E41 2E4C 3001	comma
+2D			hyphen, dash|minus sign	00AD 02D7 2010 2011 2012 2013 2027 2043 2212 10191	hyphen-minus|dash|hyphen|minus
+2E		period	period, dot, decimal point	00B7 06D4 2024 2026 2E33 2E3C 3002	period|dot|full|stop
+2F		sol	slash, forward slash, virgule	0338 2044 2215 27CB 29F8 2E4A	slash|oblique|solidus|stroke|virgule|whack
+32				01BB 218A
+33				218B A7AB
+34				A72C
+35				01BC
+3A		colon		02D0 02F8 0589 05C3 1361 1365 205A 205D 2236 A789 FE30	colon
+3B		semi		037E 061B 204F 2E35	semicolon|semi-colon
+3C		lt		02C2 2039 2329 27E8 3008	less-than|less|open|tag|than
+3D		equals		1400 2248 2260 2261 2E40 30A0 A78A FE66 10190 1F7F0	equal|equals
+3E		gt		02C3 203A 232A 27E9 3009	greater-than|close|greater|tag|than
+3F		quest		00BF 037E 061F 203D 2047 2753 2BD1 2E2E 2E54 FFFD	question mark|mark|question
+40		commat	at sign|arroba (old Spanish unit of weight)	24D0	at-sign|ampersat|arobase|arroba|at|commercial|mark|sign|strudel
+42				212C
+43				03F9 2102 2103 212D 216D
+44				216E
+45				0190 2107 2130
+46				2109 2131 2132
+48				210B 210C 210D
+49				0130 2110 2111 2160
+4B				212A
+4C				2112
+4D				2133 216F
+4E				2115
+50				2118 2119
+51				051A 211A 213A
+52				211B 211C 211D
+56				2164
+57				051C
+58				2169
+5A				2124 2128
+5B		lsqb	opening square bracket (1.0)		open square bracket|bracket|crotchet|open|square
+5C		bsol	backslash	20E5 2216 27CD 29F9	backslash|reverse|solidus|whack
+5D		rsqb	closing square bracket (1.0)		close square bracket|bracket|close|crotchet|square
+5E		Hat		02C4 02C6 0302 2038 2227 2303	circumflex accent|accent|caret|chevron|circumflex|control|hat|pointer|power|sign|wedge|xor
+5F		lowbar	spacing underscore (1.0)	02CD 0331 0332 2017 FE2D	low line|dash|line|low|underdash|underline
+60		grave	backtick, backquote	00B4 02CB 0300 1FEF 2018 2035	grave accent|accent|grave|tone
+61				0251
+63				03F2 1D04
+64				0501
+65				212E 212F AB32
+66				0192 AB35
+67				0261 210A
+68				04BB 210E
+69				0131 2071 1D6A4
+6A				0237 03F3 1D6A5
+6C				2113 1D4C1
+6E				207F
+6F				1D0F 2134 AB3D
+71				051B
+73				017F A731
+77				051D 1D21
+78				00D7
+7A				01B6 1D22
+7B		lcub	opening curly bracket (1.0)|left brace		open curly bracket|brace|bracket|curly|gullwing|open
+7C		vert	vertical bar, pipe	00A6 01C0 05C0 0964 20D2 2223 2758	vertical line|bar|line|pike|pipe|sheffer|stick|stroke|vbar|vertical
+7D		rcub	closing curly bracket (1.0)|right brace		close curly bracket|brace|bracket|close|curly|gullwing
+7E				02DC 0303 0334 2053 223C 2E1B 2E2F 301C FF5E	tilde
+7F	DEL		DELETE
+80	PAD		PADDING CHARACTER
+81	HOP		HIGH OCTET PRESET
+82	BPH		BREAK PERMITTED HERE	200B
+83	NBH		NO BREAK HERE	2060
+84	IND		INDEX
+85	NEL		NEXT LINE|NEXT LINE (NEL)
+86	SSA		START OF SELECTED AREA
+87	ESA		END OF SELECTED AREA
+88	HTS		CHARACTER TABULATION SET|HORIZONTAL TABULATION SET
+89	HTJ		CHARACTER TABULATION WITH JUSTIFICATION|HORIZONTAL TABULATION WITH JUSTIFICATION
+8A	VTS		LINE TABULATION SET|VERTICAL TABULATION SET
+8B	PLD		PARTIAL LINE FORWARD|PARTIAL LINE DOWN
+8C	PLU		PARTIAL LINE BACKWARD|PARTIAL LINE UP
+8D	RI		REVERSE LINE FEED|REVERSE INDEX
+8E	SS2		SINGLE SHIFT TWO|SINGLE-SHIFT-2
+8F	SS3		SINGLE SHIFT THREE|SINGLE-SHIFT-3
+90	DCS		DEVICE CONTROL STRING
+91	PU1		PRIVATE USE ONE|PRIVATE USE-1
+92	PU2		PRIVATE USE TWO|PRIVATE USE-2
+93	STS		SET TRANSMIT STATE
+94	CCH		CANCEL CHARACTER
+95	MW		MESSAGE WAITING
+96	SPA		START OF GUARDED AREA|START OF PROTECTED AREA
+97	EPA		END OF GUARDED AREA|END OF PROTECTED AREA
+98	SOS		START OF STRING
+99	SGC		SINGLE GRAPHIC CHARACTER INTRODUCER
+9A	SCI		SINGLE CHARACTER INTRODUCER
+9B	CSI		CONTROL SEQUENCE INTRODUCER
+9C	ST		STRING TERMINATOR
+9D	OSC		OPERATING SYSTEM COMMAND
+9E	PM		PRIVACY MESSAGE
+9F	APC		APPLICATION PROGRAM COMMAND
+A0	NBSP	nbsp		0020 2007 202F 2060 237D FEFF
+A1		iexcl		0021 A71E	inverted exclamation mark|bang|exclamation|inverted|mark|point
+A2		cent		023C 20A5 20B5 1D135	cent
+A3		pound	pound sterling, Irish punt, lira, etc.	20A4 20BA 10192	pound|currency|EGP|GBP
+A4		curren		0024
+A5		yen	yuan sign (renminbi)	024E 04B0 5143 5186	yen|CNY|currency|JPY|yuan
+A6		brvbar	broken vertical bar (1.0)|parted rule (in typography)	007C
+A7		sect		2E39	section|paragraph|part|silcrow
+A8		uml		0308	diaeresis|tréma|umlaut
+A9		copy		2117 24B8 1F12F 1F1AD
+AA		ordf		1D43
+AB		laquo	left guillemet|chevrons (in typography)	226A 300A	left guillemet|angle|brackets|carets|chevron|guillemet|left|quote
+AC		not	angled dash (in typography)	2310 2319	negation|not
+AD	SHY	shy	discretionary hyphen
+AE		reg	registered trade mark sign (1.0)	2122 24C7 1F16B 1F16C
+AF		macr	overline, APL overbar	02C9 0304 0305 203E FE26
+B0		deg		02DA 030A 2070 2103 2109 2218	degree|hour|proof
+B1		plusmn	biquintile (astrological aspect: 144°)	2213 22C7	plus-minus
+B2		sup2	squared	00B9	superscript two|squared|superscript|two
+B3		sup3	cubed	00B9	superscript three|cubed|superscript|three
+B4		acute		0060 02B9 02CA 02DD 0301 0384 1FFD 2032	acute accent|accent|acute|tone
+B5		micro			micro sign|measure|micro|sign
+B6		para	paragraph sign	204B 2761 2E3F	paragraph mark|alinea|mark|paragraph|paraph|pilcrow
+B7		middot	midpoint (in typography)|Georgian comma|Greek middle dot (ano teleia)	002E 02D9 0387 2022 2024 2027 2219 22C5 2E31 2E33 30FB A78F	middle dot|dot|interpunct|middle|middot
+B8		cedil		0327
+B9		sup1		00B2 00B3 2070	superscript one|one|superscript
+BA		ordm		1D52 2070 2116
+BB		raquo	right guillemet	226B 300B	right guillemet|angle|brackets|carets|chevron|guillemet|quote|right
+BC		frac14
+BD		frac12
+BE		frac34
+BF		iquest	turned question mark	003F 2E18 2E2E	inverted question mark|inverted|mark|question
+C0		Agrave
+C1		Aacute
+C2		Acirc
+C3		Atilde
+C4		Auml
+C5		Aring		212B
+C6		AElig	latin capital ligature ae (1.1)	04D4
+C7		Ccedil
+C8		Egrave
+C9		Eacute
+CA		Ecirc
+CB		Euml
+CC		Igrave
+CD		Iacute
+CE		Icirc
+CF		Iuml
+D0		ETH		0110 0189 A7C7
+D1		Ntilde
+D2		Ograve
+D3		Oacute
+D4		Ocirc
+D5		Otilde
+D6		Ouml
+D7		times	z notation Cartesian product	0078 2613 2715 2718 274C 2A2F 1F5D9 1F7A9	multiplication sign|multiplication|multiply|sign|times
+D8		Oslash	o slash	019F 2205 A74A
+D9		Ugrave
+DA		Uacute
+DB		Ucirc
+DC		Uuml
+DD		Yacute
+DE		THORN
+DF		szlig	Eszett	017F 0292 03B2 1E9E A7B5 A7D7
+E0		agrave
+E1		aacute
+E2		acirc
+E3		atilde
+E4		auml
+E5		aring
+E6		aelig	latin small ligature ae (1.1)|ash (from Old English æsc)	0153 04D5 1D02 AB31
+E7		ccedil
+E8		egrave
+E9		eacute
+EA		ecirc
+EB		euml
+EC		igrave
+ED		iacute
+EE		icirc
+EF		iuml
+F0		eth		0111 03B4 1E9F 2202 A77A
+F1		ntilde
+F2		ograve
+F3		oacute
+F4		ocirc
+F5		otilde
+F6		ouml
+F7		divide	obelus	070B 2052 2215 2223 2236 2797 27CC 2E13	division sign|divide|division|obelus|sign
+F8		oslash	o slash	0275 2300 A74B A7C1 AB3E
+F9		ugrave
+FA		uacute
+FB		ucirc
+FC		uuml
+FD		yacute
+FE		thorn		03F8 16A6 A7D3
+FF		yuml
+100		Amacr
+101		amacr
+102		Abreve
+103		abreve
+104		Aogon
+105		aogon
+106		Cacute
+107		cacute		045B
+108		Ccirc
+109		ccirc
+10A		Cdot
+10B		cdot
+10C		Ccaron
+10D		ccaron
+10E		Dcaron
+10F		dcaron
+110		Dstrok		00D0 0189 A7C7
+111		dstrok		00F0 0452 1D6D 20AB A7C8
+112		Emacr
+113		emacr
+116		Edot
+117		edot
+118		Eogon
+119		eogon
+11A		Ecaron
+11B		ecaron
+11C		Gcirc
+11D		gcirc
+11E		Gbreve
+11F		gbreve		01E7
+120		Gdot
+121		gdot
+122		Gcedil
+124		Hcirc
+125		hcirc
+126		Hstrok		A7F8
+127		hstrok		045B 210F
+128		Itilde
+129		itilde
+12A		Imacr
+12B		imacr
+12E		Iogon
+12F		iogon
+130		Idot	i dot	0049
+131		imath		0069 0269 026A 0456 1D6A4
+132		IJlig
+133		ijlig
+134		Jcirc
+135		jcirc
+136		Kcedil
+137		kcedil
+138		kgreen		043A 1D0B
+139		Lacute
+13A		lacute
+13B		Lcedil
+13C		lcedil
+13D		Lcaron
+13E		lcaron
+13F		Lmidot
+140		lmidot
+141		Lstrok		023D 1D0C 2C62 A748
+142		lstrok		019A 026B
+143		Nacute
+144		nacute
+145		Ncedil
+146		ncedil
+147		Ncaron
+148		ncaron
+149		napos	latin small letter apostrophe n (1.0)
+14A		ENG		0220 A790
+14B		eng	engma, angma	019E 1D87 A791
+14C		Omacr
+14D		omacr
+150		Odblac
+151		odblac
+152		OElig
+153		oelig	ethel (from Old English eðel)	00E6 0276 1D14 A7F9 AB40 AB62
+154		Racute
+155		racute
+156		Rcedil
+157		rcedil
+158		Rcaron
+159		rcaron
+15A		Sacute
+15B		sacute
+15C		Scirc
+15D		scirc
+15E		Scedil
+15F		scedil		0219
+160		Scaron
+161		scaron
+162		Tcedil
+163		tcedil		021B
+164		Tcaron
+165		tcaron
+166		Tstrok
+167		tstrok		1D75
+168		Utilde
+169		utilde
+16A		Umacr
+16B		umacr
+16C		Ubreve
+16D		ubreve
+16E		Uring
+16F		uring
+170		Udblac
+171		udblac
+172		Uogon
+173		uogon
+174		Wcirc
+175		wcirc
+176		Ycirc
+177		ycirc
+178		Yuml
+179		Zacute
+17A		zacute
+17B		Zdot
+17C		zdot
+17D		Zcaron
+17E		zcaron
+17F				00DF FB05
+180				03B2 1D6C 2422
+182				0411
+183				0253 0431
+185				01A8 01BD 0437 0447 044C
+186				1D10 2183
+189				00D0 0110
+18D			reversed Polish-hook o
+18E			turned capital e	2203 2C7B
+18F				04D8
+190			capital epsilon	2107 218B A72A
+191				A798
+192		fnof	script f|Florin currency symbol (Netherlands)|function symbol
+195			hwair	10348
+196				A646
+197			barred i, i bar	026A 1D7B
+19A			barred l	0142 026C 2C61 A749
+19B			barred lambda, lambda bar	03BB
+19C				A7FA A7FD
+19E				014B 3093
+19F			barred o, o bar	04E8
+1A2			LATIN CAPITAL LETTER GHA
+1A3			LATIN SMALL LETTER GHA
+1A7				1D24 A644 10193
+1A8				0185 A645
+1A9				03A3 2211
+1B1				2127
+1B2			script v
+1B5		imped
+1B6			barred z, z bar	007A 1D76
+1B7				021C 04E0 1D23 A7AB
+1B8				0190
+1B9				0295 0639
+1BB				01A7
+1BD				0185
+1BE				0296 02A6
+1BF			wen	16B9
+1C0			pipe	002F 007C 0287 2223
+1C1			double pipe	0296 2016 2225
+1C2			double-barred pipe	2260 29E7
+1C3			latin letter exclamation mark (1.0)	0021 0297 A71D 1DF0A
+1C6				045F
+1C9				0459
+1CC				045A
+1DD				0259
+1E7				011F
+1F5		gacute
+1F6				050A 10348
+1F7			wen
+219				015F
+21B				0163
+21C				01B7 0417 A7AB
+21D				0292 1D79 A76B
+220				014A
+222				1D15
+223				0038
+224				2C6B
+237		jmath		03F3 0458 1D6A5
+23B				20B5
+23C				00A2
+23D				0141 2C60 2C62 A748
+23F				0282
+240				0290
+242				0294 02C0
+243				1D03
+245				039B
+24D				1D72
+251			latin small letter script a (1.0)	03B1
+252				AB64
+253				0431
+254				1D10 2184
+256			d retroflex hook
+259				01DD 04D9
+25B			epsilon	03B5 0511
+25C			reversed epsilon	0437 1D08
+25E			closed reversed epsilon	029A
+261				0067 210A
+263				03B3
+264			latin small letter baby gamma (1.0)
+266				02B1
+267				A727
+268			barred i, i bar	1D7B
+26A				0131
+26B				0142 AB37 AB38
+26C				019A
+26D				A78E
+26F				A7FA
+271				1D86
+275			o bar	03B8 0473 04E9
+276				0153
+278				03C6 03D5 2C77
+279				02B4
+27B				02B5
+27D				2C79
+27E				017F
+27F			long i with left hook|long leg turned iota (a misnomer)
+281				02B6
+283				222B AB4D
+285			long i with left hook and tail
+287				01C0
+288				01AD 1DF09
+289				1D7E
+28A				03C5
+28B			latin small letter script v (1.0)	03C5
+28C			caret, wedge	039B 1D27 2227
+28D				AB69
+292			dram sign	021D 04E1 2125 1F772 2CF01
+294				0241 02C0
+295			reversed glottal stop	01B9 02C1 A7CF
+296				01C1
+297				01C3 2201
+298			bullseye	2299 A668
+299				0432
+29A			closed epsilon	025E
+29C				043D 1D34 A7F8
+2A3				AB66
+2A6				01BE AB67
+2A7				A729
+2AE			turned h with left hook
+2AF			turned h with left hook and tail
+2B1				0266 0324
+2B2				0321
+2B4				0279
+2B5				027B
+2B6				0281
+2B7				032B
+2B9				0027 00B4 02CA 0301 0374 05F3 2032
+2BA				0022 030B 2033
+2BB				0312 07F5 2018
+2BC			apostrophe	0027 0313 0315 055A 07F4 1FBF 2019
+2BD				0314 0559 1FFE 201B
+2BE				055A 05D0 0621
+2BF				0559 05E2 0639
+2C0				0294 0309
+2C1				0295
+2C4				005E 2303
+2C6		circ		005E 0302 A788
+2C7		caron	hacek	030C
+2C8				0027 030D
+2C9				00AF 0304
+2CA				00B4 02B9 0301 0374 055B
+2CB				0060 0300 055D
+2CC				0329
+2CD				005F 0331
+2CF				0375
+2D0				003A
+2D1				00B7
+2D4				031D 0323
+2D5				031C 031E
+2D6				031F
+2D7				0320 2212
+2D8		breve		0306
+2D9		dot		0307
+2DA		ring		00B0 030A
+2DB		ogon		0328
+2DC		tilde		007E 0303 223C
+2DD		dblac		030B
+2ED				A78A
+2F3				0325
+300			Greek varia	0060 02CB
+301			stress mark|Greek oxia, tonos	0027 00B4 02B9 02CA 0384
+302			hat	005E 02C6
+303				007E 02DC 1DC4
+304			long	00AF 02C9 1AE2
+305			overscore, vinculum	00AF
+306			short|Greek vrachy	02D8 A67C
+307			derivative (Newtonian notation)
+308			double dot above, umlaut|Greek dialytika|double derivative	00A8
+309			hoi	02C0
+30A				00B0 02DA
+30B				0022 02BA 02DD
+30C			hacek, V above	02C7
+30D				02C8
+30E				0022
+310				0901
+311		DownBreve		0484 0487
+312			cedilla above	02BB
+313			Greek psili, smooth breathing mark	02BC 0486 055A
+314			Greek dasia, rough breathing mark	02BD 0485 0559
+315				02BC
+318				1AE0 AB6A
+319				1AE1 AB6B
+31C				02D5
+31D				02D4 1DF5
+31E				02D5 1ADB
+31F				02D6 1AC8
+320				02D7 1AE2
+321				02B2
+323			nang	02D4
+324				02B1
+325				02F3
+327				00B8
+328			nasal hook	02DB 1AB7
+329				02CC
+32B			omega below	02B7 1AC7
+331				005F 02CD
+332			underline, underscore	005F
+333			double underline, double underscore	0347 2017
+336			strikethrough
+337			short slash overlay
+338			long slash overlay
+33A				1AE3 1DF9
+33B				1AE4
+33C				1AE5
+33E			yerik	0484 2E2F A67D
+342				0303 0311
+345			greek non-spacing iota below (1.0)|iota subscript	037A 0399
+346				20E9
+347				1AE8
+349				1AE9
+34D				20E1
+34E				1AEA
+34F	CGJ
+354				1DFE
+358				1DF8
+359				204E
+35C			ligature tie below, papyrological hyphen	035D 0361 FE27
+360				FE22
+361			ligature tie	FE20
+362				1AEB
+370				2C75
+371				2C76
+374			dexia keraia	02CA
+375			aristeri keraia	02CF
+37A			iota subscript	0345
+37E			erotimatiko	003F
+384				00B4 030D
+391		Alpha
+392		Beta
+393		Gamma	gamma function	213E
+394		Delta		2206
+395		Epsilon
+396		Zeta
+397		Eta
+398		Theta
+399		Iota	iota adscript
+39A		Kappa
+39B		Lambda
+39C		Mu
+39D		Nu
+39E		Xi
+39F		Omicron
+3A0		Pi		213F 220F
+3A1		Rho
+3A3		Sigma		01A9 2211
+3A4		Tau
+3A5		Upsilon
+3A6		Phi
+3A7		Chi
+3A8		Psi
+3A9		Omega		2126 2127
+3B1		alpha		0251 221D
+3B2		beta		00DF 0180 A7B5
+3B3		gamma		0263 213D
+3B4		delta
+3B5		epsilon		025B
+3B6		zeta
+3B7		eta
+3B8		theta		0275 0473
+3B9		iota		0269 2129
+3BA		kappa
+3BB		lambda	lambda	A7DB
+3BC		mu		00B5
+3BD		nu
+3BE		xi
+3BF		omicron
+3C0		pi
+3C1		rho
+3C2		sigmaf	stigma (the Modern Greek name for this letterform)	03DB
+3C3		sigma
+3C4		tau
+3C5		upsilon		028A 028B
+3C6		phi		0278 03D5
+3C7		chi		AB53
+3C8		psi
+3C9		omega		A7B7
+3CF				03D7
+3D0			curled beta
+3D1		thetasym	script theta
+3D2		upsih
+3D5		phiv
+3D6		piv	omega pi
+3D7				2CE4
+3DA				2185
+3DB				03C2
+3DC		Gammad
+3DD		gammad
+3F0		kappav	script kappa
+3F1		rhov	tailed rho
+3F2			greek small letter lunate sigma (1.0)
+3F4				0472
+3F5		epsiv	straight epsilon	220A
+3F6		bepsi	reversed straight epsilon	220D
+3FD			antisigma
+3FE			sigma periestigmenon
+3FF			antisigma periestigmenon
+401		IOcy
+402		DJcy
+403		GJcy
+404		Jukcy
+405		DScy
+406		Iukcy		0049 0456 04C0
+407		YIcy
+408		Jsercy
+409		LJcy
+40A		NJcy
+40B		TSHcy
+40C		KJcy
+40E		Ubrcy
+40F		DZcy
+410		Acy
+411		Bcy		0183
+412		Vcy
+413		Gcy
+414		Dcy
+415		IEcy
+416		ZHcy
+417		Zcy
+418		Icy
+419		Jcy
+41A		Kcy
+41B		Lcy
+41C		Mcy
+41D		Ncy
+41E		Ocy
+41F		Pcy
+420		Rcy
+421		Scy
+422		Tcy
+423		Ucy		0478 04AF A64A
+424		Fcy
+425		KHcy
+426		TScy
+427		CHcy
+428		SHcy
+429		SHCHcy
+42A		HARDcy
+42B		Ycy
+42C		SOFTcy
+42D		Ecy
+42E		YUcy
+42F		YAcy
+430		acy
+431		bcy
+432		vcy
+433		gcy
+434		dcy
+435		iecy
+436		zhcy
+437		zcy
+438		icy
+439		jcy
+43A		kcy
+43B		lcy
+43C		mcy
+43D		ncy
+43E		ocy
+43F		pcy
+440		rcy
+441		scy
+442		tcy
+443		ucy
+444		fcy
+445		khcy
+446		tscy
+447		chcy
+448		shcy
+449		shchcy
+44A		hardcy
+44B		ycy		A651
+44C		softcy		0185 A64F
+44D		ecy
+44E		yucy		A655
+44F		yacy
+451		iocy
+452		djcy		0111
+453		gjcy
+454		jukcy	Old Cyrillic yest
+455		dscy		A643
+456		iukcy	Old Cyrillic i
+457		yicy
+458		jsercy
+459		ljcy		01C9
+45A		njcy		01CC
+45B		tshcy		0107 0127 040B 210F A649
+45C		kjcy
+45E		ubrcy
+45F		dzcy		01C6
+461				A64D
+463				A653 AB60
+465				AB61
+467				A659 A65B
+469				044F A65D
+46B				A65B
+473				0275 03B8
+478				0423
+47C			Cyrillic "beautiful omega"	A64C
+47D				1F66
+483				A66F
+484				02BC 0311
+485				0314 1AE1 2CF0
+486				0313 1AE0 2CF1
+487				0311 A66F
+489				A670
+4AF				0423
+4BB				0068
+4C0				0049 0406
+4D5				00E6
+4D9				0259
+4E1				0292
+4E9				0275
+50F				1C8A
+515			voiceless l
+517			voiceless r
+521			palatalized l
+523			palatalized n
+525				04A7
+559				02BD 02BF 0314
+55A			armenian modifier letter right half ring (1.0)	02BC 02BE 0313
+55B			shesht	02CA
+55C			batsaganchakan nshan
+55D			bowt	02CB
+55E			hartsakan nshan
+55F			patiw
+589			vertsaket	003A
+58A			yentamna
+591			atnah
+592			segolta
+596			tarha, me'ayla ~ mayla
+598			tsinorit, zinorit; tsinor, zinor	05AE
+59C			teres
+59F			pazer gadol
+5A1			pazer qatan
+5A2				05AA
+5A5			yored
+5A8			azla
+5AA			galgal	05A2
+5AE			tsinor; zarqa	0598
+5B8				05C7
+5BC			shuruq
+5BD			siluq
+5BF				FB1E
+5C0			legarmeh	007C
+5C3				003A
+5C5				05B4
+5C6				05E0
+5C7				05B8
+5D0			aleph	2135
+5D1				2136
+5D2				2137
+5D3				2138
+5E6			zade
+5F0			tsvey vovn
+5F2			tsvey yudn
+5F3				0027
+5F4				0022
+606				221B
+607				221C
+609				2030
+60A				2031
+60C				002C 2E32 2E41	arabic comma|arabic|comma
+611				FD47
+612				FD40
+613				FD41
+616			ARABIC SMALL HIGH LIGATURE ALEF WITH YEH BARREE
+61B				003B 204F 2E35	arabic semicolon|arabic|semi-colon|semicolon
+61C	ALM			200F
+61F				003F 2E2E	arabic question mark|arabic|mark|question
+621				02BE
+639				01B9 02BF
+640			kashida
+649				0626
+64A				08A8
+64D				10EFA
+652				06E1
+653				0897 089C 089E 089F
+657			ulta pesh
+66A				0025
+66C				0027 2019
+66D				002A
+6A9			kaf mashkula
+6AC				0762
+6C0			arabic letter hamzah on ha (1.0)
+6CC				0649 064A
+6CD				0620
+6E1			Arabic jazm	0652
+6E5				08D3 08F3
+709			SYRIAC SUBLINEAR COLON SKEWED LEFT
+70B				00F7
+70F			SAM
+740				1DF8
+762				06AC
+763				06AD
+76C				0291
+7EA				07D9
+7EB				0304
+7EC				0303
+7ED				0307
+7EE				0302
+7F2				0323
+7F3				0308
+7F4				02BC
+7F5				02BB
+7FA				005F 0640
+7FD				032A
+7FE				07D8
+7FF				07D5
+81C			fatha al-nida
+81E			fatha al-ima
+821			fatha al-iha
+825			fatha
+826			damma
+829			kasra
+830			word separator
+831			interruption
+832			restraint
+833			prayer
+834			surprise
+835			question
+838			shouting
+839			end of section
+83A			outburst
+83B			teaching
+83C			submissiveness
+83D			full stop
+83E			rest
+840			a
+845			u
+847			pharyngeal hu
+849			i
+856			di
+860				0D19
+861				0D1C
+862				0D1E
+863				0D1F
+864				0D23
+865				0D29
+866				0D2D
+867				0D30
+868				0D33
+869				0D34
+86A				0D37
+88F			arnoon
+897				0653
+89C				0653
+8A1				0253
+8A8				01B4
+8A9				0272
+8AA			bottya-reh
+8AB			nota-wa
+8AC			bottya-yeh
+8B4				06AE
+8BB				06A1 06A2
+8BC				066F 06A7 08C4
+8BD				06BA 0646
+8C4				08BC
+8CB				10EC5
+8CC			sign of waqf
+8D9				10EFB
+8DD				10EFD
+8F0			successive fathatan
+8F1			successive dammatan
+8F2			successive kasratan
+900			vaidika adhomukha candrabindu
+901			anunasika	0310
+902			bindu
+945			candra
+94D			halant (the preferred Hindi name)
+950				1F549
+951			Vedic tone svarita	1CDA
+952			Vedic tone anudatta	1CDC
+953				0300
+954				0301
+964			purna viram
+965			deergh viram
+979				0AF9
+980			siddham, siddhirastu
+9AC			Bengali va, wa
+9CD			hasant (Bengali term for halant)
+9E4				0964
+9E5				0965
+9F0			Assamese letter ra
+9F1			Assamese letter wa|bengali letter va with lower diagonal (1.0)
+9F2			taka
+9F3			Bangladeshi taka
+9FA			ishvar|svargiya
+9FE				09BD 111C9 1145E
+A05			aira
+A3C			pairin bindi
+A3E			kanna
+A3F			sihari
+A40			bihari
+A41			aunkar
+A42			dulainkar
+A47			lanvan
+A48			dulanvan
+A4B			hora
+A4C			kanaura
+A64				0964
+A65				0965
+A76				111C7
+AE4				0964
+AE5				0965
+AF9				0979
+B2C				0B35
+B2F			ja
+B35				0B2C
+B5C			dda
+B5D			ddha
+B5F			ya
+B64				0964
+B65				0965
+B71				0B13 0B35
+B83			aytham
+B99				11FDA
+BA4				11FDC
+BAA			maa	11FC8
+BB3				11FDC
+BB5				11FD0
+BCD			pulli
+BE4				0964
+BE5				0965
+BF3			naal, naali/padi|pillaiyaar suli	11FD9
+BF4			maatham
+BF5			varudam
+BF6			patru
+BF7			eduppu	11FE8
+BF8			merpadi
+BF9			rupai	11FE6
+BFA			enn, niluvai	11FE9
+C01			arasunna
+C02			sunna
+C4D			halant (the preferred name)
+C5D				0CDD 0D7B
+C64				0964
+C65				0965
+C77			siddhirastu	A8FC 111DB
+C84			siddhirastu	A8FC 111DB
+CDD				0C5D 0D7B
+CDE			KANNADA LETTER LLLA
+CE4				0964
+CE5				0965
+CF1				1CF5
+CF2				1CF6
+D1A			cha
+D1B			chha
+D1E			nha
+D1F			ta
+D20			tta
+D21			hard da
+D22			hard dda
+D23			hard na
+D24			tha
+D25			ttha
+D26			soft da
+D27			soft dda
+D34			zha
+D36			soft sha
+D37			sha
+D3D			praslesham
+D4C				0D57
+D4D			candrakkala (the preferred name)|vowel half-u
+D57				0D4C
+D58			arakaani
+D59			aramaa
+D5A			muunnukaani
+D5B			orumaa
+D5C			rantumaa
+D5D			muunnumaa
+D5E			naalumaa
+D64				0964
+D65				0965
+D73			kaal	A830
+D74			ara	A831
+D75			mukkaal	A832
+D76			maakaani
+D77			arakkaal
+D78			muntaani
+D82			anusvara
+D83			visarga
+D85			sinhala letter a
+D86			sinhala letter aa
+D87			sinhala letter ae
+D88			sinhala letter aae
+D89			sinhala letter i
+D8A			sinhala letter ii
+D8B			sinhala letter u
+D8C			sinhala letter uu
+D8D			sinhala letter vocalic r
+D8E			sinhala letter vocalic rr
+D8F			sinhala letter vocalic l
+D90			sinhala letter vocalic ll
+D91			sinhala letter e
+D92			sinhala letter ee
+D93			sinhala letter ai
+D94			sinhala letter o
+D95			sinhala letter oo
+D96			sinhala letter au
+D9A			sinhala letter ka
+D9B			sinhala letter kha
+D9C			sinhala letter ga
+D9D			sinhala letter gha
+D9E			sinhala letter nga
+D9F			sinhala letter nnga
+DA0			sinhala letter ca
+DA1			sinhala letter cha
+DA2			sinhala letter ja
+DA3			sinhala letter jha
+DA4			sinhala letter nya
+DA5			sinhala letter jnya
+DA6			sinhala letter nyja
+DA7			sinhala letter tta
+DA8			sinhala letter ttha
+DA9			sinhala letter dda
+DAA			sinhala letter ddha
+DAB			sinhala letter nna
+DAC			sinhala letter nndda
+DAD			sinhala letter ta
+DAE			sinhala letter tha
+DAF			sinhala letter da
+DB0			sinhala letter dha
+DB1			sinhala letter na
+DB3			sinhala letter nda
+DB4			sinhala letter pa
+DB5			sinhala letter pha
+DB6			sinhala letter ba
+DB7			sinhala letter bha
+DB8			sinhala letter ma
+DB9			sinhala letter mba
+DBA			sinhala letter ya
+DBB			sinhala letter ra
+DBD			sinhala letter la
+DC0			sinhala letter va
+DC1			sinhala letter sha
+DC2			sinhala letter ssa
+DC3			sinhala letter sa
+DC4			sinhala letter ha
+DC5			sinhala letter lla
+DC6			sinhala letter fa
+DCA			virama
+DCF			sinhala vowel sign aa
+DD0			sinhala vowel sign ae
+DD1			sinhala vowel sign aae
+DD2			sinhala vowel sign i
+DD3			sinhala vowel sign ii
+DD4			sinhala vowel sign u
+DD6			sinhala vowel sign uu
+DD8			sinhala vowel sign vocalic r
+DD9			sinhala vowel sign e
+DDA			sinhala vowel sign ee
+DDB			sinhala vowel sign ai
+DDC			sinhala vowel sign o
+DDD			sinhala vowel sign oo
+DDE			sinhala vowel sign au
+DDF			sinhala vowel sign vocalic l
+DF2			sinhala vowel sign vocalic rr
+DF3			sinhala vowel sign vocalic ll
+DF4				11FFF
+E2E			ho nok huk
+E2F			paiyan noi
+E32				0E45
+E37			sara uue
+E43			sara ai mai muan
+E44			sara ai mai malai
+E45			lakkhang yao	0E32
+E46			mai yamok
+E47			mai taikhu
+E4C				17CD
+E4D			nikkhahit
+E4E				0ECE
+E4F				17D9
+E5B				17DA
+E81			ko kay
+E82			kho khay
+E84			kho khuay
+E87			ngo ngu, ngo ngua
+E88			co cok, co cua
+E8A			so sang
+E8D			nyo nyung
+E94			do dek
+E95			to ta
+E96			tho thong
+E97			tho thung
+E99			no nok
+E9A			bo be, bo bet
+E9B			po pa
+E9C			pho pheng
+E9D			LAO LETTER FO FON|fo fa
+E9E			pho phu
+E9F			LAO LETTER FO FAY
+EA1			mo mew, mo ma
+EA2			yo ya
+EA3			LAO LETTER RO|ro rot
+EA5			LAO LETTER LO|lo ling
+EA7			wo wi
+EAA			so sya
+EAB			ho hay, ho han
+EAD			o o
+EAE			ho hya, ho hyan
+EBB			mai kong
+EBD			nyo fyang
+EC3			mai muan
+EC4			mai may
+ECE				0E4E
+F04				1800
+F0B			tsek
+F0D			shey	0964
+F0E				0965
+F14				17D6
+F1C				1F746
+F1F			deka dena	0FCE
+F65			reversed sha
+F6A				0F62
+F71			a-chung
+F7E			anusvara
+F7F			visarga
+F83				0901
+F84			srog med	094D
+F85				093D
+F88				1CF5 1882
+F89				1CF6 1884
+F8C				1883
+FAD			wa-zur, wa-btags (wa ta)
+FB0			a-chung	0F71
+FB1			ya-btags (ya ta)
+FB2			ra-btags (ra ta)
+FB5			reversed subjoined sha
+FBF				203B
+FC4				1F514
+FCA				262F
+FCC				0FD6
+FCE			dena deka	0F1F
+FD0			TIBETAN MARK BKA- SHOG GI MGO RGYAN
+FD2			nyi tsek
+FD3			da nying yik go dun ma
+FD4			da nying yik go kab ma
+FD5			gyung drung nang -khor	5350
+FD6			gyung drung phyi -khor	534D
+FD7			gyung drung nang -khor bzhi mig can
+FD8			gyung drung phyi -khor bzhi mig can
+1037			aukmyit
+103A			killer (always rendered visibly)
+104A				0964
+104B				0965
+10A0				2D00
+10D0				1C90
+10FB				2056
+1100			G
+1101			GG
+1102			N
+1103			D
+1104			DD
+1105			R
+1106			M
+1107			B
+1108			BB
+1109			S
+110A			SS
+110C			J
+110D			JJ
+110E			C
+110F			K
+1110			T
+1111			P
+1112			H
+1161			A
+1162			AE
+1163			YA
+1164			YAE
+1165			EO
+1166			E
+1167			YEO
+1168			YE
+1169			O
+116A			WA
+116B			WAE
+116C			OE
+116D			YO
+116E			U
+116F			WEO
+1170			WE
+1171			WI
+1172			YU
+1173			EU
+1174			YI
+1175			I
+11A8			G
+11A9			GG
+11AA			GS
+11AB			N
+11AC			NJ
+11AD			NH
+11AE			D
+11AF			L
+11B0			LG
+11B1			LM
+11B2			LB
+11B3			LS
+11B4			LT
+11B5			LP
+11B6			LH
+11B7			M
+11B8			B
+11B9			BS
+11BA			S
+11BB			SS
+11BC			NG
+11BD			J
+11BE			C
+11BF			K
+11C0			T
+11C1			P
+11C2			H
+11EC			HANGUL JONGSEONG YESIEUNG-KIYEOK
+11ED			HANGUL JONGSEONG YESIEUNG-SSANGKIYEOK
+11EE			HANGUL JONGSEONG SSANGYESIEUNG
+11EF			HANGUL JONGSEONG YESIEUNG-KHIEUKH
+124A				1E7F0
+124C				1E7F1
+124D				1E7F2
+12B2				1E7F5
+12B4				1E7F6
+12B5				1E7F7
+12C0				1E7E8
+12C2				1E7E9
+12C4				1E7EA
+12C5				1E7EB
+1312				1E7F8
+1314				1E7F9
+1315				1E7FA
+1381				1E7ED
+1382				1E7EE
+1385				1E7F3
+1386				1E7F4
+1389				1E7FB
+138A				1E7FC
+138D				1E7FD
+138E				1E7FE
+142A				22A4
+156F				002A
+166D				2627
+166E				2E3C
+1680				0020
+16A6				00FE
+16B9				01BF
+1715				1734
+171F			Zambales ra
+1734				1715
+1735				0964
+1736				0965
+17C6			srak am|anusvara	0E4D 1036
+17C7			srak ah|visarga	1038
+17CD				0E4C
+17D3				19E0
+17D4				0E2F 104A
+17D5				0E5A 104B
+17D6				00F7 0F14
+17D7				0E46
+17D9				0E4F
+17DA				0E5B
+17DC				093D
+17DD				17D1
+1800				0F04
+1806				00AD
+180B	FVS1
+180C	FVS2
+180D	FVS3
+180E	MVS
+180F	FVS4
+1820				0430
+1821				044D
+1822				0438
+1823				043E
+1824				0443
+1825				04E9
+1826				04AF
+1828				043D
+182A				0431
+182B				043F
+182C				0445
+182D				0433
+182E				043C
+182F				043B
+1830				0441
+1831				0448
+1832				0442
+1833				0434
+1834				0447
+1835				0436
+1836				0439
+1837				0440
+1838				0432
+1839				0444
+183A				0445
+183B				043A
+183C				0446
+183D				0437
+183E				0445
+183F				0436
+1880				0F83
+1881				0F7F
+1882				0F88
+1884				0F89
+1885				0F85
+191D			jnya
+1AA3			courtyard
+1AA4			oyster
+1AA5			flower	2055
+1AA7				0E46
+1AAB				0E5A
+1AB7				0328 0345
+1ABF				02B7
+1AC6			superscript octothorp
+1AC7			omega above	032B 1DF1
+1AC8				031F
+1ACB				030B
+1ADB				031E
+1AE0				0318 0486 2CF1
+1AE1				0319 0485 2CF0
+1AE2				0304 0320
+1AE3				033A
+1AE4				033B
+1AE5				033C
+1AE6			turned omega below	032B 033C
+1AE7			turned omega above
+1AE8				0347
+1AE9				031A 0349
+1AEA				034E
+1AEB				0362
+1B00			ardhacandra
+1B01			candrabindu
+1B02			anusvara
+1B03			final r	A982
+1B04			visarga
+1B05			a
+1B06			aa
+1B07			i
+1B08			ii
+1B09			u
+1B0A			uu
+1B0B			vocalic r
+1B0C			vocalic rr
+1B0D			vocalic l
+1B0E			vocalic ll
+1B0F			e
+1B10			ai
+1B11			o
+1B12			au
+1B14			kha
+1B16			gha
+1B19			cha
+1B1B			jha
+1B1D			tta
+1B1E			ttha
+1B1F			dda
+1B20			ddha
+1B21			nna
+1B23			tha
+1B25			dha
+1B28			pha
+1B2A			bha
+1B30			sha
+1B31			ssa
+1B34			nukta
+1B35			aa
+1B36			i
+1B37			ii
+1B38			u
+1B39			uu
+1B3A			vocalic r
+1B3B			vocalic rr
+1B3C			vocalic l
+1B3D			vocalic ll
+1B3E			e
+1B3F			ai
+1B40			o
+1B41			au
+1B42			ae
+1B43			oe
+1B44			virama
+1B4C				A998
+1B5A			section
+1B5B			honorific section
+1B5C			punctuation ring
+1B5D			colon
+1B5E			danda	0964
+1B5F			double danda	0965
+1B60			line-breaking hyphen
+1B7D			end of text
+1B7E			end of text
+1B7F				1B5A
+1B80			anusvara
+1B81			final r
+1B82			visarga
+1BA1			subjoined ya
+1BA2			subjoined ra
+1BA3			subjoined la
+1BA4			i
+1BA5			u
+1BA6			ae
+1BA7			o
+1BA8			e
+1BA9			eu
+1BAA			virama
+1BAC			subjoined ma
+1BAD			subjoined wa
+1BBA			gemination mark
+1BBD			SUNDANESE LETTER ARCHAIC I
+1BE7			kebereten
+1BE8			ketolongen
+1BE9			talinga
+1BEA			ulua
+1BEB			haluan
+1BEC			siala ulu
+1BED			hatulungan
+1BEE			boruta
+1BEF			haboritan for simalungun sa
+1BF0			amisara
+1BF1			hajoringan
+1BF2			virama
+1BF3			virama
+1C80				0432
+1C81				0434
+1C82				043E
+1C83				0441
+1C85				0442
+1C86				044A
+1C87				0463
+1C88				0479 A64B
+1C8A				050F
+1C90				10D0
+1CD0			vaidika saamasvara karshanna
+1CD1			vaidika svarita uurdhva shara
+1CD2			vaidika saamasvara prenkha
+1CD3			vaidika saamagaana yogakaala
+1CD5			vaidika svarita adho nyubja
+1CD6			vaidika svarita adhah konna
+1CD7			vaidika svarita adho vakra rekhaa
+1CD8			vaidika svarita adho'rdha vakra
+1CD9			vaidika svarita adhah samyukta rekhaa
+1CDA			vaidika svarita uurdhva dvi rekhaa	0951
+1CDB			vaidika svarita uurdhva tri rekhaa
+1CDC			vaidika svarita adho rekhaa	0952
+1CDD			vaidika svarita adho bindu
+1CDE			vaidika svarita adho dvi bindu
+1CDF			vaidika svarita adhas tri bindu
+1CE0			vaidika uurdhva vakra rekhaa
+1CE1			vaidika svarita dvi vakra khannda
+1CE2			vaidika madhyarekhaa
+1CE3			vaidika visarga dakshinnatah uurdhvaga
+1CE4			vaidika visarga vaamatah uurdhvaga
+1CE5			vaidika visarga vaamatah adhoga
+1CE6			vaidika visarga dakshinnatah adhoga
+1CE7			vaidika visarga dakshinnatah uurdhva vakra
+1CE8			vaidika visarga vaamatah adho vakra
+1CE9			vaidika anusvaara antarmukha
+1CEA			vaidika anusvaara naagaphanna
+1CEB			vaidika anusvaara vaamagomukha
+1CEC			vaidika anusvaara vaamagomukha sa-vakra
+1CED			vaidika tiryak
+1CEE			vaidika anusvaara anugaamii
+1CEF			vaidika anusvaara dakshinnamukha
+1CF0			vaidika anusvaara ttha-sadrisha
+1CF1			vaidika anusvaara ubhayato mukha
+1CF2			vaidika jihvaamuuliiya upadhmaaniiya
+1CF5				0CF1 0F88 11003 111C2 11460 11A84
+1CF6				0CF2 0F89 11004 111C3 11461 11A85
+1CF7			vaidika saamagaana atikrama
+1D03				0243
+1D08				025C 1D4C
+1D0B				0138 043A
+1D0E				0438 1D3B
+1D10				0254 2184
+1D18				1D29
+1D1B				0442
+1D23				04E1
+1D25				0639 A725
+1D29				1D18
+1D2B				043B
+1D5C				A725
+1D77				10F9
+1D78				1D34
+1D79				0067 021D 0261 0263 A7D1
+1D7A				03B8
+1D7B				0197
+1D7E				0289
+1D86				0271
+1D87				014B
+1D8E				0225
+1D94				025D
+1D95				025A
+1DA6				1D35
+1DAB				1D38
+1DB0				1D3A
+1DB8				1D41
+1DC0				0300 1FED
+1DC1				0301 0344 1FEE
+1DC3				0306
+1DC4				0303
+1DF1				1ABF 1AC7
+1DF5				031D
+1DF7				A67C
+1DF8				0358 0740
+1DF9				033A
+1DFE				0354
+1E37				0325
+1E5B				0325
+1E93				0638
+1E9C				A7A9
+1E9E				00DF A7D6
+1E9F				03B4
+1FBF				02BC
+1FFE				02BD
+2001			mutton quad
+2002		ensp	nut
+2003		emsp	mutton
+2004		emsp13	thick space
+2005		emsp14	mid space
+2007		numsp
+2008		puncsp
+2009		thinsp	narrow space	202F
+200A		hairsp
+200B	ZWSP	ZeroWidthSpace
+200C	ZWNJ	zwnj
+200D	ZWJ	zwj
+200E	LRM	lrm
+200F	RLM	rlm		061C
+2010		dash		002D 00AD	hyphen|dash
+2013		ndash			en dash|dash|en
+2014		mdash		2E3A 30FC	em dash|dash|em
+2015		horbar	quotation dash		horizontal bar|bar|dash|horizontal|line
+2016		Vert		20E6 2225 23F8
+2017				005F 0333
+2018		lsquo	single turned comma quotation mark	0027 02BB 275B	left apostrophe|apostrophe|left|quote|single|smart
+2019		rsquo	single comma quotation mark	0027 02BC 275C	right apostrophe|apostrophe|quote|right|single|smart
+201A		sbquo	low single comma quotation mark		low right apostrophe|apostrophe|low|quote|right
+201B			single reversed comma quotation mark	02BD
+201C		ldquo	double turned comma quotation mark	0022 275D 301D	left quotation mark|double|left|mark|quotation|quote|smart
+201D		rdquo	double comma quotation mark	0022 2033 275E 301E	right quotation mark|double|mark|quotation|quote|right|smart
+201E		bdquo	low double comma quotation mark	2E42 301F	low right quotation mark|double|low|mark|quotation|quote|right|smart
+201F			double reversed comma quotation mark
+2020		dagger	obelisk, long cross, oblong cross	2E38	dagger sign|dagger|obelisk|obelus|sign
+2021		Dagger	diesis, double obelisk	2E4B	double dagger sign|dagger|double|obelisk|obelus|sign
+2022		bull	black small circle	00B7 2024 2219 25D8 25E6	bullet|dot
+2023				220E 25B8
+2024				00B7 2022 2219
+2025		nldr
+2026		hellip	three dot leader	22EE FE19	ellipsis|dots|omission
+2027					hyphenation point|dash|hyphen|hyphenation|point
+202A	LRE
+202B	RLE
+202C	PDF
+202D	LRO
+202E	RLO
+202F	NNBSP		no-break thin space	00A0 2005 2009
+2030		permil	permille, per thousand	0025 0609	per mille|mil|mille|per|permil|permille
+2031		pertenk	permyriad	0025 060A
+2032		prime	minutes, feet	0027 00B4 02B9	prime
+2033		Prime	seconds, inches	0022 02BA 201D 3003 301E	double prime|double|prime
+2034		tprime	lines (old measure, 1/12 of an inch)		triple prime|prime|triple
+2035		bprime		0060
+2036				301D
+2038				2303 A788	caret
+2039		lsaquo	left pointing single guillemet	003C 2329 3008
+203A		rsaquo	right pointing single guillemet	003E 232A 3009
+203B			Japanese kome|Urdu paragraph separator	0FBF 200AD	reference mark|mark|reference
+203C				0021
+203D				0021 003F 2E18 1F679	interrobang|interabang
+203E		oline	spacing overscore		overline|overstrike|vinculum
+203F			Greek enotikon	2323
+2040			z notation sequence concatenation	2322
+2041		caret		22CC
+2042					asterism|dinkus|stars
+2043		hybull		002D
+2044		frasl	solidus (in typography)	002F 2215	fraction slash|fraction|slash|stroke|virgule
+2045				2E20 2E55
+204A				0026 2E52 1F670
+204B				00B6 2E4D
+204E				002A 0359
+204F		bsemi		003B 061B
+2050				AB5B
+2052			abzüglich (German), med avdrag av (Swedish), piska (Swedish, "whip")	0025 066A 00F7
+2053				007E
+2055			phul, puspika	274B
+2056				10FB
+2057		qprime
+2059			Greek pentonkion|quincunx	2684
+205A				FE30 1015B
+205D			Epidaurean acrophonic symbol three	22EE 2AF6 FE19
+205E				2E3D
+205F	MMSP	MediumSpace
+2060	WJ	NoBreak		FEFF
+2061		af
+2062		it
+2063		ic	invisible comma
+2066	LRI
+2067	RLI
+2068	FSI
+2069	PDI
+2072				00B2
+2073				00B3
+207B					superscript minus|minus|superscript
+20A0				20AC
+20A2					cruzeiro|BRB|currency
+20A3				A798	french franc|currency|franc|french
+20A4				00A3 20BA	lira|currency
+20A5					mill|mil
+20A7				20B1
+20A8				20B9	rupee|currency
+20A9					won|KPW|KRW
+20AA			shekel
+20AC		euro		20A0	euro|currency|EUR
+20B0					german penny|currency|german|penny|pfennig
+20B1			Filipino peso sign	0024 20A7	peso
+20B3					austral|ARA|currency
+20B5				00A2 023B
+20B6					livre tournois|currency|livre|tournois
+20B7					spesmilo|currency
+20B8				2351 2564 3012
+20B9				0930	indian rupee|currency|indian|rupee
+20BB				2133
+20BD					ruble|currency
+20BF					bitcoin|BTC
+20DB		tdot	third derivative
+20DC		DotDot	fourth derivative
+20DD			JIS composition circle|Cyrillic combining ten thousands sign	25CB 25EF 3007
+20DE				25A1
+20DF				25C7
+20E0				1F6C7
+20E1				034D
+20E2				239A 1F5B5
+20E4				25B3
+20E5				005C
+20E6			z notation finite function diacritic	2016 21FB 2901 2915
+20E7			actuarial bend	2309
+20E9			contraction operator	0346
+20EA				2190
+20EB			long double slash overlay
+2101			aux soins (de)	214D
+2102		Copf	the set of complex numbers
+2103			degrees centigrade
+2104			clone
+2105		incare
+2107				0045
+210A		gscr	real number symbol
+210B		Hscr	Hamiltonian operator
+210C		Hfr	Hilbert space
+210D		Hopf
+210E		planckh	height, specific enthalpy, ...
+210F		hbar	reduced Planck constant, Dirac constant	045B
+2110		Iscr
+2111		image	imaginary part
+2112		Lscr	Laplace transform
+2113		ell	mathematical symbol 'ell'|liter (traditional symbol)	1D4C1
+2114			pounds	0023
+2115		Nopf	natural number
+2116		numero		0023 00BA
+2117		copysr	published|phonorecord sign	00A9 24C5	sound recording copyright|copyright|recording|sound
+2118		weierp	WEIERSTRASS ELLIPTIC FUNCTION
+2119		Popf
+211A		Qopf	the set of rational numbers
+211B		Rscr	Riemann Integral
+211C		real	real part
+211D		Ropf	the set of real numbers
+211E		rx	recipe|cross ratio
+2121				260E 2706 1F4DE
+2122		trade		1F12E
+2124		Zopf	the set of integers
+2125				0292 1F773 2CF04
+2126				260A
+2127		mho	mho	01B1 03A9 260B
+2128		Zfr
+2129		iiota		03B9
+212C		Bscr	Bernoulli function
+212D		Cfr
+212E				0065
+212F		escr	error|natural exponent
+2130		Escr	emf (electromotive force)
+2131		Fscr	Fourier transform
+2132			Claudian digamma inversum	0046 03DC
+2133		Mscr	M-matrix (physics)|German Mark currency symbol, before WWII	20BB
+2134		oscr	order, of inferior order to
+2135		alefsym
+2136		beth
+2137		gimel
+2138		daleth
+2139				1F6C8
+213B				2121 1F4E0
+2141			game	A4E8
+2142				A4F6
+2144				11FB0
+2145		DD
+2146		dd
+2147		ee
+2148		ii
+214B				0026
+214D				2101
+214E				03DD
+2153		frac13
+2154		frac23
+2155		frac15
+2156		frac25
+2157		frac35
+2158		frac45
+2159		frac16
+215A		frac56
+215B		frac18
+215C		frac38
+215D		frac58
+215E		frac78
+2183			apostrophic C|Claudian antisigma	0186 03FD
+2184				0254 037B
+2185				03DA
+2186				16CE 2193
+218B				0190 2107 A72B
+2190		larr		20EA	left-pointing arrow|arrow|left|left-pointing
+2191		uarr			up-pointing arrow|arrow|up|up-pointing
+2192		rarr	z notation total function		right-pointing arrow|arrow|right|right-pointing
+2193		darr		1F8C0	down-pointing arrow|arrow|down|down-pointing
+2194		harr	z notation relation
+2195		varr
+2196		nwarr
+2197		nearr
+2198		searr
+2199		swarr
+219A		nlarr			leftwards arrow stroke|arrow|leftwards|stroke
+219B		nrarr			rightwards arrow stroke|arrow|rightwards|stroke
+219C				2B3F	leftwards wave arrow|arrow|leftwards|wave
+219D		rarrw			rightwards wave arrow|arrow|rightwards|wave
+219E		Larr	fast cursor left	2BEC	leftwards two headed arrow|arrow|headed|leftwards|two
+219F		Uarr	fast cursor up		upwards two headed arrow|arrow|headed|two|upwards
+21A0		Rarr	z notation total surjection|fast cursor right		rightwards two headed arrow|arrow|headed|rightwards|two
+21A1		Darr	form feed|fast cursor down		downwards two headed arrow|arrow|downwards|headed|two
+21A2		larrtl			leftwards arrow tail|arrow|leftwards|tail
+21A3		rarrtl	z notation total injection		rightwards arrow tail|arrow|rightwards|tail
+21A4		mapstoleft			leftwards arrow from bar|arrow|bar|from|leftwards
+21A5		mapstoup			upwards arrow from bar|arrow|bar|from|upwards
+21A6		map	z notation maplet		rightwards arrow from bar|arrow|bar|from|rightwards
+21A7		mapstodown	depth symbol		downwards arrow from bar|arrow|bar|downwards|from
+21A8					up down arrow with base|arrow|base|down|up|with
+21A9		larrhk
+21AA		rarrhk
+21AB		larrlp			leftwards arrow loop|arrow|leftwards|loop
+21AC		rarrlp			rightwards arrow loop|arrow|loop|rightwards
+21AD		harrw			left right wave arrow|arrow|left|right|wave
+21AE		nharr			left right arrow stroke|arrow|left|right|stroke
+21AF			electrolysis	2B4D	downwards zigzag arrow|arrow|downwards|zigzag
+21B0		lsh			upwards arrow tip leftwards|arrow|leftwards|tip|upwards
+21B1		rsh			upwards arrow tip rightwards|arrow|rightwards|tip|upwards
+21B2		ldsh		1FBB4	downwards arrow tip leftwards|arrow|downwards|leftwards|tip
+21B3		rdsh			downwards arrow tip rightwards|arrow|downwards|rightwards|tip
+21B4			line feed		rightwards arrow corner downwards|arrow|corner|downwards|rightwards
+21B5		crarr		23CE	downwards arrow corner leftwards|arrow|corner|downwards|leftwards
+21B6		cularr			anticlockwise top semicircle arrow|anticlockwise|arrow|semicircle|top
+21B7		curarr			clockwise top semicircle arrow|arrow|clockwise|semicircle|top
+21B8			home		north west arrow long bar|arrow|bar|long|north|west
+21B9			tab with shift tab	2B7E	leftwards over rightwards arrow bars|arrow|bar|bars|leftwards|over|rightwards
+21BA		olarr			anticlockwise open circle arrow|anticlockwise|arrow|circle|open
+21BB		orarr			clockwise open circle arrow|arrow|circle|clockwise|open
+21BC		lharu			leftwards harpoon barb upwards|barb|harpoon|leftwards|upwards
+21BD		lhard			leftwards harpoon barb downwards|barb|downwards|harpoon|leftwards
+21BE		uharr			upwards harpoon barb rightwards|barb|harpoon|rightwards|upwards
+21BF		uharl			upwards harpoon barb leftwards|barb|harpoon|leftwards|upwards
+21C0		rharu			rightwards harpoon barb upwards|barb|harpoon|rightwards|upwards
+21C1		rhard			rightwards harpoon barb downwards|barb|downwards|harpoon|rightwards
+21C2		dharr			downwards harpoon barb rightwards|barb|downwards|harpoon|rightwards
+21C3		dharl			downwards harpoon barb leftwards|barb|downwards|harpoon|leftwards
+21C4		rlarr		1F8D0	rightwards arrow over leftwards arrow|arrow|leftwards|over|rightwards
+21C5		udarr			up-pointing and down-pointing arrows|and|arrow|arrows|down|down-pointing|up|up-pointing
+21C6		lrarr			left-pointing over right-pointing arrows|arrow|arrows|left|left-pointing|over|right|right-pointing
+21C7		llarr			leftwards paired arrows|arrows|leftwards|paired
+21C8		uuarr			upwards paired arrows|arrows|paired|upwards
+21C9		rrarr			rightwards paired arrows|arrows|paired|rightwards
+21CA		ddarr			downwards paired arrows|arrows|downwards|paired
+21CB		lrhar			leftwards harpoon over rightwards harpoon|harpoon|leftwards|over|rightwards
+21CC		rlhar		1F8D1	rightwards harpoon over leftwards harpoon|harpoon|leftwards|over|rightwards
+21CD		nlArr			leftwards double arrow stroke|arrow|double|leftwards|stroke
+21CE		nhArr			left right double arrow stroke|arrow|double|left|right|stroke
+21CF		nrArr			rightwards double arrow stroke|arrow|double|rightwards|stroke
+21D0		lArr			leftwards double arrow|arrow|double|leftwards
+21D1		uArr			upwards double arrow|arrow|double|upwards
+21D2		rArr			rightwards double arrow|arrow|double|rightwards
+21D3		dArr			downwards double arrow|arrow|double|downwards
+21D4		hArr			left right double arrow|arrow|double|left|right
+21D5		vArr
+21D6		nwArr			north west double arrow|arrow|double|north|west
+21D7		neArr			north east double arrow|arrow|double|east|north
+21D8		seArr			south east double arrow|arrow|double|east|south
+21D9		swArr			south west double arrow|arrow|double|south|west
+21DA		lAarr			leftwards triple arrow|arrow|leftwards|triple
+21DB		rAarr			rightwards triple arrow|arrow|rightwards|triple
+21DC				2B33	leftwards squiggle arrow|arrow|leftwards|squiggle
+21DD		zigrarr			rightwards squiggle arrow|arrow|rightwards|squiggle
+21DE			page up		upwards arrow double stroke|arrow|double|stroke|upwards
+21DF			page down		downwards arrow double stroke|arrow|double|downwards|stroke
+21E0					leftwards dashed arrow|arrow|dashed|leftwards
+21E1					upwards dashed arrow|arrow|dashed|upwards
+21E2					rightwards dashed arrow|arrow|dashed|rightwards
+21E3					downwards dashed arrow|arrow|dashed|downwards
+21E4		larrb	leftward tab		leftwards arrow bar|arrow|bar|leftwards
+21E5		rarrb	rightward tab		rightwards arrow bar|arrow|bar|rightwards
+21E6				2B00	leftwards hollow arrow|arrow|hollow|leftwards
+21E7			shift|level 2 select (ISO 9995-7)		upwards hollow arrow|arrow|hollow|upwards
+21E8			group select (ISO 9995-7)		rightwards hollow arrow|arrow|hollow|rightwards
+21E9					downwards hollow arrow|arrow|downwards|hollow
+21EA			caps lock		upwards hollow arrow from bar|arrow|bar|from|hollow|upwards
+21EB			level 2 lock
+21EC			capitals (caps) lock	2BB8
+21ED			numeric lock
+21EE			level 3 select
+21EF			level 3 lock
+21F0			group lock
+21F1			home
+21F2			end
+21F3			scrolling	2B04
+21F4				2B30
+21F5		duarr			downwards arrow leftwards upwards arrow|arrow|downwards|leftwards|upwards
+21F6				2B31
+21F8			z notation partial function
+21F9			z notation partial relation
+21FB			z notation finite function
+21FC			z notation finite relation
+21FD		loarr
+21FE		roarr
+21FF		hoarr
+2200		forall	universal quantifier		for all|all|any|for|given|universal
+2201		comp		0297
+2202		part			partial differential|differential|partial
+2203		exist	existential quantifier		there exists|exists|there
+2204		nexist
+2205		empty	null set	00D8 2300	empty set|empty|mathematics|operator|set
+2206			Laplace operator|forward difference|symmetric difference (in set theory)	0394 25B3	increment|triangle
+2207		nabla	backward difference|gradient, del	25BD	nabla|triangle
+2208		isin			element of|contains|element|membership|of|set
+2209		notin			not an element|an|element|not
+220A				03F5
+220B		ni	such that		contains as member|as|contains|element|member
+220C		notni
+220D				03F6
+220E			q.e.d.	2023 25AE	end proof|end|halmos|proof|q.e.d.|qed|tombstone
+220F		prod	product sign	03A0	n-ary product|logic|n-ary|product
+2210		coprod	coproduct sign
+2211		sum	summation sign	03A3 2140	n-ary summation|mathematics|n-ary|summation
+2212		minus		002D 2796	minus sign|minus|sign|subtract
+2213		mp		00B1	minus-or-plus|plus-minus
+2214		plusdo
+2215				002F 2044 27CB	division slash|division|slash|stroke|virgule
+2216		setmn		005C 27CD 29F5
+2217		lowast		002A	asterisk operator|asterisk|operator|star
+2218		compfn	composite function|APL jot	00B0 0970 25E6 10B39	ring operator|composition|operator|ring
+2219				00B7 2022 2024	bullet operator|bullet|operator
+221A		radic	radical sign	2713	square root|radical|radix|root|square|surd
+221B				0606
+221C				0607
+221D		prop		03B1	proportional|proportionality
+221E		infin			infinity sign|infinity|sign
+221F		angrt	with (in chess notation)	2BFE	right angle|angle|mathematics|right
+2220		ang		299F	angle|acute
+2221		angmsd
+2222		angsph	angle arc
+2223		mid	such that|APL stile	007C 01C0	divides|divisor
+2224		nmid
+2225		par		01C1 2016	parallel
+2226		npar
+2227		and	wedge, conjunction	22C0 2303 27D1	logical and|ac|and|atque|logical|wedge
+2228		or	vee, disjunction	22C1 2304 27C7
+2229		cap	cap, hat	22C2	intersection|set
+222A		cup	cup	22C3	union|collection|set
+222B		int		0283	integral|calculus
+222C		Int			double integral|calculus|double|integral
+222D		tint		2A0C
+222E		oint		2A15	contour integral|contour|integral
+222F		Conint
+2230		Cconint
+2231		cwint
+2232		cwconint
+2233		awconint
+2234		there4		26EC	therefore|logic
+2235		becaus			because|logic
+2236		ratio		003A	ratio
+2237		Colon			proportion|proportionality
+2238		minusd	saturating subtraction
+223A		mDDot
+223B		homtht		2A6B
+223C		sim	varies with (proportional to)|difference between|similar to|not|cycle|APL tilde	007E 00AC 02DC	tilde operator|operator|tilde
+223D		bsim	lazy S		reversed tilde|reversed|tilde
+223E		ac	most positive		inverted lazy s|inverted|lazy|s
+223F		acd	alternating current
+2240		wr
+2241		nsim
+2242		esim
+2243		sime			asymptotically equal|asymptote|asymptotically|equal|mathematics
+2244		nsime
+2245		cong		2A70	approximately equal|approximately|congruence|equal|equality|isomorphism|mathematics
+2246		simne
+2247		ncong
+2248		asymp	asymptotic to		almost equal|almost|approximate|approximation|equal
+2249		nap
+224A		ape
+224B		apid
+224C		bcong			all equal|all|equal|equality|mathematics
+224D		CupCap
+224E		bump
+224F		bumpe
+2250		doteq
+2251		eDot
+2252		efDot	nearly equals		approximately equal the image|approximately|equal|image|the
+2253		erDot
+2254		colone
+2255		ecolon
+2256		ecir			ring in equal|equal|equality|in|mathematics|ring
+2257		cire	approximately equal to
+2259		wedgeq	corresponds to
+225A		veeeq
+225C		trie	equiangular|equal to by definition
+225F		equest
+2260		ne		003D 01C2	not equal|equal|inequality|inequation|not
+2261		equiv			identical to|exact|identical|to|triple
+2262		nequiv
+2263					strictly equivalent|equality|equivalent|mathematics|strictly
+2264		le		003C	less-than or equal|equal|equals|inequality|less-than|or
+2265		ge		003E	greater-than or equal|equal|equals|greater-than|inequality|or
+2266		lE			less-than over equal|equal|inequality|less-than|mathematics|over
+2267		gE			greater-than over equal|equal|greater-than|inequality|mathematics|over
+2268		lnE		2A87
+2269		gnE		2A88
+226A		ll		00AB	much less-than|inequality|less-than|mathematics|much
+226B		gg		00BB	much greater-than|greater-than|inequality|mathematics|much
+226C		twixt	plaintiff, quantic		between
+226D		NotCupCap
+226E		nlt			not less-than|inequality|less-than|mathematics|not
+226F		ngt			not greater-than|greater-than|inequality|mathematics|not
+2270		nle
+2271		nge
+2272		lsim
+2273		gsim			greater-than equivalent|equivalent|greater-than|inequality|mathematics
+2274		nlsim
+2275		ngsim
+2276		lg
+2277		gl
+2278		ntlg
+2279		ntgl
+227A		pr	lower rank than	22B0	precedes|mathematics|operator|set
+227B		sc	higher rank than	22B1	succeeds|mathematics|operator|set
+227C		prcue
+227D		sccue
+227E		prsim
+227F		scsim
+2280		npr
+2281		nsc			does not succeed|does|mathematics|not|operator|set|succeed
+2282		sub	included in set	2E26	subset of|of|set|subset
+2283		sup	includes in set	2E27	superset|mathematics|operator|set
+2284		nsub
+2285		nsup
+2286		sube			subset equal|equal|subset
+2287		supe			superset equal|equal|equality|mathematics|superset
+2288		nsube
+2289		nsupe
+228A		subne
+228B		supne
+228D		cupdot		2A03 2A40
+228E		uplus	z notation bag addition	2A04
+228F		sqsub
+2290		sqsup
+2291		sqsube
+2292		sqsupe
+2293		sqcap		2A05
+2294		sqcup		2A06
+2295		oplus	direct sum|vector pointing into page	2A01 1F728	circled plus|circled|plus
+2296		ominus	symmetric difference	29B5 1F714	circled minus|circled|difference|erosion|minus|symmetric
+2297		otimes	tensor product|vector pointing into page	26D2 2A02 2BBE 1F774	circled times|circled|product|tensor|times
+2298		osol			circled division slash|circled|division|division-like|mathematics|slash
+2299		odot	direct product|vector pointing out of page	0298 2609 2A00	circled dot operator|circled|dot|operator|XNOR
+229A		ocir		233E 25CE	circled ring operator|circled|operator|ring
+229B		oast		235F	circled asterisk operator|asterisk|circled|operator
+229C			NoDerivatives (symbol used for Creative Commons licenses)	1F16D
+229D		odash
+229E		plusb			squared plus|addition-like|mathematics|plus|squared
+229F		minusb			squared minus|mathematics|minus|squared|subtraction-like
+22A0		timesb		2612 26DD 1F771
+22A1		sdotb		1F755 1FBBC
+22A2		vdash	turnstile|proves, implies, yields|reducible
+22A3		dashv	reverse turnstile|non-theorem, does not yield
+22A4		top	top	2E06 1F768
+22A5		perp	base, bottom	27C2	up tack|eet|falsum|tack|up
+22A6			reduces to
+22A7		models
+22A8		vDash	statement is true, valid|is a tautology|satisfies|results in
+22A9		Vdash
+22AA		Vvdash
+22AB		VDash
+22AC		nvdash
+22AD		nvDash
+22AE		nVdash			does not force|does|force|not
+22AF		nVDash
+22B0		prurel		227A	precedes under relation|mathematics|operator|precedes|relation|set|under
+22B1				227B	succeeds under relation|mathematics|operator|relation|set|succeeds|under
+22B2		vltri		25C5
+22B3		vrtri		25BB
+22B4		ltrie
+22B5		rtrie
+22B6		origof			original
+22B7		imof
+22B8		mumap
+22B9		hercon			hermitian conjugate matrix|conjugate|hermitian|mathematics|matrix|self-adjoint|square
+22BA		intcal
+22BB		veebar		26BA
+22BC				2305 26BB
+22BD		barvee
+22BE		angrtvb
+22BF		lrtri			right triangle|mathematics|right|right-angled|triangle
+22C0		Wedge		2227
+22C1		Vee		2228	n-ary logical or|disjunction|logic|logical|n-ary|or
+22C2		xcap	z notation generalised intersection	2229	n-ary intersection|intersection|mathematics|n-ary|operator|set
+22C3		xcup	z notation generalised union	222A	n-ary union|mathematics|n-ary|operator|set|union
+22C4		diam		25C7 2B29
+22C5		sdot		00B7	dot operator|dot|operator
+22C6		Star		066D 2605 2B50	star operator|operator|star
+22C7		divonx		00B1 00D7 00F7 2715
+22C8		bowtie		2445	natural join|binary|bowtie|join|natural|operator
+22C9		ltimes
+22CA		rtimes
+22CB		lthree
+22CC		rthree		2041
+22CD		bsime
+22CE		cuvee
+22CF		cuwed
+22D0		Sub
+22D1		Sup
+22D2		Cap			double intersection|double|intersection|mathematics|operator|set
+22D3		Cup
+22D4		fork	proper intersection
+22D5		epar		2317
+22D6		ltdot
+22D7		gtdot
+22D8		Ll			very much less-than|inequality|less-than|mathematics|much|very
+22D9		Gg			very much greater-than|greater-than|inequality|mathematics|much|very
+22DA		leg
+22DB		gel
+22DE		cuepr
+22DF		cuesc
+22E0		nprcue
+22E1		nsccue
+22E2		nsqsube
+22E3		nsqsupe
+22E6		lnsim
+22E7		gnsim
+22E8		prnsim
+22E9		scnsim
+22EA		nltri
+22EB		nrtri
+22EC		nltrie
+22ED		nrtrie			does not contain as normal subgroup equal|as|contain|does|equal|group|mathematics|normal|not|subgroup|theory
+22EE		vellip		205D 2026 FE19	vertical ellipsis|ellipsis|mathematics|vertical
+22EF		ctdot			midline horizontal ellipsis|ellipsis|horizontal|midline
+22F0		utdot			up right diagonal ellipsis|diagonal|ellipsis|mathematics|right|up
+22F1		dtdot			down right diagonal ellipsis|diagonal|down|ellipsis|mathematics|right
+22F2		disin
+22F3		isinsv
+22F4		isins
+22F5		isindot
+22F6		notinvc
+22F7		notinvb
+22F9		isinE
+22FA		nisd
+22FB		xnis
+22FC		nis
+22FD		notnivc
+22FE		notnivb
+2300				00F8 2205
+2303				005E 02C4 2038 2227
+2304				02C5 2228 2335
+2305		barwed		22BC
+2306		Barwed
+2307				2E3E 3030
+2308		lceil	APL upstile	2E22 300C
+2309		rceil		20E7 2E23
+230A		lfloor	APL downstile	2E24
+230B		rfloor		300D 2E25
+230C		drcrop
+230D		dlcrop
+230E		urcrop
+230F		ulcrop
+2310		bnot	beginning of line	00AC
+2311			Kissen (pillow)	2BCF
+2312		profline	position of any line	25E0
+2313		profsurf	position of a surface
+2315		telrec
+2316		target	true position	2BD0
+2317				22D5
+2318			command key (1.0)|operating system key (ISO 9995-7)
+2319			line marker
+231A				23F0 1F550
+231B			alchemical symbol for hour
+231C		ulcorn		2E00 2E22
+231D		urcorn
+231E		dlcorn
+231F		drcorn
+2320				23AE
+2322		frown		2040
+2323		smile		203F
+2324			enter key
+2326			delete to the right key
+2327			clear key	2612
+2328				1F5A6 1F5AE
+2329		lang		003C 2039 27E8
+232A		rang		003E 203A 27E9
+232B			delete to the left key
+232D		cylcty
+232E		profalar
+2333				25FA
+2334				2423
+2335				2304
+2336		topbot
+2337				2395 25AF 2AFF
+233A				26CB
+233B				29C7
+233D		ovbar
+233E				229A 29BE
+233F		solbar		1019A
+2340				29F7
+2341				29C4
+2342				29C5
+2349				29B0
+234A			up tack underbar	22A5
+234E			up tack jot	22A5
+2351			down tack overbar	22A4 3012
+2353				2BB9
+2355			down tack jot	22A4
+235D				2A40
+235F				229B
+2361			down tack diaeresis	22A4
+2364			hoot
+2365			holler
+2368			smirk
+2370				2BD1
+237C		angzarr
+237D				2423
+237E				1FBFA
+2385			center
+2388			control	2638
+2389			pause
+238A			interrupt, break
+238B			escape
+2394				2B21
+2395				2337 25AF
+2397				1F519
+239A				20E2
+23AE				2320 2321
+23AF				23D0
+23B0		lmoust	left moustache
+23B1		rmoust	right moustache
+23B3				2211
+23B4		tbrk		FE47
+23B5		bbrk		FE48
+23B6		bbrktbrk
+23BE				2308
+23BF				230A
+23C9				22A4 252C
+23CA				22A5 2534
+23CB				2309
+23CC				230B
+23CE				21B5 2B90
+23D0				23AF
+23D7				1D242
+23D8				1D243
+23D9				1D244
+23DC		OverParenthesis		FE35
+23DD		UnderParenthesis		FE36
+23DE		OverBrace		FE37
+23DF		UnderBrace		FE38
+23E0				FE39
+23E1				FE3A
+23E2		trpezium
+23E7		elinters
+23E9			fast forward
+23EA			rewind, fast backwards
+23ED			skip to the end or next file/track/chapter
+23EE			skip to the start or previous file/track/chapter
+23EF			play/pause toggle
+23F0				231A 1F550 1F570
+23F3				231B
+23F4			reverse, back	2BC7 1F780
+23F5			forward	2BC8 1F782
+23F6			increase	2BC5 1F781
+23F7			decrease	2BC6 1F783
+23F8			pause	2016
+23F9			stop	25FC
+23FA			record	26AB 1F534
+23FD				2B58
+23FE				263E
+2422				0180
+2423		blank		2334
+2426				061F
+2445			unique asterisk	22C8
+2446			transit
+2447			amount
+2448			MICR ON US SYMBOL|on us
+2449			MICR DASH SYMBOL|dash
+24B8				00A9
+24C2				1F1AD
+24C5				2117
+24C7				00AE
+24C8		oS
+24FF				2776
+2500		boxh	Videotex Mosaic DG 15	1FBAF
+2502		boxv	Videotex Mosaic DG 14
+250C		boxdr	Videotex Mosaic DG 16
+2510		boxdl	Videotex Mosaic DG 17
+2514		boxur	Videotex Mosaic DG 18
+2518		boxul	Videotex Mosaic DG 19
+251C		boxvr	Videotex Mosaic DG 20
+251D			Videotex Mosaic DG 03
+2524		boxvl	Videotex Mosaic DG 21
+2525			Videotex Mosaic DG 04
+252C		boxhd	Videotex Mosaic DG 22
+252F			Videotex Mosaic DG 02
+2534		boxhu	Videotex Mosaic DG 23
+2537			Videotex Mosaic DG 01
+253C		boxvh	Videotex Mosaic DG 24
+253F			Videotex Mosaic DG 13
+2550		boxH
+2551		boxV
+2552		boxdR
+2553		boxDr
+2554		boxDR
+2555		boxdL
+2556		boxDl
+2557		boxDL
+2558		boxuR
+2559		boxUr
+255A		boxUR
+255B		boxuL
+255C		boxUl
+255D		boxUL
+255E		boxvR
+255F		boxVr
+2560		boxVR
+2561		boxvL
+2562		boxVl
+2563		boxVL
+2564		boxHd
+2565		boxhD
+2566		boxHD
+2567		boxHu
+2568		boxhU
+2569		boxHU
+256A		boxvH
+256B		boxVh
+256C		boxVH
+2571				002F 2044 2215
+2572				005C 2216 29F5
+2573				2613 2715
+2580		uhblk
+2584		lhblk
+2588		block	solid	25A0
+2591		blk14
+2592		blk12	speckles fill, dotted fill	1FB90
+2593		blk34
+259A				1F67F 1FB95
+259E				1F67E 1FB96
+25A0			moding mark (in ideographic text)	2588 2B1B	filled square|filled|square
+25A1		squ	quadrature|alchemical symbol for salt	20DE 25FB 2610 2B1C 3013	hollow square|hollow|square
+25A2					hollow square with rounded corners|corners|hollow|rounded|square|with
+25A3					hollow square containing filled square|containing|filled|hollow|square
+25A4					square with horizontal fill|fill|horizontal|square|with
+25A5					square with vertical fill|fill|square|vertical|with
+25A6					square orthogonal crosshatch fill|crosshatch|fill|orthogonal|square
+25A7				1FB98	square upper left lower right fill|fill|left|lower|right|square|upper
+25A8				1FB99	square upper right lower left fill|fill|left|lower|right|square|upper
+25A9					square diagonal crosshatch fill|crosshatch|diagonal|fill|square
+25AA		squf	square bullet	2B1D
+25AB		EmptyVerySmallSquare		2B1E
+25AC					filled rectangle|filled|rectangle
+25AD		rect			hollow rectangle|hollow|rectangle
+25AE		marker	histogram marker	220E	filled vertical rectangle|filled|rectangle|vertical
+25AF				2337 2395
+25B0					filled parallelogram|filled|parallelogram
+25B1		fltns
+25B2				23F6 2BC5 1F53A	filled up-pointing triangle|arrow|filled|triangle|up|up-pointing
+25B3		xutri	trine	20E4 2206 1F6C6 1F702	hollow up-pointing triangle|hollow|triangle|up-pointing
+25B4		utrif		1F53C	filled up-pointing small triangle|filled|small|triangle|up-pointing
+25B5		utri			hollow up-pointing small triangle|hollow|small|triangle|up-pointing
+25B6				23F5 2BC8
+25B7			z notation range restriction		hollow right-pointing triangle|hollow|right-pointing|triangle
+25B8		rtrif		2023	filled right-pointing small triangle|filled|right-pointing|small|triangle
+25B9		rtri			hollow right-pointing small triangle|hollow|right-pointing|small|triangle
+25BA					filled right-pointing pointer|filled|pointer|right-pointing
+25BB			forward arrow indicator	22B3	hollow right-pointing pointer|hollow|pointer|right-pointing
+25BC				23F7 2BC6 1F53B	filled down-pointing triangle|arrow|down|down-pointing|filled|triangle
+25BD		xdtri	Hamilton operator	2207 26DB 1F704	hollow down-pointing triangle|down-pointing|hollow|triangle
+25BE		dtrif		1F53D	filled down-pointing small triangle|down-pointing|filled|small|triangle
+25BF		dtri			hollow down-pointing small triangle|down-pointing|hollow|small|triangle
+25C0				23F4 2BC7
+25C1			z notation domain restriction		hollow left-pointing triangle|hollow|left-pointing|triangle
+25C2		ltrif			filled left-pointing small triangle|filled|left-pointing|small|triangle
+25C3		ltri			hollow left-pointing small triangle|hollow|left-pointing|small|triangle
+25C4					filled left-pointing pointer|filled|left-pointing|pointer
+25C5			backward arrow indicator	22B2	hollow left-pointing pointer|hollow|left-pointing|pointer
+25C6				2666 2B25 1F536	filled diamond|diamond|filled
+25C7				20DF 22C4 2662 27E1 2B26 1F754 1FBAE	hollow diamond|diamond|hollow
+25C8					hollow diamond containing filled diamond|containing|diamond|filled|hollow
+25C9			tainome (Japanese, a kind of bullet)		hollow circle containing filled circle|cicles|circle|circled|concentric|containing|dot|filled|fisheye|hollow|ward
+25CA		loz		2662	lozenge|diamond|rhombus
+25CB		cir		20DD 25EF 2B58 3007 1F315	hollow circle|circle|hollow|ring
+25CC					dotted circle|circle|dotted
+25CD					circle with vertical fill|circle|fill|vertical|with
+25CE				229A 2B57 1F3AF 1F78B	concentric circles|circle|circles|concentric|double|target
+25CF				2B24 1F311 1F534	filled circle|circle|filled
+25D0				1F313	circle left half filled|circle|filled|half|left
+25D1				1F317	circle right half filled|circle|filled|half|right
+25D2					circle lower half filled|circle|filled|half|lower
+25D3					circle upper half filled|circle|filled|half|upper
+25D4					circle upper right quadrant filled|circle|filled|quadrant|right|upper
+25D5					circle all but upper left quadrant filled|all|but|circle|filled|left|quadrant|upper
+25D6					left half filled circle|circle|filled|half|left
+25D7					right half filled circle|circle|filled|half|right
+25D8				2022 25E6	inverse bullet|bullet|inverse
+25D9					filled square containing hollow circle|circle|containing|filled|hollow|inverse|square
+25DC					upper left quadrant circular arc|arc|circular|left|quadrant|upper
+25DD					upper right quadrant circular arc|arc|circular|quadrant|right|upper
+25DE					lower right quadrant circular arc|arc|circular|lower|quadrant|right
+25DF					lower left quadrant circular arc|arc|circular|left|lower|quadrant
+25E0				2312	upper half circle|circle|half|upper
+25E1					lower half circle|circle|half|lower
+25E2				1FB9E	filled lower right triangle|filled|lower|right|triangle
+25E3				1FB9F	filled lower left triangle|filled|left|lower|triangle
+25E4				1FB9C	filled upper left triangle|filled|left|triangle|upper
+25E5				1FB9D	filled upper right triangle|filled|right|triangle|upper
+25E6				2022 2218 25D8	hollow bullet|bullet|hollow
+25E7				2B12
+25EC		tridot
+25EF		xcirc		20DD 25CB 2B24 2B55 3007	large hollow circle|circle|hollow|large|ring
+25F3					hollow square upper right quadrant|hollow|quadrant|right|square|upper
+25F7					hollow circle with upper right quadrant|circle|hollow|quadrant|right|upper|with
+25F8		ultri
+25F9		urtri
+25FA		lltri		22BF
+25FB		EmptySmallSquare	always (modal operator)	25A1 27E4
+25FC		FilledSmallSquare		23F9 25A0
+25FD				25AB
+25FE				25AA
+25FF				22BF	lower right triangle|lower|right|triangle
+2600			clear weather	2609 1F506
+2601			cloudy weather
+2602			rainy weather	1F302 1F327
+2603			snowy weather
+2605		starf		22C6 2B51 2BE8 1F7C9
+2606		star		2729 2B50 1F31F
+2609			alchemical symbol for gold	2299 2600 263C 1F31E
+260A			alchemical symbol for sublimation	1F75E
+260B			alchemical symbol for purify	1F763
+260C			alchemical symbol for day	1F775
+260D				1F776
+260E		phone		2121 2706 1F4DE 1F57F
+260F				1F57E
+2610				25A1
+2611				1F5F9
+2612				22A0 2327 2BBD 1F5F3 1F5F5
+2613			St. Andrew's Cross	2717 1F7A9
+2614			showery weather
+2615			tea or coffee, depending on locale	231A 231B 1F375
+2618				1F340
+2619				2767 1F659
+261C				1F448 1F598
+261D				1F59E
+261E			fist (typographic term)	1F599 1FBC1
+261F				1F597 1F59F
+2620			poison	1F571
+2624				2695 1F750
+2627			Constantine's cross, Christogram	2CE9
+2629			simple cross potent	1F70A
+262B			symbol of iran (1.0)
+262C			khanda	1FAAF
+262F				0FCA
+2630			qian2
+2631			dui4
+2632			li2
+2633			zhen4
+2634			xun4
+2635			kan3
+2636			gen4
+2637			kun1
+2638				2388
+2639				1F641
+263A			have a nice day!	1F642
+263C			compass	2609 1F31E 1F323 1F506
+263D			alchemical symbol for silver	1F313
+263E			alchemical symbol for silver	23FE 1F317 1F319
+263F			alchemical symbol for quicksilver|intersexuality
+2640		female	Venus|alchemical symbol for copper	1F469 1F6BA
+2641			alchemical symbol for antimony	1F728
+2642		male	Mars|alchemical symbol for iron	2BFD 1F468 1F6B9
+2643			alchemical symbol for tin
+2644			alchemical symbol for lead
+2645			alchemical symbol for platinum	26E2
+2646			alchemical symbol for bismuth/tinglass	2BC9
+2647				2BD3
+2648				1F40F
+264B				1F980
+264C				1F981
+264D			minim (alternate glyph)
+264E				2696 1F75E
+264F			Scorpio|minim, drop	1F982
+2650				1F3F9
+2652				1F3FA
+2660		spades
+2662				25C7 25CA
+2663		clubs		2618
+2665		hearts	valentine	2764 1F394 1F499 1F5A4
+2666		diams		25C6
+2669			crotchet	1D15F
+266A		sung	quaver	1D160 1F3B5	eighth note|eighth|music|note
+266B			beamed quavers	1F39D 1F3B6
+266C			beamed semiquavers
+266D		flat			flat|bemolle|music|note
+266E		natur
+266F		sharp	z notation infix bag count	0023	sharp|dièse|diesis|music|note
+267B				1F501
+267E			non-acid paper
+267F			accessible place
+2680				1F3B2
+2687				1F636
+2690				1F3F3
+2692			mining, working day (in timetables)	26CF 1F6E0
+2693			nautical term, harbor (on maps)
+2694			military term, battleground (on maps), killed in action	1F93A
+2695			medical term	2624 1F54F
+2696			legal term, jurisprudence	264E
+2697			chemical term, chemistry	1F76D
+2698			botanical term	2055 2740 1F337
+2699			technology, tools
+269B			nuclear installation (on maps)
+269D				26E5
+269E			someone speaking	1F5E6
+269F			background speaking	1F5E7
+26A0				1F6D1
+26A1			thunder|lightning symbol	1F5F2
+26A2			female homosexuality	1F46D
+26A3			male homosexuality	1F46C
+26A4			heterosexuality
+26A5			intersex, androgynous|hermaphroditic (in botany)
+26A6			transgender|alchemical symbol for iron or crocus of iron
+26A7			transgender
+26A8			alchemical symbol for iron
+26A9			alchemical symbol for iron
+26AA			asexuality, sexless, genderless|engaged, betrothed	1F785
+26AB				23FA
+26AC			engaged, betrothed (genealogy)
+26AD				221E 1F492
+26AE				29DE 2BFA
+26AF				29DF 2BFB
+26B0			buried (genealogy)	25AD
+26B1			cremated (genealogy)
+26B6				1F777
+26B9				002A 2736 1F739
+26BA				22BB
+26BB				22BC
+26BF			parental lock	1F511
+26C4			light snow
+26C5			partly cloudy	1F324
+26C6			rainy weather
+26C7			heavy snow
+26C8			thunderstorm	1F329
+26CB				233A
+26CC			accident	292C
+26CF			under construction	2692 1F6A7
+26D0			icy road
+26D1			maintenance	1F477
+26D2			road closed	2297
+26D3			tyre chains required
+26D4				1F6AB
+26DB			drive slow	25BD
+26DD			closed entry	22A0
+26DE			closed to large vehicles
+26DF			black lorry|closed to large vehicles, alternate	1F69A
+26E2				2645
+26E3			public office
+26E4			pentalpha, pentangle	2606
+26E5				269D
+26E8			hospital	1F3E5
+26E9			torii
+26EB				1F3F0
+26EC				2234
+26ED			factory	2699 1F3ED
+26EE			power plant, power substation
+26F0				1F3D4
+26F1			bathing beach	2602 1F3D6
+26F2			park
+26F3			golf course	1F6A9
+26F4			ferry boat terminal	1F6A2
+26F5			marina or yacht harbour	1F6A3
+26F6			intersection
+26F7			ski resort	1F3BF
+26F8			ice skating rink
+26F9			track and field, gymnasium
+26FA			camping site	1F3D5
+26FB				1F3E6
+26FC			graveyard, memorial park, cemetery
+26FD			petrol station, gas station
+26FE			drive-in restaurant	2615 1F375
+26FF			Japanese self-defence force site
+2705				2714
+2706				2121 1F4DE
+2708				1F6E7
+2709			sealed envelope	1F4E8 1F582
+270A			rock in Rock, Paper, Scissors game	1F44A
+270B			paper in Rock, Paper, Scissors game	1F44B 1F590
+270C			scissors in Rock, Paper, Scissors game	1F594
+270D				1F58E
+270E				1F589
+2711				1F58B
+2713		check		221A 1F5F8 1FBB1
+2715				00D7 2573 1F7A8
+2716				1F7AE
+2717		cross		2613 1F5F4
+2718				1F5F6
+271A				1F7A5 1FBBB
+271E				1F546
+2720		malt		2E50 1F902
+2721				1F52F
+2726				2BCC 1F7C6
+2727				2BCE
+2729				2606
+2731				002A 1F7B8
+2733				1F7BB
+2735				1F7D1
+2736		sext		26B9
+2737				1F7CE
+2738				1F7CF
+273A			starburst
+2740				1F3F5 1F4AE
+2741				1F3F6
+2749			jack
+274B			turbofan
+274C				00D7 1F5D9 1F7AC 1FBC0
+274D				1F53E
+274E				1FBBD
+2757			obstacles on the road, ARIB STD B24
+2758		VerticalSeparator		007C
+275B				2018
+275C				2019
+275D				201C 1F676
+275E				201D 1F677
+275F				201A
+2760				201E 1F678
+2761				00B6
+2762				0021
+2764				2665 1F5A4 1F90D
+2766			Aldus leaf
+2767			hedera, ivy leaf	2619 1F65B
+2768				0028
+2769				0029
+276C				2329
+276D				232A
+276E				2039
+276F				203A
+2772		lbbrk		3014
+2773		rbbrk		3015
+2774				007B
+2775				007D
+2794				1F872
+2795				002B
+2796				2212
+2797				00F7
+27A1				2B05 2B95
+27A2				2B9A
+27A4				2B9E 1FBB0
+27A5				2BA9
+27A6				2BAB
+27A7				1F842
+27A9				1F8A5
+27AA				1F8A7
+27AB				1F8A9
+27AC				1F8AB
+27AF				1F89A
+27B0			kururi
+27C2			orthogonal to	22A5
+27C7				2228 228D 27D1
+27C8		bsolhsub
+27C9		suphsol
+27CA				2AF2 2AF5
+27CB			\diagup	2215
+27CC				00F7 2215 221A
+27CD			\diagdown	2216 29F5
+27CE			box min
+27CF			box max
+27D0				1F4A0
+27D1				2227 27C7 2A40
+27D2				2AD9
+27D3			pullback	230B
+27D4			pushout	2308
+27D7				2A1D
+27D8				22A5
+27D9				22A4
+27DA				22A8 2AE4
+27DB				22A2
+27DC				22B8
+27DD				22A2
+27DE				22A3
+27DF			radial component	2AF1
+27E0				25CA
+27E1			never (modal operator)	25C7
+27E2			was never (modal operator)
+27E3			will never be (modal operator)
+27E4			was always (modal operator)	25A1 25FB
+27E5			will always be (modal operator)
+27E6		lobrk	z notation left bag bracket	301A
+27E7		robrk	z notation right bag bracket	301B
+27E8		lang	bra|z notation left sequence bracket	2329 3008
+27E9		rang	ket|z notation right sequence bracket	232A 3009
+27EA		Lang	z notation left chevron bracket	300A
+27EB		Rang	z notation right chevron bracket	300B
+27EC		loang		2997 3018
+27ED		roang		2998 3019
+27EE			lgroup
+27EF			rgroup
+27F0				290A 2B45
+27F1				290B
+27F2				21BA 2940
+27F3				21BB 2941
+27F4				2B32
+27F5		xlarr		2190
+27F6		xrarr		2192
+27F7		xharr		2194
+27F8		xlArr		21D0
+27F9		xrArr		21D2
+27FA		xhArr		21D4
+27FB			maps from	21A4
+27FC		xmap	maps to	21A6
+27FD				2906
+27FE				2907
+27FF		dzigrarr		21DD 2B33
+2900			z notation partial surjection	2B34
+2901			z notation finite surjection	2B35
+2902		nvlArr
+2903		nvrArr
+2904		nvHarr
+2905		Map	maps to	2B36
+2906			maps from	27FB
+2907			maps to	27FC
+290A				21D1 27F0
+290B				21D3 27F1
+290C		lbarr
+290D		rbarr
+290E		lBarr
+290F		rBarr
+2910		RBarr		2B37
+2911		DDotrahd		2B38
+2912		UpArrowBar
+2913		DownArrowBar
+2914			z notation partial injection	2B39
+2915			z notation finite injection	2B3A
+2916		Rarrtl	bijective mapping|z notation bijection	2B3B
+2917			z notation surjective injection	2B3C
+2918			z notation finite surjective injection	2B3D
+2919		latail
+291A		ratail
+291B		lAtail
+291C		rAtail
+291D		larrfs
+291E		rarrfs
+291F		larrbfs
+2920		rarrbfs
+2923		nwarhk
+2924		nearhk
+2925		searhk
+2926		swarhk
+2927		nwnear
+2928		toea
+2929		tosa
+292A		swnwar
+292C				26CC
+2933		rarrc		219D 2B3F
+2935		cudarrr
+2936		ldca
+2937		rdca
+2938		cudarrl
+2939		larrpl
+293C		curarrm
+293D		cularrp
+2940				20DA
+2941				20D9
+2945		rarrpl
+2947				2B3E
+2948		harrcir
+2949		Uarrocir
+294A		lurdshar
+294B		ldrushar
+294E		LeftRightVector
+294F		RightUpDownVector
+2950		DownLeftRightVector
+2951		LeftUpDownVector
+2952		LeftVectorBar
+2953		RightVectorBar
+2954		RightUpVectorBar
+2955		RightDownVectorBar
+2956		DownLeftVectorBar
+2957		DownRightVectorBar
+2958		LeftUpVectorBar
+2959		LeftDownVectorBar
+295A		LeftTeeVector
+295B		RightTeeVector
+295C		RightUpTeeVector
+295D		RightDownTeeVector
+295E		DownLeftTeeVector
+295F		DownRightTeeVector
+2960		LeftUpTeeVector
+2961		LeftDownTeeVector
+2962		lHar
+2963		uHar
+2964		rHar
+2965		dHar
+2966		luruhar
+2967		ldrdhar
+2968		ruluhar
+2969		rdldhar
+296A		lharul
+296B		llhard
+296C		rharul
+296D		lrhard
+296E		udhar
+296F		duhar
+2970		RoundImplies		2283
+2971		erarr		2B40
+2972		simrarr		2B41
+2973		larrsim		2B4C
+2974		rarrsim		2B4B
+2975		rarrap		2B42
+2976		ltlarr
+2977				2B43
+2978		gtrarr
+2979		subrarr
+297A				2B44
+297B		suplarr
+297C		lfisht
+297D		rfisht
+297E		ufisht
+297F		dfisht
+2980				2AF4 2AFC
+2981				2219 25CF
+2982				0F7F
+2985		lopar		2E28 FF5F
+2986		ropar		2E29 FF60
+298B		lbrke
+298C		rbrke
+298D		lbrkslu
+298E		rbrksld
+298F		lbrksld
+2990		rbrkslu
+2991		langd
+2992		rangd
+2993		lparlt
+2994		rpargt
+2995		gtlPar
+2996		ltrPar
+2997				27EC 3014 3018
+299A		vzigzag		2307
+299B				2221
+299C		vangrt		221F
+299D		angrtvbd
+299F				2220
+29A0				2222
+29A2				2220
+29A4		ange
+29A5		range
+29A6		dwangle
+29A7		uwangle
+29A8		angmsdaa
+29A9		angmsdab
+29AA		angmsdac
+29AB		angmsdad
+29AC		angmsdae
+29AD		angmsdaf
+29AE		angmsdag
+29AF		angmsdah
+29B0		bemptyv		2205 2349
+29B1		demptyv
+29B2		cemptyv
+29B3		raemptyv
+29B4		laemptyv
+29B5		ohbar		2296 1CEF0
+29B6		omid		1F715
+29B7		opar
+29B9		operp
+29BB		olcross		2297
+29BC		odsold
+29BE		olcir		229A 233E 25CE
+29BF		ofcir		2299 25C9 2A00
+29C0		olt
+29C1		ogt
+29C2		cirscir
+29C3		cirE
+29C4		solb		2341 303C
+29C5		bsolb		2342
+29C7				233B
+29C9		boxbox		2BBA
+29CD		trisb		25B3
+29CE		rtriltri
+29CF		LeftTriangleBar
+29D0		RightTriangleBar
+29D1				22C8
+29D3				1FB9B
+29D4				22C9
+29D5				22CA
+29D6			vertical bowtie|white framus	231B 1F76E
+29D7				1FB9A
+29D8				FE34
+29DC		iinfin	ISOtech entity &iinfin;	221E
+29DD		infintie
+29DE		nvinfin
+29DF				22B8 1F73A
+29E0			D'Alembertian	274F
+29E1				22B4
+29E2				22FF
+29E3		eparsl		0023 22D5
+29E4		smeparsl
+29E5		eqvparsl		2A68
+29E6			tautological equivalent
+29E7			record mark	2260 2BD2
+29E8				25ED
+29E9				25EE
+29EB		lozf		25CA
+29F4		RuleDelayed	colon right arrow
+29F5				005C 2216 27CD
+29F6		dsol
+29F7				2340
+29F8				2215
+29F9			z notation schema hiding	2216
+29FC				227A 2329
+29FD				227B 232A
+29FE				002B
+29FF				2212
+2A00		xodot		2299 25C9
+2A01		xoplus		2295
+2A02		xotime		2297 2B59
+2A03				228D
+2A04		xuplus		228E
+2A05				2293
+2A06		xsqcup		2294
+2A07			merge	2A55
+2A08				2A56
+2A09				00D7
+2A0A				2211
+2A0C		qint		222D
+2A0D		fpartint
+2A10		cirfnint
+2A11		awint
+2A12		rppolint
+2A13		scpolint
+2A14		npolint
+2A15		pointint		222E
+2A16		quatint
+2A17		intlarhk
+2A1B			upper integral
+2A1C			lower integral
+2A1D			large bowtie	22C8 27D7
+2A1E				25C1
+2A1F				2A3E
+2A20				226B
+2A21				21BE
+2A22		pluscir
+2A23		plusacir
+2A24		simplus	positive difference or sum
+2A25		plusdu		2214
+2A26		plussim	sum or positive difference
+2A27		plustwo	nim-addition		plus subscript two|plus|subscript|two
+2A29		mcomma
+2A2A		minusdu		2238
+2A2D		loplus
+2A2E		roplus
+2A2F		Cross		00D7	vector cross product|cross|product|vector
+2A30		timesd
+2A31		timesbar
+2A33		smashp
+2A34		lotimes
+2A35		rotimes
+2A36		otimesas
+2A37		Otimes
+2A38		odiv
+2A39		triplus
+2A3A		triminus
+2A3B		tritime
+2A3C		iprod		230B	interior product|interior|product
+2A3D				230A 2319
+2A3E				2A1F
+2A3F		amalg		2210
+2A40		capdot		2227 27D1
+2A41			z notation bag subtraction	228E
+2A42		ncup
+2A43		ncap
+2A44		capand
+2A45		cupor
+2A46		cupcap
+2A47		capcup
+2A48		cupbrcap
+2A49		capbrcup
+2A4A		cupcup
+2A4B		capcap
+2A4C		ccups		222A
+2A4D		ccaps		2229
+2A50		ccupssm
+2A53		And
+2A54		Or
+2A55		andand		2A07
+2A56		oror		2A08
+2A57		orslope
+2A58		andslope
+2A5A		andv
+2A5B		orv
+2A5C		andd
+2A5D		ord
+2A5E				2306
+2A5F		wedbar
+2A60				2259
+2A61				225A
+2A63				225A	logical or double underbar|double|logical|or|underbar
+2A65				2332
+2A66		sdote		2250
+2A68			identical and parallel to	22D5 29E5
+2A6A		simdot
+2A6B				223B
+2A6D		congdot		2245
+2A6E		easter		225B
+2A6F		apacir
+2A70		apE		2245
+2A71		eplus
+2A72		pluse
+2A73		Esim
+2A74		Colone
+2A75		Equal
+2A77		eDDot
+2A78		equivDD
+2A79		ltcir
+2A7A		gtcir
+2A7B		ltquest
+2A7C		gtquest
+2A7D		les		2264	less-than slanted equal|equal|less-than|slanted
+2A7E		ges		2265
+2A7F		lesdot
+2A80		gesdot
+2A81		lesdoto
+2A82		gesdoto
+2A83		lesdotor
+2A84		gesdotol
+2A85		lap
+2A86		gap
+2A87		lne		2268
+2A88		gne		2269
+2A89		lnap
+2A8A		gnap
+2A8B		lEg		22DA
+2A8C		gEl		22DB
+2A8D		lsime			less-than above similar equal|above|equal|less-than|similar
+2A8E		gsime
+2A8F		lsimg
+2A90		gsiml
+2A91		lgE
+2A92		glE
+2A93		lesges
+2A94		gesles
+2A95		els		22DC
+2A96		egs		22DD
+2A97		elsdot
+2A98		egsdot
+2A99		el		22DC
+2A9A		eg		22DD	double-line equal greater-than|double-line|equal|greater-than|inequality|mathematics
+2A9D		siml
+2A9E		simg
+2A9F		simlE
+2AA0		simgE
+2AA1		LessLess	absolute continuity	226A
+2AA2		GreaterGreater		226B
+2AA4		glj
+2AA5		gla
+2AA6		ltcc
+2AA7		gtcc
+2AA8		lescc
+2AA9		gescc
+2AAA		smt
+2AAB		lat
+2AAC		smte
+2AAD		late
+2AAE		bumpE		224F
+2AAF		pre		227C
+2AB0		sce		227D
+2AB3		prE
+2AB4		scE
+2AB5		prnE
+2AB6		scnE
+2AB7		prap
+2AB8		scap
+2AB9		prnap
+2ABA		scnap			succeeds above not almost equal|above|almost|equal|not|succeeds
+2ABB		Pr
+2ABC		Sc
+2ABD		subdot
+2ABE		supdot
+2ABF		subplus
+2AC0		supplus
+2AC1		submult
+2AC2		supmult
+2AC3		subedot
+2AC4		supedot
+2AC5		subE
+2AC6		supE
+2AC7		subsim
+2AC8		supsim
+2ACB		subnE
+2ACC		supnE
+2ACF		csub		2282
+2AD0		csup		2283
+2AD1		csube
+2AD2		csupe
+2AD3		subsup
+2AD4		supsub
+2AD5		subsub
+2AD6		supsup
+2AD7		suphsub
+2AD8		supdsub
+2AD9		forkv		2208 27D2
+2ADA		topfork		22D4
+2ADB		mlcp		22D4
+2ADC			not independent
+2ADD			independent
+2ADE				22A3
+2ADF				22A4
+2AE0				22A5
+2AE2			ordinarily satisfies
+2AE3				22A9
+2AE4		Dashv		22A8
+2AE6		Vdashl		22A9
+2AE7		Barv		22A4 2351 3012
+2AE8		vBar		22A5 234A
+2AE9		vBarv
+2AEB		Vbar	independence
+2AEC		Not		00AC
+2AED		bNot		2310
+2AEE		rnmid		2224
+2AEF		cirmid
+2AF0		midcir
+2AF1		topcir	necessarily satisfies	27DF
+2AF2		nhpar		2226 27CA
+2AF3		parsim
+2AF4			interleave	2980
+2AF5				27CA
+2AF6				205D 22EE
+2AF7				22D8
+2AF8				22D9
+2AF9				2266
+2AFA				2267
+2AFB				2AF4
+2AFC				2AF4 2980
+2AFD		parsl		2225
+2AFE			Dijkstra choice
+2AFF			n-ary Dijkstra choice
+2B04				21E6 21F3
+2B05				27A1 2B95
+2B12				25E7
+2B1B				25A0
+2B1C				25A1
+2B1D				25AA
+2B1E				25AB
+2B21				2394
+2B24				25CF 25EF 1F534
+2B25				25C6
+2B26				25C7 1F754
+2B28				25CA
+2B29				22C4 1F538
+2B30				21F4
+2B31				21F6
+2B32				27F4
+2B33				27FF 21DC
+2B34				2900
+2B35				2901
+2B36				2905
+2B37				2910
+2B38				2911
+2B39				2914
+2B3A				2915
+2B3B				2916
+2B3C				2917
+2B3D				2918
+2B3E				2947
+2B3F				2933 219C
+2B40				2971
+2B41				2972
+2B42				2975
+2B43				2977
+2B44				297A
+2B45				27F0
+2B4B				2974
+2B4C				2973
+2B4D				21AF
+2B50				2606
+2B51				066D 22C6 2605
+2B55			basic symbol for speed limit	25EF
+2B56			prefectural office
+2B57			municipal office	25CE
+2B58			town or village office|power off symbol	23FD 25CB
+2B59			police station	2A02
+2B60				2190
+2B61				2191
+2B62				2192 279D
+2B63				2193
+2B64				2194
+2B65				2195
+2B66				2196
+2B67				2197
+2B68				2198
+2B69				2199
+2B6A				21E0
+2B6B				21E1
+2B6C				21E2
+2B6D				21E3
+2B6E				21BB
+2B6F				21BA
+2B70			left tab	21E4
+2B71			up tab	2912
+2B72			right tab	21E5
+2B73			down tab	2913
+2B76			home
+2B78			end
+2B7A			LEFTWARDS TRIANGLE-HEADED ARROW WITH DOUBLE VERTICAL STROKE
+2B7B			page up
+2B7C			RIGHTWARDS TRIANGLE-HEADED ARROW WITH DOUBLE VERTICAL STROKE
+2B7D			page down
+2B7E				21B9
+2B80				21C6
+2B83				21F5
+2B84				21C7
+2B85				21C8
+2B86				21C9
+2B87				21CA
+2B8A				27B2
+2B8F				21B6
+2B90				23CE
+2B94			loop
+2B95				27A1 2B05
+2B96			with compensation for the material
+2B97				3036
+2B9A				27A2
+2B9E				27A4
+2BA0				21B2
+2BA1				21B3
+2BA2				21B0
+2BA3				21B1
+2BA4				2B11
+2BA5				2B0F
+2BA6				2B10
+2BA7				2B0E
+2BA9				27A5
+2BAB				27A6
+2BB8			caps lock	21EC
+2BB9			escape	2353
+2BBA			pair of bishops	29C9
+2BBB			bishops of opposite colour
+2BBC			bishops of the same colour
+2BBD				2612
+2BBE				2297
+2BC3				1F6D1
+2BC5				25B2
+2BC6				25BC
+2BC7				25C0
+2BC8				25B6
+2BC9				2646
+2BCC				2726
+2BCE				2727
+2BCF				2311
+2BD0				2316
+2BD1			query	2370 FFFD
+2BD2				2021 29E7 2E4B
+2BD3				2647
+2BD8				1CECD
+2BD9				1F778
+2BDA				1F779
+2BDE			true black moon Lilith
+2BE8				2605
+2BEC			fast cursor left	219E
+2BED			fast cursor up
+2BEE			fast cursor right
+2BEF			fast cursor down
+2BF9			with compensation for the material	2B96
+2BFA			united pawns	26AE 1CC88
+2BFB			separated pawns	26AF 29DF 1F73A
+2BFC			doubled pawns
+2BFD			passed pawn	2642
+2BFE			without	221F
+2C3A				A647
+2C60				023D
+2C61				019A AB38
+2C62				0141
+2C67				04A2
+2C69				049A
+2C6B				0224
+2C6D			capital script a
+2C6F				2200
+2C75				0370 2132 2183 A7F5
+2C76				0371 A7F6
+2C77				03C6
+2C7B				018E
+2C7E				A7C5
+2CE4				03D7
+2CE8				101A0
+2CE9				2627
+2CF0				0314 0485
+2CF1				0313 0486
+2CF2				03E6
+2CF3				03E7
+2D00				10A0
+2D40			Tuareg yab
+2D53			Tuareg yaw
+2D58			Adrar yaj
+2D64			harpoon yaz
+2D6F			tamatart
+2D70			tazarast
+2DD0				1E7E0
+2DD1				1E7E1
+2DD2				1E7E2
+2DD3				1E7E3
+2DD4				1E7E4
+2DD5				1E7E5
+2DD6				1E7E6
+2DE8				1DDF
+2DEA				0366
+2DED				0368
+2DEF				036F
+2DF6				0363
+2DF7				0364
+2E00				231C
+2E06				22A4
+2E0E				1FBD
+2E12			ypodiastoli
+2E13				2052
+2E16			diple periestigmene
+2E17				002D 003D 2010 2E40 2E5D
+2E18			gnaborretni	203D
+2E20				2045
+2E22				2308 231C 300C
+2E26				2282
+2E27				2283
+2E28				2985 FF5F
+2E2E			punctus percontativus	003F 00BF 061F
+2E2F				033E A67F
+2E30				2218 25E6
+2E31				00B7
+2E32				060C
+2E33				002E 00B7
+2E34				002C
+2E35				061B
+2E38				2020
+2E39				00A7
+2E3A			omission dash	2014
+2E3C				002E 166E
+2E3D				205E 2999
+2E3E				2307 299A
+2E3F				00B6
+2E40				003D 2010 2E17 30A0 A78A
+2E41				002C 060C
+2E42				201E
+2E43				2E0F
+2E44				0374
+2E46				2A46 AB5B
+2E47				A67E
+2E4A			virgula suspensiva
+2E4B				2020 2021
+2E4D				00B6 204B 2E0F 2E3F
+2E50				2720 2C75
+2E51				A7F5
+2E52				204A
+2E55				2045
+2E5D				2010 2E17
+2E81				5382 20086
+2E82				4E5B
+2E83				4E5A
+2E84				4E59
+2E85				4EBB
+2E86				5182
+2E87				51E0 20628
+2E88				5200 2008A
+2E89				5202
+2E8A				535C
+2E8B				353E
+2E8C				5C0F
+2E8D				5C0F 2D544
+2E8E				5C22 5140
+2E8F				5C23
+2E90				5C22
+2E91				5C23 21BC2
+2E92				5DF3
+2E93				5E7A
+2E94				5F51
+2E95				5F50 2B739
+2E96				5FC4
+2E97				38FA 5FC3
+2E98				624C
+2E99				6535
+2E9A				2F46
+2E9B				65E1
+2E9C				5183 65E5
+2E9D				6708
+2E9E				6B7A
+2EA0				6C11
+2EA1				6C35
+2EA2				6C3A
+2EA3				706C
+2EA4				722B
+2EA5				722B
+2EA6				4E2C
+2EA7				725B 20092
+2EA8				72AD
+2EA9				738B 248E9
+2EAA				758B 24D14
+2EAB				2EB2 76EE 7F52
+2EAC				793A
+2EAD				793B
+2EAE				7AF9 25AD7
+2EAF				7CF9
+2EB0				7E9F
+2EB1				7F53
+2EB2				2EAB 7F52 26270
+2EB3				34C1 7F51
+2EB4				34C1 7F51
+2EB5				2626B
+2EB6				7F8A
+2EB7				7F8A 2634C
+2EB8				7F8B 2634B
+2EB9				8002
+2EBA				8080
+2EBB				807F
+2EBC				8089
+2EBD				81FC 26951
+2EBE				8279
+2EBF				8279
+2EC0				8279
+2EC1				864E
+2EC2				8864
+2EC3				8980
+2EC4				897F
+2EC5				89C1
+2EC6				89D2
+2EC7				278B2
+2EC8				8BA0
+2EC9				8D1D
+2ECA				8DB3 27FB7
+2ECB				8F66
+2ECC				8FB6
+2ECD				8FB6
+2ECE				8FB6
+2ECF				9091
+2ED0				9485
+2ED1				9577
+2ED2				9578
+2ED3				957F
+2ED4				95E8
+2ED5				961C 28E0F
+2ED6				961D
+2ED7				96E8
+2ED8				9752
+2ED9				97E6
+2EDA				9875
+2EDB				98CE
+2EDC				98DE
+2EDD				98DF
+2EDE				2967F
+2EDF				98E0
+2EE0				9963
+2EE1				29810
+2EE2				9A6C
+2EE3				9AA8
+2EE4				9B3C
+2EE5				9C7C
+2EE6				9E1F
+2EE7				5364
+2EE8				9EA6
+2EE9				9EC4
+2EEA				9EFE
+2EEB				6589
+2EEC				9F50
+2EED				6B6F
+2EEE				9F7F
+2EEF				7ADC 9F8D
+2EF0				9F99
+2EF1				9F9C
+2EF2				4E80
+2F2A				21BC1
+3000				0020
+3001				002C FF0C FF64	ideographic comma|comma|ideographic
+3002				002E FF0E FF61	ideographic period|full|ideographic|period|stop
+3003				2033
+3005				206A4 16FE0
+3006				4E44
+3007				20DD 25CB 25EF
+3008				003C 2039 2329 27E8	open angle bracket|angle|bracket|brackets|chevron|diamond|open|pointy|tuple
+3009				003E 203A 232A 27E9	close angle bracket|angle|bracket|brackets|chevron|close|diamond|pointy|tuple
+300A				00AB 27EA	open double angle bracket|angle|bracket|double|open
+300B				00BB 27EB	close double angle bracket|angle|bracket|close|double
+300C				2308	open corner bracket|bracket|corner|open
+300D				230B	close corner bracket|bracket|close|corner
+300E					open hollow corner bracket|bracket|corner|hollow|open
+300F					close hollow corner bracket|bracket|close|corner|hollow
+3010					open black lens bracket|black|bracket|lens|lenticular|open
+3011					close black lens bracket|black|bracket|close|lens|lenticular
+3012				20B8 2AE7 1F3E3
+3013				25A1 1F7F0
+3014					open tortoise shell bracket|bracket|open|shell|tortoise
+3015					close tortoise shell bracket|bracket|close|shell|tortoise
+3016					open hollow lens bracket|bracket|hollow|lens|lenticular|open
+3017					close hollow lens bracket|bracket|close|hollow|lens|lenticular
+3018				27EC
+3019				27ED
+301A			left abstract syntax bracket	27E6
+301B			right abstract syntax bracket	27E7
+301D				201C 2036
+301E				201D 2033
+3026			yangqin sign slow one half beat	16FF4
+302E			single dot Bangjeom
+302F			double dot Bangjeom
+3030				2307 301C
+3036			symbol for type B electronics	2B97
+303C				29C4
+3057			SHI
+3058			JI (not unique)
+3061			CHI
+3062			JI (not unique)
+3063			SMALL TSU
+3064			TSU
+3065			ZU (not unique)
+3075			FU
+30A0				003D 2E40
+30B7			SHI
+30B8			JI (not unique)
+30C1			CHI
+30C2			JI (not unique)
+30C3			SMALL TSU
+30C4			TSU
+30C5			ZU (not unique)
+30D5			FU
+30FB				00B7	katakana middle dot|dot|dots|interpunct|katakana|middle|middot
+30FC				2014
+3164			chaeum
+3180			ssangyesieung
+3190			tateten
+3191			kaeriten re
+3248			speed limit 10 km/h
+3249			speed limit 20 km/h
+324A			speed limit 30 km/h
+324B			speed limit 40 km/h
+324C			speed limit 50 km/h
+324D			speed limit 60 km/h
+324E			speed limit 70 km/h
+324F			speed limit 80 km/h
+3280			maru-iti, symbol of unification
+332C				0E3F
+337F			kabusiki-gaisya
+33C5				1F12D
+A015			YI SYLLABLE ITERATION MARK
+A490				A408
+A491				A1B9
+A558				A610
+A56A				A611
+A56E				A62A
+A587				A612
+A5D1				A62B
+A610				A558
+A611				A56A
+A612				A587
+A62A				A56E
+A62B				A5D1
+A641				0437
+A643				0455
+A644				10193
+A647				2C3A
+A649				0452 045B
+A64B				0443
+A64D				0461
+A64F				044A 044C
+A651				044B
+A653				0463
+A655				044E
+A659				0467
+A65B				0467 046B
+A65D				0469
+A66F				0483 0487
+A670				0489
+A67C				0306 1DF6 1DF7
+A67D				033E
+A67E				2E47
+A67F				2E2F
+A71D				01C3 107B9
+A723				05D0 0623
+A725				02BF 05E2 0639 1D25 1D5C A7BD
+A726				04C7 2C67
+A727				0267 A795 AB5C
+A729			tezh digraph	02A6 02A7
+A72B				218B
+A72D				0034
+A732				10780
+A73E				03FF
+A73F				037D
+A748				023D
+A749				019A
+A74A				019F
+A74B				00F8 0275
+A74F				A699
+A750				20BD
+A751				03FC 1D71
+A763				00E7
+A76A				A7AB
+A76B				021D
+A76E				0039
+A770				2079
+A77A				00F0 1E9F
+A77D				A7D0
+A77F				1D77
+A783				027C
+A785				017F
+A788				02C6 02F0 2038
+A789				003A 02D0 02F8 A4FD
+A78A				003D 02ED 2E40 FE66
+A78C				0027 0242 0294 02BC 02C0
+A78D				0427
+A78E				026C
+A78F				00B7 2022
+A791				014B 019E 04A3
+A792			Cambrian symbol	20AC
+A793				0454
+A795				A727
+A798				0191 20A3
+A7A9				1E9C A7CA
+A7AB				01B7 021C 0417
+A7AD				023D 1DF04
+A7AE				0049 026A
+A7AF				A7F4
+A7B3				03A7
+A7B5				00DF 03B2
+A7B7				0277 03C9 0461 A64D
+A7BD			egyptological yod	A723 A725
+A7C1				00F8
+A7C7				00D0 0110
+A7C8			tau gallicum	0111
+A7CF				0295
+A7D1				1D79
+A7D3				00FE
+A7D5				01BF
+A7D7				00DF
+A7DB				03BB
+A7F4				A7AF
+A7F5			H dimidié	2C75
+A7FA				026F 0448
+A7FB			filia (daughter), femina (woman, female)
+A7FC			puella (girl)
+A7FD			mulier, matrona (married woman)	019C
+A806			halant, virama
+A82C			killer
+A838				09F2
+A840				0F40
+A841				0F41
+A842				0F42
+A843				0F44
+A844				0F45
+A845				0F46
+A846				0F47
+A847				0F49
+A848				0F4F
+A849				0F50
+A84A				0F51
+A84B				0F53
+A84C				0F54
+A84D				0F55
+A84E				0F56
+A84F				0F58
+A850				0F59
+A851				0F5A
+A852				0F5B
+A853				0F5D
+A854				0F5E
+A855				0F5F
+A856				0F60
+A857				0F61
+A858				0F62
+A859				0F63
+A85A				0F64
+A85B				0F66
+A85C				0F67
+A85D				0F68
+A85E				0F72
+A85F				0F74
+A860				0F7A
+A861				0F7C
+A864				A85C
+A867				0FAD
+A868				0FB1
+A869				0F4A
+A86A				0F4B
+A86B				0F4C
+A86C				0F4E
+A86D				A857
+A86E				A85A
+A86F				A85C
+A870				A864
+A871				0FB2
+A872				0F62
+A873				0F83 0F7E 1880
+A874				0F04 1800
+A876				0F0D
+A877				0F0E
+A8E0			vaidika saamasvara anka shuunya
+A8E1			vaidika saamasvara anka eka udaatta
+A8E2			vaidika saamasvara anka dvi svarita
+A8E3			vaidika saamasvara anka tri anudaatta
+A8E4			vaidika saamasvara anka chatur
+A8E5			vaidika saamasvara anka pancha
+A8E6			vaidika saamasvara anka shatt
+A8E7			vaidika saamasvara anka sapta
+A8E8			vaidika saamasvara anka ashta
+A8E9			vaidika saamasvara anka nava
+A8EA			vaidika saamasvara abhinihita
+A8EB			vaidika saamasvara u
+A8EC			vaidika saamasvara ka
+A8ED			vaidika saamasvara namana
+A8EE			vaidika saamasvara prannatam
+A8EF			vaidika saamasvara ra
+A8F0			vaidika saamasvara vinata
+A8F1			vaidika saamasvara diirghiibhaava
+A8F2			vaidika candrabindu	0901
+A8F3			vaidika anusvaara candrabindu tiryak
+A8F4			vaidika anusvaara dvi candrabindu tiryak
+A8F5			vaidika anusvaara candrabindu sa-dvi
+A8F6			vaidika anusvaara candrabindu sa-tri
+A8F7			vaidika anusvaara candrabindu sa-avagraha
+A8F8			vaidika pushpikaa
+A8FA			vaidika trutikaa	2038
+A8FB			shirorekhaa	111DC
+A8FC			siddhirastu	0C77 0C84 0F04 1800 111DB
+A947			kaluan
+A948			kamitan
+A949			kamica
+A94A			katiling
+A94C			katulung
+A94E			kajina
+A94F			katulang
+A950			duo deatas
+A951			kajunjung
+A980			candrabindu
+A981			anusvara
+A982			final r	1B03
+A983			visarga
+A989			vocalic r
+A98A			vocalic l
+A98B			vocalic ll
+A990			qa
+A991			kha
+A993			gha
+A996			cha
+A998			jnya	1B4C
+A999			jha
+A99C			ttha
+A99E			ddha
+A99F			nna
+A9A1			tha
+A9A3			dha
+A9A6			pha
+A9A8			bha
+A9AF			sha
+A9B0			ssa
+A9B3			nukta
+A9B4			aa
+A9B6			i
+A9B7			ii
+A9B8			u
+A9B9			uu
+A9BA			e
+A9BB			ai
+A9BC			ĕ
+A9BD			vocalic r
+A9BE			medial ya
+A9BF			medial ra
+A9C0			virama
+A9C8			danda
+A9C9			double danda
+A9CF				0662
+A9E6				AA70
+AA6E			MYANMAR LETTER KHAMTI LLA
+AA70				A9E6
+AADB			person
+AADC			one
+AADD				0E46
+AAF0			danda
+AAF1			question mark
+AAF2				0950
+AAF6				1039
+AB32				1D522
+AB35				0066
+AB38				026B 2C61
+AB3D				1D52C
+AB40			latin small letter o reversed-schwa
+AB4B				1D4C7
+AB4D				0283
+AB53				03C7
+AB5B				02D8 224D 23D1 2E46
+AB60				0463
+AB61				0465
+AB62				0254
+AB64				0252
+AB66				0290 02A3
+AB67				0282 02A6
+AB68				1D72
+AB69				1AC0
+AB6A				02D4 0318
+AB6B				0319
+ABC0			ka
+ABC1			sa
+ABC2			la
+ABC3			ma
+ABC6			ca
+ABC7			ta
+ABC8			kha
+ABC9			nga
+ABCA			tha
+ABCB			wa
+ABCC			ya
+ABCD			ha
+ABCE			u
+ABD0			pha
+ABD1			a
+ABD2			ga
+ABD3			jha
+ABD4			ra
+ABD6			ja
+ABD7			da
+ABD8			gha
+ABD9			dha
+ABDA			bha
+ABDB			k
+ABDC			l
+ABDD			m
+ABDE			p
+ABDF			n
+ABE0			t
+ABE1			ng
+ABE2			i
+ABE3			o
+ABE4			i
+ABE5			aa
+ABE6			e
+ABE7			ou
+ABE8			u
+ABE9			ei
+ABEA			anusvara
+ABEB			double danda
+ABEC			heavy tone
+ABED			killer	103A
+ABF0			phun
+ABF1			ama
+ABF2			ani
+ABF3			ahum
+ABF4			mari
+ABF5			manga
+ABF6			taruk
+ABF7			taret
+ABF8			nipal
+ABF9			mapal
+F92C				90DE FA2E
+F9B8				96B7 FA2F
+FAD4				2F949
+FB00		fflig
+FB01		filig
+FB02		fllig
+FB03		ffilig
+FB04		ffllig
+FBC2				0671
+FBF9				FC03
+FBFA				FC68
+FC03				FBF9
+FC68				FBFA
+FD40				0612
+FD41				0613
+FD46				FDFA
+FD47				0611
+FD4C				FDFA FD46
+FDF5				FDFA
+FDFC					rial|currency
+FE00	VS1
+FE01	VS2
+FE02	VS3
+FE03	VS4
+FE04	VS5
+FE05	VS6
+FE06	VS7
+FE07	VS8
+FE08	VS9
+FE09	VS10
+FE0A	VS11
+FE0B	VS12
+FE0C	VS13
+FE0D	VS14
+FE0E	VS15		text variation selector
+FE0F	VS16		emoji variation selector
+FE10				FE50
+FE11				FE45 FE51
+FE13				FE55
+FE14				FE54
+FE15				FE57
+FE16				FE56
+FE18			PRESENTATION FORM FOR VERTICAL RIGHT WHITE LENTICULAR BRACKET
+FE19				22EE
+FE21				0361
+FE23				0360
+FE26				0304 035E
+FE28				035C
+FE2D				0331 035F
+FE2F				0483
+FE35				23DC
+FE36				23DD
+FE37				23DE
+FE38				23DF
+FE39				23E0
+FE3A				23E1
+FE45				FE51
+FE47				23B4
+FE48				23B5
+FE50				FE10
+FE51				FE11 FE45
+FE54				FE14
+FE55				FE13
+FEFF	BOM		BYTE ORDER MARK|BOM, ZWNBSP	200B 2060 FFFE
+FF0C				3001
+FF5E				301C
+FF5F				2E28
+FFE3				203E
+FFFD				2BD1 1FBC4
+FFFE				FEFF
+1000E			ideogram B129 flour
+10018			ideogram B109 ox
+1001B			ideogram B030 figs
+10025			ideogram B106 sheep
+1002D			ideogram B031 flax
+10042			ideogram B108 pig
+10049			ideogram B144 saffron
+10052			ideogram B107 goat
+10093			fruit
+10094			saffron
+10098			ointment
+10099			honey
+100A4			cheese
+100C9			pugio
+100CB			"gupio", inverted sword
+100E8				1F3FA
+1015B				205A
+1015E				10111
+10190				003D
+10191				002D
+10192				00A3
+10193				A644
+1019A				233F
+101A0			rho-cross, staurogram	2627 2CE8
+1060F				10025
+10610				10086
+10611				10087
+10612				10052
+10613				10088
+10614				10089
+10615				10018
+10616				1008D
+1061D				1001B
+10629				10045
+1062E				100A7
+10644				10042
+10647				10080 10081
+10649				1008E
+1064B				10090
+1064D				10096
+10656				10095
+10657				10092
+106C0				1061A
+106C5				10621
+106CD				1062C
+106D9				106D8
+106E0				10641
+106E4				10642
+1071C				10658
+10722				1066A
+10728				106A1
+10733				106AE
+10740				29E7
+10747				1013C
+1074E				10139
+1074F				16B9
+10762				10634
+10765				10655
+10780				A732
+107B9				A71D
+10900				05D0
+10901				05D1
+10902				05D2
+10903				05D3
+10904				05D4
+10905				05D5
+10906				05D6
+10907				05D7
+10908				05D8
+10909				05D9
+1090A				05DB
+1090B				05DC
+1090C				05DE
+1090D				05E0
+1090E				05E1
+1090F				05E2
+10910				05E4
+10911				05E6
+10912				05E7
+10913				05E8
+10914				05E9
+10915				05EA
+1091F				002E 00B7 2E31
+10980				13000
+10981				13184
+10982				1301E
+10983				130FE
+10984				131CC
+10985				1336F
+10986				130DE
+10987				130C0
+10988				132AA
+10989				13153
+1098A				13216
+1098C				131D2
+1098E				1308B
+10990				130ED
+10991				1340D
+10992				133BC
+10993				131B7
+10994				13283
+10995				13283
+10996				1316C
+10997				1320E
+10998				1337F
+10999				131FE
+1099A				131FE 13254
+1099B				13254
+1099C				13205
+1099D				1307B
+1099E				2625 132F9
+10A3F			halant
+10A60			heh	1200
+10A61			lam	1208
+10A62			hah	1210
+10A63			meem	1218
+10A64			qaf	1240
+10A65			waw	12C8
+10A66			sheen	1220
+10A67			reh	1228
+10A68			beh	1260
+10A69			teh	1270
+10A6A				1230
+10A6B			kaf	12A8
+10A6C			noon	1290
+10A6D			khah	1280
+10A6E			sad	1338
+10A70			feh	1348
+10A71			alef	12A0
+10A72			ain	12D0
+10A73			dad	1340
+10A74			jeem	1308
+10A75			dal	12F0
+10A76			ghain
+10A77			tah	1320
+10A78			zain	12D8
+10A79			thal
+10A7A			yeh	12E8
+10A7B			theh
+10A7C			zah
+10A80				1200 10A60
+10A81				1208 10A61
+10A82				1210 10A62
+10A83				1218 10A63
+10A84				1240 10A64
+10A85				12C8 10A65
+10A86				1220 10A66
+10A87				1228 10A67
+10A88				1260 10A68
+10A89				1270 10A69
+10A8A				1230 10A6A
+10A8B				12A8 10A6B
+10A8C				1290 10A6C
+10A8D				1280 10A6D
+10A8E				1338 10A6E
+10A8F				10A6F
+10A90				1348 10A70
+10A91				12A0 10A71
+10A92				12D0 10A72
+10A93				1340 10A73
+10A94				1308 10A74
+10A95				12F0 10A75
+10A96				10A76
+10A97				1320 10A77
+10A98				12D8 10A78
+10A99				10A79
+10A9A				12E8 10A7A
+10A9B				10A7B
+10A9C				10A7C
+10B39				2218 2E30 2E31
+10C81			Á
+10C82			B
+10C84			C
+10C86			Cs
+10C87			D
+10C8A			Ë
+10C8B			É
+10C8C			F
+10C8D			G
+10C8E			Gy
+10C8F			H
+10C91			Í
+10C92			J
+10C93			K
+10C96			L
+10C97			Ly
+10C98			M
+10C99			N
+10C9A			Ny
+10C9B			O
+10C9C			Ó
+10C9D			Ö
+10C9E			Ö
+10C9F			Ő
+10CA0			P
+10CA2			R
+10CA4			S
+10CA5			Sz
+10CA6			T
+10CA8			Ty
+10CAB			Ú
+10CAC			Ü
+10CAD			Ü, Ű
+10CAE			V
+10CAF			Z
+10CB0			Zs
+10CC1			á
+10CC2			b
+10CC4			c
+10CC6			cs
+10CC7			d
+10CCA			ë
+10CCB			é
+10CCC			f
+10CCD			g
+10CCE			gy
+10CCF			h
+10CD1			í
+10CD2			j
+10CD3			k
+10CD6			l
+10CD7			ly
+10CD8			m
+10CD9			n
+10CDA			ny
+10CDC			ó
+10CDD			ö
+10CDE			ö
+10CDF			ő
+10CE0			p
+10CE2			r
+10CE4			s
+10CE5			sz
+10CE6			t
+10CE8			ty
+10CEB			ú
+10CEC			ü
+10CED			ü, ű
+10CEE			v
+10CEF			z
+10CF0			zs
+10D1A			gan
+10D1B			nayya
+10D1D			aa-for
+10D1E			i-for
+10D1F			u-for
+10D20			e-for
+10D21			o-for
+10EC5				06E6 08CB
+10EFA				064D
+10EFB				08D9
+10EFD				08DD
+10F44			hooked resh
+10F45				6240
+10F81			hooked resh
+110BE				1123B
+110BF				1123C
+11133				1039
+11134				103A
+111C9				09FE
+111CE				094E
+111DB			siddhirastu	0C84 A8FC
+111DC				A8FB
+1123B				110BE
+1123C				110BF
+11293			tra
+1133B			vindu
+113D3				1135D
+11442			tutisaalaa
+11443			milaaphuti
+11444			sinhaphuti
+11445			liphuti
+11447			sulaa
+11448			baadipu
+1144B			dipu
+1144D			jhaasu
+1144E			thaayjaayekaa
+11450			guli
+11451			chi
+11452			nasi
+11453			swa
+11454			pi
+11455			njaa
+11456			khu
+11457			nhasa
+11458			cyaa
+11459			gu
+1145B			jaayekaa
+1145D			tansaa
+1145E				09FE
+11460				1CF5
+11461				1CF6
+114C2			halant
+114C5			vedic anusvara
+115C1			siddhirastu
+115D8				11582
+115DA				11583
+115DB				11584
+1163F			halant
+11660				1800
+116B9				0A76 111C7
+1193D			sukun
+11941			repha
+11A29				0F60
+11A34				0F84
+11A35				0F83 1880
+11A37				0F82
+11A38				0F7E
+11A39				0F7F
+11A3F				0FD3 1800
+11A40				0FD4
+11A41				0F0B
+11A42				0F0D
+11A43				0F0E
+11A44				0F14
+11A45				0F04
+11A46				0F05
+11A84				1CF5
+11A85				1CF6
+11A95				0F60
+11AA2			cintamani, candamani
+11B00				0965
+11B09				0966
+11B60				093A
+11B61				093B
+11B62				0956
+11B63				0957
+11B64				0946
+11B65				094A
+11B66				0945
+11B67				0949
+11C70				0FD6
+11DD9			vowel length mark
+11DDA			tala
+11FB0				2144 A4EC
+11FC0			munthiri
+11FC1			araikkaani
+11FC2			kaani
+11FC3			kaal viisam
+11FC4			arai maa
+11FC5			arai viisam
+11FC6			mukkaani
+11FC7			mukkaal viisam
+11FC8			maa	0BAA
+11FC9			viisam/maakaani
+11FCA			viisam/maakaani
+11FCB			irumaa
+11FCC			araikkaal
+11FCD			mummaa
+11FCE			muuviisam/mummaamukkaani
+11FCF			naangu maa
+11FD0			kaal	0BB5
+11FD1			arai
+11FD2			arai
+11FD3			mukkaal
+11FD9				0BF3
+11FDA			marakkaal	0B99
+11FDC				0BA4 0BB3
+11FE3			veeli
+11FE4			nansey
+11FE5			punsey
+11FE6			nilam	0BF9
+11FE7			uppalam
+11FE8			varavu	0BF7
+11FE9			enn	0BFA
+11FEA			naalathu
+11FEB			silvaanam/sillarai
+11FEC			poga
+11FED			aaga
+11FEE			vasam
+11FEF			muthal
+11FF0			et cetera
+11FF1			et cetera
+11FFF				0DF4
+12038			1 aš	12400
+12039			1 aš tenû|1 diš tenû|1/2 iku	1244A
+1203E				12453
+12079			1 diš|1 bariga	12408 12456 12457
+12226			1/2 diš	1244F
+1222B			2 diš	12408
+1227A				12450
+122B9			1 šar₂	12423
+122D4			CUNEIFORM SIGN NU11 TENU
+122D5			CUNEIFORM SIGN NU11 OVER NU11 BUR OVER BUR
+1230B			1 u|1 bur₃	1240F
+1230D			3 u|3 bur₃	1240F
+12326			kalam gunû
+12327			CUNEIFORM SIGN KALAM
+1235D				12409
+1235E				1244C
+12399			2 u|2 bur₃	1240F
+12400			2 iku	12038
+12408				12079 1222B
+12409			4 bariga
+1240F			4 bur₃	1230B 12399 1230D
+12423				122B9
+1244A			2 diš tenû	12039
+1244F				12226
+12456			2 bariga	12079
+12457			3 bariga
+1245D			1/3 aš curved|1/3 diš curved
+1245E			2/3 aš curved|2/3 diš curved
+1245F			1/8 iku
+12460			1/4 iku
+12463			1 bariga variant form
+12464			2 bariga variant form
+12470				1039F 103D0
+1309D				05E2 0639
+1313F				05D0 0623
+131A6				13DEE
+131CB				05D9 064A
+131CC				133ED
+1320E				05E7 0642
+13254				05D4 0647
+13258				13282
+13282				13258
+13283				132F4
+132F4				13283
+13378				1342F
+1339B				062D
+133A1				05DB 0643
+133ED				131CC
+133FC				133EA
+1340D				062E
+13430			sign separator: subordination (Manuel de Codage)
+13431			sign separator: juxtaposition (Manuel de Codage)
+13DEE				131A6
+14400			ego
+14401			ego2
+14403			mons2
+14405			adorare
+14406			edere
+14407			bibere
+14408			amplecti
+14409			caput
+1440A			caput+scalprum
+1440C			statua
+1440E			prae|logosyllabic pari
+1440F			domina
+14410			magnus.domina
+14411			rex
+14412			magnus.rex
+14413			syllabic á
+14415			heros
+14416			loqui
+14418			lis
+14419			oculus
+1441A			frons
+1441B			versus
+1441C			libare
+1441D			fortis
+1441E			syllabic tá
+14420			ligare, pugnus+pugnus
+14421			bracchium
+14423			post
+14424			syllabic na
+14425			lituus+na
+14428			pugnus
+14429			pugnus+x
+1442B			capere|syllabic tà
+1442C			syllabic tà
+1442D			capere2.capere2|syllabic ta-x?
+1442E			capere2
+14430			infans, filius, frater
+14431			filia
+14432			rex.infans, rex.filius
+14433			rex.filia
+14434			magnus.filia
+14437			syllabic a+tá
+1443A			manus.culter
+1443B			manus+culter, ensis
+1443D			syllabic nì
+1443E			syllabic ká
+1443F			infra, sub|syllabic ká
+14440			cum
+14441			manus
+14444			longus, manus+minus?
+14447			ponere
+14448			dare|syllabic pi
+14449			syllabic pi
+1444A			mandare, dare.dare
+1444B			mandare2
+1444F			super|logosyllabic sara/i
+14452			audire, auris+tu+mi
+14457			ala
+14458			femina, mater
+14459			Sarma
+1445A			Sarma2
+1445B			crus|syllabic ta6
+1445C			crus+flumen
+1445D			crus2|syllabic nà
+1445E			genuflectere
+1445F			crus.crus
+14462			syllabic tu
+14463			pes|syllabic ti
+14464			pes.scala.rotae
+14466			pes2
+14468			pes2.pes2
+14469			pes2.pes
+1446A			leo, bestia
+1446B			leo2
+1446C			canis
+1446D			canis2
+1446E			equus
+1446F			asinus|syllabic ta
+14470			syllabic ta
+14471			asinus2
+14472			asinus2a
+14473			cervus|syllabic rú
+14474			cervus2|syllabic rú
+14475			cervus3|syllabic rú
+14476			capra|syllabic sà
+14477			syllabic sà
+14478			capra2|syllabic sà
+14479			capra2a|syllabic sà
+1447A			bos|syllabic u
+1447B			bos|syllabic u
+1447C			bos2|syllabic u
+1447E			bos+mi|syllabic mu|logosyllabic muwa
+1447F			syllabic mu|logosyllabic muwa
+14480			bos.mi|syllabic mu|logosyllabic muwa
+14481			bos2.mi|syllabic mu|logosyllabic muwa
+14482			cornu|sú
+14483			vitellus|syllabic ma-x
+14484			ovis|syllabic ma
+14485			syllabic ma
+14486			ovis2|syllabic ma
+14487			ovis3
+14488			lingere|syllabic za4
+1448A			lituus+u
+1448B			lepus|logosyllabic tapa
+1448C			lepus2|logosyllabic tapa
+14491			gryllus
+14492			sphinx
+14496			syllabic lí
+14497			ungula|syllabic li-x
+1449A			avis|zi4
+1449C			avis3
+1449D			avis5
+1449E			avis2
+1449F			aquila, avis4|syllabic ara/i
+144A0			syllabic ara/i
+144A1			avis-x
+144A4			libatio
+144A5			piscis
+144AF			Janus
+144B2			Telipinu
+144B4			syllabic nu
+144BB			vitis|syllabic wi(ya)
+144C0			bonus|syllabic wà/ì
+144C1			syllabic wá/í
+144C7			syllabic ta/i5, lá/í
+144C8			hastarius
+144C9			syllabic si
+144CA			lingua|syllabic la
+144CB			syllabic la+la
+144CC			lingua+clavus
+144CD			syllabic la+ra+a
+144CE			hordeum|syllabic hwi-x
+144D0			panis|syllabic pa-x
+144D1			caelum
+144D9			sol2
+144DA			sol
+144DB			oriens
+144DC			luna
+144DF			Hatti|syllabic há
+144E0			Hatti+li, Hattusili|logosyllabic há-li
+144E2			tonitrus
+144E3			fulgur
+144E4			terra, locus|syllabic wa/i6
+144E5			via+terra.scalprum
+144E6			via+terra+scalprum
+144E7			(deus)via+terra
+144E9			syllabic wa/i5
+144EC			mons|syllabic wa/i5
+144ED			leo+mons.tu+leo
+144EF			syllabic i, i(a)
+144F0			syllabic i+ra/i, ri+i
+144F1			syllabic ia
+144F3			flumen
+144F5			syllabic ní
+144F6			fons
+144F7			syllabic ha
+144F8			fines|syllabic arha
+144F9			fines+ha, arha
+144FE			via
+14500			syllabic sa6
+14501			syllabic ha? pa?
+14502			urbs
+14503			Ishuwa
+14504			urbs+ra/i?+li, urbs+ra/i?-li
+14505			urbs+li, urbs-li, Mursili
+14506			regio|syllabic tu4
+14507			syllabic mí.regio
+14509			castrum
+1450D			turris?
+1450E			murus?
+1450F			porta
+14511			porta2
+14513			syllabic ki-x
+14515			cubitum
+14516			aedificium
+14517			vacuus, aedificium+minus
+14518			aedificare, aedificium.ponere
+14519			domus
+1451A			delere, domus+minus
+1451B			deus.domus
+1451C			magnus.domus
+1451D			domus+x
+1451E			domus+scala
+14520			eunuchus2
+14521			horreum
+14523			argentum
+1452A			podium
+1452C			pes.regio
+1452D			stele, lapis+scalprum
+1452E			lapis
+1452F			scalprum
+14530			exercitus
+14533			scutum
+14537			frater2
+14538			iudex.la, iudex+la
+14539			syllabic li
+1453B			malleus|syllabic wa/i9
+1453C			ascia
+1453E			logosyllabic tuzzi
+14540			iaculum|syllabic zu?|logosyllabic zuwa
+14541			syllabic wa/i7
+14543			currus
+14544			auriga
+14545			auriga2
+14546			syllabic hara/i
+14547			syllabic lì
+14548			rota|logosyllabic hala/i
+1454A			thronus, mensa
+1454B			thronus, mensa2|Sarpa
+1454C			sol2.thronus/mensa
+1454D			(deus)mons.Sarpa, (deus)mons.mensa|thronus
+1454F			thronus2
+14550			solium|syllabic í
+14551			syllabic iá
+14552			nepos
+14553			lectus
+14555			syllabic sara/i
+14556			syllabic mà
+14557			fusus
+14558			syllabic hí
+14559			syllabic hu
+1455B			crux
+1455C			crux2
+14560			vir|syllabic zí
+14561			syllabic ha-x
+14562			syllabic kar
+14563			syllabic sa7
+14565			Teshub
+14566			syllabic ta/i4, la/i
+14569			purus
+1456C			syllabic tú
+1456D			scriba|syllabic tù
+1456E			sigillum|syllabic sa5
+1456F			syllabic pu
+14570			relative|syllabic kwi/a
+14572			capere+scalprum
+14573			avus
+14574			negative
+14575			negative2|syllabic ná
+14576			negative3
+14578			syllabic pa
+14579			syllabic zá
+1457A			annus, pithos.scutella, pithos|syllabic zì
+1457B			syllabic zì
+1457C			syllabic zà
+1457D			syllabic za-x
+1457E			pithos
+1457F			culter
+14581			annus+annus
+14582			vas
+14584			pithos
+14585			contractus
+14586			urceus
+14587			poculum
+14588			syllabic hú
+14590			sacerdos
+14593			dies
+14596			deus
+14598			syllabic má
+14599			magnus|syllabic ur
+1459A			syllabic u
+1459B			syllabic mu
+1459D			omnis(+mi)
+1459E			logosyllabic tala
+1459F			malus
+145A0			malus2
+145A1			vita
+145A2			bonus2|syllabic su
+145A3			iustitia, iudex
+145A4			iudex+ra/i, tara/i-x
+145A5			sacerdos2
+145A9			syllabic zi, zi/a
+145AA			syllabic za
+145AB			lituus
+145AC			occidens|syllabic ià
+145AD			one|unus|syllabic sa8
+145AE			minus
+145AF			mori, vir2.minus
+145B0			lignum
+145B1				144A0 144F0 14546 14555 14562 145A4 145B9 145F8
+145B2			personal determinative
+145B3			two
+145B4			two
+145B5			vir2|word divider
+145B6			vir2a
+145B7			servus|syllabic mì
+145B8			three|tara/i
+145B9			tara/i
+145BA			dominus
+145BB			four|syllabic mi
+145BC			five
+145BD			eight
+145BF			nine|syllabic nú
+145C1			ten|decem
+145C3			hundred|centum
+145C4			thousand|mille
+145C6			scutella|syllabic sa4
+145C8			animal
+145D0			syllabic ni
+145D1			syllabic ru
+145D2			syllabic hi
+145D4			syllabic sa
+145D6			syllabic sa-x
+145D8			syllabic mí|logosyllabic urhi
+145DA			syllabic us
+145DB			panis.scutella
+145DC			syllabic ku
+145E2			syllabic tana
+145E3			omnis2|syllabic pú
+145E5			syllabic zu?
+145E6			syllabic sá
+145E7			syllabic ka
+145E8			syllabic a-x?
+145EB			pastor
+145EC			syllabic wa/i
+145F2			syllabic la, li, lu
+145F3			syllabic ki
+145F4			syllabic ni-x
+145F5			syllabic sù?, zú?
+145F7			syllabic a|end of a word
+145F8			a+ra/i, ra+a
+145F9			logosyllabic huru
+145FD			syllabic la-x
+145FE			syllabic sí?
+14605			syllabic ma-x?
+1460D			twelve
+14611			eunuchus
+14614			flammae?
+1461D			falx?
+1461F			syllabic tí
+1462E			syllabic hana
+14630			currere|syllabic hwi/a
+14640			propheta?, cornu+caput
+14641			princeps
+14642			Güterbock G195
+14643			aper
+14644			tì
+14645			lingua+x
+1680B			BAMUM LETTER PHASE-A MAEMGBIEE
+16881			BAMUM LETTER PHASE-B PUNGGAAM
+1688E			BAMUM LETTER PHASE-B NGGOM
+168DC			BAMUM LETTER PHASE-C SHETFON
+1697D			BAMUM LETTER PHASE-E NGGOP
+16A4A			i
+16A5D			o
+16B00			keem
+16B01			kee
+16B02			kim
+16B03			ki
+16B04			kaum
+16B05			kau
+16B06			kum
+16B07			ke
+16B08			kem
+16B0A			kaim
+16B0B			kai
+16B0F			kaw
+16B10			kuam
+16B11			kua
+16B12			kom
+16B13			kog
+16B15			kia
+16B16			kam
+16B18			kwm
+16B1A			kaam
+16B3A				0026
+16B3B				0025
+16B5B			caum
+16B5C			pua
+16B5D			vam
+16B5E			roob
+16B5F			neev
+16B60			ruav
+16B61			tas
+16B64			year
+16B65			month
+16B66			month
+16B67			date
+16B68			day
+16B69			waning moon
+16B6A			waxing moon
+16B6B			season
+16B6C			earth
+16B6D			urgent
+16B6E			facts
+16B6F			received
+16B70			come
+16B71			go
+16B72			smooth
+16B73			fraction
+16B74			do not open
+16B75			do not touch
+16B76			give freely
+16B77			stop
+16B7D			Cheng
+16B7E			Yeng
+16B7F			Lee
+16B80			Lor
+16B81			Xiong
+16B82			Kong
+16B83			Her
+16B84			Moua
+16B85			Thao
+16B86			Chang
+16B87			Pha
+16B88			Khang
+16B89			Hang
+16B8A			Vang
+16B8B			Fang
+16B8C			Yang
+16B8D			Chue
+16B8E			Kw
+16B8F			Vue
+16E56			MEDEFAIDRIN CAPITAL LETTER H
+16E57			MEDEFAIDRIN CAPITAL LETTER NG
+16E76			MEDEFAIDRIN SMALL LETTER H
+16E77			MEDEFAIDRIN SMALL LETTER NG
+16FE0				3005
+16FE3				3005 303B
+16FF0				4E2A 4E87
+16FF1				21FE8
+16FF2				513F
+16FF3				5152
+16FF4				3026
+18BDE				18CCA
+18CCA				18BDE
+1B001			HENTAIGANA LETTER E-1
+1B170				4E00
+1B171				4E8C
+1B178				6C34
+1B180				571F
+1B183				5DE5
+1B185				4E2A
+1B18A				4E09
+1B194				592B
+1B195				706B
+1B1A1				4EA1
+1B1A7				738B
+1B1A8				672A
+1B1AB				5185
+1B1CC				540E
+1B1F0				53E4
+1B201				591A
+1B205				7532
+1B20A				53CC
+1B20E				7530
+1B213				5723
+1B216				65E9
+1B22E				6286
+1B244				91CC
+1B265				53F7
+1B2A3				82F1
+1B2C1				9580
+1B2D1				57CB
+1B2D6				83AB
+1BC07				1BC73 1BC74 1BC75
+1BC08				1BC70 1BC71 1BC72
+1BC0C				1BC02 1BC1A
+1BC0D				1BC08 1BC1C
+1BC0E				1BC04 1BC1A
+1BC0F				1BC05 1BC19
+1BC10				1BC0B 1BC1C
+1BC13				1BC08
+1BC47				1BC7A
+1BC51				1BC38 1BC56 1BC55
+1BC54				1BC1A
+1BC70				1BC08
+1BC73				1BC07
+1BC7A				1BC47
+1BC7B				1BC46
+1BC80				02CA
+1BC82				02CB
+1BC84				02D9
+1BC85				00B0 02DA
+1BC86				02C9
+1BC87				02DC
+1BC88				1BC02
+1BC90				02CF
+1BC92				02CE
+1BC95				02F3
+1BC96				02D7
+1BC97				02F7
+1BC98				1BC02
+1BCA2			Romanian affix -tsion-|Sloan contracted ending oo/o + ZWSP
+1BCA3			Sloan contracted ending uh/au/aui + ZWSP
+1CC88				2BFA
+1CCFA				1F40D
+1CCFB				1F6F8
+1CCFC				1F443
+1CDB7				1FB97
+1CEBA				1F377
+1CEBB				1F3E2
+1CEBC				1F333
+1CEBD				1F34E 1F34F
+1CEBE				1F352
+1CEBF				1F353
+1CEC4				1F77A
+1CECD				2BD8
+1CEF0				29B5
+1CF33			ottyazhka
+1CF3B			sokolik
+1CF54			kryuk klyuchevoy
+1CF62			golubchik nepostoyanny
+1CF66			vrakhia nepostoyannaya
+1CF6A			vrakhia klyuchevaya nepostoyannaya
+1CF75			skameytsa klyuchevaya
+1CF85			litso
+1CF94			strela polukryzhevaya
+1CFA6			strela gromomrachnaya s kryzhem
+1CFB1			osoka nepostoyannaya
+1CFBD			strela kryukovaya gromomrachnaya s kryzhem
+1D0B4				03BD
+1D0B5				03BD
+1D0C5			BYZANTINE MUSICAL SYMBOL FTHORA SKLIRON CHROMA VASIS
+1D0DA				1D105
+1D0DB				1D100
+1D0E7				0223
+1D0E8				03DB
+1D11E				1F3BC
+1D129				1D13A
+1D13A			double whole-rest, breve rest	1D129
+1D13B			semibreve rest
+1D13C			minim rest
+1D13D			crochet rest
+1D13E			quaver rest
+1D13F			semiquaver rest
+1D140			demisemiquaver rest
+1D141			hemidemisemiquaver rest, semidemisemiquaver rest
+1D142			semihemidemisemiquaver rest, quasihemidemisemiquaver rest
+1D15D			semibreve
+1D15E			minim
+1D15F			crotchet	2669
+1D160			quaver	266A
+1D161			semiquaver
+1D162			demisemiquaver
+1D163			hemidemisemiquaver, semidemisemiquaver
+1D164			semihemidemisemiquaver, quasihemidemisemiquaver
+1D202			Greek instrumental notation symbol-3
+1D205			Greek instrumental notation symbol-21
+1D206			Greek instrumental notation symbol-9
+1D208			Greek instrumental notation symbol-44
+1D20D			Greek instrumental notation symbol-41	0056
+1D20E			Greek instrumental notation symbol-35
+1D211			Greek instrumental notation symbol-15
+1D213			Greek instrumental notation symbol-28
+1D21C			Greek instrumental notation symbol-20
+1D242				23D7
+1D243				23D8
+1D244				23D9
+1D300			ren	268A 268B
+1D301			tian ren
+1D302			di ren
+1D303			ren tian
+1D304			ren di
+1D305			ren ren
+1D376				6B63
+1D455				210E
+1D49C		Ascr
+1D49D				212C
+1D49E		Cscr
+1D49F		Dscr
+1D4A0				2130
+1D4A1				2131
+1D4A2		Gscr
+1D4A3				210B
+1D4A4				2110
+1D4A5		Jscr
+1D4A6		Kscr
+1D4A7				2112
+1D4A8				2133
+1D4A9		Nscr
+1D4AA		Oscr
+1D4AB		Pscr	power set
+1D4AC		Qscr
+1D4AD				211B
+1D4AE		Sscr
+1D4AF		Tscr
+1D4B0		Uscr
+1D4B1		Vscr
+1D4B2		Wscr
+1D4B3		Xscr
+1D4B4		Yscr
+1D4B5		Zscr
+1D4B6		ascr
+1D4B7		bscr
+1D4B8		cscr
+1D4B9		dscr
+1D4BA				212F
+1D4BB		fscr
+1D4BC				210A
+1D4BD		hscr
+1D4BE		iscr
+1D4BF		jscr
+1D4C0		kscr
+1D4C1		lscr		2113
+1D4C2		mscr
+1D4C3		nscr
+1D4C4				2134
+1D4C5		pscr
+1D4C6		qscr
+1D4C7		rscr
+1D4C8		sscr
+1D4C9		tscr
+1D4CA		uscr
+1D4CB		vscr
+1D4CC		wscr
+1D4CD		xscr
+1D4CE		yscr
+1D4CF		zscr
+1D504		Afr
+1D505		Bfr
+1D506				212D
+1D507		Dfr
+1D508		Efr
+1D509		Ffr
+1D50A		Gfr
+1D50B				210C
+1D50C				2111
+1D50D		Jfr
+1D50E		Kfr
+1D50F		Lfr
+1D510		Mfr	New Testament majority text
+1D511		Nfr
+1D512		Ofr
+1D513		Pfr
+1D514		Qfr
+1D515				211C
+1D516		Sfr	Septuagint, Greek Old Testament
+1D517		Tfr
+1D518		Ufr
+1D519		Vfr
+1D51A		Wfr
+1D51B		Xfr
+1D51C		Yfr
+1D51D				2128
+1D51E		afr
+1D51F		bfr
+1D520		cfr
+1D521		dfr
+1D522		efr
+1D523		ffr
+1D524		gfr
+1D525		hfr
+1D526		ifr
+1D527		jfr
+1D528		kfr
+1D529		lfr
+1D52A		mfr
+1D52B		nfr
+1D52C		ofr
+1D52D		pfr
+1D52E		qfr
+1D52F		rfr
+1D530		sfr
+1D531		tfr
+1D532		ufr
+1D533		vfr
+1D534		wfr
+1D535		xfr
+1D536		yfr
+1D537		zfr
+1D538		Aopf
+1D539		Bopf
+1D53A				2102
+1D53B		Dopf
+1D53C		Eopf
+1D53D		Fopf
+1D53E		Gopf
+1D53F				210D
+1D540		Iopf
+1D541		Jopf
+1D542		Kopf
+1D543		Lopf
+1D544		Mopf
+1D545				2115
+1D546		Oopf
+1D547				2119
+1D548				211A
+1D549				211D
+1D54A		Sopf
+1D54B		Topf
+1D54C		Uopf
+1D54D		Vopf
+1D54E		Wopf
+1D54F		Xopf
+1D550		Yopf
+1D551				2124
+1D552		aopf
+1D553		bopf
+1D554		copf
+1D555		dopf
+1D556		eopf
+1D557		fopf
+1D558		gopf
+1D559		hopf
+1D55A		iopf
+1D55B		jopf
+1D55C		kopf
+1D55D		lopf
+1D55E		mopf
+1D55F		nopf
+1D560		oopf
+1D561		popf
+1D562		qopf
+1D563		ropf
+1D564		sopf
+1D565		topf
+1D566		uopf
+1D567		vopf
+1D568		wopf
+1D569		xopf
+1D56A		yopf
+1D56B		zopf
+1D6A4			\imath	0131 1D456
+1D6A5			\jmath	0237 1D457
+1DF00				02A9
+1DF02				1D77
+1DF04				A7AD
+1DF09				01AD
+1DF0A				A71D 107B9
+1DF0B				2A0E
+1DF10				029E A7B0
+1E100				05DE
+1E103				05D8
+1E10A				05E9
+1E10E				05DB
+1E117				05E7
+1E11A				05E4
+1E130			som thwb
+1E131			som thwm
+1E132			som thwj
+1E133			som thwv
+1E134			som thws
+1E135			som thwg
+1E136			som thwd
+1E137			oov
+1E138			pes
+1E139			khab theeb
+1E13A			khuam luas
+1E13B			poos
+1E13C				0E46 0EC6
+1E13D			khu saim
+1E14F				1E108
+1E2FF			rupee	20B9
+1E7E0				2DD0
+1E7E1				2DD1
+1E7E2				2DD2
+1E7E3				2DD3
+1E7E4				2DD4
+1E7E5				2DD5
+1E7E6				2DD6
+1E7E8				12C0
+1E7E9				12C2
+1E7EA				12C4
+1E7EB				12C5
+1E7ED				1381
+1E7EE				1382
+1E7F0				124A
+1E7F1				124C
+1E7F2				124D
+1E7F3				1385
+1E7F4				1386
+1E7F5				12B2
+1E7F6				12B4
+1E7F7				12B5
+1E7F8				1312
+1E7F9				1314
+1E7FA				1315
+1E7FB				1389
+1E7FC				138A
+1E7FD				138D
+1E7FE				138E
+1E899			MENDE KIKAKUI SYLLABLE M172 MBO
+1E89A			MENDE KIKAKUI SYLLABLE M174 MBOO
+1E900			a
+1E901			da
+1E902			la
+1E903			ma
+1E905			sa
+1E906			pa
+1E907			bha
+1E90E			yha
+1E90F			wa
+1E910			na
+1E911			ka
+1E914			ja
+1E915			tcha
+1E917			qa
+1E91A			ta
+1E91E			gba
+1E91F			za
+1E920			kpa
+1EC9E			1 lakh|100,000
+1EC9F			2 lakh|200,000
+1ECA1			1 crore|10 million|100 lakh
+1ECA2			2 crore|20 million|200 lakh
+1ED1C			thousands multiplier
+1ED2E			meretten, merre
+1EE00				FE8D
+1EE01				FE8F
+1EE02				FE9D
+1EE03				FEA9
+1EE05				FEED
+1EE06				FEAF
+1EE07				FEA1
+1EE08				FEC1
+1EE09				FEF1
+1EE0A				FED9
+1EE0B				FEDD
+1EE0C				FEE1
+1EE0D				FEE5
+1EE0E				FEB1
+1EE0F				FEC9
+1EE10				FED1
+1EE11				FEB9
+1EE12				FED5
+1EE13				FEAD
+1EE14				FEB5
+1EE15				FE95
+1EE16				FE99
+1EE17				FEA5
+1EE18				FEAB
+1EE19				FEBD
+1EE1A				FEC5
+1EE1B				FECD
+1EE1C				066E
+1EE1D				FB9E
+1EE1E				06A1
+1EE1F				066F
+1EE21				FE91
+1EE22				FE9F
+1EE24				FEEB
+1EE27				FEA3
+1EE29				FEF3
+1EE2A				FEDB
+1EE2B				FEDF
+1EE2C				FEE3
+1EE2D				FEE7
+1EE2E				FEB3
+1EE2F				FECB
+1EE30				FED3
+1EE31				FEBB
+1EE32				FED7
+1EE34				FEB7
+1EE35				FE97
+1EE36				FE9B
+1EE37				FEA7
+1EE39				FEBF
+1EE3B				FECF
+1EEF0				2211
+1F004			hongzhong
+1F005			qingfa
+1F006			baiban
+1F007			wan
+1F010			tiao
+1F019			bing
+1F022			mei
+1F023			lan
+1F024			zhu
+1F025			ju
+1F02A			baida
+1F0AB			valet, Bube, Unter, Page, fante|page of swords
+1F0AC			chevalier, Ober, Ritter, cavall, cavaliere|knight of swords
+1F0AD			dame, Dame, Königin, regina|queen of swords
+1F0AE			roi, König, re|king of swords
+1F10D			no rights reserved
+1F10E			share alike
+1F10F			non commercial
+1F12B			compact disc, single disc record
+1F12C			disc record
+1F12D				33C5
+1F12E				2122
+1F12F				00A9 2183
+1F130			Anreisetag (day of arrival)
+1F131			bank|b-mode stereo compression broadcasting service (ARIB STD B24)
+1F13D			news (ARIB STD B24)
+1F13F			progressive broadcasting (ARIB STD B24)
+1F142			stereo broadcasting service (ARIB STD B24)
+1F143			tobacconist
+1F146			wide-format 16:9 broadcasting service (ARIB STD B24)
+1F14A			hdtv
+1F14B			multi-view television
+1F14C			sdtv
+1F14D			surround stereo broadcasting service
+1F14E			pay-per-view
+1F14F			water closet, public toilet	1F6BE
+1F150			airport
+1F155			ferry
+1F157			hotel (ARIB STD B24)
+1F15A			Kurort (spa)	2668
+1F15B			light rail	1F688
+1F15C			metro	1F687
+1F15F			parking space (ARIB STD B24)
+1F161			Raststätte (rest stop)
+1F162			Stadtbahn (metropolitan railway)
+1F163			Tankstelle (petrol station)	26FD
+1F164			underground rail	1F687
+1F16A			marque de commerce	2122
+1F16B			marque déposée	00AE
+1F16C			marca registrada	00AE
+1F16D			Creative Commons license	229C
+1F16E			public domain
+1F16F			attribution, credit
+1F170			blood type A
+1F171			blood type B
+1F172			centre, city centre
+1F175			Feuerwache (fire department)
+1F177			Haltestelle (bus stop)	1F68F
+1F179			junction (ARIB STD B24)
+1F17B			leisure center (ARIB STD B24)
+1F17C			museum, cultural center (ARIB STD B24)
+1F17E			blood type O
+1F17F			parking space empty-full (ARIB STD B24)
+1F18A			parking space closed
+1F18B			interchange, ramp
+1F18C			parking area
+1F18D			service area
+1F18E			blood type AB
+1F18F			water closet, public toilet	1F6BE
+1F190			disc jockey
+1F191			clear
+1F193			free postage
+1F194			identification, ID
+1F196			no good
+1F198			search, hunt for missing person
+1F199			new information, update
+1F19A			versus
+1F1A5			data
+1F1A6			hybrid cast
+1F1A7			high dynamic range
+1F1A8			high resolution
+1F1AA			super high vision
+1F1AB			ultra-high definition
+1F1AC			video on demand
+1F1AD				00A9 24C2
+1F200			and others
+1F201			here sign
+1F202			service sign	32DA
+1F210			broadcasting service with sign language interpretation
+1F211			close-captioned broadcasting
+1F212			two-way broadcasting service
+1F213			data broadcasting service linked with a main program
+1F214			bilingual broadcasting service|second base
+1F215			sound-multiplex broadcasting service
+1F216			commentary broadcasting
+1F217			weather forecast
+1F218			traffic information
+1F219			drama film
+1F21A			free broadcasting service|non-existence sign
+1F21B			pay broadcasting service
+1F21C			the first part
+1F21D			the latter part
+1F21E			rebroadcast
+1F21F			new series of programs
+1F220			first released program
+1F221			the last episode
+1F222			live broadcast
+1F223			mail-order
+1F224			voice actors
+1F225			dubbed version
+1F226			performed by
+1F227			pitcher
+1F228			catcher
+1F229			first base
+1F22A			third base
+1F22B			short stop
+1F22C			left field
+1F22D			center field
+1F22E			right field
+1F22F			designated hitter|reserved sign
+1F230			runner
+1F231			batter
+1F232			prohibited sign
+1F233			empty sign
+1F234			passed sign
+1F235			full sign
+1F236			existence sign	3292
+1F237			monthly sign	328A
+1F238			application sign
+1F239			discount sign
+1F23A			in business sign
+1F23B			program delivery over network (ARIB STD B62)
+1F240			home run
+1F241			triple
+1F242			double
+1F243			safe
+1F244			run
+1F245			hit
+1F246			steal
+1F247			win
+1F248			loss
+1F250			advantage sign
+1F251			accept sign
+1F260				798F
+1F261				797F 7984
+1F262				58FD 5BFF
+1F263				559C
+1F264				56CD
+1F265				8CA1 8D22
+1F300			typhoon, hurricane
+1F301				1F32B
+1F306				1F3D9
+1F30A			tsunami, tidal wave
+1F311				25CF
+1F313			half moon	25D0 263D
+1F314			waxing moon
+1F315				25CB
+1F317				25D1 263E
+1F319				263D 263E
+1F31F				2606
+1F321			temperature, warm
+1F322			droplet	1F4A7
+1F323			sunny	2600 263C
+1F324			mostly sunny	26C5
+1F325			mostly cloudy
+1F326			showers
+1F327			rain	2602
+1F328			snow, snow showers
+1F329			lightning, thunderstorm	26C8
+1F32A			tornado, twister
+1F32B				1F301
+1F32C			wind
+1F332				1F3DE
+1F333				1CEBC
+1F334				1F3DD
+1F335				1F3DC
+1F336			hot, spicy
+1F337				2698
+1F339				1F940
+1F33C			daisy
+1F340				2618
+1F346			eggplant
+1F34E				1CEBD
+1F352				1CEBE
+1F353				1CEBF
+1F354			fast food place
+1F35A			bowl of rice
+1F35B			Japanese style curry
+1F35C			ramen noodles
+1F361			mochi balls on skewer
+1F362			seafood on skewer
+1F36A			biscuit
+1F373			frying pan, cooking utensil
+1F374			restaurant, meal	1F37D 1F944
+1F375				2615 26FE
+1F377				1CEBA
+1F378			lounge	1F6CB 1F943
+1F37B			cheers	1F942
+1F37D			dining	1F374
+1F381				1F4E6
+1F383			Halloween
+1F385			Santa Claus	1F936
+1F38A			congratulations
+1F38B			tanabata tree with wishing papers
+1F393			mortarboard, education
+1F394			favorite	2665
+1F395			occasion	1F490
+1F398			midi, midi keyboard, master keyboard with plugs	1F3B9
+1F399			microphone	1F3A4
+1F39A			level control
+1F39B			audio control
+1F39C			musical performance|music, musical background	266C
+1F39D				266B
+1F39E			film clip	1F3A5
+1F39F			ticket	1F3AB
+1F3A0			amusement park
+1F3A1			amusement park
+1F3A3			fishing
+1F3A4			karaoke	1F399
+1F3A5			film, movies	1F39E
+1F3A6			movie theater, movie projector	1F4FD
+1F3A7			music
+1F3A8			art
+1F3A9			drama, performing arts, theater
+1F3AA			event
+1F3AB				1F39F
+1F3AC			film
+1F3AD			theater masks, theater
+1F3AE			video game controller
+1F3AF			archery target, hitting the target	25CE
+1F3B1			magic 8-ball
+1F3B4			flower cards
+1F3B5			music, being in good mood	266A
+1F3B6			dancing notes, mood, melody	266B
+1F3B9				1F398
+1F3BC				1D11E
+1F3BD			ekiden (Japanese)
+1F3BE			tennis
+1F3BF			skiing	26F7
+1F3C0			basketball
+1F3C1			motor sports
+1F3C3			running, marathon, track and fields	1FBB2
+1F3C4			surfing
+1F3C5				1F947
+1F3CB			health
+1F3CD			motorcycle
+1F3CE			race car
+1F3D4				26F0
+1F3D5			camping site	26FA
+1F3D6				26F1
+1F3D7			under construction	1F6A7
+1F3D8			town	1F3E1
+1F3D9			skyline, city	1F306
+1F3DA			derelict site
+1F3DB			public building
+1F3DC				1F335
+1F3DD			island	1F334
+1F3DE				1F332
+1F3E1			home, house with yard	1F3D8
+1F3E2				1CEBB
+1F3E3				3012
+1F3E5				26E8
+1F3E6				1F131
+1F3E7			ATM
+1F3E8				1F157 1F6CC
+1F3ED			industrial production site|date of production	26ED
+1F3EE			japanese izakaya restaurant
+1F3F0				26EB
+1F3F1				1F6A9
+1F3F3			flag	2690
+1F3F5				2740
+1F3F6				2741
+1F3F7			price, price tag	1F516
+1F3F9			archery	2650
+1F3FA				2652 100E8
+1F3FB					light skin tone|1–2|light|skin|tone|type
+1F3FC					medium-light skin tone|3|medium-light|skin|tone|type
+1F3FD					medium skin tone|4|medium|skin|tone|type
+1F3FE					medium-dark skin tone|5|medium-dark|skin|tone|type
+1F3FF					dark skin tone|6|dark|skin|tone|type
+1F404			beef (on menus)
+1F40D				1CCFA
+1F40E			equestrian sports
+1F40F				2648
+1F413			cock
+1F414			hen|poultry (on menus)
+1F416			pork (on menus)
+1F41E			ladybird, ladybug, coccinellids
+1F422			tortoise, terrapin
+1F431				1F63A
+1F43E				1F463
+1F43F			animal, critter
+1F441			sight
+1F443				1CCFC
+1F446				261D 1F5A2
+1F447				261F 1F597 1F5A3
+1F448				261C 1F59C 1FAF2
+1F449				261E 1F59D 1FAF1
+1F44A			punch	270A
+1F44B				270B
+1F44C				1F58F
+1F44D				1F592
+1F44E				1F593
+1F45F			runner, sneaker, tennis shoe
+1F463				1F43E
+1F464			guest account
+1F465			accounts
+1F467				1F9D2
+1F469				1F9D1
+1F46A			rated for family
+1F46B				1F6BB
+1F470				1F935
+1F475				1F9D3
+1F477				26D1
+1F478				1F934 1FAC5
+1F47D				1F6F8
+1F47E				1F916
+1F483				1F57A
+1F485			manicure, nail care
+1F48B			lips	1F5E2
+1F48D			jewelry
+1F48F			two people kissing
+1F490				1F395
+1F492			wedding chapel	26AD
+1F499				2661 2665 2764 1F90D 1F9E1 1FA75
+1F4A0			kawaii, cute	27D0
+1F4A1			idea
+1F4A5				1F5F0
+1F4A6			plewds
+1F4A7				1F322 1FA78
+1F4A8			running dash, briffits
+1F4A9			dog dirt
+1F4AA			strong, muscled
+1F4AB			circling stars, squeans
+1F4AC			comic book conversation bubble
+1F4AD				1F5ED
+1F4AE			brilliant homework	2740
+1F4AF			perfect score
+1F4B2				0024
+1F4BB				1F5B3
+1F4BE			flexible disk cartridge, floppy disc, floppy, diskette	1F5AA
+1F4BF				1F5B8
+1F4C0			digital video/versatile disc
+1F4C1				1F5C0
+1F4C2				1F5C1
+1F4C3				1F5CF
+1F4C4				1F5CE
+1F4C5				1F5D2
+1F4C6				1F5D3
+1F4C7				1F5C2
+1F4C8				1F5E0
+1F4CC				1F588
+1F4CE				1F587
+1F4D6			read operator's manual	1F56E
+1F4DE				1F57B 1F57D
+1F4E0				213B 1F57C 1F5A8 1F5B7
+1F4E1			position indicator, news
+1F4E3				1F56C
+1F4E6				1F381
+1F4E7				1F584
+1F4E8				2709
+1F4E9				1F585
+1F4EA			letter box, mail reception|empty mailbox
+1F4EB			mailbox containing mail
+1F4EE			mailbox for sending mail
+1F4F0				1F5DE
+1F4F1				1F581
+1F4F6			cellular reception
+1F4F9			video
+1F4FD			movies	1F3A6
+1F4FE			stereo
+1F500			shuffle
+1F501			repeat	267B
+1F502			repeat one item over
+1F503			reload	1F5D8
+1F504			reload
+1F506				2600 263C 26ED
+1F508			left speaker	1F568 1F56B
+1F50A			sound
+1F50B				1FAAB
+1F50D			search	1F56C
+1F50E			get more details
+1F50F			privacy
+1F510			secure
+1F511				26BF 1F5DD
+1F512			padlock in locked position
+1F514				0FC4 237E 2407 1F56D 1FBFA
+1F516				1F3F7
+1F518				2299 25C9 25CE
+1F519				2397
+1F51D			top of page
+1F51F				20E3
+1F524			English input (ABC)
+1F526			flashlight
+1F52A			Japanese kitchen knife	1F5E1
+1F52B			handgun, revolver
+1F52F				2721
+1F534				23FA 25CF 25EF 2B24 2B55 1F7E0
+1F536				25C6
+1F538				2B29
+1F53A				25B2
+1F53B				25BC
+1F53C			play arrow up	25B4
+1F53D			play arrow down	25BE
+1F53E			circle shadow down	274D
+1F542				2722
+1F546			cross outline	271E
+1F549				0950
+1F54A			peace
+1F54E			hanukiah
+1F54F				2695
+1F550				231A 23F0
+1F568				1F508
+1F56B			sound off	1F508
+1F56C			sound on	1F4E3 1F50A
+1F56D				1F514
+1F56E				1F4D6
+1F570			clock	23F0
+1F571				2620
+1F573			portable hole
+1F574			jump
+1F575			investigate
+1F576			cool
+1F57A				1F483
+1F57B				1F4DE
+1F57C			fax	1F4E0
+1F57D			telephone handset
+1F57E				260F
+1F57F				260E
+1F580			modem
+1F581			cellular phone	1F4F1
+1F582				2709
+1F583			mail
+1F584			e-mail	1F4E7
+1F585			send message	1F4E9
+1F587			links	1F4CE
+1F588			marker	1F4CC
+1F589			pencil	270E
+1F58A			ballpoint pen
+1F58B			fountain pen	2711
+1F58C			brush
+1F58D			crayon
+1F58E				270D
+1F58F				1F44C
+1F590			halt	270B
+1F592				1F44D
+1F593				1F44E
+1F594				270C
+1F596			Vulcan salute
+1F597				261F 1F447
+1F598				261C
+1F599				261E
+1F59C				1F448
+1F59D				1F449
+1F59E				261D
+1F59F				261F
+1F5A2				1F446
+1F5A3				1F447
+1F5A4				2665 1F90D
+1F5A5			tower computer
+1F5A6				2328
+1F5A7			computer network
+1F5A8				1F4E0
+1F5A9			calculator
+1F5AA			disk	1F4BE
+1F5AE			keyboard	2328
+1F5B2			ballpoint
+1F5B3			personal computer	1F4BB
+1F5B5			monitor	20E2
+1F5B6				1F5A8
+1F5B7				1F4E0
+1F5B8			compact disc	1F4BF
+1F5BB			graphic document
+1F5BC			art
+1F5BD			frames
+1F5BE			no frames, no picture
+1F5C0			directory	1F4C1 1FBB9
+1F5C1				1F4C2
+1F5C2			index	1F4C7
+1F5C3			archive
+1F5CE				1F4C4
+1F5CF				1F4C3
+1F5D1			trashcan
+1F5D2			note, empty calendar	1F4C5
+1F5D3			calendar, day 1	1F4C6
+1F5D7			overlapping offset windows
+1F5D8			refresh	1F503
+1F5D9			close	274C
+1F5DD			encryption	1F511
+1F5DE			news	1F4F0
+1F5DF			classified
+1F5E0			finance	1F4C8
+1F5E1			rated for violence|hate	1F52A
+1F5E2			rated for sex|kiss	1F48B 1FAE6
+1F5E3			rated for strong language
+1F5E6				269E
+1F5E7				269F
+1F5EA			chat
+1F5EB			conference
+1F5ED				1F4AD
+1F5EE			shout left
+1F5EF			shout right
+1F5F0			new	1F4A5
+1F5F1			updated
+1F5F2			lightning bolt	26A1
+1F5F3			vote	2612
+1F5F4			x mark	2717
+1F5F5				2612
+1F5F6				2718
+1F5F8			check	2713
+1F5F9				2611
+1F603				263A
+1F61E				2639
+1F62C				1F910
+1F636				2687
+1F641				2639
+1F642				263A
+1F64C			banzai!
+1F659				2619
+1F65B				2767
+1F66A			fourfold knot ornament
+1F66B			inverse fourfold knot ornament
+1F66C				1F680
+1F670			italic ampersand lowercase	204A
+1F674				0026
+1F675			italic ampersand
+1F676				275D
+1F677				275E
+1F678				2760
+1F679				203D
+1F67E				259E
+1F67F				259A
+1F680				1F66C
+1F681				2708
+1F682				1F6F2
+1F686			intercity train
+1F687			subway, underground train
+1F689			train, subway station
+1F692				1F6F1
+1F69A				26DF
+1F6A2			cruise line vacation	26F4 1F6F3
+1F6A3				26F5
+1F6A4				1F6E5
+1F6A7				26CF 1F3D7
+1F6A8			rotating beacon
+1F6A9			location information	26F3 1F3F1
+1F6AB				20E0 26D4 1F6C7
+1F6B6			walking
+1F6B9			man symbol|men's restroom	1FBC5
+1F6BA			woman symbol|women's restroom	1FBC9
+1F6BB			man and woman symbol with divider|unisex restroom	1F46B
+1F6BC			baby on board, baby changing station
+1F6BE				1F14F 1F18F
+1F6C6			caution	25B3
+1F6C7				20E0 1F6AB
+1F6C8			information	2139
+1F6CB			furniture, lifestyles
+1F6CC			hotel, guestrooms	1F3E8
+1F6CD			shopping
+1F6CE			reception, services
+1F6D1			stop sign	26A0 26DB 2BC3
+1F6D2			shopping cart
+1F6D9					lighthouse|beacon|enlightenment|guidance|hope|light|maritime|navigation|sea|signal
+1F6E0			tools, repair facility	2692
+1F6E1			US road interstate highway
+1F6E2			commodities
+1F6E4			railroad
+1F6E5			boat	1F6A4
+1F6E6			military airport
+1F6E7			commercial airport	2708
+1F6E8			airfield
+1F6EB			departures
+1F6EC			arrivals
+1F6F1			fire	1F692
+1F6F2			train	1F682 1F686
+1F6F3			cruise line vacation	1F6A2
+1F6F7			sledge, toboggan
+1F6F8			UFO	1CCFB 1F47D
+1F6FA			tuk-tuk, remorque
+1F702				25B3
+1F703				2641
+1F704				25BD
+1F707			balneum arenae (sand bath), lapis armenus (Armenian stone)
+1F708			spiritus vini
+1F70A			crucible; acid; distill; atrament; vitriol; red sulfur; borax; wine; alkali salt; mercurius vivus, quick silver	2629
+1F70B			distilled vinegar
+1F70D			brimstone
+1F70F			sulfur nigra, dye
+1F710				263F 1F75E
+1F714				25A1 2296
+1F715				29B6
+1F718			sal gemmae
+1F71A				2609
+1F71B				263D 263E
+1F71C				2642
+1F71E			crocus martis, red or yellow calcined powder of iron	26A6
+1F71F			regulus martis, scoria from refining stibnite/antimony with iron
+1F720				2640
+1F721				26A5
+1F722				1F739
+1F723			crocus veneris, aes ustum
+1F725			crocus of copper, crocus veneris, lapis haematites	2641
+1F726				1F714
+1F727				1F739
+1F728			aes viride, copper subacetate|astronomical symbol for earth	2295 2641
+1F729				2643
+1F72A				2644
+1F72B			stibnite	2641
+1F72C				1F739
+1F72D			cinnabar	1F714
+1F730			antimony metal
+1F736			sal alkali
+1F738			iron pyrite, iron sulfide
+1F739			ammonium chloride	002A 26B9 2733
+1F73A				29DF
+1F73B			arsenic sulfide
+1F73C			arsenic sulfide
+1F73D			orpiment|arsenic trisulfide
+1F73E			tinglass	2646
+1F73F			impure potassium tartrate
+1F740			impure potassium tartrate
+1F741			calx viva|calcium oxide
+1F746				0F1C
+1F74A			cera
+1F74B			pulvis
+1F74C			calcinare|oxide residue, calcium oxide
+1F74D			tutia, crude zinc oxide sublimate|aes viride
+1F74E			worthless residue of sublimation or distillation
+1F750				2624
+1F753			magnes
+1F754				25CA 2B26
+1F755				22A1
+1F756			fimus equinus
+1F757			cineres
+1F758			cineres clavellati, alumen
+1F75A			later cibratus, farina laterum
+1F75E				260A 264E
+1F760			sublimate
+1F761				0192 2A0D
+1F762			water, aqua
+1F763				260B
+1F765			tigillum	1F70A
+1F768				0166
+1F76B			balneum mariae
+1F76C			balneum vaporis
+1F76D				2697
+1F76E				231B 29D6
+1F771			mensis	22A0
+1F772			drachma semis	0292
+1F773			uncia semis	2125
+1F774			pars fortunae	2297
+1F775				260C
+1F776				260D
+1F777				26B6
+1F778				2BD9
+1F779				2BDA
+1F77A			Lyra	1CEC4
+1F780				23F4
+1F781				23F6
+1F782				23F5
+1F783				23F7
+1F785				26AA
+1F78B				25CE 29BE 2B57
+1F790			heavy white square
+1F7A5				271A
+1F7A8				2715
+1F7A9				2613
+1F7AE				2716
+1F7B8				2731
+1F7BB				2733
+1F7C6				2726
+1F7C8			navigate
+1F7CE				2737
+1F7CF				2738
+1F7D1				2735
+1F7F0				003D 2716 2795 3013 10190
+1F842				27A7
+1F850				2190
+1F851				2191
+1F852				2192
+1F853				2193
+1F854				2196
+1F855				2197
+1F856				2198
+1F857				2199
+1F858				2194
+1F859				2195
+1F872				2794
+1F89A				27AF
+1F8A5				27A9
+1F8A7				27AA
+1F8A9				27AB
+1F8AB				27AC
+1F8D0				21C4
+1F8D1				21CC
+1F8D4				21CB
+1F902				2720
+1F916				1F47E
+1F91B				1FAF2
+1F91C				1FAF1
+1F91E				1FAF0
+1F923			rofl, rotfl
+1F926			frustration, disbelief
+1F927			Gesundheit
+1F930				1FAC4
+1F934				1F478
+1F935				1F470
+1F936			Mrs. Claus	1F385
+1F938			gymnastics
+1F93A			fencing	2694
+1F93C			wrestling
+1F940				1F339
+1F942			celebration, formal toasting	1F37B
+1F943			whisky	1F378
+1F944				1F374
+1F946			marksmanship, shooting, hunting
+1F947			gold medal	1F3C5
+1F948			silver medal
+1F949			bronze medal
+1F94A			boxing
+1F94B			judo, karate, taekwondo
+1F952			pickle
+1F956			French bread
+1F958			paella, casserole
+1F959			döner kebab, falafel, gyro, shawarma
+1F95A			chicken egg
+1F95B			milk	1FAD7
+1F95E			hotcakes, crêpes, blini
+1F95F			potsticker, gyooza, jiaozi, pierogi, empanada
+1F961			take-away box, oyster pail
+1F962			kuaizi, hashi, jeotgarak
+1F969			porkchop, chop, steak
+1F980				264B
+1F981				264C
+1F982				264F
+1F996			Tyrannosaurus rex
+1F9B0					red hair|ginger|hair|red|redhead
+1F9B1					curly hair|afro|curly|hair|ringlets
+1F9B2					bald|chemotherapy|hair|hairless|no|shaven
+1F9B3					white hair|gray|hair|old|white
+1F9D1				1F468 1F469
+1F9D2				1F466 1F467
+1F9D3				1F474 1F475
+1F9D5			woman's headscarf, hijab
+1F9D6			sauna, steam room
+1F9D8			yoga, meditation
+1F9D9			wizard, witch, sorcerer, sorceress
+1F9DC			mermaid, merman
+1F9E1				1F499 1F90D
+1F9E2			baseball cap
+1FA00				2654
+1FA1F			white grasshopper
+1FA22			white nightrider
+1FA25			black grasshopper
+1FA28			black nightrider
+1FA2B			neutral grasshopper
+1FA2E			neutral nightrider
+1FA4B				231B
+1FA4E			amazon, terror, omnipotent queen, superqueen
+1FA4F			chancellor, marshall, empress
+1FA50			cardinal, princess
+1FA55			white elephant
+1FA57			black elephant
+1FA60			hóng shuài
+1FA61			hóng shì
+1FA62			hóng xiàng
+1FA63			hóng mǎ
+1FA64			hóng jū
+1FA65			hóng pào
+1FA66			hóng bīng
+1FA67			hēi jiàng
+1FA68			hēi shì
+1FA69			hēi xiàng
+1FA6A			hēi mǎ
+1FA6B			hēi jū
+1FA6C			hēi pào
+1FA6D			hēi zú
+1FA74			flip flop
+1FA78				1F4A7
+1FA8B					meteor|apocalypse|falling|fireball|gravity|rock|space|star
+1FA8C					eraser|correction|delete|drawing|erase|error|mistake|remove|rub|undo|writing
+1FA8D					net with handle|catch|collect|mesh|trap
+1FAAA			ID
+1FAAB				1F50B
+1FAAF				262C
+1FAC4				1F930
+1FAC5				1F478
+1FACC					monarch butterfly|caterpillar|change|fragile|hope|insect|metamorphosis|migration|transformation
+1FAD7				1F95B
+1FADD					pickle|brine|condiment|cucumber|ferment|gherkin|relish|trouble
+1FAE6				1F5E2
+1FAEB					cracking face|breaking|crumbling|masking|resilience|reveal|tension|transformation
+1FAF0				1F91E
+1FAF9					leftwards thumb sign|grip|left|neutral|point|that|this
+1FAFA					rightwards thumb sign|grip|neutral|point|right|that|this
+1FB70				258F
+1FB75				2595
+1FB76				2594
+1FB7B				2581
+1FB82				2582
+1FB83				2583
+1FB84				2585
+1FB85				2586
+1FB86				2587
+1FB87				258E
+1FB88				258D
+1FB89				258B
+1FB8A				258A
+1FB8B				2589
+1FB90				2592
+1FB95				259A 1F67F
+1FB96				259E 1F67E
+1FB97				3013 1CDB7
+1FB98				25A7
+1FB99				25A8
+1FB9A				29D7
+1FB9B				29D3
+1FB9C				25E4
+1FB9D				25E5
+1FB9E				25E2
+1FB9F				25E3
+1FBAE				25C7
+1FBAF				2500
+1FBB0				27A4
+1FBB1				2713
+1FBB2				1F3C3
+1FBB4				21B2 21B5
+1FBB9				1F4C1 1F5C0
+1FBBB				0023 256C 2719 271A 1F7A3
+1FBBC				22A1
+1FBBD				2573 274E
+1FBC0				274C 1F5D9 1F7AC
+1FBC1				261E
+1FBC4				003F 2BD1 FFFD
+1FBC5				1F6B9
+1FBC9				1F6BA
+1FBCA				21E7 2302 1F835
+1FBFA				237E 1F514
+2F80D				5145
+2F814				5185
+2F82C				20984
+2F83B				4DB8
+2F85A				58F3
+2F85B				21533
+2F860				216A7
+2F874				22450
+2F878				4DB9
+2F89C				22505
+2F8F0				4DBE
+2F8FD				2DC09
+2F905				23D40
+2F90E				23F1C
+2F91C				242B3
+2F927				2AEC5
+2F943				2511A
+2F94B				25271
+2F9B2				5914 270CD 270F0
+2F9B6				27205
+2F9CB				4695
+2F9D6				25AD4
+E0100	VS17
+E0101	VS18
+E0102	VS19
+E0103	VS20
+E0104	VS21
+E0105	VS22
+E0106	VS23
+E0107	VS24
+E0108	VS25
+E0109	VS26
+E010A	VS27
+E010B	VS28
+E010C	VS29
+E010D	VS30
+E010E	VS31
+E010F	VS32
+E0110	VS33
+E0111	VS34
+E0112	VS35
+E0113	VS36
+E0114	VS37
+E0115	VS38
+E0116	VS39
+E0117	VS40
+E0118	VS41
+E0119	VS42
+E011A	VS43
+E011B	VS44
+E011C	VS45
+E011D	VS46
+E011E	VS47
+E011F	VS48
+E0120	VS49
+E0121	VS50
+E0122	VS51
+E0123	VS52
+E0124	VS53
+E0125	VS54
+E0126	VS55
+E0127	VS56
+E0128	VS57
+E0129	VS58
+E012A	VS59
+E012B	VS60
+E012C	VS61
+E012D	VS62
+E012E	VS63
+E012F	VS64
+E0130	VS65
+E0131	VS66
+E0132	VS67
+E0133	VS68
+E0134	VS69
+E0135	VS70
+E0136	VS71
+E0137	VS72
+E0138	VS73
+E0139	VS74
+E013A	VS75
+E013B	VS76
+E013C	VS77
+E013D	VS78
+E013E	VS79
+E013F	VS80
+E0140	VS81
+E0141	VS82
+E0142	VS83
+E0143	VS84
+E0144	VS85
+E0145	VS86
+E0146	VS87
+E0147	VS88
+E0148	VS89
+E0149	VS90
+E014A	VS91
+E014B	VS92
+E014C	VS93
+E014D	VS94
+E014E	VS95
+E014F	VS96
+E0150	VS97
+E0151	VS98
+E0152	VS99
+E0153	VS100
+E0154	VS101
+E0155	VS102
+E0156	VS103
+E0157	VS104
+E0158	VS105
+E0159	VS106
+E015A	VS107
+E015B	VS108
+E015C	VS109
+E015D	VS110
+E015E	VS111
+E015F	VS112
+E0160	VS113
+E0161	VS114
+E0162	VS115
+E0163	VS116
+E0164	VS117
+E0165	VS118
+E0166	VS119
+E0167	VS120
+E0168	VS121
+E0169	VS122
+E016A	VS123
+E016B	VS124
+E016C	VS125
+E016D	VS126
+E016E	VS127
+E016F	VS128
+E0170	VS129
+E0171	VS130
+E0172	VS131
+E0173	VS132
+E0174	VS133
+E0175	VS134
+E0176	VS135
+E0177	VS136
+E0178	VS137
+E0179	VS138
+E017A	VS139
+E017B	VS140
+E017C	VS141
+E017D	VS142
+E017E	VS143
+E017F	VS144
+E0180	VS145
+E0181	VS146
+E0182	VS147
+E0183	VS148
+E0184	VS149
+E0185	VS150
+E0186	VS151
+E0187	VS152
+E0188	VS153
+E0189	VS154
+E018A	VS155
+E018B	VS156
+E018C	VS157
+E018D	VS158
+E018E	VS159
+E018F	VS160
+E0190	VS161
+E0191	VS162
+E0192	VS163
+E0193	VS164
+E0194	VS165
+E0195	VS166
+E0196	VS167
+E0197	VS168
+E0198	VS169
+E0199	VS170
+E019A	VS171
+E019B	VS172
+E019C	VS173
+E019D	VS174
+E019E	VS175
+E019F	VS176
+E01A0	VS177
+E01A1	VS178
+E01A2	VS179
+E01A3	VS180
+E01A4	VS181
+E01A5	VS182
+E01A6	VS183
+E01A7	VS184
+E01A8	VS185
+E01A9	VS186
+E01AA	VS187
+E01AB	VS188
+E01AC	VS189
+E01AD	VS190
+E01AE	VS191
+E01AF	VS192
+E01B0	VS193
+E01B1	VS194
+E01B2	VS195
+E01B3	VS196
+E01B4	VS197
+E01B5	VS198
+E01B6	VS199
+E01B7	VS200
+E01B8	VS201
+E01B9	VS202
+E01BA	VS203
+E01BB	VS204
+E01BC	VS205
+E01BD	VS206
+E01BE	VS207
+E01BF	VS208
+E01C0	VS209
+E01C1	VS210
+E01C2	VS211
+E01C3	VS212
+E01C4	VS213
+E01C5	VS214
+E01C6	VS215
+E01C7	VS216
+E01C8	VS217
+E01C9	VS218
+E01CA	VS219
+E01CB	VS220
+E01CC	VS221
+E01CD	VS222
+E01CE	VS223
+E01CF	VS224
+E01D0	VS225
+E01D1	VS226
+E01D2	VS227
+E01D3	VS228
+E01D4	VS229
+E01D5	VS230
+E01D6	VS231
+E01D7	VS232
+E01D8	VS233
+E01D9	VS234
+E01DA	VS235
+E01DB	VS236
+E01DC	VS237
+E01DD	VS238
+E01DE	VS239
+E01DF	VS240
+E01E0	VS241
+E01E1	VS242
+E01E2	VS243
+E01E3	VS244
+E01E4	VS245
+E01E5	VS246
+E01E6	VS247
+E01E7	VS248
+E01E8	VS249
+E01E9	VS250
+E01EA	VS251
+E01EB	VS252
+E01EC	VS253
+E01ED	VS254
+E01EE	VS255
+E01EF	VS256
