@@ -196,6 +196,10 @@ The standard menus come from [`byo-menus`](menus/MENUS.md), and so do menu bars 
 none, which anyone can write. Those of apps with GTK and Qt come from
 [`byo-dbus`](dbus/DBUS.md#menu-bars).
 
+Whoever has a menu for the computer itself, such as the panel, makes a `system-menu`. Others can
+choose from it with `.choose panel:system name=off`: `about`, `settings`, `force`, `sleep`, `restart`,
+`off` or `logout`. It asks people first if something could get lost.
+
 Whoever shows menu bars has a `menu-bar` object. As long as there is one, these apps don't show
 theirs in the window, too.
 

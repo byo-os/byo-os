@@ -153,6 +153,8 @@ impl<W: Write> Panel<W> {
             )?;
             // Apps don't have to show theirs themselves then.
             em.upsert("menu-bar", "menus", &[])?;
+            // Others can have its items, too.
+            em.upsert("system-menu", system::ID, &[])?;
             em.upsert("shortcut", "menu-key", &[Prop::val("keys", "Meta+F10")])?;
             let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
             em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;
@@ -222,6 +224,15 @@ impl<W: Write> Panel<W> {
                 | Command::Destroy { .. }
                 | Command::Push { .. }
                 | Command::Pop => objects.push(command),
+                Command::Message {
+                    kind,
+                    target,
+                    props,
+                    ..
+                } if kind.as_str() == "choose" && target.ends_with(system::ID) => {
+                    let name = prop(&props, "name").unwrap_or_default();
+                    self.choose_system(name, prop(&props, "seat"));
+                }
                 Command::Response { props, .. } => {
                     if let Some(error) = prop(&props, "error") {
                         tracing::warn!("the orchestrator says {error}");

@@ -143,6 +143,8 @@ fn the_system_menu() {
     let out = feed("!activate 1 sys-about");
     assert!(out.contains(".activate app-preferences:about"), "{out}");
 
+    assert!(feed(".choose panel:system name=off").contains("Shut down the computer?"));
+    feed("!click 0 ask-no");
     let out = feed("!activate 2 sys-off");
     assert!(
         out.contains("+app-window ask") && !out.contains("poweroff"),
