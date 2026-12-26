@@ -12,6 +12,7 @@ use std::sync::{Arc, Mutex};
 
 use byo::protocol::ResponseKind;
 use byo::{Command, Prop};
+use byo_kit::folders;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
@@ -94,18 +95,10 @@ fn expand(path: &str) -> PathBuf {
 
 /// The folder that is on the desktop, as other programs know it, too
 fn desktop_folder() -> PathBuf {
-    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    let config = config.unwrap_or_else(|| home().join(".config"));
-    let dirs = std::fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
-    let mut lines = dirs.lines().filter_map(|l| l.trim().split_once('='));
-    let path = lines.find(|(name, _)| *name == "XDG_DESKTOP_DIR");
-    let path = path.map(|(_, p)| {
-        p.trim_matches('"')
-            .replace("$HOME", &home().to_string_lossy())
-    });
     // Without one, it is the home folder there, which nobody wants to see all of.
-    let path = path.map(PathBuf::from).filter(|p| *p != home());
-    path.unwrap_or_else(|| home().join("Desktop"))
+    let mut all = folders::special().into_iter();
+    let found = all.find(|(_, icon)| *icon == "user-desktop");
+    found.map_or_else(|| home().join("Desktop"), |(path, _)| path)
 }
 
 /// Draw it, and put it in the place of what is there. This can take a while.

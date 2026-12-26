@@ -462,24 +462,7 @@ fn rename(from: &Path, to: &Path) -> io::Result<()> {
 // -- Trash ----------------------------------------------------------------------
 // As on other desktops: https://specifications.freedesktop.org/trash-spec/
 
-/// Where what was deleted at home is.
-pub fn trash_folder() -> PathBuf {
-    if cfg!(target_os = "macos") {
-        return home().join(".Trash");
-    }
-    let data = std::env::var_os("XDG_DATA_HOME").map(PathBuf::from);
-    let data = data.filter(|d| d.is_absolute());
-    data.unwrap_or_else(|| home().join(".local/share"))
-        .join("Trash")
-}
-
-/// Its files, of which the names can be different from before.
-pub fn trash_files() -> PathBuf {
-    match cfg!(target_os = "macos") {
-        true => trash_folder(),
-        false => trash_folder().join("files"),
-    }
-}
+pub use byo_kit::folders::{trash_files, trash_folder};
 
 fn make_private(folder: &Path) -> io::Result<()> {
     let mut builder = fs::DirBuilder::new();

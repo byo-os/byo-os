@@ -4,6 +4,7 @@
 pub mod apps;
 pub mod bar;
 pub mod find;
+pub mod folders;
 pub mod icons;
 pub mod input;
 pub mod keys;
