@@ -2,16 +2,19 @@
 //!
 //! What it writes is read in a thread, but only as fast as someone can show it.
 
-use std::ffi::{CStr, OsString};
+use std::ffi::OsString;
 use std::fs::File;
 use std::io::{self, Read, Write};
-use std::os::fd::{AsRawFd, FromRawFd, OwnedFd};
+use std::os::fd::AsRawFd;
 use std::os::unix::process::CommandExt;
 use std::path::PathBuf;
 use std::process::{Command, ExitStatus, Stdio};
 use std::sync::mpsc::{self, Sender};
 use std::sync::{Arc, Condvar, Mutex};
 use std::time::Duration;
+
+pub use byo::pty::Size;
+use byo::pty::{check, local_modes, open, set_size};
 
 /// How much can be on its way to the screen
 const MOST: usize = 512 * 1024;
@@ -28,20 +31,21 @@ pub enum Output {
     Ended(Option<ExitStatus>),
 }
 
-#[derive(Debug, Clone, Copy, PartialEq)]
-pub struct Size {
-    pub cols: u16,
-    pub rows: u16,
-    /// In pixels
-    pub width: u16,
-    pub height: u16,
-}
-
 /// What to run. Without a command, it is the shell of this person.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Program {
     pub command: Vec<String>,
     pub folder: Option<PathBuf>,
+    /// Not a program of ours, but the console of one that runs already
+    pub console: Option<Console>,
+}
+
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Console {
+    pub process: String,
+    /// The `application` that it is, and what that is called
+    pub app: String,
+    pub name: String,
 }
 
 pub struct Pty {
@@ -49,43 +53,6 @@ pub struct Pty {
     input: Sender<Vec<u8>>,
     flow: Flow,
     process: i32,
-}
-
-fn check(result: libc::c_int) -> io::Result<libc::c_int> {
-    match result {
-        -1 => Err(io::Error::last_os_error()),
-        result => Ok(result),
-    }
-}
-
-/// Both sides: ours, and that of the program
-fn open() -> io::Result<(File, OwnedFd)> {
-    let flags = libc::O_RDWR | libc::O_NOCTTY | libc::O_CLOEXEC;
-    // SAFETY: These only get a file descriptor that is open, and a buffer with its real size.
-    unsafe {
-        let ours = File::from_raw_fd(check(libc::posix_openpt(flags))?);
-        check(libc::grantpt(ours.as_raw_fd()))?;
-        check(libc::unlockpt(ours.as_raw_fd()))?;
-        let mut name = [0; 128];
-        let result = libc::ptsname_r(ours.as_raw_fd(), name.as_mut_ptr(), name.len());
-        if result != 0 {
-            return Err(io::Error::from_raw_os_error(result));
-        }
-        let name = CStr::from_ptr(name.as_ptr());
-        let theirs = OwnedFd::from_raw_fd(check(libc::open(name.as_ptr(), flags))?);
-        Ok((ours, theirs))
-    }
-}
-
-fn set_size(file: &impl AsRawFd, size: Size) -> io::Result<()> {
-    let size = libc::winsize {
-        ws_row: size.rows.max(1),
-        ws_col: size.cols.max(1),
-        ws_xpixel: size.width,
-        ws_ypixel: size.height,
-    };
-    // SAFETY: It reads the size, which is there until it returns.
-    check(unsafe { libc::ioctl(file.as_raw_fd(), libc::TIOCSWINSZ, &size) }).map(drop)
 }
 
 /// The shell of whoever this is
@@ -101,8 +68,7 @@ impl Pty {
         size: Size,
         tell: impl Fn(Output) -> bool + Clone + Send + 'static,
     ) -> io::Result<Self> {
-        let (file, theirs) = open()?;
-        set_size(&file, size)?;
+        let (file, theirs) = open(size)?;
         let mut command = match program.command.split_first() {
             Some((name, words)) => {
                 let mut command = Command::new(name);
@@ -235,13 +201,8 @@ impl Pty {
     /// Whether it reads something that shouldn't be seen: whole lines, without showing them.
     /// Shells and editors don't show what is typed either, but read each key.
     pub fn is_secret(&self) -> bool {
-        // SAFETY: All zeros is a valid value, and it is only used if it was filled.
-        unsafe {
-            let mut modes: libc::termios = std::mem::zeroed();
-            libc::tcgetattr(self.file.as_raw_fd(), &mut modes) == 0
-                && modes.c_lflag & libc::ICANON != 0
-                && modes.c_lflag & libc::ECHO == 0
-        }
+        let modes = local_modes(&self.file);
+        modes & libc::ICANON != 0 && modes & libc::ECHO == 0
     }
 }
 
@@ -272,6 +233,7 @@ mod tests {
         let program = Program {
             command: vec!["sh".into(), "-c".into(), script.into()],
             folder: Some("/usr".into()),
+            console: None,
         };
         let pty = Pty::start(&program, SIZE, move |o| sender.send(o).is_ok()).unwrap();
         (pty, outputs)

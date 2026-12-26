@@ -18,7 +18,8 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 
-const OBSERVED: [&str; 5] = [
+const OBSERVED: [&str; 6] = [
+    "console",
     "application",
     "action",
     "window-info",
@@ -77,6 +78,8 @@ enum Does {
     Show(String),
     /// With an action, and whether to have another window
     Launch(Option<String>, bool),
+    /// Show what it writes, or hide it.
+    Console,
     Quit,
     Keep(bool),
 }
@@ -188,14 +191,7 @@ impl Launcher {
 
     /// Which app a window belongs to
     fn app_of(&self, window: &Object) -> Option<&Object> {
-        let id = text(window, "app-id");
-        let apps = self.tree.objects_of_type("application").into_iter();
-        let ranked = apps.filter_map(|a| {
-            let rank = byo_kit::apps::rank(id, text(a, "app-id"), &a.id)?;
-            Some((rank, is(a, "hidden"), a))
-        });
-        let best = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
-        best.map(|(.., app)| app)
+        byo_kit::apps::find(self.tree.objects_of_type("application"), window)
     }
 
     fn items(&mut self) -> Vec<Item> {
@@ -420,6 +416,11 @@ impl Launcher {
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
             all.push((Some(Does::Keep(!is_kept)), "Keep in dock".into(), is_kept));
         }
+        if let Some(known) = known.filter(|a| is(a, "console")) {
+            let consoles = self.tree.objects_of_type("console");
+            let is_shown = consoles.iter().any(|c| text(c, "app") == known.id);
+            all.push((Some(Does::Console), "Console".to_owned(), is_shown));
+        }
         if !windows.is_empty() || known.is_some_and(|a| is(a, "running")) {
             all.push(line);
             all.push((Some(Does::Quit), "Quit".to_owned(), false));
@@ -436,6 +437,14 @@ impl Launcher {
         match does {
             Does::Show(window) => self.tell_window("activate", &window, seat),
             Does::Quit => self.quit(app),
+            Does::Console => {
+                let Some(target) = self.app(app).map(|a| a.id.clone()) else {
+                    return;
+                };
+                let seq = self.seq("console");
+                self.out
+                    .batch(|em| em.request("console", seq, &target, &[] as &[Prop]));
+            }
             Does::Launch(action, is_new) => {
                 self.open(false, seat);
                 self.launch(app, action.as_deref(), is_new, seat);

@@ -22,8 +22,10 @@ impl Test {
             take: Box::new(take),
         };
         let command = ["sh", "-c", script].map(str::to_owned).to_vec();
-        let folder = None;
-        test.terminal.open_window(Program { command, folder });
+        test.terminal.open_window(Program {
+            command,
+            ..Program::default()
+        });
         let grid = "!grid 0 tty2 cols=80 rows=24 cell-width=10 cell-height=20";
         test.send(grid);
         test
@@ -228,6 +230,55 @@ fn programs_that_others_start() {
     has_all(&test.send("!keydown 0 term4 key=a"), &["-app-window w3"]);
     let out = test.send("!activate 0 main !activate 1 main");
     has_all(&out, &["+app-window w5", "!ack activate 1 handled=false"]);
+}
+
+#[test]
+fn consoles_of_others() {
+    let mut test = Test::new("sleep 100");
+    let show = "!console 0 main process=orchestrator:app-w app=apps:w name=Wine";
+    let out = test.send(show);
+    has_all(
+        &out,
+        &[
+            "+app-window w3",
+            "unlisted",
+            "+console console4 process=orchestrator:app-w app=apps:w",
+            "Wine – Console",
+        ],
+    );
+    let out = test.send("!grid 0 tty4 cols=80 rows=24 cell-width=10 cell-height=20");
+    has_all(
+        &out,
+        &[".size orchestrator:session process=orchestrator:app-w cols=80 rows=24"],
+    );
+    has_all(
+        &out,
+        &["?output 0 orchestrator:session process=orchestrator:app-w from=0"],
+    );
+    let out = test.send(".output 0 data=\"YQ==\" next=1");
+    has_all(&out, &["?write 1 tty4 data=\"YQ==\""]);
+    has_all(
+        &test.send(".write 1"),
+        &["?output 2 orchestrator:session process=orchestrator:app-w from=1"],
+    );
+    let out = test.send("!textinput 0 term4 text=a");
+    has_all(
+        &out,
+        &[".type orchestrator:session process=orchestrator:app-w data=\"YQ==\""],
+    );
+    // Hiding it doesn't end anything, or ask whether to.
+    let out = test.send(show);
+    has_all(&out, &["-console console4", "-app-window w3"]);
+    test.send(show);
+    test.send("!grid 0 tty6 cols=80 rows=24 cell-width=10 cell-height=20");
+    // Those of our apps can only be read.
+    test.send(".output 3 data=\"YQ==\" next=1 read-only");
+    assert!(!test.send("!textinput 1 term6 text=a").contains(".type"));
+    test.send(".write 4");
+    let out = test.send(".output 5 ended=\"signal 9\"");
+    has_all(&out, &["?write"]);
+    has_all(&test.send("!keydown 0 term6 key=a"), &["-app-window w5"]);
+    assert!(!test.terminal.has_ended);
 }
 
 #[test]

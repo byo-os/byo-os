@@ -21,8 +21,9 @@ use byo_kit::props::get;
 use define::{Bars, Item};
 use keys::Keys;
 
-const OBSERVED: [&str; 5] = [
+const OBSERVED: [&str; 6] = [
     "key-bindings",
+    "console",
     "window-info",
     "application",
     "action",
@@ -47,6 +48,8 @@ enum Does {
     Command(String),
     /// An app with all that it has
     Quit(String),
+    /// Show what the app of a window writes, or hide it.
+    Console(String, String),
     /// Tell windows something.
     Window(Vec<String>, String),
     /// Start an app, or do one of its actions.
@@ -257,6 +260,12 @@ impl Menus {
                 self.out
                     .batch(|em| em.request("quit", seq, &app, &[] as &[Prop]));
             }
+            Does::Console(app, window) => {
+                let seq = self.seq();
+                let window = [val("window", window)];
+                self.out
+                    .batch(|em| em.request("console", seq, &app, &window));
+            }
             Does::Launch(app, action) => {
                 let props = action.map(|a| val("action", a));
                 let seq = self.seq();
@@ -341,13 +350,7 @@ impl Menus {
         let of_window = actions.iter().find(|a| text(a, "window") == target);
         let of_app = || actions.iter().find(|a| !is(a, "window") && same(a));
         let actions = of_window.or_else(of_app).copied();
-        let apps = self.tree.objects_of_type("application");
-        let ranked = apps.iter().filter_map(|a| {
-            let rank = byo_kit::apps::rank(app_id, text(a, "app-id"), &a.id)?;
-            Some((rank, is(a, "hidden"), *a))
-        });
-        let app = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
-        let app = app.map(|(.., app)| app);
+        let app = byo_kit::apps::find(self.tree.objects_of_type("application"), window);
         // The window daemon has these keys. With others, there are none for this.
         let styles = self.tree.objects_of_type("key-bindings");
         let is_mac = styles.first().is_some_and(|s| text(s, "style") == "mac");
@@ -409,6 +412,15 @@ impl Menus {
             }
             if has_some {
                 Making::line(page, "app-line");
+            }
+            if let Some(app) = app.filter(|a| is(a, "console")) {
+                let consoles = self.tree.objects_of_type("console");
+                let is_shown = consoles.iter().any(|c| text(c, "app") == app.id);
+                let mut props = vec![val("type", "checkbox")];
+                props.extend(is_shown.then(|| flag("checked")));
+                let does = Does::Console(app.id.clone(), target.to_owned());
+                making.item(page, "app-console", "Console", &props, Some(does));
+                Making::line(page, "app-line-2");
             }
             making.item(
                 page,

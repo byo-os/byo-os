@@ -252,14 +252,7 @@ impl<W: std::io::Write> Panel<W> {
 
     /// The app that a window belongs to
     fn app_of(&self, window: &Object) -> Option<&Object> {
-        let id = text(window, "app-id");
-        let apps = self.tree.objects_of_type("application").into_iter();
-        let ranked = apps.filter_map(|a| {
-            let rank = byo_kit::apps::rank(id, text(a, "app-id"), &a.id)?;
-            Some((rank, is(a, "hidden"), a))
-        });
-        let best = ranked.min_by_key(|(rank, is_hidden, a)| (*rank, *is_hidden, a.id.clone()));
-        best.map(|(.., app)| app)
+        byo_kit::apps::find(self.tree.objects_of_type("application"), window)
     }
 
     fn open_programs(&mut self, seat: Option<&str>) {

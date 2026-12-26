@@ -21,6 +21,8 @@ something is installed, the objects change.
 | `native`       | A flag: it was made for BYO/OS                                           |
 | `starting`     | A flag: it was started, but has nothing to show yet                      |
 | `running`      | A flag: it runs, with or without windows                                 |
+| `console`      | A flag: what it writes [can be shown](#consoles)                         |
+| `windows`      | Windows without its `app-id`, which processes of it have, such as in Wine |
 | `hidden`       | A flag: launchers shouldn't show it. It can open something, though       |
 
 ## Starting one
@@ -87,6 +89,27 @@ What someone wants while it is still starting is kept until it has its `app` obj
 
 Without that object, it is treated like any other app. The one who starts it has to be `byo-apps`:
 a program that someone runs by its path is a second one.
+
+## Consoles
+
+As on Windows, each program that `byo-apps` has started has a console, which is only shown if someone
+wants it. An `application` with the flag `console` has one now:
+
+```
+?console 0 apps:gimp
+?console 1 apps:opener window=wayland:w3
+```
+
+This shows it in a window of `byo-terminal`, or hides it if it is there. With `window`, it is that of
+the process which has this window, by its `pid`, for apps that have several. While it is shown,
+there is a `console` object with the `process` and the `app`. "Console" in the menu of the app, and
+in the dock, does this.
+
+The program doesn't notice either. If it ends by itself, its console goes away, and stays if it
+crashed. How it works is in [`SESSION.md`](../../system/orchestrator/SESSION.md#consoles).
+
+Programs for Windows that say in their file that they are for a console are started in a terminal at
+once, as those with `Terminal=true` are.
 
 ## Opening something
 

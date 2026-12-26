@@ -3,6 +3,7 @@
 
 mod defaults;
 mod desktop;
+mod exe;
 mod running;
 
 use std::collections::{BTreeMap, HashMap, HashSet};
@@ -82,6 +83,8 @@ struct Apps {
     /// Windows, processes and `app` objects
     tree: ObjectTree,
     started: Vec<Started>,
+    /// The apps of windows that don't say it
+    placed: HashMap<String, String>,
     handovers: Vec<Handover>,
     leaving: Vec<Leaving>,
     /// For apps that will take events, but don't yet
@@ -179,6 +182,7 @@ impl Apps {
             languages: desktop::languages(),
             tree: ObjectTree::new(),
             started: Vec::new(),
+            placed: HashMap::new(),
             handovers: Vec::new(),
             leaving: Vec::new(),
             queue: Vec::new(),
@@ -407,6 +411,11 @@ impl Apps {
                 self.quit(target, get(props, "window"), force, now)?;
                 Ok(Some(Vec::new()))
             }
+            "console" => {
+                let wish = wish(target.to_owned(), None, Vec::new());
+                self.toggle_console(target, get(props, "window"), wish)?;
+                Ok(None)
+            }
             "open" => {
                 let first = items.first().ok_or("invalid")?;
                 let kinds = match get(props, "type") {
@@ -459,7 +468,7 @@ impl Apps {
     }
 
     /// The object of `byo-terminal`, unless someone wants another
-    fn own_terminal(&self) -> Option<String> {
+    pub fn own_terminal(&self) -> Option<String> {
         if std::env::var("TERMINAL").is_ok_and(|t| !t.is_empty()) {
             return None;
         }
@@ -473,7 +482,7 @@ impl Apps {
         &mut self,
         terminal: String,
         commands: Vec<Vec<String>>,
-        mut wish: Wish,
+        wish: Wish,
     ) -> Result<(), String> {
         let folder = self.shown[&wish.app].app.folder();
         let folder = folder.map(|f| val("folder", f));
@@ -494,23 +503,38 @@ impl Apps {
             }
             return Ok(());
         }
-        let words = self.shown[&terminal].app.commands(None, &[]);
-        let words = words.and_then(|w| w.into_iter().next()).ok_or("invalid")?;
-        let words = shlex::try_join(words.iter().map(String::as_str)).map_err(|e| e.to_string())?;
+        let words: Vec<String> = left.iter().map(|c| format!("-e {c}")).collect();
+        self.start_terminal(terminal, &words, folder, wish)
+    }
+
+    /// Start our terminal, which doesn't run yet, once for each of `words`.
+    pub fn start_terminal(
+        &mut self,
+        terminal: String,
+        words: &[String],
+        folder: Option<Prop>,
+        mut wish: Wish,
+    ) -> Result<(), String> {
+        let command = self.shown[&terminal].app.commands(None, &[]);
+        let command = command
+            .and_then(|w| w.into_iter().next())
+            .ok_or("invalid")?;
+        let command =
+            shlex::try_join(command.iter().map(String::as_str)).map_err(|e| e.to_string())?;
         wish.app = terminal;
         let first = self.next;
-        self.next += left.len() as u64;
+        self.next += words.len() as u64;
         self.out.batch(|em| {
-            for (seq, command) in (first..).zip(&left) {
+            for (seq, words) in (first..).zip(words) {
                 self.starts.insert(seq, first);
-                let command = format!("{words} -e {command}");
+                let command = format!("{command} {words}");
                 let mut props = vec![val("name", wish.app.as_str()), val("command", command)];
                 props.extend(folder.clone());
                 em.request("start", seq, "orchestrator:session", &props)?;
             }
             Ok(())
         });
-        let left = left.len();
+        let left = words.len();
         self.waiting.insert(first, Waiting { wish, left });
         Ok(())
     }
@@ -520,13 +544,18 @@ impl Apps {
         let app = &self.shown.get(&wish.app).ok_or("not-found")?.app;
         let action = wish.action.as_deref();
         let mut commands = app.commands(action, &wish.items).ok_or("invalid")?;
-        if app.needs_terminal
-            && let Some(own) = self.own_terminal()
-        {
+        let mut needs_terminal = app.needs_terminal;
+        for command in &mut commands {
+            if let Some(better) = exe::in_console(command) {
+                *command = better;
+                needs_terminal = true;
+            }
+        }
+        if needs_terminal && let Some(own) = self.own_terminal() {
             return self.start_in(own, commands, wish);
         }
         let app = &self.shown[&wish.app].app;
-        if app.needs_terminal {
+        if needs_terminal {
             let terminal = terminal().ok_or("no-terminal")?;
             for command in &mut commands {
                 command.splice(0..0, terminal.iter().cloned());

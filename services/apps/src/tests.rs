@@ -405,3 +405,49 @@ fn programs_that_need_a_terminal() {
         ".launch 2 error=failed",
     );
 }
+
+#[test]
+fn consoles() {
+    let mut t = Test::new();
+    let terminal = "Exec=term %F\nX-BYO-Protocol=true\nStartupWMClass=org.byo.Terminal";
+    let all = [
+        ("byo-terminal", terminal),
+        ("wine", "Name=Wine\nExec=wine x"),
+    ];
+    let all = all.map(|(id, content)| (object_id(id), app(id, content).unwrap()));
+    t.apps.show(all.into());
+    t.written.take();
+    has(&t.send("?console 0 wine"), ".console 0 error=no-console");
+    t.send("?launch 0 wine");
+    // Our own process stands for the one that has the window.
+    let pid = std::process::id();
+    let out = t.send(&format!(
+        "+process orchestrator:app-wine console pid={pid} .start 0 process=orchestrator:app-wine"
+    ));
+    has(&out, "@application wine ~running starting console");
+    let out = t.send(&format!(
+        "+window-info w:0 window=wayland:0 app-id=x.exe pid={pid} order=0"
+    ));
+    has(&out, "windows=wayland:0");
+    let out = t.send("?console 1 wine");
+    has(
+        &out,
+        "command=\"term --console orchestrator:app-wine apps:wine Wine\"",
+    );
+    t.send("+process orchestrator:app-t pid=1 .start 1 process=orchestrator:app-t");
+    t.send("+app app-t:main app-id=org.byo.Terminal");
+    t.send("+process orchestrator:app-wine-2 console pid=1");
+    t.send(&format!(
+        "+window-info w:1 window=wayland:1 app-id=wine pid={pid} order=1"
+    ));
+    let out = t.send("?console 2 opener window=wayland:1");
+    has(
+        &out,
+        "!console 0 app-t:main process=orchestrator:app-wine app=apps:wine name=Wine",
+    );
+    has(
+        &t.send("!ack console 0 handled=true"),
+        ".console 2 app=apps:wine",
+    );
+    has(&t.send("-process orchestrator:app-wine"), "~console");
+}

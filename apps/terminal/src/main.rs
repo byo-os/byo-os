@@ -23,7 +23,10 @@ use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
 
 use keys::{Modes, Mods, Press};
-use pty::{Output, Program, Pty, Size};
+use pty::{Console, Output, Program, Pty, Size};
+
+/// Has the consoles of others.
+const SESSION: &str = "orchestrator:session";
 
 const APP: &str = "org.byo.Terminal";
 const SIZE: (f64, f64) = (724.0, 440.0);
@@ -124,6 +127,8 @@ enum Asked {
         is_primary: bool,
     },
     Paste(u64),
+    /// What was written to the console that a terminal shows
+    Output(u64),
 }
 
 struct Clip {
@@ -138,6 +143,10 @@ struct Session {
     program: Program,
     pty: Option<Pty>,
     started: Instant,
+    /// How much of a console is here
+    next: String,
+    /// One can't type into that console.
+    is_read_only: bool,
     /// It ended, but there is something to read about that.
     has_ended: bool,
     title: String,
@@ -192,9 +201,18 @@ struct Terminal {
     /// say that just before or after they write something.
     check: Option<(Instant, bool)>,
     has_ended: bool,
+    /// It was only started to show a console.
+    is_for_consoles: bool,
 }
 
 fn shell_name(program: &Program) -> String {
+    if let Some(console) = &program.console {
+        let name = match console.name.as_str() {
+            "" => console.process.rsplit(':').next().unwrap_or_default(),
+            name => name,
+        };
+        return format!("{name} – Console");
+    }
     let shell = std::env::var("SHELL").unwrap_or_default();
     let name = program.command.first().unwrap_or(&shell);
     name.rsplit('/').next().unwrap_or_default().to_owned()
@@ -229,6 +247,7 @@ impl Terminal {
             is_secure: false,
             check: None,
             has_ended: false,
+            is_for_consoles: false,
         }
     }
 
@@ -267,7 +286,8 @@ impl Terminal {
         self.next += 1;
         let n = self.next;
         let size = self.windows.last().map_or(SIZE, |(_, w)| w.size);
-        let props = [
+        self.is_for_consoles &= program.console.is_some();
+        let mut props = vec![
             val("title", "Terminal"),
             val("app-id", APP),
             val("width", size.0.to_string()),
@@ -275,6 +295,8 @@ impl Terminal {
             val("min-width", "240"),
             val("min-height", "120"),
         ];
+        // It belongs to another app.
+        flag_if(&mut props, "unlisted", program.console.is_some());
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &props, |page| {
                 let class = "relative w-full h-full flex flex-col bg-zinc-950 rounded-b-window \
@@ -333,12 +355,19 @@ impl Terminal {
                 });
             });
         });
+        if let Some(console) = &program.console {
+            // So that others know that it is shown
+            let props = [val("process", &*console.process), val("app", &*console.app)];
+            self.page(|page| page.put("console", &format!("console{id}"), &props));
+        }
         let title = shell_name(&program);
         let session = Session {
             window: n,
             program,
             pty: None,
             started: Instant::now(),
+            next: "0".to_owned(),
+            is_read_only: false,
             has_ended: false,
             title,
             modes: Modes::default(),
@@ -549,12 +578,17 @@ impl Terminal {
         match what {
             Close::Everything => self.has_ended = true,
             Close::Window => {
-                self.sessions.retain(|_, s| s.window != n);
+                let gone = self.sessions.extract_if(|_, s| s.window == n);
+                let gone: Vec<_> = gone.collect();
+                for (id, session) in &gone {
+                    self.hide_console(*id, session);
+                }
                 self.windows.retain(|(w, _)| *w != n);
                 self.page(|page| {
                     page.remove("menu", &format!("bar{n}"));
                     page.remove("app-window", &format!("w{n}"));
                 });
+                self.has_ended |= self.is_for_consoles && self.windows.is_empty();
             }
             Close::Tab(id) => {
                 let Some(window) = self.window(n) else {
@@ -573,7 +607,9 @@ impl Terminal {
                 } else {
                     window.active
                 };
-                self.sessions.remove(&id);
+                if let Some(session) = self.sessions.remove(&id) {
+                    self.hide_console(id, &session);
+                }
                 self.page(|page| {
                     page.remove("view", &format!("term{id}"));
                     page.remove("view", &format!("tab{id}"));
@@ -581,6 +617,74 @@ impl Terminal {
                 self.choose_tab(n, next, seat);
             }
         }
+    }
+
+    // Consoles of other programs
+
+    /// Whoever it belongs to goes on.
+    fn hide_console(&self, id: u64, session: &Session) {
+        if session.program.console.is_some() {
+            self.page(|page| page.remove("console", &format!("console{id}")));
+        }
+    }
+
+    /// Show a console, or hide it if it is there.
+    fn toggle_console(&mut self, console: Console) {
+        let mut sessions = self.sessions.iter();
+        let is_it = |s: &Session| {
+            (s.program.console.as_ref()).is_some_and(|c| c.process == console.process)
+        };
+        let found = sessions.find(|(_, s)| is_it(s) && !s.has_ended);
+        match found.map(|(id, s)| (*id, s.window)) {
+            Some((id, n)) => self.close_now(n, Close::Tab(id), ""),
+            None => self.open_window(Program {
+                console: Some(console),
+                ..Program::default()
+            }),
+        }
+    }
+
+    fn ask_for_output(&mut self, id: u64) {
+        let Some(session) = self.sessions.get(&id) else {
+            return;
+        };
+        if let Some(console) = &session.program.console {
+            let props = [
+                val("process", &*console.process),
+                val("from", &*session.next),
+            ];
+            self.ask("output", SESSION, &props, Asked::Output(id));
+        }
+    }
+
+    /// There is something new in a console.
+    fn got_output(&mut self, id: u64, props: &[Prop]) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        let is_new = !session.is_read_only && has(props, "read-only");
+        session.is_read_only |= is_new;
+        let mut data = get(props, "data").and_then(|d| BASE64.decode(d).ok());
+        if let Some(data) = data.as_mut().filter(|_| is_new) {
+            // One can't type there, so there is no caret.
+            data.splice(..0, *b"\x1b[?25l");
+        }
+        if let (Some(data), Some(next)) = (data, get(props, "next")) {
+            next.clone_into(&mut session.next);
+            // It asks for more once this is on the screen.
+            return self.show(id, &data);
+        }
+        session.has_ended = true;
+        let n = session.window;
+        let how = match (get(props, "ended"), get(props, "error")) {
+            (Some("done"), _) => return self.close_now(n, Close::Tab(id), ""),
+            (Some(how), _) => format!("It crashed: {}", clean(how, 200)),
+            (None, error) => format!("There is no console: {}", error.unwrap_or("failed")),
+        };
+        self.show(
+            id,
+            format!("\r\n[{how}. Press a key to close this]").as_bytes(),
+        );
     }
 
     // What runs in them
@@ -598,7 +702,19 @@ impl Terminal {
             width: (of("cols") * session.cell.0) as u16,
             height: (of("rows") * session.cell.1) as u16,
         };
-        session.size = Some(size);
+        let is_first = session.size.replace(size).is_none();
+        if let Some(console) = &session.program.console {
+            let props = [
+                val("process", &*console.process),
+                val("cols", size.cols.to_string()),
+                val("rows", size.rows.to_string()),
+            ];
+            self.out.batch(|em| em.message("size", SESSION, &props));
+            if is_first {
+                self.ask_for_output(id);
+            }
+            return;
+        }
         if let Some(pty) = &session.pty {
             return pty.resize(size);
         }
@@ -700,9 +816,7 @@ impl Terminal {
         let Some(session) = self.sessions.get_mut(&id) else {
             return;
         };
-        if let Some(pty) = &session.pty {
-            pty.write(data);
-        }
+        write_to(&self.out, session, data);
         let was_scrolled = std::mem::take(&mut session.is_scrolled);
         self.page(|page| {
             let tty = format!("tty{id}");
@@ -781,6 +895,8 @@ impl Terminal {
                 let session = self.sessions.get(&id);
                 if let Some(pty) = session.and_then(|s| s.pty.as_ref()) {
                     pty.arrived(count);
+                } else if session.is_some_and(|s| !s.has_ended) {
+                    self.ask_for_output(id);
                 }
             }
             Some(Asked::Copy { seat, is_primary }) => {
@@ -804,6 +920,7 @@ impl Terminal {
                 };
                 self.insert(id, &text, now);
             }
+            Some(Asked::Output(id)) => self.got_output(id, props),
             None => {}
         }
     }
@@ -819,8 +936,8 @@ impl Terminal {
             "window" | "tab" => {
                 let pty = self.sessions.get(&id).and_then(|s| s.pty.as_ref());
                 let program = Program {
-                    command: Vec::new(),
                     folder: pty.and_then(Pty::folder),
+                    ..Program::default()
                 };
                 match name {
                     "tab" => self.open_tab(n, program, seat),
@@ -943,9 +1060,9 @@ impl Terminal {
             }
             _ => None,
         };
-        match (data, &session.pty) {
-            (Some(data), Some(pty)) => pty.write(data.repeat(count)),
-            _ => self.scroll(id, steps * 3),
+        match data {
+            Some(data) => write_to(&self.out, session, data.repeat(count)),
+            None => self.scroll(id, steps * 3),
         }
     }
 
@@ -983,9 +1100,7 @@ impl Terminal {
                 {
                     session.held = Some(button);
                     session.cell_of_mouse = cell;
-                    if let Some(pty) = &session.pty {
-                        pty.write(data);
-                    }
+                    write_to(&self.out, session, data);
                     return true;
                 }
                 match button {
@@ -1028,8 +1143,8 @@ impl Terminal {
                     session.cell_of_mouse = cell;
                     let button = session.held.unwrap_or(3);
                     let data = keys::mouse(Press::Move, button, cell, mods, session.modes);
-                    if let (Some(data), Some(pty)) = (data, &session.pty) {
-                        pty.write(data);
+                    if let Some(data) = data {
+                        write_to(&self.out, session, data);
                     }
                 }
             }
@@ -1038,8 +1153,8 @@ impl Terminal {
                     self.copy(id, &seat, true);
                 } else if let Some(button) = session.held.take() {
                     let data = keys::mouse(Press::Up, button, cell, mods, session.modes);
-                    if let (Some(data), Some(pty)) = (data, &session.pty) {
-                        pty.write(data);
+                    if let Some(data) = data {
+                        write_to(&self.out, session, data);
                     }
                 }
             }
@@ -1066,7 +1181,9 @@ impl Terminal {
     fn app_event(&mut self, kind: &str, props: &[Prop], seat: &str) -> bool {
         match kind {
             // Whoever asked shows the window in front, if there is one.
-            "activate" if !self.windows.is_empty() => return false,
+            "activate" if self.sessions.values().any(|s| s.program.console.is_none()) => {
+                return false;
+            }
             "activate" => self.open_window(Program::default()),
             "action" if get(props, "name") == Some("new") => self.open_window(Program::default()),
             "open" => {
@@ -1081,7 +1198,19 @@ impl Terminal {
                     return false;
                 };
                 let folder = get(props, "folder").map(PathBuf::from);
-                self.open_window(Program { command, folder });
+                self.open_window(Program {
+                    command,
+                    folder,
+                    console: None,
+                });
+            }
+            "console" => {
+                let of = |name| get(props, name).unwrap_or_default().to_owned();
+                self.toggle_console(Console {
+                    process: of("process"),
+                    app: of("app"),
+                    name: of("name"),
+                });
             }
             "quit" => match self.windows.last() {
                 Some((n, _)) => self.close(*n, Close::Everything, seat),
@@ -1173,8 +1302,9 @@ impl Terminal {
                 let is_focused = kind == "focus";
                 if let Some(session) = self.sessions.get_mut(&n) {
                     session.is_focused = is_focused;
-                    if let (Some(pty), true) = (&session.pty, session.modes.focus_events) {
-                        pty.write(if is_focused { b"\x1b[I" } else { b"\x1b[O" });
+                    if session.modes.focus_events {
+                        let data = if is_focused { b"\x1b[I" } else { b"\x1b[O" };
+                        write_to(&self.out, session, data.to_vec());
                     }
                     let caret = if is_focused { "block" } else { "outline" };
                     let caret = [val("caret", caret)];
@@ -1223,8 +1353,11 @@ impl Terminal {
             "mode" => session.modes = Modes::from_props(props),
             "reply" => {
                 let data = get(props, "data").and_then(|d| BASE64.decode(d).ok());
-                if let (Some(data), Some(pty)) = (data, &session.pty) {
-                    pty.write(data);
+                // What was written to a console before is shown again, but isn't asked again.
+                let is_past = session.program.console.is_some()
+                    && session.started.elapsed() < Duration::from_secs(1);
+                if let Some(data) = data.filter(|_| !is_past) {
+                    write_to(&self.out, session, data);
                 }
             }
             // Only from what someone works with, not from anything that runs somewhere.
@@ -1299,6 +1432,21 @@ impl Terminal {
     }
 }
 
+/// What was typed, or what the terminal says to a program by itself
+fn write_to(out: &SharedOut, session: &Session, data: Vec<u8>) {
+    if let Some(pty) = &session.pty {
+        pty.write(data);
+    } else if let Some(console) = &session.program.console
+        && !session.is_read_only
+    {
+        let props = [
+            val("process", &*console.process),
+            val("data", BASE64.encode(data)),
+        ];
+        out.batch(|em| em.message("type", SESSION, &props));
+    }
+}
+
 /// A shell in a folder, or where a file is
 fn at(path: PathBuf) -> Program {
     let folder = match path.is_dir() {
@@ -1306,12 +1454,13 @@ fn at(path: PathBuf) -> Program {
         false => path.parent().map(PathBuf::from),
     };
     Program {
-        command: Vec::new(),
         folder,
+        ..Program::default()
     }
 }
 
-/// `byo-terminal [folders…]` or `byo-terminal [--folder folder] -e command…`
+/// `byo-terminal [folders…]`, `byo-terminal [--folder folder] -e command…` or, from `byo-apps`,
+/// `byo-terminal --console process app name`
 fn programs(words: Vec<String>) -> Vec<Program> {
     let mut folder = None;
     let mut programs = Vec::new();
@@ -1323,6 +1472,19 @@ fn programs(words: Vec<String>) -> Vec<Program> {
                 programs.push(Program {
                     command,
                     folder: folder.take(),
+                    console: None,
+                });
+            }
+            "--console" => {
+                let mut of = || words.next().unwrap_or_default();
+                let console = Console {
+                    process: of(),
+                    app: of(),
+                    name: of(),
+                };
+                programs.push(Program {
+                    console: Some(console),
+                    ..Program::default()
                 });
             }
             "--folder" => folder = words.next().map(PathBuf::from),
@@ -1330,8 +1492,10 @@ fn programs(words: Vec<String>) -> Vec<Program> {
         }
     }
     if programs.is_empty() {
-        let command = Vec::new();
-        programs.push(Program { command, folder });
+        programs.push(Program {
+            folder,
+            ..Program::default()
+        });
     }
     programs
 }
@@ -1347,7 +1511,9 @@ fn main() {
         });
         let _ = sender.send(Input::End);
     });
-    for program in programs(std::env::args().skip(1).collect()) {
+    let programs = programs(std::env::args().skip(1).collect());
+    terminal.is_for_consoles = programs.iter().all(|p| p.console.is_some());
+    for program in programs {
         terminal.open_window(program);
     }
     while !terminal.has_ended {

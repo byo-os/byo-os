@@ -53,6 +53,34 @@ impl Wish {
     }
 }
 
+/// A process with all that it could belong to: its group, and those that started it. Not what is
+/// in another session, as that is what terminals make for their programs.
+fn family_of(pid: u32) -> HashSet<u32> {
+    let mut family = HashSet::new();
+    let mut next = Some(pid);
+    let mut session = None;
+    while let Some(pid) = next.filter(|p| *p > 1 && family.len() < 64) {
+        let stat = std::fs::read_to_string(format!("/proc/{pid}/stat")).unwrap_or_default();
+        // The name comes before that, and can have anything in it.
+        let rest = stat.rsplit_once(')').map_or("", |(_, rest)| rest);
+        let ids: Vec<u32> = rest
+            .split_whitespace()
+            .skip(1)
+            .take(3)
+            .filter_map(|n| n.parse().ok())
+            .collect();
+        let [parent, group, own] = ids[..] else {
+            break;
+        };
+        if *session.get_or_insert(own) != own {
+            break;
+        }
+        family.extend([pid, group]);
+        next = Some(parent).filter(|p| !family.contains(p));
+    }
+    family
+}
+
 /// A process that we have started
 pub struct Started {
     pub process: String,
@@ -80,10 +108,14 @@ pub struct Leaving {
 }
 
 /// What everyone sees of an app
-#[derive(Debug, Clone, Copy, Default, PartialEq)]
+#[derive(Debug, Clone, Default, PartialEq)]
 pub struct Told {
     pub is_running: bool,
     pub is_starting: bool,
+    /// One can see what it writes.
+    pub has_console: bool,
+    /// Those that only we know about
+    pub windows: Vec<String>,
 }
 
 fn text<'a>(object: &'a ObjectState, name: &str) -> &'a str {
@@ -107,7 +139,8 @@ impl Apps {
         });
         let best = best.min().map(|(.., object)| object.clone());
         // It may not say it, but we have started it.
-        best.or_else(|| {
+        let placed = || self.placed.get(text(object, "window")).cloned();
+        best.or_else(placed).or_else(|| {
             let of = match text(object, "window") {
                 "" => object.id.as_str(),
                 window => window,
@@ -272,8 +305,8 @@ impl Apps {
             return;
         };
         let wish = self.asked.remove(&key).expect("it was found");
-        if kind == "run" {
-            // This was for the terminal that it runs in.
+        if matches!(kind, "run" | "console") {
+            // This was for the terminal that it is in.
             return match is_handled {
                 true => self.done(&wish, None),
                 false => self.failed(&wish, "failed"),
@@ -450,6 +483,90 @@ impl Apps {
         Ok(())
     }
 
+    /// The process that a window belongs to, by the ID that the system has for it
+    fn process_of(&self, info: &ObjectState) -> Option<String> {
+        let family = family_of(text(info, "pid").parse().ok()?);
+        let processes = self.tree.objects_of_type("process");
+        let mut processes = processes.iter();
+        let found = processes.find(|p| text(p, "pid").parse().is_ok_and(|p| family.contains(&p)));
+        found.map(|p| p.id.clone())
+    }
+
+    /// Find those that have started windows which don't say what app they are. That stays, even if
+    /// the process only started another one.
+    fn place_windows(&mut self) {
+        let infos = self.tree.objects_of_type("window-info");
+        let there: HashSet<&str> = infos.iter().map(|i| text(i, "window")).collect();
+        let mut placed = self.placed.clone();
+        placed.retain(|window, _| there.contains(window.as_str()));
+        for info in infos.iter().filter(|i| self.app_of(i).is_none()) {
+            let process = self.process_of(info);
+            let mut started = self.started.iter();
+            if let Some(started) = started.find(|s| process.as_ref() == Some(&s.process)) {
+                placed.insert(text(info, "window").to_owned(), started.app.clone());
+            }
+        }
+        self.placed = placed;
+    }
+
+    /// The process of an app with a console, or the one that a window belongs to
+    fn console_of(&self, app: &str, window: Option<&str>) -> Option<String> {
+        let has_console = |process: &str| {
+            let object = self.tree.get(&process.to_owned());
+            object.is_some_and(|o| o.props.contains_key("console"))
+        };
+        if let Some(window) = window {
+            let own = format!("orchestrator:{}", client(window));
+            if has_console(&own) {
+                return Some(own);
+            }
+            let infos = self.tree.objects_of_type("window-info");
+            let info = infos.iter().find(|i| text(i, "window") == window);
+            let process = info.and_then(|i| self.process_of(i));
+            if let Some(process) = process.filter(|p| has_console(p)) {
+                return Some(process);
+            }
+        }
+        let own = self.started.iter().rev().filter(|s| s.app == app);
+        let mut own = own.map(|s| &s.process);
+        own.find(|p| has_console(p)).cloned()
+    }
+
+    /// Show what an app writes, or hide it.
+    pub fn toggle_console(
+        &mut self,
+        app: &str,
+        window: Option<&str>,
+        mut wish: Wish,
+    ) -> Result<(), String> {
+        let infos = self.tree.objects_of_type("window-info");
+        let info = window.and_then(|w| infos.iter().find(|i| text(i, "window") == w));
+        let app = info
+            .and_then(|i| self.app_of(i))
+            .unwrap_or_else(|| app.to_owned());
+        wish.app.clone_from(&app);
+        let process = self.console_of(&app, window).ok_or("no-console")?;
+        let name = self
+            .shown
+            .get(&app)
+            .map_or("", |s| s.app.name.as_str())
+            .to_owned();
+        let terminal = self.own_terminal().ok_or("no-terminal")?;
+        if let Some(object) = self.native(&terminal) {
+            let props = [
+                val("process", process),
+                val("app", format!("apps:{app}")),
+                val("name", name),
+            ];
+            let seq = self.event("console", &object, &props);
+            self.asked.insert(("console", seq), wish);
+            return Ok(());
+        }
+        let words = ["--console".to_owned(), process, format!("apps:{app}"), name];
+        let words = shlex::try_join(words.iter().map(String::as_str)).map_err(|e| e.to_string())?;
+        self.start_terminal(terminal, &[words], None, wish)
+    }
+
     fn end(&mut self, process: &str, force: bool) {
         let mut props = vec![val("process", process)];
         props.extend(force.then(|| flag("force")));
@@ -461,6 +578,7 @@ impl Apps {
 
     /// Do what it is time for, and tell everyone what runs.
     pub fn refresh(&mut self, now: Instant) {
+        self.place_windows();
         let mut started = std::mem::take(&mut self.started);
         started.retain(|s| self.runs(&s.process));
         self.started = started;
@@ -514,6 +632,8 @@ impl Apps {
             own.iter().for_each(|process| self.end(process, false));
         }
 
+        // It has the consoles of others.
+        let terminal = self.own_terminal();
         let mut news = Vec::new();
         let objects = ["window-info", "app"].map(|kind| self.tree.objects_of_type(kind));
         let objects = objects.iter().flatten();
@@ -523,9 +643,14 @@ impl Apps {
             let mut own = self.started.iter().filter(|s| s.app == *id).peekable();
             let has_process = own.peek().is_some();
             let is_starting = !is_there && own.any(|s| s.since + PATIENCE > now);
+            let placed = self.placed.iter().filter(|(_, app)| *app == id);
+            let mut windows: Vec<String> = placed.map(|(window, _)| window.clone()).collect();
+            windows.sort();
             let told = Told {
+                windows,
                 is_running: is_there || (has_process && !is_starting),
                 is_starting,
+                has_console: terminal.as_ref() != Some(id) && self.console_of(id, None).is_some(),
             };
             if told != shown.told {
                 news.push((id.clone(), told));
@@ -540,10 +665,19 @@ impl Apps {
                     true => flag(name),
                     false => Prop::remove(name),
                 };
-                let props = [
+                let mut props = vec![
                     set("running", told.is_running),
                     set("starting", told.is_starting),
                 ];
+                if told.has_console != self.shown[id].told.has_console {
+                    props.push(set("console", told.has_console));
+                }
+                if told.windows != self.shown[id].told.windows {
+                    props.push(match told.windows.is_empty() {
+                        true => Prop::remove("windows"),
+                        false => val("windows", told.windows.join(" ")),
+                    });
+                }
                 em.patch("application", id, &props)?;
             }
             Ok(())
