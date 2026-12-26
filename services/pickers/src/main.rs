@@ -145,6 +145,12 @@ impl Pickers {
         item.sent(cx);
     }
 
+    /// Something is open longer than what can pick colors of the screen has been there.
+    fn eyedropper(&mut self) {
+        let Self { cx, items, .. } = self;
+        items.values_mut().for_each(|item| item.eyedropper(cx));
+    }
+
     fn remove(&mut self, object: &str) {
         let number = self.numbers.remove(object);
         if let Some(mut item) = number.and_then(|n| self.items.remove(&n)) {
@@ -238,10 +244,12 @@ impl Pickers {
             Command::Upsert { kind, id, props } if kind == "capture-tool" => {
                 // Only a newer one can say what color something has.
                 self.cx.eyedropper = has(&props, "colors").then(|| id.to_string());
+                self.eyedropper();
             }
             Command::Destroy { kind, id } if kind == "capture-tool" => {
                 if self.cx.eyedropper.as_deref() == Some(&*id) {
                     self.cx.eyedropper = None;
+                    self.eyedropper();
                 }
             }
             Command::Destroy { kind, id } if TYPES.iter().any(|t| kind == **t) => {

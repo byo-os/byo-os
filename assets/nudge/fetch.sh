@@ -1,6 +1,6 @@
 #!/bin/sh
-# Get the Nudge emoji font, icon theme and symbols (90 MB), and pieces of games, crayons and icons
-# for Wine once there are any. They aren't in this repository.
+# Get the Nudge emoji font, icon theme and symbols, and crayons (about 100 MB), and pieces of
+# games and icons for Wine once there are any. They aren't in this repository.
 #
 #   assets/nudge/fetch.sh             the version that is known to work
 #   assets/nudge/fetch.sh <checkout>  what is in a checkout of coreh/emoji-font
@@ -13,16 +13,16 @@ set -eu
 dir=$(cd "$(dirname "$0")" && pwd)
 nudge=https://raw.githubusercontent.com/coreh/emoji-font/ec723794437d41e8b38afe2740cbbae8d70c5e53/dist
 font=f4742b55ac15de21b9d85bd852a9081c17e1ca287b751e6ded4b6f6e334130eb
-icons=b9f6696ebc01875825fa1606ee205fef53435e7060ea35f19b596a020b1e6cac
 # These came later.
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
-# These aren't published yet. Those without a sum are left out.
-newest=https://raw.githubusercontent.com/coreh/emoji-font/main/dist
+# And these last. Those without a sum aren't published yet, and are left out.
+newest=https://raw.githubusercontent.com/coreh/emoji-font/73bbad29b2f7801b974cac8d104ab5acdf68665b/dist
+icons=172e3e594702e8f0a6bebe78deac7af4d3a404015d0152c744fe7d7b9adefc08
+crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=
-crayons=
 wine=
 
 if [ "${1:-}" = --user ]; then
@@ -125,7 +125,7 @@ if ! is "$font" "$dir/NudgeEmoji.ttf"; then
   mv "$part/NudgeEmoji.ttf" "$dir/NudgeEmoji.ttf"
 fi
 if [ "$(cat "$dir/icons/version" 2>/dev/null)" != "$icons" ]; then
-  get "$icons" NudgeIcons.tar.xz
+  get "$icons" NudgeIcons.tar.xz "$newest"
   unpack "$part/NudgeIcons.tar.xz" "$icons" icons index.theme
 fi
 if [ "$(cat "$dir/symbols/version" 2>/dev/null)" != "$symbols" ]; then

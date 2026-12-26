@@ -125,6 +125,18 @@ fn a_well_that_opens() {
 }
 
 #[test]
+fn colors_of_the_screen() {
+    let mut t = start();
+    let out = t.send("?expand 0 app:c kind=color-picker value=\"#ff0000\"");
+    lacks(&out, "eyedropper");
+    let out = t.send("+capture-tool capture:capture colors");
+    has(&out, "+button p1-eyedropper");
+    let out = t.send("-capture-tool capture:capture");
+    lacks(&out, "+button p1-eyedropper");
+    has(&out, "p1-foot");
+}
+
+#[test]
 fn a_dialog_for_a_color() {
     let mut t = start();
     let out = t.send("?expand 0 app:c kind=color-dialog value=\"#336699\" parent=w title=Ink");

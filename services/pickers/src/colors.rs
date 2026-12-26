@@ -82,6 +82,10 @@ impl Picker {
 }
 
 impl Item for Picker {
+    fn eyedropper(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.chooser.has_alpha = has(props, "alpha");
         if let Some(color) = self.given.new_color(props) {
@@ -214,6 +218,10 @@ impl Dialog {
 }
 
 impl Item for Dialog {
+    fn eyedropper(&mut self, cx: &mut Cx) {
+        self.redraw(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.chooser.has_alpha = has(props, "alpha");
         if let Some(color) = self.given.new_color(props) {
@@ -449,6 +457,10 @@ impl Well {
 }
 
 impl Item for Well {
+    fn eyedropper(&mut self, cx: &mut Cx) {
+        self.redraw_open(cx);
+    }
+
     fn expand(&mut self, props: &[Prop], cx: &mut Cx) -> Vec<u8> {
         self.props = props.to_vec();
         if let Some(color) = self.given.new_color(props)

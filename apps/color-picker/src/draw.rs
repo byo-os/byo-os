@@ -48,7 +48,7 @@ pub fn window(app: &Colors, page: &mut Page) {
         val("title", "Color Picker"),
         val("app-id", APP),
         val("width", "700"),
-        val("height", "620"),
+        val("height", "644"),
         val("min-width", "330"),
         val("min-height", "400"),
     ];

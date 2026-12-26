@@ -41,6 +41,9 @@ pub trait Item {
     /// Someone has answered what [`Cx::ask`] has asked.
     fn answered(&mut self, _tag: &str, _props: &[Prop], _: &mut Cx) {}
 
+    /// Whether colors of the screen can be picked has changed.
+    fn eyedropper(&mut self, _: &mut Cx) {}
+
     /// A message to the object itself
     fn message(&mut self, _kind: &str, _props: &[Prop], _: &mut Cx) {}
 

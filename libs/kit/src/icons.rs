@@ -609,6 +609,29 @@ fn draw(data: &[u8], size: u32, is_symbolic: bool) -> Result<Picture, Box<dyn st
 /// Folders with icons, and their size.
 pub type Folders = Vec<(PathBuf, u32)>;
 
+/// The names of our apps, which few themes have, and what is nearly the same in all others
+const APPS: [(&str, &str); 19] = [
+    ("org.byo.Agents", "applications-development"),
+    ("org.byo.AudioRecorder", "audio-input-microphone"),
+    ("org.byo.CharacterMap", "accessories-character-map"),
+    ("org.byo.Clipboard", "edit-paste"),
+    ("org.byo.ColorPicker", "applications-graphics"),
+    ("org.byo.ConfigEditor", "preferences-other"),
+    ("org.byo.Contacts", "x-office-address-book"),
+    ("org.byo.DeviceInfo", "computer"),
+    ("org.byo.Mail", "internet-mail"),
+    ("org.byo.Maps", "applications-internet"),
+    ("org.byo.Minefield", "applications-games"),
+    ("org.byo.Notes", "accessories-text-editor"),
+    ("org.byo.Passwords", "dialog-password"),
+    ("org.byo.Reminders", "appointment-soon"),
+    ("org.byo.Screenshot", "applets-screenshooter"),
+    ("org.byo.Solitaire", "applications-games"),
+    ("org.byo.Torrents", "folder-download"),
+    ("org.byo.VideoEditor", "video-x-generic"),
+    ("org.byo.Viewer", "image-x-generic"),
+];
+
 fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     static FOLDERS: OnceLock<Folders> = OnceLock::new();
     if name.is_empty() || name.contains('/') || name.starts_with('.') {
@@ -622,6 +645,9 @@ fn find(name: &str, own: Option<&Path>, size: u32) -> Option<PathBuf> {
     let base = name.trim_end_matches("-symbolic");
     names.extend(base.match_indices('-').rev().map(|(i, _)| &base[..i]));
     names.insert(1, base);
+    // Only if there is nothing with its own name
+    let usual = APPS.iter().find(|(app, _)| *app == name);
+    names.extend(usual.map(|(_, icon)| *icon));
     names.into_iter().find_map(|name| {
         find_in(name, &own, size)
             .or_else(|| find_in(name, &chosen, size))

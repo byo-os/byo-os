@@ -737,7 +737,11 @@ impl Chooser {
                 ];
                 page.put("text-field", &self.id("hex"), &props);
                 if has_eyedropper {
-                    let props = [val("label", "Pick from the screen")];
+                    let props = [
+                        val("label", "Pick…"),
+                        val("tooltip", "Pick a color from the screen"),
+                        val("class", "shrink-0"),
+                    ];
                     page.put("button", &self.id("eyedropper"), &props);
                 }
                 page.put("button", &self.id("keep"), &[val("label", "Save")]);
