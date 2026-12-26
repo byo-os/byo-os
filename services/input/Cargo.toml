@@ -1,0 +1,11 @@
+[package]
+name = "byo-input"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-conversion = { path = "../../libs/conversion" }
+byo-kit.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true

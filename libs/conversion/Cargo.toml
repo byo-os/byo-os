@@ -1,0 +1,12 @@
+[package]
+name = "byo-conversion"
+version = "0.1.0"
+edition.workspace = true
+description = "Kana to kanji, and pinyin and zhuyin to hanzi, for input methods"
+
+[[bin]]
+name = "byo-conversion-build"
+path = "src/build/main.rs"
+
+[dependencies]
+memmap2 = "0.9"

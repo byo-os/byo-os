@@ -1,0 +1,1234 @@
+//! Who types with what: an `ime` for each seat that needs one, the window at the caret, and the menu of the panel.
+
+use std::collections::{BTreeMap, BTreeSet, HashMap};
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo::protocol::Command;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::{Page, Parts, flag_if};
+use byo_kit::props::{get, has, number};
+
+use crate::draw::{self, Content, Shown};
+use crate::engine::{Composition, Engine, Key, Options};
+use crate::place::{Rect, at_caret};
+use crate::sources::{self, Needs, PLAIN, SOURCES, Source};
+use crate::words::Words;
+
+/// How long the text gets to change after a key, before anyone asks where something in it is
+const SETTLED: Duration = Duration::from_millis(30);
+
+/// How long it says what is typed with
+const BRIEF: Duration = Duration::from_millis(1200);
+
+/// One step of a wheel
+const STEP: f64 = 20.0;
+
+/// The settings, in the domain `input`, and what they are by default
+const SETTINGS: [(&str, &str); 7] = [
+    ("sources", PLAIN),
+    ("predictions", "true"),
+    ("wide-space", "true"),
+    ("shift-switches", "true"),
+    ("wide-punctuation", "true"),
+    ("similar-sounds", "false"),
+    ("learn", "true"),
+];
+
+/// What takes long, and happens elsewhere. The answers come as [`Input`](crate::Input).
+pub trait Work {
+    /// Open the dictionaries. `is_fuzzy` is for people who don't distinguish some sounds of Chinese.
+    fn load(&mut self, is_fuzzy: bool);
+    fn fetch(&mut self);
+    fn stop_fetching(&mut self);
+    /// Forget what was chosen. The dictionaries aren't used any more, and have to be loaded again.
+    fn forget(&mut self);
+}
+
+/// How far a download is
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Progress {
+    pub done: u64,
+    /// 0 if nobody knows
+    pub total: u64,
+}
+
+/// Where the caret is, as whoever draws the text says it
+struct Caret {
+    target: String,
+    /// The object that it is in. It is the target itself if nobody knows more.
+    object: String,
+    index: Option<usize>,
+}
+
+/// Something that is shown for a moment
+struct Flash {
+    mark: &'static str,
+    name: &'static str,
+    until: Instant,
+}
+
+struct Person {
+    number: u32,
+    source: &'static Source,
+    previous: Option<&'static Source>,
+    /// What it was before we were started again
+    wanted: Option<&'static Source>,
+    /// They stay in the mode that they were in.
+    engines: HashMap<&'static str, Box<dyn Engine>>,
+    has_ime: bool,
+    /// What has the focus, the last one first of all
+    targets: Vec<String>,
+    /// What something is being composed in, and what that is
+    composing: Option<(String, Composition)>,
+    caret: Option<Caret>,
+    /// On the screen
+    rect: Option<Rect>,
+    measure_at: Option<Instant>,
+    /// Of the window at the caret
+    size: Option<(f64, f64)>,
+    is_above: bool,
+    scrolled: f64,
+    /// Shift is down, and nothing else was pressed since.
+    has_only_shift: bool,
+    flash: Option<Flash>,
+}
+
+/// What an answer is about
+struct Question {
+    seat: String,
+    target: String,
+    /// So many characters were inserted after it was asked.
+    ahead: usize,
+}
+
+pub struct Service {
+    out: SharedOut,
+    work: Box<dyn Work>,
+    sources: Vec<&'static Source>,
+    options: Options,
+    is_fuzzy: bool,
+    words: Words,
+    is_loading: bool,
+    /// Whether they were looked for since something needed them
+    was_loaded: bool,
+    /// How far the download is, if there is one, and whether it has a `task`
+    fetching: Option<Progress>,
+    trouble: Option<String>,
+    people: BTreeMap<String, Person>,
+    last_number: u32,
+    /// Who has typed last. The panel shows what they do.
+    last_seat: String,
+    has_menu: bool,
+    seqs: HashMap<&'static str, u64>,
+    questions: HashMap<(&'static str, u64), Question>,
+    screen: (f64, f64),
+    has_frame: bool,
+    shortcuts: BTreeSet<&'static str>,
+    tray: Option<Vec<Prop>>,
+    told: Vec<Prop>,
+    drawn: Parts,
+}
+
+fn is_modifier(key: &str) -> bool {
+    matches!(
+        key,
+        "Shift"
+            | "Control"
+            | "Alt"
+            | "Meta"
+            | "AltGraph"
+            | "CapsLock"
+            | "NumLock"
+            | "Fn"
+            | "FnLock"
+            | "Super"
+            | "Hyper"
+            | "ScrollLock"
+    )
+}
+
+/// Whether it is a key for the language of a keyboard, and that is the one for letters like ours
+fn language_key(props: &[Prop]) -> Option<bool> {
+    let part = |name| get(props, name).unwrap_or_default();
+    match (part("key"), part("code")) {
+        ("HangulMode", _) | (_, "Lang1") => Some(false),
+        ("Eisu" | "HanjaMode", _) | (_, "Lang2") => Some(true),
+        _ => None,
+    }
+}
+
+fn count(text: &str) -> usize {
+    text.chars().count()
+}
+
+/// Our own objects have no colon in their names.
+fn plain_id(name: &str) -> String {
+    let is_good = |c: char| c.is_ascii_alphanumeric() || c == '-';
+    name.chars()
+        .map(|c| if is_good(c) { c } else { '_' })
+        .collect()
+}
+
+impl Person {
+    fn new(number: u32) -> Self {
+        Self {
+            number,
+            source: &SOURCES[0],
+            previous: None,
+            wanted: None,
+            engines: HashMap::new(),
+            has_ime: false,
+            targets: Vec::new(),
+            composing: None,
+            caret: None,
+            rect: None,
+            measure_at: None,
+            size: None,
+            is_above: false,
+            scrolled: 0.0,
+            has_only_shift: false,
+            flash: None,
+        }
+    }
+
+    fn engine(&mut self) -> Option<&mut Box<dyn Engine>> {
+        self.engines.get_mut(self.source.id)
+    }
+
+    /// What is typed with: a character for it, and what it is called
+    fn mark(&self) -> (&'static str, &'static str) {
+        match self.engines.get(self.source.id) {
+            Some(engine) if engine.modes().len() > 1 => (engine.mode().mark, engine.mode().name),
+            Some(engine) => (engine.mode().mark, self.source.name),
+            None => ("A", self.source.name),
+        }
+    }
+
+    /// Nothing is at the caret any more.
+    fn forget_place(&mut self) {
+        self.caret = None;
+        self.rect = None;
+        self.measure_at = None;
+    }
+
+    /// The character of what is being composed that the window belongs to
+    fn offset(&self) -> usize {
+        let choices = self.engines.get(self.source.id).and_then(|e| e.choices());
+        choices.map_or(0, |c| c.at)
+    }
+}
+
+impl Service {
+    pub fn new(out: SharedOut, work: Box<dyn Work>) -> Self {
+        Self {
+            out,
+            work,
+            sources: vec![&SOURCES[0]],
+            options: Options::default(),
+            is_fuzzy: false,
+            words: Words::default(),
+            is_loading: false,
+            was_loaded: false,
+            fetching: None,
+            trouble: None,
+            people: BTreeMap::new(),
+            last_number: 0,
+            last_seat: String::new(),
+            has_menu: false,
+            seqs: HashMap::new(),
+            questions: HashMap::new(),
+            screen: (0.0, 0.0),
+            has_frame: false,
+            shortcuts: BTreeSet::new(),
+            tray: None,
+            told: Vec::new(),
+            drawn: Parts::default(),
+        }
+    }
+
+    pub fn start(&mut self) {
+        self.out.batch(|em| {
+            em.observe("seat")?;
+            for (key, default) in SETTINGS {
+                let props = [
+                    val("domain", "input"),
+                    val("key", key),
+                    val("default", default),
+                ];
+                em.upsert("setting", &format!("set-{key}"), &props)?;
+            }
+            Ok(())
+        });
+        self.tell();
+    }
+
+    /// Whoever shows the settings knows from this what there is.
+    fn tell(&mut self) {
+        let lines = SOURCES.iter().map(|s| format!("{}={}", s.id, s.name));
+        let mut props = vec![val("available", lines.collect::<Vec<_>>().join("\n"))];
+        let missing = self.missing().map(|n| n.name());
+        let missing = missing.collect::<Vec<_>>().join(", ");
+        if self.was_loaded && !self.is_loading && !missing.is_empty() {
+            props.push(val("missing", missing));
+        }
+        flag_if(&mut props, "fetching", self.fetching.is_some());
+        props.extend(self.trouble.as_ref().map(|t| val("trouble", t.as_str())));
+        if props != self.told {
+            self.out
+                .batch(|em| em.upsert("input-methods", "all", &props));
+            self.told = props;
+        }
+    }
+
+    /// Dictionaries that someone needs, but that aren't there
+    fn missing(&self) -> impl Iterator<Item = Needs> {
+        let needs: BTreeSet<Needs> = self.sources.iter().filter_map(|s| s.needs).collect();
+        let words = self.words.clone();
+        needs.into_iter().filter(move |n| !n.is_met(&words))
+    }
+
+    fn seq(&mut self, kind: &'static str) -> u64 {
+        let next = self.seqs.entry(kind).or_default();
+        *next += 1;
+        *next - 1
+    }
+
+    fn person(&mut self, seat: &str) -> &mut Person {
+        if !self.people.contains_key(seat) {
+            self.last_number += 1;
+            self.people
+                .insert(seat.to_owned(), Person::new(self.last_number));
+        }
+        self.people.get_mut(seat).expect("it was just made")
+    }
+
+    /// Someone has just come.
+    fn arrive(&mut self, seat: &str) {
+        let first = self.sources[0];
+        if self.person(seat).source.is_plain() && !first.is_plain() {
+            self.switch(seat, first, false);
+        }
+    }
+
+    fn seat_of(&self, number: u32) -> Option<String> {
+        let mut people = self.people.iter();
+        let found = people.find(|(_, p)| p.number == number);
+        found.map(|(seat, _)| seat.clone())
+    }
+
+    // -- Sources -----------------------------------------------------------------
+
+    fn set(&mut self, key: &str, value: &str) {
+        let is_on = value != "false";
+        match key {
+            "sources" => return self.set_sources(sources::parse(value)),
+            "predictions" => self.options.predicts = is_on,
+            "wide-space" => self.options.has_wide_spaces = is_on,
+            "shift-switches" => self.options.shift_switches = is_on,
+            "wide-punctuation" => self.options.has_wide_punctuation = is_on,
+            "learn" => self.options.learns = is_on,
+            "similar-sounds" => {
+                if std::mem::replace(&mut self.is_fuzzy, is_on) != is_on && self.was_loaded {
+                    self.close_words();
+                    self.load();
+                }
+                return;
+            }
+            _ => return,
+        }
+        for person in self.people.values_mut() {
+            for engine in person.engines.values_mut() {
+                engine.set_options(&self.options);
+            }
+        }
+    }
+
+    fn set_sources(&mut self, new: Vec<&'static Source>) {
+        self.sources = new;
+        let needs_words = self.sources.iter().any(|s| s.needs.is_some());
+        if needs_words && !self.was_loaded && !self.is_loading {
+            self.load();
+        }
+        if !self.has_frame && self.sources.iter().any(|s| !s.is_plain()) {
+            self.has_frame = true;
+            let mut page = Page::new(());
+            draw::frame(&mut page);
+            page.send(&self.out);
+        }
+        self.set_shortcuts();
+        let seats: Vec<String> = self.people.keys().cloned().collect();
+        for seat in seats {
+            let first = self.sources[0];
+            let sources = self.sources.clone();
+            let person = self.person(&seat);
+            person.previous = person.previous.filter(|p| sources.contains(p));
+            let wanted = person.wanted.take().filter(|w| sources.contains(w));
+            let is_there = sources.contains(&person.source);
+            if let Some(source) = wanted {
+                self.switch(&seat, source, false);
+            } else if !is_there {
+                self.switch(&seat, first, false);
+            }
+        }
+    }
+
+    /// Keys for changing between them, if there is something to change
+    fn set_shortcuts(&mut self) {
+        const ALL: [(&str, &str); 4] = [
+            ("last", "Ctrl+Space"),
+            ("next", "Ctrl+Alt+Space"),
+            ("own-letters", "Lang1 HangulMode"),
+            ("our-letters", "Lang2 Eisu"),
+        ];
+        let has_keys = |s: &&Source| s.is_korean() || s.is_japanese();
+        let has_keys = self.sources.iter().any(has_keys);
+        for (id, keys) in ALL {
+            let is_wanted = self.sources.len() > 1 && (has_keys || !id.ends_with("letters"));
+            if is_wanted && self.shortcuts.insert(id) {
+                self.out
+                    .batch(|em| em.upsert("shortcut", id, &[val("keys", keys)]));
+            } else if !is_wanted && self.shortcuts.remove(id) {
+                self.out.batch(|em| em.destroy("shortcut", id));
+            }
+        }
+    }
+
+    /// Have the `ime` that a seat needs, or none.
+    fn update_ime(&mut self, seat: &str) {
+        let person = self.person(seat);
+        let (number, needs_it) = (person.number, !person.source.is_plain());
+        if person.has_ime == needs_it {
+            return;
+        }
+        person.has_ime = needs_it;
+        if !needs_it {
+            // It won't be told about them any more.
+            person.targets.clear();
+        }
+        let id = format!("method-{number}");
+        self.out.batch(|em| match needs_it {
+            true => em.upsert("ime", &id, &[val("seat", seat)]),
+            false => em.destroy("ime", &id),
+        });
+    }
+
+    /// Have someone type with another source from now on.
+    fn switch(&mut self, seat: &str, source: &'static Source, is_shown: bool) {
+        self.commit(seat);
+        let (options, words) = (self.options.clone(), self.words.clone());
+        let person = self.person(seat);
+        if person.source != source {
+            person.previous = Some(person.source);
+            person.source = source;
+        }
+        if !person.engines.contains_key(source.id)
+            && let Some(mut engine) = source.engine()
+        {
+            engine.set_options(&options);
+            engine.set_words(&words);
+            person.engines.insert(source.id, engine);
+        }
+        let target = person.targets.last().cloned();
+        let mut state = vec![val("seat", seat), val("source", source.id)];
+        state.extend(person.previous.map(|p| val("previous", p.id)));
+        let id = format!("person-{}", plain_id(seat));
+        self.out.batch(|em| em.upsert("state", &id, &state));
+        self.update_ime(seat);
+        if is_shown {
+            self.flash(seat, target);
+        }
+    }
+
+    /// Say what is typed with, next to the caret.
+    fn flash(&mut self, seat: &str, target: Option<String>) {
+        let person = self.person(seat);
+        let (mark, name) = person.mark();
+        person.flash = Some(Flash {
+            mark,
+            name,
+            until: Instant::now() + BRIEF,
+        });
+        person.forget_place();
+        if let Some(target) = target {
+            self.ask_context(seat, &target, 0);
+        }
+    }
+
+    /// The one before, or the next one of all
+    fn switch_to_other(&mut self, seat: &str, is_last: bool) {
+        let sources = self.sources.clone();
+        let person = self.person(seat);
+        let at = sources.iter().position(|s| *s == person.source);
+        let next = sources[at.map_or(0, |at| (at + 1) % sources.len())];
+        let last = person.previous.filter(|p| is_last && sources.contains(p));
+        self.switch(seat, last.unwrap_or(next), true);
+    }
+
+    /// The keys on Japanese and Korean keyboards that say what the others type. Returns whether that means anything
+    /// here.
+    fn switch_letters(&mut self, seat: &str, to_ours: bool) -> bool {
+        let sources = self.sources.clone();
+        let now = self.person(seat).source;
+        let find = |f: fn(&Source) -> bool| sources.iter().copied().find(|s| f(s));
+        let plain = find(Source::is_plain);
+        let to = match to_ours {
+            // Next to it is the one for Hanja.
+            true if now.is_korean() => return false,
+            true if now.is_japanese() => plain,
+            true => return false,
+            false if now.is_korean() => {
+                // There is only one key on that keyboard, which goes back, too.
+                let before = self.person(seat).previous.filter(|p| !p.is_korean());
+                before.filter(|p| sources.contains(p)).or(plain)
+            }
+            false if now.is_japanese() => None,
+            false => find(Source::is_japanese).or(find(Source::is_korean)),
+        };
+        if let Some(to) = to {
+            self.switch(seat, to, true);
+        }
+        if self.person(seat).source.is_japanese() {
+            let mode = if to_ours { "latin" } else { "hiragana" };
+            self.set_mode(seat, mode);
+        }
+        to.is_some() || now.is_japanese()
+    }
+
+    fn set_mode(&mut self, seat: &str, mode: &str) {
+        let person = self.person(seat);
+        let Some(engine) = person.engine().filter(|e| e.mode().id != mode) else {
+            return;
+        };
+        let done = engine.set_mode(mode);
+        let target = person.composing.as_ref().map(|(t, _)| t.clone());
+        let target = target.or_else(|| person.targets.last().cloned());
+        if let Some(target) = &target {
+            self.show(seat, target, &done);
+        }
+        self.flash(seat, target);
+    }
+
+    // -- Text --------------------------------------------------------------------
+
+    /// Finish what someone is composing, as it is.
+    fn commit(&mut self, seat: &str) {
+        let person = self.person(seat);
+        let Some((target, _)) = person.composing.clone() else {
+            return;
+        };
+        let done = person.engine().map(|e| e.finish()).unwrap_or_default();
+        self.show(seat, &target, &done);
+    }
+
+    /// Insert what is done, and show what isn't.
+    fn show(&mut self, seat: &str, target: &str, done: &str) {
+        let person = self.person(seat);
+        let needs_words = person.source.needs.is_some();
+        let Some(engine) = person.engine() else {
+            return;
+        };
+        let new = engine.composition();
+        let has_window = engine.choices().is_some() || engine.misses_words();
+        let was_composing = person.composing.is_some();
+        if done.is_empty() && new.is_empty() && !was_composing {
+            return;
+        }
+        if !new.is_empty() {
+            person.flash = None;
+        }
+        // Korean has no window that belongs somewhere.
+        if needs_words && !new.is_empty() {
+            if !was_composing {
+                // Before the text changes, so that it is clear what the answer means.
+                person.forget_place();
+                self.ask_context(seat, target, count(done));
+            } else if !done.is_empty() {
+                // It begins that much later, whether that is known already or not.
+                if let Some(caret) = &mut person.caret {
+                    caret.index = caret.index.map(|i| i + count(done));
+                }
+                let questions = self.questions.values_mut();
+                for question in questions.filter(|q| q.seat == seat) {
+                    question.ahead += count(done);
+                }
+            }
+        }
+        let person = self.person(seat);
+        if new.is_empty() {
+            person.forget_place();
+        } else if has_window {
+            person.measure_at = Some(Instant::now() + SETTLED);
+        }
+        let is_same = done.is_empty()
+            && person
+                .composing
+                .as_ref()
+                .is_some_and(|(_, old)| *old == new);
+        let props = (!is_same && !(new.is_empty() && !done.is_empty())).then(|| {
+            let mut props = vec![
+                val("text", new.text.as_str()),
+                val("cursor", new.cursor.to_string()),
+                val("seat", seat),
+            ];
+            if !new.spans.is_empty() {
+                props.push(val("spans", new.spans()));
+            }
+            props
+        });
+        person.composing = (!new.is_empty()).then(|| (target.to_owned(), new));
+        if done.is_empty() && props.is_none() {
+            return;
+        }
+        self.out.batch(|em| {
+            if !done.is_empty() {
+                em.message("text", target, &[val("text", done), val("seat", seat)])?;
+            }
+            match &props {
+                Some(props) => em.message("compose", target, props),
+                None => Ok(()),
+            }
+        });
+    }
+
+    /// Returns whether it is for us.
+    fn key(&mut self, seat: &str, props: &[Prop]) -> bool {
+        let name = get(props, "key").unwrap_or_default();
+        let Some(target) = get(props, "target") else {
+            return false;
+        };
+        let held = ["mod-ctrl", "mod-alt", "mod-meta"].map(|m| has(props, m));
+        let person = self.person(seat);
+        person.has_only_shift = false;
+        if is_modifier(name) {
+            person.has_only_shift = name == "Shift" && held == [false; 3] && !has(props, "repeat");
+            return false;
+        }
+        let is_elsewhere = person.composing.as_ref().is_some_and(|(t, _)| t != target);
+        if is_elsewhere {
+            self.commit(seat);
+        }
+        self.last_seat = seat.to_owned();
+        let [ctrl, alt, meta] = held;
+        if alt || meta {
+            self.commit(seat);
+            return false;
+        }
+        if let Some(to_ours) = language_key(props).filter(|_| !ctrl)
+            && self.switch_letters(seat, to_ours)
+        {
+            return true;
+        }
+        let key = Key {
+            key: name.to_owned(),
+            code: get(props, "code").unwrap_or_default().to_owned(),
+            shift: has(props, "mod-shift"),
+            ctrl,
+        };
+        let person = self.person(seat);
+        let Some(engine) = person.engine() else {
+            return false;
+        };
+        let mode = engine.mode();
+        let (done, is_ours) = match engine.key(&key) {
+            Some(done) => (done, true),
+            None => (engine.finish(), false),
+        };
+        let has_changed = engine.mode() != mode;
+        self.show(seat, target, &done);
+        if has_changed {
+            self.flash(seat, Some(target.to_owned()));
+        }
+        is_ours
+    }
+
+    fn release(&mut self, seat: &str, props: &[Prop]) {
+        let person = self.person(seat);
+        let is_alone = std::mem::take(&mut person.has_only_shift);
+        let target = get(props, "target");
+        let (true, Some("Shift"), Some(target)) = (is_alone, get(props, "key"), target) else {
+            return;
+        };
+        let Some(engine) = person.engine() else {
+            return;
+        };
+        let mode = engine.mode();
+        let done = engine.tap_shift();
+        let has_changed = engine.mode() != mode;
+        self.show(seat, target, &done);
+        if has_changed {
+            self.flash(seat, Some(target.to_owned()));
+        }
+    }
+
+    fn focus(&mut self, seat: &str, target: &str) {
+        let person = self.person(seat);
+        person.targets.retain(|t| t != target);
+        person.targets.push(target.to_owned());
+        // Something in front of the last one has it now.
+        if person.composing.as_ref().is_some_and(|(t, _)| t != target) {
+            self.commit(seat);
+        }
+        self.last_seat = seat.to_owned();
+        if self.person(seat).flash.is_some() {
+            self.ask_context(seat, target, 0);
+        }
+    }
+
+    fn blur(&mut self, seat: &str, target: &str) {
+        let person = self.person(seat);
+        person.targets.retain(|t| t != target);
+        person.has_only_shift = false;
+        if person
+            .composing
+            .take_if(|(t, _)| t.as_str() == target)
+            .is_some()
+        {
+            // The compositor has inserted it.
+            if let Some(engine) = person.engine() {
+                engine.clear();
+            }
+            person.forget_place();
+        }
+    }
+
+    // -- Where it is -------------------------------------------------------------
+
+    fn ask(&mut self, kind: &'static str, object: &str, props: &[Prop], question: Question) {
+        let seq = self.seq(kind);
+        self.questions.insert((kind, seq), question);
+        self.out.batch(|em| em.request(kind, seq, object, props));
+    }
+
+    fn ask_context(&mut self, seat: &str, target: &str, ahead: usize) {
+        let question = Question {
+            seat: seat.to_owned(),
+            target: target.to_owned(),
+            ahead,
+        };
+        self.ask("text-context", target, &[val("seat", seat)], question);
+    }
+
+    fn measure(&mut self, seat: &str) {
+        let person = self.person(seat);
+        person.measure_at = None;
+        let offset = person.offset();
+        let Some(caret) = &person.caret else {
+            return;
+        };
+        let (object, target) = (caret.object.clone(), caret.target.clone());
+        let index = caret.index.map(|i| val("index", (i + offset).to_string()));
+        let question = Question {
+            seat: seat.to_owned(),
+            target,
+            ahead: 0,
+        };
+        self.ask("measure", &object, index.as_slice(), question);
+    }
+
+    fn answer(&mut self, kind: &'static str, seq: u64, props: &[Prop]) {
+        let Some(question) = self.questions.remove(&(kind, seq)) else {
+            return;
+        };
+        let screen = self.screen;
+        let Some(person) = self.people.get_mut(&question.seat) else {
+            return;
+        };
+        let is_there = match &person.composing {
+            Some((target, _)) => *target == question.target,
+            None => person.flash.is_some(),
+        };
+        if !is_there {
+            return;
+        }
+        if kind == "text-context" {
+            // Only where it is. The text itself is nobody's business.
+            let object = get(props, "caret").filter(|_| !has(props, "error"));
+            let index = get(props, "caret-index").and_then(|i| i.parse::<usize>().ok());
+            person.caret = Some(Caret {
+                object: object.unwrap_or(&question.target).to_owned(),
+                index: index
+                    .filter(|_| object.is_some())
+                    .map(|i| i + question.ahead),
+                target: question.target,
+            });
+            return self.measure(&question.seat);
+        }
+        let side = |name| number(props, name);
+        let rect = (|| {
+            Some(Rect {
+                x: side("x")?,
+                y: side("y")?,
+                w: side("width").unwrap_or(0.0),
+                h: side("height").unwrap_or(0.0),
+            })
+        })();
+        let is_whole = person.caret.as_ref().is_none_or(|c| c.object == c.target);
+        person.rect = Some(match rect {
+            Some(rect) if is_whole => rect.last_line(),
+            Some(rect) => rect,
+            None => Rect::bottom_of(screen),
+        });
+    }
+
+    // -- Dictionaries ------------------------------------------------------------
+
+    /// The dictionaries that there are
+    pub fn loaded(&mut self, words: Words) {
+        self.words = words;
+        (self.is_loading, self.was_loaded) = (false, true);
+        for person in self.people.values_mut() {
+            for engine in person.engines.values_mut() {
+                engine.set_words(&self.words);
+            }
+        }
+        let seats: Vec<String> = self.people.keys().cloned().collect();
+        for seat in seats {
+            // It can say now what is meant.
+            let target = self.people[&seat]
+                .composing
+                .as_ref()
+                .map(|(t, _)| t.clone());
+            if let Some(target) = target {
+                self.show(&seat, &target, "");
+            }
+        }
+        self.tell();
+    }
+
+    fn task(&self, progress: &Progress) -> Vec<Prop> {
+        let names: Vec<_> = self.missing().map(Needs::name).collect();
+        let mut props = vec![
+            val("title", "Dictionaries"),
+            val("status", names.join(", ")),
+            val("app-id", "byo-input"),
+            val("icon", "sf:arrow.down.circle fd:folder-download"),
+            val("can", "cancel"),
+        ];
+        if progress.total > 0 {
+            props.extend([
+                val("done", progress.done.to_string()),
+                val("total", progress.total.to_string()),
+                val("unit", "bytes"),
+            ]);
+        }
+        props
+    }
+
+    fn fetch(&mut self) {
+        if self.fetching.is_some() || self.missing().next().is_none() {
+            return;
+        }
+        self.trouble = None;
+        self.show_progress(Progress::default());
+        self.work.fetch();
+    }
+
+    /// The download is so far.
+    pub fn fetched(&mut self, progress: Progress) {
+        // It can have been cancelled in the meantime.
+        if self.fetching.is_some() {
+            self.show_progress(progress);
+        }
+    }
+
+    fn show_progress(&mut self, progress: Progress) {
+        let props = self.task(&progress);
+        let is_new = self.fetching.is_none();
+        self.fetching = Some(progress);
+        self.out.batch(|em| match is_new {
+            true => em.upsert("task", "fetching", &props),
+            false => em.patch("task", "fetching", &props),
+        });
+        self.tell();
+    }
+
+    /// The download has ended, and may have failed.
+    pub fn fetch_ended(&mut self, result: Result<(), String>) {
+        if self.fetching.take().is_none() {
+            return;
+        }
+        match result {
+            Ok(()) => {
+                self.out.batch(|em| em.destroy("task", "fetching"));
+                self.load();
+            }
+            Err(trouble) => {
+                let state = [
+                    val("state", "failed"),
+                    val("status", trouble.as_str()),
+                    Prop::remove("can"),
+                ];
+                self.out.batch(|em| em.patch("task", "fetching", &state));
+                self.trouble = Some(trouble);
+            }
+        }
+        self.tell();
+    }
+
+    fn stop_fetching(&mut self) {
+        self.work.stop_fetching();
+        self.fetching = None;
+        self.out.batch(|em| em.destroy("task", "fetching"));
+        self.tell();
+    }
+
+    fn load(&mut self) {
+        self.is_loading = true;
+        self.work.load(self.is_fuzzy);
+    }
+
+    /// They write what they have learned when nobody has them any more.
+    fn close_words(&mut self) {
+        self.words = Words::default();
+        for person in self.people.values_mut() {
+            for engine in person.engines.values_mut() {
+                engine.set_words(&self.words);
+            }
+        }
+    }
+
+    fn forget(&mut self) {
+        self.close_words();
+        self.work.forget();
+        self.load();
+    }
+
+    // -- What people do ----------------------------------------------------------
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let own = get(props, "seat").map(str::to_owned);
+        if let Some(n) = id.strip_prefix("method-").and_then(|n| n.parse().ok()) {
+            let Some(seat) = self.seat_of(n) else {
+                return false;
+            };
+            let target = get(props, "target").unwrap_or_default();
+            match kind {
+                "keydown" => return self.key(&seat, props),
+                "keyup" => self.release(&seat, props),
+                "focus" => self.focus(&seat, target),
+                "blur" => self.blur(&seat, target),
+                _ => {}
+            }
+            return false;
+        }
+        if let Some((n, index)) = draw::parse_id(id) {
+            if let Some(seat) = self.seat_of(n) {
+                self.window_event(kind, &seat, index, props);
+            }
+            return true;
+        }
+        // Without one, it is whoever was the last.
+        let seat = own.unwrap_or_else(|| self.last_seat.clone());
+        match (kind, id) {
+            ("resize", "screen") => {
+                let side = |name| number(props, name).unwrap_or(0.0);
+                self.screen = (side("width"), side("height"));
+            }
+            ("change", id) => {
+                if let Some(key) = id.strip_prefix("set-") {
+                    self.set(key, get(props, "value").unwrap_or_default());
+                    self.tell();
+                }
+            }
+            ("cancel", "fetching") => self.stop_fetching(),
+            ("close", "fetching") => self.out.batch(|em| em.destroy("task", "fetching")),
+            ("open-menu", "source") => {
+                if !seat.is_empty() {
+                    self.last_seat.clone_from(&seat);
+                    self.open_menu(&seat);
+                }
+            }
+            ("close-menu", "source") => {
+                if std::mem::take(&mut self.has_menu) {
+                    self.out.batch(|em| em.destroy("menu", "menu"));
+                }
+            }
+            ("activate", id) if !seat.is_empty() => {
+                self.last_seat.clone_from(&seat);
+                match id {
+                    "last" => self.switch_to_other(&seat, true),
+                    "next" => self.switch_to_other(&seat, false),
+                    "own-letters" | "our-letters" => {
+                        self.switch_letters(&seat, id == "our-letters");
+                    }
+                    "menu-fetch" => self.fetch(),
+                    _ => {
+                        if let Some(source) = id.strip_prefix("use-").and_then(sources::find) {
+                            self.switch(&seat, source, true);
+                        } else if let Some(mode) = id.strip_prefix("mode-") {
+                            self.set_mode(&seat, mode);
+                        }
+                    }
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Something happened to the window at the caret.
+    fn window_event(&mut self, kind: &str, seat: &str, index: Option<usize>, props: &[Prop]) {
+        let person = self.person(seat);
+        match (kind, index) {
+            ("resize", None) => {
+                let side = |name| number(props, name).unwrap_or(0.0);
+                person.size = Some((side("width"), side("height")));
+            }
+            ("press", None) => self.fetch(),
+            ("click", Some(index)) => {
+                let target = person.composing.as_ref().map(|(t, _)| t.clone());
+                if let (Some(target), Some(engine)) = (target, person.engine()) {
+                    let done = engine.choose(index);
+                    self.show(seat, &target, &done);
+                }
+            }
+            ("scroll", None) => {
+                person.scrolled += number(props, "delta-y").unwrap_or(0.0);
+                let target = person.composing.as_ref().map(|(t, _)| t.clone());
+                if person.scrolled.abs() >= STEP
+                    && let Some(target) = target
+                {
+                    // What is below comes with a negative one.
+                    let forwards = std::mem::take(&mut person.scrolled) < 0.0;
+                    if let Some(engine) = person.engine() {
+                        engine.turn(forwards);
+                    }
+                    self.show(seat, &target, "");
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn open_menu(&mut self, seat: &str) {
+        let sources = self.sources.clone();
+        let is_missing = self.missing().next().is_some() && self.was_loaded && !self.is_loading;
+        let is_fetching = self.fetching.is_some();
+        let person = self.person(seat);
+        let chosen = person.source;
+        let modes = person.engine().map(|e| (e.modes(), e.mode()));
+        let mut page = Page::new(());
+        page.patch_with("tray-item", "source", |page| {
+            page.put_with("menu", "menu", &[], |page| {
+                let mut item = |id: &str, label: &str, is_on: bool| {
+                    let mut props = vec![val("label", label), val("type", "radio")];
+                    flag_if(&mut props, "checked", is_on);
+                    page.put("menu-item", id, &props);
+                };
+                for source in &sources {
+                    item(
+                        &format!("use-{}", source.id),
+                        source.name,
+                        *source == chosen,
+                    );
+                }
+                let line = [val("type", "separator")];
+                if let Some((modes, mode)) = modes.filter(|(modes, _)| modes.len() > 1) {
+                    page.put("menu-item", "line-modes", &line);
+                    for one in modes {
+                        let label = format!("{}  {}", one.mark, one.name);
+                        let mut props = vec![val("label", label), val("type", "radio")];
+                        flag_if(&mut props, "checked", one == mode);
+                        page.put("menu-item", &format!("mode-{}", one.id), &props);
+                    }
+                }
+                if is_missing {
+                    page.put("menu-item", "line-fetch", &line);
+                    let mut props = vec![val("label", "Download dictionaries")];
+                    flag_if(&mut props, "disabled", is_fetching);
+                    page.put("menu-item", "menu-fetch", &props);
+                }
+            });
+        });
+        page.send(&self.out);
+        self.has_menu = true;
+    }
+
+    pub fn update(&mut self, commands: Vec<Command>) {
+        for command in commands {
+            match command {
+                Command::Event {
+                    kind,
+                    seq,
+                    id,
+                    props,
+                } => {
+                    let kind = kind.as_str();
+                    let id = id.rsplit(':').next().unwrap_or(&id);
+                    let handled = [val("handled", self.event(kind, id, &props).to_string())];
+                    self.out.batch(|em| em.ack(kind, seq, &handled));
+                }
+                Command::Response {
+                    kind, seq, props, ..
+                } => match kind.as_str() {
+                    "text-context" => self.answer("text-context", seq, &props),
+                    "measure" => self.answer("measure", seq, &props),
+                    _ => {}
+                },
+                Command::Message { kind, .. } => match kind.as_str() {
+                    "fetch" => self.fetch(),
+                    "forget" => self.forget(),
+                    _ => {}
+                },
+                Command::Request { kind, seq, .. } => {
+                    let error = [val("error", "unhandled")];
+                    self.out.batch(|em| em.response(kind.as_str(), seq, &error));
+                }
+                Command::Upsert { kind, id, .. } if kind == "seat" => self.arrive(&id),
+                Command::Destroy { kind, id } if kind == "seat" => self.leave(&id),
+                // From before we were started again
+                Command::Upsert { kind, props, .. } if kind == "state" => {
+                    let source = |name| get(&props, name).and_then(sources::find);
+                    if let Some(seat) = get(&props, "seat") {
+                        let person = self.person(seat);
+                        person.wanted = source("source");
+                        person.previous = source("previous");
+                    }
+                }
+                _ => {}
+            }
+        }
+    }
+
+    /// Someone isn't there any more.
+    fn leave(&mut self, seat: &str) {
+        let Some(person) = self.people.remove(seat) else {
+            return;
+        };
+        let id = format!("person-{}", plain_id(seat));
+        self.out.batch(|em| {
+            if person.has_ime {
+                em.destroy("ime", &format!("method-{}", person.number))?;
+            }
+            em.destroy("state", &id)
+        });
+        if self.last_seat == seat {
+            self.last_seat.clear();
+        }
+    }
+
+    // -- Showing it --------------------------------------------------------------
+
+    /// What is at the caret of someone, if anything is
+    fn content(&self, person: &Person) -> Option<Content> {
+        if let Some(flash) = &person.flash {
+            return Some(Content::Source(flash.mark, flash.name));
+        }
+        let engine = person.engines.get(person.source.id)?;
+        person.composing.as_ref()?;
+        if let Some(choices) = engine.choices() {
+            return Some(Content::Choices(choices));
+        }
+        let needs = person.source.needs?;
+        if !engine.misses_words() || needs.is_met(&self.words) || self.is_loading {
+            return None;
+        }
+        let name = needs.name();
+        Some(match (&self.fetching, &self.trouble) {
+            (Some(Progress { done, total }), _) if *total > 0 => {
+                let percent = (done * 100 / total).min(100);
+                let what = format!("The {name} dictionary is being downloaded: {percent} %");
+                Content::Notice(what, false)
+            }
+            (Some(_), _) => {
+                let what = format!("The {name} dictionary is being downloaded");
+                Content::Notice(what, false)
+            }
+            (None, Some(trouble)) => Content::Notice(format!("That didn’t work: {trouble}"), true),
+            (None, None) => {
+                let what = format!("There is no {name} dictionary on this computer yet");
+                Content::Notice(what, true)
+            }
+        })
+    }
+
+    pub fn draw(&mut self) {
+        self.draw_tray();
+        if !self.has_frame {
+            return;
+        }
+        let screen = self.screen;
+        let contents = self.people.iter().filter_map(|(seat, person)| {
+            // It would only jump from somewhere else.
+            person.rect?;
+            Some((seat.clone(), self.content(person)?))
+        });
+        let mut contents: HashMap<String, Content> = contents.collect();
+        let mut windows = Vec::new();
+        for (seat, person) in &mut self.people {
+            let (Some(content), Some(rect)) = (contents.remove(seat), person.rect) else {
+                (person.size, person.is_above) = (None, false);
+                continue;
+            };
+            let at = person.size.map(|size| {
+                let (x, y, is_above) = at_caret(rect, size, screen, person.is_above);
+                person.is_above = is_above;
+                (x, y)
+            });
+            windows.push(draw::window(&Shown {
+                number: person.number,
+                content,
+                lang: person.source.lang,
+                at,
+            }));
+        }
+        let mut page = Page::new(());
+        self.drawn.update("all", windows, &mut page);
+        page.send(&self.out);
+    }
+
+    /// What the panel shows, which is nothing if there is nothing to choose from
+    fn draw_tray(&mut self) {
+        let person = self.people.get(&self.last_seat);
+        let person = person.or_else(|| self.people.values().next());
+        let person = person.filter(|_| self.sources.len() > 1);
+        let new = person.map(|person| {
+            let (mark, name) = person.mark();
+            vec![
+                val("app-id", "byo-input"),
+                // The panel shows the first character.
+                val("title", format!("{mark} {name}")),
+                val("tooltip", name),
+                val("status", "active"),
+                flag("has-menu"),
+                flag("menu-only"),
+            ]
+        });
+        if new == self.tray {
+            return;
+        }
+        self.out.batch(|em| match (&new, &self.tray) {
+            (Some(props), None) => em.upsert("tray-item", "source", props),
+            (Some(props), Some(_)) => em.patch("tray-item", "source", props),
+            (None, _) => em.destroy("tray-item", "source"),
+        });
+        if new.is_none() {
+            self.has_menu = false;
+        }
+        self.tray = new;
+    }
+
+    // -- Time --------------------------------------------------------------------
+
+    /// When there is something to do again
+    pub fn next(&self) -> Option<Instant> {
+        let people = self.people.values();
+        let times = people.flat_map(|p| [p.measure_at, p.flash.as_ref().map(|f| f.until)]);
+        times.flatten().min()
+    }
+
+    pub fn wait(&mut self, now: Instant) {
+        let seats: Vec<String> = self.people.keys().cloned().collect();
+        for seat in seats {
+            let person = self.person(&seat);
+            if person.flash.take_if(|f| f.until <= now).is_some() && person.composing.is_none() {
+                person.forget_place();
+            }
+            if person.measure_at.is_some_and(|at| at <= now) {
+                self.measure(&seat);
+            }
+        }
+    }
+}
