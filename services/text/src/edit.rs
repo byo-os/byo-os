@@ -147,6 +147,8 @@ pub struct Editor {
     next_id: u64,
     /// It can have styles.
     pub is_rich: bool,
+    /// One can only select and copy.
+    pub is_read_only: bool,
     runs: Runs,
     /// How what each seat types will look, and where, if that isn't as what is before it
     pending: BTreeMap<String, (usize, Look)>,
@@ -412,7 +414,7 @@ impl Editor {
 
     /// Change how what is selected looks, or else what is typed next.
     fn restyle(&mut self, seat: &str, change: impl Fn(&mut Look)) {
-        if !self.is_rich {
+        if !self.is_rich || self.is_read_only {
             return;
         }
         let range = self.seat(seat).range();
@@ -487,7 +489,7 @@ impl Editor {
     /// `at` is somewhere in the paragraph.
     pub fn change_block(&mut self, seat: &str, at: usize, block: Block) {
         let old = self.block(at);
-        if old == block || !self.is_rich {
+        if old == block || !self.is_rich || self.is_read_only {
             return;
         }
         self.runs.set_block(self.paragraph(at).end, block);
@@ -697,7 +699,7 @@ impl Editor {
     }
 
     fn edit_alone(&mut self, seat: &str, range: Range<usize>, inserted: &str, runs: &[Run]) {
-        if range.is_empty() && inserted.is_empty() {
+        if range.is_empty() && inserted.is_empty() || self.is_read_only {
             return;
         }
         let removed = self.text[range.clone()].to_owned();

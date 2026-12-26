@@ -182,6 +182,25 @@ fn context_for_input_methods() {
 }
 
 #[test]
+fn some_can_only_be_read() {
+    let mut t = Test::new("default-value=abc read-only events=input,change");
+    for (kind, props) in [
+        ("textinput", "text=d"),
+        ("keydown", "key=Backspace"),
+        ("composition", "text=e"),
+    ] {
+        let out = t.event(kind, props);
+        assert!(!out.contains("!input"), "{out}");
+        assert!(
+            !out.contains("content=ab") || out.contains("content=abc"),
+            "{out}"
+        );
+    }
+    let out = t.send(".select app:f from=0 to=2 seat=c:s");
+    has(&out, "marks=\"0-2 bg-selected");
+}
+
+#[test]
 fn everyone_has_a_caret() {
     let mut t = Test::new("default-value=abc");
     t.send(&format!("!focus 1 {ROOT} seat=d:s"));

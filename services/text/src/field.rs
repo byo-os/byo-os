@@ -241,6 +241,7 @@ impl Field {
         self.editor.is_multiline = flag(props, "multiline");
         self.events = EventSubscriptionSet::parse(prop(props, "events").unwrap_or("input, change"));
         self.editor.is_rich = is_rich(props);
+        self.editor.is_read_only = flag(props, "read-only");
         let of = |name| prop(props, name).unwrap_or_default();
         let (spans, paragraphs) = (of("spans"), of("paragraphs"));
         // The same as [`Editor::snapshot`]

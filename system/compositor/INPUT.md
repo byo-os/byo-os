@@ -231,6 +231,7 @@ history in it.
 | `multiline`     | It can have several lines                                                           |
 | `rows`          | How many of them can be seen, 4 if it doesn't say                                   |
 | `grow`          | It gets higher with what is in it. `rows` is the least, and `class="max-h-40"` the most |
+| `read-only`     | One can only select and copy what is in it                                          |
 | `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |

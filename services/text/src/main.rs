@@ -594,7 +594,8 @@ impl Daemon {
                 let text = prop(props, "text").unwrap_or_default().to_owned();
                 let spans = parse_spans(prop(props, "spans").unwrap_or_default());
                 let cursor = number(props, "cursor").unwrap_or(usize::MAX);
-                field.editor.seat(seat).composition = (!text.is_empty()).then(|| Composition {
+                let is_shown = !text.is_empty() && !field.editor.is_read_only;
+                field.editor.seat(seat).composition = is_shown.then(|| Composition {
                     cursor: cursor.min(text.chars().count()),
                     spans,
                     text,
