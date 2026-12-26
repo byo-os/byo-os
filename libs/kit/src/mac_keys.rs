@@ -1,11 +1,11 @@
-//! Keys as on a Mac, for apps that only know those of others: Command does what Control does
-//! there. Apps for BYO/OS know both, and don't need this.
+//! Keys as on a Mac, for what only knows those of others, such as apps for Wayland and websites:
+//! Command does what Control does there. Apps for BYO/OS know both, and don't need this.
 //!
 //! Control stays what it is, so nobody has to forget what they are used to.
 
 use byo::Prop;
 
-use crate::out::{flag, prop};
+use crate::props::{get as prop, has as flag};
 
 /// Terminals need Control for what runs in them, and have their own keys with Shift, too.
 const TERMINALS: [&str; 22] = [

@@ -32,10 +32,10 @@ use smithay::xwayland::X11Surface;
 use crate::content::Content;
 use crate::drag::Drag;
 use crate::keys::{Meanings, keycode, symbol};
-use crate::mac_keys;
 use crate::out::{flag, number, prop};
 use crate::root::{FAR, Role};
 use crate::state::{State, local, now};
+use byo_kit::mac_keys;
 
 /// How often a key repeats in a second.
 const REPEAT_RATE: i32 = 30;

@@ -23,7 +23,6 @@ mod input_method;
 mod keys;
 mod layer;
 mod lock;
-mod mac_keys;
 mod menus;
 mod out;
 mod relay;

@@ -9,6 +9,7 @@ pub mod folders;
 pub mod icons;
 pub mod input;
 pub mod keys;
+pub mod mac_keys;
 pub mod objects;
 pub mod out;
 pub mod page;
