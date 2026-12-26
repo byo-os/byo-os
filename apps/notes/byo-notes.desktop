@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Notes
+GenericName=Notes
+Comment=Write something down, and find it again
+Keywords=note;text;write;list;markdown;memo;
+Icon=accessories-text-editor
+Exec=byo-notes %F
+Categories=Office;Utility;
+MimeType=text/markdown;
+StartupWMClass=org.byo.Notes
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
