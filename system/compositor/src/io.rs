@@ -391,7 +391,7 @@ pub fn setup_io(
             #handle view?text-hit,text?text-hit
             #handle view?focus,view?blur,view?text,view?compose
             #handle layer?focus,layer?blur,layer?text,layer?compose
-            #handle tty?select,tty?extend,tty?scroll,tty?selection
+            #handle tty?select,tty?extend,tty?scroll,tty?selection,tty?write
             #handle seat?idle,seat?active
             #handle keyboard?keydown,keyboard?keyup
             #tap view!scroll

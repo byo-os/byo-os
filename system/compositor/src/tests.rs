@@ -2280,4 +2280,74 @@ fn interactive_ttys() {
     assert_eq!(offset(&app), 7);
     send(&mut app, ".scroll y to=bottom");
     assert_eq!(offset(&app), 0);
+
+    // What programs write is never a command, even if it looks like one.
+    use base64::Engine;
+    let evil = "\x1bcA\x1b_B-view p +view q\x1b\\\x1b_Ga=d\x1b\\BC";
+    let data = base64::engine::general_purpose::STANDARD.encode(evil);
+    send(&mut app, &format!("?write 0 y data={data:?}"));
+    assert!(find(&app, "p").is_some() && find(&app, "q").is_none());
+    send(&mut app, ".select y by=all");
+    let all = text(&app).unwrap();
+    assert!(all.trim_end() == "ABC", "{all:?}");
+    send(
+        &mut app,
+        "?write 1 y data=\"%\" ?write 2 p data=\"\" ?write 3 none",
+    );
+}
+
+/// Corners with the center of those of the closest rounded thing around them
+#[test]
+fn concentric_corners() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view card class='absolute w-[200px] h-[200px] rounded-2xl border p-2 flex flex-col' {
+           +view plain class='w-full flex flex-col' {
+             +view a class='w-full h-10 shrink-0 rounded-concentric' {
+               +view inner class='absolute left-1 top-1 w-5 h-5 rounded-concentric-sm'
+             }
+             +view b class='w-full h-10 shrink-0 rounded-concentric'
+             +view c class='absolute left-[60px] top-[60px] w-10 h-10 rounded-concentric-md'
+             +layer d class='absolute left-0 top-0 w-10 h-10 rounded-tl-concentric rounded-br'
+           }
+         }",
+    );
+    let radii = |app: &App, id: &str| {
+        let r = get::<ComputedNode>(app, id).border_radius;
+        [r.top_left, r.top_right, r.bottom_right, r.bottom_left].map(|r| r.x)
+    };
+    // The border and the padding take 9 of 16.
+    assert_eq!(radii(&app, "a"), [7.0; 4]);
+    assert_eq!(radii(&app, "b"), [7.0; 4]);
+    assert_eq!(radii(&app, "inner"), [3.0, 3.0, 2.0, 3.0]);
+    assert_eq!(radii(&app, "c"), [6.0; 4]);
+    assert_eq!(radii(&app, "d"), [7.0, 0.0, 4.0, 0.0]);
+    // It follows what is around it, also when that gets less round.
+    send(
+        &mut app,
+        "@view card class='absolute w-[200px] h-[200px] rounded-xl p-2'",
+    );
+    assert_eq!(radii(&app, "a"), [4.0; 4]);
+    send(
+        &mut app,
+        "@view b class='w-full h-10 rounded-lg' @view a class='h-10 w-full' border-radius='concentric(5) 1 1 0'",
+    );
+    assert_eq!(radii(&app, "b"), [8.0; 4]);
+    assert_eq!(radii(&app, "a"), [5.0, 1.0, 1.0, 0.0]);
+
+    // Scrolling doesn't bring anything closer to the corners.
+    send(
+        &mut app,
+        "+view list class='absolute w-[100px] h-[100px] rounded-2xl p-1 overflow-y-scroll' scroll-y=30 {
+           +view content class='w-full shrink-0 flex flex-col' {
+             +view one class='w-full h-10 shrink-0 rounded-concentric'
+             +view two class='w-full h-10 shrink-0 rounded-concentric'
+             +view three class='w-full h-10 shrink-0 rounded-concentric'
+           }
+         }",
+    );
+    for id in ["one", "two", "three"] {
+        assert_eq!(radii(&app, id), [12.0; 4], "{id}");
+    }
 }

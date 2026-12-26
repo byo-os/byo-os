@@ -247,6 +247,23 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 });
             }
 
+            byo::Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } if kind.as_str() == "write" => {
+                let data = props.iter().find_map(|p| match p {
+                    byo::Prop::Value { key, value } if *key == "data" => Some(value.to_string()),
+                    _ => None,
+                });
+                world.write_message(crate::terminal::WriteRequest {
+                    target: targets.first().map(ToString::to_string).unwrap_or_default(),
+                    seq: *seq,
+                    data: data.unwrap_or_default(),
+                });
+            }
+
             // Tap copies of scroll events — apply scroll position from
             // another compositor to keep multi-compositor scroll in sync.
             byo::Command::Event {

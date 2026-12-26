@@ -32,6 +32,7 @@ impl Plugin for TerminalPlugin {
         );
         app.add_message::<TtyMessage>()
             .add_message::<SelectionRequest>()
+            .add_message::<WriteRequest>()
             .add_systems(PreUpdate, handle_messages.after(after.0).after(after.1));
     }
 }
@@ -177,13 +178,39 @@ pub struct SelectionRequest {
     pub seq: u64,
 }
 
+/// `?write`: what a program has written to the terminal. It only gets to the emulator, never to
+/// where commands of the protocol come from, as anyone can have written it.
+#[derive(Message, Debug)]
+pub struct WriteRequest {
+    pub target: String,
+    pub seq: u64,
+    /// In base64
+    pub data: String,
+}
+
 pub fn handle_messages(
+    mut writes: MessageReader<WriteRequest>,
     mut messages: MessageReader<TtyMessage>,
     mut requests: MessageReader<SelectionRequest>,
     mut ttys: Query<&mut TtyState>,
     id_map: Res<IdMap>,
     emitter: Res<crate::io::StdoutEmitter>,
 ) {
+    for request in writes.read() {
+        let tty = id_map.get_entity(&request.target);
+        let data = base64::engine::general_purpose::STANDARD.decode(&request.data);
+        let error = match (tty.and_then(|e| ttys.get_mut(e).ok()), data) {
+            (None, _) => Some("not-found"),
+            (_, Err(_)) => Some("invalid"),
+            (Some(mut state), Ok(data)) => {
+                state.feed(&data);
+                None
+            }
+        };
+        // Whoever writes a lot waits for this, so that we can keep up.
+        let error: Vec<Prop> = error.map(|e| Prop::val("error", e)).into_iter().collect();
+        emitter.frame(|em| em.response("write", request.seq, &error));
+    }
     for message in messages.read() {
         let tty = id_map.get_entity(&message.target);
         if let Some(mut state) = tty.and_then(|e| ttys.get_mut(e).ok()) {
