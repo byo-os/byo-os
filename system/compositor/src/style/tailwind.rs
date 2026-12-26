@@ -1032,6 +1032,11 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         props.ripple = percent.map(|p| p / 100.0).or(props.ripple);
         return;
     }
+    if let Some(rest) = class.strip_prefix("emerge-") {
+        let percent = rest.parse::<f32>().ok().filter(|p| p.is_finite());
+        props.emerge = percent.map(|p| p / 100.0).or(props.emerge);
+        return;
+    }
     if let Some(rest) = class.strip_prefix("bevel-") {
         props.bevel = arbitrary_or(rest, |v| v.parse().ok());
         return;
@@ -3166,6 +3171,7 @@ mod tests {
         assert_eq!(props_from("film-60").film, Some(0.6));
         assert_eq!(props_from("ripple").ripple, Some(1.0));
         assert_eq!(props_from("ripple-50").ripple, Some(0.5));
+        assert_eq!(props_from("emerge-0").emerge, Some(0.0));
         assert_eq!(props_from("chrome:relief-2").relief, None);
         let mut props = ViewProps::default();
         props.safe.is_chrome = true;

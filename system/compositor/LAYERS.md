@@ -32,6 +32,7 @@ has one is drawn like a nested layer.
 | `backdrop-saturate` | `backdrop-saturate-150` | 1 leaves colors as they are |
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |
+| `emerge` | `emerge-0` | how much of it has come out of a slot at its top, bent like paper: 0 to 1 |
 | `drop-shadow` | | a shadow of what is drawn, whatever its shape: `0 10px 20px rgba(0,0,0,0.5)` |
 | `outline` | | with a `drop-shadow`, lines that follow the same shape |
 
@@ -49,7 +50,7 @@ long that takes is up to its `transition`:
   exit="-translate-y-full opacity-0"
 ```
 
-- `opacity`, `translate-*`, `scale-*`, `rotate`, `w-*`, `h-*`, `max-w-*`, `max-h-*` and the background color can be in
+- `emerge-*`, `opacity`, `translate-*`, `scale-*`, `rotate`, `w-*`, `h-*`, `max-w-*`, `max-h-*` and the background color can be in
   them.
 - What was destroyed is only drawn from then on, for 2 seconds at most. It gets no events, and its ID can be used
   for something else at once. It still takes space in the layout, unless it is `absolute`.

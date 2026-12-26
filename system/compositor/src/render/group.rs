@@ -97,6 +97,8 @@ pub struct Effects {
     pub film: f32,
     /// How much what is behind it is bent by ripples, up to 1.
     pub ripple: f32,
+    /// How much of it has come out of a slot at its top, up to 1.
+    pub emerge: f32,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
@@ -154,6 +156,7 @@ impl Default for Effects {
             bubble: 0.0,
             film: 1.0,
             ripple: 0.0,
+            emerge: 1.0,
             drop_shadow: None,
             outlines: Outlines::default(),
         }
@@ -176,7 +179,7 @@ impl Effects {
     }
 
     fn needs_group(&self) -> bool {
-        self.opacity < 1.0 || self.has_backdrop() || self.drop_shadow.is_some()
+        self.opacity < 1.0 || self.emerge < 1.0 || self.has_backdrop() || self.drop_shadow.is_some()
     }
 
     /// Where the shadow of something is, with its blurred edge.
@@ -314,6 +317,7 @@ struct GroupParams {
     /// How many pixels of the node a logical one is
     unit: f32,
     is_light: f32,
+    emerge: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -886,6 +890,7 @@ pub fn arrange_groups(
             ripple: effects.ripple.clamp(0.0, 1.0),
             unit: scale,
             is_light: f32::from(u8::from(crate::style::theme::current().is_light)),
+            emerge: effects.emerge.clamp(0.0, 1.0),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

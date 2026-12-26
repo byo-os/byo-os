@@ -719,6 +719,9 @@ impl Window {
                 length("width", self.size.w),
                 length("height", 4.0),
                 Prop::val("box-shadow", "0 1px 5px rgba(0,0,0,0.35)"),
+                Prop::val("transition", "opacity 350ms ease-in-out"),
+                Prop::val("enter", "opacity-0"),
+                Prop::val("exit", "opacity-0"),
             ];
             em.upsert("view", &format!("{}-shade", self.prefix), &shade)
         })
@@ -742,10 +745,9 @@ impl Window {
                 length("left", SHEET_SIDE),
                 length("top", 0.0),
                 Prop::val("pointer-events", "auto"),
-                Prop::val("translate-y", "0%"),
-                Prop::val("transition", "translate-y 250ms ease-in-out"),
-                Prop::val("enter", "-translate-y-full"),
-                Prop::val("exit", "-translate-y-full"),
+                Prop::val("transition", "emerge 350ms ease-in-out"),
+                Prop::val("enter", "emerge-0"),
+                Prop::val("exit", "emerge-0"),
             ]);
         } else {
             root.extend(self.shift.props());

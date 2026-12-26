@@ -30,6 +30,7 @@ struct GroupParams {
     ripple: f32,
     unit: f32,
     is_light: f32,
+    emerge: f32,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -140,10 +141,58 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     return vec4<f32>(color.rgb * tint + image * 0.2 * params.bubble * most * (1.0 - bright) * color.a, color.a);
 }
 
+// Where something is in the group that is seen at a place while it comes out of a slot at its top,
+// and how much it leans there, from 0 to 1. It is bent like paper: it comes from behind, so it is
+// smaller and seen at an angle there, and hangs down flat where it is out already.
+fn emerging(window: vec2<f32>) -> vec3<f32> {
+    let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
+    let at = to_node * window + params.to_node_offset;
+    let height = 2.0 * params.half_size.y;
+    let out = max(params.emerge * height, 0.001);
+    let y = at.y + params.half_size.y;
+    if y < 0.0 {
+        return vec3<f32>(window, -1.0);
+    }
+    let bend = 1.0 - smoothstep(0.0, 1.0, params.emerge);
+    let lean = bend * (1.0 - min(y / out, 1.0));
+    let width = 1.0 - 0.16 * lean * (1.0 - min(y / out, 1.0));
+    let below = out - y;
+    let from_end = below * (1.0 + 0.6 * bend * max(below / out, 0.0));
+    var source = vec2<f32>(at.x / width, params.half_size.y - from_end);
+    // The closer it is to the slot, the closer is its shadow to it.
+    let edge = clamp(source, -params.half_size, params.half_size);
+    source = edge + (source - edge) / mix(0.15, 1.0, smoothstep(0.0, 0.9, params.emerge));
+    let moved = source - at;
+    let size = determinant(to_node);
+    let back = mat2x2<f32>(to_node[1].y, -to_node[0].y, -to_node[1].x, to_node[0].x);
+    return vec3<f32>(window + back * moved / select(size, 1.0, abs(size) < 0.000001), lean);
+}
+
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
     let window = params.quad.xy + in.uv * params.quad.zw;
-    var color = content_at(window);
+    if params.emerge <= 0.0 {
+        return vec4<f32>(0.0);
+    }
+    var color: vec4<f32>;
+    if params.emerge < 1.0 {
+        let origin = emerging(window);
+        if origin.z < 0.0 {
+            return vec4<f32>(0.0);
+        }
+        color = content_at(origin.xy);
+        // It is dark close to the slot, and shines where it is bent towards the lamp.
+        let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
+        let distance = distance_to_edge(to_node * origin.xy + params.to_node_offset);
+        let gloss = exp(-pow((origin.z - 0.42) / 0.13, 2.0)) * smoothstep(0.0, 0.42, origin.z);
+        let light = mix(0.06, 0.3, params.is_light) * gloss * clamp(0.5 - distance, 0.0, 1.0);
+        color = vec4<f32>(color.rgb * (1.0 - 0.6 * origin.z) + light * color.a, color.a);
+        color = vec4<f32>(min(color.rgb, vec3<f32>(color.a)), color.a);
+        let is_shadow = smoothstep(1.0, 2.0, distance);
+        color *= mix(1.0, smoothstep(0.0, 0.8, params.emerge), is_shadow);
+    } else {
+        color = content_at(window);
+    }
     if params.inner.a > 0.0 {
         let line = params.inner.a * color.a * edge(alpha_around(window, params.line_widths.y));
         color = vec4<f32>(mix(color.rgb, params.inner.rgb * color.a, line), color.a);

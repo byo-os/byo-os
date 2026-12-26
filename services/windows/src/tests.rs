@@ -840,7 +840,7 @@ fn sheets_hang_below_the_bar_of_their_window() {
     assert_eq!(t.at("b"), (250.0, 136.0));
     // It slides out of that and back.
     has(&out, "+view app_-b-clip ");
-    has(&out, "enter=-translate-y-full exit=-translate-y-full");
+    has(&out, "enter=emerge-0 exit=emerge-0");
     assert!(!out.contains("app_-b-bar") && !out.contains("app_-b-close"));
     has(&out, "app_-b-content");
     // It moves with its window, whichever of them is dragged.

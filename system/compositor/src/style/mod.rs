@@ -104,6 +104,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         bubble,
         film,
         ripple,
+        emerge,
         translate_x,
         translate_y,
         rotate,
@@ -257,6 +258,7 @@ impl NodeStyleItem<'_, '_> {
                 P::Bubble => self.effects.bubble = *v,
                 P::Film => self.effects.film = *v,
                 P::Ripple => self.effects.ripple = *v,
+                P::Emerge => self.effects.emerge = *v,
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -334,6 +336,7 @@ fn node_values(r: &ViewProps) -> Values {
         (P::Bubble, finite(r.bubble, e.bubble)),
         (P::Film, finite(r.film, e.film)),
         (P::Ripple, finite(r.ripple, e.ripple)),
+        (P::Emerge, finite(r.emerge, e.emerge)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),
@@ -451,6 +454,7 @@ fn with_classes(resolved: &ViewProps, classes: &str) -> ViewProps {
         max_width,
         max_height,
         background_color,
+        emerge,
     );
     r
 }
