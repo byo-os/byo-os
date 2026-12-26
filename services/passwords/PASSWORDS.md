@@ -30,6 +30,9 @@ A file is locked again after 10 minutes in which nobody has used it. `lock-after
 `passwords` of the [settings](../settings/SETTINGS.md) changes that, and with 0, it stays open.
 Then, neither the key nor anything else is in memory any more.
 
+Programs that use D-Bus get those that they have put there themselves, see
+[`DBUS.md`](../dbus/DBUS.md#passwords).
+
 ## Requests
 
 All go to the object `passwords:all`. `vault` is the ID of a file, or the first one if there is

@@ -26,6 +26,7 @@ one of these things, it leaves it to that one.
 | `org.kde.JobViewServerV2`, `com.canonical.Unity.LauncherEntry` | `task` | `src/jobs.rs`  |
 | `org.freedesktop.impl.portal.Settings` | `appearance`, which it observes | `src/settings.rs`  |
 | `org.freedesktop.impl.portal.FileChooser` | `file-dialog` | `src/files.rs`       |
+| `org.freedesktop.secrets`        | requests to `vaults`       | `src/secrets.rs`            |
 
 - Apps ask `xdg-desktop-portal` for the settings, which asks `byo-dbus`, as `byo.portal` and
   `system/boot/byo-portals.conf` say.
@@ -62,6 +63,17 @@ Apps with GTK say what they can do even if they have no menu bar. Others can use
 
 `checked` has `win.sort::name` for an action with several values, which are the `target` of
 `!activate-action`.
+
+## Passwords
+
+Browsers, mail programs, Git and so on keep passwords with the
+[Secret Service](https://specifications.freedesktop.org/secret-service/latest/), such as with
+`secret-tool`. They end up in the first file of [`byo-passwords`](../passwords/PASSWORDS.md), in the group
+`Apps`, and these programs only get to see what is there. Attributes are fields of the entry.
+
+While the file is locked, nobody knows whether it has what a program looks for, so the answer is an item that
+is locked. If the program wants it, `byo-passwords` asks for the password and says which program it is for.
+If another program already has the name, such as `gnome-keyring`, it stays with that.
 
 ## What is missing
 

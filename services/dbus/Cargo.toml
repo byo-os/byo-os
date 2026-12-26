@@ -6,9 +6,17 @@ edition.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
+aes = "0.8"
+base64 = "0.22"
+cbc = { version = "0.1", features = ["alloc"] }
 futures-util = { version = "0.3", default-features = false }
+getrandom = "0.3"
+hkdf = "0.12"
+num-bigint = "0.4"
 serde = "1"
+sha2 = "0.10"
 tokio.workspace = true
 tracing.workspace = true
 tracing-subscriber.workspace = true
 zbus = { version = "6.8", default-features = false, features = ["tokio", "proxy", "service"] }
+zeroize = "1"

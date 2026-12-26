@@ -71,6 +71,8 @@ rules = ["allow set *DISPLAY,XDG_*,ELECTRON_*"]
 [[process]]
 name = "dbus"
 command = "cargo run -p byo-dbus"
+# For apps that keep passwords in it
+profile = "passwords"
 
 # Menus of everything
 [[process]]

@@ -73,6 +73,8 @@ args = ["byo-0", "1"]
 [[process]]
 name = "dbus"
 command = "byo-dbus"
+# For apps that keep passwords in it
+profile = "passwords"
 
 # Menus of everything
 [[process]]

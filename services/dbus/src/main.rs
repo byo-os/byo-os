@@ -9,6 +9,7 @@ mod markup;
 mod menu;
 mod notifications;
 mod players;
+mod secrets;
 mod settings;
 mod tray;
 mod windows;
@@ -28,6 +29,7 @@ use files::Files;
 use jobs::Jobs;
 use notifications::Notifications;
 use players::Players;
+use secrets::Secrets;
 use settings::Settings;
 use tray::Tray;
 use windows::Windows;
@@ -109,6 +111,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     let jobs = Jobs::new(out.clone());
     let windows = Windows::new(out.clone(), connection.clone());
     let files = Files::new(out.clone(), windows.clone());
+    let secrets = Secrets::new(out.clone());
     // Those who show menu bars
     let mut shown_by = Vec::new();
     // First the objects, so that nobody finds a name without them.
@@ -121,6 +124,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     server.at(settings::PATH, files.clone()).await?;
     server.at(windows::PATH, windows.clone()).await?;
     server.at(jobs::PATH, jobs.clone()).await?;
+    secrets::serve(&connection, &secrets).await?;
     for name in [notifications::NAME, tray::NAME, settings::NAME, jobs::NAME] {
         claim(&connection, name).await;
     }
@@ -133,6 +137,7 @@ async fn run(connection: Connection) -> zbus::Result<()> {
     tokio::spawn(jobs.clone().watch(connection.clone()));
     out.batch(|em| {
         em.observe_many(&["appearance", "toolkit-theme", "menu-bar", "window-bus"])?;
+        em.observe_many(&["vaults", "vault"])?;
         em.upsert("app-bus", apps::ID, &[])
     });
 
@@ -194,6 +199,22 @@ async fn run(connection: Connection) -> zbus::Result<()> {
                     out.batch(|em| em.response(kind, seq, &error));
                 }
             },
+            Command::Response { seq, props, .. } => secrets.answer(seq, props),
+            Command::Upsert { kind, id, props } if kind == "vaults" || kind == "vault" => {
+                secrets.change(&kind, &id, Some(&props), false);
+                if kind == "vaults" {
+                    claim(&connection, secrets::NAME).await;
+                }
+            }
+            Command::Patch { kind, id, props } if kind == "vaults" || kind == "vault" => {
+                secrets.change(&kind, &id, Some(&props), true);
+            }
+            Command::Destroy { kind, id } if kind == "vaults" || kind == "vault" => {
+                secrets.change(&kind, &id, None, false);
+                if kind == "vaults" {
+                    let _ = connection.release_name(secrets::NAME).await;
+                }
+            }
             Command::Upsert { kind, id, props } if kind == "appearance" => {
                 settings.change(&connection, &id, Some(&props), false).await;
             }
