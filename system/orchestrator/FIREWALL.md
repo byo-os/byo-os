@@ -70,6 +70,7 @@ claimed their type.
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
+| `calendar`   | Knows what is in calendars, and changes them                                     |
 | `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
 | `compositor` | May do everything                                                                |

@@ -2164,6 +2164,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-agenda"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-apps"
 version = "0.1.0"
 dependencies = [
@@ -2171,6 +2182,18 @@ dependencies = [
  "byo-kit",
  "notify",
  "shlex",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-calendar"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "notify",
  "tracing",
  "tracing-subscriber",
 ]

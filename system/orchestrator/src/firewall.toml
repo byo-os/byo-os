@@ -22,7 +22,7 @@ rules = [
   "allow handle  *.*?*",
   "allow observe *",
   "deny  observe @shown,ime",
-  "deny  observe network,bluetooth-device",
+  "deny  observe network,bluetooth-device,calendar",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
@@ -33,6 +33,8 @@ rules = [
   "deny  ask     system-menu?*",
   # Answers have parts of files.
   "deny  ask     search?*",
+  # Where someone will be, and with whom
+  "deny  ask     calendars,calendar?*",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
@@ -73,6 +75,10 @@ rules = [
   "allow observe @hardware",
   "allow ask     @hardware?*",
 ]
+
+# Shows calendars and changes them
+[profile.calendar]
+rules = ["allow observe calendar", "allow ask calendars,calendar?*"]
 
 # Shows consoles of apps
 [profile.console]

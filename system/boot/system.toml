@@ -96,6 +96,11 @@ profile = "launcher"
 name = "search"
 command = "byo-search"
 
+# What is in calendars. It reminds of that, too.
+[[process]]
+name = "calendar"
+command = "byo-calendar"
+
 # Sound, networks, Bluetooth, the battery and how bright the screen is
 [[process]]
 name = "hardware"
@@ -106,7 +111,7 @@ command = "byo-hardware"
 name = "panel"
 command = "byo-panel"
 rules = ["allow start *", "allow end *"]
-profile = "hardware"
+profile = ["hardware", "calendar"]
 
 # The wallpaper, and the files in the folder Desktop
 [[process]]
@@ -132,3 +137,8 @@ profile = "console"
 [[match]]
 process = "app-byo-preferences*"
 profile = "hardware"
+
+# The app for calendars
+[[match]]
+process = "app-byo-agenda*"
+profile = "calendar"

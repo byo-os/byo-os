@@ -1,6 +1,7 @@
 [workspace]
 resolver = "2"
 members = [
+    "apps/agenda",
     "apps/commands",
     "apps/desktop",
     "apps/explorer",
@@ -17,6 +18,7 @@ members = [
     "system/compositor",
     "system/orchestrator",
     "services/apps",
+    "services/calendar",
     "services/clipboard",
     "services/controls",
     "services/dbus",

@@ -1,0 +1,140 @@
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+
+struct Test(Agenda, Box<dyn Fn() -> String>);
+
+const EVENTS: &str = "count=3 ids=\"a\\nb\\nc\" at=\"\\n20261224T180000\\n\" calendars=\"in-x\\nin-x\\nin-x\" \
+                      titles=\"Trip\\nDinner\\nLate\" places=\"\\nAna\\n\" \
+                      starts=\"2026-12-20\\n2026-12-24T18:00\\n2026-12-24T19:00\" \
+                      ends=\"2026-12-23\\n2026-12-24T21:00\\n2026-12-24T20:00\"";
+
+impl Test {
+    fn new() -> Self {
+        let (out, take) = test_out();
+        let mut agenda = Agenda::new(out, "2026-12-24T10:20".parse().unwrap());
+        agenda.first = Weekday::Monday;
+        agenda.open();
+        let mut test = Self(agenda, Box::new(take));
+        test.send("!resize 0 body width=948 height=700 !resize 1 stage width=700 height=626");
+        let out = test.send(
+            "+calendar c:in-x label=Home color=\"#112233\" order=0 +calendars c:all version=1",
+        );
+        assert!(
+            out.contains("?events 1 c:all from=2026-11-30 to=2027-01-11"),
+            "{out}"
+        );
+        let out = test.send(&format!(".events 1 {EVENTS}"));
+        assert!(out.contains("content=Dinner"), "{out}");
+        test
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        assert!(self.0.commands(parse(text).unwrap()));
+        (self.1)()
+    }
+}
+
+#[test]
+fn a_month() {
+    let mut t = Test::new();
+    // The fourth week has the 24th in its fourth column, with a line for each.
+    let out = t.send("!pointerdown 0 days x=350 y=340 button=0 !pointerup 0 days x=350 y=340");
+    assert!(
+        out.contains("?event 2 c:all id=b at=20261224T180000"),
+        "{out}"
+    );
+    let out = t.send(
+        ".event 2 id=b at=20261224T180000 calendar=in-x title=Dinner place=Ana \
+         start=\"2026-12-24T18:00\" end=\"2026-12-24T21:00\" notes=N url=\"\" repeat=\"FREQ=DAILY\" remind=10",
+    );
+    assert!(out.contains("+text-field in-notes value=N"), "{out}");
+    assert!(out.contains("+segmented in-scope"), "{out}");
+    // Two days later
+    let out = t.send(
+        "!pointerdown 1 days x=350 y=340 button=0 !pointermove 0 days x=550 y=340 \
+         !pointerup 1 days x=550 y=340",
+    );
+    let expected = "scope=one start=2026-12-26T18:00 end=2026-12-26T21:00";
+    assert!(out.contains(expected), "{out}");
+    let out = t.send("!change 0 in-scope value=all !change 1 in-from-time value=5pm");
+    assert!(
+        out.contains("scope=all start=2026-12-26T17:00 end=2026-12-26T20:00"),
+        "{out}"
+    );
+    let out = t.send("!change 2 in-repeat value=3");
+    assert!(
+        out.contains("repeat=\"FREQ=WEEKLY\"") || out.contains("repeat=FREQ=WEEKLY"),
+        "{out}"
+    );
+    let out = t.send("!keydown 0 body key=Delete");
+    assert!(
+        out.contains("?remove") && out.contains("+view calendars"),
+        "{out}"
+    );
+    let out = t.send("!dblclick 0 days x=20 y=20");
+    assert!(
+        out.contains("start=2026-11-30T09:00 end=2026-11-30T10:00 calendar=in-x"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_week() {
+    let mut t = Test::new();
+    let out = t.send("!change 0 mode value=week");
+    assert!(out.contains("from=2026-12-21 to=2026-12-28"), "{out}");
+    assert!(out.contains("scroll-to hours y=384"), "{out}");
+    let seq = t.0.next;
+    t.send(&format!(".events {seq} {EVENTS}"));
+    let column = (700.0 - draw::GUTTER) / 7.0;
+    // From 9 to 10:30 on Tuesday
+    let x = column * 1.5;
+    let out = t.send(&format!(
+        "!pointerdown 0 grid x={x} y=433 button=0 !pointermove 0 grid x={x} y=503 !pointerup 0 grid x={x} y=503"
+    ));
+    assert!(
+        out.contains("start=2026-12-22T09:00 end=2026-12-22T10:30"),
+        "{out}"
+    );
+    // The end of dinner, which is next to something else
+    let x = column * 3.2;
+    let out = t.send(&format!(
+        "!pointerdown 1 grid x={x} y=1005 button=0 !pointermove 1 grid x={x} y=1055 !pointerup 1 grid x={x} y=1055"
+    ));
+    assert!(
+        out.contains("start=2026-12-24T18:00 end=2026-12-24T22:00"),
+        "{out}"
+    );
+    let out = t.send("!dblclick 0 above x=600 y=3");
+    assert!(out.contains("start=2026-12-27 end=2026-12-28"), "{out}");
+    let seq = t.0.next;
+    let out = t.send(&format!(".put {seq} id=n"));
+    assert!(
+        out.contains("id=n") && out.contains(".focus in-title"),
+        "{out}"
+    );
+}
+
+#[test]
+fn search_and_calendars() {
+    let mut t = Test::new();
+    let out = t.send("!input 0 find value=din");
+    assert!(
+        out.contains("text=din") && out.contains("+view results"),
+        "{out}"
+    );
+    let seq = t.0.next;
+    t.send(&format!(".events {seq} {EVENTS}"));
+    let out = t.send("!click 0 result-1");
+    assert!(out.contains("id=b"), "{out}");
+    let out = t.send("!activate 0 menu-back !pointerdown 0 cal-0 button=0");
+    assert!(out.contains(".set c:in-x hidden=true"), "{out}");
+    let out =
+        t.send("!pointerdown 0 cal-0 button=2 client-x=5 client-y=6 !activate 0 color-e5484d");
+    assert!(out.contains("+popup cal-menu x=5 y=6"), "{out}");
+    assert!(out.contains(".set c:in-x color=\"#e5484d\""), "{out}");
+    let out = t.send("!open 0 main url=\"byo-calendar:2027-03-01\"");
+    assert!(out.contains("content=\"March 2027\""), "{out}");
+}

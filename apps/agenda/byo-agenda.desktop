@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+GenericName=Calendar
+Comment=Appointments, birthdays and everything else that has a date
+Keywords=calendar;agenda;appointment;event;date;schedule;
+Icon=x-office-calendar
+Exec=byo-agenda %U
+Categories=Office;Calendar;
+MimeType=text/calendar;x-scheme-handler/byo-calendar;
+StartupWMClass=org.byo.Agenda
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

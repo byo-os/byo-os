@@ -760,6 +760,11 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` and `?connect`. See
 [`services/hardware/HARDWARE.md`](services/hardware/HARDWARE.md).
 
+### Calendars
+
+`byo-calendar` reads and writes folders of `.ics` files, reminds of what is in them, and answers `?events`. The app for
+them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
+
 ### Search
 
 `byo-search` finds files by name and content (from the index of LocalSearch, if it is there), with
