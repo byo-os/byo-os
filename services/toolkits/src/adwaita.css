@@ -34,37 +34,58 @@ popover.menu modelbutton:selected {
   background: @accent_bg_color;
   color: @accent_fg_color;
 }
+/* Dots that become what they are in our own windows (see gtk.css) */
+windowcontrols {
+  border-spacing: 0;
+  border-radius: 9999px;
+  margin: 0 6px;
+}
+windowcontrols:hover {
+  background: black;
+}
 windowcontrols > button.close,
 windowcontrols > button.minimize,
 windowcontrols > button.maximize {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 28px;
+  min-height: 24px;
   padding: 0;
-  margin: 0 2px;
+  margin: 0;
+  border-radius: 9999px;
+  -gtk-icon-size: 16px;
+  /* They set the icon themselves, so it isn't shown. */
+  background: center no-repeat -gtk-icontheme("byo-dot-symbolic");
 }
 windowcontrols > button.close > image,
 windowcontrols > button.minimize > image,
 windowcontrols > button.maximize > image {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 16px;
+  min-height: 16px;
   padding: 0;
-  color: transparent;
-  -gtk-icon-size: 12px;
+  opacity: 0;
 }
-windowcontrols > button.close > image,
-windowcontrols > button.close:hover > image {
-  background: #ef4444;
+windowcontrols:hover > button.close {
+  color: #ff3366;
+  background-image: -gtk-icontheme("byo-close-symbolic");
 }
-windowcontrols > button.minimize > image,
-windowcontrols > button.minimize:hover > image {
-  background: #fbbf24;
+windowcontrols:hover > button.close:hover {
+  background-color: #ff3366;
+  color: black;
 }
-windowcontrols > button.maximize > image,
-windowcontrols > button.maximize:hover > image {
-  background: #22c55e;
+windowcontrols:hover > button.minimize {
+  color: #ffcc00;
+  background-image: -gtk-icontheme("byo-minimize-symbolic");
 }
-windowcontrols > button:backdrop > image {
-  background: alpha(currentColor, 0.25);
+windowcontrols:hover > button.minimize:hover {
+  background-color: #ffcc00;
+  color: black;
+}
+windowcontrols:hover > button.maximize {
+  color: #00e600;
+  background-image: -gtk-icontheme("byo-maximize-symbolic");
+}
+windowcontrols:hover > button.maximize:hover {
+  background-color: #00e600;
+  color: black;
 }
 dropdown arrow,
 combobox arrow,

@@ -17,7 +17,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::{get, has};
 
 /// Buttons of windows are on the left, as those that the window daemon draws.
-const BUTTONS: &str = "close,minimize,maximize:";
+const BUTTONS: [&str; 2] = [":minimize,maximize,close", "close,minimize,maximize:"];
 
 /// The colors by their names, as `#rrggbb` or `#rrggbbaa`
 pub type Colors = BTreeMap<String, String>;
@@ -125,7 +125,9 @@ struct Toolkits {
     /// For what changes all the time
     runtime: PathBuf,
     /// What was told: the name of the theme, and that of the icons
-    told: (String, Option<String>, f64),
+    told: (String, Option<String>, f64, bool),
+    /// The buttons of windows are on the left.
+    is_left: bool,
     wine: Wine,
 }
 
@@ -189,6 +191,12 @@ impl Toolkits {
                 val("default", "~/.wine"),
             ];
             em.upsert("setting", "prefixes", &prefixes)?;
+            let buttons = [
+                val("domain", "windows"),
+                val("key", "buttons"),
+                val("default", "left"),
+            ];
+            em.upsert("setting", "buttons", &buttons)?;
             em.upsert("environment", "toolkits", &environment)
         });
     }
@@ -211,10 +219,15 @@ impl Toolkits {
                 }
                 Command::Destroy { kind, .. } if kind == "x11-display" => self.wine.x11 = None,
                 Command::Event {
-                    kind, seq, props, ..
+                    kind,
+                    seq,
+                    id,
+                    props,
                 } => {
                     let is_ours = kind.as_str() == "change";
-                    if is_ours {
+                    if is_ours && id.ends_with(":buttons") {
+                        self.is_left = get(&props, "value") != Some("right");
+                    } else if is_ours {
                         self.wine.prefixes = get(&props, "value").map(str::to_owned);
                     }
                     let handled = [val("handled", is_ours.to_string())];
@@ -239,7 +252,10 @@ impl Toolkits {
                 tracing::warn!("can't write the colors for libadwaita: {e}");
             }
             self.written = self.look.clone();
-        } else if self.told.1 == self.icon_theme && self.told.2 == self.text_scale {
+        } else if self.told.1 == self.icon_theme
+            && self.told.2 == self.text_scale
+            && self.told.3 == self.is_left
+        {
             return;
         }
         let icons = self.icon_theme.as_deref().unwrap_or("Nudge");
@@ -248,6 +264,7 @@ impl Toolkits {
         }
         self.told.1 = self.icon_theme.clone();
         self.told.2 = self.text_scale;
+        self.told.3 = self.is_left;
         let [font, monospace] = self.look.font_names();
         let size = self.look.points();
         let props = [
@@ -255,7 +272,7 @@ impl Toolkits {
             val("icon-theme", icons),
             val("font", format!("{font} {size}")),
             val("monospace-font", format!("{monospace} {size}")),
-            val("window-buttons", BUTTONS),
+            val("window-buttons", BUTTONS[usize::from(self.is_left)]),
         ];
         self.out
             .batch(|em| em.upsert("toolkit-theme", "theme", &props));
@@ -280,6 +297,7 @@ fn main() {
         config,
         runtime: runtime.join("byo-os"),
         told: Default::default(),
+        is_left: true,
         wine: Wine::new(wine::start()),
     };
     toolkits.start();
@@ -305,6 +323,7 @@ mod tests {
             config: folder.join("config"),
             runtime: folder.join("run"),
             told: Default::default(),
+            is_left: true,
             wine: Wine::new(tasks),
         };
         let mut send = |text: &str| {

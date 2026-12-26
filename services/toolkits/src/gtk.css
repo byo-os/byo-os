@@ -110,65 +110,83 @@ headerbar menubutton button {
   margin-top: 0;
   margin-bottom: 0;
 }
+/* Dots, until the pointer is there. Then they are what they are in our own windows
+   (services/windows/src/controls.rs), on a tray in GTK 4. In GTK 3, nothing is around them. */
 windowcontrols button.close,
 windowcontrols button.minimize,
 windowcontrols button.maximize,
 headerbar button.titlebutton,
 .titlebar button.titlebutton,
 headerbar.default-decoration button.titlebutton {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 28px;
+  min-height: 24px;
   padding: 0;
-  margin: 0 2px;
+  margin: 0;
   border: none;
   border-radius: 9999px;
   box-shadow: none;
-  color: transparent;
-  -gtk-icon-size: 12px; /* 4 */
+  color: @byo_fg_muted;
+  /* They set the icon themselves, so it isn't shown. */
+  background: transparent center no-repeat -gtk-icontheme("byo-dot-symbolic");
+  -gtk-icon-size: 16px; /* 4 */
 }
 windowcontrols {
-  border-spacing: 4px; /* 4 */
+  border-spacing: 0; /* 4 */
+  margin: 0 6px;
+  border-radius: 9999px;
+  transition: background-color 200ms;
+}
+windowcontrols:hover {
+  background: black;
 }
 windowcontrols button image,
 windowcontrols > button.close > image,
 windowcontrols > button.minimize > image,
 windowcontrols > button.maximize > image,
 headerbar button.titlebutton image {
-  min-width: 12px;
-  min-height: 12px;
+  min-width: 16px;
+  min-height: 16px;
   padding: 0;
-  border-radius: 9999px;
-  background: none;
-  box-shadow: none;
-  color: transparent;
+  border-radius: 0;
+  opacity: 0;
 }
-windowcontrols button.close,
-windowcontrols button.close:hover,
-button.titlebutton.close,
+windowcontrols:hover button.close,
 button.titlebutton.close:hover {
-  background: #ef4444;
+  color: #ff3366;
+  background-image: -gtk-icontheme("byo-close-symbolic");
 }
-windowcontrols button.minimize,
-windowcontrols button.minimize:hover,
-button.titlebutton.minimize,
+windowcontrols button.close:hover,
+button.titlebutton.close:hover {
+  background-color: #ff3366;
+  color: black;
+}
+windowcontrols:hover button.minimize,
 button.titlebutton.minimize:hover {
-  background: #fbbf24;
+  color: #ffcc00;
+  background-image: -gtk-icontheme("byo-minimize-symbolic");
 }
-windowcontrols button.maximize,
-windowcontrols button.maximize:hover,
-button.titlebutton.maximize,
+windowcontrols button.minimize:hover,
+button.titlebutton.minimize:hover {
+  background-color: #ffcc00;
+  color: black;
+}
+windowcontrols:hover button.maximize,
 button.titlebutton.maximize:hover {
-  background: #22c55e;
+  color: #00e600;
+  background-image: -gtk-icontheme("byo-maximize-symbolic");
 }
-windowcontrols button.close:active,
-windowcontrols button.minimize:active,
-windowcontrols button.maximize:active,
+windowcontrols button.maximize:hover,
+button.titlebutton.maximize:hover {
+  background-color: #00e600;
+  color: black;
+}
+windowcontrols button:active,
 button.titlebutton:active {
   opacity: 0.7;
 }
 windowcontrols button:backdrop,
 button.titlebutton:backdrop {
-  background: @byo_control_hover;
+  color: @byo_fg_faint;
 }
 
 /* Buttons */

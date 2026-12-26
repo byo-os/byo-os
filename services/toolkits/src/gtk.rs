@@ -14,7 +14,7 @@ const SHAPES: &str = include_str!("gtk.css");
 const ADWAITA: &str = include_str!("adwaita.css");
 
 /// As icons, since GTK stretches other pictures
-const ICONS: [(&str, &str); 4] = [
+const ICONS: [(&str, &str); 8] = [
     ("check", include_str!("byo-check-symbolic.svg")),
     (
         "chevron-down",
@@ -22,6 +22,11 @@ const ICONS: [(&str, &str); 4] = [
     ),
     ("chevron-end", include_str!("byo-chevron-end-symbolic.svg")),
     ("chevron-up", include_str!("byo-chevron-up-symbolic.svg")),
+    // Buttons of windows: dots, until the pointer is there
+    ("dot", include_str!("byo-dot-symbolic.svg")),
+    ("close", include_str!("byo-close-symbolic.svg")),
+    ("minimize", include_str!("byo-minimize-symbolic.svg")),
+    ("maximize", include_str!("byo-maximize-symbolic.svg")),
 ];
 
 /// Whoever finds it in a file knows that it is ours.
