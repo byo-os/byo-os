@@ -183,7 +183,7 @@ fn context_for_input_methods() {
 
 #[test]
 fn some_can_only_be_read() {
-    let mut t = Test::new("default-value=abc read-only events=input,change");
+    let mut t = Test::new("default-value=abc read-only events=\"input,change\"");
     for (kind, props) in [
         ("textinput", "text=d"),
         ("keydown", "key=Backspace"),
