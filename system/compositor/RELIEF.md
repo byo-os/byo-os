@@ -48,5 +48,5 @@ relief.
 
 `mirror` is an [effect](LAYERS.md#effects), as `backdrop-blur` is, and uses the same picture of what is behind.
 But it looks at what is next to the edge, and only on the steep part of it that faces away from the lamp. It costs as much as blurring
-does: nothing more for something that is blurred already, like the dock. So use it for a few things that are on top
-of others, not for each button.
+does. Only the buttons of windows have it: they are black, so it shows there. Elsewhere there is rarely
+anything colorful enough nearby to be worth it.

@@ -19,7 +19,7 @@ pub fn frame(page: &mut Page) {
     let props = [val("order", "550000"), val("class", class)];
     page.put_with("view", "bar", &props, |page| {
         let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/70 backdrop-blur-xl \
-                     relief-2 mirror-15 shadow-lg pointer-events-auto";
+                     relief-2 shadow-lg pointer-events-auto";
         page.put_with("layer", "glass", &[val("class", class)], |page| {
             page.view("dock", "flex-row items-end gap-1", |_| ());
         });
