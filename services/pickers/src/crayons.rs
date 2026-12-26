@@ -18,7 +18,7 @@ const BEHIND: f64 = 28.0;
 pub const HEIGHT: f64 = 88.0;
 
 /// How much of the first row can be seen. The rest is in the box.
-const SEEN: f64 = 62.0;
+const SEEN: f64 = 50.0;
 
 /// How far one comes out of the box that is chosen
 pub const LIFT: f64 = 8.0;
@@ -197,6 +197,29 @@ fn trim(picture: Picture) -> Picture {
     }
 }
 
+/// Where the tip begins, in rows of pixels
+fn tip(picture: &Picture) -> usize {
+    let mut rows = picture.rgba.chunks(picture.width as usize * 4);
+    let is_used = |row: &[u8]| row.as_chunks::<4>().0.iter().any(|p| p[3] > 128);
+    rows.position(is_used).unwrap_or(0)
+}
+
+/// The same crayon, further up, so that its tip is where the one of a new crayon is. The box hides how long they are,
+/// except at its sides, so there is more of the plain paper instead of a gap below the foot.
+fn raise(picture: Picture, to: usize) -> Picture {
+    let up = tip(&picture).saturating_sub(to);
+    let wide = picture.width as usize * 4;
+    let paper = picture.height as usize * 4 / 5;
+    if up == 0 || up >= paper {
+        return picture;
+    }
+    let (above, below) = picture.rgba.split_at(paper * wide);
+    let mut rgba = above[up * wide..].to_vec();
+    rgba.extend(below[..wide].repeat(up));
+    rgba.extend(below);
+    Picture { rgba, ..picture }
+}
+
 /// The red pictures of all stages, twice as large as they are shown
 pub fn pictures() -> &'static [Picture] {
     static ALL: LazyLock<Vec<Picture>> = LazyLock::new(|| {
@@ -206,7 +229,9 @@ pub fn pictures() -> &'static [Picture] {
             let picture = read.and_then(|data| icons::decode(&data, size));
             trim(picture.unwrap_or_else(|| drawn(stage, size)))
         };
-        (0..STAGES).map(of).collect()
+        let all: Vec<_> = (0..STAGES).map(of).collect();
+        let top = all.first().map_or(0, tip);
+        all.into_iter().map(|p| raise(p, top)).collect()
     });
     &ALL
 }
@@ -306,12 +331,10 @@ mod tests {
             let (x, y) = place(crayon);
             assert_eq!(at(x + APART / 2.0, y + 26.0, |_| 0), Some(crayon));
         }
-        // One sees what is behind a stub.
+        // Also when they are worn
         let (x, y) = place(IN_ROW);
-        let tip = (x + APART / 2.0 + 3.0, y + 11.0);
-        assert_eq!(at(tip.0, tip.1, |_| 0), Some(IN_ROW));
-        let behind = at(tip.0, tip.1, |c| if c == IN_ROW { 1000 } else { 0 });
-        assert!(behind.unwrap() < 2, "{behind:?}");
+        let middle = at(x + APART / 2.0, y + 11.0, |_| 1000);
+        assert_eq!(middle, Some(IN_ROW));
         let (width, height) = size();
         assert_eq!(at(width - 5.0, height - 1.0, |_| 0), Some(59));
         assert_eq!(at(width, 5.0, |_| 0), None);
@@ -335,6 +358,19 @@ mod tests {
         assert_eq!(blue.rgba[4..8], [0, 0, 0, 255]);
         assert_eq!(blue.rgba[8..12], [0, 51, 255, 128]);
         assert_eq!(blue.rgba[12..], [0, 26, 128, 255]);
+    }
+
+    #[test]
+    fn all_tips_are_at_the_same_height() {
+        let new = drawn(0, 200);
+        for stage in 0..STAGES {
+            let picture = drawn(stage, 200);
+            let size = picture.rgba.len();
+            let raised = raise(picture, tip(&new));
+            assert_eq!((tip(&raised), raised.rgba.len()), (tip(&new), size));
+        }
+        let tips: Vec<_> = pictures().iter().map(tip).collect();
+        assert!(tips.iter().all(|t| *t == tips[0]), "{tips:?}");
     }
 
     #[test]
