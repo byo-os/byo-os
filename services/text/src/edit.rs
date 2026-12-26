@@ -553,6 +553,67 @@ impl Editor {
         });
     }
 
+    /// Bytes for ranges of characters. Those that aren't in order, or end after the text, are left out.
+    pub fn places(&self, ranges: &str) -> Vec<Range<usize>> {
+        let mut chars = self.text.char_indices().map(|(i, _)| i);
+        let mut count = 0;
+        // Goes on from where the last one was.
+        let mut place = |to: usize| {
+            let at = chars.nth(to.checked_sub(count)?);
+            count = to + 1;
+            Some(at.unwrap_or(self.text.len()))
+        };
+        let mut all = Vec::new();
+        let mut end = None;
+        for range in ranges.split(',') {
+            let Some((from, to)) = range.trim().split_once('-') else {
+                continue;
+            };
+            let (Ok(from), Ok(to)) = (from.parse::<usize>(), to.parse::<usize>()) else {
+                continue;
+            };
+            if from >= to || end.is_some_and(|(e, _)| from < e) {
+                continue;
+            }
+            let start = match end {
+                Some((last, at)) if last == from => Some(at),
+                _ => place(from),
+            };
+            let (Some(start), Some(stop)) = (start, place(to)) else {
+                continue;
+            };
+            end = Some((to, stop));
+            if start < stop {
+                all.push(start..stop);
+            }
+        }
+        all
+    }
+
+    /// Put the same text in place of each of several ranges, which come one after the other. It is undone
+    /// at once.
+    pub fn replace_all(&mut self, seat: &str, ranges: &[Range<usize>], inserted: &str) {
+        let (Some(first), Some(last)) = (ranges.first(), ranges.last()) else {
+            return;
+        };
+        let whole = first.start..last.end;
+        let inserted = clean(inserted, false);
+        let mut text = String::new();
+        let mut runs = Vec::new();
+        let mut at = whole.start;
+        for range in ranges {
+            text.push_str(&self.text[at..range.start]);
+            let between = self.runs.within(at..range.start).into_iter();
+            runs.extend(between.map(|(part, look)| (part.len(), look)));
+            text.push_str(&inserted);
+            let mut look = self.runs.at(range.start).clone();
+            look.block = Block::Plain;
+            runs.push((inserted.len(), look));
+            at = range.end;
+        }
+        self.edit_with(seat, whole, &text, &runs);
+    }
+
     pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
         let mut look = Look::default();
         if self.is_rich {
@@ -973,6 +1034,20 @@ mod tests {
         e.paste("a", &html::read(&html));
         assert_eq!(e.styles().1, "0 heading-1, 1 bullet");
         assert_eq!(e.styles().0, "0-3 bold");
+    }
+
+    #[test]
+    fn many_are_replaced_at_once() {
+        let mut e = Editor::new("é one\ntwo one one", true);
+        e.is_rich = true;
+        e.put_caret("a", 0, false);
+        let ranges = e.places("2-5, 10-13, 3-4, x, 14-17, 90-99");
+        assert_eq!(ranges, [3..6, 11..14, 15..18]);
+        e.replace_all("a", &ranges, "three");
+        assert_eq!(e.text(), "é three\ntwo three three");
+        e.undo("a");
+        assert_eq!(e.text(), "é one\ntwo one one");
+        assert_eq!(e.places("0-1, 1-2"), [0..2, 2..3]);
     }
 
     #[test]

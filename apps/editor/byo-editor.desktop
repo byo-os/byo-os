@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Text Editor
+GenericName=Text editor
+Comment=Write and change text
+Keywords=text;edit;write;document;rtf;note;code;
+Icon=accessories-text-editor
+Exec=byo-editor %F
+Categories=Utility;TextEditor;
+MimeType=text/plain;text/markdown;text/rtf;application/rtf;text/css;text/csv;text/javascript;text/x-python;text/rust;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-go;text/x-java;text/x-makefile;text/x-log;text/x-readme;application/json;application/xml;application/toml;application/yaml;application/x-shellscript;application/x-desktop;
+StartupWMClass=org.byo.Editor
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new;rich;
+
+[Desktop Action new]
+Name=New text
+Exec=byo-editor
+
+[Desktop Action rich]
+Name=New rich text
+Exec=byo-editor --rich

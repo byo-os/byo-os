@@ -65,6 +65,26 @@ fn typing_tells_the_app() {
 }
 
 #[test]
+fn places_that_the_app_says() {
+    let mut t = Test::new("default-value=\"é one one\" multiline events=\"input,selection\"");
+    let out = t.send(".select app:f from=2 to=5 seat=c:s");
+    // It was already told where the caret was when the focus came.
+    has(&out, "!selection 1 app:f from=2 to=5 caret=5 seat=c:s");
+    has(&out, "marks=\"2-5 bg-selected");
+    let out = t.send(".select app:f from=2 to=5 seat=c:s");
+    has_not(&out, "!selection");
+    let out = t.send(".mark app:f ranges=\"2-5, 6-9\"");
+    has(
+        &out,
+        "2-5 bg-warning/40 rounded-sm, 6-9 bg-warning/40 rounded-sm",
+    );
+    let out = t.send(".replace app:f ranges=\"2-5, 6-9\" text=two seat=c:s");
+    has(&out, "!input 0 app:f value=\"é two two\"");
+    t.event("keydown", "key=z mod-ctrl");
+    assert_eq!(t.text(), "é one one");
+}
+
+#[test]
 fn echoes_of_the_app_do_not_undo_typing() {
     let mut t = Test::new("value=\"\"");
     t.event("textinput", "text=a");

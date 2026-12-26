@@ -238,6 +238,8 @@ history in it.
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor |
 | `class`         | More classes for the field, such as its size                                        |
 | `rich`          | It has styles, see [below](#rich-text)                                              |
+| `wrap`          | With `off` and `variant=plain`, long lines go on to the right                       |
+| `text-class`    | More classes for the text in it, such as `font-mono text-[16px]`                    |
 | `disabled`      |                                                                                     |
 | `autofocus`     |                                                                                     |
 
@@ -252,7 +254,9 @@ send those as messages:
 | `.delete`                        | `by`, `to`                                         |
 | `.kill`                          | The same, but it can be yanked                     |
 | `.yank`                          | Insert what was killed last, or with `other`, replace that with what was killed before |
-| `.select`                        | `by`                                               |
+| `.select`                        | `by`, or `from` and `to`: from one character to another |
+| `.replace`                       | `text` for all of `ranges="3-6, 10-13"`, which is undone at once |
+| `.mark`                          | `ranges`: show where something was found, until the next one |
 | `.newline` `.open`               | Break the line, before or after the caret          |
 | `.transpose`                     | `by` `character` or `word`: exchange the two around the caret |
 | `.case`                          | `to` `upper`, `lower` or `title`                   |
@@ -263,6 +267,8 @@ send those as messages:
 `by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
 with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+If `events` has `selection`, `!selection 0 name from=3 to=6 caret=6` says where a seat is, in characters.
 
 ### Rich text
 

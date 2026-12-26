@@ -418,6 +418,37 @@ impl Daemon {
                 self.update(&id, &seat, false)?;
                 self.report(&id, &seat, old, false)
             }
+            // About places that the app has found in the text itself
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if matches!(kind.as_str(), "replace" | "mark") => {
+                let id = target.to_string();
+                let Some(field) = self.fields.get_mut(&id).filter(|f| !f.is_secret()) else {
+                    return Ok(());
+                };
+                let ranges = prop(&props, "ranges").unwrap_or_default();
+                let ranges = field.editor.places(ranges);
+                if kind.as_str() == "mark" {
+                    if field.marked == ranges {
+                        return Ok(());
+                    }
+                    field.marked = ranges;
+                    return Emitter::new(&mut self.out).frame(|em| field.update(em));
+                }
+                let seat = prop(&props, "seat").or(field.only_seat());
+                let Some(seat) = seat.map(str::to_owned) else {
+                    return Ok(());
+                };
+                let old = field.editor.snapshot();
+                let text = prop(&props, "text").unwrap_or_default();
+                field.editor.replace_all(&seat, &ranges, text);
+                field.moved(&seat);
+                self.update(&id, &seat, false)?;
+                self.report(&id, &seat, old, false)
+            }
             Command::Message {
                 kind,
                 target,
@@ -656,7 +687,7 @@ impl Daemon {
         // Without a name, it can only be about the one who is there.
         let seat = prop(props, "seat").or(field.only_seat()).map(str::to_owned);
         // One can say what is selected before the focus gets there.
-        let is_early = matches!(verb, Verb::Move { .. } | Verb::Select(_));
+        let is_early = matches!(verb, Verb::Move { .. } | Verb::Select(_) | Verb::Range(..));
         let Some(seat) = seat.filter(|s| is_early || field.has(s)) else {
             return Ok(());
         };
@@ -1108,6 +1139,9 @@ impl Daemon {
         })?;
         self.save(id)?;
         self.tell_format(id, seat)?;
+        if !has_left {
+            self.tell_selection(id, seat)?;
+        }
         match has_left {
             true => Ok(()),
             false => self.offer_selection(id, seat),
@@ -1139,6 +1173,34 @@ impl Daemon {
         let seq = *next;
         *next += 1;
         Emitter::new(&mut self.out).frame(|em| em.event("format", seq, id, &props))
+    }
+
+    /// Tell the app where the caret of a seat is, if it wants to know.
+    fn tell_selection(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        let selection = EventKind::Other("selection".into());
+        let field = self.fields.get_mut(id);
+        let Some(field) = field.filter(|f| f.wants(&selection) && !f.is_secret()) else {
+            return Ok(());
+        };
+        let (range, head) = (
+            field.editor.seat(seat).range(),
+            field.editor.seat(seat).head,
+        );
+        let text = field.editor.text();
+        let from = text[..range.start].chars().count();
+        let to = from + text[range.clone()].chars().count();
+        let at = if head == range.start { from } else { to };
+        if field.told.get(seat) == Some(&(from, to, at)) {
+            return Ok(());
+        }
+        field.told.insert(seat.to_owned(), (from, to, at));
+        let props = [("from", from), ("to", to), ("caret", at)];
+        let mut props = props.map(|(k, v)| Prop::val(k, v.to_string())).to_vec();
+        props.push(Prop::val("seat", seat));
+        let next = self.sequences.entry("selection").or_default();
+        let seq = *next;
+        *next += 1;
+        Emitter::new(&mut self.out).frame(|em| em.event("selection", seq, id, &props))
     }
 
     /// Tell the app about its content, if that has changed.

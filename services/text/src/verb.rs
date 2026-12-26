@@ -41,6 +41,8 @@ pub enum Verb {
     YankOther,
     /// Select the unit that the caret is in.
     Select(Step),
+    /// Select from one character to another, which are counted from 0.
+    Range(usize, usize),
     Insert(&'static str),
     /// A line break after the caret
     Open,
@@ -64,7 +66,7 @@ pub enum Verb {
 }
 
 /// The names of all verbs, as messages.
-pub const NAMES: [&str; 15] = [
+pub const NAMES: [&str; 17] = [
     "move",
     "delete",
     "kill",
@@ -80,6 +82,8 @@ pub const NAMES: [&str; 15] = [
     "undo",
     "redo",
     "format",
+    "replace",
+    "mark",
 ];
 
 /// The names of steps
@@ -161,6 +165,11 @@ impl Verb {
             },
             "yank" if flag(props, "other") => Self::YankOther,
             "yank" => Self::Yank,
+            "select" if prop(props, "from").is_some() => {
+                let from = prop(props, "from")?.parse().ok()?;
+                let to = prop(props, "to").map_or(Some(from), |t| t.parse().ok())?;
+                Self::Range(from, to)
+            }
             "select" => Self::Select(by(Step::All)?),
             "newline" => Self::Insert("\n"),
             "open" => Self::Open,
@@ -470,6 +479,11 @@ impl Verb {
                 Step::Paragraph | Step::Line => editor.select_paragraph(seat, head),
                 _ => editor.select_all(seat),
             },
+            Self::Range(from, to) => {
+                let (from, to) = (editor.after(0, from), editor.after(0, to));
+                editor.put_caret(seat, from, false);
+                editor.put_caret(seat, to, true);
+            }
             Self::Insert("\n") if editor.is_rich => editor.insert_break(seat),
             Self::Insert(text) => editor.insert(seat, text, 0, 0),
             Self::Open => {

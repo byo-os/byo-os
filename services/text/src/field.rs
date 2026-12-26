@@ -30,8 +30,10 @@ const COLORS: [(&str, &str); 5] = [
     ("bg-violet-400", "bg-violet-500/50"),
 ];
 
-/// How many values an app may be behind with echoing.
+/// How many values an app may be behind with echoing, and how many bytes these may have. Some apps never
+/// do it.
 const MAX_ECHOES: usize = 256;
+const MAX_ECHOED: usize = 4 << 20;
 
 const TEXT: &str = "text-sm text-fg leading-[1.4]";
 
@@ -109,6 +111,10 @@ pub struct Field {
     pub spelling: Rc<Spelling>,
     /// What each seat was last told about how what it types looks
     pub formats: HashMap<String, String>,
+    /// Where the app was last told that each seat is
+    pub told: HashMap<String, (usize, usize, usize)>,
+    /// What the app has marked, such as what was searched for
+    pub marked: Vec<Range<usize>>,
 }
 
 /// IDs of all parts are in the namespace of the daemon, so they have to say which
@@ -150,6 +156,8 @@ impl Field {
             keys: Keys::default(),
             spelling: Rc::default(),
             formats: HashMap::new(),
+            told: HashMap::new(),
+            marked: Vec::new(),
         }
     }
 
@@ -259,10 +267,11 @@ impl Field {
     }
 
     pub fn expect_echo(&mut self, text: &str) {
-        if self.echoes.len() == MAX_ECHOES {
-            self.echoes.pop_front();
-        }
         self.echoes.push_back(text.to_owned());
+        let mut size: usize = self.echoes.iter().map(String::len).sum();
+        while self.echoes.len() > 1 && (self.echoes.len() > MAX_ECHOES || size > MAX_ECHOED) {
+            size -= self.echoes.pop_front().map_or(0, |e| e.len());
+        }
     }
 
     pub fn wants(&self, kind: &EventKind) -> bool {
@@ -275,6 +284,11 @@ impl Field {
 
     pub fn has_flag(&self, name: &str) -> bool {
         flag(&self.props, name)
+    }
+
+    /// Lines go on to the right, instead of wrapping.
+    fn is_unwrapped(&self) -> bool {
+        self.editor.is_multiline && prop(&self.props, "wrap") == Some("off")
     }
 
     /// The app shows one itself.
@@ -388,9 +402,12 @@ impl Field {
         if self.is_secret() {
             return "•".repeat(text.chars().count());
         }
-        if self.editor.is_multiline {
-            // There is no font with tabs. This is about as wide.
+        // There is no font with tabs. This is about as wide.
+        if self.editor.is_multiline && !self.is_unwrapped() {
             return text.replace('\t', "\u{2003}");
+        }
+        if self.editor.is_multiline {
+            return text.replace('\t', "\u{2003}").replace(' ', "\u{a0}");
         }
         // Lines don't end at these.
         text.replace(' ', "\u{a0}")
@@ -491,6 +508,16 @@ impl Field {
                 spans.push(format!("{from}-{to} {class}"));
                 if class.contains("font-mono") {
                     marks.push(format!("{from}-{to} bg-control rounded-sm"));
+                }
+            }
+            // They are in order, and may be from before the last change.
+            let first = self.marked.partition_point(|m| m.end <= start);
+            for mark in self.marked[first..].iter().take_while(|m| m.start < end) {
+                let part = mark.start.max(start)..mark.end.min(end);
+                if text.get(start..part.start).is_some() && text.get(start..part.end).is_some() {
+                    let from = shift(count(part.start), true);
+                    let to = shift(count(part.end), false);
+                    marks.push(format!("{from}-{to} bg-warning/40 rounded-sm"));
                 }
             }
             let block = self.editor.block(start);
@@ -609,19 +636,22 @@ impl Field {
             true => format!("{}-p{number}", self.prefix),
             false => self.text_id(number),
         };
-        let is_known = |number: u64| !is_new && old.iter().any(|p| p.number == number);
+        let by_number: HashMap<u64, &Paragraph> = old.iter().map(|p| (p.number, p)).collect();
+        let is_known = |number: u64| !is_new && by_number.contains_key(&number);
+        let kept: HashSet<u64> = wanted.iter().map(|p| p.number).collect();
         for paragraph in &old {
-            if !wanted.iter().any(|p| p.number == paragraph.number) {
+            if !kept.contains(&paragraph.number) {
                 em.destroy(kind, &outer(paragraph.number))?;
             }
         }
         let shape = match self.editor.is_multiline {
+            true if self.is_unwrapped() => "whitespace-nowrap shrink-0",
             true => "break-words w-full",
             false => "whitespace-nowrap shrink-0",
         };
         for (i, paragraph) in wanted.iter().enumerate() {
             let id = self.text_id(paragraph.number);
-            let known = old.iter().find(|p| p.number == paragraph.number);
+            let known = by_number.get(&paragraph.number).copied();
             let known = known.filter(|_| !is_new);
             let looks = |p: &Paragraph| Paragraph {
                 start: 0,
@@ -638,7 +668,8 @@ impl Field {
                 }
                 continue;
             }
-            let class = format!("{shape} {TEXT} {}", paragraph.class);
+            let more = prop(&self.props, "text-class").unwrap_or_default();
+            let class = format!("{shape} {TEXT} {more} {}", paragraph.class);
             let mut props = vec![
                 Prop::val("content", paragraph.content.as_str()),
                 Prop::val("class", class),
@@ -732,6 +763,9 @@ impl Field {
         let is_plain = prop(&self.props, "variant") == Some("plain");
         match self.editor.is_multiline {
             false => "flex items-center w-full h-full overflow-x-scroll",
+            true if is_plain && self.is_unwrapped() => {
+                "flex-col items-start flex-1 min-h-0 w-full px-4 py-3 overflow-x-scroll overflow-y-scroll"
+            }
             true if is_plain => "flex-col flex-1 min-h-0 w-full px-4 py-3 overflow-y-scroll",
             // As high as what is in it
             true if self.has_flag("grow") => {
