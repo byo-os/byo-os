@@ -11,10 +11,11 @@ command = "cargo run -p byo-compositor"
 profile = "compositor"
 # args = ["--fullscreen"]
 
-[[process]]
-name = "compositor2"
-command = "cargo run -p byo-compositor"
-profile = "compositor"
+# A second window with the same desktop, to try out several compositors at once
+# [[process]]
+# name = "compositor2"
+# command = "cargo run -p byo-compositor"
+# profile = "compositor"
 
 # Has GTK and Qt apps look like the others
 [[process]]

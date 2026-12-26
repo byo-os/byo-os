@@ -2,6 +2,7 @@
 name = "byo-apps"
 version = "0.1.0"
 edition.workspace = true
+default-run = "byo-apps"
 
 [dependencies]
 byo.workspace = true
