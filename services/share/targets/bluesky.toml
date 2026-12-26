@@ -1,0 +1,6 @@
+[target]
+name = "Bluesky"
+icon = "sf:square.and.pencil fd:document-send"
+types = ["text/plain"]
+url = "https://bsky.app/intent/compose?text={text}"
+off = true

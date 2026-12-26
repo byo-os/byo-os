@@ -1,0 +1,6 @@
+[target]
+name = "WhatsApp"
+icon = "fd:whatsapp sf:message.fill fd:document-send"
+types = ["text/plain"]
+url = "https://wa.me/?text={text}"
+off = true

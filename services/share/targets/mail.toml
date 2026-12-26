@@ -1,0 +1,5 @@
+# The program for mail that people have chosen. Our own one takes its place once it is installed.
+[target]
+name = "Mail"
+icon = "fd:internet-mail sf:envelope.fill"
+mail = true

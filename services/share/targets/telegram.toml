@@ -1,0 +1,6 @@
+[target]
+name = "Telegram"
+icon = "fd:telegram fd:org.telegram.desktop sf:paperplane.fill"
+types = ["text/uri-list"]
+url = "https://t.me/share/url?url={url}&text={title}"
+off = true

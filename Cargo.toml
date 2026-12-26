@@ -26,6 +26,7 @@ members = [
     "apps/video-editor",
     "apps/color-picker",
     "services/pickers",
+    "services/share",
     "apps/reminders",
     "services/contacts",
     "services/permissions",
