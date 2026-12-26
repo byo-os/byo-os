@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Color Picker
+GenericName=Colors
+Comment=Find colors, keep them, and copy them for websites and programs
+Keywords=color;colour;palette;hex;rgb;crayon;eyedropper;contrast;
+Icon=applications-graphics
+Exec=byo-color-picker
+Categories=Graphics;Utility;
+StartupWMClass=org.byo.ColorPicker
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

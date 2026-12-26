@@ -320,3 +320,59 @@ fn a_picture_that_isnt_there() {
         "{out}"
     );
 }
+
+#[test]
+fn a_color_of_the_screen() {
+    let mut t = Test::new("color");
+    let out = t.send("?color 7 capture:capture seat=compositor:seat");
+    assert!(
+        out.contains("?screenshot 1 screen") && !out.contains(".color"),
+        "{out}"
+    );
+    t.answer();
+    let out = t.wait();
+    assert!(
+        out.contains("+view colors") && out.contains("+view magnifier"),
+        "{out}"
+    );
+    assert!(
+        out.contains(".focus colors-keys seat=compositor:seat"),
+        "{out}"
+    );
+    let at = |x: u32| format!("client-x={x} client-y=0 button=0");
+    let out = t.event("pointermove", "colors", &at(0));
+    assert!(out.contains("content=\"#1e140a\""), "{out}");
+    let out = t.event("keydown", "colors", "key=ArrowRight");
+    assert!(out.contains("content=\"#3c3228\""), "{out}");
+    let out = t.event("pointerdown", "colors", &at(0));
+    assert!(out.contains("capture=true"), "{out}");
+    let out = t.event("pointerup", "colors", &at(0));
+    assert!(out.contains(".color 7 value=\"#1e140a\""), "{out}");
+    assert!(out.contains("-view colors"), "{out}");
+}
+
+#[test]
+fn no_color_of_the_screen() {
+    let mut t = Test::new("no-color");
+    t.send("?color 1 capture:capture");
+    t.answer();
+    t.wait();
+    let out = t.event("keydown", "colors", "key=Escape");
+    assert!(
+        out.contains(".color 1 error=cancelled") && out.contains("-view colors"),
+        "{out}"
+    );
+    t.send("?color 2 capture:capture");
+    let out = t.send(".screenshot 2 error=locked");
+    assert!(out.contains(".color 2 error=locked"), "{out}");
+    // Only one at a time, and what is still on its way for the old one is left alone.
+    t.send("?color 3 capture:capture");
+    let out = t.send("?color 4 capture:capture");
+    assert!(out.contains(".color 3 error=cancelled"), "{out}");
+    let out = t.send(".screenshot 3 error=locked");
+    assert!(!out.contains(".color"), "{out}");
+    let out = t.event("activate", "key-area", "");
+    assert!(out.contains(".color 4 error=cancelled"), "{out}");
+    let out = t.send("?color 5 capture:screen");
+    assert!(out.contains(".color 5 error=unhandled"), "{out}");
+}

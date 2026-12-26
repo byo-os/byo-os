@@ -36,6 +36,8 @@ rules = ["allow claim text-field"]
 [[process]]
 name = "clipboard"
 command = "byo-clipboard"
+profile = "input"
+rules = ["allow make clipboard-history"]
 
 [[process]]
 name = "windows"
@@ -71,6 +73,35 @@ rules = ["allow claim thumbnail,file-preview"]
 name = "media"
 command = "byo-media"
 rules = ["allow claim media-view"]
+
+# Asks people whether an app may do something
+[[process]]
+name = "permissions"
+command = "byo-permissions"
+profile = "permissions"
+
+# Who is in address books
+[[process]]
+name = "contacts"
+command = "byo-contacts"
+
+# Choosing colors and pictures, drawing on them, and printing
+[[process]]
+name = "pickers"
+command = "byo-pickers"
+rules = ["allow claim color-well,color-picker,color-dialog,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
+
+# Websites in apps
+[[process]]
+name = "webview"
+command = "byo-webview"
+rules = ["allow claim web-view"]
+
+# Pictures and videos of the screen
+[[process]]
+name = "capture"
+command = "byo-capture"
+profile = "screen"
 
 # Emoji, symbols and all other characters, also where someone types
 [[process]]

@@ -5,6 +5,7 @@
 
 mod draw;
 mod encoder;
+mod eyedropper;
 mod geometry;
 mod mixer;
 mod mkv;
@@ -30,6 +31,7 @@ use byo_kit::page::{Page, Parts, shorten};
 use byo_kit::props::{get, has, number};
 use byo_kit::uri;
 
+use crate::eyedropper::{Screen, hex};
 use crate::geometry::{Point, Rect};
 use crate::picture::Shared;
 use crate::record::{Options, Recorder, Said};
@@ -86,6 +88,8 @@ enum Input {
     Said(u64, Said),
     Inputs(Vec<sound::Input>),
     Recovered(Vec<PathBuf>),
+    /// For the `?color` with this number
+    Screen(u64, Result<Screen, String>),
 }
 
 /// A picture that is a file now
@@ -107,8 +111,23 @@ enum Asked {
     Frame(u64),
     /// Where the window is that this `window-info` is about
     Place(String),
+    /// To take a color from
+    Colors(u64),
     /// Something that isn't about pictures, and what to say if it doesn't work
     Other(&'static str),
+}
+
+/// Someone takes a color from the screen.
+struct Eyedropper {
+    /// Which `?color` it is for
+    number: u64,
+    /// What that has to be answered with
+    seq: u64,
+    seat: String,
+    /// Without one, nothing is shown yet.
+    screen: Option<Screen>,
+    at: Point,
+    magnifier: Option<Image>,
 }
 
 /// What is taken once the time is over
@@ -165,6 +184,7 @@ struct Capture {
     screen: Rect,
     windows: Windows,
     tool: Option<Tool>,
+    eyedropper: Option<Eyedropper>,
     parts: Parts,
     inputs: Vec<sound::Input>,
     countdown: Option<Countdown>,
@@ -232,6 +252,7 @@ impl Capture {
             screen: Rect::of_screen((1280.0, 800.0)),
             windows: Windows::default(),
             tool: None,
+            eyedropper: None,
             parts: Parts::default(),
             inputs: Vec::new(),
             countdown: None,
@@ -256,7 +277,7 @@ impl Capture {
             em.observe_many(&["window-info", "space", "screen-recording", "clipboard"])
         });
         self.page(|page| {
-            page.put("capture-tool", SELF, &[]);
+            page.put("capture-tool", SELF, &[flag("colors")]);
             let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
             let screen = [
                 val("order", "-1000"),
@@ -320,6 +341,7 @@ impl Capture {
             self.parts.clear();
             self.page(|page| page.remove("view", "overlay"));
         }
+        self.end_color(&[val("error", "cancelled")]);
     }
 
     fn draw(&mut self) {
@@ -541,6 +563,149 @@ impl Capture {
             None => self.copy(&saved.data, &saved.seat),
             Some(path) => self.show(path, &saved.small, false),
         }
+    }
+
+    // -- Taking a color -------------------------------------------------------------------
+
+    /// Someone may choose a color for the program that has asked.
+    fn take_color(&mut self, seq: u64, seat: &str) {
+        self.close();
+        self.cancel();
+        self.next += 1;
+        self.eyedropper = Some(Eyedropper {
+            number: self.next,
+            seq,
+            seat: seat.to_owned(),
+            screen: None,
+            at: Point {
+                x: self.screen.width / 2.0,
+                y: self.screen.height / 2.0,
+            },
+            magnifier: None,
+        });
+        self.ask("screenshot", SCREEN, &[], Asked::Colors(self.next));
+    }
+
+    /// Answer whoever wanted a color.
+    fn end_color(&mut self, answer: &[Prop]) {
+        let Some(eyedropper) = self.eyedropper.take() else {
+            return;
+        };
+        if eyedropper.screen.is_some() {
+            self.page(|page| page.remove("view", "colors"));
+        }
+        if let Some(image) = eyedropper.magnifier {
+            self.out.lock().forget(image);
+        }
+        self.out
+            .batch(|em| em.response("color", eyedropper.seq, answer));
+    }
+
+    /// The compositor has a picture to take colors from.
+    fn read_colors(&mut self, number: u64, props: &[Prop]) {
+        if self.eyedropper.as_ref().is_none_or(|e| e.number != number) {
+            return;
+        }
+        let shared = match Shared::parse(props) {
+            Ok(shared) => shared,
+            Err(e) => {
+                tracing::warn!("no colors: {e}");
+                let error = get(props, "error").unwrap_or("failed");
+                return self.end_color(&[val("error", error)]);
+            }
+        };
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            let screen = Screen::read(&shared).map_err(|e| e.to_string());
+            let _ = sender.send(Input::Screen(number, screen));
+        });
+    }
+
+    fn got_colors(&mut self, number: u64, screen: Result<Screen, String>) {
+        let Some(eyedropper) = self.eyedropper.as_mut().filter(|e| e.number == number) else {
+            return;
+        };
+        match screen {
+            Ok(screen) => eyedropper.screen = Some(screen),
+            Err(e) => {
+                tracing::warn!("no colors: {e}");
+                return self.end_color(&[val("error", "failed")]);
+            }
+        }
+        let seat = eyedropper.seat.clone();
+        self.page(draw::colors);
+        self.magnify();
+        self.page(|page| page.focus("colors-keys", &seat));
+    }
+
+    /// Show what is around the pointer.
+    fn magnify(&mut self) {
+        let Some(eyedropper) = &mut self.eyedropper else {
+            return;
+        };
+        let Some(screen) = &eyedropper.screen else {
+            return;
+        };
+        let at = eyedropper.at;
+        let color = hex(screen.color_at(at));
+        let image = self.out.lock().upload(&screen.magnified(at));
+        let mut page = Page::new(());
+        draw::magnifier(at, &color, &image, &self.screen, &mut page);
+        page.send(&self.out);
+        if let Some(old) = eyedropper.magnifier.replace(image) {
+            self.out.lock().forget(old);
+        }
+    }
+
+    fn colors_event(&mut self, kind: &str, props: &[Prop]) -> bool {
+        let area = self.screen;
+        let Some(eyedropper) = &mut self.eyedropper else {
+            return false;
+        };
+        let Some(screen) = &eyedropper.screen else {
+            return false;
+        };
+        let is_left = get(props, "button") == Some("0");
+        let to = match kind {
+            "pointerenter" | "pointermove" => point(props),
+            "pointerdown" if is_left => point(props),
+            "pointerup" if is_left => {
+                let color = hex(screen.color_at(point(props)));
+                self.end_color(&[val("value", color)]);
+                return true;
+            }
+            "pointerdown" | "pointerup" => return true,
+            "keydown" => {
+                let far = if has(props, "mod-shift") { 10.0 } else { 1.0 };
+                let by = match get(props, "key").unwrap_or_default() {
+                    "ArrowLeft" => (-far, 0.0),
+                    "ArrowRight" => (far, 0.0),
+                    "ArrowUp" => (0.0, -far),
+                    "ArrowDown" => (0.0, far),
+                    // The key that has pressed the button may still be held.
+                    "Enter" | " " if has(props, "repeat") => return true,
+                    "Enter" | " " => {
+                        let color = hex(screen.color_at(eyedropper.at));
+                        self.end_color(&[val("value", color)]);
+                        return true;
+                    }
+                    "Escape" => {
+                        self.close();
+                        return true;
+                    }
+                    _ => return false,
+                };
+                screen.step(eyedropper.at, by, &area)
+            }
+            _ => return false,
+        };
+        // Where the pointer is within a pixel makes no difference.
+        let is_same = screen.pixel(to) == screen.pixel(eyedropper.at);
+        eyedropper.at = to;
+        if !is_same {
+            self.magnify();
+        }
+        true
     }
 
     // -- The small picture in the corner --------------------------------------------------
@@ -1086,6 +1251,7 @@ impl Capture {
                 }
             }
             ("overlay", _) => return self.overlay_event(kind, props),
+            ("colors", _) => return self.colors_event(kind, props),
             // What is pressed in the bar isn't for the overlay.
             ("bar" | "missing", "pointerdown" | "pointerup") => {}
             ("corner", _) => self.corner_event(kind, props),
@@ -1171,6 +1337,7 @@ impl Capture {
                 self.point_at_window();
                 self.draw();
             }
+            Asked::Colors(number) => self.read_colors(number, props),
             Asked::Other(what) => {
                 if let Some(error) = get(props, "error") {
                     self.note(what, error);
@@ -1190,6 +1357,10 @@ impl Capture {
                 ..
             } => {
                 let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                // It is answered when someone has chosen one.
+                if kind.as_str() == "color" && local(&target) == SELF {
+                    return self.take_color(seq, get(&props, "seat").unwrap_or_default());
+                }
                 let answer = match kind.as_str() {
                     "paste" => self.paste(local(&target), &props),
                     _ => vec![val("error", "unhandled")],
@@ -1205,7 +1376,9 @@ impl Capture {
             } => {
                 let is_handled = self.event(kind.as_str(), &id, &props);
                 let mut answer = vec![val("handled", is_handled.to_string())];
-                if kind.as_str() == "pointerdown" && matches!(local(&id), "overlay" | "corner") {
+                if kind.as_str() == "pointerdown"
+                    && matches!(local(&id), "overlay" | "corner" | "colors")
+                {
                     // It may leave the small picture before it has moved far enough, and the
                     // area may be drawn over the bar.
                     answer.push(val("capture", "true"));
@@ -1242,6 +1415,7 @@ impl Capture {
             Input::Saved(Ok(saved)) => self.saved(saved),
             Input::Saved(Err(e)) => self.note("There is no picture", &e),
             Input::Said(number, said) => self.said(number, said),
+            Input::Screen(number, screen) => self.got_colors(number, screen),
             Input::Inputs(inputs) => self.inputs = inputs,
             Input::Recovered(paths) => {
                 for path in paths {

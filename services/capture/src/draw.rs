@@ -2,10 +2,11 @@
 
 use byo::Prop;
 use byo_capture::sound::Input;
-use byo_kit::out::{flag, val};
+use byo_kit::out::{Image, flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
 use crate::encoder;
+use crate::eyedropper::SIDE;
 use crate::geometry::{Point, Rect, beside};
 use crate::settings::{Mode, Settings};
 use crate::tool::Tool;
@@ -365,6 +366,61 @@ pub fn countdown(seconds: u64, page: &mut Page) {
             let class = "text-3xl font-semibold text-fg tabular-nums";
             page.text("countdown-text", &seconds.to_string(), class);
             page.put("button", "do-cancel", &[val("label", "Cancel")]);
+        });
+    });
+}
+
+/// Gets all input while someone takes a color from the screen
+pub fn colors(page: &mut Page) {
+    let props = [
+        val(
+            "class",
+            "absolute left-0 top-0 w-full h-full overflow-clip pointer-events-auto",
+        ),
+        val("order", FRONT),
+        val("cursor", "crosshair"),
+        val(
+            "events",
+            "keydown capture, pointerenter, pointerdown, pointermove, pointerup",
+        ),
+        flag("focus-over"),
+    ];
+    page.put_with("view", "colors", &props, |page| {
+        let props = [
+            val("class", "absolute left-0 top-0 w-1 h-1"),
+            flag("focusable"),
+        ];
+        page.put("view", "colors-keys", &props);
+    });
+}
+
+/// What is around the pointer, much larger, and the color below it
+pub fn magnifier(at: Point, color: &str, image: &Image, screen: &Rect, page: &mut Page) {
+    let side = f64::from(SIDE);
+    // With its padding, and the line below the picture
+    let Point { x, y } = beside(at, (side + 14.0, side + 38.0), screen);
+    let class = format!(
+        "absolute left-[{x:.0}px] top-[{y:.0}px] rounded-lg border border-line bg-raised \
+         shadow-xl p-1.5 flex-col gap-1.5 pointer-events-none"
+    );
+    page.patch_with("view", "colors", |page| {
+        page.view("magnifier", &class, |page| {
+            let class = format!("w-[{SIDE}px] h-[{SIDE}px] rounded-sm");
+            let props = [val("class", class), image.prop("background-image")];
+            page.put("view", "magnified", &props);
+            page.view(
+                "magnifier-row",
+                "flex-row items-center gap-1.5 h-4",
+                |page| {
+                    let props = [
+                        val("class", "w-4 h-4 shrink-0 rounded-sm border border-line"),
+                        val("background-color", color),
+                    ];
+                    page.put("view", "magnifier-color", &props);
+                    let class = "text-xs text-fg tabular-nums whitespace-nowrap";
+                    page.text("magnifier-text", color, class);
+                },
+            );
         });
     });
 }

@@ -72,6 +72,42 @@ name = "media"
 command = "cargo run -p byo-media"
 rules = ["allow claim media-view"]
 
+# Asks people whether an app may do something
+[[process]]
+name = "permissions"
+command = "cargo run -p byo-permissions"
+profile = "permissions"
+
+# Who is in address books
+[[process]]
+name = "contacts"
+command = "cargo run -p byo-contacts"
+
+# What was copied, also after an app has ended
+[[process]]
+name = "clipboard"
+command = "cargo run -p byo-clipboard"
+profile = "input"
+rules = ["allow make clipboard-history"]
+
+# Choosing colors and pictures, drawing on them, and printing
+[[process]]
+name = "pickers"
+command = "cargo run -p byo-pickers"
+rules = ["allow claim color-well,color-picker,color-dialog,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
+
+# Websites in apps
+[[process]]
+name = "webview"
+command = "cargo run -p byo-webview"
+rules = ["allow claim web-view"]
+
+# Pictures and videos of the screen
+[[process]]
+name = "capture"
+command = "cargo run -p byo-capture"
+profile = "screen"
+
 # Emoji, symbols and all other characters, also where someone types
 [[process]]
 name = "characters"

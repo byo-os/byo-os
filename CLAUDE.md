@@ -327,7 +327,7 @@ Known built-in events parse as keywords with typed fields in the
 the protocol extensible.
 
 **Input events (`!`):**
-- `click`, `keydown`, `keyup`, `pointer`, `scroll`
+- `click`, `keydown`, `keyup`, `pointer`, `scroll`, `pinch`
 - `focus`, `blur`, `resize`
 - `textinput`, `composition` — finished and unfinished text to insert
 - `dragover`, `dragleave`, `drop`, `dragtarget`, `dragend` — dragging something
@@ -736,6 +736,15 @@ file if it is large. If the owner ends, `byo-clipboard` takes over. What someone
 can be dragged. See
 [`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
 
+`byo-clipboard` also keeps what was copied before, and has a panel for it (⌃⌘V). The app is `byo-clipboard-history`. See
+[`services/clipboard/CLIPBOARD_HISTORY.md`](services/clipboard/CLIPBOARD_HISTORY.md).
+
+### Colors, pictures, marks and printing
+
+`byo-pickers` has a `color-well`, `color-picker` and `color-dialog`, an `image-picker` that also crops, an `annotation-view` to draw
+on pictures and PDFs, and a `print-dialog`. The app for colors is `byo-color-picker`. See
+[`services/pickers/PICKERS.md`](services/pickers/PICKERS.md).
+
 ### Notifications, tray icons and so on
 
 What programs tell the desktop are ordinary objects that others observe: `notification`,
@@ -770,19 +779,47 @@ NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` 
 ### Calendars
 
 `byo-calendar` reads and writes folders of `.ics` files, reminds of what is in them, and answers `?events`. The app for
-them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
+them is `byo-agenda`. It also has reminders, in `reminder-list` objects, and answers `?reminders`. The app for those is
+`byo-reminders`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
+
+### Contacts
+
+`byo-contacts` reads and writes folders of vCard files, and answers `?contacts`, `?complete` and `?birthdays`. Only programs with
+the profile `contacts` or `people` may ask. The app is `byo-address-book`. See
+[`services/contacts/CONTACTS.md`](services/contacts/CONTACTS.md).
 
 ### Small apps
 
 `byo-notes` keeps Markdown files in folders. `byo-editor` changes text files, plain or `.rtf`. Both use the `text-field` of the
 text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3. `byo-task-manager` shows processes, how busy the
 computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
+`byo-solitaire` and `byo-minefield` are games, with pieces from `byo-os/games` or their own drawings.
 
 ### Licenses
 
 `byo-licenses` shows who made what is in BYO/OS and on the computer, and under which licenses. It also has the windows
 about our apps (`about:<app-id>`). `byo-licenses-collect` writes the list of what we ship. What cargo doesn't know belongs
 into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/LICENSES.md).
+
+### Maps
+
+`byo-maps` shows OpenStreetMap, with tiles as views. What it sends to whom is in [`apps/maps/MAPS.md`](apps/maps/MAPS.md).
+
+### Torrents
+
+`byo-torrents` is a window for a private Transmission, which is a separate program. See
+[`apps/torrents/TORRENTS.md`](apps/torrents/TORRENTS.md).
+
+### Agents
+
+`byo-agents` talks to coding agents over the Agent Client Protocol, which it starts as programs. What they write is only
+data, and what they ask for is only done if someone allows it. See [`apps/agents/AGENTS-APP.md`](apps/agents/AGENTS-APP.md).
+
+### Pictures and sound that are recorded
+
+`byo-capture` takes pictures and videos of the screen (⇧⌘3 to ⇧⌘5), with `?screenshot` of the compositor and the program `ffmpeg`. Apps
+can only ask for its bar, with `.show capture:capture mode=area`. `byo_capture::sound` records from microphones, also for
+`byo-audio-recorder`. See [`services/capture/CAPTURE.md`](services/capture/CAPTURE.md).
 
 ### Passwords
 
@@ -798,7 +835,9 @@ for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
 ### The browser
 
 `byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is
-around the pages is ours. See [`apps/browser/BROWSER.md`](apps/browser/BROWSER.md).
+around the pages is ours. See [`apps/browser/BROWSER.md`](apps/browser/BROWSER.md). `byo-webview` shows websites in other apps, as
+`web-view`, also untrusted documents such as mail (`untrusted`), and `byo-web-app` runs those that were installed as apps. See
+[`services/webview/WEBVIEW.md`](services/webview/WEBVIEW.md).
 
 ### Search
 
@@ -811,6 +850,13 @@ The orchestrator has rules for what each program may do to others, such as `deny
 *!keydown` or `allow claim button`, in profiles that `system.toml` gives to them. The last one that fits counts. Apps can't type
 for others, see what they show, or claim types without a dot. A new daemon needs a rule for what
 it claims there. See [`system/orchestrator/FIREWALL.md`](system/orchestrator/FIREWALL.md).
+
+### Permissions and sandboxes
+
+Apps that aren't ours have to ask people for calendars, the screen and so on. The orchestrator holds back what they want, and
+`byo-permissions` asks. Something that only people may press has the flag `only-people`. Apps that open no files can have a
+sandbox (`X-BYO-Sandbox`). See [`PERMISSIONS.md`](system/orchestrator/PERMISSIONS.md) and
+[`SANDBOX.md`](system/orchestrator/SANDBOX.md).
 
 ### Starting programs, and which apps there are
 

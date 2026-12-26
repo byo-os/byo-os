@@ -1,0 +1,300 @@
+//! Choosing colors and pictures, drawing on pictures and documents, and printing, for all apps. See `PICKERS.md`.
+
+mod annotate;
+mod chooser;
+mod color;
+mod colors;
+mod crayons;
+mod crop;
+mod cx;
+mod images;
+mod impose;
+mod ink;
+mod letters;
+mod marks;
+mod paint;
+mod paper;
+mod pdf;
+mod pixels;
+mod print;
+mod printers;
+mod saved;
+mod sheets;
+mod stamps;
+
+use std::collections::HashMap;
+use std::io;
+use std::sync::mpsc::{self, Sender};
+
+use byo::protocol::RequestKind;
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::props::{get, has, number};
+
+use crate::annotate::Annotate;
+use crate::colors::{Dialog, Picker, Well};
+use crate::cx::{Answer, Cx, Input, Item};
+use crate::images::ImagePicker;
+use crate::print::Print;
+use crate::saved::Saved;
+
+const TYPES: [&str; 6] = [
+    "color-well",
+    "color-picker",
+    "color-dialog",
+    "image-picker",
+    "annotation-view",
+    "print-dialog",
+];
+
+/// Messages and requests that these take, besides what everyone gets
+const HANDLED: [&str; 5] = [
+    "color-well?focus",
+    "color-well?open",
+    "annotation-view?focus",
+    "annotation-view?do",
+    "annotation-view?save",
+];
+
+/// Files that people may want to choose, for a file dialog
+const PICTURES: &str =
+    "Pictures:*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif *.avif;All:*";
+
+/// The same for a view of files
+const PATTERNS: &str =
+    "*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif *.avif";
+
+/// An ID that an app has written in a prop of an object. Without a client, it is one of its own.
+fn whole(id: &str, object: &str) -> String {
+    match (id.contains(':'), object.split_once(':')) {
+        (false, Some((client, _))) => format!("{client}:{id}"),
+        _ => id.to_owned(),
+    }
+}
+
+fn local(id: &str) -> &str {
+    id.split_once(':').map_or(id, |(_, local)| local)
+}
+
+struct Pickers {
+    cx: Cx,
+    items: HashMap<u64, Box<dyn Item>>,
+    /// By the object that an app has made
+    numbers: HashMap<String, u64>,
+    next: u64,
+}
+
+impl Pickers {
+    fn new(out: SharedOut, saved: Saved, sender: Sender<Input>) -> Self {
+        Self {
+            cx: Cx::new(out, saved, sender),
+            items: HashMap::new(),
+            numbers: HashMap::new(),
+            next: 0,
+        }
+    }
+
+    fn start(&self) {
+        self.cx.out.batch(|em| {
+            em.claim_many(&TYPES)?;
+            em.handle_many(&HANDLED)?;
+            em.observe_many(&["capture-tool"])
+        });
+        // Only there to know how large the screen is
+        let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
+        let screen = [
+            val("order", "-1000"),
+            val("class", class),
+            val("events", "resize"),
+        ];
+        self.cx.page(|page| page.put("view", "screen", &screen));
+    }
+
+    fn make(&self, kind: &str, number: u64, object: &str) -> Option<Box<dyn Item>> {
+        Some(match kind {
+            "color-well" => Box::new(Well::new(number, object)),
+            "color-picker" => Box::new(Picker::new(number, object, &self.cx)),
+            "color-dialog" => Box::new(Dialog::new(number, object, &self.cx)),
+            "image-picker" => Box::new(ImagePicker::new(number, object)),
+            "annotation-view" => Box::new(Annotate::new(number, object)),
+            "print-dialog" => Box::new(Print::new(number, object)),
+            _ => return None,
+        })
+    }
+
+    fn expand(&mut self, seq: u64, object: &str, props: &[Prop]) {
+        let mut number = self.numbers.get(object).copied();
+        if number.is_none() {
+            self.next += 1;
+            let kind = get(props, "kind").unwrap_or_default();
+            if let Some(item) = self.make(kind, self.next, object) {
+                self.items.insert(self.next, item);
+                self.numbers.insert(object.to_owned(), self.next);
+                number = Some(self.next);
+            }
+        }
+        let Self { cx, items, .. } = self;
+        let item = number.and_then(|n| items.get_mut(&n));
+        let Some(item) = item else {
+            cx.out.batch(|em| em.expanded_with(seq, |_| Ok(())));
+            return;
+        };
+        let commands = item.expand(props, cx);
+        cx.out
+            .batch(|em| em.expanded_with(seq, |em| em.raw(&commands)));
+        item.sent(cx);
+    }
+
+    fn remove(&mut self, object: &str) {
+        let number = self.numbers.remove(object);
+        if let Some(mut item) = number.and_then(|n| self.items.remove(&n)) {
+            item.end(&mut self.cx);
+        }
+    }
+
+    /// The item that a part belongs to, and what that is called there
+    fn part<'a>(&mut self, id: &'a str) -> Option<(&mut Box<dyn Item>, &mut Cx, &'a str)> {
+        let (number, part) = id.strip_prefix('p')?.split_once('-')?;
+        let item = self.items.get_mut(&number.parse().ok()?)?;
+        Some((item, &mut self.cx, part))
+    }
+
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Answer {
+        let id = local(id);
+        match (id, kind) {
+            // Whether this still runs
+            (_, "ping") => return Answer::Yes,
+            ("screen", "resize") => {
+                let side = |name| number(props, name).unwrap_or(0.0);
+                self.cx.screen = (side("width"), side("height"));
+                return Answer::No;
+            }
+            _ => {}
+        }
+        match self.part(id) {
+            Some((item, cx, part)) => item.event(kind, part, props, cx),
+            None => Answer::No,
+        }
+    }
+
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                if kind == RequestKind::Expand {
+                    return self.expand(seq, &target, &props);
+                }
+                let number = self.numbers.get(&target);
+                match number.and_then(|n| self.items.get_mut(n)) {
+                    Some(item) => item.request(kind.as_str(), seq, &props, &mut self.cx),
+                    None => {
+                        let answer = [val("error", "unhandled")];
+                        self.cx.respond(kind.as_str(), seq, &answer);
+                    }
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let answer = self.event(kind.as_str(), &id, &props);
+                let mut said = vec![val("handled", (answer != Answer::No).to_string())];
+                if answer == Answer::Capture {
+                    said.push(val("capture", "true"));
+                }
+                self.cx.out.batch(|em| em.ack(kind.as_str(), seq, &said));
+            }
+            Command::Response { seq, props, .. } => {
+                if let Some((number, tag)) = self.cx.asked(seq)
+                    && let Some(item) = self.items.get_mut(&number)
+                {
+                    item.answered(tag, &props, &mut self.cx);
+                }
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } => {
+                let number = self.numbers.get(&*target);
+                if let Some(item) = number.and_then(|n| self.items.get_mut(n)) {
+                    item.message(kind.as_str(), &props, &mut self.cx);
+                }
+            }
+            Command::Upsert { kind, props, .. } if kind == "state" => {
+                // From before a crash
+                if let Some(object) = get(&props, "for") {
+                    self.cx.restored.insert(object.to_owned(), props);
+                }
+            }
+            Command::Upsert { kind, id, props } if kind == "capture-tool" => {
+                // Only a newer one can say what color something has.
+                self.cx.eyedropper = has(&props, "colors").then(|| id.to_string());
+            }
+            Command::Destroy { kind, id } if kind == "capture-tool" => {
+                if self.cx.eyedropper.as_deref() == Some(&*id) {
+                    self.cx.eyedropper = None;
+                }
+            }
+            Command::Destroy { kind, id } if TYPES.iter().any(|t| kind == **t) => {
+                self.remove(&id);
+            }
+            _ => {}
+        }
+    }
+
+    fn input(&mut self, input: Input) {
+        match input {
+            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Done(number, done) => {
+                if let Some(item) = self.items.get_mut(&number) {
+                    item.done(done, &mut self.cx);
+                }
+            }
+            Input::End => {}
+        }
+        for begin in std::mem::take(&mut self.cx.begun) {
+            self.next += 1;
+            let mut item = begin(self.next);
+            item.sent(&mut self.cx);
+            self.items.insert(self.next, item);
+        }
+        self.items.retain(|_, item| !item.is_over());
+        if std::mem::take(&mut self.cx.have_colors_changed) {
+            for item in self.items.values_mut() {
+                item.colors_changed(&mut self.cx);
+            }
+        }
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let saved = Saved::load(saved::folder().join("colors.txt"));
+    let (sender, inputs) = mpsc::channel();
+    let mut pickers = Pickers::new(SharedOut::new(io::stdout()), saved, sender.clone());
+    pickers.start();
+    std::thread::spawn(pixels::tidy);
+    std::thread::spawn(move || {
+        // Nobody listens any more if everything ends.
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        drop(sender.send(Input::End));
+    });
+    for input in inputs {
+        if matches!(input, Input::End) {
+            break;
+        }
+        pickers.input(input);
+    }
+}
+
+#[cfg(test)]
+mod tests;

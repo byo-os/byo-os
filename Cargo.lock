@@ -2408,6 +2408,28 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-clipboard-history"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-clipboard",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-color-picker"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-commands"
 version = "0.1.0"
 dependencies = [
@@ -2714,6 +2736,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-maps"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-media"
 version = "0.1.0"
 dependencies = [
@@ -2814,6 +2850,30 @@ dependencies = [
  "tracing-subscriber",
  "twofish",
  "zeroize",
+]
+
+[[package]]
+name = "byo-permissions"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-pickers"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "flate2",
+ "image",
+ "tiny-skia 0.12.0",
+ "tracing",
+ "tracing-subscriber",
+ "ttf-parser",
 ]
 
 [[package]]
@@ -2968,6 +3028,19 @@ dependencies = [
  "byo",
  "byo-kit",
  "byo-pointers",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-torrents"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde_json",
  "tracing",
  "tracing-subscriber",
 ]

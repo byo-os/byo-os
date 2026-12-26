@@ -1,0 +1,323 @@
+//! A box of sixty crayons, which get shorter the more they are used.
+
+use std::path::PathBuf;
+use std::sync::LazyLock;
+
+use byo_kit::icons::{self, Picture};
+
+use crate::color::Color;
+
+pub const IN_ROW: usize = 10;
+
+/// How far apart they are, and how far a row is in front of the one behind it
+pub const APART: f64 = 28.0;
+pub const BEHIND: f64 = 42.0;
+
+/// How high the picture of one is
+pub const HEIGHT: f64 = 96.0;
+
+/// How far one comes out of the box that is chosen
+pub const LIFT: f64 = 10.0;
+
+/// The space above the tip of a new one
+const ABOVE: f64 = 6.0;
+
+/// After how many uses there is less of one. Each piece takes longer than the last one.
+const WEAR: [u32; 7] = [2, 6, 12, 21, 34, 52, 77];
+
+/// How many pictures there are, from a new one to a stub
+pub const STAGES: usize = WEAR.len() + 1;
+
+/// The names, row by row, from the back to the front
+pub const ALL: [(&str, u32); 60] = [
+    ("Fire engine", 0xd91e18),
+    ("Paprika", 0xc2401c),
+    ("Campfire", 0xf26b1d),
+    ("Apricot jam", 0xf9a03f),
+    ("Marigold", 0xf7b500),
+    ("Taxi", 0xffd400),
+    ("Lemon peel", 0xffee58),
+    ("Pear skin", 0xc6d93b),
+    ("Granny's apple", 0x8bc53f),
+    ("Tennis court", 0x3f8f3a),
+    ("Rose hip", 0xb51235),
+    ("Raspberry", 0xe02a5f),
+    ("Flamingo", 0xfc7a93),
+    ("Salmon run", 0xff8c78),
+    ("Peach fuzz", 0xffc3a0),
+    ("Custard", 0xffe9a8),
+    ("Lime soda", 0xd2f56b),
+    ("Spring leaf", 0x9fe07a),
+    ("Mint tea", 0x98e3bd),
+    ("Pine needle", 0x1f5c3f),
+    ("Beetroot", 0x7a1244),
+    ("Fuchsia hedge", 0xd62598),
+    ("Bubble gum", 0xff9ccd),
+    ("Orchid", 0xd87fd9),
+    ("Grape soda", 0x8e3bb8),
+    ("Aubergine", 0x471f56),
+    ("Lavender field", 0xa99be0),
+    ("Violet hour", 0x5b45c4),
+    ("Wisteria", 0xc8b8f2),
+    ("Plum cake", 0x683a5e),
+    ("Midnight train", 0x151f45),
+    ("School uniform", 0x233a78),
+    ("Swimming pool", 0x35a7e0),
+    ("Cornflower", 0x5c86ea),
+    ("Blueprint", 0x1d4fb8),
+    ("Clear sky", 0x8fceff),
+    ("Glacier", 0xcdecf7),
+    ("Lagoon", 0x12b5b0),
+    ("Peacock", 0x0b6e78),
+    ("Harbor fog", 0x8fa8b3),
+    ("Toffee", 0xb06f2e),
+    ("Terracotta", 0xc46a48),
+    ("Cinnamon stick", 0x8c4a25),
+    ("Cocoa powder", 0x5a3421),
+    ("Coffee bean", 0x38231a),
+    ("Biscuit", 0xe3bd86),
+    ("Sandcastle", 0xe6d3a5),
+    ("Straw hat", 0xf0dc9a),
+    ("Khaki tent", 0x9a8f5a),
+    ("Olive jar", 0x6b6a26),
+    ("Blackboard", 0x252b2a),
+    ("Coal cellar", 0x0a0a0a),
+    ("Wet slate", 0x464c54),
+    ("Pencil lead", 0x6e6e73),
+    ("Rain cloud", 0x95979c),
+    ("Tin can", 0xb8babd),
+    ("Pebble", 0xd3d1cb),
+    ("Porcelain", 0xeeeeea),
+    ("Fresh snow", 0xffffff),
+    ("Candle wax", 0xfbf5df),
+];
+
+pub fn color(crayon: usize) -> Color {
+    let code = ALL.get(crayon).map_or(0, |c| c.1);
+    let [_, r, g, b] = code.to_be_bytes();
+    Color::from_bytes([r, g, b, 255])
+}
+
+/// Which picture shows one that was used so often
+pub fn stage(uses: u32) -> usize {
+    WEAR.iter().take_while(|w| uses >= **w).count()
+}
+
+/// Where the left and the top of the space of a crayon are. Its picture is as high as all are.
+pub fn place(crayon: usize) -> (f64, f64) {
+    let (row, column) = (crayon / IN_ROW, crayon % IN_ROW);
+    (column as f64 * APART, LIFT + row as f64 * BEHIND)
+}
+
+/// How much space all of them take
+pub fn size() -> (f64, f64) {
+    let rows = ALL.len().div_ceil(IN_ROW);
+    (
+        IN_ROW as f64 * APART,
+        LIFT + (rows - 1) as f64 * BEHIND + HEIGHT,
+    )
+}
+
+/// The one that is seen at a point. A row hides what is behind it.
+pub fn at(x: f64, y: f64) -> Option<usize> {
+    let (width, height) = size();
+    if !(0.0..width).contains(&x) || !(0.0..height).contains(&y) {
+        return None;
+    }
+    let rows = ALL.len().div_ceil(IN_ROW);
+    let row = ((y - LIFT - ABOVE) / BEHIND).max(0.0) as usize;
+    Some(row.min(rows - 1) * IN_ROW + (x / APART) as usize)
+}
+
+/// The next one in some direction, for the arrow keys
+pub fn step(crayon: usize, key: &str) -> Option<usize> {
+    let next = match key {
+        "ArrowLeft" => crayon.checked_sub(1)?,
+        "ArrowRight" => crayon + 1,
+        "ArrowUp" => crayon.checked_sub(IN_ROW)?,
+        "ArrowDown" => crayon + IN_ROW,
+        _ => return None,
+    };
+    (next < ALL.len()).then_some(next)
+}
+
+/// A picture of a crayon in its color. Where the original is red, there is the color, with the light and the shade
+/// that it has. White and black stay what they are.
+pub fn tint(red: &Picture, color: Color) -> Picture {
+    let color = [color.r, color.g, color.b];
+    let pixels = red.rgba.as_chunks::<4>().0.iter();
+    let rgba = pixels.flat_map(|[r, g, _, a]| {
+        let (high, low) = (f64::from(*r), f64::from(*g));
+        let [r, g, b] = color.map(|c| (low + (high - low) * c).round() as u8);
+        [r, g, b, *a]
+    });
+    Picture {
+        width: red.width,
+        height: red.height,
+        rgba: rgba.collect(),
+    }
+}
+
+/// Without what is empty at the left and right, but with the crayon still in the middle
+fn trim(picture: Picture) -> Picture {
+    let (width, height) = (picture.width as usize, picture.height as usize);
+    let pixels = picture.rgba.as_chunks::<4>().0;
+    let used = (0..width).filter(|x| (0..height).any(|y| pixels[y * width + x][3] > 0));
+    let from_edge = used.map(|x| x.min(width - 1 - x)).min();
+    let Some(cut) = from_edge.filter(|c| *c > 0) else {
+        return picture;
+    };
+    let rows = pixels.chunks(width).flat_map(|row| &row[cut..width - cut]);
+    Picture {
+        width: (width - 2 * cut) as u32,
+        height: picture.height,
+        rgba: rows.flatten().copied().collect(),
+    }
+}
+
+/// The red pictures of all stages, twice as large as they are shown
+pub fn pictures() -> &'static [Picture] {
+    static ALL: LazyLock<Vec<Picture>> = LazyLock::new(|| {
+        let size = HEIGHT as u32 * 2;
+        let of = |stage: usize| {
+            let read = files(stage).find_map(|f| std::fs::read(f).ok());
+            let picture = read.and_then(|data| icons::decode(&data, size));
+            trim(picture.unwrap_or_else(|| drawn(stage, size)))
+        };
+        (0..STAGES).map(of).collect()
+    });
+    &ALL
+}
+
+/// Where a picture can be. The size that is the next larger one is the best.
+fn files(stage: usize) -> impl Iterator<Item = PathBuf> {
+    let program = std::env::current_exe().and_then(|p| p.canonicalize());
+    let program = program.unwrap_or_default();
+    // Next to the folder of our programs, such as `/usr/share` for `/usr/bin`, or where this was built
+    let own = program.ancestors().nth(2);
+    let own = own.map(|f| f.join("share/byo-os/crayons"));
+    let built: Vec<_> = program
+        .ancestors()
+        .map(|f| f.join("assets/nudge/crayons"))
+        .collect();
+    let data = byo_kit::types::data_folders();
+    let data = data.into_iter().rev().map(|f| f.join("byo-os/crayons"));
+    let folders = data.chain(own).chain(built);
+    folders.flat_map(move |folder| {
+        ["256", "512", "1024", "128"]
+            .map(|size| folder.join(size).join(format!("crayon-{stage}.png")))
+    })
+}
+
+/// A simple one, for as long as there is no picture
+fn drawn(stage: usize, size: u32) -> Picture {
+    // It stands on the floor, and gets shorter at the tip. The paper is torn off after it.
+    let top = 6.0 + 9.6 * stage as f64;
+    let paper = (top + 21.0).min(88.0);
+    // The more it was used, the blunter it is.
+    let blunt = 2.0 + 0.7 * stage as f64;
+    let (left, right) = (38.0, 62.0);
+    let svg = format!(
+        "<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100'>\
+         <defs><linearGradient id='g'>\
+         <stop offset='0' stop-color='#a00000'/><stop offset='0.3' stop-color='#ff4040'/>\
+         <stop offset='0.55' stop-color='#f00000'/><stop offset='1' stop-color='#800000'/>\
+         </linearGradient></defs>\
+         <path d='M{} {top} L{} {top} L58.5 {} L58.5 99 L41.5 99 L41.5 {} Z' fill='url(#g)'/>\
+         <rect x='{left}' y='{paper}' width='24' height='{}' rx='1.5' fill='url(#g)'/>\
+         <path d='M{left} {} H{right} M{left} 93 H{right}' stroke='#300000' stroke-width='1.6'/>\
+         </svg>",
+        50.0 - blunt,
+        50.0 + blunt,
+        top + 15.0,
+        top + 15.0,
+        98.5 - paper,
+        paper + 5.0,
+    );
+    icons::decode(svg.as_bytes(), size).unwrap_or(Picture {
+        width: 1,
+        height: 1,
+        rgba: vec![0; 4],
+    })
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn they_get_shorter() {
+        assert_eq!((stage(0), stage(1), stage(2)), (0, 0, 1));
+        assert_eq!((stage(76), stage(77), stage(u32::MAX)), (6, 7, 7));
+        assert!((0..100).map(stage).is_sorted());
+        let heights: Vec<usize> = (0..STAGES)
+            .map(|s| {
+                let picture = drawn(s, 100);
+                let pixels = picture.rgba.as_chunks::<4>().0;
+                pixels
+                    .chunks(100)
+                    .filter(|row| row.iter().any(|p| p[3] > 128))
+                    .count()
+            })
+            .collect();
+        assert!(heights.is_sorted_by(|a, b| a > b), "{heights:?}");
+        assert!(heights[STAGES - 1] > 10);
+    }
+
+    #[test]
+    fn each_has_a_name_of_its_own() {
+        let mut names: Vec<_> = ALL.iter().map(|c| c.0).collect();
+        names.sort_unstable();
+        names.dedup();
+        assert_eq!(names.len(), ALL.len());
+        let mut colors: Vec<_> = ALL.iter().map(|c| c.1).collect();
+        colors.sort_unstable();
+        colors.dedup();
+        assert_eq!(colors.len(), ALL.len());
+        assert_eq!(color(5).hex(), "#ffd400");
+    }
+
+    #[test]
+    fn where_they_are() {
+        for crayon in 0..ALL.len() {
+            let (x, y) = place(crayon);
+            assert_eq!(at(x + APART / 2.0, y + ABOVE + 10.0), Some(crayon));
+        }
+        // The last row can be seen down to the floor.
+        let (width, height) = size();
+        assert_eq!(at(width - 1.0, height - 1.0), Some(59));
+        assert_eq!(at(width, 5.0), None);
+        assert_eq!(at(-1.0, 5.0), None);
+        assert_eq!(step(0, "ArrowLeft"), None);
+        assert_eq!(step(12, "ArrowDown"), Some(22));
+        assert_eq!(step(55, "ArrowDown"), None);
+    }
+
+    #[test]
+    fn colors_instead_of_red() {
+        let red = Picture {
+            width: 4,
+            height: 1,
+            rgba: vec![
+                255, 255, 255, 255, 0, 0, 0, 255, 255, 0, 0, 128, 128, 0, 0, 255,
+            ],
+        };
+        let blue = tint(&red, Color::new(0.0, 0.2, 1.0));
+        assert_eq!(blue.rgba[..4], [255; 4]);
+        assert_eq!(blue.rgba[4..8], [0, 0, 0, 255]);
+        assert_eq!(blue.rgba[8..12], [0, 51, 255, 128]);
+        assert_eq!(blue.rgba[12..], [0, 26, 128, 255]);
+    }
+
+    #[test]
+    fn nothing_at_the_sides() {
+        let mut rgba = vec![0; 6 * 4];
+        rgba[2 * 4 + 3] = 9;
+        let picture = trim(Picture {
+            width: 6,
+            height: 1,
+            rgba,
+        });
+        assert_eq!((picture.width, picture.rgba[3]), (2, 9));
+    }
+}

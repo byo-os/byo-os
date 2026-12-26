@@ -24,6 +24,22 @@ options have where to save, a timer, whether the pointer is on it, and what to r
 Afterwards there is a small picture in the corner for a few seconds. A click opens it, it can be dragged to where it is
 needed, and the right button has a menu. The file exists already, so nothing is lost if one ignores it.
 
+## Colors
+
+The flag `colors` of our `capture-tool` says that others can ask for a color of the screen:
+
+```
+?color 0 capture:capture seat=compositor:seat
+.color 0 value="#1d4ed8"
+```
+
+A magnifier with the pixels around the pointer comes up. A click takes the one in the middle, and so does Enter, after the arrow
+keys have moved it by one pixel, or by ten with Shift. Escape answers `error=cancelled`, and so does anything else that needs
+the screen, such as ⇧⌘4. With `error=locked`, the screen was locked.
+
+The colors are those from when it was asked, even if something moves. Whoever asks gets the one that a person has chosen, and
+nothing else. Even so, programs need a rule for it, such as `allow ask capture-tool?color`.
+
 ## Recording
 
 A red sign is in the menu bar as long as something is recorded, and a click on it stops that. Its menu can also pause it.
