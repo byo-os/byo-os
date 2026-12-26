@@ -85,6 +85,7 @@ impl Plugin for ByoPlugin {
         redraw_until_ready(app);
 
         add_pointer_events(app);
+        events::gesture::build_touchpads(app);
         add_seats(app);
     }
 }
@@ -247,6 +248,7 @@ pub fn add_pointer_events(app: &mut App) {
             ),
         );
     observers::register_observers(app);
+    events::gesture::build(app);
     app.add_systems(PostUpdate, crate::cursor::update_cursor);
 }
 

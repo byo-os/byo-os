@@ -188,6 +188,7 @@ mod tests {
             ("relief", include_str!("relief.wgsl")),
             ("group", include_str!("group.wgsl")),
             ("blur", include_str!("blur.wgsl")),
+            ("reduce", include_str!("reduce.wgsl")),
         ] {
             if let Err(error) = naga::front::wgsl::parse_str(code) {
                 panic!("{name}: {}", error.emit_to_string(code));

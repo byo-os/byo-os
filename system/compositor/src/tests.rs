@@ -2901,3 +2901,160 @@ fn other_fonts_are_found_without_losing_ours() {
     let mut cx = app.world_mut().resource_mut::<bevy::text::FontCx>();
     assert!(cx.collection.family_id("BYO Symbols").is_some());
 }
+
+/// Put a finger on the screen, move it or lift it, as the window would report it.
+fn finger(app: &mut App, id: u64, phase: bevy::input::touch::TouchPhase, x: f32, y: f32) {
+    let world = app.world_mut();
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .unwrap();
+    let touch = bevy::input::touch::TouchInput {
+        phase,
+        position: Vec2::new(x, y),
+        window,
+        force: None,
+        id,
+    };
+    world.write_message(WindowEvent::from(touch));
+    world.write_message(touch);
+}
+
+#[test]
+fn fingers_pinch() {
+    use bevy::input::touch::TouchPhase::{Ended, Moved, Started};
+    let (mut app, output) = app_with_output();
+    let kinds = "pointerdown, pointermove, pointerup, pointercancel, click";
+    send(
+        &mut app,
+        &format!(
+            "+view outer width=400 height=200 events=\"pinch, {kinds}\" {{
+                +view inner width=400 height=200
+            }}"
+        ),
+    );
+    let update = |app: &mut App| {
+        app.update();
+        app.update();
+        answer(app, &output, "handled=true")
+    };
+    finger(&mut app, 1, Started, 100.0, 50.0);
+    let sent = update(&mut app);
+    assert!(sent.contains(&"pointerdown outer x=100".into()), "{sent:?}");
+    // With the second one, neither is a pointer any more.
+    finger(&mut app, 2, Started, 200.0, 50.0);
+    let sent = update(&mut app);
+    assert_eq!(sent, ["pointercancel outer x=100", "pinch outer x=150"]);
+    finger(&mut app, 2, Moved, 300.0, 50.0);
+    app.update();
+    app.update();
+    let sent = output.take_now();
+    for part in [
+        "!pinch 1 outer x=200.0",
+        "phase=move",
+        "scale=2.0",
+        "source=touch",
+    ] {
+        assert!(sent.contains(part), "{part}: {sent}");
+    }
+    assert!(!sent.contains("pointermove"), "{sent}");
+    send(&mut app, "!ack pinch 1 handled=true");
+    finger(&mut app, 2, Ended, 300.0, 50.0);
+    let sent = update(&mut app);
+    assert_eq!(sent, ["pinch outer x=200"]);
+    // The one that is left does nothing.
+    finger(&mut app, 1, Moved, 120.0, 50.0);
+    finger(&mut app, 1, Ended, 120.0, 50.0);
+    assert!(update(&mut app).is_empty());
+    finger(&mut app, 3, Started, 100.0, 50.0);
+    let sent = update(&mut app);
+    assert!(sent.contains(&"pointerdown outer x=100".into()), "{sent:?}");
+}
+
+/// Turn the wheel, as the window would report it.
+fn wheel(app: &mut App, lines: f32) {
+    let world = app.world_mut();
+    let window = world
+        .query_filtered::<Entity, With<PrimaryWindow>>()
+        .single(world)
+        .unwrap();
+    let event = bevy::input::mouse::MouseWheel {
+        unit: bevy::input::mouse::MouseScrollUnit::Line,
+        x: 0.0,
+        y: lines,
+        window,
+        phase: bevy::input::touch::TouchPhase::Moved,
+    };
+    world.write_message(WindowEvent::from(event));
+    world.write_message(event);
+    app.update();
+    app.update();
+}
+
+#[test]
+fn the_wheel_pinches_with_ctrl() {
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view a:v width=100 height=100 events=\"pinch passive\"
+         +view b:v class=absolute left=200 width=100 height=100 events=\"scroll passive\"",
+    );
+    mouse(&mut app, 40.0, 50.0, None);
+    output.take_now();
+    wheel(&mut app, 1.0);
+    let sent = output.take_now();
+    assert!(!sent.contains("pinch"), "{sent}");
+    let keys = |app: &mut App, is_held: bool| {
+        let mut keys = app.world_mut().resource_mut::<ButtonInput<KeyCode>>();
+        match is_held {
+            true => keys.press(KeyCode::ControlLeft),
+            false => keys.release(KeyCode::ControlLeft),
+        }
+    };
+    keys(&mut app, true);
+    wheel(&mut app, 1.0);
+    let sent = output.take_now();
+    for part in [
+        "phase=start",
+        "phase=move",
+        "source=wheel",
+        "scale=1.22140",
+        "mod-ctrl",
+    ] {
+        assert!(sent.contains(part), "{part}: {sent}");
+    }
+    keys(&mut app, false);
+    app.update();
+    assert!(output.take_now().contains("phase=end"));
+    // Those who don't know about it get what they always got.
+    keys(&mut app, true);
+    mouse(&mut app, 240.0, 50.0, None);
+    wheel(&mut app, 1.0);
+    let sent = output.take_now();
+    assert!(sent.contains(" b:v") && !sent.contains("pinch"), "{sent}");
+}
+
+#[test]
+fn small_groups_are_drawn_with_more_pixels() {
+    use crate::render::detail::Drawing;
+    let mut app = app();
+    send(
+        &mut app,
+        "+view r class=\"w-full h-full\" { +layer l class=\"absolute\" width=400 height=200 scale=0.5 background-color=red }",
+    );
+    app.update();
+    let drawing = |app: &App| {
+        *app.world()
+            .get::<Drawing>(get::<Group>(app, "l").camera)
+            .unwrap()
+    };
+    assert_eq!(drawing(&app).drawn.density, 2.0);
+    assert_eq!(drawing(&app).image.density, 1.0);
+    // It counts what is around it, too.
+    send(&mut app, "@layer l scale=1 @view r scale=0.25");
+    app.update();
+    assert_eq!(drawing(&app).drawn.density, 4.0);
+    send(&mut app, "@view r scale=0.8");
+    app.update();
+    assert_eq!(drawing(&app).reduction(), None);
+}

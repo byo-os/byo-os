@@ -6,15 +6,19 @@ use std::time::Duration;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::ecs::system::SystemParam;
 use bevy::prelude::*;
-use bevy::render::render_resource::{PollType, TextureFormat};
+use bevy::render::render_resource::PollType;
 use bevy::render::renderer::RenderDevice;
 use bevy::render::view::screenshot::{Screenshot, ScreenshotCaptured};
 use bevy::ui::{UiGlobalTransform, UiSystems};
 use bevy::window::{CursorIcon, CursorOptions, PrimaryWindow, RequestRedraw};
 
+use crate::capture::{
+    self, AloneRequest, AloneRequests, Job, Part, Recording, Secrets, Step, Worker, rect_prop,
+};
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;
+use crate::render::group::arrange_groups;
 use crate::render::skip::Drawn;
 
 pub struct ScreenshotPlugin;
@@ -22,13 +26,21 @@ pub struct ScreenshotPlugin;
 impl Plugin for ScreenshotPlugin {
     fn build(&self, app: &mut App) {
         app.init_resource::<ScreenshotRequests>()
-            .init_resource::<Shared>()
+            .init_resource::<AloneRequests>()
+            .init_resource::<Recording>()
+            .init_resource::<Worker>()
             .init_resource::<Drawn>()
             .init_resource::<LastPointer>()
             .add_systems(
                 PostUpdate,
                 take.after(VisibilitySystems::VisibilityPropagate)
                     .after(UiSystems::PostLayout),
+            )
+            .add_systems(
+                PostUpdate,
+                capture::take_alone
+                    .after(VisibilitySystems::VisibilityPropagate)
+                    .after(arrange_groups),
             );
     }
 }
@@ -37,32 +49,73 @@ impl Plugin for ScreenshotPlugin {
 pub struct ScreenshotRequests(pub Vec<ScreenshotRequest>);
 
 pub struct ScreenshotRequest {
-    pub target: String,
-    pub seq: u64,
-    pub has_pointer: bool,
+    target: String,
+    seq: u64,
+    has_pointer: bool,
     /// Wait until there is something newer than a picture of that time.
-    pub since: Option<u64>,
+    since: Option<u64>,
+    /// Only this part of it, in logical pixels
+    area: Option<Rect>,
+}
+
+/// Someone has sent `?screenshot`.
+pub fn ask(world: &mut World, target: String, seq: u64, props: &[byo::Prop]) {
+    let has = |name: &str| props.iter().any(|p| p.key() == name);
+    if has("alone") {
+        let mut requests = world.resource_mut::<AloneRequests>();
+        requests.0.push_back(AloneRequest {
+            target,
+            seq,
+            is_bare: has("bare"),
+            step: Step::New,
+        });
+        return;
+    }
+    let since = props.iter().find_map(|p| match p {
+        byo::Prop::Value { key, value } if key == "since" => value.parse().ok(),
+        _ => None,
+    });
+    let mut requests = world.resource_mut::<ScreenshotRequests>();
+    requests.0.push(ScreenshotRequest {
+        target,
+        seq,
+        has_pointer: has("pointer"),
+        since,
+        area: rect_prop(props, "area"),
+    });
 }
 
 /// How often to look whether the renderer is done.
 const WAIT: Duration = Duration::from_millis(1);
 
-/// How many frames can still be read.
-const KEPT: usize = 4;
-
-/// The memory of the pictures of the last frames. Whoever has opened one can keep it for longer.
-#[derive(Resource, Default)]
-struct Shared(std::collections::VecDeque<Vec<std::fs::File>>);
-
 /// Who gets which part of a picture.
 #[derive(Component)]
 pub struct Parts {
-    /// Also whether it is with the pointer.
-    parts: Vec<(u64, URect, bool)>,
+    parts: Vec<Part>,
     /// Where it is, and what it looks like.
     pointer: Option<(IVec2, Arc<Pointer>)>,
+    /// Where the picture is on the screen
+    origin: Vec2,
+    scale: f32,
     /// When the frame was drawn.
     time: Option<u64>,
+}
+
+impl Parts {
+    pub fn new(
+        parts: Vec<Part>,
+        pointer: Option<(IVec2, Arc<Pointer>)>,
+        origin: Vec2,
+        scale: f32,
+    ) -> Self {
+        Self {
+            parts,
+            pointer,
+            origin,
+            scale,
+            time: None,
+        }
+    }
 }
 
 /// What was asked, and what is there to look at.
@@ -84,6 +137,8 @@ pub struct Screen<'w, 's> {
     images: Res<'w, Assets<Image>>,
     drawn: Res<'w, Drawn>,
     last_pointer: ResMut<'w, LastPointer>,
+    recording: Res<'w, Recording>,
+    secrets: Secrets<'w, 's>,
 }
 
 /// The last pointer that was drawn.
@@ -121,10 +176,17 @@ pub fn take(
         is_new || (r.has_pointer && has_moved)
     };
     let due: Vec<_> = requests.0.extract_if(.., is_due).collect();
+    let is_waiting = requests.0.iter().any(|r| r.since.is_some());
+    let has_since = due.iter().any(|r| r.since.is_some());
+    if screen.locked.is_none() {
+        (screen.recording).note(due.len(), has_since, is_waiting, &emitter);
+    }
+    let scale = window.map_or(1.0, |w| w.0.scale_factor());
     for ScreenshotRequest {
         target,
         seq,
         has_pointer,
+        area,
         ..
     } in due
     {
@@ -140,19 +202,24 @@ pub fn take(
         };
         let half = node.size() / 2.0;
         let corners = [-half, half].map(|p| transform.transform_point2(p).max(Vec2::ZERO));
-        let (a, b) = (corners[0].min(corners[1]), corners[0].max(corners[1]));
-        parts.push((
+        let whole = Rect::from_corners(corners[0], corners[1]);
+        let part = area.map_or(whole, |area| {
+            let corners = [area.min, area.max].map(|p| whole.min + p * scale);
+            Rect::from_corners(corners[0], corners[1]).intersect(whole)
+        });
+        parts.push(Part {
             seq,
-            URect::from_corners(a.round().as_uvec2(), b.round().as_uvec2()),
+            area: Rect::from_corners(part.min.round(), part.max.round()),
             has_pointer,
-        ));
+            secrets: screen.secrets.rects(None),
+            alone: None,
+        });
     }
     if !parts.is_empty() {
-        let has_pointer = parts.iter().any(|p| p.2);
+        let has_pointer = parts.iter().any(|p| p.has_pointer);
         if has_pointer {
             screen.last_pointer.at.clone_from(&pointer);
         }
-        let scale = window.map_or(1.0, |w| w.0.scale_factor());
         let pointer = pointer.filter(|_| has_pointer).and_then(|(at, icon)| {
             let known = &mut screen.last_pointer.picture;
             if !matches!(known, Some((i, s, _)) if *i == icon && *s == scale) {
@@ -161,12 +228,7 @@ pub fn take(
             }
             Some((at, known.as_ref()?.2.clone()?))
         });
-        let time = None;
-        let parts = Parts {
-            parts,
-            pointer,
-            time,
-        };
+        let parts = Parts::new(parts, pointer, Vec2::ZERO, scale);
         commands
             .spawn((Screenshot::primary_window(), parts))
             .observe(answer);
@@ -183,125 +245,27 @@ pub fn take(
     }
 }
 
-fn answer(
-    event: On<ScreenshotCaptured>,
-    parts: Query<&Parts>,
-    mut shared: ResMut<Shared>,
+/// The rest is done elsewhere, so that the next frame doesn't have to wait for it.
+pub fn answer(
+    mut event: On<ScreenshotCaptured>,
+    mut parts: Query<&mut Parts>,
+    worker: Res<Worker>,
     drawn: Res<Drawn>,
     emitter: Res<StdoutEmitter>,
 ) {
-    let Ok(parts) = parts.get(event.entity) else {
+    let Ok(mut parts) = parts.get_mut(event.entity) else {
         return;
     };
-    let time = parts.time.unwrap_or(drawn.last).to_string();
-    let mut files = Vec::new();
-    for (seq, part, has_pointer) in &parts.parts {
-        let part = part.intersect(URect::from_corners(UVec2::ZERO, event.image.size()));
-        let mut picture = pixels(&event.image, part);
-        if let (Ok(data), Some((at, pointer)), true) = (&mut picture, &parts.pointer, has_pointer) {
-            pointer.draw(data, part.size(), part.min, *at);
-        }
-        let picture = picture.and_then(|data| share(&data));
-        let file = match picture {
-            Ok(file) => file,
-            Err(e) => {
-                let e = e.to_string();
-                emitter.frame(|em| byo::byo_write!(em, .screenshot {*seq} error={e}));
-                continue;
-            }
-        };
-        let path = path_of(&file);
-        let stride = (part.width() * 4).to_string();
-        let (width, height) = (part.width().to_string(), part.height().to_string());
-        emitter.frame(|em| {
-            byo::byo_write!(em, .screenshot {*seq} path={path} width={width} height={height}
-                stride={stride} format=xrgb8888 time={time.as_str()})
-        });
-        files.push(file);
-    }
-    shared.0.push_back(files);
-    while shared.0.len() > KEPT {
-        shared.0.pop_front();
-    }
-}
-
-/// A part of a picture, as blue, green, red and a byte that is 255.
-fn pixels(image: &Image, part: URect) -> std::io::Result<Vec<u8>> {
-    let other = |e: &str| std::io::Error::other(e.to_owned());
-    let is_bgra = match image.texture_descriptor.format {
-        TextureFormat::Bgra8Unorm | TextureFormat::Bgra8UnormSrgb => true,
-        TextureFormat::Rgba8Unorm | TextureFormat::Rgba8UnormSrgb => false,
-        format => return Err(other(&format!("the screen has the format {format:?}"))),
-    };
-    let data = image.data.as_ref().ok_or_else(|| other("no data"))?;
-    let row = image.width() as usize * 4;
-    let (from, to) = (part.min.x as usize * 4, part.max.x as usize * 4);
-    let rows = data.chunks_exact(row);
-    let rows = rows.skip(part.min.y as usize).take(part.height() as usize);
-    let mut part: Vec<u8> = rows.flat_map(|row| &row[from..to]).copied().collect();
-    for pixel in part.as_chunks_mut::<4>().0 {
-        if !is_bgra {
-            pixel.swap(0, 2);
-        }
-        pixel[3] = 255;
-    }
-    Ok(part)
-}
-
-#[cfg(target_os = "linux")]
-fn share(data: &[u8]) -> std::io::Result<std::fs::File> {
-    use std::io::Write as _;
-    use std::os::fd::FromRawFd as _;
-    // SAFETY: The name ends with 0.
-    let fd = unsafe { libc::memfd_create(c"byo-screenshot".as_ptr(), libc::MFD_CLOEXEC) };
-    if fd < 0 {
-        return Err(std::io::Error::last_os_error());
-    }
-    // SAFETY: It is new, so nobody else owns it.
-    let mut file = unsafe { std::fs::File::from_raw_fd(fd) };
-    file.write_all(data)?;
-    Ok(file)
-}
-
-#[cfg(target_os = "linux")]
-fn path_of(file: &std::fs::File) -> String {
-    use std::os::fd::AsRawFd as _;
-    format!("/proc/{}/fd/{}", std::process::id(), file.as_raw_fd())
-}
-
-#[cfg(not(target_os = "linux"))]
-fn share(_: &[u8]) -> std::io::Result<std::fs::File> {
-    Err(std::io::ErrorKind::Unsupported.into())
-}
-
-#[cfg(not(target_os = "linux"))]
-fn path_of(_: &std::fs::File) -> String {
-    String::new()
-}
-
-#[cfg(test)]
-mod tests {
-    use bevy::asset::RenderAssetUsages;
-    use bevy::render::render_resource::{Extent3d, TextureDimension};
-
-    use super::*;
-
-    #[test]
-    fn a_part_of_the_screen() {
-        let size = Extent3d {
-            width: 3,
-            height: 2,
-            depth_or_array_layers: 1,
-        };
-        let data: Vec<u8> = (0..24).collect();
-        let image = |format| {
-            let usage = RenderAssetUsages::MAIN_WORLD;
-            Image::new(size, TextureDimension::D2, data.clone(), format, usage)
-        };
-        let part = URect::new(1, 1, 3, 2);
-        let bgra = pixels(&image(TextureFormat::Bgra8UnormSrgb), part).unwrap();
-        assert_eq!(bgra, [16, 17, 18, 255, 20, 21, 22, 255]);
-        let rgba = pixels(&image(TextureFormat::Rgba8UnormSrgb), part).unwrap();
-        assert_eq!(rgba, [18, 17, 16, 255, 22, 21, 20, 255]);
-    }
+    let image = &mut event.event_mut().image;
+    worker.send(Job {
+        size: image.size(),
+        format: image.texture_descriptor.format,
+        data: image.data.take().unwrap_or_default(),
+        parts: std::mem::take(&mut parts.parts),
+        pointer: parts.pointer.take(),
+        origin: parts.origin,
+        scale: parts.scale,
+        time: parts.time.unwrap_or(drawn.last),
+        emitter: emitter.clone(),
+    });
 }

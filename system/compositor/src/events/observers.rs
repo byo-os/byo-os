@@ -26,6 +26,7 @@ type ByoEntityFilter = Or<(
     With<ByoWindow>,
 )>;
 
+use super::gesture::{self, Fingers, Gestures, Pinch};
 use super::lock::PointerLock;
 use super::seat::SeatInput;
 
@@ -470,6 +471,7 @@ pub struct Dispatcher<'w, 's> {
     captures: Res<'w, FrameCaptures>,
     lock: Res<'w, PointerLock>,
     touches: Res<'w, Touches>,
+    fingers: Res<'w, Fingers>,
     parent_query: Query<'w, 's, &'static ChildOf>,
     subs_query: Query<'w, 's, &'static EventSubscriptions>,
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
@@ -542,6 +544,36 @@ impl Dispatcher<'_, '_> {
         }));
     }
 
+    /// Two fingers move apart or together, which has started on `entity`.
+    pub fn pinch(&self, entity: Entity, pointer: &PointerId, at: Vec2, pinch: Pinch) {
+        let kind = gesture::kind();
+        let (width, height) = compute_element_size(entity, &self.node_query);
+        let pointer = make_pointer_data(
+            pointer,
+            at,
+            -1,
+            0,
+            0.0,
+            read_modifiers(&self.keys),
+            resolve_target_id(entity, &self.id_map, &self.parent_query),
+            width,
+            height,
+        );
+        let spine = self.spine(entity, &kind, &pointer);
+        if !spine.is_empty() {
+            self.engine.send(EngineInput::Pointer(PointerEvent {
+                pinch: Some(pinch),
+                ..PointerEvent::new(kind, pointer, spine)
+            }));
+        }
+    }
+
+    /// Whatever a pointer does is for something else from now on.
+    pub fn cancel(&self, entity: Entity, pointer: &PointerId, at: Vec2) {
+        let kind = EventKind::PointerCancel;
+        self.send_event(entity, kind, pointer, at, None, false, None);
+    }
+
     /// The position relative to an object.
     pub fn place_on(&self, id: &str, at: Vec2) -> Vec<Prop> {
         let Some(entity) = self.id_map.get_entity(id) else {
@@ -587,6 +619,9 @@ impl Dispatcher<'_, '_> {
         button: Option<Button>,
         only_if_captured: bool,
     ) {
+        if self.fingers.has(pointer_id) {
+            return;
+        }
         let locked = self.lock.of(pointer_id);
         // How far it has moved is sent instead.
         if locked.is_some() && kind == EventKind::PointerMove {
@@ -675,7 +710,10 @@ impl Dispatcher<'_, '_> {
         pointer.on_draggable = on_draggable;
         // The engine has to know about all presses and releases, because it
         // derives clicks and the end of captures from them.
-        let is_button = matches!(kind, EventKind::PointerDown | EventKind::PointerUp);
+        let is_button = matches!(
+            kind,
+            EventKind::PointerDown | EventKind::PointerUp | EventKind::PointerCancel
+        );
         if spine.is_empty() && !is_button {
             return;
         }
@@ -952,6 +990,7 @@ fn on_pointer_scroll(
     scroll_pos_query: Query<&ScrollPosition>,
     scrolling: Scrolling,
     mut scroll_physics: ResMut<crate::scroll::ScrollPhysics>,
+    mut gestures: ResMut<Gestures>,
     time: Res<Time>,
     windows: Query<&Window>,
 ) {
@@ -989,6 +1028,11 @@ fn on_pointer_scroll(
         "raw_scroll: hit={} entity={:?} unit={:?} raw=({:.4},{:.4}) delta=({delta_x:.4},{delta_y:.4})",
         target, event.entity, event.unit, event.x, event.y
     );
+
+    let place = (event.entity, event.pointer.position);
+    if gestures.turn_wheel(place, delta_y, modifiers, &parent_query, &subs_query) {
+        return;
+    }
 
     let Some((event_target, scroll_entity)) =
         scrolling.find(event.entity, (delta_x, delta_y), &parent_query)

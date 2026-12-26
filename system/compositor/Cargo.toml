@@ -26,10 +26,14 @@ image = { version = "0.25", default-features = false, features = ["png"] }
 # The version that wgpu uses
 wgpu = { version = "30", default-features = false, features = ["vulkan"] }
 ash = { version = "0.38", default-features = false }
-# The version that winit uses
+# The versions that winit uses
 xcursor = "0.3"
+wayland-backend = { version = "0.3", default-features = false, features = ["client_system"] }
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "unstable"] }
 
 [target.'cfg(target_os = "macos")'.dependencies]
+block2 = "0.6"
 objc2 = "0.6"
 objc2-core-foundation = { version = "0.3", default-features = false, features = ["std", "CFCGTypes", "objc2"] }
 

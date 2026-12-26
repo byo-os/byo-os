@@ -1,4 +1,5 @@
 mod buffer;
+mod capture;
 mod commands;
 mod components;
 mod cursor;

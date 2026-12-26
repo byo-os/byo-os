@@ -20,6 +20,9 @@
 //! All coordinates stay those of the window (or the plane of an outer layer). The
 //! texture is only as large as what is drawn, and the camera is moved to it when
 //! rendering (see [`super::backdrop`], which also renders what is behind glass).
+//!
+//! What is scaled down is drawn with more pixels first, see [`super::detail`]. Then those of the
+//! camera aren't those of the texture.
 
 use std::collections::{HashMap, HashSet};
 
@@ -43,16 +46,14 @@ use bevy::ui::{
 };
 use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 
+use super::detail::{self, Drawing, Raster, TEXTURE_STEP};
 use super::layer::MAX_TEXTURE_SIZE;
+use crate::capture::{self, Alone};
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
 use crate::props::view::ViewProps;
 use crate::style::tailwind::TransformStyle;
 use crate::tree::ByoNode;
-
-/// Textures are a multiple of this in size, so that they don't change with every
-/// frame of a transition.
-const TEXTURE_STEP: f32 = 64.0;
 
 /// How often per camera what is behind glass is captured. Glass above that sees
 /// what the last capture has.
@@ -282,7 +283,7 @@ pub struct Backdrop {
     pub image: Handle<Image>,
     /// In physical pixels of the window.
     pub region: Rect,
-    /// Standard deviation in physical pixels.
+    /// Standard deviation in physical pixels of the window.
     pub blur: f32,
     /// The same with another blur, for what is mirrored, if that differs
     pub reflection: Option<(Handle<Image>, f32)>,
@@ -306,7 +307,7 @@ pub struct ShadowBlur {
     /// What of the content to blur into the image, in physical pixels of the content. It
     /// reaches beyond it.
     pub region: Rect,
-    /// Standard deviation in physical pixels.
+    /// Standard deviation in physical pixels of the content.
     pub blur: f32,
 }
 
@@ -429,12 +430,12 @@ pub fn inherit_matte(
 #[allow(clippy::type_complexity)]
 pub fn update_groups(
     mut commands: Commands,
-    nodes: Query<(Entity, &Effects, Has<NestedLayer>, Has<Group>), With<Node>>,
+    nodes: Query<(Entity, &Effects, Has<NestedLayer>, Has<Alone>, Has<Group>), With<Node>>,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
 ) {
-    for (entity, effects, nested, has_group) in &nodes {
-        let needs_group = nested || effects.needs_group();
+    for (entity, effects, nested, alone, has_group) in &nodes {
+        let needs_group = nested || alone || effects.needs_group();
         if needs_group == has_group {
             continue;
         }
@@ -449,6 +450,8 @@ pub fn update_groups(
                 // The camera that everything ends up in does it, if at all.
                 Tonemapping::None,
                 DebandDither::Disabled,
+                // The UI doesn't use it, but its textures would be there.
+                Msaa::Off,
                 Camera {
                     clear_color: ClearColorConfig::Custom(Color::NONE),
                     is_active: false,
@@ -459,6 +462,7 @@ pub fn update_groups(
                     scale_factor: 1.0,
                 }),
                 GroupOrigin::default(),
+                Drawing::default(),
             ))
             .id();
         let material = materials.add(GroupMaterial {
@@ -546,6 +550,12 @@ struct Arrangement {
     bounds: Rect,
 }
 
+/// Where a group is drawn that can be seen.
+struct Placed {
+    bounds: Rect,
+    drawing: Drawing,
+}
+
 /// PostUpdate system: decide what is drawn where. This runs after layout.
 #[allow(clippy::too_many_arguments, clippy::type_complexity)]
 pub fn arrange_groups(
@@ -567,10 +577,16 @@ pub fn arrange_groups(
         With<Node>,
     >,
     groups: Query<(&Group, &Effects, Option<&LayerProps>)>,
+    alone: Query<(), With<Alone>>,
     mut targets: Query<&mut ComputedUiTargetCamera, With<Node>>,
     infos: Query<&ComputedUiRenderTargetInfo>,
     hdr: Query<(), With<Hdr>>,
-    mut cameras: Query<(&mut Camera, &mut RenderTarget, &mut GroupOrigin)>,
+    mut cameras: Query<(
+        &mut Camera,
+        &mut RenderTarget,
+        &mut GroupOrigin,
+        &mut Drawing,
+    )>,
     mut stand_ins: Query<
         (
             &mut ComputedNode,
@@ -717,6 +733,61 @@ pub fn arrange_groups(
         let nearby = effects.drawn_rect(screen, info.scale_factor());
         bounds.intersect(nearby.union(screen))
     };
+    let visible: Vec<Option<Rect>> = found
+        .iter()
+        .map(|arrangement| {
+            let (_, effects, _) = groups.get(arrangement.entity).ok()?;
+            let (node, transform, ..) = nodes.get(arrangement.entity).ok()?;
+            let info = infos.get(arrangement.entity).ok()?;
+            let bounds = match alone.contains(arrangement.entity) {
+                // Also what isn't on the screen, for a picture of it
+                true => {
+                    let node = aabb(transform, node.size / 2.0);
+                    capture::reach(arrangement.bounds, node, info.scale_factor())
+                }
+                false => seen(arrangement.bounds, effects, info),
+            };
+            (!bounds.is_empty()).then_some(bounds)
+        })
+        .collect();
+    let scale_of = |i: usize| {
+        let node = nodes.get(found[i].entity);
+        node.map_or(1.0, |n| detail::scale_of(n.1.matrix2))
+    };
+    let wanted = visible.iter().enumerate().filter_map(|(i, bounds)| {
+        let size = (*bounds)?.size();
+        Some(detail::wanted_pixels(scale_of(i), size))
+    });
+    let share = detail::share(wanted.sum());
+    let mut placed: Vec<Option<Placed>> = Vec::with_capacity(found.len());
+    for (i, arrangement) in found.iter().enumerate() {
+        let place = |bounds: Rect| {
+            // Pictures of what is alone are those of the window, whatever it is in.
+            let around = match alone.contains(arrangement.entity) {
+                true => Raster::default(),
+                false => drawn_around(arrangement, &by_camera, &placed),
+            };
+            // The texture covers whole pixels, so that text stays sharp.
+            let image = around.part(bounds, 1.0);
+            let scale = scale_of(i);
+            let density = detail::density(scale, bounds.size(), share, around.density);
+            let drawn = if density == around.density {
+                image
+            } else {
+                let (node, transform, ..) = nodes.get(arrangement.entity).ok()?;
+                let corner = transform.transform_point2(-node.size / 2.0);
+                let old = cameras.get(arrangement.camera).ok()?.3.drawn;
+                Raster::large(bounds, corner, scale, density, old.size)
+            };
+            Some(Placed {
+                bounds,
+                drawing: Drawing { drawn, image },
+            })
+        };
+        let new = visible[i].and_then(place);
+        placed.push(new);
+    }
+
     let glass: Vec<Glass> = found
         .iter()
         .enumerate()
@@ -737,6 +808,7 @@ pub fn arrange_groups(
                 blur: look.blur,
                 sharp: look.sharp,
                 needed: rect.inflate(look.edge),
+                around: drawn_around(arrangement, &by_camera, &placed),
             })
         })
         .collect();
@@ -762,10 +834,11 @@ pub fn arrange_groups(
             (image, sharp)
         });
         // The blur removes detail, so it doesn't need all pixels.
-        let step = blur_step(first.blur);
-        let region = texture_region(shared.needed, step);
+        let density = first.around.density;
+        let step = blur_step(first.blur * density);
+        let part = first.around.part(shared.needed, step);
         let mut resize = |image: &Handle<Image>, blur: f32| {
-            let size = (region.size() / blur_step(blur)).as_uvec2();
+            let size = part.size / blur_step(blur * density) as u32;
             resize(&mut images, image, size, TextureFormat::Rgba16Float)
         };
         let mut is_new = resize(&image, first.blur);
@@ -774,7 +847,7 @@ pub fn arrange_groups(
         }
         let backdrop = Backdrop {
             image,
-            region,
+            region: part.region(),
             blur: first.blur,
             reflection,
             level: first.level,
@@ -794,7 +867,8 @@ pub fn arrange_groups(
         let Ok(info) = infos.get(arrangement.entity) else {
             continue;
         };
-        let Ok((mut camera, mut target, mut origin)) = cameras.get_mut(group.camera) else {
+        let Ok((mut camera, mut target, mut origin, mut drawing)) = cameras.get_mut(group.camera)
+        else {
             continue;
         };
         let Ok((
@@ -811,8 +885,8 @@ pub fn arrange_groups(
             continue;
         };
 
-        let bounds = seen(arrangement.bounds, effects, info);
-        let is_visible = !bounds.is_empty();
+        let is_alone = alone.contains(arrangement.entity);
+        let is_visible = placed[i].is_some();
         visible.set_if_neq(if is_visible {
             InheritedVisibility::VISIBLE
         } else {
@@ -821,7 +895,11 @@ pub fn arrange_groups(
         if camera.is_active != is_visible {
             camera.is_active = is_visible;
         }
-        if !is_visible {
+        let Some(Placed {
+            bounds,
+            drawing: new,
+        }) = placed[i]
+        else {
             if old_backdrop.is_some() {
                 commands.entity(group.stand_in).remove::<Backdrop>();
             }
@@ -829,23 +907,25 @@ pub fn arrange_groups(
                 commands.entity(group.stand_in).remove::<ShadowBlur>();
             }
             continue;
-        }
+        };
 
-        // The texture covers whole pixels, so that text stays sharp.
-        let region = texture_region(bounds, 1.0);
-        let texture_size = region.size().as_uvec2();
+        let image = new.image;
+        let region = image.region();
+        // It draws into a texture of its own first, which can be larger than the one that it ends
+        // up in, see `reduce` in `backdrop.rs`.
+        let drawn_size = new.drawn.size;
         let scale = info.scale_factor();
         let format = layer
             .and_then(|props| {
                 let class = TransformStyle::from_class(props.class.as_deref());
                 props.format.clone().or(class.format)
             })
-            .unwrap_or(if hdr.contains(arrangement.base_camera) {
+            .unwrap_or(if hdr.contains(arrangement.base_camera) && !is_alone {
                 ByoTextureFormat::Rgba16Float
             } else {
                 ByoTextureFormat::Rgba8UnormSrgb
             });
-        let recreated = resize(&mut images, &group.image, texture_size, format.to_wgpu());
+        let recreated = resize(&mut images, &group.image, image.size, format.to_wgpu());
         if hdr.contains(group.camera) != format.is_hdr() {
             let mut camera = commands.entity(group.camera);
             if format.is_hdr() {
@@ -856,9 +936,9 @@ pub fn arrange_groups(
         }
         // Bevy would only notice the new size in the next frame.
         let camera_info = camera.computed.target_info.as_ref();
-        if camera_info.is_none_or(|i| i.physical_size != texture_size || i.scale_factor != scale) {
+        if camera_info.is_none_or(|i| i.physical_size != drawn_size || i.scale_factor != scale) {
             camera.computed.target_info = Some(RenderTargetInfo {
-                physical_size: texture_size,
+                physical_size: drawn_size,
                 scale_factor: scale,
             });
         }
@@ -875,6 +955,7 @@ pub fn arrange_groups(
             camera.order = -1 - arrangement.depth;
         }
         origin.set_if_neq(GroupOrigin(region.min));
+        drawing.set_if_neq(new);
 
         let quad = effects.drawn_rect(bounds, scale).union(region);
         let quad = Rect::from_corners(quad.min.floor(), quad.max.ceil());
@@ -911,9 +992,11 @@ pub fn arrange_groups(
         let mut new_shadow = false;
         let shadow_rect = effects.shadow_rect(bounds, scale);
         if let (Some(drop), Some(rect)) = (effects.drop_shadow, shadow_rect) {
-            let blur = drop.blur * scale;
+            // In pixels of the content
+            let density = image.density;
+            let blur = drop.blur * scale * density;
             let step = blur_step(blur);
-            let at = texture_region(rect, step);
+            let at = image.part(rect, step);
             let image = match old_shadow {
                 Some(old) => old.image.clone(),
                 None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
@@ -921,20 +1004,20 @@ pub fn arrange_groups(
             new_shadow = resize(
                 &mut images,
                 &image,
-                (at.size() / step).as_uvec2(),
+                at.size / step as u32,
                 TextureFormat::Rgba16Float,
             );
-            let to_content = -drop.offset * scale - region.min;
+            let start = (at.min - drop.offset * scale - region.min) * density;
             let new = ShadowBlur {
                 image: image.clone(),
                 content: group.image.clone(),
-                region: Rect::from_corners(at.min + to_content, at.max + to_content),
+                region: Rect::from_corners(start, start + at.size.as_vec2()),
                 blur,
             };
             if old_shadow != Some(&new) {
                 commands.entity(group.stand_in).insert(new);
             }
-            shadow = Some((image, at, drop.color));
+            shadow = Some((image, at.region(), drop.color));
         } else if old_shadow.is_some() {
             commands.entity(group.stand_in).remove::<ShadowBlur>();
         }
@@ -1044,6 +1127,17 @@ pub fn update_outlines(
     }
 }
 
+/// The pixels of what a group is put into.
+fn drawn_around(
+    arrangement: &Arrangement,
+    by_camera: &HashMap<Entity, usize>,
+    placed: &[Option<Placed>],
+) -> Raster {
+    let parent = by_camera.get(&arrangement.parent_camera);
+    let parent = parent.and_then(|p| placed.get(*p)?.as_ref());
+    parent.map_or_else(Raster::default, |p| p.drawing.drawn)
+}
+
 /// Decide which glass can share a capture of what is behind it. `drawn` is what one
 /// camera draws, in that order. Returns groups and their levels.
 ///
@@ -1081,6 +1175,8 @@ struct Glass {
     sharp: Option<f32>,
     /// What it can show, in physical pixels of the window
     needed: Rect,
+    /// The pixels of what it is drawn into
+    around: Raster,
 }
 
 /// One capture, for all glass that is listed (as indices)
@@ -1106,7 +1202,8 @@ fn share_captures(glass: &[Glass]) -> Vec<Shared> {
             (first.camera, first.level) == (item.camera, item.level)
                 && (first.blur, first.sharp) == (item.blur, item.sharp)
                 && all.size().element_product() <= c.apart + area
-                && all.size().max_element() + TEXTURE_STEP + 1.0 <= MAX_TEXTURE_SIZE as f32
+                && all.size().max_element() * item.around.density + TEXTURE_STEP + 1.0
+                    <= MAX_TEXTURE_SIZE as f32
         });
         match with {
             Some(capture) => {
@@ -1150,25 +1247,15 @@ pub fn blur_step(blur: f32) -> f32 {
     }
 }
 
-/// The part of the window that a texture has to cover for `rect` to be in it, if
-/// `step` pixels become one.
-fn texture_region(rect: Rect, step: f32) -> Rect {
-    let min = rect.min.floor();
-    let unit = TEXTURE_STEP.max(step);
-    let size = ((rect.max - min) / unit).ceil() * unit;
-    let size = size.clamp(Vec2::splat(unit), Vec2::splat(MAX_TEXTURE_SIZE as f32));
-    Rect::from_corners(min, min + size)
-}
-
 /// The rectangle that a transformed one is in.
-fn aabb(transform: &UiGlobalTransform, half: Vec2) -> Rect {
+pub(crate) fn aabb(transform: &UiGlobalTransform, half: Vec2) -> Rect {
     let m = transform.affine().matrix2;
     let half = m.x_axis.abs() * half.x + m.y_axis.abs() * half.y;
     Rect::from_center_half_size(transform.affine().translation, half)
 }
 
 /// What is left of a rectangle after clipping.
-fn clipped(rect: Rect, clip: Option<&CalculatedClip>) -> Rect {
+pub(crate) fn clipped(rect: Rect, clip: Option<&CalculatedClip>) -> Rect {
     let Some(clip) = clip else {
         return rect;
     };
@@ -1262,6 +1349,7 @@ mod tests {
             blur,
             sharp: None,
             needed: Rect::new(x, 0.0, x + 100.0, 100.0),
+            around: Raster::default(),
         };
         let shared = |glass: &[Glass]| -> Vec<Vec<usize>> {
             let captures = share_captures(glass);
@@ -1279,11 +1367,5 @@ mod tests {
             glass(40.0, 0, 2.0),
         ];
         assert_eq!(shared(&others), [vec![0, 4], vec![1], vec![2], vec![3]]);
-    }
-
-    #[test]
-    fn regions_cover_whole_pixels() {
-        let region = texture_region(Rect::new(10.5, 20.2, 90.0, 60.0), 1.0);
-        assert_eq!(region, Rect::new(10.0, 20.0, 138.0, 84.0));
     }
 }

@@ -109,13 +109,28 @@ The other way around, the compositor shares what is on the screen where a view i
 
 ```
 ?screenshot 0 picture                         program
-.screenshot 0 path=/proc/88/fd/31 width=1920 height=1080 stride=7680 format=xrgb8888 time=81234567
+.screenshot 0 path=/proc/88/fd/31 width=1920 height=1080 stride=7680 format=xrgb8888 scale=1.5 time=81234567
 ```
 
-It is that of the next frame, with everything that is in front of the view, but the mouse
-pointer only if it is asked for with the flag `pointer`. For all of the screen, use a view that fills it. The program should open the memory
-soon, as only the last few pictures are kept.
+It is that of the next frame, with everything that is in front of the view. For all of the screen, use a view that
+fills it. The program should open the memory soon, as only the last few pictures are kept. `scale` is how many pixels
+there are for a logical one.
+
+| Prop | |
+|---|---|
+| `pointer` | With the mouse pointer |
+| `area="x y width height"` | Only this part of the view, in logical pixels |
+| `alone` | Only the view and what is in it, with its shadow, and nothing around it. The `format` is `argb8888`, with colors multiplied by alpha |
+| `bare` | With `alone`: without the shadow |
+| `since` | See below |
+
+What is typed into fields for passwords is black. While the screen is locked, the `error` is `locked`, and it is
+`not-found` if the view can't be seen. Only programs with the profile `screen` may ask, see
+[`FIREWALL.md`](../orchestrator/FIREWALL.md).
 
 To record the screen, ask for the next picture with `since` and the `time` of the last one.
 The answer comes once there is something new on the screen, or with `pointer`, once that has
 moved.
+
+As long as someone does that, or asks for one picture after the other, there is a `screen-recording` object, so that
+everyone can see it. [`byo-capture`](../../services/capture/CAPTURE.md) has a sign for it in the menu bar.

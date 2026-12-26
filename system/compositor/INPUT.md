@@ -102,6 +102,37 @@ who wants to know about it.
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.
 
+## Pinching
+
+Two fingers that move apart or together, on a touchpad or the screen, or that turn, are a `pinch`:
+
+```
+!pinch 0 map phase=start source=touchpad scale=1.00000 delta=1.00000 x=320.0 y=200.0 client-x=… seat=…
+!pinch 1 map phase=move source=touchpad scale=1.20000 delta=1.20000 rotation=4.00000 rotation-delta=4.00000 x=322.0 y=200.0 …
+!pinch 2 map phase=end …
+```
+
+| Prop | |
+|---|---|
+| `phase` | `start`, `move`, `end`, or `cancel` if it was taken away from the object. `double-tap` stands for itself: two fingers have tapped a touchpad twice, to see something larger, or all of it again |
+| `scale` | how much larger, since the start |
+| `delta` | the same since the last event that you got, so it is right even if you were slow |
+| `rotation`, `rotation-delta` | how far it was turned to the right, in degrees |
+| `x`, `y` | the middle of the fingers in the object, as for pointers. What is there should stay there, also when they move together, so this is for moving, too |
+| `source` | `touchpad`, `touch` or `wheel` |
+
+- It goes to where it has started until it ends, through everything that this is in, like pointer events: with
+  `capture`, `handled=true` and so on.
+- With two fingers on the screen, neither is a pointer any more, if anything there wants a `pinch`. What has got a
+  `pointerdown` gets a `pointercancel`.
+- The wheel with Ctrl or ⌘ is one as well. Then it isn't scrolling. Objects that don't have `pinch` in their `events` get
+  `!scroll` with `mod-ctrl`, as always. A wheel goes in steps, so what is shown may have to move there by itself.
+- A double click, or a double tap on the screen, is `dblclick`.
+
+Touchpads can do it on a Mac, and on Linux if the compositor is a window of another Wayland compositor that has
+`zwp_pointer_gestures_v1`. Others, such as with three fingers, will be a `gesture`, which there isn't yet. How it is found out is in
+[`gesture.rs`](src/events/gesture.rs).
+
 ## What can be dragged
 
 A view with `draggable` says that pressing it may be the start of [dragging](CLIPBOARD.md) it. A

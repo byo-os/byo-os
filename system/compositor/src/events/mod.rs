@@ -3,6 +3,7 @@
 pub mod config;
 pub mod drag;
 pub mod engine;
+pub mod gesture;
 pub mod lock;
 pub mod observers;
 pub mod seat;

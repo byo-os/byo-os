@@ -21,6 +21,7 @@ use bevy::prelude::*;
 use byo::protocol::{EventKind, Prop};
 
 use super::config::Phase;
+use super::gesture::{self, Pinch};
 use crate::io::StdoutEmitter;
 
 /// Timeout for waiting for an ACK before moving to the next spine node.
@@ -276,6 +277,8 @@ pub struct PointerEvent {
     pub for_capture: bool,
     /// For `dragover`.
     pub drag: Option<Box<DragOver>>,
+    /// For `pinch`.
+    pub pinch: Option<Pinch>,
     /// When it happened, however long it has to wait for its turn.
     pub at: Instant,
 }
@@ -290,6 +293,7 @@ impl PointerEvent {
             clicks: None,
             for_capture: false,
             drag: None,
+            pinch: None,
             at: Instant::now(),
         }
     }
@@ -776,8 +780,11 @@ impl Engine {
             // While waiting, only the latest position matters.
             Some(Event::Pointer(last)) if can_merge(last, &event) => {
                 let (dx, dy) = (last.pointer.scroll_delta_x, last.pointer.scroll_delta_y);
-                let moved = last.pointer.movement;
+                let (moved, pinched) = (last.pointer.movement, last.pinch);
                 *last = event;
+                if let (Some(pinch), Some(earlier)) = (&mut last.pinch, &pinched) {
+                    pinch.replace(earlier);
+                }
                 if let (Some(sum), Some((x, y))) = (&mut last.pointer.movement, moved) {
                     *sum = (sum.0 + x, sum.1 + y);
                 }
@@ -861,7 +868,7 @@ impl Engine {
                 | EventKind::DblClick
                 | EventKind::Scroll
                 | EventKind::DragOver
-        );
+        ) || event.pinch.is_some();
         if let Some(target) = captured_by
             && !clicked
         {
@@ -889,6 +896,7 @@ impl Engine {
                 Event::Pointer(event) => {
                     let mut props = self.pointer_props(&event.pointer, node);
                     props.extend(event.drag.iter().flat_map(|d| d.props.iter().cloned()));
+                    props.extend(event.pinch.iter().flat_map(Pinch::props));
                     props
                 }
                 Event::Key(event) => event.props.clone(),
@@ -1247,7 +1255,8 @@ impl Engine {
 /// Whether `new` makes `old`, which is still queued, irrelevant.
 fn can_merge(old: &PointerEvent, new: &PointerEvent) -> bool {
     let ids = |e: &PointerEvent| e.spine.iter().map(|n| n.byo_id.clone()).collect::<Vec<_>>();
-    matches!(new.kind, EventKind::PointerMove | EventKind::Scroll)
+    let moves = |e: &PointerEvent| e.pinch.is_some_and(|p| p.phase == gesture::Phase::Move);
+    (matches!(new.kind, EventKind::PointerMove | EventKind::Scroll) || moves(old) && moves(new))
         && old.kind == new.kind
         && old.for_capture == new.for_capture
         && old.pointer.movement.is_some() == new.pointer.movement.is_some()

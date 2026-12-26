@@ -71,7 +71,7 @@ the view covers an `inset` one.
 
 ## How it works
 
-`src/render/group.rs` and `src/render/backdrop.rs`.
+`src/render/group.rs`, `src/render/detail.rs` and `src/render/backdrop.rs`.
 
 - There is one layout. Bevy lays out and picks nested layers together with
   everything around them, in the coordinates of the window.
@@ -91,13 +91,27 @@ the view covers an `inset` one.
 - Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
   as large as the group with its shadow.
 
+### What is scaled down
+
+Text and pictures have more detail than there are pixels for if a group is drawn smaller, such as a window in the
+overview or in the dock. So a group with a scale below 0.75 is drawn at its natural size first. Then `reduce.wgsl`
+makes the average of all that a pixel covers, and puts it into the group's texture. Everything else only knows that one.
+
+- While a window shrinks, its natural size stays the same, and so do its pixels and the size of what it is drawn into.
+- Below a scale of 0.2, half of the natural size is enough. All such groups together have at most as many pixels as two
+  screens in 4K. If they want more, all of them get less, in steps.
+- Groups in such a group are drawn with its pixels, and so is what their glass and shadows need. They aren't reduced on
+  their own, unless they are much smaller still.
+- This is only so for groups. A view that is just scaled is drawn as it is.
+
 To add an effect, add a field to `Effects`, pass it on in `GroupParams`, and use
 it in `group.wgsl`.
 
 ## Limits
 
 - Every group is drawn again in every frame that is drawn, even if nothing in it
-  has changed.
+  has changed. For those that are scaled down, that is as much work as at their natural size, or a quarter of it if they
+  are tiny.
 - Blur on glass in a group that is transparent itself shows some of the sharp
   picture as well.
 - `rounded-*` with different horizontal and vertical radii counts as circular for
