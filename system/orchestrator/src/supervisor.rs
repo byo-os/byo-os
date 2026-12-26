@@ -925,7 +925,8 @@ mod tests {
         assert_eq!(end, End::Done);
         assert!(log.contains(".start 0 process=orchestrator:app-x"), "{log}");
         assert!(log.contains(".start 1 error="), "{log}");
-        assert!(log.contains("\n7\n"), "{log}");
+        // It can be faster than the answer.
+        assert!(log.lines().any(|l| l == "7"), "{log}");
         assert!(log.contains(".end 0"), "{log}");
 
         // Others may not.
