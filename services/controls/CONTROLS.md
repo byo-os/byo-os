@@ -23,6 +23,7 @@ auto=As it is outside" value=auto
 | `slider` | `min`, `max`, `step`, `value`, `label`, `plain` without a text | `!input` and `!change value=` |
 | `stepper` | `min`, `max`, `step`, `value`, and a `unit` such as `" px"` | `!change value=` |
 | `progress-bar` | `value`, `max` (1), `label`, `detail`, `state=paused` or `error`. Without a `value`, it only shows that something goes on | |
+| `share-bar` | `options`, `total`, `legend`, `label`, `detail`, `size` (`sm`, `md`, `lg`), `selectable`, `value`. See [below](#shares) | `!change value=` |
 
 All of them can be `disabled`, and have a `class` for where they are. `options` has one per line,
 as `value=label`.
@@ -32,6 +33,22 @@ Otherwise they remember by themselves, and begin with `default-value` or `defaul
 
 The new ones can be used with the keyboard: Space for switches, arrows for what has several, and
 Page Up and Down, Home and End for steppers.
+
+## Shares
+
+What something is made of, such as what is on a disk, or how much memory is used for what:
+
+```
++share-bar disk label="Disk" detail="156 of 512 GB" total=512 legend options="apps=96 blue Apps
+photos=60 orange Pictures"
+```
+
+- Each option has an amount, a color and a label. Colors are `blue`, `orange`, `purple`, `green`, `pink`, `yellow`,
+  `teal`, `red`, `gray` and `accent`, or `auto`. They fit to each other, in light and dark.
+- What is left of `total` is empty. Without it, the parts fill the bar.
+- With `selectable`, someone can choose one, and the others fade. `!change` has its name, or nothing if none is chosen
+  any more.
+- `legend` says what is what below the bar. Without it, the app does that itself.
 
 ## Pages
 

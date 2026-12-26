@@ -1581,7 +1581,7 @@ fn main() {
             byo_write!(em,
                 #claim button, button-group, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item, select
-                #claim switch, radio-group, segmented, tabs, stepper, progress-bar
+                #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
                 #handle toolbar?customize
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
@@ -1846,6 +1846,26 @@ mod tests {
             "-timer",
         );
         has_not(&t.send("!fire 1 app_-p-sweep"), "+timer");
+    }
+
+    #[test]
+    fn shares() {
+        let mut t = Test::new();
+        let parts = "options=\"a=30 blue Apps\nb=10 orange Pictures\nc=0 gray None\" total=100";
+        let out = t.send(&format!("?expand 0 app:s kind=share-bar {parts} legend"));
+        for part in ["width=30.00%", "width=10.00%", "content=Pictures", "hidden"] {
+            has(&out, part);
+        }
+        has_not(&out, "pointerdown");
+        t.send(&format!(
+            "?expand 1 app:s kind=share-bar {parts} selectable"
+        ));
+        let out = t.send("!pointerdown 0 app_-s-share1 seat=c:s");
+        has(&out, "!change 0 app:s value=b seat=c:s");
+        has(&out, "opacity-30");
+        let out = t.send("!pointerdown 1 app_-s-share1 seat=c:s");
+        has(&out, "!change 1 app:s value=\"\" seat=c:s");
+        has_not(&out, "opacity-30");
     }
 
     #[test]

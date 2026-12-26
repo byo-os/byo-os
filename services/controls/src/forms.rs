@@ -1,5 +1,5 @@
 //! Controls with one value: `switch`, `radio-group`, `segmented`, `tabs`, `stepper` and
-//! `progress-bar`, and the `navigation-view`, which has none. See `CONTROLS.md`.
+//! `progress-bar`, the `share-bar`, and the `navigation-view`, which has none. See `CONTROLS.md`.
 
 use std::collections::HashMap;
 use std::io::{self, Write};
@@ -9,13 +9,14 @@ use byo::protocol::Prop;
 
 use crate::state::{Daemon, expansion_prefix, number};
 
-const KINDS: [&str; 7] = [
+const KINDS: [&str; 8] = [
     "switch",
     "radio-group",
     "segmented",
     "tabs",
     "stepper",
     "progress-bar",
+    "share-bar",
     "navigation-view",
 ];
 
@@ -62,6 +63,51 @@ fn text(em: &mut Em, id: &str, content: &str, look: &str) -> io::Result<()> {
     em.upsert("text", id, &props)
 }
 
+/// One part of a `share-bar`
+struct Share<'a> {
+    amount: f64,
+    color: &'static str,
+    label: &'a str,
+}
+
+/// `apps=120 blue Apps`, without the start: how much, in which color, and what it is called
+fn shares<'a>(options: &[(&'a str, &'a str)]) -> Vec<Share<'a>> {
+    let colors = [
+        "blue", "orange", "purple", "green", "pink", "yellow", "teal", "red",
+    ];
+    let shares = options.iter().enumerate().map(|(i, (_, text))| {
+        let (amount, rest) = text.split_once(' ').unwrap_or((text, ""));
+        let (color, label) = rest.split_once(' ').unwrap_or((rest, ""));
+        // They can be told apart by people who see colors differently, on light and on dark.
+        let color = match if color.is_empty() || color == "auto" {
+            colors[i % 8]
+        } else {
+            color
+        } {
+            "orange" => "bg-amber-500",
+            "purple" => "bg-violet-500",
+            "green" => "bg-emerald-500",
+            "pink" => "bg-pink-400",
+            "yellow" => "bg-yellow-300",
+            "teal" => "bg-teal-300",
+            "red" => "bg-red-500",
+            "gray" => "bg-fg-faint",
+            "accent" => "bg-accent",
+            _ => "bg-sky-500",
+        };
+        let amount = number(amount)
+            .filter(|a| a.is_finite())
+            .unwrap_or(0.0)
+            .max(0.0);
+        Share {
+            amount,
+            color,
+            label,
+        }
+    });
+    shares.collect()
+}
+
 /// As few digits as there can be
 fn show(value: f64) -> String {
     let text = format!("{value:.6}");
@@ -102,7 +148,7 @@ impl Form {
     /// Which option it is. In `segmented` and `tabs`, there always is one.
     fn chosen(&self) -> Option<usize> {
         let at = self.options().iter().position(|(v, _)| *v == self.value());
-        at.or_else(|| (self.kind != "radio-group").then_some(0))
+        at.or_else(|| matches!(self.kind.as_str(), "segmented" | "tabs").then_some(0))
     }
 
     fn number(&self, name: &str) -> Option<f64> {
@@ -152,6 +198,7 @@ impl Form {
             "tabs" => self.draw_tabs(em),
             "stepper" => self.draw_stepper(em),
             "progress-bar" => self.draw_progress(em),
+            "share-bar" => self.draw_shares(em),
             _ => self.draw_navigation(em),
         }
     }
@@ -368,17 +415,118 @@ impl Form {
         Some((self.number("value")? / max).clamp(0.0, 1.0))
     }
 
+    /// What is above a bar
+    fn draw_header(&self, em: &mut Em) -> io::Result<()> {
+        let (label, detail) = (self.get("label"), self.get("detail"));
+        if label.is_empty() && detail.is_empty() {
+            return Ok(());
+        }
+        let look = [class("flex-row justify-between gap-group")];
+        em.upsert_with("view", &self.part("header"), &look, |em| {
+            text(em, &self.part("label"), label, "text-sm text-fg")?;
+            text(em, &self.part("detail"), detail, "text-sm text-fg-muted")
+        })
+    }
+
+    /// The parts of a whole next to each other. What is left of `total` is empty.
+    fn draw_shares(&self, em: &mut Em) -> io::Result<()> {
+        let shares = shares(&self.options());
+        let sum: f64 = shares.iter().map(|s| s.amount).sum();
+        let total = self.number("total").unwrap_or(0.0).max(sum);
+        let is_active = self.is("selectable") && !self.is("disabled");
+        let chosen = self.chosen();
+        let faint = |i| match chosen {
+            Some(c) if c != i => "opacity-30",
+            _ => "",
+        };
+        let look = format!("flex flex-col gap-2 {} {}", self.faint(), self.get("class"));
+        em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
+            self.draw_header(em)?;
+            let height = match self.get("size") {
+                "sm" => "h-2",
+                "lg" => "h-6",
+                _ => "h-4",
+            };
+            let seen = |s: &Share| s.amount > 0.0;
+            let (first, last) = (shares.iter().position(seen), shares.iter().rposition(seen));
+            let has_rest = total > sum || sum == 0.0;
+            let ends = |is_first: bool, is_last: bool| {
+                let left = if is_first {
+                    "rounded-l-full"
+                } else {
+                    "rounded-l-[3px]"
+                };
+                let right = if is_last {
+                    "rounded-r-full"
+                } else {
+                    "rounded-r-[3px]"
+                };
+                format!("{left} {right}")
+            };
+            let look = format!("w-full {height} shrink-0 flex-row gap-[2px]");
+            em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
+                for (i, share) in shares.iter().enumerate() {
+                    let width = if total > 0.0 {
+                        share.amount / total
+                    } else {
+                        0.0
+                    };
+                    // Even a small one can be seen.
+                    let least = if seen(share) { "min-w-[4px]" } else { "hidden" };
+                    let hover = if is_active { "hover:opacity-80" } else { "" };
+                    let ends = ends(first == Some(i), last == Some(i) && !has_rest);
+                    let look = format!(
+                        "h-full shrink {ends} transition-all duration-300 {least} {hover} {} {}",
+                        share.color,
+                        faint(i)
+                    );
+                    let mut props = vec![
+                        class(look),
+                        Prop::val("width", format!("{:.2}%", width * 100.0)),
+                    ];
+                    if is_active {
+                        props.push(Prop::val("events", "pointerdown"));
+                        props.push(Prop::val("cursor", "pointer"));
+                    }
+                    em.upsert("view", &self.part(&format!("share{i}")), &props)?;
+                }
+                let look = match has_rest {
+                    true => format!(
+                        "h-full flex-1 min-w-0 bg-control {}",
+                        ends(first.is_none(), true)
+                    ),
+                    false => "hidden".to_owned(),
+                };
+                em.upsert("view", &self.part("rest"), &[class(look)])
+            })?;
+            if !self.is("legend") {
+                return Ok(());
+            }
+            let look = "w-full flex-row flex-wrap gap-x-4 gap-y-1";
+            em.upsert_with("view", &self.part("legend"), &[class(look)], |em| {
+                for (i, share) in shares.iter().enumerate() {
+                    let look = format!("flex-row items-center gap-1.5 {}", faint(i));
+                    let mut props = vec![class(look)];
+                    if is_active {
+                        props.push(Prop::val("events", "pointerdown"));
+                        props.push(Prop::val("cursor", "pointer"));
+                    }
+                    let id = |part: &str| self.part(&format!("{part}{i}"));
+                    em.upsert_with("view", &id("key"), &props, |em| {
+                        let look = format!("w-2.5 h-2.5 shrink-0 rounded-full {}", share.color);
+                        em.upsert("view", &id("dot"), &[class(look)])?;
+                        text(em, &id("name"), share.label, "text-xs text-fg-muted")
+                    })?;
+                }
+                Ok(())
+            })
+        })
+    }
+
     fn draw_progress(&self, em: &mut Em) -> io::Result<()> {
         let look = format!("flex flex-col gap-1 {}", self.get("class"));
         em.upsert_with("view", &self.part("root"), &[class(look)], |em| {
-            let (label, detail) = (self.get("label"), self.get("detail"));
-            if !label.is_empty() || !detail.is_empty() {
-                let look = [class("flex-row justify-between gap-group")];
-                em.upsert_with("view", &self.part("header"), &look, |em| {
-                    text(em, &self.part("label"), label, "text-sm text-fg")?;
-                    text(em, &self.part("detail"), detail, "text-sm text-fg-muted")
-                })?;
-            }
+            self.draw_header(em)?;
             let look = "w-full relative h-track rounded-full bg-control overflow-clip";
             em.upsert_with("view", &self.part("track"), &[class(look)], |em| {
                 em.upsert("view", &self.part("fill"), &self.fill())
@@ -591,6 +739,17 @@ impl Forms {
                 form.uses_keys = false;
                 match form.kind.as_str() {
                     "switch" => value = Some((!form.is_on()).to_string()),
+                    // Pressing it again chooses none.
+                    "share-bar" => {
+                        let index = part.trim_start_matches(|c: char| !c.is_ascii_digit());
+                        let index = index.parse::<usize>().ok();
+                        let option = index.and_then(|i| Some((i, form.options().get(i)?.0)));
+                        let Some((i, name)) = option else {
+                            return Ok(false);
+                        };
+                        let is_chosen = form.chosen() == Some(i);
+                        value = Some(if is_chosen { "" } else { name }.to_owned());
+                    }
                     "stepper" => {
                         // The root gets it as well if the button doesn't do anything with it.
                         let steps = match part {
