@@ -650,6 +650,9 @@ pub fn system_fonts() -> FontCx {
     })
 }
 
+/// "BYO Symbols", see `make.py` next to it
+const SYMBOLS: &[u8] = include_bytes!("../../../assets/fonts/symbols/ByoSymbols.ttf");
+
 /// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource, and tell the
 /// text engine about the fonts to fall back to. It reads those when it needs them.
 pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
@@ -664,6 +667,10 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
     font_cx
         .collection
         .load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
+    // What our own programs need doesn't depend on any file.
+    font_cx
+        .collection
+        .register_fonts(SYMBOLS.to_vec().into(), None);
     let han = store.fallback.han.iter().map(|h| &h.family);
     let missing: Vec<_> = store
         .fallback
@@ -676,8 +683,9 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         .collect();
     if !missing.is_empty() {
         info!(
-            "some scripts depend on the system's fonts, run assets/fonts/fetch.sh to get: {}",
-            missing.join(", ")
+            "some scripts depend on the system's fonts, run assets/fonts/fetch.sh to get: {} (not in {})",
+            missing.join(", "),
+            assets_dir().join("fonts/noto").display()
         );
     }
     // For emoji that aren't in the first font, whatever the text is.
@@ -706,6 +714,17 @@ mod tests {
     fn test_store() -> FontStore {
         let toml = include_str!("../../../assets/fonts/fonts.toml");
         FontStore::from_toml(toml)
+    }
+
+    /// Others may come from the fonts of the system, but those differ.
+    #[test]
+    fn our_own_symbols_are_always_there() {
+        let font = ttf_parser::Face::parse(SYMBOLS, 0).unwrap();
+        for symbol in "▸▾☾☀✕❚∕⌘⌥⌃⇧▶◀★✓".chars() {
+            assert!(font.glyph_index(symbol).is_some(), "{symbol}");
+        }
+        let families = test_store().fallback.families;
+        assert!(families.iter().any(|f| f == "BYO Symbols"));
     }
 
     #[test]
@@ -800,8 +819,8 @@ mod tests {
         let mut store = test_store();
         let first = |store: &FontStore, text, lang| {
             let all = store.fallback(text, lang);
-            assert_eq!(all.len(), 28);
-            all[24].clone()
+            assert_eq!(all.len(), 29);
+            all[25].clone()
         };
         assert_eq!(
             first(&store, "漢字", None),
