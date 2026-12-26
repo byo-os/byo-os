@@ -59,6 +59,8 @@ pub struct ViewProps {
     pub relief: Option<f32>,
     // How much that edge mirrors what is around it, up to 1
     pub mirror: Option<f32>,
+    // Nothing in it mirrors anything
+    pub matte: Option<bool>,
     // How much it looks like a soap bubble, up to 1
     pub bubble: Option<f32>,
     // How strong the colors of its film are, up to 1

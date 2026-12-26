@@ -8,6 +8,8 @@
 //!
 //! Shadows of groups are blurred the same way, but from what is in the group, before the pass.
 
+use std::collections::{HashMap, HashSet};
+
 use bevy::asset::{embedded_asset, load_embedded_asset};
 use bevy::core_pipeline::FullscreenShader;
 use bevy::core_pipeline::{Core2d, Core2dSystems, Core3d, Core3dSystems, upscaling::upscaling};
@@ -112,16 +114,19 @@ fn move_group_views(
     }
 }
 
-/// What has to be captured, by stand-in.
+/// What has to be captured.
 #[derive(Resource, Default)]
-struct Backdrops(MainEntityHashMap<BackdropRender>);
+struct Backdrops {
+    /// By stand-in
+    glass: MainEntityHashMap<BackdropRender>,
+    /// By what they are drawn into, which glass can share
+    blurs: HashMap<AssetId<Image>, PreparedBlur>,
+}
 
 struct BackdropRender {
     backdrop: Backdrop,
     /// The camera that draws what is behind.
     target: MainEntity,
-    prepared: Option<PreparedBlur>,
-    prepared_reflection: Option<PreparedBlur>,
 }
 
 /// The shadows to blur.
@@ -161,15 +166,14 @@ fn extract_backdrops(
     mut backdrops: ResMut<Backdrops>,
     stand_ins: Extract<Query<(Entity, &Backdrop, &ComputedUiTargetCamera)>>,
 ) {
-    backdrops.0.clear();
+    backdrops.blurs.clear();
+    backdrops.glass.clear();
     backdrops
-        .0
+        .glass
         .extend(stand_ins.iter().filter_map(|(entity, backdrop, target)| {
             let render = BackdropRender {
                 backdrop: backdrop.clone(),
                 target: target.get()?.into(),
-                prepared: None,
-                prepared_reflection: None,
             };
             Some((MainEntity::from(entity), render))
         }));
@@ -289,14 +293,16 @@ fn prepare_blurs(
         );
         PreparedBlur { uniforms, between }
     };
-    for render in backdrops.0.values_mut() {
-        let Backdrop { region, blur, .. } = render.backdrop;
+    let Backdrops { glass, blurs } = &mut *backdrops;
+    for render in glass.values() {
+        let region = render.backdrop.region;
         // The texture of what is behind begins at its own place.
         let origin = origins.0.get(&render.target).copied().unwrap_or_default();
         let region = Rect::from_corners(region.min - origin, region.max - origin);
-        render.prepared = Some(prepare(region, blur, false));
-        let reflection = render.backdrop.reflection.as_ref();
-        render.prepared_reflection = reflection.map(|(_, blur)| prepare(region, *blur, false));
+        for (image, blur) in render.backdrop.images() {
+            let blur = || prepare(region, blur, false);
+            blurs.entry(image.id()).or_insert_with(blur);
+        }
     }
     for render in &mut shadows.0 {
         render.prepared = Some(prepare(render.shadow.region, render.shadow.blur, true));
@@ -334,9 +340,9 @@ fn ui_pass(
 
     // Where the pass is interrupted, and the glass that needs it.
     let mut breaks: Vec<(usize, Vec<&BackdropRender>)> = Vec::new();
-    if !backdrops.0.is_empty() {
+    if !backdrops.glass.is_empty() {
         for (index, item) in phase.items.values().enumerate() {
-            let Some(render) = backdrops.0.get(&item.entity.1) else {
+            let Some(render) = backdrops.glass.get(&item.entity.1) else {
                 continue;
             };
             match breaks.last_mut() {
@@ -387,20 +393,19 @@ fn ui_pass(
         let Some(pipeline) = pipelines.get_render_pipeline(blur.pipeline) else {
             continue;
         };
-        for render in glass {
-            let reflection = render.backdrop.reflection.as_ref().map(|(image, _)| image);
-            let blurs = [
-                (&render.prepared, Some(&render.backdrop.image)),
-                (&render.prepared_reflection, reflection),
-            ];
-            for (prepared, image) in blurs {
-                let image = image.and_then(|i| images.get(i));
-                if let (Some(prepared), Some(image)) = (prepared, image) {
-                    let (source, output) = (target.main_texture_view(), &image.texture_view);
-                    draw_blur(
-                        &mut ctx, &pipelines, &blur, pipeline, prepared, source, output,
-                    );
-                }
+        let mut drawn = HashSet::new();
+        let captures = glass.iter().map(|g| &g.backdrop);
+        for (image, _) in captures.flat_map(|b| b.images()) {
+            if !drawn.insert(image.id()) {
+                continue;
+            }
+            if let (Some(prepared), Some(image)) =
+                (backdrops.blurs.get(&image.id()), images.get(image))
+            {
+                let (source, output) = (target.main_texture_view(), &image.texture_view);
+                draw_blur(
+                    &mut ctx, &pipelines, &blur, pipeline, prepared, source, output,
+                );
             }
         }
     }

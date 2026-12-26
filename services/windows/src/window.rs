@@ -557,6 +557,12 @@ impl Window {
         }
     }
 
+    /// Only what is in the window in front reflects its surroundings. That takes pictures of
+    /// them, and shows where one is.
+    fn matte(&self) -> Prop {
+        Prop::val("matte", if self.active { "false" } else { "true" })
+    }
+
     fn frame_class(&self) -> String {
         let shown = if self.is_gone { "hidden" } else { "" };
         format!("absolute {shown} {}", self.corners())
@@ -661,6 +667,7 @@ impl Window {
             let props = [
                 Prop::val("class", self.frame_class()),
                 Prop::val("events", self.events()),
+                self.matte(),
             ];
             em.patch("view", &format!("{}-clip", self.prefix), &self.clip_props())?;
             em.patch("view", &root, &props)?;
@@ -673,6 +680,7 @@ impl Window {
         byo_write!(em,
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
+        em.patch("view", &root, &[self.matte()])?;
         em.patch("view", &root, &self.shift.props())?;
         em.patch("view", &root, &self.edges())?;
         em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
@@ -761,6 +769,7 @@ impl Window {
             root.extend(self.shift.props());
         }
         root.extend(self.edges());
+        root.push(self.matte());
         let mut content = vec![
             Prop::val("class", "absolute left-0 @window"),
             length("top", bar),

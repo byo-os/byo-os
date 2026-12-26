@@ -84,6 +84,9 @@ the view covers an `inset` one.
 - Pieces of glass share such a stop, unless one covers something that was drawn
   after it. These levels come from paint order and overlap. There are at most 3
   per drawing; glass beyond that sees what the last stop has.
+- Glass that shares a stop and has the same blur also shares the texture, if one for
+  all of it isn't larger than one for each would be (`share_captures`). That is so for
+  the buttons of a toolbar, but not for windows that are far apart.
 
 - Shadows are blurred before the pass of the parent, from the group's texture. The stand-in is
   as large as the group with its shadow.

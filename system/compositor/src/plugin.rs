@@ -163,7 +163,7 @@ pub fn add_object_systems(app: &mut App) {
             style::apply_overscroll_offset,
             style::free_root_nodes,
             style::limit_node_sizes,
-            group::update_groups,
+            (group::inherit_matte, group::update_groups).chain(),
             ApplyDeferred,
             transition::systems::redraw_transitions,
         )

@@ -64,10 +64,15 @@ A large one that is bright takes on colors as pastels, but only a part of how da
 a menu would look like dirt on its edge.
 Large ones show it sharper, and gray things as well. It is blurred by 2 px, and by 1 px
 if there is a `backdrop-blur`, which is only for what is behind.
+With a light theme, all of that is much fainter (`REFLECTION_IN_LIGHT` in `group.wgsl`), as colors stand out on white.
 A bubble can have up to `mirror-200`, and `film-60` makes the film fainter, so that one sees more of what it reflects.
 
 It can only mirror what is drawn before it, so a toolbar has to come after what is below it, as in a
-`flex-col-reverse`.
+`flex-col-reverse`. Buttons next to each other don't reflect each other, but what is around all of them, which is
+captured once for them.
+
+With `matte=true`, nothing in an object mirrors, unless something in between has `matte=false`. The window daemon does
+that to all windows but the active one.
 
 ## Ripples
 

@@ -1408,6 +1408,52 @@ fn glass_on_glass() {
     assert_eq!(backdrop("a").blur, 12.0);
 }
 
+#[test]
+fn bubbles_next_to_each_other_share_what_they_reflect() {
+    let mut app = app();
+    let bubble = "class=\"absolute bubble mirror-100\" width=36 height=36";
+    send(
+        &mut app,
+        &format!(
+            "+view r class=\"w-full h-full bg-white\" {{
+                +view a {bubble}
+                +view b {bubble} left=50
+                +view c {bubble} left=100
+            }}"
+        ),
+    );
+    let image = |app: &App, id| {
+        let stand_in = get::<Group>(app, id).stand_in;
+        app.world().get::<Backdrop>(stand_in).unwrap().image.id()
+    };
+    let shared = image(&app, "a");
+    assert_eq!([image(&app, "b"), image(&app, "c")], [shared; 2]);
+    // The others go on without the one that it was made for.
+    send(&mut app, "-view a");
+    app.update();
+    assert_eq!(image(&app, "b"), image(&app, "c"));
+}
+
+#[test]
+fn matte_objects_mirror_nothing() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view w { +view p { +view a class=\"bubble mirror-100\" width=36 height=36 } }",
+    );
+    app.update();
+    assert!(has::<Group>(&app, "a"));
+    send(&mut app, "@view w matte=true");
+    app.update();
+    assert!(!has::<Group>(&app, "a"));
+    send(&mut app, "@view p matte=false");
+    app.update();
+    assert!(has::<Group>(&app, "a"));
+    send(&mut app, "@view p ~matte @view w matte=false");
+    app.update();
+    assert!(has::<Group>(&app, "a"));
+}
+
 // -- seats -------------------------------------------------------------------
 
 /// Deliver all events, and answer those that `handles` returns something for:

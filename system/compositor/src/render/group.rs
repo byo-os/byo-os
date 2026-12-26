@@ -21,7 +21,7 @@
 //! texture is only as large as what is drawn, and the camera is moved to it when
 //! rendering (see [`super::backdrop`], which also renders what is behind glass).
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 
 use bevy::app::Propagate;
 use bevy::asset::RenderAssetUsages;
@@ -46,7 +46,9 @@ use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
 use super::layer::MAX_TEXTURE_SIZE;
 use crate::props::layer::LayerProps;
 use crate::props::types::ByoTextureFormat;
+use crate::props::view::ViewProps;
 use crate::style::tailwind::TransformStyle;
+use crate::tree::ByoNode;
 
 /// Textures are a multiple of this in size, so that they don't change with every
 /// frame of a transition.
@@ -101,6 +103,8 @@ pub struct Effects {
     pub emerge: f32,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
+    /// Something that it is in doesn't let anything mirror, see [`inherit_matte`].
+    pub is_matte: bool,
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
     pub outlines: Outlines,
 }
@@ -158,6 +162,7 @@ impl Default for Effects {
             ripple: 0.0,
             emerge: 1.0,
             drop_shadow: None,
+            is_matte: false,
             outlines: Outlines::default(),
         }
     }
@@ -175,11 +180,38 @@ impl Effects {
 
     /// Only what is raised has an edge to mirror something, and bubbles.
     fn mirrors(&self) -> bool {
-        self.mirror > 0.0 && (self.relief > 0.0 || self.bubble > 0.0)
+        !self.is_matte && self.mirror > 0.0 && (self.relief > 0.0 || self.bubble > 0.0)
     }
 
     fn needs_group(&self) -> bool {
         self.opacity < 1.0 || self.emerge < 1.0 || self.has_backdrop() || self.drop_shadow.is_some()
+    }
+
+    /// What has to be known of what is behind, at this scale
+    fn capture(&self, scale: f32) -> Capture {
+        // The coat is rough, so it doesn't mirror anything sharply.
+        let (least, reach) = match self.mirrors() {
+            true if self.bubble > 0.0 => {
+                // One that says how much, such as a menu, may have less.
+                let least = if self.backdrop_blur > 0.0 {
+                    0.0
+                } else {
+                    BUBBLE_BLUR
+                };
+                (least, BUBBLE_REACH)
+            }
+            true => (MIRROR_BLUR, super::relief::edge(self.relief) * MIRROR_REACH),
+            false => (0.0, 0.0),
+        };
+        let blur = self.backdrop_blur.max(least) * scale;
+        let ripples = RIPPLES * self.ripple.clamp(0.0, 1.0);
+        let sharp = REFLECTION_BLUR * scale;
+        let is_apart = self.mirrors() && self.bubble > 0.0 && blur > 2.0 * sharp;
+        Capture {
+            blur,
+            sharp: is_apart.then_some(sharp),
+            edge: self.refraction.abs().max(reach).max(ripples) * scale + 2.0,
+        }
     }
 
     /// Where the shadow of something is, with its blurred edge.
@@ -198,6 +230,15 @@ impl Effects {
         let line = self.outlines.outer.map_or(0.0, |l| l.width.physical(scale));
         of.inflate(line.ceil()).union(shadow)
     }
+}
+
+struct Capture {
+    /// Standard deviation in physical pixels
+    blur: f32,
+    /// That of what is mirrored, if it needs another one
+    sharp: Option<f32>,
+    /// How far around it something can be seen in it
+    edge: f32,
 }
 
 /// Beyond this many standard deviations, one can't see a shadow. As in `blur.wgsl`.
@@ -237,6 +278,7 @@ pub struct GroupOrigin(pub Vec2);
 /// On a stand-in: what of the drawing so far has to be captured for it.
 #[derive(Component, Clone, PartialEq)]
 pub struct Backdrop {
+    /// Glass next to each other shares it, see [`share_captures`].
     pub image: Handle<Image>,
     /// In physical pixels of the window.
     pub region: Rect,
@@ -246,6 +288,14 @@ pub struct Backdrop {
     pub reflection: Option<(Handle<Image>, f32)>,
     /// Glass of a level sees what was drawn before the first one of that level.
     pub level: usize,
+}
+
+impl Backdrop {
+    /// What it is captured into, and how blurred
+    pub fn images(&self) -> impl Iterator<Item = (&Handle<Image>, f32)> {
+        let reflection = self.reflection.iter().map(|(image, blur)| (image, *blur));
+        std::iter::once((&self.image, self.blur)).chain(reflection)
+    }
 }
 
 /// On a stand-in: the content of the group has to be blurred for its shadow.
@@ -348,6 +398,31 @@ fn texture(size: UVec2, format: TextureFormat) -> Image {
     image.texture_descriptor.usage =
         TextureUsages::TEXTURE_BINDING | TextureUsages::COPY_DST | TextureUsages::RENDER_ATTACHMENT;
     image
+}
+
+/// PostUpdate system: nothing in a `matte` object mirrors, unless something in between is
+/// `matte=false`. This is for windows that aren't in front.
+#[allow(clippy::type_complexity)]
+pub fn inherit_matte(
+    changed: Query<(), Or<(Changed<ByoNode>, Changed<ViewProps>)>>,
+    mut objects: Query<(&ByoNode, Option<&ViewProps>, Option<&mut Effects>)>,
+    roots: Query<(Entity, &ByoNode)>,
+) {
+    if changed.is_empty() {
+        return;
+    }
+    let roots = roots.iter().filter(|(_, node)| node.parent.is_none());
+    let mut todo: Vec<(Entity, bool)> = roots.map(|(entity, _)| (entity, false)).collect();
+    while let Some((entity, inherited)) = todo.pop() {
+        let Ok((node, props, effects)) = objects.get_mut(entity) else {
+            continue;
+        };
+        let is_matte = props.and_then(|p| p.matte).unwrap_or(inherited);
+        if let Some(mut effects) = effects.filter(|e| e.is_matte != is_matte) {
+            effects.is_matte = is_matte;
+        }
+        todo.extend(node.children.iter().map(|c| (*c, is_matte)));
+    }
 }
 
 /// PostUpdate system: give groups to nodes that need one, and take them away again.
@@ -633,6 +708,82 @@ pub fn arrange_groups(
         }
     }
 
+    let screen_of = |info: &ComputedUiRenderTargetInfo| {
+        Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2())
+    };
+    // What isn't on the screen can have a shadow that is.
+    let seen = |bounds: Rect, effects: &Effects, info: &ComputedUiRenderTargetInfo| {
+        let screen = screen_of(info);
+        let nearby = effects.drawn_rect(screen, info.scale_factor());
+        bounds.intersect(nearby.union(screen))
+    };
+    let glass: Vec<Glass> = found
+        .iter()
+        .enumerate()
+        .filter_map(|(i, arrangement)| {
+            let (_, effects, _) = groups.get(arrangement.entity).ok()?;
+            let (node, transform, _, _, clip, ..) = nodes.get(arrangement.entity).ok()?;
+            let info = infos.get(arrangement.entity).ok()?;
+            if !effects.has_backdrop() || seen(arrangement.bounds, effects, info).is_empty() {
+                return None;
+            }
+            let scale = info.scale_factor();
+            let look = effects.capture(scale);
+            let rect = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen_of(info));
+            Some(Glass {
+                group: i,
+                camera: arrangement.parent_camera,
+                level: levels[i],
+                blur: look.blur,
+                sharp: look.sharp,
+                needed: rect.inflate(look.edge),
+            })
+        })
+        .collect();
+    // Each group's stand-in may have an image already, which only one capture can go on using.
+    let mut taken: HashSet<AssetId<Image>> = HashSet::new();
+    let mut captures: HashMap<usize, (Backdrop, bool)> = HashMap::new();
+    for shared in share_captures(&glass) {
+        let first = &glass[shared.glass[0]];
+        let mut reuse = |of: &dyn Fn(&Backdrop) -> Option<Handle<Image>>| {
+            let old = shared.glass.iter().find_map(|g| {
+                let (group, ..) = groups.get(found[glass[*g].group].entity).ok()?;
+                let old = of(stand_ins.get(group.stand_in).ok()?.6?)?;
+                (!taken.contains(&old.id())).then_some(old)
+            });
+            let image =
+                old.unwrap_or_else(|| images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)));
+            taken.insert(image.id());
+            image
+        };
+        let image = reuse(&|b| Some(b.image.clone()));
+        let reflection = first.sharp.map(|sharp| {
+            let image = reuse(&|b| b.reflection.as_ref().map(|r| r.0.clone()));
+            (image, sharp)
+        });
+        // The blur removes detail, so it doesn't need all pixels.
+        let step = blur_step(first.blur);
+        let region = texture_region(shared.needed, step);
+        let mut resize = |image: &Handle<Image>, blur: f32| {
+            let size = (region.size() / blur_step(blur)).as_uvec2();
+            resize(&mut images, image, size, TextureFormat::Rgba16Float)
+        };
+        let mut is_new = resize(&image, first.blur);
+        if let Some((image, sharp)) = &reflection {
+            is_new |= resize(image, *sharp);
+        }
+        let backdrop = Backdrop {
+            image,
+            region,
+            blur: first.blur,
+            reflection,
+            level: first.level,
+        };
+        for g in shared.glass {
+            captures.insert(glass[g].group, (backdrop.clone(), is_new));
+        }
+    }
+
     for (i, arrangement) in found.iter().enumerate() {
         let Ok((group, effects, layer)) = groups.get(arrangement.entity) else {
             continue;
@@ -660,10 +811,7 @@ pub fn arrange_groups(
             continue;
         };
 
-        let screen = Rect::from_corners(Vec2::ZERO, info.physical_size().as_vec2());
-        // What isn't on the screen can have a shadow that is.
-        let nearby = effects.drawn_rect(screen, info.scale_factor());
-        let bounds = arrangement.bounds.intersect(nearby.union(screen));
+        let bounds = seen(arrangement.bounds, effects, info);
         let is_visible = !bounds.is_empty();
         visible.set_if_neq(if is_visible {
             InheritedVisibility::VISIBLE
@@ -747,61 +895,10 @@ pub fn arrange_groups(
 
         let mut backdrop = None;
         let mut new_backdrop = false;
-        if effects.has_backdrop() {
-            // The coat is rough, so it doesn't mirror anything sharply.
-            let (least, reach) = match effects.mirrors() {
-                true if effects.bubble > 0.0 => {
-                    // One that says how much, such as a menu, may have less.
-                    let least = if effects.backdrop_blur > 0.0 {
-                        0.0
-                    } else {
-                        BUBBLE_BLUR
-                    };
-                    (least, BUBBLE_REACH)
-                }
-                true => (
-                    MIRROR_BLUR,
-                    super::relief::edge(effects.relief) * MIRROR_REACH,
-                ),
-                false => (0.0, 0.0),
-            };
-            let blur = effects.backdrop_blur.max(least) * scale;
-            let ripples = RIPPLES * effects.ripple.clamp(0.0, 1.0);
-            let edge = effects.refraction.abs().max(reach).max(ripples) * scale + 2.0;
-            let glass = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen);
-            // The blur removes detail, so it doesn't need all pixels.
-            let step = blur_step(blur);
-            let region = texture_region(glass.inflate(edge), step);
-            let image = match old_backdrop {
-                Some(old) => old.image.clone(),
-                None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
-            };
-            new_backdrop = resize(
-                &mut images,
-                &image,
-                (region.size() / step).as_uvec2(),
-                TextureFormat::Rgba16Float,
-            );
-            let sharp = REFLECTION_BLUR * scale;
-            let is_apart = effects.mirrors() && effects.bubble > 0.0 && blur > 2.0 * sharp;
-            let reflection = is_apart.then(|| {
-                let old = old_backdrop.and_then(|b| b.reflection.as_ref());
-                let image = match old {
-                    Some((old, _)) => old.clone(),
-                    None => images.add(texture(UVec2::ONE, TextureFormat::Rgba16Float)),
-                };
-                let size = (region.size() / blur_step(sharp)).as_uvec2();
-                new_backdrop |= resize(&mut images, &image, size, TextureFormat::Rgba16Float);
-                (image, sharp)
-            });
-            new_backdrop |= old_backdrop.is_some_and(|b| b.reflection.is_some() != is_apart);
-            let new = Backdrop {
-                image,
-                region,
-                blur,
-                reflection,
-                level: levels[i],
-            };
+        if let Some((new, is_new)) = captures.remove(&i) {
+            // A material only knows the textures that it was made with.
+            let images = |b: &Backdrop| b.images().map(|i| i.0.id()).collect::<Vec<_>>();
+            new_backdrop = is_new || old_backdrop.map(images) != Some(images(&new));
             if old_backdrop != Some(&new) {
                 commands.entity(group.stand_in).insert(new.clone());
             }
@@ -975,6 +1072,58 @@ fn glass_levels(drawn: &[Drawn], is_glass: impl Fn(usize) -> bool) -> Vec<(usize
     levels
 }
 
+/// A piece of glass that needs to know what is behind it.
+struct Glass {
+    group: usize,
+    camera: Entity,
+    level: usize,
+    blur: f32,
+    sharp: Option<f32>,
+    /// What it can show, in physical pixels of the window
+    needed: Rect,
+}
+
+/// One capture, for all glass that is listed (as indices)
+struct Shared {
+    glass: Vec<usize>,
+    needed: Rect,
+    /// How many pixels it would be without sharing
+    apart: f32,
+}
+
+/// Let glass share a capture with other glass if that isn't larger than one for each of them.
+/// Buttons next to each other show nearly the same surroundings, and windows at two ends of the
+/// screen don't.
+///
+/// This doesn't change what one sees: glass of a level sees the same drawing anyway.
+fn share_captures(glass: &[Glass]) -> Vec<Shared> {
+    let mut captures: Vec<Shared> = Vec::new();
+    for (i, item) in glass.iter().enumerate() {
+        let area = item.needed.size().element_product();
+        let with = captures.iter_mut().find(|c| {
+            let first = &glass[c.glass[0]];
+            let all = c.needed.union(item.needed);
+            (first.camera, first.level) == (item.camera, item.level)
+                && (first.blur, first.sharp) == (item.blur, item.sharp)
+                && all.size().element_product() <= c.apart + area
+                && all.size().max_element() + TEXTURE_STEP + 1.0 <= MAX_TEXTURE_SIZE as f32
+        });
+        match with {
+            Some(capture) => {
+                capture.glass.push(i);
+                capture.needed = capture.needed.union(item.needed);
+                capture.apart += area;
+            }
+            None => captures.push(Shared {
+                glass: vec![i],
+                needed: item.needed,
+                apart: area,
+            }),
+        }
+    }
+    captures
+}
+
 /// Give an image another size or format. Returns whether that was necessary.
 fn resize(
     images: &mut Assets<Image>,
@@ -1102,6 +1251,34 @@ mod tests {
             [0, 1]
         );
         assert_eq!(levels(&[(0.0, 10.0, true); 5]), [0, 1, 2, 2, 2]);
+    }
+
+    #[test]
+    fn glass_next_to_each_other_shares_one_texture() {
+        let glass = |x: f32, level, blur| Glass {
+            group: 0,
+            camera: Entity::PLACEHOLDER,
+            level,
+            blur,
+            sharp: None,
+            needed: Rect::new(x, 0.0, x + 100.0, 100.0),
+        };
+        let shared = |glass: &[Glass]| -> Vec<Vec<usize>> {
+            let captures = share_captures(glass);
+            captures.into_iter().map(|c| c.glass).collect()
+        };
+        let row: Vec<Glass> = (0..5).map(|i| glass(i as f32 * 20.0, 0, 2.0)).collect();
+        assert_eq!(shared(&row), [[0, 1, 2, 3, 4]]);
+        assert_eq!(share_captures(&row)[0].needed.width(), 180.0);
+        // Too far away, with something else drawn in between, and another blur
+        let others = [
+            glass(0.0, 0, 2.0),
+            glass(900.0, 0, 2.0),
+            glass(20.0, 1, 2.0),
+            glass(20.0, 0, 8.0),
+            glass(40.0, 0, 2.0),
+        ];
+        assert_eq!(shared(&others), [vec![0, 4], vec![1], vec![2], vec![3]]);
     }
 
     #[test]
