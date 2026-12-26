@@ -4,16 +4,24 @@
 //! It draws into our memory, which the compositor reads. See `BUFFERS.md`.
 
 use std::ffi::{CStr, CString, c_char, c_int, c_void};
-use std::fs::File;
 use std::io;
 use std::sync::mpsc::Sender;
 use std::sync::{Arc, Condvar, Mutex};
 
+use byo::memory::Shared;
 use byo_kit::out::{SharedOut, val};
 use libloading::Library;
-use memmap2::MmapMut;
+use memmap2::{MmapMut, MmapOptions};
 
-const NAMES: [&str; 3] = ["libmpv.so.2", "libmpv.so.1", "libmpv.2.dylib"];
+/// macOS doesn't look for libraries where Homebrew and MacPorts put them.
+const NAMES: [&str; 6] = [
+    "libmpv.so.2",
+    "libmpv.so.1",
+    "libmpv.2.dylib",
+    "/opt/homebrew/lib/libmpv.2.dylib",
+    "/usr/local/lib/libmpv.2.dylib",
+    "/opt/local/lib/libmpv.2.dylib",
+];
 
 /// What it says by itself. Everything comes as text.
 #[derive(Debug, Clone, PartialEq)]
@@ -136,7 +144,7 @@ impl Frames {
 
 /// Our side of that: pieces of memory, and the last frame that was in each
 struct Memory {
-    file: File,
+    shared: Shared,
     map: MmapMut,
     frame: u64,
 }
@@ -151,7 +159,10 @@ impl Mpv {
         let library = NAMES
             .iter()
             .find_map(|name| unsafe { Library::new(name).ok() });
-        let library = library.ok_or("Install libmpv to play something.")?;
+        let library = library.ok_or(match cfg!(target_os = "macos") {
+            true => "Install mpv to play something: brew install mpv",
+            false => "Install libmpv to play something.",
+        })?;
         macro_rules! function {
             ($name:literal) => {
                 // SAFETY: The types are those of the headers.
@@ -349,12 +360,12 @@ impl Mpv {
                 _old = std::mem::take(&mut memory);
                 memory = (0..3)
                     .map(|_| {
-                        let file = byo::memory::anonymous()?;
-                        file.set_len((stride * size.1 as usize) as u64)?;
+                        let length = stride * size.1 as usize;
+                        let shared = Shared::new(length as u64)?;
                         // SAFETY: Nobody makes it smaller.
-                        let map = unsafe { MmapMut::map_mut(&file)? };
+                        let map = unsafe { MmapOptions::new().len(length).map_mut(shared.file())? };
                         let frame = 0;
-                        Ok(Memory { file, map, frame })
+                        Ok(Memory { shared, map, frame })
                     })
                     .collect::<io::Result<_>>()?;
             }
@@ -381,7 +392,7 @@ impl Mpv {
             frame += 1;
             memory.frame = frame;
             let props = [
-                val("path", byo::memory::path_of(&memory.file)),
+                memory.shared.prop(),
                 val("width", size.0.to_string()),
                 val("height", size.1.to_string()),
                 val("stride", stride.to_string()),

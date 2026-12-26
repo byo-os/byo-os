@@ -57,6 +57,8 @@ cp apps/*/*.desktop target/share/applications/
 PATH="$PWD/target/debug:$PATH" XDG_DATA_DIRS="$PWD/target/share" cargo run -p byo-orchestrator
 ```
 
+The player needs mpv: `brew install mpv`.
+
 `RUST_LOG=byo_compositor=debug` (or `byo_controls`, `byo_orchestrator`) shows every object and event.
 
 These need Linux: Wayland and X11 apps, the browser, the lock and login screens, and sound, networks, Bluetooth and the

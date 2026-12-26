@@ -2,6 +2,8 @@
 //!
 //! Only where it is goes over stdout: the path of a file, which can also be one without a
 //! name, `/proc/<pid>/fd/<n>`. Once someone has opened it, it stays until they close it.
+//!
+//! Only Linux has such files. Elsewhere, they have a name, see [`named`].
 
 use std::fs::File;
 use std::io::{self, Read, Seek, Write};
@@ -117,19 +119,209 @@ pub fn path_of(file: &File) -> String {
     format!("/proc/{}/fd/{}", std::process::id(), file.as_raw_fd())
 }
 
-#[cfg(not(target_os = "linux"))]
-pub fn anonymous() -> io::Result<File> {
-    Err(io::ErrorKind::Unsupported.into())
-}
+#[cfg(target_os = "macos")]
+pub use named::{anonymous, path_of};
 
-#[cfg(not(target_os = "linux"))]
+/// They are on one already.
+#[cfg(target_os = "macos")]
 fn on_disk() -> io::Result<File> {
     Err(io::ErrorKind::Unsupported.into())
 }
 
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+pub fn anonymous() -> io::Result<File> {
+    Err(io::ErrorKind::Unsupported.into())
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn on_disk() -> io::Result<File> {
+    Err(io::ErrorKind::Unsupported.into())
+}
+
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
 pub fn path_of(_: &File) -> String {
     String::new()
+}
+
+/// Memory for the pixels of a `buffer`. It never goes to a disk.
+#[cfg(target_os = "macos")]
+pub use named::Shared;
+
+#[cfg(not(target_os = "macos"))]
+pub struct Shared(File);
+
+#[cfg(not(target_os = "macos"))]
+impl Shared {
+    pub fn new(length: u64) -> io::Result<Self> {
+        let file = anonymous()?;
+        file.set_len(length)?;
+        Ok(Self(file))
+    }
+
+    /// To map it. Reading it like a file doesn't work everywhere.
+    pub fn file(&self) -> &File {
+        &self.0
+    }
+
+    /// What says to the compositor where it is
+    pub fn prop(&self) -> crate::Prop {
+        crate::Prop::val("path", path_of(&self.0))
+    }
+}
+
+/// For macOS, where all that others can open has a name.
+///
+/// Names stay after a crash. So each is a file that whoever needs it has locked, which ends with
+/// them, and whoever makes a new one removes those that nobody has locked.
+#[cfg(any(target_os = "macos", all(test, target_os = "linux")))]
+mod named {
+    use std::ffi::CString;
+    use std::fs::{DirBuilder, File};
+    use std::io;
+    use std::os::fd::{AsRawFd as _, FromRawFd as _};
+    use std::os::unix::fs::{DirBuilderExt as _, MetadataExt as _, OpenOptionsExt as _};
+    use std::path::{Path, PathBuf};
+    use std::sync::atomic::{AtomicU32, Ordering};
+
+    /// The files that stand for shared memory start with this. They are empty.
+    const MEMORY: &str = "byo-m";
+    const FILE: &str = "byo-f";
+
+    /// Nobody else may look into it.
+    pub(super) fn folder() -> io::Result<PathBuf> {
+        // SAFETY: It can't fail.
+        let user = unsafe { libc::getuid() };
+        let path = std::env::temp_dir().join(format!("byo-shared-{user}"));
+        match DirBuilder::new().mode(0o700).create(&path) {
+            Err(e) if e.kind() != io::ErrorKind::AlreadyExists => return Err(e),
+            _ => {}
+        }
+        let found = std::fs::symlink_metadata(&path)?;
+        if !found.is_dir() || found.uid() != user || found.mode() & 0o077 != 0 {
+            return Err(io::Error::other("the folder for shared files isn't ours"));
+        }
+        Ok(path)
+    }
+
+    /// Returns whether nobody else has it.
+    fn lock(file: &File) -> bool {
+        // SAFETY: The descriptor is open.
+        unsafe { libc::flock(file.as_raw_fd(), libc::LOCK_EX | libc::LOCK_NB) == 0 }
+    }
+
+    fn unlink(name: &str) {
+        if let Ok(name) = CString::new(format!("/{name}")) {
+            // SAFETY: It ends with 0.
+            unsafe { libc::shm_unlink(name.as_ptr()) };
+        }
+    }
+
+    /// Remove what is left of others that have ended.
+    fn sweep(folder: &Path) {
+        for entry in std::fs::read_dir(folder).into_iter().flatten().flatten() {
+            let is_left = File::open(entry.path()).is_ok_and(|file| lock(&file));
+            if !is_left {
+                continue;
+            }
+            let name = entry.file_name();
+            if let Some(name) = name.to_str().filter(|n| n.starts_with(MEMORY)) {
+                unlink(name);
+            }
+            let _ = std::fs::remove_file(entry.path());
+        }
+    }
+
+    /// A new file that is locked, and its name.
+    fn create(folder: &Path, kind: &str) -> io::Result<(File, String)> {
+        static NEXT: AtomicU32 = AtomicU32::new(0);
+        sweep(folder);
+        loop {
+            let number = NEXT.fetch_add(1, Ordering::Relaxed);
+            // The name of memory can only have 30 characters.
+            let name = format!("{kind}{:x}-{number:x}", std::process::id());
+            let mut options = File::options();
+            options.read(true).write(true).create_new(true).mode(0o600);
+            // Otherwise, someone could remove it before it is locked.
+            #[cfg(target_os = "macos")]
+            options.custom_flags(libc::O_EXLOCK);
+            match options.open(folder.join(&name)) {
+                Ok(file) => {
+                    lock(&file);
+                    return Ok((file, name));
+                }
+                Err(e) if e.kind() == io::ErrorKind::AlreadyExists => {}
+                Err(e) => return Err(e),
+            }
+        }
+    }
+
+    /// A file that goes away some time after this process has closed it.
+    pub fn anonymous() -> io::Result<File> {
+        Ok(create(&folder()?, FILE)?.0)
+    }
+
+    /// Where others can open it for as long as this process has it open.
+    #[cfg(target_os = "macos")]
+    pub fn path_of(file: &File) -> String {
+        let mut path = [0_u8; libc::PATH_MAX as usize];
+        // SAFETY: There is as much space as that needs.
+        let result = unsafe { libc::fcntl(file.as_raw_fd(), libc::F_GETPATH, path.as_mut_ptr()) };
+        let length = path.iter().position(|b| *b == 0).filter(|_| result >= 0);
+        String::from_utf8_lossy(&path[..length.unwrap_or(0)]).into_owned()
+    }
+
+    /// Memory with a name, for the pixels of a `buffer`
+    pub struct Shared {
+        file: File,
+        name: String,
+        folder: PathBuf,
+        /// It is locked for as long as this is there.
+        _lock: File,
+    }
+
+    impl Shared {
+        pub fn new(length: u64) -> io::Result<Self> {
+            let folder = folder()?;
+            let (lock, name) = create(&folder, MEMORY)?;
+            // From before a restart of the computer, or so
+            unlink(&name);
+            let path = CString::new(format!("/{name}"))?;
+            let flags = libc::O_RDWR | libc::O_CREAT | libc::O_EXCL;
+            // SAFETY: It ends with 0, and nobody else has the new descriptor.
+            let file = unsafe {
+                let fd = libc::shm_open(path.as_ptr(), flags, 0o600);
+                if fd < 0 {
+                    return Err(io::Error::last_os_error());
+                }
+                File::from_raw_fd(fd)
+            };
+            let shared = Self {
+                file,
+                name,
+                folder,
+                _lock: lock,
+            };
+            shared.file.set_len(length)?;
+            Ok(shared)
+        }
+
+        /// To map it. It can't be read like a file.
+        pub fn file(&self) -> &File {
+            &self.file
+        }
+
+        /// What says to the compositor where it is
+        pub fn prop(&self) -> crate::Prop {
+            crate::Prop::val("shm", format!("/{}", self.name))
+        }
+    }
+
+    impl Drop for Shared {
+        fn drop(&mut self) {
+            unlink(&self.name);
+            let _ = std::fs::remove_file(self.folder.join(&self.name));
+        }
+    }
 }
 
 /// Open what someone else has. It has to be a file, as anything else could make us wait.
@@ -177,6 +369,42 @@ mod tests {
         let file = stash.into_file().unwrap();
         assert_eq!(read(&path_of(&file), 3000).unwrap(), data);
         assert!(read(&path_of(&file), 2999).is_err());
+    }
+
+    #[test]
+    fn names_go_away_with_whoever_has_them() {
+        use std::io::Read as _;
+        let is_there = |name: &str| std::path::Path::new("/dev/shm").join(name).exists();
+        let name_of = |shared: &named::Shared| {
+            let crate::Prop::Value { value, .. } = shared.prop() else {
+                panic!("it says where it is");
+            };
+            value.trim_start_matches('/').to_owned()
+        };
+        let shared = named::Shared::new(5000).unwrap();
+        let first = name_of(&shared);
+        assert_eq!(shared.file().metadata().unwrap().len(), 5000);
+        assert!(first.len() < 30 && is_there(&first));
+        let folder = named::folder().unwrap();
+        // Someone who has crashed
+        std::fs::write(folder.join("byo-mdead"), "").unwrap();
+        std::fs::write("/dev/shm/byo-mdead", "abc").unwrap();
+        let mut file = named::anonymous().unwrap();
+        file.write_all(b"abc").unwrap();
+        assert!(!is_there("byo-mdead") && !folder.join("byo-mdead").exists());
+        let other = named::Shared::new(10).unwrap();
+        assert!(is_there(&first) && is_there(&name_of(&other)));
+        let path = std::fs::read_link(path_of(&file)).unwrap();
+        let mut text = String::new();
+        File::open(&path)
+            .unwrap()
+            .read_to_string(&mut text)
+            .unwrap();
+        assert_eq!(text, "abc");
+        drop((shared, file));
+        assert!(!is_there(&first));
+        drop(named::anonymous().unwrap());
+        assert!(!path.exists());
     }
 
     #[test]
