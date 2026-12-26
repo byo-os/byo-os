@@ -1,0 +1,13 @@
+[package]
+name = "byo-device-info"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+jiff = "0.2"
+serde_json = "1"
+sysinfo = { version = "0.39.6", default-features = false, features = ["component", "disk", "network", "system"] }
+tracing.workspace = true
+tracing-subscriber.workspace = true

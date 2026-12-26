@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Device Info
+GenericName=System information
+Comment=See what this computer has inside, and what runs on it
+Keywords=system;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report;
+Icon=computer
+Exec=byo-device-info
+Categories=System;Utility;
+StartupWMClass=org.byo.DeviceInfo
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

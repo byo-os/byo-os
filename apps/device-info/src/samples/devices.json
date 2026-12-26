@@ -1,0 +1,142 @@
+{
+  "SPNetworkDataType" : [
+    {
+      "_name" : "Thunderbolt Bridge",
+      "Ethernet" : { "MAC Address" : "02:00:00:00:00:02", "MediaOptions" : [] },
+      "hardware" : "Ethernet",
+      "interface" : "bridge0",
+      "spnetwork_service_order" : 0,
+      "type" : "Ethernet"
+    },
+    {
+      "_name" : "Wi-Fi",
+      "DNS" : { "ServerAddresses" : [ "192.0.2.1", "192.0.2.2" ] },
+      "Ethernet" : { "MAC Address" : "02:00:00:00:00:01", "MediaOptions" : [], "MediaSubType" : "autoselect" },
+      "hardware" : "AirPort",
+      "interface" : "en0",
+      "ip_address" : [ "192.0.2.20" ],
+      "IPv4" : { "Addresses" : [ "192.0.2.20" ], "ConfigMethod" : "DHCP", "Router" : "192.0.2.1" },
+      "spnetwork_service_order" : 1,
+      "type" : "AirPort"
+    }
+  ],
+  "SPAirPortDataType" : [
+    {
+      "spairport_airport_interfaces" : [
+        {
+          "_name" : "en0",
+          "spairport_current_network_information" : {
+            "_name" : "Sample network",
+            "spairport_network_channel" : "36 (5GHz, 80MHz)",
+            "spairport_network_phymode" : "802.11ax",
+            "spairport_network_rate" : 1200,
+            "spairport_security_mode" : "spairport_security_mode_wpa3_transition",
+            "spairport_signal_noise" : "-50 dBm / -92 dBm"
+          }
+        }
+      ]
+    }
+  ],
+  "SPBluetoothDataType" : [
+    {
+      "controller_properties" : {
+        "controller_address" : "02:00:00:00:00:03",
+        "controller_chipset" : "BCM_4388C2",
+        "controller_firmwareVersion" : "22.1.108.812",
+        "controller_state" : "attrib_on",
+        "controller_transport" : "PCIe"
+      },
+      "device_connected" : [
+        {
+          "Sample AirPods" : {
+            "device_address" : "02:00:00:00:00:04",
+            "device_batteryLevelLeft" : "80%",
+            "device_batteryLevelRight" : "75%",
+            "device_minorType" : "Headphones"
+          }
+        }
+      ],
+      "device_not_connected" : [
+        { "Sample Keyboard" : { "device_address" : "02:00:00:00:00:05", "device_minorType" : "Keyboard" } }
+      ]
+    }
+  ],
+  "SPAudioDataType" : [
+    {
+      "_items" : [
+        {
+          "_name" : "MacBook Pro Microphone",
+          "coreaudio_default_audio_input_device" : "spaudio_yes",
+          "coreaudio_device_input" : 1,
+          "coreaudio_device_manufacturer" : "Apple Inc.",
+          "coreaudio_device_srate" : 48000,
+          "coreaudio_device_transport" : "coreaudio_device_type_builtin"
+        },
+        {
+          "_name" : "MacBook Pro Speakers",
+          "coreaudio_default_audio_output_device" : "spaudio_yes",
+          "coreaudio_default_audio_system_device" : "spaudio_yes",
+          "coreaudio_device_manufacturer" : "Apple Inc.",
+          "coreaudio_device_output" : 2,
+          "coreaudio_device_srate" : 44100,
+          "coreaudio_device_transport" : "coreaudio_device_type_builtin"
+        }
+      ],
+      "_name" : "coreaudio_device"
+    }
+  ],
+  "SPUSBDataType" : [
+    {
+      "_items" : [
+        {
+          "_items" : [
+            {
+              "_name" : "USB Receiver",
+              "bcd_device" : "5.02",
+              "device_speed" : "full_speed",
+              "location_id" : "0x01110000 / 2",
+              "manufacturer" : "Logitech",
+              "product_id" : "0xc548",
+              "vendor_id" : "0x046d  (Logitech Inc.)"
+            }
+          ],
+          "_name" : "USB2.0 Hub",
+          "device_speed" : "high_speed",
+          "product_id" : "0x0608",
+          "vendor_id" : "0x05e3  (Genesys Logic, Inc.)"
+        }
+      ],
+      "_name" : "USB31Bus",
+      "host_controller" : "AppleT6030USBXHCI"
+    }
+  ],
+  "SPPCIDataType" : [],
+  "SPPowerDataType" : [
+    {
+      "_name" : "spbattery_information",
+      "sppower_battery_charge_info" : {
+        "sppower_battery_at_warn_level" : "FALSE",
+        "sppower_battery_fully_charged" : "FALSE",
+        "sppower_battery_is_charging" : "TRUE",
+        "sppower_battery_state_of_charge" : 78
+      },
+      "sppower_battery_health_info" : {
+        "sppower_battery_cycle_count" : 45,
+        "sppower_battery_health" : "Good",
+        "sppower_battery_health_maximum_capacity" : "97%"
+      },
+      "sppower_battery_model_info" : {
+        "sppower_battery_device_name" : "bq40z651",
+        "sppower_battery_firmware_version" : "0b00",
+        "sppower_battery_serial_number" : "SAMPLE0003"
+      }
+    },
+    {
+      "_name" : "sppower_ac_charger_information",
+      "sppower_ac_charger_name" : "70W USB-C Power Adapter",
+      "sppower_ac_charger_watts" : "70",
+      "sppower_battery_charger_connected" : "TRUE",
+      "sppower_battery_is_charging" : "TRUE"
+    }
+  ]
+}

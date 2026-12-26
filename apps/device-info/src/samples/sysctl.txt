@@ -1,0 +1,21 @@
+hw.ncpu: 11
+hw.physicalcpu: 11
+hw.logicalcpu: 11
+hw.memsize: 19327352832
+hw.model: Mac15,6
+hw.nperflevels: 2
+hw.perflevel0.physicalcpu: 5
+hw.perflevel0.l1icachesize: 196608
+hw.perflevel0.l1dcachesize: 131072
+hw.perflevel0.l2cachesize: 16777216
+hw.perflevel0.name: Performance
+hw.perflevel1.physicalcpu: 6
+hw.perflevel1.l1icachesize: 131072
+hw.perflevel1.l1dcachesize: 65536
+hw.perflevel1.l2cachesize: 4194304
+hw.perflevel1.name: Efficiency
+hw.optional.arm.FEAT_AES: 1
+hw.optional.arm.FEAT_BF16: 1
+hw.optional.arm.FEAT_SME: 0
+machdep.cpu.brand_string: Apple M3 Pro
+kern.osproductversion: 15.3

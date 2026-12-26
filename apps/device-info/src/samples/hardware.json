@@ -1,0 +1,114 @@
+{
+  "SPHardwareDataType" : [
+    {
+      "_name" : "hardware_overview",
+      "activation_lock_status" : "activation_lock_disabled",
+      "boot_rom_version" : "11881.81.4",
+      "chip_type" : "Apple M3 Pro",
+      "machine_model" : "Mac15,6",
+      "machine_name" : "MacBook Pro",
+      "model_number" : "MRX33LL/A",
+      "number_processors" : "proc 11:5:6",
+      "os_loader_version" : "11881.81.4",
+      "physical_memory" : "18 GB",
+      "platform_UUID" : "00000000-1111-2222-3333-444444444444",
+      "provisioning_UDID" : "00006030-000000000000001C",
+      "serial_number" : "SAMPLE0001"
+    }
+  ],
+  "SPSoftwareDataType" : [
+    {
+      "_name" : "os_overview",
+      "boot_mode" : "normal_boot",
+      "boot_volume" : "Macintosh HD",
+      "kernel_version" : "Darwin 24.3.0",
+      "local_host_name" : "sample-mac",
+      "os_version" : "macOS 15.3 (24D60)",
+      "secure_vm" : "secure_vm_enabled",
+      "system_integrity" : "integrity_enabled",
+      "uptime" : "up 2:3:14:15",
+      "user_name" : "Sample (sample)"
+    }
+  ],
+  "SPMemoryDataType" : [
+    { "dimm_manufacturer" : "Hynix", "dimm_type" : "LPDDR5", "SPMemoryDataType" : "18 GB" }
+  ],
+  "SPDisplaysDataType" : [
+    {
+      "_name" : "Apple M3 Pro",
+      "spdisplays_mtlgpufamilysupport" : "spdisplays_metal3",
+      "spdisplays_ndrvs" : [
+        {
+          "_name" : "Color LCD",
+          "_spdisplays_display-product-id" : "a050",
+          "_spdisplays_display-serial-number" : "fd626d62",
+          "_spdisplays_display-vendor-id" : "610",
+          "_spdisplays_display-year" : "0",
+          "_spdisplays_displayID" : "1",
+          "_spdisplays_pixels" : "3024 x 1964",
+          "_spdisplays_resolution" : "1512 x 982 @ 120.00Hz",
+          "spdisplays_connection_type" : "spdisplays_internal",
+          "spdisplays_display_type" : "spdisplays_built-in-liquid-retina-xdr",
+          "spdisplays_main" : "spdisplays_yes",
+          "spdisplays_mirror" : "spdisplays_off",
+          "spdisplays_online" : "spdisplays_yes"
+        }
+      ],
+      "spdisplays_vendor" : "sppci_vendor_Apple",
+      "sppci_bus" : "spdisplays_builtin",
+      "sppci_cores" : "14",
+      "sppci_device_type" : "spdisplays_gpu",
+      "sppci_model" : "Apple M3 Pro"
+    }
+  ],
+  "SPStorageDataType" : [
+    {
+      "_name" : "Macintosh HD",
+      "bsd_name" : "disk3s1s1",
+      "file_system" : "APFS",
+      "free_space_in_bytes" : 123456789012,
+      "mount_point" : "/",
+      "physical_drive" : {
+        "device_name" : "APPLE SSD AP0512Z",
+        "is_internal_disk" : "yes",
+        "medium_type" : "ssd",
+        "protocol" : "Apple Fabric",
+        "smart_status" : "Verified"
+      },
+      "size_in_bytes" : 494384795648,
+      "writable" : "no"
+    },
+    {
+      "_name" : "Backup",
+      "bsd_name" : "disk5s1",
+      "file_system" : "ExFAT",
+      "mount_point" : "/Volumes/Backup",
+      "physical_drive" : {
+        "device_name" : "Portable SSD T7",
+        "is_internal_disk" : "no",
+        "medium_type" : "ssd",
+        "protocol" : "USB",
+        "smart_status" : "Not Supported"
+      },
+      "size_in_bytes" : 1000169537536
+    }
+  ],
+  "SPNVMeDataType" : [
+    {
+      "_items" : [
+        {
+          "_name" : "APPLE SSD AP0512Z",
+          "bsd_name" : "disk0",
+          "device_model" : "APPLE SSD AP0512Z",
+          "device_revision" : "2422.81.",
+          "device_serial" : "SAMPLE0002",
+          "size" : "500.28 GB",
+          "size_in_bytes" : 500277792768,
+          "smart_status" : "Verified",
+          "spnvme_trim_support" : "Yes"
+        }
+      ],
+      "_name" : "Apple SSD Controller"
+    }
+  ]
+}
