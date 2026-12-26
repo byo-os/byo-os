@@ -728,7 +728,7 @@ can be dragged. See
 ### Notifications, tray icons and so on
 
 What programs tell the desktop are ordinary objects that others observe: `notification`,
-`tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
+`task` (whatever takes long, with how far it is), `tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
 dark. `byo-panel` shows them, and the menu bar of the active window (a `menu` with `window`).
 `byo-popups` draws all menus. `byo-commands` finds what is in them, and what apps have in
 `commands` objects, with ⇧⌘P (see [`apps/commands/COMMANDS.md`](apps/commands/COMMANDS.md)). `byo-menus` has menu bars for apps without one, from files that

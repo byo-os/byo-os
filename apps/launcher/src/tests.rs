@@ -85,6 +85,17 @@ fn clicks_in_the_dock() {
 }
 
 #[test]
+fn how_far_apps_are() {
+    let mut t = start();
+    t.send("@application apps:b running");
+    has(&t.send("+task x:1 app-id=b done=1 total=4"), "width=25%");
+    t.send("+task x:2 app-id=b progress=10");
+    has(&t.send("@task x:2 progress=12"), "width=12%");
+    let out = t.send("-task x:1 -task x:2");
+    assert!(!out.contains("+view app-2-far"), "{out}");
+}
+
+#[test]
 fn apps_without_windows() {
     let mut t = start();
     // It runs, which can be seen, and can be ended.

@@ -4,6 +4,7 @@
 
 mod draw;
 mod system;
+mod tasks;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -26,7 +27,7 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 10] = [
+const OBSERVED: [&str; 11] = [
     "process",
     "application",
     "window-info",
@@ -37,6 +38,7 @@ const OBSERVED: [&str; 10] = [
     "menu-item",
     "media-player",
     "appearance",
+    "task",
 ];
 
 type Object = ObjectState;
@@ -78,6 +80,9 @@ struct Panel<W: Write> {
     popups: HashMap<String, Popup>,
     /// All notifications are shown.
     is_list_open: bool,
+    /// So are all tasks.
+    are_tasks_open: bool,
+    paces: HashMap<String, tasks::Pace>,
     /// The item whose menu we asked for, and who wants to see it.
     menu: Option<(String, Option<String>)>,
     /// The menu that `byo-popups` shows for us
@@ -106,6 +111,8 @@ impl<W: Write> Panel<W> {
             last: 0,
             popups: HashMap::new(),
             is_list_open: false,
+            are_tasks_open: false,
+            paces: HashMap::new(),
             menu: None,
             popup: None,
             open: None,
@@ -215,6 +222,22 @@ impl<W: Write> Panel<W> {
             }
         }
         self.tree.apply(&objects, str::to_owned, |_, _| ());
+        for command in &objects {
+            if let Command::Upsert { kind, id, .. } | Command::Patch { kind, id, .. } = command
+                && kind == "task"
+                && let Some(task) = self.tree.get(&id.to_string())
+            {
+                let pace = self.paces.entry(id.to_string()).or_default();
+                pace.learn(task, now);
+                // Whoever waits for it may not look at it.
+                let is_over = matches!(text(task, "state"), "done" | "failed");
+                if is_over && !self.are_tasks_open {
+                    self.popups.entry(id.to_string()).or_default();
+                } else if !is_over {
+                    self.popups.remove(&id.to_string());
+                }
+            }
+        }
         for (id, popup) in &mut self.popups {
             if let Some(object) = self.tree.get(id)
                 && popup.until.is_none()
@@ -227,6 +250,8 @@ impl<W: Write> Panel<W> {
         let tree = &self.tree;
         self.numbers.retain(|id, _| tree.get(id).is_some());
         self.popups.retain(|id, _| tree.get(id).is_some());
+        self.paces.retain(|id, _| tree.get(id).is_some());
+        self.are_tasks_open &= !tree.objects_of_type("task").is_empty();
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         if let Some((id, _)) = &self.open
             && id != system::ID
@@ -256,6 +281,7 @@ impl<W: Write> Panel<W> {
         if kind == "pointerdown" && matches!(view, "behind" | "bar") {
             self.close_menu(seat);
             self.is_list_open = false;
+            self.are_tasks_open = false;
             return;
         }
         if let Some(at) = view.strip_prefix("title-") {
@@ -307,8 +333,15 @@ impl<W: Write> Panel<W> {
             match view {
                 "bell" => {
                     self.is_list_open = !self.is_list_open;
+                    self.are_tasks_open = false;
                     // They have been seen now.
                     self.popups.clear();
+                    return;
+                }
+                "tasks" => {
+                    self.are_tasks_open = !self.are_tasks_open;
+                    self.is_list_open = false;
+                    self.popups.retain(|id, _| !self.paces.contains_key(id));
                     return;
                 }
                 "scheme" => return self.toggle_scheme(),
@@ -340,6 +373,21 @@ impl<W: Write> Panel<W> {
                 if self.tree.get(&id).is_some_and(|o| is(o, "default")) {
                     self.tell("activate", &id, seat, &[]);
                 }
+            }
+            ("task", "click", "0") => {
+                if self.tree.get(&id).is_some_and(|o| is(o, "default")) {
+                    self.tell("activate", &id, seat, &[]);
+                }
+            }
+            ("hold" | "end", "click", "0") => {
+                let state = self.tree.get(&id).map_or("", |o| text(o, "state"));
+                let event = match (part, state) {
+                    ("hold", "paused") => "resume",
+                    ("hold", _) => "pause",
+                    (_, "done" | "failed") => "close",
+                    _ => "cancel",
+                };
+                self.tell(event, &id, seat, &[]);
             }
             ("action", "click", "0") => self.tell("activate", &id, seat, &[]),
             ("close", "click", "0") => {
@@ -486,7 +534,11 @@ impl<W: Write> Panel<W> {
         let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
         for id in over {
             self.popups.remove(&id);
-            if self.tree.get(&id).is_some_and(|o| is(o, "transient")) {
+            if self
+                .tree
+                .get(&id)
+                .is_some_and(|o| is(o, "transient") || text(o, "state") == "done")
+            {
                 self.tell("close", &id, None, &[Prop::val("reason", "expired")]);
             }
         }

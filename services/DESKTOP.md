@@ -24,6 +24,7 @@ What is here applies to all of them:
 | Types                         | For                                     | D-Bus               |
 |-------------------------------|-----------------------------------------|---------------------|
 | `notification`, `action`      | [Notifications](#notifications)         | `org.freedesktop.Notifications` |
+| `task`                        | [What takes long](#tasks)               | `org.kde.JobViewServerV2`, `com.canonical.Unity.LauncherEntry` |
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
 | `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
 | `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
@@ -77,6 +78,47 @@ replaced with `+`.
 Whoever shows it says when its time is over, because it knows whether someone is just
 looking at it. The owner destroys the object then. After `!activate`, it does that, too,
 unless the notification is still of use.
+
+## Tasks
+
+Copying files, downloads, builds, training a model, printing: whatever takes long is a `task`.
+The panel shows them all in one place, with how long each still takes and buttons to pause and end
+it. The dock shows how far an app is.
+
+```
++task job1 title="Copying 12 files" status="To “Documents”" done=120000 total=900000 unit=bytes
+  app-id=byo-explorer can="pause cancel"
+@task job1 done=340000
+-task job1
+```
+
+| Prop        | Meaning                                                              |
+|-------------|----------------------------------------------------------------------|
+| `title`     | What is being done. Without it, the name of the app is shown         |
+| `status`    | More about it, such as what it is at now, or what went wrong         |
+| `done`, `total`, `unit` | How far it is. With `unit=bytes`, they are shown as sizes, with how fast it is; any other unit is shown as it is, such as `files` or `epochs` |
+| `progress`  | Or only that, in percent. Without either, nobody knows how long it takes |
+| `eta`       | How many seconds it still takes, if the program knows it better than whoever shows it, who can only see how fast it was |
+| `state`     | `running`, `paused`, `waiting`, `failed` or `done`                   |
+| `can`       | What can be done with it: `pause`, `cancel`                          |
+| `app-id`    | The app that it is of                                                |
+| `icon`      | Names for [`byo-icons`](icons/ICONS.md), if there is no such app     |
+| `default`   | A flag: something happens if someone clicks it                       |
+
+| Event                | Meaning                                                     |
+|----------------------|-------------------------------------------------------------|
+| `!pause`, `!resume`  | The owner does that, and then changes `state`               |
+| `!cancel`            | It should end. The owner destroys it once it has            |
+| `!activate`          | Show what it is about                                       |
+| `!close`             | It is `done` or `failed`, and someone has seen that         |
+
+- One that is over soon shouldn't be a task at all: wait for a moment before making it.
+- If it took so long that nobody looks at it any more, the owner can set `state=done` instead of
+  destroying it. It is shown for a few seconds then, and gets `!close`. One that is `failed` stays
+  until someone has seen it.
+- Programs in a [terminal](../system/compositor/TERMINAL.md) that say how far they are with
+  `ESC ] 9 ; 4 ; 1 ; percent ST` have a task by themselves, as cargo does. So can any script:
+  `printf '\e]9;4;1;40\e\\'`, and `printf '\e]9;4;0\e\\'` at the end.
 
 ## Tray icons
 

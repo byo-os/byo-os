@@ -5,7 +5,7 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, is, system, text};
+use crate::{Object, Panel, is, system, tasks, text};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
@@ -31,15 +31,27 @@ const MOST: usize = 6;
 pub struct Part {
     pub id: String,
     pub commands: String,
+    /// It always has the same things in it, so it can be changed where it is.
+    pub keeps: bool,
+}
+
+impl Part {
+    fn new(id: impl Into<String>, commands: String) -> Self {
+        Self {
+            id: id.into(),
+            commands,
+            keeps: false,
+        }
+    }
 }
 
 pub struct Look {
     bar: &'static str,
-    card: &'static str,
-    text: &'static str,
-    faint: &'static str,
-    button: &'static str,
-    line: &'static str,
+    pub card: &'static str,
+    pub text: &'static str,
+    pub faint: &'static str,
+    pub button: &'static str,
+    pub line: &'static str,
 }
 
 /// The colors are those of whatever appearance there is.
@@ -72,7 +84,8 @@ pub fn difference(place: &str, old: &[Part], new: &[Part], out: &mut String) {
             let _ = writeln!(changes, "{}", part.commands);
         }
     }
-    for part in old.iter().filter(|p| !new.contains(p)) {
+    let stays = |p: &Part| p.keeps && new.iter().any(|n| n.id == p.id);
+    for part in old.iter().filter(|p| !new.contains(p) && !stays(p)) {
         let _ = writeln!(out, "-view {}", part.id);
     }
     if !changes.is_empty() {
@@ -108,6 +121,10 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             right.push(tray_item(item, number(item), is_open, look));
         }
     }
+    let tasks = panel.all("task");
+    if !tasks.is_empty() {
+        right.push(tasks::button(&tasks, panel.are_tasks_open, look));
+    }
     let notifications = panel.all("notification");
     if !notifications.is_empty() {
         right.push(bell(notifications.len(), look));
@@ -116,6 +133,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         right.push(scheme(panel.is_dark(), look));
     }
     right.push(Part {
+        keeps: false,
         id: "time".into(),
         commands: format!(
             "+view time class=\"px-2\" {{ +text clock content={} class=\"text-sm {}\" }}",
@@ -123,6 +141,17 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             look.text
         ),
     });
+
+    let is_task_shown = |o: &&&Object| panel.are_tasks_open || panel.popups.contains_key(&o.id);
+    let shown_tasks = tasks.iter().rev().filter(is_task_shown).take(MOST);
+    let nothing = tasks::Pace::default();
+    let cards = shown_tasks.map(|o| {
+        let pace = panel.paces.get(&o.id).unwrap_or(&nothing);
+        let apps = panel.tree.objects_of_type("application");
+        let app = byo_kit::apps::find(apps, o);
+        tasks::card(o, app, number(o), pace, look)
+    });
+    let cards: Vec<_> = cards.collect();
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
     let shown = notifications.iter().rev().filter(|o| is_shown(o));
@@ -132,14 +161,16 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         notification(o, number(o), &actions, look)
     });
 
-    let is_open = panel.is_list_open;
+    let is_open = panel.is_list_open || panel.are_tasks_open;
     let behind = Part {
+        keeps: false,
         id: "behind".into(),
         commands: "+view behind events=pointerdown
             class=\"absolute left-0 top-0 w-full h-full pointer-events-auto\""
             .into(),
     };
     let back = Part {
+        keeps: false,
         id: "back".into(),
         commands: format!(
             "+view back class=\"absolute left-0 top-0 w-full h-full pointer-events-none {}\"",
@@ -151,7 +182,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         ("under", is_open.then_some(behind).into_iter().collect()),
         ("left", left),
         ("right", right),
-        ("notes", notes.collect()),
+        ("notes", cards.into_iter().chain(notes).collect()),
     ]
 }
 
@@ -177,7 +208,7 @@ fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part
             class=\"flex items-center justify-center flex-none h-6 px-2 rounded {back}\" {{
             +view {id}-i background-image=\"$img({image})\" class=\"{class}\" }}"
     );
-    Part { id, commands }
+    Part::new(id, commands)
 }
 
 /// One of the menu bar. That of the app stands out.
@@ -192,7 +223,7 @@ fn title(title: &byo_kit::bar::Title, number: u32, is_open: bool, look: &Look) -
         quote(title.label),
         look.text
     );
-    Part { id, commands }
+    Part::new(id, commands)
 }
 
 /// A button with a single character.
@@ -207,6 +238,7 @@ fn symbol(id: &str, content: &str, look: &Look) -> String {
 fn scheme(is_dark: bool, look: &Look) -> Part {
     let content = if is_dark { "☾" } else { "☀" };
     Part {
+        keeps: false,
         id: "scheme".into(),
         commands: symbol("scheme", content, look),
     }
@@ -214,6 +246,7 @@ fn scheme(is_dark: bool, look: &Look) -> Part {
 
 fn bell(count: usize, look: &Look) -> Part {
     Part {
+        keeps: false,
         id: "bell".into(),
         commands: format!(
             "+view bell events=click class=\"flex items-center h-6 px-2 rounded-full {}\" {{
@@ -266,7 +299,7 @@ fn player(object: &Object, number: u32, look: &Look) -> Part {
     let id = format!("player-{number}");
     let commands =
         format!("+view {id} class=\"flex flex-row items-center gap-1 min-w-0\" {{ {inside} }}");
-    Part { id, commands }
+    Part::new(id, commands)
 }
 
 fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
@@ -297,7 +330,7 @@ fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
             class=\"relative flex items-center justify-center w-7 h-7 rounded {back}\"
             {{ {icon} }}"
     );
-    Part { id, commands }
+    Part::new(id, commands)
 }
 
 fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Look) -> Part {
@@ -380,5 +413,5 @@ fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Lo
             {{ {inside} }}",
         look.card
     );
-    Part { id, commands }
+    Part::new(id, commands)
 }

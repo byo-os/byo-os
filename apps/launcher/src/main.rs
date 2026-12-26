@@ -18,13 +18,14 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 
-const OBSERVED: [&str; 6] = [
+const OBSERVED: [&str; 7] = [
     "console",
     "application",
     "action",
     "window-info",
     "opener",
     "key-bindings",
+    "task",
 ];
 
 /// What opens it
@@ -187,6 +188,18 @@ impl Launcher {
     fn app(&self, name: &str) -> Option<&Object> {
         let mut apps = self.tree.objects_of_type("application").into_iter();
         apps.find(|a| local(&a.id) == name)
+    }
+
+    /// How far the `task`s of an app are. The one that has the most to do still counts.
+    fn progress(&self, app: Option<&Object>, name: &str) -> Option<f64> {
+        let tasks = self.tree.objects_of_type("task").into_iter();
+        let tasks = tasks.filter(|t| match app {
+            Some(app) => byo_kit::apps::find([app], t).is_some(),
+            None => !name.is_empty() && text(t, "app-id") == name,
+        });
+        tasks
+            .filter_map(byo_kit::objects::share)
+            .min_by(f64::total_cmp)
     }
 
     /// Which app a window belongs to

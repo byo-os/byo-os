@@ -86,6 +86,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
             (None, Some(window)) if item.app.is_empty() => text(window, "title"),
             _ => &item.app,
         };
+        let progress = launcher.progress(app, &item.app);
         let is_starting = app.is_some_and(|a| is(a, "starting"));
         parts.push(Part::new("view", format!("app-{number}"), |id, page| {
             let class = "relative flex-col items-center p-1 gap-1";
@@ -101,6 +102,17 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
                 icon(&format!("{id}-icon"), pictured, &class, page);
                 let class = format!("w-1 h-1 rounded-full {dot}");
                 page.view(&format!("{id}-dot"), &class, |_| ());
+                if let Some(share) = progress {
+                    let class = "absolute left-[8px] bottom-[14px] w-[36px] h-[6px] rounded-full \
+                                 overflow-hidden bg-surface border border-line shadow";
+                    page.view(&format!("{id}-far"), class, |page| {
+                        let props = [
+                            val("class", "h-full rounded-full bg-accent"),
+                            val("width", format!("{:.0}%", share * 100.0)),
+                        ];
+                        page.put("view", &format!("{id}-done"), &props);
+                    });
+                }
                 let shown = if is_hovered { "flex" } else { "hidden" };
                 let class = format!(
                     "{shown} absolute bottom-[62px] left-[-100px] w-[252px] \

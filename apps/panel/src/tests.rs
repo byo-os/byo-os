@@ -254,3 +254,60 @@ fn menu_bars() {
     let out = feed("@window-info w:2 ~active");
     assert!(out.contains("-popup drop-"), "{out}");
 }
+
+#[test]
+fn tasks() {
+    let (mut panel, start) = (panel(), Instant::now());
+    let at = |ms| start + Duration::from_millis(ms);
+    let task = "+task files:job1 title=Copying unit=bytes done=0 total=1000000 can='pause cancel'";
+    let out = feed(&mut panel, task, start);
+    assert!(
+        out.contains("+view tasks ") && !out.contains("+view task-1"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!click 0 tasks", at(100));
+    assert!(
+        out.contains("+view task-1") && out.contains("+view behind"),
+        "{out}"
+    );
+    let mut out = String::new();
+    for i in 1..=5 {
+        let done = format!("@task files:job1 done={}", i * 100_000);
+        out = feed(&mut panel, &done, at(i * 1000));
+    }
+    let details = "500 KB of 1.0 MB · 100 KB/s · a few seconds left";
+    assert!(out.contains(details), "{out}");
+    // It isn't taken away while someone may be about to press something.
+    assert!(!out.contains("-view task-1"), "{out}");
+    let out = feed(
+        &mut panel,
+        "!click 1 hold-1 seat=c:s !click 2 end-1",
+        at(5100),
+    );
+    assert!(
+        out.contains("!pause 0 files:job1 seat=c:s") && out.contains("!cancel 0"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "@task files:job1 state=paused", at(5200));
+    assert!(
+        out.contains("· paused") && out.contains("play.fill"),
+        "{out}"
+    );
+    feed(
+        &mut panel,
+        "!click 3 hold-1 !pointerdown 0 behind",
+        at(5300),
+    );
+
+    // It is shown once it is done, for a while.
+    let out = feed(&mut panel, "@task files:job1 state=done", at(6000));
+    assert!(
+        out.contains("+view task-1") && out.contains("content=Done"),
+        "{out}"
+    );
+    let out = feed(&mut panel, "!ack x 0", at(13000));
+    assert!(out.contains("-view task-1"), "{out}");
+    assert!(out.contains("!close 0 files:job1 reason=expired"), "{out}");
+    let out = feed(&mut panel, "-task files:job1", at(13100));
+    assert!(out.contains("-view tasks"), "{out}");
+}
