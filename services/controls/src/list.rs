@@ -539,7 +539,9 @@ impl Lists {
             }
             let mut shown = item.shown.clone();
             let list = self.lists.get(&item.list);
-            let events = match list.is_some_and(|l| l.props.contains_key("draggable")) {
+            let is_draggable = list.is_some_and(|l| l.props.contains_key("draggable"));
+            shown.extend(is_draggable.then(|| Prop::flag("draggable")));
+            let events = match is_draggable {
                 true => "pointerdown, pointermove, pointerup, dblclick",
                 false => "pointerdown, dblclick",
             };

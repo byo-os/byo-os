@@ -100,6 +100,12 @@ in an app that then moves the focus, goes to the right object. For that, send th
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.
 
+## What can be dragged
+
+A view with `draggable` says that pressing it may be the start of [dragging](CLIPBOARD.md) it. A
+`pointerdown` on it or on anything in it has the flag `on-draggable`. The window then only comes to
+the front with a click, so that one can drag something from a window to one that is in front of it.
+
 ## Fingers and pens
 
 Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`.

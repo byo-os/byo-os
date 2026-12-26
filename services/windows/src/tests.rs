@@ -803,3 +803,16 @@ fn swiping_up_from_the_bottom() {
     t.pointer("pointerup", "app_-b-root", 500, 600);
     assert!(t.window("b").minimized);
 }
+
+#[test]
+fn dragging_from_a_window_behind_others() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    let down = "!pointerdown 0 app_-a-root button=0 on-draggable seat=c:s";
+    has(&t.send(down), "keydown capture, click capture");
+    assert!(t.window("b").active);
+    // Without dragging it, it is only later.
+    t.pointer("click", "app_-a-root", 0, 0);
+    assert!(t.window("a").active);
+}

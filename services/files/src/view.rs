@@ -735,11 +735,12 @@ impl View {
                         0 => "pointerdown, pointermove, pointerup",
                         _ => "pointerdown",
                     };
-                    let props = [
+                    let mut props = vec![
                         val("class", class),
                         val("events", events),
                         val("cursor", "pointer"),
                     ];
+                    props.extend((i == 0).then(|| flag("draggable")));
                     page.put_with("view", &id(&format!("trail{i}")), &props, |page| {
                         if i == 0 {
                             // It stands for the folder, and can be dragged.

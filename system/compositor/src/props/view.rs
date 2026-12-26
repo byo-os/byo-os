@@ -92,6 +92,8 @@ pub struct ViewProps {
     pub focus_over: bool,
     // Get how far the mouse moves instead of where it is
     pub pointer_lock: bool,
+    // Someone who presses it may be about to drag it (see INPUT.md)
+    pub draggable: bool,
     // Whoever watches it isn't idle
     pub keep_awake: bool,
     pub autofocus: Option<String>,

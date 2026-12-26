@@ -217,6 +217,8 @@ pub struct Window {
     pub gone_at: Option<Instant>,
     /// When it starts to come from the dock
     pub comes_at: Option<Instant>,
+    /// Something in it was pressed that can be dragged, so it isn't in front yet.
+    pub raises_on_click: bool,
     /// All windows are shown, and this one can be chosen.
     pub in_overview: bool,
 }
@@ -271,6 +273,7 @@ impl Window {
             is_gone: false,
             gone_at: None,
             comes_at: None,
+            raises_on_click: false,
             in_overview: false,
         }
     }
@@ -514,6 +517,7 @@ impl Window {
             true => {
                 "pointerdown capture, keydown capture, pointermove, pointerup, lostpointercapture"
             }
+            false if self.raises_on_click => "pointerdown capture, keydown capture, click capture",
             false => "pointerdown capture, keydown capture",
         }
     }
@@ -701,6 +705,7 @@ impl Window {
                 let props = [
                     Prop::val("class", "shrink-0 mr-1.5"),
                     Prop::val("events", "pointerdown,pointermove,pointerup"),
+                    Prop::flag("draggable"),
                 ];
                 em.upsert_with("view", &part("proxy"), &props, |em| {
                     let icon = [

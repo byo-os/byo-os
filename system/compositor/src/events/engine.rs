@@ -123,6 +123,8 @@ pub struct PointerData {
     pub modifiers: Modifiers,
     /// BYO qualified ID of the actually-hit element.
     pub target: String,
+    /// It is in something that can be dragged.
+    pub on_draggable: bool,
     /// Computed width of the hit element.
     pub target_width: f64,
     /// Computed height of the hit element.
@@ -173,6 +175,7 @@ impl PointerData {
             azimuth: 0.0,
             primary,
             modifiers: Modifiers::default(),
+            on_draggable: false,
             target: String::new(),
             target_width: 0.0,
             target_height: 0.0,
@@ -1327,6 +1330,10 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
     }
     if pointer.modifiers.meta {
         props.push(Prop::flag("mod-meta"));
+    }
+
+    if pointer.on_draggable {
+        props.push(Prop::flag("on-draggable"));
     }
 
     // Scroll-specific props (delta + content/viewport dimensions).

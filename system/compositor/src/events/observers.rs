@@ -16,6 +16,7 @@ use bevy::window::CursorLeft;
 use crate::components::{ByoLayer, ByoText, ByoView, ByoWindow};
 use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
+use crate::props::view::ViewProps;
 
 /// Query filter matching any BYO entity type.
 type ByoEntityFilter = Or<(
@@ -400,6 +401,7 @@ fn make_pointer_data(
         pressure,
         modifiers,
         target,
+        on_draggable: false,
         target_width,
         target_height,
         primary: true,
@@ -471,6 +473,7 @@ pub struct Dispatcher<'w, 's> {
     parent_query: Query<'w, 's, &'static ChildOf>,
     subs_query: Query<'w, 's, &'static EventSubscriptions>,
     byo_entities: Query<'w, 's, (), ByoEntityFilter>,
+    views: Query<'w, 's, &'static ViewProps>,
     node_query: Query<'w, 's, &'static ComputedNode>,
     ui_transforms: Query<'w, 's, &'static UiGlobalTransform>,
 }
@@ -488,6 +491,12 @@ impl Dispatcher<'_, '_> {
             &self.node_query,
             &self.ui_transforms,
         )
+    }
+
+    /// Whether something is in a view with `draggable`
+    fn is_draggable(&self, entity: Entity) -> bool {
+        let mut around = std::iter::once(entity).chain(self.parent_query.iter_ancestors(entity));
+        around.any(|e| self.views.get(e).is_ok_and(|v| v.draggable))
     }
 
     pub fn engine(&self) -> &EngineHandle {
@@ -629,6 +638,7 @@ impl Dispatcher<'_, '_> {
             (_, PointerId::Touch(_)) => buttons = 1,
             _ => {}
         }
+        let on_draggable = kind == EventKind::PointerDown && self.is_draggable(entity);
         let (width, height) = compute_element_size(entity, &self.node_query);
         let mut pointer = make_pointer_data(
             pointer_id,
@@ -662,6 +672,7 @@ impl Dispatcher<'_, '_> {
             None => self.spine(entity, &kind, &pointer),
         };
 
+        pointer.on_draggable = on_draggable;
         // The engine has to know about all presses and releases, because it
         // derives clicks and the end of captures from them.
         let is_button = matches!(kind, EventKind::PointerDown | EventKind::PointerUp);

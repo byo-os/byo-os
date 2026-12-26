@@ -1270,7 +1270,23 @@ impl Daemon {
             (EventKind::PointerDown, "root") => {
                 // Whatever is below the pointer gets it, too.
                 self.used_by(&id, seat);
-                self.raise(&id)?;
+                let window = self.windows.get_mut(&id).expect("it has a prefix");
+                let waits = !window.active && flag(props, "on-draggable");
+                let was_waiting = std::mem::replace(&mut window.raises_on_click, waits);
+                if waits || was_waiting {
+                    self.write_position(&id)?;
+                }
+                if !waits {
+                    self.raise(&id)?;
+                }
+                Ok(false)
+            }
+            (EventKind::Click, "root") => {
+                let window = self.windows.get_mut(&id).expect("it has a prefix");
+                if std::mem::take(&mut window.raises_on_click) {
+                    self.write_position(&id)?;
+                    self.raise(&id)?;
+                }
                 Ok(false)
             }
             (EventKind::PointerDown, "bar") if is_primary => {
