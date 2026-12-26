@@ -2,7 +2,7 @@
 
 use std::path::Path;
 
-use byo_kit::icons::Picture;
+use crate::icons::Picture;
 use image::imageops::FilterType;
 
 /// How a picture gets as large as the screen
@@ -203,7 +203,7 @@ mod tests {
 
     #[test]
     fn as_large_as_the_screen() {
-        let path = std::env::temp_dir().join(format!("byo-desktop-{}.png", std::process::id()));
+        let path = std::env::temp_dir().join(format!("byo-wallpaper-{}.png", std::process::id()));
         // Red on the left, blue on the right
         let image = image::RgbImage::from_fn(40, 10, |x, _| match x < 20 {
             true => image::Rgb([255, 0, 0]),

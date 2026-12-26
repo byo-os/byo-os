@@ -3,8 +3,6 @@
 //! The files are a `file-view` of the files daemon, which does everything that one can do with
 //! them.
 
-mod picture;
-
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
@@ -16,7 +14,7 @@ use byo_kit::folders;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has, number};
-use picture::Fit;
+use byo_kit::wallpaper::{self, Fit};
 
 /// Behind everything that others have
 const ORDER: &str = "-900";
@@ -104,7 +102,7 @@ fn desktop_folder() -> PathBuf {
 /// Draw it, and put it in the place of what is there. This can take a while.
 fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
     let file = wanted.path.as_ref().and_then(|path| {
-        let picture = picture::of_file(path, wanted.size, wanted.fit, wanted.back());
+        let picture = wallpaper::of_file(path, wanted.size, wanted.fit, wanted.back());
         if picture.is_none() {
             tracing::warn!("can't show {}", path.display());
         }
@@ -114,7 +112,7 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
         (Some(picture), _) => Some(picture),
         // Someone wants nothing but a color.
         (None, Some(_)) if wanted.path.is_none() => None,
-        _ => Some(picture::own(wanted.size, wanted.is_light)),
+        _ => Some(wallpaper::own(wanted.size, wanted.is_light)),
     };
     let mut shown = shown.lock().expect("nobody panics with it");
     if shown.wanted != *wanted {
@@ -122,8 +120,8 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted) {
     }
     let [r, g, b] = wanted.back();
     shown.is_bright = match &picture {
-        Some(picture) => picture::is_bright(&picture.rgba),
-        None => picture::is_bright(&[r, g, b, 255]),
+        Some(picture) => wallpaper::is_bright(&picture.rgba),
+        None => wallpaper::is_bright(&[r, g, b, 255]),
     };
     let image = picture.map(|p| out.lock().upload(&p));
     let old = shown.number;
@@ -197,7 +195,7 @@ impl Desktop {
             size: self.size,
             path: dark.or(set("wallpaper")).map(expand),
             fit: Fit::parse(&self.settings["fit"]),
-            color: set("color").and_then(picture::parse_color),
+            color: set("color").and_then(wallpaper::parse_color),
             is_light: self.is_light,
         }
     }
