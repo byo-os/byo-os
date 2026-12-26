@@ -29,12 +29,15 @@ programs, and others can take their place by claiming the same types.
 | `multiple` | Several files can be selected |
 | `filter` | Patterns such as `"*.png *.jpg"`. Folders are always shown |
 | `only-folders`, `show-hidden` | |
+| `columns`, `widths` | What lists have besides names: `"size modified kind"`, and how wide that is, as [tables](../controls/LISTS.md#tables) say it |
+| `icon-size` | With `view=grid`: 64 px by default |
+| `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
 | `stacks` | With `view=grid`: files of a kind are together in a stack, until someone opens that |
 | `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture |
 | `class`, `width`, `height`, `autofocus` | as on views |
 
-People can change the first three themselves, so a prop counts only when the app gives it
+People can change most of these themselves, so a prop counts only when the app gives it
 another value. What is selected stays if the view changes.
 
 | Event | Meaning |
@@ -43,10 +46,12 @@ another value. What is selected stays if the view changes.
 | `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves |
 | `!navigate` | `path`: another folder is shown, and `name`: what to call it |
 
+| `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size` and `info`. An app that wants to keep that gives it to its next view |
+
 Messages: `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
 is), `.new-folder name=` and `.focus`. `.do name=` is for the menus of an app: it does what the
 keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
-`folder`, `rename`, `trash`, `hidden`, `peek`, `icons`, `list`, `tree` and `columns`.
+`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
 the [controls daemon](../controls/LISTS.md), so folders can have any number of files.
@@ -60,6 +65,16 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Left, Right | in trees, close and open folders. In columns, go to the next |
 | Ctrl+1 to Ctrl+4 | icons, list, tree, columns |
 | Ctrl+H | show hidden files |
+| Ctrl++, Ctrl+-, Ctrl+0 | larger and smaller icons |
+| Ctrl+I | the panel with information |
+
+## At the side
+
+A `file-browser` has the folders of `user-dirs.dirs` at the side, and those that people put there: by
+dragging them to it, or with the menu of a folder. That of a place removes it. They are in
+`~/.config/gtk-3.0/bookmarks`, so GTK apps have the same ones.
+
+The name of the folder in the bar at the top stands for it, and can be dragged, too.
 
 ## On the desktop
 
@@ -97,6 +112,9 @@ puts files back to where they were.
 Files can be dragged to folders, places at the side, other views and other programs. That moves
 them, or copies them if it is to another disk. Ctrl copies and Shift moves in any case. What
 comes from other programs is always copied.
+
+Folders open if something is held over them for a moment, also those at the side. If it is let go somewhere else,
+the view shows what it did before.
 
 Nothing is ever replaced: a file gets a number if there is one with its name. If something goes
 wrong in the middle, what is only half there is removed, and the original stays.

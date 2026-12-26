@@ -15,9 +15,10 @@ use byo_kit::out::val;
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
-use crate::folder::Entry;
+use crate::folder::{Bookmarks, Entry};
 use crate::ops::{self, Done, Job};
 use crate::page::{Files as _, Page};
+use crate::panel::{Measured, measure};
 use crate::view::{Act, Status, join_paths};
 use crate::{Files, Input, Object};
 
@@ -322,6 +323,16 @@ impl Files {
                 }
             }
             Act::Drag => self.drag(seat, selected),
+            Act::DragFolder => self.drag(seat, vec![here]),
+            Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
+            Act::PlaceMenu(mut at, index) => {
+                at.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                let mut page = Page::new(&mut self.icons);
+                if let Some(Object::View(view)) = self.objects.get(object) {
+                    view.draw_place_menu(&at, index, &mut page);
+                }
+                page.send(&self.out);
+            }
             Act::Stop => {
                 let running = self.work.running.values();
                 for running in running.filter(|r| r.object == object) {
@@ -340,6 +351,37 @@ impl Files {
                 }
             }
         }
+    }
+
+    /// Have folders at the side of all views, or not any more.
+    fn favor(&mut self, object: &str, paths: &[PathBuf], is_shown: bool) {
+        let done = paths.iter().try_for_each(|p| Bookmarks::set(p, is_shown));
+        if let Err(e) = done {
+            let text = format!("The sidebar can't be changed: {e}");
+            self.say(object, Some(Status::Error(text)));
+        }
+        let mut page = Page::new(&mut self.icons);
+        for object in self.objects.values_mut() {
+            match object {
+                Object::View(view) => view.renew_places(&mut page),
+                Object::Dialog(dialog) => dialog.view.renew_places(&mut page),
+                Object::Icon => {}
+            }
+        }
+        page.send(&self.out);
+    }
+
+    /// Find out how large something is, in a thread of its own.
+    pub fn measure(&mut self, object: &str, paths: Vec<PathBuf>, stop: Arc<AtomicBool>) {
+        let (sender, object) = (self.work.sender.clone(), object.to_owned());
+        std::thread::spawn(move || {
+            let tell = |measured: &Measured| {
+                let input = Input::Measured(object.clone(), paths.clone(), measured.clone());
+                sender.send(input).is_ok() && !stop.load(Ordering::Relaxed)
+            };
+            let measured = measure(&paths, tell);
+            let _ = sender.send(Input::Measured(object, paths, measured));
+        });
     }
 
     fn ask(&mut self, kind: &str, target: &str, props: &[Prop]) -> u64 {
@@ -695,10 +737,18 @@ impl Files {
         let place = view.drop_at(get(props, "target").unwrap_or_default());
         let place = place.and_then(|(folder, place)| {
             let Some(paths) = own else {
+                if folder.as_os_str().is_empty() {
+                    return None;
+                }
                 let types: Vec<&str> = get(props, "types")?.split(',').collect();
                 byo::mime::choose(&types, WANTED)?;
                 return Some((folder, place, "copy"));
             };
+            // Next to the places, folders become one.
+            if folder.as_os_str().is_empty() {
+                let is_right = paths.iter().all(|p| p.is_dir());
+                return is_right.then_some((folder, place, "copy"));
+            }
             let is_near = || paths.iter().all(|p| is_same_disk(p, &folder));
             let action = match get(props, "action").filter(|_| has(props, "chosen")) {
                 Some("copy") => "copy",
@@ -716,8 +766,12 @@ impl Files {
             None => (None, None),
         };
         let mut page = Page::new(&mut self.icons);
+        let at = over.as_ref().zip(place.as_ref());
+        let at = at.map(|((folder, _), (_, id))| (folder.clone(), id.clone()));
         view.show_over(place, &mut page);
+        let told = view.hover(at.as_ref(), &mut self.folders, &mut page);
         page.send(&self.out);
+        self.tell(object, told);
         let action = over.as_ref().map(|(_, action)| action.clone());
         match over {
             Some(over) => self.work.over.insert(drag.to_owned(), over),
@@ -727,13 +781,17 @@ impl Files {
     }
 
     pub fn dropped(&mut self, object: &str, props: &[Prop]) {
-        self.leave(object);
+        self.leave(object, false);
         let drag = get(props, "drag").unwrap_or_default();
         let Some((folder, action)) = self.work.over.remove(drag) else {
             return;
         };
         let local = drag.split_once(':').map_or(drag, |(_, id)| id);
         match self.work.drags.get(local).cloned() {
+            Some(paths) if folder.as_os_str().is_empty() => {
+                self.favor(object, &paths, true);
+                self.end_drag(local, true);
+            }
             Some(paths) => {
                 let job = match &*action {
                     "move" => Job::Move(paths, folder),
@@ -746,11 +804,15 @@ impl Files {
         }
     }
 
-    pub fn leave(&mut self, object: &str) {
+    /// Nothing is dragged there any more. With `is_back`, it shows the folder from before.
+    pub fn leave(&mut self, object: &str, is_back: bool) {
         let mut page = Page::new(&mut self.icons);
+        let mut told = Vec::new();
         if let Some(Object::View(view)) = self.objects.get_mut(object) {
             view.show_over(None, &mut page);
+            told = view.unhover(is_back, &mut self.folders, &mut page);
         }
         page.send(&self.out);
+        self.tell(object, told);
     }
 }

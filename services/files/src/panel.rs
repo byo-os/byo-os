@@ -1,0 +1,457 @@
+//! What is next to the files of a view: what there is to know about those that are selected, and
+//! the places at the side that people have chosen themselves.
+
+use std::os::unix::fs::PermissionsExt;
+use std::path::{Path, PathBuf};
+use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{flag_if, shorten};
+use byo_kit::props::get;
+
+use crate::folder::{Entry, Folders, describe_kind, describe_size, describe_time, home};
+use crate::page::{Files as _, Page};
+use crate::view::{Act, Mode, Told, View};
+
+/// How long something has to be held over a folder until that opens
+const SPRING: Duration = Duration::from_millis(900);
+
+/// How large icons can be
+pub const SIZES: [(u32, &str); 5] = [
+    (48, "Small"),
+    (64, "Medium"),
+    (96, "Large"),
+    (128, "Very large"),
+    (192, "Huge"),
+];
+
+/// How large all is that is selected, folders with everything in them
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Measured {
+    pub size: u64,
+    pub files: u64,
+    pub is_done: bool,
+}
+
+/// Count what is in files and folders. `tell` says whether to go on.
+pub fn measure(paths: &[PathBuf], mut tell: impl FnMut(&Measured) -> bool) -> Measured {
+    let mut found = Measured::default();
+    let mut left = paths.to_vec();
+    let mut told = Instant::now();
+    while let Some(path) = left.pop() {
+        // What links lead to is somewhere else.
+        let Ok(info) = path.symlink_metadata() else {
+            continue;
+        };
+        if info.is_dir() {
+            let inside = std::fs::read_dir(&path).into_iter().flatten().flatten();
+            left.extend(inside.map(|e| e.path()));
+        } else {
+            found.size += info.len();
+            found.files += 1;
+        }
+        if told.elapsed() > Duration::from_millis(300) {
+            told = Instant::now();
+            if !tell(&found) {
+                return found;
+            }
+        }
+    }
+    found.is_done = true;
+    found
+}
+
+/// The panel, while it is open
+#[derive(Default)]
+pub struct Panel {
+    measured: Option<Measured>,
+    /// Ends the counting if nobody wants to know it any more.
+    stop: Arc<AtomicBool>,
+    /// What it is about
+    paths: Vec<PathBuf>,
+}
+
+impl Drop for Panel {
+    fn drop(&mut self) {
+        self.stop.store(true, Ordering::Relaxed);
+    }
+}
+
+/// Something is held over a folder.
+pub struct Hover {
+    id: String,
+    since: Instant,
+}
+
+impl View {
+    /// What the panel is about: what is selected, or else the folder
+    fn about(&self) -> Vec<PathBuf> {
+        match self.selected.is_empty() {
+            true => vec![self.here().to_owned()],
+            false => self.selected.clone(),
+        }
+    }
+
+    /// Show it, or what it is about now.
+    pub(crate) fn update_panel(&mut self, page: &mut Page, told: &mut Vec<Told>) {
+        let Some(panel) = &self.panel else {
+            return;
+        };
+        if panel.paths != self.about() {
+            told.push(self.renew_panel());
+            self.redraw_panel(page);
+        }
+    }
+
+    /// Have it be about what is selected now. That has to be measured then.
+    pub(crate) fn renew_panel(&mut self) -> Told {
+        let paths = self.about();
+        let stop = Arc::new(AtomicBool::new(false));
+        self.panel = Some(Panel {
+            measured: None,
+            stop: stop.clone(),
+            paths: paths.clone(),
+        });
+        Told::Measure(paths, stop)
+    }
+
+    pub(crate) fn redraw_panel(&self, page: &mut Page) {
+        page.remove("view", &format!("{}-info", self.prefix));
+        page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
+            self.draw_panel(page);
+        });
+    }
+
+    pub(crate) fn show_panel(&mut self, is_on: bool, page: &mut Page, told: &mut Vec<Told>) {
+        if is_on == self.panel.is_some() {
+            return;
+        }
+        if is_on {
+            self.panel = Some(Panel::default());
+            self.update_panel(page, told);
+        } else {
+            self.panel = None;
+            page.remove("view", &format!("{}-info", self.prefix));
+        }
+    }
+
+    pub fn measured(&mut self, paths: &[PathBuf], measured: Measured, page: &mut Page) {
+        if let Some(panel) = &mut self.panel
+            && panel.paths == paths
+        {
+            let facts = |measured: Option<&Measured>| size_and_count(measured, paths);
+            let is_other = facts(panel.measured.as_ref()) != facts(Some(&measured));
+            panel.measured = Some(measured);
+            if is_other {
+                let text = facts(panel.measured.as_ref());
+                let id = format!("{}-info-size", self.prefix);
+                page.patch("text", &id, &[val("content", text)]);
+            }
+        }
+    }
+
+    pub(crate) fn draw_panel(&self, page: &mut Page) {
+        let Some(panel) = &self.panel else {
+            return;
+        };
+        let id = |part: &str| format!("{}-info{part}", self.prefix);
+        let class = "w-64 h-full p-3 gap-3 flex-col shrink-0 border-l border-line-faint \
+                     overflow-clip pb-safe-offset-3";
+        page.view(&id(""), class, |page| {
+            let [path] = &panel.paths[..] else {
+                let class = "w-full h-40 shrink-0 items-center justify-center";
+                page.view(&id("-top"), class, |page| {
+                    page.named(&id("-icon"), "fd:edit-copy", 64, "");
+                });
+                let text = format!("{} files", panel.paths.len());
+                page.text(&id("-name"), &text, "text-sm font-semibold text-fg");
+                let size = size_and_count(panel.measured.as_ref(), &panel.paths);
+                return page.text(&id("-size"), &size, "text-xs text-fg-muted");
+            };
+            let Some(entry) = Entry::of(path) else {
+                return;
+            };
+            page.view(&id("-top"), "w-full h-44 shrink-0", |page| {
+                if !entry.is_folder {
+                    return page.preview(&id("-file"), &entry, "w-full h-full");
+                }
+                let class = "w-full h-full items-center justify-center";
+                page.view(&id("-middle"), class, |page| {
+                    let names = page.icons.of(&entry);
+                    page.named(&id("-icon"), &names, 96, "");
+                });
+            });
+            let name = shorten(&crate::view::name_of(path), 60);
+            page.text(
+                &id("-name"),
+                &name,
+                "text-sm font-semibold text-fg break-words",
+            );
+            self.draw_facts(&entry, panel, page);
+        });
+    }
+
+    fn draw_facts(&self, entry: &Entry, panel: &Panel, page: &mut Page) {
+        let id = |part: &str| format!("{}-info-{part}", self.prefix);
+        let info = entry.path.metadata().ok();
+        let now = jiff::Zoned::now();
+        let created = info.as_ref().and_then(|i| i.created().ok());
+        let folder = entry.path.parent().map(short_path).unwrap_or_default();
+        let leads_to = entry.path.read_link().ok().map(|p| short_path(&p));
+        let size = size_and_count(panel.measured.as_ref(), std::slice::from_ref(&entry.path));
+        let facts = [
+            ("kind", "Kind", describe_kind(entry.kind)),
+            ("size", "Size", size),
+            ("modified", "Modified", describe_time(entry.modified, &now)),
+            ("created", "Created", describe_time(created, &now)),
+            ("where", "Where", folder),
+            ("link", "Link to", leads_to.unwrap_or_default()),
+        ];
+        page.view(&id("facts"), "w-full flex-col gap-1", |page| {
+            for (name, label, value) in facts.iter().filter(|(.., v)| !v.is_empty()) {
+                page.view(
+                    &id(&format!("{name}-row")),
+                    "w-full flex-row gap-2",
+                    |page| {
+                        page.view(&id(&format!("{name}-side")), "w-16 shrink-0", |page| {
+                            let id = id(&format!("{name}-label"));
+                            page.text(&id, label, "text-xs text-fg-muted");
+                        });
+                        page.view(&id(&format!("{name}-box")), "flex-1 min-w-0", |page| {
+                            page.text(&id(name), value, "text-xs text-fg break-words");
+                        });
+                    },
+                );
+            }
+        });
+        let Some(info) = info.filter(|_| self.settings.is_editable && !entry.is_folder) else {
+            return;
+        };
+        let mode = info.permissions().mode();
+        page.view(&id("rights"), "w-full flex-col gap-2 pt-1", |page| {
+            for (name, label, is_on) in [
+                ("locked", "Can't be changed", mode & 0o200 == 0),
+                ("runs", "Can be run as a program", mode & 0o100 != 0),
+            ] {
+                let mut props = vec![val("label", label), val("checked", is_on.to_string())];
+                flag_if(&mut props, "disabled", !is_ours(&info));
+                page.put("checkbox", &id(name), &props);
+            }
+        });
+    }
+
+    /// Someone has changed what may be done with a file.
+    pub(crate) fn set_right(&mut self, name: &str, is_on: bool, page: &mut Page) {
+        let Some([path]) = self.panel.as_ref().map(|p| &p.paths[..]) else {
+            return;
+        };
+        let changed = path.metadata().and_then(|info| {
+            let mode = info.permissions().mode() & 0o7777;
+            let mode = match (name, is_on) {
+                ("locked", true) => mode & !0o222,
+                ("locked", false) => mode | 0o200,
+                // Everyone who can read it
+                (_, true) => mode | (mode & 0o444) >> 2,
+                (_, false) => mode & !0o111,
+            };
+            std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
+        });
+        if let Err(e) = changed {
+            let text = format!("That can't be changed: {e}");
+            self.say(Some(crate::view::Status::Error(text)), page);
+        }
+        self.redraw_panel(page);
+    }
+
+    // -- How large icons are ----------------------------------------------------
+
+    /// The next size in a direction. 0 is the usual one.
+    pub(crate) fn resize(&mut self, by: i32) {
+        let at = SIZES.iter().position(|(s, _)| *s >= self.size).unwrap_or(1) as i32;
+        let to = if by == 0 { 1 } else { at + by };
+        let to = to.clamp(0, SIZES.len() as i32 - 1) as usize;
+        self.set_size(SIZES[to].0);
+    }
+
+    // -- Folders that open while something is held over them --------------------
+
+    /// Something is over a place that would take it. Folders open after a while.
+    pub fn hover(
+        &mut self,
+        place: Option<&(PathBuf, String)>,
+        folders: &mut Folders,
+        page: &mut Page,
+    ) -> Vec<Told> {
+        // The rest of a list stands for the folder that is shown already.
+        let place = place.filter(|(path, id)| !id.ends_with("-pane") && *path != self.path);
+        let Some((path, id)) = place else {
+            self.hover = None;
+            return Vec::new();
+        };
+        match &self.hover {
+            Some(hover) if hover.id == *id => {
+                if hover.since.elapsed() < SPRING {
+                    return Vec::new();
+                }
+            }
+            _ => {
+                let since = Instant::now();
+                self.hover = Some(Hover {
+                    id: id.clone(),
+                    since,
+                });
+                return Vec::new();
+            }
+        }
+        self.hover = None;
+        if self.settings.is_desktop {
+            return Vec::new();
+        }
+        let from = self.path.clone();
+        let is_place = id.contains("-place");
+        let told = match self.mode {
+            Mode::Tree if !is_place => {
+                let row = self.panes[0]
+                    .rows
+                    .iter()
+                    .position(|r| r.entry.path == *path);
+                if let Some(row) = row {
+                    self.toggle(0, row, Some(true), folders, page);
+                }
+                return Vec::new();
+            }
+            _ => self.change("", folders, page, |v| v.navigate(path.clone())),
+        };
+        self.came_from.get_or_insert(from);
+        told
+    }
+
+    /// What was dragged has gone somewhere else, or nowhere. Everything is as it was before.
+    pub fn unhover(&mut self, is_back: bool, folders: &mut Folders, page: &mut Page) -> Vec<Told> {
+        self.hover = None;
+        match self.came_from.take().filter(|_| is_back) {
+            Some(path) => self.change("", folders, page, |v| v.navigate(path)),
+            None => Vec::new(),
+        }
+    }
+
+    // -- Places -----------------------------------------------------------------
+
+    pub(crate) fn place_menu(&mut self, index: usize, props: &[Prop], seat: &str) -> Option<Told> {
+        self.places.get(index)?;
+        let place = [("x", "client-x"), ("y", "client-y")];
+        let place = place.map(|(n, from)| val(n, get(props, from).unwrap_or("0")));
+        Some(Told::Act(
+            Act::PlaceMenu(place.into(), index),
+            seat.to_owned(),
+        ))
+    }
+
+    pub fn draw_place_menu(&self, at: &[Prop], index: usize, page: &mut Page) {
+        let id = |name: &str| format!("{}-do-{name}", self.prefix);
+        page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
+            page.put(
+                "menu-item",
+                &id(&format!("at{index}")),
+                &[val("label", "Open")],
+            );
+            let mut props = vec![val("label", "Remove from the sidebar")];
+            flag_if(&mut props, "disabled", !self.places[index].can_go);
+            page.put("menu-item", &id(&format!("unfavor{index}")), &props);
+        });
+    }
+
+    /// There are others now.
+    pub fn renew_places(&mut self, page: &mut Page) {
+        self.places = crate::folder::places();
+        if self.settings.is_browser {
+            page.remove("view", &format!("{}-places", self.prefix));
+            page.patch_with("view", &format!("{}-mid", self.prefix), |page| {
+                self.draw_places(page);
+                let kind = if self.mode == Mode::Columns {
+                    "scroll-view"
+                } else {
+                    "view"
+                };
+                page.patch(kind, &self.body_id(), &[]);
+            });
+        }
+    }
+
+    /// What people have changed about how files are shown, for those who want to keep that
+    pub fn options(&self) -> Vec<Prop> {
+        let columns: Vec<&str> = self.shown.iter().map(|s| s.name()).collect();
+        let mut props = vec![
+            val("view", self.mode.name()),
+            val("sort", self.sort.0.name()),
+            val("descending", self.sort.1.to_string()),
+            val("columns", columns.join(" ")),
+            val("widths", self.widths.clone()),
+            val("icon-size", self.size.to_string()),
+            val("info", self.panel.is_some().to_string()),
+        ];
+        props.retain(
+            |p| !matches!(p, Prop::Value { key, value } if key == "widths" && value.is_empty()),
+        );
+        props
+    }
+
+    pub(crate) fn note_items(&self, name: &str, page: &mut Page) {
+        let id = |name: String| format!("{}-do-{name}", self.prefix);
+        let item = |page: &mut Page, id: String, label: &str, kind: &str, is_on: bool| {
+            let mut props = vec![val("label", label), val("type", kind)];
+            props.extend(is_on.then(|| flag("checked")));
+            page.put("menu-item", &id, &props);
+        };
+        match name {
+            "size" => {
+                for (size, label) in SIZES {
+                    let is_on = size == self.size;
+                    item(page, id(format!("size{size}")), label, "radio", is_on);
+                }
+            }
+            _ => {
+                for (sort, label) in crate::edit::SORTS.into_iter().skip(1) {
+                    let is_on = self.shown.contains(&sort);
+                    item(
+                        page,
+                        id(format!("column-{}", sort.name())),
+                        label,
+                        "checkbox",
+                        is_on,
+                    );
+                }
+            }
+        }
+    }
+}
+
+/// Only the owner of a file, and root, can change its permissions.
+fn is_ours(info: &std::fs::Metadata) -> bool {
+    let us = rustix::process::geteuid();
+    us.is_root() || std::os::unix::fs::MetadataExt::uid(info) == us.as_raw()
+}
+
+fn short_path(path: &Path) -> String {
+    match path.strip_prefix(home()) {
+        Ok(rest) if rest.as_os_str().is_empty() => "Home".to_owned(),
+        Ok(rest) => format!("~/{}", rest.display()),
+        Err(_) => path.display().to_string(),
+    }
+}
+
+fn size_and_count(measured: Option<&Measured>, paths: &[PathBuf]) -> String {
+    let Some(measured) = measured else {
+        return "…".to_owned();
+    };
+    let more = if measured.is_done { "" } else { "…" };
+    let size = describe_size(measured.size);
+    match paths {
+        [path] if !path.is_dir() => size,
+        _ if measured.files == 1 => format!("{size}, 1 file{more}"),
+        _ => format!("{size}, {} files{more}", measured.files),
+    }
+}

@@ -5,16 +5,20 @@
 use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
+use std::sync::Arc;
+use std::sync::atomic::AtomicBool;
 use std::time::{Duration, Instant};
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
 
 use crate::folder::{
-    Entry, Folders, Place, Sort, compare, describe_size, describe_time, home, matches,
+    Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time, home,
+    matches,
 };
 use crate::ops::Job;
 use crate::page::{Files as _, Page};
+use crate::panel::{Hover, Panel};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
 
@@ -31,6 +35,7 @@ const COLUMN: u32 = 230;
 const EDITS: &str = "keydown, pointerdown, dragover";
 
 const SMALL: u32 = 18;
+/// How large icons are if nobody wants something else
 const LARGE: u32 = 64;
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
@@ -58,6 +63,13 @@ const MODES: [(Mode, &str, &str); 4] = [
 ];
 
 impl Mode {
+    pub fn name(self) -> &'static str {
+        MODES
+            .iter()
+            .find(|(m, ..)| *m == self)
+            .map_or("list", |m| m.1)
+    }
+
     fn parse(name: &str) -> Self {
         let mode = MODES.iter().find(|(_, n, _)| *n == name);
         mode.map_or(Self::List, |m| m.0)
@@ -84,6 +96,12 @@ pub struct Settings {
     /// Patterns, any of which names have to match.
     pub filter: Vec<String>,
     pub sort: Option<(Sort, bool)>,
+    /// What lists show besides names, and how wide that is
+    pub columns: Option<Vec<Sort>>,
+    pub widths: String,
+    pub size: Option<u32>,
+    /// Whether there is a panel about what is selected
+    pub has_info: bool,
     pub class: String,
     /// `width`, `height` and `autofocus`, as they are
     pub others: Vec<Prop>,
@@ -114,6 +132,13 @@ impl Settings {
             has_stacks: is("stacks"),
             filter: patterns(get("filter").unwrap_or_default()),
             sort: get("sort").map(|s| (Sort::parse(s), is("descending"))),
+            columns: get("columns").map(|c| {
+                let all = c.split_whitespace().map(Sort::parse);
+                all.filter(|s| *s != Sort::Name).collect()
+            }),
+            widths: get("widths").unwrap_or_default().to_owned(),
+            size: get("icon-size").and_then(|s| s.parse().ok()),
+            has_info: is("info"),
             class: get("class").unwrap_or_default().to_owned(),
             others: (props.iter().filter(|p| others.contains(&p.key())))
                 .cloned()
@@ -196,6 +221,12 @@ pub enum Act {
     Undo,
     Redo,
     Drag,
+    /// The folder that is shown
+    DragFolder,
+    /// Have folders at the side, or not any more.
+    Favor(Vec<PathBuf>, bool),
+    /// What can be done with one of the places, and where to show that
+    PlaceMenu(Vec<Prop>, usize),
     /// Stop what is being done.
     Stop,
     /// Show what can be done. The props say where, and the flag whether it is for files.
@@ -215,7 +246,7 @@ pub enum Status {
 }
 
 /// What the view belongs to has to know.
-#[derive(Debug, Clone, PartialEq)]
+#[derive(Debug, Clone)]
 pub enum Told {
     /// Something else is selected.
     Selected,
@@ -227,6 +258,10 @@ pub enum Told {
     Run(Job),
     /// A seat wants something that others have a part in.
     Act(Act, String),
+    /// It shows files in another way.
+    Options,
+    /// It wants to know how large these are, until the flag is set.
+    Measure(Vec<PathBuf>, Arc<AtomicBool>),
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -298,6 +333,19 @@ pub struct View {
     pub(crate) status: Option<Status>,
     /// The object that shows that something can be dropped on it
     pub(crate) over: Option<String>,
+    /// What lists show besides names
+    pub(crate) shown: Vec<Sort>,
+    /// How wide that is, as the list says it
+    pub(crate) widths: String,
+    /// How large icons are
+    pub(crate) size: u32,
+    pub(crate) panel: Option<Panel>,
+    /// The folder that something is held over
+    pub(crate) hover: Option<Hover>,
+    /// What was shown before folders opened because of that
+    pub(crate) came_from: Option<PathBuf>,
+    /// The name of the folder is pressed.
+    pub(crate) holds_name: bool,
 }
 
 impl View {
@@ -311,6 +359,13 @@ impl View {
             mode: settings.mode.unwrap_or_default(),
             sort: settings.sort.unwrap_or_default(),
             show_hidden: settings.show_hidden,
+            shown: settings.columns.clone().unwrap_or(SHOWN.to_vec()),
+            widths: settings.widths.clone(),
+            size: settings.size.unwrap_or(LARGE).clamp(32, 256),
+            panel: settings.has_info.then(Panel::default),
+            hover: None,
+            came_from: None,
+            holds_name: false,
             settings,
             panes: Vec::new(),
             active: 0,
@@ -582,8 +637,12 @@ impl View {
     // -- How it looks -----------------------------------------------------------
 
     /// All of it
-    pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) {
+    pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) -> Vec<Told> {
         self.load_all(folders);
+        let mut told = Vec::new();
+        if self.panel.is_some() {
+            told.push(self.renew_panel());
+        }
         let id = |part: &str| format!("{}-{part}", self.prefix);
         let class = format!(
             "relative flex-col-reverse overflow-clip {}",
@@ -617,6 +676,7 @@ impl View {
             self.draw_places(page);
         }
         self.draw_body(page);
+        self.draw_panel(page);
         page.commands.extend(b"\n}");
         if self.settings.is_browser {
             self.draw_bar(page);
@@ -625,6 +685,7 @@ impl View {
             self.draw_peek(page);
         }
         page.commands.extend(b"\n}");
+        told
     }
 
     fn draw_bar(&self, page: &mut Page) {
@@ -669,8 +730,26 @@ impl View {
                     let name = path.file_name().map(|n| shorten(&n.to_string_lossy(), 24));
                     let name = special_name(path).map(str::to_owned).or(name);
                     let color = if i == 0 { "text-fg" } else { "text-fg-muted" };
-                    let class = "px-1 rounded shrink-0";
-                    page.press(&id(&format!("trail{i}")), class, |page| {
+                    let class = "flex-row items-center gap-1 px-1 rounded shrink-0";
+                    let events = match i {
+                        0 => "pointerdown, pointermove, pointerup",
+                        _ => "pointerdown",
+                    };
+                    let props = [
+                        val("class", class),
+                        val("events", events),
+                        val("cursor", "pointer"),
+                    ];
+                    page.put_with("view", &id(&format!("trail{i}")), &props, |page| {
+                        if i == 0 {
+                            // It stands for the folder, and can be dragged.
+                            let icon = match self.places.iter().find(|p| p.path == *path) {
+                                Some(place) => place.icons.join(" mime:"),
+                                None => "inode/directory".to_owned(),
+                            };
+                            let icon = format!("mime:{icon}");
+                            page.named(&id("trail0-icon"), &icon, SMALL, "pointer-events-none");
+                        }
                         let class = format!("text-sm whitespace-nowrap {color}");
                         let name = name.as_deref().unwrap_or("Computer");
                         page.text(&id(&format!("trail{i}-name")), name, &class);
@@ -691,7 +770,7 @@ impl View {
         });
     }
 
-    fn draw_places(&self, page: &mut Page) {
+    pub(crate) fn draw_places(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
         let class =
             "flex-col w-44 h-full p-2 gap-px shrink-0 border-r border-line-faint overflow-clip";
@@ -711,7 +790,7 @@ impl View {
         });
     }
 
-    fn body_id(&self) -> String {
+    pub(crate) fn body_id(&self) -> String {
         format!("{}-b{}", self.prefix, self.body)
     }
 
@@ -736,11 +815,8 @@ impl View {
         } else {
             page.view(
                 &id,
-                "relative flex-col flex-1 h-full overflow-clip",
+                "relative flex-col flex-1 min-w-0 h-full overflow-clip",
                 |page| {
-                    if self.mode != Mode::Grid {
-                        self.draw_header(page);
-                    }
                     for (pane, chosen) in panes.iter_mut().zip(&chosen) {
                         self.draw_pane(pane, chosen, page);
                     }
@@ -750,23 +826,32 @@ impl View {
         self.panes = panes;
     }
 
-    fn draw_header(&self, page: &mut Page) {
-        let id = |part: &str| format!("{}-by-{part}", self.prefix);
-        let class = "flex-row items-center h-7 px-3 gap-2 shrink-0 border-b border-line-faint";
-        page.view(&id("all"), class, |page| {
-            for (sort, label, class) in COLUMNS {
-                let sign = match (self.sort.0 == sort, self.sort.1) {
-                    (false, _) => "",
-                    (_, false) => " ↑",
-                    (_, true) => " ↓",
-                };
-                page.press(&id(sort.name()), class, |page| {
-                    let label = format!("{label}{sign}");
-                    let class = "text-xs text-fg-muted whitespace-nowrap";
-                    page.text(&id(&format!("{}-label", sort.name())), &label, class);
-                });
-            }
-        });
+    /// What the header of a list has, in the way that lists want it
+    fn columns(&self) -> String {
+        let width = |name: &str, usual: u32| {
+            let mut all = self.widths.split_whitespace();
+            all.find_map(|w| w.strip_prefix(name)?.strip_prefix('=')?.parse().ok())
+                .unwrap_or(usual)
+        };
+        let mut text = format!("name=Name {}", width("name", 300));
+        for sort in &self.shown {
+            let (label, usual, more) = match sort {
+                Sort::Size => ("Size", 90, " right"),
+                Sort::Modified => ("Modified", 140, ""),
+                _ => ("Kind", 130, ""),
+            };
+            let name = sort.name();
+            text += &format!("\n{name}={label} {}{more}", width(name, usual));
+        }
+        text
+    }
+
+    fn sort_props(&self) -> [Prop; 2] {
+        let down = match self.sort.1 {
+            true => flag("descending"),
+            false => Prop::remove("descending"),
+        };
+        [val("sort", self.sort.0.name()), down]
     }
 
     fn draw_pane(&self, pane: &mut Pane, chosen: &str, page: &mut Page) {
@@ -779,10 +864,18 @@ impl View {
         ];
         match self.mode {
             Mode::Grid => {
-                props.push(val("item-width", "112"));
-                props.push(val("item-height", "118"));
+                props.push(val("item-width", (self.size + 48).to_string()));
+                props.push(val("item-height", (self.size + 54).to_string()));
             }
             _ => props.push(val("item-height", "26")),
+        }
+        if matches!(self.mode, Mode::List | Mode::Tree) {
+            props.push(val("columns", self.columns()));
+            props.extend(
+                self.sort_props()
+                    .into_iter()
+                    .filter(|p| p.key() != "descending" || self.sort.1),
+            );
         }
         if self.settings.is_multiple {
             props.push(val("selection", "multiple"));
@@ -866,17 +959,18 @@ impl View {
         };
         let class = match self.mode {
             Mode::Grid => "flex-col items-center p-2 gap-1",
-            _ => "flex-row items-center px-2 gap-2",
+            Mode::Columns => "flex-row items-center px-2 gap-2",
+            _ => "",
         };
         let mut props = vec![val("index", index.to_string()), val("class", class)];
         props.extend(self.is_renaming(entry).then(|| flag("editing")));
         page.put_with("list-item", &id, &props, |page| match self.mode {
             Mode::Grid if self.is_renaming(entry) => {
-                page.icon(&part("i"), entry, LARGE);
+                page.icon(&part("i"), entry, self.size);
                 self.draw_field(&part("e"), "w-full", page);
             }
             Mode::Grid => {
-                page.icon(&part("i"), entry, LARGE);
+                page.icon(&part("i"), entry, self.size);
                 let color = self.settings.color_on_desktop().unwrap_or(color);
                 let class = format!("text-xs text-center break-words w-full {color}");
                 page.text(&part("n"), &shorten(name, 30), &class);
@@ -894,7 +988,7 @@ impl View {
                 page.text(&part("a"), sign, "text-sm text-fg-faint");
             }
             Mode::List | Mode::Tree => {
-                page.view(&part("m"), COLUMNS[0].2, |page| {
+                let in_name = |page: &mut Page| {
                     if self.mode == Mode::Tree {
                         let space = [
                             val("width", (row.depth * 16).to_string()),
@@ -917,16 +1011,22 @@ impl View {
                     }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 80), &class);
-                });
-                let size = match entry.is_folder {
-                    true => String::new(),
-                    false => describe_size(entry.size),
                 };
-                let time = describe_time(entry.modified, &jiff::Zoned::now());
-                for (sort, class, text) in [("s", COLUMNS[1].2, size), ("w", COLUMNS[2].2, time)] {
-                    page.view(&part(sort), class, |page| {
+                page.slot("name", |page| {
+                    let class = "w-full flex-row items-center gap-1";
+                    page.view(&part("m"), class, in_name);
+                });
+                for sort in &self.shown {
+                    let text = match sort {
+                        Sort::Size if entry.is_folder => String::new(),
+                        Sort::Size => describe_size(entry.size),
+                        Sort::Modified => describe_time(entry.modified, &jiff::Zoned::now()),
+                        _ => describe_kind(entry.kind),
+                    };
+                    let name = sort.name();
+                    page.slot(name, |page| {
                         let class = "text-xs text-fg-muted whitespace-nowrap";
-                        page.text(&part(&format!("{sort}t")), &text, class);
+                        page.text(&part(name), &text, class);
                     });
                 }
             }
@@ -1020,6 +1120,9 @@ impl View {
                 self.draw_places(page);
             }
             self.draw_body(page);
+            if self.panel.is_some() {
+                page.patch("view", &format!("{}-info", self.prefix), &[]);
+            }
         });
         self.redraw_bar(page);
     }
@@ -1060,6 +1163,24 @@ impl View {
         {
             self.sort = sort;
         }
+        if let Some(columns) = &self.settings.columns
+            && old.columns != self.settings.columns
+        {
+            self.shown.clone_from(columns);
+        }
+        if old.widths != self.settings.widths {
+            self.widths.clone_from(&self.settings.widths);
+        }
+        if let Some(size) = self
+            .settings
+            .size
+            .filter(|_| old.size != self.settings.size)
+        {
+            self.size = size.clamp(32, 256);
+        }
+        if old.has_info != self.settings.has_info {
+            self.panel = self.settings.has_info.then(Panel::default);
+        }
         if old.show_hidden != self.settings.show_hidden {
             self.show_hidden = self.settings.show_hidden;
         }
@@ -1078,12 +1199,41 @@ impl View {
 
     /// The other way around if it is sorted by that already
     pub(crate) fn sort_by(&mut self, sort: Sort, folders: &mut Folders, page: &mut Page) {
-        self.sort = (sort, self.sort.0 == sort && !self.sort.1);
+        let is_down = self.sort.0 == sort && !self.sort.1;
+        self.set_sort((sort, is_down), folders, page);
+    }
+
+    fn set_sort(&mut self, sort: (Sort, bool), folders: &mut Folders, page: &mut Page) {
+        self.sort = sort;
         self.reload_all(folders, page);
         if matches!(self.mode, Mode::List | Mode::Tree) {
-            let body = self.body_id();
-            page.patch_with("view", &body, |page| self.draw_header(page));
+            let id = self.pane_id(&self.panes[0]);
+            page.patch("list-view", &id, &self.sort_props());
         }
+    }
+
+    pub(crate) fn set_size(&mut self, size: u32) {
+        if self.mode == Mode::Grid && size != self.size {
+            self.size = size;
+            self.start();
+        }
+    }
+
+    pub(crate) fn toggle_column(&mut self, sort: Sort) {
+        match self.shown.iter().position(|s| *s == sort) {
+            Some(at) => drop(self.shown.remove(at)),
+            // They are always in the same order.
+            None => {
+                self.shown.push(sort);
+                self.shown
+                    .sort_by_key(|s| SHOWN.iter().position(|o| o == s));
+            }
+        }
+        self.start();
+    }
+
+    pub(crate) fn toggle_panel(&mut self, page: &mut Page, told: &mut Vec<Told>) {
+        self.show_panel(self.panel.is_none(), page, told);
     }
 
     /// The folder that is shown, the last one in columns.
@@ -1199,6 +1349,29 @@ impl View {
         page: &mut Page,
         told: &mut Vec<Told>,
     ) -> bool {
+        let before = self.options();
+        let handled = self.any_event(kind, part, props, folders, page, told);
+        self.finish(&before, page, told);
+        handled
+    }
+
+    /// See what else has to change after something did.
+    pub fn finish(&mut self, before: &[Prop], page: &mut Page, told: &mut Vec<Told>) {
+        self.update_panel(page, told);
+        if self.options() != before {
+            told.push(Told::Options);
+        }
+    }
+
+    fn any_event(
+        &mut self,
+        kind: &str,
+        part: &str,
+        props: &[Prop],
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let mut parts = part.split('-');
         let first = parts.next().unwrap_or_default();
@@ -1236,10 +1409,6 @@ impl View {
             ("up", _) => self.change(&seat, folders, page, Self::up),
             ("mode", Some(name)) => {
                 self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
-            }
-            ("by", Some(name)) => {
-                self.sort_by(Sort::parse(name), folders, page);
-                Vec::new()
             }
             ("peek", _) => {
                 self.show_peek(false, page);
@@ -1311,6 +1480,15 @@ impl View {
                 }
             }
             "dragstart" => told.push(Told::Act(Act::Drag, seat.to_owned())),
+            "sort" => {
+                let sort = Sort::parse(get(props, "column").unwrap_or_default());
+                self.set_sort((sort, has(props, "descending")), folders, page);
+            }
+            "columns" => {
+                get(props, "widths")
+                    .unwrap_or_default()
+                    .clone_into(&mut self.widths);
+            }
             _ => return false,
         }
         true
@@ -1369,7 +1547,7 @@ impl View {
     }
 
     /// Open or close a folder in a tree. Returns whether there was something to do.
-    fn toggle(
+    pub(crate) fn toggle(
         &mut self,
         pane: usize,
         row: usize,
@@ -1439,6 +1617,18 @@ impl View {
                 self.show_hidden = !self.show_hidden;
                 self.reload_all(folders, page);
                 return true;
+            }
+            "i" if ctrl && self.settings.is_editable && !self.settings.is_desktop => {
+                self.toggle_panel(page, told);
+                return true;
+            }
+            "+" | "=" | "-" | "0" if ctrl && self.mode == Mode::Grid => {
+                let by = match key {
+                    "0" => 0,
+                    "-" => -1,
+                    _ => 1,
+                };
+                self.change(seat, folders, page, |v| v.resize(by))
             }
             "1" | "2" | "3" | "4" if ctrl => {
                 let mode = MODES[key.parse::<usize>().unwrap_or(1) - 1].0;
@@ -1561,21 +1751,8 @@ impl View {
     }
 }
 
-/// Give an object the focus of a seat, or of the first one if it isn't known.
-/// How lists show what there is to know about a file.
-const COLUMNS: [(Sort, &str, &str); 3] = [
-    (
-        Sort::Name,
-        "Name",
-        "flex-row items-center gap-1 flex-1 min-w-0 overflow-clip",
-    ),
-    (Sort::Size, "Size", "flex-row w-20 shrink-0 justify-end"),
-    (
-        Sort::Modified,
-        "Modified",
-        "flex-row w-32 shrink-0 justify-end",
-    ),
-];
+/// What lists show besides names, unless someone wants something else
+const SHOWN: [Sort; 3] = [Sort::Size, Sort::Modified, Sort::Kind];
 
 fn ranges(text: &str) -> Vec<(usize, usize)> {
     let parse = |part: &str| {

@@ -3,6 +3,7 @@
 //! All that one can do with files is up to the files daemon and its `file-browser`. This gives it
 //! a window, and opens files with the apps for them.
 
+use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::PathBuf;
 
@@ -57,6 +58,10 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("tree", "Tree", "Ctrl+3"),
             ("columns", "Columns", "Ctrl+4"),
             LINE,
+            ("larger", "Larger icons", "Ctrl++"),
+            ("smaller", "Smaller icons", "Ctrl+-"),
+            LINE,
+            ("info", "Information", "Ctrl+I"),
             ("peek", "Look inside", "Space"),
             ("hidden", "Hidden files", "Ctrl+H"),
         ],
@@ -111,7 +116,22 @@ struct Explorer {
     opener: Option<String>,
     /// The folders that the command bar has
     found: Vec<PathBuf>,
+    /// How files are shown, which new windows begin with
+    options: BTreeMap<String, String>,
+    /// Those that we were told about already
+    known: BTreeSet<String>,
 }
+
+/// The settings for that, in the domain `files`
+const OPTIONS: [&str; 7] = [
+    "view",
+    "sort",
+    "descending",
+    "columns",
+    "widths",
+    "icon-size",
+    "info",
+];
 
 /// Folders whose names begin with what someone has typed, which can be a path.
 fn suggestions(here: &std::path::Path, text: &str) -> Vec<PathBuf> {
@@ -157,6 +177,10 @@ impl Explorer {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
             em.observe("opener")?;
+            for name in OPTIONS {
+                let props = [val("domain", "files"), val("key", name)];
+                em.upsert("setting", &format!("opt-{name}"), &props)?;
+            }
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
@@ -167,6 +191,8 @@ impl Explorer {
             requests: 0,
             opener: None,
             found: Vec::new(),
+            options: BTreeMap::new(),
+            known: BTreeSet::new(),
         }
     }
 
@@ -195,14 +221,21 @@ impl Explorer {
             val("min-width", "560"),
             val("min-height", "300"),
         ];
-        let browser = [
+        let mut browser = vec![
             val("path", folder.to_string_lossy()),
-            val("view", "grid"),
             val("class", "w-full h-full"),
             flag("multiple"),
             flag("editable"),
             flag("autofocus"),
         ];
+        if !self.options.contains_key("view") {
+            browser.push(val("view", "grid"));
+        }
+        browser.extend(
+            self.options
+                .iter()
+                .map(|(name, value)| val(name, value.as_str())),
+        );
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
                 let class = "w-full h-full bg-surface rounded-concentric overflow-clip";
@@ -364,6 +397,25 @@ impl Explorer {
             self.do_item(n.parse().unwrap_or(0), name, seat);
             return true;
         }
+        if let Some(name) = id.strip_prefix("opt-") {
+            // Windows that are open already stay as they are, except for one that was opened before
+            // anyone could say how it should be.
+            if self.known.insert(name.to_owned())
+                && let Some(value) = get(props, "value").filter(|v| !v.is_empty())
+            {
+                let value = [val(name, value)];
+                self.page(|page| {
+                    for (n, _) in &self.windows {
+                        page.patch("file-browser", &format!("files{n}"), &value);
+                    }
+                });
+            }
+            match get(props, "value").filter(|v| !v.is_empty()) {
+                Some(value) => drop(self.options.insert(name.to_owned(), value.to_owned())),
+                None => drop(self.options.remove(name)),
+            }
+            return true;
+        }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
         match (part, kind) {
@@ -398,6 +450,17 @@ impl Explorer {
                 self.page(|page| page.patch("app-window", &format!("w{number}"), &title));
                 if let Some(window) = self.windows.iter_mut().find(|(n, _)| *n == number) {
                     window.1 = path;
+                }
+            }
+            ("files", "options") => {
+                for name in OPTIONS {
+                    let new = get(props, name).unwrap_or_default();
+                    let old = self.options.get(name).map_or("", String::as_str);
+                    if new != old {
+                        self.options.insert(name.to_owned(), new.to_owned());
+                        let value = [val("value", new)];
+                        self.page(|page| page.message("set", &format!("opt-{name}"), &value));
+                    }
                 }
             }
             ("files", "open") => {
@@ -470,6 +533,9 @@ mod tests {
             out.contains("+file-browser files1 path=\"/usr/bin\""),
             "{out}"
         );
+        // What is saved comes a bit later.
+        let (late, _) = send(&mut explorer, "!change 0 opt-icon-size value=96");
+        assert!(late.contains("@file-browser files1 icon-size=96"), "{late}");
         let (out, _) = send(&mut explorer, "!navigate 0 files1 path=\"/\"");
         assert!(out.contains("@app-window w1 title=Computer"), "{out}");
         let (out, _) = send(&mut explorer, "!open 0 files1 path=\"/a b\"");
@@ -490,6 +556,18 @@ mod tests {
         );
         let (out, _) = send(&mut explorer, "!activate 9 to2-0");
         assert!(out.contains(".navigate files2 path=\"/usr\""), "{out}");
+        let (out, _) = send(
+            &mut explorer,
+            "!options 0 files2 view=list sort=size descending=true info=false",
+        );
+        assert!(out.contains(".set opt-view value=list"), "{out}");
+        assert!(!out.contains("opt-widths"), "{out}");
+        let (out, _) = send(&mut explorer, "!keydown 5 body2 key=n mod-ctrl");
+        assert!(
+            out.contains("view=list") && !out.contains("view=grid"),
+            "{out}"
+        );
+        send(&mut explorer, "!close 1 w3");
         // It goes on without windows, until it is told to end.
         send(&mut explorer, "!close 0 w1");
         let (out, _) = send(&mut explorer, "!activate 2 main");
@@ -497,10 +575,10 @@ mod tests {
         let (_, goes_on) = send(&mut explorer, "!keydown 1 body2 key=w mod-ctrl");
         assert!(goes_on && explorer.windows.is_empty());
         let (out, _) = send(&mut explorer, "!activate 3 main");
-        assert!(out.contains("+app-window w3 title="), "{out}");
+        assert!(out.contains("+app-window w4 title="), "{out}");
         let (out, _) = send(&mut explorer, "!open 1 main paths=\"/usr\n/etc\"");
         assert!(
-            out.contains("w4 title=usr") && out.contains("w5 title=etc"),
+            out.contains("w5 title=usr") && out.contains("w6 title=etc"),
             "{out}"
         );
         assert!(!send(&mut explorer, "!quit 0 main").1);

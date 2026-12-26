@@ -9,6 +9,7 @@ mod edit;
 mod folder;
 mod ops;
 mod page;
+mod panel;
 mod view;
 mod work;
 
@@ -24,6 +25,7 @@ use byo_kit::out::{SharedOut, val};
 use crate::dialog::{Dialog, End, new_folder};
 use crate::folder::{Entry, Folders};
 use crate::page::{Icons, Page};
+use crate::panel::Measured;
 use crate::view::{Settings, Told, View, join_paths};
 use crate::work::Work;
 use byo_kit::props::{get, has};
@@ -37,6 +39,8 @@ enum Input {
     /// How far something is, by its number
     Progress(u64, String),
     Done(u64, ops::Done),
+    /// How large all is that a view has selected
+    Measured(String, Vec<PathBuf>, Measured),
     End,
 }
 
@@ -115,6 +119,13 @@ impl Files {
             }
             Input::Progress(number, text) => self.progress(number, text),
             Input::Done(number, done) => self.done(number, done),
+            Input::Measured(id, paths, measured) => {
+                let mut page = Page::new(&mut self.icons);
+                if let Some(Object::View(view)) = self.objects.get_mut(&id) {
+                    view.measured(&paths, measured, &mut page);
+                }
+                page.send(&self.out);
+            }
             Input::End => {}
         }
         let shown = &self.objects;
@@ -133,9 +144,12 @@ impl Files {
             let mut page = Page::new(&mut self.icons);
             match object {
                 Object::View(view) => {
+                    let mut new = Vec::new();
                     if view.changed(path, &mut self.folders, &mut page) {
-                        told.push(id.clone());
+                        new.push(Told::Selected);
                     }
+                    view.update_panel(&mut page, &mut new);
+                    told.push((id.clone(), new));
                 }
                 Object::Dialog(dialog) => {
                     if dialog.view.changed(path, &mut self.folders, &mut page) {
@@ -146,8 +160,8 @@ impl Files {
             }
             page.send(&self.out);
         }
-        for id in told {
-            self.tell(&id, vec![Told::Selected]);
+        for (id, told) in told {
+            self.tell(&id, told);
         }
     }
 
@@ -211,6 +225,7 @@ impl Files {
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
         let kind = get(props, "kind").unwrap_or_default().to_owned();
+        let mut told = Vec::new();
         let mut page = Page::new(&mut self.icons);
         if kind == "file-icon" {
             self.next += 1;
@@ -242,13 +257,14 @@ impl Files {
                     .insert(id.to_owned(), Object::View(Box::new(view)));
             }
             if let Some(Object::View(view)) = self.objects.get_mut(id) {
-                view.draw(&mut self.folders, &mut page);
+                told = view.draw(&mut self.folders, &mut page);
             }
         }
         // The icons in it were uploaded already.
         let commands = std::mem::take(&mut page.commands);
         self.out
             .batch(|em| em.expanded_with(seq, |em| em.raw(&commands)));
+        self.tell(id, told);
     }
 
     /// Returns what to answer.
@@ -275,7 +291,7 @@ impl Files {
                     return vec![val("handled", "true")];
                 }
                 _ => {
-                    self.leave(&object);
+                    self.leave(&object, true);
                     return vec![val("handled", "true")];
                 }
             };
@@ -283,7 +299,12 @@ impl Files {
             answer.extend(action.map(|a| val("action", a)));
             return answer;
         }
-        vec![val("handled", self.view_event(kind, id, props).to_string())]
+        let mut answer = vec![val("handled", self.view_event(kind, id, props).to_string())];
+        if kind == "pointerdown" && local.ends_with("-trail0") {
+            // It has to know when that is dragged, also next to it.
+            answer.push(val("capture", "true"));
+        }
+        answer
     }
 
     fn view_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
@@ -336,7 +357,8 @@ impl Files {
         let path = get(props, "path").map(PathBuf::from);
         let folders = &mut self.folders;
         let mut page = Page::new(&mut self.icons);
-        let told = match (kind, path) {
+        let before = view.options();
+        let mut told = match (kind, path) {
             ("focus", _) => {
                 view.focus(seat, &mut page);
                 Vec::new()
@@ -371,6 +393,7 @@ impl Files {
             }
             _ => Vec::new(),
         };
+        view.finish(&before, &mut page, &mut told);
         page.send(&self.out);
         self.tell(id, told);
     }
@@ -391,6 +414,13 @@ impl Files {
                 }
                 Told::Run(job) => self.run(id, job),
                 Told::Act(act, seat) => self.act(id, act, &seat),
+                Told::Options => {
+                    if let Some(Object::View(view)) = self.objects.get(id) {
+                        let options = view.options();
+                        self.emit("options", id, &options);
+                    }
+                }
+                Told::Measure(paths, stop) => self.measure(id, paths, stop),
                 Told::Open(path) => {
                     self.emit("open", id, &[val("path", path.to_string_lossy())]);
                 }

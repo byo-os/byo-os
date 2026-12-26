@@ -9,14 +9,14 @@ use byo_kit::props::{get, has};
 use crate::folder::{Entry, Folders, Sort};
 use crate::ops::{self, Job};
 use crate::page::Page;
-use crate::view::{Act, Status, Told, View};
+use crate::view::{Act, Mode, Status, Told, View};
 
 /// Pairs of these are what menus have.
 type Item = (&'static str, &'static str, &'static str);
 
 /// Files that are selected
 /// Those that begin with a star are there with Alt, for the one before them.
-const FILES: [Item; 11] = [
+const FILES: [Item; 13] = [
     ("open", "Open", "Enter"),
     ("with", "Open with", ""),
     ("", "", ""),
@@ -28,15 +28,20 @@ const FILES: [Item; 11] = [
     ("rename", "Rename…", "F2"),
     ("trash", "Move to trash", "Delete"),
     ("*delete", "Delete for good…", "Shift+Delete"),
+    ("info", "Information", "Ctrl+I"),
+    ("favor", "Add to the sidebar", ""),
 ];
 
-const FOLDER: [Item; 6] = [
+const FOLDER: [Item; 9] = [
     ("folder", "New folder", "Ctrl+Shift+N"),
     ("paste", "Paste", "Ctrl+V"),
     ("*move-here", "Move here", "Ctrl+Alt+V"),
     ("", "", ""),
     ("sort", "Sort by", ""),
+    ("size", "Icon size", ""),
+    ("column", "Show", ""),
     ("hidden", "Show hidden files", "Ctrl+H"),
+    ("info", "Information", "Ctrl+I"),
 ];
 
 const TRASHED: [Item; 4] = [
@@ -72,11 +77,15 @@ pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
         "list" => ("2", CTRL),
         "tree" => ("3", CTRL),
         "columns" => ("4", CTRL),
+        "info" => ("i", CTRL),
+        "larger" => ("+", CTRL),
+        "smaller" => ("-", CTRL),
+        "usual-size" => ("0", CTRL),
         _ => return None,
     })
 }
 
-const SORTS: [(Sort, &str); 4] = [
+pub(crate) const SORTS: [(Sort, &str); 4] = [
     (Sort::Name, "Name"),
     (Sort::Size, "Size"),
     (Sort::Modified, "Modified"),
@@ -273,6 +282,10 @@ impl View {
             let path = self.places.get(number)?.path.clone();
             return Some((path, ("view", format!("{}-place{number}", self.prefix))));
         }
+        // Next to the places, it becomes one.
+        if id == format!("{}-places", self.prefix) {
+            return Some((PathBuf::new(), ("view", id.to_owned())));
+        }
         let (pane, row) = self.at(target)?;
         let pane = &self.panes[pane];
         let id = self.pane_id(pane);
@@ -344,6 +357,24 @@ impl View {
                     self.focus(seat, page);
                 }
             }
+            ("change", "info-locked" | "info-runs") => {
+                let is_on = get(props, "checked") == Some("true");
+                self.set_right(&part["info-".len()..], is_on, page);
+            }
+            ("pointerdown", part)
+                if get(props, "button") == Some("2") && part.starts_with("place") =>
+            {
+                let index = part["place".len()..].parse().ok()?;
+                told.extend(self.place_menu(index, props, seat));
+            }
+            // The folder that is shown can be dragged by its name.
+            ("pointerdown", "trail0") => self.holds_name = true,
+            ("pointerup" | "lostpointercapture", "trail0") => self.holds_name = false,
+            ("pointermove", "trail0") => {
+                if get(props, "buttons") == Some("1") && std::mem::take(&mut self.holds_name) {
+                    told.push(act(Act::DragFolder));
+                }
+            }
             ("activate", _) => {
                 let name = part.strip_prefix("do-")?;
                 if let Some(index) = name.strip_prefix("app") {
@@ -408,7 +439,21 @@ impl View {
                 self.show_hidden = !self.show_hidden;
                 self.reload_all(folders, page);
             }
+            "info" => self.toggle_panel(page, told),
+            "favor" => told.push(act(Act::Favor(selected, true))),
             _ => {
+                let number = |start| name.strip_prefix(start)?.parse::<usize>().ok();
+                let place = |n: usize| Some(self.places.get(n)?.path.clone());
+                if let Some(path) = number("at").and_then(place) {
+                    told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
+                } else if let Some(path) = number("unfavor").and_then(place) {
+                    told.push(act(Act::Favor(vec![path], false)));
+                } else if let Some(size) = number("size") {
+                    told.extend(self.change(seat, folders, page, |v| v.set_size(size as u32)));
+                } else if let Some(name) = name.strip_prefix("column-") {
+                    let sort = Sort::parse(name);
+                    told.extend(self.change(seat, folders, page, |v| v.toggle_column(sort)));
+                }
                 let sort = SORTS
                     .iter()
                     .find(|(s, _)| name == format!("by-{}", s.name()));
@@ -484,6 +529,7 @@ impl View {
             (true, false) => &TRASH,
         };
         let is_single = self.selected.len() == 1;
+        let is_folder = self.single().is_some_and(|e| e.is_folder);
         let is_file = self.single().is_some_and(|e| !e.is_folder);
         page.put_with("popup", &format!("{}-menu", self.prefix), at, |page| {
             for (i, (name, label, shortcut)) in items.iter().enumerate() {
@@ -494,6 +540,11 @@ impl View {
                 }
                 let is_on = match *name {
                     "with" if !is_file => continue,
+                    "favor" if !self.settings.is_browser || !is_folder => continue,
+                    "size" if self.mode != Mode::Grid => continue,
+                    "column" if !matches!(self.mode, Mode::List | Mode::Tree) => continue,
+                    // There is no place for it on the desktop.
+                    "info" if self.settings.is_desktop => continue,
                     "rename" => is_single,
                     "paste" | "*move-here" => can_paste,
                     _ => true,
@@ -503,12 +554,19 @@ impl View {
                 byo_kit::page::flag_if(&mut props, "alternate", name.starts_with('*'));
                 let name = &name.trim_start_matches('*');
                 byo_kit::page::flag_if(&mut props, "danger", *name == "delete");
-                if *name == "hidden" {
+                if matches!(*name, "hidden" | "info") {
+                    let is_shown = match *name {
+                        "info" => self.panel.is_some(),
+                        _ => self.show_hidden,
+                    };
                     props.push(val("type", "checkbox"));
-                    byo_kit::page::flag_if(&mut props, "checked", self.show_hidden);
+                    byo_kit::page::flag_if(&mut props, "checked", is_shown);
                 }
                 let id = format!("{}-do-{name}", self.prefix);
                 match *name {
+                    "size" | "column" => {
+                        page.put_with("menu-item", &id, &props, |page| self.note_items(name, page));
+                    }
                     "sort" => page.put_with("menu-item", &id, &props, |page| {
                         for (sort, label) in SORTS {
                             let id = format!("{}-do-by-{}", self.prefix, sort.name());

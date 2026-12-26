@@ -56,6 +56,12 @@ impl<I> Page<I> {
         self.inside(children);
     }
 
+    /// What belongs into a slot of the object that this is in
+    pub fn slot(&mut self, name: &str, children: impl FnOnce(&mut Self)) {
+        self.commands.extend(format!("\n::{name}").bytes());
+        self.inside(children);
+    }
+
     pub fn patch(&mut self, kind: &str, id: &str, props: &[Prop]) {
         self.write(|em| em.patch(kind, id, props));
     }

@@ -222,6 +222,49 @@ impl Folders {
     }
 }
 
+/// What people call a kind of files
+pub fn describe_kind(kind: &str) -> String {
+    let (group, rest) = kind.split_once('/').unwrap_or((kind, ""));
+    let short = rest.trim_start_matches("x-").split(['+', '.']).next();
+    let short = short.unwrap_or_default().to_uppercase();
+    let what = match (group, rest) {
+        _ if kind == FOLDER => return "Folder".to_owned(),
+        _ if kind == types::UNKNOWN => return "File".to_owned(),
+        ("text", "plain") => return "Text".to_owned(),
+        ("application", "pdf") => return "PDF document".to_owned(),
+        ("application", "x-executable" | "x-pie-executable") => return "Program".to_owned(),
+        ("application", "x-desktop") => return "Starts an app".to_owned(),
+        ("application", r) if r.contains("wordprocessing") || r.ends_with("msword") => {
+            return "Text document".to_owned();
+        }
+        ("application", r) if r.contains("opendocument.text") => return "Text document".to_owned(),
+        ("application", r) if r.contains("spreadsheet") || r.contains("excel") => {
+            return "Table".to_owned();
+        }
+        ("application", r) if r.contains("presentation") || r.contains("powerpoint") => {
+            return "Slides".to_owned();
+        }
+        ("application", r)
+            if ["zip", "tar", "7z", "rar", "compress"]
+                .iter()
+                .any(|a| r.contains(a)) =>
+        {
+            return "Archive".to_owned();
+        }
+        ("image", _) => "picture",
+        ("video", _) => "video",
+        ("audio", _) => "music",
+        ("font", _) => "font",
+        ("text", _) => "text",
+        _ => "file",
+    };
+    // Long ones are names of companies and so on.
+    match short.len() <= 10 && !short.is_empty() {
+        true => format!("{short} {what}"),
+        false => format!("{}{}", what[..1].to_uppercase(), &what[1..]),
+    }
+}
+
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub enum Sort {
     #[default]
@@ -357,6 +400,8 @@ pub struct Place {
     pub path: PathBuf,
     /// Names of icons, the best first.
     pub icons: Vec<String>,
+    /// People can remove it.
+    pub can_go: bool,
 }
 
 pub fn home() -> PathBuf {
@@ -377,9 +422,7 @@ pub fn special_folders() -> Vec<(PathBuf, &'static str)> {
         ("PUBLICSHARE", "Public", "folder-publicshare"),
     ];
     let home = home();
-    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
-    let config = config.filter(|c| c.is_absolute());
-    let config = config.unwrap_or_else(|| home.join(".config"));
+    let config = config_folder();
     let names = std::fs::read_to_string(config.join("user-dirs.dirs")).unwrap_or_default();
     let folders = ALL.map(|(key, default, icon)| {
         let start = format!("XDG_{key}_DIR=\"");
@@ -396,16 +439,127 @@ pub fn special_folders() -> Vec<(PathBuf, &'static str)> {
     folders.into_iter().filter(|(p, _)| *p != home).collect()
 }
 
+fn config_folder() -> PathBuf {
+    let config = std::env::var_os("XDG_CONFIG_HOME").map(PathBuf::from);
+    let config = config.filter(|c| c.is_absolute());
+    config.unwrap_or_else(|| home().join(".config"))
+}
+
+/// The places that people have chosen. GTK apps have the same ones in their dialogs.
+#[derive(Debug, Default, PartialEq)]
+pub struct Bookmarks {
+    shown: Vec<(PathBuf, String)>,
+    /// Those of `user-dirs.dirs` that someone doesn't want at the side. Only we know about these.
+    hidden: Vec<PathBuf>,
+}
+
+impl Bookmarks {
+    fn files() -> [PathBuf; 2] {
+        let config = config_folder();
+        [
+            config.join("gtk-3.0/bookmarks"),
+            config.join("byo-os/hidden-places"),
+        ]
+    }
+
+    pub fn read() -> Self {
+        let [shown, hidden] = Self::files();
+        let read = |path| std::fs::read_to_string(path).unwrap_or_default();
+        Self::parse(&read(shown), &read(hidden))
+    }
+
+    fn parse(shown: &str, hidden: &str) -> Self {
+        let shown = shown.lines().filter_map(|line| {
+            let (uri, label) = line.split_once(' ').unwrap_or((line, ""));
+            // Those on other computers aren't folders here.
+            let path = byo_kit::uri::to_paths(uri).pop()?;
+            let label = match label {
+                "" => path.file_name()?.to_string_lossy().into_owned(),
+                label => label.to_owned(),
+            };
+            Some((path, label))
+        });
+        Self {
+            shown: shown.collect(),
+            hidden: hidden.lines().map(PathBuf::from).collect(),
+        }
+    }
+
+    /// Change the files so that a folder is at the side, or isn't.
+    pub fn set(path: &Path, is_shown: bool) -> io::Result<()> {
+        let [shown_file, hidden_file] = Self::files();
+        let is_special = special_folders().iter().any(|(p, _)| p == path);
+        let file = if is_special { hidden_file } else { shown_file };
+        let old = match std::fs::read_to_string(&file) {
+            Ok(old) => old,
+            Err(e) if e.kind() == io::ErrorKind::NotFound => String::new(),
+            Err(e) => return Err(e),
+        };
+        let new = changed_lines(&old, path, is_special, is_shown);
+        if new == old {
+            return Ok(());
+        }
+        if let Some(folder) = file.parent() {
+            std::fs::create_dir_all(folder)?;
+        }
+        // Nobody should find only half of it.
+        let next = file.with_extension("new");
+        std::fs::write(&next, new)?;
+        std::fs::rename(next, file)
+    }
+}
+
+/// The lines that we don't know stay as they are.
+fn changed_lines(old: &str, path: &Path, is_special: bool, is_shown: bool) -> String {
+    let line = match is_special {
+        true => path.to_string_lossy().into_owned(),
+        false => byo_kit::uri::of_paths(&[path]).trim_end().to_owned(),
+    };
+    let is_it = |l: &str| match is_special {
+        true => l == line,
+        false => {
+            let uri = l.split(' ').next().unwrap_or_default();
+            byo_kit::uri::to_paths(uri)
+                .first()
+                .is_some_and(|p| p == path)
+        }
+    };
+    let mut lines: Vec<&str> = old
+        .lines()
+        .filter(|l| is_shown && !is_special || !is_it(l))
+        .collect();
+    // The file with hidden ones is the other way around.
+    if is_shown != is_special && !lines.iter().any(|l| is_it(l)) {
+        lines.push(&line);
+    }
+    lines.iter().map(|l| format!("{l}\n")).collect()
+}
+
 pub fn places() -> Vec<Place> {
+    let bookmarks = Bookmarks::read();
     let place = |label: &str, path: PathBuf, icon: &str| Place {
+        can_go: false,
         label: label.to_owned(),
         path,
         icons: vec![icon.to_owned(), "folder".to_owned()],
     };
     let mut all = vec![place("Home", home(), "user-home")];
-    for (path, icon) in special_folders().into_iter().filter(|(p, _)| p.is_dir()) {
+    let special = special_folders().into_iter();
+    for (path, icon) in special.filter(|(p, _)| p.is_dir() && !bookmarks.hidden.contains(p)) {
         let label = path.file_name().unwrap_or_default().to_string_lossy();
-        all.push(place(&label, path.clone(), icon));
+        all.push(Place {
+            can_go: true,
+            ..place(&label, path.clone(), icon)
+        });
+    }
+    for (path, label) in bookmarks.shown {
+        let is_there = all.iter().any(|p| p.path == path);
+        if !is_there && path.is_dir() {
+            all.push(Place {
+                can_go: true,
+                ..place(&label, path, "folder")
+            });
+        }
     }
     let trash = crate::ops::trash_files();
     if trash.is_dir() || std::fs::create_dir_all(&trash).is_ok() {
@@ -433,6 +587,36 @@ mod tests {
         let mut names = ["b", "A10", "a2", "a02", "a", "Z", "ä"];
         names.sort_by(|a, b| compare_names(a, b));
         assert_eq!(names, ["a", "a02", "a2", "A10", "b", "Z", "ä"]);
+    }
+
+    #[test]
+    fn places_that_people_choose() {
+        let old = "file:///a%20b My notes\nsftp://x/y\nfile:///c\n";
+        let all = Bookmarks::parse(old, "");
+        let own = |p: &str, l: &str| (PathBuf::from(p), l.to_owned());
+        assert_eq!(all.shown, [own("/a b", "My notes"), own("/c", "c")]);
+        let new = changed_lines(old, "/a b".as_ref(), false, false);
+        assert_eq!(new, "sftp://x/y\nfile:///c\n");
+        let new = changed_lines(&new, "/a b".as_ref(), false, true);
+        assert_eq!(new, "sftp://x/y\nfile:///c\nfile:///a%20b\n");
+        assert_eq!(changed_lines(&new, "/c".as_ref(), false, true), new);
+        let hidden = changed_lines("/x\n", "/m".as_ref(), true, false);
+        assert_eq!(hidden, "/x\n/m\n");
+        assert_eq!(changed_lines(&hidden, "/m".as_ref(), true, true), "/x\n");
+    }
+
+    #[test]
+    fn kinds() {
+        for (kind, name) in [
+            (FOLDER, "Folder"),
+            ("image/svg+xml", "SVG picture"),
+            ("application/x-xz-compressed-tar", "Archive"),
+            ("text/x-python", "PYTHON text"),
+            ("application/vnd.oasis.opendocument.text", "Text document"),
+            ("application/x-some-very-long-name", "File"),
+        ] {
+            assert_eq!(describe_kind(kind), name);
+        }
     }
 
     #[test]

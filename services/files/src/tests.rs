@@ -119,7 +119,10 @@ fn lists_and_selections() {
     );
 
     // The other way round, folders still come first. The selection moves with its files.
-    let out = t.send("!pointerdown 0 files:v1-by-name button=0");
+    let out = t.send("!sort 0 files:v1-p1 column=name descending");
+    assert!(out.contains("sort=name descending"), "{out}");
+    let options = "!options 0 app:f view=list sort=name descending=true";
+    assert!(out.contains(options), "{out}");
     assert_eq!(names(&out), ["content=b", "content=a", "n10.txt", "n2.txt"]);
 
     // Only what the list wants exists.
@@ -287,6 +290,77 @@ fn editable(name: &str) -> Test {
     assert!(out.contains("draggable"), "{out}");
     t.send("!select 0 files:v1-p1 selected=2");
     t
+}
+
+#[test]
+fn information() {
+    let mut t = editable("info");
+    let out = t.send("!keydown 0 files:v1-root key=i mod-ctrl");
+    assert!(
+        out.contains("+view v1-info ") && out.contains("content=n2.txt"),
+        "{out}"
+    );
+    assert!(out.contains("info=true"), "{out}");
+    let out = t.wait_for("@text v1-info-size");
+    assert!(out.contains("content=\"3 bytes\""), "{out}");
+    // It follows what is selected.
+    let out = t.send("!select 1 files:v1-p1 selected=1-3");
+    assert!(out.contains("content=\"3 files\""), "{out}");
+    t.wait_for("content=\"4 bytes, 3 files\"");
+    t.send("!select 2 files:v1-p1 selected=2");
+    t.send("!change 0 files:v1-info-locked checked=true");
+    let is_locked = |t: &Test| {
+        t.folder
+            .join("n2.txt")
+            .metadata()
+            .unwrap()
+            .permissions()
+            .readonly()
+    };
+    assert!(is_locked(&t));
+    t.send("!change 1 files:v1-info-locked checked=false");
+    assert!(!is_locked(&t));
+    let out = t.send("!keydown 1 files:v1-root key=i mod-ctrl");
+    assert!(out.contains("-view v1-info"), "{out}");
+}
+
+#[test]
+fn sizes_and_columns() {
+    let mut t = editable("sizes");
+    let out = t.send("!activate 0 files:v1-do-column-kind");
+    assert!(
+        !out.contains("kind=Kind") && out.contains("size=Size 90 right"),
+        "{out}"
+    );
+    t.send("!columns 0 files:v1-p2 widths=\"name=210 size=77\"");
+    t.send("!keydown 0 files:v1-root key=1 mod-ctrl");
+    let out = t.send("!keydown 1 files:v1-root key=\"+\" mod-ctrl");
+    assert!(out.contains("item-width=144"), "{out}");
+    let out = t.send("!keydown 2 files:v1-root key=2 mod-ctrl");
+    assert!(
+        out.contains("name=Name 210") && out.contains("size=Size 77"),
+        "{out}"
+    );
+}
+
+#[test]
+fn folders_that_open_while_dragging() {
+    let mut t = editable("spring");
+    t.send("!dragstart 0 files:v1-p1 index=2 seat=c:s");
+    let over = "!dragover 0 files:v1-root drag=files:drag1 types=text/uri-list action=copy";
+    let on_b = format!("{over} target=files:v1-p1-r1-n");
+    t.send(&on_b);
+    let out = t.send(&on_b);
+    assert!(!out.contains("!navigate"), "not at once: {out}");
+    std::thread::sleep(Duration::from_millis(950));
+    let out = t.send(&on_b);
+    assert!(
+        out.contains("!navigate 0 app:f") && out.contains("/b"),
+        "{out}"
+    );
+    // It goes back if nothing is dropped.
+    let out = t.send("!dragleave 0 files:v1-root");
+    assert!(out.contains("!navigate 1 app:f"), "{out}");
 }
 
 #[test]
