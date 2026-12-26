@@ -6,6 +6,7 @@
 //! (`press`, `change`, `input`) for apps.
 
 mod expand;
+mod forms;
 mod list;
 mod select;
 mod state;
@@ -27,6 +28,7 @@ use crate::expand::{
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
     patch_slider_state, resolve_scrollbar_style,
 };
+use crate::forms::Forms;
 use crate::list::Lists;
 use crate::select::Selects;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
@@ -44,6 +46,7 @@ struct StdinHandler {
     daemon: Daemon,
     lists: Lists,
     selects: Selects,
+    forms: Forms,
     stdout: Box<dyn Write>,
 }
 
@@ -78,6 +81,7 @@ impl StdinHandler {
             daemon: Daemon::new(),
             lists: Lists::default(),
             selects: Selects::default(),
+            forms: Forms::default(),
             stdout: Box::new(stdout),
         }
     }
@@ -122,7 +126,9 @@ impl StdinHandler {
                     .message(&mut self.stdout, kind.as_str(), &target, &props)?;
             }
             Command::Destroy { id, .. } => {
-                if !self.selects.destroy(&mut self.stdout, &id)? {
+                if !self.selects.destroy(&mut self.stdout, &id)?
+                    && !self.forms.destroy(&mut self.stdout, &id)?
+                {
                     self.handle_destroy(&id);
                 }
             }
@@ -152,6 +158,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| k == "select") {
             return self
                 .selects
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Forms::is_ours(k)) {
+            return self
+                .forms
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         let control_kind = match prop_map.get("kind").map(|s| s.as_str()) {
@@ -219,13 +230,37 @@ impl StdinHandler {
     ) -> io::Result<()> {
         info!("received event {}({seq}) target={id}", kind.as_str());
 
+        // Buttons in the expansion of a control of ours tell us that they are pressed.
+        if let Some(owner) = self.forms.owner_of(id) {
+            let name = kind.as_str();
+            let handled =
+                self.forms
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            // A stepper has to know when it is released.
+            let captures = handled && name == "pointerdown" && matches!(&*owner.1, "less" | "more");
+            let handled = handled.to_string();
+            return Emitter::new(&mut self.stdout).frame(|em| {
+                byo_write!(em, !ack {name} {seq} handled={handled}
+                    if captures { capture="true" })
+            });
+        }
+
         // Timer fire events use a naming convention: {scrollbar_prefix}-fade
         if *kind == EventKind::Fire {
             return self.on_fire(seq, id);
         }
 
+        let name = kind.as_str();
+        if let Some(handled) = self.lists.on_header(&mut self.stdout, name, id, props)? {
+            let captures = handled && name == "pointerdown";
+            let handled = handled.to_string();
+            return Emitter::new(&mut self.stdout).frame(|em| {
+                byo_write!(em, !ack {name} {seq} handled={handled}
+                    if captures { capture="true" })
+            });
+        }
+
         if let Some(owner) = self.lists.owner_of(id) {
-            let name = kind.as_str();
             let handled = self.lists.on_event(&mut self.stdout, name, &owner, props)?;
             let mut em = Emitter::new(&mut self.stdout);
             if handled && name == "pointerdown" && self.lists.is_pressed(&owner) {
@@ -710,6 +745,13 @@ impl StdinHandler {
             return ack_only(&mut self.stdout, ack_kind, ack_seq);
         }
         match state.kind() {
+            // It is in the expansion of another control.
+            ControlKind::Button if self.forms.owner_of(source_qid).is_some() => {
+                let owner = self.forms.owner_of(source_qid).unwrap_or_default();
+                self.forms
+                    .on_event(&mut self.stdout, &mut self.daemon, "press", &owner, props)?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
             ControlKind::Button => {
                 let press_seq = if state.app_wants_event(&EventKind::Press) {
                     Some(self.daemon.next_seq("press"))
@@ -1472,6 +1514,8 @@ fn main() {
             byo_write!(em,
                 #claim button, button-group, checkbox, slider, scrollbar, scroll-view
                 #claim list-view, grid-view, list-item, select
+                #claim switch, radio-group, segmented, tabs, stepper, progress-bar
+                #claim navigation-view
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
                 #handle grid-view?select, grid-view?reveal, grid-view?focus
@@ -1651,6 +1695,137 @@ mod tests {
         has(&out, "!scroll 0 app:s scroll-x=0 scroll-y=450");
         has(&out, "top=9.00%");
         has_not(&out, "~scroll-y");
+    }
+
+    #[test]
+    fn switches() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:w kind=switch label=Wi-Fi");
+        has(&out, "content=Wi-Fi");
+        has(&out, "translate-x-0");
+        let out = t.send("!pointerdown 0 app_-w-root seat=c:s");
+        has(&out, "!change 0 app:w checked=true seat=c:s");
+        has(&out, "translate-x-4");
+        has(&out, "!ack pointerdown 0 handled=true");
+        has_not(&out, "capture");
+        // The app decides, if it says anything.
+        t.send("?expand 1 app:w kind=switch checked=false");
+        t.send("!focus 0 app_-w-root");
+        let out = t.send("!keydown 0 app_-w-root key=\" \"");
+        has(&out, "!change 1 app:w checked=true");
+        has(&out, "translate-x-0");
+        has(&out, "ring-3");
+        t.send("?expand 2 app:w kind=switch disabled");
+        let out = t.send("!pointerdown 1 app_-w-root");
+        has_not(&out, "!change");
+    }
+
+    #[test]
+    fn one_of_several() {
+        let mut t = Test::new();
+        let options = "options=\"a=First\nb=Second\nc=Third\"";
+        let out = t.send(&format!("?expand 0 app:r kind=radio-group {options}"));
+        has(&out, "content=Second");
+        let out = t.send("!pointerdown 0 app_-r-root target=controls:app_-r-label1");
+        has(&out, "!change 0 app:r value=b");
+        let out = t.send("!keydown 0 app_-r-root key=ArrowUp");
+        has(&out, "!change 1 app:r value=a");
+        // There is nothing before the first one.
+        has_not(&t.send("!keydown 1 app_-r-root key=ArrowUp"), "!change");
+
+        let out = t.send(&format!("?expand 1 app:t kind=tabs {options} value=b"));
+        has(&out, "::a {");
+        has(&out, "+view app_-t-page0 class=hidden");
+        // Until the app says otherwise, it stays there.
+        let out = t.send("!pointerdown 1 app_-t-bar target=controls:app_-t-option2");
+        has(&out, "!change 2 app:t value=c");
+        has(&out, "@view app_-t-page2 class=hidden");
+        has_not(&out, "::");
+    }
+
+    #[test]
+    fn steppers() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:n kind=stepper min=0 max=1 step=0.1 default-value=0.2 unit=\" s\"");
+        let out = t.send("!pointerdown 0 app_-n-more");
+        has(&out, "!change 0 app:n value=0.3");
+        has(&out, "content=\"0.3 s\"");
+        has(&out, "+timer app_-n-hold delay=400");
+        has(&out, "capture=true");
+        let out = t.send("!fire 0 app_-n-hold");
+        has(&out, "value=0.4");
+        has(&out, "delay=60");
+        has(&t.send("!pointerup 0 app_-n-more"), "-timer app_-n-hold");
+        has_not(&t.send("!fire 1 app_-n-hold"), "!change");
+        has(&t.send("!keydown 0 app_-n-root key=PageUp"), "value=1");
+        has_not(&t.send("!keydown 1 app_-n-root key=ArrowUp"), "!change");
+        has(&t.send("!keydown 2 app_-n-root key=Home"), "value=0");
+    }
+
+    #[test]
+    fn progress() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:p kind=progress-bar value=3 max=12 label=Copying");
+        has(&out, "width=25.0%");
+        has_not(&out, "+timer");
+        let out = t.send("?expand 1 app:p kind=progress-bar");
+        has(&out, "+timer app_-p-sweep");
+        let out = t.send("!fire 0 app_-p-sweep");
+        has(&out, "left-[60%]");
+        has(&out, "+timer app_-p-sweep");
+        has(
+            &t.send("?expand 2 app:p kind=progress-bar state=paused"),
+            "-timer",
+        );
+        has_not(&t.send("!fire 1 app_-p-sweep"), "+timer");
+    }
+
+    #[test]
+    fn navigation() {
+        let mut t = Test::new();
+        let out = t.send("?expand 0 app:n kind=navigation-view title=Mail showing=content");
+        has(&out, "::sidebar {");
+        has(&out, "class=\"hidden h-full @2xl:flex");
+        has(&out, "+button app_-n-back");
+        t.send("?expand 1 controls:app_-n-back kind=button variant=bubble label=Back");
+        let out = t.send("!click 0 controls_-app_-n-back-root seat=c:s");
+        has(&out, "!back 0 app:n seat=c:s");
+        has_not(&out, "!press");
+    }
+
+    #[test]
+    fn tables() {
+        let mut t = Test::new();
+        let props =
+            "kind=list-view count=2 columns=\"name=Name 200\nsize=File size 80 right\nkind=Kind\"";
+        let out = t.send(&format!("?expand 0 app:l {props} sort=name"));
+        has(&out, "content=\"File size\"");
+        has(&out, "+view app_-l-g1");
+        has_not(&out, "+view app_-l-g2");
+        let out = t.send("?expand 1 app:i kind=list-item in=app:l index=0");
+        has(&out, "::size {");
+        has(
+            &out,
+            "+view app_-i-c0 class=\"h-full flex-row items-center px-item overflow-clip shrink-0\" width=200",
+        );
+        let out = t.send("!pointerdown 0 app_-l-h0");
+        has(&out, "!sort 0 app:l column=name descending");
+        has(
+            &t.send("!pointerdown 1 app_-l-h1"),
+            "!sort 1 app:l column=size\n",
+        );
+        let out = t.send("!pointerdown 2 app_-l-g0 client-x=100");
+        has(&out, "capture=true");
+        let out = t.send("!pointermove 0 app_-l-g0 client-x=130");
+        has(&out, "@view app_-i-c0 width=230");
+        has(&out, "@view app_-l-g1 left=305");
+        let out = t.send("!pointerup 0 app_-l-g0");
+        has(
+            &out,
+            "!columns 0 app:l widths=\"name=230 size=80 kind=120\"",
+        );
+        // It stays that way.
+        has(&t.send(&format!("?expand 2 app:l {props}")), "width=230");
     }
 
     #[test]

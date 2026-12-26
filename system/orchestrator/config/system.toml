@@ -31,7 +31,7 @@ rules = ["allow handle setting,appearance,key-bindings?*"]
 [[process]]
 name = "controls"
 command = "cargo run -p byo-controls"
-rules = ["allow claim button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select"]
+rules = ["allow claim button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,navigation-view"]
 
 [[process]]
 name = "text"

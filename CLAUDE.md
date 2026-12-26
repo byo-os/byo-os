@@ -659,6 +659,13 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 \e\
 ```
 
+### Controls
+
+`switch`, `radio-group`, `segmented`, `tabs`, `stepper`, `progress-bar` and so on are in
+[`services/controls/CONTROLS.md`](services/controls/CONTROLS.md), as is `navigation-view`, which is a
+sidebar or one page after the other, depending on how much space there is. Classes such as `md:flex-row`
+and `@md:flex-row` depend on that, too.
+
 ### Lists
 
 `list-view` and `grid-view` of the controls daemon place items and handle selecting them. The

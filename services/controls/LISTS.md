@@ -33,6 +33,27 @@ stays short even if someone selects a million items.
 At the end, there is as much space as the [safe area](../../system/compositor/SAFE_AREAS.md) says
 is covered there.
 
+## Tables
+
+With `columns`, a `list-view` is a table, with a header. What an item has in a column is in a slot
+with its name:
+
+```
++list-view files count=2 sort=name columns="name=Name 240
+size=Size 90 right
+kind=Kind" {
+  +list-item f0 index=0 { ::name { +text n0 content="a.txt" } ::size { +text s0 content="2 kB" } }
+}
+!sort 0 files column=name descending seat=compositor:seat
+!columns 0 files widths="name=310 size=90 kind=120"
+```
+
+Each line has the name and label, how wide it is (120 without that), and `right` for numbers. The
+last column gets the rest. People can change the widths, which stay that way until the list is gone. An app
+that wants to keep them for longer saves what `!columns` says, and puts it into `columns` next time.
+
+The app sorts: it answers `!sort` with other items, and with `sort` and `descending` for the arrow.
+
 ## Events
 
 | Event | Meaning |

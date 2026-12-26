@@ -1,7 +1,8 @@
 //! `list-view` and `grid-view`: any number of items that one can select, of which only those
 //! near what can be seen exist as objects. See `LISTS.md`.
 //!
-//! The app says how many there are, and gets told with `!range` which ones to make.
+//! The app says how many there are, and gets told with `!range` which ones to make. With `columns`,
+//! a `list-view` is a table.
 
 use std::collections::{BTreeMap, HashMap};
 use std::fmt::Write as _;
@@ -107,7 +108,26 @@ enum Selection {
     Multiple,
 }
 
+/// One of a table
+#[derive(Debug, Clone, PartialEq)]
+struct Column {
+    name: String,
+    label: String,
+    width: f64,
+    /// What is in it is at the right, as numbers should be.
+    is_right: bool,
+}
+
+/// How narrow a column can be
+const NARROWEST: f64 = 40.0;
+
+const HEADER_HEIGHT: f64 = 28.0;
+
 struct List {
+    /// Empty if it isn't a table
+    columns: Vec<Column>,
+    /// The column that someone makes wider: where they began, and how wide it was
+    resizing: Option<(usize, f64, f64)>,
     kind: String,
     prefix: String,
     props: HashMap<String, String>,
@@ -178,6 +198,106 @@ impl List {
         value.filter(|v| *v > 0.0).unwrap_or(default)
     }
 
+    /// `name=Name 240`, one per line, and `right` if it is at that side.
+    fn read_columns(&mut self) {
+        let lines = self.props.get("columns").map_or("", String::as_str).lines();
+        let new = lines.filter(|l| !l.trim().is_empty()).map(|line| {
+            let (name, rest) = line.split_once('=').unwrap_or((line, line));
+            let (rest, is_right) = match rest.strip_suffix(" right") {
+                Some(rest) => (rest, true),
+                None => (rest, false),
+            };
+            let sized = rest
+                .rsplit_once(' ')
+                .and_then(|(l, w)| Some((l, number(w)?)));
+            let (label, width) = sized.unwrap_or((rest, 120.0));
+            // Someone may have changed it, which counts until it is told otherwise.
+            let old = self.columns.iter().find(|c| c.name == name);
+            Column {
+                name: name.to_owned(),
+                label: label.to_owned(),
+                width: old.map_or(width.max(NARROWEST), |c| c.width),
+                is_right,
+            }
+        });
+        self.columns = new.collect();
+    }
+
+    /// The place for what an item has in a column
+    fn cell(&self, at: usize) -> [Prop; 2] {
+        let column = &self.columns[at];
+        // The last one gets the rest.
+        let grow = if at + 1 == self.columns.len() {
+            "flex-1"
+        } else {
+            "shrink-0"
+        };
+        let side = if column.is_right { "justify-end" } else { "" };
+        let class = format!("h-full flex-row items-center px-item overflow-clip {grow} {side}");
+        [
+            Prop::val("class", class.trim().to_owned()),
+            px("width", column.width),
+        ]
+    }
+
+    fn draw_header(&self, em: &mut Emitter<impl Write>) -> io::Result<()> {
+        let part = |name: String| format!("{}-{name}", self.prefix);
+        let sorted = self.props.get("sort").map(String::as_str);
+        let class = "relative w-full shrink-0 flex-row border-b border-line";
+        let head = [Prop::val("class", class), px("height", HEADER_HEIGHT)];
+        em.upsert_with("view", &part("head".into()), &head, |em| {
+            for (i, column) in self.columns.iter().enumerate() {
+                let [class, width] = self.cell(i);
+                let mut props = vec![class, width];
+                props.push(Prop::val("events", "pointerdown"));
+                em.upsert_with("view", &part(format!("h{i}")), &props, |em| {
+                    let is_sorted = sorted == Some(&column.name);
+                    let color = if is_sorted {
+                        "text-fg"
+                    } else {
+                        "text-fg-muted"
+                    };
+                    let class = format!("text-xs font-medium whitespace-nowrap {color}");
+                    let label = [
+                        Prop::val("content", column.label.clone()),
+                        Prop::val("class", class),
+                    ];
+                    em.upsert("text", &part(format!("t{i}")), &label)?;
+                    // Two edges of a box that is turned
+                    let turn = match (is_sorted, self.props.contains_key("descending")) {
+                        (false, _) => "hidden",
+                        (_, true) => "rotate-45 -translate-y-[1px]",
+                        _ => "-rotate-135 translate-y-[1px]",
+                    };
+                    let class = format!(
+                        "w-[5px] h-[5px] ml-2 shrink-0 border-r-[1.5px] border-b-[1.5px] \
+                         border-fg-muted {turn}"
+                    );
+                    em.upsert("view", &part(format!("a{i}")), &[Prop::val("class", class)])
+                })?;
+            }
+            // The lines between them, which are easier to hit than they look
+            let mut end = 0.0;
+            for (i, column) in self.columns.iter().enumerate().take(self.columns.len() - 1) {
+                end += column.width;
+                let grip = [
+                    Prop::val(
+                        "class",
+                        "absolute top-0 h-full w-[9px] flex-row justify-center items-center",
+                    ),
+                    px("left", end - 5.0),
+                    Prop::val("cursor", "col-resize"),
+                    Prop::val("events", "pointerdown, pointermove, pointerup, dblclick"),
+                ];
+                em.upsert_with("view", &part(format!("g{i}")), &grip, |em| {
+                    let class = Prop::val("class", "w-px h-4 bg-line");
+                    em.upsert("view", &part(format!("l{i}")), &[class])
+                })?;
+            }
+            Ok(())
+        })
+    }
+
     fn item_height(&self) -> f64 {
         self.length("item-height", if self.is_grid() { 112.0 } else { 28.0 })
     }
@@ -201,6 +321,9 @@ impl List {
         let before = self.props.get("selected").cloned();
         self.props = props;
         self.count = self.length("count", 0.0) as usize;
+        if !self.is_grid() {
+            self.read_columns();
+        }
         self.selection = match self.props.get("selection").map(String::as_str) {
             Some("none") => Selection::None,
             Some("multiple") => Selection::Multiple,
@@ -238,6 +361,8 @@ impl List {
         let (row, column) = (item.index / columns, item.index % columns);
         let corners = if self.is_grid() {
             "rounded-lg"
+        } else if !self.columns.is_empty() {
+            "w-full rounded-item flex-row"
         } else {
             "w-full rounded-item"
         };
@@ -414,6 +539,16 @@ impl Lists {
             return Emitter::new(out).frame(|em| {
                 em.expanded_with(seq, |em| {
                     em.upsert_with("view", &format!("{prefix}-root"), &shown, |em| {
+                        for (i, column, list) in list
+                            .into_iter()
+                            .flat_map(|l| l.columns.iter().enumerate().map(move |(i, c)| (i, c, l)))
+                        {
+                            let cell = list.cell(i);
+                            em.upsert_with("view", &format!("{prefix}-c{i}"), &cell, |em| {
+                                em.slot_push(&column.name)?;
+                                em.pop()
+                            })?;
+                        }
                         em.slot_push("_")?;
                         em.pop()
                     })
@@ -422,6 +557,8 @@ impl Lists {
         }
 
         let list = self.lists.entry(id.to_owned()).or_insert_with(|| List {
+            columns: Vec::new(),
+            resizing: None,
             kind: kind.clone(),
             prefix: prefix.clone(),
             props: HashMap::new(),
@@ -442,6 +579,10 @@ impl Lists {
         for part in ["root", "scroll", "content"] {
             let part = format!("{prefix}-{part}");
             self.parts.insert(part, id.to_owned());
+        }
+        for i in 0..list.columns.len() {
+            self.parts.insert(format!("{prefix}-h{i}"), id.to_owned());
+            self.parts.insert(format!("{prefix}-g{i}"), id.to_owned());
         }
         let class = list.props.get("class").map_or("", String::as_str);
         let mut root = vec![
@@ -467,6 +608,9 @@ impl Lists {
         Emitter::new(&mut *out).frame(|em| {
             em.expanded_with(seq, |em| {
                 em.upsert_with("view", &format!("{prefix}-root"), &root, |em| {
+                    if !list.columns.is_empty() {
+                        list.draw_header(em)?;
+                    }
                     // It tells this daemon anyway, without events to itself.
                     let class = [
                         Prop::val("class", "flex-1 min-h-0"),
@@ -553,6 +697,98 @@ impl Lists {
             Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &props))?;
         }
         self.refresh(out, id)
+    }
+
+    /// Something was done with the header of a table. `None` if this isn't about one. Otherwise,
+    /// whether it was handled.
+    pub fn on_header(
+        &mut self,
+        out: Out,
+        kind: &str,
+        part: &str,
+        props: &[Prop],
+    ) -> io::Result<Option<bool>> {
+        let Some(id) = self.parts.get(local(part)).cloned() else {
+            return Ok(None);
+        };
+        let Some(list) = self.lists.get_mut(&id) else {
+            return Ok(None);
+        };
+        let rest = local(part)
+            .strip_prefix(&list.prefix)
+            .and_then(|r| r.strip_prefix('-'));
+        let Some((is_grip, at)) = rest.and_then(|r| {
+            let (kind, at) = r.split_at_checked(1)?;
+            let at: usize = at.parse().ok()?;
+            matches!(kind, "h" | "g").then_some((kind == "g", at))
+        }) else {
+            return Ok(None);
+        };
+        if at >= list.columns.len() || !matches!(text(props, "button"), "" | "0") {
+            return Ok(Some(false));
+        }
+        let seat = Some(text(props, "seat")).filter(|s| !s.is_empty());
+        let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
+        let x = place(props).0;
+        match (kind, is_grip) {
+            ("pointerdown", false) => {
+                let column = list.columns[at].name.clone();
+                let is_sorted = list.props.get("sort") == Some(&column);
+                let mut sort = vec![Prop::val("column", column)];
+                // Once more is the other way around.
+                if is_sorted && !list.props.contains_key("descending") {
+                    sort.push(Prop::flag("descending"));
+                }
+                sort.extend(seat);
+                self.event(out, "sort", &id, &sort)?;
+            }
+            ("pointerdown", true) => list.resizing = Some((at, x, list.columns[at].width)),
+            ("pointermove", true) => {
+                let Some((at, from, width)) = list.resizing else {
+                    return Ok(Some(false));
+                };
+                let width = (width + x - from).round().clamp(NARROWEST, 4000.0);
+                if width != list.columns[at].width {
+                    list.columns[at].width = width;
+                    self.show_widths(out, &id, at)?;
+                }
+            }
+            ("pointerup" | "lostpointercapture", true) => {
+                if list.resizing.take().is_some() {
+                    let widths = list
+                        .columns
+                        .iter()
+                        .map(|c| format!("{}={}", c.name, c.width));
+                    let widths = widths.collect::<Vec<_>>().join(" ");
+                    let mut props = vec![Prop::val("widths", widths)];
+                    props.extend(seat);
+                    self.event(out, "columns", &id, &props)?;
+                }
+            }
+            _ => return Ok(Some(false)),
+        }
+        Ok(Some(true))
+    }
+
+    /// The column `at` has another width.
+    fn show_widths(&self, out: Out, id: &str, at: usize) -> io::Result<()> {
+        let list = &self.lists[id];
+        let width = [px("width", list.columns[at].width)];
+        Emitter::new(out).frame(|em| {
+            em.patch("view", &format!("{}-h{at}", list.prefix), &width)?;
+            let mut end = 0.0;
+            for (i, column) in list.columns.iter().enumerate().take(list.columns.len() - 1) {
+                end += column.width;
+                if i >= at {
+                    let part = format!("{}-g{i}", list.prefix);
+                    em.patch("view", &part, &[px("left", end - 5.0)])?;
+                }
+            }
+            for item in self.items.values().filter(|i| i.list == id) {
+                em.patch("view", &format!("{}-c{at}", item.prefix), &width)?;
+            }
+            Ok(())
+        })
     }
 
     /// Returns whether something came of it.
