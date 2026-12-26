@@ -250,7 +250,11 @@ pub fn picture(image: &Value) -> Option<byo_kit::icons::Picture> {
     let file = std::fs::File::from(store.file.try_clone().ok()?);
     std::os::unix::fs::FileExt::read_exact_at(&file, &mut bytes, 0).ok()?;
     if store.format.ends_with("bgr8888") {
-        bytes.as_chunks_mut::<4>().0.iter_mut().for_each(|pixel| pixel.swap(0, 2));
+        bytes
+            .as_chunks_mut::<4>()
+            .0
+            .iter_mut()
+            .for_each(|pixel| pixel.swap(0, 2));
     }
     for pixel in bytes.as_chunks_mut::<4>().0 {
         // Icons are not multiplied by alpha where they go to.
