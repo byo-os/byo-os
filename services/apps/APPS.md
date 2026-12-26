@@ -23,6 +23,7 @@ something is installed, the objects change.
 | `running`      | A flag: it runs, with or without windows                                 |
 | `console`      | A flag: what it writes [can be shown](#consoles)                         |
 | `windows`      | Windows without its `app-id`, which processes of it have, such as in Wine |
+| `shares`       | The MIME types that people can [share](../share/SHARE.md) with it        |
 | `hidden`       | A flag: launchers shouldn't show it. It can open something, though       |
 
 ## Starting one
@@ -77,6 +78,7 @@ An app that was made for BYO/OS says which it is, and gets events then:
 | `!activate 0 main`                    | Someone wants to see it: open a window if there is none   |
 | `!open 0 main paths="…" url=…`        | Open these, with one path per line                        |
 | `!action 0 main name=new`             | One of the actions in its `.desktop` file                 |
+| `!share 0 main text=… url=… paths="…" title=… to=…` | Someone [shares](../share/SHARE.md#apps-that-take-something) this with it. Only what is there is in it |
 | `!run 0 main command=… folder=…`      | Only for `byo-terminal`: run this in a new window         |
 | `!quit 0 main`                        | End, or ask first if something isn't saved                |
 
@@ -165,6 +167,10 @@ Exec=byo-notes %f
 MimeType=text/plain;
 X-BYO-Protocol=true
 ```
+
+With `X-BYO-Share=text/plain;text/uri-list;image/*`, people can share that with it, and it gets `!share`. If it
+doesn't run, it is started, and gets it as soon as it has its `app` object. Only
+[`byo-share`](../share/SHARE.md) may ask us for that, with `?share`.
 
 `X-BYO-Icon` is an icon that counts more than `Icon` here, if it is there, by a name as in
 [`ICONS.md`](../icons/ICONS.md), such as `sf:globe.fill`, or

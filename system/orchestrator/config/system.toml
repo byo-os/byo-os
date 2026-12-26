@@ -96,6 +96,18 @@ name = "pickers"
 command = "cargo run -p byo-pickers"
 rules = ["allow claim color-well,color-picker,color-dialog,image-picker,annotation-view,print-dialog", "allow ask capture-tool?color"]
 
+# Gets, keeps and sends mail. The passwords for that are with the others.
+[[process]]
+name = "mail"
+command = "cargo run -p byo-mail"
+profile = "passwords"
+
+# Giving files, links and texts to other apps and people
+[[process]]
+name = "share"
+command = "cargo run -p byo-share"
+rules = ["allow claim share", "allow start *", "allow ask application?share", "allow ask contacts?complete"]
+
 # Websites in apps
 [[process]]
 name = "webview"
@@ -140,12 +152,20 @@ profile = "passwords"
 [[process]]
 name = "popups"
 command = "cargo run -p byo-popups"
+# Someone chooses something there, also “Paste”.
+rules = ["allow event menu-item!activate to menus"]
 
 # What is in the menu bar for apps that have none
 [[process]]
 name = "menus"
 command = "cargo run -p byo-menus"
-rules = ["allow start *", "allow make keyboard", "allow ask keyboard?*"]
+rules = [
+  "allow start *",
+  "allow make keyboard",
+  "allow ask keyboard?*",
+  # The menu Edit does something with whatever has the focus.
+  "allow event app-actions!activate-action",
+]
 
 # Which apps are installed. It starts them.
 [[process]]
@@ -195,6 +215,8 @@ command = "cargo run -p byo-desktop"
 [[process]]
 name = "commands"
 command = "cargo run -p byo-commands"
+# Someone chooses something there, also “Paste”.
+rules = ["allow event menu-item!activate to menus"]
 
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]

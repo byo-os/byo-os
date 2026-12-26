@@ -72,6 +72,8 @@ There is no message to run scripts in a page: the engine has none that says what
 
 - Questions of pages, such as `confirm()`, names and passwords for a website, and whether it may use the camera, are cards in
   front of the page. Only this view waits for them.
+- What the menu [Edit](../DESKTOP.md#edit-and-window) does while a page has the focus. The engine doesn't say whether something is selected,
+  so Copy and so on can always be chosen.
 - Menus of the right button and of a `select`, dialogs for files, and the clipboard.
 - Downloads are `task` objects, notifications are `notification`, and what plays is a `media-player`.
 - Input methods. Those don't see what is typed into fields for passwords.

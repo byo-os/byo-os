@@ -80,6 +80,7 @@ The answer to `?character` has these, unless there is nothing to say:
 |---|---|
 | `.copy` | puts `text` into the clipboard of the `seat`. `of` is the character that it is about, if it is something else, such as its name |
 | `.favor` | makes `text` a favorite, or not any more with `off` |
+| `.pick` | opens the small window [where someone types](#where-someone-types), or closes it, for the `seat`. The menu Edit does this |
 | `.tone` | the color of the skin for all emoji: `value` from 1 to 5, or 0 for none |
 
 ## Categories

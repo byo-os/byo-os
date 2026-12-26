@@ -138,10 +138,9 @@ impl Popups {
     /// The items of a level. Lines that nothing is between are one, as apps hide what is there.
     fn items(&self, level: &Level) -> Vec<&Object> {
         let menu = self.tree.get(&level.menu);
-        let children = menu.map(|m| m.children.as_slice()).unwrap_or_default();
-        let items = children.iter().filter_map(|c| self.tree.get(c));
+        let items = menu.map(|m| byo_kit::bar::items(&self.tree, m));
         let mut shown: Vec<&Object> = Vec::new();
-        for item in items.filter(|c| c.kind.as_type() == Some("menu-item")) {
+        for item in items.unwrap_or_default() {
             let is_line = |o: &Object| text(o, "type") == "separator";
             match (is(item, "alternate"), self.has_alt) {
                 (true, false) => continue,

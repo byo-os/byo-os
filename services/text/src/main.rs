@@ -4,6 +4,7 @@
 //! works, and the compositor where the glyphs are. Each seat has its own caret,
 //! selection and history, even in the same field. See `INPUT.md`.
 
+mod actions;
 mod edit;
 mod field;
 mod html;
@@ -26,6 +27,7 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind, Response
 use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 
+use crate::actions::Actions;
 use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, id_prefix};
 use crate::menu::Menu;
@@ -161,6 +163,9 @@ struct Daemon {
     spelling: Rc<Spelling>,
     /// Open ones, by the start of their IDs
     menus: HashMap<String, Menu>,
+    /// What the standard Edit menu knows, by the field and seat
+    actions: Vec<Actions>,
+    next_actions: u64,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -199,6 +204,9 @@ impl Handler for Daemon {
                         tracing::warn!("can't write: {e}");
                     }
                 }
+                if let Err(e) = self.tell_actions() {
+                    tracing::warn!("can't write: {e}");
+                }
             }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
@@ -225,6 +233,8 @@ impl Daemon {
             keys: Keys::default(),
             spelling: Rc::default(),
             menus: HashMap::new(),
+            actions: Vec::new(),
+            next_actions: 0,
         }
     }
 
@@ -319,6 +329,10 @@ impl Daemon {
                         _ => self.spelling.set_learned(value),
                     }
                     return self.acknowledge(&kind, seq, Handled::Yes);
+                }
+                if kind.as_str() == "activate-action" {
+                    let handled = self.choose_action(&id, &props)?.into();
+                    return self.acknowledge(&kind, seq, handled);
                 }
                 let field = self.field_of(&id);
                 let handled = match field {
@@ -560,7 +574,10 @@ impl Daemon {
         let mut commit = false;
         let mut handled = true;
         match kind {
-            EventKind::Focus => field.focus(seat),
+            EventKind::Focus => {
+                field.focus(seat);
+                field.person(seat).is_over = flag(props, "over");
+            }
             EventKind::Blur => {
                 field.blur(seat);
                 commit = true;

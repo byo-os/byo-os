@@ -123,6 +123,14 @@ impl Document {
         Ok(document)
     }
 
+    /// A text of another program, which isn't in a file yet
+    pub fn of_text(name: String, text: &str) -> Result<Self, String> {
+        let mut document = Self::read(text.as_bytes())?;
+        document.name = name;
+        document.saved = None;
+        Ok(document)
+    }
+
     fn read(bytes: &[u8]) -> Result<Self, String> {
         let mut document = Self::new(String::new(), false);
         if let Some(rich) = rtf::read(bytes) {

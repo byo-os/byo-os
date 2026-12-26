@@ -93,7 +93,7 @@ impl Window {
     }
 
     /// All that the control for the tabs has to know
-    fn props(&self) -> [Prop; 6] {
+    fn props(&self) -> [Prop; 7] {
         let class = "w-full h-full";
         let id = |tab: &Tab| format!("tab{}-{}", self.number, tab.number);
         let order: Vec<String> = self.tabs.iter().map(id).collect();
@@ -101,6 +101,8 @@ impl Window {
             val("class", class),
             val("active", id(self.tab())),
             val("order", order.join(" ")),
+            // The menu Window is about the tabs in it.
+            val("window", format!("w{}", self.number)),
             flag("new"),
             flag("overview"),
             flag("detachable"),
@@ -306,19 +308,6 @@ impl Explorer {
         }
     }
 
-    /// All tabs of all windows go into this one.
-    pub fn merge(&mut self, window: u64) {
-        let Some(active) = self.window(window).map(|w| w.active) else {
-            return;
-        };
-        let others = self.windows.iter().filter(|w| w.number != window);
-        let tabs = others.flat_map(|w| &w.tabs).map(|t| t.number);
-        for tab in tabs.collect::<Vec<_>>() {
-            self.move_tab(tab, window, usize::MAX);
-        }
-        self.show(active, "");
-    }
-
     pub fn focus(&self, window: u64, seat: &str) {
         if let Some(window) = self.window(window) {
             self.page(|page| page.focus(&window.tab().files(), seat));
@@ -338,16 +327,6 @@ impl Explorer {
         if !seat.is_empty() {
             self.focus(number, seat);
         }
-    }
-
-    pub fn step(&mut self, window: u64, by: isize, seat: &str) {
-        let Some(window) = self.window(window) else {
-            return;
-        };
-        let at = window.tabs.iter().position(|t| t.number == window.active);
-        let to = at.unwrap_or(0) as isize + by;
-        let to = to.rem_euclid(window.tabs.len() as isize) as usize;
-        self.show(window.tabs[to].number, seat);
     }
 
     /// It shows another folder now.

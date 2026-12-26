@@ -10,4 +10,5 @@ Categories=Office;ProjectManagement;
 MimeType=x-scheme-handler/byo-reminders;
 StartupWMClass=org.byo.Reminders
 X-BYO-Protocol=true
+X-BYO-Share=text/plain;text/uri-list;
 OnlyShowIn=BYO;

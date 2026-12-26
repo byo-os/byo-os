@@ -79,6 +79,8 @@ pub struct Person {
     pub vim: Vim,
     /// When a word was selected with the pointer. Another click then is for the line.
     pub clicked: Option<Instant>,
+    /// Something below it still has the focus, too.
+    pub is_over: bool,
 }
 
 pub struct Field {
@@ -339,6 +341,10 @@ impl Field {
 
     pub fn has(&self, seat: &str) -> bool {
         self.seats.iter().any(|s| s == seat)
+    }
+
+    pub fn seats(&self) -> &[String] {
+        &self.seats
     }
 
     pub fn only_seat(&self) -> Option<&str> {

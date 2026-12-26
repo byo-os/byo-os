@@ -227,3 +227,26 @@ fn others_with_alt() {
     );
     has(&t.send("!keyup 0 p1 key=Alt"), "content=X");
 }
+
+#[test]
+fn items_of_another_menu() {
+    let mut t = start();
+    let out = t.send(
+        "+menu a:own {
+            +menu-item a:edit label=Edit {
+                +menu-item a:line type=separator
+                +menu-item a:copy label=Copy standard=copy
+                +menu-item a:mix label=Mix
+            }
+        }
+        +popup m:p x=10 y=10 seat=c:s {
+            +menu-item m:cut label=Cut
+            +menu-item m:line type=separator
+            +menu-item m:more type=items from=a:edit
+        }",
+    );
+    has(&out, "Mix");
+    assert!(!out.contains("Copy"), "it has another place: {out}");
+    // There is a single line above it.
+    has(&t.send("!click 0 p1-l0-i2"), "!activate 0 a:mix");
+}

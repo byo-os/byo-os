@@ -622,7 +622,7 @@ fn menus(app: &App) -> Vec<Part> {
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, text, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -631,6 +631,11 @@ fn menus(app: &App) -> Vec<Part> {
                     }
                     let mut props = vec![val("label", label(name, *text))];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    let standard = match *name {
+                        "cut" => "trim",
+                        name => name,
+                    };
+                    props.extend(byo_kit::bar::standard(title, standard));
                     flag_if(&mut props, "disabled", !is_possible(name));
                     page.put("menu-item", &format!("menu-{name}"), &props);
                 }

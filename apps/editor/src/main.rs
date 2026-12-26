@@ -71,20 +71,14 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("save-as", "Save as…", "Ctrl+Shift+S"),
             ("duplicate", "Duplicate", "Ctrl+Shift+D"),
             ("revert", "Load what is in the file…", "Ctrl+Alt+R"),
+            LINE,
+            ("share", "Share…", ""),
         ],
     ),
     (
         "Edit",
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
-            LINE,
-            ("cut", "Cut", "Ctrl+X"),
-            ("copy", "Copy", "Ctrl+C"),
-            ("paste", "Paste", "Ctrl+V"),
-            ("paste-plain", "Paste without styles", "Ctrl+Shift+V"),
-            ("select-all", "Select all", "Ctrl+A"),
-            LINE,
+            // What can be done with the text is what the field says, see `DESKTOP.md`.
             ("find", "Find…", "Ctrl+F"),
             ("replace", "Find and replace…", "Ctrl+Alt+F"),
             ("find-next", "Find next", "Ctrl+G"),
@@ -509,22 +503,67 @@ impl Editor {
         }
     }
 
-    fn opened(&mut self, path: PathBuf, result: Result<Document, String>) {
+    /// Show it in a window.
+    fn put(&mut self, document: Document) {
         // An empty window that nobody has used isn't of any use then.
         let is_free = |w: &Window| w.document.is_untouched() && w.ask.is_none() && !w.is_saving;
+        let free = self.windows.iter().find(|(_, w)| is_free(w));
+        match free.map(|(n, _)| *n) {
+            Some(n) => self.replace(n, document),
+            None => {
+                self.show(document);
+            }
+        }
+    }
+
+    /// Someone shares something with us. A text is a new one that isn't saved yet.
+    fn receive(&mut self, props: &[Prop]) -> bool {
+        let of = |name| get(props, name).unwrap_or_default();
+        self.open(of("paths").lines().map(PathBuf::from).collect());
+        let parts = [of("text"), of("url")];
+        let parts: Vec<_> = parts.into_iter().filter(|p| !p.is_empty()).collect();
+        if parts.is_empty() {
+            return !of("paths").is_empty();
+        }
+        let name = match of("title").trim() {
+            "" => "Shared text".to_owned(),
+            title => byo_kit::page::cut(&title.replace(['/', '\n'], " "), 80),
+        };
+        match Document::of_text(name, &parts.join("\n")) {
+            Ok(document) => self.put(document),
+            Err(_) => return false,
+        }
+        true
+    }
+
+    /// A file that has all of it is shared as it is, and otherwise only the text.
+    fn share(&self, n: u64, seat: &str) {
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        let document = &window.document;
+        let mut props = vec![val("parent", format!("w{n}"))];
+        match &document.path {
+            Some(path) if !document.is_changed() && !document.is_gone => {
+                props.push(val("paths", path.to_string_lossy()));
+            }
+            _ => props.extend([
+                val("title", document.name.as_str()),
+                val("text", document.content.text.as_str()),
+            ]),
+        }
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", &format!("share{n}"), &props));
+    }
+
+    fn opened(&mut self, path: PathBuf, result: Result<Document, String>) {
         match result {
             Ok(document) => {
                 if self.windows.values().any(|w| w.is_of(&path)) {
                     return;
                 }
                 self.remember(&path);
-                let free = self.windows.iter().find(|(_, w)| is_free(w));
-                match free.map(|(n, _)| *n) {
-                    Some(n) => self.replace(n, document),
-                    None => {
-                        self.show(document);
-                    }
-                }
+                self.put(document);
             }
             Err(why) => {
                 let title = format!("“{}” can’t be opened", doc::name_of(&path));
@@ -1113,6 +1152,7 @@ impl Editor {
             "close" => self.close(n),
             "save" => self.save(n),
             "save-as" => self.save_as(n),
+            "share" => self.share(n, seat),
             "duplicate" if !is_large => {
                 let mut document = window.document.clone();
                 document.name = copy_name(&document.name);
@@ -1128,9 +1168,7 @@ impl Editor {
                     false => self.reload(n),
                 };
             }
-            "undo" | "redo" | "cut" | "copy" | "paste" => self.tell(n, name, Vec::new(), seat),
-            "paste-plain" => self.tell(n, "paste", vec![flag("plain")], seat),
-            "select-all" => self.tell(n, "select", Vec::new(), seat),
+            "undo" | "redo" => self.tell(n, name, Vec::new(), seat),
             "find" => self.open_find(n, false, seat),
             "replace" => self.open_find(n, true, seat),
             "find-next" => self.step(n, true, seat),
@@ -1277,6 +1315,7 @@ impl Editor {
                     let paths = get(props, "paths").unwrap_or_default().lines();
                     self.open(paths.map(PathBuf::from).collect());
                 }
+                "share" => return self.receive(props),
                 "activate" if self.windows.is_empty() => {
                     self.create(false);
                 }
@@ -1430,6 +1469,7 @@ impl Editor {
                 let text = get(props, "value").unwrap_or_default();
                 text.clone_into(&mut window.typed);
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", id)),
             ("from" | "to", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", id));
                 let paths = get(props, "paths").unwrap_or_default().lines();

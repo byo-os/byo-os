@@ -244,6 +244,8 @@ pub enum Act {
     With(usize),
     /// Ask for a folder, and extract archives or files in them to it.
     ExtractTo(Vec<PathBuf>),
+    /// Have people choose who gets these files.
+    Share(Vec<PathBuf>),
     /// Answer a question of a source, or don't.
     Reply(u64, bool),
 }
@@ -340,6 +342,8 @@ pub struct View {
     pub(crate) body: u64,
     pub(crate) selected: Vec<PathBuf>,
     pub(crate) peek: Option<Peek>,
+    /// Who has the keyboard in it, whether that is only over something else, and the number of the pane
+    pub(crate) seats: Vec<(String, bool, u64)>,
     /// Who did something here last, and when
     pub(crate) last: Option<(String, Instant)>,
     pub(crate) typed: (String, Option<Instant>),
@@ -412,6 +416,7 @@ impl View {
             body: 0,
             selected: Vec::new(),
             peek: None,
+            seats: Vec::new(),
             last: None,
             typed: Default::default(),
             places: crate::folder::places(),
@@ -1076,6 +1081,9 @@ impl View {
         }
         if self.settings.is_multiple {
             props.push(val("selection", "multiple"));
+        }
+        if self.settings.is_editable {
+            props.push(val("events", "focus, blur"));
         }
         let focus = self.settings.others.iter().any(|p| p.key() == "autofocus");
         flag_if(&mut props, "draggable", self.settings.is_editable);
@@ -1742,6 +1750,10 @@ impl View {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let mut parts = part.split('-');
         let first = parts.next().unwrap_or_default();
+        if (kind, first) == ("activate-action", "actions") {
+            let name = get(props, "name").unwrap_or_default();
+            return self.standard(name, &seat, folders, page, told);
+        }
         if let Some(handled) = self.edit_event(kind, part, props, &seat, folders, page, told) {
             return handled;
         }
@@ -1752,6 +1764,13 @@ impl View {
             .flatten()
             .and_then(|n| self.panes.iter().position(|p| p.number == n));
         if let Some(pane) = pane {
+            if matches!(kind, "focus" | "blur") {
+                let number = self.panes[pane].number;
+                self.seats.retain(|(s, ..)| *s != seat);
+                if kind == "focus" {
+                    self.seats.push((seat.clone(), has(props, "over"), number));
+                }
+            }
             if self.is_desk() {
                 let tile = parts.next().and_then(number);
                 return self.desk_event(kind, tile, props, &seat, folders, page, told);

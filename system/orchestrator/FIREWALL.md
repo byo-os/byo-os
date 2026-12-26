@@ -67,6 +67,22 @@ compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people
   `hardware`, `focus`, `controls` and `decisions`, and one can add others.
 - `to` is whose object it is, by the name of the process. Without it, it is anyone's.
 
+## Pasting from a menu
+
+The [standard menu Edit](../../services/DESKTOP.md#edit-and-window) can paste into whatever has the focus. If an app could
+choose something there, it could paste into a field of its own, and read what someone has copied. So there are two rules in `app`
+that only our own menus are excepted from:
+
+| Rule                                        | Who may do it anyway                                     |
+|---------------------------------------------|----------------------------------------------------------|
+| `deny ask application?share`                | `byo-share`, once someone has chosen the app            |
+| `deny event app-actions!*`                  | `byo-menus`, which tells the owner of the focus what was chosen, and only `activate-action` |
+| `deny event menu-item!activate to menus`    | `byo-popups` and `byo-commands`, where people choose it  |
+
+The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is not the compositor that sends these. What someone
+presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
+click.
+
 ## Profiles
 
 [`firewall.toml`](src/firewall.toml) has those that are there. One by the same name in

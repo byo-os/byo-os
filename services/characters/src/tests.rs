@@ -292,6 +292,14 @@ fn it_appears_where_someone_types() {
 }
 
 #[test]
+fn the_menu_edit_opens_it() {
+    let mut t = start();
+    let pick = ".pick characters:characters seat=c:s";
+    has(&t.send(pick), "+ime k1-ime seat=c:s");
+    has(&t.send(pick), "-ime k1-ime");
+}
+
+#[test]
 fn it_closes_when_nobody_wants_it() {
     let mut t = start();
     t.open();

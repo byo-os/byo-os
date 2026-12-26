@@ -1035,7 +1035,7 @@ impl View {
         self.reload_all(folders, page);
     }
 
-    fn desk_key(
+    pub(crate) fn desk_key(
         &mut self,
         props: &[Prop],
         folders: &mut Folders,

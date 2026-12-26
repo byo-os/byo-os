@@ -745,11 +745,19 @@ can be dragged. See
 on pictures and PDFs, and a `print-dialog`. The app for colors is `byo-color-picker`. See
 [`services/pickers/PICKERS.md`](services/pickers/PICKERS.md).
 
+### Sharing
+
+`byo-share` shows who can get a file, link or text: `+share s parent=w paths=…`. Apps that take something say so with
+`X-BYO-Share` in their `.desktop` file, and get `!share`. People can add targets as files. See
+[`services/share/SHARE.md`](services/share/SHARE.md).
+
 ### Notifications, tray icons and so on
 
 What programs tell the desktop are ordinary objects that others observe: `notification`,
 `task` (whatever takes long, with how far it is), `tray-item`, `menu`, `media-player` and `appearance`, which says whether everything should be
 dark. `byo-panel` shows them, and the menu bar of the active window (a `menu` with `window`).
+The menus Edit and Window are the same everywhere. What has the focus says in `app-actions` what can be done, and apps only add
+what is special, with `standard`.
 `byo-popups` draws all menus. `byo-commands` finds what is in them, and what apps have in
 `commands` objects, with ⇧⌘P (see [`apps/commands/COMMANDS.md`](apps/commands/COMMANDS.md)). `byo-menus` has menu bars for apps without one, from files that
 anyone can write (see [`services/menus/MENUS.md`](services/menus/MENUS.md)). `byo-dbus` makes the same objects for programs that use D-Bus. See
@@ -787,6 +795,11 @@ them is `byo-agenda`. It also has reminders, in `reminder-list` objects, and ans
 `byo-contacts` reads and writes folders of vCard files, and answers `?contacts`, `?complete` and `?birthdays`. Only programs with
 the profile `contacts` or `people` may ask. The app is `byo-address-book`. See
 [`services/contacts/CONTACTS.md`](services/contacts/CONTACTS.md).
+
+### Mail
+
+`byo-mail` gets, keeps and sends mail with IMAP and SMTP, also offline, and answers only programs with the profile `mail`. The
+app is `byo-mailbox`, which shows HTML in an `untrusted` `web-view`. See [`services/mail/MAIL.md`](services/mail/MAIL.md).
 
 ### Small apps
 

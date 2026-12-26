@@ -10,4 +10,5 @@ Categories=Office;Utility;
 MimeType=text/markdown;
 StartupWMClass=org.byo.Notes
 X-BYO-Protocol=true
+X-BYO-Share=text/plain;text/uri-list;text/markdown;
 OnlyShowIn=BYO;

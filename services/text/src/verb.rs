@@ -86,6 +86,24 @@ pub const NAMES: [&str; 17] = [
     "mark",
 ];
 
+/// What the standard Edit menu calls those that are in it
+pub const STANDARD: [(&str, Verb); 8] = [
+    ("undo", Verb::Undo),
+    ("redo", Verb::Redo),
+    ("cut", Verb::Cut),
+    ("copy", Verb::Copy),
+    ("paste", Verb::Paste),
+    ("paste-plain", Verb::PastePlain),
+    (
+        "delete",
+        Verb::Delete {
+            by: Step::Character,
+            forwards: true,
+        },
+    ),
+    ("select-all", Verb::Select(Step::All)),
+];
+
 /// The names of steps
 const STEPS: [(&str, Step); 8] = [
     ("character", Step::Character),

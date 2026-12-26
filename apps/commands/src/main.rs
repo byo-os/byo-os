@@ -129,8 +129,7 @@ impl Commands {
         if depth > 8 {
             return;
         }
-        let items = menu.children.iter().filter_map(|c| self.tree.get(c));
-        for item in items.filter(|i| i.kind.as_type() == Some("menu-item")) {
+        for item in bar::items(&self.tree, menu) {
             let label = text(item, "label");
             if text(item, "type") == "separator" || is(item, "disabled") || label.is_empty() {
                 continue;
@@ -451,5 +450,39 @@ mod tests {
         assert!(send("!keydown 1 screen key=Enter").contains("!activate 2 c:lock"));
         let out = send("!change 0 shortcut value=F1");
         assert!(out.contains("+shortcut key keys=F1"), "{out}");
+    }
+
+    #[test]
+    fn finds_what_is_in_standard_menus() {
+        let (out, take) = test_out();
+        let mut commands = Commands::new(out);
+        let mut send = |text: &str| {
+            commands.update(parse(text).unwrap());
+            commands.draw();
+            take()
+        };
+        send(
+            "+window-info w:i window=a:w active
+            +menu a:bar window=w {
+                +menu-item a:edit label=Edit standard=edit {
+                    +menu-item a:copy label='Copy it' standard=copy
+                    +menu-item a:mix label='Mix colors'
+                }
+            }
+            +menu menus:edit window=a:w standard=edit label=Edit {
+                +menu-item menus:edit-copy label='Copy it'
+                +menu-item menus:edit-cut label=Cut disabled
+                +menu-item menus:edit-more type=items from=a:edit
+            }",
+        );
+        let out = send("!activate 0 key seat=c:s");
+        assert_eq!(out.matches("Copy it").count(), 1, "{out}");
+        assert!(out.contains("Mix colors") && !out.contains("Cut"), "{out}");
+        send("!input 0 query value=copy");
+        let out = send("!keydown 0 screen key=Enter seat=c:s");
+        assert!(
+            out.contains("!activate 0 menus:edit-copy seat=c:s"),
+            "{out}"
+        );
     }
 }

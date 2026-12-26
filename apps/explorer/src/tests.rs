@@ -29,8 +29,8 @@ fn windows() {
     let (out, _) = send(&mut explorer, "!keydown 0 body1 key=n mod-ctrl");
     assert!(out.contains("+file-browser files2 path=\"/\""), "{out}");
     assert!(out.contains("+menu bar2 window=w2"), "{out}");
-    let (out, _) = send(&mut explorer, "!activate 0 do2-copy seat=c:s");
-    assert!(out.contains(".do files2 name=copy seat=c:s"), "{out}");
+    let (out, _) = send(&mut explorer, "!activate 0 do2-copy-path seat=c:s");
+    assert!(out.contains(".do files2 name=copy-path seat=c:s"), "{out}");
     let (out, _) = send(&mut explorer, "!activate 1 do2-up");
     assert!(out.contains(".up files2"), "{out}");
     let (out, _) = send(&mut explorer, "!query 0 go2 text=\"/us\"");
@@ -114,8 +114,8 @@ fn new_and_closed_tabs() {
         "{out}"
     );
     // The menu is about the one that is shown.
-    let out = send(&mut explorer, "!activate 1 do1-copy");
-    assert!(out.contains(".do files2 name=copy"), "{out}");
+    let out = send(&mut explorer, "!activate 1 do1-copy-path");
+    assert!(out.contains(".do files2 name=copy-path"), "{out}");
     let out = send(&mut explorer, "!navigate 0 files1 path=\"/etc\"");
     assert!(out.contains("@tab tab1-1 label=etc"), "{out}");
     assert!(out.contains("@app-window w1 title=bin"), "{out}");
@@ -129,11 +129,11 @@ fn new_and_closed_tabs() {
     assert!(out.contains("+tab tab1-3 label=usr"), "{out}");
     assert_eq!(tabs(&explorer), [[1, 3, 2]]);
     send(&mut explorer, "!keydown 0 body1 key=Tab mod-ctrl");
-    let out = send(&mut explorer, "!activate 2 do1-next");
+    let out = send(&mut explorer, "!select 1 tab1-2");
     assert!(out.contains("active=tab1-2"), "{out}");
-    let out = send(&mut explorer, "!activate 3 do1-next");
-    assert!(out.contains("active=tab1-1"), "after the last: {out}");
-    send(&mut explorer, "!activate 4 do1-next");
+    let out = send(&mut explorer, "!select 2 tab1-1");
+    assert!(out.contains("active=tab1-1"), "{out}");
+    send(&mut explorer, "!select 3 tab1-3");
 
     let shown = "!options 0 files3 view=list sort=size descending=true info=false";
     send(&mut explorer, shown);
@@ -181,7 +181,7 @@ fn tabs_in_other_windows() {
     assert!(out.contains("window=w2"), "{out}");
     assert_eq!(tabs(&explorer), [vec![1, 2], vec![3]]);
     // The only one stays where it is.
-    let out = send(&mut explorer, "!activate 0 do2-detach");
+    let out = send(&mut explorer, "!detach 1 tab2-3");
     assert!(!out.contains("+app-window"), "{out}");
 
     let out = send(&mut explorer, "!attach 0 tabs2 tab=tab1-1 index=0");
@@ -190,9 +190,11 @@ fn tabs_in_other_windows() {
         "{out}"
     );
     assert_eq!(tabs(&explorer), [vec![2], vec![1, 3]]);
-    let out = send(&mut explorer, "!activate 1 do1-merge");
+    let out = send(
+        &mut explorer,
+        "!attach 1 tabs1 tab=tab2-1 !attach 2 tabs1 tab=tab2-3",
+    );
     assert!(out.contains("-app-window w2"), "{out}");
-    assert!(out.contains("active=tab1-2"), "{out}");
     assert_eq!(tabs(&explorer), [[2, 1, 3]]);
     assert!(explorer.closed.is_empty(), "nothing was closed");
 }

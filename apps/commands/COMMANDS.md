@@ -2,7 +2,8 @@
 
 ⇧⌘P (Meta+Shift+P) opens a field that finds everything that the active app can do, whatever kind
 of app it is: all that is in its menu bar is there without the app doing anything, also for GTK and
-Qt apps, and for those that only have menus from [`byo-menus`](../../services/menus/MENUS.md). What
+Qt apps, and for those that only have menus from [`byo-menus`](../../services/menus/MENUS.md). The standard
+menus Edit and Window are there, too, and Copy is about what had the focus before the field opened. What
 was used last comes first. `byo-settings write commands shortcut "F1"` is for other keys.
 
 Apps can add what isn't in a menu, such as places to go to:

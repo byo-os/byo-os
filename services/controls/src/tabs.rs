@@ -139,6 +139,8 @@ pub struct Tabs {
     places: HashMap<String, String>,
     /// By the start of the IDs of their parts
     prefixes: HashMap<String, String>,
+    /// What is in the `app-actions` of each view
+    told: HashMap<String, (String, Vec<Prop>)>,
 }
 
 fn class(class: impl Into<String>) -> Prop {
@@ -173,6 +175,11 @@ fn local(id: &str) -> &str {
 
 fn client(id: &str) -> &str {
     id.split_once(':').map_or("", |i| i.0)
+}
+
+/// Whether the tabs of another view can come to this one
+fn is_beside(id: &str, other_id: &str, other: &View) -> bool {
+    id != other_id && client(id) == client(other_id) && other.is("detachable")
 }
 
 /// In a sequence of its own, so that the next key already goes there
@@ -926,6 +933,116 @@ impl Tabs {
         })
     }
 
+    /// Say what the standard menu Window can do with each view, see `DESKTOP.md`.
+    pub fn tell_actions(&mut self, out: Out) -> io::Result<()> {
+        let mut all = HashMap::new();
+        for (id, view) in &self.views {
+            let has_several = view.tabs.len() > 1;
+            let can_leave = view.is("detachable");
+            let mut others = self.views.iter();
+            let has_others =
+                others.any(|(o, other)| is_beside(id, o, other) && !other.tabs.is_empty());
+            // Each with whether there is such a thing here, and whether it can be done now
+            let actions = [
+                ("previous-tab", true, has_several),
+                ("next-tab", true, has_several),
+                ("all-tabs", true, view.size.0 > 0.0 && view.size.1 > 0.0),
+                ("detach-tab", can_leave, has_several),
+                ("merge-windows", can_leave, has_others),
+            ];
+            let list = |can: bool| {
+                let some = actions
+                    .iter()
+                    .filter(|(_, is_there, c)| *is_there && *c == can);
+                some.map(|(name, ..)| *name).collect::<Vec<_>>().join(" ")
+            };
+            let mut props = vec![Prop::val("for", id.clone())];
+            for (name, value) in [("names", list(true)), ("disabled", list(false))] {
+                if !value.is_empty() {
+                    props.push(Prop::val(name, value));
+                }
+            }
+            match view.get("window") {
+                "" => {}
+                window if window.contains(':') => {
+                    props.push(Prop::val("window", window.to_owned()))
+                }
+                window => props.push(Prop::val("window", format!("{}:{window}", client(id)))),
+            }
+            all.insert(id.clone(), (view.part("actions"), props));
+        }
+        if all == self.told {
+            return Ok(());
+        }
+        let told = std::mem::replace(&mut self.told, all);
+        frame(out, |em| {
+            for (id, (actions, _)) in &told {
+                if !self.told.contains_key(id) {
+                    em.destroy("app-actions", actions)?;
+                }
+            }
+            let new = self
+                .told
+                .iter()
+                .filter(|(id, new)| told.get(*id) != Some(*new));
+            for (_, (actions, props)) in new {
+                em.upsert("app-actions", actions, props)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// Something was chosen in the menu Window. Returns whether it is known.
+    fn choose_action(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        name: &str,
+        seat: Option<Prop>,
+    ) -> io::Result<bool> {
+        match name {
+            "previous-tab" => self.act(out, daemon, id, Act::Step(-1), seat),
+            "next-tab" => self.act(out, daemon, id, Act::Step(1), seat),
+            "all-tabs" => self.act(out, daemon, id, Act::Overview, seat),
+            "detach-tab" => {
+                let view = self.views.get(id).filter(|v| v.is("detachable"));
+                let Some(tab) = view.and_then(|v| v.tab(v.active())) else {
+                    return Ok(false);
+                };
+                let seq = daemon.next_seq("detach");
+                frame(out, |em| em.event("detach", seq, &tab.id, seat.as_slice()))?;
+                Ok(true)
+            }
+            // The app moves each of them, as if it had been dropped here.
+            "merge-windows" => {
+                let Some(view) = self.views.get(id).filter(|v| v.is("detachable")) else {
+                    return Ok(false);
+                };
+                let others = self
+                    .views
+                    .iter()
+                    .filter(|(o, other)| is_beside(id, o, other));
+                let mut others: Vec<_> = others.collect();
+                others.sort_by_key(|(id, _)| *id);
+                let tabs = others.iter().flat_map(|(_, other)| other.list());
+                frame(out, |em| {
+                    for (tab, index) in tabs.zip(view.tabs.len()..) {
+                        let mut props = vec![
+                            Prop::val("tab", tab.name.clone()),
+                            Prop::val("index", index.to_string()),
+                        ];
+                        props.extend(seat.clone());
+                        em.event("attach", daemon.next_seq("attach"), id, &props)?;
+                    }
+                    Ok(())
+                })?;
+                Ok(true)
+            }
+            _ => Ok(false),
+        }
+    }
+
     /// `.step tabs by=-1`, `.step tabs to=t3` and `.overview tabs`, such as from the menu of an app
     pub fn message(
         &mut self,
@@ -1386,6 +1503,11 @@ impl Tabs {
         props: &[Prop],
     ) -> io::Result<Answer> {
         let seat = seat_of(props);
+        if kind == "activate-action" {
+            let name = get(props, "name").unwrap_or_default();
+            let is_known = self.choose_action(out, daemon, id, name, seat)?;
+            return Ok(is_known.into());
+        }
         let Some(view) = self.views.get_mut(id) else {
             return Ok(false.into());
         };

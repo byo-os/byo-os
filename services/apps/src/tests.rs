@@ -238,7 +238,9 @@ impl Test {
         let all = [
             (
                 "org.a.Own",
-                format!("Exec=own %F\nX-BYO-Protocol=true\n{actions}"),
+                format!(
+                    "Exec=own %F\nX-BYO-Protocol=true\nX-BYO-Share=image/*;text/plain\n{actions}"
+                ),
             ),
             ("org.a.Other", format!("Exec=other %F\n{actions}")),
             ("org.a.Bus", "Exec=bus %U\nDBusActivatable=true".to_owned()),
@@ -326,6 +328,40 @@ fn our_apps_run_only_once() {
     let out = t.send("-app app-own:main -process orchestrator:app-own !ack action 2 handled=false");
     has(&out, "command=\"x about\"");
     has(&out, "@application org_a_Own ~running");
+}
+
+#[test]
+fn sharing_with_apps() {
+    let mut t = Test::new();
+    assert_eq!(
+        t.apps.shown["org_a_Own"].app.shares,
+        ["image/*", "text/plain"]
+    );
+    // It doesn't run yet, so it gets that once it is there.
+    let out = t.send("?share 0 org_a_Own text=Hi to=a@b.org seat=c:s other=x");
+    has(&out, "?start 0");
+    has(&out, "command=own");
+    has_no(&out, ".share 0");
+    let out = t.send("+process orchestrator:app-own .start 0 process=orchestrator:app-own");
+    has_no(&out, "!share");
+    let out = t.send("+app app-own:main app-id=org.a.Own");
+    has(&out, "!share 0 app-own:main text=Hi to=a@b.org seat=c:s");
+    has(&t.send("!ack share 0 handled=true"), ".share 0 process=");
+    let out = t.send("?share 1 org_a_Own paths=\"/a.png\n/b.png\" title=Two");
+    has(&out, "paths=\"/a.png\\n/b.png\" title=Two");
+    has(
+        &t.send("!ack share 1 handled=false"),
+        ".share 1 error=unhandled",
+    );
+    has(&t.send("?share 2 org_a_Own"), "error=invalid");
+    has(&t.send("?share 3 org_a_Other text=x"), "error=invalid");
+    // Nobody else gets there with something that any app may ask.
+    has_no(&t.send("?launch 4 org_a_Own text=x"), "!share");
+    // It isn't started again for that if it ends or never takes events.
+    t.send("?share 5 org_a_Own text=x");
+    let out = t.send("-app app-own:main -process orchestrator:app-own !ack share 2 handled=false");
+    has(&out, ".share 5 error=unhandled");
+    has_no(&out, "?start");
 }
 
 #[test]

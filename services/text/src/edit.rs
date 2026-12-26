@@ -771,6 +771,16 @@ impl Editor {
         self.revert_group(seat, Kind::Undo);
     }
 
+    /// Whether there is something that the seat has done, and something that it has undone. Others
+    /// may still have changed the same text since.
+    pub fn history(&self, seat: &str) -> (bool, bool) {
+        let has = |kind| {
+            let mut edits = self.history.iter();
+            edits.any(|e| e.kind == kind && !e.reverted && e.seat == seat)
+        };
+        (has(Kind::Do), has(Kind::Undo))
+    }
+
     fn last_group(&self, seat: &str, kind: Kind) -> Option<u64> {
         let mut edits = self.history.iter().rev();
         let last = edits.find(|e| e.seat == seat && e.kind == kind && !e.reverted);

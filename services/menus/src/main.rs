@@ -5,6 +5,7 @@
 
 mod define;
 mod keys;
+mod standard;
 
 use std::collections::HashMap;
 use std::io;
@@ -14,20 +15,27 @@ use std::time::{Duration, Instant};
 
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Command, Prop};
+use byo_kit::bar::whole;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
 use define::{Bars, Item};
 use keys::Keys;
+use standard::Standard;
 
-const OBSERVED: [&str; 6] = [
+const OBSERVED: [&str; 10] = [
     "key-bindings",
     "console",
     "window-info",
     "application",
     "action",
     "app-actions",
+    // What apps have in Edit and Window themselves
+    "menu",
+    "menu-item",
+    "space",
+    "characters",
 ];
 
 /// The app that knows what others are made of, and has a window about each
@@ -48,6 +56,12 @@ enum Does {
     Press(Keys),
     /// The object that has the action, and what it is called
     Action(String, String),
+    /// The same with what each seat has the focus in, and the object that knows it
+    Focused(Vec<(String, String)>, String),
+    /// An item of the app itself
+    Item(String),
+    /// Open the small window with characters.
+    Characters(String),
     Command(String),
     /// An app with all that it has
     Quit(String),
@@ -90,7 +104,7 @@ struct Menus {
 
 /// Parts of the screen that a window can fill, with what they are called and their keys. See
 /// `WINDOWS.md`. There is a line for each empty one.
-const TILES: [(&str, &str, &str); 17] = [
+const TILES: [(&str, &str, &str); 15] = [
     ("left", "Left half", "Control+Alt+Left"),
     ("right", "Right half", "Control+Alt+Right"),
     ("top", "Top half", ""),
@@ -106,8 +120,6 @@ const TILES: [(&str, &str, &str); 17] = [
     ("right-third", "Right third", "Control+Alt+G"),
     ("left-two-thirds", "Left two thirds", "Control+Alt+E"),
     ("right-two-thirds", "Right two thirds", "Control+Alt+T"),
-    ("", "", ""),
-    ("center", "Center", "Control+Alt+C"),
 ];
 
 /// The name of one of our apps, such as `TaskManager`, as people write it
@@ -271,9 +283,33 @@ impl Menus {
                 };
                 let mut props = vec![val("name", name)];
                 props.extend(target.map(|t| val("target", t)));
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
                 let seq = self.seq();
                 self.out
                     .batch(|em| em.event("activate-action", seq, &actions, &props));
+            }
+            Does::Focused(focused, name) => {
+                // What someone has copied isn't for the field of someone else.
+                let mut focused = focused.iter();
+                let Some((seat, actions)) = focused.find(|(s, _)| seat.is_empty() || s == seat)
+                else {
+                    return;
+                };
+                let props = [val("name", name), val("seat", &**seat)];
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.event("activate-action", seq, actions, &props));
+            }
+            Does::Item(item) => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                let seq = self.seq();
+                self.out
+                    .batch(|em| em.event("activate", seq, &item, seat.as_slice()));
+            }
+            Does::Characters(characters) => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.out
+                    .batch(|em| em.message("pick", &characters, seat.as_slice()));
             }
             Does::Command(command) => {
                 let command = format!("sh -c '{}'", command.replace('\'', "'\\''"));
@@ -387,20 +423,25 @@ impl Menus {
 
     fn menus(&self, does: &mut HashMap<String, Does>) -> Option<Vec<(&'static str, Vec<u8>)>> {
         let windows = self.tree.objects_of_type("window-info");
-        let window = *windows.iter().find(|w| is(w, "active"))?;
+        let active = *windows.iter().find(|w| is(w, "active"))?;
         // A dialog has those of the window that it is about.
         let parent = windows
             .iter()
-            .find(|w| text(w, "window") == text(window, "parent"));
+            .find(|w| text(w, "window") == text(active, "parent"));
         let window = parent
             .filter(|p| is(p, "window"))
             .copied()
-            .unwrap_or(window);
+            .unwrap_or(active);
+        let standard = Standard::new(&self.tree, active, window);
         let app_id = text(window, "app-id");
         let target = text(window, "window");
         let same = |o: &&Object| !app_id.is_empty() && text(o, "app-id") == app_id;
-        let actions = self.tree.objects_of_type("app-actions");
-        let of_window = actions.iter().find(|a| text(a, "window") == target);
+        let mut actions = self.tree.objects_of_type("app-actions");
+        // Those are about something in a window.
+        actions.retain(|a| !is(a, "for"));
+        let of_window = actions
+            .iter()
+            .find(|a| whole(text(a, "window"), a) == target);
         let of_app = || actions.iter().find(|a| !is(a, "window") && same(a));
         let actions = of_window.or_else(of_app).copied();
         let app = byo_kit::apps::find(self.tree.objects_of_type("application"), window);
@@ -516,36 +557,45 @@ impl Menus {
                 making.defined(page, "bar", &bar.menu);
             });
         }
+        let is_native = app.is_some_and(|a| is(a, "native"));
+        // It is in the tree, too, once everyone has got it.
+        let is_ours = |b: &&define::Bar| b.menu.iter().any(|i| i.label == "Edit");
+        let has_other = bar.filter(is_ours).is_some_and(|b| b.replace);
+        if standard.has_edit(is_native) && !has_other {
+            let characters = self.tree.objects_of_type("characters");
+            let props = [val("standard", "edit"), val("label", "Edit")];
+            menu("edit", &props, &mut |page| {
+                making.edit(page, &standard, characters.first().copied());
+            });
+        }
+        let spaces = self.tree.objects_of_type("space");
+        let listed = siblings.iter().filter(|w| !is(w, "unlisted")).copied();
+        let mut listed: Vec<&Object> = listed.collect();
+        if listed.is_empty() {
+            listed.push(window);
+        }
         let props = [val("standard", "window"), val("label", "Window")];
         menu("window", &props, &mut |page| {
-            let is_full = text(window, "mode") == "fullscreen";
-            let is_max = text(window, "mode") == "maximized";
-            let full = if is_full {
-                "unfullscreen"
-            } else {
-                "fullscreen"
-            };
+            let mode = text(window, "mode");
+            let (is_full, is_max) = (mode == "fullscreen", mode == "maximized");
             let on = |is_on: bool| -> Vec<Prop> {
                 let mut props = vec![val("type", "checkbox")];
                 props.extend(is_on.then(|| flag("checked")));
                 props
             };
-            making.item(
-                page,
-                "window-min",
-                "Minimize",
-                &keys("Super+M"),
-                tell("minimize"),
-            );
-            let max = tell("toggle-maximize");
-            making.item(page, "window-max", "Maximized", &on(is_max), max);
-            making.item(page, "window-full", "Full screen", &on(is_full), tell(full));
-            page.put(
-                "menu-item",
-                "window-tile",
-                &[val("label", "Move and resize")],
-            );
-            page.patch_with("menu-item", "window-tile", |page| {
+            let shows = |keys| [val("shortcut", keys)];
+            let minimize = tell("minimize");
+            making.item(page, "window-min", "Minimize", &keys("Super+M"), minimize);
+            let zoom = tell("toggle-maximize");
+            making.item(page, "window-max", "Zoom", &on(is_max), zoom);
+            let fill = tell("maximize").filter(|_| !is_max);
+            let shortcut = shows("Control+Alt+Enter");
+            making.item(page, "window-fill", "Fill", &shortcut, fill);
+            let center = tell("tile to=center");
+            let shortcut = shows("Control+Alt+C");
+            making.item(page, "window-center", "Center", &shortcut, center);
+            let label = [val("label", "Move and resize")];
+            page.put_with("menu-item", "window-tile", &label, |page| {
                 for (i, (to, label, keys)) in TILES.iter().enumerate() {
                     if to.is_empty() {
                         Making::line(page, &format!("window-tile-line{i}"));
@@ -553,23 +603,28 @@ impl Menus {
                     }
                     let mut props = Vec::new();
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    props.extend((text(window, "mode") == *to).then(|| flag("checked")));
+                    props.extend((mode == *to).then(|| flag("checked")));
                     let does = tell(&format!("tile to={to}"));
                     making.item(page, &format!("window-tile-{to}"), label, &props, does);
                 }
+                Making::line(page, "window-restore-line");
+                let restore = tell("unmaximize").filter(|_| !matches!(mode, "" | "floating"));
+                let shortcut = shows("Control+Alt+Backspace");
+                making.item(page, "window-restore", "Restore", &shortcut, restore);
             });
+            let mut props = on(is_full);
+            props.extend(keys("Control+Super+F"));
+            let full = tell(if is_full {
+                "unfullscreen"
+            } else {
+                "fullscreen"
+            });
+            making.item(page, "window-full", "Full screen", &props, full);
+            making.spaces(page, &spaces);
             making.item(page, "window-close", "Close", &[], tell("close"));
-            if siblings.len() > 1 {
-                Making::line(page, "window-line");
-                for (i, other) in siblings.iter().enumerate() {
-                    let mut props = vec![val("type", "radio")];
-                    props.extend((other.id == window.id).then(|| flag("checked")));
-                    let to = vec![text(other, "window").to_owned()];
-                    let does = Does::Window(to, "activate".into());
-                    let id = format!("window-to-{i}");
-                    making.item(page, &id, text(other, "title"), &props, Some(does));
-                }
-            }
+            making.tabs(page, &standard);
+            making.rest_of_window(page, &standard);
+            making.windows(page, &listed, &spaces);
         });
         Some(menus)
     }

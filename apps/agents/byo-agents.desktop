@@ -10,6 +10,7 @@ Exec=byo-agents %F
 Categories=Development;
 StartupWMClass=org.byo.Agents
 X-BYO-Protocol=true
+X-BYO-Share=text/plain;text/uri-list;*/*;
 OnlyShowIn=BYO;
 Actions=new;
 

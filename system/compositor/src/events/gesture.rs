@@ -113,6 +113,7 @@ enum Step {
     Move(f64, f64, Vec2),
     End,
     Cancel,
+    #[cfg_attr(not(target_os = "macos"), expect(dead_code))]
     DoubleTap,
     /// This finger isn't a pointer of its own any more.
     Take(u64),

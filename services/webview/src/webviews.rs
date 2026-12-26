@@ -870,8 +870,13 @@ impl WebViews {
         let has_menu = self.views[&n].about.is_some();
         self.release_navigations(n);
         self.leave(n);
-        let has_dialog = self.views.remove(&n).is_some_and(|v| v.has_dialog);
+        let view = self.views.remove(&n);
+        let has_focus = view.as_ref().is_some_and(|v| v.seat.is_some());
+        let has_dialog = view.is_some_and(|v| v.has_dialog);
         self.page(|page| {
+            if has_focus {
+                page.remove("app-actions", &format!("edit-{n}"));
+            }
             page.remove("state", &format!("at-{n}"));
             if has_menu {
                 page.remove("popup", &format!("context-{n}"));
@@ -2057,6 +2062,20 @@ impl WebViews {
         true
     }
 
+    /// Something was chosen in the standard Edit menu. Returns whether that is known.
+    fn edit(&mut self, n: u64, name: &str) -> bool {
+        let Some(view) = self.views.get(&n).filter(|v| v.can_do(name)) else {
+            return false;
+        };
+        let id = view.id.clone();
+        match name {
+            "select-all" => self.message("select", &id, &[]),
+            "paste-plain" => self.message("paste", &id, &[flag("plain")]),
+            name => self.message(name, &id, &[]),
+        }
+        true
+    }
+
     // Around pages
 
     fn notify(&mut self, at: usize, value: &Value) {
@@ -2193,8 +2212,19 @@ impl WebViews {
             }
             "focus" | "blur" => {
                 let has_focus = kind == "focus";
+                let had_focus = view.seat.is_some();
+                let actions = has_focus.then(|| view.actions(&seat, has(props, "over")));
                 view.seat = has_focus.then_some(seat);
                 let page = view.view;
+                match actions {
+                    Some(actions) => {
+                        self.page(|page| page.put("app-actions", &format!("edit-{n}"), &actions));
+                    }
+                    None if had_focus => {
+                        self.page(|page| page.remove("app-actions", &format!("edit-{n}")));
+                    }
+                    None => {}
+                }
                 if !has_focus {
                     self.replaced.clear();
                 }
@@ -2331,6 +2361,7 @@ impl WebViews {
         };
         let is_known = match (name, kind) {
             ("page", _) => return self.page_event(n, kind, props),
+            ("edit", "activate-action") => self.edit(n, get(props, "name").unwrap_or_default()),
             ("root", "resize") => {
                 let side = |name| number(props, name).unwrap_or(0.0);
                 let space = (side("width"), side("height"));

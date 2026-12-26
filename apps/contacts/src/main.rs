@@ -130,6 +130,8 @@ enum Asked {
     Group(String, bool),
     /// The vCard for what is dragged or copied
     Export(String),
+    /// The vCard to share, what to call it, and who does
+    Share(String, String),
     Merged,
     /// Another name for a group: the old one and the new one
     Renamed(String, String),
@@ -158,6 +160,8 @@ struct Contacts {
     width: f64,
     /// The service, once it is there, and the version of what it knows
     service: Option<(String, String)>,
+    /// Files to import, until it is there
+    arrived: Vec<PathBuf>,
     /// Counts versions, for pictures
     version: u64,
     opener: Option<String>,
@@ -241,6 +245,7 @@ impl Contacts {
             is_full: false,
             width: 0.0,
             service: None,
+            arrived: Vec::new(),
             version: 0,
             opener: None,
             tree: ObjectTree::new(),
@@ -555,6 +560,10 @@ impl Contacts {
             self.version += 1;
             self.load();
             self.recover();
+            if self.service.is_some() {
+                let arrived = std::mem::take(&mut self.arrived);
+                self.import(&arrived);
+            }
         }
         self.draw();
     }
@@ -602,6 +611,7 @@ impl Contacts {
             Asked::Saved(..) => self.recover(),
             Asked::Group(group, is_in) => self.set_group(&Card::read(props), &group, is_in),
             Asked::Export(id) => return self.exported(&id, get(props, "text")),
+            Asked::Share(title, seat) => self.share_card(&title, get(props, "text"), &seat),
             Asked::Dropped(drag) => return self.take_dropped(&drag, props),
             _ => {}
         }
@@ -1107,6 +1117,32 @@ impl Contacts {
         true
     }
 
+    /// Ask for the cards of those that are chosen, to share them.
+    fn share(&mut self, seat: &str) {
+        let title = match &self.chosen[..] {
+            [] => return,
+            [id] => self.person(id).map_or("", Person::title).to_owned(),
+            all => format!("{} contacts", all.len()),
+        };
+        let ids = [val("ids", self.chosen.join("\n"))];
+        self.ask("export", &ids, Asked::Share(title, seat.to_owned()));
+    }
+
+    fn share_card(&self, title: &str, card: Option<&str>, seat: &str) {
+        let Some(card) = card.filter(|_| self.is_open) else {
+            return;
+        };
+        let mut props = vec![
+            val("parent", "w"),
+            val("title", title),
+            val("name", format!("{}.vcf", title.replace('/', "-"))),
+            val("type", VCARD),
+            val("text", card),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
+    }
+
     fn set_copied(&mut self, new: Given, seat: &str) {
         let mut props = vec![val("types", new.kind)];
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
@@ -1276,6 +1312,10 @@ impl Contacts {
     }
 
     fn import(&mut self, paths: &[PathBuf]) {
+        if self.service.is_none() {
+            // It may only just have started, as we have.
+            return self.arrived.extend_from_slice(paths);
+        }
         let book = match &self.place {
             Place::Book(book) => Some(val("book", &**book)),
             _ => None,
@@ -1357,6 +1397,7 @@ impl Contacts {
                 ];
                 self.page(|page| page.put("file-dialog", "export", &props));
             }
+            "share" => self.share(seat),
             "close" => self.close(),
             "undo" | "redo" => {
                 self.ask(name, &[], Asked::Other);
@@ -1450,7 +1491,7 @@ impl Contacts {
         };
         match (id, kind) {
             ("main", "activate") => self.show(),
-            ("main", "open") => {
+            ("main", "open" | "share") => {
                 self.show();
                 self.import(&paths());
                 if let Some(id) = get(props, "url").and_then(id_of) {
@@ -1459,6 +1500,7 @@ impl Contacts {
             }
             ("main", "quit") => self.close(),
             ("sort", "change") => self.set_sort(value),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("w", "close") => self.close(),
             ("w", "configure") => {

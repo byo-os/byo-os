@@ -87,6 +87,9 @@ impl Handler for StdinHandler {
                 tracing::warn!("dispatch error: {e}");
             }
         }
+        if let Err(e) = self.tabs.tell_actions(&mut self.stdout) {
+            tracing::warn!("can't write: {e}");
+        }
     }
 }
 
@@ -176,7 +179,7 @@ impl StdinHandler {
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
                 {
-                    self.handle_destroy(&id);
+                    self.handle_destroy(&id)?;
                 }
             }
             _ => {}
@@ -1447,17 +1450,18 @@ impl StdinHandler {
         em.frame(|em| em.message(kind.as_str(), &viewport_id, props))
     }
 
-    fn handle_destroy(&mut self, id: &str) {
+    fn handle_destroy(&mut self, id: &str) -> io::Result<()> {
         // The orchestrator sends `-type {qualified_id}` for the control as well as
         // the objects of its expansion. Only the former matters: parts also go
         // away when a control is expanded differently.
-        if self.lists.destroy(id) {
-            return;
+        if self.lists.destroy(&mut self.stdout, id)? {
+            return Ok(());
         }
         if self.daemon.get(id).is_some() {
             debug!("destroy control {id}");
             self.daemon.remove(id);
         }
+        Ok(())
     }
 }
 
@@ -2369,6 +2373,62 @@ mod tests {
         out_of(&mut t);
         let out = t.send("!dragend 2 app_-v-tv-drag");
         assert!(!out.contains("!detach"), "{out}");
+    }
+
+    #[test]
+    fn standard_menus_know_about_tabs() {
+        let mut t = Test::new();
+        let out = t.send(&TABS.replace("detachable", "detachable window=w"));
+        has(
+            &out,
+            "+app-actions app_-v-tv-actions for=app:v names=\"previous-tab next-tab detach-tab\" \
+             disabled=\"all-tabs merge-windows\" window=app:w",
+        );
+        let out = t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        has(&out, "disabled=merge-windows");
+        has_not(&t.send("!ping 0 _"), "app-actions");
+        let action = "app_-v-tv-actions seat=c:s name";
+        let out = t.send(&format!("!activate-action 0 {action}=previous-tab"));
+        has(&out, "!select 0 app:c seat=c:s");
+        has(&out, "!ack activate-action 0 handled=true");
+        let out = t.send(&format!("!activate-action 1 {action}=detach-tab"));
+        has(&out, "!detach 0 app:c seat=c:s");
+        let out = t.send(&format!("!activate-action 2 {action}=all-tabs"));
+        has(&out, "!overview 0 app:v open");
+
+        // Those of another app stay where they are.
+        t.send(
+            "?expand 4 app:w kind=tab-view detachable ?expand 5 app:d kind=tab in=app:w
+             ?expand 6 app:e kind=tab in=app:w
+             ?expand 7 other:w kind=tab-view detachable ?expand 8 other:d kind=tab in=other:w",
+        );
+        let out = t.send(&format!("!activate-action 3 {action}=merge-windows"));
+        has(&out, "!attach 0 app:v tab=d index=3 seat=c:s");
+        has(&out, "!attach 1 app:v tab=e index=4 seat=c:s");
+        has_not(&out, "!attach 2");
+        has(&t.send("-tab-view app:v"), "-app-actions app_-v-tv-actions");
+    }
+
+    #[test]
+    fn standard_menus_know_about_lists() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:l kind=list-view count=3 selection=multiple events=\"focus, blur\"");
+        let out = t.send("!focus 0 app_-l-root seat=c:s over");
+        has(
+            &out,
+            "+app-actions app_-l-actions for=app:l names=select-all seat=c:s over",
+        );
+        has(&out, "!focus 0 app:l seat=c:s over");
+        let out = t.send("!activate-action 0 app_-l-actions name=select-all seat=c:s");
+        has(&out, "!select 0 app:l selected=0-2 seat=c:s");
+        let out = t.send("!blur 0 app_-l-root seat=c:s");
+        has(&out, "-app-actions app_-l-actions");
+        has(&out, "!blur 0 app:l seat=c:s");
+        t.send("!focus 1 app_-l-root seat=c:s");
+        has(&t.send("-list-view app:l"), "-app-actions app_-l-actions");
+        // There is nothing to say about one with a single selection.
+        t.send("?expand 1 app:s kind=list-view count=3");
+        has_not(&t.send("!focus 2 app_-s-root seat=c:s"), "+app-actions");
     }
 
     #[test]

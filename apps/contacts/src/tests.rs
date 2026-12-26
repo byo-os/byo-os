@@ -404,3 +404,27 @@ fn groups_that_cannot_be_renamed() {
         "{out}"
     );
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new();
+    t.send("!select 0 people selected=1");
+    let out = t.send("!activate 0 menu-share seat=s:s");
+    assert!(out.contains("?export"), "{out}");
+    let seq =
+        t.0.asked
+            .iter()
+            .find(|(_, a)| matches!(a, Asked::Share(..)));
+    let seq = *seq.unwrap().0;
+    let out = t.send(&format!(".export {seq} text=\"BEGIN:VCARD\""));
+    let share = "+share share parent=w title=\"Ana Silva\" name=\"Ana Silva.vcf\" type=text/vcard";
+    assert!(out.contains(share), "{out}");
+    assert!(t.send("!close 0 share").contains("-share share"));
+
+    // The service may not be there yet if we were started for it.
+    let mut t = Test::closed();
+    let out = t.send("!share 0 main paths=\"/a/b.vcf\"");
+    assert!(!out.contains("?import"), "{out}");
+    let out = t.send("+contacts c:all version=1");
+    assert!(out.contains("?import") && out.contains("/a/b.vcf"), "{out}");
+}

@@ -86,6 +86,8 @@ struct Files {
     numbers: HashMap<u64, String>,
     next: u64,
     sequences: HashMap<&'static str, u64>,
+    /// The `app-actions` that there are
+    acting: HashMap<String, Vec<Prop>>,
     work: Work,
     /// The object that finds files, and what it was asked for
     finder: Option<String>,
@@ -146,6 +148,7 @@ impl Files {
             numbers: HashMap::new(),
             next: 0,
             sequences: HashMap::new(),
+            acting: HashMap::new(),
         }
     }
 
@@ -229,6 +232,7 @@ impl Files {
             view.ask(id, &questions, page);
             view.update_banner(page);
         });
+        self.tell_actions();
     }
 
     fn each_view(&mut self, mut f: impl FnMut(&str, &mut View, &mut Page)) {
@@ -474,6 +478,12 @@ impl Files {
         let local = id.split_once(':').map_or(id, |(_, local)| local);
         if local.starts_with("job") {
             self.task_event(kind, local);
+            return vec![val("handled", "true")];
+        }
+        if local.starts_with("share") {
+            if matches!(kind, "done" | "close") {
+                self.out.batch(|em| em.destroy("share", local));
+            }
             return vec![val("handled", "true")];
         }
         if local == OPEN_ARCHIVES {

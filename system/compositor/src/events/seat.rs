@@ -365,6 +365,12 @@ impl Run<'_> {
         if let Some(purpose) = view.and_then(|v| v.input_purpose.as_deref()) {
             props.push(Prop::val("purpose", purpose));
         }
+        // Something below it still has the focus.
+        let level = |s: &Seat| s.focus.iter().position(|f| f.target == target);
+        let level = self.seats.seats.get(seat).and_then(level);
+        if kind == EventKind::Focus && level.is_some_and(|l| l > 0) {
+            props.push(Prop::flag("over"));
+        }
         self.send_to_engine(EngineInput::Key(KeyEvent {
             kind,
             seat: seat.to_owned(),

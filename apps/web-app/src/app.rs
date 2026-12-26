@@ -4,7 +4,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::keys::is_shortcut;
-use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::out::{SharedOut, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use byo_webview::url::Url;
@@ -251,7 +251,6 @@ impl WebApp {
             return false;
         };
         let by = |by: &str| vec![val("by", by)];
-        let to = |to: &str| vec![flag(to)];
         let (message, props) = match name {
             "close" => {
                 self.close(n);
@@ -322,11 +321,7 @@ impl WebApp {
             "zoom-in" => ("zoom", by("in")),
             "zoom-out" => ("zoom", by("out")),
             "zoom-none" => ("zoom", by("none")),
-            "paste-plain" => ("paste", to("plain")),
-            "select-all" => ("select", by("all")),
-            "back" | "forward" | "reload" | "undo" | "redo" | "cut" | "copy" | "paste" | "mute" => {
-                (name, Vec::new())
-            }
+            "back" | "forward" | "reload" | "mute" => (name, Vec::new()),
             _ => return false,
         };
         self.tell(n, message, &props);

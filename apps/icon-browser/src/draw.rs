@@ -741,7 +741,7 @@ fn export(app: &App) -> Part {
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 draw_items(app, "menu", items, page);
             });
         })
@@ -760,6 +760,11 @@ fn draw_items(app: &App, start: &str, items: &[Item], page: &mut Page) {
         }
         let mut props = vec![val("label", *label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        let standard = match *name {
+            "copy-name" => "copy",
+            name => name,
+        };
+        props.extend(byo_kit::bar::standard("Edit", standard));
         flag_if(&mut props, "disabled", !app.can(name));
         if *name == "details" {
             props.push(val("type", "checkbox"));

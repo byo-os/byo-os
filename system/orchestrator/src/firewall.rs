@@ -527,6 +527,33 @@ mod tests {
     }
 
     #[test]
+    fn only_menus_paste_for_someone() {
+        let ours = include_str!("../config/system.toml");
+        let boot = include_str!("../../boot/system.toml");
+        let firewall = firewall("");
+        let app = firewall.access("app-x", &[], &Profiles::None).unwrap();
+        let chooses = |a: &Access| a.may("p", Action::Event, "menu-item", "activate", "menus");
+        let does = |a: &Access| a.may("p", Action::Event, "app-actions", "activate-action", "text");
+        assert!(!chooses(&app) && !does(&app));
+        // Tray icons and so on are as open as before.
+        assert!(app.may("p", Action::Event, "menu-item", "activate", "dbus"));
+        for config in [ours, boot] {
+            let config: toml::Table = toml::from_str(config).unwrap();
+            let access = |name: &str| {
+                let mut all = config["process"].as_array().unwrap().iter();
+                let process = all.find(|p| p["name"].as_str() == Some(name)).unwrap();
+                let rules = process["rules"].as_array().unwrap().iter();
+                let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
+                firewall.access(name, &rules, &Profiles::None).unwrap()
+            };
+            assert!(does(&access("menus")));
+            for name in ["popups", "commands"] {
+                assert!(chooses(&access(name)) && !does(&access(name)), "{name}");
+            }
+        }
+    }
+
+    #[test]
     fn the_last_rule_counts() {
         let firewall = firewall(
             "[sets]\nnotes = 'notes,journal'

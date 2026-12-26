@@ -17,6 +17,20 @@ use crate::platform::Pixels;
 use crate::url::Url;
 use crate::wire::Value;
 
+/// What the standard Edit menu can do with a page. The engine doesn't say what makes sense now.
+const EDITS: [&str; 7] = [
+    "undo",
+    "redo",
+    "cut",
+    "copy",
+    "paste",
+    "paste-plain",
+    "select-all",
+];
+
+/// The same for a document of someone else, where nothing can be typed
+const READS: [&str; 2] = ["copy", "select-all"];
+
 /// What the app says
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Settings {
@@ -161,6 +175,28 @@ pub struct View {
 }
 
 impl View {
+    fn edits(&self) -> &'static [&'static str] {
+        match self.settings.is_untrusted {
+            true => &READS,
+            false => &EDITS,
+        }
+    }
+
+    pub fn can_do(&self, name: &str) -> bool {
+        self.edits().contains(&name)
+    }
+
+    /// The props of the `app-actions` while a seat has the focus here, see `DESKTOP.md`
+    pub fn actions(&self, seat: &str, is_over: bool) -> Vec<Prop> {
+        let mut props = vec![
+            val("for", &*self.id),
+            val("names", self.edits().join(" ")),
+            val("seat", seat),
+        ];
+        props.extend(is_over.then(|| flag("over")));
+        props
+    }
+
     pub fn new(n: u64, id: String, settings: Settings) -> Self {
         let client = id.split(':').next().unwrap_or_default().to_owned();
         Self {

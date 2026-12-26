@@ -62,7 +62,8 @@ Apps with GTK say what they can do even if they have no menu bar. Others can use
 ```
 
 `checked` has `win.sort::name` for an action with several values, which are the `target` of
-`!activate-action`.
+`!activate-action`. Without `window` or `app-id`, but with `for`, such an object is about [what has the
+focus](../DESKTOP.md#edit-and-window).
 
 ## Passwords
 

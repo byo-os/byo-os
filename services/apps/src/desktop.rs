@@ -20,6 +20,8 @@ pub struct App {
     pub categories: String,
     /// The MIME types that it can open
     pub types: Vec<String>,
+    /// What people can share with it. See `SHARE.md`.
+    pub shares: Vec<String>,
     /// What its windows say as their `app-id`, if it isn't its ID
     pub window_class: String,
     pub actions: Vec<Action>,
@@ -161,6 +163,9 @@ impl App {
             })
         });
         let types = get(main, "MimeType");
+        // Only ours know the event for it.
+        let shares = Some(get(main, "X-BYO-Share")).filter(|_| is("X-BYO-Protocol"));
+        let shares = shares.unwrap_or_default();
         Some(Self {
             id: id.to_owned(),
             name: local(main, "Name"),
@@ -171,6 +176,7 @@ impl App {
             keywords: list(&local(main, "Keywords")).collect::<Vec<_>>().join(" "),
             categories: list(&get(main, "Categories")).collect::<Vec<_>>().join(" "),
             types: list(&types).map(str::to_owned).collect(),
+            shares: list(&shares).map(str::to_owned).collect(),
             window_class: get(main, "StartupWMClass"),
             actions: actions.collect(),
             is_hidden: is("NoDisplay"),

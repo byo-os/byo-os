@@ -28,15 +28,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
-            LINE,
-            ("cut", "Cut", "Ctrl+X"),
-            ("copy", "Copy", "Ctrl+C"),
-            ("paste", "Paste", "Ctrl+V"),
-            ("paste-plain", "Paste without styles", "Ctrl+Shift+V"),
-            ("select-all", "Select all", "Ctrl+A"),
-            LINE,
+            // What can be done with the text of a page is what `web-view` says, see `DESKTOP.md`.
             ("find", "Find…", "Ctrl+F"),
             ("find-next", "Find next", "Ctrl+G"),
             ("find-previous", "Find previous", "Ctrl+Shift+G"),
@@ -274,7 +266,7 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -293,6 +285,7 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
                         flag_if(&mut props, "checked", is_on);
                     }
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     flag_if(&mut props, "disabled", !is_possible(name));
                     page.put("menu-item", &format!("menu-{name}-{n}"), &props);
                 }

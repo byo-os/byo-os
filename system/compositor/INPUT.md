@@ -378,7 +378,7 @@ it goes on top of what had it, which doesn't lose it, and isn't told anything:
 - Focusing something else outside replaces the whole stack.
 
 Input methods are told of each with its own `focus` and `blur`, so they can also serve
-the search field.
+the search field. The `!focus` of what is on top has the flag `over`.
 
 The same is good for menus, dialogs and command palettes.
 

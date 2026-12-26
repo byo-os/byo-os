@@ -643,3 +643,20 @@ fn a_folder_that_is_not_there() {
     let out = t.send("!input 1 new-folder value=/surely/not");
     assert!(out.contains("-text sheet-error"), "{out}");
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new("");
+    // There is no session yet, so it waits for one.
+    t.send("!share 0 main text=\"Why does this fail?\" url=https://a.org");
+    assert!(t.app.chat().is_none() && matches!(t.app.sheet, Some(Sheet::New { .. })));
+    t.app.close_sheet();
+    t.app.start("fake".into(), t.folder.to_path_buf());
+    let text = "Why does this fail?\nhttps://a.org";
+    assert_eq!(t.app.chat().unwrap().draft, text);
+    let file = t.folder.join("log.bin");
+    std::fs::write(&file, "x").unwrap();
+    t.send(&format!("!share 1 main paths=\"{}\"", file.display()));
+    let chat = t.app.chat().unwrap();
+    assert_eq!((chat.draft.as_str(), chat.with.len()), (text, 1));
+}

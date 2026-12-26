@@ -36,6 +36,8 @@ pub struct Wish {
     pub action: Option<String>,
     /// Paths and URLs
     pub items: Vec<String>,
+    /// What someone shares with it, as in `!share`
+    pub share: Vec<Prop>,
     /// A new window, if there is one already
     pub is_new: bool,
     pub seat: Option<String>,
@@ -50,6 +52,7 @@ impl Wish {
             app,
             action: None,
             items: Vec::new(),
+            share: Vec::new(),
             is_new: false,
             seat: None,
         }
@@ -219,6 +222,7 @@ impl Apps {
             return self.tell_windows(&app.message, &wish);
         }
         let (is_native, has_bus) = (app.is_native, app.has_bus);
+        let can_share = !app.shares.is_empty();
         if let Some(action) = &wish.action
             && !app.actions.iter().any(|a| a.id == *action)
         {
@@ -231,6 +235,22 @@ impl Apps {
             wish.action = new.cloned();
         }
         let is_starting = self.is_asked_for(&wish.app) || self.is_starting(&wish.app, now);
+        if !wish.share.is_empty() {
+            if !can_share {
+                return Err("invalid".into());
+            }
+            match self.native(&wish.app) {
+                Some(object) => self.tell(&object, wish),
+                // It gets the event once it is there, as it can't be told on the command line.
+                None => {
+                    if !is_starting {
+                        self.start(Wish::ours(wish.app.clone()))?;
+                    }
+                    self.queue.push(wish);
+                }
+            }
+            return Ok(());
+        }
         if is_native {
             if let Some(object) = self.native(&wish.app) {
                 self.tell(&object, wish);
@@ -306,7 +326,10 @@ impl Apps {
         let action = wish.action.as_deref();
         let action = action.or((wish.is_new && has_new).then_some("new"));
         let mut props = Vec::new();
-        let kind = if !wish.items.is_empty() {
+        let kind = if !wish.share.is_empty() {
+            props.extend(wish.share.iter().cloned());
+            "share"
+        } else if !wish.items.is_empty() {
             let (urls, paths): (Vec<_>, Vec<_>) = wish.items.iter().partition(|i| is_url(i));
             if !paths.is_empty() {
                 let paths: Vec<String> = paths.iter().map(|p| super::desktop::as_path(p)).collect();
@@ -349,7 +372,7 @@ impl Apps {
         let native = self.native(&wish.app);
         let process = native.map(|o| format!("orchestrator:{}", client(&o)));
         if !is_handled {
-            if process.is_none() {
+            if process.is_none() && wish.share.is_empty() {
                 // It ended before it could do it.
                 if let Err(e) = self.start(wish.clone()) {
                     self.failed(&wish, &e);
@@ -644,6 +667,8 @@ impl Apps {
                 self.tell(&object, wish);
             } else if is_starting {
                 self.queue.push(wish);
+            } else if !wish.share.is_empty() {
+                self.failed(&wish, "unhandled");
             } else if let Err(e) = self.start(wish.clone()) {
                 // It has no `app` object, so there has to be another process.
                 self.failed(&wish, &e);

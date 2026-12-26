@@ -531,7 +531,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -544,6 +544,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                     };
                     let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     if let Some(dark) = name.strip_prefix("dark-") {
                         props.push(val("type", "radio"));
                         flag_if(&mut props, "checked", dark == maps.dark);

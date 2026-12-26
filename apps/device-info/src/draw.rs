@@ -123,7 +123,7 @@ pub fn window(page: &mut Page) {
     });
     page.put_with("menu", "menus", &[val("window", "w")], |page| {
         for (title, items) in MENUS {
-            let props = [val("label", title)];
+            let props = byo_kit::bar::title(title);
             page.put_with("menu-item", &format!("title-{title}"), &props, |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
@@ -133,6 +133,7 @@ pub fn window(page: &mut Page) {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     page.put("menu-item", &format!("menu-{name}"), &props);
                 }
             });

@@ -98,8 +98,8 @@ fn menus(n: u64, window: &Window, settings: Settings, recent: &[String]) -> Vec<
     let (is_rich, is_large) = (document.is_rich(), document.is_large());
     let is_plain = !is_rich && !is_large;
     let is_possible = |name: &str| match name {
-        "save" | "save-as" | "duplicate" | "undo" | "redo" | "cut" | "copy" | "paste"
-        | "paste-plain" | "select-all" | "replace" | "convert" => !is_large,
+        "save" | "save-as" | "duplicate" | "replace" | "convert" => !is_large,
+        "share" => !document.content.text.is_empty(),
         "revert" => document.path.is_some() && !document.is_gone,
         "find-next" | "find-previous" => !window.find.text.is_empty(),
         "wrap" | "mono" | "larger" | "smaller" | "usual" => is_plain,
@@ -112,7 +112,7 @@ fn menus(n: u64, window: &Window, settings: Settings, recent: &[String]) -> Vec<
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title{n}-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -132,6 +132,7 @@ fn menus(n: u64, window: &Window, settings: Settings, recent: &[String]) -> Vec<
                     };
                     let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     let can = is_possible(name)
                         && (is_rich || !is_style)
                         && (is_rich || *name != "toolbar");

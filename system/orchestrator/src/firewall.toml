@@ -13,7 +13,7 @@ hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlig
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
-controls = "button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,text-field,list-view,grid-view,list-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,file-dialog,file-view,file-browser,web-view"
+controls = "share,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,text-field,list-view,grid-view,list-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,file-dialog,file-view,file-browser,web-view"
 # What people have decided about apps
 decisions = "permission,permission-choice,permission-question,app-sandbox"
 
@@ -33,7 +33,13 @@ rules = [
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
   "deny  event   @controls!*",
+  # What someone has chosen in the standard Edit menu. An app could paste for them otherwise, also into a
+  # field of its own, and read there what they have copied.
+  "deny  event   app-actions!*",
+  "deny  event   menu-item!activate to menus",
   "allow ask     *?*",
+  # Only once someone has chosen the app
+  "deny  ask     application?share",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
@@ -47,6 +53,8 @@ rules = [
   "deny  ask     calendars,calendar,reminder-list?*",
   "deny  ask     contacts,address-book?*",
   "deny  ask     vaults,vault?*",
+  "deny  observe mail,mail-account,mail-folder",
+  "deny  ask     mail,mail-account,mail-folder?*",
   # All that was copied
   "deny  make    clipboard-history",
   "deny  observe clipboard-history",
@@ -121,6 +129,10 @@ rules = ["allow observe address-book", "allow ask contacts,address-book?*"]
 [profile.people]
 rules = ["allow ask contacts?complete,birthdays,photo"]
 
+# Shows mail and sends it
+[profile.mail]
+rules = ["allow observe mail,mail-account,mail-folder", "allow ask mail,mail-account,mail-folder?*"]
+
 # Asks people what apps may do, and shows and changes that
 [profile.permissions]
 rules = [
@@ -187,6 +199,13 @@ note = "It can read and change everyone in your address books."
 question = "use your contacts"
 icon = "sf:person.crop.circle fd:x-office-address-book"
 covers = ["observe address-book", "ask contacts,address-book?*"]
+
+[permission.mail]
+label = "Mail"
+note = "It can read all of your mail, and send some for you."
+question = "use your mail"
+icon = "sf:envelope fd:mail-unread"
+covers = ["observe mail,mail-account,mail-folder", "ask mail,mail-account,mail-folder?*"]
 
 [permission.reminders]
 label = "Reminders"
@@ -289,6 +308,10 @@ profile = "calendar"
 [[match]]
 process = "app-byo-clipboard-history*"
 profile = "clipboard-history"
+
+[[match]]
+process = "app-byo-mailbox*"
+profile = ["mail", "people"]
 
 [[match]]
 process = "app-byo-address-book*"

@@ -2726,6 +2726,6 @@ fn is_by_hand(event: &EventKind, props: &[Prop]) -> bool {
     match event {
         EventKind::KeyDown => has("mod-ctrl") || has("mod-meta"),
         EventKind::Click | EventKind::PointerDown | EventKind::Drop | EventKind::Press => true,
-        event => event.as_str() == "activate",
+        event => matches!(event.as_str(), "activate" | "activate-action"),
     }
 }

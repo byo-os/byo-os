@@ -1206,7 +1206,7 @@ fn about(details: &Details) -> Vec<Part> {
 fn menus(book: &Book) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -1221,6 +1221,11 @@ fn menus(book: &Book) -> Vec<Part> {
                     };
                     let mut props = vec![val("label", label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    let standard = match *name {
+                        "remove" => "delete",
+                        name => name,
+                    };
+                    props.extend(byo_kit::bar::standard(title, standard));
                     if matches!(*name, "list" | "grid") {
                         props.push(val("type", "radio"));
                         flag_if(&mut props, "checked", (*name == "grid") == book.is_grid);

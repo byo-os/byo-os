@@ -656,3 +656,22 @@ fn a_website_becomes_an_app() {
     assert!(t.browser.tabs[&2].installing.is_none());
     let _ = std::fs::remove_dir_all(folder);
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new();
+    // There is nothing to share yet.
+    assert!(!t.send("!activate 0 menu-share-1").contains("+share"));
+    t.go("a.org");
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", false, false),
+    );
+    let out = t.send("!activate 1 menu-share-1 seat=c:s");
+    assert!(
+        out.contains("+share share-1 parent=w-1 url=\"https://a.org/\" title=A")
+            || out.contains("+share share-1 parent=w-1 url=https://a.org/ title=A"),
+        "{out}"
+    );
+    assert!(t.send("!done 0 share-1").contains("-share share-1"));
+}

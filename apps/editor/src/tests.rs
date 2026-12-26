@@ -453,3 +453,36 @@ fn small_things() {
     names.dedup_by_key(|(_, _, keys)| *keys);
     assert_eq!(names.len(), count, "each key is for one thing");
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new("sharing");
+    let n = t.editor.create(false);
+    t.wait();
+    // The window was empty.
+    t.send("!share 0 main text=\"One\\nTwo\" title=\"A/b\"");
+    assert_eq!(t.only(), n);
+    let document = &t.editor.windows[&n].document;
+    assert_eq!(
+        (document.name.as_str(), document.content.text.as_str()),
+        ("A b", "One\nTwo")
+    );
+    assert!(document.is_changed());
+    let out = t.send(&format!("!activate 0 do{n}-share-m"));
+    has(
+        &out,
+        &format!("+share share{n} parent=w{n} title=\"A b\" text="),
+    );
+    has(
+        &t.send(&format!("!done 0 share{n}")),
+        &format!("-share share{n}"),
+    );
+    // What is in a file stays one.
+    let path = t.file("c.txt", "Three");
+    let out = t.send(&format!("!share 1 main paths=\"{}\"", path.display()));
+    has(&out, "title=c.txt");
+    let n = t.editor.front;
+    let out = t.send(&format!("!activate 1 do{n}-share-m"));
+    has(&out, &format!("+share share{n} parent=w{n} paths="));
+    has(&t.send("!share 2 main title=x"), "handled=false");
+}

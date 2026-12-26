@@ -10,6 +10,7 @@ Categories=Utility;TextEditor;
 MimeType=text/plain;text/markdown;text/rtf;application/rtf;text/css;text/csv;text/javascript;text/x-python;text/rust;text/x-csrc;text/x-chdr;text/x-c++src;text/x-c++hdr;text/x-go;text/x-java;text/x-makefile;text/x-log;text/x-readme;application/json;application/xml;application/toml;application/yaml;application/x-shellscript;application/x-desktop;
 StartupWMClass=org.byo.Editor
 X-BYO-Protocol=true
+X-BYO-Share=text/*;application/json;application/rtf;
 OnlyShowIn=BYO;
 Actions=new;rich;
 

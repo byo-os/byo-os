@@ -912,6 +912,55 @@ impl Notes {
         self.store.create(folder, &title, &content.write())
     }
 
+    /// Someone shares something with us, which is a new note. Returns whether there is one.
+    fn receive(&mut self, props: &[Prop]) -> bool {
+        self.show();
+        let text = |name| get(props, name).unwrap_or_default().trim();
+        let paths: Vec<_> = text("paths").lines().map(PathBuf::from).collect();
+        self.import(&paths, &self.folder());
+        let (title, body) = (text("title"), text("text"));
+        // Many texts begin with their title.
+        let title = if body.starts_with(title) { "" } else { title };
+        let parts = [title, body, text("url")];
+        let parts: Vec<_> = parts.into_iter().filter(|p| !p.is_empty()).collect();
+        if parts.is_empty() {
+            return !paths.is_empty();
+        }
+        if !self.leave() {
+            return false;
+        }
+        self.end_search();
+        if self.place == Place::Deleted {
+            self.place = Place::All;
+        }
+        let mut content = Content::read("");
+        content.rich = Rich::plain(&parts.join("\n\n"));
+        let title = note::title(&content.rich);
+        match self.store.create(&self.folder(), &title, &content.write()) {
+            Ok(path) => {
+                self.step = Step::Note;
+                self.done(Some(path));
+                true
+            }
+            Err(e) => {
+                self.tell("There can’t be a new note", &e.to_string());
+                self.draw();
+                false
+            }
+        }
+    }
+
+    fn share(&self, seat: &str) {
+        let Some(open) = &self.open else { return };
+        let mut props = vec![
+            val("parent", "w"),
+            val("title", note::title(&open.content.rich)),
+            val("text", open.content.rich.to_plain()),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
+    }
+
     fn ask_export(&mut self, is_plain: bool) {
         let Some(open) = &self.open else { return };
         let end = if is_plain { "txt" } else { "md" };
@@ -1114,6 +1163,7 @@ impl Notes {
             }
             "export-md" => self.ask_export(false),
             "export-txt" => self.ask_export(true),
+            "share" => self.share(seat),
             "close" => return self.close(),
             "undo" => self.undo(),
             "duplicate" => self.duplicate(),
@@ -1244,6 +1294,7 @@ impl Notes {
                 let paths: Vec<_> = paths.map(PathBuf::from).collect();
                 self.import(&paths, &self.folder());
             }
+            ("main", "share") => return self.receive(props),
             ("main", "quit") => return self.close(),
             ("sort", "change") => {
                 self.sorts_by_title = value == "title";
@@ -1349,6 +1400,7 @@ impl Notes {
                     (_, Some(path)) => self.export(&path.to_string_lossy()),
                 }
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("folder-name", "change") => self.folder_named(value),
             ("link-field", "input" | "change") => {
                 value.clone_into(&mut self.link);

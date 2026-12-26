@@ -76,6 +76,14 @@ File dialogs with a `parent` are sheets, and so are modal dialogs of apps for Wa
 their own, that is a part of it, with a button to close it. Those with ours have to do without, so they have to be
 closed with their own buttons or a key.
 
+## The menu Window
+
+Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as it can be, and back), Fill, Center, halves,
+quarters and thirds, Restore, Full screen, other spaces, Close, tabs, Bring all to front, and a list of its windows. Those that are
+minimized or in another space are in the list, too, and say so. `.activate` brings them back, or goes there. It is made of the objects
+and [messages](#messages) on this page, so nothing here is only for that menu. Apps can
+[add to it](../DESKTOP.md#edit-and-window).
+
 ## Our buttons on your content
 
 Usually, there is a title bar above the content. That is right for apps that know nothing about

@@ -35,6 +35,9 @@ const QUIET: Duration = Duration::from_millis(500);
 /// What we are called in files of apps.
 const DESKTOPS: [&str; 2] = ["BYO", "X-BYO"];
 
+/// What `!share` can have
+const SHARED: [&str; 5] = ["text", "url", "paths", "title", "to"];
+
 /// The window class of ours
 const OWN_TERMINAL: &str = "org.byo.Terminal";
 
@@ -121,6 +124,7 @@ fn props_of(app: &App) -> Vec<Prop> {
         ("keywords", &app.keywords),
         ("categories", &app.categories),
         ("types", &app.types.join(" ")),
+        ("shares", &app.shares.join(" ")),
         ("app-id", &window),
     ];
     let texts = texts.into_iter().filter(|(_, text)| !text.is_empty());
@@ -413,6 +417,7 @@ impl Apps {
             app,
             action: action.map(str::to_owned),
             items,
+            share: Vec::new(),
             is_new: props.iter().any(|p| p.key() == "new"),
             seat: get(props, "seat").map(str::to_owned),
         };
@@ -422,6 +427,17 @@ impl Apps {
         match kind {
             "launch" => {
                 self.wish(wish(target.to_owned(), get(props, "action"), items), now)?;
+                Ok(None)
+            }
+            // Only `byo-share` may ask for that, once someone has chosen the app.
+            "share" => {
+                let mut wish = wish(target.to_owned(), None, Vec::new());
+                let shared = props.iter().filter(|p| SHARED.contains(&p.key()));
+                wish.share = shared.cloned().collect();
+                if wish.share.is_empty() {
+                    return Err("invalid".into());
+                }
+                self.wish(wish, now)?;
                 Ok(None)
             }
             "quit" => {

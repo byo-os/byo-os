@@ -850,6 +850,7 @@ impl Characters {
             return;
         }
         match (kind, text_of(props)) {
+            ("pick", _) => self.toggle(seat),
             ("copy", Some(text)) => {
                 self.copy(text, seat);
                 // The object that stands for it is something else, such as a name.

@@ -33,6 +33,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("import", "Import…", "Ctrl+O"),
             ("export-md", "Export as Markdown…", ""),
             ("export-txt", "Export as text…", ""),
+            ("share", "Share…", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -91,12 +92,13 @@ pub const MENUS: [(&str, &[Item]); 5] = [
 ];
 
 /// What the right button shows for a note
-const FOR_NOTE: [Item; 7] = [
+const FOR_NOTE: [Item; 8] = [
     ("pin", "Pinned", ""),
     ("duplicate", "Duplicate", ""),
     ("move", "Move to", ""),
     ("export-md", "Export as Markdown…", ""),
     ("export-txt", "Export as text…", ""),
+    ("share", "Share…", ""),
     LINE,
     ("delete", "Delete", ""),
 ];
@@ -690,6 +692,7 @@ fn can(notes: &Notes, name: &str) -> bool {
         "delete" => open.is_some(),
         "restore" => is_deleted(),
         "export-md" | "export-txt" => open.is_some_and(|o| !o.is_strange),
+        "share" => open.is_some_and(|o| !o.is_strange && !o.content.rich.is_empty()),
         "pin" | "duplicate" | "link" => open.is_some_and(|o| !o.is_locked),
         "move" => open.is_some(),
         name if super::FORMATS.iter().any(|(n, ..)| *n == name) => {
@@ -740,6 +743,7 @@ fn items(notes: &Notes, start: &str, title: &str, items: &[Item], page: &mut Pag
         let id = format!("{start}-{name}");
         let mut props = vec![val("label", *label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        props.extend(byo_kit::bar::standard(title, name));
         flag_if(&mut props, "disabled", !can(notes, name));
         let is_final = *name == "delete" && can(notes, "restore");
         flag_if(&mut props, "danger", is_final);
@@ -767,7 +771,7 @@ fn items(notes: &Notes, start: &str, title: &str, items: &[Item], page: &mut Pag
 fn titles(notes: &Notes) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 items(notes, "menu", title, all, page);
             });
         })

@@ -143,7 +143,8 @@ added, are in `~/.local/share/byo-os/files/desktops`. A file that gets another n
 
 ## Changing files
 
-With `editable`, a view does all of this by itself, and the app has nothing to do with it.
+With `editable`, a view does all of this by itself, and the app has nothing to do with it. That goes for the menu
+[Edit](../DESKTOP.md#edit-and-window), too, while the view has the focus.
 [`apps/explorer`](../../apps/explorer) is just that, in windows with [tabs](#in-windows-with-tabs).
 
 | Key | |
@@ -157,7 +158,8 @@ With `editable`, a view does all of this by itself, and the app has nothing to d
 | Ctrl+Z, Ctrl+Shift+Z | undo and redo, except for that |
 
 The right button has a menu with these, and with the apps that can open a file. In the trash, it
-puts files back to where they were.
+puts files back to where they were. “Share…” is a [`share`](../share/SHARE.md) with
+what is selected.
 
 Files can be dragged to folders, places at the side, other views and other programs. That moves
 them, or copies them if it is to another disk. Ctrl copies and Shift moves in any case. What
@@ -181,8 +183,8 @@ before, what is selected and how files are shown, also if the tab is dragged to 
 | Ctrl+Tab, Ctrl+Shift+Tab | the next tab, and the one before |
 | Ctrl+Shift+\ | all tabs at once |
 
-Files can be dropped on a tab. If they are held over it for a moment, it is shown. The menu “Tabs” can also move a
-tab to a new window, and those of all windows into one.
+Files can be dropped on a tab. If they are held over it for a moment, it is shown. The [menu “Window”](../DESKTOP.md#edit-and-window)
+can also move a tab to a new window, and those of all windows into one.
 
 ## Dialogs
 

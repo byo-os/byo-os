@@ -52,7 +52,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 55] = [
+static KEYS: [Known; 56] = [
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         "Whether everything is dark or light."),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],
@@ -161,6 +161,8 @@ static KEYS: [Known; 55] = [
         "What the pointer does in the bottom right corner of the screen: show all windows, those of the app, or the desktop."),
     key("wine", "prefixes", "['~/.wine']", &[],
         "The folders with programs for Windows that should look like all others."),
+    key("wine", "icons", "true", &[],
+        "Programs for Windows have the same icons for folders, drives and so on, if these are installed."),
     key("global", "*", "''", &[],
         "This counts in every domain that doesn’t say anything else, not even in the files of the system."),
 ];

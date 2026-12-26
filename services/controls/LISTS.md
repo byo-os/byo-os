@@ -21,6 +21,7 @@ the items that can be seen, or soon will be.
 | `selection` | both | `none`, `single` (default) or `multiple` |
 | `selected` | both | what is selected, see below. Counts only when it changes |
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
+| `events` | both | `"focus, blur"` for those. All others come anyway |
 | `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-1.5` around its items, unless the class has another |
 
 A `list-item` has its place as `index`, from 0, and a `class` for what is in it. With the flag
@@ -62,6 +63,7 @@ The app sorts: it answers `!sort` with other items, and with `sort` and `descend
 | `!select` | `selected`: all that are now, `current`: the last one, and the `seat` |
 | `!dragstart` | `index`, `seat`: the app makes a [`drag`](../../system/compositor/CLIPBOARD.md#dragging) with what is selected |
 | `!open` | `index`: double-clicked, or Enter |
+| `!focus`, `!blur` | `seat`: the keyboard is in the list, or not any more. Only if `events` has them |
 
 `!range` includes a screenful more on both sides, and comes again before that is used up.
 An app answers with one batch that destroys items that it doesn't need and adds the others:
@@ -82,7 +84,7 @@ back. `.reveal files index=7` only scrolls. `.focus files` works as for views.
 ## Input
 
 Click, Shift+click and Ctrl+click, arrows, Home, End, Page Up and Down, all with Shift,
-Ctrl+A and Enter. A press next to the items selects nothing. Another button than the first
+Ctrl+A and Enter. “Select all” in the [Edit menu](../DESKTOP.md#edit-and-window) works, too. A press next to the items selects nothing. Another button than the first
 one selects the item only if it isn't yet, so a menu can be for all of them; it isn't handled,
 so an app gets it if it listens on the item's content or on something around the list. The same
 goes for keys that mean nothing to a list, such as letters or, in a tree, left and right.

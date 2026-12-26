@@ -960,7 +960,7 @@ fn maker(i: usize, name: &str, n: usize, percent: f64, is_chosen: bool, page: &m
 fn menus(app: &App) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 draw_items(app, "menu", items, page);
             });
         })
@@ -979,6 +979,7 @@ fn draw_items(app: &App, start: &str, items: &[Item], page: &mut Page) {
         }
         let mut props = vec![val("label", *label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        props.extend(byo_kit::bar::standard("Edit", name));
         flag_if(&mut props, "disabled", !app.can(name));
         page.put("menu-item", &format!("{start}-{name}"), &props);
     }

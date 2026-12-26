@@ -1,8 +1,55 @@
 //! The menu bar of the window that is active. See "Menu bars" in `services/DESKTOP.md`.
 
+use byo::Prop;
 use byo::tree::ObjectTree;
 
 use crate::objects::{Object, is, text};
+use crate::out::val;
+
+/// Items of the standard Edit menu that apps can have themselves, see `DESKTOP.md`
+const EDIT: [&str; 12] = [
+    "undo",
+    "redo",
+    "cut",
+    "copy",
+    "paste",
+    "paste-plain",
+    "delete",
+    "select-all",
+    "find",
+    "find-next",
+    "find-previous",
+    "replace",
+];
+
+/// The same for the tabs in the menu Window
+const TABS: [&str; 5] = [
+    "previous-tab",
+    "next-tab",
+    "all-tabs",
+    "detach-tab",
+    "merge-windows",
+];
+
+/// The props of a title in the menu bar of an app. Edit and Window are the standard ones, which the
+/// items of the app are added to.
+pub fn title(label: &str) -> Vec<Prop> {
+    let mut props = vec![val("label", label)];
+    if let "Edit" | "Window" = label {
+        props.push(val("standard", label.to_lowercase()));
+    }
+    props
+}
+
+/// The prop of an item in the menu `title` that takes the place of a standard one with that name
+pub fn standard(title: &str, name: &str) -> Option<Prop> {
+    let names = match title {
+        "Edit" => &EDIT[..],
+        "Window" => &TABS[..],
+        _ => &[],
+    };
+    names.contains(&name).then(|| val("standard", name))
+}
 
 /// A menu in the bar
 pub struct Title<'a> {
@@ -38,10 +85,8 @@ pub fn window(tree: &ObjectTree) -> Option<&Object> {
     Some(window)
 }
 
-pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
-    let Some(window) = window(tree) else {
-        return Vec::new();
-    };
+/// The menus of a window, also those that aren't shown
+fn menus<'a>(tree: &'a ObjectTree, window: &Object) -> Vec<&'a Object> {
     let (target, app) = (text(window, "window"), text(window, "app-id"));
     let mut menus = tree.objects_of_type("menu");
     menus.sort_by(|a, b| a.id.cmp(&b.id));
@@ -50,7 +95,47 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
         !is(m, "window") && !app.is_empty() && text(m, "app-id").eq_ignore_ascii_case(app)
     };
     menus.retain(|m| of_window(m) || of_app(m));
+    // Only one of them is shown, or there would be two that are called File.
+    let priority = |m: &Object| text(m, "priority").parse::<i32>().unwrap_or(0);
+    menus.sort_by_key(|m| (priority(m), of_window(m)));
+    menus
+}
 
+/// The items of a menu. One with `type=items` stands for all in the menu or item that `from` names.
+pub fn items<'a>(tree: &'a ObjectTree, menu: &Object) -> Vec<&'a Object> {
+    let of = |menu: &Object| -> Vec<&'a Object> {
+        let items = menu.children.iter().filter_map(|c| tree.get(c));
+        let is_item = |i: &&Object| i.kind.as_type() == Some("menu-item");
+        items.filter(is_item).collect()
+    };
+    let mut all = Vec::new();
+    for item in of(menu) {
+        if text(item, "type") != "items" {
+            all.push(item);
+            continue;
+        }
+        let from = tree.get(&whole(text(item, "from"), item));
+        let others = from.map(of).unwrap_or_default().into_iter();
+        // What has taken the place of a standard one is there already.
+        all.extend(others.filter(|i| !is(i, "standard") && text(i, "type") != "items"));
+    }
+    all
+}
+
+/// The titles that a menu bar for `window` has of its own, or one that was written for it
+pub fn own_titles<'a>(tree: &'a ObjectTree, window: &Object) -> Vec<&'a Object> {
+    let mut menus = menus(tree, window);
+    menus.retain(|m| !is(m, "standard"));
+    let mut items = menus.last().map(|m| items(tree, m)).unwrap_or_default();
+    items.retain(|i| !text(i, "label").is_empty());
+    items
+}
+
+pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
+    let Some(window) = window(tree) else {
+        return Vec::new();
+    };
+    let menus = menus(tree, window);
     let standard = |name: &str| {
         let menu = menus.iter().find(|m| text(m, "standard") == name)?;
         Some(Title {
@@ -60,21 +145,80 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
             object: menu,
         })
     };
-    // Only one of the others is shown, or there would be two that are called File.
-    let priority = |m: &Object| text(m, "priority").parse::<i32>().unwrap_or(0);
-    let others = menus.iter().filter(|m| !is(m, "standard"));
-    let bar = others.max_by_key(|m| (priority(m), of_window(m)));
-    let items = bar.into_iter().flat_map(|bar| {
-        let items = bar.children.iter().filter_map(|c| tree.get(c));
-        let items = items.filter(|i| i.kind.as_type() == Some("menu-item"));
-        items.filter(|i| !text(i, "label").is_empty())
-    });
-    let items = items.map(|item| Title {
-        id: item.id.clone(),
-        label: text(item, "label"),
-        is_app: false,
-        object: item,
-    });
-    let all = standard("app").into_iter().chain(items);
-    all.chain(standard("window")).collect()
+    let own = own_titles(tree, window).into_iter();
+    let mut own: Vec<Title> = own
+        .map(|item| Title {
+            id: item.id.clone(),
+            label: text(item, "label"),
+            is_app: false,
+            object: item,
+        })
+        .collect();
+    let is_for = |title: &Title, name: &str| text(title.object, "standard") == name;
+    // The items of the app are in the standard menus then.
+    let last = standard("window");
+    if last.is_some() {
+        own.retain(|t| !is_for(t, "window"));
+    }
+    if let Some(edit) = standard("edit") {
+        match own.iter().position(|t| is_for(t, "edit")) {
+            Some(at) => own[at] = edit,
+            // After File, or whatever the first one is called
+            None => own.insert(own.len().min(1), edit),
+        }
+    }
+    standard("app").into_iter().chain(own).chain(last).collect()
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use byo::parser::parse;
+
+    fn tree(text: &str) -> ObjectTree {
+        let mut tree = ObjectTree::new();
+        let window = "+window-info w:1 window=a:w app-id=x active";
+        let commands = parse(&format!("{window} {text}")).unwrap();
+        tree.apply(&commands, str::to_owned, |_, _| ());
+        tree
+    }
+
+    const OWN: &str = "+menu a:bar window=w {
+        +menu-item a:file label=File
+        +menu-item a:view label=View
+        +menu-item a:edit label=Edit standard=edit {
+            +menu-item a:copy label='Copy color' standard=copy
+            +menu-item a:mix label=Mix
+        }
+        +menu-item a:window label=Window standard=window { +menu-item a:float label=Float }
+    }";
+
+    #[test]
+    fn standard_menus_take_the_place_of_own_ones() {
+        let labels = |tree: &ObjectTree| -> Vec<String> {
+            titles(tree).iter().map(|t| t.id.clone()).collect()
+        };
+        // Nobody has the standard ones, so they are as the app made them.
+        let own = ["a:file", "a:view", "a:edit", "a:window"];
+        assert_eq!(labels(&tree(OWN)), own);
+        let standard = "+menu m:edit window=a:w standard=edit label=Edit {
+                +menu-item m:paste label=Paste
+                +menu-item m:more type=items from=a:edit
+            }
+            +menu m:window window=a:w standard=window label=Window
+            +menu m:app window=a:w standard=app label=X";
+        let all = tree(&format!("{OWN} {standard}"));
+        let expected = ["m:app", "a:file", "a:view", "m:edit", "m:window"];
+        assert_eq!(labels(&all), expected);
+        let edit = items(&all, all.get(&"m:edit".to_owned()).unwrap());
+        let edit: Vec<_> = edit.iter().map(|i| text(i, "label")).collect();
+        assert_eq!(edit, ["Paste", "Mix"]);
+        // One that says nothing about it
+        let other = "+menu a:bar window=w { +menu-item a:f label=Game +menu-item a:v label=View }";
+        let other = tree(&format!("{other} {standard}"));
+        assert_eq!(
+            labels(&other),
+            ["m:app", "a:f", "m:edit", "a:v", "m:window"]
+        );
+    }
 }

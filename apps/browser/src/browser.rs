@@ -1043,6 +1043,19 @@ impl Browser {
                     self.draw_all();
                 }
             }
+            "share" => {
+                let page = front.and_then(|t| self.tabs.get(&t));
+                let page = page.filter(|tab| !tab.is_ours() && !address::is_blank(&tab.url));
+                if let Some(tab) = page {
+                    let mut props = vec![
+                        val("parent", format!("w-{n}")),
+                        val("url", tab.url.as_str()),
+                        val("title", tab.title.as_str()),
+                    ];
+                    props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                    self.page(|page| page.put("share", &format!("share-{n}"), &props));
+                }
+            }
             "history" if !is_private => {
                 if let Some(t) = front {
                     self.go(t, HISTORY);
@@ -2495,8 +2508,6 @@ impl Browser {
             return true;
         }
         let more = [
-            ("next-tab", "Ctrl+Tab"),
-            ("previous-tab", "Ctrl+Shift+Tab"),
             ("full", "F11"),
             ("reload", "F5"),
             ("reload-all", "Ctrl+F5"),
@@ -2895,6 +2906,10 @@ impl Browser {
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open(n, Some(&address::of_file(path)), seat);
                 }
+                true
+            }
+            ("share", "done" | "close") => {
+                self.page(|page| page.remove("share", id));
                 true
             }
             ("save", "select" | "close") => {

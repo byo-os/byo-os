@@ -146,6 +146,8 @@ struct Reminders {
     typed: Option<(String, String, String)>,
     /// Such texts until they are saved, also from before a crash
     kept: Vec<Kept>,
+    /// What someone shares, until the service is there. It may only just have started, as we have.
+    shared: Vec<Vec<Prop>>,
     /// Numbers of the fields that are emptied by having a new one
     adder: u64,
     finder: u64,
@@ -220,6 +222,7 @@ impl Reminders {
             refused: VecDeque::new(),
             typed: None,
             kept: Vec::new(),
+            shared: Vec::new(),
             adder: 0,
             finder: 0,
             form: 0,
@@ -433,6 +436,7 @@ impl Reminders {
             self.service = service;
             self.save_kept();
             self.load();
+            self.add_shared();
         }
         self.draw();
     }
@@ -646,6 +650,48 @@ impl Reminders {
         self.old_entry.clone_from(&text);
         self.is_literal = is_literal;
         self.typed_entry(&text);
+    }
+
+    /// Someone shares something with us, which is a new reminder. Returns whether there is something in it.
+    fn receive(&mut self, props: &[Prop]) -> bool {
+        self.show();
+        let text = |name| get(props, name).unwrap_or_default().trim();
+        let (title, notes, url) = (text("title"), text("text"), text("url"));
+        // The first line of a text without a title is one.
+        let (title, notes) = match title.is_empty() {
+            true => notes.split_once('\n').unwrap_or((notes, "")),
+            false if notes == title => (title, ""),
+            false => (title, notes),
+        };
+        let title = if title.is_empty() { url } else { title };
+        if title.is_empty() {
+            return false;
+        }
+        let title = byo_kit::page::cut(title.trim(), 200);
+        let mut todo = vec![val("title", title)];
+        for (name, value) in [("notes", notes.trim()), ("url", url)] {
+            todo.extend((!value.is_empty()).then(|| val(name, value)));
+        }
+        self.shared.push(todo);
+        self.add_shared();
+        true
+    }
+
+    fn add_shared(&mut self) {
+        if self.service.is_none() || self.shared.is_empty() {
+            return;
+        }
+        // It is shown there without a day.
+        if !matches!(self.place, Place::List(_)) {
+            self.go(Place::All);
+        }
+        for mut todo in std::mem::take(&mut self.shared) {
+            if let Place::List(id) = &self.place {
+                todo.push(val("list", &**id));
+            }
+            self.ask("put-reminder", &todo, Asked::New);
+        }
+        self.draw();
     }
 
     fn add_part(&mut self) -> bool {
@@ -1342,6 +1388,7 @@ impl Reminders {
                     self.reveal(id);
                 }
             }
+            ("main", "share") => return self.receive(props),
             ("main", "quit") => {
                 self.close();
                 return true;

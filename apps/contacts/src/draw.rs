@@ -40,6 +40,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("import", "Import…", "Ctrl+O"),
             ("export", "Export…", "Ctrl+Shift+E"),
             ("exportall", "Export everyone…", ""),
+            ("share", "Share…", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -85,7 +86,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 ];
 
 /// What the right button shows for people
-pub const FOR_PERSON: [Item; 9] = [
+pub const FOR_PERSON: [Item; 10] = [
     ("edit", "Edit", ""),
     ("write", "Write a mail", ""),
     ("groups-of", "Groups", ""),
@@ -93,6 +94,7 @@ pub const FOR_PERSON: [Item; 9] = [
     ("merge", "Merge these", ""),
     ("copy", "Copy", ""),
     ("export", "Export…", ""),
+    ("share", "Share…", ""),
     LINE,
     ("delete", "Delete", ""),
 ];
@@ -976,7 +978,7 @@ pub fn can(contacts: &Contacts, name: &str) -> bool {
         "in" => contacts.can_change(),
         "merge" => count > 1 && contacts.can_change(),
         "mergeall" => !contacts.rows.is_empty(),
-        "copy" | "export" => count > 0,
+        "copy" | "export" | "share" => count > 0,
         "write" => match count {
             0 => is_group && !contacts.rows.is_empty(),
             1 => contacts
@@ -1009,6 +1011,7 @@ fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &m
         let id = format!("{start}-{name}");
         let mut props = vec![val("label", *label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        props.extend(byo_kit::bar::standard(title, name));
         if let Some(sort) = name.strip_prefix("sort-") {
             props.push(val("type", "radio"));
             flag_if(&mut props, "checked", contacts.sort == sort);
@@ -1035,7 +1038,7 @@ fn items(contacts: &Contacts, start: &str, title: &str, items: &[Item], page: &m
 fn titles(contacts: &Contacts) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 items(contacts, "menu", title, all, page);
             });
         })

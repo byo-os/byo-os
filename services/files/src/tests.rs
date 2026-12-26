@@ -484,6 +484,23 @@ fn copying() {
 }
 
 #[test]
+fn standard_edit_menu() {
+    let mut t = editable("standard");
+    let out = t.send("!focus 0 files:v1-p1 seat=c:s");
+    let expected = "+app-actions v1-actions for=app:f names=\"cut copy delete\" \
+        disabled=\"undo redo paste select-all\" seat=c:s";
+    assert!(out.contains(expected), "{out}");
+    let out = t.send("!activate-action 0 files:v1-actions name=copy seat=c:s");
+    assert!(out.contains("+clipboard copy1 "), "{out}");
+    assert!(out.contains("!ack activate-action 0 handled=true"), "{out}");
+    assert!(out.contains("names=\"cut copy paste delete\""), "{out}");
+    let out = t.send("!select 1 files:v1-p1 selected=\"\"");
+    assert!(out.contains("names=paste"), "{out}");
+    let out = t.send("!blur 0 files:v1-p1 seat=c:s");
+    assert!(out.contains("-app-actions v1-actions"), "{out}");
+}
+
+#[test]
 fn menus() {
     let mut t = editable("menu");
     t.send("+opener apps:opener +application apps:vi name=Vi icon=\"$img(3)\"");
@@ -897,4 +914,21 @@ fn dropping_on_a_tab() {
     // Files of others are asked for.
     let out = t.send(".drop app:g drag=photos:d1 action=copy");
     assert!(out.contains("?paste") && out.contains("photos:d1"), "{out}");
+}
+
+#[test]
+fn sharing() {
+    let mut t = Test::new("sharing");
+    t.open("file-view", "editable multiple window=w");
+    t.send("!select 0 files:v1-p1 selected=2");
+    let out = t.send("!activate 0 files:v1-do-share seat=c:s");
+    assert!(out.contains("+share share"), "{out}");
+    assert!(
+        out.contains("paths=") && out.contains(":w seat=c:s"),
+        "{out}"
+    );
+    let id = out.split("+share ").nth(1).unwrap();
+    let id = id.split(' ').next().unwrap().to_owned();
+    let out = t.send(&format!("!done 0 files:{id}"));
+    assert!(out.contains(&format!("-share {id}")), "{out}");
 }

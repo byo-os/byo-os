@@ -39,7 +39,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("copy-answer", "Copy last answer", "Ctrl+Shift+C"),
             ("copy-all", "Copy conversation", ""),
-            ("paste-files", "Paste picture or files", "Ctrl+Shift+V"),
+            ("paste-files", "Paste picture or files", "Ctrl+Alt+V"),
             LINE,
             ("find", "Find session", "Ctrl+F"),
         ],
@@ -739,7 +739,7 @@ fn menus(app: &App) -> Vec<Part> {
     };
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -748,6 +748,7 @@ fn menus(app: &App) -> Vec<Part> {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     if *name == "thoughts" {
                         props.push(val("type", "checkbox"));
                         flag_if(&mut props, "checked", app.shows_thoughts);

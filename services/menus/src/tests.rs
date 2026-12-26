@@ -60,8 +60,10 @@ fn every_app_has_some() {
     let out = t.send("+window-info w:1 window=p:main title=One app-id=org.x.Paint active");
     has(&out, "+menu app window=p:main standard=app label=Paint");
     has(&out, "+menu window window=p:main standard=window");
+    has(&out, "+menu-item window-to-0 label=One type=radio checked");
+    // It wasn't made for us, so it has its own Edit, or none.
     assert!(
-        !out.contains("+menu bar") && !out.contains("window-to-0"),
+        !out.contains("+menu bar") && !out.contains("+menu edit"),
         "{out}"
     );
     let out = t.send("!activate 0 app-start-0");
@@ -167,4 +169,137 @@ fn our_apps_have_a_window_about_them() {
     );
     has(&out, "label=GIMP");
     assert!(!out.contains("app-about "), "{out}");
+}
+
+const APP: &str = "+application apps:x name=X app-id=org.byo.X native
+    +window-info w:1 window=app-x:main title=One app-id=org.byo.X active";
+
+/// The line of an item
+#[track_caller]
+fn item<'a>(out: &'a str, id: &str) -> &'a str {
+    let start = format!("+menu-item {id}");
+    let mut lines = out.lines().map(str::trim);
+    let found = lines.find(|l| l.strip_prefix(&*start).is_some_and(|r| r.starts_with(' ')));
+    found.unwrap_or_else(|| panic!("no {id} in {out}"))
+}
+
+#[test]
+fn edit_is_for_what_has_the_focus() {
+    let mut t = start("edit");
+    let out = t.send(&format!("{APP} +characters characters:characters"));
+    has(
+        &out,
+        "+menu edit window=app-x:main standard=edit label=Edit",
+    );
+    // Nobody can do any of it.
+    has(item(&out, "edit-paste"), "shortcut=Ctrl+V disabled");
+    assert!(!out.contains("edit-find "), "{out}");
+    let field = "for=app-x:name names='copy paste' disabled='undo cut' seat=c:s";
+    let out = t.send(&format!("+app-actions text:actions0 {field}"));
+    assert!(!item(&out, "edit-paste").contains("disabled"), "{out}");
+    has(item(&out, "edit-cut"), "disabled");
+    has(
+        &t.send("!activate 0 edit-paste seat=c:s"),
+        "!activate-action 0 text:actions0 name=paste seat=c:s",
+    );
+    // That is what someone else has copied.
+    let out = t.send("!activate 1 edit-paste seat=c:other");
+    assert!(!out.contains("activate-action"), "{out}");
+    let out = t.send("!activate 2 edit-characters seat=c:s");
+    has(&out, ".pick characters:characters seat=c:s");
+
+    // The field of a palette in front of it
+    let out = t.send("+app-actions text:actions1 for=commands:query names=cut seat=c:s over");
+    assert!(!out.contains("+menu"), "{out}");
+    // Another app can't have what someone chooses.
+    let out = t.send("+app-actions app-y:a for=app-x:name names=cut seat=c:s");
+    assert!(!out.contains("+menu"), "{out}");
+    // Neither can a window that isn't active.
+    let out = t.send(
+        "+window-info w:2 window=app-y:main title=Y app-id=org.byo.Y
+            +app-actions text:actions2 for=app-y:name names=cut seat=c:s",
+    );
+    assert!(!out.contains("+menu"), "{out}");
+}
+
+#[test]
+fn apps_add_to_edit() {
+    let mut t = start("add");
+    let bar = "+menu app-x:bar window=main {
+        +menu-item app-x:file label=File
+        +menu-item app-x:edit label=Edit standard=edit {
+            +menu-item app-x:undo label=\"Undo moving\" shortcut=Ctrl+Z standard=undo
+            +menu-item app-x:copy label=\"Copy color\" standard=copy disabled
+            +menu-item app-x:find label=Find shortcut=Ctrl+F standard=find
+            +menu-item app-x:mix label=Mix
+        }
+    }";
+    let out = t.send(&format!("{APP} {bar}"));
+    has(
+        item(&out, "edit-undo"),
+        "label=\"Undo moving\" shortcut=Ctrl+Z",
+    );
+    has(item(&out, "edit-copy"), "label=\"Copy color\" disabled");
+    has(item(&out, "edit-find"), "label=Find shortcut=Ctrl+F");
+    has(&out, "+menu-item edit-more type=items from=app-x:edit");
+    has(
+        &t.send("!activate 0 edit-undo seat=c:s"),
+        "!activate 0 app-x:undo seat=c:s",
+    );
+    // The field has more to undo than the app.
+    let out = t.send("+app-actions text:a for=app-x:f names=undo disabled=copy seat=c:s");
+    has(item(&out, "edit-undo"), "label=Undo shortcut=Ctrl+Z");
+    has(item(&out, "edit-copy"), "disabled");
+    // An app that draws by itself says it for its window.
+    let out = t.send("-app-actions text:a +app-actions app-x:a window=main names=paste");
+    assert!(!item(&out, "edit-paste").contains("disabled"), "{out}");
+    let out = t.send("!activate 1 edit-paste seat=c:s");
+    has(&out, "app-x:a name=paste seat=c:s");
+
+    // One that has an Edit without all this keeps it.
+    let out = t.send("@menu-item app-x:edit ~standard");
+    has(&out, "-menu edit");
+}
+
+#[test]
+fn window_knows_spaces_and_tabs() {
+    let mut t = start("window");
+    let out = t.send(&format!(
+        "{APP}
+        @window-info w:1 space=1 order=20 mode=left
+        +window-info w:2 window=app-x:two title=Two app-id=org.byo.X space=2 order=30
+        +window-info w:3 window=app-x:three title=Three app-id=org.byo.X space=1 order=10
+        +window-info w:4 window=app-x:four title=Four app-id=org.byo.X space=1 minimized
+        +space w:s2 number=2 name=\"Desktop 2\" order=1
+        +space w:s1 number=1 name=\"Desktop 1\" order=0 current
+        +space w:s3 number=3 name=Full order=2 window=app-z:main"
+    ));
+    has(item(&out, "window-to-0"), "label=One type=radio checked");
+    has(item(&out, "window-to-1"), "label=\"Two (Desktop 2)\"");
+    has(item(&out, "window-to-3"), "label=\"Four (minimized)\"");
+    has(item(&out, "window-space-1"), "checked");
+    assert!(!out.contains("window-space-3"), "{out}");
+    assert!(!item(&out, "window-restore").contains("disabled"), "{out}");
+    let out = t.send("!activate 0 window-front seat=c:s");
+    let sent = [".activate app-x:three", ".activate app-x:main"].map(|m| out.find(m).unwrap());
+    assert!(sent[0] < sent[1], "{out}");
+    assert!(
+        !out.contains("app-x:two") && !out.contains("app-x:four"),
+        "{out}"
+    );
+    let out = t.send("!activate 1 window-space-2 seat=c:s");
+    has(&out, ".to-space app-x:main to=2 seat=c:s");
+    has(&t.send("!activate 2 window-fill"), ".maximize app-x:main");
+
+    // There are several windows, so the tabs have to say where they are.
+    let tabs = "+app-actions controls:t for=app-x:tabs names='next-tab detach-tab'";
+    let out = t.send(tabs);
+    assert!(!out.contains("next-tab"), "{out}");
+    let out = t.send(&format!("{tabs} disabled=merge-windows window=app-x:main"));
+    has(item(&out, "window-next-tab"), "shortcut=Control+Tab");
+    has(item(&out, "window-merge-windows"), "disabled");
+    has(
+        &t.send("!activate 3 window-detach-tab seat=c:s"),
+        "!activate-action 0 controls:t name=detach-tab seat=c:s",
+    );
 }

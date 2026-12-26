@@ -26,7 +26,7 @@ const SIZE: (&str, &str) = ("920", "580");
 type Item = (&'static str, &'static str, &'static str);
 // Those with a star are there with Alt, for the one before them.
 const LINE: Item = ("-", "", "");
-const MENUS: [(&str, &[Item]); 5] = [
+const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
@@ -51,15 +51,9 @@ const MENUS: [(&str, &[Item]); 5] = [
     (
         "Edit",
         &[
-            ("undo", "Undo", "Ctrl+Z"),
-            ("redo", "Redo", "Ctrl+Shift+Z"),
-            LINE,
-            ("cut", "Cut", "Ctrl+X"),
-            ("copy", "Copy", "Ctrl+C"),
-            ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
-            ("paste", "Paste", "Ctrl+V"),
-            ("*move-here", "Move here", "Ctrl+Alt+V"),
-            LINE,
+            // All others are what the view of the folder says, see `DESKTOP.md`.
+            ("copy-path", "Copy as path", "Ctrl+Alt+C"),
+            ("move-here", "Move here", "Ctrl+Alt+V"),
             ("find", "Search…", "Ctrl+F"),
         ],
     ),
@@ -93,17 +87,6 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("computer", "Computer", ""),
         ],
     ),
-    (
-        "Tabs",
-        &[
-            ("next", "Next tab", "Ctrl+Tab"),
-            ("previous", "Previous tab", "Ctrl+Shift+Tab"),
-            ("overview", "Show all tabs", "Ctrl+Shift+\\"),
-            LINE,
-            ("detach", "Move tab to new window", ""),
-            ("merge", "Merge all windows", ""),
-        ],
-    ),
 ];
 
 /// What files can have in common that are together. `byo-files` calls it that.
@@ -129,7 +112,7 @@ fn draw_menus(n: u64, page: &mut Page) {
     page.put_with("menu", &format!("bar{n}"), &bar, |page| {
         for (title, items) in MENUS {
             let id = format!("title{n}-{title}");
-            page.put_with("menu-item", &id, &[val("label", title)], |page| {
+            page.put_with("menu-item", &id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -140,6 +123,7 @@ fn draw_menus(n: u64, page: &mut Page) {
                     props.extend(name.starts_with('*').then(|| flag("alternate")));
                     let name = name.trim_start_matches('*');
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     let id = format!("do{n}-{name}");
                     if name != "stacks" {
                         page.put("menu-item", &id, &props);
@@ -464,19 +448,6 @@ impl Explorer {
             "new-tab" => return self.add_tab(number, None),
             "close-tab" => return self.close_active(number),
             "reopen" => return self.reopen(),
-            "next" => return self.step(number, 1, seat),
-            "previous" => return self.step(number, -1, seat),
-            "overview" => {
-                return self.page(|page| page.message("overview", &format!("tabs{number}"), &[]));
-            }
-            "detach" => {
-                let tab = self.window(number).filter(|w| w.tabs.len() > 1);
-                if let Some(tab) = tab.map(|w| w.active) {
-                    self.detach(tab, None);
-                }
-                return;
-            }
-            "merge" => return self.merge(number),
             "close" => return self.close(number),
             "close-all" => return self.close_all(),
             "back" | "forward" | "up" => (name, None),

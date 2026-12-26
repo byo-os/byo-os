@@ -144,7 +144,7 @@ fn is_checked(manager: &Manager, name: &str) -> Option<bool> {
 pub fn menus(manager: &Manager) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 for (i, (name, label, keys)) in items.iter().enumerate() {
                     if *name == "-" {
                         let line = [val("type", "separator")];
@@ -153,6 +153,7 @@ pub fn menus(manager: &Manager) -> Vec<Part> {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     if *name == "cores" {
                         props.extend(cores_item(manager.performance.each_core));
                     } else if let Some(is_on) = is_checked(manager, name) {

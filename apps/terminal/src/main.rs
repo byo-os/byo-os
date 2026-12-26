@@ -54,7 +54,7 @@ const TOO_SOON: Duration = Duration::from_secs(1);
 /// "Ctrl" is ⌘ on a Mac.
 type Item = (&'static str, &'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "", "");
-const MENUS: [(&str, &[Item]); 3] = [
+const MENUS: [(&str, &[Item]); 4] = [
     (
         "Shell",
         &[
@@ -82,7 +82,11 @@ const MENUS: [(&str, &[Item]); 3] = [
             ("larger", "Larger", "Ctrl++", "Ctrl++"),
             ("smaller", "Smaller", "Ctrl+-", "Ctrl+-"),
             ("normal", "Normal size", "Ctrl+0", "Ctrl+0"),
-            LINE,
+        ],
+    ),
+    (
+        "Window",
+        &[
             ("previous", "Previous tab", "Ctrl+Shift+[", "Ctrl+PageUp"),
             ("next", "Next tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
         ],
@@ -475,7 +479,7 @@ impl Terminal {
             page.put_with("menu", &format!("bar{n}"), &bar, |page| {
                 for (title, items) in MENUS {
                     let id = format!("title{n}-{title}");
-                    page.put_with("menu-item", &id, &[val("label", title)], |page| {
+                    page.put_with("menu-item", &id, &byo_kit::bar::title(title), |page| {
                         for (i, item) in items.iter().enumerate() {
                             self.draw_item(
                                 item,
@@ -499,6 +503,13 @@ impl Terminal {
         let keys = if self.style == KeyStyle::Mac { mac } else { pc };
         let mut props = vec![val("label", label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", keys)));
+        // What is standard in one menu isn't in another.
+        props.extend(match name {
+            "previous" => byo_kit::bar::standard("Window", "previous-tab"),
+            "next" => byo_kit::bar::standard("Window", "next-tab"),
+            "all" => byo_kit::bar::standard("Edit", "select-all"),
+            name => byo_kit::bar::standard("Edit", name),
+        });
         if name == "secure" {
             props.push(val("type", "checkbox"));
             flag_if(&mut props, "checked", self.is_secure);

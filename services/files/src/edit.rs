@@ -13,7 +13,7 @@ use crate::groups::Grouping;
 use crate::ops::{self, Job};
 use crate::page::{Files as _, Page};
 use crate::place;
-use crate::sources::{Question, Wants, Who};
+use crate::sources::{Question, Sources, Wants, Who};
 use crate::transfer::{TAR, ZIP};
 use crate::view::{Act, Mode, Status, Told, View};
 
@@ -25,7 +25,7 @@ type Item = (&'static str, &'static str, &'static str);
 /// How long after doing something someone still waits for what comes of it
 const SOON: Duration = Duration::from_secs(5);
 
-const FILES: [Item; 19] = [
+const FILES: [Item; 20] = [
     ("open", "Open", "Enter"),
     ("tab", "Open in new tab", "Ctrl+Enter"),
     ("with", "Open with", ""),
@@ -44,6 +44,7 @@ const FILES: [Item; 19] = [
     ("trash", "Move to trash", "Delete"),
     ("*delete", "Delete for good…", "Shift+Delete"),
     ("info", "Information", "Ctrl+I"),
+    ("share", "Share…", ""),
     ("favor", "Add to the sidebar", ""),
 ];
 
@@ -711,6 +712,7 @@ impl View {
                 }
             }
             "extract" => told.push(Told::Run(Job::Extract(selected, None))),
+            "share" if !selected.is_empty() => told.push(act(Act::Share(selected))),
             "extract-to" => told.push(act(Act::ExtractTo(selected))),
             "compress" | "compress-tar" if !selected.is_empty() => {
                 let kind = if name == "compress" { ZIP } else { TAR };
@@ -827,6 +829,64 @@ impl View {
             _ => return None,
         }
         Some(true)
+    }
+
+    /// What the standard Edit menu can do here for whoever has the keyboard in it: the seat, and each
+    /// with whether it can be done now. See `DESKTOP.md`.
+    pub(crate) fn standards(
+        &self,
+        sources: &Sources,
+    ) -> Option<(&str, bool, [(&'static str, bool); 5])> {
+        // Nobody says it if a list that had the keyboard is gone.
+        let is_there = |number: u64| self.panes.iter().any(|p| p.number == number);
+        let mut seats = self.seats.iter().rev();
+        let (seat, is_over, _) = seats.find(|(.., number)| is_there(*number))?;
+        if !self.settings.is_editable {
+            return None;
+        }
+        let is_trash = ops::is_in_trash(self.here());
+        let can = |what| sources.can(self.here(), what);
+        let is_some = !self.selected.is_empty();
+        let is_desk = self.is_desk() && self.settings.is_multiple;
+        let all = [
+            (
+                "cut",
+                is_some && !is_trash && (can("move") || can("remove")),
+            ),
+            ("copy", is_some),
+            ("paste", !is_trash && can("write")),
+            ("delete", is_some && can("remove")),
+            // Lists do that themselves.
+            ("select-all", is_desk),
+        ];
+        Some((seat.as_str(), *is_over, all))
+    }
+
+    /// Do one of them, as if someone had used the keys for it.
+    pub(crate) fn standard(
+        &mut self,
+        name: &str,
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        const CTRL: &[&str] = &["mod-ctrl"];
+        let (key, mods) = match name {
+            "undo" | "redo" | "cut" | "copy" | "paste" => match keys_of(name) {
+                Some(keys) => keys,
+                None => return false,
+            },
+            "delete" => ("Backspace", CTRL),
+            "select-all" => ("a", CTRL),
+            _ => return false,
+        };
+        let mut all = vec![val("key", key)];
+        all.extend(mods.iter().map(|m| flag(*m)));
+        match name {
+            "select-all" if self.is_desk() => self.desk_key(&all, folders, page, told),
+            _ => self.key(&all, seat, folders, page, told),
+        }
     }
 
     /// What can be done, as a menu. Apps for "Open with" come later.

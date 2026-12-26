@@ -3,10 +3,13 @@
 `byo-menus` adds to the [menu bar](../DESKTOP.md#menu-bars) what apps don't have themselves:
 
 - A menu with the name of the app: a window about it with its [credits](../../apps/licenses/LICENSES.md), what its `.desktop` file offers, hiding it, and quitting
-- A menu for its windows
+- [Edit](../DESKTOP.md#edit-and-window), for what has the focus. Apps that weren't made for BYO/OS only have it if something there says
+  what it can do, and if they have no menu with this name themselves
+- [Window](../windows/WINDOWS.md#the-menu-window), with all of its windows
 - Menu bars that someone has written for apps that have none, or not the one that they want
 
-Apps with menu bars of their own don't need any of this. Those with GTK and Qt come from
+Apps with menu bars of their own can [add items](../DESKTOP.md#edit-and-window) to the last two, or have others in the place of
+those that are there. Those with GTK and Qt come from
 [`byo-dbus`](../dbus/DBUS.md#menu-bars).
 
 ## Writing one

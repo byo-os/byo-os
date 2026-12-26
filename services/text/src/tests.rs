@@ -85,6 +85,47 @@ fn places_that_the_app_says() {
 }
 
 #[test]
+fn standard_edit_menu() {
+    let output = Output::default();
+    let mut t = Test(Daemon::new(output.clone(), "text".into()), output);
+    t.send("?expand 0 app:f kind=text-field default-value=\"one two\"");
+    let out = t.event("focus", "");
+    has(
+        &out,
+        "+app-actions actions0 for=app:f names=select-all \
+         disabled=\"undo redo cut copy paste paste-plain delete\" seat=c:s",
+    );
+    let choose = "!activate-action 0 text:actions0 seat=c:s name";
+    let out = t.send(&format!("{choose}=select-all"));
+    has(&out, "names=\"cut copy delete select-all\"");
+    has(&out, "!ack activate-action 0 handled=true");
+    let out = t.send(&format!("{choose}=cut"));
+    assert_eq!(t.text(), "");
+    has(&out, "names=\"undo paste paste-plain\"");
+    t.send(&format!("{choose}=undo"));
+    assert_eq!(t.text(), "one two");
+    t.event("keydown", "key=End");
+    t.send(&format!("{choose}=paste"));
+    assert_eq!(t.text(), "one twoone two");
+    // It is only changed if it says something else.
+    has_not(&t.event("textinput", "text=a"), "app-actions");
+    // Someone else can't do something for whoever has the focus.
+    let out = t.send("!activate-action 1 text:actions0 seat=c:other name=select-all");
+    has(&out, "!ack activate-action 1 handled=false");
+    has(&t.event("blur", ""), "-app-actions actions0");
+
+    t.send("?expand 1 app:f kind=text-field read-only value=x");
+    let out = t.event("focus", "over");
+    has(&out, "names=select-all");
+    has(&out, "seat=c:s over");
+    has(&t.send("-text-field app:f"), "-app-actions actions1");
+    // Nobody gets passwords.
+    t.send("?expand 2 app:p kind=text-field purpose=password default-value=x");
+    let out = t.send("!focus 1 app_-p-root seat=c:s .select app:p seat=c:s");
+    has(&out, "disabled=\"undo redo cut copy\"");
+}
+
+#[test]
 fn echoes_of_the_app_do_not_undo_typing() {
     let mut t = Test::new("value=\"\"");
     t.event("textinput", "text=a");

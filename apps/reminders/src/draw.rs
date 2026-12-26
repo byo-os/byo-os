@@ -989,6 +989,7 @@ fn items(reminders: &Reminders, start: &str, title: &str, items: &[Item], page: 
         let id = format!("{start}-{name}");
         let mut props = vec![val("label", *label)];
         props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+        props.extend(byo_kit::bar::standard(title, name));
         flag_if(&mut props, "disabled", !can(reminders, name));
         if let Some((kind, is_on)) = mark(reminders, name) {
             props.push(val("type", kind));
@@ -1058,7 +1059,7 @@ fn choices(reminders: &Reminders, name: &str) -> Vec<(String, String, Option<boo
 fn titles(reminders: &Reminders) -> Vec<Part> {
     let menus = MENUS.iter().map(|(title, all)| {
         Part::new("menu-item", format!("title-{title}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 items(reminders, "menu", title, all, page);
             });
         })

@@ -129,6 +129,36 @@ fn says(url: &str, title: &str, can_back: bool) -> Value {
 }
 
 #[test]
+fn standard_edit_menu() {
+    let (mut test, _) = Test::with("url=\"https://a.org/\"");
+    let shown = test.send("!focus 0 page-1 seat=c:s");
+    assert!(
+        shown.contains("+app-actions edit-1 for=app:v names=\"undo redo cut"),
+        "{shown}"
+    );
+    test.sent();
+    let shown = test.send("!activate-action 0 edit-1 name=paste-plain seat=c:s");
+    assert!(
+        shown.contains("!ack activate-action 0 handled=true"),
+        "{shown}"
+    );
+    assert_eq!(
+        test.got("view_paste").get("paste_mode").text(),
+        "PlainTextOnly"
+    );
+    let shown = test.send("!blur 0 page-1 seat=c:s");
+    assert!(shown.contains("-app-actions edit-1"), "{shown}");
+
+    let (mut test, _) = Test::with("untrusted html=\"<p>a\"");
+    let shown = test.send("!focus 0 page-1 seat=c:s");
+    assert!(shown.contains("names=\"copy select-all\""), "{shown}");
+    let shown = test.send("!activate-action 0 edit-1 name=paste seat=c:s");
+    assert!(shown.contains("handled=false"), "{shown}");
+    let shown = test.send("-web-view app:v");
+    assert!(shown.contains("-app-actions edit-1"), "{shown}");
+}
+
+#[test]
 fn a_page_for_an_app() {
     let mut test = Test::new();
     let start = (test.take)();

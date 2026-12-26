@@ -12,7 +12,7 @@ use std::time::{Duration, Instant};
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
-use byo_kit::out::{clean, val};
+use byo_kit::out::{clean, flag, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
@@ -496,6 +496,7 @@ impl Files {
             Act::Drag => self.drag(object, seat, selected),
             Act::DragFolder => self.drag(object, seat, vec![here]),
             Act::ExtractTo(files) => self.ask_where(object, files),
+            Act::Share(files) => self.share(object, &files, seat),
             Act::Reply(number, is_yes) => self.reply(object, number, is_yes),
             Act::Favor(paths, is_shown) => self.favor(object, &paths, is_shown),
             Act::PlaceMenu(mut at, index) => {
@@ -536,6 +537,20 @@ impl Files {
         self.sources.reply(number, reply);
         // Others may show it, too.
         self.each_view(|_, view, page| view.answered(number, page));
+    }
+
+    /// `byo-share` does all of it, and says when we don't need the object any more.
+    fn share(&mut self, object: &str, files: &[PathBuf], seat: &str) {
+        let Some(Object::View(view)) = self.objects.get(object) else {
+            return;
+        };
+        let paths: Vec<_> = files.iter().map(|p| p.to_string_lossy()).collect();
+        let mut props = vec![val("paths", paths.join("\n"))];
+        let window = view.settings.window.as_deref();
+        props.extend(window.map(|w| val("parent", w)));
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let id = format!("share{}", self.work.number());
+        self.out.batch(|em| em.upsert("share", &id, &props));
     }
 
     /// Have someone choose a folder that archives, or files in them, are extracted to.
@@ -636,6 +651,55 @@ impl Files {
             };
             let measured = measure(&paths, tell);
             let _ = sender.send(Input::Measured(object, paths, measured));
+        });
+    }
+
+    /// Say what the standard Edit menu can do with files where someone has the keyboard.
+    pub fn tell_actions(&mut self) {
+        let mut all = HashMap::new();
+        for (id, object) in &self.objects {
+            let Object::View(view) = object else {
+                continue;
+            };
+            let Some((seat, is_over, actions)) = view.standards(&self.sources) else {
+                continue;
+            };
+            let has_clip = self.work.clips.contains_key(seat);
+            let history = [
+                ("undo", !self.work.undo.is_empty()),
+                ("redo", !self.work.redo.is_empty()),
+            ];
+            let actions = actions.map(|(name, can)| (name, can && (name != "paste" || has_clip)));
+            let list = |wanted: bool| {
+                let some = history
+                    .iter()
+                    .chain(&actions)
+                    .filter(|(_, can)| *can == wanted);
+                some.map(|(name, _)| *name).collect::<Vec<_>>().join(" ")
+            };
+            let mut props = vec![
+                val("for", &**id),
+                val("names", list(true)),
+                val("disabled", list(false)),
+                val("seat", seat),
+            ];
+            props.extend(is_over.then(|| flag("over")));
+            all.insert(format!("{}-actions", view.prefix), props);
+        }
+        if all == self.acting {
+            return;
+        }
+        let before = std::mem::replace(&mut self.acting, all);
+        self.out.batch(|em| {
+            for id in before.keys().filter(|id| !self.acting.contains_key(*id)) {
+                em.destroy("app-actions", id)?;
+            }
+            for (id, props) in &self.acting {
+                if before.get(id) != Some(props) {
+                    em.upsert("app-actions", id, props)?;
+                }
+            }
+            Ok(())
         });
     }
 

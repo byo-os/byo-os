@@ -42,7 +42,7 @@ pub fn watch_window(
     };
     let display = display.display.as_ptr() as usize;
     let proxy = (**proxy).clone();
-    let wake = move || drop(proxy.send_event(WinitUserEvent::WakeUp));
+    let wake = move || _ = proxy.send_event(WinitUserEvent::WakeUp);
     let feed = gestures.feed.clone();
     let thread = std::thread::Builder::new().name("byo-gestures".into());
     let result = thread.spawn(move || {

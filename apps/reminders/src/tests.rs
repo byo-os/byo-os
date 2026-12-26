@@ -393,3 +393,28 @@ fn texts_that_cannot_be_saved_stay() {
     t.answer("put-reminder", "error=unhandled");
     assert_eq!(t.0.form, form);
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new();
+    let out = t.send("!share 0 main text=\"Buy *this*\\nSoon\" url=\"https://a.org/x\"");
+    assert!(out.contains("?put-reminder"), "{out}");
+    assert!(
+        out.contains("title=\"Buy *this*\" notes=Soon url=\"https://a.org/x\"")
+            || out.contains("title=\"Buy *this*\" notes=Soon url=https://a.org/x"),
+        "{out}"
+    );
+    assert_eq!(t.0.place, Place::All);
+    assert!(
+        t.send("!share 1 main title=\" \"")
+            .contains("handled=false")
+    );
+
+    // We may be there before the service is.
+    let (out, take) = test_out();
+    let mut early = Reminders::new(out, "reminders".into(), t.0.now);
+    early.commands(parse("!share 0 main text=Tea").unwrap());
+    assert!(!take().contains("?put-reminder"));
+    early.commands(parse("+calendars c:all version=1").unwrap());
+    assert!(take().contains("title=Tea"));
+}

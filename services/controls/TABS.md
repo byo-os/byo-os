@@ -31,6 +31,7 @@ hidden if there is only one tab.
 | `active` | The ID of the tab that is shown |
 | `order` | The IDs of all tabs, such as `"t2 t1"` |
 | `shared` | All tabs show the same thing, see below |
+| `window` | The `app-window` that it is in, if the app has several with tabs. The [Window menu](../DESKTOP.md#edit-and-window) of that has all that one can do with them |
 | `class` | Where it is. It needs a size of its own |
 
 If the app says `active` or `order`, only it can change them: it answers `!select` and `!move` with a patch.
@@ -107,6 +108,9 @@ wants them in its menus, sends these instead:
 .step docs by=-1
 .overview docs
 ```
+
+The menu Window has these, too, with “Move tab to new window” and “Merge all windows” if the view is `detachable`. For the
+latter, there is an `!attach` for each tab of the other windows.
 
 A new tab and closing one have no keys here, as those belong to the menus of the app, with ⌘T and ⌘W.
 

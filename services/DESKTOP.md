@@ -28,7 +28,7 @@ What is here applies to all of them:
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
 | `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
 | `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
-| `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars) | `org.gtk.Actions` |
+| `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars), and [what has the focus](#edit-and-window) | `org.gtk.Actions` |
 | `appearance`                  | [Dark mode and so on](#appearance)      | `portal.Settings`   |
 | `media-player`                | [What is playing](#media-players)       | MPRIS               |
 | `file-dialog`                 | [Choosing files](#file-dialogs)         | `portal.FileChooser` |
@@ -190,7 +190,7 @@ parent.
 | `window`   | The `app-window`                                                      |
 | `app-id`   | Or, without `window`, that of all windows with this `app-id`          |
 | `priority` | A number, 0 without it. Only the menu bar with the highest is shown   |
-| `standard` | `app` or `window`: it isn't a menu bar, but a single menu that every app has, before or after the others. `label` is what it is called |
+| `standard` | `app`, `edit` or `window`: it isn't a menu bar, but a single menu that every app has, before, between or after the others. `label` is what it is called |
 
 Keys still go to the app, as `shortcut` only says what to show. A title with the flag `submenu`
 gets `!open-menu` before it is shown.
@@ -198,6 +198,67 @@ gets `!open-menu` before it is shown.
 The standard menus come from [`byo-menus`](menus/MENUS.md), and so do menu bars for apps that have
 none, which anyone can write. Those of apps with GTK and Qt come from
 [`byo-dbus`](dbus/DBUS.md#menu-bars).
+
+### Edit and Window
+
+[`byo-menus`](menus/MENUS.md) makes these two for every app, so no app has to write them. Edit has Undo, Redo, Cut, Copy, Paste,
+Paste and match style, Delete, Select all, and Emoji and symbols. Window has the size and place of the window, spaces, tabs, and
+all windows of the app. An app that has something to add names its own titles with `standard`, and what takes the place of
+an item that is there anyway:
+
+```
++menu bar window=main {
+  +menu-item edit label="Edit" standard=edit {
+    +menu-item undo label="Undo moving" shortcut="Ctrl+Z" standard=undo
+    +menu-item find label="Find…" shortcut="Ctrl+F" standard=find
+    +menu-item mix label="Mix colors"
+  }
+  +menu-item window label="Window" standard=window { +menu-item float label="Always in front" }
+}
+```
+
+`Mix colors` is added to Edit then. The others get `!activate` if nothing that has the focus can do it. With `disabled`, they
+can't be chosen.
+
+| In    | Names for `standard`                                                              |
+|-------|-----------------------------------------------------------------------------------|
+| Edit  | `undo`, `redo`, `cut`, `copy`, `paste`, `paste-plain`, `delete`, `select-all`, and those that are only there if someone knows them: `find`, `find-next`, `find-previous`, `replace` |
+| Window | `previous-tab`, `next-tab`, `all-tabs`, `detach-tab`, `merge-windows`, only for apps with tabs |
+
+A program in Rust gets these props from `byo_kit::bar::title` and `standard`. The menus are there if the app has such a title, or
+is `native`. Others, such as those with GTK, keep the Edit that they have.
+
+**Whatever has the focus** says what can be done with it, in an `app-actions` object that is only there as long as it has it:
+
+```
++app-actions actions0 for=notes-app:title names="cut copy select-all" disabled="undo redo paste" seat=compositor:seat
+!activate-action 0 actions0 name=copy seat=compositor:seat
+```
+
+| Prop       | Meaning                                                                       |
+|------------|-------------------------------------------------------------------------------|
+| `for`      | The object with the focus                                                     |
+| `names`    | What can be done now                                                          |
+| `disabled` | What it knows, but can't do now                                               |
+| `seat`     | Whose focus it is                                                             |
+| `over`     | A flag: something else [below it](../system/compositor/INPUT.md#focus-over-focus) has the focus, too. It isn't meant if it belongs to another program, such as the field of a command palette |
+
+Fields for text, `editable` views of files, lists that several items can be selected in, and websites do this by themselves. So Edit
+works in an app that does nothing at all for it. An app that draws everything itself, or a daemon with a type of its own, can make
+such an object, too, with `for` and `seat` as soon as it gets `!focus`. With `window` instead of these, it is for the whole window.
+A `tab-view` has one for its tabs.
+
+Who does it is found in this order: what has the focus, the `app-actions` of the window, the item of the app. As with keys, what the
+first can't do now goes to the next one.
+
+- The keys go to whatever has the focus, as ever. Menus only show them, so nothing happens twice.
+- `!activate-action` is only sent by `byo-menus`, once someone has chosen the item. Apps may not send it, nor choose something in these
+  menus, or they could [paste for people](../system/orchestrator/FIREWALL.md#pasting-from-a-menu).
+
+An item with `type=items` stands for all items of the menu or item that `from` names, without those that are `standard`. This is how
+those of the app get into the menus of `byo-menus`. Whoever shows menus uses `byo_kit::bar::items` for it.
+
+### The menu of the computer
 
 Whoever has a menu for the computer itself, such as the panel, makes a `system-menu`. Others can
 choose from it with `.choose panel:system name=off`: `about`, `settings`, `force`, `sleep`, `restart`,

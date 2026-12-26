@@ -377,3 +377,17 @@ fn ending() {
         t.read("Work/Plan B.md")
     );
 }
+
+#[test]
+fn sharing() {
+    let mut t = Test::new("sharing", &FILES);
+    let out = t.send("!activate 0 menu-share seat=c:s");
+    assert!(out.contains("+share share parent=w title=Plan"), "{out}");
+    assert!(out.contains("More bread"), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+    t.send("!share 0 main text=\"Look at *this*\" title=Look url=\"https://a.org/x\"");
+    assert_eq!(t.open(), "Look at *this*");
+    let text = t.notes.open.as_ref().unwrap().content.rich.to_plain();
+    assert_eq!(text.trim_end(), "Look at *this*\n\nhttps://a.org/x");
+    assert!(t.titles().contains(&"Apples"));
+}

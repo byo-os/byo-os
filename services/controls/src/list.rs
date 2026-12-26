@@ -475,6 +475,12 @@ impl List {
         self.current = Some(index);
         before != (self.selected.clone(), self.current)
     }
+
+    /// Returns whether that is something new.
+    fn select_all(&mut self) -> bool {
+        let all = Ranges::parse("all", self.count);
+        std::mem::replace(&mut self.selected, all) != self.selected
+    }
 }
 
 /// How far one has to move something that is pressed until it is dragged.
@@ -502,6 +508,25 @@ impl Lists {
     pub fn is_pressed(&self, item: &str) -> bool {
         let list = self.items.get(item).and_then(|i| self.lists.get(&i.list));
         list.is_some_and(|l| l.pressed.is_some())
+    }
+
+    /// A list with the focus says what the standard menus can do with it, see `DESKTOP.md`.
+    fn tell_actions(&self, out: Out, id: &str, props: &[Prop]) -> io::Result<()> {
+        let list = &self.lists[id];
+        let actions = format!("{}-actions", list.prefix);
+        if list.selection != Selection::Multiple {
+            return Ok(());
+        }
+        if !list.has_focus {
+            return Emitter::new(out).frame(|em| em.destroy("app-actions", &actions));
+        }
+        let mut all = vec![
+            Prop::val("for", id.to_owned()),
+            Prop::val("names", "select-all"),
+            Prop::val("seat", text(props, "seat").to_owned()),
+        ];
+        all.extend(flag(props, "over").then(|| Prop::flag("over")));
+        Emitter::new(out).frame(|em| em.upsert("app-actions", &actions, &all))
     }
 
     fn event(&mut self, out: Out, kind: &'static str, id: &str, props: &[Prop]) -> io::Result<()> {
@@ -588,7 +613,7 @@ impl Lists {
         });
         list.kind = kind;
         list.update(props);
-        for part in ["root", "scroll", "content"] {
+        for part in ["root", "scroll", "content", "actions"] {
             let part = format!("{prefix}-{part}");
             self.parts.insert(part, id.to_owned());
         }
@@ -840,7 +865,19 @@ impl Lists {
         let mut handled = true;
         let is_new = match (kind, index) {
             ("focus" | "blur", _) => {
+                let had_focus = list.has_focus;
                 list.has_focus = kind == "focus";
+                let kind = if list.has_focus { "focus" } else { "blur" };
+                let events = list.props.get("events").map_or("", String::as_str);
+                let is_wanted = events.split([',', ' ']).any(|e| e == kind);
+                if had_focus || list.has_focus {
+                    self.tell_actions(&mut *out, &id, props)?;
+                }
+                if is_wanted {
+                    let names = ["seat", "over"];
+                    let known = props.iter().filter(|p| names.contains(&p.key())).cloned();
+                    self.event(&mut *out, kind, &id, &known.collect::<Vec<_>>())?;
+                }
                 self.refresh(out, &id)?;
                 return Ok(true);
             }
@@ -908,10 +945,7 @@ impl Lists {
                     self.event(out, "open", &id, &open)?;
                     return Ok(true);
                 }
-                "a" if toggle && list.selection == Selection::Multiple => {
-                    let all = Ranges::parse("all", list.count);
-                    std::mem::replace(&mut list.selected, all) != list.selected
-                }
+                "a" if toggle && list.selection == Selection::Multiple => list.select_all(),
                 // Those with other keys mean something else.
                 _ if toggle || flag(props, "mod-alt") => return Ok(false),
                 key => {
@@ -922,6 +956,11 @@ impl Lists {
                     list.choose(index, extend, false)
                 }
             },
+            ("activate-action", None)
+                if text(props, "name") == "select-all" && list.selection == Selection::Multiple =>
+            {
+                list.select_all()
+            }
             _ => return Ok(false),
         };
         if is_new {
@@ -969,12 +1008,19 @@ impl Lists {
     }
 
     /// Returns whether it was one of ours.
-    pub fn destroy(&mut self, id: &str) -> bool {
-        let is_ours = self.lists.remove(id).is_some() || self.items.remove(id).is_some();
+    pub fn destroy(&mut self, out: Out, id: &str) -> io::Result<bool> {
+        let list = self.lists.remove(id);
+        // Nobody says that the focus is gone if what had it is.
+        let is_told = |l: &&List| l.has_focus && l.selection == Selection::Multiple;
+        if let Some(list) = list.as_ref().filter(is_told) {
+            let actions = format!("{}-actions", list.prefix);
+            Emitter::new(out).frame(|em| em.destroy("app-actions", &actions))?;
+        }
+        let is_ours = list.is_some() || self.items.remove(id).is_some();
         if is_ours {
             self.parts.retain(|_, owner| owner != id);
         }
-        is_ours
+        Ok(is_ours)
     }
 }
 

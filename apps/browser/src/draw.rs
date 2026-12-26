@@ -19,7 +19,7 @@ const ROW: usize = 48;
 /// A name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
-pub const MENUS: [(&str, &[Item]); 6] = [
+pub const MENUS: [(&str, &[Item]); 7] = [
     (
         "File",
         &[
@@ -32,6 +32,7 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("reopen", "Open closed tab again", "Ctrl+Shift+T"),
             LINE,
             ("install", "Install as app…", ""),
+            ("share", "Share…", ""),
             LINE,
             ("close-tab", "Close tab", "Ctrl+W"),
             ("close", "Close window", "Ctrl+Shift+W"),
@@ -46,7 +47,7 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("cut", "Cut", "Ctrl+X"),
             ("copy", "Copy", "Ctrl+C"),
             ("paste", "Paste", "Ctrl+V"),
-            ("paste-plain", "Paste without styles", "Ctrl+Shift+V"),
+            ("paste-plain", "Paste and match style", "Ctrl+Shift+V"),
             ("select-all", "Select all", "Ctrl+A"),
             LINE,
             ("find", "Find…", "Ctrl+F"),
@@ -95,6 +96,13 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             LINE,
             ("popups", "Block pop-up windows", ""),
             ("scripts", "Allow scripts", ""),
+        ],
+    ),
+    (
+        "Window",
+        &[
+            ("previous-tab", "Previous tab", "Control+Shift+Tab"),
+            ("next-tab", "Next tab", "Control+Tab"),
         ],
     ),
 ];
@@ -1145,19 +1153,20 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         "stop" => tab.is_loading,
         "reload" | "reload-all" | "zoom-in" | "zoom-out" | "zoom-none" | "source" | "mute"
         | "find" | "find-next" | "find-previous" | "fill" => has_page,
-        "mark" => has_page && !address::is_blank(&tab.url),
+        "mark" | "share" => has_page && !address::is_blank(&tab.url),
         "install" => {
             // Others can be read and changed by anyone in the network.
             let url = byo_webview::url::Url::parse(&tab.url);
             has_page && !window.is_private && url.is_some_and(|url| url.is_safe())
         }
         "history" => !window.is_private,
+        "previous-tab" | "next-tab" => window.tabs.len() > 1,
         "restore" => !browser.places.before.is_empty(),
         _ => true,
     };
     let all = MENUS.iter().map(|(title, items)| {
         Part::new("menu-item", format!("title-{title}-{n}"), |id, page| {
-            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+            page.put_with("menu-item", id, &byo_kit::bar::title(title), |page| {
                 if *title == "Options" {
                     page.put_with(
                         "menu-item",
@@ -1195,6 +1204,7 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                         flag_if(&mut props, "checked", is_on);
                     }
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    props.extend(byo_kit::bar::standard(title, name));
                     flag_if(&mut props, "disabled", !is_possible(name));
                     page.put("menu-item", &format!("menu-{name}-{n}"), &props);
                 }

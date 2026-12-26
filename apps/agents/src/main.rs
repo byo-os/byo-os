@@ -243,6 +243,8 @@ struct App {
     links: BTreeMap<u64, Link>,
     chats: BTreeMap<u64, Chat>,
     asks: Vec<Ask>,
+    /// What someone shares, text and files, until there is a session
+    shared: Vec<(String, Vec<PathBuf>)>,
     terminals: BTreeMap<u64, Terminal>,
     /// For numbers of all of these
     next: u64,
@@ -327,6 +329,7 @@ impl App {
             links: BTreeMap::new(),
             chats: BTreeMap::new(),
             asks: Vec::new(),
+            shared: Vec::new(),
             terminals: BTreeMap::new(),
             next: 0,
             current: None,
@@ -640,6 +643,7 @@ impl App {
         let key = self.next;
         self.chats.insert(key, Chat::new(agent, folder));
         self.choose(Some(key));
+        self.add_shared();
         self.begin(key);
         self.focus("");
     }
@@ -710,6 +714,45 @@ impl App {
         }
         if !files.is_empty() {
             self.attach(files);
+        }
+    }
+
+    /// Someone shares something with us. It goes into what they write, and nothing is sent before they do that.
+    fn receive(&mut self, props: &[Prop]) -> bool {
+        let of = |name| get(props, name).unwrap_or_default().trim();
+        let parts = [of("text"), of("url")];
+        let parts = parts.into_iter().filter(|p| !p.is_empty());
+        let text = parts.collect::<Vec<_>>().join("\n");
+        let paths = of("paths").lines().map(PathBuf::from);
+        let paths: Vec<_> = paths.filter(|p| !p.is_dir()).collect();
+        if text.is_empty() && paths.is_empty() {
+            return false;
+        }
+        self.shared.push((text, paths));
+        self.open();
+        if self.chat().is_none() && self.sheet.is_none() {
+            self.new_session(None);
+        }
+        self.add_shared();
+        true
+    }
+
+    /// Without a session, it waits for the next one.
+    fn add_shared(&mut self) {
+        let Some(key) = self.current.filter(|key| self.chats.contains_key(key)) else {
+            return;
+        };
+        for (text, paths) in std::mem::take(&mut self.shared) {
+            self.attach(paths);
+            let Some(chat) = self.chats.get_mut(&key).filter(|_| !text.is_empty()) else {
+                continue;
+            };
+            if !chat.draft.trim().is_empty() {
+                chat.draft += "\n\n";
+            }
+            chat.draft += &text;
+            chat.renew_field();
+            self.keep_draft(key);
         }
     }
 
@@ -1253,6 +1296,7 @@ impl App {
                 let paths = get(props, "paths").unwrap_or_default().lines();
                 self.open_paths(paths.map(PathBuf::from).collect());
             }
+            ("main", "share") => return self.receive(props),
             ("main", "activate") => self.open(),
             ("main", "action") => {
                 self.open();
