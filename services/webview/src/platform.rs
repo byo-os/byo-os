@@ -2,10 +2,11 @@
 //!
 //! On Linux, that is a socket with file descriptors, and the compositor can open the memory of pages itself. On macOS,
 //! the engine only takes Mach ports, and pages are in an `IOSurface`, which has to be copied for the compositor.
-//! `BROWSER.md` says more.
+//! `WEBVIEW.md` says more.
 //!
 //! Both have the same functions:
 //! - `start` runs the hub, and returns a `Sender` and a `Receiver` for messages.
+//! - `cut_off` takes away its network, where `can_cut_off` says that this works.
 //! - `Handle` is a file or memory that comes with a message.
 //! - `Pixels` is a picture in such memory, which a `buffer` can show.
 

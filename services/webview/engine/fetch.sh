@@ -1,5 +1,5 @@
 #!/bin/sh
-# Download the engine of the browser, which is a release of Ladybird (https://ladybird.org), to
+# Download the engine for websites, which is a release of Ladybird (https://ladybird.org), to
 # ~/.local/share/byo/ladybird-<version>, or the folder that is given. The version has to be the one of the schema next to
 # this file, as others speak another language. This is for Linux, and for macOS on Apple silicon.
 set -eu

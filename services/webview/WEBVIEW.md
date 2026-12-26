@@ -1,0 +1,221 @@
+# Websites in apps
+
+`byo-webview` shows websites and other pages for any app, as `web-view`. It draws them with the engine of
+[Ladybird](https://ladybird.org), which it talks to over a socket, or Mach ports on macOS. Ladybird is a separate download, and
+still an **early version**: many websites work, some don't.
+
+```
++web-view page url="https://example.org/" class="flex-1" events="state,link"
+```
+
+```
+app  --- +web-view --->  byo-webview  <--- socket --->  ladybird-hub  <--->  WebContent, RequestServer …
+                              |                                                   |
+                      +buffer path=/proc/… ------> compositor <---- shared memory +
+```
+
+What is inside of the `web-view` is shown until there is something of the page to see. So an app can put its background or a
+`progress-bar` there.
+
+## Props
+
+| Prop             | Meaning                                                                                        |
+|------------------|------------------------------------------------------------------------------------------------|
+| `url`            | `http:`, `https:`, `about:` or `data:`. Files aren't opened, as an app may not be allowed to read them |
+| `html`           | A page of the app itself, instead of a `url`                                                   |
+| `untrusted`      | A flag: the `html` is [from someone else](#documents-of-others)                                |
+| `remote-content` | A flag for those: pictures of websites are loaded                                              |
+| `private`        | A flag: nothing that the page stores is kept                                                   |
+| `scope`          | An address. Pages that don't begin with it aren't opened here, but told with `!link`           |
+| `page`           | A number from `!window`, instead of a `url`: the page that another one has opened              |
+| `hidden`         | A flag: nobody sees it now. The page is told, and draws nothing                                |
+| `fullscreen`     | A flag: it fills the screen. Escape leaves that                                                |
+| `window`         | The `app-window` that file dialogs belong to                                                   |
+| `app-name`, `app-id` | What notifications, downloads and players say whose they are                               |
+| `own-keys`       | Keys that the page doesn't get, such as `"Ctrl+W F11"`                                         |
+| `events`         | Which of the events below the app wants to have                                                |
+| `class`, `width`, `height`, `order` | As for a `view`                                                             |
+
+If `url` or `html` changes, the other page is loaded. Other props can change without that, except for `private`, `untrusted` and
+`remote-content`, which begin anew.
+
+## Events
+
+They only come if they are in `events`, except for `!close`.
+
+| Event         | Props                                | Meaning                                                              |
+|---------------|--------------------------------------|----------------------------------------------------------------------|
+| `!state`      | `url`, `title`, `zoom`, `error`, flags `loading`, `back`, `forward`, `muted`, `audible` | All that is known, each time that something is different. `error` is `no-engine`, `failed` or `crashed` |
+| `!icon`       | `data`                               | The icon of the website, a PNG file in base64, or empty              |
+| `!link`       | `url`, `reason`, `seat`              | A link that isn't opened here. `reason` is `scope`, `window` (it wants a new one, and the app doesn't have `window` in `events`), `menu` (someone has chosen that) or `document` |
+| `!window`     | `page`, `url`, `width`, `height`, flag `popup` | The page has opened another one. A `web-view` with that `page` shows it. If there is none after 10 seconds, it ends |
+| `!blocked`    | `pictures`                           | How many pictures of websites were left out of a document            |
+| `!hover`      | `url`                                | Where the link goes that the pointer is over. Without it, there is none |
+| `!found`      | `at`, `total`                        | For `.find`. `at` begins with 0                                      |
+| `!fullscreen` | flag `on`                            | The page wants to fill the screen, or not any more                   |
+| `!raise`      |                                      | Someone wants to see it, by its notification for example             |
+| `!key`        | as `keydown`                         | A key that the page did nothing with, so it can be a shortcut of the app |
+| `!close`      |                                      | The page can go away now: it has closed itself, or agrees to `.close` |
+
+## Messages
+
+`.load url=…`, `.reload` (`all` without the cache), `.stop`, `.back`, `.forward`, `.zoom by=in` (or `out`, `none`), `.find text=…`, `.next`,
+`.previous`, `.find-end`, `.undo`, `.redo`, `.cut`, `.copy`, `.paste` (`plain`), `.select`, `.mute`, `.download url=…`, `.focus seat=…`,
+`.again` (after an `error`) and `.close`, which asks the page first, as someone may have typed something there.
+
+`?forget` deletes everything that the pages of this app have stored. The views are empty after that, until there is a `.load`.
+If nothing of it can be deleted now, the answer has an `error`.
+
+There is no message to run scripts in a page: the engine has none that says what comes out of it.
+
+## What it does by itself
+
+- Questions of pages, such as `confirm()`, names and passwords for a website, and whether it may use the camera, are cards in
+  front of the page. Only this view waits for them.
+- Menus of the right button and of a `select`, dialogs for files, and the clipboard.
+- Downloads are `task` objects, notifications are `notification`, and what plays is a `media-player`.
+- Input methods. Those don't see what is typed into fields for passwords.
+- If there is no engine, it says so, and offers to download it. If the engine crashes, the pages are loaded again, unless that
+  happens three times in a minute.
+- If the daemon itself crashes, views with a `url` go on at the address where they were. What was typed is lost, and private views
+  begin anew.
+
+## Who knows what
+
+An app only sees and controls its own views, as with all objects. Each has an engine of its own, with its own processes and its
+own folder, so there is nothing that they could share by mistake:
+
+| Views                    | Where their engine stores things                                      |
+|--------------------------|------------------------------------------------------------------------|
+| of an app                | `~/.local/share/byo-os/webview/<name of its process>`                  |
+| with `private`           | a folder for a while, `0700`, in `$XDG_RUNTIME_DIR` if there is one    |
+| with `untrusted`         | the same, apart from the other private ones                            |
+
+- Views of one app share their engine, so the second one opens faster. It ends 20 seconds after the last view.
+- The name is that of the process, such as `app-org_example_Mail`. The same program has another name if it is started from a
+  terminal, or a second time at once, and then it has other cookies, too. Those called `attached-…` keep nothing.
+- What people do in the browser is only known to the [browser](../../apps/browser/BROWSER.md). No app can ask for its cookies.
+- An app can read everything that happens in its views, as it has made them: don't type passwords of others into an app that you
+  don't trust. That is so everywhere, which is why logging in should happen in the browser.
+
+## Documents of others
+
+Mail and the like comes from people who may want something bad. With `untrusted`, a page has no scripts, no network, and can't lead
+anywhere:
+
+```
++web-view mail untrusted html="…" events="link,blocked"
+```
+
+`!blocked pictures=3` says that there were pictures of websites, which tell the sender that someone has read it. If the reader wants
+to see them, set `remote-content`.
+
+Each of these is enforced by someone else, and some by several, in case one of them is wrong:
+
+|                              | Our filter (`html.rs`) | The engine                                  | The system         |
+|------------------------------|------------------------|---------------------------------------------|--------------------|
+| No scripts                   | leaves them out        | they are turned off; the page forbids them (CSP) |               |
+| No forms, frames, plugins    | leaves them out        | the page forbids them (CSP)                 |                    |
+| No network                   | leaves out all addresses that would be loaded, also in styles | the page forbids it (CSP) | Linux: the engine is in a namespace without a network |
+| No navigation                | leaves out `meta refresh`, and links have an address that only we know | is stopped when it says that one begins | |
+| Links are told               | see above              | asks us whether another app should open it   |                    |
+| Nothing is stored            |                        | the views are private                       | the folder is deleted |
+| No pasting, downloads, questions, dialogs | | it asks us for each, and we say no         |                    |
+
+What this doesn't do:
+
+- **On macOS**, and on Linux where people may not make namespaces (some distributions forbid that, and so does Docker), nothing but the
+  filter and the engine keep a document from the network. The log says so at the start.
+- **With `remote-content`**, there is a network. Then the filter and the engine only let pictures through, and those can be from
+  anywhere that is encrypted. Whoever has sent them learns when they were seen, and from which address.
+- **An error in the engine** could still be used by a document that is made for that, as it reads the HTML, the styles and the pictures. Each page
+  is in a sandbox of Ladybird, but we don't add another one around it, besides that for the network.
+- A document can look like anything, also like a card of ours. It can't do anything with what is typed there, as there are no forms or scripts.
+- The engine doesn't let us say "never go anywhere": we stop a page once it says that it begins to load. That is why the links are
+  replaced before.
+
+Links only work this way if the engine asks us about an address that it doesn't know while scripts are off. Its source
+code says that it does. It is one of the first things to check with a new version of it.
+
+## The engine
+
+It is a release of Ladybird as it is, with a checksum that is in `engine/fetch.sh`, which the daemon and the browser run if someone
+wants that. They look for it in
+
+1. `$BYO_LADYBIRD`
+2. `~/.local/share/byo/ladybird-<version>`
+3. `/usr/lib/byo/ladybird-<version>` and `/usr/local/lib/byo/ladybird-<version>`
+4. `/opt/ladybird`, where its own packages are, or `/Applications` on macOS
+
+and only take the version that they know, as the messages change with each.
+
+In these folders, the hub is `libexec/ladybird-hub`, or `Ladybird.app/Contents/MacOS/ladybird-hub` on macOS.
+
+### Getting it on a Mac
+
+```
+sh services/webview/engine/fetch.sh
+```
+
+It needs Apple silicon and macOS 14.4 or newer, but nothing from Homebrew, and nothing is built. The script downloads the
+disk image of Ladybird's own release (84 MB), and copies `Ladybird.app` out of it (250 MB) to
+`~/.local/share/byo/ladybird-<version>`. If you have the same version in `/Applications`, that is used, but it updates itself
+if you let it, and then another version is there that we can't talk to.
+
+To build it instead, for example to look for an error in it, get the source archive of the same version from
+[releases.json](https://download.ladybird.org/releases.json), and follow its `Documentation/BuildInstructionsLadybird.md`. That
+takes long and needs Xcode 26. Then set `BYO_LADYBIRD` to `Build/release/bin` in it, where `Ladybird.app` is.
+
+### Another version
+
+The messages are in `engine/<version>.schema`, made from the sources of Ladybird:
+
+```
+python3 -I services/webview/engine/schema.py <sources of Ladybird> <version> > services/webview/engine/<version>.schema
+```
+
+Then change the version in `src/hub.rs` and `engine/fetch.sh`, with the checksums for Linux and macOS from
+[releases.json](https://download.ladybird.org/releases.json), and run the tests: they check that all messages that we use are
+still there and have the same fields.
+
+### On macOS
+
+The messages are the same, but nearly everything around them is not. All of that is in `src/platform/`.
+
+- **The connection** isn't a socket. Ladybird's processes only talk over Mach ports there, and there is no option for something
+  else. We register a name (`bootstrap_register`), start the hub with `--ui-mach-server=<name>`, and it asks there for its two
+  ports. Only the process that we have started gets them. Each message is a Mach message then, with files as "file ports".
+  Once nobody has a right to send any more, the other side has ended, and the kernel says so.
+- **Pages** are drawn into an `IOSurface`, also with `--force-cpu-painting`. The message only has a port for it, and nothing that
+  has a name, so the compositor can't open it. We copy what is new in it to shared memory with a name (`byo::memory::Shared`) for
+  each frame. There is one copy for each surface, and the engine gets a surface back when the compositor has read its copy.
+- **Icons and mouse pointers** are in POSIX shared memory without a name, which can be mapped, but not read like a file. They
+  are copied, too.
+- **Keys**: the engine expects those of a Mac there, so ⌘ stays ⌘. With `style=pc`, Control becomes ⌘ for it instead.
+
+`src/platform/message.rs` has the layout of the messages, and is also tested on Linux. If a page stays white, look at what the
+daemon or the browser writes to stderr: "the hub: …" is about the connection, "a picture can't be shared" about the copies.
+
+## What is where
+
+| File           | What it does                                                                     |
+|----------------|----------------------------------------------------------------------------------|
+| `webviews.rs`  | All views, their engines, and what happens between the two                       |
+| `view.rs`      | What an app wants of one, and what it looks like                                 |
+| `place.rs`     | Whose pages share an engine, and where that stores things                        |
+| `html.rs`      | Takes everything out of a document that it shouldn't have                        |
+| `url.rs`       | Addresses, and whether one is within another                                     |
+| `wire.rs`      | Reads and writes messages of the engine, as the schema says                      |
+| `hub.rs`       | Starts the engine, and talks to it                                               |
+| `platform.rs`  | What depends on the system, with a file for each in `platform/`                  |
+| `frames.rs`    | Turns the memory that pages are drawn to into `buffer` objects                   |
+| `keys.rs`      | Keys, pointers and wheels, as the engine wants them                              |
+| `asks.rs`, `cards.rs` | What pages ask for, such as `confirm()` and the camera, and how that looks |
+| `exchange.rs`, `downloads.rs` | The clipboard, files and downloads                                |
+
+The browser uses all but the first three as a library.
+
+## What is missing
+
+Scripts of apps in pages, printing, passkeys, picture-in-picture, asking for the location, dropping files on pages, and saved
+passwords, which only the browser has. Notifications only come while the page is open.

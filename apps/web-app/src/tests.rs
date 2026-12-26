@@ -1,0 +1,161 @@
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+use crate::store::tests::{Folder, found};
+
+struct Test {
+    app: WebApp,
+    take: Box<dyn Fn() -> String>,
+    store: Store,
+    id: String,
+    _folder: Folder,
+}
+
+impl Test {
+    /// An app with everything below `https://www.a.org/notes/`, and what it has drawn
+    fn new(name: &str) -> (Self, String) {
+        let folder = Folder::new(name);
+        let store = Store::new(folder.0.clone());
+        let app = store.install(&found(), "Notes").unwrap();
+        let id = app.id.clone();
+        let (out, take) = test_out();
+        let app = WebApp::new(out, store.clone(), app, None);
+        let mut test = Self {
+            app,
+            take: Box::new(take),
+            store,
+            id,
+            _folder: folder,
+        };
+        let shown = test.send("+opener apps:opener");
+        (test, shown)
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        for command in parse(text).unwrap() {
+            self.app.command(command);
+        }
+        (self.take)()
+    }
+}
+
+#[test]
+fn a_window_without_a_browser() {
+    let (mut test, shown) = Test::new("window");
+    for part in [
+        "+app main app-id=org.byo.WebApp.a_org_",
+        "+app-window w-0",
+        "+web-view page-0",
+        "url=https://www.a.org/notes/",
+        "scope=https://www.a.org/notes/",
+        "background-color=#001020",
+    ] {
+        let shown = shown.replace('"', "");
+        assert!(shown.contains(part), "{part} in {shown}");
+    }
+    let out = test.send("!state 0 page-0 url=\"https://www.a.org/notes/x\" title=X back");
+    assert!(out.contains("X — Notes"), "{out}");
+    // Only what is different is drawn.
+    assert!(!out.contains("+web-view"), "{out}");
+    let out = test.send("!activate 0 menu-back-0 !activate 1 menu-zoom-in-0");
+    assert!(
+        out.contains(".back page-0") && out.contains(".zoom page-0 by=in"),
+        "{out}"
+    );
+    // One of its shortcuts, while it runs
+    let out = test.send("!action 0 main name=go-0");
+    assert!(
+        out.contains(".load page-0") && out.contains("notes/new") && out.contains(".activate w-0"),
+        "{out}"
+    );
+    assert!(
+        test.send("!action 1 main name=go-7")
+            .contains("handled=false")
+    );
+    // The page is asked first.
+    let out = test.send("!close 0 w-0");
+    assert!(
+        out.contains(".close page-0") && !test.app.is_over(),
+        "{out}"
+    );
+    test.send("!close 0 page-0");
+    assert!(test.app.is_over());
+}
+
+#[test]
+fn links_to_elsewhere() {
+    let (mut test, _) = Test::new("links");
+    // It wants to log in somewhere else first.
+    let out = test.send("!link 0 page-0 url=\"https://login.org/\" reason=scope");
+    assert!(
+        !out.contains("?open") && out.contains("+button do-here-0"),
+        "{out}"
+    );
+    let out = test.send("!press 0 do-here-0");
+    assert!(
+        out.contains(".load page-0") && !out.contains("scope=") && !out.contains("do-here"),
+        "{out}"
+    );
+    let out = test.send("!state 0 page-0 url=\"https://login.org/\" title=\"Log in\"");
+    assert!(
+        out.contains("+text site-0") && out.contains("login.org"),
+        "{out}"
+    );
+    // Back at its own pages, everything else is for the browser again.
+    let out = test.send("!state 1 page-0 url=\"https://www.a.org/notes/\" title=Notes");
+    assert!(
+        out.contains("scope=") && !out.contains("+text site-0"),
+        "{out}"
+    );
+    let out = test.send("!link 1 page-0 url=\"https://b.org/\" reason=scope");
+    assert!(out.contains("?open") && out.contains("b.org"), "{out}");
+    // Someone wants that everything is here.
+    let out = test.send("!activate 0 menu-follow-0");
+    assert!(
+        out.contains("+web-view page-0") && !out.contains("scope="),
+        "{out}"
+    );
+}
+
+#[test]
+fn windows_of_pages() {
+    let (mut test, _) = Test::new("popups");
+    let out =
+        test.send("!window 0 page-0 page=17 url=\"https://login.org/\" popup width=400 height=500");
+    assert!(
+        out.contains("+app-window w-1") && out.contains("page=17") && out.contains("width=400"),
+        "{out}"
+    );
+    // Whose page it is comes first.
+    assert!(out.contains("login.org"), "{out}");
+    let out = test.send("!window 1 page-0 page=18 url=\"https://b.org/\"");
+    assert!(
+        out.contains("?open") && !out.contains("+app-window"),
+        "{out}"
+    );
+    let out = test.send("!close 0 page-1");
+    assert!(
+        out.contains("-app-window w-1") && !test.app.is_over(),
+        "{out}"
+    );
+}
+
+#[test]
+fn it_can_go_away() {
+    let (mut test, _) = Test::new("removal");
+    let out = test.send("!activate 0 menu-remove-0");
+    assert!(out.contains("+app-window removal"), "{out}");
+    let out = test.send("!press 0 keep");
+    assert!(out.contains("-app-window removal"), "{out}");
+    test.send("!activate 1 menu-remove-0");
+    test.send("!change 0 with-data checked=true");
+    let out = test.send("!press 1 remove");
+    assert!(out.contains("?forget 1 page-0"), "{out}");
+    // If that doesn't work, it stays, as nobody could do it later.
+    let out = test.send(".forget 1 error=busy");
+    assert!(out.contains("busy") && !test.app.is_over(), "{out}");
+    assert!(test.store.load(&test.id).is_some());
+    test.send("!press 2 remove .forget 2");
+    assert!(test.app.is_over() && test.store.load(&test.id).is_none());
+}

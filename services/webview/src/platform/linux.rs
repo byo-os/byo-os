@@ -55,6 +55,48 @@ pub fn start(command: &mut Command) -> io::Result<(Child, Sender, Receiver)> {
     Ok((child, Sender(Mutex::new(ours)), Receiver(reading)))
 }
 
+/// Takes away the network of a program and all that it starts: it gets a network of its own, in which there is nobody.
+/// If that isn't possible, it isn't started.
+pub fn cut_off(command: &mut Command) {
+    // SAFETY: These always work.
+    let (user, group) = unsafe { (libc::getuid(), libc::getgid()) };
+    // People stay who they are in there.
+    let files = [
+        (c"/proc/self/setgroups", "deny".to_owned()),
+        (c"/proc/self/uid_map", format!("{user} {user} 1")),
+        (c"/proc/self/gid_map", format!("{group} {group} 1")),
+    ];
+    // SAFETY: Only async-signal-safe functions are called between fork and exec, and nothing is allocated.
+    unsafe {
+        use std::os::unix::process::CommandExt;
+        command.pre_exec(move || {
+            if libc::unshare(libc::CLONE_NEWUSER | libc::CLONE_NEWNET) == -1 {
+                return Err(io::Error::last_os_error());
+            }
+            for (path, text) in &files {
+                let file = libc::open(path.as_ptr(), libc::O_WRONLY | libc::O_CLOEXEC);
+                if file == -1 {
+                    return Err(io::Error::last_os_error());
+                }
+                let written = libc::write(file, text.as_ptr().cast(), text.len());
+                let error = io::Error::last_os_error();
+                libc::close(file);
+                if written != text.len() as isize {
+                    return Err(error);
+                }
+            }
+            Ok(())
+        });
+    }
+}
+
+/// Whether [`cut_off`] works here. Some systems and containers don't allow it to ordinary programs.
+pub fn can_cut_off() -> bool {
+    let mut command = Command::new("true");
+    cut_off(&mut command);
+    command.status().is_ok_and(|status| status.success())
+}
+
 pub struct Sender(Mutex<UnixStream>);
 
 impl Sender {
@@ -247,7 +289,7 @@ fn create(name: &std::ffi::CStr) -> io::Result<File> {
 
 /// Memory with that in it, which the engine can map
 pub fn memory(bytes: &[u8]) -> io::Result<Handle> {
-    let mut file = create(c"byo-browser")?;
+    let mut file = create(c"byo-webview")?;
     file.write_all(bytes)?;
     Ok(file.into())
 }

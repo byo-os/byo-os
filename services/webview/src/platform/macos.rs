@@ -97,7 +97,7 @@ pub fn start(command: &mut Command) -> io::Result<(Child, Sender, Receiver)> {
     // A name can't be used again right after it was given up.
     static NEXT: AtomicU32 = AtomicU32::new(0);
     let number = NEXT.fetch_add(1, Ordering::Relaxed);
-    let name = format!("org.byo.Browser.{}.{number}", std::process::id());
+    let name = format!("org.byo.WebView.{}.{number}", std::process::id());
     let door = Port::new()?;
     let door_bell = door.sender()?;
     door.register(&name)?;
@@ -121,6 +121,13 @@ pub fn start(command: &mut Command) -> io::Result<(Child, Sender, Receiver)> {
     };
     // What is sent before the hub has its ports stays in the queue.
     Ok((child, Sender(Mutex::new(Some(to_them))), receiver))
+}
+
+/// There is nothing for this that the engine, which has a sandbox of its own, could be started in.
+pub fn cut_off(_: &mut Command) {}
+
+pub fn can_cut_off() -> bool {
+    false
 }
 
 pub struct Sender(Mutex<Option<Port>>);

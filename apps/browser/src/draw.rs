@@ -4,10 +4,10 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 
-use crate::address;
 use crate::browser::{APP, Browser, Window};
-use crate::tab::Tab;
+use crate::tab::{Installing, Tab};
 use crate::wire::Value;
+use crate::{address, cards};
 
 /// How high the toolbar is
 pub const BAR: f64 = 52.0;
@@ -30,6 +30,8 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("address", "Open address…", "Ctrl+L"),
             ("open-file", "Open file…", "Ctrl+O"),
             ("reopen", "Open closed tab again", "Ctrl+Shift+T"),
+            LINE,
+            ("install", "Install as app…", ""),
             LINE,
             ("close-tab", "Close tab", "Ctrl+W"),
             ("close", "Close window", "Ctrl+Shift+W"),
@@ -163,22 +165,6 @@ pub fn window(n: u64, size: (f64, f64), is_private: bool, page: &mut Page) {
 
 const BAR_CLASS: &str = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
 
-/// What a page is told about. Input methods only see those that take text.
-pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
-    let mut events = String::from(
-        "pointerdown,pointerup,pointermove,pointerleave,scroll,keydown,keyup,focus,blur",
-    );
-    if takes_text {
-        events += ",textinput,composition";
-    }
-    let purpose = if is_secret {
-        val("input-purpose", "password")
-    } else {
-        Prop::remove("input-purpose")
-    };
-    vec![val("events", events), purpose]
-}
-
 fn page_class(is_front: bool) -> Prop {
     let class = if is_front {
         "absolute left-0 top-0 w-full h-full overflow-clip rounded-b-concentric bg-white"
@@ -192,7 +178,7 @@ fn page_class(is_front: bool) -> Prop {
 pub fn page(t: u64, page: &mut Page) {
     let mut props = vec![page_class(false), flag("focusable")];
     props.extend(
-        input(false, false)
+        cards::input(false, false)
             .into_iter()
             .filter(|p| !matches!(p, Prop::Remove { .. })),
     );
@@ -308,6 +294,8 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     let mut parts = Vec::new();
     if let Some(ask) = tab.asks.front() {
         parts.push(card(window.active, tab, ask));
+    } else if let Some(installing) = &tab.installing {
+        parts.push(install(window.active, tab, installing));
     } else if !tab.hint.is_empty() {
         parts.push(hint(n, &tab.hint));
     }
@@ -867,33 +855,74 @@ fn past(browser: &Browser, n: u64, window: &Window, parts: &mut Parts, page: &mu
 fn card(t: u64, tab: &Tab, ask: &crate::asks::Ask) -> Part {
     Part::new("view", format!("veil-{t}"), |id, page| {
         let class = "absolute left-0 top-0 w-full h-full flex-col items-center bg-black/25 rounded-b-concentric pointer-events-auto p-4 pt-10";
-        page.put_with("view", id, &[val("class", class), val("events", "pointerdown")], |page| {
+        page.put_with(
+            "view",
+            id,
+            &[val("class", class), val("events", "pointerdown")],
+            |page| {
+                cards::card("", t, &tab.url, ask, page);
+            },
+        );
+    })
+}
+
+/// Whether a website should be an app
+fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
+    Part::new("view", format!("veil-app-{t}"), |id, page| {
+        let class = "absolute left-0 top-0 w-full h-full flex-col items-center bg-black/25 rounded-b-concentric pointer-events-auto p-4 pt-10";
+        let props = [val("class", class), val("events", "pointerdown")];
+        page.put_with("view", id, &props, |page| {
             let class = "w-[380px] max-w-full flex-col gap-3 p-4 rounded-2xl bg-raised border border-line shadow-xl";
-            page.put_with("view", &format!("card-{t}"), &[val("class", class), val("events", "keydown"), flag("focusable")], |page| {
-                page.text(&format!("card-title-{t}"), &ask.title(&tab.url), "text-sm font-semibold text-fg w-full break-words");
-                let body = byo_kit::page::cut(&ask.body(), 1500);
-                if !body.is_empty() {
-                    // Lines are a part of what it says.
-                    page.view(&format!("card-body-{t}"), "w-full max-h-[240px] flex-col overflow-y-scroll", |page| {
-                        for (i, line) in body.lines().enumerate() {
-                            page.text(&format!("card-line-{i}-{t}"), if line.is_empty() { " " } else { line }, "text-sm text-fg-muted w-full break-words");
+            let props = [
+                val("class", class),
+                val("events", "keydown"),
+                flag("focusable"),
+            ];
+            page.put_with("view", &format!("install-{t}"), &props, |page| {
+                let id = |name: &str| format!("app-{name}-{t}");
+                let class = "text-sm font-semibold text-fg w-full";
+                page.text(&id("title"), "Install as app", class);
+                let site = address::site(&tab.url);
+                let (note, can) = match &installing.found {
+                    None => (format!("Looking at what {site} says about itself…"), false),
+                    Some(Err(error)) => (error.clone(), false),
+                    Some(Ok(found)) => {
+                        let what = match (installing.is_there, found.is_app) {
+                            (true, _) => "There is such an app already. It gets the name, the icon and so on from here.",
+                            (_, true) => "It gets a window and an icon of its own.",
+                            (_, false) => "This website isn’t made to be an app, but it can have a window and an icon of its own.",
+                        };
+                        let more = "You may have to log in there again, as apps share nothing with the browser.";
+                        (format!("{what} {more}"), true)
+                    }
+                };
+                if can {
+                    page.view(&id("row"), "w-full flex-row items-center gap-3", |page| {
+                        if let Some(icon) = &installing.icon {
+                            let props = [
+                                val("class", "w-12 h-12 shrink-0"),
+                                icon.prop("background-image"),
+                            ];
+                            page.put("view", &id("icon"), &props);
                         }
+                        let props = [
+                            val("default-value", &*installing.name),
+                            val("placeholder", "Name"),
+                            val("spelling", "off"),
+                            val("events", "input,change"),
+                            val("class", "flex-1 min-w-0"),
+                        ];
+                        page.put("text-field", &id("name"), &props);
                     });
                 }
-                for (i, (hint, value, is_secret)) in ask.fields().into_iter().enumerate() {
-                    let mut props = vec![
-                        val("default-value", value),
-                        val("placeholder", hint),
-                        val("spelling", "off"),
-                        val("events", "input,change"),
-                        val("class", "w-full"),
-                    ];
-                    props.extend(is_secret.then(|| val("purpose", "password")));
-                    page.put("text-field", &format!("field-{i}-{t}"), &props);
-                }
-                page.view(&format!("card-buttons-{t}"), "w-full flex-row justify-end gap-2 pt-1", |page| {
-                    for (name, label, variant) in ask.buttons() {
-                        page.put("button", &format!("say-{name}-{t}"), &[val("label", label), val("variant", variant)]);
+                let class = "text-sm text-fg-muted w-full break-words";
+                page.text(&id("note"), &note, class);
+                let class = "w-full flex-row justify-end gap-2 pt-1";
+                page.view(&id("buttons"), class, |page| {
+                    page.put("button", &format!("no-app-{t}"), &[val("label", "Cancel")]);
+                    if can {
+                        let props = [val("label", "Install"), val("variant", "primary")];
+                        page.put("button", &format!("add-app-{t}"), &props);
                     }
                 });
             });
@@ -975,58 +1004,6 @@ fn guesses(n: u64, window: &Window) -> Part {
             }
         });
     })
-}
-
-/// The items of a `select`. Groups are titles that can't be chosen.
-pub fn options(t: u64, items: &[Value], page: &mut Page) {
-    let option = |option: &Value, page: &mut Page| {
-        let label = option.get("label").text();
-        let label = if label.trim().is_empty() {
-            option.get("value").text()
-        } else {
-            label
-        };
-        let mut props = vec![val(
-            "label",
-            if label.is_empty() { " ".into() } else { label },
-        )];
-        if option.get("selected").flag() {
-            props.extend([val("type", "radio"), flag("checked")]);
-        } else if option.get("highlighted").exists() {
-            props.push(val("type", "normal"));
-        } else {
-            props.push(val("type", "radio"));
-        }
-        flag_if(&mut props, "disabled", option.get("disabled").flag());
-        page.put(
-            "menu-item",
-            &format!("option-{}-{t}", option.get("id").id()),
-            &props,
-        );
-    };
-    for (i, item) in items.iter().enumerate() {
-        match item {
-            Value::Variant(1, group) => {
-                page.put(
-                    "menu-item",
-                    &format!("group-{i}-{t}"),
-                    &[val("label", group.get("label").text()), flag("disabled")],
-                );
-                group
-                    .get("items")
-                    .list()
-                    .iter()
-                    .for_each(|o| option(o, page));
-            }
-            Value::Variant(2, _) => page.put(
-                "menu-item",
-                &format!("rule-{i}-{t}"),
-                &[val("type", "separator")],
-            ),
-            Value::Variant(_, one) => option(one, page),
-            _ => {}
-        }
-    }
 }
 
 /// The menu of the right button in a page
@@ -1169,6 +1146,11 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         "reload" | "reload-all" | "zoom-in" | "zoom-out" | "zoom-none" | "source" | "mute"
         | "find" | "find-next" | "find-previous" | "fill" => has_page,
         "mark" => has_page && !address::is_blank(&tab.url),
+        "install" => {
+            // Others can be read and changed by anyone in the network.
+            let url = byo_webview::url::Url::parse(&tab.url);
+            has_page && !window.is_private && url.is_some_and(|url| url.is_safe())
+        }
         "history" => !window.is_private,
         "restore" => !browser.places.before.is_empty(),
         _ => true,

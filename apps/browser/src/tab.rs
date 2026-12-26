@@ -6,6 +6,7 @@ use std::time::Instant;
 
 use byo::Prop;
 use byo_kit::out::Image;
+use byo_web_app::fetch::Found;
 
 use crate::address;
 use crate::asks::Ask;
@@ -20,6 +21,19 @@ pub const HISTORY: &str = "byo:history";
 pub struct Filling {
     pub entry: String,
     pub since: Instant,
+}
+
+/// Someone wants to have the website as an app.
+pub struct Installing {
+    /// Which question to the website this is
+    pub number: u64,
+    /// What it will be called
+    pub name: String,
+    /// What the website says about itself, once that is known
+    pub found: Option<Result<Found, String>>,
+    pub icon: Option<Image>,
+    /// There is such an app already.
+    pub is_there: bool,
 }
 
 #[derive(Default)]
@@ -55,6 +69,7 @@ pub struct Tab {
     pub cursor: Option<Rc<Pixels>>,
     pub background: Option<u32>,
     pub filling: Option<Filling>,
+    pub installing: Option<Installing>,
     /// How many matches there are, and which one it is at
     pub matches: Option<(u64, u64)>,
     pub is_audible: bool,

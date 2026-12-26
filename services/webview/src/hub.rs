@@ -1,8 +1,8 @@
-//! The hub of Ladybird, which is the part of the browser without windows.
+//! The hub of Ladybird, which is the part of its browser without windows.
 //!
 //! It is a process of its own, started like by Ladybird's own user interface, with a [connection](crate::platform)
 //! for [messages](crate::wire). It starts the others: those that draw pages, run scripts and use the network
-//! are all in sandboxes. See `BROWSER.md`.
+//! are all in sandboxes. See `WEBVIEW.md`.
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -87,6 +87,24 @@ impl std::fmt::Display for Trouble {
     }
 }
 
+/// What shows pages. Tests have one that does nothing.
+pub trait Engine {
+    fn send(&self, name: &str, values: Value);
+    fn ask(&self, name: &str, values: Value) -> Option<Value>;
+}
+
+impl Engine for Hub {
+    fn send(&self, name: &str, values: Value) {
+        Self::send(self, name, values);
+    }
+
+    fn ask(&self, name: &str, values: Value) -> Option<Value> {
+        Self::ask(self, name, values)
+            .map_err(|error| tracing::warn!("{name}: {error}"))
+            .ok()
+    }
+}
+
 /// The connection to it. It ends when this is dropped.
 pub struct Hub {
     schema: Arc<Schema>,
@@ -96,11 +114,13 @@ pub struct Hub {
 }
 
 impl Hub {
-    /// Starts it. What it says goes to `tell`, and nothing once it has ended.
+    /// Starts it. What it says goes to `tell`, and nothing once it has ended. One that is `cut_off` has no network, for
+    /// which the system has to help, see [`platform::can_cut_off`].
     pub fn start(
         hub: &Path,
         arguments: &[String],
         info: &Value,
+        cut_off: bool,
         tell: impl FnMut(Option<(String, Value)>) + Send + 'static,
     ) -> Result<Self, Trouble> {
         let schema = Arc::new(schema());
@@ -120,6 +140,9 @@ impl Hub {
             .stdin(std::process::Stdio::null())
             // Ours is for commands.
             .stdout(std::process::Stdio::from(io::stderr()));
+        if cut_off {
+            platform::cut_off(&mut command);
+        }
         let (child, link, receiver) = platform::start(&mut command)?;
 
         let (sender, answers) = mpsc::channel();
@@ -197,6 +220,26 @@ fn read(
         },
     );
     tell(None);
+}
+
+/// Downloads the engine, which takes a while, and says then whether it is there.
+pub fn fetch(done: impl FnOnce(Result<(), String>) + Send + 'static) {
+    std::thread::spawn(move || {
+        let script = Command::new("sh")
+            .arg("-c")
+            .arg(include_str!("../engine/fetch.sh"))
+            .stdin(std::process::Stdio::null())
+            .output();
+        done(match script {
+            Ok(output) if output.status.success() => Ok(()),
+            Ok(output) => {
+                let said = String::from_utf8_lossy(&output.stderr).trim().to_owned();
+                tracing::error!("can't download the engine: {said}");
+                Err(said.lines().last().unwrap_or("It didn’t work.").to_owned())
+            }
+            Err(error) => Err(error.to_string()),
+        });
+    });
 }
 
 /// What the hub has to know from the start

@@ -2,9 +2,40 @@
 
 use std::sync::Arc;
 
+use byo::Prop;
+use byo_kit::props::get;
+
 use crate::platform;
 use crate::record;
 use crate::wire::Value;
+
+/// How the desktop looks
+#[derive(Debug, Clone, PartialEq)]
+pub struct Look {
+    pub is_dark: bool,
+    pub accent: u32,
+}
+
+impl Default for Look {
+    fn default() -> Self {
+        Self {
+            is_dark: true,
+            accent: 0x3b_82f6,
+        }
+    }
+}
+
+impl Look {
+    /// From an `appearance`
+    pub fn learn(&mut self, props: &[Prop]) {
+        if let Some(scheme) = get(props, "color-scheme") {
+            self.is_dark = scheme != "light";
+        }
+        let color = get(props, "accent")
+            .and_then(|a| u32::from_str_radix(a.trim_start_matches('#'), 16).ok());
+        self.accent = color.unwrap_or(self.accent);
+    }
+}
 
 /// How many there are, with one that means none. As in `LibGfx/SystemTheme.h`
 const COLORS: usize = 37;

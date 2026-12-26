@@ -15,83 +15,74 @@ orchestrator --- +buffer path=/proc/… ---> compositor <--+
 
 Ladybird is still an **early version**. Many websites work, some don't, and it has seen less attacks than others.
 
-The picture is that of Linux. What differs on macOS is [below](#on-macos).
+Everything about the engine itself, such as where it comes from, another version of it, and how all of this works on macOS, is in
+[`WEBVIEW.md`](../../services/webview/WEBVIEW.md). `byo-webview` shows websites for other apps with it, as `web-view`, and the browser has
+that code in common with it.
 
-## The engine
+## The browser and `web-view`
 
-It is a separate download of about 100 MB, which the browser offers if it isn't there, or `engine/fetch.sh` does, on Linux
-and macOS. It is a release of Ladybird as it is, with a checksum that is in the script. The browser looks for it in
+The browser doesn't use `web-view` itself yet. It starts an engine of its own, with what is in `services/webview` as a library:
+messages, frames, keys, questions, downloads and the clipboard are the same code. What is left to move are the pages in its
+tabs. For that, `web-view` would need a few things that only the browser may have, so there would have to be a rule for them:
 
-1. `$BYO_LADYBIRD`
-2. `~/.local/share/byo/ladybird-<version>`
-3. `/usr/lib/byo/ladybird-<version>` and `/usr/local/lib/byo/ladybird-<version>`
-4. `/opt/ladybird`, where its own packages are, or `/Applications` on macOS
+- the profile with people's cookies and logins, instead of one for each app
+- the history, with visits and titles, and suggestions of the search engine
+- typing a password into a field that is known to be one
+- links that open in another tab, but keep where they are from, and its own items in the menu of the right button
+- the settings for scripts and pop-up windows
 
-and only takes the version that it knows, as the messages change with each.
-
-In these folders, the hub is `libexec/ladybird-hub`, or `Ladybird.app/Contents/MacOS/ladybird-hub` on macOS.
-
-### Getting it on a Mac
-
-```
-sh apps/browser/engine/fetch.sh
-```
-
-It needs Apple silicon and macOS 14.4 or newer, but nothing from Homebrew, and nothing is built. The script downloads the
-disk image of Ladybird's own release (84 MB), and copies `Ladybird.app` out of it (250 MB) to
-`~/.local/share/byo/ladybird-<version>`. If you have the same version in `/Applications`, that is used, but it updates itself
-if you let it, and then another version is there that we can't talk to.
-
-To build it instead, for example to look for an error in it, get the source archive of the same version from
-[releases.json](https://download.ladybird.org/releases.json), and follow its `Documentation/BuildInstructionsLadybird.md`. That
-takes long and needs Xcode 26. Then set `BYO_LADYBIRD` to `Build/release/bin` in it, where `Ladybird.app` is.
-
-### Another version
-
-The messages are in `engine/<version>.schema`, made from the sources of Ladybird:
-
-```
-python3 -I apps/browser/engine/schema.py <sources of Ladybird> <version> > apps/browser/engine/<version>.schema
-```
-
-Then change the version in `src/hub.rs` and `engine/fetch.sh`, with the checksums for Linux and macOS from
-[releases.json](https://download.ladybird.org/releases.json), and run the tests: they check that all messages that we use are
-still there and have the same fields.
+Until then, no other app can get at any of these, as the daemon doesn't have them.
 
 ## What is where
 
 | File          | What it does                                                                      |
 |---------------|-----------------------------------------------------------------------------------|
-| `wire.rs`     | Reads and writes messages, as the schema says                                     |
-| `hub.rs`      | Starts the engine, and talks to it                                                |
-| `platform.rs` | What depends on the system, with a file for each in `platform/`                   |
-| `frames.rs`   | Turns the memory that pages are drawn to into `buffer` objects                    |
-| `keys.rs`     | Keys, pointers and wheels, as the engine wants them                               |
 | `browser.rs`  | Windows, tabs, and what happens in them                                           |
 | `draw.rs`     | What they look like                                                               |
-| `address.rs`  | What is an address and what isn't, and which website it belongs to                |
 | `places.rs`   | History, bookmarks and open tabs, in `~/.local/share/byo-os/browser/*.jsonl`       |
-| `asks.rs`     | What pages ask for, such as `confirm()` and the camera                            |
+| `tab.rs`      | What is known about a page                                                        |
+
+The rest is in [`services/webview`](../../services/webview/WEBVIEW.md#what-is-where).
 
 The engine keeps cookies and what websites store, in `ladybird` next to those files. Private windows have neither.
 
-## On macOS
+## Websites as apps
 
-The messages are the same, but nearly everything around them is not. All of that is in `src/platform/`.
+*File › Install as app…* makes an app from the website in front: with a window of its own, without tabs and an address, an icon in the
+dock and among all apps, and its shortcuts in the menu of the icon. `byo-web-app` is what runs then, and the pages are in a `web-view`.
 
-- **The connection** isn't a socket. Ladybird's processes only talk over Mach ports there, and there is no option for something
-  else. We register a name (`bootstrap_register`), start the hub with `--ui-mach-server=<name>`, and it asks there for its two
-  ports. Only the process that we have started gets them. Each message is a Mach message then, with files as "file ports".
-  Once nobody has a right to send any more, the other side has ended, and the kernel says so.
-- **Pages** are drawn into an `IOSurface`, also with `--force-cpu-painting`. The message only has a port for it, and nothing that
-  has a name, so the compositor can't open it. We copy what is new in it to shared memory with a name (`byo::memory::Shared`) for
-  each frame. There is one copy for each surface, and the engine gets a surface back when the compositor has read its copy.
-- **Icons and mouse pointers** are in POSIX shared memory without a name, which can be mapped, but not read like a file. They
-  are copied, too.
-- **Keys**: the engine expects those of a Mac there, so ⌘ stays ⌘. With `style=pc`, Control becomes ⌘ for it instead.
+The engine doesn't tell us about manifests. So when someone chooses that, and only then, the browser gets the page and its
+[manifest](https://www.w3.org/TR/appmanifest/) once more, with `curl` and without cookies. It has to be there, as for downloading the engine.
 
-`src/platform/message.rs` has the layout of the messages, and is also tested on Linux. If a page stays white, look at what the
-browser writes to stderr: "the hub: …" is about the connection, "a picture can't be shared" about the copies.
+| In the manifest                                 | What we do with it                                                             |
+|-------------------------------------------------|--------------------------------------------------------------------------------|
+| `name`, `short_name`                            | The name, which can be changed before installing                               |
+| `icons`                                         | The best one. Those that are `maskable` are cut to our shape, small ones are put on a square |
+| `start_url`, `scope`, `id`                      | Only on the same website. Without a `scope`, it is the folder of the start page |
+| `display`, `display_override`                   | `standalone`, `minimal-ui` (buttons to go back and load again) and `fullscreen`. Everything else is `standalone` |
+| `theme_color`, `background_color`               | The top of the window, and what is there until the page is. Only as `#rrggbb` and the like |
+| `shortcuts`                                     | Actions of the app                                                             |
+
+Websites without a manifest work, too. Everything on the same website belongs to the app then, and the icon is that for phones or tabs.
+
+- **Links** that lead out of the scope open in the browser. For logging in with another website, there is *Open it here* in
+  the bar that appears then, until the app is back at its own pages, or *View › Open other websites here* for good. While something else is
+  shown, its address is at the top.
+- **Cookies** are the app's own. It doesn't know that you are logged in with the browser, and the browser doesn't know what you do in the app.
+- **Removing** it is in its menu, *File › Remove this app…*, with or without what it has stored. `byo-web-app --remove <id>` only removes the app.
+- What there is of it: `~/.local/share/applications/org.byo.WebApp.<id>.desktop`, `~/.local/share/byo-os/web-apps/<id>/`, and what it has stored in
+  `~/.local/share/byo-os/webview/`. Installing it again gets a new icon and so on, but keeps that.
+
+What doesn't work, as the engine has nothing for it, or doesn't tell us:
+
+- **Push messages**, and notifications while the app isn't open.
+- **Working without a network** isn't something to rely on. Whether a service worker answers is only up to the engine. We neither start
+  one before the app is opened, nor know whether there is one. Nothing is fetched in advance.
+- Offers of a website to install it (`beforeinstallprompt`), and knowing that it is installed. `display-mode: standalone` in styles
+  doesn't apply, so some websites offer their app in the app.
+- Badges, opening files or links with the app (`file_handlers`, `protocol_handlers`), sharing to it (`share_target`), and drawing next to the buttons of
+  the window (`window-controls-overlay`).
+- Updates: a website that changes its manifest has to be installed again.
 
 ## How it fits in
 
@@ -108,7 +99,7 @@ browser writes to stderr: "the hub: …" is about the connection, "a picture can
 - **What the addresses are** that someone types isn't sent to anyone before Enter. Suggestions of the search engine can be turned on
   in *Options*.
 
-The settings are in the domain `browser`: `search`, `suggest`, `block-popups` and `scripts`.
+The settings are in the domain `browser`: `search`, `suggestions`, `block-pop-ups` and `scripts`.
 
 ## What is missing
 

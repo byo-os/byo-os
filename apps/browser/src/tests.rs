@@ -18,7 +18,7 @@ struct Fake {
     views: RefCell<u64>,
 }
 
-impl browser::Engine for Fake {
+impl hub::Engine for Fake {
     fn send(&self, name: &str, values: Value) {
         let message = self
             .schema
@@ -55,7 +55,7 @@ impl Test {
                 sent: for_engine.clone(),
                 views: RefCell::new(100),
             };
-            Ok(Box::new(fake) as Box<dyn browser::Engine>)
+            Ok(Box::new(fake) as Box<dyn hub::Engine>)
         };
         let mut browser = Browser::new(out, "app".into(), Places::default(), Box::new(start));
         browser.now = || 1000;
@@ -600,4 +600,59 @@ fn everything_has_its_own_id() {
     }
     check(&t.send("!activate 2 menu-find-1 !input 0 address-1 value=o"));
     assert!(kinds.len() > 150, "{}", kinds.len());
+}
+
+#[test]
+fn a_website_becomes_an_app() {
+    use byo_web_app::{fetch, manifest, store::Store};
+    use byo_webview::url::Url;
+
+    let folder = std::env::temp_dir().join(format!("byo-browser-app-{}", std::process::id()));
+    let mut t = Test::new();
+    t.browser.store = Store::new(folder.clone());
+    t.go("a.org");
+    let page = says("https://a.org/", "A", false, false);
+    t.hear("view_state_changed", page);
+    let out = t.send("!activate 0 menu-install-1");
+    assert!(
+        out.contains("Looking at what a.org") && !out.contains("+button add-app-2"),
+        "{out}"
+    );
+    let number = t.browser.tabs[&2].installing.as_ref().unwrap().number;
+    let url = Url::parse("https://a.org/").unwrap();
+    let text = br#"{"name": "Notes", "start_url": "/"}"#;
+    let found = || fetch::Found {
+        manifest: manifest::Manifest::parse(text, &url, &url).unwrap(),
+        is_app: true,
+        icon: None,
+    };
+    // An answer to an older question
+    t.browser.examined(number + 100, Ok(found()));
+    assert_eq!((t.take)(), "");
+    t.browser.examined(number, Ok(found()));
+    let out = (t.take)();
+    assert!(
+        out.contains("+button add-app-2") && out.contains("default-value=Notes"),
+        "{out}"
+    );
+    t.send("!input 0 app-name-2 value=\"My notes\"");
+    let out = t.send("!press 0 add-app-2");
+    assert!(
+        out.contains("+notification installed-2") && out.contains("-view veil-app-2"),
+        "{out}"
+    );
+    let app = t.browser.store.of(&found().manifest).unwrap();
+    assert_eq!(app.name, "My notes");
+    // The next time, it is known.
+    t.send("!activate 1 menu-install-1");
+    let number = t.browser.tabs[&2].installing.as_ref().unwrap().number;
+    t.browser.examined(number, Ok(found()));
+    let out = (t.take)();
+    assert!(
+        out.contains("There is such an app") && out.contains("My notes"),
+        "{out}"
+    );
+    t.send("!keydown 0 install-2 key=Escape");
+    assert!(t.browser.tabs[&2].installing.is_none());
+    let _ = std::fs::remove_dir_all(folder);
 }

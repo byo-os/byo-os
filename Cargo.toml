@@ -22,6 +22,8 @@ members = [
     "apps/screenshot",
     "apps/audio-recorder",
     "services/capture",
+    "apps/web-app",
+    "services/webview",
     "apps/solitaire",
     "apps/minefield",
     "apps/editor",

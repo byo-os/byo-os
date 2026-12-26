@@ -1,69 +1,30 @@
 //! What is open, and what happens with it.
 
 use std::collections::HashMap;
-use std::os::fd::OwnedFd;
 use std::path::{Path, PathBuf};
 use std::time::{Duration, Instant};
 
-use base64::Engine as _;
-use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::{Command, Prop};
 use byo_kit::keys::{KeyStyle, is_shortcut};
 use byo_kit::mac_keys;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_web_app::fetch::Found;
+use byo_web_app::store::Store;
 
 use crate::asks::Ask;
+use crate::downloads::{Downloads, Wish};
+use crate::exchange::{self, Item};
+use crate::hub::Engine;
 use crate::places::{Mark, Places, Visited};
-use crate::tab::{Filling, HISTORY, Tab};
+use crate::tab::{Filling, HISTORY, Installing, Tab};
+use crate::theme::Look;
 use crate::wire::Value;
 use crate::{address, draw, frames, keys, platform, record, theme};
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
-
-/// How much may be copied from and to pages
-const MOST_COPIED: u64 = 64 << 20;
-/// What goes through the pipes, instead of a file
-const INLINE: usize = 48 * 1024;
-
-/// What can be read from the clipboard of others for a page, by the names that both use
-const COPIED: [&str; 3] = ["text/plain", "text/html", "image/png"];
-
-/// The part without windows. Tests have none.
-pub trait Engine {
-    fn send(&self, name: &str, values: Value);
-    fn ask(&self, name: &str, values: Value) -> Option<Value>;
-}
-
-impl Engine for crate::hub::Hub {
-    fn send(&self, name: &str, values: Value) {
-        Self::send(self, name, values);
-    }
-
-    fn ask(&self, name: &str, values: Value) -> Option<Value> {
-        Self::ask(self, name, values)
-            .map_err(|error| tracing::warn!("{name}: {error}"))
-            .ok()
-    }
-}
-
-/// How the desktop looks
-#[derive(Debug, Clone, PartialEq)]
-pub struct Look {
-    pub is_dark: bool,
-    pub accent: u32,
-}
-
-impl Default for Look {
-    fn default() -> Self {
-        Self {
-            is_dark: true,
-            accent: 0x3b_82f6,
-        }
-    }
-}
 
 /// How to start the engine, which may be needed again if it crashes
 pub type Start = Box<dyn FnMut(&Look) -> Result<Box<dyn Engine>, String>>;
@@ -128,19 +89,11 @@ enum Asked {
     Opened(Option<u64>),
 }
 
-pub struct Download {
-    pub url: String,
-    pub path: PathBuf,
-    pub since: Instant,
-    pub is_shown: bool,
-    pub status: String,
-}
-
 struct Copy {
     id: String,
     seat: String,
     /// The type and the data
-    items: Vec<(String, Vec<u8>)>,
+    items: Vec<Item>,
     is_primary: bool,
 }
 
@@ -171,6 +124,10 @@ pub struct Browser {
     pub is_fetching: bool,
     /// How to download it
     pub fetch: fn(),
+    /// How to ask a website what it would be as an app: with a number, its address and its title
+    pub examine: fn(u64, String, String),
+    /// Where apps that were made from websites are
+    pub store: Store,
     crashes: Vec<Instant>,
     pub places: Places,
     pub windows: Vec<(u64, Window)>,
@@ -187,7 +144,7 @@ pub struct Browser {
     /// What each key was when it was pressed
     replaced: HashMap<String, Vec<Prop>>,
     asked: HashMap<u64, Asked>,
-    downloads: HashMap<u64, Download>,
+    downloads: Downloads,
     copies: Vec<Copy>,
     others: Vec<Others>,
     entries: Vec<Entry>,
@@ -256,6 +213,8 @@ impl Browser {
             is_missing: false,
             is_fetching: false,
             fetch: || (),
+            examine: |_, _, _| (),
+            store: Store::of_user(),
             crashes: Vec::new(),
             places,
             windows: Vec::new(),
@@ -270,7 +229,7 @@ impl Browser {
             pressed: HashMap::new(),
             replaced: HashMap::new(),
             asked: HashMap::new(),
-            downloads: HashMap::new(),
+            downloads: Downloads::new("", "Browser", APP),
             copies: Vec::new(),
             others: Vec::new(),
             entries: Vec::new(),
@@ -300,9 +259,7 @@ impl Browser {
 
     /// Whether there is still something to do. Downloads go on without windows.
     pub fn is_needed(&self) -> bool {
-        !self.windows.is_empty()
-            || self.picking.is_some()
-            || self.downloads.values().any(|d| d.status == "InProgress")
+        !self.windows.is_empty() || self.picking.is_some() || self.downloads.are_running()
     }
 
     pub fn window(&mut self, n: u64) -> Option<&mut Window> {
@@ -398,9 +355,9 @@ impl Browser {
         } else {
             self.start();
         }
-        for id in std::mem::take(&mut self.downloads).into_keys() {
-            self.page(|page| page.remove("task", &format!("load-{id}")));
-        }
+        let mut page = Page::new(());
+        self.downloads.clear(&mut page);
+        page.send(&self.out);
         let fronts: Vec<u64> = self.windows.iter().map(|(_, w)| w.active).collect();
         for (t, url) in self
             .tabs
@@ -645,7 +602,8 @@ impl Browser {
         if let Some(view) = tab.view {
             self.tell("destroy_view", record! { view_id: view });
         }
-        if let Some(icon) = tab.icon {
+        let of_app = tab.installing.and_then(|i| i.icon);
+        for icon in tab.icon.into_iter().chain(of_app) {
             self.out.lock().forget(icon);
         }
         let n = tab.window;
@@ -817,6 +775,7 @@ impl Browser {
         let id = match tab.asks.front() {
             Some(ask) if !ask.fields().is_empty() => format!("field-0-{t}"),
             Some(_) => format!("card-{t}"),
+            None if tab.installing.is_some() => format!("install-{t}"),
             None if tab.is_history() => format!("sought-{n}"),
             None if tab.is_ours() && address::is_blank(&tab.url) => {
                 return self.focus_address(n, seat);
@@ -1112,7 +1071,7 @@ impl Browser {
                     .collect();
                 self.page(|page| page.message("customize", &format!("bar-top-{n}"), &seat));
             }
-            "downloads" => self.show_folder(&downloads()),
+            "downloads" => self.open_path(&exchange::downloads_folder()),
             "suggest" | "popups" | "scripts" => {
                 let is_on = match name {
                     "suggest" => &mut self.suggests,
@@ -1125,6 +1084,12 @@ impl Browser {
                 self.apply();
                 self.draw_all();
             }
+            "install" if !is_private => {
+                if let Some(t) = front {
+                    self.begin_app(t, seat);
+                }
+            }
+            "install" => {}
             "again" => self.again(),
             "fetch" => {
                 if !std::mem::replace(&mut self.is_fetching, true) {
@@ -1232,6 +1197,91 @@ impl Browser {
             "set_scripting_enabled",
             record! { enabled: self.has_scripts },
         );
+    }
+
+    // Apps from websites
+
+    /// Ask the website first, which takes a while.
+    fn begin_app(&mut self, t: u64, seat: &str) {
+        self.end_app(t);
+        let number = self.id();
+        let Some(tab) = self.tabs.get_mut(&t).filter(|tab| tab.view.is_some()) else {
+            return;
+        };
+        tab.installing = Some(Installing {
+            number,
+            name: String::new(),
+            found: None,
+            icon: None,
+            is_there: false,
+        });
+        (self.examine)(number, tab.url.clone(), tab.title.clone());
+        self.draw_tab(t);
+        self.focus_page(t, seat);
+    }
+
+    fn end_app(&mut self, t: u64) {
+        let old = self.tabs.get_mut(&t).and_then(|tab| tab.installing.take());
+        self.draw_tab(t);
+        if let Some(icon) = old.and_then(|old| old.icon) {
+            self.out.lock().forget(icon);
+        }
+    }
+
+    /// The website has answered.
+    pub fn examined(&mut self, number: u64, result: Result<Found, String>) {
+        let mut tabs = self.tabs.iter_mut();
+        let found = tabs.find_map(|(t, tab)| {
+            let installing = tab.installing.as_mut()?;
+            (installing.number == number).then_some((*t, installing))
+        });
+        let Some((t, installing)) = found else {
+            return;
+        };
+        if let Ok(found) = &result {
+            let old = self.store.of(&found.manifest);
+            installing.is_there = old.is_some();
+            // It may have been given another name.
+            installing.name = old.map_or_else(|| found.manifest.name.clone(), |old| old.name);
+            let picture = found.icon.as_deref();
+            let picture = picture.and_then(|data| byo_kit::icons::decode(data, 128));
+            installing.icon = picture.map(|p| self.out.lock().upload(&p));
+        }
+        installing.found = Some(result);
+        self.draw_tab(t);
+    }
+
+    fn make_app(&mut self, t: u64, seat: &str) {
+        let installing = self.tabs.get(&t).and_then(|tab| tab.installing.as_ref());
+        let Some(installing) = installing else {
+            return;
+        };
+        let Some(Ok(found)) = &installing.found else {
+            return;
+        };
+        let props = match self.store.install(found, &installing.name) {
+            Ok(app) => [
+                val("app", "Browser"),
+                val("app-id", APP),
+                val("summary", format!("“{}” is an app now", app.name)),
+                val(
+                    "body",
+                    "It is with all others, and can be removed in its menu File.",
+                ),
+            ],
+            Err(error) => {
+                let error = Err(format!("It can’t be saved: {error}"));
+                if let Some(tab) = self.tabs.get_mut(&t)
+                    && let Some(installing) = &mut tab.installing
+                {
+                    installing.found = Some(error);
+                }
+                return self.draw_tab(t);
+            }
+        };
+        self.page(|page| page.put("notification", &format!("installed-{t}"), &props));
+        self.end_app(t);
+        self.focus_page(t, seat);
     }
 
     // Passwords
@@ -1394,7 +1444,7 @@ impl Browser {
                 self.draw(n);
             }
             Asked::Copied { request } => {
-                let text = copied(props)
+                let text = exchange::copied(props)
                     .map(|d| String::from_utf8_lossy(&d).into_owned())
                     .unwrap_or_default();
                 self.tell(
@@ -1409,8 +1459,8 @@ impl Browser {
                 kind,
                 mut found,
             } => {
-                if let Some(data) = copied(props) {
-                    found.push(representation(kind, data));
+                if let Some(data) = exchange::copied(props) {
+                    found.push(exchange::representation(kind, data));
                 }
                 self.read_copied(request, owner, left, found);
             }
@@ -1456,8 +1506,16 @@ impl Browser {
         }
     }
 
-    fn show_folder(&mut self, path: &Path) {
+    fn open_path(&mut self, path: &Path) {
         self.open_outside(&[val("paths", path.to_string_lossy())], None);
+    }
+
+    /// Something about a download that isn't done here
+    fn grant(&mut self, wish: Wish) {
+        match wish {
+            Wish::Tell(name, values) => self.tell(name, values),
+            Wish::Open(path) => self.open_path(&path),
+        }
     }
 
     fn open_outside(&mut self, props: &[Prop], request: Option<u64>) {
@@ -1469,7 +1527,7 @@ impl Browser {
 
     // The clipboard
 
-    fn copy(&mut self, items: Vec<(String, Vec<u8>)>, is_primary: bool, seat: &str) {
+    fn copy(&mut self, items: Vec<Item>, is_primary: bool, seat: &str) {
         self.uncopy(is_primary);
         if items.is_empty() {
             return;
@@ -1494,47 +1552,6 @@ impl Browser {
             let old = self.copies.remove(at);
             self.out.batch(|em| em.destroy("clipboard", &old.id));
         }
-    }
-
-    /// Someone wants what a page has copied.
-    fn paste(&mut self, id: &str, props: &[Prop]) -> Vec<Prop> {
-        let error = |what: &str| vec![val("error", what)];
-        let Some(copy) = self.copies.iter().find(|c| c.id == id) else {
-            return error("failed");
-        };
-        let kinds: Vec<&str> = copy.items.iter().map(|(kind, _)| kind.as_str()).collect();
-        let chosen = byo::mime::choose(&kinds, get(props, "type").unwrap_or("*/*"));
-        let Some((kind, data)) = chosen.and_then(|kind| copy.items.iter().find(|(k, _)| k == kind))
-        else {
-            return error("no-such-type");
-        };
-        let mut answer = vec![val("type", &**kind)];
-        if data.len() <= INLINE || has(props, "inline") {
-            answer.push(
-                match std::str::from_utf8(data)
-                    .ok()
-                    .filter(|_| kind.starts_with("text/"))
-                {
-                    Some(text) => val("text", text),
-                    None => val("data", BASE64.encode(data)),
-                },
-            );
-            return answer;
-        }
-        let file = byo::memory::anonymous().and_then(|mut file| {
-            std::io::Write::write_all(&mut file, data)?;
-            Ok(file)
-        });
-        let Ok(file) = file else {
-            return error("failed");
-        };
-        answer.push(val("path", byo::memory::path_of(&file)));
-        // They open it at once.
-        std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_secs(5));
-            drop(file);
-        });
-        answer
     }
 
     /// Read what someone else has copied, one type after the other.
@@ -1686,39 +1703,7 @@ impl Browser {
                 self.copy(items, is_primary, "compositor:seat");
             }
             "app_insert_clipboard_item" => {
-                let all = value
-                    .get("item")
-                    .get("system_clipboard_representation")
-                    .list();
-                let data = |r: &Value| match r.get("data") {
-                    Value::Variant(0, data) => match &**data {
-                        Value::Bytes(bytes) => bytes.clone(),
-                        other => other.text().into_bytes(),
-                    },
-                    file => match file.get("file_or_contents") {
-                        Value::Variant(0, file) => match &**file {
-                            Value::File(file) => platform::contents(file, MOST_COPIED),
-                            _ => Vec::new(),
-                        },
-                        other => match other {
-                            Value::Variant(_, bytes) => match &**bytes {
-                                Value::Bytes(bytes) => bytes.clone(),
-                                _ => Vec::new(),
-                            },
-                            _ => Vec::new(),
-                        },
-                    },
-                };
-                let items = all.iter().map(|r| {
-                    let kind = r.get("name").text();
-                    let kind = if kind == "text/plain" {
-                        "text/plain;charset=utf-8".into()
-                    } else {
-                        kind
-                    };
-                    (kind, data(r))
-                });
-                let items = items.collect();
+                let items = exchange::items(value);
                 self.copy(items, false, "compositor:seat");
             }
             "app_read_clipboard_text" => self.read_text(value),
@@ -1729,7 +1714,10 @@ impl Browser {
                         .items
                         .iter()
                         .map(|(kind, data)| {
-                            representation(kind.split(';').next().unwrap_or(kind), data.clone())
+                            exchange::representation(
+                                kind.split(';').next().unwrap_or(kind),
+                                data.clone(),
+                            )
                         })
                         .collect();
                     return self.read_copied(request, String::new(), Vec::new(), found);
@@ -1737,7 +1725,7 @@ impl Browser {
                 match self.others.iter().rev().find(|o| !o.is_primary) {
                     Some(other) => {
                         let types = other.types.clone();
-                        let left = COPIED
+                        let left = exchange::COPIED
                             .into_iter()
                             .filter(|kind| byo::mime::choose(&types, kind).is_some())
                             .collect();
@@ -1759,7 +1747,7 @@ impl Browser {
                 let mut props = vec![
                     val("mode", "save"),
                     val("name", name),
-                    val("folder", downloads().to_string_lossy()),
+                    val("folder", exchange::downloads_folder().to_string_lossy()),
                 ];
                 props.extend(
                     self.windows
@@ -1776,8 +1764,17 @@ impl Browser {
                 ];
                 self.page(|page| page.put("notification", "trouble", &note));
             }
-            "download_added" | "download_updated" => self.download(value.get("download")),
-            "download_removed" => self.forget_download(value.get("id").id()),
+            "download_added" | "download_updated" => {
+                let mut page = Page::new(());
+                let wish = self.downloads.update(value.get("download"), &mut page);
+                page.send(&self.out);
+                wish.into_iter().for_each(|wish| self.grant(wish));
+            }
+            "download_removed" => {
+                let mut page = Page::new(());
+                self.downloads.forget(value.get("id").id(), &mut page);
+                page.send(&self.out);
+            }
             "request_finished" => self.suggested(value),
             "notification_show" => self.notify(value),
             "notification_close" => {
@@ -1797,37 +1794,11 @@ impl Browser {
                 let request = value.get("request_id").id();
                 self.open_outside(&[val("url", value.get("url").text())], Some(request));
             }
-            "window_request" => {
-                let id = value.get("request").get("id").id();
-                self.tell(
-                    "window_request_done",
-                    record! { request_id: id, error: Some("Not supported") },
-                );
+            _ => {
+                if let Some((message, values)) = exchange::app_refusal(name, value) {
+                    self.tell(message, values);
+                }
             }
-            "geolocation_request_position" => {
-                let error = record! { type: "PositionUnavailable" };
-                self.tell(
-                    "geolocation_error",
-                    record! { id: value.get("id").id(), error: error },
-                );
-            }
-            "extension_history_search" => self.tell(
-                "extension_history_search_done",
-                record! { search_id: value.get("search").get("id").id() },
-            ),
-            "extension_install_prompt" => self.tell(
-                "answer_extension_install",
-                record! { request_id: value.get("prompt").get("request_id").id(), accepted: false },
-            ),
-            "extension_permission_prompt" => self.tell(
-                "answer_extension_permission_prompt",
-                record! { request_id: value.get("prompt").get("request_id").id(), accepted: false },
-            ),
-            "translator_detect_language" => self.tell(
-                "translator_language_detected",
-                record! { request_id: value.get("request_id").id() },
-            ),
-            _ => {}
         }
     }
 
@@ -1905,38 +1876,9 @@ impl Browser {
 
     /// Whatever we don't do needs an answer, too, as something waits for that.
     fn refuse(&self, view: u64, name: &str, value: &Value) {
-        let answer = value.get("answer_id").id();
-        let (message, values) = match name {
-            // Nobody sees them any more.
-            "view_request_before_unload" => (
-                "view_answer",
-                record! { view_id: view, answer_id: answer, answer: true },
-            ),
-            "view_request_external_url_confirmation"
-            | "view_request_paste_confirmation"
-            | "view_request_security_key_prompt" => (
-                "view_answer",
-                record! { view_id: view, answer_id: answer, answer: false },
-            ),
-            "view_request_permission" => (
-                "view_answer_permission_request",
-                record! { view_id: view, answer_id: answer, outcome: "Dismissed" },
-            ),
-            "view_request_passkey_choice" => (
-                "view_answer_passkey_choice",
-                record! { view_id: view, answer_id: answer },
-            ),
-            "view_request_pin" => (
-                "view_answer_pin",
-                record! { view_id: view, answer_id: answer },
-            ),
-            "view_request_authentication" => (
-                "view_authentication_closed",
-                record! { view_id: view, request_id: value.get("request_id").id() },
-            ),
-            _ => return,
-        };
-        self.tell(message, values);
+        if let Some((message, values)) = exchange::refusal(view, name, value) {
+            self.tell(message, values);
+        }
     }
 
     /// Something about a page that is open
@@ -1987,7 +1929,7 @@ impl Browser {
                         page.patch(
                             "view",
                             &format!("page-{t}"),
-                            &draw::input(takes_text, is_secret),
+                            &crate::cards::input(takes_text, is_secret),
                         )
                     });
                 }
@@ -2338,7 +2280,7 @@ impl Browser {
                 page.remove("popup", &format!("pick-{t}"));
             }
             page.put_with("popup", &format!("pick-{t}"), &at, |page| {
-                draw::options(t, value.get("items").list(), page)
+                crate::cards::options("", t, value.get("items").list(), page)
             });
         });
     }
@@ -2367,19 +2309,7 @@ impl Browser {
         if value.get("allow_multiple_files").is("Yes") {
             props.push(flag("multiple"));
         }
-        let patterns: Vec<String> = value
-            .get("accepted_file_types")
-            .get("filters")
-            .list()
-            .iter()
-            .flat_map(patterns)
-            .collect();
-        if !patterns.is_empty() {
-            props.push(val(
-                "filters",
-                format!("What it takes:{};All:*", patterns.join(" ")),
-            ));
-        }
+        props.extend(exchange::filters(value).map(|f| val("filters", f)));
         self.page(|page| page.put("file-dialog", "pick", &props));
     }
 
@@ -2388,17 +2318,7 @@ impl Browser {
         let Some(t) = self.picking.take() else {
             return;
         };
-        let files = paths.lines().filter_map(|path| {
-            let file = std::fs::File::open(path).ok()?;
-            let modified = file.metadata().ok().and_then(|m| m.modified().ok());
-            let modified = modified
-                .and_then(|m| m.duration_since(std::time::UNIX_EPOCH).ok())
-                .map(|d| d.as_millis() as i64);
-            let name = Path::new(path).file_name()?.to_string_lossy().into_owned();
-            let file = Value::Variant(0, Box::new(OwnedFd::from(file).into()));
-            Some(record! { name: name, file_or_contents: file, last_modified: modified })
-        });
-        let files: Vec<Value> = files.collect();
+        let files = exchange::chosen_files(paths);
         self.view(
             t,
             "view_file_picker_closed",
@@ -2541,193 +2461,13 @@ impl Browser {
         if !state.exists() {
             self.page(|page| page.remove("media-player", "player"));
         } else {
-            let status = match state.get("playback_state").text().as_str() {
-                "playing" => "playing",
-                "paused" => "paused",
-                _ => "stopped",
-            };
-            let can = state
-                .get("supported_actions")
-                .list()
-                .iter()
-                .filter_map(|a| match a.text().as_str() {
-                    "play" => Some("play"),
-                    "pause" => Some("pause"),
-                    "nexttrack" => Some("next"),
-                    "previoustrack" => Some("previous"),
-                    "seekto" => Some("seek"),
-                    _ => None,
-                });
-            let can: Vec<&str> = can.chain(["raise"]).collect();
-            let mut props = vec![
-                val("app", "Browser"),
-                val("app-id", APP),
-                val("status", status),
-                val("can", can.join(" ")),
-            ];
-            for name in ["title", "artist", "album"] {
-                let text = state.get(name).text();
-                props.extend((!text.is_empty()).then(|| val(name, text)));
-            }
-            let position = state.get("position");
-            if position.exists() {
-                let ms = |name: &str| format!("{:.0}", position.get(name).number() * 1000.0);
-                props.extend([
-                    val("duration", ms("duration")),
-                    val("position", ms("position")),
-                ]);
-                props.push(val(
-                    "rate",
-                    position.get("playback_rate").number().to_string(),
-                ));
-            }
+            let mut props = exchange::player(state, "Browser", APP);
             self.player = frames::picture(state.get("artwork")).map(|p| self.out.lock().upload(&p));
             props.extend(self.player.as_ref().map(|image| image.prop("image")));
             self.page(|page| page.put("media-player", "player", &props));
         }
         if let Some(old) = old {
             self.out.lock().forget(old);
-        }
-    }
-
-    // Downloads
-
-    fn download(&mut self, state: &Value) {
-        let id = state.get("id").id();
-        let path = PathBuf::from(state.get("destination").text());
-        let status = state.get("status").text();
-        let new = || Download {
-            url: state.get("url").text(),
-            path: path.clone(),
-            since: Instant::now(),
-            is_shown: false,
-            status: String::new(),
-        };
-        let download = self.downloads.entry(id).or_insert_with(new);
-        download.path = path;
-        let is_other = download.status != status;
-        download.status.clone_from(&status);
-        // Those that are over at once aren't worth showing.
-        let is_long = download.since.elapsed() > Duration::from_millis(700)
-            || status == "Paused"
-            || status == "Failed";
-        let is_new = !download.is_shown && is_long;
-        download.is_shown |= is_long && status != "Completed";
-        let name = download
-            .path
-            .file_name()
-            .map(|n| n.to_string_lossy().into_owned())
-            .unwrap_or_default();
-        let site = address::site(&download.url).to_owned();
-        let (task, path) = (format!("load-{id}"), download.path.clone());
-        match status.as_str() {
-            "Completed" => {
-                let was_shown = download.is_shown;
-                self.page(|page| {
-                    if was_shown {
-                        page.remove("task", &task);
-                    }
-                    let props = [
-                        val("app", "Browser"),
-                        val("app-id", APP),
-                        val("summary", name),
-                        val("body", format!("Downloaded from {site}")),
-                        flag("default"),
-                    ];
-                    page.put_with("notification", &format!("done-{id}"), &props, |page| {
-                        page.put("action", &format!("view-{id}"), &[val("label", "Open")]);
-                        page.put(
-                            "action",
-                            &format!("where-{id}"),
-                            &[val("label", "Show in folder")],
-                        );
-                    });
-                });
-                tracing::info!("downloaded {}", path.display());
-            }
-            "Canceled" => {
-                self.tell("remove_inactive_download", record! { id: id });
-                self.forget_download(id);
-            }
-            _ if download.is_shown => {
-                let is_failed = status == "Failed";
-                let note = match is_failed {
-                    true => state.get("error").text(),
-                    false => format!("From {site}"),
-                };
-                let mut props = vec![
-                    val("title", name),
-                    val("status", note),
-                    val("app-id", APP),
-                    val("icon", "sf:arrow.down.circle fd:folder-download"),
-                    val("unit", "bytes"),
-                    val("done", state.get("downloaded_size").id().to_string()),
-                    val(
-                        "state",
-                        if is_failed {
-                            "failed"
-                        } else if status == "Paused" {
-                            "paused"
-                        } else {
-                            "running"
-                        },
-                    ),
-                ];
-                if state.get("total_size").exists() {
-                    props.push(val("total", state.get("total_size").id().to_string()));
-                }
-                if !is_failed {
-                    props.push(val(
-                        "can",
-                        if state.get("can_resume").flag() {
-                            "pause cancel"
-                        } else {
-                            "cancel"
-                        },
-                    ));
-                }
-                self.page(|page| match is_new || is_other {
-                    true => page.put("task", &task, &props),
-                    false => page.patch("task", &task, &props),
-                });
-            }
-            _ => {}
-        }
-    }
-
-    fn forget_download(&mut self, id: u64) {
-        let Some(old) = self.downloads.remove(&id) else {
-            return;
-        };
-        self.page(|page| {
-            if old.is_shown && old.status != "Completed" {
-                page.remove("task", &format!("load-{id}"));
-            }
-            if old.status == "Completed" {
-                page.remove("notification", &format!("done-{id}"));
-            }
-        });
-    }
-
-    fn download_event(&mut self, id: u64, kind: &str, name: &str) {
-        let Some(path) = self.downloads.get(&id).map(|d| d.path.clone()) else {
-            return;
-        };
-        match (name, kind) {
-            ("load", "pause") => self.tell("pause_download", record! { id: id }),
-            ("load", "resume") => self.tell("resume_download", record! { id: id }),
-            ("load", "cancel") => self.tell("cancel_download", record! { id: id }),
-            ("load", "close") => self.tell("remove_inactive_download", record! { id: id }),
-            ("done" | "view", "activate") => {
-                self.open_outside(&[val("paths", path.to_string_lossy())], None)
-            }
-            ("where", "activate") => self.show_folder(path.parent().unwrap_or(&path)),
-            _ => {}
-        }
-        // What is done needs no memory any more.
-        if name != "load" {
-            self.tell("remove_inactive_download", record! { id: id });
-            self.forget_download(id);
         }
     }
 
@@ -2980,24 +2720,16 @@ impl Browser {
         match (id, kind) {
             ("main", _) => return handled(self.app_event(kind, props, seat)),
             ("player", _) => {
-                let action = match kind {
-                    "play" | "pause" | "stop" => kind,
-                    "play-pause" => "play",
-                    "next" => "nexttrack",
-                    "previous" => "previoustrack",
-                    "seek" => "seekto",
-                    "activate" => {
-                        let loud = self
-                            .tabs
-                            .iter()
-                            .find(|(_, tab)| tab.is_loud)
-                            .map(|(t, _)| *t);
-                        if let Some(t) = loud {
-                            self.show(t);
-                        }
-                        return handled(loud.is_some());
+                if kind == "activate" {
+                    let loud = self.tabs.iter().find(|(_, tab)| tab.is_loud);
+                    let loud = loud.map(|(t, _)| *t);
+                    if let Some(t) = loud {
+                        self.show(t);
                     }
-                    _ => return handled(false),
+                    return handled(loud.is_some());
+                }
+                let Some(action) = exchange::media_action(kind) else {
+                    return handled(false);
                 };
                 let to = number(props, "position").map(|p| p / 1000.0);
                 self.tell(
@@ -3206,8 +2938,46 @@ impl Browser {
                 self.page(|page| page.remove("notification", id));
                 true
             }
+            ("installed", "activate" | "close") => {
+                self.page(|page| page.remove("notification", id));
+                true
+            }
+            ("app-name", "input" | "change") => {
+                if let Some(tab) = self.tabs.get_mut(&n)
+                    && let Some(installing) = &mut tab.installing
+                {
+                    value.clone_into(&mut installing.name);
+                }
+                if has(props, "entered") {
+                    self.make_app(n, seat);
+                }
+                true
+            }
+            ("add-app", "press") => {
+                self.make_app(n, seat);
+                true
+            }
+            ("no-app", "press") => {
+                self.end_app(n);
+                self.focus_page(n, seat);
+                true
+            }
+            ("install", "keydown") => {
+                match get(props, "key") {
+                    Some("Enter") => self.make_app(n, seat),
+                    Some("Escape") => {
+                        self.end_app(n);
+                        self.focus_page(n, seat);
+                    }
+                    _ => return handled(false),
+                }
+                true
+            }
             ("load" | "done" | "view" | "where", _) => {
-                self.download_event(n, kind, name);
+                let mut page = Page::new(());
+                let wishes = self.downloads.event(name, n, kind, &mut page);
+                page.send(&self.out);
+                wishes.into_iter().for_each(|wish| self.grant(wish));
                 true
             }
             _ => return handled(self.press(name, n, kind, value, seat)),
@@ -3409,12 +3179,7 @@ impl Browser {
     }
 
     fn look_at(&mut self, props: &[Prop]) {
-        if let Some(scheme) = get(props, "color-scheme") {
-            self.look.is_dark = scheme != "light";
-        }
-        let color = get(props, "accent")
-            .and_then(|a| u32::from_str_radix(a.trim_start_matches('#'), 16).ok());
-        self.look.accent = color.unwrap_or(self.look.accent);
+        self.look.learn(props);
         self.tell(
             "ui_info_changed",
             record! { info: crate::hub::info(self.look.is_dark, &[]) },
@@ -3506,7 +3271,10 @@ impl Browser {
                     .map(|t| t.rsplit(':').next().unwrap_or_default().to_owned())
                     .unwrap_or_default();
                 let answer = match (kind.as_str(), split(&target)) {
-                    ("paste", _) => self.paste(&target, &props),
+                    ("paste", _) => match self.copies.iter().find(|c| c.id == target) {
+                        Some(copy) => exchange::paste(&copy.items, &props),
+                        None => vec![val("error", "failed")],
+                    },
                     ("text-context", Some(("page", t))) => self.text_context(t),
                     _ => vec![val("error", "unhandled")],
                 };
@@ -3553,71 +3321,5 @@ impl Browser {
             val("after", text("text_after_cursor")),
             val("caret", format!("{}:spot-{t}", self.client)),
         ]
-    }
-}
-
-pub fn downloads() -> PathBuf {
-    let home = PathBuf::from(std::env::var_os("HOME").unwrap_or_default());
-    std::env::var_os("XDG_DOWNLOAD_DIR").map_or_else(|| home.join("Downloads"), PathBuf::from)
-}
-
-/// The data of an answer to `?paste`
-fn copied(props: &[Prop]) -> Option<Vec<u8>> {
-    if let Some(text) = get(props, "text") {
-        return Some(text.as_bytes().to_vec());
-    }
-    if let Some(data) = get(props, "data") {
-        return BASE64.decode(data).ok();
-    }
-    byo::memory::read(get(props, "path")?, MOST_COPIED).ok()
-}
-
-fn representation(kind: &str, data: Vec<u8>) -> Value {
-    record! { name: kind, data: Value::Variant(0, Box::new(Value::Bytes(data))) }
-}
-
-/// The names of files that a page takes
-fn patterns(filter: &Value) -> Vec<String> {
-    let images = [
-        "png", "jpg", "jpeg", "gif", "webp", "svg", "avif", "bmp", "heic",
-    ];
-    let videos = ["mp4", "webm", "mkv", "mov", "avi", "ogv"];
-    let sounds = ["mp3", "m4a", "ogg", "opus", "flac", "wav"];
-    let all = |ends: &[&str]| ends.iter().map(|end| format!("*.{end}")).collect();
-    let text = filter.text();
-    match (filter, text.as_str()) {
-        (Value::Variant(0, _), "Image") | (_, "image/*") => all(&images),
-        (Value::Variant(0, _), "Video") | (_, "video/*") => all(&videos),
-        (Value::Variant(0, _), "Audio") | (_, "audio/*") => all(&sounds),
-        (Value::Variant(1, _), "image/jpeg") => all(&["jpg", "jpeg"]),
-        (Value::Variant(1, _), "text/plain") => all(&["txt"]),
-        (Value::Variant(1, _), kind) => {
-            // `image/svg+xml` is `svg`.
-            let end = kind
-                .rsplit('/')
-                .next()
-                .unwrap_or(kind)
-                .split('+')
-                .next()
-                .unwrap_or(kind);
-            let is_plain = end.chars().all(|c| c.is_ascii_alphanumeric()) && end.len() < 6;
-            if is_plain {
-                vec![format!("*.{end}")]
-            } else {
-                Vec::new()
-            }
-        }
-        (_, end) => {
-            let end: String = end
-                .trim_start_matches('.')
-                .chars()
-                .filter(|c| c.is_alphanumeric())
-                .collect();
-            if end.is_empty() {
-                Vec::new()
-            } else {
-                vec![format!("*.{end}")]
-            }
-        }
     }
 }
