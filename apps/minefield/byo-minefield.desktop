@@ -1,0 +1,26 @@
+[Desktop Entry]
+Type=Application
+Name=Minefield
+GenericName=Logic game
+Comment=Find all mines without stepping on one
+Keywords=game;mines;bombs;puzzle;logic;
+Icon=applications-games
+X-BYO-Icon=org.byo.Minefield
+Exec=byo-minefield
+Categories=Game;LogicGame;
+StartupWMClass=org.byo.Minefield
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=beginner;intermediate;expert;
+
+[Desktop Action beginner]
+Name=Beginner
+Exec=byo-minefield
+
+[Desktop Action intermediate]
+Name=Intermediate
+Exec=byo-minefield
+
+[Desktop Action expert]
+Name=Expert
+Exec=byo-minefield

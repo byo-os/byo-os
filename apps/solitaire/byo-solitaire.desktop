@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Solitaire
+GenericName=Card game
+Comment=Put all cards in order, by yourself
+Keywords=game;cards;klondike;patience;vegas;
+Icon=applications-games
+X-BYO-Icon=org.byo.Solitaire
+Exec=byo-solitaire
+Categories=Game;CardGame;
+StartupWMClass=org.byo.Solitaire
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new;
+
+[Desktop Action new]
+Name=Deal again
+Exec=byo-solitaire

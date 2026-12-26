@@ -13,6 +13,7 @@ pub mod mac_keys;
 pub mod objects;
 pub mod out;
 pub mod page;
+pub mod pieces;
 pub mod props;
 pub mod types;
 pub mod uri;

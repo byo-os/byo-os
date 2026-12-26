@@ -18,6 +18,8 @@ members = [
     "apps/config-editor",
     "apps/task-manager",
     "apps/calculator",
+    "apps/solitaire",
+    "apps/minefield",
     "apps/editor",
     "apps/notes",
     "apps/font-book",

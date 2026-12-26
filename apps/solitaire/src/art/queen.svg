@@ -1,0 +1,17 @@
+<path d='M72 192C76 162 98 150 122 146H162C186 150 208 162 212 192Z' fill='@main'/>
+<path d='M104 74C92 100 92 142 104 166H180C192 142 192 100 180 74Z' fill='#e0a030'/>
+<path d='M130 128H154V150C154 158 130 158 130 150Z' fill='#eec19d'/>
+<path d='M112 156C124 148 160 148 172 156C168 176 156 186 142 192C128 186 116 176 112 156Z' fill='#f6d3b3'/>
+<path d='M118 90C118 74 166 74 166 90V110C166 128 154 140 142 140C130 140 118 128 118 110Z' fill='#f6d3b3'/>
+<path d='M112 100C112 76 126 70 142 70C158 70 172 76 172 100C166 98 160 92 156 84C146 92 126 96 112 100Z' fill='#e0a030'/>
+<g fill='#27272a'><circle cx='131' cy='106' r='3'/><circle cx='153' cy='106' r='3'/></g>
+<path d='M125 100C128 97 133 97 136 99M148 99C151 97 156 97 159 100' fill='none' stroke='#a36a14' stroke-width='2.4' stroke-linecap='round'/>
+<path d='M136 125C139 129 145 129 148 125C145 123 139 123 136 125Z' fill='#d9363e' stroke='#d9363e' stroke-width='2' stroke-linejoin='round'/>
+<g fill='#f3a6a0'><circle cx='124' cy='116' r='4'/><circle cx='160' cy='116' r='4'/></g>
+<path d='M124 160C130 172 154 172 160 160' fill='none' stroke='#f4c542' stroke-width='4' stroke-linecap='round'/>
+<circle cx='142' cy='172' r='5' fill='@dark' stroke='#f4c542' stroke-width='2'/>
+<path d='M116 76L112 52L128 62L142 44L156 62L172 52L168 76C156 70 128 70 116 76Z' fill='#f4c542' stroke='#c98f16' stroke-width='2' stroke-linejoin='round'/>
+<circle cx='142' cy='62' r='4.5' fill='@main'/>
+<path d='M88 192C92 184 94 170 90 156' fill='none' stroke='#3f9142' stroke-width='4' stroke-linecap='round'/>
+<g fill='@petal'><circle cx='82' cy='144' r='8'/><circle cx='96' cy='144' r='8'/><circle cx='80' cy='156' r='8'/><circle cx='98' cy='156' r='8'/><circle cx='89' cy='163' r='8'/></g>
+<circle cx='89' cy='152' r='6' fill='#f4c542'/>
