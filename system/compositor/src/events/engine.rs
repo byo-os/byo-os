@@ -637,8 +637,8 @@ const CLICK_TIME_THRESHOLD: Duration = match cfg!(test) {
     false => Duration::from_millis(500),
     true => Duration::from_secs(60),
 };
-/// Maximum time between two clicks for dblclick.
-const DBLCLICK_TIME_THRESHOLD: Duration = Duration::from_millis(300);
+/// Maximum time between two clicks for dblclick, as in Windows. Frames can be late, too.
+const DBLCLICK_TIME_THRESHOLD: Duration = Duration::from_millis(500);
 /// Maximum distance between two clicks for dblclick.
 const DBLCLICK_DISTANCE_THRESHOLD: f64 = 10.0;
 
