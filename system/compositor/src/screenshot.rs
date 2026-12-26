@@ -80,6 +80,7 @@ pub struct Screen<'w, 's> {
         ),
         With<PrimaryWindow>,
     >,
+    locked: Option<Res<'w, crate::locked::Locked>>,
     images: Res<'w, Assets<Image>>,
     drawn: Res<'w, Drawn>,
     last_pointer: ResMut<'w, LastPointer>,
@@ -127,6 +128,10 @@ pub fn take(
         ..
     } in due
     {
+        if screen.locked.is_some() {
+            emitter.frame(|em| byo::byo_write!(em, .screenshot {seq} error="locked"));
+            continue;
+        }
         let node = screen.ids.get_entity(&target);
         let node = node.and_then(|e| screen.nodes.get(e).ok());
         let Some((node, transform)) = node.filter(|(node, _)| !node.is_empty()) else {

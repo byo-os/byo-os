@@ -29,7 +29,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 20] = [
+const OBSERVED: [&str; 21] = [
+    "locker",
     "process",
     "application",
     "window-info",
@@ -167,7 +168,7 @@ impl<W: Write> Panel<W> {
                 em.upsert(
                     "shortcut",
                     &format!("key-{name}"),
-                    &[Prop::val("keys", key)],
+                    &[Prop::val("keys", key), Prop::flag("while-locked")],
                 )?;
             }
             let logo = [Prop::val("key", "logo"), Prop::val("domain", "panel")];

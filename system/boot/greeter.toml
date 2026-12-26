@@ -1,0 +1,41 @@
+# What runs while nobody is logged in: only what the login screen needs. See README.md.
+
+[[process]]
+name = "compositor"
+command = "byo-compositor"
+profile = "compositor"
+args = ["--fullscreen"]
+essential = true
+
+# It ends once someone has logged in, and greetd starts their session then.
+[[process]]
+name = "greeter"
+command = "byo-lock"
+args = ["--greeter"]
+profile = "lock"
+essential = true
+
+[[process]]
+name = "settings"
+command = "byo-settings"
+rules = ["allow handle setting,appearance,key-bindings?*"]
+
+[[process]]
+name = "controls"
+command = "byo-controls"
+rules = ["allow claim button,button-group,checkbox,slider,scrollbar,scroll-view,list-view,grid-view,list-item,select,switch,radio-group,segmented,tabs,stepper,progress-bar,navigation-view,toolbar,toolbar-item,toolbar-space,toolbar-separator"]
+
+[[process]]
+name = "text"
+command = "byo-text"
+rules = ["allow claim text-field"]
+
+[[process]]
+name = "icons"
+command = "byo-icons"
+rules = ["allow claim icon"]
+
+# For choosing between desktops
+[[process]]
+name = "popups"
+command = "byo-popups"

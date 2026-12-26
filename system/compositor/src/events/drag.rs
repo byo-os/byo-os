@@ -122,7 +122,7 @@ pub fn parts() -> impl Bundle {
     };
     // What is dragged shouldn't be in the way of what is below.
     let events = OwnPointerEvents::NONE;
-    (DragProps::default(), node, GlobalZIndex(i32::MAX), events)
+    (DragProps::default(), node, crate::locked::BELOW, events)
 }
 
 /// Tell the source what would happen if it was released.

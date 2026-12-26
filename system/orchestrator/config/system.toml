@@ -101,6 +101,12 @@ command = "cargo run -p byo-search"
 name = "calendar"
 command = "cargo run -p byo-calendar"
 
+# Hides everything until whoever is there proves who they are
+[[process]]
+name = "lock"
+command = "cargo run -p byo-lock"
+profile = "lock"
+
 # Passwords, in encrypted files
 [[process]]
 name = "passwords"

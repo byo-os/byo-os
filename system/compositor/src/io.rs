@@ -380,16 +380,17 @@ pub fn setup_io(
     // and register as handler for measure requests
     emitter.frame(|em| {
         byo::byo_write!(em,
-            #observe view,text,layer,window,tty,G
+            #observe view,text,layer,window,lock,tty,G
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
-            #handle view?measure,text?measure,layer?measure,window?measure
-            #handle view?frame,layer?frame,window?frame
+            #handle view?measure,text?measure,layer?measure,window?measure,lock?measure
+            #handle view?frame,layer?frame,window?frame,lock?frame
             #handle view?buffer-formats,view?screenshot
             #handle view?scroll-to,view?scroll-by
             #handle view?capture,layer?capture
             #handle view?reveal,text?reveal,layer?reveal
             #handle view?text-hit,text?text-hit,view?text-move
             #handle view?focus,view?blur,view?text,view?compose
+            #handle lock?focus,lock?blur,lock?text,lock?compose
             #handle layer?focus,layer?blur,layer?text,layer?compose
             #handle tty?select,tty?extend,tty?scroll,tty?selection,tty?write
             #handle seat?idle,seat?active

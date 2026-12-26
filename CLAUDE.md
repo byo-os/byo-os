@@ -774,6 +774,11 @@ them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CA
 those itself. Only programs with the profile `passwords` get what is in them, with `?entries` and `?secret`. The app is
 `byo-keyring`. See [`services/passwords/PASSWORDS.md`](services/passwords/PASSWORDS.md).
 
+### Locking the screen, and logging in
+
+`byo-lock` makes a `lock`, which hides everything else and gets all input, and asks PAM. With `--greeter`, it is the login screen
+for greetd. See [`services/lock/LOCK.md`](services/lock/LOCK.md).
+
 ### The browser
 
 `byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is

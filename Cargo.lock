@@ -2339,7 +2339,6 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
- "image",
  "tracing",
  "tracing-subscriber",
 ]
@@ -2424,6 +2423,23 @@ dependencies = [
  "byo-kit",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-lock"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "futures-util",
+ "jiff",
+ "libc",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+ "zeroize",
 ]
 
 [[package]]

@@ -211,9 +211,9 @@ fn kinds_of_apps_and_power() {
     t.send("+system-menu panel:system !activate 0 key");
     has(
         &t.send("!click 0 foot-power"),
-        "+menu-item menu-2 label=\"Shut Down…\"",
+        "+menu-item menu-3 label=\"Shut Down…\"",
     );
-    let out = t.send("!activate 0 menu-2 seat=c:s");
+    let out = t.send("!activate 0 menu-3 seat=c:s");
     has(&out, ".choose panel:system name=off seat=c:s");
 }
 

@@ -1,0 +1,9 @@
+#!/bin/sh
+# The login screen, which greetd starts. See README.md.
+set -eu
+
+prefix=$(dirname "$(dirname "$(readlink -f "$0")")")
+BYO_CONFIG=/etc/byo-os/greeter.toml
+[ -f "$BYO_CONFIG" ] || BYO_CONFIG=$prefix/share/byo-os/greeter.toml
+export BYO_CONFIG
+exec "$prefix/bin/byo-session" "$@"

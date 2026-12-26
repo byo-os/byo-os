@@ -710,6 +710,7 @@ impl Launcher {
             }
             ("click", "foot", _) if view == "foot-power" => {
                 let all = [
+                    ("lock", "Lock Screen"),
                     ("sleep", "Sleep"),
                     ("restart", "Restart…"),
                     ("off", "Shut Down…"),

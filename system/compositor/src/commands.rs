@@ -20,6 +20,7 @@ use crate::frame::FrameRequests;
 use crate::id_map::IdMap;
 use crate::idle::{Idle, Wish};
 use crate::io::{ByoBatch, StdoutEmitter};
+use crate::locked;
 use crate::measure::MeasureRequest;
 use crate::props::layer::LayerProps;
 use crate::props::text::TextProps;
@@ -504,6 +505,10 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
     }
     match kind.as_str() {
         "view" => set_component::<ViewProps>(world, entity, props, replace),
+        "lock" => {
+            set_component::<ViewProps>(world, entity, props, replace);
+            locked::update(world, props, replace);
+        }
         "text" => set_component::<TextProps>(world, entity, props, replace),
         "layer" => {
             set_component::<LayerProps>(world, entity, props, replace);
@@ -545,7 +550,7 @@ fn set_component<T: Component<Mutability = Mutable> + FromProps>(
 fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::Prop]) -> Entity {
     let entity = world.spawn(ByoNode::new(id, kind)).id();
     match kind {
-        "view" => {
+        "view" | "lock" => {
             world.entity_mut(entity).insert((
                 ByoView,
                 ViewProps::default(),
@@ -556,6 +561,9 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
                 Effects::default(),
                 ActiveTransitions::default(),
             ));
+            if kind == "lock" {
+                world.entity_mut(entity).insert(locked::LOCK);
+            }
             if let Some(id) = id
                 && let Some(prop) = props.iter().find(|p| p.key() == "autofocus")
             {
@@ -650,6 +658,15 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
     }
     set_props(world, entity, props, true);
     entity
+}
+
+/// Whether there is a flag, which can have a value.
+pub fn prop_flag(props: &[byo::Prop], key: &str) -> bool {
+    props.iter().any(|p| match p {
+        byo::Prop::Boolean { key: k } => k == key,
+        byo::Prop::Value { key: k, value } => k == key && value != "false",
+        _ => false,
+    })
 }
 
 /// Extract a named f32 prop value from a prop slice.

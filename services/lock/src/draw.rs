@@ -1,0 +1,268 @@
+//! What it looks like: the wallpaper with the time, and whoever may open it.
+
+use byo::Prop;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part, flag_if};
+
+use crate::people::Person;
+use crate::{Mode, Screen};
+
+/// What everything else is in. The compositor shows nothing outside of it.
+pub fn root(n: u64, mode: &Mode, screen: &Screen, page: &mut Page) {
+    let kind = match mode {
+        Mode::Lock => "lock",
+        Mode::Greeter => "view",
+    };
+    let class = "absolute left-0 top-0 w-full h-full bg-zinc-900 overflow-clip";
+    let mut props = vec![
+        val("class", class),
+        val("events", "resize,keydown"),
+        flag("focusable"),
+    ];
+    if matches!(mode, Mode::Lock) {
+        props.push(flag("focus-over"));
+    }
+    page.put_with(kind, &format!("screen-{n}"), &props, |page| {
+        page.put("view", &format!("wall-{n}"), &wall(screen));
+        page.view(
+            &format!("all-{n}"),
+            "absolute left-0 top-0 w-full h-full flex-col items-center",
+            |_| (),
+        );
+    });
+}
+
+pub fn wall(screen: &Screen) -> Vec<Prop> {
+    let mut props = vec![val(
+        "class",
+        "absolute left-0 top-0 w-full h-full pointer-events-none",
+    )];
+    props.extend(screen.image.as_ref().map(|i| i.prop("background-image")));
+    props
+}
+
+fn avatar(screen: &Screen, person: &Person, id: &str, size: u32, page: &mut Page) {
+    let class = format!(
+        "w-[{size}px] h-[{size}px] rounded-full shrink-0 flex-row items-center justify-center overflow-clip border border-white/40"
+    );
+    match screen.known_face(person) {
+        Some(face) => page.put(
+            "view",
+            id,
+            &[val("class", class), face.prop("background-image")],
+        ),
+        None => page.view(id, &format!("{class} bg-accent"), |page| {
+            let size = if size > 80 { "text-4xl" } else { "text-2xl" };
+            page.text(
+                &format!("{id}-initials"),
+                &person.initials(),
+                &format!("{size} font-semibold text-white"),
+            );
+        }),
+    }
+}
+
+/// Everything besides the wallpaper
+pub fn all(screen: &Screen) -> Vec<Part> {
+    let n = screen.number;
+    if screen.is_dark {
+        return vec![Part::new("view", format!("dark-{n}"), |id, page| {
+            page.view(
+                id,
+                "absolute left-0 top-0 w-full h-full bg-black cursor-none",
+                |_| (),
+            );
+        })];
+    }
+    let (ink, faint) = match screen.is_bright {
+        true => ("text-zinc-900", "text-zinc-700"),
+        false => ("text-white", "text-white/70"),
+    };
+    let now = jiff::Zoned::now();
+    let clock = Part::new("view", format!("clock-{n}"), |id, page| {
+        page.view(
+            id,
+            "flex-col items-center gap-0 mt-[9vh] shrink-0",
+            |page| {
+                let day = now.strftime("%A, %-d %B").to_string();
+                page.text("day", &day, &format!("text-xl font-medium {ink}"));
+                let time = now.strftime("%H:%M").to_string();
+                page.text(
+                    "time",
+                    &time,
+                    &format!("text-[96px] leading-none font-semibold {ink}"),
+                );
+            },
+        );
+    });
+    let space = Part::new("view", format!("space-{n}"), |id, page| {
+        page.view(id, "flex-1", |_| ())
+    });
+    let who = match &screen.person {
+        Some(person) => Part::new("view", format!("person-{n}"), |id, page| {
+            one(screen, person, id, (ink, faint), page)
+        }),
+        None => Part::new("view", format!("people-{n}"), |id, page| {
+            people(screen, id, (ink, faint), page)
+        }),
+    };
+    let end = Part::new("view", format!("end-{n}"), |id, page| end(screen, id, page));
+    vec![clock, space, who, end]
+}
+
+fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), page: &mut Page) {
+    page.view(id, "flex-col items-center gap-3", |page| {
+        avatar(screen, person, "face", 88, page);
+        page.text(
+            "name",
+            &person.name,
+            &format!("text-lg font-semibold {ink}"),
+        );
+        page.view(
+            "answer-row",
+            "h-9 flex-row items-center justify-center",
+            |page| {
+                if screen.is_ready {
+                    page.put(
+                        "button",
+                        &format!("ready-{}", screen.field),
+                        &[val("label", "Open"), val("variant", "primary")],
+                    );
+                    return;
+                }
+                let (hint, is_secret) = match &screen.ask {
+                    Some((text, is_secret)) => (text.trim().trim_end_matches(':'), *is_secret),
+                    None => ("Password", true),
+                };
+                let mut props = vec![
+                    val("placeholder", hint),
+                    val("events", "change"),
+                    val("spelling", "off"),
+                    val("class", "w-60"),
+                    flag("autofocus"),
+                ];
+                props.extend(is_secret.then(|| val("purpose", "password")));
+                flag_if(&mut props, "disabled", screen.is_busy);
+                page.put("text-field", &format!("answer-{}", screen.field), &props);
+            },
+        );
+        page.view(
+            "message-row",
+            "h-6 flex-row items-center justify-center",
+            |page| {
+                let (text, is_wrong) = &screen.message;
+                let class = if *is_wrong { ink } else { faint };
+                page.text("message", text, &format!("text-sm text-center {class}"));
+            },
+        );
+    });
+}
+
+fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page) {
+    page.view(id, "flex-col items-center gap-3", |page| {
+        if screen.is_other || screen.people.is_empty() {
+            page.text(
+                "who-title",
+                "Who are you?",
+                &format!("text-lg font-semibold {ink}"),
+            );
+            let props = [
+                val("placeholder", "User name"),
+                val("events", "change"),
+                val("spelling", "off"),
+                val("class", "w-60"),
+                flag("autofocus"),
+            ];
+            page.put("text-field", "who", &props);
+            page.view("who-space", "h-6", |_| ());
+            return;
+        }
+        page.view(
+            "everyone",
+            "flex-row flex-wrap justify-center gap-4 max-w-[80vw]",
+            |page| {
+                for (i, person) in screen.people.iter().enumerate() {
+                    let look = if screen.is_bright {
+                        "hover:bg-black/10"
+                    } else {
+                        "hover:bg-white/15"
+                    };
+                    page.press(
+                        &format!("one-{i}"),
+                        &format!("w-32 flex-col items-center gap-2 p-3 rounded-2xl {look}"),
+                        |page| {
+                            avatar(screen, person, &format!("face-{i}"), 72, page);
+                            page.text(
+                                &format!("called-{i}"),
+                                &person.name,
+                                &format!("text-sm font-medium text-center w-full truncate {ink}"),
+                            );
+                        },
+                    );
+                }
+            },
+        );
+        page.text("choose", "Choose who you are", &format!("text-sm {faint}"));
+    });
+}
+
+/// What is at the bottom
+fn end(screen: &Screen, id: &str, page: &mut Page) {
+    page.view(
+        id,
+        "w-full h-[13vh] min-h-20 shrink-0 flex-row items-end p-5 gap-2",
+        |page| {
+            let button = |id: &str, label: &str, icon: &str, page: &mut Page| {
+                page.put(
+                    "button",
+                    id,
+                    &[
+                        val("label", label),
+                        val("icon", icon),
+                        val("variant", "bubble"),
+                    ],
+                );
+            };
+            let is_greeter = matches!(screen.mode, Mode::Greeter);
+            if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
+                page.put("button", "back", &[val("label", "Someone else")]);
+            }
+            if is_greeter
+                && screen.person.is_none()
+                && !screen.is_other
+                && !screen.people.is_empty()
+            {
+                page.put("button", "other", &[val("label", "Not in the list")]);
+            }
+            if is_greeter && screen.sessions.len() > 1 {
+                let options: Vec<String> = screen
+                    .sessions
+                    .iter()
+                    .map(|s| format!("{}={}", s.id, s.name))
+                    .collect();
+                let props = [
+                    val("options", options.join("\n")),
+                    val("value", &*screen.sessions[screen.session].id),
+                    val("class", "w-44"),
+                ];
+                page.put("select", "session", &props);
+            }
+            page.view("end-space", "flex-1", |_| ());
+            button(
+                "sleep-now",
+                "Sleep",
+                "sf:moon.fill fd:weather-clear-night",
+                page,
+            );
+            if is_greeter {
+                button(
+                    "restart",
+                    "Restart",
+                    "sf:arrow.clockwise fd:system-reboot",
+                    page,
+                );
+                button("off", "Shut down", "sf:power fd:system-shutdown", page);
+            }
+        },
+    );
+}

@@ -1,0 +1,4 @@
+#%PAM-1.0
+# How one opens a screen that byo-lock has locked: the same way as one logs in.
+auth     include login
+account  include login

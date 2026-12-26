@@ -16,7 +16,32 @@ systemctl enable byo-os.service
 systemctl set-default graphical.target
 ```
 
-Login managers offer it as a session, too.
+That user doesn't have to log in. If others should, use our login screen instead, or that of any other login manager, which
+offers BYO/OS as a session.
+
+## The login screen
+
+[greetd](https://man.sr.ht/~kennylevinsen/greetd/) starts sessions, and `byo-greeter` is what it shows: BYO/OS with only what
+[`byo-lock`](../../services/lock/LOCK.md) needs. In `/etc/greetd/config.toml`:
+
+```toml
+[terminal]
+vt = 1
+
+[default_session]
+command = "byo-greeter"
+user = "greeter"
+```
+
+```sh
+install -d -o greeter -g greeter /var/cache/byo-greeter   # remembers who was the last
+systemctl disable byo-os.service
+systemctl enable greetd.service
+```
+
+[`greeter.toml`](greeter.toml) says what runs there, or `/etc/byo-os/greeter.toml`, if it exists.
+
+## An image
 
 `install.sh /mnt/image` does the same for an image of a distribution that is being
 made. Besides what it copies, that needs

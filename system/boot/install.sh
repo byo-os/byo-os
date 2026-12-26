@@ -16,10 +16,14 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus calendar passwords apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda browser keyring open; do
+for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus calendar passwords lock apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda browser keyring open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
+install -Dm755 system/boot/byo-greeter "$root/usr/bin/byo-greeter"
+install -Dm644 system/boot/greeter.toml "$root/usr/share/byo-os/greeter.toml"
+[ -e "$root/etc/pam.d/byo-lock" ] ||
+  install -Dm644 system/boot/byo-lock.pam "$root/etc/pam.d/byo-lock"
 install -Dm644 system/boot/byo-os.service "$root/usr/lib/systemd/system/byo-os.service"
 install -Dm644 system/boot/system.toml "$root/usr/share/byo-os/system.toml"
 install -Dm644 system/boot/byo-os.desktop "$root/usr/share/wayland-sessions/byo-os.desktop"

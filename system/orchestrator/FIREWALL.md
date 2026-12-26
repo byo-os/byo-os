@@ -73,6 +73,7 @@ claimed their type.
 | `calendar`   | Knows what is in calendars, and changes them                                     |
 | `passwords`  | Gets to know passwords once their file is unlocked, and changes them             |
 | `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
+| `lock`       | Locks the screen, and opens it again                                             |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
 | `compositor` | May do everything                                                                |
 

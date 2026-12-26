@@ -26,7 +26,7 @@ Programs need the profile `passwords`, see [`FIREWALL.md`](../../system/orchestr
 Nobody gets the password of a file: `byo-passwords` asks for it in a window of its own, with
 `?unlock`. While someone types it, it goes only to the text daemon and here.
 
-A file is locked again after 10 minutes in which nobody has used it. `lock-after` in the domain
+A file is locked again with the screen, or after 10 minutes in which nobody has used it. `lock-after` in the domain
 `passwords` of the [settings](../settings/SETTINGS.md) changes that, and with 0, it stays open.
 Then, neither the key nor anything else is in memory any more.
 

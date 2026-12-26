@@ -12,6 +12,7 @@ use byo::protocol::EventKind;
 use super::observers::{Dispatcher, only_over};
 use super::seat::Seats;
 use crate::id_map::IdMap;
+use crate::locked::Locked;
 use crate::props::view::ViewProps;
 
 /// The view that has the mouse, as of the start of the frame, and where that was.
@@ -30,6 +31,7 @@ pub fn update_lock(
     mut lock: ResMut<PointerLock>,
     mut hover: ResMut<HoverMap>,
     seats: Option<Res<Seats>>,
+    locked: Option<Res<Locked>>,
     ids: Res<IdMap>,
     views: Query<&ViewProps>,
     parents: Query<&ChildOf>,
@@ -46,6 +48,7 @@ pub fn update_lock(
         let hits = hover.get(&PointerId::Mouse);
         let is_over = |hit: &Entity| *hit == *e || parents.iter_ancestors(*hit).any(|a| a == *e);
         window.focused
+            && locked.is_none()
             && views.get(*e).is_ok_and(|v| v.pointer_lock)
             && (has_been || hits.is_some_and(|h| h.keys().any(is_over)))
     });

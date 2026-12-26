@@ -9,6 +9,7 @@ mod id_map;
 mod idle;
 mod io;
 mod kitty_gfx;
+mod locked;
 mod measure;
 mod plugin;
 mod pointer;

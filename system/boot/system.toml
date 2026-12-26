@@ -103,6 +103,12 @@ command = "byo-search"
 name = "calendar"
 command = "byo-calendar"
 
+# Hides everything until whoever is there proves who they are
+[[process]]
+name = "lock"
+command = "byo-lock"
+profile = "lock"
+
 # Passwords, in encrypted files
 [[process]]
 name = "passwords"

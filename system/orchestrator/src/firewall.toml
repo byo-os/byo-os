@@ -17,7 +17,7 @@ focus = "focus,blur,text,compose,keydown,keyup"
 [profile.app]
 rules = [
   "allow make    *",
-  "deny  make    @devices",
+  "deny  make    @devices,lock",
   "allow claim   *.*",
   "allow handle  *.*?*",
   "allow observe *",
@@ -84,6 +84,10 @@ rules = ["allow observe calendar", "allow ask calendars,calendar?*"]
 # Gets to know passwords once their file is unlocked, and changes them
 [profile.passwords]
 rules = ["allow ask vaults,vault?*"]
+
+# Locks the screen
+[profile.lock]
+rules = ["allow make lock", "allow ask seat?idle,active"]
 
 # Shows consoles of apps
 [profile.console]

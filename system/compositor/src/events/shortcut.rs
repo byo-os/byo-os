@@ -9,6 +9,7 @@ use bevy::prelude::*;
 use byo::FromProps;
 
 use super::engine::Modifiers;
+use crate::locked::Locked;
 use crate::style::theme::Made;
 
 /// Several ones have spaces between them.
@@ -20,6 +21,8 @@ pub struct ShortcutProps {
     /// It gets `!release` when Ctrl, Alt and Meta aren't held any more.
     pub hold: bool,
     pub disabled: bool,
+    /// It works while the screen is locked, too.
+    pub while_locked: bool,
 }
 
 /// The name of the key that a modifier is on, as in the W3C's `key`.
@@ -80,9 +83,11 @@ fn is_match(keys: &str, key: &str, code: &str, modifiers: Modifiers) -> bool {
 
 /// The object for a key that was pressed. The one that was made last counts.
 pub fn find(world: &World, key: &str, code: &str, modifiers: Modifiers) -> Option<Entity> {
+    let is_locked = world.contains_resource::<Locked>();
     let mut shortcuts = world.try_query::<(Entity, &ShortcutProps, &Made)>()?;
     let matching = shortcuts
         .iter(world)
+        .filter(|(_, s, _)| s.while_locked || !is_locked)
         .filter(|(_, s, _)| s.matches(key, code, modifiers));
     matching.max_by_key(|(.., made)| made.0).map(|(e, ..)| e)
 }

@@ -376,6 +376,25 @@ A `shortcut` is a key that works wherever the focus is. Whoever wants one makes 
 - `repeat` is a flag: it happens again while the keys are held. `disabled` turns it off.
 - With `hold`, there is a `!release` once Ctrl, Alt and Meta aren't held any more. That is for
   switching between apps, where the last one that was reached counts.
+- `while-locked` is for keys that still work while the screen is locked, such as those for the volume.
 
 Nobody else gets that key, not even input methods. If there are several for the same keys, the
 one that was made last counts.
+
+## Locking the screen
+
+While there is a `lock`, nothing else is seen, and nothing outside it gets the focus, keys, pointers or
+touches. Otherwise it is a view, which is on top of everything:
+
+```
++lock screen class="absolute w-full h-full" focus-over { … }
+@lock screen open
+-lock screen
+```
+
+Only the prop `open` ends it. If the object goes away without it, because the program has crashed, the
+screen stays black until there is another `lock` that is opened. Input methods aren't told about anything in
+it, and `?screenshot` is answered with `error=locked`.
+
+Only programs with the profile `lock` can make one, and nobody else can put anything into it. It is
+[`byo-lock`](../../services/lock/LOCK.md) that does.

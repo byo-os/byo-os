@@ -6,6 +6,5 @@ edition.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
-image = { version = "0.25", default-features = false, features = ["bmp", "gif", "ico", "jpeg", "png", "tiff", "webp"] }
 tracing.workspace = true
 tracing-subscriber.workspace = true

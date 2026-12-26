@@ -157,7 +157,7 @@ impl Passwords {
             val("default", LOCK_AFTER.to_string()),
         ];
         self.out.batch(|em| {
-            em.observe_many(&["clipboard"])?;
+            em.observe_many(&["clipboard", "lock"])?;
             em.upsert("setting", "lock-after", &setting)?;
             em.upsert("vaults", ALL, &[val("version", "0")])
         });
@@ -765,6 +765,8 @@ impl Passwords {
                 let handled = [val("handled", handled.to_string())];
                 self.out.batch(|em| em.ack(kind, seq, &handled));
             }
+            // Whoever opens the screen may be someone who only knows that password.
+            Command::Upsert { kind, .. } if kind == "lock" => self.lock(None),
             // Someone else has copied something.
             Command::Upsert { kind, props, .. } if kind == "clipboard" => {
                 let is_same = |c: &Copied| get(&props, "seat") == Some(&*c.seat);
@@ -954,6 +956,12 @@ mod tests {
         send(p, &format!("?copy 10 all id={id} seat=c:s"));
         assert!(!send(p, "+clipboard x:y seat=c:other").contains("-clipboard"));
         assert!(send(p, "+clipboard x:y seat=c:s").contains("-clipboard copied"));
+
+        // It is locked with the screen.
+        assert!(send(p, "+lock lock:screen-1").contains(" locked"));
+        send(p, "?unlock 17 all");
+        send(p, "!change 4 ask-old value=geheim12 entered");
+        assert!(wait(p).contains(".unlock 17 vault="));
 
         // It is locked by itself.
         send(p, "!change 1 lock-after value=5");

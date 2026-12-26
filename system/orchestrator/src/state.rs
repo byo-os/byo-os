@@ -268,6 +268,10 @@ impl ObjectTree {
                         tracing::warn!("{}: @ on unknown object '{qid}'", author.name);
                         continue;
                     }
+                    if owned.is_none() && self.is_in_lock(&qid) {
+                        tracing::warn!("{}: may not put anything into '{qid}'", author.name);
+                        continue;
+                    }
                     if owned.is_some() {
                         self.patch(&qid, props, changes);
                     } else if !props.is_empty() {
@@ -335,6 +339,19 @@ impl ObjectTree {
                 _ => {}
             }
         }
+    }
+
+    /// Whether it is in a `lock`, where only its owner and those who render it may put something. Others
+    /// could ask for the password there.
+    fn is_in_lock(&self, id: &QualifiedId) -> bool {
+        let mut next = Some(id);
+        while let Some(object) = next.and_then(|id| self.objects.get(id)) {
+            if matches!(&object.kind, Kind::Type(kind) if kind == "lock") {
+                return true;
+            }
+            next = object.parent.as_ref().or(object.scope.as_ref());
+        }
+        false
     }
 
     /// The expansion that an object belongs to, if it is one of the author. What they put

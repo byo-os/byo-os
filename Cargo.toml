@@ -21,6 +21,7 @@ members = [
     "system/orchestrator",
     "services/apps",
     "services/calendar",
+    "services/lock",
     "services/passwords",
     "services/clipboard",
     "services/controls",

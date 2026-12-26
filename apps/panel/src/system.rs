@@ -13,7 +13,7 @@ pub const NUMBER: u32 = 0;
 pub const ID: &str = "system";
 
 /// An item: its name, what it says, and its keys. Without a name it is a line.
-const ITEMS: [(&str, &str, &str); 11] = [
+const ITEMS: [(&str, &str, &str); 12] = [
     ("about", "About This Computer", ""),
     ("", "", ""),
     ("settings", "Settings…", ""),
@@ -24,6 +24,7 @@ const ITEMS: [(&str, &str, &str); 11] = [
     ("restart", "Restart…", ""),
     ("off", "Shut Down…", ""),
     ("", "", ""),
+    ("lock", "Lock Screen", ""),
     ("logout", "Log Out…", ""),
 ];
 
@@ -111,11 +112,19 @@ const BODY: &str = "events=keydown focusable autofocus
     class=\"w-full h-full flex flex-col p-5 gap-2 bg-surface rounded-b-concentric\"";
 
 impl<W: std::io::Write> Panel<W> {
+    fn lock(&mut self) {
+        let locker = self.tree.objects_of_type("locker").into_iter().next();
+        if let Some(id) = locker.map(|l| l.id.clone()) {
+            self.batch(|em| em.message("lock", &id, &[]));
+        }
+    }
+
     pub(crate) fn choose_system(&mut self, name: &str, seat: Option<&str>) {
         match name {
             "about" | "settings" => self.show_preferences(name, seat),
             "force" => self.open_programs(seat),
             "sleep" => self.run("systemctl suspend"),
+            "lock" => self.lock(),
             _ => {
                 let Some(i) = ENDS.iter().position(|e| e.0 == name) else {
                     return;

@@ -99,3 +99,26 @@ async fn passwords_are_not_tapped() {
     assert!(seen.contains("!keydown 1 app:field tap key=y"), "{seen}");
     assert!(seen.contains("!scroll 0 app:shell"), "{seen}");
 }
+
+#[tokio::test]
+async fn nobody_else_can_be_in_a_lock() {
+    let (mut router, mut compositor, _app, _other) = setup().await;
+    send_byo(&mut router, ProcessId(1), "#observe view,lock").await;
+    let commands = "+lock l { +view inside } +view outside";
+    send_byo(&mut router, ProcessId(2), commands).await;
+    assert!(drain(&mut compositor).contains("+lock app:l"));
+    let commands = "+lock l @lock app:l { +view a } @view app:inside { +view b } @view app:outside { +view c }";
+    send_byo(&mut router, ProcessId(3), commands).await;
+    let sent = drain(&mut compositor);
+    assert!(
+        !sent.contains("+lock") && sent.contains("+view other:c"),
+        "{sent}"
+    );
+    assert!(
+        !sent.contains("other:a") && !sent.contains("other:b"),
+        "{sent}"
+    );
+    // Its owner still can.
+    send_byo(&mut router, ProcessId(2), "@view inside { +view d }").await;
+    assert!(drain(&mut compositor).contains("+view app:d"));
+}

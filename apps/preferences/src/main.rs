@@ -63,12 +63,14 @@ fn multicolor(id: &str, page: &mut Page) {
 }
 
 /// Domains, keys, and what they are by default
-const SETTINGS: [(&str, &str, &str); 5] = [
+const SETTINGS: [(&str, &str, &str); 7] = [
     ("desktop", "wallpaper", ""),
     ("desktop", "fit", "cover"),
     ("desktop", "icons", "true"),
     ("desktop", "stacks", "false"),
     ("text", "spelling", "auto"),
+    ("lock", "after", "10"),
+    ("lock", "sleep", "true"),
 ];
 
 const PICTURES: &str = "Pictures:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
@@ -374,7 +376,10 @@ impl App {
                 self.draw_looks(page);
                 self.draw_pointer(page);
             }
-            "desktop" => self.draw_desktop(page),
+            "desktop" => {
+                self.draw_desktop(page);
+                self.draw_lock(page);
+            }
             "keys" => self.draw_keys(page),
             name => self.hardware.draw(name, page),
         }
@@ -527,7 +532,7 @@ impl App {
 
     fn draw_desktop(&self, page: &mut Page) {
         card("back", "Desktop", page, |page| {
-            let [wallpaper, fit, icons, stacks, _] = &self.desktop;
+            let [wallpaper, fit, icons, stacks, ..] = &self.desktop;
             let name = wallpaper.rsplit('/').next().unwrap_or_default();
             let note = if name.is_empty() { "Bubbles" } else { name };
             row("wall", "Wallpaper", note, page, |page| {
@@ -590,6 +595,40 @@ impl App {
                     page.put("select", id, &props);
                 });
             }
+        });
+    }
+
+    fn draw_lock(&self, page: &mut Page) {
+        card("locking", "Lock screen", page, |page| {
+            let [.., after, sleep] = &self.desktop;
+            row(
+                "lock-after-r",
+                "Lock it by itself",
+                "If nobody uses the computer",
+                page,
+                |page| {
+                    let options = "1=After 1 minute\n5=After 5 minutes\n10=After 10 minutes\n\
+                               30=After 30 minutes\n60=After an hour\n0=Never";
+                    let props = [
+                        val("options", options),
+                        val("value", after.as_str()),
+                        val("class", "w-[180px]"),
+                        val("events", "change"),
+                    ];
+                    page.put("select", "lock-after", &props);
+                },
+            );
+            line("locking-1", page);
+            row(
+                "lock-sleep-r",
+                "Lock it before sleeping",
+                "",
+                page,
+                |page| {
+                    let is_on = val("checked", (sleep != "false").to_string());
+                    page.put("switch", "lock-sleep", &[is_on, val("events", "change")]);
+                },
+            );
         });
     }
 
@@ -732,6 +771,8 @@ impl App {
             ("close", "wall-file") => self.out.batch(|em| em.destroy("file-dialog", "wall-file")),
             ("change", "wall-fit") => self.set_desktop("fit", value),
             ("change", "files-icons") => self.set_desktop("icons", &is_checked.to_string()),
+            ("change", "lock-after") => self.set_desktop("after", value),
+            ("change", "lock-sleep") => self.set_desktop("sleep", &is_checked.to_string()),
             ("change", "files-stacks") => self.set_desktop("stacks", &is_checked.to_string()),
             // From elsewhere
             ("change", id) if id.starts_with("desktop-") => {

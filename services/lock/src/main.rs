@@ -1,0 +1,872 @@
+//! Locks the screen until someone proves that it is theirs. With `--greeter`, it is what one logs in with instead. See
+//! `LOCK.md`.
+
+mod bus;
+mod draw;
+mod greetd;
+mod pam;
+mod people;
+mod talk;
+#[cfg(test)]
+mod tests;
+
+use std::collections::HashMap;
+use std::io;
+use std::os::unix::net::UnixStream;
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant};
+
+use byo::protocol::{RequestKind, ResponseKind};
+use byo::{Command, Prop};
+use byo_kit::icons::Picture;
+use byo_kit::keys::KeyStyle;
+use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, has, number};
+use byo_kit::wallpaper::{self, Fit};
+
+use bus::{Event, Tell};
+use people::{Person, Session};
+use talk::{Asker, Say, Secret, Talk};
+
+const SEAT: &str = "compositor:seat";
+
+/// How long it can be seen when nobody does anything
+const DARK_AFTER: Duration = Duration::from_secs(60);
+
+/// How far it moves to the side if a password is wrong, one after the other
+const SHAKES: [i32; 7] = [-14, 12, -9, 7, -4, 2, 0];
+const SHAKE: Duration = Duration::from_millis(45);
+
+/// Settings, by our name, and the domain, key and default of each
+const SETTINGS: [(&str, &str, &str, &str); 6] = [
+    ("after", "lock", "after", "10"),
+    ("sleep", "lock", "sleep", "true"),
+    ("wallpaper", "desktop", "wallpaper", ""),
+    ("wallpaper-dark", "desktop", "wallpaper-dark", ""),
+    ("fit", "desktop", "fit", "cover"),
+    ("color", "desktop", "color", ""),
+];
+
+pub enum Input {
+    Commands(Vec<Command>),
+    /// From the conversation with this number
+    Say(u64, Say),
+    Bus(Event),
+    /// The wallpaper, and which one it is
+    Wall(Wall, Picture),
+    End,
+}
+
+/// What the wallpaper depends on
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Wall {
+    path: Option<PathBuf>,
+    fit: String,
+    color: Option<[u8; 3]>,
+    size: (u32, u32),
+    is_light: bool,
+}
+
+/// Starts a conversation with someone.
+type Begin = Box<dyn Fn(&Person, Option<&Session>, u64) -> Talk>;
+
+/// Whoever can log in here, or that there is only one who may open it
+pub enum Mode {
+    Lock,
+    Greeter,
+}
+
+pub struct Screen {
+    out: SharedOut,
+    pub mode: Mode,
+    begin: Begin,
+    bus: Option<tokio::sync::mpsc::UnboundedSender<Tell>>,
+    inputs: Option<Sender<Input>>,
+    /// Where it says that the screen is locked, if this crashes
+    marker: Option<PathBuf>,
+    /// Something is wrong here, so nobody could get back in.
+    pub is_broken: bool,
+
+    pub people: Vec<Person>,
+    pub sessions: Vec<Session>,
+    pub session: usize,
+    /// Someone wants this one, whatever they had before.
+    is_session_chosen: bool,
+    /// The sessions that people have chosen, and who was the last
+    chosen: serde_json::Map<String, serde_json::Value>,
+    memory: Option<PathBuf>,
+
+    /// Counts how often it was locked, as each has its own object.
+    pub number: u64,
+    pub is_shown: bool,
+    pub is_dark: bool,
+    pub person: Option<Person>,
+    /// Someone who isn't in the list types who they are.
+    pub is_other: bool,
+    talk: Option<Talk>,
+    talks: u64,
+    /// What is asked, and whether nobody should see the answer
+    pub ask: Option<(String, bool)>,
+    has_asked: bool,
+    /// What was typed before there was a question
+    early: Option<Secret>,
+    pub is_busy: bool,
+    /// Nothing has to be typed.
+    pub is_ready: bool,
+    pub message: (String, bool),
+    /// Each question has a new field.
+    pub field: u64,
+    shaken: Option<(usize, Instant)>,
+    may_sleep: bool,
+
+    settings: HashMap<&'static str, String>,
+    pub is_light: bool,
+    size: (u32, u32),
+    wall: Wall,
+    pub image: Option<Image>,
+    pub is_bright: bool,
+    faces: HashMap<String, Option<Image>>,
+    keys: KeyStyle,
+    idle: u64,
+    /// The computer may lock itself after this request is answered.
+    is_waiting_for_use: bool,
+    /// When to ask again, as there is no compositor yet, or it has crashed
+    ask_again: Option<Instant>,
+    requests: u64,
+    parts: Parts,
+}
+
+impl Screen {
+    pub fn new(out: SharedOut, mode: Mode, begin: Begin) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["appearance", "key-bindings"])?;
+            for (id, domain, key, default) in SETTINGS {
+                em.upsert(
+                    "setting",
+                    id,
+                    &[
+                        val("domain", domain),
+                        val("key", key),
+                        val("default", default),
+                    ],
+                )?;
+            }
+            if matches!(mode, Mode::Lock) {
+                em.upsert("locker", "screen", &[])?;
+            }
+            Ok(())
+        });
+        let mut screen = Self {
+            out,
+            mode,
+            begin,
+            bus: None,
+            inputs: None,
+            marker: None,
+            is_broken: false,
+            people: Vec::new(),
+            sessions: Vec::new(),
+            session: 0,
+            is_session_chosen: false,
+            chosen: serde_json::Map::new(),
+            memory: None,
+            number: 0,
+            is_shown: false,
+            is_dark: false,
+            person: None,
+            is_other: false,
+            talk: None,
+            talks: 0,
+            ask: None,
+            has_asked: false,
+            early: None,
+            is_busy: false,
+            is_ready: false,
+            message: Default::default(),
+            field: 0,
+            shaken: None,
+            may_sleep: false,
+            settings: SETTINGS
+                .iter()
+                .map(|(id, .., default)| (*id, (*default).to_owned()))
+                .collect(),
+            is_light: false,
+            size: (0, 0),
+            wall: Wall::default(),
+            image: None,
+            is_bright: false,
+            faces: HashMap::new(),
+            keys: KeyStyle::from_name(None),
+            idle: 0,
+            is_waiting_for_use: false,
+            ask_again: None,
+            requests: 0,
+            parts: Parts::default(),
+        };
+        screen.bind_keys();
+        screen.wait_for_nobody();
+        screen
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn request(&mut self, kind: &str, target: &str, props: &[Prop]) -> u64 {
+        self.requests += 1;
+        let seq = self.requests;
+        self.out.batch(|em| em.request(kind, seq, target, props));
+        seq
+    }
+
+    fn bind_keys(&self) {
+        if matches!(self.mode, Mode::Lock) {
+            let keys = match self.keys {
+                KeyStyle::Mac => "Ctrl+Meta+q",
+                _ => "Meta+l Ctrl+Alt+l",
+            };
+            self.page(|page| page.put("shortcut", "key", &[val("keys", keys)]));
+        }
+    }
+
+    // When it locks by itself
+
+    /// Asks to hear when nobody has done anything for a while.
+    fn wait_for_nobody(&mut self) {
+        let after = match (self.is_shown, &self.mode) {
+            (true, _) => DARK_AFTER,
+            (false, Mode::Greeter) => return,
+            (false, Mode::Lock) => match self.settings["after"].parse::<f64>() {
+                Ok(minutes) if minutes > 0.0 => {
+                    Duration::from_secs_f64((minutes * 60.0).clamp(5.0, 1e7))
+                }
+                // It doesn't.
+                _ => {
+                    self.idle = 0;
+                    return;
+                }
+            },
+        };
+        self.is_waiting_for_use = false;
+        self.idle = self.request("idle", SEAT, &[val("after", after.as_millis().to_string())]);
+    }
+
+    fn nobody_there(&mut self) {
+        if self.is_waiting_for_use {
+            // Someone is back.
+            self.is_dark = false;
+            self.draw();
+            self.focus();
+            return self.wait_for_nobody();
+        }
+        if self.is_shown {
+            self.is_dark = true;
+            self.draw();
+            self.is_waiting_for_use = true;
+            self.idle = self.request("active", SEAT, &[]);
+        } else if !self.lock() {
+            self.wait_for_nobody();
+        }
+    }
+
+    // Locking
+
+    /// Returns whether it is locked now.
+    pub fn lock(&mut self) -> bool {
+        if self.is_shown {
+            return true;
+        }
+        if self.is_broken || self.people.is_empty() {
+            tracing::error!("the screen can't be locked, as nobody could open it again");
+            let note = [
+                val("title", "The screen can’t be locked"),
+                val("body", "This computer can’t check passwords."),
+                val("app-name", "Lock"),
+            ];
+            self.page(|page| page.put("notification", "broken", &note));
+            return false;
+        }
+        if let Some(marker) = &self.marker
+            && let Err(e) = std::fs::write(marker, session_name())
+        {
+            tracing::warn!("can't write {}: {e}", marker.display());
+        }
+        self.show();
+        if let Some(bus) = &self.bus {
+            let _ = bus.send(Tell::IsLocked(true));
+        }
+        true
+    }
+
+    pub fn show(&mut self) {
+        self.number += 1;
+        (self.is_shown, self.is_dark) = (true, false);
+        self.parts = Parts::default();
+        self.message = Default::default();
+        self.person = None;
+        let n = self.number;
+        self.page(|page| draw::root(n, &self.mode, self, page));
+        match &self.people[..] {
+            [one] => self.choose(one.clone()),
+            _ => {
+                let last = self.chosen.get("last").and_then(|l| l.as_str());
+                let last = last.and_then(|l| self.people.iter().find(|p| p.user == l).cloned());
+                match last {
+                    Some(last) => self.choose(last),
+                    None => self.draw(),
+                }
+            }
+        }
+        self.wait_for_nobody();
+    }
+
+    /// It was them.
+    fn open(&mut self) {
+        (self.is_shown, self.is_ready, self.is_dark) = (false, false, false);
+        (self.talk, self.ask, self.early) = (None, None, None);
+        let id = format!("screen-{}", self.number);
+        self.page(|page| page.patch("lock", &id, &[flag("open")]));
+        self.page(|page| page.remove("lock", &id));
+        if let Some(marker) = &self.marker {
+            let _ = std::fs::remove_file(marker);
+        }
+        if let Some(bus) = &self.bus {
+            let _ = bus.send(Tell::IsLocked(false));
+        }
+        self.wait_for_nobody();
+    }
+
+    // The conversation
+
+    pub fn choose(&mut self, person: Person) {
+        let session = self.chosen.get(&person.user).and_then(|s| s.as_str());
+        let session = session.filter(|_| !self.is_session_chosen);
+        if let Some(at) = session.and_then(|id| self.sessions.iter().position(|s| s.id == id)) {
+            self.session = at;
+        }
+        self.person = Some(person);
+        self.is_other = false;
+        self.message = Default::default();
+        self.start_talk();
+        self.draw();
+        self.focus();
+    }
+
+    fn start_talk(&mut self) {
+        let Some(person) = &self.person else {
+            return;
+        };
+        self.talks += 1;
+        self.field += 1;
+        (self.ask, self.has_asked, self.is_ready) = (None, false, false);
+        self.talk = Some((self.begin)(
+            person,
+            self.sessions.get(self.session),
+            self.talks,
+        ));
+    }
+
+    pub fn heard(&mut self, talk: u64, say: Say) {
+        if talk != self.talks || self.talk.is_none() {
+            return;
+        }
+        match say {
+            Say::Ask { text, is_secret } => {
+                let is_first = !std::mem::replace(&mut self.has_asked, true);
+                if let Some(early) = self.early.take().filter(|_| is_secret && is_first) {
+                    self.is_busy = true;
+                    if let Some(talk) = &self.talk {
+                        talk.answer(early);
+                    }
+                } else {
+                    self.is_busy = false;
+                    if !is_first {
+                        self.field += 1;
+                    }
+                    self.ask = Some((text, is_secret));
+                }
+            }
+            Say::Tell { text, is_wrong } => self.message = (text, is_wrong),
+            Say::End(Ok(())) if matches!(self.mode, Mode::Greeter) => {
+                self.remember();
+                // greetd starts the session once we have ended.
+                std::process::exit(0);
+            }
+            Say::End(Ok(())) if self.has_asked => return self.open(),
+            // Someone without a password still has to want it.
+            Say::End(Ok(())) => (self.is_ready, self.is_busy) = (true, false),
+            Say::End(Err(error)) => {
+                self.message = match &*error {
+                    "" => ("That isn’t the password.".to_owned(), true),
+                    _ => (error, true),
+                };
+                (self.is_busy, self.early, self.talk) = (false, None, None);
+                self.shaken = Some((0, Instant::now()));
+                // If nothing was asked, it would go on like this forever.
+                if self.has_asked {
+                    self.start_talk();
+                }
+            }
+        }
+        self.draw();
+        self.focus();
+    }
+
+    /// Someone has typed something.
+    fn submit(&mut self, text: Secret) {
+        if self.is_ready {
+            return self.open();
+        }
+        if text.is_empty() || self.is_busy {
+            return;
+        }
+        self.message = Default::default();
+        self.is_busy = true;
+        match (&self.talk, self.ask.take()) {
+            (Some(talk), Some(_)) => talk.answer(text),
+            (Some(_), None) => self.early = Some(text),
+            (None, _) => {
+                self.early = Some(text);
+                self.start_talk();
+            }
+        }
+        self.draw();
+    }
+
+    // Who logs in
+
+    fn remember(&mut self) {
+        let (Some(memory), Some(person)) = (&self.memory, &self.person) else {
+            return;
+        };
+        self.chosen
+            .insert("last".into(), person.user.clone().into());
+        if let Some(session) = self.sessions.get(self.session) {
+            self.chosen
+                .insert(person.user.clone(), session.id.clone().into());
+        }
+        let text = serde_json::Value::from(self.chosen.clone()).to_string();
+        if let Err(e) = std::fs::write(memory, text) {
+            tracing::warn!("can't remember who it was: {e}");
+        }
+    }
+
+    fn go_back(&mut self) {
+        if matches!(self.mode, Mode::Greeter) {
+            (self.person, self.talk, self.ask, self.early) = (None, None, None, None);
+            (self.is_other, self.is_busy) = (false, false);
+            self.message = Default::default();
+            self.draw();
+        }
+    }
+
+    // How it looks
+
+    pub fn face(&mut self, person: &Person) -> Option<&Image> {
+        let out = &self.out;
+        let face = self.faces.entry(person.user.clone()).or_insert_with(|| {
+            let data = std::fs::read(person.picture()?).ok()?;
+            Some(out.lock().upload(&byo_kit::icons::decode(&data, 192)?))
+        });
+        face.as_ref()
+    }
+
+    fn draw(&mut self) {
+        if !self.is_shown {
+            return;
+        }
+        // Pictures first, as they need more than what is drawn.
+        for person in self
+            .people
+            .iter()
+            .chain(&self.person)
+            .cloned()
+            .collect::<Vec<_>>()
+        {
+            self.face(&person);
+        }
+        let mut parts = std::mem::take(&mut self.parts);
+        self.page(|page| {
+            parts.update(&format!("all-{}", self.number), draw::all(self), page);
+        });
+        self.parts = parts;
+    }
+
+    pub fn known_face(&self, person: &Person) -> Option<&Image> {
+        self.faces.get(&person.user)?.as_ref()
+    }
+
+    /// Keys go to the field, or whatever else there is.
+    fn focus(&self) {
+        let id = match () {
+            () if !self.is_shown || self.is_dark => return,
+            () if self.is_ready => format!("ready-{}", self.field),
+            () if self.is_other => "who".to_owned(),
+            () if self.person.is_some() => format!("answer-{}", self.field),
+            () => return,
+        };
+        self.page(|page| page.focus(&id, SEAT));
+    }
+
+    /// Everything that depends on the time. Returns when it has to be called again.
+    pub fn tick(&mut self, now: Instant) -> Duration {
+        if let Some((step, at)) = self.shaken {
+            if now >= at {
+                let shake = SHAKES.get(step).copied();
+                let class = format!(
+                    "flex-col items-center gap-3 translate-x-[{}px]",
+                    shake.unwrap_or(0)
+                );
+                let id = format!("person-{}", self.number);
+                if self.is_shown && self.person.is_some() {
+                    self.page(|page| page.patch("view", &id, &[val("class", class)]));
+                }
+                self.shaken = shake.map(|_| (step + 1, at + SHAKE));
+            }
+            return SHAKE;
+        }
+        if let Some(at) = self.ask_again {
+            if now < at {
+                return at - now;
+            }
+            self.ask_again = None;
+            self.is_dark = false;
+            self.wait_for_nobody();
+        }
+        if !self.is_shown {
+            return Duration::from_secs(3600);
+        }
+        self.draw();
+        let second = jiff::Zoned::now().second();
+        Duration::from_secs(60 - second.clamp(0, 59) as u64)
+    }
+
+    fn draw_wall(&mut self) {
+        let set = |name: &str| Some(&*self.settings[name]).filter(|v| !v.is_empty());
+        let path = set("wallpaper-dark")
+            .filter(|_| !self.is_light)
+            .or(set("wallpaper"));
+        let path = path.map(|p| match p.strip_prefix("~/") {
+            Some(rest) => PathBuf::from(std::env::var_os("HOME").unwrap_or_default()).join(rest),
+            None => p.into(),
+        });
+        let wall = Wall {
+            path,
+            fit: self.settings["fit"].clone(),
+            color: set("color").and_then(wallpaper::parse_color),
+            size: self.size,
+            is_light: self.is_light,
+        };
+        if wall == self.wall || wall.size.0 == 0 || wall.size.1 == 0 {
+            return;
+        }
+        self.wall = wall.clone();
+        if let Some(inputs) = self.inputs.clone() {
+            std::thread::spawn(move || {
+                let picture = paint(&wall);
+                let _ = inputs.send(Input::Wall(wall, picture));
+            });
+        }
+    }
+
+    pub fn painted(&mut self, wall: &Wall, picture: &Picture) {
+        if *wall != self.wall {
+            return;
+        }
+        self.is_bright = wallpaper::is_bright(&picture.rgba);
+        let image = self.out.lock().upload(picture);
+        let old = self.image.replace(image);
+        if self.is_shown {
+            let props = draw::wall(self);
+            let id = format!("wall-{}", self.number);
+            self.page(|page| page.patch("view", &id, &props));
+        }
+        if let Some(old) = old {
+            self.out.lock().forget(old);
+        }
+        self.draw();
+    }
+
+    // Input
+
+    pub fn bus(&mut self, event: &Event) {
+        match event {
+            Event::Lock => drop(self.lock()),
+            Event::Unlock if self.is_shown => self.open(),
+            Event::Unlock => {}
+            Event::Sleep => {
+                if self.settings["sleep"] != "false" && self.lock() {
+                    // Nobody should see what was there when it wakes up.
+                    self.may_sleep = true;
+                    let id = format!("screen-{}", self.number);
+                    self.request("frame", &id, &[]);
+                } else if let Some(bus) = &self.bus {
+                    let _ = bus.send(Tell::MaySleep);
+                }
+            }
+        }
+    }
+
+    pub fn command(&mut self, command: Command) {
+        match command {
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } => {
+                match &*kind {
+                    "appearance" => {
+                        if let Some(scheme) = get(&props, "color-scheme") {
+                            self.is_light = scheme == "light";
+                            self.draw_wall();
+                        }
+                    }
+                    "key-bindings" => {
+                        self.keys = KeyStyle::from_props(&props);
+                        self.bind_keys();
+                    }
+                    _ => {}
+                }
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let is_handled = self.event(kind.as_str(), &id, &props);
+                self.out.batch(|em| {
+                    em.ack(
+                        kind.as_str(),
+                        seq,
+                        &[val("handled", is_handled.to_string())],
+                    )
+                });
+            }
+            Command::Message { kind, .. } if kind.as_str() == "lock" => drop(self.lock()),
+            Command::Request {
+                kind: RequestKind::Other(kind),
+                seq,
+                ..
+            } => {
+                self.out
+                    .batch(|em| em.response(&kind, seq, &[val("error", "unhandled")]));
+            }
+            Command::Response {
+                kind: ResponseKind::Other(kind),
+                seq,
+                props,
+                ..
+            } => match &*kind {
+                "idle" | "active" if seq == self.idle && has(&props, "error") => {
+                    self.ask_again = Some(Instant::now() + Duration::from_secs(2));
+                }
+                "idle" | "active" if seq == self.idle => self.nobody_there(),
+                "frame" if std::mem::take(&mut self.may_sleep) => {
+                    if let Some(bus) = &self.bus {
+                        let _ = bus.send(Tell::MaySleep);
+                    }
+                }
+                _ => {}
+            },
+            _ => {}
+        }
+    }
+
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let (name, number_of) = id.rsplit_once('-').unwrap_or((id, ""));
+        match (kind, name) {
+            ("change", _) if self.settings.contains_key(id) => {
+                let value = get(props, "value").unwrap_or_default().to_owned();
+                let key = SETTINGS
+                    .iter()
+                    .find(|s| s.0 == id)
+                    .expect("it is one of them")
+                    .0;
+                let is_new = self.settings.insert(key, value.clone()) != Some(value);
+                match key {
+                    "after" if is_new && !self.is_shown => self.wait_for_nobody(),
+                    "after" | "sleep" => {}
+                    _ => self.draw_wall(),
+                }
+            }
+            ("activate", _) if id == "key" => drop(self.lock()),
+            ("resize", "screen") => {
+                let side = |name| {
+                    number(props, name).unwrap_or(0.0) * number(props, "scale").unwrap_or(1.0)
+                };
+                self.size = (side("width").round() as u32, side("height").round() as u32);
+                self.draw_wall();
+            }
+            ("change", "answer")
+                if number_of == self.field.to_string() && has(props, "entered") =>
+            {
+                self.submit(get(props, "value").unwrap_or_default().to_owned().into());
+            }
+            ("change", _) if id == "who" && has(props, "entered") => {
+                let user = get(props, "value").unwrap_or_default().trim().to_owned();
+                if !user.is_empty() {
+                    let known = self.people.iter().find(|p| p.user == user).cloned();
+                    self.choose(known.unwrap_or(Person {
+                        name: user.clone(),
+                        user,
+                        home: PathBuf::new(),
+                    }));
+                }
+            }
+            ("press", "ready") => self.submit(Secret::default()),
+            ("pointerdown", "one") => {
+                if let Some(person) = number_of
+                    .parse()
+                    .ok()
+                    .and_then(|i: usize| self.people.get(i))
+                    .cloned()
+                {
+                    self.choose(person);
+                }
+            }
+            ("press", _) if id == "back" => self.go_back(),
+            ("press", _) if id == "other" => {
+                self.go_back();
+                self.is_other = true;
+                self.draw();
+                self.focus();
+            }
+            ("keydown", _) if get(props, "key") == Some("Escape") => self.go_back(),
+            ("change", _) if id == "session" => {
+                let chosen = get(props, "value").unwrap_or_default();
+                if let Some(at) = self.sessions.iter().position(|s| s.id == chosen) {
+                    (self.session, self.is_session_chosen) = (at, true);
+                    // The conversation has to know from the start.
+                    if self.person.is_some() {
+                        self.start_talk();
+                    }
+                    self.draw();
+                    self.focus();
+                }
+            }
+            ("press", _) if id == "sleep-now" => run("suspend"),
+            ("press", _) if id == "restart" => run("reboot"),
+            ("press", _) if id == "off" => run("poweroff"),
+            _ => return false,
+        }
+        true
+    }
+}
+
+fn run(verb: &'static str) {
+    std::thread::spawn(move || {
+        let result = std::process::Command::new("systemctl").arg(verb).status();
+        if !result.is_ok_and(|s| s.success()) {
+            tracing::warn!("`systemctl {verb}` doesn't work");
+        }
+    });
+}
+
+fn paint(wall: &Wall) -> Picture {
+    let back = wall.color.unwrap_or(if wall.is_light {
+        [0xec, 0xec, 0xf0]
+    } else {
+        [0x14, 0x14, 0x18]
+    });
+    let file = wall
+        .path
+        .as_ref()
+        .and_then(|p| wallpaper::of_file(p, wall.size, Fit::parse(&wall.fit), back));
+    match (file, wall.color) {
+        (Some(picture), _) => picture,
+        (None, Some([r, g, b])) if wall.path.is_none() => Picture {
+            width: 1,
+            height: 1,
+            rgba: vec![r, g, b, 255],
+        },
+        _ => wallpaper::own(wall.size, wall.is_light),
+    }
+}
+
+/// The orchestrator that this belongs to. A new session isn't locked because an old one was.
+fn session_name() -> String {
+    std::os::unix::process::parent_id().to_string()
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let is_greeter = std::env::args().any(|a| a == "--greeter");
+    let out = SharedOut::new(io::stdout());
+    let (sender, inputs) = mpsc::channel();
+    let says = sender.clone();
+    let begin: Begin = Box::new(move |person, session, number| {
+        let says = says.clone();
+        let say = move |say| drop(says.send(Input::Say(number, say)));
+        let user = person.user.clone();
+        if !is_greeter {
+            return Talk::start(move |asker: &Asker| pam::check(&user, asker), say);
+        }
+        let (command, environment) = session
+            .map(|s| (s.command.clone(), s.environment()))
+            .unwrap_or_default();
+        let log_in = move |asker: &Asker| {
+            let socket = std::env::var_os("GREETD_SOCK").ok_or("greetd hasn’t started this.")?;
+            let stream = UnixStream::connect(socket).map_err(|e| e.to_string())?;
+            greetd::log_in(stream, &user, &command, &environment, asker)
+        };
+        Talk::start(log_in, say)
+    });
+    let mut screen = Screen::new(
+        out,
+        if is_greeter {
+            Mode::Greeter
+        } else {
+            Mode::Lock
+        },
+        begin,
+    );
+    screen.inputs = Some(sender.clone());
+    if is_greeter {
+        screen.people = people::all(&std::fs::read_to_string("/etc/passwd").unwrap_or_default());
+        let data =
+            std::env::var("XDG_DATA_DIRS").unwrap_or_else(|_| "/usr/local/share:/usr/share".into());
+        let folders: Vec<PathBuf> = data
+            .split(':')
+            .map(|d| PathBuf::from(d).join("wayland-sessions"))
+            .collect();
+        screen.sessions = people::sessions(&folders);
+        let memory = std::env::var_os("BYO_GREETER_CACHE")
+            .map_or_else(|| "/var/cache/byo-greeter".into(), PathBuf::from);
+        let memory = memory.join("last.json");
+        let text = std::fs::read_to_string(&memory).unwrap_or_default();
+        screen.chosen = serde_json::from_str(&text).unwrap_or_default();
+        screen.memory = Some(memory);
+        screen.show();
+    } else {
+        screen.people = people::me().into_iter().collect();
+        screen.is_broken = !pam::is_there();
+        let to_us = sender.clone();
+        screen.bus = Some(bus::start(move |event| drop(to_us.send(Input::Bus(event)))));
+        let folder = std::env::var_os("XDG_RUNTIME_DIR").map(PathBuf::from);
+        screen.marker = folder.map(|f| f.join("byo-locked"));
+        // This program has crashed while it was locked. The compositor shows nothing until there is a new lock.
+        let was = screen
+            .marker
+            .as_ref()
+            .and_then(|m| std::fs::read_to_string(m).ok());
+        if was.is_some_and(|name| name == session_name()) {
+            screen.lock();
+        }
+    }
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
+        let _ = sender.send(Input::End);
+    });
+    loop {
+        let wait = screen.tick(Instant::now());
+        match inputs.recv_timeout(wait) {
+            Ok(Input::Commands(commands)) => commands.into_iter().for_each(|c| screen.command(c)),
+            Ok(Input::Say(number, say)) => screen.heard(number, say),
+            Ok(Input::Bus(event)) => screen.bus(&event),
+            Ok(Input::Wall(wall, picture)) => screen.painted(&wall, &picture),
+            Err(RecvTimeoutError::Timeout) => {}
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return,
+        }
+    }
+}

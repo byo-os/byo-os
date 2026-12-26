@@ -2768,3 +2768,34 @@ fn views_come_and_go() {
     (0..80).for_each(|_| app.update());
     assert!(app.world().get_entity(it).is_err());
 }
+
+#[test]
+fn a_lock_covers_everything() {
+    let (mut app, output) = app_with_output();
+    let is_locked = |app: &App| app.world().contains_resource::<crate::locked::Locked>();
+    let x = |app: &mut App, text: &str| {
+        send(app, text);
+        press(app, "compositor:keyboard", "x", "x");
+        deliver(app, &output, unhandled)
+    };
+    let sent = x(
+        &mut app,
+        "+seat compositor:seat +keyboard compositor:keyboard seat=seat
+        +view a:one focusable events=keydown .focus a:one",
+    );
+    assert_eq!(sent, ["keydown a:one x"]);
+    let lock = "+lock l:lock focus-over { +view l:p focusable autofocus events=keydown }";
+    assert_eq!(x(&mut app, lock), ["keydown l:p x"]);
+    // Whatever others do
+    let other = ".focus a:one +view a:two focusable autofocus order=99999 events=keydown";
+    assert_eq!(x(&mut app, other), ["keydown l:p x"]);
+    // Whoever has locked it crashes.
+    assert!(x(&mut app, "-lock l:lock").is_empty() && is_locked(&app));
+    assert_eq!(x(&mut app, lock), ["keydown l:p x"]);
+    let sent = x(
+        &mut app,
+        "@lock l:lock open @lock l:lock class=h-full -lock l:lock",
+    );
+    assert_eq!(sent, ["keydown a:one x"]);
+    assert!(!is_locked(&app));
+}

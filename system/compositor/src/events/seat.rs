@@ -27,6 +27,7 @@ use crate::events::drag::Drags;
 use crate::id_map::IdMap;
 use crate::idle::Idle;
 use crate::io::{Overtaking, Received, StdoutEmitter};
+use crate::locked::{Locked, is_usable};
 use crate::props::view::ViewProps;
 use crate::tree::ByoNode;
 
@@ -272,6 +273,11 @@ impl Run<'_> {
         })
     }
 
+    /// It isn't behind a lock.
+    fn is_usable(&self, id: &str) -> bool {
+        self.entity(id).is_none_or(|e| is_usable(self.world, e))
+    }
+
     fn view(&self, entity: Entity) -> Option<&ViewProps> {
         self.world.get::<ViewProps>(entity)
     }
@@ -417,6 +423,10 @@ impl Run<'_> {
             warn!("can't focus {target:?}, which doesn't exist");
             return;
         };
+        if !self.is_usable(target) {
+            debug!("can't focus {target:?} while the screen is locked");
+            return;
+        }
         let stack = &self.state(seat).focus;
         if stack.get(level).is_some_and(|f| f.target == target) {
             self.unfocus(seat, level + 1);
@@ -471,7 +481,8 @@ impl Run<'_> {
                     continue;
                 }
             }
-            if view.is_some_and(|v| v.focusable) && self.is_visible(entity) {
+            let is_there = self.is_visible(entity) && is_usable(self.world, entity);
+            if view.is_some_and(|v| v.focusable) && is_there {
                 order.push(entity);
             }
             if let Some(node) = self.node(entity) {
@@ -566,7 +577,7 @@ impl Run<'_> {
             .get::<EventSubscriptions>(entity)
             .is_some_and(|s| s.get(&EventKind::TextInput).is_some());
         let purpose = self.view(entity).and_then(|v| v.input_purpose.as_deref());
-        if !takes_text || purpose == Some("password") {
+        if !takes_text || purpose == Some("password") || self.world.contains_resource::<Locked>() {
             return Vec::new();
         }
         let mut imes: Vec<String> = self
@@ -915,6 +926,10 @@ impl Run<'_> {
             self.default_action(seat, &key);
             return;
         };
+        if !self.is_usable(&target) {
+            self.default_action(seat, &key);
+            return;
+        }
         // Input methods that are new have to know the object first.
         self.update_imes();
         let kind = match key.down {
