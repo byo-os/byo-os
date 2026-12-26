@@ -108,6 +108,19 @@ in the dock, does this.
 The program doesn't notice either. If it ends by itself, its console goes away, and stays if it
 crashed. How it works is in [`SESSION.md`](../../system/orchestrator/SESSION.md#consoles).
 
+### Crashes
+
+If an app crashes, a notification says so, with "Reopen", and "Show Details" for its console, which
+has what it wrote last and how it ended. If it had nothing to show yet, it says that the app could
+not be opened. Many programs have an exit status other than 0 without meaning anything by it, so
+that only counts then. It says nothing about those that someone has ended, also with `kill`.
+
+Wine writes where a program has crashed to its console. `wine start` gets `/wait`, as nobody would
+hear of the crash otherwise.
+
+Whoever wants to do more about crashes can observe the
+[`crash` objects](../../system/orchestrator/SESSION.md#consoles) of the orchestrator.
+
 Programs for Windows that say in their file that they are for a console are started in a terminal at
 once, as those with `Terminal=true` are.
 

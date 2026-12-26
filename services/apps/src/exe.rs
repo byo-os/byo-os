@@ -1,4 +1,4 @@
-//! Programs for Windows say themselves whether they are for a console.
+//! Programs for Windows. They say themselves whether they are for a console.
 
 use std::fs::File;
 use std::io::{Read, Seek, SeekFrom};
@@ -11,8 +11,7 @@ const CONSOLE: u16 = 3;
 /// `wine start` would only have it opened somewhere else.
 pub fn in_console(command: &[String]) -> Option<Vec<String>> {
     let (wine, words) = command.split_first()?;
-    let name = Path::new(wine).file_name()?.to_str()?;
-    if !name.starts_with("wine") {
+    if !is_wine_itself(wine) {
         return None;
     }
     let is_program = |word: &String| {
@@ -22,6 +21,40 @@ pub fn in_console(command: &[String]) -> Option<Vec<String>> {
     let at = words.iter().position(is_program)?;
     let is_console = subsystem(Path::new(&words[at])) == Some(CONSOLE);
     is_console.then(|| [std::slice::from_ref(wine), &words[at..]].concat())
+}
+
+fn is_wine_itself(word: &str) -> bool {
+    let name = Path::new(word).file_name().and_then(|n| n.to_str());
+    name.is_some_and(|n| n.starts_with("wine"))
+}
+
+/// Also with `env` before it, as in the files that Wine makes itself
+pub fn is_wine(command: &[String]) -> bool {
+    command.iter().any(|word| is_wine_itself(word))
+}
+
+/// `wine start` would end at once, and nobody would know what became of the program.
+pub fn wait(command: &mut Vec<String>) {
+    let Some(wine) = command.iter().position(|word| is_wine_itself(word)) else {
+        return;
+    };
+    let is_start = |word: &String| {
+        let word = word.to_lowercase();
+        word == "start" || word.ends_with("\\start.exe")
+    };
+    let next = wine + 1;
+    if command.get(next).is_some_and(is_start)
+        && !command.iter().any(|w| w.eq_ignore_ascii_case("/wait"))
+    {
+        command.insert(next + 1, "/wait".to_owned());
+    }
+}
+
+/// What is left of the codes of exceptions, such as 0xC0000005 for wrong addresses. The others are
+/// for `abort`, a failed check of the stack or the heap, wrong instructions, C++, dividing by
+/// zero, and a full stack.
+pub fn is_crash(code: i32) -> bool {
+    [5, 3, 9, 116, 29, 99, 148, 253].contains(&code)
 }
 
 fn subsystem(path: &Path) -> Option<u16> {
@@ -44,6 +77,24 @@ fn subsystem(path: &Path) -> Option<u16> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn programs_that_wine_starts() {
+        let of = |words: &str| {
+            let mut words: Vec<String> = words.split(' ').map(str::to_owned).collect();
+            wait(&mut words);
+            words.join(" ")
+        };
+        let own = r"env WINEPREFIX=/p wine-stable C:\\windows\\command\\start.exe /Unix /x.lnk";
+        let expected = own.replace("/Unix", "/wait /Unix");
+        assert_eq!(of(own), expected);
+        assert_eq!(of("wine start /unix /a"), "wine start /wait /unix /a");
+        assert_eq!(of("wine start /wait /a"), "wine start /wait /a");
+        assert_eq!(of("wine /start"), "wine /start");
+        assert_eq!(of("game start"), "game start");
+        let is_wine_command = |c: &str| is_wine(&[c.to_owned()]);
+        assert!(is_wine_command("/usr/bin/wine64") && !is_wine_command("/usr/bin/game"));
+    }
 
     #[test]
     fn subsystems() {

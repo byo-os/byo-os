@@ -56,6 +56,17 @@ rest is for the protocol. Their `process` object has the flag `console`.
 - `ended` is `done`, or how it crashed. The last 8 that have ended can still be read.
 - With `read-only`, one can't type.
 
+If one has crashed, there is an object for it as long as its console can be read, for anyone who
+observes them. `process` can be the ID of that, too, as another one may have the name by now:
+
+```
++crash crash19 process=orchestrator:app-notes signal=11 reason="signal: 11 (SIGSEGV)"
+?output 2 orchestrator:session process=orchestrator:crash19 from=0
+```
+
+Instead of `signal`, there is a `code` if it ended itself, with something else than 0. It isn't a
+crash if someone has ended it with `?end`.
+
 This takes the profile `console`, see [`FIREWALL.md`](FIREWALL.md), as anything can be written
 there. [`byo-apps`](../../services/apps/APPS.md#consoles) shows and hides them.
 

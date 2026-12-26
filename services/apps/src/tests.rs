@@ -451,3 +451,71 @@ fn consoles() {
     );
     has(&t.send("-process orchestrator:app-wine"), "~console");
 }
+
+#[test]
+fn crashes() {
+    let mut t = Test::new();
+    let terminal = "Exec=term %F\nX-BYO-Protocol=true\nStartupWMClass=org.byo.Terminal";
+    let all = [
+        ("byo-terminal", terminal),
+        ("wine", "Name=Wine\nExec=wine x"),
+    ];
+    let all = all.map(|(id, content)| (object_id(id), app(id, content).unwrap()));
+    t.apps.show(all.into());
+    t.send("+app app-t:main app-id=org.byo.Terminal");
+    let run = |t: &mut Test, seq: u64, has_window: bool| {
+        t.send(&format!(
+            "+process orchestrator:app-wine console .start {seq} process=orchestrator:app-wine"
+        ));
+        if has_window {
+            t.send("+window-info w:0 window=wayland:0 app-id=wine order=0");
+            t.send("-window-info w:0");
+        }
+    };
+    t.send("?launch 0 wine");
+    run(&mut t, 0, true);
+    // Only the orchestrator knows.
+    has_no(
+        &t.send("+crash x:crash1 process=orchestrator:app-wine signal=11 reason=x"),
+        "+notification",
+    );
+    let out = t.send(
+        "+crash orchestrator:crash1 process=orchestrator:app-wine signal=11 \
+         reason=\"signal: 11 (SIGSEGV)\" -process orchestrator:app-wine",
+    );
+    has(&out, "+notification crash1 app=Wine");
+    has(&out, "“Wine” quit unexpectedly");
+    has(&out, "It ended with signal 11 (SIGSEGV).");
+    let out = t.send("!activate 0 crash1-details");
+    has(
+        &out,
+        "!console 0 app-t:main process=orchestrator:crash1 app=apps:wine name=Wine",
+    );
+    has(&out, "-notification crash1");
+    has(&out, "!ack activate 0 handled=true");
+    // Nobody has asked for this one.
+    has_no(&t.send("!ack console 0 handled=true"), ".");
+
+    // It says nothing if a program that worked has another exit status.
+    t.send("?launch 1 wine");
+    run(&mut t, 1, true);
+    let ended = |n: u64| {
+        format!(
+            "+crash orchestrator:crash{n} process=orchestrator:app-wine code=1 \
+             reason=\"exit status: 1\" -process orchestrator:app-wine"
+        )
+    };
+    has_no(&t.send(&ended(2)), "+notification");
+    t.send("?launch 2 wine");
+    run(&mut t, 2, false);
+    has(&t.send(&ended(3)), "“Wine” could not be opened");
+    let out = t.send("!activate 1 crash3-reopen");
+    has(&out, "?start 3");
+    has(&out, "-notification crash3");
+    run(&mut t, 3, false);
+    has(&t.send(&ended(4)), "+notification crash4");
+    has(
+        &t.send("-crash orchestrator:crash4"),
+        "-notification crash4",
+    );
+}

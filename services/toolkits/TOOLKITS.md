@@ -48,6 +48,9 @@ on are drawn anew, for just the DPI that the prefix has, so nothing is ever scal
 - the fonts for `Segoe UI` and `MS Shell Dlg`, which is that of old dialogs
 - `LogPixels`: the DPI, from the scale of the screen and the size of text. `byo-wayland` says what it
   is in an `x11-display` object, since Wine doesn't ask X11 for it.
+- `ShowCrashDialog` to 0, unless it is there already. People hear of crashes as for any other
+  app then, and the [console](../apps/APPS.md#crashes) has where it was. Only programs for a console
+  also get the backtrace there.
 
 That happens for `~/.wine`, if there is one, when anything of it changes. Others have to be named:
 

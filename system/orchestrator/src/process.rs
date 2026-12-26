@@ -37,12 +37,20 @@ pub struct Exit {
     pub success: bool,
     /// For the log, e.g. `exit status: 1`.
     pub reason: String,
+    pub code: Option<i32>,
+    pub signal: Option<i32>,
 }
 
 impl Exit {
     fn new(process: ProcessId, status: std::io::Result<ExitStatus>) -> Self {
+        #[cfg(unix)]
+        let signal = |s: &ExitStatus| std::os::unix::process::ExitStatusExt::signal(s);
+        #[cfg(not(unix))]
+        let signal = |_: &ExitStatus| None;
         Self {
             process,
+            code: status.as_ref().ok().and_then(ExitStatus::code),
+            signal: status.as_ref().ok().and_then(signal),
             success: status.as_ref().is_ok_and(|s| s.success()),
             reason: status.map_or_else(|e| e.to_string(), |s| s.to_string()),
         }

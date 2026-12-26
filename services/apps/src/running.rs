@@ -42,6 +42,19 @@ pub struct Wish {
 }
 
 impl Wish {
+    /// Nobody waits for an answer to this one.
+    pub fn ours(app: String) -> Self {
+        Self {
+            kind: String::new(),
+            seq: 0,
+            app,
+            action: None,
+            items: Vec::new(),
+            is_new: false,
+            seat: None,
+        }
+    }
+
     /// Only that it is there, and nothing else
     fn is_plain(&self) -> bool {
         self.action.is_none() && self.items.is_empty() && !self.is_new
@@ -86,6 +99,8 @@ pub struct Started {
     pub process: String,
     pub app: String,
     pub since: Instant,
+    /// There was something to see of it.
+    pub has_shown: bool,
 }
 
 /// It may tell the one that runs already, and that has to come to the front then.
@@ -118,7 +133,7 @@ pub struct Told {
     pub windows: Vec<String>,
 }
 
-fn text<'a>(object: &'a ObjectState, name: &str) -> &'a str {
+pub fn text<'a>(object: &'a ObjectState, name: &str) -> &'a str {
     match object.props.get(name) {
         Some(PropValue::Str(value)) => value,
         _ => "",
@@ -383,6 +398,7 @@ impl Apps {
             process: process.to_owned(),
             app: wish.app.clone(),
             since: now,
+            has_shown: false,
         });
         if !windows.is_empty() {
             self.handovers.push(Handover {
@@ -546,6 +562,12 @@ impl Apps {
             .unwrap_or_else(|| app.to_owned());
         wish.app.clone_from(&app);
         let process = self.console_of(&app, window).ok_or("no-console")?;
+        self.show_console(process, wish)
+    }
+
+    /// Show that of a process, or of a crash, or hide it.
+    pub fn show_console(&mut self, process: String, wish: Wish) -> Result<(), String> {
+        let app = wish.app.clone();
         let name = self
             .shown
             .get(&app)
@@ -567,6 +589,11 @@ impl Apps {
         self.start_terminal(terminal, &[words], None, wish)
     }
 
+    /// It was told to end.
+    pub fn is_leaving(&self, app: &str) -> bool {
+        self.leaving.iter().any(|l| l.app == app)
+    }
+
     fn end(&mut self, process: &str, force: bool) {
         let mut props = vec![val("process", process)];
         props.extend(force.then(|| flag("force")));
@@ -578,6 +605,7 @@ impl Apps {
 
     /// Do what it is time for, and tell everyone what runs.
     pub fn refresh(&mut self, now: Instant) {
+        self.tell_crashes();
         self.place_windows();
         let mut started = std::mem::take(&mut self.started);
         started.retain(|s| self.runs(&s.process));
@@ -638,6 +666,14 @@ impl Apps {
         let objects = ["window-info", "app"].map(|kind| self.tree.objects_of_type(kind));
         let objects = objects.iter().flatten();
         let there: HashSet<String> = objects.filter_map(|o| self.app_of(o)).collect();
+        // A window may say that it is another app than the one that has started it.
+        let is_new = self.started.iter().any(|s| !s.has_shown);
+        let infos = self.tree.objects_of_type("window-info");
+        let infos = infos.iter().filter(|_| is_new);
+        let shows: HashSet<String> = infos.filter_map(|i| self.process_of(i)).collect();
+        for started in &mut self.started {
+            started.has_shown |= there.contains(&started.app) || shows.contains(&started.process);
+        }
         for (id, shown) in &self.shown {
             let is_there = there.contains(id);
             let mut own = self.started.iter().filter(|s| s.app == *id).peekable();

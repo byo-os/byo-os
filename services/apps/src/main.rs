@@ -1,6 +1,7 @@
 //! Knows which apps are installed, and starts them. Each is an `application` object, for
 //! launchers and anyone else who shows them. See `APPS.md`.
 
+mod crashes;
 mod defaults;
 mod desktop;
 mod exe;
@@ -83,6 +84,8 @@ struct Apps {
     /// Windows, processes and `app` objects
     tree: ObjectTree,
     started: Vec<Started>,
+    /// Crashes that we know of, by the IDs of their objects
+    notices: HashMap<String, crashes::Notice>,
     /// The apps of windows that don't say it
     placed: HashMap<String, String>,
     handovers: Vec<Handover>,
@@ -182,6 +185,7 @@ impl Apps {
             languages: desktop::languages(),
             tree: ObjectTree::new(),
             started: Vec::new(),
+            notices: HashMap::new(),
             placed: HashMap::new(),
             handovers: Vec::new(),
             leaving: Vec::new(),
@@ -368,15 +372,27 @@ impl Apps {
                 let is_handled = get(&props, "handled") != Some("false");
                 self.acknowledged(kind.as_str(), seq, is_handled);
             }
-            Command::Event { kind, seq, .. } => self.out.batch(|em| {
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
                 let kind = kind.as_str();
-                byo::byo_write!(em, !ack {kind} {seq} handled=false)
-            }),
+                let target = id.rsplit(':').next().unwrap_or_default();
+                let is_handled = self.notice_event(kind, target, &props, now).to_string();
+                self.out
+                    .batch(|em| byo::byo_write!(em, !ack {kind} {seq} handled={is_handled}));
+            }
             _ => {}
         }
     }
 
     fn answer(&self, kind: &str, seq: u64, props: &[Prop]) {
+        // Some of what we do was our own idea, see `Wish::ours`.
+        if kind.is_empty() {
+            return;
+        }
         self.out.batch(|em| em.response(kind, seq, props));
     }
 
@@ -550,6 +566,7 @@ impl Apps {
                 *command = better;
                 needs_terminal = true;
             }
+            exe::wait(command);
         }
         if needs_terminal && let Some(own) = self.own_terminal() {
             return self.start_in(own, commands, wish);
@@ -672,7 +689,14 @@ fn main() {
     let _watcher = watch(sender.clone());
     let mut apps = Apps::new(SharedOut::new(io::stdout()), sender.clone());
     apps.out.batch(|em| {
-        em.observe_many(&["appearance", "window-info", "process", "app", "app-bus"])?;
+        em.observe_many(&[
+            "appearance",
+            "window-info",
+            "process",
+            "crash",
+            "app",
+            "app-bus",
+        ])?;
         em.upsert("opener", "opener", &[])
     });
     apps.read();

@@ -101,6 +101,11 @@ enum State {
     Ended,
 }
 
+/// The object for a process that has crashed
+fn crash_id(process: ProcessId) -> String {
+    format!("crash{}", process.0)
+}
+
 struct Service {
     config: ProcessConfig,
     console: Option<Console>,
@@ -386,12 +391,15 @@ impl Supervisor {
         }
     }
 
-    /// The console of a process, also if it has ended a short while ago
+    /// The console of a process, also if it has ended a short while ago, or the one of a crash
     fn console(&mut self, name: &str) -> Option<&mut Console> {
         let mut running = self.services.iter_mut().filter(|s| s.config.name == name);
         let running = running.find_map(|s| s.console.as_mut());
         let mut old = self.old_consoles.iter_mut().rev();
-        running.or_else(|| old.find(|(_, n, _)| n == name).map(|(.., c)| c))
+        running.or_else(|| {
+            old.find(|(id, n, _)| n == name || crash_id(*id) == name)
+                .map(|(.., c)| c)
+        })
     }
 
     fn answer_all(&self, kind: &str, answers: Vec<(u64, Vec<Prop>)>, router: &mut Router) {
@@ -602,15 +610,31 @@ impl Supervisor {
                 false => self.add_output((id, data), router),
             }
         }
-        console.end(match exit.success || is_ending {
+        let is_done = exit.success || is_ending;
+        console.end(match is_done {
             true => "done".to_owned(),
             false => exit.reason.clone(),
         });
         let answers = console.answers();
         self.answer_all("output", answers, router);
+        if !is_done {
+            let mut props = vec![
+                Prop::val("process", format!("orchestrator:{name}")),
+                Prop::val("reason", exit.reason.clone()),
+            ];
+            let number =
+                |name: &'static str, n: Option<i32>| n.map(|n| Prop::val(name, n.to_string()));
+            props.extend(number("signal", exit.signal));
+            props.extend(number("code", exit.code));
+            let id = crash_id(exit.process);
+            self.announce(router, byo_vec! { +crash {id.as_str()} {..props} });
+        }
         self.old_consoles.push_back((exit.process, name, console));
-        if self.old_consoles.len() > OLD_CONSOLES {
-            self.old_consoles.pop_front();
+        if self.old_consoles.len() > OLD_CONSOLES
+            && let Some((process, ..)) = self.old_consoles.pop_front()
+        {
+            let id = crash_id(process);
+            self.announce(router, byo_vec! { -crash {id.as_str()} });
         }
     }
 
@@ -971,6 +995,10 @@ mod tests {
         supervisor.start_program(program, &mut router).unwrap();
         let guest = async {
             let mut guest = tokio::net::UnixStream::connect(&path).await.unwrap();
+            guest
+                .write_all(b"\x1b_B#observe crash\x1b\\")
+                .await
+                .unwrap();
             let (mut all, mut text) = (String::new(), String::new());
             let mut next = "0".to_owned();
             for seq in 0.. {
@@ -1015,6 +1043,12 @@ mod tests {
                     }
                 }
             }
+            while !all.contains("+crash") {
+                let mut buffer = vec![0; 4096];
+                let read = tokio::time::timeout(Duration::from_secs(5), guest.read(&mut buffer));
+                let count = read.await.unwrap().unwrap();
+                all += std::str::from_utf8(&buffer[..count]).unwrap();
+            }
             (all, text)
         };
         let (answers, mut answer) = tokio::sync::oneshot::channel();
@@ -1027,6 +1061,11 @@ mod tests {
             "{text:?}"
         );
         assert!(all.contains("ended=") && all.contains('3'), "{all}");
+        let crash = all.split_once("+crash orchestrator:crash").unwrap().1;
+        assert!(
+            crash.contains("process=orchestrator:app-x") && crash.contains("code=3"),
+            "{all}"
+        );
         std::fs::remove_dir_all(folder).unwrap();
     }
 

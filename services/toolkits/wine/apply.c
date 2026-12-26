@@ -30,6 +30,10 @@ int wmain(int count, WCHAR **args)
     number(L"Software\\Microsoft\\Windows\\DWM", L"ColorizationColor", 0xff000000 | rgb);
     if (dpi)
         number(L"Control Panel\\Desktop", L"LogPixels", dpi);
+    /* We tell people about crashes, and show what is written about them. Some may want its dialog. */
+    const WCHAR *debugger = L"Software\\Wine\\WineDbg", *dialog = L"ShowCrashDialog";
+    if (RegGetValueW(HKEY_CURRENT_USER, debugger, dialog, RRF_RT_ANY, NULL, NULL, NULL))
+        number(debugger, dialog, 0);
     /* The font of Windows, which nobody else has, and that of older dialogs */
     const DWORD size = (wcslen(args[4]) + 1) * sizeof(WCHAR);
     RegSetKeyValueW(HKEY_CURRENT_USER, L"Software\\Wine\\Fonts\\Replacements", L"Segoe UI", REG_SZ,
