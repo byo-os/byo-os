@@ -57,6 +57,9 @@ pub struct ProcessConfig {
     /// Nothing works without it. If it ends or keeps crashing, everything does.
     #[serde(default)]
     pub essential: bool,
+    /// People can see what it writes for them, see `console.rs`.
+    #[serde(skip)]
+    pub has_console: bool,
     /// What it may do to others, see `firewall.rs`: lists of rules, and rules of its own that
     /// come before those.
     #[serde(default)]

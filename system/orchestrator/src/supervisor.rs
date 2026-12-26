@@ -7,8 +7,10 @@
 //! them. It has the flag `not-responding` while that is so.
 
 use std::collections::HashMap;
+use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
+use tokio::sync::mpsc::{Receiver, Sender, channel};
 use tokio::sync::mpsc::{UnboundedReceiver, UnboundedSender, unbounded_channel};
 use tracing::{error, info, warn};
 
@@ -19,18 +21,22 @@ use byo::protocol::{Command, Prop};
 use crate::attach::Door;
 use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
+use crate::console::{Console, Written};
 use crate::firewall::{Access, Action, Firewall, Profiles};
 #[cfg(unix)]
 use crate::process::attach_process;
 use crate::process::{Exit, Process, ProcessId, ProcessKind, WriteMsg, signal, spawn_process};
 use crate::router::{Router, RouterMsg};
-use crate::session::{self, Ask, Environment, Program};
+use crate::session::{self, Ask, Environment, Program, Tell};
 
 /// How often a process may crash in a row before it counts as broken.
 const MAX_CRASHES: u32 = 5;
 
 /// After so many crashes in a row, what a process has saved may be the reason.
 const MAX_CRASHES_WITH_STATE: u32 = 2;
+
+/// The consoles of how many programs are kept after they have ended
+const OLD_CONSOLES: usize = 8;
 
 /// How long processes may take to end when they are told to.
 const END_TIMEOUT: Duration = Duration::from_secs(2);
@@ -97,6 +103,7 @@ enum State {
 
 struct Service {
     config: ProcessConfig,
+    console: Option<Console>,
     state: State,
     /// In a row.
     crashes: u32,
@@ -113,6 +120,7 @@ impl Service {
         let start_at = Instant::now();
         Self {
             config,
+            console: None,
             state: State::Waiting { start_at },
             crashes: 0,
         }
@@ -143,6 +151,10 @@ pub struct Supervisor {
     inbox: TrackedUnboundedReceiver<WriteMsg>,
     inbox_tx: TrackedUnboundedSender<WriteMsg>,
     environment: Environment,
+    /// What programs write to their consoles
+    written: (Sender<Written>, Receiver<Written>),
+    /// Those of programs that have ended, the last one at the end
+    old_consoles: VecDeque<(ProcessId, String, Console)>,
     #[cfg(unix)]
     door: Option<(Door, Profiles)>,
     /// Those that came through it, and how many there were
@@ -173,6 +185,8 @@ impl Supervisor {
             inbox,
             inbox_tx,
             environment: Environment::default(),
+            written: channel(16),
+            old_consoles: VecDeque::new(),
             #[cfg(unix)]
             door: None,
             attached: Vec::new(),
@@ -337,17 +351,52 @@ impl Supervisor {
             tokio::select! {
                 Some(msg) = router_rx.recv() => router.handle(msg).await,
                 Some(msg) = self.inbox.recv() => self.receive(msg, router),
-                Some(exit) = self.exit_rx.recv() => self.exited(exit, Instant::now()),
+                Some(exit) = self.exit_rx.recv() => {
+                    self.end_console(&exit, router);
+                    self.exited(exit, Instant::now());
+                }
                 stream = guest => {
                     #[cfg(unix)]
                     self.attach(stream, router);
                     #[cfg(not(unix))]
                     let () = stream;
                 }
+                Some(written) = self.written.1.recv() => self.add_output(written, router),
                 now = ticks.tick() => router.check_timeouts(now.into_std()),
                 () = tokio::time::sleep_until(next_start.unwrap_or_else(Instant::now).into()),
                     if next_start.is_some() => {}
             }
+        }
+    }
+
+    fn add_output(&mut self, (process, data): Written, router: &mut Router) {
+        let mut running = self.services.iter_mut();
+        let running = running.find_map(|s| match s.state {
+            State::Running { id, .. } | State::Leaving { id, .. } if id == process => {
+                s.console.as_mut()
+            }
+            _ => None,
+        });
+        let mut old = self.old_consoles.iter_mut();
+        let old = || old.find(|(id, ..)| *id == process).map(|(.., c)| c);
+        if let Some(console) = running.or_else(old) {
+            console.add(&data);
+            let answers = console.answers();
+            self.answer_all("output", answers, router);
+        }
+    }
+
+    /// The console of a process, also if it has ended a short while ago
+    fn console(&mut self, name: &str) -> Option<&mut Console> {
+        let mut running = self.services.iter_mut().filter(|s| s.config.name == name);
+        let running = running.find_map(|s| s.console.as_mut());
+        let mut old = self.old_consoles.iter_mut().rev();
+        running.or_else(|| old.find(|(_, n, _)| n == name).map(|(.., c)| c))
+    }
+
+    fn answer_all(&self, kind: &str, answers: Vec<(u64, Vec<Prop>)>, router: &mut Router) {
+        for (seq, props) in answers {
+            self.announce(router, vec![session::answer(kind, seq, props)]);
         }
     }
 
@@ -406,7 +455,22 @@ impl Supervisor {
         };
         environment.update(&commands, &mut may_set);
         self.environment = environment;
+        for (process, tell) in commands.iter().filter_map(session::tell) {
+            match (self.console(&process), tell) {
+                (Some(console), Tell::Type(data)) => console.type_in(data),
+                (Some(console), Tell::Size(cols, rows)) => console.resize(cols, rows),
+                (None, _) => {}
+            }
+        }
         for (kind, seq, asked) in asked {
+            if let Ok(Ask::Output { process, from }) = &asked
+                && let Some(console) = self.console(process)
+            {
+                console.wait(seq, *from);
+                let answers = console.answers();
+                self.answer_all(&kind, answers, router);
+                continue;
+            }
             let sender = router.who_asked(self.id, &kind, seq);
             let sender = self.services.iter().find_map(|s| {
                 let is_it = matches!(s.state, State::Running { id, .. } if Some(id) == sender);
@@ -419,7 +483,8 @@ impl Supervisor {
                     Ok(Ask::End { process, .. }) => {
                         (Action::End, process.clone().unwrap_or_default())
                     }
-                    Err(_) => return true,
+                    // The router has asked for these.
+                    Ok(Ask::Output { .. }) | Err(_) => return true,
                 };
                 access.is_some_and(|a| a.may(&name, what.0, &what.1, "", ""))
             });
@@ -429,6 +494,7 @@ impl Supervisor {
                 Ok(Ask::End { process, force }) => {
                     self.end_program(process.as_deref(), force, router)
                 }
+                Ok(Ask::Output { .. }) => Err("not-found".to_owned()),
                 Err(e) => Err(e.to_owned()),
             };
             let props = match done {
@@ -460,6 +526,7 @@ impl Supervisor {
             folder: program.folder,
             env: program.environment.into_iter().collect(),
             foreign: program.is_foreign,
+            has_console: true,
             ..Default::default()
         };
         self.services.push(Service::new(config));
@@ -514,6 +581,37 @@ impl Supervisor {
             _ => None,
         });
         starts.min()
+    }
+
+    fn end_console(&mut self, exit: &Exit, router: &mut Router) {
+        let service = self.services.iter_mut().find_map(|s| match s.state {
+            State::Running { id, is_ending, .. } if id == exit.process => Some((s, is_ending)),
+            _ => None,
+        });
+        let Some((service, is_ending)) = service else {
+            return;
+        };
+        let Some(mut console) = service.console.take() else {
+            return;
+        };
+        let name = service.config.name.clone();
+        // What it wrote last may still be on its way.
+        while let Ok((id, data)) = self.written.1.try_recv() {
+            match id == exit.process {
+                true => console.add(&data),
+                false => self.add_output((id, data), router),
+            }
+        }
+        console.end(match exit.success || is_ending {
+            true => "done".to_owned(),
+            false => exit.reason.clone(),
+        });
+        let answers = console.answers();
+        self.answer_all("output", answers, router);
+        self.old_consoles.push_back((exit.process, name, console));
+        if self.old_consoles.len() > OLD_CONSOLES {
+            self.old_consoles.pop_front();
+        }
     }
 
     fn exited(&mut self, exit: Exit, now: Instant) {
@@ -603,10 +701,19 @@ impl Supervisor {
             "starting '{}' (id={}): {} {:?}",
             config.name, id.0, config.command, config.args
         );
+        let (console, terminal) = match config.has_console.then(|| Console::open(!config.foreign)) {
+            Some(Ok((console, terminal))) => (Some(console), Some(terminal)),
+            Some(Err(e)) => {
+                warn!("'{}' has no console: {e}", config.name);
+                (None, None)
+            }
+            None => (None, None),
+        };
         let spawned = spawn_process(
             id,
             config,
             access,
+            terminal,
             self.environment.all().chain(door),
             self.router_tx.clone(),
             self.exit_tx.clone(),
@@ -623,7 +730,14 @@ impl Supervisor {
                     is_ending: false,
                 };
                 let name = service.config.name.clone();
-                self.announce(router, byo_vec! { +process {name.as_str()} });
+                let mut props: Vec<Prop> = Vec::new();
+                props.extend(system_id.map(|p| Prop::val("pid", p.to_string())));
+                if let Some(mut console) = console {
+                    console.run(id, system_id, self.written.0.clone());
+                    service.console = Some(console);
+                    props.push(Prop::flag("console"));
+                }
+                self.announce(router, byo_vec! { +process {name.as_str()} {..props} });
                 Ok(())
             }
             Err(e) => {
@@ -642,6 +756,9 @@ impl Supervisor {
 
 #[cfg(test)]
 mod tests {
+    use base64::Engine;
+    use base64::engine::general_purpose::STANDARD as BASE64;
+
     use super::*;
     use crate::config::Config;
 
@@ -832,6 +949,87 @@ mod tests {
         std::fs::remove_dir_all(folder).unwrap();
     }
 
+    #[tokio::test]
+    async fn programs_have_consoles() {
+        use tokio::io::{AsyncReadExt, AsyncWriteExt};
+        let folder = std::env::temp_dir().join(format!("byo-console-{}", std::process::id()));
+        let door = Door::open(&folder, "door").unwrap();
+        let path = door.path().to_owned();
+        let processes = Config::parse(&shell("a", "sleep 60", "")).unwrap().process;
+        let (tx, mut rx) = tracked_unbounded_channel("router", 1024, 512);
+        let mut supervisor = Supervisor::new(processes, FAST, 1, tx);
+        supervisor.attach_at(door, Profiles::One("console".into()));
+        let mut router = Router::new();
+        let script = "trap 'echo stopped; exit 3' INT; stty size; read v; echo \"<$v>\" >&2; \
+                      while :; do sleep 0.05; done";
+        let program = Program {
+            name: "app-x".into(),
+            command: ["sh", "-c", script].map(str::to_owned).to_vec(),
+            is_foreign: true,
+            ..Program::default()
+        };
+        supervisor.start_program(program, &mut router).unwrap();
+        let guest = async {
+            let mut guest = tokio::net::UnixStream::connect(&path).await.unwrap();
+            let (mut all, mut text) = (String::new(), String::new());
+            let mut next = "0".to_owned();
+            for seq in 0.. {
+                let ask = format!("?output {seq} orchestrator:session process=app-x from={next}");
+                guest
+                    .write_all(format!("\x1b_B{ask}\x1b\\").as_bytes())
+                    .await
+                    .unwrap();
+                let mut answer = String::new();
+                while !answer.contains(&format!(".output {seq} ")) || !answer.ends_with("\x1b\\") {
+                    let mut buffer = vec![0; 4096];
+                    let read =
+                        tokio::time::timeout(Duration::from_secs(5), guest.read(&mut buffer));
+                    let count = read.await.unwrap().unwrap();
+                    answer += std::str::from_utf8(&buffer[..count]).unwrap();
+                }
+                all += &answer;
+                let answer = answer
+                    .split_once(".output")
+                    .unwrap()
+                    .1
+                    .trim_end_matches("\x1b\\");
+                let value = |name: &str| {
+                    let rest = answer.split_once(&format!("{name}="))?.1;
+                    let rest = rest.trim_start_matches('"');
+                    Some(rest.split([' ', '"', '\n']).next().unwrap().to_owned())
+                };
+                let Some(data) = value("data") else {
+                    break;
+                };
+                text += &String::from_utf8(BASE64.decode(data).unwrap()).unwrap();
+                next = value("next").unwrap();
+                // Each once
+                for (after, keys) in [("30 100", "aGkN"), ("<hi>", "Aw==")] {
+                    if text.trim_end().ends_with(after) {
+                        let tell =
+                            format!(".type orchestrator:session process=app-x data=\"{keys}\"");
+                        guest
+                            .write_all(format!("\x1b_B{tell}\x1b\\").as_bytes())
+                            .await
+                            .unwrap();
+                    }
+                }
+            }
+            (all, text)
+        };
+        let (answers, mut answer) = tokio::sync::oneshot::channel();
+        let stop = async { answers.send(guest.await).unwrap() };
+        let end = supervisor.run(&mut router, &mut rx, stop).await;
+        assert_eq!(end, End::Stopped);
+        let (all, text) = answer.try_recv().unwrap();
+        assert!(
+            text.contains("<hi>") && text.contains("stopped"),
+            "{text:?}"
+        );
+        assert!(all.contains("ended=") && all.contains('3'), "{all}");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
     #[test]
     fn crashes_count_until_it_works() {
         let config = Config::parse(&shell("a", "", ""))
@@ -841,6 +1039,7 @@ mod tests {
         let state = State::Ended;
         let mut service = Service {
             config,
+            console: None,
             state,
             crashes: 0,
         };

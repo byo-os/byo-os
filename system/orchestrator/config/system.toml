@@ -100,3 +100,8 @@ command = "cargo run -p byo-launcher"
 # name = "terminal"
 # command = "byo-terminal"
 # restart = false
+
+# Our terminal, which byo-apps starts, shows what apps write to their consoles.
+[[match]]
+process = "app-byo-terminal*"
+profile = "console"

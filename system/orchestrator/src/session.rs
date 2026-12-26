@@ -12,6 +12,8 @@
 
 use std::collections::BTreeMap;
 
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::protocol::{Command, Prop, RequestKind, ResponseKind};
 
 /// The object that requests go to.
@@ -25,6 +27,38 @@ pub enum Ask {
         process: Option<String>,
         force: bool,
     },
+    /// What a process has written after that much
+    Output {
+        process: String,
+        from: u64,
+    },
+}
+
+/// What someone does in the console of a process
+#[derive(Debug, PartialEq)]
+pub enum Tell {
+    Type(Vec<u8>),
+    Size(u16, u16),
+}
+
+/// A message for the console of a process, by its name
+pub fn tell(command: &Command) -> Option<(String, Tell)> {
+    let Command::Message { kind, props, .. } = command else {
+        return None;
+    };
+    let number = |name| value(props, name).and_then(|v| v.parse().ok());
+    let tell = match kind.as_str() {
+        "type" => Tell::Type(BASE64.decode(value(props, "data")?).ok()?),
+        "size" => Tell::Size(number("cols")?, number("rows")?),
+        _ => return None,
+    };
+    Some((process(props)?, tell))
+}
+
+fn process(props: &[Prop]) -> Option<String> {
+    let process = value(props, "process")?;
+    let name = process.strip_prefix("orchestrator:").unwrap_or(process);
+    Some(name.to_owned())
 }
 
 #[derive(Debug, Default, PartialEq)]
@@ -52,10 +86,18 @@ pub fn ask(command: &Command) -> Option<(String, u64, Result<Ask, &'static str>)
     let ask = match kind.as_ref() {
         "start" => program(props).map(Ask::Start),
         "end" => Ok(Ask::End {
-            process: value(props, "process")
-                .map(|p| p.strip_prefix("orchestrator:").unwrap_or(p).to_owned()),
+            process: process(props),
             force: is_set(props, "force"),
         }),
+        "output" => match process(props) {
+            Some(process) => Ok(Ask::Output {
+                process,
+                from: value(props, "from")
+                    .and_then(|f| f.parse().ok())
+                    .unwrap_or(0),
+            }),
+            None => Err("invalid"),
+        },
         _ => Err("unhandled"),
     };
     Some((kind.to_string(), *seq, ask))

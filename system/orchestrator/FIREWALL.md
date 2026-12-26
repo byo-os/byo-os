@@ -70,6 +70,7 @@ claimed their type.
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
+| `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
 | `compositor` | May do everything                                                                |
 
 Programs that others start with `?start` aren't in `system.toml`, but can be in a `[[match]]`,

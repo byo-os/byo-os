@@ -95,3 +95,8 @@ rules = ["allow start *", "allow end *"]
 [[process]]
 name = "launcher"
 command = "byo-launcher"
+
+# Our terminal, which byo-apps starts, shows what apps write to their consoles.
+[[match]]
+process = "app-byo-terminal*"
+profile = "console"

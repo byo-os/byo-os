@@ -33,6 +33,35 @@ Only programs whose rules allow it may do any of this, such as with `profile = "
 `system.toml`. Others can run on another machine, and shouldn't be able to run programs on this
 one then. See [`FIREWALL.md`](FIREWALL.md).
 
+## Consoles
+
+What a program that someone has started this way writes for people goes to a terminal that nobody
+sees at first, and to the log, there without colors and the like. For those that are `foreign`,
+that is stdin, stdout and stderr, and one can type there. For others, it is only stderr, as the
+rest is for the protocol. Their `process` object has the flag `console`.
+
+```
+?output 0 orchestrator:session process=orchestrator:app-notes from=0
+.output 0 data=aGVsbG8K next=6
+?output 1 orchestrator:session process=orchestrator:app-notes from=6
+.output 1 ended=done
+.type orchestrator:session process=orchestrator:app-notes data=Aw==
+.size orchestrator:session process=orchestrator:app-notes cols=80 rows=24
+```
+
+- `from` is how much one has already, so 0 is for all that there is. The last 256 KB are kept. If
+  there is nothing new, the answer comes once there is.
+- `data` is base64. It is never commands of the protocol, so show it with `?write` as in
+  [`TERMINAL.md`](../compositor/TERMINAL.md).
+- `ended` is `done`, or how it crashed. The last 8 that have ended can still be read.
+- With `read-only`, one can't type.
+
+This takes the profile `console`, see [`FIREWALL.md`](FIREWALL.md), as anything can be written
+there. [`byo-apps`](../../services/apps/APPS.md#consoles) shows and hides them.
+
+The program isn't controlled by this terminal, as it wouldn't survive the end of a script that has
+started it otherwise. So `/dev/tty` doesn't work there. Ctrl+C does.
+
 ## Variables for everyone
 
 An `environment` object has variables that all programs get that start after it. `byo-wayland`

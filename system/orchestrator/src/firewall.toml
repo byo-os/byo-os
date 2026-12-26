@@ -26,6 +26,8 @@ rules = [
   "allow ask     *?*",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
+  # What others write to their consoles, and what is typed there
+  "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
   "allow ask     *?measure",
 ]
@@ -55,6 +57,10 @@ rules = [
   "allow set     *",
   "allow event   app!*",
 ]
+
+# Shows consoles of apps
+[profile.console]
+rules = ["allow ask session?output,type,size"]
 
 [profile.compositor]
 rules = ["allow all"]

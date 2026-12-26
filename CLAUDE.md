@@ -754,6 +754,10 @@ What programs in a terminal write is data, never commands: it goes to an `intera
 `?write`, in base64. Never pass output of others on as it is. `byo-terminal` does this. See
 [`system/compositor/TERMINAL.md`](system/compositor/TERMINAL.md).
 
+Every app that was started from the desktop has a console, which its menu can show or hide: a
+terminal for what it writes to stderr, or all of stdin and stdout, if it doesn't use the protocol.
+See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
+
 ### Files
 
 `byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of

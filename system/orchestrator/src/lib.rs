@@ -3,6 +3,8 @@ pub mod attach;
 pub mod batch;
 pub mod channel;
 pub mod config;
+#[cfg_attr(not(unix), path = "console_none.rs")]
+pub mod console;
 pub mod firewall;
 pub mod id;
 pub mod images;

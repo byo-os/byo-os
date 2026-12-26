@@ -19,6 +19,7 @@ use byo::{APC_START, KITTY_GFX_PROTOCOL_ID, PROTOCOL_ID, ST};
 
 use crate::channel::{TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
+use crate::console::Terminal;
 use crate::firewall::Access;
 use crate::router::RouterMsg;
 
@@ -138,12 +139,15 @@ impl Handler for CollectHandler {
 ///
 /// `environment` are variables that it gets besides those of the orchestrator.
 ///
+/// `terminal` is where it writes what is for people, instead of the log.
+///
 /// `exit_tx` is told when the process has ended. Also returns the ID that the system
 /// has for the process, which leads a process group of its own.
 pub fn spawn_process(
     id: ProcessId,
     config: &ProcessConfig,
     access: Access,
+    terminal: Option<Terminal>,
     environment: impl Iterator<Item = (String, String)>,
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
@@ -168,7 +172,19 @@ pub fn spawn_process(
         command.current_dir(folder);
     }
     if config.foreign {
-        command.stdin(Stdio::null()).stdout(std::io::stderr());
+        match terminal {
+            Some(terminal) => {
+                command
+                    .env("TERM", "xterm-256color")
+                    .env("COLORTERM", "truecolor")
+                    .stdin(terminal.try_clone()?)
+                    .stdout(terminal.try_clone()?)
+                    .stderr(terminal);
+            }
+            None => {
+                command.stdin(Stdio::null()).stdout(std::io::stderr());
+            }
+        }
         let mut child = command.spawn()?;
         let system_id = child.id();
         tokio::spawn(async move {
@@ -179,7 +195,7 @@ pub fn spawn_process(
     let mut child = command
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
-        .stderr(Stdio::inherit())
+        .stderr(terminal.map_or_else(Stdio::inherit, Stdio::from))
         .spawn()?;
 
     let system_id = child.id();
