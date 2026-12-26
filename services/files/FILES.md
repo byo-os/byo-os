@@ -107,13 +107,12 @@ It has to be at the top level, not in a window.
 `+file-icon i path="/home/ana/a.png" size=32` or `+file-icon i type=image/png`.
 
 Kinds of files come from the shared MIME database, and from how a file begins if its name says
-nothing. Icons are those of the first theme that has any (Papirus, Breeze, Adwaita, GNOME).
-Without any, simple ones are drawn.
+nothing. `byo-icons` draws them (see [`ICONS.md`](../icons/ICONS.md)), so without it there are none.
 
 ## Previews
 
 ```
-+thumbnail t path="/home/ana/a.png" size=64 modified=1766660000 { +view icon … }
++thumbnail t path="/home/ana/a.png" size=64 modified=1766660000 { +icon i … }
 +file-preview p path="/home/ana/a.png" class="w-full h-full"
 ```
 

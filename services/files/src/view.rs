@@ -522,10 +522,13 @@ impl View {
                 ("up", "sf:arrow.up fd:go-up", self.path.parent().is_some()),
             ];
             for (name, icon, can) in can {
-                let faint = if can { "" } else { "opacity-35" };
-                let class = "w-7 h-7 items-center justify-center rounded-md";
-                page.press(&id(name), class, |page| {
-                    page.named(&id(&format!("{name}-icon")), icon, 22, faint);
+                let (back, faint) = match can {
+                    true => ("bg-control", ""),
+                    false => ("bg-hover", "opacity-35"),
+                };
+                let class = format!("w-8 h-8 items-center justify-center rounded-full {back}");
+                page.press(&id(name), &class, |page| {
+                    page.named(&id(&format!("{name}-icon")), icon, 24, faint);
                 });
             }
             let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
@@ -557,17 +560,16 @@ impl View {
                     }
                 }
             });
-            let class = "flex-row rounded-lg bg-hover p-0.5 shrink-0";
+            let class = "flex-row rounded-full bg-hover p-0.5 shrink-0";
             page.view(&id("modes"), class, |page| {
                 for (mode, name, icon) in MODES {
                     let back = match mode == self.mode {
                         true => "bg-control-hover",
                         false => "",
                     };
-                    let class =
-                        format!("w-8 h-6 items-center justify-center rounded-concentric {back}");
+                    let class = format!("w-9 h-7 items-center justify-center rounded-full {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
-                        page.named(&id(&format!("mode-{name}-icon")), icon, 18, "");
+                        page.named(&id(&format!("mode-{name}-icon")), icon, 22, "");
                     });
                 }
             });
