@@ -105,6 +105,18 @@ const TILES: [(&str, &str, &str); 17] = [
     ("center", "Center", "Control+Alt+C"),
 ];
 
+/// The name of one of our apps, such as `TaskManager`, as people write it
+fn words(name: &str) -> String {
+    let mut words = String::new();
+    for c in name.chars() {
+        if c.is_uppercase() && words.ends_with(char::is_lowercase) {
+            words.push(' ');
+        }
+        words.push(c);
+    }
+    words
+}
+
 /// A menu that is being made
 struct Making<'a> {
     window: &'a Object,
@@ -415,8 +427,11 @@ impl Menus {
 
         // Windows programs have the names of their files.
         let id = app_id.strip_suffix(".exe").unwrap_or(app_id);
-        let fallback = id.rsplit('.').next().unwrap_or_default();
-        let name = app.map_or(fallback, |a| text(a, "name"));
+        let fallback = match id.strip_prefix("org.byo.") {
+            Some(own) => words(own),
+            None => id.rsplit('.').next().unwrap_or_default().to_owned(),
+        };
+        let name = app.map_or(&*fallback, |a| text(a, "name"));
         let name = if name.is_empty() {
             text(window, "title")
         } else {

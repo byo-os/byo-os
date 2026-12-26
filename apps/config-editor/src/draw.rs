@@ -5,27 +5,39 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::get;
 
-use super::{APP, About, App, Editor, NAME, Sheet, known};
+use super::{APP, App, NAME, known};
 use crate::domain::{Domain, Origin};
-use crate::value::{KINDS, Kind, Shape, short};
+use crate::tree::{Node, Place};
+use crate::value::{Look, count, short, toml_type};
 
-/// Narrower windows have either the domains or what is in one.
+/// Narrower windows have either the tree or what is in a folder.
 pub const NARROW: f64 = 680.0;
 
-/// The menu bar: a name, a label and keys for each item. A dash is a line.
-type Item = (&'static str, &'static str, &'static str);
+/// A name, a label and keys for each item. A dash is a line.
+pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
+
+/// The submenu of `new`
+pub const NEW: [Item; 6] = [
+    ("new-text", "Text…", "Ctrl+N"),
+    ("new-number", "Number…", ""),
+    ("new-switch", "Yes/No…", ""),
+    ("new-date", "Date…", ""),
+    ("new-list", "List…", ""),
+    ("new-table", "Table…", ""),
+];
+
+/// The menu bar
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("new", "New key…", "Ctrl+N"),
             ("domain", "New domain…", "Ctrl+Shift+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
             ("export", "Export…", "Ctrl+Shift+S"),
             LINE,
-            ("edit", "Open in text editor", "Ctrl+E"),
+            ("file", "Open in text editor", "Ctrl+E"),
             ("show", "Show in Files", "Ctrl+R"),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -37,19 +49,28 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("undo", "Undo", "Ctrl+Z"),
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
-            ("copy-value", "Copy value", "Ctrl+C"),
-            ("copy-command", "Copy as command", "Ctrl+Shift+C"),
-            LINE,
+            ("new", "New", ""),
+            ("change", "Edit value…", "F4"),
             ("rename", "Rename…", "F2"),
             ("reset", "Remove, or use default", "Ctrl+Backspace"),
+            LINE,
+            ("copy-value", "Copy value", "Ctrl+C"),
+            ("copy-path", "Copy path", "Ctrl+Alt+C"),
+            ("copy-command", "Copy as command", "Ctrl+Shift+C"),
+            LINE,
             ("clear", "Use defaults for the whole domain", ""),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
+            ("find-next", "Find next", "F3"),
+            ("find-previous", "Find previous", "Shift+F3"),
         ],
     ),
     (
         "View",
         &[
+            ("up", "Up", "Alt+Up"),
+            ("address", "Go to address", "Ctrl+L"),
+            LINE,
             ("only-own", "Only what was changed", "Ctrl+Shift+H"),
             LINE,
             ("toolbar", "Customize toolbar…", ""),
@@ -58,14 +79,19 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 ];
 
 /// Those for the right button
-const POPUP: [Item; 7] = [
+const POPUP: [Item; 12] = [
+    ("change", "Edit value…", "F4"),
+    ("new", "New", ""),
+    LINE,
     ("copy-value", "Copy value", "Ctrl+C"),
+    ("copy-path", "Copy path", "Ctrl+Alt+C"),
     ("copy-command", "Copy as command", "Ctrl+Shift+C"),
     LINE,
-    ("new", "New key…", "Ctrl+N"),
     ("rename", "Rename…", "F2"),
-    LINE,
     ("reset", "Remove, or use default", "Ctrl+Backspace"),
+    LINE,
+    ("find", "Find…", "Ctrl+F"),
+    ("find-next", "Find next", "F3"),
 ];
 
 const SMALL: &str = "text-xs text-fg-muted";
@@ -75,7 +101,7 @@ const SMALL: &str = "text-xs text-fg-muted";
 pub struct Places {
     bar: Parts,
     side: Parts,
-    domains: Parts,
+    tree: Parts,
     notice: Parts,
     middle: Parts,
     items: Parts,
@@ -106,28 +132,31 @@ pub fn window(page: &mut Page) {
         val("events", "keydown,resize"),
         flag("focusable"),
     ];
+    // The right button of the pointer shows a menu.
+    let with_menu = [
+        val("class", "w-full flex-1 min-h-0 flex-col"),
+        val("events", "pointerdown"),
+    ];
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             page.view("side", "hidden", |page| {
-                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
+                let class = "w-full flex-col shrink-0 px-3 gap-2 pb-1";
                 page.view("side-top", class, |_| ());
-                let list = [
-                    val("count", "0"),
-                    val("item-height", "44"),
-                    val("class", "w-full flex-1 min-h-0"),
-                ];
-                page.put("list-view", "domains", &list);
+                page.put_with("view", "tree-box", &with_menu, |page| {
+                    let list = [
+                        val("count", "0"),
+                        val("item-height", "24"),
+                        val("class", "w-full flex-1 min-h-0"),
+                    ];
+                    page.put("list-view", "tree", &list);
+                });
             });
             page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
                 let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
                 let bar = [val("name", APP), val("window", "w"), val("class", class)];
                 page.put("toolbar", "bar-top", &bar);
                 page.view("notice", "w-full shrink-0 flex-col", |_| ());
-                let middle = [
-                    val("class", "w-full flex-1 min-h-0 flex-col"),
-                    val("events", "pointerdown"),
-                ];
-                page.put_with("view", "middle", &middle, |_| ());
+                page.put_with("view", "middle", &with_menu, |_| ());
                 page.view("bottom", "w-full shrink-0 flex-col", |_| ());
             });
         });
@@ -142,7 +171,7 @@ pub fn all(app: &mut App, page: &mut Page) {
         (false, _) => "hidden",
         (_, false) => "w-full h-full flex-col bg-raised rounded-concentric",
         _ => {
-            "w-[250px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
+            "w-[260px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
         }
     };
     page.patch("view", "side", &[val("class", class)]);
@@ -162,16 +191,17 @@ pub fn all(app: &mut App, page: &mut Page) {
     app.parts.bar.update_in("toolbar", "bar-top", parts, page);
     let parts = side(app);
     app.parts.side.update("side-top", parts, page);
-    domains(app, page);
+    tree(app, page);
     let parts = notice(app);
     app.parts.notice.update("notice", parts, page);
     middle(app, page);
-    let parts = bottom(app);
+    let mut parts: Vec<Part> = details(app).into_iter().collect();
+    parts.push(status(app));
     app.parts.bottom.update("bottom", parts, page);
     let parts = menus(app);
     app.parts.titles.update_in("menu", "bar", parts, page);
     if let Some(sheet) = &app.sheet {
-        let parts = sheet_rows(sheet, app);
+        let parts = sheet.rows(&app.domains);
         app.parts.sheet.update("sheet-body", parts, page);
     }
 }
@@ -191,25 +221,28 @@ fn bar(app: &App) -> Vec<Part> {
     if app.is_narrow() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    let (title, note) = match app.is_searching() {
-        true => ("Search", count(app.hits.len(), "key")),
-        false => {
-            let about = known::about(&app.chosen).unwrap_or_default();
-            (app.chosen.as_str(), about.to_owned())
-        }
-    };
-    all.push(Part::new("toolbar-item", "title", |id, page| {
+    all.push(button("up", "sf:arrow.up fd:go-up", "Up"));
+    let address = app.address();
+    all.push(Part::new("toolbar-item", "place", |id, page| {
         let props = [
-            val("label", "Title"),
-            val("min-width", "100"),
-            val("class", "flex-col items-start px-1"),
+            val("name", "address"),
+            val("label", "Address"),
+            val("min-width", "160"),
             flag("flexible"),
             flag("always"),
+            flag("field"),
         ];
         page.put_with("toolbar-item", id, &props, |page| {
-            let class = "text-sm font-semibold text-fg truncate";
-            page.text("title-name", title, class);
-            page.text("title-note", &note, &format!("{SMALL} truncate"));
+            let props = [
+                val("value", &*address),
+                val("placeholder", "Such as appearance.accent"),
+                val("spelling", "off"),
+                val("events", "input,change"),
+                val("variant", "bubble"),
+                val("class", "w-full"),
+            ];
+            let id = format!("address-{}", app.address_field);
+            page.put("text-field", &id, &props);
         });
     }));
     all.push(Part::new("button-group", "steps", |id, page| {
@@ -219,21 +252,8 @@ fn bar(app: &App) -> Vec<Part> {
             icon(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
         });
     }));
-    all.push(button(
-        "edit",
-        "sf:doc.text fd:text-editor",
-        "Open in text editor",
-    ));
     all.push(button("new", "sf:plus fd:list-add", "New key"));
     all
-}
-
-fn count(n: usize, of: &str) -> String {
-    match n {
-        0 => format!("No {of}s"),
-        1 => format!("1 {of}"),
-        n => format!("{n} {of}s"),
-    }
 }
 
 fn do_button(name: &str, label: &str, variant: &str, page: &mut Page) {
@@ -252,7 +272,7 @@ fn side(app: &App) -> Vec<Part> {
         }),
         Part::new("text-field", format!("find-{}", app.find), |id, page| {
             let props = [
-                val("placeholder", "Search everything"),
+                val("placeholder", "Find in everything"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -261,7 +281,7 @@ fn side(app: &App) -> Vec<Part> {
         }),
     ];
     if app.is_narrow() && app.is_searching() {
-        let label = format!("Show {}", count(app.hits.len(), "result").to_lowercase());
+        let label = format!("Show {}", count(app.hits.len(), "result"));
         all.push(Part::new("button", "do-results", |_, page| {
             do_button("results", &label, "default", page);
         }));
@@ -269,68 +289,122 @@ fn side(app: &App) -> Vec<Part> {
     all
 }
 
-/// The list at the left
-fn domains(app: &mut App, page: &mut Page) {
-    let names = app.shown_domains();
+/// The folders at the left
+fn tree(app: &mut App, page: &mut Page) {
     // In a narrow window, one can choose the same again.
     let is_shown = !(app.is_searching() || app.is_narrow() && !app.is_in_content);
-    let at = app.domain_at().filter(|_| is_shown);
+    let at = app.node_at().filter(|_| is_shown);
     let props = [
-        val("count", names.len().to_string()),
+        val("count", app.nodes.len().to_string()),
         val("selected", at.map_or(String::new(), |i| i.to_string())),
     ];
-    page.patch("list-view", "domains", &props);
-    let (first, end) = app.domains_range;
-    let range = first.min(names.len())..end.min(names.len());
-    let items = range.filter_map(|i| {
-        let domain = app.domains.get(&names[i])?;
-        let item = Part::new("list-item", format!("d-{i}"), |id, page| {
-            let class = "w-full h-full flex-row items-center px-3 gap-2";
+    page.patch("list-view", "tree", &props);
+    let (first, end) = app.tree_range;
+    let range = first.min(app.nodes.len())..end.min(app.nodes.len());
+    let items = range.map(|i| {
+        let node = &app.nodes[i];
+        let domain = match &node.place {
+            Place::Domain(name) => app.domains.get(name),
+            _ => None,
+        };
+        Part::new("list-item", format!("t-{i}"), |id, page| {
+            let class = "w-full h-full flex-row items-center px-1.5 gap-1.5";
             let props = [val("index", i.to_string()), val("class", class)];
             page.put_with("list-item", id, &props, |page| {
-                draw_domain(id, domain, page);
+                draw_node(i, id, node, domain, page);
             });
-        });
-        Some(item)
+        })
     });
     let items = items.collect();
-    app.parts
-        .domains
-        .update_in("list-view", "domains", items, page);
+    app.parts.tree.update_in("list-view", "tree", items, page);
 }
 
-fn draw_domain(id: &str, domain: &Domain, page: &mut Page) {
-    let count = domain.count();
-    let color = if has_file(domain) {
-        "text-fg"
-    } else {
-        "text-fg-muted"
-    };
-    let about = known::about(&domain.name).unwrap_or("Of another program");
-    page.view(&format!("{id}-text"), "flex-1 min-w-0 flex-col", |page| {
-        let class = format!("text-sm font-medium {color} truncate w-full");
-        page.text(&format!("{id}-name"), &domain.name, &class);
-        let class = format!("{SMALL} truncate w-full");
-        page.text(&format!("{id}-about"), about, &class);
+fn draw_node(i: usize, id: &str, node: &Node, domain: Option<&Domain>, page: &mut Page) {
+    // Lines show which folder something is in, below the chevrons of those around it.
+    page.view(&format!("{id}-start"), "h-full flex-row shrink-0", |page| {
+        for depth in 0..node.depth {
+            let class = "w-4 h-full flex-row justify-center shrink-0";
+            page.view(&format!("{id}-g{depth}"), class, |page| {
+                page.view(&format!("{id}-l{depth}"), "w-px h-full bg-line", |_| ());
+            });
+        }
+        let class = "w-4 h-full items-center justify-center shrink-0";
+        match node.is_open {
+            Some(is_open) => page.press(&format!("tw-{i}"), class, |page| {
+                let sign = if is_open { "▾" } else { "▸" };
+                page.text(&format!("tws-{i}"), sign, "text-base text-fg-muted");
+            }),
+            None => page.view(&format!("{id}-none"), class, |_| ()),
+        }
     });
-    if domain.mistake.is_some() {
-        let icon = [
-            val("name", "sf:exclamationmark.triangle fd:dialog-warning"),
-            val("size", "16"),
-            val("class", "shrink-0"),
-        ];
-        page.put("icon", &format!("{id}-mistake"), &icon);
-    } else if count > 0 {
-        let class = "text-xs text-fg-faint shrink-0";
-        page.text(&format!("{id}-count"), &count.to_string(), class);
+    let name = match (&node.place, node.is_open) {
+        (Place::Root, _) => "sf:desktopcomputer fd:computer",
+        (_, Some(true)) => "fd:folder-open fd:folder",
+        _ => "fd:folder",
+    };
+    picture(&format!("{id}-icon"), name, page);
+    let color = match domain {
+        Some(domain) => color(has_file(domain)),
+        None => "text-fg",
+    };
+    let class = format!("text-sm truncate flex-1 min-w-0 {color}");
+    page.text(&format!("{id}-name"), &node.name, &class);
+    if domain.is_some_and(|d| d.mistake.is_some()) {
+        let name = "sf:exclamationmark.triangle fd:dialog-warning";
+        picture(&format!("{id}-mistake"), name, page);
     }
 }
 
-/// What is wrong with the file
+fn picture(id: &str, name: &str, page: &mut Page) {
+    let props = [
+        val("name", name),
+        val("size", "16"),
+        val("class", "shrink-0"),
+    ];
+    page.put("icon", id, &props);
+}
+
+/// The icon for what a value is
+fn look(id: &str, look: &Look, page: &mut Page) {
+    let mut tile = |text: &str, color: &str| {
+        // They look the same in the light and the dark, as icons do.
+        let class = format!(
+            "w-4 h-4 flex-row items-center justify-center shrink-0 rounded-[4px] overflow-clip {color}"
+        );
+        page.view(id, &class, |page| {
+            let class = "text-[10px] font-bold leading-none text-white whitespace-nowrap";
+            page.text(&format!("{id}-t"), text, class);
+        });
+    };
+    match look {
+        Look::Text => tile("ab", "bg-rose-600"),
+        Look::Number => tile("01", "bg-blue-600"),
+        Look::Path => tile("/", "bg-teal-600"),
+        Look::Color(color) => {
+            let class = "w-4 h-4 shrink-0 rounded-[4px] border border-line-strong";
+            let props = [val("class", class), val("background-color", &**color)];
+            page.put("view", id, &props);
+        }
+        Look::Folder => picture(id, "fd:folder", page),
+        Look::Switch => picture(id, "sf:switch.2 fd:preferences-other", page),
+        Look::Date => picture(id, "sf:calendar fd:x-office-calendar", page),
+        Look::List => picture(id, "sf:list.bullet fd:view-list", page),
+    }
+}
+
+/// What is wrong with the address or with the file
 fn notice(app: &App) -> Vec<Part> {
-    let mistake = app.current().and_then(|d| d.mistake.as_deref());
+    let mut all = Vec::new();
+    if let Some(lost) = &app.lost {
+        let text = format!("There is no “{lost}” here.");
+        all.push(Part::new("text", "lost", |id, page| {
+            page.text(id, &text, "text-sm text-danger px-4 pb-2 truncate");
+        }));
+    }
+    let domain = app.place.domain().and_then(|d| app.domains.get(d));
+    let mistake = domain.and_then(|d| d.mistake.as_deref());
     let Some(mistake) = mistake.filter(|_| !app.is_searching()) else {
-        return Vec::new();
+        return all;
     };
     // The rest is a drawing of where it is.
     let first = mistake.lines().next().unwrap_or_default();
@@ -340,7 +414,7 @@ fn notice(app: &App) -> Vec<Part> {
     } else {
         format!("{first}: {last}")
     };
-    vec![Part::new("view", "wrong", |id, page| {
+    all.push(Part::new("view", "wrong", |id, page| {
         let class = "mx-4 mb-3 flex-row items-center gap-3 px-4 py-3 rounded-xl bg-warning/15";
         page.view(id, class, |page| {
             page.view("wrong-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
@@ -348,16 +422,17 @@ fn notice(app: &App) -> Vec<Part> {
                 page.text("wrong-text", text, "text-sm text-fg");
                 page.text("wrong-what", &what, SMALL);
             });
-            do_button("edit", "Open file", "default", page);
+            do_button("file", "Open file", "default", page);
         });
-    })]
+    }));
+    all
 }
 
 /// Whether there is no list
 pub fn is_empty(app: &App) -> bool {
     match app.is_searching() {
         true => app.hits.is_empty(),
-        false => app.rows.is_empty(),
+        false => app.lines.is_empty(),
     }
 }
 
@@ -382,16 +457,16 @@ fn middle(app: &mut App, page: &mut Page) {
     }
     let is_searching = app.is_searching();
     let columns = match (is_searching, app.is_narrow()) {
-        (true, false) => "domain=Domain 150\nkey=Key 220\nvalue=Value",
-        (true, true) => "domain=Domain 110\nkey=Key 140\nvalue=Value",
-        (false, false) => "key=Key 270\nkind=Type 100\nvalue=Value",
-        (false, true) => "key=Key 190\nvalue=Value",
+        (true, false) => "name=Name 230\nplace=Folder 170\ndata=Data",
+        (true, true) => "name=Name 150\nplace=Folder 110\ndata=Data",
+        (false, false) => "name=Name 240\nkind=Type 100\ndata=Data",
+        (false, true) => "name=Name 170\nkind=Type 76\ndata=Data",
     };
     let table = Part::new("list-view", list.clone(), |id, page| {
         let props = [
             val("columns", columns),
-            val("item-height", "28"),
-            val("class", "w-full flex-1 min-h-0 px-2"),
+            val("item-height", "24"),
+            val("class", "w-full flex-1 min-h-0"),
         ];
         page.put("list-view", id, &props);
     });
@@ -399,11 +474,7 @@ fn middle(app: &mut App, page: &mut Page) {
         app.parts.items.clear();
     }
     app.parts.middle.update("middle", vec![table], page);
-    let count = if is_searching {
-        app.hits.len()
-    } else {
-        app.rows.len()
-    };
+    let count = app.count();
     let at = app.at().map_or(String::new(), |i| i.to_string());
     let props = [val("count", count.to_string()), val("selected", at)];
     page.patch("list-view", &list, &props);
@@ -434,134 +505,104 @@ fn color(is_own: bool) -> &'static str {
     }
 }
 
+fn name_cell(page: &mut Page, id: &str, sign: &Look, name: &str, is_own: bool) {
+    page.slot("name", |page| {
+        let class = "w-full min-w-0 flex-row items-center gap-2";
+        page.view(&format!("{id}-box"), class, |page| {
+            look(&format!("{id}-look"), sign, page);
+            let weight = if is_own { "font-medium" } else { "" };
+            let class = format!("text-sm truncate {} {weight}", color(is_own));
+            page.text(&format!("{id}-name"), name, &class);
+        });
+    });
+}
+
 fn found(app: &App, i: usize) -> Part {
     let hit = &app.hits[i];
     Part::new("list-item", format!("f-{i}"), |id, page| {
         page.put_with("list-item", id, &[val("index", i.to_string())], |page| {
-            cell(page, "domain", id, &hit.domain, "text-fg-muted");
-            cell(page, "key", id, &hit.path.join(" › "), color(hit.is_own));
-            cell(page, "value", id, &hit.text, color(hit.is_own));
+            let (name, tables) = hit.path.split_last().expect("a key has a name");
+            let mut place = vec![hit.domain.as_str()];
+            place.extend(tables.iter().map(String::as_str));
+            name_cell(page, id, &hit.look, name, hit.is_own);
+            cell(page, "place", id, &place.join(" › "), "text-fg-muted");
+            cell(page, "data", id, &hit.text, color(hit.is_own));
         });
     })
 }
 
 fn row(app: &App, i: usize) -> Part {
-    let row = &app.rows[i];
-    let has_kind = !app.is_narrow();
+    let line = &app.lines[i];
     Part::new("list-item", format!("r-{i}"), |id, page| {
         page.put_with("list-item", id, &[val("index", i.to_string())], |page| {
-            page.slot("key", |page| {
-                let class = "w-full min-w-0 flex-row items-center gap-1";
-                page.view(&format!("{id}-box"), class, |page| {
-                    let space = [
-                        val("width", ((row.path.len() - 1) * 16).to_string()),
-                        val("class", "shrink-0"),
-                    ];
-                    page.put("view", &format!("{id}-space"), &space);
-                    let class = "w-4 h-5 items-center justify-center shrink-0";
-                    match row.is_open {
-                        Some(is_open) => page.press(&format!("tw-{i}"), class, |page| {
-                            let sign = if is_open { "▾" } else { "▸" };
-                            page.text(&format!("tws-{i}"), sign, "text-base text-fg-muted");
-                        }),
-                        None => page.view(&format!("{id}-none"), class, |_| ()),
-                    }
-                    let name = row.path.last().map_or("", String::as_str);
-                    let weight = if row.is_own { "font-medium" } else { "" };
-                    let class = format!("text-sm truncate {} {weight}", color(row.is_own));
-                    page.text(&format!("{id}-key"), name, &class);
-                });
-            });
-            if has_kind {
-                cell(page, "kind", id, row.kind.label(), "text-fg-muted");
-            }
-            cell(page, "value", id, &row.text, color(row.is_own));
+            name_cell(page, id, &line.look, &line.name, line.is_own);
+            cell(page, "kind", id, line.kind, "text-fg-muted");
+            let text = match line.look {
+                Look::Switch if line.text == "true" => "Yes",
+                Look::Switch => "No",
+                _ => line.text.as_str(),
+            };
+            cell(page, "data", id, text, color(line.is_own));
         });
     })
 }
 
-fn select(id: &str, options: &[(&str, &str)], value: Option<&str>, class: &str, page: &mut Page) {
-    // A line for each, and what is before the first = is the value.
-    let options: Vec<String> = options.iter().map(|(v, l)| format!("{v}={l}")).collect();
-    let mut props = vec![val("options", options.join("\n")), val("class", class)];
-    match value {
-        Some(value) => props.push(val("value", value)),
-        None => props.extend([val("value", ""), val("placeholder", "Choose")]),
-    }
-    page.put("select", id, &props);
+/// What the selected key or the domain is about
+fn details(app: &App) -> Option<Part> {
+    let part = match app.value() {
+        Some((domain, path, value)) => {
+            let known = known::find(&domain.name, &path[0]);
+            let facts = format!("TOML {} · {}", toml_type(value), default(domain, path));
+            let reset = domain.is_own(path).then(|| match domain.default(path) {
+                Some(_) => "Use default",
+                None => "Remove",
+            });
+            Part::new("view", "details", |id, page| {
+                let name = path.last().map_or("", String::as_str);
+                describe(id, name, known.map(|k| k.about), &facts, page, |page| {
+                    do_button("change", "Edit…", "default", page);
+                    if let Some(label) = reset {
+                        do_button("reset", label, "default", page);
+                    }
+                });
+            })
+        }
+        None => {
+            let name = app.current_name()?;
+            let domain = app.domains.get(name)?;
+            let about = known::about(name).unwrap_or("The settings of another program");
+            let facts = match has_file(domain) {
+                true => domain.file.as_str(),
+                false => "Nobody has changed anything",
+            };
+            Part::new("view", "details", |id, page| {
+                describe(id, name, Some(about), facts, page, |_| ());
+            })
+        }
+    };
+    Some(part)
 }
 
-/// What the selected key is about, and what changes it
-fn bottom(app: &App) -> Vec<Part> {
-    let (Some(editor), Some((domain, path, value))) = (&app.editor, app.value()) else {
-        return Vec::new();
-    };
-    let known = known::find(&domain.name, &path[0]);
-    let part = Part::new("view", "editor", |id, page| {
-        let class = "w-full flex-col gap-2.5 px-4 pt-3 pb-safe-or-4 border-t border-line bg-raised \
-                     rounded-br-concentric";
-        page.view(id, class, |page| {
-            page.view(
-                "editor-head",
-                "w-full flex-row items-center gap-3",
-                |page| {
-                    page.view("editor-names", "flex-1 min-w-0 flex-col", |page| {
-                        let class = "text-sm font-semibold text-fg truncate w-full";
-                        page.text("editor-name", &path.join(" › "), class);
-                        if let Some(known) = known {
-                            page.text("editor-about", known.about, SMALL);
-                        }
-                    });
-                    let kinds = KINDS.map(|(_, name, label)| (name, label));
-                    let id = format!("kind-{}", editor.number);
-                    let kind = Kind::of(value).name();
-                    select(&id, &kinds, Some(kind), "w-32 shrink-0", page);
-                },
-            );
-            let options = known.filter(|k| {
-                path.len() == 1 && editor.shape == Shape::Text && !k.options.is_empty()
-            });
-            page.view(
-                "editor-field",
-                "w-full flex-row items-start gap-2",
-                |page| {
-                    field(editor, page);
-                    if let Some(known) = options {
-                        let label =
-                            |o: &&'static str| (*o, if o.is_empty() { "Nothing" } else { *o });
-                        let options: Vec<_> = known.options.iter().map(label).collect();
-                        let now = value.as_str().filter(|v| known.options.contains(v));
-                        let id = format!("pick-{}", editor.number);
-                        select(&id, &options, now, "w-40 shrink-0", page);
-                    }
-                    if editor.shape.has_lines() {
-                        do_button("apply", "Save", "default", page);
-                    }
-                },
-            );
-            if let Some(mistake) = &editor.mistake {
-                page.text("editor-mistake", mistake, "text-xs text-danger");
+fn describe(
+    id: &str,
+    name: &str,
+    about: Option<&str>,
+    facts: &str,
+    page: &mut Page,
+    buttons: impl FnOnce(&mut Page),
+) {
+    let class = "w-full flex-row items-center gap-3 px-4 py-2.5 border-t border-line-faint";
+    page.view(id, class, |page| {
+        page.view("details-text", "flex-1 min-w-0 flex-col gap-0.5", |page| {
+            let class = "text-sm font-semibold text-fg truncate w-full";
+            page.text("details-name", name, class);
+            if let Some(about) = about {
+                page.text("details-about", about, "text-xs text-fg w-full");
             }
-            page.view(
-                "editor-foot",
-                "w-full flex-row flex-wrap items-center gap-1",
-                |page| {
-                    let class = format!("{SMALL} flex-1 min-w-32 truncate");
-                    page.text("editor-default", &default(domain, path), &class);
-                    do_button("copy-command", "Copy as command", "ghost", page);
-                    if domain.is_own(path) {
-                        do_button("rename", "Rename…", "ghost", page);
-                        let label = match domain.default(path) {
-                            Some(_) => "Use default",
-                            None => "Remove",
-                        };
-                        do_button("reset", label, "ghost", page);
-                    }
-                },
-            );
+            page.text("details-facts", facts, &format!("{SMALL} truncate w-full"));
         });
+        page.view("details-do", "flex-row gap-2 shrink-0", buttons);
     });
-    vec![part]
 }
 
 /// What the value would be otherwise
@@ -583,53 +624,35 @@ fn default(domain: &Domain, path: &[String]) -> String {
     }
 }
 
-fn field(editor: &Editor, page: &mut Page) {
-    let id = format!("value-{}", editor.number);
-    let hint = match editor.shape {
-        Shape::Table => {
-            let text = "Open it in the list to change what is in it. New keys go into the table that is selected.";
-            return page.text("editor-hint", text, "text-sm text-fg-muted flex-1 min-w-0");
+/// How much there is
+fn status(app: &App) -> Part {
+    let text = if app.is_searching() {
+        count(app.hits.len(), "result")
+    } else {
+        let is_in_domain = app.place.domain().is_some();
+        let what = if is_in_domain { "key" } else { "folder" };
+        // A domain can have others in it, which aren't its keys.
+        let is_key = |p: &Place| matches!(p, Place::Key(..));
+        let lines = app.lines.iter();
+        let counted = lines.filter(|l| !is_in_domain || is_key(&l.place));
+        let (mut all, mut changed) = (0, 0);
+        for line in counted {
+            all += 1;
+            changed += usize::from(line.is_own);
         }
-        Shape::Switch => {
-            let mut props = vec![val(
-                "label",
-                if editor.given == "true" { "Yes" } else { "No" },
-            )];
-            let is_on = editor.given == "true";
-            props.push(val("checked", is_on.to_string()));
-            props.push(val("class", "flex-1"));
-            return page.put("switch", &id, &props);
-        }
-        Shape::Text => "",
-        Shape::Number => "Such as 12 or 1.5",
-        Shape::Date => "Such as 2026-12-24, 2026-12-24 18:00 or 18:00",
-        Shape::Texts | Shape::Scalars => "One in each line",
-        Shape::Raw => "[ … ], as in a TOML file",
+        format!("{}, {changed} changed", count(all, what))
     };
-    let mut props = vec![
-        val("value", &*editor.given),
-        val("placeholder", hint),
-        val("spelling", "off"),
-        val("events", "input,change"),
-        val("class", "flex-1 min-w-0"),
-    ];
-    match editor.shape {
-        Shape::Text => props.extend([
-            val("rows", "1"),
-            flag("multiline"),
-            flag("grow"),
-            flag("submit"),
-        ]),
-        shape if shape.has_lines() => {
-            props.extend([val("rows", "3"), flag("multiline"), flag("grow")]);
-        }
-        _ => {}
-    }
-    if props.iter().any(|p| p.key() == "multiline") {
-        props.retain(|p| p.key() != "class");
-        props.push(val("class", "flex-1 min-w-0 max-h-40"));
-    }
-    page.put("text-field", &id, &props);
+    let filter = app.only_own.then_some("Only what was changed is shown");
+    Part::new("view", "status", |id, page| {
+        let class = "w-full flex-row items-center justify-between gap-3 px-4 pt-1.5 pb-safe-or-2 \
+                     border-t border-line-faint bg-raised rounded-br-concentric";
+        page.view(id, class, |page| {
+            page.text("status-count", &text, SMALL);
+            if let Some(filter) = filter {
+                page.text("status-filter", filter, &format!("{SMALL} truncate"));
+            }
+        });
+    })
 }
 
 fn menus(app: &App) -> Vec<Part> {
@@ -659,11 +682,17 @@ fn draw_items(app: &App, start: &str, items: &[Item], page: &mut Page) {
             props.push(val("type", "checkbox"));
             flag_if(&mut props, "checked", app.only_own);
         }
-        page.put("menu-item", &format!("{start}-{name}"), &props);
+        let id = format!("{start}-{name}");
+        match *name {
+            "new" => page.put_with("menu-item", &id, &props, |page| {
+                draw_items(app, start, &NEW, page);
+            }),
+            _ => page.put("menu-item", &id, &props),
+        }
     }
 }
 
-/// A menu for the selected line, where the event was
+/// A menu for what is selected, where the event was
 pub fn popup(app: &App, event: &[Prop], page: &mut Page) {
     let names = [("x", "client-x"), ("y", "client-y"), ("seat", "seat")];
     let props = names
@@ -672,122 +701,4 @@ pub fn popup(app: &App, event: &[Prop], page: &mut Page) {
     page.put_with("popup", "popup", &props.collect::<Vec<_>>(), |page| {
         draw_items(app, "pop", &POPUP, page);
     });
-}
-
-pub fn sheet_window(sheet: &Sheet, page: &mut Page) {
-    let (title, height) = match sheet.about {
-        About::Warning => ("Be careful", 190),
-        About::NewDomain => ("New domain", 190),
-        About::NewKey(_) => ("New key", 230),
-        About::Rename(_) => ("Rename", 160),
-        About::Import(_) => ("Import", 210),
-    };
-    let window = [
-        val("title", title),
-        val("parent", "w"),
-        val("width", "360"),
-        val("height", height.to_string()),
-        flag("sheet"),
-        flag("modal"),
-    ];
-    page.put_with("app-window", "sheet", &window, |page| {
-        let class = "w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric overflow-clip";
-        let body = [
-            val("class", class),
-            val("events", "keydown"),
-            flag("focusable"),
-        ];
-        page.put_with("view", "sheet-body", &body, |_| ());
-    });
-}
-
-fn sheet_rows(sheet: &Sheet, app: &App) -> Vec<Part> {
-    let own = app.domains.get(sheet.name.trim());
-    let is_there = own.is_some_and(|d| d.own.is_some());
-    let (title, text, ok) = match &sheet.about {
-        About::Warning => (
-            "Wrong values can break something".to_owned(),
-            "Here is everything that programs keep, also what they never expect anyone to change. If one doesn’t work any more, undo the change or remove the key.".to_owned(),
-            "Go on",
-        ),
-        About::NewDomain => (
-            "New domain".to_owned(),
-            "Usually, this is the ID of an app, such as org.example.Notes. It is saved with its first key.".to_owned(),
-            "Create",
-        ),
-        About::NewKey(table) => {
-            let place: Vec<&str> = std::iter::once(&sheet.domain)
-                .chain(table)
-                .map(String::as_str)
-                .collect();
-            (format!("New key in “{}”", place.join(" › ")), String::new(), "Create")
-        }
-        About::Rename(path) => (
-            format!("Rename “{}”", path.last().map_or("", String::as_str)),
-            String::new(),
-            "Rename",
-        ),
-        About::Import(_) => (
-            "Import settings".to_owned(),
-            match is_there {
-                true => "There are settings in this domain. Replace them, or only the keys that are in the file?".to_owned(),
-                false => "Which domain are they for?".to_owned(),
-            },
-            if is_there { "Replace" } else { "Import" },
-        ),
-    };
-    let mut all = vec![Part::new("text", "sheet-title", |id, page| {
-        page.text(id, &title, "text-base font-semibold text-fg");
-    })];
-    if !text.is_empty() {
-        all.push(Part::new("text", "sheet-text", |id, page| {
-            page.text(id, &text, "text-sm text-fg-muted");
-        }));
-    }
-    if sheet.has_name() {
-        all.push(Part::new("text-field", "sheet-name", |id, page| {
-            let hint = match sheet.about {
-                About::NewDomain | About::Import(_) => "Domain",
-                _ => "Name",
-            };
-            let props = [
-                val("value", &*sheet.given),
-                val("placeholder", hint),
-                val("spelling", "off"),
-                val("events", "input,change"),
-                val("class", "w-full"),
-            ];
-            page.put("text-field", id, &props);
-        }));
-    }
-    if matches!(sheet.about, About::NewKey(_)) {
-        all.push(Part::new("select", "sheet-kind", |id, page| {
-            let kinds = KINDS.map(|(_, name, label)| (name, label));
-            select(id, &kinds, Some(sheet.kind.name()), "w-full", page);
-        }));
-    }
-    if let Some(mistake) = &sheet.mistake {
-        all.push(Part::new("text", "sheet-mistake", |id, page| {
-            page.text(id, mistake, "text-xs text-danger");
-        }));
-    }
-    let is_import = matches!(sheet.about, About::Import(_));
-    let mut buttons = Vec::new();
-    if sheet.has_name() {
-        buttons.push(("cancel", "Cancel", "default"));
-    }
-    if is_import && is_there {
-        buttons.push(("add", "Add", "default"));
-    }
-    buttons.push(("ok", ok, "primary"));
-    all.push(Part::new("view", "sheet-foot", |id, page| {
-        let class = "w-full mt-auto flex-row items-center justify-end gap-2";
-        page.view(id, class, |page| {
-            for (name, label, variant) in &buttons {
-                let props = [val("label", *label), val("variant", *variant)];
-                page.put("button", &format!("do-{name}"), &props);
-            }
-        });
-    }));
-    all
 }

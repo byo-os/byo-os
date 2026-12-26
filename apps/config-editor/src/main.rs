@@ -7,9 +7,11 @@ mod draw;
 mod history;
 mod known;
 mod search;
+mod sheet;
+mod tree;
 mod value;
 
-use std::collections::{BTreeMap, BTreeSet, HashMap, HashSet};
+use std::collections::{BTreeSet, HashMap, HashSet};
 use std::io;
 use std::path::Path as FilePath;
 
@@ -21,10 +23,12 @@ use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
 use toml_edit::{Datetime, Value};
 
-use domain::{Domain, Edit, Path, Row, is_name, mistake, read_path, show_path};
+use domain::{Domain, Edit, Path, is_name, mistake, read_path, show_path};
 use history::{History, Step};
 use search::Hit;
-use value::{Kind, Shape, convert, written};
+use sheet::{About, Field, Sheet};
+use tree::{Domains, Line, Node, Place, Tree};
+use value::{Kind, based, convert, is_same, written};
 
 /// What it is called wherever people see it, except for the `.desktop` file
 const NAME: &str = "Config Editor";
@@ -35,40 +39,6 @@ const FILES: &str = "org.byo.Explorer";
 
 /// Settings are never that long.
 const LONGEST: u64 = 1 << 20;
-
-/// What the value that is selected is changed with
-struct Editor {
-    /// For the ID, so that each has a text field of its own
-    number: u64,
-    domain: String,
-    path: Path,
-    shape: Shape,
-    /// What the text field got, which isn't what someone has typed since then
-    given: String,
-    /// That, until it is saved
-    draft: Option<String>,
-    mistake: Option<String>,
-}
-
-/// What a sheet is about
-enum About {
-    Warning,
-    NewDomain,
-    NewKey(Path),
-    Rename(Path),
-    /// The text of a file
-    Import(String),
-}
-
-struct Sheet {
-    about: About,
-    domain: String,
-    /// What the text field got, and what is in it now
-    given: String,
-    name: String,
-    kind: Kind,
-    mistake: Option<String>,
-}
 
 struct Copied {
     id: String,
@@ -98,27 +68,34 @@ struct App {
     opener: Option<String>,
     explorer: Option<String>,
     /// Those that are there or known, by their names
-    domains: BTreeMap<String, Domain>,
+    domains: Domains,
     /// The versions of those that there are objects for
     versions: HashMap<String, String>,
-    chosen: String,
-    /// In a narrow window, there is only one of the two.
+    /// The folder that is shown at the right
+    place: Place,
+    /// In a narrow window, there is either the tree or that.
     is_in_content: bool,
-    selected: Option<(String, Path)>,
-    /// The tables that are open, by their domains
-    open: HashMap<String, HashSet<Path>>,
+    /// The line of the table, which can be a folder, too
+    selected: Option<Place>,
+    /// The folders that are open in the tree
+    open: HashSet<Place>,
     only_own: bool,
+    /// What is in the text field to search with
     text: String,
-    rows: Vec<Row>,
+    /// What was searched for last, for the next one
+    sought: String,
+    nodes: Vec<Node>,
+    lines: Vec<Line>,
     hits: Vec<Hit>,
-    editor: Option<Editor>,
+    /// An address that there is nothing at
+    lost: Option<String>,
     sheet: Option<Sheet>,
     history: History,
     copied: Option<Copied>,
     /// What to write into the file that someone chooses
     export: String,
-    /// What was typed before a crash
-    restored: Option<(String, Path, String)>,
+    /// What was typed before a crash: for which key, with which type, and the text
+    restored: Option<(String, Path, Kind, String)>,
     has_state: bool,
     asked: HashMap<u64, Asked>,
     next: u64,
@@ -126,8 +103,10 @@ struct App {
     list: u64,
     /// The same for the text field to search with
     find: u64,
+    /// And for that with the address
+    address_field: u64,
     range: (usize, usize),
-    domains_range: (usize, usize),
+    tree_range: (usize, usize),
     parts: draw::Places,
 }
 
@@ -175,15 +154,17 @@ impl App {
             explorer: None,
             domains: known.collect(),
             versions: HashMap::new(),
-            chosen: known::DOMAINS[0].0.to_owned(),
+            place: Place::Domain(known::DOMAINS[0].0.to_owned()),
             is_in_content: false,
             selected: None,
-            open: HashMap::new(),
+            open: HashSet::from([Place::Root]),
             only_own: false,
             text: String::new(),
-            rows: Vec::new(),
+            sought: String::new(),
+            nodes: Vec::new(),
+            lines: Vec::new(),
             hits: Vec::new(),
-            editor: None,
+            lost: None,
             sheet: None,
             history: History::default(),
             copied: None,
@@ -194,8 +175,9 @@ impl App {
             next: 0,
             list: 0,
             find: 0,
+            address_field: 0,
             range: (0, 0),
-            domains_range: (0, 0),
+            tree_range: (0, 0),
             parts: draw::Places::default(),
         }
     }
@@ -212,7 +194,7 @@ impl App {
         }
         self.is_open = true;
         self.page(draw::window);
-        self.draw();
+        self.refresh();
     }
 
     fn draw(&mut self) {
@@ -223,50 +205,42 @@ impl App {
         }
     }
 
+    fn folders(&self) -> Tree<'_> {
+        Tree::new(&self.domains, self.only_own, &self.place)
+    }
+
     /// Work out what is shown, after something has changed, and show it.
     fn refresh(&mut self) {
-        if let Some(domain) = self.domains.get(&self.chosen) {
-            let open = self.open.get(&self.chosen);
-            let is_open = |path: &[String]| open.is_some_and(|o| o.contains(path));
-            self.rows = domain.rows(is_open, self.only_own);
+        // What was shown may be gone.
+        let place = {
+            let folders = self.folders();
+            let mut trail = folders.trail(&self.place).into_iter().rev();
+            trail.find(|p| folders.has(p))
+        };
+        let place = place.unwrap_or(Place::Root);
+        if place != self.place {
+            self.place = place;
+            self.new_list();
         }
+        (self.nodes, self.lines) = {
+            let folders = self.folders();
+            (folders.nodes(&self.open), folders.lines(&self.place))
+        };
         self.hits = search::find(self.domains.values(), &self.text);
-        self.update_editor();
+        if self.at().is_none() {
+            self.selected = None;
+        }
         self.draw();
     }
 
-    fn update_editor(&mut self) {
-        // What someone types isn't lost if others change it.
-        if self.editor.as_ref().is_some_and(|e| e.draft.is_some()) {
-            return;
+    /// Something else is shown, so the list begins at its top.
+    fn new_list(&mut self) {
+        self.list += 1;
+        self.range = (0, 0);
+        self.selected = None;
+        if self.lost.is_some() {
+            self.reset_address();
         }
-        let selected = self.selected.as_ref();
-        let found = selected.and_then(|(domain, path)| {
-            let value = self.domains.get(domain)?.get(path)?;
-            let shape = Shape::of(value);
-            Some((domain, path, shape, shape.show(value)))
-        });
-        let Some((domain, path, shape, given)) = found else {
-            self.selected = None;
-            self.editor = None;
-            return;
-        };
-        if let Some(editor) = &mut self.editor
-            && (&editor.domain, &editor.path, editor.shape) == (domain, path, shape)
-        {
-            editor.given = given;
-            return;
-        }
-        self.next += 1;
-        self.editor = Some(Editor {
-            number: self.next,
-            domain: domain.clone(),
-            path: path.clone(),
-            shape,
-            given,
-            draft: None,
-            mistake: None,
-        });
     }
 
     fn is_searching(&self) -> bool {
@@ -277,15 +251,36 @@ impl App {
         self.width > 0.0 && self.width < draw::NARROW
     }
 
-    fn current(&self) -> Option<&Domain> {
-        self.domains.get(&self.chosen)
+    /// What menus and buttons are about: the line that is selected, or else the folder that is shown
+    fn target(&self) -> &Place {
+        self.selected.as_ref().unwrap_or(&self.place)
     }
 
-    /// The value that is selected, and where it is
+    fn current_name(&self) -> Option<&str> {
+        self.target().domain()
+    }
+
+    fn current(&self) -> Option<&Domain> {
+        self.domains.get(self.current_name()?)
+    }
+
+    /// The value that it is, and where that is
     fn value(&self) -> Option<(&Domain, &Path, &Value)> {
-        let (domain, path) = self.selected.as_ref()?;
+        let Place::Key(domain, path) = self.target() else {
+            return None;
+        };
         let domain = self.domains.get(domain)?;
         Some((domain, path, domain.get(path)?))
+    }
+
+    fn address(&self) -> String {
+        self.folders().address(&self.place)
+    }
+
+    /// The text field with the address says again where this is.
+    fn reset_address(&mut self) {
+        self.address_field += 1;
+        self.lost = None;
     }
 
     fn note(&self, title: &str, body: &str) {
@@ -441,7 +436,7 @@ impl App {
         changed.iter().for_each(|n| self.load(n));
         for name in gone {
             // It may still be there without a file, as others know its keys.
-            if known::about(&name).is_none() && name != self.chosen {
+            if known::about(&name).is_none() && Some(&*name) != self.place.domain() {
                 self.domains.remove(&name);
             } else {
                 self.load(&name);
@@ -458,131 +453,169 @@ impl App {
 
     /// Keep it in case this crashes.
     fn save_draft(&mut self) {
-        let draft = self.editor.as_ref().and_then(|e| {
-            let text = e.draft.as_deref()?;
-            Some([
-                val("domain", &*e.domain),
-                val("key", show_path(&e.path)),
-                val("text", text),
-            ])
-        });
+        let draft = self.sheet.as_ref().and_then(sheet::draft);
+        let has_state = draft.is_some();
         match draft {
             Some(props) => self.page(|page| page.put("state", "draft", &props)),
             None if self.has_state => self.page(|page| page.remove("state", "draft")),
             None => {}
         }
-        self.has_state = self.editor.as_ref().is_some_and(|e| e.draft.is_some());
+        self.has_state = has_state;
     }
 
     /// What was typed before a crash is there again.
     fn restore(&mut self, name: &str) {
-        let Some((domain, path, text)) = self.restored.take_if(|r| r.0 == name) else {
+        let Some((domain, path, kind, text)) = self.restored.take_if(|r| r.0 == name) else {
             return;
         };
-        self.choose(&domain);
-        self.show_path(&domain, &path);
-        self.selected = Some((domain, path));
-        self.update_editor();
-        if let Some(editor) = &mut self.editor {
-            editor.given.clone_from(&text);
-            editor.draft = Some(text);
-        }
+        let value = self.domains.get(&domain).and_then(|d| d.get(&path));
+        let value = value.map_or_else(|| kind.empty(now()), |v| convert(v, kind, now()));
+        self.visit(Place::Key(domain, path.clone()), false, "");
+        let field = Field::new(self.number(), &value);
+        let field = field.with(self.number(), text);
+        self.show_sheet(About::Edit(path), "", Some(field));
         self.save_draft();
     }
 
-    /// Save what was typed. Returns whether there is nothing left of that.
-    fn commit(&mut self) -> bool {
-        let Some(editor) = &mut self.editor else {
-            return true;
-        };
-        let Some(draft) = &editor.draft else {
-            return true;
-        };
-        match editor.shape.read(draft) {
-            Err(mistake) => {
-                editor.mistake = Some(mistake);
-                self.draw();
-                false
-            }
-            Ok(new) => {
-                editor.given.clone_from(draft);
-                editor.draft = None;
-                editor.mistake = None;
-                let (domain, path) = (editor.domain.clone(), editor.path.clone());
-                let old = self.domains.get(&domain).and_then(|d| d.get(&path));
-                if old.map(written) != Some(written(&new)) {
-                    self.change(&domain, &path, Some(new));
-                }
-                self.save_draft();
-                self.refresh();
-                true
-            }
+    /// Save what was typed for a value. Returns whether there is nothing left of that.
+    fn finish(&mut self) -> bool {
+        let has_draft = |app: &Self| app.sheet.as_ref().and_then(sheet::draft).is_some();
+        if has_draft(self) {
+            self.accept(false, "");
         }
+        !has_draft(self)
     }
 
-    fn forget_draft(&mut self) {
-        // The field has to be another one to have the old text again.
-        self.editor = None;
-        self.save_draft();
-        self.refresh();
+    fn number(&mut self) -> u64 {
+        self.next += 1;
+        self.next
     }
 
-    /// Returns whether it was handled.
-    fn typed(&mut self, id: &str, kind: &str, props: &[Prop]) -> bool {
-        let is_it = |e: &&mut Editor| id == format!("value-{}", e.number);
-        // One that isn't there any more was saved before.
-        let Some(editor) = self.editor.as_mut().filter(is_it) else {
+    /// The text field with a value, or something else in its place. Returns whether it was handled.
+    fn typed(&mut self, number: &str, props: &[Prop], seat: &str) -> bool {
+        let Some(sheet) = &mut self.sheet else {
             return true;
         };
-        if let Some(value) = get(props, "value") {
-            let is_same = editor.draft.is_none() && editor.given == value;
-            editor.draft = (!is_same).then(|| value.to_owned());
-        }
-        if kind == "change" {
-            self.commit();
+        let is_it = |f: &&mut Field| f.number.to_string() == number;
+        // One that isn't there any more
+        let Some(field) = sheet.field.as_mut().filter(is_it) else {
             return true;
+        };
+        if let Some(value) = get(props, "checked").or(get(props, "value")) {
+            value.clone_into(&mut field.text);
         }
-        let had_mistake = editor.mistake.take().is_some();
+        sheet.mistake = None;
         self.save_draft();
-        if had_mistake {
+        if has(props, "entered") {
+            self.accept(false, seat);
+        } else {
             self.draw();
+        }
+        true
+    }
+
+    /// Another type, another way to write a number, or one of the values that make sense
+    fn set(&mut self, what: &str, number: &str, value: &str, seat: &str) -> bool {
+        let new = self.number();
+        let Some(sheet) = &mut self.sheet else {
+            return true;
+        };
+        let is_it = |f: &mut Field| f.number.to_string() == number;
+        let Some(field) = sheet.field.take_if(is_it) else {
+            return true;
+        };
+        let kind = Kind::from_name(value);
+        let field = match (what, kind, based(&field.text, value == "hex")) {
+            ("kind", Some(kind), _) => {
+                // What was typed is worth keeping, if it makes sense.
+                let old = field.read();
+                let old = old.unwrap_or_else(|_| field.text.as_str().into());
+                Field::new(new, &convert(&old, kind, now()))
+            }
+            ("base", _, Some(text)) => field.with(new, text),
+            ("pick", ..) => field.with(new, value.to_owned()),
+            _ => field,
+        };
+        sheet.field = Some(field);
+        sheet.mistake = None;
+        let height = [val("height", sheet.height().to_string())];
+        let focus = sheet.focus();
+        self.page(|page| page.patch("app-window", "sheet", &height));
+        self.save_draft();
+        self.draw();
+        if focus != "sheet-name" {
+            self.page(|page| page.focus(&focus, seat));
         }
         true
     }
 
     // What is shown
 
-    /// Show another domain.
-    fn choose(&mut self, name: &str) {
-        self.domains
-            .entry(name.to_owned())
-            .or_insert_with(|| Domain::new(name));
-        name.clone_into(&mut self.chosen);
-        self.selected = None;
-        self.editor = None;
+    /// Show another folder.
+    fn go(&mut self, place: Place) {
+        if let Some(name) = place.domain() {
+            let domain = self.domains.entry(name.to_owned());
+            domain.or_insert_with(|| Domain::new(name));
+        }
+        self.place = place;
+        let trail = self.folders().trail(&self.place);
+        self.open
+            .extend(trail.into_iter().filter(|p| *p != self.place));
+        self.close_search();
+        self.new_list();
+    }
+
+    fn close_search(&mut self) {
         if !self.text.is_empty() {
             self.text.clear();
             self.find += 1;
         }
-        self.list += 1;
-        self.range = (0, 0);
     }
 
-    fn choose_domain(&mut self, name: &str) {
-        if self.commit() {
-            self.choose(name);
-            self.is_in_content = true;
-        } else {
-            let at = self.domain_at().map_or(String::new(), |i| i.to_string());
-            self.page(|page| page.message("select", "domains", &[val("selected", at)]));
+    /// Show a folder, or something in the one that it is in. `goes_in` is for tables, which can be both.
+    fn visit(&mut self, to: Place, goes_in: bool, seat: &str) {
+        if let Place::Key(domain, path) = &to {
+            let is_own = self.domains.get(domain).is_some_and(|d| d.is_own(path));
+            self.only_own &= is_own;
         }
-        self.refresh();
+        let is_folder = goes_in && self.folders().has(&to);
+        if is_folder || !matches!(to, Place::Key(..)) {
+            self.go(to);
+        } else {
+            let parent = self.folders().parent(&to);
+            self.go(parent);
+            self.selected = Some(to);
+        }
+        self.show(seat);
     }
 
-    /// Open the tables that something is in.
-    fn show_path(&mut self, domain: &str, path: &[String]) {
-        let open = self.open.entry(domain.to_owned()).or_default();
-        open.extend((1..path.len()).map(|n| path[..n].to_vec()));
+    /// Show what has just been chosen, and give the list the focus.
+    fn show(&mut self, seat: &str) {
+        self.is_in_content = true;
+        self.refresh();
+        let list = self.list_id();
+        let place = match draw::is_empty(self) {
+            true => "body".to_owned(),
+            false => list.clone(),
+        };
+        self.page(|page| {
+            if let Some(at) = self.node_at() {
+                page.message("reveal", "tree", &[val("index", at.to_string())]);
+            }
+            if let Some(at) = self.at() {
+                page.message("reveal", &list, &[val("index", at.to_string())]);
+            }
+            page.focus(&place, seat);
+        });
+    }
+
+    /// The folder around this one, with this one selected
+    fn up(&mut self, seat: &str) {
+        let old = self.place.clone();
+        let parent = self.folders().parent(&old);
+        self.go(parent);
+        self.selected = Some(old);
+        self.show(seat);
     }
 
     fn list_id(&self) -> String {
@@ -590,104 +623,145 @@ impl App {
         format!("{kind}-{}", self.list)
     }
 
-    /// Which line is selected
-    fn at(&self) -> Option<usize> {
-        let (domain, path) = self.selected.as_ref()?;
-        if self.is_searching() {
-            let mut hits = self.hits.iter();
-            return hits.position(|h| (&h.domain, &h.path) == (domain, path));
+    /// How many lines the table has
+    fn count(&self) -> usize {
+        match self.is_searching() {
+            true => self.hits.len(),
+            false => self.lines.len(),
         }
-        let mut rows = self.rows.iter();
-        rows.position(|r| r.path == *path)
-            .filter(|_| *domain == self.chosen)
     }
 
-    /// What is in a line
-    fn line(&self, at: usize) -> Option<(String, Path)> {
+    /// What is in a line of it
+    fn line(&self, at: usize) -> Option<Place> {
         if self.is_searching() {
             let hit = self.hits.get(at)?;
-            return Some((hit.domain.clone(), hit.path.clone()));
+            return Some(Place::key(&hit.domain, &hit.path));
         }
-        Some((self.chosen.clone(), self.rows.get(at)?.path.clone()))
+        Some(self.lines.get(at)?.place.clone())
     }
 
-    fn select(&mut self, at: Option<usize>) {
-        let new = at.and_then(|at| self.line(at));
-        if new == self.selected {
-            return;
-        }
-        if self.commit() {
-            self.selected = new;
-            return self.refresh();
-        }
-        // What was typed is wrong, and would be lost.
-        let at = self.at().map_or(String::new(), |i| i.to_string());
-        let list = self.list_id();
-        self.page(|page| page.message("select", &list, &[val("selected", at)]));
+    /// Which line of it is selected
+    fn at(&self) -> Option<usize> {
+        let selected = self.selected.as_ref()?;
+        (0..self.count()).find(|i| self.line(*i).as_ref() == Some(selected))
     }
 
-    /// Open or close a table. Returns whether it is one that wasn't like that.
+    /// Which line of the tree is shown
+    fn node_at(&self) -> Option<usize> {
+        self.nodes.iter().position(|n| n.place == self.place)
+    }
+
+    /// Open or close a folder of the tree. Returns whether it is one that wasn't like that.
     fn toggle(&mut self, at: usize, to: Option<bool>) -> bool {
-        let row = self.rows.get(at).filter(|_| !self.is_searching());
-        let Some((path, is_open)) = row.and_then(|r| Some((r.path.clone(), r.is_open?))) else {
+        let Some(node) = self.nodes.get(at) else {
             return false;
         };
-        if to == Some(is_open) {
+        let place = node.place.clone();
+        let Some(is_open) = node.is_open.filter(|o| to != Some(*o)) else {
             return false;
-        }
-        let open = self.open.entry(self.chosen.clone()).or_default();
-        match is_open {
-            true => drop(open.remove(&path)),
-            false => drop(open.insert(path)),
+        };
+        if is_open {
+            // What is shown would be in a folder that is closed.
+            let is_inside = self.folders().trail(&self.place).contains(&place);
+            if is_inside && self.place != place {
+                self.go(place.clone());
+            }
+            self.open.remove(&place);
+        } else {
+            self.open.insert(place);
         }
         self.refresh();
         true
     }
 
+    /// Left and right in the tree, which can also go to a folder around or in this one
+    fn step_in_tree(&mut self, is_right: bool) {
+        let Some(at) = self.node_at() else {
+            return;
+        };
+        if self.toggle(at, Some(is_right)) {
+            return;
+        }
+        let to = match is_right {
+            true => self
+                .nodes
+                .get(at + 1)
+                .filter(|_| self.nodes[at].is_open == Some(true)),
+            false => None,
+        };
+        let to = match (to, is_right) {
+            (Some(node), _) => node.place.clone(),
+            (None, false) if self.place != Place::Root => self.folders().parent(&self.place),
+            _ => return,
+        };
+        self.go(to);
+        self.refresh();
+    }
+
     /// A line was double-clicked, or Enter pressed.
     fn enter(&mut self, at: usize, seat: &str) {
+        let Some(place) = self.line(at) else {
+            return;
+        };
         if self.is_searching() {
-            let Some((domain, path)) = self.line(at).filter(|_| self.commit()) else {
-                return;
-            };
-            self.choose(&domain);
-            self.show_path(&domain, &path);
-            self.only_own &= self.domains[&domain].is_own(&path);
-            self.selected = Some((domain, path));
-            self.is_in_content = true;
-            self.refresh();
-            let at = self.at().unwrap_or(0).to_string();
-            let list = self.list_id();
-            return self.page(|page| {
-                page.message("reveal", &list, &[val("index", at)]);
-                page.focus(&list, seat);
-            });
+            self.text.clone_into(&mut self.sought);
+            return self.visit(place, false, seat);
         }
-        if !self.toggle(at, None) {
-            self.focus_editor(seat);
+        self.selected = Some(place.clone());
+        if self.folders().has(&place) {
+            return self.visit(place, true, seat);
+        }
+        let on = self.value().and_then(|(_, _, value)| value.as_bool());
+        match (on, place) {
+            // There is nothing to type.
+            (Some(is_on), Place::Key(domain, path)) => {
+                self.change(&domain, &path, Some((!is_on).into()));
+                self.refresh();
+            }
+            _ => self.edit(),
         }
     }
 
-    fn focus_editor(&self, seat: &str) {
-        let editor = self.editor.as_ref();
-        if let Some(editor) = editor.filter(|e| e.shape != Shape::Table) {
-            self.page(|page| page.focus(&format!("value-{}", editor.number), seat));
+    /// Go to the next key with what was searched for, or the one before.
+    fn find_next(&mut self, is_back: bool, seat: &str) {
+        if self.is_searching() {
+            self.text.clone_into(&mut self.sought);
         }
+        let hits = search::find(self.domains.values(), &self.sought);
+        if hits.is_empty() {
+            return self.focus_search(seat);
+        }
+        let place = |hit: &Hit| Place::key(&hit.domain, &hit.path);
+        let at = hits.iter().position(|h| Some(place(h)) == self.selected);
+        let to = match (at, is_back) {
+            (Some(at), false) => (at + 1) % hits.len(),
+            (None, false) => 0,
+            (Some(at), true) if at > 0 => at - 1,
+            _ => hits.len() - 1,
+        };
+        self.visit(place(&hits[to]), false, seat);
+    }
+
+    fn focus_search(&mut self, seat: &str) {
+        self.is_in_content &= !self.is_narrow();
+        self.draw();
+        let id = format!("find-{}", self.find);
+        self.page(|page| page.focus(&id, seat));
     }
 
     // What someone does
 
-    fn show_sheet(&mut self, about: About, name: &str) {
+    fn show_sheet(&mut self, about: About, name: &str, field: Option<Field>) {
         self.close_sheet();
         let sheet = Sheet {
             about,
-            domain: self.chosen.clone(),
+            domain: self.current_name().unwrap_or_default().to_owned(),
             given: name.to_owned(),
             name: name.to_owned(),
-            kind: Kind::Text,
+            field,
             mistake: None,
         };
-        self.page(|page| draw::sheet_window(&sheet, page));
+        self.page(|page| sheet.window(page));
         self.sheet = Some(sheet);
         self.draw();
     }
@@ -696,17 +770,16 @@ impl App {
         if self.sheet.take().is_some() {
             self.parts.sheet.clear();
             self.page(|page| page.remove("app-window", "sheet"));
+            self.save_draft();
         }
     }
 
-    /// The table that a new key goes to: the one that is selected, or that is around what is
-    fn table(&self) -> Path {
-        match self.value() {
-            Some((domain, path, value)) if domain.name == self.chosen => {
-                let end = path.len() - usize::from(!value.is_inline_table());
-                path[..end].to_vec()
-            }
-            _ => Path::new(),
+    /// Ask for another value.
+    fn edit(&mut self) {
+        let value = self.value().map(|(_, path, v)| (path.clone(), v.clone()));
+        if let Some((path, value)) = value {
+            let field = Field::new(self.number(), &value);
+            self.show_sheet(About::Edit(path), "", Some(field));
         }
     }
 
@@ -719,6 +792,7 @@ impl App {
         let mistake = match &sheet.about {
             About::Warning => None,
             About::NewDomain | About::Import(_) => mistake(&name, false),
+            About::Edit(_) => None,
             About::NewKey(table) => {
                 let path = [table.as_slice(), std::slice::from_ref(&name)].concat();
                 let taken = self.domains.get(&sheet.domain).and_then(|d| d.get(&path));
@@ -733,34 +807,44 @@ impl App {
                 mistake(&name, path.len() > 1).or(taken)
             }
         };
-        if let Some(mistake) = mistake {
-            sheet.mistake = Some(mistake.to_owned());
-            self.sheet = Some(sheet);
-            return self.draw();
-        }
+        let value = sheet.field.as_ref().map(Field::read).transpose();
+        let value = match (mistake, value) {
+            (None, Ok(value)) => value,
+            (mistake, value) => {
+                sheet.mistake = mistake.map(str::to_owned).or(value.err());
+                self.sheet = Some(sheet);
+                return self.draw();
+            }
+        };
         self.parts.sheet.clear();
         self.page(|page| page.remove("app-window", "sheet"));
+        self.save_draft();
         match sheet.about {
             About::Warning => {
                 let value = [val("value", "true"), val("type", "bool")];
                 self.page(|page| page.message("set", "warned", &value));
             }
             About::NewDomain => {
-                self.choose_domain(&name);
+                self.visit(Place::Domain(name.clone()), true, seat);
                 self.load(&name);
             }
             About::NewKey(mut path) => {
                 path.push(name);
-                self.change(&sheet.domain, &path, Some(sheet.kind.empty(now())));
-                self.show_path(&sheet.domain, &path);
-                self.selected = Some((sheet.domain, path));
-                self.refresh();
-                self.focus_editor(seat);
+                self.change(&sheet.domain, &path, value);
+                self.visit(Place::Key(sheet.domain, path), false, seat);
+            }
+            About::Edit(path) => {
+                let old = self.domains.get(&sheet.domain).and_then(|d| d.get(&path));
+                let is_new = old.zip(value.as_ref()).is_none_or(|(a, b)| !is_same(a, b));
+                if is_new {
+                    self.change(&sheet.domain, &path, value);
+                }
+                self.show(seat);
             }
             About::Rename(path) if path.last() == Some(&name) => {}
             About::Rename(path) => self.rename(&sheet.domain, &path, &name),
             About::Import(text) => {
-                self.choose_domain(&name);
+                self.visit(Place::Domain(name.clone()), true, seat);
                 let own = self.current().and_then(|d| d.own.clone());
                 let asked = Asked::Edit(name.clone(), Vec::new());
                 match own.filter(|_| adds) {
@@ -793,7 +877,21 @@ impl App {
         ];
         let paths = vec![path.to_vec(), new.clone()];
         self.ask("edit", &props, Asked::Edit(name.to_owned(), paths));
-        self.selected = Some((name.to_owned(), new));
+        // It may be what is shown, or around that.
+        let moved = |place: &Place| match place {
+            Place::Key(domain, inner) if domain == name => {
+                let rest = inner.strip_prefix(path)?;
+                Some(Place::Key(name.to_owned(), [new.as_slice(), rest].concat()))
+            }
+            _ => None,
+        };
+        let open = self.open.iter().filter_map(moved).collect::<Vec<_>>();
+        let (place, selected) = (moved(&self.place), self.selected.as_ref().and_then(moved));
+        self.open.extend(open);
+        if let Some(place) = place {
+            self.place = place;
+        }
+        self.selected = selected.or(self.selected.take());
         self.refresh();
     }
 
@@ -812,7 +910,7 @@ impl App {
             Ok(text) => {
                 let name = path.file_stem().unwrap_or_default().to_string_lossy();
                 let name = if is_name(&name) { &*name } else { "" };
-                self.show_sheet(About::Import(text), name);
+                self.show_sheet(About::Import(text), name, None);
             }
         }
     }
@@ -875,16 +973,18 @@ impl App {
     fn can(&self, name: &str) -> bool {
         let is_own = |(domain, path, _): (&Domain, &Path, &Value)| domain.is_own(path);
         let has_own = self.current().is_some_and(|d| d.own.is_some());
+        let has_service = self.service.is_some();
         match name {
-            "new" | "domain" | "import" => self.service.is_some(),
-            "undo" => {
-                self.history.can_undo() || self.editor.as_ref().is_some_and(|e| e.draft.is_some())
-            }
+            "domain" | "import" => has_service,
+            "undo" => self.history.can_undo(),
             "redo" => self.history.can_redo(),
             "export" | "clear" => has_own,
-            "edit" | "show" => self.current().is_some_and(draw::has_file),
+            "file" | "show" => self.current().is_some_and(draw::has_file),
             "copy-command" | "copy-value" => self.value().is_some(),
+            "change" => has_service && self.value().is_some(),
             "rename" | "reset" => self.value().is_some_and(is_own),
+            "up" => self.place != Place::Root,
+            _ if name.starts_with("new") => has_service && self.current().is_some(),
             _ => true,
         }
     }
@@ -894,42 +994,12 @@ impl App {
         if !self.can(name) {
             return false;
         }
-        // The rest needs what was typed to be saved, or doesn't matter for it.
-        let is_about_values = matches!(
-            name,
-            "new"
-                | "domain"
-                | "import"
-                | "export"
-                | "clear"
-                | "redo"
-                | "copy-command"
-                | "copy-value"
-                | "rename"
-                | "apply"
-                | "close"
-        );
-        if is_about_values && !self.commit() {
-            return true;
-        }
         match name {
-            "new" => {
-                self.is_in_content = true;
-                // Search results are from anywhere.
-                if self.is_searching() {
-                    let chosen = self.chosen.clone();
-                    self.choose_domain(&chosen);
-                }
-                self.show_sheet(About::NewKey(self.table()), "");
-            }
-            "domain" => self.show_sheet(About::NewDomain, ""),
+            "domain" => self.show_sheet(About::NewDomain, "", None),
             "import" => self.ask_file(true),
             "export" => self.ask_file(false),
-            "edit" => self.open_file(false),
+            "file" => self.open_file(false),
             "show" => self.open_file(true),
-            "undo" if self.editor.as_ref().is_some_and(|e| e.draft.is_some()) => {
-                self.forget_draft();
-            }
             "undo" => {
                 let step = self.history.undo();
                 self.step(step);
@@ -955,36 +1025,43 @@ impl App {
                 });
                 text.into_iter().for_each(|text| self.copy(text, seat));
             }
+            "copy-path" => {
+                let text = self.target().written();
+                self.copy(text, seat);
+            }
+            "change" => self.edit(),
             "rename" => {
-                let Some((domain, path)) = self.selected.clone() else {
-                    return false;
-                };
-                let name = path.last().cloned().unwrap_or_default();
-                self.show_sheet(About::Rename(path), &name);
-                if let Some(sheet) = &mut self.sheet {
-                    sheet.domain = domain;
+                let path = self.value().map(|(_, path, _)| path.clone());
+                if let Some(path) = path {
+                    let name = path.last().cloned().unwrap_or_default();
+                    self.show_sheet(About::Rename(path), &name, None);
                 }
             }
             "reset" => {
-                let Some((domain, path)) = self.selected.clone() else {
-                    return false;
-                };
-                self.editor = None;
-                self.save_draft();
-                self.change(&domain, &path, None);
-                self.refresh();
+                if let Place::Key(domain, path) = self.target().clone() {
+                    self.change(&domain, &path, None);
+                    self.refresh();
+                }
             }
             "clear" => {
-                let domain = self.chosen.clone();
+                let domain = self.current_name().unwrap_or_default().to_owned();
                 let asked = Asked::Edit(domain.clone(), Vec::new());
                 self.replace(&domain, "", None, asked);
             }
-            "apply" => {}
-            "find" => {
-                self.is_in_content &= !self.is_narrow();
+            "find" => self.focus_search(seat),
+            "find-next" => self.find_next(false, seat),
+            "find-previous" => self.find_next(true, seat),
+            "up" => self.up(seat),
+            "address" => {
+                self.is_in_content = true;
                 self.draw();
-                let id = format!("find-{}", self.find);
-                self.page(|page| page.focus(&id, seat));
+                let id = format!("address-{}", self.address_field);
+                self.page(|page| {
+                    page.focus(&id, seat);
+                    let mut all = vec![val("by", "all")];
+                    all.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                    page.message("select", &id, &all);
+                });
             }
             "results" => {
                 self.is_in_content = true;
@@ -1005,10 +1082,37 @@ impl App {
             "ok" => self.accept(false, seat),
             "add" => self.accept(true, seat),
             "cancel" => self.close_sheet(),
+            // What was typed is saved, unless it is wrong. Then people get to see that.
+            "close" if !self.finish() => {}
             "close" => self.close(),
-            _ => return false,
+            "new" => self.new_key(Kind::Text),
+            _ => {
+                let kind = name.strip_prefix("new-").and_then(Kind::from_name);
+                let Some(kind) = kind else {
+                    return false;
+                };
+                self.new_key(kind);
+            }
         }
         true
+    }
+
+    /// Ask for a key in the folder that is shown, or else in the domain that is selected.
+    fn new_key(&mut self, kind: Kind) {
+        if self.is_searching() || self.place.domain().is_none() {
+            let selected = self.current_name().map(|d| Place::Domain(d.to_owned()));
+            let place = match self.place.domain() {
+                Some(_) => Some(self.place.clone()),
+                None => selected,
+            };
+            place.into_iter().for_each(|p| self.go(p));
+        }
+        self.is_in_content = true;
+        self.selected = None;
+        self.refresh();
+        let path = self.place.path().to_vec();
+        let field = Field::new(self.number(), &kind.empty(now()));
+        self.show_sheet(About::NewKey(path), "", Some(field));
     }
 
     fn close(&mut self) {
@@ -1041,7 +1145,7 @@ impl App {
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("warned", "change") => {
                 if value != "true" && self.sheet.is_none() && self.is_open {
-                    self.show_sheet(About::Warning, "");
+                    self.show_sheet(About::Warning, "", None);
                 }
             }
             ("w", "close") => return self.act("close", seat),
@@ -1060,9 +1164,9 @@ impl App {
                 self.page(|page| page.focus(&place, seat));
             }
             ("sheet", "activate") => {
-                let has_name = self.sheet.as_ref().is_some_and(Sheet::has_name);
-                let place = if has_name { "sheet-name" } else { "sheet-body" };
-                self.page(|page| page.focus(place, seat));
+                if let Some(sheet) = &self.sheet {
+                    self.page(|page| page.focus(&sheet.focus(), seat));
+                }
             }
             ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
                 "Escape" => self.close_sheet(),
@@ -1072,17 +1176,12 @@ impl App {
             ("sheet-name", "input" | "change") => {
                 if let Some(sheet) = &mut self.sheet {
                     value.clone_into(&mut sheet.name);
+                    sheet.mistake = None;
                 }
                 if has(props, "entered") {
                     self.accept(false, seat);
                 } else {
                     // There can be settings in it already.
-                    self.draw();
-                }
-            }
-            ("sheet-kind", "change") => {
-                if let (Some(sheet), Some(kind)) = (&mut self.sheet, Kind::from_name(value)) {
-                    sheet.kind = kind;
                     self.draw();
                 }
             }
@@ -1104,26 +1203,32 @@ impl App {
                     None => {}
                 }
             }
-            ("domains", "range") => {
-                self.domains_range = range;
+            ("tree", "range") => {
+                self.tree_range = range;
                 self.draw();
             }
-            ("domains", "select") => {
-                let name = selected().and_then(|i| self.shown_domains().get(i).cloned());
-                if let Some(name) = name {
-                    self.choose_domain(&name);
+            ("tree", "select") => {
+                let node = selected().and_then(|i| self.nodes.get(i));
+                if let Some(place) = node.map(|n| n.place.clone()) {
+                    self.go(place);
+                    self.is_in_content = true;
+                    self.refresh();
                 }
             }
+            ("tree", "open") => return self.toggle(at("index"), None),
             (_, "range") if is_list => {
                 self.range = range;
                 self.draw();
             }
-            (_, "select") if is_list => self.select(selected()),
+            (_, "select") if is_list => {
+                self.selected = selected().and_then(|i| self.line(i));
+                self.draw();
+            }
             (_, "open") if is_list => self.enter(at("index"), seat),
             // One that was there before
             (_, "range" | "select" | "open") => {}
-            ("middle", "pointerdown") => {
-                if get(props, "button") != Some("2") || self.selected.is_none() {
+            ("middle" | "tree-box", "pointerdown") => {
+                if get(props, "button") != Some("2") {
                     return false;
                 }
                 self.page(|page| draw::popup(self, props, page));
@@ -1137,11 +1242,17 @@ impl App {
                     return i.parse().is_ok_and(|i| self.toggle(i, None));
                 }
                 (Some(("find", _)), "input" | "change") => self.search(value, props),
-                (Some(("value", _)), "input" | "change") if !has(props, "checked") => {
-                    return self.typed(id, kind, props);
+                (Some(("address", number)), "input" | "change") => {
+                    // One that isn't there any more loses the focus, too.
+                    if number == self.address_field.to_string() {
+                        self.find_address(value, kind, props, seat);
+                    }
                 }
-                (Some(("value" | "pick" | "kind", number)), "change") => {
-                    return self.set(id, number, props);
+                (Some(("edit", number)), "input" | "change") => {
+                    return self.typed(number, props, seat);
+                }
+                (Some((what @ ("kind" | "base" | "pick"), number)), "change") => {
+                    return self.set(what, number, value, seat);
                 }
                 _ => return false,
             },
@@ -1149,32 +1260,34 @@ impl App {
         true
     }
 
-    /// Which domains are at the left
-    fn shown_domains(&self) -> Vec<String> {
-        let all = self.domains.values();
-        let all = all.filter(|d| {
-            !self.only_own || d.own.is_some() || d.mistake.is_some() || d.name == self.chosen
-        });
-        let mut names: Vec<String> = all.map(|d| d.name.clone()).collect();
-        names.sort_by_cached_key(|n| n.to_lowercase());
-        names
-    }
-
-    fn domain_at(&self) -> Option<usize> {
-        let mut names = self.shown_domains().into_iter();
-        names.position(|n| n == self.chosen)
+    /// Someone types an address.
+    fn find_address(&mut self, value: &str, kind: &str, props: &[Prop], seat: &str) {
+        let had_mistake = self.lost.take().is_some();
+        if has(props, "entered") {
+            let found = self.folders().find(value);
+            match found {
+                Some(place) => {
+                    // The same place can be written in several ways.
+                    self.reset_address();
+                    return self.visit(place, true, seat);
+                }
+                None => self.lost = Some(byo_kit::page::cut(value.trim(), 80)),
+            }
+        } else if kind == "change" && value != self.address() {
+            // Someone does something else instead.
+            self.reset_address();
+        } else if !had_mistake {
+            return;
+        }
+        self.draw();
     }
 
     fn search(&mut self, value: &str, props: &[Prop]) {
         if value != self.text {
-            if !self.commit() {
-                return;
-            }
             let was_searching = self.is_searching();
             value.clone_into(&mut self.text);
             if was_searching != self.is_searching() {
-                self.list += 1;
-                self.range = (0, 0);
+                self.new_list();
             }
             self.refresh();
         }
@@ -1184,34 +1297,9 @@ impl App {
         }
     }
 
-    /// Something else than a text field has changed the value.
-    fn set(&mut self, id: &str, of: &str, props: &[Prop]) -> bool {
-        let is_it = |e: &&Editor| e.number.to_string() == of;
-        let Some(editor) = self.editor.as_ref().filter(is_it) else {
-            return true;
-        };
-        let (domain, path) = (editor.domain.clone(), editor.path.clone());
-        let value = get(props, "value").unwrap_or_default();
-        let new = match id.split_once('-').map_or("", |(name, _)| name) {
-            "value" => Value::from(get(props, "checked") == Some("true")),
-            "pick" => Value::from(value),
-            _ => {
-                let old = self.domains.get(&domain).and_then(|d| d.get(&path));
-                let Some((old, kind)) = old.zip(Kind::from_name(value)) else {
-                    return false;
-                };
-                convert(old, kind, now())
-            }
-        };
-        self.editor = None;
-        self.save_draft();
-        self.change(&domain, &path, Some(new));
-        self.refresh();
-        true
-    }
-
     fn key(&mut self, props: &[Prop], seat: &str) -> bool {
-        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let mut items = items.chain(&draw::NEW);
         let found =
             items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
         if let Some((name, ..)) = found {
@@ -1219,20 +1307,20 @@ impl App {
         }
         let target = get(props, "target").unwrap_or_default();
         let is_in_list = target == self.list_id();
-        let has_draft = self.editor.as_ref().is_some_and(|e| e.draft.is_some());
-        match (get(props, "key").unwrap_or_default(), self.at()) {
-            ("Escape", _) if has_draft => self.forget_draft(),
-            ("Escape", _) if self.is_searching() => {
-                let chosen = self.chosen.clone();
-                self.choose(&chosen);
+        match get(props, "key").unwrap_or_default() {
+            "Escape" if self.lost.is_some() || target.starts_with("address-") => {
+                self.reset_address();
+                self.show(seat);
+            }
+            "Escape" if self.is_searching() => {
+                self.close_search();
+                self.new_list();
                 self.refresh();
             }
-            ("Escape", _) if self.is_narrow() && self.is_in_content => {
-                return self.act("back", seat);
-            }
-            ("Delete" | "Backspace", Some(_)) if is_in_list => return self.act("reset", seat),
-            ("ArrowRight", Some(at)) if is_in_list => return self.toggle(at, Some(true)),
-            ("ArrowLeft", Some(at)) if is_in_list => return self.toggle(at, Some(false)),
+            "Escape" if self.is_narrow() && self.is_in_content => return self.act("back", seat),
+            "Delete" | "Backspace" if is_in_list => return self.act("reset", seat),
+            "ArrowRight" if target == "tree" => self.step_in_tree(true),
+            "ArrowLeft" if target == "tree" => self.step_in_tree(false),
             _ => return false,
         }
         true
@@ -1273,7 +1361,7 @@ impl App {
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
                 let quits = kind.as_str() == "quit" && id == "main";
                 // What was typed is saved, unless it is wrong. Then people get to see that.
-                return !(quits && self.commit()) && self.is_open;
+                return !(quits && self.finish()) && self.is_open;
             }
             Command::Upsert { kind, id, props } => match &*kind {
                 "opener" => self.opener = Some(id.to_string()),
@@ -1294,8 +1382,10 @@ impl App {
                     let path = get(&props, "key").and_then(read_path);
                     let text = get(&props, "text");
                     let domain = get(&props, "domain");
+                    let kind = get(&props, "kind").and_then(Kind::from_name);
                     if let (Some(domain), Some(path), Some(text)) = (domain, path, text) {
-                        self.restored = Some((domain.to_owned(), path, text.to_owned()));
+                        let kind = kind.unwrap_or(Kind::Text);
+                        self.restored = Some((domain.to_owned(), path, kind, text.to_owned()));
                     }
                     self.has_state = true;
                 }
@@ -1324,12 +1414,6 @@ impl App {
             self.learn();
         }
         commands.into_iter().all(|c| self.command(c))
-    }
-}
-
-impl Sheet {
-    fn has_name(&self) -> bool {
-        !matches!(self.about, About::Warning)
     }
 }
 

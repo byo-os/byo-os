@@ -16,8 +16,8 @@ pub enum Kind {
 pub static KINDS: [(Kind, &str, &str); 6] = [
     (Kind::Text, "text", "Text"),
     (Kind::Number, "number", "Number"),
-    (Kind::Switch, "switch", "Yes or no"),
-    (Kind::Date, "date", "Date or time"),
+    (Kind::Switch, "switch", "Yes/No"),
+    (Kind::Date, "date", "Date"),
     (Kind::List, "list", "List"),
     (Kind::Table, "table", "Table"),
 ];
@@ -62,6 +62,78 @@ impl Kind {
             Self::List => Array::new().into(),
             Self::Table => InlineTable::new().into(),
         }
+    }
+}
+
+/// What the icon of a value shows, which can say more than its type
+#[derive(Debug, Clone, PartialEq)]
+pub enum Look {
+    Folder,
+    Text,
+    Number,
+    Switch,
+    Date,
+    List,
+    /// `#rrggbb`
+    Color(String),
+    /// Where a file or folder is
+    Path,
+}
+
+impl Look {
+    pub fn of(value: &Value) -> Self {
+        match Kind::of(value) {
+            Kind::Text => match value.as_str().unwrap_or_default() {
+                text if is_color(text) => Self::Color(text.to_owned()),
+                text if is_path(text) => Self::Path,
+                _ => Self::Text,
+            },
+            Kind::Number => Self::Number,
+            Kind::Switch => Self::Switch,
+            Kind::Date => Self::Date,
+            Kind::List => Self::List,
+            Kind::Table => Self::Folder,
+        }
+    }
+
+    pub fn label(&self) -> &'static str {
+        match self {
+            Self::Folder => Kind::Table.label(),
+            Self::Text => Kind::Text.label(),
+            Self::Number => Kind::Number.label(),
+            Self::Switch => Kind::Switch.label(),
+            Self::Date => Kind::Date.label(),
+            Self::List => Kind::List.label(),
+            Self::Color(_) => "Color",
+            Self::Path => "Path",
+        }
+    }
+}
+
+fn is_color(text: &str) -> bool {
+    let digits = text.strip_prefix('#').unwrap_or_default();
+    matches!(digits.len(), 3 | 6 | 8) && digits.chars().all(|c| c.is_ascii_hexdigit())
+}
+
+fn is_path(text: &str) -> bool {
+    let is_start = text.starts_with(['/', '~']) && text.contains('/') && !text.starts_with("//");
+    (is_start || text.starts_with("file://")) && !text.contains(['\n', '\r'])
+}
+
+/// The type as those who write TOML files know it
+pub fn toml_type(value: &Value) -> &'static str {
+    match value {
+        Value::String(_) => "string",
+        Value::Integer(_) => "integer",
+        Value::Float(_) => "float",
+        Value::Boolean(_) => "boolean",
+        Value::Datetime(date) => match (date.value().date, date.value().time) {
+            (Some(_), Some(_)) => "date-time",
+            (Some(_), None) => "date",
+            _ => "time",
+        },
+        Value::Array(_) => "array",
+        Value::InlineTable(_) => "table",
     }
 }
 
@@ -189,6 +261,21 @@ fn number(text: &str) -> Result<Value, String> {
         .ok_or_else(|| format!("“{text}” isn’t a number"))
 }
 
+/// A whole number that someone has typed, as `0xff` or `255`, if it can be both
+pub fn based(text: &str, is_hex: bool) -> Option<String> {
+    let whole = number(text).ok()?.as_integer().filter(|n| *n >= 0)?;
+    Some(match is_hex {
+        true => format!("0x{whole:x}"),
+        false => whole.to_string(),
+    })
+}
+
+/// Whether two values are the same, however they are written
+pub fn is_same(one: &Value, other: &Value) -> bool {
+    let whole = one.as_integer().zip(other.as_integer());
+    whole.is_some_and(|(a, b)| a == b) || written(one) == written(other)
+}
+
 /// With a space between date and time, and without the seconds, as most people write it
 fn date(text: &str) -> Result<Datetime, String> {
     let text = text.trim();
@@ -244,6 +331,14 @@ fn plain(value: &Value) -> String {
     }
 }
 
+/// `3 keys`
+pub fn count(n: usize, of: &str) -> String {
+    match n {
+        1 => format!("1 {of}"),
+        n => format!("{n} {of}s"),
+    }
+}
+
 /// In a single line, for tables and lists of keys
 pub fn short(value: &Value) -> String {
     const MOST: usize = 200;
@@ -252,10 +347,7 @@ pub fn short(value: &Value) -> String {
             let some = all.iter().take(MOST).map(plain);
             some.collect::<Vec<_>>().join(", ")
         }
-        Value::InlineTable(table) => match table.len() {
-            1 => "1 key".to_owned(),
-            n => format!("{n} keys"),
-        },
+        Value::InlineTable(table) => count(table.len(), "key"),
         other => plain(other),
     };
     let text = text.replace(['\n', '\r', '\t'], " ");
@@ -376,6 +468,35 @@ mod tests {
         assert_eq!(short(&value("['a', 1]")), "a, 1");
         assert_eq!(short(&value("{ a = 1 }")), "1 key");
         assert_eq!(short(&value("\"a\\nb\"")), "a b");
+    }
+
+    #[test]
+    fn icons_and_types() {
+        let look = |text: &str| Look::of(&value(text));
+        assert_eq!(look("'#3b82f6'"), Look::Color("#3b82f6".into()));
+        assert_eq!(look("'#1 of all'"), Look::Text);
+        assert_eq!(look("'#añb'"), Look::Text);
+        assert_eq!(look("'/usr/share/a.png'"), Look::Path);
+        assert_eq!(look("'~/Pictures'"), Look::Path);
+        assert_eq!(look("'~'"), Look::Text);
+        assert_eq!(look("'// no'"), Look::Text);
+        assert_eq!(look("''"), Look::Text);
+        assert_eq!(look("{ a = 1 }"), Look::Folder);
+        assert_eq!(toml_type(&value("1.0")), "float");
+        assert_eq!(toml_type(&value("18:00:00")), "time");
+        assert_eq!(toml_type(&value("2026-12-24T18:00:00Z")), "date-time");
+    }
+
+    #[test]
+    fn hexadecimal() {
+        assert_eq!(based("64", true).as_deref(), Some("0x40"));
+        assert_eq!(based(" 0xFF", false).as_deref(), Some("255"));
+        assert_eq!(based("-1", true), None);
+        assert_eq!(based("1.5", true), None);
+        assert_eq!(based("x", false), None);
+        assert!(is_same(&value("0x40"), &value("64")));
+        assert!(!is_same(&value("'64'"), &value("64")));
+        assert!(is_same(&value("[1,2]"), &value("[1, 2]")));
     }
 
     #[test]

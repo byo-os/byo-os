@@ -5,7 +5,7 @@ use std::collections::BTreeSet;
 use toml_edit::{DocumentMut, InlineTable, Key, Value};
 
 use crate::known;
-use crate::value::{Kind, clean, of_item, short};
+use crate::value::{clean, of_item};
 
 /// The names of tables, and then that of a key
 pub type Path = Vec<String>;
@@ -71,17 +71,6 @@ pub struct Domain {
     /// What is wrong with it
     pub mistake: Option<String>,
     pub entries: Vec<Entry>,
-}
-
-/// A line of the table
-#[derive(Debug, Clone, PartialEq)]
-pub struct Row {
-    pub path: Path,
-    pub kind: Kind,
-    pub text: String,
-    pub is_own: bool,
-    /// For tables
-    pub is_open: Option<bool>,
 }
 
 /// What the settings daemon should do
@@ -219,19 +208,6 @@ impl Domain {
         own.count()
     }
 
-    /// All lines, with what is in tables that are open
-    pub fn rows(&self, is_open: impl Fn(&[String]) -> bool, only_own: bool) -> Vec<Row> {
-        let mut rows = Vec::new();
-        for entry in &self.entries {
-            let is_own = entry.origin == Origin::Own;
-            if is_own || !only_own {
-                let mut path = vec![entry.name.clone()];
-                add_rows(&mut rows, &mut path, &entry.value, is_own, &is_open);
-            }
-        }
-        rows
-    }
-
     /// How to have another value somewhere. A table that is a default has to be written whole, as
     /// what is in it would be gone otherwise.
     pub fn edit(&self, path: &[String], value: Option<Value>) -> Edit {
@@ -280,34 +256,6 @@ impl Domain {
                 None => drop(self.entries.remove(at)),
             },
         }
-    }
-}
-
-fn add_rows(
-    rows: &mut Vec<Row>,
-    path: &mut Path,
-    value: &Value,
-    is_own: bool,
-    is_open: &impl Fn(&[String]) -> bool,
-) {
-    let table = value.as_inline_table();
-    let opened = table.map(|_| is_open(path.as_slice()));
-    rows.push(Row {
-        path: path.clone(),
-        kind: Kind::of(value),
-        text: short(value),
-        is_own,
-        is_open: opened,
-    });
-    let Some(table) = table.filter(|_| opened == Some(true)) else {
-        return;
-    };
-    let mut all: Vec<_> = table.iter().collect();
-    all.sort_by_cached_key(|(name, _)| name.to_lowercase());
-    for (name, value) in all {
-        path.push(name.to_owned());
-        add_rows(rows, path, value, is_own, is_open);
-        path.pop();
     }
 }
 
@@ -363,25 +311,6 @@ mod tests {
         );
         let sleep = lock.entry("sleep").unwrap();
         assert_eq!(sleep.origin, Origin::Program);
-    }
-
-    #[test]
-    fn the_tree() {
-        let dock = dock();
-        let show = |open: &[&str], only_own| {
-            let is_open = |p: &[String]| open.contains(&show_path(p).as_str());
-            let rows = dock.rows(is_open, only_own).into_iter();
-            let rows = rows.map(|r| format!("{} {}", show_path(&r.path), r.text));
-            rows.collect::<Vec<_>>().join("\n")
-        };
-        assert_eq!(
-            show(&[], false),
-            "base 2 keys\nEdge 2 keys\nsize 64\nstyle pc"
-        );
-        assert_eq!(
-            show(&["Edge", "Edge.more"], true),
-            "Edge 2 keys\nEdge.more 1 key\nEdge.more.a 1\nEdge.side top\nsize 64"
-        );
     }
 
     #[test]

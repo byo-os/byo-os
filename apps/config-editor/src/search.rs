@@ -4,12 +4,13 @@ use toml_edit::Value;
 
 use crate::domain::{Domain, Path};
 use crate::known;
-use crate::value::short;
+use crate::value::{Look, short};
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Hit {
     pub domain: String,
     pub path: Path,
+    pub look: Look,
     pub text: String,
     pub is_own: bool,
     /// Those with less come first.
@@ -67,6 +68,7 @@ impl Search<'_> {
             self.hits.push(Hit {
                 domain: domain.name.clone(),
                 path: path.clone(),
+                look: Look::of(value),
                 text,
                 is_own,
                 rank: if is_start && rank == 1 { 0 } else { rank },
