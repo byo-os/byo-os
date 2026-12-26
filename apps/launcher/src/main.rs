@@ -3,22 +3,25 @@
 //! Any other program can do the same, instead of this one or as well.
 
 mod draw;
+mod stacks;
 
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc;
+use std::time::Instant;
 
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
 use byo::{Prop, byo_write};
-use byo_kit::find;
 use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
+use byo_kit::{find, folders};
 
-const OBSERVED: [&str; 7] = [
+const OBSERVED: [&str; 8] = [
+    "system-menu",
     "console",
     "application",
     "action",
@@ -53,6 +56,8 @@ struct Files {
     dock: PathBuf,
     /// How often each was started
     counts: PathBuf,
+    /// The folders in the dock, one per line
+    stacks: PathBuf,
 }
 
 /// What one can choose while searching.
@@ -83,6 +88,11 @@ enum Does {
     Console,
     Quit,
     Keep(bool),
+    /// Something of the menu of the computer
+    System(&'static str),
+    /// Folders in the dock: show them in Files, or have them there no longer
+    OpenFolder(usize),
+    DropFolder(usize),
 }
 
 struct Launcher {
@@ -109,6 +119,24 @@ struct Launcher {
     dock: Parts,
     results: Parts,
     grid: Parts,
+    side: Parts,
+    often: Parts,
+    /// Who uses this
+    user: String,
+    /// Folders in the menu
+    places: Vec<PathBuf>,
+    /// Which of [`draw::KINDS`] is shown
+    kind: usize,
+    /// Folders in the dock, the one that is open, and the one that the pointer is at
+    stacks: Vec<PathBuf>,
+    stack: Option<usize>,
+    hovered_stack: Option<usize>,
+    /// Where something is held over the dock, and since when
+    held: Option<(String, Instant)>,
+    /// What was dropped on something, by the number of the request for it
+    dropped: HashMap<u64, (String, String, Option<String>)>,
+    /// How wide the screen is
+    width: f64,
 }
 
 fn local(id: &str) -> &str {
@@ -126,7 +154,36 @@ impl Launcher {
             let (count, app) = line.split_once(' ')?;
             Some((app.to_owned(), count.parse().ok()?))
         });
+        let stacks = files.as_ref().and_then(|f| read(&f.stacks));
+        let stacks = stacks.map(|l| l.lines().map(PathBuf::from).collect());
+        let special = folders::special();
+        let is = |wanted: &[&str]| {
+            let all = special.iter().filter(|(_, icon)| wanted.contains(icon));
+            all.map(|(path, _)| path.clone()).collect::<Vec<_>>()
+        };
+        let mut places = vec![folders::home()];
+        places.extend(is(&[
+            "folder-documents",
+            "folder-download",
+            "folder-pictures",
+            "folder-music",
+        ]));
         Self {
+            user: user_name(),
+            places,
+            kind: 0,
+            stacks: stacks.unwrap_or_else(|| {
+                let mut usual = is(&["folder-download"]);
+                usual.push(folders::trash_files());
+                usual
+            }),
+            stack: None,
+            hovered_stack: None,
+            held: None,
+            dropped: HashMap::new(),
+            width: 1280.0,
+            side: Parts::default(),
+            often: Parts::default(),
             out,
             tree: ObjectTree::new(),
             files,
@@ -183,6 +240,36 @@ impl Launcher {
         apps.retain(|a| !is(a, "hidden") && !text(a, "name").is_empty());
         apps.sort_by_cached_key(|a| (find::simplify(text(a, "name")), a.id.clone()));
         apps
+    }
+
+    /// Those of one of [`draw::KINDS`]
+    fn of_kind(&self, kind: usize) -> Vec<&Object> {
+        let (.., categories) = draw::KINDS[kind];
+        let mut apps = self.apps();
+        apps.retain(|a| {
+            let mut all = text(a, "categories").split_whitespace();
+            categories.is_empty() || all.any(|c| categories.contains(&c))
+        });
+        apps
+    }
+
+    fn shown_apps(&self) -> Vec<&Object> {
+        self.of_kind(self.kind)
+    }
+
+    /// Those that were started the most
+    fn often(&self) -> Vec<&Object> {
+        let count = |a: &Object| self.counts.get(local(&a.id)).copied().unwrap_or(0);
+        let mut apps = self.apps();
+        apps.retain(|a| count(a) > 0);
+        apps.sort_by_key(|a| std::cmp::Reverse(count(a)));
+        apps.truncate(5);
+        apps
+    }
+
+    /// The menu of the computer, if there is one
+    fn system(&self) -> Option<&Object> {
+        self.tree.objects_of_type("system-menu").pop()
     }
 
     fn app(&self, name: &str) -> Option<&Object> {
@@ -314,19 +401,27 @@ impl Launcher {
     }
 
     fn open(&mut self, is_open: bool, seat: Option<&str>) {
+        self.close_stack();
         if self.is_open == is_open {
             return;
         }
         self.is_open = is_open;
         self.query.clear();
         self.current = 0;
+        self.kind = 0;
         self.range = (0, 0);
-        self.results.clear();
-        self.grid.clear();
+        for parts in [
+            &mut self.results,
+            &mut self.grid,
+            &mut self.side,
+            &mut self.often,
+        ] {
+            parts.clear();
+        }
         let mut page = Page::new(());
         match is_open {
             true => {
-                draw::screen(self.apps().len(), &mut page);
+                draw::screen(self, &mut page);
                 page.focus("query", seat.unwrap_or_default());
             }
             false => page.remove("view", "screen"),
@@ -438,12 +533,22 @@ impl Launcher {
             all.push(line);
             all.push((Some(Does::Quit), "Quit".to_owned(), false));
         }
-        let mut page = Page::new(());
-        draw::menu(at, seat, &all, &mut page);
-        page.send(&self.out);
-        let does = all.into_iter().filter_map(|(does, ..)| does).collect();
-        self.menu = Some((app.to_owned(), does));
+        self.show_menu(app, &all, at, seat);
         self.hovered = None;
+    }
+
+    fn show_menu(
+        &mut self,
+        app: &str,
+        all: &[(Option<Does>, String, bool)],
+        at: &[Prop],
+        seat: Option<&str>,
+    ) {
+        let mut page = Page::new(());
+        draw::menu(at, seat, all, &mut page);
+        page.send(&self.out);
+        let does = all.iter().filter_map(|(does, ..)| does.clone()).collect();
+        self.menu = Some((app.to_owned(), does));
     }
 
     fn do_it(&mut self, app: &str, does: Does, seat: Option<&str>) {
@@ -463,6 +568,18 @@ impl Launcher {
                 self.launch(app, action.as_deref(), is_new, seat);
             }
             Does::Keep(is_kept) => self.keep(app, is_kept),
+            Does::System(name) => self.choose_system(name, seat),
+            Does::OpenFolder(at) => {
+                if let Some(path) = self.stacks.get(at).cloned() {
+                    self.open_file(&path, seat);
+                }
+            }
+            Does::DropFolder(at) => {
+                if at < self.stacks.len() {
+                    self.stacks.remove(at);
+                    self.save_stacks();
+                }
+            }
         }
     }
 
@@ -529,11 +646,62 @@ impl Launcher {
             }
             return button == "2";
         }
+        if let Some(app) = view.strip_prefix("often-") {
+            match (kind, button) {
+                ("click", _) => {
+                    let app = Found::App(app.to_owned());
+                    self.choose(&app, seat);
+                }
+                ("pointerdown", "2") => self.open_menu(app, &[val("at", view)], seat),
+                _ => return false,
+            }
+            return true;
+        }
         let (part, number) = match view.rsplit_once('-') {
             Some((part, number)) => (part, number.parse::<usize>().ok()),
             None => (view, None),
         };
         match (kind, part, number) {
+            ("resize", "bar", _) => {
+                if let Some(width) = get(props, "width").and_then(|w| w.parse().ok()) {
+                    self.width = width;
+                }
+            }
+            ("pointerdown", "start", _) => {}
+            ("pointerdown", "stack", _) if view == "stack-panel" => {}
+            ("pointerdown", "stack", None) => self.close_stack(),
+            ("keydown", "stack", None) if get(props, "key") == Some("Escape") => {
+                self.close_stack();
+            }
+            ("click", "kind", Some(kind)) if kind < draw::KINDS.len() => {
+                self.kind = kind;
+                if !self.query.is_empty() {
+                    self.query.clear();
+                    let mut page = Page::new(());
+                    page.patch("text-field", "query", &[val("value", "")]);
+                    page.send(&self.out);
+                }
+            }
+            ("click", "place", Some(at)) => {
+                if let Some(path) = self.places.get(at).cloned() {
+                    self.open(false, seat);
+                    self.open_file(&path, seat);
+                }
+            }
+            ("click", "foot", _) if view == "foot-settings" => {
+                self.open(false, seat);
+                self.choose_system("settings", seat);
+            }
+            ("click", "foot", _) if view == "foot-power" => {
+                let all = [
+                    ("sleep", "Sleep"),
+                    ("restart", "Restart…"),
+                    ("off", "Shut Down…"),
+                    ("logout", "Log Out…"),
+                ];
+                let all = all.map(|(n, label)| (Some(Does::System(n)), label.to_owned(), false));
+                self.show_menu("", &all, &[val("at", view)], seat);
+            }
             ("activate", "key", _) => self.open(!self.is_open, seat),
             ("click", "all", _) if button == "0" => self.open(!self.is_open, seat),
             ("pointerdown", "screen", _) => self.open(false, seat),
@@ -552,6 +720,45 @@ impl Launcher {
             ("auxclick", "app", Some(number)) if button == "1" => {
                 if let Some(app) = self.numbers.get(number).cloned() {
                     self.launch(&app, None, true, seat);
+                }
+            }
+            ("pointerenter", "stack", _) => self.hovered_stack = number,
+            ("pointerleave", "stack", _) if self.hovered_stack == number => {
+                self.hovered_stack = None;
+            }
+            ("click", "stack", Some(at)) => {
+                let is_open = self.stack == Some(at);
+                self.open(false, seat);
+                if !is_open {
+                    let x = get(props, "client-x").and_then(|x| x.parse().ok());
+                    self.open_stack(at, x.unwrap_or(0.0));
+                }
+            }
+            ("pointerdown", "stack", Some(at)) if button == "2" => {
+                let all = [
+                    (
+                        Some(Does::OpenFolder(at)),
+                        "Open in Files".to_owned(),
+                        false,
+                    ),
+                    (
+                        Some(Does::DropFolder(at)),
+                        "Remove from Dock".to_owned(),
+                        false,
+                    ),
+                ];
+                self.show_menu("", &all, &[val("at", view)], seat);
+            }
+            ("press", "stack", _) => {
+                if let Some(path) = self.stack.and_then(|at| self.stacks.get(at)).cloned() {
+                    self.close_stack();
+                    self.open_file(&path, seat);
+                }
+            }
+            ("open", "stack", _) => {
+                if let Some(path) = get(props, "path").map(PathBuf::from) {
+                    self.close_stack();
+                    self.open_file(&path, seat);
                 }
             }
             ("auxclick", "app", _) => return false,
@@ -589,7 +796,7 @@ impl Launcher {
             }
             ("open", "grid", _) => {
                 let index: Option<usize> = get(props, "index").and_then(|i| i.parse().ok());
-                let app = index.and_then(|i| self.apps().get(i).map(|a| a.id.clone()));
+                let app = index.and_then(|i| self.shown_apps().get(i).map(|a| a.id.clone()));
                 if let Some(app) = app {
                     self.choose(&Found::App(app), seat);
                 }
@@ -636,6 +843,10 @@ impl Launcher {
                     props,
                 } => {
                     let kind = kind.as_str();
+                    if matches!(kind, "dragover" | "dragleave" | "drop") {
+                        self.drag_event(kind, seq, local(&id), &props);
+                        continue;
+                    }
                     let handled = self.event(kind, local(&id), &props).to_string();
                     self.out
                         .batch(|em| byo_write!(em, !ack {kind} {seq} handled={handled}));
@@ -645,6 +856,11 @@ impl Launcher {
                 | Command::Destroy { .. }
                 | Command::Push { .. }
                 | Command::Pop => objects.push(command),
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "paste" => {
+                    self.take_dropped(seq, &props);
+                }
                 _ => {}
             }
         }
@@ -675,18 +891,34 @@ impl Launcher {
         let parts = draw::dock(self, &items);
         self.dock.update("dock", parts, &mut page);
         if self.is_open {
-            let count = self.apps().len();
             let found = self.found();
             self.current = self.current.min(found.len().saturating_sub(1));
             let results = draw::results(self, &found);
             let apps = draw::grid(self);
-            let has_query = !self.query.trim().is_empty();
-            draw::choose(has_query, found.is_empty(), count, &mut page);
+            draw::choose(self, &found, &mut page);
+            let (side, often) = (draw::side(self), draw::often(self));
+            self.side.update("side", side, &mut page);
+            self.often.update("often", often, &mut page);
             self.results.update("results", results, &mut page);
             self.grid.update_in("grid-view", "grid", apps, &mut page);
         }
         page.send(&self.out);
     }
+}
+
+/// What people call themselves, or else their login
+fn user_name() -> String {
+    use std::os::unix::fs::MetadataExt;
+    // It isn't always in the environment.
+    let number = std::fs::metadata("/proc/self").map(|m| m.uid().to_string());
+    let users = std::fs::read_to_string("/etc/passwd").unwrap_or_default();
+    let mut users = users.lines().map(|l| l.split(':').collect::<Vec<_>>());
+    let own = users.find(|u| u.get(2).copied() == number.as_deref().ok());
+    let Some(own) = own else {
+        return std::env::var("USER").unwrap_or_default();
+    };
+    let full = own.get(4).and_then(|names| names.split(',').next());
+    full.filter(|n| !n.is_empty()).unwrap_or(own[0]).to_owned()
 }
 
 trait Log {
@@ -720,6 +952,7 @@ fn main() {
     let files = config.zip(data).map(|(config, data)| Files {
         dock: config.join("dock"),
         counts: data.join("launches"),
+        stacks: config.join("dock-folders"),
     });
     let mut launcher = Launcher::new(SharedOut::new(io::stdout()), files);
     launcher.start();

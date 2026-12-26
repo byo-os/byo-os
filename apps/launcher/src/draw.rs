@@ -16,12 +16,17 @@ const ICON: &str = "w-11 h-11 rounded-lg";
 pub fn frame(page: &mut Page) {
     let class = "absolute left-0 bottom-0 w-full h-[104px] flex-col items-center justify-end \
                  pb-2 pointer-events-none";
-    let props = [val("order", "550000"), val("class", class)];
+    let props = [
+        val("order", "550000"),
+        val("class", class),
+        val("events", "resize"),
+    ];
     page.put_with("view", "bar", &props, |page| {
         let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/85 dark:bg-surface/95 \
                      contrast-more:bg-surface backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 \
                      film-60 dark:film-40 ripple shadow-lg pointer-events-auto";
-        page.put_with("layer", "glass", &[val("class", class)], |page| {
+        let glass = [val("class", class), val("events", "dragover")];
+        page.put_with("layer", "glass", &glass, |page| {
             page.view("dock", "flex-row items-end gap-1", |_| ());
         });
     });
@@ -90,7 +95,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
         let is_starting = app.is_some_and(|a| is(a, "starting"));
         parts.push(Part::new("view", format!("app-{number}"), |id, page| {
             let class = "relative flex-col items-center p-1 gap-1";
-            let events = "click, auxclick, pointerdown, pointerenter, pointerleave";
+            let events = "click, auxclick, pointerdown, pointerenter, pointerleave, dragover";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
                 let look = if is_starting {
@@ -113,71 +118,237 @@ pub fn dock(launcher: &mut Launcher, items: &[Item]) -> Vec<Part> {
                         page.put("view", &format!("{id}-done"), &props);
                     });
                 }
-                let shown = if is_hovered { "flex" } else { "hidden" };
-                let class = format!(
-                    "{shown} absolute bottom-[62px] left-[-100px] w-[252px] \
-                                     flex-row justify-center pointer-events-none"
-                );
-                page.view(&format!("{id}-tip"), &class, |page| {
-                    let class = "px-2.5 py-1 rounded-lg bg-raised border border-line shadow-lg";
-                    page.view(&format!("{id}-tip-box"), class, |page| {
-                        let class = "text-sm text-fg whitespace-nowrap";
-                        page.text(&format!("{id}-name"), &cut(name, 34), class);
-                    });
+                tip(id, name, is_hovered, page);
+            });
+        }));
+    }
+    if !launcher.stacks.is_empty() {
+        parts.push(Part::new("view", "stack-line", |id, page| {
+            page.view(id, "w-px h-10 mx-1 mb-3 bg-line", |_| ());
+        }));
+        for (i, path) in launcher.stacks.iter().enumerate() {
+            let is_hovered = launcher.hovered_stack == Some(i);
+            let is_open = launcher.stack == Some(i);
+            parts.push(stack(i, path, is_hovered, is_open));
+        }
+    }
+    parts
+}
+
+/// What everything that opens above the dock looks like
+const PANEL: &str = "rounded-[22px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
+                     backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 film-60 dark:film-40 \
+                     ripple shadow-xl overflow-clip";
+
+/// The kinds of apps: a name, an icon, and the categories that they have in their files
+pub const KINDS: [(&str, &str, &[&str]); 9] = [
+    ("All apps", "sf:square.grid.2x2.fill", &[]),
+    ("Internet", "sf:globe", &["Network"]),
+    ("Office", "sf:doc.text.fill", &["Office"]),
+    ("Graphics", "sf:paintbrush.fill", &["Graphics"]),
+    (
+        "Sound and video",
+        "sf:music.note",
+        &["AudioVideo", "Audio", "Video"],
+    ),
+    ("Development", "sf:hammer.fill", &["Development"]),
+    ("Games", "sf:gamecontroller.fill", &["Game"]),
+    ("Learning", "sf:book.fill", &["Education", "Science"]),
+    (
+        "Tools",
+        "sf:gearshape.fill",
+        &["Utility", "System", "Settings"],
+    ),
+];
+
+/// The menu with all apps, where one can search
+pub fn screen(launcher: &Launcher, page: &mut Page) {
+    let props = [
+        // In front of windows, but not of the dock and other panels
+        val("order", "545000"),
+        val(
+            "class",
+            format!(
+                "absolute left-0 top-0 w-full h-full flex-col items-center justify-end px-2 pt-10 \
+                 pb-[{}px]",
+                HEIGHT + 6
+            ),
+        ),
+        val("events", "pointerdown, keydown"),
+        // What had the focus has it again afterwards.
+        flag("focus-over"),
+    ];
+    let class = format!("w-[720px] max-w-full h-[540px] max-h-full flex-col {PANEL}");
+    page.put_with("view", "screen", &props, |page| {
+        let menu = [val("class", class), val("events", "pointerdown")];
+        page.put_with("view", "start", &menu, |page| {
+            page.view("start-top", "w-full shrink-0 p-3", |page| {
+                let props = [
+                    val("placeholder", "Search"),
+                    val("events", "input"),
+                    val("class", "w-full rounded-concentric"),
+                ];
+                page.put("text-field", "query", &props);
+            });
+            page.view("start-body", "w-full flex-1 min-h-0 flex-row", |page| {
+                let class = "w-44 shrink-0 h-full flex-col gap-0.5 px-3 overflow-y-scroll \
+                             hidden sm:flex";
+                page.view("side", class, |_| ());
+                page.view("start-main", "flex-1 min-w-0 h-full flex-col", |page| {
+                    page.view("results", "hidden", |_| ());
+                    page.view("often", "hidden", |_| ());
+                    let count = launcher.shown_apps().len();
+                    page.put("grid-view", "grid", &grid_props(count, false));
                 });
             });
+            let class = "w-full shrink-0 flex-row items-center gap-1 px-3 py-2 border-t \
+                         border-line-faint";
+            page.view("start-foot", class, |page| {
+                page.put(
+                    "icon",
+                    "me-icon",
+                    &[val("name", "sf:person.fill"), val("size", "20")],
+                );
+                page.text("me", &launcher.user, "text-sm text-fg pl-1");
+                page.view("foot-space", "flex-1", |_| ());
+                if launcher.system().is_some() {
+                    for (name, icon) in [("settings", "sf:gearshape.fill"), ("power", "sf:power")] {
+                        let props = [
+                            val("class", "p-1.5 rounded-lg hover:bg-hover"),
+                            val("events", "click"),
+                        ];
+                        page.put_with("view", &format!("foot-{name}"), &props, |page| {
+                            let props = [val("name", icon), val("size", "20")];
+                            page.put("icon", &format!("foot-{name}-icon"), &props);
+                        });
+                    }
+                }
+            });
+        });
+    });
+}
+
+/// Kinds of apps, and folders
+pub fn side(launcher: &Launcher) -> Vec<Part> {
+    let mut parts = Vec::new();
+    for (i, (name, icon, _)) in KINDS.iter().enumerate() {
+        if i > 0 && launcher.of_kind(i).is_empty() {
+            continue;
+        }
+        let is_chosen = launcher.kind == i && launcher.query.trim().is_empty();
+        parts.push(Part::new("view", format!("kind-{i}"), |id, page| {
+            let icon = |page: &mut Page| {
+                let props = [val("name", *icon), val("size", "20")];
+                page.put("icon", &format!("{id}-icon"), &props);
+            };
+            row(id, name, is_chosen, icon, page);
+        }));
+    }
+    parts.push(Part::new("view", "side-line", |id, page| {
+        page.view(id, "w-full h-px my-1.5 shrink-0 bg-line-faint", |_| ());
+    }));
+    for (i, path) in launcher.places.iter().enumerate() {
+        let name = file_name(path);
+        parts.push(Part::new("view", format!("place-{i}"), |id, page| {
+            let icon = |page: &mut Page| {
+                let props = [val("path", path.to_string_lossy()), val("size", "20")];
+                page.put("file-icon", &format!("{id}-icon"), &props);
+            };
+            row(id, &name, false, icon, page);
         }));
     }
     parts
 }
 
-/// Where all apps are, and one can search.
-pub fn screen(count: usize, page: &mut Page) {
-    let props = [
-        // In front of windows, but not of the dock and other panels
-        val("order", "545000"),
-        val("class", "absolute left-0 top-0 w-full h-full"),
-        val("events", "pointerdown, keydown"),
-        // What had the focus has it again afterwards.
-        flag("focus-over"),
-    ];
-    let class = "w-full h-full flex-col items-center pt-16 pb-24 gap-6 bg-backdrop/60 \
-                 backdrop-blur-2xl";
-    page.put_with("view", "screen", &props, |page| {
-        page.put_with("layer", "screen-glass", &[val("class", class)], |page| {
-            let props = [val("class", "w-96"), val("events", "pointerdown")];
-            page.put_with("view", "box", &props, |page| {
-                let props = [val("placeholder", "Search"), val("events", "input")];
-                page.put("text-field", "query", &props);
-            });
-            page.view("results", "hidden", |_| ());
-            page.put("grid-view", "grid", &grid_props(count, false));
-        });
+pub fn file_name(path: &std::path::Path) -> String {
+    if path == byo_kit::folders::home() {
+        return "Home".into();
+    }
+    let name = path.file_name().unwrap_or(path.as_os_str());
+    name.to_string_lossy().into_owned()
+}
+
+fn row(id: &str, name: &str, is_chosen: bool, icon: impl FnOnce(&mut Page), page: &mut Page) {
+    let look = if is_chosen {
+        "bg-highlight"
+    } else {
+        "hover:bg-hover"
+    };
+    let class = format!("w-full h-8 shrink-0 flex-row items-center gap-2 px-2 rounded-lg {look}");
+    let props = [val("class", class), val("events", "click")];
+    page.put_with("view", id, &props, |page| {
+        icon(page);
+        let class = "text-sm text-fg whitespace-nowrap";
+        page.text(&format!("{id}-name"), &cut(name, 18), class);
     });
 }
 
 fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
     let class = match is_hidden {
         true => "hidden",
-        false => "w-[840px] max-w-full flex-1 min-h-0",
+        false => "w-full flex-1 min-h-0",
     };
     vec![
         val("count", count.to_string()),
-        val("item-width", "136"),
-        val("item-height", "128"),
+        val("item-width", "104"),
+        val("item-height", "104"),
         val("class", class),
     ]
 }
 
 /// Show the grid, or what was found.
-pub fn choose(has_query: bool, is_empty: bool, count: usize, page: &mut Page) {
+pub fn choose(launcher: &Launcher, found: &[Found], page: &mut Page) {
+    let has_query = !launcher.query.trim().is_empty();
     let class = match has_query {
-        true if is_empty => "w-[560px] h-16 rounded-2xl",
-        true => "w-[560px] flex-col p-2 rounded-2xl bg-raised/80 border border-line/60",
+        true => "w-full flex-1 min-h-0 flex-col px-3 overflow-y-scroll",
         false => "hidden",
     };
     page.patch("view", "results", &[val("class", class)]);
+    let class = match launcher.often().is_empty() || launcher.kind != 0 || has_query {
+        true => "hidden",
+        false => "w-full shrink-0 flex-row px-3 pb-2 mb-2 border-b border-line-faint",
+    };
+    page.patch("view", "often", &[val("class", class)]);
+    let count = launcher.shown_apps().len();
     page.patch("grid-view", "grid", &grid_props(count, has_query));
+    // Text can't be hidden, but what it is in can.
+    let shown = if has_query && found.is_empty() {
+        "flex"
+    } else {
+        "hidden"
+    };
+    page.patch_with("view", "results", |page| {
+        let class = format!("w-full p-6 {shown} flex-row justify-center");
+        page.view("nothing", &class, |page| {
+            page.text("nothing-text", "Nothing was found", "text-sm text-fg-muted");
+        });
+    });
+}
+
+/// The apps that are used the most
+pub fn often(launcher: &Launcher) -> Vec<Part> {
+    let apps = launcher.often().into_iter();
+    let parts = apps.map(|app| {
+        let name = format!("often-{}", local(&app.id));
+        Part::new("view", name, |id, page| {
+            let props = [
+                val("class", "w-[104px] h-24 rounded-xl hover:bg-hover"),
+                val("events", "click, pointerdown"),
+            ];
+            page.put_with("view", id, &props, |page| cell(id, app, page));
+        })
+    });
+    parts.collect()
+}
+
+/// An icon with the name below it
+fn cell(id: &str, app: &Object, page: &mut Page) {
+    let class = "w-full h-full flex-col items-center justify-center gap-1.5 pointer-events-none";
+    page.view(&format!("{id}-in"), class, |page| {
+        icon(&format!("{id}-icon"), Some(app), "w-12 h-12 shrink-0", page);
+        let class = "text-xs text-fg text-center whitespace-nowrap";
+        page.text(&format!("{id}-name"), &cut(text(app, "name"), 15), class);
+    });
 }
 
 /// Things to do, with whether they are checked. Those that do nothing are lines.
@@ -207,7 +378,7 @@ pub fn menu(
 
 pub fn grid(launcher: &Launcher) -> Vec<Part> {
     let (first, last) = launcher.range;
-    let apps = launcher.apps();
+    let apps = launcher.shown_apps();
     let shown = apps.iter().enumerate().take(last).skip(first);
     let parts = shown.map(|(i, app)| {
         // By the app, as another one would have a different icon
@@ -215,21 +386,109 @@ pub fn grid(launcher: &Launcher) -> Vec<Part> {
         Part::new("list-item", name, |id, page| {
             let props = [val("index", i.to_string()), val("class", "px-1")];
             page.put_with("list-item", id, &props, |page| {
-                let id = local(&app.id);
-                let class = "w-full h-full flex-col items-center justify-center gap-2";
                 // The list only cares about the first button.
-                let props = [val("class", class), val("events", "pointerdown")];
-                page.put_with("view", &format!("pick-{id}"), &props, |page| {
-                    let icon_id = format!("cell-{id}-icon");
-                    icon(&icon_id, Some(app), "w-16 h-16 shrink-0", page);
-                    let class = "text-sm text-fg text-center whitespace-nowrap";
-                    let name = cut(text(app, "name"), 17);
-                    page.text(&format!("cell-{id}-name"), &name, class);
-                });
+                let props = [val("class", "w-full h-full"), val("events", "pointerdown")];
+                let pick = format!("pick-{}", local(&app.id));
+                page.put_with("view", &pick, &props, |page| cell(id, app, page));
             });
         })
     });
     parts.collect()
+}
+
+/// A folder in the dock
+pub fn stack(number: usize, path: &std::path::Path, is_hovered: bool, is_open: bool) -> Part {
+    let name = match is_trash(path) {
+        true => "Trash".to_owned(),
+        false => file_name(path),
+    };
+    Part::new("view", format!("stack-{number}"), |id, page| {
+        let class = "relative flex-col items-center p-1 gap-1";
+        let events = "click, pointerdown, pointerenter, pointerleave, dragover";
+        let props = [val("class", class), val("events", events)];
+        page.put_with("view", id, &props, |page| {
+            match is_trash(path) {
+                true => {
+                    let props = [
+                        val("name", "fd:user-trash sf:trash.fill"),
+                        val("size", "44"),
+                    ];
+                    page.put("icon", &format!("{id}-icon"), &props);
+                }
+                false => {
+                    let props = [val("path", path.to_string_lossy()), val("size", "44")];
+                    page.put("file-icon", &format!("{id}-icon"), &props);
+                }
+            }
+            page.view(&format!("{id}-dot"), "w-1 h-1", |_| ());
+            tip(id, &name, is_hovered && !is_open, page);
+        });
+    })
+}
+
+fn is_trash(path: &std::path::Path) -> bool {
+    path == byo_kit::folders::trash_files()
+}
+
+/// What is in such a folder, above the place in the dock where the pointer is
+pub fn open_stack(path: &std::path::Path, x: f64, width: f64, page: &mut Page) {
+    const WIDTH: f64 = 460.0;
+    let left = (x - WIDTH / 2.0).min(width - WIDTH - 8.0).max(8.0);
+    let props = [
+        val("order", "545000"),
+        val("class", "absolute left-0 top-0 w-full h-full"),
+        val("events", "pointerdown, keydown"),
+        flag("focus-over"),
+    ];
+    page.put_with("view", "stack", &props, |page| {
+        let class = format!(
+            "absolute left-[{left:.0}px] bottom-[{}px] w-[{WIDTH}px] h-[380px] max-w-full \
+             flex-col {PANEL}",
+            HEIGHT + 6
+        );
+        let props = [val("class", class), val("events", "pointerdown")];
+        page.put_with("view", "stack-panel", &props, |page| {
+            let class = "w-full shrink-0 flex-row items-center justify-between pl-4 pr-3 py-2.5";
+            page.view("stack-top", class, |page| {
+                let name = if is_trash(path) {
+                    "Trash".to_owned()
+                } else {
+                    file_name(path)
+                };
+                page.text("stack-name", &name, "text-sm font-semibold text-fg");
+                let props = [val("label", "Open in Files"), val("size", "sm")];
+                page.put("button", "stack-files", &props);
+            });
+            let mut files = vec![
+                val("path", path.to_string_lossy()),
+                val("view", "grid"),
+                val("icon-size", "48"),
+                val("class", "w-full flex-1 min-h-0"),
+            ];
+            files.extend(["multiple", "editable", "autofocus"].map(flag));
+            if !is_trash(path) {
+                // What came last is probably what someone is looking for.
+                files.extend([val("sort", "modified"), flag("descending")]);
+            }
+            page.put("file-view", "stack-view", &files);
+        });
+    });
+}
+
+/// The name of something in the dock, above it
+fn tip(id: &str, name: &str, is_shown: bool, page: &mut Page) {
+    let shown = if is_shown { "flex" } else { "hidden" };
+    let class = format!(
+        "{shown} absolute bottom-[62px] left-[-100px] w-[252px] flex-row justify-center \
+         pointer-events-none"
+    );
+    page.view(&format!("{id}-tip"), &class, |page| {
+        let class = "px-2.5 py-1 rounded-lg bg-raised border border-line shadow-lg";
+        page.view(&format!("{id}-tip-box"), class, |page| {
+            let class = "text-sm text-fg whitespace-nowrap";
+            page.text(&format!("{id}-name"), &cut(name, 34), class);
+        });
+    });
 }
 
 pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {

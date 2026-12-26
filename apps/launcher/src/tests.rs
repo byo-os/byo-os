@@ -8,7 +8,7 @@ struct Test<F> {
 }
 
 const APPS: &str = "
-    +application apps:a name=Alpha app-id=org.x.Alpha icon=$img(apps:1) categories=\"X WebBrowser\"
+    +application apps:a name=Alpha app-id=org.x.Alpha icon=$img(apps:1) categories=\"Network WebBrowser\"
     +application apps:b name=Beta app-id=beta comment=\"Like alpha\"
     +application apps:h name=Hidden app-id=h hidden
     +application apps:f name=Files app-id=f categories=FileManager";
@@ -189,4 +189,76 @@ fn menus_of_apps() {
     has(&out, "+menu-item menu-1 label=\"New note\"");
     let out = t.send("!pointerdown 1 pick-b button=2 client-x=5 client-y=6");
     has(&out, "+popup menu x=5 y=6");
+}
+
+#[test]
+fn kinds_of_apps_and_power() {
+    let mut t = start();
+    t.launcher.counts.insert("b".into(), 3);
+    let out = t.send("!activate 0 key seat=c:s");
+    has(&out, "+view often-b");
+    has(&out, "+view kind-1");
+    // Nobody has a game.
+    assert!(!out.contains("+view kind-6"));
+    has(&t.send("!click 0 kind-1"), "@grid-view grid count=1");
+    has(
+        &t.send("!click 0 often-b seat=c:s"),
+        "?launch 0 apps:b seat=c:s",
+    );
+    assert!(!t.launcher.is_open);
+
+    // Only if someone has a menu for it
+    t.send("+system-menu panel:system !activate 0 key");
+    has(
+        &t.send("!click 0 foot-power"),
+        "+menu-item menu-2 label=\"Shut Down…\"",
+    );
+    let out = t.send("!activate 0 menu-2 seat=c:s");
+    has(&out, ".choose panel:system name=off seat=c:s");
+}
+
+#[test]
+fn folders_in_the_dock() {
+    let mut t = start();
+    let folder = std::env::temp_dir().join("byo-launcher-stack");
+    std::fs::create_dir_all(&folder).unwrap();
+    t.launcher.stacks = vec!["/x/Downloads".into(), folders::trash_files()];
+    t.send("+opener apps:opener !resize 0 bar width=1000 height=100");
+    let out = t.send("!click 0 stack-0 client-x=980 button=0");
+    has(&out, "+file-view stack-view path=\"/x/Downloads\"");
+    has(&out, "left-[532px]");
+    assert!(!t.send("!pointerdown 0 stack-panel").contains("-view stack"));
+    let out = t.send("!open 0 stack-view path=/x/Downloads/a.png");
+    has(&out, "?open 0 apps:opener paths=\"/x/Downloads/a.png\"");
+    has(&out, "-view stack");
+
+    // A folder that is dropped on the dock stays there.
+    let over = "drag=files:d1 types=\"text/uri-list,text/plain\" seat=c:s";
+    has(
+        &t.send(&format!("!dragover 0 glass {over}")),
+        "handled=true",
+    );
+    has(
+        &t.send(&format!("!drop 0 glass {over}")),
+        "?paste 0 files:d1 type=text/uri-list",
+    );
+    let list = byo_kit::uri::of_paths(&[&folder]);
+    let out = t.send(&format!(".paste 0 text=\"{}\"", list.trim()));
+    has(&out, ".dropped files:d1 action=copy");
+    has(&out, "content=byo-launcher-stack");
+    assert_eq!(t.launcher.stacks.len(), 3);
+    t.send("!pointerdown 0 stack-1 button=2");
+    t.send("!activate 0 menu-1");
+    assert_eq!(t.launcher.stacks.len(), 2);
+
+    // Files are opened by the app that they are dropped on, if it can.
+    let a = t.launcher.number("a");
+    let to = format!("app-{a} {over}");
+    has(&t.send(&format!("!dragover 1 {to}")), "handled=false");
+    t.send("@application apps:a types=image/png");
+    has(&t.send(&format!("!dragover 2 {to}")), "handled=true");
+    t.send(&format!("!drop 1 {to}"));
+    let out = t.send(".paste 1 text=file:///x/a.png");
+    has(&out, "?launch 0 apps:a paths=\"/x/a.png\" seat=c:s");
+    std::fs::remove_dir(&folder).unwrap();
 }

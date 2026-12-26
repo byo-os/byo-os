@@ -1,0 +1,174 @@
+//! Folders in the dock, and dropping files on it.
+
+use std::path::{Path, PathBuf};
+use std::time::{Duration, Instant};
+
+use byo::{Prop, byo_write};
+use byo_kit::out::val;
+use byo_kit::page::Page;
+use byo_kit::props::get;
+use byo_kit::uri;
+
+use crate::{Launcher, draw, text, write};
+
+/// How long something is held over a folder until that opens
+const HOLD: Duration = Duration::from_millis(600);
+
+/// The longest list of files, in bytes
+const MOST: u64 = 1 << 20;
+
+const FILES: &str = "text/uri-list";
+
+impl Launcher {
+    pub fn close_stack(&mut self) {
+        if self.stack.take().is_some() {
+            self.out.batch(|em| em.destroy("view", "stack"));
+        }
+    }
+
+    pub fn open_stack(&mut self, at: usize, x: f64) {
+        self.close_stack();
+        let Some(path) = self.stacks.get(at) else {
+            return;
+        };
+        let mut page = Page::new(());
+        draw::open_stack(path, x, self.width, &mut page);
+        page.send(&self.out);
+        self.stack = Some(at);
+    }
+
+    /// Open a file or folder with the app that is there for it.
+    pub fn open_file(&mut self, path: &Path, seat: Option<&str>) {
+        let opener = self.tree.objects_of_type("opener").pop();
+        let Some(opener) = opener.map(|o| o.id.clone()) else {
+            return;
+        };
+        let seq = self.seq("open");
+        let mut props = vec![val("paths", path.to_string_lossy())];
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out
+            .batch(|em| em.request("open", seq, &opener, &props));
+    }
+
+    pub fn choose_system(&mut self, name: &str, seat: Option<&str>) {
+        let Some(menu) = self.system().map(|m| m.id.clone()) else {
+            return;
+        };
+        self.open(false, seat);
+        let mut props = vec![val("name", name)];
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out.batch(|em| em.message("choose", &menu, &props));
+    }
+
+    pub fn save_stacks(&self) {
+        if let Some(files) = &self.files {
+            let lines = self.stacks.iter().map(|p| format!("{}\n", p.display()));
+            write(&files.stacks, &lines.collect::<String>());
+        }
+    }
+
+    /// Something is dragged over the dock. Apps open files, folders open to show what is in them,
+    /// and a folder that is dropped anywhere else stays in the dock.
+    pub fn drag_event(&mut self, kind: &str, seq: u64, view: &str, props: &[Prop]) {
+        let types = get(props, "types").unwrap_or_default();
+        let has_files = types.split(',').any(|t| t.trim() == FILES);
+        let number = view.rsplit_once('-').and_then(|(_, n)| n.parse().ok());
+        let app = number.filter(|_| view.starts_with("app-"));
+        let app = app.and_then(|n: usize| self.numbers.get(n)).cloned();
+        let takes = match &app {
+            // Those that aren't installed can't be asked to open something.
+            Some(app) => (self.app(app)).is_some_and(|a| !text(a, "types").is_empty()),
+            None => view == "glass",
+        };
+        let is_taken = has_files && takes;
+        let answer = match (kind, is_taken) {
+            ("dragover", true) => " handled=true action=copy",
+            ("dragover", false) => " handled=false",
+            _ => "",
+        };
+        let answer = format!("!ack {kind} {seq}{answer}");
+        self.out.batch(|em| em.raw(answer.as_bytes()));
+        match kind {
+            "dragover" => {
+                let stack = number.filter(|_| view.starts_with("stack-"));
+                let since = match &self.held {
+                    Some((held, since)) if held == view => *since,
+                    _ => {
+                        let now = Instant::now();
+                        // It bubbles, and only the first of them is what is below the pointer.
+                        if view != "glass" {
+                            self.held = Some((view.to_owned(), now));
+                        }
+                        now
+                    }
+                };
+                if let Some(at) = stack.filter(|_| has_files && since.elapsed() >= HOLD)
+                    && self.stack != Some(at)
+                {
+                    let x = get(props, "client-x").and_then(|x| x.parse().ok());
+                    self.open_stack(at, x.unwrap_or(0.0));
+                }
+            }
+            "drop" if is_taken => {
+                self.held = None;
+                let Some(drag) = get(props, "drag").map(str::to_owned) else {
+                    return;
+                };
+                let seq = self.seq("paste");
+                self.out
+                    .batch(|em| byo_write!(em, ?paste {seq} {drag.as_str()} type={FILES}));
+                let seat = get(props, "seat").map(str::to_owned);
+                let to = app.unwrap_or_default();
+                self.dropped.insert(seq, (drag, to, seat));
+            }
+            _ => self.held = None,
+        }
+    }
+
+    /// The files that were dropped on an app, or on the dock itself
+    pub fn take_dropped(&mut self, seq: u64, props: &[Prop]) {
+        let Some((drag, app, seat)) = self.dropped.remove(&seq) else {
+            return;
+        };
+        let list = match (get(props, "text"), get(props, "path")) {
+            (Some(text), _) => text.to_owned(),
+            (_, Some(path)) => match byo::memory::read(path, MOST) {
+                Ok(data) => String::from_utf8_lossy(&data).into_owned(),
+                Err(e) => {
+                    tracing::warn!("can't read what was dropped: {e}");
+                    String::new()
+                }
+            },
+            _ => String::new(),
+        };
+        let paths = uri::to_paths(&list);
+        let done = [val("action", "copy")];
+        let done = if paths.is_empty() { &[][..] } else { &done };
+        self.out.batch(|em| em.message("dropped", &drag, done));
+        if app.is_empty() {
+            let is_new = |p: &PathBuf| p.is_dir() && !self.stacks.contains(p);
+            let new: Vec<PathBuf> = paths.into_iter().filter(is_new).collect();
+            if !new.is_empty() {
+                // The trash stays at the end.
+                let trash = byo_kit::folders::trash_files();
+                let at = self.stacks.iter().position(|p| *p == trash);
+                let at = at.unwrap_or(self.stacks.len());
+                self.stacks.splice(at..at, new);
+                self.save_stacks();
+            }
+            return;
+        }
+        let Some(target) = self.app(&app).map(|a| a.id.clone()) else {
+            return;
+        };
+        let paths: Vec<_> = paths.iter().map(|p| p.to_string_lossy()).collect();
+        if paths.is_empty() {
+            return;
+        }
+        let seq = self.seq("launch");
+        let mut props = vec![val("paths", paths.join("\n"))];
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out
+            .batch(|em| em.request("launch", seq, &target, &props));
+    }
+}
