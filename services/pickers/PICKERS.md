@@ -51,9 +51,9 @@ There is a button to take a color from the screen if someone has a `capture-tool
 
 ### Crayons
 
-There are 60 in the box. Each gets shorter the more often it is used, in 8 stages. “New box” makes all of them long again.
+There are 60 in the box. Each gets shorter the more often it is used, in 10 stages. “New box” makes all of them long again.
 
-They are drawn from `byo-os/crayons/<128|256|512|1024>/crayon-0.png` (new) to `crayon-7.png` (a stub), in any of the
+They are drawn from `byo-os/crayons/<128|256|512|1024>/crayon-0.png` (new) to `crayon-9.png` (a stub), in any of the
 data folders. It is one crayon each, in red, standing on the same floor and in the same scale. The colors
 are made from that: `rgb = mix(tex.ggg, tex.rrr, color.rgb)`, without multiplied alpha, which stays as it is. Without these
 files, we draw simple ones ourselves.

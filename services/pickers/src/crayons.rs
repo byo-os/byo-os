@@ -23,7 +23,7 @@ pub const LIFT: f64 = 10.0;
 const ABOVE: f64 = 6.0;
 
 /// After how many uses there is less of one. Each piece takes longer than the last one.
-const WEAR: [u32; 7] = [2, 6, 12, 21, 34, 52, 77];
+const WEAR: [u32; 9] = [2, 5, 9, 15, 23, 34, 48, 66, 90];
 
 /// How many pictures there are, from a new one to a stub
 pub const STAGES: usize = WEAR.len() + 1;
@@ -212,7 +212,7 @@ fn files(stage: usize) -> impl Iterator<Item = PathBuf> {
 /// A simple one, for as long as there is no picture
 fn drawn(stage: usize, size: u32) -> Picture {
     // It stands on the floor, and gets shorter at the tip. The paper is torn off after it.
-    let top = 6.0 + 9.6 * stage as f64;
+    let top = 6.0 + 7.5 * stage as f64;
     let paper = (top + 21.0).min(88.0);
     // The more it was used, the blunter it is.
     let blunt = 2.0 + 0.7 * stage as f64;
@@ -248,7 +248,7 @@ mod tests {
     #[test]
     fn they_get_shorter() {
         assert_eq!((stage(0), stage(1), stage(2)), (0, 0, 1));
-        assert_eq!((stage(76), stage(77), stage(u32::MAX)), (6, 7, 7));
+        assert_eq!((stage(89), stage(90), stage(u32::MAX)), (8, 9, 9));
         assert!((0..100).map(stage).is_sorted());
         let heights: Vec<usize> = (0..STAGES)
             .map(|s| {
