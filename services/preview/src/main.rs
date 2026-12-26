@@ -197,7 +197,17 @@ fn make(job: &Job) -> Option<Made> {
     if is_other && let Some(picture) = make::document(&job.path, size) {
         return Some(Made::Picture(picture));
     }
-    let info = std::fs::metadata(&job.path).ok()?;
+    let info = match std::fs::metadata(&job.path) {
+        Ok(info) => info,
+        Err(e) => {
+            let why = match e.kind() {
+                io::ErrorKind::NotFound => "This file isn’t there anymore.",
+                io::ErrorKind::PermissionDenied => "You may not see this file.",
+                _ => "This file can’t be read.",
+            };
+            return Some(Made::Facts(why.to_owned()));
+        }
+    };
     let facts = match info.is_dir() {
         true => {
             let count = std::fs::read_dir(&job.path).map_or(0, Iterator::count);

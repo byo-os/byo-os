@@ -89,7 +89,8 @@ fn previews_of_text() {
     let text = Made::Text("one    two\nthree".into());
     assert_eq!(make(&job("a.txt")), Some(text));
     assert_eq!(make(&job("")), Some(Made::Facts("1 items".into())));
-    assert_eq!(make(&job("none")), None);
+    let gone = make(&job("gone.png"));
+    assert!(matches!(gone, Some(Made::Facts(f)) if f.contains("isn’t there")));
     std::fs::remove_dir_all(folder).unwrap();
 }
 
