@@ -58,6 +58,7 @@ const COMMON: &[(&str, &str)] = &[
     ("text/x-java", "java"),
     ("font/ttf", "ttf"),
     ("font/otf", "otf"),
+    ("font/collection", "ttc"),
     ("font/woff2", "woff2"),
     ("model/gltf-binary", "glb"),
     ("model/gltf+json", "gltf"),
@@ -162,6 +163,19 @@ impl Database {
 /// What a file is, by its name.
 pub fn by_name(name: &str) -> Option<&'static str> {
     database().find(name)
+}
+
+/// All types that files can have by their names, sorted
+pub fn all() -> Vec<&'static str> {
+    let all = database();
+    let named = all.names.values().chain(all.ends.values());
+    let named = named.map(|(_, kind)| kind.as_str());
+    let mut kinds: Vec<_> = named
+        .chain(all.starts.iter().map(|(.., kind)| kind.as_str()))
+        .collect();
+    kinds.sort_unstable();
+    kinds.dedup();
+    kinds
 }
 
 /// Patterns for the names of files of a type, which can also be a group such as `image/*`.
@@ -291,6 +305,8 @@ mod tests {
         let pictures = patterns_of("image/*");
         assert!(pictures.contains(&"*.jpg".to_owned()) && !pictures.contains(&"*.mp4".to_owned()));
         assert!(patterns_of("x/y").is_empty());
+        let all = all();
+        assert!(all.contains(&"image/png") && all.is_sorted_by(|a, b| a < b));
     }
 
     #[test]

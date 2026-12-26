@@ -106,3 +106,67 @@ fn icons_with_the_accent_color_change_with_it() {
     assert!(pink.contains("-view i1-in") && pink.contains("a=d,d=I,i=1,"));
     assert!(!pink.contains("-view i2-in"), "{pink}");
 }
+
+/// Wait for an answer that is made elsewhere.
+fn wait(written: &impl Fn() -> String) -> String {
+    let start = std::time::Instant::now();
+    let mut all = String::new();
+    while start.elapsed().as_secs() < 20 {
+        all += &written();
+        if all.ends_with("\x1b\\") {
+            return all;
+        }
+        std::thread::sleep(Duration::from_millis(5));
+    }
+    panic!("there is no answer: {all}");
+}
+
+#[test]
+fn others_can_ask_what_there_is() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    icons.tell();
+    assert!(written().contains("+icons all version=1 theme="));
+    icons.tell();
+    assert_eq!(written(), "", "nothing is new");
+    say(&mut icons, "+application apps:gimp icon='$img(apps:4)'");
+    icons.tell();
+    assert!(written().contains("version=2"));
+    say(&mut icons, "@application apps:gimp icon='$img(apps:5)'");
+    icons.tell();
+    assert_eq!(written(), "", "it is the same app");
+
+    say(&mut icons, "?icons 7 icons:all set=app");
+    let apps = wait(&written);
+    assert!(apps.contains(".icons 7 count=1"), "{apps}");
+    assert!(apps.contains("text=\"gimp\\t\\t\""), "{apps}");
+    say(&mut icons, "?icons 8 icons:all set=what");
+    assert!(wait(&written).contains(".icons 8 error=no-such-set"));
+    say(&mut icons, "?icons 9 icons:all set=mime inline");
+    assert!(wait(&written).contains("image/png\\timage\\t"));
+    say(&mut icons, "?icon 0 icons:all name=sf:there.is.none");
+    assert!(wait(&written).contains(".icon 0 error=no-such-icon"));
+    say(&mut icons, "?other 0 icons:all");
+    assert!(written().contains(".other 0 error=unhandled"));
+}
+
+#[test]
+fn others_can_have_a_picture() {
+    let (out, written) = test_out();
+    let mut icons = Icons::new(out);
+    say(
+        &mut icons,
+        "?picture 0 icons:all name='sf:there.is.none mime:text/plain' size=32",
+    );
+    let answer = wait(&written);
+    let path = answer.split("path=").nth(1).expect(&answer);
+    let path = path.split(['\n', ' ']).next().unwrap().trim_matches('"');
+    let data = byo::memory::read(path, 1 << 20).unwrap();
+    assert!(data.starts_with(b"\x89PNG"));
+    assert!(answer.contains("type=image/png width="), "{answer}");
+    say(
+        &mut icons,
+        "?picture 1 icons:all name=sf:there.is.none size=32",
+    );
+    assert!(wait(&written).contains("error=no-such-icon"));
+}

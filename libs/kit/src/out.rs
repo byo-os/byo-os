@@ -114,6 +114,11 @@ pub fn flag(key: &str) -> Prop {
     Prop::flag(key.to_owned())
 }
 
+/// For props with something that isn't text
+pub fn base64(data: &[u8]) -> String {
+    BASE64.encode(data)
+}
+
 /// Text without what can't be shown, and not longer than what makes sense.
 pub fn clean(text: &str, limit: usize) -> String {
     let shown = |c: &char| !c.is_control() || *c == '\n';

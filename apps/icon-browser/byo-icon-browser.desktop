@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=Icon Browser
+GenericName=Icons and their names
+Comment=Shows all icons and symbols that apps can use, and what they are called
+Keywords=icons;symbols;pictograms;theme;names;design;
+Icon=preferences-desktop-icons
+Exec=byo-icon-browser %F
+Categories=Development;Graphics;
+StartupWMClass=org.byo.IconBrowser
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

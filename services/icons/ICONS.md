@@ -38,6 +38,42 @@ The same name means different things in different sets, so there are prefixes:
 The symbols are those of Nudge: only the names are those of Apple, the drawings are original. They are in
 `symbols/<theme>/<size>/<name>.png` in the data folders, like `~/.local/share`. `assets/nudge/fetch.sh` gets them.
 
+## Which there are
+
+`byo-icons` has an object `all` of the type `icons`. Whoever wants to choose among them, such as the
+[icon browser](../../apps/icon-browser), asks that:
+
+```
++icons all version=3 theme=Nudge
+?icons 0 icons:all set=fd
+.icons 0 count=4210 themes="Nudge\nhicolor\nAdwaita" path=/proc/88/fd/14
+```
+
+The `version` changes if there may be others than before: with the theme, and with the apps that are installed.
+
+| Request | Props | Answer |
+|---|---|---|
+| `?icons` | `set`: `sf`, `fd`, `mime` or `app`. `inline` for those who can't open files of this computer | `count`, `themes`, and the list as `text`, or in the file `path` if it has more than 64 KB |
+| `?icon` | `name`, as in the prop of an `icon` | where the first one that there is comes from: `name` and `file`. `found` is what the file is called, which can be the start of the name only, and `theme` where it is. `files` has all by that name, one per line: the size and theme, a tab and the path. For symbols, `same` are other names for the same picture |
+| `?picture` | `name`, `size` in pixels (256, up to 1024), and `accent` | a PNG in the file `path`, or in base64 as `data` with `inline`. `width` and `height` are how large it really is, as pictures aren't made larger |
+
+The list has a line for each icon, sorted by name, with tabs between its name without the prefix, what it is for, and the
+themes that have it:
+
+```
+edit-copy	actions	0 2
+folder	places	0 1 2
+```
+
+- What it is for is the name of the folder that it is in, such as `actions` or `status`. There can be several, or none for
+  symbols and apps. For kinds of files, it is the part before the slash.
+- Themes are numbers of lines in `themes`, from 0. These are looked in one after the other, and those that have nothing
+  aren't there. If the theme of the object isn't the first one of an icon, that has to be taken from another.
+- Emoji are those of Unicode, and not in any list.
+- Open a `path` at once. The daemon only has the file open for 5 seconds.
+- If it doesn't work, there is an `error`: `no-such-set`, `no-such-icon` or `failed`. The icons of apps are images of
+  `byo-apps`, so there is no `?picture` of them.
+
 ## How it works
 
 Each picture is sent to the compositor once, twice as large as it is shown, however many programs have it. It is

@@ -1,15 +1,18 @@
 //! Icons for everyone, by name. See `ICONS.md`.
 
 use std::collections::HashMap;
-use std::io;
+use std::fs::File;
+use std::io::{self, Write};
+use std::time::Duration;
 
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::icons;
-use byo_kit::out::{Image, SharedOut, val};
+use byo_kit::out::{Image, SharedOut, base64, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
+mod list;
 mod tint;
 
 use tint::Tint;
@@ -21,6 +24,18 @@ const SPARE: usize = 200;
 const MOST_NAMES: usize = 16;
 
 const OBSERVED: [&str; 2] = ["appearance", "application"];
+
+/// The object that others ask about what there is
+const ALL: &str = "all";
+
+/// Longer lists are in shared memory.
+const INLINE: usize = 64 * 1024;
+
+/// For pictures that someone asks for
+const LARGEST: u32 = 1024;
+
+/// How long others have to open what is in shared memory
+const OPENING: Duration = Duration::from_secs(5);
 
 /// A name with its prefix, as in `sf:arrow.left`, how large it is on the screen, and whether it
 /// has the accent color
@@ -60,6 +75,10 @@ struct Icons {
     shown: HashMap<String, Shown>,
     next: u64,
     clock: u64,
+    /// Changes with the icons that there are
+    version: u64,
+    /// The one that others know of
+    told: u64,
 }
 
 /// The names without those that can't be right
@@ -78,6 +97,8 @@ impl Icons {
             shown: HashMap::new(),
             next: 0,
             clock: 0,
+            version: 1,
+            told: 0,
         }
     }
 
@@ -92,9 +113,17 @@ impl Icons {
                 let id = targets.first().map(|t| t.to_string()).unwrap_or_default();
                 self.expand(seq, &id, &props);
             }
-            Command::Request { kind, seq, .. } => self
-                .out
-                .batch(|em| em.response(kind.as_str(), seq, &[val("error", "unhandled")])),
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let is_ours = targets
+                    .first()
+                    .is_some_and(|t| t.rsplit(':').next() == Some(ALL));
+                self.answer(kind.as_str(), seq, is_ours, props);
+            }
             Command::Event { kind, seq, .. } => self
                 .out
                 .batch(|em| em.ack(kind.as_str(), seq, &[val("handled", "false")])),
@@ -112,6 +141,7 @@ impl Icons {
                 if let Some(theme) = get(&props, "icon-theme")
                     && icons::set_theme(Some(theme))
                 {
+                    self.version += 1;
                     self.load_again(|_| true, |_| true);
                 }
                 if let Some(accent) = get(&props, "accent")
@@ -136,9 +166,50 @@ impl Icons {
             None => self.apps.remove(name),
         };
         if old.as_deref() != icon {
+            self.version += u64::from(old.is_none() || icon.is_none());
             let name = format!("app:{name}");
             self.draw_again(|shown| shown.names.contains(&name));
         }
+    }
+
+    /// Say that there are other icons, once for all that has changed.
+    fn tell(&mut self) {
+        if self.told != self.version {
+            self.told = self.version;
+            let props = [
+                val("version", self.version.to_string()),
+                val("theme", icons::chosen()),
+            ];
+            self.out.batch(|em| em.upsert("icons", ALL, &props));
+        }
+    }
+
+    /// Reading folders takes a while, so that is done elsewhere.
+    fn answer(&self, kind: &str, seq: u64, is_ours: bool, props: Vec<Prop>) {
+        let ask = match kind {
+            "icons" | "icon" | "picture" if is_ours => kind.to_owned(),
+            _ => {
+                let error = [val("error", "unhandled")];
+                return self.out.batch(|em| em.response(kind, seq, &error));
+            }
+        };
+        let (out, tint) = (self.out.clone(), self.tint);
+        let mut apps: Vec<String> = match get(&props, "set") {
+            Some("app") => self.apps.keys().cloned().collect(),
+            _ => Vec::new(),
+        };
+        apps.sort();
+        std::thread::spawn(move || {
+            let (answer, file) = match ask.as_str() {
+                "icons" => all_of(&props, apps),
+                "icon" => (list::about(get(&props, "name").unwrap_or_default()), None),
+                _ => picture(&props, tint),
+            };
+            out.batch(|em| em.response(&ask, seq, &answer));
+            if file.is_some() {
+                std::thread::sleep(OPENING);
+            }
+        });
     }
 
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) {
@@ -302,6 +373,74 @@ impl Icons {
     }
 }
 
+type Answer = (Vec<Prop>, Option<File>);
+
+fn error(error: &str) -> Answer {
+    (vec![val("error", error)], None)
+}
+
+/// Put something into shared memory. Others can open it for as long as the file is.
+fn share(data: &[u8], mut answer: Vec<Prop>) -> Answer {
+    let file = byo::memory::anonymous().and_then(|mut file| {
+        file.write_all(data)?;
+        Ok(file)
+    });
+    match file {
+        Ok(file) => {
+            answer.push(val("path", byo::memory::path_of(&file)));
+            (answer, Some(file))
+        }
+        Err(e) => {
+            tracing::warn!("there is no shared memory: {e}");
+            error("failed")
+        }
+    }
+}
+
+/// The answer to `?icons`
+fn all_of(props: &[Prop], apps: Vec<String>) -> Answer {
+    let set = get(props, "set").unwrap_or_default();
+    let Some(list) = list::List::of(set, apps) else {
+        return error("no-such-set");
+    };
+    let text = list.lines();
+    let mut answer = vec![
+        val("count", list.len().to_string()),
+        val("themes", list.themes.join("\n")),
+    ];
+    if text.len() > INLINE && !has(props, "inline") {
+        return share(text.as_bytes(), answer);
+    }
+    answer.push(val("text", text));
+    (answer, None)
+}
+
+/// The answer to `?picture`
+fn picture(props: &[Prop], tint: Option<Tint>) -> Answer {
+    let size = get(props, "size").and_then(|s| s.parse().ok());
+    let size = size.unwrap_or(256u32).clamp(8, LARGEST);
+    let mut names = names_of(get(props, "name").unwrap_or_default()).into_iter();
+    let Some(mut picture) = names.find_map(|n| icons::by_name(&n, size)) else {
+        return error("no-such-icon");
+    };
+    if let Some(tint) = tint.filter(|_| has(props, "accent")) {
+        tint.apply(&mut picture.rgba);
+    }
+    let Some(data) = picture.to_png() else {
+        return error("failed");
+    };
+    let mut answer = vec![
+        val("type", "image/png"),
+        val("width", picture.width.to_string()),
+        val("height", picture.height.to_string()),
+    ];
+    if has(props, "inline") {
+        answer.push(val("data", base64(&data)));
+        return (answer, None);
+    }
+    share(&data, answer)
+}
+
 fn names_joined(first: &str, others: &[String]) -> String {
     let others = others.iter().map(String::as_str);
     let all: Vec<&str> = std::iter::once(first).chain(others).collect();
@@ -315,7 +454,11 @@ fn main() {
         em.claim_many(&["icon"])?;
         em.observe_many(&OBSERVED)
     });
-    byo_kit::input::read(|commands| commands.into_iter().for_each(|c| icons.command(c)));
+    icons.tell();
+    byo_kit::input::read(|commands| {
+        commands.into_iter().for_each(|c| icons.command(c));
+        icons.tell();
+    });
 }
 
 #[cfg(test)]
