@@ -11,6 +11,7 @@ use std::io;
 use byo::protocol::Prop;
 
 use crate::bars::{Answer, Em, Out, frame, get};
+use crate::signs::Sign;
 use crate::state::{Daemon, expansion_prefix, number};
 
 /// In the IDs of all parts, to tell them from those of others
@@ -33,7 +34,10 @@ const LEAST: f64 = 200.0;
 const MOST: f64 = 340.0;
 const BETWEEN: f64 = 24.0;
 
-const CLOSE: &str = "sf:xmark fd:window-close";
+/// The corners of pictures, and how much around them is covered so that they are round. It takes 0.41 of
+/// the radius.
+const ROUND: f64 = 12.0;
+const COVER: f64 = 5.0;
 
 struct Tab {
     id: String,
@@ -62,6 +66,8 @@ struct Held {
     tab: String,
     seat: Option<Prop>,
     from: (f64, f64),
+    /// Where it was let go
+    end: Option<(f64, f64)>,
     /// How far it is to the next one
     step: f64,
     at: usize,
@@ -72,7 +78,6 @@ struct Held {
     is_moving: bool,
     /// It has left the bar, and can go anywhere.
     is_dragged: bool,
-    is_released: bool,
 }
 
 impl Held {
@@ -119,6 +124,8 @@ struct View {
     held: Option<Held>,
     /// Where something would go that is dragged over it
     gap: Option<usize>,
+    /// The active tab, if someone wants to close it, and who that is
+    closing: Option<(String, Option<Prop>)>,
     /// The tab that there is a menu of
     menu: Option<String>,
     is_faint: bool,
@@ -168,6 +175,11 @@ fn client(id: &str) -> &str {
     id.split_once(':').map_or("", |i| i.0)
 }
 
+/// In a sequence of its own, so that the next key already goes there
+fn focus(out: Out, id: &str, seat: &Option<Prop>) -> io::Result<()> {
+    frame(out, |em| em.message("focus", id, seat.as_slice()))
+}
+
 fn seat_of(props: &[Prop]) -> Option<Prop> {
     get(props, "seat").map(|s| Prop::val("seat", s.to_owned()))
 }
@@ -179,7 +191,9 @@ fn picture((width, height): (f64, f64), count: usize) -> (f64, f64) {
     // Few are larger.
     let columns = fit.min((count as f64).sqrt().ceil().max(2.0));
     let wide = ((space - BETWEEN * (columns - 1.0)) / columns).clamp(1.0, MOST);
-    (wide, wide * height / width.max(1.0))
+    // Whole pixels, so that the frame fits
+    let wide = wide.floor().max(1.0);
+    (wide, (wide * height / width.max(1.0)).floor())
 }
 
 /// What a key does
@@ -271,7 +285,12 @@ impl View {
 
     /// One tab isn't worth a bar.
     fn has_bar(&self) -> bool {
-        !self.is_open && (self.tabs.len() > 1 || self.is("always"))
+        let has = match self.get("bar") {
+            "always" => true,
+            "never" => false,
+            _ => self.tabs.len() > 1,
+        };
+        has && !self.is_open
     }
 
     fn root_props(&self) -> [Prop; 2] {
@@ -286,12 +305,36 @@ impl View {
     /// With `has_slots`, it is for an expansion. Later, only the rest of it can be changed.
     fn draw(&self, em: &mut Em, has_slots: bool) -> io::Result<()> {
         self.draw_bar(em)?;
+        let is_below = self.has_bar() && !self.is_vertical();
         let body = [
-            class("relative flex-1 min-w-0 min-h-0 self-stretch flex-col"),
+            // What makes the corners of the pictures round has the same color.
+            class(match self.is_open {
+                true => {
+                    "relative flex-1 min-w-0 min-h-0 self-stretch flex-col bg-surface rounded-concentric"
+                }
+                false => "relative flex-1 min-w-0 min-h-0 self-stretch flex-col",
+            }),
             Prop::val("events", "resize"),
+            // The bar is what is next to the buttons of the window then.
+            Prop::val(
+                "safe-area",
+                if is_below {
+                    "0 inherit inherit"
+                } else {
+                    "inherit"
+                },
+            ),
+            Prop::val(
+                "safe-corners",
+                if is_below {
+                    "0 0 inherit inherit"
+                } else {
+                    "inherit"
+                },
+            ),
         ];
         em.upsert_with("view", &self.part("body"), &body, |em| {
-            let look = "w-full shrink-0 flex-row justify-center px-6 pt-5";
+            let look = "w-full shrink-0 flex-row justify-center px-6 pt-safe-offset-5";
             let look = [hidden(!self.is_open, look)];
             em.upsert_with("view", &self.part("search"), &look, |em| {
                 match self.is_open {
@@ -334,7 +377,6 @@ impl View {
         let props = [
             Prop::val("placeholder", "Search tabs"),
             Prop::val("events", "input,change"),
-            Prop::flag("autofocus"),
             class("max-w-80"),
         ];
         em.upsert("text-field", &self.part("find"), &props)
@@ -345,9 +387,10 @@ impl View {
         let width = number(self.get("sidebar-width")).unwrap_or(200.0);
         let look = match is_vertical {
             true => format!(
-                "w-[{width}px] self-stretch shrink-0 flex-col gap-1 p-2 border-r border-line"
+                "w-[{width}px] self-stretch shrink-0 flex-col gap-1 px-2 pb-2 pt-safe-or-2 border-r border-line"
             ),
-            false => "w-full h-9 shrink-0 flex-row items-center gap-1 px-2 pb-1".to_owned(),
+            false => "w-full h-safe-top-or-9 shrink-0 flex-row items-center gap-1 px-safe-top-or-2"
+                .to_owned(),
         };
         let look = [hidden(!self.has_bar(), &look)];
         em.upsert_with("view", &self.part("bar"), &look, |em| {
@@ -369,9 +412,9 @@ impl View {
     }
 
     fn draw_button(&self, em: &mut Em, part: &str) -> io::Result<()> {
-        let (flag, name) = match part {
-            "new" => ("new", "sf:plus fd:tab-new"),
-            _ => ("overview", "sf:square.grid.2x2 fd:view-grid"),
+        let (flag, sign) = match part {
+            "new" => ("new", Sign::Plus),
+            _ => ("overview", Sign::Grid),
         };
         let back = if self.hover.contains(part) {
             "bg-hover"
@@ -384,24 +427,21 @@ impl View {
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
         ];
         em.upsert_with("view", &self.part(part), &props, |em| {
-            icon(
-                em,
-                &self.part(&format!("{part}i")),
-                name,
-                "16",
-                "opacity-70",
-            )
+            sign.draw(em, true, |name| {
+                self.part(&format!("{}{name}{part}", sign.name()))
+            })
         })
     }
 
-    /// A small button in a tab. The rest of the tab stays where it is if this isn't seen.
+    /// A small button in a tab. The rest of the tab stays where it is if this isn't seen. It has one
+    /// of two signs.
     fn draw_small(
         &self,
         em: &mut Em,
         part: &str,
-        name: &str,
-        is_there: bool,
-        is_seen: bool,
+        signs: (Sign, Sign),
+        is_second: bool,
+        (is_there, is_seen): (bool, bool),
     ) -> io::Result<()> {
         let back = if self.hover.contains(part) {
             "bg-control-hover"
@@ -416,13 +456,12 @@ impl View {
             Prop::val("events", "pointerdown,pointerenter,pointerleave"),
         ];
         em.upsert_with("view", &self.part(part), &props, |em| {
-            icon(
-                em,
-                &self.part(&format!("{part}-i")),
-                name,
-                "12",
-                "opacity-60",
-            )
+            for (sign, is_it) in [(signs.0, !is_second), (signs.1, is_second)] {
+                sign.draw(em, is_it, |name| {
+                    self.part(&format!("{}{name}{part}", sign.name()))
+                })?;
+            }
+            Ok(())
         })
     }
 
@@ -434,6 +473,8 @@ impl View {
         let is_there = tab.is("pinned") || !image.is_empty() || !name.is_empty();
         let faint = match tab.is("loading") && self.is_faint {
             true => "opacity-30 motion-reduce:opacity-60",
+            // All are as strong in the overview.
+            false if start.is_empty() && self.active() != tab.name => "opacity-65",
             false => "opacity-100",
         };
         let look = format!("w-4 h-4 shrink-0 transition-opacity duration-500 {faint}");
@@ -448,11 +489,7 @@ impl View {
             } else {
                 name
             };
-            let look = if image.is_empty() {
-                "opacity-80"
-            } else {
-                "hidden"
-            };
+            let look = if image.is_empty() { "" } else { "hidden" };
             icon(em, &part("j"), name, "16", look)
         })
     }
@@ -461,7 +498,9 @@ impl View {
         let part = |name: &str| format!("{name}-{}", tab.name);
         let is_vertical = self.is_vertical();
         let is_active = self.active() == tab.name;
-        let is_hovered = self.hover.contains(&part("i")) || self.hover.contains(&part("x"));
+        let is_hovered = ["i", "x", "s"]
+            .iter()
+            .any(|p| self.hover.contains(&part(p)));
         let is_pinned = tab.is("pinned");
         let is_small = is_pinned && !is_vertical;
         let held = self.held.as_ref().filter(|h| h.is_moving);
@@ -498,28 +537,27 @@ impl View {
                 let color = if is_active {
                     "text-fg"
                 } else {
-                    "text-fg-muted"
+                    "text-fg-muted light:text-fg/75 contrast-more:text-fg"
                 };
                 let look = format!("text-xs truncate w-full {color}");
                 text(em, &self.part(&part("n")), tab.get("label"), &look)
             })?;
             let is_muted = tab.get("sound") == "muted";
-            let name = match is_muted {
-                true => "sf:speaker.slash fd:audio-volume-muted",
-                false => "sf:speaker.wave.2 fd:audio-volume-high",
-            };
+            let signs = (Sign::Playing, Sign::Muted);
             let has_sound = !tab.get("sound").is_empty() && !is_small;
-            self.draw_small(em, &part("s"), name, has_sound, true)?;
+            self.draw_small(em, &part("s"), signs, is_muted, (has_sound, true))?;
             // A dot says that there is something that isn't saved.
             let is_dot = tab.is("edited") && !is_hovered;
-            let name = if is_dot {
-                "sf:circle.fill fd:media-record"
-            } else {
-                CLOSE
-            };
+            let signs = (Sign::Cross, Sign::Dot);
             let is_seen = is_active || is_hovered || is_dot;
             let can_close = !is_pinned && !tab.is("fixed");
-            self.draw_small(em, &part("x"), name, can_close || is_dot, is_seen)?;
+            self.draw_small(
+                em,
+                &part("x"),
+                signs,
+                is_dot,
+                (can_close || is_dot, is_seen),
+            )?;
             // Where something would go that is dragged
             let count = self.tabs.len();
             let edge = match (self.gap, is_vertical) {
@@ -556,20 +594,35 @@ impl View {
             false => hidden(!is_active, whole),
         }];
         let mut around = vec![class(whole)];
+        let mut clip = whole;
         let mut page = vec![class(whole)];
+        let mut cover = vec![class("hidden")];
+        let mut line = "hidden".to_owned();
         if self.is_open {
             root.push(px("width", wide));
             let is_hovered = self.hover.contains(&format!("c-{}", tab.name));
-            let ring = match (is_active, is_hovered) {
-                (true, _) => "ring-3 ring-accent",
-                (_, true) => "ring-3 ring-line-strong",
-                _ => "",
+            // Not a ring, which would be behind the whole picture, too, as this has no background.
+            let border = match (is_active, is_hovered) {
+                (true, _) => "border-[3px] border-accent",
+                (_, true) => "border-[3px] border-line-strong",
+                _ => "border border-line-strong",
             };
+            around = vec![class("relative w-full shrink-0"), px("height", high)];
+            // Only rectangles can be cut off. So something in the color of the background is on the
+            // corners, and the line above that.
+            clip = "absolute inset-0 flex-col overflow-clip bg-surface";
             let look = format!(
-                "relative w-full shrink-0 rounded-xl overflow-clip border border-line bg-surface \
-                 shadow-md {ring}"
+                "absolute border-[{COVER}px] border-surface rounded-[{}px] pointer-events-none",
+                ROUND + COVER
             );
-            around = vec![class(look), px("height", high)];
+            cover = vec![
+                class(look),
+                px("left", -COVER),
+                px("top", -COVER),
+                px("width", wide + 2.0 * COVER),
+                px("height", high + 2.0 * COVER),
+            ];
+            line = format!("absolute inset-0 rounded-[{ROUND}px] pointer-events-none {border}");
             if !self.is("shared") {
                 // It has the size that it always has, and is scaled around its middle.
                 let (width, height) = self.size;
@@ -577,27 +630,31 @@ impl View {
                     class("absolute flex-col"),
                     px("width", width),
                     px("height", height),
-                    px("left", (wide - width) / 2.0 - 1.0),
-                    px("top", (high - height) / 2.0 - 1.0),
+                    px("left", (wide - width) / 2.0),
+                    px("top", (high - height) / 2.0),
                     Prop::val("scale", format!("{:.4}", wide / width.max(1.0))),
                 ];
             }
         }
         em.upsert_with("view", &tab.part("root"), &root, |em| {
             em.upsert_with("view", &tab.part("around"), &around, |em| {
-                em.upsert_with("view", &tab.part("page"), &page, |em| {
-                    if !has_slots {
-                        return Ok(());
-                    }
-                    em.slot_push("_")?;
-                    em.pop()
+                em.upsert_with("view", &tab.part("clip"), &[class(clip)], |em| {
+                    em.upsert_with("view", &tab.part("page"), &page, |em| {
+                        if !has_slots {
+                            return Ok(());
+                        }
+                        em.slot_push("_")?;
+                        em.pop()
+                    })
                 })?;
+                em.upsert("view", &part("w"), &cover)?;
+                em.upsert("view", &part("l"), &[class(line)])?;
                 // What is in it can't be used while it is so small.
-                let cover = [
+                let front = [
                     hidden(!self.is_open, "absolute inset-0"),
                     Prop::val("events", "pointerdown,pointerenter,pointerleave"),
                 ];
-                em.upsert("view", &part("c"), &cover)
+                em.upsert("view", &part("c"), &front)
             })?;
             let look = "w-full h-5 shrink-0 flex-row items-center gap-1.5 px-1";
             em.upsert_with("view", &part("t"), &[hidden(!self.is_open, look)], |em| {
@@ -607,7 +664,14 @@ impl View {
                     text(em, &part("v"), tab.get("label"), look)
                 })?;
                 let can_close = !tab.is("fixed") && !tab.is("pinned");
-                self.draw_small(em, &format!("y-{}", tab.name), CLOSE, can_close, true)
+                let signs = (Sign::Cross, Sign::Dot);
+                self.draw_small(
+                    em,
+                    &format!("y-{}", tab.name),
+                    signs,
+                    false,
+                    (can_close, true),
+                )
             })
         })
     }
@@ -693,6 +757,7 @@ impl Tabs {
             hover: HashSet::new(),
             held: None,
             gap: None,
+            closing: None,
             menu: None,
             is_faint: false,
             is_pulsing: false,
@@ -737,8 +802,9 @@ impl Tabs {
         let at = view.tabs.iter().position(|t| t.id == id);
         let is_other = match at {
             Some(at) => {
-                let old = std::mem::replace(&mut view.tabs[at].props, props);
-                old.contains_key("pinned") != view.tabs[at].props.contains_key("pinned")
+                let was_pinned = view.tabs[at].is("pinned");
+                view.tabs[at].props = props;
+                was_pinned != view.tabs[at].is("pinned")
             }
             None => {
                 let first = view.tabs.is_empty();
@@ -779,11 +845,11 @@ impl Tabs {
         view.order.retain(|n| n != name);
         view.hover
             .retain(|h| h.split_once('-').map(|h| h.1) != Some(name));
-        let is_held = view.held.as_ref().is_some_and(|h| h.tab == name);
-        if is_held {
-            view.held = None;
-        }
+        let held = view.held.take_if(|h| h.tab == name);
         frame(out, |em| {
+            if held.is_some_and(|h| h.is_dragged && h.end.is_none()) {
+                em.destroy("drag", &view.part("drag"))?;
+            }
             em.destroy("view", &view.part(&format!("i-{name}")))?;
             view.pulse(em)?;
             view.redraw(em)
@@ -791,13 +857,28 @@ impl Tabs {
     }
 
     /// Several objects are about to go. Nothing has to be said about tabs whose view is one of them.
-    pub fn forget<'a>(&mut self, ids: impl Iterator<Item = &'a str>) {
+    pub fn forget<'a>(&mut self, out: Out, ids: impl Iterator<Item = &'a str>) -> io::Result<()> {
         for id in ids {
-            if self.views.remove(id).is_some() {
-                self.prefixes.remove(&expansion_prefix(id));
-                self.places.retain(|_, view| view != id);
-            }
+            let Some(view) = self.views.remove(id) else {
+                continue;
+            };
+            self.prefixes.remove(&view.prefix);
+            self.places.retain(|_, view| view != id);
+            // These aren't in it.
+            frame(out, |em| {
+                if view.menu.is_some() {
+                    em.destroy("popup", &view.part("menu"))?;
+                }
+                if view.held.as_ref().is_some_and(|h| h.is_dragged) {
+                    em.destroy("drag", &view.part("drag"))?;
+                }
+                if view.is_pulsing {
+                    em.destroy("timer", &view.part("pulse"))?;
+                }
+                Ok(())
+            })?;
         }
+        Ok(())
     }
 
     /// Returns whether it was one of ours.
@@ -821,6 +902,13 @@ impl Tabs {
             view.active.clone_from(&next.1);
             Some(next.0)
         });
+        // What had the focus in it is gone, too.
+        let view = self.views.get_mut(&place);
+        if let Some(view) = view
+            && let Some((_, seat)) = view.closing.take_if(|c| c.0 == name)
+        {
+            focus(out, &view.part("root"), &seat)?;
+        }
         self.leave(out, id)?;
         if let Some(next) = next {
             let seq = daemon.next_seq("select");
@@ -838,7 +926,7 @@ impl Tabs {
         })
     }
 
-    /// `.step tabs by=-1` and `.overview tabs`, such as from the menu of an app
+    /// `.step tabs by=-1`, `.step tabs to=t3` and `.overview tabs`, such as from the menu of an app
     pub fn message(
         &mut self,
         out: Out,
@@ -848,14 +936,17 @@ impl Tabs {
         props: &[Prop],
     ) -> io::Result<()> {
         let seat = seat_of(props);
-        match kind {
+        if let Some(name) = get(props, "to").filter(|_| kind == "step") {
+            return self.select(out, daemon, id, local(name), seat);
+        }
+        let act = match kind {
             "step" => {
                 let by = get(props, "by").and_then(number).unwrap_or(1.0);
-                self.act(out, daemon, id, Act::Step(by as i64), seat)
+                Act::Step(by.clamp(-1e6, 1e6) as i64)
             }
-            _ => self.act(out, daemon, id, Act::Overview, seat),
-        }
-        .map(|_| ())
+            _ => Act::Overview,
+        };
+        self.act(out, daemon, id, act, seat).map(|_| ())
     }
 
     fn act(
@@ -917,6 +1008,10 @@ impl Tabs {
             return Ok(());
         }
         name.clone_into(&mut view.active);
+        view.closing = None;
+        // The page that has the focus can't be seen any more, so keys shouldn't get there. The app
+        // hears of it afterwards, and can put the focus into the new one.
+        focus(out, &view.part("root"), &seat)?;
         frame(out, |em| {
             // What an app says itself, it has to change itself.
             if !view.props.contains_key("active") {
@@ -947,11 +1042,17 @@ impl Tabs {
         view.query.clear();
         view.hover.clear();
         view.held = None;
+        if !is_open {
+            focus(out, &view.part("root"), &seat)?;
+        }
         frame(out, |em| {
             if !is_open {
                 em.destroy("text-field", &view.part("find"))?;
             }
             view.redraw(em)?;
+            if is_open {
+                em.message("focus", &view.part("find"), seat.as_slice())?;
+            }
             let mut props: Vec<Prop> = is_open.then(|| Prop::flag("open")).into_iter().collect();
             props.extend(seat);
             em.event("overview", daemon.next_seq("overview"), id, &props)
@@ -1020,8 +1121,7 @@ impl Tabs {
         let tabs = view.list();
         let at = tabs.iter().position(|t| t.name == name).unwrap_or(0);
         let can_close = |t: &&&Tab| !t.is("fixed") && !t.is("pinned");
-        let others = tabs.iter().filter(|t| t.name != name);
-        let has_others = others.clone().any(|t| can_close(&t));
+        let has_others = tabs.iter().any(|t| t.name != name && can_close(&t));
         let has_after = tabs[at + 1..].iter().any(|t| can_close(&t));
         let is_pinned = tab.is("pinned");
         let after = match view.is_vertical() {
@@ -1094,11 +1194,14 @@ impl Tabs {
         what: &str,
         seat: Option<Prop>,
     ) -> io::Result<()> {
-        let Some(view) = self.views.get(id) else {
+        let Some(view) = self.views.get_mut(id) else {
             return Ok(());
         };
-        let tabs = view.list();
         let name = view.menu.clone().unwrap_or_default();
+        if what == "close" && view.active() == name {
+            view.closing = Some((name.clone(), seat.clone()));
+        }
+        let tabs = view.list();
         let Some(at) = tabs.iter().position(|t| t.name == name) else {
             return Ok(());
         };
@@ -1286,7 +1389,7 @@ impl Tabs {
         let Some(view) = self.views.get_mut(id) else {
             return Ok(false.into());
         };
-        let (what, name) = part.split_once('-').unwrap_or((part, ""));
+        let (what, name) = part.split_once('-').unwrap_or((part.as_str(), ""));
         match (kind, what) {
             ("fire", "pulse") => {
                 if !view.is_pulsing {
@@ -1325,7 +1428,7 @@ impl Tabs {
                 })?;
             }
             ("dragover" | "dragleave" | "drop", _) => {
-                return self.on_drag(out, daemon, kind, (id, part), props);
+                return self.on_drag(out, daemon, kind, (id.as_str(), part.as_str()), props);
             }
             ("dragend", "drag") => {
                 let held = view.held.take();
@@ -1335,21 +1438,19 @@ impl Tabs {
                     view.draw_bar(em)
                 })?;
                 // Released where nobody wants it. With the escape key, it wasn't released.
-                let held = held.filter(|h| h.is_released && !is_taken);
-                let tab = held.and_then(|h| view.tab(&h.tab)).map(|t| t.id.clone());
-                if let Some(tab) = tab {
-                    let mut place: Vec<Prop> = [("client-x", "x"), ("client-y", "y")]
-                        .into_iter()
-                        .filter_map(|(from, to)| Some(Prop::val(to, get(props, from)?.to_owned())))
-                        .collect();
-                    place.extend(seat);
+                let Some((held, (x, y))) = held.and_then(|h| h.end.map(|end| (h, end))) else {
+                    return Ok(true.into());
+                };
+                if let Some(tab) = view.tab(&held.tab).filter(|_| !is_taken) {
+                    let mut place = vec![px("x", x), px("y", y)];
+                    place.extend(held.seat);
                     let seq = daemon.next_seq("detach");
-                    frame(out, |em| em.event("detach", seq, &tab, &place))?;
+                    frame(out, |em| em.event("detach", seq, &tab.id, &place))?;
                 }
             }
             ("pointerdown", _) => {
                 let button = get(props, "button").unwrap_or("0").to_owned();
-                return self.on_press(out, daemon, (id, what, name), &button, props);
+                return self.on_press(out, daemon, (id.as_str(), what, name), &button, props);
             }
             ("pointermove", "i") => self.follow(out, id, props)?,
             ("pointerup" | "lostpointercapture", "i") => {
@@ -1358,7 +1459,10 @@ impl Tabs {
                 };
                 if held.is_dragged {
                     // The rest comes with the end of the drag.
-                    held.is_released |= kind == "pointerup";
+                    if kind == "pointerup" {
+                        let side = |name| get(props, name).and_then(number).unwrap_or(0.0);
+                        held.end = Some((side("client-x"), side("client-y")));
+                    }
                     return Ok(true.into());
                 }
                 let held = view.held.take().expect("it is held");
@@ -1422,7 +1526,10 @@ impl Tabs {
             // The middle button closes a tab, wherever it is pressed.
             ("i" | "x" | "s" | "c" | "y", "1") | ("x" | "y", "0") => {
                 let tabs: Vec<&Tab> = tab.into_iter().collect();
-                Self::close(out, daemon, &tabs, seat)?;
+                Self::close(out, daemon, &tabs, seat.clone())?;
+                if view.active() == name {
+                    view.closing = Some((name.to_owned(), seat));
+                }
             }
             ("i" | "x" | "s" | "c" | "y", "2") => self.open_menu(out, id, name, props, seat)?,
             ("s", "0") => {
@@ -1464,7 +1571,7 @@ impl Tabs {
                     by: 0.0,
                     is_moving: false,
                     is_dragged: false,
-                    is_released: false,
+                    end: None,
                 });
                 self.select(out, daemon, id, name, seat)?;
                 return Ok(Answer {
@@ -1529,7 +1636,7 @@ mod tests {
             by: 160.0,
             is_moving: true,
             is_dragged: false,
-            is_released: false,
+            end: None,
         };
         let shifts = |held: &Held| [0, 1, 2, 3].map(|at| held.shift(at));
         assert_eq!(held.to(), 3);

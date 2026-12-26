@@ -666,6 +666,9 @@ Expansion response (daemon → orchestrator, grammar-scoped body):
 sidebar or one page after the other, depending on how much space there is. Classes such as `md:flex-row`
 and `@md:flex-row` depend on that, too.
 
+The documents of a window are tabs of a `tab-view`, which can also be at the side, and has an overview of them. See
+[`services/controls/TABS.md`](services/controls/TABS.md).
+
 ### Lists
 
 `list-view` and `grid-view` of the controls daemon place items and handle selecting them. The

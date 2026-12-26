@@ -890,6 +890,8 @@ impl Lists {
             ("dblclick", Some(index)) => {
                 let mut open = vec![Prop::val("index", index.to_string())];
                 open.extend(seat);
+                let is_held = |p: &&Prop| matches!(p.key(), "mod-ctrl" | "mod-meta");
+                open.extend(props.iter().filter(is_held).cloned());
                 self.event(out, "open", &id, &open)?;
                 return Ok(true);
             }

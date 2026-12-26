@@ -11,7 +11,9 @@ mod expand;
 mod forms;
 mod list;
 mod select;
+mod signs;
 mod state;
+mod tabs;
 mod toolbar;
 
 use std::collections::HashMap;
@@ -25,7 +27,7 @@ use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
 use tracing::{debug, info};
 
-use crate::bars::Bars;
+use crate::bars::{Answer, Bars};
 use crate::expand::{
     expand_button, expand_checkbox, expand_scroll_view, expand_scrollbar, expand_slider,
     patch_button_state, patch_checkbox_state, patch_scroll_view_state, patch_scrollbar_state,
@@ -35,6 +37,7 @@ use crate::forms::Forms;
 use crate::list::Lists;
 use crate::select::Selects;
 use crate::state::{ControlKind, ControlState, Daemon, KindState, number};
+use crate::tabs::Tabs;
 
 /// Which sub-element of a scrollbar was targeted by an event.
 #[derive(Debug)]
@@ -51,6 +54,7 @@ struct StdinHandler {
     selects: Selects,
     forms: Forms,
     bars: Bars,
+    tabs: Tabs,
     stdout: Box<dyn Write>,
 }
 
@@ -71,6 +75,13 @@ impl Handler for StdinHandler {
             }
         };
 
+        let gone = commands.iter().filter_map(|c| match c {
+            Command::Destroy { id, .. } => Some(id.as_ref()),
+            _ => None,
+        });
+        if let Err(e) = self.tabs.forget(&mut self.stdout, gone) {
+            tracing::warn!("can't write: {e}");
+        }
         for cmd in commands {
             if let Err(e) = self.dispatch(cmd) {
                 tracing::warn!("dispatch error: {e}");
@@ -87,6 +98,7 @@ impl StdinHandler {
             selects: Selects::default(),
             forms: Forms::default(),
             bars: Bars::default(),
+            tabs: Tabs::default(),
             stdout: Box::new(stdout),
         }
     }
@@ -144,8 +156,23 @@ impl StdinHandler {
                 self.bars
                     .customize(&mut self.stdout, &mut self.daemon, &target, &props)?;
             }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if matches!(kind.as_str(), "step" | "overview") => {
+                self.tabs.message(
+                    &mut self.stdout,
+                    &mut self.daemon,
+                    kind.as_str(),
+                    &target,
+                    &props,
+                )?;
+            }
             Command::Destroy { id, .. } => {
-                if !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
+                if !self.tabs.destroy(&mut self.stdout, &mut self.daemon, &id)?
+                    && !self.bars.destroy(&mut self.stdout, &mut self.daemon, &id)?
                     && !self.selects.destroy(&mut self.stdout, &id)?
                     && !self.forms.destroy(&mut self.stdout, &id)?
                 {
@@ -183,6 +210,11 @@ impl StdinHandler {
         if prop_map.get("kind").is_some_and(|k| Forms::is_ours(k)) {
             return self
                 .forms
+                .expand(&mut self.stdout, seq, &source_qid, prop_map);
+        }
+        if prop_map.get("kind").is_some_and(|k| Tabs::is_ours(k)) {
+            return self
+                .tabs
                 .expand(&mut self.stdout, seq, &source_qid, prop_map);
         }
         if prop_map.get("kind").is_some_and(|k| Bars::is_ours(k)) {
@@ -271,6 +303,14 @@ impl StdinHandler {
     ) -> io::Result<()> {
         debug!("received event {}({seq}) target={id}", kind.as_str());
 
+        if let Some(owner) = self.tabs.owner_of(id) {
+            let name = kind.as_str();
+            let answer =
+                self.tabs
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            return self.answer(name, seq, answer);
+        }
+
         // Buttons in the expansion of a control of ours tell us that they are pressed.
         if let Some(owner) = self.forms.owner_of(id) {
             let name = kind.as_str();
@@ -293,12 +333,7 @@ impl StdinHandler {
             let answer =
                 self.bars
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
-            let handled = answer.handled.to_string();
-            return Emitter::new(&mut self.stdout).frame(|em| {
-                byo_write!(em, !ack {name} {seq} handled={handled}
-                    if answer.captures { capture="true" }
-                    if let Some(action) = answer.action { action={action} })
-            });
+            return self.answer(name, seq, answer);
         }
 
         // Timer fire events use a naming convention: {scrollbar_prefix}-fade
@@ -401,6 +436,15 @@ impl StdinHandler {
         }
 
         Ok(())
+    }
+
+    fn answer(&mut self, name: &str, seq: u64, answer: Answer) -> io::Result<()> {
+        let handled = answer.handled.to_string();
+        Emitter::new(&mut self.stdout).frame(|em| {
+            byo_write!(em, !ack {name} {seq} handled={handled}
+                if answer.captures { capture="true" }
+                if let Some(action) = answer.action { action={action} })
+        })
     }
 
     /// If a scroll-view is that of a list, it shows other items now.
@@ -1583,6 +1627,8 @@ fn main() {
                 #claim list-view, grid-view, list-item, select
                 #claim switch, radio-group, segmented, tabs, stepper, progress-bar, share-bar
                 #claim navigation-view, toolbar, toolbar-item, toolbar-space, toolbar-separator
+                #claim tab-view, tab
+                #handle tab-view?step, tab-view?overview
                 #handle toolbar?customize
                 #handle scroll-view?scroll-to, scroll-view?scroll-by
                 #handle list-view?select, list-view?reveal, list-view?focus
@@ -2219,5 +2265,133 @@ mod tests {
         let out = t.send("!click 0 controls_-bars_-done-root seat=c:s");
         assert!(out.contains("-app-window bars_-window"), "{out}");
         assert!(out.contains("-view bars_-in0-title-on"), "{out}");
+    }
+
+    const TABS: &str = "?expand 0 app:v kind=tab-view new overview detachable class=flex-1
+        ?expand 1 app:a kind=tab in=app:v label=Apples
+        ?expand 2 app:b kind=tab in=app:v label=Bananas
+        ?expand 3 app:c kind=tab in=app:v label=Cherries";
+
+    #[test]
+    fn tab_view() {
+        let mut t = Test::new();
+        let out = t.send(TABS);
+        assert!(
+            out.contains(".expand 0 {") && out.contains("::content"),
+            "{out}"
+        );
+        assert!(out.contains("+view app_-a-tv-root"), "{out}");
+        // Each page is there, but only one is shown.
+        let page = |out: &str, tab: &str| {
+            let at = out.rfind(&format!("+view app_-{tab}-tv-root")).unwrap();
+            !out[at..].lines().next().unwrap().contains("hidden")
+        };
+        assert!(page(&out, "a") && !page(&out, "b") && !page(&out, "c"));
+        let press = "button=0 client-x=10 client-y=10 width=100 height=28 seat=c:s";
+        let out = t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+        assert!(out.contains("!select 0 app:b seat=c:s"), "{out}");
+        assert!(page(&out, "b") && !page(&out, "a"), "{out}");
+        // Otherwise, nothing may have it, and keys would do nothing.
+        assert!(out.contains(".focus app_-v-tv-root seat=c:s"), "{out}");
+        assert!(out.contains("capture=true"), "{out}");
+        t.send("!pointerup 0 app_-v-tv-i-b");
+        let out = t.send("!pointerdown 1 app_-v-tv-x-c button=0 seat=c:s");
+        assert!(out.contains("!close 0 app:c seat=c:s"), "{out}");
+        let out = t.send("!keydown 0 app_-v-tv-root key=Tab code=Tab mod-ctrl seat=c:s");
+        assert!(out.contains("!select 1 app:c"), "{out}");
+        let out = t.send("!keydown 1 app_-v-tv-root key=x code=KeyX");
+        assert!(out.contains("handled=false"), "{out}");
+        let out = t.send(".step app:v by=1 .step app:v to=c");
+        assert!(out.contains("!select 2 app:a"), "{out}");
+        assert!(out.contains("!select 3 app:c"), "{out}");
+        // It was the last one, so the one before it is next.
+        let out = t.send("-tab app:c");
+        assert!(out.contains("!select 4 app:b"), "{out}");
+        assert!(out.contains("-view app_-v-tv-i-c"), "{out}");
+        assert!(!out.contains(".focus"), "nobody has asked for that: {out}");
+        t.send("!pointerdown 2 app_-v-tv-x-b button=0 seat=c:s");
+        let out = t.send("-tab app:b");
+        assert!(out.contains(".focus app_-v-tv-root seat=c:s"), "{out}");
+        assert!(out.contains("!select 5 app:a"), "{out}");
+        // If all of it goes, there is nothing to say.
+        t.send("?expand 9 app:b kind=tab in=app:v");
+        let out = t.send("-tab app:a -tab app:b -tab-view app:v");
+        assert!(!out.contains("!select") && !out.contains("@view"), "{out}");
+    }
+
+    #[test]
+    fn app_decides_about_tabs() {
+        let mut t = Test::new();
+        t.send(&TABS.replace("new overview", "active=c order='c b a'"));
+        let press = "button=0 client-x=10 client-y=10 width=96 height=28 seat=c:s";
+        let out = t.send(&format!("!pointerdown 0 app_-v-tv-i-a {press}"));
+        assert!(out.contains("!select 0 app:a"), "{out}");
+        assert!(!out.contains("+view"), "nothing changes yet: {out}");
+        // It moves from the end to the start.
+        let out = t.send("!pointermove 0 app_-v-tv-i-a client-x=-200 client-y=12");
+        assert!(out.contains("translate-x=-200.00"), "{out}");
+        assert!(out.contains("translate-x=100.00"), "{out}");
+        let out = t.send("!pointerup 0 app_-v-tv-i-a");
+        assert!(
+            out.contains("!move 0 app:a index=0 order=\"a c b\""),
+            "{out}"
+        );
+    }
+
+    #[test]
+    fn tabs_leave_the_window() {
+        let mut t = Test::new();
+        t.send(TABS);
+        t.send("?expand 4 app:w kind=tab-view detachable ?expand 5 app:d kind=tab in=app:w");
+        let press = "button=0 client-x=10 client-y=10 width=96 height=28 seat=c:s";
+        let out_of = |t: &mut Test| {
+            t.send(&format!("!pointerdown 0 app_-v-tv-i-b {press}"));
+            t.send("!pointermove 0 app_-v-tv-i-b client-x=20 client-y=90 seat=c:s")
+        };
+        let out = out_of(&mut t);
+        assert!(out.contains("+drag app_-v-tv-drag "), "{out}");
+        // Into another window
+        let over = "drag=controls:app_-v-tv-drag x=80 width=96 seat=c:s";
+        let out = t.send(&format!("!dragover 0 app_-w-tv-i-d {over}"));
+        assert!(out.contains("handled=true action=move"), "{out}");
+        let out = t.send(&format!("!drop 0 app_-w-tv-i-d {over}"));
+        assert!(out.contains("!attach 0 app:w tab=b index=1"), "{out}");
+        t.send("!pointerup 0 app_-v-tv-i-b !dragend 0 app_-v-tv-drag action=move");
+        // Nowhere
+        out_of(&mut t);
+        t.send("!pointerup 1 app_-v-tv-i-b client-x=500 client-y=400");
+        let out = t.send("!dragend 1 app_-v-tv-drag");
+        assert!(
+            out.contains("!detach 0 app:b x=500.00 y=400.00 seat=c:s"),
+            "{out}"
+        );
+        // Escape
+        out_of(&mut t);
+        let out = t.send("!dragend 2 app_-v-tv-drag");
+        assert!(!out.contains("!detach"), "{out}");
+    }
+
+    #[test]
+    fn tab_overview() {
+        let mut t = Test::new();
+        t.send(TABS);
+        let out = t.send(".overview app:v");
+        assert!(!out.contains("!overview"), "there is no space: {out}");
+        t.send("!resize 0 app_-v-tv-body width=800 height=400");
+        let out = t.send(".overview app:v seat=c:s");
+        assert!(out.contains("!overview 0 app:v open seat=c:s"), "{out}");
+        assert!(out.contains("+text-field app_-v-tv-find"), "{out}");
+        assert!(out.contains(".focus app_-v-tv-find seat=c:s"), "{out}");
+        assert!(out.contains("scale=0.4250"), "{out}");
+        let out = t.send("!input 0 app_-v-tv-find value=CHER");
+        let hidden = |tab: &str| {
+            let at = out.find(&format!("+view app_-{tab}-tv-root")).unwrap();
+            out[at..].lines().next().unwrap().contains("hidden")
+        };
+        assert!(hidden("a") && hidden("b") && !hidden("c"), "{out}");
+        let out = t.send("!change 0 app_-v-tv-find value=CHER entered seat=c:s");
+        assert!(out.contains("!select 0 app:c seat=c:s"), "{out}");
+        assert!(out.contains("-text-field app_-v-tv-find"), "{out}");
+        assert!(out.contains(".focus app_-v-tv-root seat=c:s"), "{out}");
     }
 }

@@ -1,0 +1,113 @@
+# Tabs of a window
+
+A `tab-view` has the documents of a window as tabs, as in a browser. For the pages of a form or of settings,
+there is `tabs`, see [CONTROLS.md](CONTROLS.md).
+
+```
++tab-view docs new overview detachable class="w-full flex-1 min-h-0" {
+  +tab t1 label="Shopping.md" icon="sf:doc.text fd:text-x-generic" { …what is in it… }
+  +tab t2 label="Letter.md" edited { … }
+}
+!select 0 t2 seat=compositor:seat
+!close 0 t1 seat=compositor:seat
+→ -tab t1
+!new 0 docs seat=compositor:seat
+→ @tab-view docs { +tab t3 label="Untitled" { … } } .step docs to=t3
+```
+
+The app says which tabs there are. All of them exist all the time, and only the active one is shown. The bar is
+hidden if there is only one tab.
+
+## The view
+
+| Prop | Meaning |
+|---|---|
+| `new` | A button for a new tab, which is also in the menu |
+| `overview` | A button that shows all tabs at once |
+| `orientation=vertical` | The tabs are in a sidebar, which is `sidebar-width` wide (200) |
+| `bar=always`, `bar=never` | There is a bar even for one tab, or none at all, such as in full screen |
+| `detachable` | Tabs can be dragged out of the window, and into others of the app that have this |
+| `pinnable` | The menu has “Pin tab” |
+| `active` | The ID of the tab that is shown |
+| `order` | The IDs of all tabs, such as `"t2 t1"` |
+| `shared` | All tabs show the same thing, see below |
+| `class` | Where it is. It needs a size of its own |
+
+If the app says `active` or `order`, only it can change them: it answers `!select` and `!move` with a patch.
+Otherwise the view remembers by itself, and tells the app all the same. New tabs are the last ones, and
+stay in the background until the app says otherwise, with `active`, or with `.step docs to=t3`.
+
+## Tabs
+
+| Prop | Meaning |
+|---|---|
+| `label` | The title. It is cut off if there is no space |
+| `icon` | The name of an [icon](../icons/ICONS.md) |
+| `image` | A picture instead, such as `"$img(3)"` |
+| `loading` | The icon fades in and out |
+| `sound=playing`, `sound=muted` | A loudspeaker that mutes it |
+| `edited` | A dot instead of the cross until the pointer is on it, as something isn't saved |
+| `pinned` | Only the icon, before all others. It can't be closed |
+| `fixed` | It can't be closed |
+
+## Events
+
+All have the `seat`.
+
+| Event | To | When |
+|---|---|---|
+| `!select` | tab | It should be shown, or already is, if the app doesn't say `active` |
+| `!close` | tab | It should be closed. The app removes it, or asks first |
+| `!move index= order=` | tab | It has another place. `order` has all of them |
+| `!pin pinned=`, `!mute muted=` | tab | The app sets `pinned` or `sound` |
+| `!detach x= y=` | tab | It was let go outside, or should go to a window of its own. From the menu, there is no place |
+| `!new` | view | The app adds a tab |
+| `!attach tab= index=` | view | A tab from another view of the same app was dropped here. The app moves it |
+| `!overview open` | view | All tabs are shown at once, or without `open`, not any more |
+
+If the active tab is removed, the one after it takes its place, or else the one before, and gets `!select`.
+
+## Shared content
+
+With `shared`, the slot `::content` is what is shown for all tabs, and the app changes it with `!select`. This is for
+apps that have only one view of what is in it, or where one for each tab would be too much. What is in a tab itself is
+then only its picture in the overview, such as an `image` or a `thumbnail`:
+
+```
++tab-view places shared overview {
+  +tab t1 label="Documents" { +icon t1-icon name="sf:folder fd:folder" size=64 }
+  +tab t2 label="Music" { … }
+  ::content { +file-browser files path=/home/ana/Documents }
+}
+```
+
+## The overview
+
+It has a small picture of each tab, and a field to search for titles. The pictures are the pages themselves, so they are
+always as they would be, and nothing has to be drawn for them. Enter shows the first that was found. Escape closes it.
+Its field has the focus as long as it is open.
+
+## Keys
+
+| Key | |
+|---|---|
+| ⌃⇥, ⇧⌃⇥, ⌃Page Down, ⌃Page Up, ⇧⌘], ⇧⌘[ | The next one, and the one before |
+| ⌘1 to ⌘8 | One of the first eight. Also with ⌃ |
+| ⌘9 | The last one |
+| ⇧⌘\ | The overview |
+
+When another tab is shown, or the overview is closed, the view itself takes the focus, so the keys go on working, and
+nothing is typed into a page that nobody sees. An app that wants it in the page, such as in its text, sends `.focus`
+when it gets `!select`, or `!overview` without `open`, and not before. `autofocus` isn't enough for that.
+
+The view gets those that nobody in it wants, so they only work if the focus is in it. An app that has it elsewhere, or
+wants them in its menus, sends these instead:
+
+```
+.step docs by=-1
+.overview docs
+```
+
+A new tab and closing one have no keys here, as those belong to the menus of the app, with ⌘T and ⌘W.
+
+The middle button closes a tab, and the right one opens a menu of it.
