@@ -436,6 +436,21 @@ fn programs_that_need_a_terminal() {
 }
 
 #[test]
+fn windows_that_do_not_say_whose_they_are() {
+    let mut t = Test::new();
+    let diary = "Exec=diary\nX-BYO-Protocol=true";
+    t.apps
+        .show([(object_id("org.a.Diary"), app("org.a.Diary", diary).unwrap())].into());
+    t.written.take();
+    t.send("?launch 0 org_a_Diary");
+    t.send(
+        "+process orchestrator:app-org_a_Diary pid=1 .start 0 process=orchestrator:app-org_a_Diary",
+    );
+    let out = t.send("+window-info w:0 window=app-org_a_Diary:w title=Diary order=0");
+    has(&out, "windows=app-org_a_Diary:w");
+}
+
+#[test]
 fn consoles() {
     let mut t = Test::new();
     let terminal = "Exec=term %F\nX-BYO-Protocol=true\nStartupWMClass=org.byo.Terminal";

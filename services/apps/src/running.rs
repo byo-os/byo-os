@@ -145,27 +145,33 @@ fn client(id: &str) -> &str {
 }
 
 impl Apps {
-    /// The app that a window or an `app` object belongs to
-    fn app_of(&self, object: &ObjectState) -> Option<String> {
+    /// The app that a window or an `app` object says it belongs to
+    fn said_app(&self, object: &ObjectState) -> Option<String> {
         let id = text(object, "app-id");
         let best = self.shown.iter().filter_map(|(object, shown)| {
             let rank = byo_kit::apps::rank(id, shown.app.window_id(), object)?;
             Some((rank, shown.app.is_hidden, object))
         });
-        let best = best.min().map(|(.., object)| object.clone());
-        // It may not say it, but we have started it.
+        best.min().map(|(.., object)| object.clone())
+    }
+
+    /// The app that we have started the client of a window or an `app` object for
+    fn started_app(&self, object: &ObjectState) -> Option<String> {
+        let of = match text(object, "window") {
+            "" => object.id.as_str(),
+            window => window,
+        };
+        let process = format!("orchestrator:{}", client(of));
+        let mut started = self.started.iter();
+        let started = started.find(|s| s.process == process)?;
+        Some(started.app.clone())
+    }
+
+    /// The app that a window or an `app` object belongs to, also if it doesn't say so
+    fn app_of(&self, object: &ObjectState) -> Option<String> {
         let placed = || self.placed.get(text(object, "window")).cloned();
-        best.or_else(placed).or_else(|| {
-            let of = match text(object, "window") {
-                "" => object.id.as_str(),
-                window => window,
-            };
-            let process = format!("orchestrator:{}", client(of));
-            let mut started = self.started.iter();
-            started
-                .find(|s| s.process == process)
-                .map(|s| s.app.clone())
-        })
+        let said = self.said_app(object);
+        said.or_else(placed).or_else(|| self.started_app(object))
     }
 
     /// The `window-info` objects of an app, the one in front last. Dialogs aren't windows.
@@ -528,11 +534,19 @@ impl Apps {
         let there: HashSet<&str> = infos.iter().map(|i| text(i, "window")).collect();
         let mut placed = self.placed.clone();
         placed.retain(|window, _| there.contains(window.as_str()));
-        for info in infos.iter().filter(|i| self.app_of(i).is_none()) {
+        for info in infos.iter().filter(|i| self.said_app(i).is_none()) {
+            let window = text(info, "window");
+            if placed.contains_key(window) {
+                continue;
+            }
+            if let Some(app) = self.started_app(info) {
+                placed.insert(window.to_owned(), app);
+                continue;
+            }
             let process = self.process_of(info);
             let mut started = self.started.iter();
             if let Some(started) = started.find(|s| process.as_ref() == Some(&s.process)) {
-                placed.insert(text(info, "window").to_owned(), started.app.clone());
+                placed.insert(window.to_owned(), started.app.clone());
             }
         }
         self.placed = placed;
