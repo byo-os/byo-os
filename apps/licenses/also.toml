@@ -190,6 +190,36 @@ summary = "Icons of apps, files and folders."
 needs = "assets/nudge/icons/version"
 texts = ["assets/nudge/LICENSE"]
 
+[[entry]]
+name = "Nudge games"
+group = "art"
+license = "MIT"
+in = ["byo-solitaire", "byo-minefield"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Cards, and the pieces of a minefield."
+needs = "assets/nudge/games/version"
+texts = ["assets/nudge/games/LICENSE"]
+
+[[entry]]
+name = "Nudge crayons"
+group = "art"
+license = "MIT"
+in = ["byo-pickers"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Crayons at all stages of wear."
+needs = "assets/nudge/crayons/version"
+texts = ["assets/nudge/crayons/LICENSE"]
+
+[[entry]]
+name = "Nudge icons for Wine"
+group = "art"
+license = "MIT"
+in = ["byo-toolkits"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "What programs for Windows show for folders, drives and so on."
+needs = "assets/nudge/wine-icons/version"
+texts = ["assets/nudge/wine-icons/LICENSE"]
+
 # Data
 
 [[entry]]

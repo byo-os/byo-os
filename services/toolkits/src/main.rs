@@ -4,7 +4,10 @@
 //! toolkits know.
 
 mod gtk;
+mod icons;
+mod pe;
 mod qt;
+mod resources;
 mod wine;
 
 use std::collections::BTreeMap;
@@ -169,6 +172,8 @@ struct Wine {
     tasks: Sender<wine::Task>,
     /// The setting with the folders, unless nobody has said yet what it is
     prefixes: Option<String>,
+    /// The setting for our icons, likewise
+    icons: Option<bool>,
     /// Where Xwayland is, and how many dots per inch it has
     x11: Option<(String, u32)>,
     asked: Option<wine::Task>,
@@ -179,13 +184,16 @@ impl Wine {
         Self {
             tasks,
             prefixes: None,
+            icons: None,
             x11: None,
             asked: None,
         }
     }
 
     fn update(&mut self, look: &Look) {
-        let (Some(prefixes), Some((display, dpi))) = (&self.prefixes, &self.x11) else {
+        let (Some(prefixes), Some(icons), Some((display, dpi))) =
+            (&self.prefixes, self.icons, &self.x11)
+        else {
             return;
         };
         let task = wine::Task {
@@ -193,6 +201,7 @@ impl Wine {
             display: display.clone(),
             dpi: *dpi,
             prefixes: wine::prefixes(prefixes),
+            icons,
         };
         if self.asked.as_ref() != Some(&task) {
             self.asked = Some(task.clone());
@@ -242,6 +251,12 @@ impl Toolkits {
                 val("default", "~/.wine"),
             ];
             em.upsert("setting", "prefixes", &prefixes)?;
+            let icons = [
+                val("domain", "wine"),
+                val("key", "icons"),
+                val("default", "true"),
+            ];
+            em.upsert("setting", "icons", &icons)?;
             let buttons = [
                 val("domain", "windows"),
                 val("key", "buttons"),
@@ -304,6 +319,8 @@ impl Toolkits {
                     let is_ours = kind.as_str() == "change";
                     if is_ours && id.ends_with(":buttons") {
                         self.is_left = get(&props, "value") != Some("right");
+                    } else if is_ours && id.ends_with("icons") {
+                        self.wine.icons = Some(get(&props, "value") != Some("false"));
                     } else if is_ours {
                         self.wine.prefixes = get(&props, "value").map(str::to_owned);
                     }
@@ -466,11 +483,19 @@ mod tests {
 
         let out = send("+x11-display w:x11 name=:1 dpi=192 !change 0 prefixes value=/none");
         assert!(out.contains("!ack change 0 handled=true"), "{out}");
+        assert!(
+            asked.try_recv().is_err(),
+            "nobody said whether it has icons"
+        );
+        send("!change 1 icons value=true type=bool");
         let task = asked.try_recv().unwrap();
         assert_eq!((task.display.as_str(), task.dpi), (":1", 192));
         assert!(task.look.is_light && task.prefixes.is_empty());
         send("+x11-display w:x11 name=:1 dpi=192");
         assert!(asked.try_recv().is_err(), "it was the same");
+        assert!(task.icons);
+        send("!change 2 icons value=false type=bool");
+        assert!(!asked.try_recv().unwrap().icons);
 
         let own = folder.join("config/gtk-4.0/gtk.css");
         assert!(std::fs::read_to_string(&own).unwrap().contains("@import"));

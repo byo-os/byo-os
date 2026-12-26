@@ -1,12 +1,13 @@
 #!/bin/sh
-# Get the Nudge emoji font, icon theme and symbols (90 MB). They aren't in this repository.
+# Get the Nudge emoji font, icon theme and symbols (90 MB), and pieces of games, crayons and icons
+# for Wine once there are any. They aren't in this repository.
 #
 #   assets/nudge/fetch.sh             the version that is known to work
 #   assets/nudge/fetch.sh <checkout>  what is in a checkout of coreh/emoji-font
 #   assets/nudge/fetch.sh --user      also use them in the desktop that this runs in
 #
-# Everything works without them: emoji are those of Noto then, and icons those of the themes
-# that are installed.
+# Everything works without them: emoji are those of Noto then, icons those of the themes that are
+# installed, and games and crayons have simpler drawings.
 set -eu
 
 dir=$(cd "$(dirname "$0")" && pwd)
@@ -18,6 +19,11 @@ later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
+# These aren't published yet. Those without a sum are left out.
+newest=https://raw.githubusercontent.com/coreh/emoji-font/main/dist
+games=
+crayons=
+wine=
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}
@@ -25,6 +31,12 @@ if [ "${1:-}" = --user ]; then
   ln -sfn "$dir/icons/Nudge" "$data/icons/Nudge"
   ln -sfn "$dir/symbols/Nudge" "$data/symbols/Nudge"
   ln -sf "$dir/NudgeEmoji.ttf" "$data/fonts/NudgeEmoji.ttf"
+  for name in games crayons wine-icons; do
+    if [ -d "$dir/$name" ]; then
+      mkdir -p "$data/byo-os"
+      ln -sfn "$dir/$name" "$data/byo-os/$name"
+    fi
+  done
   exit
 fi
 
@@ -40,12 +52,48 @@ unpack() {
   mv "$dir/$3.new" "$dir/$3"
 }
 
+# unpack_part <file> <version> <folder> <something that is in it>
+# The same for those where the folder that we want can be anywhere in the archive. It is the one
+# that has the file.
+unpack_part() {
+  new=$dir/$3.new
+  rm -rf "$new"
+  mkdir -p "$new"
+  tar -xJf "$1" -C "$new" --no-same-owner
+  found=$(find "$new" -path "*/$4" | head -n 1)
+  [ -n "$found" ]
+  found=${found%"/$4"}
+  # They can be next to it.
+  for file in "$found"/../LICENSE* "$found"/../OFL*; do
+    if [ "$found" != "$new" ] && [ -f "$file" ]; then cp "$file" "$found/"; fi
+  done
+  echo "$2" >"$found/version"
+  rm -rf "$dir/$3"
+  mv "$found" "$dir/$3"
+  rm -rf "$new"
+}
+# part_of <name of the archive>: the folder, and a file in it
+part_of() {
+  case $1 in
+    NudgeGames) echo games cards/384/spades-a.png ;;
+    NudgeCrayons) echo crayons 256/crayon-0.png ;;
+    # Only the icons by number. The rest is for those who build Wine.
+    NudgeWine) echo wine-icons shell32.dll/4.ico ;;
+  esac
+}
+
 if [ -n "${1:-}" ]; then
   cp "$1/dist/NudgeEmoji.ttf" "$1/LICENSE" "$1/OFL.txt" "$dir/"
   unpack "$1/dist/NudgeIcons.tar.xz" "$1" icons index.theme
   if [ -f "$1/dist/NudgeSymbols.tar.xz" ]; then
     unpack "$1/dist/NudgeSymbols.tar.xz" "$1" symbols names.json
   fi
+  for name in NudgeGames NudgeCrayons NudgeWine; do
+    if [ -f "$1/dist/$name.tar.xz" ]; then
+      # shellcheck disable=SC2046 # These are two words.
+      unpack_part "$1/dist/$name.tar.xz" "$1" $(part_of "$name")
+    fi
+  done
   exit
 fi
 
@@ -84,3 +132,13 @@ if [ "$(cat "$dir/symbols/version" 2>/dev/null)" != "$symbols" ]; then
   get "$symbols" NudgeSymbols.tar.xz "$later"
   unpack "$part/NudgeSymbols.tar.xz" "$symbols" symbols names.json
 fi
+for file in "$games NudgeGames" "$crayons NudgeCrayons" "$wine NudgeWine"; do
+  hash=${file% *}
+  name=${file#* }
+  # shellcheck disable=SC2046 # The folder, and a file in it
+  set -- $(part_of "$name")
+  if [ -n "$hash" ] && [ "$(cat "$dir/$1/version" 2>/dev/null)" != "$hash" ]; then
+    get "$hash" "$name.tar.xz" "$newest"
+    unpack_part "$part/$name.tar.xz" "$hash" "$@"
+  fi
+done

@@ -84,6 +84,36 @@ What Wine 9, which this was tried with, can't do:
 
 `system/boot/install.sh` builds `apply.exe` if there is MinGW (`gcc-mingw-w64-x86-64`).
 
+### Icons in Wine
+
+If the icons of Nudge for Wine are installed (`byo-os/wine-icons` in a folder for data, from
+[`fetch.sh`](../../assets/nudge/fetch.sh)), folders, drives, the desktop, file dialogs, the control panel and so on have those.
+To keep the ones of Wine, or to get them back:
+
+```sh
+byo-settings write wine icons -bool false
+```
+
+A prefix has a copy of each program and library of Wine. Wine runs its own ones, in `/usr/lib/wine` or so, and
+the copies are for those who read them as files. That is also how the shell gets icons, such as `shell32.dll,-4` for a
+folder. So [`icons.rs`](src/icons.rs) changes the copies in the prefixes that the theme is for:
+
+- [`pe.rs`](src/pe.rs) adds a section with other icons and a copy of the old header at the end, and changes nothing else but the
+  header. Without the section, the file is again exactly what it was. That happens if the setting is switched
+  off, or a prefix isn't in `prefixes` anymore.
+- It is only done while nothing runs in the prefix, which the lock of `wineserver` says. Otherwise it is tried
+  again every 10 seconds. Wine in a sandbox of its own, such as Flatpak, has the lock where we can't see it.
+- When Wine is updated, it writes new copies. They get our icons when the desktop starts, or its look changes. The version
+  is in the section, so files that have the right one stay as they are.
+- Libraries of Windows that someone has installed stay as they are, and so do links to files of Wine, as Proton makes them.
+- `imageres.dll`, `moricons.dll` and `pifmgr.dll`, which Wine doesn't have, are added. They have nothing but icons.
+
+What Wine takes from its own files in memory stays: the icons in message boxes and task dialogs, and those of printing
+(`user32.dll`, `comctl32.dll` and `comdlg32.dll`), the page for files of an unknown type, and those in the title bars of Wine's own programs.
+The key `Shell Icons` in the registry doesn't help, as Wine only uses it for the arrows of shortcuts and the like. Libraries
+that are loaded from the prefix instead would no longer fit after the next update of Wine, and nothing would start. For these, Wine itself has to
+be built with the icons, which `apply.py` in the same archive is for.
+
 ## What it says to others
 
 ```

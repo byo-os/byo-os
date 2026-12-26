@@ -3,40 +3,26 @@
 //! what they are for. The bitmaps get our colors, and those of the most common controls are drawn
 //! like our own, in all the sizes there are for screens with a high DPI.
 
+use std::borrow::Cow;
 use std::collections::{BTreeMap, HashMap, hash_map::DefaultHasher};
 use std::hash::{Hash, Hasher};
 use std::io;
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
-use std::sync::mpsc::{Sender, channel};
+use std::sync::mpsc::{RecvTimeoutError, Sender, channel};
 use std::time::Duration;
 
-use crate::{Look, parse};
+use crate::resources::{self, Data, Key, Name, put, u16_at, u32_at};
+use crate::{Look, icons, parse};
 
 const RT_BITMAP: u32 = 2;
 
+/// How long to wait before looking whether Wine still runs
+const RETRY: Duration = Duration::from_secs(10);
+
 type Rgba = [f64; 4];
 
-#[derive(Debug, Clone, PartialEq, Eq, PartialOrd, Ord)]
-enum Name {
-    /// These have to come first, in the order of the alphabet.
-    Text(Vec<u16>),
-    Number(u32),
-}
-
-type Resources = BTreeMap<(Name, Name, u32), Vec<u8>>;
-
-fn u16_at(data: &[u8], at: usize) -> Option<u16> {
-    Some(u16::from_le_bytes(data.get(at..at + 2)?.try_into().ok()?))
-}
-
-fn u32_at(data: &[u8], at: usize) -> Option<u32> {
-    Some(u32::from_le_bytes(data.get(at..at + 4)?.try_into().ok()?))
-}
-
-fn put(data: &mut [u8], at: usize, value: u32) {
-    data[at..at + 4].copy_from_slice(&value.to_le_bytes());
-}
+type Resources = BTreeMap<Key, Vec<u8>>;
 
 /// Where in a file for Windows its only section is, and how that is described
 struct Layout {
@@ -71,106 +57,21 @@ fn layout(file: &[u8]) -> Option<Layout> {
 fn read(file: &[u8]) -> Option<Resources> {
     let at = layout(file)?;
     let data = file.get(at.start..)?;
-    // The name, and where it is
-    let entries = |folder: u32| -> Option<Vec<(Name, u32)>> {
-        let folder = (folder & 0x7fff_ffff) as usize;
-        let count = u16_at(data, folder + 12)? + u16_at(data, folder + 14)?;
-        let entry = |i: usize| {
-            let name = u32_at(data, folder + 16 + 8 * i)?;
-            let name = match name & 0x8000_0000 {
-                0 => Name::Number(name),
-                _ => {
-                    let at = (name & 0x7fff_ffff) as usize;
-                    let length = usize::from(u16_at(data, at)?);
-                    let text = (0..length).map(|i| u16_at(data, at + 2 + 2 * i));
-                    Name::Text(text.collect::<Option<_>>()?)
-                }
-            };
-            Some((name, u32_at(data, folder + 20 + 8 * i)?))
-        };
-        (0..usize::from(count)).map(entry).collect()
+    let all = resources::read(data)?.into_iter();
+    let content = |(key, (address, size)): (Key, (u32, u32))| {
+        let start = address.checked_sub(at.address)? as usize;
+        Some((key, data.get(start..start + size as usize)?.to_vec()))
     };
-    let mut all = Resources::new();
-    for (kind, names) in entries(0)? {
-        for (name, languages) in entries(names)? {
-            for (language, leaf) in entries(languages)? {
-                let Name::Number(language) = language else {
-                    return None;
-                };
-                let start = u32_at(data, leaf as usize)?.checked_sub(at.address)? as usize;
-                let size = u32_at(data, leaf as usize + 4)? as usize;
-                let content = data.get(start..start + size)?.to_vec();
-                all.insert((kind.clone(), name.clone(), language), content);
-            }
-        }
-    }
-    Some(all)
+    all.map(content).collect()
 }
 
 /// The same file with other resources
 fn write(file: &[u8], all: &Resources) -> Option<Vec<u8>> {
     let at = layout(file)?;
-    type Languages<'a> = Vec<(u32, &'a Vec<u8>)>;
-    let mut tree: BTreeMap<&Name, BTreeMap<&Name, Languages>> = BTreeMap::new();
-    for ((kind, name, language), content) in all {
-        let names = tree.entry(kind).or_default();
-        names.entry(name).or_default().push((*language, content));
-    }
-    let folder = |entries: usize| 16 + 8 * entries;
-    let names = tree.values().map(|names| folder(names.len()));
-    let languages = tree
-        .values()
-        .flat_map(|n| n.values().map(|l| folder(l.len())));
-    let folders = folder(tree.len()) + names.sum::<usize>() + languages.sum::<usize>();
-    let mut out = vec![0; folders + 16 * all.len()];
-    let (mut next, mut next_leaf) = (folder(tree.len()), folders);
-
-    let head = |out: &mut Vec<u8>, at: usize, texts: usize, count: usize| {
-        put(out, at + 12, (texts | (count - texts) << 16) as u32);
-    };
-    let entry = |out: &mut Vec<u8>, at: usize, name: &Name, to: usize, is_folder: bool| {
-        let id = match name {
-            Name::Number(number) => *number,
-            Name::Text(text) => {
-                let at = out.len() as u32;
-                out.extend((text.len() as u16).to_le_bytes());
-                out.extend(text.iter().flat_map(|c| c.to_le_bytes()));
-                at | 0x8000_0000
-            }
-        };
-        put(out, at, id);
-        put(out, at + 4, to as u32 | u32::from(is_folder) << 31);
-    };
-    let texts = |names: &mut dyn Iterator<Item = &&Name>| {
-        names.filter(|n| matches!(n, Name::Text(_))).count()
-    };
-    let mut leaves = Vec::new();
-    head(&mut out, 0, texts(&mut tree.keys()), tree.len());
-    for (i, (kind, names)) in tree.iter().enumerate() {
-        let here = next;
-        next += folder(names.len());
-        entry(&mut out, folder(i), kind, here, true);
-        head(&mut out, here, texts(&mut names.keys()), names.len());
-        for (i, (name, languages)) in names.iter().enumerate() {
-            let place = next;
-            next += folder(languages.len());
-            entry(&mut out, here + folder(i), name, place, true);
-            head(&mut out, place, 0, languages.len());
-            for (i, (language, content)) in languages.iter().enumerate() {
-                let language = Name::Number(*language);
-                entry(&mut out, place + folder(i), &language, next_leaf, false);
-                leaves.push((next_leaf, *content));
-                next_leaf += 16;
-            }
-        }
-    }
-    for (leaf, content) in leaves {
-        out.resize(out.len().next_multiple_of(8), 0);
-        let place = at.address + out.len() as u32;
-        put(&mut out, leaf, place);
-        put(&mut out, leaf + 4, content.len() as u32);
-        out.extend(content);
-    }
+    let all = all
+        .iter()
+        .map(|(key, content)| (key.clone(), Data::New(Cow::Borrowed(&content[..]))));
+    let mut out = resources::write(&all.collect(), at.address);
 
     let size = out.len() as u32;
     let align = |at: usize| u32_at(file, at).filter(|a| a.is_power_of_two());
@@ -929,22 +830,84 @@ pub struct Task {
     pub display: String,
     pub dpi: u32,
     pub prefixes: Vec<PathBuf>,
+    /// Programs should show our icons.
+    pub icons: bool,
+}
+
+/// The prefixes whose icons have to be changed, and whether that is to ours
+type Waiting = Vec<(PathBuf, bool)>;
+
+/// What there is to do for the icons, if there was another task before
+fn next_icons(task: &Task, last: Option<&Task>, waiting: &[(PathBuf, bool)]) -> Waiting {
+    let before = last.filter(|t| t.icons).map(|t| &t.prefixes[..]);
+    let before = before.unwrap_or_default().iter();
+    // Those that aren't in the setting anymore get their own back.
+    let mut dropped: Vec<_> = before
+        .chain(waiting.iter().map(|(prefix, _)| prefix))
+        .filter(|p| !task.prefixes.contains(p))
+        .collect();
+    dropped.sort();
+    dropped.dedup();
+    let all = task.prefixes.iter().map(|p| (p.clone(), task.icons));
+    all.chain(dropped.into_iter().map(|p| (p.clone(), false)))
+        .collect()
+}
+
+/// Change the icons where Wine doesn't run. The others stay.
+fn change_icons(waiting: &mut Waiting) {
+    let mut found = None;
+    waiting.retain(|(prefix, is_ours)| {
+        if icons::is_busy(prefix) {
+            return true;
+        }
+        let set = match *is_ours {
+            true => match found.get_or_insert_with(icons::Set::find) {
+                Some(set) => Some(&*set),
+                // Nobody has installed any.
+                None => return false,
+            },
+            false => None,
+        };
+        match icons::apply(prefix, set) {
+            Ok(is_done) => !is_done,
+            Err(e) => {
+                tracing::warn!("some icons in {} are as before: {e}", prefix.display());
+                false
+            }
+        }
+    });
 }
 
 /// A thread for it, as Wine takes a while. If there is more than one task, only the last counts.
 pub fn start() -> Sender<Task> {
     let (tasks, next) = channel::<Task>();
     std::thread::spawn(move || {
-        while let Ok(mut task) = next.recv() {
-            // The colors, and the settings, often arrive one after the other.
-            while let Ok(newer) = next.recv_timeout(Duration::from_millis(500)) {
-                task = newer;
-            }
-            for prefix in &task.prefixes {
-                if let Err(e) = apply(&task, prefix) {
-                    tracing::warn!("Wine in {} looks as before: {e}", prefix.display());
+        let mut last: Option<Task> = None;
+        let mut waiting = Waiting::new();
+        loop {
+            let wait = if waiting.is_empty() {
+                Duration::MAX
+            } else {
+                RETRY
+            };
+            match next.recv_timeout(wait) {
+                Ok(mut task) => {
+                    // The colors, and the settings, often arrive one after the other.
+                    while let Ok(newer) = next.recv_timeout(Duration::from_millis(500)) {
+                        task = newer;
+                    }
+                    for prefix in &task.prefixes {
+                        if let Err(e) = apply(&task, prefix) {
+                            tracing::warn!("Wine in {} looks as before: {e}", prefix.display());
+                        }
+                    }
+                    waiting = next_icons(&task, last.as_ref(), &waiting);
+                    last = Some(task);
                 }
+                Err(RecvTimeoutError::Timeout) => {}
+                Err(RecvTimeoutError::Disconnected) => return,
             }
+            change_icons(&mut waiting);
         }
     });
     tasks
@@ -991,6 +954,29 @@ mod tests {
         );
         assert!(new.contains("TextColor = 244 244 245"), "{new}");
         assert_eq!(counts(old)["BUTTON"], 6);
+    }
+
+    #[test]
+    fn icons_of_prefixes() {
+        let task = |prefixes: &[&str], icons| Task {
+            look: Look::default(),
+            display: ":0".into(),
+            dpi: 96,
+            prefixes: prefixes.iter().map(PathBuf::from).collect(),
+            icons,
+        };
+        let is = |path: &str, is_ours| (PathBuf::from(path), is_ours);
+        let first = task(&["/a", "/b"], true);
+        let waiting = next_icons(&first, None, &[]);
+        assert_eq!(waiting, [is("/a", true), is("/b", true)]);
+        // The first one is done, and the other isn't in the setting anymore.
+        let second = task(&["/a"], true);
+        let waiting = next_icons(&second, Some(&first), &[is("/b", true)]);
+        assert_eq!(waiting, [is("/a", true), is("/b", false)]);
+        let off = task(&["/a"], false);
+        let waiting = next_icons(&off, Some(&second), &waiting);
+        assert_eq!(waiting, [is("/a", false), is("/b", false)]);
+        assert!(next_icons(&task(&[], false), Some(&off), &[]).is_empty());
     }
 
     /// Only where Wine is installed
