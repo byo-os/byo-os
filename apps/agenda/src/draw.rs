@@ -754,7 +754,7 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
             &format!("name-{i}"),
             "flex-1 min-w-0 h-full flex flex-row items-center justify-center gap-1.5",
             |page| {
-                let (number, class) = look(day);
+                let (number, _) = look(day);
                 let name = if days == 1 { "%A" } else { "%a" };
                 let name = day.strftime(name).to_string();
                 let class = "text-xs text-fg-muted";
@@ -771,7 +771,7 @@ fn day_names(from: Date, days: i32, page: &mut Page, look: impl Fn(Date) -> (Str
                     });
                 }
                 if !number.is_empty() {
-                    let (back, text) = class.split_once('|').unwrap_or(("", &class));
+                    let (back, text) = class.split_once('|').unwrap_or(("", class));
                     let class = format!(
                         "h-6 min-w-6 px-1 rounded-full flex items-center justify-center {back}"
                     );
