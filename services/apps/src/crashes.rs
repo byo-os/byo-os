@@ -62,8 +62,7 @@ impl Apps {
                     && !self.is_leaving(&s.app)
             });
             let app = started.map(|s: &Started| s.app.clone()).unwrap_or_default();
-            let reason = text(crash, "reason").replacen(": ", " ", 1);
-            new.push(((*id).to_owned(), app, reason, has_shown, told.is_some()));
+            new.push(((*id).to_owned(), app, has_shown, told.is_some()));
         }
         let gone = self
             .notices
@@ -74,19 +73,20 @@ impl Apps {
             self.close_notice(&id);
             self.notices.remove(&id);
         }
-        for (id, app, reason, has_shown, is_shown) in new {
+        for (id, app, has_shown, is_shown) in new {
             if is_shown {
                 // One about each app is enough.
                 let old = self.notices.iter().filter(|(_, n)| n.app == app);
                 let old: Vec<String> = old.map(|(id, _)| id.clone()).collect();
                 old.iter().for_each(|id| self.close_notice(id));
-                self.show_notice(&id, &app, &reason, has_shown);
+                self.show_notice(&id, &app, has_shown);
             }
             self.notices.insert(id, Notice { app, is_shown });
         }
     }
 
-    fn show_notice(&self, id: &str, app: &str, reason: &str, has_shown: bool) {
+    /// How it ended is only in the details, as that means nothing to most people.
+    fn show_notice(&self, id: &str, app: &str, has_shown: bool) {
         let shown = &self.shown[app];
         let name = &shown.app.name;
         let (summary, again) = match has_shown {
@@ -97,7 +97,6 @@ impl Apps {
             val("app", name.as_str()),
             val("app-id", shown.app.window_id()),
             val("summary", summary),
-            val("body", format!("It ended with {reason}.")),
             val("timeout", "0"),
             flag("default"),
         ];

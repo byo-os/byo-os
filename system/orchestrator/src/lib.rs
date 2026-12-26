@@ -16,4 +16,6 @@ pub mod session;
 pub mod state;
 pub mod supervisor;
 pub mod timer;
+#[cfg(unix)]
+mod trace;
 pub mod view;

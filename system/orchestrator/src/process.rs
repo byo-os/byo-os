@@ -39,18 +39,25 @@ pub struct Exit {
     pub reason: String,
     pub code: Option<i32>,
     pub signal: Option<i32>,
+    /// The system has kept what it had in memory, or given it to someone.
+    pub has_core: bool,
 }
 
 impl Exit {
     fn new(process: ProcessId, status: std::io::Result<ExitStatus>) -> Self {
         #[cfg(unix)]
         let signal = |s: &ExitStatus| std::os::unix::process::ExitStatusExt::signal(s);
+        #[cfg(unix)]
+        let has_core = |s: &ExitStatus| std::os::unix::process::ExitStatusExt::core_dumped(s);
         #[cfg(not(unix))]
         let signal = |_: &ExitStatus| None;
+        #[cfg(not(unix))]
+        let has_core = |_: &ExitStatus| false;
         Self {
             process,
             code: status.as_ref().ok().and_then(ExitStatus::code),
             signal: status.as_ref().ok().and_then(signal),
+            has_core: status.as_ref().is_ok_and(has_core),
             success: status.as_ref().is_ok_and(|s| s.success()),
             reason: status.map_or_else(|e| e.to_string(), |s| s.to_string()),
         }

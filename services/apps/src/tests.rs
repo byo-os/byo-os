@@ -485,7 +485,7 @@ fn crashes() {
     );
     has(&out, "+notification crash1 app=Wine");
     has(&out, "“Wine” quit unexpectedly");
-    has(&out, "It ended with signal 11 (SIGSEGV).");
+    has_no(&out, "SIGSEGV");
     let out = t.send("!activate 0 crash1-details");
     has(
         &out,

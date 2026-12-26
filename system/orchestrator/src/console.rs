@@ -33,8 +33,16 @@ const SIZE: Size = Size {
 /// The side of the program
 pub type Terminal = OwnedFd;
 
-/// What someone wrote, or nothing at the end
-pub type Written = (ProcessId, Vec<u8>);
+/// What there is to say about a console
+#[derive(Debug)]
+pub enum News {
+    Written(Vec<u8>),
+    /// Where it crashed was written, if anyone knows that.
+    Traced,
+}
+
+/// Which process it is about, and what there is to say
+pub type Told = (ProcessId, News);
 
 pub struct Console {
     file: File,
@@ -50,6 +58,8 @@ pub struct Console {
     waiting: Vec<(u64, u64)>,
     /// How it ended
     ended: Option<String>,
+    /// There may still come where it crashed.
+    is_tracing: bool,
 }
 
 impl Console {
@@ -65,12 +75,13 @@ impl Console {
             start: 0,
             waiting: Vec::new(),
             ended: None,
+            is_tracing: false,
         };
         Ok((console, theirs))
     }
 
     /// Begin to read once the program runs.
-    pub fn run(&mut self, id: ProcessId, group: Option<u32>, tell: Sender<Written>) {
+    pub fn run(&mut self, id: ProcessId, group: Option<u32>, tell: Sender<Told>) {
         self.group = group;
         let mut file = match self.file.try_clone() {
             Ok(file) => file,
@@ -85,13 +96,22 @@ impl Console {
             while let Ok(count @ 1..) = file.read(&mut buffer) {
                 let data = &buffer[..count];
                 let _ = io::stderr().write_all(&plain.filter(data));
-                is_wanted = is_wanted && tell.blocking_send((id, data.to_vec())).is_ok();
+                is_wanted = is_wanted
+                    && tell
+                        .blocking_send((id, News::Written(data.to_vec())))
+                        .is_ok();
             }
-            let _ = tell.blocking_send((id, Vec::new()));
         });
     }
 
-    pub fn add(&mut self, data: &[u8]) {
+    pub fn add(&mut self, news: News) {
+        let data = match news {
+            News::Written(data) => data,
+            News::Traced => {
+                self.is_tracing = false;
+                return;
+            }
+        };
         self.past.extend(data);
         let more = self.past.len().saturating_sub(PAST);
         self.past.drain(..more);
@@ -100,6 +120,31 @@ impl Console {
 
     pub fn end(&mut self, how: String) {
         self.ended = Some(how);
+    }
+
+    /// Add where it crashed, before saying how it ended.
+    pub fn trace(&mut self, id: ProcessId, tell: Sender<Told>) {
+        let Some(pid) = self.group else {
+            return;
+        };
+        self.is_tracing = true;
+        std::thread::spawn(move || {
+            let write = |text: String| {
+                let data = text.replace('\n', "\r\n").into_bytes();
+                tell.blocking_send((id, News::Written(data)))
+                    .unwrap_or_default();
+            };
+            let wait = || write("\n[Finding out where it crashed…]\n".into());
+            if let Some(stack) = crate::trace::of_process(pid, wait) {
+                // The names in it are those that the program has.
+                let stack = Plain::default().filter(stack.as_bytes());
+                let stack = String::from_utf8_lossy(&stack).into_owned();
+                write(format!(
+                    "\nWhere it crashed:\n{stack}\n\nThere is more with: coredumpctl info {pid}\n"
+                ));
+            }
+            tell.blocking_send((id, News::Traced)).unwrap_or_default();
+        });
     }
 
     pub fn wait(&mut self, seq: u64, from: u64) {
@@ -123,7 +168,7 @@ impl Console {
                 let next = self.start + (at + data.len()) as u64;
                 props.push(Prop::val("data", BASE64.encode(data)));
                 props.push(Prop::val("next", next.to_string()));
-            } else if let Some(how) = &self.ended {
+            } else if let Some(how) = self.ended.as_ref().filter(|_| !self.is_tracing) {
                 props.push(Prop::val("ended", how.clone()));
             } else {
                 return true;
@@ -242,18 +287,21 @@ mod tests {
         let (mut console, _theirs) = Console::open(false).unwrap();
         console.wait(0, 0);
         assert!(console.answers().is_empty());
-        console.add(b"ab\n");
+        console.add(News::Written(b"ab\n".to_vec()));
         let (seq, props) = console.answers().remove(0);
         assert_eq!((seq, text(&props, "next").as_str()), (0, "3"));
         assert_eq!(BASE64.decode(text(&props, "data")).unwrap(), b"ab\n");
         console.wait(1, 3);
         assert!(console.answers().is_empty());
+        console.is_tracing = true;
         console.end("done".into());
+        assert!(console.answers().is_empty());
+        console.add(News::Traced);
         assert_eq!(text(&console.answers()[0].1, "ended"), "done");
 
         // Only the last lines are kept, and it says where it goes on.
         let line = [&[b'x'; 99][..], b"\n"].concat();
-        console.add(&line.repeat(4000));
+        console.add(News::Written(line.repeat(4000)));
         console.wait(2, 1);
         let props = console.answers().remove(0).1;
         let data = BASE64.decode(text(&props, "data")).unwrap();

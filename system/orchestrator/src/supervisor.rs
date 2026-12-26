@@ -21,7 +21,7 @@ use byo::protocol::{Command, Prop};
 use crate::attach::Door;
 use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_unbounded_channel};
 use crate::config::ProcessConfig;
-use crate::console::{Console, Written};
+use crate::console::{Console, Told};
 use crate::firewall::{Access, Action, Firewall, Profiles};
 #[cfg(unix)]
 use crate::process::attach_process;
@@ -157,7 +157,7 @@ pub struct Supervisor {
     inbox_tx: TrackedUnboundedSender<WriteMsg>,
     environment: Environment,
     /// What programs write to their consoles
-    written: (Sender<Written>, Receiver<Written>),
+    written: (Sender<Told>, Receiver<Told>),
     /// Those of programs that have ended, the last one at the end
     old_consoles: VecDeque<(ProcessId, String, Console)>,
     #[cfg(unix)]
@@ -374,7 +374,7 @@ impl Supervisor {
         }
     }
 
-    fn add_output(&mut self, (process, data): Written, router: &mut Router) {
+    fn add_output(&mut self, (process, news): Told, router: &mut Router) {
         let mut running = self.services.iter_mut();
         let running = running.find_map(|s| match s.state {
             State::Running { id, .. } | State::Leaving { id, .. } if id == process => {
@@ -385,7 +385,7 @@ impl Supervisor {
         let mut old = self.old_consoles.iter_mut();
         let old = || old.find(|(id, ..)| *id == process).map(|(.., c)| c);
         if let Some(console) = running.or_else(old) {
-            console.add(&data);
+            console.add(news);
             let answers = console.answers();
             self.answer_all("output", answers, router);
         }
@@ -593,10 +593,15 @@ impl Supervisor {
 
     fn end_console(&mut self, exit: &Exit, router: &mut Router) {
         let service = self.services.iter_mut().find_map(|s| match s.state {
-            State::Running { id, is_ending, .. } if id == exit.process => Some((s, is_ending)),
+            State::Running {
+                id,
+                is_ending,
+                system_id,
+                ..
+            } if id == exit.process => Some((s, is_ending, system_id)),
             _ => None,
         });
-        let Some((service, is_ending)) = service else {
+        let Some((service, is_ending, system_id)) = service else {
             return;
         };
         let Some(mut console) = service.console.take() else {
@@ -604,10 +609,10 @@ impl Supervisor {
         };
         let name = service.config.name.clone();
         // What it wrote last may still be on its way.
-        while let Ok((id, data)) = self.written.1.try_recv() {
+        while let Ok((id, news)) = self.written.1.try_recv() {
             match id == exit.process {
-                true => console.add(&data),
-                false => self.add_output((id, data), router),
+                true => console.add(news),
+                false => self.add_output((id, news), router),
             }
         }
         let is_done = exit.success || is_ending;
@@ -615,6 +620,9 @@ impl Supervisor {
             true => "done".to_owned(),
             false => exit.reason.clone(),
         });
+        if exit.has_core && !is_done {
+            console.trace(exit.process, self.written.0.clone());
+        }
         let answers = console.answers();
         self.answer_all("output", answers, router);
         if !is_done {
@@ -626,6 +634,7 @@ impl Supervisor {
                 |name: &'static str, n: Option<i32>| n.map(|n| Prop::val(name, n.to_string()));
             props.extend(number("signal", exit.signal));
             props.extend(number("code", exit.code));
+            props.extend(system_id.map(|p| Prop::val("pid", p.to_string())));
             let id = crash_id(exit.process);
             self.announce(router, byo_vec! { +crash {id.as_str()} {..props} });
         }

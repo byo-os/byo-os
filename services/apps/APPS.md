@@ -111,9 +111,10 @@ crashed. How it works is in [`SESSION.md`](../../system/orchestrator/SESSION.md#
 ### Crashes
 
 If an app crashes, a notification says so, with "Reopen", and "Show Details" for its console, which
-has what it wrote last and how it ended. If it had nothing to show yet, it says that the app could
-not be opened. Many programs have an exit status other than 0 without meaning anything by it, so
-that only counts then. It says nothing about those that someone has ended, also with `kill`.
+has what it wrote last, how it ended, and where it crashed, if `systemd-coredump` is there. If it
+had nothing to show yet, it says that the app could not be opened. Many programs have an exit status
+other than 0 without meaning anything by it, so that only counts then. It says nothing about those
+that someone has ended, also with `kill`.
 
 Wine writes where a program has crashed to its console. `wine start` gets `/wait`, as nobody would
 hear of the crash otherwise.

@@ -11,7 +11,10 @@ use crate::process::ProcessId;
 #[cfg(windows)]
 pub type Terminal = std::os::windows::io::OwnedHandle;
 
-pub type Written = (ProcessId, Vec<u8>);
+#[derive(Debug)]
+pub enum News {}
+
+pub type Told = (ProcessId, News);
 
 pub enum Console {}
 
@@ -20,11 +23,13 @@ impl Console {
         Err(io::ErrorKind::Unsupported.into())
     }
 
-    pub fn run(&mut self, _id: ProcessId, _group: Option<u32>, _tell: Sender<Written>) {}
+    pub fn run(&mut self, _id: ProcessId, _group: Option<u32>, _tell: Sender<Told>) {}
 
-    pub fn add(&mut self, _data: &[u8]) {}
+    pub fn add(&mut self, _news: News) {}
 
     pub fn end(&mut self, _how: String) {}
+
+    pub fn trace(&mut self, _id: ProcessId, _tell: Sender<Told>) {}
 
     pub fn wait(&mut self, _seq: u64, _from: u64) {}
 

@@ -60,9 +60,13 @@ If one has crashed, there is an object for it as long as its console can be read
 observes them. `process` can be the ID of that, too, as another one may have the name by now:
 
 ```
-+crash crash19 process=orchestrator:app-notes signal=11 reason="signal: 11 (SIGSEGV)"
++crash crash19 process=orchestrator:app-notes pid=1377 signal=11 reason="signal: 11 (SIGSEGV)"
 ?output 2 orchestrator:session process=orchestrator:crash19 from=0
 ```
+
+If `systemd-coredump` is there, the console also gets where the program crashed: the stack of that
+thread. It takes a moment to find out, so `ended` only comes after that. Where a script has started
+the program, and stays, only the script is known here, so there is no stack.
 
 Instead of `signal`, there is a `code` if it ended itself, with something else than 0. It isn't a
 crash if someone has ended it with `?end`.
