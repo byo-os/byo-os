@@ -191,16 +191,16 @@ fn an_old_answer_counts_no_more() {
 }
 
 #[test]
-fn favourites() {
+fn favorites() {
     let mut t = Test::open();
-    let out = t.send("!press 0 do-favourite");
+    let out = t.send("!press 0 do-favorite");
     assert!(out.contains("handled=false"), "there is nothing: {out}");
     t.maps.open("geo:38.7,-9.1?z=12");
     assert_eq!(t.maps.mover.camera.zoom, 12.0);
     let out = t.send("!keydown 0 body key=d mod-ctrl");
-    assert!(out.contains("Remove from favourites"), "{out}");
+    assert!(out.contains("Remove from favorites"), "{out}");
     t.send("!change 0 fav-name value=\"At “home”\"");
-    assert_eq!(t.maps.saved.favourites[0].name, "At “home”");
+    assert_eq!(t.maps.saved.favorites[0].name, "At “home”");
     let out = t.send("!keydown 1 body key=Escape");
     assert!(out.contains("+view pin-star0"), "{out}");
     assert!(
@@ -210,8 +210,8 @@ fn favourites() {
     // Its pin is in the middle.
     t.send("!pointerdown 0 map x=352 y=298 button=0 !pointerup 0 map x=352 y=298");
     assert!(t.maps.chosen.is_some());
-    t.send("!activate 0 menu-favourite");
-    assert!(t.maps.saved.favourites.is_empty());
+    t.send("!activate 0 menu-favorite");
+    assert!(t.maps.saved.favorites.is_empty());
 }
 
 #[test]

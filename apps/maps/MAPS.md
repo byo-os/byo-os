@@ -23,7 +23,7 @@ all that is sent afterwards:
 - The one for directions writes down what it is asked, as its
   [terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) say.
 
-Favourites, places that were looked for, and what was shown last are in `~/.local/share/byo-os/maps/places.json`, only on this
+Favorites, places that were looked for, and what was shown last are in `~/.local/share/byo-os/maps/places.json`, only on this
 computer. *File › Forget recent places* removes the second. Tiles are in `~/.cache/byo-os/maps` (`~/Library/Caches/byo-os/maps` on a
 Mac), which also shows where someone has looked. That folder can be deleted at any time.
 
@@ -91,7 +91,7 @@ Tiles have to be pictures (PNG, JPEG or WebP) with 256 pixels on each side, in t
 | Move | Drag, two fingers on a touchpad, or the arrow keys. It goes on for a bit if it was fast |
 | Zoom | Two fingers apart, Ctrl or ⌘ with the wheel, a double click, `+` and `-`. What is between the fingers stays there |
 | Another mouse button | *What is here?*, directions from and to there, and its coordinates |
-| Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favourite, directions, where I am |
+| Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
 | Ctrl+C, Ctrl+Shift+C | Copy the coordinates of the chosen place, or of the middle, or a `geo:` link |
 | Escape | Back |
 

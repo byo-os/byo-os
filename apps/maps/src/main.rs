@@ -60,7 +60,7 @@ const CLOSE: f64 = 16.0;
 const STILL: f64 = 4.0;
 /// How far from a pin counts
 const NEAR: f64 = 16.0;
-/// How many favourites the map shows at once
+/// How many favorites the map shows at once
 const PINS: usize = 60;
 const STEP: f64 = 80.0;
 const HERE: &str = "Where I am";
@@ -69,14 +69,14 @@ const PATIENCE: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone, Copy, PartialEq)]
 enum Shelf {
-    Favourites,
+    Favorites,
     Recent,
 }
 
 impl Shelf {
     fn name(self) -> &'static str {
         match self {
-            Self::Favourites => "favourites",
+            Self::Favorites => "favorites",
             Self::Recent => "recent",
         }
     }
@@ -212,7 +212,7 @@ impl Maps {
             pressed: None,
             point: None,
             saved,
-            shelf: Shelf::Favourites,
+            shelf: Shelf::Favorites,
             results: None,
             asks_end: None,
             chosen: None,
@@ -268,14 +268,14 @@ impl Maps {
         self.width > 0.0 && self.width < draw::NARROW
     }
 
-    fn is_favourite(&self) -> bool {
+    fn is_favorite(&self) -> bool {
         let chosen = self.chosen.as_ref();
-        chosen.is_some_and(|s| self.saved.favourite(s.place).is_some())
+        chosen.is_some_and(|s| self.saved.favorite(s.place).is_some())
     }
 
     fn shelf(&self) -> &[Spot] {
         match self.shelf {
-            Shelf::Favourites => &self.saved.favourites,
+            Shelf::Favorites => &self.saved.favorites,
             Shelf::Recent => &self.saved.recent,
         }
     }
@@ -300,7 +300,7 @@ impl Maps {
     fn rows(&self) -> Vec<Row> {
         let icon = match (&self.results, self.shelf) {
             (Some(_), _) => "sf:mappin.and.ellipse fd:mark-location",
-            (None, Shelf::Favourites) => "sf:star fd:starred",
+            (None, Shelf::Favorites) => "sf:star fd:starred",
             (None, Shelf::Recent) => "sf:clock fd:document-open-recent",
         };
         let spots = self.spots().iter().map(|spot| Row {
@@ -351,9 +351,9 @@ impl Maps {
             add("here".into(), here.place, look);
         }
         let chosen = self.chosen.as_ref();
-        for (i, spot) in self.saved.favourites.iter().enumerate() {
+        for (i, spot) in self.saved.favorites.iter().enumerate() {
             if chosen.is_none_or(|c| c.place != spot.place) {
-                add(format!("star{i}"), spot.place, Look::Favourite);
+                add(format!("star{i}"), spot.place, Look::Favorite);
             }
         }
         for (i, spot) in self.results.iter().flatten().enumerate() {
@@ -731,13 +731,13 @@ impl Maps {
         self.draw();
     }
 
-    fn favourite(&mut self) -> bool {
+    fn favorite(&mut self) -> bool {
         let Some(spot) = self.chosen.clone() else {
             return false;
         };
-        match self.saved.favourite(spot.place) {
-            Some(i) => drop(self.saved.favourites.remove(i)),
-            None => self.saved.favourites.push(spot),
+        match self.saved.favorite(spot.place) {
+            Some(i) => drop(self.saved.favorites.remove(i)),
+            None => self.saved.favorites.push(spot),
         }
         self.store();
         self.draw();
@@ -750,8 +750,8 @@ impl Maps {
             return;
         };
         name.clone_into(&mut spot.name);
-        if let Some(i) = self.saved.favourite(spot.place) {
-            name.clone_into(&mut self.saved.favourites[i].name);
+        if let Some(i) = self.saved.favorite(spot.place) {
+            name.clone_into(&mut self.saved.favorites[i].name);
             self.store();
         }
         self.draw();
@@ -830,7 +830,7 @@ impl Maps {
                 });
                 self.draw_map();
             }
-            "favourite" => return self.favourite(),
+            "favorite" => return self.favorite(),
             "forget-recent" => {
                 self.saved.recent.clear();
                 self.store();
@@ -1007,7 +1007,7 @@ impl Maps {
         let number = |start: &str| pin.id.strip_prefix(start)?.parse::<usize>().ok();
         let spot = match (number("found"), number("star")) {
             (Some(i), _) => self.results.as_ref().and_then(|r| r.get(i)),
-            (_, Some(i)) => self.saved.favourites.get(i),
+            (_, Some(i)) => self.saved.favorites.get(i),
             _ => None,
         };
         let Some(spot) = spot.cloned() else {
@@ -1099,7 +1099,7 @@ impl Maps {
             ("shelf", "change") => {
                 self.shelf = match value {
                     "recent" => Shelf::Recent,
-                    _ => Shelf::Favourites,
+                    _ => Shelf::Favorites,
                 };
                 self.selected = None;
                 self.draw();

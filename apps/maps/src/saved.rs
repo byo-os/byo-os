@@ -1,4 +1,4 @@
-//! What is still there the next time: favourites, what was looked for, and what was shown.
+//! What is still there the next time: favorites, what was looked for, and what was shown.
 
 use std::io::{self, Write};
 use std::path::{Path, PathBuf};
@@ -13,7 +13,7 @@ const RECENT: usize = 30;
 
 #[derive(Debug, Clone, PartialEq, Default)]
 pub struct Saved {
-    pub favourites: Vec<Spot>,
+    pub favorites: Vec<Spot>,
     /// The last one is first.
     pub recent: Vec<Spot>,
     /// What was shown in the end
@@ -69,7 +69,7 @@ impl Saved {
         let last = &all["last"];
         let zoom = last["zoom"].as_f64().filter(|z| (0.0..=30.0).contains(z));
         all.is_object().then(|| Self {
-            favourites: spots("favourites"),
+            favorites: spots("favorites"),
             recent: spots("recent"),
             last: read_place(last).zip(zoom),
         })
@@ -78,7 +78,7 @@ impl Saved {
     fn write(&self) -> String {
         let spots = |all: &[Spot]| all.iter().map(write_spot).collect::<Vec<_>>();
         let mut all = json!({
-            "favourites": spots(&self.favourites),
+            "favorites": spots(&self.favorites),
             "recent": spots(&self.recent),
         });
         if let Some((Place { lat, lon }, zoom)) = self.last {
@@ -123,8 +123,8 @@ impl Saved {
         self.recent.truncate(RECENT);
     }
 
-    pub fn favourite(&self, place: Place) -> Option<usize> {
-        self.favourites.iter().position(|s| s.place == place)
+    pub fn favorite(&self, place: Place) -> Option<usize> {
+        self.favorites.iter().position(|s| s.place == place)
     }
 }
 
@@ -169,7 +169,7 @@ mod tests {
             to: Place { lat: 3.0, lon: 4.0 },
         };
         let mut saved = Saved {
-            favourites: vec![Spot {
+            favorites: vec![Spot {
                 area: Some(area),
                 ..spot("“Home”\n", 5.123_456_789)
             }],
@@ -183,7 +183,7 @@ mod tests {
         assert_eq!(names, ["a again", "b"]);
         saved.store(&path).unwrap();
         assert_eq!(Saved::load(&path), saved);
-        assert_eq!(saved.favourite(saved.favourites[0].place), Some(0));
+        assert_eq!(saved.favorite(saved.favorites[0].place), Some(0));
 
         // Nothing is lost if someone has made a mistake in it.
         std::fs::write(&path, "{ oops").unwrap();

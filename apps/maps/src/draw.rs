@@ -19,7 +19,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("favourite", "Add to favourites", "Ctrl+D"),
+            ("favorite", "Add to favorites", "Ctrl+D"),
             ("forget-recent", "Forget recent places", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -175,7 +175,7 @@ fn bar(maps: &Maps) -> Vec<Part> {
     let space = Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
-    let star = match maps.is_favourite() {
+    let star = match maps.is_favorite() {
         true => "sf:star.fill fd:starred",
         false => "sf:star fd:non-starred",
     };
@@ -189,7 +189,7 @@ fn bar(maps: &Maps) -> Vec<Part> {
         ),
         icon_button("out", "sf:minus fd:zoom-out", "Zoom out", false),
         icon_button("in", "sf:plus fd:zoom-in", "Zoom in", false),
-        icon_button("favourite", star, "Favourite", maps.chosen.is_none()),
+        icon_button("favorite", star, "Favorite", maps.chosen.is_none()),
         icon_button(
             "directions",
             "sf:arrow.triangle.turn.up.right.diamond fd:route",
@@ -248,7 +248,7 @@ fn top(maps: &Maps) -> Vec<Part> {
         && maps.shelf().is_empty()
     {
         let hint = match maps.shelf {
-            Shelf::Favourites => "Places that you mark with a star are here.",
+            Shelf::Favorites => "Places that you mark with a star are here.",
             Shelf::Recent => "Places that you have looked for are here.",
         };
         all.push(text("hint", hint, "text-xs text-fg-muted w-full px-1"));
@@ -258,7 +258,7 @@ fn top(maps: &Maps) -> Vec<Part> {
 
 fn shelf(maps: &Maps) -> Part {
     let props = [
-        val("options", "favourites=Favourites\nrecent=Recent"),
+        val("options", "favorites=Favorites\nrecent=Recent"),
         val("value", maps.shelf.name()),
         val("class", "w-full"),
     ];
@@ -269,14 +269,14 @@ fn shelf(maps: &Maps) -> Part {
 
 /// All about the chosen place
 fn details(maps: &Maps, spot: &Spot) -> Part {
-    let favourite = maps.saved.favourite(spot.place);
+    let favorite = maps.saved.favorite(spot.place);
     let button = |name: &str, label: &str, variant: &str, page: &mut Page| {
         let props = [val("label", label), val("variant", variant)];
         page.put("button", &format!("side-{name}"), &props);
     };
     Part::new("view", "details", |id, page| {
         page.view(id, "w-full flex-col gap-2 pt-1", |page| {
-            match favourite {
+            match favorite {
                 Some(_) => {
                     // People can give theirs another name.
                     let props = [
@@ -295,11 +295,11 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
             page.text("at", &spot.place.label(), "text-xs text-fg-faint w-full");
             page.view("side-buttons", "w-full flex-row flex-wrap gap-2", |page| {
                 button("to", "Directions", "primary", page);
-                let label = match favourite {
-                    Some(_) => "Remove from favourites",
-                    None => "Add to favourites",
+                let label = match favorite {
+                    Some(_) => "Remove from favorites",
+                    None => "Add to favorites",
                 };
-                button("favourite", label, "default", page);
+                button("favorite", label, "default", page);
                 button("copy", "Copy coordinates", "default", page);
                 button("back", "Close", "ghost", page);
             });
@@ -414,7 +414,7 @@ pub struct Pin {
 pub enum Look {
     /// What it is about
     Chosen,
-    Favourite,
+    Favorite,
     /// One of what was found, with its number, or an end of a route
     Label(String),
     /// Where the computer is, and how exact that is in pixels
@@ -450,7 +450,7 @@ pub fn pins(pins: &[Pin]) -> Vec<Part> {
                         icon("sf:mappin fd:mark-location", "18", page);
                     });
                 }
-                Look::Favourite => {
+                Look::Favorite => {
                     let props = circle(pin.at, 24.0, light);
                     page.put_with("view", id, &props, |page| {
                         icon("sf:star.fill fd:starred", "14", page);
@@ -523,7 +523,7 @@ pub fn popup(event: &[Prop], page: &mut Page) {
 
 fn menus(maps: &Maps) -> Vec<Part> {
     let is_possible = |name: &str| match name {
-        "favourite" => maps.chosen.is_some(),
+        "favorite" => maps.chosen.is_some(),
         "forget-recent" => !maps.saved.recent.is_empty(),
         "swap" => maps.is_routing,
         "here" => !maps.is_locating,
@@ -539,7 +539,7 @@ fn menus(maps: &Maps) -> Vec<Part> {
                         continue;
                     }
                     let label = match *name {
-                        "favourite" if maps.is_favourite() => "Remove from favourites",
+                        "favorite" if maps.is_favorite() => "Remove from favorites",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];
