@@ -20,13 +20,17 @@ use byo_kit::wallpaper::{self, Fit};
 const ORDER: &str = "-900";
 
 /// The settings in the domain `desktop`, and what they are by default
-const SETTINGS: [(&str, &str); 7] = [
+const SETTINGS: [(&str, &str); 11] = [
     ("wallpaper", ""),
     ("wallpaper-dark", ""),
     ("fit", "cover"),
     ("color", ""),
     ("icons", "true"),
     ("stacks", "false"),
+    ("stack-by", "kind"),
+    ("icon-size", "64"),
+    ("sort", "name"),
+    ("descending", "false"),
     ("folder", ""),
 ];
 
@@ -237,8 +241,17 @@ impl Desktop {
                 shown.names(),
                 flag("multiple"),
                 flag("editable"),
+                val("icon-size", &*self.settings["icon-size"]),
+                val("sort", &*self.settings["sort"]),
             ];
-            flag_if(&mut props, "stacks", self.settings["stacks"] == "true");
+            flag_if(
+                &mut props,
+                "descending",
+                self.settings["descending"] == "true",
+            );
+            if self.settings["stacks"] == "true" {
+                props.push(val("stacks", &*self.settings["stack-by"]));
+            }
             wanted = Some(props);
         }
         if shown.files == wanted {
@@ -322,6 +335,32 @@ impl Desktop {
             .batch(|em| em.upsert("notification", "note", &props));
     }
 
+    /// Someone shows files in another way, with the menu of the desktop.
+    fn keep_options(&mut self, props: &[Prop]) {
+        let mut new: Vec<(&'static str, &str)> = ["icon-size", "sort", "descending"]
+            .into_iter()
+            .filter_map(|name| Some((name, get(props, name)?)))
+            .collect();
+        match get(props, "stacks") {
+            Some("none") => new.push(("stacks", "false")),
+            // The other setting is only what they are by, also while there are none.
+            Some(by) => new.extend([("stacks", "true"), ("stack-by", by)]),
+            None => {}
+        }
+        new.retain(|(name, value)| self.settings[name] != *value);
+        if new.is_empty() {
+            return;
+        }
+        self.out.batch(|em| {
+            let mut new = new.iter();
+            new.try_for_each(|(name, value)| em.message("set", name, &[val("value", *value)]))
+        });
+        for (name, value) in new {
+            self.settings.insert(name, value.to_owned());
+        }
+        self.draw_files();
+    }
+
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         match (id, kind) {
@@ -342,6 +381,7 @@ impl Desktop {
                 self.out
                     .batch(|em| em.request("open", seq, &opener, &[path]));
             }
+            ("files", "options") => self.keep_options(props),
             ("note", "close") => self.out.batch(|em| em.destroy("notification", "note")),
             (name, "change") => {
                 let Some(value) = self.settings.get_mut(name) else {
@@ -422,7 +462,24 @@ mod tests {
             "{out}"
         );
         let out = send(&mut desktop, "!change 0 stacks value=true type=bool");
-        assert!(out.contains(" stacks"), "{out}");
+        assert!(out.contains(" stacks=kind"), "{out}");
+        let options = "sort=name descending=false icon-size=64 view=grid";
+        let out = send(
+            &mut desktop,
+            &format!("!options 0 files {options} stacks=modified"),
+        );
+        assert!(out.contains(".set stack-by value=modified"), "{out}");
+        assert!(
+            !out.contains(".set stacks") && !out.contains(".set sort"),
+            "{out}"
+        );
+        assert!(out.contains(" stacks=modified"), "{out}");
+        let out = send(
+            &mut desktop,
+            &format!("!options 1 files {options} stacks=none"),
+        );
+        assert!(out.contains(".set stacks value=false"), "{out}");
+        assert!(!out.contains(" stacks="), "{out}");
         let out = send(&mut desktop, "!open 0 files path=\"/a b\"");
         assert!(out.contains("?open 0 a:opener paths=\"/a b\""), "{out}");
         let out = send(&mut desktop, "!change 1 icons value=false type=bool");

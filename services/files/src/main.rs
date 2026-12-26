@@ -5,9 +5,14 @@
 //! whoever claims `thumbnail` and `file-preview`.
 
 mod banner;
+mod book;
+mod desk;
 mod dialog;
 mod edit;
+mod facts;
 mod folder;
+mod groups;
+mod layout;
 mod ops;
 mod page;
 mod panel;
@@ -54,6 +59,8 @@ enum Input {
     Measured(String, Vec<PathBuf>, Measured),
     /// There is a copy of a file, to show what is in it.
     Copied(PathBuf),
+    /// Files should have arrived in the stacks of a view by now.
+    Settled(String),
     /// Sources want to know something from people.
     Questions,
     /// Nobody has to say anything to that question any more.
@@ -109,7 +116,7 @@ const OPEN_ARCHIVES: &str = "open-archives";
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
-const MESSAGES: [&str; 9] = [
+const MESSAGES: [&str; 10] = [
     "open",
     "back",
     "forward",
@@ -118,6 +125,7 @@ const MESSAGES: [&str; 9] = [
     "reveal",
     "new-folder",
     "do",
+    "drop",
     "focus",
 ];
 
@@ -175,6 +183,13 @@ impl Files {
                 }
             }
             Input::Copied(path) => self.each_view(|_, view, page| view.copied(&path, page)),
+            Input::Settled(id) => {
+                let mut page = Page::new(&mut self.icons);
+                if let Some(Object::View(view)) = self.objects.get_mut(&id) {
+                    view.settle(&mut page);
+                }
+                page.send(&self.out);
+            }
             Input::Questions => {}
             Input::Answered(number) => {
                 self.each_view(|_, view, page| view.answered(number, page));
@@ -305,6 +320,7 @@ impl Files {
                         new.push(Told::Selected);
                     }
                     view.update_panel(&mut page, &mut new);
+                    view.tell_desk(&mut new);
                     told.push((id.clone(), new));
                 }
                 Object::Dialog(dialog) => {
@@ -495,11 +511,21 @@ impl Files {
             return answer;
         }
         let mut answer = vec![val("handled", self.view_event(kind, id, props).to_string())];
-        if kind == "pointerdown" && local.ends_with("-trail0") {
+        if kind == "pointerdown" && (local.ends_with("-trail0") || self.is_tile_pressed(local)) {
             // It has to know when that is dragged, also next to it.
             answer.push(val("capture", "true"));
         }
         answer
+    }
+
+    /// Whether something on the desktop is pressed, which may be dragged then
+    fn is_tile_pressed(&self, id: &str) -> bool {
+        let number = id.strip_prefix('v').and_then(|i| i.split_once('-'));
+        let object = number.and_then(|(n, _)| self.numbers.get(&n.parse().ok()?));
+        match object.and_then(|o| self.objects.get(o)) {
+            Some(Object::View(view)) => view.is_tile_pressed(),
+            _ => false,
+        }
     }
 
     fn view_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
@@ -556,6 +582,9 @@ impl Files {
         if kind == "open" {
             return self.open_path(id, path.unwrap_or_default(), seat);
         }
+        if kind == "drop" {
+            return self.drop_here(id, props);
+        }
         if kind == "new-folder" && !place::is_local(view.here()) {
             let job = Job::Folder(view.here().to_owned());
             return self.run(id, job);
@@ -582,7 +611,9 @@ impl Files {
                 let Some((key, mods)) = edit::keys_of(name) else {
                     // These have no keys.
                     let mut told = Vec::new();
-                    if edit::ARCHIVES.contains(&name) && view.settings.is_editable {
+                    let is_right = name.starts_with("stack-")
+                        || edit::ARCHIVES.contains(&name) && view.settings.is_editable;
+                    if is_right {
                         view.choose_item(name, seat, folders, &mut page, &mut told);
                     }
                     view.finish(&before, &mut page, &mut told);
@@ -647,6 +678,20 @@ impl Files {
                     }
                 }
                 Told::Measure(paths, stop) => self.measure(id, paths, stop),
+                Told::Settle => {
+                    let (sender, id) = (self.sender.clone(), id.to_owned());
+                    std::thread::spawn(move || {
+                        std::thread::sleep(desk::SETTLE);
+                        let _ = sender.send(Input::Settled(id));
+                    });
+                }
+                Told::Tab(path) => {
+                    let props = [
+                        val("path", path.to_string_lossy()),
+                        val("name", view::name_of(&path)),
+                    ];
+                    self.emit("new-tab", id, &props);
+                }
                 Told::Open(path) => self.open(id, path),
             }
         }

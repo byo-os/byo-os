@@ -15,6 +15,7 @@ use byo_kit::types::{self, FOLDER};
 use notify::{RecursiveMode, Watcher};
 
 use crate::Input;
+use crate::facts::Facts;
 use crate::place;
 use crate::sources::{Asker, Sources, Who};
 use byo_kit::folders;
@@ -36,6 +37,7 @@ pub struct Entry {
     pub mount: Option<PathBuf>,
     /// Opening it goes there, as if it were a folder.
     pub opens: bool,
+    pub facts: Facts,
 }
 
 impl Entry {
@@ -58,6 +60,7 @@ impl Entry {
             kind: types::UNKNOWN,
             mount: None,
             opens: false,
+            facts: Facts::default(),
         }
     }
 
@@ -96,6 +99,7 @@ impl Entry {
             is_hidden: name.starts_with('.'),
             size: info.map_or(0, std::fs::Metadata::len),
             modified: info.and_then(|i| i.modified().ok()),
+            facts: info.map_or_else(Facts::default, |i| Facts::of(&path, i, may_look)),
             name,
             path,
             is_folder,

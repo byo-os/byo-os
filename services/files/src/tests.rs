@@ -27,6 +27,10 @@ impl Drop for Test {
 
 impl Test {
     pub(super) fn new(name: &str) -> Self {
+        // Nothing should get into the real trash, or be known about the real desktop.
+        let data = std::env::temp_dir().join(format!("byo-files-data-{}", std::process::id()));
+        // SAFETY: all tests set it to the same.
+        unsafe { std::env::set_var("XDG_DATA_HOME", data) };
         let folder = std::env::temp_dir().join(format!("byo-files-{}-{name}", std::process::id()));
         for part in ["b/c", "a"] {
             std::fs::create_dir_all(folder.join(part)).unwrap();
@@ -306,10 +310,6 @@ fn saving() {
 
 /// A view of files that can be changed, in which `n2.txt` is selected
 fn editable(name: &str) -> Test {
-    // Nothing should get into the real one.
-    let trash = std::env::temp_dir().join(format!("byo-files-data-{}", std::process::id()));
-    // SAFETY: all tests set it to the same.
-    unsafe { std::env::set_var("XDG_DATA_HOME", trash) };
     let mut t = Test::new(name);
     let out = t.open("file-view", "editable multiple");
     assert!(out.contains("draggable"), "{out}");
@@ -567,36 +567,234 @@ fn menus_of_the_app() {
     assert_eq!(t.send(".do app:f name=nothing"), "");
 }
 
+/// The desktop, with its files. There is space for 5 by 4 of them.
+fn desktop(name: &str, props: &str) -> (Test, String) {
+    let mut t = Test::new(name);
+    let path = t.folder.display();
+    let props = format!(
+        "?expand 0 app:f kind=file-view path=\"{path}\" multiple editable desktop view=grid {props}"
+    );
+    t.send(&props);
+    t.send("!resize 0 files:v1-p1 width=600 height=480");
+    let out = t.wait_for("content=a ");
+    (t, out)
+}
+
+/// The object with something in it that was just drawn
+fn tile_of(out: &str, content: &str) -> String {
+    let end = out
+        .rfind(content)
+        .unwrap_or_else(|| panic!("no {content} in {out}"));
+    let start = out[..end].rfind("+text ").expect("it is a text") + "+text ".len();
+    let id = out[start..].split(' ').next().unwrap();
+    id.strip_suffix("-n").unwrap().to_owned()
+}
+
 #[test]
 fn stacks_on_the_desktop() {
-    let mut t = Test::new("stacks");
-    let out = t.open("file-view", "multiple editable desktop stacks view=grid");
+    let (mut t, out) = desktop("stacks", "stacks");
     // Two folders, and all texts in one
-    assert!(out.contains("count=3"), "{out}");
     assert!(
         out.contains("Documents (2)") && out.contains("text-shadow"),
         "{out}"
     );
-    let out = t.send("!select 0 files:v1-p1 selected=2-2 current=2 seat=c:s");
+    assert!(!out.contains("content=n2.txt"), "{out}");
+    let stack = tile_of(&out, "\"Documents (2)\"");
+    let press = format!("files:{stack} button=0 client-x=5 client-y=5 seat=c:s");
+    let out = t.send(&format!("!pointerdown 0 {press}"));
+    assert!(out.contains("capture=true"), "{out}");
     assert!(
         out.contains("n2.txt") && out.contains("n10.txt"),
         "all in it: {out}"
     );
-    let out = t.send("!open 0 files:v1-p1 index=2 seat=c:s");
+    t.send(&format!("!pointerup 0 {press}"));
+    let out = t.send(&format!("!click 0 {press}"));
+    // They come from where the stack is.
+    let file = tile_of(&out, "content=n2.txt");
+    assert!(out.contains("enter=\"translate-x-["), "{out}");
+    assert!(out.contains("!select 1 app:f paths=\"\""), "{out}");
+    // The second click of a double click means nothing.
+    t.send(&format!("!pointerdown 1 {press}"));
+    t.send(&format!("!pointerup 1 {press}"));
+    let out = t.send(&format!("!click 1 {press}"));
+    assert!(!out.contains("scale=0.6"), "{out}");
+
+    std::thread::sleep(Duration::from_millis(320));
+    t.send(&format!("!pointerdown 2 {press}"));
+    t.send(&format!("!pointerup 2 {press}"));
+    let out = t.send(&format!("!click 2 {press}"));
+    // They go back, and are only removed once they are there.
+    assert!(out.contains("scale=0.6"), "{out}");
+    assert!(!out.contains(&format!("-view {file}")), "{out}");
+    // It can be opened again meanwhile, with the same objects.
+    std::thread::sleep(Duration::from_millis(320));
+    t.send(&format!("!pointerdown 3 {press}"));
+    t.send(&format!("!pointerup 3 {press}"));
+    let out = t.send(&format!("!click 3 {press}"));
+    assert!(out.contains(&format!("+view {file} ")), "{out}");
+    assert!(!out.contains("enter="), "{out}");
+    std::thread::sleep(Duration::from_millis(320));
+    t.send(&format!("!pointerdown 4 {press}"));
+    t.send(&format!("!pointerup 4 {press}"));
+    t.send(&format!("!click 4 {press}"));
+    t.wait_for(&format!("-view {file}"));
+
+    // Two fingers go through it, and then it is about the file that one sees.
+    let out = t.send(&format!("!scroll 0 files:{stack} delta-x=0 delta-y=-40"));
+    assert!(out.contains("content=n10.txt"), "{out}");
+    let out = t.send(&format!("!pointerleave 0 files:{stack}"));
+    assert!(out.contains("Documents (2)"), "{out}");
+}
+
+#[test]
+fn ways_to_stack() {
+    let (mut t, out) = desktop("groups", "");
+    assert!(out.contains("content=n2.txt"), "{out}");
+    let out = t.send("!pointerdown 0 files:v1-root button=2 target=files:v1-p1 seat=c:s");
+    assert!(out.contains("+menu-item v1-do-stack-modified"), "{out}");
+    assert!(out.contains("+menu-item v1-do-stack-added"), "{out}");
+    // No file has any.
+    assert!(!out.contains("v1-do-stack-tags"), "{out}");
+    let out = t.send("!activate 0 files:v1-do-stack-modified seat=c:s");
+    assert!(out.contains("Today (2)"), "{out}");
+    assert!(out.contains("stacks=modified"), "{out}");
+    // Files fly into it.
+    assert!(out.contains("scale=0.6"), "{out}");
+    let out = t.send("!activate 1 files:v1-do-stack-none seat=c:s");
     assert!(
-        out.contains("count=5") && out.contains("content=n2.txt"),
+        out.contains("content=n2.txt") && out.contains("stacks=none"),
         "{out}"
     );
-    let out = t.send("!select 1 files:v1-p1 selected=2-2 current=2 seat=c:s");
-    assert!(!out.contains("n2.txt"), "only what is below it: {out}");
-    let out = t.send("!open 1 files:v1-p1 index=2 seat=c:s");
+    // In a window as well, also from the menu bar
+    let mut t = editable("groups2");
+    t.send("!keydown 0 files:v1-root key=1 mod-ctrl");
+    let out = t.send(".do app:f name=stack-size");
+    assert!(out.contains("Up to 1 KB (2)"), "{out}");
+}
+
+#[test]
+fn putting_files_somewhere() {
+    let (mut t, out) = desktop("spots", "");
+    let file = tile_of(&out, "content=n2.txt");
+    let place = |out: &str, id: &str| {
+        let start = out
+            .rfind(&format!("view {id} "))
+            .unwrap_or_else(|| panic!("no {id}: {out}"));
+        let value = |name: &str| {
+            let rest = out[start..].split(&format!("{name}=")).nth(1).unwrap();
+            let end = rest.find([' ', '\n']).unwrap();
+            rest[..end].parse::<f64>().unwrap()
+        };
+        (value("translate-x"), value("translate-y"))
+    };
+    let before = place(&out, &file);
+    let press = format!("files:{file} button=0 client-x=300 client-y=50 seat=c:s");
+    t.send(&format!("!pointerdown 0 {press}"));
+    let out = t.send(&format!(
+        "!pointermove 0 files:{file} client-x=320 client-y=60 seat=c:s"
+    ));
+    assert!(out.contains("+drag drag1"), "{out}");
+    let over = "files:v1-root drag=files:drag1 types=text/uri-list x=590 y=470";
+    let out = t.send(&format!("!dragover 0 {over} target=files:v1-p1"));
+    assert!(out.contains("handled=true action=move"), "{out}");
+    assert!(!out.contains("v1-over"), "{out}");
+    let out = t.send(&format!("!drop 0 {over} action=move"));
+    assert!(out.contains("-drag drag1"), "{out}");
+    let after = place(&out, &file);
     assert!(
-        out.contains("count=3") && out.contains("Documents (2)"),
+        after.0 > before.0 && after.1 > before.1,
+        "{before:?} {after:?}"
+    );
+    assert!(t.folder.join("n2.txt").exists());
+
+    // On a smaller screen it is at another place, and then back at its own.
+    let out = t.send("!resize 1 files:v1-p1 width=300 height=250");
+    let small = place(&out, &file);
+    assert!(small.0 < 300.0 && small.1 < 250.0);
+    let out = t.send("!resize 2 files:v1-p1 width=600 height=480");
+    assert_eq!(place(&out, &file), after);
+
+    // Sorting puts them in order, and they can go back.
+    let out = t.send("!activate 0 files:v1-do-by-name");
+    assert_eq!(place(&out, &file), before);
+    let out = t.send("!pointerdown 1 files:v1-root button=2 target=files:v1-p1");
+    assert!(out.contains("+menu-item v1-do-by-hand"), "{out}");
+    let out = t.send("!activate 1 files:v1-do-by-hand");
+    assert_eq!(place(&out, &file), after);
+
+    // Another view of the folder knows it, too.
+    let path = t.folder.display().to_string();
+    t.send(&format!(
+        "?expand 1 app:g kind=file-view path=\"{path}\" desktop view=grid"
+    ));
+    let out = t.send("!resize 3 files:v2-p1 width=600 height=480");
+    let other = tile_of(&out, "content=n2.txt");
+    assert_eq!(place(&out, &other), after);
+}
+
+#[test]
+fn no_scrolling_on_the_desktop() {
+    let (mut t, _) = desktop("full", "");
+    for i in 0..60 {
+        std::fs::write(t.folder.join(format!("file {i}.bin")), "").unwrap();
+    }
+    let out = t.wait_for("23 more\"");
+    // 7 by 6 at the smallest, of which one is for the rest: 2 folders, 62 files
+    assert!(out.contains("content=\"23 more\""), "{out}");
+    let more = tile_of(&out, "\"23 more\"");
+    let press = format!("files:{more} button=0 client-x=5 client-y=5 seat=c:s");
+    t.send(&format!("!pointerdown 0 {press}"));
+    t.send(&format!("!pointerup 0 {press}"));
+    let out = t.send(&format!("!click 0 {press}"));
+    // All of them are in a window.
+    let folder = t.folder.display().to_string();
+    assert!(
+        out.contains("!open 0 app:f path=") && out.contains(&folder),
         "{out}"
     );
-    // Folders open elsewhere.
-    let out = t.send("!open 2 files:v1-p1 index=0 seat=c:s");
-    assert!(out.contains("!open 0 app:f path="), "{out}");
+    let out = t.send("!keydown 0 files:v1-p1 key=a mod-ctrl");
+    assert!(
+        out.contains("file 59.bin"),
+        "also those in the stack: {out}"
+    );
+}
+
+#[test]
+fn keys_on_the_desktop() {
+    let (mut t, _) = desktop("deskkeys", "");
+    let out = t.send("!keydown 0 files:v1-p1 key=ArrowRight seat=c:s");
+    assert!(
+        out.contains("!select 0 app:f") && out.contains("/a"),
+        "{out}"
+    );
+    let out = t.send("!keydown 1 files:v1-p1 key=End mod-shift seat=c:s");
+    assert!(out.contains("/a\\n") && out.contains("n10.txt"), "{out}");
+    let out = t.send("!keydown 2 files:v1-p1 key=End seat=c:s");
+    assert!(!out.contains("/a\\n") && out.contains("n10.txt"), "{out}");
+    let out = t.send("!keydown 3 files:v1-p1 key=Enter seat=c:s");
+    assert!(
+        out.contains("!open 0 app:f") && out.contains("n10.txt"),
+        "{out}"
+    );
+    // Letters are for the view.
+    assert!(
+        t.send("!keydown 4 files:v1-p1 key=n text=n")
+            .contains("handled=false")
+    );
+    t.send("!keydown 5 files:v1-root key=n text=n");
+    let out = t.send("!keydown 6 files:v1-root key=F2 seat=c:s");
+    assert!(
+        out.contains("+text-field") && out.contains("value=n2.txt"),
+        "{out}"
+    );
+    let field = out.split("+text-field ").nth(1).unwrap();
+    let field = field.split(' ').next().unwrap().to_owned();
+    let out = t.send(&format!(
+        "!change 0 files:{field} value=other.txt entered seat=c:s"
+    ));
+    assert!(out.contains(&format!("-text-field {field}")), "{out}");
+    let out = t.wait_for("!select");
+    assert!(out.contains("other.txt"), "{out}");
 }
 
 #[test]
@@ -642,4 +840,61 @@ fn searching() {
     let out = t.send("!keydown 3 files:v1-root key=Escape seat=c:s");
     assert!(out.contains("-view v1-find"), "{out}");
     t.wait_for("n2.txt");
+}
+
+#[test]
+fn folders_for_other_tabs() {
+    let mut t = Test::new("tabs");
+    t.open("file-browser", "multiple editable tabs");
+    // The middle button, on a folder and on a file
+    let press = "!pointerdown 0 files:v1-root button=1 seat=c:s target=files:v1-p1";
+    let out = t.send(&format!("{press}-r1"));
+    let wanted = format!("{} name=b", t.path("b"));
+    assert!(
+        out.contains("!new-tab 0 app:f path=") && out.contains(&wanted.replace(" name", "\" name")),
+        "{out}"
+    );
+    let out = t.send(&format!("{press}-r2"));
+    assert!(!out.contains("!new-tab"), "{out}");
+    // A place at the side, with a key held
+    let out = t.send("!pointerdown 1 files:v1-place0 button=0 mod-ctrl seat=c:s");
+    assert!(out.contains("!new-tab 1 app:f"), "{out}");
+    assert!(!out.contains("!navigate"), "{out}");
+    // What is selected
+    t.send("!select 0 files:v1-p1 selected=0-2");
+    let out = t.send(".do app:f name=tab");
+    assert_eq!(out.matches("!new-tab").count(), 2, "{out}");
+    let out = t.send("!pointerdown 2 files:v1-root button=2 target=files:v1-p1-r0");
+    assert!(out.contains("+menu-item v1-do-tab"), "{out}");
+
+    // Without tabs, there is nothing like that.
+    let mut t = editable("no-tabs");
+    let out = t.send("!pointerdown 0 files:v1-root button=1 target=files:v1-p1-r1");
+    assert!(!out.contains("!new-tab"), "{out}");
+    t.send("!select 0 files:v1-p1 selected=0");
+    let out = t.send("!pointerdown 1 files:v1-root button=2 target=files:v1-p1-r0");
+    assert!(!out.contains("do-tab"), "{out}");
+}
+
+#[test]
+fn dropping_on_a_tab() {
+    let mut t = editable("drop-tab");
+    let path = t.path("b");
+    t.send(&format!(
+        "?expand 1 app:g kind=file-view path=\"{path}\" editable"
+    ));
+    t.send("!select 0 files:v1-p1 selected=2");
+    t.send("!dragstart 0 files:v1-p1 index=2 seat=c:s");
+    let out = t.send(".drop app:g drag=files:drag1 action=move");
+    assert!(out.contains("-drag drag1"), "{out}");
+    let end = Instant::now() + Duration::from_secs(10);
+    while !t.folder.join("b/n2.txt").exists() {
+        let left = end.saturating_duration_since(Instant::now());
+        let input = t.inputs.recv_timeout(left).expect("it is moved");
+        t.files.update(input);
+    }
+    assert!(!t.folder.join("n2.txt").exists());
+    // Files of others are asked for.
+    let out = t.send(".drop app:g drag=photos:d1 action=copy");
+    assert!(out.contains("?paste") && out.contains("photos:d1"), "{out}");
 }

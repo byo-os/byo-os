@@ -13,6 +13,7 @@ use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::get;
 
 use crate::folder::{Entry, Folders, Place, describe_kind, describe_size, describe_time};
+use crate::groups::GROUPINGS;
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
 use crate::sources::Sources;
@@ -413,6 +414,7 @@ impl View {
             val("widths", self.widths.clone()),
             val("icon-size", self.size.to_string()),
             val("info", self.panel.is_some().to_string()),
+            val("stacks", self.grouping.name()),
         ];
         props.retain(
             |p| !matches!(p, Prop::Value { key, value } if key == "widths" && value.is_empty()),
@@ -432,6 +434,22 @@ impl View {
                 for (size, label) in SIZES {
                     let is_on = size == self.size;
                     item(page, id(format!("size{size}")), label, "radio", is_on);
+                }
+            }
+            "stacks" => {
+                let has_book = self.desk.is_some();
+                for (grouping, name, label) in GROUPINGS {
+                    let is_on = grouping == self.grouping;
+                    let rows = self.panes.iter().flat_map(|p| &p.rows);
+                    let files = rows.flat_map(|r| match &r.stack {
+                        Some(stack) => &stack.files[..],
+                        None => std::slice::from_ref(&r.entry),
+                    });
+                    // What nobody knows about any file is of no use.
+                    let is_known = grouping.is_known(files.map(|f| &**f), has_book);
+                    if is_on || is_known {
+                        item(page, id(format!("stack-{name}")), label, "radio", is_on);
+                    }
                 }
             }
             _ => {

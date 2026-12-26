@@ -33,8 +33,9 @@ programs, and others can take their place by claiming the same types.
 | `icon-size` | With `view=grid`: 64 px by default |
 | `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
-| `stacks` | With `view=grid`: files of a kind are together in a stack, until someone opens that |
-| `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture |
+| `stacks` | With `view=grid`: files that have something in common are together in a [stack](#stacks), until someone opens that. The value says what: `kind` (also without a value), `opened`, `added`, `modified`, `created`, `size`, `name`, `tags`, `app` or `none` |
+| `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture. It [never scrolls](#where-files-are-on-it) |
+| `tabs` | The app has tabs, so folders can be opened in new ones, see `!new-tab` |
 | `class`, `width`, `height`, `autofocus` | as on views |
 
 People can change most of these themselves, so a prop counts only when the app gives it
@@ -45,13 +46,14 @@ another value. What is selected stays if the view changes.
 | `!select` | `paths`: all files that are selected now, one per line |
 | `!open` | `path`: a file was double-clicked, or Enter pressed. Folders open by themselves |
 | `!navigate` | `path`: another folder is shown, and `name`: what to call it |
-
-| `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size` and `info`. An app that wants to keep that gives it to its next view |
+| `!new-tab` | `path`, `name`: someone wants a folder in a new tab, one event for each. That is the middle button on a folder, Ctrl or ⌘ on a place at the side or in the bar, Ctrl+Enter, and an item in the menu |
+| `!options` | someone shows files in another way: `view`, `sort`, `descending`, `columns`, `widths`, `icon-size`, `info` and `stacks`. An app that wants to keep that gives it to its next view |
 
 Messages: `.open path=` (as if it was double-clicked), `.back`, `.forward`, `.up`, `.navigate path=`, `.reveal path=` (shows where a file
-is), `.new-folder name=` and `.focus`. `.do name=` is for the menus of an app: it does what the
+is), `.new-folder name=` and `.focus`. `.drop drag=` puts what was dropped on something that stands for the view, such as
+its tab, into its folder. It takes the props of `!drop`. `.do name=` is for the menus of an app: it does what the
 keys below do, and `name` is one of `cut`, `copy`, `paste`, `duplicate`, `undo`, `redo`,
-`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`,
+`folder`, `rename`, `trash`, `hidden`, `peek`, `info`, `larger`, `smaller`, `usual-size`, `icons`, `list`, `tree` and `columns`, `tab` for `!new-tab`, `stack-kind` and so on for stacks,
 and for [archives](#archives) `contents`, `extract`, `extract-to`, `compress` and `compress-tar`.
 
 Folders are watched, so what changes on the disk changes on the screen. The lists are those of
@@ -81,6 +83,26 @@ dragging them to it, or with the menu of a folder. That of a place removes it. T
 
 The name of the folder in the bar at the top stands for it, and can be dragged, too.
 
+## Stacks
+
+What files can have in common, and where that comes from:
+
+| `stacks` | |
+|---|---|
+| `kind` | Pictures, documents and so on |
+| `opened` | When it was read last, as the file system says. Linux often only notes that once a day, or not at all |
+| `added` | When it got into the folder. Only the desktop remembers that, from when it first sees a file |
+| `modified`, `created` | Not all file systems know when a file was created |
+| `size`, `name` | The name by its first letter |
+| `tags` | `user.xdg.tags` on Linux, and those of the Finder on macOS. A file with several is in the stack of the first |
+| `app` | The app that it was made or downloaded with: `user.xdg.creator`, or what macOS notes about downloads |
+
+The menu has only those that at least one file knows about, in “Stacks”.
+
+On the desktop, a stack shows its first few files. A click opens it, and files fly from it to their places. Another click
+closes it, also while they still do that. With two fingers, one goes through the files in it without opening it: the one at the
+top changes, with its name, and a click opens that file.
+
 ## On the desktop
 
 `byo-desktop` draws the wallpaper, and the files in `~/Desktop`, or whatever `XDG_DESKTOP_DIR` says, on it.
@@ -94,12 +116,35 @@ Its settings are in the [domain](../settings/SETTINGS.md) `desktop`:
 | `color` | What is around the picture, or all there is without one, as `#rrggbb` |
 | `icons` | `false` if there should be no files |
 | `stacks` | `true` for stacks |
+| `stack-by` | What they are by: `kind` (default) and so on, [as above](#stacks) |
+| `icon-size` | While there is enough space. 64 by default |
+| `sort`, `descending` | As for views |
 | `folder` | Another folder |
+
+The menu of the desktop changes those about files, too.
+
+### Where files are on it
+
+The desktop doesn't scroll, as there is nothing that would say that there is more. Everything fits instead:
+
+1. As long as there is space, icons are as large as people want them.
+2. With more files, they get closer together, and then smaller, down to 32 px with names that one can still read.
+3. What doesn't fit even then is in a stack in the last place, such as “23 more”. A click shows the whole folder in a window.
+   If it is the files of an open stack that don't fit, only those are in one, so opening a stack never moves away others.
+
+Files are in order until someone drags one somewhere else. From then on, all stay where they are, and new ones get the first
+free place, or that where they were dropped. “Sort by” in the menu puts them in order again, and “By hand”, which is
+there as well, brings the places back. Stacks are always in order.
+
+Places are saved as how far they are from the nearest edges, so files at the right stay there on another screen. What is
+shown is always worked out from that. If a screen is too small, files are elsewhere on it, or in the stack at the
+end, but their places aren't changed, so they are back there on a large one. The files with places, and when each file was
+added, are in `~/.local/share/byo-os/files/desktops`. A file that gets another name keeps its place.
 
 ## Changing files
 
 With `editable`, a view does all of this by itself, and the app has nothing to do with it.
-[`apps/explorer`](../../apps/explorer) is just that, in a window.
+[`apps/explorer`](../../apps/explorer) is just that, in windows with [tabs](#in-windows-with-tabs).
 
 | Key | |
 |---|---|
@@ -123,6 +168,21 @@ the view shows what it did before.
 
 Nothing is ever replaced: a file gets a number if there is one with its name. If something goes
 wrong in the middle, what is only half there is removed, and the original stays.
+
+## In windows with tabs
+
+Each tab of `byo-explorer` has a `file-browser` of its own in a [`tab-view`](../controls/TABS.md). It keeps where one was
+before, what is selected and how files are shown, also if the tab is dragged to another window.
+
+| Key | |
+|---|---|
+| Ctrl+T, Ctrl+W | a new tab with the same folder, and close it. The last one closes the window, as Ctrl+Shift+W does |
+| Ctrl+Shift+T | the tab that was closed last, with its folder and how it showed files. It doesn't know what was before that any more |
+| Ctrl+Tab, Ctrl+Shift+Tab | the next tab, and the one before |
+| Ctrl+Shift+\ | all tabs at once |
+
+Files can be dropped on a tab. If they are held over it for a moment, it is shown. The menu “Tabs” can also move a
+tab to a new window, and those of all windows into one.
 
 ## Dialogs
 

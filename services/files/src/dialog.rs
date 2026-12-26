@@ -276,6 +276,7 @@ impl Dialog {
             match one {
                 Told::Open(path) if self.mode == Mode::Open => return Some(self.chosen(&[path])),
                 Told::Run(_) | Told::Act(..) | Told::Options | Told::Measure(..) => {}
+                Told::Tab(_) | Told::Settle => {}
                 Told::Selected | Told::Open(_) | Told::Moved => {
                     if self.mode == Mode::Save
                         && let Some(file) = self.view.single().filter(|e| !e.is_folder)

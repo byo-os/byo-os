@@ -9,6 +9,7 @@ use byo_kit::page::shorten;
 use byo_kit::props::{get, has};
 
 use crate::folder::{Entry, Folders, Sort};
+use crate::groups::Grouping;
 use crate::ops::{self, Job};
 use crate::page::{Files as _, Page};
 use crate::place;
@@ -24,8 +25,9 @@ type Item = (&'static str, &'static str, &'static str);
 /// How long after doing something someone still waits for what comes of it
 const SOON: Duration = Duration::from_secs(5);
 
-const FILES: [Item; 18] = [
+const FILES: [Item; 19] = [
     ("open", "Open", "Enter"),
+    ("tab", "Open in new tab", "Ctrl+Enter"),
     ("with", "Open with", ""),
     ("contents", "Show contents", ""),
     ("extract", "Extract here", ""),
@@ -45,11 +47,12 @@ const FILES: [Item; 18] = [
     ("favor", "Add to the sidebar", ""),
 ];
 
-const FOLDER: [Item; 9] = [
+const FOLDER: [Item; 10] = [
     ("folder", "New folder", "Ctrl+Shift+N"),
     ("paste", "Paste", "Ctrl+V"),
     ("*move-here", "Move here", "Ctrl+Alt+V"),
     ("", "", ""),
+    ("stacks", "Stacks", ""),
     ("sort", "Sort by", ""),
     ("size", "Icon size", ""),
     ("column", "Show", ""),
@@ -58,8 +61,9 @@ const FOLDER: [Item; 9] = [
 ];
 
 /// Files that a source shows, such as those in an archive
-const PLACED: [Item; 12] = [
+const PLACED: [Item; 13] = [
     ("open", "Open", "Enter"),
+    ("tab", "Open in new tab", "Ctrl+Enter"),
     ("extract-to", "Copy to…", ""),
     ("", "", ""),
     ("cut", "Cut", "Ctrl+X"),
@@ -107,6 +111,7 @@ pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
         "undo" => ("z", CTRL),
         "redo" => ("z", BOTH),
         "folder" => ("n", BOTH),
+        "tab" => ("Enter", CTRL),
         "rename" => ("F2", &[]),
         "trash" => ("Delete", &[]),
         "hidden" => ("h", CTRL),
@@ -175,6 +180,9 @@ impl View {
         let pane = self.pane_with(path)?;
         let rows = &self.panes[pane].rows;
         let row = rows.iter().position(|r| r.entry.path == path)?;
+        if self.is_desk() {
+            return Some((pane, row, self.tile_id(path)?));
+        }
         let id = format!("{}-r{row}", self.pane_id(&self.panes[pane]));
         self.panes[pane]
             .made
@@ -206,7 +214,9 @@ impl View {
         let end = name.rfind('.').filter(|d| *d > 0 && !is_folder);
         let rest = end.map_or(0, |d| name[d..].chars().count());
         self.renaming = Some((path, name));
-        page.remove("text", &format!("{id}-n"));
+        if !self.is_desk() {
+            page.remove("text", &format!("{id}-n"));
+        }
         self.redraw_row(pane, row, page);
         let field = format!("{id}-e");
         page.focus(&field, seat);
@@ -226,7 +236,10 @@ impl View {
         }
     }
 
-    fn redraw_row(&self, pane: usize, row: usize, page: &mut Page) {
+    fn redraw_row(&mut self, pane: usize, row: usize, page: &mut Page) {
+        if self.is_desk() {
+            return self.show_desk(page);
+        }
         let pane = &self.panes[pane];
         page.patch_with(self.list_kind(), &self.pane_id(pane), |page| {
             self.draw_row(pane, row, page);
@@ -237,7 +250,9 @@ impl View {
     pub(crate) fn finish_renaming(&mut self, is_wanted: bool, page: &mut Page) -> Option<Told> {
         let (path, name) = self.renaming.take()?;
         if let Some((pane, row, id)) = self.row_of(&path) {
-            page.remove("text-field", &format!("{id}-e"));
+            if !self.is_desk() {
+                page.remove("text-field", &format!("{id}-e"));
+            }
             self.redraw_row(pane, row, page);
         }
         let name = name.trim();
@@ -484,9 +499,19 @@ impl View {
         let mut parts = id.strip_prefix(&*self.prefix)?.split('-').skip(1);
         let number: u64 = parts.next()?.strip_prefix('p')?.parse().ok()?;
         let pane = self.panes.iter().position(|p| p.number == number)?;
-        let row = parts.next().and_then(|r| r.strip_prefix('r')?.parse().ok());
+        let part = parts.next();
+        let row = match self.is_desk() {
+            true => part.and_then(|t| self.row_at(t.strip_prefix('f')?.parse().ok()?)),
+            false => part.and_then(|r| r.strip_prefix('r')?.parse().ok()),
+        };
         let row = row.filter(|r| *r < self.panes[pane].rows.len());
         Some((pane, row))
+    }
+
+    /// What can be opened in tabs of what is selected
+    fn folders_chosen(&self) -> Vec<PathBuf> {
+        let chosen = self.selected.iter().filter_map(|p| self.entry_of(p));
+        chosen.filter_map(|e| self.leads_to(e)).collect()
     }
 
     /// The folder that something would get into there, and the object that is for it.
@@ -508,6 +533,10 @@ impl View {
             .map(|r| (r, &pane.rows[r].entry))
             .and_then(|(r, e)| Some((r, self.leads_to(e)?)));
         Some(match folder {
+            Some((row, path)) if self.is_desk() => {
+                let tile = self.tile_id(&pane.rows[row].entry.path)?;
+                (path, ("view", tile))
+            }
             Some((row, path)) => (path, ("list-item", format!("{id}-r{row}"))),
             None => (pane.folder.clone(), ("view", format!("{id}-pane"))),
         })
@@ -616,14 +645,26 @@ impl View {
                 }
                 self.choose_item(name, seat, folders, page, told);
             }
+            ("pointerdown", "root") if get(props, "button") == Some("1") => {
+                let at = get(props, "target").and_then(|t| self.at(t));
+                let row = at.and_then(|(pane, row)| self.panes[pane].rows.get(row?));
+                let folder = row.filter(|r| r.stack.is_none());
+                let folder = folder.and_then(|r| self.leads_to(&r.entry));
+                let Some(folder) = folder.filter(|_| self.settings.has_tabs) else {
+                    return Some(false);
+                };
+                told.push(Told::Tab(folder));
+            }
             ("pointerdown", "root") => {
                 let is_second = get(props, "button") == Some("2");
                 let at = self.at(get(props, "target")?).filter(|_| is_second);
                 let Some((pane, row)) = at else {
                     return Some(false);
                 };
-                let row = row.map(|r| &self.panes[pane].rows[r].entry.path);
-                let is_for_files = row.is_some_and(|p| self.selected.contains(p));
+                let row = row.map(|r| self.panes[pane].rows[r].files());
+                let is_for_files = row.is_some_and(|files| {
+                    !files.is_empty() && files.iter().all(|f| self.selected.contains(&f.path))
+                });
                 self.active = pane;
                 let place = [("x", "client-x"), ("y", "client-y")];
                 let place = place.map(|(n, from)| val(n, get(props, from).unwrap_or("0")));
@@ -661,6 +702,9 @@ impl View {
                 }
                 _ => told.extend(selected.into_iter().map(Told::Open)),
             },
+            "tab" if self.settings.has_tabs => {
+                told.extend(self.folders_chosen().into_iter().map(Told::Tab));
+            }
             "contents" => {
                 if let Some(path) = self.single().and_then(|e| e.mount.clone()) {
                     told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
@@ -695,6 +739,10 @@ impl View {
             }
             "info" => self.toggle_panel(page, told),
             "favor" => told.push(act(Act::Favor(selected, true))),
+            "by-hand" => {
+                self.set_by_hand(true);
+                self.reload_all(folders, page);
+            }
             _ => {
                 let number = |start| name.strip_prefix(start)?.parse::<usize>().ok();
                 let place = |n: usize| Some(self.places.get(n)?.path.clone());
@@ -704,6 +752,9 @@ impl View {
                     told.push(act(Act::Favor(vec![path], false)));
                 } else if let Some(size) = number("size") {
                     told.extend(self.change(seat, folders, page, |v| v.set_size(size as u32)));
+                } else if let Some(name) = name.strip_prefix("stack-") {
+                    self.group(Grouping::parse(name));
+                    self.reload_all(folders, page);
                 } else if let Some(name) = name.strip_prefix("column-") {
                     let sort = Sort::parse(name);
                     told.extend(self.change(seat, folders, page, |v| v.toggle_column(sort)));
@@ -805,8 +856,11 @@ impl View {
                 }
                 let is_on = match *name {
                     "with" if !is_file => continue,
+                    "tab" if !self.settings.has_tabs || self.folders_chosen().is_empty() => {
+                        continue;
+                    }
                     "favor" if !self.settings.is_browser || !is_folder => continue,
-                    "size" if self.mode != Mode::Grid => continue,
+                    "size" | "stacks" if self.mode != Mode::Grid => continue,
                     "column" if !matches!(self.mode, Mode::List | Mode::Tree) => continue,
                     // There is no place for it on the desktop.
                     "info" if self.settings.is_desktop => continue,
@@ -839,14 +893,26 @@ impl View {
                 }
                 let id = format!("{}-do-{name}", self.prefix);
                 match *name {
-                    "size" | "column" => {
+                    "size" | "column" | "stacks" => {
                         page.put_with("menu-item", &id, &props, |page| self.note_items(name, page));
                     }
                     "sort" => page.put_with("menu-item", &id, &props, |page| {
+                        // Where people have put files on the desktop isn't lost by sorting.
+                        let is_by_hand = self.is_by_hand();
+                        if self.can_arrange() && (is_by_hand || self.has_spots()) {
+                            let id = format!("{}-do-by-hand", self.prefix);
+                            let mut props = vec![val("label", "By hand"), val("type", "radio")];
+                            byo_kit::page::flag_if(&mut props, "checked", is_by_hand);
+                            page.put("menu-item", &id, &props);
+                        }
                         for (sort, label) in SORTS {
                             let id = format!("{}-do-by-{}", self.prefix, sort.name());
                             let mut props = vec![val("label", label), val("type", "radio")];
-                            byo_kit::page::flag_if(&mut props, "checked", self.sort.0 == sort);
+                            byo_kit::page::flag_if(
+                                &mut props,
+                                "checked",
+                                self.sort.0 == sort && !is_by_hand,
+                            );
                             page.put("menu-item", &id, &props);
                         }
                     }),

@@ -13,10 +13,12 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 
 use crate::banner::Banner;
+use crate::desk::Desk;
 use crate::folder::{
     Content, Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time,
     home, matches, search_of, search_path,
 };
+use crate::groups::{self, Grouping};
 use crate::ops::Job;
 use crate::page::{Files as _, Page};
 use crate::panel::{Hover, Panel};
@@ -97,8 +99,8 @@ pub struct Settings {
     pub is_desktop: bool,
     /// Names on it are dark, as the picture is bright.
     pub has_dark_names: bool,
-    /// Files of a kind are together, until someone opens that.
-    pub has_stacks: bool,
+    /// What files have in common that are together, until someone opens that
+    pub stacks: Grouping,
     /// Patterns, any of which names have to match.
     pub filter: Vec<String>,
     pub sort: Option<(Sort, bool)>,
@@ -108,6 +110,8 @@ pub struct Settings {
     pub size: Option<u32>,
     /// Whether there is a panel about what is selected
     pub has_info: bool,
+    /// Whether the app has tabs, so that folders can be opened in others
+    pub has_tabs: bool,
     /// What the toolbar is called, if people can change it, and the window that it is in
     pub toolbar: Option<String>,
     pub window: Option<String>,
@@ -117,7 +121,7 @@ pub struct Settings {
 }
 
 impl Settings {
-    fn color_on_desktop(&self) -> Option<&'static str> {
+    pub(crate) fn color_on_desktop(&self) -> Option<&'static str> {
         self.is_desktop.then_some(match self.has_dark_names {
             true => "text-zinc-900 font-medium",
             false => "text-white text-shadow font-medium",
@@ -139,7 +143,10 @@ impl Settings {
             is_editable: is("editable"),
             is_desktop: is("desktop"),
             has_dark_names: get("desktop") == Some("dark"),
-            has_stacks: is("stacks"),
+            stacks: match is("stacks") {
+                true => get("stacks").map_or(Grouping::Kind, Grouping::parse),
+                false => Grouping::None,
+            },
             filter: patterns(get("filter").unwrap_or_default()),
             sort: get("sort").map(|s| (Sort::parse(s), is("descending"))),
             columns: get("columns").map(|c| {
@@ -149,6 +156,7 @@ impl Settings {
             widths: get("widths").unwrap_or_default().to_owned(),
             size: get("icon-size").and_then(|s| s.parse().ok()),
             has_info: is("info"),
+            has_tabs: is("tabs"),
             toolbar: get("toolbar").map(str::to_owned),
             window: get("window").map(str::to_owned),
             class: get("class").unwrap_or_default().to_owned(),
@@ -156,30 +164,6 @@ impl Settings {
                 .cloned()
                 .collect(),
         }
-    }
-}
-
-/// What a stack is called that a file belongs to
-fn group_of(kind: &str) -> &'static str {
-    const DOCUMENTS: [&str; 8] = [
-        "application/pdf",
-        "application/msword",
-        "application/vnd.",
-        "application/rtf",
-        "application/epub",
-        "application/json",
-        "application/xml",
-        "text/",
-    ];
-    const ARCHIVES: [&str; 6] = ["zip", "tar", "gzip", "7z", "rar", "compress"];
-    match kind.split('/').next() {
-        Some("image") => "Pictures",
-        Some("video") => "Videos",
-        Some("audio") => "Music",
-        Some("font") => "Fonts",
-        _ if ARCHIVES.iter().any(|a| kind.contains(a)) => "Archives",
-        _ if DOCUMENTS.iter().any(|d| kind.starts_with(d)) => "Documents",
-        _ => "Others",
     }
 }
 
@@ -196,6 +180,19 @@ fn special_name(path: &Path) -> Option<&'static str> {
 /// What to call a folder
 pub fn name_of(path: &Path) -> String {
     special_name(path).map_or_else(|| place::name_of(path), str::to_owned)
+}
+
+fn has_command(props: &[Prop]) -> bool {
+    has(props, "mod-ctrl") || has(props, "mod-meta")
+}
+
+/// Whether a press is one that opens something in another tab, as in browsers
+pub(crate) fn wants_tab(props: &[Prop]) -> bool {
+    match get(props, "button") {
+        Some("1") => true,
+        None | Some("0") => has_command(props),
+        _ => false,
+    }
 }
 
 fn is_false(prop: &Prop) -> bool {
@@ -269,6 +266,8 @@ pub enum Told {
     Selected,
     /// Someone has double-clicked on a file.
     Open(PathBuf),
+    /// Someone wants a folder in another tab.
+    Tab(PathBuf),
     /// It shows another folder.
     Moved,
     /// Files should be other than they are.
@@ -279,13 +278,15 @@ pub enum Told {
     Options,
     /// It wants to know how large these are, until the flag is set.
     Measure(Vec<PathBuf>, Arc<AtomicBool>),
+    /// It wants to know when files have arrived in the stacks that they go to.
+    Settle,
 }
 
 #[derive(Debug, Clone, PartialEq)]
 pub(crate) struct Row {
     pub(crate) entry: Rc<Entry>,
     pub(crate) depth: usize,
-    /// If it isn't a file, but several of the same kind
+    /// If it isn't a file, but several that have something in common
     pub(crate) stack: Option<Rc<Stack>>,
 }
 
@@ -297,7 +298,7 @@ pub(crate) struct Stack {
 
 impl Row {
     /// The files that it stands for
-    fn files(&self) -> &[Rc<Entry>] {
+    pub(crate) fn files(&self) -> &[Rc<Entry>] {
         match &self.stack {
             // Those are there by themselves.
             Some(stack) if stack.is_open => &[],
@@ -374,6 +375,10 @@ pub struct View {
     pub(crate) login: (String, String),
     /// The archive that someone looks into, and what is in it once that is known
     pub(crate) inside: Option<(PathBuf, Option<Rc<Content>>)>,
+    /// What files are together in stacks
+    pub(crate) grouping: Grouping,
+    /// If it is the desktop, it places files itself.
+    pub(crate) desk: Option<Box<Desk>>,
 }
 
 impl View {
@@ -387,6 +392,8 @@ impl View {
             mode: settings.mode.unwrap_or_default(),
             sort: settings.sort.unwrap_or_default(),
             show_hidden: settings.show_hidden,
+            grouping: settings.stacks,
+            desk: settings.is_desktop.then(Box::default),
             shown: settings.columns.clone().unwrap_or(SHOWN.to_vec()),
             widths: settings.widths.clone(),
             size: settings.size.unwrap_or(LARGE).clamp(32, 256),
@@ -499,7 +506,7 @@ impl View {
     fn load(&self, pane: &mut Pane, folders: &mut Folders) {
         pane.rows.clear();
         pane.note = self.load_folder(pane, &pane.folder.clone(), 0, folders);
-        if self.settings.has_stacks && self.mode == Mode::Grid {
+        if self.grouping != Grouping::None && self.mode == Mode::Grid {
             self.stack(pane);
         }
         if self.settings.is_desktop {
@@ -516,30 +523,32 @@ impl View {
         }
     }
 
-    /// Put files of the same kind together. Folders and what is alone stay as they are.
+    /// Put files together that have something in common. Folders and what is alone stay as they are.
     fn stack(&self, pane: &mut Pane) {
         let rows = std::mem::take(&mut pane.rows);
         let (folders, files): (Vec<_>, Vec<_>) = rows.into_iter().partition(|r| r.entry.is_folder);
-        let mut stacks: Vec<(&str, Vec<Row>)> = Vec::new();
+        let now = jiff::Zoned::now();
+        let book = self.desk.as_ref().map(|d| &d.book);
+        let mut stacks: Vec<((u32, String), Vec<Row>)> = Vec::new();
         for row in files {
-            let name = group_of(row.entry.kind);
+            let added = book.and_then(|b| b.added(&row.entry.name));
+            let name = self.grouping.stack_of(&row.entry, added, &now);
             match stacks.iter_mut().find(|(n, _)| *n == name) {
                 Some((_, all)) => all.push(row),
                 None => stacks.push((name, vec![row])),
             }
         }
-        stacks.sort_by_key(|(name, _)| *name);
+        stacks.sort_by(|a, b| a.0.cmp(&b.0));
         pane.rows = folders;
-        for (name, all) in stacks {
+        for ((_, name), all) in stacks {
             if all.len() < 2 {
                 pane.rows.extend(all);
                 continue;
             }
-            // No file can have that path.
-            let path = PathBuf::from(format!("\0{name}"));
+            let path = groups::path_of(&name);
             let is_open = pane.open.contains(&path);
             let files = all.iter().map(|r| r.entry.clone()).collect();
-            let entry = Entry::group(name, path);
+            let entry = Entry::group(&name, path);
             pane.rows.push(Row {
                 entry: Rc::new(entry),
                 depth: 0,
@@ -593,6 +602,7 @@ impl View {
     }
 
     fn load_all(&mut self, folders: &mut Folders) {
+        self.note_files(folders);
         let mut panes = std::mem::take(&mut self.panes);
         for pane in &mut panes {
             self.load(pane, folders);
@@ -615,9 +625,8 @@ impl View {
             && let Some(pane) = self.pane_with(first)
         {
             self.selected = std::mem::take(&mut self.coming);
-            let chosen = self.chosen(&self.panes[pane].rows);
-            let id = self.pane_id(&self.panes[pane]);
-            page.message("select", &id, &[val("selected", chosen)]);
+            self.has_landed();
+            self.show_chosen(pane, page);
             is_new = true;
             if let Some(seat) = self.naming.take() {
                 self.rename(&seat, page);
@@ -625,7 +634,8 @@ impl View {
         }
         let before = self.selected.len();
         let is_there = |p: &PathBuf| {
-            let is_shown = |pane: &Pane| pane.rows.iter().any(|r| r.entry.path == *p);
+            let is_it = |r: &Row| r.entry.path == *p || r.files().iter().any(|f| f.path == *p);
+            let is_shown = |pane: &Pane| pane.rows.iter().any(is_it);
             // It is in one that isn't shown any more, or not yet.
             p.parent() != Some(path) || self.panes.iter().any(is_shown)
         };
@@ -640,7 +650,13 @@ impl View {
 
     /// Make the rows of a pane anew, and show what is different.
     fn reload(&mut self, index: usize, folders: &mut Folders, page: &mut Page) {
+        self.note_files(folders);
         let mut pane = self.panes.remove(index);
+        if self.is_desk() {
+            self.load(&mut pane, folders);
+            self.panes.insert(index, pane);
+            return self.show_desk(page);
+        }
         let before = std::mem::take(&mut pane.rows);
         let was = (self.chosen(&before), pane.note.clone());
         self.load(&mut pane, folders);
@@ -668,6 +684,16 @@ impl View {
             page.message("select", &id, &[val("selected", chosen)]);
         }
         self.panes.insert(index, pane);
+    }
+
+    /// Have a list look as if what is selected were selected in it.
+    fn show_chosen(&mut self, pane: usize, page: &mut Page) {
+        if self.is_desk() {
+            return self.show_desk(page);
+        }
+        let pane = &self.panes[pane];
+        let chosen = [val("selected", self.chosen(&pane.rows))];
+        page.message("select", &self.pane_id(pane), &chosen);
     }
 
     /// Which rows are selected, in the way that lists say it.
@@ -762,6 +788,7 @@ impl View {
             self.draw_bar(page);
         }
         page.commands.extend(b"\n}");
+        self.tell_desk(&mut told);
         told
     }
 
@@ -953,6 +980,7 @@ impl View {
     fn draw_body(&mut self, page: &mut Page) {
         let chosen: Vec<String> = self.panes.iter().map(|p| self.chosen(&p.rows)).collect();
         let mut panes = std::mem::take(&mut self.panes);
+        let mut desk = self.desk.take();
         let id = self.body_id();
         if self.mode == Mode::Columns {
             let props = [
@@ -973,11 +1001,17 @@ impl View {
                 "relative flex-col flex-1 min-h-0 w-full overflow-clip",
                 |page| {
                     for (pane, chosen) in panes.iter_mut().zip(&chosen) {
-                        self.draw_pane(pane, chosen, page);
+                        match &mut desk {
+                            Some(desk) if self.mode == Mode::Grid => {
+                                self.draw_desk(desk, pane, page);
+                            }
+                            _ => self.draw_pane(pane, chosen, page),
+                        }
                     }
                 },
             );
         }
+        self.desk = desk;
         self.panes = panes;
     }
 
@@ -1067,7 +1101,7 @@ impl View {
         });
     }
 
-    fn put_note(&self, pane: &Pane, page: &mut Page) {
+    pub(crate) fn put_note(&self, pane: &Pane, page: &mut Page) {
         let id = format!("{}-note", self.pane_id(pane));
         let class = "absolute left-0 top-16 w-full items-center justify-center pointer-events-none";
         page.view(&id, class, |page| {
@@ -1209,21 +1243,13 @@ impl View {
         page.put_with("list-item", &id, &props, |page| {
             page.view(&part("s"), "relative w-16 h-16 shrink-0", |page| {
                 if stack.is_open {
-                    let class = "absolute left-2 top-2 w-12 h-12 rounded-xl bg-black/25 items-center \
-                                 justify-center";
-                    return page.view(&part("o"), class, |page| {
+                    return page.view(&part("o"), OPEN_STACK, |page| {
                         page.text(&part("os"), "▾", "text-2xl text-white");
                     });
                 }
-                // The last one is at the top.
-                const PLACES: [&str; 3] = [
-                    "absolute left-2 -top-1 rotate-6 scale-90",
-                    "absolute -left-2 top-0 -rotate-6 scale-95",
-                    "absolute left-0 top-1",
-                ];
-                let shown = stack.files.len().min(3);
+                let shown = stack.files.len().min(IN_STACK.len());
                 let files = stack.files[..shown].iter().rev();
-                for (i, (file, class)) in files.zip(&PLACES[3 - shown..]).enumerate() {
+                for (i, (file, class)) in files.zip(&IN_STACK[3 - shown..]).enumerate() {
                     page.view(&part(&format!("f{i}")), class, |page| {
                         page.icon(&part(&format!("f{i}i")), file, LARGE);
                     });
@@ -1231,7 +1257,11 @@ impl View {
             });
             let label = format!("{} ({})", pane.rows[index].entry.name, stack.files.len());
             let color = self.settings.color_on_desktop().unwrap_or("text-fg");
-            page.text(&part("n"), &label, &format!("text-xs text-center w-full {color}"));
+            page.text(
+                &part("n"),
+                &label,
+                &format!("text-xs text-center w-full {color}"),
+            );
         });
     }
 
@@ -1247,7 +1277,7 @@ impl View {
     }
 
     /// A window that shows what is in the chosen file, or none
-    fn show_peek(&mut self, is_on: bool, folders: &mut Folders, page: &mut Page) {
+    pub(crate) fn show_peek(&mut self, is_on: bool, folders: &mut Folders, page: &mut Page) {
         let id = format!("{}-peek", self.prefix);
         let Some(entry) = self.single().filter(|_| is_on).cloned() else {
             return self.close_peek(page);
@@ -1402,6 +1432,12 @@ impl View {
         {
             self.size = size.clamp(32, 256);
         }
+        if old.stacks != self.settings.stacks {
+            self.group(self.settings.stacks);
+        }
+        if self.settings.is_desktop != self.desk.is_some() {
+            self.desk = self.settings.is_desktop.then(Box::default);
+        }
         if old.has_info != self.settings.has_info {
             self.panel = self.settings.has_info.then(Panel::default);
         }
@@ -1423,7 +1459,12 @@ impl View {
 
     /// The other way around if it is sorted by that already
     pub(crate) fn sort_by(&mut self, sort: Sort, folders: &mut Folders, page: &mut Page) {
-        let is_down = self.sort.0 == sort && !self.sort.1;
+        // Files that people have put somewhere are only put in order again.
+        let is_down = match self.is_by_hand() {
+            true => self.sort.1,
+            false => self.sort.0 == sort && !self.sort.1,
+        };
+        self.set_by_hand(false);
         self.set_sort((sort, is_down), folders, page);
     }
 
@@ -1433,6 +1474,14 @@ impl View {
         if matches!(self.mode, Mode::List | Mode::Tree) {
             let id = self.pane_id(&self.panes[0]);
             page.patch("list-view", &id, &self.sort_props());
+        }
+    }
+
+    /// Have other files be together. What was opened isn't there any more.
+    pub(crate) fn group(&mut self, grouping: Grouping) {
+        self.grouping = grouping;
+        for pane in &mut self.panes {
+            pane.open.retain(|p| !groups::is_stack(p));
         }
     }
 
@@ -1675,6 +1724,7 @@ impl View {
     /// See what else has to change after something did.
     pub fn finish(&mut self, before: &[Prop], page: &mut Page, told: &mut Vec<Told>) {
         self.update_panel(page, told);
+        self.tell_desk(told);
         if self.options() != before {
             told.push(Told::Options);
         }
@@ -1702,6 +1752,10 @@ impl View {
             .flatten()
             .and_then(|n| self.panes.iter().position(|p| p.number == n));
         if let Some(pane) = pane {
+            if self.is_desk() {
+                let tile = parts.next().and_then(number);
+                return self.desk_event(kind, tile, props, &seat, folders, page, told);
+            }
             if let Some(row) = parts.next() {
                 // The sign that opens a folder in a tree
                 let row = number(row).filter(|_| parts.next() == Some("t"));
@@ -1750,6 +1804,14 @@ impl View {
             }
             _ => {}
         }
+        if kind == "pointerdown"
+            && wants_tab(props)
+            && let Some(path) = self.place_at(first)
+            && self.settings.has_tabs
+        {
+            told.push(Told::Tab(path));
+            return true;
+        }
         // Those in the bar are controls.
         let is_pressed = kind == "pointerdown" && matches!(get(props, "button"), None | Some("0"));
         if !is_pressed && kind != "press" {
@@ -1775,19 +1837,20 @@ impl View {
             ("mode", Some(name)) => {
                 self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
             }
-            (first, _) => {
-                let index = |start| first.strip_prefix(start)?.parse::<usize>().ok();
-                let place = index("place").and_then(|i| Some(self.places.get(i)?.path.clone()));
-                let trail =
-                    index("trail").and_then(|i| place::trail(self.here()).into_iter().nth(i));
-                match place.or(trail) {
-                    Some(path) => self.change(&seat, folders, page, |v| v.navigate(path)),
-                    None => return false,
-                }
-            }
+            (first, _) => match self.place_at(first) {
+                Some(path) => self.change(&seat, folders, page, |v| v.navigate(path)),
+                None => return false,
+            },
         };
         told.extend(changes);
         true
+    }
+
+    /// The folder that something at the side or in the bar leads to
+    fn place_at(&self, part: &str) -> Option<PathBuf> {
+        let index = |start| part.strip_prefix(start)?.parse::<usize>().ok();
+        let place = index("place").and_then(|i| Some(self.places.get(i)?.path.clone()));
+        place.or_else(|| place::trail(self.here()).into_iter().nth(index("trail")?))
     }
 
     #[expect(clippy::too_many_arguments, reason = "all are needed for some event")]
@@ -1834,6 +1897,9 @@ impl View {
                 }
                 let to = self.leads_to(&entry);
                 match to.filter(|_| !self.settings.is_desktop) {
+                    Some(path) if self.settings.has_tabs && has_command(props) => {
+                        told.push(Told::Tab(path));
+                    }
                     Some(path) => {
                         told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                     }
@@ -1855,7 +1921,7 @@ impl View {
         true
     }
 
-    fn select(
+    pub(crate) fn select(
         &mut self,
         pane: usize,
         rows: Vec<(usize, usize)>,
@@ -1963,6 +2029,10 @@ impl View {
             return false;
         }
         let changes = match key {
+            "Enter" if ctrl && self.settings.has_tabs => {
+                self.choose_item("tab", seat, folders, page, told);
+                return true;
+            }
             "[" if ctrl => self.change(seat, folders, page, Self::back),
             "]" if ctrl => self.change(seat, folders, page, Self::forward),
             // As on a Mac
@@ -2061,6 +2131,9 @@ impl View {
         let id = self.pane_id(&self.panes[pane]);
         self.active = pane;
         self.select(pane, vec![(row, row)], folders, page, told);
+        if self.is_desk() {
+            return self.go_to(row, page);
+        }
         page.message("select", &id, &[val("selected", row.to_string())]);
     }
 
@@ -2117,6 +2190,17 @@ impl View {
         true
     }
 }
+
+/// How files are on top of each other in a stack. The last one is at the top.
+pub(crate) const IN_STACK: [&str; 3] = [
+    "absolute left-0 top-0 translate-x-2 -translate-y-1 rotate-6 scale-90",
+    "absolute left-0 top-0 -translate-x-2 -rotate-6 scale-95",
+    "absolute left-0 top-0 translate-y-1",
+];
+
+/// What is there instead while it is open
+pub(crate) const OPEN_STACK: &str =
+    "absolute left-2 top-2 right-2 bottom-2 rounded-xl bg-black/25 items-center justify-center";
 
 /// What lists show besides names, unless someone wants something else
 const SHOWN: [Sort; 3] = [Sort::Size, Sort::Modified, Sort::Kind];

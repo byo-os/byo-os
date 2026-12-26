@@ -37,6 +37,9 @@ const CUT_OR_COPIED: &str = "x-special/gnome-copied-files";
 const WANTED: &str =
     "x-special/gnome-copied-files,text/uri-list,image/png,image/*,video/*,audio/*,text/plain";
 
+/// Instead of an action: files are only put somewhere else on the desktop.
+const ARRANGE: &str = "arrange";
+
 /// So much goes through the pipe. More is given as a file.
 const MAX_TEXT: usize = 64 * 1024;
 
@@ -205,6 +208,21 @@ impl Work {
 }
 
 /// Whether both are on the same disk, so that moving is only another name.
+/// Whether files that are dragged to a folder are moved or copied there
+fn action_for(paths: &[PathBuf], folder: &Path, props: &[Prop]) -> &'static str {
+    let is_near = || {
+        let mut all = paths.iter();
+        all.all(|p| transfer::is_same_mount(p, folder) || is_same_disk(p, folder))
+    };
+    match get(props, "action").filter(|_| has(props, "chosen")) {
+        Some("copy") => "copy",
+        Some("move") => "move",
+        // Without a key, it is what one mostly wants.
+        _ if is_near() => "move",
+        _ => "copy",
+    }
+}
+
 fn is_same_disk(a: &Path, b: &Path) -> bool {
     let disk = |p: &Path| std::fs::metadata(p).map(|i| i.dev()).ok();
     disk(a).is_some_and(|d| Some(d) == disk(b))
@@ -1023,19 +1041,12 @@ impl Files {
                 let is_right = paths.iter().all(|p| p.is_dir());
                 return is_right.then_some((folder, place, "copy"));
             }
-            let is_near = || {
-                let mut all = paths.iter();
-                all.all(|p| transfer::is_same_mount(p, &folder) || is_same_disk(p, &folder))
-            };
-            let action = match get(props, "action").filter(|_| has(props, "chosen")) {
-                Some("copy") => "copy",
-                Some("move") => "move",
-                // Without a key, it is what one mostly wants.
-                _ if is_near() => "move",
-                _ => "copy",
-            };
+            let action = action_for(paths, &folder, props);
             let is_into_itself = paths.iter().any(|p| place::is_inside(&folder, p));
             let is_there = action == "move" && paths.iter().all(|p| p.parent() == Some(&folder));
+            if is_there && !is_into_itself && view.can_arrange() {
+                return Some((folder, place, ARRANGE));
+            }
             (!is_into_itself && !is_there).then_some((folder, place, action))
         });
         let (over, place) = match place {
@@ -1046,11 +1057,16 @@ impl Files {
         let at = over.as_ref().zip(place.as_ref());
         let at = at.map(|((folder, _), (_, id))| (folder.clone(), id.clone()));
         let at = at.or_else(|| archive.map(|(folder, (_, id))| (folder, id)));
-        view.show_over(place, &mut page);
+        // Anywhere on the desktop is right, so there is nothing to show.
+        let is_arranged = over.as_ref().is_some_and(|(_, action)| action == ARRANGE);
+        view.show_over(place.filter(|_| !is_arranged), &mut page);
         let told = view.hover(at.as_ref(), &mut self.folders, &mut page);
         page.send(&self.out);
         self.tell(object, told);
-        let action = over.as_ref().map(|(_, action)| action.clone());
+        let action = over.as_ref().map(|(_, action)| match &**action {
+            ARRANGE => "move".to_owned(),
+            other => other.to_owned(),
+        });
         match over {
             Some(over) => self.work.over.insert(drag.to_owned(), over),
             None => self.work.over.remove(drag),
@@ -1065,6 +1081,21 @@ impl Files {
             return;
         };
         let local = drag.split_once(':').map_or(drag, |(_, id)| id);
+        let at = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
+        let at = (at("x"), at("y"));
+        if let Some(Object::View(view)) = self.objects.get_mut(object)
+            && view.is_desk()
+        {
+            if let Some(paths) = self.work.drags.get(local).filter(|_| action == ARRANGE) {
+                let mut page = Page::new(&mut self.icons);
+                view.arrange_at(paths, at, &mut page);
+                page.send(&self.out);
+                return self.end_drag(local, true);
+            }
+            if folder == view.path {
+                view.land_at(at);
+            }
+        }
         match self.work.drags.get(local).cloned() {
             Some(paths) if folder.as_os_str().is_empty() => {
                 self.favor(object, &paths, true);
@@ -1080,6 +1111,33 @@ impl Files {
             }
             None => self.ask_for_files(object, folder, drag, None, true, false),
         }
+    }
+
+    /// Something was dropped on what an app has for a view, such as its tab.
+    pub fn drop_here(&mut self, object: &str, props: &[Prop]) {
+        let Some(Object::View(view)) = self.objects.get(object) else {
+            return;
+        };
+        let folder = view.here().to_owned();
+        let drag = get(props, "drag").unwrap_or_default();
+        let local = drag.split_once(':').map_or(drag, |(_, id)| id);
+        if drag.is_empty() || !self.sources.can(&folder, "write") {
+            return self.end_drag(local, true);
+        }
+        let Some(paths) = self.work.drags.get(local).cloned() else {
+            return self.ask_for_files(object, folder, drag, None, true, false);
+        };
+        self.end_drag(local, true);
+        let action = action_for(&paths, &folder, props);
+        let is_there = action == "move" && paths.iter().all(|p| p.parent() == Some(&*folder));
+        if is_there || paths.iter().any(|p| place::is_inside(&folder, p)) {
+            return;
+        }
+        let job = match action {
+            "move" => Job::Move(paths, folder),
+            _ => Job::Copy(paths, folder),
+        };
+        self.run(object, job);
     }
 
     /// Nothing is dragged there any more. With `is_back`, it shows the folder from before.

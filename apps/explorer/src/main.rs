@@ -1,17 +1,22 @@
 //! Windows with files.
 //!
 //! All that one can do with files is up to the files daemon and its `file-browser`. This gives it
-//! a window, and opens files with the apps for them.
+//! a window with tabs, and opens files with the apps for them.
+
+mod tabs;
 
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::PathBuf;
+use std::time::Instant;
 
 use byo::protocol::ResponseKind;
 use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+
+use crate::tabs::{Closed, Tab, Window};
 
 const APP: &str = "org.byo.Explorer";
 const SIZE: (&str, &str) = ("920", "580");
@@ -21,13 +26,15 @@ const SIZE: (&str, &str) = ("920", "580");
 type Item = (&'static str, &'static str, &'static str);
 // Those with a star are there with Alt, for the one before them.
 const LINE: Item = ("-", "", "");
-const MENUS: [(&str, &[Item]); 4] = [
+const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
             ("window", "New window", "Ctrl+N"),
+            ("new-tab", "New tab", "Ctrl+T"),
             ("folder", "New folder", "Ctrl+Shift+N"),
             LINE,
+            ("tab", "Open in new tab", "Ctrl+Enter"),
             ("rename", "Rename…", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("compress", "Compress", ""),
@@ -35,8 +42,10 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("trash", "Move to trash", "Delete"),
             ("*delete", "Delete for good…", "Shift+Delete"),
             LINE,
-            ("close", "Close", "Ctrl+W"),
-            ("*close-all", "Close all", "Ctrl+Alt+W"),
+            ("close-tab", "Close tab", "Ctrl+W"),
+            ("close", "Close window", "Ctrl+Shift+W"),
+            ("*close-all", "Close all windows", "Ctrl+Alt+W"),
+            ("reopen", "Reopen closed tab", "Ctrl+Shift+T"),
         ],
     ),
     (
@@ -64,6 +73,7 @@ const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("larger", "Larger icons", "Ctrl++"),
             ("smaller", "Smaller icons", "Ctrl+-"),
+            ("stacks", "Stacks", ""),
             LINE,
             ("info", "Information", "Ctrl+I"),
             ("peek", "Look inside", "Space"),
@@ -83,6 +93,31 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("computer", "Computer", ""),
         ],
     ),
+    (
+        "Tabs",
+        &[
+            ("next", "Next tab", "Ctrl+Tab"),
+            ("previous", "Previous tab", "Ctrl+Shift+Tab"),
+            ("overview", "Show all tabs", "Ctrl+Shift+\\"),
+            LINE,
+            ("detach", "Move tab to new window", ""),
+            ("merge", "Merge all windows", ""),
+        ],
+    ),
+];
+
+/// What files can have in common that are together. `byo-files` calls it that.
+const STACKS: [(&str, &str); 10] = [
+    ("none", "No stacks"),
+    ("kind", "Kind"),
+    ("opened", "Date last opened"),
+    ("added", "Date added"),
+    ("modified", "Date modified"),
+    ("created", "Date created"),
+    ("size", "Size"),
+    ("name", "Name"),
+    ("tags", "Tags"),
+    ("app", "App that it is from"),
 ];
 
 fn home() -> PathBuf {
@@ -105,7 +140,17 @@ fn draw_menus(n: u64, page: &mut Page) {
                     props.extend(name.starts_with('*').then(|| flag("alternate")));
                     let name = name.trim_start_matches('*');
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    page.put("menu-item", &format!("do{n}-{name}"), &props);
+                    let id = format!("do{n}-{name}");
+                    if name != "stacks" {
+                        page.put("menu-item", &id, &props);
+                        continue;
+                    }
+                    page.put_with("menu-item", &id, &props, |page| {
+                        for (by, label) in STACKS {
+                            let id = format!("do{n}-stack-{by}");
+                            page.put("menu-item", &id, &[val("label", label)]);
+                        }
+                    });
                 }
             });
         }
@@ -114,9 +159,14 @@ fn draw_menus(n: u64, page: &mut Page) {
 
 struct Explorer {
     out: SharedOut,
-    /// The numbers of the windows, and what is shown in them
-    windows: Vec<(u64, PathBuf)>,
+    windows: Vec<Window>,
+    /// The numbers of the last window and the last tab
     next: u64,
+    next_tab: u64,
+    /// Tabs that can be opened again, the last one at the end
+    closed: Vec<Closed>,
+    /// The tab that files are dragged over, and since when
+    over: Option<(u64, Instant)>,
     requests: u64,
     /// Knows which app opens what.
     opener: Option<String>,
@@ -129,7 +179,7 @@ struct Explorer {
 }
 
 /// The settings for that, in the domain `files`
-const OPTIONS: [&str; 7] = [
+const OPTIONS: [&str; 8] = [
     "view",
     "sort",
     "descending",
@@ -137,6 +187,7 @@ const OPTIONS: [&str; 7] = [
     "widths",
     "icon-size",
     "info",
+    "stacks",
 ];
 
 /// Folders whose names begin with what someone has typed, which can be a path.
@@ -230,6 +281,9 @@ impl Explorer {
             out,
             windows: Vec::new(),
             next: 0,
+            next_tab: 0,
+            closed: Vec::new(),
+            over: None,
             requests: 0,
             opener: None,
             found: Vec::new(),
@@ -246,14 +300,27 @@ impl Explorer {
 
     /// A folder, or where a file is. Archives open there, in the way that people have chosen.
     fn open(&mut self, path: PathBuf) {
-        self.next += 1;
-        let n = self.next;
         let folder = match path.is_dir() || is_place(&path) {
             false => path.parent().map(PathBuf::from).unwrap_or_default(),
             true => path.clone(),
         };
-        let window = [
-            val("title", title_of(&folder)),
+        let n = self.next + 1;
+        let tab = self.new_tab(n, folder.clone(), None);
+        let files = tab.files();
+        self.open_window(tab, None);
+        if path != folder {
+            let kind = if is_archive(&path) { "open" } else { "reveal" };
+            let path = [val("path", path.to_string_lossy())];
+            self.page(|page| page.message(kind, &files, &path));
+        }
+    }
+
+    /// A window with one tab, which can be from another one. The place is where its content should be.
+    fn open_window(&mut self, tab: Tab, at: Option<(f64, f64)>) {
+        self.next += 1;
+        let n = self.next;
+        let mut props = vec![
+            val("title", tab.title.as_str()),
             val("app-id", APP),
             val("width", SIZE.0),
             val("height", SIZE.1),
@@ -263,29 +330,16 @@ impl Explorer {
             val("min-width", "560"),
             val("min-height", "300"),
         ];
-        let mut browser = vec![
-            val("path", folder.to_string_lossy()),
-            val("class", "w-full h-full"),
-            flag("multiple"),
-            flag("editable"),
-            flag("autofocus"),
-            val("toolbar", APP),
-            val("window", format!("w{n}")),
-        ];
-        if !self.options.contains_key("view") {
-            browser.push(val("view", "grid"));
+        if let Some((x, y)) = at {
+            props.extend([val("x", x.to_string()), val("y", y.to_string())]);
         }
-        browser.extend(
-            self.options
-                .iter()
-                .map(|(name, value)| val(name, value.as_str())),
-        );
+        let window = Window::new(n, tab);
         self.page(|page| {
-            page.put_with("app-window", &format!("w{n}"), &window, |page| {
+            page.put_with("app-window", &format!("w{n}"), &props, |page| {
                 let class = "w-full h-full bg-surface rounded-concentric overflow-clip";
-                let props = [val("class", class), val("events", "keydown")];
+                let props = [val("class", class), val("events", "keydown, dragover")];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
-                    page.put("file-browser", &format!("files{n}"), &browser);
+                    window.draw(page);
                 });
             });
             draw_menus(n, page);
@@ -295,18 +349,20 @@ impl Explorer {
                 flag("asks"),
             ];
             page.put("commands", &format!("go{n}"), &props);
-            if path != folder {
-                let kind = if is_archive(&path) { "open" } else { "reveal" };
-                let path = [val("path", path.to_string_lossy())];
-                page.message(kind, &format!("files{n}"), &path);
-            }
         });
-        self.windows.push((n, folder));
+        self.windows.push(window);
     }
 
     /// This goes on without windows, so that the next one is there at once.
     fn close(&mut self, n: u64) {
-        self.windows.retain(|(w, _)| *w != n);
+        let Some(at) = self.windows.iter().position(|w| w.number == n) else {
+            return;
+        };
+        let window = self.windows.remove(at);
+        // The first one is the first to come back.
+        for (index, tab) in window.tabs.into_iter().enumerate().rev() {
+            self.remember(tab, n, index);
+        }
         self.page(|page| {
             page.remove("menu", &format!("bar{n}"));
             page.remove("commands", &format!("go{n}"));
@@ -315,7 +371,7 @@ impl Explorer {
     }
 
     fn close_all(&mut self) {
-        let all: Vec<u64> = self.windows.iter().map(|(n, _)| *n).collect();
+        let all: Vec<u64> = self.windows.iter().map(|w| w.number).collect();
         all.into_iter().for_each(|n| self.close(n));
     }
 
@@ -342,9 +398,14 @@ impl Explorer {
                 props,
             } => {
                 let quits = kind.as_str() == "quit" && id == "main";
-                let handled = quits || self.event(kind.as_str(), &id, &props);
-                let handled = [val("handled", handled.to_string())];
-                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                let answer = match (kind.as_str(), id.strip_prefix("body")) {
+                    ("dragover", Some(n)) => self.dragged_over(n.parse().unwrap_or(0), &props),
+                    (kind, _) => {
+                        let handled = quits || self.event(kind, &id, &props);
+                        vec![val("handled", handled.to_string())]
+                    }
+                };
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
                 return !quits;
             }
             _ => {}
@@ -364,8 +425,8 @@ impl Explorer {
 
     /// The command bar wants to know which folders there are for what someone has typed.
     fn suggest(&mut self, number: u64, text: &str) {
-        let here = self.windows.iter().find(|(n, _)| *n == number);
-        let here = here.map(|(_, path)| path.clone()).unwrap_or_default();
+        let here = self.window(number).map(|w| w.tab().path.clone());
+        let here = here.unwrap_or_default();
         let found = suggestions(&here, text);
         self.page(|page| {
             // Those that there were are gone with it.
@@ -391,8 +452,7 @@ impl Explorer {
 
     /// Another window with the same folder
     fn open_another(&mut self, number: u64) {
-        let here = self.windows.iter().find(|(n, _)| *n == number);
-        if let Some((_, path)) = here.cloned() {
+        if let Some(path) = self.window(number).map(|w| w.tab().path.clone()) {
             self.open(path);
         }
     }
@@ -401,6 +461,22 @@ impl Explorer {
     fn do_item(&mut self, number: u64, name: &str, seat: &str) {
         let (message, more) = match name {
             "window" => return self.open_another(number),
+            "new-tab" => return self.add_tab(number, None),
+            "close-tab" => return self.close_active(number),
+            "reopen" => return self.reopen(),
+            "next" => return self.step(number, 1, seat),
+            "previous" => return self.step(number, -1, seat),
+            "overview" => {
+                return self.page(|page| page.message("overview", &format!("tabs{number}"), &[]));
+            }
+            "detach" => {
+                let tab = self.window(number).filter(|w| w.tabs.len() > 1);
+                if let Some(tab) = tab.map(|w| w.active) {
+                    self.detach(tab, None);
+                }
+                return;
+            }
+            "merge" => return self.merge(number),
             "close" => return self.close(number),
             "close-all" => return self.close_all(),
             "back" | "forward" | "up" => (name, None),
@@ -410,7 +486,9 @@ impl Explorer {
         };
         let mut props: Vec<_> = more.into_iter().collect();
         props.extend((!seat.is_empty()).then(|| val("seat", seat)));
-        self.page(|page| page.message(message, &format!("files{number}"), &props));
+        if let Some(files) = self.window(number).map(|w| w.tab().files()) {
+            self.page(|page| page.message(message, &files, &props));
+        }
     }
 
     /// Returns whether it was handled.
@@ -448,10 +526,13 @@ impl Explorer {
             if self.known.insert(name.to_owned())
                 && let Some(value) = get(props, "value").filter(|v| !v.is_empty())
             {
+                for tab in self.windows.iter_mut().flat_map(|w| &mut w.tabs) {
+                    tab.set(name, value);
+                }
                 let value = [val(name, value)];
                 self.page(|page| {
-                    for (n, _) in &self.windows {
-                        page.patch("file-browser", &format!("files{n}"), &value);
+                    for tab in self.windows.iter().flat_map(|w| &w.tabs) {
+                        page.patch("file-browser", &tab.files(), &value);
                     }
                 });
             }
@@ -460,6 +541,9 @@ impl Explorer {
                 None => drop(self.options.remove(name)),
             }
             return true;
+        }
+        if let Some((_, tab)) = id.strip_prefix("tab").and_then(|i| i.split_once('-')) {
+            return self.tab_event(kind, tab.parse().unwrap_or(0), props);
         }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, number) = (&id[..at], id[at..].parse().unwrap_or(0));
@@ -470,12 +554,15 @@ impl Explorer {
                     .split_once('-')
                     .and_then(|(_, i)| i.parse::<usize>().ok());
                 // The number of the window is before that.
-                let number = id[at..].split('-').next().unwrap_or_default();
+                let number = id[at..].split('-').next().and_then(|n| n.parse().ok());
+                let files = number.and_then(|n| Some(self.window(n)?.tab().files()));
                 let Some(path) = rest.and_then(|i| self.found.get(i)) else {
                     return false;
                 };
                 let props = [val("path", path.to_string_lossy())];
-                self.page(|page| page.message("navigate", &format!("files{number}"), &props));
+                if let Some(files) = files {
+                    self.page(|page| page.message("navigate", &files, &props));
+                }
             }
             ("w", "close") => self.close(number),
             ("w", "configure") => {
@@ -485,21 +572,39 @@ impl Explorer {
                 }
             }
             ("w", "activate") => {
-                let seat = get(props, "seat").unwrap_or_default();
-                self.page(|page| page.focus(&format!("files{number}"), seat));
+                self.focus(number, get(props, "seat").unwrap_or_default());
             }
+            ("tabs", "new") => self.add_tab(number, None),
+            ("tabs", "attach") => {
+                let tab = get(props, "tab").and_then(|t| t.rsplit_once('-')?.1.parse().ok());
+                let index = get(props, "index").and_then(|i| i.parse().ok());
+                if let Some(tab) = tab {
+                    self.move_tab(tab, number, index.unwrap_or(usize::MAX));
+                }
+            }
+            // The field to search in had it.
+            ("tabs", "overview") if !has(props, "open") => {
+                self.focus(number, get(props, "seat").unwrap_or_default());
+            }
+            ("body", "dragleave") => self.over = None,
+            ("body", "drop") => self.dropped(number, props),
             ("files", "navigate") => {
                 let path = PathBuf::from(get(props, "path").unwrap_or_default());
                 let title = get(props, "name").map_or_else(|| title_of(&path), str::to_owned);
-                let title = [val("title", title)];
-                self.page(|page| page.patch("app-window", &format!("w{number}"), &title));
-                if let Some(window) = self.windows.iter_mut().find(|(n, _)| *n == number) {
-                    window.1 = path;
+                self.moved(number, path, title);
+            }
+            ("files", "new-tab") => {
+                let path = get(props, "path").map(PathBuf::from);
+                if let Some(window) = self.window_of(number).map(|w| w.number) {
+                    self.add_tab(window, path);
                 }
             }
             ("files", "options") => {
                 for name in OPTIONS {
                     let new = get(props, name).unwrap_or_default();
+                    if let Some(tab) = self.tab_mut(number) {
+                        tab.shown.insert(name.to_owned(), new.to_owned());
+                    }
                     let old = self.options.get(name).map_or("", String::as_str);
                     if new != old {
                         self.options.insert(name.to_owned(), new.to_owned());
@@ -524,10 +629,14 @@ impl Explorer {
                 self.out.batch(|em| em.destroy("notification", "note"));
             }
             ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
-                match get(props, "key").unwrap_or_default() {
+                let shift = has(props, "mod-shift");
+                match &*get(props, "key").unwrap_or_default().to_lowercase() {
                     "n" => self.open_another(number),
+                    "t" if shift => self.reopen(),
+                    "t" => self.add_tab(number, None),
                     "w" if has(props, "mod-alt") => self.close_all(),
-                    "w" => self.close(number),
+                    "w" if shift => self.close(number),
+                    "w" => self.close_active(number),
                     _ => return false,
                 }
             }
@@ -562,85 +671,4 @@ fn main() {
 }
 
 #[cfg(test)]
-mod tests {
-    use super::*;
-    use byo::parser::parse;
-    use byo_kit::out::test_out;
-
-    #[test]
-    fn windows() {
-        let (out, take) = test_out();
-        let mut explorer = Explorer::new(out);
-        let send = |explorer: &mut Explorer, text: &str| {
-            let goes_on = parse(text).unwrap().into_iter().all(|c| explorer.update(c));
-            (take(), goes_on)
-        };
-        explorer.open("/usr/bin".into());
-        let (out, _) = send(&mut explorer, "+opener apps:opener");
-        assert!(out.contains("+app-window w1 title=bin"), "{out}");
-        assert!(
-            out.contains("+file-browser files1 path=\"/usr/bin\""),
-            "{out}"
-        );
-        // What is saved comes a bit later.
-        let (late, _) = send(&mut explorer, "!change 0 opt-icon-size value=96");
-        assert!(late.contains("@file-browser files1 icon-size=96"), "{late}");
-        let (out, _) = send(&mut explorer, "!navigate 0 files1 path=\"/\"");
-        assert!(out.contains("@app-window w1 title=Computer"), "{out}");
-        let (out, _) = send(&mut explorer, "!open 0 files1 path=\"/a b\"");
-        assert!(out.contains("?open 0 apps:opener paths=\"/a b\""), "{out}");
-        let (out, _) = send(&mut explorer, ".open 0 error=no-app");
-        assert!(out.contains("+notification note"), "{out}");
-        let (out, _) = send(&mut explorer, "!keydown 0 body1 key=n mod-ctrl");
-        assert!(out.contains("+file-browser files2 path=\"/\""), "{out}");
-        assert!(out.contains("+menu bar2 window=w2"), "{out}");
-        let (out, _) = send(&mut explorer, "!activate 0 do2-copy seat=c:s");
-        assert!(out.contains(".do files2 name=copy seat=c:s"), "{out}");
-        let (out, _) = send(&mut explorer, "!activate 1 do2-up");
-        assert!(out.contains(".up files2"), "{out}");
-        let (out, _) = send(&mut explorer, "!query 0 go2 text=\"/us\"");
-        assert!(
-            out.contains("+command to2-0 label=usr detail=\"/usr\""),
-            "{out}"
-        );
-        let (out, _) = send(&mut explorer, "!activate 9 to2-0");
-        assert!(out.contains(".navigate files2 path=\"/usr\""), "{out}");
-        let (out, _) = send(
-            &mut explorer,
-            "!options 0 files2 view=list sort=size descending=true info=false",
-        );
-        assert!(out.contains(".set opt-view value=list"), "{out}");
-        assert!(!out.contains("opt-widths"), "{out}");
-        let (out, _) = send(&mut explorer, "!keydown 5 body2 key=n mod-ctrl");
-        assert!(
-            out.contains("view=list") && !out.contains("view=grid"),
-            "{out}"
-        );
-        send(&mut explorer, "!close 1 w3");
-        // It goes on without windows, until it is told to end.
-        send(&mut explorer, "!close 0 w1");
-        let (out, _) = send(&mut explorer, "!activate 2 main");
-        assert!(out.contains("!ack activate 2 handled=false"), "{out}");
-        let (_, goes_on) = send(&mut explorer, "!keydown 1 body2 key=w mod-ctrl");
-        assert!(goes_on && explorer.windows.is_empty());
-        let (out, _) = send(&mut explorer, "!activate 3 main");
-        assert!(out.contains("+app-window w4 title="), "{out}");
-        let (out, _) = send(&mut explorer, "!open 1 main paths=\"/usr\n/etc\"");
-        assert!(
-            out.contains("w5 title=usr") && out.contains("w6 title=etc"),
-            "{out}"
-        );
-        let (out, _) = send(&mut explorer, "!open 2 main paths=\"/x/a.zip\n/x/b.txt\"");
-        assert!(out.contains(".open files7 path=\"/x/a.zip\""), "{out}");
-        assert!(out.contains(".reveal files8 path=\"/x/b.txt\""), "{out}");
-        // Another window with what is in an archive
-        send(
-            &mut explorer,
-            "!navigate 1 files7 path=\"archive:/x/a.zip/docs\" name=docs",
-        );
-        let (out, _) = send(&mut explorer, "!keydown 6 body7 key=n mod-ctrl");
-        assert!(out.contains("archive:/x/a.zip/docs"), "{out}");
-        assert!(out.contains("+app-window w9 title=docs"), "{out}");
-        assert!(!send(&mut explorer, "!quit 0 main").1);
-    }
-}
+mod tests;

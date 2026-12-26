@@ -934,6 +934,7 @@ fn entry_of(folder: &Path, line: &str) -> Option<Entry> {
         name,
         mount: None,
         opens: false,
+        facts: Default::default(),
     })
 }
 
