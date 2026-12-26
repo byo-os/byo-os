@@ -295,13 +295,24 @@ impl Passwords {
         props: &[Prop],
     ) {
         let is_same = |d: &Dialog| d.kind == kind && d.vault == vault;
+        let parent = get(props, "parent");
+        let mut waiting = Vec::new();
+        // It goes to the window that asks now, as the other one may be behind it. All who wait get the answer.
+        if let Some(dialog) = self
+            .dialog
+            .take_if(|d| is_same(d) && !d.is_busy && d.parent.as_deref() != parent)
+        {
+            waiting = dialog.waiting;
+            self.out.batch(|em| em.destroy("app-window", "ask"));
+        }
         if !self.dialog.as_ref().is_some_and(is_same) {
             self.close(Err("cancelled".into()));
             self.dialogs += 1;
             let mut dialog = Dialog::new(kind, vault, label.to_owned());
             let limit = |text| byo_kit::out::clean(text, 60);
             dialog.who = get(props, "who").map(limit).unwrap_or_default();
-            dialog.parent = get(props, "parent").map(str::to_owned);
+            dialog.parent = parent.map(str::to_owned);
+            dialog.waiting = waiting;
             self.dialog = Some(dialog);
         }
         let dialog = self.dialog.as_mut().expect("it was just made");
@@ -956,6 +967,18 @@ mod tests {
         send(p, "!change 2 ask-old value=falsch entered");
         assert!(wait(p).contains("That isn’t the password."));
         assert!(send(p, "!press 1 ask-cancel").contains(".unlock 12 error=cancelled"));
+        // Another window wants it, too.
+        send(p, "?unlock 15 all parent=mail:w1 who=Mail");
+        let out = send(p, "?unlock 16 all parent=browser:w1 who=Browser");
+        assert!(
+            out.contains("-app-window ask") && out.contains("parent=browser:w1"),
+            "{out}"
+        );
+        let out = send(p, "!press 2 ask-cancel");
+        assert!(
+            out.contains(".unlock 15 error") && out.contains(".unlock 16 error"),
+            "{out}"
+        );
         send(p, "?unlock 13 all");
         send(p, "!change 3 ask-old value=geheim12 entered");
         // Whoever closes it doesn't want it any more.
