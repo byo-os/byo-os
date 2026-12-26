@@ -19,6 +19,7 @@ members = [
     "apps/task-manager",
     "apps/calculator",
     "apps/agents",
+    "apps/clipboard-history",
     "services/permissions",
     "apps/screenshot",
     "apps/audio-recorder",

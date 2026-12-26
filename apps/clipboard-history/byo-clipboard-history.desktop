@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Clipboard
+GenericName=Clipboard Manager
+Comment=Find what was copied before
+Keywords=clipboard;copy;paste;history;snippets;
+Icon=edit-paste
+X-BYO-Icon=sf:doc.on.clipboard
+Exec=byo-clipboard-history
+Categories=Utility;
+StartupWMClass=org.byo.Clipboard
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Exec=byo-clipboard-history --settings

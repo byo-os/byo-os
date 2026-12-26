@@ -4,8 +4,19 @@ version = "0.1.0"
 edition.workspace = true
 license.workspace = true
 
+# What the history looks like, which the app `byo-clipboard-history` shows, too
+[lib]
+name = "byo_clipboard"
+path = "src/lib.rs"
+
+[[bin]]
+name = "byo-clipboard"
+path = "src/main.rs"
+
 [dependencies]
 base64 = "0.22"
 byo.workspace = true
+byo-kit.workspace = true
+serde_json = "1"
 tracing.workspace = true
 tracing-subscriber.workspace = true
