@@ -6,6 +6,7 @@
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::io::{self, Write};
 use std::ops::Range;
+use std::rc::Rc;
 use std::time::Instant;
 
 use byo::byo_write;
@@ -14,6 +15,7 @@ use byo::events::EventSubscriptionSet;
 use byo::protocol::{EventKind, Prop};
 
 use crate::edit::{Editor, SpanKind};
+use crate::spelling::Spelling;
 use crate::verb::{Habit, Keys};
 use crate::vim::Vim;
 use crate::{flag, prop};
@@ -63,6 +65,8 @@ pub struct Person {
     pub is_marking: bool,
     /// What was yanked just now, and which one that is of those that were killed
     pub yanked: Option<(Range<usize>, usize)>,
+    /// Something was typed just now, so the word at the caret may only be unfinished.
+    pub is_typing: bool,
     /// Something was killed just now, so what follows belongs to it.
     pub is_killing: bool,
     pub vim: Vim,
@@ -97,6 +101,7 @@ pub struct Field {
     has_status: bool,
     pub people: HashMap<String, Person>,
     keys: Keys,
+    pub spelling: Rc<Spelling>,
 }
 
 /// IDs of all parts are in the namespace of the daemon, so they have to say which
@@ -130,6 +135,7 @@ impl Field {
             has_status: false,
             people: HashMap::new(),
             keys: Keys::default(),
+            spelling: Rc::default(),
         }
     }
 
@@ -240,6 +246,11 @@ impl Field {
         flag(&self.props, name)
     }
 
+    /// The app shows one itself.
+    pub fn has_no_menu(&self) -> bool {
+        prop(&self.props, "menu") == Some("none")
+    }
+
     pub fn set_keys(&mut self, keys: Keys) {
         if keys != self.keys {
             for (seat, person) in &mut self.people {
@@ -262,6 +273,7 @@ impl Field {
         let has_vim = self.has_vim();
         let person = self.people.entry(seat.to_owned()).or_default();
         person.goal = None;
+        person.is_typing = false;
         person.is_marking = false;
         person.yanked = None;
         person.is_killing = false;
@@ -372,6 +384,28 @@ impl Field {
             .into()
     }
 
+    /// Whether someone may want to know what is spelled wrong
+    fn has_spelling(&self) -> bool {
+        let purpose = prop(&self.props, "purpose").unwrap_or("text");
+        self.touched
+            && !self.is_secret()
+            && purpose == "text"
+            && prop(&self.props, "variant") != Some("inline")
+            && !matches!(prop(&self.props, "spelling"), Some("off" | "false"))
+    }
+
+    /// The word at a position, if it is wrong
+    pub fn wrong_at(&self, position: usize) -> Option<Range<usize>> {
+        let line = self.editor.paragraph(position);
+        let wrong = match self.has_spelling() {
+            true => self.spelling.wrong(&self.editor.text()[line.clone()]),
+            false => Vec::new(),
+        };
+        let mut wrong = wrong.into_iter();
+        let here = |r: Range<usize>| line.start + r.start..line.start + r.end;
+        wrong.find_map(|r| Some(here(r)).filter(|r| (r.start..=r.end).contains(&position)))
+    }
+
     /// Everything as it should be shown, without numbers
     fn wanted(&self) -> Vec<Paragraph> {
         let text = self.editor.text();
@@ -413,6 +447,24 @@ impl Field {
                 let before = composed.iter().filter(|(at, _)| is_there(*at));
                 index + before.map(|(_, len)| len).sum::<usize>()
             };
+            if self.has_spelling() {
+                // What someone is typing isn't finished yet.
+                let is_new = |end: usize| {
+                    seats.iter().any(|((seat, selection), _)| {
+                        let person = self.people.get(*seat);
+                        selection.head == end && person.is_some_and(|p| p.is_typing)
+                    })
+                };
+                let wrong = self.spelling.wrong(line).into_iter();
+                let wrong = wrong.map(|r| start + r.start..start + r.end);
+                for word in wrong.filter(|r| !is_new(r.end)) {
+                    let from = shift(count(word.start), true);
+                    let to = shift(count(word.end), false);
+                    marks.push(format!(
+                        "{from}-{to} border-b-2 border-dotted border-danger"
+                    ));
+                }
+            }
             for ((seat, selection), (caret, back)) in &seats {
                 let range = selection.range();
                 if range.start < range.end && range.start <= end && range.end > start {

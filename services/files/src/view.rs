@@ -731,6 +731,7 @@ impl View {
                     let props = [
                         val("value", text),
                         val("placeholder", format!("Search in {}", name_of(folder))),
+                        val("spelling", "off"),
                         val("events", "input,change"),
                         val("class", "w-full"),
                     ];

@@ -231,6 +231,8 @@ history in it.
 | `grow`          | It gets higher with what is in it. `rows` is the least, and `class="max-h-40"` the most |
 | `submit`        | With several lines, Enter is for the app, and Shift and Enter breaks the line       |
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
+| `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
+| `menu`          | With `none`, the app shows a menu for the right button itself                       |
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor |
 | `class`         | More classes for the field, such as its size                                        |
 | `disabled`      |                                                                                     |
@@ -257,6 +259,16 @@ send those as messages:
 `by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
 with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+### Spelling
+
+Words that aren't in a dictionary are underlined once someone has been in the field, except for the one that is
+being typed. The menu of the right button has corrections, and can learn the word. The text daemon
+reads dictionaries for Hunspell, which most distributions have as `hunspell-en-us` and so on, from
+`/usr/share/hunspell` and `~/.local/share/hunspell`.
+
+`byo-settings write text spelling "en_US de_DE"` says in which languages, `auto` that it is those of the system, and
+`off` not to do it at all. What it has learned is in the list `learned` of the same domain.
 
 ### Which keys
 

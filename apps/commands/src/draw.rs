@@ -22,6 +22,7 @@ pub fn frame(page: &mut Page) {
         page.put_with("layer", "box", &props, |page| {
             let props = [
                 val("placeholder", "What should happen?"),
+                val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full"),
             ];

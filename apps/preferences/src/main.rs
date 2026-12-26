@@ -51,12 +51,13 @@ fn multicolor(id: &str, page: &mut Page) {
     });
 }
 
-/// Of the domain `desktop`, and what they are by default
-const DESKTOP: [(&str, &str); 4] = [
-    ("wallpaper", ""),
-    ("fit", "cover"),
-    ("icons", "true"),
-    ("stacks", "false"),
+/// Domains, keys, and what they are by default
+const SETTINGS: [(&str, &str, &str); 5] = [
+    ("desktop", "wallpaper", ""),
+    ("desktop", "fit", "cover"),
+    ("desktop", "icons", "true"),
+    ("desktop", "stacks", "false"),
+    ("text", "spelling", "auto"),
 ];
 
 const PICTURES: &str = "Pictures:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
@@ -72,8 +73,8 @@ struct App {
     /// Which side the buttons of windows are at, and when they have a bar at the bottom
     buttons: String,
     handle: String,
-    /// In the order of [`DESKTOP`]
-    desktop: [String; 4],
+    /// In the order of [`SETTINGS`]
+    desktop: [String; SETTINGS.len()],
     logo: Option<Image>,
     /// What is open: `settings` and `about`
     windows: BTreeSet<&'static str>,
@@ -212,9 +213,9 @@ impl App {
                 ];
                 em.upsert("setting", name, &props)?;
             }
-            for (name, default) in DESKTOP {
+            for (domain, name, default) in SETTINGS {
                 let props = [
-                    val("domain", "desktop"),
+                    val("domain", domain),
                     val("key", name),
                     val("default", default),
                 ];
@@ -230,7 +231,7 @@ impl App {
             keys_id: None,
             buttons: "left".into(),
             handle: "auto".into(),
-            desktop: DESKTOP.map(|(_, default)| default.to_owned()),
+            desktop: SETTINGS.map(|(_, _, default)| default.to_owned()),
             logo: None,
             windows: BTreeSet::new(),
             themes: icon_themes(),
@@ -461,7 +462,7 @@ impl App {
 
     fn draw_desktop(&self, page: &mut Page) {
         card("back", "Desktop", page, |page| {
-            let [wallpaper, fit, icons, stacks] = &self.desktop;
+            let [wallpaper, fit, icons, stacks, _] = &self.desktop;
             let name = wallpaper.rsplit('/').next().unwrap_or_default();
             let note = if name.is_empty() { "Bubbles" } else { name };
             row("wall", "Wallpaper", note, page, |page| {
@@ -559,6 +560,12 @@ impl App {
                 ];
                 page.put("select", "text-editing", &props);
             });
+            line("typing-2", page);
+            let note = "Words that aren't in a dictionary are underlined";
+            row("spelling-r", "Check spelling", note, page, |page| {
+                let is_on = val("checked", (self.desktop[4] != "off").to_string());
+                page.put("switch", "spelling", &[is_on, val("events", "change")]);
+            });
         });
     }
 
@@ -583,9 +590,9 @@ impl App {
         self.go(pages[at]);
     }
 
-    /// Change one of [`DESKTOP`]. Nobody tells us about that again.
+    /// Change one of [`SETTINGS`]. Nobody tells us about that again.
     fn set_desktop(&mut self, name: &str, value: &str) {
-        if let Some(i) = DESKTOP.iter().position(|(n, _)| *n == name) {
+        if let Some(i) = SETTINGS.iter().position(|(_, n, _)| *n == name) {
             value.clone_into(&mut self.desktop[i]);
             let id = Some(format!("desktop-{name}"));
             self.set(&id, val("value", value));
@@ -664,7 +671,7 @@ impl App {
             // From elsewhere
             ("change", id) if id.starts_with("desktop-") => {
                 let name = id.trim_start_matches("desktop-");
-                if let Some(i) = DESKTOP.iter().position(|(n, _)| *n == name) {
+                if let Some(i) = SETTINGS.iter().position(|(_, n, _)| *n == name) {
                     value.clone_into(&mut self.desktop[i]);
                     self.draw();
                 }
@@ -715,6 +722,9 @@ impl App {
                 self.draw();
             }
             ("change", "key-style") => self.set(&self.keys_id, val("style", value)),
+            ("change", "spelling") => {
+                self.set_desktop("spelling", if is_checked { "auto" } else { "off" });
+            }
             ("change", "text-editing") => self.set(&self.keys_id, val("text-editing", value)),
             ("change", "contrast") => {
                 let new = match is_checked {

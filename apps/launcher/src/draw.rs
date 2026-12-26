@@ -185,6 +185,7 @@ pub fn screen(launcher: &Launcher, page: &mut Page) {
             page.view("start-top", "w-full shrink-0 p-3", |page| {
                 let props = [
                     val("placeholder", "Search"),
+                    val("spelling", "off"),
                     val("events", "input"),
                     val("class", "w-full rounded-concentric"),
                 ];

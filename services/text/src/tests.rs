@@ -472,3 +472,47 @@ fn vim_keys() {
     t.send("+key-bindings settings:keys text-editing=vim");
     has(&t.event("keydown", "key=d"), "handled=false");
 }
+
+#[test]
+fn words_that_are_wrong() {
+    let mut t = Test::new("default-value=\"wrod ok\"");
+    t.0.spelling = Rc::new(Spelling::with("SET UTF-8\nTRY word\n", "2\nword\nok\n"));
+    // Until someone was there, it is only shown.
+    let out = t.send("?expand 1 app:f kind=text-field");
+    has(&out, "marks=\"0-4 border-b-2 border-dotted border-danger, ");
+    // It isn't wrong while it is being typed.
+    has_not(&t.event("textinput", "text=\" od\""), "8-10 border-b-2");
+    has(&t.event("textinput", "text=\" \""), "8-10 border-b-2");
+
+    has(
+        &t.event("pointerdown", "button=2 client-x=9 client-y=8"),
+        "?text-hit 0",
+    );
+    let out = t.send(".text-hit 0 target=text:app_-f-t0 index=2");
+    has(
+        &out,
+        "+popup app_-f-menu x=9 y=8 seat=c:s {\n+menu-item app_-f-menu-fix0 label=word",
+    );
+    has(&out, "0-4 bg-");
+    let out = t.send("!activate 0 app_-f-menu-fix0 seat=c:s !close 0 app_-f-menu reason=done");
+    has(&out, "!input 2 app:f value=\"word ok od \"");
+    has(&out, "!ack activate 0 handled=true");
+    has(&out, "-popup app_-f-menu");
+
+    t.event("keydown", "key=End");
+    t.event("keydown", "key=ArrowLeft mod-ctrl");
+    has(
+        &t.event("keydown", "key=ContextMenu"),
+        "+popup app_-f-menu at=app_-f-t0",
+    );
+    let out = t.send("!activate 1 app_-f-menu-learn seat=c:s");
+    has(&out, ".set learned value=od type=list");
+    has_not(&out, "border-dotted");
+    t.send("!change 0 learned value=\"\"");
+    has(&t.event("keydown", "key=End"), "border-dotted");
+    // Names, passwords and what isn't prose
+    let out = t.send("?expand 2 app:f kind=text-field purpose=search");
+    has_not(&out, "border-dotted");
+    let mut t = Test::new("menu=none");
+    has(&t.event("pointerdown", "button=2"), "handled=false");
+}

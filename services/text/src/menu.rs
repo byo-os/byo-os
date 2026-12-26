@@ -1,0 +1,164 @@
+//! The menu of a field, with corrections for a word that is wrong.
+
+use std::io;
+use std::ops::Range;
+
+use byo::byo_write;
+use byo::emitter::Emitter;
+use byo::protocol::{EventKind, Prop};
+
+use crate::field::id_prefix;
+use crate::verb::Verb;
+use crate::{Daemon, flag, prop};
+
+/// An open menu
+pub struct Menu {
+    field: String,
+    seat: String,
+    /// The word that is wrong, and what could be meant
+    word: Range<usize>,
+    suggestions: Vec<String>,
+}
+
+/// Name, label, shortcut and verb of what is always there
+const ITEMS: [(&str, &str, &str, Verb); 4] = [
+    ("cut", "Cut", "Ctrl+X", Verb::Cut),
+    ("copy", "Copy", "Ctrl+C", Verb::Copy),
+    ("paste", "Paste", "Ctrl+V", Verb::Paste),
+    (
+        "all",
+        "Select all",
+        "Ctrl+A",
+        Verb::Select(crate::edit::Step::All),
+    ),
+];
+
+/// The start of the IDs of a menu, and what follows
+fn split(id: &str) -> Option<(&str, &str)> {
+    let id = id.split_once(':').map_or(id, |(_, id)| id);
+    let (start, name) = id.rsplit_once("-menu")?;
+    Some((start, name.trim_start_matches('-')))
+}
+
+impl Daemon {
+    pub fn is_menu(&self, id: &str) -> bool {
+        split(id).is_some_and(|(start, _)| self.menus.contains_key(start))
+    }
+
+    /// Show the menu of a field. `at` is where.
+    pub fn open_menu(&mut self, id: &str, seat: &str, at: &[Prop]) -> io::Result<()> {
+        let Some(field) = self.fields.get_mut(id) else {
+            return Ok(());
+        };
+        let range = field.editor.seat(seat).range();
+        let word = field.wrong_at(range.start);
+        let word = word.filter(|w| range.is_empty() || *w == range);
+        let suggestions = match &word {
+            Some(word) => field.spelling.suggest(&field.editor.text()[word.clone()]),
+            None => Vec::new(),
+        };
+        let (is_secret, is_empty) = (field.is_secret(), field.editor.text().is_empty());
+        let can_change = !field.has_flag("disabled");
+        let can_paste = self.clipboards.contains_key(&(seat.to_owned(), false));
+        let prefix = id_prefix(id);
+        let popup = format!("{prefix}-menu");
+        let mut props = at.to_vec();
+        props.push(Prop::val("seat", seat));
+        Emitter::new(&mut self.out).frame(|em| {
+            em.upsert_with("popup", &popup, &props, |em| {
+                if word.is_some() {
+                    for (i, suggestion) in suggestions.iter().enumerate() {
+                        let id = format!("{popup}-fix{i}");
+                        byo_write!(em, +menu-item {id.as_str()} label={suggestion.as_str()})?;
+                    }
+                    let (none, learn) = (format!("{popup}-none"), format!("{popup}-learn"));
+                    if suggestions.is_empty() {
+                        byo_write!(em, +menu-item {none.as_str()} label="No suggestions" disabled)?;
+                    }
+                    let lines = [1, 2].map(|i| format!("{popup}-line{i}"));
+                    byo_write!(em,
+                        +menu-item {lines[0].as_str()} type=separator
+                        +menu-item {learn.as_str()} label="Learn spelling"
+                        +menu-item {lines[1].as_str()} type=separator
+                    )?;
+                }
+                for (name, label, shortcut, _) in ITEMS {
+                    let is_on = match name {
+                        "cut" => can_change && !range.is_empty() && !is_secret,
+                        "copy" => !range.is_empty() && !is_secret,
+                        "paste" => can_change && can_paste,
+                        _ => !is_empty,
+                    };
+                    let id = format!("{popup}-{name}");
+                    byo_write!(em,
+                        +menu-item {id.as_str()} label={label} shortcut={shortcut}
+                            if !is_on { disabled }
+                    )?;
+                }
+                Ok(())
+            })
+        })?;
+        let menu = Menu {
+            field: id.to_owned(),
+            seat: seat.to_owned(),
+            word: word.unwrap_or_default(),
+            suggestions,
+        };
+        self.menus.insert(prefix, menu);
+        Ok(())
+    }
+
+    /// Something has happened to a menu. Returns whether it was handled.
+    pub fn menu_event(&mut self, kind: &EventKind, id: &str, props: &[Prop]) -> io::Result<bool> {
+        let Some((start, name)) = split(id) else {
+            return Ok(false);
+        };
+        if kind.as_str() == "close" {
+            self.menus.remove(start);
+            let popup = format!("{start}-menu");
+            Emitter::new(&mut self.out).frame(|em| em.destroy("popup", &popup))?;
+            return Ok(true);
+        }
+        if kind.as_str() != "activate" {
+            return Ok(false);
+        }
+        let Some(menu) = self.menus.get(start) else {
+            return Ok(false);
+        };
+        let (id, seat, word) = (menu.field.clone(), menu.seat.clone(), menu.word.clone());
+        if prop(props, "seat").is_some_and(|s| s != seat) || flag(props, "tap") {
+            return Ok(false);
+        }
+        let fix = name.strip_prefix("fix").and_then(|i| i.parse().ok());
+        let fix = fix.and_then(|i: usize| menu.suggestions.get(i).cloned());
+        let Some(field) = self.fields.get_mut(&id) else {
+            return Ok(false);
+        };
+        let old = field.editor.text().to_owned();
+        if let Some(fix) = fix {
+            // Someone else may have changed the text since then.
+            if old.get(word.clone()).is_none() || field.wrong_at(word.start) != Some(word.clone()) {
+                return Ok(true);
+            }
+            field.editor.edit(&seat, word, &fix);
+            field.moved(&seat);
+        } else if name == "learn" {
+            if let Some(word) = old.get(word).filter(|w| !w.is_empty()) {
+                self.spelling.learn(word);
+                let all: Vec<_> = self.spelling.learned().iter().cloned().collect();
+                let value = [
+                    Prop::val("value", all.join("\n")),
+                    Prop::val("type", "list"),
+                ];
+                Emitter::new(&mut self.out).frame(|em| em.message("set", "learned", &value))?;
+            }
+        } else if let Some((.., verb)) = ITEMS.iter().find(|(n, ..)| *n == name) {
+            self.perform(*verb, &id, &seat, None)?;
+        } else {
+            return Ok(false);
+        }
+        self.update(&id, &seat, false)?;
+        self.report(&id, &seat, old, false)?;
+        Ok(true)
+    }
+}

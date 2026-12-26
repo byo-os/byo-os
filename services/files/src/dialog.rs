@@ -160,6 +160,7 @@ impl Dialog {
                     page.view(&id("name-box"), "flex-1", |page| {
                         let field = [
                             val("value", &*self.name),
+                            val("spelling", "off"),
                             val("events", "input"),
                             flag("autofocus"),
                         ];
@@ -220,6 +221,7 @@ impl Dialog {
                     page.view(&id("ask-box"), "flex-1", |page| {
                         let field = [
                             val("value", &*self.folder_name),
+                            val("spelling", "off"),
                             val("placeholder", "Name of the new folder"),
                             val("events", "input"),
                             flag("autofocus"),

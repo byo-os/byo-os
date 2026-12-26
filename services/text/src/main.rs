@@ -6,11 +6,14 @@
 
 mod edit;
 mod field;
+mod menu;
+mod spelling;
 mod verb;
 mod vim;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
+use std::rc::Rc;
 use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
@@ -23,6 +26,8 @@ use byo::{ByteStr, byo_write};
 
 use crate::edit::{Composition, Step, parse_spans};
 use crate::field::{Field, id_prefix};
+use crate::menu::Menu;
+use crate::spelling::Spelling;
 use crate::verb::{Keys, Verb};
 use crate::vim::{Copied, Input, Register};
 
@@ -34,6 +39,8 @@ struct Hit {
     kind: HitKind,
     /// What was dropped there.
     drag: Option<String>,
+    /// Where in the window
+    point: [String; 2],
 }
 
 /// A verb that waits for the compositor to say where the caret goes.
@@ -99,6 +106,8 @@ enum HitKind {
     Paragraph,
     /// Paste what was selected last there.
     Paste,
+    /// Show the menu there.
+    Menu,
     /// Insert what was dropped.
     Drop,
 }
@@ -142,6 +151,9 @@ struct Daemon {
     going: HashMap<u64, Going>,
     pockets: HashMap<String, Pocket>,
     keys: Keys,
+    spelling: Rc<Spelling>,
+    /// Open ones, by the start of their IDs
+    menus: HashMap<String, Menu>,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -204,6 +216,8 @@ impl Daemon {
             going: HashMap::new(),
             pockets: HashMap::new(),
             keys: Keys::default(),
+            spelling: Rc::default(),
+            menus: HashMap::new(),
         }
     }
 
@@ -270,6 +284,20 @@ impl Daemon {
                 id,
                 props,
             } => {
+                if self.is_menu(&id) {
+                    let handled = self.menu_event(&kind, &id, &props)?.into();
+                    return self.acknowledge(&kind, seq, handled);
+                }
+                if kind == EventKind::Change
+                    && let id @ ("spelling" | "learned") = id.as_ref()
+                {
+                    let value = prop(&props, "value").unwrap_or_default();
+                    match id {
+                        "spelling" => self.spelling.set_languages(value),
+                        _ => self.spelling.set_learned(value),
+                    }
+                    return self.acknowledge(&kind, seq, Handled::Yes);
+                }
                 let field = self.field_of(&id);
                 let handled = match field {
                     Some(field) => self.event(&kind, &field, &props, seq)?,
@@ -412,6 +440,7 @@ impl Daemon {
                     Some(saved) => Field::restored(id, &saved),
                     None => Field::new(id, props),
                 });
+        field.spelling = self.spelling.clone();
         field.set_props(props);
         field.set_keys(self.keys);
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| field.expand(em)))
@@ -478,6 +507,7 @@ impl Daemon {
                 if !(field.has_vim() && is_inserting) {
                     field.moved(seat);
                 }
+                field.person(seat).is_typing = true;
             }
             EventKind::Composition => {
                 let text = prop(props, "text").unwrap_or_default().to_owned();
@@ -503,6 +533,10 @@ impl Daemon {
                     Some("0") => {}
                     Some("1") if self.has_primary => {
                         self.ask_for_hit(id, seat, HitKind::Paste, props)?;
+                        return Ok(Handled::Yes);
+                    }
+                    Some("2") if !field.has_no_menu() => {
+                        self.ask_for_hit(id, seat, HitKind::Menu, props)?;
                         return Ok(Handled::Yes);
                     }
                     _ => return Ok(Handled::No),
@@ -611,6 +645,13 @@ impl Daemon {
             .any(|m| flag(props, m));
         if key == "Enter" && is_multiline && field.has_flag("submit") && !has_mod {
             return Ok(Handled::No);
+        }
+        // The key next to the right Control, or what stands for it
+        let is_menu = key == "ContextMenu" || (key == "F10" && flag(props, "mod-shift"));
+        if is_menu && !field.has_no_menu() {
+            let caret = field.caret_of(seat).map(|(id, _)| id).unwrap_or_default();
+            self.open_menu(id, seat, &[Prop::val("at", caret)])?;
+            return Ok(Handled::Yes);
         }
         let verb = match key {
             "Tab" if is_multiline && field.has_flag("tabs") && !has_mod => Some(Verb::Insert("\t")),
@@ -801,6 +842,7 @@ impl Daemon {
         person.goal = None;
         let was_killing = std::mem::take(&mut person.is_killing);
         let yanked = person.yanked.take();
+        person.is_typing &= matches!(verb, Verb::Delete { .. });
         if !matches!(verb, Verb::Move { .. }) {
             person.is_marking = verb == Verb::Mark(true);
         }
@@ -1028,6 +1070,7 @@ impl Daemon {
             seat: seat.to_owned(),
             kind,
             drag: prop(props, "drag").map(str::to_owned),
+            point: ["client-x", "client-y"].map(|n| prop(props, n).unwrap_or("0").to_owned()),
         };
         self.hits.insert(seq, hit);
         let line = format!("{}-line", id_prefix(id));
@@ -1057,6 +1100,19 @@ impl Daemon {
         let seat = &hit.seat;
         match hit.kind {
             HitKind::Word => field.editor.select_word(seat, position),
+            HitKind::Menu => {
+                // What is selected stays, if that is there.
+                let range = field.editor.seat(seat).range();
+                if range.is_empty() || !(range.start..=range.end).contains(&position) {
+                    match field.wrong_at(position) {
+                        Some(word) => {
+                            field.editor.put_caret(seat, word.start, false);
+                            field.editor.put_caret(seat, word.end, true);
+                        }
+                        None => field.editor.select_word(seat, position),
+                    }
+                }
+            }
             HitKind::Paragraph => field.editor.select_paragraph(seat, position),
             kind => field
                 .editor
@@ -1064,6 +1120,15 @@ impl Daemon {
         }
         field.moved(seat);
         match hit.kind {
+            HitKind::Menu => {
+                self.update(&hit.field, seat, false)?;
+                let [x, y] = &hit.point;
+                self.open_menu(
+                    &hit.field,
+                    seat,
+                    &[Prop::val("x", x.as_str()), Prop::val("y", y.as_str())],
+                )
+            }
             HitKind::Paste => self.paste_selection(&hit.field, seat),
             HitKind::Drop => match &hit.drag {
                 Some(drag) => self.ask_for_text(&hit.field, seat, drag, true),
@@ -1083,6 +1148,8 @@ fn main() {
         .frame(|em| {
             byo_write!(em,
                 #claim text-field
+                +setting spelling domain=text key=spelling default=auto
+                +setting learned domain=text key=learned default=""
                 #observe clipboard,key-bindings
                 #handle text-field?focus,text-field?blur,text-field?text,text-field?compose
             )?;
