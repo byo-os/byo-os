@@ -488,3 +488,28 @@ async fn additions_belong_to_the_expansion() {
     let out = recv_byo_raw(&mut compositor_rx);
     assert!(out.contains("-view controls:new"), "{out}");
 }
+
+/// A daemon can have controls in what it makes itself, and not only in expansions.
+#[tokio::test]
+async fn daemon_uses_its_own_controls() {
+    let mut router = Router::new();
+    let (comp, mut comp_rx) = mock_process(1, "comp");
+    let (daemon, mut daemon_rx) = mock_process(2, "controls");
+    router.add_process(comp);
+    router.add_process(daemon);
+    send_byo(&mut router, pid(1), "#observe view").await;
+    send_byo(&mut router, pid(2), "#claim button").await;
+    send_byo(
+        &mut router,
+        pid(2),
+        "+view window { +button done label=Done }",
+    )
+    .await;
+    let out = recv_byo_raw(&mut daemon_rx);
+    byo_assert_eq!(out, ?expand 0 controls:done kind=button label=Done);
+
+    // Its answer comes while its own output waits for it.
+    send_byo(&mut router, pid(2), ".expand 0 { +view done-root }").await;
+    let out = recv_byo_raw(&mut comp_rx);
+    byo_assert_eq!(out, +view controls:window { +view controls:done-root });
+}

@@ -681,7 +681,7 @@ impl Router {
                 let draft = draft.filter(|d| d.changed)?;
                 let daemon = *self.claims.get(&draft.kind)?;
                 let inside = self.inside(&source, daemon, &containers);
-                (daemon != from).then_some(Planned {
+                Some(Planned {
                     daemon,
                     source,
                     kind: draft.kind,
