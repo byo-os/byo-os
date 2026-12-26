@@ -26,6 +26,8 @@ pub struct TextProps {
     /// Language as in HTML (e.g. `ja`), which decides how to write characters that
     /// several languages share. It is guessed without this.
     pub lang: Option<String>,
+    /// Something dark behind it, 1 px lower, for text on pictures
+    pub text_shadow: Option<bool>,
     /// CSS-like event subscription string (e.g. `"click, pointerdown verbose"`).
     pub events: Option<String>,
     /// CSS pointer-events behavior (`auto` or `none`).

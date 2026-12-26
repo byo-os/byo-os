@@ -455,3 +455,35 @@ fn menus_of_the_app() {
     assert!(!t.folder.join("n2.txt").exists());
     assert_eq!(t.send(".do app:f name=nothing"), "");
 }
+
+#[test]
+fn stacks_on_the_desktop() {
+    let mut t = Test::new("stacks");
+    let out = t.open("file-view", "multiple editable desktop stacks view=grid");
+    // Two folders, and all texts in one
+    assert!(out.contains("count=3"), "{out}");
+    assert!(
+        out.contains("Documents (2)") && out.contains("text-shadow"),
+        "{out}"
+    );
+    let out = t.send("!select 0 files:v1-p1 selected=2-2 current=2 seat=c:s");
+    assert!(
+        out.contains("n2.txt") && out.contains("n10.txt"),
+        "all in it: {out}"
+    );
+    let out = t.send("!open 0 files:v1-p1 index=2 seat=c:s");
+    assert!(
+        out.contains("count=5") && out.contains("content=n2.txt"),
+        "{out}"
+    );
+    let out = t.send("!select 1 files:v1-p1 selected=2-2 current=2 seat=c:s");
+    assert!(!out.contains("n2.txt"), "only what is below it: {out}");
+    let out = t.send("!open 1 files:v1-p1 index=2 seat=c:s");
+    assert!(
+        out.contains("count=3") && out.contains("Documents (2)"),
+        "{out}"
+    );
+    // Folders open elsewhere.
+    let out = t.send("!open 2 files:v1-p1 index=0 seat=c:s");
+    assert!(out.contains("!open 0 app:f path="), "{out}");
+}

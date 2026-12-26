@@ -713,6 +713,7 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
 pub fn reconcile_text(
     mut query: Query<
         (
+            Entity,
             &TextProps,
             &mut Text,
             &mut TextFont,
@@ -724,9 +725,22 @@ pub fn reconcile_text(
     >,
     mut font_store: ResMut<FontStore>,
     asset_server: Res<AssetServer>,
+    mut commands: Commands,
 ) {
-    for (props, mut text, mut font, mut color, mut layout, mut line_height) in &mut query {
+    for (entity, props, mut text, mut font, mut color, mut layout, mut line_height) in &mut query {
         let resolved = resolve_text_props(props);
+        let shadow = bevy::ui::widget::TextShadow {
+            offset: Vec2::new(0.0, 1.0),
+            color: Color::BLACK.with_alpha(0.7),
+        };
+        match resolved.text_shadow {
+            Some(true) => drop(commands.entity(entity).insert(shadow)),
+            _ => drop(
+                commands
+                    .entity(entity)
+                    .remove::<bevy::ui::widget::TextShadow>(),
+            ),
+        }
 
         let content = resolved.content.unwrap_or_default();
         if text.0 != content {

@@ -30,6 +30,8 @@ programs, and others can take their place by claiming the same types.
 | `filter` | Patterns such as `"*.png *.jpg"`. Folders are always shown |
 | `only-folders`, `show-hidden` | |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
+| `stacks` | With `view=grid`: files of a kind are together in a stack, until someone opens that |
+| `desktop` | It is what is behind all windows: folders give `!open`, and names are `light` or `dark`, whichever can be seen on the picture |
 | `class`, `width`, `height`, `autofocus` | as on views |
 
 People can change the first three themselves, so a prop counts only when the app gives it
@@ -58,6 +60,21 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Left, Right | in trees, close and open folders. In columns, go to the next |
 | Ctrl+1 to Ctrl+4 | icons, list, tree, columns |
 | Ctrl+H | show hidden files |
+
+## On the desktop
+
+`byo-desktop` draws the wallpaper, and the files in `~/Desktop`, or whatever `XDG_DESKTOP_DIR` says, on it.
+Its settings are in the [domain](../settings/SETTINGS.md) `desktop`:
+
+| Key | |
+|---|---|
+| `wallpaper` | The path of a picture. Without one, it draws bubbles |
+| `wallpaper-dark` | Another one for when everything is dark |
+| `fit` | `cover` (default), `contain`, `center` or `tile` |
+| `color` | What is around the picture, or all there is without one, as `#rrggbb` |
+| `icons` | `false` if there should be no files |
+| `stacks` | `true` for stacks |
+| `folder` | Another folder |
 
 ## Changing files
 

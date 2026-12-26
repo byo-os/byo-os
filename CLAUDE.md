@@ -779,7 +779,7 @@ Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, in
 `byo-files` has the views of folders (`file-view`, `file-browser`), file dialogs and icons of
 files for everyone. `byo-preview` makes the pictures of what is in files (`thumbnail`,
 `file-preview`). They only know each other by these types. A view that is `editable` can also change files, and
-`byo-explorer` is a window with one. See
+`byo-explorer` is a window with one. `byo-desktop` has one on the wallpaper. See
 [`services/files/FILES.md`](services/files/FILES.md).
 
 ### Wayland and X11 apps

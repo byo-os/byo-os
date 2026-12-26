@@ -70,6 +70,7 @@ fn apply_text_class(props: &mut TextProps, class: &str) {
             props.text_align = Some(ByoTextAlign::Left);
             return;
         }
+        "text-shadow" => props.text_shadow = Some(true),
         "text-center" => {
             props.text_align = Some(ByoTextAlign::Center);
             return;
@@ -2568,6 +2569,11 @@ mod tests {
     fn text_color_sky_400() {
         let p = text_props_from("text-sky-400");
         assert!(p.color.is_some());
+    }
+
+    #[test]
+    fn text_shadow() {
+        assert_eq!(text_props_from("text-shadow").text_shadow, Some(true));
     }
 
     #[test]

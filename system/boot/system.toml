@@ -97,6 +97,11 @@ name = "panel"
 command = "byo-panel"
 rules = ["allow start *", "allow end *"]
 
+# The wallpaper, and the files in the folder Desktop
+[[process]]
+name = "desktop"
+command = "byo-desktop"
+
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]
 name = "launcher"

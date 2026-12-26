@@ -48,6 +48,16 @@ fn multicolor(id: &str, page: &mut Page) {
     });
 }
 
+/// Of the domain `desktop`, and what they are by default
+const DESKTOP: [(&str, &str); 4] = [
+    ("wallpaper", ""),
+    ("fit", "cover"),
+    ("icons", "true"),
+    ("stacks", "false"),
+];
+
+const PICTURES: &str = "Pictures:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
+
 const APP: &str = "org.byo.Preferences";
 
 struct App {
@@ -59,6 +69,8 @@ struct App {
     /// Which side the buttons of windows are at, and when they have a bar at the bottom
     buttons: String,
     handle: String,
+    /// In the order of [`DESKTOP`]
+    desktop: [String; 4],
     logo: Option<Image>,
     /// What is open: `settings` and `about`
     windows: BTreeSet<&'static str>,
@@ -167,6 +179,14 @@ impl App {
                 ];
                 em.upsert("setting", name, &props)?;
             }
+            for (name, default) in DESKTOP {
+                let props = [
+                    val("domain", "desktop"),
+                    val("key", name),
+                    val("default", default),
+                ];
+                em.upsert("setting", &format!("desktop-{name}"), &props)?;
+            }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         Self {
@@ -177,6 +197,7 @@ impl App {
             keys_id: None,
             buttons: "left".into(),
             handle: "auto".into(),
+            desktop: DESKTOP.map(|(_, default)| default.to_owned()),
             logo: None,
             windows: BTreeSet::new(),
             themes: icon_themes(),
@@ -295,6 +316,44 @@ impl App {
                     );
                 }
             });
+            card("back", "Desktop", page, |page| {
+                let [wallpaper, fit, icons, stacks] = &self.desktop;
+                let name = wallpaper.rsplit('/').next().unwrap_or_default();
+                let note = if name.is_empty() { "Bubbles" } else { name };
+                row("wall", "Wallpaper", note, page, |page| {
+                    let buttons = [("wall-own", "Bubbles"), ("wall-choose", "Choose…")];
+                    let shown = usize::from(name.is_empty());
+                    for (id, label) in &buttons[shown..] {
+                        page.put("button", id, &[val("label", *label), val("size", "sm")]);
+                    }
+                    if shown == 1 {
+                        page.remove("button", "wall-own");
+                    }
+                });
+                line("back-1", page);
+                row("fit", "Size of the picture", "", page, |page| {
+                    let options = "cover=Fill the screen\ncontain=Show all of it\n\
+                                   center=In the middle\ntile=Next to each other";
+                    let props = [
+                        val("options", options),
+                        val("value", fit.as_str()),
+                        val("class", "w-[180px]"),
+                        val("events", "change"),
+                    ];
+                    page.put("select", "wall-fit", &props);
+                });
+                let boxes = [
+                    ("files-icons", "Files on the desktop", icons),
+                    ("files-stacks", "Files of a kind in stacks", stacks),
+                ];
+                for (i, (id, label, value)) in boxes.into_iter().enumerate() {
+                    line(&format!("back-{}", i + 2), page);
+                    row(&format!("{id}-r"), label, "", page, |page| {
+                        let props = [val("checked", value.as_str()), val("events", "change")];
+                        page.put("checkbox", id, &props);
+                    });
+                }
+            });
             card("reading", "Reading", page, |page| {
                 let scale: f64 = look("text-scale").parse().unwrap_or(1.0);
                 let percent = format!("{:.0} %", scale * 100.0);
@@ -382,6 +441,16 @@ impl App {
         page.send(&self.out);
     }
 
+    /// Change one of [`DESKTOP`]. Nobody tells us about that again.
+    fn set_desktop(&mut self, name: &str, value: &str) {
+        if let Some(i) = DESKTOP.iter().position(|(n, _)| *n == name) {
+            value.clone_into(&mut self.desktop[i]);
+            let id = Some(format!("desktop-{name}"));
+            self.set(&id, val("value", value));
+            self.draw();
+        }
+    }
+
     fn set(&self, object: &Option<String>, prop: Prop) {
         if let Some(id) = object {
             self.out.batch(|em| em.message("set", id, &[prop]));
@@ -410,6 +479,34 @@ impl App {
                 let mut page = Page::new(());
                 page.focus(body, get(props, "seat").unwrap_or_default());
                 page.send(&self.out);
+            }
+            ("press", "wall-own") => self.set_desktop("wallpaper", ""),
+            ("press", "wall-choose") => {
+                let props = [
+                    val("mode", "open"),
+                    val("title", "Choose a wallpaper"),
+                    val("parent", "settings"),
+                    val("filters", PICTURES),
+                ];
+                self.out
+                    .batch(|em| em.upsert("file-dialog", "wall-file", &props));
+            }
+            ("select", "wall-file") => {
+                self.out.batch(|em| em.destroy("file-dialog", "wall-file"));
+                let path = get(props, "paths").unwrap_or_default().to_owned();
+                self.set_desktop("wallpaper", &path);
+            }
+            ("close", "wall-file") => self.out.batch(|em| em.destroy("file-dialog", "wall-file")),
+            ("change", "wall-fit") => self.set_desktop("fit", value),
+            ("change", "files-icons") => self.set_desktop("icons", &is_checked.to_string()),
+            ("change", "files-stacks") => self.set_desktop("stacks", &is_checked.to_string()),
+            // From elsewhere
+            ("change", id) if id.starts_with("desktop-") => {
+                let name = id.trim_start_matches("desktop-");
+                if let Some(i) = DESKTOP.iter().position(|(n, _)| *n == name) {
+                    value.clone_into(&mut self.desktop[i]);
+                    self.draw();
+                }
             }
             ("close", window) => return self.close(window),
             ("keydown", "body") if closes => return self.close("settings"),
@@ -580,6 +677,16 @@ mod tests {
         let (out, _) = send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
         assert!(out.contains("130 %"), "{out}");
         assert!(out.contains(".set s:look text-scale=1.3"), "{out}");
+        let (out, _) = send("!press 0 wall-choose");
+        assert!(out.contains("+file-dialog wall-file mode=open"), "{out}");
+        let (out, _) = send("!select 0 wall-file paths=\"/a/b c.png\"");
+        assert!(
+            out.contains(".set desktop-wallpaper value=\"/a/b c.png\""),
+            "{out}"
+        );
+        assert!(out.contains("content=\"b c.png\""), "{out}");
+        let (out, _) = send("!change 3 files-stacks checked=true");
+        assert!(out.contains(".set desktop-stacks value=true"), "{out}");
         // One of us has all windows, and ends with the last.
         assert!(
             send("!action 0 main name=about")

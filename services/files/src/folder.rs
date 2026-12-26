@@ -35,6 +35,19 @@ impl Entry {
         since.map_or(0, |d| d.as_secs())
     }
 
+    /// Not a file, but what several are called together
+    pub fn group(name: &str, path: PathBuf) -> Self {
+        Self {
+            name: name.to_owned(),
+            path,
+            is_folder: false,
+            is_hidden: false,
+            size: 0,
+            modified: None,
+            kind: types::UNKNOWN,
+        }
+    }
+
     /// `None` if it is gone.
     pub fn of(path: &Path) -> Option<Self> {
         let info = std::fs::metadata(path).ok()?;

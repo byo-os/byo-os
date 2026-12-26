@@ -374,7 +374,7 @@ impl View {
         let selected = self.selected.clone();
         match name {
             "open" => match self.single() {
-                Some(entry) if entry.is_folder => {
+                Some(entry) if entry.is_folder && !self.settings.is_desktop => {
                     let path = entry.path.clone();
                     told.extend(self.change(seat, folders, page, |v| v.navigate(path)));
                 }
