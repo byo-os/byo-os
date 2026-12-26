@@ -232,6 +232,7 @@ fn tw_font_family(class: &str) -> bool {
             | "font-ui-mono"
             | "font-ui-rounded"
             | "font-code"
+            | "font-emoji"
     )
 }
 

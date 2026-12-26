@@ -73,3 +73,6 @@ application/toml=byo-editor.desktop
 application/yaml=byo-editor.desktop
 text/css=byo-editor.desktop
 text/csv=byo-editor.desktop
+font/ttf=byo-font-book.desktop
+font/otf=byo-font-book.desktop
+font/collection=byo-font-book.desktop

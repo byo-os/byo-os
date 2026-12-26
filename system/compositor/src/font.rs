@@ -2,11 +2,16 @@
 
 use std::collections::HashMap;
 use std::path::PathBuf;
+use std::sync::mpsc::{Receiver, TryRecvError, sync_channel};
 
 use bevy::asset::io::file::FileAssetReader;
 use bevy::prelude::*;
-use bevy::text::{FontCx, FontVariationTag, FontVariations};
+use bevy::text::{FontAtlasSet, FontCx, FontVariationTag, FontVariations};
+use byo::FromProps;
+use parley::fontique::{Blob, Collection, FontInfoOverride};
 use serde::Deserialize;
+
+use crate::tree::ByoNode;
 
 // ---------------------------------------------------------------------------
 // Serde types for TOML deserialization
@@ -127,6 +132,8 @@ pub struct FontStore {
     loaded: HashMap<FontKey, Handle<Font>>,
     /// See [`Self::digit_width`].
     digit_widths: HashMap<AssetId<Font>, f32>,
+    /// Others have been installed or removed, and are being looked for.
+    is_updating: bool,
 }
 
 impl FontStore {
@@ -191,6 +198,7 @@ impl FontStore {
             lang: String::new(),
             loaded: HashMap::new(),
             digit_widths: HashMap::new(),
+            is_updating: false,
         }
     }
 
@@ -213,9 +221,17 @@ impl FontStore {
 
     /// Whether a font that something uses isn't there yet, but may come.
     pub fn is_loading(&self, assets: &AssetServer) -> bool {
-        self.loaded
-            .values()
-            .any(|font| assets.get_load_state(font).is_some_and(|s| s.is_loading()))
+        self.is_updating
+            || self
+                .loaded
+                .values()
+                .any(|font| assets.get_load_state(font).is_some_and(|s| s.is_loading()))
+    }
+
+    /// Whether the fonts of the system are being looked for again
+    #[cfg(test)]
+    pub fn is_updating(&self) -> bool {
+        self.is_updating
     }
 
     /// Resolve a specifier to a canonical family name (case-insensitive).
@@ -310,7 +326,14 @@ impl FontStore {
     ) -> FontSource {
         let mut sources = Vec::new();
         for family in families {
-            if !self.families.contains_key(family) {
+            if family == "font-emoji" {
+                let emoji = self.fallback.families.iter();
+                sources.extend(
+                    emoji
+                        .filter(|f| f.contains("Emoji"))
+                        .map(FontSource::family),
+                );
+            } else if !self.families.contains_key(family) {
                 sources.push(FontSource::family(family));
             } else if let Some(font) = self.resolve_font(family, query, asset_server) {
                 sources.push(font.into());
@@ -528,9 +551,31 @@ impl Default for FontQuery {
 }
 
 /// Variable fonts can have shapes for small and for large text.
-pub fn optical_size(font_size: f32) -> FontVariations {
-    FontVariations::builder()
-        .set(FontVariationTag::new(b"opsz"), font_size)
+pub fn optical_size(font_size: f32) -> (FontVariationTag, f32) {
+    (FontVariationTag::OPTICAL_SIZE, font_size)
+}
+
+/// The most axes that `font-variation-settings` can set. No real font has as many.
+const MAX_VARIATIONS: usize = 64;
+
+/// Axes of variable fonts, as in CSS: `"wght" 350, "wdth" 80`. The quotes can be left out. What
+/// isn't an axis with a value is ignored. These count more than what `usual` has.
+pub fn parse_variations(css: &str, usual: (FontVariationTag, f32)) -> FontVariations {
+    let parse = |part: &str| {
+        let (tag, value) = part.trim().rsplit_once(char::is_whitespace)?;
+        let tag = tag.trim().trim_matches(['"', '\'']);
+        let tag: &[u8; 4] = tag.as_bytes().try_into().ok()?;
+        let is_tag = tag.iter().all(|b| (0x20..0x7f).contains(b));
+        let value = crate::props::types::parse_f32(value)?;
+        is_tag.then(|| (FontVariationTag::new(tag), value.clamp(-32768.0, 32767.0)))
+    };
+    let all = css.split(',').take(MAX_VARIATIONS).filter_map(parse);
+    // The last one for an axis counts.
+    std::iter::once(usual)
+        .chain(all)
+        .fold(FontVariations::builder(), |all, (tag, value)| {
+            all.set(tag, value)
+        })
         .build()
 }
 
@@ -653,6 +698,22 @@ pub fn system_fonts() -> FontCx {
 /// "BYO Symbols", see `make.py` next to it
 const SYMBOLS: &[u8] = include_bytes!("../../../assets/fonts/symbols/ByoSymbols.ttf");
 
+/// The fonts to fall back to. Those of the registry are assets instead.
+fn add_ours(collection: &mut Collection) {
+    collection.load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
+    // What our own programs need doesn't depend on any file.
+    collection.register_fonts(SYMBOLS.to_vec().into(), None);
+}
+
+/// For emoji that aren't in the first font, whatever the text is.
+fn choose_emoji(store: &FontStore, font_cx: &mut FontCx) {
+    let is_there = |f: &&String| font_cx.collection.family_id(f).is_some();
+    let emoji = store.fallback.families.iter().find(is_there).cloned();
+    if let Some(emoji) = emoji.filter(|e| e.contains("Emoji")) {
+        let _ = font_cx.set_emoji_family(&emoji);
+    }
+}
+
 /// Read and parse `assets/fonts/fonts.toml`, insert `FontStore` resource, and tell the
 /// text engine about the fonts to fall back to. It reads those when it needs them.
 pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
@@ -664,13 +725,7 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         .find_map(locale)
         .unwrap_or_default();
 
-    font_cx
-        .collection
-        .load_fonts_from_paths(["fonts/noto", "nudge"].map(|f| assets_dir().join(f)));
-    // What our own programs need doesn't depend on any file.
-    font_cx
-        .collection
-        .register_fonts(SYMBOLS.to_vec().into(), None);
+    add_ours(&mut font_cx.collection);
     let han = store.fallback.han.iter().map(|h| &h.family);
     let missing: Vec<_> = store
         .fallback
@@ -678,7 +733,8 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         .iter()
         .chain(han)
         // Noto has the same.
-        .filter(|f| *f != "Nudge Emoji" && font_cx.collection.family_id(f).is_none())
+        .filter(|f| !matches!(f.as_str(), "Nudge Emoji" | "Apple Color Emoji"))
+        .filter(|f| font_cx.collection.family_id(f).is_none())
         .map(String::as_str)
         .collect();
     if !missing.is_empty() {
@@ -688,12 +744,7 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
             assets_dir().join("fonts/noto").display()
         );
     }
-    // For emoji that aren't in the first font, whatever the text is.
-    let is_there = |f: &&String| font_cx.collection.family_id(f).is_some();
-    let emoji = store.fallback.families.iter().find(is_there).cloned();
-    if let Some(emoji) = emoji.filter(|e| e.contains("Emoji")) {
-        let _ = font_cx.set_emoji_family(&emoji);
-    }
+    choose_emoji(&store, &mut font_cx);
     info!(
         "FontStore loaded: {} families, text default={}, tty default={}",
         store.families.len(),
@@ -701,6 +752,245 @@ pub fn setup_font_store(mut commands: Commands, mut font_cx: ResMut<FontCx>) {
         store.default_tty_family,
     );
     commands.insert_resource(store);
+}
+
+// ---------------------------------------------------------------------------
+// Fonts that come and go
+// ---------------------------------------------------------------------------
+
+/// A `font` object: a file with a font that isn't installed, or not for others.
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct FontProps {
+    pub path: Option<String>,
+    /// Which one, in a file with several
+    pub index: Option<u32>,
+}
+
+/// A `font-library` object. The fonts of the system are others when its `version` changes.
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct FontLibraryProps {
+    pub version: Option<String>,
+}
+
+/// Larger fonts can't be shown without being installed, as they are read at once.
+const MAX_FONT: u64 = 64 * 1024 * 1024;
+
+/// All that `font` objects can have in memory together
+const MAX_FONTS: usize = 256 * 1024 * 1024;
+
+/// What `font-family` calls the font of an object
+fn family_of(id: &str) -> String {
+    format!("$font({id})")
+}
+
+/// One of the fonts in a file, as a file of its own. Everything else would have all of them
+/// under the same name.
+fn single(data: Vec<u8>, index: u32) -> Option<Vec<u8>> {
+    if !data.starts_with(b"ttcf") {
+        return (index == 0).then_some(data);
+    }
+    let short = |at: usize| {
+        let bytes = data.get(at..at.checked_add(2)?)?;
+        Some(usize::from(u16::from_be_bytes(bytes.try_into().ok()?)))
+    };
+    let long = |at: usize| {
+        let bytes = data.get(at..at.checked_add(4)?)?;
+        usize::try_from(u32::from_be_bytes(bytes.try_into().ok()?)).ok()
+    };
+    let index = usize::try_from(index).ok()?;
+    if index >= long(8)? {
+        return None;
+    }
+    let start = long(index.checked_mul(4)?.checked_add(12)?)?;
+    let count = short(start.checked_add(4)?)?;
+    let mut head = data.get(start..start.checked_add(12)?)?.to_vec();
+    let mut tables = Vec::new();
+    for i in 0..count {
+        let record = data.get(start + 12 + 16 * i..start + 28 + 16 * i)?;
+        let (at, length) = (long(start + 20 + 16 * i)?, long(start + 24 + 16 * i)?);
+        let to = 12 + 16 * count + tables.len();
+        head.extend(&record[..8]);
+        head.extend(u32::try_from(to).ok()?.to_be_bytes());
+        head.extend(&record[12..]);
+        tables.extend(data.get(at..at.checked_add(length)?)?);
+        tables.resize(tables.len().next_multiple_of(4), 0);
+        // A broken one could have the same table thousands of times.
+        if tables.len() > data.len() + 4 * count {
+            return None;
+        }
+    }
+    head.extend(tables);
+    Some(head)
+}
+
+/// Read the font of an object. Files of others can have anything in them.
+fn read_font(props: &FontProps, limit: u64) -> Result<Vec<u8>, String> {
+    let path = props.path.as_deref().unwrap_or_default();
+    let data = byo::memory::read(path, limit).map_err(|e| e.to_string())?;
+    let data = single(data, props.index.unwrap_or(0));
+    let data = data.ok_or("there is no such font in it")?;
+    ttf_parser::Face::parse(&data, 0).map_err(|e| e.to_string())?;
+    Ok(data)
+}
+
+fn add_font(collection: &mut Collection, name: &str, data: &Blob<u8>) {
+    let info = FontInfoOverride {
+        family_name: Some(name),
+        ..default()
+    };
+    collection.register_fonts(data.clone(), Some(info));
+}
+
+fn remove_font(collection: &mut Collection, name: &str) {
+    let Some(family) = collection.family_by_name(name) else {
+        return;
+    };
+    for font in family.fonts() {
+        let (width, style, weight) = (font.width(), font.style(), font.weight());
+        collection.unregister_font(family.id(), width, style, weight);
+    }
+}
+
+/// Look for the fonts of the system again, in the background, as that takes some time.
+fn look_again() -> Option<Receiver<Collection>> {
+    let (sender, receiver) = sync_channel(1);
+    let look = move || {
+        let mut new = Collection::default();
+        add_ours(&mut new);
+        let _ = sender.send(new);
+    };
+    // It panics without any fonts, see `system_fonts`. Those from before stay then.
+    let thread = std::thread::Builder::new().name("fonts".into()).spawn(look);
+    thread.ok().map(|_| receiver)
+}
+
+/// A font of a `font` object
+pub struct Shown {
+    name: String,
+    props: (Option<String>, Option<u32>),
+    data: Option<Blob<u8>>,
+}
+
+/// PostUpdate system: has the text engine know the fonts of `font` objects, and those of the
+/// system after some were installed or removed.
+///
+/// These aren't `Font` assets: when one of those goes, Bevy clears the whole collection, with
+/// the fonts to fall back to.
+#[allow(clippy::too_many_arguments, clippy::type_complexity)]
+pub fn update_fonts(
+    objects: Query<(Entity, &ByoNode, &FontProps), Changed<FontProps>>,
+    mut gone: RemovedComponents<FontProps>,
+    libraries: Query<&FontLibraryProps, Changed<FontLibraryProps>>,
+    mut shown: Local<HashMap<Entity, Shown>>,
+    mut version: Local<Option<String>>,
+    mut new: Local<Option<Receiver<Collection>>>,
+    mut store: ResMut<FontStore>,
+    mut font_cx: ResMut<FontCx>,
+    assets: Res<Assets<Font>>,
+    mut atlases: ResMut<FontAtlasSet>,
+    mut texts: Query<&mut TextFont>,
+) {
+    // Those whose text has to be laid out again. `None` is all.
+    let mut changed: Option<Vec<String>> = Some(Vec::new());
+
+    for entity in gone.read() {
+        if let Some(old) = shown.remove(&entity) {
+            forget(&old, &mut font_cx, &mut atlases);
+            changed.get_or_insert_default().push(old.name);
+        }
+    }
+    for (entity, node, props) in &objects {
+        let Some(id) = &node.id else {
+            continue;
+        };
+        let wanted = (props.path.clone(), props.index);
+        if shown.get(&entity).is_some_and(|s| s.props == wanted) {
+            continue;
+        }
+        if let Some(old) = shown.remove(&entity) {
+            forget(&old, &mut font_cx, &mut atlases);
+        }
+        let used: usize = shown
+            .values()
+            .filter_map(|s| Some(s.data.as_ref()?.len()))
+            .sum();
+        let left = MAX_FONTS.saturating_sub(used) as u64;
+        let data = read_font(props, MAX_FONT.min(left));
+        if let Err(e) = &data {
+            warn!("can't show the font {id:?}: {e}");
+        }
+        let one = Shown {
+            name: family_of(id),
+            props: wanted,
+            data: data.ok().map(Blob::from),
+        };
+        if let Some(data) = &one.data {
+            add_font(&mut font_cx.collection, &one.name, data);
+        }
+        changed.get_or_insert_default().push(one.name.clone());
+        shown.insert(entity, one);
+    }
+
+    for library in &libraries {
+        // At first, it knows the same fonts as we do.
+        let is_other = version.is_some() && *version != library.version;
+        version.clone_from(&library.version);
+        if is_other {
+            // One that is still at it may have missed what is new.
+            *new = look_again();
+            store.is_updating = new.is_some();
+        }
+    }
+    let answer = new.as_ref().map(Receiver::try_recv);
+    match answer {
+        Some(Ok(collection)) => {
+            font_cx.collection = collection;
+            // All that is in it has a new number in the new collection.
+            font_cx.source_cache.prune(0, true);
+            choose_emoji(&store, &mut font_cx);
+            for (_, font) in assets.iter() {
+                // Bevy does this itself for those that are new, which have no name yet.
+                if !font.alias.is_empty() {
+                    font_cx.collection.register_fonts(font.data.clone(), None);
+                    add_font(&mut font_cx.collection, &font.alias, &font.data);
+                }
+            }
+            for one in shown.values() {
+                if let Some(data) = &one.data {
+                    add_font(&mut font_cx.collection, &one.name, data);
+                }
+            }
+            changed = None;
+            *new = None;
+            store.is_updating = false;
+        }
+        Some(Err(TryRecvError::Disconnected)) => {
+            *new = None;
+            store.is_updating = false;
+        }
+        Some(Err(TryRecvError::Empty)) | None => {}
+    }
+
+    if changed.as_ref().is_some_and(Vec::is_empty) {
+        return;
+    }
+    let is_named = |source: &&FontSource| match (source, &changed) {
+        (FontSource::Family(family), Some(names)) => names.iter().any(|n| *n == family.as_str()),
+        _ => false,
+    };
+    for mut text in &mut texts {
+        if changed.is_none() || text.font.flatten().iter().any(is_named) {
+            text.set_changed();
+        }
+    }
+}
+
+fn forget(old: &Shown, font_cx: &mut FontCx, atlases: &mut FontAtlasSet) {
+    remove_font(&mut font_cx.collection, &old.name);
+    if let Some(data) = &old.data {
+        // The pictures of its characters
+        atlases.retain(|key, _| key.id != data.id() as u32);
+    }
 }
 
 // ---------------------------------------------------------------------------
@@ -819,8 +1109,8 @@ mod tests {
         let mut store = test_store();
         let first = |store: &FontStore, text, lang| {
             let all = store.fallback(text, lang);
-            assert_eq!(all.len(), 29);
-            all[25].clone()
+            assert_eq!(all.len(), 30);
+            all[26].clone()
         };
         assert_eq!(
             first(&store, "漢字", None),
@@ -1001,5 +1291,59 @@ mod tests {
             parse_font_style("oblique 12"),
             Some(FontStyleRequest::Oblique(12.0))
         );
+    }
+
+    #[test]
+    fn variations_as_in_css() {
+        let all = |css| parse_variations(css, optical_size(12.0));
+        let expected = |more: &[(&[u8; 4], f32)]| {
+            let all = FontVariations::builder().set(FontVariationTag::OPTICAL_SIZE, 12.0);
+            let add = |all: bevy::text::FontVariationsBuilder, (tag, value): &(&[u8; 4], f32)| {
+                all.set(FontVariationTag::new(tag), *value)
+            };
+            more.iter().fold(all, add).build()
+        };
+        assert_eq!(all(""), expected(&[]));
+        assert_eq!(
+            all("\"wght\" 350, 'wdth' 80,CASL  -0.5"),
+            expected(&[(b"wght", 350.0), (b"wdth", 80.0), (b"CASL", -0.5)])
+        );
+        assert_eq!(all("weight 3, wght, wght x, wght NaN, é€ 4"), expected(&[]));
+    }
+
+    #[test]
+    fn one_font_out_of_many() {
+        let read = |name: &str| std::fs::read(assets_dir().join("fonts").join(name)).unwrap();
+        let fonts = [read("Felipa-Regular.ttf"), read("Tangerine-Bold.ttf")];
+        // Both after each other, with a header that says where they are
+        let mut both = b"ttcf\0\x01\0\0\0\0\0\x02".to_vec();
+        let starts = [20, 20 + fonts[0].len()];
+        for start in starts {
+            both.extend((start as u32).to_be_bytes());
+        }
+        for (start, font) in starts.iter().zip(&fonts) {
+            let mut font = font.clone();
+            let count = usize::from(u16::from_be_bytes([font[4], font[5]]));
+            for i in 0..count {
+                let at = 12 + 16 * i + 8;
+                let old = u32::from_be_bytes(font[at..at + 4].try_into().unwrap());
+                font[at..at + 4].copy_from_slice(&(old + *start as u32).to_be_bytes());
+            }
+            both.extend(font);
+        }
+        let glyphs = |data: &[u8]| {
+            let face = ttf_parser::Face::parse(data, 0).unwrap();
+            (face.number_of_glyphs(), face.weight().to_number())
+        };
+        for (i, font) in fonts.iter().enumerate() {
+            let one = single(both.clone(), i as u32).unwrap();
+            assert_eq!(glyphs(&one), glyphs(font));
+        }
+        assert!(single(both.clone(), 2).is_none());
+        assert!(single(fonts[0].clone(), 1).is_none());
+        // Broken ones are only refused.
+        for length in 0..400 {
+            let _ = single(both[..length].to_vec(), 1);
+        }
     }
 }

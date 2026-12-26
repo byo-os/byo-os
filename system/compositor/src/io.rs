@@ -382,6 +382,7 @@ pub fn setup_io(
         byo::byo_write!(em,
             #observe view,text,layer,window,lock,tty,G
             #observe seat,keyboard,pointer,ime,buffer,drag,appearance,shortcut
+            #observe font,font-library
             #handle view?measure,text?measure,layer?measure,window?measure,lock?measure
             #handle view?frame,layer?frame,window?frame,lock?frame
             #handle view?buffer-formats,view?screenshot

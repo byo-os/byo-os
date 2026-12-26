@@ -1380,9 +1380,9 @@ impl Router {
                 continue;
             };
             let replaced = byo::vars::replace(value, |var| {
-                if var.name == "buf" {
+                if matches!(var.name, "buf" | "font") {
                     let id = crate::id::qualify(&client, var.args.trim());
-                    return Some(format!("$buf({id})"));
+                    return Some(format!("${}({id})", var.name));
                 }
                 if var.name != "img" {
                     return None;

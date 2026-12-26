@@ -139,6 +139,7 @@ pub fn add_object_systems(app: &mut App) {
         PostUpdate,
         (
             (
+                font::update_fonts,
                 style::theme::update_theme,
                 style::theme::tell_theme,
                 style::breakpoint::inherit,

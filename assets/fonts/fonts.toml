@@ -11,6 +11,7 @@ mono = ["JetBrains Mono"]
 families = [
   "Nudge Emoji",
   "Noto Color Emoji",
+  "Apple Color Emoji",
   "Noto Sans Symbols",
   "Noto Sans Symbols 2",
   "Noto Sans Math",

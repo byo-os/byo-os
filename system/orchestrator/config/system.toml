@@ -60,6 +60,25 @@ name = "preview"
 command = "cargo run -p byo-preview"
 rules = ["allow claim thumbnail,file-preview"]
 
+# Plays videos and music
+[[process]]
+name = "media"
+command = "cargo run -p byo-media"
+rules = ["allow claim media-view"]
+
+# Emoji, symbols and all other characters, also where someone types
+[[process]]
+name = "characters"
+command = "cargo run -p byo-characters"
+profile = "input"
+rules = ["allow claim character-view"]
+
+# Korean, Japanese and Chinese
+[[process]]
+name = "input"
+command = "cargo run -p byo-input"
+profile = "input"
+
 # Wayland and X11 apps. After `--` is what it starts itself.
 [[process]]
 name = "wayland"
@@ -160,6 +179,16 @@ profile = "hardware"
 [[match]]
 process = "app-byo-agenda*"
 profile = "calendar"
+
+# Which fonts there are, and installing them
+[[process]]
+name = "fonts"
+command = "cargo run -p byo-fonts"
+rules = ["allow make font-library"]
+
+[[match]]
+process = "app-byo-font-book*"
+profile = "fonts"
 
 # Task Manager ends programs.
 [profile.task-manager]

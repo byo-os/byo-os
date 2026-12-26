@@ -1832,8 +1832,6 @@ dependencies = [
 [[package]]
 name = "bevy_text"
 version = "0.20.1"
-source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "acee0f4cd88beed48dd1bce01759bc00fc68f9294d34fae4f5f63d881e50fea6"
 dependencies = [
  "bevy_app",
  "bevy_asset",
@@ -2270,6 +2268,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-character-map"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-characters"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-clipboard"
 version = "0.1.0"
 dependencies = [
@@ -2334,6 +2352,13 @@ dependencies = [
  "byo",
  "tracing",
  "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-conversion"
+version = "0.1.0"
+dependencies = [
+ "memmap2",
 ]
 
 [[package]]
@@ -2416,6 +2441,30 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-font-book"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-fonts"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "notify",
+ "tracing",
+ "tracing-subscriber",
+ "ttf-parser",
+ "unicode_names2",
+]
+
+[[package]]
 name = "byo-hardware"
 version = "0.1.0"
 dependencies = [
@@ -2430,10 +2479,32 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-icon-browser"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-icons"
 version = "0.1.0"
 dependencies = [
  "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-input"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-conversion",
  "byo-kit",
  "tracing",
  "tracing-subscriber",
@@ -2461,6 +2532,7 @@ dependencies = [
  "jiff",
  "resvg",
  "tracing",
+ "ttf-parser",
 ]
 
 [[package]]
@@ -2497,6 +2569,18 @@ dependencies = [
  "proc-macro2",
  "quote",
  "syn 2.0.115",
+]
+
+[[package]]
+name = "byo-media"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "libloading",
+ "memmap2",
+ "tracing",
+ "tracing-subscriber",
 ]
 
 [[package]]
@@ -2586,8 +2670,6 @@ version = "0.1.0"
 dependencies = [
  "byo",
  "byo-kit",
- "libloading",
- "memmap2",
  "tracing",
  "tracing-subscriber",
 ]
@@ -2658,10 +2740,14 @@ dependencies = [
 name = "byo-task-manager"
 version = "0.1.0"
 dependencies = [
+ "base64 0.22.1",
  "byo",
  "byo-kit",
  "jiff",
+ "png",
+ "serde_json",
  "sysinfo",
+ "tiny-skia 0.12.0",
  "tracing",
  "tracing-subscriber",
 ]
@@ -3704,6 +3790,17 @@ checksum = "1bd49230192a3797a9a4d6abe9b3eed6f7fa4c8a8a4947977c6f80025f92cbd8"
 dependencies = [
  "rustix 1.1.3",
  "windows-link 0.2.1",
+]
+
+[[package]]
+name = "getrandom"
+version = "0.2.17"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "ff2abc00be7fca6ebc474524697ae276ad847ad0a6b3faa4bcb027e9a4614ad0"
+dependencies = [
+ "cfg-if",
+ "libc",
+ "wasi",
 ]
 
 [[package]]
@@ -5548,6 +5645,44 @@ dependencies = [
 ]
 
 [[package]]
+name = "phf"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "1fd6780a80ae0c52cc120a26a1a42c1ae51b247a253e4e06113d23d2c2edd078"
+dependencies = [
+ "phf_shared",
+]
+
+[[package]]
+name = "phf_codegen"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "aef8048c789fa5e851558d709946d6d79a8ff88c0440c587967f8e94bfb1216a"
+dependencies = [
+ "phf_generator",
+ "phf_shared",
+]
+
+[[package]]
+name = "phf_generator"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3c80231409c20246a13fddb31776fb942c38553c51e871f8cbd687a4cfb5843d"
+dependencies = [
+ "phf_shared",
+ "rand 0.8.8",
+]
+
+[[package]]
+name = "phf_shared"
+version = "0.11.3"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "67eabc2ef2a60eb7faa00097bd1ffdb5bd28e62bf39990626a582201b7a754e5"
+dependencies = [
+ "siphasher",
+]
+
+[[package]]
 name = "pico-args"
 version = "0.5.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -5788,11 +5923,22 @@ checksum = "019b4b213425016d7d84a153c4c73afb0946fbb4840e4eece7ba8848b9d6da22"
 
 [[package]]
 name = "rand"
+version = "0.8.8"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e058c7de0b26af77780c769414d6257830bb240f3c38477dbc2c16e5f54d6d4c"
+dependencies = [
+ "libc",
+ "rand_chacha 0.3.1",
+ "rand_core 0.6.4",
+]
+
+[[package]]
+name = "rand"
 version = "0.9.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "b9ef1d0d795eb7d84685bca4f72f3649f064e6641543d3a8c415898726a57b41"
 dependencies = [
- "rand_chacha",
+ "rand_chacha 0.9.0",
  "rand_core 0.9.5",
 ]
 
@@ -5804,6 +5950,16 @@ checksum = "c3c39e495a89562f371647a166266ac5e2e5e1734a9961edbf41222eab2697d7"
 dependencies = [
  "getrandom 0.4.1",
  "rand_core 0.10.1",
+]
+
+[[package]]
+name = "rand_chacha"
+version = "0.3.1"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "e6c10a63a0fa32252be49d21e7709d4d4baf8d231c2dbce1eaa8141b9b127d88"
+dependencies = [
+ "ppv-lite86",
+ "rand_core 0.6.4",
 ]
 
 [[package]]
@@ -5821,6 +5977,9 @@ name = "rand_core"
 version = "0.6.4"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ec0be4795e2f6a28069bec0b5ff3e2ac9bafc99e6a9a7dc3547996c5c816922c"
+dependencies = [
+ "getrandom 0.2.17",
+]
 
 [[package]]
 name = "rand_core"
@@ -7037,6 +7196,26 @@ name = "unicode-xid"
 version = "0.2.6"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "ebc1c04c71510c7f702b52b7c350734c9ff1295c464a03335b00bb84fc54f853"
+
+[[package]]
+name = "unicode_names2"
+version = "4.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "8ba646312acace3c9ec35d7404b58214b6fbf17cbb0d040f35a88407c424447f"
+dependencies = [
+ "phf",
+ "unicode_names2_generator",
+]
+
+[[package]]
+name = "unicode_names2_generator"
+version = "4.0.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "3afbb72a8cff40859641ae4e56679215a15764e5c155a46f0f534611bdc08e0e"
+dependencies = [
+ "phf_codegen",
+ "rand 0.8.8",
+]
 
 [[package]]
 name = "unsynn"

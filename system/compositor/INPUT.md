@@ -235,7 +235,7 @@ history in it.
 | `tabs`          | With several lines, Tab is text, and doesn't go to the next field                   |
 | `spelling`      | With `off`, words that are wrong aren't underlined, such as for names. Passwords and those with another `purpose` never are |
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
-| `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor |
+| `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor. `bubble` is for toolbars, next to buttons that are bubbles |
 | `class`         | More classes for the field, such as its size                                        |
 | `rich`          | It has styles, see [below](#rich-text)                                              |
 | `wrap`          | With `off` and `variant=plain`, long lines go on to the right                       |

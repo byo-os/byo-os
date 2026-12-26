@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Font Book
+GenericName=Fonts
+Comment=Look at fonts, and install them
+Keywords=font;typeface;character;glyph;symbol;install;
+Icon=preferences-desktop-font
+Exec=byo-font-book %F
+Categories=Utility;Settings;
+MimeType=font/ttf;font/otf;font/collection;font/sfnt;application/x-font-ttf;application/x-font-otf;application/x-font-truetype;application/vnd.ms-opentype;
+StartupWMClass=org.byo.FontBook
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

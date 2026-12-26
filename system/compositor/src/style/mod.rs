@@ -18,7 +18,7 @@ use bevy::ui::ScrollPosition;
 use crate::buffer::Picture;
 use crate::components::LayerPlane;
 use crate::events::config::EventSubscriptions;
-use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size};
+use crate::font::{FontQuery, FontStore, FontStyleRequest, optical_size, parse_variations};
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
 use crate::plugin::WorldScale;
@@ -779,6 +779,7 @@ fn resolve_text_props(props: &TextProps) -> TextProps {
     if props.font_stretch.is_some() {
         r.font_stretch = props.font_stretch.clone();
     }
+    r.font_variation_settings = props.font_variation_settings.clone();
     r.underline = props.underline.or(r.underline);
     r.line_through = props.line_through.or(r.line_through);
     r
@@ -805,11 +806,19 @@ fn text_style(
     };
     let usual = &font_store.default_text_family;
     let families = font_store.families(resolved.font_family.as_deref(), usual);
+    let variations = resolved.font_variation_settings.as_deref();
     let font = TextFont {
         font: font_store.font_source(&families, &query, content, lang, asset_server),
         font_size: FontSize::Px(usable_font_size(size)),
-        font_variations: optical_size(size),
+        font_variations: parse_variations(variations.unwrap_or_default(), optical_size(size)),
+        // Ours are one file each, but the system chooses one of a family by these.
         weight: bevy::text::FontWeight(query.weight),
+        width: bevy::text::FontWidth(query.stretch / 100.0),
+        style: match query.style {
+            FontStyleRequest::Normal => bevy::text::FontStyle::Normal,
+            FontStyleRequest::Italic => bevy::text::FontStyle::Italic,
+            FontStyleRequest::Oblique(angle) => bevy::text::FontStyle::Oblique(Some(angle)),
+        },
         ..default()
     };
     let color = resolved.color.as_ref();

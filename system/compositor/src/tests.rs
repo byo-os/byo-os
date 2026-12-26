@@ -2845,3 +2845,59 @@ fn a_lock_covers_everything() {
     assert_eq!(sent, ["keydown a:one x"]);
     assert!(!is_locked(&app));
 }
+
+#[test]
+fn fonts_of_objects_are_there_as_long_as_these() {
+    let (mut app, _) = app_with_output();
+    let file = concat!(
+        env!("CARGO_MANIFEST_DIR"),
+        "/../../assets/fonts/Felipa-Regular.ttf"
+    );
+    let count = |app: &mut App, name: &str| {
+        let mut cx = app.world_mut().resource_mut::<bevy::text::FontCx>();
+        let family = cx.collection.family_by_name(name);
+        family.map_or(0, |f| f.fonts().len())
+    };
+    send(
+        &mut app,
+        &format!(
+            "+font a:f path=\"{file}\" +font a:broken path=\"/dev/null\"
+             +text a:t content=Hello font-family=\"$font(a:f), serif\""
+        ),
+    );
+    assert_eq!(count(&mut app, "$font(a:f)"), 1);
+    assert_eq!(count(&mut app, "$font(a:broken)"), 0);
+    let font = get::<TextFont>(&app, "a:t").font.clone();
+    let expected = FontSource::family("$font(a:f)");
+    assert_eq!(font.flatten().first(), Some(&&expected));
+
+    // The second one in a file with only one isn't there.
+    send(&mut app, "@font a:f index=1");
+    assert_eq!(count(&mut app, "$font(a:f)"), 0);
+    send(&mut app, "@font a:f index=0");
+    assert_eq!(count(&mut app, "$font(a:f)"), 1);
+    send(&mut app, "-font a:f");
+    assert_eq!(count(&mut app, "$font(a:f)"), 0);
+}
+
+#[test]
+fn other_fonts_are_found_without_losing_ours() {
+    let (mut app, _) = app_with_output();
+    let is_loading = |app: &App| {
+        let store = app.world().resource::<crate::font::FontStore>();
+        store.is_updating()
+    };
+    send(&mut app, "+font-library fonts:all version=1");
+    assert!(!is_loading(&app), "it knows these");
+    send(&mut app, "@font-library fonts:all version=2");
+    for _ in 0..600 {
+        if !is_loading(&app) {
+            break;
+        }
+        std::thread::sleep(std::time::Duration::from_millis(50));
+        app.update();
+    }
+    assert!(!is_loading(&app));
+    let mut cx = app.world_mut().resource_mut::<bevy::text::FontCx>();
+    assert!(cx.collection.family_id("BYO Symbols").is_some());
+}

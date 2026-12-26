@@ -1,5 +1,6 @@
 [workspace]
 resolver = "2"
+exclude = ["third_party"]
 members = [
     "apps/agenda",
     "apps/browser",
@@ -18,10 +19,15 @@ members = [
     "apps/calculator",
     "apps/editor",
     "apps/notes",
+    "apps/font-book",
+    "apps/icon-browser",
+    "apps/character-map",
+    "services/fonts",
     "apps/viewer",
     "libs/byo",
     "libs/byo-macros",
     "libs/kit",
+    "libs/conversion",
     "libs/pointers",
     "system/compositor",
     "system/orchestrator",
@@ -40,6 +46,9 @@ members = [
     "services/popups",
     "services/settings",
     "services/preview",
+    "services/media",
+    "services/characters",
+    "services/input",
     "services/text",
     "services/toolkits",
     "services/wayland",
@@ -79,3 +88,6 @@ debug = false
 debug-assertions = false
 overflow-checks = false
 
+# See third_party/README.md.
+[patch.crates-io]
+bevy_text = { path = "third_party/bevy_text" }

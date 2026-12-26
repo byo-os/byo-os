@@ -827,7 +827,25 @@ See [`SESSION.md`](system/orchestrator/SESSION.md#consoles).
 ### Icons
 
 Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, instead of reading files of themes.
-`byo-icons` draws them. See [`services/icons/ICONS.md`](services/icons/ICONS.md).
+`byo-icons` draws them, and says which there are with `?icons`, which `byo-icon-browser` shows. See
+[`services/icons/ICONS.md`](services/icons/ICONS.md).
+
+### Fonts
+
+`byo-fonts` knows which fonts there are, and installs those of the user: `?fonts 0 fonts:all category=serif`. A `font` object
+shows a file that isn't installed, with `font-family="$font(id)"`. The app is `byo-font-book`. See
+[`services/fonts/FONTS.md`](services/fonts/FONTS.md).
+
+### Input methods
+
+`byo-input` has input methods for Korean, Japanese and Chinese, which people choose in the settings. `libs/conversion` finds
+words for what was typed. Its dictionaries are a download of their own. See
+[`services/input/INPUT_METHODS.md`](services/input/INPUT_METHODS.md).
+
+### Characters
+
+`byo-characters` knows all characters of Unicode, and has a `character-view` of them for everyone. ⌃⌘Space opens a small one
+where someone types. The app is `byo-character-map`. See [`services/characters/CHARACTERS.md`](services/characters/CHARACTERS.md).
 
 ### Files
 
@@ -835,7 +853,9 @@ Say what you mean with `+icon i name="sf:arrow.left fd:go-previous" size=22`, in
 files for everyone. `byo-preview` makes the pictures of what is in files (`thumbnail`,
 `file-preview`). They only know each other by these types. A view that is `editable` can also change files, and
 `byo-explorer` is a window with one. `byo-desktop` has one on the wallpaper. `byo-viewer` shows pictures and PDFs, with
-`file-preview` for each page, and `byo-player` plays videos and music, with libmpv. See
+`file-preview` for each page, and `byo-player` plays videos and
+music. `byo-media` does the playing, as `media-view`, with libmpv, also in a `file-preview`, see
+[`services/media/MEDIA.md`](services/media/MEDIA.md). See
 [`services/files/FILES.md`](services/files/FILES.md).
 
 ### Wayland and X11 apps

@@ -87,6 +87,44 @@ pub fn split(text: &str, spans: &str) -> Vec<(Range<usize>, String)> {
     if parts.is_empty() {
         parts.push((0..0, String::new()));
     }
+    if text.contains(AS_EMOJI) {
+        parts = parts.into_iter().flat_map(|p| emoji(text, p)).collect();
+    }
+    parts
+}
+
+/// What follows a character that is to be shown as an emoji, even if fonts for text have it: ❤️
+const AS_EMOJI: char = '\u{fe0f}';
+
+/// Take emoji that could be ordinary characters out of a part, as those need another font.
+fn emoji(text: &str, (range, classes): (Range<usize>, String)) -> Vec<(Range<usize>, String)> {
+    let chars: Vec<(usize, char)> = text[range.clone()].char_indices().collect();
+    // Several can be one: with something around them, a color, or joined to others
+    let is_joined = |i: usize| {
+        let (before, char) = (chars[i - 1].1, chars[i].1);
+        before == '\u{200d}'
+            || matches!(
+                char,
+                AS_EMOJI | '\u{200d}' | '\u{20e3}' | '\u{1f3fb}'..='\u{1f3ff}'
+            )
+    };
+    let mut parts: Vec<(Range<usize>, String)> = Vec::new();
+    let mut start = 0;
+    while start < chars.len() {
+        let end = (start + 1..chars.len()).find(|i| !is_joined(*i));
+        let end = end.unwrap_or(chars.len());
+        let is_emoji = chars[start..end].iter().any(|(_, c)| *c == AS_EMOJI);
+        let look = match is_emoji {
+            true => format!("{classes} font-emoji").trim_start().to_owned(),
+            false => classes.clone(),
+        };
+        let stop = chars.get(end).map_or(range.end, |(i, _)| range.start + i);
+        match parts.last_mut() {
+            Some((last, same)) if *same == look => last.end = stop,
+            _ => parts.push((range.start + chars[start].0..stop, look)),
+        }
+        start = end;
+    }
     parts
 }
 
@@ -730,6 +768,23 @@ mod tests {
 
     #[test]
     fn parts_with_the_same_classes() {
+        let emoji = "font-emoji";
+        assert_eq!(
+            split("a ❤️ 1️⃣2❤b", ""),
+            [
+                (0..2, String::new()),
+                (2..8, emoji.to_owned()),
+                (8..9, String::new()),
+                (9..16, emoji.to_owned()),
+                (16..21, String::new()),
+            ]
+        );
+        // One, made of three, and all of it bold
+        let family = "👩\u{200d}❤️\u{200d}👨";
+        assert_eq!(
+            split(family, "0-9 font-bold"),
+            [(0..family.len(), "font-bold font-emoji".to_owned())]
+        );
         let split = |text, spans| -> Vec<(String, String)> {
             let parts = split(text, spans).into_iter();
             parts.map(|(r, c)| (text[r].to_owned(), c)).collect()

@@ -36,10 +36,21 @@ fn is_special(key: &str) -> bool {
         k.strip_prefix('F')
             .is_some_and(|n| !n.is_empty() && n.bytes().all(|b| b.is_ascii_digit()))
     };
-    let starts = ["Audio", "Media", "Brightness", "Launch", "Print", "Browser"];
+    let starts = [
+        "Audio",
+        "Media",
+        "Brightness",
+        "Launch",
+        "Print",
+        "Browser",
+        "Lang",
+    ];
     is_function(key)
         || starts.iter().any(|s| key.starts_with(s))
-        || matches!(key, "Power" | "Sleep" | "WakeUp" | "Eject" | "Meta")
+        || matches!(
+            key,
+            "Power" | "Sleep" | "WakeUp" | "Eject" | "Meta" | "HangulMode" | "Eisu"
+        )
 }
 
 impl ShortcutProps {

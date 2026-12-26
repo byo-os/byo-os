@@ -17,6 +17,34 @@ background, a border or a height, put it into a view.
 `spans` are ranges, without the end, with more classes for them. Where they overlap, all of them count. Weights,
 families, sizes and colors of text work, `italic`, `underline` and `line-through`.
 
+## Fonts
+
+`font-family` is a list as in CSS, or a class such as `font-mono`. It can have our fonts and those of the system,
+which `byo-fonts` lists (see [`FONTS.md`](../../services/fonts/FONTS.md)). The first one that is there counts, and
+characters that it doesn't have come from others.
+
+| Prop | |
+|---|---|
+| `font-weight`, `font-style`, `font-stretch` | as in CSS. The closest one that the family has is used |
+| `font-variation-settings` | axes of variable fonts: `"wght 350, wdth 80"`. The size and the weight are set without that |
+
+A font that isn't installed can be shown with a `font` object, for as long as that is there:
+
+```
++font new path="/home/ana/Downloads/Lato.ttf"
++text t content="Hello" font-family="$font(new), sans-serif"
+```
+
+| Prop | |
+|---|---|
+| `path` | A file in TrueType or OpenType format, or a collection of them, of up to 64 MB. All `font` objects can have 256 MB together |
+| `index` | Which one in a collection, 0 otherwise |
+
+The file is read when the object is made or changed, not later. If it isn't a font, the next one in the list is used.
+
+After fonts were installed or removed, `font-library` objects have another `version`, and the compositor looks for
+all fonts of the system again. Text that uses them changes without anyone doing something for it.
+
 ## Marks
 
 What is drawn behind or over text without changing where anything is:

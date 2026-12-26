@@ -29,6 +29,8 @@ pub struct TextProps {
     pub font_style: Option<ByoFontStyle>,
     /// CSS font-stretch keyword or percentage.
     pub font_stretch: Option<ByoFontStretch>,
+    /// Axes of variable fonts, as in CSS: `wght 350, wdth 80`
+    pub font_variation_settings: Option<String>,
     /// Language as in HTML (e.g. `ja`), which decides how to write characters that
     /// several languages share. It is guessed without this.
     pub lang: Option<String>,

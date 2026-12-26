@@ -60,6 +60,25 @@ name = "preview"
 command = "byo-preview"
 rules = ["allow claim thumbnail,file-preview"]
 
+# Plays videos and music
+[[process]]
+name = "media"
+command = "byo-media"
+rules = ["allow claim media-view"]
+
+# Emoji, symbols and all other characters, also where someone types
+[[process]]
+name = "characters"
+command = "byo-characters"
+profile = "input"
+rules = ["allow claim character-view"]
+
+# Korean, Japanese and Chinese
+[[process]]
+name = "input"
+command = "byo-input"
+profile = "input"
+
 # Wayland and X11 apps. They need the display that it says when it starts. It can also start
 # them itself: args = ["byo-0", "1", "--", "foot"]
 [[process]]
@@ -155,6 +174,16 @@ profile = "hardware"
 [[match]]
 process = "app-byo-agenda*"
 profile = "calendar"
+
+# Which fonts there are, and installing them
+[[process]]
+name = "fonts"
+command = "byo-fonts"
+rules = ["allow make font-library"]
+
+[[match]]
+process = "app-byo-font-book*"
+profile = "fonts"
 
 # Task Manager ends programs.
 [profile.task-manager]

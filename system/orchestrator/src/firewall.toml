@@ -17,7 +17,7 @@ focus = "focus,blur,text,compose,keydown,keyup"
 [profile.app]
 rules = [
   "allow make    *",
-  "deny  make    @devices,lock",
+  "deny  make    @devices,lock,font-library",
   "allow claim   *.*",
   "allow handle  *.*?*",
   "allow observe *",
@@ -36,6 +36,7 @@ rules = [
   # Where someone will be, and with whom
   "deny  ask     calendars,calendar?*",
   "deny  ask     vaults,vault?*",
+  "deny  ask     font-library?install,remove,enable,disable",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
@@ -84,6 +85,10 @@ rules = ["allow observe calendar", "allow ask calendars,calendar?*"]
 # Gets to know passwords once their file is unlocked, and changes them
 [profile.passwords]
 rules = ["allow ask vaults,vault?*"]
+
+# Installs fonts, and removes them
+[profile.fonts]
+rules = ["allow ask font-library?*"]
 
 # Locks the screen
 [profile.lock]

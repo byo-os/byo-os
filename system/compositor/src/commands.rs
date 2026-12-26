@@ -16,6 +16,7 @@ use crate::events::drag::{self, DragProps};
 use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat::{SeatInput, SeatMember, Seats};
 use crate::events::shortcut::ShortcutProps;
+use crate::font::{FontLibraryProps, FontProps};
 use crate::frame::FrameRequests;
 use crate::id_map::IdMap;
 use crate::idle::{Idle, Wish};
@@ -527,6 +528,8 @@ fn set_props(world: &mut World, entity: Entity, props: &[byo::Prop], replace: bo
         "drag" => set_component::<DragProps>(world, entity, props, replace),
         "appearance" => set_component::<AppearanceProps>(world, entity, props, replace),
         "shortcut" => set_component::<ShortcutProps>(world, entity, props, replace),
+        "font" => set_component::<FontProps>(world, entity, props, replace),
+        "font-library" => set_component::<FontLibraryProps>(world, entity, props, replace),
         _ => {}
     }
 }
@@ -651,6 +654,12 @@ fn spawn_object(world: &mut World, kind: &str, id: Option<&str>, props: &[byo::P
         "buffer" => {
             let parts = (BufferProps::default(), buffer::Picture::default());
             world.entity_mut(entity).insert(parts);
+        }
+        "font" => {
+            world.entity_mut(entity).insert(FontProps::default());
+        }
+        "font-library" => {
+            world.entity_mut(entity).insert(FontLibraryProps::default());
         }
         _ => {
             world.entity_mut(entity).insert(Node::default());
