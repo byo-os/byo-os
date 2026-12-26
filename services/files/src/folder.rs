@@ -2,7 +2,9 @@
 
 use std::cmp::Ordering;
 use std::collections::HashMap;
+use std::ffi::{OsStr, OsString};
 use std::io::{self, Read};
+use std::os::unix::ffi::OsStrExt;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::mpsc::Sender;
@@ -105,6 +107,22 @@ fn read(path: &Path) -> io::Result<Vec<Entry>> {
     Ok(entries.collect())
 }
 
+/// Files that fit a text are shown as if they were in a folder. No real one can have that path, in
+/// which slashes of the text are something else.
+pub fn search_path(folder: &Path, text: &str) -> PathBuf {
+    let mut path = OsString::from(format!("\0?{}\0", text.replace('/', "\x01")));
+    path.push(folder);
+    path.into()
+}
+
+/// What is searched for, and in which folder
+pub fn search_of(path: &Path) -> Option<(String, &Path)> {
+    let rest = path.as_os_str().as_bytes().strip_prefix(b"\0?")?;
+    let end = rest.iter().position(|b| *b == 0)?;
+    let text = String::from_utf8_lossy(&rest[..end]).replace('\x01', "/");
+    Some((text, Path::new(OsStr::from_bytes(&rest[end + 1..]))))
+}
+
 /// What was read, or why it couldn't be.
 pub type Content = Result<Vec<Rc<Entry>>, String>;
 
@@ -151,7 +169,8 @@ impl Folders {
     pub fn get(&mut self, path: &Path) -> Option<Rc<Content>> {
         if !self.known.contains_key(path) {
             self.known.insert(path.to_owned(), Known::default());
-            if let Some(watcher) = &mut self.watcher
+            if search_of(path).is_none()
+                && let Some(watcher) = &mut self.watcher
                 && let Err(e) = watcher.watch(path, RecursiveMode::NonRecursive)
             {
                 tracing::debug!("can't watch {}: {e}", path.display());
@@ -171,6 +190,13 @@ impl Folders {
         }
         let (sender, path) = (self.sender.clone(), path.to_owned());
         let is_again = known.content.is_some();
+        if let Some((text, _)) = search_of(&path) {
+            let _ = sender.send(match text.trim().is_empty() {
+                true => Input::Read(path, Ok(Vec::new())),
+                false => Input::Search(path, is_again),
+            });
+            return;
+        }
         std::thread::spawn(move || {
             // More changes often follow, as when many files are copied.
             if is_again {
@@ -184,6 +210,14 @@ impl Folders {
             });
             let _ = sender.send(Input::Read(path, content));
         });
+    }
+
+    /// What was found may not be there any more, or be called something else.
+    pub fn search_again(&mut self) {
+        let all = self.known.keys().filter(|p| search_of(p).is_some());
+        for path in all.cloned().collect::<Vec<_>>() {
+            self.start_reading(&path);
+        }
     }
 
     /// Something in it, or the folder itself, isn't as it was. Read those that are known again.
@@ -274,6 +308,8 @@ pub enum Sort {
     Size,
     Modified,
     Kind,
+    /// Where it is, for what was found
+    Place,
 }
 
 impl Sort {
@@ -282,6 +318,7 @@ impl Sort {
             "size" => Self::Size,
             "modified" => Self::Modified,
             "kind" => Self::Kind,
+            "place" => Self::Place,
             _ => Self::Name,
         }
     }
@@ -292,6 +329,7 @@ impl Sort {
             Self::Size => "size",
             Self::Modified => "modified",
             Self::Kind => "kind",
+            Self::Place => "place",
         }
     }
 }
@@ -305,6 +343,7 @@ pub fn compare(a: &Entry, b: &Entry, sort: Sort, is_down: bool) -> Ordering {
         Sort::Size => a.size.cmp(&b.size).then_with(by_name),
         Sort::Modified => a.modified.cmp(&b.modified).then_with(by_name),
         Sort::Kind => a.kind.cmp(b.kind).then_with(by_name),
+        Sort::Place => a.path.parent().cmp(&b.path.parent()).then_with(by_name),
     };
     let order = if is_down { order.reverse() } else { order };
     b.is_folder.cmp(&a.is_folder).then(order)

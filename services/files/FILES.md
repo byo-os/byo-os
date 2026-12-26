@@ -67,6 +67,7 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 | Ctrl+H | show hidden files |
 | Ctrl++, Ctrl+-, Ctrl+0 | larger and smaller icons |
 | Ctrl+I | the panel with information |
+| Ctrl+F | search in the folder, by name and by what is in files, as [`byo-search`](../search/SEARCH.md) finds them |
 
 ## At the side
 

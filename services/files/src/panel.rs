@@ -435,7 +435,7 @@ fn is_ours(info: &std::fs::Metadata) -> bool {
     us.is_root() || std::os::unix::fs::MetadataExt::uid(info) == us.as_raw()
 }
 
-fn short_path(path: &Path) -> String {
+pub fn short_path(path: &Path) -> String {
     match path.strip_prefix(home()) {
         Ok(rest) if rest.as_os_str().is_empty() => "Home".to_owned(),
         Ok(rest) => format!("~/{}", rest.display()),

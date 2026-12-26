@@ -573,3 +573,48 @@ fn stacks_on_the_desktop() {
     let out = t.send("!open 2 files:v1-p1 index=0 seat=c:s");
     assert!(out.contains("!open 0 app:f path="), "{out}");
 }
+
+#[test]
+fn searching() {
+    let mut t = Test::new("search");
+    let path = t.path("");
+    let path = path.trim_end_matches('/').to_owned();
+    t.send(&format!(
+        "+search search:files ?expand 0 a:f kind=file-browser editable path=\"{path}\""
+    ));
+    t.wait_for("n2.txt");
+    let out = t.send("!keydown 0 files:v1-root key=f mod-ctrl seat=c:s");
+    assert!(out.contains("+text-field v1-query"), "{out}");
+    assert!(out.contains(".focus v1-query"), "{out}");
+    // Nothing was typed yet.
+    let out = t.wait_for("Type what");
+    assert!(!out.contains("?search"), "{out}");
+    let out = t.send("!input 0 files:v1-query value=\"in/x\" seat=c:s");
+    // The field stays, as someone is typing in it.
+    assert!(!out.contains("v1-query"), "{out}");
+    let out = t.wait_for("?search 0 search:files");
+    assert!(
+        out.contains("text=\"in/x\"") || out.contains("text=in/x"),
+        "{out}"
+    );
+    let found = [t.path("b/in.txt"), t.path("gone"), t.path("a")].join("\\n");
+    t.send(&format!(".search 0 paths=\"{found}\""));
+    let out = t.wait_for("content=in.txt");
+    // The best is first, although the other one is a folder.
+    assert!(out.find("in.txt") < out.find("content=a "), "{out}");
+    assert!(!out.contains("gone"), "{out}");
+    assert!(out.contains("::place"), "{out}");
+    // Letters in the field aren't for the files.
+    for part in ["find", "root"] {
+        let out = t.send(&format!("!keydown 1 files:v1-{part} key=b seat=c:s"));
+        assert!(out.contains("handled=false"), "{out}");
+    }
+    let out = t.send("!change 0 files:v1-query value=\"in/x\" entered seat=c:s");
+    assert!(out.contains("b/in.txt"), "{out}");
+    // New folders go where it was searched.
+    t.send("!keydown 2 files:v1-root key=n mod-ctrl mod-shift seat=c:s");
+    assert!(t.folder.join("New folder").is_dir());
+    let out = t.send("!keydown 3 files:v1-root key=Escape seat=c:s");
+    assert!(out.contains("-view v1-find"), "{out}");
+    t.wait_for("n2.txt");
+}

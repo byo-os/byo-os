@@ -34,6 +34,8 @@ use byo_kit::props::{get, has};
 enum Input {
     Commands(Vec<Command>),
     Read(PathBuf, Result<Vec<Entry>, String>),
+    /// Someone wants to see what fits a search. The flag is whether files have changed since.
+    Search(PathBuf, bool),
     /// Something at a path isn't as it was.
     Changed(PathBuf),
     /// How far something is, by its number
@@ -63,10 +65,17 @@ struct Files {
     next: u64,
     sequences: HashMap<&'static str, u64>,
     work: Work,
+    /// The object that finds files, and what it was asked for
+    finder: Option<String>,
+    searches: HashMap<u64, PathBuf>,
+    sender: Sender<Input>,
 }
 
+/// How many files are shown at most that were found
+const FOUND: &str = "300";
+
 /// What others make that matters here
-const OBSERVED: [&str; 3] = ["application", "opener", "clipboard"];
+const OBSERVED: [&str; 4] = ["application", "opener", "clipboard", "search"];
 
 const TYPES: [&str; 4] = ["file-view", "file-browser", "file-dialog", "file-icon"];
 
@@ -87,7 +96,10 @@ impl Files {
             icons: Icons::new(),
             out,
             work: Work::new(sender.clone()),
-            folders: Folders::new(sender),
+            folders: Folders::new(sender.clone()),
+            finder: None,
+            searches: HashMap::new(),
+            sender,
             objects: HashMap::new(),
             numbers: HashMap::new(),
             next: 0,
@@ -118,7 +130,11 @@ impl Files {
                 }
             }
             Input::Progress(number, progress) => self.progress(number, progress),
-            Input::Done(number, done) => self.done(number, done),
+            Input::Search(path, is_again) => self.search(path, is_again),
+            Input::Done(number, done) => {
+                self.done(number, done);
+                self.folders.search_again();
+            }
             Input::Measured(id, paths, measured) => {
                 let mut page = Page::new(&mut self.icons);
                 if let Some(Object::View(view)) = self.objects.get_mut(&id) {
@@ -135,6 +151,43 @@ impl Files {
                 Object::Dialog(dialog) => dialog.view.shows(path),
                 Object::Icon => false,
             })
+        });
+    }
+
+    /// Have files searched. They come as if they were read from a folder.
+    fn search(&mut self, path: PathBuf, is_again: bool) {
+        let Some((text, folder)) = folder::search_of(&path) else {
+            return;
+        };
+        let Some(finder) = &self.finder else {
+            let error = "Nothing that can search is running".to_owned();
+            let _ = self.sender.send(Input::Read(path, Err(error)));
+            return;
+        };
+        let next = self.sequences.entry("search").or_default();
+        let seq = *next;
+        *next += 1;
+        let mut props = vec![
+            val("text", text),
+            val("in", folder.to_string_lossy()),
+            val("limit", FOUND),
+        ];
+        props.extend(is_again.then(|| byo_kit::out::flag("fresh")));
+        self.out
+            .batch(|em| em.request("search", seq, finder, &props));
+        self.searches.insert(seq, path);
+    }
+
+    fn found(&mut self, seq: u64, props: &[Prop]) {
+        let Some(path) = self.searches.remove(&seq) else {
+            return;
+        };
+        let paths = get(props, "paths").unwrap_or_default().to_owned();
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            // Those that are gone by now aren't there.
+            let entries = paths.lines().filter_map(|p| Entry::of(Path::new(p)));
+            let _ = sender.send(Input::Read(path, Ok(entries.collect())));
         });
     }
 
@@ -202,9 +255,14 @@ impl Files {
                 kind, seq, props, ..
             } => match kind.as_str() {
                 "paste" => self.answer_paste(seq, &props),
+                "search" => self.found(seq, &props),
                 "apps" => self.answer_apps(&props),
                 _ => {}
             },
+            Command::Upsert { kind, id, .. } if kind == "search" => {
+                self.finder = Some(id.to_string());
+            }
+            Command::Destroy { kind, .. } if kind == "search" => self.finder = None,
             Command::Upsert { kind, id, props } => {
                 if let Some(old) = self.work.observe(&kind, &id, &props) {
                     self.out.batch(|em| em.destroy("clipboard", &old));
@@ -408,13 +466,19 @@ impl Files {
             return;
         };
         let here = view.here().to_string_lossy().into_owned();
+        let mut name = view::name_of(view.here());
+        if let Some((text, _)) = view.search() {
+            name = match text.trim() {
+                "" => format!("Search in {name}"),
+                text => format!("“{}” in {name}", byo_kit::page::shorten(text, 40)),
+            };
+        }
         let selected = join_paths(view.selected());
         for one in told {
             match one {
                 Told::Selected => self.emit("select", id, &[val("paths", &*selected)]),
                 Told::Moved => {
-                    let name = view::name_of(Path::new(&here));
-                    self.emit("navigate", id, &[val("path", &*here), val("name", name)]);
+                    self.emit("navigate", id, &[val("path", &*here), val("name", &*name)]);
                 }
                 Told::Run(job) => self.run(id, job),
                 Told::Act(act, seat) => self.act(id, act, &seat),

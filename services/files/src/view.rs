@@ -14,11 +14,11 @@ use byo_kit::out::{flag, val};
 
 use crate::folder::{
     Entry, Folders, Place, Sort, compare, describe_kind, describe_size, describe_time, home,
-    matches,
+    matches, search_of, search_path,
 };
 use crate::ops::Job;
 use crate::page::{Files as _, Page};
-use crate::panel::{Hover, Panel};
+use crate::panel::{Hover, Panel, short_path};
 use byo_kit::page::{flag_if, shorten};
 use byo_kit::props::{get, has};
 
@@ -346,6 +346,9 @@ pub struct View {
     pub(crate) came_from: Option<PathBuf>,
     /// The name of the folder is pressed.
     pub(crate) holds_name: bool,
+    /// A key that comes from the field for searching. It isn't for the files, but text follows only
+    /// if nobody has handled it.
+    pub(crate) for_field: Option<String>,
 }
 
 impl View {
@@ -366,6 +369,7 @@ impl View {
             hover: None,
             came_from: None,
             holds_name: false,
+            for_field: None,
             settings,
             panes: Vec::new(),
             active: 0,
@@ -452,9 +456,11 @@ impl View {
             pane.note = None;
         } else if pane.note.is_none() && pane.rows.is_empty() {
             let is_filtered = !self.settings.filter.is_empty() || self.settings.only_folders;
-            let note = match is_filtered {
-                true => "Nothing here that fits",
-                false => "Nothing here",
+            let note = match (search_of(&pane.folder), is_filtered) {
+                (Some((text, _)), _) if text.trim().is_empty() => "Type what you are looking for",
+                (Some(_), _) => "Nothing was found",
+                (_, true) => "Nothing here that fits",
+                (_, false) => "Nothing here",
             };
             pane.note = Some(note.into());
         }
@@ -516,7 +522,10 @@ impl View {
         };
         let mut entries: Vec<_> = entries.iter().filter(is_shown).cloned().collect();
         let (sort, is_down) = self.sort;
-        entries.sort_by(|a, b| compare(a, b, sort, is_down));
+        // The best are first in what was found, unless someone wants something else.
+        if search_of(path).is_none() || self.sort != Default::default() {
+            entries.sort_by(|a, b| compare(a, b, sort, is_down));
+        }
         for entry in entries {
             // Links can lead back to where they are.
             let inside =
@@ -710,11 +719,32 @@ impl View {
                 button(page, "forward", look, unless(forward).into_iter().collect());
             });
             let mut props = vec![val("variant", "bubble")];
-            props.extend(unless(self.path.parent().is_some()));
+            let has_parent = self.search().is_some() || self.path.parent().is_some();
+            props.extend(unless(has_parent));
             let look = ["sf:arrow.up.folder fd:go-up", "Enclosing Folder"];
             button(page, "up", look, props);
-            let class = "flex-row flex-1 items-center px-2 gap-1 overflow-clip";
+            if let Some((text, folder)) = self.search() {
+                // Keys that the field has no use for
+                let class = "flex-row flex-1 items-center px-2";
+                let props = [val("class", class), val("events", "keydown")];
+                page.put_with("view", &id("find"), &props, |page| {
+                    let props = [
+                        val("value", text),
+                        val("placeholder", format!("Search in {}", name_of(folder))),
+                        val("events", "input,change"),
+                        val("class", "w-full"),
+                    ];
+                    page.put("text-field", &id("query"), &props);
+                });
+            }
+            let class = match self.search() {
+                Some(_) => "hidden",
+                None => "flex-row flex-1 items-center px-2 gap-1 overflow-clip",
+            };
             page.view(&id("trail"), class, |page| {
+                if self.search().is_some() {
+                    return;
+                }
                 let home = home();
                 let mut all: Vec<&Path> = self.here().ancestors().collect();
                 // What home is in says nothing.
@@ -761,6 +791,10 @@ impl View {
                     }
                 }
             });
+            let mut props = vec![val("variant", "bubble"), val("size", "sm")];
+            props.extend(self.search().map(|_| flag("selected")));
+            let look = ["sf:magnifyingglass fd:edit-find", "Search"];
+            button(page, "look", look, props);
             page.put_with("button-group", &id("modes"), &[val("size", "sm")], |page| {
                 for (mode, name, icon) in MODES {
                     let selected = (mode == self.mode).then(|| flag("selected"));
@@ -835,10 +869,11 @@ impl View {
                 .unwrap_or(usual)
         };
         let mut text = format!("name=Name {}", width("name", 300));
-        for sort in &self.shown {
+        for sort in &self.columns_shown() {
             let (label, usual, more) = match sort {
                 Sort::Size => ("Size", 90, " right"),
                 Sort::Modified => ("Modified", 140, ""),
+                Sort::Place => ("Where", 160, ""),
                 _ => ("Kind", 130, ""),
             };
             let name = sort.name();
@@ -847,12 +882,19 @@ impl View {
         text
     }
 
+    fn columns_shown(&self) -> Vec<Sort> {
+        let place = self.search().map(|_| Sort::Place);
+        place.into_iter().chain(self.shown.clone()).collect()
+    }
+
     fn sort_props(&self) -> [Prop; 2] {
         let down = match self.sort.1 {
             true => flag("descending"),
             false => Prop::remove("descending"),
         };
-        [val("sort", self.sort.0.name()), down]
+        let by_fit = self.search().is_some() && self.sort == Default::default();
+        let name = if by_fit { "" } else { self.sort.0.name() };
+        [val("sort", name), down]
     }
 
     fn draw_pane(&self, pane: &mut Pane, chosen: &str, page: &mut Page) {
@@ -1017,10 +1059,14 @@ impl View {
                     let class = "w-full flex-row items-center gap-1";
                     page.view(&part("m"), class, in_name);
                 });
-                for sort in &self.shown {
+                for sort in &self.columns_shown() {
                     let text = match sort {
                         Sort::Size if entry.is_folder => String::new(),
                         Sort::Size => describe_size(entry.size),
+                        Sort::Place => {
+                            let folder = entry.path.parent().map(short_path);
+                            shorten(&folder.unwrap_or_default(), 40)
+                        }
                         Sort::Modified => describe_time(entry.modified, &jiff::Zoned::now()),
                         _ => describe_kind(entry.kind),
                     };
@@ -1110,6 +1156,11 @@ impl View {
 
     /// Put new lists in the place of the old ones.
     fn redraw(&mut self, old: u64, folders: &mut Folders, page: &mut Page) {
+        self.redraw_body(old, folders, page);
+        self.redraw_bar(page);
+    }
+
+    fn redraw_body(&mut self, old: u64, folders: &mut Folders, page: &mut Page) {
         self.show_peek(false, page);
         self.load_all(folders);
         // Columns are in another kind of object.
@@ -1125,13 +1176,15 @@ impl View {
                 page.patch("view", &format!("{}-info", self.prefix), &[]);
             }
         });
-        self.redraw_bar(page);
     }
 
     fn redraw_bar(&self, page: &mut Page) {
         if self.settings.is_browser {
             // The path can have fewer parts now.
             page.remove("view", &format!("{}-trail", self.prefix));
+            if self.search().is_none() {
+                page.remove("view", &format!("{}-find", self.prefix));
+            }
             let root = format!("{}-root", self.prefix);
             page.patch_with("view", &root, |page| self.draw_bar(page));
         }
@@ -1237,11 +1290,94 @@ impl View {
         self.show_panel(self.panel.is_none(), page, told);
     }
 
-    /// The folder that is shown, the last one in columns.
+    /// What is searched for, and where, if files that were found are shown.
+    pub fn search(&self) -> Option<(String, &Path)> {
+        search_of(self.shown_path())
+    }
+
+    /// The folder that new files go to
     pub fn here(&self) -> &Path {
+        let path = self.shown_path();
+        search_of(path).map_or(path, |(_, folder)| folder)
+    }
+
+    /// The folder that is shown, the last one in columns, or a search.
+    fn shown_path(&self) -> &Path {
         match (self.mode, self.panes.last()) {
             (Mode::Columns, Some(pane)) => &pane.folder,
             _ => &self.path,
+        }
+    }
+
+    /// Search in the folder that is shown, or show it again.
+    fn toggle_search(&mut self) {
+        match self.search() {
+            Some(_) => self.up(),
+            None => self.go(search_path(self.here(), "")),
+        }
+    }
+
+    pub(crate) fn start_search(
+        &mut self,
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+    ) -> Vec<Told> {
+        let told = match self.search() {
+            Some(_) => Vec::new(),
+            None => self.change("", folders, page, Self::toggle_search),
+        };
+        page.focus(&format!("{}-query", self.prefix), seat);
+        told
+    }
+
+    /// Someone has typed something else. The field stays as it is, as they are in it.
+    fn search_for(&mut self, text: &str, folders: &mut Folders, page: &mut Page) -> Vec<Told> {
+        let path = search_path(self.here(), text);
+        if self.search().is_none() || path == self.path {
+            return Vec::new();
+        }
+        let old = self.body;
+        self.path = path;
+        self.arrive();
+        self.redraw_body(old, folders, page);
+        vec![Told::Selected, Told::Moved]
+    }
+
+    /// Keys in the field for searching. Most that it doesn't need aren't meant for the files.
+    fn search_key(
+        &mut self,
+        props: &[Prop],
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) -> bool {
+        let ctrl = has(props, "mod-ctrl") || has(props, "mod-meta");
+        let key = get(props, "key").unwrap_or_default();
+        match key {
+            "Escape" => told.extend(self.change(seat, folders, page, Self::up)),
+            "ArrowDown" if !ctrl => self.enter_results(seat, folders, page, told),
+            "1" | "2" | "3" | "4" | "[" | "]" | "h" | "i" if ctrl => return false,
+            _ => {
+                self.for_field = Some(key.to_owned());
+                return false;
+            }
+        }
+        true
+    }
+
+    /// From the field to what was found
+    fn enter_results(
+        &mut self,
+        seat: &str,
+        folders: &mut Folders,
+        page: &mut Page,
+        told: &mut Vec<Told>,
+    ) {
+        if !self.panes[0].rows.is_empty() {
+            self.choose(0, 0, folders, page, told);
+            self.focus(seat, page);
         }
     }
 
@@ -1261,7 +1397,7 @@ impl View {
     }
 
     fn set_mode(&mut self, mode: Mode) {
-        self.path = self.here().to_owned();
+        self.path = self.shown_path().to_owned();
         self.mode = mode;
         self.start();
     }
@@ -1274,7 +1410,8 @@ impl View {
         page: &mut Page,
         f: impl FnOnce(&mut Self),
     ) -> Vec<Told> {
-        let (old, path, selected) = (self.body, self.here().to_owned(), self.selected.clone());
+        let path = self.shown_path().to_owned();
+        let (old, selected) = (self.body, self.selected.clone());
         f(self);
         let mut told = Vec::new();
         if self.body != old {
@@ -1286,7 +1423,7 @@ impl View {
         if selected != self.selected {
             told.push(Told::Selected);
         }
-        if path != self.here() {
+        if path != self.shown_path() {
             told.push(Told::Moved);
         }
         told
@@ -1313,6 +1450,9 @@ impl View {
     }
 
     pub fn up(&mut self) {
+        if self.search().is_some() {
+            return self.go(self.here().to_owned());
+        }
         let from = self.here().to_owned();
         if let Some(parent) = from.parent() {
             self.go(parent.to_owned());
@@ -1324,7 +1464,7 @@ impl View {
     /// Show where a file is.
     pub fn reveal(&mut self, path: PathBuf) {
         if let Some(folder) = path.parent() {
-            if folder != self.here() {
+            if folder != self.shown_path() {
                 self.go(folder.to_owned());
             } else {
                 self.start();
@@ -1397,7 +1537,26 @@ impl View {
             return self.list_event(kind, pane, props, &seat, folders, page, told);
         }
         if kind == "keydown" && first == "root" {
+            let for_field = self.for_field.take();
+            if for_field.is_some() && for_field.as_deref() == get(props, "key") {
+                return false;
+            }
             return self.key(props, &seat, folders, page, told);
+        }
+        match (kind, part) {
+            ("keydown", "find") => return self.search_key(props, &seat, folders, page, told),
+            ("input", "query") => {
+                let text = get(props, "value").unwrap_or_default();
+                told.extend(self.search_for(text, folders, page));
+                return true;
+            }
+            ("change", "query") => {
+                if has(props, "entered") {
+                    self.enter_results(&seat, folders, page, told);
+                }
+                return true;
+            }
+            _ => {}
         }
         // Those in the bar are controls.
         let is_pressed = kind == "pointerdown" && matches!(get(props, "button"), None | Some("0"));
@@ -1408,6 +1567,10 @@ impl View {
             ("back", _) => self.change(&seat, folders, page, Self::back),
             ("forward", _) => self.change(&seat, folders, page, Self::forward),
             ("up", _) => self.change(&seat, folders, page, Self::up),
+            ("look", _) if self.search().is_some() => {
+                self.change(&seat, folders, page, Self::toggle_search)
+            }
+            ("look", _) => self.start_search(&seat, folders, page),
             ("mode", Some(name)) => {
                 self.change(&seat, folders, page, |v| v.set_mode(Mode::parse(name)))
             }
@@ -1523,7 +1686,7 @@ impl View {
             return;
         }
         // What was open before goes, and what is open now comes next to it.
-        let before = self.here().to_owned();
+        let before = self.shown_path().to_owned();
         for old in self.panes.split_off(pane + 1) {
             page.remove("view", &format!("{}-p{}-pane", self.prefix, old.number));
         }
@@ -1541,7 +1704,7 @@ impl View {
         });
         self.panes.extend(new);
         page.message("scroll-to", &self.body_id(), &[val("x", "100000")]);
-        if before != self.here() {
+        if before != self.shown_path() {
             told.push(Told::Moved);
             self.redraw_bar(page);
         }
@@ -1614,6 +1777,7 @@ impl View {
             "ArrowLeft" | "ArrowRight" if !ctrl => {
                 return self.sideways(key == "ArrowRight", seat, folders, page, told);
             }
+            "f" if ctrl && self.settings.is_browser => self.start_search(seat, folders, page),
             "h" if ctrl => {
                 self.show_hidden = !self.show_hidden;
                 self.reload_all(folders, page);
@@ -1639,6 +1803,7 @@ impl View {
                 self.show_peek(false, page);
                 return true;
             }
+            "Escape" if self.search().is_some() => self.change(seat, folders, page, Self::up),
             " " if self.is_typing() => return self.type_letter(" ", folders, page, told),
             " " if self.peek || self.single().is_some() => {
                 self.show_peek(!self.peek, page);

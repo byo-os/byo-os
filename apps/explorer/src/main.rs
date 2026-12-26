@@ -48,6 +48,8 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
             ("paste", "Paste", "Ctrl+V"),
             ("*move-here", "Move here", "Ctrl+Alt+V"),
+            LINE,
+            ("find", "Search…", "Ctrl+F"),
         ],
     ),
     (

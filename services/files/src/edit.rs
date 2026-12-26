@@ -78,6 +78,7 @@ pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
         "tree" => ("3", CTRL),
         "columns" => ("4", CTRL),
         "info" => ("i", CTRL),
+        "find" => ("f", CTRL),
         "larger" => ("+", CTRL),
         "smaller" => ("-", CTRL),
         "usual-size" => ("0", CTRL),
