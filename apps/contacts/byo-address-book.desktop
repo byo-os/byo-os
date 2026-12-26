@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Contacts
+GenericName=Address Book
+Comment=People, and how to reach them
+Keywords=contact;address;phone;mail;people;vcard;birthday;
+Icon=x-office-address-book
+Exec=byo-address-book %U
+Categories=Office;ContactManagement;
+MimeType=text/vcard;text/x-vcard;x-scheme-handler/byo-contacts;
+StartupWMClass=org.byo.Contacts
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

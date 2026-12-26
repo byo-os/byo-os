@@ -2,7 +2,8 @@
 
 `byo-calendar` knows what is in calendars, for everyone who shows them, such as the
 [Calendar app](../../apps/agenda) and the panel. It shows reminders as
-[notifications](../DESKTOP.md#notifications).
+[notifications](../DESKTOP.md#notifications). It also has lists of [what is to be done](#what-is-to-be-done), for the
+[Reminders app](../../apps/reminders).
 
 ```
 +calendar in-work label="Work" color="#3478f6" order=0 path="/home/ana/.calendars/work"
@@ -42,6 +43,46 @@ has an `error` for people.
 Ordinary apps can't do any of that, as it says where someone is and with whom. The
 [profile](../../system/orchestrator/FIREWALL.md) `calendar` allows it.
 
+## What is to be done
+
+```
++reminder-list todo-shop label="Shop" color="#34a853" icon="sf:cart" order=1 path="/home/ana/.calendars/shop"
+?reminders 0 calendar:all
+.reminders 0 count=2 ids="m1\nm2" lists="todo-shop\ntodo-shop" titles="Milk\nOats" notes="\n" dues="2026-12-24T17:00\n"
+  priorities="high\n" flags="yes\n" tags="kitchen,cheap\n" parents="\nm1" repeats="FREQ=WEEKLY\n" done="\n"
+```
+
+There is a `reminder-list` for each. The `version` of `calendars` changes for these, too. The answer has a line for each
+reminder, in the order that people have put them in. `dues` are days or times, as in events, and empty if it doesn't matter
+when. `parents` say which one it is a part of. `priorities` are `high`, `medium`, `low` or nothing. With the flag
+`completed`, those that are done are there as well, and `done` says when that was, or `yes` if nobody knows. `list` and `text`
+are for fewer of them.
+
+| Request | |
+|---|---|
+| `?reminder` | all about the one with an `id`: also all of its `notes`, `url`, and `remind`, in minutes before it is due |
+| `?put-reminder` | Without an `id`, a new one with `title`, `notes`, `url`, `due`, `repeat`, `remind`, `priority`, `flagged` (`true` or `false`), `tags` (with commas), `parent` and `list`. With one, it changes only what is mentioned. The answer has the `id` |
+| `?complete` | The one with this `id`, or several `ids`, one per line, is done, or with `done=false` it isn't |
+| `?remove-reminder` | Delete one, or several `ids` |
+| `?arrange` | Have these `ids` be in this order. Only as many as necessary are changed |
+| `?create-list`, `?remove-list` | One with a `label`, and `list` with everything in it |
+| `?import-reminders` | Copy what is in the file `path` into a `list` |
+| `?undo of=reminders`, `?redo of=reminders` | The last change to reminders. Those to events are separate |
+
+`.set calendar:todo-shop label="Food" color="#e5484d" icon="sf:leaf" order=2` changes a list.
+
+- Without a `list`, a new one is in that of its `parent`, or else in the first one. If there is none, there is one afterwards.
+- What is a part of something is completed, deleted and moved with it.
+- If one that repeats is completed, it goes on to its next time that isn't over yet, and a copy that is done stays behind. Its
+  parts are to be done again.
+- On a whole day, `remind=-540` is at 9 in the morning.
+
+At the time of `remind`, there is a notification with "Complete" and "In an hour". A click on it opens `byo-reminders:<id>`.
+Those that nobody has answered, and those from up to a week ago while the computer was off, are shown after a restart. Which
+ones that are is in `~/.local/share/byo-os/calendar/reminded`.
+
+The profile `calendar` is for this, too.
+
 ## Files
 
 Calendars are in `~/.calendars` if that exists, and otherwise in `~/.local/share/calendars`. Each is a folder with
@@ -49,6 +90,13 @@ an iCalendar file per event, its name in `displayname`, and its color in `color`
 [vdirsyncer](https://vdirsyncer.pimutils.org) and khal use as well, so vdirsyncer can synchronize them with CalDAV
 servers such as Nextcloud, Fastmail or iCloud, and we have to know nothing about that. Folders can be in another one
 for each account. An `.ics` file next to them is a calendar, too, with all of its events in it.
+
+A list of reminders is a folder of the same kind, with a `VTODO` in each file, as Nextcloud, Tasks.org and Apple have
+them. One that has events and reminders is a calendar and a list. What others don't know is in `symbol`, the icon, and in
+`.reminders`, which says that an empty folder isn't a calendar. `order` is where it is among the lists. In the reminders
+themselves, the order is `X-APPLE-SORT-ORDER`, which most know, and `X-BYO-FLAGGED` is only for us, as there is no name for
+that which others use. `RELATED-TO` says what something is a part of. Deleting a list only deletes its folder: if it is
+synchronized with a server, it has to be deleted there as well.
 
 Files are written so that everything that we don't know stays as it was. What doesn't work:
 rules that repeat every hour or more often are taken as if it was only once, and nobody is

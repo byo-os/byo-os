@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Reminders
+GenericName=Tasks
+Comment=What is to be done, and when
+Keywords=reminder;task;todo;to-do;list;shopping;due;
+Icon=appointment-soon
+Exec=byo-reminders %U
+Categories=Office;ProjectManagement;
+MimeType=x-scheme-handler/byo-reminders;
+StartupWMClass=org.byo.Reminders
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

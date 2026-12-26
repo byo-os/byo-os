@@ -15,6 +15,9 @@ use jiff::{Span, Timestamp, ToSpan, Zoned};
 use crate::ics::{self, Component, Line};
 use crate::repeat::Rule;
 
+#[path = "todo.rs"]
+pub mod todo;
+
 /// More of one event than this in a range are too many to be of use.
 const MOST: usize = 4000;
 
@@ -276,6 +279,12 @@ fn is_event(component: &Component) -> bool {
     component.name == "VEVENT"
 }
 
+/// Before the start or end. One that is afterwards is less than nothing before it.
+fn trigger(minutes: i64) -> String {
+    let sign = if minutes > 0 { "-" } else { "" };
+    format!("{sign}PT{}M", minutes.abs())
+}
+
 /// How long it is: in days for whole ones, and otherwise in seconds
 fn length(event: &Component) -> i64 {
     let Some(start) = event.line("DTSTART").and_then(Time::parse) else {
@@ -507,11 +516,25 @@ pub struct Calendar {
     pub color: String,
     pub is_hidden: bool,
     pub is_read_only: bool,
+    /// The name of an icon, for lists of reminders
+    pub symbol: String,
+    /// Where someone has put a list, among the others
+    pub place: Option<i64>,
+    /// It was made for reminders, and has no events.
+    is_for_todos: bool,
     files: HashMap<PathBuf, File>,
 }
 
 /// In the folder of a calendar that isn't shown
 const HIDDEN: &str = ".hidden";
+
+/// In the folder of a list of reminders
+const FOR_TODOS: &str = ".reminders";
+
+const SYMBOL: &str = "symbol";
+
+/// As in the specification of such folders
+const ORDER: &str = "order";
 
 /// What files were like before a change. Those that weren't there have nothing.
 pub type Before = Vec<(PathBuf, Option<Vec<u8>>)>;
@@ -524,7 +547,7 @@ pub struct Store {
 }
 
 /// Write a file so that it is either the old or the new one, even if the power fails.
-fn write(path: &Path, text: &str) -> io::Result<()> {
+pub fn write(path: &Path, text: &str) -> io::Result<()> {
     use std::io::Write;
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let new = path.with_file_name(format!(".{name}.new"));
@@ -610,6 +633,9 @@ impl Calendar {
                 text("color").unwrap_or(std::mem::take(&mut self.color)),
             );
             self.is_hidden = self.path.join(HIDDEN).exists();
+            self.is_for_todos = self.path.join(FOR_TODOS).exists();
+            self.symbol = text(SYMBOL).unwrap_or_default();
+            self.place = text(ORDER).and_then(|o| o.parse().ok());
         } else if let Some(root) = self.files.get(&self.path).and_then(|f| f.roots.first()) {
             let or = |name: &str, old: &str| {
                 let text = root.text(name);
@@ -622,6 +648,8 @@ impl Calendar {
             self.label = or("X-WR-CALNAME", &self.label);
             self.color = or("X-APPLE-CALENDAR-COLOR", &self.color);
             self.is_hidden = root.text("X-BYO-HIDDEN") == "TRUE";
+            self.symbol = root.text("X-BYO-SYMBOL");
+            self.place = root.text("X-APPLE-CALENDAR-ORDER").parse().ok();
         }
         // Some have how opaque it is at the end.
         let is_color = |c: &str| {
@@ -635,6 +663,22 @@ impl Calendar {
         }
         let meta = self.path.metadata();
         self.is_read_only = meta.is_ok_and(|m| m.permissions().readonly());
+    }
+
+    fn has(&self, kind: &str) -> bool {
+        let roots = self.files.values().flat_map(|f| &f.roots);
+        let mut all = roots.flat_map(|r| &r.children);
+        all.any(|c| c.name == kind)
+    }
+
+    /// Whether it is shown as one. A folder of reminders isn't, unless there are events in it, too.
+    pub fn is_calendar(&self) -> bool {
+        self.has("VEVENT") || !self.is_list()
+    }
+
+    /// Whether it is a list of reminders. It can be both, as those of Nextcloud often are.
+    pub fn is_list(&self) -> bool {
+        self.is_for_todos || self.has("VTODO")
     }
 
     fn find(&self, id: &str) -> Option<&PathBuf> {
@@ -695,7 +739,7 @@ fn set_texts(event: &mut Component, change: &Change) {
             alarm.lines = vec![
                 Line::new("ACTION", "DISPLAY"),
                 Line::text("DESCRIPTION", &event.text("SUMMARY")),
-                Line::new("TRIGGER", format!("-PT{minutes}M")),
+                Line::new("TRIGGER", trigger(*minutes)),
             ];
             event.children.push(alarm);
         }
@@ -991,7 +1035,7 @@ fn add_zones(root: &mut Component) {
     for line in root
         .children
         .iter()
-        .filter(|c| is_event(c))
+        .filter(|c| c.name != "VTIMEZONE")
         .flat_map(|c| &c.lines)
     {
         if let Some(id) = line.param("TZID")
@@ -1068,36 +1112,52 @@ impl Store {
     pub fn update(&mut self) {
         let paths = self.find();
         self.calendars.retain(|c| paths.contains(&c.path));
-        for path in paths {
-            if self.calendars.iter().any(|c| c.path == path) {
-                continue;
-            }
-            let name = path.file_stem().unwrap_or_default().to_string_lossy();
-            let is_plain = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
-            let plain: String = name
-                .chars()
-                .map(|c| if is_plain(c) { c } else { '-' })
-                .collect();
-            let is_new = |id: &String| !self.calendars.iter().any(|c| c.id == *id);
-            let ids = (1..).map(|n| match n {
-                1 => format!("in-{plain}"),
-                n => format!("in-{plain}-{n}"),
-            });
-            let mut label: Vec<char> = name.chars().collect();
-            if let Some(first) = label.first_mut() {
-                *first = first.to_ascii_uppercase();
-            }
-            self.calendars.push(Calendar {
-                id: ids.into_iter().find(is_new).unwrap_or_default(),
-                label: label.into_iter().collect(),
-                color: COLORS[self.calendars.len() % COLORS.len()].to_owned(),
-                is_hidden: false,
-                is_read_only: false,
-                files: HashMap::new(),
-                path,
-            });
-        }
+        paths.into_iter().for_each(|path| self.include(path));
         self.calendars.iter_mut().for_each(Calendar::update);
+        if !self.calendars.iter().any(Calendar::is_calendar) {
+            // There are only reminders. This is for events, once there is one.
+            let names = ["personal", "calendar", "events"].map(|n| self.root.join(n));
+            if let Some(path) = names.into_iter().find(|p| !p.exists()) {
+                self.include(path);
+                if let Some(new) = self.calendars.last_mut() {
+                    COLORS[0].clone_into(&mut new.color);
+                }
+                self.calendars.iter_mut().for_each(Calendar::update);
+            }
+        }
+    }
+
+    fn include(&mut self, path: PathBuf) {
+        if self.calendars.iter().any(|c| c.path == path) {
+            return;
+        }
+        let name = path.file_stem().unwrap_or_default().to_string_lossy();
+        let is_plain = |c: char| c.is_ascii_alphanumeric() || c == '-' || c == '_';
+        let plain: String = name
+            .chars()
+            .map(|c| if is_plain(c) { c } else { '-' })
+            .collect();
+        let is_new = |id: &String| !self.calendars.iter().any(|c| c.id == *id);
+        let ids = (1..).map(|n| match n {
+            1 => format!("in-{plain}"),
+            n => format!("in-{plain}-{n}"),
+        });
+        let mut label: Vec<char> = name.chars().collect();
+        if let Some(first) = label.first_mut() {
+            *first = first.to_ascii_uppercase();
+        }
+        self.calendars.push(Calendar {
+            id: ids.into_iter().find(is_new).unwrap_or_default(),
+            label: label.into_iter().collect(),
+            color: COLORS[self.calendars.len() % COLORS.len()].to_owned(),
+            is_hidden: false,
+            is_read_only: false,
+            symbol: String::new(),
+            place: None,
+            is_for_todos: false,
+            files: HashMap::new(),
+            path,
+        });
     }
 
     /// Everything from one time to another, in order. Calendars that aren't shown are left out.
@@ -1185,7 +1245,8 @@ impl Store {
     /// Those that can be changed, by ID, or the first one
     fn writable(&self, id: Option<&str>) -> io::Result<usize> {
         let mut all = self.calendars.iter();
-        let found = all.position(|c| !c.is_read_only && id.is_none_or(|id| c.id == id));
+        let is_it = |c: &Calendar| id.map_or_else(|| c.is_calendar(), |id| c.id == id);
+        let found = all.position(|c| !c.is_read_only && is_it(c));
         found.ok_or_else(|| not_found("calendar that can be changed"))
     }
 
@@ -1237,7 +1298,12 @@ impl Store {
         for (path, content) in before.into_iter().rev() {
             now.push((path.clone(), std::fs::read(&path).ok()));
             match content {
-                Some(content) => write(&path, &String::from_utf8_lossy(&content))?,
+                Some(content) => {
+                    if let Some(folder) = path.parent() {
+                        std::fs::create_dir_all(folder)?;
+                    }
+                    write(&path, &String::from_utf8_lossy(&content))?;
+                }
                 None if path.exists() => std::fs::remove_file(&path)?,
                 None => {}
             }
@@ -1401,6 +1467,15 @@ impl Store {
 
     /// Make a new calendar. Returns its ID.
     pub fn create(&mut self, label: &str) -> io::Result<String> {
+        self.make(label, false)
+    }
+
+    /// The same for a list of reminders
+    pub fn create_list(&mut self, label: &str) -> io::Result<String> {
+        self.make(label, true)
+    }
+
+    fn make(&mut self, label: &str, is_list: bool) -> io::Result<String> {
         let is_plain = |c: char| c.is_ascii_alphanumeric();
         let name: String = label
             .to_lowercase()
@@ -1417,14 +1492,15 @@ impl Store {
         });
         let path = paths.into_iter().find(|p| !p.exists()).unwrap_or_default();
         // The one that was only there because there were none stays.
-        let first = self
-            .calendars
-            .first()
-            .filter(|c| c.is_folder() && !c.path.exists());
+        let mut all = self.calendars.iter();
+        let first = all.find(|c| !is_list && c.is_folder() && !c.path.exists());
         if let Some(first) = first.map(|c| c.path.clone()).filter(|f| *f != path) {
             std::fs::create_dir_all(first)?;
         }
         std::fs::create_dir_all(&path)?;
+        if is_list {
+            write(&path.join(FOR_TODOS), "")?;
+        }
         write(&path.join("displayname"), label)?;
         let color = COLORS[self.calendars.len() % COLORS.len()];
         write(&path.join("color"), color)?;
@@ -1444,6 +1520,8 @@ impl Store {
             match name {
                 "label" => write(&calendar.path.join("displayname"), value)?,
                 "color" => write(&calendar.path.join("color"), value)?,
+                "icon" => write(&calendar.path.join(SYMBOL), value)?,
+                "order" => write(&calendar.path.join(ORDER), value)?,
                 "hidden" if value == "true" => write(&calendar.path.join(HIDDEN), "")?,
                 "hidden" if calendar.path.join(HIDDEN).exists() => {
                     std::fs::remove_file(calendar.path.join(HIDDEN))?;
@@ -1459,6 +1537,8 @@ impl Store {
                 "label" => Line::text("X-WR-CALNAME", value),
                 "color" => Line::text("X-APPLE-CALENDAR-COLOR", value),
                 "hidden" => Line::new("X-BYO-HIDDEN", value.to_uppercase()),
+                "icon" => Line::text("X-BYO-SYMBOL", value),
+                "order" => Line::text("X-APPLE-CALENDAR-ORDER", value),
                 _ => return Ok(()),
             };
             if let Some(root) = roots.first_mut() {
