@@ -55,6 +55,65 @@ impl Listener {
     }
 }
 
+/// What programs say with `ESC ] 9 ; 4 ; state ; percent ST`, as cargo and systemd do: the state,
+/// and how far it is
+pub type Progress = (&'static str, Option<u8>);
+
+/// The emulator doesn't know that sequence, so this looks for it.
+#[derive(Debug, Default)]
+pub struct ProgressReader {
+    /// The beginning of one that isn't complete yet
+    seen: Vec<u8>,
+    pub new: Option<Progress>,
+}
+
+impl ProgressReader {
+    const START: &'static [u8] = b"\x1b]9;4;";
+    const MOST: usize = 24;
+
+    pub fn read(&mut self, data: &[u8]) {
+        // Nearly everything has none.
+        if self.seen.is_empty() && !data.contains(&0x1b) {
+            return;
+        }
+        for &byte in data {
+            let at = self.seen.len();
+            if at < Self::START.len() {
+                if byte != Self::START[at] {
+                    self.seen.clear();
+                }
+                if byte == Self::START[self.seen.len()] {
+                    self.seen.push(byte);
+                }
+            } else if matches!(byte, 0x07 | 0x1b) {
+                let text = String::from_utf8_lossy(&self.seen[Self::START.len()..]).into_owned();
+                self.new = parse_progress(&text).or(self.new);
+                self.seen.clear();
+                if byte == 0x1b {
+                    self.seen.push(byte);
+                }
+            } else if at < Self::MOST {
+                self.seen.push(byte);
+            } else {
+                self.seen.clear();
+            }
+        }
+    }
+}
+
+fn parse_progress(text: &str) -> Option<Progress> {
+    let (state, percent) = text.split_once(';').unwrap_or((text, ""));
+    let percent = percent.parse().ok().map(|p: u32| p.min(100) as u8);
+    Some(match state {
+        "0" => ("none", None),
+        "1" => ("running", Some(percent.unwrap_or(0))),
+        "2" => ("failed", percent),
+        "3" => ("running", None),
+        "4" => ("paused", percent),
+        _ => return None,
+    })
+}
+
 /// What the owner was told last
 #[derive(Debug, Default, PartialEq)]
 pub struct Told {
@@ -159,6 +218,11 @@ pub fn tell_owners(
         if !reply.is_empty() {
             let data = base64::engine::general_purpose::STANDARD.encode(reply);
             tell("reply", vec![Prop::val("data", data)]);
+        }
+        if let Some((name, percent)) = state.take_progress() {
+            let mut props = vec![Prop::val("state", name)];
+            props.extend(percent.map(|p| Prop::val("value", p.to_string())));
+            tell("progress", props);
         }
         let mode = Some(*state.mode());
         if state.told.mode.map(mode_props) != mode.map(mode_props) {
@@ -305,5 +369,24 @@ impl TtyState {
     fn selected_text(&self) -> Option<String> {
         let text = self.term().selection_to_string();
         text.filter(|t| !t.is_empty())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn progress_in_pieces() {
+        let mut reader = ProgressReader::default();
+        for part in ["a\x1b]9;", "4;1;4", "2", "\x07b"] {
+            assert_eq!(reader.new, None);
+            reader.read(part.as_bytes());
+        }
+        assert_eq!(reader.new.take(), Some(("running", Some(42))));
+        reader.read(b"\x1b\x1b]9;4;0;\x1b\\");
+        assert_eq!(reader.new.take(), Some(("none", None)));
+        reader.read(b"\x1b]9;4;1;12345678901234567890\x07\x1b]9;1;x\x07");
+        assert_eq!(reader.new, None);
     }
 }

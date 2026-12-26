@@ -32,6 +32,7 @@ the screen.
 | `title`   | The program wants this `title`, or none                                        |
 | `bell`    |                                                                                |
 | `copy`    | It wants to copy `text`, with OSC 52. The flag `primary` is for the middle button. Reading the clipboard is never answered |
+| `progress` | A program says how far it is, with OSC 9;4, as cargo and systemd do: `state` is `running`, `paused`, `failed` or `none`, and `value` how much of it is done in percent, if it knows |
 | `reply`   | `data` in base64, to give to the program. It is the answer to a question of it |
 | `mode`    | How it wants keys and the mouse. These flags are all that is on: `app-cursor`, `app-keypad`, `bracketed-paste`, `sgr-mouse`, `focus-events`, `alternate-screen`, `alternate-scroll`, `disambiguate`; and `mouse=click`, `drag` or `motion` |
 

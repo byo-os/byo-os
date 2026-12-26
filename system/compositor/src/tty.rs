@@ -129,6 +129,8 @@ pub struct TtyState {
     term: Term<Listener>,
     events: Listener,
     pub told: Told,
+    /// How far a program in it says that it is
+    progress: crate::terminal::ProgressReader,
     /// It has a size that comes from the layout.
     pub is_laid_out: bool,
     /// Lines end with CR and LF, as a real terminal gets them.
@@ -182,6 +184,7 @@ impl TtyState {
             term,
             events,
             told: Told::default(),
+            progress: Default::default(),
             is_laid_out: false,
             is_raw: false,
             caret: Caret::None,
@@ -202,6 +205,7 @@ impl TtyState {
     /// Translates lone `\n` (LF) into `\r\n` (CR+LF) to mimic the kernel tty
     /// driver's `onlcr` behaviour, since passthrough bypasses the real tty.
     pub fn feed(&mut self, data: &[u8]) {
+        self.progress.read(data);
         // Fast path: no newlines at all.
         if self.is_raw || !data.contains(&b'\n') {
             self.processor.advance(&mut self.term, data);
@@ -233,6 +237,11 @@ impl TtyState {
     /// What programs in it have asked for since the last time
     pub fn term_events(&self) -> Vec<alacritty_terminal::event::Event> {
         self.events.take()
+    }
+
+    /// What is new about how far it is
+    pub fn take_progress(&mut self) -> Option<crate::terminal::Progress> {
+        self.progress.new.take()
     }
 
     pub fn mode(&self) -> &TermMode {

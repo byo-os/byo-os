@@ -355,3 +355,18 @@ fn keys_of_the_menus() {
     assert_eq!(shortcut("c", command, KeyStyle::Mac), Some("copy"));
     assert_eq!(shortcut("c", ctrl, KeyStyle::Mac), None);
 }
+
+#[test]
+fn how_far_programs_are() {
+    let mut t = Test::new("sleep 5");
+    let out = t.send("!progress 0 tty2 state=running value=40");
+    assert!(
+        out.contains("+task task2 ") && out.contains("progress=40"),
+        "{out}"
+    );
+    let out = t.send("!cancel 0 task2");
+    assert!(out.contains("-task task2"), "{out}");
+    t.send("!progress 1 tty2 state=running");
+    let out = t.send("!progress 2 tty2 state=none");
+    assert!(out.contains("-task task2"), "{out}");
+}

@@ -173,6 +173,8 @@ struct Session {
     /// Someone looks at what was before.
     is_scrolled: bool,
     is_selecting: bool,
+    /// There is a `task` for how far the program is.
+    has_task: bool,
     /// The last press, to see whether the next is a double click, and which one it is
     click: Option<(Instant, (u16, u16), u8)>,
     /// What the program knows of the mouse
@@ -391,6 +393,7 @@ impl Terminal {
             is_secret: false,
             is_scrolled: false,
             is_selecting: false,
+            has_task: false,
             click: None,
             held: None,
             cell_of_mouse: (0, 0),
@@ -637,6 +640,9 @@ impl Terminal {
 
     /// Whoever it belongs to goes on.
     fn hide_console(&self, id: u64, session: &Session) {
+        if session.has_task {
+            self.page(|page| page.remove("task", &format!("task{id}")));
+        }
         if session.program.console.is_some() {
             self.page(|page| page.remove("console", &format!("console{id}")));
         }
@@ -1308,6 +1314,27 @@ impl Terminal {
         let (part, n) = (&id[..start], id[start..].parse::<u64>().unwrap_or(0));
         let window_of = |t: &Self| t.sessions.get(&n).map_or(0, |s| s.window);
         match (part, kind) {
+            // As one would do it with the keyboard
+            ("task", "cancel") => {
+                if let Some(session) = self.sessions.get_mut(&n) {
+                    write_to(&self.out, session, vec![3]);
+                    // If it goes on, there is another one soon. If it was killed, there isn't.
+                    session.has_task = false;
+                    self.page(|page| page.remove("task", id));
+                }
+            }
+            ("task", "close") => {
+                if let Some(session) = self.sessions.get_mut(&n) {
+                    session.has_task = false;
+                    self.page(|page| page.remove("task", id));
+                }
+            }
+            ("task", "activate") => {
+                let window = window_of(self);
+                self.choose_tab(window, n, &seat);
+                let seat = [val("seat", &*seat)];
+                self.page(|page| page.message("activate", &format!("w{window}"), &seat));
+            }
             ("w", "close") => self.close(n, Close::Window, &seat),
             ("w", "configure") => {
                 if let (Some(width), Some(height)) =
@@ -1437,6 +1464,25 @@ impl Terminal {
                 self.draw_tabs(n);
             }
             "mode" => session.modes = Modes::from_props(props),
+            "progress" => {
+                let task = format!("task{id}");
+                let state = get(props, "state").unwrap_or("none");
+                let had_task = std::mem::replace(&mut session.has_task, state != "none");
+                if state != "none" {
+                    let mut new = vec![
+                        val("title", session.title.as_str()),
+                        val("status", "In Terminal"),
+                        val("app-id", "byo-terminal"),
+                        val("state", state),
+                        val("can", "cancel"),
+                        flag("default"),
+                    ];
+                    new.extend(get(props, "value").map(|v| val("progress", v)));
+                    self.page(|page| page.put("task", &task, &new));
+                } else if had_task {
+                    self.page(|page| page.remove("task", &task));
+                }
+            }
             "reply" => {
                 let data = get(props, "data").and_then(|d| BASE64.decode(d).ok());
                 // What was written to a console before is shown again, but isn't asked again.
