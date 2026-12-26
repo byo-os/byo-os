@@ -1,0 +1,558 @@
+//! What is around the map.
+
+use byo::Prop;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part, flag_if};
+
+use super::{APP, Maps, Shelf};
+use crate::canvas::Canvas;
+use crate::geo;
+use crate::web::{Mode, Spot};
+
+/// Narrower windows have what is at the side at the bottom.
+pub const NARROW: f64 = 640.0;
+
+type Item = (&'static str, &'static str, &'static str);
+const LINE: Item = ("-", "", "");
+/// The menu bar: a name, a label and keys for each item. A dash is a line.
+pub const MENUS: [(&str, &[Item]); 4] = [
+    (
+        "File",
+        &[
+            ("favourite", "Add to favourites", "Ctrl+D"),
+            ("forget-recent", "Forget recent places", ""),
+            LINE,
+            ("close", "Close", "Ctrl+W"),
+        ],
+    ),
+    (
+        "Edit",
+        &[
+            ("copy-link", "Copy link", "Ctrl+Shift+C"),
+            ("copy", "Copy coordinates", "Ctrl+C"),
+            LINE,
+            ("find", "Find", "Ctrl+F"),
+        ],
+    ),
+    (
+        "View",
+        &[
+            ("in", "Zoom in", "Ctrl++"),
+            ("out", "Zoom out", "Ctrl+-"),
+            ("world", "Whole world", "Ctrl+0"),
+            LINE,
+            ("dark-auto", "Dark if windows are", ""),
+            ("dark-always", "Always dark", ""),
+            ("dark-never", "Always light", ""),
+            LINE,
+            ("toolbar", "Customize toolbar…", ""),
+        ],
+    ),
+    (
+        "Go",
+        &[
+            ("directions", "Directions", "Ctrl+R"),
+            ("swap", "Swap start and destination", ""),
+            LINE,
+            ("here", "Where I am", "Ctrl+L"),
+        ],
+    ),
+];
+
+const ABSOLUTE: &str = "absolute flex-row items-center justify-center rounded-full";
+
+pub fn window(page: &mut Page) {
+    let window = [
+        val("title", "Maps"),
+        val("app-id", APP),
+        val("width", "1000"),
+        val("height", "680"),
+        val("decorations", "overlay"),
+        val("bar-height", "52"),
+        val("min-width", "360"),
+        val("min-height", "360"),
+    ];
+    let body = [
+        val(
+            "class",
+            "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip",
+        ),
+        val("events", "keydown,resize"),
+        flag("focusable"),
+    ];
+    let map = [
+        val(
+            "class",
+            "relative w-full flex-1 min-h-0 overflow-clip bg-control/30",
+        ),
+        val(
+            "events",
+            "resize,pinch,scroll,dblclick,pointerdown,pointermove,pointerup,pointercancel,keydown",
+        ),
+        flag("focusable"),
+    ];
+    page.put_with("app-window", "w", &window, |page| {
+        page.put_with("view", "body", &body, |page| {
+            page.view("side", "hidden", |page| {
+                page.view("top", "w-full flex-col shrink-0 px-3 gap-2 pb-2", |_| ());
+                let list = [
+                    val("count", "0"),
+                    val("item-height", "48"),
+                    val("class", "w-full flex-1 min-h-0"),
+                ];
+                page.put("list-view", "list", &list);
+            });
+            page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
+                let class = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
+                let bar = [val("name", APP), val("window", "w"), val("class", class)];
+                page.put("toolbar", "bar-top", &bar);
+                page.put_with("view", "map", &map, |page| {
+                    Canvas::window(page);
+                    page.view("pins", "absolute left-0 top-0 w-0 h-0", |_| ());
+                    page.view(
+                        "over",
+                        "absolute left-0 bottom-0 w-full flex-row items-end justify-between gap-2",
+                        |_| (),
+                    );
+                });
+            });
+        });
+    });
+    page.put("menu", "bar", &[val("window", "w")]);
+}
+
+/// All but the map
+pub fn all(maps: &mut Maps, page: &mut Page) {
+    let is_narrow = maps.is_narrow();
+    let class = match is_narrow {
+        true => "flex-col-reverse",
+        false => "flex-row",
+    };
+    let class =
+        format!("relative w-full h-full {class} bg-surface rounded-concentric overflow-clip");
+    let rows = maps.rows();
+    let side = match (is_narrow, rows.is_empty()) {
+        (false, _) => {
+            "w-[300px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
+        }
+        (true, true) => "w-full shrink-0 flex-col border-t border-line-faint bg-raised pb-safe",
+        (true, false) => "w-full h-[45%] shrink-0 flex-col border-t border-line-faint bg-raised",
+    };
+    let (right, corners) = match is_narrow {
+        true => ("w-full flex-1 min-h-0 flex-col", "inherit"),
+        // The buttons of the window are over the side.
+        false => (
+            "flex-1 min-w-0 h-full flex-col",
+            "0 inherit inherit inherit",
+        ),
+    };
+    let look = (class, side, right);
+    if maps.look.as_ref() != Some(&look) {
+        page.patch("view", "body", &[val("class", &*look.0)]);
+        page.patch("view", "side", &[val("class", look.1)]);
+        let right = [val("class", look.2), val("safe-corners", corners)];
+        page.patch("view", "right", &right);
+        maps.look = Some(look);
+    }
+    let bar = bar(maps);
+    maps.bar.update_in("toolbar", "bar-top", bar, page);
+    let top = top(maps);
+    maps.top.update("top", top, page);
+    list(maps, &rows, page);
+    let menus = menus(maps);
+    maps.titles.update_in("menu", "bar", menus, page);
+}
+
+fn icon_button(name: &str, icon: &str, label: &str, is_disabled: bool) -> Part {
+    let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
+    flag_if(&mut props, "disabled", is_disabled);
+    Part::new("button", format!("do-{name}"), |id, page| {
+        page.put("button", id, &props);
+    })
+}
+
+fn bar(maps: &Maps) -> Vec<Part> {
+    let space = Part::new("toolbar-space", "space", |id, page| {
+        page.put("toolbar-space", id, &[flag("flexible")]);
+    });
+    let star = match maps.is_favourite() {
+        true => "sf:star.fill fd:starred",
+        false => "sf:star fd:non-starred",
+    };
+    vec![
+        space,
+        icon_button(
+            "here",
+            "sf:location fd:find-location",
+            "Where I am",
+            maps.is_locating,
+        ),
+        icon_button("out", "sf:minus fd:zoom-out", "Zoom out", false),
+        icon_button("in", "sf:plus fd:zoom-in", "Zoom in", false),
+        icon_button("favourite", star, "Favourite", maps.chosen.is_none()),
+        icon_button(
+            "directions",
+            "sf:arrow.triangle.turn.up.right.diamond fd:route",
+            "Directions",
+            false,
+        ),
+    ]
+}
+
+fn text(id: &'static str, content: &str, class: &str) -> Part {
+    Part::new("text", id, |id, page| page.text(id, content, class))
+}
+
+fn field(id: &str, hint: &str, value: Option<&str>) -> Part {
+    let mut props = vec![
+        val("placeholder", hint),
+        val("spelling", "off"),
+        val("events", "input,change"),
+        val("class", "w-full"),
+    ];
+    props.extend(value.map(|v| val("value", v)));
+    Part::new("text-field", id, |id, page| {
+        page.put("text-field", id, &props)
+    })
+}
+
+/// What is above the list
+fn top(maps: &Maps) -> Vec<Part> {
+    let space = match maps.is_narrow() {
+        true => "w-full h-1 shrink-0",
+        false => "w-full h-safe-top-or-3 shrink-0",
+    };
+    let mut all = vec![Part::new("view", "space", |id, page| {
+        page.view(id, space, |_| ());
+    })];
+    match (maps.is_routing, &maps.chosen) {
+        (true, _) => all.extend(directions(maps)),
+        (false, chosen) => {
+            all.push(field("find", "Search, then press Enter", None));
+            match chosen {
+                Some(spot) => all.push(details(maps, spot)),
+                None if maps.results.is_none() => all.push(shelf(maps)),
+                None => {}
+            }
+        }
+    }
+    let note = match (&*maps.note, &*maps.trouble) {
+        ("", trouble) => trouble,
+        (note, _) => note,
+    };
+    if !note.is_empty() {
+        all.push(text("note", note, "text-xs text-fg-muted w-full px-1"));
+    } else if maps.results.is_none()
+        && maps.chosen.is_none()
+        && !maps.is_routing
+        && maps.shelf().is_empty()
+    {
+        let hint = match maps.shelf {
+            Shelf::Favourites => "Places that you mark with a star are here.",
+            Shelf::Recent => "Places that you have looked for are here.",
+        };
+        all.push(text("hint", hint, "text-xs text-fg-muted w-full px-1"));
+    }
+    all
+}
+
+fn shelf(maps: &Maps) -> Part {
+    let props = [
+        val("options", "favourites=Favourites\nrecent=Recent"),
+        val("value", maps.shelf.name()),
+        val("class", "w-full"),
+    ];
+    Part::new("segmented", "shelf", |id, page| {
+        page.put("segmented", id, &props);
+    })
+}
+
+/// All about the chosen place
+fn details(maps: &Maps, spot: &Spot) -> Part {
+    let favourite = maps.saved.favourite(spot.place);
+    let button = |name: &str, label: &str, variant: &str, page: &mut Page| {
+        let props = [val("label", label), val("variant", variant)];
+        page.put("button", &format!("side-{name}"), &props);
+    };
+    Part::new("view", "details", |id, page| {
+        page.view(id, "w-full flex-col gap-2 pt-1", |page| {
+            match favourite {
+                Some(_) => {
+                    // People can give theirs another name.
+                    let props = [
+                        val("value", &*spot.name),
+                        val("spelling", "off"),
+                        val("events", "change"),
+                        val("class", "w-full"),
+                    ];
+                    page.put("text-field", "fav-name", &props);
+                }
+                None => page.text("name", &spot.name, "text-lg font-semibold text-fg w-full"),
+            }
+            if !spot.detail.is_empty() {
+                page.text("address", &spot.detail, "text-sm text-fg-muted w-full");
+            }
+            page.text("at", &spot.place.label(), "text-xs text-fg-faint w-full");
+            page.view("side-buttons", "w-full flex-row flex-wrap gap-2", |page| {
+                button("to", "Directions", "primary", page);
+                let label = match favourite {
+                    Some(_) => "Remove from favourites",
+                    None => "Add to favourites",
+                };
+                button("favourite", label, "default", page);
+                button("copy", "Copy coordinates", "default", page);
+                button("back", "Close", "ghost", page);
+            });
+        });
+    })
+}
+
+fn directions(maps: &Maps) -> Vec<Part> {
+    let name = |i: usize| maps.ends[i].as_ref().map(|s| &*s.name);
+    let modes = Mode::ALL.map(|(_, name, label)| format!("{name}={label}"));
+    let modes = [
+        val("options", modes.join("\n")),
+        val("value", maps.mode.name()),
+        val("class", "w-full"),
+    ];
+    let mut all = vec![
+        field("from", "From", Some(name(0).unwrap_or_default())),
+        field("to", "To", Some(name(1).unwrap_or_default())),
+        Part::new("segmented", "mode", |id, page| {
+            page.put("segmented", id, &modes);
+        }),
+    ];
+    if let Some(route) = &maps.route {
+        let time = geo::duration(route.time);
+        let length = geo::distance(route.length, maps.is_imperial);
+        let class = "text-lg font-semibold text-fg w-full";
+        all.push(text("route-sum", &format!("{time} · {length}"), class));
+        let class = "text-xs text-fg-muted";
+        all.push(Part::new("view", "route-by", |id, page| {
+            page.view(id, "w-full flex-row flex-wrap gap-x-2", |page| {
+                page.text("route-osrm", "Directions by OSRM", class);
+                let class = format!("{class} underline");
+                page.press("link-fix", "flex-row", |page| {
+                    page.text("link-fix-text", "Something is wrong on the map", &class);
+                });
+            });
+        }));
+    }
+    all.push(Part::new("view", "route-buttons", |id, page| {
+        page.view(id, "w-full flex-row gap-2", |page| {
+            for (name, label) in [("swap", "Swap"), ("back", "Close")] {
+                let props = [val("label", label), val("variant", "ghost")];
+                page.put("button", &format!("side-{name}"), &props);
+            }
+        });
+    }));
+    all
+}
+
+/// One of the list
+#[derive(Debug, Clone, PartialEq)]
+pub struct Row {
+    pub icon: &'static str,
+    pub title: String,
+    pub detail: String,
+}
+
+fn list(maps: &mut Maps, rows: &[Row], page: &mut Page) {
+    // While there are none, it doesn't take any space, and something else can.
+    let class = match rows.is_empty() {
+        true => "hidden",
+        false => "w-full flex-1 min-h-0",
+    };
+    let state = (rows.len(), maps.selected);
+    if maps.list != Some(state) {
+        let props = [
+            val("count", rows.len().to_string()),
+            val(
+                "selected",
+                maps.selected.map_or(String::new(), |i| i.to_string()),
+            ),
+            val("class", class),
+        ];
+        page.patch("list-view", "list", &props);
+        maps.list = Some(state);
+    }
+    let range = maps.range.0.min(rows.len())..maps.range.1.min(rows.len());
+    let items = range.map(|i| {
+        let row = &rows[i];
+        Part::new("list-item", format!("item-{i}"), |id, page| {
+            let class = "w-full h-full flex-row items-center px-3 gap-2.5";
+            let props = [val("index", i.to_string()), val("class", class)];
+            page.put_with("list-item", id, &props, |page| {
+                let icon = [
+                    val("name", row.icon),
+                    val("size", "18"),
+                    val("class", "shrink-0 opacity-70"),
+                ];
+                page.put("icon", &format!("{id}-icon"), &icon);
+                page.view(&format!("{id}-text"), "flex-1 min-w-0 flex-col", |page| {
+                    let class = "text-sm text-fg truncate w-full";
+                    page.text(&format!("{id}-title"), &row.title, class);
+                    if !row.detail.is_empty() {
+                        let class = "text-xs text-fg-muted truncate w-full";
+                        page.text(&format!("{id}-detail"), &row.detail, class);
+                    }
+                });
+            });
+        })
+    });
+    let items = items.collect();
+    maps.items.update_in("list-view", "list", items, page);
+}
+
+/// Something at a place on the map
+pub struct Pin {
+    pub id: String,
+    pub at: (f64, f64),
+    pub look: Look,
+}
+
+pub enum Look {
+    /// What it is about
+    Chosen,
+    Favourite,
+    /// One of what was found, with its number, or an end of a route
+    Label(String),
+    /// Where the computer is, and how exact that is in pixels
+    Here(f64),
+}
+
+pub fn pins(pins: &[Pin]) -> Vec<Part> {
+    let place = |at: (f64, f64), side: f64| {
+        [
+            val("left", format!("{:.1}", at.0 - side / 2.0)),
+            val("top", format!("{:.1}", at.1 - side / 2.0)),
+            val("width", side.to_string()),
+            val("height", side.to_string()),
+        ]
+    };
+    let circle = |at, side: f64, look: &str| {
+        let mut props = place(at, side).to_vec();
+        props.push(val("class", format!("{ABSOLUTE} {look}")));
+        props
+    };
+    let part = |pin: &Pin| {
+        Part::new("view", format!("pin-{}", pin.id), |id, page| {
+            let icon = |name: &str, size: &str, page: &mut Page| {
+                let props = [val("name", name), val("size", size)];
+                page.put("icon", &format!("{id}-icon"), &props);
+            };
+            let bordered = "bg-accent border-2 border-white shadow-md";
+            let light = "bg-raised border-2 border-accent shadow-md";
+            match &pin.look {
+                Look::Chosen => {
+                    let props = circle(pin.at, 32.0, light);
+                    page.put_with("view", id, &props, |page| {
+                        icon("sf:mappin fd:mark-location", "18", page);
+                    });
+                }
+                Look::Favourite => {
+                    let props = circle(pin.at, 24.0, light);
+                    page.put_with("view", id, &props, |page| {
+                        icon("sf:star.fill fd:starred", "14", page);
+                    });
+                }
+                Look::Label(label) => {
+                    let props = circle(pin.at, 24.0, bordered);
+                    page.put_with("view", id, &props, |page| {
+                        let class = "text-xs font-semibold text-on-accent";
+                        page.text(&format!("{id}-label"), label, class);
+                    });
+                }
+                Look::Here(radius) => {
+                    let props = circle(pin.at, radius * 2.0, "bg-accent/20");
+                    page.put_with("view", id, &props, |page| {
+                        let class = "w-4 h-4 shrink-0 rounded-full bg-accent border-2 border-white";
+                        page.view(&format!("{id}-dot"), class, |_| ());
+                    });
+                }
+            }
+        })
+    };
+    pins.iter().map(part).collect()
+}
+
+/// The scale, and who has made the map, which always has to be there
+pub fn over(maps: &Maps) -> Vec<Part> {
+    let meters = maps.mover.camera.meters();
+    let (label, width) = geo::scale_bar(meters, 100.0, maps.is_imperial);
+    let scale = Part::new("view", "scale", |id, page| {
+        let class = "m-2 px-1.5 py-1 flex-col gap-0.5 rounded-md bg-raised/80";
+        page.view(id, class, |page| {
+            page.text("scale-text", &label, "text-xs text-fg");
+            let props = [
+                val("class", "h-1 rounded-full bg-fg-muted"),
+                val("width", format!("{width:.0}")),
+            ];
+            page.put("view", "scale-line", &props);
+        });
+    });
+    let credit = Part::new("view", "link-credit", |id, page| {
+        let class = "px-1.5 py-0.5 flex-row rounded-tl-md bg-raised/80";
+        page.press(id, class, |page| {
+            page.text("credit-text", &maps.credit, "text-xs text-fg");
+        });
+    });
+    vec![scale, credit]
+}
+
+/// What can be done with a point of the map
+pub fn popup(event: &[Prop], page: &mut Page) {
+    let get = |name| byo_kit::props::get(event, name);
+    let mut at = vec![
+        val("x", get("client-x").unwrap_or("0")),
+        val("y", get("client-y").unwrap_or("0")),
+    ];
+    at.extend(get("seat").map(|s| val("seat", s)));
+    page.put_with("popup", "popup", &at, |page| {
+        let items = [
+            ("what", "What is here?"),
+            ("from-point", "Directions from here"),
+            ("to-point", "Directions to here"),
+            ("copy-point", "Copy coordinates"),
+        ];
+        for (name, label) in items {
+            page.put("menu-item", &format!("pop-{name}"), &[val("label", label)]);
+        }
+    });
+}
+
+fn menus(maps: &Maps) -> Vec<Part> {
+    let is_possible = |name: &str| match name {
+        "favourite" => maps.chosen.is_some(),
+        "forget-recent" => !maps.saved.recent.is_empty(),
+        "swap" => maps.is_routing,
+        "here" => !maps.is_locating,
+        _ => true,
+    };
+    let menus = MENUS.iter().map(|(title, items)| {
+        Part::new("menu-item", format!("title-{title}"), |id, page| {
+            page.put_with("menu-item", id, &[val("label", *title)], |page| {
+                for (i, (name, label, keys)) in items.iter().enumerate() {
+                    if *name == "-" {
+                        let line = [val("type", "separator")];
+                        page.put("menu-item", &format!("line-{title}-{i}"), &line);
+                        continue;
+                    }
+                    let label = match *name {
+                        "favourite" if maps.is_favourite() => "Remove from favourites",
+                        _ => *label,
+                    };
+                    let mut props = vec![val("label", label)];
+                    props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
+                    if let Some(dark) = name.strip_prefix("dark-") {
+                        props.push(val("type", "radio"));
+                        flag_if(&mut props, "checked", dark == maps.dark);
+                    }
+                    flag_if(&mut props, "disabled", !is_possible(name));
+                    page.put("menu-item", &format!("menu-{name}"), &props);
+                }
+            });
+        })
+    });
+    menus.collect()
+}

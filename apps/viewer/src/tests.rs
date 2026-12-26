@@ -116,3 +116,59 @@ fn documents() {
     let out = t.send("!press 1 do1-sidebar");
     assert!(out.contains("-list-view list1-pages1"), "{out}");
 }
+
+#[test]
+fn fingers() {
+    let mut t = Test::new();
+    t.0.open(vec!["/none/a.png".into()]);
+    assert!(
+        !t.send("!pinch 0 hold1 phase=start x=1 y=1")
+            .contains("true")
+    );
+    t.send("!resize 0 stage1 width=500 height=400");
+    t.send("!load 0 pic1-1-0 type=image/png pages=1 sizes=1000x500");
+    // It is 500 by 250, in the middle.
+    let out = t.send("!pinch 1 hold1 phase=start x=100 y=125");
+    assert!(out.contains("!ack pinch 1 handled=true"), "{out}");
+    let out = t.send("!pinch 2 hold1 phase=move scale=2 x=100 y=90");
+    assert!(out.contains("@view all1 scale=2.00000"), "{out}");
+    assert!(out.contains("content=\"100 %\""), "{out}");
+    assert!(!out.contains("file-preview"), "nothing is drawn: {out}");
+    // What the scroll view says about it is old.
+    t.send("!scroll 0 stage1 scroll-x=0 scroll-y=0");
+    let out = t.send("!pinch 3 hold1 phase=end x=100 y=90");
+    assert!(
+        out.contains("width=1000 height=500") && !out.contains("scale=2"),
+        "{out}"
+    );
+    assert!(
+        out.contains("@scroll-view stage1 scroll-x=100 scroll-y=10"),
+        "{out}"
+    );
+    assert!(out.contains("?frame 1 hold1"), "{out}");
+    let out = t.send(".frame 1 time=1000");
+    assert!(
+        out.contains("~scroll-x ~scroll-y") && out.contains(".scroll-to stage1 x=100 y=10"),
+        "{out}"
+    );
+
+    // Too small: it goes back to what fits, by itself.
+    t.send("!pinch 4 hold1 phase=start x=250 y=200");
+    t.send("!pinch 5 hold1 phase=move scale=0.1 x=250 y=200");
+    let out = t.send("!pinch 6 hold1 phase=end x=250 y=200");
+    assert!(out.contains("?frame 2 hold1"), "{out}");
+    let out = t.send(".frame 2 time=1000000");
+    assert!(out.contains("?frame 3 hold1"), "{out}");
+    let out = t.send(".frame 3 time=1500000");
+    assert!(out.contains("width=500 height=250"), "{out}");
+    assert!(out.contains("content=\"50 %\""), "{out}");
+    t.send(".frame 4 time=1600000");
+
+    // A double click makes it larger, and then fits again.
+    t.send("+appearance settings:look reduced-motion");
+    let out = t.send("!dblclick 0 all1 x=250 y=200");
+    assert!(out.contains("width=1000 height=500"), "{out}");
+    t.send(".frame 5 time=1700000");
+    let out = t.send("!dblclick 1 all1 x=500 y=250");
+    assert!(out.contains("width=500 height=250"), "{out}");
+}

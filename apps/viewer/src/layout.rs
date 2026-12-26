@@ -12,6 +12,9 @@ const STEPS: [f64; 17] = [
     0.05, 0.1, 0.17, 0.25, 0.33, 0.5, 0.67, 0.75, 1.0, 1.25, 1.5, 2.0, 3.0, 4.0, 6.0, 8.0, 12.0,
 ];
 
+/// The last of them
+const LARGEST: f64 = 12.0;
+
 /// Between pages, and around them
 pub const GAP: f64 = 16.0;
 
@@ -83,6 +86,105 @@ impl Document {
     }
 }
 
+/// Something in a document, such as what is between two fingers
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Spot {
+    pub page: usize,
+    /// Parts of the size of the page, from its corner
+    pub x: f64,
+    pub y: f64,
+}
+
+/// How large something is shown, and how far it is scrolled
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Look {
+    pub scale: f64,
+    pub scroll: (f64, f64),
+}
+
+impl Document {
+    /// Where a page is in what is scrolled. `size` is that of all of them, which are in the middle
+    /// if there is more space.
+    pub fn corner(&self, page: &Page, size: (f64, f64), space: (f64, f64)) -> (f64, f64) {
+        let left = (size.0.max(space.0) - page.width) / 2.0;
+        let down = ((space.1 - size.1) / 2.0).max(0.0);
+        (left.round(), (page.y + down).round())
+    }
+
+    /// What is at a point of the window
+    pub fn spot(&self, look: Look, space: (f64, f64), at: (f64, f64)) -> Option<Spot> {
+        let (pages, size) = self.place(look.scale);
+        let (x, y) = (at.0 + look.scroll.0, at.1 + look.scroll.1);
+        let top = |page: &Page| self.corner(page, size, space).1;
+        let page = pages.iter().rev().find(|p| top(p) <= y);
+        let page = page.or(pages.first())?;
+        let (left, top) = self.corner(page, size, space);
+        Some(Spot {
+            page: page.index,
+            x: (x - left) / page.width,
+            y: (y - top) / page.height,
+        })
+    }
+
+    /// How far to scroll so that a spot is at a point of the window, or as close to it as possible
+    pub fn bring(&self, spot: Spot, scale: f64, space: (f64, f64), at: (f64, f64)) -> (f64, f64) {
+        let (pages, size) = self.place(scale);
+        let Some(page) = pages.get(spot.page) else {
+            return (0.0, 0.0);
+        };
+        let (left, top) = self.corner(page, size, space);
+        let along = |place: f64, size: f64, space: f64| place.clamp(0.0, (size - space).max(0.0));
+        (
+            along(left + spot.x * page.width - at.0, size.0, space.0),
+            along(top + spot.y * page.height - at.1, size.1, space.1),
+        )
+    }
+
+    /// How to scale and move all that is there now, around its middle, so that a page looks as if it
+    /// was laid out again
+    pub fn pretend(&self, page: usize, now: Look, then: Look, space: (f64, f64)) -> [f64; 3] {
+        let place = |look: Look| {
+            let (pages, size) = self.place(look.scale);
+            let page = pages.get(page)?;
+            Some((self.corner(page, size, space), page.width, size))
+        };
+        let (Some((old, old_width, size)), Some((new, new_width, _))) = (place(now), place(then))
+        else {
+            return [1.0, 0.0, 0.0];
+        };
+        let times = new_width / old_width;
+        let middle = (size.0.max(space.0) / 2.0, size.1.max(space.1) / 2.0);
+        [
+            times,
+            new.0 - then.scroll.0 + now.scroll.0 - middle.0 - (old.0 - middle.0) * times,
+            new.1 - then.scroll.1 + now.scroll.1 - middle.1 - (old.1 - middle.1) * times,
+        ]
+    }
+
+    /// The least and the most that fingers can make of it. What it is already is always possible.
+    pub fn limits(&self, scale: f64, space: (f64, f64)) -> (f64, f64) {
+        let least: f64 = if self.is_paper { 0.25 } else { 1.0 };
+        let fit = self.scale(Zoom::Fit, space);
+        (least.min(fit).min(scale), LARGEST.max(scale))
+    }
+
+    /// What a double click makes of it: all of it, or something larger if that is there already
+    pub fn other(&self, scale: f64, space: (f64, f64)) -> f64 {
+        let fit = self.scale(Zoom::Fit, space);
+        match (scale / fit - 1.0).abs() < 0.01 {
+            true if fit < 0.8 && !self.is_paper => 1.0,
+            true => fit * 2.0,
+            false => fit,
+        }
+    }
+}
+
+/// Beyond its limits, it follows the fingers less and less.
+pub fn stretch(scale: f64, (least, most): (f64, f64)) -> f64 {
+    let within = scale.clamp(least, most);
+    within * (scale / within).powf(0.3)
+}
+
 /// The next size that is larger or smaller
 pub fn step(scale: f64, is_larger: bool) -> f64 {
     let next = match is_larger {
@@ -139,6 +241,66 @@ mod tests {
         let (pages, size) = paper.place(scale);
         assert_eq!((pages[0].y, pages[1].y), (16.0, 132.0));
         assert_eq!(size, (182.0, 198.0));
+    }
+
+    #[test]
+    fn what_is_between_the_fingers_stays() {
+        let picture = Document {
+            pages: vec![(1000.0, 500.0)],
+            ..Default::default()
+        };
+        let space = (500.0, 400.0);
+        let now = Look {
+            scale: 0.5,
+            scroll: (0.0, 0.0),
+        };
+        // It is in the middle, from 75 to 325.
+        let spot = picture.spot(now, space, (100.0, 125.0)).unwrap();
+        assert_eq!((spot.x, spot.y), (0.2, 0.2));
+        let scroll = picture.bring(spot, 1.0, space, (100.0, 90.0));
+        assert_eq!(scroll, (100.0, 10.0));
+        // It can't leave the edge.
+        assert_eq!(picture.bring(spot, 1.0, space, (300.0, 390.0)), (0.0, 0.0));
+        assert_eq!(picture.bring(spot, 0.4, space, (0.0, 0.0)), (0.0, 0.0));
+
+        let then = Look { scale: 1.0, scroll };
+        let [times, x, y] = picture.pretend(0, now, then, space);
+        assert_eq!(times, 2.0);
+        // Where the spot is then: it was at (100, 125), and the middle is (250, 200).
+        assert_eq!(250.0 + x + (100.0 - 250.0) * times, 100.0);
+        assert_eq!(200.0 + y + (125.0 - 200.0) * times, 90.0);
+        assert_eq!(picture.pretend(0, now, now, space), [1.0, 0.0, 0.0]);
+
+        let paper = Document {
+            pages: vec![(100.0, 100.0); 9],
+            is_paper: true,
+            ..Default::default()
+        };
+        let now = Look {
+            scale: 1.0,
+            scroll: (0.0, 232.0),
+        };
+        let spot = paper.spot(now, (132.0, 100.0), (66.0, 66.0)).unwrap();
+        assert_eq!((spot.page, spot.x, spot.y), (2, 0.5, 0.5));
+        assert_eq!(Document::default().spot(now, space, (0.0, 0.0)), None);
+    }
+
+    #[test]
+    fn limits() {
+        let picture = Document {
+            pages: vec![(1000.0, 500.0)],
+            ..Default::default()
+        };
+        let space = (500.0, 400.0);
+        assert_eq!(picture.limits(1.0, space), (0.5, 12.0));
+        assert_eq!(picture.limits(0.1, space), (0.1, 12.0));
+        assert_eq!(picture.other(0.5, space), 1.0);
+        assert_eq!(picture.other(0.7, space), 0.5);
+        assert_eq!(picture.other(1.0, (2000.0, 2000.0)), 2.0);
+        assert_eq!(stretch(3.0, (0.5, 12.0)), 3.0);
+        let far = stretch(24.0, (0.5, 12.0));
+        assert!(far > 12.0 && far < 16.0, "{far}");
+        assert!(stretch(0.1, (0.5, 12.0)) > 0.25);
     }
 
     #[test]

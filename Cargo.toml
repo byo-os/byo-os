@@ -21,6 +21,7 @@ members = [
     "apps/agents",
     "apps/clipboard-history",
     "apps/torrents",
+    "apps/maps",
     "services/permissions",
     "apps/screenshot",
     "apps/audio-recorder",

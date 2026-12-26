@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Maps
+GenericName=Map
+Comment=Maps of OpenStreetMap, places and the way to them
+Keywords=map;route;directions;place;address;navigation;osm;openstreetmap;
+Icon=org.byo.Maps
+Exec=byo-maps %u
+Categories=Utility;Maps;
+MimeType=x-scheme-handler/geo;
+StartupWMClass=org.byo.Maps
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

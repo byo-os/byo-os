@@ -97,7 +97,7 @@ fn previews_of_text() {
 fn previews_fit() {
     let mut t = Test::new();
     let out = t.send("?expand 0 app:p kind=file-preview path=/a.png");
-    assert!(out.contains("events=resize"), "{out}");
+    assert!(out.contains("events=\"resize,pinch"), "{out}");
     let job = t.jobs().remove(0);
     let picture = Picture {
         width: 100,
@@ -169,4 +169,71 @@ fn what_can_be_played() {
     );
     let out = t.send("?expand 2 app:r kind=thumbnail path=/a.mp4");
     assert!(!out.contains("media-view"), "{out}");
+}
+
+#[test]
+fn fingers_make_it_larger() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:p kind=file-preview path=/a.png");
+    let job = t.jobs().remove(0);
+    let picture = |width: u32, height: u32| {
+        let rgba = vec![0; (width * height * 4) as usize];
+        Some(Made::Picture(Picture {
+            width,
+            height,
+            rgba,
+        }))
+    };
+    t.previews.made(&job, picture(1600, 800));
+    t.send("!resize 0 preview:p1-root width=400 height=200");
+    let out = t.send("!pointerdown 0 preview:p1-root x=5 y=5 button=0");
+    assert!(out.contains("handled=false"), "it is for others: {out}");
+    t.send("!pinch 0 preview:p1-root phase=start x=300 y=100");
+    let out = t.send("!pinch 1 preview:p1-root phase=move scale=2 x=300 y=100");
+    assert!(
+        out.contains("@view p1-picture") && out.contains("scale=2.0000 translate-x=-100.0"),
+        "{out}"
+    );
+    assert!(out.contains("!ack pinch 1 handled=true"), "{out}");
+    assert!(t.jobs().is_empty(), "only at the end");
+    let out = t.send("!pinch 2 preview:p1-root phase=end x=300 y=100");
+    assert!(out.contains("transition-transform"), "{out}");
+    let sharp = t.jobs().remove(0);
+    assert_eq!(sharp.detail, Some(SHARP));
+    t.previews.made(&sharp, picture(3200, 1600));
+    let out = (t.take)();
+    assert!(
+        out.contains("width=400.0 height=200.0") && out.contains("scale=2.0000"),
+        "it looks the same: {}",
+        &out[out.len().saturating_sub(400)..]
+    );
+    // It can be moved then, but not beyond its edge.
+    let out = t.send("!pointerdown 1 preview:p1-root x=5 y=5 button=0");
+    assert!(out.contains("handled=true capture=true"), "{out}");
+    let out = t.send("!pointermove 0 preview:p1-root x=500 y=15");
+    assert!(out.contains("translate-x=200.0 translate-y=10.0"), "{out}");
+    t.send("!pointerup 0 preview:p1-root");
+    let out = t.send("!dblclick 0 preview:p1-root x=5 y=5");
+    assert!(out.contains("scale=1.0000 translate-x=0.0"), "{out}");
+    let out = t.send("!dblclick 1 preview:p1-root x=5 y=5");
+    assert!(out.contains("handled=false"), "{out}");
+}
+
+#[test]
+fn what_fills_its_place_needs_no_size() {
+    let mut t = Test::new();
+    t.send("?expand 0 app:p kind=file-preview path=/a.png detail=512");
+    let job = t.jobs().remove(0);
+    let picture = Picture {
+        width: 100,
+        height: 50,
+        rgba: vec![0; 100 * 50 * 4],
+    };
+    t.previews.made(&job, Some(Made::Picture(picture)));
+    let out = t.send("!resize 0 preview:p1-root width=401 height=200");
+    assert!(out.contains("width=100% height=100%"), "{out}");
+    assert!(
+        !out.contains("pinch"),
+        "whoever wants pages does that: {out}"
+    );
 }

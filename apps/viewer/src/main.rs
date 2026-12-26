@@ -14,7 +14,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has, number};
 use byo_kit::types;
-use layout::{Document, Zoom};
+use layout::{Document, Look, Spot, Zoom};
 
 const APP: &str = "org.byo.Viewer";
 const SIZE: (&str, &str) = ("900", "640");
@@ -64,6 +64,10 @@ const MENUS: [(&str, &[Item]); 4] = [
     ),
 ];
 
+/// How long it takes to get to another size, in microseconds, and with each step of a wheel
+const GLIDE: f64 = 220_000.0;
+const WHEEL: f64 = 110_000.0;
+
 /// Whether it is something that this app is for, by its name
 fn is_viewable(path: &Path) -> bool {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
@@ -88,6 +92,42 @@ fn siblings(path: &Path) -> (Vec<PathBuf>, usize) {
     }
 }
 
+/// Fingers, or a double click, change how large it is. Until that is over, what is there is only
+/// scaled, which is smooth, and nothing is laid out or drawn again.
+struct Zooming {
+    /// What stays where the fingers are
+    spot: Spot,
+    at: (f64, f64),
+    /// What it is laid out as
+    was: Look,
+    now: f64,
+    /// Someone still does something.
+    is_held: bool,
+    /// Where it goes by itself
+    goal: Option<Goal>,
+}
+
+struct Goal {
+    from: f64,
+    to: f64,
+    length: f64,
+    /// When the first frame was, on the clock of the compositor
+    began: Option<f64>,
+    /// When the last one was
+    seen: Option<f64>,
+}
+
+impl Goal {
+    /// How large it is at some time, and whether it is there
+    fn at(&mut self, time: f64) -> (f64, bool) {
+        let began = *self.began.get_or_insert(time);
+        self.seen = Some(time);
+        let part = ((time - began) / self.length).clamp(0.0, 1.0);
+        let eased = 1.0 - (1.0 - part).powi(3);
+        (self.from * (self.to / self.from).powf(eased), part >= 1.0)
+    }
+}
+
 struct Window {
     files: Vec<PathBuf>,
     at: usize,
@@ -107,6 +147,9 @@ struct Window {
     items: Parts,
     /// Where someone grabbed the picture
     grabbed: Option<(f64, f64)>,
+    zooming: Option<Zooming>,
+    /// Our word counts about where it is scrolled to, until the next frame.
+    is_pinned: bool,
     is_full: bool,
 }
 
@@ -117,6 +160,39 @@ impl Window {
 
     fn scale(&self) -> f64 {
         self.document.scale(self.zoom, self.space)
+    }
+
+    /// How it would be laid out if someone stopped changing its size now
+    fn look(&self) -> Look {
+        match &self.zooming {
+            Some(z) => Look {
+                scale: z.now,
+                scroll: self.document.bring(z.spot, z.now, self.space, z.at),
+            },
+            None => Look {
+                scale: self.scale(),
+                scroll: self.scroll,
+            },
+        }
+    }
+
+    /// What makes it look like that until then
+    fn transform(&self) -> Option<[Prop; 3]> {
+        let z = self.zooming.as_ref()?;
+        let page = z.spot.page;
+        let [times, x, y] = self.document.pretend(page, z.was, self.look(), self.space);
+        Some([
+            val("scale", format!("{times:.5}")),
+            val("translate-x", format!("{x:.2}")),
+            val("translate-y", format!("{y:.2}")),
+        ])
+    }
+
+    fn percent(&self) -> String {
+        match self.document.pages.is_empty() {
+            true => String::new(),
+            false => format!("{:.0} %", self.look().scale * 100.0),
+        }
     }
 
     /// The sidebar has pages, or files if there are no pages.
@@ -157,17 +233,27 @@ struct Viewer {
     /// There is a dialog for choosing files.
     is_asking: bool,
     copied: Option<PathBuf>,
+    /// The windows that wait for the next frame, by the number of the request
+    frames: BTreeMap<u64, u64>,
+    requests: u64,
+    has_motion: bool,
 }
 
 impl Viewer {
     fn new(out: SharedOut) -> Self {
-        out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        out.batch(|em| {
+            em.observe("appearance")?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
         Self {
             out,
             windows: BTreeMap::new(),
             next: 0,
             is_asking: false,
             copied: None,
+            frames: BTreeMap::new(),
+            requests: 0,
+            has_motion: true,
         }
     }
 
@@ -216,14 +302,21 @@ impl Viewer {
                         "w-full flex-1 min-h-0 flex-row",
                         |page| {
                             page.view(&format!("side{n}"), "hidden", |_| ());
-                            let class = "flex-1 min-w-0 h-full bg-control/30";
-                            let stage = [
-                                val("class", class),
-                                val("direction", "both"),
-                                val("events", "scroll,resize"),
+                            // Fingers are somewhere in this, which stays where it is.
+                            let hold = [
+                                val("class", "flex-1 min-w-0 h-full"),
+                                val("events", "pinch"),
                             ];
-                            page.put_with("scroll-view", &format!("stage{n}"), &stage, |page| {
-                                page.view(&format!("all{n}"), "w-full h-full", |_| ());
+                            page.put_with("view", &format!("hold{n}"), &hold, |page| {
+                                let stage = [
+                                    val("class", "w-full h-full bg-control/30"),
+                                    val("direction", "both"),
+                                    val("events", "scroll,resize"),
+                                ];
+                                let id = format!("stage{n}");
+                                page.put_with("scroll-view", &id, &stage, |page| {
+                                    page.view(&format!("all{n}"), "w-full h-full", |_| ());
+                                });
                             });
                         },
                     );
@@ -245,6 +338,8 @@ impl Viewer {
             list: None,
             items: Parts::default(),
             grabbed: None,
+            zooming: None,
+            is_pinned: false,
             is_full: false,
         };
         self.windows.insert(n, window);
@@ -263,6 +358,7 @@ impl Viewer {
         window.round += 1;
         window.document = Document::default();
         window.zoom = Zoom::Fit;
+        window.zooming = None;
         window.scroll = (0.0, 0.0);
         let path = window.path().to_owned();
         self.page(|page| {
@@ -301,6 +397,11 @@ impl Viewer {
     }
 
     fn draw(&mut self, n: u64) {
+        self.draw_with(n, |_| ());
+    }
+
+    /// Together with something else
+    fn draw_with(&mut self, n: u64, more: impl FnOnce(&mut Page)) {
         let Some(window) = self.windows.get_mut(&n) else {
             return;
         };
@@ -308,11 +409,13 @@ impl Viewer {
         draw_bar(n, window, &mut page);
         draw_sidebar(n, window, &mut page);
         draw_stage(n, window, &mut page);
+        more(&mut page);
         page.send(&self.out);
     }
 
     /// Change how large it is, or turn it, with the middle where it was.
     fn change(&mut self, n: u64, change: impl FnOnce(&mut Window)) {
+        self.settle(n);
         let Some(window) = self.windows.get_mut(&n) else {
             return;
         };
@@ -332,6 +435,207 @@ impl Viewer {
         let scroll = window.scroll;
         self.draw(n);
         self.scroll_to(n, scroll);
+    }
+
+    fn ask_frame(&mut self, n: u64) {
+        if self.frames.values().any(|w| *w == n) {
+            return;
+        }
+        self.requests += 1;
+        self.frames.insert(self.requests, n);
+        let (seq, none) = (self.requests, [] as [Prop; 0]);
+        self.out
+            .batch(|em| em.request("frame", seq, &format!("hold{n}"), &none));
+    }
+
+    /// Start to change its size around a point of the window. Returns whether that is possible.
+    fn hold(&mut self, n: u64, at: (f64, f64)) -> bool {
+        self.settle(n);
+        let Some(window) = self.windows.get_mut(&n) else {
+            return false;
+        };
+        let was = window.look();
+        let Some(spot) = window.document.spot(was, window.space, at) else {
+            return false;
+        };
+        window.grabbed = None;
+        window.zooming = Some(Zooming {
+            spot,
+            at,
+            was,
+            now: was.scale,
+            is_held: false,
+            goal: None,
+        });
+        true
+    }
+
+    /// Go to another size from where it is now, around the same point.
+    fn glide(&mut self, n: u64, to: f64, length: f64) {
+        let has_motion = self.has_motion;
+        let zooming = self.windows.get_mut(&n).and_then(|w| w.zooming.as_mut());
+        let Some(zooming) = zooming else {
+            return;
+        };
+        if has_motion {
+            zooming.goal = Some(Goal {
+                from: zooming.now,
+                to,
+                length,
+                // A wheel goes on before the last step is done, and that shouldn't stop it.
+                began: zooming.goal.as_ref().and_then(|g| g.seen),
+                seen: None,
+            });
+            return self.ask_frame(n);
+        }
+        zooming.now = to;
+        match zooming.is_held {
+            true => self.pretend(n),
+            false => self.settle(n),
+        }
+    }
+
+    fn pinch(&mut self, n: u64, props: &[Prop]) -> bool {
+        let at = |name| number(props, name).unwrap_or(0.0);
+        let point = (at("x"), at("y"));
+        let is_wheel = get(props, "source") == Some("wheel");
+        match get(props, "phase").unwrap_or_default() {
+            "start" => {
+                let is_there = self.hold(n, point);
+                if let Some(zooming) = self.windows.get_mut(&n).and_then(|w| w.zooming.as_mut()) {
+                    zooming.is_held = true;
+                }
+                return is_there;
+            }
+            "double-tap" => return self.toggle(n, point),
+            _ => {}
+        }
+        let Some(window) = self.windows.get_mut(&n) else {
+            return false;
+        };
+        let (document, space) = (&window.document, window.space);
+        let Some(zooming) = window.zooming.as_mut().filter(|z| z.is_held) else {
+            return false;
+        };
+        let limits = document.limits(zooming.was.scale, space);
+        if get(props, "phase") == Some("move") {
+            let wanted = zooming.was.scale * number(props, "scale").unwrap_or(1.0).max(0.001);
+            zooming.at = point;
+            if is_wheel {
+                self.glide(n, wanted.clamp(limits.0, limits.1), WHEEL);
+                return true;
+            }
+            zooming.now = layout::stretch(wanted, limits);
+            self.pretend(n);
+            return true;
+        }
+        zooming.is_held = false;
+        let end = zooming.now.clamp(limits.0, limits.1);
+        if zooming.goal.is_some() {
+            // The wheel is still on its way.
+        } else if end != zooming.now {
+            self.glide(n, end, GLIDE);
+        } else {
+            self.settle(n);
+        }
+        true
+    }
+
+    /// All of it, or something in it
+    fn toggle(&mut self, n: u64, at: (f64, f64)) -> bool {
+        if !self.hold(n, at) {
+            return false;
+        }
+        if let Some(window) = self.windows.get(&n) {
+            let to = window.document.other(window.scale(), window.space);
+            self.glide(n, to, GLIDE);
+        }
+        true
+    }
+
+    /// Show it in another size, without laying it out.
+    fn pretend(&mut self, n: u64) {
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        if window.document.is_paper {
+            // Pages that couldn't be seen before may be needed.
+            return self.draw(n);
+        }
+        let mut page = Page::new(());
+        if let Some(props) = window.transform() {
+            page.patch("view", &format!("all{n}"), &props);
+        }
+        let percent = [val("content", window.percent())];
+        page.patch("text", &format!("zoom{n}"), &percent);
+        page.send(&self.out);
+    }
+
+    /// Lay it out in the size that it has now. How far it is scrolled has to change in the same frame,
+    /// so it is a prop of the scroll view for a moment, and not a message to it.
+    fn settle(&mut self, n: u64) {
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        if window.zooming.is_none() {
+            return;
+        }
+        let look = window.look();
+        window.zooming = None;
+        let fit = window.document.scale(Zoom::Fit, window.space);
+        window.zoom = match (look.scale / fit - 1.0).abs() < 0.002 {
+            true => Zoom::Fit,
+            false => Zoom::Times(look.scale),
+        };
+        window.scroll = look.scroll;
+        window.is_pinned = true;
+        let to = [
+            val("scroll-x", look.scroll.0.to_string()),
+            val("scroll-y", look.scroll.1.to_string()),
+        ];
+        self.draw_with(n, |page| {
+            page.patch("scroll-view", &format!("stage{n}"), &to);
+        });
+        self.ask_frame(n);
+    }
+
+    /// The next frame of a window is about to be drawn.
+    fn frame(&mut self, seq: u64, time: Option<f64>) {
+        let Some(n) = self.frames.remove(&seq) else {
+            return;
+        };
+        let Some(window) = self.windows.get_mut(&n) else {
+            return;
+        };
+        if std::mem::take(&mut window.is_pinned) {
+            let scroll = window.scroll;
+            self.page(|page| {
+                let props = [Prop::remove("scroll-x"), Prop::remove("scroll-y")];
+                page.patch("scroll-view", &format!("stage{n}"), &props);
+            });
+            // The bars at the edges only know of it this way.
+            self.scroll_to(n, scroll);
+        }
+        let zooming = self.windows.get_mut(&n).and_then(|w| w.zooming.as_mut());
+        let Some(zooming) = zooming else {
+            return;
+        };
+        let Some(goal) = &mut zooming.goal else {
+            return;
+        };
+        // Without a time, nobody can see it.
+        let (now, is_there) = time.map_or((goal.to, true), |t| goal.at(t));
+        zooming.now = now;
+        if is_there {
+            zooming.goal = None;
+        }
+        match is_there && !zooming.is_held {
+            true => self.settle(n),
+            false => self.pretend(n),
+        }
+        if !is_there {
+            self.ask_frame(n);
+        }
     }
 
     fn scroll_to(&self, n: u64, to: (f64, f64)) {
@@ -482,6 +786,17 @@ impl Viewer {
                 let is_done = self.windows.is_empty() && !self.is_asking;
                 return !is_done && !(kind.as_str() == "quit" && id == "main");
             }
+            Command::Response {
+                kind, seq, props, ..
+            } if kind.as_str() == "frame" => self.frame(seq, number(&props, "time")),
+            Command::Upsert { kind, props, .. } if kind == "appearance" => {
+                self.has_motion = !has(&props, "reduced-motion");
+            }
+            Command::Patch { kind, props, .. } if kind == "appearance" => {
+                if let Some(prop) = props.iter().find(|p| p.key() == "reduced-motion") {
+                    self.has_motion = matches!(prop, Prop::Remove { .. });
+                }
+            }
             // Someone else has copied something.
             Command::Destroy { kind, .. } if kind == "clipboard" => self.copied = None,
             _ => {}
@@ -527,6 +842,10 @@ impl Viewer {
                 let Some(window) = self.windows.get_mut(&n) else {
                     return false;
                 };
+                if window.zooming.is_some() || window.is_pinned {
+                    // It is from before.
+                    return false;
+                }
                 let at = |name| number(props, name).unwrap_or(0.0);
                 window.scroll = (at("scroll-x"), at("scroll-y"));
                 if window.document.is_paper {
@@ -584,10 +903,11 @@ impl Viewer {
                     window.grabbed = None;
                 }
             }
+            ("hold", "pinch") => return self.pinch(n, props),
             ("all", "dblclick") => {
-                let is_fit = |w: &Window| w.zoom == Zoom::Fit;
-                let is_fit = self.windows.get(&n).is_some_and(is_fit);
-                return self.act(n, if is_fit { "actual" } else { "fit" }, seat);
+                let scroll = self.windows.get(&n).map_or((0.0, 0.0), |w| w.scroll);
+                let at = |name| number(props, name).unwrap_or(0.0);
+                return self.toggle(n, (at("x") - scroll.0, at("y") - scroll.1));
             }
             ("ask", "select" | "close") => {
                 self.is_asking = false;
@@ -751,10 +1071,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             }
             page.text(&format!("note{n}"), &note, "text-xs text-fg-muted truncate");
         });
-        let percent = match is_known {
-            true => format!("{:.0} %", window.scale() * 100.0),
-            false => String::new(),
-        };
+        let percent = window.percent();
         let zoom = [
             val("name", "percent"),
             val("label", "Percent"),
@@ -949,15 +1266,22 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
         val("width", width.to_string()),
         val("height", height.to_string()),
         val("cursor", if can_move { "grab" } else { "default" }),
-        val("events", "pointerdown,pointermove,pointerup,dblclick"),
+        val(
+            "events",
+            "pointerdown,pointermove,pointerup,pointercancel,dblclick",
+        ),
     ];
     page.put("view", &all, &props);
+    if let Some(transform) = window.transform() {
+        page.patch("view", &all, &transform);
+    }
     // A bit more than what can be seen, so that it is there in time
+    let zooming = window.zooming.as_ref();
+    let more = zooming.map_or(1.0, |z| (z.was.scale / z.now).max(1.0));
     let (top, bottom) = (
-        window.scroll.1 - window.space.1,
-        window.scroll.1 + 2.0 * window.space.1,
+        window.scroll.1 - more * window.space.1,
+        window.scroll.1 + 2.0 * more * window.space.1,
     );
-    let down = ((window.space.1 - size.1) / 2.0).max(0.0);
     let turn = window.document.turn;
     let is_paper = window.document.is_paper;
     let shown = pages
@@ -968,6 +1292,7 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
             "view",
             format!("page{n}-{round}-{}", place.index),
             |id, page| {
+                let (left, top) = window.document.corner(place, size, window.space);
                 let props = [
                     val(
                         "class",
@@ -977,8 +1302,8 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
                             "absolute"
                         },
                     ),
-                    val("left", ((width - place.width) / 2.0).round().to_string()),
-                    val("top", (place.y + down).round().to_string()),
+                    val("left", left.to_string()),
+                    val("top", top.to_string()),
                     val("width", place.width.to_string()),
                     val("height", place.height.to_string()),
                 ];
@@ -993,7 +1318,8 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
             },
         )
     });
-    window.pages.update(&all, shown.collect(), page);
+    let shown = shown.collect();
+    window.pages.update(&all, shown, page);
 }
 
 fn main() {

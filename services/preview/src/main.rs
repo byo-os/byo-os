@@ -8,6 +8,7 @@
 #[cfg(target_os = "macos")]
 mod mac;
 mod make;
+mod zoom;
 
 use std::collections::{HashMap, VecDeque};
 use std::io::{self, Write};
@@ -21,6 +22,7 @@ use byo_kit::icons::Picture;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::props::{get, has, number};
 use byo_kit::types;
+use zoom::Zoom;
 
 /// So much of a text is shown.
 const TEXT_LENGTH: u64 = 16 * 1024;
@@ -28,6 +30,9 @@ const TEXT_LINES: usize = 300;
 
 /// How large a preview is made, in pixels.
 const PREVIEW: u32 = 1600;
+
+/// The same once someone has made it larger
+const SHARP: u32 = 3200;
 
 /// The largest picture that can be asked for
 const MOST: u32 = 8192;
@@ -77,6 +82,15 @@ struct Shown {
     plays: Option<bool>,
     /// How much space there is for a preview.
     space: (f64, f64),
+    zoom: Zoom,
+    /// It goes to where it should be by itself.
+    is_settling: bool,
+    /// Where it was when fingers came, and where they were
+    held: Option<(Zoom, (f64, f64))>,
+    /// Where someone holds it to move it
+    grabbed: Option<(f64, f64)>,
+    /// Someone has made it larger, so there should be a sharper picture.
+    sharp: Option<Job>,
 }
 
 impl Shown {
@@ -88,8 +102,38 @@ impl Shown {
         }
     }
 
+    /// Whether fingers can make it larger. Who asks for pages does that in another way.
+    fn can_zoom(&self) -> bool {
+        let kind = quick_kind(&self.job);
+        let is_picture = kind.starts_with("image/") || kind == "application/pdf";
+        is_picture && self.job.size.is_none() && self.job.detail.is_none()
+    }
+
+    /// How the picture is scaled and moved
+    fn transform(&self) -> [Prop; 4] {
+        let class = "rounded-concentric-sm shrink-0";
+        let class = match self.is_settling {
+            true => format!("{class} transition-transform duration-200"),
+            false => class.to_owned(),
+        };
+        [
+            val("class", class),
+            val("scale", format!("{:.4}", self.zoom.scale)),
+            val("translate-x", format!("{:.1}", self.zoom.x)),
+            val("translate-y", format!("{:.1}", self.zoom.y)),
+        ]
+    }
+
+    /// How large the picture is without that
+    fn size(&self) -> Option<(f64, f64)> {
+        match self.content {
+            Some(Content::Picture(_, width, height)) => Some(self.fitted(width, height)),
+            _ => None,
+        }
+    }
+
     /// How large a picture is shown: as large as fits, but not larger than it is.
-    fn fit(&self, width: u32, height: u32) -> [Prop; 2] {
+    fn fitted(&self, width: u32, height: u32) -> (f64, f64) {
         let (width, height) = (f64::from(width), f64::from(height));
         let space = self.job.size.map_or(self.space, |s| (s.into(), s.into()));
         let most = match self.job.detail {
@@ -97,8 +141,18 @@ impl Shown {
             None => 1.0,
         };
         let scale = (space.0 / width).min(space.1 / height).min(most);
-        [("width", width), ("height", height)]
-            .map(|(name, side)| val(name, format!("{:.1}", (side * scale).max(1.0))))
+        ((width * scale).max(1.0), (height * scale).max(1.0))
+    }
+
+    fn fit(&self, width: u32, height: u32) -> [Prop; 2] {
+        let (width, height) = self.fitted(width, height);
+        // If it fills all that there is, it goes along when that changes, and doesn't have to wait
+        // for us.
+        let fills = |side: f64, space: f64| (side - space).abs() < 2.0;
+        if self.job.detail.is_some() && fills(width, self.space.0) && fills(height, self.space.1) {
+            return [val("width", "100%"), val("height", "100%")];
+        }
+        [("width", width), ("height", height)].map(|(name, side)| val(name, format!("{side:.1}")))
     }
 }
 
@@ -191,11 +245,16 @@ impl Previews {
                 id,
                 props,
             } => {
-                if kind.as_str() == "resize" {
-                    self.resize(&id, &props);
+                let mut handled = [false; 2];
+                match kind.as_str() {
+                    "resize" => self.resize(&id, &props),
+                    kind => handled = self.touch(kind, &id, &props),
                 }
-                let handled = [val("handled", "false")];
-                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                let answer = ["handled", "capture"].iter().zip(handled);
+                let answer = answer.filter(|(name, is_so)| *is_so || **name == "handled");
+                let answer = answer.map(|(name, is_so)| val(name, is_so.to_string()));
+                let answer: Vec<Prop> = answer.collect();
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
             }
             Command::Destroy { id, .. } => {
                 if let Some(shown) = self.shown.remove(id.as_ref()) {
@@ -208,20 +267,120 @@ impl Previews {
         }
     }
 
-    fn resize(&mut self, id: &str, props: &[Prop]) {
+    /// The one that an event is about
+    fn find(&mut self, id: &str) -> Option<&mut Shown> {
         let id = id.split_once(':').map_or(id, |(_, local)| local);
-        let number = id.strip_prefix('p').and_then(|i| i.strip_suffix("-root"));
-        let number = number.and_then(|n| n.parse::<u64>().ok());
+        let number = id.strip_prefix('p')?.strip_suffix("-root")?;
+        let number = number.parse::<u64>().ok()?;
+        self.shown.values_mut().find(|s| s.number == number)
+    }
+
+    /// Fingers and the pointer. Returns whether it was handled, and whether the pointer should go on
+    /// to be ours.
+    fn touch(&mut self, kind: &str, id: &str, props: &[Prop]) -> [bool; 2] {
+        let Some(shown) = self.find(id) else {
+            return [false, false];
+        };
+        let Some(size) = shown.size().filter(|_| shown.can_zoom()) else {
+            return [false, false];
+        };
+        let at = |name| number(props, name).unwrap_or(0.0);
+        let (point, space) = ((at("x"), at("y")), shown.space);
+        let settle = |shown: &mut Shown| {
+            shown.zoom = shown.zoom.settled(size, space);
+            shown.is_settling = true;
+        };
+        match (kind, get(props, "phase").unwrap_or_default()) {
+            ("pinch", "start") => {
+                shown.held = Some((shown.zoom, point));
+                shown.is_settling = false;
+            }
+            ("pinch", "move") => {
+                let Some((old, from)) = shown.held else {
+                    return [false, false];
+                };
+                let times = number(props, "scale").unwrap_or(1.0);
+                shown.zoom = old.pinched(times, from, point, space);
+                // A wheel goes in steps.
+                shown.is_settling = get(props, "source") == Some("wheel");
+            }
+            ("pinch", "end" | "cancel") => {
+                shown.held = None;
+                settle(shown);
+            }
+            // Without fingers, a double click is for whoever opens files, unless it is larger.
+            ("pinch", "double-tap") | ("dblclick", _)
+                if kind == "pinch" || shown.zoom.is_larger() =>
+            {
+                shown.zoom = match shown.zoom.is_larger() {
+                    true => Zoom::default(),
+                    false => shown.zoom.pinched(2.5, point, point, space),
+                };
+                settle(shown);
+            }
+            ("pointerdown", _) if shown.zoom.is_larger() && at("button") == 0.0 => {
+                shown.grabbed = Some(point);
+                return [true, true];
+            }
+            ("pointermove", _) => {
+                let Some(from) = shown.grabbed.replace(point) else {
+                    shown.grabbed = None;
+                    return [false, false];
+                };
+                shown.zoom.x += point.0 - from.0;
+                shown.zoom.y += point.1 - from.1;
+                shown.zoom = shown.zoom.settled(size, space);
+                shown.is_settling = false;
+            }
+            ("pointerup" | "pointercancel", _) => {
+                return [shown.grabbed.take().is_some(), false];
+            }
+            _ => return [false, false],
+        }
+        let sharper = Job {
+            detail: Some(SHARP),
+            tells: false,
+            ..shown.job.clone()
+        };
+        let Some(Content::Picture(_, width, height)) = shown.content else {
+            return [true, false];
+        };
+        // Smaller ones have all that there is already.
+        let is_limited = width.max(height) >= PREVIEW;
+        let is_new = shown.sharp.is_none() && shown.held.is_none() && shown.zoom.is_larger();
+        let (id, transform) = (format!("p{}-picture", shown.number), shown.transform());
+        if is_new && is_limited {
+            shown.sharp = Some(sharper.clone());
+            self.push(sharper);
+        }
+        self.out.batch(|em| em.patch("view", &id, &transform));
+        [true, false]
+    }
+
+    fn push(&self, job: Job) {
+        let (queue, wake) = &*self.queue;
+        let mut queue = queue.lock().expect("nobody panics with it");
+        queue.retain(|j| j.id != job.id);
+        queue.push_front(job);
+        wake.notify_one();
+    }
+
+    fn resize(&mut self, id: &str, props: &[Prop]) {
         let side = |name| get(props, name).and_then(|s| s.parse().ok()).unwrap_or(0.0);
-        let shown = self.shown.values_mut().find(|s| Some(s.number) == number);
-        let Some(shown) = shown else {
+        let Some(shown) = self.find(id) else {
             return;
         };
         shown.space = (side("width"), side("height"));
         if let Some(Content::Picture(_, width, height)) = shown.content {
-            let size = shown.fit(width, height);
+            if let Some(size) = shown.size() {
+                shown.zoom = shown.zoom.settled(size, shown.space);
+            }
+            let mut props = shown.fit(width, height).to_vec();
+            if shown.zoom.is_larger() {
+                props.extend(shown.transform());
+            }
             let id = format!("p{}-picture", shown.number);
-            self.out.batch(|em| em.patch("view", &id, &size));
+            self.out.batch(|em| em.patch("view", &id, &props));
         }
     }
 
@@ -255,6 +414,9 @@ impl Previews {
         // If it is the same file, the old picture stays until there is a new one.
         let is_same = old.as_ref().is_some_and(|o| o.job.path == job.path);
         let space = old.as_ref().map_or((0.0, 0.0), |o| o.space);
+        let zoom = old.as_ref().filter(|_| !is_new).map(|o| o.zoom);
+        let sharp = old.as_ref().filter(|_| !is_new);
+        let sharp = sharp.and_then(|o| o.sharp.clone());
         let mut content = old.and_then(|o| o.content);
         if !is_same {
             self.forget(content.take());
@@ -266,16 +428,17 @@ impl Previews {
             class,
             content,
             space,
+            zoom: zoom.unwrap_or_default(),
+            is_settling: false,
+            held: None,
+            grabbed: None,
+            sharp,
         };
         self.out
             .batch(|em| em.expanded_with(seq, |em| draw(em, &shown)));
         self.shown.insert(id.to_owned(), shown);
         if is_new && job.path.is_absolute() {
-            let (queue, wake) = &*self.queue;
-            let mut queue = queue.lock().expect("nobody panics with it");
-            queue.retain(|j| j.id != job.id);
-            queue.push_front(job);
-            wake.notify_one();
+            self.push(job);
         }
     }
 
@@ -302,14 +465,22 @@ impl Previews {
     }
 
     fn made(&mut self, job: &Job, made: Option<Made>) {
-        let is_wanted = self.shown.get(&job.id).is_some_and(|s| s.job == *job);
-        let (Some(made), true) = (made, is_wanted) else {
+        let shown = self.shown.get(&job.id);
+        let is_wanted = shown.is_some_and(|s| s.job == *job);
+        let sharp = shown.filter(|s| s.sharp.as_ref() == Some(job) && !is_wanted);
+        let (Some(made), true) = (made, is_wanted || sharp.is_some()) else {
             return;
         };
+        // It is shown in the same size, only with more pixels.
+        let same = sharp.and_then(|s| match s.content {
+            Some(Content::Picture(_, width, height)) => Some((width, height)),
+            _ => None,
+        });
         let content = match made {
             Made::Picture(picture) => {
                 let image = self.out.lock().upload(&picture);
-                Content::Picture(image, picture.width, picture.height)
+                let (width, height) = same.unwrap_or((picture.width, picture.height));
+                Content::Picture(image, width, height)
             }
             Made::Text(text) => Content::Text(text),
             Made::Facts(facts) => Content::Facts(facts),
@@ -343,7 +514,11 @@ fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         props.push(val("width", size.to_string()));
         props.push(val("height", size.to_string()));
     } else {
-        props.push(val("events", "resize"));
+        let more = match shown.can_zoom() {
+            true => ",pinch,dblclick,pointerdown,pointermove,pointerup,pointercancel",
+            false => "",
+        };
+        props.push(val("events", format!("resize{more}")));
     }
     em.upsert_with("view", &format!("p{}-root", shown.number), &props, |em| {
         let Some(is_at_once) = shown.plays else {
@@ -378,7 +553,10 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         Some(Content::Picture(image, width, height)) => {
             let mut props = vec![image.prop("background-image")];
             props.extend(shown.fit(*width, *height));
-            props.push(val("class", "rounded-concentric-sm shrink-0"));
+            match shown.zoom.is_larger() {
+                true => props.extend(shown.transform()),
+                false => props.push(val("class", "rounded-concentric-sm shrink-0")),
+            }
             em.upsert_with("view", &id, &center, |em| {
                 em.upsert("view", &format!("{id}-picture"), &props)
             })
