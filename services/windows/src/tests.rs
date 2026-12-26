@@ -31,6 +31,13 @@ impl Test {
         String::from_utf8(self.1.0.take()).unwrap()
     }
 
+    /// What happens by itself
+    fn later(&mut self, ms: u64) -> String {
+        let now = Instant::now() + Duration::from_millis(ms);
+        self.0.wake(now).unwrap();
+        String::from_utf8(self.1.0.take()).unwrap()
+    }
+
     fn open(&mut self, name: &str, props: &str) -> String {
         self.2 += 1;
         let seq = self.2;
@@ -233,11 +240,46 @@ fn switching_between_apps() {
     t.open("c", "width=400 height=300");
     t.open("a", "width=600 height=400");
     t.open("b", "width=400 height=300 parent=a");
-    let tab = |w: &str| format!("!keydown 0 windows:app_-{w}-root key=Tab mod-alt seat=c:s");
-    has(&t.send(&tab("b")), "app:c seat=c:s");
+    let next = "!activate 0 windows:switch-next seat=c:s";
+    let release = "!release 0 windows:switch-next seat=c:s";
+    // Nothing changes until the keys are released.
+    assert!(!t.send(next).contains("!activate"));
+    has(&t.send(release), "app:c seat=c:s");
     // They come back together, the dialog in front.
-    has(&t.send(&tab("c")), "app:b seat=c:s");
+    t.send(next);
+    has(&t.send(release), "app:b seat=c:s");
     assert!(t.window("a").order > t.window("c").order);
+
+    // Whoever holds them longer sees what there is, and can go on.
+    t.send("+application apps:c app-id=org.c name=Colors icon=$img(3)");
+    t.open("d", "width=400 height=300 app-id=org.c title=One");
+    t.open("e", "width=400 height=300 app-id=org.c title=Two");
+    t.send(next);
+    let out = t.later(200);
+    has(&out, "+view switcher ");
+    has(&out, "content=Colors");
+    assert_eq!(out.matches("content=Colors").count(), 1, "{out}");
+    has(&t.send(next), "+view switcher ");
+    let out = t.send(release);
+    has(&out, "-view switcher");
+    has(&out, "app:c seat=c:s");
+    t.send(next);
+    has(
+        &t.send("!activate 0 windows:switch-cancel"),
+        "-shortcut switch-cancel",
+    );
+    assert!(!t.send(release).contains("!activate"));
+
+    // The windows of an app take turns.
+    t.send(".activate app:e");
+    has(
+        &t.send("!activate 0 windows:switch-window seat=c:s"),
+        "app:d seat=c:s",
+    );
+    has(
+        &t.send("!activate 0 windows:switch-window seat=c:s"),
+        "app:e seat=c:s",
+    );
 }
 
 #[test]
@@ -325,10 +367,23 @@ fn fullscreen_windows_leave_the_panels() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300");
     t.send(".fullscreen app:a");
+    let out = t.open("d", "width=400 height=300 parent=a");
+    assert!(t.window("d").order > 500_000, "{out}");
+    assert_eq!(t.window("d").space, t.window("a").space);
+    // Others are on the desktop, which is shown again then.
     t.open("b", "width=400 height=300");
-    assert!(t.window("b").order > 500_000);
-    t.send("-app-window app:a");
     assert!(t.window("b").order < 500_000);
+    assert_eq!(t.window("a").shift.x, 1040.0);
+    has(
+        &t.send("!activate 0 windows:space-next seat=c:s"),
+        "!activate",
+    );
+    assert_eq!(
+        (t.window("a").shift.x, t.window("b").shift.x),
+        (0.0, -1040.0)
+    );
+    has(&t.send("-app-window app:a"), "-space space-2");
+    assert_eq!(t.window("b").shift.x, 0.0);
 }
 
 #[test]
@@ -455,7 +510,10 @@ fn fingers_get_a_bar() {
 
     // Swiping up puts it away if it fills the screen.
     touch(&mut t, "pointerdown", "handle", 790);
-    has(&touch(&mut t, "pointermove", "root", 750), "top=-40");
+    has(
+        &touch(&mut t, "pointermove", "root", 750),
+        "translate-y=-28.0 scale=0.9200",
+    );
     touch(&mut t, "pointerup", "root", 750);
     assert_eq!(t.at("a").1, 0.0);
     touch(&mut t, "pointerdown", "handle", 790);
@@ -613,4 +671,135 @@ fn large_windows_stay_on_the_screen() {
     t.send(".tile app:a to=right");
     let out = t.open("a", "width=700 height=764 min-width=700");
     has(&out, "left=300 top=0 width=700");
+}
+
+#[test]
+fn desktops() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    t.open("b", "width=400 height=300");
+    has(
+        &t.send(".to-space app:b to=new"),
+        "+space space-2 number=2 name=\"Desktop 2\" order=1 current",
+    );
+    assert_eq!(
+        (t.window("a").shift.x, t.window("b").shift.x),
+        (-1040.0, 0.0)
+    );
+    let out = t.send("!activate 0 w:space-previous seat=c:s");
+    has(&out, "!activate 3 app:a seat=c:s");
+    has(&out, "+state spaces desktops=\"1 2\" current=1");
+    // New ones are where one is, and those that are used are shown.
+    t.open("c", "width=400 height=300");
+    assert_eq!(t.window("c").space, 1);
+    t.send(".activate app:b");
+    assert_eq!(t.window("b").shift.x, 0.0);
+    // Without any window, nobody has the focus.
+    has(
+        &t.send(".minimize app:b seat=c:s"),
+        ".focus screen seat=c:s",
+    );
+    has(&t.send(".activate w:space-1"), "app:c");
+
+    let mut other = Test::new();
+    other.send("+state spaces desktops=\"1 2\" current=2 +state x for=app:b space=2 x=5 y=5");
+    other.open("b", "width=400 height=300");
+    assert_eq!(
+        (other.window("b").space, other.window("b").shift.x),
+        (2, 0.0)
+    );
+}
+
+#[test]
+fn overview_of_windows() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=500 x=100 y=136");
+    t.open("b", "width=600 height=500 x=300 y=200");
+    let out = t.send("!activate 0 w:show-all seat=c:s");
+    has(&out, ".focus overview seat=c:s");
+    assert!(!out.contains("-label"));
+    let (a, b) = (t.window("a").shift, t.window("b").shift);
+    assert!(a.scale < 0.8 && a.scale == b.scale);
+    has(&t.later(100), "@view overview opacity=1");
+    has(&t.later(400), "+view app_-a-label");
+    // What is in the windows doesn't get anything.
+    has(
+        &t.pointer("pointerdown", "app_-a-root", 200, 300),
+        "handled=true",
+    );
+    let out = t.pointer("pointerup", "app_-a-root", 200, 300);
+    has(&out, "app:a seat=c:s");
+    has(&out, "-view overview-front");
+    assert_eq!(t.window("a").shift, Default::default());
+    has(&t.later(400), "-view overview\n");
+
+    // Dragging one to the place for a new space
+    t.send("!activate 0 w:show-all seat=c:s");
+    t.pointer("pointerdown", "app_-a-root", 200, 300);
+    let out = t.pointer("pointermove", "app_-a-root", 580, 60);
+    has(&out, "bg-accent/40");
+    t.pointer("pointerup", "app_-a-root", 580, 60);
+    assert_eq!((t.window("a").space, t.window("b").space), (2, 1));
+    has(
+        &t.send("!click 0 w:space-remove-2 seat=c:s"),
+        "-space space-2",
+    );
+    assert_eq!(t.window("a").space, 1);
+    // With keys
+    let chosen = |t: &Test| t.window("a").active;
+    t.send("!keydown 0 w:overview key=ArrowRight seat=c:s");
+    t.send("!keydown 0 w:overview key=ArrowLeft seat=c:s");
+    t.send("!keydown 0 w:overview key=Enter seat=c:s");
+    assert!(chosen(&t) && t.0.overview.is_none());
+}
+
+#[test]
+fn minimized_windows_go_to_the_dock() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.send(".minimize app:a");
+    assert!(t.window("a").shift.scale < 0.2 && !t.window("a").is_gone);
+    has(&t.later(400), "class=\"absolute hidden");
+    let out = t.send(".activate app:a");
+    assert!(t.window("a").shift.scale < 0.2, "{out}");
+    has(&t.later(100), "scale=1.0000 opacity=1");
+}
+
+#[test]
+fn swiping_up_from_the_bottom() {
+    let mut t = Test::new();
+    t.0.set("handle", "always").unwrap();
+    t.open("a", "width=400 height=300 decorations=overlay");
+    t.open("b", "width=400 height=300 decorations=overlay");
+    t.send(".maximize app:b");
+    t.open("b", "width=1000 height=800 decorations=overlay");
+    let swipe = |t: &mut Test, x: i32| {
+        t.pointer("pointerdown", "app_-b-handle", 500, 790);
+        t.send("!pointermove 0 app_-b-root client-x=500 client-y=780 buttons=1 seat=c:s");
+        t.send(&format!(
+            "!pointermove 0 app_-b-root client-x={x} client-y=600 buttons=1 seat=c:s"
+        ));
+    };
+    swipe(&mut t, 500);
+    assert!(t.window("b").shift.scale < 0.9 && t.window("b").shift.is_direct);
+    // Staying there shows all.
+    has(&t.later(500), "+view overview ");
+    t.pointer("pointerup", "app_-b-root", 500, 600);
+    t.send("!keydown 0 w:overview key=Escape seat=c:s");
+    // At a side, it fills that half, and one picks something for the other.
+    swipe(&mut t, 100);
+    has(&t.later(500), "+view snap-hint");
+    has(
+        &t.pointer("pointerup", "app_-b-root", 100, 600),
+        "mode=left",
+    );
+    t.pointer("pointerdown", "app_-a-root", 500, 500);
+    t.pointer("pointerup", "app_-a-root", 500, 500);
+    assert_eq!(t.window("a").mode.name(), "right");
+    // Without waiting, it is put away.
+    t.send(".maximize app:b");
+    t.send(".activate app:b");
+    swipe(&mut t, 500);
+    t.pointer("pointerup", "app_-b-root", 500, 600);
+    assert!(t.window("b").minimized);
 }

@@ -135,22 +135,50 @@ front of others. If the app isn't a program of the orchestrator, such as those o
 window says its process as `pid`. It can have an `icon` too, such as `$img(3)`, which docks show if
 nobody knows the app. The [messages](#messages) go to the `window`: `.activate notes-app:notes`.
 
+## Spaces
+
+A space has its own windows. There is at least one desktop, and people can add more. A window that
+gets `fullscreen` has a space for itself and its dialogs, next to the desktop that it is from, until
+it leaves the full screen. If a window is activated that is somewhere else, its space is shown.
+There is an object for each, for whoever wants to show them:
+
+```
++space windows:space-2 number=2 name="Desktop 2" order=1 current
+```
+
+`window` is the one that has it for itself. Send `.activate` to go to one. The `space` of a
+`window-info` is the `number`, and `.to-space notes-app:notes to=2` puts a window there, or `to=next`,
+`previous` or `new`.
+
+The overview shows all windows of a space next to each other, with the spaces above them. One picks
+a window, or drags it to another space.
+
+## For fingers
+
+If a window fills the screen, swiping up from the bar at the bottom puts it away. Staying there for
+a moment shows the overview instead. At the left or right, it fills that half, and one picks what
+goes into the other.
+
 ## Keys
 
 | Key                   |                                       |
 |-----------------------|---------------------------------------|
-| Alt+Tab               | The window that was active before     |
-| Alt+Shift+Tab         | The one that is furthest back         |
+| Alt+Tab, Alt+Shift+Tab | The app that was used before, and others while Alt is held. Escape goes back |
+| Alt+`                 | The next window of the app            |
+| Super+Tab, Super+`    | All windows, or those of the app      |
+| Ctrl+Super+left, right | Another space                         |
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half. Two after each other are for a quarter |
-| Super and dragging    | Move the window, wherever it is grabbed |
+| Super and dragging    | Move the window, wherever it is grabbed. It stays behind others |
 
 If the `key-bindings` object has `style=mac`, which it does by default (see
 [`SETTINGS.md`](../settings/SETTINGS.md)), these are different, and ⌘ is Super:
 
 | Key                   |                                       |
 |-----------------------|---------------------------------------|
-| ⌘Tab, ⇧⌘Tab           | As with Alt, which works as well      |
+| ⌘Tab, ⇧⌘Tab, ⌘`       | As with Alt, which works as well      |
+| ⌃↑, ⌃↓                | All windows, or those of the app      |
+| ⌃←, ⌃→                | Another space                         |
 | ⌘M                    | Minimize                              |
 | ⌘H                    | Minimize all windows of the app       |
 | ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |

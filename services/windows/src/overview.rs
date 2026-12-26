@@ -1,0 +1,715 @@
+//! All windows of a space next to each other, and all spaces above them. One picks a window, or
+//! drags it to another space.
+
+use std::collections::HashMap;
+use std::io;
+use std::time::Instant;
+
+use byo::emitter::Emitter;
+use byo::protocol::{EventKind, Prop};
+use byo_kit::apps;
+use byo_kit::objects::{Object, text};
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part};
+
+use crate::views::{FRAME, MOVES, Shift};
+use crate::window::{Area, Mode, Point, Size, Window};
+use crate::{CLICK, Daemon, flag as has, point, prop};
+
+/// In front of all windows, but not of the panels
+const FRONT: &str = "490000";
+/// Behind all windows
+const BACK: &str = "990";
+
+/// How wide a space is, the space between them, and what is above and below them
+const CARD: f64 = 136.0;
+const GAP: f64 = 16.0;
+const TOP: f64 = 14.0;
+const NAME: f64 = 24.0;
+
+/// Between windows, with their titles
+const BETWEEN: Size = Size { w: 36.0, h: 48.0 };
+const AROUND: f64 = 40.0;
+
+#[derive(Debug, Default)]
+pub struct Overview {
+    seat: String,
+    /// Only the windows of the app that this one is from
+    app: Option<String>,
+    /// What the window that is picked fills, next to another one
+    fill: Option<Mode>,
+    places: HashMap<String, Area>,
+    /// The window that Enter picks
+    chosen: Option<String>,
+    held: Option<Held>,
+    /// When all windows are where they belong. Until then, nothing is drawn around them.
+    settles_at: Option<Instant>,
+}
+
+/// A window that is pressed, or dragged
+#[derive(Debug)]
+struct Held {
+    window: String,
+    from: Point,
+    at: Point,
+    moves: bool,
+}
+
+/// Find a place for each window, about where it is, all with the same scale.
+fn arrange(items: &[(String, Area)], within: Area) -> HashMap<String, Area> {
+    let mut best: (f64, Vec<Vec<usize>>) = (0.0, Vec::new());
+    for count in 1..=items.len() {
+        let mut all: Vec<usize> = (0..items.len()).collect();
+        let center = |i: &usize| items[*i].1.center();
+        all.sort_by(|a, b| center(a).y.total_cmp(&center(b).y));
+        let per_row = items.len().div_ceil(count);
+        let mut rows: Vec<Vec<usize>> = all.chunks(per_row).map(<[usize]>::to_vec).collect();
+        for row in &mut rows {
+            row.sort_by(|a, b| center(a).x.total_cmp(&center(b).x));
+        }
+        let n = rows.len() as f64;
+        let wide = rows.iter().map(|row| {
+            let widths: f64 = row.iter().map(|&i| items[i].1.size.w.max(1.0)).sum();
+            (within.size.w - BETWEEN.w * (row.len() - 1) as f64) / widths
+        });
+        let heights: f64 = rows.iter().map(|row| height(items, row)).sum();
+        let high = (within.size.h - BETWEEN.h * n) / heights.max(1.0);
+        let scale = wide.fold(high, f64::min).clamp(0.02, 0.9);
+        if scale > best.0 {
+            best = (scale, rows);
+        }
+    }
+    let (scale, rows) = best;
+    let all: f64 = rows
+        .iter()
+        .map(|r| height(items, r) * scale + BETWEEN.h)
+        .sum();
+    let mut y = within.at.y + ((within.size.h - all) / 2.0).max(0.0);
+    let mut places = HashMap::new();
+    for row in rows {
+        let widths: f64 = row.iter().map(|&i| items[i].1.size.w * scale).sum();
+        let widths = widths + BETWEEN.w * (row.len() - 1) as f64;
+        let mut x = within.at.x + (within.size.w - widths) / 2.0;
+        let high = height(items, &row) * scale;
+        for i in row {
+            let size = items[i].1.size;
+            let size = Size {
+                w: size.w * scale,
+                h: size.h * scale,
+            };
+            let at = Point {
+                x,
+                y: y + (high - size.h) / 2.0,
+            };
+            places.insert(items[i].0.clone(), Area { at, size });
+            x += size.w + BETWEEN.w;
+        }
+        y += high + BETWEEN.h;
+    }
+    places
+}
+
+fn height(items: &[(String, Area)], row: &[usize]) -> f64 {
+    let heights = row.iter().map(|&i| items[i].1.size.h);
+    heights.fold(1.0, f64::max)
+}
+
+impl Daemon {
+    /// The `application` that a window is from
+    pub fn app_of(&self, id: &str) -> Option<&Object> {
+        let window = self.windows.get(id)?;
+        let apps = self.apps.objects_of_type("application").into_iter();
+        let ranked = apps.filter_map(|app| {
+            let rank = apps::rank(&window.app, text(app, "app-id"), &app.id);
+            let is_listed = || text(app, "windows").split(' ').any(|w| w == id);
+            let rank = rank.or_else(|| is_listed().then_some(u8::MAX))?;
+            Some(((rank, app.props.contains_key("hidden"), &app.id), app))
+        });
+        ranked.min_by_key(|(key, _)| *key).map(|(_, app)| app)
+    }
+
+    pub fn icon_of(&self, id: &str) -> Option<String> {
+        let app = self.app_of(id).map(|app| text(app, "icon").to_owned());
+        let app = app.filter(|icon| !icon.is_empty());
+        app.or_else(|| self.windows.get(id)?.icon.clone())
+    }
+
+    /// The part of the screen that the windows get
+    fn overview_area(&self) -> Area {
+        let free = self.free();
+        let top = TOP + self.card().h + NAME + 16.0;
+        Area {
+            at: Point {
+                x: free.at.x + AROUND,
+                y: free.at.y + top,
+            },
+            size: Size {
+                w: (free.size.w - 2.0 * AROUND).max(1.0),
+                h: (free.size.h - top).max(1.0),
+            },
+        }
+    }
+
+    fn card(&self) -> Size {
+        let Size { w, h } = self.screen;
+        Size {
+            w: CARD,
+            h: (CARD * h / w.max(1.0)).round(),
+        }
+    }
+
+    /// Where the spaces are, and then the place for a new one
+    fn cards(&self) -> Vec<Area> {
+        let (free, size) = (self.free(), self.card());
+        let count = self.spaces.list.len() + 1;
+        // There may be more than fit.
+        let step = (CARD + GAP).min((free.size.w - 2.0 * GAP) / count as f64);
+        let all = step * (count - 1) as f64 + size.w;
+        let left = free.at.x + ((free.size.w - all) / 2.0).round();
+        let area = |i: usize| Area {
+            at: Point {
+                x: left + step * i as f64,
+                y: free.at.y + TOP,
+            },
+            size,
+        };
+        (0..count).map(area).collect()
+    }
+
+    pub fn overview_settles(&self) -> Option<Instant> {
+        self.overview.as_ref()?.settles_at
+    }
+
+    pub fn wake_overview(&mut self, now: Instant) {
+        if let Some(overview) = &mut self.overview {
+            overview.settles_at = overview.settles_at.filter(|at| *at > now);
+        }
+    }
+
+    pub fn overview_shift(&self, id: &str) -> Option<Shift> {
+        let overview = self.overview.as_ref()?;
+        let window = &self.windows[id];
+        let Some(place) = overview.places.get(id) else {
+            // Others aren't shown for one app.
+            return Some(Shift {
+                opacity: 0.0,
+                ..Shift::default()
+            });
+        };
+        let mut shift = Shift::between(window.frame(), *place);
+        if let Some(held) = overview.held.as_ref().filter(|h| h.moves && h.window == id) {
+            shift.x += held.at.x - held.from.x;
+            shift.y += held.at.y - held.from.y;
+            shift.is_direct = true;
+        }
+        Some(shift)
+    }
+
+    /// Show all windows, or those of the app that one is from.
+    pub fn open_overview(&mut self, app: Option<String>, seat: &str) -> io::Result<()> {
+        let is_new = self.overview.is_none();
+        let seat = seat.to_owned();
+        self.overview = Some(Overview {
+            seat: seat.clone(),
+            app,
+            ..Overview::default()
+        });
+        self.back_fades = None;
+        if !is_new {
+            return Ok(());
+        }
+        self.restack()?;
+        let class = "absolute left-0 top-0 w-full h-full bg-black/40 backdrop-blur-[14px] \
+                     transition-opacity duration-300";
+        let back = [
+            val("class", class),
+            val("order", BACK),
+            val("opacity", "0"),
+            val("events", "pointerdown,keydown"),
+            flag("focusable"),
+        ];
+        let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
+        let front = [val("class", class), val("order", FRONT)];
+        self.front.clear();
+        // It is there first, so that it can fade in.
+        self.back_fades = Some(Instant::now() + FRAME);
+        Emitter::new(&mut self.out).frame(|em| {
+            em.upsert("view", "overview", &back)?;
+            em.upsert("view", "overview-front", &front)?;
+            em.message("focus", "overview", &[val("seat", seat)])
+        })
+    }
+
+    /// Let someone pick what goes next to a window that fills one half.
+    pub fn fill_other_half(&mut self, mode: Mode, seat: &str) -> io::Result<()> {
+        self.open_overview(None, seat)?;
+        if let Some(overview) = &mut self.overview {
+            overview.fill = Some(mode);
+        }
+        Ok(())
+    }
+
+    /// Everything goes back to where it was. Whoever calls this activates something.
+    pub fn close_overview(&mut self) -> io::Result<()> {
+        if self.overview.take().is_none() {
+            return Ok(());
+        }
+        self.front.clear();
+        self.back_fades = Some(Instant::now() + MOVES);
+        self.restack()?;
+        Emitter::new(&mut self.out).frame(|em| {
+            em.destroy("view", "overview-front")?;
+            em.patch(
+                "view",
+                "overview",
+                &[val("opacity", "0"), val("events", "")],
+            )
+        })
+    }
+
+    /// What is behind the windows has to appear or be gone now.
+    pub fn fade_back(&mut self) -> io::Result<()> {
+        let is_open = self.overview.is_some();
+        Emitter::new(&mut self.out).frame(|em| match is_open {
+            true => em.patch("view", "overview", &[val("opacity", "1")]),
+            false => em.destroy("view", "overview"),
+        })
+    }
+
+    /// Find places for the windows, as they may be others now, and draw what is around them.
+    pub fn update_overview(&mut self) -> io::Result<()> {
+        let Some(overview) = &self.overview else {
+            return Ok(());
+        };
+        let of_app = overview.app.as_ref().map(|w| self.same_app(w));
+        let is_filling = overview.fill.is_some();
+        let shown = self.shown_in(self.spaces.current);
+        let shown = shown.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
+        // The one that fills the other half stays there.
+        let shown =
+            shown.filter(|w| !is_filling || !matches!(self.windows[*w].mode, Mode::Tile(_)));
+        let items: Vec<_> = shown
+            .map(|w| (w.clone(), self.windows[w].frame()))
+            .collect();
+        let places = arrange(&items, self.overview_area());
+        let overview = self.overview.as_mut().expect("checked before");
+        if !(overview.chosen.as_ref()).is_some_and(|c| places.contains_key(c)) {
+            // The one that was used last
+            overview.chosen = items.last().map(|(w, _)| w.clone());
+        }
+        if overview.places != places {
+            overview.settles_at = Some(Instant::now() + MOVES);
+        }
+        overview.places = places;
+        self.draw_front()
+    }
+
+    fn draw_front(&mut self) -> io::Result<()> {
+        let Some(overview) = &self.overview else {
+            return Ok(());
+        };
+        let held = overview.held.as_ref().filter(|h| h.moves);
+        let cards = self.cards();
+        let over = held.and_then(|h| cards.iter().position(|c| c.contains(h.at)));
+        let mut parts = Vec::new();
+        for (space, card) in self.spaces.list.iter().zip(&cards) {
+            let is_current = space.id == self.spaces.current;
+            let is_over = over.is_some_and(|i| cards[i] == *card) && space.full.is_none();
+            let id = format!("space-card-{}", space.id);
+            parts.push(Part::new("view", id, |id, page| {
+                let look = match (is_over, is_current) {
+                    (true, _) => "border-2 border-accent bg-accent/40",
+                    (_, true) => "border-2 border-white/90 bg-white/20",
+                    _ => "border border-white/25 bg-white/10",
+                };
+                let class = format!("absolute rounded-lg overflow-clip pointer-events-auto {look}");
+                let mut props = card.props().to_vec();
+                props.extend([val("class", class), val("events", "pointerdown")]);
+                page.put_with("view", id, &props, |page| self.draw_card(space.id, page));
+            }));
+            let name = self.space_name(space);
+            let id = format!("space-name-{}", space.id);
+            parts.push(Part::new("view", id, |id, page| {
+                let at = Point {
+                    x: card.at.x,
+                    y: card.at.y + card.size.h + 4.0,
+                };
+                label(id, &name, at, card.size.w, is_current, page);
+            }));
+            if self.spaces.desktops() > 1 && space.full.is_none() && held.is_none() {
+                let id = format!("space-remove-{}", space.id);
+                parts.push(Part::new("view", id, |id, page| {
+                    let at = Point {
+                        x: card.at.x - 8.0,
+                        y: card.at.y - 8.0,
+                    };
+                    let size = Size { w: 20.0, h: 20.0 };
+                    let class = "absolute flex-row items-center justify-center rounded-full \
+                                 bg-raised hover:bg-control-hover shadow-md pointer-events-auto";
+                    let mut props = Area { at, size }.props().to_vec();
+                    props.extend([val("class", class), val("events", "pointerdown,click")]);
+                    page.put_with("view", id, &props, |page| {
+                        page.text(&format!("{id}-x"), "×", "text-sm text-fg");
+                    });
+                }));
+            }
+        }
+        if let Some(card) = cards.last() {
+            let is_over = over == Some(cards.len() - 1);
+            parts.push(Part::new("view", "space-new", |id, page| {
+                let look = match is_over {
+                    true => "border-2 border-accent bg-accent/40",
+                    false => "border border-dashed border-white/40 bg-white/5 hover:bg-white/15",
+                };
+                let class = format!(
+                    "absolute flex-row items-center justify-center rounded-lg pointer-events-auto {look}"
+                );
+                let mut props = card.props().to_vec();
+                props.extend([val("class", class), val("events", "click")]);
+                page.put_with("view", id, &props, |page| {
+                    page.text("space-new-plus", "+", "text-2xl text-white/80");
+                });
+            }));
+        }
+        if held.is_none() && overview.settles_at.is_none() {
+            if let Some(place) = overview
+                .chosen
+                .as_ref()
+                .and_then(|c| overview.places.get(c))
+            {
+                parts.push(Part::new("view", "overview-ring", |id, page| {
+                    let around = Area {
+                        at: Point {
+                            x: place.at.x - 5.0,
+                            y: place.at.y - 5.0,
+                        },
+                        size: Size {
+                            w: place.size.w + 10.0,
+                            h: place.size.h + 10.0,
+                        },
+                    };
+                    let class = "absolute rounded-xl border-[3px] border-accent \
+                                 pointer-events-none";
+                    let mut props = around.props().to_vec();
+                    props.push(val("class", class));
+                    page.put("view", id, &props);
+                }));
+            }
+            // In the order of the windows, so that nothing changes without a reason
+            for w in self
+                .stack
+                .iter()
+                .filter(|w| overview.places.contains_key(*w))
+            {
+                let (place, window) = (overview.places[w], &self.windows[w]);
+                let id = format!("{}-label", window.prefix);
+                let icon = self.icon_of(w);
+                parts.push(Part::new("view", id, |id, page| {
+                    title(id, window, icon, place, page);
+                }));
+            }
+        }
+        let mut page = Page::new(());
+        self.front.update("overview-front", parts, &mut page);
+        match page.commands.is_empty() {
+            true => Ok(()),
+            false => Emitter::new(&mut self.out).frame(|em| em.raw(&page.commands)),
+        }
+    }
+
+    /// The windows in a space, much smaller
+    fn draw_card(&self, space: u64, page: &mut Page) {
+        let scale = CARD / self.screen.w.max(1.0);
+        for w in self.shown_in(space) {
+            let window = &self.windows[w];
+            let frame = window.frame();
+            let area = Area {
+                at: Point {
+                    x: frame.at.x * scale,
+                    y: frame.at.y * scale,
+                },
+                size: Size {
+                    w: frame.size.w * scale,
+                    h: frame.size.h * scale,
+                },
+            };
+            let id = format!("{}-mini", window.prefix);
+            let class = "absolute flex-row items-center justify-center rounded-[3px] bg-surface \
+                         border border-line pointer-events-none";
+            let mut props = area.props().to_vec();
+            props.push(val("class", class));
+            page.put_with("view", &id, &props, |page| {
+                if let Some(icon) = self.icon_of(w) {
+                    let side = area.size.w.min(area.size.h).min(26.0) * 0.8;
+                    let class = format!("w-[{side:.0}px] h-[{side:.0}px]");
+                    let props = [val("class", class), val("background-image", icon)];
+                    page.put("view", &format!("{id}-icon"), &props);
+                }
+            });
+        }
+    }
+
+    /// Use a window, and close the overview.
+    fn pick(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        let fill = self.overview.as_ref().and_then(|o| o.fill);
+        self.activate(id, seat)?;
+        match fill {
+            Some(mode) => self.set_mode(id, mode),
+            None => Ok(()),
+        }
+    }
+
+    fn cancel_overview(&mut self, seat: &str) -> io::Result<()> {
+        self.close_overview()?;
+        self.activate_next(seat)
+    }
+
+    /// Something happens in the overview. `None` if it is for something else.
+    pub fn overview_event(
+        &mut self,
+        kind: &EventKind,
+        part: &str,
+        props: &[Prop],
+    ) -> io::Result<Option<bool>> {
+        let Some(overview) = &mut self.overview else {
+            return Ok(None);
+        };
+        let seat = prop(props, "seat").unwrap_or(&overview.seat).to_owned();
+        let at = point(props);
+        let is_primary = prop(props, "button") == Some("0");
+        let number = |part: &str| part.rsplit('-').next().and_then(|n| n.parse::<u64>().ok());
+        match (kind, part) {
+            (EventKind::PointerDown, "overview") => self.cancel_overview(&seat)?,
+            (EventKind::KeyDown, "overview") => {
+                let key = prop(props, "key").unwrap_or_default().to_owned();
+                return self.overview_key(&key, &seat).map(Some);
+            }
+            (EventKind::PointerDown, card) if card.starts_with("space-card-") => {
+                if let Some(space) = number(card) {
+                    if self.spaces.current == space {
+                        self.cancel_overview(&seat)?;
+                    } else {
+                        // One sees what is in it first.
+                        self.spaces.current = space;
+                        overview_focus(self, &seat)?;
+                    }
+                }
+            }
+            (EventKind::PointerDown, close) if close.starts_with("space-remove-") => {}
+            (EventKind::Click, close) if close.starts_with("space-remove-") => {
+                if let Some(space) = number(close) {
+                    let app = overview.app.take();
+                    self.remove_desktop(space, "")?;
+                    self.open_overview(app, &seat)?;
+                }
+            }
+            (EventKind::Click, "space-new") => {
+                self.add_desktop();
+            }
+            _ => {
+                let Some((prefix, "root")) = self.split(part) else {
+                    // Nothing in a window does anything now.
+                    return Ok(self.split(part).map(|_| true));
+                };
+                let Some(id) = self.prefixes.get(prefix).cloned() else {
+                    return Ok(None);
+                };
+                return self
+                    .overview_window(kind, id, at, is_primary, &seat, props)
+                    .map(Some);
+            }
+        }
+        Ok(Some(true))
+    }
+
+    fn overview_window(
+        &mut self,
+        kind: &EventKind,
+        id: String,
+        at: Point,
+        is_primary: bool,
+        seat: &str,
+        props: &[Prop],
+    ) -> io::Result<bool> {
+        let cards = self.cards();
+        let Some(overview) = &mut self.overview else {
+            return Ok(false);
+        };
+        match kind {
+            EventKind::PointerDown if is_primary => {
+                let root = format!("{}-root", self.windows[&id].prefix);
+                overview.held = Some(Held {
+                    window: id,
+                    from: at,
+                    at,
+                    moves: false,
+                });
+                Emitter::new(&mut self.out)
+                    .frame(|em| em.message("capture", &root, &[] as &[Prop]))?;
+            }
+            EventKind::PointerEnter if overview.held.is_none() => overview.chosen = Some(id),
+            EventKind::PointerMove => {
+                if let Some(held) = &mut overview.held {
+                    held.at = at;
+                    let (x, y) = (at.x - held.from.x, at.y - held.from.y);
+                    held.moves |= x.abs().max(y.abs()) >= CLICK;
+                }
+            }
+            EventKind::PointerUp | EventKind::LostPointerCapture => {
+                let Some(held) = overview.held.take() else {
+                    return Ok(true);
+                };
+                if *kind == EventKind::LostPointerCapture {
+                    return Ok(true);
+                }
+                if !held.moves {
+                    self.pick(&held.window, seat)?;
+                } else if let Some(i) = cards.iter().position(|c| c.contains(at)) {
+                    let space = match self.spaces.list.get(i) {
+                        Some(space) => space.id,
+                        None => self.add_desktop(),
+                    };
+                    self.move_to_space(&held.window, space)?;
+                }
+            }
+            EventKind::KeyDown => {
+                let key = prop(props, "key").unwrap_or_default().to_owned();
+                // Shortcuts still work.
+                return match has(props, "mod-meta") || has(props, "mod-ctrl") {
+                    true => Ok(true),
+                    false => self.overview_key(&key, seat),
+                };
+            }
+            _ => {}
+        }
+        Ok(true)
+    }
+
+    fn overview_key(&mut self, key: &str, seat: &str) -> io::Result<bool> {
+        let Some(overview) = &mut self.overview else {
+            return Ok(false);
+        };
+        let chosen = overview.chosen.clone();
+        match key {
+            "Escape" => self.cancel_overview(seat)?,
+            "Enter" | " " => match chosen {
+                Some(window) => self.pick(&window, seat)?,
+                None => self.cancel_overview(seat)?,
+            },
+            _ if key.starts_with("Arrow") => {
+                let from = chosen.as_ref().and_then(|c| overview.places.get(c));
+                let Some(from) = from.map(|a| a.center()) else {
+                    return Ok(true);
+                };
+                // The closest one in that direction, rather straight ahead than at the side
+                let ahead = |to: Point| {
+                    let (x, y) = (to.x - from.x, to.y - from.y);
+                    let (far, side) = match key {
+                        "ArrowLeft" => (-x, y),
+                        "ArrowRight" => (x, y),
+                        "ArrowUp" => (-y, x),
+                        _ => (y, x),
+                    };
+                    (far > 1.0).then_some(far + 2.0 * side.abs())
+                };
+                let others = overview.places.iter();
+                let others = others.filter_map(|(w, a)| Some((ahead(a.center())?, w)));
+                if let Some((_, next)) = others.min_by(|a, b| a.0.total_cmp(&b.0)) {
+                    overview.chosen = Some(next.clone());
+                }
+            }
+            _ => {}
+        }
+        Ok(true)
+    }
+}
+
+/// The keys still go to the overview, in another space.
+fn overview_focus(daemon: &mut Daemon, seat: &str) -> io::Result<()> {
+    let seat = [val("seat", seat)];
+    Emitter::new(&mut daemon.out).frame(|em| em.message("focus", "overview", &seat))
+}
+
+fn label(id: &str, name: &str, at: Point, width: f64, is_strong: bool, page: &mut Page) {
+    let look = if is_strong {
+        "text-white"
+    } else {
+        "text-white/70"
+    };
+    let class = "absolute flex-row justify-center overflow-hidden pointer-events-none";
+    let props = [
+        val("class", class),
+        val("left", format!("{:.1}", at.x)),
+        val("top", format!("{:.1}", at.y)),
+        val("width", format!("{width:.1}")),
+    ];
+    page.put_with("view", id, &props, |page| {
+        let class = format!("text-xs whitespace-nowrap {look}");
+        page.text(&format!("{id}-t"), name, &class);
+    });
+}
+
+/// The title of a window, below it
+fn title(id: &str, window: &Window, icon: Option<String>, place: Area, page: &mut Page) {
+    let class = "absolute flex-row justify-center pointer-events-none";
+    let props = [
+        val("class", class),
+        val("left", format!("{:.1}", place.at.x)),
+        val("top", format!("{:.1}", place.at.y + place.size.h + 10.0)),
+        val("width", format!("{:.1}", place.size.w)),
+    ];
+    page.put_with("view", id, &props, |page| {
+        let class = "flex-row items-center gap-1.5 h-6 px-2.5 max-w-full overflow-hidden \
+                     rounded-full bg-raised/90";
+        page.view(&format!("{id}-pill"), class, |page| {
+            if let Some(icon) = icon {
+                let props = [
+                    val("class", "w-4 h-4 shrink-0"),
+                    val("background-image", icon),
+                ];
+                page.put("view", &format!("{id}-icon"), &props);
+            }
+            page.text(
+                &format!("{id}-t"),
+                &window.title,
+                "text-xs text-fg whitespace-nowrap",
+            );
+        });
+    });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn windows_do_not_overlap() {
+        let area = |x: f64, y: f64, w: f64, h: f64| Area {
+            at: Point { x, y },
+            size: Size { w, h },
+        };
+        let within = area(40.0, 160.0, 1200.0, 480.0);
+        for count in 1..12 {
+            let items: Vec<_> = (0..count)
+                .map(|i| {
+                    let i = f64::from(i);
+                    let size = (300.0 + 70.0 * i, 200.0 + 40.0 * (i % 4.0));
+                    (format!("w{i}"), area(30.0 * i, 20.0 * i, size.0, size.1))
+                })
+                .collect();
+            let places: Vec<Area> = arrange(&items, within).into_values().collect();
+            assert_eq!(places.len(), items.len());
+            for (i, a) in places.iter().enumerate() {
+                assert!(a.at.x >= 39.0 && a.at.x + a.size.w <= 1241.0, "{a:?}");
+                assert!(a.at.y >= 159.0 && a.at.y + a.size.h <= 641.0, "{a:?}");
+                for b in &places[..i] {
+                    let is_apart = a.at.x + a.size.w <= b.at.x
+                        || b.at.x + b.size.w <= a.at.x
+                        || a.at.y + a.size.h <= b.at.y
+                        || b.at.y + b.size.h <= a.at.y;
+                    assert!(is_apart, "{a:?} {b:?}");
+                }
+            }
+        }
+    }
+}

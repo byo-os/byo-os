@@ -4,13 +4,18 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod controls;
+mod overview;
 mod proxy;
+mod spaces;
+mod switcher;
 mod tiles;
+mod views;
 mod window;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
-use std::time::Instant;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::parser::parse;
@@ -19,12 +24,19 @@ use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::keys::KeyStyle;
 
+use byo::tree::ObjectTree;
+use byo_kit::page::Parts;
+
 use controls::{Look, MENU, Side, Use};
+use overview::Overview;
+use spaces::Spaces;
+use switcher::Switcher;
 use tiles::{Snap, Tile, by_key, towards};
 use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
-const MESSAGES: [&str; 11] = [
+const MESSAGES: [&str; 12] = [
+    "to-space",
     "tile",
     "move",
     "resize",
@@ -46,6 +58,10 @@ const CLICK: f64 = 4.0;
 
 /// How far up a finger has to move to put a window that fills the screen away
 const SWIPE: f64 = 80.0;
+
+/// How long it has to stay there to do something else, and how far it may move meanwhile
+const HOLD: Duration = Duration::from_millis(350);
+const STILL: f64 = 6.0;
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {
@@ -80,6 +96,10 @@ struct Drag {
     is_pending: bool,
     /// It was grabbed at the bar at the bottom.
     by_handle: bool,
+    /// When a finger that has swiped up counts as staying where it is
+    holds_at: Option<Instant>,
+    /// Where it has been since
+    still: Option<Point>,
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
@@ -124,6 +144,15 @@ struct Daemon {
     quits: u64,
     proxies: proxy::Proxies,
     snap: Snap,
+    spaces: Spaces,
+    overview: Option<Overview>,
+    /// What is in front of the windows then
+    front: Parts,
+    /// When what is behind them appears, or is gone
+    back_fades: Option<Instant>,
+    switcher: Option<Switcher>,
+    /// `application` objects
+    apps: ObjectTree,
 }
 
 impl Handler for Daemon {
@@ -133,7 +162,15 @@ impl Handler for Daemon {
             .and_then(|p| parse(p).map_err(|e| e.to_string()));
         match commands {
             Ok(commands) => {
-                for command in commands {
+                let is_app = |c: &&Command| match c {
+                    Command::Upsert { kind, .. }
+                    | Command::Patch { kind, .. }
+                    | Command::Destroy { kind, .. } => kind == "application",
+                    _ => false,
+                };
+                let apps: Vec<_> = commands.iter().filter(is_app).cloned().collect();
+                self.apps.apply(&apps, str::to_owned, |_, _| ());
+                for command in commands.into_iter().filter(|c| !is_app(&c)) {
                     if let Err(e) = self.command(command) {
                         tracing::warn!("can't write: {e}");
                     }
@@ -141,13 +178,20 @@ impl Handler for Daemon {
             }
             Err(e) => tracing::warn!("can't parse: {e}"),
         }
-        if let Err(e) = self.tell() {
+        if let Err(e) = self.finish(Instant::now()) {
             tracing::warn!("can't write: {e}");
         }
     }
 }
 
 impl Daemon {
+    /// What follows from everything that has changed
+    fn finish(&mut self, now: Instant) -> io::Result<()> {
+        self.update_overview()?;
+        self.move_views(now)?;
+        self.tell()
+    }
+
     fn new(out: impl Write + 'static) -> Self {
         Self {
             out: Box::new(out),
@@ -170,11 +214,21 @@ impl Daemon {
             quits: 0,
             proxies: proxy::Proxies::default(),
             snap: Snap::default(),
+            spaces: Spaces::default(),
+            overview: None,
+            front: Parts::default(),
+            back_fades: None,
+            switcher: None,
+            apps: ObjectTree::new(),
         }
     }
 
     fn command(&mut self, command: Command) -> io::Result<()> {
         match command {
+            Command::Upsert { kind, id, props } if kind == "state" && id == "spaces" => {
+                self.spaces.restore(&props);
+                Ok(())
+            }
             Command::Upsert { kind, props, .. } if kind == "state" => {
                 if let Some(id) = prop(&props, "for") {
                     self.saved.insert(id.to_owned(), props);
@@ -195,7 +249,7 @@ impl Daemon {
                 if let Some(style) = prop(&props, "style") {
                     self.keys = KeyStyle::from_name(Some(style));
                 }
-                Ok(())
+                self.write_shortcuts()
             }
             Command::Upsert { kind, id, props } if kind == "reserve" => {
                 let sides = ["left", "top", "right", "bottom"];
@@ -248,6 +302,7 @@ impl Daemon {
                         self.set(setting, value)?;
                         true
                     }
+                    _ if self.shortcut(kind.as_str(), &id, &props)? => true,
                     _ => self.event(&kind, &id, &props)?,
                 };
                 let handled = if handled { "true" } else { "false" };
@@ -267,6 +322,7 @@ impl Daemon {
                 }
                 match self.windows.contains_key(&id) {
                     true => self.message(kind.as_str(), &id, &props),
+                    false if kind.as_str() == "activate" => self.activate_space(&id, &props),
                     false => Ok(()),
                 }
             }
@@ -293,6 +349,7 @@ impl Daemon {
                 told.insert(id.clone(), info);
             }
         }
+        self.tell_spaces(&mut em)?;
         match commands.is_empty() {
             true => Ok(()),
             false => Emitter::new(&mut self.out).frame(|em| em.raw(&commands)),
@@ -320,6 +377,17 @@ impl Daemon {
                 Some(tile) => self.set_mode(id, Mode::Tile(tile)),
                 None => Ok(()),
             },
+            "to-space" => {
+                let to = prop(props, "to").unwrap_or_default();
+                if let Some(space) = self.space_named(to) {
+                    self.move_to_space(id, space)?;
+                    // Whoever has moved it goes on with it.
+                    if self.windows[id].active {
+                        self.activate(id, seat)?;
+                    }
+                }
+                Ok(())
+            }
             "minimize" => self.minimize(id, seat),
             "activate" => self.activate(id, seat),
             "close" => self.emit("close", id, &[]),
@@ -415,6 +483,24 @@ impl Daemon {
         let (screen, free) = (self.screen, self.free());
         let window = self.windows.get_mut(id).expect("just added");
         window.keep_in_tile(screen, free);
+        if is_new {
+            let is_full = window.mode == Mode::Fullscreen;
+            if !was_restored
+                || !self
+                    .spaces
+                    .list
+                    .iter()
+                    .any(|s| s.id == self.windows[id].space)
+            {
+                let space = self.space_for(id);
+                let window = self.windows.get_mut(id).expect("just added");
+                (window.space, window.home) = (space, self.spaces.desktop_near(space));
+            }
+            if is_full {
+                self.enter_full(id);
+            }
+        }
+        let window = &self.windows[id];
         let is_placed = window.is_placed;
         Emitter::new(&mut self.out).frame(|em| em.expanded_with(seq, |em| window.expand(em)))?;
         if bar_changed {
@@ -514,6 +600,7 @@ impl Daemon {
 
     fn destroy(&mut self, id: &str) -> io::Result<()> {
         self.saved.remove(id);
+        self.leave_full(id);
         let Some(window) = self.windows.remove(id) else {
             return Ok(());
         };
@@ -526,11 +613,12 @@ impl Daemon {
         self.restack()?;
         if window.active {
             let parent = window.parent.filter(|p| self.windows.contains_key(p));
-            let mut others = self.stack.iter().rev();
-            let next = parent.or_else(|| others.find(|w| !self.windows[*w].minimized).cloned());
-            if let Some(next) = next {
-                return self.activate(&next, &window.seat);
-            }
+            return match parent {
+                Some(parent) if self.overview.is_none() => self.activate(&parent, &window.seat),
+                // One can go on choosing.
+                _ if self.overview.is_some() => Ok(()),
+                _ => self.activate_next(&window.seat),
+            };
         }
         Ok(())
     }
@@ -575,6 +663,11 @@ impl Daemon {
         }
         let id = self.waits_for(id);
         let id = id.as_str();
+        self.close_overview()?;
+        let space = self.windows[id].space;
+        if self.spaces.current != space {
+            self.spaces.current = space;
+        }
         self.used_by(id, seat);
         self.raise(id)?;
         if !shown.is_empty() {
@@ -644,13 +737,12 @@ impl Daemon {
 
     /// Give all windows the `order` that they have in the stack.
     fn restack(&mut self) -> io::Result<()> {
-        let mut is_above_panels = false;
+        let covers: Vec<bool> = self.stack.iter().map(|w| self.covers_panels(w)).collect();
         for (i, id) in self.stack.clone().iter().enumerate() {
             let window = self.windows.get_mut(id).expect("it is there");
             // There is space for what isn't a window, below and in between.
             let mut order = 1000 + 10 * i as i64;
-            is_above_panels |= window.mode == Mode::Fullscreen && !window.minimized;
-            if is_above_panels {
+            if covers[i] {
                 order += ABOVE_PANELS;
             }
             if window.order != order {
@@ -675,7 +767,14 @@ impl Daemon {
         if mode == Mode::Fullscreen {
             window.mode_before = window.mode;
         }
+        let was_full = window.mode == Mode::Fullscreen;
         window.mode = mode;
+        match (was_full, mode) {
+            (false, Mode::Fullscreen) => self.enter_full(id),
+            (true, _) => self.leave_full(id),
+            _ => {}
+        }
+        let window = self.windows.get_mut(id).expect("it is there");
         let mut size = window.arrange(screen, free);
         // The app may not have drawn the last one that it was asked for.
         window.wanted = None;
@@ -724,11 +823,15 @@ impl Daemon {
             self.save(w)?;
             self.configure(w, None)?;
         }
-        let mut others = self.stack.iter().rev();
-        match others.find(|w| !self.windows[*w].minimized).cloned() {
-            Some(next) if had_active => self.activate(&next, seat),
-            _ => Ok(()),
+        if !had_active {
+            return Ok(());
         }
+        let current = self.spaces.current;
+        if self.shown_in(current).next().is_none() {
+            // There is nothing in the space of a window that had the screen for itself.
+            self.spaces.current = self.spaces.desktop_near(current);
+        }
+        self.activate_next(seat)
     }
 
     /// Let a window follow the pointer of a seat until its button is released.
@@ -765,6 +868,8 @@ impl Daemon {
             pointer: pending.unwrap_or_default(),
             is_pending: pending.is_some(),
             by_handle: false,
+            holds_at: None,
+            still: None,
         };
         self.drags.insert(seat.to_owned(), drag);
         let root = format!("{}-root", window.prefix);
@@ -798,9 +903,16 @@ impl Daemon {
             Emitter::new(&mut self.out).frame(|em| em.message("capture", &root, &[] as &[Prop]))?;
         }
         if drag.by_handle && window.mode != Mode::Floating {
-            // Like an app on a phone, it goes up with the finger.
-            window.at.y = drag.at.y + dy.min(0.0).round();
-            return self.write_position(&id);
+            // Like an app on a phone, it goes up with the finger. See `views.rs`.
+            let still = drag.still.get_or_insert(to);
+            if (to.x - still.x).hypot(to.y - still.y) > STILL || drag.holds_at.is_none() {
+                *still = to;
+                drag.holds_at = (-dy >= SWIPE).then(|| Instant::now() + HOLD);
+            }
+            if self.snap.is_for(seat) && !self.show_split(&id, seat, to)? {
+                self.end_snap(seat)?;
+            }
+            return Ok(());
         }
         if let Some(edges) = drag.edges {
             if window.mode != Mode::Floating {
@@ -831,6 +943,7 @@ impl Daemon {
             };
             window.mode = Mode::Floating;
             window.at = drag.at;
+            self.leave_full(&id);
             self.restack()?;
             self.configure(&id, (size.w > 0.0).then_some(size))?;
         }
@@ -875,8 +988,13 @@ impl Daemon {
             return self.write_position(&id);
         }
         if drag.by_handle && window.mode != Mode::Floating {
-            window.at = drag.at;
             let up = drag.from.map_or(0.0, |from| from.y - drag.pointer.y);
+            if let Some(mode) = self.end_snap(seat)? {
+                self.set_mode(&id, mode)?;
+                let is_left = mode == Mode::Tile(Tile::LEFT);
+                let other = if is_left { Tile::RIGHT } else { Tile::LEFT };
+                return self.fill_other_half(Mode::Tile(other), seat);
+            }
             return match up >= SWIPE {
                 true => self.minimize(&id, seat),
                 false => self.write_position(&id),
@@ -1072,6 +1190,9 @@ impl Daemon {
         if let Some(handled) = self.drag_event(kind, part, props) {
             return handled;
         }
+        if let Some(handled) = self.overview_event(kind, part, props)? {
+            return Ok(handled);
+        }
         let Some((prefix, part)) = part.split_once("-").and_then(|_| self.split(part)) else {
             return Ok(false);
         };
@@ -1142,8 +1263,7 @@ impl Daemon {
             }
             (_, "content") => Ok(false),
             (EventKind::PointerDown, "root") if is_primary && flag(props, "mod-meta") => {
-                // Any part of it will do.
-                self.raise(&id)?;
+                // Any part of it will do, and it stays behind others.
                 self.grab(&id, seat, None, None)?;
                 Ok(true)
             }
@@ -1269,22 +1389,8 @@ impl Daemon {
                 _ => {}
             }
         }
-        let is_mac = self.keys == KeyStyle::Mac;
         let for_arrows = meta || (ctrl && alt);
         match key {
-            "Tab" if alt || (is_mac && meta) => {
-                // A window and its dialogs count as one.
-                let group = self.group(id);
-                let mut others = self.stack.iter().filter(|w| !self.is_in(w, &group));
-                let next = match flag(props, "mod-shift") {
-                    // The one that has been at the back for the longest.
-                    true => others.next().cloned(),
-                    false => others.next_back().cloned(),
-                };
-                if let Some(next) = next {
-                    self.activate(&next, seat)?;
-                }
-            }
             "F4" if alt => self.emit("close", id, &[])?,
             _ if for_arrows && key.starts_with("Arrow") => {
                 let mode = self.windows.get(id).map(|w| w.mode).unwrap_or_default();
@@ -1332,10 +1438,9 @@ impl Daemon {
             }
         }
         // Until there was a screen, nobody could have the focus.
-        let mut windows = self.stack.iter().rev();
-        match windows.find(|w| !self.windows[*w].minimized).cloned() {
-            Some(top) if is_first => self.activate(&top, ""),
-            _ => Ok(()),
+        match is_first {
+            true => self.activate_next(""),
+            false => Ok(()),
         }
     }
 }
@@ -1352,6 +1457,7 @@ fn main() {
             em.observe("reserve")?;
             em.observe("key-bindings")?;
             em.observe("opener")?;
+            em.observe("application")?;
             byo_write!(em,
                 +setting buttons domain=windows key=buttons default=left
                 +setting handle domain=windows key=handle default=auto
@@ -1359,21 +1465,44 @@ fn main() {
             // Only there to know how large the screen is.
             byo_write!(em,
                 +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"
-                    order="-1000" events="resize"
+                    order="-1000" events="resize" focusable
             )
         })
         .expect("can't write to stdout");
 
-    let mut scanner = Scanner::new();
-    let mut buffer = [0u8; 8192];
-    loop {
-        match io::stdin().lock().read(&mut buffer) {
-            Ok(0) => break,
-            Ok(n) => scanner.feed(&buffer[..n], &mut daemon),
-            Err(e) => {
-                tracing::warn!("can't read stdin: {e}");
-                break;
+    if let Err(e) = daemon.write_shortcuts() {
+        tracing::warn!("can't write: {e}");
+    }
+    let (sender, inputs) = mpsc::channel();
+    std::thread::spawn(move || {
+        let mut buffer = [0u8; 8192];
+        loop {
+            match io::stdin().lock().read(&mut buffer) {
+                Ok(0) => break,
+                Ok(n) if sender.send(buffer[..n].to_vec()).is_err() => break,
+                Ok(_) => {}
+                Err(e) => {
+                    tracing::warn!("can't read stdin: {e}");
+                    break;
+                }
             }
+        }
+    });
+    let mut scanner = Scanner::new();
+    loop {
+        let now = Instant::now();
+        let wait = match daemon.next_wake() {
+            Some(at) => at.saturating_duration_since(now),
+            None => Duration::from_secs(3600),
+        };
+        match inputs.recv_timeout(wait) {
+            Ok(input) => scanner.feed(&input, &mut daemon),
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
+        }
+        // Also if there is always something to read
+        if let Err(e) = daemon.wake(Instant::now()) {
+            tracing::warn!("can't write: {e}");
         }
     }
 }

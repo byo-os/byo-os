@@ -9,6 +9,7 @@ use byo::protocol::Prop;
 
 use crate::controls::{Look, Use};
 use crate::tiles::Tile;
+use crate::views::Shift;
 use crate::{flag, number, prop};
 
 /// Height of the title bar.
@@ -206,6 +207,18 @@ pub struct Window {
     pub order: i64,
     /// While it is dragged.
     pub is_grabbed: bool,
+    /// The space that it is in, and the desktop that it goes back to from the full screen
+    pub space: u64,
+    pub home: u64,
+    /// Where it is drawn
+    pub shift: Shift,
+    /// It has been minimized long enough to be hidden, or when that is so
+    pub is_gone: bool,
+    pub gone_at: Option<Instant>,
+    /// When it starts to come from the dock
+    pub comes_at: Option<Instant>,
+    /// All windows are shown, and this one can be chosen.
+    pub in_overview: bool,
 }
 
 /// `app:main` → `app_-main`, which no other ID can become.
@@ -252,6 +265,13 @@ impl Window {
             seat: String::new(),
             order: 0,
             is_grabbed: false,
+            space: 1,
+            home: 1,
+            shift: Shift::default(),
+            is_gone: false,
+            gone_at: None,
+            comes_at: None,
+            in_overview: false,
         }
     }
 
@@ -274,6 +294,9 @@ impl Window {
         window.mode = Mode::parse(prop(saved, "mode").unwrap_or_default());
         window.mode_before = Mode::parse(prop(saved, "mode-before").unwrap_or_default());
         window.minimized = flag(saved, "minimized");
+        window.is_gone = window.minimized;
+        window.home = value("space").max(1.0) as u64;
+        window.space = window.home;
         window.order = value("order") as i64;
         window.is_placed = !flag(saved, "unplaced");
         window.is_restored = window.is_placed;
@@ -295,6 +318,7 @@ impl Window {
             ("floating-width", size.w),
             ("floating-height", size.h),
             ("order", self.order as f64),
+            ("space", self.home as f64),
         ] {
             props.push(Prop::val(name, format!("{value}")));
         }
@@ -399,6 +423,7 @@ impl Window {
         props.extend(self.is_unlisted.then(|| Prop::flag("unlisted")));
         props.extend(self.icon.iter().map(|i| Prop::val("icon", i.clone())));
         props.push(Prop::val("order", self.order.to_string()));
+        props.push(Prop::val("space", self.space.to_string()));
         let flags = [("active", self.active), ("minimized", self.minimized)];
         props.extend(flags.iter().filter(|f| f.1).map(|f| Prop::flag(f.0)));
         props
@@ -482,7 +507,10 @@ impl Window {
 
     /// Events are only asked for while they matter, as there are many of them.
     fn events(&self) -> &'static str {
-        match self.is_grabbed {
+        match self.is_grabbed || self.in_overview {
+            _ if self.in_overview => {
+                "pointerdown capture, keydown capture, pointermove capture, pointerup capture, pointerenter, lostpointercapture"
+            }
             true => {
                 "pointerdown capture, keydown capture, pointermove, pointerup, lostpointercapture"
             }
@@ -491,7 +519,7 @@ impl Window {
     }
 
     fn frame_class(&self) -> String {
-        let shown = if self.minimized { "hidden" } else { "" };
+        let shown = if self.is_gone { "hidden" } else { "" };
         format!("absolute {shown} {}", self.corners())
     }
 
@@ -573,6 +601,7 @@ impl Window {
         byo_write!(em,
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
+        em.patch("view", &root, &self.shift.props())?;
         em.patch("view", &root, &self.edges())?;
         em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
         if self.bar() > 0.0 {
@@ -623,6 +652,7 @@ impl Window {
             length("width", self.size.w),
             length("height", self.size.h + bar),
         ];
+        root.extend(self.shift.props());
         root.extend(self.edges());
         let mut content = vec![
             Prop::val("class", "absolute left-0 @window"),
