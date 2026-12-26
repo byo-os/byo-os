@@ -249,7 +249,7 @@ impl Glyph {
 }
 
 /// What the codes of scripts mean, and a text with most of their letters
-const SCRIPTS: [(&str, &str, &str); 32] = [
+pub const SCRIPTS: [(&str, &str, &str); 32] = [
     (
         "Latn",
         "Latin",
@@ -322,26 +322,4 @@ pub fn scripts_of(families: &[Family]) -> Vec<(&'static str, usize)> {
     let count = |code: &str| families.iter().filter(|f| f.is_in(code, 0)).count();
     let all = SCRIPTS.iter().map(|s| (s.0, count(&format!("in {}", s.0))));
     all.filter(|(_, count)| *count > 0).collect()
-}
-
-/// A text for a font that has nothing to say itself
-pub fn sample(details: &Details) -> &str {
-    if !details.sample.is_empty() {
-        return &details.sample;
-    }
-    // Most have Latin letters as well, but those for one other script are made for that.
-    let codes = details.scripts.iter().map(String::as_str);
-    let own: Vec<_> = codes
-        .filter(|c| !["Latn", "Grek", "Cyrl"].contains(c))
-        .collect();
-    let is_eastern = |c: &&&str| ["Jpan", "Kore", "Hans", "Hant"].contains(*c);
-    let code = match (own.iter().find(is_eastern), own.as_slice()) {
-        (Some(code), _) | (None, [code]) => *code,
-        _ => "Latn",
-    };
-    match details.category.as_str() {
-        "emoji" => "😀 🐈 🌻 🍎 🚲 ⚽ 💡 ❤️",
-        "symbols" => "← ↑ → ↓ ★ ☀ ☂ ✓ ✗ ♥",
-        _ => SCRIPTS.iter().find(|s| s.0 == code).map_or("", |s| s.2),
-    }
 }

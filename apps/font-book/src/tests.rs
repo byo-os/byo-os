@@ -29,7 +29,9 @@ impl Test {
         has(&out, "+app-window w title=\"Font Book\"");
         let out = t.send("+font-library fonts:all version=1");
         has(&out, "?fonts 1 fonts:all limit=10000");
-        t.send(&format!(".fonts 1 count=3 total=3 text=\"{FAMILIES}\""));
+        let out = t.send(&format!(".fonts 1 count=3 total=3 text=\"{FAMILIES}\""));
+        // Something is shown from the start.
+        has(&out, "?font 2 fonts:all family=\"Fira Code\"");
         t
     }
 
@@ -44,9 +46,9 @@ impl Test {
     fn choose(&mut self) -> String {
         self.send("!range 0 list first=0 last=20");
         let out = self.send("!select 0 list selected=1 current=1");
-        has(&out, "?font 2 fonts:all family=Inter");
+        has(&out, "?font 3 fonts:all family=Inter");
         self.send(&format!(
-            ".font 2 family=Inter category=sans-serif scripts=\"Latn Cyrl\" from=byo \
+            ".font 3 family=Inter category=sans-serif scripts=\"Latn Cyrl\" from=byo \
              file=\"/f/Inter.ttf\" glyphs=2900 installed designer=\"Someone\" \
              axes=\"{AXES}\" text=\"{STYLES}\""
         ))
@@ -72,10 +74,25 @@ fn lists_of_fonts() {
         "@list-view list count=1",
     );
     has(&t.send("!select 2 kinds selected=1"), "content=Lato");
-    let out = t.send("!select 3 scripts selected=1");
+    let out = t.send("!select 3 kinds selected=11");
     has(&out, "content=\"Fira Code\"");
     assert_eq!(t.0.kind, "in Grek");
-    t.send("!select 4 kinds selected=0");
+    // The heading above them is only on the way.
+    t.send("!select 4 kinds selected=10");
+    has(
+        &t.send("!select 5 kinds selected=9"),
+        ".select kinds selected=8",
+    );
+    assert_eq!(t.0.kind, "symbols");
+    t.send("!select 6 kinds selected=9");
+    assert_eq!(t.0.kind, "in Latn");
+    t.send("!select 7 kinds selected=2");
+    has(
+        &t.send("!select 8 kinds selected=9"),
+        ".select kinds selected=2",
+    );
+    assert_eq!(t.0.kind, "recent");
+    t.send("!select 9 kinds selected=0");
     has(
         &t.send("!input 0 find value=inte"),
         "@list-view list count=1",
@@ -86,39 +103,104 @@ fn lists_of_fonts() {
 #[test]
 fn samples_and_axes() {
     let mut t = Test::new();
-    let out = t.choose();
+    let first = t.choose();
+    let out = &first;
     // The regular style is shown from its file, whatever else has this name.
-    has(&out, "+font font");
-    has(&out, "path=\"/f/Inter.ttf\" index=0");
-    has(&out, "font-family=\"$font(font");
-    has(&out, "The quick brown fox");
+    has(out, "+font font");
+    has(out, "path=\"/f/Inter.ttf\" index=0");
+    has(out, "font-family=\"$font(font");
+    has(out, "The quick brown fox");
     has(
-        &out,
+        out,
         "+slider axis-0 label=\"Optical size\" min=14 max=32 step=0.1 value=14",
     );
-    has(&out, "font-variation-settings=\"wght 400\"");
+    has(out, "font-variation-settings=\"wght 400\"");
     assert!(!out.contains("Grade"), "{out}");
 
     let out = t.send("!input 1 axis-1 value=350");
     has(&out, "font-weight=350 font-variation-settings=\"wght 350\"");
     let out = t.send("!input 2 axis-0 value=20");
     has(&out, "font-variation-settings=\"opsz 20, wght 350\"");
-    has(&t.send("!input 3 sample value=Hamburg"), "content=Hamburg");
-    has(&t.send("!input 4 size value=100"), "font-size=100");
-    // Another style comes from another file.
-    let out = t.send("!change 0 style value=2");
-    has(&out, "path=\"/f/Inter-Italic.ttf\"");
-    has(&out, "-font font");
+    // Each style comes from its file.
+    has(&first, "path=\"/f/Inter-Italic.ttf\"");
+    // A line of the specimen chooses its style.
+    has(&first, "content=\"Thin · 100\"");
+    t.send("!pointerdown 0 pick-2 button=0");
+    assert_eq!(t.0.style, 2);
 
-    let out = t.send("!keydown 0 body key=2 mod-ctrl");
-    has(&out, "+list-view styles count=3");
-    has(
-        &t.send("!range 1 styles first=0 last=2"),
-        "content=\"Thin · 100\"",
-    );
+    has(&first, "content=Aa");
+    has(&first, "ABCDEFGHIJKLM NOPQRSTUVWXYZ");
+    has(&first, "абвгдеёжзийклмноп");
+    has(&first, "content=0123456789");
     has(&t.send("!press 0 do-show"), "?open ");
     // It isn't one of the user.
     has(&t.send("!press 1 do-remove"), "!ack press 1 handled=false");
+}
+
+#[test]
+fn pangrams() {
+    let mut t = Test::new();
+    t.choose();
+    let out = t.send("!keydown 0 body key=4 mod-ctrl");
+    has(&out, "?glyphs ");
+    has(
+        &out,
+        "content=\"The quick brown fox jumps over the lazy dog\"",
+    );
+    has(&out, "Russian");
+    assert!(!out.contains("Greek"), "it has no such letters: {out}");
+    has(&t.send("!input 0 size value=100"), "font-size=100");
+    has(&t.send("!press 0 do-next"), "Sphinx of black quartz");
+    // Now it is known which letters there are.
+    let letters: String = ('a'..='z')
+        .chain('A'..='Z')
+        .map(|c| format!("\\n{:04X}\\tX", u32::from(c)))
+        .collect();
+    let seq = t.0.next;
+    let out = t.send(&format!(
+        ".glyphs {seq} count=52 text=\"code\\tname{letters}\""
+    ));
+    assert!(!out.contains("Russian"), "{out}");
+    has(&out, "Dutch");
+    assert!(!out.contains("Polish"), "{out}");
+    has(&t.send("!change 0 reading value=own"), "+text-field own ");
+    has(&t.send("!input 1 own value=Hamburg"), "content=Hamburg");
+    has(&t.send("!press 1 do-next"), "The quick brown fox");
+}
+
+#[test]
+fn a_grid_of_fonts() {
+    let mut t = Test::new();
+    let out = t.send("!press 0 do-grid");
+    has(&out, "-list-view list");
+    has(&out, "+grid-view grid");
+    has(&out, ".set set-view value=grid");
+    let out = t.send("!range 0 grid first=0 last=20");
+    has(&out, "content=Aa");
+    has(&out, "content=\"18 styles\"");
+    has(&t.send("!press 1 do-larger"), ".set set-size value=80");
+    let out = t.send("!change 0 shows value=pangram");
+    has(&out, ".set set-grid value=pangram");
+    has(&out, "The quick brown fox");
+    t.send("!change 1 shows value=own");
+    has(
+        &t.send("!input 0 own-list value=Hamburg"),
+        "content=Hamburg",
+    );
+
+    // One click shows it next to the grid, two instead of it.
+    t.send("!select 0 grid selected=1 current=1");
+    assert!(t.0.has_list());
+    has(&t.send("!open 0 grid index=1"), "@view left class=hidden");
+    assert_eq!(t.0.family(), Some("Inter"));
+    t.send("!press 2 do-back");
+    assert!(t.0.has_list());
+    // The list has a sample of its own.
+    has(&t.send("!keydown 0 body key=1 mod-ctrl"), "-grid-view grid");
+    assert_eq!(t.0.shows, ["name", "own"]);
+    t.send("!change 2 set-view value=grid !change 3 set-size value=32");
+    assert!(t.0.is_grid);
+    assert_eq!(t.0.card, 0);
 }
 
 #[test]
@@ -126,11 +208,11 @@ fn characters() {
     let mut t = Test::new();
     t.choose();
     let out = t.send("!change 0 tab value=characters");
-    has(&out, "?glyphs 4 fonts:all family=Inter");
+    has(&out, "?glyphs 6 fonts:all family=Inter");
     let glyphs = "code\\tname\\n0041\\tLATIN CAPITAL LETTER A\\n00E9\\tLATIN SMALL LETTER E WITH ACUTE\\n\
          2192\\tRIGHTWARDS ARROW";
     t.send("!range 0 glyphs first=0 last=50");
-    let out = t.send(&format!(".glyphs 4 count=3 text=\"{glyphs}\""));
+    let out = t.send(&format!(".glyphs 6 count=3 text=\"{glyphs}\""));
     has(&out, "+grid-view glyphs count=3");
     has(&out, "content=é");
     let out = t.send("!select 1 glyphs selected=1 current=1");
@@ -157,10 +239,10 @@ fn characters() {
 fn files_are_shown_and_installed() {
     let mut t = Test::new();
     let out = t.send("!open 0 main paths=\"/d/New.ttf\n/d/Other.otf\"");
-    has(&out, "?font 2 fonts:all path=\"/d/New.ttf\"");
+    has(&out, "?font 3 fonts:all path=\"/d/New.ttf\"");
     let styles = "family\\tname\\tweight\\tpath\\tindex\\nNew\\tRegular\\t400\\t/d/New.ttf\\t0";
     let out = t.send(&format!(
-        ".font 2 family=New category=serif scripts=Latn file=\"/d/New.ttf\" glyphs=9 text=\"{styles}\""
+        ".font 3 family=New category=serif scripts=Latn file=\"/d/New.ttf\" glyphs=9 text=\"{styles}\""
     ));
     has(&out, "label=\"Install all 2\"");
     has(&t.send("!change 0 file value=1"), "path=\"/d/Other.otf\"");
@@ -185,7 +267,7 @@ fn removing_asks_first() {
     t.send("!select 0 list selected=2 current=2");
     let styles = "family\\tname\\tweight\\tpath\\tindex\\nLato\\tRegular\\t400\\t/u/Lato.ttf\\t0";
     let out = t.send(&format!(
-        ".font 2 family=Lato category=sans-serif scripts=Latn from=user disabled installed \
+        ".font 3 family=Lato category=sans-serif scripts=Latn from=user disabled installed \
          file=\"/u/Lato.ttf\" glyphs=9 text=\"{styles}\""
     ));
     has(&out, "label=Enable");
@@ -206,11 +288,22 @@ fn removing_asks_first() {
 }
 
 #[test]
+fn narrow_windows_begin_with_the_list() {
+    let (out, take) = test_out();
+    let mut t = Test(Book::new(out), Box::new(take), true);
+    t.send("!resize 0 body width=400 +font-library fonts:all version=1");
+    let out = t.send(&format!(".fonts 1 count=3 total=3 text=\"{FAMILIES}\""));
+    assert!(!out.contains("?font "), "{out}");
+    assert_eq!(t.0.chosen, None);
+}
+
+#[test]
 fn narrow_windows_have_one_thing_at_a_time() {
     let mut t = Test::new();
     let out = t.send("!resize 1 body width=400");
-    has(&out, "@view right class=hidden");
+    has(&out, "@view left class=hidden");
     has(&out, "+select kind");
+    has(&t.send("!press 1 do-back"), "@view right class=hidden");
     let out = t.choose();
     has(&out, "+text name");
     has(&t.send("!press 0 do-back"), "@view right class=hidden");

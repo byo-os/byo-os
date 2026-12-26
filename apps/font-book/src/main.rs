@@ -5,8 +5,9 @@
 
 mod draw;
 mod fonts;
+mod texts;
 
-use std::collections::HashMap;
+use std::collections::{HashMap, HashSet};
 use std::io;
 use std::path::Path;
 use std::sync::mpsc;
@@ -18,14 +19,27 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, number};
 use fonts::{Details, Family, Glyph, Style, table_of};
+use texts::Reading;
 
 const APP: &str = "org.byo.FontBook";
 
 /// What is copied
 const TEXT: [&str; 2] = ["text/plain;charset=utf-8", "text/plain"];
 
-const SIZE: f64 = 64.0;
+const SIZE: f64 = 36.0;
 const SIZES: (f64, f64) = (8.0, 200.0);
+
+/// Sizes of the letters in the grid, and which one there is at first
+const CARDS: [u32; 6] = [32, 44, 60, 80, 104, 136];
+const USUAL_CARD: usize = 2;
+
+/// What is remembered for the next time: the object, the key and what it is at first
+const SETTINGS: [(&str, &str, &str); 4] = [
+    ("set-view", "view", "list"),
+    ("set-list", "list-sample", "name"),
+    ("set-grid", "grid-sample", "letters"),
+    ("set-size", "grid-size", "60"),
+];
 
 /// How many files of a family are open at once, to show all of its styles
 const MAX_FILES: usize = 40;
@@ -59,10 +73,19 @@ struct Book {
     /// Which list of the sidebar: a category, `in Cyrl` and so on
     kind: String,
     text: String,
-    /// Those in the list, as indexes
+    /// Those in the list or the grid, as indexes
     shown: Vec<usize>,
+    is_grid: bool,
+    /// Whether one font has taken the place of the grid
+    is_full: bool,
+    /// The place in `CARDS`
+    card: usize,
+    /// What the list and the grid show of each font, one of `draw::SHOWS`
+    shows: [String; 2],
 
     chosen: Option<Chosen>,
+    /// Whether there has been one since the start
+    has_chosen: bool,
     /// Files that were opened
     files: Vec<String>,
     /// How often another font was chosen
@@ -76,13 +99,16 @@ struct Book {
     axes_shown: Vec<f64>,
     size: f64,
     size_shown: f64,
-    /// `sample`, `styles`, `characters` or `about`
+    /// `specimen`, `pangrams`, `characters` or `about`
     tab: String,
-    /// What someone has typed to see it, and what the field had when it was made
-    sample: String,
-    sample_shown: String,
+    reading: Reading,
+    /// What someone has typed to see it, and what the fields were told, above the list and in
+    /// the pangrams
+    own: String,
+    own_shown: [String; 2],
 
     glyphs: Option<Vec<Glyph>>,
+    chars: HashSet<char>,
     glyph_text: String,
     /// Those in the grid, as indexes, and which of them is chosen
     glyphs_shown: Vec<usize>,
@@ -99,8 +125,8 @@ struct Book {
 
     bar: Parts,
     kinds: Parts,
-    scripts: Parts,
     top: Parts,
+    middle: Parts,
     items: Parts,
     head: Parts,
     stage: Parts,
@@ -118,6 +144,14 @@ impl Book {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
             em.observe_many(&["font-library", "opener"])?;
+            for (id, key, default) in SETTINGS {
+                let props = [
+                    val("domain", "font-book"),
+                    val("key", key),
+                    val("default", default),
+                ];
+                em.upsert("setting", id, &props)?;
+            }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let book = Self {
@@ -130,7 +164,12 @@ impl Book {
             kind: "all".to_owned(),
             text: String::new(),
             shown: Vec::new(),
+            is_grid: false,
+            is_full: false,
+            card: USUAL_CARD,
+            shows: ["name".to_owned(), "letters".to_owned()],
             chosen: None,
+            has_chosen: false,
             files: Vec::new(),
             turn: 0,
             details: None,
@@ -141,10 +180,12 @@ impl Book {
             axes_shown: Vec::new(),
             size: SIZE,
             size_shown: SIZE,
-            tab: "sample".to_owned(),
-            sample: String::new(),
-            sample_shown: String::new(),
+            tab: "specimen".to_owned(),
+            reading: Reading::Best,
+            own: String::new(),
+            own_shown: Default::default(),
             glyphs: None,
+            chars: HashSet::new(),
             glyph_text: String::new(),
             glyphs_shown: Vec::new(),
             glyph: None,
@@ -156,8 +197,8 @@ impl Book {
             fonts: HashMap::new(),
             bar: Parts::default(),
             kinds: Parts::default(),
-            scripts: Parts::default(),
             top: Parts::default(),
+            middle: Parts::default(),
             items: Parts::default(),
             head: Parts::default(),
             stage: Parts::default(),
@@ -211,9 +252,10 @@ impl Book {
         self.load_glyphs();
     }
 
-    /// The characters are only needed when someone looks at them, and can be many.
+    /// The characters are only needed when someone looks at them, and can be many. They also say
+    /// which pangrams there are.
     fn load_glyphs(&mut self) {
-        if self.tab == "characters"
+        if matches!(self.tab.as_str(), "characters" | "pangrams")
             && self.glyphs.is_none()
             && let Some(which) = self.which()
         {
@@ -222,6 +264,8 @@ impl Book {
     }
 
     fn choose(&mut self, chosen: Option<Chosen>) {
+        self.has_chosen |= chosen.is_some();
+        self.is_full &= chosen.is_some();
         if self.chosen != chosen {
             self.chosen = chosen;
             self.turn += 1;
@@ -231,10 +275,23 @@ impl Book {
             self.glyphs = None;
             self.glyph = None;
             self.glyphs_shown.clear();
-            self.sample_shown.clone_from(&self.sample);
+            self.chars.clear();
+            self.own_shown = [self.own.clone(), self.own.clone()];
         }
         self.load_details();
         self.draw();
+    }
+
+    /// Show the first font once there is one, so that the window doesn't begin half empty.
+    fn choose_first(&mut self) {
+        // How much space there is isn't known at once, and a narrow window has only the list.
+        if self.has_chosen || self.width <= 0.0 || self.is_narrow() {
+            return;
+        }
+        let first = self.shown.first().and_then(|i| self.families.get(*i));
+        if let Some(first) = first.map(|f| Chosen::Family(f.name.clone())) {
+            self.choose(Some(first));
+        }
     }
 
     fn family(&self) -> Option<&str> {
@@ -250,6 +307,19 @@ impl Book {
 
     fn is_narrow(&self) -> bool {
         self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    /// Whether what is about one font is only a column next to the grid
+    fn is_beside_grid(&self) -> bool {
+        self.is_grid && !self.is_full && !self.is_narrow()
+    }
+
+    /// Whether the list or the grid can be seen
+    fn has_list(&self) -> bool {
+        match self.is_narrow() {
+            true => self.chosen.is_none(),
+            false => !(self.is_grid && self.is_full),
+        }
     }
 
     fn has_side(&self) -> bool {
@@ -325,7 +395,7 @@ impl Book {
     fn needed(&self) -> Vec<(String, String)> {
         let key = |s: &Style| (s.path.clone(), s.index.clone());
         let mut needed: Vec<_> = self.current_style().map(key).into_iter().collect();
-        if self.tab == "styles" {
+        if matches!(self.tab.as_str(), "specimen" | "pangrams") {
             for style in self.details.iter().flat_map(|d| &d.styles) {
                 let key = key(style);
                 if needed.len() < MAX_FILES && !needed.contains(&key) {
@@ -343,12 +413,57 @@ impl Book {
     fn set_tab(&mut self, tab: &str) {
         if self.tab != tab {
             tab.clone_into(&mut self.tab);
-            self.sample_shown.clone_from(&self.sample);
+            self.own_shown = [self.own.clone(), self.own.clone()];
             self.size_shown = self.size;
             self.axes_shown.clone_from(&self.axes);
             self.glyph_text.clear();
             self.filter_glyphs();
             self.load_glyphs();
+        }
+    }
+
+    fn save(&self, setting: &str, value: &str) {
+        self.page(|page| page.message("set", setting, &[val("value", value)]));
+    }
+
+    /// Show the list or the grid.
+    fn set_grid(&mut self, is_grid: bool) {
+        self.is_full = false;
+        self.is_grid = is_grid;
+        self.draw();
+    }
+
+    fn set_card(&mut self, card: usize) {
+        self.card = card.min(CARDS.len() - 1);
+        self.draw();
+    }
+
+    /// A setting has changed, or is known now.
+    fn set(&mut self, setting: &str, value: &str) {
+        match setting {
+            "set-view" if self.is_grid != (value == "grid") => self.set_grid(value == "grid"),
+            "set-size" => {
+                let card = CARDS.iter().position(|c| c.to_string() == value);
+                self.set_card(card.unwrap_or(USUAL_CARD));
+            }
+            "set-list" | "set-grid" if draw::SHOWS.iter().any(|s| s.0 == value) => {
+                value.clone_into(&mut self.shows[usize::from(setting == "set-grid")]);
+                self.draw();
+            }
+            _ => {}
+        }
+    }
+
+    /// Give the whole window to a font of the grid.
+    fn open_card(&mut self, index: usize) {
+        let family = self.shown.get(index).and_then(|i| self.families.get(*i));
+        let Some(name) = family.map(|f| f.name.clone()) else {
+            return;
+        };
+        self.is_full = true;
+        match self.family() == Some(&name) {
+            true => self.draw(),
+            false => self.choose(Some(Chosen::Family(name))),
         }
     }
 
@@ -435,17 +550,33 @@ impl Book {
             "copy" => return self.copy(seat),
             "find" => {
                 let place = match self.tab.as_str() {
-                    "characters" if self.is_narrow() && self.chosen.is_some() => "find-glyph",
+                    "characters" if !self.has_list() => "find-glyph",
                     _ => "find",
                 };
-                if place == "find" && self.is_narrow() {
-                    self.choose(None);
+                if place == "find" && !self.has_list() {
+                    self.back();
                 }
                 self.page(|page| page.focus(place, seat));
             }
-            "sample" | "styles" | "characters" | "about" => {
+            "list" | "grid" => {
+                self.set_grid(name == "grid");
+                self.save("set-view", name);
+            }
+            "specimen" | "pangrams" | "characters" | "about" => {
                 self.set_tab(name);
                 self.draw();
+            }
+            "next" => {
+                self.reading = draw::next_reading(self);
+                self.draw();
+            }
+            "larger" | "smaller" | "normal" if self.is_grid && self.has_list() => {
+                self.set_card(match name {
+                    "larger" => self.card + 1,
+                    "smaller" => self.card - 1,
+                    _ => USUAL_CARD,
+                });
+                self.save("set-size", &CARDS[self.card].to_string());
             }
             "larger" | "smaller" | "normal" => {
                 self.resize(match name {
@@ -460,11 +591,22 @@ impl Book {
                 let props = [val("seat", seat)];
                 self.page(|page| page.message("customize", "bar-top", &props));
             }
-            "back" => self.choose(None),
+            "back" => self.back(),
             "close" => self.is_open = false,
             _ => return false,
         }
         true
+    }
+
+    /// From one font to the list or the grid
+    fn back(&mut self) {
+        match self.is_narrow() {
+            true => self.choose(None),
+            false => {
+                self.is_full = false;
+                self.draw();
+            }
+        }
     }
 
     fn answer(&mut self, asked: Asked, props: &[Prop]) {
@@ -488,12 +630,15 @@ impl Book {
                 if let Ok(table) = table_of(props) {
                     self.families = Family::read_all(&table);
                     self.filter();
+                    self.choose_first();
                 }
             }
             (Asked::Details(_), None) => self.set_details(props),
             (Asked::Glyphs(_), None) => match table_of(props) {
                 Ok(table) => {
-                    self.glyphs = Some(Glyph::read_all(&table));
+                    let glyphs = Glyph::read_all(&table);
+                    self.chars = glyphs.iter().map(|g| g.text).collect();
+                    self.glyphs = Some(glyphs);
                     self.filter_glyphs();
                 }
                 Err(error) => self.error = Some(error),
@@ -542,6 +687,7 @@ impl Book {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let paths = get(props, "paths").unwrap_or_default();
+        let list = if self.is_grid { "grid" } else { "list" };
         match (id, kind) {
             ("main", "open") => {
                 self.open_files(paths);
@@ -555,7 +701,7 @@ impl Book {
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
             }
-            ("w", "activate") => self.page(|page| page.focus("list", seat)),
+            ("w", "activate") => self.page(|page| page.focus(list, seat)),
             ("sure", "close") => self.end_question(),
             ("sure-body", "keydown") => match get(props, "key") {
                 Some("Escape") => self.end_question(),
@@ -566,6 +712,7 @@ impl Book {
             ("body", "resize") => {
                 self.width = number(props, "width").unwrap_or(0.0);
                 self.draw();
+                self.choose_first();
             }
             ("ask", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", "ask"));
@@ -583,12 +730,18 @@ impl Book {
                 return self.select(id, at);
             }
             ("glyphs", "open") => return self.copy(seat),
-            ("styles", "open") => return self.act("sample", seat),
-            ("list" | "kinds" | "scripts", "open") => {}
+            ("grid", "open") => self.open_card(number(props, "index").unwrap_or(0.0) as usize),
+            ("list" | "kinds", "open") => {}
+            (_, "change") if id.starts_with("set-") => self.set(id, value),
             (_, "input" | "change") => return self.typed(id, value),
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu", name)), "press" | "activate") => {
                     return self.act(name, seat);
+                }
+                // A style in the specimen
+                (Some(("pick", i)), "pointerdown") if number(props, "button") != Some(2.0) => {
+                    self.choose_style(i.parse().unwrap_or(0));
+                    self.draw();
                 }
                 _ => return false,
             },
@@ -599,25 +752,12 @@ impl Book {
     /// Something in a list was chosen, or nothing any more.
     fn select(&mut self, list: &str, at: Option<usize>) -> bool {
         match list {
-            "list" => {
+            "list" | "grid" => {
                 let family = at.and_then(|i| self.families.get(*self.shown.get(i)?));
                 let family = family.map(|f| Chosen::Family(f.name.clone()));
                 self.choose(family);
             }
-            "kinds" | "scripts" => {
-                let kinds: Vec<String> = match list {
-                    "kinds" => draw::KINDS.iter().map(|k| k.0.to_owned()).collect(),
-                    _ => draw::script_kinds(self),
-                };
-                if let Some(kind) = at.and_then(|i| kinds.get(i)) {
-                    self.set_kind(kind);
-                }
-                self.draw();
-            }
-            "styles" => {
-                self.choose_style(at.unwrap_or(0));
-                self.draw();
-            }
+            "kinds" => self.go(at),
             "glyphs" => {
                 self.glyph = at;
                 self.draw();
@@ -625,6 +765,30 @@ impl Book {
             _ => return false,
         }
         true
+    }
+
+    /// A row of the sidebar was chosen.
+    fn go(&mut self, row: Option<usize>) {
+        let rows = draw::side_kinds(self);
+        let now = rows.iter().position(|r| r.as_ref() == Some(&self.kind));
+        let row = match (row, now) {
+            // A heading is only on the way for the keys.
+            (Some(row), Some(now)) if rows.get(row) == Some(&None) => match now {
+                now if now + 1 == row => row + 1,
+                now if now == row + 1 => row - 1,
+                now => now,
+            },
+            (row, now) => row.or(now).unwrap_or(0),
+        };
+        if let Some(Some(kind)) = rows.get(row) {
+            self.set_kind(kind);
+            // Its fonts are in the grid.
+            self.is_full = false;
+        }
+        self.draw();
+        // The list may have selected the heading.
+        let selected = [val("selected", row.to_string())];
+        self.page(|page| page.message("select", "kinds", &selected));
     }
 
     fn set_kind(&mut self, kind: &str) {
@@ -649,7 +813,23 @@ impl Book {
                 }
             }
             "style" => self.choose_style(value.parse().unwrap_or(0)),
-            "sample" => value.clone_into(&mut self.sample),
+            "shows" => {
+                value.clone_into(&mut self.shows[usize::from(self.is_grid)]);
+                let setting = if self.is_grid { "set-grid" } else { "set-list" };
+                self.save(setting, value);
+            }
+            "reading" => {
+                self.reading = match value {
+                    "own" => Reading::Own,
+                    "usual" => Reading::Usual,
+                    _ => value.parse().map_or(Reading::Best, Reading::Pangram),
+                }
+            }
+            "own" | "own-list" => {
+                value.clone_into(&mut self.own);
+                // The other field has the same text. The one that someone types in knows it.
+                value.clone_into(&mut self.own_shown[usize::from(id == "own-list")]);
+            }
             "find-glyph" => {
                 value.clone_into(&mut self.glyph_text);
                 self.filter_glyphs();
@@ -677,9 +857,9 @@ impl Book {
         if let Some((name, ..)) = found {
             return self.act(name, seat);
         }
-        let is_in_list = get(props, "target") == Some("list");
+        let is_in_list = matches!(get(props, "target"), Some("list" | "grid"));
         match get(props, "key").unwrap_or_default() {
-            "Escape" if self.is_narrow() && self.chosen.is_some() => self.choose(None),
+            "Escape" if !self.has_list() => self.back(),
             "Delete" if is_in_list => return self.act("remove", seat),
             _ => return false,
         }
