@@ -48,7 +48,20 @@ impl Select {
 
     fn root_props(&self) -> Vec<Prop> {
         let get = |name| self.props.get(name).map_or("", String::as_str);
-        let back = match (self.is_disabled(), self.is_open || self.hover) {
+        let is_active = self.is_open || self.hover;
+        if get("variant") == "bubble" {
+            let look = match (self.is_disabled(), is_active) {
+                (true, _) => "border border-line/60",
+                (_, true) => "bg-control-hover/60 bubble mirror-160 film-60",
+                _ => "bg-control/50 bubble mirror-160 film-60",
+            };
+            return self.with_class(format!(
+                "flex-row items-center gap-group h-8 pl-3.5 pr-3 shrink-0 rounded-full \
+                 transition-colors duration-150 {look} {}",
+                get("class")
+            ));
+        }
+        let back = match (self.is_disabled(), is_active) {
             (true, _) => "bg-control/40",
             (_, true) => "bg-control-hover",
             _ => "bg-control",
@@ -58,6 +71,10 @@ impl Select {
              {back} {}",
             get("class")
         );
+        self.with_class(class)
+    }
+
+    fn with_class(&self, class: String) -> Vec<Prop> {
         let events = "pointerdown, pointerenter, pointerleave, keydown";
         let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
         if !self.is_disabled() {

@@ -13,8 +13,6 @@ pub enum Kind {
     Operator,
     /// Functions, with smaller text
     Function,
-    /// Those of the memory, without a background
-    Quiet,
 }
 
 /// A name, as [`Calculator::press`] knows it, and what is on the key
@@ -36,17 +34,8 @@ const fn function(name: &'static str, label: &'static str) -> Key {
     (name, label, Kind::Function)
 }
 
-const fn quiet(name: &'static str, label: &'static str) -> Key {
-    (name, label, Kind::Quiet)
-}
-
+/// There is no space for the memory here, but it is in the menu.
 const REGULAR: &[&[Key]] = &[
-    &[
-        quiet("memory-clear", "MC"),
-        quiet("memory-recall", "MR"),
-        quiet("memory-add", "M+"),
-        quiet("memory-subtract", "M−"),
-    ],
     &[
         large("clear", "AC"),
         large("backspace", "⌫"),
@@ -78,10 +67,10 @@ const SCIENTIFIC: &[&[Key]] = &[
     &[
         function("open", "("),
         function("close", ")"),
-        quiet("memory-clear", "MC"),
-        quiet("memory-add", "M+"),
-        quiet("memory-subtract", "M−"),
-        quiet("memory-recall", "MR"),
+        function("memory-clear", "MC"),
+        function("memory-add", "M+"),
+        function("memory-subtract", "M−"),
+        function("memory-recall", "MR"),
         large("clear", "AC"),
         large("backspace", "⌫"),
         large("percent", "%"),
@@ -151,10 +140,10 @@ const PROGRAMMER: &[&[Key]] = &[
         function("nand", "NAND"),
         function("nor", "NOR"),
         function("not", "NOT"),
-        quiet("memory-clear", "MC"),
-        quiet("memory-recall", "MR"),
-        quiet("memory-add", "M+"),
-        quiet("memory-subtract", "M−"),
+        function("memory-clear", "MC"),
+        function("memory-recall", "MR"),
+        function("memory-add", "M+"),
+        function("memory-subtract", "M−"),
     ],
     &[
         function("shift-left", "<<"),

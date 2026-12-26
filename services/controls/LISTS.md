@@ -21,7 +21,7 @@ the items that can be seen, or soon will be.
 | `selection` | both | `none`, `single` (default) or `multiple` |
 | `selected` | both | what is selected, see below. Counts only when it changes |
 | `draggable` | both | `!dragstart` tells the app if someone drags an item |
-| `class`, `width`, `height`, `autofocus` | both | as on views |
+| `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-1.5` around its items, unless the class has another |
 
 A `list-item` has its place as `index`, from 0, and a `class` for what is in it. With the flag
 `editing`, it doesn't look selected, such as while someone gives it another name. Its size and

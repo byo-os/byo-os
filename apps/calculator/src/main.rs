@@ -344,6 +344,9 @@ impl App {
                 self.set_signed(!word.is_signed);
             }
             "signed" => {}
+            "memory-clear" | "memory-recall" | "memory-add" | "memory-subtract" => {
+                return self.calculator.press(name);
+            }
             _ => return false,
         }
         true

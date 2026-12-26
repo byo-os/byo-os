@@ -300,6 +300,48 @@ pub fn depth(tokens: &[Token]) -> usize {
     })
 }
 
+/// The last parenthesis that isn't closed yet
+fn innermost(tokens: &[Token]) -> Option<usize> {
+    let mut closed = 0;
+    (0..tokens.len()).rev().find(|at| match &tokens[*at] {
+        Token::Close => {
+            closed += 1;
+            false
+        }
+        token if token.opens() && closed == 0 => true,
+        token => {
+            closed -= usize::from(token.opens());
+            false
+        }
+    })
+}
+
+/// Add something. `bare` has the places of functions without a parenthesis, which are only for the next
+/// factor: `sin 30 + 1` is `sin(30) + 1`, but `sin 2^3` and `sin 2π` are for all of it.
+pub fn push(tokens: &mut Vec<Token>, bare: &mut Vec<usize>, token: Token) {
+    let is_factor = match &token {
+        Token::Operator(Operator::Power | Operator::Root) => true,
+        Token::Factorial | Token::Percent => true,
+        Token::Constant(_) => matches!(tokens.last(), Some(Token::Number(_))),
+        _ => false,
+    };
+    if !is_factor {
+        close_bare(tokens, bare);
+    }
+    tokens.push(token);
+}
+
+/// End the functions without a parenthesis, if they have got their factor.
+pub fn close_bare(tokens: &mut Vec<Token>, bare: &mut Vec<usize>) {
+    while tokens.last().is_some_and(Token::ends_operand)
+        && !bare.is_empty()
+        && bare.last().copied() == innermost(tokens)
+    {
+        tokens.push(Token::Close);
+        bare.pop();
+    }
+}
+
 /// Where the last operand begins, if there is one: `sin(30)²` is one, and so is a number.
 pub fn last_operand(tokens: &[Token]) -> Option<usize> {
     let mut at = tokens.len();

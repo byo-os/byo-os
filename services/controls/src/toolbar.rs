@@ -175,6 +175,13 @@ fn part(state: &ControlState, name: &str) -> String {
     format!("{}-{name}", state.id_prefix)
 }
 
+/// The color of one that stands out, unless it can't be used
+fn tone(button: &ControlState) -> Option<&str> {
+    let is_alone = !button.props.contains_key(GROUP_SIZE);
+    let tone = button.props.get("tone").map(String::as_str);
+    tone.filter(|_| is_alone && !button.disabled)
+}
+
 pub fn root_class(button: &ControlState) -> String {
     let props = &button.props;
     let is_alone = !props.contains_key(GROUP_SIZE);
@@ -185,12 +192,25 @@ pub fn root_class(button: &ControlState) -> String {
         _ => "px-3",
     };
     let look = if is_alone { look(button.disabled) } else { "" };
-    let back = match is_alone && !button.disabled {
-        true => "bg-control/50",
+    let back = match (is_alone && !button.disabled, tone(button)) {
+        (true, Some("accent")) => "bg-accent mirror-60 film-20",
+        (true, Some("danger")) => "bg-danger mirror-60 film-20",
+        (true, _) => "bg-control/50",
+        (false, _) => "",
+    };
+    let (height, width) = match (props.get("size").map(String::as_str), is_alone) {
+        (Some("sm"), true) => ("h-7", if width == "w-8" { "w-7" } else { "px-2.5" }),
+        (Some("lg"), true) => ("h-10", if width == "w-8" { "w-10" } else { "px-4" }),
+        (Some("xl"), true) => ("h-12", if width == "w-8" { "w-12" } else { "px-5" }),
+        _ => ("h-8", width),
+    };
+    // What the app says about its place and size counts more. Toolbars decide that themselves.
+    let class = match is_alone && !props.contains_key(IN_BAR) {
+        true => props.get("class").map_or("", String::as_str),
         false => "",
     };
     format!(
-        "relative flex-row h-8 shrink-0 items-center justify-center rounded-full {width} {back} {look} {}",
+        "relative flex-row {height} shrink-0 items-center justify-center rounded-full {width} {look} {back} {class} {}",
         hidden(button)
     )
 }
@@ -199,11 +219,14 @@ pub fn root_class(button: &ControlState) -> String {
 fn back_class(button: &ControlState) -> String {
     let is_alone = !button.props.contains_key(GROUP_SIZE);
     let place = if is_alone { "inset-0" } else { "inset-1" };
-    let color = match (button.pressed(), button.hover()) {
+    let is_pressed = button.pressed() || is_set(&button.props, "pressed");
+    let color = match (is_pressed, button.hover()) {
         _ if button.disabled => "bg-control-hover/0 bubble-0",
         _ if is_set(&button.props, "selected") => {
             "bg-accent/25 multicolor:bg-control-hover/60 multicolor:light:bg-raised/80 bubble film-60"
         }
+        (true, _) if tone(button).is_some() => "bg-black/25 bubble-0",
+        (_, true) if tone(button).is_some() => "bg-white/15 bubble-0",
         (true, _) => "bg-control-hover/80 bubble-0",
         (_, true) => "bg-control-hover/40 bubble-0",
         _ => "bg-control-hover/0 bubble-0",
@@ -251,7 +274,20 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
             return em.upsert("icon", &part(button, "icon"), &icon);
         }
         let label = props.get("label").cloned().unwrap_or_default();
-        let look = format!("relative text-sm font-medium text-fg whitespace-nowrap {faint}");
+        let size = match props.get("size").map(String::as_str) {
+            Some("sm") => "text-xs",
+            Some("lg") => "text-base",
+            Some("xl") => "text-xl",
+            _ => "text-sm",
+        };
+        let color = match tone(button) {
+            Some("accent") => "text-on-accent",
+            Some("danger") => "text-on-danger",
+            _ => "text-fg",
+        };
+        let look = format!(
+            "relative {size} font-medium {color} whitespace-nowrap pointer-events-none {faint}"
+        );
         let label = [Prop::val("content", label), class(look)];
         em.upsert("text", &part(button, "label"), &label)
     })

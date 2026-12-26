@@ -1,7 +1,9 @@
 //! Numbers and calculations as text, and back.
 
 use crate::decimal::Decimal;
-use crate::expression::{Constant, Function, LONGEST, Literal, Operator, Token, is_between};
+use crate::expression::{
+    Constant, Function, LONGEST, Literal, Operator, Token, close_bare, is_between, push,
+};
 use crate::functions::Angle;
 use crate::word::{Base, Word};
 
@@ -245,7 +247,7 @@ impl Look {
             look: self,
             rest: text,
             tokens: Vec::new(),
-            waiting: 0,
+            bare: Vec::new(),
         };
         while !lexer.rest.is_empty() {
             lexer.step()?;
@@ -253,7 +255,8 @@ impl Look {
                 return None;
             }
         }
-        let is_complete = !lexer.tokens.is_empty() && lexer.waiting == 0;
+        close_bare(&mut lexer.tokens, &mut lexer.bare);
+        let is_complete = !lexer.tokens.is_empty() && lexer.bare.is_empty();
         is_complete.then_some(lexer.tokens)
     }
 }
@@ -317,8 +320,8 @@ struct Lexer<'a> {
     look: &'a Look,
     rest: &'a str,
     tokens: Vec<Token>,
-    /// Functions without parentheses, as in `sin 30`, which are for the next number
-    waiting: usize,
+    /// Where functions without parentheses are, as in `sin 30`
+    bare: Vec<usize>,
 }
 
 impl Lexer<'_> {
@@ -367,11 +370,7 @@ impl Lexer<'_> {
             ')' => (Token::Close, 1),
             _ => return None,
         };
-        let is_sign = !after_operand && token == Token::Operator(Operator::Subtract);
-        if self.waiting > 0 && !is_sign {
-            return None;
-        }
-        self.tokens.push(token);
+        self.push(token);
         self.skip(count)
     }
 
@@ -388,21 +387,15 @@ impl Lexer<'_> {
         is_point && chars.next().is_some_and(|c| c.is_ascii_digit())
     }
 
-    /// Something that is worth something, for the functions that wait for it, too
-    fn operand(&mut self, token: Token) {
-        self.tokens.push(token);
-        let waiting = std::mem::take(&mut self.waiting);
-        self.tokens
-            .extend(std::iter::repeat_n(Token::Close, waiting));
+    fn push(&mut self, token: Token) {
+        push(&mut self.tokens, &mut self.bare, token);
     }
 
     fn function(&mut self, function: Function) -> Option<()> {
-        self.tokens.push(Token::Function(function));
+        self.push(Token::Function(function));
         match self.rest.trim_start().strip_prefix('(') {
-            // There is no telling where that one would end.
-            Some(_) if self.waiting > 0 => return None,
             Some(rest) => self.rest = rest,
-            None => self.waiting += 1,
+            None => self.bare.push(self.tokens.len() - 1),
         }
         Some(())
     }
@@ -426,7 +419,7 @@ impl Lexer<'_> {
         }
         let literal = Literal::new(text);
         literal.value().ok()?;
-        self.operand(Token::Number(literal));
+        self.push(Token::Number(literal));
         Some(())
     }
 
@@ -435,12 +428,17 @@ impl Lexer<'_> {
         let is_after = self.tokens.last().is_some_and(Token::ends_operand);
         let is_multiplied = self.rest.starts_with(['x', 'X']) && is_after;
         if is_multiplied {
-            self.tokens.push(Token::Operator(Operator::Multiply));
+            self.push(Token::Operator(Operator::Multiply));
             return self.skip(1);
         }
+        // `√2√3` is a product, and `3√8` a cube root.
         if self.rest.starts_with('√') && is_after {
-            self.tokens.push(Token::Operator(Operator::Root));
-            return self.skip(1);
+            if self.bare.is_empty() {
+                self.push(Token::Operator(Operator::Root));
+                return self.skip(1);
+            }
+            // With both in parentheses, it would look like a root.
+            self.push(Token::Operator(Operator::Multiply));
         }
         if let Some(rest) = self.rest.strip_prefix("³√")
             && !is_after
@@ -476,16 +474,16 @@ impl Lexer<'_> {
         }
         if name.is_empty() && self.rest.starts_with('π') {
             self.skip(1)?;
-            self.operand(Token::Constant(Constant::Pi));
+            self.push(Token::Constant(Constant::Pi));
             return Some(());
         }
         let function = Function::by_name(name).filter(|f| !f.is_logic());
         self.rest = rest;
         match (name, function) {
-            ("e", _) => self.operand(Token::Constant(Constant::E)),
+            ("e", _) => self.push(Token::Constant(Constant::E)),
             (_, Some(function)) => return self.function(function),
             _ if name.eq_ignore_ascii_case("pi") => {
-                self.operand(Token::Constant(Constant::Pi));
+                self.push(Token::Constant(Constant::Pi));
             }
             _ => return None,
         }
@@ -513,8 +511,8 @@ impl Lexer<'_> {
         if self.rest.trim_start().starts_with(['!', '%', '^', '√']) {
             return None;
         }
-        self.tokens.push(Token::Operator(Operator::Power));
-        self.tokens.push(Token::Number(literal));
+        self.push(Token::Operator(Operator::Power));
+        self.push(Token::Number(literal));
         Some(())
     }
 
@@ -538,8 +536,8 @@ impl Lexer<'_> {
         };
         self.rest = rest;
         if let Some(operator) = operator {
-            self.tokens.push(Token::Operator(operator));
-            return (self.waiting == 0).then_some(());
+            self.push(Token::Operator(operator));
+            return Some(());
         }
         if let Some(function) = Function::by_name(&small).filter(|f| f.is_logic()) {
             return self.function(function);
@@ -569,7 +567,7 @@ impl Lexer<'_> {
                 )
             })
         })?;
-        self.operand(Token::Number(Literal::of_bits(bits, base, word)));
+        self.push(Token::Number(Literal::of_bits(bits, base, word)));
         Some(())
     }
 }
@@ -827,11 +825,27 @@ mod tests {
         worth("sin 30", "0.5");
         worth("sin(30)²", "0.25");
         worth("sin -90", "-1");
+        // What has no parenthesis is only for the next factor, with its power.
+        worth("sin 30 + 2^10", "1024.5");
+        worth("√16 × 2", "8");
+        worth("sqrt 4^2 + 1", "5");
+        worth("√2^(1+3)-1", "3");
+        worth(
+            "sin 3!^2",
+            "0.587785252292473129168705954639072768597652437643145991072272",
+        );
+        worth("cos 0 sin 90", "1");
+        worth("(sin 30) × 2", "1");
+        worth("√-(3-7) + 1", "3");
+        worth("√(9)+√16", "7");
+        worth("√sin(90) + 1", "2");
+        worth("2 sin 30 (1+1)", "2");
         worth("asin 1", "90");
         worth("sin⁻¹(1)", "90");
         worth("arctan(1)", "45");
         worth("√16 + 1", "5");
         worth("√√16", "2");
+        worth("√4√9", "6");
         worth("3√8", "2");
         worth("³√(27)", "3");
         worth("∛27", "3");

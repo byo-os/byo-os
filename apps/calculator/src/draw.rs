@@ -12,12 +12,12 @@ use crate::keys::{self, Key, Kind};
 use crate::word::{Base, character, control_name, letters};
 
 /// How wide the paper tape is
-pub const TAPE: f64 = 240.0;
+pub const TAPE: f64 = 220.0;
 
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
-pub const MENUS: [(&str, &[Item]); 4] = [
+pub const MENUS: [(&str, &[Item]); 5] = [
     ("File", &[("close", "Close", "Ctrl+W")]),
     (
         "Edit",
@@ -29,6 +29,15 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("use-result", "Use the chosen result", "Ctrl+Shift+V"),
             ("copy-result", "Copy the chosen result", ""),
             ("clear-tape", "Clear history", ""),
+        ],
+    ),
+    (
+        "Memory",
+        &[
+            ("memory-recall", "Recall", "Ctrl+R"),
+            ("memory-add", "Add", "Ctrl+P"),
+            ("memory-subtract", "Subtract", "Ctrl+Shift+P"),
+            ("memory-clear", "Clear memory", "Ctrl+L"),
         ],
     ),
     (
@@ -58,20 +67,21 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     ),
 ];
 
-/// The size of the window without the tape, and the smallest one
+/// The size of the window without the tape. The keys of the simple one are round then.
 pub fn size(mode: Mode) -> (f64, f64) {
     match mode {
-        Mode::Regular => (300.0, 480.0),
-        Mode::Scientific => (700.0, 440.0),
-        Mode::Programmer => (540.0, 680.0),
+        Mode::Regular => (232.0, 376.0),
+        Mode::Scientific => (500.0, 300.0),
+        Mode::Programmer => (400.0, 540.0),
     }
 }
 
+/// The smallest one
 pub fn least(mode: Mode) -> (f64, f64) {
     match mode {
-        Mode::Regular => (260.0, 380.0),
-        Mode::Scientific => (560.0, 340.0),
-        Mode::Programmer => (440.0, 560.0),
+        Mode::Regular => (216.0, 330.0),
+        Mode::Scientific => (460.0, 280.0),
+        Mode::Programmer => (380.0, 500.0),
     }
 }
 
@@ -84,7 +94,7 @@ pub fn window(app: &App, page: &mut Page) {
         val("title", "Calculator"),
         val("app-id", APP),
         val("decorations", "overlay"),
-        val("bar-height", "48"),
+        val("bar-height", "44"),
     ];
     window.extend(app.size_props());
     let body = [
@@ -98,18 +108,14 @@ pub fn window(app: &App, page: &mut Page) {
             let bar = [
                 val("name", APP),
                 val("window", "w"),
-                class("w-full h-safe-top-or-12 px-safe-top-or-3 shrink-0"),
+                class("w-full h-safe-top-or-11 px-safe-top-or-3 shrink-0"),
             ];
             page.put("toolbar", "bar", &bar);
             page.view("rest", "w-full flex-1 min-h-0 flex-row", |page| {
                 page.view("front", "flex-1 min-w-0 h-full flex-col", |page| {
-                    page.view("display", "w-full flex-col shrink-0 px-4 pb-2", |_| ());
+                    page.view("display", "w-full flex-col shrink-0 px-4 pb-1.5", |_| ());
                     page.view("panel", "hidden", |_| ());
-                    page.view(
-                        "pad",
-                        "w-full flex-1 min-h-0 flex-col gap-1.5 px-3 pb-3",
-                        |_| (),
-                    );
+                    page.view("pad", "w-full flex-1 min-h-0 flex-col px-3 pb-3", |_| ());
                 });
                 page.view("side", "hidden", |page| {
                     let list = [
@@ -138,7 +144,7 @@ pub fn all(app: &mut App, page: &mut Page) {
     if panel.is_empty() == app.panel.has("bases") {
         let look = match panel.is_empty() {
             true => "hidden",
-            false => "w-full flex-col shrink-0 gap-2 px-4 pb-3",
+            false => "w-full flex-col shrink-0 px-4 pb-2",
         };
         page.patch("view", "panel", &[class(look)]);
     }
@@ -158,7 +164,13 @@ fn bar(app: &App) -> Vec<Part> {
             let props = [
                 val("options", options.join("\n")),
                 val("value", mode.name()),
-                class("w-32"),
+                val("variant", "bubble"),
+                // Next to it, there is hardly any space in the simple one.
+                class(match mode {
+                    Mode::Regular => "w-24",
+                    Mode::Scientific => "w-28",
+                    Mode::Programmer => "w-36",
+                }),
             ];
             page.put("select", "mode", &props);
         });
@@ -190,16 +202,20 @@ fn bar(app: &App) -> Vec<Part> {
     ]
 }
 
-/// As large as fits into one line
-fn text_size(app: &App, text: &str) -> f64 {
-    let largest = match app.calculator.mode {
-        Mode::Regular => 48.0,
-        _ => 40.0,
-    };
+/// As large as fits into one line, but not larger than `largest`
+fn text_size(app: &App, text: &str, largest: f64) -> f64 {
     let count = text.chars().count().max(1) as f64;
     // Digits are a bit more than half as wide as they are high, and there are 16 px next to them.
     let fits = (app.main_width() - 32.0) / count / 0.62;
-    fits.clamp(14.0, largest).floor()
+    fits.clamp(10.0, largest).floor()
+}
+
+/// More than 32 binary digits don't fit into a line. The first one is empty if there are less.
+fn two_lines(text: &str) -> (&str, &str) {
+    // They are in groups of four with a space after each.
+    let at = text.len().checked_sub(8 * 5 - 1);
+    let split = at.and_then(|at| text.split_at_checked(at));
+    split.map_or(("", text), |(start, end)| (start.trim_end(), end))
 }
 
 fn display(app: &App) -> Vec<Part> {
@@ -214,7 +230,7 @@ fn display(app: &App) -> Vec<Part> {
     }
     notes.extend(app.note);
     let above = Part::new("view", "above", |id, page| {
-        page.view(id, "w-full h-6 flex-row items-center gap-2", |page| {
+        page.view(id, "w-full h-4 flex-row items-center gap-2", |page| {
             page.text(
                 "notes",
                 &notes.join("  "),
@@ -223,20 +239,31 @@ fn display(app: &App) -> Vec<Part> {
             // The end counts if it is too long.
             let row = "flex-1 min-w-0 h-full flex-row items-center justify-end overflow-clip";
             page.view("expression-row", row, |page| {
-                let look = "text-sm text-fg-muted shrink-0 whitespace-nowrap";
+                let look = "text-xs text-fg-muted shrink-0 whitespace-nowrap";
                 page.text("expression", &display.above, look);
             });
         });
     });
     let main = Part::new("view", "result-row", |id, page| {
-        let row = "w-full h-14 flex-row items-center justify-end overflow-clip";
+        let row = "w-full h-9 flex-col items-end justify-center overflow-clip";
         page.view(id, row, |page| {
-            let (size, color) = match display.is_error {
-                true => (22.0, "text-danger"),
-                false => (text_size(app, &display.main), "text-fg"),
+            let is_binary = calculator.mode == Mode::Programmer && calculator.base == Base::Binary;
+            let (start, end) = match is_binary && !display.is_error {
+                true => two_lines(&display.main),
+                false => ("", &*display.main),
             };
-            let look = format!("text-[{size}px] font-light {color} shrink-0 whitespace-nowrap");
-            page.text("result", &display.main, &look);
+            let (size, color) = match display.is_error {
+                true => (text_size(app, end, 20.0), "text-danger"),
+                false if !start.is_empty() => (12.0, "text-fg"),
+                false => (text_size(app, end, 32.0), "text-fg"),
+            };
+            let look = format!(
+                "text-[{size}px] leading-tight font-light {color} shrink-0 whitespace-nowrap"
+            );
+            if !start.is_empty() {
+                page.text("result-start", start, &look);
+            }
+            page.text("result", end, &look);
         });
     });
     vec![above, main]
@@ -256,12 +283,12 @@ fn panel(app: &App) -> Vec<Part> {
         });
     });
     let word = Part::new("view", "words", |id, page| {
-        let row = "w-full h-control flex-row items-center gap-3";
+        let row = "w-full h-8 my-1.5 flex-row items-center gap-3";
         page.view(id, row, |page| {
             let bits = [
                 val("options", "8=8\n16=16\n32=32\n64=64"),
                 val("value", calculator.word.bits.to_string()),
-                class("w-48"),
+                class("w-44"),
             ];
             page.put("segmented", "word", &bits);
             let signed = [
@@ -269,7 +296,7 @@ fn panel(app: &App) -> Vec<Part> {
                 val("checked", calculator.word.is_signed.to_string()),
             ];
             page.put("checkbox", "sign", &signed);
-            let look = "text-sm text-fg-muted flex-1 min-w-0 text-right truncate";
+            let look = "text-xs text-fg-muted flex-1 min-w-0 text-right truncate";
             page.text("character", &describe(calculator.bits()), look);
         });
     });
@@ -282,24 +309,38 @@ fn base_row(calculator: &Calculator, base: Base, page: &mut Page) {
     let name = base.name();
     let is_it = calculator.base == base;
     let back = if is_it { "bg-selected-inactive" } else { "" };
-    let row = format!("w-full h-6 flex-row items-center gap-3 px-2 rounded-item {back}");
+    // Binary numbers can have two lines. The keys shouldn't move if they get that long.
+    let height = if base == Base::Binary { "h-7" } else { "h-5" };
+    let row = format!("w-full {height} flex-row items-center gap-3 px-2 rounded-item {back}");
     page.press(&format!("base-{name}"), &row, |page| {
         let color = if is_it {
             "text-accent"
         } else {
             "text-fg-muted"
         };
-        let look = format!("w-8 shrink-0 text-xs font-semibold {color}");
+        let look = format!("w-7 shrink-0 text-xs font-semibold {color}");
         page.text(&format!("base-{name}-n"), &name.to_uppercase(), &look);
         let shown = calculator.shown_bits(base);
-        // 64 binary digits need more space than there is.
-        let size = if shown.len() > 48 {
-            "text-[10px]"
-        } else {
-            "text-xs"
+        let (start, end) = match base {
+            Base::Binary => two_lines(&shown),
+            _ => ("", &*shown),
         };
-        let look = format!("{size} font-mono text-fg flex-1 min-w-0 whitespace-nowrap");
-        page.text(&format!("base-{name}-v"), &shown, &look);
+        let size = if start.is_empty() {
+            "text-xs"
+        } else {
+            "text-[10px] leading-tight"
+        };
+        let look = format!("{size} font-mono text-fg whitespace-nowrap");
+        page.view(
+            &format!("base-{name}-row"),
+            "flex-1 min-w-0 flex-col",
+            |page| {
+                if !start.is_empty() {
+                    page.text(&format!("base-{name}-s"), start, &look);
+                }
+                page.text(&format!("base-{name}-v"), end, &look);
+            },
+        );
     });
 }
 
@@ -317,24 +358,28 @@ fn describe(bits: u64) -> String {
     }
 }
 
-/// 16 of the bits
+/// 16 of the bits, between the numbers of the first and the last one
 fn bit_row(calculator: &Calculator, row: u32) -> Part {
     let bits = calculator.bits();
     Part::new("view", format!("bits-{row}"), |id, page| {
-        page.view(id, "w-full flex-row justify-between", |page| {
+        let look = "w-full h-[18px] flex-row items-center justify-between";
+        page.view(id, look, |page| {
+            let look = "w-4 shrink-0 text-[9px] text-fg-faint";
+            page.text(
+                &format!("bits-{row}-first"),
+                &(row * 16 + 15).to_string(),
+                look,
+            );
             for nibble in (0..4).rev() {
                 let first = row * 16 + nibble * 4;
-                page.view(&format!("nibble-{first}"), "flex-col items-start", |page| {
-                    page.view(&format!("nibble-{first}-row"), "flex-row", |page| {
-                        for bit in (first..first + 4).rev() {
-                            bit_cell(bits, bit, bit < calculator.word.bits, page);
-                        }
-                    });
-                    // Which is the last one of the four
-                    let look = "text-[9px] leading-tight text-fg-faint w-full text-right pr-1";
-                    page.text(&format!("nibble-{first}-n"), &first.to_string(), look);
+                page.view(&format!("nibble-{first}"), "flex-row", |page| {
+                    for bit in (first..first + 4).rev() {
+                        bit_cell(bits, bit, bit < calculator.word.bits, page);
+                    }
                 });
             }
+            let look = "w-4 shrink-0 text-[9px] text-fg-faint text-right";
+            page.text(&format!("bits-{row}-last"), &(row * 16).to_string(), look);
         });
     })
 }
@@ -344,10 +389,10 @@ fn bit_cell(bits: u64, bit: u32, is_there: bool, page: &mut Page) {
     let id = format!("bit-{bit}");
     let label = format!("bit-{bit}-t");
     let digit = if is_set { "1" } else { "0" };
-    let look = "w-4 h-5 flex-row items-center justify-center rounded-md";
+    let look = "w-[17px] h-[18px] flex-row items-center justify-center rounded-md";
     if !is_there {
         page.view(&id, look, |page| {
-            page.text(&label, digit, "text-sm font-mono text-fg-faint opacity-50");
+            page.text(&label, digit, "text-xs font-mono text-fg-faint opacity-50");
         });
         return;
     }
@@ -357,30 +402,34 @@ fn bit_cell(bits: u64, bit: u32, is_there: bool, page: &mut Page) {
         "text-fg-muted"
     };
     page.press(&id, look, |page| {
-        page.text(&label, digit, &format!("text-sm font-mono {color}"));
+        page.text(&label, digit, &format!("text-xs font-mono {color}"));
     });
 }
 
 fn key(app: &App, key: Key) -> Part {
     let (name, _, kind) = key;
     let calculator = &app.calculator;
-    let is_on = name == "second" && calculator.is_second;
-    let (variant, size) = match (kind, calculator.mode) {
-        _ if is_on => ("primary", "md"),
-        (Kind::Digit, Mode::Regular) => ("default", "xl"),
-        (Kind::Digit, _) => ("default", "lg"),
-        (Kind::Operator, Mode::Regular) => ("primary", "xl"),
-        (Kind::Operator, _) => ("primary", "lg"),
-        (Kind::Function, _) => ("default", "md"),
-        (Kind::Quiet, _) => ("ghost", "md"),
+    let is_on = match name {
+        "second" => calculator.is_second,
+        "angle" => calculator.angle == Angle::Radians,
+        _ => false,
+    };
+    let size = match (kind, calculator.mode) {
+        (Kind::Function, _) => "sm",
+        (_, Mode::Regular) => "xl",
+        _ => "lg",
     };
     let mut props = vec![
         val("label", keys::label(calculator, key)),
-        val("variant", variant),
+        val("variant", "bubble"),
         val("size", size),
         // All keys of a row are as wide and as high as each other.
-        class("flex-1 h-full min-w-0 p-0"),
+        class("flex-1 h-full min-w-0 p-0 rounded-full"),
     ];
+    if kind == Kind::Operator {
+        props.push(val("tone", "accent"));
+    }
+    flag_if(&mut props, "selected", is_on);
     flag_if(&mut props, "disabled", keys::is_disabled(calculator, key));
     let is_held = app.held.values().any(|held| held == name);
     flag_if(&mut props, "pressed", is_held);
@@ -397,13 +446,19 @@ fn pad(app: &mut App, page: &mut Page) {
         // All keys go with the rows that they are in.
         app.rows.clear();
     }
+    // The bubbles reflect each other, so they need some space.
+    let gap = match mode {
+        Mode::Regular => "gap-2",
+        _ => "gap-1.5",
+    };
     let places = (0..rows.len()).map(|row| {
-        // Those of the memory are less important.
-        let look = match (mode, row) {
-            (Mode::Regular, 0) => "w-full h-7 shrink-0 flex-row gap-1.5",
-            _ => "w-full flex-1 min-h-0 flex-row gap-1.5",
+        let above = match (row, mode) {
+            (0, _) => "",
+            (_, Mode::Regular) => "mt-2",
+            _ => "mt-1.5",
         };
-        Part::new("view", id(row), |id, page| page.view(id, look, |_| ()))
+        let look = format!("w-full flex-1 min-h-0 flex-row {gap} {above}");
+        Part::new("view", id(row), |id, page| page.view(id, &look, |_| ()))
     });
     app.pad.update("pad", places.collect(), page);
     app.rows.resize_with(rows.len(), Default::default);
@@ -490,6 +545,7 @@ fn menus(app: &App) -> Vec<Part> {
         "clear-tape" => !calculator.history.is_empty(),
         "degrees" | "radians" => mode == Mode::Scientific,
         "signed" => is_programmer,
+        "memory-recall" | "memory-clear" => calculator.memory.is_some(),
         _ => is_programmer || Base::by_name(name).is_none(),
     };
     let menus = MENUS.iter().map(|(title, items)| {

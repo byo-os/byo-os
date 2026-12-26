@@ -597,10 +597,12 @@ impl Lists {
             self.parts.insert(format!("{prefix}-g{i}"), id.to_owned());
         }
         let class = list.props.get("class").map_or("", String::as_str);
+        // What is selected doesn't touch the edges.
+        let space = if list.is_grid() { "" } else { "p-1.5" };
         let mut root = vec![
             Prop::val(
                 "class",
-                format!("relative flex flex-col overflow-clip {class}"),
+                format!("relative flex flex-col overflow-clip {space} {class}"),
             ),
             Prop::val("events", "keydown, focus, blur, pointerdown"),
             Prop::flag("focusable"),

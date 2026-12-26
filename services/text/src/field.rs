@@ -736,6 +736,17 @@ impl Field {
                  {opacity} {class}"
             );
         }
+        // Among other bubbles, such as in a toolbar
+        if variant == Some("bubble") {
+            let look = match self.seats.is_empty() {
+                true => "bg-field/60",
+                false => "bg-field border border-accent",
+            };
+            return format!(
+                "flex items-center w-full h-8 px-3.5 rounded-full bubble mirror-160 film-60 {look} \
+                 {opacity} {class}"
+            );
+        }
         format!(
             "flex items-center w-full h-control px-field rounded-control border bg-field {border} \
              {opacity} {class}"

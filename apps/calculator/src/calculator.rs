@@ -89,6 +89,8 @@ pub struct Calculator {
     done: Option<Done>,
     /// The operator and operand for pressing `=` again
     repeat: Vec<Token>,
+    /// Where functions are that were typed without a parenthesis
+    bare: Vec<usize>,
 }
 
 impl Calculator {
@@ -107,6 +109,7 @@ impl Calculator {
             typed: String::new(),
             done: None,
             repeat: Vec::new(),
+            bare: Vec::new(),
         }
     }
 
@@ -238,14 +241,19 @@ impl Calculator {
 
     fn push(&mut self, token: Token) {
         if self.tokens.len() < LONGEST {
-            self.tokens.push(token);
+            expression::push(&mut self.tokens, &mut self.bare, token);
         }
+    }
+
+    fn start_over(&mut self) {
+        self.tokens.clear();
+        self.bare.clear();
     }
 
     /// Something new begins if there is a result.
     fn begin(&mut self) {
         if self.done.take().is_some() {
-            self.tokens.clear();
+            self.start_over();
         }
     }
 
@@ -404,7 +412,11 @@ impl Calculator {
 
     fn close(&mut self) {
         let has_operand = self.tokens.last().is_some_and(Token::ends_operand);
-        if self.done.is_none() && has_operand && expression::depth(&self.tokens) > 0 {
+        if self.done.is_some() || !has_operand {
+            return;
+        }
+        expression::close_bare(&mut self.tokens, &mut self.bare);
+        if expression::depth(&self.tokens) > 0 {
             self.push(Token::Close);
         }
     }
@@ -457,7 +469,7 @@ impl Calculator {
         if let Some(done) = self.done.take() {
             // What was wrong can be changed, but a result isn't something that was typed.
             if done.error.is_none() {
-                self.tokens.clear();
+                self.start_over();
             }
             return;
         }
@@ -468,6 +480,8 @@ impl Calculator {
             }
         }
         self.tokens.pop();
+        let count = self.tokens.len();
+        self.bare.retain(|at| *at < count);
     }
 
     fn clear(&mut self) {
@@ -478,7 +492,7 @@ impl Calculator {
             return;
         }
         self.done = None;
-        self.tokens.clear();
+        self.start_over();
         self.repeat.clear();
     }
 
@@ -511,6 +525,7 @@ impl Calculator {
         if self.tokens.is_empty() {
             return;
         }
+        self.bare.clear();
         let step = last_step(&self.tokens).map(<[Token]>::to_vec);
         self.repeat = step.unwrap_or_default();
         let expression = self.look().show(&self.tokens);
@@ -634,7 +649,7 @@ impl Calculator {
         if was_programmer || self.is_programmer() {
             self.repeat.clear();
             self.done = None;
-            self.tokens.clear();
+            self.start_over();
             if let Some(value) = value.filter(|v| !v.is_zero()) {
                 self.tokens.push(self.token_of(&value));
                 self.done = Some(Done {
@@ -685,7 +700,7 @@ impl Calculator {
                 self.tokens.pop();
             }
             // Its value has another bit now, so what it was calculated from doesn't count any more.
-            Some(token) if token.ends_operand() => self.tokens.clear(),
+            Some(token) if token.ends_operand() => self.start_over(),
             _ => {}
         }
     }
@@ -728,8 +743,13 @@ impl Calculator {
         } else if typed.eq_ignore_ascii_case("pi") {
             self.push(Token::Constant(Constant::Pi));
         } else if let Some(function) = Function::by_name(&typed).filter(|f| !f.is_logic()) {
+            let count = self.tokens.len();
             self.push(Token::Function(function));
-            return next == Some('(');
+            let is_open = next == Some('(');
+            if !is_open && self.tokens.len() > count {
+                self.bare.push(self.tokens.len() - 1);
+            }
+            return is_open;
         }
         false
     }
@@ -902,6 +922,7 @@ impl Calculator {
             self.tokens.truncate(start);
         }
         if self.tokens.len() + tokens.len() <= LONGEST {
+            expression::close_bare(&mut self.tokens, &mut self.bare);
             self.tokens.extend(tokens);
         }
         true
@@ -936,6 +957,7 @@ impl Calculator {
             token => token,
         });
         self.tokens = tokens.collect();
+        self.bare.clear();
         self.done = None;
     }
 }
@@ -1112,6 +1134,16 @@ mod tests {
         scientific("s i n ( 3 0 )", "sin(30)", "0.5");
         scientific("s i n 3 0 =", "sin(30) =", "0.5");
         scientific("c o", "co", "0");
+        // Only the next factor belongs to it, unless there is a parenthesis.
+        scientific("s i n 3 0 + 2 ^ 1 0", "sin(30) + 2¹⁰", "1,024.5");
+        scientific("s i n ( 3 0 + 6 0", "sin(30 + 60", "1");
+        scientific("sin 3 0 + 6 0", "sin(30 + 60", "1");
+        scientific("s q r t 4 ^ 2 * 3", "√(4²) × 3", "12");
+        scientific("angle s i n 2 p i + 1", "sin(2π) + 1", "1");
+        scientific("s i n 9 0 c o s 0 =", "sin(90)cos(0) =", "1");
+        scientific("( s i n 3 0 ) * 2", "(sin(30)) × 2", "1");
+        scientific("s q r t - ( 3 - 7 ) + 1", "√(−(3 − 7)) + 1", "3");
+        scientific("s i n Backspace 3 0 sin + 1", "sin(30) + 1", "1.5");
         scientific("2 p i", "2π", "6.283185307179586476925286766559");
         scientific("2 e 5", "", "2e5");
         scientific("2 e - 5", "", "2e−5");
