@@ -429,3 +429,147 @@ async fn sandboxes_are_only_known_for_apps_that_have_one() {
         "{seen}"
     );
 }
+
+/// A daemon that draws fields and folders, and takes what is sent to them, with a field in the app
+async fn with_fields(desk: &mut Desk) -> Received {
+    let (text, mut text_rx) = mock_process(11, "text");
+    desk.router.add_process(text);
+    let commands = "#claim text-field,file-view
+        #handle text-field?paste,text-field?yank,text-field?copy,text-field?select
+        #handle file-view?do,file-view?drop";
+    send_byo(&mut desk.router, ProcessId(11), commands).await;
+    desk.notes("+text-field f +file-view v").await;
+    let asked = drain(&mut text_rx);
+    for seq in 0..asked.matches("?expand").count() {
+        let answer = format!(".expand {seq} {{ +view root{seq} }}");
+        send_byo(&mut desk.router, ProcessId(11), &answer).await;
+    }
+    drain(&mut desk.compositor);
+    text_rx
+}
+
+#[tokio::test]
+async fn a_field_doesnt_paste_for_an_app() {
+    for what in [
+        ".paste f",
+        ".paste f plain",
+        ".yank f",
+        "?paste 0 f",
+        ".do v name=paste",
+        ".do v name=move-here",
+        ".drop v drag=owner:copy",
+    ] {
+        let mut desk = setup().await;
+        let mut text = with_fields(&mut desk).await;
+        desk.notes(what).await;
+        assert_eq!(drain(&mut text), "", "{what}");
+        assert_eq!(desk.asked(), 1, "{what}");
+        desk.answer("question0", "allow");
+        let got = drain(&mut text);
+        assert!(got.contains("app-notes:"), "{what}: {got}");
+
+        // It is the same permission as for the clipboard itself.
+        desk.choose("clipboard", Some(false));
+        desk.notes(what).await;
+        desk.notes("?paste 5 owner:copy").await;
+        assert_eq!(drain(&mut text), "", "{what}");
+        assert_eq!(drain(&mut desk.owner), "", "{what}");
+        assert_eq!(desk.asked(), 0, "{what}");
+
+        // Someone has chosen it in the app's own menu.
+        let mut desk = setup().await;
+        let mut text = with_fields(&mut desk).await;
+        desk.notes("+menu-item paste").await;
+        send_byo(
+            &mut desk.router,
+            ProcessId(1),
+            "!activate 0 app-notes:paste",
+        )
+        .await;
+        desk.notes(what).await;
+        let got = drain(&mut text);
+        assert!(got.contains("app-notes:"), "{what}: {got}");
+        assert_eq!(desk.asked(), 0, "{what}");
+    }
+}
+
+#[tokio::test]
+async fn other_verbs_are_free_in_ones_own_field() {
+    let mut desk = setup().await;
+    let mut text = with_fields(&mut desk).await;
+    desk.notes(".select f .copy f .do v name=copy").await;
+    let got = drain(&mut text);
+    for part in [
+        ".select app-notes:f",
+        ".copy app-notes:f",
+        ".do app-notes:v",
+    ] {
+        assert!(got.contains(part), "{part}: {got}");
+    }
+    // What it has copied itself, too
+    desk.notes("+clipboard mine ?paste 3 mine").await;
+    assert!(drain(&mut desk.notes).contains("?paste 0 mine"));
+    assert_eq!(desk.asked(), 0);
+}
+
+#[tokio::test]
+async fn ours_paste_from_their_menus() {
+    let mut desk = setup().await;
+    let mut text = with_fields(&mut desk).await;
+    let (mut ours, _rx) = mock_process(10, "app-byo-editor");
+    ours.access = access("app-byo-editor", Profiles::None, Some(true));
+    desk.router.add_process(ours);
+    send_byo(&mut desk.router, ProcessId(10), "+text-field body").await;
+    let seq = 2;
+    let answer = format!(".expand {seq} {{ +view body-root }}");
+    send_byo(&mut desk.router, ProcessId(11), &answer).await;
+    drain(&mut text);
+    send_byo(&mut desk.router, ProcessId(10), ".paste body").await;
+    assert!(drain(&mut text).contains(".paste app-byo-editor:body"));
+    // Not into those of others, though
+    send_byo(
+        &mut desk.router,
+        ProcessId(10),
+        ".paste app-notes:f .do app-notes:v name=trash",
+    )
+    .await;
+    assert_eq!(drain(&mut text), "");
+    assert_eq!(desk.asked(), 0);
+}
+
+#[tokio::test]
+async fn apps_choose_nothing_in_menus_of_others() {
+    let mut desk = setup().await;
+    send_byo(&mut desk.router, OWNER, "+menu-item f-menu-paste").await;
+    desk.notes("!activate 0 owner:f-menu-paste").await;
+    assert_eq!(drain(&mut desk.owner), "");
+    assert!(drain(&mut desk.notes).contains("!ack activate 0 handled=false"));
+    send_byo(
+        &mut desk.router,
+        ProcessId(1),
+        "!activate 0 owner:f-menu-paste",
+    )
+    .await;
+    assert!(drain(&mut desk.owner).contains("!activate 0 f-menu-paste"));
+}
+
+#[tokio::test]
+async fn what_others_drag_is_asked_for() {
+    let mut desk = setup().await;
+    send_byo(&mut desk.router, OWNER, "+drag d types=text/plain").await;
+    desk.notes("?paste 0 owner:d").await;
+    assert_eq!(drain(&mut desk.owner), "");
+    assert_eq!(desk.asked(), 1);
+
+    let mut desk = setup().await;
+    send_byo(&mut desk.router, OWNER, "+drag d types=text/plain").await;
+    send_byo(
+        &mut desk.router,
+        ProcessId(1),
+        "!drop 0 app-notes:w drag=owner:d",
+    )
+    .await;
+    desk.notes("?paste 0 owner:d").await;
+    assert!(drain(&mut desk.owner).contains("?paste 0 d"));
+    assert_eq!(desk.asked(), 0);
+}

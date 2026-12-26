@@ -20,7 +20,7 @@ installed. For daemons, programs from a terminal and those that attach themselve
 | `passwords`     | All requests to `vaults` and `vault`                                   | asks, each time that the app starts |
 | `notifications` | Having a `notification`                                                | asks |
 | `shortcuts`     | Having a `shortcut`, which works wherever the focus is                 | asks |
-| `clipboard`     | `clipboard?paste`                                                      | asks, unless someone has clicked in the app or pressed a key with ⌘ or Ctrl in the last 5 seconds |
+| `clipboard`     | `clipboard?paste` and `drag?paste`, and [having it pasted](FIREWALL.md#pasting) into a field of its own, such as with `.paste` | asks, unless someone has clicked in the app or pressed a key with ⌘ or Ctrl in the last 5 seconds |
 | `nearby`        | `network` and `bluetooth-device` objects. Their names say where someone is | asks |
 | `files`         | Everything in the home folder, for apps in a [sandbox](SANDBOX.md)     | is off, only in Settings |
 | `network`       | Internet and local network, for apps in a sandbox                      | is off, only in Settings |

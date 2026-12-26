@@ -14,6 +14,8 @@ hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlig
 focus = "focus,blur,text,compose,keydown,keyup"
 # Only those who draw them say what someone has done with them.
 controls = "share,button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,text-field,list-view,grid-view,list-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,file-dialog,file-view,file-browser,web-view"
+# What people work in, and what does something there if it is told to, such as `.paste` and `.do`
+contents = "web-view,file-view,file-browser,annotation-view,character-view,media-view"
 # What people have decided about apps
 decisions = "permission,permission-choice,permission-question,app-sandbox"
 
@@ -36,12 +38,16 @@ rules = [
   # What someone has chosen in the standard Edit menu. An app could paste for them otherwise, also into a
   # field of its own, and read there what they have copied.
   "deny  event   app-actions!*",
-  "deny  event   menu-item!activate to menus",
+  # The same goes for the menu of a field, a website or a folder. Only where people choose something,
+  # such as in `byo-popups`, this is known.
+  "deny  event   menu-item!activate",
   "allow ask     *?*",
   # Only once someone has chosen the app
   "deny  ask     application?share",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
+  # Nobody pastes, deletes or saves something in what others have open.
+  "deny  ask     @contents?*",
   # This is for one's own objects, too, as it has what others show there. It can go to a view in
   # something of any type.
   "deny  ask     *?screenshot",
@@ -255,7 +261,8 @@ label = "Clipboard"
 note = "It can read what you have copied without you pasting it there."
 question = "read what you have copied"
 icon = "sf:doc.on.clipboard fd:edit-paste"
-covers = ["ask clipboard,clipboard-item?paste"]
+# The orchestrator also asks for `clipboard?paste` if an app has something pasted into its own field.
+covers = ["ask clipboard,clipboard-item,drag?paste"]
 by-hand = true
 
 [permission.nearby]

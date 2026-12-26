@@ -532,11 +532,20 @@ mod tests {
         let boot = include_str!("../../boot/system.toml");
         let firewall = firewall("");
         let app = firewall.access("app-x", &[], &Profiles::None).unwrap();
-        let chooses = |a: &Access| a.may("p", Action::Event, "menu-item", "activate", "menus");
+        let chooses = |a: &Access| {
+            let mut owners = ["menus", "text", "files", "webview", "app-y"].into_iter();
+            owners.all(|of| a.may("p", Action::Event, "menu-item", "activate", of))
+        };
         let does = |a: &Access| a.may("p", Action::Event, "app-actions", "activate-action", "text");
-        assert!(!chooses(&app) && !does(&app));
-        // Tray icons and so on are as open as before.
-        assert!(app.may("p", Action::Event, "menu-item", "activate", "dbus"));
+        for of in ["menus", "text", "files", "webview", "app-y"] {
+            assert!(
+                !app.may("p", Action::Event, "menu-item", "activate", of),
+                "{of}"
+            );
+        }
+        assert!(!does(&app));
+        // Tray icons and so on are open to everyone.
+        assert!(app.may("p", Action::Event, "tray-item", "activate", "dbus"));
         for config in [ours, boot] {
             let config: toml::Table = toml::from_str(config).unwrap();
             let access = |name: &str| {
@@ -546,11 +555,34 @@ mod tests {
                 let rules: Vec<String> = rules.map(|r| r.as_str().unwrap().into()).collect();
                 firewall.access(name, &rules, &Profiles::None).unwrap()
             };
-            assert!(does(&access("menus")));
+            assert!(does(&access("menus")) && chooses(&access("menus")));
             for name in ["popups", "commands"] {
                 assert!(chooses(&access(name)) && !does(&access(name)), "{name}");
             }
         }
+    }
+
+    #[test]
+    fn nobody_works_in_what_others_have_open() {
+        let firewall = firewall("");
+        let app = firewall.access("app-x", &[], &Profiles::None).unwrap();
+        for (what, part) in [
+            ("text-field", "paste"),
+            ("text-field", "copy"),
+            ("text-field", "select"),
+            ("web-view", "load"),
+            ("file-view", "do"),
+            ("file-browser", "drop"),
+            ("annotation-view", "save"),
+        ] {
+            assert!(
+                !app.may("p", Action::Ask, what, part, "app-y"),
+                "{what} {part}"
+            );
+        }
+        // Menus are next to things, and docks have windows come to the front.
+        assert!(app.may("p", Action::Ask, "web-view", "measure", "app-y"));
+        assert!(app.may("p", Action::Ask, "app-window", "activate", "app-y"));
     }
 
     #[test]

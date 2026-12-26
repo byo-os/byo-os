@@ -39,6 +39,10 @@ const SCREENSHOT: &str = "screenshot";
 /// Where something is, which others may know, to be next to it
 const MEASURE: &str = "measure";
 
+/// What people have copied, and the request for it. What pastes in another way counts as the same.
+const CLIPBOARD: &str = "clipboard";
+const PASTE: &str = "paste";
+
 /// How long after someone has done something in an app it may do what is only for them
 const BY_HAND: Duration = Duration::from_secs(5);
 
@@ -2119,7 +2123,7 @@ impl Router {
         }
 
         // Tier 2: Owner of the target object. One can also paste what one has copied oneself.
-        let is_data = matches!(obj_type, "clipboard" | "clipboard-item" | "drag");
+        let is_data = is_data(obj_type);
         if owner_pid != from || is_data {
             return Some(owner_pid);
         }
@@ -2334,8 +2338,11 @@ impl Router {
             return (Verdict::No, None);
         };
         // What is on the screen belongs to everyone, even where a view of its own is.
-        let is_own = owner == from || self.renders(from, Some(&obj_type));
-        if is_own && kind != SCREENSHOT {
+        let renders = self.renders(from, Some(&obj_type));
+        let is_own = owner == from || renders;
+        // A field of its own that someone else draws would tell the app what it has pasted.
+        let pastes = is_own && !renders && !is_data(&obj_type) && can_paste(&held);
+        if is_own && !pastes && kind != SCREENSHOT {
             return (Verdict::Yes, None);
         }
         if !is_own && kind != MEASURE && self.is_only_for_people(from, &id) {
@@ -2343,9 +2350,13 @@ impl Router {
             return (Verdict::No, None);
         }
         let of = id.client();
-        let covering = self.permissions.covering(Action::Ask, &obj_type, kind, of);
+        let (what, kind) = match pastes {
+            true => (CLIPBOARD, PASTE),
+            false => (&*obj_type, kind),
+        };
+        let covering = self.permissions.covering(Action::Ask, what, kind, of);
         let permission = covering.map(|k| k.name.clone());
-        let verdict = self.check(from, Action::Ask, &obj_type, kind, of, Some(held));
+        let verdict = self.check(from, Action::Ask, what, kind, of, Some(held));
         (verdict, permission)
     }
 
@@ -2717,6 +2728,34 @@ fn is_typing(event: &EventKind) -> bool {
     use EventKind::{Composition, KeyDown, KeyUp, TextInput};
     matches!(event, KeyDown | KeyUp | TextInput | Composition)
         || matches!(event.as_str(), "input" | "change")
+}
+
+/// Whether objects of a type stand for data that others can ask for
+fn is_data(kind: &str) -> bool {
+    matches!(kind, CLIPBOARD | "clipboard-item" | "drag")
+}
+
+/// Whether a request or message could have a daemon put what was copied, cut or dragged elsewhere
+/// into an object. Which one that would be isn't up to the sender, so its type doesn't matter.
+fn can_paste(command: &Command) -> bool {
+    let (kind, props) = match command {
+        Command::Request { kind, props, .. } => (kind.as_str(), props),
+        Command::Message { kind, props, .. } => (kind.as_str(), props),
+        _ => return false,
+    };
+    let is_named = |names: &[&str]| {
+        props.iter().any(|p| {
+            matches!(p, Prop::Value { key, value }
+                if key == "name" && names.contains(&value.as_ref()))
+        })
+    };
+    match kind {
+        // `yank` has what was cut in any field. `drop` names what to take, which can be anything.
+        PASTE | "yank" | "drop" => true,
+        // The verbs of `file-view`
+        "do" => is_named(&["paste", "move-here"]),
+        _ => false,
+    }
 }
 
 /// Whether an event says that someone wants something from the app, rather than that they write

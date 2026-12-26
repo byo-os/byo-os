@@ -786,6 +786,7 @@ impl Supervisor {
             true => "done".to_owned(),
             false => exit.reason.clone(),
         });
+        console.wait_for_rest(exit.process, self.written.0.clone());
         if exit.has_core && !is_done {
             console.trace(exit.process, self.written.0.clone());
         }
@@ -1203,7 +1204,8 @@ mod tests {
         let mut supervisor = Supervisor::new(processes, FAST, 1, tx);
         supervisor.attach_at(door, Profiles::One("console".into()));
         let mut router = Router::new();
-        let script = "trap 'echo stopped; exit 3' INT; stty size; read v; echo \"<$v>\" >&2; \
+        // Ctrl+C has the system drop what is written at the same moment.
+        let script = "trap 'sleep 0.1; echo stopped; exit 3' INT; stty size; read v; echo \"<$v>\" >&2; \
                       while :; do sleep 0.05; done";
         let program = Program {
             name: "app-x".into(),

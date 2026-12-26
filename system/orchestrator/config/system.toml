@@ -153,7 +153,7 @@ profile = "passwords"
 name = "popups"
 command = "cargo run -p byo-popups"
 # Someone chooses something there, also “Paste”.
-rules = ["allow event menu-item!activate to menus"]
+rules = ["allow event menu-item!activate"]
 
 # What is in the menu bar for apps that have none
 [[process]]
@@ -165,6 +165,8 @@ rules = [
   "allow ask keyboard?*",
   # The menu Edit does something with whatever has the focus.
   "allow event app-actions!activate-action",
+  # An item of the app can be in it, too.
+  "allow event menu-item!activate",
 ]
 
 # Which apps are installed. It starts them.
@@ -216,7 +218,7 @@ command = "cargo run -p byo-desktop"
 name = "commands"
 command = "cargo run -p byo-commands"
 # Someone chooses something there, also “Paste”.
-rules = ["allow event menu-item!activate to menus"]
+rules = ["allow event menu-item!activate"]
 
 # A dock with apps and windows. The Super key opens a list of all apps, and one can search there.
 [[process]]

@@ -20,6 +20,9 @@ use crate::process::ProcessId;
 /// How much of it is kept
 const PAST: usize = 256 * 1024;
 
+/// How long to wait for what a program that has ended wrote last
+const REST: std::time::Duration = std::time::Duration::from_millis(300);
+
 /// How much is in an answer
 const PART: usize = 64 * 1024;
 
@@ -39,6 +42,8 @@ pub enum News {
     Written(Vec<u8>),
     /// Where it crashed was written, if anyone knows that.
     Traced,
+    /// Nothing more is read.
+    Closed,
 }
 
 /// Which process it is about, and what there is to say
@@ -60,6 +65,8 @@ pub struct Console {
     ended: Option<String>,
     /// There may still come where it crashed.
     is_tracing: bool,
+    /// There may be more to read.
+    is_open: bool,
 }
 
 impl Console {
@@ -76,6 +83,7 @@ impl Console {
             waiting: Vec::new(),
             ended: None,
             is_tracing: false,
+            is_open: false,
         };
         Ok((console, theirs))
     }
@@ -101,12 +109,18 @@ impl Console {
                         .blocking_send((id, News::Written(data.to_vec())))
                         .is_ok();
             }
+            tell.blocking_send((id, News::Closed)).unwrap_or_default();
         });
+        self.is_open = true;
     }
 
     pub fn add(&mut self, news: News) {
         let data = match news {
             News::Written(data) => data,
+            News::Closed => {
+                self.is_open = false;
+                return;
+            }
             News::Traced => {
                 self.is_tracing = false;
                 return;
@@ -120,6 +134,17 @@ impl Console {
 
     pub fn end(&mut self, how: String) {
         self.ended = Some(how);
+    }
+
+    /// What it wrote last may not have been read yet, so that comes before saying how it ended. What
+    /// it has started can have it open for longer.
+    pub fn wait_for_rest(&self, id: ProcessId, tell: Sender<Told>) {
+        if self.is_open {
+            std::thread::spawn(move || {
+                std::thread::sleep(REST);
+                tell.blocking_send((id, News::Closed)).unwrap_or_default();
+            });
+        }
     }
 
     /// Add where it crashed, before saying how it ended.
@@ -168,7 +193,11 @@ impl Console {
                 let next = self.start + (at + data.len()) as u64;
                 props.push(Prop::val("data", BASE64.encode(data)));
                 props.push(Prop::val("next", next.to_string()));
-            } else if let Some(how) = self.ended.as_ref().filter(|_| !self.is_tracing) {
+            } else if let Some(how) = self
+                .ended
+                .as_ref()
+                .filter(|_| !self.is_tracing && !self.is_open)
+            {
                 props.push(Prop::val("ended", how.clone()));
             } else {
                 return true;

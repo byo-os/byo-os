@@ -64,20 +64,43 @@ compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people
 - Names can be lists, as in `view,text!keydown,keyup`, without spaces.
 - `*` is any part of a name: `app-*`, `*.*` for all types with a dot, `*!click`.
 - `@typing` is a list from `[sets]`. There are `devices`, `typing`, `pointing`, `shown`,
-  `hardware`, `focus`, `controls` and `decisions`, and one can add others.
+  `hardware`, `focus`, `controls`, `contents` and `decisions`, and one can add others.
 - `to` is whose object it is, by the name of the process. Without it, it is anyone's.
 
-## Pasting from a menu
+## Pasting
 
-The [standard menu Edit](../../services/DESKTOP.md#edit-and-window) can paste into whatever has the focus. If an app could
-choose something there, it could paste into a field of its own, and read what someone has copied. So there are two rules in `app`
-that only our own menus are excepted from:
+Whoever pastes into a field of an app gives the app what someone has copied. So an app may have that done only where it may ask for
+`clipboard?paste` itself, which [people decide about](PERMISSIONS.md), unless they have just done something in the app. The
+orchestrator makes these count as `clipboard?paste`, although they are for an object of the app itself, which is free otherwise:
+
+| What it sends to its own object        | What it would get                                                    |
+|----------------------------------------|----------------------------------------------------------------------|
+| `.paste`, also to a `web-view`         | What was copied                                                      |
+| `.yank`                                | What someone has cut last with the keys of Emacs, in any field       |
+| `.do name=paste`, `.do name=move-here` | Copied files, in a folder that it shows in a `file-view`             |
+| `.drop drag=…`                         | What is dragged, or anything else that has such an ID                |
+| `?paste`                               | What the daemon that draws the object has copied under the same name |
+
+Daemons aren't asked about what they draw themselves. A key, the middle button and something that is dropped go to the daemon that
+draws the field, which pastes by itself. So none of this is in the way of people. For fields of others, there is no exception: `deny ask @shown?*` and
+`deny ask @contents?*` are for all of their verbs.
+
+`.copy` and `.cut` stay free for one's own fields. They only have what the app knows anyway, and it could just as well make a
+`clipboard`. It can replace what someone has copied that way, but not read it, and `byo-clipboard` still has what was there before.
+
+### From a menu
+
+The [standard menu Edit](../../services/DESKTOP.md#edit-and-window) can paste into whatever has the focus, and the menus of fields,
+websites and folders can, too. If an app could choose something there, it could paste into a field of its own. So there are rules in
+`app` that only our own menus are excepted from:
 
 | Rule                                        | Who may do it anyway                                     |
 |---------------------------------------------|----------------------------------------------------------|
 | `deny ask application?share`                | `byo-share`, once someone has chosen the app            |
 | `deny event app-actions!*`                  | `byo-menus`, which tells the owner of the focus what was chosen, and only `activate-action` |
-| `deny event menu-item!activate to menus`    | `byo-popups` and `byo-commands`, where people choose it  |
+| `deny event menu-item!activate`             | `byo-popups` and `byo-commands`, where people choose it, and `byo-menus`, for items of the app that are in its menus |
+
+Another program that shows menus needs `allow event menu-item!activate`, too.
 
 The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is not the compositor that sends these. What someone
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
@@ -144,6 +167,6 @@ doesn't give it to input methods either. Terminals do this while a program asks 
   or of someone else.
 - Some things are open to everyone in `app`, as apps need them: opening files and apps (`opener?open`,
   `application?launch`), and putting views into objects of others. Daemons and programs from a terminal can also paste
-  (`clipboard?paste`) and have a `shortcut` without anyone being asked. A rule such as `deny ask clipboard?paste` is for a
+  (`clipboard?paste`, and into their own fields) and have a `shortcut` without anyone being asked. A rule such as `deny ask clipboard?paste` is for a
   program that shouldn't.
 - Wayland and X11 apps are one client here: `wayland`.

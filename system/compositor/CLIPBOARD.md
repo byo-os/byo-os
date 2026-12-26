@@ -113,6 +113,19 @@ has to:
 What it gets as a `path` it only opens. What is in memory goes to a disk if it is larger than
 64 MB. It keeps nothing that is `secret`.
 
+## Who may paste
+
+An app that isn't ours gets what was copied only if someone wants that. It doesn't matter whether it asks with `?paste`, or
+has it pasted into a field of its own with `.paste`:
+
+- What people do in a `text-field`, `web-view` or `file-view` always works, with keys, the middle button, a menu or by dropping
+  something. Whoever draws it does the pasting.
+- For 5 seconds after someone has clicked in the app, dropped something there, chosen something in its menus or pressed a key with
+  ⌘ or Ctrl, it can also do it itself.
+- At any other time, someone is asked. `?paste` is answered once they have, or with `error=not-allowed`.
+
+See [`PERMISSIONS.md`](../orchestrator/PERMISSIONS.md) and [`FIREWALL.md`](../orchestrator/FIREWALL.md#pasting).
+
 ## Dragging
 
 What someone drags is like a clipboard, with the same `types`, `name`, `secret` and items, and
