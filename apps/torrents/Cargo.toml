@@ -1,0 +1,15 @@
+[package]
+name = "byo-torrents"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+base64 = "0.22"
+byo.workspace = true
+byo-kit.workspace = true
+# When something was moved to the trash
+jiff = "0.2"
+serde_json = "1"
+tracing.workspace = true
+tracing-subscriber.workspace = true

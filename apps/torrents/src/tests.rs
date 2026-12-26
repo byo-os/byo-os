@@ -1,0 +1,304 @@
+use std::sync::mpsc::Receiver;
+
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+use crate::model::File;
+
+const HASH: &str = "0123456789abcdef0123456789abcdef01234567";
+
+struct Test {
+    app: App,
+    take: Box<dyn Fn() -> String>,
+    wished: Receiver<Wish>,
+}
+
+impl Test {
+    /// Transmission runs, and has nothing yet.
+    fn new() -> Self {
+        let (out, take) = test_out();
+        let (wishes, wished) = mpsc::channel();
+        let mut app = App::new(out, wishes, Box::new(|_| ()));
+        app.wait(Instant::now() + UNKNOWN * 2);
+        app.open();
+        let mut t = Self {
+            app,
+            take: Box::new(take),
+            wished,
+        };
+        t.said(Said::Started);
+        t.said(Said::List(Vec::new()));
+        t.send("!resize 0 body width=960 height=600");
+        t.send("!range 0 list first=0 last=20 !range 1 files first=0 last=20");
+        t.wishes();
+        t
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        for command in parse(text).unwrap() {
+            self.app.command(command);
+        }
+        (self.take)()
+    }
+
+    fn said(&mut self, said: Said) -> String {
+        self.app.said(said);
+        (self.take)()
+    }
+
+    fn wishes(&self) -> Vec<Wish> {
+        self.wished.try_iter().collect()
+    }
+
+    fn with(&mut self, torrent: Torrent) -> String {
+        self.said(Said::List(vec![torrent]))
+    }
+}
+
+fn torrent() -> Torrent {
+    Torrent {
+        hash: HASH.into(),
+        name: "a book".into(),
+        state: State::Downloading,
+        metadata: 1.0,
+        size: 1000,
+        left: 600,
+        total: 1000,
+        folder: "/nowhere/at all".into(),
+        ..Torrent::default()
+    }
+}
+
+#[track_caller]
+fn has(out: &str, part: &str) {
+    assert!(out.contains(part), "no {part:?} in {out}");
+}
+
+#[track_caller]
+fn lacks(out: &str, part: &str) {
+    assert!(!out.contains(part), "{part:?} is in {out}");
+}
+
+#[test]
+fn links_ask_first() {
+    let mut t = Test::new();
+    let url = format!("magnet:?xt=urn:btih:{HASH}&dn=a+book&tr=udp%3A%2F%2Ft.example%3A1");
+    let out = t.send(&format!("!open 0 main url=\"{url}\""));
+    has(&out, "+app-window sheet");
+    has(&out, "content=\"a book\"");
+    has(&out, "Trackers: t.example");
+    assert_eq!(t.wishes(), []);
+    // No
+    let out = t.send("!press 0 sheet-cancel");
+    has(&out, "-app-window sheet");
+    assert_eq!(t.wishes(), []);
+    // Yes, but somewhere else
+    t.send(&format!("!open 1 main url=\"{url}\""));
+    has(
+        &t.send("!press 1 sheet-place"),
+        "+file-dialog place mode=folder",
+    );
+    has(&t.send("!select 0 place paths=/data"), "content=\"/data\"");
+    t.send("!change 0 option-starts checked=false");
+    has(&t.send("!press 2 sheet-yes"), "-app-window sheet");
+    let wishes = t.wishes();
+    let [
+        Wish::Add {
+            new,
+            folder,
+            starts,
+            ..
+        },
+    ] = &wishes[..]
+    else {
+        panic!("{wishes:?}");
+    };
+    assert_eq!((&*new.name, folder), ("a book", &PathBuf::from("/data")));
+    assert!(!starts);
+    has(
+        &t.send("!open 2 main url=\"https://example.com\""),
+        "isn’t one of a torrent",
+    );
+}
+
+#[test]
+fn choosing_files_before() {
+    let mut t = Test::new();
+    let new = source::from_file(source::tests::example()).unwrap();
+    t.app.add(new.clone());
+    t.app.add(new);
+    let out = t.send("!range 2 ask-files first=0 last=5");
+    has(&out, "+checkbox askwant-1 checked=true");
+    has(&out, "content=t/b/c");
+    has(
+        &t.send("!change 0 askwant-1 checked=false"),
+        "1 of 2 files, 3 B",
+    );
+    has(&t.send("!press 0 sheet-none"), "disabled");
+    has(&t.send("!press 1 sheet-all"), "2 of 2 files, 8 B");
+    t.send("!change 1 askwant-0 checked=false");
+    // The next one comes at once.
+    let out = t.send("!press 2 sheet-yes");
+    has(&out, "+app-window sheet");
+    let wishes = t.wishes();
+    assert!(matches!(&wishes[..], [Wish::Add { unwanted, .. }] if unwanted == &[0]));
+    has(
+        &t.send("!keydown 0 sheet-body key=Escape"),
+        "-app-window sheet",
+    );
+    assert_eq!(t.wishes(), []);
+}
+
+#[test]
+fn a_download() {
+    let mut t = Test::new();
+    let mut one = torrent();
+    let out = t.with(one.clone());
+    has(&out, "a book");
+    has(&out, "400 B of 1.0 kB");
+    has(&out, &format!("+task task-{HASH}"));
+    has(
+        &out,
+        "done=400 total=1000 unit=bytes state=running can=pause",
+    );
+    // Nothing is sent if nothing is new.
+    assert_eq!(t.with(one.clone()), "");
+    t.send(&format!("!pause 0 task-{HASH}"));
+    assert_eq!(t.wishes(), [Wish::Stop(vec![HASH.into()])]);
+    one.state = State::Paused;
+    has(&t.with(one.clone()), "state=paused");
+    t.send(&format!("!resume 0 task-{HASH}"));
+    assert_eq!(t.wishes(), [Wish::Start(vec![HASH.into()])]);
+    one.state = State::Seeding;
+    one.left = 0;
+    let out = t.with(one.clone());
+    has(&out, &format!("-task task-{HASH}"));
+    has(&out, &format!("+notification done-{HASH}"));
+    lacks(&t.with(one), "+notification");
+    let out = t.send(&format!("!activate 0 show-{HASH}"));
+    has(
+        &out,
+        "?launch 1 apps:byo-explorer paths=\"/nowhere/at all\"",
+    );
+    has(&out, &format!("-notification done-{HASH}"));
+}
+
+#[test]
+fn details_of_one() {
+    let mut t = Test::new();
+    t.with(torrent());
+    t.send("!select 0 list selected=0");
+    assert_eq!(t.wishes(), [Wish::Look(Some(HASH.into()))]);
+    let file = |name: &str| File {
+        name: name.into(),
+        size: 10,
+        have: 5,
+        is_wanted: true,
+    };
+    let details = Details {
+        hash: HASH.into(),
+        files: vec![file("a book/1"), file("a book/\u{202e}2")],
+        comment: "from\nsomeone".into(),
+        link: "magnet:?x".into(),
+        ..Details::default()
+    };
+    has(&t.said(Said::Details(Box::new(details))), "Comment");
+    let out = t.send("!change 0 tab value=files");
+    has(&out, "+list-view files count=2");
+    has(&out, "+checkbox want-0 checked=true");
+    has(&out, "content=\"50 % of 10 B\"");
+    // Nothing that changes the direction of text
+    lacks(&out, "\u{202e}");
+    has(&t.send("!change 1 want-1 checked=false"), "1 of 2 files");
+    let wish = Wish::Files {
+        hash: HASH.into(),
+        files: vec![1],
+        is_wanted: false,
+    };
+    assert_eq!(t.wishes(), [wish]);
+    has(&t.send("!change 2 tab value=general"), "-list-view files");
+    has(
+        &t.send("!activate 0 menu-copy-link seat=c:s"),
+        "+clipboard copy1",
+    );
+    has(
+        &t.send("?paste 4 torrents:copy1 type=text/plain"),
+        "text=\"magnet:?x\"",
+    );
+}
+
+#[test]
+fn removing() {
+    let mut t = Test::new();
+    t.with(torrent());
+    t.send("!select 0 list selected=0");
+    t.wishes();
+    has(
+        &t.send("!keydown 0 body key=Delete target=list"),
+        "Remove this torrent?",
+    );
+    assert_eq!(t.wishes(), []);
+    has(
+        &t.send("!change 0 option-trash checked=true"),
+        "checked=true",
+    );
+    t.send("!press 0 sheet-yes");
+    let wish = Wish::Remove {
+        hash: HASH.into(),
+        with_files: true,
+    };
+    assert_eq!(t.wishes(), [wish]);
+}
+
+#[test]
+fn without_transmission() {
+    let mut t = Test::new();
+    let out = t.said(Said::Missing);
+    has(&out, "Transmission isn’t installed");
+    has(&out, "+button do-copy-command");
+    has(&t.send("!press 0 do-again"), "Transmission starts…");
+    assert_eq!(t.wishes(), [Wish::Again]);
+    has(&t.said(Said::Failed("no <port>".into())), "no <port>");
+}
+
+#[test]
+fn going_on_without_a_window() {
+    let mut t = Test::new();
+    t.with(torrent());
+    let out = t.send("!close 0 w");
+    has(&out, "-app-window w");
+    assert!(!t.app.is_ending);
+    assert_eq!(t.wishes(), [Wish::Look(None)]);
+    let done = Torrent {
+        left: 0,
+        state: State::Seeding,
+        ..torrent()
+    };
+    t.with(done);
+    // Someone still has to see that.
+    assert!(!t.app.is_ending);
+    t.send(&format!("!close 0 done-{HASH}"));
+    assert!(t.app.is_ending);
+    assert_eq!(t.wishes(), [Wish::End]);
+    t.said(Said::Ended);
+    assert!(t.app.has_ended);
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    has(&t.send("!action 0 main name=settings"), "sheet-rows");
+    has(
+        &t.send("!change 0 in-down value=500"),
+        ".set set-down value=500",
+    );
+    assert!(matches!(&t.wishes()[..], [Wish::Set(o)] if o.down == 500));
+    has(
+        &t.send("!change 1 in-notify checked=false"),
+        ".set set-notify value=false",
+    );
+    // Transmission doesn't have to know that.
+    assert_eq!(t.wishes(), []);
+    has(&t.send("!change 2 set-ratio value=1.5"), "1.5 times");
+}

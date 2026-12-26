@@ -20,6 +20,7 @@ members = [
     "apps/calculator",
     "apps/agents",
     "apps/clipboard-history",
+    "apps/torrents",
     "services/permissions",
     "apps/screenshot",
     "apps/audio-recorder",

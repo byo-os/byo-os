@@ -1,0 +1,19 @@
+[Desktop Entry]
+Type=Application
+Name=Torrents
+GenericName=BitTorrent Client
+Comment=Download and share files over BitTorrent
+Keywords=torrent;bittorrent;magnet;download;p2p;share;
+Icon=folder-download
+X-BYO-Icon=sf:arrow.down.circle
+Exec=byo-torrents %U
+Categories=Network;FileTransfer;P2P;
+MimeType=application/x-bittorrent;x-scheme-handler/magnet;
+StartupWMClass=org.byo.Torrents
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings
+Exec=byo-torrents --settings
