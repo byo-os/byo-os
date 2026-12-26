@@ -377,7 +377,7 @@ fn controls_over_the_content() {
     t.send("+reserve launcher:space bottom=80 dock");
     let overlay = "width=400 height=300 x=100 y=100 decorations=overlay bar-height=44";
     let out = t.open("a", overlay);
-    has(&out, "safe-area=\"44 0 0 0\" safe-corners=\"104 0 0 0\"");
+    has(&out, "safe-area=\"44 0 0 0\" safe-corners=\"88 0 0 0\"");
     assert!(!out.contains("app_-a-bar"), "{out}");
     assert_eq!(t.at("a"), (100.0, 100.0));
 
@@ -467,7 +467,7 @@ fn fingers_get_a_bar() {
     let out = t.send("!change 0 windows:handle value=never");
     has(&out, "safe-area=\"36 0 0 0\"");
     let out = t.send("!change 0 windows:buttons value=right");
-    has(&out, "safe-corners=\"0 96 0 0\"");
+    has(&out, "safe-corners=\"0 80 0 0\"");
 }
 
 /// What is minimized goes to the dock.
@@ -476,6 +476,7 @@ fn the_triangle_points_to_the_dock() {
     let mut t = Test::new();
     has(&t.open("a", "width=400 height=300"), "rotate=0deg");
     let out = t.send("+reserve panel:bar top=32 +reserve launcher:space left=80 dock");
+    let out = t.pointer("pointerenter", "app_-a-buttons", 0, 0);
     has(&out, "rotate=90deg");
 }
 
@@ -487,7 +488,7 @@ fn a_place_for_the_buttons() {
     assert!(!t.open("a", own).contains("app_-a-buttons"));
     let place = format!("{own} controls=\"8 10 70 26\" buttons=\"close,minimize\"");
     let out = t.open("a", &place);
-    has(&out, "top=11 left=15 width=56 height=24");
+    has(&out, "top=11 left=20 width=46 height=24");
     has(&out, "app_-a-minimize ");
     assert!(!out.contains("app_-a-maximize"), "{out}");
     has(

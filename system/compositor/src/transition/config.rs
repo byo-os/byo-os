@@ -48,6 +48,7 @@ pub enum AnimatableProp {
     BackdropSaturate,
     Refraction,
     Bevel,
+    Relief,
     // 2D transforms (f32)
     TranslateX,
     TranslateY,
@@ -552,6 +553,7 @@ pub fn parse_property_name(s: &str) -> Option<TransitionProperty> {
         "backdrop-saturate" => AnimatableProp::BackdropSaturate,
         "refraction" => AnimatableProp::Refraction,
         "bevel" => AnimatableProp::Bevel,
+        "relief" => AnimatableProp::Relief,
         "background-color" => AnimatableProp::BackgroundColor,
         "border-color" => AnimatableProp::BorderColor,
         "translate-x" => AnimatableProp::TranslateX,

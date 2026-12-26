@@ -19,6 +19,7 @@ use crate::kitty_gfx;
 use crate::measure;
 use crate::render::backdrop::GroupPlugin;
 use crate::render::group;
+use crate::render::relief;
 use crate::render::skip::NeedsFrame;
 use crate::resize;
 use crate::scroll;
@@ -181,6 +182,13 @@ pub fn add_object_systems(app: &mut App) {
             .after(UiSystems::PostLayout)
             .after(UiSystems::Stack)
             .after(VisibilitySystems::VisibilityPropagate)
+            .before(AssetEventSystems),
+    )
+    .add_systems(
+        PostUpdate,
+        relief::draw_reliefs
+            .after(UiSystems::PostLayout)
+            .after(style::concentric::round_corners)
             .before(AssetEventSystems),
     )
     .add_systems(

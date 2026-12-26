@@ -70,6 +70,8 @@ pub struct Effects {
     pub refraction: f32,
     /// How wide that edge is.
     pub bevel: f32,
+    /// How far it is raised, or sunken if negative. See `relief.rs`.
+    pub relief: f32,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
@@ -122,6 +124,7 @@ impl Default for Effects {
             backdrop_saturate: 1.0,
             refraction: 0.0,
             bevel: 16.0,
+            relief: 0.0,
             drop_shadow: None,
             outlines: Outlines::default(),
         }

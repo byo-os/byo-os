@@ -96,6 +96,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         backdrop_saturate,
         refraction,
         bevel,
+        relief,
         translate_x,
         translate_y,
         rotate,
@@ -134,7 +135,7 @@ pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
     if let Some(ref wire) = resolved.box_shadow {
         return shadow::parse_box_shadow(wire);
     }
-    // TW-derived preset
+    // TW-derived preset, or what comes with relief
     if let Some(ref shadows) = resolved.tw_box_shadow {
         let mut result = shadows.clone();
         // Apply shadow color override — replaces color entirely (Tailwind convention:
@@ -146,7 +147,8 @@ pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
         }
         return result;
     }
-    Vec::new()
+    let relief = resolved.relief.unwrap_or_default();
+    crate::render::relief::shadow(relief).into_iter().collect()
 }
 
 /// The components that style a UI node.
@@ -223,6 +225,7 @@ impl NodeStyleItem<'_, '_> {
                 P::BackdropSaturate => self.effects.backdrop_saturate = *v,
                 P::Refraction => self.effects.refraction = *v,
                 P::Bevel => self.effects.bevel = *v,
+                P::Relief => self.effects.relief = *v,
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -295,6 +298,7 @@ fn node_values(r: &ViewProps) -> Values {
         ),
         (P::Refraction, finite(r.refraction, e.refraction)),
         (P::Bevel, finite(r.bevel, e.bevel)),
+        (P::Relief, finite(r.relief, e.relief)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),

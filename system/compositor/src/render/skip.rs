@@ -36,6 +36,7 @@ use bevy::winit::{EventLoopProxyWrapper, WinitUserEvent};
 use crate::buffer::Conversions;
 use crate::frame::FrameRequests;
 use crate::render::group::GroupMaterial;
+use crate::render::relief::ReliefMaterial;
 use crate::screenshot::{Parts, ScreenshotRequests};
 
 /// For how long something may be missing from the screen at most.
@@ -238,6 +239,7 @@ fn has_other_picture(world: &World) -> bool {
         || has_messages::<AssetEvent<Shader>>(world)
         || has_messages::<AssetEvent<StandardMaterial>>(world)
         || has_messages::<AssetEvent<GroupMaterial>>(world)
+        || has_messages::<AssetEvent<ReliefMaterial>>(world)
         || has_messages::<AssetEvent<TextureAtlasLayout>>(world)
 }
 

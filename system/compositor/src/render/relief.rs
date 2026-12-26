@@ -1,0 +1,162 @@
+//! Relief: views that are raised from what is below, or pressed into it, with an edge that a lamp
+//! shines on. See `RELIEF.md`.
+//!
+//! Only the edge is drawn, over the background, so it costs one small quad, and no texture as an
+//! effect of a group would.
+
+use bevy::prelude::*;
+use bevy::render::render_resource::*;
+use bevy::shader::ShaderRef;
+use bevy::ui_render::prelude::{MaterialNode, UiMaterial, UiMaterialKey};
+use bevy::window::PrimaryWindow;
+
+use super::group::Effects;
+use crate::props::types::ByoShadow;
+use crate::style::theme;
+
+/// How wide the edge is for its height
+const EDGE: f32 = 2.75;
+
+/// The light leans to the pointer within this distance, in logical pixels.
+const REACH: f32 = 240.0;
+
+#[derive(Asset, TypePath, AsBindGroup, Clone, Debug)]
+pub struct ReliefMaterial {
+    #[uniform(0)]
+    params: Params,
+}
+
+#[derive(ShaderType, Clone, Copy, Debug, Default, PartialEq)]
+struct Params {
+    color: Vec4,
+    lean: Vec2,
+    height: f32,
+    edge: f32,
+}
+
+impl UiMaterial for ReliefMaterial {
+    fn fragment_shader() -> ShaderRef {
+        "embedded://byo_compositor/render/relief.wgsl".into()
+    }
+
+    fn specialize(descriptor: &mut RenderPipelineDescriptor, _: UiMaterialKey<Self>) {
+        let targets = descriptor.fragment.iter_mut().flat_map(|f| &mut f.targets);
+        for target in targets.flatten() {
+            target.blend = Some(BlendState::PREMULTIPLIED_ALPHA_BLENDING);
+        }
+    }
+}
+
+/// The shadow of something raised, if it has no other. It only just lifts it, and is even
+/// fainter if everything is light.
+pub fn shadow(relief: f32) -> Option<ByoShadow> {
+    let (alpha, size) = match theme::current().is_light {
+        true => (0.1, 0.75),
+        false => (0.3, 1.0),
+    };
+    let lift = (0.7 + 0.22 * relief.min(6.0)) * size;
+    (relief > 0.0).then(|| ByoShadow {
+        color: Color::srgba(0.0, 0.0, 0.0, alpha),
+        x_offset: Val::Px(0.45 * lift),
+        y_offset: Val::Px(0.7 * lift),
+        blur_radius: Val::Px(1.6 * lift),
+        ..default()
+    })
+}
+
+/// How much the light at a point leans to the pointer
+fn lean(at: Vec2, pointer: Option<Vec2>, scale: f32) -> Vec2 {
+    let Some(offset) = pointer.map(|p| (p - at) / (REACH * scale)) else {
+        return Vec2::ZERO;
+    };
+    let rest = (1.0 - offset.length()).max(0.0);
+    // Nothing right above it, the most halfway, and nothing again far from it
+    offset * rest * rest * (3.0 - 2.0 * rest) * 2.0
+}
+
+/// PostUpdate system: give those with relief a material that draws it.
+#[allow(clippy::type_complexity)]
+pub fn draw_reliefs(
+    nodes: Query<(
+        Entity,
+        &Effects,
+        &BackgroundColor,
+        &ComputedNode,
+        &UiGlobalTransform,
+        Option<&MaterialNode<ReliefMaterial>>,
+    )>,
+    windows: Query<&Window, With<PrimaryWindow>>,
+    mut materials: ResMut<Assets<ReliefMaterial>>,
+    mut commands: Commands,
+) {
+    let pointer = windows
+        .single()
+        .ok()
+        .and_then(Window::physical_cursor_position);
+    let pointer = pointer.filter(|_| !theme::current().has_reduced_motion);
+    for (entity, effects, background, node, transform, old) in &nodes {
+        let is_flat = effects.relief.abs() < 0.01 || background.0.is_fully_transparent();
+        if is_flat {
+            if old.is_some() {
+                commands
+                    .entity(entity)
+                    .remove::<MaterialNode<ReliefMaterial>>();
+            }
+            continue;
+        }
+        let scale = node.inverse_scale_factor.recip();
+        let height = effects.relief * scale;
+        let half = node.size.min_element() / 2.0;
+        let params = Params {
+            color: background.0.to_linear().to_vec4(),
+            lean: lean(transform.translation, pointer, scale),
+            height,
+            edge: (height.abs() * EDGE).clamp(1.0, half.max(1.0)),
+        };
+        let Some(old) = old else {
+            let material = materials.add(ReliefMaterial { params });
+            commands.entity(entity).insert(MaterialNode(material));
+            continue;
+        };
+        if materials.get(&old.0).is_some_and(|m| m.params != params)
+            && let Some(mut material) = materials.get_mut(&old.0)
+        {
+            material.params = params;
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn the_light_leans_to_what_is_near() {
+        let at = Vec2::new(100.0, 100.0);
+        assert_eq!(lean(at, None, 1.0), Vec2::ZERO);
+        assert_eq!(lean(at, Some(at), 1.0), Vec2::ZERO);
+        assert_eq!(lean(at, Some(Vec2::new(900.0, 100.0)), 1.0), Vec2::ZERO);
+        let near = lean(at, Some(Vec2::new(200.0, 100.0)), 1.0);
+        assert!(near.x > 0.2 && near.x < 1.0 && near.y == 0.0, "{near}");
+    }
+
+    #[test]
+    fn shaders_can_be_read() {
+        for (name, code) in [
+            ("relief", include_str!("relief.wgsl")),
+            ("group", include_str!("group.wgsl")),
+            ("blur", include_str!("blur.wgsl")),
+        ] {
+            if let Err(error) = naga::front::wgsl::parse_str(code) {
+                panic!("{name}: {}", error.emit_to_string(code));
+            }
+        }
+    }
+
+    #[test]
+    fn only_what_is_raised_has_a_shadow() {
+        assert!(shadow(2.0).is_some());
+        assert!(shadow(0.0).is_none());
+        assert!(shadow(-1.0).is_none());
+    }
+}

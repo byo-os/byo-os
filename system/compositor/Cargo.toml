@@ -28,3 +28,4 @@ xcursor = "0.3"
 
 [dev-dependencies]
 byo-orchestrator = { path = "../orchestrator" }
+naga = { version = "30.0.0", features = ["wgsl-in"] }

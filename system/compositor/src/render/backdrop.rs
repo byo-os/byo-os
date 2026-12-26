@@ -27,6 +27,7 @@ use bevy::ui::ComputedUiTargetCamera;
 use bevy::ui_render::{TransparentUi, UiCameraView, UiMaterialPlugin, UiViewTarget};
 
 use super::group::{Backdrop, GroupMaterial, GroupOrigin, ShadowBlur, blur_step};
+use super::relief::ReliefMaterial;
 
 pub struct GroupPlugin;
 
@@ -34,7 +35,11 @@ impl Plugin for GroupPlugin {
     fn build(&self, app: &mut App) {
         embedded_asset!(app, "group.wgsl");
         embedded_asset!(app, "blur.wgsl");
-        app.add_plugins(UiMaterialPlugin::<GroupMaterial>::default());
+        embedded_asset!(app, "relief.wgsl");
+        app.add_plugins((
+            UiMaterialPlugin::<GroupMaterial>::default(),
+            UiMaterialPlugin::<ReliefMaterial>::default(),
+        ));
 
         let Some(render_app) = app.get_sub_app_mut(RenderApp) else {
             return;

@@ -6,7 +6,7 @@ is below decides what to do about that. A toolbar goes next to the buttons, a li
 the bar, and a picture just fills everything.
 
 ```
-+view content safe-area="44 0 20 0" safe-corners="104 0 0 0" { … }
++view content safe-area="44 0 20 0" safe-corners="88 0 0 0" { … }
 ```
 
 | Prop           | Meaning                                                                     |

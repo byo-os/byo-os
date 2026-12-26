@@ -44,6 +44,11 @@ pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
 /// Apply all Tailwind utility classes in `class_str` to `props`.
 pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
     for class in applicable(class_str) {
+        let class = match class.strip_prefix("chrome:") {
+            Some(class) if props.safe.is_chrome => class,
+            Some(_) => continue,
+            None => class,
+        };
         apply_class(props, class);
     }
 }
@@ -961,6 +966,15 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     }
     if let Some(rest) = class.strip_prefix("refraction-") {
         props.refraction = arbitrary_or(rest, |v| v.parse().ok());
+        return;
+    }
+    let (sign, name) = match class.strip_prefix('-') {
+        Some(name) => (-1.0, name),
+        None => (1.0, class),
+    };
+    if let Some(rest) = name.strip_prefix("relief-") {
+        let height = arbitrary_or(rest, |v| v.parse::<f32>().ok());
+        props.relief = height.map(|h| h * sign).or(props.relief);
         return;
     }
     if let Some(rest) = class.strip_prefix("bevel-") {
@@ -3062,6 +3076,17 @@ mod tests {
     fn ease_in_out() {
         let p = props_from("transition ease-in-out");
         assert_eq!(p.tw_transition_easing, Some(EaseFn::CubicInOut));
+    }
+
+    #[test]
+    fn relief_depends_on_the_surface() {
+        assert_eq!(props_from("relief-2").relief, Some(2.0));
+        assert_eq!(props_from("-relief-[1.5]").relief, Some(-1.5));
+        assert_eq!(props_from("chrome:relief-2").relief, None);
+        let mut props = ViewProps::default();
+        props.safe.is_chrome = true;
+        apply_classes(&mut props, "chrome:relief-2");
+        assert_eq!(props.relief, Some(2.0));
     }
 
     #[test]

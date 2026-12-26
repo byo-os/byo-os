@@ -13,7 +13,9 @@ use byo::protocol::Prop;
 use crate::window::{Decorations, Mode, Window};
 
 /// One of the buttons in the tray
-const CELL: f64 = 28.0;
+const CELL: f64 = 22.0;
+/// The space at both ends of the tray, so that the outer ones fit into its corners
+const END: f64 = 1.0;
 /// How high the tray is
 const TRAY: f64 = 24.0;
 /// How far the dots are from each other
@@ -35,6 +37,24 @@ pub enum Side {
     Right,
     #[default]
     Bottom,
+}
+
+/// How the tray opens: a bit too far, and back
+const TRAY_MOVES: &str = "all spring(420,27), background-color 120ms";
+
+/// How a shape appears: how far it is turned before, how large it is, and its spring. Each does it
+/// in its own time.
+fn entrance(action: &str) -> (i32, f64, &'static str) {
+    match action {
+        "close" => (-100, 0.4, "all spring(380,22)"),
+        "minimize" => (-55, 0.4, "all spring(240,15) 50ms"),
+        // One can't see it turn.
+        _ => (0, 0.1, "all spring(460,17) 110ms"),
+    }
+}
+
+fn tray_width(buttons: usize) -> f64 {
+    buttons as f64 * CELL + 2.0 * END
 }
 
 impl Side {
@@ -83,6 +103,8 @@ pub struct Use {
     pub at: Option<&'static str>,
     /// The finger that opened them doesn't press anything.
     pub skips_click: bool,
+    /// The button that the pointer is at is pressed.
+    pub is_down: bool,
     /// The bar at the bottom has turned into buttons.
     pub has_menu: bool,
     /// Someone has clicked where the content does nothing with it.
@@ -172,7 +194,7 @@ impl Window {
 
     /// How wide the corner with the buttons is
     pub fn corner(&self) -> f64 {
-        self.shown_buttons().len() as f64 * CELL + 2.0 * self.inset()
+        tray_width(self.shown_buttons().len()) + 2.0 * self.inset()
     }
 
     pub fn covered(&self) -> Covered {
@@ -208,7 +230,7 @@ impl Window {
     pub fn draw_buttons<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let buttons = self.shown_buttons();
-        let width = buttons.len() as f64 * CELL;
+        let width = tray_width(buttons.len());
         let inset = self.inset();
         let side = if self.look.is_right { "right" } else { "left" };
         let is_open = self.usage.is_open;
@@ -225,7 +247,7 @@ impl Window {
             false => "hidden",
         };
         let props = [
-            Prop::val("class", format!("absolute flex-row {hidden}")),
+            Prop::val("class", format!("absolute flex-row px-px {hidden}")),
             Prop::val("events", "pointerenter,pointerleave"),
             Prop::val("top", y.to_string()),
             Prop::val(if place.is_some() { "left" } else { side }, x.to_string()),
@@ -235,16 +257,20 @@ impl Window {
         em.upsert_with("view", &part("buttons"), &props, |em| {
             // It slides out from behind the dots.
             let (color, open_width) = match is_open {
-                true => ("bg-black", width),
-                false => ("bg-black/0", (buttons.len() as f64 - 1.0) * DOTS + CELL),
+                true => ("bg-black relief-2", width),
+                false => (
+                    "bg-black/0",
+                    (buttons.len() as f64 - 1.0) * DOTS + CELL + 2.0 * END,
+                ),
             };
             let tray = [
                 Prop::val(
                     "class",
-                    format!("absolute top-0 h-full rounded-full {color} transition-all duration-200 ease-out pointer-events-none"),
+                    format!("absolute top-0 h-full rounded-full {color} pointer-events-none"),
                 ),
                 Prop::val(side, "0"),
                 Prop::val("width", open_width.to_string()),
+                Prop::val("transition", TRAY_MOVES),
             ];
             em.upsert("view", &part("tray"), &tray)?;
             for (i, button) in buttons.iter().enumerate() {
@@ -272,33 +298,45 @@ impl Window {
         let is_menu = name != action;
         let is_open = self.usage.is_open || is_menu;
         let is_at = self.usage.at == Some(action) && is_open;
-        // The one that the pointer is at is black on its color, instead of the other way around.
+        // The one that the pointer is at gets a key below it, which goes in when it is pressed.
         let color = match action {
             "close" => PINK,
             "minimize" => YELLOW,
             "maximize" => GREEN,
             _ => "white",
         };
-        let back = match is_at {
-            true => format!("bg-{color}"),
-            false => format!("bg-{color}/0"),
+        let back = match (is_at, self.usage.is_down) {
+            (true, false) => format!("bg-{color}/20 relief-[1.5]"),
+            (true, true) => format!("bg-{color}/10 -relief-[1.5]"),
+            _ => format!("bg-{color}/0 relief-0"),
         };
-        let front = match (is_open, is_at) {
-            (false, _) => format!("{color}/0"),
-            (_, true) => "black".to_owned(),
-            _ => color.to_owned(),
+        let front = match is_open {
+            false => format!("{color}/0"),
+            true => color.to_owned(),
         };
         let cell = [
             Prop::val(
                 "class",
                 format!(
-                    "w-7 h-full items-center justify-center rounded-full {back} transition-colors duration-150"
+                    "relative {} h-full shrink-0 items-center justify-center",
+                    if is_menu { "w-7" } else { "w-[22px]" }
                 ),
             ),
-            Prop::val("events", "pointerdown,click,pointerenter,pointerleave"),
+            Prop::val(
+                "events",
+                "pointerdown,pointerup,click,pointerenter,pointerleave",
+            ),
         ];
         let moves = "transition-all duration-200 ease-out pointer-events-none";
         em.upsert_with("view", &part(""), &cell, |em| {
+            let place = match is_menu {
+                true => "left-0 top-0 w-7 h-7",
+                false => "left-px top-[2px] w-5 h-5",
+            };
+            let class = format!(
+                "absolute {place} rounded-full {back} transition-all duration-100 pointer-events-none"
+            );
+            em.upsert("view", &part("back"), &[Prop::val("class", class)])?;
             if !is_menu {
                 let color = match self.active {
                     _ if is_open => "scale-0 bg-fg-muted/0",
@@ -308,7 +346,7 @@ impl Window {
                 let dot = [
                     Prop::val(
                         "class",
-                        format!("absolute left-[10px] top-2 w-2 h-2 rounded-full {color} {moves}"),
+                        format!("absolute left-[7px] top-2 w-2 h-2 rounded-full {color} {moves}"),
                     ),
                     Prop::val("translate-x", shift.to_string()),
                 ];
@@ -318,9 +356,17 @@ impl Window {
                 "minimize" => self.look.dock.angle(),
                 _ => 0,
             };
-            let size = if is_open { "scale-100" } else { "scale-50" };
+            let (turn, small, spring) = entrance(action);
+            // It goes at once, all together.
+            let (turned, scale, moves) = match is_open {
+                true if is_at => (turned, 1.15, "all spring(500,20)"),
+                true => (turned, 1.0, spring),
+                false => (turned + turn, small, "all 140ms ease-out"),
+            };
             let shape = [
-                Prop::val("class", format!("relative w-3 h-3 shrink-0 {size} {moves}")),
+                Prop::val("class", "relative w-3 h-3 shrink-0 pointer-events-none"),
+                Prop::val("scale", scale.to_string()),
+                Prop::val("transition", moves),
                 Prop::val("translate-x", shift.to_string()),
                 Prop::val("rotate", format!("{turned}deg")),
             ];
@@ -390,16 +436,19 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
     let fades = "transition-colors duration-150";
     // Of a line that is `length` long, turned around its middle at `x` and `y`
     let line = |id: &str, length: f64, (x, y): (f64, f64), turn: i32, color: &str| {
-        let thick = 2.0;
-        let (id, mut props) = class(id, &format!("absolute rounded-full bg-{color} {fades}"));
+        // Edges are only smooth within a view, so there is a transparent border around it.
+        let (thick, around) = (2.0, 1.0);
+        let look = format!("absolute rounded-full border border-transparent bg-{color} {fades}");
+        let (id, mut props) = class(id, &look);
         // Layout rounds to whole pixels, which would make some of them thicker than others, so it
         // gets whole numbers, and the rest is only moved.
-        let (left, top) = (6.0 + x - length / 2.0, 6.0 + y - thick / 2.0);
+        let left = 6.0 + x - length / 2.0 - around;
+        let top = 6.0 + y - thick / 2.0 - around;
         for (name, value) in [
             ("left", left.floor()),
             ("top", top.floor()),
-            ("width", length),
-            ("height", thick),
+            ("width", length + 2.0 * around),
+            ("height", thick + 2.0 * around),
             ("translate-x", left - left.floor()),
             ("translate-y", top - top.floor()),
         ] {

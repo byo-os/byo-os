@@ -968,15 +968,15 @@ impl Daemon {
             (EventKind::PointerEnter, "buttons") => self.use_controls(id, |u| u.is_open = true)?,
             (EventKind::PointerLeave, "buttons") => self.use_controls(id, |u| {
                 if !u.by_touch {
-                    (u.is_open, u.at) = (false, None);
+                    (u.is_open, u.at, u.is_down) = (false, None, false);
                 }
             })?,
             (EventKind::PointerEnter, _) if action.is_some() => {
-                self.use_controls(id, |u| u.at = action)?;
+                self.use_controls(id, |u| (u.at, u.is_down) = (action, false))?;
             }
             (EventKind::PointerLeave, _) if action.is_some() => self.use_controls(id, |u| {
                 if u.at == action {
-                    u.at = None;
+                    (u.at, u.is_down) = (None, false);
                 }
             })?,
             (EventKind::PointerDown, _) if action.is_some() => {
@@ -986,7 +986,11 @@ impl Daemon {
                     if u.skips_click {
                         (u.is_open, u.by_touch) = (true, true);
                     }
+                    u.is_down = !u.skips_click;
                 })?;
+            }
+            (EventKind::PointerUp, _) if action.is_some() => {
+                self.use_controls(id, |u| u.is_down = false)?;
             }
             (EventKind::Click, _) if let Some(action) = action => {
                 let Some(window) = self.windows.get_mut(id) else {

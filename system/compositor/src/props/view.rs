@@ -55,6 +55,10 @@ pub struct ViewProps {
     pub backdrop_saturate: Option<f32>,
     pub refraction: Option<f32>,
     pub bevel: Option<f32>,
+    // How far it is raised, in logical px
+    pub relief: Option<f32>,
+    // Whether what is in it belongs to the frame (`chrome`) or is what one looks at (`content`)
+    pub surface: Option<String>,
     // 2D transforms
     pub translate_x: Option<ByoVal>,
     pub translate_y: Option<ByoVal>,

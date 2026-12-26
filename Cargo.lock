@@ -2198,6 +2198,7 @@ dependencies = [
  "bytes",
  "image",
  "libc",
+ "naga",
  "parley",
  "serde",
  "toml 0.8.23",

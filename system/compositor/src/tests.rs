@@ -104,6 +104,7 @@ fn app_with_emitter(emitter: io::StdoutEmitter) -> App {
     app.init_asset::<TextureAtlasLayout>()
         .init_asset::<StandardMaterial>()
         .init_asset::<render::group::GroupMaterial>()
+        .init_asset::<render::relief::ReliefMaterial>()
         .insert_resource(TimeUpdateStrategy::ManualDuration(Duration::from_millis(
             30,
         )))

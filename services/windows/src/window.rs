@@ -641,6 +641,7 @@ impl Window {
         let bar = [
             Prop::val("class", self.bar_class()),
             length("height", BAR),
+            Prop::val("surface", "chrome"),
             Prop::val("events", "pointerdown,dblclick"),
         ];
         em.upsert_with("view", &part("bar"), &bar, |em| {

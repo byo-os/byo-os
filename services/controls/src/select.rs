@@ -54,7 +54,7 @@ impl Select {
             _ => "bg-control",
         };
         let class = format!(
-            "flex-row items-center gap-group h-control pl-field pr-item rounded-control transition-colors duration-150 \
+            "flex-row items-center gap-group h-control pl-field pr-item rounded-control transition-colors duration-150 chrome:relief-2 \
              {back} {}",
             get("class")
         );

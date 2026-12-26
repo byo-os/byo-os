@@ -3,5 +3,6 @@
 pub mod backdrop;
 pub mod group;
 pub mod layer;
+pub mod relief;
 pub mod skip;
 pub mod window;

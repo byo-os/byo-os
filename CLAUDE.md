@@ -671,6 +671,11 @@ Views should use colors by what they are for, such as `bg-surface`, `text-fg` an
 The compositor makes them dark or light, as the `appearance` object says. See
 [`system/compositor/THEME.md`](system/compositor/THEME.md).
 
+### Relief
+
+What belongs to the frame of an app (`surface=chrome`) is raised and lit like our icons, and content is
+flat. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
+
 ### Layers
 
 Views do layout, layers choose what is drawn into what. A `layer` at the top level

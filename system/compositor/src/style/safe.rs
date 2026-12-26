@@ -20,6 +20,8 @@ pub struct SafeArea {
     /// How wide what covers the corners is: top left, top right, bottom right, bottom left. It is
     /// as high as that edge.
     pub corners: [f32; 4],
+    /// Whether this belongs to the frame of an app instead of its content, for `chrome:`
+    pub is_chrome: bool,
 }
 
 const TOP: usize = 0;
@@ -211,6 +213,11 @@ fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
             }
         }
     }
+    match props.surface.as_deref() {
+        Some("chrome") => area.is_chrome = true,
+        Some("content") => area.is_chrome = false,
+        _ => {}
+    }
     if let Some(edges) = &props.safe_area {
         set(&mut area.edges, edges);
     }
@@ -285,6 +292,7 @@ mod tests {
     const AREA: SafeArea = SafeArea {
         edges: [36.0, 0.0, 20.0, 0.0],
         corners: [0.0, 90.0, 0.0, 0.0],
+        is_chrome: false,
     };
 
     fn with(class: &str) -> ViewProps {
