@@ -8,7 +8,9 @@
 |---|---|
 | `label` | what is on it. Give one with an `icon`, too, for those who can't see that |
 | `variant` | `default`, `primary`, `danger`, `ghost` or `bubble` |
-| `size` | `sm`, `md` or `lg` |
+| `size` | `sm`, `md`, `lg` or `xl` |
+| `class` | more classes, for where it is and how large |
+| `pressed` | a flag: it looks pressed, such as while someone holds its key on the keyboard |
 | `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
 | `disabled` | |
 

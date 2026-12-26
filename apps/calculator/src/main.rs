@@ -1,0 +1,569 @@
+//! A calculator: a simple one, a scientific one, and one for programmers.
+//!
+//! What is calculated, and how, is in modules that know nothing of windows. This is about what is
+//! pressed, typed, copied and pasted.
+
+mod calculator;
+mod decimal;
+mod draw;
+mod expression;
+mod format;
+mod functions;
+mod keys;
+mod saved;
+mod word;
+
+use std::collections::{BTreeMap, HashMap};
+use std::io;
+use std::path::PathBuf;
+
+use byo::mime::TEXT;
+use byo::{Command, Prop};
+use byo_kit::keys::is_shortcut;
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, has, number};
+use calculator::{Calculator, Mode};
+use decimal::Decimal;
+use format::Style;
+use functions::Angle;
+use word::{Base, Word};
+
+const APP: &str = "org.byo.Calculator";
+
+/// More than this isn't a calculation that someone wants to paste.
+const LARGEST_PASTE: u64 = 64 * 1024;
+
+struct App {
+    out: SharedOut,
+    calculator: Calculator,
+    /// Where to keep things, if they are kept
+    path: Option<PathBuf>,
+    /// What is there already
+    stored: String,
+    /// What a successor would get after a crash
+    draft: String,
+
+    size: (f64, f64),
+    /// The window has the size that it wants, and doesn't fill the screen or a part of it.
+    is_floating: bool,
+    has_tape: bool,
+    /// The keys of the keyboard that are down, and the names of ours that they press
+    held: BTreeMap<String, String>,
+    /// Something to say until the next key
+    note: Option<&'static str>,
+
+    /// The entry of the tape that someone has chosen
+    chosen: Option<u64>,
+    /// Those that the list wants
+    range: (usize, usize),
+
+    /// What was copied here last
+    copied: Option<(String, String)>,
+    copies: u64,
+    /// What others have copied, for each seat
+    clips: HashMap<String, String>,
+    requests: u64,
+    asked: Option<u64>,
+    client: String,
+
+    bar: Parts,
+    display: Parts,
+    panel: Parts,
+    pad: Parts,
+    rows: Vec<Parts>,
+    side_look: String,
+    tape_state: (usize, Option<usize>),
+    items: Parts,
+    tape_buttons: Parts,
+    menus: Parts,
+}
+
+impl App {
+    fn new(out: SharedOut, style: Style, path: Option<PathBuf>, client: String) -> Self {
+        let mut calculator = Calculator::new(style);
+        let stored = path.as_ref().and_then(|p| std::fs::read_to_string(p).ok());
+        let stored = stored.unwrap_or_default();
+        let has_tape = saved::read(&stored, &mut calculator);
+        out.batch(|em| {
+            em.observe("clipboard")?;
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        let mut app = Self {
+            out,
+            calculator,
+            path,
+            stored,
+            draft: String::new(),
+            size: (0.0, 0.0),
+            is_floating: true,
+            has_tape,
+            held: BTreeMap::new(),
+            note: None,
+            chosen: None,
+            range: (0, 0),
+            copied: None,
+            copies: 0,
+            clips: HashMap::new(),
+            requests: 0,
+            asked: None,
+            client,
+            bar: Parts::default(),
+            display: Parts::default(),
+            panel: Parts::default(),
+            pad: Parts::default(),
+            rows: Vec::new(),
+            side_look: "hidden".into(),
+            tape_state: (0, None),
+            items: Parts::default(),
+            tape_buttons: Parts::default(),
+            menus: Parts::default(),
+        };
+        app.size = app.wanted();
+        app.page(|page| draw::window(&app, page));
+        app.draw();
+        app
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn draw(&mut self) {
+        let mut page = Page::new(());
+        draw::all(self, &mut page);
+        let draft = self.calculator.draft();
+        if draft != self.draft {
+            match draft.is_empty() {
+                true => page.remove("state", "draft"),
+                false => page.put("state", "draft", &[val("text", &*draft)]),
+            }
+            self.draft = draft;
+        }
+        page.send(&self.out);
+        self.store();
+    }
+
+    fn store(&mut self) {
+        let Some(path) = &self.path else {
+            return;
+        };
+        let text = saved::write(&self.calculator, self.has_tape);
+        if text == self.stored {
+            return;
+        }
+        if let Err(e) = saved::store(path, &text) {
+            tracing::warn!("can't write to {}: {e}", path.display());
+        }
+        // If it didn't work, it wouldn't a moment later, either.
+        self.stored = text;
+    }
+
+    // The window
+
+    fn tape_width(&self) -> f64 {
+        if self.has_tape { draw::TAPE } else { 0.0 }
+    }
+
+    /// How large the window should be for the mode
+    fn wanted(&self) -> (f64, f64) {
+        let (width, height) = draw::size(self.calculator.mode);
+        (width + self.tape_width(), height)
+    }
+
+    /// If the window can't be as large as it should, the keys are more important.
+    fn shows_tape(&self) -> bool {
+        let (least, _) = draw::least(self.calculator.mode);
+        self.has_tape && self.size.0 >= least + draw::TAPE
+    }
+
+    /// Without the tape
+    fn main_width(&self) -> f64 {
+        match self.shows_tape() {
+            true => self.size.0 - draw::TAPE,
+            false => self.size.0,
+        }
+    }
+
+    fn size_props(&self) -> Vec<Prop> {
+        let least = draw::least(self.calculator.mode);
+        vec![
+            val("width", self.size.0.to_string()),
+            val("height", self.size.1.to_string()),
+            val("min-width", (least.0 + self.tape_width()).to_string()),
+            val("min-height", least.1.to_string()),
+        ]
+    }
+
+    fn resize(&mut self, size: (f64, f64)) {
+        if self.is_floating {
+            self.size = size;
+        }
+        let props = self.size_props();
+        self.page(|page| page.patch("app-window", "w", &props));
+    }
+
+    fn set_mode(&mut self, mode: Mode) {
+        if self.calculator.mode == mode {
+            return;
+        }
+        self.calculator.set_mode(mode);
+        self.held.clear();
+        self.resize(self.wanted());
+    }
+
+    fn toggle_tape(&mut self) {
+        let old = self.tape_width();
+        self.has_tape = !self.has_tape;
+        let width = self.size.0 - old + self.tape_width();
+        self.resize((width, self.size.1));
+    }
+
+    // The clipboard
+
+    fn copy(&mut self, text: Option<String>, seat: &str) {
+        let Some(text) = text else {
+            return;
+        };
+        self.clips.remove(seat);
+        self.copies += 1;
+        let id = format!("copy{}", self.copies);
+        let mut props = vec![val("types", TEXT)];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let old = self.copied.replace((id.clone(), text));
+        self.page(|page| {
+            page.put("clipboard", &id, &props);
+            if let Some((old, _)) = old {
+                page.remove("clipboard", &old);
+            }
+        });
+    }
+
+    fn paste(&mut self, seat: &str) {
+        if let Some(clip) = self.clips.get(seat) {
+            self.requests += 1;
+            let seq = self.requests;
+            self.asked = Some(seq);
+            self.out
+                .batch(|em| em.request("paste", seq, clip, &[val("type", TEXT)]));
+        } else if let Some((_, text)) = self.copied.clone() {
+            self.insert(&text);
+        }
+    }
+
+    fn insert(&mut self, text: &str) {
+        if !self.calculator.paste(text) {
+            self.note = Some("Can’t be pasted here");
+        }
+    }
+
+    fn take_pasted(&mut self, props: &[Prop]) {
+        let text = match (get(props, "text"), get(props, "path")) {
+            (Some(text), _) => Ok(text.to_owned()),
+            (_, Some(path)) => byo::memory::read(path, LARGEST_PASTE)
+                .map(|data| String::from_utf8_lossy(&data).into_owned()),
+            _ => Err(io::Error::other(get(props, "error").unwrap_or("no text"))),
+        };
+        if let Err(e) = &text {
+            tracing::warn!("can't paste that: {e}");
+        }
+        self.insert(&text.unwrap_or_default());
+        self.draw();
+    }
+
+    /// Someone has copied something.
+    fn clipboard(&mut self, id: &str, props: &[Prop]) {
+        let is_own = id.split_once(':').is_none_or(|(c, _)| c == self.client);
+        if is_own || has(props, "primary") {
+            return;
+        }
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
+        self.clips.insert(seat, id.to_owned());
+        // There is only one at a time.
+        if let Some((old, _)) = self.copied.take() {
+            self.page(|page| page.remove("clipboard", &old));
+        }
+    }
+
+    fn chosen_value(&self) -> Option<(Decimal, String)> {
+        let mut entries = self.calculator.history.iter();
+        let entry = entries.find(|e| Some(e.id) == self.chosen)?;
+        let style = self.calculator.style;
+        let text = style.copied(&entry.value, self.calculator.look().most);
+        Some((entry.value.clone(), text))
+    }
+
+    /// Something from the menu, the toolbar or a shortcut. Returns whether there is such a thing.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        if let Some(mode) = Mode::by_name(name) {
+            self.set_mode(mode);
+            return true;
+        }
+        let is_programmer = self.calculator.mode == Mode::Programmer;
+        if let Some(base) = Base::by_name(name) {
+            if is_programmer {
+                self.calculator.set_base(base);
+            }
+            return true;
+        }
+        match name {
+            "copy" => {
+                let text = self.calculator.copied();
+                self.copy(text, seat);
+            }
+            "copy-all" => {
+                let text = self.calculator.copied_all();
+                self.copy(text, seat);
+            }
+            "copy-result" => {
+                let text = self.chosen_value().map(|(_, text)| text);
+                self.copy(text, seat);
+            }
+            "paste" => self.paste(seat),
+            "use-result" => {
+                if let Some((value, _)) = self.chosen_value() {
+                    self.calculator.insert(&value);
+                }
+                self.page(|page| page.focus("body", seat));
+            }
+            "clear-tape" => {
+                self.calculator.history.clear();
+                self.chosen = None;
+            }
+            "tape" => self.toggle_tape(),
+            "toolbar" => {
+                let seat = [val("seat", seat)];
+                self.page(|page| page.message("customize", "bar", &seat));
+            }
+            "degrees" => self.calculator.angle = Angle::Degrees,
+            "radians" => self.calculator.angle = Angle::Radians,
+            "signed" if is_programmer => {
+                let word = self.calculator.word;
+                self.set_signed(!word.is_signed);
+            }
+            "signed" => {}
+            _ => return false,
+        }
+        true
+    }
+
+    fn set_signed(&mut self, is_signed: bool) {
+        let word = self.calculator.word;
+        self.calculator.set_word(Word { is_signed, ..word });
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let found = items.find(|(_, _, keys)| !keys.is_empty() && is_shortcut(keys, props));
+        match found {
+            Some(("close", ..)) => std::process::exit(0),
+            Some((name, ..)) => return self.act(name, seat),
+            None => {}
+        }
+        if has(props, "mod-ctrl") || has(props, "mod-meta") {
+            return false;
+        }
+        let key = get(props, "key").unwrap_or_default();
+        // On a Mac, characters such as π are typed with Option.
+        if has(props, "mod-alt") && key.is_ascii() {
+            return false;
+        }
+        let Some(name) = self.calculator.key_for(key) else {
+            return self.calculator.type_letter(key);
+        };
+        self.calculator.press(&name);
+        let code = get(props, "code").unwrap_or(key);
+        self.held.insert(code.to_owned(), name);
+        true
+    }
+
+    /// Returns whether to go on.
+    fn update(&mut self, command: Command) -> bool {
+        match command {
+            // It has crashed, and this was typed before.
+            Command::Upsert { kind, id, props } if kind == "state" => {
+                if id == "draft"
+                    && let Some(text) = get(&props, "text")
+                {
+                    self.calculator.restore(text);
+                    self.draw();
+                }
+            }
+            Command::Upsert { kind, id, props } if kind == "clipboard" => {
+                self.clipboard(&id, &props);
+            }
+            Command::Destroy { kind, id } if kind == "clipboard" => {
+                self.clips.retain(|_, clip| *clip != *id);
+            }
+            Command::Request {
+                kind, seq, targets, ..
+            } => {
+                let target = targets.first().map_or("", |t| t.as_ref());
+                let target = target.rsplit(':').next().unwrap_or_default();
+                let text = self.copied.as_ref().filter(|(id, _)| id == target);
+                let answer = match text {
+                    Some((_, text)) if kind.as_str() == "paste" => {
+                        vec![val("type", TEXT), val("text", &**text)]
+                    }
+                    _ => vec![val("error", "unhandled")],
+                };
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Response { seq, props, .. } if self.asked == Some(seq) => {
+                self.asked = None;
+                self.take_pasted(&props);
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let handled = self.event(kind.as_str(), &id, &props);
+                let handled = [val("handled", handled.to_string())];
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &handled));
+                let is_end = matches!(
+                    (kind.as_str(), id.as_ref()),
+                    ("quit", "main") | ("close", "w")
+                );
+                return !is_end;
+            }
+            _ => {}
+        }
+        true
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        let (part, rest) = id.split_once('-').unwrap_or((id, ""));
+        if matches!(kind, "press" | "keydown" | "activate" | "pointerdown") {
+            self.note = None;
+        }
+        let is_handled = match (part, kind) {
+            ("main", "action") => {
+                let mode = get(props, "name").and_then(Mode::by_name);
+                if let Some(mode) = mode {
+                    self.set_mode(mode);
+                }
+                mode.is_some()
+            }
+            ("main", "quit") => return true,
+            // Its window comes to the front by itself.
+            ("main", _) => return false,
+            ("key", "press") => {
+                self.page(|page| page.focus("body", seat));
+                self.calculator.press(rest)
+            }
+            ("do", "press") => self.act(rest, seat),
+            ("menu", "activate") => match rest {
+                "close" => std::process::exit(0),
+                _ => self.act(rest, seat),
+            },
+            ("body", "keydown") => self.key(props, seat),
+            ("body", "keyup") => {
+                let key = get(props, "key").unwrap_or_default();
+                let code = get(props, "code").unwrap_or(key);
+                self.held.remove(code).is_some()
+            }
+            ("body", "blur") => {
+                self.held.clear();
+                true
+            }
+            ("mode", "change") => {
+                if let Some(mode) = get(props, "value").and_then(Mode::by_name) {
+                    self.set_mode(mode);
+                }
+                self.page(|page| page.focus("body", seat));
+                true
+            }
+            ("word", "change") => {
+                let bits = get(props, "value").and_then(|v| v.parse().ok());
+                if let Some(bits) = bits.filter(|b| [8, 16, 32, 64].contains(b)) {
+                    let word = self.calculator.word;
+                    self.calculator.set_word(Word { bits, ..word });
+                }
+                self.page(|page| page.focus("body", seat));
+                true
+            }
+            ("sign", "change") => {
+                self.set_signed(get(props, "checked") == Some("true"));
+                true
+            }
+            ("base" | "bit", "pointerdown") if get(props, "button").unwrap_or("0") != "0" => {
+                return false;
+            }
+            ("base", "pointerdown") => self.act(rest, seat),
+            ("bit", "pointerdown") => {
+                if let Ok(bit) = rest.parse() {
+                    self.calculator.toggle_bit(bit);
+                }
+                true
+            }
+            ("tape", "range") => {
+                let at = |name| number(props, name).unwrap_or(0.0) as usize;
+                self.range = (at("first"), at("last") + 1);
+                true
+            }
+            ("tape", "select") => {
+                let current = number(props, "current").map(|c| c as usize);
+                let is_none = get(props, "selected").is_none_or(str::is_empty);
+                let current = current.filter(|_| !is_none);
+                let entry = current.and_then(|c| self.calculator.history.iter().rev().nth(c));
+                self.chosen = entry.map(|e| e.id);
+                // The list shows it already.
+                self.tape_state.1 = current.filter(|_| self.chosen.is_some());
+                true
+            }
+            ("tape", "open") => {
+                let index = number(props, "index").unwrap_or(0.0) as usize;
+                let entry = self.calculator.history.iter().rev().nth(index);
+                self.chosen = entry.map(|e| e.id);
+                self.act("use-result", seat)
+            }
+            ("w", "configure") => {
+                self.is_floating = matches!(get(props, "mode"), None | Some("floating"));
+                if let (Some(width), Some(height)) =
+                    (number(props, "width"), number(props, "height"))
+                {
+                    self.size = (width, height);
+                    let size = [
+                        val("width", width.to_string()),
+                        val("height", height.to_string()),
+                    ];
+                    self.page(|page| page.patch("app-window", "w", &size));
+                }
+                true
+            }
+            ("w", "activate") => {
+                self.held.clear();
+                self.page(|page| page.focus("body", seat));
+                true
+            }
+            ("w", "close") => return true,
+            _ => return false,
+        };
+        self.draw();
+        is_handled
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let out = SharedOut::new(io::stdout());
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "calculator".into());
+    let mut app = App::new(out, Style::of_system(), Some(saved::path()), client);
+    byo_kit::input::read(|commands| {
+        for command in commands {
+            if !app.update(command) {
+                std::process::exit(0);
+            }
+        }
+    });
+}
+
+#[cfg(test)]
+mod tests;

@@ -1,0 +1,25 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+GenericName=Calculator
+Comment=Simple, scientific and programmer's calculations
+Keywords=math;arithmetic;scientific;hexadecimal;binary;octal;sum;
+Icon=accessories-calculator
+Exec=byo-calculator
+Categories=Utility;Calculator;
+StartupWMClass=org.byo.Calculator
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=regular;scientific;programmer;
+
+[Desktop Action regular]
+Name=Regular
+Exec=byo-calculator
+
+[Desktop Action scientific]
+Name=Scientific
+Exec=byo-calculator
+
+[Desktop Action programmer]
+Name=Programmer
+Exec=byo-calculator

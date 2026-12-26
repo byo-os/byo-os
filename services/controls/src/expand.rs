@@ -52,6 +52,7 @@ fn button_size_classes(size: &str) -> (&'static str, &'static str) {
     match size {
         "sm" => ("px-3 py-1", "text-xs"),
         "lg" => ("px-6 py-3", "text-base"),
+        "xl" => ("px-6 py-4", "text-2xl"),
         // "md" and default
         _ => ("px-control h-control", "text-sm"),
     }
@@ -67,10 +68,11 @@ pub fn button_root_class(state: &ControlState) -> String {
     let size = state.props.get("size").map(|s| s.as_str()).unwrap_or("md");
     let style = button_style(variant);
     let (pad, _) = button_size_classes(size);
+    let is_held = state.props.get("pressed").is_some_and(|v| v != "false");
 
     let bg = if state.disabled {
         style.base_bg
-    } else if state.pressed() {
+    } else if state.pressed() || is_held {
         style.pressed_bg
     } else if state.hover() {
         style.hover_bg
@@ -84,6 +86,11 @@ pub fn button_root_class(state: &ControlState) -> String {
 
     if state.disabled {
         class.push_str(" opacity-50");
+    }
+    // What the app says about its place and size counts more.
+    if let Some(more) = state.props.get("class") {
+        class.push(' ');
+        class.push_str(more);
     }
 
     class
