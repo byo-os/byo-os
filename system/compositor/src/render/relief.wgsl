@@ -26,17 +26,28 @@ struct Relief {
 
 @group(1) @binding(0) var<uniform> relief: Relief;
 
-// Where the light comes from
-const LAMP: vec2<f32> = vec2<f32>(-0.635, -0.773);
+// All of this is the material of our icons, which are rendered with Blender: the edge is a quarter
+// of a circle, colors go from a shadow to a light one in their own hue, and what faces away from
+// the viewer ends in a dark line. Only the strengths of the lamps are fitted to those renderings.
 
-// Measured in our icons, as factors of sRGB values: how much brighter an edge is that faces the
-// lamp, how much darker one is that faces away, and how much the face between them changes to
-// each side.
-const LIGHT: f32 = 0.15;
-const SHADE: f32 = 0.62;
-const FACE: f32 = 0.045;
-// What is black can't get brighter by a factor.
-const GLOSS: f32 = 0.022;
+// Towards the lamps, with y down: the main one, a wide warm one, and one from below
+const LAMP: vec3<f32> = vec3<f32>(-0.460, -0.560, 0.690);
+const KEY: vec3<f32> = vec3<f32>(-0.434, -0.567, 0.701);
+const FILL: vec3<f32> = vec3<f32>(0.578, -0.072, 0.813);
+const BOUNCE: vec3<f32> = vec3<f32>(0.434, 0.868, 0.241);
+const KEY_LIGHT: f32 = 0.91;
+const FILL_LIGHT: vec3<f32> = vec3<f32>(0.103, 0.098, 0.091);
+const BOUNCE_LIGHT: vec3<f32> = vec3<f32>(0.353, 0.296, 0.219);
+const SKY_LIGHT: vec3<f32> = vec3<f32>(0.266, 0.284, 0.309);
+// They shine a bit by themselves.
+const GLOW: f32 = 0.29;
+// The main lamp is close, so the face isn't lit evenly.
+const NEAR: vec2<f32> = vec2<f32>(-0.160, -0.280);
+// Halfway between the lamp and the viewer is where it is seen in the lacquer.
+const GLINT: f32 = 0.05;
+// How much of the edge is the line around it, and how much that covers
+const LINE: f32 = 0.09;
+const LINE_COVER: f32 = 0.8;
 
 fn distance_to_edge(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
     let side = select(radii.xw, radii.yz, at.x > 0.0);
@@ -47,47 +58,105 @@ fn distance_to_edge(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> f32 {
 
 @fragment
 fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
-    // The edge can be steeper than pixels are fine.
     let half = in.size * 0.5;
     let at = in.uv * in.size - half;
+    let radii = in.border_radius_x;
+    let distance = distance_to_edge(at, half, radii);
+    // Nothing changes quickly on the face.
+    if distance < -relief.edge - 1.0 {
+        return lit(at, half, radii);
+    }
+    // The line is much finer than pixels are.
     var sum = vec4<f32>(0.0);
-    for (var i = 0; i < 4; i++) {
-        let offset = vec2<f32>(f32(i % 2), f32(i / 2)) * 0.5 - 0.25;
-        sum += lit(at + offset, half, in.border_radius_x);
+    for (var i = 0; i < 16; i++) {
+        let offset = vec2<f32>(f32(i % 4), f32(i / 4)) * 0.25 - 0.375;
+        sum += lit(at + offset, half, radii);
     }
     // As the background below is smoothed
-    let coverage = clamp(0.5 - distance_to_edge(at, half, in.border_radius_x), 0.0, 1.0);
-    return sum * 0.25 * coverage;
+    return sum / 16.0 * clamp(0.5 - distance, 0.0, 1.0);
+}
+
+fn to_srgb(c: vec3<f32>) -> vec3<f32> {
+    return pow(max(c, vec3<f32>(0.0)), vec3<f32>(1.0 / 2.2));
+}
+
+fn to_linear(c: vec3<f32>) -> vec3<f32> {
+    return pow(clamp(c, vec3<f32>(0.0), vec3<f32>(1.0)), vec3<f32>(2.2));
+}
+
+// A darker sRGB color of the same hue and saturation. What is white gets a bluish one.
+fn darker(c: vec3<f32>, amount: f32) -> vec3<f32> {
+    let high = max(c.r, max(c.g, c.b));
+    let low = min(c.r, min(c.g, c.b));
+    let light = (high + low) * 0.5;
+    let grey = 1.0 - clamp((high - low) * 4.0, 0.0, 1.0);
+    let goal = light * (amount + 0.12 * grey * light);
+    let vivid = (1.0 - abs(2.0 * goal - 1.0)) / max(1.0 - abs(2.0 * light - 1.0), 0.001);
+    let hue = goal + (c - light) * min(vivid, 3.0);
+    return hue * mix(vec3<f32>(1.0), vec3<f32>(0.92, 0.98, 1.13), grey);
+}
+
+fn light_on(normal: vec3<f32>, key: vec3<f32>, near: f32) -> vec3<f32> {
+    return KEY_LIGHT * near * max(dot(normal, key), 0.0)
+        + FILL_LIGHT * max(dot(normal, FILL), 0.0)
+        + BOUNCE_LIGHT * max(dot(normal, BOUNCE) + 0.15, 0.0) / 1.15
+        + SKY_LIGHT * (0.5 + 0.5 * normal.z)
+        + GLOW;
+}
+
+// From the shadow to the light color
+fn painted(facing: f32, shadow: vec3<f32>, body: vec3<f32>, light: vec3<f32>) -> vec3<f32> {
+    let t = clamp((facing + 0.5) / 1.5, 0.0, 1.0);
+    let dark = mix(shadow, body, clamp((t - 0.05) / 0.55, 0.0, 1.0));
+    return mix(dark, light, clamp((t - 0.6) / 0.4, 0.0, 1.0));
 }
 
 fn lit(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
-    // Something translucent still has a solid edge, unless it is about to vanish.
     let alpha = relief.color.a;
-    let coverage = smoothstep(0.0, 0.2, alpha);
-    let color = relief.color.rgb * alpha;
-
+    let color = relief.color.rgb;
     let strength = clamp(abs(relief.height), 0.0, 1.0) * sign(relief.height);
-    let lamp = normalize(LAMP + relief.lean) * strength;
 
-    // How steep it is here, and to which side
-    let steep = clamp(1.0 + distance_to_edge(at, half, radii) / relief.edge, 0.0, 1.0);
+    // The direction of the surface. What is pressed in isn't as deep as it is wide.
     let e = vec2<f32>(0.5, 0.0);
     let outwards = vec2<f32>(
         distance_to_edge(at + e.xy, half, radii) - distance_to_edge(at - e.xy, half, radii),
         distance_to_edge(at + e.yx, half, radii) - distance_to_edge(at - e.yx, half, radii),
     );
-    let facing = dot(outwards, lamp);
+    let inside = -distance_to_edge(at, half, radii) / relief.edge;
+    let steep = clamp(1.0 - (inside - LINE) / (1.0 - LINE), 0.0, 1.0);
+    let slope = outwards / max(length(outwards), 0.0001) * steep * strength
+        * select(1.0, 0.6, strength < 0.0);
+    let normal = vec3<f32>(slope, sqrt(max(1.0 - dot(slope, slope), 0.0)));
 
-    let across = at / half;
-    var factor = 1.0 + FACE * dot(across, sign(LAMP)) * strength;
-    factor *= 1.0 + LIGHT * max(facing, 0.0) * steep;
-    // What is pressed in isn't as deep as it is wide.
-    let shade = SHADE * select(1.0, 0.45, strength < 0.0);
-    factor *= 1.0 - shade * max(-facing, 0.0) * pow(steep, 1.2);
-    let kept = pow(factor, 2.2);
-    var added = vec3<f32>(GLOSS * max(facing, 0.0) * steep) * (1.0 - color);
+    // The color is what the face is to look like, so that has to have it in the end.
+    let srgb = to_srgb(color);
+    let lighter = to_linear(mix(srgb, vec3<f32>(1.0), 0.3));
+    let shadow = to_linear(darker(srgb, 0.62));
+    let line = to_linear(darker(srgb, 0.42));
+    let body = max(color - 0.168 * (lighter - color), vec3<f32>(0.0));
+    let highlight = mix(body, lighter, 0.35);
+    let lean = vec3<f32>(relief.lean, 0.0);
+    let lamp = normalize(LAMP + lean);
+    let key = normalize(KEY + lean);
+    let up = vec3<f32>(0.0, 0.0, 1.0);
 
-    // Less of it than there was leaves less of what is below, and more is added.
-    added += color * max(kept - 1.0, 0.0);
-    return vec4<f32>(added, 1.0 - min(kept, 1.0)) * coverage;
+    let face = painted(LAMP.z, shadow, body, highlight);
+    var paint = painted(dot(normal, lamp), shadow, body, highlight) + color - face;
+    paint = mix(paint, line, 0.85 * smoothstep(0.62, 1.0, 1.0 - normal.z));
+    let near = 1.0 + dot(at / half, NEAR) * strength;
+    var seen = max(paint, vec3<f32>(0.0)) * light_on(normal, key, near) / light_on(up, KEY, 1.0);
+    let glint = max(dot(normal, normalize(lamp + up)), 0.0);
+    let rest = max(dot(up, normalize(LAMP + up)), 0.0);
+    seen += GLINT * max(pow(glint, 60.0) - pow(rest, 60.0), 0.0) * steep;
+    if strength > 0.0 && inside < LINE {
+        seen = mix(seen, (line + shadow) * 0.5, LINE_COVER * strength);
+    }
+    seen = min(seen, vec3<f32>(1.0));
+
+    // How much is left of the background, and what is added to get there
+    let left = seen / max(color, vec3<f32>(0.001));
+    let kept = clamp(min(left.r, min(left.g, left.b)), 0.0, 1.0);
+    // Something translucent still has a solid edge, unless it is about to vanish.
+    let added = max(seen - color * kept, vec3<f32>(0.0)) * alpha;
+    return vec4<f32>(added, 1.0 - kept) * smoothstep(0.0, 0.2, alpha);
 }

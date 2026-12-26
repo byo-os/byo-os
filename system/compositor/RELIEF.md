@@ -26,10 +26,17 @@ like they are made by the same people as our icons.
 
 ## The look
 
-It is measured from the Nudge icons. One lamp is at the upper left. Edges that face it are a bit brighter
-(15% at most), and those that face away much darker (62%), in the hue of the view: it is the shade that
-makes something look raised, and lines of light would only look drawn. What is between them isn't flat
-either, but changes by 5% to each side. The edge is 1.45 times as wide as it is high. There is no outline.
+It is the material of the Nudge icons, whose plates are rendered with Blender. The shader has the same
+parts, and only the strengths of its lamps are fitted to those renderings:
+
+- The edge is a quarter of a circle, 1.2 times as wide as `relief`.
+- Its color goes from a shadow over that of the view to a light one, all in the same hue, by how much it
+  faces the lamp at the upper left. What is white has bluish shadows.
+- What faces away from the viewer ends in a dark line of that hue. It is about a third of a pixel wide, so
+  one doesn't see a line, but the shape is clear on any background.
+- There are three lamps and the sky. The main one is close, so the face is a bit brighter near it.
+
+The color of the view is what the middle of its face has in the end. What is pressed in has no line.
 
 The light leans to the pointer if it is within 240 px, but not with `reduced-motion`.
 

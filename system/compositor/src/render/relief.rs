@@ -15,7 +15,7 @@ use crate::props::types::ByoShadow;
 use crate::style::theme;
 
 /// How wide the edge is for its height
-const EDGE: f32 = 1.45;
+const EDGE: f32 = 1.2;
 
 /// The light leans to the pointer within this distance, in logical pixels.
 const REACH: f32 = 240.0;
