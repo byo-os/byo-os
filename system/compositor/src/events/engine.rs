@@ -1309,6 +1309,12 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
         props.push(Prop::val("buttons", pointer.buttons.to_string()));
     }
 
+    // A mouse, unless it says something else
+    let is_mouse = pointer.pointer_type == PointerType::Mouse;
+    if verbose || !is_mouse {
+        props.push(Prop::val("pointer-type", pointer.pointer_type.as_str()));
+    }
+
     // Modifier flags
     if pointer.modifiers.shift {
         props.push(Prop::flag("mod-shift"));
@@ -1365,7 +1371,6 @@ fn build_event_props(pointer: &PointerData, node: &SpineNode, verbose: bool) -> 
     // Verbose: all pointer spec properties
     if verbose {
         props.push(Prop::val("pointer-id", pointer.pointer_id.to_string()));
-        props.push(Prop::val("pointer-type", pointer.pointer_type.as_str()));
         if pointer.primary {
             props.push(Prop::flag("primary"));
         }

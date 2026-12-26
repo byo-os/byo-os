@@ -134,6 +134,7 @@ pub fn add_object_systems(app: &mut App) {
             (
                 style::theme::update_theme,
                 style::theme::tell_theme,
+                style::safe::inherit_safe_areas,
                 style::reconcile_views,
             )
                 .chain(),
@@ -158,7 +159,9 @@ pub fn add_object_systems(app: &mut App) {
             transition::systems::redraw_transitions,
         )
             .chain()
-            .before(UiSystems::Prepare),
+            .before(UiSystems::Prepare)
+            // What is hidden isn't seen for a frame first.
+            .before(VisibilitySystems::VisibilityPropagate),
     )
     .add_systems(
         PostUpdate,

@@ -84,6 +84,12 @@ pub struct ViewProps {
     pub keep_awake: bool,
     pub autofocus: Option<String>,
     pub input_purpose: Option<String>,
+    // How much something else covers at the edges and corners of what is in it (see
+    // SAFE_AREAS.md)
+    pub safe_area: Option<String>,
+    pub safe_corners: Option<String>,
+    #[prop(skip)]
+    pub safe: crate::style::safe::SafeArea,
     // Box shadow
     pub box_shadow: Option<String>,
     #[prop(skip)]

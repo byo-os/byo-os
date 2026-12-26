@@ -2316,6 +2316,53 @@ fn interactive_ttys() {
     );
 }
 
+/// What covers the edges of a window is known to all that is in it.
+#[test]
+fn safe_areas() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view w class='absolute w-[400px] h-[300px] flex flex-col' safe-area='36 0 20' safe-corners='0 90 0 0' {
+           +view bar class='w-full shrink-0 h-safe-top-or-10 px-safe-top-or-2' {
+             +view inner class='w-full h-1 px-safe-top'
+           }
+           +layer rest class='w-full flex-1 pb-safe' safe-area='0 inherit inherit' {
+             +view deep class='w-2 h-2 pt-safe pb-safe'
+           }
+         }
+         +view other class='pt-safe'",
+    );
+    let padding = |app: &App, id: &str| {
+        let p = get::<ComputedNode>(app, id).padding;
+        [p.min_inset.y, p.max_inset.x, p.max_inset.y, p.min_inset.x]
+    };
+    assert_eq!(get::<ComputedNode>(&app, "bar").size.y, 40.0);
+    assert_eq!(padding(&app, "bar"), [0.0, 90.0, 0.0, 8.0]);
+    assert_eq!(padding(&app, "inner"), [0.0; 4]);
+    assert_eq!(padding(&app, "rest"), [0.0, 0.0, 20.0, 0.0]);
+    assert_eq!(padding(&app, "deep"), [0.0; 4]);
+    assert_eq!(padding(&app, "other"), [0.0; 4]);
+    // Everyone hears about it when that changes, and those that are new or come from elsewhere.
+    send(
+        &mut app,
+        "@view w safe-area='50 0 30' safe-corners='70 0 0 0' { @view other }
+         @layer rest class='w-full flex-1' { +view new class='w-1 pb-safe' }",
+    );
+    assert_eq!(padding(&app, "bar"), [0.0, 8.0, 0.0, 70.0]);
+    assert_eq!(padding(&app, "deep"), [0.0, 0.0, 30.0, 0.0]);
+    assert_eq!(padding(&app, "new"), [0.0, 0.0, 30.0, 0.0]);
+    send(&mut app, "@view w { +view other class='pt-safe' }");
+    assert_eq!(padding(&app, "other"), [50.0, 0.0, 0.0, 0.0]);
+    send(&mut app, "@view w ~safe-area ~safe-corners");
+    for id in ["bar", "deep", "other"] {
+        assert_eq!(
+            padding(&app, id)[2..],
+            [0.0, if id == "bar" { 8.0 } else { 0.0 }]
+        );
+        assert_eq!(padding(&app, id)[0], 0.0);
+    }
+}
+
 /// Corners with the center of those of the closest rounded thing around them
 #[test]
 fn concentric_corners() {

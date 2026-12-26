@@ -4,6 +4,7 @@
 pub mod color;
 pub mod concentric;
 pub mod palette;
+pub mod safe;
 pub mod shadow;
 pub mod tailwind;
 pub mod theme;
@@ -39,7 +40,10 @@ const DEFAULT_ORDER_SCALE: f32 = 0.001;
 
 /// Resolve class + individual props. Individual props always override class-derived values.
 pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
-    let mut r = ViewProps::default();
+    let mut r = ViewProps {
+        safe: props.safe,
+        ..ViewProps::default()
+    };
     if let Some(ref class) = props.class {
         tailwind::apply_classes(&mut r, class);
     }

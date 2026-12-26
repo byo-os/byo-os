@@ -19,7 +19,7 @@ use crate::transition::config::{
 
 /// The classes that count with the current appearance, without what they depend on: with
 /// `dark:bg-black`, there is `bg-black` only in the dark.
-fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
+pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
     let theme = super::theme::current();
     class_str.split_whitespace().filter_map(move |mut class| {
         // There can be several.
@@ -395,6 +395,9 @@ fn ensure_rect(opt: &mut Option<ByoRect>) -> &mut UiRect {
 // ---------------------------------------------------------------------------
 
 fn apply_class(props: &mut ViewProps, class: &str) {
+    if super::safe::apply_class(props, class) {
+        return;
+    }
     // ── Exact matches ─────────────────────────────────────────────────
     match class {
         // Display

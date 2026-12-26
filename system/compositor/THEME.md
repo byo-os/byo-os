@@ -72,6 +72,11 @@ that the space between the two is as wide around the corner as it is along the e
 CSS has nothing like it yet, but there is a [proposal](https://github.com/w3c/csswg-drafts/issues/7707).
 SwiftUI has it as `concentric(minimum:)`.
 
+## What is covered
+
+Classes such as `pt-safe` make space for what is on top of a view. See
+[`SAFE_AREAS.md`](SAFE_AREAS.md).
+
 ## Classes for some appearances only
 
 A class can have what it depends on in front of it, or several of these:

@@ -100,6 +100,10 @@ in an app that then moves the focus, goes to the right object. For that, send th
 down, in logical pixels. So `delta-y` is negative when scrolling down. One step of a wheel
 is 20.
 
+## Fingers and pens
+
+Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`.
+
 ## Locked pointers
 
 Games and 3D editors care about how far the mouse moves, not where it is. While a view with

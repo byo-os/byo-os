@@ -1,0 +1,336 @@
+//! Safe areas: how much at the edges of a view is covered by something else, such as the buttons
+//! of its window. See `SAFE_AREAS.md`.
+//!
+//! Whoever covers it says so with `safe-area` and `safe-corners`. All that is inside inherits it,
+//! until something makes space for it with a class like `pt-safe`. That only depends on props, not
+//! on where things end up, so it is known before the layout.
+
+use std::collections::HashMap;
+
+use bevy::prelude::*;
+
+use crate::props::types::{ByoRect, ByoVal, parse_f32};
+use crate::props::view::ViewProps;
+
+/// How much is covered, in logical pixels
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct SafeArea {
+    /// At the top, right, bottom and left
+    pub edges: [f32; 4],
+    /// How wide what covers the corners is: top left, top right, bottom right, bottom left. It is
+    /// as high as that edge.
+    pub corners: [f32; 4],
+}
+
+const TOP: usize = 0;
+const RIGHT: usize = 1;
+const BOTTOM: usize = 2;
+const LEFT: usize = 3;
+
+/// Change `values` to what a prop says: 1, 2, 3 or 4 of them, as for `padding`. Those that are
+/// `inherit` stay.
+fn set(values: &mut [f32; 4], prop: &str) {
+    let words: Vec<_> = prop.split_whitespace().collect();
+    let which = match words.len() {
+        1 => [0; 4],
+        2 => [0, 1, 0, 1],
+        3 => [0, 1, 2, 1],
+        4 => [0, 1, 2, 3],
+        _ => return,
+    };
+    for (value, i) in values.iter_mut().zip(which) {
+        let word = words[i].strip_suffix("px").unwrap_or(words[i]);
+        if let Some(new) = parse_f32(word) {
+            *value = new.max(0.0);
+        }
+    }
+}
+
+/// What a class like `pt-safe`, `px-safe-top-or-2` or `h-safe-top` changes
+struct Class<'a> {
+    /// `pt`, `mx`, `bottom`, `min-h` …
+    name: &'a str,
+    /// Next to what is in the corners of this edge, instead of the edge itself
+    beside: Option<usize>,
+    /// `-offset-4`: that much more
+    offset: f32,
+    /// `-or-4`: at least that
+    least: f32,
+}
+
+impl<'a> Class<'a> {
+    fn parse(class: &'a str) -> Option<Self> {
+        let (name, rest) = class.split_once("-safe")?;
+        let (beside, rest) = if let Some(rest) = rest.strip_prefix("-top") {
+            (Some(TOP), rest)
+        } else if let Some(rest) = rest.strip_prefix("-bottom") {
+            (Some(BOTTOM), rest)
+        } else {
+            (None, rest)
+        };
+        let spacing = |text| match super::tailwind::spacing_scale(text) {
+            Some(Val::Px(value)) => Some(value),
+            _ => None,
+        };
+        let (mut offset, mut least) = (0.0, 0.0);
+        if let Some(value) = rest.strip_prefix("-offset-") {
+            offset = spacing(value)?;
+        } else if let Some(value) = rest.strip_prefix("-or-") {
+            least = spacing(value)?;
+        } else if !rest.is_empty() {
+            return None;
+        }
+        Some(Self {
+            name,
+            beside,
+            offset,
+            least,
+        })
+    }
+
+    /// Which edges it is about, if it is about any
+    fn edges(&self) -> Option<[bool; 4]> {
+        let name = match self.name.strip_prefix(['p', 'm']) {
+            Some(rest) if rest.len() <= 1 => rest,
+            _ => self.name,
+        };
+        let edges = match name {
+            "" | "inset" => [true; 4],
+            "x" | "inset-x" => [false, true, false, true],
+            "y" | "inset-y" => [true, false, true, false],
+            "t" | "top" => [true, false, false, false],
+            "r" | "right" => [false, true, false, false],
+            "b" | "bottom" => [false, false, true, false],
+            "l" | "left" => [false, false, false, true],
+            _ => return None,
+        };
+        // Only the sides are beside something.
+        let is_known = self.beside.is_none() || !(edges[TOP] || edges[BOTTOM]);
+        is_known.then_some(edges)
+    }
+
+    /// The corner that is covered at this end of the edge that this is beside
+    fn corner(&self, side: usize) -> Option<usize> {
+        Some(match (self.beside?, side) {
+            (TOP, LEFT) => 0,
+            (TOP, _) => 1,
+            (_, LEFT) => 3,
+            _ => 2,
+        })
+    }
+
+    fn value(&self, area: &SafeArea, side: usize) -> Val {
+        let covered = match self.corner(side) {
+            Some(corner) => area.corners[corner],
+            None => area.edges[side],
+        };
+        Val::Px((covered + self.offset).max(self.least))
+    }
+}
+
+/// Apply a class about safe areas. Returns whether it is one.
+pub fn apply_class(props: &mut ViewProps, class: &str) -> bool {
+    let Some(class) = Class::parse(class) else {
+        return false;
+    };
+    let area = props.safe;
+    if let (Some(edge), "h" | "min-h" | "max-h") = (class.beside, class.name) {
+        let height = Some(ByoVal(class.value_of_edge(&area, edge)));
+        match class.name {
+            "h" => props.height = height,
+            "min-h" => props.min_height = height,
+            _ => props.max_height = height,
+        }
+        return true;
+    }
+    let Some(edges) = class.edges() else {
+        return false;
+    };
+    let is_padding = class.name.starts_with('p');
+    for side in (0..4).filter(|side| edges[*side]) {
+        let value = class.value(&area, side);
+        if !is_padding && !class.name.starts_with('m') {
+            let offset = match side {
+                TOP => &mut props.top,
+                RIGHT => &mut props.right,
+                BOTTOM => &mut props.bottom,
+                _ => &mut props.left,
+            };
+            *offset = Some(ByoVal(value));
+            continue;
+        }
+        let rect = match is_padding {
+            true => &mut props.padding,
+            false => &mut props.margin,
+        };
+        let rect = &mut rect.get_or_insert(ByoRect(UiRect::ZERO)).0;
+        *match side {
+            TOP => &mut rect.top,
+            RIGHT => &mut rect.right,
+            BOTTOM => &mut rect.bottom,
+            _ => &mut rect.left,
+        } = value;
+    }
+    true
+}
+
+impl Class<'_> {
+    fn value_of_edge(&self, area: &SafeArea, edge: usize) -> Val {
+        Val::Px((area.edges[edge] + self.offset).max(self.least))
+    }
+}
+
+/// What is still covered for those inside of a view: what it says itself, without what it has
+/// made space for
+fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
+    let mut area = around;
+    if area != SafeArea::default() {
+        for class in super::tailwind::applicable(props.class.as_deref().unwrap_or_default()) {
+            let Some(class) = Class::parse(class) else {
+                continue;
+            };
+            for side in 0..4 {
+                if !class.edges().is_some_and(|e| e[side]) {
+                    continue;
+                }
+                if let Some(corner) = class.corner(side) {
+                    area.corners[corner] = 0.0;
+                    continue;
+                }
+                area.edges[side] = 0.0;
+                // Next to or below something, one isn't in its corner any more.
+                let corners = match side {
+                    TOP => [0, 1],
+                    RIGHT => [1, 2],
+                    BOTTOM => [2, 3],
+                    _ => [3, 0],
+                };
+                for corner in corners {
+                    area.corners[corner] = 0.0;
+                }
+            }
+        }
+    }
+    if let Some(edges) = &props.safe_area {
+        set(&mut area.edges, edges);
+    }
+    if let Some(corners) = &props.safe_corners {
+        set(&mut area.corners, corners);
+    }
+    area
+}
+
+/// What is covered in those that are inside of each view, unless that is nothing
+#[derive(Default)]
+pub struct Insides(HashMap<Entity, SafeArea>);
+
+/// Tell each view what is covered around it, before the classes are looked at.
+#[allow(clippy::type_complexity)]
+pub fn inherit_safe_areas(
+    mut queries: ParamSet<(
+        Query<Entity, (With<ViewProps>, Or<(Changed<ViewProps>, Changed<ChildOf>)>)>,
+        Query<&mut ViewProps>,
+    )>,
+    parents: Query<&ChildOf>,
+    children: Query<&Children>,
+    mut insides: Local<Insides>,
+) {
+    let insides = &mut insides.0;
+    let mut stack: Vec<_> = queries.p0().iter().map(|entity| (entity, None)).collect();
+    let mut views = queries.p1();
+    insides.retain(|entity, _| views.contains(*entity));
+    while let Some((entity, around)) = stack.pop() {
+        if !views.contains(entity) {
+            // There can still be some in it.
+            stack.extend(children.of(entity).map(|c| (c, around)));
+            continue;
+        }
+        let around = around.unwrap_or_else(|| {
+            let mut ancestors = parents.iter_ancestors(entity);
+            let parent = ancestors.find(|a| views.contains(*a));
+            let found = parent.and_then(|p| insides.get(&p));
+            found.copied().unwrap_or_default()
+        });
+        let mut props = views.get_mut(entity).expect("just checked");
+        // It may have been replaced, and not know it any more.
+        if props.safe != around {
+            props.safe = around;
+        }
+        let new = inside(&props, around);
+        let old = match new == SafeArea::default() {
+            true => insides.remove(&entity),
+            false => insides.insert(entity, new),
+        };
+        if old.unwrap_or_default() != new {
+            stack.extend(children.of(entity).map(|c| (c, Some(new))));
+        }
+    }
+}
+
+/// The direct children, if there are any
+trait DirectChildren {
+    fn of(&self, entity: Entity) -> impl Iterator<Item = Entity>;
+}
+
+impl DirectChildren for Query<'_, '_, &Children> {
+    fn of(&self, entity: Entity) -> impl Iterator<Item = Entity> {
+        self.get(entity).into_iter().flat_map(|c| c.iter())
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    const AREA: SafeArea = SafeArea {
+        edges: [36.0, 0.0, 20.0, 0.0],
+        corners: [0.0, 90.0, 0.0, 0.0],
+    };
+
+    fn with(class: &str) -> ViewProps {
+        let props = ViewProps {
+            safe: AREA,
+            class: Some(class.into()),
+            ..default()
+        };
+        super::super::resolve_view_props(&props)
+    }
+
+    #[test]
+    fn classes() {
+        let padding = |class: &str| with(class).padding.unwrap().0;
+        assert_eq!(
+            padding("p-2 pt-safe pb-safe-offset-4"),
+            UiRect::new(Val::Px(8.0), Val::Px(8.0), Val::Px(36.0), Val::Px(36.0))
+        );
+        assert_eq!(
+            padding("px-safe-top-or-2"),
+            UiRect::horizontal(Val::Px(8.0)).with_right(Val::Px(90.0))
+        );
+        assert_eq!(padding("p-safe").bottom, Val::Px(20.0));
+        assert_eq!(with("h-safe-top-or-11").height.unwrap().0, Val::Px(44.0));
+        assert_eq!(with("h-safe-top").height.unwrap().0, Val::Px(36.0));
+        assert_eq!(
+            with("bottom-safe-offset-2").bottom.unwrap().0,
+            Val::Px(28.0)
+        );
+        assert_eq!(with("mb-safe").margin.unwrap().0.bottom, Val::Px(20.0));
+        assert!(with("pt-safe-top pt-safety w-safe").padding.is_none());
+    }
+
+    #[test]
+    fn only_once() {
+        let mut props = ViewProps {
+            class: Some("pt-safe".into()),
+            ..default()
+        };
+        let below = super::inside(&props, AREA);
+        assert_eq!(
+            (below.edges, below.corners),
+            ([0.0, 0.0, 20.0, 0.0], [0.0; 4])
+        );
+        // What it says itself is about what is in it.
+        props.safe_area = Some("4 inherit 0 inherit".into());
+        assert_eq!(super::inside(&props, AREA).edges, [4.0, 0.0, 0.0, 0.0]);
+    }
+}
