@@ -111,8 +111,12 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
     agenda.bar.update("bar-top", bar, page);
     let is_narrow = agenda.width > 0.0 && agenda.width < NARROW;
     let class = match (is_narrow, agenda.chosen.is_some()) {
-        (false, _) => "w-[272px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric",
-        (true, true) => "absolute left-0 top-0 w-full h-full flex-col bg-surface rounded-concentric",
+        (false, _) => {
+            "w-[272px] h-full shrink-0 flex-col border-r border-line-faint bg-raised rounded-l-concentric"
+        }
+        (true, true) => {
+            "absolute left-0 top-0 w-full h-full flex-col bg-surface rounded-concentric"
+        }
         (true, false) => "hidden",
     };
     let side = [
@@ -120,6 +124,13 @@ pub fn all(agenda: &mut Agenda, page: &mut Page) {
         val("order", if is_narrow { "1" } else { "0" }),
     ];
     page.patch("view", "side", &side);
+    // The buttons of the window are over the side, if it is there.
+    let corners = if is_narrow {
+        "inherit"
+    } else {
+        "0 inherit inherit inherit"
+    };
+    page.patch("view", "main", &[val("safe-corners", corners)]);
     let side = side_parts(agenda);
     agenda.side.update("side", side, page);
     let is_month = agenda.mode == Mode::Month;
@@ -197,13 +208,14 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         Mode::Week => "week",
         Mode::Month => "month",
     };
-    let modes = Part::new("segmented", "mode", |id, page| {
-        let props = [
-            val("options", "day=Day\nweek=Week\nmonth=Month"),
-            val("value", mode),
-            val("events", "change"),
-        ];
-        page.put("segmented", id, &props);
+    let modes = Part::new("button-group", "modes", |id, page| {
+        page.put_with("button-group", id, &[], |page| {
+            for (name, label) in [("day", "Day"), ("week", "Week"), ("month", "Month")] {
+                let mut props = vec![val("label", label)];
+                props.extend((name == mode).then(|| flag("selected")));
+                page.put("button", &format!("do-{name}"), &props);
+            }
+        });
     });
     let new = Part::new("button", "do-new", |id, page| {
         let props = [

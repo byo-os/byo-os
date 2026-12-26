@@ -721,7 +721,6 @@ impl Agenda {
                     self.ask("import", &[val("path", path)], Asked::Other);
                 }
             }
-            ("mode", "change") => return self.act(value, seat),
             ("find", "input") => {
                 value.trim().clone_into(&mut self.text);
                 self.results.clear();

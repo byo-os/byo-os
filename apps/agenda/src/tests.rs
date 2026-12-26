@@ -83,7 +83,7 @@ fn a_month() {
 #[test]
 fn a_week() {
     let mut t = Test::new();
-    let out = t.send("!change 0 mode value=week");
+    let out = t.send("!press 0 do-week");
     assert!(out.contains("from=2026-12-21 to=2026-12-28"), "{out}");
     assert!(out.contains("scroll-to hours y=384"), "{out}");
     let seq = t.0.next;
