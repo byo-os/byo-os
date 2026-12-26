@@ -161,6 +161,22 @@ profile = "hardware"
 process = "app-byo-agenda*"
 profile = "calendar"
 
+# Task Manager ends programs.
+[profile.task-manager]
+rules = ["allow end *"]
+
+[[match]]
+process = "app-byo-task-manager*"
+profile = "task-manager"
+
+# Device Info shows networks, but doesn't change them.
+[profile.device-info]
+rules = ["allow observe network,bluetooth-device"]
+
+[[match]]
+process = "app-byo-device-info*"
+profile = "device-info"
+
 # The app for passwords
 [[match]]
 process = "app-byo-keyring*"

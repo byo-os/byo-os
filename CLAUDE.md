@@ -754,7 +754,8 @@ than those, `services/toolkits` needs it, too. See [`services/toolkits/TOOLKITS.
 
 `byo-settings` works like `defaults` on a Mac: domains with keys, in TOML files that people can
 edit. A `setting` object is told about one with `!change`, and `.set` changes it. `appearance` and
-`key-bindings` (whether ⌘ is used as on a Mac) are made from them. See
+`key-bindings` (whether ⌘ is used as on a Mac) are made from them. `byo-config-editor` shows and changes all of them, with
+`?read` and `?edit`. See
 [`services/settings/SETTINGS.md`](services/settings/SETTINGS.md).
 
 ### Sound, networks and power
@@ -767,6 +768,12 @@ NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` 
 
 `byo-calendar` reads and writes folders of `.ics` files, reminds of what is in them, and answers `?events`. The app for
 them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
+
+### Small apps
+
+`byo-notes` keeps Markdown files in folders. `byo-editor` changes text files, plain or `.rtf`. Both use the `text-field` of the
+text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3. `byo-task-manager` shows processes, how busy the
+computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
 
 ### Passwords
 

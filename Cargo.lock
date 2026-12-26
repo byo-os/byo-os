@@ -2248,6 +2248,16 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-calculator"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-calendar"
 version = "0.1.0"
 dependencies = [
@@ -2306,6 +2316,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-config-editor"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "toml_edit 0.22.27",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-controls"
 version = "0.1.0"
 dependencies = [
@@ -2338,6 +2360,29 @@ dependencies = [
 
 [[package]]
 name = "byo-desktop"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-device-info"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "serde_json",
+ "sysinfo",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-editor"
 version = "0.1.0"
 dependencies = [
  "byo",
@@ -2468,6 +2513,18 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-notes"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "notify",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-orchestrator"
 version = "0.1.0"
 dependencies = [
@@ -2593,6 +2650,18 @@ dependencies = [
  "byo-kit",
  "notify",
  "toml_edit 0.22.27",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
+name = "byo-task-manager"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "jiff",
+ "sysinfo",
  "tracing",
  "tracing-subscriber",
 ]
@@ -5215,6 +5284,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "objc2-open-directory"
+version = "0.3.2"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "bb82bed227edf5201dfedf072bba4015a33d3d4a98519837295a90f0a23f676d"
+dependencies = [
+ "objc2 0.6.4",
+ "objc2-core-foundation",
+ "objc2-foundation 0.3.2",
+]
+
+[[package]]
 name = "objc2-quartz-core"
 version = "0.2.2"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -6473,6 +6553,7 @@ dependencies = [
  "ntapi",
  "objc2-core-foundation",
  "objc2-io-kit",
+ "objc2-open-directory",
  "windows",
 ]
 
