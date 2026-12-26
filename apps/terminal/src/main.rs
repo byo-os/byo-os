@@ -8,7 +8,7 @@ mod keys;
 mod pty;
 
 use std::collections::HashMap;
-use std::io::{self, Read};
+use std::io;
 use std::path::PathBuf;
 use std::sync::mpsc::{self, RecvTimeoutError, Sender};
 use std::time::{Duration, Instant};
@@ -21,6 +21,7 @@ use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::uri;
 
 use keys::{Modes, Mods, Press};
 use pty::{Console, Output, Program, Pty, Size};
@@ -40,6 +41,9 @@ const STEP: f32 = 20.0;
 
 /// More than this isn't pasted.
 const MAX_PASTE: u64 = 16 * 1024 * 1024;
+
+/// The files that were copied, or addresses of something else
+const LIST: &str = "text/uri-list";
 
 const TEXT: &str = "text/plain;charset=utf-8,text/plain";
 
@@ -126,13 +130,23 @@ enum Asked {
         seat: String,
         is_primary: bool,
     },
-    Paste(u64),
+    Paste(u64, Source),
     /// What was written to the console that a terminal shows
     Output(u64),
 }
 
+/// What to paste, or what was dropped
+#[derive(Clone)]
+struct Source {
+    id: String,
+    /// It has a list of files, or only text.
+    has_list: bool,
+    is_drag: bool,
+}
+
 struct Clip {
     id: String,
+    has_list: bool,
     /// If it is ours
     text: Option<String>,
 }
@@ -325,7 +339,7 @@ impl Terminal {
             val(
                 "events",
                 "keydown, textinput, composition, pointerdown, pointermove, pointerup, scroll, \
-                 focus, blur",
+                 focus, blur, dragover",
             ),
             val("cursor", "text"),
             flag("focusable"),
@@ -852,10 +866,77 @@ impl Terminal {
         match clip.text.clone() {
             Some(text) => self.insert(id, &text, now),
             None => {
-                let from = clip.id.clone();
-                self.ask("paste", &from, &[val("type", TEXT)], Asked::Paste(id));
+                let source = Source {
+                    id: clip.id.clone(),
+                    has_list: clip.has_list,
+                    is_drag: false,
+                };
+                self.fetch(id, source);
             }
         }
+    }
+
+    /// What it is comes with the answer. A list goes first, as files offer what is in them as text,
+    /// too, which nobody wants to have in a shell.
+    fn fetch(&mut self, id: u64, source: Source) {
+        let kind = if source.has_list { LIST } else { TEXT };
+        let from = source.id.clone();
+        self.ask(
+            "paste",
+            &from,
+            &[val("type", kind)],
+            Asked::Paste(id, source),
+        );
+    }
+
+    fn take_pasted(&mut self, id: u64, source: Source, props: &[Prop], now: Instant) {
+        let data = match (get(props, "text"), get(props, "data"), get(props, "path")) {
+            (Some(text), ..) => Ok(text.as_bytes().to_vec()),
+            (_, Some(data), _) => BASE64.decode(data).map_err(io::Error::other),
+            (_, _, Some(path)) => byo::memory::read(path, MAX_PASTE),
+            _ => Err(io::Error::other(get(props, "error").unwrap_or("empty"))),
+        };
+        let mut text = data.map(|d| String::from_utf8_lossy(&d).into_owned());
+        if source.has_list {
+            let list = text.as_deref().unwrap_or_default();
+            match keys::as_words(&uri::to_paths(list)) {
+                // Links to something else have a text, too.
+                words if words.is_empty() => {
+                    let has_list = false;
+                    return self.fetch(id, Source { has_list, ..source });
+                }
+                words => text = Ok(words),
+            }
+        }
+        if let Err(e) = &text {
+            tracing::warn!("can't paste that: {e}");
+        }
+        if source.is_drag {
+            let action = text.is_ok().then(|| val("action", "copy"));
+            self.say_dropped(&source.id, action.as_slice());
+        }
+        if let Ok(mut text) = text {
+            // One goes on after it, such as with the next file.
+            text.extend((source.is_drag && source.has_list).then_some(' '));
+            self.insert(id, &text, now);
+        }
+    }
+
+    /// Tell whoever has a drag whether we have got it.
+    fn say_dropped(&self, drag: &str, action: &[Prop]) {
+        self.out.batch(|em| em.message("dropped", drag, action));
+    }
+
+    /// We only ever take a copy.
+    fn takes(&self, id: u64, props: &[Prop]) -> bool {
+        let lists = |name: &str, one: &str| {
+            let all = get(props, name).unwrap_or_default();
+            all.split(',').any(|t| byo::mime::is_same(t.trim(), one))
+        };
+        let session = self.sessions.get(&id);
+        session.is_some_and(|s| !s.has_ended && !s.is_read_only)
+            && (lists("types", LIST) || lists("types", "text/plain"))
+            && get(props, "actions").is_none_or(|a| a.split(',').any(|a| a.trim() == "copy"))
     }
 
     fn insert(&mut self, id: u64, text: &str, now: Instant) {
@@ -873,6 +954,7 @@ impl Terminal {
         flag_if(&mut props, "primary", is_primary);
         let clip = Clip {
             id: id.clone(),
+            has_list: false,
             text: Some(text),
         };
         self.set_clip((seat.to_owned(), is_primary), clip);
@@ -904,22 +986,7 @@ impl Terminal {
                     self.offer(text.to_owned(), &seat, is_primary);
                 }
             }
-            Some(Asked::Paste(id)) => {
-                let text = match (get(props, "text"), get(props, "path")) {
-                    (Some(text), _) => text.to_owned(),
-                    (None, Some(path)) => {
-                        let mut data = Vec::new();
-                        let file = std::fs::File::open(path);
-                        let read = file.and_then(|f| f.take(MAX_PASTE).read_to_end(&mut data));
-                        if let Err(e) = read {
-                            tracing::warn!("can't read what was copied: {e}");
-                        }
-                        String::from_utf8_lossy(&data).into_owned()
-                    }
-                    _ => return,
-                };
-                self.insert(id, &text, now);
-            }
+            Some(Asked::Paste(id, source)) => self.take_pasted(id, source, props, now),
             Some(Asked::Output(id)) => self.got_output(id, props),
             None => {}
         }
@@ -1298,6 +1365,25 @@ impl Terminal {
             ("term", "composition") => {
                 self.show_composition(n, get(props, "text").unwrap_or_default());
             }
+            ("term", "dragover") => {
+                if !self.takes(n, props) {
+                    return vec![val("handled", "false")];
+                }
+                return vec![val("handled", "true"), val("action", "copy")];
+            }
+            ("term", "dragleave") => {}
+            ("term", "drop") => {
+                let source = Source {
+                    id: get(props, "drag").unwrap_or_default().to_owned(),
+                    has_list: has_list(props),
+                    is_drag: true,
+                };
+                match self.takes(n, props) {
+                    true => self.fetch(n, source),
+                    false => self.say_dropped(&source.id, &[]),
+                }
+                self.page(|page| page.focus(&format!("term{n}"), &seat));
+            }
             ("term", "focus" | "blur") => {
                 let is_focused = kind == "focus";
                 if let Some(session) = self.sessions.get_mut(&n) {
@@ -1367,7 +1453,7 @@ impl Terminal {
                     seat => seat,
                 };
                 if let Some(text) = get(props, "text").map(str::to_owned) {
-                    self.offer(text, seat, false);
+                    self.offer(text, seat, has(props, "primary"));
                 }
             }
             _ => {}
@@ -1390,7 +1476,12 @@ impl Terminal {
                 if !is_own {
                     let seat = get(&props, "seat").unwrap_or_default().to_owned();
                     let id = id.to_string();
-                    self.set_clip((seat, has(&props, "primary")), Clip { id, text: None });
+                    let clip = Clip {
+                        id,
+                        has_list: has_list(&props),
+                        text: None,
+                    };
+                    self.set_clip((seat, has(&props, "primary")), clip);
                 }
             }
             Command::Destroy { kind, id } if kind == "clipboard" => {
@@ -1430,6 +1521,11 @@ impl Terminal {
             _ => {}
         }
     }
+}
+
+fn has_list(props: &[Prop]) -> bool {
+    let types = get(props, "types").unwrap_or_default();
+    types.split(',').any(|t| byo::mime::is_same(t.trim(), LIST))
 }
 
 /// What was typed, or what the terminal says to a program by itself

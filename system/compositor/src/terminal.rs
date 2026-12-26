@@ -9,7 +9,7 @@ use alacritty_terminal::event::{Event, EventListener, WindowSize};
 use alacritty_terminal::grid::{Dimensions, Scroll};
 use alacritty_terminal::index::{Column, Line, Point, Side};
 use alacritty_terminal::selection::{Selection, SelectionType};
-use alacritty_terminal::term::TermMode;
+use alacritty_terminal::term::{ClipboardType, TermMode};
 use alacritty_terminal::vte::ansi::Rgb;
 use base64::Engine;
 use bevy::prelude::*;
@@ -147,7 +147,12 @@ pub fn tell_owners(
                 Event::ResetTitle => tell("title", Vec::new()),
                 Event::Bell => tell("bell", Vec::new()),
                 // Reading it would let any program see what was copied, so that isn't answered.
-                Event::ClipboardStore(_, text) => tell("copy", vec![Prop::val("text", text)]),
+                Event::ClipboardStore(which, text) => {
+                    let mut props = vec![Prop::val("text", text)];
+                    props
+                        .extend((which == ClipboardType::Selection).then(|| Prop::flag("primary")));
+                    tell("copy", props);
+                }
                 _ => {}
             }
         }

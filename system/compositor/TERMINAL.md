@@ -31,7 +31,7 @@ the screen.
 | `grid`    | `cols`, `rows`, `cell-width` and `cell-height`, at first and if it changes     |
 | `title`   | The program wants this `title`, or none                                        |
 | `bell`    |                                                                                |
-| `copy`    | It wants to copy `text`. Reading the clipboard is never answered               |
+| `copy`    | It wants to copy `text`, with OSC 52. The flag `primary` is for the middle button. Reading the clipboard is never answered |
 | `reply`   | `data` in base64, to give to the program. It is the answer to a question of it |
 | `mode`    | How it wants keys and the mouse. These flags are all that is on: `app-cursor`, `app-keypad`, `bracketed-paste`, `sgr-mouse`, `focus-events`, `alternate-screen`, `alternate-scroll`, `disambiguate`; and `mouse=click`, `drag` or `motion` |
 
@@ -58,7 +58,10 @@ programs expect.
   then. "Secure keyboard entry" in its menu turns that on for everything.
 - **Pasting** never has control characters in it, so that it can't press Enter after a trick to
   end the pasting. Line breaks are left, so shells without bracketed paste do run lines.
-- **Copying** by programs only works in the terminal that has the focus.
+- **Files** that are pasted or dropped are paths, quoted for shells. Whoever has copied a text file
+  offers what is in it, too, but that would run as commands.
+- **Copying** by programs (OSC 52, as in tmux and Neovim, also over SSH) only works in the terminal
+  that has the focus.
 - Programs in it have `BYO_SOCKET`, so `byo-attach ./app` shows windows from there, and `xdg-open`
   opens files. These get in through the front door, with the rules for all apps. See
   [`FIREWALL.md`](../orchestrator/FIREWALL.md).

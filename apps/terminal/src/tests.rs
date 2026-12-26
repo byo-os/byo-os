@@ -162,6 +162,47 @@ fn copying() {
 }
 
 #[test]
+fn pasting_and_dropping() {
+    let mut test = Test::new("stty raw -echo; echo ok; head -c 30 | tr ' ' _; read a");
+    test.wait_for("ok");
+    test.send("!focus 0 term2 +key-bindings s:k style=mac");
+    // Not what is in the file, which it offers as text, too
+    test.send("+clipboard x:f seat=c:s types=\"text/uri-list,text/plain\"");
+    let out = test.send("!keydown 0 term2 key=v mod-meta seat=c:s");
+    has_all(&out, &["?paste 1 x:f type=text/uri-list"]);
+    test.send(".paste 1 text=\"file:///a%20b\r\nfile:///c%27\r\n\"");
+    // Links aren't files.
+    let out = test.send("!keydown 1 term2 key=v mod-meta seat=c:s");
+    has_all(&out, &["?paste 2 x:f type=text/uri-list"]);
+    let out = test.send(".paste 2 text=\"https://x.y/\"");
+    has_all(&out, &["?paste 3 x:f type=\"text/plain"]);
+    test.send(".paste 3 text=link");
+
+    let over = "term2 drag=x:d types=\"image/png,text/uri-list\" seat=c:s";
+    let out = test.send(&format!(
+        "!dragover 0 {over} actions=\"copy,move\" action=move"
+    ));
+    has_all(&out, &["!ack dragover 0 handled=true action=copy"]);
+    let out = test.send(&format!("!dragover 1 {over} actions=move"));
+    has_all(&out, &["handled=false"]);
+    let out = test.send("!dragover 2 term2 drag=x:d types=image/png seat=c:s");
+    has_all(&out, &["handled=false"]);
+    let out = test.send(&format!("!drop 0 {over} actions=\"copy,move\" action=copy"));
+    has_all(&out, &["?paste 4 x:d type=text/uri-list", ".focus term2"]);
+    let out = test.send(".paste 4 text=\"file:///it%27s\"");
+    has_all(&out, &[".dropped x:d action=copy"]);
+    let text = test.wait_for("s'");
+    assert!(text.contains(r"'/a_b'_'/c'\'''link'/it'\''s'_"), "{text}");
+    let out = test.send(&format!("!drop 1 {over} action=copy"));
+    let seq = out.split_once("?paste ").unwrap().1;
+    let seq: u32 = seq.split_once(' ').unwrap().0.parse().unwrap();
+    // It is gone, and has no text either.
+    test.send(&format!(".paste {seq} error=gone"));
+    let out = test.send(&format!(".paste {} error=gone", seq + 1));
+    has_all(&out, &[".dropped x:d\n"]);
+}
+
+#[test]
 fn programs_with_a_mouse() {
     let mut test =
         Test::new("stty raw -echo; echo ok; dd bs=1 count=18 2>/dev/null | od -An -c; read a");

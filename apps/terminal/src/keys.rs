@@ -1,5 +1,7 @@
 //! What programs in a terminal get for keys, the mouse and what is pasted.
 
+use std::path::PathBuf;
+
 use byo::Prop;
 use byo_kit::props::{get, has};
 
@@ -174,6 +176,31 @@ pub fn encode(key: &str, mods: Mods, modes: Modes) -> Option<Vec<u8>> {
     Some(text.into_bytes())
 }
 
+/// Files as words for a shell, so that nothing in their names means anything to it
+pub fn as_words(paths: &[PathBuf]) -> String {
+    let is_plain = |c: char| c.is_alphanumeric() || "/._-+:@%,".contains(c);
+    let word = |path: &PathBuf| {
+        let path = path.to_string_lossy();
+        if path.chars().any(char::is_control) {
+            // Bash and others know these, and only there.
+            let one = |c: char| match c {
+                '\\' | '\'' => format!("\\{c}"),
+                c if c.is_control() => {
+                    let bytes = c.to_string().into_bytes();
+                    bytes.iter().map(|b| format!("\\x{b:02x}")).collect()
+                }
+                c => c.to_string(),
+            };
+            return format!("$'{}'", path.chars().map(one).collect::<String>());
+        }
+        match path.chars().all(is_plain) {
+            true => path.into_owned(),
+            false => format!("'{}'", path.replace('\'', r"'\''")),
+        }
+    };
+    paths.iter().map(word).collect::<Vec<_>>().join(" ")
+}
+
 /// What is pasted is only text. Otherwise, a web page could have a key in it that ends the
 /// pasting, and a command after that.
 pub fn paste(text: &str, modes: Modes) -> Vec<u8> {
@@ -240,6 +267,25 @@ mod tests {
         data.map_or("none".into(), |d| {
             String::from_utf8(d).unwrap().replace('\x1b', "^")
         })
+    }
+
+    #[test]
+    fn files_are_words() {
+        let words = |paths: &[&str]| {
+            let paths: Vec<PathBuf> = paths.iter().map(PathBuf::from).collect();
+            as_words(&paths)
+        };
+        assert_eq!(words(&["/a/ü-1.txt", "/b c"]), "/a/ü-1.txt '/b c'");
+        assert_eq!(words(&["/it's $(x) `y`!"]), r"'/it'\''s $(x) `y`!'");
+        assert_eq!(words(&["/a\nrm 'x"]), r"$'/a\x0arm \'x'");
+        // Bash gets back what it was.
+        let path = "/a\u{1b}é\u{85}0' \\ \"$HOME\"\n;&|*?~#";
+        let script = format!("printf %s {} {}", words(&[path]), words(&["/$x ' y"]));
+        let output = std::process::Command::new("bash")
+            .args(["-c", &script])
+            .output();
+        let output = output.unwrap().stdout;
+        assert_eq!(String::from_utf8(output).unwrap(), format!("{path}/$x ' y"));
     }
 
     #[test]
