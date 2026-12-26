@@ -23,6 +23,7 @@ members = [
     "apps/clipboard-history",
     "apps/torrents",
     "apps/maps",
+    "apps/video-editor",
     "apps/color-picker",
     "services/pickers",
     "apps/reminders",

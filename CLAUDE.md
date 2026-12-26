@@ -793,6 +793,7 @@ the profile `contacts` or `people` may ask. The app is `byo-address-book`. See
 `byo-notes` keeps Markdown files in folders. `byo-editor` changes text files, plain or `.rtf`. Both use the `text-field` of the
 text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3. `byo-task-manager` shows processes, how busy the
 computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
+`byo-video-editor` cuts, crops, combines and converts videos with the program `ffmpeg`, and plays them with `media-view`.
 `byo-solitaire` and `byo-minefield` are games, with pieces from `byo-os/games` or their own drawings.
 
 ### Licenses

@@ -3046,6 +3046,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-video-editor"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-capture",
+ "byo-kit",
+ "libc",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-viewer"
 version = "0.1.0"
 dependencies = [

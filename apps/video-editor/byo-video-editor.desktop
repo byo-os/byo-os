@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Video editor
+GenericName=Cut and convert videos
+Comment=Cut, crop, combine and convert videos, and take the sound out of them
+Keywords=video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg;
+Icon=video-x-generic
+X-BYO-Icon=sf:film
+Exec=byo-video-editor %F
+Categories=AudioVideo;Video;AudioVideoEditing;
+MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;video/mpeg;video/ogg;video/mp2t;video/3gpp;video/x-m4v;
+StartupWMClass=org.byo.VideoEditor
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
