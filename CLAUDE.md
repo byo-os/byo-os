@@ -819,7 +819,7 @@ The focus belongs to a `seat`: a person with their keyboards and pointers. There
 several, each with its own focus, which doesn't depend on what is on top. Input
 methods are ordinary clients that make an `ime` object, and get keys before the app
 does. Apps get text as `textinput`, wherever it comes from. The text daemon owns
-`text-field`, with a caret, selection and undo history per seat, and edits it with verbs
+`text-field` (with `multiline` and `rich`, too), with a caret, selection and undo history per seat, and edits it with verbs
 like `.move` and `.delete`, which keys are only bound to. A `shortcut` object is a key that works
 wherever the focus is. See
 [`system/compositor/INPUT.md`](system/compositor/INPUT.md).

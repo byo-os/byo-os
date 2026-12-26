@@ -291,7 +291,7 @@ fn the_clipboard_is_shared() {
     );
     has(
         &t.send("?paste 7 text:copy2 type=text/plain"),
-        ".paste 7 text=one",
+        ".paste 7 type=\"text/plain;charset=utf-8\" text=one",
     );
     // Someone else copies something. What was selected last isn't the same.
     has_not(
@@ -515,4 +515,67 @@ fn words_that_are_wrong() {
     has_not(&out, "border-dotted");
     let mut t = Test::new("menu=none");
     has(&t.event("pointerdown", "button=2"), "handled=false");
+}
+
+#[test]
+fn rich_text() {
+    let mut t = Test::new(
+        "multiline rich events=\"input, format\" value=\"Title\\none two\" spans=\"6-9 bold\" \
+         paragraphs=\"0 heading-1\"",
+    );
+    let out = t.send("?expand 1 app:f kind=text-field multiline rich events=\"input, format\"");
+    has(&out, "spans=\"0-3 font-bold\"");
+    has(&out, "text-2xl font-bold");
+    // ⌘B, and typing goes on like that.
+    let out = t.event("keydown", "key=b mod-meta");
+    has(&out, "!format 1 app:f paragraph=plain bold seat=c:s");
+    has_not(&out, "!input");
+    let out = t.event("textinput", "text=x");
+    has(
+        &out,
+        "value=\"Title\\none twox\" seat=c:s spans=\"6-9 bold, 13-14 bold\"",
+    );
+    has(&out, "paragraphs=\"0 heading-1\"");
+    // A list
+    t.event("keydown", "key=Enter");
+    t.event("textinput", "text=1.");
+    let out = t.event("textinput", "text=\" \"");
+    has(&out, "+text app_-f-m2-text content=1. class=\"select-none");
+    has(&out, "paragraphs=\"0 heading-1, 2 number\"");
+    t.event("textinput", "text=a");
+    has(&t.event("keydown", "key=Enter"), "content=2.");
+    has(&t.event("keydown", "key=Backspace"), "-view app_-f-m3");
+
+    // Others get HTML, or text.
+    t.send(".select app:f");
+    has(
+        &t.event("keydown", "key=c mod-meta"),
+        "types=\"text/html,text/plain;charset=utf-8\"",
+    );
+    let out = t.send("?paste 0 text:copy2 type=text/html");
+    has(&out, "type=text/html");
+    has(&out, "<h1>Title</h1><p><b>one</b>");
+    has(
+        &t.send("?paste 0 text:copy2 type=text/plain"),
+        "text=\"Title\\none",
+    );
+    let out = t.event("keydown", "key=v mod-meta mod-shift");
+    has(&out, "spans=\"\" paragraphs=\"0 heading-1\"");
+    t.send("+clipboard x:c seat=c:s types=\"text/html,text/plain\"");
+    t.send(".select app:f");
+    has(
+        &t.event("keydown", "key=v mod-meta"),
+        "type=\"text/html,text/plain;",
+    );
+    let out = t.send(".paste 0 type=text/html text=\"<i>a</i>b\"");
+    has(&out, "value=ab seat=c:s spans=\"0-1 italic\"");
+    t.send(".select app:f");
+    let out = t.send(".format app:f link=https://byo.org");
+    has(
+        &out,
+        "spans=\"0-1 italic link=https://byo.org, 1-2 link=https://byo.org\"",
+    );
+    // An ordinary field has none.
+    let mut t = Test::new("default-value=a");
+    has(&t.event("keydown", "key=b mod-meta"), "handled=false");
 }

@@ -235,6 +235,7 @@ history in it.
 | `menu`          | With `none`, the app shows a menu for the right button itself                       |
 | `variant`       | `inline` takes the place of a name while someone changes it. `plain` fills what it is in, without a border, such as in an editor |
 | `class`         | More classes for the field, such as its size                                        |
+| `rich`          | It has styles, see [below](#rich-text)                                              |
 | `disabled`      |                                                                                     |
 | `autofocus`     |                                                                                     |
 
@@ -253,12 +254,37 @@ send those as messages:
 | `.newline` `.open`               | Break the line, before or after the caret          |
 | `.transpose`                     | `by` `character` or `word`: exchange the two around the caret |
 | `.case`                          | `to` `upper`, `lower` or `title`                   |
-| `.cut` `.copy` `.paste`          |                                                    |
+| `.format`                        | `style`, `paragraph` or `link`, see [below](#rich-text) |
+| `.cut` `.copy` `.paste`          | `.paste` with `plain` leaves styles out            |
 | `.undo` `.redo`                  |                                                    |
 
 `by` is `character`, `word`, `line`, `paragraph` (up to a line break), `block` (up to an empty line) or `all`, and
 with several lines also `row` (up or down) and `page`. `to` is `forward` or `backward`:
 `.move notes:name by=word to=backward extend seat=compositor:seat`.
+
+### Rich text
+
+```
++text-field doc multiline rich value="Title\nSome bold text" spans="11-15 bold" paragraphs="0 heading-1"
+!input 0 doc value="Title\nSome bold text!" spans="11-15 bold" paragraphs="0 heading-1" seat=compositor:seat
+```
+
+- `spans` are ranges of characters, without the end, with any of `bold`, `italic`, `underline`, `strike`, `code` and
+  `link=https://…`. In a link, a comma is `%2C`.
+- `paragraphs` are numbers of paragraphs, or ranges such as `2-5`, with `heading-1` to `heading-3`, `bullet`, `number`, `quote` or
+  `code`. All others are `plain`.
+
+`.format doc style=bold` turns that on for what is selected, or for what is typed next, and off if it is on already.
+`paragraph=bullet` works the same way. `link=https://…` makes a link, and `link=""` removes it. For the
+buttons that do this, `!format` says how what is selected looks, if `events` has it:
+`!format 3 doc bold paragraph=bullet seat=compositor:seat`.
+
+⌘B, ⌘I, ⌘U, ⌘E (code) and ⇧⌘X are for styles. ⌥⌘1 to ⌥⌘3 are for headings, ⌥⌘0 for none, and ⇧⌘7, ⇧⌘8 and ⇧⌘9 for numbers, bullets and
+quotes. `- `, `1. `, `# `, `> ` and so on at the start of a paragraph turn it into what that is in Markdown, and undoing
+that brings back what was typed. Lists go on with Enter, until there is an empty item.
+
+It is on the clipboard as `text/html` as well, and HTML from other programs keeps what the field knows. ⇧⌘V pastes the
+text only.
 
 ### Spelling
 

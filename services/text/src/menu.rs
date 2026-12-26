@@ -135,6 +135,7 @@ impl Daemon {
             return Ok(false);
         };
         let old = field.editor.text().to_owned();
+        let before = field.editor.snapshot();
         if let Some(fix) = fix {
             // Someone else may have changed the text since then.
             if old.get(word.clone()).is_none() || field.wrong_at(word.start) != Some(word.clone()) {
@@ -158,7 +159,7 @@ impl Daemon {
             return Ok(false);
         }
         self.update(&id, &seat, false)?;
-        self.report(&id, &seat, old, false)?;
+        self.report(&id, &seat, before, false)?;
         Ok(true)
     }
 }

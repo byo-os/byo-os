@@ -15,6 +15,7 @@ use byo::events::EventSubscriptionSet;
 use byo::protocol::{EventKind, Prop};
 
 use crate::edit::{Editor, SpanKind};
+use crate::rich::{BOLD, Block, CODE, ITALIC, Look, STRIKE, UNDERLINE};
 use crate::spelling::Spelling;
 use crate::verb::{Habit, Keys};
 use crate::vim::Vim;
@@ -54,6 +55,10 @@ struct Paragraph {
     marks: String,
     spans: String,
     class: &'static str,
+    /// For the view around it, if there is one
+    around: &'static str,
+    /// What is before it, in a list
+    marker: String,
 }
 
 /// What a seat is doing in the field, besides where it is
@@ -102,6 +107,8 @@ pub struct Field {
     pub people: HashMap<String, Person>,
     keys: Keys,
     pub spelling: Rc<Spelling>,
+    /// What each seat was last told about how what it types looks
+    pub formats: HashMap<String, String>,
 }
 
 /// IDs of all parts are in the namespace of the daemon, so they have to say which
@@ -116,7 +123,13 @@ pub fn id_prefix(id: &str) -> String {
 impl Field {
     pub fn new(id: &str, props: &[Prop]) -> Self {
         let text = prop(props, "value").or(prop(props, "default-value"));
-        let editor = Editor::new(text.unwrap_or_default(), flag(props, "multiline"));
+        let mut editor = Editor::new("", flag(props, "multiline"));
+        editor.is_rich = is_rich(props);
+        editor.set_rich_text(
+            text.unwrap_or_default(),
+            prop(props, "spans").unwrap_or_default(),
+            prop(props, "paragraphs").unwrap_or_default(),
+        );
         Self {
             prefix: id_prefix(id),
             committed: editor.text().to_owned(),
@@ -136,6 +149,7 @@ impl Field {
             people: HashMap::new(),
             keys: Keys::default(),
             spelling: Rc::default(),
+            formats: HashMap::new(),
         }
     }
 
@@ -143,9 +157,12 @@ impl Field {
     pub fn restored(id: &str, saved: &[Prop]) -> Self {
         let mut field = Self::new(id, &[]);
         field.editor.is_multiline = flag(saved, "multiline");
-        field
-            .editor
-            .set_text(prop(saved, "text").unwrap_or_default());
+        field.editor.is_rich = is_rich(saved);
+        field.editor.set_rich_text(
+            prop(saved, "text").unwrap_or_default(),
+            prop(saved, "spans").unwrap_or_default(),
+            prop(saved, "paragraphs").unwrap_or_default(),
+        );
         field.committed = prop(saved, "committed").unwrap_or_default().to_owned();
         field.value = prop(saved, "value").map(str::to_owned);
         for seat in prop(saved, "seats").unwrap_or_default().split(", ") {
@@ -189,6 +206,12 @@ impl Field {
         ];
         props.extend(self.value.as_deref().map(|v| Prop::val("value", v)));
         props.extend(self.editor.is_multiline.then(|| Prop::flag("multiline")));
+        if self.editor.is_rich {
+            let (spans, paragraphs) = self.editor.styles();
+            props.push(Prop::flag("rich"));
+            props.push(Prop::val("spans", spans));
+            props.push(Prop::val("paragraphs", paragraphs));
+        }
         (props != self.saved).then(|| {
             self.saved = props;
             &self.saved[..]
@@ -209,7 +232,14 @@ impl Field {
         self.props = props.to_vec();
         self.editor.is_multiline = flag(props, "multiline");
         self.events = EventSubscriptionSet::parse(prop(props, "events").unwrap_or("input, change"));
-        let value = prop(props, "value").map(str::to_owned);
+        self.editor.is_rich = is_rich(props);
+        let of = |name| prop(props, name).unwrap_or_default();
+        let (spans, paragraphs) = (of("spans"), of("paragraphs"));
+        // The same as [`Editor::snapshot`]
+        let value = prop(props, "value").map(|v| match self.editor.is_rich {
+            true => format!("{v}\0{spans}\0{paragraphs}"),
+            false => v.to_owned(),
+        });
         if value == self.value {
             return;
         }
@@ -221,9 +251,10 @@ impl Field {
             self.echoes.drain(..=index);
             return;
         }
-        if value != self.editor.text() {
-            self.editor.set_text(&value);
-            self.committed = self.editor.text().to_owned();
+        if value != self.editor.snapshot() {
+            let text = value.split('\0').next().unwrap_or_default();
+            self.editor.set_rich_text(text, spans, paragraphs);
+            self.committed = self.editor.snapshot();
         }
     }
 
@@ -417,12 +448,20 @@ impl Field {
             .collect();
         let mut all = Vec::new();
         let mut start = 0;
+        let mut number = 0;
         for line in text.split('\n') {
             let end = start + line.len();
             let count = |to: usize| text[start..to].chars().count();
             let mut content = self.shown_text(line);
             let mut marks: Vec<String> = Vec::new();
             let mut spans: Vec<String> = Vec::new();
+            let mut looks: Vec<(Range<usize>, String)> = Vec::new();
+            for (part, look) in self.editor.looks(start..end) {
+                let class = look_class(&look);
+                if !class.is_empty() {
+                    looks.push((count(part.start)..count(part.end), class));
+                }
+            }
             // Unfinished text, from left to right
             let mut composing: Vec<_> = seats
                 .iter()
@@ -447,7 +486,20 @@ impl Field {
                 let before = composed.iter().filter(|(at, _)| is_there(*at));
                 index + before.map(|(_, len)| len).sum::<usize>()
             };
-            if self.has_spelling() {
+            for (range, class) in looks {
+                let (from, to) = (shift(range.start, true), shift(range.end, false));
+                spans.push(format!("{from}-{to} {class}"));
+                if class.contains("font-mono") {
+                    marks.push(format!("{from}-{to} bg-control rounded-sm"));
+                }
+            }
+            let block = self.editor.block(start);
+            number = if block == Block::Number {
+                number + 1
+            } else {
+                0
+            };
+            if self.has_spelling() && block != Block::Code {
                 // What someone is typing isn't finished yet.
                 let is_new = |end: usize| {
                     seats.iter().any(|((seat, selection), _)| {
@@ -498,12 +550,19 @@ impl Field {
                 content,
                 marks: marks.join(", "),
                 spans: spans.join(", "),
-                class: "",
+                class: block_class(block).0,
+                around: block_class(block).1,
+                marker: match block {
+                    Block::Bullet => "•".into(),
+                    Block::Number => format!("{number}."),
+                    _ => String::new(),
+                },
             });
             start = end + 1;
         }
         if let [only] = &mut all[..]
             && only.content.is_empty()
+            && only.marker.is_empty()
         {
             let placeholder = prop(&self.props, "placeholder").unwrap_or_default();
             placeholder.clone_into(&mut only.content);
@@ -543,10 +602,17 @@ impl Field {
                 self.next += 1;
             }
         }
+        // Views around them have what kind of paragraph it is, and what is before it in a list.
+        let is_rich = self.editor.is_rich;
+        let kind = if is_rich { "view" } else { "text" };
+        let outer = |number: u64| match is_rich {
+            true => format!("{}-p{number}", self.prefix),
+            false => self.text_id(number),
+        };
         let is_known = |number: u64| !is_new && old.iter().any(|p| p.number == number);
         for paragraph in &old {
             if !wanted.iter().any(|p| p.number == paragraph.number) {
-                em.destroy("text", &self.text_id(paragraph.number))?;
+                em.destroy(kind, &outer(paragraph.number))?;
             }
         }
         let shape = match self.editor.is_multiline {
@@ -557,14 +623,18 @@ impl Field {
             let id = self.text_id(paragraph.number);
             let known = old.iter().find(|p| p.number == paragraph.number);
             let known = known.filter(|_| !is_new);
-            let looks =
-                |p: &Paragraph| (p.content.clone(), p.marks.clone(), p.spans.clone(), p.class);
+            let looks = |p: &Paragraph| Paragraph {
+                start: 0,
+                len: 0,
+                composed: Vec::new(),
+                ..p.clone()
+            };
             if known.is_some_and(|k| looks(k) == looks(paragraph)) {
                 // Something new goes next to it.
                 let next = wanted.get(i + 1).is_some_and(|n| !is_known(n.number));
                 let before = i > 0 && !is_known(wanted[i - 1].number);
                 if next || before {
-                    em.patch("text", &id, &[] as &[Prop])?;
+                    em.patch(kind, &outer(paragraph.number), &[] as &[Prop])?;
                 }
                 continue;
             }
@@ -580,7 +650,27 @@ impl Field {
             ];
             let more = more.into_iter().filter(|(_, v)| !v.is_empty());
             props.extend(more.map(|(k, v)| Prop::val(k, v.as_str())));
-            em.upsert("text", &id, &props)?;
+            if !is_rich {
+                em.upsert("text", &id, &props)?;
+                continue;
+            }
+            let class = format!("relative shrink-0 w-full flex-col {}", paragraph.around);
+            let class = [Prop::val("class", class)];
+            em.upsert_with("view", &outer(paragraph.number), &class, |em| {
+                em.upsert("text", &id, &props)?;
+                let marker = format!("{}-m{}", self.prefix, paragraph.number);
+                let text = format!("{marker}-text");
+                match (paragraph.marker.as_str(), known.map(|k| k.marker.as_str())) {
+                    ("", None | Some("")) => Ok(()),
+                    ("", _) => em.destroy("view", &marker),
+                    (content, _) => byo_write!(em,
+                        +view {marker.as_str()} class="absolute left-0 top-0 w-5 flex-row justify-end" {
+                            +text {text.as_str()} content={content}
+                                class={format!("select-none whitespace-nowrap {TEXT}")}
+                        }
+                    ),
+                }
+            })?;
         }
         self.paragraphs = wanted;
         Ok(())
@@ -722,6 +812,41 @@ impl Field {
         let class = Prop::val("class", self.root_class());
         em.patch_with("view", &root, &[class, autofocus], |em| self.status(em))?;
         em.patch_with("view", &line, &[] as &[Prop], |em| self.lines(em, false))
+    }
+}
+
+/// Styles need several lines, as there are kinds of paragraphs. A password has none.
+fn is_rich(props: &[Prop]) -> bool {
+    flag(props, "rich") && prop(props, "purpose") != Some("password")
+}
+
+fn look_class(look: &Look) -> String {
+    let mut classes = Vec::new();
+    let all = [
+        (BOLD, "font-bold"),
+        (ITALIC, "italic"),
+        (UNDERLINE, "underline"),
+        (STRIKE, "line-through"),
+        (CODE, "font-mono"),
+    ];
+    let all = all.iter().filter(|(style, _)| look.styles & style != 0);
+    classes.extend(all.map(|(_, class)| *class));
+    if look.link.is_some() {
+        classes.push("text-accent underline");
+    }
+    classes.join(" ")
+}
+
+/// The classes of the text, and of the view around it
+fn block_class(block: Block) -> (&'static str, &'static str) {
+    match block {
+        Block::Plain => ("", ""),
+        Block::Heading(1) => ("text-2xl font-bold", "pt-2 pb-1"),
+        Block::Heading(2) => ("text-xl font-bold", "pt-2 pb-1"),
+        Block::Heading(_) => ("text-base font-bold", "pt-1.5 pb-0.5"),
+        Block::Bullet | Block::Number => ("", "pl-7"),
+        Block::Quote => ("text-fg-muted", "ml-1 pl-3 border-l-[3px] border-line"),
+        Block::Code => ("font-mono", "px-3 bg-control"),
     }
 }
 

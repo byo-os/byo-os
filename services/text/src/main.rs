@@ -6,7 +6,9 @@
 
 mod edit;
 mod field;
+mod html;
 mod menu;
+mod rich;
 mod spelling;
 mod verb;
 mod vim;
@@ -95,6 +97,8 @@ struct Pasting {
     seat: String,
     /// What it is from, if it was dropped.
     drag: Option<String>,
+    /// Styles are wanted.
+    is_rich: bool,
 }
 
 #[derive(Clone, Copy, PartialEq, Eq)]
@@ -113,6 +117,7 @@ enum HitKind {
 }
 
 /// Not everyone knows both names.
+const HTML: &str = "text/html";
 const WANTED: &str = "text/plain;charset=utf-8,text/plain";
 
 /// More than this isn't pasted.
@@ -124,6 +129,8 @@ struct Clipboard {
     id: String,
     /// The text, if it was copied here. Otherwise its owner has to be asked.
     text: Option<String>,
+    /// The same with styles, if it had some
+    html: Option<String>,
 }
 
 struct Daemon {
@@ -245,7 +252,14 @@ impl Daemon {
                 }
                 let seat = prop(&props, "seat").unwrap_or_default().to_owned();
                 let id = id.to_string();
-                self.set_clipboard((seat, is_primary), Clipboard { id, text: None })
+                self.set_clipboard(
+                    (seat, is_primary),
+                    Clipboard {
+                        id,
+                        text: None,
+                        html: None,
+                    },
+                )
             }
             Command::Destroy { kind, id } if kind == "clipboard" => {
                 self.clipboards.retain(|_, c| *c.id != *id);
@@ -264,10 +278,18 @@ impl Daemon {
                     kind if kind.as_str() == "paste" => {
                         let id = target.split_once(':').map_or(target, |(_, id)| id);
                         let mut clipboards = self.clipboards.values();
-                        let text = clipboards.find(|c| c.id == id).and_then(|c| c.text.clone());
+                        let found = clipboards.find(|c| c.id == id);
+                        let wanted = prop(&props, "type").unwrap_or(TEXT);
+                        let html = found.and_then(|c| c.html.as_ref());
+                        let html =
+                            html.filter(|_| mime::choose(&[HTML, TEXT], wanted) == Some(HTML));
+                        let text = html.or(found.and_then(|c| c.text.as_ref()));
+                        let kind = if html.is_some() { HTML } else { TEXT };
                         let mut em = Emitter::new(&mut self.out);
-                        em.frame(|em| match &text {
-                            Some(text) => byo_write!(em, .paste {seq} text={text.as_str()}),
+                        em.frame(|em| match text {
+                            Some(text) => {
+                                byo_write!(em, .paste {seq} type={kind} text={text.as_str()})
+                            }
                             None => byo_write!(em, .paste {seq} error="not-found"),
                         })
                     }
@@ -350,8 +372,11 @@ impl Daemon {
                 let (Some(field), Some(text)) = (field, text) else {
                     return Ok(());
                 };
-                let old = field.editor.text().to_owned();
-                field.editor.insert(&seat, text, 0, 0);
+                let old = field.editor.snapshot();
+                match prop(&props, "type") {
+                    Some(HTML) if pasting.is_rich => field.editor.paste(&seat, &html::read(text)),
+                    _ => field.editor.insert(&seat, text, 0, 0),
+                }
                 field.moved(&seat);
                 self.update(&id, &seat, false)?;
                 self.report(&id, &seat, old, false)
@@ -370,6 +395,28 @@ impl Daemon {
                 let root = format!("{}-root", id_prefix(&target));
                 let kind = kind.as_str();
                 Emitter::new(&mut self.out).frame(|em| em.message(kind, &root, &props[..]))
+            }
+            Command::Message {
+                kind,
+                target,
+                props,
+                ..
+            } if kind.as_str() == "format" && prop(&props, "link").is_some() => {
+                let id = target.to_string();
+                let Some(field) = self.fields.get_mut(&id) else {
+                    return Ok(());
+                };
+                let seat = prop(&props, "seat")
+                    .or(field.only_seat())
+                    .map(str::to_owned);
+                let Some(seat) = seat.filter(|s| field.has(s)) else {
+                    return Ok(());
+                };
+                let old = field.editor.snapshot();
+                let link = prop(&props, "link").unwrap_or_default();
+                field.editor.set_link(&seat, link);
+                self.update(&id, &seat, false)?;
+                self.report(&id, &seat, old, false)
             }
             Command::Message {
                 kind,
@@ -478,7 +525,7 @@ impl Daemon {
         let (Some(field), Some(seat)) = (self.fields.get_mut(id), prop(props, "seat")) else {
             return Ok(Handled::No);
         };
-        let old = field.editor.text().to_owned();
+        let old = field.editor.snapshot();
         let mut commit = false;
         let mut handled = true;
         match kind {
@@ -506,6 +553,9 @@ impl Daemon {
                 let is_inserting = field.person(seat).vim.is_inserting();
                 if !(field.has_vim() && is_inserting) {
                     field.moved(seat);
+                }
+                if text == " " {
+                    field.editor.expand_typed(seat);
                 }
                 field.person(seat).is_typing = true;
             }
@@ -610,7 +660,7 @@ impl Daemon {
         let Some(seat) = seat.filter(|s| is_early || field.has(s)) else {
             return Ok(());
         };
-        let old = field.editor.text().to_owned();
+        let old = field.editor.snapshot();
         if self.perform(verb, &id, &seat, None)? == Handled::Later {
             return Ok(());
         }
@@ -659,6 +709,8 @@ impl Daemon {
             "Escape" if field.person(seat).is_marking => Some(Verb::Mark(false)),
             _ => Verb::from_key(props, self.keys, is_multiline),
         };
+        let is_rich = field.editor.is_rich;
+        let verb = verb.filter(|v| is_rich || !matches!(v, Verb::Style(_) | Verb::Kind(_)));
         match verb {
             Some(verb) => self.perform(verb, id, seat, seq),
             None => Ok(Handled::No),
@@ -707,24 +759,25 @@ impl Daemon {
             field.person(seat).vim.set_replaying(false);
         }
         if let Some(copied) = outcome.copied {
-            self.copy(seat, copied)?;
+            self.copy(seat, copied, None)?;
             self.pockets.entry(seat.to_owned()).or_default().has_copied = false;
         }
         if outcome.paste
             && let Some(from) = self.clipboards.get(&(seat.to_owned(), false))
         {
             let from = from.id.clone();
-            self.ask_for_text(id, seat, &from, false)?;
+            self.ask_for_text(id, seat, &from, false, false)?;
         }
         Ok(outcome.is_handled)
     }
 
     /// Offer something to others.
-    fn copy(&mut self, seat: &str, text: String) -> io::Result<()> {
+    fn copy(&mut self, seat: &str, text: String, html: Option<String>) -> io::Result<()> {
         self.copies += 1;
         let clipboard = Clipboard {
             id: format!("copy{}", self.copies),
             text: Some(text),
+            html,
         };
         self.set_clipboard((seat.to_owned(), false), clipboard)
     }
@@ -815,7 +868,7 @@ impl Daemon {
                 }),
                 _ => place,
             };
-            let old = field.editor.text().to_owned();
+            let old = field.editor.snapshot();
             self.perform_at(verb, &id, &seat, place)?;
             let field = self.fields.get_mut(&id).expect("it is still there");
             let goal = prop(props, "x").and_then(|x| x.parse().ok());
@@ -859,12 +912,17 @@ impl Daemon {
             _ => {}
         }
         let clipboard = self.clipboards.get(&(seat.to_owned(), false));
-        if verb == Verb::Paste {
+        if matches!(verb, Verb::Paste | Verb::PastePlain) {
             match clipboard {
+                Some(Clipboard { html: Some(h), .. })
+                    if field.editor.is_rich && verb == Verb::Paste =>
+                {
+                    field.editor.paste(seat, &html::read(h));
+                }
                 Some(Clipboard { text: Some(t), .. }) => field.editor.insert(seat, t, 0, 0),
                 Some(Clipboard { id: from, .. }) => {
                     let from = from.clone();
-                    self.ask_for_text(id, seat, &from, false)?;
+                    self.ask_for_text(id, seat, &from, false, verb == Verb::PastePlain)?;
                 }
                 None => {}
             }
@@ -887,7 +945,7 @@ impl Daemon {
             }
         }
         if let Some(copied) = taken.copied {
-            self.copy(seat, copied)?;
+            self.copy(seat, copied, taken.html)?;
         }
         Ok(Handled::Yes)
     }
@@ -920,16 +978,31 @@ impl Daemon {
         Emitter::new(&mut self.out).frame(|em| em.message("dropped", drag, &action))
     }
 
-    fn ask_for_text(&mut self, id: &str, seat: &str, from: &str, is_drop: bool) -> io::Result<()> {
+    fn ask_for_text(
+        &mut self,
+        id: &str,
+        seat: &str,
+        from: &str,
+        is_drop: bool,
+        is_plain: bool,
+    ) -> io::Result<()> {
         let seq = self.next_hit;
         self.next_hit += 1;
+        let field = self.fields.get(id);
+        let is_rich = !is_plain && field.is_some_and(|f| f.editor.is_rich);
         let pasting = Pasting {
             field: id.to_owned(),
             seat: seat.to_owned(),
             drag: is_drop.then(|| from.to_owned()),
+            is_rich,
         };
         self.pasting.insert(seq, pasting);
-        Emitter::new(&mut self.out).frame(|em| byo_write!(em, ?paste {seq} {from} type={WANTED}))
+        let wanted = match is_rich {
+            true => format!("{HTML},{WANTED}"),
+            false => WANTED.to_owned(),
+        };
+        Emitter::new(&mut self.out)
+            .frame(|em| byo_write!(em, ?paste {seq} {from} type={wanted.as_str()}))
     }
 
     /// What is selected can be pasted with the middle button.
@@ -949,7 +1022,14 @@ impl Daemon {
         let text = Some(text.to_owned());
         self.copies += 1;
         let id = format!("copy{}", self.copies);
-        self.set_clipboard(key, Clipboard { id, text })
+        self.set_clipboard(
+            key,
+            Clipboard {
+                id,
+                text,
+                html: None,
+            },
+        )
     }
 
     fn paste_selection(&mut self, id: &str, seat: &str) -> io::Result<()> {
@@ -958,10 +1038,10 @@ impl Daemon {
         };
         let Some(text) = clipboard.text.clone() else {
             let from = clipboard.id.clone();
-            return self.ask_for_text(id, seat, &from, false);
+            return self.ask_for_text(id, seat, &from, false, false);
         };
         let field = self.fields.get_mut(id).expect("it was looked up");
-        let old = field.editor.text().to_owned();
+        let old = field.editor.snapshot();
         field.editor.insert(seat, &text, 0, 0);
         self.update(id, seat, false)?;
         self.report(id, seat, old, false)
@@ -974,6 +1054,7 @@ impl Daemon {
             self.pockets.entry(key.0.clone()).or_default().has_copied = true;
         }
         let offer = new.text.is_some().then(|| (new.id.clone(), key.0.clone()));
+        let has_html = new.html.is_some();
         let old = self.clipboards.insert(key, new);
         let old = old.filter(|c| c.text.is_some());
         if old.is_none() && offer.is_none() {
@@ -986,7 +1067,11 @@ impl Daemon {
             let Some((id, seat)) = offer else {
                 return Ok(());
             };
-            let mut props = vec![Prop::val("seat", seat), Prop::val("types", TEXT)];
+            let types = match has_html {
+                true => format!("{HTML},{TEXT}"),
+                false => TEXT.to_owned(),
+            };
+            let mut props = vec![Prop::val("seat", seat), Prop::val("types", types)];
             props.extend(is_primary.then(|| Prop::flag("primary")));
             em.upsert("clipboard", &id, &props)
         })
@@ -1022,10 +1107,38 @@ impl Daemon {
             }
         })?;
         self.save(id)?;
+        self.tell_format(id, seat)?;
         match has_left {
             true => Ok(()),
             false => self.offer_selection(id, seat),
         }
+    }
+
+    /// Tell the app how what the seat has selected looks, for the buttons that change it.
+    fn tell_format(&mut self, id: &str, seat: &str) -> io::Result<()> {
+        let format = EventKind::Other("format".into());
+        let field = self.fields.get_mut(id);
+        let Some(field) = field.filter(|f| f.editor.is_rich && f.wants(&format)) else {
+            return Ok(());
+        };
+        let look = field.editor.look(seat);
+        let start = field.editor.seat(seat).range().start;
+        let paragraph = field.editor.block(start).name();
+        let all = format!("{} {paragraph}", look.names());
+        if field.formats.get(seat) == Some(&all) {
+            return Ok(());
+        }
+        field.formats.insert(seat.to_owned(), all);
+        let mut props = vec![Prop::val("paragraph", paragraph)];
+        let styles = rich::STYLES.iter().enumerate();
+        let styles = styles.filter(|(i, _)| look.styles & (1 << i) != 0);
+        props.extend(styles.map(|(_, name)| Prop::flag(*name)));
+        props.extend(look.link.as_deref().map(|l| Prop::val("link", l)));
+        props.push(Prop::val("seat", seat));
+        let next = self.sequences.entry("format").or_default();
+        let seq = *next;
+        *next += 1;
+        Emitter::new(&mut self.out).frame(|em| em.event("format", seq, id, &props))
     }
 
     /// Tell the app about its content, if that has changed.
@@ -1033,7 +1146,7 @@ impl Daemon {
         let Some(field) = self.fields.get_mut(id) else {
             return Ok(());
         };
-        let text = field.editor.text().to_owned();
+        let text = field.editor.snapshot();
         let input = (text != old && field.wants(&EventKind::Input)).then_some("input");
         let is_here = field.has(seat);
         let change = commit && text != field.committed && field.wants(&EventKind::Change);
@@ -1047,8 +1160,12 @@ impl Daemon {
             let next = self.sequences.entry(kind).or_default();
             let seq = *next;
             *next += 1;
-            let value = text.as_str();
+            let mut parts = text.split('\0');
+            let value = parts.next().unwrap_or_default();
             let mut props = vec![Prop::val("value", value), Prop::val("seat", seat)];
+            for (name, value) in ["spans", "paragraphs"].into_iter().zip(parts) {
+                props.push(Prop::val(name, value));
+            }
             // It has lost the focus already otherwise.
             props.extend((kind == "change" && is_here).then(|| Prop::flag("entered")));
             Emitter::new(&mut self.out).frame(|em| em.event(kind, seq, id, &props))?;
@@ -1131,7 +1248,7 @@ impl Daemon {
             }
             HitKind::Paste => self.paste_selection(&hit.field, seat),
             HitKind::Drop => match &hit.drag {
-                Some(drag) => self.ask_for_text(&hit.field, seat, drag, true),
+                Some(drag) => self.ask_for_text(&hit.field, seat, drag, true, false),
                 None => Ok(()),
             },
             _ => self.update(&hit.field, seat, false),

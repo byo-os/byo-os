@@ -7,6 +7,8 @@
 use std::collections::BTreeMap;
 use std::ops::Range;
 
+use crate::html::{self, Pasted};
+use crate::rich::{Block, Look, Run, Runs, clean_link};
 use unicode_segmentation::{GraphemeCursor, UnicodeSegmentation};
 
 /// How many edits can be undone, by all seats together.
@@ -118,6 +120,11 @@ struct Edit {
     at: usize,
     removed: String,
     inserted: String,
+    /// How these looked
+    removed_runs: Vec<Run>,
+    inserted_runs: Vec<Run>,
+    /// What kind of paragraph it was, and is. Nothing else has changed then.
+    block: Option<(Block, Block)>,
     kind: Kind,
     /// Another one has reverted it, or never will.
     reverted: bool,
@@ -138,12 +145,19 @@ pub struct Editor {
     pub seats: BTreeMap<String, Selection>,
     history: Vec<Edit>,
     next_id: u64,
+    /// It can have styles.
+    pub is_rich: bool,
+    runs: Runs,
+    /// How what each seat types will look, and where, if that isn't as what is before it
+    pending: BTreeMap<String, (usize, Look)>,
 }
 
 impl Editor {
     pub fn new(text: &str, is_multiline: bool) -> Self {
+        let text = clean(text, is_multiline);
         Self {
-            text: clean(text, is_multiline),
+            runs: Runs::plain(text.len()),
+            text,
             is_multiline,
             ..Self::default()
         }
@@ -167,12 +181,35 @@ impl Editor {
     /// Replace everything, on behalf of the app.
     pub fn set_text(&mut self, text: &str) {
         self.text = clean(text, self.is_multiline);
+        self.runs = Runs::plain(self.text.len());
         self.history.clear();
         let Self { text, seats, .. } = self;
         for selection in seats.values_mut() {
             selection.anchor = boundary(text, selection.anchor);
             selection.head = boundary(text, selection.head);
         }
+    }
+
+    /// The same, with styles. See [`Self::styles`].
+    pub fn set_rich_text(&mut self, text: &str, spans: &str, paragraphs: &str) {
+        self.set_text(text);
+        if self.is_rich {
+            self.runs = Runs::parse(&self.text, spans, paragraphs);
+        }
+    }
+
+    /// `spans` and `paragraphs`, as apps get them
+    pub fn styles(&self) -> (String, String) {
+        self.runs.to_props(&self.text)
+    }
+
+    /// All that there is, to see whether it has changed
+    pub fn snapshot(&self) -> String {
+        if !self.is_rich {
+            return self.text.clone();
+        }
+        let (spans, paragraphs) = self.styles();
+        format!("{}\0{spans}\0{paragraphs}", self.text)
     }
 
     /// The selection of a seat, which is at the end if it is new.
@@ -294,8 +331,12 @@ impl Editor {
 
     // -- editing --------------------------------------------------------------
 
-    /// Change the text, and move all selections along.
-    fn replace(&mut self, range: Range<usize>, inserted: &str) {
+    /// Change the text, and move all selections along. Returns how it looked.
+    fn replace(&mut self, range: Range<usize>, inserted: &str, runs: &[Run]) -> Vec<Run> {
+        let old = self.runs.replace(range.clone(), runs);
+        if self.text[range.clone()] == *inserted {
+            return old;
+        }
         self.text.replace_range(range.clone(), inserted);
         let moved = |position: usize| {
             if position <= range.start {
@@ -312,22 +353,298 @@ impl Editor {
             selection.anchor = boundary(text, moved(selection.anchor));
             selection.head = boundary(text, moved(selection.head));
         }
+        old
+    }
+
+    // -- styles ---------------------------------------------------------------
+
+    /// How letters look that a seat types now
+    pub fn look(&self, seat: &str) -> Look {
+        let range = self.seats.get(seat).map_or(0..0, Selection::range);
+        if !range.is_empty() {
+            // What all of them have
+            let mut all = self.runs.within(range).into_iter().map(|(_, look)| look);
+            let first = all.next().unwrap_or_default();
+            return all.fold(first, |a, b| Look {
+                styles: a.styles & b.styles,
+                link: a.link.filter(|l| b.link.as_ref() == Some(l)),
+                block: Block::Plain,
+            });
+        }
+        let pending = self.pending.get(seat).filter(|(at, _)| *at == range.start);
+        match pending {
+            Some((_, look)) => look.clone(),
+            None => self.look_after(range.start),
+        }
+    }
+
+    /// How something looks that is inserted at a position: as what is before it, or at the start of a
+    /// paragraph, as what is after it
+    fn look_after(&self, at: usize) -> Look {
+        let line = self.paragraph(at);
+        if line.is_empty() {
+            return Look::default();
+        }
+        let before = at.checked_sub(1).filter(|_| at > line.start);
+        let before = self.runs.at(before.unwrap_or(at)).clone();
+        // One can write after a link.
+        let after = self.runs.at(at);
+        Look {
+            link: before.link.filter(|l| after.link.as_ref() == Some(l)),
+            block: Block::Plain,
+            ..before
+        }
+    }
+
+    /// The kind of paragraph that a position is in
+    pub fn block(&self, at: usize) -> Block {
+        self.runs.at(self.paragraph(at).end).block
+    }
+
+    /// How the text in a range looks
+    pub fn looks(&self, range: Range<usize>) -> Vec<(Range<usize>, Look)> {
+        self.runs.within(range)
+    }
+
+    pub fn to_html(&self, range: Range<usize>) -> String {
+        html::write(&self.text, &self.runs, range)
+    }
+
+    /// Change how what is selected looks, or else what is typed next.
+    fn restyle(&mut self, seat: &str, change: impl Fn(&mut Look)) {
+        if !self.is_rich {
+            return;
+        }
+        let range = self.seat(seat).range();
+        if range.is_empty() {
+            let mut look = self.look(seat);
+            change(&mut look);
+            self.pending.insert(seat.to_owned(), (range.start, look));
+            return;
+        }
+        let new = self.runs.within(range.clone()).into_iter();
+        let new = new.map(|(part, mut look)| {
+            if self.text.as_bytes()[part.start] != b'\n' {
+                change(&mut look);
+            }
+            (part.len(), look)
+        });
+        let new: Vec<Run> = new.collect();
+        let old = self.runs.replace(range.clone(), &new);
+        if old == new {
+            return;
+        }
+        self.forget_undone(seat);
+        let text = self.text[range.clone()].to_owned();
+        self.record(Edit {
+            removed_runs: old,
+            inserted_runs: new,
+            ..self.new_edit(seat, range.start, text.clone(), text)
+        });
+    }
+
+    /// Turn a style on, or off if everything has it already.
+    pub fn toggle(&mut self, seat: &str, style: u8) {
+        let is_on = self.look(seat).styles & style == style;
+        self.restyle(seat, |look| match is_on {
+            true => look.styles &= !style,
+            false => look.styles |= style,
+        });
+    }
+
+    /// Without an address, it isn't one any more.
+    pub fn set_link(&mut self, seat: &str, link: &str) {
+        let link = clean_link(link);
+        self.restyle(seat, |look| look.link.clone_from(&link));
+    }
+
+    /// Turn the paragraphs into something, or back if they are that already.
+    pub fn set_block(&mut self, seat: &str, block: Block) {
+        if !self.is_rich {
+            return;
+        }
+        let range = self.seat(seat).range();
+        // The last one isn't meant if only its line break is selected.
+        let last = match range.is_empty() {
+            true => range.end,
+            false => self
+                .step(range.end, Step::Character, false)
+                .max(range.start),
+        };
+        let mut ends = vec![self.paragraph(range.start).end];
+        while ends.last().is_some_and(|e| *e < last) {
+            ends.push(self.paragraph(ends[ends.len() - 1] + 1).end);
+        }
+        let is_all = ends.iter().all(|e| self.runs.at(*e).block == block);
+        let block = if is_all { Block::Plain } else { block };
+        self.grouped(seat, |e| {
+            for end in ends {
+                e.change_block(seat, end, block);
+            }
+        });
+    }
+
+    /// `at` is somewhere in the paragraph.
+    pub fn change_block(&mut self, seat: &str, at: usize, block: Block) {
+        let old = self.block(at);
+        if old == block || !self.is_rich {
+            return;
+        }
+        self.runs.set_block(self.paragraph(at).end, block);
+        self.forget_undone(seat);
+        self.record(Edit {
+            block: Some((old, block)),
+            ..self.new_edit(seat, at, String::new(), String::new())
+        });
+    }
+
+    /// Do something that is undone at once.
+    fn grouped(&mut self, seat: &str, act: impl FnOnce(&mut Self)) {
+        let is_first = !self.groups.contains_key(seat);
+        self.begin_group(seat);
+        act(self);
+        if is_first {
+            self.end_group(seat);
+        }
+    }
+
+    /// A line break that someone has typed. Lists go on, until there is nothing in the last item.
+    pub fn insert_break(&mut self, seat: &str) {
+        let range = self.seat(seat).range();
+        let line = self.paragraph(range.start);
+        let block = self.block(range.start);
+        if range.is_empty() && line.is_empty() && block != Block::Plain {
+            return self.change_block(seat, range.start, Block::Plain);
+        }
+        self.insert(seat, "\n", 0, 0);
+    }
+
+    /// Turn what was typed at the start of a paragraph into what that means in Markdown.
+    pub fn expand_typed(&mut self, seat: &str) {
+        let head = self.seat(seat).head;
+        let start = self.paragraph(head).start;
+        let typed = self.text[start..head].strip_suffix(' ');
+        let block = typed.and_then(Block::from_typed);
+        let block = block.filter(|_| self.is_rich && self.block(head) == Block::Plain);
+        if let Some(block) = block {
+            // Undoing this brings back what was typed.
+            self.grouped(seat, |e| {
+                e.edit(seat, start..head, "");
+                e.change_block(seat, start, block);
+            });
+        }
+    }
+
+    pub fn paste(&mut self, seat: &str, pasted: &Pasted) {
+        let text = clean(&pasted.text, self.is_multiline);
+        if !self.is_rich || text != pasted.text {
+            return self.insert(seat, &pasted.text, 0, 0);
+        }
+        self.seat(seat).composition = None;
+        let range = self.seat(seat).range();
+        let is_alone = self.paragraph(range.start).start == range.start
+            && self.paragraph(range.end).end == range.end;
+        self.grouped(seat, |e| {
+            e.edit_with(seat, range, &text, &pasted.runs);
+            if is_alone {
+                let head = e.seat(seat).head;
+                e.change_block(seat, head, pasted.block);
+            }
+        });
     }
 
     pub fn edit(&mut self, seat: &str, range: Range<usize>, inserted: &str) {
-        if range.is_empty() && inserted.is_empty() {
-            return;
+        let mut look = Look::default();
+        if self.is_rich {
+            let pending = self.pending.get(seat).filter(|(at, _)| *at == range.start);
+            look = match pending {
+                Some((_, look)) => look.clone(),
+                None if range.is_empty() => self.look_after(range.start),
+                None => self.runs.at(range.start).clone(),
+            };
+            look.block = Block::Plain;
         }
-        let removed = self.text[range.clone()].to_owned();
-        self.replace(range.clone(), inserted);
-        self.put_caret(seat, range.start + inserted.len(), false);
+        // Each line break is for the kind of paragraph that it ends. Nothing goes on being a heading.
+        let block = self.block(range.start);
+        let next = match block {
+            Block::Heading(_) => Block::Plain,
+            _ => block,
+        };
+        let break_of = |block| {
+            let look = Look::default();
+            (1, Look { block, ..look })
+        };
+        let mut runs = Vec::new();
+        for (i, line) in inserted.split('\n').enumerate() {
+            match i {
+                0 => {}
+                1 => runs.push(break_of(block)),
+                _ => runs.push(break_of(next)),
+            }
+            runs.push((line.len(), look.clone()));
+        }
+        let is_end = range.end == self.paragraph(range.end).end;
+        if next != block && runs.len() > 1 && is_end {
+            return self.grouped(seat, |e| {
+                e.edit_with(seat, range, inserted, &runs);
+                let head = e.seat(seat).head;
+                e.change_block(seat, head, next);
+            });
+        }
+        self.edit_with(seat, range, inserted, &runs);
+    }
 
-        // There is nothing to redo any more.
+    fn edit_with(&mut self, seat: &str, range: Range<usize>, inserted: &str, runs: &[Run]) {
+        // A paragraph that gets more from the next one stays what it is.
+        let line = self.paragraph(range.start);
+        let block = self.runs.at(line.end).block;
+        let is_joined =
+            range.start > line.start && range.end > line.end && !inserted.contains('\n');
+        if self.is_rich && is_joined && self.block(range.end) != block {
+            return self.grouped(seat, |e| {
+                e.edit_alone(seat, range.clone(), inserted, runs);
+                e.change_block(seat, range.start, block);
+            });
+        }
+        self.edit_alone(seat, range, inserted, runs);
+    }
+
+    fn new_edit(&self, seat: &str, at: usize, removed: String, inserted: String) -> Edit {
+        Edit {
+            seat: seat.to_owned(),
+            at,
+            removed,
+            inserted,
+            removed_runs: Vec::new(),
+            inserted_runs: Vec::new(),
+            block: None,
+            kind: Kind::Do,
+            reverted: false,
+            id: 0,
+            reverts: None,
+            group: self.groups.get(seat).copied(),
+        }
+    }
+
+    /// There is nothing to redo any more.
+    fn forget_undone(&mut self, seat: &str) {
         for edit in &mut self.history {
             if edit.seat == seat && edit.kind == Kind::Undo {
                 edit.reverted = true;
             }
         }
+    }
+
+    fn edit_alone(&mut self, seat: &str, range: Range<usize>, inserted: &str, runs: &[Run]) {
+        if range.is_empty() && inserted.is_empty() {
+            return;
+        }
+        let removed = self.text[range.clone()].to_owned();
+        let old = self.replace(range.clone(), inserted, runs);
+        self.pending.remove(seat);
+        self.put_caret(seat, range.start + inserted.len(), false);
+
+        self.forget_undone(seat);
         let group = self.groups.get(seat).copied();
         // Undo words, not letters.
         if let Some(last) = self.history.last_mut()
@@ -338,21 +655,18 @@ impl Editor {
             && removed.is_empty()
             && last.at + last.inserted.len() == range.start
             && !last.inserted.is_empty()
+            // That was only about how it looks.
+            && last.removed != last.inserted
             && !inserted.starts_with(char::is_whitespace)
         {
             last.inserted.push_str(inserted);
+            last.inserted_runs.extend(runs.iter().cloned());
             return;
         }
         self.record(Edit {
-            seat: seat.to_owned(),
-            at: range.start,
-            removed,
-            inserted: inserted.to_owned(),
-            kind: Kind::Do,
-            reverted: false,
-            id: 0,
-            reverts: None,
-            group,
+            removed_runs: old,
+            inserted_runs: runs.to_vec(),
+            ..self.new_edit(seat, range.start, removed, inserted.to_owned())
         });
     }
 
@@ -433,13 +747,27 @@ impl Editor {
         if self.text.get(range.clone()) != Some(edit.inserted.as_str()) {
             return false;
         }
-        self.replace(range, &edit.removed);
-        self.put_caret(seat, at + edit.removed.len(), false);
+        if let Some((old, new)) = edit.block {
+            let end = self.paragraph(at.min(self.text.len())).end;
+            if self.runs.at(end).block != new {
+                return false;
+            }
+            self.runs.set_block(end, old);
+            self.put_caret(seat, at, false);
+        } else {
+            let is_same = edit.removed == edit.inserted;
+            self.replace(range, &edit.removed, &edit.removed_runs);
+            self.put_caret(seat, at, false);
+            self.put_caret(seat, at + edit.removed.len(), is_same);
+        }
         self.history[index].reverted = true;
         self.record(Edit {
             at,
             removed: edit.inserted,
             inserted: edit.removed,
+            removed_runs: edit.inserted_runs,
+            inserted_runs: edit.removed_runs,
+            block: edit.block.map(|(old, new)| (new, old)),
             kind: match kind {
                 Kind::Do => Kind::Undo,
                 Kind::Undo => Kind::Do,
@@ -600,6 +928,54 @@ mod tests {
     }
 
     #[test]
+    fn styles() {
+        let mut e = Editor::new("one two\nthree", true);
+        e.is_rich = true;
+        e.put_caret("a", 0, false);
+        e.put_caret("a", 3, true);
+        e.toggle("a", crate::rich::BOLD);
+        assert_eq!(e.styles().0, "0-3 bold");
+        // What comes after it looks the same, unless one turns that off.
+        e.put_caret("a", 3, false);
+        e.insert("a", "s", 0, 0);
+        e.toggle("a", crate::rich::BOLD);
+        e.toggle("a", crate::rich::ITALIC);
+        e.insert("a", "x", 0, 0);
+        assert_eq!(e.styles().0, "0-4 bold, 4-5 italic");
+        e.undo("a");
+        assert_eq!(e.styles().0, "0-3 bold");
+        e.undo("a");
+        assert_eq!(e.styles().0, "");
+        assert_eq!(e.seat("a").range(), 0..3);
+        e.redo("a");
+        assert_eq!(e.styles().0, "0-3 bold");
+
+        e.set_block("a", Block::Heading(1));
+        e.put_caret("a", 7, false);
+        e.insert_break("a");
+        e.insert("a", "- ", 0, 0);
+        e.expand_typed("a");
+        e.insert("a", "x", 0, 0);
+        e.insert_break("a");
+        assert_eq!(e.text(), "one two\nx\n\nthree");
+        assert_eq!(e.styles().1, "0 heading-1, 1 bullet, 2 bullet");
+        e.insert_break("a");
+        assert_eq!(e.styles().1, "0 heading-1, 1 bullet");
+        // The next one becomes a part of the heading.
+        e.put_caret("a", 8, false);
+        e.delete("a", Step::Character, false);
+        assert_eq!(e.text(), "one twox\n\nthree");
+        assert_eq!(e.styles().1, "0 heading-1");
+        e.undo("a");
+        assert_eq!(e.styles().1, "0 heading-1, 1 bullet");
+        e.select_all("a");
+        let html = e.to_html(0..e.text().len());
+        e.paste("a", &html::read(&html));
+        assert_eq!(e.styles().1, "0 heading-1, 1 bullet");
+        assert_eq!(e.styles().0, "0-3 bold");
+    }
+
+    #[test]
     fn groups_are_undone_together() {
         let mut e = editor("");
         e.insert("a", "x", 0, 0);
@@ -646,10 +1022,13 @@ mod tests {
             Step::Line,
         ];
         let mut e = Editor::new("", true);
+        e.is_rich = true;
         for _ in 0..20_000 {
             let seat = ["a", "b", "c"][random(3)];
             let (step, yes, extend) = (steps[random(5)], random(2) == 0, random(2) == 0);
-            match random(9) {
+            match random(11) {
+                9 => e.toggle(seat, 1 << random(5)),
+                10 => e.set_block(seat, [Block::Bullet, Block::Heading(1)][random(2)]),
                 0..4 => e.insert(
                     seat,
                     texts[random(texts.len())],
@@ -665,6 +1044,13 @@ mod tests {
                 6 => e.put_caret(seat, random(40), extend),
                 7 => e.undo(seat),
                 _ => e.redo(seat),
+            }
+            let looks = e.looks(0..e.text.len() + 1);
+            assert_eq!(looks.last().map(|(r, _)| r.end), Some(e.text.len() + 1));
+            for (range, look) in looks {
+                assert!(e.text.is_char_boundary(range.start));
+                let ends = |i| e.text.as_bytes().get(i).is_none_or(|b| *b == b'\n');
+                assert!(look.block == Block::Plain || range.clone().all(ends));
             }
             for selection in e.seats.values() {
                 for position in [selection.anchor, selection.head] {

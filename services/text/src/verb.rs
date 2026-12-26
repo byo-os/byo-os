@@ -6,6 +6,7 @@
 use byo::protocol::{MessageKind, Prop};
 
 use crate::edit::{Editor, Step};
+use crate::rich::{BOLD, Block, CODE, ITALIC, STRIKE, STYLES, UNDERLINE};
 use crate::{flag, prop};
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -52,12 +53,18 @@ pub enum Verb {
     Cut,
     Copy,
     Paste,
+    /// Without how it looked
+    PastePlain,
+    /// Turn styles on or off.
+    Style(u8),
+    /// Turn paragraphs into something, or back.
+    Kind(Block),
     Undo,
     Redo,
 }
 
 /// The names of all verbs, as messages.
-pub const NAMES: [&str; 14] = [
+pub const NAMES: [&str; 15] = [
     "move",
     "delete",
     "kill",
@@ -72,6 +79,7 @@ pub const NAMES: [&str; 14] = [
     "paste",
     "undo",
     "redo",
+    "format",
 ];
 
 /// The names of steps
@@ -165,7 +173,13 @@ impl Verb {
             }),
             "cut" => Self::Cut,
             "copy" => Self::Copy,
+            "paste" if flag(props, "plain") => Self::PastePlain,
             "paste" => Self::Paste,
+            "format" => match (prop(props, "style"), prop(props, "paragraph")) {
+                (Some(style), _) => Self::Style(1 << STYLES.iter().position(|s| *s == style)?),
+                (None, Some(kind)) => Self::Kind(Block::from_name(kind)?),
+                _ => return None,
+            },
             "undo" => Self::Undo,
             "redo" => Self::Redo,
             _ => return None,
@@ -241,7 +255,24 @@ impl Verb {
                 forwards: false,
             },
             "Delete" => Self::Delete { by, forwards: true },
+            // With Shift, it can be another sign.
+            _ if (ctrl || meta) && (alt || extend) && digit(props).is_some() => {
+                Self::Kind(match (digit(props)?, alt) {
+                    ('0', true) => Block::Plain,
+                    (level @ '1'..='3', true) => Block::Heading(level as u8 - b'0'),
+                    ('7', false) => Block::Number,
+                    ('8', false) => Block::Bullet,
+                    ('9', false) => Block::Quote,
+                    _ => return None,
+                })
+            }
             _ if (ctrl || meta) && !alt => match (lower, extend) {
+                ("b", false) => Self::Style(BOLD),
+                ("i", false) => Self::Style(ITALIC),
+                ("u", false) => Self::Style(UNDERLINE),
+                ("e", false) => Self::Style(CODE),
+                ("x", true) => Self::Style(STRIKE),
+                ("v", true) => Self::PastePlain,
                 ("a", false) => Self::Select(Step::All),
                 ("x", false) => Self::Cut,
                 ("c", false) => Self::Copy,
@@ -267,6 +298,10 @@ impl Verb {
             _ => None,
         }
     }
+}
+
+fn digit(props: &[Prop]) -> Option<char> {
+    prop(props, "code")?.strip_prefix("Digit")?.chars().next()
 }
 
 /// What Control does in all text on a Mac
@@ -362,6 +397,8 @@ fn change_case(text: &str, case: Case) -> String {
 #[derive(Debug, Default, PartialEq, Eq)]
 pub struct Taken {
     pub copied: Option<String>,
+    /// The same as HTML, if it can have styles
+    pub html: Option<String>,
     /// Also whether it was after the caret.
     pub killed: Option<(String, bool)>,
 }
@@ -400,6 +437,16 @@ impl Verb {
                 Some(place) => editor.put_caret(seat, place, extend),
                 None => editor.move_caret(seat, step(by), forwards, extend),
             },
+            // Before the text goes to the paragraph above, it is no item of a list any more.
+            Self::Delete {
+                by: Step::Character,
+                forwards: false,
+            } if range.is_empty()
+                && head == editor.paragraph(head).start
+                && editor.block(head) != Block::Plain =>
+            {
+                editor.change_block(seat, head, Block::Plain);
+            }
             Self::Delete { by, forwards } => {
                 let range = reach(editor, by, forwards);
                 editor.edit(seat, range, "");
@@ -423,6 +470,7 @@ impl Verb {
                 Step::Paragraph | Step::Line => editor.select_paragraph(seat, head),
                 _ => editor.select_all(seat),
             },
+            Self::Insert("\n") if editor.is_rich => editor.insert_break(seat),
             Self::Insert(text) => editor.insert(seat, text, 0, 0),
             Self::Open => {
                 editor.insert(seat, "\n", 0, 0);
@@ -445,14 +493,17 @@ impl Verb {
                     return taken;
                 }
                 taken.copied = Some(editor.text()[range.clone()].to_owned());
+                taken.html = editor.is_rich.then(|| editor.to_html(range.clone()));
                 if self == Self::Cut {
                     editor.edit(seat, range, "");
                 }
             }
+            Self::Style(style) => editor.toggle(seat, style),
+            Self::Kind(block) => editor.set_block(seat, block),
             Self::Undo => editor.undo(seat),
             Self::Redo => editor.redo(seat),
             // These are about more than the editor.
-            Self::Paste | Self::Yank | Self::YankOther | Self::Mark(_) => {}
+            Self::Paste | Self::PastePlain | Self::Yank | Self::YankOther | Self::Mark(_) => {}
         }
         taken
     }
