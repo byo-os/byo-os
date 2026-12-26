@@ -390,13 +390,18 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
     let fades = "transition-colors duration-150";
     // Of a line that is `length` long, turned around its middle at `x` and `y`
     let line = |id: &str, length: f64, (x, y): (f64, f64), turn: i32, color: &str| {
-        let thick = 2.25;
+        let thick = 2.0;
         let (id, mut props) = class(id, &format!("absolute rounded-full bg-{color} {fades}"));
+        // Layout rounds to whole pixels, which would make some of them thicker than others, so it
+        // gets whole numbers, and the rest is only moved.
+        let (left, top) = (6.0 + x - length / 2.0, 6.0 + y - thick / 2.0);
         for (name, value) in [
-            ("left", 6.0 + x - length / 2.0),
-            ("top", 6.0 + y - thick / 2.0),
+            ("left", left.floor()),
+            ("top", top.floor()),
             ("width", length),
             ("height", thick),
+            ("translate-x", left - left.floor()),
+            ("translate-y", top - top.floor()),
         ] {
             props.push(Prop::val(name, format!("{value:.2}")));
         }
@@ -412,19 +417,19 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
         }
         "minimize" => {
             // Each side is a third of the height from the center, which is a bit further up.
-            let (far, up) = (3.9, -1.6);
+            let (far, up) = (4.0, -1.0);
             let (x, y) = (far * 0.866, far * 0.5);
             vec![
-                line("a", 15.5, (0.0, up - far), 0, color),
-                line("b", 15.5, (x, up + y), -60, color),
-                line("c", 15.5, (-x, up + y), 60, color),
+                line("a", 16.0, (0.0, up - far), 0, color),
+                line("b", 16.0, (x, up + y), -60, color),
+                line("c", 16.0, (-x, up + y), 60, color),
             ]
         }
         "maximize" => {
             vec![class(
                 "a",
                 &format!(
-                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-[2.25px] border-{color} {fades}"
+                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 border-{color} {fades}"
                 ),
             )]
         }
