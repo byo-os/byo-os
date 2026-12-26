@@ -1,15 +1,21 @@
 //! Measures what the computer does, in a thread of its own, and only while someone looks.
 
-use std::collections::{HashMap, HashSet};
+use std::collections::HashSet;
+use std::ffi::{OsStr, OsString};
+use std::path::Path;
+use std::sync::Arc;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::{Duration, Instant};
 
 use sysinfo::{
-    DiskRefreshKind, Disks, Networks, Pid, ProcessRefreshKind, ProcessesToUpdate, Signal, System,
-    Uid, UpdateKind, Users,
+    CpuRefreshKind, DiskKind, DiskRefreshKind, Disks, Networks, Pid, ProcessRefreshKind,
+    ProcessesToUpdate, Signal, System, Uid, UpdateKind, Users,
 };
 
+use crate::energy::Meter;
 use crate::history::STEP;
+use crate::machine::{self, Chip, Disk, Fact, Network};
+use crate::words::describe_size;
 
 /// How busy something is can only be known from two samples, so the second one comes soon.
 const SOON: Duration = Duration::from_millis(600);
@@ -17,9 +23,25 @@ const SOON: Duration = Duration::from_millis(600);
 /// Over less than this, it is only noise.
 const LEAST: Duration = Duration::from_millis(300);
 
+/// There are many processes, so they aren't measured as often as everything else.
+const PROCESSES: Duration = Duration::from_secs(2);
+
+/// Linux cuts names after this many characters.
+const CUT: usize = 15;
+
+/// What someone wants to know
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Watch {
+    /// The computer as a whole, which all others are told as well
+    Computer,
+    Processes,
+    /// Processes and how much energy they use
+    Energy,
+}
+
 pub enum Order {
-    /// Measure, also each process if it is true, or stop.
-    Watch(Option<bool>),
+    /// Measure, or stop.
+    Watch(Option<Watch>),
     Details(u32),
     End(Victim),
 }
@@ -35,7 +57,7 @@ pub struct Victim {
 }
 
 pub enum News {
-    Sample(Sample),
+    Sample(Box<Sample>),
     Details(Box<Details>),
     /// It couldn't be ended.
     Failed(Victim),
@@ -56,25 +78,36 @@ pub struct Process {
     pub memory: u64,
     /// In seconds since 1970
     pub started: u64,
+    /// How much energy it uses now, and over the last minutes. See `energy.rs`.
+    pub energy: Option<f64>,
+    pub average: Option<f64>,
+    /// How often it wakes up a core each second
+    pub wakes: Option<f64>,
 }
 
 #[derive(Debug, Clone)]
 pub struct Sample {
     pub at: Instant,
-    pub chip: String,
+    pub chip: Arc<Chip>,
     /// In percent
     pub cpu: f64,
     pub cores: Vec<f64>,
+    /// In MHz, or 0 if nobody knows
+    pub speed: u64,
+    /// Processes and threads
+    pub counts: Option<(usize, usize)>,
     /// In use, and all that there is
     pub memory: (u64, u64),
     pub swap: (u64, u64),
-    /// Read and written ever
-    pub disk: (u64, u64),
-    /// Received and sent ever
-    pub network: (u64, u64),
+    /// More about the memory
+    pub facts: Vec<Fact>,
+    pub disks: Vec<Disk>,
+    pub networks: Vec<Network>,
     /// In seconds
     pub uptime: u64,
     pub processes: Option<Vec<Process>>,
+    /// Whether the energy of processes is measured, and no guess, if someone wanted to know it
+    pub is_measured: Option<bool>,
 }
 
 #[derive(Debug, Clone, Default, PartialEq)]
@@ -100,27 +133,45 @@ struct Sampler {
     networks: Networks,
     users: Users,
     me: Option<Uid>,
+    chip: Arc<Chip>,
+    meter: Meter,
 }
 
-/// Networks that only pass on what goes through others, or that never leave the computer
-fn is_virtual(name: &str) -> bool {
-    const STARTS: [&str; 14] = [
-        "lo", "veth", "docker", "br-", "bridge", "virbr", "vmnet", "tun", "tap", "utun", "wg",
-        "awdl", "llw", "dummy",
-    ];
-    STARTS.iter().any(|start| {
-        let rest = name.strip_prefix(start);
-        // `lo` and `lo0`, but not `local`
-        rest.is_some_and(|r| *start != "lo" || r.bytes().all(|b| b.is_ascii_digit()))
-    })
+/// The names of files say more than what Linux has of them.
+fn full_name(name: &OsStr, program: Option<&Path>, command: &[OsString]) -> String {
+    let name = name.to_string_lossy();
+    if name.len() < CUT {
+        return name.into_owned();
+    }
+    // Scripts come after what runs them.
+    let words = command.iter().take(2).map(Path::new);
+    let mut files = program.into_iter().chain(words).filter_map(Path::file_name);
+    let full = files.find_map(|file| {
+        let file = file.to_string_lossy();
+        // The file is gone after an update.
+        let file = file.trim_end_matches(" (deleted)");
+        let is_it = file.starts_with(&*name) && !file.contains(char::is_whitespace);
+        is_it.then(|| file.to_owned())
+    });
+    full.unwrap_or_else(|| name.into_owned())
 }
 
-/// Several volumes can be on the same disk, and each has the numbers of all of it. So only one counts
-/// of those with the same key.
-fn sum_up<K: std::hash::Hash + Eq>(disks: impl Iterator<Item = (K, u64, u64)>) -> (u64, u64) {
-    let mut seen = HashSet::new();
-    let once = disks.filter_map(|(key, read, written)| seen.insert(key).then_some((read, written)));
-    once.fold((0, 0), |sum, new| (sum.0 + new.0, sum.1 + new.1))
+/// What it is made of never changes, so this is only asked for once.
+fn chip() -> Chip {
+    let mut system = System::new();
+    system.refresh_cpu_specifics(CpuRefreshKind::everything());
+    let facts = if cfg!(target_os = "macos") {
+        let output = std::process::Command::new("sysctl").arg("hw").output();
+        let text = output.map(|o| String::from_utf8_lossy(&o.stdout).into_owned());
+        machine::chip_of_sysctl(&text.unwrap_or_default())
+    } else {
+        machine::chip_of_files(Path::new("/"))
+    };
+    let name = system.cpus().first().map_or("", |c| c.brand());
+    Chip {
+        name: name.trim().to_owned(),
+        facts,
+    }
 }
 
 fn name_of(users: &Users, id: &Uid) -> String {
@@ -175,41 +226,104 @@ impl Sampler {
             networks: Networks::new_with_refreshed_list(),
             users: Users::new_with_refreshed_list(),
             me: own.and_then(|p| p.user_id().cloned()),
+            chip: Arc::new(chip()),
+            meter: Meter::default(),
         }
     }
 
-    fn sample(&mut self, has_processes: bool) -> Sample {
-        self.system.refresh_cpu_usage();
-        self.system.refresh_memory();
+    /// Volumes that share a disk have the numbers of all of it, so only one of them counts.
+    fn disks(&mut self) -> Vec<Disk> {
+        if cfg!(target_os = "linux") {
+            let text = std::fs::read_to_string("/proc/diskstats").unwrap_or_default();
+            let mounts = std::fs::read_to_string("/proc/self/mounts").unwrap_or_default();
+            return machine::disks_of(&text, &mounts, Path::new("/"));
+        }
         // Volumes that share a disk also say that they are as large as all of it.
         let what = DiskRefreshKind::nothing().with_storage().with_io_usage();
         self.disks.refresh_specifics(true, what);
-        self.networks.refresh(true);
-        let disks = self.disks.list().iter().map(|disk| {
-            let key = match cfg!(target_os = "macos") {
-                true => disk.total_space().to_string(),
-                false => disk.name().to_string_lossy().into_owned(),
-            };
+        let mut seen = HashSet::new();
+        let mut disks: Vec<_> = self.disks.list().iter().collect();
+        // The one with the system counts for all that share its disk.
+        disks.sort_by_key(|disk| disk.mount_point() != Path::new("/"));
+        let disks = disks.into_iter();
+        let disks = disks.filter(|disk| disk.total_space() > 0 && seen.insert(disk.total_space()));
+        let disks = disks.enumerate().map(|(i, disk)| {
             let usage = disk.usage();
-            (key, usage.total_read_bytes, usage.total_written_bytes)
+            let kind = match disk.kind() {
+                DiskKind::SSD => "SSD",
+                DiskKind::HDD => "Hard disk",
+                DiskKind::Unknown(_) => "",
+            };
+            Disk {
+                name: i.to_string(),
+                model: disk.name().to_string_lossy().into_owned(),
+                kind: kind.to_owned(),
+                size: disk.total_space(),
+                read: usage.total_read_bytes,
+                written: usage.total_written_bytes,
+                busy: None,
+                mount: disk.mount_point().to_string_lossy().into_owned(),
+            }
         });
-        let networks = self.networks.list().iter();
-        let networks = networks.filter(|(name, _)| !is_virtual(name));
+        disks.collect()
+    }
+
+    fn networks(&mut self) -> Vec<Network> {
+        self.networks.refresh(true);
+        let networks = self.networks.list().iter().filter(|(name, network)| {
+            // Macs have many that nothing is ever connected to.
+            let is_used = network.total_received() + network.total_transmitted() > 0;
+            is_used && !machine::is_virtual(name)
+        });
+        let networks = networks.map(|(name, network)| Network {
+            name: name.clone(),
+            kind: machine::kind_of(name, Path::new("/")),
+            addresses: network
+                .ip_networks()
+                .iter()
+                .map(|ip| ip.addr.to_string())
+                .collect(),
+            hardware: network.mac_address().to_string(),
+            received: network.total_received(),
+            sent: network.total_transmitted(),
+        });
+        let mut networks: Vec<_> = networks.collect();
+        networks.sort_by(|a, b| a.name.cmp(&b.name));
+        networks
+    }
+
+    fn sample(&mut self, what: Watch, has_processes: bool) -> Sample {
+        let cpu = CpuRefreshKind::nothing().with_cpu_usage().with_frequency();
+        self.system.refresh_cpu_specifics(cpu);
+        self.system.refresh_memory();
+        let mut processes = has_processes.then(|| self.list());
+        let is_measured = match &mut processes {
+            Some(all) if what == Watch::Energy => Some(self.meter.measure(all)),
+            _ => None,
+        };
+        let (disks, networks) = (self.disks(), self.networks());
         let cores = self.system.cpus();
+        let speeds = cores.iter().map(|c| c.frequency());
+        let mut facts = vec![("Available".to_owned(), self.system.available_memory())];
+        facts.push(("Free".to_owned(), self.system.free_memory()));
+        let facts = facts.into_iter();
+        let facts = facts.map(|(label, size)| (label, describe_size(size as f64)));
+        let more = std::fs::read_to_string("/proc/meminfo").unwrap_or_default();
         Sample {
             at: Instant::now(),
-            chip: cores.first().map_or("", |c| c.brand()).trim().to_owned(),
+            chip: self.chip.clone(),
+            speed: speeds.sum::<u64>() / cores.len().max(1) as u64,
+            counts: machine::count(),
+            facts: facts.chain(machine::memory_of(&more)).collect(),
+            disks,
+            networks,
+            is_measured,
             cpu: self.system.global_cpu_usage().into(),
             cores: cores.iter().map(|c| c.cpu_usage().into()).collect(),
             memory: (self.system.used_memory(), self.system.total_memory()),
             swap: (self.system.used_swap(), self.system.total_swap()),
-            disk: sum_up(disks),
-            network: networks.fold((0, 0), |sum, (_, network)| {
-                let (received, sent) = (network.total_received(), network.total_transmitted());
-                (sum.0 + received, sum.1 + sent)
-            }),
             uptime: System::uptime(),
-            processes: has_processes.then(|| self.list()),
+            processes,
         }
     }
 
@@ -218,6 +332,8 @@ impl Sampler {
             .without_tasks()
             .with_cpu()
             .with_memory()
+            .with_exe(UpdateKind::OnlyIfNotSet)
+            .with_cmd(UpdateKind::OnlyIfNotSet)
             .with_user(UpdateKind::Always);
         self.processes
             .refresh_processes_specifics(ProcessesToUpdate::All, true, what);
@@ -229,7 +345,7 @@ impl Sampler {
             Process {
                 pid: p.pid().as_u32(),
                 parent: p.parent().map(Pid::as_u32),
-                name: p.name().to_string_lossy().into_owned(),
+                name: full_name(p.name(), p.exe(), p.cmd()),
                 user: user.map_or(String::new(), |id| name_of(&self.users, id)),
                 is_own: user.is_some()
                     && user == self.me.as_ref()
@@ -238,6 +354,7 @@ impl Sampler {
                 weight: p.cpu_usage().into(),
                 memory: p.memory(),
                 started: p.start_time(),
+                ..Process::default()
             }
         });
         all.collect()
@@ -254,7 +371,7 @@ impl Sampler {
         let usage = process.disk_usage();
         Some(Details {
             pid,
-            name: process.name().to_string_lossy().into_owned(),
+            name: full_name(process.name(), process.exe(), process.cmd()),
             parent: process.parent().map(Pid::as_u32),
             command: words.map(|w| w.to_string_lossy().into_owned()).collect(),
             program: path(process.exe()),
@@ -268,11 +385,37 @@ impl Sampler {
     }
 }
 
+/// When everything was measured last, and when the processes were
+#[derive(Default)]
+struct Last {
+    all: Option<Instant>,
+    processes: Option<Instant>,
+}
+
+impl Last {
+    /// Whether it is time for the processes, too. Clocks aren't that exact.
+    fn wants_processes(&self, what: Watch, now: Instant) -> bool {
+        let is_time = |at: Instant| now.saturating_duration_since(at) + LEAST >= PROCESSES;
+        what != Watch::Computer && self.processes.is_none_or(is_time)
+    }
+
+    /// How long until the next time. How busy something is can only be known from two samples.
+    fn wait(&self, has_processes: bool, now: Instant) -> Duration {
+        let before = if has_processes {
+            self.processes
+        } else {
+            self.all
+        };
+        let is_fresh = before.is_some_and(|b| now.saturating_duration_since(b) <= 2 * PROCESSES);
+        if is_fresh { STEP } else { SOON }
+    }
+}
+
 /// Do what comes in, until there is nobody any more.
 pub fn run(orders: &Receiver<Order>, tell: impl Fn(News)) {
     let mut sampler = Sampler::new();
-    let mut watch: Option<bool> = None;
-    let mut last: HashMap<bool, Instant> = HashMap::new();
+    let mut watch: Option<Watch> = None;
+    let mut last = Last::default();
     let mut due = Instant::now();
     loop {
         let order = match watch {
@@ -283,8 +426,8 @@ pub fn run(orders: &Receiver<Order>, tell: impl Fn(News)) {
             Ok(Order::Watch(new)) => {
                 // Whoever comes to look doesn't want to wait.
                 if new.is_some() && new != watch {
-                    let last = last.values().max();
-                    due = last.map_or_else(Instant::now, |l| *l + LEAST);
+                    due = last.all.map_or_else(Instant::now, |l| l + LEAST);
+                    last.processes = None;
                 }
                 watch = new;
             }
@@ -298,14 +441,24 @@ pub fn run(orders: &Receiver<Order>, tell: impl Fn(News)) {
                     tell(News::Failed(victim));
                 }
                 due = due.min(Instant::now() + LEAST);
+                last.processes = None;
             }
             Err(RecvTimeoutError::Timeout) => {
-                let has_processes = watch.unwrap_or(false);
-                let sample = sampler.sample(has_processes);
-                let before = last.insert(has_processes, sample.at);
-                let is_first = before.is_none_or(|b| sample.at - b > 2 * STEP);
-                due = sample.at + if is_first { SOON } else { STEP };
-                tell(News::Sample(sample));
+                let Some(what) = watch else {
+                    continue;
+                };
+                let now = Instant::now();
+                let has_processes = last.wants_processes(what, now);
+                let sample = sampler.sample(what, has_processes);
+                let wait = last.wait(has_processes, now);
+                due = sample.at + wait;
+                last.all = Some(sample.at);
+                if has_processes {
+                    // The second one comes with the next sample.
+                    last.processes = (wait != SOON).then_some(sample.at);
+                    last.processes = last.processes.or(Some(sample.at - PROCESSES + SOON));
+                }
+                tell(News::Sample(Box::new(sample)));
             }
             Err(RecvTimeoutError::Disconnected) => return,
         }
@@ -317,30 +470,62 @@ mod tests {
     use super::*;
 
     #[test]
-    fn disks_count_once() {
-        let disks = [("a", 10, 1), ("a", 10, 1), ("b", 5, 2)];
-        assert_eq!(sum_up(disks.into_iter()), (15, 3));
+    fn whole_names() {
+        let name = |name: &str, program: &str, command: &[&str]| {
+            let command: Vec<OsString> = command.iter().map(OsString::from).collect();
+            let program = (!program.is_empty()).then(|| Path::new(program));
+            full_name(OsStr::new(name), program, &command)
+        };
+        let long = "byo-orchestrator";
+        assert_eq!(
+            name("byo-orchestrato", "/usr/bin/byo-orchestrator", &[]),
+            long
+        );
+        assert_eq!(
+            name("byo-orchestrato", "", &["./byo-orchestrator", "x"]),
+            long
+        );
+        let deleted = "/usr/bin/byo-orchestrator (deleted)";
+        assert_eq!(name("byo-orchestrato", deleted, &[]), long);
+        let script = ["/usr/bin/python3", "/opt/networkd-dispatcher"];
+        assert_eq!(
+            name("networkd-dispat", "/usr/bin/python3.12", &script),
+            "networkd-dispatcher"
+        );
+        assert_eq!(
+            name("Web Content of ", "/usr/lib/firefox", &["f"]),
+            "Web Content of "
+        );
+        assert_eq!(name("bash", "/usr/bin/bash-5", &[]), "bash");
     }
 
     #[test]
-    fn networks() {
-        for name in ["lo", "lo0", "veth12ab", "docker0", "utun3", "br-1f"] {
-            assert!(is_virtual(name), "{name}");
-        }
-        for name in ["en0", "eth0", "wlan0", "wlp3s0", "local"] {
-            assert!(!is_virtual(name), "{name}");
-        }
+    fn times() {
+        let start = Instant::now();
+        let at = |ms| start + Duration::from_millis(ms);
+        let last = Last {
+            all: Some(at(1000)),
+            processes: Some(at(0)),
+        };
+        assert!(!last.wants_processes(Watch::Processes, at(1000)));
+        assert!(last.wants_processes(Watch::Processes, at(1990)));
+        assert!(!last.wants_processes(Watch::Computer, at(9000)));
+        assert_eq!(last.wait(true, at(2000)), STEP);
+        assert_eq!(last.wait(true, at(60_000)), SOON);
+        assert_eq!(Last::default().wait(false, at(0)), SOON);
     }
 
     #[test]
     fn oneself() {
         let mut sampler = Sampler::new();
-        let sample = sampler.sample(true);
+        let sample = sampler.sample(Watch::Energy, true);
         assert!(sample.memory.1 > 0 && !sample.cores.is_empty());
+        assert!(sample.counts.is_some() && !sample.chip.facts.is_empty());
         let own = std::process::id();
         let processes = sample.processes.unwrap();
         let process = processes.iter().find(|p| p.pid == own).unwrap();
         assert!(process.is_own && process.memory > 0);
+        assert!(process.name.starts_with("byo_task_manager"));
         let details = sampler.details(own).unwrap();
         assert!(!details.command.is_empty() && !details.program.is_empty());
         assert_eq!(details.parent, process.parent);
@@ -352,5 +537,6 @@ mod tests {
             force: true,
         };
         assert!(end(&other));
+        assert!(sampler.sample(Watch::Computer, false).processes.is_none());
     }
 }

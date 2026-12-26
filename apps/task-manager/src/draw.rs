@@ -4,8 +4,10 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
 
+use crate::perf::cores_item;
+use crate::power::describe_watts;
 use crate::sampler::Details;
-use crate::table::{Row, SORTS, Sort};
+use crate::table::{Key, Row, Sort};
 use crate::words::{describe_command, describe_duration, describe_part, describe_size};
 use crate::{APP, Manager, Tab};
 
@@ -31,10 +33,12 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("apps", "Apps", "Ctrl+1"),
             ("processes", "Processes", "Ctrl+2"),
             ("performance", "Performance", "Ctrl+3"),
-            ("tasks", "Tasks", "Ctrl+4"),
+            ("energy", "Energy", "Ctrl+4"),
+            ("tasks", "Tasks", "Ctrl+5"),
             LINE,
             ("list", "As a list", "Ctrl+Shift+L"),
             ("tree", "As a tree", "Ctrl+Shift+T"),
+            ("cores", "A graph for each core", "Ctrl+Shift+C"),
             LINE,
             ("clear", "Clear earlier tasks", ""),
             LINE,
@@ -43,24 +47,55 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     ),
 ];
 
-/// The columns: what they are called, how wide they are, and whether they have numbers
-const COLUMNS: [(&str, u32, bool); 5] = [
-    ("Name", 280, false),
-    ("CPU", 80, true),
-    ("Memory", 100, true),
-    ("ID", 80, true),
-    ("User", 110, false),
+/// A column, how wide it is, and whether it has numbers
+struct Column(Sort, &'static str, u32, bool);
+
+/// Wider than any window. A list makes its first column narrower until there is space for the others, so
+/// this one gets all that they leave.
+const REST: u32 = 4000;
+
+const COLUMNS: [Column; 5] = [
+    Column(Sort::Name, "Name", REST, false),
+    Column(Sort::Cpu, "CPU", 80, true),
+    Column(Sort::Memory, "Memory", 100, true),
+    Column(Sort::Pid, "ID", 80, true),
+    Column(Sort::User, "User", 110, false),
 ];
+
+/// If energy is measured
+const MEASURED: [Column; 5] = [
+    Column(Sort::Name, "Name", REST, false),
+    Column(Sort::Energy, "Power", 100, true),
+    Column(Sort::Average, "Average", 100, true),
+    Column(Sort::Wakes, "Wake-ups/s", 100, true),
+    Column(Sort::Pid, "ID", 80, false),
+];
+
+const GUESSED: [Column; 5] = [
+    Column(Sort::Name, "Name", REST, false),
+    Column(Sort::Energy, "Energy impact", 120, true),
+    Column(Sort::Average, "Average", 100, true),
+    Column(Sort::Wakes, "Wake-ups/s", 100, true),
+    Column(Sort::Pid, "ID", 80, false),
+];
+
+fn columns_of(manager: &Manager) -> &'static [Column] {
+    match (manager.tab, manager.is_measured) {
+        (Tab::Energy, true) => &MEASURED,
+        (Tab::Energy, false) => &GUESSED,
+        _ => &COLUMNS,
+    }
+}
 
 pub fn window(page: &mut Page) {
     let window = [
         val("title", "Task Manager"),
         val("app-id", APP),
-        val("width", "860"),
-        val("height", "600"),
+        val("width", "920"),
+        val("height", "640"),
         val("decorations", "overlay"),
         val("bar-height", "52"),
-        val("min-width", "420"),
+        val("min-width", "520"),
         val("min-height", "320"),
     ];
     page.put_with("app-window", "w", &window, |page| {
@@ -91,6 +126,7 @@ fn is_possible(manager: &Manager, name: &str) -> bool {
         "force" => manager.can_end(true),
         "find" => manager.tab.is_table(),
         "list" | "tree" => manager.tab == Tab::Processes,
+        "cores" => manager.tab == Tab::Performance && manager.performance.shows_cpu(),
         "clear" => manager.tasks.has_past(),
         _ => true,
     }
@@ -117,7 +153,9 @@ pub fn menus(manager: &Manager) -> Vec<Part> {
                     }
                     let mut props = vec![val("label", *label)];
                     props.extend((!keys.is_empty()).then(|| val("shortcut", *keys)));
-                    if let Some(is_on) = is_checked(manager, name) {
+                    if *name == "cores" {
+                        props.extend(cores_item(manager.performance.each_core));
+                    } else if let Some(is_on) = is_checked(manager, name) {
                         props.push(val("type", "radio"));
                         flag_if(&mut props, "checked", is_on);
                     }
@@ -165,7 +203,8 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
                 val("placeholder", "Search"),
                 val("spelling", "off"),
                 val("events", "input"),
-                val("class", "w-32 shrink-0"),
+                val("variant", "bubble"),
+                val("class", "w-36 shrink-0"),
             ];
             flag_if(&mut props, "disabled", !is_table);
             page.put("text-field", "find", &props);
@@ -215,34 +254,40 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
 }
 
 /// The columns, with the widths that someone has given them
-pub fn columns(widths: &str) -> String {
+fn columns(manager: &Manager) -> String {
+    let widths = &manager.layout().widths;
     let width_of = |name: &str| {
         let mut all = widths.split_whitespace().filter_map(|w| w.split_once('='));
         let found = all.find(|(n, _)| *n == name)?;
         found.1.parse::<f64>().ok().filter(|w| *w >= 40.0)
     };
-    let lines = SORTS.iter().zip(COLUMNS);
-    let lines = lines.map(|((_, name), (label, width, is_right))| {
-        let width = width_of(name).unwrap_or(width.into());
-        let side = if is_right { " right" } else { "" };
+    let lines = columns_of(manager).iter();
+    let lines = lines.map(|Column(sort, label, width, is_right)| {
+        let name = sort.name();
+        let width = width_of(name).unwrap_or(f64::from(*width));
+        let side = if *is_right { " right" } else { "" };
         format!("{name}={label} {width}{side}")
     });
     lines.collect::<Vec<_>>().join("\n")
 }
 
 /// A new list, with a line below it
-pub fn table(list: &str, widths: &str, page: &mut Page) {
+pub fn table(manager: &Manager, list: &str, page: &mut Page) {
     let around = [
         val("class", "w-full flex-1 min-h-0 flex-col"),
         // The right button, for all that is chosen
         val("events", "pointerdown"),
     ];
     page.put_with("view", &format!("{list}-around"), &around, |page| {
+        if manager.tab == Tab::Energy {
+            let class = "w-full flex-col gap-2 px-4 py-3 shrink-0 border-b border-line-faint";
+            page.view("energy-top", class, |_| ());
+        }
         let props = [
             val("count", "0"),
             val("item-height", "28"),
             val("selection", "multiple"),
-            val("columns", columns(widths)),
+            val("columns", columns(manager)),
             val("class", "w-full flex-1 min-h-0"),
         ];
         page.put("list-view", list, &props);
@@ -262,60 +307,108 @@ pub fn sort_props(sort: Sort, is_down: bool) -> [Prop; 2] {
     [val("sort", sort.name()), down]
 }
 
+/// What a row has in a column, and in which color
+fn cell(sort: Sort, row: &Row, is_measured: bool) -> (String, &'static str) {
+    let (node, used) = (&row.node, &row.used);
+    let show = |value: Option<f64>| match value {
+        None => "–".to_owned(),
+        Some(value) if is_measured => describe_watts(value),
+        Some(value) => format!("{value:.1}"),
+    };
+    match sort {
+        Sort::Cpu => (format!("{:.1} %", used.cpu), "text-fg"),
+        Sort::Memory => {
+            let memory = Some(used.memory).filter(|m| *m > 0);
+            let memory = memory.map(|m| describe_size(m as f64));
+            (memory.unwrap_or_default(), "text-fg")
+        }
+        Sort::Energy => (show(used.energy), "text-fg"),
+        Sort::Average => (show(used.average), "text-fg"),
+        Sort::Wakes => {
+            let wakes = used.wakes.map_or("–".to_owned(), |w| format!("{w:.0}"));
+            (wakes, "text-fg-muted")
+        }
+        Sort::Pid => {
+            let pid = node.pid.map(|pid| pid.to_string());
+            (pid.unwrap_or_default(), "text-fg-muted")
+        }
+        Sort::User => (node.user.clone(), "text-fg-muted"),
+        Sort::Name => (node.name.clone(), "text-fg"),
+    }
+}
+
 /// One in the list. `can_open` is for lists where some have something below them.
-pub fn row(list: &str, index: usize, row: &Row, can_open: bool) -> Part {
-    let node = &row.node;
-    Part::new("list-item", format!("{list}-r{index}"), |id, page| {
-        page.put_with(
-            "list-item",
-            id,
-            &[val("index", index.to_string())],
-            |page| {
-                page.slot("name", |page| {
-                    let class = "w-full min-w-0 flex-row items-center gap-1.5";
-                    page.view(&format!("{id}-m"), class, |page| {
-                        if can_open {
-                            let space = [
-                                val("class", "shrink-0"),
-                                val("width", (row.depth * 16).to_string()),
-                            ];
-                            page.put("view", &format!("{id}-d"), &space);
-                            chevron(&format!("{list}-t{index}"), row.is_open, page);
-                        }
-                        let icon = [
-                            val("name", &*node.icon),
-                            val("size", "16"),
-                            val("class", "shrink-0"),
-                        ];
-                        page.put("icon", &format!("{id}-i"), &icon);
-                        let class = "text-sm text-fg truncate min-w-0";
-                        page.text(&format!("{id}-n"), &node.name, class);
-                        if node.is_hanging {
-                            let class = "text-xs text-danger whitespace-nowrap";
-                            page.text(&format!("{id}-h"), "not responding", class);
-                        }
-                    });
-                });
-                let memory = match node.memory {
-                    0 => String::new(),
-                    memory => describe_size(memory as f64),
-                };
-                let pid = node.pid.map_or(String::new(), |pid| pid.to_string());
-                let cells = [
-                    ("cpu", format!("{:.1} %", node.cpu), "text-fg"),
-                    ("memory", memory, "text-fg"),
-                    ("pid", pid, "text-fg-muted"),
-                    ("user", node.user.clone(), "text-fg-muted"),
-                ];
-                for (name, content, color) in cells {
+pub fn row(manager: &Manager, list: &str, index: usize, can_open: bool) -> Option<Part> {
+    let row = manager.rows.get(index)?;
+    let columns = columns_of(manager).iter().skip(1);
+    let place = [val("index", index.to_string())];
+    Some(Part::new(
+        "list-item",
+        format!("{list}-r{index}"),
+        |id, page| {
+            page.put_with("list-item", id, &place, |page| {
+                page.slot("name", |page| draw_name(list, index, row, can_open, page));
+                for Column(sort, ..) in columns {
+                    let (content, color) = cell(*sort, row, manager.is_measured);
+                    // What a section uses isn't about any program.
+                    let color = match row.node.key {
+                        Key::Section(_) => "text-fg-muted",
+                        _ => color,
+                    };
+                    let name = sort.name();
                     page.slot(name, |page| {
                         let class = format!("text-xs whitespace-nowrap {color}");
                         page.text(&format!("{id}-{name}"), &content, &class);
                     });
                 }
-            },
-        );
-    })
+            });
+        },
+    ))
+}
+
+/// How far a row is to the right. Those that are far down get less for each level, as their names need
+/// space, too.
+fn indent(depth: usize) -> usize {
+    const WIDE: usize = 6;
+    depth.min(WIDE) * 12 + depth.saturating_sub(WIDE) * 6
+}
+
+fn draw_name(list: &str, index: usize, row: &Row, can_open: bool, page: &mut Page) {
+    let (node, id) = (&row.node, format!("{list}-r{index}"));
+    let is_section = matches!(node.key, Key::Section(_));
+    let class = "w-full min-w-0 flex-row items-center gap-1.5";
+    page.view(&format!("{id}-m"), class, |page| {
+        if can_open {
+            let space = [
+                val("class", "shrink-0"),
+                val("width", indent(row.depth).to_string()),
+            ];
+            page.put("view", &format!("{id}-d"), &space);
+            chevron(&format!("{list}-t{index}"), row.is_open, page);
+        }
+        if !is_section {
+            let icon = [
+                val("name", &*node.icon),
+                val("size", "16"),
+                val("class", "shrink-0"),
+            ];
+            page.put("icon", &format!("{id}-i"), &icon);
+        }
+        let class = match is_section {
+            true => "text-sm font-semibold text-fg whitespace-nowrap",
+            false => "text-sm text-fg truncate min-w-0",
+        };
+        page.text(&format!("{id}-n"), &node.name, class);
+        if is_section || row.is_open == Some(false) {
+            let count = format!("({})", row.count);
+            let class = "text-xs text-fg-muted whitespace-nowrap";
+            page.text(&format!("{id}-c"), &count, class);
+        }
+        if node.is_hanging {
+            let class = "text-xs text-danger whitespace-nowrap";
+            page.text(&format!("{id}-h"), "not responding", class);
+        }
+    });
 }
 
 /// Two edges of a box that is turned, which no font has to have
@@ -491,4 +584,14 @@ pub fn popup(manager: &Manager, at: &[Prop], page: &mut Page) {
             page.put("menu-item", &format!("pop-{name}"), &props);
         }
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::indent;
+
+    #[test]
+    fn levels() {
+        assert_eq!([0, 1, 6, 7, 10].map(indent), [0, 12, 72, 78, 96]);
+    }
 }

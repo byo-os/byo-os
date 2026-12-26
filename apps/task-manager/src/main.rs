@@ -4,11 +4,14 @@
 //! of them are apps comes from the objects of the orchestrator and `byo-apps`, see `groups.rs`.
 
 mod draw;
+mod energy;
 mod gpu;
 mod groups;
 mod history;
+mod machine;
 mod perf;
 mod plot;
+mod power;
 mod sampler;
 mod table;
 mod tasks;
@@ -21,6 +24,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -28,8 +32,9 @@ use byo_kit::props::{get, has, number};
 use gpu::Gpu;
 use groups::{Group, Kind};
 use perf::Performance;
-use plot::Texts;
-use sampler::{News, Order, Process, Sample, Victim};
+use plot::{Pictures, Shared, Size, Texts};
+use power::Power;
+use sampler::{News, Order, Process, Sample, Victim, Watch};
 use table::{Key, Row, Sort, View};
 use tasks::Tasks;
 
@@ -38,7 +43,15 @@ const APP: &str = "org.byo.TaskManager";
 const OBSERVED: [&str; 5] = ["process", "application", "app", "window-info", "task"];
 
 /// The settings, in the domain `task-manager`
-const OPTIONS: [&str; 4] = ["sort", "descending", "widths", "tree"];
+const OPTIONS: [&str; 7] = [
+    "sort",
+    "descending",
+    "widths",
+    "energy-sort",
+    "energy-descending",
+    "energy-widths",
+    "tree",
+];
 
 /// How much of the last value stays, for sorting
 const SMOOTH: f64 = 0.5;
@@ -48,15 +61,17 @@ enum Tab {
     Apps,
     Processes,
     Performance,
+    Energy,
     Tasks,
 }
 
 impl Tab {
     /// With what they are called in actions and arguments, and for people
-    const ALL: [(Self, &'static str, &'static str); 4] = [
+    const ALL: [(Self, &'static str, &'static str); 5] = [
         (Self::Apps, "apps", "Apps"),
         (Self::Processes, "processes", "Processes"),
         (Self::Performance, "performance", "Performance"),
+        (Self::Energy, "energy", "Energy"),
         (Self::Tasks, "tasks", "Tasks"),
     ];
 
@@ -73,8 +88,40 @@ impl Tab {
 
     /// Whether it has the list
     fn is_table(self) -> bool {
-        matches!(self, Self::Apps | Self::Processes)
+        matches!(self, Self::Apps | Self::Processes | Self::Energy)
     }
+}
+
+/// How a list is sorted, and how wide its columns are
+struct Layout {
+    sort: Sort,
+    is_down: bool,
+    widths: String,
+}
+
+impl Layout {
+    fn new(sort: Sort) -> Self {
+        Self {
+            sort,
+            is_down: true,
+            widths: String::new(),
+        }
+    }
+}
+
+/// What the threads were told to do
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+struct Watched {
+    sampler: Option<Watch>,
+    gpus: bool,
+    power: bool,
+}
+
+/// The threads that measure something
+struct Threads {
+    sampler: Sender<Order>,
+    gpus: Sender<bool>,
+    power: Sender<bool>,
 }
 
 /// What there is on the page with the list
@@ -120,21 +167,23 @@ enum Sheet {
 
 struct Manager {
     out: SharedOut,
-    orders: Sender<Order>,
-    gpu_orders: Sender<bool>,
+    pictures: Pictures,
+    threads: Threads,
     tree: ObjectTree,
     is_open: bool,
     is_minimized: bool,
     tab: Tab,
     is_tree: bool,
-    sort: (Sort, bool),
-    widths: String,
+    /// Of the lists of what runs, and of that on Energy
+    layouts: [Layout; 2],
     query: String,
+    /// Whether the energy of processes is measured, and no guess
+    is_measured: bool,
     processes: Vec<Process>,
     groups: Vec<Group>,
     owners: HashMap<u32, usize>,
-    /// What was opened in the list of apps, and closed in the tree of processes
-    turned: [HashSet<Key>; 2],
+    /// What was opened or closed on Apps, Processes and Energy, unlike it was at first
+    turned: [HashSet<Key>; 3],
     rows: Vec<Row>,
     /// Where each was
     places: HashMap<Key, usize>,
@@ -147,17 +196,18 @@ struct Manager {
     lists: u64,
     bar: Parts,
     menus: Parts,
+    /// What is above the list on Energy
+    energy: Parts,
     texts: Texts,
     sheet: Option<Sheet>,
-    /// What the threads were told to do
-    watched: (Option<bool>, bool),
+    watched: Watched,
     next: HashMap<&'static str, u64>,
     /// What was asked to end what, and by force
     asked: HashMap<(&'static str, u64), (Target, bool)>,
 }
 
 impl Manager {
-    fn new(out: SharedOut, orders: Sender<Order>, gpu_orders: Sender<bool>) -> Self {
+    fn new(out: SharedOut, pictures: Pictures, threads: Threads) -> Self {
         out.batch(|em| {
             em.observe_many(&OBSERVED)?;
             for name in OPTIONS {
@@ -168,16 +218,16 @@ impl Manager {
         });
         Self {
             out,
-            orders,
-            gpu_orders,
+            pictures,
+            threads,
             tree: ObjectTree::new(),
             is_open: false,
             is_minimized: false,
             tab: Tab::Apps,
-            is_tree: false,
-            sort: (Sort::Cpu, true),
-            widths: String::new(),
+            is_tree: true,
+            layouts: [Layout::new(Sort::Cpu), Layout::new(Sort::Energy)],
             query: String::new(),
+            is_measured: cfg!(target_os = "macos"),
             processes: Vec::new(),
             groups: Vec::new(),
             owners: HashMap::new(),
@@ -192,9 +242,10 @@ impl Manager {
             lists: 0,
             bar: Parts::default(),
             menus: Parts::default(),
+            energy: Parts::default(),
             texts: Texts::default(),
             sheet: None,
-            watched: (None, false),
+            watched: Watched::default(),
             next: HashMap::new(),
             asked: HashMap::new(),
         }
@@ -204,6 +255,22 @@ impl Manager {
         let mut page = Page::new(());
         f(&mut page);
         page.send(&self.out);
+    }
+
+    fn layout(&self) -> &Layout {
+        &self.layouts[usize::from(self.tab == Tab::Energy)]
+    }
+
+    fn layout_mut(&mut self) -> &mut Layout {
+        &mut self.layouts[usize::from(self.tab == Tab::Energy)]
+    }
+
+    fn turned(&self) -> usize {
+        match self.tab {
+            Tab::Processes => 1,
+            Tab::Energy => 2,
+            _ => 0,
+        }
     }
 
     fn open(&mut self, tab: Tab) {
@@ -228,16 +295,26 @@ impl Manager {
     /// Tell the threads whether anyone wants to know something.
     fn watch(&mut self) {
         let is_seen = self.is_open && !self.is_minimized;
-        let new = (
-            is_seen.then(|| self.tab.is_table()),
-            is_seen && self.tab == Tab::Performance,
-        );
+        let what = match self.tab {
+            Tab::Apps | Tab::Processes => Watch::Processes,
+            Tab::Energy => Watch::Energy,
+            Tab::Performance | Tab::Tasks => Watch::Computer,
+        };
+        let is_performance = self.tab == Tab::Performance;
+        let new = Watched {
+            sampler: is_seen.then_some(what),
+            gpus: is_seen && is_performance,
+            power: is_seen && (is_performance || self.tab == Tab::Energy),
+        };
         // If a thread is gone, there is nothing new from it.
-        if new.0 != self.watched.0 {
-            let _ = self.orders.send(Order::Watch(new.0));
+        if new.sampler != self.watched.sampler {
+            let _ = self.threads.sampler.send(Order::Watch(new.sampler));
         }
-        if new.1 != self.watched.1 {
-            let _ = self.gpu_orders.send(new.1);
+        if new.gpus != self.watched.gpus {
+            let _ = self.threads.gpus.send(new.gpus);
+        }
+        if new.power != self.watched.power {
+            let _ = self.threads.power.send(new.power);
         }
         self.watched = new;
     }
@@ -246,7 +323,7 @@ impl Manager {
 
     fn news(&mut self, news: News) {
         match news {
-            News::Sample(sample) => self.learn(sample),
+            News::Sample(sample) => self.learn(*sample),
             News::Details(details) => {
                 if self.sheet.is_some() || !self.is_open {
                     return;
@@ -269,6 +346,7 @@ impl Manager {
     }
 
     fn learn(&mut self, mut sample: Sample) {
+        let has_processes = sample.processes.is_some();
         if let Some(mut processes) = sample.processes.take() {
             let old = self.processes.iter();
             let old: HashMap<_, _> = old.map(|p| ((p.pid, p.started), p.weight)).collect();
@@ -278,10 +356,20 @@ impl Manager {
                 }
             }
             self.processes = processes;
+            // The columns are called something else then.
+            if let Some(new) = sample.is_measured.filter(|new| *new != self.is_measured) {
+                self.is_measured = new;
+                self.remake_table();
+            }
         }
         self.performance.learn(sample);
-        self.arrange();
-        self.draw();
+        if has_processes {
+            self.arrange();
+        }
+        // Lists stay as they are until there is something new about them.
+        if has_processes || self.tab == Tab::Performance {
+            self.draw();
+        }
     }
 
     fn learn_gpus(&mut self, gpus: Vec<Gpu>) {
@@ -295,19 +383,28 @@ impl Manager {
         }
         self.groups = groups::collect(&self.tree);
         self.owners = groups::owners(&self.processes, &self.groups);
+        let me = std::process::id();
+        let parts = groups::parts(&self.processes, &self.groups, &self.owners, me);
+        if !parts.is_empty() {
+            self.groups.extend(parts);
+            self.owners = groups::owners(&self.processes, &self.groups);
+        }
         let (processes, groups, owners) = (&self.processes, &self.groups, &self.owners);
         let nodes = match (self.tab, self.is_tree) {
+            (Tab::Processes, false) => table::list(processes, groups, owners),
+            (Tab::Processes, true) => {
+                table::tree(table::list(processes, groups, owners), processes)
+            }
             // Even before the first sample, one knows what they are called.
-            (Tab::Apps, _) => table::apps(processes, groups, owners),
-            (_, true) => table::tree(table::list(processes, groups, owners), processes),
-            _ => table::list(processes, groups, owners),
+            _ => table::apps(processes, groups, owners),
         };
+        let layout = self.layout();
         let view = View {
-            sort: self.sort.0,
-            is_down: self.sort.1,
+            sort: layout.sort,
+            is_down: layout.is_down,
             query: self.query.trim(),
             is_open: self.tab == Tab::Processes,
-            turned: &self.turned[usize::from(self.tab == Tab::Processes)],
+            turned: &self.turned[self.turned()],
             places: &self.places,
         };
         self.rows = view.rows(nodes);
@@ -342,7 +439,7 @@ impl Manager {
             Some((pid, process.started))
         };
         let (way, pids) = match &row.node.key {
-            Key::System => return None,
+            Key::Section(_) => return None,
             Key::Group(id) => {
                 let group = self.groups.iter().find(|g| g.id == *id)?;
                 let way = match group.kind {
@@ -355,12 +452,13 @@ impl Manager {
             Key::Process(pid) => {
                 let processes = self.tree.objects_of_type("process");
                 let mut processes = processes.into_iter();
-                let text = pid.to_string();
-                let object = processes.find(|p| byo_kit::objects::text(p, "pid") == text);
+                let number = pid.to_string();
+                let is_part = |g: &Group| g.kind == Kind::System && g.roots.contains(pid);
+                let object = processes.find(|p| text(p, "pid") == number);
                 let way = match object {
-                    Some(object) if groups::is_system(object) => Way::System,
-                    Some(object) => Way::Program(object.id.clone()),
-                    None => Way::Signal,
+                    Some(object) if !groups::is_system(object) => Way::Program(object.id.clone()),
+                    None if !self.groups.iter().any(is_part) => Way::Signal,
+                    _ => Way::System,
                 };
                 (way, vec![*pid])
             }
@@ -427,7 +525,7 @@ impl Manager {
                 name: target.name.clone(),
                 force,
             };
-            let _ = self.orders.send(Order::End(victim));
+            let _ = self.threads.sampler.send(Order::End(victim));
         }
     }
 
@@ -500,12 +598,28 @@ impl Manager {
         }
         match self.tab {
             Tab::Apps | Tab::Processes => self.draw_table(&mut page),
-            Tab::Performance => self
-                .performance
-                .draw("page-performance", "graphs", &mut page),
-            Tab::Tasks => self.tasks.draw("tasks", &self.tree, &mut page),
+            Tab::Energy => {
+                self.draw_energy(&mut page);
+                self.draw_table(&mut page);
+            }
+            Tab::Performance => {
+                self.performance
+                    .draw("page-performance", &mut self.pictures, &mut page);
+            }
+            Tab::Tasks => {
+                self.tasks
+                    .draw("tasks", &self.tree, &mut self.pictures, &mut page);
+            }
         }
         page.send(&self.out);
+        self.pictures.sweep();
+    }
+
+    fn draw_energy(&mut self, page: &mut Page) {
+        let note = perf::energy_note(self.is_measured);
+        let apps = self.tree.objects_of_type("application");
+        self.performance
+            .draw_energy(note, &apps, &mut self.pictures, page, &mut self.energy);
     }
 
     /// Another page, still without what is in it
@@ -517,12 +631,14 @@ impl Manager {
             page.remove("view", &format!("page-{}", old.name()));
         }
         self.performance.redraw();
+        self.pictures.clear();
+        self.energy.clear();
         self.tasks.redraw();
         self.shown = Some(self.tab);
         if self.tab.is_table() {
             self.lists += 1;
             let id = format!("list{}", self.lists);
-            page.patch_with("view", "stage", |page| draw::table(&id, &self.widths, page));
+            page.patch_with("view", "stage", |page| draw::table(self, &id, page));
             self.table = Some(Table {
                 id,
                 range: (0, 0),
@@ -533,7 +649,11 @@ impl Manager {
             return;
         }
         page.patch_with("view", "stage", |page| {
-            let class = "w-full flex-1 min-h-0 flex-col overflow-y-scroll";
+            let class = match self.tab {
+                // It only scrolls parts of it.
+                Tab::Performance => "w-full flex-1 min-h-0 flex-col",
+                _ => "w-full flex-1 min-h-0 flex-col overflow-y-scroll",
+            };
             page.view(&format!("page-{}", self.tab.name()), class, |page| {
                 if self.tab == Tab::Tasks {
                     let class = "w-full flex-col gap-3 p-4 pb-safe-or-4 shrink-0 @container";
@@ -552,13 +672,15 @@ impl Manager {
             .collect();
         places.sort_unstable();
         let selected = table::ranges(&places);
-        let Some(table) = &mut self.table else {
+        let sort = draw::sort_props(self.layout().sort, self.layout().is_down);
+        // It is changed while the rows look at the rest.
+        let Some(mut table) = self.table.take() else {
             return;
         };
         self.texts
             .set(&format!("{}-status", table.id), &status, page);
         let mut props = vec![val("count", self.rows.len().to_string())];
-        props.extend(draw::sort_props(self.sort.0, self.sort.1));
+        props.extend(sort);
         if selected != table.selected {
             // The list only looks at it if it is something else than what we have said last.
             let is_same = selected == table.told;
@@ -574,9 +696,10 @@ impl Manager {
         let count = self.rows.len();
         let range = table.range.0.min(count)..table.range.1.min(count);
         let can_open = self.rows.iter().any(|r| r.is_open.is_some());
-        let items = range.map(|i| draw::row(&table.id, i, &self.rows[i], can_open));
+        let items = range.filter_map(|i| draw::row(self, &table.id, i, can_open));
         let items = items.collect();
         table.items.update_in("list-view", &table.id, items, page);
+        self.table = Some(table);
     }
 
     // -- What people do -----------------------------------------------------------
@@ -607,6 +730,11 @@ impl Manager {
                 self.draw();
             }
             "list" | "tree" => {}
+            "cores" if self.tab == Tab::Performance && self.performance.shows_cpu() => {
+                self.performance.each_core = !self.performance.each_core;
+                self.draw();
+            }
+            "cores" => {}
             "clear" => {
                 self.tasks.clear_past();
                 self.draw();
@@ -623,7 +751,7 @@ impl Manager {
 
     fn ask_details(&self) {
         if let Some(pid) = self.chosen_pid().filter(|_| self.sheet.is_none()) {
-            let _ = self.orders.send(Order::Details(pid));
+            let _ = self.threads.sampler.send(Order::Details(pid));
         }
     }
 
@@ -633,18 +761,31 @@ impl Manager {
         self.page(|page| page.message("set", &format!("opt-{name}"), &value));
     }
 
+    /// Keep a setting of the list that is shown.
+    fn set_layout(&self, name: &str, value: &str) {
+        let start = match self.tab {
+            Tab::Energy => "energy-",
+            _ => "",
+        };
+        self.set(&format!("{start}{name}"), value);
+    }
+
     /// A setting is something else now.
     fn changed(&mut self, name: &str, value: &str) {
+        let (name, is_energy) = match name.strip_prefix("energy-") {
+            Some(name) => (name, true),
+            None => (name, false),
+        };
+        let layout = &mut self.layouts[usize::from(is_energy)];
         match name {
-            "sort" => self.sort.0 = Sort::parse(value).unwrap_or(self.sort.0),
-            "descending" if !value.is_empty() => self.sort.1 = value == "true",
-            "tree" => self.is_tree = value == "true",
-            "widths" if self.widths != value => {
-                let is_first = self.widths.is_empty();
-                value.clone_into(&mut self.widths);
+            "sort" => layout.sort = Sort::parse(value).unwrap_or(layout.sort),
+            "descending" if !value.is_empty() => layout.is_down = value == "true",
+            "tree" => self.is_tree = value != "false",
+            "widths" if layout.widths != value => {
+                let is_first = layout.widths.is_empty();
+                value.clone_into(&mut layout.widths);
                 // Only a new list looks at them, and one that someone uses should stay.
-                if is_first && self.tab.is_table() {
-                    self.shown = None;
+                if is_first && is_energy == (self.tab == Tab::Energy) {
                     self.remake_table();
                 }
             }
@@ -654,8 +795,10 @@ impl Manager {
         self.draw();
     }
 
+    /// Have a new list the next time that everything is drawn.
     fn remake_table(&mut self) {
         if let Some(table) = self.table.take() {
+            self.shown = None;
             self.page(|page| {
                 page.remove("view", &format!("{}-around", table.id));
                 page.remove("view", &format!("{}-foot", table.id));
@@ -668,16 +811,15 @@ impl Manager {
         let Some(row) = self.rows.get(at) else {
             return false;
         };
-        let Some(was_open) = row.is_open.filter(|was| is_open != Some(*was)) else {
+        if row.is_open.is_none() || row.is_open == is_open {
             return false;
-        };
-        let turned = &mut self.turned[usize::from(self.tab == Tab::Processes)];
+        }
         let key = row.node.key.clone();
-        // In the tree of processes, those that are closed are remembered.
-        match was_open == (self.tab == Tab::Processes) {
-            true => turned.insert(key),
-            false => turned.remove(&key),
-        };
+        let at = self.turned();
+        // Those that aren't as they were at first are remembered.
+        if !self.turned[at].remove(&key) {
+            self.turned[at].insert(key);
+        }
         self.arrange();
         self.draw();
         true
@@ -770,17 +912,19 @@ impl Manager {
             }
             "sort" => {
                 let column = get(props, "column").and_then(Sort::parse);
-                self.sort = (column.unwrap_or(self.sort.0), has(props, "descending"));
+                let layout = self.layout_mut();
+                layout.sort = column.unwrap_or(layout.sort);
+                layout.is_down = has(props, "descending");
                 self.places.clear();
-                self.set("sort", self.sort.0.name());
-                self.set("descending", &self.sort.1.to_string());
+                self.set_layout("sort", self.layout().sort.name());
+                self.set_layout("descending", &self.layout().is_down.to_string());
                 self.arrange();
                 self.draw();
             }
             "columns" => {
                 let widths = get(props, "widths").unwrap_or_default();
-                widths.clone_into(&mut self.widths);
-                self.set("widths", widths);
+                widths.clone_into(&mut self.layout_mut().widths);
+                self.set_layout("widths", widths);
             }
             _ => return false,
         }
@@ -841,6 +985,32 @@ impl Manager {
                 _ => return false,
             },
             ("body", "keydown") => return self.key(props, seat),
+            ("side", "select") => {
+                let selected = get(props, "selected").unwrap_or_default();
+                self.performance.choose_at(selected.trim().parse().ok());
+                self.draw();
+            }
+            ("side-menu", "change") => {
+                self.performance
+                    .choose(get(props, "value").unwrap_or_default());
+                self.draw();
+            }
+            ("cpu-mode", "change") => {
+                self.performance.each_core = get(props, "value") == Some("each");
+                self.draw();
+            }
+            (id, "resize") => {
+                let get = |name| number(props, name).unwrap_or(0.0);
+                let size = Size {
+                    width: get("width"),
+                    height: get("height"),
+                    scale: number(props, "scale").unwrap_or(2.0),
+                };
+                if !self.performance.resize(id, size) && !self.tasks.resize(id, size) {
+                    return false;
+                }
+                self.draw();
+            }
             ("find", "input") => {
                 let value = get(props, "value").unwrap_or_default();
                 value.clone_into(&mut self.query);
@@ -978,6 +1148,7 @@ enum Input {
     Commands(Vec<Command>),
     News(News),
     Gpus(Vec<Gpu>),
+    Power(Power),
     /// Nobody says anything any more.
     End,
 }
@@ -993,11 +1164,21 @@ fn main() {
     let (sender, inputs) = mpsc::channel();
     let (orders, taken) = mpsc::channel();
     let (gpu_orders, gpu_taken) = mpsc::channel();
+    let (power_orders, power_taken) = mpsc::channel();
     let news = sender.clone();
     std::thread::spawn(move || sampler::run(&taken, |n| drop(news.send(Input::News(n)))));
     let news = sender.clone();
     std::thread::spawn(move || gpu::watch(&gpu_taken, |g| drop(news.send(Input::Gpus(g)))));
-    let mut manager = Manager::new(SharedOut::new(io::stdout()), orders, gpu_orders);
+    let news = sender.clone();
+    std::thread::spawn(move || power::watch(&power_taken, |p| drop(news.send(Input::Power(p)))));
+    let threads = Threads {
+        sampler: orders,
+        gpus: gpu_orders,
+        power: power_orders,
+    };
+    let stdout = Shared::new(io::stdout());
+    let pictures = Pictures::new(stdout.clone());
+    let mut manager = Manager::new(SharedOut::new(stdout), pictures, threads);
     manager.open(first_tab(std::env::args().skip(1)));
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
@@ -1026,6 +1207,7 @@ fn main() {
             }
             Ok(Input::News(news)) => manager.news(news),
             Ok(Input::Gpus(gpus)) => manager.learn_gpus(gpus),
+            Ok(Input::Power(power)) => manager.performance.learn_power(power, Instant::now()),
             Err(RecvTimeoutError::Timeout) => {}
             Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
         }

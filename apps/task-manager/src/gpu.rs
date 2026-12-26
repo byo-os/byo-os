@@ -7,7 +7,8 @@ use std::process::Command;
 use std::sync::mpsc::{Receiver, RecvTimeoutError};
 use std::time::Duration;
 
-use crate::history::STEP;
+/// Programs have to be started for some, so this isn't as often as for the rest.
+const EVERY: Duration = Duration::from_secs(2);
 
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Gpu {
@@ -20,6 +21,8 @@ pub struct Gpu {
     pub shared: Option<f64>,
     /// In °C
     pub heat: Option<f64>,
+    /// In watts
+    pub power: Option<f64>,
 }
 
 impl Gpu {
@@ -34,7 +37,7 @@ pub fn watch(orders: &Receiver<bool>, tell: impl Fn(Vec<Gpu>)) {
     let mut programs = Programs::default();
     loop {
         let order = match is_on {
-            true => orders.recv_timeout(STEP),
+            true => orders.recv_timeout(EVERY),
             false => orders.recv().map_err(|_| RecvTimeoutError::Disconnected),
         };
         match order {
@@ -82,8 +85,8 @@ impl Programs {
                 parse_ioreg(&text.unwrap_or_default())
             }
             false => {
-                let query =
-                    "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu";
+                let query = "--query-gpu=name,utilization.gpu,memory.used,memory.total,temperature.gpu,\
+                     power.draw";
                 let format = "--format=csv,noheader,nounits";
                 let mut all = read_cards();
                 let text = self.run("nvidia-smi", &[query, format]);
@@ -113,16 +116,21 @@ fn read_cards() -> Vec<Gpu> {
         let sensors = std::fs::read_dir(device.join("hwmon"))
             .into_iter()
             .flatten();
-        let mut heat = sensors
-            .flatten()
-            .filter_map(|e| std::fs::read_to_string(e.path().join("temp1_input")).ok());
-        card_of(&read, heat.next().as_deref())
+        let sensors: Vec<_> = sensors.flatten().map(|e| e.path()).collect();
+        let sensor = |name: &str| {
+            let mut found = sensors.iter().map(|s| s.join(name));
+            found.find_map(|path| std::fs::read_to_string(path).ok())
+        };
+        card_of(&read, &sensor)
     });
     cards.collect()
 }
 
-fn card_of(read: &dyn Fn(&str) -> Option<String>, heat: Option<&str>) -> Gpu {
-    let number = |name: &str| read(name)?.trim().parse::<f64>().ok();
+/// Both read a file, of the card and of its sensors.
+fn card_of(read: &dyn Fn(&str) -> Option<String>, sensor: &dyn Fn(&str) -> Option<String>) -> Gpu {
+    let parse = |text: String| text.trim().parse::<f64>().ok();
+    let number = |name: &str| read(name).and_then(parse);
+    let measured = |name: &str| sensor(name).and_then(parse);
     let memory = number("mem_info_vram_used").zip(number("mem_info_vram_total"));
     let name = match read("vendor").unwrap_or_default().trim() {
         "0x1002" => "AMD",
@@ -135,7 +143,10 @@ fn card_of(read: &dyn Fn(&str) -> Option<String>, heat: Option<&str>) -> Gpu {
         load: number("gpu_busy_percent"),
         memory: memory.filter(|(_, total)| *total > 0.0),
         shared: None,
-        heat: heat.and_then(|h| Some(h.trim().parse::<f64>().ok()? / 1000.0)),
+        heat: measured("temp1_input").map(|h| h / 1000.0),
+        power: measured("power1_average")
+            .or_else(|| measured("power1_input"))
+            .map(|p| p / 1e6),
     }
 }
 
@@ -144,8 +155,9 @@ fn parse_nvidia(text: &str) -> Vec<Gpu> {
     const MIB: f64 = 1024.0 * 1024.0;
     let cards = text.lines().filter_map(|line| {
         // The name could have a comma in it.
-        let mut parts = line.rsplitn(5, ',').map(str::trim);
+        let mut parts = line.rsplitn(6, ',').map(str::trim);
         let mut number = || parts.next().map(|p| p.parse::<f64>().ok());
+        let power = number()?;
         let (heat, total, used, load) = (number()?, number()?, number()?, number()?);
         Some(Gpu {
             name: parts.next()?.to_owned(),
@@ -153,13 +165,14 @@ fn parse_nvidia(text: &str) -> Vec<Gpu> {
             memory: used.zip(total).map(|(u, t)| (u * MIB, t * MIB)),
             shared: None,
             heat,
+            power,
         })
     });
     cards.collect()
 }
 
 /// The first number after `"name"=`
-fn number_of(text: &str, name: &str) -> Option<f64> {
+pub fn number_of(text: &str, name: &str) -> Option<f64> {
     let (_, rest) = text.split_once(&format!("\"{name}\"="))?;
     let end = rest.find(|c: char| !c.is_ascii_digit());
     rest[..end.unwrap_or(rest.len())].parse().ok()
@@ -185,17 +198,10 @@ fn parse_ioreg(text: &str) -> Vec<Gpu> {
             memory: None,
             shared: number_of(statistics, "In use system memory"),
             heat: None,
+            power: None,
         }
     });
     cards.collect()
-}
-
-/// Everything about one in a line
-pub fn describe(gpu: &Gpu) -> String {
-    let heat = gpu.heat.map(|h| format!("{h:.0} °C"));
-    let parts = [Some(gpu.name.clone()), heat].into_iter().flatten();
-    let parts: Vec<_> = parts.filter(|p| !p.is_empty()).collect();
-    parts.join(" · ")
 }
 
 /// Without news for longer than this, nobody knows how busy it is now.
@@ -231,11 +237,13 @@ mod tests {
 
     #[test]
     fn nvidia() {
-        let all = parse_nvidia("NVIDIA A, B, 12, 1024, 8192, 51\nOld, [N/A], 10, 20, [N/A]\nno\n");
+        let all = parse_nvidia(
+            "NVIDIA A, B, 12, 1024, 8192, 51, 30.5\nOld, [N/A], 10, 20, [N/A], [N/A]\nno\n",
+        );
         assert_eq!(all.len(), 2);
         assert_eq!((&*all[0].name, all[0].load), ("NVIDIA A, B", Some(12.0)));
         assert_eq!(all[0].memory, Some((1_073_741_824.0, 8_589_934_592.0)));
-        assert_eq!(describe(&all[0]), "NVIDIA A, B · 51 °C");
+        assert_eq!((all[0].heat, all[0].power), (Some(51.0), Some(30.5)));
         assert_eq!((all[1].load, all[1].heat), (None, None));
         assert!(all[1].is_known());
     }
@@ -252,12 +260,18 @@ mod tests {
             };
             Some(text.to_owned())
         };
-        let card = card_of(&read, Some("46000\n"));
+        let sensor = |name: &str| match name {
+            "temp1_input" => Some("46000\n".to_owned()),
+            "power1_input" => Some("12500000\n".to_owned()),
+            _ => None,
+        };
+        let card = card_of(&read, &sensor);
         assert_eq!(
             (card.load, card.memory),
             (Some(37.0), Some((1000.0, 4000.0)))
         );
-        assert_eq!(describe(&card), "AMD · 46 °C");
-        assert!(!card_of(&|_| None, None).is_known());
+        assert_eq!((&*card.name, card.heat), ("AMD", Some(46.0)));
+        assert_eq!(card.power, Some(12.5));
+        assert!(!card_of(&|_| None, &|_| None).is_known());
     }
 }

@@ -1,24 +1,68 @@
-//! The page with how busy the computer is.
+//! How busy the computer is: the pages Performance, and what is above the list on Energy.
 
-use std::time::Instant;
+use std::collections::HashMap;
+use std::time::{Duration, Instant};
 
-use byo_kit::out::val;
-use byo_kit::page::Page;
+use byo::Prop;
+use byo_kit::objects::Object;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Part, Parts};
 
 use crate::gpu::{self, Gpu};
+use crate::groups::local;
 use crate::history::{Counter, History, missed};
-use crate::plot::{self, Plot, Texts};
+use crate::machine::{Disk, Fact, Network};
+use crate::plot::{self, Color, Graph, POINTS, Pictures, Size};
+use crate::power::{self, Awake, Power, Source, describe_watts};
 use crate::sampler::Sample;
 use crate::words::{describe_duration, describe_part, describe_rate, describe_size, scale_for};
 
-/// With two seconds each, this is three minutes.
-const BARS: usize = 90;
-/// Cores have less space. With more of them than `MANY`, only how busy they are now is shown.
-const CORE_BARS: usize = 30;
-const MANY: usize = 24;
-
 /// Less than that isn't worth a graph that fills everything.
 const LEAST_RATE: f64 = 100_000.0;
+
+/// The same for watts
+const LEAST_POWER: f64 = 5.0;
+
+/// How large the graphs in the list are
+const SMALL: Size = Size {
+    width: 60.0,
+    height: 36.0,
+    scale: 2.0,
+};
+
+/// Each has a color of its own, which can be seen on dark and light.
+const CPU: Color = [43, 140, 207];
+const MEMORY: Color = [154, 92, 208];
+const DISK: Color = [76, 154, 42];
+const NETWORK: Color = [197, 116, 31];
+const GPU: Color = [208, 80, 138];
+const POWER: Color = [26, 156, 140];
+
+/// Something that is there as long as the computer has it
+struct Track {
+    counters: [Counter; 3],
+    histories: [History; 3],
+}
+
+impl Default for Track {
+    fn default() -> Self {
+        let new = || History::new(POINTS);
+        Self {
+            counters: Default::default(),
+            histories: [new(), new(), new()],
+        }
+    }
+}
+
+impl Track {
+    /// What was counted, which becomes how much there is each second
+    fn count(&mut self, now: Instant, totals: [Option<u64>; 3]) {
+        let all = self.counters.iter_mut().zip(&mut self.histories);
+        for ((counter, history), total) in all.zip(totals) {
+            history.push(total.and_then(|t| counter.rate(now, t)));
+        }
+    }
+}
 
 pub struct Performance {
     last: Option<Sample>,
@@ -26,91 +70,133 @@ pub struct Performance {
     cores: Vec<History>,
     memory: History,
     swap: History,
-    /// Read, written, received and sent
-    counters: [Counter; 4],
-    rates: [History; 4],
+    /// Disks and networks, by their IDs here
+    tracks: HashMap<String, Track>,
     /// When they were read, how busy they are, and how much memory they use
     gpus: Option<(Instant, Vec<Gpu>)>,
-    gpu_histories: Vec<(History, History)>,
-    /// Which graphs there are, in the order in which they are drawn
-    shape: Option<String>,
-    plots: Vec<Plot>,
-    texts: Texts,
+    gpu_histories: Vec<[History; 2]>,
+    power: Option<(Instant, Power)>,
+    power_history: History,
+    level_history: History,
+
+    /// The ID of what is shown, and whether each core has a graph
+    chosen: String,
+    pub each_core: bool,
+    /// How large the views for graphs are
+    sizes: HashMap<String, Size>,
+    is_framed: bool,
+    side: Parts,
+    main: Parts,
+    /// What the list has as chosen. It only looks at something new.
+    is_told_again: bool,
 }
 
-struct Graph<'a> {
+/// One graph, or one for each core
+struct Chart<'a> {
+    /// What it is about and what is at its top
+    label: String,
+    top: String,
+    graph: Graph<'a>,
+    cores: Option<&'a [History]>,
+}
+
+/// One of the list
+struct Resource<'a> {
     id: String,
-    label: &'a str,
+    color: Color,
+    name: String,
+    /// What it is
+    model: String,
+    /// The line below its name in the list
     value: String,
-    history: &'a History,
-    scale: f64,
-    /// What is at the top and in the middle
-    marks: [String; 2],
-}
-
-struct Card<'a> {
-    id: String,
-    title: &'a str,
-    note: String,
-    graphs: Vec<Graph<'a>>,
-    cores: &'a [History],
+    charts: Vec<Chart<'a>>,
+    /// What changes, in large
+    figures: Vec<Fact>,
+    /// What doesn't
+    facts: Vec<Fact>,
 }
 
 fn percent(value: Option<f64>) -> String {
     value.map_or("–".to_owned(), |v| format!("{v:.0} %"))
 }
 
-fn in_percent<'a>(id: impl Into<String>, label: &'a str, history: &'a History) -> Graph<'a> {
-    Graph {
-        id: id.into(),
-        label,
-        value: percent(history.last()),
-        history,
-        scale: 100.0,
-        marks: ["100 %".into(), "50 %".into()],
+fn rate(value: Option<f64>) -> String {
+    value.map_or("–".to_owned(), describe_rate)
+}
+
+fn figure(label: &str, value: impl Into<String>) -> Fact {
+    (label.to_owned(), value.into())
+}
+
+fn in_percent<'a>(label: &str, history: &'a History) -> Chart<'a> {
+    Chart {
+        label: label.to_owned(),
+        top: "100 %".to_owned(),
+        graph: Graph {
+            lines: vec![history],
+            top: 100.0,
+        },
+        cores: None,
     }
 }
 
-/// Something with sizes, of which there are `total`, if anyone knows
-fn in_bytes<'a>(
-    id: impl Into<String>,
-    label: &'a str,
-    history: &'a History,
-    total: Option<f64>,
-) -> Graph<'a> {
-    let total = total.filter(|t| *t > 0.0);
-    let value = match (history.last(), total) {
-        (None, _) => "–".to_owned(),
-        (Some(used), Some(total)) => describe_part(used, total),
-        (Some(used), None) => describe_size(used),
-    };
-    let scale = total.unwrap_or_else(|| scale_for(history.most(), 1e8));
-    Graph {
-        id: id.into(),
-        label,
-        value,
-        history,
-        scale,
-        marks: [describe_size(scale), describe_size(scale / 2.0)],
+/// With a round number at the top that everything fits below
+fn fitting<'a>(
+    label: &str,
+    lines: Vec<&'a History>,
+    least: f64,
+    show: impl Fn(f64) -> String,
+) -> Chart<'a> {
+    let most = lines.iter().map(|l| l.most()).fold(0.0, f64::max);
+    let top = scale_for(most, least);
+    Chart {
+        label: label.to_owned(),
+        top: show(top),
+        graph: Graph { lines, top },
+        cores: None,
+    }
+}
+
+fn describe_speed(megahertz: u64) -> String {
+    format!("{:.2} GHz", megahertz as f64 / 1000.0)
+}
+
+/// Names of devices can have anything in them.
+fn id_of(start: &str, name: &str) -> String {
+    let clean = |c: char| if c.is_ascii_alphanumeric() { c } else { '_' };
+    format!("{start}-{}", name.chars().map(clean).collect::<String>())
+}
+
+/// If there are several, one has to know which one it is.
+fn number_if(name: &str, index: usize, count: usize) -> String {
+    match count {
+        1 => name.to_owned(),
+        _ => format!("{name} {index}"),
     }
 }
 
 impl Default for Performance {
     fn default() -> Self {
-        let new = || History::new(BARS);
+        let new = || History::new(POINTS);
         Self {
             last: None,
             cpu: new(),
             cores: Vec::new(),
             memory: new(),
             swap: new(),
-            counters: Default::default(),
-            rates: [new(), new(), new(), new()],
+            tracks: HashMap::new(),
             gpus: None,
             gpu_histories: Vec::new(),
-            shape: None,
-            plots: Vec::new(),
-            texts: Texts::default(),
+            power: None,
+            power_history: new(),
+            level_history: new(),
+            chosen: "cpu".to_owned(),
+            each_core: false,
+            sizes: HashMap::new(),
+            is_framed: false,
+            side: Parts::default(),
+            main: Parts::default(),
+            is_told_again: false,
         }
     }
 }
@@ -124,25 +210,46 @@ impl Performance {
         self.gpus = (!gpus.is_empty()).then_some((now, gpus));
     }
 
+    pub fn learn_power(&mut self, power: Power, now: Instant) {
+        self.power = Some((now, power));
+    }
+
+    /// What was measured lately
+    fn fresh<T>(of: &Option<(Instant, T)>, now: Instant, most: Duration) -> Option<&T> {
+        let (at, value) = of.as_ref()?;
+        (now.saturating_duration_since(*at) < most).then_some(value)
+    }
+
+    fn histories(&mut self) -> impl Iterator<Item = &mut History> {
+        let single = [
+            &mut self.cpu,
+            &mut self.memory,
+            &mut self.swap,
+            &mut self.power_history,
+            &mut self.level_history,
+        ];
+        let tracks = self.tracks.values_mut();
+        let all = single.into_iter().chain(&mut self.cores);
+        all.chain(self.gpu_histories.iter_mut().flatten())
+            .chain(tracks.flat_map(|t| &mut t.histories))
+    }
+
     pub fn learn(&mut self, sample: Sample) {
-        let time = self.last.as_ref().map(|l| sample.at - l.at);
+        let time = self
+            .last
+            .as_ref()
+            .map(|l| sample.at.saturating_duration_since(l.at));
         if self.cores.len() != sample.cores.len() {
-            self.cores = vec![History::new(CORE_BARS); sample.cores.len()];
+            self.cores = vec![History::new(POINTS); sample.cores.len()];
         }
-        let gpus = self.gpus.as_ref().map_or(0, |(_, all)| all.len());
         // They are still there if nobody asks for them at the moment.
-        let new = || (History::new(BARS), History::new(BARS));
-        if gpus > 0 {
-            self.gpu_histories.resize_with(gpus, new);
+        if let Some((_, gpus)) = &self.gpus {
+            let new = || [History::new(POINTS), History::new(POINTS)];
+            self.gpu_histories.resize_with(gpus.len(), new);
         }
         let gap = time.map_or(0, missed);
         if gap > 0 {
-            let single = [&mut self.cpu, &mut self.memory, &mut self.swap];
-            let gpus = self.gpu_histories.iter_mut().flat_map(|(a, b)| [a, b]);
-            let all = single.into_iter().chain(&mut self.cores);
-            all.chain(&mut self.rates)
-                .chain(gpus)
-                .for_each(|h| h.skip(gap));
+            self.histories().for_each(|h| h.skip(gap));
         }
         self.cpu.push(Some(sample.cpu));
         for (history, busy) in self.cores.iter_mut().zip(&sample.cores) {
@@ -150,341 +257,836 @@ impl Performance {
         }
         self.memory.push(Some(sample.memory.0 as f64));
         self.swap.push(Some(sample.swap.0 as f64));
-        let totals = [
-            sample.disk.0,
-            sample.disk.1,
-            sample.network.0,
-            sample.network.1,
-        ];
-        for ((counter, rates), total) in self.counters.iter_mut().zip(&mut self.rates).zip(totals) {
-            rates.push(counter.rate(sample.at, total));
-        }
-        let fresh = self
-            .gpus
-            .as_ref()
-            .filter(|(at, _)| sample.at.saturating_duration_since(*at) < gpu::FRESH);
-        for (i, (load, memory)) in self.gpu_histories.iter_mut().enumerate() {
-            let gpu = fresh.and_then(|(_, all)| all.get(i));
+        self.learn_tracks(&sample);
+
+        let gpus = Self::fresh(&self.gpus, sample.at, gpu::FRESH);
+        for (i, [load, memory]) in self.gpu_histories.iter_mut().enumerate() {
+            let gpu = gpus.and_then(|all| all.get(i));
             load.push(gpu.and_then(|g| g.load));
             memory.push(gpu.and_then(|g| g.memory.map(|(used, _)| used).or(g.shared)));
         }
+        let power = Self::fresh(&self.power, sample.at, power::FRESH);
+        let used = power.and_then(|p| p.used).map(|(watts, _)| watts);
+        let level = power.and_then(|p| p.battery.as_ref()).map(|b| b.level);
+        self.power_history.push(used);
+        self.level_history.push(level);
         self.last = Some(sample);
     }
 
-    fn cards(&self) -> Vec<Card<'_>> {
+    fn learn_tracks(&mut self, sample: &Sample) {
+        let disks = sample.disks.iter().map(|d| {
+            let totals = [d.busy, Some(d.read), Some(d.written)];
+            (id_of("disk", &d.name), totals)
+        });
+        let networks = sample.networks.iter().map(|n| {
+            let totals = [Some(n.received), Some(n.sent), None];
+            (id_of("network", &n.name), totals)
+        });
+        let all: HashMap<String, _> = disks.chain(networks).collect();
+        self.tracks.retain(|id, _| all.contains_key(id));
+        for (id, totals) in all {
+            let track = self.tracks.entry(id).or_default();
+            track.count(sample.at, totals);
+        }
+    }
+
+    // -- What there is ------------------------------------------------------------
+
+    fn resources(&self) -> Vec<Resource<'_>> {
         let Some(sample) = &self.last else {
             return Vec::new();
         };
-        let count = sample.cores.len();
-        let cores = match count {
-            1 => "1 core".to_owned(),
-            count => format!("{count} cores"),
+        let mut all = vec![self.cpu(sample), self.memory(sample)];
+        let count = sample.disks.len();
+        for (i, disk) in sample.disks.iter().enumerate() {
+            all.extend(self.disk(disk, &number_if("Disk", i, count)));
+        }
+        let networks = sample.networks.iter();
+        all.extend(networks.filter_map(|n| self.network(n)));
+        if let Some((_, gpus)) = &self.gpus {
+            let histories = gpus.iter().zip(&self.gpu_histories);
+            for (i, (gpu, histories)) in histories.enumerate() {
+                let name = number_if("GPU", i, gpus.len());
+                all.push(graphics(gpu, histories, format!("gpu-{i}"), name));
+            }
+        }
+        all.extend(self.energy());
+        all
+    }
+
+    fn cpu<'a>(&'a self, sample: &Sample) -> Resource<'a> {
+        let speed = (sample.speed > 0).then(|| describe_speed(sample.speed));
+        let mut figures = vec![figure("Utilization", percent(Some(sample.cpu)))];
+        figures.extend(speed.clone().map(|s| figure("Speed", s)));
+        if let Some((processes, threads)) = sample.counts {
+            figures.push(figure("Processes", processes.to_string()));
+            figures.push(figure("Threads", threads.to_string()));
+        }
+        figures.push(figure("Uptime", describe_duration(sample.uptime)));
+        let mut chart = in_percent("% Utilization", &self.cpu);
+        if self.each_core {
+            chart.label = "% Utilization of each core".to_owned();
+            chart.cores = Some(&self.cores);
+        }
+        let used = percent(Some(sample.cpu));
+        Resource {
+            id: "cpu".to_owned(),
+            color: CPU,
+            name: "CPU".to_owned(),
+            model: sample.chip.name.clone(),
+            value: match speed {
+                Some(speed) => format!("{used}  {speed}"),
+                None => used,
+            },
+            charts: vec![chart],
+            figures,
+            facts: sample.chip.facts.clone(),
+        }
+    }
+
+    fn memory<'a>(&'a self, sample: &Sample) -> Resource<'a> {
+        let (used, total) = (sample.memory.0 as f64, sample.memory.1 as f64);
+        let share = percent((total > 0.0).then(|| used / total * 100.0));
+        let show = |label: &str, history: &'a History, total: f64| Chart {
+            label: label.to_owned(),
+            top: describe_size(total),
+            graph: Graph {
+                lines: vec![history],
+                top: total.max(1.0),
+            },
+            cores: None,
         };
-        let up = format!("up for {}", describe_duration(sample.uptime));
-        let parts = [&*sample.chip, &*cores, &*up];
-        let parts: Vec<_> = parts.into_iter().filter(|p| !p.is_empty()).collect();
-        let mut cards = vec![Card {
-            id: "cpu".into(),
-            title: "CPU",
-            note: parts.join(" · "),
-            graphs: vec![in_percent("cpu-all", "All cores", &self.cpu)],
-            // A single one has the same graph.
-            cores: if count > 1 { &self.cores } else { &[] },
-        }];
-        let gpus = self.gpus.iter().flat_map(|(_, all)| all);
-        for (i, (gpu, (load, memory))) in gpus.zip(&self.gpu_histories).enumerate() {
-            let mut graphs = Vec::new();
-            if gpu.load.is_some() {
-                graphs.push(in_percent(format!("gpu{i}-load"), "Use", load));
-            }
-            if gpu.memory.is_some() || gpu.shared.is_some() {
-                let total = gpu.memory.map(|(_, total)| total);
-                graphs.push(in_bytes(format!("gpu{i}-memory"), "Memory", memory, total));
-            }
-            cards.push(Card {
-                id: format!("gpu{i}"),
-                title: "GPU",
-                note: gpu::describe(gpu),
-                graphs,
-                cores: &[],
-            });
+        let mut charts = vec![show("In use", &self.memory, total)];
+        let mut figures = vec![figure("In use", describe_size(used))];
+        figures.extend(sample.facts.iter().cloned());
+        let mut facts = Vec::new();
+        let (swapped, swap) = (sample.swap.0 as f64, sample.swap.1 as f64);
+        if swap > 0.0 {
+            charts.push(show("Swap", &self.swap, swap));
+            facts.push(figure("Swap", describe_part(swapped, swap)));
         }
-        let total = |of: (u64, u64)| Some(of.1 as f64);
-        let mut graphs = vec![in_bytes(
-            "memory-ram",
-            "In use",
-            &self.memory,
-            total(sample.memory),
+        Resource {
+            id: "memory".to_owned(),
+            color: MEMORY,
+            name: "Memory".to_owned(),
+            model: describe_size(total),
+            value: format!("{} ({share})", describe_part(used, total)),
+            charts,
+            figures,
+            facts,
+        }
+    }
+
+    fn disk<'a>(&'a self, disk: &Disk, name: &str) -> Option<Resource<'a>> {
+        let id = id_of("disk", &disk.name);
+        let [busy, read, written] = &self.tracks.get(&id)?.histories;
+        // It counts the milliseconds of each second.
+        let share = busy.last().map(|b| (b / 10.0).min(100.0));
+        let rates = "Read (line) and written (dashed)";
+        let mut charts = vec![fitting(
+            rates,
+            vec![read, written],
+            LEAST_RATE,
+            describe_rate,
         )];
-        if sample.swap.1 > 0 {
-            graphs.push(in_bytes(
-                "memory-swap",
-                "Swap",
-                &self.swap,
-                total(sample.swap),
-            ));
-        }
-        cards.push(Card {
-            id: "memory".into(),
-            title: "Memory",
-            note: String::new(),
-            graphs,
-            cores: &[],
-        });
-        let pairs = [
-            ("disk", "Disk", ["Read", "Written"], 0),
-            ("network", "Network", ["Received", "Sent"], 2),
-        ];
-        for (id, title, labels, at) in pairs {
-            // Both have the same scale, so that one can compare them.
-            let rates = &self.rates[at..at + 2];
-            let most = rates[0].most().max(rates[1].most());
-            let scale = scale_for(most, LEAST_RATE);
-            let graphs = labels.into_iter().zip(rates).enumerate();
-            let graphs = graphs.map(|(i, (label, history))| Graph {
-                id: format!("{id}-{i}"),
-                label,
-                value: history.last().map_or("–".to_owned(), describe_rate),
-                history,
-                scale,
-                marks: [describe_rate(scale), describe_rate(scale / 2.0)],
-            });
-            cards.push(Card {
-                id: id.into(),
-                title,
-                note: String::new(),
-                graphs: graphs.collect(),
-                cores: &[],
-            });
-        }
-        cards
-    }
-
-    /// Where it was is gone.
-    pub fn redraw(&mut self) {
-        self.shape = None;
-    }
-
-    /// Everything is in the view `place`, which is in `parent`.
-    pub fn draw(&mut self, parent: &str, place: &str, page: &mut Page) {
-        // They are changed while the cards look at the rest.
-        let mut plots = std::mem::take(&mut self.plots);
-        let mut texts = std::mem::take(&mut self.texts);
-        let cards = self.cards();
-        if cards.is_empty() {
-            return;
-        }
-        let ids = cards.iter().flat_map(|c| c.graphs.iter().map(|g| &*g.id));
-        let shape = ids.collect::<Vec<_>>().join(" ") + &format!(" {}", self.cores.len());
-        if self.shape.as_ref() != Some(&shape) {
-            // Only the frames. What is in them comes below, as always.
-            if self.shape.is_some() {
-                page.remove("view", place);
-            }
-            page.patch_with("view", parent, |page| {
-                page.view(place, "w-full flex-col gap-3 p-4 shrink-0", |page| {
-                    cards.iter().for_each(|card| draw_card(card, page));
-                });
-            });
-            plots = cards.iter().flat_map(plots_of).collect();
-            texts = Texts::default();
-        }
-        let mut all = plots.iter_mut();
-        for card in &cards {
-            texts.set(&format!("{}-note", card.id), &card.note, page);
-            for graph in &card.graphs {
-                texts.set(&format!("{}-value", graph.id), &graph.value, page);
-                texts.set(&format!("{}-top", graph.id), &graph.marks[0], page);
-                texts.set(&format!("{}-middle", graph.id), &graph.marks[1], page);
-            }
-            let graphs = card.graphs.iter().map(|g| (g.history, g.scale));
-            let cores = card.cores.iter().map(|core| (core, 100.0));
-            for ((history, scale), plot) in graphs.chain(cores).zip(&mut all) {
-                plot.update(history, scale, page);
-            }
-        }
-        self.shape = Some(shape);
-        self.plots = plots;
-        self.texts = texts;
-    }
-}
-
-fn plots_of(card: &Card) -> Vec<Plot> {
-    let graphs = card.graphs.iter().map(|g| Plot::new(&*g.id, BARS));
-    let count = if card.cores.len() > MANY {
-        1
-    } else {
-        CORE_BARS
-    };
-    let cores = (0..card.cores.len()).map(|i| Plot::new(format!("core{i}"), count));
-    graphs.chain(cores).collect()
-}
-
-fn draw_card(card: &Card, page: &mut Page) {
-    let id = &card.id;
-    let class = "w-full flex-col gap-3 p-4 shrink-0 rounded-card border border-line-faint bg-raised \
-                 @container";
-    page.view(&format!("{id}-card"), class, |page| {
-        let class = "w-full flex-row items-baseline justify-between gap-3";
-        page.view(&format!("{id}-head"), class, |page| {
-            page.text(
-                &format!("{id}-title"),
-                card.title,
-                "text-sm font-semibold text-fg",
-            );
-            let class = "text-xs text-fg-muted truncate min-w-0";
-            page.text(&format!("{id}-note"), "", class);
-        });
-        let class = "w-full flex flex-col @lg:flex-row gap-4";
-        page.view(&format!("{id}-graphs"), class, |page| {
-            let width = match card.graphs.len() {
-                1 => "w-full",
-                _ => "w-full @lg:w-1/2",
+        let mut figures = Vec::new();
+        if disk.busy.is_some() {
+            let chart = Chart {
+                graph: Graph {
+                    lines: vec![busy],
+                    top: 1000.0,
+                },
+                ..in_percent("% Active time", busy)
             };
-            for graph in &card.graphs {
-                draw_graph(graph, width, page);
+            charts.insert(0, chart);
+            figures.push(figure("Active time", percent(share)));
+        }
+        figures.push(figure("Read", rate(read.last())));
+        figures.push(figure("Written", rate(written.last())));
+        let facts = [
+            ("Capacity", describe_size(disk.size as f64)),
+            ("Kind", disk.kind.clone()),
+            ("Read since it started", describe_size(disk.read as f64)),
+            (
+                "Written since it started",
+                describe_size(disk.written as f64),
+            ),
+        ];
+        let sum = read.last().zip(written.last()).map(|(a, b)| a + b);
+        let model = match disk.model.is_empty() {
+            true => disk.name.clone(),
+            false => disk.model.clone(),
+        };
+        Some(Resource {
+            id,
+            color: DISK,
+            name: match disk.mount.is_empty() {
+                true => name.to_owned(),
+                false => format!("{name} ({})", disk.mount),
+            },
+            model,
+            value: match share {
+                Some(share) => format!("{}  {}", percent(Some(share)), rate(sum)),
+                None => rate(sum),
+            },
+            charts,
+            figures,
+            facts: filled(facts),
+        })
+    }
+
+    fn network<'a>(&'a self, network: &Network) -> Option<Resource<'a>> {
+        let id = id_of("network", &network.name);
+        let [received, sent, _] = &self.tracks.get(&id)?.histories;
+        let label = "Received (line) and sent (dashed)";
+        let chart = fitting(label, vec![received, sent], LEAST_RATE, describe_rate);
+        let facts = [
+            ("Interface", network.name.clone()),
+            ("Addresses", network.addresses.join("\n")),
+            ("Hardware address", network.hardware.clone()),
+            ("Received so far", describe_size(network.received as f64)),
+            ("Sent so far", describe_size(network.sent as f64)),
+        ];
+        Some(Resource {
+            id,
+            color: NETWORK,
+            name: network.kind.to_owned(),
+            model: network.name.clone(),
+            value: format!("↓ {}  ↑ {}", rate(received.last()), rate(sent.last())),
+            charts: vec![chart],
+            figures: vec![
+                figure("Received", rate(received.last())),
+                figure("Sent", rate(sent.last())),
+            ],
+            facts: filled(facts),
+        })
+    }
+
+    /// Only if anyone knows something about it
+    fn energy(&self) -> Option<Resource<'_>> {
+        let (_, power) = self.power.as_ref()?;
+        let mut charts = Vec::new();
+        let mut figures = Vec::new();
+        let mut value = Vec::new();
+        if let Some((watts, source)) = power.used {
+            charts.push(self.power_chart(source));
+            figures.push(figure(name_of(source), describe_watts(watts)));
+            value.push(describe_watts(watts));
+        }
+        let mut facts = Vec::new();
+        let mut model = String::new();
+        if let Some(battery) = &power.battery {
+            charts.push(in_percent("% Charge", &self.level_history));
+            let level = percent(Some(battery.level));
+            figures.push(figure("Charge", &*level));
+            value.insert(0, level);
+            if let Some(charge) = battery.power.filter(|_| battery.is_charging) {
+                figures.push(figure("Charging with", describe_watts(charge)));
+            }
+            model = power::describe(battery);
+            facts.clone_from(&battery.facts);
+        }
+        let name = match power.battery {
+            Some(_) => "Battery",
+            None => "Power",
+        };
+        (!charts.is_empty()).then(|| Resource {
+            id: "power".to_owned(),
+            color: POWER,
+            name: name.to_owned(),
+            model,
+            value: value.join("  "),
+            charts,
+            figures,
+            facts,
+        })
+    }
+
+    fn power_chart(&self, source: Source) -> Chart<'_> {
+        let lines = vec![&self.power_history];
+        fitting(name_of(source), lines, LEAST_POWER, describe_watts)
+    }
+
+    // -- What people do -----------------------------------------------------------
+
+    /// A view for a graph has another size. Returns whether it is one of ours.
+    pub fn resize(&mut self, id: &str, size: Size) -> bool {
+        let is_ours = id.starts_with("plot-");
+        if is_ours {
+            self.sizes.insert(id.to_owned(), size);
+        }
+        is_ours
+    }
+
+    /// Someone has chosen one in the list, or none.
+    pub fn choose_at(&mut self, index: Option<usize>) {
+        let resources = self.resources();
+        let id = index.and_then(|i| Some(resources.get(i)?.id.clone()));
+        match id {
+            Some(id) => self.chosen = id,
+            // There is always one. The list has to hear something new for that.
+            None => self.is_told_again = !self.is_told_again,
+        }
+    }
+
+    pub fn choose(&mut self, id: &str) {
+        id.clone_into(&mut self.chosen);
+    }
+
+    pub fn shows_cpu(&self) -> bool {
+        self.chosen == "cpu"
+    }
+
+    // -- Drawing ------------------------------------------------------------------
+
+    /// Where it was is gone, with its graphs.
+    pub fn redraw(&mut self) {
+        self.is_framed = false;
+        self.sizes.clear();
+        self.side.clear();
+        self.main.clear();
+    }
+
+    /// Everything is in the view `parent`.
+    pub fn draw(&mut self, parent: &str, pictures: &mut Pictures, page: &mut Page) {
+        if !self.is_framed {
+            page.patch_with("view", parent, draw_frame);
+            self.is_framed = true;
+        }
+        let has_chosen = self.resources().iter().any(|r| r.id == self.chosen);
+        if !has_chosen {
+            "cpu".clone_into(&mut self.chosen);
+        }
+        // They are changed while the rest looks at what there is.
+        let mut side = std::mem::take(&mut self.side);
+        let mut main = std::mem::take(&mut self.main);
+        let resources = self.resources();
+        let index = resources.iter().position(|r| r.id == self.chosen);
+        if let Some(index) = index {
+            let again = if self.is_told_again { " " } else { "" };
+            let list = [
+                val("count", resources.len().to_string()),
+                val("selected", format!("{index}{again}")),
+            ];
+            page.patch("list-view", "side", &list);
+            let items = resources.iter().enumerate();
+            let items = items.map(|(i, r)| draw_item(i, r, pictures)).collect();
+            side.update_in("list-view", "side", items, page);
+            let options = resources.iter().map(|r| format!("{}={}", r.id, r.name));
+            let options = options.collect::<Vec<_>>().join("\n");
+            let menu = [val("options", options), val("value", &*self.chosen)];
+            page.patch("select", "side-menu", &menu);
+            let parts = self.draw_main(&resources[index], pictures);
+            main.update("res-main", parts, page);
+        }
+        self.side = side;
+        self.main = main;
+    }
+
+    fn draw_main(&self, resource: &Resource, pictures: &mut Pictures) -> Vec<Part> {
+        let mut parts = vec![self.draw_head(resource)];
+        for (i, chart) in resource.charts.iter().enumerate() {
+            let height = if i == 0 { "h-64" } else { "h-28" };
+            // Each has views of its own, as they can have other sizes.
+            let id = format!("{}-{i}", resource.id);
+            parts.push(self.draw_chart(&id, height, chart, resource.color, pictures));
+        }
+        parts.push(draw_facts(resource));
+        parts
+    }
+
+    fn draw_head(&self, resource: &Resource) -> Part {
+        let has_cores = resource.id == "cpu" && self.cores.len() > 1;
+        Part::new("view", "res-head", |id, page| {
+            let class = "w-full flex-row items-center justify-between gap-4 shrink-0";
+            page.view(id, class, |page| {
+                let class = "text-xl font-semibold text-fg whitespace-nowrap";
+                page.text("res-name", &resource.name, class);
+                let class = "text-sm text-fg-muted truncate min-w-0 flex-1 text-right";
+                page.text("res-model", &resource.model, class);
+                if has_cores {
+                    let value = if self.each_core { "each" } else { "all" };
+                    let props = [
+                        val("options", "all=Overall\neach=Each core"),
+                        val("value", value),
+                        val("class", "shrink-0"),
+                    ];
+                    page.put("segmented", "cpu-mode", &props);
+                }
+            });
+        })
+    }
+
+    /// The view `plot-<id>` with what it is about around it. It is empty until its size is known.
+    fn draw_chart(
+        &self,
+        id: &str,
+        height: &str,
+        chart: &Chart,
+        color: Color,
+        pictures: &mut Pictures,
+    ) -> Part {
+        let plot = format!("plot-{id}");
+        let size = self.sizes.get(&plot).copied();
+        let png = size.and_then(|size| match chart.cores {
+            Some(cores) => plot::each(size, cores, color),
+            None => plot::one(size, &chart.graph, color, true),
+        });
+        let picture = png.map(|png| pictures.put(&plot, png));
+        let has_frame = chart.cores.is_none();
+        Part::new("view", format!("chart-{id}"), |part, page| {
+            let line = |page: &mut Page, name: &str, texts: [&str; 2]| {
+                let class = "w-full flex-row justify-between gap-4 shrink-0";
+                page.view(&format!("{part}-{name}"), class, |page| {
+                    for (i, text) in texts.into_iter().enumerate() {
+                        let class = "text-xs text-fg-muted whitespace-nowrap";
+                        page.text(&format!("{part}-{name}{i}"), text, class);
+                    }
+                });
+            };
+            page.view(part, "w-full flex-col gap-1 shrink-0", |page| {
+                line(page, "above", [&chart.label, &chart.top]);
+                draw_plot(&plot, height, has_frame, picture, page);
+                line(page, "below", ["60 seconds", "0"]);
+            });
+        })
+    }
+
+    /// What is above the list on the page Energy
+    pub fn draw_energy(
+        &self,
+        note: &str,
+        apps: &[&Object],
+        pictures: &mut Pictures,
+        page: &mut Page,
+        parts: &mut Parts,
+    ) {
+        let power = self.power.as_ref().map(|(_, power)| power);
+        let mut all = Vec::new();
+        if let Some((watts, source)) = power.and_then(|p| p.used) {
+            let mut chart = self.power_chart(source);
+            chart.label = format!("{}: {}", name_of(source), describe_watts(watts));
+            all.push(self.draw_chart("energy", "h-20", &chart, POWER, pictures));
+        }
+        let battery = power.and_then(|p| p.battery.as_ref());
+        let battery = battery.map(|b| format!("{:.0} %, {}", b.level, power::describe(b)));
+        let awake = power.map(|p| describe_awake(&p.awake, apps));
+        let lines = [
+            ("Battery", battery),
+            ("Keeps the computer awake", awake.filter(|a| !a.is_empty())),
+        ];
+        for (i, (label, value)) in lines.into_iter().enumerate() {
+            let Some(value) = value else {
+                continue;
+            };
+            all.push(Part::new("view", format!("energy-{i}"), |id, page| {
+                draw_fact(id, label, &value, page);
+            }));
+        }
+        all.push(Part::new("text", "energy-note", |id, page| {
+            page.text(id, note, "text-xs text-fg-muted break-words w-full");
+        }));
+        if let Some(why) = power.and_then(|p| p.missing) {
+            all.push(Part::new("text", "energy-missing", move |id, page| {
+                page.text(id, why, "text-xs text-fg-faint break-words w-full");
+            }));
+        }
+        parts.update("energy-top", all, page);
+    }
+}
+
+/// Without those that nobody knows
+fn filled<const N: usize>(facts: [(&str, String); N]) -> Vec<Fact> {
+    let facts = facts.into_iter().filter(|(_, value)| !value.is_empty());
+    facts.map(|(label, v)| (label.to_owned(), v)).collect()
+}
+
+fn name_of(source: Source) -> &'static str {
+    match source {
+        Source::Computer => "Power of the computer",
+        Source::Processor => "Power of the processor",
+    }
+}
+
+fn graphics<'a>(
+    gpu: &Gpu,
+    [load, memory]: &'a [History; 2],
+    id: String,
+    name: String,
+) -> Resource<'a> {
+    let mut charts = Vec::new();
+    let mut figures = Vec::new();
+    if gpu.load.is_some() {
+        charts.push(in_percent("% Utilization", load));
+        figures.push(figure("Utilization", percent(gpu.load)));
+    }
+    if let Some((used, total)) = gpu.memory {
+        charts.push(Chart {
+            label: "Memory".to_owned(),
+            top: describe_size(total),
+            graph: Graph {
+                lines: vec![memory],
+                top: total,
+            },
+            cores: None,
+        });
+        figures.push(figure("Memory", describe_part(used, total)));
+    } else if let Some(used) = gpu.shared {
+        let label = "Memory, shared with the CPU";
+        charts.push(fitting(label, vec![memory], 1e8, describe_size));
+        figures.push(figure("Memory", describe_size(used)));
+    }
+    let heat = gpu.heat.map(|h| format!("{h:.0} °C"));
+    figures.extend(heat.clone().map(|h| figure("Temperature", h)));
+    figures.extend(gpu.power.map(|p| figure("Power", describe_watts(p))));
+    let used = gpu.load.map(|load| percent(Some(load)));
+    let value: Vec<String> = used.into_iter().chain(heat).collect();
+    Resource {
+        id,
+        color: GPU,
+        name,
+        model: gpu.name.clone(),
+        value: value.join("  "),
+        charts,
+        figures,
+        facts: Vec::new(),
+    }
+}
+
+/// Who does it, by the names of our apps where there is one, and why
+fn describe_awake(all: &[Awake], apps: &[&Object]) -> String {
+    let show = |awake: &Awake| {
+        let app = apps.iter().find(|a| local(&a.id) == awake.name);
+        let name = app.map_or(&*awake.name, |a| byo_kit::objects::text(a, "name"));
+        match awake.why.is_empty() {
+            true => name.to_owned(),
+            false => format!("{name} ({})", awake.why),
+        }
+    };
+    all.iter().map(show).collect::<Vec<_>>().join(", ")
+}
+
+fn draw_frame(page: &mut Page) {
+    let class = "w-full flex-1 min-h-0 flex flex-col md:flex-row";
+    page.view("res", class, |page| {
+        let class = "hidden md:flex flex-col w-60 h-full shrink-0 border-r border-line-faint";
+        page.view("side-box", class, |page| {
+            let props = [
+                val("count", "0"),
+                val("item-height", "56"),
+                val("class", "w-full flex-1 min-h-0"),
+            ];
+            page.put("list-view", "side", &props);
+        });
+        // The same if there is no space for it
+        page.view(
+            "side-top",
+            "flex md:hidden w-full shrink-0 px-4 pt-3",
+            |page| {
+                page.put("select", "side-menu", &[val("class", "w-full")]);
+            },
+        );
+        let class = "flex-1 min-w-0 min-h-0 flex-col overflow-y-scroll";
+        page.view("res-scroll", class, |page| {
+            let class = "w-full flex-col gap-4 p-5 pb-safe-or-5 shrink-0";
+            page.view("res-main", class, |_| ());
+        });
+    });
+}
+
+fn draw_plot(id: &str, height: &str, has_frame: bool, picture: Option<Prop>, page: &mut Page) {
+    let frame = if has_frame {
+        "border border-line rounded-sm overflow-clip"
+    } else {
+        ""
+    };
+    let class = format!("w-full {height} shrink-0 {frame}");
+    let mut props = vec![val("class", class.trim_end()), val("events", "resize")];
+    props.extend(picture);
+    page.put("view", id, &props);
+}
+
+fn draw_item(index: usize, resource: &Resource, pictures: &mut Pictures) -> Part {
+    let id = &resource.id;
+    let graph = resource.charts.first().map(|c| &c.graph);
+    let png = graph.and_then(|g| plot::one(SMALL, g, resource.color, false));
+    let picture = png.map(|png| pictures.put(&format!("small-{id}"), png));
+    Part::new("list-item", format!("side-{index}"), |part, page| {
+        page.put_with(
+            "list-item",
+            part,
+            &[val("index", index.to_string())],
+            |page| {
+                let class = "w-full h-full flex-row items-center gap-3";
+                page.view(&format!("{part}-row"), class, |page| {
+                    let class = "shrink-0 border border-line rounded-sm overflow-clip bg-surface";
+                    let mut props = vec![
+                        val("class", class),
+                        val("width", SMALL.width.to_string()),
+                        val("height", SMALL.height.to_string()),
+                    ];
+                    props.extend(picture);
+                    page.put("view", &format!("{part}-plot"), &props);
+                    let class = "flex-1 min-w-0 flex-col";
+                    page.view(&format!("{part}-texts"), class, |page| {
+                        let class = "text-sm text-fg truncate w-full";
+                        page.text(&format!("{part}-name"), &resource.name, class);
+                        let class = "text-xs text-fg-muted truncate w-full";
+                        page.text(&format!("{part}-value"), &resource.value, class);
+                    });
+                });
+            },
+        );
+    })
+}
+
+/// The large figures, and next to them or below what doesn't change
+fn draw_facts(resource: &Resource) -> Part {
+    Part::new("view", "res-facts", |id, page| {
+        let class = "w-full flex flex-col lg:flex-row gap-x-8 gap-y-4 shrink-0";
+        page.view(id, class, |page| {
+            let class = "flex flex-row flex-wrap gap-x-8 gap-y-3 lg:flex-1 min-w-0";
+            page.view("res-figures", class, |page| {
+                for (i, (label, value)) in resource.figures.iter().enumerate() {
+                    let id = format!("figure-{i}");
+                    page.view(&id, "flex-col shrink-0", |page| {
+                        page.text(&format!("{id}-label"), label, "text-xs text-fg-muted");
+                        let class = "text-xl text-fg whitespace-nowrap";
+                        page.text(&format!("{id}-value"), value, class);
+                    });
+                }
+            });
+            if !resource.facts.is_empty() {
+                let class = "flex-col gap-1 min-w-0 lg:w-72 shrink-0";
+                page.view("res-table", class, |page| {
+                    let facts = resource.facts.iter().flat_map(|(label, value)| {
+                        // Some have several, such as addresses.
+                        let lines = value.lines().enumerate();
+                        lines.map(move |(i, v)| (if i == 0 { &**label } else { "" }, v))
+                    });
+                    for (i, (label, value)) in facts.enumerate() {
+                        let label = match label {
+                            "" => String::new(),
+                            label => format!("{label}:"),
+                        };
+                        draw_fact(&format!("fact-{i}"), &label, value, page);
+                    }
+                });
             }
         });
-        if !card.cores.is_empty() {
-            draw_cores(card.cores.len(), page);
-        }
+    })
+}
+
+fn draw_fact(id: &str, label: &str, value: &str, page: &mut Page) {
+    page.view(id, "w-full shrink-0 flex-row gap-3", |page| {
+        let class = "text-xs text-fg-muted w-40 shrink-0";
+        page.text(&format!("{id}-label"), label, class);
+        let class = "text-xs text-fg break-words flex-1 min-w-0";
+        page.text(&format!("{id}-value"), value, class);
     });
 }
 
-fn draw_graph(graph: &Graph, width: &str, page: &mut Page) {
-    let id = &graph.id;
-    let class = format!("{width} min-w-0 flex-col gap-1");
-    page.view(&format!("{id}-box"), &class, |page| {
-        let class = "w-full flex-row justify-between gap-2";
-        page.view(&format!("{id}-line"), class, |page| {
-            page.text(&format!("{id}-label"), graph.label, "text-xs text-fg-muted");
-            let class = "text-xs font-medium text-fg whitespace-nowrap";
-            page.text(&format!("{id}-value"), "", class);
-        });
-        page.view(&format!("{id}-row"), "w-full h-28 flex-row gap-2", |page| {
-            let class = "relative flex-1 min-w-0 h-full rounded-md border border-line-faint \
-                         bg-field overflow-clip";
-            page.view(&format!("{id}-area"), class, |page| {
-                for part in [25, 50, 75] {
-                    let class = format!("absolute left-0 top-[{part}%] w-full h-px bg-line-faint");
-                    page.view(&format!("{id}-grid{part}"), &class, |_| ());
-                }
-                plot::frame(id, page);
-            });
-            let class = "w-16 shrink-0 h-full flex-col justify-between";
-            page.view(&format!("{id}-scale"), class, |page| {
-                let faint = "text-xs text-fg-faint whitespace-nowrap";
-                page.text(&format!("{id}-top"), "", faint);
-                page.text(&format!("{id}-middle"), "", faint);
-                page.text(&format!("{id}-bottom"), "0", faint);
-            });
-        });
-        // As wide as the graph, without the scale
-        let class = "w-full flex-row justify-between pr-[72px]";
-        page.view(&format!("{id}-times"), class, |page| {
-            let faint = "text-xs text-fg-faint whitespace-nowrap";
-            page.text(&format!("{id}-then"), "3 minutes ago", faint);
-            page.text(&format!("{id}-now"), "Now", faint);
-        });
-    });
+/// What the page has to say about where the numbers come from
+pub fn energy_note(is_measured: bool) -> &'static str {
+    match is_measured {
+        true => "Measured by macOS, which only does that for your own programs.",
+        false => {
+            "Estimated from processor, graphics and wake-ups. 100 is one core that is always busy."
+        }
+    }
 }
 
-fn draw_cores(count: usize, page: &mut Page) {
-    let is_many = count > MANY;
-    let size = if is_many { "w-3" } else { "w-[86px]" };
-    page.view("cores", "w-full flex flex-row flex-wrap gap-1.5", |page| {
-        for i in 0..count {
-            let class = format!(
-                "relative {size} h-10 shrink-0 rounded-sm border border-line-faint bg-field \
-                 overflow-clip"
-            );
-            page.view(&format!("core{i}-area"), &class, |page| {
-                plot::frame(&format!("core{i}"), page);
-                if !is_many {
-                    let props = [
-                        val("content", (i + 1).to_string()),
-                        val("class", "absolute left-1 top-0 text-xs text-fg-muted"),
-                    ];
-                    page.put("text", &format!("core{i}-number"), &props);
-                }
-            });
-        }
-    });
+/// For the flags of controls
+pub fn cores_item(is_on: bool) -> Vec<Prop> {
+    let mut props = vec![val("type", "checkbox")];
+    props.extend(is_on.then(|| flag("checked")));
+    props
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::time::Duration;
+    use crate::machine::Chip;
+    use crate::plot::Shared;
+    use crate::power::Battery;
 
     fn sample(at: Instant, read: u64) -> Sample {
+        let disk = Disk {
+            name: "nvme0n1".into(),
+            model: "Fast one".into(),
+            kind: "SSD".into(),
+            size: 1_000_000_000_000,
+            read,
+            written: 0,
+            busy: Some(read / 10_000),
+            mount: "/".into(),
+        };
+        let network = Network {
+            name: "wlan0".into(),
+            kind: "Wi-Fi",
+            addresses: vec!["10.0.0.2".into(), "fe80::1".into()],
+            ..Network::default()
+        };
+        let chip = Chip {
+            name: "Chip 9".into(),
+            facts: vec![("Sockets".into(), "1".into())],
+        };
         Sample {
             at,
-            chip: "Chip".into(),
+            chip: chip.into(),
             cpu: 25.0,
             cores: vec![50.0, 0.0],
+            speed: 3400,
+            counts: Some((200, 1500)),
             memory: (4_000_000_000, 16_000_000_000),
             swap: (0, 0),
-            disk: (read, 0),
-            network: (0, 0),
+            facts: vec![("Free".into(), "1.0 GB".into())],
+            disks: vec![disk],
+            networks: vec![network],
             uptime: 90,
             processes: None,
+            is_measured: None,
         }
     }
 
     fn draw(all: &mut Performance) -> String {
         let mut page = Page::new(());
-        all.draw("stage", "perf", &mut page);
+        let mut pictures = Pictures::new(Shared::new(std::io::sink()));
+        all.draw("stage", &mut pictures, &mut page);
         String::from_utf8(page.commands).unwrap()
     }
 
     #[test]
-    fn graphs() {
+    fn resources() {
+        let start = Instant::now();
+        let at = |seconds| start + Duration::from_secs(seconds);
+        let mut all = Performance::default();
+        assert!(!draw(&mut all).contains("list-item"), "nothing is known");
+        all.learn(sample(start, 0));
+        all.learn(sample(at(1), 6_000_000));
+        let ids: Vec<_> = all.resources().into_iter().map(|r| r.id).collect();
+        assert_eq!(ids, ["cpu", "memory", "disk-nvme0n1", "network-wlan0"]);
+        let out = draw(&mut all);
+        assert!(out.contains("content=\"25 %  3.40 GHz\""), "{out}");
+        assert!(
+            out.contains("content=\"Chip 9\"") && out.contains("content=1500"),
+            "{out}"
+        );
+        assert!(out.contains("content=\"4.0 of 16.0 GB (25 %)\""), "{out}");
+        assert!(out.contains("content=\"60 %  6.0 MB/s\""), "{out}");
+        assert!(out.contains("content=\"Disk (/)\""), "{out}");
+        assert!(
+            out.contains("+view side-0-plot") && out.contains("$img(1)"),
+            "{out}"
+        );
+        assert!(out.contains("content=\"60 seconds\""), "{out}");
+        assert!(!out.contains("GPU") && !out.contains("Battery"), "{out}");
+        // The large one only comes once someone knows how large it is.
+        let plot = |out: &str| {
+            let line = out.lines().find(|l| l.starts_with("+view plot-cpu-0 "));
+            line.is_some_and(|l| l.contains("background-image"))
+        };
+        assert!(!plot(&out));
+        let size = Size {
+            width: 500.0,
+            height: 256.0,
+            scale: 1.0,
+        };
+        assert!(all.resize("plot-cpu-0", size) && !all.resize("body", size));
+        assert!(plot(&draw(&mut all)));
+        all.each_core = true;
+        let out = draw(&mut all);
+        assert!(plot(&out) && out.contains("of each core"), "{out}");
+    }
+
+    #[test]
+    fn choosing() {
+        let mut all = Performance::default();
+        all.learn(sample(Instant::now(), 0));
+        draw(&mut all);
+        all.choose_at(Some(3));
+        let out = draw(&mut all);
+        assert!(
+            out.contains("selected=3") && out.contains("value=network-wlan0"),
+            "{out}"
+        );
+        assert!(out.contains("content=fe80::1"), "{out}");
+        assert!(out.contains("-view chart-cpu-0"), "{out}");
+        all.choose_at(None);
+        assert!(draw(&mut all).contains("selected=\"3 \""));
+        // It was unplugged.
+        let mut other = sample(Instant::now(), 0);
+        other.networks.clear();
+        all.learn(other);
+        assert!(draw(&mut all).contains("selected=\"0 \"") && all.shows_cpu());
+    }
+
+    #[test]
+    fn cards_and_batteries() {
         let start = Instant::now();
         let mut all = Performance::default();
-        assert_eq!(draw(&mut all), "");
-        all.learn(sample(start, 0));
-        let out = draw(&mut all);
-        assert!(out.contains("Chip · 2 cores · up for 1 min"), "{out}");
-        assert!(
-            out.contains("@text memory-ram-value content=\"4.0 of 16.0 GB\""),
-            "{out}"
-        );
-        assert!(
-            !out.contains("Swap") && !out.contains("GPU"),
-            "there is none"
-        );
-        all.learn(sample(start + Duration::from_secs(2), 6_000_000));
-        let out = draw(&mut all);
-        assert!(
-            out.contains("@text disk-0-value content=\"3.0 MB/s\""),
-            "{out}"
-        );
-        assert!(
-            out.contains("@text disk-1-top content=\"5.0 MB/s\""),
-            "{out}"
-        );
-        assert!(out.contains("height=60.0%"), "{out}");
-        assert!(!out.contains("memory-ram-value"), "it is the same: {out}");
-        assert_eq!(out.matches("+view cpu-all-").count(), 1, "{out}");
-
         let gpu = Gpu {
             load: Some(30.0),
             shared: Some(2e9),
+            power: Some(4.2),
             ..Gpu::default()
         };
-        all.learn_gpus(vec![gpu], start + Duration::from_secs(4));
-        all.learn(sample(start + Duration::from_secs(4), 6_000_000));
+        all.learn_gpus(vec![gpu], start);
+        let power = Power {
+            used: Some((7.4, Source::Computer)),
+            battery: Some(Battery {
+                level: 64.0,
+                state: "On battery".into(),
+                ..Battery::default()
+            }),
+            ..Power::default()
+        };
+        all.learn_power(power, start);
+        all.learn(sample(start, 0));
+        let ids = |all: &Performance| {
+            let ids = all.resources().into_iter().map(|r| r.id);
+            ids.skip(4).collect::<Vec<_>>()
+        };
+        assert_eq!(ids(&all), ["gpu-0", "power"]);
+        all.choose("power");
         let out = draw(&mut all);
-        assert!(out.contains("+view gpu0-load-area"), "{out}");
+        assert!(out.contains("content=\"64 %  7.4 W\""), "{out}");
+        assert!(out.contains("content=\"Power of the computer\""), "{out}");
+        assert_eq!(all.gpu_histories[0][0].last(), Some(30.0));
+        // Nobody has looked for a while.
+        all.learn(sample(start + Duration::from_secs(20), 0));
+        assert_eq!(all.cpu.tail(21)[0].1, Some(25.0));
+        assert_eq!(all.cpu.tail(20)[0].1, None);
+        assert_eq!(all.gpu_histories[0][0].last(), None);
+        all.learn_power(Power::default(), start);
+        assert_eq!(ids(&all), ["gpu-0"]);
+    }
+
+    #[test]
+    fn energy() {
+        let mut all = Performance::default();
+        let awake = Awake {
+            pid: Some(4),
+            name: "Player".into(),
+            why: "A film".into(),
+        };
+        let power = Power {
+            awake: vec![awake],
+            missing: Some("Nobody knows it."),
+            ..Power::default()
+        };
+        all.learn_power(power, Instant::now());
+        let mut page = Page::new(());
+        let mut pictures = Pictures::new(Shared::new(std::io::sink()));
+        let note = energy_note(false);
+        all.draw_energy(note, &[], &mut pictures, &mut page, &mut Parts::default());
+        let out = String::from_utf8(page.commands).unwrap();
+        assert!(out.contains("content=\"Player (A film)\""), "{out}");
         assert!(
-            out.contains("@text gpu0-memory-value content=\"2.0 GB\""),
+            out.contains("Estimated from")
+                && out.contains("Nobody knows it.")
+                && !out.contains("+view plot-"),
             "{out}"
         );
-        // Nobody has looked for a while.
-        all.learn(sample(start + Duration::from_secs(24), 6_000_000));
-        assert_eq!(all.cpu.tail(11)[0].1, Some(25.0));
-        assert_eq!(all.cpu.tail(10)[0].1, None);
-        assert_eq!(all.gpu_histories[0].0.last(), None);
     }
 }

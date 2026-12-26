@@ -12,7 +12,7 @@ use byo_kit::page::{Page, Part, Parts};
 
 use crate::groups::local;
 use crate::history::History;
-use crate::plot::{self, Plot};
+use crate::plot::{self, Graph, POINTS, Pictures, Size};
 use crate::words::{describe_left, describe_part, describe_rate, describe_size, scale_for};
 
 /// Rates over less than this are only noise.
@@ -24,8 +24,8 @@ const SOON: Duration = Duration::from_secs(2);
 /// How much the last seconds count
 const SMOOTH: f64 = 6.0;
 
-/// How many values the graph of a rate has, one each second
-const BARS: usize = 60;
+/// The graph of a rate, which can be seen on dark and light
+const COLOR: plot::Color = [43, 140, 207];
 
 /// How many are kept of those that are over
 const MOST: usize = 50;
@@ -153,7 +153,8 @@ struct Entry {
     number: u64,
     pace: Pace,
     rates: History,
-    plot: Plot,
+    /// How large the view for the graph is, once that is known
+    size: Option<Size>,
     /// As it was last. The object is gone when someone wants to know what became of it.
     object: Object,
     /// Someone has cancelled it here.
@@ -231,8 +232,8 @@ impl Tasks {
             Entry {
                 number: *next,
                 pace: Pace::default(),
-                rates: History::new(BARS),
-                plot: Plot::new(format!("rate-{next}"), BARS),
+                rates: History::new(POINTS),
+                size: None,
                 object: task.clone(),
                 is_cancelled: false,
             }
@@ -302,8 +303,19 @@ impl Tasks {
     pub fn redraw(&mut self) {
         self.cards.clear();
         for entry in self.entries.values_mut() {
-            entry.plot = Plot::new(format!("rate-{}", entry.number), BARS);
+            entry.size = None;
         }
+    }
+
+    /// The view for a graph has another size. Returns whether it is one of ours.
+    pub fn resize(&mut self, id: &str, size: Size) -> bool {
+        let number = id.strip_prefix("rate-").and_then(|n| n.parse().ok());
+        let entry = self.entries.values_mut().find(|e| Some(e.number) == number);
+        let Some(entry) = entry else {
+            return false;
+        };
+        entry.size = Some(size);
+        true
     }
 
     /// The object and what to tell its owner, if someone has pressed one of the buttons
@@ -326,10 +338,16 @@ impl Tasks {
         Some((id.clone(), event))
     }
 
-    pub fn draw(&mut self, place: &str, tree: &ObjectTree, page: &mut Page) {
-        let mut entries: Vec<&mut Entry> = self.entries.values_mut().collect();
+    pub fn draw(
+        &mut self,
+        place: &str,
+        tree: &ObjectTree,
+        pictures: &mut Pictures,
+        page: &mut Page,
+    ) {
+        let mut entries: Vec<&Entry> = self.entries.values().collect();
         entries.sort_by_key(|e| std::cmp::Reverse(e.number));
-        let mut parts: Vec<Part> = entries.iter().map(|e| card(e, tree)).collect();
+        let mut parts: Vec<Part> = entries.iter().map(|e| card(e, tree, pictures)).collect();
         if parts.is_empty() {
             parts.push(Part::new("view", "tasks-empty", |id, page| {
                 let class = "w-full flex-col items-center gap-1 py-10 shrink-0";
@@ -370,15 +388,6 @@ impl Tasks {
             }));
         }
         self.cards.update(place, parts, page);
-        for entry in entries {
-            if has_graph(&entry.object) {
-                let scale = scale_for(entry.rates.most(), 1e-3);
-                entry.plot.update(&entry.rates, scale, page);
-            } else {
-                // The view for it isn't there, or not any more.
-                entry.plot = Plot::new(format!("rate-{}", entry.number), BARS);
-            }
-        }
     }
 }
 
@@ -425,10 +434,17 @@ fn draw_past(past: &Past, has_line: bool, page: &mut Page) {
     });
 }
 
-fn card(entry: &Entry, tree: &ObjectTree) -> Part {
+fn card(entry: &Entry, tree: &ObjectTree, pictures: &mut Pictures) -> Part {
     let task = &entry.object;
     let app = app_of(task, tree);
     let number = entry.number;
+    let size = entry.size.filter(|_| has_graph(task));
+    let graph = Graph {
+        lines: vec![&entry.rates],
+        top: scale_for(entry.rates.most(), 1e-3),
+    };
+    let png = size.and_then(|size| plot::one(size, &graph, COLOR, false));
+    let picture = png.map(|png| pictures.put(&format!("rate-{number}"), png));
     Part::new("view", format!("task-{number}"), |id, page| {
         let class = "w-full flex-row items-start gap-3 p-4 shrink-0 rounded-card border \
                      border-line-faint bg-raised";
@@ -472,7 +488,7 @@ fn card(entry: &Entry, tree: &ObjectTree) -> Part {
                         page.text(&format!("{id}-details"), &details, "text-xs text-fg-muted");
                     }
                     if has_graph(task) {
-                        draw_graph(entry, page);
+                        draw_graph(entry, picture, page);
                     }
                 },
             );
@@ -528,16 +544,13 @@ fn draw_head(entry: &Entry, app: Option<&Object>, page: &mut Page) {
     );
 }
 
-fn draw_graph(entry: &Entry, page: &mut Page) {
+fn draw_graph(entry: &Entry, picture: Option<Prop>, page: &mut Page) {
     let id = format!("task-{}-graph", entry.number);
     page.view(&id, "w-full flex-row gap-2 h-12 pt-1", |page| {
-        let class = "relative flex-1 min-w-0 h-full rounded-md border border-line-faint bg-field \
-                     overflow-clip";
-        page.view(&format!("{id}-area"), class, |page| {
-            let class = "absolute left-0 top-[50%] w-full h-px bg-line-faint";
-            page.view(&format!("{id}-line"), class, |_| ());
-            plot::frame(&format!("rate-{}", entry.number), page);
-        });
+        let class = "flex-1 min-w-0 h-full rounded-sm border border-line overflow-clip";
+        let mut props = vec![val("class", class), val("events", "resize")];
+        props.extend(picture);
+        page.put("view", &format!("rate-{}", entry.number), &props);
         let class = "w-20 shrink-0 h-full flex-col justify-between";
         page.view(&format!("{id}-scale"), class, |page| {
             let scale = scale_for(entry.rates.most(), 1e-3);

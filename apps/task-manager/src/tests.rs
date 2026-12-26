@@ -10,6 +10,7 @@ struct Test {
     take: Box<dyn Fn() -> String>,
     orders: Receiver<Order>,
     gpus: Receiver<bool>,
+    power: Receiver<bool>,
     goes_on: bool,
 }
 
@@ -24,20 +25,26 @@ fn process(pid: u32, parent: u32, name: &str, cpu: f64) -> Process {
         weight: cpu,
         memory: 50_000_000,
         started: 1000 + u64::from(pid),
+        energy: Some(cpu * 2.0),
+        ..Process::default()
     }
 }
 
 fn sample(processes: Option<Vec<Process>>) -> Sample {
     Sample {
         at: Instant::now(),
-        chip: String::new(),
+        chip: Default::default(),
         cpu: 12.0,
-        cores: vec![12.0],
+        cores: vec![12.0, 0.0],
+        speed: 0,
+        counts: None,
         memory: (8_000_000_000, 16_000_000_000),
         swap: (0, 0),
-        disk: (0, 0),
-        network: (0, 0),
+        facts: Vec::new(),
+        disks: Vec::new(),
+        networks: Vec::new(),
         uptime: 100,
+        is_measured: None,
         processes,
     }
 }
@@ -51,13 +58,21 @@ impl Test {
         let (out, take) = test_out();
         let (sender, orders) = mpsc::channel();
         let (gpu_sender, gpus) = mpsc::channel();
-        let mut manager = Manager::new(out, sender, gpu_sender);
+        let (power_sender, power) = mpsc::channel();
+        let threads = Threads {
+            sampler: sender,
+            gpus: gpu_sender,
+            power: power_sender,
+        };
+        let pictures = Pictures::new(Shared::new(io::sink()));
+        let mut manager = Manager::new(out, pictures, threads);
         manager.open(tab);
         let mut test = Self {
             manager,
             take: Box::new(take),
             orders,
             gpus,
+            power,
             goes_on: true,
         };
         test.send(OBJECTS);
@@ -79,7 +94,8 @@ impl Test {
             process(40, 1, "odd", 0.0),
         ];
         change(&mut processes);
-        self.manager.news(News::Sample(sample(Some(processes))));
+        self.manager
+            .news(News::Sample(Box::new(sample(Some(processes)))));
         (self.take)()
     }
 
@@ -107,8 +123,19 @@ fn apps() {
     let mut t = Test::new(Tab::Apps);
     t.send("!range 0 list1 first=0 last=30");
     let out = t.sample(|_| ());
-    assert_eq!(t.names(), ["Web", "BYO/OS", "odd"]);
-    assert!(out.contains("count=3"), "{out}");
+    let closed = [
+        "Apps",
+        "Web",
+        "odd",
+        "Background",
+        "bash",
+        "init",
+        "BYO/OS",
+        "controls",
+    ];
+    assert_eq!(t.names(), closed);
+    assert!(out.contains("count=8"), "{out}");
+    assert!(out.contains("list1-r0-c content=(2)"), "{out}");
     assert!(out.contains("name=\"app:web "), "{out}");
     assert!(out.contains("content=\"23.0 %\""), "{out}");
     assert!(
@@ -116,13 +143,13 @@ fn apps() {
         "{out}"
     );
 
-    let out = t.send("!pointerdown 0 list1-t0 button=0");
-    assert_eq!(t.names(), ["Web", "web-page", "web", "BYO/OS", "odd"]);
+    let out = t.send("!pointerdown 0 list1-t1 button=0");
+    assert_eq!(t.names()[..5], ["Apps", "Web", "web-page", "web", "odd"]);
     assert!(out.contains("!ack pointerdown 0 handled=true"), "{out}");
-    t.send("!select 0 list1 selected=1 current=1 !keydown 0 body key=ArrowLeft");
+    t.send("!select 0 list1 selected=2 current=2 !keydown 0 body key=ArrowLeft");
     assert_eq!(t.manager.chosen, [Key::Group("apps:web".into())]);
     t.send("!keydown 1 body key=ArrowLeft");
-    assert_eq!(t.names(), ["Web", "BYO/OS", "odd"]);
+    assert_eq!(t.names(), closed);
 
     // It asks first, and `byo-apps` does the rest.
     let out = t.send("!press 0 do-end");
@@ -152,6 +179,8 @@ fn parts_of_the_system() {
     let out = t.send(&format!("!select 0 list1 selected={at} !press 0 do-force"));
     assert!(!out.contains("+app-window"), "not all at once: {out}");
     t.send(&format!("!open 0 list1 index={at}"));
+    assert_eq!(t.names().last(), Some(&"BYO/OS"));
+    t.send(&format!("!open 1 list1 index={at}"));
     let at = t.place("controls");
     t.send(&format!("!select 1 list1 selected={at}"));
     assert!(!t.manager.can_end(false) && t.manager.can_end(true));
@@ -166,7 +195,7 @@ fn parts_of_the_system() {
 #[test]
 fn processes() {
     let mut t = Test::new(Tab::Processes);
-    t.send("!range 0 list1 first=0 last=30");
+    t.send("!range 0 list1 first=0 last=30 !press 9 do-list");
     t.sample(|_| ());
     assert_eq!(t.names()[..3], ["web-page", "web", "bash"]);
     t.send("!select 0 list1 selected=2 current=2");
@@ -216,7 +245,8 @@ fn processes() {
 fn details() {
     let mut t = Test::new(Tab::Processes);
     t.sample(|_| ());
-    t.send("!select 0 list1 selected=0 !open 0 list1 index=0");
+    assert_eq!(t.names()[..3], ["init", "web", "web-page"], "a tree");
+    t.send("!select 0 list1 selected=2 !open 0 list1 index=2");
     let asked = t.orders.try_iter().any(|o| matches!(o, Order::Details(11)));
     assert!(asked);
     let details = sampler::Details {
@@ -247,23 +277,86 @@ fn only_measured_if_someone_looks() {
             Order::Watch(new) => Some(new),
             _ => None,
         });
-        (orders.last(), t.gpus.try_iter().last())
+        let (gpus, power) = (t.gpus.try_iter().last(), t.power.try_iter().last());
+        (orders.last(), gpus, power)
     };
-    assert_eq!(watched(&mut t, ""), (Some(Some(true)), None));
+    let processes = Some(Some(Watch::Processes));
+    assert_eq!(watched(&mut t, ""), (processes, None, None));
     let hidden = watched(&mut t, "!configure 0 w x=1 y=1 minimized");
-    assert_eq!(hidden, (Some(None), None));
+    assert_eq!(hidden, (Some(None), None, None));
     let shown = watched(&mut t, "!configure 1 w x=1 y=1");
-    assert_eq!(shown, (Some(Some(true)), None));
+    assert_eq!(shown, (processes, None, None));
     let other = watched(&mut t, "!keydown 0 body key=3 mod-meta");
-    assert_eq!(other, (Some(Some(false)), Some(true)));
-    t.manager.news(News::Sample(sample(None)));
-    let out = t.send("");
-    assert!(out.contains("+view cpu-all-area"), "{out}");
-    let back = watched(&mut t, "!press 0 do-apps");
-    assert_eq!(back, (Some(Some(true)), Some(false)));
+    let all = (Some(Some(Watch::Computer)), Some(true), Some(true));
+    assert_eq!(other, all);
+    let energy = watched(&mut t, "!press 0 do-energy");
+    assert_eq!(energy, (Some(Some(Watch::Energy)), Some(false), None));
+    let back = watched(&mut t, "!press 1 do-apps");
+    assert_eq!(back, (processes, None, Some(false)));
     assert!(t.goes_on);
     t.send("!close 0 w");
     assert!(!t.goes_on);
+}
+
+#[test]
+fn performance() {
+    let mut t = Test::new(Tab::Performance);
+    t.manager.news(News::Sample(Box::new(sample(None))));
+    let out = t.send("");
+    assert!(out.contains("+view plot-cpu-0 "), "{out}");
+    let out = t.send("!resize 0 plot-cpu-0 width=600 height=256 scale=2");
+    assert!(out.contains("background-image"), "{out}");
+    assert!(out.contains("!ack resize 0 handled=true"), "{out}");
+    let out = t.send("!change 0 cpu-mode value=each");
+    assert!(out.contains("% Utilization of each core"), "{out}");
+    assert!(out.contains("type=checkbox checked"), "{out}");
+    t.send("!activate 0 menu-cores");
+    assert!(!t.manager.performance.each_core);
+    let out = t.send("!select 0 side selected=1 current=1");
+    assert!(out.contains("-view chart-cpu-0"), "{out}");
+    assert!(out.contains("+view plot-memory-0 "), "{out}");
+    let out = t.send("!change 1 side-menu value=cpu");
+    assert!(
+        out.contains("value=cpu") && out.contains("+view plot-cpu-0 "),
+        "{out}"
+    );
+    let out = t.send("!press 0 do-apps");
+    assert!(out.contains("-view page-performance"), "{out}");
+}
+
+#[test]
+fn energy() {
+    let mut t = Test::new(Tab::Energy);
+    let mut learn = |is_measured: bool| {
+        let all = vec![
+            process(10, 1, "web", 3.0),
+            process(11, 10, "web-page", 20.0),
+        ];
+        let mut sample = sample(Some(all));
+        sample.is_measured = Some(is_measured);
+        t.manager.news(News::Sample(Box::new(sample)));
+        let list = t.manager.table.as_ref().unwrap().id.clone();
+        let mut out = (t.take)();
+        out += &t.send(&format!("!range 0 {list} first=0 last=30"));
+        out
+    };
+    learn(true);
+    // What the columns are called depends on it.
+    let out = learn(false);
+    assert!(out.contains("energy=Energy impact 120 right"), "{out}");
+    // As wide as there is space
+    assert!(out.contains("name=Name 4000"), "{out}");
+    assert!(
+        out.contains("content=46.0") && out.contains("Estimated from"),
+        "{out}"
+    );
+    let out = learn(true);
+    assert!(out.contains("energy=Power 100 right"), "{out}");
+    assert!(out.contains("content=\"46.0 W\""), "{out}");
+    let list = t.manager.table.as_ref().unwrap().id.clone();
+    let out = t.send(&format!("!sort 0 {list} column=wakes descending"));
+    assert!(out.contains(".set opt-energy-sort value=wakes"), "{out}");
+    assert_eq!(t.manager.layouts[0].sort, Sort::Cpu);
 }
 
 #[test]
@@ -311,7 +404,11 @@ fn settings() {
     assert!(out.contains("name=Name 300\\ncpu=CPU 90 right"), "{out}");
     let out = t.send("!change 0 opt-sort value=memory !change 1 opt-descending value=false");
     assert!(out.contains("sort=memory"), "{out}");
-    assert_eq!(t.manager.sort, (Sort::Memory, false));
+    let layout = t.manager.layout();
+    assert_eq!((layout.sort, layout.is_down), (Sort::Memory, false));
+    let out =
+        t.send("!change 2 opt-energy-widths value=\"name=300\" !change 3 opt-tree value=\"\"");
+    assert!(!out.contains("+list-view") && t.manager.is_tree, "{out}");
     let first = |all: &[&str]| first_tab(all.iter().map(|a| (*a).to_owned()));
     assert_eq!(first(&["--tasks"]), Tab::Tasks);
     assert_eq!(first(&["tasks"]), Tab::Apps);

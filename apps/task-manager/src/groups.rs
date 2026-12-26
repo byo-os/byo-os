@@ -176,6 +176,53 @@ pub fn owners(processes: &[Process], groups: &[Group]) -> HashMap<u32, usize> {
     owned.collect()
 }
 
+/// A process, and those that have started it, the closest first
+fn line<'a>(
+    processes: &'a HashMap<u32, &'a Process>,
+    pid: u32,
+) -> impl Iterator<Item = &'a Process> {
+    let mut seen = HashSet::new();
+    let first = processes.get(&pid).copied();
+    let all = std::iter::successors(first, move |p| processes.get(&p.parent?).copied());
+    all.take_while(move |p| seen.insert(p.pid))
+}
+
+/// The parts of BYO/OS that no `process` is known for: the orchestrator, which has none, and all of ours
+/// that it has started and that aren't in a group. Where they are installed doesn't matter, as that can
+/// also be a folder that they were built in. `me` is the number of this process.
+pub fn parts(
+    processes: &[Process],
+    groups: &[Group],
+    owners: &HashMap<u32, usize>,
+    me: u32,
+) -> Vec<Group> {
+    let by_pid: HashMap<u32, &Process> = processes.iter().map(|p| (p.pid, p)).collect();
+    // Someone may have started this from elsewhere, and there can be several orchestrators.
+    let known = groups.iter().filter(|g| g.kind == Kind::System);
+    let known = known.flat_map(|g| g.roots.iter().copied());
+    let mut above = std::iter::once(me)
+        .chain(known)
+        .flat_map(|pid| line(&by_pid, pid));
+    // Linux may have cut the last letter off.
+    let Some(orchestrator) = above.find(|p| p.name.starts_with("byo-orchestrat")) else {
+        return Vec::new();
+    };
+    let is_part = |p: &&Process| {
+        p.pid != me
+            && !owners.contains_key(&p.pid)
+            && p.name.starts_with("byo-")
+            && line(&by_pid, p.pid).any(|a| a.pid == orchestrator.pid)
+    };
+    let parts = processes.iter().filter(is_part).map(|p| Group {
+        id: format!("part:{}", p.pid),
+        kind: Kind::System,
+        name: p.name.trim_start_matches("byo-").to_owned(),
+        is_hanging: false,
+        roots: vec![p.pid],
+    });
+    parts.collect()
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -252,5 +299,44 @@ mod tests {
         assert_eq!(name(71), Some("Foot"));
         assert_eq!(name(99), None);
         assert_eq!(name(100), None);
+    }
+
+    #[test]
+    fn parts_without_an_object() {
+        let named = |pid, parent, name: &str| Process {
+            name: name.into(),
+            ..process(pid, parent)
+        };
+        let processes = [
+            named(1, 0, "init"),
+            named(5, 1, "byo-orchestrator"),
+            named(6, 5, "byo-compositor"),
+            named(7, 5, "bash"),
+            named(8, 7, "byo-panel"),
+            named(10, 5, "byo-controls"),
+            // An app, and what it has started
+            named(20, 5, "byo-notes"),
+            named(22, 20, "byo-helper"),
+            named(30, 5, "byo-task-manager"),
+            // Of another desktop
+            named(90, 1, "byo-orchestrator"),
+            named(91, 90, "byo-panel"),
+        ];
+        let groups = collect(&tree(
+            "+process orchestrator:controls pid=10 +process orchestrator:app-notes pid=20",
+        ));
+        let owners = owners(&processes, &groups);
+        let show = |groups: &[Group], me: u32| {
+            let parts = parts(&processes, groups, &owners, me);
+            let parts = parts.into_iter().map(|p| (p.name, p.roots[0]));
+            parts.collect::<Vec<_>>()
+        };
+        let all = [("orchestrator", 5), ("compositor", 6), ("panel", 8)];
+        let all = all.map(|(name, pid)| (name.to_owned(), pid));
+        assert_eq!(show(&groups, 30), all);
+        // Started from elsewhere, so only what the orchestrator says leads to it. Then nobody can
+        // tell that 30 is an app.
+        assert_eq!(show(&groups, 1)[..3], all);
+        assert!(show(&[], 1).is_empty(), "no orchestrator is known");
     }
 }

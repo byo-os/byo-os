@@ -4,7 +4,7 @@ use std::collections::VecDeque;
 use std::time::{Duration, Instant};
 
 /// How often it is measured
-pub const STEP: Duration = Duration::from_secs(2);
+pub const STEP: Duration = Duration::from_secs(1);
 
 /// An average over more than this says nothing about now.
 const BREAK: Duration = Duration::from_secs(10);
@@ -40,6 +40,11 @@ impl History {
 
     pub fn last(&self) -> Option<f64> {
         self.values.back().copied().flatten()
+    }
+
+    /// The number of the next one
+    pub fn end(&self) -> u64 {
+        self.end
     }
 
     pub fn most(&self) -> f64 {
@@ -105,8 +110,8 @@ mod tests {
         assert_eq!(counter.rate(at(6), 4000), Some(0.0));
         assert_eq!(counter.rate(at(60), 90000), None, "too long ago");
         assert_eq!(counter.rate(at(60), 90000), None, "no time went by");
-        assert_eq!(missed(Duration::from_millis(2100)), 0);
+        assert_eq!(missed(Duration::from_millis(1100)), 0);
         assert_eq!(missed(Duration::from_millis(200)), 0);
-        assert_eq!(missed(Duration::from_secs(20)), 9);
+        assert_eq!(missed(Duration::from_secs(20)), 19);
     }
 }

@@ -3,14 +3,14 @@ Type=Application
 Name=Task Manager
 GenericName=System monitor
 Comment=See what runs and how much it uses, and end it
-Keywords=process;cpu;memory;gpu;network;disk;kill;activity;monitor;performance;
+Keywords=process;cpu;memory;gpu;energy;battery;network;disk;kill;activity;monitor;performance;
 Icon=utilities-system-monitor
 Exec=byo-task-manager
 Categories=System;Monitor;
 StartupWMClass=org.byo.TaskManager
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=processes;performance;tasks;
+Actions=processes;performance;energy;tasks;
 
 [Desktop Action processes]
 Name=Processes
@@ -19,6 +19,10 @@ Exec=byo-task-manager --processes
 [Desktop Action performance]
 Name=Performance
 Exec=byo-task-manager --performance
+
+[Desktop Action energy]
+Name=Energy
+Exec=byo-task-manager --energy
 
 [Desktop Action tasks]
 Name=Tasks

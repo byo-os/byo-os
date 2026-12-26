@@ -11,11 +11,30 @@ use crate::sampler::Process;
 /// What a row is about, however the list is sorted
 #[derive(Debug, Clone, PartialEq, Eq, Hash)]
 pub enum Key {
-    /// All parts of BYO/OS
-    System,
+    Section(Section),
     /// By the ID of its group
     Group(String),
     Process(u32),
+}
+
+/// What the lists of apps are divided into, in this order
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, PartialOrd, Ord)]
+pub enum Section {
+    Apps,
+    /// What isn't from an app, or not that anyone knew
+    Background,
+    /// The parts of BYO/OS
+    System,
+}
+
+impl Section {
+    fn name(self) -> &'static str {
+        match self {
+            Self::Apps => "Apps",
+            Self::Background => "Background",
+            Self::System => "BYO/OS",
+        }
+    }
 }
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -25,14 +44,20 @@ pub enum Sort {
     Memory,
     Pid,
     User,
+    Energy,
+    Average,
+    Wakes,
 }
 
-pub const SORTS: [(Sort, &str); 5] = [
+const SORTS: [(Sort, &str); 8] = [
     (Sort::Name, "name"),
     (Sort::Cpu, "cpu"),
     (Sort::Memory, "memory"),
     (Sort::Pid, "pid"),
     (Sort::User, "user"),
+    (Sort::Energy, "energy"),
+    (Sort::Average, "average"),
+    (Sort::Wakes, "wakes"),
 ];
 
 impl Sort {
@@ -48,14 +73,54 @@ impl Sort {
     }
 }
 
+/// What one uses, or several together
+#[derive(Debug, Clone, Copy, Default, PartialEq)]
+pub struct Use {
+    pub cpu: f64,
+    weight: f64,
+    pub memory: u64,
+    pub energy: Option<f64>,
+    pub average: Option<f64>,
+    pub wakes: Option<f64>,
+}
+
+impl Use {
+    fn of(process: &Process) -> Self {
+        Self {
+            cpu: process.cpu,
+            weight: process.weight,
+            memory: process.memory,
+            energy: process.energy,
+            average: process.average,
+            wakes: process.wakes,
+        }
+    }
+
+    fn add(self, other: Self) -> Self {
+        // Of some, nobody may know it.
+        let sum = |a: Option<f64>, b: Option<f64>| match (a, b) {
+            (Some(a), Some(b)) => Some(a + b),
+            (a, b) => a.or(b),
+        };
+        Self {
+            cpu: self.cpu + other.cpu,
+            weight: self.weight + other.weight,
+            memory: self.memory + other.memory,
+            energy: sum(self.energy, other.energy),
+            average: sum(self.average, other.average),
+            wakes: sum(self.wakes, other.wakes),
+        }
+    }
+}
+
 #[derive(Debug, Clone, PartialEq)]
 pub struct Node {
     pub key: Key,
     pub name: String,
     pub icon: String,
-    pub cpu: f64,
-    weight: f64,
-    pub memory: u64,
+    /// Of itself, and with everything below it
+    own: Use,
+    all: Use,
     pub pid: Option<u32>,
     pub user: String,
     pub is_own: bool,
@@ -69,6 +134,10 @@ pub struct Row {
     pub depth: usize,
     /// `None` if there is nothing below it
     pub is_open: Option<bool>,
+    /// How many are directly below it
+    pub count: usize,
+    /// If it is closed, this is also what those below it use.
+    pub used: Use,
 }
 
 /// How to show them
@@ -76,7 +145,7 @@ pub struct View<'a> {
     pub sort: Sort,
     pub is_down: bool,
     pub query: &'a str,
-    /// Whether all are open but those in `turned`, or closed
+    /// Whether all are open but those in `turned`, or closed. Sections are always open at first.
     pub is_open: bool,
     pub turned: &'a HashSet<Key>,
     /// Where each was before, so that those that are alike stay there
@@ -91,9 +160,8 @@ fn node_of(process: &Process, icon: &str) -> Node {
         key: Key::Process(process.pid),
         name: process.name.clone(),
         icon: icon.to_owned(),
-        cpu: process.cpu,
-        weight: process.weight,
-        memory: process.memory,
+        own: Use::of(process),
+        all: Use::of(process),
         pid: Some(process.pid),
         user: process.user.clone(),
         is_own: process.is_own,
@@ -115,13 +183,15 @@ fn sum_up(key: Key, name: &str, icon: String, children: Vec<Node>) -> Node {
     let first = children.first();
     let user = first.map_or(String::new(), |c| c.user.clone());
     let is_same = children.iter().all(|c| c.user == user);
+    let used = children
+        .iter()
+        .fold(Use::default(), |sum, c| sum.add(c.all));
     Node {
         key,
         name: name.to_owned(),
         icon,
-        cpu: children.iter().map(|c| c.cpu).sum(),
-        weight: children.iter().map(|c| c.weight).sum(),
-        memory: children.iter().map(|c| c.memory).sum(),
+        own: used,
+        all: used,
         pid: None,
         user: if is_same { user } else { String::new() },
         is_own: children.iter().all(|c| c.is_own),
@@ -130,7 +200,7 @@ fn sum_up(key: Key, name: &str, icon: String, children: Vec<Node>) -> Node {
     }
 }
 
-/// Apps with their processes, and BYO/OS with its parts
+/// Apps with their processes, everything else that runs, and the parts of BYO/OS
 pub fn apps(processes: &[Process], groups: &[Group], owners: &HashMap<u32, usize>) -> Vec<Node> {
     let mut members: Vec<Vec<Node>> = vec![Vec::new(); groups.len()];
     for process in processes {
@@ -140,6 +210,8 @@ pub fn apps(processes: &[Process], groups: &[Group], owners: &HashMap<u32, usize
     }
     let mut all = Vec::new();
     let mut parts = Vec::new();
+    let others = processes.iter().filter(|p| !owners.contains_key(&p.pid));
+    let others = others.map(|p| node_of(p, PROGRAM)).collect();
     for (group, members) in groups.iter().zip(members) {
         // The number is that of the one that it began with.
         let is_root = |n: &&Node| n.pid.is_some_and(|pid| group.roots.contains(&pid));
@@ -156,13 +228,20 @@ pub fn apps(processes: &[Process], groups: &[Group], owners: &HashMap<u32, usize
             _ => all.push(node),
         }
     }
-    if !parts.is_empty() {
-        let mut system = sum_up(Key::System, "BYO/OS", SYSTEM.to_owned(), parts);
+    let sections = [
+        (Section::Apps, all),
+        (Section::Background, others),
+        (Section::System, parts),
+    ];
+    let sections = sections.into_iter().filter(|(_, nodes)| !nodes.is_empty());
+    let sections = sections.map(|(section, nodes)| {
+        let mut node = sum_up(Key::Section(section), section.name(), String::new(), nodes);
         // Not all at once
-        system.is_own = false;
-        all.push(system);
-    }
-    all
+        (node.is_own, node.is_hanging) = (false, false);
+        node.user.clear();
+        node
+    });
+    sections.collect()
 }
 
 /// All processes, with the icons of their apps
@@ -191,6 +270,7 @@ pub fn tree(nodes: Vec<Node>, processes: &[Process]) -> Vec<Node> {
         let mut nodes = below.remove(&parent).unwrap_or_default();
         for node in &mut nodes {
             node.children = take(node.pid, below);
+            node.all = node.children.iter().fold(node.own, |sum, c| sum.add(c.all));
         }
         nodes
     }
@@ -202,20 +282,42 @@ fn keep(node: &mut Node, query: &str) -> bool {
     let is_number = node
         .pid
         .is_some_and(|pid| pid.to_string().starts_with(query));
-    if is_number || find::rank(&[&node.name, &node.user], query).is_some() {
+    let is_section = matches!(node.key, Key::Section(_));
+    let fits = is_number || find::rank(&[&node.name, &node.user], query).is_some();
+    if fits && !is_section {
         return true;
     }
     node.children.retain_mut(|child| keep(child, query));
     !node.children.is_empty()
 }
 
+/// To two digits, as it can be of any size. What nobody knows is less than nothing.
+fn round(value: Option<f64>) -> f64 {
+    let Some(value) = value else {
+        return -1.0;
+    };
+    if value < 0.001 {
+        return 0.0;
+    }
+    let step = 10f64.powf(value.log10().floor() - 1.0);
+    (value / step).round() * step
+}
+
 impl View<'_> {
     fn compare(&self, a: &Node, b: &Node) -> Ordering {
+        if let (Key::Section(a), Key::Section(b)) = (&a.key, &b.key) {
+            return a.cmp(b);
+        }
+        // Something busy below it counts, too, or nobody would find it.
+        let by = |of: fn(&Use) -> f64| of(&a.all).total_cmp(&of(&b.all));
         let order = match self.sort {
             Sort::Name => find::compare_names(&a.name, &b.name),
             // Nobody wants to see things jump around for less than that.
-            Sort::Cpu => a.weight.round().total_cmp(&b.weight.round()),
-            Sort::Memory => (a.memory / 1_000_000).cmp(&(b.memory / 1_000_000)),
+            Sort::Cpu => by(|u| u.weight.round()),
+            Sort::Memory => (a.all.memory / 1_000_000).cmp(&(b.all.memory / 1_000_000)),
+            Sort::Energy => by(|u| round(u.energy)),
+            Sort::Average => by(|u| round(u.average)),
+            Sort::Wakes => by(|u| u.wakes.unwrap_or(-1.0).round()),
             Sort::Pid => a.pid.cmp(&b.pid),
             Sort::User => find::compare_names(&a.user, &b.user),
         };
@@ -231,11 +333,15 @@ impl View<'_> {
         nodes.sort_by(|a, b| self.compare(a, b));
         for mut node in nodes {
             let children = std::mem::take(&mut node.children);
-            let is_open = self.turned.contains(&node.key) != self.is_open || !self.query.is_empty();
+            let is_open_first = self.is_open || matches!(node.key, Key::Section(_));
+            let is_turned = self.turned.contains(&node.key);
+            let is_open = is_turned != is_open_first || !self.query.is_empty();
             rows.push(Row {
+                used: if is_open { node.own } else { node.all },
                 node,
                 depth,
                 is_open: (!children.is_empty()).then_some(is_open),
+                count: children.len(),
             });
             if is_open {
                 self.add(children, depth + 1, rows);
@@ -295,7 +401,7 @@ mod tests {
             cpu,
             weight: cpu,
             memory: memory * 1_000_000,
-            started: 0,
+            ..Process::default()
         }
     }
 
@@ -352,20 +458,44 @@ mod tests {
             view.rows(nodes.clone())
         };
         let rows = view(&turned, "");
-        assert_eq!(show(&rows), ["Web", "Notes", "BYO/OS"]);
-        assert_eq!(rows[0].is_open, Some(false));
-        assert_eq!(rows[1].is_open, None, "a single process is the app");
-        assert_eq!((rows[0].node.cpu, rows[0].node.memory), (24.0, 410_000_000));
-        assert_eq!(rows[0].node.pid, Some(10));
-        assert!(rows[0].node.is_own && !rows[2].node.is_own);
-        assert!(rows[0].node.icon.starts_with("app:web "));
+        let closed = [
+            "Apps",
+            " Web",
+            " Notes",
+            "Background",
+            " init",
+            "BYO/OS",
+            " controls",
+            " text",
+        ];
+        assert_eq!(show(&rows), closed);
+        let web = &rows[1];
+        assert_eq!((web.is_open, web.count), (Some(false), 3));
+        assert_eq!(rows[2].is_open, None, "a single process is the app");
+        assert_eq!((web.used.cpu, web.used.memory), (24.0, 410_000_000));
+        assert_eq!(web.node.pid, Some(10));
+        assert!(web.node.is_own && !rows[0].node.is_own);
+        assert_eq!((rows[0].count, rows[0].is_open), (2, Some(true)));
+        assert!(web.node.icon.starts_with("app:web "));
         turned.insert(Key::Group("apps:web".into()));
+        turned.insert(Key::Section(Section::System));
+        turned.insert(Key::Section(Section::Background));
         let rows = view(&turned, "");
-        let open = ["Web", " web-page", " web", " helper", "Notes", "BYO/OS"];
+        let open = [
+            "Apps",
+            " Web",
+            "  web-page",
+            "  web",
+            "  helper",
+            " Notes",
+            "Background",
+            "BYO/OS",
+        ];
         assert_eq!(show(&rows), open);
         let rows = view(&HashSet::new(), "contr");
         assert_eq!(show(&rows), ["BYO/OS", " controls"]);
         assert_eq!(show(&view(&HashSet::new(), "31")), ["BYO/OS", " text"]);
+        assert!(view(&HashSet::new(), "Backgr").is_empty(), "no program");
     }
 
     #[test]
@@ -391,7 +521,30 @@ mod tests {
             " byo-text",
         ];
         assert_eq!(show(&rows), all);
-        assert_eq!(rows[2].is_open, Some(false));
+        // The closed one has what those below it use, the others only their own.
+        assert_eq!((rows[2].is_open, rows[2].used.cpu), (Some(false), 21.0));
+        assert_eq!((rows[1].is_open, rows[1].used.cpu), (Some(true), 3.0));
+        // What is busiest is at the top, with those that have started it.
+        let view = View {
+            sort: Sort::Cpu,
+            is_down: true,
+            ..view
+        };
+        let nodes = tree(list(&processes, &groups, &owners), &processes);
+        assert_eq!(show(&view.rows(nodes))[..3], ["init", " web", "  web-page"]);
+    }
+
+    #[test]
+    fn energy() {
+        let (mut processes, groups, owners) = some();
+        processes[1].energy = Some(2.0);
+        processes[3].energy = Some(0.5);
+        let nodes = apps(&processes, &groups, &owners);
+        assert_eq!(nodes[0].all.energy, Some(2.5));
+        assert_eq!(nodes[1].all.energy, None);
+        assert!((round(Some(1.26)) - 1.3).abs() < 1e-9);
+        assert!((round(Some(1234.0)) - 1200.0).abs() < 1e-9);
+        assert!(round(None) < round(Some(0.0)));
     }
 
     #[test]
