@@ -272,8 +272,13 @@ fn children_of(world: &World, entity: Entity) -> Vec<Entity> {
     node.map(|n| n.children.clone()).unwrap_or_default()
 }
 
+/// It is only drawn from now on. The images in it stay, whatever happens to those they came from.
+#[derive(Component)]
+pub struct Retired;
+
 /// Forget the ID of something that is only drawn from now on, and whatever it would react to.
 fn retire(world: &mut World, entity: Entity) {
+    world.entity_mut(entity).insert(Retired);
     let id = world
         .get_mut::<ByoNode>(entity)
         .and_then(|mut n| n.id.take());

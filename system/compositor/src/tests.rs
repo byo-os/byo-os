@@ -2037,6 +2037,17 @@ fn buffers_are_read_and_shown() {
     assert_eq!(image.rect, Some(Rect::new(1.0, 0.0, 2.0, 1.0)));
     assert_ne!(image.image, shown);
 
+    // What leaves can still be seen without it.
+    let sheet = "+view a:s transition=\"opacity 9s\" exit=opacity-0 {
+        +view a:in background-image=\"$buf(a:b)\" }";
+    send(&mut app, sheet);
+    app.update();
+    let inside = find(&app, "a:in").unwrap();
+    send(&mut app, "-view a:s @view a:v ~background-image");
+    app.update();
+    assert!(app.world().get::<ImageNode>(inside).is_some());
+    assert!(app.world().get::<ImageNode>(view).is_none());
+
     // Planes follow each other.
     let yuv = "@buffer a:b frame=6 format=yuv420 width=4 height=2 ~stride ~damage";
     let expected = [(0..8).collect(), vec![8, 9], vec![10, 11]];

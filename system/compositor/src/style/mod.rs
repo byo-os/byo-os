@@ -688,9 +688,13 @@ fn background_image(
 ///
 /// Runs over all views, not just those that changed, because images may be
 /// uploaded or deleted at any time.
+#[allow(clippy::type_complexity)]
 pub fn reconcile_view_images(
     mut commands: Commands,
-    query: Query<(Entity, &ViewProps, &ComputedNode, Option<&ImageNode>), With<Node>>,
+    query: Query<
+        (Entity, &ViewProps, &ComputedNode, Option<&ImageNode>),
+        (With<Node>, Without<crate::tree::Retired>),
+    >,
     store: Res<KittyGfxImageStore>,
     ids: Res<IdMap>,
     buffers: Query<&Picture>,
