@@ -139,8 +139,10 @@ pub enum Decorations {
     Sheet,
 }
 
-/// Between a sheet and what it hangs below
-const SHEET_GAP: f64 = 6.0;
+/// How much space there is next to a sheet and below it, for its shadow. Above it, it is cut off, so
+/// that it comes out of what it hangs below.
+const SHEET_SIDE: f64 = 110.0;
+const SHEET_BELOW: f64 = 140.0;
 
 /// What a window without our frame looks like.
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -461,7 +463,7 @@ impl Window {
         let end = free.at.x + (free.size.w - size.w).max(0.0);
         Point {
             x: x.min(end).max(free.at.x).round(),
-            y: (self.at.y + bar + SHEET_GAP).round(),
+            y: (self.at.y + bar).round(),
         }
     }
 
@@ -557,6 +559,7 @@ impl Window {
 
     fn corners(&self) -> &'static str {
         match self.radius() > 0.0 {
+            true if self.is_sheet() => "rounded-b-window",
             true => "rounded-window",
             false => "",
         }
@@ -625,8 +628,37 @@ impl Window {
         }
     }
 
+    /// The part of the screen that a sheet can be seen in
+    fn clip_props(&self) -> Vec<Prop> {
+        let shown = if self.is_gone { "hidden" } else { "" };
+        let class = format!("absolute overflow-clip pointer-events-none {shown}");
+        let mut props = vec![
+            Prop::val("class", class),
+            Prop::val("order", self.order.to_string()),
+            length("left", self.at.x - SHEET_SIDE),
+            length("top", self.at.y),
+            length("width", self.size.w + 2.0 * SHEET_SIDE),
+            length("height", self.size.h + SHEET_BELOW),
+        ];
+        // It gets smaller around its middle, which isn't that of the sheet.
+        let mut shift = self.shift;
+        shift.y -= (1.0 - shift.scale) * SHEET_BELOW / 2.0;
+        props.extend(shift.props());
+        props
+    }
+
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let root = format!("{}-root", self.prefix);
+        if self.is_sheet() {
+            let props = [
+                Prop::val("class", self.frame_class()),
+                Prop::val("events", self.events()),
+            ];
+            em.patch("view", &format!("{}-clip", self.prefix), &self.clip_props())?;
+            em.patch("view", &root, &props)?;
+            em.patch("view", &root, &self.edges())?;
+            return em.patch("view", &format!("{}-line", self.prefix), &self.line_props());
+        }
         let class = self.frame_class();
         let (x, y) = (format!("{}", self.at.x), format!("{}", self.at.y));
         let (order, events) = (self.order.to_string(), self.events());
@@ -673,6 +705,26 @@ impl Window {
     }
 
     pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !self.is_sheet() {
+            return self.expand_frame(em);
+        }
+        let clip = format!("{}-clip", self.prefix);
+        em.upsert_with("view", &clip, &self.clip_props(), |em| {
+            self.expand_frame(em)?;
+            // What it comes out of is above it, and casts a shadow.
+            let shade = [
+                Prop::val("class", "absolute pointer-events-none"),
+                length("left", SHEET_SIDE),
+                length("top", -4.0),
+                length("width", self.size.w),
+                length("height", 4.0),
+                Prop::val("box-shadow", "0 1px 5px rgba(0,0,0,0.35)"),
+            ];
+            em.upsert("view", &format!("{}-shade", self.prefix), &shade)
+        })
+    }
+
+    fn expand_frame<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
         let part = |name: &str| format!("{}-{name}", self.prefix);
         let bar = self.bar();
         let mut root = vec![
@@ -684,7 +736,20 @@ impl Window {
             length("width", self.size.w),
             length("height", self.size.h + bar),
         ];
-        root.extend(self.shift.props());
+        if self.is_sheet() {
+            root.retain(|p| !matches!(p.key(), "left" | "top" | "order"));
+            root.extend([
+                length("left", SHEET_SIDE),
+                length("top", 0.0),
+                Prop::val("pointer-events", "auto"),
+                Prop::val("translate-y", "0%"),
+                Prop::val("transition", "translate-y 250ms ease-in-out"),
+                Prop::val("enter", "-translate-y-full"),
+                Prop::val("exit", "-translate-y-full"),
+            ]);
+        } else {
+            root.extend(self.shift.props());
+        }
         root.extend(self.edges());
         let mut content = vec![
             Prop::val("class", "absolute left-0 @window"),
@@ -708,7 +773,7 @@ impl Window {
             } else if self.has_place() {
                 self.draw_buttons(em)?;
             }
-            let has_grips = self.resizable && self.mode == Mode::Floating;
+            let has_grips = self.resizable && !self.is_sheet() && self.mode == Mode::Floating;
             if has_grips && !self.is_undecorated() {
                 self.expand_grips(em)?;
             }

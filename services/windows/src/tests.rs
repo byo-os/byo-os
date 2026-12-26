@@ -836,16 +836,19 @@ fn sheets_hang_below_the_bar_of_their_window() {
     let mut t = Test::new();
     t.open("a", "width=600 height=400 x=100 y=136");
     let out = t.open("b", "width=300 height=200 parent=a sheet modal");
-    // The bar is 36 high, and there is a gap.
-    assert_eq!(t.at("b"), (250.0, 142.0));
+    // The bar is 36 high.
+    assert_eq!(t.at("b"), (250.0, 136.0));
+    // It slides out of that and back.
+    has(&out, "+view app_-b-clip ");
+    has(&out, "enter=-translate-y-full exit=-translate-y-full");
     assert!(!out.contains("app_-b-bar") && !out.contains("app_-b-close"));
     has(&out, "app_-b-content");
     // It moves with its window, whichever of them is dragged.
     t.pointer("pointerdown", "app_-a-bar", 150, 110);
     t.pointer("pointermove", "app_-a-root", 150, 110);
     let out = t.pointer("pointermove", "app_-a-root", 160, 130);
-    has(&out, "@view app_-b-root ");
-    assert_eq!(t.at("b"), (260.0, 162.0));
+    has(&out, "@view app_-b-clip ");
+    assert_eq!(t.at("b"), (260.0, 156.0));
     t.pointer("pointerup", "app_-a-root", 160, 130);
     has(&t.send(".move app:b seat=c:s"), ".capture app_-a-root");
     t.pointer("pointerup", "app_-a-root", 160, 130);
@@ -853,13 +856,13 @@ fn sheets_hang_below_the_bar_of_their_window() {
     t.send(".maximize app:b");
     assert_eq!(t.window("b").mode, Mode::Floating);
     t.open("b", "width=400 height=200 parent=a sheet modal");
-    assert_eq!(t.at("b"), (210.0, 162.0));
+    assert_eq!(t.at("b"), (210.0, 156.0));
     t.send(".maximize app:a");
     t.open("a", "width=1000 height=764 x=100 y=136");
-    assert_eq!(t.at("b"), (300.0, 42.0));
+    assert_eq!(t.at("b"), (300.0, 36.0));
     // As large as there is space below the bar
     let out = t.open("c", "width=400 height=900 parent=a sheet");
-    has(&out, "width=400 height=758 ");
+    has(&out, "width=400 height=764 ");
     t.send(".minimize app:b");
     assert!(t.window("a").minimized);
     // Nor can windows be sheets of each other.
@@ -876,5 +879,5 @@ fn sheets_leave_a_toolbar_visible() {
     let look = "decorations=overlay bar-height=50";
     t.open("a", &format!("width=600 height=400 x=100 y=100 {look}"));
     t.open("b", "width=300 height=200 parent=a sheet");
-    assert_eq!(t.at("b"), (250.0, 156.0));
+    assert_eq!(t.at("b"), (250.0, 150.0));
 }

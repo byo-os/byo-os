@@ -55,8 +55,8 @@ the same batch. So the frame never has another size than what is in it.
 
 ## Sheets
 
-A dialog that is about one window only can be a sheet of it, with the flag `sheet`. It hangs below the title bar or
-toolbar of its `parent` and moves with that. It has no title bar and no buttons, so there should be one in it to close it,
+A dialog that is about one window only can be a sheet of it, with the flag `sheet`. It slides out from below the title bar or
+toolbar of its `parent`, moves with that, and slides back when it is destroyed. It has no title bar and no buttons, so there should be one in it to close it,
 and Escape should do that, too.
 
 ```
