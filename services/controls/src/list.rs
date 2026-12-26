@@ -223,6 +223,16 @@ impl List {
         self.columns = new.collect();
     }
 
+    /// How wide a column is now: the first one gets narrower if there isn't enough space.
+    fn width_of(&self, at: usize) -> f64 {
+        let width = self.columns[at].width;
+        if at > 0 || self.size.0 <= 0.0 {
+            return width;
+        }
+        let others: f64 = self.columns[1..].iter().map(|c| c.width).sum();
+        width.min((self.size.0 - others).max(100.0))
+    }
+
     /// The place for what an item has in a column
     fn cell(&self, at: usize) -> [Prop; 2] {
         let column = &self.columns[at];
@@ -236,7 +246,7 @@ impl List {
         let class = format!("h-full flex-row items-center px-item overflow-clip {grow} {side}");
         [
             Prop::val("class", class.trim().to_owned()),
-            px("width", column.width),
+            px("width", self.width_of(at)),
         ]
     }
 
@@ -278,8 +288,8 @@ impl List {
             }
             // The lines between them, which are easier to hit than they look
             let mut end = 0.0;
-            for (i, column) in self.columns.iter().enumerate().take(self.columns.len() - 1) {
-                end += column.width;
+            for i in 0..self.columns.len() - 1 {
+                end += self.width_of(i);
                 let grip = [
                     Prop::val(
                         "class",
@@ -687,7 +697,9 @@ impl Lists {
             list.view = view.to_owned();
         }
         let height = list.height();
+        let first = (!list.columns.is_empty()).then(|| list.width_of(0));
         list.size = size.unwrap_or(list.size);
+        let is_other = first.is_some_and(|f| f != list.width_of(0));
         list.scroll = scroll.unwrap_or(list.scroll).max(0.0);
         if list.height() != height {
             let (part, props) = (
@@ -695,6 +707,9 @@ impl Lists {
                 [px("height", list.height())],
             );
             Emitter::new(&mut *out).frame(|em| em.patch("view", &part, &props))?;
+        }
+        if is_other {
+            self.show_widths(&mut *out, id, 0)?;
         }
         self.refresh(out, id)
     }
@@ -742,7 +757,7 @@ impl Lists {
                 sort.extend(seat);
                 self.event(out, "sort", &id, &sort)?;
             }
-            ("pointerdown", true) => list.resizing = Some((at, x, list.columns[at].width)),
+            ("pointerdown", true) => list.resizing = Some((at, x, list.width_of(at))),
             ("pointermove", true) => {
                 let Some((at, from, width)) = list.resizing else {
                     return Ok(Some(false));
@@ -773,12 +788,12 @@ impl Lists {
     /// The column `at` has another width.
     fn show_widths(&self, out: Out, id: &str, at: usize) -> io::Result<()> {
         let list = &self.lists[id];
-        let width = [px("width", list.columns[at].width)];
+        let width = [px("width", list.width_of(at))];
         Emitter::new(out).frame(|em| {
             em.patch("view", &format!("{}-h{at}", list.prefix), &width)?;
             let mut end = 0.0;
-            for (i, column) in list.columns.iter().enumerate().take(list.columns.len() - 1) {
-                end += column.width;
+            for i in 0..list.columns.len() - 1 {
+                end += list.width_of(i);
                 if i >= at {
                     let part = format!("{}-g{i}", list.prefix);
                     em.patch("view", &part, &[px("left", end - 5.0)])?;

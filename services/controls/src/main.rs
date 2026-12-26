@@ -1824,6 +1824,18 @@ mod tests {
             &out,
             "!columns 0 app:l widths=\"name=230 size=80 kind=120\"",
         );
+        // The first one is narrower if there isn't enough space.
+        t.send("?expand 3 controls:app_-l-scroll kind=scroll-view");
+        let resize = "!resize 0 controls_-app_-l-scroll-viewport height=100 content-width=100 \
+                      content-height=60 width";
+        has(
+            &t.send(&format!("{resize}=350")),
+            "@view app_-i-c0 width=150",
+        );
+        has(
+            &t.send(&format!("{resize}=900")),
+            "@view app_-i-c0 width=230",
+        );
         // It stays that way.
         has(&t.send(&format!("?expand 2 app:l {props}")), "width=230");
     }
