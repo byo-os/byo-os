@@ -33,6 +33,9 @@ struct App {
     look_id: Option<String>,
     keys: Vec<Prop>,
     keys_id: Option<String>,
+    /// Which side the buttons of windows are at, and when they have a bar at the bottom
+    buttons: String,
+    handle: String,
     logo: Option<Image>,
     /// What is open: `settings` and `about`
     windows: BTreeSet<&'static str>,
@@ -133,6 +136,14 @@ impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
             em.observe_many(&["appearance", "key-bindings"])?;
+            for (name, default) in [("buttons", "left"), ("handle", "auto")] {
+                let props = [
+                    val("domain", "windows"),
+                    val("key", name),
+                    val("default", default),
+                ];
+                em.upsert("setting", name, &props)?;
+            }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         Self {
@@ -141,6 +152,8 @@ impl App {
             look_id: None,
             keys: Vec::new(),
             keys_id: None,
+            buttons: "left".into(),
+            handle: "auto".into(),
             logo: None,
             windows: BTreeSet::new(),
             themes: icon_themes(),
@@ -173,7 +186,7 @@ impl App {
         page.put_with("app-window", name, &window, |page| match name {
             "about" => about::draw(self.logo.as_ref(), page),
             _ => {
-                let class = "w-full h-full bg-surface rounded-b-xl overflow-clip";
+                let class = "w-full h-full bg-surface rounded-b-concentric overflow-clip";
                 let keys = [
                     val("class", class),
                     val("events", "keydown"),
@@ -291,6 +304,36 @@ impl App {
                     });
                 }
             });
+            card("frames", "Windows", page, |page| {
+                let choices = [
+                    (
+                        "window-buttons",
+                        "Buttons",
+                        "left=Left\nright=Right",
+                        &self.buttons,
+                    ),
+                    (
+                        "window-handle",
+                        "Bar at the bottom",
+                        "auto=With touch\nalways=Always\nnever=Never",
+                        &self.handle,
+                    ),
+                ];
+                for (i, (id, label, options, value)) in choices.into_iter().enumerate() {
+                    if i > 0 {
+                        line("frames-1", page);
+                    }
+                    row(&format!("{id}-r"), label, "", page, |page| {
+                        let props = [
+                            val("options", options),
+                            val("value", value.as_str()),
+                            val("class", "w-[180px]"),
+                            val("events", "change"),
+                        ];
+                        page.put("select", id, &props);
+                    });
+                }
+            });
             if self.keys_id.is_some() {
                 card("typing", "Keyboard", page, |page| {
                     let style = get(&self.keys, "style").unwrap_or("pc");
@@ -369,6 +412,24 @@ impl App {
                 self.set(&self.look_id, val("text-scale", value.to_string()));
             }
             ("change", "icon-theme") => self.set(&self.look_id, val("icon-theme", value)),
+            ("change", "window-buttons" | "window-handle") => {
+                let (own, name) = match id {
+                    "window-buttons" => (&mut self.buttons, "buttons"),
+                    _ => (&mut self.handle, "handle"),
+                };
+                value.clone_into(own);
+                let new = [val("value", value)];
+                self.out.batch(|em| em.message("set", name, &new));
+            }
+            // From elsewhere
+            ("change", "buttons" | "handle") => {
+                let own = match id {
+                    "buttons" => &mut self.buttons,
+                    _ => &mut self.handle,
+                };
+                value.clone_into(own);
+                self.draw();
+            }
             ("change", "key-style") => self.set(&self.keys_id, val("style", value)),
             ("change", "contrast") => {
                 let new = match is_checked {

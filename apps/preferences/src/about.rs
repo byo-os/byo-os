@@ -53,7 +53,8 @@ fn facts() -> Vec<(&'static str, String)> {
 }
 
 pub fn draw(logo: Option<&Image>, page: &mut Page) {
-    let class = "w-full h-full flex flex-col items-center p-6 gap-1 bg-surface rounded-b-xl";
+    let class =
+        "w-full h-full flex flex-col items-center p-6 gap-1 bg-surface rounded-b-concentric";
     let props = [
         val("class", class),
         val("events", "keydown"),

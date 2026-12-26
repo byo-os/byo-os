@@ -30,6 +30,9 @@ background are up to the list. It has to be directly in the list. What is in it 
 Sets of items are ranges with spaces between them, `"0-4 7 12-90"`, or `all`. So `selected`
 stays short even if someone selects a million items.
 
+At the end, there is as much space as the [safe area](../../system/compositor/SAFE_AREAS.md) says
+is covered there.
+
 ## Events
 
 | Event | Meaning |

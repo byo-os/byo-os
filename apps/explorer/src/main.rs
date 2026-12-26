@@ -148,6 +148,9 @@ impl Explorer {
             val("app-id", APP),
             val("width", SIZE.0),
             val("height", SIZE.1),
+            val("decorations", "overlay"),
+            // As high as the bar of the browser
+            val("bar-height", "44"),
             val("min-width", "560"),
             val("min-height", "300"),
         ];
@@ -161,7 +164,7 @@ impl Explorer {
         ];
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
-                let class = "w-full h-full bg-surface rounded-b-xl overflow-clip";
+                let class = "w-full h-full bg-surface rounded-concentric overflow-clip";
                 let props = [val("class", class), val("events", "keydown")];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
                     page.put("file-browser", &format!("files{n}"), &browser);

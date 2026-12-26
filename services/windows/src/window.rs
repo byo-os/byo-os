@@ -7,6 +7,7 @@ use byo::byo_write;
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::controls::{Look, Use};
 use crate::{flag, number, prop};
 
 /// Height of the title bar.
@@ -114,6 +115,17 @@ const GRIPS: [(&str, &str); 8] = [
 const OUTER: &str = "hairline rgba(0,0,0,0.8)";
 const INNER: &str = "inset hairline rgba(255,255,255,0.06)";
 
+/// Who draws the frame
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Decorations {
+    /// There is a title bar above the content.
+    Bar,
+    /// The buttons are on top of the content, which knows where they are.
+    Overlay,
+    /// The app does it itself.
+    None,
+}
+
 /// What a window without our frame looks like.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub enum Shape {
@@ -136,8 +148,11 @@ pub struct Window {
     /// Docks don't show it, as it belongs to the desktop.
     pub is_unlisted: bool,
     pub parent: Option<String>,
-    /// The app draws the frame itself.
-    pub undecorated: bool,
+    pub decorations: Decorations,
+    /// How high the part with the buttons is, if they are on top of the content.
+    pub bar_height: f64,
+    pub look: Look,
+    pub usage: Use,
     /// What it looks like if we don't draw the frame.
     pub shape: Shape,
     pub resizable: bool,
@@ -192,7 +207,10 @@ impl Window {
             icon: None,
             is_unlisted: false,
             parent: None,
-            undecorated: false,
+            decorations: Decorations::Bar,
+            bar_height: BAR,
+            look: Look::default(),
+            usage: Use::default(),
             shape: Shape::Own,
             resizable: true,
             modal: false,
@@ -279,8 +297,14 @@ impl Window {
             true => p.to_owned(),
             false => format!("{client}:{p}"),
         });
-        let undecorated = prop(props, "decorations") == Some("none");
-        self.undecorated = undecorated;
+        self.decorations = match prop(props, "decorations") {
+            Some("none") => Decorations::None,
+            Some("overlay") => Decorations::Overlay,
+            _ => Decorations::Bar,
+        };
+        self.bar_height = number(props, "bar-height")
+            .unwrap_or(BAR)
+            .clamp(24.0, 200.0);
         self.shape = match prop(props, "shape") {
             Some("rect") => Shape::Rect,
             Some("alpha") => Shape::Alpha,
@@ -354,11 +378,16 @@ impl Window {
         props
     }
 
+    /// The app draws the frame itself.
+    pub fn is_undecorated(&self) -> bool {
+        self.decorations == Decorations::None
+    }
+
     /// The height of the title bar, if there is one.
     pub fn bar(&self) -> f64 {
-        match self.undecorated || self.mode == Mode::Fullscreen {
-            true => 0.0,
-            false => BAR,
+        match self.decorations == Decorations::Bar && self.mode != Mode::Fullscreen {
+            true => BAR,
+            false => 0.0,
         }
     }
 
@@ -451,7 +480,7 @@ impl Window {
             false => "0 10px 30px rgba(0,0,0,0.5)",
         };
         let shape = match self.mode {
-            Mode::Floating if self.undecorated => self.shape,
+            Mode::Floating if self.is_undecorated() => self.shape,
             Mode::Floating => Shape::Rect,
             _ => Shape::Own,
         };
@@ -470,7 +499,7 @@ impl Window {
     /// The inner line of a rectangle, which is on top of what is in the window.
     fn line_props(&self) -> [Prop; 2] {
         let is_shown =
-            self.mode == Mode::Floating && (!self.undecorated || self.shape == Shape::Rect);
+            self.mode == Mode::Floating && (!self.is_undecorated() || self.shape == Shape::Rect);
         let class = format!(
             "absolute left-0 top-0 w-full h-full pointer-events-none {}",
             self.corners()
@@ -490,15 +519,17 @@ impl Window {
             _ => "",
         };
         // The title is in the middle, unless there is hardly any space next to the buttons.
-        let right = if self.size.w < 300.0 { "pr-3" } else { "pr-18" };
-        format!(
-            "relative flex-row items-center justify-center w-full pl-18 {right} {corners} {look}"
-        )
+        let paddings = match (self.size.w < 300.0, self.look.is_right) {
+            (false, _) => "px-24",
+            (_, false) => "pl-24 pr-3",
+            (_, true) => "pl-3 pr-24",
+        };
+        format!("relative flex-row items-center justify-center w-full {paddings} {corners} {look}")
     }
 
     /// Radius of the corners at the bottom, which the app has to round itself.
     pub fn radius(&self) -> f64 {
-        match (self.undecorated, self.mode) {
+        match (self.is_undecorated(), self.mode) {
             (false, Mode::Floating) => 12.0,
             _ => 0.0,
         }
@@ -523,12 +554,13 @@ impl Window {
                 @view {bar.as_str()} class={class}
                 @text {title.as_str()} class={title_class}
             )?;
-            for (button, class) in self.buttons() {
-                let id = format!("{}-{button}", self.prefix);
-                byo_write!(em, @view {id.as_str()} class={class})?;
-            }
         }
-        Ok(())
+        em.patch(
+            "view",
+            &format!("{}-content", self.prefix),
+            &self.content_props(),
+        )?;
+        self.draw_controls(em)
     }
 
     fn title_class(&self) -> &'static str {
@@ -538,20 +570,15 @@ impl Window {
         }
     }
 
-    fn buttons(&self) -> [(&'static str, String); 3] {
-        let button = |color: &str| {
-            let color = if self.active {
-                color
-            } else {
-                "bg-control-hover"
-            };
-            format!("w-3 h-3 rounded-full {color}")
-        };
-        [
-            ("close", button("bg-red-500")),
-            ("minimize", button("bg-amber-400")),
-            ("maximize", button("bg-green-500")),
-        ]
+    /// What the content has to know if something is on top of it. What it doesn't do with clicks
+    /// next to our buttons moves the window.
+    fn content_props(&self) -> Vec<Prop> {
+        if self.decorations != Decorations::Overlay {
+            return Vec::new();
+        }
+        let mut props = vec![Prop::val("events", "pointerdown,click,dblclick")];
+        props.extend(self.covered().props());
+        props
     }
 
     pub fn expand<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
@@ -567,12 +594,13 @@ impl Window {
             length("height", self.size.h + bar),
         ];
         root.extend(self.edges());
-        let content = [
+        let mut content = vec![
             Prop::val("class", "absolute left-0"),
             length("top", bar),
             length("width", self.size.w),
             length("height", self.size.h),
         ];
+        content.extend(self.content_props());
         em.upsert_with("view", &part("root"), &root, |em| {
             if bar > 0.0 {
                 self.expand_bar(em)?;
@@ -582,8 +610,12 @@ impl Window {
                 em.pop()
             })?;
             em.upsert("view", &part("line"), &self.line_props())?;
+            if self.decorations == Decorations::Overlay {
+                self.draw_buttons(em)?;
+                self.draw_handle(em)?;
+            }
             let has_grips = self.resizable && self.mode == Mode::Floating;
-            if has_grips && !self.undecorated {
+            if has_grips && !self.is_undecorated() {
                 self.expand_grips(em)?;
             }
             Ok(())
@@ -599,20 +631,13 @@ impl Window {
         ];
         em.upsert_with("view", &part("bar"), &bar, |em| {
             let (title, class) = (self.title.as_str(), self.title_class());
-            let (title_id, buttons) = (part("title"), part("buttons"));
+            let title_id = part("title");
             // It isn't below the buttons if there is little space.
             let clip = part("clip");
             byo_write!(em, +view {clip} class="min-w-0 overflow-hidden pointer-events-none" {
                 +text {title_id} content={title} class={class}
             })?;
-            let props = [Prop::val("class", "absolute left-3 top-3 flex-row gap-2")];
-            em.upsert_with("view", &buttons, &props, |em| {
-                for (button, class) in self.buttons() {
-                    let id = part(button);
-                    byo_write!(em, +view {id} class={class} events="pointerdown,click")?;
-                }
-                Ok(())
-            })
+            self.draw_buttons(em)
         })
     }
 

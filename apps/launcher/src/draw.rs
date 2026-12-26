@@ -7,7 +7,7 @@ use byo_kit::page::{Page, Part, cut, flag_if};
 use crate::{Does, Found, Item, Launcher, Object, is, local, text};
 
 /// How much space the dock takes at the bottom of the screen.
-pub const HEIGHT: u32 = 72;
+pub const HEIGHT: u32 = 84;
 
 const ICON: &str = "w-11 h-11 rounded-lg";
 

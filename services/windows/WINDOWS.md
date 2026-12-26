@@ -23,6 +23,8 @@ other object:
 | `icon`                      | An image, for apps that aren't [installed](../apps/APPS.md) |
 | `parent`                    | The window that a dialog is about. It stays above that     |
 | `modal`                     | The parent waits for it, so it gets the focus in its place |
+| `decorations=overlay`       | There is no title bar. [Our buttons](#our-buttons-on-your-content) are on top of the content |
+| `bar-height`                | With that: how high the part with the buttons is. 36 without it |
 | `decorations=none`          | The app draws the frame itself                             |
 | `shape`                     | With `decorations=none`: `rect` if it fills its whole size, or `alpha` if it has the shape of what is drawn. It gets a shadow and an outline like that. Without it, the app draws its own |
 | `x`, `y`                    | Where the content should be. Otherwise the daemon finds a place |
@@ -42,9 +44,43 @@ the same batch. So the frame never has another size than what is in it.
 - `max-width` and `max-height` are how large it can be to fit on the screen. A new window
   that is larger is asked to be smaller.
 - `x` and `y` are where its content is on the screen.
-- `radius` is that of the corners at the bottom, which the app has to round.
+- `radius` is that of the corners at the bottom, which the app has to round, or of all of them with
+  `decorations=overlay`. `rounded-b-concentric` or `rounded-concentric` does that by itself.
 - `mode` is `floating`, `maximized`, `fullscreen`, `left` or `right`.
 - `active`, `resizing` and `minimized` are flags.
+
+## Our buttons on your content
+
+Usually, there is a title bar above the content. That is right for apps that know nothing about
+any of this, such as those for X11. With `decorations=overlay`, the content fills the whole
+window, and our buttons are on top of it, so that they can be in the toolbar of the app:
+
+```
++app-window files title="Files" width=800 height=500 decorations=overlay bar-height=44 {
+  +view body class="w-full h-full flex-col rounded-concentric overflow-clip bg-surface" {
+    +view bar class="w-full h-safe-top-or-11 px-safe-top-or-2 shrink-0"
+    +view rest class="w-full flex-1 pb-safe"
+  }
+}
+```
+
+- How much they cover is the [safe area](../../system/compositor/SAFE_AREAS.md) of what is in the
+  window. For apps that draw by themselves, it is in `!configure`, as `safe-area` and `safe-corners`.
+  It changes with the mode, the settings and when someone starts to use touch, so don't count on
+  any numbers.
+- What the app does nothing with at the height of the buttons is for the window: it can be dragged
+  there, and a double click makes it larger. Buttons of the app work as always.
+- `title` is still there for docks and so on.
+
+The buttons are three dots, until the pointer is there, or a finger touches them. Then they
+become ×, ▽ and ○ on a tray. The triangle points to the dock.
+
+For fingers, there is a bar at the bottom as well. It moves the window. Tapping it opens the same
+buttons, and those for the halves of the screen. If the window fills the screen, swiping up
+minimizes it. Usually it is only there once someone has used touch.
+
+`byo-settings write windows buttons right` puts the buttons on the other side, and `handle` is `auto`,
+`always` or `never`, for the bar.
 
 ## Other events
 
@@ -68,8 +104,10 @@ takes at the edges of the screen. Maximized windows stay out of it. Those that a
 `fullscreen` cover the panels, which should have an `order` from 500000 to 599999.
 
 ```
-+reserve dock bottom=64
++reserve dock bottom=64 dock
 ```
+
+The flag `dock` is for the one that minimized windows go to.
 
 What has to be in front of everything, such as the candidates of an input method, should have
 an `order` of more than 1000000.

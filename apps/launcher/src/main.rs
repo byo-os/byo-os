@@ -153,7 +153,7 @@ impl Launcher {
             em.upsert(
                 "reserve",
                 "space",
-                &[val("bottom", draw::HEIGHT.to_string())],
+                &[val("bottom", draw::HEIGHT.to_string()), flag("dock")],
             )?;
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });

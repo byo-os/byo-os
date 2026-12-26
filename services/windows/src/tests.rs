@@ -369,3 +369,112 @@ fn others_know_about_windows() {
     assert!(!t.send("!ack configure 0").contains("window-info"));
     has(&t.send("-app-window app:b"), "-window-info app_-b-info");
 }
+
+/// Our buttons are on top of what the app draws, which knows where they are.
+#[test]
+fn controls_over_the_content() {
+    let mut t = Test::new();
+    t.send("+reserve launcher:space bottom=80 dock");
+    let overlay = "width=400 height=300 x=100 y=100 decorations=overlay bar-height=44";
+    let out = t.open("a", overlay);
+    has(&out, "safe-area=\"44 0 0 0\" safe-corners=\"104 0 0 0\"");
+    assert!(!out.contains("app_-a-bar"), "{out}");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+
+    // They grow while the pointer is there.
+    let out = t.send("!pointerenter 0 app_-a-buttons seat=c:s");
+    has(&out, "bg-black ");
+    has(&out, "border-[#00e600] ");
+    let out = t.send("!pointerleave 0 app_-a-buttons seat=c:s");
+    has(&out, "border-[#00e600]/0");
+    has(
+        &t.pointer("click", "app_-a-close", 480, 120),
+        "!close 0 app:a",
+    );
+
+    // What the app does nothing with moves the window, but not until the pointer moves.
+    let out = t.pointer("pointerdown", "app_-a-content", 150, 110);
+    has(&out, "handled=true");
+    assert!(!out.contains(".capture"), "{out}");
+    let moved = "!pointermove 0 app_-a-root client-x=160 client-y=130 buttons=1 seat=c:s";
+    let out = t.send(moved);
+    has(&out, ".capture app_-a-root");
+    has(&out, "left=110 top=120");
+    t.pointer("pointerup", "app_-a-root", 160, 130);
+    assert_eq!(t.at("a"), (110.0, 120.0));
+    // Further down, it is for the app.
+    has(
+        &t.pointer("pointerdown", "app_-a-content", 150, 200),
+        "handled=false",
+    );
+    // Those that were released elsewhere don't go on.
+    t.pointer("pointerdown", "app_-a-content", 150, 130);
+    t.send("!pointermove 0 app_-a-root client-x=300 client-y=130 seat=c:s");
+    assert_eq!(t.at("a"), (110.0, 120.0));
+
+    // Two clicks make it larger, but not those on a button of the app.
+    let dblclick = |t: &mut Test| t.pointer("dblclick", "app_-a-content", 150, 130);
+    dblclick(&mut t);
+    assert_eq!(t.window("a").mode, Mode::Floating);
+    t.pointer("click", "app_-a-content", 150, 130);
+    has(&dblclick(&mut t), "mode=maximized safe-area=");
+    let out = t.send(".fullscreen app:a");
+    has(&out, "safe-area=\"0 0 0 0\" safe-corners=\"0 0 0 0\"");
+}
+
+#[test]
+fn fingers_get_a_bar() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=100 y=100 decorations=overlay");
+    let touch = |t: &mut Test, kind: &str, part: &str, y: i32| {
+        t.send(&format!(
+            "!{kind} 0 app_-a-{part} client-x=300 client-y={y} button=0 buttons=1 seat=c:s
+                pointer-type=touch target=windows:app_-a-{part}"
+        ))
+    };
+    // The first one shows what the buttons are.
+    let out = touch(&mut t, "pointerdown", "root", 120);
+    has(&out, "safe-area=\"36 0 20 0\"");
+    touch(&mut t, "pointerdown", "close", 120);
+    assert!(!touch(&mut t, "click", "close", 120).contains("!close"));
+    touch(&mut t, "pointerleave", "buttons", 120);
+    assert!(t.window("a").usage.is_open);
+    touch(&mut t, "pointerdown", "close", 120);
+    has(&touch(&mut t, "click", "close", 120), "!close 0 app:a");
+
+    // The bar opens, and closes when something else is pressed.
+    touch(&mut t, "pointerdown", "handle", 390);
+    touch(&mut t, "pointerup", "root", 390);
+    has(&touch(&mut t, "click", "handle", 390), "app_-a-menuleft ");
+    t.send("!pointerdown 0 app_-a-root target=windows:app_-a-menuleft button=0 seat=c:s");
+    assert!(t.window("a").usage.has_menu, "it was in it");
+    let out = t.send("!pointerdown 0 app_-a-root target=app:x button=0 seat=c:s");
+    assert!(!t.window("a").usage.has_menu, "{out}");
+    touch(&mut t, "click", "handle", 390);
+    has(&touch(&mut t, "click", "menuleft", 390), "mode=left");
+
+    // Swiping up puts it away if it fills the screen.
+    touch(&mut t, "pointerdown", "handle", 790);
+    has(&touch(&mut t, "pointermove", "root", 750), "top=-40");
+    touch(&mut t, "pointerup", "root", 750);
+    assert_eq!(t.at("a").1, 0.0);
+    touch(&mut t, "pointerdown", "handle", 790);
+    touch(&mut t, "pointermove", "root", 600);
+    touch(&mut t, "pointerup", "root", 600);
+    assert!(t.window("a").minimized && t.at("a").1 == 0.0);
+
+    // One can want it always, never, or the buttons on the other side.
+    let out = t.send("!change 0 windows:handle value=never");
+    has(&out, "safe-area=\"36 0 0 0\"");
+    let out = t.send("!change 0 windows:buttons value=right");
+    has(&out, "safe-corners=\"0 96 0 0\"");
+}
+
+/// What is minimized goes to the dock.
+#[test]
+fn the_triangle_points_to_the_dock() {
+    let mut t = Test::new();
+    has(&t.open("a", "width=400 height=300"), "rotate=0deg");
+    let out = t.send("+reserve panel:bar top=32 +reserve launcher:space left=80 dock");
+    has(&out, "rotate=90deg");
+}

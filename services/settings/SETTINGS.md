@@ -83,7 +83,8 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 Booleans are flags, which aren't there if they are `false`.
 
 The logo at the start of the menu bar has the color of text. `byo-settings write panel logo color`
-gives it its own colors.
+gives it its own colors. `windows` has the
+[buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
 ## Keys as on a Mac, or not
 

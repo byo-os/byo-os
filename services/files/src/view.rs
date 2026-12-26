@@ -497,7 +497,8 @@ impl View {
 
     fn draw_bar(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
-        let class = "flex-row items-center gap-1 px-2 h-11 shrink-0 border-b border-line-faint";
+        // In a window without a title bar, the buttons are next to it.
+        let class = "flex-row items-center gap-1 px-safe-top-or-2 h-safe-top-or-11 shrink-0 border-b border-line-faint";
         page.view(&id("bar"), class, |page| {
             let can = [
                 ("back", "‹", !self.past.is_empty()),

@@ -461,7 +461,7 @@ impl Lists {
             }
         }
         let content = [
-            Prop::val("class", "relative w-full"),
+            Prop::val("class", "relative w-full mb-safe"),
             px("height", list.height()),
         ];
         Emitter::new(&mut *out).frame(|em| {

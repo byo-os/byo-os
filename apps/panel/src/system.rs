@@ -108,7 +108,7 @@ pub struct System {
 
 /// Escape goes back, Enter does it.
 const BODY: &str = "events=keydown focusable autofocus
-    class=\"w-full h-full flex flex-col p-5 gap-2 bg-surface rounded-b-xl\"";
+    class=\"w-full h-full flex flex-col p-5 gap-2 bg-surface rounded-b-concentric\"";
 
 impl<W: std::io::Write> Panel<W> {
     pub(crate) fn choose_system(&mut self, name: &str, seat: Option<&str>) {

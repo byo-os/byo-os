@@ -3,6 +3,7 @@
 //! Claims `app-window`: a window that people can move, resize and close. The app draws what
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
+mod controls;
 mod window;
 
 use std::collections::HashMap;
@@ -16,7 +17,8 @@ use byo::scanner::{Handler, Scanner};
 use byo::{ByteStr, byo_write};
 use byo_kit::keys::KeyStyle;
 
-use window::{Area, BAR, Edges, Mode, Point, Size, Window};
+use controls::{Look, MENU, Side, Use};
+use window::{Area, BAR, Decorations, Edges, Mode, Point, Size, Window};
 
 /// What other clients can ask for.
 const MESSAGES: [&str; 10] = [
@@ -37,6 +39,12 @@ const SNAP: f64 = 6.0;
 
 /// New windows are this far from each other.
 const CASCADE: f64 = 32.0;
+
+/// How far a pointer moves before it isn't a click any more
+const CLICK: f64 = 4.0;
+
+/// How far up a finger has to move to put a window that fills the screen away
+const SWIPE: f64 = 80.0;
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
     props.iter().find_map(|p| match p {
@@ -67,10 +75,22 @@ struct Drag {
     at: Point,
     size: Size,
     pointer: Point,
+    /// It may still be a click on something.
+    is_pending: bool,
+    /// It was grabbed at the bar at the bottom.
+    by_handle: bool,
 }
 
 /// What is added to the order of windows that hide panels, which have up to 500000.
 const ABOVE_PANELS: i64 = 600_000;
+
+/// Where on the screen the pointer is
+fn point(props: &[Prop]) -> Point {
+    Point {
+        x: number(props, "client-x").unwrap_or(0.0),
+        y: number(props, "client-y").unwrap_or(0.0),
+    }
+}
 
 struct Daemon {
     out: Box<dyn Write>,
@@ -91,6 +111,13 @@ struct Daemon {
     /// What others know about windows.
     told: HashMap<String, Vec<Prop>>,
     keys: KeyStyle,
+    look: Look,
+    /// When there is a bar at the bottom of windows: `auto`, `always` or `never`
+    handle: String,
+    /// Someone has used a finger.
+    has_touch: bool,
+    /// Which panel is the dock
+    dock: Option<String>,
     /// Of `byo-apps`, and how often it was asked to end one
     opener: Option<String>,
     quits: u64,
@@ -132,6 +159,10 @@ impl Daemon {
             placed: 0,
             told: HashMap::new(),
             keys: KeyStyle::default(),
+            look: Look::default(),
+            handle: "auto".into(),
+            has_touch: false,
+            dock: None,
             opener: None,
             quits: 0,
         }
@@ -164,7 +195,11 @@ impl Daemon {
             Command::Upsert { kind, id, props } if kind == "reserve" => {
                 let sides = ["left", "top", "right", "bottom"];
                 let sides = sides.map(|s| number(&props, s).unwrap_or(0.0).max(0.0));
+                if flag(&props, "dock") {
+                    self.dock = Some(id.to_string());
+                }
                 self.reserved.insert(id.to_string(), sides);
+                self.update_look()?;
                 self.resize_screen(self.screen)
             }
             Command::Patch { kind, id, props } if kind == "reserve" => {
@@ -172,6 +207,7 @@ impl Daemon {
                 for (side, name) in sides.iter_mut().zip(["left", "top", "right", "bottom"]) {
                     *side = number(&props, name).unwrap_or(*side).max(0.0);
                 }
+                self.update_look()?;
                 self.resize_screen(self.screen)
             }
             Command::Destroy { kind, id } if kind == "reserve" => {
@@ -198,7 +234,14 @@ impl Daemon {
                 id,
                 props,
             } => {
-                let handled = self.event(&kind, &id, &props)?;
+                let setting = id.rsplit(':').next().unwrap_or_default();
+                let handled = match (kind.as_str(), prop(&props, "value")) {
+                    ("change", Some(value)) => {
+                        self.set(setting, value)?;
+                        true
+                    }
+                    _ => self.event(&kind, &id, &props)?,
+                };
                 let handled = if handled { "true" } else { "false" };
                 let kind = kind.as_str();
                 Emitter::new(&mut self.out)
@@ -249,10 +292,10 @@ impl Daemon {
         let seat = prop(props, "seat").unwrap_or_default();
         let mode = self.windows[id].mode;
         match kind {
-            "move" => self.grab(id, seat, None),
+            "move" => self.grab(id, seat, None, None),
             "resize" => {
                 let edges = Edges::parse(prop(props, "edges").unwrap_or("bottom-right"));
-                self.grab(id, seat, Some(edges))
+                self.grab(id, seat, Some(edges), None)
             }
             "maximize" => self.set_mode(id, Mode::Maximized),
             "unmaximize" if mode != Mode::Fullscreen => self.set_mode(id, Mode::Floating),
@@ -298,6 +341,9 @@ impl Daemon {
         value("y", window.content().y);
         value("radius", window.radius());
         props.push(Prop::val("mode", window.mode.name()));
+        if window.decorations == Decorations::Overlay {
+            props.extend(window.covered().props());
+        }
         let flags = [
             ("active", window.active),
             ("minimized", window.minimized),
@@ -324,11 +370,12 @@ impl Daemon {
     fn expand(&mut self, seq: u64, id: &str, props: &[Prop]) -> io::Result<()> {
         let is_new = !self.windows.contains_key(id);
         if is_new {
-            let window = match self.saved.remove(id) {
+            let mut window = match self.saved.remove(id) {
                 Some(saved) => Window::restored(id, &saved),
                 None => Window::new(id),
             };
             self.prefixes.insert(window.prefix.clone(), id.to_owned());
+            window.look = self.look;
             self.windows.insert(id.to_owned(), window);
             self.stack.push(id.to_owned());
         }
@@ -668,7 +715,15 @@ impl Daemon {
     }
 
     /// Let a window follow the pointer of a seat until its button is released.
-    fn grab(&mut self, id: &str, seat: &str, edges: Option<Edges>) -> io::Result<()> {
+    ///
+    /// If this is at `pending`, it may still be a click on something, until the pointer moves.
+    fn grab(
+        &mut self,
+        id: &str,
+        seat: &str,
+        edges: Option<Edges>,
+        pending: Option<Point>,
+    ) -> io::Result<()> {
         if let Some(old) = self.drags.remove(seat).map(|d| d.window) {
             // Such as with another finger.
             self.let_go(&old);
@@ -687,16 +742,21 @@ impl Daemon {
         let drag = Drag {
             window: id.to_owned(),
             edges,
-            from: None,
+            from: pending,
             at: window.at,
             size: window.size,
-            pointer: Point::default(),
+            pointer: pending.unwrap_or_default(),
+            is_pending: pending.is_some(),
+            by_handle: false,
         };
         self.drags.insert(seat.to_owned(), drag);
         let root = format!("{}-root", window.prefix);
         Emitter::new(&mut self.out).frame(|em| {
             window.write_position(em)?;
-            em.message("capture", &root, &[] as &[Prop])
+            match pending {
+                Some(_) => Ok(()),
+                None => em.message("capture", &root, &[] as &[Prop]),
+            }
         })
     }
 
@@ -712,6 +772,19 @@ impl Daemon {
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
         };
+        if drag.is_pending {
+            if dx.abs().max(dy.abs()) < CLICK {
+                return Ok(());
+            }
+            drag.is_pending = false;
+            let root = format!("{}-root", window.prefix);
+            Emitter::new(&mut self.out).frame(|em| em.message("capture", &root, &[] as &[Prop]))?;
+        }
+        if drag.by_handle && window.mode != Mode::Floating {
+            // Like an app on a phone, it goes up with the finger.
+            window.at.y = drag.at.y + dy.min(0.0).round();
+            return self.write_position(&id);
+        }
         if let Some(edges) = drag.edges {
             if window.mode != Mode::Floating {
                 // It has got another one meanwhile.
@@ -777,9 +850,20 @@ impl Daemon {
         let Some(window) = self.windows.get_mut(&id) else {
             return Ok(());
         };
+        if drag.is_pending {
+            return self.write_position(&id);
+        }
+        if drag.by_handle && window.mode != Mode::Floating {
+            window.at = drag.at;
+            let up = drag.from.map_or(0.0, |from| from.y - drag.pointer.y);
+            return match up >= SWIPE {
+                true => self.minimize(&id, seat),
+                false => self.write_position(&id),
+            };
+        }
         let was_resizing = drag.edges.is_some();
         let has_moved = drag.from.is_some_and(|from| from != drag.pointer);
-        let snaps = !was_resizing && window.resizable && !window.undecorated && has_moved;
+        let snaps = !was_resizing && window.resizable && !window.is_undecorated() && has_moved;
         if snaps {
             let Point { x, y } = drag.pointer;
             let mode = if y <= free.at.y + SNAP {
@@ -801,6 +885,163 @@ impl Daemon {
         self.configure(&id, None)
     }
 
+    /// Someone has changed a setting.
+    fn set(&mut self, name: &str, value: &str) -> io::Result<()> {
+        match name {
+            "buttons" => self.look.is_right = value == "right",
+            "handle" => value.clone_into(&mut self.handle),
+            _ => {}
+        }
+        self.update_look()
+    }
+
+    /// Draw the controls again if they look different now.
+    fn update_look(&mut self) -> io::Result<()> {
+        let dock = self.dock.as_ref().and_then(|d| self.reserved.get(d));
+        let look = Look {
+            has_handle: match self.handle.as_str() {
+                "always" => true,
+                "never" => false,
+                _ => self.has_touch,
+            },
+            dock: dock.map(|sides| Side::of(*sides)).unwrap_or_default(),
+            ..self.look
+        };
+        if look == self.look && self.windows.values().all(|w| w.look == look) {
+            return Ok(());
+        }
+        self.look = look;
+        for id in self.stack.clone() {
+            let window = self.windows.get_mut(&id).expect("it is there");
+            window.look = look;
+            let is_overlay = window.decorations == Decorations::Overlay;
+            self.write_position(&id)?;
+            if is_overlay {
+                self.configure(&id, None)?;
+            }
+        }
+        Ok(())
+    }
+
+    /// Change what someone does with the controls of a window, and draw them.
+    fn use_controls(&mut self, id: &str, change: impl FnOnce(&mut Use)) -> io::Result<()> {
+        let Some(window) = self.windows.get_mut(id) else {
+            return Ok(());
+        };
+        let old = window.usage;
+        change(&mut window.usage);
+        match window.usage == old {
+            true => Ok(()),
+            false => Emitter::new(&mut self.out).frame(|em| window.draw_controls(em)),
+        }
+    }
+
+    /// Someone has pressed one of the buttons.
+    fn press(&mut self, id: &str, button: &str, seat: &str) -> io::Result<()> {
+        let mode = self.windows.get(id).map(|w| w.mode).unwrap_or_default();
+        let half = |half| if mode == half { Mode::Floating } else { half };
+        match button {
+            "close" => self.emit("close", id, &[]),
+            "minimize" => self.minimize(id, seat),
+            "maximize" => self.toggle_maximized(id),
+            "left" => self.set_mode(id, half(Mode::Left)),
+            "right" => self.set_mode(id, half(Mode::Right)),
+            _ => Ok(()),
+        }
+    }
+
+    /// Events of the buttons and of the bar at the bottom. `None` if it is for something else.
+    fn control_event(
+        &mut self,
+        kind: &EventKind,
+        id: &str,
+        part: &str,
+        props: &[Prop],
+    ) -> io::Result<Option<bool>> {
+        let seat = prop(props, "seat").unwrap_or_default();
+        let is_touch = prop(props, "pointer-type") == Some("touch");
+        let in_menu = MENU.iter().find(|(name, _)| *name == part);
+        let buttons = ["close", "minimize", "maximize"];
+        let button = buttons.into_iter().find(|b| *b == part);
+        let action = button.or(in_menu.map(|(_, action)| *action));
+        match (kind, part) {
+            (EventKind::PointerEnter, "buttons") => self.use_controls(id, |u| u.is_open = true)?,
+            (EventKind::PointerLeave, "buttons") => self.use_controls(id, |u| {
+                if !u.by_touch {
+                    (u.is_open, u.at) = (false, None);
+                }
+            })?,
+            (EventKind::PointerEnter, _) if action.is_some() => {
+                self.use_controls(id, |u| u.at = action)?;
+            }
+            (EventKind::PointerLeave, _) if action.is_some() => self.use_controls(id, |u| {
+                if u.at == action {
+                    u.at = None;
+                }
+            })?,
+            (EventKind::PointerDown, _) if action.is_some() => {
+                // The first touch only shows what there is.
+                self.use_controls(id, |u| {
+                    u.skips_click = is_touch && button.is_some() && !u.by_touch;
+                    if u.skips_click {
+                        (u.is_open, u.by_touch) = (true, true);
+                    }
+                })?;
+            }
+            (EventKind::Click, _) if let Some(action) = action => {
+                let Some(window) = self.windows.get_mut(id) else {
+                    return Ok(Some(false));
+                };
+                if std::mem::take(&mut window.usage.skips_click) {
+                    return Ok(Some(true));
+                }
+                self.use_controls(id, |u| *u = Use::default())?;
+                self.press(id, action, seat)?;
+            }
+            (EventKind::PointerDown, "handle") => {
+                if prop(props, "button") != Some("0") {
+                    return Ok(Some(false));
+                }
+                if self.windows.get(id).is_some_and(|w| w.usage.has_menu) {
+                    return Ok(Some(true));
+                }
+                self.emit_activate(id, seat)?;
+                self.grab(id, seat, None, Some(point(props)))?;
+                if let Some(drag) = self.drags.get_mut(seat) {
+                    drag.by_handle = true;
+                }
+            }
+            (EventKind::Click, "handle") => self.use_controls(id, |u| u.has_menu = true)?,
+            _ => return Ok(None),
+        }
+        Ok(Some(true))
+    }
+
+    /// Close what someone has opened with a finger or at the bottom, unless this is in it.
+    fn close_controls(&mut self, target: &str) -> io::Result<()> {
+        let target = target.split_once(':').map_or(target, |(_, id)| id);
+        let part = self.split(target);
+        let is_in = part.is_some_and(|(_, p)| {
+            p == "buttons"
+                || p == "handle"
+                || p == "pill"
+                || p == "menu"
+                || ["menu", "close", "minimize", "maximize"]
+                    .iter()
+                    .any(|b| p.starts_with(b))
+        });
+        let within = part.filter(|_| is_in).map(|(prefix, _)| prefix.to_owned());
+        let opened: Vec<_> = (self.windows.iter())
+            .filter(|(_, w)| w.usage.has_menu || w.usage.by_touch)
+            .filter(|(_, w)| Some(&w.prefix) != within.as_ref())
+            .map(|(id, _)| id.clone())
+            .collect();
+        for id in opened {
+            self.use_controls(&id, |u| *u = Use::default())?;
+        }
+        Ok(())
+    }
+
     /// Returns whether it was handled.
     fn event(&mut self, kind: &EventKind, part: &str, props: &[Prop]) -> io::Result<bool> {
         let part = part.split_once(':').map_or(part, |(_, id)| id);
@@ -820,8 +1061,18 @@ impl Daemon {
         let part = part.to_owned();
         let seat = prop(props, "seat").unwrap_or_default();
         let is_primary = prop(props, "button") == Some("0");
+        if *kind == EventKind::PointerDown {
+            if !self.has_touch && prop(props, "pointer-type") == Some("touch") {
+                self.has_touch = true;
+                self.update_look()?;
+            }
+            if part == "root" {
+                self.close_controls(prop(props, "target").unwrap_or_default())?;
+            }
+        }
         // What waits for a dialog doesn't get clicks. Its buttons work, and it can be moved.
-        let waits = !matches!(part.as_str(), "close" | "minimize" | "maximize")
+        let waits = !matches!(part.as_str(), "close" | "minimize" | "maximize" | "handle")
+            && !part.starts_with("menu")
             && !flag(props, "mod-meta")
             && self.waits_for(&id) != id;
         if *kind == EventKind::PointerDown && waits {
@@ -836,11 +1087,41 @@ impl Daemon {
                 return Ok(!is_ours);
             }
         }
+        if let Some(handled) = self.control_event(kind, &id, &part, props)? {
+            return Ok(handled);
+        }
+        // What the app does nothing with next to our buttons is for the window.
+        let is_in_strip = part == "content" && {
+            let window = &self.windows[&id];
+            point(props).y - window.at.y < window.strip()
+        };
         match (kind, part.as_str()) {
+            (EventKind::PointerDown, "content") if is_primary && is_in_strip => {
+                if let Some(window) = self.windows.get_mut(&id) {
+                    window.usage.was_clicked = false;
+                }
+                self.emit_activate(&id, seat)?;
+                self.grab(&id, seat, None, Some(point(props)))?;
+                Ok(true)
+            }
+            (EventKind::Click, "content") if is_in_strip => {
+                if let Some(window) = self.windows.get_mut(&id) {
+                    window.usage.was_clicked = true;
+                }
+                Ok(true)
+            }
+            // Two clicks on a button of the app aren't about the window.
+            (EventKind::DblClick, "content")
+                if is_in_strip && self.windows[&id].usage.was_clicked =>
+            {
+                self.toggle_maximized(&id)?;
+                Ok(true)
+            }
+            (_, "content") => Ok(false),
             (EventKind::PointerDown, "root") if is_primary && flag(props, "mod-meta") => {
                 // Any part of it will do.
                 self.raise(&id)?;
-                self.grab(&id, seat, None)?;
+                self.grab(&id, seat, None, None)?;
                 Ok(true)
             }
             (EventKind::PointerDown, "root") => {
@@ -851,28 +1132,25 @@ impl Daemon {
             }
             (EventKind::PointerDown, "bar") if is_primary => {
                 self.emit_activate(&id, seat)?;
-                self.grab(&id, seat, None)?;
+                self.grab(&id, seat, None, None)?;
                 Ok(true)
             }
             (EventKind::DblClick, "bar") => {
                 self.toggle_maximized(&id)?;
                 Ok(true)
             }
-            (EventKind::PointerDown, "close" | "minimize" | "maximize") => Ok(true),
-            (EventKind::Click, "close") => self.emit("close", &id, &[]).map(|()| true),
-            (EventKind::Click, "minimize") => self.minimize(&id, seat).map(|()| true),
-            (EventKind::Click, "maximize") => self.toggle_maximized(&id).map(|()| true),
             (EventKind::PointerDown, edges) if is_primary => {
-                self.grab(&id, seat, Some(Edges::parse(edges)))?;
+                self.grab(&id, seat, Some(Edges::parse(edges)), None)?;
                 Ok(true)
             }
             (EventKind::PointerMove, "root") if self.drags.contains_key(seat) => {
-                let point = |name| number(props, name).unwrap_or(0.0);
-                let to = Point {
-                    x: point("client-x"),
-                    y: point("client-y"),
-                };
-                self.drag(seat, to)?;
+                let is_up = prop(props, "buttons").is_none();
+                if is_up && self.drags[seat].is_pending {
+                    // Whoever got to know that the button was released hasn't told us.
+                    self.drop(seat)?;
+                } else {
+                    self.drag(seat, point(props))?;
+                }
                 Ok(true)
             }
             (EventKind::PointerUp | EventKind::LostPointerCapture, "root") => {
@@ -1045,6 +1323,10 @@ fn main() {
             em.observe("reserve")?;
             em.observe("key-bindings")?;
             em.observe("opener")?;
+            byo_write!(em,
+                +setting buttons domain=windows key=buttons default=left
+                +setting handle domain=windows key=handle default=auto
+            )?;
             // Only there to know how large the screen is.
             byo_write!(em,
                 +view screen class="absolute left-0 top-0 w-full h-full pointer-events-none"

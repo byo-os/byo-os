@@ -1,0 +1,431 @@
+//! The buttons of a window, and the bar at the bottom for fingers.
+//!
+//! The buttons are three dots, until someone points at them. Then they grow into a cross, a
+//! triangle and a circle on a tray: bad, elsewhere and good, in the colors of our logo. The
+//! triangle points to where a window goes, which is the dock. The bar at the bottom turns into
+//! the same tray, with places for the window.
+
+use std::io::{self, Write};
+
+use byo::emitter::Emitter;
+use byo::protocol::Prop;
+
+use crate::window::{Decorations, Mode, Window};
+
+/// One of the buttons in the tray
+const CELL: f64 = 28.0;
+/// How high the tray is
+const TRAY: f64 = 24.0;
+/// How far the dots are from each other
+const DOTS: f64 = 15.0;
+/// How much of the window the bar at the bottom covers
+const HANDLE: f64 = 20.0;
+/// Windows that are narrower don't have it.
+const HANDLE_FITS: f64 = 260.0;
+
+const PINK: &str = "[#ff3366]";
+const YELLOW: &str = "[#ffcc00]";
+const GREEN: &str = "[#00e600]";
+
+/// Where the dock is, so where the triangle points
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Side {
+    Left,
+    Top,
+    Right,
+    #[default]
+    Bottom,
+}
+
+impl Side {
+    /// The one that something takes the most space at: left, top, right or bottom
+    pub fn of(reserved: [f64; 4]) -> Self {
+        let sides = [Self::Left, Self::Top, Self::Right, Self::Bottom];
+        let mut found = Self::Bottom;
+        let mut most = 0.0;
+        for (side, space) in sides.into_iter().zip(reserved) {
+            if space > most {
+                (found, most) = (side, space);
+            }
+        }
+        found
+    }
+
+    /// How far to turn what points down, in degrees
+    fn angle(self) -> i32 {
+        match self {
+            Self::Bottom => 0,
+            Self::Left => 90,
+            Self::Top => 180,
+            Self::Right => -90,
+        }
+    }
+}
+
+/// What is the same for the controls of all windows
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Look {
+    /// The buttons at the top are on the right.
+    pub is_right: bool,
+    /// There is a bar at the bottom.
+    pub has_handle: bool,
+    pub dock: Side,
+}
+
+/// What someone does with the controls of a window
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub struct Use {
+    /// The buttons are shown instead of the dots.
+    pub is_open: bool,
+    /// They were opened with a finger, which doesn't point at anything once it is gone.
+    pub by_touch: bool,
+    /// The one that the pointer is at
+    pub at: Option<&'static str>,
+    /// The finger that opened them doesn't press anything.
+    pub skips_click: bool,
+    /// The bar at the bottom has turned into buttons.
+    pub has_menu: bool,
+    /// Someone has clicked where the content does nothing with it.
+    pub was_clicked: bool,
+}
+
+/// The names of the buttons in the menu, which are others than those at the top
+pub const MENU: [(&str, &str); 5] = [
+    ("menuclose", "close"),
+    ("menuminimize", "minimize"),
+    ("menumaximize", "maximize"),
+    ("menuleft", "left"),
+    ("menuright", "right"),
+];
+
+/// How much of the edges and corners is covered
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+pub struct Covered {
+    pub top: f64,
+    pub bottom: f64,
+    /// How wide it is in the corners at the top
+    pub left: f64,
+    pub right: f64,
+}
+
+impl Covered {
+    pub fn props(&self) -> [Prop; 2] {
+        let Self {
+            top,
+            bottom,
+            left,
+            right,
+        } = self;
+        [
+            Prop::val("safe-area", format!("{top} 0 {bottom} 0")),
+            Prop::val("safe-corners", format!("{left} {right} 0 0")),
+        ]
+    }
+}
+
+fn class(id: &str, class: &str) -> (String, Vec<Prop>) {
+    (id.to_owned(), vec![Prop::val("class", class)])
+}
+
+impl Window {
+    /// The buttons at the top, from left to right
+    fn shown_buttons(&self) -> Vec<&'static str> {
+        // As far from the edge as they are dangerous
+        let mut buttons = vec!["minimize", "maximize", "close"];
+        if !self.resizable {
+            buttons.retain(|b| *b != "maximize");
+        }
+        if !self.look.is_right {
+            buttons = vec!["close", "minimize"];
+            buttons.extend(self.resizable.then_some("maximize"));
+        }
+        buttons
+    }
+
+    /// The height of the part at the top with the buttons, if the app draws below them
+    pub fn strip(&self) -> f64 {
+        match self.decorations == Decorations::Overlay && self.mode != Mode::Fullscreen {
+            true => self.bar_height,
+            false => 0.0,
+        }
+    }
+
+    pub fn has_handle(&self) -> bool {
+        self.look.has_handle
+            && self.decorations == Decorations::Overlay
+            && self.size.w >= HANDLE_FITS
+    }
+
+    /// How far the buttons are from the edges
+    fn inset(&self) -> f64 {
+        let height = self.bar().max(self.strip());
+        ((height - TRAY) / 2.0).floor().max(0.0)
+    }
+
+    /// How wide the corner with the buttons is
+    pub fn corner(&self) -> f64 {
+        self.shown_buttons().len() as f64 * CELL + 2.0 * self.inset()
+    }
+
+    pub fn covered(&self) -> Covered {
+        let top = self.strip();
+        let corner = if top > 0.0 { self.corner() } else { 0.0 };
+        let is_left = !self.look.is_right;
+        Covered {
+            top,
+            bottom: if self.has_handle() { HANDLE } else { 0.0 },
+            left: if is_left { corner } else { 0.0 },
+            right: if is_left { 0.0 } else { corner },
+        }
+    }
+
+    /// Draw the buttons and the bar as they are now.
+    pub fn draw_controls<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let around = match self.decorations {
+            Decorations::Bar if self.bar() > 0.0 => part("bar"),
+            Decorations::Overlay => part("root"),
+            _ => return Ok(()),
+        };
+        em.patch_with("view", &around, &[] as &[Prop], |em| {
+            self.draw_buttons(em)?;
+            match self.decorations {
+                Decorations::Overlay => self.draw_handle(em),
+                _ => Ok(()),
+            }
+        })
+    }
+
+    pub fn draw_buttons<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let buttons = self.shown_buttons();
+        let width = buttons.len() as f64 * CELL;
+        let inset = self.inset();
+        let side = if self.look.is_right { "right" } else { "left" };
+        let is_open = self.usage.is_open;
+        let hidden = match self.bar().max(self.strip()) > 0.0 {
+            true => "",
+            false => "hidden",
+        };
+        let props = [
+            Prop::val("class", format!("absolute flex-row {hidden}")),
+            Prop::val("events", "pointerenter,pointerleave"),
+            Prop::val("top", inset.to_string()),
+            Prop::val(side, inset.to_string()),
+            Prop::val("width", width.to_string()),
+            Prop::val("height", TRAY.to_string()),
+        ];
+        em.upsert_with("view", &part("buttons"), &props, |em| {
+            // It slides out from behind the dots.
+            let (color, open_width) = match is_open {
+                true => ("bg-black", width),
+                false => ("bg-black/0", (buttons.len() as f64 - 1.0) * DOTS + CELL),
+            };
+            let tray = [
+                Prop::val(
+                    "class",
+                    format!("absolute top-0 h-full rounded-full {color} transition-all duration-200 ease-out pointer-events-none"),
+                ),
+                Prop::val(side, "0"),
+                Prop::val("width", open_width.to_string()),
+            ];
+            em.upsert("view", &part("tray"), &tray)?;
+            for (i, button) in buttons.iter().enumerate() {
+                // The dots are close to each other, and as far at the side as they get.
+                let steps = match self.look.is_right {
+                    true => (buttons.len() - 1 - i) as f64,
+                    false => -(i as f64),
+                };
+                let shift = if is_open { 0.0 } else { steps * (CELL - DOTS) };
+                self.draw_button(em, button, button, shift)?;
+            }
+            Ok(())
+        })
+    }
+
+    /// A dot that becomes a shape
+    fn draw_button<W: Write>(
+        &self,
+        em: &mut Emitter<W>,
+        name: &str,
+        action: &str,
+        shift: f64,
+    ) -> io::Result<()> {
+        let part = |rest: &str| format!("{}-{name}{rest}", self.prefix);
+        let is_menu = name != action;
+        let is_open = self.usage.is_open || is_menu;
+        let is_at = self.usage.at == Some(action) && is_open;
+        // The one that the pointer is at is black on its color, instead of the other way around.
+        let color = match action {
+            "close" => PINK,
+            "minimize" => YELLOW,
+            "maximize" => GREEN,
+            _ => "white",
+        };
+        let back = match is_at {
+            true => format!("bg-{color}"),
+            false => format!("bg-{color}/0"),
+        };
+        let front = match (is_open, is_at) {
+            (false, _) => format!("{color}/0"),
+            (_, true) => "black".to_owned(),
+            _ => color.to_owned(),
+        };
+        let cell = [
+            Prop::val(
+                "class",
+                format!(
+                    "w-7 h-full items-center justify-center rounded-full {back} transition-colors duration-150"
+                ),
+            ),
+            Prop::val("events", "pointerdown,click,pointerenter,pointerleave"),
+        ];
+        let moves = "transition-all duration-200 ease-out pointer-events-none";
+        em.upsert_with("view", &part(""), &cell, |em| {
+            if !is_menu {
+                let color = match self.active {
+                    _ if is_open => "scale-0 bg-fg-muted/0",
+                    true => "bg-fg-muted",
+                    false => "bg-control-hover",
+                };
+                let dot = [
+                    Prop::val(
+                        "class",
+                        format!("absolute left-[10px] top-2 w-2 h-2 rounded-full {color} {moves}"),
+                    ),
+                    Prop::val("translate-x", shift.to_string()),
+                ];
+                em.upsert("view", &part("dot"), &dot)?;
+            }
+            let turned = match action {
+                "minimize" => self.look.dock.angle(),
+                _ => 0,
+            };
+            let size = if is_open { "scale-100" } else { "scale-50" };
+            let shape = [
+                Prop::val("class", format!("relative w-3 h-3 shrink-0 {size} {moves}")),
+                Prop::val("translate-x", shift.to_string()),
+                Prop::val("rotate", format!("{turned}deg")),
+            ];
+            em.upsert_with("view", &part("shape"), &shape, |em| {
+                for (id, props) in lines(action, &front) {
+                    em.upsert("view", &part(&id), &props)?;
+                }
+                Ok(())
+            })
+        })
+    }
+
+    pub fn draw_handle<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        let is_shown = self.has_handle();
+        let is_open = self.usage.has_menu && is_shown;
+        let hidden = if is_shown { "" } else { "hidden" };
+        let around = [Prop::val(
+            "class",
+            format!(
+                "absolute left-0 bottom-0 w-full h-14 flex-row justify-center items-end pointer-events-none {hidden}"
+            ),
+        )];
+        em.upsert_with("view", &part("bottom"), &around, |em| {
+            // Fingers need more than what one sees.
+            let (class, events) = match is_open {
+                true => ("w-52 h-full pb-2", "pointerdown"),
+                false => ("w-44 h-6 pb-[7px]", "pointerdown,click"),
+            };
+            let handle = [
+                Prop::val(
+                    "class",
+                    format!("flex-row items-end justify-center pointer-events-auto {class}"),
+                ),
+                Prop::val("events", events),
+            ];
+            em.upsert_with("view", &part("handle"), &handle, |em| {
+                let look = match is_open {
+                    true => "w-[204px] h-9 p-1 bg-black",
+                    // It can be seen on anything.
+                    false => "w-32 h-[5px] p-0 bg-fg-muted",
+                };
+                let pill = [
+                    Prop::val("class", format!("flex-row justify-center gap-2 rounded-full overflow-clip transition-all duration-200 ease-out {look}")),
+                    Prop::val("outline", "hairline rgba(0,0,0,0.4)"),
+                ];
+                em.upsert_with("view", &part("pill"), &pill, |em| {
+                    let shown = if is_open { "" } else { "hidden" };
+                    let props = [Prop::val("class", format!("flex-row gap-2 h-7 shrink-0 {shown}"))];
+                    em.upsert_with("view", &part("menu"), &props, |em| {
+                        for (name, action) in MENU {
+                            let can = self.resizable || matches!(action, "close" | "minimize");
+                            if can {
+                                self.draw_button(em, name, action, 0.0)?;
+                            }
+                        }
+                        Ok(())
+                    })
+                })
+            })
+        })
+    }
+}
+
+/// The parts of a shape that is 12 by 12 pixels
+fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
+    let fades = "transition-colors duration-150";
+    // Of a line that is `length` long, turned around its middle at `x` and `y`
+    let line = |id: &str, length: f64, (x, y): (f64, f64), turn: i32, color: &str| {
+        let thick = 2.25;
+        let (id, mut props) = class(id, &format!("absolute rounded-full bg-{color} {fades}"));
+        for (name, value) in [
+            ("left", 6.0 + x - length / 2.0),
+            ("top", 6.0 + y - thick / 2.0),
+            ("width", length),
+            ("height", thick),
+        ] {
+            props.push(Prop::val(name, format!("{value:.2}")));
+        }
+        props.push(Prop::val("rotate", format!("{turn}deg")));
+        (id, props)
+    };
+    match action {
+        "close" => {
+            vec![
+                line("a", 14.0, (0.0, 0.0), 45, color),
+                line("b", 14.0, (0.0, 0.0), -45, color),
+            ]
+        }
+        "minimize" => {
+            // Each side is a third of the height from the center, which is a bit further up.
+            let (far, up) = (3.9, -1.6);
+            let (x, y) = (far * 0.866, far * 0.5);
+            vec![
+                line("a", 15.5, (0.0, up - far), 0, color),
+                line("b", 15.5, (x, up + y), -60, color),
+                line("c", 15.5, (-x, up + y), 60, color),
+            ]
+        }
+        "maximize" => {
+            vec![class(
+                "a",
+                &format!(
+                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-[2.25px] border-{color} {fades}"
+                ),
+            )]
+        }
+        // Half of a screen
+        side => {
+            let at = if side == "left" { "left-0" } else { "right-0" };
+            vec![
+                class(
+                    "a",
+                    &format!(
+                        "absolute left-[-3px] top-0 w-[18px] h-3 rounded-[3px] border-[1.5px] border-{color}"
+                    ),
+                ),
+                class(
+                    "b",
+                    &format!("absolute top-[3px] w-[5px] h-[6px] rounded-[1px] bg-{color} {at}"),
+                ),
+            ]
+        }
+    }
+}
