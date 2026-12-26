@@ -387,10 +387,11 @@ impl Window {
                 _ => 0,
             };
             let (turn, small, spring) = entrance(action);
-            // It goes at once, all together.
+            // The shapes are drawn larger than they are shown, with thicker lines. They go at once,
+            // all together.
             let (turned, scale, moves) = match is_open {
-                true if is_at => (turned, 1.15, "all spring(500,20)"),
-                true => (turned, 1.0, spring),
+                true if is_at => (turned, 0.88, "all spring(500,20)"),
+                true => (turned, 0.76, spring),
                 false => (turned + turn, small, "all 140ms ease-out"),
             };
             let shape = [

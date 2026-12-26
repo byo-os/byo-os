@@ -89,8 +89,8 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     var seen = vec3<f32>(0.0);
     var near = 0.0;
     for (var i = 0; i < 9; i++) {
-        let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 0.75) / 0.75;
-        let far = params.reach * sample * 1.4 / (sample + 0.4);
+        let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 0.95) / 0.95;
+        let far = params.reach * sample * 1.7 / (sample + 0.7);
         let place = (rim + outwards * min(far, params.reach) - params.backdrop.xy) / params.backdrop.zw;
         seen += textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb / 9.0;
         near += clamp(1.0 - far / params.reach, 0.0, 1.0) / 9.0;
@@ -103,7 +103,7 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     let vivid = (high - low) / max(high, 0.05);
     // Fresnel: it mirrors the most where one sees it at a flat angle, and hardly where it faces
     // the viewer. A real film has a much steeper curve, but one couldn't see anything in it.
-    let fresnel = pow(1.0 - min(depth, 1.0), 2.5);
+    let fresnel = pow(1.0 - min(depth, 1.0), 1.7);
     let most = params.mirror * fresnel * (0.2 + 0.8 * vivid) * smoothstep(0.0, 0.3, near);
     // Light adds to what is there. Something bright has no room for more, and would only become
     // white, so there it takes on the color.
