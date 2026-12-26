@@ -475,7 +475,7 @@ fn fingers_get_a_bar() {
 fn the_triangle_points_to_the_dock() {
     let mut t = Test::new();
     has(&t.open("a", "width=400 height=300"), "rotate=0deg");
-    let out = t.send("+reserve panel:bar top=32 +reserve launcher:space left=80 dock");
+    t.send("+reserve panel:bar top=32 +reserve launcher:space left=80 dock");
     let out = t.pointer("pointerenter", "app_-a-buttons", 0, 0);
     has(&out, "rotate=90deg");
 }
