@@ -1,0 +1,18 @@
+[Desktop Entry]
+Type=Application
+Name=Audio recorder
+GenericName=Recorder for speech and sound
+Comment=Record with a microphone, listen to it, and cut it
+Keywords=voice;memo;microphone;record;recording;sound;audio;dictaphone;wav;
+Icon=audio-input-microphone
+X-BYO-Icon=sf:waveform
+Exec=byo-audio-recorder
+Categories=AudioVideo;Audio;Recorder;
+StartupWMClass=org.byo.AudioRecorder
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=record;
+
+[Desktop Action record]
+Name=New recording
+Exec=byo-audio-recorder --record

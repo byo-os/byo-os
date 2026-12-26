@@ -1,0 +1,14 @@
+[package]
+name = "byo-audio-recorder"
+version = "0.1.0"
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+byo.workspace = true
+# Lists microphones and records from them, on all systems
+byo-capture = { path = "../../services/capture" }
+byo-kit.workspace = true
+jiff = "0.2"
+tracing.workspace = true
+tracing-subscriber.workspace = true

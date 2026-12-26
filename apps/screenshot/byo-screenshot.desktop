@@ -1,0 +1,34 @@
+[Desktop Entry]
+Type=Application
+Name=Screenshot
+GenericName=Pictures and videos of the screen
+Comment=Capture the screen, a window or a part of it, or record it
+Keywords=screenshot;screen;capture;record;recorder;recording;video;snapshot;picture;
+Icon=applets-screenshooter
+X-BYO-Icon=sf:camera.viewfinder
+Exec=byo-screenshot
+Categories=Utility;Graphics;
+StartupWMClass=org.byo.Screenshot
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=screen;window;area;record-screen;record-area;
+
+[Desktop Action screen]
+Name=Capture the screen
+Exec=byo-screenshot screen
+
+[Desktop Action window]
+Name=Capture a window
+Exec=byo-screenshot window
+
+[Desktop Action area]
+Name=Capture a part of the screen
+Exec=byo-screenshot area
+
+[Desktop Action record-screen]
+Name=Record the screen
+Exec=byo-screenshot record-screen
+
+[Desktop Action record-area]
+Name=Record a part of the screen
+Exec=byo-screenshot record-area

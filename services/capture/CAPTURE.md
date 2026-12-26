@@ -1,0 +1,108 @@
+# Pictures and videos of the screen
+
+`byo-capture` takes them, as on a Mac:
+
+| Key | |
+|---|---|
+| ⇧⌘3, PrintScreen | All of the screen |
+| ⇧⌘4, Shift+PrintScreen | A part of it, which one draws. The size is next to the pointer |
+| ⇧⌘5 | A bar with all that there is, also for videos |
+| with Control | The picture goes to the clipboard, and there is no file |
+| ⌃⌘⎋ | Stop recording |
+
+While one draws an area:
+
+- The space bar moves all of it while the pointer is pressed. Shift makes it a square, and Alt lets it grow in all
+  directions.
+- Before that, the space bar changes to windows and back. A click takes the one below the pointer, without what is in
+  front of it, with its shadow, and nothing around it.
+- Escape ends it.
+
+With the bar, the area stays: it can be moved, its edges and corners can be dragged, and Enter or the button takes it. The
+options have where to save, a timer, whether the pointer is on it, and what to record besides the pictures.
+
+Afterwards there is a small picture in the corner for a few seconds. A click opens it, it can be dragged to where it is
+needed, and the right button has a menu. The file exists already, so nothing is lost if one ignores it.
+
+## Recording
+
+A red sign is in the menu bar as long as something is recorded, and a click on it stops that. Its menu can also pause it.
+Where a window fills the screen, and there is no menu bar, there is a red dot at the top. Around a part of the screen, there is
+a red line, which isn't on the video. If the screen is locked, nothing is recorded until it is open again.
+
+Videos need the program `ffmpeg`: `brew install ffmpeg` on macOS, or the package of the distribution. The bar says so if it
+isn't there. We use the program and not its libraries, as
+
+- nothing has to be built or linked, and it works the same on Linux and macOS;
+- it has whatever the computer has: VideoToolbox on a Mac, else x264, OpenH264 or MPEG-4, in this order;
+- a video that it can't make doesn't take us down with it.
+
+It gets a Matroska stream of raw pictures, each with the time when it was on the screen (`mkv.rs`), and sound with 48 kHz
+(`mixer.rs`). So there are only pictures when something changes, and nothing gets out of step. The recorder asks for the next
+picture once the encoder has taken the last one, so the screen never waits.
+
+Until it is done, the video is in `$XDG_DATA_HOME/byo-os/capture` (or `~/.local/share/byo-os/capture`) as `.mkv`, which can be read even
+if it ends in the middle. After a crash, the next start makes a video of what there is, on the desktop. In the end, it
+becomes an `.mp4` without being encoded again.
+
+### Sound
+
+| | Microphone | What the computer plays |
+|---|---|---|
+| Linux with PipeWire | `pw-record` | `pw-record` |
+| Linux without it | ALSA | no |
+| macOS | CoreAudio | CoreAudio, from macOS 14.6 |
+
+macOS asks once whether the microphone may be used, and then again for the sound of the computer. It asks for the program that started
+BYO/OS, so if that was in a terminal, it is the terminal that gets the permission. Without it, there is silence and no error. It can be changed in System Settings, Privacy &
+Security, Microphone (or Screen & System Audio Recording).
+
+## Who may see the screen
+
+What is on the screen is private. Only programs with the profile `screen` may ask the compositor for it (see
+[`FIREWALL.md`](../../system/orchestrator/FIREWALL.md)). Apps can't, and don't have to: they send
+
+```
+.show capture:capture mode=area
+```
+
+to the `capture-tool` object, with a `mode` of `screen`, `window`, `area`, `record-screen` or `record-area`. That only opens the bar, and
+the person decides. The app gets nothing back.
+
+The compositor itself takes care that (`capture.rs`)
+
+- fields for passwords are black, on pictures and on videos;
+- there are no pictures while the screen is locked;
+- there is a `screen-recording` object as long as anyone records. If that isn't us, there is a sign in the menu bar as well.
+
+How to ask for pictures is in [`BUFFERS.md`](../../system/compositor/BUFFERS.md#screenshots).
+
+## Settings
+
+In the domain `capture` (see [`SETTINGS.md`](../settings/SETTINGS.md)):
+
+| Key | |
+|---|---|
+| `save-to` | `desktop`, `documents`, `pictures`, `clipboard` or a path |
+| `timer` | Seconds to wait, for the bar |
+| `pointer` | Whether it is on pictures and videos |
+| `thumbnail` | The small picture afterwards |
+| `shadow` | Whether windows have theirs |
+| `microphone` | `none`, `default` or the ID of an input |
+| `computer-sound` | |
+| `pictures-per-second` | At most, 30 without this |
+| `mode`, `area` | What the bar had the last time |
+
+## For other programs that record sound
+
+The crate is a library, too: `byo_capture::sound` lists inputs and records from them on all systems, as
+[`byo-audio-recorder`](../../apps/audio-recorder) does.
+
+## Limits
+
+- One can't record a single window, only the part of the screen where it is.
+- The picture of a window doesn't have dialogs that hang below its toolbar, as these are views of their own. Glass has
+  nothing behind it.
+- Pointers of the system aren't on pictures on macOS, only those that a program has made.
+- Passwords in [planes that are turned in space](../../system/compositor/LAYERS.md) aren't covered.
+- If BYO/OS runs in a window on a Mac, macOS may keep ⇧⌘3 to ⇧⌘5 for itself. The app Screenshot opens the bar then.

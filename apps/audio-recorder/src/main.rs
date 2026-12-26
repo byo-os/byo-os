@@ -1,0 +1,1014 @@
+//! Records speech and sound, and keeps it: a list of recordings, which can be listened to, cut and given to
+//! others.
+
+mod draw;
+mod export;
+mod library;
+mod record;
+mod wav;
+mod wave;
+
+use std::collections::HashMap;
+use std::io;
+use std::path::{Path, PathBuf};
+use std::sync::mpsc::{Receiver, RecvTimeoutError, Sender, channel};
+use std::time::{Duration, Instant};
+
+use byo::{Command, Prop, mime};
+use byo_capture::sound::{self, Choice};
+use byo_capture::trash;
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, has, number};
+use byo_kit::uri;
+
+use crate::library::Recording;
+use crate::record::{Quality, Recorder, Said};
+use crate::wave::{End, Selection};
+
+const APP: &str = "org.byo.AudioRecorder";
+
+const TYPES: [&str; 4] = [
+    "audio/wav",
+    "text/uri-list",
+    "x-special/gnome-copied-files",
+    "text/plain",
+];
+
+/// How many bars the wave of a recording has
+const BARS: usize = 120;
+
+/// What takes longer than this has a task.
+const LONG: Duration = Duration::from_secs(1);
+
+/// What the main loop waits for
+enum Input {
+    Commands(Vec<Command>),
+    /// The orchestrator has gone.
+    Gone,
+    Said(Said),
+    Inputs(Vec<sound::Input>),
+    Peaks(PathBuf, Vec<f32>),
+    /// The one with this path was cut.
+    Cut(PathBuf, Result<(), String>),
+    /// The one with this number
+    Exported(u64, Result<(), String>),
+}
+
+/// What is being recorded
+struct Live {
+    recorder: Recorder,
+    /// The microphone has answered.
+    has_begun: bool,
+    is_paused: bool,
+    is_silent: bool,
+    /// It was stopped, and is about to be in the list.
+    is_done: bool,
+    seconds: f64,
+    /// How many bars there were
+    bars: u64,
+}
+
+/// What someone listens to, or could
+#[derive(Default)]
+struct Playing {
+    /// In the ID of its `media-view`
+    number: u64,
+    is_playing: bool,
+    /// In seconds
+    position: f64,
+    /// It can't be played, and why
+    error: String,
+}
+
+/// What the pointer has of the wave
+#[derive(Clone, Copy, PartialEq)]
+enum Held {
+    Position,
+    End(End),
+}
+
+struct Export {
+    number: u64,
+    name: String,
+    since: Instant,
+    has_task: bool,
+}
+
+struct App {
+    out: SharedOut,
+    sender: Sender<Input>,
+    /// What others know us as
+    client: String,
+    folder: PathBuf,
+    is_open: bool,
+    /// The window is closed once everything is saved.
+    is_closing: bool,
+    recordings: Vec<Recording>,
+    chosen: Option<PathBuf>,
+    live: Option<Live>,
+    playing: Playing,
+    /// Those of what is chosen, once they are known
+    peaks: Vec<f32>,
+    selection: Option<Selection>,
+    /// It is being cut.
+    is_cutting: bool,
+    held: Option<Held>,
+    /// What went wrong, until something else is done
+    problem: String,
+    inputs: Vec<sound::Input>,
+    /// `default`, or the ID of one
+    input: String,
+    quality: String,
+    exports: Vec<Export>,
+    /// What each field for a title is about, by the number in its ID
+    titles: HashMap<u64, PathBuf>,
+    /// By the ID of the `clipboard` or `drag`
+    given: HashMap<String, PathBuf>,
+    clip: Option<String>,
+    width: f64,
+    wave_width: f64,
+    range: (usize, usize),
+    next: u64,
+    now: Instant,
+    bar: Parts,
+    side: Parts,
+    items: Parts,
+    stage: Parts,
+    rows: Parts,
+    wave: Parts,
+    menus: Parts,
+}
+
+fn local(id: &str) -> &str {
+    id.split_once(':').map_or(id, |(_, id)| id)
+}
+
+impl App {
+    fn new(out: SharedOut, sender: Sender<Input>, client: String, folder: PathBuf) -> Self {
+        Self {
+            out,
+            sender,
+            client,
+            folder,
+            is_open: false,
+            is_closing: false,
+            recordings: Vec::new(),
+            chosen: None,
+            live: None,
+            playing: Playing::default(),
+            peaks: Vec::new(),
+            selection: None,
+            is_cutting: false,
+            held: None,
+            problem: String::new(),
+            inputs: Vec::new(),
+            input: "default".to_owned(),
+            quality: "voice".to_owned(),
+            exports: Vec::new(),
+            titles: HashMap::new(),
+            given: HashMap::new(),
+            clip: None,
+            width: 0.0,
+            wave_width: 0.0,
+            range: (0, 0),
+            next: 0,
+            now: Instant::now(),
+            bar: Parts::default(),
+            side: Parts::default(),
+            items: Parts::default(),
+            stage: Parts::default(),
+            rows: Parts::default(),
+            wave: Parts::default(),
+            menus: Parts::default(),
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn number(&mut self) -> u64 {
+        self.next += 1;
+        self.next
+    }
+
+    fn open(&mut self) {
+        if self.is_open {
+            return self.page(|page| page.message("activate", "w", &[]));
+        }
+        self.is_open = true;
+        let recovered = library::recover(&self.folder);
+        self.recordings = library::list(&self.folder);
+        self.out.batch(|em| em.observe("clipboard"));
+        self.page(|page| {
+            page.put("app", "main", &[val("app-id", APP)]);
+            for (key, default) in [("input", "default"), ("quality", "voice")] {
+                let props = [
+                    val("domain", "audio-recorder"),
+                    val("key", key),
+                    val("default", default),
+                ];
+                page.put("setting", &format!("set-{key}"), &props);
+            }
+            draw::window(page);
+        });
+        if let Some(path) = recovered.first() {
+            self.problem = "This was being recorded when something went wrong. It has all that \
+                            there was until then."
+                .to_owned();
+            self.choose(Some(path.clone()));
+        }
+        let sender = self.sender.clone();
+        std::thread::spawn(move || drop(sender.send(Input::Inputs(sound::inputs()))));
+        self.draw();
+    }
+
+    fn draw(&mut self) {
+        if self.is_open {
+            let mut page = Page::new(());
+            draw::all(self, &mut page);
+            page.send(&self.out);
+        }
+    }
+
+    fn is_narrow(&self) -> bool {
+        self.width > 0.0 && self.width < draw::NARROW
+    }
+
+    fn current(&self) -> Option<&Recording> {
+        let chosen = self.chosen.as_ref()?;
+        self.recordings.iter().find(|r| r.path == *chosen)
+    }
+
+    fn reload(&mut self) {
+        self.recordings = library::list(&self.folder);
+    }
+
+    // -- One of them --------------------------------------------------------------------
+
+    fn choose(&mut self, path: Option<PathBuf>) {
+        if self.chosen != path {
+            self.chosen = path;
+            self.load();
+        }
+        self.draw();
+    }
+
+    /// Get what is chosen ready to be played and seen.
+    fn load(&mut self) {
+        let old = std::mem::take(&mut self.playing);
+        if old.number != 0 {
+            self.page(|page| page.remove("media-view", &format!("media-{}", old.number)));
+        }
+        self.peaks.clear();
+        self.selection = None;
+        self.held = None;
+        let Some(path) = self.current().map(|r| r.path.clone()) else {
+            return;
+        };
+        let number = self.number();
+        self.playing.number = number;
+        self.titles.insert(number, path.clone());
+        // Someone may still be about to be done with the one before.
+        self.titles.retain(|n, _| *n + 20 > number);
+        let props = [
+            val("path", path.to_string_lossy()),
+            val("events", "state,position"),
+            // It has nothing to show.
+            val("class", "absolute left-0 top-0 w-1 h-1 overflow-clip"),
+        ];
+        self.page(|page| {
+            page.patch_with("view", "sound", |page| {
+                page.put("media-view", &format!("media-{number}"), &props);
+            });
+        });
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            let peaks = wav::peaks(&path, BARS).unwrap_or_default();
+            let _ = sender.send(Input::Peaks(path, peaks));
+        });
+    }
+
+    /// Tell the media daemon what to do.
+    fn say(&self, what: &str, props: &[Prop]) {
+        if self.playing.number != 0 {
+            let id = format!("media-{}", self.playing.number);
+            self.page(|page| page.message(what, &id, props));
+        }
+    }
+
+    fn seek(&mut self, to: f64) {
+        let Some(length) = self.current().map(|r| r.seconds) else {
+            return;
+        };
+        self.playing.position = to.clamp(0.0, length);
+        let position = format!("{:.2}", self.playing.position);
+        self.say("seek", &[val("position", position)]);
+        self.draw();
+    }
+
+    /// The media daemon says how it is.
+    fn media(&mut self, kind: &str, number: &str, props: &[Prop]) {
+        if number.parse() != Ok(self.playing.number) {
+            return;
+        }
+        // While someone drags it, it is where they are.
+        if self.held != Some(Held::Position)
+            && let Some(position) = byo_kit::props::number(props, "position")
+        {
+            self.playing.position = position;
+        }
+        if kind == "state" {
+            let state = get(props, "state").unwrap_or_default();
+            self.playing.is_playing = state == "playing";
+            get(props, "error")
+                .unwrap_or_default()
+                .clone_into(&mut self.playing.error);
+        }
+        // What is left after a cut is what one wants to hear.
+        if let Some(selection) = self.selection
+            && self.playing.is_playing
+            && self.playing.position >= selection.end
+        {
+            self.say("pause", &[]);
+            return self.seek(selection.start);
+        }
+        self.draw();
+    }
+
+    /// Where in the recording the pointer is, in seconds
+    fn moment(&self, props: &[Prop]) -> Option<f64> {
+        let length = self.current()?.seconds;
+        let share = number(props, "x")? / self.wave_width.max(1.0);
+        Some(share.clamp(0.0, 1.0) * length)
+    }
+
+    fn wave_event(&mut self, kind: &str, props: &[Prop]) -> bool {
+        if kind == "resize" {
+            self.wave_width = number(props, "width").unwrap_or(0.0);
+            return true;
+        }
+        let Some(at) = self.moment(props) else {
+            return false;
+        };
+        match kind {
+            "pointerdown" if get(props, "button") == Some("0") => {
+                let held = self.selection.map(|s| Held::End(s.closer(at)));
+                self.held = Some(held.unwrap_or(Held::Position));
+            }
+            "pointermove" if self.held.is_some() => {}
+            "pointerup" => {
+                self.held = None;
+                return true;
+            }
+            _ => return false,
+        }
+        match self.held {
+            Some(Held::End(end)) => {
+                if let Some(selection) = &mut self.selection {
+                    selection.set(end, at);
+                    let to = match end {
+                        End::Start => selection.start,
+                        End::End => selection.end,
+                    };
+                    self.seek(to);
+                }
+            }
+            _ => self.seek(at),
+        }
+        true
+    }
+
+    fn rename(&mut self, number: u64, title: &str) {
+        let Some(path) = self.titles.get(&number).cloned() else {
+            return;
+        };
+        let is_same = path.file_stem().is_some_and(|s| *s == *title);
+        if is_same || library::clean(title).is_empty() {
+            return self.draw();
+        }
+        match library::rename(&path, title) {
+            Ok(new) => {
+                for old in self.titles.values_mut().filter(|p| **p == path) {
+                    old.clone_from(&new);
+                }
+                self.reload();
+                if self.chosen.as_ref() == Some(&path) {
+                    self.choose(Some(new));
+                }
+            }
+            Err(e) => self.problem = format!("This name can't be used: {e}"),
+        }
+        self.draw();
+    }
+
+    fn cut(&mut self) {
+        let (Some(selection), Some(path)) = (self.selection, self.chosen.clone()) else {
+            return;
+        };
+        if selection.is_all() || self.is_cutting {
+            self.selection = None;
+            return;
+        }
+        self.say("pause", &[]);
+        self.is_cutting = true;
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            // The whole one can still be had from there.
+            let keep = |path: &Path| {
+                let copy = path.with_extension("whole.wav");
+                std::fs::copy(path, &copy)?;
+                trash::put(&copy).map(drop)
+            };
+            let result = library::cut(&path, selection.start, selection.end, keep);
+            let result = result.map_err(|e| e.to_string());
+            let _ = sender.send(Input::Cut(path, result));
+        });
+    }
+
+    fn delete(&mut self) {
+        let Some(path) = self.chosen.clone() else {
+            return;
+        };
+        let at = self.recordings.iter().position(|r| r.path == path);
+        if let Err(e) = trash::put(&path) {
+            self.problem = format!("This can't be moved to the trash: {e}");
+            return;
+        }
+        self.reload();
+        // The one after it is there now.
+        let last = self.recordings.len().saturating_sub(1);
+        let next = at.and_then(|at| self.recordings.get(at.min(last)));
+        let next = next.map(|r| r.path.clone()).filter(|_| !self.is_narrow());
+        self.choose(next);
+    }
+
+    // -- For others -----------------------------------------------------------------------
+
+    fn ask_export(&mut self) {
+        let Some(title) = self.current().map(|r| r.title.clone()) else {
+            return;
+        };
+        let props = [
+            val("mode", "save"),
+            val("title", "Export the recording"),
+            val("name", format!("{title}.wav")),
+            val("filters", export::FILTERS),
+            val("parent", "w"),
+        ];
+        self.page(|page| page.put("file-dialog", "ask", &props));
+    }
+
+    fn export(&mut self, to: &str, filter: &str) {
+        let Some(from) = self.chosen.clone() else {
+            return;
+        };
+        let to = export_path(Path::new(to), filter);
+        let number = self.number();
+        self.exports.push(Export {
+            number,
+            name: to.file_name().unwrap_or_default().to_string_lossy().into(),
+            since: self.now,
+            has_task: false,
+        });
+        let sender = self.sender.clone();
+        std::thread::spawn(move || {
+            let result = export::export(&from, &to);
+            let _ = sender.send(Input::Exported(number, result));
+        });
+    }
+
+    fn exported(&mut self, number: u64, result: Result<(), String>) {
+        if let Some(at) = self.exports.iter().position(|e| e.number == number) {
+            let export = self.exports.remove(at);
+            if export.has_task {
+                self.page(|page| page.remove("task", &format!("export-{number}")));
+            }
+            if let Err(e) = result {
+                self.problem = format!("“{}” can't be exported. {e}", export.name);
+            }
+        }
+        self.draw();
+    }
+
+    fn copy(&mut self, seat: &str) {
+        let Some(path) = self.chosen.clone() else {
+            return;
+        };
+        let id = format!("copy{}", self.number());
+        let mut props = vec![val("types", TYPES.join(","))];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let old = self.clip.replace(id.clone());
+        self.page(|page| {
+            page.put("clipboard", &id, &props);
+            if let Some(old) = &old {
+                page.remove("clipboard", old);
+            }
+        });
+        if let Some(old) = old {
+            self.given.remove(&old);
+        }
+        self.given.insert(id, path);
+    }
+
+    /// Someone else has copied something. There is only one at a time.
+    fn clipboard(&mut self, id: &str, props: &[Prop]) {
+        let is_own = id.split_once(':').is_none_or(|(c, _)| c == self.client);
+        if is_own || has(props, "primary") {
+            return;
+        }
+        if let Some(old) = self.clip.take() {
+            self.given.remove(&old);
+            self.page(|page| page.remove("clipboard", &old));
+        }
+    }
+
+    fn drag(&mut self, at: usize, seat: &str) {
+        let Some(recording) = self.recordings.get(at).cloned() else {
+            return;
+        };
+        let id = format!("drag{}", self.number());
+        self.page(|page| draw::dragged(&id, &recording.title, seat, page));
+        self.given.insert(id, recording.path);
+    }
+
+    fn end_drag(&mut self, id: &str) {
+        if self.given.remove(id).is_some() {
+            self.page(|page| page.remove("drag", id));
+        }
+    }
+
+    fn paste(&self, target: &str, wanted: &str) -> Vec<Prop> {
+        let Some(path) = self.given.get(local(target)) else {
+            return vec![val("error", "unhandled")];
+        };
+        let Some(kind) = mime::choose(&TYPES, wanted) else {
+            return vec![val("error", "no-such-type")];
+        };
+        let list = uri::of_paths(&[path]);
+        let content = match kind {
+            "audio/wav" => val("path", path.to_string_lossy()),
+            "text/uri-list" => val("text", list),
+            "text/plain" => val("text", path.to_string_lossy()),
+            _ => val("text", format!("copy\n{}", list.trim_end())),
+        };
+        vec![val("type", kind), content]
+    }
+
+    // -- Recording --------------------------------------------------------------------------
+
+    fn record(&mut self) {
+        if self.live.is_some() {
+            return self.stop();
+        }
+        self.say("pause", &[]);
+        self.problem.clear();
+        self.selection = None;
+        let choice = match self.input.as_str() {
+            "default" => Choice::Default,
+            id => Choice::Input(id.to_owned()),
+        };
+        let title = jiff::Zoned::now().strftime("Recording %Y-%m-%d at %H.%M");
+        let sender = self.sender.clone();
+        let recorder = Recorder::start(
+            self.folder.clone(),
+            title.to_string(),
+            choice,
+            Quality::from_name(&self.quality),
+            move |said| drop(sender.send(Input::Said(said))),
+        );
+        match recorder {
+            Ok(recorder) => {
+                self.live = Some(Live {
+                    recorder,
+                    has_begun: false,
+                    is_paused: false,
+                    is_silent: false,
+                    is_done: false,
+                    seconds: 0.0,
+                    bars: 0,
+                });
+            }
+            Err(e) => self.problem = format!("Can't record: {e}"),
+        }
+        self.draw();
+    }
+
+    fn pause(&mut self) {
+        if let Some(live) = self.live.as_mut().filter(|l| l.has_begun && !l.is_done) {
+            live.is_paused = !live.is_paused;
+            live.recorder.pause(live.is_paused);
+        }
+        self.draw();
+    }
+
+    fn stop(&mut self) {
+        if let Some(live) = &mut self.live {
+            live.is_done = true;
+            live.recorder.stop();
+        }
+        self.draw();
+    }
+
+    fn said(&mut self, said: Said) {
+        let Some(live) = &mut self.live else {
+            return;
+        };
+        match said {
+            Said::Started => live.has_begun = true,
+            Said::Silent => live.is_silent = true,
+            Said::Heard(bars, seconds) => {
+                live.is_silent &= bars.iter().all(|b| *b == 0.0);
+                live.seconds = seconds;
+                let first = live.bars;
+                live.bars += bars.len() as u64;
+                if self.is_open {
+                    self.page(|page| draw::heard(first, &bars, seconds, page));
+                }
+            }
+            Said::Done(path, problem) => {
+                self.live = None;
+                if let Some(problem) = problem {
+                    self.problem = problem;
+                }
+                self.reload();
+                if path.is_some() {
+                    self.choose(path);
+                }
+            }
+        }
+        self.draw();
+    }
+
+    // -- What people do ----------------------------------------------------------------------
+
+    /// Something from the menu, a button or a key. Returns whether there is such a thing.
+    fn act(&mut self, name: &str, seat: &str) -> bool {
+        let position = self.playing.position;
+        let is_possible = self.current().is_some() && self.live.is_none();
+        match name {
+            // Keys come here even if the buttons and menus are disabled.
+            "cut" | "rename" | "export" | "show" | "copy" | "delete" if !is_possible => {
+                return false;
+            }
+            "record" => self.record(),
+            "done" => self.stop(),
+            "pause" => self.pause(),
+            "play" if self.live.is_some() => self.pause(),
+            "play" => {
+                // Only the part that would be left
+                if let Some(s) = self.selection
+                    && !(s.start..s.end).contains(&position)
+                {
+                    self.seek(s.start);
+                }
+                self.say("toggle", &[]);
+            }
+            "back" => self.seek(position - 10.0),
+            "forward" => self.seek(position + 10.0),
+            "start" => self.seek(0.0),
+            "cut" => {
+                self.selection = match self.selection {
+                    None => self.current().map(|r| Selection::all(r.seconds)),
+                    Some(_) => None,
+                };
+            }
+            "cut-done" => self.cut(),
+            "cut-cancel" => self.selection = None,
+            "rename" => {
+                let id = format!("title-{}", self.playing.number);
+                self.page(|page| {
+                    page.focus(&id, seat);
+                    page.message("select", &id, &[val("by", "all")]);
+                });
+            }
+            "export" => self.ask_export(),
+            "show" => {
+                let Some(path) = self.chosen.clone() else {
+                    return false;
+                };
+                let seq = self.number();
+                let paths = [val("paths", path.to_string_lossy())];
+                self.out
+                    .batch(|em| em.request("launch", seq, "apps:byo-explorer", &paths));
+            }
+            "copy" => self.copy(seat),
+            "delete" => self.delete(),
+            "return" => self.choose(None),
+            "hide-problem" => self.problem.clear(),
+            "toolbar" => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
+            }
+            "close" => self.close(),
+            _ => return false,
+        }
+        self.draw();
+        true
+    }
+
+    /// Whatever is recorded is saved first.
+    fn close(&mut self) {
+        self.is_closing = true;
+        if self.live.is_some() {
+            self.stop();
+        }
+    }
+
+    fn is_over(&self) -> bool {
+        self.is_closing && self.live.is_none() && self.exports.is_empty() && !self.is_cutting
+    }
+
+    fn key(&mut self, props: &[Prop], seat: &str) -> bool {
+        let target = get(props, "target").map(local).unwrap_or_default();
+        // There, these are for the text.
+        let is_in_field = target.starts_with("title-");
+        let mut items = draw::MENUS.iter().flat_map(|(_, items)| items.iter());
+        let found =
+            items.find(|(_, _, keys)| !keys.is_empty() && byo_kit::keys::is_shortcut(keys, props));
+        if let Some((name, _, keys)) = found
+            && !(is_in_field && (!keys.contains("Ctrl") || *name == "delete"))
+        {
+            return self.act(name, seat);
+        }
+        match get(props, "key").unwrap_or_default() {
+            _ if is_in_field => false,
+            "Escape" if self.selection.is_some() => self.act("cut-cancel", seat),
+            "Escape" if self.is_narrow() && self.chosen.is_some() => self.act("return", seat),
+            "Delete" | "Backspace" => self.act("delete", seat),
+            _ => false,
+        }
+    }
+
+    fn setting(&mut self, key: &str, value: &str) {
+        match key {
+            "input" => value.clone_into(&mut self.input),
+            _ => value.clone_into(&mut self.quality),
+        }
+        self.draw();
+    }
+
+    /// Returns whether it was handled.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        let seat = get(props, "seat").unwrap_or_default();
+        let value = get(props, "value").unwrap_or_default();
+        match (id, kind) {
+            // Whether this still runs
+            (_, "ping") => {}
+            ("main", "activate" | "open") => self.open(),
+            ("main", "action") => {
+                self.open();
+                if get(props, "name") == Some("record") && self.live.is_none() {
+                    self.record();
+                }
+            }
+            ("main", "quit") | ("w", "close") => self.close(),
+            ("w", "configure") => {
+                if let (Some(width), Some(height)) = (get(props, "width"), get(props, "height")) {
+                    let size = [val("width", width), val("height", height)];
+                    self.page(|page| page.patch("app-window", "w", &size));
+                }
+            }
+            ("w", "activate") => self.page(|page| page.focus("body", seat)),
+            ("body", "keydown") => return self.key(props, seat),
+            ("body", "resize") => {
+                self.width = number(props, "width").unwrap_or(0.0);
+                self.draw();
+            }
+            ("wave", _) => return self.wave_event(kind, props),
+            ("list", "range") => {
+                let at = |name| number(props, name).unwrap_or(0.0) as usize;
+                self.range = (at("first"), at("last") + 1);
+                self.draw();
+            }
+            ("list", "select") => {
+                let at = get(props, "selected").and_then(|s| s.parse().ok());
+                let path = at.and_then(|i: usize| Some(self.recordings.get(i)?.path.clone()));
+                self.choose(path);
+            }
+            ("list", "open") => return self.act("play", seat),
+            ("list", "dragstart") => {
+                self.drag(number(props, "index").unwrap_or(0.0) as usize, seat);
+            }
+            (_, "dragend") if get(props, "action").is_none() => self.end_drag(id),
+            (_, "dragend" | "dragtarget") => {}
+            ("ask", "select" | "close") => {
+                self.page(|page| page.remove("file-dialog", "ask"));
+                if let Some(path) = get(props, "paths").and_then(|p| p.lines().next()) {
+                    self.export(path, get(props, "filter").unwrap_or_default());
+                }
+            }
+            ("input", "change") => {
+                let id = match value.parse::<usize>() {
+                    Ok(i) => self.inputs.get(i).map(|input| input.id.clone()),
+                    Err(_) => None,
+                };
+                let id = id.unwrap_or_else(|| "default".to_owned());
+                self.page(|page| page.message("set", "set-input", &[val("value", &*id)]));
+                self.setting("input", &id);
+            }
+            ("quality", "change") => {
+                self.page(|page| page.message("set", "set-quality", &[val("value", value)]));
+                self.setting("quality", value);
+            }
+            ("set-input", "change") => self.setting("input", value),
+            ("set-quality", "change") => self.setting("quality", value),
+            _ => match (id.split_once('-'), kind) {
+                (Some(("do" | "menu", name)), "press" | "activate") => {
+                    return self.act(name, seat);
+                }
+                (Some(("title", number)), "change") => {
+                    if let Ok(number) = number.parse() {
+                        self.rename(number, value);
+                    }
+                    if has(props, "entered") {
+                        self.page(|page| page.focus("body", seat));
+                    }
+                }
+                (Some(("media", number)), "state" | "position") => {
+                    self.media(kind, number, props);
+                }
+                _ => return false,
+            },
+        }
+        true
+    }
+
+    fn command(&mut self, command: Command) {
+        match command {
+            Command::Request {
+                kind,
+                seq,
+                targets,
+                props,
+            } => {
+                let target = targets.first().map(|t| t.to_string()).unwrap_or_default();
+                let answer = match kind.as_str() {
+                    "paste" => self.paste(&target, get(&props, "type").unwrap_or("*/*")),
+                    _ => vec![val("error", "unhandled")],
+                };
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let is_handled = self.event(kind.as_str(), &id, &props);
+                let mut answer = vec![val("handled", is_handled.to_string())];
+                if id == "wave" && kind.as_str() == "pointerdown" && self.held.is_some() {
+                    answer.push(val("capture", "true"));
+                }
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
+            }
+            Command::Response { props, .. } => {
+                if let Some(error) = get(&props, "error") {
+                    self.problem = format!("Files can't be opened: {error}");
+                    self.draw();
+                }
+            }
+            Command::Message { kind, target, .. } if kind.as_str() == "dropped" => {
+                self.end_drag(local(&target));
+            }
+            Command::Upsert { kind, id, props } if kind == "clipboard" => {
+                self.clipboard(&id, &props);
+            }
+            _ => {}
+        }
+    }
+
+    fn input(&mut self, input: Input) {
+        match input {
+            Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
+            Input::Gone => {}
+            Input::Said(said) => self.said(said),
+            Input::Inputs(inputs) => {
+                self.inputs = inputs;
+                self.draw();
+            }
+            Input::Peaks(path, peaks) => {
+                if self.chosen.as_ref() == Some(&path) {
+                    self.peaks = peaks;
+                    self.draw();
+                }
+            }
+            Input::Cut(path, result) => {
+                self.is_cutting = false;
+                self.reload();
+                if let Err(e) = result {
+                    self.problem = format!("This can't be cut: {e}");
+                } else if self.chosen.as_ref() == Some(&path) {
+                    self.load();
+                }
+                self.draw();
+            }
+            Input::Exported(number, result) => self.exported(number, result),
+        }
+    }
+
+    /// Show what takes longer. Returns whether to come back soon.
+    fn tick(&mut self) -> bool {
+        let now = self.now;
+        let mut waits = false;
+        let mut page = Page::new(());
+        for export in self.exports.iter_mut().filter(|e| !e.has_task) {
+            if now.saturating_duration_since(export.since) < LONG {
+                waits = true;
+                continue;
+            }
+            export.has_task = true;
+            let props = [
+                val("title", format!("Exporting “{}”", export.name)),
+                val("app-id", APP),
+            ];
+            page.put("task", &format!("export-{}", export.number), &props);
+        }
+        page.send(&self.out);
+        waits
+    }
+
+    fn run(&mut self, inputs: &Receiver<Input>) {
+        while !self.is_over() {
+            let wait = match self.tick() {
+                true => LONG,
+                false => Duration::from_secs(3600),
+            };
+            let input = match inputs.recv_timeout(wait) {
+                // What is recorded is saved, as if someone had closed the window.
+                Ok(Input::Gone) | Err(RecvTimeoutError::Disconnected) => {
+                    self.is_open = false;
+                    self.close();
+                    continue;
+                }
+                Ok(input) => Some(input),
+                Err(RecvTimeoutError::Timeout) => None,
+            };
+            self.now = Instant::now();
+            if let Some(input) = input {
+                self.input(input);
+            }
+        }
+    }
+}
+
+/// Where to export to. If someone has chosen another format than the name says, the format counts.
+fn export_path(path: &Path, filter: &str) -> PathBuf {
+    let mut formats = export::FILTERS
+        .split(';')
+        .filter_map(|f| f.split_once(":*."));
+    let wanted = formats.find(|(name, _)| *name == filter).map(|f| f.1);
+    let has = path.extension().unwrap_or_default().to_string_lossy();
+    let is_known =
+        export::FILTERS.contains(&format!("*.{}", has.to_lowercase())) && !has.is_empty();
+    let path = match wanted {
+        Some(wanted) if is_known && !has.eq_ignore_ascii_case(wanted) => {
+            path.with_extension(wanted)
+        }
+        // A title can have a dot in it.
+        _ if !is_known => {
+            let name = path.file_name().unwrap_or_default().to_string_lossy();
+            path.with_file_name(format!("{name}.{}", wanted.unwrap_or("wav")))
+        }
+        _ => return path.to_owned(),
+    };
+    // Nobody was asked whether this one may be replaced.
+    let stem = path.file_stem().unwrap_or_default().to_string_lossy();
+    let kind = path.extension().unwrap_or_default().to_string_lossy();
+    let mut others = (2_u32..).map(|n| path.with_file_name(format!("{stem} {n}.{kind}")));
+    match std::fs::symlink_metadata(&path) {
+        Ok(_) => others
+            .find(|p| std::fs::symlink_metadata(p).is_err())
+            .unwrap_or_else(|| path.clone()),
+        Err(_) => path,
+    }
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "audio-recorder".into());
+    let (sender, inputs) = channel();
+    let commands = sender.clone();
+    let mut app = App::new(
+        SharedOut::new(io::stdout()),
+        sender,
+        client,
+        library::folder(),
+    );
+    std::thread::spawn(move || {
+        byo_kit::input::read(|all| drop(commands.send(Input::Commands(all))));
+        let _ = commands.send(Input::Gone);
+    });
+    app.open();
+    if std::env::args().any(|a| a == "--record") {
+        app.record();
+    }
+    app.run(&inputs);
+}
+
+#[cfg(test)]
+mod tests;
