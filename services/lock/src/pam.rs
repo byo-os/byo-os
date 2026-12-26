@@ -127,7 +127,7 @@ extern "C" fn converse(
             for i in 0..upto {
                 let text = (*all.add(i)).text;
                 if !text.is_null() {
-                    libc::explicit_bzero(text.cast(), libc::strlen(text));
+                    std::slice::from_raw_parts_mut(text, libc::strlen(text)).zeroize();
                     libc::free(text.cast());
                 }
             }

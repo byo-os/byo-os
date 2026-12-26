@@ -263,6 +263,10 @@ impl Screen {
             self.focus();
             return self.wait_for_nobody();
         }
+        if self.is_broken {
+            // It would only say so again and again.
+            return;
+        }
         if self.is_shown {
             self.is_dark = true;
             self.draw();

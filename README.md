@@ -43,3 +43,21 @@ cargo run -p byo-orchestrator    # compositor and daemons, as in system/orchestr
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
+
+### On a Mac
+
+It runs in a window. Install Xcode's command line tools (`xcode-select --install`) and rustup, and then:
+
+```sh
+assets/fonts/fetch.sh                                   # optional, fonts for other scripts
+assets/nudge/fetch.sh && assets/nudge/fetch.sh --user   # optional, emoji and icons
+cargo build --workspace
+mkdir -p target/share/applications                      # so that the launcher finds our apps
+cp apps/*/*.desktop target/share/applications/
+PATH="$PWD/target/debug:$PATH" XDG_DATA_DIRS="$PWD/target/share" cargo run -p byo-orchestrator
+```
+
+`compositor2` in `system/orchestrator/config/system.toml` is a second window with the same desktop. Remove it for only one.
+
+These need Linux: Wayland and X11 apps, the browser, the lock and login screens, and sound, networks, Bluetooth and the
+battery in the panel. macOS takes some keys before we get them, such as ⌘Tab, ⌘Space and ⌃⌘Q.

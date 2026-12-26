@@ -819,8 +819,24 @@ fn folder() -> PathBuf {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     // Neither a crash nor another program may write down what is in our memory.
-    let hidden = rustix::process::DumpableBehavior::NotDumpable;
-    if let Err(e) = rustix::process::set_dumpable_behavior(hidden) {
+    #[cfg(target_os = "linux")]
+    let hidden = {
+        use rustix::process::{DumpableBehavior, set_dumpable_behavior};
+        set_dumpable_behavior(DumpableBehavior::NotDumpable)
+    };
+    #[cfg(not(target_os = "linux"))]
+    let hidden = {
+        use rustix::process::{Resource, Rlimit, setrlimit};
+        let none = Some(0);
+        setrlimit(
+            Resource::Core,
+            Rlimit {
+                current: none,
+                maximum: none,
+            },
+        )
+    };
+    if let Err(e) = hidden {
         tracing::warn!("others can read what is in memory: {e}");
     }
     let (sender, inputs) = mpsc::channel();
