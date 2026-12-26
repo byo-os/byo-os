@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=All Windows
+GenericName=Overview
+Comment=See all windows and desktops next to each other
+Keywords=overview;expose;mission;control;desktops;spaces;switch;tasks;
+Icon=org.byo.AllWindows
+Categories=Utility;
+X-BYO-Icon=sf:rectangle.3.group.fill
+X-BYO-Window-Manager=show-windows
+OnlyShowIn=BYO;

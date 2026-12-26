@@ -42,6 +42,11 @@ const EDGE: f64 = 6.0;
 const SIDE: f64 = 0.3;
 /// How far from the top the picker appears
 const NEAR: f64 = 24.0;
+/// How far from the top one sees that there is one, and how much of it
+const PEEKS: f64 = 160.0;
+const TIP: f64 = 12.0;
+/// Between the edges of a tile and what shows that the window would fill it
+const INSET: f64 = 8.0;
 /// Each layout in the picker, the space between them, and around them
 const CARD: Size = Size { w: 84.0, h: 54.0 };
 const GAP: f64 = 12.0;
@@ -194,12 +199,22 @@ fn contains(area: Area, at: Point) -> bool {
         && (area.at.y..area.at.y + area.size.h).contains(&at.y)
 }
 
+/// The layouts that one can drop a window on
+#[derive(Debug, Clone, Copy, Default, PartialEq, Eq)]
+enum Picker {
+    #[default]
+    Gone,
+    /// Its lower edge looks out from the top, as one gets closer to it.
+    Peeks,
+    Open,
+}
+
 /// What is shown while someone drags a window
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Snap {
     /// What the window would fill if it was dropped now
     mode: Option<Mode>,
-    has_picker: bool,
+    picker: Picker,
     /// The tile in the picker that the pointer is at
     chosen: Option<(usize, Tile)>,
     /// Who drags it
@@ -222,7 +237,17 @@ fn place(area: Area) -> [Prop; 4] {
     .map(|(name, v)| val(name, format!("{v}")))
 }
 
-const HINT: &str = "absolute rounded-window bg-accent/25 border-2 border-accent/60 pointer-events-none transition-all duration-200 ease-out";
+/// Something with a glass look, where the window would be. It grows out of the window, and moves to
+/// another place like something with a weight.
+const HINT: &str = "absolute left-0 top-0 w-full h-full rounded-window bg-accent/20 border border-accent/60 \
+                    backdrop-blur-[14px] shadow-xl";
+const HINT_MOVES: &str = "left physics-spring(320,30), top physics-spring(320,30), \
+                          width physics-spring(320,30), height physics-spring(320,30), \
+                          opacity 160ms ease-out, scale 160ms ease-out";
+const PICKER: &str = "absolute rounded-card bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised bubble shadow-xl \
+                      pointer-events-none";
+const PICKER_MOVES: &str = "translate-y physics-spring(420,32), scale physics-spring(420,32), \
+                            opacity 160ms ease-out";
 
 impl Daemon {
     /// Show what would happen if someone dropped the window that they drag here.
@@ -233,17 +258,22 @@ impl Daemon {
         let below = pointer.y - free.at.y;
         let is_mine = self.snap.seat == seat;
         // It stays while the pointer is about where it is.
-        let reach = match is_mine && self.snap.has_picker {
+        let reach = match is_mine && self.snap.picker == Picker::Open {
             true => 10.0 + around.size.h + NEAR,
             false => NEAR,
         };
         let near_middle = (pointer.x - (free.at.x + free.size.w / 2.0)).abs();
-        let has_picker = fits && below <= reach && near_middle <= around.size.w / 2.0 + NEAR;
+        let is_below = fits && near_middle <= around.size.w / 2.0 + NEAR;
+        let picker = match is_below {
+            true if below <= reach => Picker::Open,
+            true if below <= PEEKS => Picker::Peeks,
+            _ => Picker::Gone,
+        };
         let at = Point {
             x: pointer.x - around.at.x,
             y: pointer.y - around.at.y,
         };
-        let chosen = has_picker
+        let chosen = (picker == Picker::Open)
             .then(|| choices().find(|(_, _, area)| contains(*area, at)))
             .flatten()
             .map(|(i, tile, _)| (i, tile));
@@ -253,7 +283,7 @@ impl Daemon {
         };
         let snap = Snap {
             mode,
-            has_picker,
+            picker,
             chosen,
             seat: seat.to_owned(),
         };
@@ -292,54 +322,71 @@ impl Daemon {
             return Ok(());
         }
         let old = std::mem::replace(&mut self.snap, snap);
-        let (screen, free) = (self.screen, self.free());
+        let (whole, free) = (self.whole(), self.free());
         let snap = &self.snap;
         let mut first = Page::new(());
         let mut page = Page::new(());
         match snap.mode.zip(self.windows.get(id)) {
             Some((mode, window)) => {
-                let target = place(mode.area(screen, free).unwrap_or(free));
+                let target = place(mode.area(whole, free).unwrap_or(free));
                 if old.mode.is_none() {
                     // It grows out of the window.
-                    let size = Size {
-                        w: window.size.w,
-                        h: window.size.h + window.bar(),
-                    };
-                    let mut props = place(Area {
-                        at: window.at,
-                        size,
-                    })
-                    .to_vec();
-                    props.push(val("class", HINT));
-                    props.push(val("order", (window.order - 1).to_string()));
-                    first.put("view", "snap-hint", &props);
+                    let mut props = place(window.shift.of(window.frame())).to_vec();
+                    props.extend([
+                        val("class", "absolute pointer-events-none"),
+                        val("order", (window.order - 1).to_string()),
+                        val("transition", HINT_MOVES),
+                        val("enter", "opacity-0"),
+                        val("exit", "opacity-0 scale-95"),
+                    ]);
+                    first.put_with("view", "snap-hint", &props, |page| {
+                        let class = format!("absolute left-[{INSET}px] top-[{INSET}px] right-[{INSET}px] bottom-[{INSET}px]");
+                        page.view("snap-inset", &class, |page| {
+                            page.view("snap-glass", HINT, |_| ());
+                        });
+                    });
                 }
                 page.patch("view", "snap-hint", &target);
             }
             None if old.mode.is_some() => page.remove("view", "snap-hint"),
             None => {}
         }
-        if snap.has_picker {
-            let mut props = place(picker(free)).to_vec();
-            props.push(val(
-                "class",
-                "absolute rounded-card bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised bubble shadow-lg pointer-events-none",
-            ));
+        if snap.picker != Picker::Gone {
+            let around = picker(free);
+            let mut props = place(around).to_vec();
+            let is_open = snap.picker == Picker::Open;
             let order = self.windows.get(id).map_or(0, |w| w.order) + 5;
-            props.push(val("order", order.to_string()));
+            // What is above the space for windows covers the rest of it.
+            let up = match is_open {
+                true => 0.0,
+                false => free.at.y + TIP - around.at.y - around.size.h,
+            };
+            props.extend([
+                val("class", PICKER),
+                val("order", order.to_string()),
+                val("translate-y", format!("{up}")),
+                val("scale", if is_open { "1" } else { "0.94" }),
+                val("transition", PICKER_MOVES),
+                val("enter", "opacity-0 translate-y-[-80px]"),
+                val("exit", "opacity-0 translate-y-[-80px]"),
+            ]);
             page.put_with("view", "snap-picker", &props, |page| {
                 for (n, (i, tile, area)) in choices().enumerate() {
-                    let look = match snap.chosen == Some((i, tile)) {
-                        true => "bg-accent",
-                        false => "bg-control",
+                    let look = match snap.chosen {
+                        Some(chosen) if chosen == (i, tile) => "bg-accent scale-105",
+                        // The others that it would leave space for
+                        Some((layout, _)) if layout == i => "bg-accent/25",
+                        _ => "bg-control",
                     };
                     let mut props = place(area).to_vec();
-                    let class = format!("absolute rounded-check {look}");
+                    let class = format!(
+                        "absolute rounded-check transition-all duration-150 ease-out {look}"
+                    );
                     props.push(val("class", class));
                     page.put("view", &format!("snap-{n}"), &props);
                 }
             });
-        } else if old.has_picker {
+        } else if old.picker != Picker::Gone {
             page.remove("view", "snap-picker");
         }
         for page in [first, page] {

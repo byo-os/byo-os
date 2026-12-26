@@ -95,8 +95,8 @@ mod tests {
             domain
         };
         let all = [
-            domain("dock", "icon-size = 64\nedge = { side = 'left' }\n"),
-            domain("notes", "size = 12\nfont = 'Dock Sans'\n"),
+            domain("deck", "icon-size = 64\nedge = { side = 'left' }\n"),
+            domain("notes", "size = 12\nfont = 'Deck Sans'\n"),
             domain("lock", ""),
         ];
         let show = |text: &str| {
@@ -104,12 +104,12 @@ mod tests {
             let hits = hits.map(|h| format!("{} {}", h.domain, show_path(&h.path)));
             hits.collect::<Vec<_>>().join(", ")
         };
-        assert_eq!(show("SIZE"), "notes size, dock icon-size");
+        assert_eq!(show("SIZE"), "notes size, deck icon-size");
         assert_eq!(
-            show("dock"),
-            "dock edge, dock edge.side, dock icon-size, notes font"
+            show("deck"),
+            "deck edge, deck edge.side, deck icon-size, notes font"
         );
-        assert_eq!(show("dock left"), "dock edge.side");
+        assert_eq!(show("deck left"), "deck edge.side");
         // What it means counts, too.
         assert!(show("minutes").contains("lock after"));
         assert_eq!(show(" "), "");

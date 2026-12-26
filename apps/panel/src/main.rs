@@ -7,6 +7,7 @@ mod controls;
 mod draw;
 mod system;
 mod tasks;
+mod windows;
 
 use std::collections::HashMap;
 use std::io::{self, Read, Write};
@@ -29,7 +30,9 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 21] = [
+const OBSERVED: [&str; 23] = [
+    "window-manager",
+    "space",
     "locker",
     "process",
     "application",
@@ -112,6 +115,7 @@ struct Panel<W: Write> {
     system: system::System,
     controls: controls::Controls,
     calendar: calendar::Calendar,
+    windows: windows::Windows,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -138,6 +142,7 @@ impl<W: Write> Panel<W> {
             system: system::System::default(),
             controls: controls::Controls::default(),
             calendar: calendar::Calendar::default(),
+            windows: windows::Windows::default(),
             is_colorful: false,
         }
     }
@@ -173,6 +178,12 @@ impl<W: Write> Panel<W> {
             }
             let logo = [Prop::val("key", "logo"), Prop::val("domain", "panel")];
             em.upsert("setting", "logo", &logo)?;
+            let hide = [
+                Prop::val("domain", "panel"),
+                Prop::val("key", "hide"),
+                Prop::val("default", "fullscreen"),
+            ];
+            em.upsert("setting", "hide", &hide)?;
             let first = [
                 Prop::val("domain", "calendar"),
                 Prop::val("key", "week-starts-on"),
@@ -334,6 +345,9 @@ impl<W: Write> Panel<W> {
             self.are_tasks_open = false;
             self.controls.is_open = false;
             self.calendar.is_open = false;
+            return;
+        }
+        if self.windows_event(kind, view, props, now) {
             return;
         }
         if self.calendar_event(kind, view, seat) {
@@ -689,6 +703,7 @@ impl<W: Write> Panel<W> {
     /// Those whose time is over are only in the list any more, if they are worth it.
     fn expire(&mut self, now: Instant) {
         self.controls.expire(now);
+        self.move_bar(now);
         let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
         let over = self.popups.iter().filter(|(_, p)| is_over(p));
         let over: Vec<_> = over.map(|(id, _)| id.clone()).collect();
@@ -706,13 +721,15 @@ impl<W: Write> Panel<W> {
 
     fn next_expiry(&self) -> Option<Instant> {
         let popups = self.popups.values().filter_map(|p| p.until);
-        popups.chain(self.controls.next_expiry()).min()
+        let others = [self.controls.next_expiry(), self.next_move()];
+        popups.chain(others.into_iter().flatten()).min()
     }
 
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
         self.show_menu();
         self.draw_programs(false);
+        self.place_bar();
         let new = draw::all(self, &LOOK);
         let mut commands = String::new();
         for (place, parts) in &new {

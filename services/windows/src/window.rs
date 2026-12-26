@@ -8,8 +8,9 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::controls::{Look, Use};
+use crate::morph::Morph;
 use crate::tiles::Tile;
-use crate::views::Shift;
+use crate::views::{Shift, Speed};
 use crate::{flag, number, prop};
 
 /// Height of the title bar.
@@ -66,19 +67,20 @@ impl Mode {
         }
     }
 
-    /// What a window fills in it, unless it can be anywhere
-    pub fn area(self, screen: Size, free: Area) -> Option<Area> {
+    /// What a window fills in it, unless it can be anywhere. `whole` is all that the full screen gets.
+    pub fn area(self, whole: Area, free: Area) -> Option<Area> {
         Some(match self {
             Self::Floating => return None,
             Self::Maximized => free,
             Self::Tile(tile) => tile.within(free),
-            Self::Fullscreen => Area {
-                at: Point::default(),
-                size: screen,
-            },
+            Self::Fullscreen => whole,
         })
     }
 }
+
+/// The order of windows in the dock, also while it covers one in the full screen. What it draws over
+/// them has 653000.
+const IN_DOCK: i64 = 651_000;
 
 /// How much of the width of a window has to be on the screen.
 const REACHABLE: f64 = 80.0;
@@ -229,6 +231,14 @@ pub struct Window {
     pub gone_at: Option<Instant>,
     /// When it starts to come from the dock
     pub comes_at: Option<Instant>,
+    /// The dock shows it, much smaller, while it is minimized.
+    pub in_dock: bool,
+    /// How fast a finger has thrown it to the dock
+    pub thrown: Option<Speed>,
+    /// It gets larger or smaller.
+    pub morph: Option<Morph>,
+    /// Nobody has used the bar at the bottom for a while.
+    pub rests: bool,
     /// Something in it was pressed that can be dragged, so it isn't in front yet.
     pub raises_on_click: bool,
     /// All windows are shown, and this one can be chosen.
@@ -286,6 +296,10 @@ impl Window {
             is_gone: false,
             gone_at: None,
             comes_at: None,
+            in_dock: false,
+            thrown: None,
+            morph: None,
+            rests: false,
             raises_on_click: false,
             in_overview: false,
         }
@@ -513,11 +527,11 @@ impl Window {
 
     /// An app may not be able to get as small as the part of the screen that it should fill. Then it
     /// covers more of the others, rather than being outside of the screen.
-    pub fn keep_in_tile(&mut self, screen: Size, free: Area) {
+    pub fn keep_in_tile(&mut self, whole: Area, free: Area) {
         let Mode::Tile(_) = self.mode else {
             return;
         };
-        let Some(area) = self.mode.area(screen, free) else {
+        let Some(area) = self.mode.area(whole, free) else {
             return;
         };
         let fit = |at: f64, size: f64, start: f64, all: f64| at.min(start + all - size).max(start);
@@ -529,9 +543,9 @@ impl Window {
 
     /// Put it where its mode wants it to be. Returns how large its content should be, or
     /// `None` if that is up to the app.
-    pub fn arrange(&mut self, screen: Size, free: Area) -> Option<Size> {
+    pub fn arrange(&mut self, whole: Area, free: Area) -> Option<Size> {
         self.dragged = None;
-        let Some(Area { at, size }) = self.mode.area(screen, free) else {
+        let Some(Area { at, size }) = self.mode.area(whole, free) else {
             self.at = self.floating.0;
             let size = self.floating.1;
             return (size.w > 0.0).then_some(size);
@@ -541,6 +555,15 @@ impl Window {
             w: size.w,
             h: size.h - self.bar(),
         })
+    }
+
+    /// What is minimized may be shown in the dock, so it is in front of that.
+    fn drawn_order(&self) -> i64 {
+        match self.in_dock {
+            // They don't cover each other there, except for dialogs, which stay in front.
+            true => IN_DOCK + self.order.rem_euclid(1000),
+            false => self.order,
+        }
     }
 
     /// Events are only asked for while they matter, as there are many of them.
@@ -569,7 +592,7 @@ impl Window {
     }
 
     fn corners(&self) -> &'static str {
-        match self.radius() > 0.0 {
+        match self.radius() > 0.0 || self.shift.is_lifted {
             true if self.is_sheet() => "rounded-b-window",
             true => "rounded-window",
             false => "",
@@ -589,6 +612,8 @@ impl Window {
         let shape = match self.mode {
             Mode::Floating if self.is_undecorated() => self.shape,
             Mode::Floating => Shape::Rect,
+            // One sees what is behind it.
+            _ if self.shift.is_lifted => Shape::Rect,
             _ => Shape::Own,
         };
         let (rect, alpha, outline) = match shape {
@@ -648,7 +673,7 @@ impl Window {
         let class = format!("absolute overflow-clip pointer-events-none {shown}");
         let mut props = vec![
             Prop::val("class", class),
-            Prop::val("order", self.order.to_string()),
+            Prop::val("order", self.drawn_order().to_string()),
             length("left", self.at.x - SHEET_SIDE),
             length("top", self.at.y),
             length("width", self.size.w + 2.0 * SHEET_SIDE),
@@ -656,7 +681,7 @@ impl Window {
         ];
         // It gets smaller around its middle, which isn't that of the sheet.
         let mut shift = self.shift;
-        shift.y -= (1.0 - shift.scale) * SHEET_BELOW / 2.0;
+        shift.y -= (1.0 - shift.scale * shift.stretch.1) * SHEET_BELOW / 2.0;
         props.extend(shift.props());
         props
     }
@@ -676,7 +701,7 @@ impl Window {
         }
         let class = self.frame_class();
         let (x, y) = (format!("{}", self.at.x), format!("{}", self.at.y));
-        let (order, events) = (self.order.to_string(), self.events());
+        let (order, events) = (self.drawn_order().to_string(), self.events());
         byo_write!(em,
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
@@ -748,7 +773,7 @@ impl Window {
         let bar = self.bar();
         let mut root = vec![
             Prop::val("class", self.frame_class()),
-            Prop::val("order", self.order.to_string()),
+            Prop::val("order", self.drawn_order().to_string()),
             Prop::val("events", self.events()),
             length("left", self.at.x),
             length("top", self.at.y),

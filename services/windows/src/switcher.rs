@@ -17,7 +17,7 @@ use crate::{Daemon, prop};
 const SHOWS: Duration = Duration::from_millis(130);
 
 /// Names, and their keys on a Mac and elsewhere
-const SHORTCUTS: [(&str, &str, &str); 7] = [
+const SHORTCUTS: [(&str, &str, &str); 8] = [
     ("switch-next", "Meta+Tab Alt+Tab", "Alt+Tab"),
     (
         "switch-previous",
@@ -31,6 +31,7 @@ const SHORTCUTS: [(&str, &str, &str); 7] = [
     ),
     ("show-all", "Ctrl+ArrowUp LaunchA", "Meta+Tab LaunchA"),
     ("show-app", "Ctrl+ArrowDown", "Meta+Backquote"),
+    ("show-desktop", "Meta+F3", "Meta+D"),
     ("space-previous", "Ctrl+ArrowLeft", "Ctrl+Meta+ArrowLeft"),
     ("space-next", "Ctrl+ArrowRight", "Ctrl+Meta+ArrowRight"),
 ];
@@ -89,18 +90,11 @@ impl Daemon {
                     self.activate(&next, &seat)?;
                 }
             }
-            ("activate", "show-all" | "show-app") if self.overview.is_some() => {
-                self.close_overview()?;
-                self.activate_next(&seat)?;
-            }
-            ("activate", "show-all") => self.open_overview(None, &seat)?,
-            ("activate", "show-app") => {
-                let active = self.stack.iter().rev().find(|w| self.windows[*w].active);
-                let active = active.cloned();
-                self.open_overview(active, &seat)?;
-            }
-            ("activate", "space-next") => self.step_space(1, &seat)?,
-            ("activate", "space-previous") => self.step_space(-1, &seat)?,
+            ("activate", "show-all") => return self.act("show-windows", &seat),
+            ("activate", "show-app") => return self.act("show-app-windows", &seat),
+            ("activate", "show-desktop") => return self.act("show-desktop", &seat),
+            ("activate", "space-next") => return self.act("next-space", &seat),
+            ("activate", "space-previous") => return self.act("previous-space", &seat),
             _ => return Ok(false),
         }
         Ok(true)

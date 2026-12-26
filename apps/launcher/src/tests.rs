@@ -285,3 +285,72 @@ fn searching_for_files() {
         "?open 0 apps:opener paths=\"/x/b.txt\"",
     );
 }
+
+#[test]
+fn minimized_windows_in_the_dock() {
+    let mut t = start();
+    let out = t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 title=One");
+    // Windows know where their app is, before they need it.
+    has(&out, "+dock-place place-");
+    has(&out, "window=x:1");
+    assert!(!out.contains("shows"), "{out}");
+    let number = t.launcher.number("w:1");
+    let out = t.send("@window-info w:1 minimized");
+    has(&out, &format!("+view mini-{number} "));
+    has(&out, &format!("+view cover-{number} "));
+    has(&out, "width=68 height=44 shows");
+    let out = t.send(&format!("!click 0 cover-{number} seat=c:s"));
+    has(&out, ".activate x:1 seat=c:s");
+    // Or else they are only in the icon.
+    let out = t.send("!change 0 dock-minimize value=true");
+    has(&out, &format!("-view cover-{number}"));
+    has(&out, "width=44 height=44\n");
+    has(
+        &t.send("-window-info w:1"),
+        &format!("-dock-place place-{number}"),
+    );
+}
+
+#[test]
+fn places_of_the_dock() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800 +window-manager w:manager desktop-shown");
+    let out = t.send("!pointerdown 0 glass button=2 client-x=5 client-y=6 seat=c:s");
+    has(&out, "+popup menu x=5 y=6 seat=c:s");
+    has(&out, "+menu-item menu-1 label=\"Show desktop\" checked");
+    has(
+        &t.send("!activate 0 menu-2 seat=c:s"),
+        ".set dock-position value=left",
+    );
+    has(
+        &t.send("!activate 0 menu-0 seat=c:s"),
+        ".show-windows w:manager seat=c:s",
+    );
+    t.send("!close 0 menu");
+    let out = t.send("!change 0 dock-position value=left");
+    has(&out, "+reserve space left=76 dock");
+    has(&out, "items-start justify-center pl-2");
+
+    // It hides, and is there while the pointer is.
+    let out = t.send("!change 1 dock-autohide value=true");
+    has(&out, "+reserve space side=left dock");
+    has(&out, "translate-x=-84");
+    has(&out, "+view edge ");
+    let now = Instant::now();
+    t.launcher.place_event("pointerenter", "edge", now);
+    t.launcher.move_dock(now + Duration::from_millis(200));
+    has(&t.send("!ack x 0"), "translate-x=0");
+    t.launcher.place_event("pointerleave", "glass", now);
+    t.launcher.move_dock(now + Duration::from_millis(600));
+    has(&t.send("!ack x 0"), "translate-x=-84");
+}
+
+#[test]
+fn the_active_app_while_one_sees_the_desktop() {
+    let mut t = start();
+    t.send("+window-info w:1 window=x:1 app-id=org.x.alpha order=1 active");
+    t.send("+window-manager w:manager desktop-shown");
+    let a = t.launcher.number("a");
+    let out = t.send(&format!("!click 0 app-{a} button=0 seat=c:s"));
+    has(&out, ".activate x:1 seat=c:s");
+}

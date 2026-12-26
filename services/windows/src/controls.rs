@@ -91,6 +91,16 @@ fn tray_width(buttons: usize) -> f64 {
 }
 
 impl Side {
+    pub fn parse(name: &str) -> Option<Self> {
+        Some(match name {
+            "left" => Self::Left,
+            "top" => Self::Top,
+            "right" => Self::Right,
+            "bottom" => Self::Bottom,
+            _ => return None,
+        })
+    }
+
     /// The one that something takes the most space at: left, top, right or bottom
     pub fn of(reserved: [f64; 4]) -> Self {
         let sides = [Self::Left, Self::Top, Self::Right, Self::Bottom];
@@ -428,7 +438,7 @@ impl Window {
             // Fingers need more than what one sees.
             let (class, events) = match is_open {
                 true => ("w-52 h-full pb-2", "pointerdown"),
-                false => ("w-44 h-6 pb-[7px]", "pointerdown,click"),
+                false => ("w-44 h-6 pb-[7px]", "pointerdown,click,pointerenter"),
             };
             let handle = [
                 Prop::val(
@@ -440,12 +450,16 @@ impl Window {
             em.upsert_with("view", &part("handle"), &handle, |em| {
                 let look = match is_open {
                     true => format!("w-[204px] h-9 p-1 {TRAY_LOOK}"),
-                    // It can be seen on anything.
-                    false => "w-32 h-[5px] p-0 bg-fg-muted bubble-0 mirror-0".to_owned(),
+                    // It can be seen on anything, but doesn't have to be all the time.
+                    false => {
+                        let color = if self.rests { "bg-fg-muted/30" } else { "bg-fg-muted" };
+                        format!("w-32 h-[5px] p-0 {color} bubble-0 mirror-0")
+                    }
                 };
+                let line = if self.rests { "0.12" } else { "0.4" };
                 let pill = [
                     Prop::val("class", format!("flex-row justify-center gap-2 rounded-full overflow-clip transition-all duration-200 ease-out {look}")),
-                    Prop::val("outline", "hairline rgba(0,0,0,0.4)"),
+                    Prop::val("outline", format!("hairline rgba(0,0,0,{line})")),
                 ];
                 em.upsert_with("view", &part("pill"), &pill, |em| {
                     let shown = if is_open { "" } else { "hidden" };

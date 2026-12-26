@@ -36,6 +36,9 @@ What is here applies to all of them:
 | `application`                 | [Installed apps](apps/APPS.md)          | `*.desktop` files   |
 | `app`                         | [An app that runs](apps/APPS.md#an-app-that-runs-only-once) | `org.freedesktop.Application`, by `app-bus` |
 | `window-info`                 | [Open windows](windows/WINDOWS.md#panels) | `wlr-foreign-toplevel` for Wayland |
+| `window-manager`              | [Showing all windows, or the desktop](windows/WINDOWS.md) |                 |
+| `dock-place`                  | [Where minimized windows go](windows/WINDOWS.md) |                     |
+| `screen-recording`            | [Recording the screen](capture/CAPTURE.md) |                      |
 
 There is no type for these, as they exist already:
 

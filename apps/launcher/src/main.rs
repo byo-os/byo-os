@@ -3,13 +3,14 @@
 //! Any other program can do the same, instead of this one or as well.
 
 mod draw;
+mod place;
 mod stacks;
 
 use std::collections::HashMap;
 use std::io;
 use std::path::PathBuf;
-use std::sync::mpsc;
-use std::time::Instant;
+use std::sync::mpsc::{self, RecvTimeoutError};
+use std::time::{Duration, Instant};
 
 use byo::protocol::Command;
 use byo::tree::{ObjectState, ObjectTree, PropValue};
@@ -20,7 +21,11 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 use byo_kit::{find, folders};
 
-const OBSERVED: [&str; 9] = [
+use place::{Place, Side};
+
+const OBSERVED: [&str; 11] = [
+    "window-manager",
+    "space",
     "search",
     "system-menu",
     "console",
@@ -34,6 +39,13 @@ const OBSERVED: [&str; 9] = [
 
 /// What opens it
 const KEYS: &str = "Meta Meta+Space";
+
+/// Our objects for settings, their keys in the domain `dock`, and what counts without them
+const SETTINGS: [(&str, &str, &str); 3] = [
+    ("dock-position", "position", "bottom"),
+    ("dock-autohide", "autohide", "false"),
+    ("dock-minimize", "minimize-into-app", "false"),
+];
 
 /// How many things are found at most.
 const MOST: usize = 8;
@@ -96,6 +108,13 @@ enum Does {
     /// Folders in the dock: show them in Files, or have them there no longer
     OpenFolder(usize),
     DropFolder(usize),
+    /// What the window daemon does with all windows
+    Windows(&'static str),
+    /// Those of the app that the menu is for
+    AppWindows,
+    CloseWindow(String),
+    /// A setting of the dock, and its new value
+    Set(&'static str, &'static str),
 }
 
 struct Launcher {
@@ -134,12 +153,16 @@ struct Launcher {
     stacks: Vec<PathBuf>,
     stack: Option<usize>,
     hovered_stack: Option<usize>,
+    /// The same for windows that are minimized
+    hovered_mini: Option<usize>,
     /// Where something is held over the dock, and since when
     held: Option<(String, Instant)>,
     /// What was dropped on something, by the number of the request for it
     dropped: HashMap<u64, (String, String, Option<String>)>,
-    /// How wide the screen is
+    /// How large the screen is
     width: f64,
+    height: f64,
+    place: Place,
     /// Files that fit what is searched for, and the last request for them
     files_found: Vec<(PathBuf, String)>,
     asked: Option<u64>,
@@ -185,9 +208,12 @@ impl Launcher {
             }),
             stack: None,
             hovered_stack: None,
+            hovered_mini: None,
             held: None,
             dropped: HashMap::new(),
             width: 1280.0,
+            height: 800.0,
+            place: Place::default(),
             files_found: Vec::new(),
             asked: None,
             side: Parts::default(),
@@ -216,13 +242,17 @@ impl Launcher {
     fn start(&self) {
         self.out.batch(|em| {
             em.observe_many(&OBSERVED)?;
-            em.upsert(
-                "reserve",
-                "space",
-                &[val("bottom", draw::HEIGHT.to_string()), flag("dock")],
-            )?;
+            for (name, key, default) in SETTINGS {
+                let props = [
+                    val("domain", "dock"),
+                    val("key", key),
+                    val("default", default),
+                ];
+                em.upsert("setting", name, &props)?;
+            }
             em.upsert("shortcut", "key", &[val("keys", KEYS)])
         });
+        self.reserve();
         let mut page = Page::new(());
         draw::frame(&mut page);
         page.send(&self.out);
@@ -535,6 +565,10 @@ impl Launcher {
             if all.last() != Some(&line) {
                 all.push(line.clone());
             }
+            if windows.len() > 1 {
+                let label = "Show all windows".to_owned();
+                all.push((Some(Does::AppWindows), label, false));
+            }
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
             all.push((Some(Does::Keep(!is_kept)), "Keep in dock".into(), is_kept));
         }
@@ -549,6 +583,49 @@ impl Launcher {
         }
         self.show_menu(app, &all, at, seat);
         self.hovered = None;
+    }
+
+    /// What one can do with the dock itself
+    fn open_dock_menu(&mut self, props: &[Prop], seat: Option<&str>) {
+        let at = ["x", "y"].map(|n| {
+            let name = format!("client-{n}");
+            val(n, get(props, &name).unwrap_or("0"))
+        });
+        let item = |does, label: &str, is_checked| (Some(does), label.to_owned(), is_checked);
+        let line = (None, String::new(), false);
+        let (hides, into_app) = (self.place.hides, self.place.into_app);
+        let other = |is_set: bool| if is_set { "false" } else { "true" };
+        let mut all = vec![
+            item(Does::Windows("show-windows"), "All windows", false),
+            item(
+                Does::Windows("show-desktop"),
+                "Show desktop",
+                self.is_desktop_shown(),
+            ),
+            line.clone(),
+        ];
+        for (side, label) in [
+            (Side::Left, "At the left"),
+            (Side::Bottom, "At the bottom"),
+            (Side::Right, "At the right"),
+        ] {
+            let does = Does::Set("dock-position", side.name());
+            all.push(item(does, label, side == self.place.side));
+        }
+        all.extend([
+            line,
+            item(
+                Does::Set("dock-autohide", other(hides)),
+                "Hide automatically",
+                hides,
+            ),
+            item(
+                Does::Set("dock-minimize", other(into_app)),
+                "Minimize into the icon of the app",
+                into_app,
+            ),
+        ]);
+        self.show_menu("", &all, &at, seat);
     }
 
     fn show_menu(
@@ -583,6 +660,22 @@ impl Launcher {
             }
             Does::Keep(is_kept) => self.keep(app, is_kept),
             Does::System(name) => self.choose_system(name, seat),
+            Does::Windows(message) => self.ask_windows(message, seat),
+            Does::AppWindows => {
+                let items = self.items();
+                let item = items.iter().find(|i| i.app == app);
+                if let Some(last) = item.and_then(|i| i.windows.last()) {
+                    // They are those of the active app.
+                    self.tell_window("activate", last, seat);
+                    self.ask_windows("show-app-windows", seat);
+                }
+            }
+            Does::CloseWindow(window) => self.tell_window("close", &window, seat),
+            Does::Set(setting, value) => {
+                // It comes back as an event, also if someone else changes it.
+                self.out
+                    .batch(|em| em.message("set", setting, &[val("value", value)]));
+            }
             Does::OpenFolder(at) => {
                 if let Some(path) = self.stacks.get(at).cloned() {
                     self.open_file(&path, seat);
@@ -623,6 +716,10 @@ impl Launcher {
     fn use_item(&mut self, item: &Item, seat: Option<&str>) {
         let is_active = |w: &&String| self.tree.get(w).is_some_and(|w| is(w, "active"));
         match (item.windows.iter().find(is_active), item.windows.last()) {
+            // Although it is active, one doesn't see it.
+            (Some(active), _) if self.is_desktop_shown() => {
+                self.tell_window("activate", active, seat);
+            }
             (Some(active), _) if item.windows.len() == 1 => {
                 self.tell_window("minimize", active, seat);
             }
@@ -672,14 +769,44 @@ impl Launcher {
             }
             return true;
         }
+        if self.place_event(kind, view, Instant::now()) {
+            return true;
+        }
+        if kind == "change" && view.starts_with("dock-") {
+            self.set_place(view, get(props, "value").unwrap_or_default());
+            return true;
+        }
         let (part, number) = match view.rsplit_once('-') {
             Some((part, number)) => (part, number.parse::<usize>().ok()),
             None => (view, None),
         };
         match (kind, part, number) {
             ("resize", "bar", _) => {
-                if let Some(width) = get(props, "width").and_then(|w| w.parse().ok()) {
-                    self.width = width;
+                let side = |name| get(props, name).and_then(|v| v.parse().ok());
+                self.width = side("width").unwrap_or(self.width);
+                self.height = side("height").unwrap_or(self.height);
+            }
+            ("pointerdown", "glass", _) if button == "2" => self.open_dock_menu(props, seat),
+            ("pointerdown", "glass", _) => return false,
+            ("pointerenter", "cover", _) => self.hovered_mini = number,
+            ("pointerleave", "cover", _) if self.hovered_mini == number => {
+                self.hovered_mini = None;
+            }
+            ("click", "cover", Some(number)) => {
+                if let Some(window) = self.numbers.get(number).cloned() {
+                    self.open(false, seat);
+                    self.hovered_mini = None;
+                    self.tell_window("activate", &window, seat);
+                }
+            }
+            ("pointerdown", "cover", Some(number)) => {
+                let window = self.numbers.get(number).filter(|_| button == "2");
+                if let Some(window) = window.cloned() {
+                    let all = [
+                        (Some(Does::Show(window.clone())), "Show".to_owned(), false),
+                        (Some(Does::CloseWindow(window)), "Close".to_owned(), false),
+                    ];
+                    self.show_menu("", &all, &[val("at", view)], seat);
                 }
             }
             ("pointerdown", "start", _) => {}
@@ -747,8 +874,7 @@ impl Launcher {
                 let is_open = self.stack == Some(at);
                 self.open(false, seat);
                 if !is_open {
-                    let x = get(props, "client-x").and_then(|x| x.parse().ok());
-                    self.open_stack(at, x.unwrap_or(0.0));
+                    self.open_stack(at, self.along(props));
                 }
             }
             ("pointerdown", "stack", Some(at)) if button == "2" => {
@@ -911,8 +1037,10 @@ impl Launcher {
     fn draw(&mut self) {
         let mut page = Page::new(());
         let items = self.items();
-        let parts = draw::dock(self, &items);
+        let minis = self.minis();
+        let parts = draw::dock(self, &items, &minis);
         self.dock.update("dock", parts, &mut page);
+        self.draw_place(&items, &minis, &mut page);
         if self.is_open {
             let found = self.found();
             self.current = self.current.min(found.len().saturating_sub(1));
@@ -985,12 +1113,24 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(commands)));
     });
     launcher.draw();
-    while let Ok(first) = inputs.recv() {
-        launcher.update(first);
-        // Whatever else there is, too, before it is drawn
-        while let Ok(more) = inputs.try_recv() {
-            launcher.update(more);
+    loop {
+        let wait = launcher
+            .next_move()
+            .map_or(Duration::from_secs(3600), |at| {
+                at.saturating_duration_since(Instant::now())
+            });
+        match inputs.recv_timeout(wait) {
+            Ok(first) => {
+                launcher.update(first);
+                // Whatever else there is, too, before it is drawn
+                while let Ok(more) = inputs.try_recv() {
+                    launcher.update(more);
+                }
+            }
+            Err(RecvTimeoutError::Timeout) => {}
+            Err(RecvTimeoutError::Disconnected) => break,
         }
+        launcher.move_dock(Instant::now());
         launcher.draw();
     }
 }

@@ -678,6 +678,11 @@ fn watch(sender: Sender<Input>) -> Option<notify::RecommendedWatcher> {
     let mut watcher = watcher
         .inspect_err(|e| tracing::warn!("can't see changes: {e}"))
         .ok()?;
+    // That of the user has to be there, or else we wouldn't see the first app that is put there.
+    let own = types::data_folders().pop();
+    if let Some(own) = own {
+        let _ = std::fs::create_dir_all(own.join("applications"));
+    }
     for folder in types::data_folders() {
         // Many of these don't exist.
         let _ = watcher.watch(&folder.join("applications"), RecursiveMode::Recursive);
@@ -694,6 +699,7 @@ fn main() {
         em.observe_many(&[
             "appearance",
             "window-info",
+            "window-manager",
             "process",
             "crash",
             "app",

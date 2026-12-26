@@ -171,6 +171,25 @@ X-BYO-Protocol=true
 `emoji:🌎+🕸` for an emoji of Nudge around another. `emoji:here` is the globe with the time zone of
 the computer.
 
+### Entries that send a message
+
+Something that isn't a program can be among the apps, too. With `X-BYO-Window-Manager`, `Exec` isn't
+needed, and nothing is started. The window daemon gets that
+[message](../windows/WINDOWS.md#all-windows-at-once) instead:
+
+```ini
+[Desktop Entry]
+Type=Application
+Name=Show Desktop
+Icon=user-desktop
+X-BYO-Window-Manager=show-desktop
+OnlyShowIn=BYO;
+```
+
+It never runs or has windows, so there is no dot in the dock and no menu bar, and the active window stays
+active. People can keep it in the dock, where another click goes back. The answer to `?launch` has no
+`process` in it. “All Windows” and “Show Desktop” in `apps/launcher/entries` are made like this.
+
 With `Terminal=true`, it runs in a window of `byo-terminal`, or in `$TERMINAL` if someone wants
 another.
 

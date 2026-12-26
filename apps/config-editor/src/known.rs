@@ -14,12 +14,13 @@ pub struct Known {
 }
 
 /// Domains, and what they are for
-pub static DOMAINS: [(&str, &str); 17] = [
+pub static DOMAINS: [(&str, &str); 18] = [
     ("appearance", "Colors, sizes and icons"),
     ("browser", "The browser"),
     ("calendar", "Calendars"),
     ("commands", "The command palette"),
     ("desktop", "The wallpaper, and the files on it"),
+    ("dock", "The dock"),
     ("files", "How folders are shown"),
     ("global", "For all domains without the key"),
     ("keys", "What keys do"),
@@ -51,7 +52,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 46] = [
+static KEYS: [Known; 55] = [
     key("appearance", "color-scheme", "'dark'", &["dark", "light"],
         "Whether everything is dark or light."),
     key("appearance", "accent", "'multicolor'", &["multicolor", "#3b82f6", "#8b5cf6", "#ec4899", "#ef4444", "#f97316", "#eab308", "#22c55e", "#71717a"],
@@ -98,8 +99,16 @@ static KEYS: [Known; 46] = [
         "There are files on the desktop."),
     key("desktop", "stacks", "false", &[],
         "Files of the same kind are on top of each other."),
+    key("desktop", "stack-by", "'kind'", &["kind", "opened", "added", "modified", "created", "size", "name", "tags", "app"],
+        "What files in a stack have in common."),
     key("desktop", "folder", "''", &[],
         "The path of the folder that is on the desktop, if it isn’t the usual one."),
+    key("dock", "position", "'bottom'", &["bottom", "left", "right"],
+        "The side of the screen that the dock is at."),
+    key("dock", "autohide", "false", &[],
+        "The dock is only there while the pointer is at that side."),
+    key("dock", "minimize-into-app", "false", &[],
+        "Minimized windows are in the icon of their app, instead of being pictures in the dock."),
     key("files", "view", "'grid'", &["grid", "list", "tree", "columns"],
         "How new windows show files."),
     key("files", "sort", "'name'", &["name", "size", "modified", "kind"],
@@ -126,6 +135,8 @@ static KEYS: [Known; 46] = [
         "This app has said once that wrong values can break something."),
     key("panel", "logo", "''", &["", "color"],
         "With “color”, the logo at the start of the menu bar has its own colors."),
+    key("panel", "hide", "'fullscreen'", &["fullscreen", "never", "always"],
+        "When the menu bar is only there while the pointer is at the top of the screen."),
     key("passwords", "lock-after", "10", &[],
         "After how many minutes the file with the passwords is locked, if nobody uses it. With 0, that never happens."),
     key("search", "content", "true", &[],
@@ -140,6 +151,14 @@ static KEYS: [Known; 46] = [
         "The side that the buttons of windows are at."),
     key("windows", "handle", "'auto'", &["auto", "always", "never"],
         "When windows have a bar at the bottom to move them with a finger. With “auto”, that is once someone has used touch."),
+    key("windows", "corner-top-left", "'none'", &["none", "windows", "app-windows", "desktop"],
+        "What the pointer does in the top left corner of the screen: show all windows, those of the app, or the desktop."),
+    key("windows", "corner-top-right", "'none'", &["none", "windows", "app-windows", "desktop"],
+        "What the pointer does in the top right corner of the screen: show all windows, those of the app, or the desktop."),
+    key("windows", "corner-bottom-left", "'none'", &["none", "windows", "app-windows", "desktop"],
+        "What the pointer does in the bottom left corner of the screen: show all windows, those of the app, or the desktop."),
+    key("windows", "corner-bottom-right", "'none'", &["none", "windows", "app-windows", "desktop"],
+        "What the pointer does in the bottom right corner of the screen: show all windows, those of the app, or the desktop."),
     key("wine", "prefixes", "['~/.wine']", &[],
         "The folders with programs for Windows that should look like all others."),
     key("global", "*", "''", &[],

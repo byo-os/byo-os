@@ -390,7 +390,7 @@ mod tests {
             (name.to_owned(), domain)
         };
         [
-            domain("dock", "edge = { side = 'left', more = { a = 1 } }\n"),
+            domain("deck", "edge = { side = 'left', more = { a = 1 } }\n"),
             domain("org.byo.A", ""),
             domain("org.byo.B", "'x.y' = 1\n"),
             domain("org.gnome.C", ""),
@@ -420,11 +420,11 @@ mod tests {
         // There is only one with `com`, so that is no folder.
         assert_eq!(
             show(&tree, &["", "org"]),
-            "-Computer\n com.example.D\n +dock\n -org\n  +byo\n  gnome.C"
+            "-Computer\n com.example.D\n +deck\n -org\n  +byo\n  gnome.C"
         );
         assert_eq!(
-            show(&tree, &["", "dock", "dock.edge", "org", "org.byo"]),
-            "-Computer\n com.example.D\n -dock\n  -edge\n   more\n -org\n  -byo\n   A\n   B\n  gnome.C"
+            show(&tree, &["", "deck", "deck.edge", "org", "org.byo"]),
+            "-Computer\n com.example.D\n -deck\n  -edge\n   more\n -org\n  -byo\n   A\n   B\n  gnome.C"
         );
         let domain = |name: &str| (name.to_owned(), Domain::new(name));
         let both = [domain("a"), domain("a.b"), domain("..c"), domain("..d")].into();
@@ -436,7 +436,7 @@ mod tests {
     fn only_what_was_changed() {
         let mut domains = domains();
         domains.insert("new".into(), Domain::new("new"));
-        let place = Place::Domain("dock".into());
+        let place = Place::Domain("deck".into());
         let tree = Tree::new(&domains, true, &place);
         assert!(!show(&tree, &[""]).contains("new"));
         let names = |place: &Place| {
@@ -458,9 +458,9 @@ mod tests {
             let lines = lines.map(|l| format!("{} {} {} {}", l.name, l.kind, l.text, l.is_own));
             lines.collect::<Vec<_>>().join("\n")
         };
-        assert_eq!(show("dock"), "edge Table 2 keys true\nsize Number 48 false");
+        assert_eq!(show("deck"), "edge Table 2 keys true\nsize Number 48 false");
         assert_eq!(
-            show("dock.edge"),
+            show("deck.edge"),
             "more Table 1 key true\nside Text left true"
         );
         assert_eq!(
@@ -474,12 +474,12 @@ mod tests {
         let domains = domains();
         let tree = Tree::new(&domains, false, &Place::Root);
         let show = |text: &str| tree.find(text).map(|p| tree.address(&p));
-        let side = Some("Computer › dock › edge › side".to_owned());
+        let side = Some("Computer › deck › edge › side".to_owned());
         for text in [
-            "dock.edge.side",
-            "Computer › dock › edge › side",
-            "computer\\Dock\\edge\\side",
-            " dock/edge/side ",
+            "deck.edge.side",
+            "Computer › deck › edge › side",
+            "computer\\Deck\\edge\\side",
+            " deck/edge/side ",
         ] {
             assert_eq!(show(text), side, "{text}");
         }
@@ -489,7 +489,7 @@ mod tests {
         assert_eq!(show("org.byo.B.x.y").as_deref(), key);
         assert_eq!(show("org.byo.B.\"x.y\"").as_deref(), key);
         assert_eq!(show("Computer › org › byo › B › x.y").as_deref(), key);
-        assert_eq!(show("dock.nothing"), None);
+        assert_eq!(show("deck.nothing"), None);
         assert_eq!(show("nothing"), None);
         let place = tree.find("org.byo.B.x.y").unwrap();
         assert_eq!(place.written(), "org.byo.B.\"x.y\"");

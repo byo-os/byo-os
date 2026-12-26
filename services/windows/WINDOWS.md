@@ -109,6 +109,10 @@ minimizes it. Usually it is only there once someone has used touch.
 `byo-settings write windows buttons right` puts the buttons on the other side, and `handle` is `auto`,
 `always` or `never`, for the bar.
 
+The button for the size has a menu with the full screen, halves and other desktops. It opens with the
+second button of the pointer, by holding the first one, or by pointing at it for a second. The title
+bar has the same menu, as does the strip with our buttons, if the content does nothing with that click.
+
 ## Other events
 
 - `!close`: someone wants to close it. The app destroys the window, or asks first.
@@ -141,7 +145,24 @@ takes at the edges of the screen. Maximized windows stay out of it. Those that a
 +reserve dock bottom=64 dock
 ```
 
-The flag `dock` is for the one that minimized windows go to.
+The flag `dock` is for the one that minimized windows go to. If it doesn't take any space, as it is
+hidden, `side` says where it is: `left`, `top`, `right` or `bottom`. With the flag `always`, windows
+don't cover the panel in the full screen either.
+
+A dock can say where exactly each window goes, in pixels of the screen:
+
+```
++dock-place place-3 window=notes-app:notes x=412 y=722 width=80 height=50 shows
+```
+
+With `shows`, the window doesn't fade there. It is drawn that small for as long as it is minimized, so
+one still sees what happens in it. It has an `order` from 651000 to 652000, so what the dock draws over
+it, or whatever should get clicks there, needs a higher one.
+
+Where ours are is a setting. In the domain `dock`, `position` is `bottom`, `left` or `right`, `autohide`
+hides the dock until the pointer is at that edge, and with `minimize-into-app`, windows that are minimized
+are only in the icon of their app. In the domain `panel`, `hide` is `never`, `fullscreen` or `always`: when
+the menu bar is only there if the pointer is at the top. Both can be reached like that in the full screen.
 
 What has to be in front of everything, such as the candidates of an input method, should have
 an `order` of more than 1000000.
@@ -175,13 +196,62 @@ There is an object for each, for whoever wants to show them:
 `previous` or `new`.
 
 The overview shows all windows of a space next to each other, with the spaces above them. One picks
-a window, or drags it to another space.
+a window, or drags it to another space. Those that are minimized are below the others. Arrow keys
+and Tab choose, and Enter picks. Scrolling to the side goes to the space there.
+
+## All windows at once
+
+What people do with all windows can be done by any program, as many of the keys for it belong to
+something else, such as the Mac that the desktop runs on. There is one object that takes messages:
+
+```
++window-manager windows:manager overview
+
+.show-windows windows:manager seat=compositor:seat
+```
+
+| Message             | What it does                                                         |
+|---------------------|----------------------------------------------------------------------|
+| `.show-windows`     | Opens the overview, or closes it if it is open                       |
+| `.show-app-windows` | The same with the windows of the active app only                     |
+| `.show-desktop`     | Moves all windows out of the way, or back to exactly where they were |
+| `.next-space`, `.previous-space` | Goes to the space there                                 |
+| `.new-space`        | Adds a desktop, and goes there                                       |
+
+The flags `overview` and `desktop-shown` say what is shown now. The active window stays active while
+the desktop is shown. As soon as another one is used, all of them are back.
+
+`byo-panel` has a menu for this, and `byo-launcher` the menu of the dock and two
+[entries](../apps/APPS.md#entries-that-send-a-message) among the apps, which can be kept in the dock.
+
+Corners of the screen can do it, too. `corner-top-left`, `corner-top-right`, `corner-bottom-left` and
+`corner-bottom-right` in the domain `windows` are `none`, `windows`, `app-windows` or `desktop`.
+
+## How windows move
+
+`left`, `top` and the size are where a window is. Everything that is seen on the way there, or
+in the overview, is only `translate-x`, `translate-y`, `scale-x` and `scale-y`, so nothing has to be laid
+out again (see `views.rs`). They are springs of the compositor, which go on from where they are if
+there is a new target. People who want less motion see everything jump.
+
+If a window gets another size at once, such as when it is maximized, it stays what it was until the
+app has drawn that size, but at most for 250 ms. Then the new one starts as large as the old one was,
+and grows (`morph.rs`).
 
 ## For fingers
 
-If a window fills the screen, swiping up from the bar at the bottom puts it away. Staying there for
-a moment shows the overview instead. At the left or right, it fills that half, and one picks what
-goes into the other.
+If a window fills the screen, it follows a finger on the bar at the bottom from the first pixel, and
+gets smaller around it:
+
+- Up puts it away, and shows the desktop.
+- Up, and staying there for a moment, shows the overview. At the left or right, the window fills that
+  half instead, and one picks what goes into the other.
+- To the right is the window that was used before, and to the left the one after it. All that fill the
+  screen take part, also those that were put away.
+
+What counts is where the finger would have come to rest, so a short and fast swipe is as good as a long
+one. The window goes on with the speed that it had. Until it has arrived, one can grab it again, or
+swipe on to the next one. The bar fades if nobody has used it for 3 seconds. See `swipe.rs`.
 
 ## Keys
 
@@ -191,6 +261,7 @@ goes into the other.
 | Alt+`                 | The next window of the app            |
 | Super+Tab, Super+`    | All windows, or those of the app      |
 | Ctrl+Super+left, right | Another space                         |
+| Super+D               | Show the desktop, and back. Escape goes back, too |
 | Alt+F4                | Close                                 |
 | Super+arrows          | Maximize, restore, left and right half. Two after each other are for a quarter |
 | Super and dragging    | Move the window, wherever it is grabbed. It stays behind others |
@@ -203,6 +274,7 @@ If the `key-bindings` object has `style=mac`, which it does by default (see
 | ⌘Tab, ⇧⌘Tab, ⌘`       | As with Alt, which works as well      |
 | ⌃↑, ⌃↓                | All windows, or those of the app      |
 | ⌃←, ⌃→                | Another space                         |
+| ⌘F3                   | Show the desktop, and back. Escape goes back, too |
 | ⌘M                    | Minimize                              |
 | ⌘H                    | Minimize all windows of the app       |
 | ⌘Q                    | [Quit](../apps/APPS.md#one-app-however-many-processes) the app |

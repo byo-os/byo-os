@@ -904,3 +904,184 @@ fn sheets_leave_a_toolbar_visible() {
     t.open("b", "width=300 height=200 parent=a sheet");
     assert_eq!(t.at("b"), (250.0, 150.0));
 }
+
+/// Everything can be reached without keys: others send messages, and windows have a menu.
+#[test]
+fn messages_for_all_windows() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    let out = t.send(".show-windows windows:manager seat=c:s");
+    has(&out, "+view overview ");
+    has(&out, "+window-manager manager overview");
+    // Again goes back.
+    let out = t.send(".show-windows windows:manager seat=c:s");
+    has(&out, "!activate 1 app:a seat=c:s");
+    assert!(t.0.overview.is_none());
+    has(
+        &t.send(".new-space windows:manager seat=c:s"),
+        "order=1 current",
+    );
+    t.send(".previous-space windows:manager");
+    assert_eq!(t.window("a").shift.x, 0.0);
+
+    let press = |t: &mut Test, part: &str| {
+        t.send(&format!(
+            "!pointerdown 0 app_-a-{part} button=2 client-x=5 client-y=6 seat=c:s"
+        ))
+    };
+    has(&press(&mut t, "bar"), "+popup window-menu x=5 y=6 seat=c:s");
+    has(
+        &press(&mut t, "maximize"),
+        "+popup window-menu at=app_-a-maximize",
+    );
+    let out = t.send("!activate 0 windows:window-menu-fullscreen seat=c:s");
+    has(&out, "mode=fullscreen");
+    has(
+        &t.send("!close 0 windows:window-menu"),
+        "-popup window-menu",
+    );
+    // Only pointing at the button is enough, if one waits.
+    t.pointer("pointerenter", "app_-a-maximize", 0, 0);
+    has(&t.later(1100), "+popup window-menu ");
+    t.pointer("pointerleave", "app_-a-maximize", 0, 0);
+    assert!(!t.later(2500).contains("+popup"));
+}
+
+#[test]
+fn corners_of_the_screen() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300");
+    let out = t.send("!change 0 windows:corner-top-left value=windows");
+    has(&out, "+view hot-top-left ");
+    t.send("!pointerenter 0 windows:hot-top-left seat=c:s");
+    assert!(t.0.overview.is_some());
+    has(
+        &t.send("!change 1 windows:corner-top-left value=none"),
+        "-view hot-top-left",
+    );
+}
+
+#[test]
+fn the_desktop_and_back() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=300 x=0 y=136");
+    t.open("b", "width=400 height=300 x=600 y=136");
+    let show = ".show-desktop windows:manager seat=c:s";
+    has(&t.send(show), "desktop-shown");
+    // Each goes to the side that is closest, and nothing is active that wasn't.
+    assert!(t.window("a").shift.x <= -400.0 && t.window("b").shift.x >= 400.0);
+    assert!(t.window("b").active);
+    let out = t.send(show);
+    assert!(!out.contains("!activate"), "{out}");
+    assert_eq!(t.window("a").shift, Default::default());
+    // Whoever uses a window sees all of them again.
+    t.send(show);
+    t.send(".activate app:a");
+    assert_eq!(t.window("b").shift, Default::default());
+    // From the full screen, one goes to the desktop, and back there.
+    t.send(".fullscreen app:a");
+    t.send(show);
+    assert_eq!(t.0.spaces.current, 1);
+    t.send("!keydown 0 app_-a-root key=Escape seat=c:s");
+    assert_eq!(t.0.spaces.current, t.window("a").space);
+}
+
+#[test]
+fn windows_grow_from_where_they_were() {
+    let mut t = Test::new();
+    t.open("a", "width=400 height=364 x=100 y=136");
+    let before = t.window("a").frame();
+    let seen = |t: &Test| {
+        let window = t.window("a");
+        window.shift.of(window.frame())
+    };
+    t.send(".maximize app:a");
+    // The app hasn't drawn anything yet, so it looks like before.
+    let shift = t.window("a").shift;
+    assert!(shift.is_direct && shift.stretch == (1.0, 1.0));
+    t.open("a", "width=1000 height=764 x=100 y=136");
+    let near = |a: f64, b: f64| (a - b).abs() < 0.01;
+    let from = seen(&t);
+    assert!(near(from.at.x, before.at.x) && near(from.at.y, before.at.y));
+    assert!(near(from.size.w, before.size.w) && near(from.size.h, before.size.h));
+    has(&t.later(100), "scale-x=1.0000 scale-y=1.0000");
+    t.later(1000);
+    assert!(t.window("a").morph.is_none());
+    // One that is dragged is where the pointer is.
+    t.send(".unmaximize app:a");
+    t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    assert_eq!(t.window("a").shift, Default::default());
+}
+
+#[test]
+fn docks_say_where_windows_go() {
+    let mut t = Test::new();
+    t.send("+dock-place launcher:place-1 window=app:a x=300 y=750 width=40 height=40");
+    t.open("a", "width=400 height=300 x=100 y=136");
+    t.send(".minimize app:a");
+    let shift = t.window("a").shift;
+    assert_eq!((shift.x, shift.opacity), (20.0, 0.0));
+    // It stays there, in front of the dock, if that has space for it.
+    let out = t.send("@dock-place launcher:place-1 x=400 shows");
+    has(&out, "order=651");
+    let shift = t.window("a").shift;
+    assert_eq!((shift.x, shift.opacity), (120.0, 1.0));
+    assert!(!t.later(500).contains("hidden"));
+    // All windows are also those that are minimized.
+    t.send(".show-windows windows:manager seat=c:s");
+    assert!(t.0.is_picked_from("app:a") && t.window("a").minimized);
+    t.send("!keydown 0 w:overview key=Enter seat=c:s");
+    assert!(!t.window("a").minimized);
+    assert_eq!(t.window("a").shift, Default::default());
+}
+
+#[test]
+fn swiping_between_windows() {
+    let mut t = Test::new();
+    t.0.set("handle", "always").unwrap();
+    for name in ["a", "b", "c"] {
+        t.open(name, "width=400 height=300 decorations=overlay");
+        t.send(&format!(".maximize app:{name}"));
+        t.open(name, "width=1000 height=800 decorations=overlay");
+    }
+    t.send(".minimize app:b");
+    t.send(".activate app:a");
+    t.send(".activate app:c");
+    // It follows from the first pixel, and the one that was used before is next to it.
+    t.pointer("pointerdown", "app_-c-handle", 500, 790);
+    let moved = |t: &mut Test, name: &str, x: i32| {
+        t.send(&format!(
+            "!pointermove 0 app_-{name}-root client-x={x} client-y=790 buttons=1 seat=c:s"
+        ))
+    };
+    moved(&mut t, "c", 502);
+    assert_eq!(t.window("c").shift.x, 2.0);
+    moved(&mut t, "c", 800);
+    assert_eq!(
+        (t.window("c").shift.x, t.window("a").shift.x),
+        (300.0, -740.0)
+    );
+    let out = t.pointer("pointerup", "app_-c-root", 800, 790);
+    has(&out, "+view swipe-catch");
+    assert!(t.window("a").active && t.window("a").shift.speed.is_some());
+    // While that is on its way, one can go on to the next one, although it was put away.
+    t.pointer("pointerdown", "swipe-catch", 500, 790);
+    moved(&mut t, "a", 501);
+    assert!(t.window("a").shift.is_direct && t.window("a").shift.x < -300.0);
+    moved(&mut t, "a", 1600);
+    t.pointer("pointerup", "app_-a-root", 1600, 790);
+    assert!(t.window("b").active && !t.window("b").minimized);
+    has(&t.later(1000), "-view swipe-catch");
+    assert_eq!(t.window("b").shift, Default::default());
+}
+
+#[test]
+fn panels_that_stay_in_the_full_screen() {
+    let mut t = Test::new();
+    t.send("+reserve panel:space top=32 always +reserve launcher:space side=left dock");
+    t.open("a", "width=400 height=300");
+    has(&t.send(".fullscreen app:a"), "width=1000 height=768");
+    assert_eq!(t.at("a"), (0.0, 32.0));
+    assert_eq!(t.window("a").look.dock, Side::Left);
+    has(&t.send("@reserve panel:space ~always"), "height=800");
+}

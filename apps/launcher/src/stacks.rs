@@ -26,13 +26,19 @@ impl Launcher {
         }
     }
 
-    pub fn open_stack(&mut self, at: usize, x: f64) {
+    pub fn open_stack(&mut self, at: usize, along: f64) {
         self.close_stack();
         let Some(path) = self.stacks.get(at) else {
             return;
         };
         let mut page = Page::new(());
-        draw::open_stack(path, x, self.width, &mut page);
+        let side = self.place.side;
+        let length = if side.is_bottom() {
+            self.width
+        } else {
+            self.height
+        };
+        draw::open_stack(path, along, length, side, self.panel_order(), &mut page);
         page.send(&self.out);
         self.stack = Some(at);
     }
@@ -133,8 +139,7 @@ impl Launcher {
                 if let Some(at) = stack.filter(|_| has_files && since.elapsed() >= HOLD)
                     && self.stack != Some(at)
                 {
-                    let x = get(props, "client-x").and_then(|x| x.parse().ok());
-                    self.open_stack(at, x.unwrap_or(0.0));
+                    self.open_stack(at, self.along(props));
                 }
             }
             "drop" if is_taken => {

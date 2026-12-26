@@ -146,6 +146,8 @@ impl Daemon {
     /// Show another space, with the window that was in front there.
     pub fn show_space(&mut self, space: u64, seat: &str) -> io::Result<()> {
         self.spaces.current = space;
+        self.peek = None;
+        self.end_swipe()?;
         self.activate_next(seat)
     }
 
@@ -177,7 +179,7 @@ impl Daemon {
         {
             let is_away = |w: &String| self.windows.get(w).is_none_or(|w| w.minimized);
             if !space.full.as_ref().is_some_and(is_away) {
-                return self.show_space(space.id, seat);
+                return self.look_at_space(space.id, seat);
             }
             at = at.saturating_add_signed(by);
         }

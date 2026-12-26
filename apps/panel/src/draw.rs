@@ -5,14 +5,14 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, calendar, controls, is, system, tasks, text};
+use crate::{Object, Panel, calendar, controls, is, system, tasks, text, windows};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
 
 /// The places. Those for the bar are in it, notifications and what closes their list are not.
 pub const FRAME: &str = "
-+view bar order=550000 events=pointerdown
++view bar order=550000 events=\"pointerdown, pointerenter, pointerleave\"
   class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
   +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
@@ -131,6 +131,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
     if !notifications.is_empty() {
         right.push(bell(notifications.len(), look));
     }
+    right.extend(windows::buttons(panel, look));
     right.extend(controls::button(&panel.controls, &panel.tree, look));
     if panel.look().is_some() {
         right.push(scheme(panel.is_dark(), look));

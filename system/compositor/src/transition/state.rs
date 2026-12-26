@@ -304,7 +304,11 @@ impl ActiveTransitions {
                     easing,
                     elapsed: 0.0,
                 },
-                TransitionType::PhysicsSpring { stiffness, damping } => {
+                TransitionType::PhysicsSpring {
+                    stiffness,
+                    damping,
+                    velocity: start,
+                } => {
                     // Springs only work for numbers.
                     let (Some(from), Some(target)) = (from.inner_f32(), to.inner_f32()) else {
                         continue;
@@ -312,7 +316,7 @@ impl ActiveTransitions {
                     // A spring that gets a new target keeps its velocity.
                     let velocity = match running.map(|t| t.state) {
                         Some(TransitionState::PhysicsSpring { velocity, .. }) => velocity,
-                        _ => 0.0,
+                        _ => start,
                     };
                     TransitionState::PhysicsSpring {
                         offset: from - target,

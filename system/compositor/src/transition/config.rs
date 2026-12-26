@@ -304,7 +304,12 @@ pub enum TransitionType {
     },
     /// Velocity-based damped spring (ODE integration per frame).
     /// Supports retargeting: when target changes mid-animation, velocity is preserved.
-    PhysicsSpring { stiffness: f32, damping: f32 },
+    PhysicsSpring {
+        stiffness: f32,
+        damping: f32,
+        /// How fast it is at the start, per second, if it isn't moving yet
+        velocity: f32,
+    },
 }
 
 /// A single transition rule specifying property and animation type.
@@ -380,6 +385,7 @@ pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
 
             // Classify remaining tokens: physics-spring, easing, or time values.
             let mut physics_spring = None;
+            let mut velocity = 0.0;
             let mut easing = None;
             let mut times = Vec::new();
             for token in &tokens[1..] {
@@ -388,6 +394,8 @@ pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
                     && let Some(ps) = parse_physics_spring(token)
                 {
                     physics_spring = Some(ps);
+                } else if let Some(v) = parse_velocity(token) {
+                    velocity = v;
                 } else if easing.is_none() && parse_easing(token).is_some() {
                     easing = parse_easing(token);
                 } else if let Some(d) = parse_duration(token) {
@@ -399,7 +407,11 @@ pub fn parse_transition_prop(value: &str) -> Vec<TransitionRule> {
             if let Some((stiffness, damping)) = physics_spring {
                 return Some(TransitionRule {
                     property,
-                    transition_type: TransitionType::PhysicsSpring { stiffness, damping },
+                    transition_type: TransitionType::PhysicsSpring {
+                        stiffness,
+                        damping,
+                        velocity,
+                    },
                 });
             }
 
@@ -434,6 +446,12 @@ pub fn parse_physics_spring(s: &str) -> Option<(f32, f32)> {
     let stiffness = crate::props::types::parse_f32(a.trim())?;
     let damping = crate::props::types::parse_f32(b.trim())?;
     Some(usable_spring(stiffness, damping))
+}
+
+/// `velocity(-1200)`: how fast a spring is at the start, for something that was thrown
+fn parse_velocity(s: &str) -> Option<f32> {
+    let inner = s.strip_prefix("velocity(")?.strip_suffix(')')?;
+    crate::props::types::parse_f32(inner.trim()).filter(|v| v.is_finite())
 }
 
 /// Split a string by `sep`, but not inside parentheses.
@@ -655,7 +673,11 @@ pub fn build_transition_config(
         return TransitionConfig {
             rules: vec![TransitionRule {
                 property,
-                transition_type: TransitionType::PhysicsSpring { stiffness, damping },
+                transition_type: TransitionType::PhysicsSpring {
+                    stiffness,
+                    damping,
+                    velocity: 0.0,
+                },
             }],
         };
     }
@@ -1055,11 +1077,25 @@ mod tests {
     }
 
     #[test]
+    fn spring_that_was_thrown() {
+        let speed = |transition| match parse_transition_prop(transition)[0].transition_type {
+            TransitionType::PhysicsSpring { velocity, .. } => velocity,
+            _ => panic!("not a spring"),
+        };
+        assert_eq!(
+            speed("translate-x physics-spring(300,32) velocity(-1200.5)"),
+            -1200.5
+        );
+        assert_eq!(speed("translate-x physics-spring(300,32)"), 0.0);
+        assert_eq!(speed("translate-x physics-spring(300,32) velocity(x)"), 0.0);
+    }
+
+    #[test]
     fn parse_transition_physics_spring() {
         let rules = parse_transition_prop("all physics-spring(100,12)");
         assert_eq!(rules.len(), 1);
         assert!(
-            matches!(rules[0].transition_type, TransitionType::PhysicsSpring { stiffness, damping } if (stiffness - 100.0).abs() < 0.01 && (damping - 12.0).abs() < 0.01)
+            matches!(rules[0].transition_type, TransitionType::PhysicsSpring { stiffness, damping, .. } if (stiffness - 100.0).abs() < 0.01 && (damping - 12.0).abs() < 0.01)
         );
     }
 
@@ -1104,7 +1140,7 @@ mod tests {
         assert_eq!(config.rules.len(), 1);
         assert!(matches!(
             config.rules[0].transition_type,
-            TransitionType::PhysicsSpring { stiffness, damping }
+            TransitionType::PhysicsSpring { stiffness, damping, .. }
             if (stiffness - 100.0).abs() < 0.01 && (damping - 12.0).abs() < 0.01
         ));
     }

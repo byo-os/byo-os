@@ -192,6 +192,35 @@ fn starting_apps() {
     assert!(send("?launch 5 gone").contains(".launch 5 error=not-found"));
 }
 
+/// Not a program, but something that is among the apps
+#[test]
+fn entries_that_send_a_message() {
+    let entry = |message: &str| app("w", &format!("Name=W\nX-BYO-Window-Manager={message}"));
+    assert!(entry("").is_none() && entry("x y").is_none() && entry("Close").is_none());
+    let written = Written::default();
+    let (inputs, _icons) = mpsc::channel();
+    let mut apps = Apps::new(SharedOut::new(written.clone()), inputs);
+    apps.show(BTreeMap::from([(
+        "w".to_owned(),
+        entry("show-windows").unwrap(),
+    )]));
+    let mut send = |payload: &str| {
+        apps.commands(parse(payload).unwrap(), Instant::now());
+        written.take()
+    };
+    assert!(send("?launch 0 w").contains(".launch 0 error=unhandled"));
+    let out = send("+window-manager windows:manager ?launch 1 w seat=c:s");
+    assert!(
+        out.contains(".show-windows windows:manager seat=c:s"),
+        "{out}"
+    );
+    assert!(out.contains(".launch 1 app=apps:w"), "{out}");
+    assert!(
+        !out.contains("?start") && !out.contains("starting"),
+        "{out}"
+    );
+}
+
 struct Test {
     apps: Apps,
     written: Written,

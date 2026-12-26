@@ -409,3 +409,83 @@ fn the_clock_opens_a_calendar() {
     );
     assert!(out.contains("-view cal"), "{out}");
 }
+
+#[test]
+fn windows_and_spaces() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed =
+        |commands: &str, ms: u64| feed(&mut panel, commands, now + Duration::from_millis(ms));
+    let out = feed(
+        "+window-manager w:manager
+         +space w:space-1 number=1 name=\"Desktop 1\" order=0 current",
+        0,
+    );
+    assert!(out.contains("+view windows ") && !out.contains("+view spaces "));
+    feed(
+        "+window-info w:a window=a:main title=A mode=floating active",
+        0,
+    );
+    let out = feed("!click 0 windows seat=c:s", 0);
+    assert!(out.contains("+popup windows-menu at=windows seat=c:s {"));
+    assert!(
+        out.contains("win-space-1 label=\"Desktop 1\" type=radio checked"),
+        "{out}"
+    );
+    let out = feed(
+        "!activate 0 win-show-desktop seat=c:s !close 0 windows-menu",
+        0,
+    );
+    assert!(out.contains(".show-desktop w:manager seat=c:s"), "{out}");
+    assert!(out.contains("-popup windows-menu"), "{out}");
+    let out = feed("!activate 1 win-fullscreen", 0);
+    assert!(out.contains(".fullscreen a:main"), "{out}");
+
+    // With several, there is a mark for each.
+    let out = feed("+space w:space-2 number=2 name=X order=1 window=a:main", 0);
+    assert!(out.contains("+view spaces "), "{out}");
+    let number = out.split("+view space-").nth(3).unwrap();
+    let number = number.split(' ').next().unwrap().to_owned();
+    let out = feed(&format!("!click 1 space-{number} seat=c:s"), 0);
+    assert!(out.contains(".activate w:space-2 seat=c:s"), "{out}");
+    // Scrolling goes one further, however long it goes on.
+    let out = feed(
+        "!scroll 0 windows delta-x=40 !scroll 1 windows delta-x=90",
+        0,
+    );
+    assert_eq!(out.matches(".next-space w:manager").count(), 1, "{out}");
+}
+
+#[test]
+fn the_bar_hides() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed =
+        |commands: &str, ms: u64| feed(&mut panel, commands, now + Duration::from_millis(ms));
+    // It is behind what fills the screen, until the pointer is at the edge.
+    let out = feed("+space w:space-2 number=2 order=0 window=a:b current", 0);
+    assert!(
+        out.contains("translate-y=-36") && out.contains("+view edge "),
+        "{out}"
+    );
+    feed("!pointerenter 0 edge", 10);
+    let out = feed("!ack x 0", 200);
+    assert!(
+        out.contains("@view bar order=650000 translate-y=0 "),
+        "{out}"
+    );
+    feed("!pointerleave 0 edge !pointerenter 0 bar", 300);
+    assert!(!feed("!ack x 0", 2000).contains("@view bar"));
+    // It stays for as long as something of it is open.
+    feed("!click 0 time", 2000);
+    feed("!pointerleave 0 bar", 2100);
+    assert!(!feed("!ack x 0", 2700).contains("translate-y=-36"));
+    feed("!click 1 time", 2800);
+    let out = feed("!ack x 0", 3400);
+    assert!(out.contains("translate-y=-36"), "{out}");
+    let out = feed("-space w:space-2", 3500);
+    assert!(out.contains("-view edge") && out.contains("order=550000 translate-y=0"));
+
+    let out = feed("!change 0 hide value=always", 3600);
+    assert!(out.contains("+reserve space side=top") && out.contains("+view edge "));
+    let out = feed("!change 1 hide value=never", 3700);
+    assert!(out.contains("+reserve space top=32 always"), "{out}");
+}

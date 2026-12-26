@@ -209,6 +209,9 @@ impl Apps {
 
     pub fn wish(&mut self, mut wish: Wish, now: Instant) -> Result<(), String> {
         let app = &self.shown.get(&wish.app).ok_or("not-found")?.app;
+        if !app.message.is_empty() {
+            return self.tell_windows(&app.message, &wish);
+        }
         let (is_native, has_bus) = (app.is_native, app.has_bus);
         if let Some(action) = &wish.action
             && !app.actions.iter().any(|a| a.id == *action)
@@ -260,6 +263,16 @@ impl Apps {
     }
 
     /// Someone who was asked says how it went.
+    /// Have the window daemon do something. Nothing is started, so nothing runs afterwards.
+    fn tell_windows(&self, message: &str, wish: &Wish) -> Result<(), String> {
+        let managers = self.tree.objects_of_type("window-manager");
+        let manager = managers.first().ok_or("unhandled")?;
+        self.out
+            .batch(|em| em.message(message, &manager.id, &wish.seat()));
+        self.done(wish, None);
+        Ok(())
+    }
+
     pub fn done(&self, wish: &Wish, process: Option<&str>) {
         let process = process.map(|p| val("process", p));
         let mut props: Vec<Prop> = process.into_iter().collect();

@@ -31,6 +31,8 @@ pub struct App {
     pub is_native: bool,
     /// While it runs, one can tell it things on D-Bus.
     pub has_bus: bool,
+    /// It isn't a program, but something that the window daemon does, such as `show-desktop`.
+    pub message: String,
     command: String,
     folder: String,
     path: PathBuf,
@@ -103,6 +105,12 @@ fn unescape(value: &str) -> String {
     result
 }
 
+/// Files can say anything, but only this is the name of a message.
+fn is_message(name: &str) -> bool {
+    name.starts_with(|c: char| c.is_ascii_lowercase())
+        && name.chars().all(|c| c.is_ascii_lowercase() || c == '-')
+}
+
 fn list(value: &str) -> impl Iterator<Item = &str> {
     value.split(';').map(str::trim).filter(|v| !v.is_empty())
 }
@@ -135,7 +143,10 @@ impl App {
         }
         let command = get(main, "Exec");
         let program = get(main, "TryExec");
-        if command.is_empty() || (!program.is_empty() && !exists(&program)) {
+        let message = get(main, "X-BYO-Window-Manager");
+        let message = Some(message).filter(|m| is_message(m)).unwrap_or_default();
+        let is_empty = command.is_empty() && message.is_empty();
+        if is_empty || (!program.is_empty() && !exists(&program)) {
             return None;
         }
         let actions = get(main, "Actions");
@@ -164,6 +175,7 @@ impl App {
             needs_terminal: is("Terminal"),
             is_native: is("X-BYO-Protocol"),
             has_bus: is("DBusActivatable"),
+            message,
             command,
             folder: get(main, "Path"),
             path: path.to_owned(),

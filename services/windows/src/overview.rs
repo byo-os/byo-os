@@ -3,7 +3,7 @@
 
 use std::collections::HashMap;
 use std::io;
-use std::time::Instant;
+use std::time::{Duration, Instant};
 
 use byo::emitter::Emitter;
 use byo::protocol::{EventKind, Prop};
@@ -12,6 +12,7 @@ use byo_kit::objects::{Object, text};
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
+use crate::manager::seat_prop;
 use crate::views::{FRAME, MOVES, Shift};
 use crate::window::{Area, Mode, Point, Size, Window};
 use crate::{CLICK, Daemon, flag as has, point, prop};
@@ -31,11 +32,19 @@ const NAME: f64 = 24.0;
 const BETWEEN: Size = Size { w: 36.0, h: 48.0 };
 const AROUND: f64 = 40.0;
 
+/// The windows that are minimized are below the others, at most this large.
+const AWAY: Size = Size { w: 160.0, h: 90.0 };
+
+/// How far one has to scroll to the side to get to another space
+const SCROLLS: f64 = 40.0;
+/// Without scrolling for this long, one can go on to the next one.
+const PAUSE: Duration = Duration::from_millis(200);
+
 #[derive(Debug, Default)]
 pub struct Overview {
     seat: String,
     /// Only the windows of the app that this one is from
-    app: Option<String>,
+    pub app: Option<String>,
     /// What the window that is picked fills, next to another one
     fill: Option<Mode>,
     places: HashMap<String, Area>,
@@ -44,6 +53,9 @@ pub struct Overview {
     held: Option<Held>,
     /// When all windows are where they belong. Until then, nothing is drawn around them.
     settles_at: Option<Instant>,
+    /// How far someone has scrolled to the side, and when they last did
+    scrolled: f64,
+    scrolled_at: Option<Instant>,
 }
 
 /// A window that is pressed, or dragged
@@ -109,6 +121,39 @@ fn arrange(items: &[(String, Area)], within: Area) -> HashMap<String, Area> {
     places
 }
 
+/// Put what is minimized next to each other, in the middle of the space for it.
+fn arrange_away(items: &[(String, Area)], within: Area) -> HashMap<String, Area> {
+    let between = BETWEEN.w / 2.0;
+    let mut sizes = Vec::new();
+    for (_, frame) in items {
+        let Size { w, h } = frame.size;
+        let scale = (AWAY.w / w.max(1.0)).min(AWAY.h / h.max(1.0)).min(1.0);
+        sizes.push(Size {
+            w: w * scale,
+            h: h * scale,
+        });
+    }
+    let gaps = between * items.len().saturating_sub(1) as f64;
+    let all: f64 = sizes.iter().map(|s| s.w).sum();
+    // There may be more than fit.
+    let part = ((within.size.w - gaps) / all.max(1.0)).clamp(0.02, 1.0);
+    let mut x = within.at.x + (within.size.w - all * part - gaps) / 2.0;
+    let mut places = HashMap::new();
+    for ((id, _), size) in items.iter().zip(sizes) {
+        let size = Size {
+            w: size.w * part,
+            h: size.h * part,
+        };
+        let at = Point {
+            x,
+            y: within.at.y + (AWAY.h - size.h) / 2.0,
+        };
+        places.insert(id.clone(), Area { at, size });
+        x += size.w + between;
+    }
+    places
+}
+
 fn height(items: &[(String, Area)], row: &[usize]) -> f64 {
     let heights = row.iter().map(|&i| items[i].1.size.h);
     heights.fold(1.0, f64::max)
@@ -118,7 +163,7 @@ impl Daemon {
     /// The `application` that a window is from
     pub fn app_of(&self, id: &str) -> Option<&Object> {
         let window = self.windows.get(id)?;
-        let apps = self.apps.objects_of_type("application").into_iter();
+        let apps = self.others.objects_of_type("application").into_iter();
         let ranked = apps.filter_map(|app| {
             let rank = apps::rank(&window.app, text(app, "app-id"), &app.id);
             let is_listed = || text(app, "windows").split(' ').any(|w| w == id);
@@ -197,6 +242,7 @@ impl Daemon {
             });
         };
         let mut shift = Shift::between(window.frame(), *place);
+        shift.is_lifted = window.mode != Mode::Floating;
         if let Some(held) = overview.held.as_ref().filter(|h| h.moves && h.window == id) {
             shift.x += held.at.x - held.from.x;
             shift.y += held.at.y - held.from.y;
@@ -205,8 +251,16 @@ impl Daemon {
         Some(shift)
     }
 
+    /// It is minimized, but shown with the others.
+    pub fn is_picked_from(&self, id: &str) -> bool {
+        let overview = self.overview.as_ref();
+        overview.is_some_and(|o| o.places.contains_key(id))
+    }
+
     /// Show all windows, or those of the app that one is from.
     pub fn open_overview(&mut self, app: Option<String>, seat: &str) -> io::Result<()> {
+        self.peek = None;
+        self.end_swipe()?;
         let is_new = self.overview.is_none();
         let seat = seat.to_owned();
         self.overview = Some(Overview {
@@ -225,7 +279,7 @@ impl Daemon {
             val("class", class),
             val("order", BACK),
             val("opacity", "0"),
-            val("events", "pointerdown,keydown"),
+            val("events", "pointerdown,keydown,scroll"),
             flag("focusable"),
         ];
         let class = "absolute left-0 top-0 w-full h-full pointer-events-none";
@@ -236,7 +290,7 @@ impl Daemon {
         Emitter::new(&mut self.out).frame(|em| {
             em.upsert("view", "overview", &back)?;
             em.upsert("view", "overview-front", &front)?;
-            em.message("focus", "overview", &[val("seat", seat)])
+            em.message("focus", "overview", &seat_prop(&seat))
         })
     }
 
@@ -288,14 +342,31 @@ impl Daemon {
         // The one that fills the other half stays there.
         let shown =
             shown.filter(|w| !is_filling || !matches!(self.windows[*w].mode, Mode::Tile(_)));
-        let items: Vec<_> = shown
-            .map(|w| (w.clone(), self.windows[w].frame()))
-            .collect();
-        let places = arrange(&items, self.overview_area());
+        // Sheets are parts of their windows.
+        let shown = shown.filter(|w| !self.windows[*w].is_sheet());
+        let with_frame = |w: &String| (w.clone(), self.windows[w].frame());
+        let items: Vec<_> = shown.map(with_frame).collect();
+        let away = self.stack.iter().filter(|w| {
+            let window = &self.windows[*w];
+            window.minimized && window.parent.is_none() && !window.is_unlisted
+        });
+        let away = away.filter(|w| of_app.as_ref().is_none_or(|a| a.contains(w)));
+        let away: Vec<_> = away.map(with_frame).collect();
+        let mut area = self.overview_area();
+        let mut below = area;
+        if !away.is_empty() {
+            // With their titles
+            let height = (AWAY.h + BETWEEN.h).min(area.size.h - 1.0).max(0.0);
+            area.size.h -= height;
+            below.at.y = area.at.y + area.size.h;
+        }
+        let mut places = arrange(&items, area);
+        places.extend(arrange_away(&away, below));
         let overview = self.overview.as_mut().expect("checked before");
         if !(overview.chosen.as_ref()).is_some_and(|c| places.contains_key(c)) {
             // The one that was used last
-            overview.chosen = items.last().map(|(w, _)| w.clone());
+            let last = items.last().or(away.last());
+            overview.chosen = last.map(|(w, _)| w.clone());
         }
         if overview.places != places {
             overview.settles_at = Some(Instant::now() + MOVES);
@@ -343,14 +414,7 @@ impl Daemon {
                         x: card.at.x - 8.0,
                         y: card.at.y - 8.0,
                     };
-                    let size = Size { w: 20.0, h: 20.0 };
-                    let class = "absolute flex-row items-center justify-center rounded-full \
-                                 bg-raised hover:bg-control-hover shadow-md pointer-events-auto";
-                    let mut props = Area { at, size }.props().to_vec();
-                    props.extend([val("class", class), val("events", "pointerdown,click")]);
-                    page.put_with("view", id, &props, |page| {
-                        page.text(&format!("{id}-x"), "×", "text-sm text-fg");
-                    });
+                    cross(id, at, 20.0, page);
                 }));
             }
         }
@@ -393,6 +457,13 @@ impl Daemon {
                     let mut props = around.props().to_vec();
                     props.push(val("class", class));
                     page.put("view", id, &props);
+                }));
+                parts.push(Part::new("view", "overview-close", |id, page| {
+                    let at = Point {
+                        x: place.at.x - 11.0,
+                        y: place.at.y - 11.0,
+                    };
+                    cross(id, at, 22.0, page);
                 }));
             }
             // In the order of the windows, so that nothing changes without a reason
@@ -459,7 +530,7 @@ impl Daemon {
         }
     }
 
-    fn cancel_overview(&mut self, seat: &str) -> io::Result<()> {
+    pub fn cancel_overview(&mut self, seat: &str) -> io::Result<()> {
         self.close_overview()?;
         self.activate_next(seat)
     }
@@ -495,6 +566,29 @@ impl Daemon {
                     }
                 }
             }
+            (EventKind::Scroll, "overview") => {
+                let sideways = |name| crate::number(props, name).unwrap_or(0.0);
+                let (x, y) = (sideways("delta-x"), sideways("delta-y"));
+                let now = Instant::now();
+                let last = overview.scrolled_at.replace(now);
+                if last.is_none_or(|last| now.duration_since(last) > PAUSE) {
+                    overview.scrolled = 0.0;
+                }
+                // Once for each time that someone scrolls, however far it goes
+                let was_far = overview.scrolled.abs() >= SCROLLS;
+                overview.scrolled += if x.abs() > y.abs() { x } else { y };
+                let is_far = overview.scrolled.abs() >= SCROLLS;
+                let by = if overview.scrolled > 0.0 { 1 } else { -1 };
+                if is_far && !was_far {
+                    self.step_space(by, &seat)?;
+                }
+            }
+            (EventKind::PointerDown, "overview-close") => {}
+            (EventKind::Click, "overview-close") => {
+                if let Some(chosen) = overview.chosen.clone() {
+                    self.emit("close", &chosen, &[])?;
+                }
+            }
             (EventKind::PointerDown, close) if close.starts_with("space-remove-") => {}
             (EventKind::Click, close) if close.starts_with("space-remove-") => {
                 if let Some(space) = number(close) {
@@ -514,6 +608,7 @@ impl Daemon {
                 let Some(id) = self.prefixes.get(prefix).cloned() else {
                     return Ok(None);
                 };
+                let id = self.with_sheet(&id);
                 return self
                     .overview_window(kind, id, at, is_primary, &seat, props)
                     .map(Some);
@@ -596,6 +691,14 @@ impl Daemon {
                 Some(window) => self.pick(&window, seat)?,
                 None => self.cancel_overview(seat)?,
             },
+            "Tab" => {
+                // In the order in which they were used
+                let all = self.stack.iter().rev();
+                let all: Vec<_> = all.filter(|w| overview.places.contains_key(*w)).collect();
+                let at = all.iter().position(|w| Some(*w) == chosen.as_ref());
+                let next = at.map_or(0, |at| (at + 1) % all.len());
+                overview.chosen = all.get(next).map(|w| (*w).clone());
+            }
             _ if key.starts_with("Arrow") => {
                 let from = chosen.as_ref().and_then(|c| overview.places.get(c));
                 let Some(from) = from.map(|a| a.center()) else {
@@ -625,9 +728,21 @@ impl Daemon {
 }
 
 /// The keys still go to the overview, in another space.
-fn overview_focus(daemon: &mut Daemon, seat: &str) -> io::Result<()> {
-    let seat = [val("seat", seat)];
+pub fn overview_focus(daemon: &mut Daemon, seat: &str) -> io::Result<()> {
+    let seat = seat_prop(seat);
     Emitter::new(&mut daemon.out).frame(|em| em.message("focus", "overview", &seat))
+}
+
+/// A round button to close or remove something, at its corner
+fn cross(id: &str, at: Point, side: f64, page: &mut Page) {
+    let size = Size { w: side, h: side };
+    let class = "absolute flex-row items-center justify-center rounded-full \
+                 bg-raised hover:bg-control-hover shadow-md pointer-events-auto";
+    let mut props = Area { at, size }.props().to_vec();
+    props.extend([val("class", class), val("events", "pointerdown,click")]);
+    page.put_with("view", id, &props, |page| {
+        page.text(&format!("{id}-x"), "×", "text-sm text-fg");
+    });
 }
 
 fn label(id: &str, name: &str, at: Point, width: f64, is_strong: bool, page: &mut Page) {
@@ -681,6 +796,27 @@ fn title(id: &str, window: &Window, icon: Option<String>, place: Area, page: &mu
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn minimized_windows_fit_below_the_others() {
+        let within = Area {
+            at: Point { x: 40.0, y: 600.0 },
+            size: Size { w: 900.0, h: 138.0 },
+        };
+        for count in 1..20 {
+            let size = Size { w: 800.0, h: 600.0 };
+            let at = Point::default();
+            let items: Vec<_> = (0..count)
+                .map(|i| (format!("w{i}"), Area { at, size }))
+                .collect();
+            let places = arrange_away(&items, within);
+            assert_eq!(places.len(), count);
+            for place in places.values() {
+                assert!(place.at.x >= 39.0 && place.at.x + place.size.w <= 941.0);
+                assert!(place.at.y >= 600.0 && place.size.h <= AWAY.h + 0.1);
+            }
+        }
+    }
 
     #[test]
     fn windows_do_not_overlap() {

@@ -268,12 +268,12 @@ mod tests {
         read_path(text).unwrap()
     }
 
-    fn dock() -> Domain {
-        let mut dock = Domain::new("dock");
+    fn deck() -> Domain {
+        let mut deck = Domain::new("deck");
         let own = "size = 64 # large\n[Edge]\nside = 'top'\nmore = { a = 1 }\n";
         let base = "size = 48\nwheel = 3\nbase = { x = 1, y = 2 }\nstyle = 'pc'\n";
-        dock.read(Some(own), base, "wheel");
-        dock
+        deck.read(Some(own), base, "wheel");
+        deck
     }
 
     #[test]
@@ -287,8 +287,8 @@ mod tests {
 
     #[test]
     fn all_keys_and_where_they_are_from() {
-        let dock = dock();
-        let names: Vec<_> = dock.entries.iter().map(|e| (&*e.name, e.origin)).collect();
+        let deck = deck();
+        let names: Vec<_> = deck.entries.iter().map(|e| (&*e.name, e.origin)).collect();
         // `wheel` is only in `global`.
         let expected = [
             ("base", Origin::System),
@@ -297,10 +297,10 @@ mod tests {
             ("style", Origin::System),
         ];
         assert_eq!(names, expected);
-        assert_eq!(dock.count(), 2);
-        let (value, origin) = dock.default(&path("size")).unwrap();
+        assert_eq!(deck.count(), 2);
+        let (value, origin) = deck.default(&path("size")).unwrap();
         assert_eq!((&*written(value), origin), ("48", Origin::System));
-        assert!(dock.default(&path("Edge")).is_none());
+        assert!(deck.default(&path("Edge")).is_none());
 
         let mut lock = Domain::new("lock");
         lock.read(None, "after = 5\n", "after");
@@ -315,32 +315,32 @@ mod tests {
 
     #[test]
     fn edits() {
-        let mut dock = dock();
+        let mut deck = deck();
         let show = |edit: &Edit| {
             let value = edit.value.as_ref().map(written);
             (show_path(&edit.path), value.unwrap_or_default())
         };
-        let edit = dock.edit(&path("Edge.side"), Some("left".into()));
+        let edit = deck.edit(&path("Edge.side"), Some("left".into()));
         assert_eq!(show(&edit), ("Edge.side".into(), "\"left\"".into()));
-        dock.apply(&edit);
-        assert_eq!(dock.get(&path("Edge.side")).unwrap().as_str(), Some("left"));
+        deck.apply(&edit);
+        assert_eq!(deck.get(&path("Edge.side")).unwrap().as_str(), Some("left"));
         // All of a default is copied.
-        let edit = dock.edit(&path("base.x"), None);
+        let edit = deck.edit(&path("base.x"), None);
         assert_eq!(show(&edit), ("base".into(), "{ y = 2 }".into()));
-        dock.apply(&edit);
-        assert!(dock.is_own(&path("base")) && dock.get(&path("base.x")).is_none());
-        let edit = dock.edit(&path("base.z.w"), Some(true.into()));
-        dock.apply(&edit);
-        assert!(dock.get(&path("base.z.w")).is_some());
-        let edit = dock.edit(&path("size"), None);
-        dock.apply(&edit);
-        assert_eq!(written(dock.get(&path("size")).unwrap()), "48");
-        let edit = dock.edit(&path("Edge"), None);
-        dock.apply(&edit);
-        assert!(dock.get(&path("Edge")).is_none());
-        let edit = dock.edit(&path("new"), Some(1_i64.into()));
-        dock.apply(&edit);
-        assert_eq!(dock.count(), 2);
+        deck.apply(&edit);
+        assert!(deck.is_own(&path("base")) && deck.get(&path("base.x")).is_none());
+        let edit = deck.edit(&path("base.z.w"), Some(true.into()));
+        deck.apply(&edit);
+        assert!(deck.get(&path("base.z.w")).is_some());
+        let edit = deck.edit(&path("size"), None);
+        deck.apply(&edit);
+        assert_eq!(written(deck.get(&path("size")).unwrap()), "48");
+        let edit = deck.edit(&path("Edge"), None);
+        deck.apply(&edit);
+        assert!(deck.get(&path("Edge")).is_none());
+        let edit = deck.edit(&path("new"), Some(1_i64.into()));
+        deck.apply(&edit);
+        assert_eq!(deck.count(), 2);
     }
 
     #[test]
