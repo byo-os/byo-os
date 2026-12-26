@@ -1,0 +1,14 @@
+[Desktop Entry]
+Type=Application
+Name=Mail
+GenericName=Mail Client
+Comment=Read and write mail
+Keywords=mail;email;message;inbox;imap;newsletter;
+Icon=internet-mail
+Exec=byo-mailbox %U
+Categories=Office;Network;Email;
+MimeType=x-scheme-handler/mailto;x-scheme-handler/byo-mail;
+StartupWMClass=org.byo.Mail
+X-BYO-Protocol=true
+X-BYO-Share=*/*;text/plain;text/uri-list;
+OnlyShowIn=BYO;

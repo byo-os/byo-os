@@ -27,6 +27,8 @@ members = [
     "apps/color-picker",
     "services/pickers",
     "services/share",
+    "services/mail",
+    "apps/mail",
     "apps/reminders",
     "services/contacts",
     "services/permissions",
