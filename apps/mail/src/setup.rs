@@ -7,12 +7,19 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
-use byo_kit::props::{get, has};
+use byo_kit::props::{get, has, number};
 
 use super::draw::{self, TITLE};
 use super::{Account, Mail};
 
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
+
+/// What is below each other in the sheet. The one in the middle can be scrolled if there isn't enough space.
+const PARTS: [&str; 3] = ["top", "inside", "bottom"];
+
+/// The padding of the sheet, and the gaps between the parts
+const AROUND: f64 = 2.0 * 20.0 + 2.0 * 12.0;
+
 const SECURITY: &str = "tls=TLS\nstarttls=STARTTLS\nnone=None (only on this computer)";
 
 /// What is shown
@@ -29,6 +36,29 @@ enum Stage {
     Password,
     /// Should it go?
     Remove,
+}
+
+impl Stage {
+    /// About how high the sheet is. Once it is there, what is in it says that.
+    fn height(self) -> f64 {
+        match self {
+            Self::Start => 270.0,
+            Self::Password => 180.0,
+            Self::Remove => 220.0,
+            Self::Certificate => 300.0,
+            Self::Servers => 380.0,
+            Self::Edit => 560.0,
+        }
+    }
+
+    /// What to write first. In the others, Enter shouldn't change anything by accident.
+    fn field(self) -> &'static str {
+        match self {
+            Self::Start => "setup-name",
+            Self::Password => "setup-password",
+            _ => "setup-body",
+        }
+    }
 }
 
 /// What was asked for
@@ -71,6 +101,12 @@ pub struct Setup {
     forgets_password: bool,
     /// Someone has asked for this, instead of having no account.
     is_wanted: bool,
+    /// The stage in which a field has got the focus already
+    focused: Option<Stage>,
+    /// How high `PARTS` are
+    heights: [f64; 3],
+    /// The height that the window should have
+    height: f64,
     parts: Parts,
 }
 
@@ -105,6 +141,9 @@ impl Setup {
             is_busy: false,
             forgets_password: true,
             is_wanted: false,
+            focused: None,
+            heights: [0.0; 3],
+            height: stage.height(),
             parts: Parts::default(),
         }
     }
@@ -169,6 +208,30 @@ impl Setup {
         }
     }
 
+    /// A part has another height now. Returns that of the window, if it should be another one.
+    fn fit(&mut self, name: &str, height: f64) -> Option<f64> {
+        let at = PARTS.iter().position(|n| *n == name)?;
+        self.heights[at] = height;
+        if self.heights.contains(&0.0) {
+            return None;
+        }
+        let height = (self.heights.iter().sum::<f64>() + AROUND).ceil();
+        // None of the parts depends on how high the window is. So this ends, also if the screen is too low.
+        let is_other = (height - self.height).abs() >= 1.0;
+        self.height = height;
+        is_other.then_some(height)
+    }
+
+    /// Whether a server gets everything as it is, and isn't on this computer
+    fn is_open(&self) -> bool {
+        let is_open = |server: &str| {
+            let host = self.text(&format!("{server}-host")).trim();
+            let is_here = matches!(host, "localhost" | "127.0.0.1" | "::1");
+            self.text(&format!("{server}-security")) == "none" && !is_here
+        };
+        is_open("imap") || is_open("smtp")
+    }
+
     fn can_go_on(&self) -> bool {
         let is_there = |name: &str| !self.text(name).trim().is_empty();
         let has_servers = || is_there("imap-host") && is_there("smtp-host");
@@ -201,10 +264,8 @@ impl Mail {
         self.next += 1;
         let account = id.as_deref().and_then(|id| self.account(id)).cloned();
         let mut setup = Setup::new(self.next, account.as_ref());
-        self.page(|page| {
-            draw::sheet_window("setup", "Account", (500, 560), page, |_| ());
-            page.focus("setup-body", "");
-        });
+        let size = (500, setup.height as u32);
+        self.page(|page| draw::sheet_window("setup", "Account", size, page, |_| ()));
         if let Some(account) = &account {
             setup.set("label", &account.label);
             setup.set("address", &account.address);
@@ -243,6 +304,11 @@ impl Mail {
         parts.update("setup-body", draw(setup), &mut page);
         setup.parts = parts;
         page.send(&self.out);
+        // `autofocus` never takes the focus from anything, also not from the list behind the sheet.
+        let stage = setup.stage;
+        if setup.focused.replace(stage) != Some(stage) {
+            self.page(|page| page.focus(stage.field(), ""));
+        }
     }
 
     pub fn set_up_with(&mut self, number: u64, asked: Asked, props: &[Prop]) {
@@ -378,6 +444,15 @@ impl Mail {
         let name = id.strip_prefix("setup-").unwrap_or_default();
         match (name, kind) {
             ("", "close") => self.end_setup(),
+            // It is told how large it can be if the window behind it is too low.
+            ("", "configure") => self.resize("setup", props),
+            (_, "resize") => {
+                let height = number(props, "height").unwrap_or(0.0);
+                if let Some(height) = setup.fit(name, height) {
+                    let height = [val("height", height.to_string())];
+                    self.page(|page| page.patch("app-window", "setup", &height));
+                }
+            }
             ("body", "keydown") => match get(props, "key") {
                 Some("Escape") => self.end_setup(),
                 _ => return false,
@@ -449,6 +524,8 @@ fn field(setup: &Setup, name: &str, label: &str, more: &[Prop]) -> Part {
             val("events", "input,change"),
             val("class", "flex-1 min-w-0"),
         ];
+        // For a compositor that starts later than we do, which never gets `.focus`
+        flag_if(&mut props, "autofocus", id == setup.stage.field());
         props.extend_from_slice(more);
         page.put("text-field", id, &props);
     })
@@ -459,7 +536,6 @@ fn password(setup: &Setup, label: &str) -> Part {
     if setup.stage == Stage::Edit {
         more.push(val("placeholder", "Unchanged"));
     }
-    flag_if(&mut more, "autofocus", setup.stage == Stage::Password);
     field(setup, "password", label, &more)
 }
 
@@ -514,7 +590,9 @@ fn draw(setup: &Setup) -> Vec<Part> {
         Stage::Password => "Password",
         Stage::Remove => "Remove this account?",
     };
-    all.push(text("setup-title", title, TITLE));
+    all.push(measured("top", |page| {
+        page.text("setup-title", title, TITLE)
+    }));
     // What doesn't fit can be scrolled, but not the buttons.
     let inside = match setup.stage {
         Stage::Start => start(setup),
@@ -535,17 +613,35 @@ fn draw(setup: &Setup) -> Vec<Part> {
         Stage::Remove => remove(setup),
     };
     all.push(Part::new("view", "setup-form", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
+        let class = "w-full flex-1 min-h-0 flex-col overflow-y-scroll";
         page.view(id, class, |page| {
-            inside.into_iter().for_each(|part| part.draw(page))
+            let whole = measured("inside", |page| {
+                inside.into_iter().for_each(|part| part.draw(page))
+            });
+            whole.draw(page);
         });
     }));
-    if !setup.problem.is_empty() {
-        let class = "text-sm text-danger w-full shrink-0";
-        all.push(text("setup-problem", &cut(&setup.problem, 400), class));
-    }
-    all.push(row_of_buttons(setup));
+    all.push(measured("bottom", |page| {
+        if !setup.problem.is_empty() {
+            let class = "text-sm text-danger w-full shrink-0";
+            page.text("setup-problem", &cut(&setup.problem, 400), class);
+        }
+        row_of_buttons(setup).draw(page);
+    }));
     all
+}
+
+/// A part that tells how high it is
+fn measured(name: &str, inside: impl FnOnce(&mut Page)) -> Part {
+    Part::new("view", format!("setup-{name}"), |id, page| {
+        let class = "w-full shrink-0 flex-col gap-3";
+        page.put_with(
+            "view",
+            id,
+            &[val("class", class), val("events", "resize")],
+            inside,
+        );
+    })
 }
 
 fn row_of_buttons(setup: &Setup) -> Part {
@@ -576,7 +672,7 @@ fn row_of_buttons(setup: &Setup) -> Part {
 fn start(setup: &Setup) -> Vec<Part> {
     let note = "Which servers it has is looked up with the part after the “@”. You see them before the password \
                 goes anywhere.";
-    let name = [val("placeholder", "As others see it"), flag("autofocus")];
+    let name = [val("placeholder", "As others see it")];
     let address = [val("placeholder", "name@example.org")];
     vec![
         draw::text("setup-note", note, NOTE),
@@ -618,8 +714,19 @@ fn servers(setup: &Setup) -> Vec<Part> {
     }
     all.extend(server(setup, "imap", "Get mail"));
     all.extend(server(setup, "smtp", "Send mail"));
+    all.extend(open_note(setup));
     all.push(field(setup, "login", "Login", &[]));
     all
+}
+
+/// What it means to have no encryption
+fn open_note(setup: &Setup) -> Option<Part> {
+    let note = "Without encryption, everyone on the network can read your mails and your password. That is only \
+                possible for a server on this computer.";
+    let class = "text-sm text-danger w-full shrink-0";
+    setup
+        .is_open()
+        .then(|| draw::text("setup-open", note, class))
 }
 
 fn certificate(setup: &Setup) -> Vec<Part> {
@@ -673,6 +780,7 @@ fn edit(setup: &Setup) -> Vec<Part> {
     ];
     all.extend(server(setup, "imap", "Get mail"));
     all.extend(server(setup, "smtp", "Send mail"));
+    all.extend(open_note(setup));
     all.push(field(setup, "login", "Login", &[]));
     all.push(password(setup, "Password"));
     all
@@ -702,6 +810,18 @@ mod tests {
     fn prints() {
         assert_eq!(show_print("a27f536c93c6"), "a27f 536c 93c6");
         assert_eq!(show_print("a2:7f:53"), "a27f 53");
+    }
+
+    #[test]
+    fn as_high_as_what_is_in_it() {
+        let mut setup = Setup::new(1, None);
+        assert_eq!(setup.fit("top", 24.0), None);
+        assert_eq!(setup.fit("inside", 150.2), None);
+        assert_eq!(setup.fit("bottom", 24.0), Some(263.0));
+        assert_eq!(setup.fit("bottom", 24.0), None);
+        // There is a problem to tell now.
+        assert_eq!(setup.fit("bottom", 56.0), Some(295.0));
+        assert_eq!(setup.fit("form", 99.0), None);
     }
 
     #[test]

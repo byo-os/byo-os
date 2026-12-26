@@ -41,7 +41,8 @@ const GONE: &str = "There is no such draft any more.";
 
 impl Mailer {
     pub fn list_drafts(&self) -> Vec<Prop> {
-        let mut all: Vec<_> = self.drafts.all().collect();
+        // Empty ones only have a window, and go away with it.
+        let mut all: Vec<_> = self.drafts.all().filter(|(_, d)| !d.is_empty()).collect();
         all.sort_by_key(|(_, d)| std::cmp::Reverse(d.modified));
         let to = |d: &Draft| crate::codec::line(&d.to, 200);
         vec![
@@ -141,6 +142,11 @@ impl Mailer {
         if !signature.is_empty() {
             // Programs know that what comes after such a line isn't part of the text.
             draft.text = format!("{}\n\n-- \n{signature}", draft.text.trim_end_matches('\n'));
+        }
+        draft.start.clone_from(&draft.text);
+        // What a link or another app has put there is more than nothing.
+        if how.is_none() && !text("text").trim().is_empty() {
+            draft.start.clear();
         }
         draft.modified = now();
         let failed = |e: std::io::Error| format!("It couldn’t be written to the disk: {e}");

@@ -408,4 +408,11 @@ fn writing() {
     assert!(t.send("?draft 16 all id=d2").contains("state=draft"));
     t.send("?remove-draft 17 all id=d2");
     assert!(t.send("?drafts 18 all").contains("count=0"));
+    // One without anything in it isn't there yet for others.
+    assert!(t.send("?begin 19 all").contains("id=d3"));
+    assert!(t.send("?drafts 20 all").contains("count=0"));
+    t.send("?put-draft 21 all id=d3 subject=Tea");
+    assert!(t.send("?drafts 22 all").contains("ids=d3"));
+    t.send("?put-draft 23 all id=d3 subject=\"\"");
+    assert!(t.send("?drafts 24 all").contains("count=0"));
 }

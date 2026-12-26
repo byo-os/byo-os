@@ -73,7 +73,7 @@ Changes are there at once, and the server is told when it can be reached. If it 
 |---|---|
 | `?begin` | A new draft, with any of `to`, `cc`, `bcc`, `subject`, `text` and `account`, or about the mail `id`: `how=reply`, `reply-all` or `forward`. The answer is that of `?draft` |
 | `?draft` | All of the one with an `id`: also its `state`, why it wasn’t sent (`trouble`), and `files`, `numbers`, `kinds` and `sizes` |
-| `?drafts` | All there are, also those that are on their way: `ids`, `tos`, `subjects`, `snippets`, `dates`, `states`, `errors`, `accounts`, `ats`, `files` |
+| `?drafts` | All with something in them, also those that are on their way: `ids`, `tos`, `subjects`, `snippets`, `dates`, `states`, `errors`, `accounts`, `ats`, `files` |
 | `?put-draft` | Changes what is mentioned. `rich=true` means that `spans` and `paragraphs` count, which are those of a rich [text field](../../system/compositor/INPUT.md#rich-text) |
 | `?attach`, `?detach` | Copies the files `paths` into it, or takes out the one with the number `file` |
 | `?remove-draft` | Deletes these `ids` |

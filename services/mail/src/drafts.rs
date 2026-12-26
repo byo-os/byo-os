@@ -70,6 +70,8 @@ pub struct Draft {
     pub spans: String,
     pub paragraphs: String,
     pub files: Vec<Attached>,
+    /// The text that it began with, such as the signature
+    pub start: String,
     /// The mail that this is about, and whether it is an answer
     pub about: String,
     pub is_answer: bool,
@@ -88,6 +90,17 @@ pub struct Draft {
 }
 
 impl Draft {
+    /// Nobody has written anything into it yet, or it is all gone again.
+    pub fn is_empty(&self) -> bool {
+        let fields = [&self.to, &self.cc, &self.bcc, &self.subject];
+        let text = self.text.trim();
+        fields.iter().all(|f| f.trim().is_empty())
+            && (text.is_empty() || text == self.start.trim())
+            && self.files.is_empty()
+            && self.about.is_empty()
+            && self.state == State::Draft
+    }
+
     /// All who get it, or what is wrong with one of them
     pub fn people(&self) -> Result<Vec<Person>, String> {
         let mut all = Vec::new();
@@ -139,6 +152,14 @@ impl Drafts {
             let Some(mut draft) = draft else {
                 continue;
             };
+            // Its window was still open when everything ended. A day later, nobody comes back to it.
+            let now = std::time::UNIX_EPOCH
+                .elapsed()
+                .map_or(0, |t| t.as_secs() as i64);
+            if draft.is_empty() && draft.modified < now - 24 * 60 * 60 {
+                let _ = std::fs::remove_dir_all(entry.path());
+                continue;
+            }
             if draft.state == State::Sending {
                 draft.state = State::Failed;
                 draft.error = UNSURE.into();
@@ -293,6 +314,15 @@ mod tests {
         let mut all = Drafts::load(dir.clone());
         let id = all.add(Draft::default()).unwrap();
         assert!(all.get(&id).unwrap().is_empty());
+        let signature = "\n\n-- \nAna".to_owned();
+        let mut signed = Draft {
+            text: signature.clone(),
+            start: signature,
+            ..Draft::default()
+        };
+        assert!(signed.is_empty());
+        signed.text.insert_str(0, "Hi");
+        assert!(!signed.is_empty());
         all.change(&id, |d| {
             d.to = "Bo <bo@x.org>".into();
             d.bcc = "cy@x.org, BO@x.org".into();

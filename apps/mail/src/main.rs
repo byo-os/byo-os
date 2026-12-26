@@ -615,7 +615,15 @@ impl Mail {
             host: text(a, "host").to_owned(),
             print: text(a, "print").to_owned(),
         });
-        self.accounts = accounts.collect();
+        let accounts: Vec<_> = accounts.collect();
+        let is_ok = |all: &[Account], id: &str| all.iter().any(|a| a.id == id && a.state == "ok");
+        // What couldn't be read without a password can be now.
+        let broken = self.open.as_ref().filter(|o| !o.error.is_empty());
+        let again = broken.map(|o| o.id.clone()).filter(|id| {
+            let account = id.split('-').next().unwrap_or_default();
+            is_ok(&accounts, account) && !is_ok(&self.accounts, account)
+        });
+        self.accounts = accounts;
         self.accounts.sort_by(|a, b| a.order.total_cmp(&b.order));
         let folders = self.tree.objects_of_type("mail-folder").into_iter();
         let count = |o: &Object, name: &str| text(o, name).parse().unwrap_or(0);
@@ -637,6 +645,9 @@ impl Mail {
         {
             self.place = Place::Inbox;
             self.is_loaded = false;
+        }
+        if let Some(id) = again {
+            self.look_at(&id);
         }
         self.need_no_setup();
         if service != self.service {
@@ -1266,8 +1277,9 @@ impl Mail {
 
     /// Something from a menu, the toolbar or a key. Returns whether there was something to do.
     fn act(&mut self, name: &str, seat: &str) -> bool {
-        // Buttons for several mails have the same names as those in the toolbar.
+        // Some buttons are there twice: for several mails, and next to what is wrong.
         let name = name.strip_prefix("several-").unwrap_or(name);
+        let name = name.strip_prefix("here-").unwrap_or(name);
         if !draw::can(self, name) {
             return false;
         }

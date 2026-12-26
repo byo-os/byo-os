@@ -578,6 +578,7 @@ fn a_new_account() {
         assert!(shown.starts_with("options="), "{out}");
         let shown = shown.split(" value=").nth(1).expect(&out);
         assert!(shown.starts_with(value), "{out}");
+        assert_eq!(out.contains("+text setup-open"), value == "none", "{out}");
     }
     let out = t.send("!press 1 setup-next");
     assert!(
@@ -612,7 +613,7 @@ fn a_password_that_is_wrong() {
     );
     let out = t.send("!press 0 do-fix-a1");
     assert!(
-        out.contains("?account") && out.contains("Wrong password"),
+        out.contains("?account") && out.contains(".focus setup-password"),
         "{out}"
     );
     t.reply(
@@ -620,8 +621,44 @@ fn a_password_that_is_wrong() {
         "id=a1 label=Work address=ana@example.org name=Ana login=ana imap-host=x smtp-host=y",
     );
     let out = t.send("!input 0 setup-password value=better !press 1 setup-next");
+    // The focus isn't given to it again and again.
+    assert!(!out.contains(".focus"), "{out}");
     assert!(
         out.contains("?set-password") && out.contains("password=better"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_mail_without_a_password() {
+    let mut t = Test::new();
+    t.send("@mail-account m:a1 state=password");
+    t.send("!select 0 rows selected=0");
+    let out = t.reply(
+        "message",
+        "error=\"There is no password for this account.\"",
+    );
+    assert!(
+        out.contains("do-here-fix-a1") && !out.contains("Try again"),
+        "{out}"
+    );
+    let out = t.send("!press 0 do-here-fix-a1");
+    assert!(out.contains("+app-window setup"), "{out}");
+    // It is read by itself once there is one.
+    let out = t.send("@mail-account m:a1 state=ok");
+    assert!(out.contains("?message") && out.contains("id=a1-1"), "{out}");
+}
+
+#[test]
+fn a_mail_that_is_empty_again() {
+    let mut t = Test::new();
+    let (n, _) = t.writing();
+    t.send(&format!("!input 0 c{n}-subject value=Tea"));
+    t.later(1);
+    t.send(&format!("!input 1 c{n}-subject value=\"\""));
+    let out = t.send(&format!("!close 0 c{n}"));
+    assert!(
+        out.contains("?remove-draft") && out.contains("-app-window"),
         "{out}"
     );
 }

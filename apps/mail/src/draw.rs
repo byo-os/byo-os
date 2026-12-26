@@ -463,6 +463,11 @@ fn trouble(account: &Account) -> Option<(&'static str, &'static str)> {
     })
 }
 
+/// The account that a mail is of
+fn account_of<'a>(mail: &'a Mail, id: &str) -> Option<&'a Account> {
+    mail.account(id.split_once('-')?.0)
+}
+
 fn account_row(mail: &Mail, id: String, i: usize, account: &str) -> Part {
     let account = mail.account(account);
     let label = account.map_or("", |a| &*a.label);
@@ -708,7 +713,14 @@ fn paper(mail: &Mail) -> Vec<Part> {
         all.push(middle("broken", |page| {
             let class = "text-sm text-fg-muted text-center max-w-[360px]";
             page.text("broken-text", &open.error, class);
-            small_button("do-again", "Try again", "default", page);
+            // The button at the left does the same, and has the other ID.
+            match account_of(mail, &open.id).and_then(|a| Some((a, trouble(a)?))) {
+                Some((account, (_, todo))) => {
+                    let id = format!("do-here-fix-{}", account.id);
+                    small_button(&id, todo, "primary", page);
+                }
+                None => small_button("do-again", "Try again", "default", page),
+            }
         }));
         return all;
     }

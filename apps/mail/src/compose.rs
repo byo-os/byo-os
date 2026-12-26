@@ -83,6 +83,8 @@ pub struct Composer {
     is_changed: bool,
     /// Someone has done something with it, or it was there before.
     is_worth: bool,
+    /// The text that it began with, such as the signature
+    start: String,
     /// When it is saved
     due: Option<Instant>,
     /// The `state` object has what the service doesn't.
@@ -139,6 +141,15 @@ impl Composer {
 
     pub fn subject(&self) -> &str {
         &self.now.fields[3]
+    }
+
+    /// Nobody has written anything into it, or it is all gone again.
+    fn is_empty(&self) -> bool {
+        let text = self.now.text.trim();
+        self.now.fields.iter().all(|f| f.trim().is_empty())
+            && (text.is_empty() || text == self.start.trim())
+            && self.files.is_empty()
+            && !self.is_attaching
     }
 
     fn all(&self) -> Vec<Prop> {
@@ -305,6 +316,11 @@ impl Mail {
             is_new: content.fields[0].is_empty(),
             is_changed: false,
             is_worth: !is_begun,
+            start: if is_begun {
+                content.text.clone()
+            } else {
+                String::new()
+            },
             due: None,
             is_held: false,
             drawn: Drawn::default(),
@@ -422,6 +438,12 @@ impl Mail {
     }
 
     fn close_composer(&mut self, number: u64) {
+        let is_nothing = |c: &&Composer| c.is_empty() || !c.is_worth;
+        if let Some(composer) = self.composers.get(&number).filter(is_nothing) {
+            let ids = [val("ids", &*composer.id)];
+            self.ask("remove-draft", &ids, Asked::Other);
+            return self.forget_composer(number);
+        }
         self.keep(number);
         let Some(composer) = self.composers.get(&number) else {
             return;
@@ -429,10 +451,6 @@ impl Mail {
         // While nobody else has it, it has to stay.
         if composer.is_held {
             return;
-        }
-        if !composer.is_worth {
-            let ids = [val("ids", &*composer.id)];
-            self.ask("remove-draft", &ids, Asked::Other);
         }
         self.forget_composer(number);
     }
