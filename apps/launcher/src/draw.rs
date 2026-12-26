@@ -242,7 +242,9 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
             } else {
                 ""
             };
-            let class = format!("w-full flex-row items-center gap-3 px-3 py-2 rounded-xl {look}");
+            let class = format!(
+                "w-full flex-row items-center gap-3 px-3 py-2 rounded-concentric-item {look}"
+            );
             let props = [
                 val("class", class),
                 val("events", "click, pointerdown"),

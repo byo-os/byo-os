@@ -549,7 +549,7 @@ impl View {
                         true => ("bg-control-hover", "text-fg"),
                         false => ("", "text-fg-muted"),
                     };
-                    let class = format!("px-2 py-1 rounded-md {back}");
+                    let class = format!("px-2 py-1 rounded-concentric {back}");
                     page.press(&id(&format!("mode-{name}")), &class, |page| {
                         let class = format!("text-xs {color}");
                         page.text(&id(&format!("mode-{name}-label")), label, &class);

@@ -390,14 +390,6 @@ fn ensure_rect(opt: &mut Option<ByoRect>) -> &mut UiRect {
     &mut opt.get_or_insert_with(|| ByoRect(UiRect::DEFAULT)).0
 }
 
-/// Ensure `opt` contains a `ByoBorderRadius` and return a mutable reference
-/// to the inner `BorderRadius`.
-fn ensure_border_radius(opt: &mut Option<ByoBorderRadius>) -> &mut BorderRadius {
-    &mut opt
-        .get_or_insert_with(|| ByoBorderRadius(BorderRadius::DEFAULT))
-        .0
-}
-
 // ---------------------------------------------------------------------------
 // Main class application
 // ---------------------------------------------------------------------------
@@ -670,7 +662,7 @@ fn apply_class(props: &mut ViewProps, class: &str) {
 
         // Rounded (bare) — 4px
         "rounded" => {
-            props.border_radius = Some(ByoBorderRadius(BorderRadius::all(Val::Px(4.0))));
+            props.border_radius = Some(BorderRadius::all(Val::Px(4.0)).into());
             return;
         }
 
@@ -996,16 +988,25 @@ fn apply_class(props: &mut ViewProps, class: &str) {
             "l" => ([true, false, false, true], size),
             _ => ([true; 4], rest),
         };
+        // The rest is how round it is at least.
+        let (size, is_concentric) = match size.strip_prefix("concentric") {
+            Some("") => ("none", true),
+            Some(min) => (min.strip_prefix('-').unwrap_or(min), true),
+            None => (size, false),
+        };
         if let Some(val) = rounded_size(size) {
-            let radius = ensure_border_radius(&mut props.border_radius);
+            let rounding = props.border_radius.get_or_insert_default();
+            let radius = &mut rounding.radius;
             let corners = [
                 &mut radius.top_left,
                 &mut radius.top_right,
                 &mut radius.bottom_right,
                 &mut radius.bottom_left,
             ];
-            for (corner, _) in corners.into_iter().zip(which).filter(|(_, w)| *w) {
+            let corners = corners.into_iter().zip(&mut rounding.concentric);
+            for ((corner, concentric), _) in corners.zip(which).filter(|(_, w)| *w) {
                 *corner = val.into();
+                *concentric = is_concentric;
             }
         }
         return;
@@ -2223,20 +2224,26 @@ mod tests {
     #[test]
     fn rounded_bare() {
         let p = props_from("rounded");
-        assert_eq!(p.border_radius.unwrap().0, BorderRadius::all(Val::Px(4.0)));
+        assert_eq!(
+            p.border_radius.unwrap().radius,
+            BorderRadius::all(Val::Px(4.0))
+        );
     }
 
     #[test]
     fn rounded_lg() {
         let p = props_from("rounded-lg");
-        assert_eq!(p.border_radius.unwrap().0, BorderRadius::all(Val::Px(8.0)));
+        assert_eq!(
+            p.border_radius.unwrap().radius,
+            BorderRadius::all(Val::Px(8.0))
+        );
     }
 
     #[test]
     fn rounded_full() {
         let p = props_from("rounded-full");
         assert_eq!(
-            p.border_radius.unwrap().0,
+            p.border_radius.unwrap().radius,
             BorderRadius::all(Val::Px(9999.0))
         );
     }
@@ -2244,13 +2251,16 @@ mod tests {
     #[test]
     fn rounded_none() {
         let p = props_from("rounded-none");
-        assert_eq!(p.border_radius.unwrap().0, BorderRadius::all(Val::Px(0.0)));
+        assert_eq!(
+            p.border_radius.unwrap().radius,
+            BorderRadius::all(Val::Px(0.0))
+        );
     }
 
     #[test]
     fn rounded_per_corner() {
         let p = props_from("rounded-tl-lg rounded-br-sm");
-        let br = p.border_radius.unwrap().0;
+        let br = p.border_radius.unwrap().radius;
         assert_eq!(br.top_left, Val::Px(8.0).into());
         assert_eq!(br.bottom_right, Val::Px(2.0).into());
     }
@@ -2374,7 +2384,10 @@ mod tests {
         assert!(p.background_color.is_some());
         assert_eq!(p.padding.unwrap().0, UiRect::all(Val::Px(16.0)));
         assert_eq!(p.gap.unwrap().0, Val::Px(8.0));
-        assert_eq!(p.border_radius.unwrap().0, BorderRadius::all(Val::Px(8.0)));
+        assert_eq!(
+            p.border_radius.unwrap().radius,
+            BorderRadius::all(Val::Px(8.0))
+        );
     }
 
     #[test]
@@ -2413,10 +2426,18 @@ mod tests {
         assert_eq!(border("border-x-2"), UiRect::horizontal(Val::Px(2.0)));
         assert_eq!(border("border-[3px]"), UiRect::all(Val::Px(3.0)));
 
-        let radius = |class: &str| props_from(class).border_radius.unwrap().0;
+        let radius = |class: &str| props_from(class).border_radius.unwrap().radius;
         assert_eq!(radius("rounded-t-lg"), BorderRadius::top(Val::Px(8.0)));
         assert_eq!(radius("rounded-l"), BorderRadius::left(Val::Px(4.0)));
         assert_eq!(radius("rounded-tl").top_left, Val::Px(4.0).into());
+        assert_eq!(
+            radius("rounded-concentric-md"),
+            BorderRadius::all(Val::Px(6.0))
+        );
+        let concentric = |class: &str| props_from(class).border_radius.unwrap().concentric;
+        assert_eq!(concentric("rounded-concentric-item"), [true; 4]);
+        let some = "rounded-concentric rounded-t-lg rounded-tr-concentric";
+        assert_eq!(concentric(some), [false, true, true, true]);
         assert_eq!(radius("rounded-[5px]"), BorderRadius::all(Val::Px(5.0)));
     }
 

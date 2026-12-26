@@ -47,6 +47,31 @@ These have names as well, so that controls look alike wherever they come from:
 | `px-control`, `px-field`, `px-item`, `p-menu`, and `gap-group` between what belongs together | paddings. All that takes one can have any of them |
 | `h-control`, `h-item`, `w-check` and `h-check`, `h-track` | heights. They grow with `text-scale` |
 
+### Corners inside of others
+
+`rounded-concentric` gives something the same center for its corners as those of what it is in, so
+that the space between the two is as wide around the corner as it is along the edges:
+
+```
++view menu class="rounded-menu border p-1" {
+  +view one class="rounded-concentric" { … }
+}
+```
+
+- What it is in is the closest thing around it that is rounded, however much is between them.
+- The radius is that of it, minus how far away the closer edge is. That comes from the layout, so
+  it has borders, paddings and gaps in it, and stays right if any of them change. All items of a
+  list get the same, not only the first and the last one.
+- `rounded-concentric-item`, `rounded-concentric-md` and so on are at least as round as that name
+  says, for what is too far inside.
+- `rounded-t-concentric` or `rounded-br-concentric-sm` is for some corners. As a prop, it is
+  `border-radius=concentric` or `border-radius="concentric(6) 0 0 concentric(6)"`.
+- It isn't for what touches the edges, such as rows of a list without a padding. They get the whole
+  radius then, each of them. Use `overflow-clip` on the container for those.
+
+CSS has nothing like it yet, but there is a [proposal](https://github.com/w3c/csswg-drafts/issues/7707).
+SwiftUI has it as `concentric(minimum:)`.
+
 ## Classes for some appearances only
 
 A class can have what it depends on in front of it, or several of these:

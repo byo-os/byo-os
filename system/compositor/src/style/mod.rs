@@ -2,6 +2,7 @@
 //! and applies them to Bevy UI components.
 
 pub mod color;
+pub mod concentric;
 pub mod palette;
 pub mod shadow;
 pub mod tailwind;
@@ -241,7 +242,10 @@ fn node_values(r: &ViewProps) -> Values {
     let padding = r.padding.as_ref().map_or(d.padding, |r| r.0);
     let margin = r.margin.as_ref().map_or(d.margin, |r| r.0);
     let border = r.border_width.as_ref().map_or(d.border, |r| r.0);
-    let radius = r.border_radius.as_ref().map_or(d.border_radius, |r| r.0);
+    let radius = r
+        .border_radius
+        .as_ref()
+        .map_or(d.border_radius, |r| r.radius);
     let scale = r.scale.unwrap_or(1.0);
     let vals = [
         (P::Width, val(&r.width, d.width)),
@@ -453,6 +457,8 @@ pub fn reconcile_views(
     {
         let resolved = resolve_view_props(props);
         style_node(&resolved, computed, &mut active, &mut style);
+        let corners = resolved.border_radius.map(|r| r.concentric);
+        concentric::mark(&mut commands, entity, corners.unwrap_or_default());
 
         // ScrollPosition — controlled vs uncontrolled scroll semantics.
         // When scroll_x/scroll_y props are set, they "lock" that axis (controlled mode).

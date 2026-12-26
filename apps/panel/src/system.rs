@@ -270,7 +270,7 @@ impl<W: std::io::Write> Panel<W> {
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
                         content=\"If an app doesn’t respond, choose it and force it to quit.\"
-                    +view force-list class=\"flex-1 min-h-0 flex flex-col p-1 rounded-lg border border-line bg-field overflow-y-scroll\"
+                    +view force-list class=\"flex-1 min-h-0 flex flex-col p-1 rounded-xl border border-line bg-field overflow-y-scroll\"
                     +view force-row class=\"flex flex-row justify-end\" {{
                         +button force-do label=\"Force Quit\" variant=primary disabled
                     }}
@@ -309,7 +309,7 @@ impl<W: std::io::Write> Panel<W> {
             let _ = writeln!(
                 out,
                 "+view app{i} events=\"click, dblclick\"
-                    class=\"w-full h-8 shrink-0 px-2 rounded-md flex flex-row items-center {back}\" {{
+                    class=\"w-full h-8 shrink-0 px-2 rounded-concentric-item flex flex-row items-center {back}\" {{
                     +text app{i}-t content={label} class=\"text-sm whitespace-nowrap {color}\"
                 }}"
             );

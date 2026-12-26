@@ -168,6 +168,12 @@ pub fn add_object_systems(app: &mut App) {
     )
     .add_systems(
         PostUpdate,
+        style::concentric::round_corners
+            .after(UiSystems::Layout)
+            .before(UiSystems::PostLayout),
+    )
+    .add_systems(
+        PostUpdate,
         group::arrange_groups
             .after(UiSystems::PostLayout)
             .after(UiSystems::Stack)

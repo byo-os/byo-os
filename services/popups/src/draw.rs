@@ -147,8 +147,9 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
         _ if is(item, "danger") => ("text-danger", "text-fg-muted"),
         _ => ("text-fg", "text-fg-muted"),
     };
-    let class =
-        format!("flex-row items-center h-item px-item gap-group rounded-item shrink-0 {back}");
+    let class = format!(
+        "flex-row items-center h-item px-item gap-group rounded-concentric-item shrink-0 {back}"
+    );
     let props = [
         val("class", class),
         val("events", "click, pointerenter, pointerleave"),

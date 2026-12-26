@@ -231,9 +231,23 @@ fn parse_rect(s: &str) -> Option<UiRect> {
 // ByoBorderRadius — wraps bevy::BorderRadius
 // ---------------------------------------------------------------------------
 
-/// Parses `"8"`, `"8 4"`, `"8 4 8 4"` (px corner radii).
+/// Parses `"8"`, `"8 4 8 4"` (px corner radii), where each can be `concentric` or `concentric(4)`.
 #[derive(Debug, Clone, Default)]
-pub struct ByoBorderRadius(pub BorderRadius);
+pub struct ByoBorderRadius {
+    /// If a corner is concentric, it is at least as round as this.
+    pub radius: BorderRadius,
+    /// Top left, top right, bottom right, bottom left. See `style/concentric.rs`.
+    pub concentric: [bool; 4],
+}
+
+impl From<BorderRadius> for ByoBorderRadius {
+    fn from(radius: BorderRadius) -> Self {
+        Self {
+            radius,
+            concentric: [false; 4],
+        }
+    }
+}
 
 impl ReadProp for ByoBorderRadius {
     fn apply(&mut self, prop: &Prop) -> bool {
@@ -241,7 +255,7 @@ impl ReadProp for ByoBorderRadius {
             return false;
         };
         let parsed = parse_border_radius(value);
-        parsed.map(|v| self.0 = v).is_some()
+        parsed.map(|v| *self = v).is_some()
     }
 }
 
@@ -249,27 +263,30 @@ impl WriteProp for ByoBorderRadius {
     fn encode(&self, _key: &str, _out: &mut Vec<Prop>) {}
 }
 
-fn parse_border_radius(s: &str) -> Option<BorderRadius> {
-    let parts: Vec<&str> = s.split_whitespace().collect();
-    match parts.len() {
-        1 => {
-            let v = parse_val(parts[0])?;
-            Some(BorderRadius::all(v))
+fn parse_border_radius(s: &str) -> Option<ByoBorderRadius> {
+    let corner = |s: &str| match s.strip_prefix("concentric") {
+        Some("") => Some((Val::ZERO, true)),
+        Some(min) => {
+            let min = min.strip_prefix('(')?.strip_suffix(')')?;
+            Some((parse_val(min)?, true))
         }
-        4 => {
-            let tl = parse_val(parts[0])?;
-            let tr = parse_val(parts[1])?;
-            let br = parse_val(parts[2])?;
-            let bl = parse_val(parts[3])?;
-            Some(BorderRadius {
-                top_left: tl.into(),
-                top_right: tr.into(),
-                bottom_right: br.into(),
-                bottom_left: bl.into(),
-            })
-        }
-        _ => None,
-    }
+        None => Some((parse_val(s)?, false)),
+    };
+    let corners: Option<Vec<_>> = s.split_whitespace().map(corner).collect();
+    let [tl, tr, br, bl] = match corners?.as_slice() {
+        [all] => [*all; 4],
+        [tl, tr, br, bl] => [*tl, *tr, *br, *bl],
+        _ => return None,
+    };
+    Some(ByoBorderRadius {
+        radius: BorderRadius {
+            top_left: tl.0.into(),
+            top_right: tr.0.into(),
+            bottom_right: br.0.into(),
+            bottom_left: bl.0.into(),
+        },
+        concentric: [tl.1, tr.1, br.1, bl.1],
+    })
 }
 
 // ---------------------------------------------------------------------------
