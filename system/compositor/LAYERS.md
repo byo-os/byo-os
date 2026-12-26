@@ -28,6 +28,7 @@ has one is drawn like a nested layer.
 |---|---|---|
 | `opacity` | `opacity-50` | 0 to 1 |
 | `backdrop-blur` | `backdrop-blur-md`, `backdrop-blur-[10px]` | blurs what is behind (standard deviation in px) |
+| `ripple` | `ripple`, `ripple-50` | bends what is behind like water does, see [`RELIEF.md`](RELIEF.md#ripples) |
 | `backdrop-saturate` | `backdrop-saturate-150` | 1 leaves colors as they are |
 | `refraction` | `refraction-[30]` | how far the edge bends what is behind, in px |
 | `bevel` | `bevel-[24]` | how wide that edge is, in px (16) |

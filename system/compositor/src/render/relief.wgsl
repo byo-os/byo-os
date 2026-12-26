@@ -28,6 +28,8 @@ struct Relief {
     is_light: f32,
     // How strong the colors of a bubble are
     film: f32,
+    // How far from the edge it looks like a bubble
+    depth: f32,
 }
 
 @group(1) @binding(0) var<uniform> relief: Relief;
@@ -198,7 +200,7 @@ fn over(top: vec3<f32>, amount: f32, below: vec4<f32>) -> vec4<f32> {
 // A soap bubble, as in our emoji: clear in the middle, with a film at the edge that has all
 // colors, and what it reflects of the lamp and of what is below.
 fn bubble(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
-    let radius = min(half.x, half.y);
+    let radius = relief.depth;
     let distance = distance_to_edge(at, half, radii);
     // 0 in the middle, 1 at the edge
     let r = clamp(1.0 + distance / radius, 0.0, 1.0);

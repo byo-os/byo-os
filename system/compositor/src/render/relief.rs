@@ -37,6 +37,7 @@ struct Params {
     bubble: f32,
     is_light: f32,
     film: f32,
+    depth: f32,
 }
 
 impl UiMaterial for ReliefMaterial {
@@ -52,13 +53,23 @@ impl UiMaterial for ReliefMaterial {
     }
 }
 
+/// See [`bubble_depth`], in logical pixels
+const BUBBLE_DEPTH: f32 = 15.0;
+
+/// How far from the edge a bubble looks like one, in physical pixels: up to the middle of buttons,
+/// but only at the rim of menus and so on, which are solid inside.
+pub fn bubble_depth(size: Vec2, scale: f32) -> f32 {
+    (size.min_element() / 2.0).clamp(1.0, BUBBLE_DEPTH * scale)
+}
+
 /// How much one sees of a bubble. In the dark, the same light stands out much more.
+/// What has a strong color itself can ask for more than 1.
 pub fn bubble_strength(bubble: f32) -> f32 {
     let most = match theme::current().is_light {
         true => 0.7,
         false => 0.3,
     };
-    bubble.clamp(0.0, 1.0) * most
+    (bubble.max(0.0) * most).min(1.0)
 }
 
 /// How wide the edge of something is, in logical pixels
@@ -135,6 +146,7 @@ pub fn draw_reliefs(
             edge: edge(height).clamp(1.0, half.max(1.0)),
             bubble,
             film: effects.film.clamp(0.0, 1.0),
+            depth: bubble_depth(node.size, scale),
             is_light: f32::from(u8::from(theme::current().is_light)),
         };
         let Some(old) = old else {

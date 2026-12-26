@@ -42,8 +42,8 @@ pub const EDGE: f64 = 8.0;
 /// Between a button and its menu
 const GAP: f64 = 4.0;
 
-/// How far the first item is from the top of its menu, with its border
-const INSET: f64 = 5.0;
+/// How far the first item is from the top of its menu, as `p-menu` says
+const INSET: f64 = 6.0;
 
 fn clamp(at: f64, length: f64, screen: f64) -> f64 {
     at.min(screen - EDGE - length).max(EDGE)
@@ -127,7 +127,7 @@ mod tests {
         assert_eq!(high, (8.0, 92.0));
         assert_eq!(
             beside(rect(100.0, 100.0, 190.0, 28.0), size, screen),
-            (291.0, 95.0)
+            (291.0, 94.0)
         );
         assert_eq!(
             beside(rect(700.0, 700.0, 190.0, 28.0), size, screen),

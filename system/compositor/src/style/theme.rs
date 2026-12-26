@@ -126,6 +126,13 @@ impl Theme {
                 let alpha = if self.is_light { 0.3 } else { 0.5 };
                 self.accent.with_alpha(alpha)
             }
+            // One sees through it, so what is on it keeps its color.
+            "highlight" => match (self.is_multicolor, self.has_contrast) {
+                (true, true) => self.color("control-hover")?,
+                (true, false) => self.color("control-hover")?.with_alpha(0.6),
+                (false, true) => self.accent.with_alpha(0.6),
+                (false, false) => self.accent.with_alpha(0.35),
+            },
             "danger" => tailwind_color("red", 500)?,
             "danger-hover" => tailwind_color("red", 400)?,
             "danger-pressed" => tailwind_color("red", 600)?,
@@ -163,7 +170,7 @@ const PADDINGS: [(&str, f32); 5] = [
     ("control", 16.0),
     ("field", 12.0),
     ("item", 8.0),
-    ("menu", 4.0),
+    ("menu", 6.0),
     // Between things that belong together, such as a box and its label
     ("group", 8.0),
 ];
@@ -185,12 +192,13 @@ impl Theme {
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 11] = [
+const OTHERS: [&str; 12] = [
     "accent",
     "accent-hover",
     "accent-pressed",
     "on-accent",
     "selected",
+    "highlight",
     "danger",
     "danger-hover",
     "danger-pressed",
@@ -359,6 +367,8 @@ mod tests {
             props.apply_props(&[Prop::val("accent", accent)]);
             let theme = Theme::from(&props);
             assert_eq!(theme.is_multicolor, is_multicolor, "{accent}");
+            let gray = theme.color("control-hover").unwrap().with_alpha(0.6);
+            assert_eq!(theme.color("highlight") == Some(gray), is_multicolor);
             assert_eq!(theme.accent == ACCENT, accent == "multicolor", "{accent}");
         }
     }

@@ -18,8 +18,9 @@ pub fn frame(page: &mut Page) {
                  pb-2 pointer-events-none";
     let props = [val("order", "550000"), val("class", class)];
     page.put_with("view", "bar", &props, |page| {
-        let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/70 backdrop-blur-xl \
-                     border border-line/60 shadow-lg pointer-events-auto";
+        let class = "flex-row items-end gap-1 p-1.5 rounded-2xl bg-surface/85 dark:bg-surface/95 \
+                     contrast-more:bg-surface backdrop-blur-[1px] bubble dark:bubble-200 mirror-200 \
+                     film-60 dark:film-40 ripple shadow-lg pointer-events-auto";
         page.put_with("layer", "glass", &[val("class", class)], |page| {
             page.view("dock", "flex-row items-end gap-1", |_| ());
         });

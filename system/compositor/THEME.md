@@ -27,6 +27,7 @@ They work like the other colors of classes, as in `bg-accent/50` or `border-t-li
 | `fg`, `fg-muted`, `fg-faint` | text, less important text, and hints |
 | `accent`, `accent-hover`, `accent-pressed` | what matters most |
 | `on-accent` | text on that. White or black, whichever can be read |
+| `highlight` | behind the item of a menu that the pointer is on. It has the accent color, or none if that is `multicolor`. One sees through it, so text on it stays `text-fg` |
 | `selected`, `selected-inactive` | behind what is selected, with and without the focus |
 | `danger`, `danger-hover`, `danger-pressed`, `on-danger` | what can't be undone |
 | `success`, `warning` | |

@@ -100,6 +100,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         mirror,
         bubble,
         film,
+        ripple,
         translate_x,
         translate_y,
         rotate,
@@ -232,6 +233,7 @@ impl NodeStyleItem<'_, '_> {
                 P::Mirror => self.effects.mirror = *v,
                 P::Bubble => self.effects.bubble = *v,
                 P::Film => self.effects.film = *v,
+                P::Ripple => self.effects.ripple = *v,
                 _ => {}
             },
             AnimatableValue::Color(c) => match prop {
@@ -308,6 +310,7 @@ fn node_values(r: &ViewProps) -> Values {
         (P::Mirror, finite(r.mirror, e.mirror)),
         (P::Bubble, finite(r.bubble, e.bubble)),
         (P::Film, finite(r.film, e.film)),
+        (P::Ripple, finite(r.ripple, e.ripple)),
         (P::FlexGrow, r.flex_grow.unwrap_or(d.flex_grow)),
         (P::FlexShrink, r.flex_shrink.unwrap_or(d.flex_shrink)),
         (P::Rotate, r.rotate.as_ref().map_or(0.0, |a| a.0)),

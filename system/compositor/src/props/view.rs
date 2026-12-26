@@ -63,6 +63,8 @@ pub struct ViewProps {
     pub bubble: Option<f32>,
     // How strong the colors of its film are, up to 1
     pub film: Option<f32>,
+    // How much what is behind is bent by ripples, up to 1
+    pub ripple: Option<f32>,
     // Whether what is in it belongs to the frame (`chrome`) or is what one looks at (`content`)
     pub surface: Option<String>,
     // 2D transforms

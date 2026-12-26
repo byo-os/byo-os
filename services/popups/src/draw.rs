@@ -92,20 +92,21 @@ fn draw_level(
     let most = (screen.1 - 2.0 * EDGE).max(60.0);
     let class = format!(
         "absolute pointer-events-auto left-[{x:.0}px] top-[{y:.0}px] min-w-[{:.0}px] max-h-[{most:.0}px] \
-         flex-col p-menu rounded-menu bg-raised border border-line shadow-xl overflow-y-scroll {look}",
+         flex-col p-menu rounded-menu bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised backdrop-blur-[1px] \
+         bubble dark:bubble-200 mirror-200 film-60 dark:film-40 ripple shadow-xl overflow-y-scroll
+         {look}",
         least.max(140.0)
     );
     let events = "resize, pointerdown, pointermove";
     let props = [val("class", class), val("events", events)];
     page.put_with("view", &level_id(number, index), &props, |page| {
-        let has_marks = items
-            .iter()
-            .any(|i| matches!(text(i, "type"), "checkbox" | "radio") || is(i, "checked"));
+        // Without any, all text starts as far from the edge as in other menus.
+        let has_marks = items.iter().any(|i| is(i, "checked"));
         let has_icons = items.iter().any(|i| !text(i, "icon").is_empty());
         for (i, item) in items.iter().enumerate() {
             let id = item_id(number, index, i);
             if is_separator(item) {
-                page.view(&id, "h-px mx-2 my-1 shrink-0 bg-line", |_| ());
+                page.view(&id, "h-px mx-item my-menu shrink-0 bg-line", |_| ());
                 continue;
             }
             let look = Look {
@@ -140,10 +141,13 @@ fn draw_item(item: &Object, id: &str, look: Look, page: &mut Page) {
     } = look;
     let is_disabled = is(item, "disabled");
     let is_marked = is_current && !is_disabled;
-    let back = if is_marked { "bg-accent" } else { "" };
-    let (color, faint) = match (is_disabled, is_marked) {
-        (true, _) => ("text-fg-faint", "text-fg-faint"),
-        (_, true) => ("text-on-accent", "text-on-accent/70"),
+    let back = if is_marked {
+        "bg-highlight bubble dark:bubble-250 film-80"
+    } else {
+        ""
+    };
+    let (color, faint) = match is_disabled {
+        true => ("text-fg-faint", "text-fg-faint"),
         _ if is(item, "danger") => ("text-danger", "text-fg-muted"),
         _ => ("text-fg", "text-fg-muted"),
     };

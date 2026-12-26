@@ -372,13 +372,9 @@ void Style::drawControl(ControlElement element, const QStyleOption *option, QPai
         const bool isChosen = has(option, State_Selected) && isEnabled;
         const QRect row = rect.adjusted(edge, 0, -edge, 0);
         if (isChosen)
-            box(painter, row, m_look.size("item-radius"), m_look.color("accent"));
-        const QColor color = m_look.color(!isEnabled ? "fg-faint" : isChosen ? "on-accent" : "fg");
-        QColor faint = m_look.color(isEnabled ? "fg-muted" : "fg-faint");
-        if (isChosen) {
-            faint = color;
-            faint.setAlphaF(0.7);
-        }
+            box(painter, row, m_look.size("item-radius"), m_look.color("highlight"));
+        const QColor color = m_look.color(isEnabled ? "fg" : "fg-faint");
+        const QColor faint = m_look.color(isEnabled ? "fg-muted" : "fg-faint");
         painter->save();
         painter->setFont(item->font);
         QRect content = row.adjusted(side, 0, -side, 0);
@@ -734,7 +730,7 @@ QSize Style::sizeFromContents(ContentsType type, const QStyleOption *option, con
         if (!item)
             return result;
         if (item->menuItemType == QStyleOptionMenuItem::Separator)
-            return {result.width(), item->text.isEmpty() ? 9 : m_look.size("item-size")};
+            return {result.width(), item->text.isEmpty() ? 1 + 2 * m_look.size("menu-padding") : m_look.size("item-size")};
         const QFontMetrics metrics(item->font);
         const QStringList parts = item->text.split(QLatin1Char('\t'));
         int width = metrics.size(Qt::TextShowMnemonic, parts.value(0)).width()

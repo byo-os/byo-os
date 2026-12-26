@@ -136,7 +136,8 @@ fn both(name: &str, dark: &str, light: &str) -> Option<String> {
     ))
 }
 
-const BOTH: [(&str, &str); 13] = [
+const BOTH: [(&str, &str); 14] = [
+    ("byo_highlight", "highlight"),
     ("window_bg_color", "surface"),
     ("view_bg_color", "field"),
     ("headerbar_bg_color", "titlebar"),

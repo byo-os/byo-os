@@ -31,8 +31,7 @@ popover.menu modelbutton {
 }
 popover.menu modelbutton:hover,
 popover.menu modelbutton:selected {
-  background: @accent_bg_color;
-  color: @accent_fg_color;
+  background: alpha(@byo_highlight, 0.4);
 }
 /* Dots that become what they are in our own windows (see gtk.css) */
 windowcontrols {

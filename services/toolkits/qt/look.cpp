@@ -16,6 +16,7 @@ static const char *const defaults[][2] = {
     {"fg-faint", "#71717a"},     {"accent", "#3b82f6"},
     {"accent-hover", "#629bf8"}, {"accent-pressed", "#326fd1"},
     {"on-accent", "#ffffff"},    {"selected", "#3b82f680"},
+    {"highlight", "#52525b99"},
     {"selected-inactive", "#71717a4d"},
     {"control-radius", "8"},     {"check-radius", "4"},
     {"item-radius", "6"},        {"menu-radius", "12"},

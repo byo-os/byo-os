@@ -690,13 +690,7 @@ popover.menu modelbutton:hover,
 popover.menu modelbutton:selected,
 popover modelbutton:hover,
 modelbutton.flat:hover {
-  background: @byo_accent;
-  color: @byo_on_accent;
-}
-menuitem:hover > *,
-popover.menu modelbutton:hover > *,
-popover.menu modelbutton:selected > * {
-  color: @byo_on_accent;
+  background: @byo_highlight;
 }
 menuitem:disabled,
 modelbutton:disabled {
@@ -705,10 +699,6 @@ modelbutton:disabled {
 menuitem accelerator,
 modelbutton accelerator {
   color: @byo_fg_muted;
-}
-menuitem:hover accelerator,
-modelbutton:hover accelerator {
-  color: alpha(@byo_on_accent, 0.7);
 }
 menubar {
   background: @byo_surface;
@@ -733,7 +723,7 @@ separator {
   background: @byo_line;
 }
 menu separator {
-  margin: 4px 8px;
+  margin: $menu-padding $item-padding;
 }
 tooltip,
 tooltip.background,

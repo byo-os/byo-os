@@ -67,6 +67,9 @@ const MIRROR_REACH: f32 = 2.0;
 const BUBBLE_BLUR: f32 = 2.0;
 const BUBBLE_REACH: f32 = 150.0;
 
+/// As far as ripples bend what is behind them, in logical pixels, see the shader
+const RIPPLES: f32 = 40.0;
+
 /// How something is put on top of what is behind it.
 ///
 /// Lengths are in logical pixels. New effects go here, into [`GroupParams`] and
@@ -89,6 +92,8 @@ pub struct Effects {
     pub bubble: f32,
     /// How strong the colors of the film of a bubble are, up to 1.
     pub film: f32,
+    /// How much what is behind it is bent by ripples, up to 1.
+    pub ripple: f32,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
     /// With a `drop_shadow`, these follow the same shape. Otherwise they are around the node.
@@ -145,6 +150,7 @@ impl Default for Effects {
             relief: 0.0,
             bubble: 0.0,
             film: 1.0,
+            ripple: 0.0,
             drop_shadow: None,
             outlines: Outlines::default(),
         }
@@ -157,6 +163,7 @@ impl Effects {
         self.backdrop_blur > 0.0
             || self.refraction != 0.0
             || self.backdrop_saturate != 1.0
+            || self.ripple > 0.0
             || self.mirrors()
     }
 
@@ -294,6 +301,10 @@ struct GroupParams {
     reach: f32,
     /// If this isn't 0, it mirrors like a bubble, and `reach` is in pixels.
     bubble: f32,
+    ripple: f32,
+    /// How many pixels of the node a logical one is
+    unit: f32,
+    is_light: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -725,7 +736,15 @@ pub fn arrange_groups(
         if effects.has_backdrop() {
             // The coat is rough, so it doesn't mirror anything sharply.
             let (least, reach) = match effects.mirrors() {
-                true if effects.bubble > 0.0 => (BUBBLE_BLUR, BUBBLE_REACH),
+                true if effects.bubble > 0.0 => {
+                    // One that says how much, such as a menu, may have less.
+                    let least = if effects.backdrop_blur > 0.0 {
+                        0.0
+                    } else {
+                        BUBBLE_BLUR
+                    };
+                    (least, BUBBLE_REACH)
+                }
                 true => (
                     MIRROR_BLUR,
                     super::relief::edge(effects.relief) * MIRROR_REACH,
@@ -733,7 +752,8 @@ pub fn arrange_groups(
                 false => (0.0, 0.0),
             };
             let blur = effects.backdrop_blur.max(least) * scale;
-            let edge = effects.refraction.abs().max(reach) * scale + 2.0;
+            let ripples = RIPPLES * effects.ripple.clamp(0.0, 1.0);
+            let edge = effects.refraction.abs().max(reach).max(ripples) * scale + 2.0;
             let glass = clipped(aabb(transform, node.size / 2.0), clip).intersect(screen);
             // The blur removes detail, so it doesn't need all pixels.
             let step = blur_step(blur);
@@ -830,12 +850,18 @@ pub fn arrange_groups(
                 true => effects.mirror.min(2.0),
                 false => 0.0,
             },
-            edge: (super::relief::edge(effects.relief) * scale).max(1.0),
+            edge: match effects.bubble > 0.0 {
+                true => super::relief::bubble_depth(node.size, scale),
+                false => (super::relief::edge(effects.relief) * scale).max(1.0),
+            },
             reach: match effects.bubble > 0.0 {
                 true => BUBBLE_REACH * scale,
                 false => MIRROR_REACH,
             },
             bubble: super::relief::bubble_strength(effects.bubble),
+            ripple: effects.ripple.clamp(0.0, 1.0),
+            unit: scale,
+            is_light: f32::from(u8::from(crate::style::theme::current().is_light)),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);

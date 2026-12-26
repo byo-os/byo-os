@@ -1,7 +1,8 @@
 # Relief
 
 Views can be raised from what is below them, or pressed into it, and are lit then, with the material of our
-icons. Nothing on the desktop is at the moment. The buttons of windows and those in toolbars are [bubbles](#bubbles), and all else is flat:
+icons. Nothing on the desktop is at the moment. The buttons of windows and those in toolbars, menus and the
+dock are [bubbles](#bubbles), and all else is flat:
 don't use it for more without a reason.
 
 ```
@@ -16,6 +17,7 @@ don't use it for more without a reason.
 | `relief` | `relief-2`, `-relief-1`, `relief-[1.5]` | how far a view is raised, or pressed in if negative, in px. 0 is flat |
 | `mirror` | `mirror-25` | how much the edge of something raised, or a bubble, mirrors what is around it, up to 1 (100 in the class) |
 | `bubble` | `bubble`, `bubble-40` | how much a view looks like a soap bubble, up to 1 (100 in the class) |
+| `ripple` | `ripple`, `ripple-50` | how much what is behind a view is bent by [ripples](#ripples), up to 1 (100 in the class) |
 | `film` | `film-60` | how strong the colors of a bubble are, up to 1 (100 in the class) |
 | `surface` | | `chrome` or `content`: what everything in a view belongs to, until one in it says otherwise |
 | | `chrome:relief-2` | any class, only in `chrome` |
@@ -48,18 +50,28 @@ The light leans to the pointer if it is within 240 px, but not with `reduced-mot
 brighter towards the lamp at the upper left. The colors move a bit with the pointer, as the light does. It is
 drawn over the background, and doesn't need one. It is made for `rounded-full`, but follows any corners, and how
 wide the film is depends on the shorter side. What is in the view is on top of it, so leave some space at the edge.
-Buttons in the toolbar of Files have it, and only an outline if they can't be used. In the dark the film is
+Buttons in the toolbar of Files have it, and only an outline if they can't be used
+(see [`BUTTONS.md`](../../services/controls/BUTTONS.md)). Large ones, such as menus, only have it in the 15 px
+next to the edge, and are plain inside. In the dark the film is
 deeper, as one only sees the light that it reflects, and all of a bubble is fainter, as light stands out more there
-(`bubble_strength` in `relief.rs`).
+(`bubble_strength` in `relief.rs`). What has a strong color can make up for that with `dark:bubble-250`.
 
 With `mirror`, a bubble reflects what is up to 150 px away in all directions: what is right next to it
 is squeezed into the rim, and what is farther away gets more space towards the middle, along a hyperbola. That is
 the strongest at the rim and gone in the middle, where one looks right through it (Fresnel). It is light that is
 added, except that something bright, which has no room for more, takes on the color instead.
+Large ones show it sharper, and gray things as well. It is blurred by 2 px, or as much as `backdrop-blur` says.
 A bubble can have up to `mirror-200`, and `film-60` makes the film fainter, so that one sees more of what it reflects.
 
 It can only mirror what is drawn before it, so a toolbar has to come after what is below it, as in a
 `flex-col-reverse`.
+
+## Ripples
+
+`ripple` bends what is behind a view as if there were water with waves in between, which catch a bit of light.
+Menus and the dock have it, with hardly any blur, so that reflections stay sharp: one sees that there is something behind them, but it has no
+shape that would get in the way of reading. Most of that is up to the background, which should be rather opaque. The waves
+don't move. It is an [effect](LAYERS.md#effects) like `backdrop-blur`, and works with or without a bubble.
 
 ## How it works
 

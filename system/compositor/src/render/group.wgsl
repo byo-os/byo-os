@@ -27,6 +27,9 @@ struct GroupParams {
     edge: f32,
     reach: f32,
     bubble: f32,
+    ripple: f32,
+    unit: f32,
+    is_light: f32,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -69,33 +72,48 @@ fn distance_to_edge(at: vec2<f32>) -> f32 {
     return min(max(corner.x, corner.y), 0.0) + length(max(corner, vec2<f32>(0.0))) - radius;
 }
 
-// A bubble mirrors all around it: what is right next to it is squeezed into the rim, and what is
-// farther away gets more and more space towards the middle, along a hyperbola.
+// How far ripples bend it where they are the steepest, in logical pixels: that is about 0.07.
+const RIPPLE: f32 = 260.0;
+
+// Waves from several sides that push each other around, from about -1 to 1, at a place in
+// logical pixels.
+fn waves(at: vec2<f32>) -> f32 {
+    let bent = at + 9.0 * vec2<f32>(sin(at.y / 17.0 + 1.0), sin(at.x / 23.0));
+    return 0.5 * sin(bent.x / 13.0 + bent.y / 29.0)
+        + 0.3 * sin(bent.y / 11.0 - bent.x / 37.0 + 2.0)
+        + 0.2 * sin((bent.x - bent.y) / 8.0);
+}
+
+// A bubble mirrors all around it. What is right next to it is squeezed into the rim, along a
+// hyperbola. What is farther away, up to `reach`, gets the space from there to the middle, so it
+// is seen on top of what is in the bubble.
 fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f32>, color: vec4<f32>) -> vec4<f32> {
     let scale = max(length(to_node[0]), 0.0001);
-    let radius = min(params.half_size.x, params.half_size.y);
-    // 0 at the rim, 1 in the middle
+    let radius = params.edge;
+    // 0 at the rim, 1 in the middle, or where a large one gets solid
     let depth = max(-distance, 0.0) / radius;
-    let e = vec2<f32>(0.5, 0.0);
-    let slope = transpose(to_node) * vec2<f32>(
-        distance_to_edge(at + e.xy) - distance_to_edge(at - e.xy),
-        distance_to_edge(at + e.yx) - distance_to_edge(at - e.yx),
-    );
+    // Its direction turns as in a corner that is rounder than that of the node, as it would jump
+    // on the diagonal otherwise.
+    let least = min(params.half_size.x, params.half_size.y);
+    let turn = max(abs(at) - params.half_size + min(1.5 * radius, least), vec2<f32>(0.0001));
+    let slope = transpose(to_node) * (select(vec2<f32>(-1.0), vec2<f32>(1.0), at > vec2<f32>(0.0)) * turn);
     let outwards = slope / max(length(slope), 0.0001);
     let rim = window + outwards * (max(-distance, 0.0) / scale + 1.0);
     // This is sharp at the rim, where it only looks at what is squeezed into a pixel, and gets
     // smeared more towards the middle.
-    let step = 0.11 / radius + 0.03 * depth;
+    // Large ones have more space for it, so one can see what it is.
+    let large = smoothstep(1.0, 1.5, least / radius);
+    let step = 0.11 / radius + mix(0.03, 0.008, large) * depth;
     var seen = vec3<f32>(0.0);
     var near = 0.0;
     for (var i = 0; i < 9; i++) {
-        let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 0.95) / 0.95;
-        let far = params.reach * sample * 1.7 / (sample + 0.7);
+        let sample = clamp(depth + (f32(i) - 4.0) * step, 0.0, 1.0);
+        let far = params.reach * (0.15 * sample / (sample + 0.05) + 0.857 * sample * sample);
         let place = (rim + outwards * min(far, params.reach) - params.backdrop.xy) / params.backdrop.zw;
         seen += textureSampleLevel(backdrop, backdrop_sampler, place, 0.0).rgb / 9.0;
         near += clamp(1.0 - far / params.reach, 0.0, 1.0) / 9.0;
     }
-    // It is thin, so one hardly sees gray things in it, but colors.
+    // It is thin, so one hardly sees gray things in it, but colors. That is not so in large ones.
     let gray = dot(seen, vec3<f32>(0.2126, 0.7152, 0.0722));
     let image = max(mix(vec3<f32>(gray), seen, 1.2), vec3<f32>(0.0));
     let high = max(image.r, max(image.g, image.b));
@@ -103,12 +121,16 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     let vivid = (high - low) / max(high, 0.05);
     // Fresnel: it mirrors the most where one sees it at a flat angle, and hardly where it faces
     // the viewer. A real film has a much steeper curve, but one couldn't see anything in it.
-    let fresnel = pow(1.0 - min(depth, 1.0), 1.7);
-    let most = params.mirror * fresnel * (0.2 + 0.8 * vivid) * smoothstep(0.0, 0.3, near);
+    let fresnel = pow(1.0 - min(depth, 1.0), mix(1.1, 0.8, large));
+    let most = params.mirror * fresnel * mix(0.2 + 0.8 * vivid, 1.0, 0.8 * large) * smoothstep(0.0, 0.3, near);
     // Light adds to what is there. Something bright has no room for more, and would only become
     // white, so there it takes on the color.
-    let bright = smoothstep(0.2, 0.7, dot(color.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)));
-    let tint = mix(vec3<f32>(1.0), image / max(high, 0.05), params.bubble * min(most, 1.0) * bright);
+    // There is text on large ones, which has to stay as dark or as bright as it is. So all of
+    // them only gets darker with a light theme, and only brighter with a dark one.
+    let own = smoothstep(0.2, 0.7, dot(color.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)));
+    let bright = mix(own, params.is_light, large);
+    let color_seen = image / mix(max(high, 0.05), 1.0, 0.7 * large);
+    let tint = mix(vec3<f32>(1.0), color_seen, params.bubble * min(most, 1.0) * bright);
     return vec4<f32>(color.rgb * tint + image * 0.2 * params.bubble * most * (1.0 - bright) * color.a, color.a);
 }
 
@@ -138,10 +160,24 @@ fn fragment(in: VertexOutput) -> @location(0) vec4<f32> {
             let bend = params.refraction * (1.0 - sqrt(1.0 - rise * rise));
             seen -= outwards / max(length(outwards), 0.0001) * bend;
         }
+        // Ripples bend what is behind like water does, and catch some light.
+        var shine = 0.0;
+        if params.ripple > 0.0 {
+            let at_wave = at / params.unit;
+            let here = waves(at_wave);
+            let slope = vec2<f32>(
+                waves(at_wave + vec2<f32>(1.0, 0.0)) - here,
+                waves(at_wave + vec2<f32>(0.0, 1.0)) - here,
+            );
+            seen += transpose(to_node) * slope * RIPPLE * params.ripple * params.unit;
+            shine = params.ripple * dot(slope, vec2<f32>(0.635, 0.773));
+        }
         let uv = (seen - params.backdrop.xy) / params.backdrop.zw;
         var behind = textureSampleLevel(backdrop, backdrop_sampler, uv, 0.0);
         let gray = dot(behind.rgb, vec3<f32>(0.2126, 0.7152, 0.0722));
         behind = vec4<f32>(max(mix(vec3<f32>(gray), behind.rgb, params.saturate), vec3<f32>(0.0)), behind.a);
+
+        behind = vec4<f32>(behind.rgb * max(1.0 + 3.0 * shine, 0.0), behind.a);
 
         // Distances are those of the node, which may be scaled.
         let scale = max(length(to_node[0]), 0.0001);
