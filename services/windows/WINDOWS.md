@@ -75,7 +75,7 @@ window, and our buttons are on top of it, so that they can be in the toolbar of 
 - `title` is still there for docks and so on.
 
 The buttons are three dots, until the pointer is there, or a finger touches them. Then they
-become ×, ▽ and ○ on a tray. The triangle points to the dock.
+become ×, ▽ and ○ on a tray, which is a [bubble](../../system/compositor/RELIEF.md#bubbles). The triangle points to the dock.
 
 For fingers, there is a bar at the bottom as well. It moves the window. Tapping it opens the same
 buttons, and those for the halves of the screen. If the window fills the screen, swiping up

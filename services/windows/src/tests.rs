@@ -383,8 +383,8 @@ fn controls_over_the_content() {
 
     // They grow while the pointer is there.
     let out = t.send("!pointerenter 0 app_-a-buttons seat=c:s");
-    has(&out, "bg-black ");
-    has(&out, "border-[#00e600] ");
+    has(&out, "bg-control/80 bubble ");
+    has(&out, "border-[#00e600]/100 ");
     let out = t.send("!pointerleave 0 app_-a-buttons seat=c:s");
     has(&out, "border-[#00e600]/0");
     has(

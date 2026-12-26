@@ -109,7 +109,7 @@ fn in_bubble(window: vec2<f32>, at: vec2<f32>, distance: f32, to_node: mat2x2<f3
     // white, so there it takes on the color.
     let bright = smoothstep(0.2, 0.7, dot(color.rgb, vec3<f32>(0.2126, 0.7152, 0.0722)));
     let tint = mix(vec3<f32>(1.0), image / max(high, 0.05), params.bubble * min(most, 1.0) * bright);
-    return vec4<f32>(color.rgb * tint + image * 0.45 * params.bubble * most * (1.0 - bright) * color.a, color.a);
+    return vec4<f32>(color.rgb * tint + image * 0.2 * params.bubble * most * (1.0 - bright) * color.a, color.a);
 }
 
 @fragment

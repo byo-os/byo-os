@@ -25,9 +25,42 @@ const HANDLE: f64 = 20.0;
 /// Windows that are narrower don't have it.
 const HANDLE_FITS: f64 = 260.0;
 
-const PINK: &str = "[#ff3366]";
-const YELLOW: &str = "[#ffcc00]";
-const GREEN: &str = "[#00e600]";
+/// The color of a shape: that of our logo in the dark, and a deeper one that one can see on a
+/// light tray
+#[derive(Debug, Clone, Copy)]
+struct Ink {
+    dark: &'static str,
+    light: &'static str,
+}
+
+const PINK: Ink = Ink {
+    dark: "[#ff3366]",
+    light: "[#f0144d]",
+};
+const YELLOW: Ink = Ink {
+    dark: "[#ffcc00]",
+    light: "[#e09600]",
+};
+const GREEN: Ink = Ink {
+    dark: "[#00e600]",
+    light: "[#00a82d]",
+};
+const PLAIN: Ink = Ink {
+    dark: "white",
+    light: "zinc-700",
+};
+
+impl Ink {
+    /// Classes for something in this color, such as `bg`, and how opaque it is in percent
+    fn class(self, what: &str, opacity: u32) -> String {
+        let Self { dark, light } = self;
+        format!("dark:{what}-{dark}/{opacity} light:{what}-{light}/{opacity}")
+    }
+}
+
+/// The tray is a bubble, like the buttons in toolbars, but one sees less of what is below it.
+const TRAY_LOOK: &str = "bg-control/80 bubble film-60 mirror-160";
+const NO_TRAY: &str = "bg-control/0 bubble-0 film-60 mirror-0";
 
 /// Where the dock is, so where the triangle points
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
@@ -257,9 +290,9 @@ impl Window {
         em.upsert_with("view", &part("buttons"), &props, |em| {
             // It slides out from behind the dots.
             let (color, open_width) = match is_open {
-                true => ("bg-black relief-2 mirror-15", width),
+                true => (TRAY_LOOK, width),
                 false => (
-                    "bg-black/0 mirror-0",
+                    NO_TRAY,
                     (buttons.len() as f64 - 1.0) * DOTS + CELL + 2.0 * END,
                 ),
             };
@@ -298,22 +331,19 @@ impl Window {
         let is_menu = name != action;
         let is_open = self.usage.is_open || is_menu;
         let is_at = self.usage.at == Some(action) && is_open;
-        // The one that the pointer is at gets a key below it, which goes in when it is pressed.
+        // The one that the pointer is at gets a bubble in its color, which gets stronger when it is pressed.
         let color = match action {
             "close" => PINK,
             "minimize" => YELLOW,
             "maximize" => GREEN,
-            _ => "white",
+            _ => PLAIN,
         };
         let back = match (is_at, self.usage.is_down) {
-            (true, false) => format!("bg-{color}/20 relief-[1.5]"),
-            (true, true) => format!("bg-{color}/10 -relief-[1.5]"),
-            _ => format!("bg-{color}/0 relief-0"),
+            (true, false) => format!("{} bubble", color.class("bg", 20)),
+            (true, true) => format!("{} bubble", color.class("bg", 40)),
+            _ => format!("{} bubble-0", color.class("bg", 0)),
         };
-        let front = match is_open {
-            false => format!("{color}/0"),
-            true => color.to_owned(),
-        };
+        let opacity = if is_open { 100 } else { 0 };
         let cell = [
             Prop::val(
                 "class",
@@ -371,7 +401,7 @@ impl Window {
                 Prop::val("rotate", format!("{turned}deg")),
             ];
             em.upsert_with("view", &part("shape"), &shape, |em| {
-                for (id, props) in lines(action, &front) {
+                for (id, props) in lines(action, color, opacity) {
                     em.upsert("view", &part(&id), &props)?;
                 }
                 Ok(())
@@ -405,9 +435,9 @@ impl Window {
             ];
             em.upsert_with("view", &part("handle"), &handle, |em| {
                 let look = match is_open {
-                    true => "w-[204px] h-9 p-1 bg-black",
+                    true => format!("w-[204px] h-9 p-1 {TRAY_LOOK}"),
                     // It can be seen on anything.
-                    false => "w-32 h-[5px] p-0 bg-fg-muted",
+                    false => "w-32 h-[5px] p-0 bg-fg-muted bubble-0 mirror-0".to_owned(),
                 };
                 let pill = [
                     Prop::val("class", format!("flex-row justify-center gap-2 rounded-full overflow-clip transition-all duration-200 ease-out {look}")),
@@ -432,13 +462,14 @@ impl Window {
 }
 
 /// The parts of a shape that is 12 by 12 pixels
-fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
+fn lines(action: &str, color: Ink, opacity: u32) -> Vec<(String, Vec<Prop>)> {
     let fades = "transition-colors duration-150";
+    let (fill, border) = (color.class("bg", opacity), color.class("border", opacity));
     // Of a line that is `length` long, turned around its middle at `x` and `y`
-    let line = |id: &str, length: f64, (x, y): (f64, f64), turn: i32, color: &str| {
+    let line = |id: &str, length: f64, (x, y): (f64, f64), turn: i32| {
         // Edges are only smooth within a view, so there is a transparent border around it.
         let (thick, around) = (2.0, 1.0);
-        let look = format!("absolute rounded-full border border-transparent bg-{color} {fades}");
+        let look = format!("absolute rounded-full border border-transparent {fill} {fades}");
         let (id, mut props) = class(id, &look);
         // Layout rounds to whole pixels, which would make some of them thicker than others, so it
         // gets whole numbers, and the rest is only moved.
@@ -460,8 +491,8 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
     match action {
         "close" => {
             vec![
-                line("a", 14.0, (0.0, 0.0), 45, color),
-                line("b", 14.0, (0.0, 0.0), -45, color),
+                line("a", 14.0, (0.0, 0.0), 45),
+                line("b", 14.0, (0.0, 0.0), -45),
             ]
         }
         "minimize" => {
@@ -469,16 +500,16 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
             let (far, up) = (4.0, -1.0);
             let (x, y) = (far * 0.866, far * 0.5);
             vec![
-                line("a", 16.0, (0.0, up - far), 0, color),
-                line("b", 16.0, (x, up + y), -60, color),
-                line("c", 16.0, (-x, up + y), 60, color),
+                line("a", 16.0, (0.0, up - far), 0),
+                line("b", 16.0, (x, up + y), -60),
+                line("c", 16.0, (-x, up + y), 60),
             ]
         }
         "maximize" => {
             vec![class(
                 "a",
                 &format!(
-                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 border-{color} {fades}"
+                    "absolute left-[-0.5px] top-[-0.5px] w-[13px] h-[13px] rounded-full border-2 {border} {fades}"
                 ),
             )]
         }
@@ -489,12 +520,12 @@ fn lines(action: &str, color: &str) -> Vec<(String, Vec<Prop>)> {
                 class(
                     "a",
                     &format!(
-                        "absolute left-[-3px] top-0 w-[18px] h-3 rounded-[3px] border-[1.5px] border-{color}"
+                        "absolute left-[-3px] top-0 w-[18px] h-3 rounded-[3px] border-[1.5px] {border}"
                     ),
                 ),
                 class(
                     "b",
-                    &format!("absolute top-[3px] w-[5px] h-[6px] rounded-[1px] bg-{color} {at}"),
+                    &format!("absolute top-[3px] w-[5px] h-[6px] rounded-[1px] {fill} {at}"),
                 ),
             ]
         }

@@ -1,7 +1,7 @@
 # Relief
 
 Views can be raised from what is below them, or pressed into it, and are lit then, with the material of our
-icons. Only the buttons of windows are. Buttons in toolbars can be [bubbles](#bubbles). All else on the desktop is flat:
+icons. Nothing on the desktop is at the moment. The buttons of windows and those in toolbars are [bubbles](#bubbles), and all else is flat:
 don't use it for more without a reason.
 
 ```
@@ -69,4 +69,4 @@ relief.
 
 `mirror` is an [effect](LAYERS.md#effects), as `backdrop-blur` is, and uses the same picture of what is behind.
 But it looks at what is next to the edge, and only on the steep part of it that faces away from the lamp. It costs as much as blurring
-does. The buttons of windows have it, as they are black, so it shows there, and [bubbles](#bubbles).
+does. It shows the most on something dark. [Bubbles](#bubbles) have it, too, in their own way.
