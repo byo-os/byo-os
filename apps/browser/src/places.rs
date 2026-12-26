@@ -30,8 +30,16 @@ pub struct Mark {
     pub title: String,
 }
 
+/// A tab that was open
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Open {
+    pub url: String,
+    pub title: String,
+    pub is_pinned: bool,
+}
+
 /// The tabs of a window that was open
-pub type Tabs = Vec<Mark>;
+pub type Tabs = Vec<Open>;
 
 #[derive(Default)]
 pub struct Places {
@@ -118,12 +126,17 @@ impl Places {
             .map(mark)
             .filter(|m| !m.url.is_empty())
             .collect();
+        let open = |line: &Value| Open {
+            url: text(line, "url"),
+            title: text(line, "title"),
+            is_pinned: line["pinned"].as_bool().unwrap_or(false),
+        };
         for window in lines(&folder.join("open.jsonl")) {
             let tabs: Tabs = window
                 .as_array()
                 .into_iter()
                 .flatten()
-                .map(mark)
+                .map(open)
                 .filter(|m| !m.url.is_empty())
                 .collect();
             if !tabs.is_empty() {
@@ -312,7 +325,7 @@ impl Places {
 
     /// Writes down what is open, for the next time.
     pub fn keep_open(&mut self, windows: &[Tabs]) {
-        let tab = |m: &Mark| json!({ "url": m.url, "title": m.title });
+        let tab = |t: &Open| json!({ "url": t.url, "title": t.title, "pinned": t.is_pinned });
         let windows: Vec<Value> = windows
             .iter()
             .map(|tabs| tabs.iter().map(tab).collect())
@@ -345,9 +358,10 @@ mod tests {
         places.visit("https://b.org/", "B", 40);
         places.visit("about:blank", "", 50);
         places.toggle("https://c.org/", "Colors");
-        let tab = Mark {
+        let tab = Open {
             url: "https://a.org/".into(),
             title: "Ä".into(),
+            is_pinned: true,
         };
         places.keep_open(&[vec![tab.clone()]]);
         std::fs::OpenOptions::new()

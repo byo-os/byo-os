@@ -34,11 +34,13 @@ const DEVICES: &str = "Devices";
 const SYSTEM: &str = "System";
 
 #[rustfmt::skip]
-pub static PAGES: [Info; 16] = [
+pub static PAGES: [Info; 19] = [
     page("", "looks", "Appearance", "sf:paintbrush.fill fd:preferences-desktop-theme", "theme look"),
     page("", "desktop", "Desktop", "sf:photo fd:preferences-desktop-wallpaper", "wallpaper files background"),
     page("", "dock", "Dock and menu bar", "sf:menubar.dock.rectangle fd:user-desktop", "panel taskbar"),
     page("", "windows", "Windows", "sf:rectangle.on.rectangle fd:preferences-system-windows", "hot corners"),
+    page("", "notifications", "Notifications", "sf:bell.badge.fill fd:preferences-system-notifications",
+        "quiet alerts messages permissions"),
     page(INPUT, "keys", "Keyboard", "sf:keyboard.fill fd:input-keyboard", "typing languages"),
     page(INPUT, "pointer", "Mouse pointer", "sf:cursorarrow fd:input-mouse", "cursor"),
     page(DEVICES, "network", "Network", "sf:wifi fd:network-wireless", "internet"),
@@ -47,7 +49,10 @@ pub static PAGES: [Info; 16] = [
     page(DEVICES, "power", "Power", "sf:battery.100 fd:battery", "energy"),
     page(SYSTEM, "apps", "Default apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
         "open with browser mail music pictures videos text PDF folders archives calendar"),
+    page(SYSTEM, "programs", "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
+        "programs settings permissions maps player viewer reminders contacts torrents agents"),
     page(SYSTEM, "files", "Files and search", "sf:folder fd:system-file-manager", "archives"),
+    page(SYSTEM, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
     page(SYSTEM, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recording videos screen"),
     page(SYSTEM, "lock", "Lock and passwords", "sf:lock.fill fd:system-lock-screen", "security privacy"),
     page(SYSTEM, "privacy", "Privacy and security", "sf:hand.raised.fill fd:preferences-system-privacy",
@@ -69,7 +74,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 57] = [
+pub static SETTINGS: [Setting; 65] = [
     ("looks", "scheme", "Dark or light", "colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
     ("looks", "icons", "Icons", "theme"),
@@ -94,6 +99,7 @@ pub static SETTINGS: [Setting; 57] = [
     ("windows", "window-buttons-r", "Buttons of windows", "side left right close minimize title bar"),
     ("windows", "window-handle-r", "Bar at the bottom of windows", "touch handle finger"),
     ("windows", "corners-r", "Corners of the screen", "hot overview show desktop all windows"),
+    ("notifications", "quiet-r", "Do not disturb", "notifications quiet silent"),
     ("keys", "keys", "Shortcuts", "keys mac pc command control"),
     ("keys", "text-editing-r", "Editing text", "emacs vim keys"),
     ("keys", "spelling-r", "Check spelling", "mistakes dictionary"),
@@ -121,6 +127,13 @@ pub static SETTINGS: [Setting; 57] = [
     ("capture", "capture-shadow-r", "Shadows of windows on screenshots", ""),
     ("capture", "capture-sound-r", "Sound of the computer in videos", "record audio"),
     ("capture", "capture-rate-r", "Pictures per second in videos", "fps record frame rate"),
+    ("clipboard", "clipboard-history-r", "Keep what is copied", "clipboard history"),
+    ("clipboard", "clipboard-paste-r", "Paste what is chosen at once", "clipboard history"),
+    ("clipboard", "clipboard-menu-bar-r", "Clipboard in the menu bar", "icon history"),
+    ("clipboard", "clipboard-count-r", "How much of the clipboard is kept", "number history"),
+    ("clipboard", "clipboard-days-r", "For how long the clipboard is kept", "days history"),
+    ("clipboard", "clipboard-pictures-r", "Pictures in the clipboard history", "images"),
+    ("clipboard", "clipboard-save-r", "Keep the clipboard on the disk", "save history"),
     ("lock", "lock-after-r", "Lock the screen by itself", "minutes idle time automatically"),
     ("lock", "lock-sleep-r", "Lock the screen before sleeping", "suspend"),
     ("lock", "passwords-r", "Lock passwords by themselves", "minutes keyring time"),

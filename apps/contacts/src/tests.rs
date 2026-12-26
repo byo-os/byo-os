@@ -428,3 +428,20 @@ fn sharing() {
     let out = t.send("+contacts c:all version=1");
     assert!(out.contains("?import") && out.contains("/a/b.vcf"), "{out}");
 }
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    let out = t.send("!activate 0 menu-sort-given");
+    assert!(out.contains(".set preference-sort value=given"), "{out}");
+    assert!(out.contains("sort=given"), "{out}");
+    let out = t.send("!change 0 preference-sort value=family");
+    assert!(out.contains("sort=family"), "{out}");
+    t.send("+address-book c:in-y label=Work order=1");
+    let out = t.send("!activate 1 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("in-y=Work"), "{out}");
+    t.send("!change 1 preference-in-book value=in-y !press 0 preferences-done");
+    t.send("!activate 2 menu-new");
+    assert_eq!(t.0.form.as_ref().unwrap().card.book, "in-y");
+}

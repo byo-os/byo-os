@@ -32,6 +32,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("calendar", "New calendar", "Ctrl+Shift+N"),
             LINE_ITEM,
             ("import", "Import…", "Ctrl+O"),
+            ("share", "Share event…", ""),
+            LINE_ITEM,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE_ITEM,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -1086,7 +1089,7 @@ fn menus(agenda: &Agenda) -> Vec<Part> {
                         props.push(val("type", "radio"));
                         props.extend((*name == mode).then(|| flag("checked")));
                     }
-                    if *name == "delete" && agenda.chosen.is_none() {
+                    if matches!(*name, "delete" | "share") && agenda.chosen.is_none() {
                         props.push(flag("disabled"));
                     }
                     page.put("menu-item", &format!("menu-{name}"), &props);

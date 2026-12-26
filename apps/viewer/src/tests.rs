@@ -123,7 +123,7 @@ fn fingers() {
     t.0.open(vec!["/none/a.png".into()]);
     assert!(
         !t.send("!pinch 0 hold1 phase=start x=1 y=1")
-            .contains("true")
+            .contains("handled=true")
     );
     t.send("!resize 0 stage1 width=500 height=400");
     t.send("!load 0 pic1-1-0 type=image/png pages=1 sizes=1000x500");
@@ -474,4 +474,45 @@ fn cropping() {
     let mut t = marking(Path::new("/none/a.pdf"));
     let out = t.send("!keydown 0 body1 key=k mod-ctrl");
     assert!(!out.contains("+image-picker"), "{out}");
+}
+
+#[test]
+fn sharing() {
+    let mut t = marking(Path::new("/none/a.pdf"));
+    let out = t.send("!press 0 do1-share seat=c:s");
+    let share = "+share share1 parent=w1 paths=/none/a.pdf name=a.pdf seat=c:s";
+    assert!(out.replace('"', "").contains(share), "{out}");
+    assert!(t.send("!done 0 share1").contains("-share share1"));
+    // With marks, it is what one sees, with a name that says what it is.
+    t.send("!change 0 marks1-1-0 data=one");
+    let out = t.send("!activate 0 do1-share-m");
+    assert!(
+        out.contains("?save") && !out.contains("+share") && !out.contains(" to="),
+        "{out}"
+    );
+    let seq = asked(&t);
+    let out = t.send(&format!(".save {seq} path=\"/tmp/x.pdf\""));
+    let share = "+share share1 parent=w1 paths=/tmp/x.pdf name=a.pdf";
+    assert!(out.replace('"', "").contains(share), "{out}");
+    assert!(out.contains("Edited"), "it isn't saved: {out}");
+}
+
+#[test]
+fn settings() {
+    let folder = folder("settings");
+    std::fs::write(folder.join("a.pdf"), "").unwrap();
+    let mut t = Test::new();
+    t.0.open(vec![folder.join("a.pdf")]);
+    t.send("!change 0 preference-zoom value=actual !resize 0 stage1 width=500 height=400");
+    t.send("!load 0 pic1-1-0 type=application/pdf pages=3 sizes=\"600x800,600x800,600x800\"");
+    assert_eq!(t.0.windows[&1].zoom, Zoom::Times(1.0));
+    assert!(t.0.windows[&1].has_sidebar());
+    let out = t.send("!keydown 0 body1 key=\",\" mod-ctrl");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    let out = t.send("!change 1 preference-in-pages checked=false");
+    assert!(out.contains(".set preference-pages value=false"), "{out}");
+    assert!(!t.0.windows[&1].has_sidebar());
+    t.send("!press 0 preferences-done !press 1 do1-close");
+    assert!(!t.2);
+    std::fs::remove_dir_all(folder).unwrap();
 }

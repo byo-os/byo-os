@@ -391,3 +391,24 @@ fn sharing() {
     assert_eq!(text.trim_end(), "Look at *this*\n\nhttps://a.org/x");
     assert!(t.titles().contains(&"Apples"));
 }
+
+#[test]
+fn settings() {
+    let mut t = Test::new("settings", &FILES);
+    let out = t.send("!activate 0 menu-settings seat=c:s");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("Work=Work"), "{out}");
+    t.send("!change 0 preference-in-folder value=Work");
+    t.send("!change 1 preference-in-begin-with value=heading-1");
+    assert!(!t.send("!press 0 preferences-done").contains("+app-window"));
+    let out = t.send("!press 1 do-new seat=c:s");
+    assert!(t.has("Work/New note.md"));
+    assert!(out.contains("paragraphs=\"0 heading-1\""), "{out}");
+
+    // Others can change them, too.
+    t.send("!change 2 preference-sort value=title");
+    assert!(t.notes.sorts_by_title);
+    // One that is gone isn't made again.
+    t.send("!change 3 preference-folder value=Gone");
+    assert_eq!(t.notes.folder(), "");
+}

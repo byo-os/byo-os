@@ -489,3 +489,23 @@ fn the_bar_hides() {
     let out = feed("!change 1 hide value=never", 3700);
     assert!(out.contains("+reserve space top=32 always"), "{out}");
 }
+
+#[test]
+fn do_not_disturb() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let out = feed(&mut panel, "!change 0 quiet value=true", now);
+    assert!(out.contains("sf:moon.fill"), "{out}");
+    let notes = "+notification a:b summary=Lunch +notification a:c summary=Fire urgency=critical";
+    let out = feed(&mut panel, notes, now);
+    assert!(out.contains("Fire") && !out.contains("Lunch"), "{out}");
+    let out = feed(&mut panel, "!click 0 bell", now);
+    assert!(out.contains("Lunch"), "{out}");
+    let out = feed(&mut panel, "!change 1 ctl-quiet checked=false", now);
+    assert!(out.contains(".set quiet value=false"), "{out}");
+    feed(&mut panel, "!change 2 quiet value=true", now);
+    let out = feed(&mut panel, "+notification a:e summary=Now transient", now);
+    assert!(out.contains("a:e reason=expired"), "{out}");
+    feed(&mut panel, "!change 3 quiet value=false", now);
+    feed(&mut panel, "+notification a:d summary=Tea", now);
+    assert!(panel.popups.contains_key("a:d"));
+}

@@ -31,6 +31,8 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             LINE,
             ("forget", "Remove from this list", ""),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),
@@ -493,7 +495,7 @@ fn talk(app: &mut App, page: &mut Page) {
     };
     view.terminals.clear();
     for item in &items[from..] {
-        let is_open = stage::is_open(item, app.shows_thoughts);
+        let is_open = stage::is_open(item, app.settings.is("thoughts"));
         let known = view.drawn.get(&item.id);
         if known.is_none_or(|d| (d.version, d.is_open) != (item.version, is_open)) {
             let mut drawn = stage::item(item, is_open, &mut cx);
@@ -751,7 +753,7 @@ fn menus(app: &App) -> Vec<Part> {
                     props.extend(byo_kit::bar::standard(title, name));
                     if *name == "thoughts" {
                         props.push(val("type", "checkbox"));
-                        flag_if(&mut props, "checked", app.shows_thoughts);
+                        flag_if(&mut props, "checked", app.settings.is("thoughts"));
                     }
                     flag_if(&mut props, "disabled", !is_possible(name));
                     page.put("menu-item", &format!("menu-{name}"), &props);

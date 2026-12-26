@@ -15,6 +15,7 @@ mod paths;
 mod pty;
 mod rpc;
 mod session;
+mod settings;
 mod stage;
 mod store;
 mod words;
@@ -31,6 +32,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, base64, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 
 use agents::{Agent, Entry};
 use asks::{Ask, Entered};
@@ -268,7 +270,7 @@ struct App {
     query: String,
     /// Which rows the list wants
     range: (usize, usize),
-    shows_thoughts: bool,
+    settings: Settings,
     offers: Option<Offers>,
     /// Someone doesn't want any for what begins there.
     refused: Option<usize>,
@@ -318,6 +320,8 @@ impl App {
             em.observe_many(&["opener", "clipboard"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         let mut store = Store::new(folder);
         let known = store.sessions();
         let mut app = Self {
@@ -346,7 +350,7 @@ impl App {
             width: 0.0,
             query: String::new(),
             range: (0, 0),
-            shows_thoughts: false,
+            settings,
             offers: None,
             refused: None,
             files: HashMap::new(),
@@ -362,7 +366,24 @@ impl App {
             saved: Instant::now(),
         };
         known.into_iter().for_each(|k| app.remember(k));
+        app.offer_agents();
         app
+    }
+
+    /// Those that new sessions can always be with
+    fn offer_agents(&mut self) {
+        let agents = self.agents.iter().map(|a| (&*a.id, &*a.name));
+        self.settings.offer("agent", agents, &self.out);
+    }
+
+    /// The first session is asked for before anyone could say how new ones should be.
+    fn set_first(&mut self) {
+        if let Some(Sheet::New { folder, first, .. }) = &self.sheet
+            && folder == first
+            && self.chats.is_empty()
+        {
+            self.new_session(None);
+        }
     }
 
     fn page(&self, f: impl FnOnce(&mut Page)) {
@@ -418,6 +439,9 @@ impl App {
 
     /// Say that an agent waits, if nobody looks at it.
     fn announce(&mut self, ask: &Ask) {
+        if !self.settings.is("notify") {
+            return;
+        }
         let Some(key) = ask.session.filter(|key| !self.is_seen(*key)) else {
             return;
         };
@@ -456,6 +480,7 @@ impl App {
 
     fn close(&mut self) {
         self.is_open = false;
+        self.settings.close(&self.out);
         self.sheet = None;
         self.offers = None;
         self.view.reset();
@@ -628,6 +653,9 @@ impl App {
         let is_there = |a: &&Agent| a.launch(None).is_some();
         let first = self.agents.iter().find(is_there).or(self.agents.first());
         let agent = agent.or(first.map(|a| a.id.clone()));
+        let usual = self.agent(self.settings.get("agent")).map(|a| a.id.clone());
+        let agent = usual.or(agent);
+        let folder = folder.or_else(|| self.settings.folder("folder"));
         let folder = folder.or(last.map(|c| c.folder.clone()));
         let folder = folder.map_or(String::new(), |f| paths::show(&f));
         self.open_sheet(Sheet::New {
@@ -1187,7 +1215,14 @@ impl App {
                 });
             }
             "agents" => self.open_sheet(Sheet::Agents),
-            "thoughts" => self.shows_thoughts = !self.shows_thoughts,
+            "thoughts" => {
+                let is_on = !self.settings.is("thoughts");
+                self.settings.set("thoughts", &is_on.to_string(), &self.out);
+            }
+            "settings" => {
+                self.close_sheet();
+                self.settings.show("w", seat, &self.out);
+            }
             "toolbar" => {
                 let props = [val("seat", seat)];
                 self.page(|page| page.message("customize", "bar-top", &props));
@@ -1280,6 +1315,7 @@ impl App {
     }
 
     fn save_agents(&mut self) {
+        self.offer_agents();
         if let Err(e) = self.store.save_agents(&self.agents) {
             self.tell("The list of agents couldn’t be saved", &e.to_string());
         }
@@ -1290,6 +1326,16 @@ impl App {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         self.is_dirty = true;
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { is_first, .. } => {
+                if is_first {
+                    self.set_first();
+                }
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "open") => {
                 self.open();
@@ -1479,7 +1525,7 @@ impl App {
                 }
             }
             ("fold", "pointerdown") => {
-                let shows_thoughts = self.shows_thoughts;
+                let shows_thoughts = self.settings.is("thoughts");
                 if let (Some(item), Some(chat)) = (at(0), self.chat_mut()) {
                     chat.talk.change(item, |item| {
                         let is_open = stage::is_open(item, shows_thoughts);
@@ -1795,10 +1841,14 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::End);
     });
-    let args = std::env::args_os().skip(1);
+    let wants_settings = std::env::args_os().any(|a| a == "--settings");
+    let args = std::env::args_os().skip(1).filter(|a| a != "--settings");
     let paths: Vec<_> = args.filter_map(|a| std::path::absolute(a).ok()).collect();
     app.open();
     app.open_paths(paths);
+    if wants_settings {
+        app.act("settings", "");
+    }
     let mut drawn = Instant::now();
     while !app.is_ending {
         match inputs.recv_timeout(app.wait(drawn)) {

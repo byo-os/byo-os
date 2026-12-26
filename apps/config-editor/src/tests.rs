@@ -107,7 +107,7 @@ fn has_all(out: &str, parts: &[&str]) {
 #[test]
 fn everything_is_shown() {
     let mut t = Test::empty();
-    let out = t.send("!range 0 tree first=0 last=30");
+    let out = t.send("!range 0 tree first=0 last=50");
     // Known ones are there before anything answers.
     has_all(
         &out,

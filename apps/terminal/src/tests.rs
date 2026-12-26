@@ -231,13 +231,13 @@ fn windows_and_tabs() {
         &out,
         &[
             "+tty tty3 interactive",
-            "@view term2 class=hidden",
+            "+tab tab1-3 ",
+            "active=tab1-3 order=\"tab1-2 tab1-3\"",
             ".focus term3",
-            "+view tab3",
         ],
     );
     let out = test.send("!keydown 1 term3 key=\"{\" mod-meta mod-shift");
-    has_all(&out, &[".focus term2", "@view term3 class=hidden"]);
+    has_all(&out, &[".focus term2", "active=tab1-2"]);
     // Something runs in this one.
     let out = test.send("!close 0 w1");
     has_all(&out, &["+view ask1", "sh is still running"]);
@@ -246,13 +246,63 @@ fn windows_and_tabs() {
             .contains("-view ask1")
     );
     // Not in this one, as it has never started.
-    let out = test.send("!pointerdown 0 shut3 button=0");
-    has_all(&out, &["-view term3", "@view tabs1 class=hidden"]);
+    let out = test.send("!close 0 tab1-3");
+    has_all(&out, &["-tab tab1-3", "active=tab1-2 order=tab1-2 "]);
     let out = test.send("!quit 0 main");
     has_all(&out, &["+view ask1", "!ack quit 0 handled=true"]);
     assert!(!test.terminal.has_ended);
     test.send("!press 0 yes1");
     assert!(test.terminal.has_ended);
+}
+
+#[test]
+fn tabs_go_to_other_windows() {
+    let mut test = Test::new("echo ok; read x; echo got $x; sleep 100");
+    test.wait_for("ok");
+    // The only tab stays where it is.
+    assert!(!test.send("!detach 0 tab1-2").contains("+app-window"));
+    test.send("!new 0 tabs1");
+    let out = test.send("!move 0 tab1-3 index=0 order=\"tab1-3 tab1-2\"");
+    has_all(&out, &["order=\"tab1-3 tab1-2\""]);
+    let out = test.send("!detach 1 tab1-2 x=300 y=220 seat=c:s");
+    has_all(
+        &out,
+        &[
+            "+app-window w4",
+            "x=200 y=200",
+            "+tab tab4-2",
+            "+view term2",
+            "-tab tab1-2",
+            "active=tab1-3 order=tab1-3 ",
+            ".focus term2 seat=c:s",
+        ],
+    );
+    let place = |part: &str| out.find(part).unwrap();
+    assert!(place("+view term2") < place("-tab tab1-2"));
+    // What runs in it goes on, and nothing in it is made again.
+    assert!(!out.contains("tty2"), "{out}");
+    test.send("!textinput 0 term2 text=\"a\\nb\"");
+    test.wait_for("got a");
+    // Back again, and its window goes.
+    let out = test.send("!attach 0 tabs1 tab=tab4-2 index=1");
+    has_all(&out, &["+tab tab1-2", "-app-window w4"]);
+    has_all(&out, &["active=tab1-2 order=\"tab1-3 tab1-2\""]);
+    assert_eq!(test.terminal.windows.len(), 1);
+    assert_eq!(test.terminal.sessions.len(), 2);
+}
+
+#[test]
+fn all_tabs_at_once() {
+    let mut test = Test::new("sleep 100");
+    test.send("!new 0 tabs1");
+    let out = test.send("!keydown 0 term3 key=\"|\" mod-ctrl mod-shift");
+    has_all(&out, &[".overview tabs1", "handled=true"]);
+    // The field to search in has the focus.
+    test.send("!overview 0 tabs1 open");
+    assert!(!test.send("!close 0 tab1-3").contains(".focus"));
+    let out = test.send("!new 1 tabs1");
+    has_all(&out, &["+tab tab1-4", ".overview tabs1"]);
+    has_all(&test.send("!overview 1 tabs1"), &[".focus term4"]);
 }
 
 #[test]
@@ -369,4 +419,49 @@ fn how_far_programs_are() {
     t.send("!progress 1 tty2 state=running");
     let out = t.send("!progress 2 tty2 state=none");
     assert!(out.contains("-task task2"), "{out}");
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new("sleep 5");
+    t.send("!new 0 tabs1");
+    let out = t.send("!keydown 0 term2 key=\",\" mod-ctrl seat=c:s");
+    has_all(
+        &out,
+        &[
+            "+app-window preferences",
+            "parent=w1",
+            "?fonts",
+            "fonts:all",
+        ],
+    );
+    let seq = out.split("?fonts ").nth(1).unwrap();
+    let seq = seq.split(' ').next().unwrap();
+    let out = t.send(&format!(
+        ".fonts {seq} text=\"styles\\tfamily\\n1\\tFira Code\\n1\\tHack\""
+    ));
+    has_all(&out, &["Fira Code=Fira Code", "Hack=Hack"]);
+
+    // All tabs get it, also those that aren't in front.
+    let out = t.send("!change 0 preference-in-font-family value=\"Fira Code\"");
+    has_all(&out, &["@tty tty2 ", "@tty tty3 ", "Fira Code"]);
+    let out = t.send("!activate 0 do1-larger");
+    has_all(&out, &[".set preference-font-size value=15"]);
+    assert_eq!(out.matches(" font-size=15").count(), 2, "{out}");
+    let out = t.send("!change 1 preference-font-family value=\"\"");
+    assert_eq!(out.matches("~font-family").count(), 2, "{out}");
+
+    // It closes at once if nobody wants to be asked.
+    t.send("!change 2 preference-confirm value=false");
+    let out = t.send("!close 0 w1");
+    has_all(&out, &["-app-window preferences", "-app-window w1"]);
+}
+
+#[test]
+fn another_shell() {
+    let mut t = Test::new("sleep 5");
+    t.send("!change 0 preference-shell value=\"sh -c 'echo mine; exit 3'\"");
+    has_all(&t.send("!new 0 tabs1"), &["label=sh"]);
+    t.send("!grid 0 tty3 cols=80 rows=24 cell-width=10 cell-height=20");
+    t.wait_for("mine");
 }

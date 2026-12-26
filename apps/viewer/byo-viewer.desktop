@@ -11,3 +11,8 @@ MimeType=image/png;image/jpeg;image/gif;image/webp;image/bmp;image/tiff;image/sv
 StartupWMClass=org.byo.Viewer
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-viewer --settings

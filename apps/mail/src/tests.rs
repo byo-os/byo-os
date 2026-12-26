@@ -681,3 +681,55 @@ fn it_ends() {
     let mut t = Test::new();
     assert!(!t.0.commands(parse("!close 0 w").unwrap()));
 }
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    let out = t.send("!activate 0 menu-settings seat=c:s");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("parent=w"), "{out}");
+    let out = t.send("!change 0 preference-in-pictures value=always");
+    assert!(
+        out.contains(".set preference-pictures value=always"),
+        "{out}"
+    );
+    let out = t.reply_page();
+    assert!(out.contains("remote-content"), "{out}");
+
+    // Those of junk aren't loaded by themselves.
+    t.send("!select 1 rows selected=0");
+    let out = t.reply(
+        "message",
+        "id=a1-1 subject=Win from=x@example.net from-address=x@example.net role=junk \
+         text=Win html=\"<b>Win</b>\" marks=\"\" warnings=\"\"",
+    );
+    assert!(
+        out.contains("+web-view") && !out.contains("remote-content"),
+        "{out}"
+    );
+    let page = format!("page-{}", t.0.open.as_ref().unwrap().number);
+    t.send("!change 1 preference-pictures value=never");
+    let out = t.send(&format!("!blocked 0 {page} pictures=3"));
+    assert!(!out.contains("3 pictures of websites"), "{out}");
+
+    let out = t.send("!change 2 preference-conversations value=false");
+    assert!(
+        out.contains("?list") && !out.contains("view=inbox threads"),
+        "{out}"
+    );
+    let out = t.send("!activate 1 menu-threads");
+    assert!(
+        out.contains(".set preference-conversations value=true"),
+        "{out}"
+    );
+}
+
+#[test]
+fn settings_without_a_window() {
+    let mut t = Test::closed();
+    t.0.act("settings", "");
+    assert!((t.1)().contains("+app-window preferences"));
+    assert!(!t.0.is_over());
+    t.0.commands(parse("!press 0 preferences-done").unwrap());
+    assert!(t.0.is_over());
+}

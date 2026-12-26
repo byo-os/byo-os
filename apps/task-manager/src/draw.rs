@@ -23,6 +23,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("end", "End…", "Ctrl+Backspace"),
             ("force", "Force to end…", "Ctrl+Shift+Backspace"),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),

@@ -120,7 +120,7 @@ fn moving() {
     let x = t.maps.mover.camera.x;
     t.send("!keydown 1 map key=ArrowRight !scroll 0 map delta-x=80 delta-y=0");
     assert!((t.maps.mover.camera.x - x).abs() < 1e-9);
-    t.send("!change 0 opt-wheel value=zoom !scroll 1 map delta-x=0 delta-y=40 x=1 y=1");
+    t.send("!change 0 preference-wheel value=zoom !scroll 1 map delta-x=0 delta-y=40 x=1 y=1");
     assert_eq!(t.maps.mover.camera.zoom, zoom + 1.0);
 }
 
@@ -294,7 +294,10 @@ fn dark_and_narrow() {
     assert_ne!(t.maps.generation, old, "it needs other pictures");
     let old = t.maps.generation;
     let out = t.send("!activate 0 menu-dark-always");
-    assert!(out.contains(".set opt-dark-map value=always"), "{out}");
+    assert!(
+        out.contains(".set preference-dark-map value=always"),
+        "{out}"
+    );
     assert_ne!(t.maps.generation, old);
     let old = t.maps.generation;
     t.send("@appearance settings:look color-scheme=dark");
@@ -318,4 +321,36 @@ fn links_and_the_end() {
     assert!(t.goes_on);
     t.send("!keydown 0 body key=w mod-ctrl");
     assert!(!t.goes_on);
+}
+
+#[test]
+fn sharing_a_place() {
+    let mut t = Test::open();
+    assert!(!t.send("!activate 0 menu-share").contains("+share"));
+    t.send("!input 0 find value=\"a town\" !change 0 find value=\"a town\" entered");
+    t.answer(TOWNS);
+    t.send("!select 0 list selected=1");
+    let out = t.send("!activate 1 menu-share seat=c:s");
+    assert!(
+        out.contains("+share share parent=w title=Porto text="),
+        "{out}"
+    );
+    let link = "https://www.openstreetmap.org/?mlat=41.15000&mlon=-8.61000#map=";
+    assert!(out.contains(link), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::open();
+    let out = t.send("!keydown 0 body key=\",\" mod-ctrl");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    let out = t.send("!change 0 preference-in-units value=imperial");
+    assert!(
+        out.contains(".set preference-units value=imperial"),
+        "{out}"
+    );
+    assert!(t.maps.is_imperial);
+    let out = t.send("!keydown 0 preferences-body key=Escape");
+    assert!(out.contains("-app-window preferences"), "{out}");
 }

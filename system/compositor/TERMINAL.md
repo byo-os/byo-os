@@ -52,7 +52,17 @@ programs expect.
 
 ## byo-terminal
 
-[`apps/terminal`](../../apps/terminal) has windows and tabs of these.
+[`apps/terminal`](../../apps/terminal) has windows and tabs of these. Its settings (Ctrl+,) are in the domain `terminal`, and all but the last
+three change all tabs at once:
+
+| Key | Default | |
+|---|---|---|
+| `font-family` | | one of those with the category `monospace`, or the usual one |
+| `font-size` | `14` | from 6 to 48, also changed with ⌘+ and ⌘- |
+| `scrollback` | `10000` | how many lines are kept to scroll back to, at most 10,000 |
+| `folder` | | where new windows start, if it isn't the home folder. New tabs start where the last one is |
+| `shell` | | the shell, which can have arguments. Without one, it is `$SHELL` |
+| `confirm` | `true` | whether there is a question before something is closed that still runs |
 
 - **Passwords**: while a program reads a line without showing it, as `sudo` and `ssh` do, the view
   has `input-purpose=password`. Neither input methods nor anyone who has a `#tap` get what is typed

@@ -6,6 +6,7 @@
 
 mod keys;
 mod pty;
+mod settings;
 
 use std::collections::HashMap;
 use std::io;
@@ -21,6 +22,7 @@ use byo_kit::keys::KeyStyle;
 use byo_kit::out::{SharedOut, clean, flag, val};
 use byo_kit::page::{Page, cut, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri;
 
 use keys::{Modes, Mods, Press};
@@ -31,7 +33,7 @@ const SESSION: &str = "orchestrator:session";
 
 const APP: &str = "org.byo.Terminal";
 const SIZE: (f64, f64) = (724.0, 440.0);
-const FONT_SIZE: f32 = 14.0;
+const FONT_SIZE: f64 = 14.0;
 
 /// Between the edge of the window and the cells, as `p-2`
 const PADDING: f64 = 8.0;
@@ -46,6 +48,15 @@ const MAX_PASTE: u64 = 16 * 1024 * 1024;
 const LIST: &str = "text/uri-list";
 
 const TEXT: &str = "text/plain;charset=utf-8,text/plain";
+
+/// Has the fonts that there are.
+const FONTS: &str = "fonts:all";
+
+/// More than that isn't a list of fonts.
+const MAX_FONTS: u64 = 4 * 1024 * 1024;
+
+/// How long to wait for the settings before the first window
+const PATIENCE: Duration = Duration::from_millis(100);
 
 /// A command that ends sooner than this didn't work.
 const TOO_SOON: Duration = Duration::from_secs(1);
@@ -63,6 +74,7 @@ const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("secure", "Secure keyboard entry", "", ""),
             LINE,
+            ("settings", "Settings…", "Ctrl+,", "Ctrl+,"),
             ("close", "Close", "Ctrl+W", "Ctrl+Shift+W"),
         ],
     ),
@@ -89,6 +101,8 @@ const MENUS: [(&str, &[Item]); 4] = [
         &[
             ("previous", "Previous tab", "Ctrl+Shift+[", "Ctrl+PageUp"),
             ("next", "Next tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
+            // It would be a signal for the program otherwise.
+            ("tabs", "Show all tabs", "Ctrl+Shift+\\", "Ctrl+Shift+\\"),
         ],
     ),
 ];
@@ -106,6 +120,7 @@ fn shortcut(key: &str, mods: Mods, style: KeyStyle) -> Option<&'static str> {
         "=" => "+",
         "{" => "[",
         "}" => "]",
+        "|" => "\\",
         key => key,
     };
     let mut items = MENUS.iter().flat_map(|(_, items)| *items);
@@ -137,6 +152,8 @@ enum Asked {
     Paste(u64, Source),
     /// What was written to the console that a terminal shows
     Output(u64),
+    /// Which fonts there are for terminals
+    Fonts,
 }
 
 /// What to paste, or what was dropped
@@ -155,7 +172,7 @@ struct Clip {
     text: Option<String>,
 }
 
-/// A tab
+/// A tab, with what runs in it. All of it goes with it to other windows.
 struct Session {
     window: u64,
     program: Program,
@@ -198,12 +215,82 @@ struct Window {
     tabs: Vec<u64>,
     active: u64,
     size: (f64, f64),
+    /// It shows the consoles of other apps, and isn't in lists of windows.
+    is_for_consoles: bool,
+    /// All tabs are shown at once, and a field to search them has the focus.
+    has_overview: bool,
     /// What to close if someone says so
     asking: Option<Close>,
 }
 
+impl Window {
+    /// All that the control for the tabs has to know
+    fn props(&self, n: u64) -> [Prop; 8] {
+        let order: Vec<String> = self.tabs.iter().map(|t| format!("tab{n}-{t}")).collect();
+        // Consoles don't belong between what someone works with.
+        let group = if self.is_for_consoles { "consoles" } else { "" };
+        [
+            val("class", "w-full flex-1 min-h-0"),
+            val("active", format!("tab{n}-{}", self.active)),
+            val("order", order.join(" ")),
+            val("window", format!("w{n}")),
+            val("group", group),
+            flag("new"),
+            flag("overview"),
+            flag("detachable"),
+        ]
+    }
+
+    /// Without a tab, the one after it is the active one, or the last one.
+    fn take(&mut self, id: u64) {
+        let Some(at) = self.tabs.iter().position(|t| *t == id) else {
+            return;
+        };
+        self.tabs.remove(at);
+        if self.active == id
+            && let Some(next) = self.tabs.get(at).or(self.tabs.last())
+        {
+            self.active = *next;
+        }
+    }
+}
+
+impl Session {
+    /// Put it into its window, also if it was in another one. What is in it stays as it is.
+    fn draw(&self, id: u64, page: &mut Page) {
+        let n = self.window;
+        let label = [
+            val("label", self.title.as_str()),
+            val("icon", "sf:terminal fd:utilities-terminal"),
+        ];
+        let props = [
+            // Always dark, whatever the tabs look like
+            val(
+                "class",
+                "relative flex-1 min-h-0 w-full p-2 bg-zinc-950 rounded-b-window",
+            ),
+            val(
+                "events",
+                "keydown, textinput, composition, pointerdown, pointermove, pointerup, scroll, \
+                 focus, blur, dragover",
+            ),
+            val("cursor", "text"),
+            flag("focusable"),
+            flag("autofocus"),
+        ];
+        page.patch_with("tab-view", &format!("tabs{n}"), |page| {
+            page.put_with("tab", &format!("tab{n}-{id}"), &label, |page| {
+                page.put("view", &format!("term{id}"), &props);
+            });
+        });
+    }
+}
+
 struct Terminal {
     out: SharedOut,
+    settings: Settings,
+    /// The window that has their sheet
+    settings_in: Option<u64>,
     sender: Sender<Input>,
     client: String,
     sessions: HashMap<u64, Session>,
@@ -214,18 +301,18 @@ struct Terminal {
     asked: HashMap<u64, Asked>,
     clips: HashMap<(String, bool), Clip>,
     style: KeyStyle,
-    font_size: f32,
     /// Someone wants everything that is typed to be secret.
     is_secure: bool,
     /// When to look whether a program asks for a password, and whether to do it once more. They
     /// say that just before or after they write something.
     check: Option<(Instant, bool)>,
     has_ended: bool,
-    /// It was only started to show a console.
+    /// It was only started to show a console, or the settings.
     is_for_consoles: bool,
 }
 
-fn shell_name(program: &Program) -> String {
+/// `own` is the shell that someone has set, or empty.
+fn shell_name(program: &Program, own: &str) -> String {
     if let Some(console) = &program.console {
         let name = match console.name.as_str() {
             "" => console.process.rsplit(':').next().unwrap_or_default(),
@@ -233,16 +320,24 @@ fn shell_name(program: &Program) -> String {
         };
         return format!("{name} – Console");
     }
-    let shell = std::env::var("SHELL").unwrap_or_default();
+    let shell = match shell_words(own) {
+        Some(words) => words[0].clone(),
+        None => std::env::var("SHELL").unwrap_or_default(),
+    };
     let name = program.command.first().unwrap_or(&shell);
     name.rsplit('/').next().unwrap_or_default().to_owned()
 }
 
-fn term_class(is_active: bool) -> &'static str {
-    match is_active {
-        true => "relative flex-1 min-h-0 w-full p-2",
-        false => "hidden",
-    }
+/// The shell that someone has set, if there is one. It can have arguments.
+fn shell_words(own: &str) -> Option<Vec<String>> {
+    shlex::split(own).filter(|words| !words.is_empty())
+}
+
+/// The numbers in the ID of a tab: that of the window, as it is another object in another window, and its own
+fn split(id: &str) -> Option<(u64, u64)> {
+    let id = id.rsplit(':').next()?.strip_prefix("tab")?;
+    let (window, tab) = id.split_once('-')?;
+    window.parse().ok().zip(tab.parse().ok())
 }
 
 impl Terminal {
@@ -252,8 +347,12 @@ impl Terminal {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
+            settings_in: None,
             sender,
             client,
             sessions: HashMap::new(),
@@ -263,7 +362,6 @@ impl Terminal {
             asked: HashMap::new(),
             clips: HashMap::new(),
             style: KeyStyle::default(),
-            font_size: FONT_SIZE,
             is_secure: false,
             check: None,
             has_ended: false,
@@ -300,13 +398,94 @@ impl Terminal {
         self.ask("write", &format!("tty{id}"), &data, what);
     }
 
+    // Settings
+
+    fn font_size(&self) -> f64 {
+        self.settings.number("font-size").clamp(6.0, 48.0)
+    }
+
+    /// What all terminals look like
+    fn style(&self) -> Vec<Prop> {
+        let lines = self.settings.number("scrollback").max(0.0) as u32;
+        let mut props = vec![
+            val("font-size", self.font_size().to_string()),
+            val("scrollback", lines.to_string()),
+        ];
+        // It is in quotes, as it can have a comma in it.
+        let family = self.settings.get("font-family").replace('"', "");
+        if !family.trim().is_empty() {
+            props.push(val("font-family", format!("\"{family}\"")));
+        }
+        props
+    }
+
+    /// Change what all of them look like, also those that nobody sees now.
+    fn show_look(&self) {
+        let mut props = self.style();
+        if !props.iter().any(|p| p.key() == "font-family") {
+            props.push(Prop::remove("font-family"));
+        }
+        self.page(|page| {
+            for id in self.sessions.keys() {
+                page.patch("tty", &format!("tty{id}"), &props);
+            }
+        });
+    }
+
+    fn show_settings(&mut self, n: Option<u64>, seat: &str) {
+        if self.settings_in != n {
+            self.settings.close(&self.out);
+        }
+        self.settings_in = n;
+        let parent = n.map_or(String::new(), |n| format!("w{n}"));
+        self.settings.show(&parent, seat, &self.out);
+        let kind = [val("category", "monospace")];
+        self.ask("fonts", FONTS, &kind, Asked::Fonts);
+    }
+
+    /// The answer is a table with names in the first line, or a file with one.
+    fn got_fonts(&mut self, props: &[Prop]) {
+        let file = || byo::memory::read(get(props, "path")?, MAX_FONTS).ok();
+        let table = match get(props, "text") {
+            Some(text) => text.to_owned(),
+            None => String::from_utf8_lossy(&file().unwrap_or_default()).into_owned(),
+        };
+        let mut lines = table.lines();
+        let names = lines.next().unwrap_or_default();
+        let Some(at) = names.split('\t').position(|name| name == "family") else {
+            return;
+        };
+        let families = lines.filter_map(|line| line.split('\t').nth(at));
+        let families = families.filter(|f| !f.is_empty()).map(|f| (f, f));
+        self.settings.offer("font-family", families, &self.out);
+    }
+
+    /// What people want new windows to have
+    fn usual(&self) -> Program {
+        Program {
+            folder: self.settings.folder("folder"),
+            ..Program::default()
+        }
+    }
+
     // Windows and tabs
 
     fn open_window(&mut self, program: Program) {
+        self.is_for_consoles &= program.console.is_some();
+        let size = self.windows.last().map_or(SIZE, |(_, w)| w.size);
+        let n = self.add_window(program.console.is_some(), size, None);
+        self.open_tab(n, program, "");
+    }
+
+    /// A window without tabs, for someone to put one into it
+    fn add_window(
+        &mut self,
+        is_for_consoles: bool,
+        size: (f64, f64),
+        at: Option<(f64, f64)>,
+    ) -> u64 {
         self.next += 1;
         let n = self.next;
-        let size = self.windows.last().map_or(SIZE, |(_, w)| w.size);
-        self.is_for_consoles &= program.console.is_some();
         let mut props = vec![
             val("title", "Terminal"),
             val("app-id", APP),
@@ -315,72 +494,37 @@ impl Terminal {
             val("min-width", "240"),
             val("min-height", "120"),
         ];
+        if let Some((x, y)) = at {
+            props.extend([val("x", x.to_string()), val("y", y.to_string())]);
+        }
         // It belongs to another app.
-        flag_if(&mut props, "unlisted", program.console.is_some());
-        self.page(|page| {
-            page.put_with("app-window", &format!("w{n}"), &props, |page| {
-                let class = "relative w-full h-full flex flex-col bg-zinc-950 rounded-b-window \
-                             overflow-clip";
-                page.view(&format!("body{n}"), class, |page| {
-                    page.view(&format!("tabs{n}"), "hidden", |_| ());
-                });
-            });
-        });
+        flag_if(&mut props, "unlisted", is_for_consoles);
         let window = Window {
             tabs: Vec::new(),
             active: 0,
             size,
+            is_for_consoles,
+            has_overview: false,
             asking: None,
         };
+        self.page(|page| {
+            page.put_with("app-window", &format!("w{n}"), &props, |page| {
+                let class = "relative w-full h-full flex flex-col bg-surface rounded-b-window \
+                             overflow-clip";
+                page.view(&format!("body{n}"), class, |page| {
+                    page.put_with("tab-view", &format!("tabs{n}"), &window.props(n), |_| ());
+                });
+            });
+        });
         self.windows.push((n, window));
         self.draw_menus(n);
-        self.open_tab(n, program, "");
+        n
     }
 
     fn open_tab(&mut self, n: u64, program: Program, seat: &str) {
         self.next += 1;
         let id = self.next;
-        let mut props = vec![
-            val("class", term_class(true)),
-            val(
-                "events",
-                "keydown, textinput, composition, pointerdown, pointermove, pointerup, scroll, \
-                 focus, blur, dragover",
-            ),
-            val("cursor", "text"),
-            flag("focusable"),
-            flag("autofocus"),
-        ];
-        if self.is_secure {
-            props.push(val("input-purpose", "password"));
-        }
-        let tty = [
-            flag("interactive"),
-            val("class", "w-full h-full"),
-            val("scrollback", "10000"),
-            val("caret", "outline"),
-            val("font-size", self.font_size.to_string()),
-        ];
-        self.page(|page| {
-            page.patch_with("view", &format!("body{n}"), |page| {
-                page.put_with("view", &format!("term{id}"), &props, |page| {
-                    page.put("tty", &format!("tty{id}"), &tty);
-                    page.view(&format!("pre{id}"), "hidden", |page| {
-                        page.text(&format!("pretext{id}"), "", "text-sm text-white");
-                    });
-                    page.view(&format!("lock{id}"), "hidden", |page| {
-                        let class = "text-xs text-zinc-300";
-                        page.text(&format!("locktext{id}"), "🔒 Secure entry", class);
-                    });
-                });
-            });
-        });
-        if let Some(console) = &program.console {
-            // So that others know that it is shown
-            let props = [val("process", &*console.process), val("app", &*console.app)];
-            self.page(|page| page.put("console", &format!("console{id}"), &props));
-        }
-        let title = shell_name(&program);
+        let title = shell_name(&program, self.settings.get("shell"));
         let session = Session {
             window: n,
             program,
@@ -403,74 +547,145 @@ impl Terminal {
             cell_of_mouse: (0, 0),
             wheel: 0.0,
         };
+        let mut tty = vec![
+            flag("interactive"),
+            val("class", "w-full h-full"),
+            val("caret", "outline"),
+        ];
+        tty.extend(self.style());
+        self.page(|page| {
+            session.draw(id, page);
+            page.patch_with("view", &format!("term{id}"), |page| {
+                page.put("tty", &format!("tty{id}"), &tty);
+                page.view(&format!("pre{id}"), "hidden", |page| {
+                    page.text(&format!("pretext{id}"), "", "text-sm text-white");
+                });
+                page.view(&format!("lock{id}"), "hidden", |page| {
+                    let class = "text-xs text-zinc-300";
+                    page.text(&format!("locktext{id}"), "🔒 Secure entry", class);
+                });
+            });
+            if let Some(console) = &session.program.console {
+                // So that others know that it is shown
+                let props = [val("process", &*console.process), val("app", &*console.app)];
+                page.put("console", &format!("console{id}"), &props);
+            }
+        });
         self.sessions.insert(id, session);
         if let Some(window) = self.window(n) {
             let after = window.tabs.iter().position(|t| *t == window.active);
             window.tabs.insert(after.map_or(0, |i| i + 1), id);
         }
-        self.choose_tab(n, id, seat);
         self.show_lock(id);
+        self.choose_tab(n, id, seat);
+        // One can't work with it there. It gets the focus once that is closed.
+        if self.window(n).is_some_and(|w| w.has_overview) {
+            self.page(|page| page.message("overview", &format!("tabs{n}"), &[]));
+        }
     }
 
     fn choose_tab(&mut self, n: u64, id: u64, seat: &str) {
         let Some(window) = self.window(n) else {
             return;
         };
-        let old = std::mem::replace(&mut window.active, id);
+        window.active = id;
+        let has_overview = window.has_overview;
         self.page(|page| {
-            if old != id {
-                let class = |is_active| [val("class", term_class(is_active))];
-                if self.sessions.contains_key(&old) {
-                    page.patch("view", &format!("term{old}"), &class(false));
-                }
-                page.patch("view", &format!("term{id}"), &class(true));
+            self.renew(n, page);
+            if !has_overview {
+                page.focus(&format!("term{id}"), seat);
             }
-            page.focus(&format!("term{id}"), seat);
         });
-        self.draw_tabs(n);
     }
 
-    fn draw_tabs(&mut self, n: u64) {
+    /// Other tabs are in a window, or another one is shown.
+    fn renew(&self, n: u64, page: &mut Page) {
         let Some((_, window)) = self.windows.iter().find(|(w, _)| *w == n) else {
             return;
         };
-        self.page(|page| {
-            let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
-            let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
-            page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
-            let class = match window.tabs.len() {
-                0 | 1 => "hidden",
-                _ => "flex-row w-full h-9 shrink-0 p-1 gap-1 bg-zinc-900 rounded-lg",
-            };
-            page.patch("view", &format!("tabs{n}"), &[val("class", class)]);
-            page.patch_with("view", &format!("tabs{n}"), |page| {
-                for id in &window.tabs {
-                    let look = match *id == window.active {
-                        true => "bg-zinc-700",
-                        false => "bg-zinc-800/50",
-                    };
-                    let class = format!(
-                        "flex-1 min-w-0 h-full flex-row items-center px-2 gap-1 \
-                         rounded-concentric {look}"
-                    );
-                    page.press(&format!("tab{id}"), &class, |page| {
-                        page.view(
-                            &format!("tabname{id}"),
-                            "flex-1 min-w-0 overflow-clip",
-                            |page| {
-                                let title = cut(&self.sessions[id].title, 30);
-                                let class = "text-xs text-zinc-200 whitespace-nowrap";
-                                page.text(&format!("tabtext{id}"), &title, class);
-                            },
-                        );
-                        let class = "w-4 h-4 shrink-0 items-center justify-center rounded";
-                        page.press(&format!("shut{id}"), class, |page| {
-                            page.text(&format!("shuttext{id}"), "×", "text-xs text-zinc-400");
-                        });
-                    });
-                }
-            });
+        page.patch("tab-view", &format!("tabs{n}"), &window.props(n));
+        let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
+        let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
+        page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
+    }
+
+    /// A tab goes to another window. What runs in it doesn't notice.
+    fn move_tab(&mut self, id: u64, to: u64, index: usize, seat: &str) {
+        let Some(from) = self.sessions.get(&id).map(|s| s.window) else {
+            return;
+        };
+        if from == to || self.window(to).is_none() {
+            return;
+        }
+        // It would close a tab that isn't there any more.
+        if self.window(from).and_then(|w| w.asking) == Some(Close::Tab(id)) {
+            self.answered(from, false, seat);
+        }
+        let is_empty = self.window(from).is_none_or(|w| {
+            w.take(id);
+            w.tabs.is_empty()
         });
+        if let Some(window) = self.window(to) {
+            window.tabs.insert(index.min(window.tabs.len()), id);
+        }
+        if let Some(session) = self.sessions.get_mut(&id) {
+            session.window = to;
+        }
+        // It has to be somewhere else before the place where it was goes.
+        self.page(|page| {
+            self.sessions[&id].draw(id, page);
+            if !is_empty {
+                page.remove("tab", &format!("tab{from}-{id}"));
+                self.renew(from, page);
+            }
+        });
+        self.show_lock(id);
+        if is_empty {
+            self.close_now(from, Close::Window, seat);
+        }
+        self.choose_tab(to, id, seat);
+    }
+
+    /// A window of its own for a tab
+    fn detach(&mut self, id: u64, at: Option<(f64, f64)>, seat: &str) {
+        let Some(session) = self.sessions.get(&id) else {
+            return;
+        };
+        let (from, is_console) = (session.window, session.program.console.is_some());
+        // The only one has a window of its own already.
+        let window = self.window(from).filter(|w| w.tabs.len() > 1);
+        if let Some(size) = window.map(|w| w.size) {
+            let n = self.add_window(is_console, size, at);
+            self.move_tab(id, n, 0, seat);
+        }
+    }
+
+    /// Returns whether it was handled.
+    fn tab_event(&mut self, id: u64, kind: &str, props: &[Prop], seat: &str) -> bool {
+        let Some(n) = self.sessions.get(&id).map(|s| s.window) else {
+            return false;
+        };
+        match kind {
+            "select" => self.choose_tab(n, id, seat),
+            "close" => self.close(n, Close::Tab(id), seat),
+            "move" => {
+                let Some(index) = get(props, "index").and_then(|i| i.parse::<usize>().ok()) else {
+                    return false;
+                };
+                if let Some(window) = self.window(n) {
+                    window.tabs.retain(|t| *t != id);
+                    window.tabs.insert(index.min(window.tabs.len()), id);
+                }
+                self.page(|page| self.renew(n, page));
+            }
+            "detach" => {
+                let at = number(props, "x").zip(number(props, "y"));
+                // The pointer is on the bar of the new window then.
+                self.detach(id, at.map(|(x, y)| (x - 100.0, y - 20.0)), seat);
+            }
+            _ => return false,
+        }
+        true
     }
 
     fn draw_menus(&self, n: u64) {
@@ -507,6 +722,7 @@ impl Terminal {
         props.extend(match name {
             "previous" => byo_kit::bar::standard("Window", "previous-tab"),
             "next" => byo_kit::bar::standard("Window", "next-tab"),
+            "tabs" => byo_kit::bar::standard("Window", "all-tabs"),
             "all" => byo_kit::bar::standard("Edit", "select-all"),
             name => byo_kit::bar::standard("Edit", name),
         });
@@ -523,7 +739,8 @@ impl Terminal {
             let session = self.sessions.get(id).filter(|s| !s.has_ended)?;
             let pty = session.pty.as_ref()?;
             // Something that isn't a shell is always busy.
-            let own = (!session.program.command.is_empty()).then(|| shell_name(&session.program));
+            let own =
+                (!session.program.command.is_empty()).then(|| shell_name(&session.program, ""));
             pty.busy_with().or(own)
         });
         busy.collect()
@@ -539,7 +756,7 @@ impl Terminal {
         let mut busy = self.busy(&tabs);
         busy.sort();
         busy.dedup();
-        if busy.is_empty() {
+        if busy.is_empty() || !self.settings.is("confirm") {
             return self.close_now(n, what, seat);
         }
         let Some(window) = self.window(n) else {
@@ -606,6 +823,9 @@ impl Terminal {
         match what {
             Close::Everything => self.has_ended = true,
             Close::Window => {
+                if self.settings_in == Some(n) {
+                    self.settings.close(&self.out);
+                }
                 let gone = self.sessions.extract_if(|_, s| s.window == n);
                 let gone: Vec<_> = gone.collect();
                 for (id, session) in &gone {
@@ -616,32 +836,25 @@ impl Terminal {
                     page.remove("menu", &format!("bar{n}"));
                     page.remove("app-window", &format!("w{n}"));
                 });
-                self.has_ended |= self.is_for_consoles && self.windows.is_empty();
+                let is_over = self.windows.is_empty() && !self.settings.is_open();
+                self.has_ended |= self.is_for_consoles && is_over;
             }
             Close::Tab(id) => {
                 let Some(window) = self.window(n) else {
                     return;
                 };
-                let Some(at) = window.tabs.iter().position(|t| *t == id) else {
+                if !window.tabs.contains(&id) {
                     return;
-                };
+                }
                 if window.tabs.len() == 1 {
                     return self.close_now(n, Close::Window, seat);
                 }
-                window.tabs.remove(at);
-                let next = window.tabs[at.min(window.tabs.len() - 1)];
-                let next = if window.active == id {
-                    next
-                } else {
-                    window.active
-                };
+                window.take(id);
+                let next = window.active;
                 if let Some(session) = self.sessions.remove(&id) {
                     self.hide_console(id, &session);
                 }
-                self.page(|page| {
-                    page.remove("view", &format!("term{id}"));
-                    page.remove("view", &format!("tab{id}"));
-                });
+                self.page(|page| page.remove("tab", &format!("tab{n}-{id}")));
                 self.choose_tab(n, next, seat);
             }
         }
@@ -755,11 +968,16 @@ impl Terminal {
         let sender = self.sender.clone();
         let tell = move |output| sender.send(Input::Output(id, output)).is_ok();
         session.started = Instant::now();
-        match Pty::start(&session.program, size, tell) {
+        let mut program = session.program.clone();
+        let shell = self.settings.get("shell");
+        if program.command.is_empty() {
+            program.command = shell_words(shell).unwrap_or_default();
+        }
+        match Pty::start(&program, size, tell) {
             Ok(pty) => session.pty = Some(pty),
             Err(e) => {
                 session.has_ended = true;
-                let name = clean(&shell_name(&session.program), 200);
+                let name = clean(&shell_name(&session.program, shell), 200);
                 let text = format!("Can't start {name}: {e}\r\n\r\n[Press a key to close this]");
                 self.show(id, text.as_bytes());
             }
@@ -1005,6 +1223,7 @@ impl Terminal {
             }
             Some(Asked::Paste(id, source)) => self.take_pasted(id, source, props, now),
             Some(Asked::Output(id)) => self.got_output(id, props),
+            Some(Asked::Fonts) => self.got_fonts(props),
             None => {}
         }
     }
@@ -1019,10 +1238,8 @@ impl Terminal {
         match name {
             "window" | "tab" => {
                 let pty = self.sessions.get(&id).and_then(|s| s.pty.as_ref());
-                let program = Program {
-                    folder: pty.and_then(Pty::folder),
-                    ..Program::default()
-                };
+                let mut program = self.usual();
+                program.folder = pty.and_then(Pty::folder).or(program.folder);
                 match name {
                     "tab" => self.open_tab(n, program, seat),
                     _ => self.open_window(program),
@@ -1045,18 +1262,15 @@ impl Terminal {
                 self.type_in(id, b"\x0c".to_vec(), now);
             }
             "larger" | "smaller" | "normal" => {
-                self.font_size = match name {
-                    "larger" => (self.font_size + 1.0).min(48.0),
-                    "smaller" => (self.font_size - 1.0).max(6.0),
+                let size = match name {
+                    "larger" => (self.font_size() + 1.0).min(48.0),
+                    "smaller" => (self.font_size() - 1.0).max(6.0),
                     _ => FONT_SIZE,
                 };
-                let size = [val("font-size", self.font_size.to_string())];
-                self.page(|page| {
-                    for id in self.sessions.keys() {
-                        page.patch("tty", &format!("tty{id}"), &size);
-                    }
-                });
+                self.settings.set("font-size", &size.to_string(), &self.out);
+                self.show_look();
             }
+            "settings" => self.show_settings(Some(n), seat),
             "previous" | "next" => {
                 let Some(window) = self.window(n) else {
                     return;
@@ -1067,6 +1281,7 @@ impl Terminal {
                 let id = window.tabs[(at + step) % count];
                 self.choose_tab(n, id, seat);
             }
+            "tabs" => self.page(|page| page.message("overview", &format!("tabs{n}"), &[])),
             _ => {}
         }
     }
@@ -1268,8 +1483,12 @@ impl Terminal {
             "activate" if self.sessions.values().any(|s| s.program.console.is_none()) => {
                 return false;
             }
-            "activate" => self.open_window(Program::default()),
-            "action" if get(props, "name") == Some("new") => self.open_window(Program::default()),
+            "activate" => self.open_window(self.usual()),
+            "action" if get(props, "name") == Some("new") => self.open_window(self.usual()),
+            "action" if get(props, "name") == Some("settings") => {
+                let own = self.windows.iter().rfind(|(_, w)| !w.is_for_consoles);
+                self.show_settings(own.map(|(n, _)| *n), seat);
+            }
             "open" => {
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open_window(at(path.into()));
@@ -1312,6 +1531,20 @@ impl Terminal {
         if id == "main" {
             return handled(self.app_event(kind, props, &seat));
         }
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => {
+                let is_over = self.windows.is_empty() && !self.settings.is_open();
+                self.has_ended |= self.is_for_consoles && is_over;
+                return handled(true);
+            }
+            Heard::Changed { key, .. } => {
+                if matches!(key, "font-family" | "font-size" | "scrollback") {
+                    self.show_look();
+                }
+                return handled(true);
+            }
+        }
         if kind == "activate"
             && let Some((n, name)) = id
                 .strip_prefix("do")
@@ -1320,6 +1553,9 @@ impl Terminal {
         {
             self.perform(n.parse().unwrap_or(0), name, &seat, now);
             return handled(true);
+        }
+        if let Some((_, tab)) = split(id) {
+            return handled(self.tab_event(tab, kind, props, &seat));
         }
         let start = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, n) = (&id[..start], id[start..].parse::<u64>().unwrap_or(0));
@@ -1368,16 +1604,23 @@ impl Terminal {
                     self.page(|page| page.focus(&format!("term{active}"), &seat));
                 }
             }
-            ("tab", "pointerdown") => {
-                let w = window_of(self);
-                match get(props, "button") {
-                    Some("1") => self.close(w, Close::Tab(n), &seat),
-                    _ => self.choose_tab(w, n, &seat),
+            ("tabs", "new") => self.perform(n, "tab", &seat, now),
+            ("tabs", "attach") => {
+                let index = get(props, "index").and_then(|i| i.parse().ok());
+                if let Some((_, tab)) = get(props, "tab").and_then(split) {
+                    self.move_tab(tab, n, index.unwrap_or(usize::MAX), &seat);
                 }
             }
-            ("shut", "pointerdown") => {
-                let w = window_of(self);
-                self.close(w, Close::Tab(n), &seat);
+            // The field to search in had it.
+            ("tabs", "overview") => {
+                let Some(window) = self.window(n) else {
+                    return handled(false);
+                };
+                window.has_overview = has(props, "open");
+                let active = Some(window.active).filter(|_| !window.has_overview);
+                if let Some(active) = active {
+                    self.page(|page| page.focus(&format!("term{active}"), &seat));
+                }
             }
             ("yes" | "no", "press") => self.answered(n, part == "yes", &seat),
             ("ask", _) => {}
@@ -1468,11 +1711,14 @@ impl Terminal {
             "title" => {
                 let title = clean(get(props, "title").unwrap_or_default(), 200).replace('\n', " ");
                 session.title = match title.trim() {
-                    "" => shell_name(&session.program),
+                    "" => shell_name(&session.program, self.settings.get("shell")),
                     title => title.to_owned(),
                 };
-                let n = session.window;
-                self.draw_tabs(n);
+                let (n, label) = (session.window, [val("label", session.title.as_str())]);
+                self.page(|page| {
+                    page.patch("tab", &format!("tab{n}-{id}"), &label);
+                    self.renew(n, page);
+                });
             }
             "mode" => session.modes = Modes::from_props(props),
             "progress" => {
@@ -1653,6 +1899,38 @@ fn programs(words: Vec<String>) -> Vec<Program> {
     programs
 }
 
+/// The first window should begin with the right shell and folder. Returns what else has come until
+/// then, or `None` if there is nobody any more.
+fn wait_for_settings(
+    inputs: &mpsc::Receiver<Input>,
+    terminal: &mut Terminal,
+) -> Option<Vec<Command>> {
+    let until = Instant::now() + PATIENCE;
+    let is_setting =
+        |c: &Command| matches!(c, Command::Event { id, .. } if id.starts_with("preference-"));
+    let mut others = Vec::new();
+    let mut unknown: usize = settings::CARDS.iter().map(|c| c.settings.len()).sum();
+    while unknown > 0 {
+        let left = until.saturating_duration_since(Instant::now());
+        match inputs.recv_timeout(left) {
+            Ok(Input::Commands(commands)) => {
+                for command in commands {
+                    if is_setting(&command) {
+                        unknown = unknown.saturating_sub(1);
+                        terminal.update(command, Instant::now());
+                    } else {
+                        others.push(command);
+                    }
+                }
+            }
+            Ok(Input::Output(..)) => {}
+            Err(RecvTimeoutError::Timeout) => break,
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => return None,
+        }
+    }
+    Some(others)
+}
+
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = mpsc::channel();
@@ -1664,10 +1942,27 @@ fn main() {
         });
         let _ = sender.send(Input::End);
     });
-    let programs = programs(std::env::args().skip(1).collect());
-    terminal.is_for_consoles = programs.iter().all(|p| p.console.is_some());
-    for program in programs {
-        terminal.open_window(program);
+    let words: Vec<String> = std::env::args().skip(1).collect();
+    let Some(early) = wait_for_settings(&inputs, &mut terminal) else {
+        return;
+    };
+    if words == ["--settings"] {
+        terminal.is_for_consoles = true;
+        terminal.show_settings(None, "");
+    } else {
+        let mut programs = programs(words);
+        terminal.is_for_consoles = programs.iter().all(|p| p.console.is_some());
+        for program in &mut programs {
+            if *program == Program::default() {
+                *program = terminal.usual();
+            }
+        }
+        for program in programs {
+            terminal.open_window(program);
+        }
+    }
+    for command in early {
+        terminal.update(command, Instant::now());
     }
     while !terminal.has_ended {
         let input = match terminal.check {

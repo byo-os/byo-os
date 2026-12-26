@@ -150,29 +150,52 @@ impl Privacy {
 
     fn draw_permissions(&self, choices: &[&Object], page: &mut Page) {
         for permission in self.permissions() {
-            let id = local(permission);
-            let name = id.strip_prefix("permission-").unwrap_or(id);
-            let its = choices.iter().filter(|c| text(c, "permission") == name);
-            let its: Vec<_> = its.collect();
-            // There is nothing to say about sandboxes if no app has one.
-            if its.is_empty() && is(permission, "sandbox") {
-                continue;
-            }
-            card(id, text(permission, "label"), page, |page| {
-                let note = text(permission, "note");
-                page.text(&format!("{id}-note"), note, "text-xs text-fg-muted py-2");
-                if its.is_empty() {
-                    let none = "No app has asked for this.";
-                    page.text(&format!("{id}-none"), none, "text-sm text-fg-muted pb-2");
-                }
-                for choice in its {
-                    let app = self.name(text(choice, "app"));
-                    line(&format!("{}-line", local(choice)), page);
-                    self.draw_choice(choice, &app, page);
-                }
-            });
+            self.draw_permission(permission, choices, page);
         }
         self.draw_sandboxes(page);
+    }
+
+    /// Only who may do one thing, for the page that is about it
+    pub fn draw_one(&self, name: &str, page: &mut Page) {
+        if let Some(permission) = self.permission(name) {
+            self.draw_permission(permission, &self.choices(), page);
+        }
+    }
+
+    fn draw_permission(&self, permission: &Object, choices: &[&Object], page: &mut Page) {
+        let id = local(permission);
+        let name = id.strip_prefix("permission-").unwrap_or(id);
+        let its = choices.iter().filter(|c| text(c, "permission") == name);
+        let its: Vec<_> = its.collect();
+        // There is nothing to say about sandboxes if no app has one.
+        if its.is_empty() && is(permission, "sandbox") {
+            return;
+        }
+        card(id, text(permission, "label"), page, |page| {
+            let note = text(permission, "note");
+            page.text(&format!("{id}-note"), note, "text-xs text-fg-muted py-2");
+            if its.is_empty() {
+                let none = "No app has asked for this.";
+                page.text(&format!("{id}-none"), none, "text-sm text-fg-muted pb-2");
+            }
+            for choice in its {
+                let app = self.name(text(choice, "app"));
+                line(&format!("{}-line", local(choice)), page);
+                self.draw_choice(choice, &app, page);
+            }
+        });
+    }
+
+    /// Whether there is something about an app, whose name is that of its `application` object
+    pub fn knows(&self, app: &str) -> bool {
+        let is_it = |o: &&Object| text(o, "app").strip_prefix("app-") == Some(app);
+        self.choices().iter().any(is_it) || self.tree.objects_of_type(OBSERVED[2]).iter().any(is_it)
+    }
+
+    /// Show everything app by app. Returns the ID of the card for one of them.
+    pub fn show_app(&mut self, app: &str) -> String {
+        self.is_by_app = true;
+        format!("of-app-{app}")
     }
 
     fn draw_apps(&self, choices: &[&Object], page: &mut Page) {

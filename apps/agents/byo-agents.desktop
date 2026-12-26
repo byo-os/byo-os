@@ -12,8 +12,12 @@ StartupWMClass=org.byo.Agents
 X-BYO-Protocol=true
 X-BYO-Share=text/plain;text/uri-list;*/*;
 OnlyShowIn=BYO;
-Actions=new;
+Actions=new;settings;
 
 [Desktop Action new]
 Name=New session
 Exec=byo-agents
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-agents --settings

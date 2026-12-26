@@ -10,8 +10,12 @@ Categories=System;TerminalEmulator;
 StartupWMClass=org.byo.Terminal
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=new;
+Actions=new;settings;
 
 [Desktop Action new]
 Name=New window
 Exec=byo-terminal
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-terminal --settings

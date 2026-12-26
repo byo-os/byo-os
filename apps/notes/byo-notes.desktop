@@ -12,3 +12,8 @@ StartupWMClass=org.byo.Notes
 X-BYO-Protocol=true
 X-BYO-Share=text/plain;text/uri-list;text/markdown;
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-notes --settings

@@ -82,6 +82,10 @@ Whoever shows it says when its time is over, because it knows whether someone is
 looking at it. The owner destroys the object then. After `!activate`, it does that, too,
 unless the notification is still of use.
 
+With the setting `do-not-disturb` in the domain `panel`, `byo-panel` doesn't show them by themselves, nor tasks that are done, but
+only in their list. Those that are `critical` always are shown. Which apps may have notifications is one of the
+[permissions](../system/orchestrator/PERMISSIONS.md).
+
 ## Tasks
 
 Copying files, downloads, builds, training a model, printing: whatever takes long is a `task`.
@@ -252,8 +256,8 @@ Who does it is found in this order: what has the focus, the `app-actions` of the
 first can't do now goes to the next one.
 
 - The keys go to whatever has the focus, as ever. Menus only show them, so nothing happens twice.
-- `!activate-action` is only sent by `byo-menus`, once someone has chosen the item. Apps may not send it, nor choose something in these
-  menus, or they could [paste for people](../system/orchestrator/FIREWALL.md#pasting-from-a-menu).
+- `!activate-action` is only sent by `byo-menus`, once someone has chosen the item. Apps may not send it, nor `!activate` to a
+  `menu-item` of anyone, or they could [paste for people](../system/orchestrator/FIREWALL.md#from-a-menu).
 
 An item with `type=items` stands for all items of the menu or item that `from` names, without those that are `standard`. This is how
 those of the app get into the menus of `byo-menus`. Whoever shows menus uses `byo_kit::bar::items` for it.

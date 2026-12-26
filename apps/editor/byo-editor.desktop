@@ -12,7 +12,7 @@ StartupWMClass=org.byo.Editor
 X-BYO-Protocol=true
 X-BYO-Share=text/*;application/json;application/rtf;
 OnlyShowIn=BYO;
-Actions=new;rich;
+Actions=new;rich;settings;
 
 [Desktop Action new]
 Name=New text
@@ -21,3 +21,7 @@ Exec=byo-editor
 [Desktop Action rich]
 Name=New rich text
 Exec=byo-editor --rich
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-editor --settings

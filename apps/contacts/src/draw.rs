@@ -42,6 +42,8 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("exportall", "Export everyone…", ""),
             ("share", "Share…", ""),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),

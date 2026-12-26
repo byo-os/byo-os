@@ -2,7 +2,8 @@
 
 use byo_kit::page::Page;
 
-use crate::parts::{Rows, card, row, select, switch, with_own};
+use crate::parts::{Rows, button, card, row, select, switch, with_own};
+use crate::privacy::Privacy;
 use crate::settings::Settings;
 
 /// “Files and search”: `byo-files` and `byo-search`
@@ -118,5 +119,77 @@ pub fn draw_lock(settings: &Settings, page: &mut Page) {
                 select("opt-passwords-lock-after", &minutes(after), after, page);
             },
         );
+    });
+}
+
+/// “Notifications”: `byo-panel` shows them, and the orchestrator knows who may have some.
+pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Page) {
+    card("quiet", "Interruptions", page, |page| {
+        let note = "They are only in the list then, unless something is urgent";
+        row("quiet-r", "Do not disturb", note, page, |page| {
+            let is_on = settings.is("panel-do-not-disturb");
+            switch("opt-panel-do-not-disturb", is_on, page);
+        });
+    });
+    privacy.draw_one("notifications", page);
+}
+
+/// “Clipboard”: `byo-clipboard`. The app has the rest.
+pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
+    let toggle = |key: &str, label: &str, note: &str, page: &mut Page| {
+        let name = format!("clipboard-{key}");
+        row(&format!("{name}-r"), label, note, page, |page| {
+            switch(&format!("opt-{name}"), settings.is(&name), page);
+        });
+    };
+    let has_history = settings.is("clipboard-history");
+    card("history", "History", page, |page| {
+        let mut rows = Rows::new("history");
+        rows.next(page);
+        let note = "Turning this off forgets everything";
+        toggle("history", "Keep what is copied", note, page);
+        if !has_history {
+            return;
+        }
+        rows.next(page);
+        let note = "Otherwise, it is only on the clipboard";
+        toggle("paste", "Paste what is chosen at once", note, page);
+        rows.next(page);
+        toggle("menu-bar", "Show in the menu bar", "", page);
+        rows.next(page);
+        row(
+            "clipboard-app-r",
+            "More about the history",
+            "",
+            page,
+            |page| {
+                button("launch-clipboard", "Settings…", "default", page);
+            },
+        );
+    });
+    if !has_history {
+        return;
+    }
+    card("kept", "What is kept", page, |page| {
+        let mut rows = Rows::new("kept");
+        rows.next(page);
+        let note = "What is pinned doesn’t count";
+        row("clipboard-count-r", "How many", note, page, |page| {
+            let count = settings.get("clipboard-count");
+            let counts = with_own("50=50\n200=200\n1000=1000", count, || count.to_owned());
+            select("opt-clipboard-count", &counts, count, page);
+        });
+        rows.next(page);
+        row("clipboard-days-r", "For how long", "", page, |page| {
+            let days = settings.get("clipboard-days");
+            let options = "1=1 day\n7=7 days\n30=30 days\n365=1 year\n0=Forever";
+            let options = with_own(options, days, || format!("{days} days"));
+            select("opt-clipboard-days", &options, days, page);
+        });
+        rows.next(page);
+        toggle("pictures", "Pictures, too", "", page);
+        rows.next(page);
+        let note = "In files that aren’t encrypted. Otherwise, it is gone when you log out";
+        toggle("save", "Keep it on the disk", note, page);
     });
 }

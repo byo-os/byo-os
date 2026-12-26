@@ -1,4 +1,4 @@
-//! What a window looks like.
+//! What windows look like, and the tabs in them.
 
 use byo::Prop;
 use byo_kit::out::{flag, val};
@@ -6,7 +6,8 @@ use byo_kit::page::{Page, Part, flag_if};
 
 use crate::doc::{self, Kind, LISTED};
 use crate::styles::{BLOCKS, Block, STYLES};
-use crate::{APP, Ask, MENUS, Settings, Window, text};
+use crate::windows::Window;
+use crate::{APP, Ask, MENUS, Settings, Tab, text};
 
 const LENS: &str = "sf:magnifyingglass fd:edit-find";
 
@@ -16,65 +17,115 @@ const LINE_HEIGHT: usize = 20;
 /// More of a line can't be seen anyway, however wide the window is.
 const WIDEST: usize = 1000;
 
-/// The parts of a window that stay
-pub fn frame(n: u64, page: &mut Page) {
-    let window = [
+const ICON: &str = "sf:doc.text fd:text-x-generic";
+
+/// A window without tabs
+pub fn frame(w: u64, window: &Window, size: (f64, f64), at: Option<(f64, f64)>, page: &mut Page) {
+    let mut props = vec![
         val("title", ""),
         val("app-id", APP),
-        val("width", "720"),
-        val("height", "560"),
+        val("width", size.0.to_string()),
+        val("height", size.1.to_string()),
         val("min-width", "340"),
         val("min-height", "220"),
     ];
-    page.put_with("app-window", &format!("w{n}"), &window, |page| {
+    if let Some((x, y)) = at {
+        props.extend([val("x", x.to_string()), val("y", y.to_string())]);
+    }
+    page.put_with("app-window", &format!("w{w}"), &props, |page| {
         let class = "w-full h-full flex-col bg-surface rounded-b-concentric overflow-clip";
-        // Files that are dropped on the text would be inserted by it otherwise.
-        let body = [
-            val("class", class),
-            val("events", "keydown, dragover capture"),
-        ];
-        page.put_with("view", &format!("body{n}"), &body, |page| {
-            page.view(&format!("top{n}"), "w-full shrink-0 flex-col", |_| ());
-            // The text keeps the focus while someone types here, and with it what is selected.
-            let over = [
-                val("class", "w-full shrink-0 flex-col"),
-                val("events", "keydown"),
-                flag("focus-over"),
-            ];
-            page.put_with("view", &format!("over{n}"), &over, |_| ());
-            let class = "w-full flex-1 min-h-0 flex-col bg-field";
-            page.view(&format!("stage{n}"), class, |_| ());
-            let class =
-                "w-full h-7 px-4 gap-4 shrink-0 flex-row items-center border-t border-line-faint";
-            page.view(&format!("foot{n}"), class, |_| ());
+        let props = [val("class", class), val("events", "keydown")];
+        page.put_with("view", &format!("frame{w}"), &props, |page| {
+            page.put_with("tab-view", &format!("tabs{w}"), &window.props(w), |_| ());
         });
     });
-    let bar = [val("window", format!("w{n}"))];
-    page.put_with("menu", &format!("menu{n}"), &bar, |_| ());
+    let bar = [val("window", format!("w{w}"))];
+    page.put_with("menu", &format!("menu{w}"), &bar, |_| ());
 }
 
-pub fn window(n: u64, window: &mut Window, settings: Settings, recent: &[String], page: &mut Page) {
-    title(n, window, page);
-    let parts = menus(n, window, settings, recent);
-    let place = format!("menu{n}");
+fn label(tab: &Tab) -> Vec<Prop> {
+    let mut label = vec![val("label", &*tab.document.name), val("icon", ICON)];
+    flag_if(&mut label, "edited", tab.document.is_changed());
+    label
+}
+
+/// Put a tab into its window. What is in it is only made if it is new, and stays as it is otherwise.
+pub fn insert(n: u64, tab: &mut Tab, is_new: bool, page: &mut Page) {
+    let w = tab.window;
+    tab.shown.label = label(tab);
+    // Files that are dropped on the text would be inserted by it otherwise.
+    let body = [
+        val("class", "w-full flex-1 min-h-0 flex-col"),
+        val("events", "keydown, dragover capture"),
+    ];
+    page.patch_with("tab-view", &format!("tabs{w}"), |page| {
+        let id = format!("tab{w}-{n}");
+        page.put_with("tab", &id, &tab.shown.label, |page| {
+            let id = format!("body{n}");
+            match is_new {
+                true => page.put_with("view", &id, &body, |page| places(n, page)),
+                false => page.put("view", &id, &body),
+            }
+        });
+    });
+}
+
+/// The parts of a tab that stay
+fn places(n: u64, page: &mut Page) {
+    page.view(&format!("top{n}"), "w-full shrink-0 flex-col", |_| ());
+    // The text keeps the focus while someone types here, and with it what is selected.
+    let over = [
+        val("class", "w-full shrink-0 flex-col"),
+        val("events", "keydown"),
+        flag("focus-over"),
+    ];
+    page.put_with("view", &format!("over{n}"), &over, |_| ());
+    let class = "w-full flex-1 min-h-0 flex-col bg-field";
+    page.view(&format!("stage{n}"), class, |_| ());
+    let class = "w-full h-7 px-4 gap-4 shrink-0 flex-row items-center border-t border-line-faint";
+    page.view(&format!("foot{n}"), class, |_| ());
+}
+
+pub fn tab(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
+    let label = label(tab);
+    if label != tab.shown.label {
+        let mut props = label.clone();
+        props.extend((!tab.document.is_changed()).then(|| Prop::remove("edited")));
+        page.patch("tab", &format!("tab{}-{n}", tab.window), &props);
+        tab.shown.label = label;
+    }
+    let parts = match tab.document.is_rich() {
+        true => vec![toolbar(n, tab)],
+        false => Vec::new(),
+    };
+    tab.shown.top.update(&format!("top{n}"), parts, page);
+    let parts = match tab.find.is_open {
+        true => finder(n, tab),
+        false => Vec::new(),
+    };
+    tab.shown.over.update(&format!("over{n}"), parts, page);
+    stage(n, tab, settings, page);
+    let parts = foot(n, tab);
+    tab.shown.foot.update(&format!("foot{n}"), parts, page);
+}
+
+/// What a window has of the tab that is shown
+pub fn window(
+    n: u64,
+    window: &mut Window,
+    tab: &Tab,
+    settings: Settings,
+    recent: &[String],
+    page: &mut Page,
+) {
+    title(window, tab, page);
+    let parts = menus(n, tab, settings, recent);
+    let place = format!("menu{}", tab.window);
     window.shown.menus.update_in("menu", &place, parts, page);
-    let parts = match window.document.is_rich() {
-        true => vec![toolbar(n, window)],
-        false => Vec::new(),
-    };
-    window.shown.top.update(&format!("top{n}"), parts, page);
-    let parts = match window.find.is_open {
-        true => finder(n, window),
-        false => Vec::new(),
-    };
-    window.shown.over.update(&format!("over{n}"), parts, page);
-    stage(n, window, settings, page);
-    let parts = foot(n, window);
-    window.shown.foot.update(&format!("foot{n}"), parts, page);
 }
 
-fn title(n: u64, window: &mut Window, page: &mut Page) {
-    let document = &window.document;
+fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
+    let document = &tab.document;
     let note = match () {
         () if document.is_large() => " — Read only",
         () if document.is_changed() => " — Edited",
@@ -88,26 +139,27 @@ fn title(n: u64, window: &mut Window, page: &mut Page) {
         val("path", path),
     ];
     if title != window.shown.title {
-        page.patch("app-window", &format!("w{n}"), &title);
+        page.patch("app-window", &format!("w{}", tab.window), &title);
         window.shown.title = title;
     }
 }
 
-fn menus(n: u64, window: &Window, settings: Settings, recent: &[String]) -> Vec<Part> {
-    let document = &window.document;
+fn menus(n: u64, tab: &Tab, settings: Settings, recent: &[String]) -> Vec<Part> {
+    let document = &tab.document;
     let (is_rich, is_large) = (document.is_rich(), document.is_large());
     let is_plain = !is_rich && !is_large;
     let is_possible = |name: &str| match name {
         "save" | "save-as" | "duplicate" | "replace" | "convert" => !is_large,
         "share" => !document.content.text.is_empty(),
         "revert" => document.path.is_some() && !document.is_gone,
-        "find-next" | "find-previous" => !window.find.text.is_empty(),
+        "find-next" | "find-previous" => !tab.find.text.is_empty(),
         "wrap" | "mono" | "larger" | "smaller" | "usual" => is_plain,
         _ => true,
     };
     let is_checked = |name: &str| match name {
         "wrap" => Some(settings.wraps),
         "mono" => Some(settings.is_mono),
+        "in-tabs" => Some(settings.in_tabs),
         _ => None,
     };
     let menus = MENUS.iter().map(|(title, items)| {
@@ -210,8 +262,8 @@ const LISTS: [(&str, &str, &str); 2] = [
     ),
 ];
 
-fn toolbar(n: u64, window: &Window) -> Part {
-    let look = &window.look;
+fn toolbar(n: u64, tab: &Tab) -> Part {
+    let look = &tab.look;
     let is_on = |name: &str| {
         let style = STYLES.iter().position(|s| *s == name);
         style.is_some_and(|i| look.styles & (1 << i) != 0) || look.block.name() == name
@@ -224,7 +276,7 @@ fn toolbar(n: u64, window: &Window) -> Part {
     Part::new("toolbar", format!("bar{n}"), |id, page| {
         let props = [
             val("name", APP),
-            val("window", format!("w{n}")),
+            val("window", format!("w{}", tab.window)),
             val("class", "w-full h-11 px-3 border-b border-line-faint"),
         ];
         page.put_with("toolbar", id, &props, |page| {
@@ -288,8 +340,8 @@ pub fn styles(n: u64, current: Block, seat: &str, page: &mut Page) {
     });
 }
 
-fn finder(n: u64, window: &Window) -> Vec<Part> {
-    let find = &window.find;
+fn finder(n: u64, tab: &Tab) -> Vec<Part> {
+    let find = &tab.find;
     let field = |id: String, value: &str, hint: &str| -> (String, Vec<Prop>) {
         let props = vec![
             val("default-value", value),
@@ -353,15 +405,15 @@ fn finder(n: u64, window: &Window) -> Vec<Part> {
 }
 
 /// The field, or the lines of what is too large for one
-fn stage(n: u64, window: &mut Window, settings: Settings, page: &mut Page) {
-    let new = window.stage(n);
+fn stage(n: u64, tab: &mut Tab, settings: Settings, page: &mut Page) {
+    let new = tab.stage(n);
     let place = format!("stage{n}");
-    let is_new = window.shown.stage.as_ref() != Some(&new);
-    if is_new && let Some((kind, id)) = window.shown.stage.take() {
+    let is_new = tab.shown.stage.as_ref() != Some(&new);
+    if is_new && let Some((kind, id)) = tab.shown.stage.take() {
         page.remove(kind, &id);
-        window.shown.lines.clear();
+        tab.shown.lines.clear();
     }
-    let document = &window.document;
+    let document = &tab.document;
     match &document.kind {
         Kind::Large(starts) => {
             let count = starts.len().min(LISTED);
@@ -373,17 +425,17 @@ fn stage(n: u64, window: &mut Window, settings: Settings, page: &mut Page) {
                 ];
                 page.patch_with("view", &place, |page| page.put(new.0, &new.1, &props));
             }
-            let (from, to) = (window.range.0, window.range.1.min(count));
+            let (from, to) = (tab.range.0, tab.range.1.min(count));
             let digits = starts.len().to_string().len();
             let lines = (from..to).map(|i| {
                 let end = starts
                     .get(i + 1)
                     .map_or(document.content.text.len(), |e| e - 1);
                 let line = &document.content.text[starts[i]..end];
-                line_part(n, window.round, i, digits, line)
+                line_part(n, tab.round, i, digits, line)
             });
             let lines = lines.collect();
-            window.shown.lines.update_in(new.0, &new.1, lines, page);
+            tab.shown.lines.update_in(new.0, &new.1, lines, page);
         }
         kind => {
             let is_rich = matches!(kind, Kind::Rich(_));
@@ -414,13 +466,13 @@ fn stage(n: u64, window: &mut Window, settings: Settings, page: &mut Page) {
                 }
                 props.extend(look.iter().cloned());
                 page.patch_with("view", &place, |page| page.put(new.0, &new.1, &props));
-            } else if look != window.shown.look {
+            } else if look != tab.shown.look {
                 page.patch(new.0, &new.1, &look);
             }
-            window.shown.look = look;
+            tab.shown.look = look;
         }
     }
-    window.shown.stage = Some(new);
+    tab.shown.stage = Some(new);
 }
 
 /// Whether it is for people rather than for programs, and words can be wrong
@@ -461,10 +513,10 @@ fn many(count: usize, what: &str) -> String {
     }
 }
 
-fn foot(n: u64, window: &Window) -> Vec<Part> {
-    let document = &window.document;
-    let (line, column) = window.place;
-    let (from, to) = window.selection;
+fn foot(n: u64, tab: &Tab) -> Vec<Part> {
+    let document = &tab.document;
+    let (line, column) = tab.place;
+    let (from, to) = tab.selection;
     let place = match &document.kind {
         Kind::Large(starts) if starts.len() > LISTED => format!(
             "This file is too large to be changed here, and only its first {LISTED} lines are shown."
@@ -483,7 +535,7 @@ fn foot(n: u64, window: &Window) -> Vec<Part> {
             ));
         }
         false => {
-            let counts = window.counts;
+            let counts = tab.counts;
             notes.push(many(counts.lines, "line"));
             notes.push(many(counts.words, "word"));
             notes.push(many(counts.characters, "character"));
@@ -550,8 +602,8 @@ pub fn answers(ask: &Ask) -> Vec<Answer> {
 }
 
 /// The title and the rest
-fn question(window: &Window, ask: &Ask) -> (String, String) {
-    let document = &window.document;
+fn question(tab: &Tab, ask: &Ask) -> (String, String) {
+    let document = &tab.document;
     let name = &document.name;
     let text = |title: &str, note: &str| (title.to_owned(), note.to_owned());
     match ask {
@@ -599,16 +651,16 @@ fn question(window: &Window, ask: &Ask) -> (String, String) {
         ),
         Ask::Link => text("Link", "Where does it lead to?"),
         Ask::Line => {
-            let count = window.counts.lines;
+            let count = tab.counts.lines;
             text("Go to line", &format!("There are {count}."))
         }
         Ask::Error(title, why) => text(title, why),
     }
 }
 
-pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
-    let number = window.asked;
-    let (title, note) = question(window, ask);
+pub fn ask(n: u64, tab: &Tab, ask: &Ask, page: &mut Page) {
+    let number = tab.asked;
+    let (title, note) = question(tab, ask);
     let hint = match ask {
         Ask::Link => Some("https://"),
         Ask::Line => Some("1"),
@@ -621,7 +673,7 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
     let props = [
         val("title", &*title),
         val("app-id", APP),
-        val("parent", format!("w{n}")),
+        val("parent", format!("w{}", tab.window)),
         val("width", "400"),
         val("height", height.to_string()),
         flag("fixed"),
@@ -649,7 +701,7 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
             );
             if let Some(hint) = hint {
                 let props = [
-                    val("default-value", &*window.typed),
+                    val("default-value", &*tab.typed),
                     val("placeholder", hint),
                     val("spelling", "off"),
                     val("events", "input"),

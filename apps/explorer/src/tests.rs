@@ -233,3 +233,25 @@ fn dragging_over_tabs() {
     );
     assert!(out.contains("handled=false"), "{out}");
 }
+
+#[test]
+fn settings() {
+    let (out, take) = test_out();
+    let mut explorer = Explorer::new(out);
+    let mut send = |text: &str| {
+        let all = parse(text).unwrap().into_iter();
+        all.for_each(|c| assert!(explorer.update(c)));
+        take()
+    };
+    // Without a window, there is one first.
+    let out = send("!action 0 main name=settings");
+    assert!(out.contains("+app-window w1"), "{out}");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    let out = send("!press 0 preference-in-start-folder !select 0 preferences-ask paths=\"/usr\"");
+    assert!(
+        out.contains(".set preference-start-folder value=\"/usr\""),
+        "{out}"
+    );
+    let out = send("!press 1 preferences-done !action 1 main name=new");
+    assert!(out.contains("+file-browser files2 path=\"/usr\""), "{out}");
+}

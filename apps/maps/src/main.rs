@@ -9,6 +9,7 @@ mod loader;
 mod locate;
 mod motion;
 mod saved;
+mod settings;
 mod tiles;
 mod web;
 
@@ -24,6 +25,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 
 use canvas::Canvas;
 use draw::{Look, Pin, Row};
@@ -38,8 +40,8 @@ const DOMAIN: &str = "maps";
 const COPYRIGHT: &str = "https://www.openstreetmap.org/copyright";
 const FIX: &str = "https://www.openstreetmap.org/fixthemap";
 
-/// What can be changed in the settings, and what it is without that
-const SETTINGS: [(&str, &str); 9] = [
+/// Who is asked for what, unless someone has set something else
+const SETTINGS: [(&str, &str); 5] = [
     ("tiles", "https://tile.openstreetmap.org/{z}/{x}/{y}.png"),
     ("tiles-credit", "© OpenStreetMap contributors"),
     ("tiles-max-zoom", "19"),
@@ -48,10 +50,6 @@ const SETTINGS: [(&str, &str); 9] = [
         "routes",
         "https://routing.openstreetmap.de/routed-{mode}/route/v1/driving",
     ),
-    ("dark-map", "auto"),
-    ("wheel", "move"),
-    ("units", "metric"),
-    ("cache-size", "500"),
 ];
 
 /// How close to look at a place that has no size
@@ -161,6 +159,7 @@ struct Maps {
     /// What the list and the views around the map were told last
     list: Option<(usize, Option<usize>)>,
     look: Option<(String, &'static str, &'static str)>,
+    settings: Settings,
     bar: Parts,
     top: Parts,
     items: Parts,
@@ -196,6 +195,8 @@ impl Maps {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         let mut maps = Self {
             out,
             path,
@@ -233,7 +234,7 @@ impl Maps {
             credit: default("tiles-credit"),
             search_server: default("search"),
             route_server: default("routes"),
-            dark: default("dark-map"),
+            dark: settings.get("dark-map").to_owned(),
             is_dark: true,
             wheel_zooms: false,
             is_imperial: false,
@@ -242,6 +243,7 @@ impl Maps {
             range: (0, 0),
             list: None,
             look: None,
+            settings,
             bar: Parts::default(),
             top: Parts::default(),
             items: Parts::default(),
@@ -777,6 +779,31 @@ impl Maps {
             .batch(|em| em.upsert("clipboard", "copied", &props));
     }
 
+    /// The place that is chosen, with a link that opens everywhere. Returns whether there is one.
+    fn share(&self, seat: &str) -> bool {
+        let Some(spot) = &self.chosen else {
+            return false;
+        };
+        // Without an address, it is where it is.
+        let detail = match spot.detail.is_empty() {
+            true => spot.place.label(),
+            false => spot.detail.clone(),
+        };
+        let text = match detail == spot.name {
+            true => detail,
+            false => format!("{}\n{detail}", spot.name),
+        };
+        let mut props = vec![
+            val("parent", "w"),
+            val("title", &*spot.name),
+            val("text", text),
+            val("url", spot.place.web_link(self.mover.camera.zoom)),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
+        true
+    }
+
     fn open_link(&mut self, url: &str) -> bool {
         let Some(opener) = self.opener.clone() else {
             return false;
@@ -837,6 +864,7 @@ impl Maps {
                 self.draw();
             }
             "copy" => self.copy(place.label(), seat),
+            "share" => return self.share(seat),
             "copy-link" => self.copy(place.link(self.mover.camera.zoom), seat),
             "directions" | "to" if !self.is_routing => {
                 self.begin_route();
@@ -847,6 +875,7 @@ impl Maps {
                 self.find_route();
             }
             "back" => return self.back(),
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.is_over = true,
             "here" if !self.is_locating => {
                 self.is_locating = true;
@@ -877,8 +906,7 @@ impl Maps {
                 let Some(dark) = name.strip_prefix("dark-") else {
                     return false;
                 };
-                let value = [val("value", dark)];
-                self.page(|page| page.message("set", "opt-dark-map", &value));
+                self.settings.set("dark-map", dark, &self.out);
                 self.set("dark-map", dark);
             }
         }
@@ -1046,7 +1074,20 @@ impl Maps {
         let at = |name| number(props, name).unwrap_or(0.0);
         let point = (at("x"), at("y"));
         let entered = kind == "change" && has(props, "entered");
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return (true, false),
+            Heard::Changed { key, .. } => {
+                let value = self.settings.get(key).to_owned();
+                self.set(key, &value);
+                return (true, false);
+            }
+        }
         match (id, kind) {
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.page(|page| page.message("activate", "w", &[]));
+                return (self.act("settings", seat), false);
+            }
             ("main", "open") => {
                 self.page(|page| page.message("activate", "w", &[]));
                 if let Some(url) = get(props, "url") {
@@ -1061,6 +1102,7 @@ impl Maps {
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("w", "activate") => self.page(|page| page.focus("map", seat)),
             ("body", "keydown") => return (self.key(props, seat), false),
             ("body", "resize") => {
@@ -1216,7 +1258,9 @@ fn main() {
         drop(sender.send(Input::End));
     });
     let words: Vec<String> = std::env::args().skip(1).collect();
-    if !words.is_empty() {
+    if words == ["--settings"] {
+        maps.act("settings", "");
+    } else if !words.is_empty() {
         maps.open(&words.join(" "));
     }
     loop {

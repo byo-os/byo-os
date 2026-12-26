@@ -4,6 +4,7 @@
 //! for each of the others only when someone wants to see or change it.
 
 mod draw;
+mod settings;
 
 use std::collections::HashMap;
 use std::io;
@@ -16,6 +17,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri::{decode, encode};
 use zeroize::Zeroizing;
 
@@ -116,6 +118,7 @@ enum Asked {
 
 struct Keyring {
     out: SharedOut,
+    settings: Settings,
     client: String,
     is_open: bool,
     width: f64,
@@ -299,8 +302,11 @@ impl Keyring {
             em.observe_many(&["vaults", "vault", "opener"])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
             client,
             is_open: false,
             width: 0.0,
@@ -599,7 +605,14 @@ impl Keyring {
                 let url = [val("url", url)];
                 self.out.batch(|em| em.request("open", seq, &opener, &url));
             }
-            "generate" => self.ask("generate", &[], Asked::Generated),
+            "generate" => {
+                let mut props = vec![
+                    val("length", self.settings.get("length")),
+                    val("symbols", self.settings.is("symbols").to_string()),
+                ];
+                props.extend(self.settings.is("readable").then(|| flag("readable")));
+                self.ask("generate", &props, Asked::Generated);
+            }
             "field" | "secret-field" => {
                 if let Some(form) = &mut self.form {
                     form.extras.push(Extra {
@@ -620,6 +633,7 @@ impl Keyring {
                 self.page(|page| page.message("customize", "bar-top", &props));
             }
             "back" => self.choose(None),
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.close(),
             _ => return false,
         }
@@ -627,6 +641,7 @@ impl Keyring {
     }
 
     fn close(&mut self) {
+        self.settings.close(&self.out);
         self.is_open = false;
         self.forget();
         self.page(|page| {
@@ -818,7 +833,14 @@ impl Keyring {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
+        if self.settings.event(kind, id, props, &self.out) != Heard::Nothing {
+            return true;
+        }
         match (id, kind) {
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.open();
+                return self.act("settings", seat);
+            }
             ("main", "open") => {
                 self.open();
                 self.files(get(props, "paths").unwrap_or_default(), true);
@@ -1023,11 +1045,16 @@ fn main() {
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "keyring".into());
     let mut keyring = Keyring::new(SharedOut::new(io::stdout()), client);
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
+    let wants_settings = std::env::args().any(|a| a == "--settings");
     let files = std::env::args()
         .skip(1)
+        .filter(|a| a != "--settings")
         .filter_map(|a| std::path::absolute(a).ok());
     let mut files: Vec<String> = files.map(|f| f.to_string_lossy().into_owned()).collect();
     keyring.open();
+    if wants_settings {
+        keyring.act("settings", "");
+    }
     loop {
         let wait = match keyring.tick(Instant::now()) {
             true => Duration::from_secs(1),

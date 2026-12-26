@@ -31,7 +31,7 @@ pub enum Output {
     Ended(Option<ExitStatus>),
 }
 
-/// What to run. Without a command, it is the shell of this person.
+/// What to run. Without a command, it is the shell of this person, or the one that is set.
 #[derive(Debug, Clone, Default, PartialEq)]
 pub struct Program {
     pub command: Vec<String>,

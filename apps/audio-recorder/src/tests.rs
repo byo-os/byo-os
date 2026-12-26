@@ -245,3 +245,35 @@ fn where_to_export() {
     assert_eq!(to("/x/Mr. X", "Opus"), "/x/Mr. X.opus");
     assert_eq!(to("/x/a", ""), "/x/a.wav");
 }
+
+#[test]
+fn sharing() {
+    let (mut t, _) = Test::new("share");
+    assert!(!t.app.act("share", ""));
+    t.choose();
+    let out = t.send("!activate 0 menu-share seat=c:s");
+    assert!(
+        out.contains("+share share parent=w paths=") && out.contains("Talk.wav"),
+        "{out}"
+    );
+    assert!(t.send("!close 0 share").contains("-share share"));
+}
+
+#[test]
+fn settings() {
+    let (mut t, _) = Test::new("settings");
+    let old = t.app.folder.clone();
+    let new = old.join("other");
+    record(&new, "Song", 3);
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    t.send("!press 0 preference-in-folder");
+    let chosen = format!("!select 0 preferences-ask paths=\"{}\"", new.display());
+    let out = t.send(&chosen);
+    assert!(out.contains(".set preference-folder"), "{out}");
+    assert_eq!(t.app.recordings.len(), 1);
+    assert_eq!(t.app.recordings[0].title, "Song");
+    let out = t.send("!press 0 preference-no-folder");
+    assert!(out.contains(".set preference-folder"), "{out}");
+    assert_eq!(t.app.folder, old);
+}

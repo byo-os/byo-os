@@ -25,9 +25,12 @@ pub static MENUS: [(&str, &[Item]); 4] = [
             ("record", "New recording", "Ctrl+N"),
             LINE,
             ("export", "Export…", "Ctrl+Shift+E"),
+            ("share", "Share…", ""),
             ("show", "Show in Files", "Ctrl+Shift+R"),
             LINE,
             ("delete", "Move to trash", "Ctrl+Backspace"),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -202,7 +205,10 @@ fn side(app: &App) -> Vec<Part> {
             .collect();
         options += &format!("\n{i}={}", cut(&name, 60));
     }
-    let chosen = app.inputs.iter().position(|i| i.id == app.input);
+    let chosen = app
+        .inputs
+        .iter()
+        .position(|i| i.id == app.settings.get("input"));
     let chosen = chosen.map_or("default".to_owned(), |i| i.to_string());
     let select = |id: &'static str, options: &str, value: &str| {
         let mut props = vec![
@@ -217,7 +223,7 @@ fn side(app: &App) -> Vec<Part> {
     vec![
         record,
         select("input", &options, &chosen),
-        select("quality", qualities, &app.quality),
+        select("quality", qualities, app.settings.get("quality")),
     ]
 }
 
@@ -612,6 +618,7 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 fn menus(app: &App) -> Vec<Part> {
     let has_one = app.current().is_some() && app.live.is_none();
     let is_possible = |name: &str| match name {
+        "settings" => app.live.is_none(),
         "record" | "close" | "toolbar" => true,
         "play" => has_one || app.live.is_some(),
         _ => has_one,

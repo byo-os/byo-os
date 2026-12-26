@@ -2,7 +2,7 @@
 //!
 //! The text daemon has the field: the caret, the selection, undoing and how styles look. This is about what
 //! is around it: files (`doc.rs`), how they are written (`text.rs`, `rtf.rs`), and finding something
-//! (`find.rs`). Each document has a window of its own.
+//! (`find.rs`). Each document is a tab of a window (`windows.rs`).
 //!
 //! The text daemon can have what someone typed after it has crashed itself, but not after this app has. So
 //! what isn't saved is also in drafts, which are opened again the next time.
@@ -12,8 +12,10 @@ mod draw;
 mod find;
 mod pages;
 mod rtf;
+mod settings;
 mod styles;
 mod text;
+mod windows;
 
 use std::collections::{BTreeMap, HashMap};
 use std::io;
@@ -25,10 +27,12 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings as Sheet};
 use byo_kit::uri;
 use doc::{Document, Kind, Problem, Stamp};
 use styles::{BLOCKS, Block, Content, STYLES};
 use text::{Counts, Encoding, Format};
+use windows::{Closing, Window};
 
 const APP: &str = "org.byo.Editor";
 
@@ -57,22 +61,26 @@ const LIST: &str = "text/uri-list";
 /// The menu bar: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
-const MENUS: [(&str, &[Item]); 4] = [
+const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
             ("new", "New text", "Ctrl+N"),
             ("rich", "New rich text", "Ctrl+Shift+N"),
+            ("tab", "New tab", "Ctrl+T"),
             ("open", "Open…", "Ctrl+O"),
             ("recent", "Open recent", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
+            ("close-window", "Close window", "Ctrl+Shift+W"),
             ("save", "Save", "Ctrl+S"),
             ("save-as", "Save as…", "Ctrl+Shift+S"),
             ("duplicate", "Duplicate", "Ctrl+Shift+D"),
             ("revert", "Load what is in the file…", "Ctrl+Alt+R"),
             LINE,
             ("share", "Share…", ""),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
         ],
     ),
     (
@@ -122,17 +130,21 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("full", "Full screen", "F11"),
         ],
     ),
+    // The tabs themselves are there anyway.
+    ("Window", &[("in-tabs", "Open files in tabs", "")]),
 ];
 
-/// How plain text looks
+/// How plain text looks, and where files are opened
 #[derive(Debug, Clone, Copy, PartialEq)]
 struct Settings {
     wraps: bool,
     is_mono: bool,
     size: i64,
+    /// In a tab of the window that was used last, and not in one of their own
+    in_tabs: bool,
 }
 
-/// What a window wants to know from someone
+/// What a tab wants to know from someone
 #[derive(Debug, Clone, PartialEq)]
 enum Ask {
     /// It is about to be closed.
@@ -190,8 +202,11 @@ struct Look {
     link: String,
 }
 
-struct Window {
+/// A text, with all that is about it
+struct Tab {
     document: Document,
+    /// The window that it is in
+    window: u64,
     /// Counts the fields that it had. Another text gets another one, which can't undo what was before.
     round: u64,
     seat: String,
@@ -209,6 +224,8 @@ struct Window {
     typed: String,
     then: Then,
     is_saving: bool,
+    /// Someone has said that what isn't saved can go.
+    is_lost: bool,
     /// Where to save it, if someone has chosen another place
     target: Option<PathBuf>,
     /// What someone has agreed to
@@ -218,7 +235,6 @@ struct Window {
     has_draft: bool,
     /// The draft has all that there is.
     is_drafted: bool,
-    is_full: bool,
     /// The lines that the list wants
     range: (usize, usize),
     shown: Shown,
@@ -227,21 +243,21 @@ struct Window {
 /// What was sent
 #[derive(Default)]
 struct Shown {
-    title: Vec<Prop>,
+    label: Vec<Prop>,
     /// The field or list, and what can change about it
     stage: Option<(&'static str, String)>,
     look: Vec<Prop>,
     lines: Parts,
-    menus: Parts,
     top: Parts,
     over: Parts,
     foot: Parts,
 }
 
-impl Window {
+impl Tab {
     fn new(document: Document, draft: PathBuf) -> Self {
-        let mut window = Self {
+        let mut tab = Self {
             document,
+            window: 0,
             round: 0,
             seat: String::new(),
             selection: (0, 0),
@@ -254,22 +270,27 @@ impl Window {
             typed: String::new(),
             then: Then::Nothing,
             is_saving: false,
+            is_lost: false,
             target: None,
             may_lose: false,
             may_replace: false,
             draft,
             has_draft: false,
             is_drafted: false,
-            is_full: false,
             range: (0, 0),
             shown: Shown::default(),
         };
-        window.count();
-        window
+        tab.count();
+        tab
     }
 
     fn count(&mut self) {
         self.counts = text::counts(&self.document.content.text);
+    }
+
+    /// Nothing is lost if it is closed, or nobody minds.
+    fn is_done(&self) -> bool {
+        (!self.document.is_changed() || self.is_lost) && !self.is_saving
     }
 
     /// Whether it is about this file, whichever way that is written
@@ -324,19 +345,24 @@ struct Editor {
     sender: Sender<Input>,
     /// The folder for drafts
     drafts: PathBuf,
+    tabs: BTreeMap<u64, Tab>,
     windows: BTreeMap<u64, Window>,
-    /// Counts windows, work and requests.
+    /// Counts tabs, windows, work and requests.
     next: u64,
-    /// The window that was used last
+    /// The tab that was used last
     front: u64,
     /// How many documents had no name yet
-    unnamed: u64,
+    count: u64,
     settings: Settings,
+    /// Where they are from, and changed
+    sheet: Sheet,
+    /// The window that has the sheet
+    sheet_in: Option<u64>,
     recent: Vec<String>,
     works: BTreeMap<u64, Work>,
     /// The `drag` that each `?paste` is for
     pasting: HashMap<u64, String>,
-    is_quitting: bool,
+    closing: Closing,
 }
 
 fn with_seat(mut props: Vec<Prop>, seat: &str) -> Vec<Prop> {
@@ -350,39 +376,35 @@ impl Editor {
             wraps: true,
             is_mono: true,
             size: SIZE,
+            in_tabs: false,
         };
         out.batch(|em| {
             em.upsert("app", "main", &[val("app-id", APP)])?;
-            let size = SIZE.to_string();
-            let all = [
-                ("wrap", "true"),
-                ("monospace", "true"),
-                ("font-size", &*size),
-                ("recent", ""),
+            let props = [
+                val("domain", DOMAIN),
+                val("key", "recent"),
+                val("default", ""),
             ];
-            for (key, default) in all {
-                let props = [
-                    val("domain", DOMAIN),
-                    val("key", key),
-                    val("default", default),
-                ];
-                em.upsert("setting", &format!("set-{key}"), &props)?;
-            }
-            Ok(())
+            em.upsert("setting", "set-recent", &props)
         });
+        let sheet = Sheet::new(DOMAIN, APP, &settings::CARDS);
+        sheet.start(&out);
         Self {
             out,
             sender,
             drafts,
+            tabs: BTreeMap::new(),
             windows: BTreeMap::new(),
             next: 0,
             front: 0,
-            unnamed: 0,
+            count: 0,
             settings,
+            sheet,
+            sheet_in: None,
             recent: Vec::new(),
             works: BTreeMap::new(),
             pasting: HashMap::new(),
-            is_quitting: false,
+            closing: Closing::Nothing,
         }
     }
 
@@ -398,16 +420,21 @@ impl Editor {
     }
 
     fn draw(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
         let mut page = Page::new(());
-        draw::window(n, window, self.settings, &self.recent, &mut page);
+        draw::tab(n, tab, self.settings, &mut page);
+        // The title and the menus are about the one that is shown.
+        let window = self.windows.get_mut(&tab.window);
+        if let Some(window) = window.filter(|w| w.active == n) {
+            draw::window(n, window, tab, self.settings, &self.recent, &mut page);
+        }
         page.send(&self.out);
     }
 
     fn draw_all(&mut self) {
-        let all: Vec<u64> = self.windows.keys().copied().collect();
+        let all: Vec<u64> = self.tabs.keys().copied().collect();
         all.into_iter().for_each(|n| self.draw(n));
     }
 
@@ -425,73 +452,69 @@ impl Editor {
         std::thread::spawn(move || drop(sender.send(Input::Done(id, Box::new(f())))));
     }
 
-    // -- windows ----------------------------------------------------------------------------------
+    // -- documents --------------------------------------------------------------------------------
 
     /// What was left over from the last time
     fn restore(&mut self) {
         for (path, document) in doc::read_drafts(&self.drafts.clone()) {
-            let n = self.show(document);
-            if let Some(window) = self.windows.get_mut(&n) {
-                window.draft = path;
-                window.has_draft = true;
-                window.is_drafted = true;
+            let n = self.show(document, None, "");
+            if let Some(tab) = self.tabs.get_mut(&n) {
+                tab.draft = path;
+                tab.has_draft = true;
+                tab.is_drafted = true;
             }
         }
     }
 
-    fn create(&mut self, is_rich: bool) -> u64 {
-        self.unnamed += 1;
-        let name = match self.unnamed {
+    fn unnamed(&mut self, is_rich: bool) -> Document {
+        self.count += 1;
+        let name = match self.count {
             1 => "Untitled".to_owned(),
             count => format!("Untitled {count}"),
         };
-        self.show(Document::new(name, is_rich))
+        Document::new(name, is_rich)
     }
 
-    fn show(&mut self, document: Document) -> u64 {
-        let n = self.number();
-        let draft = format!("{}-{n}.draft", std::process::id());
-        let window = Window::new(document, self.drafts.join(draft));
-        self.windows.insert(n, window);
-        self.front = n;
-        self.page(|page| draw::frame(n, page));
-        self.draw(n);
-        n
+    /// Something new, in a window of its own
+    fn create(&mut self, is_rich: bool) -> u64 {
+        let document = self.unnamed(is_rich);
+        self.show(document, None, "")
     }
 
-    /// Another text in the same window
+    /// The window that files are opened in, if they don't get their own ones
+    fn place(&self) -> Option<u64> {
+        let front = self.tabs.get(&self.front).filter(|_| self.settings.in_tabs);
+        front.map(|tab| tab.window)
+    }
+
+    /// Another text in the same tab
     fn replace(&mut self, n: u64, document: Document) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.document = document;
-        window.round += 1;
-        window.selection = (0, 0);
-        window.place = (1, 1);
-        window.range = (0, 0);
-        window.look = Look::default();
-        window.is_drafted = false;
-        window.find.marked.clear();
-        window.count();
-        window.search();
+        tab.document = document;
+        tab.round += 1;
+        tab.selection = (0, 0);
+        tab.place = (1, 1);
+        tab.range = (0, 0);
+        tab.look = Look::default();
+        tab.is_drafted = false;
+        tab.find.marked.clear();
+        tab.count();
+        tab.search();
         self.draw(n);
         self.mark(n);
         self.focus(n);
         self.write_draft(n);
     }
 
-    fn focus(&self, n: u64) {
-        if let Some(window) = self.windows.get(&n).filter(|w| w.ask.is_none()) {
-            let (_, id) = window.stage(n);
-            self.page(|page| page.focus(&id, &window.seat));
-        }
-    }
-
     fn open(&mut self, paths: Vec<PathBuf>) {
         for path in paths {
-            let there = self.windows.iter().find(|(_, w)| w.is_of(&path));
-            if let Some((n, _)) = there {
-                let id = format!("w{n}");
+            let there = self.tabs.iter().find(|(_, t)| t.is_of(&path));
+            if let Some((n, id)) = there.map(|(n, t)| (*n, format!("w{}", t.window))) {
+                if !self.is_shown(n) {
+                    self.choose(n);
+                }
                 self.page(|page| page.message("activate", &id, &[]));
                 continue;
             }
@@ -503,15 +526,20 @@ impl Editor {
         }
     }
 
-    /// Show it in a window.
+    /// Show it in a tab.
     fn put(&mut self, document: Document) {
-        // An empty window that nobody has used isn't of any use then.
-        let is_free = |w: &Window| w.document.is_untouched() && w.ask.is_none() && !w.is_saving;
-        let free = self.windows.iter().find(|(_, w)| is_free(w));
-        match free.map(|(n, _)| *n) {
-            Some(n) => self.replace(n, document),
+        // An empty one that nobody has used isn't of any use then, best of all the one in front.
+        let is_free = |t: &Tab| t.document.is_untouched() && t.ask.is_none() && !t.is_saving;
+        let free = self.tabs.iter().filter(|(_, t)| is_free(t));
+        match free.map(|(n, _)| *n).max_by_key(|n| *n == self.front) {
+            Some(n) => {
+                self.replace(n, document);
+                if !self.is_shown(n) {
+                    self.choose(n);
+                }
+            }
             None => {
-                self.show(document);
+                self.show(document, self.place(), "");
             }
         }
     }
@@ -538,11 +566,11 @@ impl Editor {
 
     /// A file that has all of it is shared as it is, and otherwise only the text.
     fn share(&self, n: u64, seat: &str) {
-        let Some(window) = self.windows.get(&n) else {
+        let Some(tab) = self.tabs.get(&n) else {
             return;
         };
-        let document = &window.document;
-        let mut props = vec![val("parent", format!("w{n}"))];
+        let document = &tab.document;
+        let mut props = vec![val("parent", format!("w{}", tab.window))];
         match &document.path {
             Some(path) if !document.is_changed() && !document.is_gone => {
                 props.push(val("paths", path.to_string_lossy()));
@@ -559,7 +587,7 @@ impl Editor {
     fn opened(&mut self, path: PathBuf, result: Result<Document, String>) {
         match result {
             Ok(document) => {
-                if self.windows.values().any(|w| w.is_of(&path)) {
+                if self.tabs.values().any(|t| t.is_of(&path)) {
                     return;
                 }
                 self.remember(&path);
@@ -567,7 +595,7 @@ impl Editor {
             }
             Err(why) => {
                 let title = format!("“{}” can’t be opened", doc::name_of(&path));
-                let n = match self.windows.contains_key(&self.front) {
+                let n = match self.tabs.contains_key(&self.front) {
                     true => self.front,
                     false => self.create(false),
                 };
@@ -576,82 +604,34 @@ impl Editor {
         }
     }
 
-    /// Without asking
-    fn drop_window(&mut self, n: u64) {
-        let Some(mut window) = self.windows.remove(&n) else {
-            return;
-        };
-        remove_draft(&mut window);
-        let (menu, frame) = (format!("menu{n}"), format!("w{n}"));
-        let sheet = window.ask.map(|_| format!("ask{n}-{}", window.asked));
-        self.page(|page| {
-            page.remove("menu", &menu);
-            if let Some(sheet) = &sheet {
-                page.remove("app-window", sheet);
-            }
-            page.remove("app-window", &frame);
-        });
-        if self.front == n {
-            self.front = self.windows.keys().next_back().copied().unwrap_or(0);
-        }
-        if self.is_quitting {
-            self.quit();
-        }
-    }
-
-    fn close(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
-            return;
-        };
-        if window.document.is_changed() || window.is_saving {
-            window.then = Then::Close;
-            // It closes by itself once it is saved.
-            if !window.is_saving {
-                self.ask(n, Ask::Unsaved);
-            }
-            return;
-        }
-        self.drop_window(n);
-    }
-
-    /// Close one window after the other. Those with something to save ask first.
-    fn quit(&mut self) {
-        self.is_quitting = true;
-        let is_done = |w: &Window| !w.document.is_changed() && !w.is_saving;
-        let done = self.windows.iter().find(|(_, w)| is_done(w));
-        if let Some(n) = done.map(|(n, _)| *n) {
-            return self.drop_window(n);
-        }
-        if let Some(n) = self.windows.keys().next().copied() {
-            self.page(|page| page.message("activate", &format!("w{n}"), &[]));
-            self.close(n);
-        }
-    }
-
     // -- asking -----------------------------------------------------------------------------------
 
     fn ask(&mut self, n: u64, ask: Ask) {
         self.end_ask(n);
-        let Some(window) = self.windows.get_mut(&n) else {
+        // One should see what it is about.
+        if !self.is_shown(n) {
+            self.choose(n);
+        }
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.typed = match ask {
-            Ask::Link => window.look.link.clone(),
-            Ask::Line => window.place.0.to_string(),
+        tab.typed = match ask {
+            Ask::Link => tab.look.link.clone(),
+            Ask::Line => tab.place.0.to_string(),
             _ => String::new(),
         };
-        window.asked += 1;
+        tab.asked += 1;
         let mut page = Page::new(());
-        draw::ask(n, window, &ask, &mut page);
-        window.ask = Some(ask);
+        draw::ask(n, tab, &ask, &mut page);
+        tab.ask = Some(ask);
         page.send(&self.out);
     }
 
     /// Returns what was asked.
     fn end_ask(&mut self, n: u64) -> Option<Ask> {
-        let window = self.windows.get_mut(&n)?;
-        let ask = window.ask.take()?;
-        let id = format!("ask{n}-{}", window.asked);
+        let tab = self.tabs.get_mut(&n)?;
+        let ask = tab.ask.take()?;
+        let id = format!("ask{n}-{}", tab.asked);
         self.page(|page| page.remove("app-window", &id));
         Some(ask)
     }
@@ -660,28 +640,31 @@ impl Editor {
         let Some(ask) = self.end_ask(n) else {
             return;
         };
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let typed = std::mem::take(&mut window.typed);
+        let typed = std::mem::take(&mut tab.typed);
         self.focus(n);
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
         match (ask, answer) {
             (Ask::Unsaved, "save") => self.save(n),
-            (Ask::Unsaved, "discard") => self.drop_window(n),
+            (Ask::Unsaved, "discard") => {
+                tab.is_lost = true;
+                self.close(n);
+            }
             (Ask::Loses, "yes") => {
-                window.may_lose = true;
+                tab.may_lose = true;
                 self.save(n);
             }
             (Ask::Loses, "other") => self.save_as(n),
             (Ask::Conflict, "yes") => {
-                window.may_replace = true;
+                tab.may_replace = true;
                 self.save(n);
             }
             (Ask::Encoding(_), "yes") => {
-                window.document.kind = match &window.document.kind {
+                tab.document.kind = match &tab.document.kind {
                     Kind::Plain(format) => Kind::Plain(Format {
                         encoding: Encoding::Utf8,
                         has_mark: false,
@@ -697,9 +680,9 @@ impl Editor {
             }
             (Ask::Changed(stamp), _) => {
                 // It isn't what is in the file any more, but the next change of that is another one.
-                window.document.stamp = Some(stamp);
-                window.document.saved = None;
-                window.is_drafted = false;
+                tab.document.stamp = Some(stamp);
+                tab.document.saved = None;
+                tab.is_drafted = false;
                 self.draw(n);
             }
             (Ask::Plain, "yes") => self.convert(n),
@@ -712,7 +695,7 @@ impl Editor {
             }
             (Ask::Line, "yes") => {
                 if let Ok(line) = typed.trim().parse::<usize>() {
-                    let text = &window.document.content.text;
+                    let text = &tab.document.content.text;
                     let (from, to) = text::line(text, line);
                     self.select(n, from, to, seat);
                 }
@@ -723,42 +706,43 @@ impl Editor {
 
     /// Nobody wants to close or save anything any more.
     fn stay(&mut self, n: u64) {
-        self.is_quitting = false;
-        if let Some(window) = self.windows.get_mut(&n) {
-            window.then = Then::Nothing;
-            window.target = None;
-            window.may_lose = false;
-            window.may_replace = false;
+        self.closing = Closing::Nothing;
+        self.tabs.values_mut().for_each(|t| t.is_lost = false);
+        if let Some(tab) = self.tabs.get_mut(&n) {
+            tab.then = Then::Nothing;
+            tab.target = None;
+            tab.may_lose = false;
+            tab.may_replace = false;
         }
     }
 
     // -- files ------------------------------------------------------------------------------------
 
     fn save(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let document = &window.document;
-        if window.is_saving || document.is_large() {
+        let document = &tab.document;
+        if tab.is_saving || document.is_large() {
             return;
         }
-        let Some(path) = window.target.clone().or(document.path.clone()) else {
+        let Some(path) = tab.target.clone().or(document.path.clone()) else {
             return self.save_as(n);
         };
-        let is_other = window.target.is_some();
+        let is_other = tab.target.is_some();
         if !is_other && !document.is_changed() {
             return self.saved(n);
         }
-        if !is_other && !document.loses.is_empty() && !window.may_lose {
+        if !is_other && !document.loses.is_empty() && !tab.may_lose {
             return self.ask(n, Ask::Loses);
         }
         let bytes = match document.bytes() {
             Ok(bytes) => bytes,
             Err(c) => return self.ask(n, Ask::Encoding(c)),
         };
-        let expected = document.stamp.filter(|_| !is_other && !window.may_replace);
+        let expected = document.stamp.filter(|_| !is_other && !tab.may_replace);
         let content = document.content.clone();
-        window.is_saving = true;
+        tab.is_saving = true;
         let title = format!("Saving “{}”", doc::name_of(&path));
         self.work(title, move || {
             let result = doc::save(&path, &bytes, expected);
@@ -767,16 +751,16 @@ impl Editor {
     }
 
     fn written(&mut self, n: u64, path: PathBuf, content: Content, result: Result<Stamp, Problem>) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.is_saving = false;
-        window.may_replace = false;
+        tab.is_saving = false;
+        tab.may_replace = false;
         match result {
             Ok(stamp) => {
-                window.may_lose = false;
-                window.target = None;
-                let document = &mut window.document;
+                tab.may_lose = false;
+                tab.target = None;
+                let document = &mut tab.document;
                 document.name = doc::name_of(&path);
                 document.folder = path.parent().map(Path::to_owned);
                 document.path = Some(path.clone());
@@ -800,20 +784,20 @@ impl Editor {
 
     /// Go on with what should happen then.
     fn saved(&mut self, n: u64) {
-        let window = self.windows.get_mut(&n);
-        if window.is_some_and(|w| std::mem::take(&mut w.then) == Then::Close) {
+        let tab = self.tabs.get_mut(&n);
+        if tab.is_some_and(|w| std::mem::take(&mut w.then) == Then::Close) {
             // Someone may have typed since.
             self.close(n);
         }
     }
 
     fn save_as(&mut self, n: u64) {
-        let Some(window) = self.windows.get(&n).filter(|w| !w.document.is_large()) else {
+        let Some(tab) = self.tabs.get(&n).filter(|w| !w.document.is_large()) else {
             return;
         };
-        let document = &window.document;
+        let document = &tab.document;
         let mut props = vec![
-            val("parent", format!("w{n}")),
+            val("parent", format!("w{}", tab.window)),
             val("mode", "save"),
             val("title", "Save as"),
             val("accept", "Save"),
@@ -825,7 +809,7 @@ impl Editor {
     }
 
     fn reload(&mut self, n: u64) {
-        let path = self.windows.get(&n).and_then(|w| w.document.path.clone());
+        let path = self.tabs.get(&n).and_then(|t| t.document.path.clone());
         let Some(path) = path else {
             return;
         };
@@ -835,12 +819,16 @@ impl Editor {
 
     /// Whether others have changed a file
     fn check(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        // Others are looked at when someone gets to them, as nobody knows what it is about before.
+        if !self.is_shown(n) {
+            return;
+        }
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let document = &mut window.document;
+        let document = &mut tab.document;
         // Large ones are often written to all the time, and nothing can be lost.
-        if window.is_saving || window.ask.is_some() || document.is_large() {
+        if tab.is_saving || tab.ask.is_some() || document.is_large() {
             return;
         }
         let (Some(path), Some(known)) = (&document.path, document.stamp) else {
@@ -853,7 +841,7 @@ impl Editor {
         document.is_gone = stamp.is_none();
         let is_new = stamp.filter(|s| *s != known);
         if document.is_gone != was_gone {
-            window.is_drafted = false;
+            tab.is_drafted = false;
             self.draw(n);
         }
         if let Some(stamp) = is_new {
@@ -863,31 +851,31 @@ impl Editor {
 
     /// Bring the draft up to date, or remove it if there is nothing to lose.
     fn write_draft(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        if !window.document.is_changed() {
-            return remove_draft(window);
+        if !tab.document.is_changed() {
+            return remove_draft(tab);
         }
-        if window.is_drafted {
+        if tab.is_drafted {
             return;
         }
         // It is tried again after the next change.
-        window.is_drafted = true;
-        match doc::write_draft(&window.draft, &window.document) {
-            Ok(()) => window.has_draft = true,
+        tab.is_drafted = true;
+        match doc::write_draft(&tab.draft, &tab.document) {
+            Ok(()) => tab.has_draft = true,
             Err(e) => tracing::error!("can't write a draft: {e}"),
         }
     }
 
     fn write_drafts(&mut self) {
-        let all: Vec<u64> = self.windows.keys().copied().collect();
+        let all: Vec<u64> = self.tabs.keys().copied().collect();
         all.into_iter().for_each(|n| self.write_draft(n));
     }
 
     fn tick(&mut self, now: Instant) {
         self.write_drafts();
-        let all: Vec<u64> = self.windows.keys().copied().collect();
+        let all: Vec<u64> = self.tabs.keys().copied().collect();
         all.into_iter().for_each(|n| self.check(n));
         let mut page = Page::new(());
         for (id, work) in &mut self.works {
@@ -909,45 +897,45 @@ impl Editor {
         self.recent.retain(|r| *r != path);
         self.recent.insert(0, path);
         self.recent.truncate(RECENT);
-        self.set("recent", &self.recent.join("\n"), "list");
+        self.set_recent();
         self.draw_all();
     }
 
-    fn set(&self, key: &str, value: &str, kind: &str) {
-        let props = [val("value", value), val("type", kind)];
-        self.page(|page| page.message("set", &format!("set-{key}"), &props));
+    fn set_recent(&self) {
+        let props = [val("value", self.recent.join("\n")), val("type", "list")];
+        self.page(|page| page.message("set", "set-recent", &props));
     }
 
     // -- the text ---------------------------------------------------------------------------------
 
     /// Tell the field to do something.
     fn tell(&self, n: u64, verb: &str, props: Vec<Prop>, seat: &str) {
-        if let Some(window) = self.windows.get(&n).filter(|w| !w.document.is_large()) {
+        if let Some(tab) = self.tabs.get(&n).filter(|w| !w.document.is_large()) {
             let seat = match seat.is_empty() {
-                true => &*window.seat,
+                true => &*tab.seat,
                 false => seat,
             };
-            let (_, id) = window.stage(n);
+            let (_, id) = tab.stage(n);
             self.page(|page| page.message(verb, &id, &with_seat(props, seat)));
         }
     }
 
     fn format(&self, n: u64, what: Prop, seat: &str) {
-        if self.windows.get(&n).is_some_and(|w| w.document.is_rich()) {
+        if self.tabs.get(&n).is_some_and(|t| t.document.is_rich()) {
             self.tell(n, "format", vec![what], seat);
         }
     }
 
     fn select(&mut self, n: u64, from: usize, to: usize, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.selection = (from, to);
-        if window.document.is_large() {
-            let (line, _) = text::place(&window.document.content.text, from);
-            window.place = (line, 1);
+        tab.selection = (from, to);
+        if tab.document.is_large() {
+            let (line, _) = text::place(&tab.document.content.text, from);
+            tab.place = (line, 1);
             let line = [val("selected", (line - 1).to_string())];
-            let (_, id) = window.stage(n);
+            let (_, id) = tab.stage(n);
             return self.page(|page| page.message("select", &id, &line));
         }
         let place = [val("from", from.to_string()), val("to", to.to_string())];
@@ -955,8 +943,8 @@ impl Editor {
     }
 
     fn convert(&mut self, n: u64) {
-        if let Some(window) = self.windows.get(&n) {
-            let mut document = window.document.clone();
+        if let Some(tab) = self.tabs.get(&n) {
+            let mut document = tab.document.clone();
             document.convert();
             self.replace(n, document);
         }
@@ -965,18 +953,18 @@ impl Editor {
     // -- finding ----------------------------------------------------------------------------------
 
     fn open_find(&mut self, n: u64, is_replacing: bool, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let is_large = window.document.is_large();
-        let (from, to) = window.selection;
-        let text = &window.document.content.text;
+        let is_large = tab.document.is_large();
+        let (from, to) = tab.selection;
+        let text = &tab.document.content.text;
         // What is selected is often what someone wants to find.
         let selected = match to - from {
             1..=200 if !is_large => text::slice(text, from, to),
             _ => "",
         };
-        let find = &mut window.find;
+        let find = &mut tab.find;
         let was_open = find.is_open;
         if !was_open {
             if !selected.is_empty() && !selected.contains('\n') {
@@ -987,7 +975,7 @@ impl Editor {
         }
         find.is_open = true;
         find.is_replacing = is_replacing && !is_large;
-        window.search();
+        tab.search();
         self.draw(n);
         self.mark(n);
         self.page(|page| {
@@ -998,9 +986,9 @@ impl Editor {
     }
 
     fn close_find(&mut self, n: u64) {
-        if let Some(window) = self.windows.get_mut(&n) {
-            window.find.is_open = false;
-            window.find.goes_on = false;
+        if let Some(tab) = self.tabs.get_mut(&n) {
+            tab.find.is_open = false;
+            tab.find.goes_on = false;
             self.draw(n);
             self.mark(n);
             self.focus(n);
@@ -1009,11 +997,11 @@ impl Editor {
 
     /// Show where it was found. What is marked is only sent if it is something else.
     fn mark(&mut self, n: u64) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let find = &mut window.find;
-        let marked = match find.is_open && !window.document.is_large() {
+        let find = &mut tab.find;
+        let marked = match find.is_open && !tab.document.is_large() {
             true => find::ranges(&find.all, find.at.unwrap_or(0), MARKED),
             false => String::new(),
         };
@@ -1025,12 +1013,12 @@ impl Editor {
 
     /// The text or what is looked for has changed.
     fn find(&mut self, n: u64, goes_there: bool, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.search();
+        tab.search();
         if goes_there {
-            let at = find::next(&window.find.all, window.find.from);
+            let at = find::next(&tab.find.all, tab.find.from);
             self.go_to(n, at, seat);
         }
         self.draw(n);
@@ -1038,66 +1026,66 @@ impl Editor {
     }
 
     fn go_to(&mut self, n: u64, at: Option<usize>, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        window.find.at = at;
-        if let Some((from, to)) = at.and_then(|at| window.find.all.get(at).copied()) {
+        tab.find.at = at;
+        if let Some((from, to)) = at.and_then(|at| tab.find.all.get(at).copied()) {
             self.select(n, from, to, seat);
         }
     }
 
     fn step(&mut self, n: u64, is_forward: bool, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        if window.find.text.is_empty() {
+        if tab.find.text.is_empty() {
             return self.open_find(n, false, seat);
         }
-        if !window.find.is_open {
-            window.search();
+        if !tab.find.is_open {
+            tab.search();
         }
-        let (from, to) = window.selection;
+        let (from, to) = tab.selection;
         let at = match is_forward {
             // Not the same again
-            true if window.found().is_some() => find::next(&window.find.all, to),
-            true => find::next(&window.find.all, from),
-            false => find::previous(&window.find.all, from),
+            true if tab.found().is_some() => find::next(&tab.find.all, to),
+            true => find::next(&tab.find.all, from),
+            false => find::previous(&tab.find.all, from),
         };
         self.go_to(n, at, seat);
-        if let Some(window) = self.windows.get_mut(&n) {
-            window.find.from = window.selection.0;
+        if let Some(tab) = self.tabs.get_mut(&n) {
+            tab.find.from = tab.selection.0;
         }
         self.draw(n);
         self.mark(n);
     }
 
     fn replace_one(&mut self, n: u64, seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
-        let (from, to) = window.selection;
-        let is_same = text::slice(&window.document.content.text, from, to) == window.find.with;
-        if window.found().is_none() || is_same {
+        let (from, to) = tab.selection;
+        let is_same = text::slice(&tab.document.content.text, from, to) == tab.find.with;
+        if tab.found().is_none() || is_same {
             return self.step(n, true, seat);
         }
-        window.find.from = from + window.find.with.chars().count();
-        window.find.goes_on = true;
+        tab.find.from = from + tab.find.with.chars().count();
+        tab.find.goes_on = true;
         let props = vec![
             val("ranges", format!("{from}-{to}")),
-            val("text", &*window.find.with),
+            val("text", &*tab.find.with),
         ];
         self.tell(n, "replace", props, seat);
     }
 
     fn replace_all(&mut self, n: u64, seat: &str) {
-        let Some(window) = self.windows.get(&n).filter(|w| !w.find.all.is_empty()) else {
+        let Some(tab) = self.tabs.get(&n).filter(|w| !w.find.all.is_empty()) else {
             return;
         };
-        let all = &window.find.all;
+        let all = &tab.find.all;
         let props = vec![
             val("ranges", find::ranges(all, 0, all.len())),
-            val("text", &*window.find.with),
+            val("text", &*tab.find.with),
         ];
         self.tell(n, "replace", props, seat);
     }
@@ -1106,11 +1094,11 @@ impl Editor {
 
     /// Something from the menu, the toolbar or a key. Returns whether there is such a thing.
     fn act(&mut self, n: u64, name: &str, seat: &str) -> bool {
-        let Some(window) = self.windows.get(&n) else {
+        let Some(tab) = self.tabs.get(&n) else {
             return false;
         };
-        let is_rich = window.document.is_rich();
-        let is_large = window.document.is_large();
+        let is_rich = tab.document.is_rich();
+        let is_large = tab.document.is_large();
         if STYLES.contains(&name) {
             self.format(n, val("style", name), seat);
             return is_rich;
@@ -1133,37 +1121,48 @@ impl Editor {
             "rich" => {
                 self.create(true);
             }
+            "tab" => {
+                let window = tab.window;
+                let document = self.unnamed(false);
+                self.show(document, Some(window), seat);
+            }
+            "in-tabs" => {
+                let in_tabs = !self.settings.in_tabs;
+                self.set("open-in-tabs", &in_tabs.to_string());
+            }
+            "settings" => self.show_settings(Some(tab.window), seat),
             "open" => {
                 let mut props = vec![
-                    val("parent", format!("w{n}")),
+                    val("parent", format!("w{}", tab.window)),
                     val("mode", "open"),
                     flag("multiple"),
                     val("filters", FILTERS),
                 ];
-                let folder = window.document.folder.as_ref();
+                let folder = tab.document.folder.as_ref();
                 props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
                 self.page(|page| page.put("file-dialog", &format!("from{n}"), &props));
             }
             "forget" => {
                 self.recent.clear();
-                self.set("recent", "", "list");
+                self.set_recent();
                 self.draw_all();
             }
             "close" => self.close(n),
+            "close-window" => self.close_all(Closing::Window(tab.window)),
             "save" => self.save(n),
             "save-as" => self.save_as(n),
             "share" => self.share(n, seat),
             "duplicate" if !is_large => {
-                let mut document = window.document.clone();
+                let mut document = tab.document.clone();
                 document.name = copy_name(&document.name);
                 document.path = None;
                 document.stamp = None;
                 document.saved = None;
                 document.is_gone = false;
-                self.show(document);
+                self.show(document, self.place(), seat);
             }
-            "revert" if window.document.path.is_some() => {
-                match window.document.is_changed() {
+            "revert" if tab.document.path.is_some() => {
+                match tab.document.is_changed() {
                     true => self.ask(n, Ask::Revert),
                     false => self.reload(n),
                 };
@@ -1178,19 +1177,17 @@ impl Editor {
             "replace-all" => self.replace_all(n, seat),
             "line" => self.ask(n, Ask::Line),
             "link" if is_rich => self.ask(n, Ask::Link),
-            "convert" if !is_large => match window.document.content.has_styles() {
+            "convert" if !is_large => match tab.document.content.has_styles() {
                 true => self.ask(n, Ask::Plain),
                 false => self.convert(n),
             },
             "wrap" => {
-                self.settings.wraps = !self.settings.wraps;
-                self.set("wrap", &self.settings.wraps.to_string(), "bool");
-                self.draw_all();
+                let wraps = !self.settings.wraps;
+                self.set("wrap", &wraps.to_string());
             }
             "mono" => {
-                self.settings.is_mono = !self.settings.is_mono;
-                self.set("monospace", &self.settings.is_mono.to_string(), "bool");
-                self.draw_all();
+                let is_mono = !self.settings.is_mono;
+                self.set("monospace", &is_mono.to_string());
             }
             "larger" => self.resize(self.settings.size + 1),
             "smaller" => self.resize(self.settings.size - 1),
@@ -1200,11 +1197,13 @@ impl Editor {
                 self.page(|page| page.message("customize", &format!("bar{n}"), &seat));
             }
             "full" => {
-                let message = match window.is_full {
+                let id = format!("w{}", tab.window);
+                let is_full = self.windows.get(&tab.window).is_some_and(|w| w.is_full);
+                let message = match is_full {
                     true => "unfullscreen",
                     false => "fullscreen",
                 };
-                self.page(|page| page.message(message, &format!("w{n}"), &[]));
+                self.page(|page| page.message(message, &id, &[]));
             }
             _ => return false,
         }
@@ -1212,9 +1211,39 @@ impl Editor {
     }
 
     fn resize(&mut self, size: i64) {
-        self.settings.size = size.clamp(*SIZES.start(), *SIZES.end());
-        self.set("font-size", &self.settings.size.to_string(), "number");
+        let size = size.clamp(*SIZES.start(), *SIZES.end());
+        self.set("font-size", &size.to_string());
+    }
+
+    fn set(&mut self, key: &'static str, value: &str) {
+        self.sheet.set(key, value, &self.out);
+        self.follow_settings();
+    }
+
+    fn follow_settings(&mut self) {
+        let size = self.sheet.number("font-size").round() as i64;
+        self.settings = Settings {
+            wraps: self.sheet.is("wrap"),
+            is_mono: self.sheet.is("monospace"),
+            size: size.clamp(*SIZES.start(), *SIZES.end()),
+            in_tabs: self.sheet.is("open-in-tabs"),
+        };
         self.draw_all();
+    }
+
+    /// Without a window, it is one itself.
+    fn show_settings(&mut self, w: Option<u64>, seat: &str) {
+        if self.sheet_in != w {
+            self.sheet.close(&self.out);
+        }
+        self.sheet_in = w;
+        let parent = w.map_or(String::new(), |w| format!("w{w}"));
+        self.sheet.show(&parent, seat, &self.out);
+    }
+
+    /// Whether the sheet covers this window
+    fn is_covered(&self, w: u64) -> bool {
+        self.sheet.is_open() && self.sheet_in == Some(w)
     }
 
     /// Returns whether to go on.
@@ -1243,7 +1272,7 @@ impl Editor {
                 }
             }
         }
-        !(self.windows.is_empty() && self.works.is_empty())
+        !(self.tabs.is_empty() && self.works.is_empty() && !self.sheet.is_open())
     }
 
     fn command(&mut self, command: Command) {
@@ -1270,7 +1299,7 @@ impl Editor {
         }
     }
 
-    /// The files that were dropped on a window
+    /// The files that were dropped on a text
     fn dropped(&mut self, seq: u64, props: &[Prop]) {
         let Some(drag) = self.pasting.remove(&seq) else {
             return;
@@ -1289,23 +1318,6 @@ impl Editor {
         self.open(paths);
     }
 
-    fn setting(&mut self, key: &str, value: &str) {
-        match key {
-            "wrap" => self.settings.wraps = value == "true",
-            "monospace" => self.settings.is_mono = value == "true",
-            "font-size" => {
-                let size = value.parse::<f64>().map_or(SIZE, |s| s.round() as i64);
-                self.settings.size = size.clamp(*SIZES.start(), *SIZES.end());
-            }
-            "recent" => {
-                let paths = value.lines().filter(|l| l.starts_with('/'));
-                self.recent = paths.take(RECENT).map(str::to_owned).collect();
-            }
-            _ => return,
-        }
-        self.draw_all();
-    }
-
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
@@ -1316,39 +1328,62 @@ impl Editor {
                     self.open(paths.map(PathBuf::from).collect());
                 }
                 "share" => return self.receive(props),
-                "activate" if self.windows.is_empty() => {
+                "activate" if self.tabs.is_empty() => {
                     self.create(false);
+                }
+                "action" if get(props, "name") == Some("settings") => {
+                    let front = self.tabs.get(&self.front).map(|t| t.window);
+                    self.show_settings(front, seat);
                 }
                 "action" => {
                     self.create(get(props, "name") == Some("rich"));
                 }
-                "quit" => self.quit(),
+                "quit" => self.close_all(Closing::Everything),
                 _ => return false,
             }
             return true;
         }
-        if let Some(key) = id.strip_prefix("set-") {
-            if kind == "change" {
-                self.setting(key, get(props, "value").unwrap_or_default());
+        if (id, kind) == ("set-recent", "change") {
+            let paths = get(props, "value").unwrap_or_default().lines();
+            let paths = paths.filter(|l| l.starts_with('/')).take(RECENT);
+            self.recent = paths.map(str::to_owned).collect();
+            self.draw_all();
+            return true;
+        }
+        match self.sheet.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => {
+                if !self.sheet.is_open() {
+                    self.focus(self.front);
+                }
+                return true;
             }
-            return kind == "change";
+            Heard::Changed { .. } => {
+                self.follow_settings();
+                return true;
+            }
         }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, rest) = id.split_at(at);
         let (number_text, rest) = rest.split_once('-').unwrap_or((rest, ""));
         let n = number_text.parse().unwrap_or(0);
-        let Some(window) = self.windows.get_mut(&n) else {
+        match part {
+            "tab" => return self.tab_event(kind, id, props),
+            "w" | "tabs" | "frame" => return self.window_event(part, kind, n, props),
+            _ => {}
+        }
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return false;
         };
         if !seat.is_empty() {
-            seat.clone_into(&mut window.seat);
+            seat.clone_into(&mut tab.seat);
         }
         // What was asked or shown before may still say something.
         let is_current = match part {
-            "text" | "lines" => rest == window.round.to_string(),
+            "text" | "lines" => rest == tab.round.to_string(),
             "ask" | "askbody" | "answer" | "typed" => {
                 let number = rest.split('-').next().unwrap_or_default();
-                window.ask.is_some() && number == window.asked.to_string()
+                tab.ask.is_some() && number == tab.asked.to_string()
             }
             _ => true,
         };
@@ -1361,7 +1396,7 @@ impl Editor {
                 let all = STYLES.iter().enumerate();
                 let all = all.filter(|(_, name)| has(props, name));
                 let paragraph = get(props, "paragraph").unwrap_or_default();
-                window.look = Look {
+                tab.look = Look {
                     styles: all.fold(0, |sum, (i, _)| sum | 1 << i),
                     block: Block::from_name(paragraph).unwrap_or_default(),
                     link: get(props, "link").unwrap_or_default().to_owned(),
@@ -1371,26 +1406,26 @@ impl Editor {
             ("text", "selection") => {
                 let at = |name| number(props, name).unwrap_or(0.0) as usize;
                 let (from, to) = (at("from"), at("to"));
-                window.selection = (from, to.max(from));
-                window.place = text::place(&window.document.content.text, at("caret"));
-                if window.find.is_open {
-                    window.find.at = window.found();
+                tab.selection = (from, to.max(from));
+                tab.place = text::place(&tab.document.content.text, at("caret"));
+                if tab.find.is_open {
+                    tab.find.at = tab.found();
                 }
                 self.draw(n);
                 self.mark(n);
             }
             ("lines", "range") => {
                 let at = |name| number(props, name).unwrap_or(0.0) as usize;
-                window.range = (at("first"), at("last") + 1);
+                tab.range = (at("first"), at("last") + 1);
                 self.draw(n);
             }
             ("lines", "select") => {
                 let line = number(props, "current").unwrap_or(0.0) as usize;
-                window.place = (line + 1, 1);
-                if let Kind::Large(starts) = &window.document.kind {
+                tab.place = (line + 1, 1);
+                if let Kind::Large(starts) = &tab.document.kind {
                     let start = starts.get(line).copied().unwrap_or(0);
-                    let at = window.document.content.text[..start].chars().count();
-                    window.selection = (at, at);
+                    let at = tab.document.content.text[..start].chars().count();
+                    tab.selection = (at, at);
                 }
                 self.draw(n);
             }
@@ -1399,14 +1434,14 @@ impl Editor {
                 if let Some(name) = rest.strip_suffix("-p") {
                     // Otherwise, it would turn that off.
                     let block = if name == "code-block" { "code" } else { name };
-                    let is_same = window.look.block.name() == block;
+                    let is_same = tab.look.block.name() == block;
                     return (is_same && name != "plain") || self.act(n, name, seat);
                 }
                 let name = rest.strip_suffix("-m").unwrap_or(rest);
                 return self.act(n, name, seat);
             }
             ("para", "press") => {
-                let block = window.look.block;
+                let block = tab.look.block;
                 self.page(|page| draw::styles(n, block, seat, page));
             }
             ("styles", "close") => self.page(|page| page.remove("popup", id)),
@@ -1414,15 +1449,15 @@ impl Editor {
             ("over", "keydown") => return self.find_key(n, props, seat),
             ("find", "input") => {
                 let text = get(props, "value").unwrap_or_default();
-                text.clone_into(&mut window.find.text);
+                text.clone_into(&mut tab.find.text);
                 self.find(n, true, seat);
             }
             ("with", "input") => {
                 let text = get(props, "value").unwrap_or_default();
-                text.clone_into(&mut window.find.with);
+                text.clone_into(&mut tab.find.with);
             }
             ("case", "change") => {
-                window.find.has_case = get(props, "checked") == Some("true");
+                tab.find.has_case = get(props, "checked") == Some("true");
                 self.find(n, true, seat);
             }
             ("body", "dragover") => return has_files(props),
@@ -1433,26 +1468,16 @@ impl Editor {
                     .batch(|em| em.request("paste", seq, &drag, &[val("type", LIST)]));
                 self.pasting.insert(seq, drag);
             }
-            ("w", "close") => self.close(n),
-            ("w", "activate") => {
-                self.front = n;
-                self.focus(n);
-                self.check(n);
-            }
-            ("w", "configure") => {
-                window.is_full = get(props, "mode") == Some("fullscreen");
-                self.take_size(id, props);
-            }
             ("ask", "configure") => self.take_size(id, props),
             ("ask", "activate") => {
-                let has_field = matches!(window.ask, Some(Ask::Link | Ask::Line));
+                let has_field = matches!(tab.ask, Some(Ask::Link | Ask::Line));
                 let part = if has_field { "typed" } else { "askbody" };
                 let part = format!("{part}{n}-{rest}");
                 self.page(|page| page.focus(&part, seat));
             }
             ("ask", "close") => self.answer(n, "cancel", seat),
             ("askbody", "keydown") => {
-                let answers = window.ask.as_ref().map(draw::answers).unwrap_or_default();
+                let answers = tab.ask.as_ref().map(draw::answers).unwrap_or_default();
                 let answer = match get(props, "key") {
                     Some("Escape") => "cancel",
                     // The last one is what most want.
@@ -1467,7 +1492,7 @@ impl Editor {
             }
             ("typed", "input") => {
                 let text = get(props, "value").unwrap_or_default();
-                text.clone_into(&mut window.typed);
+                text.clone_into(&mut tab.typed);
             }
             ("share", "done" | "close") => self.page(|page| page.remove("share", id)),
             ("from" | "to", "select" | "close") => {
@@ -1477,8 +1502,8 @@ impl Editor {
                 match (part, kind) {
                     ("from", "select") => self.open(paths.collect()),
                     ("to", "select") => {
-                        if let Some(window) = self.windows.get_mut(&n) {
-                            window.target = paths.next();
+                        if let Some(tab) = self.tabs.get_mut(&n) {
+                            tab.target = paths.next();
                         }
                         self.save(n);
                     }
@@ -1500,21 +1525,22 @@ impl Editor {
 
     /// The text has changed.
     fn typed(&mut self, n: u64, props: &[Prop], seat: &str) {
-        let Some(window) = self.windows.get_mut(&n) else {
+        let Some(tab) = self.tabs.get_mut(&n) else {
             return;
         };
         let of = |name| get(props, name).unwrap_or_default().to_owned();
-        window.document.content = Content {
+        tab.document.content = Content {
             text: of("value"),
             spans: of("spans"),
             paragraphs: of("paragraphs"),
         };
-        window.is_drafted = false;
-        window.count();
-        if window.find.is_open {
+        tab.is_drafted = false;
+        tab.is_lost = false;
+        tab.count();
+        if tab.find.is_open {
             // The field has moved what was marked, or lost it.
-            window.find.marked = "?".into();
-            let goes_on = std::mem::take(&mut window.find.goes_on);
+            tab.find.marked = "?".into();
+            let goes_on = std::mem::take(&mut tab.find.goes_on);
             return self.find(n, goes_on, seat);
         }
         self.draw(n);
@@ -1541,13 +1567,13 @@ impl Editor {
     }
 }
 
-fn remove_draft(window: &mut Window) {
-    if std::mem::take(&mut window.has_draft)
-        && let Err(e) = std::fs::remove_file(&window.draft)
+fn remove_draft(tab: &mut Tab) {
+    if std::mem::take(&mut tab.has_draft)
+        && let Err(e) = std::fs::remove_file(&tab.draft)
     {
         tracing::warn!("can't remove a draft: {e}");
     }
-    window.is_drafted = false;
+    tab.is_drafted = false;
 }
 
 /// Whether files are dragged. Links to websites are a list, too, but text fields can take those.
@@ -1593,13 +1619,20 @@ fn main() {
         drop(sender.send(Input::End));
     });
     let args = std::env::args_os().skip(1);
+    let (settings, args): (Vec<_>, Vec<_>) = args.partition(|a| a == "--settings");
+    let args = args.into_iter();
     let (options, paths): (Vec<_>, Vec<_>) = args.partition(|a| a == "--rich");
     let paths = paths.into_iter().map(PathBuf::from);
     let paths = paths.map(|p| std::path::absolute(&p).unwrap_or(p));
     let paths: Vec<PathBuf> = paths.collect();
     editor.restore();
-    if !options.is_empty() || (paths.is_empty() && editor.windows.is_empty()) {
+    let is_empty = paths.is_empty() && editor.tabs.is_empty() && settings.is_empty();
+    if !options.is_empty() || is_empty {
         editor.create(!options.is_empty());
+    }
+    if !settings.is_empty() {
+        let front = editor.tabs.get(&editor.front).map(|t| t.window);
+        editor.show_settings(front, "");
     }
     editor.open(paths);
     let mut last = Instant::now();

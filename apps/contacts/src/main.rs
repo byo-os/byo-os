@@ -6,6 +6,7 @@
 
 mod card;
 mod draw;
+mod settings;
 
 use std::collections::{HashMap, HashSet, VecDeque};
 use std::io;
@@ -21,6 +22,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
+use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 use jiff::civil::Date;
 
@@ -211,6 +213,7 @@ struct Contacts {
     /// The questions whose answers are shown. Older ones don't matter any more.
     latest: (u64, u64),
     drawn: draw::Drawn,
+    settings: Settings,
 }
 
 fn index_of(id: &str, start: &str) -> Option<usize> {
@@ -229,14 +232,10 @@ impl Contacts {
     fn new(out: SharedOut, client: String, today: Date) -> Self {
         out.batch(|em| {
             em.observe_many(&["contacts", "address-book", "opener"])?;
-            em.upsert("app", "main", &[val("app-id", APP)])?;
-            let sort = [
-                val("domain", "contacts"),
-                val("key", "sort"),
-                val("default", "family"),
-            ];
-            em.upsert("setting", "sort", &sort)
+            em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             client,
@@ -282,6 +281,7 @@ impl Contacts {
             next: 0,
             latest: (0, 0),
             drawn: draw::Drawn::default(),
+            settings,
         }
     }
 
@@ -303,6 +303,7 @@ impl Contacts {
 
     fn close(&mut self) {
         self.save(false);
+        self.settings.close(&self.out);
         self.is_open = false;
         self.drawn = draw::Drawn::default();
         self.page(|page| {
@@ -550,6 +551,9 @@ impl Contacts {
         });
         self.books = books.collect();
         self.books.sort_by(|a, b| a.order.total_cmp(&b.order));
+        let books = self.books.iter().filter(|b| !b.is_read_only);
+        let books = books.map(|b| (&*b.id, &*b.label));
+        self.settings.offer("book", books, &self.out);
         if let Place::Book(id) = &self.place
             && !self.books.iter().any(|b| b.id == *id)
         {
@@ -765,7 +769,12 @@ impl Contacts {
         match &self.place {
             Place::Group(group) => card.groups.push(group.clone()),
             Place::Book(book) if !self.is_locked(book) => card.book.clone_from(book),
-            _ => {}
+            _ => {
+                let book = self.settings.get("book");
+                if self.books.iter().any(|b| b.id == book && !b.is_read_only) {
+                    book.clone_into(&mut card.book);
+                }
+            }
         }
         self.fill(None, card, None, seat);
     }
@@ -1338,8 +1347,9 @@ impl Contacts {
         }
         match name.split_once('-') {
             Some(("sort", sort)) => {
-                self.page(|page| page.message("set", "sort", &[val("value", sort)]));
-                self.set_sort(sort);
+                let sort = if sort == "given" { "given" } else { "family" };
+                self.settings.set("sort", sort, &self.out);
+                self.set("sort");
                 return true;
             }
             Some(("in", at)) => {
@@ -1398,6 +1408,7 @@ impl Contacts {
                 self.page(|page| page.put("file-dialog", "export", &props));
             }
             "share" => self.share(seat),
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => {
                 self.ask(name, &[], Asked::Other);
@@ -1471,8 +1482,16 @@ impl Contacts {
         true
     }
 
-    fn set_sort(&mut self, sort: &str) {
-        let sort = if sort == "given" { "given" } else { "family" };
+    /// Something is set to another value.
+    fn set(&mut self, key: &str) {
+        // The others only matter once they are needed.
+        if key != "sort" {
+            return;
+        }
+        let sort = match self.settings.get(key) {
+            "given" => "given",
+            _ => "family",
+        };
         if self.sort != sort {
             sort.clone_into(&mut self.sort);
             self.load();
@@ -1489,8 +1508,20 @@ impl Contacts {
             let paths = get(props, "paths").unwrap_or_default().lines();
             paths.map(PathBuf::from).collect::<Vec<_>>()
         };
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, .. } => {
+                self.set(key);
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "activate") => self.show(),
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.show();
+                return self.act("settings", seat);
+            }
             ("main", "open" | "share") => {
                 self.show();
                 self.import(&paths());
@@ -1499,7 +1530,6 @@ impl Contacts {
                 }
             }
             ("main", "quit") => self.close(),
-            ("sort", "change") => self.set_sort(value),
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("w", "close") => self.close(),
@@ -1783,13 +1813,18 @@ fn main() {
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     let mut wanted = None;
     let mut files = Vec::new();
+    let mut wants_settings = false;
     for arg in std::env::args().skip(1) {
         match id_of(&arg) {
             Some(id) => wanted = Some(id),
+            None if arg == "--settings" => wants_settings = true,
             None => files.extend(std::path::absolute(arg)),
         }
     }
     contacts.show();
+    if wants_settings {
+        contacts.act("settings", "");
+    }
     loop {
         // Only how old people are changes with the time.
         match inputs.recv_timeout(Duration::from_secs(60)) {

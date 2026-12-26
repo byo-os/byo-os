@@ -70,6 +70,15 @@ Ordinary apps can't do any of this. There are two [profiles](../../system/orches
 those who show and change address books, and `people` for those who only need to find someone: they can ask for
 `?complete`, `?birthdays` and `?photo`.
 
+## Settings
+
+`byo-address-book` shows them with Ctrl+,. They are in the domain `contacts`:
+
+| Key | Default | |
+|---|---|---|
+| `sort` | `family` | whether people are sorted by their last names, or `given` |
+| `book` | | the address book for new contacts if no other one is open, by its ID. Without one, it is the first |
+
 ## Files
 
 They are in `~/.contacts` if that exists, and otherwise in `~/.local/share/contacts`. Each address book is a folder with a

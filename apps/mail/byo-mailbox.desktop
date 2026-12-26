@@ -12,3 +12,8 @@ StartupWMClass=org.byo.Mail
 X-BYO-Protocol=true
 X-BYO-Share=*/*;text/plain;text/uri-list;
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-mailbox --settings

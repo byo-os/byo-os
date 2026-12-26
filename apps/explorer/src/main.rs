@@ -3,6 +3,7 @@
 //! All that one can do with files is up to the files daemon and its `file-browser`. This gives it
 //! a window with tabs, and opens files with the apps for them.
 
+mod settings;
 mod tabs;
 
 use std::collections::{BTreeMap, BTreeSet};
@@ -15,6 +16,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
+use byo_kit::settings::{Heard, Settings};
 
 use crate::tabs::{Closed, Tab, Window};
 
@@ -41,6 +43,8 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("*compress-tar", "Compress as tar.gz", ""),
             ("trash", "Move to trash", "Delete"),
             ("*delete", "Delete for good…", "Shift+Delete"),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close-tab", "Close tab", "Ctrl+W"),
             ("close", "Close window", "Ctrl+Shift+W"),
@@ -143,6 +147,9 @@ fn draw_menus(n: u64, page: &mut Page) {
 
 struct Explorer {
     out: SharedOut,
+    settings: Settings,
+    /// Nobody has said yet where the first window should start.
+    is_waiting: bool,
     windows: Vec<Window>,
     /// The numbers of the last window and the last tab
     next: u64,
@@ -261,8 +268,12 @@ impl Explorer {
             // There is only one of us, which is told when someone wants something of it.
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
+            is_waiting: false,
             windows: Vec::new(),
             next: 0,
             next_tab: 0,
@@ -342,6 +353,7 @@ impl Explorer {
         let Some(at) = self.windows.iter().position(|w| w.number == n) else {
             return;
         };
+        self.settings.close(&self.out);
         let window = self.windows.remove(at);
         // The first one is the first to come back.
         for (index, tab) in window.tabs.into_iter().enumerate().rev() {
@@ -448,6 +460,10 @@ impl Explorer {
             "new-tab" => return self.add_tab(number, None),
             "close-tab" => return self.close_active(number),
             "reopen" => return self.reopen(),
+            "settings" => {
+                let window = format!("w{number}");
+                return self.settings.show(&window, seat, &self.out);
+            }
             "close" => return self.close(number),
             "close-all" => return self.close_all(),
             "back" | "forward" | "up" => (name, None),
@@ -463,12 +479,42 @@ impl Explorer {
     }
 
     /// Returns whether it was handled.
+    /// A window with the folder that people want to start in
+    fn open_first(&mut self) {
+        let folder = self.settings.folder("start-folder");
+        self.open(folder.unwrap_or_else(home));
+    }
+
+    /// They need a window that they are about.
+    fn show_settings(&mut self, seat: &str) {
+        if self.windows.is_empty() {
+            self.open_first();
+        }
+        if let Some(number) = self.windows.last().map(|w| w.number) {
+            self.do_item(number, "settings", seat);
+        }
+    }
+
+    /// The first window was there before anyone could say where it should start.
+    fn start_elsewhere(&mut self) {
+        let window = self.windows.first().filter(|w| w.tab().path == home());
+        let files = window.map(|w| w.tab().files());
+        if let (Some(files), Some(path)) = (files, self.settings.folder("start-folder")) {
+            let path = [val("path", path.to_string_lossy())];
+            self.page(|page| page.message("navigate", &files, &path));
+        }
+    }
+
     fn app_event(&mut self, kind: &str, props: &[Prop]) -> bool {
         match kind {
             // Whoever asked shows the window in front, if there is one.
             "activate" if !self.windows.is_empty() => return false,
-            "activate" => self.open(home()),
-            "action" if get(props, "name") == Some("new") => self.open(home()),
+            "activate" => self.open_first(),
+            "action" => match get(props, "name") {
+                Some("new") => self.open_first(),
+                Some("settings") => self.show_settings(get(props, "seat").unwrap_or_default()),
+                _ => return false,
+            },
             "open" => {
                 for path in get(props, "paths").unwrap_or_default().lines() {
                     self.open(path.into());
@@ -483,6 +529,16 @@ impl Explorer {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         if id == "main" {
             return self.app_event(kind, props);
+        }
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, .. } => {
+                if key == "start-folder" && std::mem::take(&mut self.is_waiting) {
+                    self.start_elsewhere();
+                }
+                return true;
+            }
         }
         if kind == "activate"
             && let Some((n, name)) = id.strip_prefix("do").and_then(|i| i.split_once('-'))
@@ -602,6 +658,10 @@ impl Explorer {
             ("body", "keydown") if has(props, "mod-ctrl") || has(props, "mod-meta") => {
                 let shift = has(props, "mod-shift");
                 match &*get(props, "key").unwrap_or_default().to_lowercase() {
+                    "," => {
+                        let seat = get(props, "seat").unwrap_or_default();
+                        self.do_item(number, "settings", seat);
+                    }
                     "n" => self.open_another(number),
                     "t" if shift => self.reopen(),
                     "t" => self.add_tab(number, None),
@@ -622,8 +682,11 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut explorer = Explorer::new(SharedOut::new(io::stdout()));
     let mut paths: Vec<PathBuf> = std::env::args_os().skip(1).map(PathBuf::from).collect();
+    let wants_settings = paths.iter().any(|p| p.as_os_str() == "--settings");
+    paths.retain(|p| p.as_os_str() != "--settings");
     if paths.is_empty() {
-        paths.push(home());
+        explorer.is_waiting = true;
+        explorer.open_first();
     }
     for path in paths {
         let path = match is_place(&path) {
@@ -631,6 +694,9 @@ fn main() {
             false => std::path::absolute(&path).unwrap_or(path),
         };
         explorer.open(path);
+    }
+    if wants_settings {
+        explorer.show_settings("");
     }
     byo_kit::input::read(|commands| {
         for command in commands {

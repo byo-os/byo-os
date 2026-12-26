@@ -83,6 +83,28 @@ ones that are is in `~/.local/share/byo-os/calendar/reminded`.
 
 The profile `calendar` is for this, too.
 
+## Settings
+
+Those of the domain `calendar`, which `byo-agenda` shows with Ctrl+,:
+
+| Key | Default | |
+|---|---|---|
+| `view` | `month` | what it begins with, also `week` or `day` |
+| `week-starts-on` | `auto` | `monday`, `saturday` or `sunday`, also for the calendar of the menu bar. `auto` is what is usual in the language |
+| `length` | `60` | how many minutes new events take |
+| `remind` | `10` | how many minutes before new events there is a reminder, or `none` |
+| `last-used` | | the calendar that was chosen last, for new events |
+
+And `reminders`, of `byo-reminders`:
+
+| Key | Default | |
+|---|---|---|
+| `start` | `today` | what it begins with, also `scheduled`, `all` or `flagged` |
+| `completed` | `false` | whether what is done is shown |
+| `sort` | `manual` | also `due`, `priority` or `title` |
+| `list` | | the list for new ones if none is open, by its ID. Without one, it is the first |
+| `remind-at` | `-540` | when there is a reminder of what has a day but no time, in minutes before that day begins, or `none` |
+
 ## Files
 
 Calendars are in `~/.calendars` if that exists, and otherwise in `~/.local/share/calendars`. Each is a folder with

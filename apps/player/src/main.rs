@@ -5,6 +5,7 @@
 //! keyboard.
 
 mod draw;
+mod settings;
 
 use std::io;
 use std::path::{Path, PathBuf};
@@ -13,6 +14,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::types;
 
 const APP: &str = "org.byo.Player";
@@ -91,6 +93,7 @@ struct Player {
     list: bool,
     /// Others have to know what has changed.
     tells: bool,
+    settings: Settings,
 }
 
 /// What is shown as the title if a file doesn't say it
@@ -132,6 +135,8 @@ impl Player {
 
     fn new(out: SharedOut) -> Self {
         out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             files: Vec::new(),
@@ -149,6 +154,7 @@ impl Player {
             items: Parts::default(),
             list: false,
             tells: true,
+            settings,
         }
     }
 
@@ -224,6 +230,7 @@ impl Player {
     }
 
     fn close(&mut self) {
+        self.settings.close(&self.out);
         self.is_open = false;
         self.files.clear();
         self.page(|page| {
@@ -290,6 +297,10 @@ impl Player {
                 self.draw();
             }
             "open" => self.ask(),
+            "settings" => {
+                let parent = if self.is_open { "w" } else { "" };
+                self.settings.show(parent, "", &self.out);
+            }
             "close" => self.close(),
             _ => match name.split_once('-') {
                 Some(("audio", id)) => set("audio", id),
@@ -338,7 +349,8 @@ impl Player {
             return;
         }
         let state = get(props, "state").unwrap_or_default();
-        if state == "ended" && self.at + 1 < self.files.len() {
+        let has_next = self.at + 1 < self.files.len() && self.settings.is("play-next");
+        if state == "ended" && has_next {
             return self.play(self.at + 1);
         }
         let text = |name| get(props, name).unwrap_or_default().to_owned();
@@ -367,7 +379,11 @@ impl Player {
         };
         self.tells = true;
         let video = self.playing.video;
-        if !is_loading && video.0 > 0.0 && !std::mem::replace(&mut self.is_sized, true) {
+        if !is_loading
+            && video.0 > 0.0
+            && !std::mem::replace(&mut self.is_sized, true)
+            && self.settings.is("fit-window")
+        {
             self.fit_window(1.5);
         }
         self.draw();
@@ -448,7 +464,7 @@ impl Player {
                 if kind.as_str() == "quit" && id == "main" {
                     return false;
                 }
-                return self.is_open || self.is_asking;
+                return self.is_open || self.is_asking || self.settings.is_open();
             }
             _ => {}
         }
@@ -458,7 +474,15 @@ impl Player {
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { .. } => return true,
+        }
         match (id, kind) {
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                return self.act("settings");
+            }
             ("main", "open") => {
                 let paths = get(props, "paths").unwrap_or_default().lines();
                 let url = get(props, "url").map(str::to_owned);
@@ -563,7 +587,8 @@ impl Player {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut player = Player::new(SharedOut::new(io::stdout()));
-    let args = std::env::args().skip(1);
+    let wants_settings = std::env::args().any(|a| a == "--settings");
+    let args = std::env::args().skip(1).filter(|a| a != "--settings");
     let files: Vec<String> = args
         .map(|arg| match arg.contains("://") {
             true => arg,
@@ -571,6 +596,7 @@ fn main() {
         })
         .collect();
     match files.is_empty() {
+        true if wants_settings => drop(player.act("settings")),
         true => player.ask(),
         false => player.open(files.into_iter()),
     }

@@ -6,6 +6,7 @@
 
 mod draw;
 mod quick;
+mod settings;
 mod shown;
 mod words;
 
@@ -20,6 +21,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 use jiff::civil::{Date, DateTime, Time};
 
@@ -164,6 +166,7 @@ struct Reminders {
     /// The question whose answer is shown. Older ones don't matter any more.
     latest: u64,
     drawn: draw::Drawn,
+    settings: Settings,
 }
 
 fn index_of(id: &str, start: &str) -> Option<usize> {
@@ -171,29 +174,20 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
     id.split('-').next()?.parse().ok()
 }
 
-/// When there is a notification, if nobody says anything else
-fn usual_alarm(is_all_day: bool) -> &'static str {
-    if is_all_day { "-540" } else { "0" }
-}
-
 impl Reminders {
     fn new(out: SharedOut, client: String, now: DateTime) -> Self {
         out.batch(|em| {
             em.observe_many(&["calendars", "reminder-list"])?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
-            for (id, key, default) in [
-                ("sort", "sort", "manual"),
-                ("completed", "completed", "false"),
-            ] {
-                let props = [
-                    val("domain", "reminders"),
-                    val("key", key),
-                    val("default", default),
-                ];
-                em.upsert("setting", id, &props)?;
-            }
-            Ok(())
+            let sort = [
+                val("domain", settings::DOMAIN),
+                val("key", "sort"),
+                val("default", "manual"),
+            ];
+            em.upsert("setting", "sort", &sort)
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             client,
@@ -236,6 +230,7 @@ impl Reminders {
             next: 0,
             latest: 0,
             drawn: draw::Drawn::default(),
+            settings,
         }
     }
 
@@ -257,6 +252,7 @@ impl Reminders {
 
     fn close(&mut self) {
         self.finish_typing();
+        self.settings.close(&self.out);
         self.is_open = false;
         self.drawn = draw::Drawn::default();
         self.page(|page| {
@@ -354,6 +350,37 @@ impl Reminders {
         all
     }
 
+    /// When there is a notification, if nobody says anything else. It is empty for none.
+    fn usual_alarm(&self, is_all_day: bool) -> &str {
+        if !is_all_day {
+            return "0";
+        }
+        let minutes = self.settings.get("remind-at");
+        match minutes.parse::<i32>() {
+            Ok(_) => minutes,
+            Err(_) => "",
+        }
+    }
+
+    /// Something is set to another value.
+    fn set(&mut self, key: &str, is_first: bool) {
+        match key {
+            "completed" => self.show_done(self.settings.is(key)),
+            // Someone can have been faster, or wants to see a certain one.
+            "start" if is_first && self.place == Place::Today && self.chosen.is_none() => {
+                let place = match self.settings.get(key) {
+                    "scheduled" => Place::Scheduled,
+                    "all" => Place::All,
+                    "flagged" => Place::Flagged,
+                    _ => return,
+                };
+                self.place = place;
+                self.draw();
+            }
+            _ => {}
+        }
+    }
+
     /// How many are to be done in a place
     fn count(&self, place: &Place) -> usize {
         let today = self.now.date();
@@ -426,6 +453,9 @@ impl Reminders {
         self.lists.sort_by(|a, b| a.order.total_cmp(&b.order));
         let names = self.lists.iter().map(|l| (l.id.clone(), l.label.clone()));
         self.names = names.collect();
+        let lists = self.lists.iter().filter(|l| !l.is_read_only);
+        let names = lists.map(|l| (&*l.id, &*l.label));
+        self.settings.offer("list", names, &self.out);
         if let Place::List(id) = &self.place
             && service.is_some()
             && self.list(id).is_none()
@@ -610,9 +640,13 @@ impl Reminders {
             Place::Tag(tag) if !tags.contains(tag) => tags.push(tag.clone()),
             _ => {}
         }
+        let list = self.settings.get("list");
+        if !matches!(self.place, Place::List(_)) && self.list(list).is_some() {
+            props.push(val("list", list));
+        }
         if let Some((due, is_all_day)) = due {
             props.push(val("due", words::write_time(due, is_all_day)));
-            props.push(val("remind", usual_alarm(is_all_day)));
+            props.push(val("remind", self.usual_alarm(is_all_day)));
         }
         for (name, value) in [
             ("repeat", quick.repeat),
@@ -674,6 +708,40 @@ impl Reminders {
         }
         self.shared.push(todo);
         self.add_shared();
+        true
+    }
+
+    /// The one that is chosen, as text. Returns whether there is one.
+    fn share(&self, seat: &str) -> bool {
+        let Some(todo) = self.chosen() else {
+            return false;
+        };
+        // Those in the list may only have the first words of them.
+        let details = self.details.as_ref();
+        let notes = details.map_or(&todo.notes, |d| &d.notes);
+        let due = todo.due.map(|(due, is_all_day)| match is_all_day {
+            true => format!("Due {}", words::long_day(due.date())),
+            false => format!(
+                "Due {}, {}",
+                words::long_day(due.date()),
+                due.strftime("%H:%M")
+            ),
+        });
+        let lines = [
+            &*todo.title,
+            due.as_deref().unwrap_or_default(),
+            notes.trim(),
+        ];
+        let lines: Vec<_> = lines.into_iter().filter(|l| !l.is_empty()).collect();
+        let mut props = vec![
+            val("parent", "w"),
+            val("title", &*todo.title),
+            val("text", lines.join("\n")),
+        ];
+        let url = details.map(|d| &*d.url).filter(|u| !u.is_empty());
+        props.extend(url.map(|u| val("url", u)));
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
         true
     }
 
@@ -822,7 +890,7 @@ impl Reminders {
         };
         let mut props = vec![val("due", words::write_time(due, is_all_day))];
         if old.is_none_or(|(_, was)| was != is_all_day) {
-            props.push(val("remind", usual_alarm(is_all_day)));
+            props.push(val("remind", self.usual_alarm(is_all_day)));
         }
         self.change(id, &props);
     }
@@ -1186,6 +1254,7 @@ impl Reminders {
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => {
                 self.ask(name, &[val("of", "reminders")], Asked::Other);
@@ -1199,6 +1268,7 @@ impl Reminders {
                 self.change(&id, &[val("flagged", (!is_flagged).to_string())]);
             }
             "delete" => return self.remove(),
+            "share" => return self.share(seat),
             "up" => return self.step(-1),
             "down" => return self.step(1),
             "indent" => return self.indent(),
@@ -1208,9 +1278,10 @@ impl Reminders {
                 self.page(|page| page.focus(&field, seat));
             }
             "completed" => {
-                let value = [val("value", (!self.shows_done).to_string())];
-                self.page(|page| page.message("set", "completed", &value));
-                self.show_done(!self.shows_done);
+                let shows_done = !self.shows_done;
+                self.settings
+                    .set("completed", &shows_done.to_string(), &self.out);
+                self.show_done(shows_done);
             }
             "literal" => {
                 self.is_literal = !self.is_literal;
@@ -1377,8 +1448,20 @@ impl Reminders {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0).max(0.0) as usize;
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, is_first } => {
+                self.set(key, is_first);
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "activate") => self.show(),
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.show();
+                return self.act("settings", seat);
+            }
             ("main", "open") => {
                 self.show();
                 for path in get(props, "paths").unwrap_or_default().lines() {
@@ -1397,7 +1480,6 @@ impl Reminders {
                 self.sort = Sort::of(value);
                 self.draw();
             }
-            ("completed", "change") => self.show_done(value == "true"),
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
@@ -1460,6 +1542,7 @@ impl Reminders {
                 self.draw();
             }
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("ask", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", "ask"));
                 let list = match &self.place {
@@ -1708,6 +1791,9 @@ fn main() {
     let wanted = std::env::args().skip(1).find_map(|a| id_of(&a));
     let mut wanted = wanted.inspect(|_| reminders.is_choosing = false);
     reminders.show();
+    if std::env::args().any(|a| a == "--settings") {
+        reminders.act("settings", "");
+    }
     loop {
         // What is due changes with the time.
         let wait = 60 - Zoned::now().second().clamp(0, 59) as u64;

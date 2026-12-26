@@ -410,6 +410,26 @@ fn settings() {
         t.send("!change 2 opt-energy-widths value=\"name=300\" !change 3 opt-tree value=\"\"");
     assert!(!out.contains("+list-view") && t.manager.is_tree, "{out}");
     let first = |all: &[&str]| first_tab(all.iter().map(|a| (*a).to_owned()));
-    assert_eq!(first(&["--tasks"]), Tab::Tasks);
-    assert_eq!(first(&["tasks"]), Tab::Apps);
+    assert_eq!(first(&["--tasks"]), Some(Tab::Tasks));
+    assert_eq!(first(&["tasks"]), None);
+}
+
+#[test]
+fn a_sheet_for_settings() {
+    let mut t = Test::new(Tab::Apps);
+    t.send("!change 0 preference-start value=performance");
+    assert_eq!(t.manager.tab, Tab::Performance);
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    let _ = t.orders.try_iter().count();
+    let out = t.send("!change 1 preference-in-every value=5");
+    assert!(out.contains(".set preference-every value=5"), "{out}");
+    let seconds = t.orders.try_iter().find_map(|o| match o {
+        Order::Every(every) => Some(every.as_secs()),
+        _ => None,
+    });
+    assert_eq!(seconds, Some(5));
+    // Only what it begins with
+    t.send("!change 2 preference-in-start value=tasks");
+    assert_eq!(t.manager.tab, Tab::Performance);
 }

@@ -192,6 +192,8 @@ struct App {
     then: Option<Then>,
     running: Option<Running>,
     finished: Option<Finished>,
+    /// The last file that was made, also when nobody has to see that any more
+    exported: Option<PathBuf>,
     /// What went wrong, until something else is done
     problem: String,
     /// How many times files are being looked into
@@ -262,6 +264,7 @@ impl App {
             then: None,
             running: None,
             finished: None,
+            exported: None,
             problem: String::new(),
             reading: 0,
             asking: None,
@@ -495,7 +498,7 @@ impl App {
         self.preview.clear();
         self.timeline.show_all();
         (self.chosen, self.cropping, self.held) = (None, None, None);
-        self.finished = None;
+        (self.finished, self.exported) = (None, None);
         self.problem.clear();
         self.preview.position = draft.position;
         self.listen();
@@ -895,6 +898,7 @@ impl App {
         match result {
             Ok(()) => {
                 let bytes = std::fs::metadata(&running.to).map_or(0, |m| m.len());
+                self.exported = Some(running.to.clone());
                 self.finished = Some(Finished {
                     path: running.to,
                     bytes,
@@ -968,6 +972,20 @@ impl App {
         let seq = self.number();
         let path = [val("paths", finished.path.to_string_lossy())];
         self.out.batch(|em| em.request("launch", seq, app, &path));
+    }
+
+    fn share(&mut self, seat: &str) {
+        let Some(path) = self.exported.clone() else {
+            return;
+        };
+        if !path.exists() {
+            self.exported = None;
+            self.problem = format!("“{}” isn’t there any more.", name_of(&path));
+            return;
+        }
+        let mut props = vec![val("parent", "w"), val("paths", path.to_string_lossy())];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
     }
 
     // -- Playing --------------------------------------------------------------------------------
@@ -1433,6 +1451,7 @@ impl App {
             }),
             "show" => self.launch("apps:byo-explorer"),
             "watch" => self.launch("apps:byo-player"),
+            "share" => self.share(seat),
             "hide-problem" => self.problem.clear(),
             "hide-finished" => self.finished = None,
             "look-again" => {
@@ -1750,6 +1769,7 @@ impl App {
             }
             ("export", "cancel" | "pause" | "resume") => self.control(kind),
             ("export", "activate") => self.open(),
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("note", "activate") => {
                 self.page(|page| page.remove("notification", "note"));
                 self.open();

@@ -11,3 +11,8 @@ MimeType=application/x-keepass2;
 StartupWMClass=org.byo.Passwords
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-keyring --settings

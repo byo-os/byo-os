@@ -34,6 +34,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             LINE,
             ("addaccount", "Add account…", ""),
             ("accounts", "Accounts", ""),
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -735,7 +736,8 @@ fn paper(mail: &Mail) -> Vec<Part> {
     if open.files.iter().any(|f| !f.is_inline) {
         all.push(files(open));
     }
-    if open.blocked > 0 && shows_page(mail, open) {
+    let may_ask = mail.settings.get("pictures") != "never";
+    if may_ask && open.blocked > 0 && shows_page(mail, open) {
         all.push(blocked(open));
     }
     all.push(body(mail, open));
@@ -1113,7 +1115,8 @@ pub fn can(mail: &Mail, name: &str) -> bool {
         }
         "pictures" => {
             let open = mail.open.as_ref();
-            has_page && open.is_some_and(|o| o.blocked > 0 && !o.is_plain)
+            let is_never = mail.settings.get("pictures") == "never";
+            has_page && !is_never && open.is_some_and(|o| o.blocked > 0 && !o.is_plain)
         }
         "plain" => has_page,
         "details" | "share" => is_open,

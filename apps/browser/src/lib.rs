@@ -4,6 +4,7 @@
 mod browser;
 mod draw;
 mod places;
+mod settings;
 mod tab;
 
 // What the browser and the daemon for `web-view` have in common
@@ -96,6 +97,7 @@ pub fn main() {
     browser.fetch = fetch;
     browser.examine = examine;
     let arguments: Vec<String> = std::env::args().skip(1).collect();
+    let wants_settings = arguments.iter().any(|a| a == "--settings");
     let is_private = arguments.iter().any(|a| a == "--private");
     let urls: Vec<String> = arguments
         .into_iter()
@@ -115,9 +117,10 @@ pub fn main() {
         }
     }
     browser.start();
-    if urls.is_empty() && browser.windows.is_empty() {
-        let n = browser.open_window(is_private);
-        browser.open(n, None, "");
+    if wants_settings {
+        browser.show_settings(None, "");
+    } else if urls.is_empty() && browser.windows.is_empty() {
+        browser.open_first(is_private);
     }
     browser.open_all(&urls, "");
     while browser.is_needed() {

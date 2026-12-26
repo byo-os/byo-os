@@ -11,3 +11,8 @@ MimeType=x-scheme-handler/geo;
 StartupWMClass=org.byo.Maps
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-maps --settings

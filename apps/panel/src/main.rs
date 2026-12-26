@@ -184,6 +184,12 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "fullscreen"),
             ];
             em.upsert("setting", "hide", &hide)?;
+            let quiet = [
+                Prop::val("domain", "panel"),
+                Prop::val("key", "do-not-disturb"),
+                Prop::val("default", "false"),
+            ];
+            em.upsert("setting", "quiet", &quiet)?;
             let first = [
                 Prop::val("domain", "calendar"),
                 Prop::val("key", "week-starts-on"),
@@ -268,10 +274,16 @@ impl<W: Write> Panel<W> {
             }
         }
         for command in &objects {
-            if let Command::Upsert { kind, id, .. } = command {
+            if let Command::Upsert { kind, id, props } = command {
                 self.number(id);
-                if kind == "notification" {
+                let is_urgent = prop(props, "urgency") == Some("critical");
+                // The others are in the list.
+                if kind == "notification" && (is_urgent || !self.controls.is_quiet) {
                     self.popups.insert(id.to_string(), Popup::default());
+                } else if kind == "notification" && props.iter().any(|p| p.key() == "transient") {
+                    // Those are only for the moment, and nothing else would end them.
+                    let reason = [Prop::val("reason", "expired")];
+                    self.tell("close", id, None, &reason);
                 }
             }
         }
@@ -292,7 +304,7 @@ impl<W: Write> Panel<W> {
                 pace.learn(task, now);
                 // Whoever waits for it may not look at it.
                 let is_over = matches!(text(task, "state"), "done" | "failed");
-                if is_over && !self.are_tasks_open {
+                if is_over && !self.are_tasks_open && !self.controls.is_quiet {
                     self.popups.entry(id.to_string()).or_default();
                 } else if !is_over {
                     self.popups.remove(&id.to_string());
@@ -382,6 +394,10 @@ impl<W: Write> Panel<W> {
             }
             ("change", "logo") => {
                 self.is_colorful = prop(props, "value") == Some("color");
+                return;
+            }
+            ("change", "quiet") => {
+                self.controls.is_quiet = prop(props, "value") == Some("true");
                 return;
             }
             ("change", "first-day") => {
@@ -596,6 +612,12 @@ impl<W: Write> Panel<W> {
         } else if view == "ctl-settings" {
             self.controls.is_open = false;
             self.choose_system("settings", seat.as_deref());
+            Vec::new()
+        } else if view == "ctl-quiet" {
+            let is_quiet = prop(props, "checked") == Some("true");
+            self.controls.is_quiet = is_quiet;
+            let value = [Prop::val("value", is_quiet.to_string())];
+            self.batch(|em| em.message("set", "quiet", &value));
             Vec::new()
         } else if view.starts_with("ctl-") {
             self.controls.event(kind, view, props, &self.tree, now)

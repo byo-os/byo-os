@@ -248,7 +248,8 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 
 ## Archives
 
-What opening an archive does is the setting `open-archives` in the [domain](../settings/SETTINGS.md) `files`:
+What opening an archive does is the setting `open-archives` in the [domain](../settings/SETTINGS.md) `files`, which is also
+in the settings of `byo-explorer` (Ctrl+,), next to `start-folder`, where its windows start:
 
 - `extract` (default), as on a Mac: everything in it gets next to it. If that is a single file or
   folder, it is that, and otherwise a folder with the name of the archive. If there is one

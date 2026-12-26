@@ -10,6 +10,7 @@ use byo_kit::mac_keys;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_web_app::fetch::Found;
 use byo_web_app::store::Store;
 
@@ -17,11 +18,11 @@ use crate::asks::Ask;
 use crate::downloads::{Downloads, Wish};
 use crate::exchange::{self, Item};
 use crate::hub::Engine;
-use crate::places::{Mark, Places, Visited};
+use crate::places::{Mark, Open, Places, Tabs, Visited};
 use crate::tab::{Filling, HISTORY, Installing, Tab};
 use crate::theme::Look;
 use crate::wire::Value;
-use crate::{address, draw, frames, keys, platform, record, theme};
+use crate::{address, draw, frames, keys, platform, record, settings, theme};
 
 pub const APP: &str = "org.byo.Browser";
 const SIZE: (f64, f64) = (1100.0, 720.0);
@@ -64,6 +65,8 @@ pub struct Window {
     pub sought: String,
     pub range: (usize, usize),
     pub parts: draw::Shown,
+    /// All tabs are shown at once.
+    pub has_overview: bool,
     /// Pages that were asked whether they can be closed
     pub is_closing: bool,
 }
@@ -113,6 +116,9 @@ struct Entry {
 
 pub struct Browser {
     pub out: SharedOut,
+    settings: Settings,
+    /// The window that has their sheet
+    settings_in: Option<u64>,
     /// What we are called, for IDs in props
     client: String,
     start: Start,
@@ -139,6 +145,8 @@ pub struct Browser {
     pub suggests: bool,
     pub blocks_popups: bool,
     pub has_scripts: bool,
+    /// Tabs are at the side, not above the pages.
+    pub has_sidebar: bool,
     /// Keys that a page has now, which are ours if it doesn't want them
     pressed: HashMap<u64, (u64, Vec<Prop>)>,
     /// What each key was when it was pressed
@@ -182,30 +190,16 @@ fn lines<'a>(props: &'a [Prop], name: &str) -> Vec<&'a str> {
 
 impl Browser {
     pub fn new(out: SharedOut, client: String, places: Places, start: Start) -> Self {
-        let settings = [
-            ("search", "search", "DuckDuckGo"),
-            ("suggest", "suggestions", "false"),
-            ("popups", "block-pop-ups", "true"),
-            ("scripts", "scripts", "true"),
-        ];
         out.batch(|em| {
             em.observe_many(&["appearance", "key-bindings", "clipboard", "opener"])?;
-            em.upsert("app", "main", &[val("app-id", APP)])?;
-            for (id, key, default) in settings {
-                em.upsert(
-                    "setting",
-                    id,
-                    &[
-                        val("domain", "browser"),
-                        val("key", key),
-                        val("default", default),
-                    ],
-                )?;
-            }
-            Ok(())
+            em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
+            settings_in: None,
             client,
             start,
             engine: None,
@@ -226,6 +220,7 @@ impl Browser {
             suggests: false,
             blocks_popups: true,
             has_scripts: true,
+            has_sidebar: false,
             pressed: HashMap::new(),
             replaced: HashMap::new(),
             asked: HashMap::new(),
@@ -259,7 +254,10 @@ impl Browser {
 
     /// Whether there is still something to do. Downloads go on without windows.
     pub fn is_needed(&self) -> bool {
-        !self.windows.is_empty() || self.picking.is_some() || self.downloads.are_running()
+        !self.windows.is_empty()
+            || self.settings.is_open()
+            || self.picking.is_some()
+            || self.downloads.are_running()
     }
 
     pub fn window(&mut self, n: u64) -> Option<&mut Window> {
@@ -376,9 +374,13 @@ impl Browser {
     // Windows and tabs
 
     pub fn open_window(&mut self, is_private: bool) -> u64 {
+        self.open_window_at(is_private, None)
+    }
+
+    fn open_window_at(&mut self, is_private: bool, at: Option<(f64, f64)>) -> u64 {
         let n = self.id();
         let size = self.windows.last().map_or(SIZE, |(_, w)| w.size);
-        self.page(|page| draw::window(n, size, is_private, page));
+        self.page(|page| draw::window(n, size, at, is_private, page));
         let window = Window {
             is_private,
             size,
@@ -392,16 +394,15 @@ impl Browser {
     pub fn open_tab(&mut self, n: u64, is_front: bool) -> u64 {
         let t = self.id();
         self.tabs.insert(t, Tab::new(n));
-        self.page(|page| {
-            page.patch_with("view", &format!("pages-{n}"), |page| draw::page(t, page))
-        });
+        self.page(|page| draw::new_tab(n, t, page));
+        let pinned = self.pinned(n);
         if let Some(window) = self.window(n) {
             let at = window
                 .tabs
                 .iter()
                 .position(|o| *o == window.active)
                 .map_or(window.tabs.len(), |i| i + 1);
-            window.tabs.insert(at, t);
+            window.tabs.insert(at.max(pinned), t);
         }
         if is_front || self.front(n).is_none() {
             self.choose(n, t);
@@ -409,6 +410,169 @@ impl Browser {
             self.draw(n);
         }
         t
+    }
+
+    /// How many tabs of a window are pinned. They are before the others.
+    fn pinned(&self, n: u64) -> usize {
+        let tabs = self.at(n).map(|w| w.tabs.iter()).into_iter().flatten();
+        tabs.filter(|t| self.tabs.get(t).is_some_and(|tab| tab.is_pinned))
+            .count()
+    }
+
+    /// Put a tab of a window where it should be among the others, or as close as it may get.
+    fn place_tab(&mut self, n: u64, t: u64, index: usize) {
+        if let Some(window) = self.window(n) {
+            window.tabs.retain(|o| *o != t);
+        }
+        let pinned = self.pinned(n);
+        let is_pinned = self.tabs.get(&t).is_some_and(|tab| tab.is_pinned);
+        if let Some(window) = self.window(n) {
+            let at = match is_pinned {
+                true => index.min(pinned),
+                false => index.clamp(pinned, window.tabs.len()),
+            };
+            window.tabs.insert(at, t);
+        }
+    }
+
+    fn pin(&mut self, t: u64, is_pinned: bool) {
+        let Some(tab) = self.tabs.get_mut(&t) else {
+            return;
+        };
+        tab.is_pinned = is_pinned;
+        let n = tab.window;
+        let last = self.pinned(n);
+        // The last of the pinned ones, or the first of the others
+        self.place_tab(n, t, last.saturating_sub(usize::from(is_pinned)));
+        self.draw(n);
+    }
+
+    /// A tab goes to another window, with its page, which doesn't notice anything of it. Private
+    /// ones stay among themselves.
+    fn move_tab(&mut self, t: u64, to: u64, index: usize, seat: &str) {
+        let Some(from) = self.tabs.get(&t).map(|tab| tab.window) else {
+            return;
+        };
+        let (Some(old), Some(new)) = (self.at(from), self.at(to)) else {
+            return;
+        };
+        if from == to || old.is_private != new.is_private {
+            return;
+        }
+        let (space, ratio) = (old.space, old.ratio);
+        let is_last = old.tabs.len() == 1;
+        if let Some(tab) = self.tabs.get_mut(&t) {
+            tab.window = to;
+        }
+        // It has to be somewhere else before the place where it was goes.
+        let tab = &self.tabs[&t];
+        self.page(|page| draw::moved_tab(to, t, tab, page));
+        if let Some(window) = self.window(to)
+            && window.space.0 == 0.0
+        {
+            (window.space, window.ratio) = (space, ratio);
+        }
+        self.place_tab(to, t, index);
+        if is_last {
+            // Some of the window has come along.
+            self.page(|page| draw::forget_window(from, page));
+        }
+        self.leave_window(from, t, "");
+        self.choose(to, t);
+        self.focus_page(t, seat);
+    }
+
+    fn detach(&mut self, t: u64, at: Option<(f64, f64)>, seat: &str) {
+        let window = self.tabs.get(&t).and_then(|tab| self.at(tab.window));
+        // The only one has a window of its own already.
+        let Some(is_private) = window.filter(|w| w.tabs.len() > 1).map(|w| w.is_private) else {
+            return;
+        };
+        let n = self.open_window_at(is_private, at);
+        self.move_tab(t, n, 0, seat);
+    }
+
+    /// A tab isn't in a window any more. The next one is shown then.
+    fn leave_window(&mut self, n: u64, t: u64, seat: &str) {
+        let Some(window) = self.window(n) else {
+            return;
+        };
+        let at = window.tabs.iter().position(|o| *o == t).unwrap_or(0);
+        window.tabs.retain(|o| *o != t);
+        if window.tabs.is_empty() {
+            return self.drop_window(n);
+        }
+        if window.active == t {
+            let next = window.tabs[at.min(window.tabs.len() - 1)];
+            self.choose(n, next);
+            self.focus_page(next, seat);
+        } else {
+            self.draw(n);
+        }
+    }
+
+    /// Something with the tabs of a window
+    fn tabs_event(&mut self, n: u64, kind: &str, props: &[Prop], seat: &str) -> bool {
+        match kind {
+            "new" => drop(self.open(n, None, seat)),
+            "attach" => {
+                let tab = get(props, "tab").and_then(split);
+                let index = number(props, "index").unwrap_or(0.0) as usize;
+                if let Some((_, t)) = tab {
+                    self.move_tab(t, n, index, seat);
+                }
+            }
+            "overview" => {
+                let is_open = has(props, "open");
+                self.set_overview(n, is_open);
+                if let Some(t) = self.front(n).filter(|_| !is_open) {
+                    self.focus_page(t, seat);
+                }
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Pages draw themselves as long as there are small pictures of them.
+    fn set_overview(&mut self, n: u64, is_open: bool) {
+        let Some(window) = self.window(n) else {
+            return;
+        };
+        if std::mem::replace(&mut window.has_overview, is_open) != is_open {
+            for t in window.tabs.clone() {
+                self.see(t);
+            }
+        }
+    }
+
+    fn tab_event(&mut self, t: u64, kind: &str, props: &[Prop], seat: &str) -> bool {
+        let Some(n) = self.tabs.get(&t).map(|tab| tab.window) else {
+            return false;
+        };
+        match kind {
+            "select" => {
+                if self.front(n) != Some(t) {
+                    self.choose(n, t);
+                }
+                self.focus_page(t, seat);
+            }
+            "close" => self.close_tab(t),
+            "move" => {
+                let index = number(props, "index").unwrap_or(0.0) as usize;
+                self.place_tab(n, t, index);
+                self.draw(n);
+            }
+            "pin" => self.pin(t, get(props, "pinned") == Some("true")),
+            "mute" => return self.act_on(t, "mute", seat),
+            "detach" => {
+                let at = number(props, "x").zip(number(props, "y"));
+                // The pointer is on the bar of the new window then.
+                self.detach(t, at.map(|(x, y)| (x - 100.0, y - 20.0)), seat);
+            }
+            _ => return false,
+        }
+        true
     }
 
     /// Open an address, or the page for new tabs, and give the focus to what makes sense.
@@ -429,9 +593,20 @@ impl Browser {
             return;
         };
         let old = std::mem::replace(&mut window.active, t);
+        let had_overview = window.has_overview;
         (window.typed, window.finding) = (None, None);
         window.guesses.clear();
         window.is_addressing = false;
+        // This one may have been measured last.
+        if let Some((space, ratio)) = self.tabs.get(&t).and_then(|tab| tab.space)
+            && let Some(window) = self.window(n)
+        {
+            (window.space, window.ratio) = (space, ratio);
+        }
+        if had_overview {
+            self.page(|page| page.message("overview", &format!("tabs-{n}"), &[]));
+            self.set_overview(n, false);
+        }
         if old != t {
             self.view(
                 old,
@@ -458,7 +633,8 @@ impl Browser {
             return;
         };
         let is_front = self.at(tab.window).is_some_and(|w| w.active == t);
-        let is_seen = is_front && !self.at(tab.window).is_some_and(|w| w.is_small);
+        let window = self.at(tab.window);
+        let is_seen = window.is_some_and(|w| (is_front || w.has_overview) && !w.is_small);
         self.view(
             t,
             "view_set_current_tab_of_window",
@@ -475,10 +651,12 @@ impl Browser {
         let Some(window) = self.tabs.get(&t).and_then(|tab| self.at(tab.window)) else {
             return;
         };
-        let side = |side: f64| (side * window.ratio).round() as i32;
-        let (width, height) = (side(window.space.0), side(window.space.1));
+        let own = self.tabs.get(&t).and_then(|tab| tab.space);
+        let (space, ratio) = own.unwrap_or((window.space, window.ratio));
+        let side = |side: f64| (side * ratio).round() as i32;
+        let (width, height) = (side(space.0), side(space.1));
         if width > 0 && height > 0 {
-            self.view(t, "view_set_viewport", record! { size: record! { width: width, height: height }, device_pixel_ratio: window.ratio });
+            self.view(t, "view_set_viewport", record! { size: record! { width: width, height: height }, device_pixel_ratio: ratio });
         }
     }
 
@@ -602,27 +780,11 @@ impl Browser {
         if let Some(view) = tab.view {
             self.tell("destroy_view", record! { view_id: view });
         }
-        let of_app = tab.installing.and_then(|i| i.icon);
-        for icon in tab.icon.into_iter().chain(of_app) {
-            self.out.lock().forget(icon);
-        }
-        let n = tab.window;
-        self.page(|page| {
-            page.remove("view", &format!("page-{t}"));
-            if tab.has_picture {
-                page.remove("buffer", &format!("pixels-{t}"));
-            }
-            if tab.cursor.is_some() {
-                page.remove("buffer", &format!("pointer-{t}"));
-            }
-            if tab.picking.is_some() {
-                page.remove("popup", &format!("pick-{t}"));
-            }
-        });
         if self.picking == Some(t) {
             self.picking = None;
             self.page(|page| page.remove("file-dialog", "pick"));
         }
+        let n = tab.window;
         let is_kept = !address::is_blank(&tab.url) && !self.at(n).is_some_and(|w| w.is_private);
         if is_kept {
             self.closed.push(Mark {
@@ -633,20 +795,22 @@ impl Browser {
             self.closed.drain(..more);
         }
         self.is_changed = true;
-        let Some(window) = self.window(n) else {
-            return;
-        };
-        let at = window.tabs.iter().position(|o| *o == t).unwrap_or(0);
-        window.tabs.retain(|o| *o != t);
-        if window.tabs.is_empty() {
-            return self.drop_window(n);
-        }
-        if window.active == t {
-            let next = window.tabs[at.min(window.tabs.len() - 1)];
-            self.choose(n, next);
-            self.focus_page(next, "");
-        } else {
-            self.draw(n);
+        self.leave_window(n, t, "");
+        // Nothing shows these any more.
+        self.page(|page| {
+            if tab.has_picture {
+                page.remove("buffer", &format!("pixels-{t}"));
+            }
+            if tab.cursor.is_some() {
+                page.remove("buffer", &format!("pointer-{t}"));
+            }
+            if tab.picking.is_some() {
+                page.remove("popup", &format!("pick-{t}"));
+            }
+        });
+        let of_app = tab.installing.and_then(|i| i.icon);
+        for icon in tab.icon.into_iter().chain(of_app) {
+            self.out.lock().forget(icon);
         }
     }
 
@@ -661,6 +825,9 @@ impl Browser {
     }
 
     fn drop_window(&mut self, n: u64) {
+        if self.settings_in == Some(n) {
+            self.settings.close(&self.out);
+        }
         let is_private = self.at(n).is_some_and(|w| w.is_private);
         self.windows.retain(|(id, _)| *id != n);
         self.page(|page| {
@@ -687,12 +854,13 @@ impl Browser {
                 .tabs
                 .get(t)
                 .filter(|tab| !address::is_blank(&tab.url))?;
-            Some(Mark {
+            Some(Open {
                 url: tab.url.clone(),
                 title: tab.title.clone(),
+                is_pinned: tab.is_pinned,
             })
         };
-        let open: Vec<Vec<Mark>> = windows
+        let open: Vec<Tabs> = windows
             .map(|(_, w)| w.tabs.iter().filter_map(mark).collect())
             .filter(|w: &Vec<_>| !w.is_empty())
             .collect();
@@ -717,20 +885,17 @@ impl Browser {
         for (i, tabs) in before.into_iter().enumerate() {
             let n = if i == 0 { n } else { self.open_window(false) };
             let mut first = None;
-            for mark in tabs {
+            for open in tabs {
                 let t = self.id();
                 let tab = Tab {
-                    url: mark.url,
-                    title: mark.title,
+                    url: open.url,
+                    title: open.title,
+                    is_pinned: open.is_pinned,
                     ..Tab::new(n)
                 };
                 self.tabs.insert(t, tab);
-                self.page(|page| {
-                    page.patch_with("view", &format!("pages-{n}"), |page| draw::page(t, page))
-                });
-                if let Some(window) = self.window(n) {
-                    window.tabs.push(t);
-                }
+                self.page(|page| draw::new_tab(n, t, page));
+                self.place_tab(n, t, usize::MAX);
                 first = first.or(Some(t));
             }
             if let Some(first) = first {
@@ -972,8 +1137,7 @@ impl Browser {
         match name {
             "new-tab" => drop(self.open(n, None, seat)),
             "new-window" | "private" => {
-                let n = self.open_window(name == "private");
-                self.open(n, None, seat);
+                self.open_new(name == "private", seat);
             }
             "open-file" => {
                 let props = [
@@ -988,9 +1152,32 @@ impl Browser {
             }
             "address" => self.focus_address(n, seat),
             "close-tab" => {
-                if let Some(t) = front {
+                let Some(t) = front else {
+                    return true;
+                };
+                if !self.tabs[&t].is_pinned {
                     self.close_tab(t);
+                    return true;
                 }
+                // Those that are pinned stay, so it goes on to the others, or closes all.
+                let next = self.at(n).and_then(|w| w.tabs.get(self.pinned(n)).copied());
+                match next {
+                    Some(t) => {
+                        self.choose(n, t);
+                        self.focus_page(t, seat);
+                    }
+                    None => self.close_window(n),
+                }
+            }
+            "pin" => {
+                if let Some(t) = front {
+                    self.pin(t, !self.tabs[&t].is_pinned);
+                }
+            }
+            "all-tabs" => {
+                let seat = (!seat.is_empty()).then(|| val("seat", seat));
+                let id = format!("tabs-{n}");
+                self.page(|page| page.message("overview", &id, seat.as_slice()));
             }
             "close" => self.close_window(n),
             "reopen" => {
@@ -1084,18 +1271,18 @@ impl Browser {
                     .collect();
                 self.page(|page| page.message("customize", &format!("bar-top-{n}"), &seat));
             }
-            "downloads" => self.open_path(&exchange::downloads_folder()),
-            "suggest" | "popups" | "scripts" => {
-                let is_on = match name {
-                    "suggest" => &mut self.suggests,
-                    "popups" => &mut self.blocks_popups,
-                    _ => &mut self.has_scripts,
+            "downloads" => self.open_path(&self.downloads_folder()),
+            "settings" => self.show_settings(Some(n), seat),
+            "suggest" | "popups" | "scripts" | "sidebar" => {
+                let key = match name {
+                    "sidebar" => "tabs-at-the-side",
+                    "suggest" => "suggestions",
+                    "popups" => "block-pop-ups",
+                    _ => "scripts",
                 };
-                *is_on = !*is_on;
-                let value = [val("value", is_on.to_string()), val("type", "bool")];
-                self.page(|page| page.message("set", name, &value));
-                self.apply();
-                self.draw_all();
+                let value = (!self.settings.is(key)).to_string();
+                self.settings.set(key, &value, &self.out);
+                self.follow_settings();
             }
             "install" if !is_private => {
                 if let Some(t) = front {
@@ -1136,9 +1323,8 @@ impl Browser {
             .strip_prefix("with-")
             .and_then(|i| address::ENGINES.get(i.parse::<usize>().ok()?))
         {
-            engine.0.clone_into(&mut self.search);
-            self.page(|page| page.message("set", "search", &[val("value", engine.0)]));
-            self.draw_all();
+            self.settings.set("search", engine.0, &self.out);
+            self.follow_settings();
             return true;
         }
         let place =
@@ -1202,6 +1388,51 @@ impl Browser {
         for (n, t) in fronts {
             self.choose(n, t);
         }
+    }
+
+    // Settings
+
+    pub fn show_settings(&mut self, n: Option<u64>, seat: &str) {
+        if self.settings_in != n {
+            self.settings.close(&self.out);
+        }
+        self.settings_in = n;
+        let parent = n.map_or(String::new(), |n| format!("w-{n}"));
+        self.settings.show(&parent, seat, &self.out);
+    }
+
+    /// One of them has changed.
+    fn follow_settings(&mut self) {
+        self.settings.get("search").clone_into(&mut self.search);
+        self.suggests = self.settings.is("suggestions");
+        self.blocks_popups = self.settings.is("block-pop-ups");
+        self.has_scripts = self.settings.is("scripts");
+        self.has_sidebar = self.settings.is("tabs-at-the-side");
+        self.apply();
+        self.draw_all();
+    }
+
+    fn downloads_folder(&self) -> PathBuf {
+        let own = self.settings.folder("downloads");
+        own.unwrap_or_else(exchange::downloads_folder)
+    }
+
+    /// A window with what people want new ones to have
+    fn open_new(&mut self, is_private: bool, seat: &str) {
+        let n = self.open_window(is_private);
+        let has_page = !is_private && self.settings.get("start") == "page";
+        let page = address::meant(self.settings.get("start-page")).filter(|_| has_page);
+        self.open(n, page.as_deref(), seat);
+    }
+
+    /// The first window, which can have the tabs of the last time
+    pub fn open_first(&mut self, is_private: bool) {
+        let is_before = self.settings.get("start") == "before" && !self.places.before.is_empty();
+        if is_private || !is_before {
+            return self.open_new(is_private, "");
+        }
+        let n = self.open_window(false);
+        self.restore(n, "");
     }
 
     fn apply(&self) {
@@ -1760,7 +1991,7 @@ impl Browser {
                 let mut props = vec![
                     val("mode", "save"),
                     val("name", name),
-                    val("folder", exchange::downloads_folder().to_string_lossy()),
+                    val("folder", self.downloads_folder().to_string_lossy()),
                 ];
                 props.extend(
                     self.windows
@@ -2199,6 +2430,10 @@ impl Browser {
                 }
             }
         });
+        if is_new {
+            // There is something in front of it until then.
+            self.draw_tab(t);
+        }
     }
 
     fn set_cursor(&mut self, t: u64, cursor: &Value) {
@@ -2533,6 +2768,12 @@ impl Browser {
             } else {
                 "forward"
             }),
+            // What is on that key together with Shift depends on the keyboard.
+            Some("Backslash")
+                if has_command && has(props, "mod-shift") && !has(props, "mod-alt") =>
+            {
+                Some("all-tabs")
+            }
             _ => None,
         };
         match mac.or(found.map(|(name, _)| name)) {
@@ -2619,6 +2860,38 @@ impl Browser {
             record! { input_id: id, event: keys::key(is_down, &sent) },
         );
         true
+    }
+
+    /// The place for the page of a tab has another size. It has none while nobody sees it.
+    fn resized(&mut self, t: u64, props: &[Prop]) {
+        let side = |name| number(props, name).unwrap_or(0.0);
+        let (space, ratio) = ((side("width"), side("height")), side("scale").max(0.1));
+        let Some(tab) = self
+            .tabs
+            .get_mut(&t)
+            .filter(|_| space.0 >= 1.0 && space.1 >= 1.0)
+        else {
+            return;
+        };
+        let n = tab.window;
+        tab.space = Some((space, ratio));
+        if self.front(n) != Some(t) {
+            return self.fit(t);
+        }
+        let Some(window) = self.window(n) else {
+            return;
+        };
+        (window.space, window.ratio) = (space, ratio);
+        // The others have the same size once they are shown.
+        for other in window.tabs.clone() {
+            if other != t
+                && let Some(tab) = self.tabs.get_mut(&other)
+            {
+                tab.space = None;
+            }
+            self.fit(other);
+        }
+        self.draw(n);
     }
 
     /// Returns the answer to an event of a page.
@@ -2728,6 +3001,14 @@ impl Browser {
         let seat = get(props, "seat").unwrap_or_default().to_owned();
         let seat = seat.as_str();
         let value = get(props, "value").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return handled(true),
+            Heard::Changed { .. } => {
+                self.follow_settings();
+                return handled(true);
+            }
+        }
         match (id, kind) {
             ("main", _) => return handled(self.app_event(kind, props, seat)),
             ("player", _) => {
@@ -2757,36 +3038,21 @@ impl Browser {
                 self.picked_files(get(props, "paths").unwrap_or_default());
                 return handled(true);
             }
-            ("search" | "suggest" | "popups" | "scripts", "change") => {
-                match id {
-                    "search" => value.clone_into(&mut self.search),
-                    "suggest" => self.suggests = value == "true",
-                    "popups" => self.blocks_popups = value != "false",
-                    _ => self.has_scripts = value != "false",
-                }
-                self.apply();
-                self.draw_all();
-                return handled(true);
-            }
             _ => {}
         }
         let Some((name, n)) = split(id) else {
             return handled(false);
         };
+        if name.starts_with("tab-") {
+            return handled(self.tab_event(n, kind, props, seat));
+        }
         let is_known = match (name, kind) {
             ("page", _) => return self.page_event(n, kind, props),
             ("w", _) => self.window_event(n, kind, props, seat),
             ("body", "keydown") => self.body_key(n, props, seat),
-            ("pages", "resize") => {
-                let side = |name| number(props, name).unwrap_or(0.0);
-                let (space, ratio) = ((side("width"), side("height")), side("scale").max(0.1));
-                let Some(window) = self.window(n).filter(|_| space.0 >= 1.0 && space.1 >= 1.0)
-                else {
-                    return handled(true);
-                };
-                (window.space, window.ratio) = (space, ratio);
-                window.tabs.clone().into_iter().for_each(|t| self.fit(t));
-                self.draw(n);
+            ("tabs", _) => self.tabs_event(n, kind, props, seat),
+            ("stage", "resize") => {
+                self.resized(n, props);
                 true
             }
             ("address-box", "pointerup") => {
@@ -2869,21 +3135,6 @@ impl Browser {
                 }
                 true
             }
-            ("tab", "pointerdown") => {
-                // The middle button closes it.
-                if number(props, "button") == Some(1.0) {
-                    self.close_tab(n);
-                } else if let Some(window) = self.tabs.get(&n).map(|tab| tab.window) {
-                    self.choose(window, n);
-                    self.focus_page(n, seat);
-                }
-                true
-            }
-            ("shut", "pointerdown") => {
-                self.close_tab(n);
-                true
-            }
-            ("sound", "pointerdown") => self.act_on(n, "mute", seat),
             ("card", "keydown") => {
                 let button = self
                     .tabs
@@ -3092,7 +3343,9 @@ impl Browser {
                     let window = self.windows.remove(at);
                     self.windows.push(window);
                 }
-                if let Some(t) = self.front(n) {
+                // The overview has the focus as long as it is open.
+                let t = self.front(n);
+                if let Some(t) = t.filter(|_| !self.at(n).is_some_and(|w| w.has_overview)) {
                     self.focus_page(t, seat);
                 }
             }
@@ -3128,7 +3381,8 @@ impl Browser {
                     self.draw(n);
                 }
                 if was_small != is_small {
-                    self.see(front);
+                    let tabs = self.at(n).map(|w| w.tabs.clone()).unwrap_or_default();
+                    tabs.into_iter().for_each(|t| self.see(t));
                 }
             }
             _ => return false,
@@ -3140,14 +3394,12 @@ impl Browser {
         match kind {
             // Whoever asked shows the window in front, if there is one.
             "activate" if !self.windows.is_empty() => return false,
-            "activate" => {
-                let n = self.open_window(false);
-                self.open(n, None, seat);
+            "activate" => self.open_new(false, seat),
+            "action" if get(props, "name") == Some("settings") => {
+                let n = self.windows.last().map(|(n, _)| *n);
+                self.show_settings(n, seat);
             }
-            "action" => {
-                let n = self.open_window(get(props, "name") == Some("private"));
-                self.open(n, None, seat);
-            }
+            "action" => self.open_new(get(props, "name") == Some("private"), seat),
             "open" => {
                 let paths = get(props, "paths")
                     .unwrap_or_default()

@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 34] = [
+const KEYS: [(&str, &str, &str); 42] = [
     ("desktop", "wallpaper", ""),
     ("desktop", "wallpaper-dark", ""),
     ("desktop", "fit", "cover"),
@@ -24,6 +24,7 @@ const KEYS: [(&str, &str, &str); 34] = [
     ("dock", "minimize-into-app", "false"),
     ("panel", "hide", "fullscreen"),
     ("panel", "logo", ""),
+    ("panel", "do-not-disturb", "false"),
     ("calendar", "week-starts-on", "auto"),
     ("windows", "buttons", "left"),
     ("windows", "handle", "auto"),
@@ -43,6 +44,13 @@ const KEYS: [(&str, &str, &str); 34] = [
     ("capture", "shadow", "true"),
     ("capture", "computer-sound", "false"),
     ("capture", "pictures-per-second", "30"),
+    ("clipboard", "history", "true"),
+    ("clipboard", "paste", "true"),
+    ("clipboard", "menu-bar", "true"),
+    ("clipboard", "count", "200"),
+    ("clipboard", "days", "7"),
+    ("clipboard", "pictures", "true"),
+    ("clipboard", "save", "false"),
 ];
 
 /// What they are now, in the order of [`KEYS`]

@@ -5,7 +5,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::{Rows, card, checkbox, row, select, slider, swatch, wide_row};
+use crate::parts::{Rows, card, row, select, slider, swatch, switch, wide_row};
 
 /// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
 const ACCENTS: [(&str, &str); 9] = [
@@ -159,7 +159,7 @@ pub fn draw(look: &[Prop], themes: &[(String, String)], page: &mut Page) {
         for (id, label, is_on) in boxes {
             rows.next(page);
             row(&format!("{id}-r"), label, "", page, |page| {
-                checkbox(id, is_on, page);
+                switch(id, is_on, page);
             });
         }
     });

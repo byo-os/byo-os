@@ -188,3 +188,14 @@ fn without_a_file() {
         "{out}"
     );
 }
+
+#[test]
+fn settings() {
+    let mut t = unlocked();
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    t.send("!change 0 preference-in-length value=32 !change 1 preference-in-readable checked=true");
+    t.send("!press 0 preferences-done !activate 1 menu-new");
+    let out = t.send("!press 1 do-generate");
+    assert!(out.contains("length=32 symbols=true readable"), "{out}");
+}

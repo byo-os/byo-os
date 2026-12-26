@@ -11,3 +11,8 @@ MimeType=video/mp4;video/x-matroska;video/webm;video/quicktime;video/x-msvideo;v
 StartupWMClass=org.byo.Player
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-player --settings

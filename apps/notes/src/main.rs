@@ -9,6 +9,7 @@ mod markdown;
 mod names;
 mod note;
 mod search;
+mod settings;
 mod store;
 mod words;
 
@@ -22,6 +23,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use jiff::{Timestamp, Zoned};
 
 use markdown::Rich;
@@ -112,6 +114,7 @@ enum Sure {
 
 struct Notes {
     out: SharedOut,
+    settings: Settings,
     client: String,
     store: Store,
     now: Zoned,
@@ -179,17 +182,12 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
 
 impl Notes {
     fn new(out: SharedOut, client: String, store: Store, now: Zoned) -> Self {
-        out.batch(|em| {
-            em.upsert("app", "main", &[val("app-id", APP)])?;
-            let sort = [
-                val("domain", "notes"),
-                val("key", "sort"),
-                val("default", "changed"),
-            ];
-            em.upsert("setting", "sort", &sort)
-        });
+        out.batch(|em| em.upsert("app", "main", &[val("app-id", APP)]));
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
             client,
             store,
             now,
@@ -593,10 +591,15 @@ impl Notes {
         match self.store.create(&self.folder(), "", "") {
             Ok(path) => {
                 self.step = Step::Note;
-                self.done(Some(path));
+                self.look();
+                self.load(Some(path));
                 if let Some(open) = &mut self.open {
                     open.is_new = true;
+                    let style = format!("0 {}", self.settings.get("begin-with"));
+                    open.first = Rich::from_field("", "", &style);
+                    open.content.rich = open.first.clone();
                 }
+                self.draw();
                 self.write_in(seat);
             }
             Err(e) => {
@@ -610,8 +613,26 @@ impl Notes {
     fn folder(&self) -> String {
         match &self.place {
             Place::Folder(folder) => folder.clone(),
-            _ => String::new(),
+            _ => {
+                let usual = self.settings.get("folder");
+                // It may be gone.
+                let mut folders = self.store.folders.iter();
+                folders.find(|f| *f == usual).cloned().unwrap_or_default()
+            }
         }
+    }
+
+    fn show_settings(&mut self, seat: &str) {
+        if !self.is_open {
+            // Nobody has looked at the files yet.
+            self.look();
+        }
+        let targets = self.targets();
+        let folders = targets.iter().filter(|(folder, _)| !folder.is_empty());
+        let folders = folders.map(|(folder, label)| (&**folder, &**label));
+        self.settings.offer("folder", folders, &self.out);
+        let parent = if self.is_open { "w" } else { "" };
+        self.settings.show(parent, seat, &self.out);
     }
 
     /// Give the focus to the text.
@@ -1201,11 +1222,11 @@ impl Notes {
             "link-cancel" => self.end_link(),
             "sort-changed" | "sort-title" => {
                 self.sorts_by_title = name == "sort-title";
-                let value = [val("value", &name["sort-".len()..])];
-                self.page(|page| page.message("set", "sort", &value));
+                self.settings.set("sort", &name["sort-".len()..], &self.out);
                 self.arrange();
                 self.draw();
             }
+            "settings" => self.show_settings(seat),
             "folders" => {
                 self.step = Step::Folders;
                 self.draw();
@@ -1273,6 +1294,7 @@ impl Notes {
         if !self.leave() {
             return false;
         }
+        self.settings.close(&self.out);
         self.is_open = false;
         self.page(|page| {
             page.remove("menu", "bar");
@@ -1286,6 +1308,18 @@ impl Notes {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
         let at = |name| number(props, name).unwrap_or(0.0).max(0.0) as usize;
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, .. } => {
+                if key == "sort" {
+                    self.sorts_by_title = self.settings.get("sort") == "title";
+                    self.arrange();
+                    self.draw();
+                }
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "activate") => self.show(),
             ("main", "open") => {
@@ -1296,10 +1330,8 @@ impl Notes {
             }
             ("main", "share") => return self.receive(props),
             ("main", "quit") => return self.close(),
-            ("sort", "change") => {
-                self.sorts_by_title = value == "title";
-                self.arrange();
-                self.draw();
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.show_settings(seat);
             }
             ("trouble", "close") => self.page(|page| page.remove("notification", "trouble")),
             ("w", "close") => {
@@ -1568,7 +1600,7 @@ impl Notes {
                 let mut answer = vec![val("handled", handled.to_string())];
                 answer.extend(self.action.take().map(|a| val("action", a)));
                 self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
-                return self.is_open;
+                return self.is_open || self.settings.is_open();
             }
             _ => {}
         }
@@ -1640,8 +1672,13 @@ fn main() {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         let _ = sender.send(Input::End);
     });
-    notes.show();
-    let files = std::env::args().skip(1);
+    let (wants, files): (Vec<_>, Vec<_>) =
+        std::env::args().skip(1).partition(|a| a == "--settings");
+    match wants.is_empty() {
+        true => notes.show(),
+        false => notes.show_settings(""),
+    }
+    let files = files.into_iter();
     let files: Vec<_> = files.filter_map(|a| std::path::absolute(a).ok()).collect();
     notes.import(&files, "");
     loop {

@@ -39,6 +39,11 @@ pub struct Installing {
 #[derive(Default)]
 pub struct Tab {
     pub window: u64,
+    /// It is a small one before all others, and isn't closed by accident.
+    pub is_pinned: bool,
+    /// How large its page is, and how many pixels of the screen are one of ours, if that is known
+    /// better than for the whole window
+    pub space: Option<((f64, f64), f64)>,
     /// What the engine calls it. There is none until there is an address.
     pub view: Option<u64>,
     pub url: String,
@@ -101,6 +106,14 @@ impl Tab {
             (_, "") if address::is_blank(&self.url) => "New tab".into(),
             (_, "") => address::show(&self.url),
             (_, title) => title.to_owned(),
+        }
+    }
+
+    /// The icon if the page has none
+    pub fn symbol(&self) -> &'static str {
+        match self.is_history() {
+            true => "sf:clock fd:document-open-recent",
+            false => "sf:globe fd:applications-internet",
         }
     }
 

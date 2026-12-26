@@ -515,7 +515,16 @@ impl Menus {
                 for (i, action) in children.enumerate() {
                     let does = Does::Launch(app.id.clone(), Some(text(action, "name").into()));
                     let id = format!("app-start-{i}");
-                    making.item(page, &id, text(action, "label"), &[], Some(does));
+                    // All of ours have that key.
+                    let has_key = is_ours(&app) && text(action, "name") == "settings";
+                    let keys = has_key.then(|| val("shortcut", "Ctrl+,"));
+                    making.item(
+                        page,
+                        &id,
+                        text(action, "label"),
+                        keys.as_slice(),
+                        Some(does),
+                    );
                     has_some = true;
                 }
             }

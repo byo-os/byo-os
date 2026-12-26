@@ -12,3 +12,8 @@ StartupWMClass=org.byo.Contacts
 X-BYO-Protocol=true
 X-BYO-Share=text/vcard;
 OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-address-book --settings

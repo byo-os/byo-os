@@ -6,7 +6,7 @@ use byo::parser::parse;
 use byo_kit::out::test_out;
 
 use super::*;
-use crate::places::{Mark, Places};
+use crate::places::{Open, Places};
 use crate::wire::{Schema, Writer};
 
 type Sent = Rc<RefCell<VecDeque<(String, Value)>>>;
@@ -68,7 +68,7 @@ impl Test {
             take: Box::new(take),
             sent,
         };
-        test.send("!resize 0 pages-1 width=800 height=600 scale=2");
+        test.send("!resize 0 stage-2 width=800 height=600 scale=2");
         test
     }
 
@@ -238,26 +238,24 @@ fn keys_are_for_the_page_first() {
 fn tabs_and_windows_come_and_go() {
     let mut t = Test::new();
     t.go("a.org");
-    t.hear(
+    let first = t.hear(
         "view_state_changed",
         says("https://a.org/", "A", false, false),
     );
     let out = t.hear("app_open_url_in_new_tab", record! { url: "https://b.org/", activate_tab: Value::Choice("No".into(), 1), source_view_id: Some(VIEW) });
-    assert!(
-        out.contains("content=A") && out.contains("content=b.org"),
-        "{out}"
-    );
+    assert!(first.contains("label=A"), "{first}");
+    assert!(out.contains("label=b.org"), "{out}");
     let new = *t.browser.tabs.keys().max().unwrap();
     assert_eq!(t.browser.front(1), Some(2));
     let out = t.send("!keydown 0 page-2 key=2 code=Digit2 mod-meta");
     assert_eq!(t.browser.front(1), Some(new));
     assert!(
-        out.contains("@view page-2 class=hidden") && out.contains(&format!(".focus page-{new}")),
+        out.contains(&format!("active=tab-1-{new}")) && out.contains(&format!(".focus page-{new}")),
         "{out}"
     );
     // It is asked first.
     t.sent();
-    t.send(&format!("!pointerdown 0 shut-{new}"));
+    t.send(&format!("!close 0 tab-1-{new}"));
     assert_eq!(t.got("view_request_close").get("view_id").id(), 103);
     let out = t.hear(
         "view_request_before_unload",
@@ -268,7 +266,7 @@ fn tabs_and_windows_come_and_go() {
     assert!(t.got("view_answer").get("answer").flag());
     let out = t.hear("view_close", record! { view_id: 103u64 });
     assert!(
-        out.contains(&format!("-view page-{new}")) && out.contains(".focus page-2"),
+        out.contains(&format!("-tab tab-1-{new}")) && out.contains(".focus page-2"),
         "{out}"
     );
     t.got("destroy_view");
@@ -545,9 +543,10 @@ fn the_engine_may_crash_or_not_be_there() {
         Places::default(),
         Box::new(|_| Err(String::new())),
     );
-    browser.places.before = vec![vec![Mark {
+    browser.places.before = vec![vec![Open {
         url: "https://a.org/".into(),
         title: "A".into(),
+        is_pinned: false,
     }]];
     browser.start();
     let n = browser.open_window(false);
@@ -674,4 +673,157 @@ fn sharing() {
         "{out}"
     );
     assert!(t.send("!done 0 share-1").contains("-share share-1"));
+}
+
+/// Three tabs in the window 1, of which the first is 2 and shown. Returns the others.
+fn three(t: &mut Test) -> (u64, u64) {
+    t.go("a.org");
+    let mut open = |url: &str| {
+        let url = url.to_owned();
+        t.hear("app_open_url_in_new_tab", record! { url: url, activate_tab: Value::Choice("No".into(), 1), source_view_id: Some(VIEW) });
+        *t.browser.tabs.keys().max().unwrap()
+    };
+    // Each is next to the one it comes from.
+    let last = open("https://c.org/");
+    (open("https://b.org/"), last)
+}
+
+#[test]
+fn tabs_have_an_order() {
+    let mut t = Test::new();
+    let (b, c) = three(&mut t);
+    let order = |t: &Test| t.browser.at(1).unwrap().tabs.clone();
+    assert_eq!(order(&t), [2, b, c]);
+    let out = t.send(&format!("!move 0 tab-1-{c} index=0"));
+    assert!(
+        out.contains(&format!("order=\"tab-1-{c} tab-1-2 tab-1-{b}\"")),
+        "{out}"
+    );
+    // The pinned ones are the first, and stay there.
+    let out = t.send(&format!("!pin 0 tab-1-{b} pinned=true"));
+    assert!(out.contains(" pinned"), "{out}");
+    assert_eq!(order(&t), [b, c, 2]);
+    t.send("!move 1 tab-1-2 index=0");
+    assert_eq!(order(&t), [b, 2, c]);
+    // They aren't closed by accident.
+    t.send(&format!("!select 0 tab-1-{b} seat=c:s"));
+    t.sent();
+    t.send("!activate 0 menu-close-tab-1");
+    assert_eq!(t.browser.front(1), Some(2));
+    assert!(t.sent().iter().all(|(n, _)| n != "view_request_close"));
+    t.send(&format!("!pin 1 tab-1-{b} pinned=false"));
+    assert_eq!(order(&t), [b, 2, c]);
+    let out = t.send("!change 0 preference-tabs-at-the-side value=true");
+    assert!(out.contains("orientation=vertical"), "{out}");
+}
+
+#[test]
+fn tabs_go_to_other_windows() {
+    let mut t = Test::new();
+    let (b, c) = three(&mut t);
+    t.sent();
+    let out = t.send(&format!("!detach 0 tab-1-{b} x=300 y=200 seat=c:s"));
+    let n = t.browser.windows.last().unwrap().0;
+    assert!(out.contains(" x=200 y=180"), "{out}");
+    // What is in it goes there before the place where it was goes.
+    let at = |text: &str| {
+        out.find(text)
+            .unwrap_or_else(|| panic!("no {text} in {out}"))
+    };
+    assert!(at(&format!("+tab tab-{n}-{b} ")) < at(&format!("-tab tab-1-{b}")));
+    assert!(out.contains(&format!("+view hold-{b}")));
+    assert!(!out.contains(&format!("+view page-{b}")), "{out}");
+    // The page stays as it is.
+    let sent = t.sent();
+    let names: Vec<&str> = sent.iter().map(|(n, _)| n.as_str()).collect();
+    let is_new = |n: &&str| matches!(*n, "destroy_view" | "create_view" | "view_load");
+    assert!(!names.iter().any(is_new), "{names:?}");
+    assert_eq!(t.browser.front(n), Some(b));
+
+    // The shown one goes there, too, and what the window has only once stays.
+    let out = t.send(&format!("!attach 0 tabs-{n} tab=tab-1-2 index=1 seat=c:s"));
+    let hold = format!("@view hold-{c} {{");
+    assert!(
+        out.find(&hold).unwrap() < out.find("-tab tab-1-2").unwrap(),
+        "{out}"
+    );
+    assert_eq!(t.browser.at(n).unwrap().tabs, [b, 2]);
+    // Without any, the window goes.
+    let out = t.send(&format!("!attach 1 tabs-{n} tab=tab-1-{c} index=2"));
+    assert!(
+        out.contains("-app-window w-1") && t.browser.windows.len() == 1,
+        "{out}"
+    );
+    assert_eq!(t.browser.at(n).unwrap().tabs, [b, 2, c]);
+
+    // Private windows have nothing to do with it.
+    t.send(&format!("!activate 0 menu-private-{n}"));
+    let private = t.browser.windows.last().unwrap().0;
+    t.send(&format!("!attach 2 tabs-{private} tab=tab-{n}-{b} index=0"));
+    assert_eq!(t.browser.at(n).unwrap().tabs.len(), 3);
+}
+
+#[test]
+fn pages_draw_for_the_overview() {
+    let mut t = Test::new();
+    three(&mut t);
+    t.sent();
+    let visible = |t: &Test| {
+        let sent = t.sent();
+        let all = sent
+            .iter()
+            .filter(|(n, _)| n == "view_set_system_visibility_state");
+        all.filter(|(_, v)| v.get("visibility_state").text() == "visible")
+            .count()
+    };
+    t.send("!overview 0 tabs-1 open seat=c:s");
+    assert_eq!(visible(&t), 3);
+    t.send("!overview 1 tabs-1 seat=c:s");
+    assert_eq!(visible(&t), 1);
+    // Something that has to be seen closes it.
+    t.send("!overview 2 tabs-1 open");
+    t.sent();
+    let out = t.send("!press 0 do-new-tab-1");
+    assert!(out.contains(".overview tabs-1"), "{out}");
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    let out = t.send("!activate 0 menu-settings-1 seat=c:s");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("parent=w-1"), "{out}");
+    t.sent();
+    let out = t.send("!change 0 preference-in-scripts checked=false");
+    assert!(out.contains(".set preference-scripts value=false"), "{out}");
+    assert!(!t.browser.has_scripts);
+    t.got("set_scripting_enabled");
+    let out = t.send("!activate 1 menu-popups-1");
+    assert!(
+        out.contains(".set preference-block-pop-ups value=false"),
+        "{out}"
+    );
+
+    t.send("!change 1 preference-in-start value=page");
+    t.send("!change 2 preference-in-start-page value=example.org");
+    t.sent();
+    t.send("!activate 2 menu-private-1");
+    assert!(t.sent().iter().all(|(n, _)| n != "view_load"));
+    t.send("!activate 3 menu-new-window-1");
+    assert_eq!(t.got("view_load").get("url").text(), "https://example.org");
+}
+
+#[test]
+fn what_was_open_last() {
+    let mut t = Test::new();
+    t.send("!change 0 preference-start value=before");
+    t.browser.places.before = vec![vec![Open {
+        url: "https://a.org/".into(),
+        title: "A".into(),
+        is_pinned: false,
+    }]];
+    t.browser.open_first(false);
+    let (_, window) = t.browser.windows.last().unwrap();
+    assert_eq!(window.tabs.len(), 1);
+    assert_eq!(t.browser.tabs[&window.tabs[0]].url, "https://a.org/");
 }

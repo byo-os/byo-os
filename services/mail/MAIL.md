@@ -112,8 +112,18 @@ are its SHA-256. If the server has another one later, it is refused again.
 
 ## Settings
 
-In the domain `mail` of the [settings](../settings/SETTINGS.md): `send-delay` in seconds (10), `notify` (true), and `check-every` in minutes (5), for servers that
-don't tell when there is something new.
+They are in the domain `mail` of the [settings](../settings/SETTINGS.md), and `byo-mailbox` shows them with Ctrl+,:
+
+| Key | Default | |
+|---|---|---|
+| `check-every` | `5` | in minutes, for servers that don't tell when there is something new |
+| `notify` | `true` | whether there are notifications about new mail |
+| `send-delay` | `10` | for how many seconds sending something can be undone |
+| `conversations` | `true` | whether a conversation is one row of the list |
+| `pictures` | `ask` | `always` or `never` load pictures of websites, or only if someone presses “Show pictures” |
+
+The last two are only for the app. With `always`, pictures of junk still aren't loaded by themselves, nor if there is a warning about the sender. Other apps
+that show mail should do the same.
 
 ## Files
 

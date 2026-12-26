@@ -10,7 +10,7 @@ Categories=System;Monitor;
 StartupWMClass=org.byo.TaskManager
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=processes;performance;energy;tasks;
+Actions=processes;performance;energy;tasks;settings;
 
 [Desktop Action processes]
 Name=Processes
@@ -27,3 +27,7 @@ Exec=byo-task-manager --energy
 [Desktop Action tasks]
 Name=Tasks
 Exec=byo-task-manager --tasks
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-task-manager --settings

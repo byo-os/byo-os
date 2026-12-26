@@ -163,3 +163,44 @@ fn no_view_takes_the_place_of_the_app() {
     assert!(out.contains("+app main "), "{out}");
     assert!(!out.contains("+view main "), "{out}");
 }
+
+#[test]
+fn sharing_an_event() {
+    let mut t = Test::new();
+    assert!(!t.send("!activate 0 menu-share").contains("+share"));
+    t.send("!pointerdown 0 days x=350 y=340 button=0 !pointerup 0 days x=350 y=340");
+    let out = t.send("!activate 1 menu-share seat=c:s");
+    assert!(
+        out.contains("+share share parent=w title=Dinner text="),
+        "{out}"
+    );
+    assert!(
+        out.contains("Thursday, 24 December 2026, 18:00 – 21:00\\nAna"),
+        "{out}"
+    );
+    assert!(t.send("!done 0 share").contains("-share share"));
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    let out = t.send("!change 0 preference-view value=week");
+    assert!(out.contains("?events"), "{out}");
+    assert!(t.0.mode == Mode::Week);
+    // Only when it begins
+    t.send("!change 1 preference-view value=day");
+    assert!(t.0.mode == Mode::Week);
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    let out = t.send("!change 2 preference-in-remind value=none");
+    assert!(out.contains(".set preference-remind value=none"), "{out}");
+    t.send("!change 3 preference-in-length value=30");
+    let out = t.send("!press 0 preferences-done");
+    assert!(out.contains("-app-window preferences"), "{out}");
+    let out = t.send("!activate 1 menu-new");
+    assert!(
+        out.contains("start=2026-12-24T11:00 end=2026-12-24T11:30"),
+        "{out}"
+    );
+    assert!(!out.contains("remind="), "{out}");
+}

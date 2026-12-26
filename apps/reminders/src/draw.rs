@@ -29,6 +29,9 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("newlist", "New list", "Ctrl+Alt+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
+            ("share", "Share…", ""),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -101,7 +104,7 @@ pub const MENUS: [(&str, &[Item]); 6] = [
 ];
 
 /// What the right button shows for a reminder
-const FOR_TODO: [Item; 12] = [
+const FOR_TODO: [Item; 13] = [
     ("done", "Completed", ""),
     ("flag", "Flagged", ""),
     LINE,
@@ -112,6 +115,7 @@ const FOR_TODO: [Item; 12] = [
     ("part", "New part of this", ""),
     ("outdent", "Take it out", ""),
     ("info", "Show details", ""),
+    ("share", "Share…", ""),
     LINE,
     ("delete", "Delete", ""),
 ];
@@ -954,7 +958,7 @@ pub fn can(reminders: &Reminders, name: &str) -> bool {
     let is_there = reminders.service.is_some();
     match name.split_once('-').map_or(name, |(first, _)| first) {
         "part" | "done" | "flag" | "delete" | "due" | "priority" | "to" => can_change,
-        "info" => chosen.is_some(),
+        "info" | "share" => chosen.is_some(),
         "outdent" => can_change && chosen.is_some_and(|t| !t.parent.is_empty()),
         "up" | "down" | "indent" => can_change && reminders.is_arrangeable(),
         "list" => {

@@ -44,6 +44,8 @@ pub enum Order {
     Watch(Option<Watch>),
     Details(u32),
     End(Victim),
+    /// How often to look at the processes
+    Every(Duration),
 }
 
 /// A process that should end
@@ -386,16 +388,27 @@ impl Sampler {
 }
 
 /// When everything was measured last, and when the processes were
-#[derive(Default)]
 struct Last {
     all: Option<Instant>,
     processes: Option<Instant>,
+    /// How long until the processes are measured again
+    every: Duration,
+}
+
+impl Default for Last {
+    fn default() -> Self {
+        Self {
+            all: None,
+            processes: None,
+            every: PROCESSES,
+        }
+    }
 }
 
 impl Last {
     /// Whether it is time for the processes, too. Clocks aren't that exact.
     fn wants_processes(&self, what: Watch, now: Instant) -> bool {
-        let is_time = |at: Instant| now.saturating_duration_since(at) + LEAST >= PROCESSES;
+        let is_time = |at: Instant| now.saturating_duration_since(at) + LEAST >= self.every;
         what != Watch::Computer && self.processes.is_none_or(is_time)
     }
 
@@ -406,7 +419,7 @@ impl Last {
         } else {
             self.all
         };
-        let is_fresh = before.is_some_and(|b| now.saturating_duration_since(b) <= 2 * PROCESSES);
+        let is_fresh = before.is_some_and(|b| now.saturating_duration_since(b) <= 2 * self.every);
         if is_fresh { STEP } else { SOON }
     }
 }
@@ -431,6 +444,7 @@ pub fn run(orders: &Receiver<Order>, tell: impl Fn(News)) {
                 }
                 watch = new;
             }
+            Ok(Order::Every(every)) => last.every = every,
             Ok(Order::Details(pid)) => {
                 if let Some(details) = sampler.details(pid) {
                     tell(News::Details(Box::new(details)));
@@ -456,7 +470,9 @@ pub fn run(orders: &Receiver<Order>, tell: impl Fn(News)) {
                 if has_processes {
                     // The second one comes with the next sample.
                     last.processes = (wait != SOON).then_some(sample.at);
-                    last.processes = last.processes.or(Some(sample.at - PROCESSES + SOON));
+                    last.processes = last
+                        .processes
+                        .or((sample.at + SOON).checked_sub(last.every));
                 }
                 tell(News::Sample(Box::new(sample)));
             }
@@ -506,6 +522,7 @@ mod tests {
         let last = Last {
             all: Some(at(1000)),
             processes: Some(at(0)),
+            ..Last::default()
         };
         assert!(!last.wants_processes(Watch::Processes, at(1000)));
         assert!(last.wants_processes(Watch::Processes, at(1990)));

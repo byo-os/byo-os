@@ -660,3 +660,31 @@ fn sharing() {
     let chat = t.app.chat().unwrap();
     assert_eq!((chat.draft.as_str(), chat.with.len()), (text, 1));
 }
+
+#[test]
+fn settings() {
+    let mut t = Test::new("");
+    let other = Agent {
+        id: "other".into(),
+        name: "Other".into(),
+        ..fake("")
+    };
+    t.app.agents.push(other);
+    t.app.save_agents();
+    t.app.open();
+    // It was asked for already, but nobody has written anything.
+    let folder = t.folder.to_string_lossy().into_owned();
+    t.send(&format!(
+        "!change 0 preference-agent value=other !change 1 preference-folder value=\"{folder}\""
+    ));
+    let Some(Sheet::New { agent, folder, .. }) = &t.app.sheet else {
+        panic!("a new session");
+    };
+    assert_eq!(agent, "other");
+    assert_eq!(*folder, paths::show(&t.folder));
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("other=Other"), "{out}");
+    let out = t.send("!press 0 preferences-done !activate 1 menu-thoughts");
+    assert!(out.contains(".set preference-thoughts value=true"), "{out}");
+}

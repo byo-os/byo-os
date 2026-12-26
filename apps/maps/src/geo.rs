@@ -67,6 +67,14 @@ impl Place {
     pub fn link(self, zoom: f64) -> String {
         format!("geo:{:.5},{:.5}?z={:.0}", self.lat, self.lon, zoom)
     }
+
+    /// For people who may not have a program for the others
+    pub fn web_link(self, zoom: f64) -> String {
+        let Self { lat, lon } = self;
+        format!(
+            "https://www.openstreetmap.org/?mlat={lat:.5}&mlon={lon:.5}#map={zoom:.0}/{lat:.5}/{lon:.5}"
+        )
+    }
 }
 
 impl Point {

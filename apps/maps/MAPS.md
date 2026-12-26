@@ -68,7 +68,8 @@ be a deliberate and informed decision of the developer. So whoever ships BYO/OS 
 
 ## Settings
 
-In the domain `maps`, with `byo-settings write maps …` or the config editor:
+In the domain `maps`. The app has a sheet for the last four (Ctrl+,). The servers are set with
+`byo-settings write maps …` or the config editor:
 
 | Key | | Without it |
 |---|---|---|

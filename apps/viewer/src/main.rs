@@ -9,6 +9,7 @@
 mod dialogs;
 mod layout;
 mod marks;
+mod settings;
 mod tools;
 
 use std::collections::{BTreeMap, HashMap};
@@ -19,6 +20,7 @@ use byo::{Command, Prop};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::types;
 use dialogs::{After, Dialog, Question};
 use layout::{Document, Look, Spot, Zoom};
@@ -54,6 +56,9 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("save-copy", "Save a copy…", "Ctrl+Shift+S"),
             LINE,
             ("print", "Print…", "Ctrl+P"),
+            ("share", "Share…", ""),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -217,8 +222,10 @@ struct Window {
     zoom: Zoom,
     space: (f64, f64),
     scroll: (f64, f64),
-    /// Whether to show the sidebar, if someone has said so
+    /// Whether to show the sidebar, if someone has said so. Documents have one without that if
+    /// `lists_pages`.
     sidebar: Option<bool>,
+    lists_pages: bool,
     /// The items of the sidebar that it wants
     range: (usize, usize),
     pages: Parts,
@@ -328,7 +335,7 @@ impl Window {
     }
 
     fn has_sidebar(&self) -> bool {
-        self.sidebar.unwrap_or(self.has_pages()) && self.count() > 1
+        self.sidebar.unwrap_or(self.has_pages() && self.lists_pages) && self.count() > 1
     }
 
     /// The page in the middle
@@ -351,6 +358,8 @@ enum Then {
     /// It is in the place of the old one, or a copy.
     Go(After),
     Print,
+    /// For this seat
+    Share(String),
     Crop,
 }
 
@@ -376,6 +385,7 @@ struct Viewer {
     has_motion: bool,
     /// Everything should end, but there may still be questions.
     is_quitting: bool,
+    settings: Settings,
 }
 
 impl Viewer {
@@ -384,6 +394,8 @@ impl Viewer {
             em.observe("appearance")?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             windows: BTreeMap::new(),
@@ -395,6 +407,7 @@ impl Viewer {
             saving: BTreeMap::new(),
             has_motion: true,
             is_quitting: false,
+            settings,
         }
     }
 
@@ -477,6 +490,7 @@ impl Viewer {
             space: (0.0, 0.0),
             scroll: (0.0, 0.0),
             sidebar: None,
+            lists_pages: self.settings.is("pages"),
             range: (0, 0),
             pages: Parts::default(),
             list: None,
@@ -513,7 +527,10 @@ impl Viewer {
         window.is_marking = false;
         window.round += 1;
         window.document = Document::default();
-        window.zoom = Zoom::Fit;
+        window.zoom = match self.settings.get("zoom") {
+            "actual" => Zoom::Times(1.0),
+            _ => Zoom::Fit,
+        };
         window.zooming = None;
         window.scroll = (0.0, 0.0);
         let path = window.path().to_owned();
@@ -825,6 +842,21 @@ impl Viewer {
     }
 
     /// Something from the menu, the toolbar or a key. Returns whether there is such a thing.
+    /// Something is set to another value. What is open already only gets it if it was opened before
+    /// anyone could say it.
+    fn set(&mut self, key: &str, is_first: bool) {
+        let all: Vec<u64> = self.windows.keys().copied().collect();
+        let lists_pages = self.settings.is("pages");
+        let is_actual = self.settings.get("zoom") == "actual";
+        for n in all {
+            match key {
+                "pages" => self.change(n, |w| w.lists_pages = lists_pages),
+                "zoom" if is_first && is_actual => self.change(n, |w| w.zoom = Zoom::Times(1.0)),
+                _ => {}
+            }
+        }
+    }
+
     fn act(&mut self, n: u64, name: &str, seat: &str) -> bool {
         let Some(window) = self.windows.get(&n) else {
             return false;
@@ -848,6 +880,7 @@ impl Viewer {
             "save" => return self.save(n, After::Nothing),
             "save-copy" => return self.save_copy(n, After::Nothing),
             "print" => return self.print(n),
+            "share" => return self.share(n, seat),
             "crop" => return self.crop(n),
             "previous" => self.go(n, here.saturating_sub(1)),
             "next" => self.go(n, here + 1),
@@ -886,6 +919,7 @@ impl Viewer {
                 self.is_asking = true;
                 self.page(|page| page.put("file-dialog", &format!("ask{n}"), &props));
             }
+            "settings" => self.settings.show(&format!("w{n}"), seat, &self.out),
             "close" => self.leave(n, After::Close),
             _ => return false,
         }
@@ -1165,7 +1199,7 @@ impl Viewer {
                 page.put(kind, &id, &props);
             }
             // These are opened by those who know what is in them.
-            Dialog::Print | Dialog::Crop => {}
+            Dialog::Print | Dialog::Share | Dialog::Crop => {}
         }
         window.dialog = Some(dialog);
         page.send(&self.out);
@@ -1279,6 +1313,10 @@ impl Viewer {
                 self.draw(n);
                 self.open_print(n, &path);
             }
+            Then::Share(seat) => {
+                self.draw(n);
+                self.open_share(n, &path, &seat);
+            }
             Then::Crop => {
                 self.draw(n);
                 self.open_crop(n, &path);
@@ -1324,6 +1362,37 @@ impl Viewer {
             ),
         ];
         self.page(|page| page.put("print-dialog", &format!("print{n}"), &props));
+    }
+
+    fn share(&mut self, n: u64, seat: &str) -> bool {
+        let Some(window) = self.windows.get(&n) else {
+            return false;
+        };
+        let path = window.path().to_owned();
+        match window.marks.is_empty() {
+            true => self.open_share(n, &path, seat),
+            // What one sees is what others get.
+            false => return self.write_marks(n, None, Then::Share(seat.to_owned())),
+        }
+        true
+    }
+
+    /// `path` has a name that means nothing if it is only there for this.
+    fn open_share(&mut self, n: u64, path: &Path, seat: &str) {
+        self.open_dialog(n, Dialog::Share);
+        let Some(window) = self.windows.get(&n) else {
+            return;
+        };
+        let name = window
+            .path()
+            .with_extension(path.extension().unwrap_or_default());
+        let mut props = vec![
+            val("parent", format!("w{n}")),
+            val("paths", path.to_string_lossy()),
+            val("name", name_of(&name)),
+        ];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", &format!("share{n}"), &props));
     }
 
     fn crop(&mut self, n: u64) -> bool {
@@ -1407,7 +1476,7 @@ impl Viewer {
                     }
                 }
             },
-            Dialog::Ask(Question::Error(..)) | Dialog::Print => {}
+            Dialog::Ask(Question::Error(..)) | Dialog::Print | Dialog::Share => {}
             Dialog::SaveMarks(after) => {
                 if self.windows.get(&n).is_some_and(|w| w.marks.is_empty()) {
                     return self.copy_file(n, Path::new(answer));
@@ -1434,7 +1503,9 @@ impl Viewer {
                 (Some("Enter"), Dialog::Ask(question)) => question.answers().last().map(|a| a.0),
                 _ => return false,
             },
-            ("save" | "crop" | "print" | "question", "close") | ("print", "print") => None,
+            ("save" | "crop" | "print" | "share" | "question", "close")
+            | ("print", "print")
+            | ("share", "done") => None,
             _ => return false,
         };
         let answer = answer.filter(|a| *a != "cancel").map(str::to_owned);
@@ -1474,6 +1545,7 @@ impl Viewer {
 
     fn close(&mut self, n: u64) {
         self.close_dialog(n);
+        self.settings.close(&self.out);
         self.drop_kept(n);
         self.windows.remove(&n);
         self.page(|page| {
@@ -1532,7 +1604,8 @@ impl Viewer {
     }
 
     fn is_done(&self) -> bool {
-        self.windows.is_empty() && (!self.is_asking || self.is_quitting)
+        let waits = self.is_asking || self.settings.is_open();
+        self.windows.is_empty() && (!waits || self.is_quitting)
     }
 
     /// Returns whether it was handled.
@@ -1543,10 +1616,19 @@ impl Viewer {
             match kind {
                 "open" => self.open(paths.map(PathBuf::from).collect()),
                 "activate" if self.windows.is_empty() => self.ask(),
+                "action" if get(props, "name") == Some("settings") => self.show_settings(seat),
                 "quit" => self.quit(),
                 _ => return false,
             }
             return true;
+        }
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, is_first } => {
+                self.set(key, is_first);
+                return true;
+            }
         }
         let at = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
         let (part, rest) = id.split_at(at);
@@ -1574,7 +1656,8 @@ impl Viewer {
             ("question", "activate") => {
                 self.page(|page| page.focus(&format!("questionbody{n}"), seat));
             }
-            ("save" | "crop" | "print" | "answer" | "questionbody", _) | ("question", "close") => {
+            ("save" | "crop" | "print" | "share" | "answer" | "questionbody", _)
+            | ("question", "close") => {
                 return self.dialog_event(n, part, kind, rest, props);
             }
             ("w", "close") => self.leave(n, After::Close),
@@ -1674,6 +1757,13 @@ impl Viewer {
             _ => return false,
         }
         true
+    }
+
+    /// In the last window, or without one
+    fn show_settings(&mut self, seat: &str) {
+        let parent = self.windows.keys().last().map(|n| format!("w{n}"));
+        let parent = parent.unwrap_or_default();
+        self.settings.show(&parent, seat, &self.out);
     }
 
     /// Without a file, ask for one.
@@ -1908,6 +1998,8 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             "Turn to the right",
             &turn,
         );
+        let icon = "sf:square.and.arrow.up fd:document-send";
+        button(page, "share", icon, "Share…", &[val("name", "share")]);
         let mut side = vec![val("name", "sidebar")];
         side.extend(unless(count > 1));
         button(
@@ -2148,10 +2240,13 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let mut viewer = Viewer::new(SharedOut::new(io::stdout()));
-    let paths = std::env::args_os().skip(1).map(PathBuf::from);
+    let wants_settings = std::env::args_os().any(|a| a == "--settings");
+    let paths = std::env::args_os().skip(1).filter(|a| a != "--settings");
+    let paths = paths.map(PathBuf::from);
     let paths = paths.map(|p| std::path::absolute(&p).unwrap_or(p));
     let paths: Vec<PathBuf> = paths.collect();
     match paths.is_empty() {
+        true if wants_settings => viewer.show_settings(""),
         true => viewer.ask(),
         false => viewer.open(paths),
     }

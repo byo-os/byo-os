@@ -6,6 +6,7 @@
 
 mod draw;
 mod layout;
+mod settings;
 mod words;
 
 use std::collections::HashMap;
@@ -20,6 +21,7 @@ use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use jiff::civil::{Date, DateTime, Time, Weekday};
 use jiff::{ToSpan, Zoned};
 use layout::{Event, HOUR, after, days_between, minutes, plus};
@@ -102,6 +104,7 @@ struct Agenda {
     /// Which ones are changed, if there are several
     scope: &'static str,
     drag: Option<Drag>,
+    settings: Settings,
     /// Sizes of the place for days, and of the window
     space: (f64, f64),
     width: f64,
@@ -138,16 +141,12 @@ impl Agenda {
         out.batch(|em| {
             em.observe_many(&["calendars", "calendar"])?;
             em.upsert("app", "main", &[val("app-id", APP)])?;
-            let first = [
-                val("domain", "calendar"),
-                val("key", "week-starts-on"),
-                val("default", "auto"),
-            ];
-            em.upsert("setting", "first", &first)?;
             // The calendar that was chosen last
             let last = [val("domain", "calendar"), val("key", "last-used")];
             em.upsert("setting", "last", &last)
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             is_open: false,
@@ -166,6 +165,7 @@ impl Agenda {
             details: None,
             scope: "one",
             drag: None,
+            settings,
             space: (0.0, 0.0),
             width: 0.0,
             asked: HashMap::new(),
@@ -200,6 +200,7 @@ impl Agenda {
     }
 
     fn close(&mut self) {
+        self.settings.close(&self.out);
         self.is_open = false;
         self.page(|page| {
             page.remove("menu", "bar");
@@ -357,10 +358,44 @@ impl Agenda {
         let last = all.clone().find(|c| c.id == self.last);
         let calendar = last.or_else(|| all.next());
         props.extend(calendar.map(|c| val("calendar", &*c.id)));
-        if !is_all_day {
-            props.push(val("remind", "10"));
+        let remind = self.settings.get("remind");
+        if !is_all_day && remind.parse::<u32>().is_ok() {
+            props.push(val("remind", remind));
         }
         self.ask("put", &props, Asked::Change(true));
+    }
+
+    /// How long new events are, in minutes, if nobody has drawn them
+    fn length(&self) -> i32 {
+        self.settings.number("length").clamp(1.0, 1440.0) as i32
+    }
+
+    /// Something is set to another value.
+    fn set(&mut self, key: &str, is_first: bool) {
+        let value = self.settings.get(key);
+        match key {
+            "view" if is_first => {
+                let mode = match value {
+                    "day" => Mode::Day,
+                    "week" => Mode::Week,
+                    _ => Mode::Month,
+                };
+                if mode != self.mode {
+                    self.show(mode);
+                }
+            }
+            "week-starts-on" => {
+                self.first = match value {
+                    "monday" => Weekday::Monday,
+                    "sunday" => Weekday::Sunday,
+                    "saturday" => Weekday::Saturday,
+                    _ => first_day(),
+                };
+                self.load();
+                self.draw();
+            }
+            _ => {}
+        }
     }
 
     /// The next whole hour of a day
@@ -392,16 +427,35 @@ impl Agenda {
         self.draw();
     }
 
+    /// The event that is chosen, as text. Returns whether there is one.
+    fn share(&self, seat: &str) -> bool {
+        let Some(event) = &self.chosen else {
+            return false;
+        };
+        let details = self.details.as_ref();
+        let when = words::span(event.start, event.end, event.is_all_day);
+        let notes = details.map_or("", |d| d.notes.trim());
+        let lines = [event.title.as_str(), &when, &event.place, notes];
+        let lines: Vec<_> = lines.into_iter().filter(|l| !l.is_empty()).collect();
+        let mut props = vec![
+            val("parent", "w"),
+            val("title", &*event.title),
+            val("text", lines.join("\n")),
+        ];
+        let url = details.map(|d| &*d.url).filter(|u| !u.is_empty());
+        props.extend(url.map(|u| val("url", u)));
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
+        true
+    }
+
     /// Something from the menu, the toolbar or a key
     fn act(&mut self, name: &str, seat: &str) -> bool {
         match name {
             "new" => {
                 let start = self.some_time(self.day);
-                self.create(
-                    start,
-                    after(start.date(), minutes(start.date(), start) + 60),
-                    false,
-                );
+                let end = minutes(start.date(), start) + self.length();
+                self.create(start, after(start.date(), end), false);
             }
             "toolbar" => {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]))
@@ -418,9 +472,11 @@ impl Agenda {
                 ];
                 self.page(|page| page.put("file-dialog", "ask", &props));
             }
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.close(),
             "undo" | "redo" => self.ask(name, &[], Asked::Other),
             "delete" => self.remove(),
+            "share" => return self.share(seat),
             "previous" => self.step(-1),
             "next" => self.step(1),
             "today" => {
@@ -621,6 +677,14 @@ impl Agenda {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, is_first } => {
+                self.set(key, is_first);
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "open") => {
                 self.open();
@@ -632,18 +696,12 @@ impl Agenda {
                 }
             }
             ("main", "activate") => self.open(),
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                self.open();
+                return self.act("settings", seat);
+            }
             ("main", _) => return false,
             ("last", "change") => value.clone_into(&mut self.last),
-            ("first", "change") => {
-                self.first = match value {
-                    "monday" => Weekday::Monday,
-                    "sunday" => Weekday::Sunday,
-                    "saturday" => Weekday::Saturday,
-                    _ => first_day(),
-                };
-                self.load();
-                self.draw();
-            }
             ("error", "close") => self.page(|page| page.remove("notification", "error")),
             ("w", "close") => self.close(),
             ("w", "configure") => {
@@ -694,6 +752,7 @@ impl Agenda {
                 }
                 self.draw();
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("cal-menu", "close") => self.page(|page| page.remove("popup", "cal-menu")),
             _ if id.starts_with("in-") => return self.edit(&id[3..], props),
             _ => match (id.split_once('-'), kind) {
@@ -903,7 +962,7 @@ impl Agenda {
                         true => after(from, minutes(from, time) / 30 * 30),
                         false => self.some_time(time.date()),
                     };
-                    let end = after(start.date(), minutes(start.date(), start) + 60);
+                    let end = after(start.date(), minutes(start.date(), start) + self.length());
                     self.create(start, end, false);
                 }
             }
@@ -1080,13 +1139,18 @@ fn main() {
     let mut agenda = Agenda::new(SharedOut::new(io::stdout()), Zoned::now().datetime());
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     let mut files = Vec::new();
+    let mut wants_settings = false;
     for arg in std::env::args().skip(1) {
         match day_of(&arg) {
             Some(day) => agenda.day = day,
+            None if arg == "--settings" => wants_settings = true,
             None => files.extend(std::path::absolute(arg)),
         }
     }
     agenda.open();
+    if wants_settings {
+        agenda.act("settings", "");
+    }
     loop {
         let wait = 60 - Zoned::now().second().clamp(0, 59) as u64;
         match inputs.recv_timeout(Duration::from_secs(wait)) {

@@ -447,3 +447,33 @@ fn closing() {
     assert!(t.app.is_over());
     assert_eq!(store::kept(&t.app.folder).project, t.app.project);
 }
+
+#[test]
+fn sharing_what_was_made() {
+    let (mut t, _) = Test::new("share");
+    let to = t.app.folder.join("new.mp4");
+    std::fs::create_dir_all(&t.app.folder).unwrap();
+    std::fs::write(&to, "x").unwrap();
+    assert!(!t.act("share").contains("+share"));
+    t.app.running = Some(Running {
+        control: Arc::new(Control::default()),
+        to: to.clone(),
+        since: Instant::now(),
+        has_task: false,
+        is_paused: false,
+        share: 0.0,
+    });
+    let out = t.input(Input::Exported(Ok(())));
+    assert!(out.contains("+button do-share"), "{out}");
+    let out = t.act("share");
+    assert!(
+        out.contains("+share share parent=w paths=") && out.contains("new.mp4"),
+        "{out}"
+    );
+    assert!(t.send("!done 0 share").contains("-share share"));
+    // Also when the message about it is gone
+    t.act("hide-finished");
+    assert!(t.act("share").contains("+share"));
+    std::fs::remove_file(&to).unwrap();
+    assert!(t.act("share").contains("isn’t there any more"));
+}

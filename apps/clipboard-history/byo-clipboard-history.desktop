@@ -14,5 +14,5 @@ OnlyShowIn=BYO;
 Actions=settings;
 
 [Desktop Action settings]
-Name=Settings
+Name=Settings…
 Exec=byo-clipboard-history --settings

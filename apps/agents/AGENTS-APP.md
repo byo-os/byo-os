@@ -65,6 +65,19 @@ In `$XDG_DATA_HOME/byo-os/agents`, or `~/.local/share/byo-os/agents`: `agents.js
 and `sessions.json` which sessions there were, with their titles. What was said is only with the agent, which tells it
 again if it can. Text that wasn't sent is in `state` objects, so it survives a crash.
 
+## Settings
+
+*File › Settings…* (Ctrl+,), in the [domain](../../services/settings/SETTINGS.md) `agents`:
+
+| Key | Without it | |
+|---|---|---|
+| `agent` | | the ID of the agent for new sessions. If it is empty, it is the one of the last session |
+| `folder` | | the folder for them, in the same way |
+| `thoughts` | `false` | whether what agents think is shown at once |
+| `notify` | `true` | whether there is a notification if an agent waits for an answer, and its session can't be seen |
+
+Nothing here can allow an agent something.
+
 ## The code
 
 | File | |

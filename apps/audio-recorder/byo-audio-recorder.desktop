@@ -11,8 +11,12 @@ Categories=AudioVideo;Audio;Recorder;
 StartupWMClass=org.byo.AudioRecorder
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=record;
+Actions=record;settings;
 
 [Desktop Action record]
 Name=New recording
 Exec=byo-audio-recorder --record
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-audio-recorder --settings

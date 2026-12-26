@@ -12,6 +12,7 @@ mod pages;
 mod parts;
 mod pointer;
 mod privacy;
+mod programs;
 mod settings;
 mod side;
 mod spelling;
@@ -33,6 +34,7 @@ use defaults::Defaults;
 use hardware::Hardware;
 use pages::{Found, Info, PAGES};
 use privacy::Privacy;
+use programs::Programs;
 use settings::Settings;
 use spelling::Spelling;
 use typing::Typing;
@@ -81,6 +83,7 @@ struct App {
     spelling: Spelling,
     defaults: Defaults,
     privacy: Privacy,
+    programs: Programs,
     /// The one of [`PAGES`] that someone wants, and whether that is all there is space for.
     /// It can be one that isn't there yet, as nobody has said what the computer has.
     page: &'static str,
@@ -109,6 +112,7 @@ impl App {
             em.observe_many(&hardware::KINDS)?;
             em.observe_many(&defaults::OBSERVED)?;
             em.observe_many(&privacy::OBSERVED)?;
+            em.observe(programs::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         settings.start(&out);
@@ -128,6 +132,7 @@ impl App {
             spelling: Spelling::new(spelling::installed(&byo_kit::types::data_folders())),
             defaults: Defaults::default(),
             privacy: Privacy::default(),
+            programs: Programs::default(),
             page: PAGES[0].name,
             is_in_page: false,
             entered: "",
@@ -216,6 +221,7 @@ impl App {
     fn has(&self, page: &str) -> bool {
         match page {
             privacy::NAME => self.privacy.is_there(),
+            programs::NAME => self.programs.is_there(&self.privacy),
             page => self.hardware.has(page),
         }
     }
@@ -249,7 +255,8 @@ impl App {
         let content = Part::new("view", format!("page-{}", shown.name), |id, page| {
             let mut props = vec![val("class", "w-full shrink-0 flex flex-col gap-2")];
             // Apps can't press these switches for people.
-            flag_if(&mut props, "only-people", shown.name == privacy::NAME);
+            let is_about_apps = matches!(shown.name, privacy::NAME | "notifications");
+            flag_if(&mut props, "only-people", is_about_apps);
             page.put_with("view", id, &props, |page| {
                 self.draw_page(shown.name, page);
             });
@@ -277,7 +284,7 @@ impl App {
 
     fn draw_page(&self, name: &str, page: &mut Page) {
         let is_from_others = matches!(name, "network" | "bluetooth" | "sound" | "power" | "apps")
-            || name == privacy::NAME;
+            || matches!(name, privacy::NAME | programs::NAME);
         if self.look.id.is_none() && !is_from_others && name != "about" {
             let text = "Nothing here keeps settings. Is byo-settings running?";
             return page.text("nobody", text, "text-sm text-fg-muted");
@@ -295,6 +302,9 @@ impl App {
             }
             "apps" => self.defaults.draw(page),
             privacy::NAME => self.privacy.draw(page),
+            programs::NAME => self.programs.draw(&self.privacy, page),
+            "notifications" => others::draw_notifications(&self.settings, &self.privacy, page),
+            "clipboard" => others::draw_clipboard(&self.settings, page),
             "files" => others::draw_files(&self.settings, page),
             "capture" => others::draw_capture(&self.settings, page),
             "lock" => others::draw_lock(&self.settings, page),
@@ -517,6 +527,25 @@ impl App {
             ("press", "about-more" | "launch-device") => self.launch("device-info", seat),
             ("press", "launch-licenses") => self.launch("licenses", seat),
             ("press", "launch-config") => self.launch("config-editor", seat),
+            ("press", "launch-clipboard") => {
+                let mut props = vec![val("action", "settings")];
+                props.extend(seat.map(|s| val("seat", s)));
+                let app = "apps:byo-clipboard-history".to_owned();
+                self.hardware.launch(app, &props, &self.out);
+            }
+            ("press", id) if id.starts_with("allowed-") => {
+                let card = self.privacy.show_app(&id["allowed-".len()..]);
+                self.go(privacy::NAME);
+                self.out
+                    .batch(|em| em.message("reveal", &card, &[] as &[Prop]));
+            }
+            ("press", id) => {
+                if let Some((app, action)) = self.programs.pressed(id) {
+                    let mut props = vec![action];
+                    props.extend(seat.map(|s| val("seat", s)));
+                    self.hardware.launch(app, &props, &self.out);
+                }
+            }
             ("close", window) => return self.close(window),
             _ => {}
         }
@@ -560,7 +589,7 @@ impl App {
 
     /// Returns whether to go on.
     fn update(&mut self, commands: Vec<Command>) -> bool {
-        let mut has_changed = false;
+        let mut has_changed = self.programs.update(&commands);
         for command in commands {
             match command {
                 Command::Event {

@@ -67,8 +67,23 @@ impl Test {
     }
 
     fn only(&self) -> u64 {
-        assert_eq!(self.editor.windows.len(), 1);
-        *self.editor.windows.keys().next().unwrap()
+        assert_eq!(self.editor.tabs.len(), 1);
+        *self.editor.tabs.keys().next().unwrap()
+    }
+
+    /// The window of a tab
+    fn window(&self, n: u64) -> u64 {
+        self.editor.tabs[&n].window
+    }
+
+    /// A window with that many tabs, and nothing in them
+    fn window_of(&mut self, count: usize) -> (u64, Vec<u64>) {
+        let n = self.editor.create(false);
+        let w = self.window(n);
+        for _ in 1..count {
+            self.send(&format!("!new 0 tabs{w} seat=c:s"));
+        }
+        (w, self.editor.windows[&w].tabs.clone())
     }
 }
 
@@ -120,8 +135,9 @@ fn a_file_is_changed_and_saved() {
     has(&out, "title=a.txt");
     assert_eq!(t.read("a.txt"), "one\r\nthree");
     assert!(t.goes_on);
-    let out = t.send(&format!("!close 0 w{n}"));
-    has(&out, &format!("-app-window w{n}"));
+    let w = t.window(n);
+    let out = t.send(&format!("!close 0 w{w}"));
+    has(&out, &format!("-app-window w{w}"));
     assert!(!t.goes_on);
 }
 
@@ -131,7 +147,8 @@ fn closing_asks_first() {
     let n = t.editor.create(false);
     t.send(&format!("!input 0 text{n}-0 value=text seat=c:s"));
     t.editor.tick(Instant::now());
-    let out = t.send(&format!("!close 0 w{n}"));
+    let w = t.window(n);
+    let out = t.send(&format!("!close 0 w{w}"));
     has(&out, &format!("+app-window ask{n}-1"));
     has(&out, "Save the changes to “Untitled”?");
     let out = t.send(&format!("!keydown 0 askbody{n}-1 key=Escape seat=c:s"));
@@ -139,14 +156,14 @@ fn closing_asks_first() {
     has(&out, &format!(".focus text{n}-0 seat=c:s"));
 
     // It has no name yet.
-    t.send(&format!("!close 1 w{n}"));
+    t.send(&format!("!close 1 w{w}"));
     let out = t.send(&format!("!press 0 answer{n}-2-save seat=c:s"));
     has(&out, &format!("+file-dialog to{n}"));
     has(&out, "name=Untitled.txt");
     let path = t.folder.join("new.txt");
     let select = format!("!select 0 to{n} paths=\"{}\"", path.display());
     let out = t.send(&select);
-    has(&out, &format!("-app-window w{n}"));
+    has(&out, &format!("-app-window w{w}"));
     assert_eq!(t.read("new.txt"), "text");
     assert_eq!(t.drafts(), 0);
     assert!(!t.goes_on);
@@ -162,15 +179,159 @@ fn quitting_asks_for_each() {
         "!input 0 text{a}-0 value=a !input 1 text{c}-0 value=c"
     ));
     let out = t.send("!quit 0 main");
-    has(&out, &format!("-app-window w{b}"));
     has(&out, &format!("+app-window ask{a}-1"));
     has_not(&out, &format!("+app-window ask{c}"));
     let out = t.send(&format!("!press 0 answer{a}-1-discard"));
     has(&out, &format!("+app-window ask{c}-1"));
-    t.send(&format!("!press 1 answer{c}-1-cancel"));
-    assert!(t.goes_on && !t.editor.is_quitting);
-    t.send(&format!("!quit 1 main !press 2 answer{c}-2-discard"));
+    // Nothing is closed then, whatever was said before.
+    let out = t.send(&format!("!press 1 answer{c}-1-cancel"));
+    has_not(&out, "-app-window w");
+    assert!(t.goes_on && t.editor.closing == Closing::Nothing);
+    assert_eq!(t.editor.tabs.keys().copied().collect::<Vec<_>>(), [a, b, c]);
+    t.send(&format!(
+        "!quit 1 main !press 2 answer{a}-2-discard !press 3 answer{c}-2-discard"
+    ));
     assert!(!t.goes_on);
+}
+
+#[test]
+fn a_window_has_tabs() {
+    let mut t = Test::new("tabs");
+    let (w, tabs) = t.window_of(3);
+    let [a, b, c] = tabs[..] else {
+        panic!("three tabs");
+    };
+    let out = t.send(&format!("!input 0 text{a}-0 value=x"));
+    // The title is that of the other one.
+    has(&out, &format!("@tab tab{w}-{a} label=Untitled"));
+    has(&out, "edited");
+    has_not(&out, "@app-window");
+    let out = t.send(&format!("!select 0 tab{w}-{a} seat=c:s"));
+    has(&out, &format!("active=tab{w}-{a}"));
+    has(&out, "title=\"Untitled — Edited\"");
+    has(&out, &format!("-menu-item title{c}-File"));
+    has(&out, &format!("+menu-item do{a}-save-m"));
+    has(&out, &format!(".focus text{a}-0 seat=c:s"));
+    let out = t.send(&format!("!input 1 text{a}-0 value=\"\""));
+    has(&out, "~edited");
+    let out = t.send(&format!("!move 0 tab{w}-{a} index=2"));
+    has(&out, &format!("order=\"tab{w}-{b} tab{w}-{c} tab{w}-{a}\""));
+    // The last one is closed, so that before it is shown.
+    let out = t.send(&format!("!keydown 0 frame{w} key=w mod-meta seat=c:s"));
+    has(&out, &format!("-tab tab{w}-{a}"));
+    has(&out, &format!("active=tab{w}-{c}"));
+    t.send(&format!("!close 0 tab{w}-{b}"));
+    assert_eq!(t.editor.windows[&w].tabs, [c]);
+    let out = t.send(&format!("!close 1 tab{w}-{c}"));
+    has(&out, &format!("-app-window w{w}"));
+    assert!(!t.goes_on);
+}
+
+#[test]
+fn tabs_go_to_other_windows() {
+    let mut t = Test::new("detach");
+    let (w, tabs) = t.window_of(2);
+    let [a, b] = tabs[..] else {
+        panic!("two tabs");
+    };
+    t.send(&format!("!input 0 text{a}-0 value=x"));
+    let out = t.send(&format!("!detach 0 tab{w}-{a} x=300 y=220 seat=c:s"));
+    let new = t.window(a);
+    assert_ne!(new, w);
+    has(&out, "x=200 y=200");
+    has(&out, &format!("+tab tab{new}-{a} label=Untitled"));
+    // The text itself isn't made again, so one can still undo.
+    has(&out, &format!("+view body{a}"));
+    has_not(&out, "+text-field");
+    let place = |part: String| out.find(&part).unwrap();
+    assert!(place(format!("+view body{a}")) < place(format!("-tab tab{w}-{a}")));
+    let window = t.editor.windows.keys().copied().collect::<Vec<_>>();
+    assert_eq!(window, [w, new]);
+    // The only one of a window stays there.
+    has_not(&t.send(&format!("!detach 1 tab{w}-{b}")), "+app-window");
+
+    // As with “Merge all windows”
+    let out = t.send(&format!(
+        "!attach 0 tabs{w} tab=byo-editor:tab{new}-{a} index=0"
+    ));
+    has(&out, &format!("-app-window w{new}"));
+    has(&out, &format!("order=\"tab{w}-{a} tab{w}-{b}\""));
+    assert_eq!(t.editor.windows.len(), 1);
+    // Those with a question stay where that is.
+    t.send(&format!("!close 0 tab{w}-{a}"));
+    has_not(&t.send(&format!("!detach 2 tab{w}-{a}")), "+app-window");
+}
+
+#[test]
+fn closing_a_window_asks_for_each_tab() {
+    let mut t = Test::new("window");
+    let (w, tabs) = t.window_of(3);
+    let [a, b, c] = tabs[..] else {
+        panic!("three tabs");
+    };
+    let other = t.editor.create(false);
+    t.send(&format!(
+        "!input 0 text{a}-0 value=a !input 1 text{c}-0 value=c !input 2 text{other}-0 value=o"
+    ));
+    t.send(&format!("!select 0 tab{w}-{b}"));
+    let out = t.send(&format!("!close 0 w{w}"));
+    has(&out, &format!("+app-window ask{a}-1"));
+    // One sees what it is about.
+    has(&out, &format!("active=tab{w}-{a}"));
+    let out = t.send(&format!("!press 0 answer{a}-1-discard"));
+    has(&out, &format!("+app-window ask{c}-1"));
+    t.send(&format!("!press 1 answer{c}-1-cancel"));
+    assert_eq!(t.editor.windows[&w].tabs, [a, b, c]);
+    // What was typed isn't lost after all.
+    let out = t.send(&format!("!close 1 tab{w}-{a}"));
+    has(&out, &format!("+app-window ask{a}-2"));
+    t.send(&format!("!press 2 answer{a}-2-discard !close 2 w{w}"));
+    let out = t.send(&format!("!press 3 answer{c}-2-discard"));
+    has(&out, &format!("-app-window w{w}"));
+    assert_eq!(t.only(), other);
+}
+
+#[test]
+fn files_in_tabs() {
+    let mut t = Test::new("in-tabs");
+    let (a, b) = (t.file("a.txt", "a"), t.file("b.txt", "b"));
+    t.open(&a);
+    let first = t.only();
+    t.open(&b);
+    assert_eq!(t.editor.windows.len(), 2);
+    let w = t.window(first);
+    let c = t.file("c.txt", "c");
+    t.send(&format!(
+        "!change 0 preference-open-in-tabs value=true !activate 0 w{w}"
+    ));
+    let out = t.open(&c);
+    has(&out, "+tab tab");
+    has_not(&out, "+app-window");
+    assert_eq!(t.editor.windows[&w].tabs.len(), 2);
+    // One that is open is shown where it is.
+    let out = t.open(&a);
+    has(&out, &format!("active=tab{w}-{first}"));
+    has(&out, &format!(".activate w{w}"));
+    // A new one that is empty isn't of any use then.
+    t.send(&format!("!keydown 0 body{first} key=t mod-ctrl"));
+    let d = t.file("d.txt", "d");
+    t.open(&d);
+    assert_eq!(t.editor.windows[&w].tabs.len(), 3);
+}
+
+#[test]
+fn others_change_a_file_of_another_tab() {
+    let mut t = Test::new("behind");
+    let path = t.file("a.txt", "old");
+    t.open(&path);
+    let n = t.only();
+    let w = t.window(n);
+    t.send(&format!("!new 0 tabs{w}"));
+    t.file("a.txt", "newer");
+    t.editor.tick(Instant::now());
+    has_not(&t.wait(), "+app-window");
+    let out = t.send(&format!("!select 0 tab{w}-{n}"));
+    has(&out, "“a.txt” is another one now");
 }
 
 #[test]
@@ -396,7 +557,8 @@ fn large_files_can_be_read() {
     has(&out, "1 of 20000");
     let out = t.send(&format!("!press 0 do{n}-find-next seat=c:s"));
     has(&out, &format!(".select lines{n}-0 selected=1"));
-    t.send(&format!("!close 0 w{n}"));
+    let w = t.window(n);
+    t.send(&format!("!close 0 w{w}"));
     assert!(!t.goes_on);
 }
 
@@ -427,15 +589,50 @@ fn settings() {
     let mut t = Test::new("settings");
     let n = t.editor.create(false);
     t.wait();
-    let out =
-        t.send("!change 0 set-wrap value=false !change 1 set-recent value=\"/a/x.txt\\n/b/x.txt\"");
+    let out = t.send(
+        "!change 0 preference-wrap value=false !change 1 set-recent value=\"/a/x.txt\\n/b/x.txt\"",
+    );
     has(&out, &format!("@text-field text{n}-0 wrap=off"));
     has(&out, "label=\"x.txt — a\"");
     let out = t.send(&format!("!activate 0 do{n}-larger-m"));
-    has(&out, ".set set-font-size value=15 type=number");
+    has(&out, ".set preference-font-size value=15");
     has(&out, "text-[15px]");
     let out = t.send(&format!("!activate 1 do{n}-forget-m"));
     has(&out, ".set set-recent value=\"\"");
+}
+
+#[test]
+fn settings_in_a_sheet() {
+    let mut t = Test::new("sheet");
+    let n = t.editor.create(false);
+    let w = t.window(n);
+    t.wait();
+    let out = t.send(&format!("!keydown 0 body{n} key=\",\" mod-ctrl seat=c:s"));
+    has(&out, "+app-window preferences");
+    has(&out, &format!("parent=w{w}"));
+    let out = t.send("!change 0 preference-in-font-size value=20");
+    has(&out, ".set preference-font-size value=20");
+    has(&out, "text-[20px]");
+    // The menu changes the same.
+    let out = t.send(&format!("!activate 0 do{n}-wrap-m"));
+    has(&out, ".set preference-wrap value=false");
+    has(&out, "wrap=off");
+    let out = t.send("!press 0 preferences-done");
+    has(&out, "-app-window preferences");
+    has(&out, &format!(".focus text{n}-"));
+
+    // It goes with its window.
+    t.send("!action 0 main name=settings");
+    let out = t.send(&format!("!close 0 w{w}"));
+    has(&out, "-app-window preferences");
+    assert!(!t.goes_on);
+
+    // Without a window, it is there for as long as it is open.
+    let mut t = Test::new("only-sheet");
+    has_not(&t.send("!action 0 main name=settings"), "parent=");
+    assert!(t.goes_on);
+    t.send("!press 0 preferences-done");
+    assert!(!t.goes_on);
 }
 
 #[test]
@@ -462,16 +659,17 @@ fn sharing() {
     // The window was empty.
     t.send("!share 0 main text=\"One\\nTwo\" title=\"A/b\"");
     assert_eq!(t.only(), n);
-    let document = &t.editor.windows[&n].document;
+    let document = &t.editor.tabs[&n].document;
     assert_eq!(
         (document.name.as_str(), document.content.text.as_str()),
         ("A b", "One\nTwo")
     );
     assert!(document.is_changed());
     let out = t.send(&format!("!activate 0 do{n}-share-m"));
+    let w = t.window(n);
     has(
         &out,
-        &format!("+share share{n} parent=w{n} title=\"A b\" text="),
+        &format!("+share share{n} parent=w{w} title=\"A b\" text="),
     );
     has(
         &t.send(&format!("!done 0 share{n}")),
@@ -483,6 +681,7 @@ fn sharing() {
     has(&out, "title=c.txt");
     let n = t.editor.front;
     let out = t.send(&format!("!activate 1 do{n}-share-m"));
-    has(&out, &format!("+share share{n} parent=w{n} paths="));
+    let w = t.window(n);
+    has(&out, &format!("+share share{n} parent=w{w} paths="));
     has(&t.send("!share 2 main title=x"), "handled=false");
 }

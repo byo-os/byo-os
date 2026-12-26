@@ -43,6 +43,8 @@ pub enum Hint {
 
 #[derive(Default)]
 pub struct Controls {
+    /// Notifications are only in their list.
+    pub is_quiet: bool,
     pub is_open: bool,
     /// What a key has changed, until when that is shown
     hint: Option<(Hint, Instant)>,
@@ -249,6 +251,9 @@ pub fn button(controls: &Controls, tree: &ObjectTree, look: &Look) -> Option<Par
     if icons.is_empty() && first(tree, "backlight").is_some() {
         icons.push("sf:sun.max.fill fd:display-brightness");
     }
+    if controls.is_quiet {
+        icons.push("sf:moon.fill fd:notifications-disabled");
+    }
     if icons.is_empty() {
         return None;
     }
@@ -342,6 +347,9 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         let icon = "fd:bluetooth sf:wave.3.right";
         radios += &switch("ctl-bluetooth", icon, "Bluetooth", &note, is_on, look);
     }
+    let icon = "sf:moon.fill fd:notifications-disabled";
+    let is_quiet = controls.is_quiet;
+    radios += &switch("ctl-quiet", icon, "Do not disturb", "", is_quiet, look);
     groups.push(radios);
 
     let mut levels = String::new();

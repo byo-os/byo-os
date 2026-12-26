@@ -63,7 +63,7 @@ fn looks() {
          +key-bindings s:keys style=mac",
     );
     has(&out, "content=Red");
-    has(&out, "+checkbox reduced-motion checked=true");
+    has(&out, "+switch reduced-motion checked=true");
     let out = t.send("!pointerdown 0 scheme-light !pointerdown 1 accent-1 !pointerdown 2 accent-0");
     has(&out, ".set s:look color-scheme=light");
     has(&out, ".set s:look accent=\"#3b82f6\"");
@@ -293,9 +293,9 @@ fn all_pages() {
                 assert!(ids.insert(id.to_string()), "{id} is twice on {}", info.name);
             }
         }
-        // That one is only shown if there is something in it.
+        // These are only shown if there is something in them.
         assert!(
-            ids.len() > 3 || info.name == "privacy",
+            ids.len() > 3 || matches!(info.name, "privacy" | "programs"),
             "{} is empty",
             info.name
         );
@@ -467,4 +467,50 @@ fn sandboxes() {
     let out =
         t.send("@app-sandbox orchestrator:sandbox-app-notes state=none lacks='files network'");
     has(&out, "can't have sandboxes");
+}
+
+#[test]
+fn notifications_and_the_clipboard() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+permission orchestrator:permission-notifications label=Notifications note=N
+         +permission-choice orchestrator:choice-app-notes-notifications app=app-notes
+            permission=notifications program='/usr/bin/notes' allowed=true
+         +application apps:notes name=Notes",
+    );
+    let out = t.send("!pointerdown 0 go-notifications");
+    has(&out, " only-people");
+    has(&out, "+switch choice-app-notes-notifications checked=true");
+    let out = t.send("!change 0 opt-panel-do-not-disturb checked=true");
+    has(&out, ".set set-panel-do-not-disturb value=true");
+    let out = t.send("!change 1 choice-app-notes-notifications checked=false");
+    has(&out, "app=app-notes permission=notifications answer=deny");
+
+    let out = t.send("!pointerdown 1 go-clipboard");
+    has(&out, "+select opt-clipboard-days");
+    let out = t.send("!change 2 opt-clipboard-history checked=false");
+    has(&out, ".set set-clipboard-history value=false");
+    has_not(&out, "+select opt-clipboard-days");
+}
+
+#[test]
+fn settings_of_apps() {
+    let mut t = Test::with_settings();
+    t.send(PERMISSIONS);
+    has_not(&t.send("+application apps:plain name=Plain"), "go-programs");
+    let out = t.send(
+        "+application apps:maps name=Maps { +action apps:maps_settings label=S name=settings }
+         +application apps:notes name=Notes",
+    );
+    has(&out, "+view go-programs");
+    let out = t.send("!pointerdown 0 go-programs");
+    has(&out, "+button program-set-maps");
+    has(&out, "+button allowed-notes");
+    has_not(&out, "+button program-set-notes");
+    has_not(&out, "Plain");
+    let out = t.send("!press 0 program-set-maps seat=c:s");
+    has(&out, "apps:maps action=settings seat=c:s");
+    let out = t.send("!press 1 allowed-notes");
+    has(&out, "+view of-app-notes");
+    has(&out, ".reveal of-app-notes");
 }

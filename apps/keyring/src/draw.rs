@@ -27,6 +27,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("password", "Change the password of the file…", ""),
             ("lock", "Lock", "Ctrl+L"),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),

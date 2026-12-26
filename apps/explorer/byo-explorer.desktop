@@ -11,8 +11,12 @@ MimeType=inode/directory;application/zip;application/x-7z-compressed;application
 StartupWMClass=org.byo.Explorer
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=new;
+Actions=new;settings;
 
 [Desktop Action new]
 Name=New window
 Exec=byo-explorer
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-explorer --settings

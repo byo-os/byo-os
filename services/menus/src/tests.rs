@@ -303,3 +303,25 @@ fn window_knows_spaces_and_tabs() {
         "!activate-action 0 controls:t name=detach-tab seat=c:s",
     );
 }
+
+#[test]
+fn settings_of_ours() {
+    let mut t = start("settings");
+    let action = "+action apps:p_s name=settings label=\"Settings…\"";
+    let window = "+window-info w:1 window=p:main title=One app-id=org.byo.Paint active";
+    let out = t.send(&format!(
+        "+application apps:p name=Paint app-id=org.byo.Paint native {{ {action} }} {window}"
+    ));
+    has(
+        &out,
+        "+menu-item app-start-0 label=Settings… shortcut=\"Ctrl+,\"",
+    );
+
+    // Others may have another key for that.
+    let mut t = start("settings-of-others");
+    let out = t.send(&format!(
+        "+application apps:p name=Paint app-id=org.byo.Paint {{ {action} }} {window}"
+    ));
+    has(&out, "+menu-item app-start-0 label=Settings…");
+    assert!(!out.contains("shortcut=\"Ctrl+,\""), "{out}");
+}

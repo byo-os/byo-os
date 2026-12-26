@@ -1,6 +1,6 @@
 //! Dates, times and rules as people write them.
 
-use jiff::civil::{Date, Time};
+use jiff::civil::{Date, DateTime, Time};
 
 const MONTHS: [&str; 12] = [
     "jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec",
@@ -83,6 +83,23 @@ pub fn time(text: &str) -> Option<Time> {
 
 pub fn show_date(date: Date) -> String {
     date.strftime("%-d %b %Y").to_string()
+}
+
+/// When something is, for others. The end of what takes whole days is the day after.
+pub fn span(start: DateTime, end: DateTime, is_all_day: bool) -> String {
+    let day = |date: Date| date.strftime("%A, %-d %B %Y").to_string();
+    let time = |at: DateTime| at.strftime("%H:%M").to_string();
+    let last = match is_all_day {
+        true => end.date().yesterday().unwrap_or(end.date()),
+        false => end.date(),
+    };
+    let (first_day, last_day) = (day(start.date()), day(last));
+    match (is_all_day, last > start.date()) {
+        (true, false) => first_day,
+        (true, true) => format!("{first_day} – {last_day}"),
+        (false, false) => format!("{first_day}, {} – {}", time(start), time(end)),
+        (false, true) => format!("{first_day}, {} – {last_day}, {}", time(start), time(end)),
+    }
 }
 
 /// How often something can be, in the menu
@@ -191,6 +208,19 @@ mod tests {
             assert_eq!(found.as_deref(), Some(expected), "{text}");
         }
         assert!(time("25:00").is_none() && time("").is_none());
+    }
+
+    #[test]
+    fn spans() {
+        let at = |text: &str| text.parse::<DateTime>().unwrap();
+        let (from, to) = (at("2026-12-24T18:00"), at("2026-12-24T21:00"));
+        let when = "Thursday, 24 December 2026, 18:00 – 21:00";
+        assert_eq!(span(from, to, false), when);
+        let (from, to) = (at("2026-12-24T00:00"), at("2026-12-25T00:00"));
+        assert_eq!(span(from, to, true), "Thursday, 24 December 2026");
+        let to = at("2026-12-26T00:00");
+        let when = "Thursday, 24 December 2026 – Friday, 25 December 2026";
+        assert_eq!(span(from, to, true), when);
     }
 
     #[test]

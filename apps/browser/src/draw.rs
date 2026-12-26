@@ -1,5 +1,7 @@
 //! What the windows look like, besides the pages.
 
+use std::collections::HashMap;
+
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, flag_if};
@@ -33,6 +35,8 @@ pub const MENUS: [(&str, &[Item]); 7] = [
             LINE,
             ("install", "Install as app…", ""),
             ("share", "Share…", ""),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close-tab", "Close tab", "Ctrl+W"),
             ("close", "Close window", "Ctrl+Shift+W"),
@@ -69,6 +73,8 @@ pub const MENUS: [(&str, &[Item]); 7] = [
             ("zoom-none", "Actual size", "Ctrl+0"),
             LINE,
             ("full", "Full screen", ""),
+            ("sidebar", "Tabs at the side", ""),
+            LINE,
             ("mute", "Sound of this tab", ""),
             ("source", "Source", "Ctrl+U"),
             LINE,
@@ -103,6 +109,8 @@ pub const MENUS: [(&str, &[Item]); 7] = [
         &[
             ("previous-tab", "Previous tab", "Control+Shift+Tab"),
             ("next-tab", "Next tab", "Control+Tab"),
+            ("all-tabs", "Show all tabs", "Ctrl+Shift+\\"),
+            ("pin", "Pin tab", ""),
         ],
     ),
 ];
@@ -115,20 +123,26 @@ const COLORS: [&str; 8] = [
 #[derive(Default)]
 pub struct Shown {
     pub bar: Parts,
-    strip: Parts,
+    tabs: Parts,
+    /// What the control for the tabs was told
+    about_tabs: Vec<Prop>,
+    /// The tab that has what there is only once in each window: the bar for finding something, what
+    /// is there instead of a page, and what is in front of it
+    place: Option<u64>,
+    /// Which pages can be seen, if their tab can
+    pages: HashMap<u64, bool>,
     find: Parts,
     screen: Parts,
     past: Parts,
     cards: Parts,
     over: Parts,
     menus: Parts,
-    front: Option<(u64, bool)>,
     title: String,
     is_full: Option<bool>,
 }
 
-pub fn window(n: u64, size: (f64, f64), is_private: bool, page: &mut Page) {
-    let window = [
+pub fn window(n: u64, size: (f64, f64), at: Option<(f64, f64)>, is_private: bool, page: &mut Page) {
+    let mut window = vec![
         val("title", "Browser"),
         val("app-id", APP),
         val("width", size.0.to_string()),
@@ -138,6 +152,9 @@ pub fn window(n: u64, size: (f64, f64), is_private: bool, page: &mut Page) {
         val("min-width", "380"),
         val("min-height", "260"),
     ];
+    if let Some((x, y)) = at {
+        window.extend([val("x", x.to_string()), val("y", y.to_string())]);
+    }
     let color = if is_private {
         "bg-raised"
     } else {
@@ -153,15 +170,21 @@ pub fn window(n: u64, size: (f64, f64), is_private: bool, page: &mut Page) {
                 val("class", BAR_CLASS),
             ];
             page.put("toolbar", &format!("bar-top-{n}"), &bar);
-            page.view(&format!("strip-{n}"), "hidden", |_| ());
-            page.view(&format!("finding-{n}"), "hidden", |_| ());
-            page.view(&format!("stage-{n}"), "relative w-full flex-1 min-h-0 border-t border-line-faint rounded-b-concentric", |page| {
-                let pages = [val("class", "absolute left-0 top-0 w-full h-full rounded-b-concentric"), val("events", "resize")];
-                page.put("view", &format!("pages-{n}"), &pages);
-                page.view(&format!("screen-{n}"), "hidden", |_| ());
-                page.view(&format!("front-{n}"), "absolute left-0 top-0 w-full h-full rounded-b-concentric pointer-events-none", |_| ());
+            // The buttons of the window are next to the toolbar, and not above the tabs.
+            let below = [
+                val("class", "w-full flex-1 min-h-0 flex-col"),
+                val("safe-area", "0 inherit inherit"),
+                val("safe-corners", "0 0 inherit inherit"),
+            ];
+            page.put_with("view", &format!("below-{n}"), &below, |page| {
+                let class = [val("class", TABS_CLASS)];
+                page.put("tab-view", &format!("tabs-{n}"), &class);
             });
-            page.view(&format!("over-{n}"), "absolute left-0 top-0 w-full h-full pointer-events-none", |_| ());
+            page.view(
+                &format!("over-{n}"),
+                "absolute left-0 top-0 w-full h-full pointer-events-none",
+                |_| (),
+            );
         });
     });
     page.put(
@@ -172,9 +195,128 @@ pub fn window(n: u64, size: (f64, f64), is_private: bool, page: &mut Page) {
 }
 
 const BAR_CLASS: &str = "w-full h-safe-top-or-13 px-safe-top-or-3 shrink-0";
+const TABS_CLASS: &str = "w-full flex-1 min-h-0";
 
-fn page_class(is_front: bool) -> Prop {
-    let class = if is_front {
+/// The ID of a tab has the window in it, as it is another object in another window. What is in it
+/// stays the same.
+pub fn tab_id(n: u64, t: u64) -> String {
+    format!("tab-{n}-{t}")
+}
+
+/// A tab with a place for its page, which stays as it is wherever the tab goes
+pub fn new_tab(n: u64, t: u64, page: &mut Page) {
+    page.patch_with("tab-view", &format!("tabs-{n}"), |page| {
+        page.put_with("tab", &tab_id(n, t), &[], |page| {
+            page.view(&format!("hold-{t}"), HOLD_CLASS, |page| {
+                let stage = [val("class", STAGE_CLASS), val("events", "resize")];
+                page.put_with("view", &format!("stage-{t}"), &stage, |page| {
+                    self::page(t, page);
+                });
+            });
+        });
+    });
+}
+
+/// It comes from another window, with all that is in it.
+pub fn moved_tab(n: u64, t: u64, tab: &Tab, page: &mut Page) {
+    page.patch_with("tab-view", &format!("tabs-{n}"), |page| {
+        self::tab(n, t, tab, true).draw(page);
+    });
+}
+
+/// What is only there once in a window goes to where its other tabs are, or with it.
+pub fn forget_window(n: u64, page: &mut Page) {
+    for name in ["finding", "screen", "front"] {
+        page.remove("view", &format!("{name}-{n}"));
+    }
+}
+
+const HOLD_CLASS: &str = "w-full flex-1 min-h-0 flex-col";
+const STAGE_CLASS: &str =
+    "relative w-full flex-1 min-h-0 border-t border-line-faint rounded-b-concentric";
+const FRONT_CLASS: &str =
+    "absolute left-0 top-0 w-full h-full rounded-b-concentric pointer-events-none";
+
+/// All about a tab but its page
+fn tab(n: u64, t: u64, tab: &Tab, is_active: bool) -> Part {
+    Part::new("tab", tab_id(n, t), |id, page| {
+        let mut props = vec![
+            val("label", tab.name()),
+            match &tab.icon {
+                Some(image) => image.prop("image"),
+                None => val("icon", tab.symbol()),
+            },
+        ];
+        flag_if(&mut props, "loading", tab.is_loading);
+        flag_if(&mut props, "pinned", tab.is_pinned);
+        if tab.is_audible {
+            let sound = if tab.is_muted { "muted" } else { "playing" };
+            props.push(val("sound", sound));
+        }
+        page.put_with("tab", id, &props, |page| {
+            page.view(&format!("hold-{t}"), HOLD_CLASS, |page| {
+                let stage = [val("class", STAGE_CLASS), val("events", "resize")];
+                page.put_with("view", &format!("stage-{t}"), &stage, |page| {
+                    blank(t, tab, is_active, page);
+                });
+            });
+        });
+    })
+}
+
+/// What there is to see of a tab in the overview if there is no picture of a page yet
+fn blank(t: u64, tab: &Tab, is_active: bool, page: &mut Page) {
+    let id = format!("blank-{t}");
+    if is_active || !tab.is_ours() && tab.has_picture {
+        return page.view(&id, "hidden", |_| ());
+    }
+    let class = "absolute left-0 top-0 w-full h-full flex-col items-center justify-center";
+    page.view(&id, class, |page| {
+        icon(
+            &format!("blank-icon-{t}"),
+            tab.symbol(),
+            128,
+            "opacity-50",
+            page,
+        );
+    });
+}
+
+/// What the control for the tabs has to know about all of them
+fn about_tabs(browser: &Browser, n: u64, window: &Window) -> Vec<Prop> {
+    let order: Vec<String> = window.tabs.iter().map(|t| tab_id(n, *t)).collect();
+    let is_vertical = browser.has_sidebar;
+    let bar = match (window.is_full, is_vertical) {
+        (true, _) => "never",
+        (_, true) => "always",
+        _ => "auto",
+    };
+    vec![
+        val("class", TABS_CLASS),
+        val("window", format!("w-{n}")),
+        val("active", tab_id(n, window.active)),
+        val("order", order.join(" ")),
+        val("bar", bar),
+        val(
+            "orientation",
+            if is_vertical {
+                "vertical"
+            } else {
+                "horizontal"
+            },
+        ),
+        val("sidebar-width", "220"),
+        // Otherwise, there is one in the toolbar just above it.
+        val("new", is_vertical.to_string()),
+        val("group", if window.is_private { "private" } else { "" }),
+        flag("overview"),
+        flag("detachable"),
+        flag("pinnable"),
+    ]
+}
+
+fn page_class(is_seen: bool) -> Prop {
+    let class = if is_seen {
         "absolute left-0 top-0 w-full h-full overflow-clip rounded-b-concentric bg-white"
     } else {
         "hidden"
@@ -183,7 +325,7 @@ fn page_class(is_front: bool) -> Prop {
 }
 
 /// The place for the page of a tab
-pub fn page(t: u64, page: &mut Page) {
+fn page(t: u64, page: &mut Page) {
     let mut props = vec![page_class(false), flag("focusable")];
     props.extend(
         cards::input(false, false)
@@ -200,16 +342,38 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
     let Some(tab) = browser.tabs.get(&window.active) else {
         return;
     };
-    let front = (window.active, !tab.is_ours() && browser.trouble.is_none());
-    if shown.front != Some(front) {
-        if let Some((old, _)) = shown
-            .front
-            .filter(|(old, _)| *old != front.0 && browser.tabs.contains_key(old))
-        {
-            page.patch("view", &format!("page-{old}"), &[page_class(false)]);
+    if shown.place.replace(window.active) != Some(window.active) {
+        // They have to leave the other tab before that may go.
+        page.patch_with("view", &format!("hold-{}", window.active), |page| {
+            page.view(&format!("finding-{n}"), "hidden", |_| ());
+            page.patch_with("view", &format!("stage-{}", window.active), |page| {
+                page.view(&format!("screen-{n}"), "hidden", |_| ());
+                page.view(&format!("front-{n}"), FRONT_CLASS, |_| ());
+            });
+        });
+    }
+    let all = window.tabs.iter();
+    let all: Vec<(u64, &Tab)> = all
+        .filter_map(|t| Some((*t, browser.tabs.get(t)?)))
+        .collect();
+    let parts = all
+        .iter()
+        .map(|(t, tab)| self::tab(n, *t, tab, *t == window.active));
+    let view = format!("tabs-{n}");
+    shown
+        .tabs
+        .update_in("tab-view", &view, parts.collect(), page);
+    let about = about_tabs(browser, n, window);
+    if shown.about_tabs != about {
+        page.patch("tab-view", &view, &about);
+        shown.about_tabs = about;
+    }
+    shown.pages.retain(|t, _| window.tabs.contains(t));
+    for (t, tab) in &all {
+        let is_seen = !tab.is_ours() && browser.trouble.is_none();
+        if shown.pages.insert(*t, is_seen) != Some(is_seen) {
+            page.patch("view", &format!("page-{t}"), &[page_class(is_seen)]);
         }
-        page.patch("view", &format!("page-{}", front.0), &[page_class(front.1)]);
-        shown.front = Some(front);
     }
     let title = match window.is_private {
         true => format!("{} — Private", tab.name()),
@@ -231,25 +395,6 @@ pub fn all(browser: &Browser, n: u64, shown: &mut Shown, page: &mut Page) {
         "toolbar",
         &format!("bar-top-{n}"),
         bar(browser, n, window, tab),
-        page,
-    );
-
-    let has_strip = window.tabs.len() > 1 && !window.is_full;
-    let class = if has_strip {
-        "w-full h-9 shrink-0 flex-row gap-1 px-3 pb-1.5"
-    } else {
-        "hidden"
-    };
-    let strip_parts = if has_strip {
-        strip(browser, window)
-    } else {
-        Vec::new()
-    };
-    place(
-        &mut shown.strip,
-        &format!("strip-{n}"),
-        class,
-        strip_parts,
         page,
     );
 
@@ -443,67 +588,6 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         mark,
         alone("new-tab", "sf:plus fd:tab-new", "New tab", false),
     ]
-}
-
-/// The icon of a page, or the first letter of where it is
-fn badge(id: &str, tab: &Tab, page: &mut Page) {
-    match &tab.icon {
-        Some(image) => page.put(
-            "view",
-            id,
-            &[
-                val("class", "w-4 h-4 shrink-0"),
-                image.prop("background-image"),
-            ],
-        ),
-        None if tab.is_history() => icon(
-            id,
-            "sf:clock fd:document-open-recent",
-            16,
-            "shrink-0 opacity-70",
-            page,
-        ),
-        None => icon(
-            id,
-            "sf:globe fd:applications-internet",
-            16,
-            "shrink-0 opacity-70",
-            page,
-        ),
-    }
-}
-
-fn strip(browser: &Browser, window: &Window) -> Vec<Part> {
-    let tabs = window
-        .tabs
-        .iter()
-        .filter_map(|t| Some((*t, browser.tabs.get(t)?)));
-    let tabs = tabs.map(|(t, tab)| {
-        Part::new("view", format!("tab-{t}"), |id, page| {
-            let look = match t == window.active {
-                true => "bg-control text-fg",
-                false => "hover:bg-hover text-fg-muted",
-            };
-            let class = format!("group flex-1 min-w-0 max-w-[260px] h-full flex-row items-center pl-2.5 pr-1.5 gap-2 rounded-lg {look}");
-            page.press(id, &class, |page| {
-                badge(&format!("icon-{t}"), tab, page);
-                page.view(&format!("name-{t}"), "flex-1 min-w-0", |page| {
-                    let color = if t == window.active { "text-fg" } else { "text-fg-muted" };
-                    page.text(&format!("called-{t}"), &tab.name(), &format!("text-xs truncate w-full {color}"));
-                });
-                if tab.is_audible {
-                    page.press(&format!("sound-{t}"), "w-5 h-5 shrink-0 items-center justify-center rounded-md hover:bg-hover", |page| {
-                        let name = if tab.is_muted { "sf:speaker.slash fd:audio-volume-muted" } else { "sf:speaker.wave.2 fd:audio-volume-high" };
-                        icon(&format!("loud-{t}"), name, 14, "opacity-80", page);
-                    });
-                }
-                page.press(&format!("shut-{t}"), "w-5 h-5 shrink-0 items-center justify-center rounded-md hover:bg-hover", |page| {
-                    icon(&format!("cross-{t}"), "sf:xmark fd:window-close", 12, "opacity-60", page);
-                });
-            });
-        })
-    });
-    tabs.collect()
 }
 
 fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
@@ -1196,6 +1280,8 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                         "scripts" => Some(browser.has_scripts),
                         "mute" => Some(!tab.is_muted),
                         "mark" => Some(browser.places.is_marked(&tab.url)),
+                        "sidebar" => Some(browser.has_sidebar),
+                        "pin" => Some(tab.is_pinned),
                         _ => None,
                     };
                     let mut props = vec![val("label", *label)];

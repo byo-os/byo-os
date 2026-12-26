@@ -99,9 +99,33 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
 - **What the addresses are** that someone types isn't sent to anyone before Enter. Suggestions of the search engine can be turned on
   in *Options*.
 
-The settings are in the domain `browser`: `search`, `suggestions`, `block-pop-ups` and `scripts`.
+The settings are in the domain `browser`, and shown with Ctrl+,:
+
+| Key | Default | |
+|---|---|---|
+| `start` | `new-tab` | what it opens with: `before` is what was open the last time, and `page` the start page, also in new windows |
+| `start-page` | | its address. Private windows never open it |
+| `tabs-at-the-side` | `false` | |
+| `downloads` | | the folder that is offered for downloads, if it isn't the usual one |
+| `search` | `DuckDuckGo` | the search engine, by its name |
+| `suggestions` | `false` | whether it gets what one types, to suggest how it goes on |
+| `block-pop-ups` | `true` | |
+| `scripts` | `true` | |
+
+## Tabs
+
+They are those of a [`tab-view`](../../services/controls/TABS.md), which has the bar, its keys and menus, the overview, and dragging. The browser says
+what they are called, and does what it is told.
+
+- **A tab in another window** has the same page as before. It belongs to the engine, which knows nothing about windows, and all
+  that shows it goes along (`move_tab`). Tabs of private windows only get into other private ones.
+- **In the overview**, all pages of the window draw themselves, as if they were in front. Those that aren't loaded yet, such as after
+  opening what was there the last time, only have an icon. Otherwise, pages that nobody sees rest, and keep their last picture.
+- **Pinned tabs** are kept for the next time. ⌘W goes from them to the others instead of closing them.
+- What there is only once in a window, such as the bar for finding something, is in the tab that is shown, and goes from one to the other
+  (`place` in `draw.rs`).
 
 ## What is missing
 
 Extensions, passkeys, printing, picture-in-picture, translation, asking for the location, checking the spelling in pages,
-dropping files on them, and tabs that can be put in another order.
+and dropping files on them.

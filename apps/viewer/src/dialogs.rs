@@ -32,6 +32,7 @@ pub enum Dialog {
     /// Where to save a picture that was cropped
     SaveCrop(PathBuf),
     Print,
+    Share,
     Crop,
 }
 
@@ -42,6 +43,7 @@ impl Dialog {
             Self::Ask(_) => ("app-window", format!("question{n}")),
             Self::SaveMarks(_) | Self::SaveCrop(_) => ("file-dialog", format!("save{n}")),
             Self::Print => ("print-dialog", format!("print{n}")),
+            Self::Share => ("share", format!("share{n}")),
             Self::Crop => ("image-picker", format!("crop{n}")),
         }
     }

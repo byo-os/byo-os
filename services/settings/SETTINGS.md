@@ -120,6 +120,16 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+## Settings of apps
+
+`byo_kit::settings` makes a sheet for them out of a list of keys, defaults, labels and controls. It asks for the settings, and
+says which one has changed. An app shows it with “Settings…” (Ctrl+,) in its menu File, and with the argument `--settings`.
+
+If the `.desktop` file has an action with the name `settings`, it is in the menu of the app as well, and “Apps” in the settings of the
+system has a button for it. A running app gets it as `!action main name=settings`.
+
+`byo-config-editor` knows what the keys of our own programs mean from `apps/config-editor/src/known.rs`, so new ones belong there, too.
+
 ## Keys as on a Mac, or not
 
 With `style = "mac"`, which is the default, ⌘ (the Super or Windows key) does what Control does on

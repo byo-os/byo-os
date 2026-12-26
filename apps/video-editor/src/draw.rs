@@ -40,6 +40,7 @@ pub static MENUS: [(&str, &[Item]); 5] = [
             LINE,
             ("export", "Export…", "Ctrl+E"),
             ("export-sound", "Save only the sound…", "Ctrl+Shift+E"),
+            ("share", "Share the last export…", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
@@ -504,6 +505,7 @@ fn is_possible(app: &App, name: &str) -> bool {
             .any(|p| !app.library.contains_key(p)),
         "no-sound" => app.project.sound.is_some(),
         "export" | "export-sound" => has_clips && app.running.is_none() && app.reading == 0,
+        "share" => app.exported.is_some(),
         "all" | "smaller" => has_clips && !app.timeline.is_whole(app.project.length()),
         "new" | "open" | "add" | "close" | "details" | "toolbar" => true,
         _ => has_clips,
@@ -1207,6 +1209,7 @@ fn notes(app: &App) -> Vec<Part> {
         let buttons = vec![
             button("watch", "Play", "default", false),
             button("show", "Show in Files", "default", false),
+            button("share", "Share…", "default", false),
             button("hide-finished", "OK", "default", false),
         ];
         let icon = "sf:checkmark.circle fd:emblem-default";

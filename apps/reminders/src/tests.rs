@@ -418,3 +418,38 @@ fn sharing() {
     early.commands(parse("+calendars c:all version=1").unwrap());
     assert!(take().contains("title=Tea"));
 }
+
+#[test]
+fn sharing_one_of_them() {
+    let mut t = Test::new();
+    assert!(!t.send("!activate 0 menu-share").contains("+share"));
+    t.shop();
+    t.0.choose(Some("a".into()));
+    let out = t.send("!activate 1 menu-share seat=c:s");
+    assert!(
+        out.contains("+share share parent=w title=Milk text="),
+        "{out}"
+    );
+    assert!(out.contains("Due 10 Jun 2026, 17:00"), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+}
+
+#[test]
+fn settings() {
+    let mut t = Test::new();
+    t.send("!change 0 preference-start value=all");
+    assert_eq!(t.0.place, Place::All);
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("todo-y=Home"), "{out}");
+    t.send(
+        "!change 0 preference-in-list value=todo-y !change 1 preference-in-remind-at value=-480",
+    );
+    assert!(
+        t.send("!press 0 preferences-done")
+            .contains("-app-window preferences")
+    );
+    let out = t.send("!change 2 add-0 value=\"Water plants tomorrow\" entered");
+    assert!(out.contains("list=todo-y"), "{out}");
+    assert!(out.contains("remind=-480"), "{out}");
+}

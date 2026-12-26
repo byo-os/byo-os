@@ -28,6 +28,7 @@ Nobody gets the password of a file: `byo-passwords` asks for it in a window of i
 
 A file is locked again with the screen, or after 10 minutes in which nobody has used it. `lock-after` in the domain
 `passwords` of the [settings](../settings/SETTINGS.md) changes that, and with 0, it stays open.
+`length`, `symbols` and `readable` are how `byo-keyring` wants new passwords, which has a sheet for all of these (Ctrl+,).
 Then, neither the key nor anything else is in memory any more.
 
 Programs that use D-Bus get those that they have put there themselves, see

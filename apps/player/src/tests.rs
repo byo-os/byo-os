@@ -144,3 +144,26 @@ fn music() {
 fn names() {
     assert_eq!(name_of("http://a/b%20c.mp3"), "b c");
 }
+
+#[test]
+fn settings() {
+    let (mut t, _) = Test::new(&["/m/1.mp3", "/m/2.mp3"]);
+    t.send("!change 0 preference-play-next value=false");
+    let out = t.state("ended", "/m/1.mp3", "");
+    assert!(!out.contains("@media-view"), "{out}");
+    let out = t.send("!activate 0 menu-settings");
+    assert!(out.contains("+app-window preferences"), "{out}");
+    assert!(out.contains("parent=w sheet"), "{out}");
+    // It goes on for as long as they are open.
+    t.send("!close 0 w");
+    assert!(!t.goes_on);
+    t.goes_on = true;
+    let out = t.send("!action 0 main name=settings");
+    assert!(
+        out.contains("+app-window preferences") && !out.contains("sheet"),
+        "{out}"
+    );
+    assert!(t.goes_on);
+    t.send("!close 0 preferences");
+    assert!(!t.goes_on);
+}

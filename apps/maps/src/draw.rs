@@ -22,6 +22,10 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("favorite", "Add to favorites", "Ctrl+D"),
             ("forget-recent", "Forget recent places", ""),
             LINE,
+            ("share", "Share…", ""),
+            LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),
@@ -301,6 +305,7 @@ fn details(maps: &Maps, spot: &Spot) -> Part {
                 };
                 button("favorite", label, "default", page);
                 button("copy", "Copy coordinates", "default", page);
+                button("share", "Share…", "default", page);
                 button("back", "Close", "ghost", page);
             });
         });
@@ -523,7 +528,7 @@ pub fn popup(event: &[Prop], page: &mut Page) {
 
 fn menus(maps: &Maps) -> Vec<Part> {
     let is_possible = |name: &str| match name {
-        "favorite" => maps.chosen.is_some(),
+        "favorite" | "share" => maps.chosen.is_some(),
         "forget-recent" => !maps.saved.recent.is_empty(),
         "swap" => maps.is_routing,
         "here" => !maps.is_locating,

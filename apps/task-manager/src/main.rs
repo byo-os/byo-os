@@ -13,6 +13,7 @@ mod perf;
 mod plot;
 mod power;
 mod sampler;
+mod settings;
 mod table;
 mod tasks;
 mod words;
@@ -28,6 +29,7 @@ use byo_kit::objects::text;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 
 use gpu::Gpu;
 use groups::{Group, Kind};
@@ -200,6 +202,9 @@ struct Manager {
     energy: Parts,
     texts: Texts,
     sheet: Option<Sheet>,
+    settings: Settings,
+    /// Someone wanted a certain tab, so it isn't the one from the settings.
+    has_tab: bool,
     watched: Watched,
     next: HashMap<&'static str, u64>,
     /// What was asked to end what, and by force
@@ -216,6 +221,8 @@ impl Manager {
             }
             em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
             pictures,
@@ -245,6 +252,8 @@ impl Manager {
             energy: Parts::default(),
             texts: Texts::default(),
             sheet: None,
+            settings,
+            has_tab: false,
             watched: Watched::default(),
             next: HashMap::new(),
             asked: HashMap::new(),
@@ -483,15 +492,19 @@ impl Manager {
 
     // -- Ending -------------------------------------------------------------------
 
-    fn ask_to_end(&mut self, force: bool) {
+    fn ask_to_end(&mut self, force: bool, seat: &str) {
         if self.sheet.is_some() || !self.can_end(force) {
             return;
         }
         let Some(targets) = self.targets() else {
             return;
         };
-        let names: Vec<_> = targets.iter().map(|t| t.name.clone()).collect();
         let has_system = targets.iter().any(|t| t.way == Way::System);
+        // What can lose something, or is needed by others, is always asked about.
+        if !force && !has_system && !self.settings.is("confirm") {
+            return targets.into_iter().for_each(|t| self.end(t, force, seat));
+        }
+        let names: Vec<_> = targets.iter().map(|t| t.name.clone()).collect();
         self.page(|page| draw::ask(&names, force, has_system, page));
         self.sheet = Some(Sheet::End { targets, force });
     }
@@ -718,8 +731,8 @@ impl Manager {
         }
         match name {
             "info" => self.ask_details(),
-            "end" => self.ask_to_end(false),
-            "force" => self.ask_to_end(true),
+            "end" => self.ask_to_end(false, seat),
+            "force" => self.ask_to_end(true, seat),
             "find" if self.tab.is_table() => self.page(|page| page.focus("find", seat)),
             "find" => {}
             "list" | "tree" if self.tab == Tab::Processes => {
@@ -743,6 +756,7 @@ impl Manager {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
                 self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
             }
+            "settings" => self.settings.show("w", seat, &self.out),
             "close" => self.is_open = false,
             _ => return false,
         }
@@ -938,10 +952,12 @@ impl Manager {
             "activate" => return false,
             "quit" => {}
             "action" => {
-                let Some(tab) = get(props, "name").and_then(Tab::parse) else {
-                    return false;
-                };
-                self.open(tab);
+                let name = get(props, "name").unwrap_or_default();
+                match Tab::parse(name) {
+                    Some(tab) => self.open(tab),
+                    None if name == "settings" => return self.act(name, seat),
+                    None => return false,
+                }
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
                 self.page(|page| page.message("activate", "w", seat.as_slice()));
             }
@@ -955,6 +971,14 @@ impl Manager {
         let seat = get(props, "seat").unwrap_or_default();
         if self.table.as_ref().is_some_and(|t| t.id == id) {
             return self.table_event(kind, props);
+        }
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, is_first } => {
+                self.changed_in_sheet(key, is_first);
+                return true;
+            }
         }
         match (id, kind) {
             ("main", _) => return self.app_event(kind, props, seat),
@@ -1025,6 +1049,24 @@ impl Manager {
     }
 
     /// The same for those with more in their IDs
+    /// Something in the sheet is set to another value.
+    fn changed_in_sheet(&mut self, key: &str, is_first: bool) {
+        match key {
+            "start" if is_first && !self.has_tab => {
+                if let Some(tab) = Tab::parse(self.settings.get(key)) {
+                    self.go(tab);
+                }
+            }
+            "every" => {
+                let seconds = self.settings.number(key).clamp(1.0, 60.0);
+                let every = Duration::from_secs_f64(seconds);
+                // If the thread is gone, there is nothing new from it.
+                let _ = self.threads.sampler.send(Order::Every(every));
+            }
+            _ => {}
+        }
+    }
+
     fn part_event(&mut self, kind: &str, id: &str, props: &[Prop], seat: &str) -> bool {
         let Some((start, rest)) = id.split_once('-') else {
             return false;
@@ -1154,9 +1196,8 @@ enum Input {
 }
 
 /// The page that someone wants to begin with
-fn first_tab(mut arguments: impl Iterator<Item = String>) -> Tab {
-    let tab = arguments.find_map(|a| Tab::parse(a.strip_prefix("--")?));
-    tab.unwrap_or(Tab::Apps)
+fn first_tab(mut arguments: impl Iterator<Item = String>) -> Option<Tab> {
+    arguments.find_map(|a| Tab::parse(a.strip_prefix("--")?))
 }
 
 fn main() {
@@ -1179,7 +1220,12 @@ fn main() {
     let stdout = Shared::new(io::stdout());
     let pictures = Pictures::new(stdout.clone());
     let mut manager = Manager::new(SharedOut::new(stdout), pictures, threads);
-    manager.open(first_tab(std::env::args().skip(1)));
+    let tab = first_tab(std::env::args().skip(1));
+    manager.has_tab = tab.is_some();
+    manager.open(tab.unwrap_or(Tab::Apps));
+    if std::env::args().any(|a| a == "--settings") {
+        manager.act("settings", "");
+    }
     std::thread::spawn(move || {
         byo_kit::input::read(|commands| drop(sender.send(Input::Commands(commands))));
         drop(sender.send(Input::End));

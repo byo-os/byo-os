@@ -18,6 +18,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         &[
             ("open", "Open…", "Ctrl+O"),
             LINE,
+            ("settings", "Settings…", "Ctrl+,"),
+            LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),

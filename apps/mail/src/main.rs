@@ -6,6 +6,7 @@
 mod compose;
 mod draw;
 mod letter;
+mod settings;
 mod setup;
 mod words;
 
@@ -21,6 +22,7 @@ use byo_kit::objects::{Object, is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use jiff::Zoned;
 
 use compose::Composer;
@@ -129,6 +131,8 @@ struct Open {
     /// Pictures of websites that aren't shown
     blocked: usize,
     shows_pictures: bool,
+    /// Nobody should load its pictures without being asked, whatever the settings say.
+    is_dubious: bool,
     /// Someone wants to see the text and not the page.
     is_plain: bool,
     has_details: bool,
@@ -200,6 +204,7 @@ enum Asked {
 
 struct Mail {
     out: SharedOut,
+    settings: Settings,
     client: String,
     now: Zoned,
     is_open: bool,
@@ -280,16 +285,13 @@ impl Mail {
     fn new(out: SharedOut, client: String, now: Zoned) -> Self {
         out.batch(|em| {
             em.observe_many(&["mail", "mail-account", "mail-folder", "contacts", "opener"])?;
-            em.upsert("app", "main", &[val("app-id", APP)])?;
-            let threads = [
-                val("domain", "mail"),
-                val("key", "conversations"),
-                val("default", "true"),
-            ];
-            em.upsert("setting", "threads", &threads)
+            em.upsert("app", "main", &[val("app-id", APP)])
         });
+        let settings = Settings::new(settings::DOMAIN, APP, &settings::CARDS);
+        settings.start(&out);
         Self {
             out,
+            settings,
             client,
             now,
             is_open: false,
@@ -378,6 +380,7 @@ impl Mail {
             self.end_setup();
         }
         self.end_sheet();
+        self.settings.close(&self.out);
         self.is_open = false;
         self.drawn = draw::Drawn::default();
         self.page(|page| {
@@ -935,6 +938,9 @@ impl Mail {
             is_inline: is_yes(&inline, i),
         });
         let body = text("text");
+        let warnings = words::split(props, "warnings");
+        // Newsletters often want answers elsewhere, which alone means nothing.
+        let is_odd = warnings.iter().any(|w| w != "other-reply");
         *open = Open {
             id: open.id.clone(),
             number: open.number,
@@ -949,7 +955,8 @@ impl Mail {
             links: words::links(&body),
             text: body,
             html: get(props, "html").map(str::to_owned),
-            warnings: words::split(props, "warnings"),
+            is_dubious: is_odd || text("role") == "junk",
+            warnings,
             files: files.collect(),
             is_encrypted: has(props, "encrypted"),
             ..Open::default()
@@ -959,6 +966,7 @@ impl Mail {
             let props = [val("ids", id), val("flag", "seen"), flag("quiet")];
             self.ask("mark", &props, Asked::Other);
         }
+        self.allow_pictures();
     }
 
     /// Say again what is selected, as the lists have something else now.
@@ -1396,8 +1404,8 @@ impl Mail {
             }
             "threads" => {
                 self.is_threaded = !self.is_threaded;
-                let value = [val("value", self.is_threaded.to_string())];
-                self.page(|page| page.message("set", "threads", &value));
+                let value = self.is_threaded.to_string();
+                self.settings.set("conversations", &value, &self.out);
                 self.load();
             }
             "unread" => {
@@ -1424,6 +1432,10 @@ impl Mail {
             "addaccount" => {
                 self.show();
                 self.set_up(None);
+            }
+            "settings" => {
+                let parent = if self.is_open { "w" } else { "" };
+                self.settings.show(parent, seat, &self.out);
             }
             "places" => self.step = Step::Places,
             "find" => {
@@ -1488,6 +1500,14 @@ impl Mail {
         if let Some((number, name)) = compose::window_of(id) {
             return self.composer_event(number, name, kind, props);
         }
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, .. } => {
+                self.changed_setting(key);
+                return true;
+            }
+        }
         match (id, kind) {
             ("main", "activate") => self.show(),
             ("main", "open") => match get(props, "url") {
@@ -1501,12 +1521,8 @@ impl Mail {
                 self.close();
                 self.toast = None;
             }
-            ("threads", "change") => {
-                let is_threaded = value != "false";
-                if self.is_threaded != is_threaded {
-                    self.is_threaded = is_threaded;
-                    self.load();
-                }
+            ("main", "action") if get(props, "name") == Some("settings") => {
+                return self.act("settings", seat);
             }
             ("note", "close") => self.page(|page| page.remove("notification", "note")),
             ("unsend", "activate") => {
@@ -1612,6 +1628,35 @@ impl Mail {
             },
         }
         true
+    }
+
+    fn changed_setting(&mut self, key: &str) {
+        match key {
+            "conversations" => {
+                let is_threaded = self.settings.is("conversations");
+                if self.is_threaded != is_threaded {
+                    self.is_threaded = is_threaded;
+                    self.load();
+                }
+            }
+            "pictures" => self.allow_pictures(),
+            // The others are for the service.
+            _ => return,
+        }
+        self.draw();
+    }
+
+    /// Load the pictures of the mail that is open, if someone always wants that.
+    fn allow_pictures(&mut self) {
+        let is_always = self.settings.get("pictures") == "always";
+        if let Some(open) = &mut self.open
+            && is_always
+            && open.is_there
+            && !open.is_dubious
+        {
+            open.shows_pictures = true;
+            open.blocked = 0;
+        }
     }
 
     fn is_shelf(&self, place: &Place) -> bool {
@@ -1818,6 +1863,7 @@ impl Mail {
             )
         };
         !self.is_open
+            && !self.settings.is_open()
             && self.composers.is_empty()
             && self.wishes.is_empty()
             && self.kept.is_empty()
@@ -1881,8 +1927,11 @@ fn main() {
     let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "mailbox".into());
     let mut mail = Mail::new(SharedOut::new(io::stdout()), client, Zoned::now());
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
-    let urls: Vec<_> = std::env::args().skip(1).collect();
-    if urls.is_empty() {
+    let args = std::env::args().skip(1);
+    let (wants, urls): (Vec<_>, Vec<_>) = args.partition(|a| a == "--settings");
+    if !wants.is_empty() {
+        mail.act("settings", "");
+    } else if urls.is_empty() {
         mail.show();
     }
     urls.iter().for_each(|url| mail.open_url(url));

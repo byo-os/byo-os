@@ -5,6 +5,7 @@ mod draw;
 mod export;
 mod library;
 mod record;
+mod settings;
 mod wav;
 mod wave;
 
@@ -20,6 +21,7 @@ use byo_capture::trash;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::settings::{Heard, Settings};
 use byo_kit::uri;
 
 use crate::library::Recording;
@@ -101,6 +103,9 @@ struct App {
     /// What others know us as
     client: String,
     folder: PathBuf,
+    /// The one of the app, if no other was chosen
+    own_folder: PathBuf,
+    settings: Settings,
     is_open: bool,
     /// The window is closed once everything is saved.
     is_closing: bool,
@@ -117,9 +122,6 @@ struct App {
     /// What went wrong, until something else is done
     problem: String,
     inputs: Vec<sound::Input>,
-    /// `default`, or the ID of one
-    input: String,
-    quality: String,
     exports: Vec<Export>,
     /// What each field for a title is about, by the number in its ID
     titles: HashMap<u64, PathBuf>,
@@ -150,7 +152,9 @@ impl App {
             out,
             sender,
             client,
+            own_folder: folder.clone(),
             folder,
+            settings: Settings::new(settings::DOMAIN, APP, &settings::CARDS),
             is_open: false,
             is_closing: false,
             recordings: Vec::new(),
@@ -163,8 +167,6 @@ impl App {
             held: None,
             problem: String::new(),
             inputs: Vec::new(),
-            input: "default".to_owned(),
-            quality: "voice".to_owned(),
             exports: Vec::new(),
             titles: HashMap::new(),
             given: HashMap::new(),
@@ -205,24 +207,40 @@ impl App {
         self.out.batch(|em| em.observe("clipboard"));
         self.page(|page| {
             page.put("app", "main", &[val("app-id", APP)]);
-            for (key, default) in [("input", "default"), ("quality", "voice")] {
-                let props = [
-                    val("domain", "audio-recorder"),
-                    val("key", key),
-                    val("default", default),
-                ];
-                page.put("setting", &format!("set-{key}"), &props);
-            }
             draw::window(page);
         });
+        self.settings.start(&self.out);
+        self.show_recovered(&recovered);
+        let sender = self.sender.clone();
+        std::thread::spawn(move || drop(sender.send(Input::Inputs(sound::inputs()))));
+        self.draw();
+    }
+
+    fn show_recovered(&mut self, recovered: &[PathBuf]) {
         if let Some(path) = recovered.first() {
             self.problem = "This was being recorded when something went wrong. It has all that \
                             there was until then."
                 .to_owned();
             self.choose(Some(path.clone()));
         }
-        let sender = self.sender.clone();
-        std::thread::spawn(move || drop(sender.send(Input::Inputs(sound::inputs()))));
+    }
+
+    /// Something is set to another value.
+    fn set(&mut self, key: &str) {
+        if key == "folder" {
+            let new = self.settings.folder(key);
+            let new = new.unwrap_or_else(|| self.own_folder.clone());
+            // What is recorded now stays where it is, and the others come after it.
+            if new != self.folder {
+                self.folder = new;
+                if self.live.is_none() {
+                    let recovered = library::recover(&self.folder);
+                    self.reload();
+                    self.choose(None);
+                    self.show_recovered(&recovered);
+                }
+            }
+        }
         self.draw();
     }
 
@@ -462,6 +480,15 @@ impl App {
         self.page(|page| page.put("file-dialog", "ask", &props));
     }
 
+    fn share(&self, seat: &str) {
+        let Some(path) = &self.chosen else {
+            return;
+        };
+        let mut props = vec![val("parent", "w"), val("paths", path.to_string_lossy())];
+        props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        self.page(|page| page.put("share", "share", &props));
+    }
+
     fn export(&mut self, to: &str, filter: &str) {
         let Some(from) = self.chosen.clone() else {
             return;
@@ -567,7 +594,7 @@ impl App {
         self.say("pause", &[]);
         self.problem.clear();
         self.selection = None;
-        let choice = match self.input.as_str() {
+        let choice = match self.settings.get("input") {
             "default" => Choice::Default,
             id => Choice::Input(id.to_owned()),
         };
@@ -577,7 +604,7 @@ impl App {
             self.folder.clone(),
             title.to_string(),
             choice,
-            Quality::from_name(&self.quality),
+            Quality::from_name(self.settings.get("quality")),
             move |said| drop(sender.send(Input::Said(said))),
         );
         match recorder {
@@ -651,7 +678,7 @@ impl App {
         let is_possible = self.current().is_some() && self.live.is_none();
         match name {
             // Keys come here even if the buttons and menus are disabled.
-            "cut" | "rename" | "export" | "show" | "copy" | "delete" if !is_possible => {
+            "cut" | "rename" | "export" | "share" | "show" | "copy" | "delete" if !is_possible => {
                 return false;
             }
             "record" => self.record(),
@@ -686,6 +713,7 @@ impl App {
                 });
             }
             "export" => self.ask_export(),
+            "share" => self.share(seat),
             "show" => {
                 let Some(path) = self.chosen.clone() else {
                     return false;
@@ -703,6 +731,7 @@ impl App {
                 let seat = (!seat.is_empty()).then(|| val("seat", seat));
                 self.page(|page| page.message("customize", "bar-top", seat.as_slice()));
             }
+            "settings" if self.live.is_none() => self.settings.show("w", seat, &self.out),
             "close" => self.close(),
             _ => return false,
         }
@@ -743,26 +772,28 @@ impl App {
         }
     }
 
-    fn setting(&mut self, key: &str, value: &str) {
-        match key {
-            "input" => value.clone_into(&mut self.input),
-            _ => value.clone_into(&mut self.quality),
-        }
-        self.draw();
-    }
-
     /// Returns whether it was handled.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat").unwrap_or_default();
         let value = get(props, "value").unwrap_or_default();
+        match self.settings.event(kind, id, props, &self.out) {
+            Heard::Nothing => {}
+            Heard::Sheet => return true,
+            Heard::Changed { key, .. } => {
+                self.set(key);
+                return true;
+            }
+        }
         match (id, kind) {
             // Whether this still runs
             (_, "ping") => {}
             ("main", "activate" | "open") => self.open(),
             ("main", "action") => {
                 self.open();
-                if get(props, "name") == Some("record") && self.live.is_none() {
-                    self.record();
+                match get(props, "name") {
+                    Some("record") if self.live.is_none() => self.record(),
+                    Some("settings") => return self.act("settings", seat),
+                    _ => {}
                 }
             }
             ("main", "quit") | ("w", "close") => self.close(),
@@ -795,6 +826,7 @@ impl App {
             }
             (_, "dragend") if get(props, "action").is_none() => self.end_drag(id),
             (_, "dragend" | "dragtarget") => {}
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("ask", "select" | "close") => {
                 self.page(|page| page.remove("file-dialog", "ask"));
                 if let Some(path) = get(props, "paths").and_then(|p| p.lines().next()) {
@@ -807,15 +839,13 @@ impl App {
                     Err(_) => None,
                 };
                 let id = id.unwrap_or_else(|| "default".to_owned());
-                self.page(|page| page.message("set", "set-input", &[val("value", &*id)]));
-                self.setting("input", &id);
+                self.settings.set("input", &id, &self.out);
+                self.draw();
             }
             ("quality", "change") => {
-                self.page(|page| page.message("set", "set-quality", &[val("value", value)]));
-                self.setting("quality", value);
+                self.settings.set("quality", value, &self.out);
+                self.draw();
             }
-            ("set-input", "change") => self.setting("input", value),
-            ("set-quality", "change") => self.setting("quality", value),
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu", name)), "press" | "activate") => {
                     return self.act(name, seat);
@@ -889,6 +919,8 @@ impl App {
             Input::Said(said) => self.said(said),
             Input::Inputs(inputs) => {
                 self.inputs = inputs;
+                let inputs = self.inputs.iter().map(|i| (&*i.id, &*i.name));
+                self.settings.offer("input", inputs, &self.out);
                 self.draw();
             }
             Input::Peaks(path, peaks) => {
@@ -1006,6 +1038,9 @@ fn main() {
     app.open();
     if std::env::args().any(|a| a == "--record") {
         app.record();
+    }
+    if std::env::args().any(|a| a == "--settings") {
+        app.act("settings", "");
     }
     app.run(&inputs);
 }

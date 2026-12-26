@@ -154,7 +154,7 @@ impl App {
             explorer: None,
             domains: known.collect(),
             versions: HashMap::new(),
-            place: Place::Domain(known::DOMAINS[0].0.to_owned()),
+            place: Place::Domain("appearance".to_owned()),
             is_in_content: false,
             selected: None,
             open: HashSet::from([Place::Root]),
