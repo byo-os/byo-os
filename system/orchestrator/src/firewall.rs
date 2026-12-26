@@ -256,6 +256,10 @@ impl Profiles {
             Self::Several(names) => names,
         }
     }
+
+    pub fn has(&self, name: &str) -> bool {
+        self.names().iter().any(|n| n == name)
+    }
 }
 
 #[derive(Debug, Clone, Default, Deserialize)]

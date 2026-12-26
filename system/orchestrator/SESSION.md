@@ -86,6 +86,7 @@ uses that to say where to connect to:
 +environment display WAYLAND_DISPLAY=byo-0 DISPLAY=:1
 ```
 
+A program with the profile `compositor` doesn't get them, as it would open its window in its own display after a crash.
 They are gone when the object is, or the program that made it ends. This takes a rule, too,
 such as `allow set *DISPLAY`. `env` in `system.toml` and `?start` counts more:
 

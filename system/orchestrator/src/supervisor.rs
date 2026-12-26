@@ -742,12 +742,15 @@ impl Supervisor {
             }
             None => (None, None),
         };
+        // A compositor that starts again would open its window in the display that it shows itself.
+        let is_compositor = config.profile.has("compositor");
+        let environment = self.environment.all().filter(|_| !is_compositor);
         let spawned = spawn_process(
             id,
             config,
             access,
             terminal,
-            self.environment.all().chain(door),
+            environment.chain(door),
             self.router_tx.clone(),
             self.exit_tx.clone(),
         );
@@ -933,6 +936,24 @@ mod tests {
         let script = ask("?start 0 orchestrator:session command=true");
         let (_, log) = run("no-start", &shell("a", &script, "")).await;
         assert!(log.contains(".start 0 error=not-allowed"), "{log}");
+    }
+
+    #[tokio::test]
+    async fn a_compositor_is_not_in_its_own_display() {
+        // Each crashes once, when there is the variable.
+        let crash = |name: &str| {
+            format!(
+                "echo {name}=$D >> $LOG; [ $(grep -c {name}= $LOG) = 2 ] || {{ sleep 0.5; kill -9 $$; }}"
+            )
+        };
+        let show = r"printf '\033_B+environment e D=x\033\\'; sleep 2";
+        let config = shell("c", &crash("c"), "profile = 'compositor'")
+            + &shell("a", &crash("a"), "")
+            + &shell("w", show, "rules = ['allow set *D']");
+        let (_, log) = run("display", &config).await;
+        let mut lines: Vec<_> = log.lines().collect();
+        lines.sort_unstable();
+        assert_eq!(lines, ["a=", "a=x", "c=", "c="]);
     }
 
     #[tokio::test]
