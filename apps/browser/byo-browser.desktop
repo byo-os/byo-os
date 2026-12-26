@@ -1,0 +1,22 @@
+[Desktop Entry]
+Type=Application
+Name=Browser
+GenericName=Web Browser
+Comment=Shows websites, with the engine of Ladybird
+Keywords=web;internet;www;website;ladybird;html;
+Icon=web-browser
+Exec=byo-browser %U
+Categories=Network;WebBrowser;
+MimeType=text/html;application/xhtml+xml;x-scheme-handler/http;x-scheme-handler/https;
+StartupWMClass=org.byo.Browser
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new-window;private;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=byo-browser
+
+[Desktop Action private]
+Name=New Private Window
+Exec=byo-browser --private

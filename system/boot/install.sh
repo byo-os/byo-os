@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus calendar passwords apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda keyring open; do
+for name in orchestrator attach compositor controls text clipboard windows files icons hardware search preview wayland dbus calendar passwords apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal viewer player agenda browser keyring open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"
@@ -37,6 +37,8 @@ install -Dm644 apps/viewer/byo-viewer.desktop \
   "$root/usr/share/applications/byo-viewer.desktop"
 install -Dm644 apps/agenda/byo-agenda.desktop \
   "$root/usr/share/applications/byo-agenda.desktop"
+install -Dm644 apps/browser/byo-browser.desktop \
+  "$root/usr/share/applications/byo-browser.desktop"
 install -Dm644 apps/keyring/byo-keyring.desktop \
   "$root/usr/share/applications/byo-keyring.desktop"
 install -Dm644 apps/player/byo-player.desktop \

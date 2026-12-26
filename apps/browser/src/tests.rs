@@ -1,0 +1,598 @@
+use std::cell::RefCell;
+use std::collections::VecDeque;
+use std::rc::Rc;
+
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+use crate::places::{Mark, Places};
+use crate::wire::{Schema, Writer};
+
+type Sent = Rc<RefCell<VecDeque<(String, Value)>>>;
+
+/// An engine that takes what the real one would, and does nothing
+struct Fake {
+    schema: Schema,
+    sent: Sent,
+    views: RefCell<u64>,
+}
+
+impl browser::Engine for Fake {
+    fn send(&self, name: &str, values: Value) {
+        let message = self
+            .schema
+            .server
+            .message(name)
+            .unwrap_or_else(|| panic!("{name}"));
+        if let Err(error) = Writer::message(&self.schema, &self.schema.server, message, &values) {
+            panic!("{name}: {error:?}");
+        }
+        self.sent.borrow_mut().push_back((name.into(), values));
+    }
+
+    fn ask(&self, name: &str, values: Value) -> Option<Value> {
+        self.send(name, values);
+        *self.views.borrow_mut() += 1;
+        Some(record! { view_id: *self.views.borrow() })
+    }
+}
+
+struct Test {
+    browser: Browser,
+    take: Box<dyn Fn() -> String>,
+    sent: Sent,
+}
+
+impl Test {
+    fn new() -> Self {
+        let (out, take) = test_out();
+        let sent = Sent::default();
+        let for_engine = sent.clone();
+        let start = move |_: &Look| {
+            let fake = Fake {
+                schema: Schema::parse(hub::SCHEMA),
+                sent: for_engine.clone(),
+                views: RefCell::new(100),
+            };
+            Ok(Box::new(fake) as Box<dyn browser::Engine>)
+        };
+        let mut browser = Browser::new(out, "app".into(), Places::default(), Box::new(start));
+        browser.now = || 1000;
+        browser.start();
+        let n = browser.open_window(false);
+        browser.open(n, None, "");
+        assert_eq!(n, 1);
+        let mut test = Self {
+            browser,
+            take: Box::new(take),
+            sent,
+        };
+        test.send("!resize 0 pages-1 width=800 height=600 scale=2");
+        test
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        for command in parse(text).unwrap() {
+            self.browser.command(command);
+        }
+        (self.take)()
+    }
+
+    fn hear(&mut self, name: &str, value: Value) -> String {
+        self.browser.heard(name, &value);
+        (self.take)()
+    }
+
+    /// All that the engine got, by name
+    fn sent(&self) -> Vec<(String, Value)> {
+        self.sent.borrow_mut().drain(..).collect()
+    }
+
+    fn got(&self, name: &str) -> Value {
+        let sent = self.sent();
+        let names: Vec<&String> = sent.iter().map(|(n, _)| n).collect();
+        let found = sent
+            .iter()
+            .find(|(n, _)| n == name)
+            .unwrap_or_else(|| panic!("no {name} in {names:?}"));
+        found.1.clone()
+    }
+
+    /// Types an address and presses Enter. The tab is 2 and its view 102.
+    fn go(&mut self, text: &str) -> String {
+        let shown = self.send(&format!("!input 1 address-1 value=\"{text}\""));
+        shown + &self.send(&format!("!change 1 address-1 value=\"{text}\" entered"))
+    }
+}
+
+const VIEW: u64 = 102;
+
+fn state(url: &str, title: &str, takes_text: bool, is_secret: bool) -> Value {
+    let ime = record! { is_enabled: takes_text, is_sensitive: is_secret, text_before_cursor: "ab", text_after_cursor: "c" };
+    record! { displayed_url: url, title: title, zoom_level: 1.0, can_navigate_back: true, input_method_state: ime }
+}
+
+fn says(url: &str, title: &str, takes_text: bool, is_secret: bool) -> Value {
+    record! { view_id: VIEW, state: state(url, title, takes_text, is_secret) }
+}
+
+#[test]
+fn an_address_and_words_to_search_for() {
+    let mut t = Test::new();
+    t.sent();
+    let out = t.go("example.org");
+    assert!(out.contains("Go there"), "{out}");
+    let sent = t.sent();
+    let names: Vec<&str> = sent.iter().map(|(n, _)| n.as_str()).collect();
+    assert!(names.starts_with(&["create_view"]), "{names:?}");
+    let viewport = sent.iter().find(|(n, _)| n == "view_set_viewport").unwrap();
+    assert_eq!(viewport.1.get("size").get("width").number(), 1600.0);
+    let load = sent.iter().find(|(n, _)| n == "view_load").unwrap();
+    assert_eq!(
+        (
+            load.1.get("url").text().as_str(),
+            load.1.get("view_id").id()
+        ),
+        ("https://example.org", VIEW)
+    );
+    // With arrow keys, one of the others
+    t.hear(
+        "view_visited_page",
+        record! { view_id: VIEW, url: "https://words.org/", title: "Words" },
+    );
+    let out = t.send("!input 2 address-1 value=words");
+    assert!(
+        out.contains("Search with DuckDuckGo") && out.contains("content=Words"),
+        "{out}"
+    );
+    assert!(out.contains("?measure"));
+    t.send("!keydown 0 body-1 key=ArrowDown");
+    t.send("!change 2 address-1 value=words entered");
+    assert_eq!(t.got("view_load").get("url").text(), "https://words.org/");
+    // What was typed goes away once the page is clicked.
+    assert!(
+        t.send("!input 3 address-1 value=words")
+            .contains("+view guesses-1")
+    );
+    let out = t.send("!focus 0 page-2 seat=compositor:seat");
+    assert!(
+        out.contains("-view guesses-1") && out.contains("value=example.org"),
+        "{out}"
+    );
+    t.go("two words");
+    assert_eq!(
+        t.got("view_load").get("url").text(),
+        "https://duckduckgo.com/?q=two%20words"
+    );
+    // What is typed isn't sent anywhere before that.
+    assert!(
+        !t.sent()
+            .iter()
+            .any(|(n, _)| n == "fetch_search_suggestions")
+    );
+}
+
+#[test]
+fn keys_are_for_the_page_first() {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.sent();
+    let out = t.send("!keydown 0 page-2 key=f code=KeyF mod-ctrl");
+    assert!(out.contains("handled=true") && !out.contains("+text-field find-1"));
+    let id = t.got("view_enqueue_key_event").get("input_id").id();
+    let event = record! { type: Value::Choice("KeyDown".into(), 0) };
+    let out = t.hear(
+        "view_finish_handling_key_event",
+        record! { view_id: VIEW, input_id: id, event: event },
+    );
+    assert!(out.contains("+text-field find-1"), "{out}");
+    // A page can't keep these.
+    let out = t.send("!keydown 1 page-2 key=t code=KeyT mod-ctrl");
+    assert!(out.contains("New tab") && t.sent().iter().all(|(n, _)| n != "view_enqueue_key_event"));
+    // ⌘ is Control for it.
+    t.send("+key-bindings k:x style=mac");
+    t.send("!keydown 2 page-2 key=a code=KeyA mod-meta");
+    let event = t.got("view_enqueue_key_event");
+    assert_eq!(event.get("event").get("modifiers").number(), 2.0);
+    t.send("!keydown 3 page-2 key=ArrowLeft code=ArrowLeft mod-meta");
+    t.send("!keyup 0 page-2 key=ArrowLeft code=ArrowLeft");
+    let sent = t.sent();
+    assert!(
+        sent.iter()
+            .all(|(_, v)| v.get("event").get("key").text() == "Key_Home"),
+        "{sent:?}"
+    );
+    // Text only goes to where it is wanted.
+    let out = t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", true, true),
+    );
+    assert!(
+        out.contains("textinput,composition") && out.contains("input-purpose=password"),
+        "{out}"
+    );
+    assert!(t.send("?text-context 1 page-2").contains("error"));
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", true, false),
+    );
+    assert!(t.send("?text-context 2 page-2").contains("before=ab"));
+    t.send("!textinput 0 page-2 text=é delete-before=1");
+    let text = t.got("view_commit_text_from_input_method");
+    assert_eq!(
+        (
+            text.get("text").text().as_str(),
+            text.get("replacement_start").number()
+        ),
+        ("é", -1.0)
+    );
+}
+
+#[test]
+fn tabs_and_windows_come_and_go() {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", false, false),
+    );
+    let out = t.hear("app_open_url_in_new_tab", record! { url: "https://b.org/", activate_tab: Value::Choice("No".into(), 1), source_view_id: Some(VIEW) });
+    assert!(
+        out.contains("content=A") && out.contains("content=b.org"),
+        "{out}"
+    );
+    let new = *t.browser.tabs.keys().max().unwrap();
+    assert_eq!(t.browser.front(1), Some(2));
+    let out = t.send("!keydown 0 page-2 key=2 code=Digit2 mod-meta");
+    assert_eq!(t.browser.front(1), Some(new));
+    assert!(
+        out.contains("@view page-2 class=hidden") && out.contains(&format!(".focus page-{new}")),
+        "{out}"
+    );
+    // It is asked first.
+    t.sent();
+    t.send(&format!("!pointerdown 0 shut-{new}"));
+    assert_eq!(t.got("view_request_close").get("view_id").id(), 103);
+    let out = t.hear(
+        "view_request_before_unload",
+        record! { view_id: 103u64, answer_id: 5u64 },
+    );
+    assert!(out.contains("Leave this page?"));
+    t.send(&format!("!press 0 say-yes-{new}"));
+    assert!(t.got("view_answer").get("answer").flag());
+    let out = t.hear("view_close", record! { view_id: 103u64 });
+    assert!(
+        out.contains(&format!("-view page-{new}")) && out.contains(".focus page-2"),
+        "{out}"
+    );
+    t.got("destroy_view");
+    t.send("!activate 0 menu-reopen-1");
+    assert_eq!(t.got("view_load").get("url").text(), "https://b.org/");
+    // Private ones aren't in the history, and nothing is left of them.
+    let out = t.send("!activate 0 menu-private-1");
+    assert!(out.contains("no history"), "{out}");
+    let n = t.browser.windows.last().unwrap().0;
+    let before = t.browser.places.search("").len();
+    t.send(&format!("!change 0 address-{n} value=secret.org entered"));
+    assert!(t.got("create_view").get("request").get("is_private").text() == "Yes");
+    t.hear(
+        "view_visited_page",
+        record! { view_id: 105u64, url: "https://secret.org/", title: "S" },
+    );
+    assert_eq!(t.browser.places.search("").len(), before);
+    t.hear("view_close", record! { view_id: 105u64 });
+    t.got("reset_private_browsing_session");
+    // Links from elsewhere
+    t.send("!open 0 main url='https://c.org/'");
+    assert_eq!(t.got("view_load").get("url").text(), "https://c.org/");
+    t.send("!open 0 main url='javascript:alert(1)'");
+    assert!(t.sent().is_empty());
+    // Quitting closes one window after the other.
+    t.send("!quit 0 main");
+    for view in 100..110u64 {
+        t.hear("view_close", record! { view_id: view });
+    }
+    assert!(!t.browser.is_needed());
+}
+
+#[test]
+fn pages_ask_and_show_menus() {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.sent();
+    let out = t.hear(
+        "view_request_prompt",
+        record! { view_id: VIEW, message: "Your\nname?", default_value: "x" },
+    );
+    assert!(
+        out.contains("a.org says") && out.contains(".focus field-0-2"),
+        "{out}"
+    );
+    t.send("!input 0 field-0-2 value=Ada");
+    t.send("!keydown 0 card-2 key=Enter");
+    assert_eq!(t.got("view_prompt_closed").get("response").text(), "Ada");
+    let option = |id: u32, label: &str, selected: bool| {
+        Value::Variant(
+            0,
+            Box::new(record! { id: id, label: label, selected: selected }),
+        )
+    };
+    let group = Value::Variant(
+        1,
+        Box::new(record! { label: "More", items: vec![record! { id: 8u32, label: "Eight" }] }),
+    );
+    let rect = record! { x: 20, y: 40, width: 200, height: 30 };
+    let items = vec![option(4, "Four", true), option(5, "Five", false), group];
+    let out = t.hear(
+        "view_request_select_dropdown",
+        record! { view_id: VIEW, request_id: 9u64, select_rect: rect, items: items },
+    );
+    assert!(
+        out.contains("left=10.0")
+            && out.contains("+popup pick-2 at=spot-2")
+            && out.contains("+menu-item option-8-2"),
+        "{out}"
+    );
+    let out = t.send("!activate 0 option-5-2 !close 0 pick-2 reason=done");
+    let closed = t.got("view_select_dropdown_closed");
+    assert_eq!(
+        (
+            closed.get("request_id").id(),
+            closed.get("selected_item_id").id()
+        ),
+        (9, 5)
+    );
+    assert!(out.contains("-popup pick-2"));
+    let link = record! { url: "https://b.org/", navigation_id: "n" };
+    let request = record! { kind: Value::Choice("Link".into(), 1), widget_position: record! { x: 2, y: 4 }, link_navigation: Some(link) };
+    let out = t.hear(
+        "view_request_context_menu",
+        record! { view_id: VIEW, request: request },
+    );
+    assert!(
+        out.contains("Open in new tab") && !out.contains("label=Paste"),
+        "{out}"
+    );
+    let out = t.send("!activate 0 ctx-link-copy-2 seat=compositor:seat !close 0 context-2");
+    assert!(
+        out.contains("+clipboard copied-") && out.contains("-popup context-2"),
+        "{out}"
+    );
+    assert_eq!(
+        t.got("release_held_source_of_navigation")
+            .get("navigation_id")
+            .text(),
+        "n"
+    );
+    let id = out
+        .split("+clipboard ")
+        .nth(1)
+        .unwrap()
+        .split(' ')
+        .next()
+        .unwrap();
+    assert!(
+        t.send(&format!("?paste 4 {id} type=text/plain"))
+            .contains("https://b.org/")
+    );
+    // Someone else has copied something, which a page may then read.
+    let out = t.send("+clipboard notes:c seat=compositor:seat types='text/plain,image/png'");
+    assert!(out.contains(&format!("-clipboard {id}")));
+    let out = t.hear(
+        "app_read_clipboard_text",
+        record! { request_id: 3u64, type: "Text" },
+    );
+    let seq = out
+        .split("?paste ")
+        .nth(1)
+        .unwrap()
+        .split(' ')
+        .next()
+        .unwrap();
+    t.send(&format!(".paste {seq} type=text/plain text=Hi"));
+    let answer = t.got("answer_clipboard_text");
+    assert_eq!(
+        (
+            answer.get("request_id").id(),
+            answer.get("text").text().as_str()
+        ),
+        (3, "Hi")
+    );
+}
+
+#[test]
+fn passwords_only_go_where_they_belong() {
+    let mut t = Test::new();
+    t.go("login.bank.org");
+    t.hear(
+        "view_state_changed",
+        says("https://login.bank.org/", "Bank", true, false),
+    );
+    let answer = |t: &mut Test, out: &str, kind: &str, text: &str| {
+        let seq = out
+            .split(&format!("?{kind} "))
+            .nth(1)
+            .expect(out)
+            .split(' ')
+            .next()
+            .unwrap()
+            .to_owned();
+        t.send(&format!(".{kind} {seq} {text}"))
+    };
+    let out = t.send("!activate 0 menu-fill-1");
+    assert!(out.contains("parent=app:w-1"), "{out}");
+    let out = answer(&mut t, &out, "unlock", "vault=v");
+    assert!(
+        out.contains("text=bank.org") && out.contains("with=password"),
+        "{out}"
+    );
+    t.sent();
+    let all = "count=2 ids=\"a\\nb\" titles=\"Bank\\nOther\" usernames=\"ada\\nbob\" urls=\"https://bank.org\\nhttps://bank.org.evil.com\"";
+    answer(&mut t, &out, "entries", all);
+    assert_eq!(
+        t.got("view_commit_text_from_input_method")
+            .get("text")
+            .text(),
+        "ada"
+    );
+    // The field for the password has the focus now.
+    let out = t.hear(
+        "view_state_changed",
+        says("https://login.bank.org/", "Bank", true, true),
+    );
+    assert!(out.contains("id=a field=password"), "{out}");
+    // But the page is gone when the answer comes.
+    t.hear(
+        "view_state_changed",
+        says("https://evil.com/", "Bank", true, true),
+    );
+    answer(&mut t, &out, "secret", "text=geheim");
+    assert!(
+        !t.sent()
+            .iter()
+            .any(|(n, _)| n == "view_commit_text_from_input_method")
+    );
+    t.hear(
+        "view_state_changed",
+        says("https://login.bank.org/", "Bank", true, true),
+    );
+    let out = t.send("!activate 0 menu-fill-1");
+    let out = answer(&mut t, &out, "unlock", "vault=v");
+    let out = answer(&mut t, &out, "entries", all);
+    answer(&mut t, &out, "secret", "text=geheim");
+    assert_eq!(
+        t.got("view_commit_text_from_input_method")
+            .get("text")
+            .text(),
+        "geheim"
+    );
+}
+
+#[test]
+fn downloads_are_tasks() {
+    let mut t = Test::new();
+    let status = |name: &str, done: u64| {
+        let state = Value::Choice(name.into(), 0);
+        record! { download: record! { id: 3u64, url: "https://a.org/f.zip", destination: "/tmp/f.zip", status: state, downloaded_size: done, total_size: Some(100u64), can_resume: true } }
+    };
+    assert_eq!(t.hear("download_added", status("InProgress", 0)), "");
+    let out = t.hear("download_updated", status("Paused", 10));
+    assert!(
+        out.contains("+task load-3") && out.contains("done=10 state=paused total=100"),
+        "{out}"
+    );
+    t.sent();
+    t.send("!resume 0 load-3");
+    assert_eq!(t.got("resume_download").get("id").id(), 3);
+    let out = t.hear("download_updated", status("Completed", 100));
+    assert!(
+        out.contains("-task load-3") && out.contains("Show in folder"),
+        "{out}"
+    );
+    t.send("+opener apps:opener");
+    let out = t.send("!activate 0 view-3");
+    assert!(
+        out.contains("?open ")
+            && out.contains("paths=\"/tmp/f.zip\"")
+            && out.contains("-notification done-3"),
+        "{out}"
+    );
+    let out = t.hear(
+        "app_ask_user_for_download_path",
+        record! { request_id: 8u64, file: "/x/a b.pdf" },
+    );
+    assert!(
+        out.contains("+file-dialog save-") && out.contains("name=\"a b.pdf\""),
+        "{out}"
+    );
+    let id = out
+        .split("save-")
+        .nth(1)
+        .unwrap()
+        .split(' ')
+        .next()
+        .unwrap();
+    t.send(&format!("!select 0 save-{id} paths=/y/b.pdf"));
+    assert_eq!(t.got("answer_download_path").get("path").text(), "/y/b.pdf");
+}
+
+#[test]
+fn the_engine_may_crash_or_not_be_there() {
+    let mut t = Test::new();
+    t.go("a.org");
+    t.hear(
+        "view_state_changed",
+        says("https://a.org/", "A", false, false),
+    );
+    t.sent();
+    t.browser.lost();
+    assert_eq!(t.got("view_load").get("url").text(), "https://a.org/");
+    t.browser.lost();
+    t.browser.lost();
+    assert!((t.take)().contains("crashed several times"));
+    t.send("!press 0 do-again-1");
+    assert_eq!(t.got("view_load").get("url").text(), "https://a.org/");
+    let (out, take) = test_out();
+    let mut browser = Browser::new(
+        out,
+        "app".into(),
+        Places::default(),
+        Box::new(|_| Err(String::new())),
+    );
+    browser.places.before = vec![vec![Mark {
+        url: "https://a.org/".into(),
+        title: "A".into(),
+    }]];
+    browser.start();
+    let n = browser.open_window(false);
+    browser.open(n, None, "");
+    assert!(take().contains("Download it"));
+    browser.fetched(Err("No network".into()));
+    assert!(take().contains("No network"));
+}
+
+/// Two objects with the same ID would replace each other.
+#[test]
+fn everything_has_its_own_id() {
+    let mut t = Test::new();
+    t.browser.places.toggle("https://m.org/", "M");
+    t.browser.places.visit("https://o.org/", "O", 1);
+    let mut kinds = std::collections::HashMap::new();
+    let mut check = |out: &str| {
+        for line in out.split(['\n', '{', '}']) {
+            let mut words = line.trim().split(' ');
+            if let (Some(kind), Some(id)) =
+                (words.next().and_then(|w| w.strip_prefix('+')), words.next())
+            {
+                let old = kinds
+                    .insert(id.to_owned(), kind.to_owned())
+                    .unwrap_or_else(|| kind.to_owned());
+                assert_eq!(old, kind, "{id}");
+            }
+        }
+    };
+    check(&t.send("!press 0 do-new-tab-1"));
+    check(&t.send("!activate 1 menu-history-1 !range 0 past-1 first=0 last=9"));
+    check(&t.send("!activate 1 menu-new-window-1"));
+    check(&t.go("a.org"));
+    check(&t.hear(
+        "view_request_prompt",
+        record! { view_id: VIEW, message: "x" },
+    ));
+    let page = |id: u64| record! { view_id: id, state: state("https://a.org/", "A", false, false) };
+    for id in 101..106u64 {
+        check(&t.hear("view_state_changed", page(id)));
+        check(&t.hear(
+            "view_link_hover",
+            record! { view_id: id, url: "https://b.org/" },
+        ));
+        let request = record! { is_editable: true, media: Some(record! { is_video: true }) };
+        check(&t.hear(
+            "view_request_context_menu",
+            record! { view_id: id, request: request },
+        ));
+    }
+    check(&t.send("!activate 2 menu-find-1 !input 0 address-1 value=o"));
+    assert!(kinds.len() > 150, "{}", kinds.len());
+}

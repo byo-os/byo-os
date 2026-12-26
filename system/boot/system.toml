@@ -154,3 +154,8 @@ profile = "calendar"
 [[match]]
 process = "app-byo-keyring*"
 profile = "passwords"
+
+# The browser fills them in, when someone wants it to
+[[match]]
+process = "app-byo-browser*"
+profile = "passwords"

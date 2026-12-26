@@ -1,0 +1,644 @@
+# How the processes of Ladybird 2026.52.0 talk to each other, written by schema.py from its source code,
+# which is Copyright (c) 2018-present, the Ladybird developers, under the BSD-2-Clause license.
+enum AK::CaseSensitivity : i32 { CaseInsensitive = 0, CaseSensitive = 1 }
+enum Compositing::PictureInPictureControl : u8 { BackToTab = 0, Close = 1 }
+enum Compositing::RemoteLayerHostKind : u8 { None = 0, CoreAnimationContext = 1, Win32ChildWindow = 2 }
+enum Compositing::VisualContextNodeKind : u8 { Spatial = 0, Effect = 1 }
+enum Core::GeolocationAuthorization : u8 { NotDetermined = 0, Authorized = 1, Denied = 2, Unknown = 3 }
+enum Core::GeolocationError::Type : u8 { PermissionDenied = 0, PositionUnavailable = 1, Timeout = 2 }
+enum Gfx::StandardCursor : i32 { None = 0, Hidden = 1, Arrow = 2, Crosshair = 3, IBeam = 4, ResizeHorizontal = 5, ResizeVertical = 6, ResizeDiagonalTLBR = 7, ResizeDiagonalBLTR = 8, ResizeColumn = 9, ResizeRow = 10, Hand = 11, Help = 12, OpenHand = 13, Drag = 14, DragCopy = 15, DragLink = 16, Move = 17, Wait = 18, Progress = 19, Disallowed = 20, Eyedropper = 21, ZoomIn = 22, ZoomOut = 23 }
+enum HTTP::Cookie::SameSiteStatus : u8 { CrossSite = 0, SameSite = 1 }
+enum Web::AsyncScrollNodeKind : u8 { Viewport = 0, Element = 1, PseudoElement = 2, VisualViewport = 3 }
+enum Web::Bindings::DocumentVisibilityState : u8 { visible = 0, hidden = 1 }
+enum Web::Bindings::MediaSessionAction : u8 { play = 0, pause = 1, seekbackward = 2, seekforward = 3, previoustrack = 4, nexttrack = 5, skipad = 6, stop = 7, seekto = 8, togglemicrophone = 9, togglecamera = 10, togglescreenshare = 11, hangup = 12, previousslide = 13, nextslide = 14, enterpictureinpicture = 15, voiceactivity = 16 }
+enum Web::Bindings::MediaSessionPlaybackState : u8 { none = 0, paused = 1, playing = 2 }
+enum Web::Bindings::NavigationHistoryBehavior : u8 { auto = 0, push = 1, replace = 2 }
+enum Web::Bindings::NotificationDirection : u8 { auto = 0, ltr = 1, rtl = 2 }
+enum Web::Bindings::SecurityPolicyViolationEventDisposition : u8 { enforce = 0, report = 1 }
+enum Web::CSS::PreferredColorScheme : i32 { Auto = 0, Dark = 1, Light = 2 }
+enum Web::CSS::PreferredContrast : i32 { Auto = 0, Less = 1, More = 2, NoPreference = 3 }
+enum Web::CSS::PreferredMotion : i32 { Auto = 0, NoPreference = 1, Reduce = 2 }
+enum Web::Clipboard::PasteMode : u8 { AllMimeTypes = 0, PlainTextOnly = 1 }
+enum Web::ContentSecurityPolicy::Directives::NavigationType : i32 { FormSubmission = 0, Other = 1 }
+enum Web::ContentSecurityPolicy::PolicySource : i32 { Header = 0, Meta = 1 }
+enum Web::DragEvent::Type : u8 { DragStart = 0, DragMove = 1, DragEnd = 2, Drop = 3 }
+enum Web::EventResult : i32 { Accepted = 0, Handled = 1, Dropped = 2, Cancelled = 3, NothingToScroll = 4 }
+enum Web::Fetch::Infrastructure::RequestReferrer : i32 { NoReferrer = 0, Client = 1 }
+enum Web::HTML::ActivateTab : i32 { Yes = 0, No = 1 }
+enum Web::HTML::AllowMultipleFiles : i32 { No = 0, Yes = 1 }
+enum Web::HTML::CanUseCrossOriginIsolatedAPIs : u8 { No = 0, Yes = 1 }
+enum Web::HTML::ColorPickerUpdateState : i32 { Update = 0, Closed = 1 }
+enum Web::HTML::CrossOriginIsolationMode : u8 { None = 0, Logical = 1, Concrete = 2 }
+enum Web::HTML::DocumentStateClient : i32 { Tag = 0 }
+enum Web::HTML::EmbedderPolicyValue : u8 { UnsafeNone = 0, RequireCorp = 1, Credentialless = 2 }
+enum Web::HTML::FileFilter::FileType : i32 { Audio = 0, Image = 1, Video = 2 }
+enum Web::HTML::InitialInsertion : u8 { Yes = 0, No = 1 }
+enum Web::HTML::InputMode : u8 { None = 0, Text = 1, Telephone = 2, URL = 3, Email = 4, Numeric = 5, Decimal = 6, Search = 7 }
+enum Web::HTML::MuteState : i32 { Muted = 0, Unmuted = 1 }
+enum Web::HTML::POSTResource::RequestContentType : i32 { ApplicationXWWWFormUrlencoded = 0, MultipartFormData = 1, TextPlain = 2 }
+enum Web::HTML::SandboxingFlagSet : u32 {  }
+enum Web::HTML::ScrollRestorationMode : i32 { Auto = 0, Manual = 1 }
+enum Web::HTML::UserAgentInitiated : i32 { No = 0, Yes = 1 }
+enum Web::HTML::UserNavigationInvolvement : i32 { BrowserUI = 0, Activation = 1, None = 2 }
+enum Web::KeyEvent::Type : u8 { KeyDown = 0, KeyUp = 1 }
+enum Web::MixedContent::ProhibitsMixedSecurityContexts : u8 { ProhibitsMixedSecurityContexts = 0, DoesNotRestrictMixedSecurityContexts = 1 }
+enum Web::MouseEvent::Type : u8 { MouseDown = 0, MouseUp = 1, MouseMove = 2, MouseLeave = 3, MouseCancel = 4, MouseWheel = 5 }
+enum Web::NavigatorCompatibilityMode : i32 { Chrome = 0, Gecko = 1, WebKit = 2 }
+enum Web::Permissions::PermissionName : u8 { Camera = 0, Geolocation = 1, Microphone = 2, Notifications = 3 }
+enum Web::Permissions::PromptOutcome : u8 { AllowAlways = 0, AllowOnce = 1, Block = 2, Dismissed = 3, Ignored = 4, Cancelled = 5 }
+enum Web::PointerType : u8 { Mouse = 0, Pen = 1, Touch = 2 }
+enum Web::ReferrerPolicy::ReferrerPolicy : i32 { EmptyString = 0, NoReferrer = 1, NoReferrerWhenDowngrade = 2, SameOrigin = 3, Origin = 4, StrictOrigin = 5, OriginWhenCrossOrigin = 6, StrictOriginWhenCrossOrigin = 7, UnsafeURL = 8 }
+enum Web::ScreenWakeLockState : i32 { Released = 0, Acquired = 1 }
+enum Web::ScrollGesturePhase : u8 { None = 0, Ongoing = 1, Momentum = 2, Ended = 3 }
+enum Web::TextEditingCommand::Type : u8 { MoveBackward = 0, MoveForward = 1, MoveWordBackward = 2, MoveWordForward = 3, MoveUp = 4, MoveDown = 5, MoveToBeginningOfParagraph = 6, MoveToEndOfParagraph = 7, MoveToBeginningOfLine = 8, MoveToEndOfLine = 9, MoveToLeftEndOfLine = 10, MoveToRightEndOfLine = 11, PageUp = 12, PageDown = 13, DeleteBackward = 14, DeleteForward = 15, DeleteWordBackward = 16, DeleteWordForward = 17, DeleteToEndOfParagraph = 18 }
+enum Web::UIEvents::KeyCode : u8 { Key_Invalid = 0, Key_Backspace = 8, Key_Tab = 9, Key_Return = 13, Key_LeftShift = 16, Key_RightShift = 176, Key_LeftControl = 17, Key_RightControl = 177, Key_LeftAlt = 18, Key_RightAlt = 178, Key_AltGr = 225, Key_PauseBreak = 19, Key_CapsLock = 20, Key_Escape = 27, Key_Space = 32, Key_PageUp = 33, Key_PageDown = 34, Key_End = 35, Key_Home = 36, Key_Left = 37, Key_Up = 38, Key_Right = 39, Key_Down = 40, Key_PrintScreen = 42, Key_SysRq = 44, Key_Delete = 46, Key_0 = 48, Key_1 = 49, Key_2 = 50, Key_3 = 51, Key_4 = 52, Key_5 = 53, Key_6 = 54, Key_7 = 55, Key_8 = 56, Key_9 = 57, Key_A = 65, Key_B = 66, Key_C = 67, Key_D = 68, Key_E = 69, Key_F = 70, Key_G = 71, Key_H = 72, Key_I = 73, Key_J = 74, Key_K = 75, Key_L = 76, Key_M = 77, Key_N = 78, Key_O = 79, Key_P = 80, Key_Q = 81, Key_R = 82, Key_S = 83, Key_T = 84, Key_U = 85, Key_V = 86, Key_W = 87, Key_X = 88, Key_Y = 89, Key_Z = 90, Key_RightParen = 96, Key_ExclamationPoint = 97, Key_AtSign = 98, Key_Hashtag = 99, Key_Dollar = 100, Key_Percent = 101, Key_Circumflex = 102, Key_Ampersand = 103, Key_Asterisk = 104, Key_LeftParen = 105, Key_Plus = 106, Key_Minus = 107, Key_Slash = 108, Key_Comma = 109, Key_Period = 110, Key_Colon = 111, Key_F1 = 112, Key_F2 = 113, Key_F3 = 114, Key_F4 = 115, Key_F5 = 116, Key_F6 = 117, Key_F7 = 118, Key_F8 = 119, Key_F9 = 120, Key_F10 = 121, Key_F11 = 122, Key_F12 = 123, Key_F13 = 182, Key_F14 = 183, Key_F15 = 184, Key_F16 = 185, Key_F17 = 186, Key_F18 = 187, Key_F19 = 188, Key_DoubleQuote = 124, Key_Apostrophe = 125, Key_Insert = 126, Key_Semicolon = 127, Key_LessThan = 128, Key_Equal = 129, Key_GreaterThan = 130, Key_QuestionMark = 131, Key_LeftBracket = 132, Key_RightBracket = 133, Key_Backslash = 134, Key_Underscore = 135, Key_LeftBrace = 136, Key_RightBrace = 137, Key_Pipe = 138, Key_Tilde = 139, Key_Backtick = 140, Key_NumLock = 144, Key_ScrollLock = 145, Key_LeftSuper = 146, Key_RightSuper = 172, Key_BrowserSearch = 147, Key_BrowserFavorites = 148, Key_BrowserHome = 149, Key_PreviousTrack = 150, Key_BrowserBack = 151, Key_BrowserForward = 152, Key_BrowserRefresh = 153, Key_BrowserStop = 154, Key_VolumeDown = 155, Key_VolumeUp = 156, Key_Wake = 157, Key_Sleep = 158, Key_NextTrack = 159, Key_MediaSelect = 160, Key_Email = 161, Key_MyComputer = 162, Key_Power = 163, Key_Stop = 164, Key_LeftGUI = 165, Key_Mute = 166, Key_RightGUI = 167, Key_Calculator = 168, Key_Apps = 169, Key_PlayPause = 170, Key_Menu = 171, Key_Copy = 179, Key_Cut = 180, Key_Paste = 181 }
+enum Web::UIEvents::KeyModifier : u32 { Mod_None = 0, Mod_Alt = 1, Mod_Ctrl = 2, Mod_Shift = 4, Mod_Super = 8, Mod_Keypad = 16, Mod_Mask = 31, Is_Press = 128 }
+enum Web::UIEvents::MouseButton : u8 { None = 0, Primary = 1, Secondary = 2, Middle = 4, Backward = 8, Forward = 16 }
+enum Web::UpgradeInsecureRequests::InsecureRequestsPolicy : u8 { DoNotUpgrade = 0, Upgrade = 1 }
+enum Web::ViewportIsFullscreen : u8 { Yes = 0, No = 1 }
+enum Web::WheelDeltaPrecision : u8 { Discrete = 0, Precise = 1 }
+enum WebView::Application::ClipboardType : u8 { Text = 0, Selection = 1 }
+enum WebView::BypassCache : bool { No = 0, Yes = 1 }
+enum WebView::CaptureAuthorization : u8 { NotDetermined = 0, Authorized = 1, Denied = 2 }
+enum WebView::CaptureDevice : u8 { Microphone = 0, Camera = 1 }
+enum WebView::ContentBlockingState : u8 { Unavailable = 0, Disabled = 1, SiteDisabled = 2, Enabled = 3, NoRules = 4 }
+enum WebView::ContextMenuKind : u8 { Page = 0, Link = 1, Image = 2, Media = 3 }
+enum WebView::ContextMenuMediaAction : u8 { TogglePlay = 0, ToggleMute = 1, ToggleControls = 2, ToggleLoop = 3, ToggleStatistics = 4, TogglePictureInPicture = 5, ToggleFullscreen = 6 }
+enum WebView::DefaultBrowserStatus : u8 { Unknown = 0, Unavailable = 1, NotDefault = 2, Default = 3 }
+enum WebView::DiscardBlockers : u32 { None = 0, NotATab = 1, NotRestorable = 2, Visible = 4, Pinned = 8, CurrentTabOfWindow = 16, Loading = 32, Crashed = 64, PlayingAudio = 128, RecentlyPlayedAudio = 256, CapturingAudio = 512, UsingLocation = 1024, OwnsAView = 2048, DevToolsConnected = 4096, UserEdits = 8192, AwaitingPermissionPrompt = 16384, ChangedTitleWhileHidden = 32768, ChangedFaviconWhileHidden = 65536, MayShowNotifications = 131072, CapturingVideo = 262144 }
+enum WebView::FileDownloader::DownloadStatus : u8 { InProgress = 0, Paused = 1, Completed = 2, Canceled = 3, Failed = 4 }
+enum WebView::HistoryVisitTransition : u8 { Omnibox = 0, Link = 1, Redirect = 2, Reload = 3, Restore = 4, Other = 5 }
+enum WebView::InstallMethod : u8 { AppImage = 0, DEB = 1, Flatpak = 2, MacOSApp = 3, Pacman = 4, RPM = 5, Source = 6, Windows = 7 }
+enum WebView::IsPrivate : u8 { No = 0, Yes = 1 }
+enum WebView::NewWindow : i32 { No = 0, Yes = 1, Private = 2 }
+enum WebView::PasskeyChoiceKind : u8 { Account = 0, AccountOrSecurityKey = 1, AccountForFormControl = 2, Authenticator = 3, OtherWaysToSignIn = 4, OtherWaysToCreate = 5, PasskeysNotRead = 6 }
+enum WebView::PasskeyMessage : u8 { SecurityKeyHasNoPasskey = 0, SecurityKeyAlreadyHasPasskey = 1, SecurityKeyPinBlocked = 2, SecurityKeyNotSupported = 3, PhoneHasNoPasskey = 4, PhoneAlreadyHasPasskey = 5, PhoneNotSupported = 6 }
+enum WebView::PermissionDecision : u8 { Allow = 0, AllowOnce = 1, Block = 2 }
+enum WebView::PermissionPromptKind : u8 { Question = 0, SystemDeniedNotice = 1 }
+enum WebView::PhonePromptState : u8 { ShowsQRCode = 0, BluetoothIsOff = 1, BluetoothIsNotAllowed = 2, NoBluetooth = 3, Connecting = 4, WaitingForUser = 5 }
+enum WebView::PinPromptReason : u8 { SecurityKeyRequired = 0, SecurityKeyWrong = 1, NewBrowserPin = 2, BrowserPinRequired = 3, BrowserPinWrong = 4 }
+enum WebView::ProcessPageKind : u8 { TopLevel = 0, Frame = 1 }
+enum WebView::ProcessType : u8 { Browser = 0, UI = 1, Hub = 2, Compositor = 3, WebContent = 4, RequestServer = 5, ImageDecoder = 6, MediaServer = 7, AudioServer = 8, CameraServer = 9, VideoDecoderServer = 10, WebRTCClient = 11 }
+enum WebView::SecurityKeyPromptKind : u8 { SignIn = 0, CreatePasskey = 1 }
+enum WebView::TabIndicator : u8 { PlayingAudio = 0, UsingLocation = 1, UsingMicrophone = 2, UsingCamera = 3 }
+enum WebView::UpdateCheckResult::Kind : u8 { UpdateAvailable = 0, UpToDate = 1, NewerThanReleases = 2, NoReleaseForSystem = 3, DevelopmentBuild = 4, Failed = 5 }
+enum WebView::UpdateCheckTrigger : u8 { Automatic = 0, UserInitiated = 1, Debug = 2 }
+enum WebView::ViewImplementation::ScreenshotType : i32 { Visible = 0, Full = 1 }
+enum WebView::ViewImplementation::WebContentCrashReason : i32 { ProcessCrash = 0, RejectedIPC = 1, ExceededMemoryLimit = 2 }
+enum WebView::WindowRequest::Kind : u8 { MoveTabs = 0, ActivateTab = 1, SetTabPinned = 2, OpenWindow = 3, ChangeWindow = 4, RemoveWindow = 5 }
+enum WebView::WindowState : u8 { Normal = 0, Minimized = 1, Maximized = 2, Fullscreen = 3 }
+struct AK::Duration { i64 seconds; u32 nanoseconds; }
+struct Compositing::CompositorLayerDescription { u64 id; u32 index; String name; String raster_space; String details; Optional<String> why_window_server_does_not_show_it; u32 rgb_of_outline; bool hidden; Gfx::IntRect visible_rect_in_viewport; Vector<Compositing::CompositorLayerNodeDescription> nodes; u64 tiles_rastered_since_reset; String raster_causes_since_reset; }
+struct Compositing::CompositorLayerNodeDescription { Compositing::VisualContextNodeKind kind; u32 index; String element; }
+struct Compositing::CompositorLayersDescription { Vector<Compositing::CompositorLayerDescription> layers; Vector<String> notes; String summary_of_last_frame; Vector<Compositing::CompositorTileHighlightDescription> tile_highlights; String summary_since_reset; u64 visual_context_tree_structural_epoch; }
+struct Compositing::CompositorTileHighlightDescription { String raster_cause; u32 rgb; }
+struct Compositing::RemoteLayerHostHandle { Compositing::RemoteLayerHostKind kind; u64 id; }
+struct Core::AnonymousBuffer { Optional<Core::AnonymousBufferData> data; }
+struct Core::AnonymousBufferData { u64 size; File file; }
+struct Core::GeolocationCoordinates { f64 latitude; f64 longitude; f64 accuracy; Optional<f64> altitude; Optional<f64> altitude_accuracy; Optional<f64> heading; Optional<f64> speed; }
+struct Core::GeolocationError { Core::GeolocationError::Type type; String message; }
+struct Gfx::BitmapData { File file; Gfx::IntSize size; u32 format; u32 alpha_type; }
+struct Gfx::DrmRenderNode { u32 major; u32 minor; }
+struct Gfx::FloatPoint { f32 x; f32 y; }
+struct Gfx::GpuDeviceIdentity { Bytes bytes; }
+struct Gfx::ImageCursor { Gfx::ShareableBitmap bitmap; Gfx::IntPoint hotspot; }
+struct Gfx::IntPoint { i32 x; i32 y; }
+struct Gfx::IntRect { i32 x; i32 y; i32 width; i32 height; }
+struct Gfx::IntSize { i32 width; i32 height; }
+struct Gfx::LinuxDmaBufHandle { Gfx::IntSize size; u32 drm_format; u64 modifier; Vector64<Gfx::LinuxDmaBufPlane> planes; Vector64<File> objects; }
+struct Gfx::LinuxDmaBufPlane { u32 object_index; u32 offset; u32 pitch; }
+struct Gfx::ShareableBitmap { Optional<Gfx::BitmapData> data; }
+struct HTTP::Header { Bytes name; Bytes value; }
+struct Hub::DownloadState { u64 id; WebView::IsPrivate is_private; URL::URL url; Bytes destination; WebView::FileDownloader::DownloadStatus status; u64 downloaded_size; Optional<u64> total_size; Optional<String> error; bool can_resume; bool can_retry; Optional<u64> bytes_per_second; bool is_waiting_to_retry; i64 created_time; Vector<WebView::FileDownloader::SegmentProgress> segments; }
+struct Hub::ExtensionAction { String extension_id; String display_name; Hub::ExtensionActionState state; Vector<Hub::ExtensionActionTab> tabs; bool pinned; bool is_page_action; bool has_options_page; bool is_sidebar; bool runs_in_private_windows; }
+struct Hub::ExtensionActionState { String title; Optional<Gfx::ShareableBitmap> icon; String badge_text; Optional<u32> badge_background_color; Optional<u32> badge_text_color; bool enabled; }
+struct Hub::ExtensionActionTab { u64 tab_id; Hub::ExtensionActionState state; }
+struct Hub::ExtensionInstallPrompt { u64 request_id; bool is_update; String title; String version_line; String intro; Vector<Hub::ExtensionPermissionGroup> groups; Optional<String> kept_intro; Vector<Hub::ExtensionPermissionGroup> kept_groups; String notice; bool is_signed; bool is_reapproval; bool replaces_folder_copy; }
+struct Hub::ExtensionPermissionGroup { String heading; Vector<String> lines; }
+struct Hub::ExtensionPermissionPrompt { u64 request_id; String title; String intro; Vector<Hub::ExtensionPermissionGroup> groups; }
+struct Hub::InitialState { Bytes settings_json; Bytes config_directory; Bytes data_directory; bool persists_sessions; bool uses_sql_database; String user_agent; Web::NavigatorCompatibilityMode navigator_compatibility_mode; bool scripting_enabled; bool blocks_pop_ups; bool devtools_enabled; bool sandbox_is_disabled; bool gpu_painting_enabled; Vector<Hub::DownloadState> downloads; Vector<URL::URL> urls; Vector<Bytes> raw_urls; WebView::NewWindow new_window; Bytes crash_report_directory; Optional<u16> devtools_port; Bytes profile_identifier; Bytes profile_identity; bool profile_is_temporary; }
+struct Hub::NewViewRequest { WebView::IsPrivate is_private; f64 device_pixel_ratio; f64 maximum_frames_per_second; Optional<u64> display_id; Optional<f32> high_dynamic_range_headroom; Core::AnonymousBuffer system_theme; Optional<WebView::ViewImplementation::ScreenRects> screen_rects; Optional<u64> owner_view_id; Optional<u64> page_host_id; bool websites_prefer_dark; bool is_tab; }
+struct Hub::TranslationTarget { String language; bool needs_download; bool faster_after_download; bool higher_quality_available; bool downloading; Vector<String> languages_to_download; }
+struct Hub::UIInfo { Vector<String> browser_shortcuts; Optional<String> ui_font_family; Optional<String> system_font_family; Web::CSS::PreferredColorScheme interface_color_scheme; bool supports_picture_in_picture; bool has_location_source; bool has_translator; bool has_spell_checker; bool spell_checker_learns_for_every_tag; bool spell_checker_can_suggest; Optional<WebView::CaptureAuthorization> microphone_authorization; Optional<WebView::CaptureAuthorization> camera_authorization; Optional<Core::GeolocationAuthorization> location_authorization; bool supports_selection_clipboard; bool supports_system_menu_bar; bool supports_vertical_tabs; bool supports_private_browsing_windows; bool supports_client_side_window_decorations; bool reports_scroll_momentum; bool scrolls_elastically; bool scrollbar_track_press_jumps; bool scrollbars_always_shown; bool prefers_reduced_motion; bool prefers_more_contrast; Vector<String> preferred_languages; Optional<Gfx::GpuDeviceIdentity> presentation_gpu_device; Optional<Gfx::DrmRenderNode> presentation_render_node; Vector<u64> presentation_drm_format_modifiers; }
+struct Hub::ViewState { URL::URL url; URL::URL displayed_url; Utf16String title; String handle; bool is_loading; bool crash_overlay_active; String crash_overlay_failed_url; bool crash_overlay_is_for_memory_limit; Optional<Bytes> crash_report_name; Optional<String> crash_report_website; f64 zoom_level; String host_for_settings; i32 web_content_pid; bool can_report_website_issue; bool can_undo; bool can_redo; bool can_view_source; bool can_navigate_back; bool can_navigate_forward; bool is_node_picker_active; bool is_translated; bool translation_offered; Vector<Hub::TranslationTarget> translation_targets; Optional<String> translation_target_language; bool translation_prefers_higher_quality; WebView::ContentBlockingSnapshot content_blocking_snapshot; WebView::ViewImplementation::InputMethodState input_method_state; Web::HTML::MuteState page_mute_state; bool plays_audio_indicator_visible; bool uses_location_indicator_visible; bool uses_microphone_indicator_visible; bool uses_camera_indicator_visible; u32 page_background_color; Optional<URL::Origin> permission_origin; Vector<WebView::SitePermissionRow> site_permission_rows; }
+struct URL::BlobURLEntry { Optional<u64> token; URL::Origin origin; }
+struct URL::Origin::OpaqueData { Vector<u8> nonce; u8 type; Optional<URL::Origin::Tuple> precursor; }
+struct URL::Origin::Tuple { Optional<String> scheme; URL::Host host; Optional<u16> port; Optional<URL::Host> domain; }
+struct URL::URL { String url; Optional<URL::BlobURLEntry> blob; }
+struct Web::AsyncScrollNodeStableID { i64 node_id; Web::AsyncScrollNodeKind kind; u8 pseudo_element_type; }
+struct Web::CSSPixelPoint { i32 x; i32 y; }
+struct Web::Clipboard::SystemClipboardItem { Vector<Web::Clipboard::SystemClipboardRepresentation> system_clipboard_representation; }
+struct Web::Clipboard::SystemClipboardRepresentation { String name; Variant<Bytes, Web::HTML::SelectedFile> data; }
+struct Web::ContentSecurityPolicy::Directives::SerializedDirective { Utf16String name; Vector<Utf16String> value; }
+struct Web::ContentSecurityPolicy::SerializedPolicy { Vector<Web::ContentSecurityPolicy::Directives::SerializedDirective> directives; Web::Bindings::SecurityPolicyViolationEventDisposition disposition; Web::ContentSecurityPolicy::PolicySource source; URL::Origin self_origin; String pre_parsed_policy_string; }
+struct Web::DevicePixelPoint { i32 x; i32 y; }
+struct Web::DevicePixelRect { i32 x; i32 y; i32 width; i32 height; }
+struct Web::DevicePixelSize { i32 width; i32 height; }
+struct Web::DragEvent { Web::DragEvent::Type type; Web::DevicePixelPoint position; Web::DevicePixelPoint screen_position; Web::UIEvents::MouseButton button; Web::UIEvents::MouseButton buttons; Web::UIEvents::KeyModifier modifiers; Vector<Web::HTML::SelectedFile> files; u64 id; }
+struct Web::Gamepad::GamepadDescription { u32 handle; String id; bool has_standard_mapping; bool supports_dual_rumble; bool supports_trigger_rumble; Vector<Web::Gamepad::GamepadInputDescriptor> axes; Vector<Web::Gamepad::GamepadInputDescriptor> buttons; }
+struct Web::Gamepad::GamepadInputDescriptor { Optional<u32> canonical_index; i16 logical_minimum; i16 logical_maximum; }
+struct Web::Gamepad::GamepadState { u32 handle; Vector<i16> axis_values; Vector<i16> button_values; }
+struct Web::HTML::CrossProcessId { u64 namespace_id; u64 local_id; }
+struct Web::HTML::DataListSuggestion { u32 id; Utf16String value; Utf16String label; bool highlighted; }
+struct Web::HTML::EmbedderPolicy { Web::HTML::EmbedderPolicyValue value; Utf16String reporting_endpoint; Web::HTML::EmbedderPolicyValue report_only_value; Utf16String report_only_reporting_endpoint; }
+struct Web::HTML::EnvironmentId { String field0; }
+struct Web::HTML::FileFilter { Vector<Web::HTML::FileFilter::FilterType> filters; }
+struct Web::HTML::FileFilter::Extension { Utf16String value; }
+struct Web::HTML::FileFilter::MimeType { Utf16String value; }
+struct Web::HTML::NavigationSourceSnapshot { bool has_transient_activation; Web::HTML::SandboxingFlagSet sandboxing_flags; bool allows_downloading; Optional<Web::HTML::SerializedEnvironmentSettingsObject> fetch_client; Web::HTML::SerializedPolicyContainer source_policy_container; bool browsing_context_group_has_multiple_contexts; bool browsing_context_group_has_remote_contexts; }
+struct Web::HTML::POSTResource { Optional<Bytes> request_body; Web::HTML::POSTResource::RequestContentType request_content_type; Vector<Web::HTML::POSTResource::Directive> request_content_type_directives; }
+struct Web::HTML::POSTResource::Directive { Utf16String type; Utf16String value; }
+struct Web::HTML::PictureInPictureWindowHints { Web::HTML::CrossProcessId navigable_id; Gfx::IntSize video_size; }
+struct Web::HTML::PreparedNavigationDescriptor { URL::URL url; Web::HTML::DocumentResource document_resource; Web::Bindings::NavigationHistoryBehavior history_handling; Optional<Web::HTML::StorageSerializationRecord> navigation_api_state; Web::ReferrerPolicy::ReferrerPolicy referrer_policy; Web::HTML::UserNavigationInvolvement user_involvement; Utf16String navigation_id; Web::HTML::InitialInsertion initial_insertion; Web::ContentSecurityPolicy::Directives::NavigationType csp_navigation_type; Web::HTML::NavigationSourceSnapshot source_snapshot_params; URL::Origin initiator_origin_snapshot; URL::URL initiator_base_url_snapshot; Optional<u64> source_page_id; }
+struct Web::HTML::SelectItemOption { u32 id; Utf16String label; Utf16String value; bool selected; bool disabled; }
+struct Web::HTML::SelectItemOptionGroup { Utf16String label; Vector<Web::HTML::SelectItemOption> items; }
+struct Web::HTML::SelectedFile { Utf16String name; Variant<File, Bytes> file_or_contents; Optional<i64> last_modified; }
+struct Web::HTML::SerializedEnvironmentSettingsObject { Web::HTML::EnvironmentId id; URL::URL creation_url; Optional<URL::URL> top_level_creation_url; Optional<URL::Origin> top_level_origin; URL::URL api_base_url; URL::Origin origin; bool has_cross_site_ancestor; bool is_part_of_the_browser; Web::HTML::SerializedPolicyContainer policy_container; Web::HTML::CanUseCrossOriginIsolatedAPIs cross_origin_isolated_capability; Web::MixedContent::ProhibitsMixedSecurityContexts prohibits_mixed_security_contexts; Optional<u64> agent_cluster_id; Web::HTML::CrossOriginIsolationMode agent_cluster_cross_origin_isolation_mode; f64 time_origin; Web::HTML::SerializedGlobal global; }
+struct Web::HTML::SerializedPolicyContainer { Vector<Web::ContentSecurityPolicy::SerializedPolicy> csp_list; Web::HTML::EmbedderPolicy embedder_policy; Web::ReferrerPolicy::ReferrerPolicy referrer_policy; bool force_load_at_top; Web::UpgradeInsecureRequests::InsecureRequestsPolicy insecure_requests_policy; Web::UpgradeInsecureRequests::UpgradeInsecureNavigationsSet upgrade_insecure_navigations_set; }
+struct Web::HTML::SerializedWindow { URL::URL url; URL::Origin site_for_cookies; bool relevant_settings_object_is_secure_context; Web::HTML::SerializedPolicyContainer relevant_settings_object_policy_container; bool navigable_is_top_level; }
+struct Web::HTML::SerializedWorkerGlobalScope { URL::Origin site_for_cookies; bool relevant_settings_object_is_secure_context; Web::HTML::SerializedPolicyContainer relevant_settings_object_policy_container; bool is_supported_animation_frame_provider; }
+struct Web::HTML::SessionHistoryDocumentStateDescriptor { Web::HTML::CrossProcessId id; Variant<Web::HTML::SerializedPolicyContainer, Web::HTML::DocumentStateClient> history_policy_container; Web::Fetch::Infrastructure::RequestReferrerType request_referrer; Web::ReferrerPolicy::ReferrerPolicy request_referrer_policy; Optional<URL::Origin> initiator_origin; Optional<URL::Origin> origin; Optional<URL::URL> about_base_url; Web::HTML::DocumentResource resource; HTTP::Cookie::SameSiteStatus navigation_same_site_status; bool reload_pending; bool reload_bypasses_cache; bool ever_populated; Web::HTML::UserAgentInitiated user_agent_initiated; Utf16String navigable_target_name; }
+struct Web::HTML::SessionHistoryEntryDescriptor { i32 step; URL::URL url; Web::HTML::SessionHistoryDocumentStateDescriptor document_state; Web::HTML::StorageSerializationRecord classic_history_api_state; Web::HTML::StorageSerializationRecord navigation_api_state; Utf16String navigation_api_key; Utf16String navigation_api_id; Web::HTML::ScrollRestorationMode scroll_restoration_mode; Web::HTML::SessionHistoryEntryScrollPositionData scroll_position_data; Web::HTML::CrossProcessId directive_state_id; Optional<String> directive_state_value; }
+struct Web::HTML::SessionHistoryEntryScrollPositionData { Optional<Web::CSSPixelPoint> viewport_scroll_position; }
+struct Web::HTML::StorageSerializationRecord { Bytes data; }
+struct Web::HTML::WebViewHints { bool popup; Optional<Web::HTML::PictureInPictureWindowHints> picture_in_picture_window; Optional<i32> width; Optional<i32> height; Optional<i32> screen_x; Optional<i32> screen_y; }
+struct Web::KeyEvent { Web::KeyEvent::Type type; Web::UIEvents::KeyCode key; Web::UIEvents::KeyModifier modifiers; u32 code_point; bool repeat; bool should_insert_text; bool async_scroll_performed_default_action; Optional<u64> user_input_scroll_count_with_nothing_to_scroll; u64 id; Vector<Web::TextEditingCommand> editing_commands; bool native_editing_binding_resolved; Web::UIEvents::KeyCode physical_key; Web::UIEvents::KeyCode unmodified_key; }
+struct Web::MediaContextMenu { Optional<URL::URL> media_url; bool is_video; bool is_playing; bool is_muted; bool has_user_agent_controls; bool is_looping; bool is_showing_statistics; bool is_fullscreen; bool is_picture_in_picture; bool can_enter_picture_in_picture; Optional<f64> playback_rate; }
+struct Web::MediaSession::MediaSessionPositionState { f64 duration; f64 playback_rate; f64 position; i64 last_position_updated_time; }
+struct Web::MediaSession::MediaSessionState { u64 activation_counter; String title; String artist; String album; Web::Bindings::MediaSessionPlaybackState playback_state; Optional<Web::MediaSession::MediaSessionPositionState> position; Vector<Web::Bindings::MediaSessionAction> supported_actions; Optional<Gfx::ShareableBitmap> artwork; }
+struct Web::MouseEvent { Web::MouseEvent::Type type; Web::DevicePixelPoint position; Web::DevicePixelPoint screen_position; Web::UIEvents::MouseButton button; Web::UIEvents::MouseButton buttons; Web::UIEvents::KeyModifier modifiers; f64 wheel_delta_x; f64 wheel_delta_y; f64 wheel_tick_120ths_x; f64 wheel_tick_120ths_y; Web::WheelDeltaPrecision wheel_delta_precision; Web::ScrollGesturePhase scroll_gesture_phase; i32 click_count; bool async_scroll_performed_default_action; u64 id; Optional<Web::ScrollbarDraggedByCompositor> scrollbar_dragged_by_compositor; Web::PointerInputData pointer_data; Optional<Web::WheelGestureMark> wheel_gesture_mark; Optional<Gfx::FloatPoint> locked_pointer_movement; bool ends_middle_button_scroll; }
+struct Web::NotificationsAPI::NotificationData { Utf16String title; Utf16String body; Utf16String tag; Utf16String language; Web::Bindings::NotificationDirection direction; Optional<bool> silent; bool require_interaction; bool renotify; }
+struct Web::PinchEvent { Web::DevicePixelPoint position; Web::UIEvents::KeyModifier modifiers; f64 scale_delta; bool async_zoom_performed_default_action; bool wheel_event_was_dispatched; bool continues_gesture; u64 id; }
+struct Web::PointerInputData { Optional<Web::PointerProperties> properties; }
+struct Web::PointerProperties { i32 pointer_id; Web::PointerType pointer_type; f64 width; f64 height; f64 pressure; f64 tangential_pressure; i32 tilt_x; i32 tilt_y; i32 twist; f64 altitude_angle; f64 azimuth_angle; }
+struct Web::ScrollbarDraggedByCompositor { u64 context_id; Web::AsyncScrollNodeStableID scroller_stable_node_id; }
+struct Web::SpellingError { u32 offset; u32 length; }
+struct Web::TextEditingCommand { Web::TextEditingCommand::Type type; bool extend_selection; }
+struct Web::TextReplacement { u32 start; u32 length; Utf16String text; }
+struct Web::TranslationLanguageSample { Optional<String> declared_language; Utf16String text; }
+struct Web::TranslationRun { Utf16String text; u32 token; bool keep_as_is; }
+struct Web::TranslationUnit { u64 id; Vector<Web::TranslationRun> runs; }
+struct Web::UpgradeInsecureRequests::Tuple { URL::Host host; Optional<u16> port; }
+struct Web::UpgradeInsecureRequests::UpgradeInsecureNavigationsSet { Vector<Web::UpgradeInsecureRequests::Tuple> tuples; }
+struct Web::WheelGestureMark { u64 gesture_id; bool lasts_until_fingers_lift; u64 step_number; bool left_to_ui; }
+struct Web::WritingSuggestion { u32 replacement_start; u32 replacement_length; Utf16String text; }
+struct WebView::AccessibilityTextRange { u32 start; u32 end; }
+struct WebView::BlockedResource { String host; String kind; }
+struct WebView::ContentBlockingSnapshot { Optional<String> site; WebView::ContentBlockingState state; Vector<WebView::BlockedResource> blocked_resources; }
+struct WebView::ContextMenuRequest { WebView::ContextMenuKind kind; Gfx::IntPoint widget_position; bool is_editable; Optional<String> selected_text; Optional<WebView::DictionaryLookup> dictionary_lookup; Gfx::IntPoint dictionary_lookup_position; Optional<Utf16String> misspelled_word; Vector<Utf16String> spelling_guesses; bool makes_link_to_highlight; bool can_inspect_element; Optional<Web::HTML::PreparedNavigationDescriptor> link_navigation; Optional<Web::HTML::PreparedNavigationDescriptor> navigation; bool image_can_be_copied; Optional<String> image_mime_type; Optional<Web::MediaContextMenu> media; Vector<WebView::ExtensionMenu> extension_menus; }
+struct WebView::DictionaryLookup { String text; Optional<WebView::DictionaryLookupTextStyle> style; Optional<Gfx::IntPoint> baseline_origin; }
+struct WebView::DictionaryLookupTextStyle { String font_family; f32 ui_point_size; Optional<f32> optical_size; u16 weight; u8 slope; }
+struct WebView::EncodedAccessibilityTree { Core::AnonymousBuffer field0; }
+struct WebView::EncodedAccessibilityTreeDelta { Core::AnonymousBuffer field0; }
+struct WebView::ExtensionHistoryPage { String url; Optional<String> title; i64 visit_count; i64 last_visit_time; }
+struct WebView::ExtensionHistorySearch { u64 id; String text; i64 visited_since; i64 visited_until; u32 max_results; }
+struct WebView::ExtensionMenu { String extension_id; String extension_name; Vector<WebView::ExtensionMenuItem> items; }
+struct WebView::ExtensionMenuItem { u64 id; Optional<u64> parent_id; String type; String title; bool enabled; bool checked; }
+struct WebView::FileDownloader::SegmentProgress { u64 start_offset; u64 end_offset; u64 next_offset; }
+struct WebView::PermissionPromptDevice { Bytes id; String label; bool is_default; }
+struct WebView::PermissionPromptRequest { Web::Permissions::PermissionName name; URL::Origin top_level_origin; bool is_file; bool show_os_hint; WebView::PermissionPromptKind kind; Vector<WebView::PermissionPromptDevice> devices; }
+struct WebView::ProcessFrameSnapshot { URL::URL url; bool is_sandboxed; }
+struct WebView::ProcessPageSnapshot { u64 view_id; URL::URL url; WebView::ProcessPageKind kind; }
+struct WebView::ProcessSnapshot { u64 child_id; i32 pid; WebView::ProcessType type; WebView::IsPrivate is_private; Optional<Utf16String> title; Optional<URL::URL> site_url; Optional<u64> owner_child_id; f32 cpu_percent; u64 memory_usage_bytes; Optional<WebView::ProcessPageSnapshot> page; Vector<WebView::ProcessTabSnapshot> tabs; Vector<WebView::ProcessFrameSnapshot> frames; }
+struct WebView::ProcessTabSnapshot { Utf16String title; WebView::ProcessPageSnapshot page; WebView::DiscardBlockers discard_blockers_under_memory_pressure; Optional<WebView::DiscardBlockers> discard_blockers_after_inactivity; Optional<i64> seconds_until_discarded_after_inactivity; }
+struct WebView::SessionHistorySnapshot { Vector<Web::HTML::SessionHistoryEntryDescriptor> entries; Vector<i32> used_steps; u64 current_used_step_index; Vector<Web::HTML::CrossProcessId> document_states_holding_local_file_content; }
+struct WebView::SitePermissionRow { Web::Permissions::PermissionName name; Optional<WebView::PermissionDecision> decision; bool one_time_grant_is_live; bool requested_by_page; }
+struct WebView::TabMove { u64 view_id; u64 window_key; u32 index; }
+struct WebView::TabPerformanceStats { Optional<f64> cpu_percent; Optional<u64> memory_bytes; Optional<u64> peak_memory_bytes; u64 download_bytes_per_second; u64 upload_bytes_per_second; Optional<f64> frames_per_second; Vector<f64> cpu_history; u32 other_tabs_sharing_processes; }
+struct WebView::Translator::TargetLanguage { String language; bool needs_download; bool faster_after_download; bool higher_quality_available; bool downloading; Vector<String> languages_to_download; }
+struct WebView::ViewImplementation::InputMethodState { bool is_enabled; bool is_sensitive; i32 cursor_position; i32 anchor_position; Utf16String text_before_cursor; Utf16String text_after_cursor; Optional<Web::DevicePixelRect> caret_rect; Web::HTML::InputMode input_mode; }
+struct WebView::ViewImplementation::ScreenRects { Vector<Web::DevicePixelRect> rects; Vector<Web::DevicePixelRect> available_rects; u32 main_screen_index; }
+struct WebView::ViewImplementation::SessionHistoryTraversalItem { i32 step; URL::URL url; }
+struct WebView::WindowReport { u64 window_key; bool is_popup; WebView::WindowState state; bool is_focused; bool is_closing; Gfx::IntRect bounds; Vector<Optional<u64>> view_ids; Optional<u32> current_index; Optional<u64> moved_view_id; bool is_private; }
+struct WebView::WindowRequest { WebView::WindowRequest::Kind kind; u64 id; Vector<WebView::TabMove> moves; Optional<u64> view_id; u64 window_key; bool pinned; Vector<URL::URL> urls; String extension_name; Optional<bool> focused; Optional<WebView::WindowState> state; bool is_popup; Optional<i32> left; Optional<i32> top; Optional<i32> width; Optional<i32> height; bool draw_attention; bool is_private; }
+using Gfx::Cursor = Variant<Gfx::StandardCursor, Gfx::ImageCursor>;
+using Gfx::SharedImage = Variant<Gfx::ShareableBitmap, Gfx::LinuxDmaBufHandle>;
+using URL::Host = Variant<u32, Vector<u8>, String, String>;
+using URL::Origin = Variant<URL::Origin::Tuple, URL::Origin::OpaqueData>;
+using Web::Fetch::Infrastructure::RequestReferrerType = Variant<Web::Fetch::Infrastructure::RequestReferrer, URL::URL>;
+using Web::HTML::DocumentResource = Variant<Empty, Utf16String, Web::HTML::POSTResource>;
+using Web::HTML::FileFilter::FilterType = Variant<Web::HTML::FileFilter::FileType, Web::HTML::FileFilter::MimeType, Web::HTML::FileFilter::Extension>;
+using Web::HTML::SelectItem = Variant<Web::HTML::SelectItemOption, Web::HTML::SelectItemOptionGroup, Empty, Web::HTML::DataListSuggestion>;
+using Web::HTML::SerializedGlobal = Variant<Web::HTML::SerializedWindow, Web::HTML::SerializedWorkerGlobalScope>;
+using WebView::AccessibilityActionValue = Variant<Empty, f64, Utf16String, WebView::AccessibilityTextRange>;
+endpoint HubClient {
+    crash_reports_changed()
+    request_finished(u64 request_id, bool had_network_error, Optional<u32> response_code, Vector<HTTP::Header> response_headers, Bytes body)
+    app_open_new_tab(Vector<URL::URL> urls)
+    app_open_new_window(Vector<URL::URL> urls, WebView::IsPrivate is_private)
+    view_selected_text(u64 view_id, u64 request_id, Optional<Bytes> text)
+    view_close_preflight_finished(u64 view_id, u64 request_id, bool may_close)
+    view_page_dumps(u64 view_id, u64 request_id, Optional<String> dumps)
+    platform_features_description(u64 request_id, Bytes description)
+    pip_open(u64 view_id, u64 owner_view_id, Gfx::IntSize video_size)
+    pip_hide(u64 view_id)
+    pip_set_video_size(u64 view_id, Gfx::IntSize video_size)
+    pip_close(u64 view_id)
+    extension_shortcuts_changed(Vector<String> shortcuts, Vector<String> private_shortcuts)
+    extension_actions_changed(Vector<Hub::ExtensionAction> actions, bool has_loaded_extensions)
+    extension_sidebar_open(u64 view_id, u64 window_key, String extension_id)
+    extension_sidebar_visibility(u64 view_id, bool visible)
+    extension_sidebar_close(u64 view_id)
+    extension_popup_open(u64 view_id, u64 owner_view_id, String extension_id, Gfx::IntSize size)
+    extension_popup_resize(u64 view_id, Gfx::IntSize size)
+    extension_popup_show(u64 view_id)
+    extension_popup_close(u64 view_id)
+    extension_install_prompt(Hub::ExtensionInstallPrompt prompt)
+    extension_permission_prompt(Hub::ExtensionPermissionPrompt prompt)
+    extension_permission_prompt_close(u64 request_id)
+    extension_notice(String title, String text)
+    choose_extension_to_install()
+    notification_show(u64 id, u64 page_id, Optional<u64> replaces, Web::NotificationsAPI::NotificationData data, String attribution, Optional<Gfx::ShareableBitmap> icon)
+    notification_close(u64 id)
+    media_session_update(Optional<Web::MediaSession::MediaSessionState> state)
+    geolocation_start()
+    geolocation_request_position(u64 id)
+    geolocation_cancel_position_request(u64 id)
+    geolocation_start_watching(u64 id)
+    geolocation_stop_watching(u64 id)
+    translator_detect_language(u64 request_id, Web::TranslationLanguageSample sample)
+    translator_target_languages(u64 request_id, String source_language, Vector<String> candidates)
+    translator_create_session(u64 session_id, String source_language, String target_language, bool prefer_higher_quality)
+    translator_choose_session_model_again(u64 session_id, bool prefer_higher_quality)
+    translator_close_session(u64 session_id)
+    translator_translate(u64 request_id, u64 session_id, Web::TranslationUnit unit)
+    translator_open_language_download_settings()
+    capture_request_authorization(WebView::CaptureDevice device)
+    default_browser_make_default()
+    gamepad_start(bool ignore_system_gamepads)
+    gamepad_set_polling(bool polling)
+    gamepad_rumble(u32 handle, u16 low_frequency_magnitude, u16 high_frequency_magnitude, u32 duration_ms)
+    gamepad_rumble_triggers(u32 handle, u16 left_magnitude, u16 right_magnitude, u32 duration_ms)
+    spell_checker_close_document(i64 document_tag)
+    spell_checker_check(u64 request_id, i64 document_tag, Utf16String text)
+    spell_checker_guesses(u64 request_id, i64 document_tag, Utf16String word)
+    spell_checker_ignore(i64 document_tag, Utf16String word)
+    spell_checker_learn(i64 document_tag, Utf16String word)
+    spell_checker_suggest(u64 request_id, i64 document_tag, Utf16String text, u32 caret_offset)
+    spell_checker_find_text_replacement(u64 request_id, i64 document_tag, Utf16String text)
+    app_focus_view_from_notification(u64 view_id)
+    app_open_url_in_new_tab_from_notification(URL::URL url, Optional<u64> view_id, WebView::IsPrivate is_private)
+    external_url_resolve_handler(u64 request_id, URL::URL url)
+    external_url_launch(u64 handler_id, u64 request_id, URL::URL url)
+    external_url_release_handler(u64 handler_id)
+    download_added(Hub::DownloadState download)
+    download_updated(Hub::DownloadState download)
+    download_removed(u64 id, WebView::IsPrivate is_private)
+    app_open_url_in_new_tab(URL::URL url, Web::HTML::ActivateTab activate_tab, Optional<u64> source_view_id, WebView::IsPrivate is_private)
+    app_open_url_in_new_window(URL::URL url, WebView::IsPrivate is_private)
+    app_open_navigation_in_new_tab(Web::HTML::PreparedNavigationDescriptor navigation, Web::HTML::ActivateTab activate_tab, Optional<u64> source_view_id, WebView::IsPrivate is_private)
+    app_open_navigation_in_new_window(Web::HTML::PreparedNavigationDescriptor navigation, WebView::IsPrivate is_private)
+    app_set_clipboard_text(String text, WebView::Application::ClipboardType type)
+    app_insert_clipboard_item(Web::Clipboard::SystemClipboardItem item)
+    app_update_tabs_display()
+    app_did_clear_history_since(i64 since)
+    app_quit_for_signal()
+    app_did_enable_devtools(u16 port)
+    app_did_disable_devtools()
+    app_gpu_painting_changed(bool gpu_painting_enabled)
+    app_open_urls_in_new_tabs(Vector<URL::URL> urls)
+    app_open_view_in_new_tab(u64 view_id, Optional<u64> source_view_id, WebView::IsPrivate is_private, Web::HTML::ActivateTab activate_tab)
+    window_request(WebView::WindowRequest request)
+    extension_history_search(WebView::ExtensionHistorySearch search)
+    extension_bookmarks_read(u64 request_id)
+    extension_sessions_request(u64 request_id, bool restore, Optional<u64> closed_tab_id)
+    app_display_error_dialog(String message)
+    app_display_openssl_mismatch(String curl_openssl_version, String linked_openssl_version)
+    app_display_update_check_result(WebView::UpdateCheckResult::Kind kind, Optional<String> version, Optional<URL::URL> release_notes, WebView::InstallMethod install_method, WebView::UpdateCheckTrigger trigger)
+    app_display_download_confirmation_dialog(String download_name, Bytes path)
+    app_read_clipboard_text(u64 request_id, WebView::Application::ClipboardType type)
+    app_read_clipboard_item(u64 request_id)
+    app_ask_user_for_download_path(u64 request_id, Bytes file)
+    settings_changed(Bytes settings_json, u64 last_applied_change_id)
+    private_host_settings_forgotten()
+    web_ui_opened(u64 web_ui_id, String host, WebView::IsPrivate is_private)
+    web_ui_message(u64 web_ui_id, String name, String data)
+    web_ui_closed(u64 web_ui_id)
+    view_request_context_menu(u64 view_id, WebView::ContextMenuRequest request)
+    view_session_history_changed(u64 view_id, WebView::SessionHistorySnapshot history, URL::URL url)
+    view_visited_page(u64 view_id, URL::URL url, Optional<String> title, WebView::HistoryVisitTransition transition)
+    view_visited_page_title_change(u64 view_id, URL::URL url, String title)
+    view_did_make_link_to_highlight(u64 view_id, Optional<URL::URL> url)
+    view_favicon_change(u64 view_id, Optional<Gfx::ShareableBitmap> favicon, Optional<URL::URL> icon_url, Vector<URL::URL> redirect_sources)
+    view_request_before_unload(u64 view_id, u64 answer_id, String source)
+    view_request_external_url_confirmation(u64 view_id, u64 answer_id, URL::URL url, URL::Origin initiator_origin, String application_name)
+    view_request_permission(u64 view_id, u64 answer_id, WebView::PermissionPromptRequest request)
+    view_request_passkey_choice(u64 view_id, u64 answer_id, WebView::PasskeyChoiceKind kind, String rp_id, Vector<Utf16String> options)
+    view_request_security_key_prompt(u64 view_id, u64 answer_id, WebView::SecurityKeyPromptKind kind, String rp_id, Bytes qr_code)
+    view_update_phone_prompt(u64 view_id, WebView::PhonePromptState state)
+    view_dismiss_passkey_prompt(u64 view_id)
+    view_request_pin(u64 view_id, u64 answer_id, WebView::PinPromptReason reason, String rp_id)
+    view_show_passkey_message(u64 view_id, WebView::PasskeyMessage message, String rp_id)
+    view_request_date_picker(u64 view_id, Utf16String input_type, Utf16String value, Utf16String minimum, Utf16String maximum)
+    view_request_dictionary_lookup(u64 view_id, WebView::DictionaryLookup lookup, Gfx::IntPoint position)
+    view_open_new_view(u64 view_id, u64 new_view_id, Hub::ViewState new_view_state, Web::HTML::ActivateTab activate_tab, Web::HTML::WebViewHints hints)
+    view_update_zoom(u64 view_id)
+    view_navigation_load_start(u64 view_id, URL::URL url)
+    view_navigation_load_finish(u64 view_id, URL::URL url)
+    view_install_backing_stores(u64 view_id, u64 page_id, Vector<i32> bitmap_ids, Vector<Gfx::SharedImage> backing_stores)
+    view_add_backing_stores(u64 view_id, Vector<i32> bitmap_ids, Vector<Gfx::SharedImage> backing_stores)
+    view_retire_backing_stores(u64 view_id, Vector<i32> bitmap_ids)
+    view_present_backing_store(u64 view_id, u64 page_id, i32 bitmap_id, Gfx::IntSize size, f64 device_pixel_ratio)
+    view_accept_presented_backing_store(u64 view_id, i32 bitmap_id, Gfx::IntRect damage_rect)
+    view_keep_front_backing_store_as_backup(u64 view_id)
+    view_clear_backup_backing_store(u64 view_id)
+    view_clear_backing_stores(u64 view_id)
+    page_host_set_remote_layer(u64 page_host_id, Compositing::RemoteLayerHostHandle host_handle)
+    page_host_did_hold_synchronized_resize_frame(u64 page_host_id, u64 token)
+    page_host_did_commit_synchronized_resize(u64 page_host_id, u64 token)
+    view_did_present_frame_in_remote_layer(u64 view_id, Gfx::IntSize size, f64 device_pixel_ratio)
+    view_did_take_frame_snapshot(u64 view_id, u64 request_id, Optional<Gfx::ShareableBitmap> snapshot)
+    view_finish_handling_key_event(u64 view_id, u64 input_id, Web::KeyEvent event)
+    view_finish_handling_mouse_event(u64 view_id, u64 input_id, Web::MouseEvent event, Web::EventResult result)
+    view_finish_handling_drag_event(u64 view_id, u64 input_id, Web::DragEvent event)
+    view_release_input(u64 view_id, u64 input_id)
+    view_state_changed(u64 view_id, Hub::ViewState state)
+    view_single_word_host_resolved(u64 view_id, u64 lookup_id, URL::URL url)
+    view_load_start(u64 view_id)
+    view_load_finish(u64 view_id, URL::URL url)
+    view_activate_tab(u64 view_id)
+    view_activate_tab_and_window(u64 view_id)
+    view_close(u64 view_id)
+    view_discard(u64 view_id)
+    view_link_hover(u64 view_id, URL::URL url)
+    view_link_unhover(u64 view_id)
+    view_title_change(u64 view_id, Utf16String title)
+    view_url_change(u64 view_id, URL::URL url)
+    view_loading_state_change(u64 view_id, bool is_loading)
+    view_top_level_navigation_commit(u64 view_id, bool commits_load)
+    view_browser_history_traversal_complete(u64 view_id)
+    view_cursor_change(u64 view_id, Gfx::Cursor cursor)
+    view_input_method_state_change(u64 view_id)
+    view_enter_tooltip_area(u64 view_id, Bytes tooltip)
+    view_leave_tooltip_area(u64 view_id)
+    view_content_blocking_change(u64 view_id, WebView::ContentBlockingSnapshot snapshot)
+    view_request_alert(u64 view_id, Utf16String message)
+    view_request_confirm(u64 view_id, Utf16String message)
+    view_request_prompt(u64 view_id, Utf16String message, Utf16String default_value)
+    view_request_set_prompt_text(u64 view_id, Utf16String message)
+    view_request_authentication(u64 view_id, u64 request_id, URL::URL url, bool navigates_top_level_traversable)
+    view_cancel_authentication_request(u64 view_id, u64 request_id)
+    view_page_cover_change(u64 view_id, bool is_covered)
+    view_before_browser_initiated_navigation(u64 view_id)
+    view_request_accept_dialog(u64 view_id)
+    view_request_dismiss_dialog(u64 view_id)
+    view_request_website_issue_report(u64 view_id)
+    view_request_screenshot(u64 view_id)
+    view_accessibility_tree_received(u64 view_id, u64 sequence, WebView::EncodedAccessibilityTree tree)
+    view_accessibility_tree_changed(u64 view_id, u64 base_sequence, u64 sequence, WebView::EncodedAccessibilityTreeDelta delta)
+    view_accessibility_focus_changed(u64 view_id, i64 node_id)
+    view_restore_window(u64 view_id)
+    view_reposition_window(u64 view_id, Gfx::IntPoint position)
+    view_resize_window(u64 view_id, Gfx::IntSize size)
+    view_maximize_window(u64 view_id)
+    view_minimize_window(u64 view_id)
+    view_fullscreen_window(u64 view_id)
+    view_exit_fullscreen_window(u64 view_id)
+    view_pointer_lock_change(u64 view_id, bool locked, String host)
+    view_request_color_picker(u64 view_id, u32 current_color)
+    view_cancel_permission_prompt(u64 view_id, WebView::PermissionPromptRequest request)
+    view_request_paste_confirmation(u64 view_id, u64 answer_id)
+    view_cancel_paste_confirmation(u64 view_id)
+    view_tab_indicator_change(u64 view_id, WebView::TabIndicator indicator, bool visible)
+    view_request_file_picker(u64 view_id, Web::HTML::FileFilter accepted_file_types, Web::HTML::AllowMultipleFiles allow_multiple_files)
+    view_show_validation_message(u64 view_id, Gfx::IntPoint position, Utf16String message)
+    view_close_select_dropdown(u64 view_id)
+    view_request_select_dropdown(u64 view_id, u64 request_id, Gfx::IntRect select_rect, f32 item_font_size, Vector<Web::HTML::SelectItem> items)
+    view_picture_in_picture_control_activated(u64 view_id, Compositing::PictureInPictureControl control)
+    view_find_in_page(u64 view_id, u64 current_match_index, Optional<u64> total_match_count)
+    view_page_background_color_change(u64 view_id, u32 color)
+    view_screen_wake_lock_state_changed(u64 view_id, Web::ScreenWakeLockState state)
+    view_web_content_crashed(u64 view_id, WebView::ViewImplementation::WebContentCrashReason reason)
+    view_crash_overlay_state_change(u64 view_id, bool active)
+    view_crash_report_saved(u64 view_id)
+    view_performance_stats(u64 view_id, WebView::TabPerformanceStats stats)
+    view_compositor_layers_change(u64 view_id, Compositing::CompositorLayersDescription layers)
+}
+endpoint HubServer {
+    initialize() => (Hub::InitialState state)
+    create_view(Hub::NewViewRequest request) => (u64 view_id, Hub::ViewState state)
+    view_description(u64 view_id) => (Hub::ViewState state)
+    ui_did_start()
+    add_web_ui_page(String host, String title)
+    send_web_ui_message(u64 web_ui_id, String name, String data)
+    web_ui_consume_user_activation(u64 web_ui_id) => (bool consumed)
+    fetch_search_suggestions(u64 request_id, String engine_name, String query, WebView::IsPrivate is_private)
+    post_report(u64 request_id, URL::URL url, Vector<HTTP::Header> headers, Bytes body)
+    stop_request(u64 request_id)
+    toggle_devtools_enabled()
+    check_for_updates(WebView::UpdateCheckTrigger trigger)
+    skip_update_version(String version)
+    set_preferred_contrast(Web::CSS::PreferredContrast contrast)
+    set_preferred_motion(Web::CSS::PreferredMotion motion)
+    set_user_agent_string(String user_agent)
+    set_navigator_compatibility_mode(Web::NavigatorCompatibilityMode mode)
+    set_scripting_enabled(bool enabled)
+    set_blocks_pop_ups(bool blocks)
+    set_shows_line_box_borders(bool shows)
+    set_shows_caret_hit_test_debug_overlay(bool shows)
+    set_shows_compositor_layers(bool shows)
+    dump_cookies()
+    crash_compositor_process()
+    launch_devtools_client()
+    reset_private_browsing_session()
+    ui_info_changed(Hub::UIInfo info)
+    process_snapshots() => (Vector<WebView::ProcessSnapshot> processes)
+    terminate_process(u64 child_id) => (bool terminated)
+    view_needs_beforeunload_check(u64 view_id) => (bool needs_check)
+    view_session_history_traversal_items(u64 view_id, i32 direction) => (Vector<WebView::ViewImplementation::SessionHistoryTraversalItem> items)
+    view_session_history_snapshot(u64 view_id) => (Optional<WebView::SessionHistorySnapshot> snapshot)
+    view_restore_session_history_from_snapshot(u64 view_id, WebView::SessionHistorySnapshot snapshot) => (bool restored)
+    view_keep_state_for_discarding(u64 view_id) => (Optional<u64> discarded_tab_state_id)
+    view_restore_state_of_discarded_tab(u64 view_id, u64 discarded_tab_state_id)
+    view_decline_discard(u64 view_id)
+    view_unload_by_user_check(u64 view_id) => (Optional<Vector<u64>> other_view_ids)
+    view_unload_by_user(u64 view_id)
+    forget_state_of_discarded_tab(u64 discarded_tab_state_id)
+    release_held_source_of_navigation(Utf16String navigation_id)
+    view_history_step_at_delta(u64 view_id, i32 delta) => (Optional<i32> step)
+    view_look_up_selected_text_at(u64 view_id, Gfx::IntPoint position) => (bool looked_up)
+    view_page_description(u64 view_id) => (URL::URL url, String user_agent, Gfx::IntSize viewport_size, f64 device_pixel_ratio, f64 zoom_level)
+    view_set_site_permission(u64 view_id, URL::Origin origin, Web::Permissions::PermissionName name, Optional<WebView::PermissionDecision> decision)
+    view_did_show_permission_prompt(u64 view_id, WebView::PermissionPromptRequest request)
+    view_did_choose_permission_prompt_device(u64 view_id, WebView::PermissionPromptRequest request, Bytes device_id)
+    view_load_navigation(u64 view_id, Web::HTML::PreparedNavigationDescriptor navigation)
+    view_open_navigation_in_new_tab(u64 view_id, Web::HTML::PreparedNavigationDescriptor navigation, Web::HTML::ActivateTab activate_tab)
+    view_open_navigation_in_new_window(u64 view_id, Web::HTML::PreparedNavigationDescriptor navigation, WebView::IsPrivate is_private)
+    view_traverse_the_history_to_step(u64 view_id, i32 step)
+    view_traverse_the_history_by_delta(u64 view_id, i32 delta)
+    view_translate_to(u64 view_id, String target_language)
+    view_show_original(u64 view_id)
+    view_download_translation_languages(u64 view_id, String target_language)
+    view_prefer_higher_quality_translation(u64 view_id, bool prefers_higher_quality)
+    view_download_url(u64 view_id, URL::URL url, bool prompt_for_path, Optional<String> image_mime_type)
+    view_inspect_context_menu_element(u64 view_id)
+    view_replace_context_menu_misspelling(u64 view_id, Utf16String replacement)
+    view_ignore_misspelling(u64 view_id, Utf16String word)
+    view_learn_misspelling(u64 view_id, Utf16String word)
+    view_do_context_menu_media_action(u64 view_id, WebView::ContextMenuMediaAction action)
+    view_copy_context_menu_image(u64 view_id)
+    view_click_extension_menu_item(u64 view_id, u64 item_id, u32 modifiers)
+    view_set_context_menu_media_playback_rate(u64 view_id, f64 playback_rate)
+    view_set_reports_session_history(u64 view_id, bool reports_session_history)
+    view_set_compositor_layer_hidden(u64 view_id, u64 layer_id, bool hidden)
+    view_set_selected_compositor_layers(u64 view_id, Vector<u64> layer_ids)
+    view_set_hovered_compositor_layer(u64 view_id, Optional<u64> layer_id)
+    view_show_only_compositor_layers(u64 view_id, Vector<u64> layer_ids)
+    view_show_all_compositor_layers(u64 view_id)
+    view_reset_compositor_layer_raster_counts(u64 view_id)
+    view_file_picker_closed(u64 view_id, Vector<Web::HTML::SelectedFile> selected_files)
+    view_save_screenshot(u64 view_id, Gfx::ShareableBitmap bitmap)
+    view_request_selected_text(u64 view_id, u64 request_id)
+    view_request_close_preflight(u64 view_id, u64 request_id)
+    view_request_page_dumps(u64 view_id, u64 request_id)
+    request_platform_features_description(u64 request_id)
+    view_prepare_for_immediate_close(u64 view_id)
+    view_prepare_for_close_without_prompting(u64 view_id, u64 close_id)
+    finish_prepared_close(u64 close_id)
+    pip_did_resize(u64 view_id, Gfx::IntSize size)
+    pip_did_close(u64 view_id, bool video_keeps_playing)
+    extension_sidebar_opened(u64 view_id)
+    extension_command_activated(u64 view_id, String shortcut)
+    extension_action_clicked(u64 owner_view_id, String extension_id, bool sidebar)
+    extension_button_menu_items(u64 owner_view_id, String extension_id) => (Vector<WebView::ExtensionMenu> menus)
+    open_extension_options_page(u64 owner_view_id, String extension_id)
+    set_extension_pinned(String extension_id, bool pinned)
+    extension_popup_did_show(u64 view_id)
+    extension_popup_dismissed(u64 view_id)
+    install_extension_from_file(Bytes path)
+    answer_extension_install(u64 request_id, bool accepted)
+    answer_extension_permission_prompt(u64 request_id, bool accepted)
+    notification_shown(u64 id)
+    notification_failed(u64 id)
+    notification_clicked(u64 id)
+    notification_closed(u64 id, bool by_user)
+    media_session_action(Web::Bindings::MediaSessionAction action, Optional<f64> seek_offset, Optional<f64> seek_time, Optional<bool> fast_seek)
+    geolocation_position(u64 id, Core::GeolocationCoordinates coordinates)
+    geolocation_error(u64 id, Core::GeolocationError error)
+    geolocation_authorization_changed(Core::GeolocationAuthorization authorization)
+    capture_authorization_changed(WebView::CaptureDevice device, WebView::CaptureAuthorization authorization)
+    default_browser_status_changed(WebView::DefaultBrowserStatus status)
+    default_browser_make_default_finished(bool failed, Optional<String> system_message)
+    gamepad_connected(Web::Gamepad::GamepadDescription description, Web::Gamepad::GamepadState state)
+    gamepad_disconnected(u32 handle)
+    gamepad_states_changed(Vector<Web::Gamepad::GamepadState> states)
+    system_time_zone_changed()
+    translator_language_detected(u64 request_id, Optional<String> language)
+    translator_target_languages_ready(u64 request_id, Vector<WebView::Translator::TargetLanguage> target_languages)
+    translator_translation_finished(u64 request_id, Optional<Vector<Web::TranslationRun>> runs)
+    translator_languages_changed()
+    spell_checker_checked(u64 request_id, Vector<Web::SpellingError> errors)
+    spell_checker_guessed(u64 request_id, Vector<Utf16String> guesses)
+    spell_checker_suggested(u64 request_id, Optional<Web::WritingSuggestion> suggestion)
+    spell_checker_found_text_replacement(u64 request_id, Optional<Web::TextReplacement> replacement)
+    external_url_handler_resolved(u64 request_id, Optional<u64> handler_id, String application_name, bool is_ladybird)
+    external_url_launched(u64 request_id, bool launched)
+    cancel_download(u64 id)
+    pause_download(u64 id)
+    resume_download(u64 id)
+    retry_download(u64 id)
+    remove_inactive_download(u64 id)
+    prune_inactive_downloads(WebView::IsPrivate is_private)
+    pause_active_downloads()
+    cancel_unresumable_downloads()
+    active_view_changed(Optional<u64> view_id)
+    window_did_report(WebView::WindowReport report)
+    window_request_done(u64 request_id, Optional<String> error, Optional<u64> window_key)
+    extension_history_search_done(u64 search_id, Vector<WebView::ExtensionHistoryPage> pages)
+    history_page_visited(WebView::ExtensionHistoryPage page)
+    history_pages_removed(bool all_history, Vector<String> urls)
+    extension_bookmarks_read(u64 request_id, String items_json)
+    extension_closed_tabs_read(u64 request_id, String closed_tabs_json)
+    extension_closed_tab_restored(u64 request_id, Optional<String> error, u64 tab_id)
+    closed_tabs_changed()
+    answer_clipboard_text(u64 request_id, Utf16String text)
+    answer_clipboard_item(u64 request_id, Web::Clipboard::SystemClipboardItem item)
+    answer_download_path(u64 request_id, Optional<Bytes> path)
+    update_settings(u64 change_id, Bytes changes_json)
+    set_private_force_dark_for_host(String host, Optional<bool> enabled)
+    view_answer(u64 view_id, u64 answer_id, bool answer)
+    view_answer_permission_request(u64 view_id, u64 answer_id, Web::Permissions::PromptOutcome outcome)
+    view_answer_passkey_choice(u64 view_id, u64 answer_id, Optional<u32> index)
+    view_answer_pin(u64 view_id, u64 answer_id, Optional<String> pin)
+    destroy_view(u64 view_id)
+    view_set_viewport(u64 view_id, Web::DevicePixelSize size, f64 device_pixel_ratio)
+    view_set_system_theme(u64 view_id, Core::AnonymousBuffer theme)
+    view_set_screen_rects(u64 view_id, WebView::ViewImplementation::ScreenRects screen_rects)
+    view_set_page_background_color_to_system_canvas(u64 view_id, bool dark)
+    release_backing_store(u64 page_id, i32 bitmap_id)
+    did_refresh_display(u64 display_id, i64 refresh_time, AK::Duration refresh_interval)
+    view_enqueue_key_event(u64 view_id, u64 input_id, Web::KeyEvent event)
+    view_enqueue_mouse_event(u64 view_id, u64 input_id, Web::MouseEvent event)
+    view_enqueue_drag_event(u64 view_id, u64 input_id, Web::DragEvent event)
+    view_enqueue_pinch_event(u64 view_id, Web::PinchEvent event)
+    view_load(u64 view_id, Optional<URL::URL> url, Web::Bindings::NavigationHistoryBehavior history_behavior)
+    view_check_single_word_search(u64 view_id, u64 lookup_id, String input)
+    view_load_html(u64 view_id, Bytes html)
+    view_find_in_page(u64 view_id, Utf16String query, AK::CaseSensitivity case_sensitivity)
+    view_set_window_position(u64 view_id, Gfx::IntPoint position)
+    view_set_window_size(u64 view_id, Gfx::IntSize size)
+    view_set_system_visibility_state(u64 view_id, Web::Bindings::DocumentVisibilityState visibility_state)
+    view_set_pinned(u64 view_id, bool pinned)
+    view_set_current_tab_of_window(u64 view_id, bool current_tab_of_window)
+    view_set_presents_from_cpu_memory(u64 view_id, bool presents_from_cpu_memory)
+    page_host_create(u64 page_host_id)
+    page_host_destroy(u64 page_host_id)
+    page_host_show_view(u64 page_host_id, Optional<u64> view_id)
+    page_host_begin_synchronized_resize(u64 page_host_id, u64 token)
+    page_host_await_synchronized_resize_frame(u64 page_host_id, u64 token, Gfx::IntSize size)
+    page_host_commit_synchronized_resize(u64 page_host_id, u64 token)
+    view_set_page_host(u64 view_id, Optional<u64> page_host_id)
+    view_set_wants_frame_notifications(u64 view_id, bool wants_frame_notifications)
+    view_take_frame_snapshot(u64 view_id, u64 request_id)
+    view_set_has_system_focus(u64 view_id, bool has_system_focus)
+    view_open_url_in_new_tab(u64 view_id, URL::URL url, Web::HTML::ActivateTab activate_tab)
+    view_open_url_in_new_window(u64 view_id, URL::URL url, WebView::IsPrivate is_private)
+    view_set_next_history_visit_transition(u64 view_id, WebView::HistoryVisitTransition transition)
+    view_reload(u64 view_id, WebView::BypassCache bypass_cache)
+    view_stop_loading(u64 view_id)
+    view_undo(u64 view_id)
+    view_redo(u64 view_id)
+    view_copy_selection(u64 view_id)
+    view_cut_selection(u64 view_id)
+    view_paste(u64 view_id, Web::Clipboard::PasteMode paste_mode)
+    view_select_all(u64 view_id)
+    view_get_source(u64 view_id)
+    view_debug_request(u64 view_id, Bytes request, Bytes argument)
+    view_dump_gc_graph(u64 view_id)
+    view_zoom_in(u64 view_id)
+    view_zoom_out(u64 view_id)
+    view_reset_zoom(u64 view_id)
+    view_set_display_metadata(u64 view_id, Optional<u64> display_id, f64 maximum_frames_per_second, Optional<f32> high_dynamic_range_headroom)
+    view_set_scales_frames_to_fit(u64 view_id, bool scales_frames_to_fit)
+    view_enable_picture_in_picture_controls(u64 view_id)
+    view_update_interface_color_scheme(u64 view_id)
+    view_find_in_page_next_match(u64 view_id)
+    view_find_in_page_previous_match(u64 view_id)
+    view_find_in_page_end(u64 view_id)
+    view_report_website_issue(u64 view_id)
+    view_request_accessibility_tree(u64 view_id)
+    view_perform_accessibility_action(u64 view_id, i64 node_id, String action, WebView::AccessibilityActionValue value)
+    view_clear_node_picker(u64 view_id)
+    view_node_picker_hover(u64 view_id, Web::DevicePixelPoint position)
+    view_node_picker_pick(u64 view_id, Web::DevicePixelPoint position)
+    view_node_picker_preview(u64 view_id, Web::DevicePixelPoint position)
+    view_node_picker_cancel(u64 view_id)
+    view_alert_closed(u64 view_id)
+    view_confirm_closed(u64 view_id, bool accepted)
+    view_prompt_closed(u64 view_id, Optional<Utf16String> response)
+    view_authentication_closed(u64 view_id, u64 request_id, Optional<Utf16String> username, Utf16String password)
+    view_color_picker_update(u64 view_id, Optional<u32> picked_color, Web::HTML::ColorPickerUpdateState state)
+    view_date_picker_closed(u64 view_id, Optional<Utf16String> picked_value)
+    view_select_dropdown_closed(u64 view_id, u64 request_id, Optional<u32> selected_item_id)
+    view_set_marked_text_from_input_method(u64 view_id, Utf16String text)
+    view_commit_text_from_input_method(u64 view_id, Utf16String text, i32 replacement_start, i32 replacement_length)
+    view_toggle_page_mute_state(u64 view_id)
+    view_take_and_save_screenshot(u64 view_id, WebView::ViewImplementation::ScreenshotType screenshot_type)
+    view_request_close(u64 view_id)
+    view_exit_fullscreen(u64 view_id)
+    view_deny_fullscreen_window(u64 view_id)
+    view_exit_pointer_lock(u64 view_id)
+    view_did_capture_pointer(u64 view_id)
+    view_set_is_fullscreen(u64 view_id, Web::ViewportIsFullscreen is_fullscreen)
+    view_reset_site_permissions(u64 view_id, URL::Origin origin)
+}

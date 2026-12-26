@@ -2234,6 +2234,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-browser"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "libc",
+ "serde_json",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-calendar"
 version = "0.1.0"
 dependencies = [

@@ -774,6 +774,11 @@ them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CA
 those itself. Only programs with the profile `passwords` get what is in them, with `?entries` and `?secret`. The app is
 `byo-keyring`. See [`services/passwords/PASSWORDS.md`](services/passwords/PASSWORDS.md).
 
+### The browser
+
+`byo-browser` shows websites with the engine of Ladybird, a separate download, which it talks to over a socket. All that is
+around the pages is ours. See [`apps/browser/BROWSER.md`](apps/browser/BROWSER.md).
+
 ### Search
 
 `byo-search` finds files by name and content (from the index of LocalSearch, if it is there), with

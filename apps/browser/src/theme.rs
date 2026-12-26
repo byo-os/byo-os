@@ -1,0 +1,73 @@
+//! The colors that pages ask for by name, such as `AccentColor`, and that of selected text.
+
+use std::io::Write;
+use std::os::fd::OwnedFd;
+
+use crate::hub::memory;
+use crate::record;
+use crate::wire::Value;
+
+/// How many there are, with one that means none. As in `LibGfx/SystemTheme.h`
+const COLORS: usize = 37;
+
+/// Which color, and what it is in light and dark
+const TABLE: [(usize, u32, u32); 32] = [
+    (2, 0xffffffff, 0xff424242),  // Base
+    (3, 0xff000000, 0xffffffff),  // BaseText
+    (4, 0xff000000, 0xff000000),  // Black
+    (5, 0xff0000ff, 0xff5c8dff),  // Blue
+    (6, 0xffe9e9ed, 0xff4a4a50),  // Button
+    (7, 0xff000000, 0xffffffff),  // ButtonText
+    (8, 0xffffffff, 0xff121214),  // ColorSchemeBackground
+    (9, 0xff000000, 0xffffffff),  // ColorSchemeForeground
+    (10, 0xff008080, 0xff40c0c0), // Cyan
+    (11, 0xff008000, 0xff40b040), // Green
+    (12, 0xffe4e4e7, 0xff505050), // Gutter
+    (13, 0xffd4d4d4, 0xff606060), // InactiveSelection
+    (16, 0xff0000ee, 0xff8888cc), // Link
+    (17, 0xff800080, 0xffc060c0), // Magenta
+    (18, 0xff808080, 0xffa0a0a8), // PlaceholderText
+    (19, 0xffff0000, 0xffff6060), // Red
+    (21, 0xffa0a1a7, 0xff8a9a6a), // SyntaxComment
+    (22, 0xffa42ea2, 0xffda70d6), // SyntaxControlKeyword
+    (23, 0xff000000, 0xff87cefa), // SyntaxIdentifier
+    (24, 0xffa42ea2, 0xff00bfff), // SyntaxKeyword
+    (25, 0xff976715, 0xffadff2f), // SyntaxNumber
+    (26, 0xff000000, 0xffffffff), // SyntaxOperator
+    (27, 0xff00a0a0, 0xffa9a9a9), // SyntaxPreprocessorStatement
+    (28, 0xff000000, 0xffffffff), // SyntaxPunctuation
+    (29, 0xff53a053, 0xffffa500), // SyntaxString
+    (30, 0xffa000a0, 0xffee82ee), // SyntaxType
+    (31, 0xffb0b0b6, 0xff5a5a62), // ThreedShadow1
+    (32, 0xffffffff, 0xff444444), // Tooltip
+    (33, 0xff000000, 0xffffffff), // TooltipText
+    (34, 0xffffffff, 0xffffffff), // White
+    (35, 0xfff4f4f5, 0xff323232), // Window
+    (36, 0xffffff00, 0xffffff60), // Yellow
+];
+
+/// In shared memory, as the processes of the engine all look at it
+pub fn theme(is_dark: bool, accent: u32) -> Value {
+    let mut colors = [0xff00_0000_u32; COLORS];
+    for (at, light, dark) in TABLE {
+        colors[at] = if is_dark { dark } else { light };
+    }
+    colors[1] = 0xff00_0000 | accent;
+    // Text keeps its color when it is selected.
+    let tint = |alpha: u32| alpha << 24 | (accent & 0xff_ffff);
+    colors[14] = tint(77);
+    colors[15] = tint(115);
+    colors[20] = if is_dark { colors[15] } else { colors[14] };
+    let mut bytes: Vec<u8> = colors
+        .iter()
+        .flat_map(|color| color.to_le_bytes())
+        .collect();
+    // Flags, of which the first means none, and to a multiple of 4
+    bytes.extend([0, u8::from(is_dark), 0, 0]);
+    let size = bytes.len() as u64;
+    let Ok(mut file) = memory(c"theme", libc::MFD_ALLOW_SEALING) else {
+        return record! {};
+    };
+    let _ = file.write_all(&bytes);
+    record! { data: Some(record! { size: size, file: OwnedFd::from(file) }) }
+}

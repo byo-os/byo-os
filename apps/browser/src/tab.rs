@@ -1,0 +1,137 @@
+//! A tab: a page of the engine, or one of ours that has none.
+
+use std::collections::{HashMap, VecDeque};
+use std::os::fd::OwnedFd;
+use std::sync::Arc;
+use std::time::Instant;
+
+use byo::Prop;
+use byo_kit::out::Image;
+
+use crate::address;
+use crate::asks::Ask;
+use crate::frames::Frames;
+use crate::wire::Value;
+
+/// The address of the page with all of the history, which we draw
+pub const HISTORY: &str = "byo:history";
+
+/// Someone has chosen a password, and first gets the name of it typed.
+pub struct Filling {
+    pub entry: String,
+    pub since: Instant,
+}
+
+#[derive(Default)]
+pub struct Tab {
+    pub window: u64,
+    /// What the engine calls it. There is none until there is an address.
+    pub view: Option<u64>,
+    pub url: String,
+    pub title: String,
+    pub is_loading: bool,
+    pub can_back: bool,
+    pub can_forward: bool,
+    pub zoom: f64,
+    pub is_muted: bool,
+    pub is_loud: bool,
+    /// Where text would go: `InputMethodState`
+    pub ime: Option<Value>,
+    pub icon: Option<Image>,
+    pub frames: Frames,
+    /// There is something to see.
+    pub has_picture: bool,
+    /// The size of the last frame, and how many of its pixels are one of ours
+    pub shown: Option<((i32, i32), f64)>,
+    pub asks: VecDeque<Ask>,
+    /// What was typed into the fields of the first one
+    pub typed: HashMap<usize, String>,
+    /// Where a link goes that the pointer is over
+    pub hint: String,
+    /// What the context menu is about
+    pub about: Option<Value>,
+    /// The menu of a `select` that is open, by the number of the request
+    pub picking: Option<u64>,
+    pub cursor: Option<Arc<OwnedFd>>,
+    pub background: Option<u32>,
+    pub filling: Option<Filling>,
+    /// How many matches there are, and which one it is at
+    pub matches: Option<(u64, u64)>,
+    pub is_audible: bool,
+    /// When the last press was, where, and how many there were in a row
+    pub press: Option<(Instant, (f64, f64), i32)>,
+}
+
+impl Tab {
+    pub fn new(window: u64) -> Self {
+        Self {
+            window,
+            zoom: 1.0,
+            ..Self::default()
+        }
+    }
+
+    pub fn is_history(&self) -> bool {
+        self.url == HISTORY
+    }
+
+    /// It is one of ours, or nothing yet.
+    pub fn is_ours(&self) -> bool {
+        self.view.is_none()
+    }
+
+    pub fn name(&self) -> String {
+        match (self.is_history(), self.title.trim()) {
+            (true, _) => "History".into(),
+            (_, "") if address::is_blank(&self.url) => "New tab".into(),
+            (_, "") => address::show(&self.url),
+            (_, title) => title.to_owned(),
+        }
+    }
+
+    /// What `Hub::ViewState` says
+    pub fn learn(&mut self, state: &Value) {
+        self.url = state.get("displayed_url").text();
+        self.title = state.get("title").text();
+        self.is_loading = state.get("is_loading").flag();
+        self.can_back = state.get("can_navigate_back").flag();
+        self.can_forward = state.get("can_navigate_forward").flag();
+        self.zoom = state.get("zoom_level").number();
+        self.is_muted = state.get("page_mute_state").is("Muted");
+        self.is_audible = state.get("plays_audio_indicator_visible").flag();
+        self.is_loud = self.is_audible && !self.is_muted;
+        self.ime = Some(state.get("input_method_state").clone());
+    }
+
+    pub fn takes_text(&self) -> bool {
+        self.ime
+            .as_ref()
+            .is_some_and(|ime| ime.get("is_enabled").flag())
+    }
+
+    /// A password is typed there.
+    pub fn is_secret(&self) -> bool {
+        self.takes_text()
+            && self
+                .ime
+                .as_ref()
+                .is_some_and(|ime| ime.get("is_sensitive").flag())
+    }
+
+    /// How many presses there were in the same place
+    pub fn count(&mut self, props: &[Prop], now: Instant) -> i32 {
+        let side = |name| byo_kit::props::number(props, name).unwrap_or(0.0);
+        let at = (side("x"), side("y"));
+        let is_again = |(then, old, _): &(Instant, (f64, f64), i32)| {
+            now.duration_since(*then).as_millis() < 400
+                && (old.0 - at.0).abs() < 5.0
+                && (old.1 - at.1).abs() < 5.0
+        };
+        let count = self
+            .press
+            .filter(is_again)
+            .map_or(1, |(.., count)| count + 1);
+        self.press = Some((now, at, count));
+        count
+    }
+}
