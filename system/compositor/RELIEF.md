@@ -71,7 +71,7 @@ It can only mirror what is drawn before it, so a toolbar has to come after what 
 `flex-col-reverse`. Buttons next to each other don't reflect each other, but what is around all of them, which is
 captured once for them.
 
-With `matte=true`, nothing in an object mirrors, unless something in between has `matte=false`. The window daemon does
+With `matte=true`, nothing in an object mirrors, unless something in between has `matte=false`. The film of bubbles is also fainter there, and only at their very edge. The window daemon does
 that to all windows but the active one.
 
 ## Ripples

@@ -36,6 +36,7 @@ struct Params {
     edge: f32,
     bubble: f32,
     is_light: f32,
+    is_matte: f32,
     film: f32,
     depth: f32,
 }
@@ -52,6 +53,10 @@ impl UiMaterial for ReliefMaterial {
         }
     }
 }
+
+/// What is left of the colors of a bubble in something `matte`, where they also stay closer to
+/// the edge
+const MATTE_FILM: f32 = 0.35;
 
 /// See [`bubble_depth`], in logical pixels
 const BUBBLE_DEPTH: f32 = 15.0;
@@ -145,9 +150,10 @@ pub fn draw_reliefs(
             height,
             edge: edge(height).clamp(1.0, half.max(1.0)),
             bubble,
-            film: effects.film.clamp(0.0, 1.0),
+            film: effects.film.clamp(0.0, 1.0) * if effects.is_matte { MATTE_FILM } else { 1.0 },
             depth: bubble_depth(node.size, scale),
             is_light: f32::from(u8::from(theme::current().is_light)),
+            is_matte: f32::from(u8::from(effects.is_matte)),
         };
         let Some(old) = old else {
             let material = materials.add(ReliefMaterial { params });

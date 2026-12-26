@@ -26,6 +26,8 @@ struct Relief {
     bubble: f32,
     // Whether everything is light, 0 or 1
     is_light: f32,
+    // 1 in windows that aren't in front, where the film is thinner
+    is_matte: f32,
     // How strong the colors of a bubble are
     film: f32,
     // How far from the edge it looks like a bubble
@@ -235,14 +237,14 @@ fn bubble(at: vec2<f32>, half: vec2<f32>, radii: vec4<f32>) -> vec4<f32> {
     let deep = pow(all * vec3<f32>(0.90, 0.92, 1.0), vec3<f32>(2.2));
     let film = mix(deep, all, light);
     let falloff = clamp((r - 0.55) / 0.45, 0.0, 1.0);
-    seen = over(film, relief.film * mix(0.42, 0.95, light) * pow(falloff, mix(3.6, 3.0, light)), seen);
+    seen = over(film, relief.film * mix(0.42, 0.95, light) * pow(falloff, mix(3.6, 3.0, light) * mix(1.0, 2.0, relief.is_matte)), seen);
     let line = mix(film, vec3<f32>(0.42, 0.56, 0.86), light);
     seen = over(line, mix(0.5, 1.0, relief.film) * 0.40 * smoothstep(1.0 - max(0.04, pixel * 0.7), 1.0, r), seen);
 
     // Where the lamp is, the edge is a bit brighter, and a little on the other side, where the
     // light leaves it. Neither has a shape of its own.
     let turned = angle - relief.lean.x * 20.0;
-    let rim = relief.film * pow(falloff, 4.0);
+    let rim = relief.film * pow(falloff, mix(4.0, 8.0, relief.is_matte));
     let lamp = hue_at(turned, 130.0);
     let back = hue_at(turned, 310.0);
     return over(vec3<f32>(1.0), rim * mix(0.2, 0.6, light) * (lamp + 0.35 * back), seen);
