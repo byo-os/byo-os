@@ -50,6 +50,34 @@ impl Launcher {
             .batch(|em| em.request("open", seq, &opener, &props));
     }
 
+    /// Ask for files that fit what someone types. They come later.
+    pub fn find_files(&mut self) {
+        let text = self.query.trim().to_owned();
+        if text.chars().count() < 2 {
+            self.asked = None;
+            return self.files_found.clear();
+        }
+        let search = self.tree.objects_of_type("search").pop();
+        let Some(search) = search.map(|s| s.id.clone()) else {
+            return;
+        };
+        let seq = self.seq("search");
+        self.asked = Some(seq);
+        let props = [val("text", text), val("limit", "8"), val("for", "launcher")];
+        self.out
+            .batch(|em| em.request("search", seq, &search, &props));
+    }
+
+    pub fn take_found(&mut self, seq: u64, props: &[Prop]) {
+        if self.asked != Some(seq) {
+            return;
+        }
+        let mut snippets = get(props, "snippets").unwrap_or_default().split('\n');
+        let paths = get(props, "paths").unwrap_or_default().lines();
+        let paths = paths.map(|p| (p.into(), snippets.next().unwrap_or_default().to_owned()));
+        self.files_found = paths.collect();
+    }
+
     pub fn choose_system(&mut self, name: &str, seat: Option<&str>) {
         let Some(menu) = self.system().map(|m| m.id.clone()) else {
             return;

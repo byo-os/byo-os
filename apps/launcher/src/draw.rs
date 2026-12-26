@@ -492,30 +492,49 @@ fn tip(id: &str, name: &str, is_shown: bool, page: &mut Page) {
 }
 
 pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
-    let parts = found.iter().enumerate().map(|(i, found)| {
-        let (Found::App(id) | Found::Window(id)) = found;
-        let object = launcher.tree.get(id);
-        let get = |name| object.map(|o| text(o, name)).unwrap_or_default();
-        let (app, name, more) = match found {
-            Found::App(_) => {
+    let mut parts = Vec::new();
+    let mut had_files = false;
+    for (i, found) in found.iter().enumerate() {
+        let (name, more) = match found {
+            Found::App(id) => {
+                let app = launcher.tree.get(id);
+                let get = |name| app.map(|o| text(o, name)).unwrap_or_default();
                 let more = [get("comment"), get("generic-name")];
                 let more = more.into_iter().find(|t| !t.is_empty());
-                (object, get("name"), more.unwrap_or_default().to_owned())
+                (get("name").to_owned(), more.unwrap_or_default().to_owned())
             }
-            Found::Window(_) => {
-                let app = object.and_then(|w| launcher.app_of(w));
+            Found::Window(id) => {
+                let window = launcher.tree.get(id);
+                let app = window.and_then(|w| launcher.app_of(w));
                 let of = app.map_or("", |a| text(a, "name"));
-                (app, get("title"), format!("Open window  {of}"))
+                let title = window.map_or("", |w| text(w, "title"));
+                (title.to_owned(), format!("Open window  {of}"))
+            }
+            Found::File(path, snippet) => {
+                let folder = path.parent().map(place).unwrap_or_default();
+                let more = match snippet.is_empty() {
+                    true => folder,
+                    false => format!("{folder}: {snippet}"),
+                };
+                (file_name(path), more)
             }
         };
-        Part::new("view", format!("result-{i}"), |id, page| {
+        if matches!(found, Found::File(..)) && !std::mem::replace(&mut had_files, true) {
+            parts.push(Part::new("view", "result-files", |id, page| {
+                page.view(id, "w-full shrink-0 px-3 pt-3 pb-1", |page| {
+                    let class = "text-xs font-semibold text-fg-muted";
+                    page.text("result-files-t", "Files", class);
+                });
+            }));
+        }
+        parts.push(Part::new("view", format!("result-{i}"), |id, page| {
             let look = if i == launcher.current {
                 "bg-selected"
             } else {
                 ""
             };
             let class = format!(
-                "w-full flex-row items-center gap-3 px-3 py-2 rounded-concentric-item {look}"
+                "w-full shrink-0 flex-row items-center gap-3 px-3 py-1.5 rounded-xl {look}"
             );
             let props = [
                 val("class", class),
@@ -523,16 +542,39 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 val("cursor", "pointer"),
             ];
             page.put_with("view", id, &props, |page| {
-                icon(&format!("{id}-icon"), app, "w-10 h-10 shrink-0", page);
+                let icon_id = format!("{id}-icon");
+                match found {
+                    Found::App(app) => {
+                        icon(&icon_id, launcher.tree.get(app), "w-9 h-9 shrink-0", page);
+                    }
+                    Found::Window(window) => {
+                        let app = launcher.tree.get(window);
+                        let app = app.and_then(|w| launcher.app_of(w));
+                        icon(&icon_id, app, "w-9 h-9 shrink-0", page);
+                    }
+                    Found::File(path, _) => {
+                        let props = [val("path", path.to_string_lossy()), val("size", "36")];
+                        page.put("file-icon", &icon_id, &props);
+                    }
+                }
                 let class = "flex-col flex-1 min-w-0 overflow-clip";
                 page.view(&format!("{id}-texts"), class, |page| {
-                    let class = "text-base text-fg whitespace-nowrap";
-                    page.text(&format!("{id}-name"), &cut(name, 50), class);
+                    let class = "text-sm text-fg whitespace-nowrap";
+                    page.text(&format!("{id}-name"), &cut(&name, 60), class);
                     let class = "text-xs text-fg-muted whitespace-nowrap";
-                    page.text(&format!("{id}-more"), &cut(&more, 70), class);
+                    page.text(&format!("{id}-more"), &cut(&more, 80), class);
                 });
             });
-        })
-    });
-    parts.collect()
+        }));
+    }
+    parts
+}
+
+/// Where something is, as people say it
+fn place(folder: &std::path::Path) -> String {
+    match folder.strip_prefix(byo_kit::folders::home()) {
+        Ok(inside) if inside.as_os_str().is_empty() => "Home".into(),
+        Ok(inside) => inside.to_string_lossy().into_owned(),
+        Err(_) => folder.to_string_lossy().into_owned(),
+    }
 }

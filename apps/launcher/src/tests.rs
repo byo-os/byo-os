@@ -262,3 +262,26 @@ fn folders_in_the_dock() {
     has(&out, "?launch 0 apps:a paths=\"/x/a.png\" seat=c:s");
     std::fs::remove_dir(&folder).unwrap();
 }
+
+#[test]
+fn searching_for_files() {
+    let mut t = start();
+    t.send("+search search:files +opener apps:opener !activate 0 key");
+    assert!(!t.send("!input 0 query value=a").contains("?search"));
+    has(
+        &t.send("!input 1 query value=al"),
+        "?search 0 search:files text=al limit=8 for=launcher",
+    );
+    t.send("!input 2 query value=alp");
+    // The answer to what isn't asked for any more
+    assert!(!t.send(".search 0 paths=\"/x/old\"").contains("old"));
+    let out = t.send(".search 1 paths=\"/x/alps.png\\n/x/b.txt\" snippets=\"\\nin the alps\"");
+    has(&out, "content=alps.png");
+    has(&out, "content=\"/x: in the alps\"");
+    // Apps come first.
+    assert_eq!(t.launcher.found().len(), 4);
+    has(
+        &t.send("!click 0 result-3 seat=c:s"),
+        "?open 0 apps:opener paths=\"/x/b.txt\"",
+    );
+}

@@ -20,7 +20,8 @@ use byo_kit::page::{Page, Parts};
 use byo_kit::props::get;
 use byo_kit::{find, folders};
 
-const OBSERVED: [&str; 8] = [
+const OBSERVED: [&str; 9] = [
+    "search",
     "system-menu",
     "console",
     "application",
@@ -65,6 +66,8 @@ struct Files {
 enum Found {
     App(String),
     Window(String),
+    /// A file, and what is in it around the words that were found
+    File(PathBuf, String),
 }
 
 /// What is in the dock: an app that is kept there or runs, or windows of something that isn't installed.
@@ -137,6 +140,9 @@ struct Launcher {
     dropped: HashMap<u64, (String, String, Option<String>)>,
     /// How wide the screen is
     width: f64,
+    /// Files that fit what is searched for, and the last request for them
+    files_found: Vec<(PathBuf, String)>,
+    asked: Option<u64>,
 }
 
 fn local(id: &str) -> &str {
@@ -182,6 +188,8 @@ impl Launcher {
             held: None,
             dropped: HashMap::new(),
             width: 1280.0,
+            files_found: Vec::new(),
+            asked: None,
             side: Parts::default(),
             often: Parts::default(),
             out,
@@ -396,8 +404,13 @@ impl Launcher {
             }
         }
         found.sort_by_key(|(rank, _)| std::cmp::Reverse(*rank));
-        found.truncate(MOST);
-        found.into_iter().map(|(_, f)| f).collect()
+        let files = self.files_found.iter().take(MOST);
+        let files: Vec<_> = files.cloned().map(|(p, s)| Found::File(p, s)).collect();
+        // There is always space for some of both.
+        found.truncate(MOST - files.len().min(MOST / 2));
+        let left = MOST - found.len();
+        let found = found.into_iter().map(|(_, f)| f);
+        found.chain(files.into_iter().take(left)).collect()
     }
 
     fn open(&mut self, is_open: bool, seat: Option<&str>) {
@@ -407,6 +420,7 @@ impl Launcher {
         }
         self.is_open = is_open;
         self.query.clear();
+        self.find_files();
         self.current = 0;
         self.kind = 0;
         self.range = (0, 0);
@@ -629,6 +643,7 @@ impl Launcher {
         match found {
             Found::App(id) => self.launch(local(id), None, false, seat),
             Found::Window(id) => self.tell_window("activate", id, seat),
+            Found::File(path, _) => self.open_file(path, seat),
         }
     }
 
@@ -677,6 +692,7 @@ impl Launcher {
                 self.kind = kind;
                 if !self.query.is_empty() {
                     self.query.clear();
+                    self.find_files();
                     let mut page = Page::new(());
                     page.patch("text-field", "query", &[val("value", "")]);
                     page.send(&self.out);
@@ -789,6 +805,7 @@ impl Launcher {
                     .unwrap_or_default()
                     .clone_into(&mut self.query);
                 self.current = 0;
+                self.find_files();
             }
             ("range", "grid", _) => {
                 let side = |name| get(props, name).and_then(|n| n.parse().ok()).unwrap_or(0);
@@ -860,6 +877,11 @@ impl Launcher {
                     kind, seq, props, ..
                 } if kind.as_str() == "paste" => {
                     self.take_dropped(seq, &props);
+                }
+                Command::Response {
+                    kind, seq, props, ..
+                } if kind.as_str() == "search" => {
+                    self.take_found(seq, &props);
                 }
                 _ => {}
             }
