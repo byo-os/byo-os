@@ -525,6 +525,12 @@ impl Hardware {
         self.requests.insert(number, target);
     }
 
+    /// Requests are numbered here for all of Settings.
+    pub fn launch(&mut self, app: String, props: &[Prop], out: &SharedOut) {
+        out.batch(|em| em.request("launch", self.next, &app, props));
+        self.next += 1;
+    }
+
     /// `.connect`
     pub fn answer(&mut self, number: u64, props: &[Prop]) {
         let Some(target) = self.requests.remove(&number) else {

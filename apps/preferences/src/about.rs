@@ -89,6 +89,9 @@ pub fn draw(logo: Option<&Image>, page: &mut Page) {
                 page.text(&format!("fact{i}-v"), fact, class);
             });
         }
+        page.view("about-gap3", "h-3 shrink-0", |_| ());
+        let props = [val("label", "More info…"), val("size", "sm")];
+        page.put("button", "about-more", &props);
     });
 }
 

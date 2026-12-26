@@ -338,7 +338,17 @@ impl App {
                 });
             })
         });
-        let side: Vec<_> = side.collect();
+        let config = Part::new("view", "config-line", |id, page| {
+            page.view(id, "shrink-0 mt-2 px-2 flex", |page| {
+                let props = [
+                    val("label", "All settings…"),
+                    val("size", "sm"),
+                    val("variant", "ghost"),
+                ];
+                page.put("button", "config", &props);
+            });
+        });
+        let side: Vec<_> = side.chain([config]).collect();
         let shown = Part::new("view", format!("page-{}", self.page), |id, page| {
             page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
                 self.draw_page(page);
@@ -694,6 +704,13 @@ impl App {
         self.go(pages[at]);
     }
 
+    /// Another of our apps. It is an `application` object of `byo-apps`.
+    fn launch(&mut self, app: &str, seat: Option<&str>) {
+        let props: Vec<Prop> = seat.map(|s| val("seat", s)).into_iter().collect();
+        let target = format!("apps:byo-{app}");
+        self.hardware.launch(target, &props, &self.out);
+    }
+
     /// Change one of [`SETTINGS`]. Nobody tells us about that again.
     fn set_desktop(&mut self, name: &str, value: &str) {
         if let Some(i) = SETTINGS.iter().position(|(_, n, _)| *n == name) {
@@ -752,6 +769,8 @@ impl App {
                 page.focus(body, get(props, "seat").unwrap_or_default());
                 page.send(&self.out);
             }
+            ("press", "about-more") => self.launch("device-info", get(props, "seat")),
+            ("press", "config") => self.launch("config-editor", get(props, "seat")),
             ("press", "wall-own") => self.set_desktop("wallpaper", ""),
             ("press", "wall-choose") => {
                 let props = [
@@ -840,6 +859,8 @@ impl App {
                 value.clone_into(own);
                 let new = [val("value", value)];
                 self.out.batch(|em| em.message("set", name, &new));
+                // The control shows what we say, and nobody tells us about our own change.
+                self.draw();
             }
             // From elsewhere
             ("change", "buttons" | "handle") => {
@@ -1015,6 +1036,12 @@ mod tests {
         assert!(out.contains("content=\"b c.png\""), "{out}");
         let (out, _) = send("!change 3 files-stacks checked=true");
         assert!(out.contains(".set desktop-stacks value=true"), "{out}");
+        let (out, _) = send("!change 4 window-buttons value=right");
+        assert!(out.contains(".set buttons value=right"), "{out}");
+        assert!(
+            out.contains("+select window-buttons") && out.contains("value=right class="),
+            "{out}"
+        );
         // One of us has all windows, and ends with the last.
         assert!(
             send("!action 0 main name=about")
