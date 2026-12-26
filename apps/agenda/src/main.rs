@@ -403,7 +403,10 @@ impl Agenda {
                     false,
                 );
             }
-            "calendar" => {
+            "toolbar" => {
+                self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]))
+            }
+            "calendar" | "calendar-new" => {
                 let label = [val("label", "New calendar")];
                 self.ask("create", &label, Asked::Calendar);
             }

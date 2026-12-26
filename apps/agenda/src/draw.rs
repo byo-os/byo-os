@@ -58,6 +58,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("previous", "Previous", "Ctrl+Left"),
             ("next", "Next", "Ctrl+Right"),
             LINE_ITEM,
+            ("toolbar", "Customize toolbar…", ""),
             ("full", "Full screen", "Ctrl+Shift+F"),
         ],
     ),
@@ -88,13 +89,23 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         let class = "relative w-full h-full flex-row bg-surface rounded-concentric overflow-clip";
-        let props = [val("class", class), val("events", "keydown,resize"), flag("focusable")];
+        let props = [
+            val("class", class),
+            val("events", "keydown,resize"),
+            flag("focusable"),
+        ];
         page.put_with("view", "body", &props, |page| {
             page.view("side", "hidden", |_| ());
             page.view("right", "flex-1 min-w-0 h-full flex-col", |page| {
-                let class = "w-full h-safe-top-or-13 shrink-0 flex-row items-center gap-2 px-safe-top-or-3 \
-                             border-b border-line-faint";
-                page.view("bar-top", class, |_| ());
+                let bar = [
+                    val("name", APP),
+                    val("window", "w"),
+                    val(
+                        "class",
+                        "w-full h-safe-top-or-13 px-safe-top-or-3 border-b border-line-faint",
+                    ),
+                ];
+                page.put("toolbar", "bar-top", &bar);
                 let stage = [
                     val("class", "relative w-full flex-1 min-h-0 overflow-clip"),
                     val("events", "resize"),
@@ -108,7 +119,7 @@ pub fn window(page: &mut Page) {
 
 pub fn all(agenda: &mut Agenda, page: &mut Page) {
     let bar = bar(agenda);
-    agenda.bar.update("bar-top", bar, page);
+    agenda.bar.update_in("toolbar", "bar-top", bar, page);
     let is_narrow = agenda.width > 0.0 && agenda.width < NARROW;
     let class = match (is_narrow, agenda.chosen.is_some()) {
         (false, _) => {
@@ -183,15 +194,29 @@ fn heading(agenda: &Agenda) -> String {
 
 fn bar(agenda: &Agenda) -> Vec<Part> {
     let title = heading(agenda);
-    let title = Part::new("text", "heading", |id, page| {
-        page.text(
-            id,
-            &title,
-            "text-lg font-semibold text-fg truncate flex-1 min-w-0 pl-1",
-        );
+    let title = Part::new("toolbar-item", "title", |id, page| {
+        let props = [
+            val("label", "Title"),
+            val("min-width", "120"),
+            flag("flexible"),
+            flag("always"),
+        ];
+        page.put_with("toolbar-item", id, &props, |page| {
+            let look = "text-lg font-semibold text-fg truncate flex-1 min-w-0 pl-1";
+            page.text("heading", &title, look);
+        });
     });
+    let button = |name: &str, icon: &str, label: &str, more: Option<Prop>| {
+        let mut props = vec![val("name", name), val("label", label)];
+        props.extend((!icon.is_empty()).then(|| val("icon", icon)));
+        props.extend(more);
+        Part::new("button", format!("do-{name}"), |id, page| {
+            page.put("button", id, &props);
+        })
+    };
     let steps = Part::new("button-group", "steps", |id, page| {
-        page.put_with("button-group", id, &[flag("separators")], |page| {
+        let props = [val("label", "Go"), flag("separators")];
+        page.put_with("button-group", id, &props, |page| {
             for (name, icon, label) in [
                 ("previous", "sf:chevron.left fd:go-previous", "Previous"),
                 ("today", "", "Today"),
@@ -209,7 +234,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         Mode::Month => "month",
     };
     let modes = Part::new("button-group", "modes", |id, page| {
-        page.put_with("button-group", id, &[], |page| {
+        page.put_with("button-group", id, &[val("label", "View")], |page| {
             for (name, label) in [("day", "Day"), ("week", "Week"), ("month", "Month")] {
                 let mut props = vec![val("label", label)];
                 props.extend((name == mode).then(|| flag("selected")));
@@ -217,27 +242,47 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
             }
         });
     });
-    let new = Part::new("button", "do-new", |id, page| {
+    let find = Part::new("toolbar-item", "search", |id, page| {
         let props = [
-            val("icon", "sf:plus fd:list-add"),
-            val("label", "New event"),
-            val("variant", "bubble"),
+            val("label", "Search"),
+            val("icon", "sf:magnifyingglass fd:edit-find"),
+            val("priority", "-1"),
         ];
-        page.put("button", id, &props);
+        page.put_with("toolbar-item", id, &props, |page| {
+            let props = [
+                val("placeholder", "Search"),
+                val("spelling", "off"),
+                val("events", "input"),
+                val("class", "w-32 shrink-0"),
+            ];
+            page.put("text-field", "find", &props);
+        });
     });
-    let find = Part::new("text-field", "find", |id, page| {
-        let props = [
-            val("placeholder", "Search"),
-            val("spelling", "off"),
-            val("events", "input"),
-            val("class", "w-32 shrink-0"),
-        ];
-        page.put("text-field", id, &props);
-    });
-    let mut parts = vec![title, steps, modes];
-    parts.extend((agenda.width == 0.0 || agenda.width > 860.0).then_some(find));
-    parts.push(new);
-    parts
+    let hidden = || Some(flag("hidden"));
+    let import = "sf:square.and.arrow.down fd:document-import";
+    let calendar = "sf:calendar.badge.plus fd:appointment-new";
+    vec![
+        title,
+        steps,
+        modes,
+        find,
+        button("new", "sf:plus fd:list-add", "New event", None),
+        // For those who want them
+        button("calendar-new", calendar, "New calendar", hidden()),
+        button("import", import, "Import…", hidden()),
+        button(
+            "undo",
+            "sf:arrow.uturn.backward fd:edit-undo",
+            "Undo",
+            hidden(),
+        ),
+        button(
+            "redo",
+            "sf:arrow.uturn.forward fd:edit-redo",
+            "Redo",
+            hidden(),
+        ),
+    ]
 }
 
 /// The days of a month, to go to one

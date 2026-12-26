@@ -304,7 +304,13 @@ impl Files {
                 dialog.draw(&mut self.folders, &mut page);
             }
         } else {
-            let settings = Settings::parse(props, kind == "file-browser");
+            let mut settings = Settings::parse(props, kind == "file-browser");
+            // IDs in props belong to whoever says them.
+            if let (Some(window), Some((client, _))) = (&mut settings.window, id.split_once(':'))
+                && !window.contains(':')
+            {
+                *window = format!("{client}:{window}");
+            }
             if let Some(Object::View(view)) = self.objects.get_mut(id) {
                 view.set(settings);
             } else {
@@ -430,6 +436,10 @@ impl Files {
             ("up", _) => view.change(seat, folders, &mut page, View::up),
             ("navigate", Some(p)) => view.change(seat, folders, &mut page, |v| v.navigate(p)),
             ("reveal", Some(p)) => view.change(seat, folders, &mut page, |v| v.reveal(p)),
+            ("do", _) if get(props, "name") == Some("toolbar") => {
+                view.customize(seat, &mut page);
+                Vec::new()
+            }
             ("do", _) => {
                 let Some((key, mods)) = edit::keys_of(get(props, "name").unwrap_or_default())
                 else {

@@ -71,6 +71,9 @@ the [controls daemon](../controls/LISTS.md), so folders can have any number of f
 
 ## At the side
 
+With `toolbar=org.byo.Explorer`, people can change what is in the [toolbar](../controls/TOOLBARS.md) of a `file-browser`,
+which is saved under that name. `window` is the one that it is in.
+
 A `file-browser` has the folders of `user-dirs.dirs` at the side, and those that people put there: by
 dragging them to it, or with the menu of a folder. That of a place removes it. They are in
 `~/.config/gtk-3.0/bookmarks`, so GTK apps have the same ones.

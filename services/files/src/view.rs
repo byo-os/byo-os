@@ -102,6 +102,9 @@ pub struct Settings {
     pub size: Option<u32>,
     /// Whether there is a panel about what is selected
     pub has_info: bool,
+    /// What the toolbar is called, if people can change it, and the window that it is in
+    pub toolbar: Option<String>,
+    pub window: Option<String>,
     pub class: String,
     /// `width`, `height` and `autofocus`, as they are
     pub others: Vec<Prop>,
@@ -139,6 +142,8 @@ impl Settings {
             widths: get("widths").unwrap_or_default().to_owned(),
             size: get("icon-size").and_then(|s| s.parse().ok()),
             has_info: is("info"),
+            toolbar: get("toolbar").map(str::to_owned),
+            window: get("window").map(str::to_owned),
             class: get("class").unwrap_or_default().to_owned(),
             others: (props.iter().filter(|p| others.contains(&p.key())))
                 .cloned()
@@ -645,6 +650,15 @@ impl View {
 
     // -- How it looks -----------------------------------------------------------
 
+    pub fn customize(&self, seat: &str, page: &mut Page) {
+        let seat = (!seat.is_empty()).then(|| val("seat", seat));
+        page.message(
+            "customize",
+            &format!("{}-bar", self.prefix),
+            seat.as_slice(),
+        );
+    }
+
     /// All of it
     pub fn draw(&mut self, folders: &mut Folders, page: &mut Page) -> Vec<Told> {
         self.load_all(folders);
@@ -700,8 +714,13 @@ impl View {
     fn draw_bar(&self, page: &mut Page) {
         let id = |part: &str| format!("{}-{part}", self.prefix);
         // In a window without a title bar, the buttons are next to it.
-        let class = "flex-row items-center gap-1 px-safe-top-or-2 h-safe-top-or-11 shrink-0 border-b border-line-faint";
-        page.view(&id("bar"), class, |page| {
+        let class = "w-full h-safe-top-or-12 px-safe-top-or-3 border-b border-line-faint";
+        let mut bar = vec![val("class", class)];
+        if let Some(name) = &self.settings.toolbar {
+            bar.push(val("name", &**name));
+            bar.extend(self.settings.window.as_deref().map(|w| val("window", w)));
+        }
+        page.put_with("toolbar", &id("bar"), &bar, |page| {
             let button =
                 |page: &mut Page, name: &str, [icon, label]: [&str; 2], rest: Vec<Prop>| {
                     let mut props = vec![val("icon", icon), val("label", label)];
@@ -710,7 +729,11 @@ impl View {
                 };
             let unless = |can: bool| (!can).then(|| flag("disabled"));
             let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
-            let mut props = vec![flag("separators")];
+            let mut props = vec![
+                val("name", "past"),
+                val("label", "Back and forward"),
+                flag("separators"),
+            ];
             props.extend(unless(back || forward));
             page.put_with("button-group", &id("past"), &props, |page| {
                 let look = ["sf:arrow.left fd:go-previous", "Back"];
@@ -718,11 +741,20 @@ impl View {
                 let look = ["sf:arrow.right fd:go-next", "Forward"];
                 button(page, "forward", look, unless(forward).into_iter().collect());
             });
-            let mut props = vec![val("variant", "bubble")];
+            let mut props = vec![val("name", "up")];
             let has_parent = self.search().is_some() || self.path.parent().is_some();
             props.extend(unless(has_parent));
             let look = ["sf:arrow.up.folder fd:go-up", "Enclosing Folder"];
             button(page, "up", look, props);
+            let props = [
+                val("name", "place"),
+                val("label", "Place"),
+                val("min-width", "140"),
+                flag("flexible"),
+                flag("always"),
+            ];
+            page.put("toolbar-item", &id("place"), &props);
+            page.commands.extend(b" {");
             if let Some((text, folder)) = self.search() {
                 // Keys that the field has no use for
                 let class = "flex-row flex-1 items-center px-2";
@@ -792,17 +824,43 @@ impl View {
                     }
                 }
             });
-            let mut props = vec![val("variant", "bubble"), val("size", "sm")];
+            page.commands.extend(b"\n}");
+            let mut props = vec![val("name", "search")];
             props.extend(self.search().map(|_| flag("selected")));
             let look = ["sf:magnifyingglass fd:edit-find", "Search"];
             button(page, "look", look, props);
-            page.put_with("button-group", &id("modes"), &[val("size", "sm")], |page| {
+            let props = [
+                val("name", "modes"),
+                val("label", "View"),
+                val("size", "sm"),
+                val("priority", "-1"),
+            ];
+            page.put_with("button-group", &id("modes"), &props, |page| {
                 for (mode, name, icon) in MODES {
                     let selected = (mode == self.mode).then(|| flag("selected"));
                     let rest = selected.into_iter().collect();
                     button(page, &format!("mode-{name}"), [icon, name], rest);
                 }
             });
+            // For those who want them. They do the same as those in the menu.
+            let more = [
+                ("folder", "sf:folder.badge.plus fd:folder-new", "New folder"),
+                ("trash", "sf:trash fd:user-trash", "Move to trash"),
+                (
+                    "info",
+                    "sf:info.circle fd:dialog-information",
+                    "Information",
+                ),
+                ("peek", "sf:eye fd:view-reveal", "Look inside"),
+                ("hidden", "sf:eye.slash fd:view-hidden", "Hidden files"),
+            ];
+            for (name, icon, label) in more {
+                let changes = matches!(name, "folder" | "trash");
+                if self.settings.toolbar.is_some() && (self.settings.is_editable || !changes) {
+                    let props = vec![val("name", name), flag("hidden")];
+                    button(page, &format!("act-{name}"), [icon, label], props);
+                }
+            }
         });
     }
 
@@ -1565,6 +1623,15 @@ impl View {
             return false;
         }
         let changes = match (first, parts.next()) {
+            ("act", Some(name)) => {
+                let Some((key, mods)) = crate::edit::keys_of(name) else {
+                    return false;
+                };
+                let mut all = vec![val("key", key)];
+                all.extend(mods.iter().map(|m| flag(m)));
+                self.key(&all, &seat, folders, page, told);
+                return true;
+            }
             ("back", _) => self.change(&seat, folders, page, Self::back),
             ("forward", _) => self.change(&seat, folders, page, Self::forward),
             ("up", _) => self.change(&seat, folders, page, Self::up),

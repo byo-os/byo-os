@@ -66,6 +66,8 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("info", "Information", "Ctrl+I"),
             ("peek", "Look inside", "Space"),
             ("hidden", "Hidden files", "Ctrl+H"),
+            LINE,
+            ("toolbar", "Customize toolbar…", ""),
         ],
     ),
     (
@@ -219,7 +221,7 @@ impl Explorer {
             val("height", SIZE.1),
             val("decorations", "overlay"),
             // As high as the bar of the browser
-            val("bar-height", "44"),
+            val("bar-height", "48"),
             val("min-width", "560"),
             val("min-height", "300"),
         ];
@@ -229,6 +231,8 @@ impl Explorer {
             flag("multiple"),
             flag("editable"),
             flag("autofocus"),
+            val("toolbar", APP),
+            val("window", format!("w{n}")),
         ];
         if !self.options.contains_key("view") {
             browser.push(val("view", "grid"));

@@ -49,6 +49,7 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("left", "Turn to the left", "Ctrl+Shift+R"),
             LINE,
             ("sidebar", "Sidebar", "Ctrl+B"),
+            ("toolbar", "Customize toolbar…", ""),
             ("full", "Full screen", "Ctrl+Shift+F"),
         ],
     ),
@@ -192,7 +193,7 @@ impl Viewer {
             val("width", SIZE.0),
             val("height", SIZE.1),
             val("decorations", "overlay"),
-            val("bar-height", "44"),
+            val("bar-height", "48"),
             val("min-width", "420"),
             val("min-height", "260"),
         ];
@@ -201,9 +202,15 @@ impl Viewer {
                 let class = "w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
                 let props = [val("class", class), val("events", "keydown")];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
-                    let class = "w-full h-safe-top-or-11 px-safe-top-or-2 shrink-0 flex-row \
-                                 items-center gap-2 border-b border-line-faint";
-                    page.view(&format!("bar{n}"), class, |_| ());
+                    let bar = [
+                        val("name", APP),
+                        val("window", format!("w{n}")),
+                        val(
+                            "class",
+                            "w-full h-safe-top-or-12 px-safe-top-or-3 border-b border-line-faint",
+                        ),
+                    ];
+                    page.put("toolbar", &format!("bar{n}"), &bar);
                     page.view(
                         &format!("rest{n}"),
                         "w-full flex-1 min-h-0 flex-row",
@@ -386,6 +393,10 @@ impl Viewer {
                     "fullscreen"
                 };
                 self.page(|page| page.message(message, &format!("w{n}"), &[]));
+            }
+            "toolbar" => {
+                let seat = [val("seat", seat)];
+                self.page(|page| page.message("customize", &format!("bar{n}"), &seat));
             }
             "copy" => {
                 let path = window.path().to_owned();
@@ -694,16 +705,16 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
     } else {
         window.at
     };
-    page.patch_with("view", &format!("bar{n}"), |page| {
-        let group = |separators: bool, can: bool| {
+    page.patch_with("toolbar", &format!("bar{n}"), |page| {
+        let group = |name: &str, label: &str, can: bool| {
             let mut props = unless(can);
-            props.extend(separators.then(|| flag("separators")));
+            props.extend([val("name", name), val("label", label), flag("separators")]);
             props
         };
         page.put_with(
             "button-group",
             &format!("steps{n}"),
-            &group(true, count > 1),
+            &group("steps", "Go", count > 1),
             |page| {
                 button(
                     page,
@@ -716,39 +727,47 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 button(page, "next", "sf:chevron.right fd:go-next", "Next", &next);
             },
         );
-        page.view(
-            &format!("names{n}"),
-            "flex-1 min-w-0 flex flex-col px-1",
-            |page| {
-                let class = "text-sm font-semibold text-fg truncate";
-                page.text(&format!("name{n}"), &name_of(window.path()), class);
-                let kind = if window.has_pages() { "Page " } else { "" };
-                let mut note = match count {
-                    0 | 1 => String::new(),
-                    _ => format!("{kind}{} of {count}", at + 1),
-                };
-                if let ([(width, height)], false) =
-                    (&window.document.pages[..], window.document.is_paper)
-                {
-                    let line = if note.is_empty() { "" } else { "  ·  " };
-                    note += &format!("{line}{width} × {height}");
-                }
-                page.text(&format!("note{n}"), &note, "text-xs text-fg-muted truncate");
-            },
-        );
+        let title = [
+            val("name", "title"),
+            val("label", "Title"),
+            val("min-width", "100"),
+            val("class", "flex-col items-start px-1"),
+            flag("flexible"),
+            flag("always"),
+        ];
+        page.put_with("toolbar-item", &format!("names{n}"), &title, |page| {
+            let class = "text-sm font-semibold text-fg truncate";
+            page.text(&format!("name{n}"), &name_of(window.path()), class);
+            let kind = if window.has_pages() { "Page " } else { "" };
+            let mut note = match count {
+                0 | 1 => String::new(),
+                _ => format!("{kind}{} of {count}", at + 1),
+            };
+            if let ([(width, height)], false) =
+                (&window.document.pages[..], window.document.is_paper)
+            {
+                let line = if note.is_empty() { "" } else { "  ·  " };
+                note += &format!("{line}{width} × {height}");
+            }
+            page.text(&format!("note{n}"), &note, "text-xs text-fg-muted truncate");
+        });
         let percent = match is_known {
             true => format!("{:.0} %", window.scale() * 100.0),
             false => String::new(),
         };
-        page.text(
-            &format!("zoom{n}"),
-            &percent,
-            "text-xs text-fg-muted w-12 text-right shrink-0",
-        );
+        let zoom = [
+            val("name", "percent"),
+            val("label", "Percent"),
+            val("priority", "-1"),
+        ];
+        page.put_with("toolbar-item", &format!("percent{n}"), &zoom, |page| {
+            let look = "text-xs text-fg-muted w-12 text-right shrink-0";
+            page.text(&format!("zoom{n}"), &percent, look);
+        });
         page.put_with(
             "button-group",
             &format!("sizes{n}"),
-            &group(true, is_known),
+            &group("sizes", "Zoom", is_known),
             |page| {
                 let can = unless(is_known);
                 button(
@@ -770,7 +789,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 );
             },
         );
-        let mut turn = vec![val("variant", "bubble")];
+        let mut turn = vec![val("name", "turn")];
         turn.extend(unless(is_known));
         button(
             page,
@@ -779,7 +798,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             "Turn to the right",
             &turn,
         );
-        let mut side = vec![val("variant", "bubble")];
+        let mut side = vec![val("name", "sidebar")];
         side.extend(unless(count > 1));
         button(
             page,
@@ -788,6 +807,35 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             "Sidebar",
             &side,
         );
+        // For those who want them
+        let more = [
+            (
+                "left",
+                "sf:rotate.left fd:object-rotate-left",
+                "Turn to the left",
+            ),
+            (
+                "actual",
+                "sf:1.magnifyingglass fd:zoom-original",
+                "Actual size",
+            ),
+            ("copy", "sf:doc.on.doc fd:edit-copy", "Copy"),
+            ("open", "sf:folder fd:document-open", "Open…"),
+            (
+                "full",
+                "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
+                "Full screen",
+            ),
+        ];
+        for (name, icon, label) in more {
+            button(
+                page,
+                name,
+                icon,
+                label,
+                &[val("name", name), flag("hidden")],
+            );
+        }
     });
 }
 
