@@ -18,6 +18,7 @@ members = [
     "services/controls",
     "services/dbus",
     "services/files",
+    "services/hardware",
     "services/icons",
     "services/menus",
     "services/popups",

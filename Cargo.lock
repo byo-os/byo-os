@@ -2276,6 +2276,20 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-hardware"
+version = "0.1.0"
+dependencies = [
+ "byo",
+ "byo-kit",
+ "futures-util",
+ "serde_json",
+ "tokio",
+ "tracing",
+ "tracing-subscriber",
+ "zbus",
+]
+
+[[package]]
 name = "byo-icons"
 version = "0.1.0"
 dependencies = [

@@ -55,8 +55,8 @@ claimed their type.
 
 - Names can be lists, as in `view,text!keydown,keyup`, without spaces.
 - `*` is any part of a name: `app-*`, `*.*` for all types with a dot, `*!click`.
-- `@typing` is a list from `[sets]`. There are `devices`, `typing`, `pointing`, `shown` and
-  `focus`, and one can add others.
+- `@typing` is a list from `[sets]`. There are `devices`, `typing`, `pointing`, `shown`,
+  `hardware` and `focus`, and one can add others.
 - `to` is whose object it is, by the name of the process. Without it, it is anyone's.
 
 ## Profiles
@@ -70,6 +70,7 @@ claimed their type.
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
+| `hardware`   | Changes the volume, brightness and so on, and knows and joins networks           |
 | `console`    | Shows [consoles](SESSION.md#consoles) of apps, and types there                  |
 | `compositor` | May do everything                                                                |
 

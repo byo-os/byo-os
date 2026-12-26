@@ -89,11 +89,17 @@ name = "apps"
 command = "cargo run -p byo-apps"
 profile = "launcher"
 
+# Sound, networks, Bluetooth, the battery and how bright the screen is
+[[process]]
+name = "hardware"
+command = "byo-hardware"
+
 # Shows them, and the time
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
 rules = ["allow start *", "allow end *"]
+profile = "hardware"
 
 # The wallpaper, and the files in the folder Desktop
 [[process]]
@@ -120,3 +126,8 @@ command = "cargo run -p byo-launcher"
 [[match]]
 process = "app-byo-terminal*"
 profile = "console"
+
+# Settings has pages for that.
+[[match]]
+process = "app-byo-preferences*"
+profile = "hardware"

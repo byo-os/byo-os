@@ -16,7 +16,7 @@ esac
 assets/fonts/fetch.sh
 assets/nudge/fetch.sh || echo "Without Nudge, emoji and icons are those of others"
 
-for name in orchestrator attach compositor controls text clipboard windows files icons preview wayland dbus apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal open; do
+for name in orchestrator attach compositor controls text clipboard windows files icons hardware preview wayland dbus apps popups menus settings toolkits panel desktop commands launcher explorer preferences terminal open; do
   install -Dm755 "${CARGO_TARGET_DIR:-target}/$profile/byo-$name" "$root/usr/bin/byo-$name"
 done
 install -Dm755 system/boot/byo-session "$root/usr/bin/byo-session"

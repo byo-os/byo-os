@@ -749,6 +749,12 @@ edit. A `setting` object is told about one with `!change`, and `.set` changes it
 `key-bindings` (whether ⌘ is used as on a Mac) are made from them. See
 [`services/settings/SETTINGS.md`](services/settings/SETTINGS.md).
 
+### Sound, networks and power
+
+`byo-hardware` has objects for loudspeakers, networks, Bluetooth, the battery and brightness, from PipeWire,
+NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` and `?connect`. See
+[`services/hardware/HARDWARE.md`](services/hardware/HARDWARE.md).
+
 ### Who may do what
 
 The orchestrator has rules for what each program may do to others, such as `deny event

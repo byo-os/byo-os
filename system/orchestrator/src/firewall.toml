@@ -8,6 +8,8 @@ typing = "keydown,keyup,textinput,composition"
 pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,drag*,drop"
 # What ends up on the screen, or in a field
 shown = "view,text,layer,window,tty,buffer,text-field,G"
+# What the computer has. Networks say where someone is.
+hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
 
@@ -20,12 +22,14 @@ rules = [
   "allow handle  *.*?*",
   "allow observe *",
   "deny  observe @shown,ime",
+  "deny  observe network,bluetooth-device",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
   "allow ask     *?*",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
+  "deny  ask     @hardware?*",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
@@ -56,6 +60,13 @@ rules = [
   "allow end     *",
   "allow set     *",
   "allow event   app!*",
+]
+
+# Changes the volume, networks and so on
+[profile.hardware]
+rules = [
+  "allow observe @hardware",
+  "allow ask     @hardware?*",
 ]
 
 # Shows consoles of apps
