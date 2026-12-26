@@ -1815,7 +1815,7 @@ impl Router {
         let dequalified_target = dequalify(&dest_client, &qualified_id);
         let props = self.retarget(target_pid, props);
 
-        tracing::info!(
+        tracing::debug!(
             "handle_event: routing {event_type}({seq}) {qid} → pid={} as {event_type}({remapped_seq}) {dequalified_target}",
             target_pid.0
         );
@@ -1876,7 +1876,7 @@ impl Router {
             return;
         };
 
-        tracing::info!(
+        tracing::debug!(
             "handle_ack: routing {}({seq}) from pid={} → pid={} as {}({})",
             event_type,
             from.0,

@@ -314,7 +314,7 @@ fn handle_transmit(
     }
     let handle = images.add(bevy_image);
 
-    info!("stored image id={id} ({img_width}x{img_height})");
+    debug!("stored image id={id} ({img_width}x{img_height})");
     store.insert(
         id,
         KittyGfxImage {

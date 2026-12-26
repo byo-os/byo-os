@@ -88,7 +88,7 @@ fn process_batch(world: &mut World, commands: &[byo::Command]) {
                 let Some((entity, added)) = upsert(world, kind, id, props, parent) else {
                     continue;
                 };
-                info!("upsert {kind} {id:?} -> {entity:?}");
+                debug!("upsert {kind} {id:?} -> {entity:?}");
                 unsorted.extend(world.get::<ByoNode>(entity).and_then(|n| n.parent));
                 if let Some(block) = blocks.last_mut() {
                     block.mentioned.push((entity, added));

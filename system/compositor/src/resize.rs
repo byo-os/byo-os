@@ -129,7 +129,7 @@ pub fn emit_resize_events(
     // --- Emit all resize events ---
     if !events.is_empty() {
         for (byo_id, [w, h, cw, ch, _]) in &events {
-            info!("resize event: {byo_id} {w:.1}x{h:.1} content={cw:.1}x{ch:.1}");
+            debug!("resize event: {byo_id} {w:.1}x{h:.1} content={cw:.1}x{ch:.1}");
         }
         for (byo_id, [w, h, cw, ch, scale]) in events {
             let seq = seq_counter.next();

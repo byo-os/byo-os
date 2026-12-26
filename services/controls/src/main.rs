@@ -23,7 +23,7 @@ use byo::emitter::Emitter;
 use byo::parser::parse;
 use byo::protocol::{Command, EventKind, MessageKind, Prop, RequestKind};
 use byo::scanner::{Handler, Scanner};
-use tracing::info;
+use tracing::{debug, info};
 
 use crate::bars::Bars;
 use crate::expand::{
@@ -257,7 +257,7 @@ impl StdinHandler {
             })
         })?;
 
-        info!("expanded {control_kind:?} {source_qid}");
+        debug!("expanded {control_kind:?} {source_qid}");
         self.bars
             .arrange_around(&mut self.stdout, &mut self.daemon, &source_qid)
     }
@@ -269,7 +269,7 @@ impl StdinHandler {
         id: &str,
         props: &[Prop],
     ) -> io::Result<()> {
-        info!("received event {}({seq}) target={id}", kind.as_str());
+        debug!("received event {}({seq}) target={id}", kind.as_str());
 
         // Buttons in the expansion of a control of ours tell us that they are pressed.
         if let Some(owner) = self.forms.owner_of(id) {
@@ -341,7 +341,7 @@ impl StdinHandler {
         let source_qid = match self.daemon.resolve(id) {
             Some(qid) => qid.to_owned(),
             None => {
-                info!("  unknown ID {id}, ACK-only");
+                debug!("  unknown ID {id}, ACK-only");
                 // Unknown ID — ACK and move on
                 let ack_kind = kind.as_str();
                 let mut em = Emitter::new(&mut self.stdout);
@@ -622,7 +622,7 @@ impl StdinHandler {
                         thumb_pixels
                     };
 
-                    info!(
+                    debug!(
                         "thumb_down: scrollbar={source_qid} content={:.0} viewport={:.0} \
                          thumb_px={thumb_pixels:.0} thumb_pct={thumb_pct:.3} track={:.0} \
                          scroll_pos={:.1} drag_start={:.1}",
@@ -910,7 +910,7 @@ impl StdinHandler {
 
         let parent = self.scroll_to(source_qid, new_scroll);
         let state = self.daemon.get(source_qid).unwrap();
-        info!(
+        debug!(
             "thumb_drag: scrollbar={source_qid} content={content_size:.0} viewport={viewport_size:.0} \
              track={track_size:.0} drag_start={drag_start_pos:.1} current={current_pos:.1} \
              start_scroll={drag_start_scroll:.1} new_scroll={new_scroll:.1}",
@@ -985,7 +985,7 @@ impl StdinHandler {
             true
         };
 
-        info!(
+        debug!(
             "on_scroll: scroll_y={scroll_y:.1} scroll_x={scroll_x:.1} content={content_width:.0}x{content_height:.0} viewport={viewport_width:.0}x{viewport_height:.0} at_bounds={at_bounds}"
         );
 
@@ -1100,7 +1100,7 @@ impl StdinHandler {
             KindState::ScrollView { scroll_x, scroll_y } => (*scroll_y, *scroll_x),
             _ => (0.0, 0.0),
         };
-        info!(
+        debug!(
             "on_resize: viewport={viewport_width:.0}x{viewport_height:.0} content={content_width:.0}x{content_height:.0} scroll_y={sv_scroll_y:.1} scroll_x={sv_scroll_x:.1}"
         );
 
@@ -1181,7 +1181,7 @@ impl StdinHandler {
         let scrollbar_prefix = match id.strip_suffix("-fade") {
             Some(s) => s,
             None => {
-                info!("  fire: unknown timer {id}, ACK-only");
+                debug!("  fire: unknown timer {id}, ACK-only");
                 let mut em = Emitter::new(&mut self.stdout);
                 return em.frame(|em| byo_write!(em, !ack fire {seq} handled=true));
             }
@@ -1201,7 +1201,7 @@ impl StdinHandler {
         let source_qid = match source_qid {
             Some(qid) => qid,
             None => {
-                info!("  fire: no scrollbar for timer {id}");
+                debug!("  fire: no scrollbar for timer {id}");
                 let mut em = Emitter::new(&mut self.stdout);
                 return em.frame(|em| byo_write!(em, !ack fire {seq} handled=true));
             }
@@ -1411,7 +1411,7 @@ impl StdinHandler {
             return;
         }
         if self.daemon.get(id).is_some() {
-            info!("destroy control {id}");
+            debug!("destroy control {id}");
             self.daemon.remove(id);
         }
     }
