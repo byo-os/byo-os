@@ -5,7 +5,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, flag_if};
 use byo_kit::props::{get, has};
 
-use crate::{card, line, row};
+use crate::parts::{card, line, row, select, switch};
 
 /// Keys, what they are by default, and what they mean for whom
 const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
@@ -153,14 +153,7 @@ impl Typing {
                 .filter(|(id, _)| !self.sources.iter().any(|s| s == id));
             let others: Vec<_> = others.map(|(id, name)| format!("{id}={name}")).collect();
             row("source-add-r", "Add a language", "", page, |page| {
-                let props = [
-                    val("options", others.join("\n")),
-                    val("value", ""),
-                    val("placeholder", "Choose…"),
-                    val("class", "w-[180px]"),
-                    val("events", "change"),
-                ];
-                page.put("select", "source-add", &props);
+                select("source-add", &others.join("\n"), "", page);
             });
             let missing = self.method("missing");
             if !missing.is_empty() {
@@ -192,8 +185,7 @@ impl Typing {
         card("input-options", "Japanese and Chinese", page, |page| {
             for ((key, _, _, label, note), is_on) in options {
                 row(&format!("typing-{key}-r"), label, note, page, |page| {
-                    let props = [val("checked", is_on.to_string()), val("events", "change")];
-                    page.put("switch", &format!("typing-{key}"), &props);
+                    switch(&format!("typing-{key}"), is_on, page);
                 });
                 line(&format!("typing-{key}-line"), page);
             }

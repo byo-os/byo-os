@@ -1,0 +1,304 @@
+//! “Default apps”: which app opens what. `byo-apps` knows that, and writes it into `mimeapps.list`,
+//! which other programs read, too.
+
+use std::collections::{BTreeMap, HashMap};
+
+use byo::{Command, Prop};
+use byo_kit::out::{SharedOut, val};
+use byo_kit::page::Page;
+use byo_kit::props::get;
+
+use crate::parts::{Rows, card, select, thing};
+
+struct Kind {
+    name: &'static str,
+    label: &'static str,
+    /// What stands for all of it
+    main: &'static str,
+    /// What an app gets as well, if it says that it can open it. With a slash at the end, it is all of these.
+    more: &'static [&'static str],
+}
+
+const fn kind(
+    name: &'static str,
+    label: &'static str,
+    main: &'static str,
+    more: &'static [&'static str],
+) -> Kind {
+    Kind {
+        name,
+        label,
+        main,
+        more,
+    }
+}
+
+const COUNT: usize = 10;
+
+static KINDS: [Kind; COUNT] = [
+    kind(
+        "web",
+        "Websites",
+        "x-scheme-handler/https",
+        &[
+            "x-scheme-handler/http",
+            "text/html",
+            "application/xhtml+xml",
+        ],
+    ),
+    kind("mail", "Mail", "x-scheme-handler/mailto", &[]),
+    kind(
+        "calendar",
+        "Calendars",
+        "text/calendar",
+        &["x-scheme-handler/webcal"],
+    ),
+    kind("pictures", "Pictures", "image/png", &["image/"]),
+    kind("music", "Music", "audio/mpeg", &["audio/"]),
+    kind("videos", "Videos", "video/mp4", &["video/"]),
+    kind("documents", "PDF documents", "application/pdf", &[]),
+    kind(
+        "text",
+        "Text",
+        "text/plain",
+        &[
+            "text/markdown",
+            "text/x-log",
+            "text/css",
+            "text/csv",
+            "application/json",
+            "application/xml",
+            "application/toml",
+            "application/yaml",
+        ],
+    ),
+    kind("folders", "Folders", "inode/directory", &[]),
+    kind(
+        "archives",
+        "Archives",
+        "application/zip",
+        &[
+            "application/x-7z-compressed",
+            "application/vnd.rar",
+            "application/x-rar",
+            "application/x-tar",
+            "application/x-compressed-tar",
+            "application/x-bzip-compressed-tar",
+            "application/x-bzip2-compressed-tar",
+            "application/x-xz-compressed-tar",
+            "application/x-zstd-compressed-tar",
+            "application/gzip",
+            "application/x-bzip2",
+            "application/x-xz",
+            "application/zstd",
+        ],
+    ),
+];
+
+/// The types to change for an app that says it opens `types`
+fn types_for<'a>(kind: &'a Kind, types: &'a str) -> Vec<&'a str> {
+    let is_more = |t: &str| {
+        let mut more = kind.more.iter();
+        more.any(|m| *m == t || (m.ends_with('/') && t.starts_with(m)))
+    };
+    let more = types.split_whitespace();
+    let more = more.filter(|t| *t != kind.main && is_more(t));
+    std::iter::once(kind.main).chain(more).collect()
+}
+
+#[derive(Default)]
+pub struct Defaults {
+    /// Names of apps, and what they can open, by the IDs of their objects
+    apps: BTreeMap<String, (String, String)>,
+    opener: Option<String>,
+    /// Who can open what, the best first, in the order of [`KINDS`]
+    found: [Vec<String>; COUNT],
+    /// What didn't work
+    failed: [bool; COUNT],
+    /// Requests that aren't answered yet: their numbers, and which kind they are about
+    asked: HashMap<u64, usize>,
+    changing: HashMap<u64, usize>,
+    next: u64,
+    /// It has to ask again.
+    is_old: bool,
+}
+
+pub const OBSERVED: [&str; 2] = ["application", "opener"];
+
+impl Defaults {
+    /// An app or the opener has changed.
+    pub fn update(&mut self, command: Command) {
+        match command {
+            Command::Upsert { kind, id, .. } if kind == "opener" => {
+                self.opener = Some(id.to_string());
+            }
+            Command::Destroy { kind, .. } if kind == "opener" => {
+                self.opener = None;
+                self.found = Default::default();
+                // Nobody answers these any more.
+                self.asked.clear();
+                self.changing.clear();
+            }
+            Command::Upsert { id, props, .. } => {
+                let get = |name| get(&props, name).unwrap_or_default().to_owned();
+                self.apps
+                    .insert(id.to_string(), (get("name"), get("types")));
+            }
+            Command::Patch { id, props, .. } => {
+                // Most of the time, it only says whether it runs.
+                let (name, types) = (get(&props, "name"), get(&props, "types"));
+                let Some(app) = self.apps.get_mut(&*id) else {
+                    return;
+                };
+                if name.is_none() && types.is_none() {
+                    return;
+                }
+                app.0 = name.map_or_else(|| app.0.clone(), str::to_owned);
+                app.1 = types.map_or_else(|| app.1.clone(), str::to_owned);
+            }
+            Command::Destroy { id, .. } => drop(self.apps.remove(&*id)),
+            _ => return,
+        }
+        self.is_old = true;
+    }
+
+    /// Someone looks at it now. Others can have changed it, too.
+    pub fn enter(&mut self) {
+        self.is_old = true;
+        self.failed = Default::default();
+    }
+
+    /// Ask what there is, if that isn't known any more.
+    pub fn refresh(&mut self, out: &SharedOut) {
+        let Some(opener) = &self.opener else {
+            return;
+        };
+        if !self.is_old || !self.asked.is_empty() || !self.changing.is_empty() {
+            return;
+        }
+        self.is_old = false;
+        let first = self.next;
+        self.next += COUNT as u64;
+        self.asked = (first..).zip(0..COUNT).collect();
+        out.batch(|em| {
+            let mut all = (first..).zip(&KINDS);
+            all.try_for_each(|(seq, k)| em.request("apps", seq, opener, &[val("type", k.main)]))
+        });
+    }
+
+    /// `.apps` and `.set-default`
+    pub fn answer(&mut self, kind: &str, seq: u64, props: &[Prop]) {
+        let has_failed = get(props, "error").is_some();
+        match kind {
+            "apps" => {
+                if let Some(i) = self.asked.remove(&seq).filter(|_| !has_failed) {
+                    let all = get(props, "apps").unwrap_or_default().split_whitespace();
+                    self.found[i] = all.map(str::to_owned).collect();
+                }
+            }
+            _ => {
+                if let Some(i) = self.changing.remove(&seq) {
+                    self.failed[i] |= has_failed;
+                    self.is_old = true;
+                }
+            }
+        }
+    }
+
+    /// Returns whether it was about this.
+    pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
+        let name = id.strip_prefix("default-").filter(|_| kind == "change");
+        let Some(i) = name.and_then(|name| KINDS.iter().position(|k| k.name == name)) else {
+            return false;
+        };
+        let app = get(props, "value").unwrap_or_default();
+        let (Some(opener), Some((_, types))) = (&self.opener, self.apps.get(app)) else {
+            return true;
+        };
+        let types = types_for(&KINDS[i], types);
+        let first = self.next;
+        self.next += types.len() as u64;
+        self.changing.extend((first..self.next).map(|seq| (seq, i)));
+        self.failed[i] = false;
+        out.batch(|em| {
+            (first..).zip(&types).try_for_each(|(seq, t)| {
+                let props = [val("type", *t), val("app", app)];
+                em.request("set-default", seq, opener, &props)
+            })
+        });
+        // It is shown at once.
+        let found = &mut self.found[i];
+        if let Some(at) = found.iter().position(|a| a == app) {
+            found[..=at].rotate_right(1);
+        }
+        true
+    }
+
+    pub fn draw(&self, page: &mut Page) {
+        if self.opener.is_none() {
+            let text = "Nothing here knows which apps there are. Is byo-apps running?";
+            return page.text("nobody", text, "text-sm text-fg-muted");
+        }
+        let known = KINDS.iter().enumerate().filter_map(|(i, kind)| {
+            let apps = self.found[i].iter();
+            let apps = apps.filter_map(|id| Some((id.as_str(), &self.apps.get(id)?.0)));
+            let apps: Vec<_> = apps.collect();
+            (!apps.is_empty()).then_some((i, kind, apps))
+        });
+        let known: Vec<_> = known.collect();
+        if known.is_empty() {
+            return;
+        }
+        card("defaults", "Open with", page, |page| {
+            let mut rows = Rows::new("defaults");
+            for (i, kind, apps) in known {
+                rows.next(page);
+                let first = apps[0].0;
+                let id = format!("default-{}", kind.name);
+                let local = first.rsplit(':').next().unwrap_or(first);
+                let icon = format!("app:{local} sf:app.fill fd:application-x-executable");
+                let note = if self.failed[i] {
+                    "That didn't work"
+                } else {
+                    ""
+                };
+                thing(&format!("{id}-r"), &icon, kind.label, note, page, |page| {
+                    let options = apps
+                        .iter()
+                        .map(|(id, name)| format!("{id}={}", one_line(name)));
+                    let options: Vec<_> = options.collect();
+                    select(&id, &options.join("\n"), first, page);
+                });
+            }
+        });
+    }
+}
+
+/// Names come from files of others, and lines are between options.
+fn one_line(name: &str) -> String {
+    name.replace(char::is_control, " ")
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn types_that_change() {
+        let of = |name| KINDS.iter().find(|k| k.name == name).unwrap();
+        let types = "image/png image/x-xcf application/pdf";
+        assert_eq!(
+            types_for(of("pictures"), types),
+            ["image/png", "image/x-xcf"]
+        );
+        assert_eq!(types_for(of("documents"), types), ["application/pdf"]);
+        let types = "text/html text/plain x-scheme-handler/http";
+        assert_eq!(types_for(of("text"), types), ["text/plain"]);
+        let web = [
+            "x-scheme-handler/https",
+            "text/html",
+            "x-scheme-handler/http",
+        ];
+        assert_eq!(types_for(of("web"), types), web);
+    }
+}

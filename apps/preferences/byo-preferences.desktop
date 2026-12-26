@@ -2,10 +2,11 @@
 Type=Application
 Name=Settings
 GenericName=System settings
-Comment=Change how everything looks, and which keys do what
-Keywords=preferences;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;
+Comment=Change how everything looks and works
+Keywords=preferences;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;
 Icon=preferences-system
-Exec=byo-preferences
+Exec=byo-preferences %u
+MimeType=x-scheme-handler/byo-settings;
 Categories=Settings;System;
 StartupWMClass=org.byo.Preferences
 X-BYO-Protocol=true

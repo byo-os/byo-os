@@ -1,0 +1,205 @@
+//! “Appearance”: what everything looks like. It is in the `appearance` object of `byo-settings`.
+
+use byo::Prop;
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::Page;
+use byo_kit::props::{get, has};
+
+use crate::parts::{Rows, card, checkbox, row, select, slider, swatch, wide_row};
+
+/// Close to those of others, so that apps that only know a few find the right one. The first isn't a color: things keep their own.
+const ACCENTS: [(&str, &str); 9] = [
+    ("multicolor", "Multicolor"),
+    ("#3b82f6", "Blue"),
+    ("#8b5cf6", "Purple"),
+    ("#ec4899", "Pink"),
+    ("#ef4444", "Red"),
+    ("#f97316", "Orange"),
+    ("#eab308", "Yellow"),
+    ("#22c55e", "Green"),
+    ("#71717a", "Gray"),
+];
+
+/// How large text can be
+const SCALES: (f64, f64, f64) = (0.8, 1.6, 0.1);
+
+/// Those that someone can choose: their folder, and what they are called
+pub fn icon_themes() -> Vec<(String, String)> {
+    let mut found = Vec::new();
+    for folder in byo_kit::types::data_folders() {
+        let entries = std::fs::read_dir(folder.join("icons"));
+        for entry in entries.into_iter().flatten().flatten() {
+            let Ok(index) = std::fs::read_to_string(entry.path().join("index.theme")) else {
+                continue;
+            };
+            let value = |name: &str| {
+                let mut lines = index.lines().filter_map(|l| l.split_once('='));
+                lines.find(|(n, _)| *n == name).map(|(_, v)| v.trim())
+            };
+            // Some only have cursors.
+            let has_icons = value("Directories").is_some_and(|d| !d.is_empty());
+            if value("Hidden") == Some("true") || !has_icons {
+                continue;
+            }
+            let id = entry.file_name().to_string_lossy().into_owned();
+            let name = value("Name").unwrap_or(&id).to_owned();
+            if id != "hicolor" && !found.iter().any(|(i, _)| *i == id) {
+                found.push((id, name));
+            }
+        }
+    }
+    found.sort_by_key(|(_, name)| name.to_lowercase());
+    found
+}
+
+/// A circle with a quarter in each of several colors
+fn multicolor(id: &str, page: &mut Page) {
+    // A corner can't be rounder than half of a view, so each is a whole circle that is cut.
+    const QUARTERS: [(&str, &str); 4] = [
+        ("left-0 top-0", "bg-pink-500"),
+        ("right-0 top-0", "bg-yellow-400"),
+        ("left-0 bottom-0", "bg-blue-500"),
+        ("right-0 bottom-0", "bg-green-500"),
+    ];
+    page.view(id, "relative w-full h-full pointer-events-none", |page| {
+        for (i, (place, color)) in QUARTERS.into_iter().enumerate() {
+            let class = format!("absolute w-2 h-2 overflow-clip pointer-events-none {place}");
+            page.view(&format!("{id}{i}"), &class, |page| {
+                let class =
+                    format!("absolute w-4 h-4 rounded-full pointer-events-none {place} {color}");
+                page.view(&format!("{id}{i}-c"), &class, |_| {});
+            });
+        }
+    });
+}
+
+/// A small window with the colors of a scheme
+fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
+    let (back, window, bar, text) = match scheme {
+        "dark" => ("bg-slate-800", "bg-zinc-900", "bg-zinc-700", "bg-zinc-500"),
+        _ => ("bg-sky-200", "bg-zinc-50", "bg-zinc-200", "bg-zinc-400"),
+    };
+    let ring = if is_chosen {
+        "border-accent"
+    } else {
+        "border-line"
+    };
+    let part = |name: &str| format!("{scheme}-{name}");
+    page.press(
+        &format!("scheme-{scheme}"),
+        "flex flex-col items-center gap-1",
+        |page| {
+            let class =
+                format!("w-[96px] h-[60px] rounded-lg border-2 {ring} {back} p-2 overflow-clip");
+            page.view(&part("back"), &class, |page| {
+                let class = format!("w-full h-full rounded {window} flex flex-col overflow-clip");
+                page.view(&part("window"), &class, |page| {
+                    page.view(&part("bar"), &format!("w-full h-2 {bar}"), |_| ());
+                    page.view(&part("a"), &format!("w-10 h-1 m-1 rounded {text}"), |_| ());
+                    page.view(&part("b"), "w-6 h-2 mx-1 rounded bg-accent", |_| ());
+                });
+            });
+            page.text(&part("label"), label, "text-xs text-fg-muted");
+        },
+    );
+}
+
+pub fn percent(share: f64) -> String {
+    format!("{:.0} %", share * 100.0)
+}
+
+pub fn draw(look: &[Prop], themes: &[(String, String)], page: &mut Page) {
+    let get = |name| get(look, name).unwrap_or_default();
+    card("looks", "Appearance", page, |page| {
+        let mut rows = Rows::new("looks");
+        rows.next(page);
+        wide_row("scheme", "Colors", "", page, |page| {
+            let is_light = get("color-scheme") == "light";
+            page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
+                preview("light", "Light", is_light, page);
+                preview("dark", "Dark", !is_light, page);
+            });
+        });
+        rows.next(page);
+        let accent = get("accent");
+        let name = ACCENTS.iter().find(|(a, _)| *a == accent);
+        let name = name.map_or(accent, |(_, name)| name);
+        wide_row("accent", "Accent color", name, page, |page| {
+            page.view("accents", "flex flex-row flex-wrap gap-2", |page| {
+                for (i, (color, name)) in ACCENTS.iter().enumerate() {
+                    let fill = if *color == "multicolor" { "" } else { color };
+                    let id = format!("accent-{i}");
+                    swatch(&id, name, fill, *color == accent, page, |page| {
+                        multicolor(&format!("{id}-c"), page);
+                    });
+                }
+            });
+        });
+        if !themes.is_empty() {
+            rows.next(page);
+            let options = themes.iter().map(|(id, name)| format!("{id}={name}"));
+            let options = options.collect::<Vec<_>>().join("\n");
+            let note = "Apps show them when they start again";
+            row("icons", "Icons", note, page, |page| {
+                select("icon-theme", &options, get("icon-theme"), page);
+            });
+        }
+    });
+    card("reading", "Reading", page, |page| {
+        let mut rows = Rows::new("reading");
+        rows.next(page);
+        let scale = get("text-scale").parse().unwrap_or(1.0);
+        row("scale", "Text size", &percent(scale), page, |page| {
+            slider("text-scale", SCALES, scale, page);
+        });
+        let boxes = [
+            ("contrast", "More contrast", get("contrast") == "high"),
+            ("reduced-motion", "Less motion", has(look, "reduced-motion")),
+        ];
+        for (id, label, is_on) in boxes {
+            rows.next(page);
+            row(&format!("{id}-r"), label, "", page, |page| {
+                checkbox(id, is_on, page);
+            });
+        }
+    });
+}
+
+/// What to change in the `appearance` object
+pub fn event(kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> Option<Prop> {
+    let value = get(props, "value").unwrap_or_default();
+    let is_checked = get(props, "checked") == Some("true");
+    match (kind, id) {
+        ("pointerdown", id) => {
+            if let Some(scheme) = id.strip_prefix("scheme-") {
+                return Some(val("color-scheme", scheme));
+            }
+            let i: usize = id.strip_prefix("accent-")?.parse().ok()?;
+            Some(val("accent", ACCENTS.get(i)?.0))
+        }
+        ("input", "text-scale") => {
+            // Everything moves if it changes, so that has to wait until it is let go.
+            let percent = percent(value.parse().unwrap_or(1.0));
+            out.batch(|em| {
+                em.patch("slider", "text-scale", &[val("value", value)])?;
+                em.patch("text", "scale-note", &[val("content", percent)])
+            });
+            None
+        }
+        ("change", "text-scale") => {
+            let value = value.parse::<f64>().unwrap_or(1.0);
+            let value = (value * 10.0).round() / 10.0;
+            Some(val("text-scale", value.to_string()))
+        }
+        ("change", "icon-theme") => Some(val("icon-theme", value)),
+        ("change", "contrast") => Some(match is_checked {
+            true => val("contrast", "high"),
+            false => Prop::remove("contrast"),
+        }),
+        ("change", "reduced-motion") => Some(match is_checked {
+            true => flag("reduced-motion"),
+            false => Prop::remove("reduced-motion"),
+        }),
+        _ => None,
+    }
+}

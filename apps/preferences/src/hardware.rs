@@ -9,7 +9,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::{card, line, row};
+use crate::parts::{button, card, icon, line, row, select, switch, thing};
 
 pub const KINDS: [&str; 8] = [
     "radio",
@@ -43,78 +43,8 @@ fn local(object: &Object) -> &str {
     object.id.rsplit(':').next().unwrap_or(&object.id)
 }
 
-fn icon(id: &str, names: &str, page: &mut Page) {
-    let props = [
-        val("name", names),
-        val("size", "24"),
-        val("class", "flex-none"),
-    ];
-    page.put("icon", id, &props);
-}
-
-fn button(id: &str, label: &str, variant: &str, page: &mut Page) {
-    let props = [
-        val("label", label),
-        val("size", "sm"),
-        val("variant", variant),
-    ];
-    page.put("button", id, &props);
-}
-
-/// A row with a picture
-fn thing(
-    id: &str,
-    names: &str,
-    label: &str,
-    note: &str,
-    page: &mut Page,
-    rest: impl FnOnce(&mut Page),
-) {
-    let class = "w-full flex flex-row items-center gap-3";
-    page.view(&format!("{id}-thing"), class, |page| {
-        icon(&format!("{id}-icon"), names, page);
-        page.view(
-            &format!("{id}-rest"),
-            "flex-1 min-w-0 flex flex-col",
-            |page| {
-                row(id, label, note, page, rest);
-            },
-        );
-    });
-}
-
-fn switch(id: &str, is_on: bool, page: &mut Page) {
-    let props = [val("checked", is_on.to_string()), val("events", "change")];
-    page.put("switch", id, &props);
-}
-
 fn slider(id: &str, level: f64, page: &mut Page) {
-    let props = [
-        val("min", "0"),
-        val("max", "1"),
-        val("step", "0.01"),
-        val("value", level.to_string()),
-        val("events", "input,change"),
-        flag("plain"),
-    ];
-    let class = "w-[200px] shrink-0 flex flex-col";
-    page.view(&format!("{id}-box"), class, |page| {
-        page.put("slider", id, &props);
-    });
-}
-
-fn select(id: &str, options: &[(String, String)], value: &str, page: &mut Page) {
-    let options: Vec<_> = options
-        .iter()
-        .map(|(id, name)| format!("{id}={name}"))
-        .collect();
-    let props = [
-        val("options", options.join("\n")),
-        val("value", value),
-        val("class", "w-[200px]"),
-        val("events", "change"),
-    ];
-    page.put("select", id, &props);
+    crate::parts::slider(id, (0.0, 1.0, 0.01), level, page);
 }
 
 /// What an `error` of `?connect` means
@@ -423,10 +353,8 @@ impl Hardware {
             };
             card(direction, title, page, |page| {
                 row(&format!("{direction}-device"), "Device", "", page, |page| {
-                    let names = of
-                        .iter()
-                        .map(|d| (d.id.clone(), text(d, "name").to_owned()));
-                    let names: Vec<_> = names.collect();
+                    let names = of.iter().map(|d| format!("{}={}", d.id, text(d, "name")));
+                    let names = names.collect::<Vec<_>>().join("\n");
                     select(&format!("choose-{direction}"), &names, &chosen.id, page);
                 });
                 line(&format!("{direction}-line"), page);

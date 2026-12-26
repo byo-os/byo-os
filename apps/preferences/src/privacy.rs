@@ -1,0 +1,378 @@
+//! What people have decided about apps, which the orchestrator keeps. See `PERMISSIONS.md` there.
+//!
+//! Everything that is a switch here is enforced. What a sandbox can't hold on this computer isn't one.
+
+use std::time::{SystemTime, UNIX_EPOCH};
+
+use byo::tree::ObjectTree;
+use byo::{Command, Prop};
+use byo_kit::objects::{Object, is, text};
+use byo_kit::out::{SharedOut, flag, val};
+use byo_kit::page::{Page, cut};
+use byo_kit::props::get;
+
+use crate::parts::{button, card, line, row, switch};
+
+pub const NAME: &str = "privacy";
+
+pub const OBSERVED: [&str; 3] = ["permission", "permission-choice", "app-sandbox"];
+
+const SESSION: &str = "orchestrator:session";
+
+/// A change that only counts once an app has ended
+struct Change {
+    /// The ID of its switch
+    id: String,
+    is_allowed: bool,
+    /// The number of the `?decide`
+    seq: u64,
+    /// The orchestrator says that the app still runs.
+    is_running: bool,
+}
+
+#[derive(Default)]
+pub struct Privacy {
+    tree: ObjectTree,
+    is_by_app: bool,
+    change: Option<Change>,
+    next: u64,
+}
+
+fn local(object: &Object) -> &str {
+    object.id.rsplit(':').next().unwrap_or(&object.id)
+}
+
+/// When something was used, from a number of seconds since 1970
+fn ago(at: i64, now: i64) -> String {
+    let some = |n: i64, one: &str, several: &str| match n {
+        1 => format!("Used {one} ago"),
+        n => format!("Used {n} {several} ago"),
+    };
+    match (now - at).max(0) / 60 {
+        0 => "Used just now".to_owned(),
+        n @ ..60 => some(n, "a minute", "minutes"),
+        n @ ..1440 => some(n / 60, "an hour", "hours"),
+        n => some(n / 1440, "a day", "days"),
+    }
+}
+
+fn now() -> i64 {
+    let since = SystemTime::now().duration_since(UNIX_EPOCH);
+    since.map_or(0, |s| s.as_secs() as i64)
+}
+
+/// What a sandbox doesn't hold, in words
+fn describe_lacks(lacks: &str) -> String {
+    let words = lacks.split(' ').filter_map(|l| match l {
+        "files" => Some("files"),
+        "network" => Some("networks"),
+        "programs" => Some("other programs"),
+        _ => None,
+    });
+    words.collect::<Vec<_>>().join(", ")
+}
+
+impl Privacy {
+    /// One of [`OBSERVED`] has changed, or an `application`.
+    pub fn update(&mut self, command: Command) {
+        self.tree.apply(&[command], str::to_owned, |_, _| ());
+    }
+
+    /// Whether anyone keeps it
+    pub fn is_there(&self) -> bool {
+        !self.tree.objects_of_type(OBSERVED[0]).is_empty()
+    }
+
+    fn permissions(&self) -> Vec<&Object> {
+        let mut all = self.tree.objects_of_type(OBSERVED[0]);
+        all.sort_by_key(|p| text(p, "label").to_lowercase());
+        all
+    }
+
+    /// What was decided, or was only used, without what has no effect
+    fn choices(&self) -> Vec<&Object> {
+        let mut all = self.tree.objects_of_type(OBSERVED[1]);
+        all.retain(|c| self.is_enforced(c));
+        all.sort_by_cached_key(|c| (self.name(text(c, "app")).to_lowercase(), c.id.clone()));
+        all
+    }
+
+    fn permission(&self, name: &str) -> Option<&Object> {
+        let mut all = self.tree.objects_of_type(OBSERVED[0]).into_iter();
+        all.find(|p| local(p).strip_prefix("permission-") == Some(name))
+    }
+
+    fn sandbox(&self, app: &str) -> Option<&Object> {
+        let mut all = self.tree.objects_of_type(OBSERVED[2]).into_iter();
+        all.find(|s| text(s, "app") == app)
+    }
+
+    /// Whether it makes a difference. What is about a sandbox doesn't if there is none, or if it doesn't
+    /// hold that here.
+    fn is_enforced(&self, choice: &Object) -> bool {
+        let name = text(choice, "permission");
+        let Some(permission) = self.permission(name) else {
+            return false;
+        };
+        if !is(permission, "sandbox") {
+            return true;
+        }
+        self.sandbox(text(choice, "app")).is_some_and(|s| {
+            text(s, "wanted") != "false"
+                && matches!(text(s, "state"), "on" | "partly")
+                && !text(s, "lacks").split(' ').any(|l| l == name)
+        })
+    }
+
+    /// What an app is called, or its file if it isn't installed
+    fn name(&self, app: &str) -> String {
+        let short = app.strip_prefix("app-").unwrap_or(app);
+        let id = format!("apps:{short}");
+        let named = self.tree.get(&id).map(|a| text(a, "name"));
+        cut(named.filter(|n| !n.is_empty()).unwrap_or(short), 60)
+    }
+
+    pub fn draw(&self, page: &mut Page) {
+        let props = [
+            val("options", "permission=By permission\napp=By app"),
+            val("value", if self.is_by_app { "app" } else { "permission" }),
+            val("size", "sm"),
+            val("events", "change"),
+            val("class", "self-center mb-2"),
+        ];
+        page.put("segmented", "privacy-by", &props);
+        let choices = self.choices();
+        match self.is_by_app {
+            true => self.draw_apps(&choices, page),
+            false => self.draw_permissions(&choices, page),
+        }
+    }
+
+    fn draw_permissions(&self, choices: &[&Object], page: &mut Page) {
+        for permission in self.permissions() {
+            let id = local(permission);
+            let name = id.strip_prefix("permission-").unwrap_or(id);
+            let its = choices.iter().filter(|c| text(c, "permission") == name);
+            let its: Vec<_> = its.collect();
+            // There is nothing to say about sandboxes if no app has one.
+            if its.is_empty() && is(permission, "sandbox") {
+                continue;
+            }
+            card(id, text(permission, "label"), page, |page| {
+                let note = text(permission, "note");
+                page.text(&format!("{id}-note"), note, "text-xs text-fg-muted py-2");
+                if its.is_empty() {
+                    let none = "No app has asked for this.";
+                    page.text(&format!("{id}-none"), none, "text-sm text-fg-muted pb-2");
+                }
+                for choice in its {
+                    let app = self.name(text(choice, "app"));
+                    line(&format!("{}-line", local(choice)), page);
+                    self.draw_choice(choice, &app, page);
+                }
+            });
+        }
+        self.draw_sandboxes(page);
+    }
+
+    fn draw_apps(&self, choices: &[&Object], page: &mut Page) {
+        let of = |object: &&Object| text(object, "app").to_owned();
+        let sandboxes = self.tree.objects_of_type(OBSERVED[2]);
+        let mut apps: Vec<_> = choices.iter().chain(&sandboxes).map(of).collect();
+        apps.sort_by_cached_key(|app| (self.name(app).to_lowercase(), app.clone()));
+        apps.dedup();
+        if apps.is_empty() {
+            let none = "No app has asked for anything yet.";
+            return page.text("privacy-none", none, "text-sm text-fg-muted");
+        }
+        for app in &apps {
+            let its = choices.iter().filter(|c| text(c, "app") == app.as_str());
+            let its: Vec<_> = its.collect();
+            let program = its.first().copied().copied().or(self.sandbox(app));
+            let program = program.map(|o| text(o, "program")).unwrap_or_default();
+            card(&format!("of-{app}"), &self.name(app), page, |page| {
+                let class = "text-xs text-fg-faint break-words py-2";
+                page.text(&format!("of-{app}-p"), &cut(program, 200), class);
+                for choice in its {
+                    let permission = self.permission(text(choice, "permission"));
+                    let label = permission.map(|p| text(p, "label")).unwrap_or_default();
+                    line(&format!("{}-line", local(choice)), page);
+                    self.draw_choice(choice, label, page);
+                }
+                if let Some(sandbox) = self.sandbox(app) {
+                    line(&format!("{}-line", local(sandbox)), page);
+                    self.draw_sandbox(sandbox, "Sandbox", page);
+                }
+            });
+        }
+    }
+
+    fn draw_sandboxes(&self, page: &mut Page) {
+        let mut all = self.tree.objects_of_type(OBSERVED[2]);
+        if all.is_empty() {
+            return;
+        }
+        all.sort_by_cached_key(|s| self.name(text(s, "app")).to_lowercase());
+        card("sandboxes", "Sandboxes", page, |page| {
+            let note = "Apps in a sandbox only get to their own files, and to nothing else that isn't \
+                        allowed above.";
+            page.text("sandboxes-note", note, "text-xs text-fg-muted py-2");
+            for sandbox in all {
+                line(&format!("{}-line", local(sandbox)), page);
+                self.draw_sandbox(sandbox, &self.name(text(sandbox, "app")), page);
+            }
+        });
+    }
+
+    fn draw_choice(&self, choice: &Object, label: &str, page: &mut Page) {
+        let id = local(choice);
+        let permission = self.permission(text(choice, "permission"));
+        let is_once = permission.is_some_and(|p| is(p, "once"));
+        let allowed = text(choice, "allowed");
+        let is_on = allowed == "true" || (is_once && allowed == "ask");
+        let mut notes = Vec::new();
+        match allowed {
+            "ask" if is_once => notes.push("Asks each time that it starts".to_owned()),
+            "ask" => notes.push("Asks the next time".to_owned()),
+            _ => {}
+        }
+        if let Some(used) = text(choice, "used").parse::<i64>().ok().filter(|u| *u > 0) {
+            notes.push(ago(used, now()));
+        }
+        let may_ask = allowed == "false" && !is_once && !is(choice, "ours");
+        let is_outside = permission.is_some_and(|p| is(p, "sandbox"));
+        row(id, label, &notes.join(" · "), page, |page| {
+            if may_ask && !is_outside {
+                button(&format!("ask-{id}"), "Ask again", "ghost", page);
+            }
+            switch(id, is_on, page);
+        });
+        self.draw_change(id, page);
+    }
+
+    fn draw_sandbox(&self, sandbox: &Object, label: &str, page: &mut Page) {
+        let id = local(sandbox);
+        let is_wanted = text(sandbox, "wanted") != "false";
+        let lacks = describe_lacks(text(sandbox, "lacks"));
+        let note = match text(sandbox, "state") {
+            _ if !is_wanted => "It can reach everything that you can".to_owned(),
+            "on" => "It is in its sandbox".to_owned(),
+            "partly" => format!("This computer can't keep it away from everything: {lacks}"),
+            "none" => "This computer can't have sandboxes, so it can reach everything".to_owned(),
+            _ => "From when it starts the next time".to_owned(),
+        };
+        row(id, label, &note, page, |page| switch(id, is_wanted, page));
+        self.draw_change(id, page);
+    }
+
+    /// The question whether to end an app, below what someone has changed
+    fn draw_change(&self, id: &str, page: &mut Page) {
+        let change = self.change.as_ref();
+        if !change.is_some_and(|c| c.id == id && c.is_running) {
+            return;
+        }
+        let class = "w-full flex flex-row items-center gap-2 pb-2";
+        page.view("privacy-end", class, |page| {
+            let text = "It has to be ended for that.";
+            page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
+            button("privacy-cancel", "Cancel", "default", page);
+            button("privacy-quit", "End it", "danger", page);
+        });
+    }
+
+    /// The object with this local ID
+    fn object(&self, id: &str) -> Option<&Object> {
+        let mut kinds = OBSERVED[1..].iter();
+        kinds.find_map(|kind| {
+            let mut all = self.tree.objects_of_type(kind).into_iter();
+            all.find(|o| local(o) == id)
+        })
+    }
+
+    /// Returns whether it was about this page.
+    pub fn event(&mut self, kind: &str, id: &str, props: &[Prop], out: &SharedOut) -> bool {
+        match (kind, id) {
+            ("change", "privacy-by") => {
+                self.is_by_app = get(props, "value") == Some("app");
+                self.change = None;
+            }
+            ("press", "privacy-cancel") => self.change = None,
+            ("press", "privacy-quit") => {
+                if let Some(change) = self.change.take() {
+                    self.decide(&change.id, Some(change.is_allowed), true, out);
+                }
+            }
+            ("press", id) if let Some(id) = id.strip_prefix("ask-choice-") => {
+                self.decide(&format!("choice-{id}"), None, false, out);
+            }
+            ("change", id) if id.starts_with("choice-") || id.starts_with("sandbox-") => {
+                let is_allowed = get(props, "checked") == Some("true");
+                self.decide(id, Some(is_allowed), false, out);
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Tell the orchestrator, which changes the object if it does it.
+    fn decide(&mut self, id: &str, allowed: Option<bool>, ends: bool, out: &SharedOut) {
+        let Some(object) = self.object(id) else {
+            return;
+        };
+        let permission = match text(object, "permission") {
+            "" => "sandbox",
+            name => name,
+        };
+        let answer = match allowed {
+            Some(true) => "allow",
+            Some(false) => "deny",
+            None => "ask",
+        };
+        let mut props = vec![
+            val("app", text(object, "app")),
+            val("permission", permission),
+            val("answer", answer),
+        ];
+        props.extend(ends.then(|| flag("end")));
+        let seq = self.next;
+        self.next += 1;
+        out.batch(|em| em.request("decide", seq, SESSION, props.as_slice()));
+        self.change = allowed.map(|is_allowed| Change {
+            id: id.to_owned(),
+            is_allowed,
+            seq,
+            is_running: false,
+        });
+    }
+
+    /// The orchestrator has done it, or not.
+    pub fn answer(&mut self, seq: u64, props: &[Prop]) {
+        let Some(change) = self.change.as_mut().filter(|c| c.seq == seq) else {
+            return;
+        };
+        match get(props, "error") {
+            Some("running") => change.is_running = true,
+            _ => self.change = None,
+        }
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn times() {
+        for (seconds, expected) in [
+            (-5, "Used just now"),
+            (59, "Used just now"),
+            (60, "Used a minute ago"),
+            (59 * 60, "Used 59 minutes ago"),
+            (3600, "Used an hour ago"),
+            (47 * 3600, "Used a day ago"),
+            (72 * 3600, "Used 3 days ago"),
+        ] {
+            assert_eq!(ago(1_000_000, 1_000_000 + seconds), expected);
+        }
+    }
+}
