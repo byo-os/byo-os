@@ -16,10 +16,11 @@ use byo::protocol::{Command, EventKind, MessageKind, PragmaKind, Prop, RequestKi
 use byo::tree::{PropValue, map_to_props, props_to_map};
 
 use crate::batch::{MAX_EXPANSION_DEPTH, OutputQueue, PendingBatch, PendingExpand};
-use crate::firewall::Action;
+use crate::firewall::{Action, Says};
 use crate::id::QualifiedId;
 use crate::images::{self, Images, Upload};
 use crate::liveness::{Liveness, PING};
+use crate::permissions::{ASKER, Answered, Permissions, QUESTION};
 use crate::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use crate::saved::Saved;
 use crate::state::{Author, Changes, Kind, Object, ObjectTree, Props, apply_patch};
@@ -31,6 +32,24 @@ const EXPAND_TIMEOUT: Duration = Duration::from_secs(5);
 
 /// Most a client may have in unfinished multi-part image uploads.
 const MAX_UPLOAD: usize = 256 * 1024 * 1024;
+
+/// The request for a picture of what is on the screen where an object is.
+const SCREENSHOT: &str = "screenshot";
+
+/// Where something is, which others may know, to be next to it
+const MEASURE: &str = "measure";
+
+/// How long after someone has done something in an app it may do what is only for them
+const BY_HAND: Duration = Duration::from_secs(5);
+
+/// Objects with a higher `order` are in front of everything, so apps can't have those.
+const ON_TOP: i64 = 2_000_000_000;
+
+/// What the rules call that
+const ON_TOP_RULE: &str = "on-top";
+
+/// What the types of objects begin with that their owners may not have
+const NOT_ALLOWED: &str = "not-allowed.";
 
 /// Global image IDs start here. An expansion may refer both to the daemon's own
 /// images and to ones the app passed in its props, which are already global, so
@@ -73,6 +92,17 @@ struct PendingResponse {
     /// When the request was forwarded (for future liveness timeout).
     #[allow(dead_code)]
     forwarded_at: Instant,
+    /// What it takes to get the answer, if someone decides about that
+    permission: Option<String>,
+}
+
+/// Whether someone may do something
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Verdict {
+    Yes,
+    No,
+    /// Someone has to be asked first.
+    Ask,
 }
 
 /// What `G` observers get.
@@ -153,6 +183,9 @@ pub struct Router {
     /// The images that were uploaded.
     images: Images,
     saved: Saved,
+    pub permissions: Permissions,
+    /// When someone has done something in an app last
+    touched: HashMap<ProcessId, Instant>,
     pub liveness: Liveness,
     /// Buffered passthrough payloads awaiting a `tty` observer.
     /// Cleared once the first `tty` observer subscribes.
@@ -186,6 +219,8 @@ impl Default for Router {
             next_global_image_number: 1,
             uploads: HashMap::new(),
             saved: Saved::default(),
+            permissions: Permissions::default(),
+            touched: HashMap::new(),
             liveness: Liveness::default(),
             pending_graphics: Vec::new(),
             images: Images::default(),
@@ -250,6 +285,18 @@ impl Router {
             RouterMsg::Graphics { from, raw } => self.handle_graphics(from, raw),
             RouterMsg::Passthrough { from, raw } => self.handle_passthrough(from, raw),
             RouterMsg::Disconnected { process } => self.handle_disconnect(process),
+        }
+        self.tell_news();
+    }
+
+    /// Make the objects about permissions, which are the orchestrator's.
+    fn tell_news(&mut self) {
+        let Some(&from) = self.name_to_id.get("orchestrator") else {
+            return;
+        };
+        while !self.permissions.news.is_empty() {
+            let commands = std::mem::take(&mut self.permissions.news);
+            self.handle_byo(from, commands);
         }
     }
 
@@ -382,15 +429,21 @@ impl Router {
         }
 
         for cmd in &mut commands {
-            let (Command::Upsert { kind, .. }
-            | Command::Patch { kind, .. }
-            | Command::Destroy { kind, .. }) = cmd
-            else {
-                continue;
+            let (kind, may) = match cmd {
+                Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. } => {
+                    self.keep_below(from, props);
+                    let verdict = self.check(from, Action::Make, kind, "", "", None);
+                    (kind, verdict == Verdict::Yes)
+                }
+                Command::Destroy { kind, .. } => {
+                    let may = self.may(from, Action::Make, kind, "", "");
+                    (kind, may)
+                }
+                _ => continue,
             };
             // It stays there under another name, as it can have others in it.
-            if !self.may(from, Action::Make, kind, "", "") {
-                *kind = format!("not-allowed.{kind}").into();
+            if !may {
+                *kind = format!("{NOT_ALLOWED}{kind}").into();
             }
         }
         for cmd in &mut commands {
@@ -427,8 +480,14 @@ impl Router {
         };
         self.start_batch(batch, &client);
 
-        // Observers that changed their subscriptions get everything anew.
-        if resync && let Some(view) = self.views.get_mut(&from) {
+        if resync {
+            self.resync(from);
+        }
+    }
+
+    /// Observers that changed their subscriptions get everything anew.
+    fn resync(&mut self, from: ProcessId) {
+        if let Some(view) = self.views.get_mut(&from) {
             let commands = view.reset(&self.state);
             if view.types().is_empty() {
                 self.views.shift_remove(&from);
@@ -446,7 +505,7 @@ impl Router {
         match pragma {
             PragmaKind::Claim(types) => {
                 for name in types {
-                    if !self.may(from, Action::Claim, name, "", "") {
+                    if self.check(from, Action::Claim, name, "", "", None) != Verdict::Yes {
                         continue;
                     }
                     self.handle_claim(from, client, name);
@@ -459,7 +518,9 @@ impl Router {
             }
             PragmaKind::Observe(types) => {
                 for name in types {
-                    if !self.may(from, Action::Observe, name, "", "") {
+                    let again = Command::Pragma(PragmaKind::Observe(vec![name.clone()]));
+                    let verdict = self.check(from, Action::Observe, name, "", "", Some(again));
+                    if verdict != Verdict::Yes {
                         continue;
                     }
                     tracing::info!("{client} observes type '{name}'");
@@ -497,8 +558,17 @@ impl Router {
             }
             PragmaKind::Handle(targets) => {
                 for (type_name, request_kind) in targets {
+                    let target = (type_name.clone(), request_kind.clone());
+                    let again = Command::Pragma(PragmaKind::Handle(vec![target]));
                     if !self.renders(from, Some(type_name.as_ref()))
-                        && !self.may(from, Action::Handle, type_name, request_kind, "")
+                        && self.check(
+                            from,
+                            Action::Handle,
+                            type_name,
+                            request_kind,
+                            "",
+                            Some(again),
+                        ) != Verdict::Yes
                     {
                         continue;
                     }
@@ -512,7 +582,11 @@ impl Router {
             }
             PragmaKind::Tap(targets) => {
                 for (type_name, event_kind) in targets {
-                    if !self.may(from, Action::Tap, type_name, event_kind, "") {
+                    let target = (type_name.clone(), event_kind.clone());
+                    let again = Command::Pragma(PragmaKind::Tap(vec![target]));
+                    let verdict =
+                        self.check(from, Action::Tap, type_name, event_kind, "", Some(again));
+                    if verdict != Verdict::Yes {
                         continue;
                     }
                     self.register_tap(from, client, type_name, event_kind);
@@ -528,10 +602,339 @@ impl Router {
         false
     }
 
-    /// Whether the rules for a process allow something. If not, it says so in the log.
+    /// Whether a process may do something. If not, it says so in the log.
     fn may(&self, from: ProcessId, action: Action, what: &str, part: &str, of: &str) -> bool {
         let process = self.processes.get(&from);
-        process.is_some_and(|p| p.access.may(&p.name, action, what, part, of))
+        process.is_some_and(|p| {
+            self.verdict(p, action, what, part, of) == Verdict::Yes
+                || !p.access.refuse(&p.name, action, what, part, of)
+        })
+    }
+
+    /// What the rules say, and for apps, what people have said, and what one has to ask them
+    fn verdict(
+        &self,
+        process: &Process,
+        action: Action,
+        what: &str,
+        part: &str,
+        of: &str,
+    ) -> Verdict {
+        let says = process.access.says(action, what, part, of);
+        let by_rules = match says.allows() {
+            true => Verdict::Yes,
+            false => Verdict::No,
+        };
+        let Some(app) = &process.access.app else {
+            return by_rules;
+        };
+        // Whoever has written rules for an app knows what it shouldn't do.
+        if says == Says::Own(false) {
+            return by_rules;
+        }
+        let Some(kind) = self.permissions.covering(action, what, part, of) else {
+            return by_rules;
+        };
+        match self.permissions.choice(app, process.id, kind) {
+            Some(true) => return Verdict::Yes,
+            Some(false) => return Verdict::No,
+            None => {}
+        }
+        let was_touched = || {
+            let at = self.touched.get(&process.id);
+            at.is_some_and(|at| at.elapsed() < BY_HAND)
+        };
+        let is_asked = !app.is_ours && process.access.is_enforced() && self.has_asker();
+        if !is_asked || matches!(says, Says::Own(_)) {
+            by_rules
+        } else if kind.is_by_hand && was_touched() {
+            Verdict::Yes
+        } else {
+            Verdict::Ask
+        }
+    }
+
+    /// Whether anyone is there who can ask people
+    fn has_asker(&self) -> bool {
+        let asker = self.name_to_id.get(ASKER);
+        asker.is_some_and(|pid| self.observes(*pid, QUESTION))
+    }
+
+    /// The same as [`Self::may`], for something that happens now if it may. If someone has to be
+    /// asked first, that happens, and `held` is done once they have allowed it.
+    fn check(
+        &mut self,
+        from: ProcessId,
+        action: Action,
+        what: &str,
+        part: &str,
+        of: &str,
+        held: Option<Command>,
+    ) -> Verdict {
+        let Some(process) = self.processes.get(&from) else {
+            return Verdict::No;
+        };
+        let mut verdict = self.verdict(process, action, what, part, of);
+        if let Some(app) = process.access.app.clone()
+            && let Some(kind) = self.permissions.covering(action, what, part, of)
+        {
+            let name = kind.name.clone();
+            let says = process.access.says(action, what, part, of);
+            let is_given = says.allows() && (app.is_ours || says == Says::Own(true));
+            if verdict == Verdict::Yes {
+                self.permissions.used(&app, &name, is_given);
+            } else if verdict == Verdict::Ask && !self.permissions.ask(&app, from, &name, held) {
+                verdict = Verdict::No;
+            }
+        }
+        let process = &self.processes[&from];
+        if verdict == Verdict::No && !process.access.refuse(&process.name, action, what, part, of) {
+            return Verdict::Yes;
+        }
+        verdict
+    }
+
+    /// Nobody can put something in front of a question about what they may do.
+    fn keep_below(&self, from: ProcessId, props: &mut [Prop]) {
+        let number = |n: &str| n.trim().parse::<i64>().ok();
+        let is_above = |n: &str| number(n).is_some_and(|n| n >= ON_TOP);
+        let class_is_above = |class: &str| {
+            // It can only be for some widths, as in `md:order-1`, and `-order--1` is 1, too.
+            let class = class.rsplit(':').next().unwrap_or(class);
+            let order = class.trim_matches(['!', '-']).strip_prefix("order-");
+            let order = order.map(|o| o.trim_start_matches('[').trim_end_matches(']'));
+            let order = order.and_then(number);
+            order.is_some_and(|n| n.saturating_abs() >= ON_TOP)
+        };
+        for prop in props {
+            let Prop::Value { key, value } = prop else {
+                continue;
+            };
+            let new = match key.as_ref() {
+                "order" if is_above(value) => (ON_TOP - 1).to_string(),
+                "class" if value.split_whitespace().any(class_is_above) => {
+                    let classes = value.split_whitespace().filter(|c| !class_is_above(c));
+                    classes.collect::<Vec<_>>().join(" ")
+                }
+                _ => continue,
+            };
+            if !self.may(from, Action::Make, ON_TOP_RULE, "", "") {
+                *value = new.into();
+            }
+        }
+    }
+
+    /// Whether what is sent to an object has to come from a person: it is in something with
+    /// `only-people`, such as a question about what an app may do.
+    fn is_only_for_people(&self, from: ProcessId, id: &QualifiedId) -> bool {
+        let has_all = |p: &Process| p.access.has_all();
+        self.state.is_only_for_people(id) && !self.processes.get(&from).is_some_and(has_all)
+    }
+
+    // -- What people have decided ---------------------------------------------
+
+    /// Do what was held back, or don't, and let it count for what is there already.
+    pub fn decided(&mut self, answered: Answered) {
+        let Answered {
+            app,
+            permission,
+            waiting,
+        } = answered;
+        for process in self.processes_of(&app) {
+            self.review_views(process, &permission);
+            self.review_objects(process, &permission);
+        }
+        for (from, command) in waiting {
+            self.go_on(from, &permission, command);
+        }
+        self.tell_news();
+    }
+
+    fn processes_of(&self, app: &str) -> Vec<ProcessId> {
+        let is_it = |p: &&Process| p.access.app.as_ref().is_some_and(|a| a.id == app);
+        let all = self.processes.values().filter(is_it).map(|p| p.id);
+        let mut all: Vec<_> = all.collect();
+        all.sort_by_key(|id| id.0);
+        all
+    }
+
+    /// A command that has waited for an answer
+    fn go_on(&mut self, from: ProcessId, permission: &str, command: Command) {
+        let Some(client) = self.client_name(from).map(str::to_owned) else {
+            return;
+        };
+        if let Command::Pragma(pragma) = &command {
+            // What was asked for is asked once, and not again if the answer was no.
+            if self.has_choice(from, permission) == Some(true)
+                && self.handle_pragma(from, &client, pragma)
+            {
+                self.resync(from);
+            }
+            return;
+        }
+        if self.has_choice(from, permission) == Some(true) {
+            return self.deliver(from, &client, &command);
+        }
+        if let Command::Request { kind, seq, .. } = &command {
+            self.send_error(from, kind.as_str(), *seq, "not-allowed");
+        }
+    }
+
+    fn has_choice(&self, process: ProcessId, permission: &str) -> Option<bool> {
+        let app = self.processes.get(&process)?.access.app.as_ref()?;
+        let kind = self.permissions.kind(permission)?;
+        self.permissions.choice(app, process, kind)
+    }
+
+    /// Whether something that a process has is about a permission, and it may not have it now
+    fn has_lost(
+        &self,
+        process: ProcessId,
+        permission: &str,
+        action: Action,
+        what: &str,
+        part: &str,
+    ) -> bool {
+        let kind = self.permissions.covering(action, what, part, "");
+        let process = self.processes.get(&process);
+        kind.is_some_and(|k| k.name == permission)
+            && process.is_some_and(|p| {
+                p.access.app.is_some()
+                    && self.verdict(p, action, what, part, "") != Verdict::Yes
+                    && p.access.refuse(&p.name, action, what, part, "")
+            })
+    }
+
+    /// Take away what a process observes, taps, handles and has asked for, if it may not any more.
+    fn review_views(&mut self, process: ProcessId, permission: &str) {
+        let types = self.views.get(&process).map(|v| v.types().clone());
+        let lost = types.unwrap_or_default().into_iter();
+        let lost: Vec<String> = lost
+            .filter(|t| self.has_lost(process, permission, Action::Observe, t, ""))
+            .collect();
+        if !lost.is_empty()
+            && let Some(view) = self.views.get_mut(&process)
+        {
+            // Those that it knows are gone for it, as if they were destroyed.
+            let gone = view.forget(&lost);
+            for name in &lost {
+                view.unobserve(name);
+            }
+            self.send_commands(process, gone);
+            self.resync(process);
+        }
+        let taps = self.taps.iter().filter(|(_, pids)| pids.contains(&process));
+        let taps: Vec<_> = taps
+            .filter(|((t, e), _)| self.has_lost(process, permission, Action::Tap, t, e))
+            .map(|(key, _)| key.clone())
+            .collect();
+        for key in taps {
+            if let Some(pids) = self.taps.get_mut(&key) {
+                pids.retain(|pid| *pid != process);
+            }
+        }
+        self.taps.retain(|_, pids| !pids.is_empty());
+        let handlers = self.handlers.iter().filter(|(_, pid)| **pid == process);
+        let handlers: Vec<_> = handlers
+            .filter(|((t, r), _)| self.has_lost(process, permission, Action::Handle, t, r))
+            .map(|(key, _)| key.clone())
+            .collect();
+        for key in handlers {
+            self.handlers.remove(&key);
+        }
+        // Answers that are still to come
+        if self.has_choice(process, permission) != Some(false) {
+            return;
+        }
+        let is_lost = |r: &PendingResponse| {
+            r.sender == process && r.permission.as_deref() == Some(permission)
+        };
+        let responses = self.pending_responses.extract_if(|_, r| is_lost(r));
+        let mut responses: Vec<_> = responses.map(|((_, k, _), r)| (r.sender_seq, k)).collect();
+        responses.sort();
+        for (seq, kind) in responses {
+            self.send_error(process, &kind, seq, "not-allowed");
+        }
+    }
+
+    /// Objects that a process may have now become what they should have been, and the other way
+    /// around.
+    fn review_objects(&mut self, process: ProcessId, permission: &str) {
+        let Some(owner) = self.processes.get(&process) else {
+            return;
+        };
+        let covered = |kind: &str| {
+            let covering = self.permissions.covering(Action::Make, kind, "", "");
+            covering.is_some_and(|k| k.name == permission)
+        };
+        let mut changed = Vec::new();
+        for (id, object) in self.state.iter() {
+            let Some(kind) = object.kind.as_type().filter(|_| object.owner == process) else {
+                continue;
+            };
+            let is_refused = kind.starts_with(NOT_ALLOWED);
+            let real = kind.strip_prefix(NOT_ALLOWED).unwrap_or(kind);
+            if !covered(real) {
+                continue;
+            }
+            let may = self.verdict(owner, Action::Make, real, "", "") == Verdict::Yes
+                || !owner.access.is_enforced();
+            if may == is_refused {
+                changed.push(id.clone());
+            }
+        }
+        changed.sort();
+        for id in changed {
+            let commands = self.made_anew(&id, process);
+            if !commands.is_empty() {
+                self.handle_byo(process, commands);
+            }
+        }
+    }
+
+    /// Commands that make an object again, with what its owner has put into it, but of the type
+    /// that it should have had, or not.
+    fn made_anew(&self, id: &QualifiedId, owner: ProcessId) -> Vec<Command> {
+        let Some(kind) = self.state.get(id).and_then(|o| o.kind.as_type()) else {
+            return Vec::new();
+        };
+        let kind = match kind.strip_prefix(NOT_ALLOWED) {
+            Some(real) => real.to_owned(),
+            None => format!("{NOT_ALLOWED}{kind}"),
+        };
+        let mut commands = Vec::new();
+        self.write_anew(id, Some(kind), owner, &mut commands);
+        commands
+    }
+
+    fn write_anew(
+        &self,
+        id: &QualifiedId,
+        kind: Option<String>,
+        owner: ProcessId,
+        commands: &mut Vec<Command>,
+    ) {
+        let Some(object) = self.state.get(id).filter(|o| o.owner == owner) else {
+            return;
+        };
+        let slot = match &object.kind {
+            Kind::Slot(name) => Some(ByteStr::from(name.as_str())),
+            Kind::Type(own) => {
+                commands.push(Command::Upsert {
+                    kind: kind.unwrap_or_else(|| own.clone()).into(),
+                    id: id.as_str().into(),
+                    props: map_to_props(&object.props),
+                });
+                None
+            }
+        };
+        if !object.children.is_empty() {
+            commands.push(Command::Push { slot });
+            for child in &object.children {
+                self.write_anew(child, None, owner, commands);
+            }
+            commands.push(Command::Pop);
+        }
     }
 
     /// Whether a process draws objects of this type for others.
@@ -795,6 +1198,7 @@ impl Router {
 
         for cmd in &mut body {
             if let Command::Upsert { props, .. } | Command::Patch { props, .. } = cmd {
+                self.keep_below(from, props);
                 self.localize_references(from, props, &expand.images);
             }
         }
@@ -1150,6 +1554,8 @@ impl Router {
         for batch in finished {
             self.finish_batch(batch);
         }
+        self.permissions.save_if_due(now);
+        self.tell_news();
         self.ping(now);
     }
 
@@ -1554,6 +1960,8 @@ impl Router {
         }
 
         self.liveness.forget(process);
+        self.permissions.forget(process);
+        self.touched.remove(&process);
         self.name_to_id.retain(|_, pid| *pid != process);
         self.processes.remove(&process);
     }
@@ -1795,13 +2203,25 @@ impl Router {
 
         let of = qid.client();
         let kind_of_object = obj_type.as_deref().unwrap_or_default();
+        let is_for_people = self.is_only_for_people(from, &qid);
+        if is_for_people && !self.renders(from, obj_type.as_deref()) {
+            tracing::warn!("'{client}' may not send events to {qid}, which is only for people");
+        }
         if !self.renders(from, obj_type.as_deref())
-            && !self.may(from, Action::Event, kind_of_object, kind.as_str(), of)
+            && (is_for_people
+                || self.check(from, Action::Event, kind_of_object, kind.as_str(), of, None)
+                    != Verdict::Yes)
         {
             let kind = kind.as_str();
             let not_handled = byo_vec! { !ack {kind} {seq} handled=false };
             self.send_to(from, WriteMsg::Byo(Arc::new(not_handled)));
             return;
+        }
+
+        // Apps can't say that someone has done something in another one.
+        let is_app = |p: &Process| p.access.app.is_some() || p.kind == ProcessKind::Attached;
+        if is_by_hand(kind, props) && !self.processes.get(&from).is_some_and(is_app) {
+            self.touched.insert(target_pid, Instant::now());
         }
 
         // Get the destination's client name for dequalification.
@@ -1895,6 +2315,40 @@ impl Router {
         );
     }
 
+    /// Whether a request or message may go to an object, and the permission that it takes, if
+    /// people decide about that. Everything that isn't its own is checked here.
+    fn may_ask(
+        &mut self,
+        from: ProcessId,
+        client: &str,
+        kind: &str,
+        target: &str,
+        held: Command,
+    ) -> (Verdict, Option<String>) {
+        let id = QualifiedId::parse(&crate::id::qualify(client, target));
+        let found = id.and_then(|id| {
+            let object = self.state.get(&id)?;
+            Some((object.kind.as_type()?.to_owned(), object.owner, id))
+        });
+        let Some((obj_type, owner, id)) = found else {
+            return (Verdict::No, None);
+        };
+        // What is on the screen belongs to everyone, even where a view of its own is.
+        let is_own = owner == from || self.renders(from, Some(&obj_type));
+        if is_own && kind != SCREENSHOT {
+            return (Verdict::Yes, None);
+        }
+        if !is_own && kind != MEASURE && self.is_only_for_people(from, &id) {
+            tracing::warn!("'{client}' may not ask {kind} of {id}, which is only for people");
+            return (Verdict::No, None);
+        }
+        let of = id.client();
+        let covering = self.permissions.covering(Action::Ask, &obj_type, kind, of);
+        let permission = covering.map(|k| k.name.clone());
+        let verdict = self.check(from, Action::Ask, &obj_type, kind, of, Some(held));
+        (verdict, permission)
+    }
+
     /// Route a custom request using 3-tier strategy:
     /// 1. Explicit handler: `handlers[(obj_type, request_kind)]`
     /// 2. Owner: the process that created the target object
@@ -1922,11 +2376,6 @@ impl Router {
 
         let obj_type = obj.kind.as_type()?;
         let owner_pid = obj.owner;
-
-        let is_free = owner_pid == from || self.renders(from, Some(obj_type));
-        if !is_free && !self.may(from, Action::Ask, obj_type, kind, qid.client()) {
-            return None;
-        }
         let mut target_pid = self.resolve_request_handler(from, obj_type, owner_pid, &qid, kind)?;
         // Where several compositors handle the same, the one whose seat it is about
         // has to.
@@ -1979,10 +2428,24 @@ impl Router {
         target: &str,
         props: &[Prop],
     ) {
-        let Some((target_pid, _, dequalified_target)) =
-            self.resolve_dot_target(from, client, kind_name, target, props)
-        else {
-            self.send_request_error(from, kind_name, seq);
+        let held = Command::Request {
+            kind: RequestKind::Other(kind_name.into()),
+            seq,
+            targets: vec![target.into()],
+            props: props.to_vec(),
+        };
+        let (verdict, permission) = self.may_ask(from, client, kind_name, target, held);
+        let found = match verdict {
+            Verdict::Ask => return,
+            Verdict::No => None,
+            Verdict::Yes => self.resolve_dot_target(from, client, kind_name, target, props),
+        };
+        let Some((target_pid, _, dequalified_target)) = found else {
+            let choice = permission.and_then(|p| self.has_choice(from, &p));
+            match choice {
+                Some(false) => self.send_error(from, kind_name, seq, "not-allowed"),
+                _ => self.send_request_error(from, kind_name, seq),
+            }
             return;
         };
 
@@ -2001,18 +2464,23 @@ impl Router {
                 sender: from,
                 sender_seq: seq,
                 forwarded_at: Instant::now(),
+                permission,
             },
         );
     }
 
     /// Answer a request that nobody can handle, so that the sender isn't left waiting.
     fn send_request_error(&self, to: ProcessId, kind_name: &str, seq: u64) {
+        self.send_error(to, kind_name, seq, "unhandled");
+    }
+
+    fn send_error(&self, to: ProcessId, kind_name: &str, seq: u64, error: &'static str) {
         self.send_to(
             to,
             WriteMsg::Byo(Arc::new(vec![Command::Response {
                 kind: ResponseKind::Other(ByteStr::from(kind_name)),
                 seq,
-                props: vec![Prop::val("error", "unhandled")],
+                props: vec![Prop::val("error", error)],
                 body: None,
             }])),
         );
@@ -2031,6 +2499,15 @@ impl Router {
         props: &[Prop],
         body: &Option<Vec<Command>>,
     ) {
+        let held = Command::Message {
+            kind: kind.clone(),
+            target: target.into(),
+            props: props.to_vec(),
+            body: body.clone(),
+        };
+        if self.may_ask(from, client, kind.as_str(), target, held).0 != Verdict::Yes {
+            return;
+        }
         let Some((target_pid, _, dequalified_target)) =
             self.resolve_dot_target(from, client, kind.as_str(), target, props)
         else {
@@ -2240,4 +2717,15 @@ fn is_typing(event: &EventKind) -> bool {
     use EventKind::{Composition, KeyDown, KeyUp, TextInput};
     matches!(event, KeyDown | KeyUp | TextInput | Composition)
         || matches!(event.as_str(), "input" | "change")
+}
+
+/// Whether an event says that someone wants something from the app, rather than that they write
+/// or move the pointer
+fn is_by_hand(event: &EventKind, props: &[Prop]) -> bool {
+    let has = |name: &str| props.iter().any(|p| p.key() == name);
+    match event {
+        EventKind::KeyDown => has("mod-ctrl") || has("mod-meta"),
+        EventKind::Click | EventKind::PointerDown | EventKind::Drop | EventKind::Press => true,
+        event => event.as_str() == "activate",
+    }
 }

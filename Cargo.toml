@@ -18,6 +18,7 @@ members = [
     "apps/config-editor",
     "apps/task-manager",
     "apps/calculator",
+    "services/permissions",
     "apps/solitaire",
     "apps/minefield",
     "apps/editor",

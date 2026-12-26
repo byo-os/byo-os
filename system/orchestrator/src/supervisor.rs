@@ -8,6 +8,7 @@
 
 use std::collections::HashMap;
 use std::collections::VecDeque;
+use std::sync::Arc;
 use std::time::{Duration, Instant};
 
 use tokio::sync::mpsc::{Receiver, Sender, channel};
@@ -23,11 +24,13 @@ use crate::channel::{TrackedUnboundedReceiver, TrackedUnboundedSender, tracked_u
 use crate::config::ProcessConfig;
 use crate::console::{Console, Told};
 use crate::firewall::{Access, Action, Firewall, Profiles};
+use crate::permissions::{self, App, find_program};
 #[cfg(unix)]
 use crate::process::attach_process;
 use crate::process::{Exit, Process, ProcessId, ProcessKind, WriteMsg, signal, spawn_process};
 use crate::router::{Router, RouterMsg};
-use crate::session::{self, Ask, Environment, Program, Tell};
+use crate::sandbox::{self, Sandbox};
+use crate::session::{self, Ask, Decision, Environment, Program, Tell};
 
 /// How often a process may crash in a row before it counts as broken.
 const MAX_CRASHES: u32 = 5;
@@ -37,6 +40,9 @@ const MAX_CRASHES_WITH_STATE: u32 = 2;
 
 /// The consoles of how many programs are kept after they have ended
 const OLD_CONSOLES: usize = 8;
+
+/// How long an app may take to end that loses something it could reach
+const LAST_WORDS: Duration = Duration::from_secs(3);
 
 /// How long processes may take to end when they are told to.
 const END_TIMEOUT: Duration = Duration::from_secs(2);
@@ -165,6 +171,10 @@ pub struct Supervisor {
     /// Those that came through it, and how many there were
     attached: Vec<(ProcessId, String)>,
     guests: u32,
+    /// Sandboxes don't work here, although it looked like they would.
+    has_no_sandbox: bool,
+    /// Those that have to be gone by then
+    leaving: Vec<(ProcessId, Instant)>,
 }
 
 impl Supervisor {
@@ -196,6 +206,8 @@ impl Supervisor {
             door: None,
             attached: Vec::new(),
             guests: 0,
+            has_no_sandbox: false,
+            leaving: Vec::new(),
         }
     }
 
@@ -217,7 +229,9 @@ impl Supervisor {
     fn access_of(&self, name: &str) -> Option<Access> {
         let service = self.services.iter().find(|s| s.config.name == name)?;
         let config = &service.config;
-        Some(self.access(name, &config.rules, &config.profile))
+        let mut access = self.access(name, &config.rules, &config.profile);
+        access.app = config.app.clone().map(Arc::new);
+        Some(access)
     }
 
     /// Let programs attach themselves. All that start from here are told where.
@@ -253,13 +267,30 @@ impl Supervisor {
             .as_ref()
             .map(|(_, p)| p.clone())
             .unwrap_or_default();
-        let access = self.access(&name, &[], &profiles);
+        let mut access = self.access(&name, &[], &profiles);
+        // An app doesn't get around what was decided about it by coming back this way.
+        access.app = pid.and_then(|p| self.app_of_group(p)).map(Arc::new);
         let process = attach_process(id, name.clone(), stream, access, router_tx);
         router.add_process(process);
         let mut props = vec![Prop::flag("attached")];
         props.extend(pid.map(|p| Prop::val("pid", p.to_string())));
         self.announce(router, byo_vec! { +process {name.as_str()} {..props} });
         self.attached.push((id, name));
+    }
+
+    /// The app that has started a process, if that hasn't left its group
+    #[cfg(unix)]
+    fn app_of_group(&self, pid: libc::pid_t) -> Option<App> {
+        // SAFETY: This only returns a number.
+        let group = u32::try_from(unsafe { libc::getpgid(pid) }).ok()?;
+        let mut services = self.services.iter();
+        services.find_map(|s| match s.state {
+            State::Running {
+                system_id: Some(id),
+                ..
+            } if id == group => s.config.app.clone(),
+            _ => None,
+        })
     }
 
     fn forget_guests(&mut self, router: &mut Router) {
@@ -286,6 +317,11 @@ impl Supervisor {
             access: Access::all(),
             tx: self.inbox_tx.clone(),
         });
+        match self.firewall.permissions() {
+            Ok(kinds) => router.permissions.set_kinds(kinds),
+            // The configuration was checked for this.
+            Err(e) => error!("{e}"),
+        }
         self.announce(router, byo_vec! { #observe environment +session session });
         tokio::pin!(stop);
         let end = tokio::select! {
@@ -293,6 +329,7 @@ impl Supervisor {
             () = &mut stop => End::Stopped,
         };
         self.end_all().await;
+        router.permissions.save();
         end
     }
 
@@ -335,6 +372,7 @@ impl Supervisor {
             self.react_to_stuck(router);
             self.start_due(router, Instant::now());
             self.forget_guests(router);
+            self.end_overdue(Instant::now());
             if let Some(end) = self.end {
                 return end;
             }
@@ -492,7 +530,7 @@ impl Supervisor {
                         (Action::End, process.clone().unwrap_or_default())
                     }
                     // The router has asked for these.
-                    Ok(Ask::Output { .. }) | Err(_) => return true,
+                    Ok(Ask::Output { .. } | Ask::Decide(_)) | Err(_) => return true,
                 };
                 access.is_some_and(|a| a.may(&name, what.0, &what.1, "", ""))
             });
@@ -502,6 +540,7 @@ impl Supervisor {
                 Ok(Ask::End { process, force }) => {
                     self.end_program(process.as_deref(), force, router)
                 }
+                Ok(Ask::Decide(decision)) => self.decide(decision, router),
                 Ok(Ask::Output { .. }) => Err("not-found".to_owned()),
                 Err(e) => Err(e.to_owned()),
             };
@@ -519,12 +558,19 @@ impl Supervisor {
         program: Program,
         router: &mut Router,
     ) -> Result<Vec<Prop>, String> {
+        let path = program.command.first().and_then(|word| find_program(word));
+        let app = App::new(&program.name, path.as_deref());
         let is_free = |name: &str| self.services.iter().all(|s| s.config.name != name);
-        let more = (2..).map(|n| format!("{}-{n}", program.name));
-        let mut names = std::iter::once(program.name.clone()).chain(more);
+        let more = (2..).map(|n| format!("{}-{n}", app.id));
+        let mut names = std::iter::once(app.id.clone()).chain(more);
         let name = names.find(|n| is_free(n)).expect("there are enough");
         let mut words = program.command.into_iter();
-        let first = words.next().unwrap_or_default();
+        let word = words.next().unwrap_or_default();
+        // What we have looked at is what has to run, even if it gets another `PATH`.
+        let first = match app.is_ours {
+            true => app.program.clone(),
+            false => word,
+        };
         let config = ProcessConfig {
             name: name.clone(),
             command: shlex::try_quote(&first)
@@ -535,6 +581,8 @@ impl Supervisor {
             env: program.environment.into_iter().collect(),
             foreign: program.is_foreign,
             has_console: true,
+            sandbox: program.sandbox,
+            app: Some(app),
             ..Default::default()
         };
         self.services.push(Service::new(config));
@@ -544,6 +592,124 @@ impl Supervisor {
                 self.services.pop();
                 Err(e.to_string())
             }
+        }
+    }
+
+    /// Someone has answered a question, or changed something in the settings.
+    fn decide(&mut self, decision: Decision, router: &mut Router) -> Result<Vec<Prop>, String> {
+        let answered = match decision {
+            Decision::Answer { question, answer } => {
+                router.permissions.answer(&question, &answer)?
+            }
+            Decision::Choice {
+                app,
+                permission,
+                allowed,
+                end,
+            } => {
+                let kind = router.permissions.kind(&permission);
+                let is_outside = kind.is_some_and(|k| k.is_sandbox);
+                let running = match is_outside || permission == permissions::SANDBOX {
+                    true => self.running(&app),
+                    false => Vec::new(),
+                };
+                // Nothing can change the sandbox of a program that runs.
+                if !running.is_empty() && !end {
+                    return Err("running".into());
+                }
+                let answered = router.permissions.choose(&app, &permission, allowed)?;
+                for (process, name) in running {
+                    self.end_program(Some(&name), false, router)?;
+                    self.leaving.push((process, Instant::now() + LAST_WORDS));
+                }
+                answered
+            }
+        };
+        router.decided(answered);
+        Ok(Vec::new())
+    }
+
+    /// The processes of an app
+    fn running(&self, app: &str) -> Vec<(ProcessId, String)> {
+        let services = self.services.iter();
+        let running = services.filter_map(|s| match s.state {
+            State::Running { id, .. } if s.config.app.as_ref().is_some_and(|a| a.id == app) => {
+                Some((id, s.config.name.clone()))
+            }
+            _ => None,
+        });
+        running.collect()
+    }
+
+    fn end_overdue(&mut self, now: Instant) {
+        let overdue = self.leaving.extract_if(.., |(_, at)| *at <= now);
+        for (process, _) in overdue {
+            for service in &self.services {
+                if let State::Running {
+                    id,
+                    system_id: Some(system_id),
+                    ..
+                } = service.state
+                    && id == process
+                {
+                    signal(system_id, true);
+                }
+            }
+        }
+    }
+
+    /// The sandbox that a process should have, if any. What it is like is shown in the settings.
+    fn sandbox(&self, config: &ProcessConfig, router: &mut Router) -> Option<Sandbox> {
+        let name = &config.name;
+        let wanted = self.firewall.sandbox_for(name);
+        let wanted = wanted.or(config.sandbox.as_deref())?;
+        let Some(profile) = self.firewall.sandbox(wanted) else {
+            warn!("there is no sandbox '{wanted}', so '{name}' has none");
+            return None;
+        };
+        let word = shlex::split(&config.command)?.into_iter().next()?;
+        let program = find_program(&word)?;
+        if config.foreign || sandbox::has_its_own(&program) {
+            // It couldn't reach its display.
+            warn!("'{name}' can't be in the sandbox '{wanted}', as it needs what that keeps away");
+            return None;
+        }
+        let app = config.app.as_ref();
+        if let Some(app) = app
+            && !router.permissions.wants_sandbox(app)
+        {
+            info!("'{name}' isn't in a sandbox, as someone wants it that way");
+            router.permissions.has_sandbox(app, "off", String::new());
+            return None;
+        }
+        let has = |what| app.is_some_and(|a| router.permissions.has_outside(a, what));
+        let plan = profile.plan(&program, has("files"), has("network"));
+        let sandbox = Sandbox::new(&plan, self.firewall.mac_sandbox);
+        let report = &sandbox.report;
+        match self.has_no_sandbox || report.keeps.is_empty() {
+            true => warn!("'{name}' has no sandbox, as this system can't have any"),
+            false if report.lacks.is_empty() => info!("'{name}' is in a sandbox"),
+            false => warn!(
+                "the sandbox of '{name}' doesn't hold everything here: {}",
+                report.lacks.join(", ")
+            ),
+        }
+        if self.has_no_sandbox {
+            self.show_no_sandbox(&sandbox, app, router);
+            return None;
+        }
+        if let Some(app) = app {
+            let lacks = report.lacks.join(" ");
+            router.permissions.has_sandbox(app, report.state(), lacks);
+        }
+        Some(sandbox)
+    }
+
+    fn show_no_sandbox(&self, sandbox: &Sandbox, app: Option<&App>, router: &mut Router) {
+        if let Some(app) = app {
+            let all = sandbox.report.keeps.iter().chain(&sandbox.report.lacks);
+            let all: Vec<&str> = all.copied().collect();
+            router.permissions.has_sandbox(app, "none", all.join(" "));
         }
     }
 
@@ -718,7 +884,8 @@ impl Supervisor {
         self.next_id += 1;
         let name = self.services[i].config.name.clone();
         let access = self.access_of(&name).unwrap_or_else(Access::none);
-        let service = &mut self.services[i];
+        let sandbox = self.sandbox(&self.services[i].config, router);
+        let service = &self.services[i];
         let config = &service.config;
         if service.crashes > MAX_CRASHES_WITH_STATE {
             router.forget_saved(&config.name);
@@ -745,15 +912,36 @@ impl Supervisor {
         // A compositor that starts again would open its window in the display that it shows itself.
         let is_compositor = config.profile.has("compositor");
         let environment = self.environment.all().filter(|_| !is_compositor);
-        let spawned = spawn_process(
-            id,
-            config,
-            access,
-            terminal,
-            environment.chain(door),
-            self.router_tx.clone(),
-            self.exit_tx.clone(),
-        );
+        let environment: Vec<_> = environment.chain(door).collect();
+        let spawn = |sandbox: Option<&Sandbox>, terminal| {
+            spawn_process(
+                id,
+                config,
+                access.clone(),
+                terminal,
+                environment.iter().cloned(),
+                sandbox,
+                self.router_tx.clone(),
+                self.exit_tx.clone(),
+            )
+        };
+        let spare = terminal.as_ref().filter(|_| sandbox.is_some());
+        let spare = spare.and_then(|t| t.try_clone().ok());
+        let mut spawned = spawn(sandbox.as_ref(), terminal);
+        let mut has_failed = false;
+        if let Err(e) = &spawned
+            && sandbox.is_some()
+        {
+            warn!("'{name}' can't be started in its sandbox: {e}");
+            spawned = spawn(None, spare);
+            has_failed = spawned.is_ok();
+        }
+        let app = config.app.clone();
+        if has_failed && let Some(sandbox) = &sandbox {
+            self.has_no_sandbox = true;
+            self.show_no_sandbox(sandbox, app.as_ref(), router);
+        }
+        let service = &mut self.services[i];
         match spawned {
             Ok((process, system_id)) => {
                 if let Some(process) = process {
@@ -777,7 +965,7 @@ impl Supervisor {
                 Ok(())
             }
             Err(e) => {
-                error!("can't start '{}': {e}", config.name);
+                error!("can't start '{name}': {e}");
                 let start_at = service.crashed(now, Duration::ZERO, &self.timing);
                 service.state = State::after(start_at);
                 if start_at.is_none() && service.config.essential {
@@ -1098,6 +1286,57 @@ mod tests {
             "{all}"
         );
         std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[tokio::test]
+    async fn apps_are_who_they_are() {
+        let firewall = "[sandbox.own]\n[[match]]\nprocess = 'app-x*'\nsandbox = 'own'";
+        let (tx, mut rx) = tracked_unbounded_channel("router", 1024, 512);
+        let mut supervisor = Supervisor::new(Vec::new(), FAST, 1, tx);
+        supervisor.guard(toml::from_str(firewall).unwrap());
+        let mut router = Router::new();
+        let kinds = supervisor.firewall.permissions().unwrap();
+        router.permissions.set_kinds(kinds);
+        let mut start = |name: &str| {
+            let program = Program {
+                name: name.into(),
+                command: ["sh", "-c", "sleep 60"].map(str::to_owned).to_vec(),
+                ..Program::default()
+            };
+            supervisor.start_program(program, &mut router).unwrap()
+        };
+        // It says that it is one of ours.
+        let evil = start("app-byo-keyring");
+        assert_eq!(
+            evil,
+            [Prop::val("process", "orchestrator:app-other-byo-keyring")]
+        );
+        let second = start("app-byo-keyring");
+        let name = "orchestrator:app-other-byo-keyring-2";
+        assert_eq!(second, [Prop::val("process", name)]);
+        start("app-x");
+        let evil = supervisor.access_of("app-other-byo-keyring").unwrap();
+        assert!(!evil.may("p", Action::Ask, "vaults", "entries", "passwords"));
+        let app = supervisor.access_of("app-x").unwrap().app.unwrap();
+        assert!(app.program.ends_with("/sh") && !app.is_ours);
+        assert_eq!(supervisor.running("app-other-byo-keyring").len(), 2);
+
+        // The sandbox can only change while it doesn't run.
+        let decide = |end| Decision::Choice {
+            app: "app-x".into(),
+            permission: "network".into(),
+            allowed: Some(true),
+            end,
+        };
+        let done = supervisor.decide(decide(false), &mut router);
+        assert_eq!(done.unwrap_err(), "running");
+        assert!(!router.permissions.has_outside(&app, "network"));
+        supervisor.decide(decide(true), &mut router).unwrap();
+        assert!(router.permissions.has_outside(&app, "network"));
+        let end = supervisor.run(&mut router, &mut rx, async {
+            tokio::time::sleep(Duration::from_millis(300)).await;
+        });
+        assert_eq!(end.await, End::Stopped);
     }
 
     #[test]

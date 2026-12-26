@@ -268,7 +268,7 @@ impl ObjectTree {
                         tracing::warn!("{}: @ on unknown object '{qid}'", author.name);
                         continue;
                     }
-                    if owned.is_none() && self.is_in_lock(&qid) {
+                    if owned.is_none() && self.is_closed(&qid) {
                         tracing::warn!("{}: may not put anything into '{qid}'", author.name);
                         continue;
                     }
@@ -341,12 +341,25 @@ impl ObjectTree {
         }
     }
 
-    /// Whether it is in a `lock`, where only its owner and those who render it may put something. Others
-    /// could ask for the password there.
-    fn is_in_lock(&self, id: &QualifiedId) -> bool {
+    /// Whether it is in a `lock`, or in something that is only for people. Only its owner and those
+    /// who render it may put something there. Others could ask for the password, or move what
+    /// people are about to click on.
+    fn is_closed(&self, id: &QualifiedId) -> bool {
+        self.is_in(
+            id,
+            |o| matches!(&o.kind, Kind::Type(kind) if kind == "lock"),
+        ) || self.is_only_for_people(id)
+    }
+
+    /// Whether it is in something with `only-people`, or drawn for something there
+    pub fn is_only_for_people(&self, id: &QualifiedId) -> bool {
+        self.is_in(id, |o| o.props.contains_key("only-people"))
+    }
+
+    fn is_in(&self, id: &QualifiedId, what: impl Fn(&Object) -> bool) -> bool {
         let mut next = Some(id);
         while let Some(object) = next.and_then(|id| self.objects.get(id)) {
-            if matches!(&object.kind, Kind::Type(kind) if kind == "lock") {
+            if what(object) {
                 return true;
             }
             next = object.parent.as_ref().or(object.scope.as_ref());

@@ -16,6 +16,10 @@ their stdin and stdout.
 | `env`     | Variables for it, such as `"LANG=de A='b c'"`                              |
 | `folder`  | Where to start it                                                          |
 | `foreign` | A flag: it doesn't use the protocol, as with Wayland apps. What it writes to stdout goes to the log |
+| `sandbox` | The name of its [sandbox](SANDBOX.md), unless there is another one for it by its name |
+
+A program that isn't one of ours can't have a name that begins with `byo-`. It is called `app-other-byo-…` then.
+What people have decided about an app, and `?decide`, are in [`PERMISSIONS.md`](PERMISSIONS.md).
 
 It doesn't start again if it crashes. The answer has an `error` if it can't be started, such as
 `not-allowed`.

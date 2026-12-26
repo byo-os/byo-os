@@ -122,3 +122,63 @@ async fn nobody_else_can_be_in_a_lock() {
     send_byo(&mut router, ProcessId(2), "@view inside { +view d }").await;
     assert!(drain(&mut compositor).contains("+view app:d"));
 }
+
+#[tokio::test]
+async fn nobody_else_gets_pictures_of_the_screen() {
+    let (mut router, mut compositor, _app, mut other) = setup().await;
+    send_byo(
+        &mut router,
+        ProcessId(1),
+        "#handle view?screenshot,view?frame",
+    )
+    .await;
+    // A view of its own over all others, and the same in something of its own type
+    let commands = "+view over class=\"absolute inset-0\" +org.x.Over o { +view in }";
+    send_byo(&mut router, ProcessId(3), commands).await;
+    drain(&mut compositor);
+    // Alone, with others, about something that is destroyed right after it, and as a message
+    for commands in [
+        "?screenshot 0 over",
+        "@view over a=1 ?screenshot 0 over since=1 -view over +view over",
+        "?screenshot 0 other:over",
+        "?screenshot 0 o",
+        "?screenshot 0 in",
+        "?screenshot 0 app:shell",
+    ] {
+        send_byo(&mut router, ProcessId(3), commands).await;
+        let answer = drain(&mut other);
+        assert!(
+            answer.contains(".screenshot 0 error=unhandled"),
+            "{commands}: {answer}"
+        );
+        let seen = drain(&mut compositor);
+        assert!(!seen.contains("screenshot"), "{commands}: {seen}");
+    }
+    send_byo(
+        &mut router,
+        ProcessId(3),
+        ".screenshot over .screenshot app:shell",
+    )
+    .await;
+    assert!(!drain(&mut compositor).contains("screenshot"));
+    // What is only about its own view stays free.
+    send_byo(&mut router, ProcessId(3), "?frame 0 over").await;
+    assert!(drain(&mut compositor).contains("?frame 0 other:over"));
+
+    let (mut recorder, mut answers) = mock_process(4, "recorder");
+    recorder.access = Firewall::built_in()
+        .access("recorder", &[], &Profiles::One("screen".into()))
+        .unwrap();
+    router.add_process(recorder);
+    send_byo(
+        &mut router,
+        ProcessId(4),
+        "+view own ?screenshot 0 own ?screenshot 1 app:shell",
+    )
+    .await;
+    let seen = drain(&mut compositor);
+    assert!(seen.contains("?screenshot 0 recorder:own"), "{seen}");
+    assert!(seen.contains("?screenshot 1 app:shell"), "{seen}");
+    send_byo(&mut router, ProcessId(1), ".screenshot 0 width=1").await;
+    assert!(drain(&mut answers).contains(".screenshot 0 width=1"));
+}

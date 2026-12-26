@@ -594,6 +594,9 @@ impl Apps {
                 if !app.is_native {
                     props.push(flag("foreign"));
                 }
+                if !app.sandbox.is_empty() {
+                    props.push(val("sandbox", app.sandbox.as_str()));
+                }
                 em.request("start", seq, "orchestrator:session", &props)?;
             }
             Ok(())

@@ -5,40 +5,57 @@
 # Those who have one say what is typed.
 devices = "ime,keyboard,pointer,seat"
 typing = "keydown,keyup,textinput,composition"
-pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,drag*,drop"
+pointing = "pointer*,gotpointer*,lostpointer*,click,auxclick,dblclick,scroll,pinch,drag*,drop"
 # What ends up on the screen, or in a field
 shown = "view,text,layer,window,tty,buffer,text-field,G"
 # What the computer has. Networks say where someone is.
 hardware = "radio,network,bluetooth-device,audio-*,battery,power-profile,backlight"
 # What does something for the person who has the focus
 focus = "focus,blur,text,compose,keydown,keyup"
+# Only those who draw them say what someone has done with them.
+controls = "button,button-group,checkbox,slider,select,switch,radio-group,segmented,tabs,stepper,share-bar,tab-view,tab,text-field,list-view,grid-view,list-item,navigation-view,toolbar,toolbar-item,scroll-view,app-window,file-dialog,file-view,file-browser,web-view"
+# What people have decided about apps
+decisions = "permission,permission-choice,permission-question,app-sandbox"
 
 # What everyone gets, before their other rules
 [profile.app]
 rules = [
   "allow make    *",
-  "deny  make    @devices,lock,font-library",
+  # `on-top` isn't a type, but an `order` that is higher than that of anything else.
+  "deny  make    @devices,lock,font-library,on-top,@decisions",
   "allow claim   *.*",
   "allow handle  *.*?*",
   "allow observe *",
   "deny  observe @shown,ime",
-  "deny  observe network,bluetooth-device,calendar",
+  "deny  observe network,bluetooth-device,calendar,reminder-list,address-book",
+  "deny  observe @decisions",
   "allow event   *!*",
   "deny  event   *!@typing,@pointing,focus,blur",
   "deny  event   app!*",
+  "deny  event   @controls!*",
   "allow ask     *?*",
   "deny  ask     @devices,@shown?*",
   "deny  ask     *?@focus",
+  # This is for one's own objects, too, as it has what others show there. It can go to a view in
+  # something of any type.
+  "deny  ask     *?screenshot",
   "deny  ask     @hardware?*",
   "deny  ask     system-menu?*",
   # Answers have parts of files.
   "deny  ask     search?*",
   # Where someone will be, and with whom
-  "deny  ask     calendars,calendar?*",
+  "deny  ask     calendars,calendar,reminder-list?*",
+  "deny  ask     contacts,address-book?*",
   "deny  ask     vaults,vault?*",
+  # All that was copied
+  "deny  make    clipboard-history",
+  "deny  observe clipboard-history",
+  "deny  ask     clipboard-history?*",
   "deny  ask     font-library?install,remove,enable,disable",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
+  # What an app may do is up to people.
+  "deny  ask     session?decide",
   # Where something is, such as for a menu next to it
   "allow ask     *?measure",
   # Files of others can be read through them, and their names say what someone has.
@@ -53,6 +70,8 @@ rules = [
   "allow make    @devices",
   "allow event   *!@typing,@pointing,focus,blur",
   "allow ask     @devices,@shown?*",
+  # That is for `screen`. If something has both profiles, `screen` has to come later.
+  "deny  ask     *?screenshot",
   "allow ask     *?@focus",
 ]
 
@@ -60,7 +79,8 @@ rules = [
 [profile.screen]
 rules = [
   "allow observe @shown",
-  "allow ask     @shown?capture,screenshot,measure,frame,buffer-formats,selection,text-hit,text-move",
+  "allow ask     *?screenshot",
+  "allow ask     @shown?capture,measure,frame,buffer-formats,selection,text-hit,text-move",
   "allow tap     *!scroll",
 ]
 
@@ -82,9 +102,32 @@ rules = [
   "allow ask     @hardware?*",
 ]
 
+# Shows what was copied before
+[profile.clipboard-history]
+rules = ["allow observe clipboard-history", "allow ask clipboard-history?*"]
+
 # Shows calendars and changes them
 [profile.calendar]
-rules = ["allow observe calendar", "allow ask calendars,calendar?*"]
+rules = [
+  "allow observe calendar,reminder-list",
+  "allow ask     calendars,calendar,reminder-list?*",
+]
+
+# Shows address books and changes them
+[profile.contacts]
+rules = ["allow observe address-book", "allow ask contacts,address-book?*"]
+
+# Only gets to know whom someone means, and their birthdays
+[profile.people]
+rules = ["allow ask contacts?complete,birthdays,photo"]
+
+# Asks people what apps may do, and shows and changes that
+[profile.permissions]
+rules = [
+  "allow observe @decisions",
+  "allow ask     session?decide",
+  "allow make    on-top",
+]
 
 # Gets to know passwords once their file is unlocked, and changes them
 [profile.passwords]
@@ -108,3 +151,149 @@ rules = ["allow all"]
 # Shows files of other places, see services/files/FILES.md
 [profile.file-source]
 rules = ["allow make file-source,file-mount,file-progress"]
+
+# -- What people decide about -----------------------------------------------------------------
+#
+# If an app wants something that one of these covers, and it isn't one of ours, someone is asked. See
+# PERMISSIONS.md. Everything here has to be enforced, as it is in the settings.
+
+[permission.screen]
+label = "Screen recording"
+note = "It can see all that is on the screen, also in other apps."
+question = "see what is on your screen"
+icon = "sf:rectangle.dashed.badge.record fd:video-display"
+covers = [
+  "observe @shown",
+  "ask *?screenshot",
+  "ask @shown?capture,selection,text-hit,text-move,frame,buffer-formats",
+  "tap *!scroll",
+]
+
+[permission.control]
+label = "Control other apps"
+note = "It can type and click in other apps, as if you did."
+question = "control other apps"
+icon = "sf:accessibility fd:preferences-desktop-accessibility"
+covers = [
+  "make @devices",
+  "event *!@typing,@pointing,focus,blur",
+  "ask *?@focus",
+  "ask @devices?*",
+]
+
+[permission.contacts]
+label = "Contacts"
+note = "It can read and change everyone in your address books."
+question = "use your contacts"
+icon = "sf:person.crop.circle fd:x-office-address-book"
+covers = ["observe address-book", "ask contacts,address-book?*"]
+
+[permission.reminders]
+label = "Reminders"
+note = "It can read and change all of your reminders."
+question = "use your reminders"
+icon = "sf:checklist fd:view-list-symbolic"
+covers = [
+  "observe reminder-list",
+  "ask reminder-list?*",
+  "ask calendars,calendar?reminders,reminder,put-reminder,complete,remove-reminder,arrange,create-list,remove-list,import-reminders",
+]
+
+[permission.calendars]
+label = "Calendars"
+note = "It can read and change all of your events."
+question = "use your calendars"
+icon = "sf:calendar fd:x-office-calendar"
+covers = [
+  "observe calendar",
+  "ask calendars,calendar?events,event,put,remove,import,create,undo,redo,set",
+]
+
+[permission.passwords]
+label = "Passwords"
+note = "It can read all passwords for as long as they are unlocked."
+question = "read your passwords"
+icon = "sf:key.fill fd:dialog-password"
+covers = ["ask vaults,vault?*"]
+once = true
+
+[permission.notifications]
+label = "Notifications"
+note = "It can show messages while you are doing something else."
+question = "send you notifications"
+icon = "sf:bell.badge.fill fd:preferences-system-notifications"
+covers = ["make notification"]
+
+[permission.shortcuts]
+label = "Global shortcuts"
+note = "It gets some keys even if you are using another app."
+question = "use keys that work everywhere"
+icon = "sf:command fd:preferences-desktop-keyboard-shortcuts"
+covers = ["make shortcut"]
+
+[permission.clipboard]
+label = "Clipboard"
+note = "It can read what you have copied without you pasting it there."
+question = "read what you have copied"
+icon = "sf:doc.on.clipboard fd:edit-paste"
+covers = ["ask clipboard,clipboard-item?paste"]
+by-hand = true
+
+[permission.nearby]
+label = "Networks and devices nearby"
+note = "It can see their names, which often say where you are."
+question = "see networks and devices nearby"
+icon = "sf:wifi fd:network-wireless"
+covers = ["observe network,bluetooth-device"]
+
+[permission.files]
+label = "All files"
+note = "It can read and change everything in your home folder, and on other disks."
+icon = "sf:folder.fill fd:folder"
+sandbox = true
+
+[permission.network]
+label = "Internet and local network"
+note = "It can send what it knows to others."
+icon = "sf:network fd:network-workgroup"
+sandbox = true
+
+# -- Sandboxes, see SANDBOX.md ----------------------------------------------------------------
+
+# For apps that only need a folder of their own
+[sandbox.small]
+read = ["$ASSETS"]
+write = ["$DATA/byo-os/$NAME"]
+
+[[match]]
+process = "app-byo-calculator*"
+sandbox = "small"
+
+[[match]]
+process = "app-byo-solitaire*"
+sandbox = "small"
+
+[[match]]
+process = "app-byo-minefield*"
+sandbox = "small"
+
+[[match]]
+process = "app-byo-character-map*"
+sandbox = "small"
+
+[[match]]
+process = "app-byo-reminders*"
+sandbox = "small"
+profile = "calendar"
+
+[[match]]
+process = "app-byo-clipboard-history*"
+profile = "clipboard-history"
+
+[[match]]
+process = "app-byo-address-book*"
+profile = "contacts"
+
+[[match]]
+process = "app-byo-preferences*"
+profile = "permissions"

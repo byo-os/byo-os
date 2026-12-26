@@ -8,6 +8,7 @@ use serde::Deserialize;
 use std::path::Path;
 
 use crate::firewall::{Firewall, Profiles};
+use crate::permissions::App;
 
 /// Top-level config.
 #[derive(Debug, Deserialize)]
@@ -75,6 +76,12 @@ pub struct ProcessConfig {
     /// It doesn't use the protocol. What it writes to stdout goes to the log.
     #[serde(default)]
     pub foreign: bool,
+    /// The name of its sandbox, see `SANDBOX.md`.
+    #[serde(default)]
+    pub sandbox: Option<String>,
+    /// If someone has started it, instead of the configuration
+    #[serde(skip)]
+    pub app: Option<App>,
 }
 
 fn yes() -> bool {
@@ -96,6 +103,12 @@ impl Config {
         for process in &config.process {
             let access = firewall.access(&process.name, &process.rules, &process.profile);
             access.map_err(|e| ConfigError::Rule(format!("{}: {e}", process.name)))?;
+            if let Some(name) = &process.sandbox
+                && firewall.sandbox(name).is_none()
+            {
+                let why = format!("{}: there is no sandbox '{name}'", process.name);
+                return Err(ConfigError::Rule(why));
+            }
         }
         if let Some(profiles) = config.attach.profiles() {
             let access = firewall.access("attached", &[], &profiles);
@@ -190,11 +203,21 @@ mod tests {
         for good in [
             "",
             "profile = 'input'\nrules = ['allow start foot']",
+            "sandbox = 'small'",
+            "[permission.x]\ncovers = ['observe org.x.Map']",
+            "[sandbox.x]\nread = ['/a']\n[[match]]\nprocess = 'app-a'\nsandbox = 'x'",
             "[profile.x]\nrules = ['deny all']\n[[match]]\nprocess = 'app-*'\nprofile = 'x'",
         ] {
             Config::parse(&(process.to_owned() + good)).unwrap();
         }
-        for bad in ["profile = 'x'", "rules = ['allow']", "can-start = true"] {
+        for bad in [
+            "profile = 'x'",
+            "rules = ['allow']",
+            "can-start = true",
+            "sandbox = 'x'",
+            "[permission.x]\ncovers = ['dance']",
+            "[[match]]\nprocess = 'app-a'\nsandbox = 'x'",
+        ] {
             assert!(Config::parse(&(process.to_owned() + bad)).is_err(), "{bad}");
         }
         let attach = |value: &str| Config::parse(&format!("attach = {value}\n{process}"));

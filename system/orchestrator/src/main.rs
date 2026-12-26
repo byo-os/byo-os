@@ -5,6 +5,7 @@ use tracing::{error, info};
 use byo_orchestrator::channel::tracked_unbounded_channel;
 use byo_orchestrator::config::{Config, ProcessConfig};
 use byo_orchestrator::firewall::Access;
+use byo_orchestrator::permissions::Permissions;
 use byo_orchestrator::process::{Process, ProcessId, ProcessKind, WriteMsg};
 use byo_orchestrator::router::{Router, RouterMsg};
 use byo_orchestrator::session::app_name;
@@ -58,6 +59,10 @@ async fn main() {
     let (router_tx, mut router_rx) = tracked_unbounded_channel::<RouterMsg>("router", 1024, 512);
 
     let mut router = Router::new();
+    match Permissions::default_file() {
+        Some(file) => router.permissions.open(file),
+        None => tracing::warn!("nobody knows where to keep what people allow"),
+    }
 
     // Spawn the timer service (in-process, no subprocess).
     {

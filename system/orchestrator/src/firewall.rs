@@ -8,6 +8,9 @@ use std::sync::Arc;
 
 use serde::Deserialize;
 
+use crate::permissions::{App, Kind, Permission};
+use crate::sandbox;
+
 /// The profile whose rules come before all others.
 const BASE: &str = "app";
 
@@ -116,7 +119,7 @@ fn fits(pattern: &str, name: &str) -> bool {
 }
 
 #[derive(Debug, Clone)]
-struct Rule {
+pub struct Rule {
     allows: bool,
     /// `None` is for everything.
     about: Option<About>,
@@ -132,6 +135,11 @@ struct About {
 }
 
 impl Rule {
+    /// Something that a permission is about, such as `observe calendar`
+    pub fn covering(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
+        Self::parse(&format!("allow {text}"), sets)
+    }
+
     /// `allow event view!click,scroll to notes`
     fn parse(text: &str, sets: &BTreeMap<String, String>) -> Result<Self, String> {
         let wrong = |why: &str| format!("rule '{text}': {why}");
@@ -178,7 +186,7 @@ impl Rule {
         })
     }
 
-    fn fits(&self, action: Action, what: &str, part: &str, of: &str) -> bool {
+    pub fn fits(&self, action: Action, what: &str, part: &str, of: &str) -> bool {
         self.about.as_ref().is_none_or(|about| {
             about.action == action
                 && about.what.fit(what)
@@ -192,8 +200,28 @@ impl Rule {
 #[derive(Debug, Clone)]
 pub struct Access {
     rules: Arc<Vec<Rule>>,
+    /// How many of them are there for everyone
+    common: usize,
+    /// If it is an app that people decide about, see `permissions.rs`
+    pub app: Option<Arc<App>>,
     /// If not, it is only in the log.
     is_enforced: bool,
+}
+
+/// What the rules say
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+pub enum Says {
+    /// Those for everyone, or none
+    Common(bool),
+    /// One that is only for some
+    Own(bool),
+}
+
+impl Says {
+    pub fn allows(self) -> bool {
+        let (Self::Common(allows) | Self::Own(allows)) = self;
+        allows
+    }
 }
 
 impl Access {
@@ -205,6 +233,8 @@ impl Access {
         };
         Self {
             rules: Arc::new(vec![rule]),
+            common: 0,
+            app: None,
             is_enforced: true,
         }
     }
@@ -213,28 +243,47 @@ impl Access {
     pub fn none() -> Self {
         Self {
             rules: Arc::default(),
+            common: 0,
+            app: None,
             is_enforced: true,
         }
+    }
+
+    pub fn says(&self, action: Action, what: &str, part: &str, of: &str) -> Says {
+        let mut rules = self.rules.iter().enumerate().rev();
+        match rules.find(|(_, r)| r.fits(action, what, part, of)) {
+            Some((i, rule)) if i >= self.common => Says::Own(rule.allows),
+            Some((_, rule)) => Says::Common(rule.allows),
+            None => Says::Common(false),
+        }
+    }
+
+    /// Whether it may do everything, as the compositor. What people do comes from there.
+    pub fn has_all(&self) -> bool {
+        let mut rules = self.rules.iter().rev();
+        rules.find(|r| r.about.is_none()).is_some_and(|r| r.allows)
+    }
+
+    /// If not, what it may not do is only in the log.
+    pub fn is_enforced(&self) -> bool {
+        self.is_enforced
     }
 
     /// Whether `client` may do something with a type, or with a `part` of it, such as an event.
     /// `of` is whose object it is.
     pub fn may(&self, client: &str, action: Action, what: &str, part: &str, of: &str) -> bool {
-        let rule = self
-            .rules
-            .iter()
-            .rev()
-            .find(|r| r.fits(action, what, part, of));
-        if rule.is_some_and(|r| r.allows) {
-            return true;
-        }
+        self.says(action, what, part, of).allows() || !self.refuse(client, action, what, part, of)
+    }
+
+    /// Write to the log that it may not. Returns whether that counts.
+    pub fn refuse(&self, client: &str, action: Action, what: &str, part: &str, of: &str) -> bool {
         let separator = action.separator().map(String::from).unwrap_or_default();
         let to = if of.is_empty() { "" } else { " to " };
         tracing::warn!(
             "'{client}' may not: {} {what}{separator}{part}{to}{of}",
             action.name()
         );
-        !self.is_enforced
+        self.is_enforced
     }
 }
 
@@ -278,7 +327,10 @@ pub struct Profile {
 pub struct Match {
     /// The name of the process, such as `app-org_kana_*`
     process: String,
+    #[serde(default)]
     profile: Profiles,
+    /// The name of a sandbox for them, see `SANDBOX.md`
+    sandbox: Option<String>,
 }
 
 /// All of it, as in the configuration
@@ -290,6 +342,10 @@ pub struct Firewall {
     profile: BTreeMap<String, Profile>,
     #[serde(rename = "match")]
     matches: Vec<Match>,
+    permission: BTreeMap<String, Permission>,
+    sandbox: BTreeMap<String, sandbox::Profile>,
+    /// Use sandboxes on macOS, too, with a tool that Apple doesn't want others to use any more
+    pub mac_sandbox: bool,
     /// Only write to the log what wouldn't be allowed.
     log_only: bool,
 }
@@ -305,6 +361,9 @@ impl Firewall {
         self.sets.extend(other.sets);
         self.profile.extend(other.profile);
         self.matches.extend(other.matches);
+        self.permission.extend(other.permission);
+        self.sandbox.extend(other.sandbox);
+        self.mac_sandbox |= other.mac_sandbox;
         self.log_only |= other.log_only;
         self
     }
@@ -322,7 +381,9 @@ impl Firewall {
         let matching = self.matches.iter().filter(|m| fits(&m.process, process));
         let matching = matching.flat_map(|m| m.profile.names());
         let names = matching.chain(profiles.names()).map(|n| &**n);
-        for name in std::iter::once(BASE).chain(names) {
+        self.add(BASE, &mut all, &mut done)?;
+        let common = all.len();
+        for name in names {
             self.add(name, &mut all, &mut done)?;
         }
         for rule in rules {
@@ -330,8 +391,31 @@ impl Firewall {
         }
         Ok(Access {
             rules: Arc::new(all),
+            common,
+            app: None,
             is_enforced: !self.log_only,
         })
+    }
+
+    /// What people decide about
+    pub fn permissions(&self) -> Result<Vec<Kind>, String> {
+        let kinds = self.permission.iter();
+        kinds
+            .map(|(name, p)| Kind::new(name, p, &self.sets))
+            .collect()
+    }
+
+    /// The sandbox that is for a process by its name
+    pub fn sandbox_for(&self, process: &str) -> Option<&str> {
+        let mut matching = self.matches.iter().rev();
+        matching.find_map(|m| {
+            let name = m.sandbox.as_deref()?;
+            fits(&m.process, process).then_some(name)
+        })
+    }
+
+    pub fn sandbox(&self, name: &str) -> Option<&sandbox::Profile> {
+        self.sandbox.get(name)
     }
 
     /// Add the rules of a profile, after those that it includes. Each is only there once.
@@ -364,7 +448,13 @@ impl Firewall {
         }
         for one in &self.matches {
             self.access("", &[], &one.profile)?;
+            if let Some(name) = &one.sandbox
+                && !self.sandbox.contains_key(name)
+            {
+                return Err(format!("there is no sandbox '{name}'"));
+            }
         }
+        self.permissions()?;
         Ok(())
     }
 }
@@ -421,6 +511,8 @@ mod tests {
             (Ask, "clipboard", "paste", "app"),
             (Ask, "org.x.Map", "text", "input"),
             (Ask, "tty", "selection", "screen"),
+            (Ask, "view", "screenshot", "screen"),
+            (Ask, "org.x.Map", "screenshot", "screen"),
             (Ask, "tty", "write", "input"),
             (Start, "foot", "", "launcher"),
         ] {

@@ -27,6 +27,8 @@ pub struct App {
     pub is_hidden: bool,
     /// It has to run in a terminal.
     pub needs_terminal: bool,
+    /// What it may still do, if it is locked in. See `SANDBOX.md`.
+    pub sandbox: String,
     /// It speaks our protocol.
     pub is_native: bool,
     /// While it runs, one can tell it things on D-Bus.
@@ -173,6 +175,7 @@ impl App {
             actions: actions.collect(),
             is_hidden: is("NoDisplay"),
             needs_terminal: is("Terminal"),
+            sandbox: get(main, "X-BYO-Sandbox"),
             is_native: is("X-BYO-Protocol"),
             has_bus: is("DBusActivatable"),
             message,

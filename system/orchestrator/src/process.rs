@@ -22,6 +22,7 @@ use crate::config::ProcessConfig;
 use crate::console::Terminal;
 use crate::firewall::Access;
 use crate::router::RouterMsg;
+use crate::sandbox::Sandbox;
 
 /// How long to keep reading the output of a child that has exited.
 const DRAIN_TIMEOUT: Duration = Duration::from_secs(1);
@@ -156,14 +157,18 @@ impl Handler for CollectHandler {
 ///
 /// `terminal` is where it writes what is for people, instead of the log.
 ///
+/// `sandbox` is made for this program, so it is started from where that says.
+///
 /// `exit_tx` is told when the process has ended. Also returns the ID that the system
 /// has for the process, which leads a process group of its own.
+#[allow(clippy::too_many_arguments)]
 pub fn spawn_process(
     id: ProcessId,
     config: &ProcessConfig,
     access: Access,
     terminal: Option<Terminal>,
     environment: impl Iterator<Item = (String, String)>,
+    sandbox: Option<&Sandbox>,
     router_tx: TrackedUnboundedSender<RouterMsg>,
     exit_tx: UnboundedSender<Exit>,
 ) -> std::io::Result<(Option<Process>, Option<u32>)> {
@@ -173,7 +178,14 @@ pub fn spawn_process(
     let Some((program, inline_args)) = parts.split_first() else {
         return Err(std::io::ErrorKind::InvalidInput.into());
     };
-    let mut command = TokioCommand::new(program);
+    let mut command = match sandbox {
+        Some(sandbox) => {
+            let mut command = TokioCommand::new(&sandbox.program);
+            command.args(&sandbox.arguments);
+            command
+        }
+        None => TokioCommand::new(program),
+    };
     // So that [`signal`] also reaches what it starts, e.g. `cargo run`.
     #[cfg(unix)]
     command.process_group(0);
@@ -185,6 +197,9 @@ pub fn spawn_process(
         .env("BYO_CLIENT", &name);
     if let Some(folder) = &config.folder {
         command.current_dir(folder);
+    }
+    if let Some(sandbox) = sandbox {
+        sandbox.apply(&mut command);
     }
     if config.foreign {
         match terminal {

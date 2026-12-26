@@ -32,8 +32,16 @@ They come in this order:
 
 A profile that is there several times only counts the first time.
 
+People can allow apps more than that, or less, see [`PERMISSIONS.md`](PERMISSIONS.md). A rule after those of
+`app` that says no still counts more. What a program can reach without us is up to its
+[sandbox](SANDBOX.md).
+
 What is its own is never restricted: its objects, and those of others that it renders, as it has
-claimed their type.
+claimed their type. The only exception is `?screenshot`: what is on the screen where a view is
+belongs to others, even if the view is its own.
+
+What is in an object with the flag `only-people` is nobody else's business, whatever the rules say: only the
+compositor sends events there. See [`PERMISSIONS.md`](PERMISSIONS.md#only-people).
 
 ## Rules
 
@@ -41,7 +49,7 @@ claimed their type.
 
 | Rule                             | About                                                        |
 |----------------------------------|--------------------------------------------------------------|
-| `make ime`                       | Having an object of this type                                |
+| `make ime`                       | Having an object of this type. `on-top` isn't one, but an `order` of 2 000 000 000 or more |
 | `claim button`                   | `#claim`. It can answer requests for them then, too          |
 | `handle view?capture`            | `#handle`                                                    |
 | `observe clipboard`              | `#observe`. `G` is the images of everyone                    |
@@ -56,7 +64,7 @@ claimed their type.
 - Names can be lists, as in `view,text!keydown,keyup`, without spaces.
 - `*` is any part of a name: `app-*`, `*.*` for all types with a dot, `*!click`.
 - `@typing` is a list from `[sets]`. There are `devices`, `typing`, `pointing`, `shown`,
-  `hardware` and `focus`, and one can add others.
+  `hardware`, `focus`, `controls` and `decisions`, and one can add others.
 - `to` is whose object it is, by the name of the process. Without it, it is anyone's.
 
 ## Profiles
@@ -70,7 +78,11 @@ claimed their type.
 | `input`      | Input methods, keyboards on the screen, remote control                           |
 | `screen`     | Screen readers and recorders                                                     |
 | `launcher`   | Starts and ends programs, and tells apps what to open                            |
-| `calendar`   | Knows what is in calendars, and changes them                                     |
+| `calendar`   | Knows what is in calendars and lists of reminders, and changes them              |
+| `contacts`   | Knows who is in address books, and changes them                                  |
+| `people`     | Only finds whom someone means, their pictures and birthdays                      |
+| `clipboard-history` | Shows what was copied before                                               |
+| `permissions`| Asks people what apps may do, and changes that                                   |
 | `passwords`  | Gets to know passwords once their file is unlocked, and changes them             |
 | `fonts`      | Installs, removes and disables fonts                                             |
 | `file-source`| Shows files of other places in Files, such as what is in archives                |
@@ -98,7 +110,8 @@ It is in the log: `'notes' may not: ask view?capture to mail`. To see what a pro
 in rules are found at the start, and nothing starts then.
 
 - Pragmas do nothing.
-- Events get `!ack … handled=false`, and requests `error=unhandled`, as if nobody was there.
+- Events get `!ack … handled=false`, and requests `error=unhandled`, as if nobody was there. If it was a person
+  who said no, it is `error=not-allowed`.
 - Objects are of the type `not-allowed.ime` instead, which means nothing to anyone.
 - `?start` and `?end` get `error=not-allowed`.
 
@@ -113,8 +126,8 @@ doesn't give it to input methods either. Terminals do this while a program asks 
 - Programs of the same person on this machine can get around it in other ways, such as with a
   debugger or by changing `system.toml`. It holds for programs on another machine, in a sandbox,
   or of someone else.
-- Some things are open to everyone in `app`, as apps need them: pasting (`clipboard?paste`),
-  opening files and apps (`opener?open`, `application?launch`), global `shortcut` objects, and
-  putting views into objects of others. A rule such as `deny ask clipboard?paste` is for a
+- Some things are open to everyone in `app`, as apps need them: opening files and apps (`opener?open`,
+  `application?launch`), and putting views into objects of others. Daemons and programs from a terminal can also paste
+  (`clipboard?paste`) and have a `shortcut` without anyone being asked. A rule such as `deny ask clipboard?paste` is for a
   program that shouldn't.
 - Wayland and X11 apps are one client here: `wayland`.

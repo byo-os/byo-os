@@ -52,6 +52,18 @@ impl View {
         self.types.remove(name);
     }
 
+    /// Commands that take away what the observer has of some types, with what is in it.
+    pub fn forget(&mut self, types: &[String]) -> Vec<Command> {
+        let shown = self.shown.iter().filter(|(_, s)| types.contains(&s.kind));
+        let mut ids: Vec<_> = shown.map(|(id, _)| id.clone()).collect();
+        ids.sort();
+        let mut out = Vec::new();
+        for id in ids {
+            self.destroy(&id, &mut out);
+        }
+        out
+    }
+
     /// Commands that build the whole view from nothing.
     pub fn reset(&mut self, tree: &ObjectTree) -> Vec<Command> {
         self.shown.clear();

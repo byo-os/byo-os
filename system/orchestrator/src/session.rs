@@ -27,10 +27,26 @@ pub enum Ask {
         process: Option<String>,
         force: bool,
     },
+    /// What someone has decided about an app, see `permissions.rs`
+    Decide(Decision),
     /// What a process has written after that much
     Output {
         process: String,
         from: u64,
+    },
+}
+
+#[derive(Debug, PartialEq)]
+pub enum Decision {
+    /// Of a question that was asked
+    Answer { question: String, answer: String },
+    /// In the settings. `None` is to ask again.
+    Choice {
+        app: String,
+        permission: String,
+        allowed: Option<bool>,
+        /// End the app if it runs, as it would only count when it starts the next time otherwise.
+        end: bool,
     },
 }
 
@@ -70,6 +86,8 @@ pub struct Program {
     pub folder: Option<String>,
     /// It doesn't use the protocol.
     pub is_foreign: bool,
+    /// The name of the sandbox that it should have
+    pub sandbox: Option<String>,
 }
 
 /// What a request is about. `None` if it isn't one of ours.
@@ -89,6 +107,7 @@ pub fn ask(command: &Command) -> Option<(String, u64, Result<Ask, &'static str>)
             process: process(props),
             force: is_set(props, "force"),
         }),
+        "decide" => decision(props).ok_or("invalid").map(Ask::Decide),
         "output" => match process(props) {
             Some(process) => Ok(Ask::Output {
                 process,
@@ -101,6 +120,25 @@ pub fn ask(command: &Command) -> Option<(String, u64, Result<Ask, &'static str>)
         _ => Err("unhandled"),
     };
     Some((kind.to_string(), *seq, ask))
+}
+
+fn decision(props: &[Prop]) -> Option<Decision> {
+    let get = |key| value(props, key).map(str::to_owned);
+    let answer = get("answer")?;
+    if let Some(question) = get("question") {
+        return Some(Decision::Answer { question, answer });
+    }
+    Some(Decision::Choice {
+        app: get("app")?,
+        permission: get("permission")?,
+        allowed: match answer.as_str() {
+            "allow" => Some(true),
+            "deny" => Some(false),
+            "ask" => None,
+            _ => return None,
+        },
+        end: is_set(props, "end"),
+    })
 }
 
 fn program(props: &[Prop]) -> Result<Program, &'static str> {
@@ -120,6 +158,7 @@ fn program(props: &[Prop]) -> Result<Program, &'static str> {
         environment: environment.collect::<Result<_, _>>()?,
         folder: value(props, "folder").map(str::to_owned),
         is_foreign: is_set(props, "foreign"),
+        sandbox: value(props, "sandbox").map(str::to_owned),
         command,
     })
 }
@@ -231,11 +270,26 @@ mod tests {
             environment: vec![("A".into(), "1 2".into()), ("B".into(), String::new())],
             folder: Some("/tmp".into()),
             is_foreign: true,
+            sandbox: None,
         };
         assert_eq!(ask, Ok(Ask::Start(program)));
         assert_eq!(get("?start 0 session"), Err("invalid"));
         assert_eq!(get("?start 0 session command=\"a 'b\""), Err("invalid"));
         assert_eq!(get("?start 0 session command=a env=b"), Err("invalid"));
+        let choice = Decision::Choice {
+            app: "app-a".into(),
+            permission: "calendars".into(),
+            allowed: Some(false),
+            end: true,
+        };
+        assert_eq!(
+            get("?decide 0 session app=app-a permission=calendars answer=deny end"),
+            Ok(Ask::Decide(choice))
+        );
+        assert_eq!(
+            get("?decide 0 session app=app-a permission=calendars answer=yes"),
+            Err("invalid")
+        );
         assert_eq!(get("?dance 0 session"), Err("unhandled"));
         let end = Ask::End {
             process: Some("app-a".into()),

@@ -13,6 +13,7 @@ mod scenarios {
     pub mod multi_app;
     pub mod nested_expansion;
     pub mod passthrough;
+    pub mod permissions;
     pub mod projection;
     pub mod re_expansion;
     pub mod saved;
