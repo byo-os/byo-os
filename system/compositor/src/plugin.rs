@@ -125,6 +125,7 @@ fn redraw_until_ready(app: &mut App) {
 /// The systems that apply commands and turn props into what Bevy renders.
 /// They don't need a display, so tests can run them.
 pub fn add_object_systems(app: &mut App) {
+    app.init_resource::<style::breakpoint::Breakpoints>();
     app.add_systems(
         PreUpdate,
         (commands::process_commands, io::process_deferred_tty).chain(),
@@ -135,6 +136,7 @@ pub fn add_object_systems(app: &mut App) {
             (
                 style::theme::update_theme,
                 style::theme::tell_theme,
+                style::breakpoint::inherit,
                 style::safe::inherit_safe_areas,
                 style::reconcile_views,
             )
@@ -169,6 +171,10 @@ pub fn add_object_systems(app: &mut App) {
         group::update_outlines
             .after(UiSystems::Prepare)
             .before(UiSystems::Layout),
+    )
+    .add_systems(
+        PostUpdate,
+        style::breakpoint::measure.after(UiSystems::PostLayout),
     )
     .add_systems(
         PostUpdate,

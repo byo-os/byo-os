@@ -187,7 +187,9 @@ impl Class<'_> {
 fn inside(props: &ViewProps, around: SafeArea) -> SafeArea {
     let mut area = around;
     if area != SafeArea::default() {
-        for class in super::tailwind::applicable(props.class.as_deref().unwrap_or_default()) {
+        for class in
+            super::tailwind::applicable(props.class.as_deref().unwrap_or_default(), props.widths)
+        {
             let Some(class) = Class::parse(class) else {
                 continue;
             };

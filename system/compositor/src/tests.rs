@@ -2317,6 +2317,47 @@ fn interactive_ttys() {
     );
 }
 
+/// Classes for how much space there is
+#[test]
+fn breakpoints() {
+    let mut app = app();
+    let inside = "class='w-[10px] md:w-[20px] max-lg:h-[5px] @sm:w-[30px]'";
+    send(
+        &mut app,
+        &format!(
+            "+view screen {inside}
+             +view win class='@window w-[700px] h-[300px]' {{
+               +view box class='@container w-[300px]' {{ +view a {inside} }}
+               +view b {inside}
+             }}"
+        ),
+    );
+    app.update();
+    let size = |app: &App, id: &str| get::<ComputedNode>(app, id).size;
+    // The screen has 1280.
+    assert_eq!(size(&app, "screen"), Vec2::new(30.0, 0.0));
+    assert_eq!(size(&app, "a"), Vec2::new(10.0, 5.0));
+    assert_eq!(size(&app, "b"), Vec2::new(30.0, 5.0));
+    send(&mut app, "@view win class='@window w-[1100px] h-[300px]'");
+    app.update();
+    assert_eq!(size(&app, "a").x, 20.0);
+    assert_ne!(size(&app, "a").y, 5.0);
+    send(
+        &mut app,
+        "@view box class='@container w-[400px]' { +view c class='w-1 @sm:w-2' }",
+    );
+    app.update();
+    assert_eq!(size(&app, "a").x, 30.0);
+    assert_eq!(size(&app, "c").x, 8.0);
+    // Somewhere else
+    send(
+        &mut app,
+        "@view box class='w-[400px]' @view win class='w-[100px]'",
+    );
+    app.update();
+    assert_eq!(size(&app, "c").x, 8.0);
+}
+
 /// What covers the edges of a window is known to all that is in it.
 #[test]
 fn safe_areas() {

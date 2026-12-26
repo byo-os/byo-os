@@ -607,7 +607,7 @@ impl Window {
         ];
         root.extend(self.edges());
         let mut content = vec![
-            Prop::val("class", "absolute left-0"),
+            Prop::val("class", "absolute left-0 @window"),
             length("top", bar),
             length("width", self.size.w),
             length("height", self.size.h),

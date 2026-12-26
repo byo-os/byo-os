@@ -102,12 +102,20 @@ pub struct ViewProps {
     pub safe_corners: Option<String>,
     #[prop(skip)]
     pub safe: crate::style::safe::SafeArea,
+    /// How much space there is around it, for classes such as `md:flex`
+    #[prop(skip)]
+    pub widths: crate::style::breakpoint::Widths,
     // Box shadow
     pub box_shadow: Option<String>,
     #[prop(skip)]
     pub tw_box_shadow: Option<Vec<ByoShadow>>,
     #[prop(skip)]
     pub tw_shadow_color: Option<Color>,
+    /// A line around it that takes no space, as in `ring-2 ring-accent`
+    #[prop(skip)]
+    pub tw_ring: Option<f32>,
+    #[prop(skip)]
+    pub tw_ring_color: Option<Color>,
     // The same, but of the shape of what is drawn, and lines around it
     pub drop_shadow: Option<String>,
     pub outline: Option<String>,

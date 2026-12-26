@@ -1,6 +1,7 @@
 //! Style reconciliation — watches Changed<ViewProps>/Changed<TextProps>
 //! and applies them to Bevy UI components.
 
+pub mod breakpoint;
 pub mod color;
 pub mod concentric;
 pub mod palette;
@@ -42,6 +43,7 @@ const DEFAULT_ORDER_SCALE: f32 = 0.001;
 pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
     let mut r = ViewProps {
         safe: props.safe,
+        widths: props.widths,
         ..ViewProps::default()
     };
     if let Some(ref class) = props.class {
@@ -123,6 +125,8 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         outline,
         tw_box_shadow,
         tw_shadow_color,
+        tw_ring,
+        tw_ring_color,
     );
     if props.hidden {
         r.hidden = true;
@@ -135,6 +139,24 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
 /// Priority: wire `box-shadow` prop > TW preset. Shadow color override is applied
 /// to TW-derived shadows only.
 pub(crate) fn resolve_box_shadow(resolved: &ViewProps) -> Vec<ByoShadow> {
+    let mut shadows = resolve_shadow_alone(resolved);
+    if let Some(width) = resolved.tw_ring {
+        let color = resolved
+            .tw_ring_color
+            .or_else(|| theme::current().color("accent"));
+        shadows.push(ByoShadow {
+            color: color.unwrap_or(Color::BLACK),
+            x_offset: Val::ZERO,
+            y_offset: Val::ZERO,
+            blur_radius: Val::ZERO,
+            spread_radius: Val::Px(width),
+            inset: false,
+        });
+    }
+    shadows
+}
+
+fn resolve_shadow_alone(resolved: &ViewProps) -> Vec<ByoShadow> {
     // Wire prop takes priority
     if let Some(ref wire) = resolved.box_shadow {
         return shadow::parse_box_shadow(wire);
@@ -670,7 +692,10 @@ fn usable_font_size(size: f32) -> f32 {
 
 /// Resolve class + individual props for text. Individual props always override class-derived values.
 fn resolve_text_props(props: &TextProps) -> TextProps {
-    let mut r = TextProps::default();
+    let mut r = TextProps {
+        widths: props.widths,
+        ..TextProps::default()
+    };
     if let Some(ref class) = props.class {
         tailwind::apply_text_classes(&mut r, class);
     }

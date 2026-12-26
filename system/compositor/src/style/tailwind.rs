@@ -10,6 +10,7 @@ use bevy::prelude::*;
 use crate::props::text::TextProps;
 use crate::props::types::*;
 use crate::props::view::ViewProps;
+use crate::style::breakpoint::Widths;
 use crate::style::color::parse_color;
 use crate::style::palette::tailwind_color;
 use crate::transition::config::{
@@ -18,8 +19,8 @@ use crate::transition::config::{
 };
 
 /// The classes that count with the current appearance, without what they depend on: with
-/// `dark:bg-black`, there is `bg-black` only in the dark.
-pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
+/// `dark:bg-black`, there is `bg-black` only in the dark, and `md:flex` needs enough space.
+pub fn applicable(class_str: &str, widths: Widths) -> impl Iterator<Item = &str> {
     let theme = super::theme::current();
     class_str.split_whitespace().filter_map(move |mut class| {
         // There can be several.
@@ -31,7 +32,10 @@ pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
                 "contrast-more" => theme.has_contrast,
                 "motion-reduce" => theme.has_reduced_motion,
                 "motion-safe" => !theme.has_reduced_motion,
-                _ => break,
+                _ => match widths.applies(variant) {
+                    Some(applies) => applies,
+                    None => break,
+                },
             };
             if !applies {
                 return None;
@@ -44,7 +48,7 @@ pub fn applicable(class_str: &str) -> impl Iterator<Item = &str> {
 
 /// Apply all Tailwind utility classes in `class_str` to `props`.
 pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
-    for class in applicable(class_str) {
+    for class in applicable(class_str, props.widths) {
         let class = match class.strip_prefix("chrome:") {
             Some(class) if props.safe.is_chrome => class,
             Some(_) => continue,
@@ -58,9 +62,17 @@ pub fn apply_classes(props: &mut ViewProps, class_str: &str) {
 ///
 /// Handles `text-{size}`, `text-{color}`, `text-{align}`, and `font-{weight}` classes.
 pub fn apply_text_classes(props: &mut TextProps, class_str: &str) {
-    for class in applicable(class_str) {
+    for class in applicable(class_str, props.widths) {
         apply_text_class(props, class);
     }
+}
+
+/// It isn't `hidden` any more, as in `hidden md:flex`.
+fn show(props: &mut ViewProps, display: ByoDisplay) {
+    if matches!(props.display, Some(ByoDisplay::None)) {
+        props.hidden = false;
+    }
+    props.display = Some(display);
 }
 
 fn apply_text_class(props: &mut TextProps, class: &str) {
@@ -409,15 +421,15 @@ fn apply_class(props: &mut ViewProps, class: &str) {
     match class {
         // Display
         "flex" => {
-            props.display = Some(ByoDisplay::Flex);
+            show(props, ByoDisplay::Flex);
             return;
         }
         "block" => {
-            props.display = Some(ByoDisplay::Block);
+            show(props, ByoDisplay::Block);
             return;
         }
         "grid" => {
-            props.display = Some(ByoDisplay::Grid);
+            show(props, ByoDisplay::Grid);
             return;
         }
         "hidden" => {
@@ -1105,6 +1117,21 @@ fn apply_class(props: &mut ViewProps, class: &str) {
         return;
     }
 
+    // A line around it: ring, ring-2, ring-accent
+    if class == "ring" {
+        props.tw_ring = Some(1.0);
+        return;
+    }
+    if let Some(rest) = class.strip_prefix("ring-") {
+        let width = arbitrary(rest).or_else(|| rest.parse().ok());
+        if let Some(width) = width.filter(|w: &f32| w.is_finite()) {
+            props.tw_ring = Some(width.clamp(0.0, 100.0));
+        } else if let Some(color) = parse_color_class(rest) {
+            props.tw_ring_color = Some(color);
+        }
+        return;
+    }
+
     // Background color: bg-{value}
     if let Some(rest) = class.strip_prefix("bg-") {
         if let Some(color) = parse_color_class(rest) {
@@ -1406,7 +1433,7 @@ fn arbitrary_or(value: &str, other: impl Fn(&str) -> Option<f32>) -> Option<f32>
 
 /// Apply transform + PBR shorthand classes for windows and layers.
 pub fn apply_transform_classes(style: &mut TransformStyle, class_str: &str) {
-    for class in applicable(class_str) {
+    for class in applicable(class_str, Widths::default()) {
         apply_transform_class(style, class);
     }
 }
@@ -2018,6 +2045,8 @@ mod tests {
         let p = props_from("hidden");
         assert!(p.hidden);
         assert!(matches!(p.display, Some(ByoDisplay::None)));
+        assert!(!props_from("hidden flex").hidden);
+        assert!(props_from("invisible flex").hidden);
     }
 
     #[test]
@@ -3405,6 +3434,17 @@ mod tests {
         let shadows = p.tw_box_shadow.unwrap();
         assert_eq!(shadows.len(), 1);
         assert!(shadows[0].inset);
+    }
+
+    #[test]
+    fn rings() {
+        use crate::style::resolve_box_shadow;
+        let shadows = resolve_box_shadow(&props_from("shadow-sm ring-2 ring-blue-500"));
+        let ring = shadows.last().unwrap();
+        assert!(shadows.len() > 1);
+        assert_eq!(ring.spread_radius, Val::Px(2.0));
+        assert_eq!(Some(ring.color), parse_color_class("blue-500"));
+        assert!(resolve_box_shadow(&props_from("rounded")).is_empty());
     }
 
     #[test]

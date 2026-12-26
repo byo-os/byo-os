@@ -10,6 +10,9 @@ use super::types::*;
 pub struct TextProps {
     pub content: Option<String>,
     pub class: Option<String>,
+    /// How much space there is around it, for classes such as `md:text-lg`
+    #[prop(skip)]
+    pub widths: crate::style::breakpoint::Widths,
     pub color: Option<ByoColor>,
     pub font_size: Option<f32>,
     pub text_align: Option<ByoTextAlign>,

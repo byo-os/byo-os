@@ -93,6 +93,25 @@ A class can have what it depends on in front of it, or several of these:
 +view logo class="bg-white dark:bg-zinc-800 motion-safe:transition-all"
 ```
 
+## Classes for some sizes only
+
+The same way, classes can depend on how much space there is, as in Tailwind:
+
+```
++view page class="flex flex-col md:flex-row" { +view side class="w-full md:w-64" }
++view card class="@container" { +view picture class="hidden @sm:block" }
+```
+
+| | Counts |
+|---|---|
+| `sm:`, `md:`, `lg:`, `xl:`, `2xl:` | if the window is at least 640, 768, 1024, 1280 or 1536 px wide |
+| `@xs:`, `@sm:`, `@md:` … `@7xl:` | the same for the closest view with `@container`: 320, 384, 448 … 1280 |
+| `max-md:`, `@max-md:` | if it is narrower than that |
+
+What counts as the window is a view with the class `@window`. The content of every `app-window` is
+one, and without any it is the screen. Give these to views that are as wide as what is around them,
+not as what is in them: that would change again with each step.
+
 If `text-scale` changes, all text gets larger or smaller. Views that should fit around it
 shouldn't have a fixed height then.
 
