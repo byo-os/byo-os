@@ -39,6 +39,8 @@ private:
              const QColor &line = Qt::transparent, qreal width = 1) const;
     void arrow(QPainter *painter, const QRectF &rect, Qt::ArrowType type,
                const QColor &color) const;
+    void button(QPainter *painter, const QRectF &rect, const QStyleOption *option,
+                bool isPrimary) const;
     QColor buttonColor(const QStyleOption *option, bool isPrimary) const;
 
     Look m_look;

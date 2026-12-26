@@ -2422,8 +2422,8 @@ fn others_can_know_the_colors() {
     );
     assert!(out.contains("accent=\"#ff0000\""), "{out}");
     assert!(out.contains("surface=\"#fafafa\""), "{out}");
-    assert!(out.contains("control-radius=8"), "{out}");
-    assert!(out.contains("control-padding=16"), "{out}");
+    assert!(out.contains("control-radius=6"), "{out}");
+    assert!(out.contains("control-padding=12"), "{out}");
     send(&mut app, "-appearance x");
 }
 
@@ -2440,8 +2440,8 @@ fn classes_depend_on_the_appearance() {
     send(&mut app, "+appearance x color-scheme=light text-scale=1.5");
     assert_eq!(width(&app), Val::Px(16.0));
     assert_eq!(size(&app), FontSize::Px(24.0));
-    assert_eq!(get::<Node>(&app, "a").height, Val::Px(51.0));
-    assert_eq!(get::<Node>(&app, "a").padding.left, Val::Px(16.0));
+    assert_eq!(get::<Node>(&app, "a").height, Val::Px(36.0));
+    assert_eq!(get::<Node>(&app, "a").padding.left, Val::Px(12.0));
     let round = BorderRadius::all(Val::Px(12.0));
     assert_eq!(get::<Node>(&app, "a").border_radius, round);
     send(&mut app, "@appearance x contrast=high ~text-scale");

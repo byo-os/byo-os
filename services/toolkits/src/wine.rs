@@ -463,6 +463,22 @@ impl Paint<'_> {
                     }
                     let radius = item - inside[0];
                     fill(faint(self.color(color)), &round_box(inside, radius));
+                    // A bit more light above than below, and an outline. One should hardly
+                    // notice either.
+                    if cell < 4 && state < 2 {
+                        let shape = round_box(all, item);
+                        let height = size.1;
+                        let above = |x: f64, y: f64| {
+                            shape(x, y).clamp(0.0, 1.0) * (1.0 - 2.0 * y / height).max(0.0)
+                        };
+                        let below = |x: f64, y: f64| {
+                            shape(x, y).clamp(0.0, 1.0) * (2.0 * y / height - 1.0).max(0.0)
+                        };
+                        fill([1.0, 1.0, 1.0, 0.03], &above);
+                        fill([0.0, 0.0, 0.0, 0.03], &below);
+                        let line = ["control-line", "control-hover-line"][state];
+                        fill(self.color(line), &ring(size, item, hair));
+                    }
                 }
                 "TAB_PANE_EDGE" | "GROUPBOX" => {
                     fill(self.color("line"), &ring(size, item, hair));

@@ -615,7 +615,7 @@ pub fn ask(n: u64, window: &Window, ask: &Ask, page: &mut Page) {
     };
     // About as many letters fit into a line.
     let lines = |text: &str, most: usize| text.chars().count().div_ceil(most).max(1);
-    let height = 32 + 24 * lines(&title, 42) + 8 + 20 * lines(&note, 50) + 16 + 34;
+    let height = 32 + 24 * lines(&title, 42) + 8 + 20 * lines(&note, 50) + 16 + 24;
     let height = height + if hint.is_some() { 42 } else { 0 };
     let props = [
         val("title", &*title),

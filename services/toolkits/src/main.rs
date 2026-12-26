@@ -417,7 +417,7 @@ mod tests {
             toolkits.update(byo::parser::parse(text).unwrap());
             take()
         };
-        let dark = "+theme c:d color-scheme=dark surface='#18181b' accent='#3b82f6' selected='#3b82f680' control-radius=8 control-size=34 control-padding=16 font=Inter font-size=14";
+        let dark = "+theme c:d color-scheme=dark surface='#18181b' accent='#3b82f6' selected='#3b82f680' control-radius=6 control-size=24 control-padding=12 font=Inter font-size=14";
         let light =
             "+theme c:l color-scheme=light surface='#fafafa' accent='#3b82f6' control-radius=5";
         assert_eq!(send(&format!("{dark} current")), "", "that isn't all");
@@ -434,7 +434,7 @@ mod tests {
         );
         assert!(text.contains("byo_selected rgba(59,130,246,0.50"), "{text}");
 
-        assert!(text.contains("border-radius: 8px;") && text.contains("min-height: 32px;"));
+        assert!(text.contains("border-radius: 6px;") && text.contains("min-height: 22px;"));
 
         // Apps notice only another name.
         let out = send(&format!("{dark} {light} current"));

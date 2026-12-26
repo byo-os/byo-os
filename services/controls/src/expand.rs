@@ -17,31 +17,35 @@ struct ButtonStyle {
     text_color: &'static str,
 }
 
+/// What keeps buttons from looking entirely flat: a bit more light above than below. One should
+/// hardly notice it.
+pub const SHADED: &str = "relief-[0.1] shadow-sm";
+
 fn button_style(variant: &str) -> ButtonStyle {
     match variant {
         "primary" => ButtonStyle {
-            base_bg: "bg-accent",
-            hover_bg: "bg-accent-hover",
-            pressed_bg: "bg-accent-pressed",
+            base_bg: "bg-accent border-accent-line",
+            hover_bg: "bg-accent-hover border-accent-hover-line",
+            pressed_bg: "bg-accent-pressed border-accent-pressed",
             text_color: "text-on-accent",
         },
         "danger" => ButtonStyle {
-            base_bg: "bg-danger",
-            hover_bg: "bg-danger-hover",
-            pressed_bg: "bg-danger-pressed",
+            base_bg: "bg-danger border-danger-line",
+            hover_bg: "bg-danger-hover border-danger-hover-line",
+            pressed_bg: "bg-danger-pressed border-danger-pressed",
             text_color: "text-on-danger",
         },
         "ghost" => ButtonStyle {
-            base_bg: "bg-transparent",
-            hover_bg: "bg-hover",
-            pressed_bg: "bg-control",
+            base_bg: "bg-transparent border-transparent",
+            hover_bg: "bg-hover border-hover",
+            pressed_bg: "bg-control border-control",
             text_color: "text-fg",
         },
         // "default" and anything else
         _ => ButtonStyle {
-            base_bg: "bg-control",
-            hover_bg: "bg-control-hover",
-            pressed_bg: "bg-control-pressed",
+            base_bg: "bg-control border-control-line",
+            hover_bg: "bg-control-hover border-control-hover-line",
+            pressed_bg: "bg-control-pressed border-control-pressed",
             text_color: "text-fg",
         },
     }
@@ -50,12 +54,27 @@ fn button_style(variant: &str) -> ButtonStyle {
 fn button_size_classes(size: &str) -> (&'static str, &'static str) {
     // Returns (padding classes, text size class)
     match size {
-        "sm" => ("px-3 py-1", "text-xs"),
-        "lg" => ("px-6 py-3", "text-base"),
-        "xl" => ("px-6 py-4", "text-2xl"),
+        "sm" => ("px-2 h-control-sm", "text-xs"),
+        "lg" => ("px-4 h-control-lg", "text-sm"),
+        "xl" => ("px-5 h-control-xl", "text-base"),
         // "md" and default
         _ => ("px-control h-control", "text-sm"),
     }
+}
+
+/// How high something is that can be next to a button of this size
+pub fn control_height(size: &str) -> &'static str {
+    match size {
+        "sm" => "h-control-sm",
+        "lg" => "h-control-lg",
+        "xl" => "h-control-xl",
+        _ => "h-control",
+    }
+}
+
+/// How large text in it is
+pub fn control_text(size: &str) -> &'static str {
+    button_size_classes(size).1
 }
 
 /// Build the root class string for a button given its current state.
@@ -70,9 +89,15 @@ pub fn button_root_class(state: &ControlState) -> String {
     let (pad, _) = button_size_classes(size);
     let is_held = state.props.get("pressed").is_some_and(|v| v != "false");
 
+    let is_down = state.pressed() || is_held;
     let bg = if state.disabled {
-        style.base_bg
-    } else if state.pressed() || is_held {
+        match variant {
+            "primary" => "bg-accent border-accent",
+            "danger" => "bg-danger border-danger",
+            "ghost" => style.base_bg,
+            _ => "bg-control border-control",
+        }
+    } else if is_down {
         style.pressed_bg
     } else if state.hover() {
         style.hover_bg
@@ -81,8 +106,12 @@ pub fn button_root_class(state: &ControlState) -> String {
     };
 
     let mut class = format!(
-        "inline-flex items-center justify-center rounded-control {bg} {pad} transition-colors duration-150"
+        "inline-flex items-center justify-center rounded-control border {bg} {pad} transition-colors duration-150"
     );
+    if !state.disabled && !is_down && variant != "ghost" {
+        class.push(' ');
+        class.push_str(SHADED);
+    }
 
     if state.disabled {
         class.push_str(" opacity-50");
@@ -116,7 +145,7 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     } else {
         style.text_color.to_string()
     };
-    let text_class = format!("{text_size} font-medium {text_color}");
+    let text_class = format!("{text_size} font-medium whitespace-nowrap {text_color}");
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
@@ -159,8 +188,8 @@ fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
 fn tick_class(checked: bool) -> &'static str {
     match checked {
         true => {
-            "w-[5.5px] h-[9px] shrink-0 border-r-2 border-b-2 border-on-accent rotate-45 \
-             -translate-y-[1.25px]"
+            "w-[4.75px] h-[7.5px] shrink-0 border-r-[1.75px] border-b-[1.75px] border-on-accent rotate-45 \
+             -translate-y-px"
         }
         false => "hidden",
     }
@@ -784,7 +813,8 @@ mod tests {
         let out = expand_to_string(|em| expand_button(em, &state));
         assert!(out.contains("+view app_-save-root"));
         assert!(out.contains("+text app_-save-label content=Save"));
-        assert!(out.contains("bg-control"));
+        assert!(out.contains("bg-control border-control-line"));
+        assert!(out.contains("h-control ") && out.contains(SHADED));
         assert!(out.contains("events="));
         assert!(out.contains("pointer-events=auto"));
     }
@@ -805,6 +835,7 @@ mod tests {
         let out = expand_to_string(|em| expand_button(em, &state));
         assert!(out.contains("opacity-50"));
         assert!(!out.contains("events="));
+        assert!(!out.contains("-line") && !out.contains("relief"), "{out}");
     }
 
     #[test]

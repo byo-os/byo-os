@@ -1,8 +1,8 @@
 # Relief
 
 Views can be raised from what is below them, or pressed into it, and are lit then, with the material of our
-icons. Nothing on the desktop is at the moment. The buttons of windows and those in toolbars, menus and the
-dock are [bubbles](#bubbles), and all else is flat:
+icons. Ordinary buttons are, with `relief-[0.1]`, which one hardly notices. The buttons of windows and those in toolbars,
+menus and the dock are [bubbles](#bubbles), and all else is flat:
 don't use it for more without a reason.
 
 ```

@@ -681,9 +681,9 @@ The compositor makes them dark or light, as the `appearance` object says. See
 ### Relief
 
 Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are
-bubbles, with `bubble`. A `toolbar` has buttons, groups of them and other things, which people can change without the
+bubbles, with `bubble`. Ordinary buttons have an outline and a bit of `relief` that one hardly notices. A `toolbar` has buttons, groups of them and other things, which people can change without the
 app knowing about it, see [`services/controls/TOOLBARS.md`](services/controls/TOOLBARS.md) and
-[`BUTTONS.md`](services/controls/BUTTONS.md). Views can also be raised and lit like our icons, with `relief`, but nothing is now. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
+[`BUTTONS.md`](services/controls/BUTTONS.md). Views can also be raised and lit like our icons, with `relief`. See [`system/compositor/RELIEF.md`](system/compositor/RELIEF.md).
 
 ### Layers
 

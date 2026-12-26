@@ -23,8 +23,8 @@ What is the same instead is what they are made of:
   So whoever changes one of them has to do it only in
   [`theme.rs`](../../system/compositor/src/style/theme.rs).
 - **What a control is made of**, such as a check mark in a box, is written down once in each
-  language. If a control gets a gradient, or a shadow, `gtk.css`, `style.cpp` and `wine.rs` need it,
-  too.
+  language. The outline and the faint shading of buttons are such things: `gtk.css`, `adwaita.css`, `style.cpp` and
+  `wine.rs` have them, too.
 - **Fonts, icons and emoji** are the same files.
 
 ## Buttons of windows

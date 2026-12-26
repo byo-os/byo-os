@@ -91,8 +91,9 @@ window.dialog.message.csd .dialog-action-area button,
 window.dialog.message.csd .dialog-action-area button:first-child,
 window.dialog.message.csd .dialog-action-area button:last-child {
   margin: 0 4px;
-  padding: 4px 14px;
-  border: 1px solid transparent;
+  padding: 0 $control-side;
+  border-width: 1px;
+  border-style: solid;
   border-radius: $control-radius;
 }
 
@@ -274,7 +275,7 @@ button {
   min-height: $control-inner;
   min-width: 20px;
   padding: 0 $control-side;
-  border: 1px solid transparent;
+  border: 1px solid @byo_control_line;
   border-radius: $control-radius;
   background: @byo_control;
   color: @byo_fg;
@@ -284,6 +285,7 @@ button {
 }
 button:hover {
   background: @byo_control_hover;
+  border-color: @byo_control_hover_line;
   color: @byo_fg;
 }
 button:active,
@@ -291,10 +293,11 @@ button:checked,
 button.toggle:checked,
 button.toggle:checked:hover {
   background: @byo_control_pressed;
+  border-color: transparent;
   color: @byo_fg;
 }
 button:backdrop {
-  border-color: transparent;
+  border-color: @byo_control_line;
   background: @byo_control;
   color: @byo_fg;
   box-shadow: none;
@@ -322,28 +325,59 @@ button.suggested-action,
 button.default,
 button.suggested-action:backdrop {
   background: @byo_accent;
+  border-color: @byo_accent_line;
   color: @byo_on_accent;
 }
 button.suggested-action:hover,
 button.default:hover {
   background: @byo_accent_hover;
+  border-color: @byo_accent_hover_line;
   color: @byo_on_accent;
 }
 button.suggested-action:active,
 button.default:active {
   background: @byo_accent_pressed;
+  border-color: transparent;
   color: @byo_on_accent;
 }
 button.destructive-action,
 button.destructive-action:backdrop {
   background: @byo_danger;
+  border-color: @byo_danger_line;
   color: @byo_on_danger;
 }
 button.destructive-action:hover {
   background: @byo_danger_hover;
+  border-color: @byo_danger_hover_line;
 }
 button.destructive-action:active {
   background: @byo_danger_pressed;
+  border-color: transparent;
+}
+/* A bit more light above than below, which one should hardly notice */
+button,
+button:hover,
+button:backdrop,
+button.suggested-action,
+button.suggested-action:hover,
+button.suggested-action:backdrop,
+button.default,
+button.default:hover,
+button.destructive-action,
+button.destructive-action:hover,
+button.destructive-action:backdrop {
+  background-image: linear-gradient(to bottom, alpha(white, 0.03), alpha(black, 0.03));
+}
+button:active,
+button:checked,
+button.toggle:checked,
+button.toggle:checked:hover,
+button:disabled,
+button:disabled:backdrop,
+button.suggested-action:active,
+button.default:active,
+button.destructive-action:active {
+  background-image: none;
 }
 button.flat,
 button.flat:backdrop,
@@ -500,13 +534,13 @@ spinbutton:not(.vertical) button.up {
   margin: 0 0 $control-half -22px;
   border-top-right-radius: $control-inside;
   background-image: -gtk-icontheme("byo-chevron-up-symbolic");
-  background-position: center 3px;
+  background-position: center 0;
 }
 spinbutton:not(.vertical) button.down {
   margin: $control-half 0 0 0;
   border-bottom-right-radius: $control-inside;
   background-image: -gtk-icontheme("byo-chevron-down-symbolic");
-  background-position: center -3px;
+  background-position: center -5px;
 }
 spinbutton:not(.vertical) button:hover {
   background-color: @byo_hover;
@@ -519,9 +553,11 @@ spinbutton:not(.vertical) button:disabled {
 }
 headerbar spinbutton:not(.vertical) button.up {
   margin-bottom: 13px;
+  background-position: center 3px;
 }
 headerbar spinbutton:not(.vertical) button.down {
   margin-top: 13px;
+  background-position: center -3px;
 }
 textview,
 textview text,

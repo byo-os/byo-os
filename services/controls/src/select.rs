@@ -6,6 +6,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::expand::{SHADED, control_height, control_text};
 use crate::state::{Daemon, expansion_prefix};
 
 struct Select {
@@ -61,14 +62,15 @@ impl Select {
                 get("class")
             ));
         }
-        let back = match (self.is_disabled(), is_active) {
-            (true, _) => "bg-control/40",
-            (_, true) => "bg-control-hover",
-            _ => "bg-control",
+        let (back, shaded) = match (self.is_disabled(), is_active) {
+            (true, _) => ("bg-control/40 border-control/40", ""),
+            (_, true) => ("bg-control-hover border-control-hover-line", SHADED),
+            _ => ("bg-control border-control-line", SHADED),
         };
+        let height = control_height(get("size"));
         let class = format!(
-            "flex-row items-center gap-group h-control pl-field pr-item rounded-control transition-colors duration-150 \
-             {back} {}",
+            "flex-row items-center gap-group {height} pl-field pr-[5px] rounded-control border \
+             transition-colors duration-150 {back} {shaded} {}",
             get("class")
         );
         self.with_class(class)
@@ -103,7 +105,11 @@ impl Select {
         em.upsert_with("view", &self.part("root"), &self.root_props(), |em| {
             let class = [Prop::val("class", "flex-1 min-w-0 overflow-clip")];
             em.upsert_with("view", &self.part("box"), &class, |em| {
-                let class = format!("text-sm whitespace-nowrap {color}");
+                let size = match self.props.get("variant").is_some_and(|v| v == "bubble") {
+                    true => "text-sm",
+                    false => control_text(self.props.get("size").map_or("", String::as_str)),
+                };
+                let class = format!("{size} whitespace-nowrap {color}");
                 let props = [
                     Prop::val("content", text.to_owned()),
                     Prop::val("class", class),

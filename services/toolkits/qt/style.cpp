@@ -107,6 +107,33 @@ QColor Style::buttonColor(const QStyleOption *option, bool isPrimary) const
     return m_look.color(isDown ? "control-pressed" : isOver ? "control-hover" : "control");
 }
 
+void Style::button(QPainter *painter, const QRectF &rect, const QStyleOption *option,
+                   bool isPrimary) const
+{
+    const qreal radius = m_look.size("control-radius");
+    const bool isDown = has(option, State_Sunken) || has(option, State_On);
+    if (isDown || !has(option, State_Enabled)) {
+        box(painter, rect, radius, buttonColor(option, isPrimary));
+        return;
+    }
+    const bool isOver = has(option, State_MouseOver);
+    const char *line = isPrimary ? (isOver ? "accent-hover-line" : "accent-line")
+                                 : (isOver ? "control-hover-line" : "control-line");
+    box(painter, rect, radius, buttonColor(option, isPrimary), m_look.color(line));
+    // A bit more light above than below, which one should hardly notice
+    QLinearGradient shade(rect.topLeft(), rect.bottomLeft());
+    shade.setColorAt(0, QColor(255, 255, 255, 8));
+    shade.setColorAt(0.499, QColor(255, 255, 255, 0));
+    shade.setColorAt(0.501, QColor(0, 0, 0, 0));
+    shade.setColorAt(1, QColor(0, 0, 0, 8));
+    painter->save();
+    painter->setRenderHint(QPainter::Antialiasing);
+    painter->setPen(Qt::NoPen);
+    painter->setBrush(shade);
+    painter->drawRoundedRect(rect, radius, radius);
+    painter->restore();
+}
+
 void Style::drawPrimitive(PrimitiveElement element, const QStyleOption *option,
                           QPainter *painter, const QWidget *widget) const
 {
@@ -122,7 +149,7 @@ void Style::drawPrimitive(PrimitiveElement element, const QStyleOption *option,
                 box(painter, rect, m_look.size("control-radius"), m_look.color("hover"));
             return;
         }
-        box(painter, rect, m_look.size("control-radius"), buttonColor(option, isDefault));
+        this->button(painter, rect, option, isDefault);
         return;
     }
     case PE_PanelButtonTool: {
@@ -495,7 +522,7 @@ void Style::drawComplexControl(ComplexControl control, const QStyleOptionComplex
             box(painter, rect, m_look.size("control-radius"), m_look.color("field"),
                 m_look.color(has(option, State_HasFocus) ? "accent" : "line"));
         else if (combo->frame)
-            box(painter, rect, m_look.size("control-radius"), buttonColor(option, false));
+            button(painter, rect, option, false);
         const QRect at = proxy()->subControlRect(control, option, SC_ComboBoxArrow, widget);
         arrow(painter, at, Qt::DownArrow, m_look.color(isEnabled ? "fg-muted" : "fg-faint"));
         return;
@@ -517,8 +544,9 @@ void Style::drawComplexControl(ComplexControl control, const QStyleOptionComplex
                                                    : QAbstractSpinBox::StepDownEnabled);
             if (can && option->activeSubControls == part)
                 box(painter, at.adjusted(1, 1, -1, -1), 4, m_look.color("hover"));
-            // Nearer to each other than the middle of each
-            arrow(painter, at.translated(0, isUp ? 3 : -3), isUp ? Qt::UpArrow : Qt::DownArrow,
+            // 4 px from the middle, so that they are near to each other in high ones, too
+            const int by = qMax(0, at.height() / 2 - 4);
+            arrow(painter, at.translated(0, isUp ? by : -by), isUp ? Qt::UpArrow : Qt::DownArrow,
                   m_look.color(can ? "fg-muted" : "fg-faint"));
         }
         return;
@@ -714,17 +742,17 @@ QSize Style::sizeFromContents(ContentsType type, const QStyleOption *option, con
         const auto *button = qstyleoption_cast<const QStyleOptionButton *>(option);
         if (button && !button->text.isEmpty())
             result.setWidth(qMax(size.width() + 2 * m_look.size("control-padding"), 72));
-        result.setHeight(qMax(size.height() + 12, m_look.size("control-size")));
+        result.setHeight(qMax(size.height() + 4, m_look.size("control-size")));
         return result;
     }
     case CT_LineEdit:
-        result.setHeight(qMax(result.height(), m_look.size("control-size")));
+        result.setHeight(qMax(size.height() + 2, m_look.size("control-size")));
         return result;
     case CT_ComboBox:
-        return {size.width() + 42, qMax(size.height() + 8, m_look.size("control-size"))};
+        return {size.width() + 42, qMax(size.height() + 4, m_look.size("control-size"))};
     case CT_SpinBox:
         // Its size is that of the field in it, which already has space around it.
-        return {size.width() + 24, qMax(option->fontMetrics.height() + 12, m_look.size("control-size"))};
+        return {size.width() + 24, qMax(option->fontMetrics.height() + 4, m_look.size("control-size"))};
     case CT_MenuItem: {
         const auto *item = qstyleoption_cast<const QStyleOptionMenuItem *>(option);
         if (!item)

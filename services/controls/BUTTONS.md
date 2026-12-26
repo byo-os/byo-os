@@ -8,13 +8,16 @@
 |---|---|
 | `label` | what is on it. Give one with an `icon`, too, for those who can't see that |
 | `variant` | `default`, `primary`, `danger`, `ghost` or `bubble` |
-| `size` | `sm`, `md`, `lg` or `xl` |
+| `size` | `sm`, `md`, `lg` or `xl`: 20, 24, 28 or 36 px high, as on a Mac |
 | `class` | more classes, for where it is and how large |
 | `pressed` | a flag: it looks pressed, such as while someone holds its key on the keyboard |
 | `icon` | names for [`byo-icons`](../icons/ICONS.md), shown instead of the label in bubbles and groups |
 | `disabled` | |
 
 It sends `!press`, with the `seat` that did it.
+
+Buttons that can be pressed have a hairline around them, and a bit more light above than below. It is so faint
+that one should hardly notice it. What is pressed, `disabled` or `ghost` is entirely flat.
 
 ## In toolbars
 

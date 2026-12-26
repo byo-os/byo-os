@@ -25,7 +25,8 @@ auto=As it is outside" value=auto
 | `progress-bar` | `value`, `max` (1), `label`, `detail`, `state=paused` or `error`. Without a `value`, it only shows that something goes on | |
 | `share-bar` | `options`, `total`, `legend`, `label`, `detail`, `size` (`sm`, `md`, `lg`), `selectable`, `value`. See [below](#shares) | `!change value=` |
 
-All of them can be `disabled`, and have a `class` for where they are. `options` has one per line,
+All of them can be `disabled`, and have a `class` for where they are. `select`, `segmented`, `tabs` and `stepper` are as
+high as [buttons](BUTTONS.md), and have the same `size`: `sm`, `md`, `lg` or `xl`. `options` has one per line,
 as `value=label`.
 
 If the app says a `value` or `checked`, only it can change that: it answers `!change` with a patch.

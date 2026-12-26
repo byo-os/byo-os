@@ -7,6 +7,7 @@ use std::io::{self, Write};
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
+use crate::expand::{SHADED, control_height, control_text};
 use crate::state::{Daemon, expansion_prefix, number};
 
 const KINDS: [&str; 8] = [
@@ -284,7 +285,7 @@ impl Form {
                         &[class(look)],
                         |em| {
                             let look = if is_chosen {
-                                "w-2 h-2 rounded-full bg-on-accent"
+                                "w-1.5 h-1.5 rounded-full bg-on-accent"
                             } else {
                                 "hidden"
                             };
@@ -305,7 +306,8 @@ impl Form {
 
     fn draw_segments(&self, em: &mut Em, root: &str, more: &str) -> io::Result<()> {
         let look = format!(
-            "flex-row h-control shrink-0 p-[3px] rounded-control bg-control {} {} {more}",
+            "flex-row {} shrink-0 p-[2px] rounded-control bg-control {} {} {more}",
+            control_height(self.get("size")),
             self.ring(),
             self.faint(),
         );
@@ -314,12 +316,16 @@ impl Form {
             for (i, (_, label)) in self.options().iter().enumerate() {
                 let part = format!("option{i}");
                 let (back, color) = match (chosen == Some(i), self.is_hovered(&part)) {
-                    (true, _) => ("bg-raised dark:bg-line-strong shadow-sm", "text-fg"),
-                    (_, true) => ("bg-control-hover/60", "text-fg"),
-                    _ => ("bg-control-hover/0", "text-fg-muted"),
+                    (true, _) => (
+                        "bg-raised border-control-line dark:bg-line-strong \
+                         dark:border-line-strong shadow-sm",
+                        "text-fg",
+                    ),
+                    (_, true) => ("bg-control-hover/60 border-control-hover/60", "text-fg"),
+                    _ => ("bg-control-hover/0 border-control-hover/0", "text-fg-muted"),
                 };
                 let look = format!(
-                    "flex-1 items-center justify-center px-3 rounded-concentric \
+                    "flex-1 items-center justify-center px-3 rounded-concentric border \
                      transition-colors duration-150 {back}"
                 );
                 let props = [
@@ -327,7 +333,8 @@ impl Form {
                     Prop::val("events", "pointerenter, pointerleave"),
                 ];
                 em.upsert_with("view", &self.part(&part), &props, |em| {
-                    let look = format!("text-sm font-medium whitespace-nowrap {color}");
+                    let size = control_text(self.get("size"));
+                    let look = format!("{size} font-medium whitespace-nowrap {color}");
                     text(em, &self.part(&format!("label{i}")), label, &look)
                 })?;
             }
@@ -365,8 +372,13 @@ impl Form {
 
     fn draw_stepper(&self, em: &mut Em) -> io::Result<()> {
         let look = format!(
-            "flex-row items-center h-control shrink-0 rounded-control bg-control overflow-clip \
-             {} {} {}",
+            "flex-row items-center {} shrink-0 rounded-control border bg-control overflow-clip \
+             {} {} {} {}",
+            control_height(self.get("size")),
+            match self.is("disabled") {
+                true => "border-control".to_owned(),
+                false => format!("border-control-line {SHADED}"),
+            },
             self.ring(),
             self.faint(),
             self.get("class")
@@ -381,7 +393,7 @@ impl Form {
                 let color = if is_possible { "bg-fg" } else { "bg-fg-faint" };
                 let props = [
                     class(format!(
-                        "relative w-8 h-full shrink-0 items-center justify-center {back}"
+                        "relative w-7 h-full shrink-0 items-center justify-center {back}"
                     )),
                     Prop::val(
                         "events",
@@ -402,8 +414,11 @@ impl Form {
             let look = [class("flex-1 min-w-10 px-1 items-center justify-center")];
             em.upsert_with("view", &self.part("box"), &look, |em| {
                 let value = format!("{}{}", show(self.amount()), self.get("unit"));
-                let look = "text-sm text-fg whitespace-nowrap";
-                text(em, &self.part("value"), &value, look)
+                let look = format!(
+                    "{} text-fg whitespace-nowrap",
+                    control_text(self.get("size"))
+                );
+                text(em, &self.part("value"), &value, &look)
             })?;
             button(em, "more", 1.0)
         })

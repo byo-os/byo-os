@@ -102,6 +102,11 @@ const GRAYS: [(&str, [u16; 4]); 17] = [
 impl Theme {
     /// A color by its name. `None` if it isn't one of these.
     pub fn color(&self, name: &str) -> Option<Color> {
+        // The outline of something that has another color
+        if let Some(fill) = name.strip_suffix("-line") {
+            let much = if self.has_contrast { 0.4 } else { 0.08 };
+            return Some(self.color(fill)?.mix(&self.color("fg")?, much));
+        }
         if let Some((_, shades)) = GRAYS.iter().find(|(n, _)| *n == name) {
             let at = usize::from(self.is_light) + 2 * usize::from(self.has_contrast);
             let color = match shades[at] {
@@ -147,7 +152,7 @@ impl Theme {
 /// How round corners are, in pixels, for classes such as `rounded-control`
 const CORNERS: [(&str, f32); 6] = [
     // Buttons, and where one can write
-    ("control", 8.0),
+    ("control", 6.0),
     ("check", 4.0),
     // One of a list or a menu
     ("item", 6.0),
@@ -156,10 +161,14 @@ const CORNERS: [(&str, f32); 6] = [
     ("window", 12.0),
 ];
 
-/// How large things are with text of the usual size, for classes such as `h-control`
-const SIZES: [(&str, f32); 4] = [
-    ("control", 34.0),
-    ("check", 20.0),
+/// How large things are with text of the usual size, for classes such as `h-control`. Those of
+/// controls are what small, regular, large and extra large ones have on a Mac.
+const SIZES: [(&str, f32); 7] = [
+    ("control", 24.0),
+    ("control-sm", 20.0),
+    ("control-lg", 28.0),
+    ("control-xl", 36.0),
+    ("check", 16.0),
     ("item", 28.0),
     // Of sliders and progress bars
     ("track", 8.0),
@@ -167,8 +176,8 @@ const SIZES: [(&str, f32); 4] = [
 
 /// How far what is in something is from its edges, for classes such as `px-control`
 const PADDINGS: [(&str, f32); 5] = [
-    ("control", 16.0),
-    ("field", 12.0),
+    ("control", 12.0),
+    ("field", 8.0),
     ("item", 8.0),
     ("menu", 6.0),
     // Between things that belong together, such as a box and its label
@@ -192,7 +201,7 @@ impl Theme {
 }
 
 /// The names of those that aren't in [`GRAYS`]
-const OTHERS: [&str; 12] = [
+const OTHERS: [&str; 18] = [
     "accent",
     "accent-hover",
     "accent-pressed",
@@ -205,6 +214,12 @@ const OTHERS: [&str; 12] = [
     "on-danger",
     "success",
     "warning",
+    "control-line",
+    "control-hover-line",
+    "accent-line",
+    "accent-hover-line",
+    "danger-line",
+    "danger-hover-line",
 ];
 
 /// Tell programs that draw by themselves how everything looks: colors, corners, sizes, paddings
@@ -352,6 +367,13 @@ mod tests {
         }
         assert!(luminance(&light, "surface") > luminance(&DEFAULT, "surface"));
         assert_eq!(DEFAULT.color("nothing"), None);
+        assert_eq!(DEFAULT.color("nothing-line"), None);
+        for name in OTHERS {
+            assert!(DEFAULT.color(name).is_some(), "{name}");
+        }
+        // An outline is always a bit nearer to the text.
+        assert!(luminance(&DEFAULT, "control-line") > luminance(&DEFAULT, "control"));
+        assert!(luminance(&light, "control-line") < luminance(&light, "control"));
     }
 
     #[test]
