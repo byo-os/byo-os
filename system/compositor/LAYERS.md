@@ -96,6 +96,7 @@ the view covers an `inset` one.
 Text and pictures have more detail than there are pixels for if a group is drawn smaller, such as a window in the
 overview or in the dock. So a group with a scale below 0.75 is drawn at its natural size first. Then `reduce.wgsl`
 makes the average of all that a pixel covers, and puts it into the group's texture. Everything else only knows that one.
+A view whose own `scale` is below that becomes a group for as long as it is.
 
 - While a window shrinks, its natural size stays the same, and so do its pixels and the size of what it is drawn into.
 - Below a scale of 0.2, half of the natural size is enough. All such groups together have at most as many pixels as two

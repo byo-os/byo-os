@@ -3057,4 +3057,19 @@ fn small_groups_are_drawn_with_more_pixels() {
     send(&mut app, "@view r scale=0.8");
     app.update();
     assert_eq!(drawing(&app).reduction(), None);
+    // A view that is small itself gets a picture of its own.
+    assert!(app.world().get::<Group>(find(&app, "r").unwrap()).is_none());
+    send(&mut app, "@view r scale=0.5");
+    app.update();
+    assert_eq!(
+        app.world()
+            .get::<Drawing>(get::<Group>(&app, "r").camera)
+            .unwrap()
+            .drawn
+            .density,
+        2.0
+    );
+    send(&mut app, "@view r scale=1");
+    app.update();
+    assert!(app.world().get::<Group>(find(&app, "r").unwrap()).is_none());
 }

@@ -430,12 +430,23 @@ pub fn inherit_matte(
 #[allow(clippy::type_complexity)]
 pub fn update_groups(
     mut commands: Commands,
-    nodes: Query<(Entity, &Effects, Has<NestedLayer>, Has<Alone>, Has<Group>), With<Node>>,
+    nodes: Query<
+        (
+            Entity,
+            &Effects,
+            &UiTransform,
+            Has<NestedLayer>,
+            Has<Alone>,
+            Has<Group>,
+        ),
+        With<Node>,
+    >,
     mut images: ResMut<Assets<Image>>,
     mut materials: ResMut<Assets<GroupMaterial>>,
 ) {
-    for (entity, effects, nested, alone, has_group) in &nodes {
-        let needs_group = nested || alone || effects.needs_group();
+    for (entity, effects, transform, nested, alone, has_group) in &nodes {
+        let needs_group =
+            nested || alone || effects.needs_group() || detail::is_small(transform.scale);
         if needs_group == has_group {
             continue;
         }

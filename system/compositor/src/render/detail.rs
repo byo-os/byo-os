@@ -131,6 +131,12 @@ pub fn scale_of(transform: Mat2) -> f32 {
     transform.determinant().abs().sqrt()
 }
 
+/// Whether something of this scale has to be drawn larger, and so into a picture of its own
+pub fn is_small(scale: Vec2) -> bool {
+    let scale = scale.x.abs().max(scale.y.abs());
+    scale > 0.0 && scale < SMALL
+}
+
 /// How many pixels something gets for one of the window, in each direction, if there are enough
 fn wanted(scale: f32) -> f32 {
     match scale {
