@@ -768,6 +768,12 @@ NetworkManager, BlueZ and UPower. Others show them, and change them with `.set` 
 `byo-calendar` reads and writes folders of `.ics` files, reminds of what is in them, and answers `?events`. The app for
 them is `byo-agenda`. See [`services/calendar/CALENDAR.md`](services/calendar/CALENDAR.md).
 
+### Passwords
+
+`byo-passwords` keeps them in encrypted files, which KeePass and its relatives can open, too, and asks for the password of
+those itself. Only programs with the profile `passwords` get what is in them, with `?entries` and `?secret`. The app is
+`byo-keyring`. See [`services/passwords/PASSWORDS.md`](services/passwords/PASSWORDS.md).
+
 ### Search
 
 `byo-search` finds files by name and content (from the index of LocalSearch, if it is there), with

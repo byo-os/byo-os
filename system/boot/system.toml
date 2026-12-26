@@ -101,6 +101,11 @@ command = "byo-search"
 name = "calendar"
 command = "byo-calendar"
 
+# Passwords, in encrypted files
+[[process]]
+name = "passwords"
+command = "byo-passwords"
+
 # Sound, networks, Bluetooth, the battery and how bright the screen is
 [[process]]
 name = "hardware"
@@ -142,3 +147,8 @@ profile = "hardware"
 [[match]]
 process = "app-byo-agenda*"
 profile = "calendar"
+
+# The app for passwords
+[[match]]
+process = "app-byo-keyring*"
+profile = "passwords"

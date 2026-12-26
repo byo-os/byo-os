@@ -1,0 +1,28 @@
+[package]
+name = "byo-passwords"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+aes = "0.8"
+argon2 = "0.5"
+base64 = "0.22"
+byo.workspace = true
+byo-kit.workspace = true
+cbc = { version = "0.1", features = ["alloc"] }
+chacha20 = "0.9"
+flate2 = "1"
+getrandom = "0.3"
+hmac = "0.12"
+jiff = "0.2"
+quick-xml = "0.37"
+notify = "8"
+rustix = { version = "1", features = ["process"] }
+salsa20 = "0.10"
+sha1 = "0.10"
+sha2 = "0.10"
+subtle = "2"
+tracing.workspace = true
+tracing-subscriber.workspace = true
+twofish = "0.7"
+zeroize = "1"

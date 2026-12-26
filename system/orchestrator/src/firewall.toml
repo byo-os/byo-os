@@ -35,6 +35,7 @@ rules = [
   "deny  ask     search?*",
   # Where someone will be, and with whom
   "deny  ask     calendars,calendar?*",
+  "deny  ask     vaults,vault?*",
   # What others write to their consoles, and what is typed there
   "deny  ask     session?output,type,size",
   # Where something is, such as for a menu next to it
@@ -79,6 +80,10 @@ rules = [
 # Shows calendars and changes them
 [profile.calendar]
 rules = ["allow observe calendar", "allow ask calendars,calendar?*"]
+
+# Gets to know passwords once their file is unlocked, and changes them
+[profile.passwords]
+rules = ["allow ask vaults,vault?*"]
 
 # Shows consoles of apps
 [profile.console]

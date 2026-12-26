@@ -56,5 +56,6 @@ audio/x-wavpack=byo-player.desktop
 audio/x-mpegurl=byo-player.desktop
 audio/x-scpls=byo-player.desktop
 application/ogg=byo-player.desktop
+application/x-keepass2=byo-keyring.desktop
 text/calendar=byo-agenda.desktop
 x-scheme-handler/byo-calendar=byo-agenda.desktop

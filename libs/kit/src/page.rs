@@ -163,6 +163,12 @@ impl Part {
             made: page.made,
         }
     }
+
+    /// Put it into another one.
+    pub fn draw(self, page: &mut Page) {
+        page.commands.extend(self.commands);
+        page.made.extend(self.made);
+    }
 }
 
 impl Parts {

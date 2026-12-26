@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Passwords
+GenericName=Password Manager
+Comment=Keeps passwords and codes, encrypted
+Keywords=password;login;account;security;code;otp;2fa;keepass;keyring;
+Icon=dialog-password
+Exec=byo-keyring %F
+Categories=Utility;Security;
+MimeType=application/x-keepass2;
+StartupWMClass=org.byo.Passwords
+X-BYO-Protocol=true
+OnlyShowIn=BYO;

@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "apps/agenda",
+    "apps/keyring",
     "apps/commands",
     "apps/desktop",
     "apps/explorer",
@@ -19,6 +20,7 @@ members = [
     "system/orchestrator",
     "services/apps",
     "services/calendar",
+    "services/passwords",
     "services/clipboard",
     "services/controls",
     "services/dbus",
@@ -57,3 +59,10 @@ bytes = "1"
 [profile.dev.package.smithay]
 debug-assertions = false
 overflow-checks = false
+
+# Opening files with passwords takes a while on purpose, but not that long.
+[profile.dev.package.argon2]
+opt-level = 3
+
+[profile.dev.package.blake2]
+opt-level = 3
