@@ -418,6 +418,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                     val("placeholder", hint),
                     val("purpose", "url"),
                     val("events", "input,change"),
+                    val("variant", "bubble"),
                     val("class", "flex-1 min-w-0"),
                 ];
                 page.put("text-field", &format!("address-{n}"), &props);
@@ -516,6 +517,7 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
             val("placeholder", "Find in this page"),
             val("spelling", "off"),
             val("events", "input,change"),
+            val("variant", "bubble"),
             val("class", "flex-1 min-w-0 max-w-[320px]"),
         ];
         page.put("text-field", id, &props);

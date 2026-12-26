@@ -233,6 +233,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
             val("placeholder", "Search"),
             val("spelling", "off"),
             val("events", "input"),
+            val("variant", "bubble"),
             val("class", "w-full"),
         ];
         page.put("text-field", id, &props);
@@ -673,7 +674,7 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
             val("placeholder", "Name"),
             val("spelling", "off"),
             val("events", "input,change"),
-            val("class", "w-32 shrink-0"),
+            val("class", "w-36 shrink-0"),
         ];
         let mut value = vec![
             val("value", extra.shown.as_str()),

@@ -233,6 +233,7 @@ fn bar(map: &Map) -> Vec<Part> {
                     val("placeholder", "Name, code or character"),
                     val("spelling", "off"),
                     val("events", "input"),
+                    val("variant", "bubble"),
                     val("class", "w-full"),
                 ];
                 page.put("text-field", "find", &props);

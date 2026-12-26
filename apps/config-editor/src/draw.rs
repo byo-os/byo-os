@@ -275,6 +275,7 @@ fn side(app: &App) -> Vec<Part> {
                 val("placeholder", "Find in everything"),
                 val("spelling", "off"),
                 val("events", "input,change"),
+                val("variant", "bubble"),
                 val("class", "w-full"),
             ];
             page.put("text-field", id, &props);

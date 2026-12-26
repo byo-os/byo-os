@@ -272,6 +272,7 @@ fn top(app: &App) -> Vec<Part> {
             val("value", &*app.text),
             val("spelling", "off"),
             val("events", "input,change"),
+            val("variant", "bubble"),
             val("class", "w-full"),
         ];
         page.put("text-field", id, &props);

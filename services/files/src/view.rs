@@ -763,6 +763,7 @@ impl View {
                         val("placeholder", format!("Search in {}", name_of(folder))),
                         val("spelling", "off"),
                         val("events", "input,change"),
+                        val("variant", "bubble"),
                         val("class", "w-full"),
                     ];
                     page.put("text-field", &id("query"), &props);

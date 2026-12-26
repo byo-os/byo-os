@@ -372,7 +372,8 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
                 val("placeholder", "Search"),
                 val("spelling", "off"),
                 val("events", "input"),
-                val("class", "w-32 shrink-0"),
+                val("variant", "bubble"),
+                val("class", "w-36 shrink-0"),
             ];
             page.put("text-field", &find, &props);
         });

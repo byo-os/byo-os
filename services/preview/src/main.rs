@@ -351,7 +351,7 @@ fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         };
         let mut props = vec![
             val("path", shown.job.path.to_string_lossy()),
-            val("class", "w-full h-full"),
+            val("class", "w-full h-full rounded-concentric"),
             flag("controls"),
         ];
         if is_at_once {
