@@ -37,7 +37,7 @@ enum Input {
     /// Something at a path isn't as it was.
     Changed(PathBuf),
     /// How far something is, by its number
-    Progress(u64, String),
+    Progress(u64, ops::Progress),
     Done(u64, ops::Done),
     /// How large all is that a view has selected
     Measured(String, Vec<PathBuf>, Measured),
@@ -117,7 +117,7 @@ impl Files {
                     self.show_changes(&path);
                 }
             }
-            Input::Progress(number, text) => self.progress(number, text),
+            Input::Progress(number, progress) => self.progress(number, progress),
             Input::Done(number, done) => self.done(number, done),
             Input::Measured(id, paths, measured) => {
                 let mut page = Page::new(&mut self.icons);
@@ -270,6 +270,10 @@ impl Files {
     /// Returns what to answer.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> Vec<Prop> {
         let local = id.split_once(':').map_or(id, |(_, local)| local);
+        if local.starts_with("job") {
+            self.task_event(kind, local);
+            return vec![val("handled", "true")];
+        }
         if local.starts_with("drag") {
             if kind == "dragend" {
                 self.end_drag(local, get(props, "action").is_none());

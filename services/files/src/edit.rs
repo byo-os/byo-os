@@ -225,7 +225,7 @@ impl View {
                 &[("no", "Cancel", "default"), ("yes", "Delete", "danger")],
             ),
         };
-        let class = "flex-row items-center gap-2 px-3 h-11 shrink-0 border-t border-line bg-raised";
+        let class = "flex-row items-center gap-2 px-3 h-11 shrink-0 border-t border-line";
         page.view(&id("status"), class, |page| {
             page.view(
                 &id("status-space"),

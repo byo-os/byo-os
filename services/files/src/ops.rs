@@ -7,6 +7,7 @@ use std::io::{self, Read, Write};
 use std::os::unix::ffi::OsStrExt;
 use std::os::unix::fs::{DirBuilderExt, MetadataExt};
 use std::path::{Path, PathBuf};
+use std::sync::atomic::{AtomicBool, Ordering};
 use std::time::{Duration, Instant};
 
 use rustix::fs::{CWD, RenameFlags, renameat_with};
@@ -30,13 +31,41 @@ pub enum Job {
 }
 
 impl Job {
-    /// What it does, for people. `count` is how many it has done.
-    pub fn describe(&self, count: usize, size: u64) -> String {
-        let what = match self {
+    fn what(&self) -> &'static str {
+        match self {
             Self::Copy(..) => "Copying",
             Self::Move(..) | Self::Rename(_) => "Moving",
             Self::Trash(_) | Self::Delete(_) => "Deleting",
+        }
+    }
+
+    /// What it does, and where to, for people who look at something else
+    pub fn title(&self) -> (String, String) {
+        let name = |p: &Path| {
+            p.file_name()
+                .unwrap_or_default()
+                .to_string_lossy()
+                .into_owned()
         };
+        let (count, first, to) = match self {
+            Self::Copy(all, to) | Self::Move(all, to) => (all.len(), all.first(), Some(to)),
+            Self::Rename(all) => (all.len(), all.first().map(|(from, _)| from), None),
+            Self::Trash(all) | Self::Delete(all) => (all.len(), all.first(), None),
+        };
+        let files = match first {
+            Some(first) if count == 1 => format!("“{}”", name(first)),
+            _ => format!("{count} files"),
+        };
+        let to = to.map(|to| match *to == home() {
+            true => "To Home".to_owned(),
+            false => format!("To “{}”", name(to)),
+        });
+        (format!("{} {files}", self.what()), to.unwrap_or_default())
+    }
+
+    /// How far it is, for people. `count` is how many it has done.
+    pub fn describe(&self, count: usize, size: u64) -> String {
+        let what = self.what();
         let count = match count {
             0 | 1 => String::new(),
             count => format!(" {count} files"),
@@ -59,13 +88,53 @@ pub struct Done {
     pub error: Option<String>,
 }
 
+/// How far something is
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Progress {
+    pub text: String,
+    /// In bytes. Without a `total`, nobody knows how much there is.
+    pub done: u64,
+    pub total: u64,
+}
+
+/// What someone wants from something that runs
+#[derive(Debug, Default)]
+pub struct Control {
+    is_stopped: AtomicBool,
+    is_paused: AtomicBool,
+}
+
+impl Control {
+    pub fn stop(&self) {
+        self.is_stopped.store(true, Ordering::Relaxed);
+    }
+
+    pub fn pause(&self, is_paused: bool) {
+        self.is_paused.store(is_paused, Ordering::Relaxed);
+    }
+
+    /// Whether to go on. It takes as long as there is a break.
+    pub fn goes_on(&self) -> bool {
+        loop {
+            if self.is_stopped.load(Ordering::Relaxed) {
+                return false;
+            }
+            if !self.is_paused.load(Ordering::Relaxed) {
+                return true;
+            }
+            std::thread::sleep(Duration::from_millis(50));
+        }
+    }
+}
+
 /// What is being done, and who wants to know about it.
 struct Work<'a> {
     job: &'a Job,
-    /// Gets a text now and then, and says whether to go on.
-    tell: &'a mut dyn FnMut(Option<String>) -> bool,
+    /// Is told how far it is now and then, and says whether to go on.
+    tell: &'a mut dyn FnMut(Option<Progress>) -> bool,
     count: usize,
     size: u64,
+    total: u64,
     told: Instant,
 }
 
@@ -75,23 +144,59 @@ impl Work<'_> {
         if is_time {
             self.told = Instant::now();
         }
-        let text = is_time.then(|| self.job.describe(self.count, self.size));
-        match (self.tell)(text) {
+        let progress = is_time.then(|| Progress {
+            text: self.job.describe(self.count, self.size),
+            done: self.size,
+            total: self.total.max(self.size),
+        });
+        match (self.tell)(progress) {
             true => Ok(()),
             false => Err(io::ErrorKind::Interrupted.into()),
         }
     }
+
+    /// Find out how much there is to copy. What can't be read is found out about later.
+    fn measure(&mut self, path: &Path) -> io::Result<()> {
+        self.step()?;
+        let Ok(info) = fs::symlink_metadata(path) else {
+            return Ok(());
+        };
+        if info.is_file() {
+            self.total += info.len();
+        } else if info.is_dir()
+            && let Ok(all) = fs::read_dir(path)
+        {
+            for entry in all.flatten() {
+                self.measure(&entry.path())?;
+            }
+        }
+        Ok(())
+    }
 }
 
 /// It stops at the first thing that doesn't work. What was done until then stays.
-pub fn run(job: &Job, tell: &mut dyn FnMut(Option<String>) -> bool) -> Done {
+pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
     let mut work = Work {
         job,
         tell,
         count: 0,
         size: 0,
+        total: 0,
         told: Instant::now(),
     };
+    let disk = |p: &Path| fs::symlink_metadata(p).map(|i| i.dev()).ok();
+    let copied: Vec<&PathBuf> = match job {
+        Job::Copy(all, _) => all.iter().collect(),
+        // Only its name changes on the same disk.
+        Job::Move(all, to) => all.iter().filter(|p| disk(p) != disk(to)).collect(),
+        _ => Vec::new(),
+    };
+    if copied.iter().any(|path| work.measure(path).is_err()) {
+        return Done {
+            error: Some(String::new()),
+            ..Done::default()
+        };
+    }
     let mut done = Done::default();
     let mut moved = Vec::new();
     let mut each = |from: &Path, f: &mut dyn FnMut(&mut Work) -> io::Result<()>| {
@@ -472,6 +577,30 @@ mod tests {
 
     fn go(job: Job) -> Done {
         run(&job, &mut |_| true)
+    }
+
+    #[test]
+    fn how_far_it_is() {
+        let root = std::env::temp_dir().join(format!("byo-far-{}", std::process::id()));
+        fs::create_dir_all(root.join("a")).unwrap();
+        fs::write(root.join("a/x"), vec![0; 3000]).unwrap();
+        let job = Job::Copy(vec![root.join("a")], root.clone());
+        assert_eq!(job.title().0, "Copying “a”");
+        // Someone stops it once it is known how much there is.
+        let mut told = Vec::new();
+        let done = run(&job, &mut |progress| {
+            std::thread::sleep(Duration::from_millis(130));
+            told.extend(progress);
+            told.last().is_none_or(|p: &Progress| p.done < 3000)
+        });
+        assert_eq!(
+            told.last().map(|p| (p.done, p.total)),
+            Some((3000, 3000)),
+            "{told:?}"
+        );
+        assert_eq!(done.error.as_deref(), Some(""));
+        assert_eq!(fs::read_dir(&root).unwrap().count(), 1);
+        fs::remove_dir_all(root).unwrap();
     }
 
     #[test]

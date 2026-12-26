@@ -7,16 +7,17 @@ use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::mpsc::Sender;
+use std::time::{Duration, Instant};
 
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::Prop;
-use byo_kit::out::val;
+use byo_kit::out::{clean, val};
 use byo_kit::props::{get, has};
 use byo_kit::uri;
 
 use crate::folder::{Bookmarks, Entry};
-use crate::ops::{self, Done, Job};
+use crate::ops::{self, Control, Done, Job, Progress};
 use crate::page::{Files as _, Page};
 use crate::panel::{Measured, measure};
 use crate::view::{Act, Status, join_paths};
@@ -46,9 +47,20 @@ enum Way {
 struct Running {
     /// The object that it was done in
     object: String,
-    stop: Arc<AtomicBool>,
+    control: Arc<Control>,
     way: Way,
+    started: Instant,
+    /// What to call it, for people who look at something else
+    title: (String, String),
+    /// There is a `task` for it.
+    is_shown: bool,
 }
+
+/// How long something takes before everyone is told about it
+const SOON: Duration = Duration::from_millis(700);
+
+/// Nobody still looks after that, so they are told that it is done.
+const LONG: Duration = Duration::from_secs(8);
 
 struct Clip {
     id: String,
@@ -203,39 +215,87 @@ impl Files {
     }
 
     fn run_as(&mut self, object: &str, job: Job, way: Way) {
-        self.start_work(object, way, move |tell| ops::run(&job, tell));
+        let title = job.title();
+        self.start_work(object, way, title, move |tell| ops::run(&job, tell));
     }
 
     fn start_work(
         &mut self,
         object: &str,
         way: Way,
-        f: impl FnOnce(&mut dyn FnMut(Option<String>) -> bool) -> Done + Send + 'static,
+        title: (String, String),
+        f: impl FnOnce(&mut dyn FnMut(Option<Progress>) -> bool) -> Done + Send + 'static,
     ) {
         let number = self.work.number();
-        let stop = Arc::new(AtomicBool::new(false));
+        let control = Arc::new(Control::default());
         let running = Running {
             object: object.to_owned(),
-            stop: stop.clone(),
+            control: control.clone(),
             way,
+            started: Instant::now(),
+            title,
+            is_shown: false,
         };
         self.work.running.insert(number, running);
         let sender = self.work.sender.clone();
         std::thread::spawn(move || {
-            let done = f(&mut |text| {
-                if let Some(text) = text {
-                    let _ = sender.send(Input::Progress(number, text));
+            let done = f(&mut |progress| {
+                if let Some(progress) = progress {
+                    let _ = sender.send(Input::Progress(number, progress));
                 }
-                !stop.load(Ordering::Relaxed)
+                control.goes_on()
             });
             let _ = sender.send(Input::Done(number, done));
         });
     }
 
-    pub fn progress(&mut self, number: u64, text: String) {
-        if let Some(running) = self.work.running.get(&number) {
-            let object = running.object.clone();
-            self.say(&object, Some(Status::Busy(text)));
+    pub fn progress(&mut self, number: u64, progress: Progress) {
+        let Some(running) = self.work.running.get_mut(&number) else {
+            return;
+        };
+        let object = running.object.clone();
+        if running.is_shown || running.started.elapsed() >= SOON {
+            let id = format!("job{number}");
+            let mut props = Vec::new();
+            if progress.total > 0 {
+                props.push(val("done", progress.done.to_string()));
+                props.push(val("total", progress.total.to_string()));
+            }
+            if running.is_shown {
+                self.out.batch(|em| em.patch("task", &id, &props));
+            } else {
+                running.is_shown = true;
+                let (title, status) = &running.title;
+                props.extend([
+                    val("title", clean(title, 200)),
+                    val("status", clean(status, 200)),
+                    val("unit", "bytes"),
+                    val("icon", "fd:edit-copy"),
+                    val("app-id", "byo-explorer"),
+                    val("can", "pause cancel"),
+                ]);
+                self.out.batch(|em| em.upsert("task", &id, &props));
+            }
+        }
+        self.say(&object, Some(Status::Busy(progress.text)));
+    }
+
+    /// Someone did something with the `task` of what runs.
+    pub fn task_event(&mut self, kind: &str, id: &str) {
+        let number = id.strip_prefix("job").and_then(|n| n.parse().ok());
+        let running = number.and_then(|n: u64| self.work.running.get(&n));
+        match (kind, running) {
+            ("pause" | "resume", Some(running)) => {
+                let is_paused = kind == "pause";
+                running.control.pause(is_paused);
+                let state = if is_paused { "paused" } else { "running" };
+                let state = [val("state", state)];
+                self.out.batch(|em| em.patch("task", id, &state));
+            }
+            ("cancel", Some(running)) => running.control.stop(),
+            // It was only there to be read.
+            ("close", None) => self.out.batch(|em| em.destroy("task", id)),
+            _ => {}
         }
     }
 
@@ -254,7 +314,20 @@ impl Files {
             }
         }
         // Stopping it isn't an error.
+        let is_stopped = done.error.as_deref() == Some("");
         let error = done.error.filter(|e| !e.is_empty());
+        if running.is_shown {
+            let id = format!("job{number}");
+            let is_long = running.started.elapsed() >= LONG && !is_stopped;
+            self.out.batch(|em| match &error {
+                Some(error) => {
+                    let props = [val("state", "failed"), val("status", clean(error, 300))];
+                    em.patch("task", &id, &props)
+                }
+                None if is_long => em.patch("task", &id, &[val("state", "done")]),
+                None => em.destroy("task", &id),
+            });
+        }
         self.say(&running.object, error.map(Status::Error));
         if !done.made.is_empty() {
             self.expect(&running.object, done.made, None);
@@ -336,7 +409,7 @@ impl Files {
             Act::Stop => {
                 let running = self.work.running.values();
                 for running in running.filter(|r| r.object == object) {
-                    running.stop.store(true, Ordering::Relaxed);
+                    running.control.stop();
                 }
             }
             Act::Menu(at, for_files) => self.open_menu(object, at, for_files, seat),
@@ -602,7 +675,8 @@ impl Files {
             };
             format!("Pasted.{end}")
         });
-        self.start_work(&pasting.object, Way::New, move |_| {
+        let title = ("Pasting".to_owned(), String::new());
+        self.start_work(&pasting.object, Way::New, title, move |_| {
             let made = match file {
                 Some(file) => ops::write_new(&folder, &name, file),
                 None => ops::write_new(&folder, &name, &*data),
