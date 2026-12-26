@@ -27,6 +27,7 @@ hidden if there is only one tab.
 | `orientation=vertical` | The tabs are in a sidebar, which is `sidebar-width` wide (200) |
 | `bar=always`, `bar=never` | There is a bar even for one tab, or none at all, such as in full screen |
 | `detachable` | Tabs can be dragged out of the window, and into others of the app that have this |
+| `group` | Tabs only get into views with the same one, such as private windows of a browser. Without it, into all that have none |
 | `pinnable` | The menu has “Pin tab” |
 | `active` | The ID of the tab that is shown |
 | `order` | The IDs of all tabs, such as `"t2 t1"` |
@@ -85,7 +86,8 @@ then only its picture in the overview, such as an `image` or a `thumbnail`:
 ## The overview
 
 It has a small picture of each tab, and a field to search for titles. The pictures are the pages themselves, so they are
-always as they would be, and nothing has to be drawn for them. Enter shows the first that was found. Escape closes it.
+always as they would be, and nothing has to be drawn for them. An app that stops drawing what nobody sees can go on with it
+between `!overview open` and the next `!overview`, or leave the last picture there. Enter shows the first that was found. Escape closes it.
 Its field has the focus as long as it is open.
 
 ## Keys

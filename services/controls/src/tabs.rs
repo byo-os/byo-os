@@ -178,8 +178,11 @@ fn client(id: &str) -> &str {
 }
 
 /// Whether the tabs of another view can come to this one
-fn is_beside(id: &str, other_id: &str, other: &View) -> bool {
-    id != other_id && client(id) == client(other_id) && other.is("detachable")
+fn is_beside((id, view): (&str, &View), (other_id, other): (&str, &View)) -> bool {
+    id != other_id
+        && client(id) == client(other_id)
+        && other.is("detachable")
+        && view.get("group") == other.get("group")
 }
 
 /// In a sequence of its own, so that the next key already goes there
@@ -940,8 +943,8 @@ impl Tabs {
             let has_several = view.tabs.len() > 1;
             let can_leave = view.is("detachable");
             let mut others = self.views.iter();
-            let has_others =
-                others.any(|(o, other)| is_beside(id, o, other) && !other.tabs.is_empty());
+            let has_others = others
+                .any(|(o, other)| is_beside((id, view), (o, other)) && !other.tabs.is_empty());
             // Each with whether there is such a thing here, and whether it can be done now
             let actions = [
                 ("previous-tab", true, has_several),
@@ -1022,7 +1025,7 @@ impl Tabs {
                 let others = self
                     .views
                     .iter()
-                    .filter(|(o, other)| is_beside(id, o, other));
+                    .filter(|(o, other)| is_beside((id, view), (o, other)));
                 let mut others: Vec<_> = others.collect();
                 others.sort_by_key(|(id, _)| *id);
                 let tabs = others.iter().flat_map(|(_, other)| other.list());
@@ -1035,7 +1038,14 @@ impl Tabs {
                         props.extend(seat.clone());
                         em.event("attach", daemon.next_seq("attach"), id, &props)?;
                     }
-                    Ok(())
+                    // What was moved is in front in most apps, but nobody has asked for that here.
+                    match view.tab(view.active()) {
+                        Some(tab) => {
+                            let seq = daemon.next_seq("select");
+                            em.event("select", seq, &tab.id, seat.as_slice())
+                        }
+                        None => Ok(()),
+                    }
                 })?;
                 Ok(true)
             }
@@ -1436,15 +1446,18 @@ impl Tabs {
         let Some((from, _)) = drag.filter(|(from, _)| client(from) == client(id)) else {
             return Ok(false.into());
         };
-        let held = self.views.get(&from).and_then(|v| v.held.as_ref());
-        let Some(name) = held.map(|h| h.tab.clone()) else {
+        let held = self
+            .views
+            .get(&from)
+            .and_then(|v| Some((v.held.as_ref()?.tab.clone(), v.get("group").to_owned())));
+        let Some((name, group)) = held else {
             return Ok(false.into());
         };
         let Some(view) = self.views.get_mut(id) else {
             return Ok(false.into());
         };
         let is_here = from == id;
-        if !is_here && !view.is("detachable") {
+        if !is_here && (!view.is("detachable") || view.get("group") != group) {
             return Ok(false.into());
         }
         let tabs = view.list();
@@ -1780,5 +1793,36 @@ mod tests {
             picture((800.0, 400.0), 3).1 * 2.0,
             picture((800.0, 400.0), 3).0
         );
+    }
+
+    #[test]
+    fn groups_stay_apart() {
+        let (mut tabs, mut out, mut daemon) = (Tabs::default(), Vec::new(), Daemon::new());
+        let props = |all: &[(&str, &str)]| -> HashMap<String, String> {
+            let all = all.iter();
+            all.map(|(k, v)| ((*k).into(), (*v).into())).collect()
+        };
+        for (seq, (view, group)) in [("a:v", ""), ("a:w", ""), ("a:p", "private")]
+            .into_iter()
+            .enumerate()
+        {
+            let all = [("kind", "tab-view"), ("detachable", ""), ("group", group)];
+            tabs.expand(&mut out, seq as u64, view, props(&all))
+                .unwrap();
+            let tab = format!("{view}1");
+            let all = [("kind", "tab"), ("in", view)];
+            tabs.expand(&mut out, seq as u64, &tab, props(&all))
+                .unwrap();
+        }
+        out.clear();
+        tabs.choose_action(&mut out, &mut daemon, "a:v", "merge-windows", None)
+            .unwrap();
+        let said = String::from_utf8(out).unwrap();
+        assert!(
+            said.contains("tab=w1") && !said.contains("tab=p1"),
+            "{said}"
+        );
+        let front = said.find("!select 0 a:v1").expect(&said);
+        assert!(front > said.find("!attach").unwrap(), "{said}");
     }
 }
