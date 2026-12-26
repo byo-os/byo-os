@@ -16,6 +16,7 @@ save or print it. An app only says what there is. The person in front of the scr
 | `paths` | Files and folders on this computer, one absolute path per line |
 | `title` | What to call it. Otherwise that is the name of the file, the site, or the first line |
 | `name` | The text is a file with this name, such as `Ana.vcf`. That is also how an app in a [sandbox](../../system/orchestrator/SANDBOX.md) shares a file of its own |
+| `name` with one file in `paths` | They get a copy with this name, up to 100 MB. That is for files with names that mean nothing to people |
 | `type` | What is in that file, or in the only one in `paths`, if its name doesn't say it |
 | `parent` | The window that it is a [sheet](../windows/WINDOWS.md#sheets) of |
 | `anchor` | Without a window: the view, such as a button, that a panel is next to. Without that, too, the panel is in the middle |

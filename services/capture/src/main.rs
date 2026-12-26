@@ -150,6 +150,15 @@ struct Corner {
     until: Option<Instant>,
     /// Where it is pressed
     pressed: Option<Point>,
+    /// It also stays while someone chooses who gets it, next to it.
+    is_shared: bool,
+}
+
+impl Corner {
+    /// When it goes by itself
+    fn end(&self) -> Option<Instant> {
+        self.until.filter(|_| !self.is_shared)
+    }
 }
 
 struct Recording {
@@ -724,12 +733,18 @@ impl Capture {
             is_video,
             until: Some(self.now + SHOWN),
             pressed: None,
+            is_shared: false,
         });
     }
 
     fn close_corner(&mut self) {
         if let Some(corner) = self.corner.take() {
-            self.page(|page| page.remove("view", "corner"));
+            self.page(|page| {
+                if corner.is_shared {
+                    page.remove("share", "sharing");
+                }
+                page.remove("view", "corner");
+            });
             self.out.lock().forget(corner.image);
         }
     }
@@ -760,8 +775,35 @@ impl Capture {
         }
     }
 
+    fn share_corner(&mut self, seat: &str) {
+        let Some(corner) = self.corner.as_mut().filter(|c| !c.is_shared) else {
+            return;
+        };
+        corner.is_shared = true;
+        let path = corner.path.to_string_lossy().into_owned();
+        let mut props = vec![val("anchor", "corner"), val("paths", path)];
+        props.extend(seat_prop(seat));
+        self.page(|page| page.put("share", "sharing", &props));
+    }
+
+    /// Whoever was chosen has it, or nobody.
+    fn end_share(&mut self, is_done: bool) {
+        if is_done {
+            return self.close_corner();
+        }
+        let until = self.now + SHOWN;
+        if let Some(corner) = self.corner.as_mut().filter(|c| c.is_shared) {
+            corner.is_shared = false;
+            corner.until = Some(until);
+            self.page(|page| page.remove("share", "sharing"));
+        }
+    }
+
     /// Something from its menu
     fn corner_act(&mut self, name: &str, seat: &str) {
+        if name == "share" {
+            return self.share_corner(seat);
+        }
         let Some(corner) = &self.corner else {
             return;
         };
@@ -1259,6 +1301,7 @@ impl Capture {
                 self.page(|page| page.remove("popup", "options"));
                 self.set_menu(false);
             }
+            ("sharing", "done" | "close") => self.end_share(kind == "done"),
             ("corner-menu", "close") => {
                 self.page(|page| page.remove("popup", "corner-menu"));
                 if let Some(corner) = &mut self.corner {
@@ -1444,7 +1487,7 @@ impl Capture {
                 self.page(|page| page.patch("text", "countdown-text", &text));
             }
         }
-        let corner = self.corner.as_ref().and_then(|c| c.until);
+        let corner = self.corner.as_ref().and_then(Corner::end);
         if corner.is_some_and(|until| until <= now) {
             self.close_corner();
         }
@@ -1472,7 +1515,7 @@ impl Capture {
             let before = c.seconds.saturating_sub(1);
             c.at - Duration::from_secs(before)
         });
-        let corner = self.corner.as_ref().and_then(|c| c.until);
+        let corner = self.corner.as_ref().and_then(Corner::end);
         let recording = self.recording.as_ref().and_then(|r| match r.stopped {
             Some(since) if !r.has_task => Some(since + Duration::from_secs(1)),
             Some(_) => None,

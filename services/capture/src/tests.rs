@@ -376,3 +376,26 @@ fn no_color_of_the_screen() {
     let out = t.send("?color 5 capture:screen");
     assert!(out.contains(".color 5 error=unhandled"), "{out}");
 }
+
+#[test]
+fn the_corner_stays_while_it_is_shared() {
+    let mut t = Test::new("share");
+    t.event("activate", "key-screen", "");
+    t.answer();
+    t.wait();
+    let out = t.event("activate", "corner-share", "seat=c:s");
+    assert!(out.contains("+share sharing anchor=corner paths="), "{out}");
+    t.event("close", "corner-menu", "");
+    t.event("pointerleave", "corner", "");
+    assert!(!t.later(60).contains("-view corner"));
+    // Nobody was chosen.
+    let out = t.event("close", "sharing", "");
+    assert!(out.contains("-share sharing"), "{out}");
+    assert!(!out.contains("-view corner"), "{out}");
+    t.event("activate", "corner-share", "");
+    let out = t.event("done", "sharing", "");
+    assert!(
+        out.contains("-share sharing") && out.contains("-view corner"),
+        "{out}"
+    );
+}

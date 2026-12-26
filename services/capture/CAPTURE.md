@@ -22,7 +22,8 @@ With the bar, the area stays: it can be moved, its edges and corners can be drag
 options have where to save, a timer, whether the pointer is on it, and what to record besides the pictures.
 
 Afterwards there is a small picture in the corner for a few seconds. A click opens it, it can be dragged to where it is
-needed, and the right button has a menu. The file exists already, so nothing is lost if one ignores it.
+needed, and the right button has a menu. The file exists already, so nothing is lost if one ignores it. With
+“Share…” of that menu, it stays until someone has chosen who gets it.
 
 ## Colors
 

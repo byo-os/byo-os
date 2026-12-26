@@ -136,6 +136,11 @@ impl Colors {
     fn act(&mut self, name: &str, seat: &str) -> bool {
         match name {
             "close" => self.is_open = false,
+            "share" => {
+                let mut props = vec![val("parent", "w"), val("text", notation::hex(self.color))];
+                props.extend((!seat.is_empty()).then(|| val("seat", seat)));
+                self.page(|page| page.put("share", "share", &props));
+            }
             _ => return self.copy(name, seat),
         }
         true
@@ -159,6 +164,7 @@ impl Colors {
                     self.page(|page| page.patch("app-window", "w", &size));
                 }
             }
+            ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
             ("w", "activate") => self.page(|page| page.focus("body", seat)),
             ("body", "keydown") => return self.key(props, seat),
             ("color", "input" | "change") => {

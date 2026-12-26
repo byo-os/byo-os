@@ -501,6 +501,7 @@ pub fn corner_menu(seat: &str, (x, y): (f64, f64), page: &mut Page) {
             ("corner-open", "Open"),
             ("corner-show", "Show in Files"),
             ("corner-copy", "Copy"),
+            ("corner-share", "Share…"),
         ] {
             page.put("menu-item", id, &[val("label", label)]);
         }

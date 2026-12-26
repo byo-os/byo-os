@@ -39,12 +39,12 @@ const FILES: [Item; 20] = [
     ("duplicate", "Duplicate", "Ctrl+D"),
     ("compress", "Compress", ""),
     ("*compress-tar", "Compress as tar.gz", ""),
+    ("share", "Share…", ""),
     ("", "", ""),
     ("rename", "Rename…", "F2"),
     ("trash", "Move to trash", "Delete"),
     ("*delete", "Delete for good…", "Shift+Delete"),
     ("info", "Information", "Ctrl+I"),
-    ("share", "Share…", ""),
     ("favor", "Add to the sidebar", ""),
 ];
 

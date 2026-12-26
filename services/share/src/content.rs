@@ -18,6 +18,9 @@ pub const LINK: &str = "text/uri-list";
 /// Larger files aren't text that someone wants to have in a note.
 const MOST_TEXT: u64 = 1024 * 1024;
 
+/// Larger ones keep the name that they have, as they would have to be copied for another.
+const MOST_NAMED: u64 = 100_000_000;
+
 /// How long files that we have made for others stay
 const KEPT: Duration = Duration::from_secs(24 * 60 * 60);
 
@@ -161,6 +164,12 @@ impl Content {
             paths.extend(uri::to_paths(url));
         }
         let mut shared = text("text").map(str::to_owned);
+        if let (None, Some(name), [path]) = (&shared, text("name"), &mut paths[..]) {
+            match named(folder, name, path) {
+                Ok(new) => *path = new,
+                Err(e) => tracing::warn!("can't copy {}: {e}", path.display()),
+            }
+        }
         if let (Some(content), Some(name)) = (&shared, text("name")) {
             match write(folder, name, content) {
                 Ok(path) => {
@@ -311,8 +320,27 @@ pub fn folder() -> PathBuf {
     cache.join("byo-os/share")
 }
 
-/// Write text into a new file of this name, in a folder of its own that only this user can read.
+/// A copy of a file that has this name. It isn't a link, as someone may change it.
+fn named(folder: &Path, name: &str, path: &Path) -> std::io::Result<PathBuf> {
+    let known = std::fs::metadata(path)?;
+    let is_right = path.file_name().is_some_and(|n| n == name);
+    if is_right || !known.is_file() || known.len() > MOST_NAMED {
+        return Ok(path.to_owned());
+    }
+    let new = place(folder, name)?;
+    std::fs::copy(path, &new)?;
+    Ok(new)
+}
+
+/// Write text into a new file of this name.
 pub fn write(folder: &Path, name: &str, text: &str) -> std::io::Result<PathBuf> {
+    let path = place(folder, name)?;
+    std::fs::write(&path, text)?;
+    Ok(path)
+}
+
+/// Where a file of this name can be, in a folder of its own that only this user can read
+fn place(folder: &Path, name: &str) -> std::io::Result<PathBuf> {
     let time = SystemTime::now().duration_since(SystemTime::UNIX_EPOCH);
     let time = time.unwrap_or_default().as_nanos();
     let own = folder.join(format!("{time}-{}", std::process::id()));
@@ -320,9 +348,7 @@ pub fn write(folder: &Path, name: &str, text: &str) -> std::io::Result<PathBuf> 
         .recursive(true)
         .mode(0o700)
         .create(&own)?;
-    let path = own.join(file_name(name));
-    std::fs::write(&path, text)?;
-    Ok(path)
+    Ok(own.join(file_name(name)))
 }
 
 /// Remove files that nobody can still need.
@@ -428,6 +454,23 @@ mod tests {
         // It isn't old enough.
         tidy(&folder.0);
         assert!(path.exists());
+    }
+
+    #[test]
+    fn files_with_another_name() {
+        let folder = Folder::new("named");
+        let path = folder.file("123.png", "x");
+        let props = [val("paths", &*path), val("name", "Plan.png")];
+        let content = Content::read(&props, &folder.0.join("made"));
+        assert_eq!(
+            (content.name(), content.files.len()),
+            ("Plan.png".into(), 1)
+        );
+        assert_eq!(std::fs::read(&content.files[0].path).unwrap(), b"x");
+        // It has that name already.
+        let props = [val("paths", &*path), val("name", "123.png")];
+        let content = Content::read(&props, &folder.0.join("made"));
+        assert_eq!(content.files[0].path, Path::new(&path));
     }
 
     #[test]

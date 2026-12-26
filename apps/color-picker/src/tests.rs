@@ -83,3 +83,11 @@ fn copying() {
     let out = t.send("+clipboard other:x types=text/plain");
     has(&out, "-clipboard copy2");
 }
+
+#[test]
+fn sharing() {
+    let (mut t, _) = start();
+    let out = t.send("!activate 0 menu-share seat=c:s");
+    has(&out, "+share share parent=w text=\"#3366cc\" seat=c:s");
+    has(&t.send("!done 0 share"), "-share share");
+}

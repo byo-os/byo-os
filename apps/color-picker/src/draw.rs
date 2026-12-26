@@ -9,7 +9,14 @@ use crate::notation::{self, Color, contrast, readable};
 /// A name, a label and keys for each item of the menu bar. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 pub const MENUS: [(&str, &[Item]); 2] = [
-    ("File", &[("close", "Close", "Ctrl+W")]),
+    (
+        "File",
+        &[
+            ("share", "Share…", ""),
+            ("-", "", ""),
+            ("close", "Close", "Ctrl+W"),
+        ],
+    ),
     (
         "Edit",
         &[
