@@ -59,7 +59,7 @@ pub fn complete(
             let radios = radios.filter(|r| text(r, "kind") == "bluetooth");
             let radios = radios.map(|r| {
                 let state = if is(r, "on") { "On" } else { "Off" };
-                Group::new("Bluetooth").row("State", state.to_owned())
+                Group::new("Bluetooth").row("Status", state.to_owned())
             });
             let mut own: Vec<Group> = radios.collect();
             let devices = all(tree, "bluetooth-device").into_iter();
@@ -86,7 +86,7 @@ fn screen_group(screen: Screen) -> Group {
     let real = size(pixels(screen.width), pixels(screen.height));
     Group::new("Desktop")
         .row("Pixels", real)
-        .row("Looks like", size(screen.width, screen.height))
+        .row("Scaled to", size(screen.width, screen.height))
         .row("Scale", percent(screen.scale))
 }
 
@@ -122,7 +122,7 @@ fn bluetooth(device: &Object) -> Group {
     let state = if is_connected { "Connected" } else { "Known" };
     let battery = share(device, "battery", 100.0);
     Group::new(text(device, "name"))
-        .row("State", state.to_owned())
+        .row("Status", state.to_owned())
         .bar("Battery", battery.map(percent), battery)
 }
 
@@ -142,7 +142,7 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
             };
             group = group
                 .bar("Level", level.map(percent), level)
-                .row("State", state.to_owned());
+                .row("Status", state.to_owned());
         }
         let label = match state {
             "charging" => "Full in",
@@ -169,7 +169,7 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
 
 fn programs(tree: &ObjectTree) -> Group {
     let programs = all(tree, "process").into_iter();
-    programs.fold(Group::new("Programs of the desktop"), |group, program| {
+    programs.fold(Group::new("Desktop components"), |group, program| {
         let name = program.id.rsplit(':').next().unwrap_or(&program.id);
         let state = match is(program, "not-responding") {
             true => "Not responding",

@@ -294,14 +294,14 @@ impl Linux {
                 .row("Processor", processor)
                 .row("Memory", (installed > 0).then(|| memory(installed)))
                 .row("Graphics", graphics.join(", "))
-                .row("Mainboard", board.join(" "))
+                .row("Motherboard", board.join(" "))
                 .row("Firmware", bios.join(", "))
                 .private("Serial number", self.dmi("product_serial")),
             Group::new("System")
                 .private("Name", self.read("proc/sys/kernel/hostname"))
                 .row("System", self.system_name())
                 .row("Kernel", kernel.map(|k| format!("Linux {k}")))
-                .row("Runs since", live.up()),
+                .row("Uptime", live.up()),
         ]
     }
 
@@ -366,8 +366,8 @@ impl Linux {
                 )
                 .row("Cores", known(cores.len()))
                 .row("Threads", known(self.threads()))
-                .row("Highest frequency", speeds(limit("cpuinfo_max_freq")))
-                .row("Lowest frequency", speeds(limit("cpuinfo_min_freq")))
+                .row("Maximum frequency", speeds(limit("cpuinfo_max_freq")))
+                .row("Minimum frequency", speeds(limit("cpuinfo_min_freq")))
                 .row("Governor", of(0, "cpufreq/scaling_governor")),
             now.activity(),
             self.caches(&numbers),
@@ -462,8 +462,8 @@ impl Linux {
         let kind = first.and_then(|m| Some([m.kind.clone()?, m.form.clone()?].join(" ")));
         let now = live
             .in_memory()
-            .row("For files that were read", amount("Cached"))
-            .row("Not written yet", amount("Dirty"))
+            .row("Cached files", amount("Cached"))
+            .row("Waiting to be written", amount("Dirty"))
             .row("Shared", amount("Shmem"));
         let mut groups = vec![
             Group::new("Memory")
@@ -550,7 +550,7 @@ impl Linux {
                     .row("Device", name)
                     .row("Manufacturer", maker)
                     .row("Driver", driver)
-                    .row("Version of the driver", number)
+                    .row("Driver version", number)
                     .bar("In use", busy.map(percent), busy)
                     .bar(
                         "Memory in use",
@@ -629,11 +629,11 @@ impl Linux {
             Some(
                 Group::new(title)
                     .row("Manufacturer", maker)
-                    .row("Best resolution", mode)
+                    .row("Native resolution", mode)
                     .row("Size", size)
-                    .row("Made in", edid.year.map(|y| y.to_string()))
+                    .row("Manufactured", edid.year.map(|y| y.to_string()))
                     .row("Connected to", output.to_owned())
-                    .row("State", if is_on { "On" } else { "Off" }.to_owned())
+                    .row("Status", if is_on { "On" } else { "Off" }.to_owned())
                     .private("Serial number", edid.serial),
             )
         });
@@ -745,7 +745,7 @@ impl Linux {
             let title = device_name.clone().map(|n| marketing_name(&n));
             let group = Group::new(format!("{kind} ({name})"))
                 .row(
-                    "State",
+                    "Status",
                     if is_up { "Connected" } else { "Not connected" }.to_owned(),
                 )
                 .private("Addresses", traffic.addresses.join(", "))
@@ -757,8 +757,8 @@ impl Linux {
                 .row("Device", title)
                 .row("Manufacturer", maker)
                 .row("Driver", self.driver(&device))
-                .row("Largest packet", read("mtu").map(|m| format!("{m} bytes")))
-                .private("Hardware address", address);
+                .row("MTU", read("mtu").map(|m| format!("{m} bytes")))
+                .private("MAC address", address);
             found.push((u8::from(!is_up) + 2 * u8::from(!is_real), group));
         }
         found.sort_by_key(|(order, _)| *order);
@@ -789,7 +789,7 @@ impl Linux {
                 .row("Manufacturer", read("manufacturer").or(maker))
                 .row("Driver", self.driver(&format!("{folder}/device")))
                 .row("Device name", name)
-                .private("Hardware address", self.read(&format!("{folder}/address")))
+                .private("MAC address", self.read(&format!("{folder}/address")))
         });
         adapters.collect()
     }
@@ -861,7 +861,7 @@ impl Linux {
                         .and_then(|c| self.usb.class(c, None)),
                 )
                 .row("Manufacturer", maker_name)
-                .row("Known as", table)
+                .row("Hostname", table)
                 .row("Speed", speed)
                 .row("Power", read("bMaxPower").filter(|p| p != "0mA"))
                 .row("USB version", read("version"))
@@ -896,7 +896,7 @@ impl Linux {
             Group::new(title.unwrap_or_else(|| "Unknown device".to_owned()))
                 .row("Kind", kind)
                 .row("Manufacturer", maker)
-                .row("Sold by", board)
+                .row("Vendor", board)
                 .row("Driver", self.driver(&device))
                 .row("Link", self.pci_link(&device))
                 .row("Number", number.map(|(m, d)| format!("{m:04x}:{d:04x}")))
@@ -942,7 +942,7 @@ impl Linux {
                     0x05 => "Bluetooth",
                     0x11 => "Built in",
                     0x18 => "Built in (I²C)",
-                    0x19 => "Mainboard",
+                    0x19 => "Motherboard",
                     0x1c => "Built in (SPI)",
                     _ => return None,
                 })
@@ -952,9 +952,9 @@ impl Linux {
             Some(
                 Group::new(name)
                     .row("Kind", kind.to_owned())
-                    .row("Connected by", bus.map(str::to_owned))
+                    .row("Connection", bus.map(str::to_owned))
                     .row("Number", number.map(|(m, d)| format!("{m}:{d}")))
-                    .private("Hardware address", get("U: Uniq=").map(str::to_owned)),
+                    .private("MAC address", get("U: Uniq=").map(str::to_owned)),
             )
         });
         devices.collect()
@@ -971,7 +971,7 @@ impl Linux {
                 let is_on = read("online").map(|o| o != "0");
                 let state = is_on.map(|o| if o { "Connected" } else { "Not connected" });
                 return Group::new(format!("Power supply ({name})"))
-                    .row("State", state.map(str::to_owned));
+                    .row("Status", state.map(str::to_owned));
             }
             // A mouse or so has its own.
             let is_of_device = read("scope").as_deref() == Some("Device");
@@ -999,9 +999,9 @@ impl Linux {
             };
             Group::new(title)
                 .bar("Level", level.map(percent), level)
-                .row("State", state)
+                .row("Status", state)
                 .bar("Health", health.map(percent), health)
-                .row("Holds now, and when new", capacity)
+                .row("Capacity, now and when new", capacity)
                 .row(
                     "Cycles",
                     read("cycle_count").filter(|c| c != "0" && c != "-1"),

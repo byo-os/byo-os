@@ -245,7 +245,7 @@ impl Mac {
                 )
                 .row("System", self.system_name())
                 .row("Kernel", software("kernel_version"))
-                .row("Runs since", live.up()),
+                .row("Uptime", live.up()),
         ]
     }
 
@@ -349,7 +349,7 @@ impl Mac {
                 .row("Cores", get("sppci_cores"))
                 .row("Metal", metal)
                 .row("Memory", memory)
-                .row("Connected by", get("sppci_bus"))
+                .row("Connection", get("sppci_bus"))
         });
         cards.collect()
     }
@@ -377,10 +377,10 @@ impl Mac {
             Group::new(name_of(display).unwrap_or_else(|| "Display".into()))
                 .row("Kind", get("spdisplays_display_type"))
                 .row("Resolution", get("_spdisplays_pixels").map(times))
-                .row("Looks like", resolution.map(times))
-                .row("Connected by", get("spdisplays_connection_type"))
-                .row("State", state.to_owned())
-                .row("Made in", year)
+                .row("Scaled to", resolution.map(times))
+                .row("Connection", get("spdisplays_connection_type"))
+                .row("Status", state.to_owned())
+                .row("Manufactured", year)
                 .private("Serial number", serial.filter(|s| s != "0"))
         });
         displays.collect()
@@ -430,7 +430,7 @@ impl Mac {
                 Group::new(name)
                     .row("Kind", kind)
                     .row("Place", place.to_owned())
-                    .row("Connected by", get(drive, "protocol"))
+                    .row("Connection", get(drive, "protocol"))
                     .row("Health", get(drive, "smart_status")),
             );
         }
@@ -466,7 +466,7 @@ impl Mac {
             let is_moving = traffic.received + traffic.sent > 0;
             let title = name_of(service).unwrap_or_else(|| "Network".into());
             let group = Group::new(format!("{title} ({interface})"))
-                .row("State", state.to_owned())
+                .row("Status", state.to_owned())
                 .private("Addresses", addresses)
                 .private("Router", inside("IPv4", "Router"))
                 .private("DNS servers", inside("DNS", "ServerAddresses"))
@@ -484,13 +484,13 @@ impl Mac {
                 .row("Received", is_moving.then(|| bytes(traffic.received)))
                 .row("Sent", is_moving.then(|| bytes(traffic.sent)))
                 .private(
-                    "Hardware address",
+                    "MAC address",
                     inside("Ethernet", "MAC Address").or(traffic.hardware),
                 );
             groups.push(group);
         }
         // Those that are used come first, and stay in their order otherwise.
-        groups.sort_by_key(|g| g.value("State") != Some("Connected"));
+        groups.sort_by_key(|g| g.value("Status") != Some("Connected"));
         groups
     }
 
@@ -501,11 +501,11 @@ impl Mac {
             let get_plain = |name: &str| get(adapter, name).map(plain);
             groups.push(
                 Group::new("Adapter")
-                    .row("State", get_plain("controller_state"))
+                    .row("Status", get_plain("controller_state"))
                     .row("Chip", get_plain("controller_chipset"))
                     .row("Firmware", get_plain("controller_firmwareVersion"))
-                    .row("Connected by", get_plain("controller_transport"))
-                    .private("Hardware address", get(adapter, "controller_address")),
+                    .row("Connection", get_plain("controller_transport"))
+                    .private("MAC address", get(adapter, "controller_address")),
             );
             for (list, state) in [
                 ("device_connected", "Connected"),
@@ -527,11 +527,11 @@ impl Mac {
                     let charge: Vec<_> = charge.collect();
                     groups.push(
                         Group::new(name)
-                            .row("State", state.to_owned())
+                            .row("Status", state.to_owned())
                             .row("Kind", get(device, "device_minorType"))
                             .row("Battery", capital(&charge.join(", ")))
                             .row("Firmware", get(device, "device_firmwareVersion"))
-                            .private("Hardware address", get(device, "device_address")),
+                            .private("MAC address", get(device, "device_address")),
                     );
                 }
             }
@@ -557,7 +557,7 @@ impl Mac {
             Group::new(name_of(device).unwrap_or_else(|| "Sound".into()))
                 .row("In use", used.to_owned())
                 .row("Manufacturer", get("coreaudio_device_manufacturer"))
-                .row("Connected by", get("coreaudio_device_transport"))
+                .row("Connection", get("coreaudio_device_transport"))
                 .row("Output channels", get("coreaudio_device_output"))
                 .row("Input channels", get("coreaudio_device_input"))
                 .row("Sample rate", rate.map(|r| format!("{} kHz", r / 1000.0)))
@@ -654,7 +654,7 @@ impl Mac {
             }
             let group = Group::new(name)
                 .row("Kind", kind.to_owned())
-                .row("Connected by", get(device, "Transport"))
+                .row("Connection", get(device, "Transport"))
                 .row("Manufacturer", get(device, "Manufacturer"))
                 .private("Serial number", get(device, "SerialNumber"));
             groups.push(group);
@@ -700,7 +700,7 @@ impl Mac {
                     level.map(|l| format!("{l:.0} %")),
                     level.map(|l| l / 100.0),
                 )
-                .row("State", state)
+                .row("Status", state)
                 .bar("Health", left.map(|c| c.replace('%', " %")), share)
                 .row("Condition", get(health, "sppower_battery_health"))
                 .row("Cycles", get(health, "sppower_battery_cycle_count"))
@@ -708,7 +708,7 @@ impl Mac {
                 .row("Firmware", get(model, "sppower_battery_firmware_version"))
                 .private("Serial number", get(model, "sppower_battery_serial_number")),
             Group::new("Power supply")
-                .row("State", is_plugged.then(|| "Connected".to_owned()))
+                .row("Status", is_plugged.then(|| "Connected".to_owned()))
                 .row("Name", get(charger, "sppower_ac_charger_name"))
                 .row("Power", watts.map(|w| format!("{w} W")))
                 .private(
@@ -728,7 +728,7 @@ impl Mac {
         Group::new("System")
             .row("System", self.system_name())
             .row("Kernel", software("kernel_version"))
-            .row("Started from", software("boot_volume"))
+            .row("Startup disk", software("boot_volume"))
             .row("System integrity protection", integrity)
             .row(
                 "Firmware",

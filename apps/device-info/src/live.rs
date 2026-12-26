@@ -60,7 +60,7 @@ impl Live {
 
     pub fn each_core(&self) -> Group {
         let count = self.cores.len().max(self.speeds.len());
-        (0..count).fold(Group::new("Cores now"), |group, i| {
+        (0..count).fold(Group::new("Core usage"), |group, i| {
             let share = self.cores.get(i).copied();
             let speed = self.speeds.get(i).copied().filter(|s| *s > 0);
             let parts = [speed.map(hertz), share.map(percent)];

@@ -397,7 +397,7 @@ fn linux() {
             "Graphics: Radeon RX 6600/6600 XT/6600M\n",
             "System: Fedora Linux 41\n",
             "Kernel: Linux 6.12.4\n",
-            "Runs since: 1 day, 2 hours\n",
+            "Uptime: 1 day, 2 hours\n",
         ],
     );
     assert!(!get("overview").contains("Default string"));
@@ -406,7 +406,7 @@ fn linux() {
         &[
             "Version: Family 6, model 154, stepping 3\n",
             "Cores: 2\nThreads: 2\n",
-            "Highest frequency: 4.70 GHz, 3.40 GHz\n",
+            "Maximum frequency: 4.70 GHz, 3.40 GHz\n",
             "In use: 38 %\n",
             "Level 1, data: 2 × 48 kB\nLevel 3: 18 MB\n",
             "Core 1: 3.40 GHz, 50 %\nCore 2: 800 MHz, 25 %\n",
@@ -418,7 +418,7 @@ fn linux() {
         &[
             "Installed: 32 GB\nKind: DDR5 SODIMM\n",
             "In use: 7.64 GB of 30.5 GB\n",
-            "For files that were read: 4 GB\n",
+            "Cached files: 4 GB\n",
             "[Module DIMM A]\nSize: 32 GB\nKind: DDR5\nSpeed: 5600 MT/s\n",
         ],
     );
@@ -437,8 +437,8 @@ fn linux() {
     has_all(
         &displays,
         &[
-            "[DELL U2720]\nManufacturer: Dell Inc.\nBest resolution: 2560 × 1440, 60 Hz\n",
-            "Connected to: DP-1\nState: On\n",
+            "[DELL U2720]\nManufacturer: Dell Inc.\nNative resolution: 2560 × 1440, 60 Hz\n",
+            "Connected to: DP-1\nStatus: On\n",
         ],
     );
     assert!(!displays.contains("HDMI"), "{displays}");
@@ -460,7 +460,7 @@ fn linux() {
     has_all(
         &network,
         &[
-            "[Wi-Fi (wlan0)]\nState: Connected\nAddresses: 192.0.2.20\nRouter: 192.0.2.1\n",
+            "[Wi-Fi (wlan0)]\nStatus: Connected\nAddresses: 192.0.2.20\nRouter: 192.0.2.1\n",
             "Signal: -56 dBm\nReceived: 1.5 MB\nSent: 20 kB\n",
             "Device: Wi-Fi 6 AX200\nManufacturer: Intel Corporation\nDriver: iwlwifi\n",
             "DNS servers: 192.0.2.53\n",
@@ -476,7 +476,7 @@ fn linux() {
         &usb,
         &[
             "[USB Receiver]\nKind: Human Interface Device\nManufacturer: Logitech\n",
-            "Known as: Logi Bolt Receiver\nSpeed: 12 Mbit/s\nPower: 98mA\n",
+            "Hostname: Logi Bolt Receiver\nSpeed: 12 Mbit/s\nPower: 98mA\n",
             "Number: 046d:c548\nPort: 3-2\n",
         ],
     );
@@ -491,16 +491,16 @@ fn linux() {
     has_all(
         &get("input"),
         &[
-            "[AT Translated Set 2 keyboard]\nKind: Keyboard\nConnected by: Built in\n",
-            "[Logitech USB Receiver Mouse]\nKind: Mouse\nConnected by: USB\n",
+            "[AT Translated Set 2 keyboard]\nKind: Keyboard\nConnection: Built in\n",
+            "[Logitech USB Receiver Mouse]\nKind: Mouse\nConnection: USB\n",
         ],
     );
     has_all(
         &get("battery"),
         &[
-            "Level: 80 %\nState: Discharging\nHealth: 90 %\n",
-            "Holds now, and when new: 51.3 of 57.0 Wh\nCycles: 123\nPower: 7.2 W\n",
-            "[Power supply (AC)]\nState: Not connected\n",
+            "Level: 80 %\nStatus: Discharging\nHealth: 90 %\n",
+            "Capacity, now and when new: 51.3 of 57.0 Wh\nCycles: 123\nPower: 7.2 W\n",
+            "[Power supply (AC)]\nStatus: Not connected\n",
         ],
     );
     has_all(
@@ -584,14 +584,14 @@ fn a_mac() {
     );
     has_all(
         &get(&mac, "graphics"),
-        &["Manufacturer: Apple\nCores: 14\nMetal: Metal 3\nConnected by: Built in\n"],
+        &["Manufacturer: Apple\nCores: 14\nMetal: Metal 3\nConnection: Built in\n"],
     );
     has_all(
         &get(&mac, "displays"),
         &[
             "[Color LCD]\nKind: Built in liquid retina xdr\nResolution: 3024 × 1964\n",
-            "Looks like: 1512 × 982 @ 120.00Hz\n",
-            "State: On, and the main one\n",
+            "Scaled to: 1512 × 982 @ 120.00Hz\n",
+            "Status: On, and the main one\n",
         ],
     );
     let storage = get(&mac, "storage");
@@ -611,16 +611,16 @@ fn a_mac() {
         &[
             "Router: 192.0.2.1\nDNS servers: 192.0.2.1, 192.0.2.2\nKind: 802.11ax\n",
             "Speed: 1200 Mbit/s\nSecurity: WPA3 transition\n",
-            "[Thunderbolt Bridge (bridge0)]\nState: Not connected\n",
+            "[Thunderbolt Bridge (bridge0)]\nStatus: Not connected\n",
         ],
     );
     assert!(!network.contains("Sample network"));
     has_all(
         &get(&mac, "bluetooth"),
         &[
-            "[Adapter]\nState: On\n",
-            "[Sample AirPods]\nState: Connected\nKind: Headphones\nBattery: Left 80%, right 75%\n",
-            "[Sample Keyboard]\nState: Known\n",
+            "[Adapter]\nStatus: On\n",
+            "[Sample AirPods]\nStatus: Connected\nKind: Headphones\nBattery: Left 80%, right 75%\n",
+            "[Sample Keyboard]\nStatus: Known\n",
         ],
     );
     has_all(
@@ -641,17 +641,17 @@ fn a_mac() {
     assert_eq!(
         get(&mac, "input"),
         "[Apple Internal Keyboard / Trackpad]\nKind: Keyboard, mouse or trackpad\n\
-         Connected by: FIFO\n"
+         Connection: FIFO\n"
     );
     has_all(&get(&mac, "sensors"), &["PMU tdie1: 48 °C\n"]);
     has_all(
         &get(&mac, "software"),
-        &["Started from: Macintosh HD\nSystem integrity protection: On\n"],
+        &["Startup disk: Macintosh HD\nSystem integrity protection: On\n"],
     );
     has_all(
         &get(&mac, "battery"),
         &[
-            "Level: 78 %\nState: Charging\nHealth: 97 %\nCondition: Good\nCycles: 45\n",
+            "Level: 78 %\nStatus: Charging\nHealth: 97 %\nCondition: Good\nCycles: 45\n",
             "Name: 70W USB-C Power Adapter\nPower: 70 W\n",
         ],
     );
@@ -661,7 +661,7 @@ fn a_mac() {
     );
     has_all(
         &get(&mac, "battery"),
-        &["Level: 64 %\nState: Discharging, 5:21 h left\n"],
+        &["Level: 64 %\nStatus: Discharging, 5:21 h left\n"],
     );
 }
 
@@ -976,7 +976,7 @@ fn what_others_know() {
     let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
     has_all(
         &text(&sections["battery"]),
-        &["Level: 80 %\nState: Charging\nFull in: 1 hour\n"],
+        &["Level: 80 %\nStatus: Charging\nFull in: 1 hour\n"],
     );
     has_all(
         &text(&sections["sound"]),
@@ -992,7 +992,7 @@ fn what_others_know() {
     let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
     has_all(
         &text(&sections["displays"]),
-        &["Pixels: 3024 × 1964\nLooks like: 1512 × 982\nScale: 200 %\n"],
+        &["Pixels: 3024 × 1964\nScaled to: 1512 × 982\nScale: 200 %\n"],
     );
 }
 
