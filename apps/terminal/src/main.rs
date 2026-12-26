@@ -1,0 +1,1374 @@
+//! Terminals, in windows with tabs.
+//!
+//! What programs in them write can be anything, also commands of the protocol. None of it ever
+//! gets to stdout as it is: it is the data of `?write` requests, which only the emulator reads.
+//! See `system/compositor/TERMINAL.md`.
+
+mod keys;
+mod pty;
+
+use std::collections::HashMap;
+use std::io::{self, Read};
+use std::path::PathBuf;
+use std::sync::mpsc::{self, RecvTimeoutError, Sender};
+use std::time::{Duration, Instant};
+
+use base64::Engine;
+use base64::engine::general_purpose::STANDARD as BASE64;
+use byo::protocol::RequestKind;
+use byo::{Command, Prop};
+use byo_kit::keys::KeyStyle;
+use byo_kit::out::{SharedOut, clean, flag, val};
+use byo_kit::page::{Page, cut, flag_if};
+use byo_kit::props::{get, has, number};
+
+use keys::{Modes, Mods, Press};
+use pty::{Output, Program, Pty, Size};
+
+const APP: &str = "org.byo.Terminal";
+const SIZE: (f64, f64) = (724.0, 440.0);
+const FONT_SIZE: f32 = 14.0;
+
+/// Between the edge of the window and the cells, as `p-2`
+const PADDING: f64 = 8.0;
+
+/// One step of a wheel
+const STEP: f32 = 20.0;
+
+/// More than this isn't pasted.
+const MAX_PASTE: u64 = 16 * 1024 * 1024;
+
+const TEXT: &str = "text/plain;charset=utf-8,text/plain";
+
+/// A command that ends sooner than this didn't work.
+const TOO_SOON: Duration = Duration::from_secs(1);
+
+/// The menu bar: a name, a label, and keys on a Mac and elsewhere, where Ctrl is for programs.
+/// "Ctrl" is ⌘ on a Mac.
+type Item = (&'static str, &'static str, &'static str, &'static str);
+const LINE: Item = ("-", "", "", "");
+const MENUS: [(&str, &[Item]); 3] = [
+    (
+        "Shell",
+        &[
+            ("window", "New window", "Ctrl+N", "Ctrl+Shift+N"),
+            ("tab", "New tab", "Ctrl+T", "Ctrl+Shift+T"),
+            LINE,
+            ("secure", "Secure keyboard entry", "", ""),
+            LINE,
+            ("close", "Close", "Ctrl+W", "Ctrl+Shift+W"),
+        ],
+    ),
+    (
+        "Edit",
+        &[
+            ("copy", "Copy", "Ctrl+C", "Ctrl+Shift+C"),
+            ("paste", "Paste", "Ctrl+V", "Ctrl+Shift+V"),
+            ("all", "Select all", "Ctrl+A", "Ctrl+Shift+A"),
+            LINE,
+            ("clear", "Clear", "Ctrl+K", "Ctrl+Shift+K"),
+        ],
+    ),
+    (
+        "View",
+        &[
+            ("larger", "Larger", "Ctrl++", "Ctrl++"),
+            ("smaller", "Smaller", "Ctrl+-", "Ctrl+-"),
+            ("normal", "Normal size", "Ctrl+0", "Ctrl+0"),
+            LINE,
+            ("previous", "Previous tab", "Ctrl+Shift+[", "Ctrl+PageUp"),
+            ("next", "Next tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
+        ],
+    ),
+];
+
+/// Which item of the menu bar these keys are for
+fn shortcut(key: &str, mods: Mods, style: KeyStyle) -> Option<&'static str> {
+    let is_mac = style == KeyStyle::Mac;
+    let main = if is_mac { mods.meta } else { mods.ctrl };
+    let other = if is_mac { mods.ctrl } else { mods.meta };
+    if !main || other || mods.alt {
+        return None;
+    }
+    // What is on a key together with Shift depends on the keyboard.
+    let key = match key {
+        "=" => "+",
+        "{" => "[",
+        "}" => "]",
+        key => key,
+    };
+    let mut items = MENUS.iter().flat_map(|(_, items)| *items);
+    let item = items.find(|(_, _, mac, pc)| {
+        let keys = if is_mac { mac } else { pc };
+        let shift = keys.contains("Shift+");
+        let name = keys.strip_prefix("Ctrl+").unwrap_or_default();
+        let name = name.strip_prefix("Shift+").unwrap_or(name);
+        name.eq_ignore_ascii_case(key) && (shift == mods.shift || name == "+")
+    });
+    item.map(|(name, ..)| *name)
+}
+
+enum Input {
+    Commands(Vec<Command>),
+    Output(u64, Output),
+    End,
+}
+
+/// What an answer is for
+enum Asked {
+    /// How much was written for which terminal
+    Write(u64, usize),
+    /// Copy what is selected, or only offer it for the middle button.
+    Copy {
+        seat: String,
+        is_primary: bool,
+    },
+    Paste(u64),
+}
+
+struct Clip {
+    id: String,
+    /// If it is ours
+    text: Option<String>,
+}
+
+/// A tab
+struct Session {
+    window: u64,
+    program: Program,
+    pty: Option<Pty>,
+    started: Instant,
+    /// It ended, but there is something to read about that.
+    has_ended: bool,
+    title: String,
+    modes: Modes,
+    size: Option<Size>,
+    cell: (f64, f64),
+    is_focused: bool,
+    /// Nobody else should see what is typed.
+    is_secret: bool,
+    /// Someone looks at what was before.
+    is_scrolled: bool,
+    is_selecting: bool,
+    /// The last press, to see whether the next is a double click, and which one it is
+    click: Option<(Instant, (u16, u16), u8)>,
+    /// What the program knows of the mouse
+    held: Option<u8>,
+    cell_of_mouse: (u16, u16),
+    wheel: f32,
+}
+
+#[derive(Debug, Clone, Copy, PartialEq)]
+enum Close {
+    Tab(u64),
+    Window,
+    Everything,
+}
+
+struct Window {
+    tabs: Vec<u64>,
+    active: u64,
+    size: (f64, f64),
+    /// What to close if someone says so
+    asking: Option<Close>,
+}
+
+struct Terminal {
+    out: SharedOut,
+    sender: Sender<Input>,
+    client: String,
+    sessions: HashMap<u64, Session>,
+    /// The last one was in front last.
+    windows: Vec<(u64, Window)>,
+    next: u64,
+    requests: u64,
+    asked: HashMap<u64, Asked>,
+    clips: HashMap<(String, bool), Clip>,
+    style: KeyStyle,
+    font_size: f32,
+    /// Someone wants everything that is typed to be secret.
+    is_secure: bool,
+    /// When to look whether a program asks for a password, and whether to do it once more. They
+    /// say that just before or after they write something.
+    check: Option<(Instant, bool)>,
+    has_ended: bool,
+}
+
+fn shell_name(program: &Program) -> String {
+    let shell = std::env::var("SHELL").unwrap_or_default();
+    let name = program.command.first().unwrap_or(&shell);
+    name.rsplit('/').next().unwrap_or_default().to_owned()
+}
+
+fn term_class(is_active: bool) -> &'static str {
+    match is_active {
+        true => "relative flex-1 min-h-0 w-full p-2",
+        false => "hidden",
+    }
+}
+
+impl Terminal {
+    fn new(out: SharedOut, sender: Sender<Input>, client: String) -> Self {
+        out.batch(|em| {
+            em.observe_many(&["clipboard", "key-bindings"])?;
+            // There is only one of us, which is told when someone wants something of it.
+            em.upsert("app", "main", &[val("app-id", APP)])
+        });
+        Self {
+            out,
+            sender,
+            client,
+            sessions: HashMap::new(),
+            windows: Vec::new(),
+            next: 0,
+            requests: 0,
+            asked: HashMap::new(),
+            clips: HashMap::new(),
+            style: KeyStyle::default(),
+            font_size: FONT_SIZE,
+            is_secure: false,
+            check: None,
+            has_ended: false,
+        }
+    }
+
+    fn page(&self, f: impl FnOnce(&mut Page)) {
+        let mut page = Page::new(());
+        f(&mut page);
+        page.send(&self.out);
+    }
+
+    fn window(&mut self, id: u64) -> Option<&mut Window> {
+        let found = self.windows.iter_mut().find(|(n, _)| *n == id);
+        found.map(|(_, w)| w)
+    }
+
+    fn message(&self, kind: &str, id: u64, props: &[Prop]) {
+        self.page(|page| page.message(kind, &format!("tty{id}"), props));
+    }
+
+    fn ask(&mut self, kind: &str, target: &str, props: &[Prop], what: Asked) {
+        let seq = self.requests;
+        self.requests += 1;
+        self.asked.insert(seq, what);
+        self.out.batch(|em| em.request(kind, seq, target, props));
+    }
+
+    /// Show something in a terminal. This is the only way for that.
+    fn show(&mut self, id: u64, data: &[u8]) {
+        let what = Asked::Write(id, data.len());
+        let data = [val("data", BASE64.encode(data))];
+        self.ask("write", &format!("tty{id}"), &data, what);
+    }
+
+    // Windows and tabs
+
+    fn open_window(&mut self, program: Program) {
+        self.next += 1;
+        let n = self.next;
+        let size = self.windows.last().map_or(SIZE, |(_, w)| w.size);
+        let props = [
+            val("title", "Terminal"),
+            val("app-id", APP),
+            val("width", size.0.to_string()),
+            val("height", size.1.to_string()),
+            val("min-width", "240"),
+            val("min-height", "120"),
+        ];
+        self.page(|page| {
+            page.put_with("app-window", &format!("w{n}"), &props, |page| {
+                let class = "relative w-full h-full flex flex-col bg-zinc-950 rounded-b-window \
+                             overflow-clip";
+                page.view(&format!("body{n}"), class, |page| {
+                    page.view(&format!("tabs{n}"), "hidden", |_| ());
+                });
+            });
+        });
+        let window = Window {
+            tabs: Vec::new(),
+            active: 0,
+            size,
+            asking: None,
+        };
+        self.windows.push((n, window));
+        self.draw_menus(n);
+        self.open_tab(n, program, "");
+    }
+
+    fn open_tab(&mut self, n: u64, program: Program, seat: &str) {
+        self.next += 1;
+        let id = self.next;
+        let mut props = vec![
+            val("class", term_class(true)),
+            val(
+                "events",
+                "keydown, textinput, composition, pointerdown, pointermove, pointerup, scroll, \
+                 focus, blur",
+            ),
+            val("cursor", "text"),
+            flag("focusable"),
+            flag("autofocus"),
+        ];
+        if self.is_secure {
+            props.push(val("input-purpose", "password"));
+        }
+        let tty = [
+            flag("interactive"),
+            val("class", "w-full h-full"),
+            val("scrollback", "10000"),
+            val("caret", "outline"),
+            val("font-size", self.font_size.to_string()),
+        ];
+        self.page(|page| {
+            page.patch_with("view", &format!("body{n}"), |page| {
+                page.put_with("view", &format!("term{id}"), &props, |page| {
+                    page.put("tty", &format!("tty{id}"), &tty);
+                    page.view(&format!("pre{id}"), "hidden", |page| {
+                        page.text(&format!("pretext{id}"), "", "text-sm text-white");
+                    });
+                    page.view(&format!("lock{id}"), "hidden", |page| {
+                        let class = "text-xs text-zinc-300";
+                        page.text(&format!("locktext{id}"), "🔒 Secure entry", class);
+                    });
+                });
+            });
+        });
+        let title = shell_name(&program);
+        let session = Session {
+            window: n,
+            program,
+            pty: None,
+            started: Instant::now(),
+            has_ended: false,
+            title,
+            modes: Modes::default(),
+            size: None,
+            cell: (1.0, 1.0),
+            is_focused: false,
+            is_secret: false,
+            is_scrolled: false,
+            is_selecting: false,
+            click: None,
+            held: None,
+            cell_of_mouse: (0, 0),
+            wheel: 0.0,
+        };
+        self.sessions.insert(id, session);
+        if let Some(window) = self.window(n) {
+            let after = window.tabs.iter().position(|t| *t == window.active);
+            window.tabs.insert(after.map_or(0, |i| i + 1), id);
+        }
+        self.choose_tab(n, id, seat);
+        self.show_lock(id);
+    }
+
+    fn choose_tab(&mut self, n: u64, id: u64, seat: &str) {
+        let Some(window) = self.window(n) else {
+            return;
+        };
+        let old = std::mem::replace(&mut window.active, id);
+        self.page(|page| {
+            if old != id {
+                let class = |is_active| [val("class", term_class(is_active))];
+                if self.sessions.contains_key(&old) {
+                    page.patch("view", &format!("term{old}"), &class(false));
+                }
+                page.patch("view", &format!("term{id}"), &class(true));
+            }
+            page.focus(&format!("term{id}"), seat);
+        });
+        self.draw_tabs(n);
+    }
+
+    fn draw_tabs(&mut self, n: u64) {
+        let Some((_, window)) = self.windows.iter().find(|(w, _)| *w == n) else {
+            return;
+        };
+        self.page(|page| {
+            let title = self.sessions.get(&window.active).map(|s| s.title.as_str());
+            let title = title.filter(|t| !t.is_empty()).unwrap_or("Terminal");
+            page.patch("app-window", &format!("w{n}"), &[val("title", title)]);
+            let class = match window.tabs.len() {
+                0 | 1 => "hidden",
+                _ => "flex-row w-full h-9 shrink-0 p-1 gap-1 bg-zinc-900 rounded-lg",
+            };
+            page.patch("view", &format!("tabs{n}"), &[val("class", class)]);
+            page.patch_with("view", &format!("tabs{n}"), |page| {
+                for id in &window.tabs {
+                    let look = match *id == window.active {
+                        true => "bg-zinc-700",
+                        false => "bg-zinc-800/50",
+                    };
+                    let class = format!(
+                        "flex-1 min-w-0 h-full flex-row items-center px-2 gap-1 \
+                         rounded-concentric {look}"
+                    );
+                    page.press(&format!("tab{id}"), &class, |page| {
+                        page.view(
+                            &format!("tabname{id}"),
+                            "flex-1 min-w-0 overflow-clip",
+                            |page| {
+                                let title = cut(&self.sessions[id].title, 30);
+                                let class = "text-xs text-zinc-200 whitespace-nowrap";
+                                page.text(&format!("tabtext{id}"), &title, class);
+                            },
+                        );
+                        let class = "w-4 h-4 shrink-0 items-center justify-center rounded";
+                        page.press(&format!("shut{id}"), class, |page| {
+                            page.text(&format!("shuttext{id}"), "×", "text-xs text-zinc-400");
+                        });
+                    });
+                }
+            });
+        });
+    }
+
+    fn draw_menus(&self, n: u64) {
+        let bar = [val("window", format!("w{n}"))];
+        self.page(|page| {
+            page.put_with("menu", &format!("bar{n}"), &bar, |page| {
+                for (title, items) in MENUS {
+                    let id = format!("title{n}-{title}");
+                    page.put_with("menu-item", &id, &[val("label", title)], |page| {
+                        for (i, item) in items.iter().enumerate() {
+                            self.draw_item(
+                                item,
+                                &format!("{n}-{title}-{i}"),
+                                &format!("do{n}"),
+                                page,
+                            );
+                        }
+                    });
+                }
+            });
+        });
+    }
+
+    fn draw_item(&self, item: &Item, line: &str, prefix: &str, page: &mut Page) {
+        let (name, label, mac, pc) = *item;
+        if name == "-" {
+            let props = [val("type", "separator")];
+            return page.put("menu-item", &format!("line{line}"), &props);
+        }
+        let keys = if self.style == KeyStyle::Mac { mac } else { pc };
+        let mut props = vec![val("label", label)];
+        props.extend((!keys.is_empty()).then(|| val("shortcut", keys)));
+        if name == "secure" {
+            props.push(val("type", "checkbox"));
+            flag_if(&mut props, "checked", self.is_secure);
+        }
+        page.put("menu-item", &format!("{prefix}-{name}"), &props);
+    }
+
+    /// What runs in these tabs, besides their shells
+    fn busy(&self, tabs: &[u64]) -> Vec<String> {
+        let busy = tabs.iter().filter_map(|id| {
+            let session = self.sessions.get(id).filter(|s| !s.has_ended)?;
+            let pty = session.pty.as_ref()?;
+            // Something that isn't a shell is always busy.
+            let own = (!session.program.command.is_empty()).then(|| shell_name(&session.program));
+            pty.busy_with().or(own)
+        });
+        busy.collect()
+    }
+
+    /// Close something, or ask first.
+    fn close(&mut self, n: u64, what: Close, seat: &str) {
+        let tabs = match what {
+            Close::Tab(id) => vec![id],
+            Close::Window => self.window(n).map(|w| w.tabs.clone()).unwrap_or_default(),
+            Close::Everything => self.sessions.keys().copied().collect(),
+        };
+        let mut busy = self.busy(&tabs);
+        busy.sort();
+        busy.dedup();
+        if busy.is_empty() {
+            return self.close_now(n, what, seat);
+        }
+        let Some(window) = self.window(n) else {
+            return;
+        };
+        let was_asking = window.asking.replace(what).is_some();
+        let active = window.active;
+        let verb = match busy.len() {
+            1 => "is still running. It ends if you close this.",
+            _ => "are still running. They end if you close this.",
+        };
+        let text = cut(&format!("{} {verb}", busy.join(", ")), 120);
+        self.page(|page| {
+            if was_asking {
+                page.remove("view", &format!("ask{n}"));
+            }
+            page.patch_with("view", &format!("body{n}"), |page| {
+                let props = [
+                    val(
+                        "class",
+                        "absolute left-0 top-0 w-full h-full flex items-center justify-center \
+                         bg-black/50",
+                    ),
+                    val("events", "pointerdown"),
+                ];
+                page.put_with("view", &format!("ask{n}"), &props, |page| {
+                    let class = "flex flex-col gap-3 p-4 w-80 max-w-full rounded-card bg-raised \
+                                 border border-line shadow-xl";
+                    page.view(&format!("askcard{n}"), class, |page| {
+                        page.text(&format!("asktext{n}"), &text, "text-sm text-fg");
+                        let class = "flex flex-row gap-2 justify-end";
+                        page.view(&format!("askrow{n}"), class, |page| {
+                            let buttons =
+                                [("no", "Cancel", "secondary"), ("yes", "Close", "danger")];
+                            for (id, label, variant) in buttons {
+                                let props = [
+                                    val("label", label),
+                                    val("variant", variant),
+                                    val("events", "press"),
+                                ];
+                                page.put("button", &format!("{id}{n}"), &props);
+                            }
+                        });
+                    });
+                });
+            });
+            // Enter and Escape are for it now.
+            page.focus(&format!("term{active}"), seat);
+        });
+    }
+
+    fn answered(&mut self, n: u64, is_yes: bool, seat: &str) {
+        let what = self.window(n).and_then(|w| w.asking.take());
+        let Some(what) = what else {
+            return;
+        };
+        self.page(|page| page.remove("view", &format!("ask{n}")));
+        if is_yes {
+            self.close_now(n, what, seat);
+        }
+    }
+
+    fn close_now(&mut self, n: u64, what: Close, seat: &str) {
+        match what {
+            Close::Everything => self.has_ended = true,
+            Close::Window => {
+                self.sessions.retain(|_, s| s.window != n);
+                self.windows.retain(|(w, _)| *w != n);
+                self.page(|page| {
+                    page.remove("menu", &format!("bar{n}"));
+                    page.remove("app-window", &format!("w{n}"));
+                });
+            }
+            Close::Tab(id) => {
+                let Some(window) = self.window(n) else {
+                    return;
+                };
+                let Some(at) = window.tabs.iter().position(|t| *t == id) else {
+                    return;
+                };
+                if window.tabs.len() == 1 {
+                    return self.close_now(n, Close::Window, seat);
+                }
+                window.tabs.remove(at);
+                let next = window.tabs[at.min(window.tabs.len() - 1)];
+                let next = if window.active == id {
+                    next
+                } else {
+                    window.active
+                };
+                self.sessions.remove(&id);
+                self.page(|page| {
+                    page.remove("view", &format!("term{id}"));
+                    page.remove("view", &format!("tab{id}"));
+                });
+                self.choose_tab(n, next, seat);
+            }
+        }
+    }
+
+    // What runs in them
+
+    /// The terminal has a size now.
+    fn resized(&mut self, id: u64, props: &[Prop]) {
+        let of = |name| number(props, name).unwrap_or(1.0);
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        session.cell = (of("cell-width").max(1.0), of("cell-height").max(1.0));
+        let size = Size {
+            cols: of("cols") as u16,
+            rows: of("rows") as u16,
+            width: (of("cols") * session.cell.0) as u16,
+            height: (of("rows") * session.cell.1) as u16,
+        };
+        session.size = Some(size);
+        if let Some(pty) = &session.pty {
+            return pty.resize(size);
+        }
+        if session.has_ended {
+            return;
+        }
+        let sender = self.sender.clone();
+        let tell = move |output| sender.send(Input::Output(id, output)).is_ok();
+        session.started = Instant::now();
+        match Pty::start(&session.program, size, tell) {
+            Ok(pty) => session.pty = Some(pty),
+            Err(e) => {
+                session.has_ended = true;
+                let name = clean(&shell_name(&session.program), 200);
+                let text = format!("Can't start {name}: {e}\r\n\r\n[Press a key to close this]");
+                self.show(id, text.as_bytes());
+            }
+        }
+    }
+
+    fn output(&mut self, id: u64, output: Output, now: Instant) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        match output {
+            Output::Data(data) => {
+                self.show(id, &data);
+                self.look_again(now);
+            }
+            Output::Ended(status) => {
+                session.has_ended = true;
+                let code = status.and_then(|s| s.code());
+                if now < session.started + TOO_SOON && code != Some(0) {
+                    let code = code.map_or(String::new(), |c| format!(" with {c}"));
+                    let text = format!("\r\n[It ended{code}. Press a key to close this]");
+                    self.show(id, text.as_bytes());
+                } else {
+                    let n = session.window;
+                    self.close_now(n, Close::Tab(id), "");
+                }
+            }
+        }
+    }
+
+    /// Something happened after which programs may ask for a password, or have it.
+    fn look_again(&mut self, now: Instant) {
+        self.check = match self.check {
+            Some((at, _)) => Some((at, true)),
+            None => Some((now + Duration::from_millis(30), true)),
+        };
+    }
+
+    fn look(&mut self, now: Instant) {
+        let Some((at, once_more)) = self.check else {
+            return;
+        };
+        if at > now {
+            return;
+        }
+        self.check = once_more.then(|| (now + Duration::from_millis(250), false));
+        let ids: Vec<u64> = self.sessions.keys().copied().collect();
+        for id in ids {
+            self.update_secret(id);
+        }
+    }
+
+    fn update_secret(&mut self, id: u64) {
+        if let Some(session) = self.sessions.get_mut(&id) {
+            let is_secret = session.pty.as_ref().is_some_and(Pty::is_secret);
+            if session.is_secret != is_secret {
+                session.is_secret = is_secret;
+                self.show_lock(id);
+            }
+        }
+    }
+
+    /// While it is there, neither input methods nor anyone else get what is typed.
+    fn show_lock(&self, id: u64) {
+        let is_secret = self.is_secure || self.sessions.get(&id).is_some_and(|s| s.is_secret);
+        let purpose = match is_secret {
+            true => val("input-purpose", "password"),
+            false => Prop::remove("input-purpose"),
+        };
+        let class = match is_secret {
+            true => {
+                "absolute right-2 top-2 px-2 py-0.5 rounded-full bg-zinc-800/90 border \
+                 border-zinc-600 pointer-events-none"
+            }
+            false => "hidden",
+        };
+        self.page(|page| {
+            page.patch("view", &format!("term{id}"), &[purpose]);
+            page.patch("view", &format!("lock{id}"), &[val("class", class)]);
+        });
+    }
+
+    /// Someone typed or pasted something.
+    fn type_in(&mut self, id: u64, data: Vec<u8>, now: Instant) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        if let Some(pty) = &session.pty {
+            pty.write(data);
+        }
+        let was_scrolled = std::mem::take(&mut session.is_scrolled);
+        self.page(|page| {
+            let tty = format!("tty{id}");
+            page.message("select", &tty, &[val("by", "none")]);
+            if was_scrolled {
+                page.message("scroll", &tty, &[val("to", "bottom")]);
+            }
+        });
+        self.look_again(now);
+    }
+
+    fn scroll(&mut self, id: u64, lines: i32) {
+        if let Some(session) = self.sessions.get_mut(&id)
+            && lines != 0
+        {
+            session.is_scrolled = true;
+            self.message("scroll", id, &[val("lines", lines.to_string())]);
+        }
+    }
+
+    // The clipboard
+
+    fn copy(&mut self, id: u64, seat: &str, is_primary: bool) {
+        let seat = seat.to_owned();
+        let what = Asked::Copy { seat, is_primary };
+        self.ask("selection", &format!("tty{id}"), &[], what);
+    }
+
+    fn paste(&mut self, id: u64, seat: &str, is_primary: bool, now: Instant) {
+        let Some(clip) = self.clips.get(&(seat.to_owned(), is_primary)) else {
+            return;
+        };
+        match clip.text.clone() {
+            Some(text) => self.insert(id, &text, now),
+            None => {
+                let from = clip.id.clone();
+                self.ask("paste", &from, &[val("type", TEXT)], Asked::Paste(id));
+            }
+        }
+    }
+
+    fn insert(&mut self, id: u64, text: &str, now: Instant) {
+        if let Some(session) = self.sessions.get(&id) {
+            let data = keys::paste(text, session.modes);
+            self.type_in(id, data, now);
+        }
+    }
+
+    /// Offer something to others.
+    fn offer(&mut self, text: String, seat: &str, is_primary: bool) {
+        self.requests += 1;
+        let id = format!("copy{}", self.requests);
+        let mut props = vec![val("seat", seat), val("types", TEXT)];
+        flag_if(&mut props, "primary", is_primary);
+        let clip = Clip {
+            id: id.clone(),
+            text: Some(text),
+        };
+        self.set_clip((seat.to_owned(), is_primary), clip);
+        self.page(|page| page.put("clipboard", &id, &props));
+    }
+
+    fn set_clip(&mut self, key: (String, bool), clip: Clip) {
+        let old = self.clips.insert(key, clip);
+        if let Some(old) = old.filter(|c| c.text.is_some()) {
+            self.page(|page| page.remove("clipboard", &old.id));
+        }
+    }
+
+    fn answer(&mut self, seq: u64, props: &[Prop], now: Instant) {
+        match self.asked.remove(&seq) {
+            Some(Asked::Write(id, count)) => {
+                if let Some(error) = get(props, "error") {
+                    tracing::warn!("some output is lost: {error}");
+                }
+                let session = self.sessions.get(&id);
+                if let Some(pty) = session.and_then(|s| s.pty.as_ref()) {
+                    pty.arrived(count);
+                }
+            }
+            Some(Asked::Copy { seat, is_primary }) => {
+                if let Some(text) = get(props, "text") {
+                    self.offer(text.to_owned(), &seat, is_primary);
+                }
+            }
+            Some(Asked::Paste(id)) => {
+                let text = match (get(props, "text"), get(props, "path")) {
+                    (Some(text), _) => text.to_owned(),
+                    (None, Some(path)) => {
+                        let mut data = Vec::new();
+                        let file = std::fs::File::open(path);
+                        let read = file.and_then(|f| f.take(MAX_PASTE).read_to_end(&mut data));
+                        if let Err(e) = read {
+                            tracing::warn!("can't read what was copied: {e}");
+                        }
+                        String::from_utf8_lossy(&data).into_owned()
+                    }
+                    _ => return,
+                };
+                self.insert(id, &text, now);
+            }
+            None => {}
+        }
+    }
+
+    // Input
+
+    /// Do what is in the menus.
+    fn perform(&mut self, n: u64, name: &str, seat: &str, now: Instant) {
+        let Some(id) = self.window(n).map(|w| w.active) else {
+            return;
+        };
+        match name {
+            "window" | "tab" => {
+                let pty = self.sessions.get(&id).and_then(|s| s.pty.as_ref());
+                let program = Program {
+                    command: Vec::new(),
+                    folder: pty.and_then(Pty::folder),
+                };
+                match name {
+                    "tab" => self.open_tab(n, program, seat),
+                    _ => self.open_window(program),
+                }
+            }
+            "close" => self.close(n, Close::Tab(id), seat),
+            "secure" => {
+                self.is_secure = !self.is_secure;
+                for id in self.sessions.keys() {
+                    self.show_lock(*id);
+                }
+                self.redraw_menus();
+            }
+            "copy" => self.copy(id, seat, false),
+            "paste" => self.paste(id, seat, false, now),
+            "all" => self.message("select", id, &[val("by", "all")]),
+            "clear" => {
+                self.show(id, b"\x1b[H\x1b[2J\x1b[3J");
+                // Shells write the line again then.
+                self.type_in(id, b"\x0c".to_vec(), now);
+            }
+            "larger" | "smaller" | "normal" => {
+                self.font_size = match name {
+                    "larger" => (self.font_size + 1.0).min(48.0),
+                    "smaller" => (self.font_size - 1.0).max(6.0),
+                    _ => FONT_SIZE,
+                };
+                let size = [val("font-size", self.font_size.to_string())];
+                self.page(|page| {
+                    for id in self.sessions.keys() {
+                        page.patch("tty", &format!("tty{id}"), &size);
+                    }
+                });
+            }
+            "previous" | "next" => {
+                let Some(window) = self.window(n) else {
+                    return;
+                };
+                let count = window.tabs.len();
+                let at = window.tabs.iter().position(|t| *t == id).unwrap_or(0);
+                let step = if name == "next" { 1 } else { count - 1 };
+                let id = window.tabs[(at + step) % count];
+                self.choose_tab(n, id, seat);
+            }
+            _ => {}
+        }
+    }
+
+    fn redraw_menus(&self) {
+        for (n, _) in &self.windows {
+            self.draw_menus(*n);
+        }
+    }
+
+    /// Returns whether it was for us.
+    fn key(&mut self, id: u64, props: &[Prop], seat: &str, now: Instant) -> bool {
+        let Some(session) = self.sessions.get(&id) else {
+            return false;
+        };
+        let n = session.window;
+        let (modes, has_ended, size) = (session.modes, session.has_ended, session.size);
+        let key = get(props, "key").unwrap_or_default();
+        let mods = Mods::from_props(props);
+        if self.window(n).is_some_and(|w| w.asking.is_some()) {
+            if matches!(key, "Enter" | "Escape") {
+                self.answered(n, key == "Enter", seat);
+            }
+            return true;
+        }
+        if let Some(name) = shortcut(key, mods, self.style) {
+            self.perform(n, name, seat, now);
+            return true;
+        }
+        if key == "Tab" && mods.ctrl {
+            let name = if mods.shift { "previous" } else { "next" };
+            self.perform(n, name, seat, now);
+            return true;
+        }
+        if has_ended {
+            if !matches!(key, "Shift" | "Control" | "Alt" | "Meta") {
+                self.close_now(n, Close::Tab(id), seat);
+            }
+            return true;
+        }
+        if mods.shift && !modes.wheel_is_arrows && matches!(key, "PageUp" | "PageDown") {
+            let rows = size.map_or(1, |s| i32::from(s.rows.max(2)) - 1);
+            self.scroll(id, if key == "PageUp" { rows } else { -rows });
+            return true;
+        }
+        match keys::encode(key, mods, modes) {
+            Some(data) => {
+                self.type_in(id, data, now);
+                true
+            }
+            // The rest is text, or not for programs.
+            None => false,
+        }
+    }
+
+    fn wheel(&mut self, id: u64, props: &[Prop], cell: (u16, u16)) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        session.wheel += number(props, "delta-y").unwrap_or(0.0) as f32 / STEP;
+        let steps = session.wheel.trunc();
+        session.wheel -= steps;
+        let (steps, modes) = (steps as i32, session.modes);
+        if steps == 0 {
+            return;
+        }
+        let mods = Mods::from_props(props);
+        let button = if steps > 0 { 64 } else { 65 };
+        let count = steps.unsigned_abs().min(50) as usize;
+        let data = match keys::mouse(Press::Down, button, cell, mods, modes) {
+            Some(data) if !mods.shift => Some(data),
+            _ if modes.wheel_is_arrows => {
+                let key = if steps > 0 { "ArrowUp" } else { "ArrowDown" };
+                keys::encode(key, Mods::default(), modes).map(|k| k.repeat(3))
+            }
+            _ => None,
+        };
+        match (data, &session.pty) {
+            (Some(data), Some(pty)) => pty.write(data.repeat(count)),
+            _ => self.scroll(id, steps * 3),
+        }
+    }
+
+    /// Returns whether to follow the pointer until it is released.
+    fn pointer(&mut self, kind: &str, id: u64, props: &[Prop], now: Instant) -> bool {
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return false;
+        };
+        let rows = session.size.map_or(1, |s| s.rows);
+        let cols = session.size.map_or(1, |s| s.cols);
+        let place = |name, size: f64| (number(props, name).unwrap_or(0.0) - PADDING) / size;
+        let (column, row) = (place("x", session.cell.0), place("y", session.cell.1));
+        let cell = (
+            (column.max(0.0) as u16).min(cols.max(1) - 1),
+            (row.max(0.0) as u16).min(rows.max(1) - 1),
+        );
+        if kind == "scroll" {
+            self.wheel(id, props, cell);
+            return false;
+        }
+        let mods = Mods::from_props(props);
+        let button = get(props, "button").and_then(|b| b.parse::<u8>().ok());
+        let at = [
+            val("column", format!("{column:.2}")),
+            val("row", format!("{:.2}", row.max(0.0))),
+        ];
+        match kind {
+            "pointerdown" => {
+                let button = button.unwrap_or(0);
+                // With Shift, it is for us, even if the program wants it.
+                if !mods.shift
+                    && button < 3
+                    && let Some(data) = keys::mouse(Press::Down, button, cell, mods, session.modes)
+                {
+                    session.held = Some(button);
+                    session.cell_of_mouse = cell;
+                    if let Some(pty) = &session.pty {
+                        pty.write(data);
+                    }
+                    return true;
+                }
+                match button {
+                    0 => {
+                        let last = session.click.filter(|(when, place, _)| {
+                            now < *when + Duration::from_millis(400) && *place == cell
+                        });
+                        let count = last.map_or(1, |(.., count)| count % 3 + 1);
+                        session.click = Some((now, cell, count));
+                        session.is_selecting = true;
+                        if mods.shift {
+                            self.message("extend", id, &at);
+                            return true;
+                        }
+                        let by = match count {
+                            1 if mods.alt => "block",
+                            1 => "character",
+                            2 => "word",
+                            _ => "line",
+                        };
+                        let props = [&at[..], &[val("by", by)]].concat();
+                        self.message("select", id, &props);
+                    }
+                    1 => self.paste(id, &seat, true, now),
+                    2 => self.open_menu(id, props, &seat),
+                    _ => {}
+                }
+            }
+            "pointermove" => {
+                if session.is_selecting {
+                    // Go on beyond what can be seen.
+                    let lines = match row {
+                        row if row < 0.0 => 1,
+                        row if row >= f64::from(rows) => -1,
+                        _ => 0,
+                    };
+                    self.scroll(id, lines);
+                    self.message("extend", id, &at);
+                } else if session.cell_of_mouse != cell {
+                    session.cell_of_mouse = cell;
+                    let button = session.held.unwrap_or(3);
+                    let data = keys::mouse(Press::Move, button, cell, mods, session.modes);
+                    if let (Some(data), Some(pty)) = (data, &session.pty) {
+                        pty.write(data);
+                    }
+                }
+            }
+            "pointerup" => {
+                if std::mem::take(&mut session.is_selecting) {
+                    self.copy(id, &seat, true);
+                } else if let Some(button) = session.held.take() {
+                    let data = keys::mouse(Press::Up, button, cell, mods, session.modes);
+                    if let (Some(data), Some(pty)) = (data, &session.pty) {
+                        pty.write(data);
+                    }
+                }
+            }
+            _ => {}
+        }
+        true
+    }
+
+    fn open_menu(&self, id: u64, props: &[Prop], seat: &str) {
+        let of = |name| get(props, name).unwrap_or("0");
+        let mut at = vec![val("x", of("client-x")), val("y", of("client-y"))];
+        at.extend((!seat.is_empty()).then(|| val("seat", seat)));
+        let n = self.sessions[&id].window;
+        self.page(|page| {
+            page.put_with("popup", "context", &at, |page| {
+                for (i, item) in MENUS[1].1.iter().enumerate() {
+                    self.draw_item(item, &format!("-context-{i}"), &format!("ctx{n}"), page);
+                }
+            });
+        });
+    }
+
+    /// An event for the whole app
+    fn app_event(&mut self, kind: &str, props: &[Prop], seat: &str) -> bool {
+        match kind {
+            // Whoever asked shows the window in front, if there is one.
+            "activate" if !self.windows.is_empty() => return false,
+            "activate" => self.open_window(Program::default()),
+            "action" if get(props, "name") == Some("new") => self.open_window(Program::default()),
+            "open" => {
+                for path in get(props, "paths").unwrap_or_default().lines() {
+                    self.open_window(at(path.into()));
+                }
+            }
+            // From `byo-apps`, for programs that need a terminal. Others may not send it.
+            "run" => {
+                let command = get(props, "command").and_then(shlex::split);
+                let Some(command) = command.filter(|c| !c.is_empty()) else {
+                    return false;
+                };
+                let folder = get(props, "folder").map(PathBuf::from);
+                self.open_window(Program { command, folder });
+            }
+            "quit" => match self.windows.last() {
+                Some((n, _)) => self.close(*n, Close::Everything, seat),
+                None => self.has_ended = true,
+            },
+            _ => return false,
+        }
+        true
+    }
+
+    /// Returns the answer to it.
+    fn event(&mut self, kind: &str, id: &str, props: &[Prop], now: Instant) -> Vec<Prop> {
+        let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let handled = |handled: bool| vec![val("handled", handled.to_string())];
+        if id == "main" {
+            return handled(self.app_event(kind, props, &seat));
+        }
+        if kind == "activate"
+            && let Some((n, name)) = id
+                .strip_prefix("do")
+                .or(id.strip_prefix("ctx"))
+                .and_then(|i| i.split_once('-'))
+        {
+            self.perform(n.parse().unwrap_or(0), name, &seat, now);
+            return handled(true);
+        }
+        let start = id.find(|c: char| c.is_ascii_digit()).unwrap_or(id.len());
+        let (part, n) = (&id[..start], id[start..].parse::<u64>().unwrap_or(0));
+        let window_of = |t: &Self| t.sessions.get(&n).map_or(0, |s| s.window);
+        match (part, kind) {
+            ("w", "close") => self.close(n, Close::Window, &seat),
+            ("w", "configure") => {
+                if let (Some(width), Some(height)) =
+                    (number(props, "width"), number(props, "height"))
+                    && let Some(window) = self.window(n)
+                {
+                    window.size = (width, height);
+                    let size = [
+                        val("width", width.to_string()),
+                        val("height", height.to_string()),
+                    ];
+                    self.page(|page| page.patch("app-window", id, &size));
+                }
+            }
+            ("w", "activate") => {
+                if let Some(at) = self.windows.iter().position(|(w, _)| *w == n) {
+                    let window = self.windows.remove(at);
+                    let active = window.1.active;
+                    self.windows.push(window);
+                    self.page(|page| page.focus(&format!("term{active}"), &seat));
+                }
+            }
+            ("tab", "pointerdown") => {
+                let w = window_of(self);
+                match get(props, "button") {
+                    Some("1") => self.close(w, Close::Tab(n), &seat),
+                    _ => self.choose_tab(w, n, &seat),
+                }
+            }
+            ("shut", "pointerdown") => {
+                let w = window_of(self);
+                self.close(w, Close::Tab(n), &seat);
+            }
+            ("yes" | "no", "press") => self.answered(n, part == "yes", &seat),
+            ("ask", _) => {}
+            ("context", "close") => self.page(|page| page.remove("popup", "context")),
+            ("tty", "grid") => self.resized(n, props),
+            ("tty", _) => self.told(n, kind, props, &seat),
+            ("term", "keydown") => return handled(self.key(n, props, &seat, now)),
+            ("term", "textinput") => {
+                let before = number(props, "delete-before")
+                    .unwrap_or(0.0)
+                    .clamp(0.0, 1000.0);
+                let mut data = vec![0x7f; before as usize];
+                // Enter is a key here, even if it comes from an input method.
+                data.extend(
+                    get(props, "text")
+                        .unwrap_or_default()
+                        .replace('\n', "\r")
+                        .bytes(),
+                );
+                self.show_composition(n, "");
+                self.type_in(n, data, now);
+            }
+            ("term", "composition") => {
+                self.show_composition(n, get(props, "text").unwrap_or_default());
+            }
+            ("term", "focus" | "blur") => {
+                let is_focused = kind == "focus";
+                if let Some(session) = self.sessions.get_mut(&n) {
+                    session.is_focused = is_focused;
+                    if let (Some(pty), true) = (&session.pty, session.modes.focus_events) {
+                        pty.write(if is_focused { b"\x1b[I" } else { b"\x1b[O" });
+                    }
+                    let caret = if is_focused { "block" } else { "outline" };
+                    let caret = [val("caret", caret)];
+                    self.page(|page| page.patch("tty", &format!("tty{n}"), &caret));
+                }
+            }
+            ("term", kind) => {
+                let follows = self.pointer(kind, n, props, now) && kind == "pointerdown";
+                let mut answer = handled(true);
+                flag_if(&mut answer, "capture", follows);
+                return answer;
+            }
+            _ => return handled(false),
+        }
+        handled(true)
+    }
+
+    /// Text that an input method hasn't finished, over the last line
+    fn show_composition(&self, id: u64, text: &str) {
+        let class = match text {
+            "" => "hidden",
+            _ => "absolute left-2 bottom-2 px-1 bg-zinc-800 border-b border-white",
+        };
+        self.page(|page| {
+            page.patch("view", &format!("pre{id}"), &[val("class", class)]);
+            let text = [val("content", clean(text, 500))];
+            page.patch("text", &format!("pretext{id}"), &text);
+        });
+    }
+
+    /// What the emulator found out about the program
+    fn told(&mut self, id: u64, kind: &str, props: &[Prop], seat: &str) {
+        let Some(session) = self.sessions.get_mut(&id) else {
+            return;
+        };
+        match kind {
+            "title" => {
+                let title = clean(get(props, "title").unwrap_or_default(), 200).replace('\n', " ");
+                session.title = match title.trim() {
+                    "" => shell_name(&session.program),
+                    title => title.to_owned(),
+                };
+                let n = session.window;
+                self.draw_tabs(n);
+            }
+            "mode" => session.modes = Modes::from_props(props),
+            "reply" => {
+                let data = get(props, "data").and_then(|d| BASE64.decode(d).ok());
+                if let (Some(data), Some(pty)) = (data, &session.pty) {
+                    pty.write(data);
+                }
+            }
+            // Only from what someone works with, not from anything that runs somewhere.
+            "copy" if session.is_focused => {
+                let seat = match seat {
+                    "" => "compositor:seat",
+                    seat => seat,
+                };
+                if let Some(text) = get(props, "text").map(str::to_owned) {
+                    self.offer(text, seat, false);
+                }
+            }
+            _ => {}
+        }
+    }
+
+    fn update(&mut self, command: Command, now: Instant) {
+        match command {
+            Command::Upsert { kind, props, .. } | Command::Patch { kind, props, .. }
+                if kind == "key-bindings" =>
+            {
+                let style = KeyStyle::from_props(&props);
+                if get(&props, "style").is_some() && style != self.style {
+                    self.style = style;
+                    self.redraw_menus();
+                }
+            }
+            Command::Upsert { kind, id, props } if kind == "clipboard" => {
+                let is_own = id.split_once(':').is_none_or(|(c, _)| c == self.client);
+                if !is_own {
+                    let seat = get(&props, "seat").unwrap_or_default().to_owned();
+                    let id = id.to_string();
+                    self.set_clip((seat, has(&props, "primary")), Clip { id, text: None });
+                }
+            }
+            Command::Destroy { kind, id } if kind == "clipboard" => {
+                self.clips.retain(|_, c| *c.id != *id);
+            }
+            Command::Request {
+                kind, seq, targets, ..
+            } => {
+                let target = targets.first().map_or("", |t| t.as_ref());
+                let target = target.rsplit(':').next().unwrap_or_default();
+                let mut clips = self.clips.values();
+                let text = clips
+                    .find(|c| c.id == target)
+                    .and_then(|c| c.text.as_deref());
+                let is_paste = kind == RequestKind::Other("paste".into());
+                let answer = match (is_paste, text) {
+                    (true, Some(text)) => {
+                        vec![val("type", "text/plain;charset=utf-8"), val("text", text)]
+                    }
+                    (true, None) => vec![val("error", "not-found")],
+                    // Such as `?write`, if there is no compositor
+                    _ => vec![val("error", "unhandled")],
+                };
+                self.out
+                    .batch(|em| em.response(kind.as_str(), seq, &answer));
+            }
+            Command::Response { seq, props, .. } => self.answer(seq, &props, now),
+            Command::Event {
+                kind,
+                seq,
+                id,
+                props,
+            } => {
+                let answer = self.event(kind.as_str(), &id, &props, now);
+                self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
+            }
+            _ => {}
+        }
+    }
+}
+
+/// A shell in a folder, or where a file is
+fn at(path: PathBuf) -> Program {
+    let folder = match path.is_dir() {
+        true => Some(path),
+        false => path.parent().map(PathBuf::from),
+    };
+    Program {
+        command: Vec::new(),
+        folder,
+    }
+}
+
+/// `byo-terminal [folders…]` or `byo-terminal [--folder folder] -e command…`
+fn programs(words: Vec<String>) -> Vec<Program> {
+    let mut folder = None;
+    let mut programs = Vec::new();
+    let mut words = words.into_iter();
+    while let Some(word) = words.next() {
+        match word.as_str() {
+            "-e" | "--" => {
+                let command = words.by_ref().collect();
+                programs.push(Program {
+                    command,
+                    folder: folder.take(),
+                });
+            }
+            "--folder" => folder = words.next().map(PathBuf::from),
+            _ => programs.push(at(std::path::absolute(&word).unwrap_or(word.into()))),
+        }
+    }
+    if programs.is_empty() {
+        let command = Vec::new();
+        programs.push(Program { command, folder });
+    }
+    programs
+}
+
+fn main() {
+    tracing_subscriber::fmt().with_writer(io::stderr).init();
+    let (sender, inputs) = mpsc::channel();
+    let client = std::env::var("BYO_CLIENT").unwrap_or_else(|_| "terminal".into());
+    let mut terminal = Terminal::new(SharedOut::new(io::stdout()), sender.clone(), client);
+    std::thread::spawn(move || {
+        byo_kit::input::read(|commands| {
+            let _ = sender.send(Input::Commands(commands));
+        });
+        let _ = sender.send(Input::End);
+    });
+    for program in programs(std::env::args().skip(1).collect()) {
+        terminal.open_window(program);
+    }
+    while !terminal.has_ended {
+        let input = match terminal.check {
+            Some((at, _)) => inputs.recv_timeout(at.saturating_duration_since(Instant::now())),
+            None => inputs.recv().map_err(|_| RecvTimeoutError::Disconnected),
+        };
+        let now = Instant::now();
+        match input {
+            Ok(Input::Commands(commands)) => {
+                for command in commands {
+                    terminal.update(command, now);
+                }
+            }
+            Ok(Input::Output(id, output)) => terminal.output(id, output, now),
+            Err(RecvTimeoutError::Timeout) => {}
+            Ok(Input::End) | Err(RecvTimeoutError::Disconnected) => break,
+        }
+        terminal.look(now);
+    }
+}
+
+#[cfg(test)]
+mod tests;

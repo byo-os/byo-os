@@ -5,6 +5,7 @@ members = [
     "apps/launcher",
     "apps/panel",
     "apps/preferences",
+    "apps/terminal",
     "libs/byo",
     "libs/byo-macros",
     "libs/kit",

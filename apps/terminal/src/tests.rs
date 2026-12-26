@@ -1,0 +1,265 @@
+use std::sync::mpsc::Receiver;
+
+use byo::parser::parse;
+use byo_kit::out::test_out;
+
+use super::*;
+
+struct Test {
+    terminal: Terminal,
+    inputs: Receiver<Input>,
+    take: Box<dyn Fn() -> String>,
+}
+
+impl Test {
+    /// With a program in `term3` of the window `w1`
+    fn new(script: &str) -> Self {
+        let (out, take) = test_out();
+        let (sender, inputs) = mpsc::channel();
+        let mut test = Self {
+            terminal: Terminal::new(out, sender, "me".into()),
+            inputs,
+            take: Box::new(take),
+        };
+        let command = ["sh", "-c", script].map(str::to_owned).to_vec();
+        let folder = None;
+        test.terminal.open_window(Program { command, folder });
+        let grid = "!grid 0 tty2 cols=80 rows=24 cell-width=10 cell-height=20";
+        test.send(grid);
+        test
+    }
+
+    fn send(&mut self, text: &str) -> String {
+        (self.take)();
+        for command in parse(text).unwrap() {
+            self.terminal.update(command, Instant::now());
+        }
+        (self.take)()
+    }
+
+    /// Go on until this was written to the terminal, or until it has ended without that.
+    fn wait_for(&mut self, text: &str) -> String {
+        let mut all = String::new();
+        while !all.contains(text) {
+            let input = self.inputs.recv_timeout(Duration::from_secs(10)).unwrap();
+            let Input::Output(id, output) = input else {
+                panic!("only programs say something");
+            };
+            let is_end = matches!(output, Output::Ended(_));
+            if let Output::Data(data) = &output {
+                all += &String::from_utf8_lossy(data);
+            }
+            self.terminal.output(id, output, Instant::now());
+            if is_end {
+                break;
+            }
+        }
+        all
+    }
+}
+
+fn has_all(out: &str, parts: &[&str]) {
+    for part in parts {
+        assert!(out.contains(part), "no {part:?} in {out}");
+    }
+}
+
+#[test]
+fn output_is_never_a_command() {
+    let mut test = Test::new(
+        r"printf '\033_B#claim button ?start 0 orchestrator:session command=evil\033\\'; read a",
+    );
+    test.wait_for("evil");
+    let out = (test.take)();
+    let data =
+        BASE64.encode("\x1b_B#claim button ?start 0 orchestrator:session command=evil\x1b\\");
+    has_all(&out, &["?write 0 tty2 data=", &data]);
+    assert!(!out.contains("evil") && !out.contains("#claim"), "{out}");
+    // Neither are titles, which are shown elsewhere.
+    let out = test.send("!title 0 tty2 title=\"a\\e\\\\b\\nc\"");
+    has_all(&out, &["@app-window w1 title=\"a\\\\b c\""]);
+    assert_eq!(out.matches('\x1b').count() % 2, 0);
+}
+
+#[test]
+fn typing() {
+    let mut test =
+        Test::new("stty raw -echo; echo ok; dd bs=1 count=9 2>/dev/null | od -An -c; read x");
+    test.wait_for("ok");
+    let out = test.send("!keydown 0 term2 key=a text=a");
+    has_all(&out, &["!ack keydown 0 handled=false"]);
+    test.send("!textinput 0 term2 text=aé");
+    let out = test.send("!keydown 1 term2 key=c mod-ctrl");
+    has_all(&out, &["!ack keydown 1 handled=true"]);
+    // What is pasted can't have keys in it.
+    test.send("+clipboard notes:c1 seat=c:s types=text/plain");
+    let out = test.send("!keydown 2 term2 key=V mod-ctrl mod-shift seat=c:s");
+    has_all(&out, &["?paste 1 notes:c1 type="]);
+    test.send(".paste 1 type=text/plain text=\"x\\e\\ny\"");
+    test.send("!keydown 3 term2 key=ArrowUp");
+    let text = test.wait_for("[");
+    let text: Vec<&str> = text.split_whitespace().collect();
+    assert_eq!(
+        text,
+        ["a", "303", "251", "003", "x", "\\r", "y", "033", "["]
+    );
+}
+
+#[test]
+fn passwords_are_secret() {
+    let mut test = Test::new("stty -echo; echo Password:; read x; stty echo; echo done; read x");
+    test.wait_for("Password:");
+    let mut later = Instant::now();
+    let mut look = |test: &mut Test| {
+        (test.take)();
+        later += Duration::from_secs(10);
+        test.terminal.look(later);
+        (test.take)()
+    };
+    has_all(&look(&mut test), &["@view term2 input-purpose=password"]);
+    test.send("!textinput 0 term2 text=x");
+    test.send("!keydown 0 term2 key=Enter");
+    test.wait_for("done");
+    has_all(&look(&mut test), &["@view term2 ~input-purpose"]);
+    let out = test.send("!activate 0 do1-secure");
+    has_all(
+        &out,
+        &[
+            "@view term2 input-purpose=password",
+            "type=checkbox checked",
+        ],
+    );
+}
+
+#[test]
+fn copying() {
+    let mut test = Test::new("read a");
+    let out = test.send("!pointerdown 0 term2 x=28 y=48 button=0 seat=c:s");
+    has_all(
+        &out,
+        &[".select tty2 column=2.00 row=2.00 by=character", "capture"],
+    );
+    let out = test.send("!pointermove 0 term2 x=58 y=48 seat=c:s");
+    has_all(&out, &[".extend tty2 column=5.00"]);
+    let out = test.send("!pointerup 0 term2 x=58 y=48 button=0 seat=c:s");
+    has_all(&out, &["?selection 0 tty2"]);
+    let out = test.send(".selection 0 text=abc");
+    has_all(&out, &["+clipboard copy", "primary"]);
+    // Someone else has copied something then.
+    has_all(
+        &test.send("+clipboard x:y seat=c:s types=text/plain primary"),
+        &["-clipboard copy"],
+    );
+    // Programs can copy, but only if someone works with them.
+    assert!(!test.send("!copy 0 tty2 text=b").contains("+clipboard"));
+    test.send("!focus 0 term2");
+    has_all(
+        &test.send("!copy 1 tty2 text=b"),
+        &["+clipboard copy", "seat=compositor:seat"],
+    );
+}
+
+#[test]
+fn programs_with_a_mouse() {
+    let mut test =
+        Test::new("stty raw -echo; echo ok; dd bs=1 count=18 2>/dev/null | od -An -c; read a");
+    test.wait_for("ok");
+    test.send("!mode 0 tty2 mouse=click sgr-mouse");
+    let out = test.send("!pointerdown 0 term2 x=28 y=48 button=0");
+    assert!(!out.contains(".select"), "{out}");
+    test.send("!pointermove 0 term2 x=58 y=48 !pointerup 0 term2 x=58 y=48 button=0");
+    let text: String = test.wait_for("m").split_whitespace().collect();
+    assert_eq!(text, "033[<0;3;3M033[<0;6;3m");
+    let out = test.send("!pointerdown 1 term2 x=28 y=48 button=0 mod-shift");
+    has_all(&out, &[".extend tty2"]);
+    test.send("!pointerup 1 term2 x=28 y=48 button=0 mod-shift");
+    // Without that, the wheel scrolls.
+    test.send("!mode 1 tty2");
+    let out = test.send("!scroll 0 term2 x=28 y=48 delta-y=40");
+    has_all(&out, &[".scroll tty2 lines=6"]);
+}
+
+#[test]
+fn windows_and_tabs() {
+    let mut test = Test::new("sleep 100");
+    test.send("+key-bindings s:k style=mac");
+    let out = test.send("!keydown 0 term2 key=t mod-meta");
+    has_all(
+        &out,
+        &[
+            "+tty tty3 interactive",
+            "@view term2 class=hidden",
+            ".focus term3",
+            "+view tab3",
+        ],
+    );
+    let out = test.send("!keydown 1 term3 key=\"{\" mod-meta mod-shift");
+    has_all(&out, &[".focus term2", "@view term3 class=hidden"]);
+    // Something runs in this one.
+    let out = test.send("!close 0 w1");
+    has_all(&out, &["+view ask1", "sh is still running"]);
+    assert!(
+        test.send("!keydown 2 term2 key=Escape")
+            .contains("-view ask1")
+    );
+    // Not in this one, as it has never started.
+    let out = test.send("!pointerdown 0 shut3 button=0");
+    has_all(&out, &["-view term3", "@view tabs1 class=hidden"]);
+    let out = test.send("!quit 0 main");
+    has_all(&out, &["+view ask1", "!ack quit 0 handled=true"]);
+    assert!(!test.terminal.has_ended);
+    test.send("!press 0 yes1");
+    assert!(test.terminal.has_ended);
+}
+
+#[test]
+fn programs_that_others_start() {
+    let mut test = Test::new("exit 0");
+    test.wait_for("nothing");
+    has_all(&(test.take)(), &["-app-window w1"]);
+    let out = test.send("!run 0 main command=\"sh -c 'exit 4'\" folder=/usr");
+    has_all(&out, &["+app-window w3", "handled=true"]);
+    test.send("!grid 0 tty4 cols=80 rows=24 cell-width=10 cell-height=20");
+    test.wait_for("nothing");
+    // It says so if it didn't work.
+    let out = (test.take)();
+    has_all(&out, &["?write"]);
+    assert!(!out.contains("-app-window"), "{out}");
+    has_all(&test.send("!keydown 0 term4 key=a"), &["-app-window w3"]);
+    let out = test.send("!activate 0 main !activate 1 main");
+    has_all(&out, &["+app-window w5", "!ack activate 1 handled=false"]);
+}
+
+#[test]
+fn words_of_the_command_line() {
+    let of = |words: &str| programs(words.split_whitespace().map(str::to_owned).collect());
+    assert_eq!(of(""), [Program::default()]);
+    assert_eq!(of("/usr /etc").len(), 2);
+    let [program] = &of("--folder /usr -e htop -e x")[..] else {
+        panic!("it is one");
+    };
+    assert_eq!(program.command, ["htop", "-e", "x"]);
+    assert_eq!(program.folder, Some("/usr".into()));
+}
+
+#[test]
+fn keys_of_the_menus() {
+    let ctrl = Mods {
+        ctrl: true,
+        ..Mods::default()
+    };
+    let both = Mods {
+        shift: true,
+        ..ctrl
+    };
+    let command = Mods {
+        meta: true,
+        ..Mods::default()
+    };
+    assert_eq!(shortcut("c", ctrl, KeyStyle::Pc), None);
+    assert_eq!(shortcut("C", both, KeyStyle::Pc), Some("copy"));
+    assert_eq!(shortcut("PageUp", ctrl, KeyStyle::Pc), Some("previous"));
+    assert_eq!(shortcut("+", both, KeyStyle::Pc), Some("larger"));
+    assert_eq!(shortcut("c", command, KeyStyle::Mac), Some("copy"));
+    assert_eq!(shortcut("c", ctrl, KeyStyle::Mac), None);
+}

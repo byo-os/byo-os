@@ -2368,6 +2368,19 @@ dependencies = [
 ]
 
 [[package]]
+name = "byo-terminal"
+version = "0.1.0"
+dependencies = [
+ "base64 0.22.1",
+ "byo",
+ "byo-kit",
+ "libc",
+ "shlex",
+ "tracing",
+ "tracing-subscriber",
+]
+
+[[package]]
 name = "byo-text"
 version = "0.1.0"
 dependencies = [

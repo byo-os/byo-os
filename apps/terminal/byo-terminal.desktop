@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Terminal
+GenericName=Terminal
+Comment=Run programs by typing commands
+Keywords=shell;prompt;command;commandline;console;
+Icon=utilities-terminal
+Exec=byo-terminal %F
+Categories=System;TerminalEmulator;
+StartupWMClass=org.byo.Terminal
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=new;
+
+[Desktop Action new]
+Name=New window
+Exec=byo-terminal
