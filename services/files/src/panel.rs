@@ -176,7 +176,7 @@ impl View {
             };
             page.view(&id("-top"), "w-full h-44 shrink-0", |page| {
                 if !entry.is_folder {
-                    return page.preview(&id("-file"), &entry, "w-full h-full");
+                    return page.preview(&id("-file"), &entry, "w-full h-full", &[]);
                 }
                 let class = "w-full h-full items-center justify-center";
                 page.view(&id("-middle"), class, |page| {

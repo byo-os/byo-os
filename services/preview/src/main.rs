@@ -1,9 +1,12 @@
 //! Shows what is in files, small as `thumbnail` and large as `file-preview`.
-//! See `services/files/FILES.md`.
+//! See `services/files/FILES.md`. What can be played is in a `media-view`, see
+//! `services/media/MEDIA.md`.
 //!
 //! This is a program of its own because files can be broken in ways that nobody has thought of.
 //! If it crashes, there only are icons for a moment.
 
+#[cfg(target_os = "macos")]
+mod mac;
 mod make;
 
 use std::collections::{HashMap, VecDeque};
@@ -15,8 +18,8 @@ use std::sync::{Arc, Condvar, Mutex};
 use byo::protocol::RequestKind;
 use byo::{Command, Prop};
 use byo_kit::icons::Picture;
-use byo_kit::out::{Image, SharedOut, val};
-use byo_kit::props::{get, number};
+use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::props::{get, has, number};
 use byo_kit::types;
 
 /// So much of a text is shown.
@@ -70,11 +73,21 @@ struct Shown {
     number: u64,
     class: String,
     content: Option<Content>,
+    /// It is in a `media-view`, which can play it. This is whether it does so at once.
+    plays: Option<bool>,
     /// How much space there is for a preview.
     space: (f64, f64),
 }
 
 impl Shown {
+    /// What the content is in
+    fn place(&self) -> (&'static str, String) {
+        match self.plays {
+            Some(_) => ("media-view", format!("p{}-media", self.number)),
+            None => ("view", format!("p{}-root", self.number)),
+        }
+    }
+
     /// How large a picture is shown: as large as fits, but not larger than it is.
     fn fit(&self, width: u32, height: u32) -> [Prop; 2] {
         let (width, height) = (f64::from(width), f64::from(height));
@@ -125,15 +138,36 @@ fn make(job: &Job) -> Option<Made> {
         let text = lines.join("\n").chars().filter(is_shown).collect();
         return Some(Made::Text(text));
     }
+    // Sounds are shown by whoever plays them.
+    let is_other = !job.path.is_dir() && !kind.starts_with("audio/");
+    if is_other && let Some(picture) = make::document(&job.path, size) {
+        return Some(Made::Picture(picture));
+    }
     let info = std::fs::metadata(&job.path).ok()?;
     let facts = match info.is_dir() {
         true => {
             let count = std::fs::read_dir(&job.path).map_or(0, Iterator::count);
             format!("{count} items")
         }
+        false if make::is_in_cloud(&job.path) => {
+            format!("{kind}\nOnly in the cloud. Open it to have it here.")
+        }
         false => format!("{kind}\n{} bytes", info.len()),
     };
     Some(Made::Facts(facts))
+}
+
+/// What it is by its name only, as nothing may take long in the main loop
+fn quick_kind(job: &Job) -> &str {
+    let name = job.path.file_name().unwrap_or_default().to_string_lossy();
+    let kind = job.kind.as_deref().or_else(|| types::by_name(&name));
+    kind.unwrap_or_default()
+}
+
+/// Whether it is a preview of something that can be played
+fn can_play(job: &Job) -> bool {
+    let kind = quick_kind(job);
+    job.size.is_none() && (kind.starts_with("video/") || kind.starts_with("audio/"))
 }
 
 impl Previews {
@@ -226,6 +260,7 @@ impl Previews {
             self.forget(content.take());
         }
         let shown = Shown {
+            plays: can_play(&job).then(|| has(props, "autoplay")),
             job: job.clone(),
             number,
             class,
@@ -284,14 +319,10 @@ impl Previews {
         };
         let before = shown.content.replace(content);
         let shown = &self.shown[&job.id];
+        let (kind, place) = shown.place();
         self.out.batch(|em| {
             em.destroy("view", &format!("p{}", shown.number))?;
-            em.patch_with(
-                "view",
-                &format!("p{}-root", shown.number),
-                &[] as &[Prop],
-                |em| draw_content(em, shown),
-            )
+            em.patch_with(kind, &place, &[] as &[Prop], |em| draw_content(em, shown))
         });
         self.forget(before);
     }
@@ -315,7 +346,23 @@ fn draw<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         props.push(val("events", "resize"));
     }
     em.upsert_with("view", &format!("p{}-root", shown.number), &props, |em| {
-        draw_content(em, shown)
+        let Some(is_at_once) = shown.plays else {
+            return draw_content(em, shown);
+        };
+        let mut props = vec![
+            val("path", shown.job.path.to_string_lossy()),
+            val("class", "w-full h-full"),
+            flag("controls"),
+        ];
+        if is_at_once {
+            props.push(flag("autoplay"));
+        } else if quick_kind(&shown.job).starts_with("video/") {
+            // The picture that we make is enough until someone wants to see more.
+            props.push(flag("lazy"));
+        }
+        let (kind, id) = shown.place();
+        // The content is what one sees until it plays, or if nobody can play it.
+        em.upsert_with(kind, &id, &props, |em| draw_content(em, shown))
     })
 }
 
@@ -331,7 +378,7 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown) -> io::Result<()> {
         Some(Content::Picture(image, width, height)) => {
             let mut props = vec![image.prop("background-image")];
             props.extend(shown.fit(*width, *height));
-            props.push(val("class", "rounded-sm shrink-0"));
+            props.push(val("class", "rounded-concentric-sm shrink-0"));
             em.upsert_with("view", &id, &center, |em| {
                 em.upsert("view", &format!("{id}-picture"), &props)
             })
@@ -390,6 +437,8 @@ fn work(queue: &Queue, sender: &Sender<Input>) {
 
 fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
+    #[cfg(target_os = "macos")]
+    mac::never_download();
     let (sender, inputs) = mpsc::channel();
     let queue = Queue::default();
     let threads = std::thread::available_parallelism().map_or(2, |n| n.get().div_ceil(2).min(4));

@@ -1179,7 +1179,7 @@ impl View {
             return page.put("view", &id, &[flag("hidden")]);
         };
         page.view(&id, "w-72 h-full p-3 shrink-0", |page| {
-            page.preview(&format!("{id}-file"), entry, "w-full h-full");
+            page.preview(&format!("{id}-file"), entry, "w-full h-full", &[]);
         });
     }
 

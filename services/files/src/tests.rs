@@ -211,7 +211,9 @@ fn looking_into_files() {
     t.send("!select 0 files:v1-p1 selected=2");
     let out = t.send("!keydown 0 files:v1-root key=\" \"");
     assert!(
-        out.contains("+app-window v1-peek title=") && out.contains("+file-preview v1-peek-file"),
+        out.contains("+app-window v1-peek title=")
+            && out.contains("+file-preview v1-peek-file")
+            && out.contains("autoplay"),
         "{out}"
     );
     // It is resized around its middle.

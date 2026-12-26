@@ -1,8 +1,10 @@
 //! Pictures of what is in files.
 
+use std::collections::HashSet;
 use std::io::{BufReader, Read};
 use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
+use std::sync::{LazyLock, Mutex};
 use std::time::{Duration, Instant, SystemTime};
 
 use byo_kit::icons::{self, Picture};
@@ -31,10 +33,36 @@ pub fn kind_of(path: &Path) -> &'static str {
     types::by_name(&name).unwrap_or_else(|| types::by_content(&start_of(path, 512)))
 }
 
+/// Whether only the name of a file is here. Reading it would wait until all of it is.
+pub fn is_in_cloud(path: &Path) -> bool {
+    #[cfg(target_os = "macos")]
+    {
+        crate::mac::is_in_cloud(path)
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = path;
+        false
+    }
+}
+
+/// Say once for each file why there is no picture of it.
+fn complain(path: &Path, reason: &str) {
+    static TOLD: LazyLock<Mutex<HashSet<PathBuf>>> = LazyLock::new(Mutex::default);
+    let mut told = TOLD.lock().expect("nobody panics with it");
+    if told.len() > 10_000 {
+        told.clear();
+    }
+    if told.insert(path.to_owned()) {
+        tracing::warn!("no picture of {}: {reason}", path.display());
+    }
+}
+
 pub fn start_of(path: &Path, length: u64) -> Vec<u8> {
     let mut start = Vec::new();
     // Reading from others, such as pipes, could take forever.
     if path.is_file()
+        && !is_in_cloud(path)
         && let Ok(file) = std::fs::File::open(path)
     {
         let _ = file.take(length).read_to_end(&mut start);
@@ -63,32 +91,62 @@ pub fn thumbnail(path: &Path, kind: &str, size: u32) -> Option<Picture> {
 
 /// The sizes of all pages of a document, or that of a picture, in pixels without zoom
 pub fn pages(path: &Path, kind: &str) -> Vec<(u32, u32)> {
-    if kind == "application/pdf" {
-        let text = output("pdfinfo", &["-f", "1", "-l", "100000"], path, &[]);
-        return parse_pages(&String::from_utf8_lossy(&text.unwrap_or_default()));
-    }
-    let is_small = std::fs::metadata(path).is_ok_and(|i| i.is_file() && i.len() <= MAX_FILE);
-    if !kind.starts_with("image/") || !is_small {
+    if is_in_cloud(path) {
         return Vec::new();
     }
-    let data = std::fs::read(path).ok();
-    data.and_then(|d| icons::dimensions(&d))
-        .into_iter()
-        .collect()
+    if kind == "application/pdf" {
+        #[cfg(target_os = "macos")]
+        let pages = crate::mac::pages(path);
+        #[cfg(not(target_os = "macos"))]
+        let pages = output("pdfinfo", &["-f", "1", "-l", "100000"], path, &[])
+            .map(|text| parse_pages(&String::from_utf8_lossy(&text)));
+        return pages.unwrap_or_else(|reason| {
+            complain(path, &reason);
+            Vec::new()
+        });
+    }
+    if !kind.starts_with("image/") {
+        return Vec::new();
+    }
+    let is_small = std::fs::metadata(path).is_ok_and(|i| i.is_file() && i.len() <= MAX_FILE);
+    let data = is_small.then(|| std::fs::read(path).ok()).flatten();
+    let size = data.and_then(|d| icons::dimensions(&d));
+    #[cfg(target_os = "macos")]
+    let size = size.or_else(|| crate::mac::dimensions(path));
+    size.into_iter().collect()
+}
+
+/// The size of a page in pixels, from that in points and how it is turned
+pub fn size_of_page(width: f64, height: f64, angle: i32) -> (u32, u32) {
+    let side = |points: f64| (points.clamp(1.0, 20_000.0) * 96.0 / 72.0).round() as u32;
+    match angle.rem_euclid(180) {
+        0 => (side(width), side(height)),
+        _ => (side(height), side(width)),
+    }
+}
+
+/// Where the points of a page go if it is turned to the right by some degrees. `y` goes up, and
+/// the numbers are those of `CGAffineTransform`: x' = a x + c y + e and y' = b x + d y + f.
+#[cfg(any(test, target_os = "macos"))]
+pub fn turned(angle: i32, width: f64, height: f64) -> [f64; 6] {
+    match angle.rem_euclid(360) {
+        90 => [0.0, -1.0, 1.0, 0.0, 0.0, width],
+        180 => [-1.0, 0.0, 0.0, -1.0, width, height],
+        270 => [0.0, 1.0, -1.0, 0.0, height, 0.0],
+        _ => [1.0, 0.0, 0.0, 1.0, 0.0, 0.0],
+    }
 }
 
 /// `Page    1 size: 595.28 x 841.89 pts (A4)`, and how it is turned in another line
+#[cfg(any(test, not(target_os = "macos")))]
 fn parse_pages(text: &str) -> Vec<(u32, u32)> {
     let mut pages: Vec<(u32, u32)> = Vec::new();
     for line in text.lines() {
         let words: Vec<&str> = line.split_whitespace().collect();
         match words[..] {
             ["Page", _, "size:", width, "x", height, ..] => {
-                let side = |side: &str| {
-                    let points = side.parse::<f64>().unwrap_or(0.0).clamp(1.0, 20_000.0);
-                    (points * 96.0 / 72.0).round() as u32
-                };
-                pages.push((side(width), side(height)));
+                let side = |side: &str| side.parse::<f64>().unwrap_or(0.0);
+                pages.push(size_of_page(side(width), side(height), 0));
             }
             ["Page", _, "rot:", "90" | "270"] => {
                 if let Some(page) = pages.last_mut() {
@@ -131,30 +189,64 @@ pub fn turn(picture: Picture, degrees: u32) -> Picture {
 /// A picture of a file, or of one of its pages, without keeping it.
 pub fn picture(path: &Path, kind: &str, size: u32, page: u32) -> Option<Picture> {
     let info = std::fs::metadata(path).ok().filter(|i| i.is_file())?;
-    if kind == "application/pdf" {
-        let (size, page) = (size.to_string(), page.to_string());
-        let args = [
-            "-png",
-            "-singlefile",
-            "-f",
-            &page,
-            "-l",
-            &page,
-            "-scale-to",
-            &size,
-        ];
-        return run("pdftoppm", &args, path, &[], size.parse().ok()?);
-    }
-    if kind.starts_with("image/") {
-        let data = (info.len() <= MAX_FILE).then(|| std::fs::read(path).ok());
-        if let Some(picture) = data.flatten().and_then(|d| icons::decode(&d, size)) {
-            return Some(picture);
+    let made = match kind {
+        _ if is_in_cloud(path) => Err("it is only in the cloud".to_owned()),
+        "application/pdf" => page_of(path, size, page),
+        _ if kind.starts_with("image/") => image(path, info.len(), size),
+        _ if kind.starts_with("video/") => video(path, size),
+        _ => return None,
+    };
+    made.inspect_err(|reason| complain(path, reason)).ok()
+}
+
+#[cfg(target_os = "macos")]
+fn page_of(path: &Path, size: u32, page: u32) -> Result<Picture, String> {
+    crate::mac::page(path, size, page)
+}
+
+#[cfg(not(target_os = "macos"))]
+fn page_of(path: &Path, size: u32, page: u32) -> Result<Picture, String> {
+    let (scale, page) = (size.to_string(), page.to_string());
+    let args = [
+        "-png",
+        "-singlefile",
+        "-f",
+        &page,
+        "-l",
+        &page,
+        "-scale-to",
+        &scale,
+    ];
+    run("pdftoppm", &args, path, &[], size)
+}
+
+fn image(path: &Path, length: u64, size: u32) -> Result<Picture, String> {
+    if length <= MAX_FILE {
+        let data = std::fs::read(path).map_err(|e| format!("can't read it: {e}"))?;
+        if let Some(picture) = icons::decode(&data, size) {
+            return Ok(picture);
         }
-    } else if !kind.starts_with("video/") {
-        return None;
     }
-    // Everything that moves, and pictures of rare kinds. The first frame is often black.
+    #[cfg(target_os = "macos")]
+    let result = crate::mac::picture(path, size)
+        .or_else(|reason| frame_of(path, size, "0").map_err(|other| format!("{reason}, {other}")));
+    #[cfg(not(target_os = "macos"))]
+    let result = frame_of(path, size, "0");
+    result
+}
+
+fn video(path: &Path, size: u32) -> Result<Picture, String> {
+    // The first frame is often black, but there may be no other.
+    let result = frame_of(path, size, "3").or_else(|_| frame_of(path, size, "0"));
+    #[cfg(target_os = "macos")]
+    let result = result.or_else(|reason| look(path, size).map_err(|e| format!("{reason}, {e}")));
+    result
+}
+
+/// What ffmpeg finds in a video, or in pictures of rare kinds, some seconds from the start
+fn frame_of(path: &Path, size: u32, skip: &str) -> Result<Picture, String> {
     let scale = format!("thumbnail=48,scale={size}:{size}:force_original_aspect_ratio=decrease");
+    let before = ["-v", "error", "-nostdin", "-ss", skip, "-i"];
     let after = [
         "-frames:v",
         "1",
@@ -166,24 +258,83 @@ pub fn picture(path: &Path, kind: &str, size: u32, page: u32) -> Option<Picture>
         "image2pipe",
         "-",
     ];
-    let skip = if kind.starts_with("video/") { "3" } else { "0" };
-    let quiet = ["-v", "error", "-nostdin", "-ss"];
-    [skip, "0"].into_iter().find_map(|skip| {
-        let before = [&quiet[..], &[skip, "-i"]].concat();
-        run("ffmpeg", &before, path, &after, size)
-    })
+    run("ffmpeg", &before, path, &after, size)
+}
+
+/// Documents of other programs, if the system can show them
+pub fn document(path: &Path, size: u32) -> Option<Picture> {
+    #[cfg(target_os = "macos")]
+    {
+        let result = look(path, size);
+        // There are many that nobody can show.
+        result
+            .inspect_err(|e| tracing::debug!("no picture of {}: {e}", path.display()))
+            .ok()
+    }
+    #[cfg(not(target_os = "macos"))]
+    {
+        let _ = (path, size);
+        None
+    }
+}
+
+/// What Quick Look of macOS shows. It is a program of its own, as it runs parts of other apps,
+/// which can take as long as they like.
+#[cfg(target_os = "macos")]
+fn look(path: &Path, size: u32) -> Result<Picture, String> {
+    use std::os::unix::fs::DirBuilderExt as _;
+    use std::sync::atomic::{AtomicU32, Ordering};
+    static NEXT: AtomicU32 = AtomicU32::new(0);
+    let number = NEXT.fetch_add(1, Ordering::Relaxed);
+    let name = format!("byo-look-{}-{number}", std::process::id());
+    let folder = std::env::temp_dir().join(name);
+    let failed = |e: std::io::Error| format!("can't write: {e}");
+    let mut builder = std::fs::DirBuilder::new();
+    builder.mode(0o700).create(&folder).map_err(failed)?;
+    let size_text = size.to_string();
+    let to = folder.to_string_lossy();
+    let done = output("qlmanage", &["-t", "-s", &size_text, "-o", &to], path, &[]);
+    let made = std::fs::read_dir(&folder).ok();
+    let made = made.and_then(|mut files| files.next()?.ok());
+    let picture = made.and_then(|f| icons::decode(&std::fs::read(f.path()).ok()?, size));
+    let _ = std::fs::remove_dir_all(&folder);
+    done.and_then(|_| picture.ok_or("Quick Look doesn't show it".to_owned()))
 }
 
 /// Run a program that writes a PNG.
-fn run(name: &str, before: &[&str], path: &Path, after: &[&str], size: u32) -> Option<Picture> {
-    icons::decode(&output(name, before, path, after)?, size)
+fn run(
+    name: &str,
+    before: &[&str],
+    path: &Path,
+    after: &[&str],
+    size: u32,
+) -> Result<Picture, String> {
+    let data = output(name, before, path, after)?;
+    icons::decode(&data, size).ok_or_else(|| format!("{name} can't read it"))
+}
+
+/// Where a program is. Apps that aren't started by a terminal don't find those of Homebrew on
+/// macOS.
+fn program(name: &str) -> PathBuf {
+    let folders = ["/opt/homebrew/bin", "/usr/local/bin", "/opt/local/bin"];
+    let is_in_path = std::env::var_os("PATH")
+        .is_some_and(|path| std::env::split_paths(&path).any(|p| p.join(name).is_file()));
+    let mut others = folders.iter().map(|f| Path::new(f).join(name));
+    match cfg!(target_os = "macos") && !is_in_path {
+        true => others.find(|p| p.is_file()).unwrap_or_else(|| name.into()),
+        false => name.into(),
+    }
 }
 
 /// What a program writes about a file
-fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Option<Vec<u8>> {
+fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Result<Vec<u8>, String> {
+    let failed = |e: std::io::Error| match e.kind() {
+        std::io::ErrorKind::NotFound => format!("{name} isn't installed"),
+        _ => format!("can't run {name}: {e}"),
+    };
     // A name that begins with a dash or `http:` isn't an option or an address.
-    let path = std::path::absolute(path).ok()?;
-    let mut child = Command::new(name)
+    let path = std::path::absolute(path).map_err(failed)?;
+    let mut child = Command::new(program(name))
         .args(before)
         .arg(path)
         .args(after)
@@ -191,14 +342,15 @@ fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Option<Ve
         .stdout(Stdio::piped())
         .stderr(Stdio::null())
         .spawn()
-        .ok()?;
-    let mut output = child.stdout.take()?;
+        .map_err(failed)?;
+    let mut output = child.stdout.take().ok_or("it has no output")?;
     let reader = std::thread::spawn(move || {
         let mut data = Vec::new();
-        output.by_ref().take(MAX_FILE).read_to_end(&mut data).ok()?;
-        Some(data)
+        output.by_ref().take(MAX_FILE).read_to_end(&mut data)?;
+        std::io::Result::Ok(data)
     });
     let start = Instant::now();
+    let mut is_late = false;
     loop {
         match child.try_wait() {
             Ok(None) if start.elapsed() < PATIENCE => {
@@ -206,14 +358,18 @@ fn output(name: &str, before: &[&str], path: &Path, after: &[&str]) -> Option<Ve
             }
             Ok(Some(_)) => break,
             _ => {
-                tracing::warn!("{name} takes too long");
+                is_late = true;
                 let _ = child.kill();
                 let _ = child.wait();
                 break;
             }
         }
     }
-    reader.join().ok()?
+    let data = reader.join().map_err(|_| format!("{name} failed"))?;
+    match is_late {
+        true => Err(format!("{name} takes too long")),
+        false => data.map_err(failed),
+    }
 }
 
 /// Where a thumbnail is, as in the thumbnail specification of freedesktop.org.
@@ -342,6 +498,32 @@ mod tests {
         let text = "Pages:   2\nPage    1 size: 72 x 144 pts\nPage    1 rot:  0\n\
                     Page    2 size: 720 x 540 pts (letter)\nPage    2 rot:  90\n";
         assert_eq!(parse_pages(text), [(96, 192), (720, 960)]);
+    }
+
+    #[test]
+    fn turned_pages() {
+        assert_eq!(size_of_page(72.0, 144.0, -90), (192, 96));
+        // Where the corner at the bottom left ends up, and the one at the top left
+        let at = |angle, x: f64, y: f64| {
+            let [a, b, c, d, e, f] = turned(angle, 200.0, 100.0);
+            (a * x + c * y + e, b * x + d * y + f)
+        };
+        assert_eq!(
+            (at(0, 0.0, 0.0), at(0, 0.0, 100.0)),
+            ((0.0, 0.0), (0.0, 100.0))
+        );
+        assert_eq!(
+            (at(90, 0.0, 0.0), at(90, 0.0, 100.0)),
+            ((0.0, 200.0), (100.0, 200.0))
+        );
+        assert_eq!(
+            (at(180, 0.0, 0.0), at(180, 0.0, 100.0)),
+            ((200.0, 100.0), (200.0, 0.0))
+        );
+        assert_eq!(
+            (at(-90, 0.0, 0.0), at(270, 0.0, 100.0)),
+            ((100.0, 0.0), (0.0, 0.0))
+        );
     }
 
     #[test]

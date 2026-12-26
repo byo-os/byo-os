@@ -2,6 +2,7 @@
 
 use std::collections::HashMap;
 
+use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::types::FOLDER;
 
@@ -40,7 +41,8 @@ pub trait Files {
     /// An icon by its names, as `byo-icons` knows them.
     fn named(&mut self, id: &str, names: &str, size: u32, class: &str);
     fn icon(&mut self, id: &str, entry: &Entry, size: u32);
-    fn preview(&mut self, id: &str, entry: &Entry, class: &str);
+    /// `more` is what else the preview should know, such as that it should play.
+    fn preview(&mut self, id: &str, entry: &Entry, class: &str, more: &[Prop]);
 }
 
 impl Files for Page<'_> {
@@ -70,13 +72,14 @@ impl Files for Page<'_> {
     }
 
     /// Everything that there is to say about a file.
-    fn preview(&mut self, id: &str, entry: &Entry, class: &str) {
-        let props = [
+    fn preview(&mut self, id: &str, entry: &Entry, class: &str, more: &[Prop]) {
+        let mut props = vec![
             val("path", entry.path.to_string_lossy()),
             val("type", entry.kind),
             val("modified", entry.time().to_string()),
             val("class", class),
         ];
+        props.extend_from_slice(more);
         self.put_with("file-preview", id, &props, |page| {
             let class = format!("flex-col items-center justify-center gap-3 {class}");
             page.view(&format!("{id}-plain"), &class, |page| {

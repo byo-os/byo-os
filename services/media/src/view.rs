@@ -1,0 +1,798 @@
+//! One `media-view`: what its app wants, what plays in it, and what someone does to it.
+
+use std::rc::Rc;
+use std::time::{Duration, Instant};
+
+use byo::Prop;
+use byo_kit::out::{flag, val};
+use byo_kit::page::{Page, Parts};
+use byo_kit::props::{get, has, number};
+use byo_kit::types;
+
+use crate::draw;
+use crate::mpv::Event;
+
+/// How long the controls stay after the pointer was moved
+pub const REST: Duration = Duration::from_millis(2500);
+
+/// The largest video that is drawn as it is. Others are made smaller.
+const MOST: f64 = 3840.0;
+
+/// Addresses that something can be played from. Others of libmpv, such as `av://`, can do more
+/// than reading.
+const SCHEMES: [&str; 14] = [
+    "file", "http", "https", "ftp", "ftps", "sftp", "smb", "mms", "rtsp", "rtsps", "rtmp", "rtmps",
+    "rtp", "srt",
+];
+
+/// What does the work. Tests have none.
+pub trait Engine {
+    fn command(&self, words: &[&str]);
+    fn get(&self, name: &str) -> Option<String>;
+    fn resize(&self, size: (u32, u32));
+    fn release(&self, frame: u64);
+}
+
+/// Makes one for the view with this number, or says why that doesn't work.
+pub type Maker<E> = Rc<dyn Fn(u64) -> Result<E, String>>;
+
+/// What the app says
+#[derive(Debug, Clone, PartialEq, Default)]
+pub struct Settings {
+    pub path: String,
+    pub class: String,
+    /// What it has on it as on any view, such as `width`
+    pub layout: Vec<Prop>,
+    pub has_controls: bool,
+    pub shows_title: bool,
+    /// What else there is on the controls, by name
+    pub buttons: Vec<String>,
+    events: String,
+    autoplay: bool,
+    is_lazy: bool,
+    resumes: bool,
+    playing: Option<bool>,
+    position: Option<f64>,
+    volume: Option<f64>,
+    is_mute: bool,
+    speed: Option<f64>,
+    repeats: bool,
+}
+
+impl Settings {
+    pub fn parse(props: &[Prop]) -> Self {
+        let text = |name| get(props, name).unwrap_or_default().to_owned();
+        let is_on = |name| has(props, name) && get(props, name) != Some("false");
+        let layout = ["width", "height", "order"].into_iter();
+        let layout = layout.filter_map(|name| Some(val(name, get(props, name)?)));
+        Self {
+            path: text("path"),
+            class: text("class"),
+            layout: layout.collect(),
+            has_controls: is_on("controls"),
+            shows_title: is_on("show-title"),
+            buttons: text("buttons")
+                .split_whitespace()
+                .map(str::to_owned)
+                .collect(),
+            events: text("events"),
+            autoplay: is_on("autoplay"),
+            is_lazy: is_on("lazy"),
+            resumes: is_on("resume"),
+            playing: has(props, "playing").then(|| is_on("playing")),
+            position: number(props, "position"),
+            volume: number(props, "volume"),
+            is_mute: is_on("muted"),
+            speed: number(props, "speed"),
+            repeats: is_on("loop"),
+        }
+    }
+
+    fn wants(&self, event: &str) -> bool {
+        let mut all = self.events.split([',', ' ']);
+        all.any(|e| e == event)
+    }
+
+    pub fn has_button(&self, name: &str) -> bool {
+        self.buttons.iter().any(|b| b == name)
+    }
+
+    fn is_sound(&self) -> bool {
+        let name = self.path.rsplit('/').next().unwrap_or_default();
+        types::by_name(name).is_some_and(|kind| kind.starts_with("audio/"))
+    }
+}
+
+/// Sound or subtitles in a language
+#[derive(Debug, Clone, PartialEq)]
+pub struct Track {
+    kind: String,
+    id: String,
+    label: String,
+    is_chosen: bool,
+}
+
+/// What plays, and how
+#[derive(Debug, Clone, PartialEq)]
+pub struct Playing {
+    pub title: String,
+    pub artist: String,
+    pub album: String,
+    pub duration: f64,
+    pub position: f64,
+    pub is_paused: bool,
+    /// Up to 100
+    pub volume: f64,
+    pub is_mute: bool,
+    pub speed: f64,
+    /// Without zoom. Zero if there is only sound.
+    pub video: (f64, f64),
+    /// It is a picture of an album.
+    pub is_cover: bool,
+    repeats: bool,
+    tracks: Vec<Track>,
+    pub error: Option<String>,
+}
+
+impl Default for Playing {
+    fn default() -> Self {
+        Self {
+            title: String::new(),
+            artist: String::new(),
+            album: String::new(),
+            duration: 0.0,
+            position: 0.0,
+            is_paused: true,
+            volume: 100.0,
+            is_mute: false,
+            speed: 1.0,
+            video: (0.0, 0.0),
+            is_cover: false,
+            repeats: false,
+            tracks: Vec::new(),
+            error: None,
+        }
+    }
+}
+
+/// How far it is with a file
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Stage {
+    /// Nobody has asked for it yet.
+    Idle,
+    Loading,
+    /// It is known what it is.
+    Loaded,
+    /// There is something to see or hear.
+    Shown,
+    /// It has come to its end.
+    Over,
+}
+
+/// Something to tell the app
+pub type Told = (&'static str, Vec<Prop>);
+
+pub struct View<E> {
+    pub number: u64,
+    pub settings: Settings,
+    pub playing: Playing,
+    pub stage: Stage,
+    /// How much there is
+    pub space: (f64, f64),
+    pub shows_controls: bool,
+    make: Maker<E>,
+    engine: Option<E>,
+    /// When someone last moved the pointer
+    moved: Instant,
+    /// The slider is being dragged.
+    is_seeking: bool,
+    /// When the position was last shown
+    told: f64,
+    has_jumped: bool,
+    parts: Parts,
+    /// What the app knows
+    said: Vec<Prop>,
+    said_position: String,
+    said_tracks: Vec<Track>,
+    /// Buttons that were pressed and mean something to the app
+    pressed: Vec<String>,
+}
+
+/// What is shown as the title if a file doesn't say it
+pub fn name_of(file: &str) -> String {
+    let name = file.rsplit('/').next().unwrap_or(file);
+    let name = name.rsplit_once('.').map_or(name, |(name, _)| name);
+    match file.contains("://") {
+        true => byo_kit::uri::decode(name),
+        false => name.to_owned(),
+    }
+}
+
+/// `1:02:03`
+pub fn time(seconds: f64) -> String {
+    let seconds = seconds.max(0.0) as u64;
+    let (hours, minutes, seconds) = (seconds / 3600, seconds / 60 % 60, seconds % 60);
+    match hours {
+        0 => format!("{minutes}:{seconds:02}"),
+        _ => format!("{hours}:{minutes:02}:{seconds:02}"),
+    }
+}
+
+/// Whether it is a file or an address that may be opened
+fn is_allowed(path: &str) -> bool {
+    match path.split_once("://") {
+        _ if path.starts_with('/') => true,
+        Some((scheme, _)) => SCHEMES.contains(&scheme.to_lowercase().as_str()),
+        None => false,
+    }
+}
+
+/// How many pixels are drawn of a video that is shown at some size. Halves are enough, as
+/// others would need new memory whenever a window becomes larger.
+fn pixels_of(video: (f64, f64), shown: (f64, f64)) -> (u32, u32) {
+    let mut scale = (MOST / video.0.max(video.1)).min(1.0);
+    // Screens can have two pixels for one of ours.
+    while shown.0 > 0.0 && scale > 0.2 && video.0 * scale / 2.0 >= shown.0 * 2.0 {
+        scale /= 2.0;
+    }
+    let side = |side: f64| ((side * scale).round() as u32).max(2);
+    (side(video.0), side(video.1))
+}
+
+impl<E> View<E> {
+    pub fn has_video(&self) -> bool {
+        let video = self.playing.video;
+        video.0 > 0.0 && video.1 > 0.0 && !self.playing.is_cover
+    }
+
+    /// The size of the video, as large as fits
+    pub fn fitted(&self) -> (f64, f64) {
+        let (space, video) = (self.space, self.playing.video);
+        let scale = (space.0 / video.0).min(space.1 / video.1);
+        ((video.0 * scale).round(), (video.1 * scale).round())
+    }
+
+    pub fn is_playing(&self) -> bool {
+        let is_open = matches!(self.stage, Stage::Loaded | Stage::Shown);
+        is_open && !self.playing.is_paused && self.playing.error.is_none()
+    }
+
+    /// What the app has put in is still what one sees.
+    pub fn has_still(&self) -> bool {
+        match self.stage {
+            _ if self.playing.error.is_some() => true,
+            Stage::Idle | Stage::Loading => true,
+            Stage::Loaded => self.has_video(),
+            Stage::Shown | Stage::Over => false,
+        }
+    }
+
+    /// There is something to control.
+    pub fn is_open(&self) -> bool {
+        self.engine.is_some()
+            && !matches!(self.stage, Stage::Idle | Stage::Loading)
+            && self.playing.error.is_none()
+    }
+
+    /// In the words of the app
+    fn state(&self) -> &'static str {
+        match self.stage {
+            _ if self.playing.error.is_some() => "error",
+            Stage::Idle => "idle",
+            Stage::Loading => "loading",
+            Stage::Over => "ended",
+            _ if self.playing.is_paused => "paused",
+            _ => "playing",
+        }
+    }
+}
+
+impl<E: Engine> View<E> {
+    pub fn new(number: u64, settings: Settings, make: Maker<E>) -> Self {
+        let mut view = Self {
+            number,
+            settings: Settings::default(),
+            playing: Playing::default(),
+            stage: Stage::Idle,
+            space: (0.0, 0.0),
+            shows_controls: true,
+            make,
+            engine: None,
+            moved: Instant::now(),
+            is_seeking: false,
+            told: 0.0,
+            has_jumped: false,
+            parts: Parts::default(),
+            said: Vec::new(),
+            said_position: String::new(),
+            said_tracks: Vec::new(),
+            pressed: Vec::new(),
+        };
+        view.set(settings);
+        view
+    }
+
+    /// Do what is different now in what the app says. The rest stays, as people can change it.
+    pub fn set(&mut self, new: Settings) {
+        let old = std::mem::replace(&mut self.settings, new.clone());
+        let volume = new.volume.map(|v| v.clamp(0.0, 1.0) * 100.0);
+        if new.volume != old.volume
+            && let Some(volume) = volume
+        {
+            self.playing.volume = volume;
+            self.put("volume", &format!("{volume:.0}"));
+        }
+        if new.is_mute != old.is_mute {
+            self.playing.is_mute = new.is_mute;
+            self.put("mute", if new.is_mute { "yes" } else { "no" });
+        }
+        if new.repeats != old.repeats {
+            self.playing.repeats = new.repeats;
+            self.put("loop-file", if new.repeats { "inf" } else { "no" });
+        }
+        if new.speed != old.speed
+            && let Some(speed) = new.speed
+        {
+            self.playing.speed = speed.clamp(0.25, 4.0);
+            self.put("speed", &format!("{:.2}", self.playing.speed));
+        }
+        if new.path != old.path {
+            self.save();
+            self.stage = Stage::Idle;
+            self.playing.error = None;
+            let plays = new.autoplay || new.playing == Some(true);
+            match new.path.is_empty() || (new.is_lazy && !plays) {
+                true => self.tell_engine(&["stop"]),
+                false => self.open(plays),
+            }
+            if self.stage == Stage::Idle {
+                self.playing.title = name_of(&new.path);
+                self.playing.video = (0.0, 0.0);
+            }
+            return;
+        }
+        if new.position != old.position
+            && let Some(position) = new.position
+        {
+            self.seek(position);
+        }
+        match new.playing {
+            Some(true) if old.playing != Some(true) => self.play(),
+            Some(false) if old.playing != Some(false) => self.pause(),
+            _ => {}
+        }
+    }
+
+    fn tell_engine(&self, words: &[&str]) {
+        if let Some(engine) = &self.engine {
+            engine.command(words);
+        }
+    }
+
+    fn put(&self, name: &str, value: &str) {
+        self.tell_engine(&["set", name, value]);
+    }
+
+    /// Write down where it is, to go on there the next time.
+    pub fn save(&self) {
+        if self.settings.resumes && matches!(self.stage, Stage::Loaded | Stage::Shown | Stage::Over)
+        {
+            self.tell_engine(&["write-watch-later-config"]);
+        }
+    }
+
+    /// Open the file that the app says.
+    fn open(&mut self, plays: bool) {
+        let path = self.settings.path.clone();
+        let old = std::mem::take(&mut self.playing);
+        self.playing = Playing {
+            title: name_of(&path),
+            volume: old.volume,
+            is_mute: old.is_mute,
+            speed: old.speed,
+            repeats: old.repeats,
+            is_paused: !plays,
+            // Until it is known, it stays how it is.
+            video: old.video,
+            is_cover: old.is_cover,
+            ..Playing::default()
+        };
+        self.told = 0.0;
+        self.moved = Instant::now();
+        if !is_allowed(&path) {
+            self.playing.error = Some("This is neither a file nor an address.".to_owned());
+            return;
+        }
+        if self.engine.is_none() {
+            match (self.make)(self.number) {
+                Ok(engine) => self.engine = Some(engine),
+                Err(e) => {
+                    tracing::warn!("{e}");
+                    self.playing.error = Some(e);
+                    return;
+                }
+            }
+            let p = &self.playing;
+            self.put("volume", &format!("{:.0}", p.volume));
+            self.put("mute", if p.is_mute { "yes" } else { "no" });
+            self.put("speed", &format!("{:.2}", p.speed));
+            self.put("loop-file", if p.repeats { "inf" } else { "no" });
+        }
+        self.stage = Stage::Loading;
+        let resumes = if self.settings.resumes { "yes" } else { "no" };
+        self.put("resume-playback", resumes);
+        // It is about the next file only.
+        let start = self.settings.position.filter(|p| *p > 0.0);
+        let start = start.map_or("none".to_owned(), |p| format!("{p:.3}"));
+        self.put("start", &start);
+        self.put("pause", if plays { "no" } else { "yes" });
+        self.tell_engine(&["loadfile", &path, "replace"]);
+    }
+
+    pub fn play(&mut self) {
+        if self.settings.path.is_empty() {
+            return;
+        }
+        let is_broken = self.playing.error.is_some();
+        match self.stage {
+            Stage::Idle => self.open(true),
+            // It may work by now.
+            _ if is_broken => self.open(true),
+            Stage::Over => {
+                self.tell_engine(&["seek", "0", "absolute"]);
+                self.put("pause", "no");
+            }
+            _ => self.put("pause", "no"),
+        }
+    }
+
+    pub fn pause(&mut self) {
+        self.put("pause", "yes");
+    }
+
+    pub fn toggle(&mut self) {
+        match self.is_playing() || (self.stage == Stage::Loading && !self.playing.is_paused) {
+            true => self.pause(),
+            false => self.play(),
+        }
+        self.moved = Instant::now();
+    }
+
+    fn seek(&mut self, position: f64) {
+        let position = format!("{:.3}", position.max(0.0));
+        self.tell_engine(&["seek", &position, "absolute+exact"]);
+        self.has_jumped = true;
+    }
+
+    fn set_volume(&mut self, volume: f64) {
+        self.put("volume", &format!("{:.0}", volume.clamp(0.0, 100.0)));
+        self.put("mute", "no");
+    }
+
+    /// Something that the app wants. Returns whether there is such a thing.
+    pub fn message(&mut self, kind: &str, props: &[Prop]) -> bool {
+        match kind {
+            "play" => self.play(),
+            "pause" => self.pause(),
+            "toggle" => self.toggle(),
+            "stop" => {
+                self.pause();
+                self.seek(0.0);
+            }
+            "seek" => {
+                if let Some(by) = number(props, "by") {
+                    self.tell_engine(&["seek", &format!("{by:.3}"), "relative+exact"]);
+                    self.has_jumped = true;
+                } else if let Some(position) = number(props, "position") {
+                    self.seek(position);
+                }
+            }
+            "step" => match number(props, "by") {
+                Some(by) if by < 0.0 => self.tell_engine(&["frame-back-step"]),
+                _ => self.tell_engine(&["frame-step"]),
+            },
+            "set" => self.change(props),
+            _ => return false,
+        }
+        self.moved = Instant::now();
+        true
+    }
+
+    fn change(&mut self, props: &[Prop]) {
+        let is_on = |name| has(props, name).then(|| get(props, name) != Some("false"));
+        if let Some(volume) = number(props, "volume") {
+            self.set_volume(volume * 100.0);
+        }
+        if let Some(is_mute) = is_on("muted") {
+            self.put("mute", if is_mute { "yes" } else { "no" });
+        }
+        if let Some(repeats) = is_on("loop") {
+            self.put("loop-file", if repeats { "inf" } else { "no" });
+        }
+        if let Some(speed) = number(props, "speed") {
+            self.put("speed", &format!("{:.2}", speed.clamp(0.25, 4.0)));
+        }
+        for (name, kind, key) in [("audio", "audio", "aid"), ("subtitles", "sub", "sid")] {
+            match get(props, name) {
+                // It says which one that is a moment later.
+                Some("next") => self.tell_engine(&["cycle", kind]),
+                Some(id) if id == "no" || id.parse::<u32>().is_ok() => self.put(key, id),
+                _ => {}
+            }
+        }
+    }
+
+    /// The compositor has read the picture.
+    pub fn release(&self, frame: u64) {
+        if let Some(engine) = &self.engine {
+            engine.release(frame);
+        }
+    }
+
+    /// What the engine says
+    pub fn player_event(&mut self, event: Event) {
+        match event {
+            Event::Loaded => {
+                self.stage = Stage::Loaded;
+                self.read_tracks();
+            }
+            Event::Ended(Some(error)) => {
+                self.playing.error = Some(format!("It can’t be played: {error}"));
+                self.playing.video = (0.0, 0.0);
+            }
+            Event::Ended(None) => {}
+            Event::Changed(name, value) => self.changed(&name, &value.unwrap_or_default()),
+        }
+    }
+
+    fn changed(&mut self, name: &str, text: &str) {
+        let number: f64 = text.parse().unwrap_or(0.0);
+        let is_on = text == "yes";
+        let p = &mut self.playing;
+        let video = p.video;
+        match name {
+            "pause" => p.is_paused = is_on,
+            "duration" => p.duration = number,
+            "time-pos" if !text.is_empty() => {
+                if self.stage == Stage::Loaded {
+                    self.stage = Stage::Shown;
+                }
+                // It changes with every frame.
+                let by = (number - self.told).abs();
+                if by >= 0.5 && !self.is_seeking {
+                    self.told = number;
+                    p.position = number;
+                    self.has_jumped |= by > 2.0;
+                }
+            }
+            "media-title" if !text.is_empty() => {
+                // Without a title, it is the name of the file.
+                let is_name = self.settings.path.ends_with(text);
+                p.title = match is_name {
+                    true => name_of(&self.settings.path),
+                    false => text.to_owned(),
+                };
+            }
+            "metadata/by-key/artist" => text.clone_into(&mut p.artist),
+            "metadata/by-key/album" => text.clone_into(&mut p.album),
+            "volume" => p.volume = number,
+            "mute" => p.is_mute = is_on,
+            "speed" if number > 0.0 => p.speed = number,
+            "loop-file" => p.repeats = !text.is_empty() && text != "no",
+            "dwidth" => p.video.0 = number,
+            "dheight" => p.video.1 = number,
+            "current-tracks/video/albumart" => p.is_cover = is_on,
+            "aid" | "sid" => {
+                let kind = if name == "aid" { "audio" } else { "sub" };
+                let tracks = p.tracks.iter_mut().filter(|t| t.kind == kind);
+                tracks.for_each(|t| t.is_chosen = t.id == text);
+            }
+            "eof-reached" => match (self.stage, is_on) {
+                (Stage::Loaded | Stage::Shown, true) => self.stage = Stage::Over,
+                (Stage::Over, false) => self.stage = Stage::Shown,
+                _ => {}
+            },
+            _ => {}
+        }
+        if self.playing.video != video {
+            self.resize();
+        }
+    }
+
+    /// Have pictures of the right size.
+    fn resize(&self) {
+        let video = self.playing.video;
+        if let Some(engine) = self
+            .engine
+            .as_ref()
+            .filter(|_| video.0 > 0.0 && video.1 > 0.0)
+        {
+            engine.resize(pixels_of(video, self.fitted()));
+        }
+    }
+
+    fn read_tracks(&mut self) {
+        let get = |name: String| {
+            let engine = self.engine.as_ref();
+            engine.and_then(|e| e.get(&name)).unwrap_or_default()
+        };
+        let count = get("track-list/count".into()).parse().unwrap_or(0);
+        let tracks = (0..count).map(|i| {
+            let get = |name: &str| get(format!("track-list/{i}/{name}"));
+            let (id, title, language) = (get("id"), get("title"), get("lang"));
+            let label = match (title.is_empty(), language.is_empty()) {
+                (true, true) => format!("Track {id}"),
+                (true, false) => language,
+                (false, true) => title,
+                (false, false) => format!("{title} ({language})"),
+            };
+            Track {
+                kind: get("type"),
+                id,
+                // Each is a line.
+                label: label.replace(char::is_control, " "),
+                is_chosen: get("selected") == "yes",
+            }
+        });
+        self.playing.tracks = tracks.filter(|t| t.kind != "video").collect();
+    }
+
+    /// Something that happened to a part of it. Returns whether it was handled.
+    pub fn event(&mut self, part: &str, kind: &str, props: &[Prop]) -> bool {
+        match (part, kind) {
+            ("root", "resize") => {
+                let side = |name| number(props, name).unwrap_or(0.0);
+                self.space = (side("width"), side("height"));
+                self.resize();
+            }
+            ("root", "pointermove") => self.moved = Instant::now(),
+            ("root", "pointerleave") => {
+                self.moved = Instant::now().checked_sub(REST).unwrap_or(self.moved);
+            }
+            ("root", "click") => self.toggle(),
+            ("root", "dblclick") => {
+                // The first click has already changed that.
+                self.toggle();
+                self.press("full");
+            }
+            // It isn't for what is behind it.
+            ("root" | "panel", _) => {}
+            ("seek", "input") => {
+                self.is_seeking = true;
+                let to = number(props, "value").unwrap_or(0.0);
+                self.playing.position = to;
+                self.tell_engine(&["seek", &format!("{to:.2}"), "absolute+keyframes"]);
+            }
+            ("seek", "change") => {
+                self.is_seeking = false;
+                self.moved = Instant::now();
+                self.seek(number(props, "value").unwrap_or(0.0));
+            }
+            ("loud", _) => self.set_volume(number(props, "value").unwrap_or(100.0)),
+            (_, "pointerdown") => match part.strip_prefix("do-") {
+                Some("play-pause") => self.toggle(),
+                Some("mute") => {
+                    self.moved = Instant::now();
+                    self.put("mute", if self.playing.is_mute { "no" } else { "yes" });
+                }
+                Some(name) => {
+                    self.moved = Instant::now();
+                    self.press(name);
+                }
+                None => return false,
+            },
+            _ => return false,
+        }
+        true
+    }
+
+    /// Tell the app, if it wanted such a button.
+    fn press(&mut self, name: &str) {
+        if self.settings.has_button(name) {
+            self.pressed.push(name.to_owned());
+        }
+    }
+
+    /// Hide the controls once nobody has moved the pointer for a while. Returns how long to wait
+    /// until the next time.
+    pub fn tick(&mut self) -> Option<Duration> {
+        let is_quiet = self.has_video() && self.is_playing() && self.settings.has_controls;
+        let rest = self.moved.elapsed();
+        self.shows_controls = !is_quiet || self.is_seeking || rest < REST;
+        (self.shows_controls && is_quiet)
+            .then(|| REST.saturating_sub(rest).max(Duration::from_millis(50)))
+    }
+
+    /// All of it, for the answer to `?expand`
+    pub fn expand(&mut self, page: &mut Page) {
+        let (root, parts) = (self.id("root"), draw::parts(self));
+        // They are in there now, so only what changes later has to be sent.
+        self.parts.clear();
+        let mut unused = Page::new(());
+        self.parts.update(&root, parts.clone(), &mut unused);
+        page.put_with("view", &root, &draw::root(self), |page| {
+            parts.into_iter().for_each(|part| part.draw(page));
+        });
+    }
+
+    /// What is different
+    pub fn update(&mut self, page: &mut Page) {
+        let (root, parts) = (self.id("root"), draw::parts(self));
+        self.parts.update(&root, parts, page);
+    }
+
+    pub fn id(&self, part: &str) -> String {
+        format!("m{}-{part}", self.number)
+    }
+
+    /// What the app has to know, if it wants to
+    pub fn news(&mut self) -> Vec<Told> {
+        let mut told = Vec::new();
+        let position = format!("{:.2}", self.playing.position);
+        if self.settings.wants("state") {
+            let state = self.report();
+            let has_jumped = std::mem::take(&mut self.has_jumped);
+            if self.said != state || has_jumped {
+                self.said.clone_from(&state);
+                let mut props = vec![state[0].clone(), val("position", &*position)];
+                props.extend_from_slice(&state[1..]);
+                told.push(("state", props));
+            }
+        }
+        if self.settings.wants("position") && self.said_position != position {
+            self.said_position.clone_from(&position);
+            told.push(("position", vec![val("position", position)]));
+        }
+        if self.settings.wants("tracks") && self.said_tracks != self.playing.tracks {
+            self.said_tracks.clone_from(&self.playing.tracks);
+            let lines = self.said_tracks.iter().map(|t| {
+                let chosen = if t.is_chosen { "chosen" } else { "-" };
+                format!("{} {} {chosen} {}", t.kind, t.id, t.label)
+            });
+            let lines = lines.collect::<Vec<_>>().join("\n");
+            told.push(("tracks", vec![val("tracks", lines)]));
+        }
+        let pressed = std::mem::take(&mut self.pressed);
+        told.extend(
+            pressed
+                .into_iter()
+                .map(|b| ("press", vec![val("button", b)])),
+        );
+        told
+    }
+
+    /// All that isn't different the whole time. The state comes first.
+    fn report(&self) -> Vec<Prop> {
+        let p = &self.playing;
+        let mut props = vec![
+            val("state", self.state()),
+            val("path", &*self.settings.path),
+            val("title", &*p.title),
+            val("duration", format!("{:.2}", p.duration)),
+            val("volume", format!("{:.2}", p.volume / 100.0)),
+            val("speed", p.speed.to_string()),
+        ];
+        for (name, text) in [("artist", &p.artist), ("album", &p.album)] {
+            props.extend((!text.is_empty()).then(|| val(name, &**text)));
+        }
+        if p.video.0 > 0.0 && p.video.1 > 0.0 {
+            props.push(val("width", p.video.0.to_string()));
+            props.push(val("height", p.video.1.to_string()));
+        }
+        for (name, is_set) in [
+            ("cover", p.is_cover),
+            ("muted", p.is_mute),
+            ("loop", p.repeats),
+        ] {
+            props.extend(is_set.then(|| flag(name)));
+        }
+        props.extend(p.error.as_ref().map(|e| val("error", &**e)));
+        props
+    }
+
+    /// Whether it shows itself without a video, instead of what the app has put in
+    pub fn is_sound(&self) -> bool {
+        let is_known = !matches!(self.stage, Stage::Idle | Stage::Loading);
+        !self.has_video() && (is_known || self.settings.is_sound())
+    }
+}

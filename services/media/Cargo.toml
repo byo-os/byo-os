@@ -1,0 +1,12 @@
+[package]
+name = "byo-media"
+version = "0.1.0"
+edition.workspace = true
+
+[dependencies]
+byo.workspace = true
+byo-kit.workspace = true
+libloading = "0.8"
+memmap2 = "0.9"
+tracing.workspace = true
+tracing-subscriber.workspace = true

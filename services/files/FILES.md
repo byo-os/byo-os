@@ -161,7 +161,14 @@ a program that claims the type, it is all there is. `type` can be given if it is
 
 Thumbnails are shared with other programs, in `~/.cache/thumbnails`. Pictures are read by
 `byo-preview` itself, videos and rare kinds of pictures with `ffmpeg`, and PDFs with
-`pdftoppm`, if they are installed.
+`pdftoppm`, if they are installed. On macOS, the system reads what we can't: ImageIO pictures
+such as HEIC, CoreGraphics PDFs, and Quick Look videos and documents. Files that are only in the
+cloud there aren't downloaded for that. If there is no picture of a file that should have one,
+the reason is in the log, once for each file.
+
+A `file-preview` of a video or of music has a [`media-view`](../media/MEDIA.md) in it, which
+plays it. With `autoplay`, it does so at once, as when someone looks into a file with Space. If
+nobody claims that type, the picture stays.
 
 A `file-preview` can show more than the first page, for apps such as `byo-viewer`:
 
@@ -170,6 +177,7 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 | `page`   | Which one, from 1                                                           |
 | `detail` | How many pixels its longer side should have. It fills its space then, even if it is larger than the picture |
 | `turn`   | 90, 180 or 270 degrees to the right                                         |
+| `autoplay` | Videos and music play at once                                       |
 | `events` | With `load`, it says what there is: `!load 0 p type=application/pdf pages=2 sizes="794x1123,794x1123"`. The sizes are in pixels, without zoom. Text and so on has no pages |
 
 ## Limits
@@ -177,6 +185,5 @@ A `file-preview` can show more than the first page, for apps such as `byo-viewer
 - These are the files of the computer that the daemon runs on.
 - Names that aren't valid UTF-8 are shown, but can't be chosen. Paths with a line break can't be
   told from two.
-- Videos don't play in previews.
 - Owners of files, and what they have besides their content, such as ACLs, aren't copied. What was
   deleted for good can't be undone.

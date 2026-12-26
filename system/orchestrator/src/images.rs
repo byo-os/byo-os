@@ -10,15 +10,21 @@ use std::sync::Arc;
 use base64::Engine;
 use base64::engine::general_purpose::STANDARD as BASE64;
 use byo::kitty_gfx::{self, Action, DeleteTarget, KittyGfxCommand, Transmission};
+use byo::memory::path_of;
 use indexmap::IndexMap;
 
 use crate::process::ProcessId;
 
-/// Smaller ones go through the pipe. Each file needs one of the few file descriptors.
-const SMALL: usize = 64 * 1024;
+/// Smaller ones go through the pipe. Each file needs one of the few file descriptors, of which
+/// macOS only gives 256 to a program. Files also have names there, which takes longer.
+const SMALL: usize = if cfg!(target_os = "macos") {
+    1024 * 1024
+} else {
+    64 * 1024
+};
 
 /// How many files there can be.
-const MAX_FILES: usize = 512;
+const MAX_FILES: usize = if cfg!(target_os = "macos") { 64 } else { 512 };
 
 /// How much is kept for each client. Beyond that, its oldest images are forgotten.
 const MAX_KEPT: usize = 256 * 1024 * 1024;
@@ -233,32 +239,33 @@ fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
     Ok(file)
 }
 
-#[cfg(target_os = "linux")]
-fn path_of(file: &std::fs::File) -> String {
-    use std::os::fd::AsRawFd as _;
-    format!("/proc/{}/fd/{}", std::process::id(), file.as_raw_fd())
+/// Files with names are in a folder that only we may open. They go away with us, see
+/// `byo::memory`.
+#[cfg(target_os = "macos")]
+fn memory(data: &[u8]) -> std::io::Result<std::fs::File> {
+    use std::io::Write as _;
+    use std::os::unix::fs::PermissionsExt as _;
+    let mut file = byo::memory::anonymous()?;
+    file.write_all(data)?;
+    // Several can read it, and none of them should change it for the others.
+    file.set_permissions(std::fs::Permissions::from_mode(0o400))?;
+    Ok(file)
 }
 
-#[cfg(target_os = "linux")]
+/// Images are kept as they were sent there.
+#[cfg(not(any(target_os = "linux", target_os = "macos")))]
+fn memory(_: &[u8]) -> std::io::Result<std::fs::File> {
+    Err(std::io::ErrorKind::Unsupported.into())
+}
+
+#[cfg(unix)]
 fn read(file: &std::fs::File, length: usize) -> std::io::Result<Vec<u8>> {
     let mut data = vec![0; length];
     std::os::unix::fs::FileExt::read_exact_at(file, &mut data, 0)?;
     Ok(data)
 }
 
-/// Other systems have no unnamed memory that others can open. Images are kept as they were
-/// sent there.
-#[cfg(not(target_os = "linux"))]
-fn memory(_: &[u8]) -> std::io::Result<std::fs::File> {
-    Err(std::io::ErrorKind::Unsupported.into())
-}
-
-#[cfg(not(target_os = "linux"))]
-fn path_of(_: &std::fs::File) -> String {
-    String::new()
-}
-
-#[cfg(not(target_os = "linux"))]
+#[cfg(not(unix))]
 fn read(_: &std::fs::File, _: usize) -> std::io::Result<Vec<u8>> {
     Err(std::io::ErrorKind::Unsupported.into())
 }
@@ -421,7 +428,7 @@ mod tests {
         assert_eq!(text(&again[1]), "m=0;AAAA");
     }
 
-    #[cfg(target_os = "linux")]
+    #[cfg(any(target_os = "linux", target_os = "macos"))]
     #[test]
     fn large_ones_are_in_shared_memory() {
         let data: Vec<u8> = (0..4_000_000_u32).map(|i| (i % 251) as u8).collect();

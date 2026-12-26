@@ -111,7 +111,12 @@ impl Peek {
             let class = "w-full h-full bg-surface rounded-b-concentric overflow-clip \
                          items-center justify-center";
             page.view(&format!("{id}-box"), class, |page| {
-                page.preview(&format!("{id}-file"), entry, "w-full h-full");
+                page.preview(
+                    &format!("{id}-file"),
+                    entry,
+                    "w-full h-full",
+                    &[flag("autoplay")],
+                );
             });
         });
     }

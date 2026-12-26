@@ -1,9 +1,10 @@
 //! What the window looks like.
 
+use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part};
 
-use super::{APP, Engine, Player, SIZE, name_of, time};
+use super::{APP, Player, SIZE, name_of};
 
 /// How wide the list of files is
 pub const LIST: f64 = 240.0;
@@ -60,236 +61,71 @@ pub fn window(page: &mut Page) {
     ];
     page.put_with("app-window", "w", &window, |page| {
         let class = "w-full h-full flex-row bg-black rounded-concentric overflow-clip";
-        let props = [val("class", class), val("events", "keydown")];
+        let props = [
+            val("class", class),
+            val("events", "keydown"),
+            flag("focusable"),
+        ];
         page.put_with("view", "body", &props, |page| {
-            let stage = [
-                val(
-                    "class",
-                    "relative flex-1 min-w-0 h-full overflow-clip rounded-l-concentric",
-                ),
-                val("events", "resize,pointermove,pointerleave,click,dblclick"),
-            ];
-            page.put("view", "stage", &stage);
+            page.put(
+                "media-view",
+                "media",
+                &MEDIA.map(|(name, value)| val(name, value)),
+            );
             page.view("side", "hidden", |_| ());
         });
     });
     page.put("menu", "bar", &[val("window", "w")]);
 }
 
-pub fn all<E: Engine>(player: &mut Player<E>, page: &mut Page) {
+/// What the video and its controls always have
+const MEDIA: [(&str, &str); 6] = [
+    ("controls", "true"),
+    ("show-title", "true"),
+    ("autoplay", "true"),
+    // It goes on where it was the last time.
+    ("resume", "true"),
+    ("events", "state,position,tracks"),
+    ("class", STAGE),
+];
+
+const STAGE: &str = "flex-1 min-w-0 h-full";
+
+pub fn all(player: &mut Player, page: &mut Page) {
     let p = &player.playing;
     page.patch("app-window", "w", &[val("title", &*p.title)]);
-    let mut parts = Vec::new();
-    match (p.error.is_some(), player.has_video()) {
-        (false, true) => parts.push(picture(player)),
-        _ => parts.push(sound(player)),
-    }
-    if player.has_controls {
-        parts.push(title(player));
-        parts.push(controls(player));
-    }
-    player.screen.update("stage", parts, page);
+    media(player, page);
     side(player, page);
     let menus = menus(player);
     player.menus.update_in("menu", "bar", menus, page);
 }
 
-/// The video, as large as fits
-fn picture<E>(player: &Player<E>) -> Part {
-    let (space, video) = (player.space, player.playing.video);
-    let scale = (space.0 / video.0).min(space.1 / video.1);
-    let (width, height) = ((video.0 * scale).round(), (video.1 * scale).round());
-    Part::new("view", "picture", |id, page| {
-        let mut props = vec![
-            val("class", "absolute rounded-concentric"),
-            val("left", ((space.0 - width) / 2.0).round().to_string()),
-            val("top", ((space.1 - height) / 2.0).round().to_string()),
-            val("width", width.to_string()),
-            val("height", height.to_string()),
-            val("background-image", "$buf(video)"),
-        ];
-        props.extend((!player.playing.is_paused).then(|| flag("keep-awake")));
-        if !player.has_controls {
-            props.push(val("cursor", "none"));
-        }
-        page.put("view", id, &props);
-    })
-}
-
-/// What is there without a video: a cover, and what plays
-fn sound<E>(player: &Player<E>) -> Part {
-    let p = &player.playing;
-    Part::new("view", "sound", |id, page| {
-        let round = if player.has_side() {
-            "rounded-l-concentric"
-        } else {
-            "rounded-concentric"
-        };
-        let class = format!(
-            "absolute inset-0 pb-24 pt-12 px-8 flex flex-col items-center justify-center gap-1 \
-                     bg-surface {round}"
-        );
-        page.view(id, &class, |page| {
-            let side = (player.space.1 - 250.0).clamp(80.0, 420.0);
-            if p.is_cover && p.video.1 > 0.0 {
-                let width = side * (p.video.0 / p.video.1).min(2.0);
-                let props = [
-                    val("class", "rounded-lg shadow-lg mb-4 shrink-0"),
-                    val("width", format!("{width:.0}")),
-                    val("height", format!("{side:.0}")),
-                    val("background-image", "$buf(video)"),
-                ];
-                page.put("view", "cover", &props);
-            } else {
-                let class =
-                    "rounded-2xl bg-control/40 mb-4 shrink-0 flex items-center justify-center";
-                let side = side.min(200.0);
-                let props = [
-                    val("class", class),
-                    val("width", format!("{side:.0}")),
-                    val("height", format!("{side:.0}")),
-                ];
-                page.put_with("view", "cover", &props, |page| {
-                    let icon = [
-                        val("name", "fd:audio-x-generic sf:music.note"),
-                        val("size", format!("{:.0}", side * 0.6)),
-                    ];
-                    page.put("icon", "cover-icon", &icon);
-                });
-            }
-            let class = "text-lg font-semibold text-fg truncate max-w-full";
-            page.text("sound-title", &p.title, class);
-            let about = [&p.artist, &p.album];
-            let about = about.into_iter().filter(|t| !t.is_empty());
-            let about = about.map(String::as_str).collect::<Vec<_>>().join("  ·  ");
-            let about = match &p.error {
-                Some(error) => format!("It can’t be played: {error}"),
-                None => about,
-            };
-            page.text(
-                "sound-about",
-                &about,
-                "text-sm text-fg-muted truncate max-w-full",
-            );
-        });
-    })
-}
-
-/// At the top, next to the buttons of the window
-fn title<E: Engine>(player: &Player<E>) -> Part {
-    let title = match player.has_video() {
-        true => player.playing.title.clone(),
-        false => String::new(),
+/// Give the media daemon the props that are different now.
+fn media(player: &mut Player, page: &mut Page) {
+    let round = match player.has_side() {
+        true => "rounded-l-concentric",
+        false => "rounded-concentric",
     };
-    Part::new("view", "top", |id, page| {
-        let back = if player.has_video() {
-            "bg-black/40"
-        } else {
-            ""
-        };
-        let class = format!(
-            "absolute left-0 right-0 top-0 h-safe-top-or-11 px-safe-top-or-4 flex items-center rounded-concentric {back}"
-        );
-        page.view(id, &class, |page| {
-            let class = "text-sm font-semibold text-white truncate flex-1 text-center";
-            page.text("top-title", &title, class);
-        });
-    })
-}
-
-fn controls<E>(player: &Player<E>) -> Part {
-    let p = &player.playing;
-    let button = |page: &mut Page, name: &str, icon: &str, label: &str, size: u32| {
-        let props = [
-            val(
-                "class",
-                "w-9 h-9 rounded-full flex items-center justify-center shrink-0 hover:bg-hover \
-                 active:bg-control",
-            ),
-            val("events", "pointerdown"),
-            val("aria-label", label),
-        ];
-        page.put_with("view", &format!("do-{name}"), &props, |page| {
-            let props = [val("name", icon), val("size", size.to_string())];
-            page.put("icon", &format!("icon-{name}"), &props);
-        });
+    let buttons = match player.files.len() {
+        0 | 1 => "previous next full",
+        _ => "previous next list full",
     };
-    Part::new("view", "bottom", |id, page| {
-        let class = "absolute left-0 right-0 bottom-0 px-4 pb-safe-offset-4 flex flex-row justify-center \
-                     pointer-events-none";
-        page.view(id, class, |page| {
-            let class = "w-full max-w-[640px] flex flex-col gap-1 px-6 pt-4 pb-2.5 rounded-2xl \
-                         bg-raised/85 dark:bg-raised/90 contrast-more:bg-raised backdrop-blur-[8px] \
-                         bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 dark:film-40 ripple shadow-xl \
-                         pointer-events-auto";
-            // What is pressed next to a button isn't for the video.
-            let props = [val("class", class), val("events", "click,dblclick")];
-            page.put_with("view", "panel", &props, |page| {
-                page.view("line", "w-full flex flex-row items-center gap-3", |page| {
-                    let class = "text-xs text-fg-muted w-12 shrink-0 tabular-nums";
-                    page.text("time", &time(p.position), &format!("{class} text-right"));
-                    let props = [
-                        val("min", "0"),
-                        val("max", format!("{:.2}", p.duration.max(0.1))),
-                        val("step", "0.1"),
-                        val("value", format!("{:.1}", p.position.min(p.duration))),
-                        val("events", "input,change"),
-                        flag("plain"),
-                    ];
-                    page.view("seek-box", "flex-1 min-w-0 flex flex-col", |page| {
-                        page.put("slider", "seek", &props);
-                    });
-                    let left = p.duration - p.position;
-                    page.text("left", &format!("−{}", time(left)), class);
-                });
-                page.view("buttons", "w-full flex flex-row items-center", |page| {
-                    page.view("loud-box", "flex-1 basis-0 flex flex-row items-center gap-1", |page| {
-                        let icon = match p.volume {
-                            _ if p.is_mute => "sf:speaker.slash.fill fd:audio-volume-muted",
-                            0.0 => "sf:speaker.fill fd:audio-volume-low",
-                            _ => "sf:speaker.wave.2.fill fd:audio-volume-high",
-                        };
-                        button(page, "mute", icon, "Mute", 20);
-                        let volume = if p.is_mute { 0.0 } else { p.volume.min(100.0) };
-                        let props = [
-                            val("min", "0"),
-                            val("max", "100"),
-                            val("value", format!("{volume:.0}")),
-                            val("events", "input,change"),
-                            flag("plain"),
-                        ];
-                        page.view("loud-line", "w-20 flex flex-col", |page| {
-                            page.put("slider", "loud", &props);
-                        });
-                    });
-                    button(page, "previous", "sf:backward.fill fd:media-skip-backward", "Previous", 22);
-                    let is_paused = p.is_paused || player.is_over;
-                    let (icon, label) = match is_paused {
-                        true => ("sf:play.fill fd:media-playback-start", "Play"),
-                        false => ("sf:pause.fill fd:media-playback-pause", "Pause"),
-                    };
-                    button(page, "play-pause", icon, label, 28);
-                    button(page, "next", "sf:forward.fill fd:media-skip-forward", "Next", 22);
-                    let class = "flex-1 basis-0 flex flex-row items-center justify-end gap-1";
-                    page.view("more", class, |page| {
-                        if p.speed != 1.0 {
-                            let speed = format!("{}×", p.speed);
-                            page.text("speed", &speed, "text-xs text-fg-muted mr-1");
-                        }
-                        if player.files.len() > 1 {
-                            button(page, "list", "sf:list.bullet fd:view-list", "List", 20);
-                        }
-                        let icon = "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen";
-                        button(page, "full", icon, "Full screen", 20);
-                    });
-                });
-            });
-        });
-    })
+    let path = player.files.get(player.at).map_or("", String::as_str);
+    let props = vec![
+        val("class", format!("{STAGE} {round}")),
+        val("buttons", buttons),
+        val("path", path),
+    ];
+    let is_new = |prop: &&Prop| !player.media.contains(prop);
+    let new: Vec<Prop> = props.iter().filter(is_new).cloned().collect();
+    if !new.is_empty() {
+        page.patch("media-view", "media", &new);
+        player.media = props;
+    }
 }
 
 /// The list of files, if there are several
-fn side<E>(player: &mut Player<E>, page: &mut Page) {
+fn side(player: &mut Player, page: &mut Page) {
     let is_shown = player.has_side();
     let class = match is_shown {
         true => format!(
@@ -298,13 +134,6 @@ fn side<E>(player: &mut Player<E>, page: &mut Page) {
         false => "hidden".to_owned(),
     };
     page.patch("view", "side", &[val("class", class)]);
-    let round = if is_shown {
-        "rounded-l-concentric"
-    } else {
-        "rounded-concentric"
-    };
-    let class = format!("relative flex-1 min-w-0 h-full overflow-clip {round}");
-    page.patch("view", "stage", &[val("class", class)]);
     let props = [
         val("count", player.files.len().to_string()),
         val("selected", player.at.to_string()),
@@ -332,7 +161,7 @@ fn side<E>(player: &mut Player<E>, page: &mut Page) {
     player.items.update_in("list-view", "list", items, page);
 }
 
-fn menus<E>(player: &Player<E>) -> Vec<Part> {
+fn menus(player: &Player) -> Vec<Part> {
     let p = &player.playing;
     let mut all = Vec::new();
     for (title, items) in MENUS {

@@ -140,3 +140,33 @@ fn pages_and_sizes() {
     let out = t.send("!resize 1 preview:p1-root width=600 height=600");
     assert!(out.contains("width=600.0 height=300.0"), "it fills: {out}");
 }
+
+#[test]
+fn what_can_be_played() {
+    let mut t = Test::new();
+    let out = t.send("?expand 0 app:p kind=file-preview path=/a.mp4 type=video/mp4");
+    assert!(
+        out.contains("+media-view p1-media path=\"/a.mp4\"") && out.contains("lazy"),
+        "{out}"
+    );
+    assert!(out.contains("::_"), "the icon at first: {out}");
+    let job = t.jobs().remove(0);
+    let picture = Picture {
+        width: 2,
+        height: 1,
+        rgba: vec![0; 8],
+    };
+    t.previews.made(&job, Some(Made::Picture(picture)));
+    let out = (t.take)();
+    assert!(
+        out.contains("@media-view p1-media {") && out.contains("p1-picture"),
+        "the picture is in it: {out}"
+    );
+    let out = t.send("?expand 1 app:q kind=file-preview path=/b.MP3 autoplay");
+    assert!(
+        out.contains("p2-media") && out.contains("autoplay") && !out.contains("lazy"),
+        "{out}"
+    );
+    let out = t.send("?expand 2 app:r kind=thumbnail path=/a.mp4");
+    assert!(!out.contains("media-view"), "{out}");
+}
