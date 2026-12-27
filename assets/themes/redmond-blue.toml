@@ -377,7 +377,8 @@ start-button-hover = "bg-[linear-gradient(to_bottom,#8ed074,#4caa43_20%,#43993b_
 start-button-pressed = "bg-[linear-gradient(to_bottom,#22601f,#2c7427_20%,#378a30)]"
 sheet-title = "hidden"
 launcher = "rounded-t-[8px] bg-raised border border-accent-pressed shadow-xl"
-launcher-item = "rounded-none"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows

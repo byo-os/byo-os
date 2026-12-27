@@ -522,7 +522,8 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
             page.view("start-body", "w-full flex-1 min-h-0 flex-row", |page| {
                 let class = "w-44 shrink-0 h-full max-sm:hidden";
                 page.scroll("side", class, "flex-col gap-0.5 px-3", |_| ());
-                page.view("start-main", "flex-1 min-w-0 h-full flex-col", |page| {
+                let class = "flex-1 min-w-0 h-full flex-col skin-launcher-main";
+                page.view("start-main", class, |page| {
                     page.scroll("results", "hidden", "", |_| ());
                     page.view("often", "hidden", |_| ());
                     let count = launcher.shown_apps().len();
@@ -606,7 +607,7 @@ fn row(id: &str, name: &str, is_chosen: bool, icon: impl FnOnce(&mut Page), page
         "hover:bg-hover"
     };
     let class =
-        format!("w-full h-8 shrink-0 flex-row items-center gap-2 px-2 skin-launcher-item {look}");
+        format!("w-full shrink-0 flex-row items-center gap-2 px-2 skin-launcher-item {look}");
     let props = [val("class", class), val("events", "click")];
     page.put_with("view", id, &props, |page| {
         icon(page);
@@ -622,7 +623,7 @@ fn grid_props(count: usize, is_hidden: bool) -> Vec<Prop> {
     };
     vec![
         val("count", count.to_string()),
-        val("item-width", "104"),
+        val("item-width", "100"),
         val("item-height", "104"),
         val("class", class),
     ]

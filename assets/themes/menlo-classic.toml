@@ -401,7 +401,8 @@ start-button-hover = "bg-control-hover"
 start-button-pressed = "bg-control-pressed edge-[#606060_#989898,#888888_#b0b0b0]"
 sheet-title = "hidden"
 launcher = "bg-surface border border-[#606060] edge-[#ffffff_#989898]"
-launcher-item = "rounded-none"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-selected inside-fg-normal"
 
 # Windows

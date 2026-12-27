@@ -398,7 +398,8 @@ start-button = "border border-black bg-control edge-[#dddddd_#777777,#ffffff_#aa
 start-button-hover = "bg-control-hover"
 start-button-pressed = "bg-[#777777] edge-[#555555_#aaaaaa] inside-fg-white"
 launcher = "bg-surface border border-black"
-launcher-item = "rounded-none"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-selected edge-[#888888_#ffffff] inside-fg-normal"
 
 # Windows

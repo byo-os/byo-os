@@ -398,7 +398,8 @@ start-button = "rounded-control border border-black bg-control inside-fg-normal"
 start-button-hover = "bg-control-hover"
 start-button-pressed = "bg-black inside-fg-white"
 launcher = "bg-surface border border-black"
-launcher-item = "rounded-none"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-black inside-fg-white"
 
 # Windows

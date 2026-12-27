@@ -413,7 +413,8 @@ start-button-hover = "bg-surface"
 start-button-pressed = "bg-surface edge-pressed"
 sheet-title = "hidden"
 launcher = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
-launcher-item = "rounded-none"
+launcher-main = "pr-3 pb-3"
+launcher-item = "py-0.5 rounded-none"
 launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows

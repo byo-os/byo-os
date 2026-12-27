@@ -390,7 +390,8 @@ start-button-hover = "bg-[linear-gradient(to_bottom,#f4fbff,#b4dcf8_48%,#6ab4e8_
 start-button-pressed = "bg-[linear-gradient(to_bottom,#a9cfe8,#5f9fce_48%,#2f76b3_50%,#6fbfe6)]"
 sheet-title = "hidden"
 launcher = "rounded-[7px] backdrop-blur-[2px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
-launcher-item = "rounded-[3px] border border-transparent"
+launcher-main = "pr-3"
+launcher-item = "py-[3px] rounded-[3px] border border-transparent"
 launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 
 # Windows. Only the frame is glass: one pane that is as large as the window, behind the title bar and the toolbar. So there is

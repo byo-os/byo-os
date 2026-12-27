@@ -513,7 +513,9 @@ const WIDGETS: &[(&str, &str)] = &[
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
          dark:film-40 ripple shadow-xl",
     ),
-    ("launcher-item", "rounded-lg"),
+    // Around the list of apps
+    ("launcher-main", ""),
+    ("launcher-item", "h-8 rounded-lg"),
     ("launcher-item-selected", "bg-highlight"),
     (
         "tooltip",
