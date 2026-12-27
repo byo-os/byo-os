@@ -426,14 +426,13 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
         if i > 0 {
             let _ = writeln!(
                 inside,
-                "+view ctl-line{i} class=\"w-full h-px {}\"",
-                look.line
+                "+view ctl-line{i} class=\"w-full h-px skin-separator\""
             );
         }
         inside += group;
     }
     let commands = format!(
-        "+view ctl class=\"flex flex-col gap-2 p-3 ml-10 rounded-xl shadow-lg
+        "+view ctl class=\"flex flex-col gap-2 p-3 ml-10
                 pointer-events-auto {}\" {{ {inside} }}",
         look.card
     );
@@ -461,8 +460,8 @@ pub fn hint(controls: &Controls, tree: &ObjectTree, look: &Look) -> Option<Part>
     };
     let color = if is_muted { "bg-fg-muted" } else { "bg-accent" };
     let commands = format!(
-        "+view hint class=\"flex flex-row items-center gap-3 px-4 h-12 w-[260px] rounded-full
-                shadow-lg {}\" {{
+        "+view hint class=\"flex flex-row items-center gap-3 px-4 h-12 w-[260px]
+                {} rounded-full\" {{
             +icon hint-i name=\"{icon}\" size=26 class=\"flex-none\"
             +view hint-line class=\"flex-1 h-1.5 rounded-full overflow-hidden {}\" {{
                 +view hint-done class=\"h-1.5 rounded-full {color} transition-all duration-100\"

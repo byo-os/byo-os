@@ -173,7 +173,7 @@ fn month(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
                     +view cal-back-{n} class=\"w-7 h-7 rounded-full flex items-center justify-center
                         pointer-events-none {back}\" {{
                         +text cal-text-{n} content={} class=\"text-sm {color}\" }}
-                    +view cal-dot-{n} class=\"w-1 h-1 rounded-full mt-px pointer-events-none\" {} }}",
+                    +view cal-dot-{n} class=\"w-1 h-1 rounded-full rounded-always mt-px pointer-events-none\" {} }}",
                 day.day(),
                 dot.map_or(String::new(), |c| format!("background-color={}", quote(c)))
             );
@@ -255,16 +255,15 @@ fn events(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> String {
 
 pub fn card(calendar: &Calendar, tree: &ObjectTree, look: &Look) -> Part {
     let commands = format!(
-        "+view cal class=\"flex flex-col p-3 ml-10 rounded-xl shadow-lg
+        "+view cal class=\"flex flex-col p-3 ml-10
                 pointer-events-auto {}\" {{
             {}
-            +view cal-line class=\"w-full h-px my-1.5 {}\"
+            +view cal-line class=\"w-full h-px my-1.5 skin-separator\"
             {}
             +view cal-foot class=\"w-full pt-1.5 flex flex-col\" {{
                 +button cal-app label=\"Open Calendar\" size=sm variant=ghost events=press }} }}",
         look.card,
         month(calendar, tree, look),
-        look.line,
         events(calendar, tree, look)
     );
     Part {

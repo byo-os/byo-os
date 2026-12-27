@@ -184,11 +184,11 @@ pub fn button(tasks: &[&Object], is_open: bool, look: &Look) -> Part {
         true => (all_together(tasks) * 100.0).round(),
         false => 30.0,
     };
-    let back = if is_open { look.button } else { "" };
+    let back = if is_open { look.open } else { "" };
     Part {
         id: "tasks".into(),
         commands: format!(
-            "+view tasks events=click class=\"flex items-center h-6 px-2 rounded {back}\" {{
+            "+view tasks events=click class=\"flex items-center h-6 px-2 skin-menu-bar-item {back}\" {{
                 +view tasks-line class=\"w-9 h-1.5 rounded-full overflow-hidden {}\" {{
                     +view tasks-done class=\"h-1.5 rounded-full {color}\" width=\"{width}%\" }} }}",
             look.line
@@ -200,7 +200,7 @@ pub fn button(tasks: &[&Object], is_open: bool, look: &Look) -> Part {
 /// Below all of them: the page of Task Manager that has more about them
 pub fn more(look: &Look) -> Part {
     let commands = format!(
-        "+view tasks-more class=\"flex flex-col p-1.5 ml-10 rounded-xl shadow-lg pointer-events-auto {}\" {{
+        "+view tasks-more class=\"flex flex-col p-1.5 ml-10 pointer-events-auto {}\" {{
             +button tasks-app label=\"Open Task Manager\" size=sm variant=ghost events=press }}",
         look.card
     );
@@ -307,7 +307,7 @@ pub fn card(task: &Object, app: Option<&Object>, number: u32, pace: &Pace, look:
     };
     let commands = format!(
         "+view {id} {events}
-            class=\"flex flex-row items-center gap-2 p-3 rounded-xl shadow-lg
+            class=\"flex flex-row items-center gap-2 p-3
                     pointer-events-auto {}\" {{ {inside} }}",
         look.card
     );

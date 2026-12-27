@@ -349,14 +349,10 @@ pub fn buttons<W: Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
             commands,
         });
     }
-    let back = if panel.windows.is_open {
-        look.button
-    } else {
-        ""
-    };
+    let back = if panel.windows.is_open { look.open } else { "" };
     let commands = format!(
         "+view windows events=\"click, scroll\"
-            class=\"flex items-center justify-center flex-none w-7 h-6 rounded {back}\" {{
+            class=\"flex items-center justify-center flex-none w-7 h-6 skin-menu-bar-item {back}\" {{
             +icon windows-i name=\"sf:rectangle.3.group\" size=18 }}"
     );
     parts.push(Part::new("windows", commands));

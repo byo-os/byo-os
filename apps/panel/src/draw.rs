@@ -53,16 +53,19 @@ pub struct Look {
     pub text: &'static str,
     pub faint: &'static str,
     pub button: &'static str,
+    /// What is open in the bar
+    pub open: &'static str,
     pub line: &'static str,
 }
 
 /// The colors are those of whatever appearance there is.
 pub const LOOK: Look = Look {
-    bar: "bg-surface",
-    card: "bg-raised border border-line",
+    bar: "skin-menu-bar",
+    card: "skin-card",
     text: "text-fg",
     faint: "text-fg-muted",
     button: "bg-control",
+    open: "skin-menu-bar-item-active",
     line: "bg-line",
 };
 
@@ -140,10 +143,11 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         keeps: false,
         id: "time".into(),
         commands: format!(
-            "+view time events=click class=\"flex items-center flex-none h-6 px-2 rounded {}\" {{
+            "+view time events=click class=\"flex items-center flex-none h-6 px-2 \
+                    skin-menu-bar-item {}\" {{
                 +text clock content={} class=\"text-sm {}\" }}",
             if panel.calendar.is_open {
-                look.button
+                look.open
             } else {
                 ""
             },
@@ -231,10 +235,10 @@ fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part
         (_, false) => (3, "w-[33px] h-[13px]"),
     };
     let id = format!("title-{}", system::NUMBER);
-    let back = if is_open { look.button } else { "" };
+    let back = if is_open { look.open } else { "" };
     let commands = format!(
         "+view {id} events=pointerdown
-            class=\"flex items-center justify-center flex-none h-6 px-2 rounded {back}\" {{
+            class=\"flex items-center justify-center flex-none h-6 px-2 skin-menu-bar-item {back}\" {{
             +view {id}-i background-image=\"$img({image})\" class=\"{class}\" }}"
     );
     Part::new(id, commands)
@@ -243,11 +247,11 @@ fn logo<W: std::io::Write>(panel: &Panel<W>, is_open: bool, look: &Look) -> Part
 /// One of the menu bar. That of the app stands out.
 fn title(title: &byo_kit::bar::Title, number: u32, is_open: bool, look: &Look) -> Part {
     let id = format!("title-{number}");
-    let back = if is_open { look.button } else { "" };
+    let back = if is_open { look.open } else { "" };
     let weight = if title.is_app { "font-semibold" } else { "" };
     let commands = format!(
         "+view {id} events=pointerdown
-            class=\"flex items-center flex-none h-6 px-2 rounded {back}\" {{
+            class=\"flex items-center flex-none h-6 px-2 skin-menu-bar-item {back}\" {{
             +text {id}-t content={} class=\"text-sm whitespace-nowrap {weight} {}\" }}",
         quote(title.label),
         look.text
@@ -351,12 +355,12 @@ fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
     };
     let back = match text(object, "status") {
         "attention" => "bg-red-500",
-        _ if is_open => look.button,
+        _ if is_open => look.open,
         _ => "",
     };
     let commands = format!(
         "+view {id} events=\"click, pointerdown, scroll\"
-            class=\"relative flex items-center justify-center w-7 h-7 rounded {back}\"
+            class=\"relative flex items-center justify-center w-7 h-7 skin-menu-bar-item {back}\"
             {{ {icon} }}"
     );
     Part::new(id, commands)
@@ -437,7 +441,7 @@ fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Lo
     };
     let commands = format!(
         "+view {id} events=\"click, pointerenter, pointerleave\"
-            class=\"flex flex-row items-start gap-3 p-3 rounded-xl shadow-lg
+            class=\"flex flex-row items-start gap-3 p-3
                     pointer-events-auto {} {border}\"
             {{ {inside} }}",
         look.card

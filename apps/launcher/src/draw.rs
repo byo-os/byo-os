@@ -30,12 +30,7 @@ fn dock_class(side: Side) -> &'static str {
 }
 
 fn glass_class(side: Side) -> String {
-    format!(
-        "{} p-1.5 rounded-2xl bg-surface/85 dark:bg-surface/95 \
-         contrast-more:bg-surface backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 \
-         film-60 dark:film-40 ripple shadow-lg pointer-events-auto",
-        dock_class(side)
-    )
+    format!("{} pointer-events-auto skin-dock", dock_class(side))
 }
 
 /// Everything that is always there. The dock is in front of windows, and what is above it is
@@ -107,8 +102,8 @@ pub fn cover(number: usize, area: [f64; 4], icon: Option<&str>, moved: &[Prop]) 
 /// Between two parts of the dock
 fn line(id: &str, side: Side, page: &mut Page) {
     let class = match side.is_bottom() {
-        true => "w-px h-10 mx-1 mb-3 bg-line",
-        false => "h-px w-10 my-1 bg-line",
+        true => "w-px h-10 mx-1 mb-3 skin-separator",
+        false => "h-px w-10 my-1 skin-separator",
     };
     page.view(id, class, |_| ());
 }
@@ -125,7 +120,7 @@ fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
 pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) -> Vec<Part> {
     let side = launcher.place.side;
     let mut parts = vec![Part::new("view", "all", |id, page| {
-        let class = "flex-col items-center p-1 gap-1";
+        let class = "flex-col items-center p-1 gap-1 skin-dock-item";
         let props = [val("class", class), val("events", "click")];
         page.put_with("view", id, &props, |page| {
             let class = format!(
@@ -136,7 +131,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 for i in 0..9 {
                     page.view(
                         &format!("all-{i}"),
-                        "w-1.5 h-1.5 rounded-full bg-fg-muted",
+                        "w-1.5 h-1.5 rounded-full rounded-always bg-fg-muted",
                         |_| (),
                     );
                 }
@@ -174,7 +169,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let progress = launcher.progress(app, &item.app);
         let is_starting = app.is_some_and(|a| is(a, "starting"));
         parts.push(Part::new("view", format!("app-{number}"), |id, page| {
-            let class = "relative flex-col items-center p-1 gap-1";
+            let class = "relative flex-col items-center p-1 gap-1 skin-dock-item";
             let events = "click, auxclick, pointerdown, pointerenter, pointerleave, dragover";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
@@ -185,7 +180,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 };
                 let class = format!("{ICON} transition-opacity duration-500 {look}");
                 icon(&format!("{id}-icon"), pictured, &class, page);
-                let class = format!("w-1 h-1 rounded-full {dot}");
+                let class = format!("w-1 h-1 rounded-full rounded-always {dot}");
                 page.view(&format!("{id}-dot"), &class, |_| ());
                 if let Some(share) = progress {
                     let class = "absolute left-[8px] bottom-[14px] w-[36px] h-[6px] rounded-full \
@@ -231,9 +226,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
 }
 
 /// What everything that opens above the dock looks like
-const PANEL: &str = "rounded-[22px] bg-raised/90 dark:bg-raised/97 contrast-more:bg-raised \
-                     backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 dark:film-40 \
-                     ripple shadow-xl overflow-clip";
+const PANEL: &str = "overflow-clip skin-launcher";
 
 /// The kinds of apps: a name, an icon, and the categories that they have in their files
 pub const KINDS: [(&str, &str, &[&str]); 9] = [
@@ -511,7 +504,7 @@ pub fn stack(
         false => file_name(path),
     };
     Part::new("view", format!("stack-{number}"), |id, page| {
-        let class = "relative flex-col items-center p-1 gap-1";
+        let class = "relative flex-col items-center p-1 gap-1 skin-dock-item";
         let events = "click, pointerdown, pointerenter, pointerleave, dragover";
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
@@ -606,7 +599,7 @@ fn tip(id: &str, name: &str, is_shown: bool, side: Side, page: &mut Page) {
     };
     let class = format!("{shown} absolute {at} flex-row pointer-events-none");
     page.view(&format!("{id}-tip"), &class, |page| {
-        let class = "px-2.5 py-1 rounded-lg bg-raised border border-line shadow-lg";
+        let class = "px-2.5 py-1 skin-tooltip";
         page.view(&format!("{id}-tip-box"), class, |page| {
             let class = "text-sm text-fg whitespace-nowrap";
             page.text(&format!("{id}-name"), &cut(name, 34), class);
@@ -651,11 +644,8 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
             }));
         }
         parts.push(Part::new("view", format!("result-{i}"), |id, page| {
-            let look = if i == launcher.current {
-                "bg-selected"
-            } else {
-                ""
-            };
+            let is_current = i == launcher.current;
+            let look = if is_current { "skin-list-selected" } else { "" };
             let class = format!(
                 "w-full shrink-0 flex-row items-center gap-3 px-3 py-1.5 rounded-xl {look}"
             );
@@ -682,10 +672,17 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 }
                 let class = "flex-col flex-1 min-w-0 overflow-clip";
                 page.view(&format!("{id}-texts"), class, |page| {
-                    let class = "text-sm text-fg whitespace-nowrap";
-                    page.text(&format!("{id}-name"), &cut(&name, 60), class);
-                    let class = "text-xs text-fg-muted whitespace-nowrap";
-                    page.text(&format!("{id}-more"), &cut(&more, 80), class);
+                    let (name_skins, more_skins) = match is_current {
+                        true => (
+                            "skin-list-label skin-list-label-selected",
+                            "skin-list-detail-label skin-list-detail-label-selected",
+                        ),
+                        false => ("skin-list-label", "skin-list-detail-label"),
+                    };
+                    let class = format!("text-sm whitespace-nowrap {name_skins}");
+                    page.text(&format!("{id}-name"), &cut(&name, 60), &class);
+                    let class = format!("text-xs whitespace-nowrap {more_skins}");
+                    page.text(&format!("{id}-more"), &cut(&more, 80), &class);
                 });
             });
         }));

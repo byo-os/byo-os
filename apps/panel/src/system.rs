@@ -315,10 +315,15 @@ impl<W: std::io::Write> Panel<W> {
         }
         let _ = write!(out, "@view force-list {{");
         for (i, program) in new.iter().enumerate() {
-            let back = if Some(i) == chosen { "bg-selected" } else { "" };
+            let back = if Some(i) == chosen {
+                "skin-list-selected"
+            } else {
+                ""
+            };
             let (note, color) = match program.is_hanging {
                 true => (" (not responding)", "text-danger"),
-                false => ("", "text-fg"),
+                false if Some(i) == chosen => ("", "skin-list-label skin-list-label-selected"),
+                false => ("", "skin-list-label"),
             };
             let label = quote(&format!("{}{note}", program.name));
             let _ = writeln!(
