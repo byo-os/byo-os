@@ -147,7 +147,6 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
         }
         let note = "Otherwise, it is only on the clipboard";
         toggle("paste", "Paste what is chosen at once", note, page);
-        toggle("menu-bar", "Show in the menu bar", "", page);
         row(
             "clipboard-app-r",
             "More about the history",

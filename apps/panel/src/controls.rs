@@ -230,29 +230,68 @@ impl Controls {
     }
 }
 
-/// The one in the bar, if there is anything to control
-pub fn button(controls: &Controls, tree: &ObjectTree, look: &Look) -> Option<Part> {
+/// What the button can have icons for on this computer: names in the settings and for people, and an icon
+pub fn icons(tree: &ObjectTree) -> Vec<(&'static str, &'static str, &'static str)> {
+    let has_network = network(tree).is_some() || radio(tree, "wifi").is_some();
+    let network = ("network", "Network", "sf:wifi fd:network-wireless");
+    let sound = "sf:speaker.wave.2.fill fd:audio-volume-medium";
+    let battery = "sf:battery.100 fd:battery-full";
+    let all = [
+        (network, has_network),
+        (("sound", "Sound", sound), device(tree, "output").is_some()),
+        (
+            ("battery", "Battery", battery),
+            first(tree, "battery").is_some(),
+        ),
+    ];
+    let there = all.into_iter().filter(|(_, is_there)| *is_there);
+    there.map(|(icon, _)| icon).collect()
+}
+
+/// The one in the bar, if there is anything to control. `is_shown` says whether someone wants to see one of the
+/// [`icons`], by its name and whether there is something special about it.
+pub fn button(
+    controls: &Controls,
+    tree: &ObjectTree,
+    is_shown: impl Fn(&str, bool) -> bool,
+    look: &Look,
+) -> Option<Part> {
     let mut icons = Vec::new();
     let wifi = radio(tree, "wifi");
-    match network(tree) {
-        Some(n) if text(n, "kind") == "wired" => {
-            icons.push("sf:cable.connector fd:network-wired");
+    let used = network(tree);
+    let is_offline = used.is_none_or(|n| text(n, "state") == "connecting");
+    if is_shown("network", is_offline) {
+        match used {
+            Some(n) if text(n, "kind") == "wired" => {
+                icons.push("sf:cable.connector fd:network-wired");
+            }
+            Some(_) => icons.push("sf:wifi fd:network-wireless"),
+            None if wifi.is_some() => icons.push("sf:wifi.slash fd:network-wireless-offline"),
+            None => {}
         }
-        Some(_) => icons.push("sf:wifi fd:network-wireless"),
-        None if wifi.is_some() => icons.push("sf:wifi.slash fd:network-wireless-offline"),
-        None => {}
     }
-    if let Some(output) = device(tree, "output") {
+    let output = device(tree, "output");
+    if let Some(output) = output.filter(|o| is_shown("sound", is(o, "muted"))) {
         let level = controls.level(output, "volume");
         icons.push(volume_icon(level, is(output, "muted")));
     }
-    let battery = first(tree, "battery");
+    let is_low = |b: &&Object| {
+        let level: f64 = text(b, "level").parse().unwrap_or(100.0);
+        level <= 20.0 && text(b, "state") == "discharging"
+    };
+    let battery = first(tree, "battery").filter(|b| is_shown("battery", is_low(b)));
     icons.extend(battery.map(battery_icon));
-    if icons.is_empty() && first(tree, "backlight").is_some() {
+    let has_light = first(tree, "backlight").is_some();
+    if icons.is_empty() && has_light {
         icons.push("sf:sun.max.fill fd:display-brightness");
     }
     if controls.is_quiet {
         icons.push("sf:moon.fill fd:notifications-disabled");
+    }
+    if icons.is_empty() {
+        // All that it could show is hidden, but one still needs what it opens.
+        let has_any = !self::icons(tree).is_empty();
+        icons.extend(has_any.then_some("sf:slider.horizontal.3 fd:preferences-system"));
     }
     if icons.is_empty() {
         return None;
@@ -261,11 +300,7 @@ pub fn button(controls: &Controls, tree: &ObjectTree, look: &Look) -> Option<Par
     for (i, icon) in icons.iter().enumerate() {
         let _ = writeln!(inside, "+icon ctl-i{i} name=\"{icon}\" size=18");
     }
-    let low = battery.filter(|b| {
-        let level: f64 = text(b, "level").parse().unwrap_or(100.0);
-        level <= 20.0 && text(b, "state") == "discharging"
-    });
-    if let Some(battery) = low {
+    if let Some(battery) = battery.filter(is_low) {
         let level = text(battery, "level");
         let _ = writeln!(
             inside,

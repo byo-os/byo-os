@@ -65,10 +65,6 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         row("bar-logo-r", "Logo with its colors", "", page, |page| {
             switch("bar-logo", settings.get("panel-logo") == "color", page);
         });
-        let note = "Once there is a place in the app Weather";
-        row("bar-weather-r", "Show the weather", note, page, |page| {
-            switch("opt-panel-weather", settings.is("panel-weather"), page);
-        });
         let note = "In the calendar below the time, and in the app Calendar";
         row("bar-week-r", "Weeks start on", note, page, |page| {
             let options = "auto=As usual here\nmonday=Monday\nsunday=Sunday";

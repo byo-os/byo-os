@@ -76,7 +76,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 226] = [
+static KEYS: [Known; 227] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -221,8 +221,6 @@ static KEYS: [Known; 226] = [
         "It is on the disk, too, in files that aren’t encrypted. Otherwise, it is gone when you log out."),
     key("clipboard", "paste", "true", &[],
         "What is chosen is pasted at once, instead of only being on the clipboard."),
-    key("clipboard", "menu-bar", "true", &[],
-        "There is an icon in the menu bar."),
     key("clipboard", "share-with-host", "true", &[],
         "If BYO/OS runs in a window of another system, both have the same clipboard."),
     key("clipboard", "shortcut", "''", &[],
@@ -273,6 +271,8 @@ static KEYS: [Known; 226] = [
         "Minimized windows are in the icon of their app, instead of being pictures in the dock."),
     key("dock", "background", "true", &[],
         "Without it, the icons are right on the desktop."),
+    key("dock", "apps", "[]", &[],
+        "The apps that are always in the dock, in their order. As long as nobody has set it, they are some of each kind."),
     key("editor", "wrap", "true", &[],
         "Long lines go on in the next one."),
     key("editor", "font-family", "'monospace'", &[],
@@ -381,8 +381,10 @@ static KEYS: [Known; 226] = [
         "When the menu bar is only there while the pointer is at the top of the screen."),
     key("panel", "do-not-disturb", "false", &[],
         "Notifications are only in their list, unless they are urgent."),
-    key("panel", "weather", "true", &[],
-        "The menu bar shows the weather, once there is a place in the app Weather."),
+    key("panel", "tray-icons", "[]", &[],
+        "Icons in the menu bar that aren’t as usual: their names, and “=show”, “=needed” or “=hide”."),
+    key("panel", "tray-order", "[]", &[],
+        "The names of the icons in the menu bar, from the left to the right. Others are where they usually are."),
     key("passwords", "lock-after", "10", &[],
         "After how many minutes the file with the passwords is locked, if nobody uses it. With 0, that never happens."),
     key("passwords", "length", "20", &[],

@@ -421,7 +421,7 @@ fn the_weather() {
     // Nobody has said yet whether it should be there.
     let out = feed(&mut panel, place, now);
     assert!(!out.contains("weather-viewer"), "{out}");
-    let out = feed(&mut panel, "!change 0 show-weather value=true", now);
+    let out = feed(&mut panel, "!change 0 tray-icons", now);
     assert!(
         out.contains("+weather-viewer weather-viewer") && out.contains("content=−3°"),
         "{out}"
@@ -449,12 +449,16 @@ fn the_weather() {
         "{out}"
     );
     // It can be hidden, and is without a place.
-    let out = feed(&mut panel, "!change 1 show-weather value=false", now);
+    let out = feed(
+        &mut panel,
+        "!change 1 tray-icons value=\"weather=hide\"",
+        now,
+    );
     assert!(
         out.contains("-weather-viewer weather-viewer") && out.contains("-view weather"),
         "{out}"
     );
-    feed(&mut panel, "!change 2 show-weather value=true", now);
+    feed(&mut panel, "!change 2 tray-icons", now);
     let out = feed(
         &mut panel,
         "+weather weather:all version=2 state=empty",
@@ -586,4 +590,198 @@ fn do_not_disturb() {
     feed(&mut panel, "!change 3 quiet value=false", now);
     feed(&mut panel, "+notification a:d summary=Tea", now);
     assert!(panel.popups.contains_key("a:d"));
+}
+
+#[test]
+fn icons_without_anything_in_them() {
+    let mut panel = Panel::new(Vec::new());
+    let now = Instant::now();
+    panel.start();
+    panel.draw();
+    // They are there at once, but not those that this computer has nothing for.
+    let out = sent(&mut panel);
+    assert!(out.contains("+view tasks ") && out.contains("+view bell "));
+    assert!(!out.contains("+view media ") && !out.contains("name=battery"));
+    let entry = "name=tasks label=Tasks order=1 mode=show usual=show modes=\"show needed hide\"";
+    assert!(out.contains(entry), "{out}");
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    let out = feed("!click 0 tasks");
+    assert!(out.contains("Nothing is going on"), "{out}");
+    let out = feed("!click 1 bell");
+    assert!(out.contains("No notifications") && out.contains("-view tasks-none"));
+    // The clock doesn't close and open it again.
+    assert!(!feed("!pointerdown 0 time !ack x 0").contains("-view notes-none"));
+
+    let out = feed("!change 0 tray-icons value=\"tasks=hide\\nmedia=show\\nbell=\\norg.x=needed\"");
+    assert!(out.contains("-view slot-tasks"), "{out}");
+    assert!(out.contains("name=org.x label=org.x"), "{out}");
+    let out = feed("!click 2 media");
+    assert!(out.contains("Nothing is playing"), "{out}");
+    let out = feed("+media-player a:p title=Song status=playing");
+    assert!(
+        out.contains("-view media-none") && out.contains("Song"),
+        "{out}"
+    );
+
+    // The clipboard has nothing in it.
+    let out = feed("+tray-item c:tray app-id=org.byo.Clipboard empty icon='$img(c:1)'");
+    assert!(
+        out.contains("+view tray-") && out.contains("opacity-50"),
+        "{out}"
+    );
+    let out = feed("!change 1 tray-icons value=\"org.byo.Clipboard=needed\"");
+    assert!(
+        !out.contains("+view tray-") && out.contains("-view slot-t"),
+        "{out}"
+    );
+    let out = feed("@tray-item c:tray ~empty");
+    assert!(out.contains("+view tray-") && !out.contains("opacity-50"));
+
+    let out =
+        feed("+battery h:b level=80 state=discharging +audio-device h:s direction=output chosen");
+    assert!(out.contains("name=battery label=Battery"), "{out}");
+    assert!(
+        out.contains("battery.75") && out.contains("speaker"),
+        "{out}"
+    );
+    let out = feed("!change 2 tray-icons value=\"battery=needed\"");
+    assert!(out.contains("+view controls") && !out.contains("sf:battery.75"));
+    let out = feed("@battery h:b level=12");
+    assert!(out.contains("sf:battery.0 "), "{out}");
+}
+
+/// Three icons of programs, each 30 pixels wide with the space after it, next to a clock with 92 pixels
+fn three_icons() -> (Panel<Vec<u8>>, Instant) {
+    let (mut panel, now) = (panel(), Instant::now());
+    let hidden = "!change 0 tray-icons value=\"tasks=hide\\nnotifications=hide\"";
+    feed(&mut panel, hidden, now);
+    let items = "+tray-item x:a app-id=a +tray-item x:b app-id=b +tray-item x:c app-id=c";
+    feed(&mut panel, items, now);
+    let sizes = "!resize 0 slot-t1 width=26 !resize 1 slot-t2 width=26 !resize 2 slot-t3 width=26
+        !resize 3 time width=92 !resize 4 bar width=1000 !resize 5 menus width=200";
+    feed(&mut panel, sizes, now);
+    (panel, now)
+}
+
+fn rest(panel: &Panel<Vec<u8>>) -> usize {
+    let rest = panel.drawn.iter().find(|(place, _)| place == "rest");
+    rest.unwrap().1.len()
+}
+
+#[test]
+fn icons_that_there_is_no_space_for() {
+    let (mut panel, now) = three_icons();
+    let more = "+tray-item x:d app-id=d +tray-item x:e app-id=e
+        !resize 6 slot-t4 width=26 !resize 7 slot-t5 width=26";
+    feed(&mut panel, more, now);
+    assert_eq!(rest(&panel), 0);
+    // The bar has 892 pixels without the clock. The icons take 150, and the space before them 12.
+    let menus = |panel: &mut Panel<Vec<u8>>, width: u32| {
+        let out = feed(panel, &format!("!resize 0 menus width={width}"), now);
+        (rest(panel), out)
+    };
+    assert_eq!(menus(&mut panel, 730).0, 0);
+    let (count, out) = menus(&mut panel, 731);
+    assert_eq!(count, 2, "{out}");
+    assert!(
+        out.contains("+view more ") && !out.contains("-view"),
+        "{out}"
+    );
+    // A bit more space isn't enough, so that it doesn't come and go.
+    assert_eq!(menus(&mut panel, 720).0, 2);
+    let (count, out) = menus(&mut panel, 714);
+    assert_eq!(count, 0, "{out}");
+    assert!(out.contains("-view slot-more") && !out.contains("-view tray-"));
+    // Menus don't get everything.
+    assert_eq!(menus(&mut panel, 3000).0, 2);
+
+    let out = feed(&mut panel, "!click 0 more", now);
+    assert!(out.contains("@view rest class=\"absolute"), "{out}");
+    assert!(out.contains("+view behind"), "{out}");
+    let out = feed(&mut panel, "!click 1 tray-1 seat=c:s", now);
+    assert!(out.contains("!activate 0 x:a seat=c:s"), "{out}");
+    assert!(panel.tray.is_open);
+    let out = feed(&mut panel, "!pointerdown 0 behind", now);
+    assert!(out.contains("@view rest class=hidden"), "{out}");
+}
+
+/// Press an icon, and move the pointer this far. The clock begins at 900, so the icons are at 810, 840 and 870.
+fn drag(panel: &mut Panel<Vec<u8>>, icon: u32, x: i32, y: i32, now: Instant) -> String {
+    let start = 780 + 30 * icon as i32;
+    let press = format!(
+        "button=0 x=10 y=10 client-x={} client-y=16 seat=c:s",
+        start + 10
+    );
+    let out = feed(panel, &format!("!pointerdown 0 tray-{icon} {press}"), now);
+    assert!(out.contains("handled=false"), "{out}");
+    let out = feed(panel, &format!("!pointerdown 1 slot-t{icon} {press}"), now);
+    assert!(out.contains("handled=true capture=true"), "{out}");
+    let place = format!("client-x={} client-y={} seat=c:s", start + 10 + x, 16 + y);
+    feed(panel, &format!("!pointermove 0 slot-t{icon} {place}"), now)
+}
+
+#[test]
+fn icons_get_another_place() {
+    let (mut panel, now) = three_icons();
+    assert!(!drag(&mut panel, 1, 3, 0, now).contains("+drag"));
+    let out = feed(
+        &mut panel,
+        "!pointerup 0 slot-t1 client-x=823 seat=c:s !click 0 tray-1",
+        now,
+    );
+    assert!(out.contains("!activate 0 x:a"), "{out}");
+
+    // Otherwise it looks different, as what it has opened goes away.
+    feed(&mut panel, "!pointerdown 2 behind", now);
+    let out = drag(&mut panel, 1, 33, 2, now);
+    assert!(out.contains("+drag tray-drag types=application/x-byo-tray-icon"));
+    assert!(out.contains("@view tray-held { +view tray-1 "), "{out}");
+    assert!(
+        out.contains("translate-x=30 ") && out.contains("translate-x=-30 "),
+        "{out}"
+    );
+    assert!(!out.contains("-view"), "{out}");
+    let up = "!pointerup 1 slot-t1 client-x=845 client-y=18 seat=c:s !click 1 tray-1";
+    let out = feed(&mut panel, up, now);
+    assert!(
+        out.contains(".set tray-order value=\"media\\nb\\na\\nc\\n"),
+        "{out}"
+    );
+    assert!(
+        out.contains("type=list") && !out.contains("!activate"),
+        "{out}"
+    );
+    // It is back in its place before what it was in goes.
+    let (back, gone) = (out.find("+view tray-1 "), out.find("-drag tray-drag"));
+    assert!(back.is_some() && back < gone, "{out}");
+    assert!(!out.contains("translate-x"), "{out}");
+
+    // The escape key, and somewhere below
+    drag(&mut panel, 2, 60, 0, now);
+    let out = feed(&mut panel, "!dragend 0 tray-drag", now);
+    assert!(
+        out.contains("-drag tray-drag") && !out.contains(".set"),
+        "{out}"
+    );
+    feed(
+        &mut panel,
+        "!pointerup 2 slot-t2 client-x=900 seat=c:s",
+        now,
+    );
+    drag(&mut panel, 2, 60, 300, now);
+    let up = "!pointerup 3 slot-t2 client-x=900 client-y=316 seat=c:s";
+    let out = feed(&mut panel, up, now);
+    assert!(
+        out.contains("-drag tray-drag") && !out.contains(".set"),
+        "{out}"
+    );
+
+    // Its program ends meanwhile.
+    drag(&mut panel, 3, -40, 0, now);
+    let out = feed(&mut panel, "-tray-item x:c", now);
+    assert!(
+        out.contains("-view tray-3") && out.contains("-drag tray-drag"),
+        "{out}"
+    );
+    assert!(!panel.tray.is_carrying());
 }

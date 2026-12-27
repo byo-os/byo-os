@@ -21,6 +21,7 @@ mod spelling;
 #[cfg(test)]
 mod tests;
 mod themes;
+mod tray;
 mod typing;
 mod windows;
 
@@ -104,6 +105,7 @@ struct App {
     defaults: Defaults,
     privacy: Privacy,
     programs: Programs,
+    lists: tray::Lists,
     /// The one of [`PAGES`] that someone wants, and whether that is all there is space for.
     /// It can be one that isn't there yet, as nobody has said what the computer has.
     page: &'static str,
@@ -132,6 +134,7 @@ impl App {
             em.observe_many(&hardware::KINDS)?;
             em.observe_many(&defaults::OBSERVED)?;
             em.observe_many(&privacy::OBSERVED)?;
+            em.observe_many(&tray::OBSERVED)?;
             em.observe(programs::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
             em.observe(display::OBSERVED)?;
@@ -156,6 +159,7 @@ impl App {
             defaults: Defaults::default(),
             privacy: Privacy::default(),
             programs: Programs::default(),
+            lists: tray::Lists::default(),
             page: PAGES[0].name,
             is_in_page: false,
             entered: "",
@@ -316,7 +320,10 @@ impl App {
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
             "display" => display::draw(&self.display.props, &self.settings, page),
-            "dock" => dock::draw(&self.settings, page),
+            "dock" => {
+                dock::draw(&self.settings, page);
+                self.lists.draw(page);
+            }
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
             "keys" => {
                 keys::draw(&self.keys.props, page);
@@ -467,6 +474,7 @@ impl App {
             || self.privacy.event(kind, id, props, out)
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
+            || self.lists.event(kind, id, props, &mut self.settings, out)
             || self.settings.event(kind, id, props, out)
     }
 
@@ -687,6 +695,14 @@ impl App {
                     if kind == themes::OBSERVED =>
                 {
                     self.themes.update(command);
+                    has_changed = true;
+                }
+                Command::Upsert { ref kind, .. }
+                | Command::Patch { ref kind, .. }
+                | Command::Destroy { ref kind, .. }
+                    if tray::OBSERVED.contains(&kind.as_ref()) =>
+                {
+                    self.lists.update(command);
                     has_changed = true;
                 }
                 Command::Upsert { ref kind, .. } | Command::Destroy { ref kind, .. }

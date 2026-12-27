@@ -8,7 +8,7 @@ use byo_kit::out::{SharedOut, val};
 use byo_kit::props::get;
 
 /// Domains, keys, and what they are by default, which has to be the same as in the programs that read them
-const KEYS: [(&str, &str, &str); 51] = [
+const KEYS: [(&str, &str, &str); 52] = [
     // What is set in the file, as the `appearance` object also has what the theme says
     ("appearance", "scroll-bars", ""),
     ("appearance", "overscroll", ""),
@@ -30,10 +30,13 @@ const KEYS: [(&str, &str, &str); 51] = [
     ("dock", "autohide", "false"),
     ("dock", "minimize-into-app", "false"),
     ("dock", "background", "true"),
+    // Lists, with one in each line
+    ("dock", "apps", ""),
+    ("panel", "tray-icons", ""),
+    ("panel", "tray-order", ""),
     ("panel", "hide", "fullscreen"),
     ("panel", "logo", ""),
     ("panel", "do-not-disturb", "false"),
-    ("panel", "weather", "true"),
     ("calendar", "week-starts-on", "auto"),
     ("windows", "buttons", "left"),
     ("windows", "handle", "auto"),
@@ -55,7 +58,6 @@ const KEYS: [(&str, &str, &str); 51] = [
     ("capture", "pictures-per-second", "30"),
     ("clipboard", "history", "true"),
     ("clipboard", "paste", "true"),
-    ("clipboard", "menu-bar", "true"),
     ("clipboard", "count", "200"),
     ("clipboard", "days", "7"),
     ("clipboard", "pictures", "true"),
@@ -118,6 +120,16 @@ impl Settings {
             value.clone_into(&mut self.0[i]);
             let id = format!("set-{name}");
             out.batch(|em| em.message("set", &id, &[val("value", value)]));
+        }
+    }
+
+    /// Change one that is a list.
+    pub fn set_list(&mut self, name: &str, value: &[String], out: &SharedOut) {
+        if let Some(i) = position(name) {
+            self.0[i] = value.join("\n");
+            let id = format!("set-{name}");
+            let props = [val("value", self.0[i].as_str()), val("type", "list")];
+            out.batch(|em| em.message("set", &id, &props));
         }
     }
 

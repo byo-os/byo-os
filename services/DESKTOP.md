@@ -26,6 +26,7 @@ What is here applies to all of them:
 | `notification`, `action`      | [Notifications](#notifications)         | `org.freedesktop.Notifications` |
 | `task`                        | [What takes long](#tasks)               | `org.kde.JobViewServerV2`, `com.canonical.Unity.LauncherEntry` |
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
+| `tray-entry`, `dock-entry`    | [Which icons there are, and their order](#which-icons-there-are-and-their-order) |  |
 | `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
 | `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
 | `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars), and [what has the focus](#edit-and-window) | `org.gtk.Actions` |
@@ -137,6 +138,7 @@ A program that runs without a window, or has something to say about its state:
 ```
 
 - `status` is `passive` if it can be hidden, `active`, or `attention`.
+- `empty` says that there is nothing in it, such as in the clipboard. It can still be clicked, and says so then.
 - `menu-only` means that a click opens the menu, too.
 
 ```
@@ -149,6 +151,35 @@ A program that runs without a window, or has something to say about its state:
 
 After `!open-menu`, the owner puts a `menu` into it, and takes it away after `!close-menu`.
 It should do the same if there is only a menu to show after `!activate`.
+
+### Which icons there are, and their order
+
+People choose for each icon in the menu bar whether to show it, when it is needed, or never. One that is shown although it is
+`empty` or `passive` is fainter. The clipboard, tasks and notifications are always shown by default, spaces only if there are
+several. What the computer doesn't have, such as a battery, isn't there at all. The icons that say that something is recorded
+always are, next to the clock.
+
+`byo-panel` has an object for each, also for hidden ones, and Settings makes its list of them:
+
+```
++tray-entry entry-0 name=org.byo.Clipboard label="Clipboard" icon="sf:doc.on.clipboard fd:edit-paste" order=0
+  mode=show usual=show modes="show needed hide"
++tray-entry entry-5 name=battery label="Battery" order=5 mode=needed usual=show modes="show needed hide" of=controls
+```
+
+- `name` is the `app-id` of a `tray-item`, or its `title`. A program that has neither of them always the same can't be hidden
+  for good.
+- `icon` has names of an [icon](icons/ICONS.md), or a picture.
+- `of` is for a part of another one, which has no place of its own.
+
+What is chosen is in the domain `panel`: `tray-icons` is a list with `name=show`, `name=needed` or `name=hide`, and
+`tray-order` a list of names, from the left to the right. Names of programs that don't run stay in it.
+
+Icons can be dragged to another place. If there isn't enough space next to the menus, those on the left go behind an arrow, which
+opens them in a card. Icons can be dragged out of there, too, and then others go in.
+
+The dock is alike: apps and folders can be dragged, and one that only runs is kept if it is dropped among those that are. The
+apps are in the list `apps` of the domain `dock`, and `dock-entry` objects have the `name`, `label` and `order` of each.
 
 ## Menus
 

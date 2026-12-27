@@ -13,13 +13,10 @@ use crate::{is, text};
 /// How many hours are next to each other
 const HOURS: usize = 6;
 
-/// The setting that hides it
-pub const SETTING: &str = "show-weather";
-
 #[derive(Default)]
 pub struct Forecast {
     pub is_open: bool,
-    /// The settings say so. Until they say something, nobody is asked for anything.
+    /// It isn't hidden, as the settings say. Until they say something, nobody is asked for anything.
     pub is_wanted: bool,
     /// Others know that it is shown.
     pub is_viewed: bool,
@@ -47,10 +44,9 @@ impl Forecast {
         self.weather = None;
     }
 
-    /// Whether there is a place that it could be about
-    pub fn has_place(&self, tree: &ObjectTree) -> bool {
-        let all = tree.objects_of_type("weather");
-        self.is_wanted && all.iter().any(|w| !text(w, "place").is_empty())
+    /// Whether it is shown at all
+    pub fn is_needed(&self, tree: &ObjectTree) -> bool {
+        self.is_wanted && has_place(tree)
     }
 
     /// What the app has to show
@@ -60,10 +56,16 @@ impl Forecast {
     }
 }
 
+/// Whether there is a place that it could be about
+pub fn has_place(tree: &ObjectTree) -> bool {
+    let all = tree.objects_of_type("weather");
+    all.iter().any(|w| !text(w, "place").is_empty())
+}
+
 /// An icon and the temperature, if there is a place, and anybody knows it
 pub fn button(forecast: &Forecast, tree: &ObjectTree, look: &Look) -> Option<Part> {
     let weather = tree.objects_of_type("weather").pop()?;
-    if !forecast.has_place(tree) || !is(weather, "temperature") {
+    if !forecast.is_needed(tree) || !is(weather, "temperature") {
         return None;
     }
     let temperature = text(weather, "temperature").parse().ok()?;

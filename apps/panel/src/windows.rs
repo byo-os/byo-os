@@ -112,6 +112,9 @@ impl<W: Write> Panel<W> {
             || self.controls.is_open
             || self.calendar.is_open
             || self.forecast.is_open
+            || self.tray.is_open
+            || self.tray.is_media_open
+            || self.tray.is_carrying()
             || self.menu.is_some()
             || self.open.is_some()
             // The title bar of a window in the full screen is below the bar then.
@@ -166,9 +169,10 @@ impl<W: Write> Panel<W> {
         };
         let mut commands = format!(
             "@view bar order={bar} translate-y={up} transition=\"{moves}\"
-             @view under order={} @view notes order={}\n",
+             @view under order={} @view notes order={} @view rest order={}\n",
             549_000 + above,
-            549_500 + above
+            549_500 + above,
+            549_600 + above
         );
         if can_hide {
             commands += "+view edge order=700000 events=\"pointerenter, pointerleave, pointerdown\"
@@ -312,11 +316,17 @@ impl<W: Write> Panel<W> {
             ("pointerleave", "bar") => self.windows.goes_at = Some(now + STAYS),
             ("click", "windows") => match self.windows.is_open {
                 true => self.close_windows_menu(),
-                false => self.open_windows_menu(seat),
+                false => {
+                    if !self.is_in_rest(view) {
+                        self.close_cards();
+                    }
+                    self.open_windows_menu(seat);
+                }
             },
             ("close", MENU) => self.close_windows_menu(),
             ("scroll", "windows" | "spaces") => self.scroll_spaces(props, seat, now),
             ("activate", _) if view.starts_with(ITEM) => {
+                self.tray.is_open = false;
                 self.choose_in_windows(&view[ITEM.len()..], seat);
             }
             ("click", _) if view.starts_with("space-") => {
@@ -359,44 +369,32 @@ impl<W: Write> Panel<W> {
     }
 }
 
-/// A mark for each space, if there are several, and the button with the menu
-pub fn buttons<W: Write>(panel: &Panel<W>, look: &Look) -> Vec<Part> {
-    if panel.manager().is_none() {
-        return Vec::new();
-    }
-    let mut parts = Vec::new();
-    let spaces = panel.spaces();
-    if spaces.len() > 1 {
-        let mut marks = String::new();
-        for space in spaces {
-            let number = panel.numbers.get(&space.id).copied().unwrap_or_default();
-            let mark = match is(space, "current") {
-                true => "w-4 bg-fg",
-                false => "w-1.5 bg-fg-muted/60",
-            };
-            let _ = writeln!(
-                marks,
-                "+view space-{number} events=click class=\"flex items-center px-[3px] h-6\" {{
-                    +view space-{number}-mark
-                        class=\"h-1.5 rounded-full transition-all duration-200 ease-out {mark}\" }}"
-            );
-        }
-        let commands = format!(
-            "+view spaces events=scroll class=\"flex flex-row items-center flex-none h-6 px-1\"
-                {{ {marks} }}"
+/// A mark for each space, and the button with the menu
+pub fn buttons<W: Write>(panel: &Panel<W>, look: &Look) -> Option<(Part, Part)> {
+    panel.manager()?;
+    let mut marks = String::new();
+    for space in panel.spaces() {
+        let number = panel.numbers.get(&space.id).copied().unwrap_or_default();
+        let mark = match is(space, "current") {
+            true => "w-4 bg-fg",
+            false => "w-1.5 bg-fg-muted/60",
+        };
+        let _ = writeln!(
+            marks,
+            "+view space-{number} events=click class=\"flex items-center px-[3px] h-6\" {{
+                +view space-{number}-mark
+                    class=\"h-1.5 rounded-full transition-all duration-200 ease-out {mark}\" }}"
         );
-        parts.push(Part {
-            keeps: false,
-            id: "spaces".into(),
-            commands,
-        });
     }
+    let spaces = format!(
+        "+view spaces events=scroll class=\"flex flex-row items-center flex-none h-6 px-1\"
+            {{ {marks} }}"
+    );
     let back = if panel.windows.is_open { look.open } else { "" };
     let commands = format!(
         "+view windows events=\"click, scroll\"
             class=\"flex items-center justify-center flex-none w-7 h-6 skin-menu-bar-item {back}\" {{
             +icon windows-i name=\"sf:rectangle.3.group\" size=18 }}"
     );
-    parts.push(Part::new("windows", commands));
-    parts
+    Some((Part::new("spaces", spaces), Part::new("windows", commands)))
 }

@@ -22,13 +22,6 @@ pub static CARDS: [Card; 3] = [
                 Control::Switch,
             ),
             setting(
-                "menu-bar",
-                "true",
-                "Show in the menu bar",
-                "",
-                Control::Switch,
-            ),
-            setting(
                 "shortcut",
                 "",
                 "Keys",

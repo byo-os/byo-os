@@ -103,6 +103,8 @@ pub struct Service {
     images: HashMap<u64, Image>,
     sign: Option<Image>,
     has_tray: bool,
+    /// What the icon says about that, so that the panel can show it differently, or not at all
+    is_tray_empty: bool,
     has_menu: bool,
     /// The seats that something is to be pasted for, and those that have a keyboard here
     pasting: Vec<(Instant, String)>,
@@ -162,6 +164,7 @@ impl Service {
             images: HashMap::new(),
             sign: None,
             has_tray: false,
+            is_tray_empty: false,
             has_menu: false,
             pasting: Vec::new(),
             keyboards: Vec::new(),
@@ -377,6 +380,9 @@ impl Service {
         flag_if(&mut props, "paused", self.settings.is_paused);
         flag_if(&mut props, "off", !self.settings.has_history);
         self.page(|page| page.put(KIND, HISTORY, &props));
+        if self.has_tray && self.is_tray_empty != (self.history.count() == 0) {
+            self.draw_tray();
+        }
         self.refresh();
     }
 
@@ -465,8 +471,9 @@ impl Service {
     // -- The menu bar ---------------------------------------------------------
 
     fn draw_tray(&mut self) {
-        // It would be there for a moment otherwise, even if someone doesn't want it.
-        let is_wanted = self.settings.has_tray && self.settings.has_history && self.knows();
+        // It would be there for a moment otherwise, even without a history. Whether someone wants to see the icon is up
+        // to the panel.
+        let is_wanted = self.settings.has_history && self.knows();
         if !is_wanted {
             if std::mem::take(&mut self.has_tray) {
                 self.has_menu = false;
@@ -491,7 +498,13 @@ impl Service {
             flag("has-menu"),
         ];
         props.extend(self.sign.as_ref().map(|s| s.prop("icon")));
+        self.is_tray_empty = self.history.count() == 0;
         let is_new = !std::mem::replace(&mut self.has_tray, true);
+        match self.is_tray_empty {
+            true => props.push(flag("empty")),
+            false if is_new => {}
+            false => props.push(Prop::remove("empty")),
+        }
         self.page(|page| match is_new {
             true => page.put("tray-item", "tray", &props),
             false => page.patch("tray-item", "tray", &props),

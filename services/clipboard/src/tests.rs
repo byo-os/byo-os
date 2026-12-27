@@ -353,8 +353,14 @@ fn the_menu_bar() {
         &t.send("!activate 1 menu-settings seat=c:s"),
         "apps:byo-clipboard-history seat=c:s action=settings",
     );
+    // It is there without anything in it, and says so.
+    let mut t = Test::new("tray-empty");
+    has(&t.send("!change 0 set-history value=true"), " empty");
+    let out = t.text("text:a", "a");
+    has(&out, "~empty");
+    has(&t.send(".clear clipboard:history"), " empty");
     has(
-        &t.send("!change 0 set-menu-bar value=false"),
+        &t.send("!change 0 set-history value=false"),
         "-tray-item tray",
     );
 }

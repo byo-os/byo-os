@@ -65,7 +65,6 @@ In the domain `clipboard`. Ctrl+, shows them.
 | `pictures` | `true` | whether pictures are kept |
 | `save` | `false` | whether it is on the disk, too |
 | `paste` | `true` | whether what is chosen is pasted at once |
-| `menu-bar` | `true` | whether there is an icon |
 | `shortcut` | | the keys that open the panel, such as `Meta+Shift+V`. The usual ones if it is empty |
 | `share-with-host` | `true` | whether the clipboard is the same as that of the system that BYO/OS runs in a window of. The compositor does that, see [`CLIPBOARD.md`](../../system/compositor/CLIPBOARD.md#outside) |
 | `ignore` | | the `app-id` of apps to leave out, with spaces between them |

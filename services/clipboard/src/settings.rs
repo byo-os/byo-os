@@ -35,7 +35,6 @@ pub struct Settings {
     pub is_saved: bool,
     /// Choosing one pastes it at once.
     pub pastes: bool,
-    pub has_tray: bool,
     /// Empty for the usual ones
     pub shortcut: String,
     /// The `app-id` of apps that nothing is kept from
@@ -43,7 +42,7 @@ pub struct Settings {
 }
 
 /// The keys, and what they are by default
-pub const KEYS: [(&str, &str); 12] = [
+pub const KEYS: [(&str, &str); 11] = [
     ("history", "true"),
     ("paused", "false"),
     ("count", "200"),
@@ -53,7 +52,6 @@ pub const KEYS: [(&str, &str); 12] = [
     ("pictures", "true"),
     ("save", "false"),
     ("paste", "true"),
-    ("menu-bar", "true"),
     ("shortcut", ""),
     ("ignore", ""),
 ];
@@ -70,7 +68,6 @@ impl Default for Settings {
             has_pictures: true,
             is_saved: false,
             pastes: true,
-            has_tray: true,
             shortcut: String::new(),
             ignored: Vec::new(),
         }
@@ -110,7 +107,6 @@ impl Settings {
             "pictures" => self.has_pictures = is,
             "save" => self.is_saved = is,
             "paste" => self.pastes = is,
-            "menu-bar" => self.has_tray = is,
             "shortcut" => value.clone_into(&mut self.shortcut),
             "ignore" => {
                 let all = value.split(['\n', ' ', ',']).map(str::trim);

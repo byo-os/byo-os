@@ -199,6 +199,49 @@ fn keys_and_pointer() {
     has(&out, "-button spell-remove-0");
 }
 
+const ENTRIES: &str = "+dock-entry d:entry-0 name=files label=Files order=0
+    +dock-entry d:entry-1 name=web label=Web order=1
+    +tray-entry p:entry-1 name=tasks label=Tasks order=1 mode=show usual=show modes='show needed hide'
+    +tray-entry p:entry-0 name=org.x label=X order=0 mode=needed usual=needed modes='show needed hide'
+        icon='$img(x:1)'
+    +tray-entry p:entry-2 name=controls label=Controls order=2 mode=show usual=show modes='show hide'
+    +tray-entry p:entry-3 name=sound label=Sound order=3 mode=show usual=show modes='show needed hide'
+        of=controls";
+
+#[test]
+fn icons_in_the_menu_bar_and_the_dock() {
+    let mut t = Test::with_settings();
+    t.send("!change 0 set-panel-tray-order value=\"gone\\norg.x\"");
+    t.send(ENTRIES);
+    let out = t.send("!activate 0 to-dock");
+    // The numbers are those of the names, as they came: files, web, tasks, org.x, controls and sound.
+    let rows = ["tray-3-row", "tray-2-row", "tray-4-row", "tray-5-row"];
+    let rows = rows.map(|r| out.find(&format!("+form-row {r} ")).unwrap());
+    assert!(rows.is_sorted(), "{out}");
+    has(&out, "note=\"In “Controls”\"");
+    has(&out, "+button tray-3-last");
+    has_not(&out, "+button tray-5-last");
+    has(&out, "label=\"Move X down\"");
+
+    let out = t.send("!press 0 tray-3-last");
+    has(
+        &out,
+        ".set set-panel-tray-order value=\"gone\\ntasks\\norg.x\\ncontrols\" type=list",
+    );
+    has_not(&t.send("!press 1 tray-4-last"), ".set ");
+    let out = t.send("!change 1 tray-2-mode value=hide");
+    has(
+        &out,
+        ".set set-panel-tray-icons value=\"tasks=hide\" type=list",
+    );
+    let out = t.send("!change 2 tray-5-mode value=needed !change 3 tray-2-mode value=show");
+    has(&out, "value=\"sound=needed\" type=list");
+    let out = t.send("!press 2 kept-1-first");
+    has(&out, ".set set-dock-apps value=\"web\\nfiles\" type=list");
+    let out = t.send("!press 3 tray-usual");
+    has(&out, ".set set-panel-tray-order value=\"\" type=list");
+}
+
 #[test]
 fn desktop_dock_and_windows() {
     let mut t = Test::with_settings();
@@ -388,6 +431,7 @@ fn all_pages() {
     t.send(HARDWARE);
     t.send(APPS);
     t.send("+desktop-theme settings:theme-old theme=old name=Old");
+    t.send(ENTRIES);
     t.send("!activate 0 to-apps");
     t.send(".apps 0 apps='a:web a:other' .apps 1 apps=a:mail");
     t.send("+input-methods i:all available=\"abc=ABC\\njapanese=Japanese\"");

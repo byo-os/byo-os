@@ -211,6 +211,16 @@ pub fn list(is_shown: bool, look: &Look) -> Part {
 
 pub const LIST: &str = "tasks-list";
 
+/// Instead of them, if there are none
+pub fn none(look: &Look) -> Part {
+    let commands = format!(
+        "+view tasks-none class=\"p-3\" {{
+            +text tasks-none-t content=\"Nothing is going on\" class=\"text-sm {}\" }}",
+        look.faint
+    );
+    Part::new("tasks-none", commands)
+}
+
 /// Below all of them: the page of Task Manager that has more about them
 pub fn more() -> Part {
     let commands = String::from(

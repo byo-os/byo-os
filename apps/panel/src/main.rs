@@ -7,6 +7,7 @@ mod controls;
 mod draw;
 mod system;
 mod tasks;
+mod tray;
 mod weather;
 mod windows;
 
@@ -112,13 +113,14 @@ struct Panel<W: Write> {
     requests: u64,
     scrolled: f64,
     /// What is on the screen: each part with its ID.
-    drawn: Vec<(&'static str, Vec<Part>)>,
+    drawn: Vec<(String, Vec<Part>)>,
     time: String,
     system: system::System,
     controls: controls::Controls,
     calendar: calendar::Calendar,
     forecast: weather::Forecast,
     windows: windows::Windows,
+    tray: tray::Tray,
     /// The logo has its colors, instead of that of the text.
     is_colorful: bool,
 }
@@ -147,6 +149,7 @@ impl<W: Write> Panel<W> {
             calendar: calendar::Calendar::default(),
             forecast: weather::Forecast::default(),
             windows: windows::Windows::default(),
+            tray: tray::Tray::default(),
             is_colorful: false,
         }
     }
@@ -200,12 +203,9 @@ impl<W: Write> Panel<W> {
                 Prop::val("default", "auto"),
             ];
             em.upsert("setting", "first-day", &first)?;
-            let weather = [
-                Prop::val("domain", "panel"),
-                Prop::val("key", "weather"),
-                Prop::val("default", "true"),
-            ];
-            em.upsert("setting", weather::SETTING, &weather)?;
+            for (key, props) in tray::settings() {
+                em.upsert("setting", key, &props)?;
+            }
             em.raw(draw::FRAME.as_bytes())
         });
         for (i, logo) in draw::LOGOS.iter().enumerate() {
@@ -252,10 +252,20 @@ impl<W: Write> Panel<W> {
                     id,
                     props,
                 } => {
-                    let handled = !matches!(kind, EventKind::Scroll);
-                    let handled = handled.to_string();
                     let name = kind.as_str().to_owned();
-                    self.batch(|em| byo_write!(em, !ack {&name} {seq} handled={handled}));
+                    let is_left = prop(&props, "button").unwrap_or("0") == "0";
+                    let view = id.rsplit(':').next().unwrap_or_default();
+                    // What is pressed may be dragged, together with the slot that it is in.
+                    let is_slot = name == "pointerdown" && view.starts_with("slot-");
+                    let is_icon = name == "pointerdown" && view.starts_with("tray-");
+                    let goes_on = is_icon && is_left || is_slot && !is_left;
+                    let handled = !goes_on && !matches!(kind, EventKind::Scroll);
+                    let handled = handled.to_string();
+                    let captures = is_slot && is_left;
+                    self.batch(|em| {
+                        byo_write!(em, !ack {&name} {seq} handled={handled}
+                            if captures { capture="true" })
+                    });
                     self.event(&name, &id, &props, now);
                 }
                 Command::Upsert { .. }
@@ -300,6 +310,8 @@ impl<W: Write> Panel<W> {
                 }
             }
         }
+        let has = |tree: &ObjectTree, kind| !tree.objects_of_type(kind).is_empty();
+        let had = ["task", "notification"].map(|kind| has(&self.tree, kind));
         self.tree.apply(&objects, str::to_owned, |_, _| ());
         let is_calendars = |c: &Command| {
             matches!(c, Command::Upsert { kind, .. } | Command::Patch { kind, .. }
@@ -344,7 +356,10 @@ impl<W: Write> Panel<W> {
         self.numbers.retain(|id, _| tree.get(id).is_some());
         self.popups.retain(|id, _| tree.get(id).is_some());
         self.paces.retain(|id, _| tree.get(id).is_some());
-        self.are_tasks_open &= !tree.objects_of_type("task").is_empty();
+        // Nobody has to close the list once the last one is gone. An empty one was opened to have a look.
+        let is_over = |kind, had| had && !has(tree, kind);
+        self.are_tasks_open &= !is_over("task", had[0]);
+        self.is_list_open &= !is_over("notification", had[1]);
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         if let Some((id, _)) = &self.open
             && id != system::ID
@@ -352,8 +367,6 @@ impl<W: Write> Panel<W> {
         {
             self.open_title(None, None);
         }
-        let tree = &self.tree;
-        self.is_list_open &= !tree.objects_of_type("notification").is_empty();
     }
 
     /// The object that one of our views is for, such as `note-3`.
@@ -373,11 +386,9 @@ impl<W: Write> Panel<W> {
         let button = prop(props, "button").unwrap_or("0");
         if kind == "pointerdown" && matches!(view, "behind" | "bar") {
             self.close_menu(seat);
-            self.is_list_open = false;
-            self.are_tasks_open = false;
-            self.controls.is_open = false;
-            self.calendar.is_open = false;
-            self.forecast.close();
+            return self.close_cards();
+        }
+        if self.tray_event(kind, view, props, now) {
             return;
         }
         if self.windows_event(kind, view, props, now) {
@@ -428,11 +439,11 @@ impl<W: Write> Panel<W> {
                 let value = prop(props, "value").unwrap_or_default();
                 return self.calendar.set_first(value);
             }
-            ("change", weather::SETTING) => {
-                self.forecast.is_wanted = prop(props, "value") != Some("false");
-                return self.follow_weather();
+            ("close", "menu") => {
+                // Something was chosen, so the other icons aren't of use any more.
+                self.tray.is_open &= prop(props, "reason") != Some("done");
+                return self.close_menu(seat);
             }
-            ("close", "menu") => return self.close_menu(seat),
             ("activate", "ask" | "force") => {
                 let seat = seat.map(|s| Prop::val("seat", s.to_owned()));
                 let body = format!("{view}-body");
@@ -456,21 +467,17 @@ impl<W: Write> Panel<W> {
         if kind == "click" && button == "0" {
             match view {
                 "bell" => {
-                    self.is_list_open = !self.is_list_open;
-                    self.controls.is_open = false;
-                    self.calendar.is_open = false;
-                    self.forecast.close();
-                    self.are_tasks_open = false;
+                    let was_open = self.is_list_open;
+                    self.close_cards();
+                    self.is_list_open = !was_open;
                     // They have been seen now.
                     self.popups.clear();
                     return;
                 }
                 "tasks" => {
-                    self.are_tasks_open = !self.are_tasks_open;
-                    self.controls.is_open = false;
-                    self.calendar.is_open = false;
-                    self.forecast.close();
-                    self.is_list_open = false;
+                    let was_open = self.are_tasks_open;
+                    self.close_cards();
+                    self.are_tasks_open = !was_open;
                     self.popups.retain(|id, _| !self.paces.contains_key(id));
                     return;
                 }
@@ -535,6 +542,9 @@ impl<W: Write> Panel<W> {
                 let is_menu = self.tree.get(&id).is_some_and(|o| is(o, "menu-only"));
                 let was_open = self.menu.as_ref().is_some_and(|(m, _)| *m == id);
                 self.close_menu(seat);
+                if !self.is_in_rest(view) {
+                    self.close_cards();
+                }
                 if is_menu && !was_open {
                     self.open_menu(id, seat);
                 } else if !is_menu {
@@ -575,13 +585,9 @@ impl<W: Write> Panel<W> {
     fn calendar_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
         let is_press = matches!(kind, "click" | "press");
         if view == "time" && is_press {
-            self.is_list_open = false;
-            self.are_tasks_open = false;
-            self.controls.is_open = false;
-            self.forecast.close();
-            if self.calendar.is_open {
-                self.calendar.is_open = false;
-            } else {
+            let was_open = self.calendar.is_open;
+            self.close_cards();
+            if !was_open {
                 self.calendar.open();
                 self.ask_events();
             }
@@ -602,16 +608,16 @@ impl<W: Write> Panel<W> {
     }
 
     /// Say whether the weather can be seen, as nobody asks for it otherwise, and get the newest one.
-    fn follow_weather(&mut self) {
-        let has_place = self.forecast.has_place(&self.tree);
-        if self.forecast.is_viewed != has_place {
-            self.forecast.is_viewed = has_place;
-            self.batch(|em| match has_place {
+    pub fn follow_weather(&mut self) {
+        let is_needed = self.forecast.is_needed(&self.tree);
+        if self.forecast.is_viewed != is_needed {
+            self.forecast.is_viewed = is_needed;
+            self.batch(|em| match is_needed {
                 true => em.upsert("weather-viewer", "weather-viewer", &[]),
                 false => em.destroy("weather-viewer", "weather-viewer"),
             });
         }
-        if !has_place {
+        if !is_needed {
             self.forecast.close();
         } else if self.forecast.is_open {
             self.ask_forecast();
@@ -627,11 +633,7 @@ impl<W: Write> Panel<W> {
     fn weather_event(&mut self, kind: &str, view: &str, seat: Option<&str>) -> bool {
         if view == "weather" && kind == "click" {
             let was_open = self.forecast.is_open;
-            self.is_list_open = false;
-            self.are_tasks_open = false;
-            self.controls.is_open = false;
-            self.calendar.is_open = false;
-            self.forecast.close();
+            self.close_cards();
             if !was_open {
                 self.forecast.is_open = true;
                 self.ask_forecast();
@@ -667,11 +669,9 @@ impl<W: Write> Panel<W> {
         } else if view == "controls" {
             match kind {
                 "click" => {
-                    self.controls.is_open = !self.controls.is_open;
-                    self.calendar.is_open = false;
-                    self.forecast.close();
-                    self.is_list_open = false;
-                    self.are_tasks_open = false;
+                    let was_open = self.controls.is_open;
+                    self.close_cards();
+                    self.controls.is_open = !was_open;
                     Vec::new()
                 }
                 // As a wheel over the volume does it elsewhere
@@ -809,6 +809,7 @@ impl<W: Write> Panel<W> {
     /// Those whose time is over are only in the list any more, if they are worth it.
     fn expire(&mut self, now: Instant) {
         self.controls.expire(now);
+        self.tray.settle(now);
         self.move_bar(now);
         let is_over = |p: &Popup| p.until.is_some_and(|until| until <= now);
         let over = self.popups.iter().filter(|(_, p)| is_over(p));
@@ -827,7 +828,11 @@ impl<W: Write> Panel<W> {
 
     fn next_expiry(&self) -> Option<Instant> {
         let popups = self.popups.values().filter_map(|p| p.until);
-        let others = [self.controls.next_expiry(), self.next_move()];
+        let others = [
+            self.controls.next_expiry(),
+            self.next_move(),
+            self.tray.next_move(),
+        ];
         popups.chain(others.into_iter().flatten()).min()
     }
 
@@ -836,17 +841,14 @@ impl<W: Write> Panel<W> {
         self.show_menu();
         self.draw_programs(false);
         self.place_bar();
-        let new = draw::all(self, &LOOK);
-        let mut commands = String::new();
-        for (place, parts) in &new {
-            let old = self.drawn.iter().find(|(p, _)| p == place);
-            let old = old.map(|(_, parts)| parts.as_slice()).unwrap_or_default();
-            draw::difference(place, old, parts, &mut commands);
-        }
+        let entries = self.arrange_tray();
+        let new = draw::all(self, &entries, &LOOK);
+        let commands = draw::difference(&self.drawn, &new);
         self.drawn = new;
         if !commands.is_empty() {
             self.batch(|em| em.raw(commands.as_bytes()));
         }
+        self.end_tray_drag();
     }
 }
 

@@ -5,22 +5,25 @@
 
 use std::fmt::Write;
 
-use crate::{Object, Panel, calendar, controls, is, system, tasks, text, weather, windows};
+use crate::{Object, Panel, calendar, controls, is, system, tasks, text, tray, weather};
 
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
 
 /// The places. Those for the bar are in it, notifications and what closes their list are not.
 pub const FRAME: &str = "
-+view bar order=550000 events=\"pointerdown, pointerenter, pointerleave\"
++view bar order=550000 events=\"pointerdown, pointerenter, pointerleave, resize\"
   class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
-  +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
+  +view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\" {
+    +view menus events=resize class=\"flex flex-row items-center flex-none\"
+  }
   +view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
 }
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
   class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
++view rest order=549600 class=hidden
 +view hints order=560000 class=\"absolute left-0 bottom-[112px] w-full flex flex-row
   justify-center pointer-events-none\"
 ";
@@ -75,76 +78,73 @@ pub fn quote(value: &str) -> String {
     String::from_utf8(quoted).expect("it is made from a string")
 }
 
-/// How to get from the old parts of a place to the new ones.
-pub fn difference(place: &str, old: &[Part], new: &[Part], out: &mut String) {
-    if old == new {
-        return;
-    }
-    let mut changes = String::new();
-    for part in new {
-        // All are mentioned, for the order.
-        if old.contains(part) {
-            let _ = writeln!(changes, "@view {}", part.id);
-        } else {
-            let _ = writeln!(changes, "{}", part.commands);
-        }
-    }
-    let stays = |p: &Part| p.keeps && new.iter().any(|n| n.id == p.id);
-    for part in old.iter().filter(|p| !new.contains(p) && !stays(p)) {
+/// Places with their parts. Some of them are in parts of those before them.
+pub type Places = Vec<(String, Vec<Part>)>;
+
+/// How to get from the old parts of all places to the new ones. A part can go to another place.
+pub fn difference(old: &Places, new: &Places) -> String {
+    let mut out = String::new();
+    let stays = |p: &Part| {
+        let now = new.iter().flat_map(|(_, parts)| parts);
+        let mut now = now.filter(|n| n.id == p.id);
+        now.any(|n| n.commands == p.commands || n.keeps && p.keeps)
+    };
+    // Those that are in others go before them.
+    let all = old.iter().rev().flat_map(|(_, parts)| parts);
+    for part in all.filter(|p| !stays(p)) {
         let _ = writeln!(out, "-view {}", part.id);
     }
-    if !changes.is_empty() {
+    for (place, parts) in new {
+        let old = old.iter().find(|(p, _)| p == place);
+        let old = old.map(|(_, parts)| parts.as_slice()).unwrap_or_default();
+        if old == parts || parts.is_empty() {
+            continue;
+        }
+        let mut changes = String::new();
+        for part in parts {
+            // All are mentioned, for the order.
+            if old.contains(part) {
+                let _ = writeln!(changes, "@view {}", part.id);
+            } else {
+                let _ = writeln!(changes, "{}", part.commands);
+            }
+        }
         let _ = writeln!(out, "@view {place} {{ {changes} }}");
     }
+    out
 }
 
-pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static str, Vec<Part>)> {
-    let number = |o: &Object| panel.numbers.get(&o.id).copied().unwrap_or_default();
+/// A card that says that there is nothing in it
+fn empty_card(id: &str, words: &str, look: &Look) -> Part {
+    let commands = format!(
+        "+view {id} class=\"p-3 pointer-events-auto {}\" {{
+            +text {id}-t content={} class=\"text-sm {}\" }}",
+        look.card,
+        quote(words),
+        look.faint
+    );
+    Part::new(id, commands)
+}
 
-    // What plays is more interesting than what doesn't.
-    let players = panel.all("media-player");
-    let playing = |o: &&&Object| text(o, "status") == "playing";
-    let paused = |o: &&&Object| text(o, "status") == "paused";
-    let last = players.iter().rfind(playing);
-    let last = last.or_else(|| players.iter().rfind(paused));
+pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &Look) -> Places {
+    let number = |o: &Object| panel.numbers.get(&o.id).copied().unwrap_or_default();
     let titles = byo_kit::bar::titles(&panel.tree).into_iter().map(|t| {
         let is_open = panel.open.as_ref().is_some_and(|(id, _)| *id == t.id);
         title(&t, number(t.object), is_open, look)
     });
     let is_open = panel.open.as_ref().is_some_and(|(id, _)| id == system::ID);
-    let left = std::iter::once(logo(panel, is_open, look))
+    let menus = std::iter::once(logo(panel, is_open, look))
         .chain(titles)
         .collect();
 
-    let mut right: Vec<_> = last
-        .map(|o| player(o, number(o), look))
-        .into_iter()
-        .collect();
-    for item in panel.all("tray-item") {
-        if text(item, "status") != "passive" {
-            let is_open = panel.menu.as_ref().is_some_and(|(m, _)| *m == item.id);
-            right.push(tray_item(item, number(item), is_open, look));
-        }
-    }
     let tasks = panel.all("task");
-    if !tasks.is_empty() {
-        right.push(tasks::button(&tasks, panel.are_tasks_open, look));
-    }
     let notifications = panel.all("notification");
-    if !notifications.is_empty() {
-        right.push(bell(notifications.len(), look));
-    }
-    right.extend(windows::buttons(panel, look));
-    right.extend(controls::button(&panel.controls, &panel.tree, look));
-    if panel.look().is_some() {
-        right.push(scheme(panel.is_dark(), look));
-    }
-    right.extend(weather::button(&panel.forecast, &panel.tree, look));
-    right.push(Part {
-        keeps: false,
+    let clock = Part {
+        // Its size is only known again if it stays.
+        keeps: true,
         id: "time".into(),
         commands: format!(
-            "+view time events=click class=\"flex items-center flex-none h-6 px-2 \
+            "+view time events=\"click, pointerdown, resize\" class=\"flex items-center flex-none h-6 px-2 \
                     skin-menu-bar-item {}\" {{
                 +text clock content={} class=\"text-sm {}\" }}",
             if panel.calendar.is_open {
@@ -155,7 +155,7 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
             quote(&panel.time),
             look.text
         ),
-    });
+    };
 
     let is_task_shown = |o: &&&Object| panel.are_tasks_open || panel.popups.contains_key(&o.id);
     let shown_tasks = tasks.iter().rev().filter(is_task_shown).take(MOST);
@@ -167,7 +167,8 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         tasks::row(o, app, number(o), pace, i == 0, look)
     });
     let more = panel.are_tasks_open.then(tasks::more);
-    let rows: Vec<_> = rows.chain(more).collect();
+    let none = (panel.are_tasks_open && tasks.is_empty()).then(|| tasks::none(look));
+    let rows: Vec<_> = rows.chain(none).chain(more).collect();
     let list = tasks::list(!rows.is_empty(), look);
 
     let is_shown = |o: &Object| panel.is_list_open || panel.popups.contains_key(&o.id);
@@ -177,9 +178,14 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         let actions: Vec<_> = actions.map(|a| (number(a), text(a, "label"))).collect();
         notification(o, number(o), &actions, look)
     });
+    let is_empty = panel.is_list_open && notifications.is_empty();
+    let empty = is_empty.then(|| empty_card("notes-none", "No notifications", look));
+    let is_silent = panel.tray.is_media_open;
+    let silence = is_silent.then(|| empty_card("media-none", "Nothing is playing", look));
 
     let is_open = panel.is_list_open || panel.are_tasks_open || panel.controls.is_open;
     let is_open = is_open || panel.calendar.is_open || panel.forecast.is_open;
+    let is_open = is_open || panel.tray.is_open || panel.tray.is_media_open;
     let behind = Part {
         keeps: false,
         id: "behind".into(),
@@ -208,23 +214,25 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, look: &Look) -> Vec<(&'static st
         .is_open
         .then(|| weather::card(forecast, &panel.tree, look));
     let hint = controls::hint(&panel.controls, &panel.tree, look);
-    vec![
+    let notes = card
+        .into_iter()
+        .chain(month)
+        .chain(forecast)
+        .chain(silence)
+        .chain([list])
+        .chain(empty)
+        .chain(notes);
+    let places = [
         ("back-place", vec![back]),
         ("under", is_open.then_some(behind).into_iter().collect()),
-        ("left", left),
-        ("right", right),
-        (
-            "notes",
-            card.into_iter()
-                .chain(month)
-                .chain(forecast)
-                .chain([list])
-                .chain(notes)
-                .collect(),
-        ),
+        ("menus", menus),
+        ("notes", notes.collect()),
         (tasks::LIST, rows),
         ("hints", hint.into_iter().collect()),
-    ]
+    ];
+    let places = places.map(|(place, parts)| (place.to_owned(), parts));
+    let tray = tray::places(&panel.tray, entries, look, clock);
+    places.into_iter().chain(tray).collect()
 }
 
 /// In its colors, and in the color of text in the dark and in the light. They have the numbers
@@ -275,7 +283,7 @@ fn symbol(id: &str, content: &str, look: &Look) -> String {
     )
 }
 
-fn scheme(is_dark: bool, look: &Look) -> Part {
+pub fn scheme(is_dark: bool, look: &Look) -> Part {
     let content = if is_dark { "☾" } else { "☀" };
     Part {
         keeps: false,
@@ -284,7 +292,7 @@ fn scheme(is_dark: bool, look: &Look) -> Part {
     }
 }
 
-fn bell(count: usize, look: &Look) -> Part {
+pub fn bell(count: usize, look: &Look) -> Part {
     Part {
         keeps: false,
         id: "bell".into(),
@@ -296,7 +304,7 @@ fn bell(count: usize, look: &Look) -> Part {
     }
 }
 
-fn player(object: &Object, number: u32, look: &Look) -> Part {
+pub fn player(object: &Object, number: u32, look: &Look) -> Part {
     let can = |what| text(object, "can").split_whitespace().any(|c| c == what);
     let mut inside = String::new();
     if is(object, "image") {
@@ -342,8 +350,10 @@ fn player(object: &Object, number: u32, look: &Look) -> Part {
     Part::new(id, commands)
 }
 
-fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
+/// `is_faint` is for one that has nothing to say now.
+pub fn tray_item(object: &Object, number: u32, is_open: bool, is_faint: bool, look: &Look) -> Part {
     let id = format!("tray-{number}");
+    let faint = if is_faint { "opacity-50" } else { "" };
     let icon = match text(object, "icon") {
         "" => {
             // The first letter of what it is called
@@ -351,12 +361,12 @@ fn tray_item(object: &Object, number: u32, is_open: bool, look: &Look) -> Part {
             let first = names.iter().find_map(|n| n.chars().next()).unwrap_or('?');
             let first = quote(&first.to_uppercase().to_string());
             format!(
-                "+text letter-{number} content={first} class=\"text-sm {}\"",
+                "+text letter-{number} content={first} class=\"text-sm {faint} {}\"",
                 look.text
             )
         }
         icon => format!(
-            "+view icon-{number} background-image={} class=\"w-5 h-5\"",
+            "+view icon-{number} background-image={} class=\"w-5 h-5 {faint}\"",
             quote(icon)
         ),
     };

@@ -117,7 +117,7 @@ In the domain `weather`:
 | `search` | `https://nominatim.openstreetmap.org` | the Nominatim server that finds places |
 | `forecast-allowed`, `search-allowed` | `ask` | the name of the server that may be asked |
 
-`weather` in the domain `panel` is whether the menu bar shows it. It only does once there is a place.
+The menu bar shows it once there is a place, unless `tray-icons` in the domain `panel` has `weather=hide`. Then nobody is asked for it.
 
 ## Files
 
