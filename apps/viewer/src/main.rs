@@ -341,7 +341,7 @@ impl Window {
     /// The page in the middle
     fn page(&self) -> usize {
         let (pages, _) = self.document.place(self.scale());
-        let middle = self.scroll.1 + self.space.1 / 2.0;
+        let middle = self.scroll.1 + (self.document.top + self.space.1) / 2.0;
         let above = pages.iter().take_while(|p| p.y <= middle).count();
         above.saturating_sub(1)
     }
@@ -441,42 +441,42 @@ impl Viewer {
         ];
         self.page(|page| {
             page.put_with("app-window", &format!("w{n}"), &window, |page| {
-                let class = "w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
+                let class =
+                    "relative w-full h-full flex-col bg-surface rounded-concentric overflow-clip";
                 let props = [val("class", class), val("events", "keydown")];
                 page.put_with("view", &format!("body{n}"), &props, |page| {
-                    let bar = [
-                        val("name", APP),
-                        val("window", format!("w{n}")),
-                        val(
-                            "class",
-                            "w-full h-safe-top-or-12 px-safe-top-or-3 border-b border-line-faint",
-                        ),
-                    ];
-                    page.put("toolbar", &format!("bar{n}"), &bar);
-                    page.view(&format!("tools{n}"), "hidden", |_| ());
-                    page.view(
-                        &format!("rest{n}"),
-                        "w-full flex-1 min-h-0 flex-row",
-                        |page| {
-                            page.view(&format!("side{n}"), "hidden", |_| ());
-                            // Fingers are somewhere in this, which stays where it is.
-                            let hold = [
-                                val("class", "flex-1 min-w-0 h-full"),
-                                val("events", "pinch"),
+                    page.view(&format!("rest{n}"), "w-full h-full flex-row", |page| {
+                        page.view(&format!("side{n}"), "hidden", |_| ());
+                        // Fingers are somewhere in this, which stays where it is.
+                        let hold = [
+                            val("class", "flex-1 min-w-0 h-full"),
+                            val("events", "pinch"),
+                        ];
+                        page.put_with("view", &format!("hold{n}"), &hold, |page| {
+                            let stage = [
+                                val("class", "w-full h-full bg-control/30"),
+                                val("direction", "both"),
+                                val("events", "scroll,resize"),
                             ];
-                            page.put_with("view", &format!("hold{n}"), &hold, |page| {
-                                let stage = [
-                                    val("class", "w-full h-full bg-control/30"),
-                                    val("direction", "both"),
-                                    val("events", "scroll,resize"),
-                                ];
-                                let id = format!("stage{n}");
-                                page.put_with("scroll-view", &id, &stage, |page| {
-                                    page.view(&format!("all{n}"), "w-full h-full", |_| ());
-                                });
+                            page.put_with("scroll-view", &format!("stage{n}"), &stage, |page| {
+                                page.view(&format!("all{n}"), "w-full h-full", |_| ());
                             });
-                        },
-                    );
+                        });
+                    });
+                    // Bubbles only mirror what comes before them.
+                    let top = [
+                        val("class", "absolute left-0 top-0 w-full flex-col"),
+                        val("events", "resize"),
+                    ];
+                    page.put_with("view", &format!("top{n}"), &top, |page| {
+                        let bar = [
+                            val("name", APP),
+                            val("window", format!("w{n}")),
+                            val("class", "w-full h-safe-top-or-12 px-safe-top-or-3 shrink-0"),
+                        ];
+                        page.put("toolbar", &format!("bar{n}"), &bar);
+                        page.view(&format!("tools{n}"), "hidden", |_| ());
+                    });
                 });
             });
             draw_menus(n, page);
@@ -526,7 +526,10 @@ impl Viewer {
         window.can_mark = false;
         window.is_marking = false;
         window.round += 1;
-        window.document = Document::default();
+        window.document = Document {
+            top: window.document.top,
+            ..Default::default()
+        };
         window.zoom = match self.settings.get("zoom") {
             "actual" => Zoom::Times(1.0),
             _ => Zoom::Fit,
@@ -565,6 +568,7 @@ impl Viewer {
             is_paper: kind == PDF,
             is_drawing: kind.starts_with("image/svg"),
             turn: window.document.turn,
+            top: window.document.top,
         };
         window.can_mark = !window.document.pages.is_empty()
             && (window.document.is_paper || kind.starts_with("image/"));
@@ -596,15 +600,17 @@ impl Viewer {
             return;
         };
         let (_, old) = window.document.place(window.scale());
-        let is_turned = window.document.turn;
+        let (is_turned, old_top) = (window.document.turn, window.document.top);
         change(window);
         let (_, new) = window.document.place(window.scale());
         let (space, scroll) = (window.space, window.scroll);
+        // What is below the bars doesn't get larger.
+        let (free, new_top) = (window.document.free(space), window.document.top);
         // Turned pages are elsewhere.
         window.scroll = match is_turned == window.document.turn {
             true => (
                 layout::keep_middle(scroll.0, space.0, old.0, new.0),
-                layout::keep_middle(scroll.1, space.1, old.1, new.1),
+                layout::keep_middle(scroll.1, free, old.1 - old_top, new.1 - new_top),
             ),
             false => (0.0, 0.0),
         };
@@ -837,7 +843,10 @@ impl Viewer {
         }
         let (pages, _) = window.document.place(window.scale());
         if let Some(page) = pages.get(to) {
-            self.scroll_to(n, (window.scroll.0, page.y - layout::GAP));
+            self.scroll_to(
+                n,
+                (window.scroll.0, page.y - layout::GAP - window.document.top),
+            );
         }
     }
 
@@ -1697,6 +1706,12 @@ impl Viewer {
                     self.change(n, |w| w.space = space);
                 }
             }
+            ("top", "resize") => {
+                let top = number(props, "height").unwrap_or(0.0);
+                if self.windows.get(&n).is_some_and(|w| w.document.top != top) {
+                    self.change(n, |w| w.document.top = top);
+                }
+            }
             ("list", "range") => {
                 let at = |name| number(props, name).unwrap_or(0.0) as usize;
                 if let Some(window) = self.windows.get_mut(&n) {
@@ -1790,7 +1805,7 @@ impl Viewer {
         {
             return false;
         }
-        let space = window.space.1;
+        let space = window.document.free(window.space);
         let is_wider = window.document.place(window.scale()).1.0 > window.space.0 + 0.5;
         let is_paper = window.document.is_paper;
         // Without a mark that they move, arrows shouldn't end what someone is drawing.
@@ -1881,6 +1896,10 @@ fn draw_menus(n: u64, page: &mut Page) {
     });
 }
 
+/// Text is in one like those of the buttons, as anything can be below it.
+const BUBBLE: &str = "flex-row items-center h-8 px-3.5 shrink-0 rounded-full overflow-clip bg-control/50 bubble \
+                      mirror-160 film-60";
+
 fn draw_bar(n: u64, window: &Window, page: &mut Page) {
     let button = |page: &mut Page, name: &str, icon: &str, label: &str, rest: &[Prop]| {
         let mut props = vec![val("icon", icon), val("label", label)];
@@ -1921,13 +1940,10 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             val("name", "title"),
             val("label", "Title"),
             val("min-width", "100"),
-            val("class", "flex-col items-start px-1"),
             flag("flexible"),
             flag("always"),
         ];
         page.put_with("toolbar-item", &format!("names{n}"), &title, |page| {
-            let class = "text-sm font-semibold text-fg truncate";
-            page.text(&format!("name{n}"), &name_of(window.path()), class);
             let kind = if window.has_pages() { "Page " } else { "" };
             let mut note = match count {
                 0 | 1 => String::new(),
@@ -1943,7 +1959,16 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                 let line = if note.is_empty() { "" } else { "  ·  " };
                 note += &format!("{line}Edited");
             }
-            page.text(&format!("note{n}"), &note, "text-xs text-fg-muted truncate");
+            let class = format!("max-w-full min-w-0 gap-2 {BUBBLE}");
+            page.view(&format!("title{n}"), &class, |page| {
+                let class = "min-w-0 text-sm font-semibold text-fg truncate";
+                page.text(&format!("name{n}"), &name_of(window.path()), class);
+                let class = match note.is_empty() {
+                    true => "hidden",
+                    false => "min-w-0 text-xs text-fg-muted truncate",
+                };
+                page.text(&format!("note{n}"), &note, class);
+            });
         });
         let percent = window.percent();
         let zoom = [
@@ -1953,8 +1978,14 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             val("priority", "-1"),
         ];
         page.put_with("toolbar-item", &format!("percent{n}"), &zoom, |page| {
-            let look = "text-xs text-fg-muted w-12 text-right shrink-0";
-            page.text(&format!("zoom{n}"), &percent, look);
+            let class = match percent.is_empty() {
+                true => "hidden".to_owned(),
+                false => format!("w-18 justify-center {BUBBLE}"),
+            };
+            page.view(&format!("zoom-bubble{n}"), &class, |page| {
+                let class = "text-xs text-fg whitespace-nowrap";
+                page.text(&format!("zoom{n}"), &percent, class);
+            });
         });
         page.put_with(
             "button-group",
@@ -2043,9 +2074,11 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
 
 fn draw_sidebar(n: u64, window: &mut Window, page: &mut Page) {
     let has_sidebar = window.has_sidebar();
+    // The bars are on top of it, too.
+    let top = window.document.top;
     let class = match has_sidebar {
-        true => "w-40 h-full shrink-0 flex-col border-r border-line-faint",
-        false => "hidden",
+        true => format!("w-40 h-full pt-[{top}px] shrink-0 flex-col border-r border-line-faint"),
+        false => "hidden".to_owned(),
     };
     page.patch("view", &format!("side{n}"), &[val("class", class)]);
     let (has_pages, count) = (window.has_pages(), window.count());
@@ -2163,8 +2196,10 @@ fn draw_stage(n: u64, window: &mut Window, page: &mut Page) {
         // Nobody knows yet how large it is, or it isn't something with a size.
         let props = [val("class", "w-full h-full")];
         page.patch("view", &all, &props);
+        let top = window.document.top + 16.0;
+        let class = format!("w-full h-full px-4 pb-4 pt-[{top}px]");
         let whole = Part::new("view", format!("page{n}-{round}-0"), |id, page| {
-            page.view(id, "w-full h-full p-4", |page| picture(page, 0, &[]));
+            page.view(id, &class, |page| picture(page, 0, &[]));
         });
         window.pages.update(&all, vec![whole], page);
         return;

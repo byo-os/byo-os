@@ -46,6 +46,7 @@ front of its window, and comes up where they have put it the last time, or else 
 | `alpha` | A flag: one can choose how much one sees through it |
 | `group` | See [below](#in-step) |
 | `label`, `disabled`, `class` | of a `color-well`. `label` is the title of the panel, too |
+| `variant`, `size` | of a `color-well`. With `variant=bubble`, it is round, with the color in a bubble, to be next to the [buttons of a toolbar](../controls/BUTTONS.md#in-toolbars). `sm`, `md`, `lg` and `xl` are as high as those of a button |
 | `popover` | A flag for a `color-well`: the same comes up below it instead, and goes away with the next click elsewhere. “Show colors…” there opens the panel. It is for places where one color is chosen and that is it |
 | `title`, `parent` | of a `color-dialog`. Without a `parent`, it is the window of the app that was used last |
 | `modal` | A flag for a `color-dialog`: it is a sheet of the `parent` with the buttons “Choose” and “Cancel”, and the window waits for it. Only `!select ask value="#fde68a"` counts then, and `!close` means that nobody wants another color. It has to be there from the beginning |

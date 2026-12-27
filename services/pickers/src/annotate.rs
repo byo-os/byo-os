@@ -494,7 +494,13 @@ impl Annotate {
                         }
                     });
                 }
-                let mut props = vec![val("value", &*color), flag("alpha"), val("label", "Color")];
+                let bubble = val("variant", "bubble");
+                let mut props = vec![
+                    val("value", &*color),
+                    flag("alpha"),
+                    val("label", "Color"),
+                    bubble.clone(),
+                ];
                 flag_if(&mut props, "disabled", is_disabled);
                 let item = [val("label", "Color"), val("priority", "5")];
                 page.put_with("toolbar-item", &format!("{id}-color"), &item, |page| {
@@ -504,6 +510,7 @@ impl Annotate {
                     val("options", WIDTHS),
                     val("value", self.width.to_string()),
                     val("label", "Width"),
+                    bubble,
                 ];
                 flag_if(&mut props, "disabled", is_disabled);
                 let item = [val("label", "Width"), val("priority", "5")];

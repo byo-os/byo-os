@@ -126,6 +126,17 @@ fn a_well_that_opens() {
 }
 
 #[test]
+fn a_well_that_is_a_bubble() {
+    let mut t = start();
+    let out = t.send("?expand 0 app:c kind=color-well value=\"#ff0000\" variant=bubble");
+    has(&out, "w-8 h-8 p-1.5 rounded-full bg-control/50 bubble");
+    let out = t.send("!click 0 p1-well");
+    has(&out, "ring-2 ring-accent");
+    let out = t.send("?expand 1 app:c kind=color-well variant=bubble size=sm disabled");
+    has(&out, "w-7 h-7 p-[5px] rounded-full border border-line/60");
+}
+
+#[test]
 fn one_panel_for_all_wells_of_an_app() {
     let mut t = start();
     t.send("!resize 0 screen width=1000 height=800");

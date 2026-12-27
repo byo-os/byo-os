@@ -107,7 +107,7 @@ fn button(page: &mut Page, id: &str, icon: &str, label: &str, flags: &[(&str, bo
 pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
     let is_disabled = !can.draw;
     Part::new("toolbar", format!("pens{n}"), |id, page| {
-        let class = "w-full h-12 px-2 shrink-0 border-b border-line-faint";
+        let class = "w-full h-12 px-2 shrink-0";
         page.put_with("toolbar", id, &[val("class", class)], |page| {
             let space = [flag("flexible")];
             page.put("toolbar-space", &format!("before{n}"), &space);
@@ -125,6 +125,7 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
             page.put_with("toolbar-item", &format!("item{n}-color"), &item, |page| {
                 let mut props = vec![
                     val("value", pen.color()),
+                    val("variant", "bubble"),
                     flag("alpha"),
                     val("label", "Color"),
                 ];
@@ -135,6 +136,7 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
             page.put_with("toolbar-item", &format!("item{n}-width"), &item, |page| {
                 let mut props = vec![
                     val("options", WIDTHS),
+                    val("variant", "bubble"),
                     val("value", &*pen.width),
                     val("label", "Width"),
                 ];

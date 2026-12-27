@@ -87,6 +87,24 @@ fn pictures() {
 }
 
 #[test]
+fn below_the_bars() {
+    let mut t = Test::new();
+    t.0.open(vec!["/none/a.png".into()]);
+    let out = t.send("");
+    let at = |part: &str| out.find(part).unwrap();
+    assert!(at("+scroll-view stage1") < at("+toolbar bar1"), "{out}");
+    t.send("!resize 0 stage1 width=500 height=448 !resize 0 top1 width=500 height=48");
+    let out = t.send("!load 0 pic1-1-0 type=image/png pages=1 sizes=1000x800");
+    assert!(out.contains("left=0 top=48 width=500 height=400"), "{out}");
+    // Another bar covers more, so the picture gets smaller.
+    t.send("!press 0 do1-markup");
+    let out = t.send("!resize 1 top1 width=500 height=96");
+    assert!(out.contains("top=96 width=440 height=352"), "{out}");
+    let out = t.send("!press 1 do1-actual");
+    assert!(out.contains("width=1000 height=896"), "{out}");
+}
+
+#[test]
 fn documents() {
     let mut t = Test::new();
     t.0.open(vec!["/a.pdf".into()]);
@@ -193,6 +211,12 @@ fn marking(path: &Path) -> Test {
         out.contains("+toolbar pens1") && out.contains("+button tool1-pen"),
         "{out}"
     );
+    // All of the bar are bubbles.
+    let is_bubble = |line: &str| line.contains("variant=bubble");
+    for part in ["+color-well color1", "+select width1"] {
+        let mut lines = out.lines().filter(|l| l.contains(part));
+        assert!(lines.next().is_some_and(is_bubble), "{out}");
+    }
     t
 }
 

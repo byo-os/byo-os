@@ -29,6 +29,8 @@ pub struct Document {
     pub is_drawing: bool,
     /// To the right, in degrees
     pub turn: u32,
+    /// How much is below the bars at the top. Nothing is there at first, but it can be scrolled there.
+    pub top: f64,
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -48,6 +50,11 @@ impl Document {
         }
     }
 
+    /// How high the space is that nothing covers
+    pub fn free(&self, space: (f64, f64)) -> f64 {
+        (space.1 - self.top).max(1.0)
+    }
+
     fn gap(&self) -> f64 {
         if self.is_paper { GAP } else { 0.0 }
     }
@@ -60,15 +67,17 @@ impl Document {
             Zoom::Fit if self.is_paper => ((space.0 - 2.0 * GAP) / width).clamp(0.1, 1.25),
             Zoom::Fit => {
                 let most = if self.is_drawing { 12.0 } else { 1.0 };
-                (space.0 / width).min(space.1 / height).clamp(0.01, most)
+                (space.0 / width)
+                    .min(self.free(space) / height)
+                    .clamp(0.01, most)
             }
         }
     }
 
-    /// Where all pages are, from the top, and how large that is together
+    /// Where all pages are, from the top, and how large that is together, with what is below the bars
     pub fn place(&self, scale: f64) -> (Vec<Page>, (f64, f64)) {
         let gap = self.gap();
-        let (mut y, mut most) = (gap, 0.0f64);
+        let (mut y, mut most) = (self.top + gap, 0.0f64);
         let mut pages = Vec::with_capacity(self.pages.len());
         for index in 0..self.pages.len() {
             let (width, height) = self.size(index);
@@ -241,6 +250,35 @@ mod tests {
         let (pages, size) = paper.place(scale);
         assert_eq!((pages[0].y, pages[1].y), (16.0, 132.0));
         assert_eq!(size, (182.0, 198.0));
+    }
+
+    #[test]
+    fn below_the_bars() {
+        let mut picture = Document {
+            pages: vec![(400.0, 200.0)],
+            top: 48.0,
+            ..Default::default()
+        };
+        let space = (400.0, 148.0);
+        assert_eq!(picture.scale(Zoom::Fit, space), 0.5);
+        let corner = |picture: &Document, scale: f64, space: (f64, f64)| {
+            let (pages, size) = picture.place(scale);
+            (picture.corner(&pages[0], size, space), size)
+        };
+        // In the middle of what is free
+        let (at, size) = corner(&picture, 0.5, space);
+        assert_eq!((at, size), ((100.0, 48.0), (200.0, 148.0)));
+        assert_eq!(corner(&picture, 0.5, (400.0, 248.0)).0, (100.0, 98.0));
+        // A larger one can be scrolled until all of it was seen.
+        assert_eq!(picture.place(1.0).1, (400.0, 248.0));
+        let spot = Spot {
+            page: 0,
+            x: 0.0,
+            y: 1.0,
+        };
+        assert_eq!(picture.bring(spot, 1.0, space, (0.0, 148.0)), (0.0, 100.0));
+        picture.is_paper = true;
+        assert_eq!(picture.place(1.0).0[0].y, 64.0);
     }
 
     #[test]

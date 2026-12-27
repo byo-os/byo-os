@@ -389,6 +389,38 @@ pub fn place([x, y, w, h]: [f64; 4], size: (f64, f64), screen: (f64, f64)) -> (f
     )
 }
 
+/// How a well looks next to fields and ordinary buttons
+fn field(size: &str, is_disabled: bool, is_active: bool) -> String {
+    let look = match (is_disabled, is_active) {
+        (true, _) => "border-control-line bg-control opacity-50",
+        (_, true) => "border-accent bg-control-pressed ring-2 ring-accent",
+        _ => "border-control-line bg-control",
+    };
+    let shape = match size {
+        "sm" => "w-9 h-control-sm",
+        "lg" => "w-13 h-control-lg",
+        "xl" => "w-16 h-control-xl",
+        _ => "w-11 h-control",
+    };
+    format!("{shape} p-[3px] rounded-control border {look}")
+}
+
+/// How it looks next to buttons that are bubbles, which are as large. The bubble is a ring around the color.
+fn bubble(size: &str, is_disabled: bool, is_active: bool) -> String {
+    let look = match (is_disabled, is_active) {
+        (true, _) => "border border-line/60 opacity-50",
+        (_, true) => "bg-control-hover/60 bubble mirror-160 film-60 ring-2 ring-accent",
+        _ => "bg-control/50 bubble mirror-160 film-60",
+    };
+    let shape = match size {
+        "sm" => "w-7 h-7 p-[5px]",
+        "lg" => "w-10 h-10 p-[7px]",
+        "xl" => "w-12 h-12 p-2",
+        _ => "w-8 h-8 p-1.5",
+    };
+    format!("{shape} rounded-full {look}")
+}
+
 impl Well {
     pub fn new(number: u64, object: &str) -> Self {
         Self {
@@ -407,13 +439,14 @@ impl Well {
 
     fn draw(&self) -> (Vec<Prop>, Vec<Part>) {
         let is_disabled = has(&self.props, "disabled");
-        let look = match (is_disabled, self.open.is_some() || self.is_active) {
-            (true, _) => "border-control-line bg-control opacity-50",
-            (_, true) => "border-accent bg-control-pressed ring-2 ring-accent",
-            _ => "border-control-line bg-control",
+        let is_active = self.open.is_some() || self.is_active;
+        let size = get(&self.props, "size").unwrap_or_default();
+        let (shape, inside) = match get(&self.props, "variant") {
+            Some("bubble") => (bubble(size, is_disabled, is_active), "rounded-full"),
+            _ => (field(size, is_disabled, is_active), "rounded-concentric-sm"),
         };
         let class = format!(
-            "relative w-11 h-control p-[3px] shrink-0 rounded-control border {look} {}",
+            "relative shrink-0 {shape} {}",
             get(&self.props, "class").unwrap_or_default()
         );
         let mut props = vec![
@@ -435,7 +468,7 @@ impl Well {
             let props = [
                 val(
                     "class",
-                    "w-full h-full rounded-concentric-sm border border-line-faint",
+                    format!("w-full h-full {inside} border border-line-faint"),
                 ),
                 val("background-color", &*color),
             ];
