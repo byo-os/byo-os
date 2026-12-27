@@ -105,6 +105,11 @@ impl Image {
     pub fn prop(&self, key: &str) -> Prop {
         Prop::val(key.to_owned(), format!("$img({})", self.0))
     }
+
+    /// The same for one with so many pixels for each that a view is wide
+    pub fn dense_prop(&self, key: &str, density: f64) -> Prop {
+        Prop::val(key.to_owned(), format!("$img({} @{density:.3}x)", self.0))
+    }
 }
 
 pub fn val(key: &str, value: impl Into<String>) -> Prop {

@@ -67,8 +67,12 @@ impl Select {
         if get("variant") == "bubble" {
             let is_solid = self.props.get(SOLID).is_some_and(|v| v != "false");
             let skins = match (self.is_disabled(), is_active) {
-                (false, true) => "skin-bubble skin-select-bubble-hover".to_owned(),
-                (is_disabled, _) => bubble_skins("bubble", is_disabled, is_solid && !is_disabled),
+                (false, true) => {
+                    "skin-bubble skin-select-bubble skin-select-bubble-hover".to_owned()
+                }
+                // What it looks like as a select is more special than a bubble, but less than its state.
+                (is_disabled, _) => bubble_skins("bubble", is_disabled, is_solid && !is_disabled)
+                    .replacen("skin-bubble", "skin-bubble skin-select-bubble", 1),
             };
             return self.with_class(format!(
                 "flex-row items-center gap-group h-tool pl-3.5 pr-3 shrink-0 \

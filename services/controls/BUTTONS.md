@@ -59,6 +59,9 @@ A group:
 | `class` | group | for the view around them |
 | `selected` | button | the one that counts has a bubble of its own. The app decides which one that is |
 
+If all buttons of a group have the icons `fd:go-previous` and `fd:go-next` (or arrows and chevrons to the left and right), it is for going back
+and forward. Themes can make these round, with `navigation-look=round`, and also a single Back in a toolbar. So give them these icons, and leave others out of the group.
+
 The buttons are ordinary ones, each with its own events. Text instead of icons works, too.
 
 Bubbles only mirror what is drawn before them, so a toolbar has to come after what is below it, see

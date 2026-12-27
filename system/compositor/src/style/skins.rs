@@ -178,6 +178,24 @@ const WIDGETS: &[(&str, &str)] = &[
     ("group-solid-disabled", "bg-raised/70"),
     ("group-item", "rounded-full"),
     ("group-line", "bg-line"),
+    // Behind a button in a group, on top of `bubble-back`: where it is in that
+    ("group-first", ""),
+    ("group-last", ""),
+    ("group-only", ""),
+    // A page whose title is right below the toolbar: more space where that has a color or an edge of its own
+    ("page-top", ""),
+    // Back and Forward, with `navigation-look=round`: around both, each of them, and what is around its arrow
+    (
+        "navigation",
+        "p-[2px] gap-[1px] rounded-full bg-control border border-control-line",
+    ),
+    ("navigation-button", "rounded-full bg-accent"),
+    ("navigation-button-hover", "bg-accent-hover"),
+    ("navigation-button-pressed", "bg-accent-pressed"),
+    ("navigation-button-disabled", "bg-fg/20"),
+    ("navigation-arrow", ""),
+    ("navigation-sign", "bg-on-accent"),
+    ("navigation-sign-disabled", "bg-raised"),
     (
         "select",
         "rounded-control border bg-control border-control-line relief-[0.1] shadow-sm \
@@ -188,6 +206,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "select-disabled",
         "bg-control/40 border-control/40 relief-0 shadow-none",
     ),
+    // In a toolbar, on top of `bubble`
+    ("select-bubble", ""),
     ("select-bubble-hover", "bg-control-hover/60"),
     ("select-button", ""),
     ("select-label", ""),

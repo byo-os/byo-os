@@ -1,13 +1,16 @@
 //! The combinations of colors that a theme has, and the sheet in which people make their own. What each of them looks
 //! like is in the `desktop-theme` object, and what follows from the few colors here is up to `byo-settings`.
 
+use std::collections::HashMap;
+
 use byo::Prop;
 use byo_kit::alert::{Alert, Answer};
-use byo_kit::out::{flag, val};
+use byo_kit::icons::Picture;
+use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{button, card, ring, row, stacked_row};
+use crate::parts::{button, card, row, select_with_icons, wide_row};
 
 /// What the colors are called, in the order that `desktop-theme` has them in
 const ROLES: [&str; 14] = [
@@ -170,46 +173,108 @@ pub struct Answered {
     pub page: Option<Page>,
 }
 
+/// How large the pictures of combinations in the menu are, twice what one sees
+const SWATCH: u32 = 32;
+
+/// Some of the colors next to each other, for the menu
+fn swatch(colors: &[String]) -> Picture {
+    let stripes = ["title", "face", "desktop"].map(|role| channels(of(colors, role)));
+    let edge = 2;
+    let inside = edge..SWATCH - edge;
+    let pixels = (0..SWATCH * SWATCH).flat_map(|i| {
+        let (x, y) = (i % SWATCH, i / SWATCH);
+        let color = match inside.contains(&x) && inside.contains(&y) {
+            true => stripes[((x - edge) * 3 / inside.len() as u32) as usize],
+            // It can be seen on dark and light.
+            false => [128.0; 3],
+        };
+        let [r, g, b] = color.map(|c| c as u8);
+        [r, g, b, 255]
+    });
+    Picture {
+        width: SWATCH,
+        height: SWATCH,
+        rgba: pixels.collect(),
+    }
+}
+
+/// The colors of the present theme that someone has made, or that aren't one of its combinations
+fn shown(theme: &[Prop]) -> Colors {
+    let shown = get(theme, "colors-shown").unwrap_or_default();
+    shown.split_whitespace().map(str::to_owned).collect()
+}
+
+/// The pictures for the menu, by their colors
+#[derive(Default)]
+pub struct Swatches {
+    images: HashMap<Colors, Image>,
+    /// Those of the theme that is on
+    needed: Vec<Colors>,
+}
+
+impl Swatches {
+    /// Have those of a theme, which can be none.
+    pub fn load(&mut self, theme: &[Prop], out: &SharedOut) {
+        self.needed = combinations(theme).into_iter().map(|c| c.colors).collect();
+        if !self.needed.is_empty() {
+            self.needed.push(shown(theme));
+        }
+        for colors in &self.needed {
+            if !self.images.contains_key(colors) {
+                let image = out.lock().upload(&swatch(colors));
+                self.images.insert(colors.clone(), image);
+            }
+        }
+    }
+
+    /// Forget all others, once nothing shows them any more.
+    pub fn clean(&mut self, out: &SharedOut) {
+        let old = self.images.extract_if(|c, _| !self.needed.contains(c));
+        for (_, image) in old {
+            out.lock().forget(image);
+        }
+    }
+
+    /// What it is called as an icon
+    fn icon(&self, colors: &Colors) -> String {
+        let prop = self.images.get(colors).map(|image| image.prop("icon"));
+        let name = prop
+            .as_ref()
+            .and_then(|p| get(std::slice::from_ref(p), "icon"));
+        name.unwrap_or_default().to_owned()
+    }
+}
+
 /// The row in the settings. It isn't there if the theme has no combinations.
-pub fn draw(theme: &[Prop], page: &mut Page) {
-    let all = combinations(theme);
+pub fn draw(theme: &[Prop], swatches: &Swatches, page: &mut Page) {
+    let mut all = combinations(theme);
     if all.is_empty() {
         return;
     }
     let now = get(theme, "colors-now").unwrap_or_default();
-    let name = all
-        .iter()
-        .find(|c| c.id == now)
-        .map_or("Custom", |c| c.name);
-    stacked_row("combos", "Color scheme", name, page, |page| {
-        page.view("combos", "w-full flex flex-col gap-3 pt-1", |page| {
-            page.view(
-                "combos-all",
-                "flex flex-row flex-wrap gap-2 -ml-0.5",
-                |page| {
-                    for (i, one) in all.iter().enumerate() {
-                        let class = "flex flex-col items-center gap-1 w-[76px]";
-                        page.press(&format!("combo-{i}"), class, |page| {
-                            small(i, &one.colors, one.id == now, page);
-                            let class = "text-xs text-fg-muted text-center";
-                            page.text(&format!("combo-{i}-label"), one.name, class);
-                        });
-                    }
-                },
-            );
-            page.view("combos-more", "flex flex-row gap-2 pb-2", |page| {
-                button("combos-custom", "Customize…", "default", page);
-                if now.starts_with("saved:") {
-                    button("combos-delete", "Delete…", "default", page);
-                }
-            });
+    if all.iter().all(|c| c.id != now) {
+        all.push(Combination {
+            id: now,
+            name: "Custom",
+            colors: shown(theme),
+        });
+    }
+    let lines = |line: &dyn Fn(&Combination) -> String| {
+        let lines: Vec<String> = all.iter().map(line).collect();
+        lines.join("\n")
+    };
+    let options = lines(&|c| format!("{}={}", c.id, c.name));
+    let icons = lines(&|c| swatches.icon(&c.colors));
+    wide_row("combos", "Color scheme", "", page, |page| {
+        let class = "flex flex-row flex-wrap items-center justify-end gap-2";
+        page.view("combos", class, |page| {
+            select_with_icons("combo", &options, &icons, now, page);
+            button("combos-custom", "Customize…", "default", page);
+            if now.starts_with("saved:") {
+                button("combos-delete", "Delete…", "default", page);
+            }
         });
     });
-}
-
-fn fill(id: &str, class: &str, color: &str, page: &mut Page) {
-    let props = [val("class", class), val("background-color", color)];
-    page.put("view", id, &props);
 }
 
 fn gradient(from: &str, to: &str) -> Prop {
@@ -217,66 +282,6 @@ fn gradient(from: &str, to: &str) -> Prop {
         "background-gradient",
         format!("linear-gradient(to right, {from}, {to})"),
     )
-}
-
-/// A small window on the desktop
-fn small(i: usize, colors: &[String], is_chosen: bool, page: &mut Page) {
-    let color = |role: &str| of(colors, role);
-    let part = |name: &str| format!("combo-{i}-{name}");
-    let border = ring(is_chosen);
-    let class = format!(
-        "w-[72px] h-[48px] shrink-0 border-2 {border} p-1.5 overflow-clip pointer-events-none"
-    );
-    let back = [
-        val("class", class),
-        val("background-color", color("desktop")),
-    ];
-    page.put_with("view", &part("back"), &back, |page| {
-        let face = color("face");
-        let window = [
-            val(
-                "class",
-                "w-full h-full flex flex-col gap-0.5 p-0.5 overflow-clip",
-            ),
-            val("background-color", face),
-            val("edges", format!("#ffffff {}", shade(face))),
-        ];
-        page.put_with("view", &part("window"), &window, |page| {
-            let bar = [
-                val(
-                    "class",
-                    "w-full h-2 shrink-0 flex flex-row items-center px-0.5",
-                ),
-                gradient(color("title"), color("title-end")),
-            ];
-            page.put_with("view", &part("bar"), &bar, |page| {
-                fill(
-                    &part("title"),
-                    "w-5 h-0.5 shrink-0",
-                    color("title-text"),
-                    page,
-                );
-            });
-            let list = [
-                val("class", "w-full flex-1 min-h-0 flex flex-col gap-0.5 p-0.5"),
-                val("background-color", color("window")),
-            ];
-            page.put_with("view", &part("list"), &list, |page| {
-                fill(
-                    &part("line"),
-                    "w-6 h-0.5 shrink-0",
-                    color("window-text"),
-                    page,
-                );
-                fill(
-                    &part("chosen"),
-                    "w-9 h-1.5 shrink-0",
-                    color("selection"),
-                    page,
-                );
-            });
-        });
-    });
 }
 
 /// Some text in a color, for the larger picture. It isn't larger if all other text is.
@@ -470,9 +475,9 @@ impl Sheet {
         let mut answered = Answered::default();
         let mut page = Page::new(());
         match (kind, id) {
-            ("pointerdown", id) => {
-                let i: usize = id.strip_prefix("combo-")?.parse().ok()?;
-                answered.changes = choose(theme?, i)?;
+            ("change", "combo") => {
+                let chosen = get(props, "value").unwrap_or_default();
+                answered.changes = choose(theme?, chosen).unwrap_or_default();
                 return Some(answered);
             }
             ("press", "combos-custom") => {
@@ -611,10 +616,10 @@ fn saved(theme: &[Prop]) -> Vec<&str> {
         .collect()
 }
 
-fn choose(theme: &[Prop], i: usize) -> Option<Vec<Prop>> {
+/// Another combination, by its ID. That of colors that someone has now is `custom`, which changes nothing.
+fn choose(theme: &[Prop], chosen: &str) -> Option<Vec<Prop>> {
     let id = get(theme, "theme")?;
-    let all = combinations(theme);
-    let chosen = all.get(i)?.id;
+    combinations(theme).iter().find(|c| c.id == chosen)?;
     let Some(i) = chosen.strip_prefix("saved:") else {
         return Some(now(id, chosen));
     };

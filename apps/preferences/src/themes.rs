@@ -1,22 +1,169 @@
-//! Which themes there are, from the `desktop-theme` objects of `byo-settings`, and small windows that look
-//! like them to choose one with.
+//! Which themes there are, from the `desktop-theme` objects of `byo-settings`, and the sheet to choose one in, with
+//! pictures of what they look like.
+
+use std::collections::HashMap;
 
 use byo::{Command, Prop};
-use byo_kit::out::val;
-use byo_kit::page::Page;
+use byo_kit::icons;
+use byo_kit::out::{Image, SharedOut, flag, val};
+use byo_kit::page::{Page, Part, Parts};
 use byo_kit::props::{get, has};
 
-use crate::parts::{ring, stacked_row};
+use crate::colors::{Answered, Swatches};
+use crate::parts::{button, ring, wide_row};
 
 pub const OBSERVED: &str = "desktop-theme";
 
 /// What our own look is called. It isn't in a file.
 const STANDARD: &str = "Default";
 
-#[derive(Default)]
+/// The headings in the sheet, and which of ours are below each. Those that others made come last.
+const FAMILIES: [(&str, &[&str]); 3] = [
+    (
+        "Redmond",
+        &[
+            "redmond-vintage",
+            "redmond-classic",
+            "redmond-blue",
+            "redmond-glass",
+        ],
+    ),
+    ("Cupertino", &["cupertino-vintage", "cupertino-classic"]),
+    (
+        "Workstations",
+        &[
+            "mountain-view-classic",
+            "redwood-classic",
+            "workstation-classic",
+        ],
+    ),
+];
+
+const SHEET: &str = "themes-sheet";
+
+/// How large the sheet is at most
+const SIZE: (f64, f64) = (720.0, 600.0);
+
+/// How wide the window is until it has another size
+const WINDOW: f64 = 800.0;
+
+/// How wide pictures are on the page, and at most in the sheet. They are 8:5, as those of `previews/make.sh`.
+const SMALL: f64 = 120.0;
+const LARGE: f64 = 240.0;
+const SHAPE: f64 = 5.0 / 8.0;
+
+/// The longest side of a picture in its own pixels. Larger ones are made smaller.
+const MOST_PIXELS: u32 = 640;
+
+/// The space between those in the sheet, and what is next to all of them: paddings and the scroll bar
+const GAP: f64 = 16.0;
+const AROUND: f64 = 72.0;
+
+/// The path and version of a picture
+type File = (String, String);
+
+/// One that people can choose. Ours has no ID.
+#[derive(Clone, Copy)]
+struct Entry<'a> {
+    id: Option<&'a str>,
+    props: &'a [Prop],
+}
+
+impl Entry<'_> {
+    fn name(&self) -> &str {
+        match self.id {
+            Some(_) => get(self.props, "name").unwrap_or_default(),
+            None => STANDARD,
+        }
+    }
+
+    /// The file with its picture. Ours looks different in the dark.
+    fn file(&self, look: &[Prop]) -> Option<File> {
+        let is_dark = get(look, "color-scheme") != Some("light");
+        let dark = get(self.props, "preview-dark").filter(|_| is_dark);
+        let path = dark.or_else(|| get(self.props, "preview"))?;
+        let version = get(self.props, "preview-version").unwrap_or_default();
+        Some((path.to_owned(), version.to_owned()))
+    }
+}
+
 pub struct Themes {
-    /// Their IDs and props, in the order of their names
+    /// Their IDs and props, in the order of their names. One is about our own look.
     all: Vec<(String, Vec<Prop>)>,
+    /// The pictures that were needed until now. `None` if there is something wrong with the file.
+    pictures: HashMap<File, Option<Image>>,
+    swatches: Swatches,
+    /// The sheet is open.
+    is_choosing: bool,
+    /// The sheet should show the one that is chosen.
+    reveals: bool,
+    /// How wide our window and the sheet are
+    window: f64,
+    width: f64,
+    groups: Parts,
+}
+
+impl Default for Themes {
+    fn default() -> Self {
+        Self {
+            all: Vec::new(),
+            pictures: HashMap::new(),
+            swatches: Swatches::default(),
+            is_choosing: false,
+            reveals: false,
+            window: WINDOW,
+            width: SIZE.0,
+            groups: Parts::default(),
+        }
+    }
+}
+
+/// How many are next to each other in a sheet that is so wide, and how wide each is
+fn columns(width: f64) -> (usize, f64) {
+    let space = width - AROUND;
+    let columns = match space {
+        ..220.0 => 1,
+        220.0..540.0 => 2,
+        _ => 3,
+    };
+    let each = (space - GAP * (columns - 1) as f64) / columns as f64;
+    (columns, each.floor().clamp(60.0, LARGE))
+}
+
+/// Scroll to one in the sheet.
+fn reveal(at: usize, page: &mut Page) {
+    match at {
+        // With the heading above it
+        0 => page.message("scroll-to", "themes-all-scroll", &[val("y", "0")]),
+        at => page.message("reveal", &format!("style-{at}"), &[]),
+    }
+}
+
+/// Where a key leads to from the one at `at`, which also goes from group to group. `counts` is how many are in each.
+fn step(counts: &[usize], columns: usize, at: usize, key: &str) -> Option<usize> {
+    let mut rows = Vec::new();
+    let mut start = 0;
+    for &count in counts {
+        let end = start + count;
+        while start < end {
+            let next = (start + columns).min(end);
+            rows.push(start..next);
+            start = next;
+        }
+    }
+    let last = start.checked_sub(1)?;
+    let row = rows.iter().position(|row| row.contains(&at))?;
+    let column = at - rows[row].start;
+    let in_row = |i: usize| rows.get(i).map(|r| (r.start + column).min(r.end - 1));
+    Some(match key {
+        "ArrowLeft" => at.saturating_sub(1),
+        "ArrowRight" => (at + 1).min(last),
+        "ArrowUp" => row.checked_sub(1).and_then(in_row).unwrap_or(at),
+        "ArrowDown" => in_row(row + 1).unwrap_or(at),
+        "Home" => 0,
+        "End" => last,
+        _ => return None,
+    })
 }
 
 impl Themes {
@@ -44,58 +191,334 @@ impl Themes {
         self.all.sort_by_key(|(_, props)| name(props));
     }
 
+    /// Those from files
+    fn from_files(&self) -> impl Iterator<Item = &[Prop]> {
+        let all = self.all.iter().map(|(_, props)| props.as_slice());
+        all.filter(|props| !has(props, "standard"))
+    }
+
     /// The props of the one that an `appearance` has, or `None` for ours
     pub fn of(&self, look: &[Prop]) -> Option<&[Prop]> {
         let id = get(look, "theme")?;
-        let mut all = self.all.iter().map(|(_, props)| props.as_slice());
-        all.find(|props| get(props, "theme") == Some(id))
+        self.from_files()
+            .find(|props| get(props, "theme") == Some(id))
     }
 
     pub fn is_empty(&self) -> bool {
-        self.all.is_empty()
+        self.from_files().next().is_none()
     }
 
+    pub fn swatches(&self) -> &Swatches {
+        &self.swatches
+    }
+
+    fn standard(&self) -> Entry<'_> {
+        let mut all = self.all.iter().map(|(_, props)| props.as_slice());
+        Entry {
+            id: None,
+            props: all.find(|p| has(p, "standard")).unwrap_or_default(),
+        }
+    }
+
+    fn chosen(&self, look: &[Prop]) -> Entry<'_> {
+        match self.of(look) {
+            Some(props) => Entry {
+                id: get(props, "theme"),
+                props,
+            },
+            None => self.standard(),
+        }
+    }
+
+    /// All in the order of the sheet, below their headings
+    fn grouped(&self) -> Vec<(&'static str, Vec<Entry<'_>>)> {
+        let all = self.from_files().filter_map(|props| {
+            let id = Some(get(props, "theme")?);
+            Some(Entry { id, props })
+        });
+        let mut rest: Vec<Entry> = all.collect();
+        let mut groups = vec![("Modern", vec![self.standard()])];
+        for (family, ids) in FAMILIES {
+            let mut own = Vec::new();
+            for id in ids {
+                let at = rest.iter().position(|e| e.id == Some(*id));
+                own.extend(at.map(|at| rest.remove(at)));
+            }
+            groups.push((family, own));
+        }
+        groups.push(("Others", rest));
+        groups.retain(|(_, entries)| !entries.is_empty());
+        groups
+    }
+
+    fn entries(&self) -> impl Iterator<Item = Entry<'_>> {
+        self.grouped().into_iter().flat_map(|(_, entries)| entries)
+    }
+
+    // -- Pictures --------------------------------------------------------------------------------
+
+    /// Read the pictures that are shown next.
+    pub fn load(&mut self, look: &[Prop], out: &SharedOut) {
+        let mut needed: Vec<_> = self.chosen(look).file(look).into_iter().collect();
+        if self.is_choosing {
+            needed.extend(self.entries().filter_map(|e| e.file(look)));
+        }
+        for file in needed {
+            self.pictures.entry(file).or_insert_with_key(|(path, _)| {
+                let data = std::fs::read(path).ok()?;
+                let picture = icons::decode(&data, MOST_PIXELS)?;
+                Some(out.lock().upload(&picture))
+            });
+        }
+        let theme = self.of(look).map(<[Prop]>::to_vec);
+        self.swatches
+            .load(theme.as_deref().unwrap_or_default(), out);
+    }
+
+    /// Forget those of files that have changed. Nothing may show them any more.
+    pub fn clean(&mut self, out: &SharedOut) {
+        let light = [val("color-scheme", "light")];
+        let known =
+            |look: &[Prop]| -> Vec<File> { self.entries().filter_map(|e| e.file(look)).collect() };
+        let known = [known(&light), known(&[])].concat();
+        self.pictures.retain(|file, image| {
+            let is_known = known.contains(file);
+            if !is_known && let Some(image) = image.take() {
+                out.lock().forget(image);
+            }
+            is_known
+        });
+        self.swatches.clean(out);
+    }
+
+    /// What a theme looks like
+    fn picture(
+        &self,
+        id: &str,
+        entry: Entry,
+        look: &[Prop],
+        width: f64,
+        is_chosen: bool,
+        page: &mut Page,
+    ) {
+        let height = (width * SHAPE).round();
+        let file = entry.file(look);
+        let image = file.and_then(|f| self.pictures.get(&f)?.as_ref());
+        let border = ring(is_chosen);
+        let class = format!(
+            "shrink-0 rounded-lg rounded-always border-2 {border} overflow-clip pointer-events-none"
+        );
+        let props = vec![
+            val("class", class),
+            val("width", width.to_string()),
+            val("height", height.to_string()),
+        ];
+        match (image, entry.id) {
+            (Some(image), _) => {
+                // The picture is inside of the border, which shows which one is chosen.
+                page.put_with("view", id, &props, |page| {
+                    let props = [
+                        val("class", "w-full h-full rounded-concentric rounded-always"),
+                        image.prop("background-image"),
+                    ];
+                    page.put("view", &format!("{id}-image"), &props);
+                });
+            }
+            (None, Some(_)) => drawing(id, entry.props, props, width, page),
+            (None, None) => drawing(id, &ours(look), props, width, page),
+        }
+    }
+
+    // -- On the page -----------------------------------------------------------------------------
+
     pub fn draw(&self, look: &[Prop], page: &mut Page) {
-        let chosen = self.of(look);
-        let mistakes = chosen.and_then(|theme| get(theme, "mistakes"));
-        let first = mistakes.and_then(|m| m.lines().next());
-        let note =
-            first.map(|m| format!("Parts of this theme’s file are invalid and were ignored. {m}"));
-        stacked_row("theme", "Theme", &note.unwrap_or_default(), page, |page| {
-            page.view(
-                "themes",
-                "flex flex-row flex-wrap gap-x-3 gap-y-4 pt-1 pb-3 -ml-[7px]",
-                |page| {
-                    preview(0, STANDARD, &ours(look), chosen.is_none(), page);
-                    for (i, (_, theme)) in self.all.iter().enumerate() {
-                        let name = get(theme, "name").unwrap_or_default();
-                        let is_chosen =
-                            chosen.is_some_and(|c| get(c, "theme") == get(theme, "theme"));
-                        preview(i + 1, name, theme, is_chosen, page);
-                    }
-                },
-            );
+        let chosen = self.chosen(look);
+        let mistakes = get(chosen.props, "mistakes");
+        let note = match mistakes.and_then(|m| m.lines().next()) {
+            Some(first) => format!(
+                "{}. Parts of this theme’s file are invalid and were ignored. {first}",
+                chosen.name()
+            ),
+            None => chosen.name().to_owned(),
+        };
+        wide_row("theme", "Theme", &note, page, |page| {
+            page.view("theme", "flex flex-row items-center gap-3", |page| {
+                self.picture("theme-now", chosen, look, SMALL, false, page);
+                button("theme-change", "Change…", "default", page);
+            });
         });
     }
 
     /// What to change in the `appearance` object
     pub fn event(&self, kind: &str, id: &str, look: &[Prop]) -> Option<Prop> {
-        if kind == "pointerdown"
-            && let Some(i) = id.strip_prefix("theme-accent-")
+        if kind != "pointerdown" {
+            return None;
+        }
+        let i = id.strip_prefix("theme-accent-")?;
+        let all = accents(self.of(look)?);
+        let [id, ..] = all.get(i.parse::<usize>().ok()?)?;
+        Some(val("theme-accent", *id))
+    }
+
+    // -- The sheet -------------------------------------------------------------------------------
+
+    /// What is in the sheet, if it is open
+    pub fn update_sheet(&mut self, look: &[Prop], page: &mut Page) {
+        if !self.is_choosing {
+            return;
+        }
+        let (_, width) = columns(self.width);
+        let chosen = self.chosen(look).id;
+        let mut i = 0;
+        let mut groups = Vec::new();
+        for (n, (name, entries)) in self.grouped().into_iter().enumerate() {
+            groups.push(Part::new("view", format!("themes-{n}"), |id, page| {
+                page.view(id, "w-full shrink-0 flex flex-col gap-2", |page| {
+                    let class = "text-sm font-semibold text-fg";
+                    page.text(&format!("{id}-title"), name, class);
+                    // These are the gaps in `columns`.
+                    let class = "w-full flex flex-row flex-wrap gap-x-4 gap-y-3";
+                    page.view(&format!("{id}-all"), class, |page| {
+                        for entry in entries {
+                            let id = format!("style-{i}");
+                            i += 1;
+                            let class = format!("w-[{width}px] flex flex-col items-center gap-1");
+                            page.press(&id, &class, |page| {
+                                let picture = format!("{id}-picture");
+                                let is_chosen = entry.id == chosen;
+                                self.picture(&picture, entry, look, width, is_chosen, page);
+                                let class = "max-w-full text-xs text-fg text-center truncate";
+                                page.text(&format!("{id}-label"), entry.name(), class);
+                            });
+                        }
+                    });
+                });
+            }));
+        }
+        let at = self.entries().position(|e| e.id == chosen);
+        self.groups.update("themes-all", groups, page);
+        if std::mem::take(&mut self.reveals)
+            && let Some(at) = at
         {
-            let all = accents(self.of(look)?);
-            let [id, ..] = all.get(i.parse::<usize>().ok()?)?;
-            return Some(val("theme-accent", *id));
+            reveal(at, page);
         }
-        let i: usize = id.strip_prefix("style-")?.parse().ok()?;
-        match (kind, i.checked_sub(1)) {
-            ("pointerdown", None) => Some(Prop::remove("theme")),
-            ("pointerdown", Some(i)) => {
-                let id = get(&self.all.get(i)?.1, "theme")?;
-                Some(val("theme", id))
+    }
+
+    fn open(&mut self, page: &mut Page) {
+        self.is_choosing = true;
+        self.reveals = true;
+        self.groups.clear();
+        self.width = (self.window - 24.0).clamp(300.0, SIZE.0);
+        let window = [
+            val("title", "Theme"),
+            val("app-id", crate::APP),
+            val("parent", "settings"),
+            flag("sheet"),
+            flag("modal"),
+            val("width", self.width.to_string()),
+            val("height", SIZE.1.to_string()),
+            val("min-width", "300"),
+            val("min-height", "260"),
+        ];
+        page.put_with("app-window", SHEET, &window, |page| {
+            let body = [
+                val("class", byo_kit::page::SHEET),
+                val("events", "keydown"),
+                flag("focusable"),
+                flag("autofocus"),
+            ];
+            page.put_with("view", "themes-body", &body, |page| {
+                page.text("themes-title", "Theme", byo_kit::page::SHEET_TITLE);
+                let class = "w-full flex-1 min-h-0";
+                page.scroll("themes-all", class, "flex flex-col gap-4", |_| ());
+                let class = "w-full shrink-0 flex flex-row justify-end gap-buttons";
+                page.view("themes-buttons", class, |page| {
+                    button("themes-done", "Done", "primary", page);
+                });
+            });
+        });
+    }
+
+    /// The window has gone, and the sheet with it.
+    pub fn forget(&mut self) {
+        self.is_choosing = false;
+        self.groups.clear();
+    }
+
+    /// The one at a place in the sheet, as what to change in the `appearance` object
+    fn at(&self, i: usize) -> Option<Prop> {
+        let entry = self.entries().nth(i)?;
+        Some(match entry.id {
+            Some(id) => val("theme", id),
+            None => Prop::remove("theme"),
+        })
+    }
+
+    /// `None` if it wasn't about the sheet. Otherwise, what is on the page may be different.
+    pub fn sheet_event(
+        &mut self,
+        kind: &str,
+        id: &str,
+        props: &[Prop],
+        look: &[Prop],
+    ) -> Option<Answered> {
+        let mut page = Page::new(());
+        let mut changes = Vec::new();
+        let size = |name: &str| get(props, name)?.parse::<f64>().ok();
+        match (kind, id) {
+            // How much space there is for the sheet the next time
+            ("configure", "settings") => {
+                self.window = size("width").unwrap_or(self.window);
+                return None;
             }
-            _ => None,
+            ("press", "theme-change") => self.open(&mut page),
+            _ if !self.is_choosing => return None,
+            ("press", "themes-done") | ("close", SHEET) => {
+                self.forget();
+                page.remove("app-window", SHEET);
+            }
+            ("pointerdown", id) => {
+                let i = id.strip_prefix("style-")?.parse().ok()?;
+                changes.push(self.at(i)?);
+            }
+            ("keydown", "themes-body") => {
+                let with = ["mod-meta", "mod-ctrl", "mod-alt", "mod-shift"];
+                if with.iter().any(|name| has(props, name)) {
+                    return None;
+                }
+                match get(props, "key")? {
+                    "Escape" | "Enter" => {
+                        self.forget();
+                        page.remove("app-window", SHEET);
+                    }
+                    key => {
+                        let groups = self.grouped();
+                        let counts: Vec<usize> = groups.iter().map(|(_, all)| all.len()).collect();
+                        let chosen = self.chosen(look).id;
+                        let at = self.entries().position(|e| e.id == chosen)?;
+                        let to = step(&counts, columns(self.width).0, at, key)?;
+                        if to != at {
+                            changes.push(self.at(to)?);
+                            reveal(to, &mut page);
+                        }
+                    }
+                }
+            }
+            ("activate", SHEET) => {
+                page.focus("themes-body", get(props, "seat").unwrap_or_default());
+            }
+            ("configure", SHEET) => {
+                self.width = size("width").unwrap_or(self.width);
+                let size = ["width", "height"].map(|name| Some(val(name, get(props, name)?)));
+                let size: Vec<Prop> = size.into_iter().flatten().collect();
+                page.patch("app-window", SHEET, &size);
+            }
+            _ => return None,
         }
+        Some(Answered {
+            changes,
+            page: Some(page),
+        })
     }
 }
 
@@ -128,79 +551,117 @@ fn ours(look: &[Prop]) -> Vec<Prop> {
     props
 }
 
-/// A small window with the colors and corners of a theme. All of them are props, not classes, as classes have
-/// those of the theme that is on.
-fn preview(i: usize, name: &str, theme: &[Prop], is_chosen: bool, page: &mut Page) {
+/// A small window with the colors and corners of a theme, if there is no picture of it. All of them are props, not
+/// classes, as classes have those of the theme that is on. `back` is what is behind it.
+fn drawing(id: &str, theme: &[Prop], mut back: Vec<Prop>, width: f64, page: &mut Page) {
     let color = |name: &str, other: &'static str| get(theme, name).unwrap_or(other).to_owned();
     let radius = |name: &str, share: f64| {
         let radius = get(theme, name).and_then(|r| r.parse::<f64>().ok());
         val("border-radius", (radius.unwrap_or(0.0) * share).to_string())
     };
-    let border = ring(is_chosen);
-    let part = |name: &str| format!("style-{i}-{name}");
-    let surface = color("surface", "#fafafa");
+    // The lengths are for one that is 96 wide.
+    let px = |length: f64| (length * width / 96.0).round();
+    let size = |width: f64, height: f64| {
+        [("width", width), ("height", height)].map(|(name, v)| val(name, px(v).to_string()))
+    };
+    let part = |name: &str| format!("{id}-{name}");
     let bar = color("titlebar", "#e4e4e7");
     let bar_end = get(theme, "titlebar-end").map_or(bar.clone(), str::to_owned);
     let button = color("control", "#e4e4e7");
     let line = color("line-strong", "#71717a");
-    let class = "flex flex-col items-center gap-1 w-[110px]";
-    page.press(&format!("style-{i}"), class, |page| {
-        let class = format!(
-            "w-[96px] h-[60px] shrink-0 rounded-lg rounded-always border-2 {border} p-2 overflow-clip"
-        );
-        let props = [
-            val("class", class),
-            val("background-color", color("backdrop", "#a1a1aa")),
-        ];
-        page.put_with("view", &part("back"), &props, |page| {
-            let props = [
-                val(
-                    "class",
-                    "w-full h-full flex flex-col border rounded-always overflow-clip",
-                ),
-                val("background-color", surface),
-                val("border-color", &*line),
-                radius("window-radius", 0.4),
-            ];
-            page.put_with("view", &part("window"), &props, |page| {
-                let to = match get(theme, "window-buttons") {
-                    Some("right") => "justify-end",
-                    Some("split") => "justify-between",
-                    _ => "justify-start",
-                };
-                let class =
-                    format!("w-full h-2.5 shrink-0 flex flex-row items-center gap-px px-0.5 {to}");
-                let gradient = format!("linear-gradient(to right, {bar}, {bar_end})");
-                let props = [val("class", class), val("background-gradient", gradient)];
-                page.put_with("view", &part("bar"), &props, |page| {
-                    for n in 0..3 {
-                        let round = if has(theme, "window-buttons") {
-                            0.0
-                        } else {
-                            1.0
+    let inside = format!("p-[{}px]", px(8.0));
+    back.push(val("background-color", color("backdrop", "#a1a1aa")));
+    page.put_with("view", id, &back, |page| {
+        page.view(
+            &part("space"),
+            &format!("w-full h-full flex {inside}"),
+            |page| {
+                let props = [
+                    val(
+                        "class",
+                        "w-full h-full flex flex-col border rounded-always overflow-clip",
+                    ),
+                    val("background-color", color("surface", "#fafafa")),
+                    val("border-color", &*line),
+                    radius("window-radius", 0.4),
+                ];
+                page.put_with("view", &part("window"), &props, |page| {
+                    let to = match get(theme, "window-buttons") {
+                        Some("right") => "justify-end",
+                        Some("split") => "justify-between",
+                        _ => "justify-start",
+                    };
+                    let class =
+                        format!("w-full shrink-0 flex flex-row items-center gap-px px-0.5 {to}");
+                    let gradient = format!("linear-gradient(to right, {bar}, {bar_end})");
+                    let props = [
+                        val("class", class),
+                        val("height", px(10.0).to_string()),
+                        val("background-gradient", gradient),
+                    ];
+                    page.put_with("view", &part("bar"), &props, |page| {
+                        let round = match has(theme, "window-buttons") {
+                            true => 0.0,
+                            false => px(3.0),
                         };
-                        let props = [
-                            val("class", "w-1.5 h-1.5 shrink-0 rounded-always border"),
-                            val("background-color", &*button),
-                            val("border-color", &*line),
-                            val("border-radius", (round * 3.0).to_string()),
-                        ];
-                        page.put("view", &part(&format!("sign{n}")), &props);
-                    }
+                        for n in 0..3 {
+                            let mut props = vec![
+                                val("class", "shrink-0 rounded-always border"),
+                                val("background-color", &*button),
+                                val("border-color", &*line),
+                                val("border-radius", round.to_string()),
+                            ];
+                            props.extend(size(6.0, 6.0));
+                            page.put("view", &part(&format!("sign{n}")), &props);
+                        }
+                    });
+                    let mut props = vec![
+                        val("class", "m-1 shrink-0"),
+                        val("background-color", color("fg", "#71717a")),
+                    ];
+                    props.extend(size(40.0, 4.0));
+                    page.put("view", &part("text"), &props);
+                    let mut props = vec![
+                        val("class", "mx-1 shrink-0 rounded-always"),
+                        val("background-color", color("accent", "#3b82f6")),
+                        radius("control-radius", 0.5),
+                    ];
+                    props.extend(size(24.0, 10.0));
+                    page.put("view", &part("button"), &props);
                 });
-                let props = [
-                    val("class", "w-10 h-1 m-1 shrink-0"),
-                    val("background-color", color("fg", "#71717a")),
-                ];
-                page.put("view", &part("text"), &props);
-                let props = [
-                    val("class", "w-6 h-2.5 mx-1 shrink-0 rounded-always"),
-                    val("background-color", color("accent", "#3b82f6")),
-                    radius("control-radius", 0.5),
-                ];
-                page.put("view", &part("button"), &props);
-            });
-        });
-        page.text(&part("label"), name, "text-xs text-fg-muted text-center");
+            },
+        );
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn keys_go_from_group_to_group() {
+        // 0 | 1 2 3 / 4 | 5 6
+        let to = |at, key| step(&[1, 4, 2], 3, at, key).unwrap();
+        assert_eq!((to(0, "ArrowDown"), to(1, "ArrowUp")), (1, 0));
+        assert_eq!((to(3, "ArrowDown"), to(4, "ArrowDown")), (4, 5));
+        assert_eq!((to(6, "ArrowUp"), to(6, "ArrowDown")), (4, 6));
+        assert_eq!((to(0, "ArrowLeft"), to(0, "ArrowRight")), (0, 1));
+        assert_eq!((to(3, "Home"), to(3, "End")), (0, 6));
+        assert_eq!(to(6, "ArrowRight"), 6);
+        assert_eq!(step(&[1], 3, 0, "a"), None);
+        assert_eq!(step(&[], 3, 0, "End"), None);
+    }
+
+    #[test]
+    fn at_most_three_in_a_row() {
+        assert_eq!(columns(720.0), (3, 205.0));
+        assert_eq!(columns(2000.0), (3, LARGE));
+        assert_eq!(columns(316.0).0, 2);
+        assert_eq!(columns(280.0).0, 1);
+        for width in 300..900 {
+            let (columns, each) = columns(f64::from(width));
+            let all = each * columns as f64 + GAP * (columns - 1) as f64;
+            assert!(all <= f64::from(width) - AROUND, "{width}");
+        }
+    }
 }

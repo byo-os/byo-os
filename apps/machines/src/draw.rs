@@ -99,8 +99,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", ROW.to_string()),
@@ -236,8 +235,13 @@ fn is_at_side(app: &App) -> bool {
 }
 
 fn side(app: &App) -> Vec<Part> {
+    // With nothing else above it, the list starts where the content next to it does.
+    let class = match is_at_side(app) {
+        true => "w-full h-safe-top-or-3 shrink-0",
+        false => "w-full h-safe-top shrink-0 -mb-2",
+    };
     let mut all = vec![Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
+        page.view(id, class, |_| ());
     })];
     if is_at_side(app) {
         all.extend(problem(app));

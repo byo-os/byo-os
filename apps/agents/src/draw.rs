@@ -204,8 +204,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "44"),
@@ -352,9 +351,6 @@ fn bar(app: &App) -> Vec<Part> {
 }
 
 fn side(app: &App) -> Vec<Part> {
-    let top = Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-    });
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
@@ -366,7 +362,7 @@ fn side(app: &App) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     });
-    let mut all = vec![top, find];
+    let mut all = vec![split::search_row(find)];
     // The toolbar isn't there then.
     if app.is_narrow() {
         all.push(button("do-new-too", "New Session", "default", false));

@@ -125,7 +125,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                page.view("side-space", "w-full h-safe-top-or-3 shrink-0", |_| ());
+                page.view("side-space", "w-full h-safe-top shrink-0", |_| ());
                 let kinds = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "kinds", &kinds);
             };
@@ -142,15 +142,18 @@ pub fn window(page: &mut Page) {
                             val("events", "pointerdown"),
                         ];
                         page.put_with("view", "left", &left, |page| {
-                            let class = "w-full flex-col shrink-0 px-3 gap-2 pb-2";
-                            page.view("left-top", class, |_| ());
+                            page.view("left-top", split::ABOVE_LIST, |_| ());
                         });
                     });
                     page.view("right", "w-full h-full flex-col", |page| {
                         let class = "w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
                         let bar = [val("name", APP), val("window", "w"), val("class", class)];
                         page.put("toolbar", "bar-top", &bar);
-                        page.view("head", "w-full shrink-0 flex-col gap-3 px-6 pb-3", |_| ());
+                        page.view(
+                            "head",
+                            "w-full shrink-0 flex-col gap-3 px-6 pb-3 skin-page-top",
+                            |_| (),
+                        );
                         page.view("stage", "w-full flex-1 min-h-0 flex-col", |_| ());
                     });
                 });
@@ -412,13 +415,6 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 
 /// What is above the list
 fn top(book: &Book) -> Vec<Part> {
-    let space = Part::new("view", "left-space", |id, page| {
-        let class = match book.has_side() && !book.is_side_closed {
-            true => "w-full h-1 shrink-0",
-            false => "w-full h-safe-top-or-3 shrink-0",
-        };
-        page.view(id, class, |_| ());
-    });
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
@@ -430,7 +426,12 @@ fn top(book: &Book) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     });
-    let mut all = vec![space, find];
+    // The buttons of the window are over the sidebar if it is there.
+    let row = match book.has_side() && !book.is_side_closed {
+        true => split::search_row_beside(find),
+        false => split::search_row(find),
+    };
+    let mut all = vec![row];
     if !book.has_side() {
         // Instead of the sidebar
         let kinds = KINDS
@@ -508,7 +509,7 @@ fn middle(book: &mut Book, page: &mut Page) {
     let view = Part::new(kind, name, |id, page| {
         let class = match book.is_grid {
             true => "w-full flex-1 min-h-0 px-2",
-            false => "w-full flex-1 min-h-0",
+            false => "w-full flex-1 min-h-0 px-sidebar",
         };
         page.put(kind, id, &[val("class", class)]);
     });

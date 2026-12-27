@@ -24,7 +24,7 @@ window-button-height = 15
 # Two black lines, and a bit of gray, which is one px wider in the original
 window-frame-width = 4
 window-frame-corners = "arms"
-window-animation = "none"
+window-animation = "minimize-outlines"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "thumb"
@@ -228,7 +228,7 @@ document = "bg-field inside-fg-on-field"
 field-focus = "bg-field edge-[edge-dark_edge-light]"
 field-disabled = "bg-surface edge-[edge-dark_edge-light]"
 field-inline = "bg-field border border-fg inside-fg-normal"
-field-bubble = "bg-field edge-[edge-dark_edge-light] inside-fg-normal"
+field-bubble = "bg-field edge-[edge-dark_edge-light] px-field inside-fg-normal"
 field-bubble-focus = "bg-field edge-[edge-dark_edge-light]"
 well = "rounded-full bg-control edge-[edge-light_edge-dark] inside-fg-normal"
 well-active = "bg-control-pressed edge-[edge-dark_edge-light]"

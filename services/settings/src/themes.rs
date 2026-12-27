@@ -19,10 +19,13 @@ const MOST: u64 = 256 * 1024;
 /// How many lines can be wrong before nothing of a file counts
 const MOST_MISTAKES: usize = 50;
 
+/// Next to the files of themes: pictures of those that are ours, from `previews/make.sh`
+const PREVIEWS: &str = "previews";
+
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 29] = [
+const STRUCTURE: [(&str, &[&str]); 30] = [
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -52,7 +55,18 @@ const STRUCTURE: [(&str, &[&str]); 29] = [
     ),
     ("window-frame-corners", &["plain", "notches", "arms"]),
     ("sheet-look", &["sheet", "window", "box"]),
-    ("window-animation", &["zoom", "fade", "none"]),
+    (
+        "window-animation",
+        &[
+            "zoom",
+            "fade",
+            "glass",
+            "outlines",
+            "minimize-outlines",
+            "title",
+            "none",
+        ],
+    ),
     ("window-zoom", &["fit", "fill"]),
     ("scroll-bars", &["overlay", "always"]),
     ("overscroll", &["on", "off"]),
@@ -63,11 +77,12 @@ const STRUCTURE: [(&str, &[&str]); 29] = [
     ("tab-look", &["pill", "folder"]),
     ("stepper-look", &["sides", "stacked"]),
     ("select-look", &["menu", "list"]),
+    ("navigation-look", &["group", "round"]),
     // `true` is the same as `ends`.
     ("scroll-arrows", &["ends", "together", "thumb"]),
     ("pixel-fonts", &["auto", "always", "never"]),
     ("dock-look", &["dock", "taskbar", "icons"]),
-    ("start-look", &["label", "round"]),
+    ("start-look", &["label", "round", "logo"]),
     // Without a wallpaper: our picture, or only the color `backdrop`
     ("desktop-look", &["picture", "plain", "own"]),
 ];
@@ -338,6 +353,10 @@ pub struct Theme {
     folder: Option<PathBuf>,
     /// What is wrong with their files now
     wrong_images: Vec<Mistake>,
+    /// The file that shows what the theme looks like, if it names one, and where in the file of the theme that is
+    preview: Option<(String, usize)>,
+    /// What those who let people choose a theme get to know about it
+    preview_props: Vec<Prop>,
 }
 
 /// An object: its type, ID and props
@@ -584,6 +603,15 @@ impl Theme {
             name: byo_kit::out::clean(name, 40).replace('\n', " "),
             ..Self::default()
         };
+        if let Some(item) = document.get("preview") {
+            match item.as_str().filter(|name| !name.trim().is_empty()) {
+                Some(name) => {
+                    let line = item.span().map_or(1, |s| reader.line(s.start));
+                    theme.preview = Some((name.trim().to_owned(), line));
+                }
+                None => reader.mistake(item.span(), "preview must be the name of a file".into()),
+            }
+        }
         theme.read_structure(table("appearance"), &mut reader);
         theme.read_palettes(table("palette"), &mut reader);
         theme.skins = theme.read_skins(table("skins"), &mut reader);
@@ -733,6 +761,39 @@ impl Theme {
                 let mistake = (image.line, format!("{}: {what}", image.skin));
                 tracing::warn!("{}: {}", folder.display(), mistake.1);
                 self.wrong_images.push(mistake);
+            }
+        }
+    }
+
+    /// Look for the picture that shows what the theme looks like: the one that it names, which is in its own folder,
+    /// or that of one of ours in `previews`, next to all themes. Call it after [`Self::find_images`].
+    fn find_preview(&mut self, id: &str, previews: &Path) {
+        self.preview_props.clear();
+        let found = match &self.preview {
+            Some((name, line)) => {
+                let found = match &self.folder {
+                    Some(folder) => images::picture(folder, name),
+                    None => Ok(None),
+                };
+                let found = found.and_then(|f| f.ok_or(format!("there is no {name}")));
+                found.map(Some).map_err(|what| (*line, what))
+            }
+            None => images::picture(previews, &format!("{id}.png")).map_err(|what| (0, what)),
+        };
+        match found {
+            Ok(Some((path, version))) => {
+                self.preview_props = vec![
+                    val("preview", path),
+                    val("preview-version", version.to_string()),
+                ];
+            }
+            Ok(None) => {}
+            Err((line, what)) => {
+                tracing::warn!("the preview of {id}: {what}");
+                // Without a line, it isn't about the file of the theme.
+                if line > 0 {
+                    self.wrong_images.push((line, format!("preview: {what}")));
+                }
             }
         }
     }
@@ -1102,6 +1163,7 @@ impl Theme {
             let shown = PREVIEW.iter().filter_map(|k| Some((*k, palette.get(*k)?)));
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
+        props.extend(self.preview_props.iter().cloned());
         // The first one is in the small window, and for the others, people can choose that the theme decides.
         let listed = [
             "window-buttons",
@@ -1472,6 +1534,8 @@ pub struct Themes {
     /// Folders with images of themes that are somewhere else
     pictures: Vec<PathBuf>,
     all: BTreeMap<String, (String, Theme)>,
+    /// What there is to say about our own look, which isn't in a file: only what it looks like
+    standard: Vec<Prop>,
 }
 
 impl Themes {
@@ -1480,6 +1544,7 @@ impl Themes {
             folders,
             pictures: Self::folders_of_pictures(),
             all: BTreeMap::new(),
+            standard: Vec::new(),
         };
         themes.read();
         themes
@@ -1562,9 +1627,19 @@ impl Themes {
                 };
                 let from = theme.folder.clone().unwrap_or_default();
                 theme.find_images(&from);
+                theme.find_preview(id, &folder.join(PREVIEWS));
                 self.all.insert(id.to_owned(), (text, theme));
             }
         }
+        let mut folders = self.folders.iter().map(|f| f.join(PREVIEWS));
+        let standard = folders.find_map(|f| previews_of_ours(&f));
+        self.standard = standard.unwrap_or_default();
+    }
+
+    /// The object about our own look, if there are pictures of it
+    pub fn standard(&self) -> Option<Object> {
+        let object = ("desktop-theme", "standard".to_owned());
+        (!self.standard.is_empty()).then(|| (object, self.standard.clone()))
     }
 
     pub fn get(&self, id: &str) -> Option<&Theme> {
@@ -1574,6 +1649,20 @@ impl Themes {
     pub fn iter(&self) -> impl Iterator<Item = (&str, &Theme)> {
         self.all.iter().map(|(id, (_, theme))| (id.as_str(), theme))
     }
+}
+
+/// Pictures of our own look, in light and dark
+fn previews_of_ours(folder: &Path) -> Option<Vec<Prop>> {
+    let of = |scheme: &str| images::picture(folder, &format!("default-{scheme}.png")).ok()?;
+    let (light, version) = of("light")?;
+    let mut props = vec![flag("standard"), val("preview", light)];
+    let mut newest = version;
+    if let Some((dark, version)) = of("dark") {
+        props.push(val("preview-dark", dark));
+        newest = newest.max(version);
+    }
+    props.push(val("preview-version", newest.to_string()));
+    Some(props)
 }
 
 /// What a theme is called now, for those who chose it when it had another name
@@ -1721,6 +1810,55 @@ mod tests {
         assert!(class == "bg-accent" && image.ends_with("sand/button.png"));
         assert_eq!(shown("night"), ("bg-accent".into(), String::new()));
         std::fs::remove_dir_all(&folder).unwrap();
+    }
+
+    #[test]
+    fn pictures_of_themes() {
+        let folder = std::env::temp_dir().join(format!("byo-previews-{}", std::process::id()));
+        let write = |name: &str, bytes: &[u8]| {
+            let path = folder.join(name);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            std::fs::write(path, bytes).unwrap();
+        };
+        let png = |side: u32| {
+            let mut bytes = b"\x89PNG\r\n\x1a\n\0\0\0\rIHDR".to_vec();
+            bytes.extend([side.to_be_bytes(), side.to_be_bytes()].concat());
+            bytes
+        };
+        write("ours.toml", b"");
+        write("own.toml", b"name = \"Own\"\npreview = \"look.png\"\n");
+        write("own/look.png", &png(480));
+        write("outside.toml", b"preview = \"../secret.png\"\n");
+        write("outside/a.png", &png(480));
+        write("secret.png", &png(480));
+        write("large.toml", b"preview = \"look.png\"\n");
+        write("large/look.png", &png(4000));
+        write("none.toml", b"\npreview = \"look.png\"\n");
+        write("wrong.toml", b"preview = 3\n");
+        let mut themes = Themes::new(vec![folder.clone()]);
+        assert_eq!(themes.standard(), None);
+        write("previews/ours.png", &png(480));
+        write("previews/default-light.png", &png(480));
+        write("previews/default-dark.png", &png(480));
+        themes.read();
+        let get = |id: &str, name: &str| {
+            let (_, props) = themes.get(id).unwrap().listed(id, "");
+            let value = byo_kit::props::get(&props, name);
+            value.unwrap_or_default().to_owned()
+        };
+        assert!(get("ours", "preview").ends_with("/previews/ours.png"));
+        assert!(get("own", "preview").ends_with("/own/look.png"));
+        assert!(!get("own", "preview-version").is_empty());
+        for (id, line) in [("outside", 1), ("large", 1), ("none", 2), ("wrong", 1)] {
+            assert_eq!(get(id, "preview"), "", "{id}");
+            let mistakes = get(id, "mistakes");
+            let start = format!("Line {line}: preview");
+            assert!(mistakes.starts_with(&start), "{id}: {mistakes}");
+        }
+        let (_, standard) = themes.standard().unwrap();
+        let has = |name: &str| standard.iter().any(|p| p.key() == name);
+        assert!(has("standard") && has("preview") && has("preview-dark"));
+        std::fs::remove_dir_all(folder).unwrap();
     }
 
     #[test]

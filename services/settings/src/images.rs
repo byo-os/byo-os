@@ -132,6 +132,19 @@ fn check(folder: &Path, name: &str) -> Result<Option<(String, (u32, u32), u128)>
     Ok(Some((path, size, changed.map_or(0, |t| t.as_millis()))))
 }
 
+/// The largest side of a picture of a whole theme
+const MOST_OF_PICTURE: u32 = 1024;
+
+/// A picture that shows what a theme looks like: its path and version. There is nothing if there is no file.
+pub fn picture(folder: &Path, name: &str) -> Result<Option<(String, u128)>, String> {
+    match check(folder, name)? {
+        Some((_, (w, h), _)) if w.max(h) > MOST_OF_PICTURE => {
+            Err(format!("{name} is larger than {MOST_OF_PICTURE} pixels"))
+        }
+        found => Ok(found.map(|(path, _, version)| (path, version))),
+    }
+}
+
 impl Image {
     /// Look which files there are now. All of an image have to have the same proportions, and its corners have to
     /// fit into it. If one is wrong, none count, and the classes of the skin do.

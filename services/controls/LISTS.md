@@ -110,6 +110,10 @@ back to the content in a narrow window. With `focusable=controls`, pressing it d
 | `::end` | nothing. It is at the end, also in a `heading`, where a button there needs `ml-auto` |
 | `::_` | nothing. A view with `absolute inset-0` there is above the rest for the pointer, so it can take what someone drops, or open a menu. If the app doesn't handle a press, the list does |
 
+What is above such a list, such as a field to search in it, belongs into a view with the class `byo_kit::split::ABOVE_LIST`, and the field into
+`split::search_row`. It is as high as a toolbar then, which it is next to, and its edges are those of the list, in all themes.
+With another column at its left, it is `search_row_beside`.
+
 ## Events
 
 | Event | Meaning |

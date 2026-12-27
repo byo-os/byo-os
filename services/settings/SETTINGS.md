@@ -145,6 +145,9 @@ files, and makes these objects:
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
   has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll`, `titlebars`, `window-animation` and `window-zoom` if it says something about them. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
+  `preview` is the path of a [picture](../../assets/themes/THEMES.md#preview) of it, and `preview-version` is different when that has changed.
+- `settings:standard` is a `desktop-theme`, too, but with the flag `standard`, and without `theme`: it only has pictures of our own look,
+  `preview` and, for the dark, `preview-dark`. It isn't there without them.
 - `colors` has a line for each [combination of colors](../../assets/themes/THEMES.md#colors) of a theme: its ID, 14 colors (`face text window window-text title
   title-end title-text inactive-title inactive-title-end inactive-title-text selection selected-text desktop tooltip`), and its name. Those that people have saved
   have the IDs `saved:0` and so on, and are the lines of `saved-colors`. `colors-now` is the ID of the one that counts, or `custom`, and `colors-shown` has its 14 colors.

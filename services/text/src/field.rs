@@ -833,23 +833,24 @@ impl Field {
                 true => "skin-field-bubble-focus",
                 false => "",
             };
+            // A theme where these aren't round has another space at the sides.
             return format!(
-                "relative flex items-center w-full h-tool {} skin-field-bubble {focus} {faint} {class}",
-                self.space("px-3.5")
+                "relative flex items-center w-full h-tool px-3.5 skin-field-bubble {focus} {faint} {} {class}",
+                self.space()
             );
         }
-        let space = self.space("px-field");
+        let space = self.space();
         format!(
-            "relative flex items-center w-full h-control {space} skin-field {focus} {faint} {class}"
+            "relative flex items-center w-full h-control px-field {space} skin-field {focus} {faint} {class}"
         )
     }
 
-    /// How far the text is from the edges, with the sign next to it
-    fn space(&self, usual: &str) -> String {
+    /// The space for the sign, if there is one
+    fn space(&self) -> &'static str {
         match self.search.filter(|_| self.is_search()) {
-            Some(SearchSign::Left) => format!("{usual} pl-6.5"),
-            Some(SearchSign::Right) => format!("{usual} pl-2 pr-6.5"),
-            None => usual.to_owned(),
+            Some(SearchSign::Left) => "pl-6.5",
+            Some(SearchSign::Right) => "pr-6.5",
+            None => "",
         }
     }
 

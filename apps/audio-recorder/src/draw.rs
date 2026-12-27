@@ -87,7 +87,7 @@ pub fn window(page: &mut Page) {
             let class = "absolute left-0 top-0 w-1 h-1 overflow-clip pointer-events-none";
             page.view("sound", class, |_| ());
             let side = |page: &mut Page| {
-                page.view("side-top", "w-full h-safe-top-or-3 shrink-0", |_| ());
+                page.view("side-top", "w-full h-safe-top shrink-0", |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "48"),

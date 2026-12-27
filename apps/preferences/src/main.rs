@@ -330,6 +330,10 @@ impl App {
                 (side::found(&self.found), chosen)
             }
         };
+        let has_themes = shown.name == "looks" && !self.themes.is_empty();
+        if has_themes {
+            self.themes.load(&self.look.props, &self.out);
+        }
         let content = Part::new("view", format!("page-{}", shown.name), |id, page| {
             let mut props = vec![val("class", "w-full shrink-0 flex flex-col gap-2")];
             // Apps can't press these switches for people.
@@ -360,10 +364,14 @@ impl App {
             self.reveal(&mut page);
         }
         self.hardware.update_sheet(&mut page);
+        self.themes.update_sheet(&self.look.props, &mut page);
         if let Some((field, seat)) = self.hardware.focus.take() {
             page.focus(&field, &seat);
         }
         page.send(&self.out);
+        if has_themes {
+            self.themes.clean(&self.out);
+        }
     }
 
     fn draw_page(&self, name: &str, page: &mut Page) {
@@ -597,6 +605,18 @@ impl App {
         true
     }
 
+    /// Something that one of the sheets for the look has to say
+    fn answer(&self, answered: colors::Answered) {
+        if let Some(page) = answered.page {
+            page.send(&self.out);
+        }
+        let look = self.look.id.as_ref();
+        if let Some(look) = look.filter(|_| !answered.changes.is_empty()) {
+            self.out
+                .batch(|em| em.message("set", look, &answered.changes));
+        }
+    }
+
     /// Returns whether to go on.
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let id = id.rsplit(':').next().unwrap_or(id);
@@ -611,18 +631,15 @@ impl App {
         }
         let theme = self.themes.of(&self.look.props);
         if let Some(answered) = self.colors.event(kind, id, props, theme) {
-            if let Some(page) = answered.page {
-                page.send(&self.out);
-            }
-            if let Some(look) = self
-                .look
-                .id
-                .as_ref()
-                .filter(|_| !answered.changes.is_empty())
-            {
-                self.out
-                    .batch(|em| em.message("set", look, &answered.changes));
-            }
+            self.answer(answered);
+            return true;
+        }
+        let answered = self.themes.sheet_event(kind, id, props, &self.look.props);
+        if let Some(answered) = answered {
+            // The arrows shouldn't scroll as well.
+            self.is_handled = kind == "keydown";
+            self.answer(answered);
+            self.draw();
             return true;
         }
         if self.change(kind, id, props) {
@@ -763,6 +780,7 @@ impl App {
     fn close(&mut self) -> bool {
         self.is_open = false;
         self.colors.forget();
+        self.themes.forget();
         self.hardware.leave(&self.out);
         self.out.batch(|em| {
             em.destroy("app-window", "settings")?;

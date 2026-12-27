@@ -81,6 +81,27 @@ button-pressed = "edge-pressed"
 
 All of it is optional. What it doesn't say stays as it is without a theme.
 
+### `preview`
+
+`preview = "look.png"`, before the first table, is a picture of what the theme looks like, for those who choose one in the settings:
+
+- It is a PNG in the folder `<id>` next to `<id>.toml`, where [images](#images) are, too. Files that are somewhere else don't count, also
+  through links.
+- It has 8:5, such as 512 × 320 pixels, and at most 1024 pixels at each side, and 256 KB. It is shown up to 240 pixels wide.
+- When only the picture changes, save the `.toml` as well.
+
+Without one, the settings draw a small window with some of the colors. Our own themes don't say anything here: their pictures, and those of
+the look without a theme (`default-light.png` and `default-dark.png`), are in [`previews`](previews), with the IDs as names. After a
+change to a theme, to a control or to the frame of windows, take them again, once everything is built:
+
+```sh
+assets/themes/previews/make.sh                       # all of them
+assets/themes/previews/make.sh ceramic default-dark  # only these
+```
+
+That needs Xvfb, xdotool, ImageMagick and Vulkan (Mesa has a driver without a graphics card). It opens the window of
+[`demo.sh`](previews/demo.sh) in a private desktop for each theme, so there is nothing of yours in the pictures.
+
 ### `[appearance]`
 
 How things are made. If someone has set one of these themselves (`byo-settings write appearance titlebars auto`), that counts.
@@ -107,7 +128,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `dock-tile` | 48 to 80 pixels, if everything in the dock should be on a square tile of this size, which looks like `dock-item` |
 | `dock-gap` | 0 to 8 pixels between two things in the dock, usually 4. With 0, the tiles touch, and there are no lines between the parts of the dock |
 | `dock-margin` | 0 to 16 pixels between the dock and the edge of the screen, usually 8 |
-| `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
+| `start-look` | the button for all apps in the taskbar: `label`, an icon with a name, `round`, only the icon in a circle, or `logo`, only our logo in its colors, on a button that is as wide as that needs |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
 | `window-button-gap` | the space between buttons, up to 12 pixels. Otherwise there is only a bit next to the one that closes |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
@@ -117,7 +138,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-frame-bottom` | 1 to 12 pixels, if it is wider or narrower below the window |
 | `window-box-width` | 1 to 8 pixels, if the frame is wider or narrower around dialogs without a title bar (`sheet-look=box`) |
 | `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
-| `window-animation` | how windows open and close: `zoom` (they fade, and get a little larger), `fade` or `none` |
+| `window-animation` | how windows open, close, and are minimized: `zoom` (they fade, and get a little larger), `fade`, `glass` (they fade and tilt a bit, and go down to the taskbar), `outlines` (which fly between icons and windows), `minimize-outlines` (only to where they are minimized), `title` (only the title bar flies to the taskbar and back) or `none` (nothing moves). See [there](../../services/windows/WINDOWS.md#as-themes-want-it) |
 | `window-zoom` | what the zoom button does: `fit` the window to its content, or `fill` the screen |
 | `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
 | `scroll-bar-side` | `right` or `left`, for those that are always visible |
@@ -129,6 +150,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
 | `switch-look` | `slide`, or `button`: one that stays down while it is on, with a light in it |
 | `tab-look` | `pill`, or `folder`: tabs at the left that stick out of the page, and are open at the bottom. The one that is chosen is 2 px larger |
+| `navigation-look` | Back and Forward in toolbars: `group`, like all other buttons, or `round`, two round ones with thick arrows and the skins `navigation…`. Toolbars know them by their icons, so apps have nothing to do with it. A single Back, as in narrow windows, is round, too |
 | `stepper-look` | `sides`, or `stacked`: a field with two arrows above each other after it |
 | `select-look` | what opens below a `select`: a `menu`, or a `list` right below it, with the skins `select-list` and `select-list-item` |
 
@@ -370,7 +392,9 @@ its line, and the settings show the first one. The rest of the file counts.
 | Their text | `button-label` `button-label-pressed` `button-label-disabled` `button-primary-label` `button-primary-label-disabled` `button-danger-label` `button-danger-label-disabled` `button-ghost-label` `button-ghost-label-disabled`. The cross that some have instead: `button-sign` `button-sign-disabled` |
 | Buttons in toolbars | `bubble` `bubble-solid` `bubble-disabled` `bubble-solid-disabled` `bubble-accent` `bubble-danger` `bubble-quiet` `bubble-raised` `bubble-label` `bubble-label-disabled` `bubble-accent-label` `bubble-danger-label` |
 | On top of these, below the pointer and so on | `bubble-back` `bubble-hover` `bubble-pressed` `bubble-selected` `bubble-toned-hover` `bubble-toned-pressed` |
-| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line` `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
+| Groups of them | `group` `group-lines` `group-solid` `group-disabled` `group-solid-disabled` `group-item` `group-line`, on top of `bubble-back` for the buttons at the ends `group-first` `group-last` `group-only`, `toolbar` `toolbar-shade` `toolbar-label` (what is only read there) |
+| A page with its title right below the toolbar | `page-top`, for more space where the toolbar has a color or an edge of its own |
+| Back and Forward, with `navigation-look=round` | `navigation` (around both) `navigation-button` `navigation-button-hover` `navigation-button-pressed` `navigation-button-disabled` `navigation-arrow` (around the arrow, for a shadow) `navigation-sign` (its lines) `navigation-sign-disabled` |
 | Fields | `field` `field-focus` `field-disabled` `field-inline` `field-bubble` `field-bubble-focus` |
 | Where one drops a color or a font | `well` `well-active` `well-disabled` `well-bubble-active` `font-well` `font-well-hover` `font-well-active` `font-well-disabled` |
 | All controls | `focus-ring` `control-label` `control-label-disabled` `control-disabled` |
@@ -380,14 +404,14 @@ its line, and the settings show the first one. The rest of the file counts.
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
 | Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-row-held` `form-grip` `form-separator` `form-label` `form-note` |
-| Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
+| Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble` (in a toolbar, on top of `bubble`) `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged`. Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
 | The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |
-| Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
+| Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected`. The last of each are also there when the list doesn’t have the focus, so white text belongs into `list-selected`, as `inside-fg-white` |
 | The list of pages at the side of a window | `source-list` `sidebar` (all of the pane at the side, where `pt-safe` makes it begin below a toolbar) `side-item` `side-item-selected` |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | Around a picture or page that one looks at or works on, such as in Paint | `canvas` |

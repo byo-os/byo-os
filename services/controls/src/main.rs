@@ -269,6 +269,7 @@ impl StdinHandler {
                     "switch-look",
                     "tab-look",
                     "stepper-look",
+                    "navigation-look",
                     "dialog-padding",
                     "buttons-padding",
                     "progress-block",
@@ -388,12 +389,21 @@ impl StdinHandler {
             }
         };
 
+        let mut around = None;
         if control_kind == ControlKind::Button
             && let Some(group) = prop_map.get("in").and_then(|id| self.daemon.get(id))
             && group.kind() == ControlKind::ButtonGroup
         {
             toolbar::put_into(&mut prop_map, group);
-            self.bars.join_group(&source_qid, &group.source_qid);
+            let group = group.source_qid.clone();
+            self.bars.join_group(&source_qid, &group);
+            self.bars
+                .put_spot(&self.daemon, &group, &source_qid, &mut prop_map);
+            around = Some(group);
+        }
+        if control_kind == ControlKind::ButtonGroup {
+            let is_navigation = self.bars.is_navigation(&self.daemon, &source_qid);
+            toolbar::put_navigation(&mut prop_map, is_navigation);
         }
         if control_kind == ControlKind::ScrollView {
             let bars = (self.has_fixed_bars, self.has_left_bars);
@@ -444,6 +454,10 @@ impl StdinHandler {
         })?;
 
         debug!("expanded {control_kind:?} {source_qid}");
+        if let Some(group) = around {
+            self.bars
+                .settle_group(&mut self.stdout, &mut self.daemon, &group)?;
+        }
         self.bars
             .arrange_around(&mut self.stdout, &mut self.daemon, &source_qid)
     }
@@ -1417,6 +1431,18 @@ impl StdinHandler {
                 "stepper-look" => {
                     self.forms
                         .set_look(&mut self.stdout, "stepper", is("stacked"))?;
+                }
+                "navigation-look" => {
+                    if toolbar::set_round(is("round")) {
+                        let all = self.daemon.controls.values();
+                        let mut all = all.filter(|s| toolbar::can_be_round(s));
+                        Emitter::new(&mut self.stdout).frame(|em| {
+                            all.try_for_each(|s| match s.kind() {
+                                ControlKind::ButtonGroup => toolbar::patch_group(em, s),
+                                _ => toolbar::redraw_button(em, s),
+                            })
+                        })?;
+                    }
                 }
                 "dialog-padding" => self.alerts.set_around(match prop {
                     Prop::Value { value, .. } => value.parse().ok(),
@@ -3647,6 +3673,51 @@ mod tests {
             alone.contains("w-tool") && !alone.contains("-line"),
             "{alone}"
         );
+    }
+
+    /// Themes can have round buttons for going back and forward, without apps knowing about it.
+    #[test]
+    fn round_buttons_go_back_and_forward() {
+        let mut t = Test::new();
+        t.send("?expand 0 app:past kind=button-group separators");
+        let out = t.send("?expand 1 app:back kind=button in=app:past icon='sf:x fd:go-previous'");
+        has(&out, "skin-bubble-back skin-group-only");
+        let out = t.send("?expand 2 app:on kind=button in=app:past icon='fd:go-next' disabled");
+        has(&out, "skin-bubble-back skin-group-last");
+        // The other one isn't alone any more.
+        has(&out, "@view app_-back-back class=");
+        has(&out, "skin-bubble-back skin-group-first");
+        t.send("?expand 3 app:steps kind=button-group");
+        t.send("?expand 4 app:before kind=button in=app:steps icon='fd:go-previous'");
+        t.send("?expand 5 app:today kind=button in=app:steps label=Today");
+
+        let out = t.send("@appearance settings:look navigation-look=round");
+        has(
+            &out,
+            "@view app_-past-root class=\"flex-row items-center shrink-0 skin-navigation",
+        );
+        has(&out, "-icon app_-back-icon");
+        has(
+            &out,
+            "skin-navigation-button skin-navigation-button-disabled",
+        );
+        has(&out, "skin-navigation-sign skin-navigation-sign-disabled");
+        // There is something else between these.
+        has_not(&out, "app_-steps-root");
+        has_not(&out, "+view app_-before-");
+        let out = t.send("?expand 6 app:on kind=button in=app:past icon='fd:go-next'");
+        has_not(&out, "+icon");
+        has_not(&out, "@view");
+        // It isn't only for that any more.
+        let out = t.send("?expand 7 app:up kind=button in=app:past icon='fd:go-up'");
+        has(&out, "@view app_-past-root");
+        has(&out, "-view app_-back-arrow");
+        has(&out, "+icon app_-back-icon");
+        let out = t.send("-button app:up");
+        has(&out, "+view app_-back-arrow");
+        let out = t.send("@appearance settings:look ~navigation-look");
+        has(&out, "+icon app_-on-icon");
+        has_not(&out, "skin-navigation");
     }
 
     const BAR: &str = "?expand 0 app:bar kind=toolbar name=org.a window=w

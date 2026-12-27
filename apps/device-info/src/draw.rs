@@ -107,8 +107,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "sections", &list);
             };
@@ -254,9 +253,6 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
 }
 
 fn top(app: &App) -> Vec<Part> {
-    let space = Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-    });
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
@@ -269,7 +265,7 @@ fn top(app: &App) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     });
-    vec![space, find]
+    vec![split::search_row(find)]
 }
 
 fn side(look: &mut Look, app: &App, sections: &[(&'static str, Vec<Group>)], page: &mut Page) {

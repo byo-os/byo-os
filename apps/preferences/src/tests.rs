@@ -93,13 +93,22 @@ fn themes() {
         "+desktop-theme s:theme-b theme=b name=Beta schemes='light dark' surface='#ffffff'
          +desktop-theme s:theme-a theme=a name=Alpha schemes=light accent='#000080' window-buttons=right",
     );
-    has(&out, "+form-row theme-row");
+    // There is only the present one, until someone wants another.
+    has(&out, "+form-row theme-row label=Theme note=Default");
+    has(&out, "+view theme-now ");
+    has_not(&out, "+view style-");
+    has(&out, "+view scheme-dark");
+    has_not(&t.send("!pointerdown 0 style-1"), ".set");
+    let out = t.send("!press 0 theme-change");
+    has(&out, "+app-window themes-sheet");
+    has(&out, "content=Modern");
     has(&out, "+text style-0-label content=Default");
     has(&out, "+text style-1-label content=Alpha");
-    has(&out, "+view scheme-dark");
-    let out = t.send("!pointerdown 0 style-1 !pointerdown 1 style-0 !pointerdown 2 style-9");
+    has(&out, "+text style-2-label content=Beta");
+    let out = t.send("!pointerdown 1 style-1 !pointerdown 2 style-0 !pointerdown 3 style-9");
     has(&out, ".set s:look theme=a");
     has(&out, ".set s:look ~theme");
+    has(&t.send("!press 1 themes-done"), "-app-window themes-sheet");
     let out = t.send("@appearance s:look theme=a color-scheme=light accent='#000080'");
     has(&out, "note=\"Alpha only has a light appearance\"");
     has(&out, "note=\"Set by Alpha\"");
@@ -109,6 +118,78 @@ fn themes() {
     let out = t.send("@desktop-theme s:theme-a mistakes=\"Line 3: no\\nLine 4: no\"");
     has(&out, "ignored. Line 3: no\"");
     has(&t.send("@appearance s:look ~theme"), "+view scheme-dark");
+}
+
+#[test]
+fn choosing_a_theme_with_keys() {
+    let mut t = Test::with_settings();
+    t.send(
+        "+desktop-theme s:theme-x theme=own name=Own
+         +desktop-theme s:theme-c theme=cupertino-classic name='Cupertino Classic'
+         +desktop-theme s:theme-r theme=redmond-classic name='Redmond Classic'
+         +desktop-theme s:theme-v theme=redmond-vintage name='Redmond Vintage'
+         +desktop-theme s:standard standard preview=/none/light.png preview-dark=/none/dark.png",
+    );
+    let out = t.send("!press 0 theme-change");
+    // By family, and the oldest first
+    let names = [
+        "Default",
+        "\"Redmond Vintage\"",
+        "\"Redmond Classic\"",
+        "\"Cupertino Classic\"",
+        "Own",
+    ];
+    for (i, name) in names.iter().enumerate() {
+        has(&out, &format!("+text style-{i}-label content={name}"));
+    }
+    has(&out, "content=Others");
+    let out = t.send("!keydown 0 themes-body key=ArrowDown");
+    has(&out, ".set s:look theme=redmond-vintage");
+    has(&out, "!ack keydown 0 handled=true");
+    has(&out, ".reveal style-1");
+    t.send("@appearance s:look theme=redmond-vintage");
+    let out = t.send("!keydown 1 themes-body key=ArrowUp");
+    has(&out, ".set s:look ~theme");
+    has(
+        &t.send("!keydown 2 themes-body key=End"),
+        ".set s:look theme=own",
+    );
+    // It is narrower in a narrow window.
+    t.send("!close 0 themes-sheet !configure 0 settings width=360 height=600");
+    let out = t.send("!press 1 theme-change");
+    has(&out, "width=336");
+    let out = t.send("!keydown 3 themes-body key=Escape");
+    has(&out, "-app-window themes-sheet");
+}
+
+#[test]
+fn pictures_of_themes() {
+    let folder = std::env::temp_dir().join(format!("byo-theme-pictures-{}", std::process::id()));
+    std::fs::create_dir_all(&folder).unwrap();
+    let file = folder.join("a.png");
+    let picture = byo_kit::icons::Picture {
+        width: 8,
+        height: 5,
+        rgba: vec![255; 8 * 5 * 4],
+    };
+    std::fs::write(&file, picture.to_png().unwrap()).unwrap();
+    let mut t = Test::with_settings();
+    let theme = format!(
+        "+desktop-theme s:theme-a theme=a name=Alpha preview='{}' preview-version=",
+        file.display()
+    );
+    t.send(&format!("{theme}1"));
+    let out = t.send("@appearance s:look theme=a");
+    has(&out, "background-image=$img(");
+    has_not(&out, "+view theme-now-window");
+    // Another one takes its place.
+    let out = t.send(&format!("{theme}2"));
+    has(&out, "background-image=$img(");
+    has(&out, "a=d,d=I");
+    // Without one, it is drawn.
+    let out = t.send("+desktop-theme s:theme-a theme=a name=Alpha preview=/none/a.png");
+    has(&out, "+view theme-now-window");
+    std::fs::remove_dir_all(folder).unwrap();
 }
 
 #[test]
@@ -147,13 +228,16 @@ fn combinations_of_a_theme() {
         combinations()
     ));
     let out = t.send("@appearance s:look theme=a");
+    has(&out, "+form-row combos-row label=\"Color scheme\"");
     has(
         &out,
-        "+form-row combos-row label=\"Color scheme\" note=Standard",
+        "options=\"usual=Standard\\nsand=Sand\\nsaved:0=My own\"",
     );
-    has(&out, "+text combo-2-label content=\"My own\"");
+    has(&out, "icons=\"$img(");
+    has(&out, "value=usual");
     has_not(&out, "combos-delete");
-    let out = t.send("!pointerdown 0 combo-1 !pointerdown 1 combo-2 !pointerdown 2 combo-3");
+    has_not(&t.send("!change 10 combo value=custom"), ".set");
+    let out = t.send("!change 11 combo value=sand !change 12 combo value=saved:0");
     has(&out, ".set s:look colors-a=sand ~theme-accent");
     has(&out, ".set s:look colors-a=\"face=#d5ccbb\" ~theme-accent");
 
@@ -185,6 +269,8 @@ fn combinations_of_a_theme() {
     );
     has(&out, "-app-window colors-sheet");
 
+    let out = t.send("@desktop-theme s:theme-a colors-now=custom");
+    has(&out, "saved:0=My own\\ncustom=Custom\"");
     t.send("@desktop-theme s:theme-a colors-now=saved:0");
     has(
         &t.send("!press 10 combos-delete"),

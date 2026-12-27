@@ -107,8 +107,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", ROW.to_string()),
@@ -234,9 +233,6 @@ fn bar(app: &App) -> Vec<Part> {
 }
 
 fn side(app: &App) -> Vec<Part> {
-    let top = Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-    });
     let find = Part::new("view", "side-find", |id, page| {
         page.view(id, "w-full flex-row items-center gap-2", |page| {
             let props = [
@@ -263,8 +259,7 @@ fn side(app: &App) -> Vec<Part> {
         .fold((0, 0), |(down, up), t| (down + t.down, up + t.up));
     let speeds = format!("Down {} · Up {}", speed(down), speed(up));
     let mut all = vec![
-        top,
-        find,
+        split::search_row(find),
         text("side-speed", &speeds, "text-xs text-fg-muted w-full px-1"),
     ];
     // Narrow windows don't show what is next to the list, where this is said otherwise.

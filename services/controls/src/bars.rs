@@ -12,7 +12,7 @@ use byo::protocol::Prop;
 
 use crate::customize::Dialog;
 use crate::state::{Daemon, expansion_prefix, number};
-use crate::toolbar::{self, SOLID};
+use crate::toolbar::{self, SOLID, Spot};
 
 pub type Out<'a> = &'a mut dyn Write;
 pub type Em = Emitter<Vec<u8>>;
@@ -587,6 +587,71 @@ impl Bars {
         }
     }
 
+    /// The buttons of a group that there are, and what each has to know. `new` is one whose props aren't known yet.
+    fn spots(
+        &self,
+        daemon: &Daemon,
+        group: &str,
+        new: Option<(&str, &HashMap<String, String>)>,
+    ) -> Vec<(String, Spot)> {
+        let ids = self.groups.get(group).into_iter().flatten();
+        let props = |id: &String| match new {
+            Some((new, props)) if new == id => Some(props.clone()),
+            _ => daemon.get(id).map(|state| state.props.clone()),
+        };
+        let all: Vec<_> = ids
+            .filter_map(|id| Some((id.clone(), props(id)?)))
+            .collect();
+        let props: Vec<_> = all.iter().map(|(_, props)| props).collect();
+        let spots = toolbar::spots(&props);
+        let ids = all.into_iter().map(|(id, _)| id);
+        ids.zip(spots).collect()
+    }
+
+    /// Tell a button about its spot in a group, before it is drawn.
+    pub fn put_spot(
+        &self,
+        daemon: &Daemon,
+        group: &str,
+        id: &str,
+        props: &mut HashMap<String, String>,
+    ) {
+        let spots = self.spots(daemon, group, Some((id, props)));
+        if let Some((_, spot)) = spots.into_iter().find(|(button, _)| button == id) {
+            toolbar::put_spot(props, spot);
+        }
+    }
+
+    /// Whether all in a group go back or forward
+    pub fn is_navigation(&self, daemon: &Daemon, group: &str) -> bool {
+        let spots = self.spots(daemon, group, None);
+        spots.first().is_some_and(|(_, spot)| spot.is_navigation)
+    }
+
+    /// Others are in a group now, so the first or last one may be another.
+    pub fn settle_group(&self, out: Out, daemon: &mut Daemon, group: &str) -> io::Result<()> {
+        let spots = self.spots(daemon, group, None);
+        let is_navigation = spots.first().is_some_and(|(_, s)| s.is_navigation);
+        frame(out, |em| {
+            if let Some(state) = daemon.get_mut(group)
+                && toolbar::put_navigation(&mut state.props, is_navigation)
+            {
+                toolbar::patch_group(em, state)?;
+            }
+            for (id, spot) in spots {
+                let Some(state) = daemon.get_mut(&id) else {
+                    continue;
+                };
+                match toolbar::put_spot(&mut state.props, spot) {
+                    (_, true) => toolbar::redraw_button(em, state)?,
+                    (true, _) => toolbar::patch_button(em, state)?,
+                    _ => {}
+                }
+            }
+            Ok(())
+        })
+    }
+
     /// The buttons of something: itself, or those that are in it
     pub fn buttons_of(&self, item: &Item) -> Vec<String> {
         match item.kind.as_str() {
@@ -911,8 +976,14 @@ impl Bars {
     /// `id` can be anything with a name of ours. Returns whether it is only about us.
     pub fn destroy(&mut self, out: Out, daemon: &mut Daemon, id: &str) -> io::Result<bool> {
         self.groups.remove(id);
-        for buttons in self.groups.values_mut() {
-            buttons.retain(|b| b != id);
+        let has = |(group, buttons): (&String, &Vec<String>)| {
+            buttons.iter().any(|b| b == id).then(|| group.clone())
+        };
+        if let Some(group) = self.groups.iter().find_map(has) {
+            if let Some(buttons) = self.groups.get_mut(&group) {
+                buttons.retain(|b| b != id);
+            }
+            self.settle_group(out, daemon, &group)?;
         }
         let place = self.places.get(id).cloned();
         self.leave(id);

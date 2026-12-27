@@ -9,6 +9,7 @@ use byo_kit::page::{Page, flag_if};
 use byo_kit::props::get;
 
 use crate::screens::On;
+use crate::taskbar::StartLook;
 use crate::{Item, Launcher, Object, draw, is, taskbar, text};
 
 /// Something in the dock: 44 pixels, with 4 around it, and the dot below. Themes can have others, see [`Tiles`].
@@ -387,7 +388,7 @@ impl Launcher {
         let height = hint("taskbar-height").parse().ok();
         let size = |name| hint(name).parse().ok();
         let tiles = Tiles::new(size("dock-tile"), size("dock-gap"), size("dock-margin"));
-        let is_round = hint("start-look") == "round";
+        let start = StartLook::parse(hint("start-look"));
         let is_flush = is_taskbar && hint("panel-look") == "taskbar";
         let wanted = self.place.wanted;
         let side = match wanted.unwrap_or_else(|| Side::parse(hint("dock-side"))) {
@@ -407,15 +408,15 @@ impl Launcher {
             false => 0.0,
         };
         let taskbar = is_taskbar.then(|| taskbar::thickness(side, height));
+        let has_other_start = self.set_start_look(start);
         let place = &mut self.place;
         let old = (place.side, place.taskbar, place.has_icons, place.below);
         let is_new = old != (side, taskbar, has_icons, below)
-            || self.taskbar.is_round != is_round
+            || has_other_start
             || place.is_flush != is_flush
             || place.tiles != tiles;
         place.is_flush = is_flush;
         place.tiles = tiles;
-        self.taskbar.is_round = is_round;
         (place.side, place.taskbar, place.below) = (side, taskbar, below);
         place.has_icons = has_icons;
         is_new

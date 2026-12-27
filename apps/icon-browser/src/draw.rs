@@ -119,8 +119,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "rows", &list);
             };
@@ -298,22 +297,18 @@ fn do_button(name: &str, label: &str, is_disabled: bool, page: &mut Page) {
 
 /// What is above the list at the side
 fn top(app: &App) -> Vec<Part> {
-    let mut all = vec![
-        Part::new("view", "side-space", |id, page| {
-            page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-        }),
-        Part::new("text-field", app.field(), |id, page| {
-            let props = [
-                val("placeholder", "Search"),
-                val("purpose", "search"),
-                val("spelling", "off"),
-                val("events", "input,change"),
-                val("variant", "bubble"),
-                val("class", "w-full"),
-            ];
-            page.put("text-field", id, &props);
-        }),
-    ];
+    let field = Part::new("text-field", app.field(), |id, page| {
+        let props = [
+            val("placeholder", "Search"),
+            val("purpose", "search"),
+            val("spelling", "off"),
+            val("events", "input,change"),
+            val("variant", "bubble"),
+            val("class", "w-full"),
+        ];
+        page.put("text-field", id, &props);
+    });
+    let mut all = vec![split::search_row(field)];
     if app.is_narrow() && !app.text.is_empty() {
         let label = format!("Show {} Icons", thousands(app.shown.len()));
         all.push(Part::new("button", "do-results", |_, page| {

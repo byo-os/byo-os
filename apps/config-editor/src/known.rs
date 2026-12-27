@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 321] = [
+static KEYS: [Known; 324] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -176,8 +176,8 @@ static KEYS: [Known; 321] = [
         "The corners of window frames. If empty, the theme decides."),
     key("appearance", "sheet-look", "''", &["", "sheet", "window", "box"],
         "How dialogs of a window appear: as sheets below its toolbar, as separate windows in front of it, or as boxes in the middle of the screen. If empty, the theme decides."),
-    key("appearance", "window-animation", "''", &["", "zoom", "fade", "none"],
-        "How windows open and close. If empty, the theme decides."),
+    key("appearance", "window-animation", "''", &["", "zoom", "fade", "glass", "outlines", "minimize-outlines", "title", "none"],
+        "How windows open, close and are minimized. With “outlines”, outlines fly between icons and windows, and with “title”, a title bar flies between windows and the taskbar. If empty, the theme decides."),
     key("appearance", "window-zoom", "''", &["", "fit", "fill"],
         "Whether the zoom button and double-clicking a title bar fit the window to its content or fill the screen. If empty, the theme decides."),
     key("appearance", "titlebar-height", "''", &[],
@@ -214,6 +214,8 @@ static KEYS: [Known; 321] = [
         "The style of tabs in windows and dialogs. If empty, the theme decides."),
     key("appearance", "select-look", "''", &["", "menu", "list"],
         "What pop-up buttons open: a menu, or a list of the same width. If empty, the theme decides."),
+    key("appearance", "navigation-look", "''", &["", "group", "round"],
+        "The style of Back and Forward in toolbars: buttons like all others, or two round ones. If empty, the theme decides."),
     key("appearance", "stepper-look", "''", &["", "sides", "stacked"],
         "The position of the buttons of steppers. If empty, the theme decides."),
     key("appearance", "switch-look", "''", &["", "slide", "button"],
@@ -680,6 +682,8 @@ static KEYS: [Known; 321] = [
         "Open files fitted to the window, or at their actual size."),
     key("viewer", "pages", "true", &[],
         "Show page thumbnails in the sidebar."),
+    key("viewer", "checks", "true", &[],
+        "Show a grid behind transparent images."),
     key("wallpapers", "source", "'off'", &["off", "commons", "artic", "met"],
         "Who online wallpapers come from: Wikimedia Commons, the Art Institute of Chicago or The Met. The source can see your IP address."),
     key("wallpapers", "topic", "''", &[],
@@ -706,6 +710,8 @@ static KEYS: [Known; 321] = [
         "The side that window buttons are on, unless “window-buttons” in “appearance” or the theme overrides it."),
     key("windows", "handle", "'auto'", &["auto", "always", "never"],
         "When windows in full screen have a gesture bar at the bottom: swipe up to show all windows, or sideways to switch spaces. With “auto”, it appears once you use a touchscreen."),
+    key("windows", "spaces", "'separate'", &["separate", "together"],
+        "Whether each display has its own spaces, or all of them switch spaces together."),
     key("windows", "menu-bars", "''", &[],
         "Apps whose menus are next to each other or behind a button, if the theme leaves that open, such as byo-notes=bar byo-paint=button."),
     key("windows", "corner-top-left", "'none'", &["none", "windows", "app-windows", "desktop"],

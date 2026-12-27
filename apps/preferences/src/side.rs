@@ -8,7 +8,7 @@ use crate::pages::{Found, Info, find};
 /// The field to search in. It stays, while what is below it changes.
 pub fn draw_field(page: &mut Page) {
     let props = [
-        val("class", "w-full shrink-0 px-sidebar pt-2 pb-2"),
+        val("class", "w-full shrink-0 p-sidebar"),
         // The arrows lead to what was found.
         val("events", "keydown capture"),
     ];

@@ -127,6 +127,10 @@ const MADE: [Made; 5] = [
         &[
             ("zoom", "Fade and zoom"),
             ("fade", "Fade"),
+            ("glass", "Fade and tilt"),
+            ("outlines", "Outlines"),
+            ("minimize-outlines", "Outlines when minimizing"),
+            ("title", "Moving title bar"),
             ("none", "None"),
         ],
     ),
@@ -184,7 +188,7 @@ pub fn draw(
             themes.draw(look, page);
         }
         if let Some(theme) = theme {
-            crate::colors::draw(theme, page);
+            crate::colors::draw(theme, themes.swatches(), page);
         }
         let note = only.map_or(String::new(), |only| {
             format!("{name} only has a {only} appearance")

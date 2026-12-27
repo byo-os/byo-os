@@ -4,7 +4,7 @@ use byo::Prop;
 use byo_kit::form::remove;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
-use byo_kit::share;
+use byo_kit::{share, split};
 
 use super::{APP, Maps, STOPS, Shelf};
 use crate::canvas::Canvas;
@@ -340,22 +340,27 @@ fn field(id: &str, hint: &str, value: Option<&str>) -> Part {
 
 /// What is above the list
 pub fn top(maps: &Maps) -> Vec<Part> {
-    let space = match maps.is_narrow() {
-        true => "w-full h-3 shrink-0",
-        false => "w-full h-safe-top-or-3 shrink-0",
+    let space = |class: &'static str| {
+        Part::new("view", "top-space", |id, page| {
+            page.view(id, class, |_| ());
+        })
     };
-    let mut all = vec![Part::new("view", "top-space", |id, page| {
-        page.view(id, space, |_| ());
-    })];
+    let mut all = match (maps.is_narrow(), maps.is_routing) {
+        (true, _) => vec![space("w-full h-3 shrink-0")],
+        (_, true) => vec![space("w-full h-safe-top-or-3 shrink-0")],
+        // The row with the field has it.
+        _ => Vec::new(),
+    };
     match (maps.is_routing, &maps.chosen) {
         (true, _) if maps.is_following => all.extend(follow(maps)),
         (true, _) => all.extend(directions(maps)),
         (false, chosen) => {
-            all.push(field(
-                "find",
-                "Search for a place or address",
-                maps.typed.as_deref(),
-            ));
+            let hint = "Search for a place or address";
+            let field = field("find", hint, maps.typed.as_deref());
+            all.push(match maps.is_narrow() {
+                true => field,
+                false => split::search_row(field),
+            });
             match chosen {
                 Some(spot) => all.push(details(maps, spot)),
                 None if maps.results.is_none() => all.push(shelf(maps)),

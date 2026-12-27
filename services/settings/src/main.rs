@@ -262,7 +262,7 @@ impl Settings {
             let (colors, saved) = (of("colors", id), of("saved-colors", id));
             theme.listed_with(id, &accent, colors, saved)
         });
-        let mut new: BTreeMap<_, _> = listed.collect();
+        let mut new: BTreeMap<_, _> = listed.chain(self.themes.standard()).collect();
         match theme {
             Some(theme) => {
                 new.extend(theme.objects(&accent, get(props, "contrast") == Some("high")));

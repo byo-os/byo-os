@@ -12,6 +12,14 @@ use crate::page::{Page, Part};
 /// The object that both are in
 const SPLIT: &str = "split";
 
+/// The class of a view with the field to search in and so on, above the list of a sidebar. Themes can have a border around
+/// that list, and this has the same without a color, so that both are equally wide inside.
+pub const ABOVE_LIST: &str = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2 skin-source-list border-y-0 \
+     border-transparent bg-none bg-transparent edge-none";
+
+/// The row of that field. If nothing else follows, the space below the field is that of the row, without the padding.
+const SEARCH: &str = "w-full shrink-0 flex-row items-center min-h-toolbar -mb-2";
+
 /// What there is space for
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub enum Panes {
@@ -141,6 +149,29 @@ pub fn with_toggle(mut bar: Vec<Part>, panes: Panes) -> Vec<Part> {
     bar
 }
 
+/// The field to search in, as the first thing above the list of a sidebar. It is in the middle of a row that is as high
+/// as the toolbar next to it, so that the list starts where the content does. If the buttons of the window are there, the
+/// row is below them. It goes into a view with [`ABOVE_LIST`].
+pub fn search_row(field: Part) -> Part {
+    row(field, "pt-safe")
+}
+
+/// The same in a list between the sidebar and the content, where no buttons are
+pub fn search_row_beside(field: Part) -> Part {
+    row(field, "")
+}
+
+fn row(field: Part, space: &str) -> Part {
+    // Apps make another field to empty it, and that needs another row.
+    let id = format!("{}-row", field.id());
+    Part::new("view", id.clone(), |_, page| {
+        page.view(&id, format!("{SEARCH} {space}").trim_end(), |page| {
+            let class = "w-full flex-row items-center py-sidebar";
+            page.view(&format!("{id}-in"), class, |page| field.draw(page));
+        });
+    })
+}
+
 /// The button for a `navigation-view` that is called `id`
 pub fn toggle(id: &str) -> Part {
     let props: [Prop; 5] = [
@@ -158,6 +189,24 @@ pub fn toggle(id: &str) -> Part {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_field_above_a_list() {
+        let field = |id: &str| {
+            Part::new("text-field", id, |id, page| {
+                page.put("text-field", id, &[]);
+            })
+        };
+        let mut page = Page::new(());
+        search_row(field("find-0")).draw(&mut page);
+        search_row_beside(field("find-1")).draw(&mut page);
+        let out = String::from_utf8(page.commands).unwrap();
+        let (first, second) = out.split_once("+view find-1-row ").unwrap();
+        assert!(first.contains("+view find-0-row class=\"w-full"), "{out}");
+        assert!(first.contains("min-h-toolbar") && first.contains("pt-safe"));
+        assert!(first.contains("+text-field find-0"));
+        assert!(second.contains("min-h-toolbar") && !second.contains("pt-safe"));
+    }
 
     #[test]
     fn both_and_one() {

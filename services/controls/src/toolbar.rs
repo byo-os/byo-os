@@ -2,7 +2,7 @@
 
 use std::collections::HashMap;
 use std::io::{self, Write};
-use std::sync::atomic::{AtomicU32, Ordering};
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 
 use byo::emitter::Emitter;
 use byo::protocol::Prop;
@@ -10,11 +10,17 @@ use byo::protocol::Prop;
 use crate::bars::Place;
 use crate::expand::sign_of;
 use crate::keys;
+use crate::signs::Sign;
 use crate::state::{ControlKind, ControlState};
 
 /// What a button in a group knows about that. An app can't use names like these.
 const GROUP_SIZE: &str = "group:size";
 const GROUP_LINES: &str = "group:separators";
+/// `first`, `middle`, `last` or `only`
+const GROUP_AT: &str = "group:at";
+
+/// All that is in a group goes back or forward. The group knows that as well as its buttons.
+const IS_NAVIGATION: &str = "group:navigation";
 
 /// Where something is in a toolbar
 const ORDER: &str = "bar:order";
@@ -50,6 +56,90 @@ pub fn put_into(props: &mut HashMap<String, String>, group: &ControlState) {
     props.insert(GROUP_SIZE.to_owned(), size);
     if is_set(&group.props, "separators") {
         props.insert(GROUP_LINES.to_owned(), String::new());
+    }
+}
+
+/// Where a button is in its group
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Spot {
+    at: &'static str,
+    pub is_navigation: bool,
+}
+
+/// The spots of the buttons of a group, whose props these are
+pub fn spots(buttons: &[&HashMap<String, String>]) -> Vec<Spot> {
+    let is_navigation = !buttons.is_empty() && buttons.iter().all(|b| way(b).is_some());
+    let last = buttons.len().saturating_sub(1);
+    let spot = |i: usize| Spot {
+        at: match i {
+            0 if last == 0 => "only",
+            0 => "first",
+            _ if i == last => "last",
+            _ => "middle",
+        },
+        is_navigation,
+    };
+    (0..buttons.len()).map(spot).collect()
+}
+
+/// Tell a button about its spot. Returns whether that is new, and whether it has to be drawn in another way.
+pub fn put_spot(props: &mut HashMap<String, String>, spot: Spot) -> (bool, bool) {
+    let old = props.insert(GROUP_AT.to_owned(), spot.at.to_owned());
+    let is_new = old.is_none_or(|old| old != spot.at);
+    (is_new, put_navigation(props, spot.is_navigation))
+}
+
+/// Tell a group whether it is for going back and forward. Returns whether it looks different now, which it only does if
+/// the theme has round buttons for that.
+pub fn put_navigation(props: &mut HashMap<String, String>, is_it: bool) -> bool {
+    let was_it = props.contains_key(IS_NAVIGATION);
+    match is_it {
+        true => props.insert(IS_NAVIGATION.to_owned(), String::new()),
+        false => props.remove(IS_NAVIGATION),
+    };
+    was_it != is_it && IS_ROUND.load(Ordering::Relaxed)
+}
+
+/// Whether the theme has round buttons for going back and forward
+static IS_ROUND: AtomicBool = AtomicBool::new(false);
+
+/// Returns whether that is new.
+pub fn set_round(is_round: bool) -> bool {
+    IS_ROUND.swap(is_round, Ordering::Relaxed) != is_round
+}
+
+/// Where a button goes, as its icon says. Apps don't have to know that themes care about it.
+fn way(props: &HashMap<String, String>) -> Option<Sign> {
+    let icon = props.get("icon")?;
+    icon.split_whitespace().find_map(|name| match name {
+        "fd:go-previous" | "sf:arrow.left" | "sf:chevron.left" => Some(Sign::Back),
+        "fd:go-next" | "sf:arrow.right" | "sf:chevron.right" => Some(Sign::Forward),
+        _ => None,
+    })
+}
+
+/// The arrow of a button that can be round
+fn round_sign(button: &ControlState) -> Option<Sign> {
+    let props = &button.props;
+    // Alone, it is in the toolbar of a narrow window, and goes back to the list.
+    let can_be_it = match props.contains_key(GROUP_SIZE) {
+        true => props.contains_key(IS_NAVIGATION),
+        false => props.contains_key(IN_BAR) && !props.contains_key("tone"),
+    };
+    way(props).filter(|_| can_be_it)
+}
+
+/// The same, if the theme has those
+fn arrow(button: &ControlState) -> Option<Sign> {
+    round_sign(button).filter(|_| IS_ROUND.load(Ordering::Relaxed))
+}
+
+/// Whether it looks different depending on `set_round`
+pub fn can_be_round(state: &ControlState) -> bool {
+    match state.kind() {
+        ControlKind::Button => is_ours(state) && round_sign(state).is_some(),
+        ControlKind::ButtonGroup => state.props.contains_key(IS_NAVIGATION),
+        _ => false,
     }
 }
 
@@ -114,11 +204,14 @@ fn group_class(group: &ControlState) -> String {
     let class = group.props.get("class").map_or("", String::as_str);
     // The line of the first button is cut off, as it is to the left of it.
     let is_solid = is_set(&group.props, SOLID);
+    let shown = hidden(group);
+    if group.props.contains_key(IS_NAVIGATION) && IS_ROUND.load(Ordering::Relaxed) {
+        return format!("flex-row items-center shrink-0 skin-navigation {class} {shown}");
+    }
     let skins = bubble_skins("group", group.disabled, is_solid);
     // Where nothing separates them, what is selected has to stand out from it.
     let has_lines = is_set(&group.props, "separators") && !group.disabled && !is_solid;
     let lines = if has_lines { "skin-group-lines" } else { "" };
-    let shown = hidden(group);
     format!("flex-row h-tool shrink-0 overflow-clip {skins} {lines} {class} {shown}")
 }
 
@@ -150,6 +243,7 @@ pub fn draw_sample<W: Write>(
         ControlState::new(kind, id, &props)
     };
     let draw = |em: &mut Emitter<W>, group: Option<&ControlState>| {
+        // They know their spots already, as they are those of the toolbar.
         for (n, props) in buttons.iter().enumerate() {
             let mut button = sample(ControlKind::Button, &format!("{id}-b{n}"), props);
             button.props.remove(IN_BAR);
@@ -213,6 +307,14 @@ fn tone(button: &ControlState) -> Option<&str> {
 pub fn root_class(button: &ControlState) -> String {
     let props = &button.props;
     let is_alone = !props.contains_key(GROUP_SIZE);
+    if arrow(button).is_some() {
+        // A bit larger than the others
+        let size = HEIGHT.load(Ordering::Relaxed) + 2;
+        return format!(
+            "relative w-[{size}px] h-[{size}px] shrink-0 flex-row items-center justify-center {}",
+            hidden(button)
+        );
+    }
     let has_picture = props.contains_key("icon") || sign_of(button).is_some();
     let width = match (has_picture, is_alone) {
         (true, true) => "w-tool",
@@ -237,6 +339,8 @@ pub fn root_class(button: &ControlState) -> String {
         (Some("sm"), true) => ("h-7", if width == "w-tool" { "w-7" } else { "px-2.5" }),
         (Some("lg"), true) => ("h-10", if width == "w-tool" { "w-10" } else { "px-4" }),
         (Some("xl"), true) => ("h-12", if width == "w-tool" { "w-12" } else { "px-5" }),
+        // Within the border that the group may have, so that nothing of it is cut off
+        (_, false) => ("h-full", width),
         _ => ("h-tool", width),
     };
     // What the app says about its place and size counts more. Toolbars decide that themselves.
@@ -253,6 +357,30 @@ pub fn root_class(button: &ControlState) -> String {
 /// What is behind the icon
 fn back_class(button: &ControlState) -> String {
     let is_alone = !button.props.contains_key(GROUP_SIZE);
+    // The group cuts off what is outside of it, so this is around what is inside.
+    let ring = if button.shows_focus() {
+        "skin-button-focus"
+    } else {
+        ""
+    };
+    if arrow(button).is_some() {
+        let is_pressed = button.pressed() || is_set(&button.props, "pressed");
+        let state = match (is_pressed, button.hover()) {
+            _ if button.disabled => "skin-navigation-button-disabled",
+            (true, _) => "skin-navigation-button-pressed",
+            (_, true) => "skin-navigation-button-hover",
+            _ => "",
+        };
+        return format!(
+            "absolute inset-0 pointer-events-none skin-navigation-button {state} {ring}"
+        );
+    }
+    let at = match button.props.get(GROUP_AT).map(String::as_str) {
+        Some("first") if !is_alone => "skin-group-first",
+        Some("last") if !is_alone => "skin-group-last",
+        Some("only") if !is_alone => "skin-group-only",
+        _ => "",
+    };
     let place = if is_alone {
         "inset-0"
     } else {
@@ -268,13 +396,7 @@ fn back_class(button: &ControlState) -> String {
         (_, true) => "skin-bubble-hover",
         _ => "",
     };
-    // The group cuts off what is outside of it, so this is around what is inside.
-    let ring = if button.shows_focus() {
-        "skin-button-focus"
-    } else {
-        ""
-    };
-    format!("absolute {place} pointer-events-none skin-bubble-back {state} {ring}")
+    format!("absolute {place} pointer-events-none skin-bubble-back {at} {state} {ring}")
 }
 
 pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
@@ -307,54 +429,93 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         root.push(Prop::val("aria-label", label.clone()));
     }
     em.upsert_with("view", &part(button, "root"), &root, |em| {
-        if props.contains_key(GROUP_LINES) {
-            let line =
-                "absolute left-[-1px] top-1/4 w-px h-1/2 pointer-events-none skin-group-line";
-            em.upsert("view", &part(button, "line"), &[class(line.to_owned())])?;
-        }
-        em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
-        let faint = if button.disabled { "opacity-35" } else { "" };
-        if let Some(sign) = sign {
-            let look = format!("relative flex pointer-events-none {faint}");
-            return em.upsert_with("view", &part(button, "signs"), &[class(look)], |em| {
-                sign.draw_in(em, true, "skin-button-sign", |name| {
-                    part(button, &format!("sign-{name}"))
-                })
-            });
-        }
-        if let Some(icon) = props.get("icon") {
-            let is_small = props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
-            let icon = [
-                Prop::val("name", icon.clone()),
-                Prop::val("size", icon_size(is_small).to_string()),
-                class(format!("relative pointer-events-none {faint}")),
-                Prop::flag("accent"),
-            ];
-            return em.upsert("icon", &part(button, "icon"), &icon);
-        }
-        let label = props.get("label").cloned().unwrap_or_default();
-        let size = match props.get("size").map(String::as_str) {
-            Some("sm") => "text-xs",
-            Some("lg") => "text-base",
-            Some("xl") => "text-xl",
-            _ => "text-sm",
+        draw_inside(em, button)
+    })
+}
+
+fn draw_inside<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    let props = &button.props;
+    let class = |class: String| Prop::val("class", class);
+    let arrow = arrow(button);
+    if props.contains_key(GROUP_LINES) && arrow.is_none() {
+        let line = "absolute left-[-1px] top-1/4 w-px h-1/2 pointer-events-none skin-group-line";
+        em.upsert("view", &part(button, "line"), &[class(line.to_owned())])?;
+    }
+    em.upsert("view", &part(button, "back"), &[class(back_class(button))])?;
+    if let Some(arrow) = arrow {
+        let look = "relative flex pointer-events-none skin-navigation-arrow".to_owned();
+        let color = match button.disabled {
+            true => "skin-navigation-sign skin-navigation-sign-disabled",
+            false => "skin-navigation-sign",
         };
-        let color = match tone(button) {
-            Some("accent") => "skin-bubble-accent-label",
-            Some("danger") => "skin-bubble-danger-label",
-            _ if button.disabled => "skin-bubble-label-disabled",
-            _ => "",
-        };
-        let look = format!(
-            "relative {size} whitespace-nowrap pointer-events-none skin-bubble-label {color}"
-        );
-        let label = [Prop::val("content", label), class(look)];
-        em.upsert("text", &part(button, "label"), &label)
+        return em.upsert_with("view", &part(button, "arrow"), &[class(look)], |em| {
+            arrow.draw_in(em, true, color, |name| {
+                part(button, &format!("arrow-{name}"))
+            })
+        });
+    }
+    let faint = if button.disabled { "opacity-35" } else { "" };
+    if let Some(sign) = sign_of(button) {
+        let look = format!("relative flex pointer-events-none {faint}");
+        return em.upsert_with("view", &part(button, "signs"), &[class(look)], |em| {
+            sign.draw_in(em, true, "skin-button-sign", |name| {
+                part(button, &format!("sign-{name}"))
+            })
+        });
+    }
+    if let Some(icon) = props.get("icon") {
+        let is_small = props.get(GROUP_SIZE).is_some_and(|s| s == "sm");
+        let icon = [
+            Prop::val("name", icon.clone()),
+            Prop::val("size", icon_size(is_small).to_string()),
+            class(format!("relative pointer-events-none {faint}")),
+            Prop::flag("accent"),
+        ];
+        return em.upsert("icon", &part(button, "icon"), &icon);
+    }
+    let label = props.get("label").cloned().unwrap_or_default();
+    let size = match props.get("size").map(String::as_str) {
+        Some("sm") => "text-xs",
+        Some("lg") => "text-base",
+        Some("xl") => "text-xl",
+        _ => "text-sm",
+    };
+    let color = match tone(button) {
+        Some("accent") => "skin-bubble-accent-label",
+        Some("danger") => "skin-bubble-danger-label",
+        _ if button.disabled => "skin-bubble-label-disabled",
+        _ => "",
+    };
+    let look =
+        format!("relative {size} whitespace-nowrap pointer-events-none skin-bubble-label {color}");
+    let label = [Prop::val("content", label), class(look)];
+    em.upsert("text", &part(button, "label"), &label)
+}
+
+/// It is round now, or not any more. What was in it before is drawn in another way. This is only for those with an icon
+/// that says where they go.
+pub fn redraw_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    match arrow(button) {
+        Some(_) => {
+            em.destroy("icon", &part(button, "icon"))?;
+            if button.props.contains_key(GROUP_LINES) {
+                em.destroy("view", &part(button, "line"))?;
+            }
+        }
+        None => em.destroy("view", &part(button, "arrow"))?,
+    }
+    let class = [Prop::val("class", root_class(button))];
+    em.patch_with("view", &part(button, "root"), &class, |em| {
+        draw_inside(em, button)
     })
 }
 
 /// Its icon has another size now.
 pub fn patch_icon<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
+    if arrow(button).is_some() {
+        let class = Prop::val("class", root_class(button));
+        return em.patch("view", &part(button, "root"), &[class]);
+    }
     if !button.props.contains_key("icon") || sign_of(button).is_some() {
         return Ok(());
     }

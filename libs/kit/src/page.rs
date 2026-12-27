@@ -232,6 +232,10 @@ impl Part {
         }
     }
 
+    pub fn id(&self) -> &str {
+        &self.id
+    }
+
     /// Put it into another one.
     pub fn draw(self, page: &mut Page) {
         page.commands.extend(self.commands);

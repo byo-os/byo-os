@@ -34,7 +34,8 @@ In the domain `dock`:
 | `previews` | small pictures of windows, for both |
 
 Themes say with `dock-look` which one it is for those who haven't chosen, and with `taskbar-height` how high it is.
-With `start-look=round`, the button for all apps is only its icon in a circle, except in a column. What it looks like
+With `start-look=round`, the button for all apps is only its icon in a circle, except in a column, and with `start-look=logo`, it is
+only the logo in its colors, which `assets/byo-logo.png` is. What it looks like
 are [skins](../../assets/themes/THEMES.md).
 
 ## Icons on the desktop

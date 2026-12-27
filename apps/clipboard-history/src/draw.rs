@@ -73,8 +73,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
-                page.view("side-top", class, |_| ());
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", look::ROW.to_string()),
@@ -174,9 +173,6 @@ fn bar(app: &App) -> Vec<Part> {
 }
 
 fn side(app: &App) -> Vec<Part> {
-    let top = Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-    });
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
@@ -195,7 +191,7 @@ fn side(app: &App) -> Vec<Part> {
         val("class", "w-full"),
     ];
     let kind = Part::new("select", "kind", |id, page| page.put("select", id, &props));
-    let mut all = vec![top, find, kind];
+    let mut all = vec![split::search_row(find), kind];
     let note = match (&app.settings, &app.service) {
         (_, None) => "",
         (s, _) if !s.has_history => "Clipboard history is off. You can turn it on in Settings.",

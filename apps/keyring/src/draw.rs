@@ -91,11 +91,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                page.view(
-                    "side-top",
-                    "w-full flex-col shrink-0 px-sidebar gap-2 pb-2",
-                    |_| (),
-                );
+                page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),
                     val("item-height", "52"),
@@ -231,9 +227,6 @@ fn select(id: &str, options: &str, value: &str, page: &mut Page) {
 }
 
 fn side(keyring: &Keyring) -> Vec<Part> {
-    let top = Part::new("view", "side-space", |id, page| {
-        page.view(id, "w-full h-safe-top-or-3 shrink-0", |_| ());
-    });
     let find = Part::new("text-field", "find", |id, page| {
         let props = [
             val("placeholder", "Search"),
@@ -257,7 +250,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
     let filter = Part::new("select", "filter", |id, page| {
         select(id, &options, &keyring.filter, page);
     });
-    let mut all = vec![top, find, filter];
+    let mut all = vec![split::search_row(find), filter];
     if keyring.vaults.len() > 1 {
         all.insert(1, vaults(keyring));
     }

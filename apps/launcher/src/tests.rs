@@ -706,6 +706,14 @@ fn a_taskbar_instead_of_the_dock() {
     assert!(t.launcher.place.taskbar.is_none());
     let out = t.send("+appearance settings:appearance dock-look=taskbar taskbar-height=30");
     has(&out, "+reserve space top=62 dock");
+    let out = t.send(
+        "+appearance settings:appearance dock-look=taskbar taskbar-height=30 start-look=logo",
+    );
+    has(&out, "+view all-logo");
+    // The picture comes before what shows it, and only once.
+    assert!(out.find("\x1b_G").unwrap() < out.find("all-logo").unwrap());
+    let out = t.send("+appearance settings:appearance dock-look=taskbar taskbar-height=30");
+    assert!(out.contains("BYO/OS") && !out.contains("\x1b_G"), "{out}");
 }
 
 #[test]

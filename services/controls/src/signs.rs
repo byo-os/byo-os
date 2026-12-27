@@ -24,6 +24,9 @@ pub enum Sign {
     /// A loudspeaker
     Playing,
     Muted,
+    /// Thick arrows, for round buttons in toolbars
+    Back,
+    Forward,
 }
 
 type Part = (&'static str, Vec<Prop>);
@@ -40,9 +43,19 @@ fn place(name: &'static str, class: &str, rect: [f64; 4]) -> Part {
 }
 
 /// A line that is turned around its middle, which is at `x` and `y`. `color` is a class.
-fn line(name: &'static str, length: f64, (x, y): (f64, f64), turn: i32, color: &str) -> Part {
+fn line(name: &'static str, length: f64, at: (f64, f64), turn: i32, color: &str) -> Part {
+    thick_line(name, (length, 1.5), at, turn, color)
+}
+
+fn thick_line(
+    name: &'static str,
+    (length, thick): (f64, f64),
+    (x, y): (f64, f64),
+    turn: i32,
+    color: &str,
+) -> Part {
     // Edges are only smooth within a view, so there is a transparent border around it.
-    let (thick, around) = (1.5, 1.0);
+    let around = 1.0;
     let left = x - length / 2.0 - around;
     let top = y - thick / 2.0 - around;
     // Layout rounds to whole pixels, so the rest is only moved.
@@ -80,6 +93,8 @@ impl Sign {
             Self::Dot => "dot",
             Self::Playing => "playing",
             Self::Muted => "muted",
+            Self::Back => "back",
+            Self::Forward => "forward",
         }
     }
 
@@ -109,6 +124,32 @@ impl Sign {
                 "rounded-full rounded-always bg-fg-muted",
                 [3.0, 3.0, 6.0, 6.0],
             )],
+            Self::Back | Self::Forward => {
+                // Where it points to, which way that is, and the middle of its two short sides
+                let (tip, way) = match self {
+                    Self::Back => (0.5, 1.0),
+                    _ => (11.5, -1.0),
+                };
+                let (long, short) = ((10.5, 2.5), (8.0, 2.5));
+                let half = 2.5;
+                vec![
+                    thick_line("a", long, (tip + way * 6.0, 6.0), 0, color),
+                    thick_line(
+                        "b",
+                        short,
+                        (tip + way * (half + 0.8), 6.0 - half),
+                        -45 * way as i32,
+                        color,
+                    ),
+                    thick_line(
+                        "c",
+                        short,
+                        (tip + way * (half + 0.8), 6.0 + half),
+                        45 * way as i32,
+                        color,
+                    ),
+                ]
+            }
             Self::Playing | Self::Muted => {
                 vec![place("a", "bg-fg-muted", [0.0, 4.0, 3.0, 4.0])]
             }

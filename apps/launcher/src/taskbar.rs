@@ -7,7 +7,8 @@
 use std::ops::Range;
 
 use byo::Prop;
-use byo_kit::out::val;
+use byo_kit::icons;
+use byo_kit::out::{Image, val};
 use byo_kit::page::{Page, Part, Parts, cut};
 use byo_kit::props::{get, number};
 
@@ -28,6 +29,11 @@ const GAP: f64 = 3.0;
 /// A line, with the space around it
 const LINE: f64 = 9.0;
 const START: f64 = 100.0;
+/// Our logo in the button for all apps: how high it is, how wide, and what is at both sides of it
+const LOGO: (f64, f64, f64) = (16.0, 35.0, 11.0);
+const LOGO_PICTURE: &[u8] = include_bytes!("../../../assets/byo-logo.png");
+/// It is larger than that on screens with a scale.
+const LOGO_PIXELS: u32 = 93;
 /// Of everything if it is a column
 const ROW: f64 = 32.0;
 const ARROW: f64 = 18.0;
@@ -48,6 +54,28 @@ enum Grouping {
     Full,
     Always,
     Never,
+}
+
+/// What is on the button for all apps, see `start-look` of themes
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum StartLook {
+    /// An icon and our name
+    #[default]
+    Label,
+    /// Only the icon, in a circle. In a column, there is space for the name next to it.
+    Round,
+    /// Only our logo, in its colors
+    Logo,
+}
+
+impl StartLook {
+    pub fn parse(name: &str) -> Self {
+        match name {
+            "round" => Self::Round,
+            "logo" => Self::Logo,
+            _ => Self::Label,
+        }
+    }
 }
 
 pub fn thickness(side: Side, height: Option<f64>) -> f64 {
@@ -77,8 +105,7 @@ struct Shape {
     long: f64,
     thick: f64,
     is_row: bool,
-    /// The button for all apps is only its icon, in a circle.
-    is_round: bool,
+    start: StartLook,
     /// What someone else has at the end takes this much of its length.
     status: f64,
 }
@@ -129,9 +156,10 @@ impl Shape {
     }
 
     fn start(&self) -> f64 {
-        match (self.is_row, self.is_round) {
-            (true, true) => self.across(),
-            (true, false) => START,
+        match (self.is_row, self.start) {
+            (true, StartLook::Round) => self.across(),
+            (true, StartLook::Label) => START,
+            (true, StartLook::Logo) => LOGO.1 + 2.0 * LOGO.2,
             (false, _) => ROW,
         }
     }
@@ -266,8 +294,10 @@ pub struct Button {
 pub struct Taskbar {
     /// `dock`, `taskbar` or `icons`. Anything else leaves it to the theme.
     style: String,
-    /// The theme wants a round button for all apps, see `start-look`.
-    pub is_round: bool,
+    /// What the theme wants the button for all apps to be
+    pub start: StartLook,
+    /// Our logo, once a theme has wanted it there
+    logo: Option<Image>,
     /// Apps that are kept in the dock aren't there.
     has_no_pins: bool,
     grouping: Grouping,
@@ -453,6 +483,15 @@ fn button_class(is_pressed: bool, is_hovered: bool, wants_attention: bool) -> St
 }
 
 impl Launcher {
+    /// Returns whether it was another one.
+    pub fn set_start_look(&mut self, look: StartLook) -> bool {
+        if look == StartLook::Logo && self.taskbar.logo.is_none() {
+            let picture = icons::decode(LOGO_PICTURE, LOGO_PIXELS);
+            self.taskbar.logo = picture.map(|p| self.out.lock().upload(&p));
+        }
+        std::mem::replace(&mut self.taskbar.start, look) != look
+    }
+
     fn shape(&self) -> Shape {
         let is_row = self.place.side.is_level();
         Shape {
@@ -462,7 +501,7 @@ impl Launcher {
             },
             thick: self.place.taskbar.unwrap_or(USUAL),
             is_row,
-            is_round: self.taskbar.is_round,
+            start: self.taskbar.start,
             status: self.status.length,
         }
     }
@@ -894,8 +933,18 @@ impl Launcher {
         let class = format!("flex-row items-center justify-center gap-1.5 {states}");
         let small = look.shape.is_row && look.shape.thick < 36.0;
         // In a column, there is space for the name next to it.
-        let is_alone = look.shape.is_round && look.shape.is_row;
+        let is_alone = look.shape.start == StartLook::Round && look.shape.is_row;
+        let logo = self.taskbar.logo.as_ref();
+        let logo = logo.filter(|_| look.shape.start == StartLook::Logo);
         look.part("all", area, None, (&class, HOVERS), |_, page| {
+            if let Some(logo) = logo {
+                let class = format!(
+                    "shrink-0 w-[{}px] h-[{}px] rounded-[3px] pointer-events-none",
+                    LOGO.1, LOGO.0
+                );
+                let props = [val("class", class), logo.prop("background-image")];
+                return page.put("view", "all-logo", &props);
+            }
             let size = if small { "16" } else { "20" };
             let name = "fd:org.byo.Launcher sf:square.grid.3x3.fill";
             page.put("icon", "all-icon", &[val("name", name), val("size", size)]);
@@ -1088,7 +1137,7 @@ mod tests {
         long: 1000.0,
         thick: 40.0,
         is_row: true,
-        is_round: false,
+        start: StartLook::Label,
         status: 0.0,
     };
 
@@ -1137,12 +1186,22 @@ mod tests {
     #[test]
     fn a_round_button_for_all_apps() {
         let shape = Shape {
-            is_round: true,
+            start: StartLook::Round,
             ..ROW_SHAPE
         };
         let plan = Plan::new(&shape, 1, 0, 1, 0);
         assert_eq!(plan.area(Spot::Start), Some([4.0, 4.0, 32.0, 32.0]));
         assert_eq!(plan.area(Spot::Pin(0)), Some([39.0, 4.0, 32.0, 32.0]));
+        // As wide as the logo, with some space at both sides
+        let shape = Shape {
+            start: StartLook::Logo,
+            ..ROW_SHAPE
+        };
+        let plan = Plan::new(&shape, 1, 0, 1, 0);
+        assert_eq!(plan.area(Spot::Start), Some([4.0, 4.0, 57.0, 32.0]));
+        assert_eq!(plan.area(Spot::Pin(0)), Some([64.0, 4.0, 32.0, 32.0]));
+        assert_eq!(StartLook::parse("logo"), StartLook::Logo);
+        assert_eq!(StartLook::parse("other"), StartLook::Label);
     }
 
     #[test]
@@ -1151,7 +1210,7 @@ mod tests {
             long: 800.0,
             thick: COLUMN,
             is_row: false,
-            is_round: false,
+            start: StartLook::Label,
             status: 0.0,
         };
         assert_eq!(shape.lanes(), 4);
