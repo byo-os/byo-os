@@ -16,6 +16,9 @@ window-signs = "squares"
 sheet-look = "window"
 dock-look = "taskbar"
 taskbar-height = 40
+# The clock is at the end of the taskbar, and there is nothing at the top.
+panel-look = "taskbar"
+menu-bar = "window"
 start-look = "round"
 # 30 px with the frame above it
 titlebar-height = 22
@@ -357,6 +360,7 @@ menu-arrow = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,trans
 menu-arrow-active = "w-[4px] h-[7px] bg-[conic-gradient(from_221.4deg_at_100%_50%,transparent_0%,fg_1.5%,fg_25.5%,transparent_27%_100%)]"
 menu-separator = "h-[2px] my-[3px] edge-[#e0e0e0_#ffffff]"
 menu-bar = "bg-[linear-gradient(to_bottom,#ffffff_0%_20%,#f1f4fa_25%,#f1f4fa_43%,#d4dbee_48%,#e6eaf6_100%)]"
+window-menu-bar = "bg-[linear-gradient(to_bottom,#ffffff_0%_20%,#f1f4fa_25%,#f1f4fa_43%,#d4dbee_48%,#e6eaf6_100%)]"
 menu-bar-item = "rounded-[3px] border border-transparent"
 menu-bar-item-active = "bg-linear-to-b from-[#e3ecf9] to-[#c4d8f1] border-[#9db8d9] inside-fg-normal"
 menu-bar-label = "text-fg"
@@ -372,6 +376,8 @@ taskbar-button-attention = "bg-[linear-gradient(to_bottom,#ffe9b8,#ffc65c_48%,#f
 start-button = "rounded-full border border-black/50 bg-[linear-gradient(to_bottom,#e4f3fc,#8fc4ea_48%,#4a92cc_50%,#a4e2f7)] edge-[#ffffff99] shadow-md inside-fg-normal"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#a9cfe8,#5f9fce_48%,#2f76b3_50%,#6fbfe6)]"
 launcher = "rounded-[7px] backdrop-blur-[14px] bg-raised/92 border border-black/50 edge-[#ffffff99] shadow-xl contrast-more:bg-raised"
+launcher-item = "rounded-[3px] border border-transparent"
+launcher-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 
 # Windows. Only the frame is glass: one pane that is as large as the window, behind the title bar and the toolbar. So there is
 # nothing in between, and the content begins below the bar.

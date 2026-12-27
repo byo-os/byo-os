@@ -12,6 +12,7 @@ use byo::Prop;
 use byo_kit::order;
 
 use crate::draw::{self, HEIGHT, LOOK, Look, Part, Places};
+use crate::taskbar::{Area, Side};
 use crate::{Object, Panel, controls, is, prop, tasks, text, weather, windows};
 
 /// The settings, in the domain `panel`
@@ -44,6 +45,9 @@ const TALL: f64 = 40.0;
 const AROUND: f64 = 5.0;
 /// How far below the bar one can drop something, so that it still goes there
 const OUT: f64 = 28.0;
+/// In a taskbar: around everything, and how much of it icons and the clock take at most
+pub const PAD: f64 = 4.0;
+const SHARE: f64 = 0.4;
 
 /// How long icons take to go back, with some more
 const SETTLES: Duration = Duration::from_millis(250);
@@ -211,6 +215,12 @@ pub struct Tray {
     told: Vec<Vec<Prop>>,
     /// The class of the card, as it was sent
     card: String,
+    /// Where the bar is in the taskbar, if it is there
+    pub area: Option<Area>,
+    /// That has just gone, with the bar in it. There may be a new one already.
+    pub is_lost: bool,
+    /// The taskbar was told to stay.
+    pub is_holding: bool,
 }
 
 /// A small button, for something that there is nothing in now
@@ -290,15 +300,11 @@ impl Tray {
     fn arrange(&mut self, entries: &[Entry]) {
         let slots: Vec<&str> = shown(entries).map(|e| e.slot.as_str()).collect();
         let old = self.rest.len();
-        let count = match self.widths.get("bar") {
+        let count = match self.room() {
             // Nothing moves away from the pointer.
             _ if self.is_carrying() => old,
             None => 0,
-            Some(bar) => {
-                let clock = self.widths.get("time").copied().unwrap_or(CLOCK);
-                let menus = self.widths.get("menus").copied().unwrap_or(0.0);
-                let all = bar - 2.0 * EDGE - clock;
-                let room = (all - menus - SPACE).max(LEAST).min(all);
+            Some(room) => {
                 let least = self.too_many(&slots, room);
                 let most = self.too_many(&slots, room - SLACK).max(least);
                 old.clamp(least, most)
@@ -309,11 +315,50 @@ impl Tray {
         self.is_open &= !self.rest.is_empty();
     }
 
+    /// The bar has a new place, and so another size.
+    pub fn forget_bar(&mut self) {
+        self.widths.remove("bar");
+        self.is_holding = false;
+    }
+
+    fn clock(&self) -> f64 {
+        self.widths.get("time").copied().unwrap_or(CLOCK)
+    }
+
+    /// How much space there is for icons, once that is known
+    fn room(&self) -> Option<f64> {
+        if let Some(area) = &self.area {
+            return Some(match area.side.is_level() {
+                true => (area.width * SHARE - 2.0 * PAD - self.clock()).max(LEAST),
+                // The clock is below them.
+                false => area.width - 2.0 * PAD + GAP,
+            });
+        }
+        let menus = self.widths.get("menus").copied().unwrap_or(0.0);
+        let all = self.widths.get("bar")? - 2.0 * EDGE - self.clock();
+        Some((all - menus - SPACE).max(LEAST).min(all))
+    }
+
+    /// Where what the bar is in ends on the right
+    fn right(&self) -> f64 {
+        match &self.area {
+            Some(area) => area.x + area.width,
+            None => self.widths.get("bar").copied().unwrap_or(0.0),
+        }
+    }
+
+    /// Where the clock begins, or whatever is after the last icon and its gap
+    fn end(&self) -> f64 {
+        match &self.area {
+            Some(area) if !area.side.is_level() => self.right() - PAD + GAP,
+            Some(_) => self.right() - PAD - self.clock(),
+            None => self.right() - EDGE - self.clock(),
+        }
+    }
+
     /// Where the icons in the bar begin, from the left to the right, and then where what is after them does
     fn places(&self, slots: &[&str]) -> Vec<f64> {
-        let bar = self.widths.get("bar").copied().unwrap_or(0.0);
-        let clock = self.widths.get("time").copied().unwrap_or(CLOCK);
-        let mut at = bar - EDGE - clock;
+        let mut at = self.end();
         let mut places = vec![at];
         for slot in slots.iter().rev() {
             at -= self.width(slot) + GAP;
@@ -327,10 +372,46 @@ impl Tray {
     fn card(&self, bar: &[&str]) -> (f64, f64) {
         let width: f64 = self.rest.iter().map(|s| self.width(s) + GAP).sum();
         let width = width - GAP + 2.0 * AROUND;
+        match &self.area {
+            Some(area) if area.side == Side::Left => {
+                let left = area.x + area.width + EDGE;
+                return (left, left + width);
+            }
+            Some(area) if area.side == Side::Right => {
+                return (area.x - EDGE - width, area.x - EDGE);
+            }
+            _ => {}
+        }
         // Below the arrow
         let right = self.places(bar)[0] - GAP;
         let left = (right - width).max(EDGE);
         (left, left + width)
+    }
+
+    /// From where to where the card is, from the top
+    fn card_rows(&self) -> std::ops::Range<f64> {
+        let top = match &self.area {
+            None => TOP,
+            Some(area) => match area.side {
+                Side::Top => area.y + area.height + GAP,
+                Side::Bottom => area.y - GAP - TALL,
+                Side::Left | Side::Right => area.y + area.height - EDGE - TALL,
+            },
+        };
+        top..top + TALL
+    }
+
+    /// The pointer is too far away from the bar for something to go there.
+    fn is_far(&self, x: f64, y: f64) -> bool {
+        match &self.area {
+            None => y > HEIGHT as f64 + OUT,
+            Some(area) => match area.side {
+                Side::Top => y > area.y + area.height + OUT,
+                Side::Bottom => y < area.y - OUT,
+                Side::Left => x > area.x + area.width + OUT,
+                Side::Right => x < area.x - OUT,
+            },
+        }
     }
 
     /// The class of what the rest is in
@@ -339,11 +420,25 @@ impl Tray {
             return "hidden".to_owned();
         }
         let slots: Vec<&str> = shown(entries).map(|e| e.slot.as_str()).collect();
-        let (_, right) = self.card(&slots[self.rest.len().min(slots.len())..]);
-        let bar = self.widths.get("bar").copied().unwrap_or(0.0);
-        let right = (bar - right).max(EDGE);
+        let (left, right) = self.card(&slots[self.rest.len().min(slots.len())..]);
+        let right = (self.right() - right).max(EDGE);
+        let at = match &self.area {
+            None => format!("top-[{TOP}px] right-[{right:.0}px]"),
+            Some(area) => match area.side {
+                Side::Top => {
+                    let top = self.card_rows().start;
+                    format!("top-[{top:.0}px] right-[{right:.0}px]")
+                }
+                Side::Bottom => {
+                    let far = area.height + GAP;
+                    format!("bottom-[{far:.0}px] right-[{right:.0}px]")
+                }
+                Side::Left => format!("bottom-[{EDGE}px] left-[{left:.0}px]"),
+                Side::Right => format!("bottom-[{EDGE}px] right-[{right:.0}px]"),
+            },
+        };
         format!(
-            "absolute top-[{TOP}px] right-[{right:.0}px] h-[{TALL}px] px-1 flex flex-row items-center \
+            "absolute {at} h-[{TALL}px] px-1 flex flex-row items-center \
              gap-1 pointer-events-auto {}",
             LOOK.card
         )
@@ -371,9 +466,11 @@ impl Tray {
         // Some stay next to the clock.
         let bar = &bar[..bar.iter().filter(|e| !e.is_fixed).count()];
         let (left, right) = self.card(&slots);
-        let is_on_card =
-            self.is_open && (left..right).contains(&x) && (HEIGHT as f64..TOP + TALL).contains(&y);
-        if !is_on_card && y > HEIGHT as f64 + OUT {
+        // Also between it and the bar
+        let rows = self.card_rows();
+        let rows = rows.start - GAP..rows.end;
+        let is_on_card = self.is_open && (left..right).contains(&x) && rows.contains(&y);
+        if !is_on_card && self.is_far(x, y) {
             return nowhere();
         }
         let row = if is_on_card { rest } else { bar };
@@ -473,7 +570,14 @@ pub fn places(tray: &Tray, entries: &[Entry], look: &Look, clock: Part) -> Place
         let arrow = format!(
             "+view more events=\"click, pointerdown\"
                 class=\"flex items-center justify-center flex-none w-7 h-6 skin-menu-bar-item {back}\" {{
-                +icon more-i name=\"sf:chevron.down fd:pan-down\" size=14 class=\"pointer-events-none\" }}"
+                +icon more-i name=\"{}\" size=14 class=\"pointer-events-none\" }}",
+            // Where the card opens
+            match tray.area.as_ref().map(|a| a.side) {
+                None | Some(Side::Top) => "sf:chevron.down fd:pan-down",
+                Some(Side::Bottom) => "sf:chevron.up fd:pan-up",
+                Some(Side::Left) => "sf:chevron.right fd:pan-end",
+                Some(Side::Right) => "sf:chevron.left fd:pan-start",
+            }
         );
         right.push(tray.slot("slot-more", true));
         inside.push(("slot-more".to_owned(), vec![Part::new("more", arrow)]));
@@ -493,8 +597,15 @@ pub fn places(tray: &Tray, entries: &[Entry], look: &Look, clock: Part) -> Place
             false => inside.push((entry.slot.clone(), part)),
         }
     }
-    right.push(clock);
+    // In a column, it is below the icons.
+    let is_below = tray.area.as_ref().is_some_and(|a| !a.side.is_level());
+    let mut below = Vec::new();
+    match is_below {
+        true => below.push(clock),
+        false => right.push(clock),
+    }
     let mut places = vec![("right".to_owned(), right), ("rest".to_owned(), rest)];
+    places.push(("clock-place".to_owned(), below));
     places.extend(inside);
     if tray.is_carrying() {
         places.push((HELD.to_owned(), held));
@@ -904,7 +1015,7 @@ impl<W: Write> Panel<W> {
         Some(carried)
     }
 
-    fn put_icon_back(&mut self, now: Instant) {
+    pub fn put_icon_back(&mut self, now: Instant) {
         if self.end_carrying(now).is_some() {
             self.tray.settles_until = Some(now + SETTLES);
         }

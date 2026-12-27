@@ -279,7 +279,7 @@ command = "cargo run -p byo-hardware"
 [[process]]
 name = "panel"
 command = "cargo run -p byo-panel"
-rules = ["allow start *", "allow end *"]
+rules = ["allow start *", "allow end *", "allow ask status-area?*"]
 profile = ["hardware", "calendar", "weather"]
 
 # Pictures from the web for the desktop. It asks nobody before someone has chosen a source.
@@ -306,6 +306,8 @@ rules = ["allow event menu-item!activate"]
 name = "launcher"
 command = "cargo run -p byo-launcher"
 profile = "previews"
+# The clock and the tray icons are at the end of its taskbar.
+rules = ["allow make status-area"]
 
 # Apps launched at startup
 # [[process]]

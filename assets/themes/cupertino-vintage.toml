@@ -386,6 +386,8 @@ taskbar-button-attention = "bg-black inside-fg-white"
 start-button = "rounded-control border border-black bg-control inside-fg-normal"
 start-button-pressed = "bg-black inside-fg-white"
 launcher = "bg-surface border border-black"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-black inside-fg-white"
 
 # Windows
 window = "bg-surface shadow-[3px_3px_0px_black]"

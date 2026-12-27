@@ -30,6 +30,9 @@ overscroll = "off"
 scroll-arrows = "together"
 scroll-bar-side = "left"
 dock-side = "right"
+# Tiles that touch
+dock-tile = 64
+dock-gap = 0
 taskbar-height = 32
 menu-look = "plain"
 group-look = "etched"
@@ -392,6 +395,8 @@ taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-normal"
 start-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light,edge-darker_control]"
 launcher = "bg-surface edge-[edge-light_edge-darker,control_edge-dark]"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-white inside-fg-black"
 
 # Windows
 window = "bg-surface"

@@ -335,7 +335,7 @@ Where ours are is a setting. In the domain `dock`, `position` is `bottom`, `left
 a [taskbar](../../apps/launcher/TASKBAR.md), `autohide` hides the dock until the pointer is at that edge, and with `minimize-into-app`, windows that are minimized
 are only in the icon of their app. In the domain `panel`, `hide` is `never`, `fullscreen` or `always`: when
 the menu bar is only there if the pointer is at the top. Both can be reached like that in the full screen.
-The key for the menu bar (⌘F10) shows it, too.
+The keys for the menu bar (⌘F10 and ⌃F2) show it, too.
 
 What has to be in front of everything, such as the candidates of an input method, should have
 an `order` of more than 1000000.
@@ -413,7 +413,7 @@ something else, such as the Mac that the desktop runs on. There is one object th
 | `.deactivate`       | Has no window be the active one, as someone uses the desktop. `byo-desktop` sends it |
 
 The flags `overview` and `desktop-shown` say what is shown now, and `title-bar-used` that someone uses the
-title bar of a window [in the full screen](#panels). The active window stays active while
+title bar of a window [in the full screen](#panels). `desktop-used` says that no window is active because someone uses the desktop. The active window stays active while
 the desktop is shown. As soon as another one is used, all of them are back.
 
 `byo-panel` has a menu for this, and `byo-launcher` the menu of the dock and two

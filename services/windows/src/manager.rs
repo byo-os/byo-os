@@ -63,6 +63,8 @@ pub struct Peek {
 pub struct Manager {
     /// What others know
     told: Option<Vec<Prop>>,
+    /// No window is active, as someone uses what is behind all of them.
+    is_desktop_used: bool,
     /// The window that a menu is open for
     menu: Option<String>,
     /// The window whose buttons stay as they are while their menu is open, and whether the pointer isn't at
@@ -120,6 +122,7 @@ impl Daemon {
 
     /// Someone uses what is behind all windows.
     pub fn deactivate(&mut self) -> io::Result<()> {
+        self.manager.is_desktop_used = true;
         let active = self.stack.iter().filter(|w| self.windows[*w].active);
         for w in active.cloned().collect::<Vec<_>>() {
             self.windows.get_mut(&w).expect("it is there").active = false;
@@ -173,6 +176,8 @@ impl Daemon {
         flag_if(&mut props, "title-bar-used", self.uses_full_bar());
         // The one that someone uses
         props.extend(self.screen_prop(self.spaces.current));
+        self.manager.is_desktop_used &= self.active().is_none();
+        flag_if(&mut props, "desktop-used", self.manager.is_desktop_used);
         if self.manager.told.as_ref() != Some(&props) {
             em.upsert("window-manager", MANAGER, &props)?;
             self.manager.told = Some(props);

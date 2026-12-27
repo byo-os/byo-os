@@ -90,6 +90,8 @@ impl<W: Write> Panel<W> {
     /// Whether the bar isn't always there now
     fn can_hide(&self) -> bool {
         match self.windows.hide {
+            // It hides together with the taskbar.
+            _ if self.tray.area.is_some() => false,
             Hide::Never => false,
             Hide::Fullscreen => self.is_full(),
             Hide::Always => true,
@@ -120,10 +122,21 @@ impl<W: Write> Panel<W> {
     /// What a bar takes from its screen
     pub fn reserves(&self) -> String {
         match self.windows.hide {
+            _ if self.tray.area.is_some() => "side=top".to_owned(),
             Hide::Never => format!("top={HEIGHT} always"),
             Hide::Fullscreen => format!("top={HEIGHT}"),
             Hide::Always => "side=top".to_owned(),
         }
+    }
+
+    /// Something of the panel is open, so the taskbar with it has to stay.
+    pub fn uses_taskbar(&self) -> bool {
+        self.has_card() || self.windows.is_open || self.popup.is_some() || self.tray.is_carrying()
+    }
+
+    /// The bar is a new one.
+    pub fn forget_bar(&mut self) {
+        self.windows.placed.insert_str(0, "new ");
     }
 
     pub fn always_hides(&self) -> bool {
@@ -185,11 +198,14 @@ impl<W: Write> Panel<W> {
     /// Put the bar where it should be now, and what makes it come back.
     pub fn place_bar(&mut self) {
         let can_hide = self.can_hide();
-        let is_hidden = can_hide && !self.windows.is_revealed;
+        let is_hidden = match &self.tray.area {
+            Some(area) => area.is_hidden,
+            None => can_hide && !self.windows.is_revealed,
+        };
         // Windows in the full screen are above 600000. The bar is always above those, so that one sees how it
         // goes away.
         let is_full = self.is_full();
-        let is_over = is_full && !is_hidden && self.can_hide();
+        let is_over = is_full && !is_hidden && can_hide;
         let above = if is_full && !is_hidden { 100_000 } else { 0 };
         let bar = if is_full { 650_000 } else { 550_000 };
         let up = if is_hidden { -(HEIGHT as i32) - 4 } else { 0 };
@@ -198,8 +214,12 @@ impl<W: Write> Panel<W> {
             true => "none",
             false => "translate-y 220ms ease-out",
         };
+        let own = match self.tray.area {
+            Some(_) => String::new(),
+            None => format!("@view bar order={bar} translate-y={up} transition=\"{moves}\""),
+        };
         let mut commands = format!(
-            "@view bar order={bar} translate-y={up} transition=\"{moves}\"
+            "{own}
              @view under order={} @view notes order={} @view rest order={}\n",
             549_000 + above,
             549_500 + above,

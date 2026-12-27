@@ -9,6 +9,7 @@ mod preview;
 mod reorder;
 mod screens;
 mod stacks;
+mod status;
 mod taskbar;
 
 use std::collections::HashMap;
@@ -30,6 +31,7 @@ use icons::Icons;
 use place::{Place, Side};
 use preview::Preview;
 use reorder::{Carried, Thing};
+use status::Status;
 use taskbar::Taskbar;
 
 const OBSERVED: [&str; 14] = [
@@ -121,8 +123,6 @@ enum Does {
     Console,
     Quit,
     Keep(bool),
-    /// Something of the menu of the computer
-    System(&'static str),
     /// Folders in the dock: show them in Files, or have them there no longer
     OpenFolder(usize),
     DropFolder(usize),
@@ -197,6 +197,7 @@ struct Launcher {
     height: f64,
     place: Place,
     taskbar: Taskbar,
+    status: Status,
     icons: Icons,
     preview: Preview,
     /// Files that fit what is searched for, and the last request for them
@@ -258,6 +259,7 @@ impl Launcher {
             height: 800.0,
             place: Place::default(),
             taskbar: Taskbar::default(),
+            status: Status::default(),
             icons: Icons::default(),
             preview: Preview::default(),
             files_found: Vec::new(),
@@ -497,6 +499,9 @@ impl Launcher {
             return;
         }
         self.is_open = is_open;
+        if is_open {
+            self.status.press();
+        }
         self.preview.cancel();
         self.query.clear();
         self.find_files();
@@ -738,7 +743,6 @@ impl Launcher {
                 self.launch(app, action.as_deref(), is_new, seat);
             }
             Does::Keep(is_kept) => self.keep(app, is_kept),
-            Does::System(name) => self.choose_system(name, seat),
             Does::Windows(message) => self.ask_windows(message, seat),
             Does::AppWindows => {
                 let items = self.items();
@@ -829,6 +833,9 @@ impl Launcher {
     fn event(&mut self, kind: &str, view: &str, props: &[Prop]) -> bool {
         let seat = get(props, "seat");
         let button = get(props, "button").unwrap_or("0");
+        if self.status_event(kind, view, props) {
+            return true;
+        }
         if let (Some(app), "click") = (view.strip_prefix("pick-"), kind) {
             // As with what is used often, and what was found, one click is enough.
             if button == "0" && self.is_open {
@@ -949,15 +956,7 @@ impl Launcher {
                 self.choose_system("settings", seat);
             }
             ("click", "foot", _) if view == "foot-power" => {
-                let all = [
-                    ("lock", "Lock Screen"),
-                    ("sleep", "Sleep"),
-                    ("restart", "Restart…"),
-                    ("off", "Shut Down…"),
-                    ("logout", "Log Out…"),
-                ];
-                let all = all.map(|(n, label)| (Some(Does::System(n)), label.to_owned(), false));
-                self.show_menu("", &all, &[val("at", view)], seat);
+                self.open_system_menu(view, seat);
             }
             ("activate", "key", _) => self.open(!self.is_open, seat),
             ("click", "all", _) if button == "0" => self.open(!self.is_open, seat),
@@ -1048,8 +1047,13 @@ impl Launcher {
                 }
             }
             ("close", "menu", _) => {
-                self.menu = None;
+                let menu = self.menu.take();
                 self.out.batch(|em| em.destroy("popup", "menu"));
+                // Something in the menu of the computer was chosen, which does that itself.
+                let is_system = menu.is_some_and(|(app, all)| app.is_empty() && all.is_empty());
+                if is_system && get(props, "reason") == Some("done") {
+                    self.open(false, seat);
+                }
             }
             ("click", "result", Some(at)) => {
                 if let Some(found) = self.found().get(at) {
@@ -1144,6 +1148,12 @@ impl Launcher {
                 } if kind.as_str() == "measure" => {
                     self.icon_measured(seq, &props);
                 }
+                Command::Message {
+                    kind,
+                    target,
+                    props,
+                    ..
+                } if kind.as_str() == "hold" => self.hold_status(local(&target), &props),
                 Command::Response {
                     kind, seq, props, ..
                 } if kind.as_str() == "search" => {
@@ -1193,6 +1203,7 @@ impl Launcher {
         self.clear_taskbar(&mut page);
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);
+        self.tell_status(&mut page);
         self.draw_taskbar(&items, &mut page);
         self.draw_icons(&mut page);
         self.draw_preview(&items, &minis, &mut page);

@@ -11,7 +11,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, number};
 
-use crate::place::{GAP, Slot};
+use crate::place::Slot;
 use crate::{Item, Launcher, draw, taskbar, text, write};
 
 /// What follows the pointer
@@ -84,7 +84,8 @@ impl Launcher {
         if self.place.taskbar.is_some() {
             return self.task_row(thing, items);
         }
-        let length = |slot: Slot| slot.length(self.place.side) + GAP;
+        let tiles = self.place.tiles;
+        let length = |slot: Slot| slot.length(self.place.side, &tiles) + tiles.gap;
         let name = match thing {
             Thing::App(name) => name,
             Thing::Task(_) => return None,
@@ -247,7 +248,7 @@ impl Launcher {
         let around = if self.place.taskbar.is_some() {
             0.0
         } else {
-            4.0
+            self.place.tiles.around()
         };
         let place = |inside: f64| format!("{:.1}", around - inside);
         let mut drag = vec![

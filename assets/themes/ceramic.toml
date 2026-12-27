@@ -28,7 +28,7 @@ window-frame-bottom = 6
 window-animation = "none"
 menu-bar = "window"
 menu-bar-height = 24
-panel-look = "corner"
+panel-look = "taskbar"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "together"
@@ -368,6 +368,7 @@ menu-bar-item = "rounded-[3px] border border-transparent"
 menu-bar-item-active = "bg-linear-to-b from-white via-selected to-selected border-[#8c8c84] inside-fg-black"
 menu-bar-label = "text-fg"
 panel-corner = "border border-line-strong"
+panel-taskbar = "edge-[line_#ffffff]"
 
 dock = "p-1.5 bg-linear-to-b from-white via-surface to-[#d0cec6] border border-line-strong"
 taskbar = "bg-[linear-gradient(to_bottom,#ffffff_0%,surface_30%,#d0cec6_100%)]"
@@ -378,6 +379,8 @@ taskbar-button-attention = "bg-none bg-selected inside-fg-black"
 start-button = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#fcfaf6_0%,control_45%,#d8d2c8_100%)] edge-[#ffffff_#b8b2a8] inside-fg-normal"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#c4beb4_0%,#dcd6cc_40%,#e8e2d8_100%)]"
 launcher = "rounded-t-[4px] bg-raised border border-line-strong shadow-[2px_2px_0px_#00000030]"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-selected inside-fg-black"
 
 # Windows
 window = "bg-transparent"

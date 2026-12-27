@@ -39,7 +39,7 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
     ),
     ("menu-bar", &["global", "window", "vertical"]),
     ("menu-bar-style", &["titles", "button"]),
-    ("panel-look", &["bar", "corner"]),
+    ("panel-look", &["bar", "corner", "taskbar"]),
     ("scroll-bar-side", &["right", "left"]),
     ("dock-side", &["bottom", "left", "right"]),
     ("window-title", &["center", "left"]),
@@ -70,7 +70,7 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 11] = [
+const FRAMES: [(&str, f64, f64); 13] = [
     ("file-icon-size", 32.0, 96.0),
     ("titlebar-height", 16.0, 48.0),
     ("titlebar-raise", 0.0, 10.0),
@@ -82,6 +82,8 @@ const FRAMES: [(&str, f64, f64); 11] = [
     ("window-frame-top", 1.0, 8.0),
     ("window-frame-bottom", 1.0, 12.0),
     ("taskbar-height", 28.0, 48.0),
+    ("dock-tile", 48.0, 80.0),
+    ("dock-gap", 0.0, 8.0),
 ];
 
 pub const COLORS: [&str; 49] = [

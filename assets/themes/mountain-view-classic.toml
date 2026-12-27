@@ -381,6 +381,8 @@ taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "rounded-full bg-control edge-[edge-light_edge-dark] inside-fg-normal"
 start-button-pressed = "bg-control-pressed edge-[edge-dark_edge-light]"
 launcher = "bg-surface edge-[edge-light_edge-dark]"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-control-pressed edge-[edge-dark_edge-light] inside-fg-normal"
 
 # Windows
 window = "bg-surface"

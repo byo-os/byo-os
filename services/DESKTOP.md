@@ -27,6 +27,7 @@ What is here applies to all of them:
 | `task`                        | [What takes long](#tasks)               | `org.kde.JobViewServerV2`, `com.canonical.Unity.LauncherEntry` |
 | `tray-item`                   | [Tray icons](#tray-icons)               | `StatusNotifierItem` |
 | `tray-entry`, `dock-entry`    | [Which icons there are, and their order](#which-icons-there-are-and-their-order) |  |
+| `status-area`                 | [The end of a taskbar](#the-end-of-a-taskbar), for the clock and icons |  |
 | `menu`, `menu-item`           | [Menus](#menus), and [menu bars](#menu-bars) | `com.canonical.dbusmenu`, `org.gtk.Menus` |
 | `commands`, `command`         | [What the active app can do](../apps/commands/COMMANDS.md) |                     |
 | `app-actions`                 | [What apps can do](dbus/DBUS.md#menu-bars), and [what has the focus](#edit-and-window) | `org.gtk.Actions` |
@@ -181,6 +182,25 @@ opens them in a card. Icons can be dragged out of there, too, and then others go
 The dock, which can also be a [taskbar](../apps/launcher/TASKBAR.md), is alike: apps and folders can be dragged, and one that only runs is kept if it is dropped among those that are. The
 apps are in the list `apps` of the domain `dock`, and `dock-entry` objects have the `name`, `label` and `order` of each.
 
+### The end of a taskbar
+
+With `panel-look=taskbar`, `byo-panel` isn't at the top of the screen. Its icons and the clock are at the end of the taskbar, which may be of
+another program. That one says where:
+
+```
++status-area status view=status-place side=bottom x=0 y=1050 width=1920 height=30
+```
+
+- `view` is a view at the end of the taskbar that is as wide as what is in it, or as high if the taskbar is a column. The panel puts its own view
+  there, with `@view launcher:status-place { … }`. The taskbar hears how large that is with `!resize`, and its buttons end before it.
+- `side`, `x`, `y`, `width` and `height` are where the taskbar is on its screen, and `screen` says which one that is if there are several.
+  What the panel opens is next to the taskbar.
+- `hidden` says that the taskbar is out of the way now.
+- `pressed` is another number each time that something else in the taskbar is pressed while something of the panel is open, which closes then.
+
+The panel sends `.hold launcher:status on=true` when something of it opens, and `on=false` when nothing is open any more. Until then the taskbar doesn't
+hide. If the object goes, the panel is at the top right, as with `panel-look=corner`. Apps can't make a `status-area`.
+
 ## Menus
 
 ```
@@ -313,7 +333,8 @@ those of the app get into the menus of `byo-menus`. Whoever shows menus uses `by
 
 ### The menu of the computer
 
-Whoever has a menu for the computer itself, such as the panel, makes a `system-menu`. Others can
+Whoever has a menu for the computer itself, such as the panel, makes a `system-menu`. `menu` is the `menu` with its items, which
+others can show with a `popup`, as the menu with all apps does. What is chosen there goes to its owner. Others can also
 choose from it with `.choose panel:system name=off`: `about`, `settings`, `force`, `sleep`, `restart`,
 `off` or `logout`. It asks people first if something could get lost.
 
@@ -336,7 +357,7 @@ theirs in the window, too.
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `desktop-look`, `file-icon-size`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `desktop-look`, `file-icon-size`, `dock-tile`, `dock-gap`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |

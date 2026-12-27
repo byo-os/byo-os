@@ -8,6 +8,7 @@ mod draw;
 mod menus;
 mod screens;
 mod system;
+mod taskbar;
 mod tasks;
 mod tray;
 mod weather;
@@ -33,7 +34,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 25] = [
+const OBSERVED: [&str; 26] = [
+    "status-area",
     "screen",
     "window-manager",
     "space",
@@ -181,8 +183,9 @@ impl<W: Write> Panel<W> {
             // Apps don't have to show theirs themselves then.
             em.upsert("menu-bar", "menus", &[])?;
             // Others can have its items, too.
-            em.upsert("system-menu", system::ID, &[])?;
-            em.upsert("shortcut", "menu-key", &[Prop::val("keys", "Meta+F10")])?;
+            em.raw(system::menu().as_bytes())?;
+            let keys = [Prop::val("keys", "Meta+F10 Ctrl+F2")];
+            em.upsert("shortcut", "menu-key", &keys)?;
             let keys = "Meta+Alt+Escape Ctrl+Alt+Escape";
             em.upsert("shortcut", "force-key", &[Prop::val("keys", keys)])?;
             for (name, key) in controls::KEYS {
@@ -227,6 +230,7 @@ impl<W: Write> Panel<W> {
             for (key, props) in tray::settings() {
                 em.upsert("setting", key, &props)?;
             }
+            em.raw(draw::BAR.as_bytes())?;
             em.raw(draw::FRAME.as_bytes())
         });
         for (i, logo) in draw::LOGOS.iter().enumerate() {
@@ -265,6 +269,7 @@ impl<W: Write> Panel<W> {
 
     fn update(&mut self, commands: Vec<Command>, now: Instant) {
         let mut objects = Vec::new();
+        self.notice_lost(&commands);
         for command in commands {
             match command {
                 Command::Event {
@@ -384,7 +389,7 @@ impl<W: Write> Panel<W> {
         self.menu = self.menu.take().filter(|(id, _)| tree.get(id).is_some());
         if let Some((id, _)) = &self.open
             && id != system::ID
-            && !self.titles().iter().any(|t| t.id == *id || id == menus::ID)
+            && !self.has_title(id)
         {
             self.open_title(None, None);
         }
@@ -769,6 +774,11 @@ impl<W: Write> Panel<W> {
         let all = std::iter::once(system::NUMBER).chain(all);
         let all: Vec<_> = all.map(|n| format!("title-{n}")).collect();
         let window = self.menu_window();
+        // Without a bar, they open in the corner.
+        let place = self.menu_corner().map(|(x, y)| {
+            let at = |name: &str, at: f64| Prop::val(name, at.to_string());
+            vec![at("x", x), at("y", y)]
+        });
         let every = self.all_menus("all-");
         self.batch(|em| {
             if let Some(gone) = gone {
@@ -776,21 +786,20 @@ impl<W: Write> Panel<W> {
             }
             if let Some((number, id)) = &new {
                 let is_system = id == system::ID;
-                let mut props = vec![
-                    Prop::val("at", format!("title-{number}")),
-                    Prop::val("bar", all.join(" ")),
-                ];
+                let mut props = place.unwrap_or_else(|| {
+                    vec![
+                        Prop::val("at", format!("title-{number}")),
+                        Prop::val("bar", all.join(" ")),
+                    ]
+                });
                 props.extend(window.filter(|_| !is_system));
                 props.extend(seat.map(|s| Prop::val("seat", s)));
                 let popup = format!("drop-{number}");
-                if is_system {
-                    em.upsert_with("popup", &popup, &props, |em| {
-                        em.raw(system::items().as_bytes())
-                    })?;
-                } else if id == menus::ID {
+                if id == menus::ID {
                     em.upsert_with("popup", &popup, &props, |em| em.raw(every.as_bytes()))?;
                 } else {
-                    props.insert(0, Prop::val("menu", id.clone()));
+                    let menu = if is_system { system::MENU } else { id.as_str() };
+                    props.insert(0, Prop::val("menu", menu.to_owned()));
                     em.upsert("popup", &popup, &props)?;
                 }
             }
@@ -872,6 +881,7 @@ impl<W: Write> Panel<W> {
 
     /// Send what is different from what is on the screen.
     fn draw(&mut self) {
+        self.follow_taskbar();
         self.show_menu();
         self.draw_programs(false);
         self.place_screens();
@@ -885,6 +895,7 @@ impl<W: Write> Panel<W> {
             self.batch(|em| em.raw(commands.as_bytes()));
         }
         self.end_tray_drag();
+        self.hold_taskbar();
     }
 }
 

@@ -208,13 +208,20 @@ fn kinds_of_apps_and_power() {
     assert!(!t.launcher.is_open);
 
     // Only if someone has a menu for it
-    t.send("+system-menu panel:system !activate 0 key");
+    t.send("+system-menu panel:system menu=system-items !activate 0 key");
     has(
-        &t.send("!click 0 foot-power"),
-        "+menu-item menu-3 label=\"Shut Down…\"",
+        &t.send("!click 0 foot-power seat=c:s"),
+        "+popup menu menu=panel:system-items at=foot-power seat=c:s",
     );
-    let out = t.send("!activate 0 menu-3 seat=c:s");
-    has(&out, ".choose panel:system name=off seat=c:s");
+    t.send("!close 0 menu reason=dismissed");
+    assert!(t.launcher.is_open);
+    t.send("!click 1 foot-power seat=c:s");
+    has(&t.send("!close 1 menu reason=done"), "-view screen");
+    t.send("!activate 1 key");
+    has(
+        &t.send("!click 0 foot-settings seat=c:s"),
+        ".choose panel:system name=settings seat=c:s",
+    );
 }
 
 #[test]
@@ -674,6 +681,56 @@ fn a_taskbar_instead_of_the_dock() {
     assert!(t.launcher.place.taskbar.is_none());
     let out = t.send("+appearance settings:appearance dock-look=taskbar taskbar-height=30");
     has(&out, "+reserve space top=62 dock");
+}
+
+#[test]
+fn the_end_of_the_taskbar_is_for_others() {
+    let mut t = with_taskbar();
+    let out = t.send("!change 1 dock-position value=bottom");
+    assert!(!out.contains("status-area"), "it is there already: {out}");
+    let out = t.send("!resize 0 status-place width=200 height=40");
+    has(&out, "left=764");
+    // It stays while something there is open, and says if something else is pressed.
+    t.send("!activate 0 key");
+    let out = t.send(".hold launcher:status on=true seat=c:s");
+    has(&out, "-view screen");
+    t.send("!change 2 dock-autohide value=true");
+    assert!(!t.later().contains("translate-y=48"));
+    t.send("!pointerdown 0 status-place button=0");
+    assert!(!t.later().contains("pressed="), "that is its own");
+    has(&t.send("!pointerdown 1 tasks button=0"), "pressed=1");
+    t.send(".hold launcher:status on=false");
+    assert!(!t.launcher.is_hidden());
+    has(
+        &t.later(),
+        "+status-area status view=status-place side=bottom x=0 y=760 width=1000 height=40 hidden",
+    );
+    assert!(
+        !t.send("!pointerdown 2 tasks button=0")
+            .contains("pressed=2")
+    );
+
+    let out = t.send("!change 3 dock-position value=left");
+    has(&out, "absolute left-0 bottom-0 w-full flex-col");
+    has(&out, "side=left x=0 y=0 width=176 height=800");
+    let out = t.send("!change 4 dock-style value=dock");
+    has(&out, "-status-area status");
+    assert_eq!(t.launcher.status.length, 0.0);
+}
+
+#[test]
+fn tiles_of_a_theme() {
+    let mut t = start();
+    t.send("!resize 0 bar width=1000 height=800");
+    let out = t.send("+appearance s:look dock-tile=64 dock-gap=0");
+    has(&out, "+reserve space bottom=88 dock");
+    has(&out, "w-[64px] h-[64px]");
+    has(&out, "-mx-[0px]");
+    assert!(!out.contains("skin-separator"), "{out}");
+    has(
+        &t.send("+appearance s:look"),
+        "+reserve space bottom=84 dock",
+    );
 }
 
 #[test]

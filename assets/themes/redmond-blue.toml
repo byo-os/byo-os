@@ -15,6 +15,9 @@ window-signs = "squares"
 sheet-look = "window"
 dock-look = "taskbar"
 taskbar-height = 30
+# The clock is at the end of the taskbar, and there is nothing at the top.
+panel-look = "taskbar"
+menu-bar = "window"
 start-look = "label"
 # 30 px with the frame above it. That is only 2 px, as the shine is on the title bar.
 titlebar-height = 28
@@ -354,6 +357,7 @@ menu-bar-label = "text-fg"
 
 dock = "p-1.5 bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)] border border-accent-pressed"
 taskbar = "bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)]"
+panel-taskbar = "bg-[linear-gradient(to_bottom,#0c59b9_1%,#139ee9_4%,#18b5f2_10%,#139beb_15%,#1290e8_20%,#0d8dea_63%,#0f9eed_88%,#137ed7_97%,#095bc9_100%)] border-l border-[#0a4aa8] inside-fg-white"
 taskbar-button = "rounded-[3px] bg-linear-to-b from-[#ffffff] to-[#dfe8f8] edge-[#ffffff_#9db4dc] inside-fg-normal"
 taskbar-button-hover = "from-[#ffffff] to-[#ffffff]"
 taskbar-button-pressed = "from-[#a9c3ec] to-[#c9dbf6] edge-[#5f80b8_#ffffff]"
@@ -362,6 +366,8 @@ taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c]"
 start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#b4dd9f,#86c86e_20%,#7cc163_80%,#5fa64a)] edge-[#ffffff80_#3f7a2e] inside-fg-normal"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#5fa64a,#74b75c_20%,#7cc163)]"
 launcher = "rounded-t-[8px] bg-raised border border-accent-pressed shadow-xl"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows
 window = "bg-transparent"

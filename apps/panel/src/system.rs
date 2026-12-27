@@ -11,6 +11,8 @@ use crate::{Object, Panel, is, text};
 pub const NUMBER: u32 = 0;
 /// Instead of the ID of a menu, which would have a client in it
 pub const ID: &str = "system";
+/// The menu with its items, which others can show, too
+pub const MENU: &str = "system-items";
 
 /// An item: its name, what it says, and its keys. Without a name it is a line.
 const ITEMS: [(&str, &str, &str); 12] = [
@@ -61,7 +63,13 @@ const ENDS: [End; 3] = [
     ),
 ];
 
-pub fn items() -> String {
+/// The object for whoever else has a place for this menu, such as the menu of all apps
+pub fn menu() -> String {
+    let items = items();
+    format!("\n+system-menu {ID} menu={MENU} {{ +menu {MENU} {{ {items} }} }}\n")
+}
+
+fn items() -> String {
     let mut out = String::new();
     for (i, (name, label, keys)) in ITEMS.iter().enumerate() {
         let _ = match *name {

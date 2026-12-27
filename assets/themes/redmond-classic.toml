@@ -13,6 +13,9 @@ window-signs = "squares"
 sheet-look = "window"
 dock-look = "taskbar"
 taskbar-height = 30
+# The clock is at the end of the taskbar, and there is nothing at the top.
+panel-look = "taskbar"
+menu-bar = "window"
 titlebar-height = 18
 window-button-width = 16
 window-button-height = 14
@@ -391,6 +394,7 @@ menu-bar-item-active = "edge-[edge-dark_edge-light]"
 dock = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 dock-item = "bg-transparent"
 taskbar = "bg-surface edge-[edge-light_edge-dark]"
+panel-taskbar = "edge-[edge-dark_edge-light]"
 taskbar-button = "bg-surface edge-raised"
 taskbar-button-hover = "bg-surface"
 taskbar-button-pressed = "bg-checks from-edge-light to-surface edge-pressed"
@@ -398,6 +402,8 @@ taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "bg-surface edge-raised"
 start-button-pressed = "bg-surface edge-pressed"
 launcher = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows
 window = "bg-surface"

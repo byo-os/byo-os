@@ -133,7 +133,7 @@ fn the_system_menu() {
     assert!(out.contains("$img(1)"), "{out}");
     let out = feed("!pointerdown 0 title-0 button=0 seat=c:s");
     assert!(
-        out.contains("+popup drop-0 at=title-0 bar=title-0 seat=c:s {"),
+        out.contains("+popup drop-0 menu=system-items at=title-0 bar=title-0 seat=c:s"),
         "{out}"
     );
     let out = feed("!activate 0 sys-about !close 0 drop-0");
@@ -867,6 +867,121 @@ fn menus_that_windows_show() {
     );
     let out = feed("!activate 0 menu-key seat=c:s");
     assert!(out.contains(".show-menu a:main seat=c:s"), "{out}");
+}
+
+#[test]
+fn menus_of_the_desktop_are_only_there_if_it_is_used() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    feed("+appearance s:look menu-bar=window +window-manager w:manager");
+    let desktop = "+menu d:bar desktop window=d:back {
+        +menu-item d:go label=Go { +menu-item d:home label=Home } }";
+    assert!(feed(desktop).contains("content=Go"));
+    // An app is starting, or its window isn't active yet.
+    let out = feed("+window-info w:1 window=a:main title=Notes");
+    assert!(out.contains("-view title-"), "{out}");
+    assert!(feed("@window-manager w:manager desktop-used").contains("content=Go"));
+    assert!(feed("@window-manager w:manager ~desktop-used").contains("-view title-"));
+    assert!(feed("@window-info w:1 minimized").contains("content=Go"));
+}
+
+const AREA: &str = "+status-area launcher:status view=status-place side=bottom
+    x=0 y=770 width=1000 height=30";
+
+#[test]
+fn in_the_taskbar() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    // There is none yet.
+    let out = feed("+appearance s:look menu-bar=window panel-look=taskbar");
+    assert!(out.contains("skin-panel-corner"), "{out}");
+    let out = feed(AREA);
+    let bar = "-view bar @view launcher:status-place { +view bar ";
+    assert!(out.contains(bar), "{out}");
+    assert!(
+        out.contains("+view time ") && out.contains("skin-panel-taskbar"),
+        "{out}"
+    );
+    assert!(out.contains("+reserve space side=top"), "{out}");
+    assert!(!out.contains("+view title-0"), "{out}");
+    assert!(
+        out.contains("bottom-[38px] right-[8px] flex-col-reverse"),
+        "{out}"
+    );
+
+    // It stays while something is open, and that closes if the rest of it is used.
+    let out = feed("!click 0 time");
+    assert!(out.contains(".hold launcher:status on=true"), "{out}");
+    let out = feed("@status-area launcher:status pressed=1");
+    assert!(out.contains(".hold launcher:status on=false"), "{out}");
+    assert!(!out.contains("+view bar "), "{out}");
+
+    // Nothing else shows these menus.
+    let out = feed("!activate 0 menu-key seat=c:s");
+    assert!(
+        out.contains("+popup drop-0 menu=system-items x=0 y=0 seat=c:s"),
+        "{out}"
+    );
+    feed("!close 0 drop-0");
+    feed(NOTES);
+    let out = feed("!activate 1 menu-key seat=c:s");
+    assert!(out.contains("+popup drop-4294967295 x=0 y=0"), "{out}");
+    feed(&format!("!close 1 drop-{}", menus::NUMBER));
+    feed("@window-info w:1 menu-bar");
+    let out = feed("!activate 2 menu-key seat=c:s");
+    assert!(out.contains(".show-menu a:main seat=c:s"), "{out}");
+
+    // Another one at once, as the launcher has started again
+    let out = feed(&format!("-status-area launcher:status {AREA}"));
+    assert!(out.contains(bar) && out.contains("+view time "), "{out}");
+    // Someone has chosen the dock.
+    let out = feed("-status-area launcher:status");
+    assert!(out.contains("-view bar +view bar "), "{out}");
+    assert!(
+        out.contains("skin-panel-corner") && out.contains("+view time "),
+        "{out}"
+    );
+    assert!(out.contains("+reserve space top=32"), "{out}");
+    assert!(
+        out.contains("@view notes class=\"absolute top-[40px]"),
+        "{out}"
+    );
+}
+
+#[test]
+fn a_bar_for_all_menus_stays_at_the_top() {
+    let (mut panel, now) = (panel(), Instant::now());
+    let mut feed = |commands: &str| feed(&mut panel, commands, now);
+    let out = feed(&format!("+appearance s:look panel-look=taskbar {AREA}"));
+    assert!(
+        !out.contains("status-place") && !out.contains("skin-panel"),
+        "{out}"
+    );
+}
+
+#[test]
+fn icons_at_the_end_of_a_taskbar() {
+    let (mut panel, now) = three_icons();
+    let more = "+tray-item x:d app-id=d +tray-item x:e app-id=e";
+    feed(&mut panel, more, now);
+    feed(
+        &mut panel,
+        &format!("+appearance s:look menu-bar=window panel-look=taskbar {AREA}"),
+        now,
+    );
+    feed(&mut panel, "!resize 0 time width=300", now);
+    // Only the least that there always is
+    assert!(rest(&panel) > 0);
+    let out = feed(&mut panel, "!click 0 more", now);
+    assert!(out.contains("absolute bottom-[34px] right-["), "{out}");
+    let beside = "@status-area launcher:status side=left y=0 width=176 height=800";
+    let out = feed(&mut panel, beside, now);
+    assert!(out.contains("absolute bottom-[8px] left-[184px]"), "{out}");
+    assert!(out.contains("@view clock-place { +view time "), "{out}");
+    assert!(
+        out.contains("left-[184px] bottom-[8px] flex-col-reverse"),
+        "{out}"
+    );
 }
 
 #[test]

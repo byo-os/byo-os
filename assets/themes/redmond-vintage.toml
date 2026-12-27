@@ -405,6 +405,8 @@ taskbar-button-attention = "bg-accent inside-fg-on-accent"
 start-button = "rounded-control border border-edge-darker bg-control edge-[edge-light_edge-dark] inside-fg-normal"
 start-button-pressed = "bg-control edge-[edge-dark_control]"
 launcher = "bg-surface border border-edge-darker"
+launcher-item = "rounded-none"
+launcher-item-selected = "bg-accent inside-fg-on-accent"
 
 # Windows
 window = "bg-surface"

@@ -34,6 +34,13 @@ pub struct Screens {
     others: BTreeMap<u32, String>,
 }
 
+impl Screens {
+    /// The bar is a new one, so say once more where everything is.
+    pub fn forget_places(&mut self) {
+        self.placed = "new".to_owned();
+    }
+}
+
 impl<W: Write> Panel<W> {
     /// All of them if there are several, the main one first
     fn several(&self) -> Vec<Screen> {
@@ -84,6 +91,11 @@ impl<W: Write> Panel<W> {
         }
         if !is_there(&self.screens.active) {
             self.screens.active = all.first().map(|s| s.id.clone()).unwrap_or_default();
+        }
+        // The taskbar goes from one to another by itself.
+        let of_taskbar = self.tray.area.as_ref().map(|a| a.screen.as_str());
+        if let Some(screen) = of_taskbar.filter(|s| is_there(s)) {
+            self.screens.active = screen.to_owned();
         }
         if was_on != self.screens.active && self.is_bar_over() {
             // It was over a window of the other one.
@@ -154,8 +166,12 @@ impl<W: Write> Panel<W> {
             ends.fold(f64::NEG_INFINITY, f64::max)
         };
         let (left, top) = (least(0), least(1));
+        let own = match self.tray.area {
+            Some(_) => String::new(),
+            None => format!("@view bar {bar}"),
+        };
         format!(
-            "@view bar {bar} @view rest {bar} @view notes {notes}
+            "{own} @view rest {bar} @view notes {notes}
              @view under left={left} top={top} width={} height={}\n",
             most(0) - left,
             most(1) - top
@@ -180,7 +196,8 @@ impl<W: Write> Panel<W> {
                 self.reserves()
             );
         }
-        if is_active || self.always_hides() || self.is_in_corner() {
+        let is_only_one = self.is_in_corner() || self.tray.area.is_some();
+        if is_active || self.always_hides() || is_only_one {
             return out;
         }
         let bar = format!("{OTHER}{number}");

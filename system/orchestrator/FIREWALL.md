@@ -113,6 +113,11 @@ The flag [`only-people`](PERMISSIONS.md#only-people) is of no use here, as it is
 presses in `byo-popups` comes from there. An app that gets such an event may paste right after it without being asked, as after a
 click.
 
+### The end of the taskbar
+
+`deny make status-area` and `deny ask status-area?*` are for everyone but `byo-launcher` and `byo-panel`. The clock and the icons go into the view
+of whoever has [such an object](../../services/DESKTOP.md#the-end-of-a-taskbar), and it could put something else in their place.
+
 ### What works with language models
 
 `deny make agent-sessions,writing-tools` is for everyone but `byo-assistant`. The text daemon sends what someone has selected to the

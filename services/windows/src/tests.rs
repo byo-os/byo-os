@@ -1252,6 +1252,7 @@ fn the_desktop_is_in_front() {
     let mut t = Test::new();
     t.open("a", "width=400 height=300");
     let out = t.send(".deactivate windows:manager seat=c:s");
+    has(&out, "desktop-used");
     assert!(!t.window("a").active, "{out}");
     t.send("!pointerdown 0 app_-a-root button=0 client-x=5 client-y=6 seat=c:s");
     assert!(t.window("a").active);

@@ -11,14 +11,14 @@ use byo_kit::props::get;
 use crate::screens::On;
 use crate::{Item, Launcher, Object, draw, is, taskbar, text};
 
-/// Something in the dock: 44 pixels, with 4 around it, and the dot below
+/// Something in the dock: 44 pixels, with 4 around it, and the dot below. Themes can have others, see [`Tiles`].
 const TILE: (f64, f64) = (52.0, 60.0);
 const ICON: f64 = 44.0;
 const AROUND: f64 = 4.0;
 /// A window that is minimized is wider, if there is space for that.
 const WIDE: f64 = 68.0;
 /// Between two of them, a line with its margins, and between them and the edge of the glass
-pub const GAP: f64 = 4.0;
+const GAP: f64 = 4.0;
 const LINE: f64 = 9.0;
 /// That is up to the theme, so it counts only until the size of the glass is known.
 const PADDING: f64 = 6.0;
@@ -26,6 +26,12 @@ const PADDING: f64 = 6.0;
 const MOST_PADDING: f64 = 40.0;
 /// Between the glass and the edge of the screen
 const MARGIN: f64 = 8.0;
+/// What the dock takes besides its icons
+const BESIDE: f64 = 24.0;
+
+/// What a theme can say about that
+const SQUARES: std::ops::RangeInclusive<f64> = 48.0..=80.0;
+const GAPS: std::ops::RangeInclusive<f64> = 0.0..=8.0;
 
 /// How long the pointer has to be at the edge until the dock comes, and how long it stays
 const COMES: Duration = Duration::from_millis(150);
@@ -76,10 +82,58 @@ impl Side {
     pub fn is_level(self) -> bool {
         matches!(self, Self::Bottom | Self::Top)
     }
+}
 
-    /// How much space the dock takes there. A taskbar has another size, see [`Place::space`].
-    pub fn space(self) -> u32 {
-        if self.is_level() { draw::HEIGHT } else { 76 }
+/// How large all that is in the dock is, and how much is between two of them
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct Tiles {
+    pub size: (f64, f64),
+    pub gap: f64,
+    /// The theme wants squares, where the dot is in a corner of its own instead of below the icon.
+    pub is_square: bool,
+}
+
+impl Default for Tiles {
+    fn default() -> Self {
+        Self {
+            size: TILE,
+            gap: GAP,
+            is_square: false,
+        }
+    }
+}
+
+impl Tiles {
+    /// With `dock-tile` and `dock-gap` of a theme
+    fn new(square: Option<f64>, gap: Option<f64>) -> Self {
+        let square = square.filter(|s| SQUARES.contains(s));
+        Self {
+            size: square.map_or(TILE, |s| (s, s)),
+            gap: gap.filter(|g| GAPS.contains(g)).unwrap_or(GAP),
+            is_square: square.is_some(),
+        }
+    }
+
+    /// Between the icon and the edges of its tile
+    pub fn around(&self) -> f64 {
+        match self.is_square {
+            true => (self.size.0 - ICON) / 2.0,
+            false => AROUND,
+        }
+    }
+
+    /// There is no space for lines if everything touches.
+    pub fn has_lines(&self) -> bool {
+        self.gap > 0.0
+    }
+
+    /// How much space a dock with them takes at a side of the screen
+    fn space(&self, side: Side) -> f64 {
+        BESIDE
+            + match side.is_level() {
+                true => self.size.1,
+                false => self.size.0,
+            }
     }
 }
 
@@ -96,8 +150,11 @@ pub struct Place {
     wanted: Option<Side>,
     /// If there is a taskbar instead of the dock: how thick it is
     pub taskbar: Option<f64>,
+    pub tiles: Tiles,
     /// There is neither, and minimized windows are icons on the desktop. See `icons.rs`.
     pub has_icons: bool,
+    /// The menu with all apps touches the taskbar.
+    pub is_flush: bool,
     /// How much space the menu bar takes above that
     pub below: f64,
     /// It is only there if the pointer is at the edge.
@@ -138,7 +195,7 @@ impl Place {
             // Windows go over them.
             (None, Side::Top) if self.has_icons => self.below,
             (None, _) if self.has_icons => 0.0,
-            (None, side) => f64::from(side.space()),
+            (None, side) => self.tiles.space(side),
             (Some(thick), Side::Top) => self.below + thick,
             (Some(thick), _) => thick,
         }
@@ -160,8 +217,8 @@ impl Place {
             return;
         }
         let across = match self.side.is_level() {
-            true => height.map(|h| h - TILE.1),
-            false => width.map(|w| w - TILE.0),
+            true => height.map(|h| h - self.tiles.size.1),
+            false => width.map(|w| w - self.tiles.size.0),
         };
         // It may still be that of the glass at another side.
         let padding = across.map(|a| a / 2.0);
@@ -190,12 +247,13 @@ pub enum Slot {
 }
 
 impl Slot {
-    pub fn length(self, side: Side) -> f64 {
+    pub fn length(self, side: Side, tiles: &Tiles) -> f64 {
         match self {
-            Self::Line => LINE,
-            Self::Mini(_) if side.is_level() => WIDE + 2.0 * AROUND,
-            _ if side.is_level() => TILE.0,
-            _ => TILE.1,
+            Self::Line if tiles.has_lines() => LINE,
+            Self::Line => 0.0,
+            Self::Mini(_) if side.is_level() && !tiles.is_square => WIDE + 2.0 * AROUND,
+            _ if side.is_level() => tiles.size.0,
+            _ => tiles.size.1,
         }
     }
 }
@@ -207,28 +265,30 @@ fn pictures(
     side: Side,
     (width, height): (f64, f64),
     padding: f64,
+    tiles: &Tiles,
 ) -> Vec<(Slot, Area)> {
-    let lengths = slots.iter().map(|s| s.length(side));
-    let all = lengths.sum::<f64>() + GAP * slots.len().saturating_sub(1) as f64;
+    let around = tiles.around();
+    let lengths = slots.iter().map(|s| s.length(side, tiles));
+    let all = lengths.sum::<f64>() + tiles.gap * slots.len().saturating_sub(1) as f64;
     let screen = if side.is_level() { width } else { height };
     let mut at = ((screen - all) / 2.0).round();
     let mut found = Vec::new();
     for slot in slots {
-        let length = slot.length(side);
-        let start = at + AROUND;
+        let length = slot.length(side, tiles);
+        let start = at + around;
         let area = match side {
             Side::Bottom | Side::Top => {
-                let top = height - MARGIN - padding - TILE.1 + AROUND;
-                [start, top, length - 2.0 * AROUND, ICON]
+                let top = height - MARGIN - padding - tiles.size.1 + around;
+                [start, top, length - 2.0 * around, ICON]
             }
-            Side::Left => [MARGIN + padding + AROUND, start, ICON, ICON],
+            Side::Left => [MARGIN + padding + around, start, ICON, ICON],
             Side::Right => {
-                let left = width - MARGIN - padding - TILE.0 + AROUND;
+                let left = width - MARGIN - padding - tiles.size.0 + around;
                 [left, start, ICON, ICON]
             }
         };
         found.push((*slot, area));
-        at += length + GAP;
+        at += length + tiles.gap;
     }
     found
 }
@@ -319,7 +379,10 @@ impl Launcher {
         let is_taskbar = self.taskbar.is_wanted(hint("dock-look"));
         let has_icons = self.taskbar.wants_icons(hint("dock-look"));
         let height = hint("taskbar-height").parse().ok();
+        let size = |name| hint(name).parse().ok();
+        let tiles = Tiles::new(size("dock-tile"), size("dock-gap"));
         let is_round = hint("start-look") == "round";
+        let is_flush = is_taskbar && hint("panel-look") == "taskbar";
         let wanted = self.place.wanted;
         let side = match wanted.unwrap_or_else(|| Side::parse(hint("dock-side"))) {
             Side::Top if !is_taskbar && !has_icons => Side::Bottom,
@@ -340,7 +403,12 @@ impl Launcher {
         let taskbar = is_taskbar.then(|| taskbar::thickness(side, height));
         let place = &mut self.place;
         let old = (place.side, place.taskbar, place.has_icons, place.below);
-        let is_new = old != (side, taskbar, has_icons, below) || self.taskbar.is_round != is_round;
+        let is_new = old != (side, taskbar, has_icons, below)
+            || self.taskbar.is_round != is_round
+            || place.is_flush != is_flush
+            || place.tiles != tiles;
+        place.is_flush = is_flush;
+        place.tiles = tiles;
         self.taskbar.is_round = is_round;
         (place.side, place.taskbar, place.below) = (side, taskbar, below);
         place.has_icons = has_icons;
@@ -427,13 +495,19 @@ impl Launcher {
         if self.place.goes_at.is_some_and(|at| at <= now) {
             // Something of it is open.
             let is_open = self.menu.is_some() || self.stack.is_some() || self.is_open;
-            let stays = is_open || self.is_carrying() || self.preview.open.is_some();
+            let is_open = is_open || self.preview.open.is_some() || self.status.is_used;
+            let stays = is_open || self.is_carrying();
             self.place.goes_at = stays.then(|| now + STAYS);
             self.place.is_revealed = stays;
         }
         if !self.can_hide() {
             (self.place.is_revealed, self.place.goes_at) = (false, None);
         }
+    }
+
+    /// It is out of the way. One sees it as long as the menu with all apps is open.
+    pub fn is_hidden(&self) -> bool {
+        self.can_hide() && !self.place.is_revealed && !self.is_open
     }
 
     /// Find out if the dock has got somewhere else. This comes before it is drawn.
@@ -452,8 +526,7 @@ impl Launcher {
     pub fn draw_place(&mut self, items: &[Item], minis: &[(usize, String)], page: &mut Page) {
         let side = self.place.side;
         let can_hide = self.can_hide();
-        // One sees it as long as the menu with all apps is open.
-        let is_hidden = can_hide && !self.place.is_revealed && !self.is_open;
+        let is_hidden = self.is_hidden();
         let above = if self.is_full() && !is_hidden {
             ABOVE
         } else {
@@ -481,7 +554,8 @@ impl Launcher {
             ]
         };
         // What opens from the menu bar is in front of a taskbar right below it.
-        let order = if side == Side::Top { BELOW_BAR } else { ORDER };
+        let is_below_bar = side == Side::Top && self.place.below > 0.0;
+        let order = if is_below_bar { BELOW_BAR } else { ORDER };
         let mut own = moved(order + above).to_vec();
         own.extend(self.place.on.prop());
         if std::mem::replace(&mut self.place.was_on, self.place.on.is_one_of_several())
@@ -584,7 +658,7 @@ impl Launcher {
         let (side, below) = (self.place.side, self.place.below);
         match self.place.taskbar {
             Some(thick) => taskbar::bar(side, thick, below, moved, &mut own),
-            None => draw::bar(side, self.place.is_bare, moved, &mut own),
+            None => draw::bar(side, self.place.is_bare, &self.place.tiles, moved, &mut own),
         }
         if self.place.has_icons {
             own.patch("layer", "glass", &[val("class", "hidden")]);
@@ -632,7 +706,8 @@ impl Launcher {
     fn pictures(&self, items: &[Item], minis: &[(usize, String)]) -> Vec<(Slot, Area)> {
         let slots = self.slots(items, minis);
         let size = (self.width, self.height);
-        pictures(&slots, self.place.side, size, self.place.padding())
+        let Place { side, tiles, .. } = &self.place;
+        pictures(&slots, *side, size, self.place.padding(), tiles)
     }
 
     /// Where the middle of an app is along the dock
@@ -689,6 +764,9 @@ mod tests {
     fn where_everything_is() {
         let slots = [Slot::Other, Slot::App(0), Slot::Line, Slot::Mini(4)];
         let screen = (1000.0, 800.0);
+        let usual = Tiles::default();
+        let pictures =
+            |slots: &[Slot], side, screen, padding| pictures(slots, side, screen, padding, &usual);
         let all = pictures(&slots, Side::Bottom, screen, 6.0);
         // 52 + 52 + 9 + 76, and 4 between them, in the middle
         assert_eq!(all[0].1, [404.0, 730.0, 44.0, 44.0]);
@@ -703,5 +781,21 @@ mod tests {
         // A theme without any space around them
         let all = pictures(&slots, Side::Bottom, screen, 0.0);
         assert_eq!(all[0].1, [404.0, 736.0, 44.0, 44.0]);
+        assert_eq!(usual.space(Side::Bottom), 84.0);
+        assert_eq!(usual.space(Side::Left), 76.0);
+    }
+
+    #[test]
+    fn tiles_that_touch() {
+        let tiles = Tiles::new(Some(64.0), Some(0.0));
+        let slots = [Slot::Other, Slot::App(0), Slot::Line, Slot::Mini(4)];
+        let all = pictures(&slots, Side::Right, (1000.0, 800.0), 0.0, &tiles);
+        // Three with 64 pixels each, and nothing for the line
+        assert_eq!(all[0].1, [938.0, 314.0, 44.0, 44.0]);
+        assert_eq!(all[1].1[1], 378.0);
+        assert_eq!(all[3].1, [938.0, 442.0, 44.0, 44.0]);
+        assert_eq!(tiles.space(Side::Right), 88.0);
+        // What makes no sense doesn't count.
+        assert_eq!(Tiles::new(Some(500.0), Some(-3.0)), Tiles::default());
     }
 }

@@ -453,6 +453,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("menu-bar-label", "text-fg"),
     // The two parts of the panel if it is only in the corner, on top of `menu-bar`
     ("panel-corner", ""),
+    // The same at the end of the taskbar, on top of `taskbar`
+    ("panel-taskbar", ""),
     (
         "card",
         "rounded-xl shadow-lg bg-raised border border-line inside-fg-normal",
@@ -488,6 +490,8 @@ const WIDGETS: &[(&str, &str)] = &[
          backdrop-blur-[8px] bubble dark:bubble-200 mirror-150 dark:mirror-200 film-60 \
          dark:film-40 ripple shadow-xl",
     ),
+    ("launcher-item", "rounded-lg"),
+    ("launcher-item-selected", "bg-highlight"),
     (
         "tooltip",
         "rounded-lg bg-raised border border-line shadow-lg",

@@ -949,7 +949,7 @@ fn only_what_changes_the_layout_counts_as_that() {
         "@view w class=\"w-[40px] rounded-md bg-white opacity-50\"",
     );
     assert_eq!(changed(&app), before);
-    let white = BackgroundColor(Color::WHITE.to_linear().into());
+    let white = BackgroundColor(Color::srgb(1.0, 1.0, 1.0));
     assert_eq!(*get::<BackgroundColor>(&app, "w"), white);
     send(&mut app, "@view w class=\"w-[50px] rounded-md bg-white\"");
     assert_ne!(changed(&app), before);

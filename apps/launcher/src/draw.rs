@@ -4,12 +4,9 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, cut, flag_if};
 
-use crate::place::{Cover, GAP, Side, Slot};
+use crate::place::{Cover, Side, Slot, Tiles};
 use crate::reorder::Thing;
 use crate::{Does, Found, Item, Launcher, Object, is, local, text};
-
-/// How much space the dock takes at the bottom of the screen.
-pub const HEIGHT: u32 = 84;
 
 const ICON: &str = "w-11 h-11 rounded-lg";
 
@@ -24,10 +21,11 @@ fn bar_class(side: Side) -> String {
 }
 
 /// The space between things is a part of their slots, so there is some of it at both ends, too.
-fn dock_class(side: Side) -> &'static str {
+fn dock_class(side: Side, tiles: &Tiles) -> String {
+    let half = tiles.gap / 2.0;
     match side.is_level() {
-        true => "flex-row items-end -mx-0.5",
-        false => "flex-col items-center -my-0.5",
+        true => format!("flex-row items-end -mx-[{half}px]"),
+        false => format!("flex-col items-center -my-[{half}px]"),
     }
 }
 
@@ -38,6 +36,7 @@ pub const GROWS: u32 = 300;
 #[derive(Debug, Clone, Copy)]
 pub struct How {
     side: Side,
+    tiles: Tiles,
     /// The dock has just got somewhere else.
     is_resting: bool,
     /// How far something is from its place, while someone drags something
@@ -48,6 +47,31 @@ impl How {
     fn shifted(self, shift: Option<f64>) -> Self {
         Self { shift, ..self }
     }
+
+    /// What the icon and the dot are in
+    fn item(&self) -> String {
+        let Tiles {
+            size, is_square, ..
+        } = self.tiles;
+        let class = "relative shrink-0 flex-col items-center";
+        match is_square {
+            true => {
+                let (width, height) = size;
+                format!("{class} justify-center w-[{width}px] h-[{height}px] skin-dock-item")
+            }
+            false => format!("{class} p-1 gap-1 skin-dock-item"),
+        }
+    }
+
+    fn dot(&self) -> String {
+        match self.tiles.is_square {
+            true => {
+                let left = (self.tiles.size.0 - 4.0) / 2.0;
+                format!("absolute left-[{left}px] bottom-[4px] w-1 h-1")
+            }
+            false => "w-1 h-1".to_owned(),
+        }
+    }
 }
 
 /// A place in the dock, with the space around it. It opens and closes bit by bit, unless the dock is
@@ -55,10 +79,11 @@ impl How {
 fn slot(id: &str, slot: Slot, how: How, f: impl FnOnce(&str, &mut Page)) -> Part {
     let side = how.side;
     Part::new("view", format!("slot-{id}"), |slot_id, page| {
-        let length = slot.length(side) + GAP;
+        let length = slot.length(side, &how.tiles) + how.tiles.gap;
+        let (width, height) = how.tiles.size;
         let (class, away) = match side.is_level() {
-            true => (format!("w-[{length}px] h-[60px]"), "w-0"),
-            false => (format!("w-[52px] h-[{length}px]"), "h-0"),
+            true => (format!("w-[{length}px] h-[{height}px]"), "w-0"),
+            false => (format!("w-[{width}px] h-[{length}px]"), "h-0"),
         };
         let class = format!("shrink-0 items-center justify-center {class}");
         let away = format!("{away} opacity-0 scale-50");
@@ -101,13 +126,13 @@ pub fn frame(page: &mut Page) {
             val("events", events),
         ];
         page.put_with("layer", "glass", &glass, |page| {
-            page.view("dock", dock_class(side), |_| ());
+            page.view("dock", &dock_class(side, &Tiles::default()), |_| ());
         });
     });
 }
 
 /// Put the dock at another side, or out of the way.
-pub fn bar(side: Side, is_bare: bool, moved: &[Prop], page: &mut Page) {
+pub fn bar(side: Side, is_bare: bool, tiles: &Tiles, moved: &[Prop], page: &mut Page) {
     let mut props = vec![val("class", bar_class(side))];
     props.extend(moved.iter().cloned());
     page.patch("view", "bar", &props);
@@ -116,7 +141,7 @@ pub fn bar(side: Side, is_bare: bool, moved: &[Prop], page: &mut Page) {
         "glass",
         &[val("class", glass_class(side, is_bare))],
     );
-    page.patch("view", "dock", &[val("class", dock_class(side))]);
+    page.patch("view", "dock", &[val("class", dock_class(side, tiles))]);
 }
 
 /// What brings the dock back if the pointer goes there. It begins outside of the screen: the pointer can be
@@ -168,7 +193,7 @@ pub fn cover(number: usize, cover: &Cover, moved: &[Prop]) -> Part {
 /// If there is nothing behind the icons, a line would hang in the air, so there is only its space.
 fn line(id: &str, how: How, is_bare: bool) -> Part {
     let class = match how.side.is_level() {
-        _ if is_bare => "",
+        _ if is_bare || !how.tiles.has_lines() => "",
         true => "w-px h-10 mx-1 mb-3 shrink-0 self-end skin-separator",
         false => "h-px w-10 my-1 shrink-0 skin-separator",
     };
@@ -246,6 +271,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
     let side = launcher.place.side;
     let how = How {
         side,
+        tiles: launcher.place.tiles,
         is_resting: launcher.place.is_resting(),
         shift: None,
     };
@@ -256,14 +282,13 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
     let kept = items.iter().filter(|i| i.is_kept).count();
     let is_bare = launcher.place.is_bare;
     let mut parts = vec![slot("all", Slot::Other, how, |id, page| {
-        let class = "relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item";
         let events = "click, pointerenter, pointerleave";
-        let props = [val("class", class), val("events", events)];
+        let props = [val("class", how.item()), val("events", events)];
         page.put_with("view", id, &props, |page| {
             all_icon(page);
-            page.view("all-dot", "w-1 h-1", |_| ());
+            page.view("all-dot", &how.dot(), |_| ());
             let has_tip = launcher.is_all_hovered && !launcher.is_open && !is_carrying;
-            tip(id, "All Apps", has_tip, side, page);
+            tip(id, "All Apps", has_tip, how, page);
         });
     })];
     let mut was_kept = true;
@@ -308,8 +333,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
         let how = how.shifted(shift(&moves.apps, i + usize::from(i >= kept)));
         let faint = faint_if(moves.held.as_deref() == Some(&*id));
         parts.push(slot(&id, Slot::App(number), how, |id, page| {
-            let class =
-                format!("relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item{faint}");
+            let class = format!("{}{faint}", how.item());
             let events = "click, auxclick, pointerdown, pointerenter, pointerleave, dragover";
             let props = [val("class", class), val("events", events)];
             page.put_with("view", id, &props, |page| {
@@ -320,14 +344,17 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                 };
                 let class = format!("{ICON} transition-opacity duration-500 {look}");
                 icon(&format!("{id}-icon"), pictured, &class, page);
-                let class = format!("w-1 h-1 rounded-full rounded-always {dot}");
+                let class = format!("{} rounded-full rounded-always {dot}", how.dot());
                 let mut props = vec![val("class", class)];
                 props.extend(edge.map(|e| val("box-shadow", e)));
                 page.put("view", &format!("{id}-dot"), &props);
                 if let Some(share) = progress {
-                    let class = "absolute left-[8px] bottom-[14px] w-[36px] h-[6px] rounded-full \
-                                 overflow-hidden bg-surface border border-line shadow";
-                    page.view(&format!("{id}-far"), class, |page| {
+                    let left = (how.tiles.size.0 - 36.0) / 2.0;
+                    let class = format!(
+                        "absolute left-[{left}px] bottom-[14px] w-[36px] h-[6px] rounded-full \
+                         overflow-hidden bg-surface border border-line shadow"
+                    );
+                    page.view(&format!("{id}-far"), &class, |page| {
                         let props = [
                             val("class", "h-full rounded-full bg-accent"),
                             val("width", format!("{:.0}%", share * 100.0)),
@@ -335,7 +362,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
                         page.put("view", &format!("{id}-done"), &props);
                     });
                 }
-                tip(id, name, is_hovered, side, page);
+                tip(id, name, is_hovered, how, page);
             });
         }));
     }
@@ -347,13 +374,19 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
             let id = format!("mini-{number}");
             parts.push(slot(&id, Slot::Mini(*number), how, |id, page| {
                 // Only the space for it
-                let width = if side.is_level() {
-                    "w-[76px]"
-                } else {
-                    "w-[52px]"
+                let (width, height) = how.tiles.size;
+                let width = match side.is_level() {
+                    true => Slot::Mini(*number).length(side, &how.tiles),
+                    false => width,
                 };
-                page.view(id, &format!("relative shrink-0 {width} h-[60px]"), |page| {
-                    tip(id, title, is_hovered, side, page);
+                let look = if how.tiles.is_square {
+                    "skin-dock-item"
+                } else {
+                    ""
+                };
+                let class = format!("relative shrink-0 w-[{width}px] h-[{height}px] {look}");
+                page.view(id, &class, |page| {
+                    tip(id, title, is_hovered, how, page);
                 });
             }));
         }
@@ -422,7 +455,8 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     let side = launcher.place.side;
     let space = launcher.place.space();
     // As the classes below have it
-    let start = space + 6.0;
+    let gap = if launcher.place.is_flush { 0.0 } else { 6.0 };
+    let start = space + gap;
     let (middle, long) = match side.is_level() {
         true => (
             launcher.width / 2.0,
@@ -435,17 +469,17 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
     };
     // That of a taskbar is in the corner where its button is.
     let is_corner = !launcher.place.is_dock();
-    let top = launcher.place.below + 6.0;
+    let top = launcher.place.below + gap;
     let middle = match side.is_level() {
         _ if !is_corner => middle,
-        true => 6.0 + SIZE.0.min(launcher.width - 14.0) / 2.0,
+        true => gap + SIZE.0.min(launcher.width - 14.0) / 2.0,
         false => top + SIZE.1.min(launcher.height - top - 40.0) / 2.0,
     };
     let place = match side {
         Side::Bottom if is_corner => {
-            format!("items-start justify-end pl-[6px] pr-2 pt-10 pb-[{start}px]")
+            format!("items-start justify-end pl-[{gap}px] pr-2 pt-10 pb-[{start}px]")
         }
-        Side::Top => format!("items-start justify-start pl-[6px] pr-2 pb-10 pt-[{start}px]"),
+        Side::Top => format!("items-start justify-start pl-[{gap}px] pr-2 pb-10 pt-[{start}px]"),
         Side::Left if is_corner => {
             format!("items-start justify-start pt-[{top}px] pb-10 pl-[{start}px] pr-2")
         }
@@ -503,8 +537,11 @@ pub fn screen(launcher: &Launcher, at: f64, page: &mut Page) {
                 );
                 page.text("me", &launcher.user, "text-sm text-fg pl-1");
                 page.view("foot-space", "flex-1", |_| ());
-                if launcher.system().is_some() {
-                    for (name, icon) in [("settings", "sf:gearshape.fill"), ("power", "sf:power")] {
+                if let Some(system) = launcher.system() {
+                    let has_menu = !text(system, "menu").is_empty();
+                    let power = has_menu.then_some(("power", "sf:power"));
+                    let all = [("settings", "sf:gearshape.fill")].into_iter().chain(power);
+                    for (name, icon) in all {
                         let props = [
                             val("class", "p-1.5 rounded-lg hover:bg-hover"),
                             val("events", "click"),
@@ -562,11 +599,12 @@ pub fn file_name(path: &std::path::Path) -> String {
 
 fn row(id: &str, name: &str, is_chosen: bool, icon: impl FnOnce(&mut Page), page: &mut Page) {
     let look = if is_chosen {
-        "bg-highlight"
+        "skin-launcher-item-selected"
     } else {
         "hover:bg-hover"
     };
-    let class = format!("w-full h-8 shrink-0 flex-row items-center gap-2 px-2 rounded-lg {look}");
+    let class =
+        format!("w-full h-8 shrink-0 flex-row items-center gap-2 px-2 skin-launcher-item {look}");
     let props = [val("class", class), val("events", "click")];
     page.put_with("view", id, &props, |page| {
         icon(page);
@@ -732,14 +770,13 @@ fn stack(number: usize, path: &std::path::Path, has_tip: bool, is_held: bool, ho
     };
     let faint = faint_if(is_held);
     slot(&format!("stack-{number}"), Slot::Other, how, |id, page| {
-        let class =
-            format!("relative shrink-0 flex-col items-center p-1 gap-1 skin-dock-item{faint}");
+        let class = format!("{}{faint}", how.item());
         let events = "click, pointerdown, pointerenter, pointerleave, dragover";
         let props = [val("class", class), val("events", events)];
         page.put_with("view", id, &props, |page| {
             folder_icon(&format!("{id}-icon"), path, 44, page);
-            page.view(&format!("{id}-dot"), "w-1 h-1", |_| ());
-            tip(id, &name, has_tip, how.side, page);
+            page.view(&format!("{id}-dot"), &how.dot(), |_| ());
+            tip(id, &name, has_tip, how, page);
         });
     })
 }
@@ -811,12 +848,17 @@ pub fn open_stack(
 }
 
 /// The name of something in the dock, next to it
-fn tip(id: &str, name: &str, is_shown: bool, side: Side, page: &mut Page) {
+fn tip(id: &str, name: &str, is_shown: bool, how: How, page: &mut Page) {
     let shown = if is_shown { "flex" } else { "hidden" };
-    let at = match side {
-        Side::Bottom | Side::Top => "bottom-[62px] left-[-100px] right-[-100px] justify-center",
-        Side::Left => "left-[62px] top-[10px] w-[252px] justify-start",
-        Side::Right => "right-[62px] top-[10px] w-[252px] justify-end",
+    let (width, height) = how.tiles.size;
+    // Next to the glass
+    let (up, away, middle) = (height + 2.0, width + 10.0, height / 2.0 - 20.0);
+    let at = match how.side {
+        Side::Bottom | Side::Top => {
+            format!("bottom-[{up}px] left-[-100px] right-[-100px] justify-center")
+        }
+        Side::Left => format!("left-[{away}px] top-[{middle}px] w-[252px] justify-start"),
+        Side::Right => format!("right-[{away}px] top-[{middle}px] w-[252px] justify-end"),
     };
     let class = format!("{shown} absolute {at} flex-row pointer-events-none");
     tip_in(id, name, &class, page);

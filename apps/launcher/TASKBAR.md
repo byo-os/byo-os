@@ -13,7 +13,10 @@ From its start to its end, it has:
 - folders, and a button that shows the desktop
 
 If there isn't enough space, windows of an app share a button, those of the app with the most windows first. If there still isn't, there
-are arrows at both ends, and one can scroll there. The tray and the clock stay in the menu bar.
+are arrows at both ends, and one can scroll there. The tray and the clock stay in the menu bar, unless the theme wants them at the
+end of the taskbar (`panel-look=taskbar`). `byo-panel` puts them [there](../../services/DESKTOP.md#the-end-of-a-taskbar), and buttons end before them.
+The menu bar isn't there then: menus are in the windows, and what one can do with the computer is behind the button at the bottom of the menu
+with all apps.
 
 At the left or right, it is a column 176 pixels wide, where a row has several icons. It can also be at the top, below the menu bar.
 

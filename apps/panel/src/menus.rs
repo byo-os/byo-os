@@ -66,8 +66,16 @@ pub struct Floating {
     placed: String,
 }
 
+impl Floating {
+    /// The bar is a new one, so say once more what it looks like.
+    pub fn forget_places(&mut self) {
+        let has_space = self.placed.contains("+reserve");
+        self.placed = if has_space { "new +reserve" } else { "new" }.to_owned();
+    }
+}
+
 impl<W: Write> Panel<W> {
-    fn says(&self, name: &str) -> &str {
+    pub fn says(&self, name: &str) -> &str {
         self.look().map_or("", |l| text(l, name))
     }
 
@@ -79,15 +87,42 @@ impl<W: Write> Panel<W> {
         }
     }
 
+    /// Also if it should be in a taskbar, but there is none
     pub fn is_in_corner(&self) -> bool {
-        self.says("panel-look") == "corner"
+        match self.says("panel-look") {
+            "corner" => true,
+            "taskbar" => self.tray.area.is_none() && self.menus() != Menus::Global,
+            _ => false,
+        }
+    }
+
+    /// Someone uses the desktop itself, and not only no window yet, such as while an app starts.
+    fn is_desktop_used(&self) -> bool {
+        let manager = self.tree.objects_of_type("window-manager").pop();
+        let says_so = |m| is(m, "desktop-used") || is(m, "desktop-shown");
+        let windows = self.tree.objects_of_type("window-info");
+        let is_there = |w: &&crate::Object| !is(w, "minimized") && !is(w, "unlisted");
+        manager.is_some_and(says_so) || !windows.iter().any(is_there)
+    }
+
+    /// Whether a menu that is open is still one of those that can be
+    pub fn has_title(&self, id: &str) -> bool {
+        match id {
+            ID if self.tray.area.is_some() => !bar::titles(&self.tree).is_empty(),
+            ID => !self.titles().is_empty(),
+            id => self.titles().iter().any(|t| t.id == id),
+        }
     }
 
     /// The menus that the bar has: those that aren't anywhere else
     pub fn titles(&self) -> Vec<Title<'_>> {
         let is_elsewhere = match self.menus() {
             Menus::Global => false,
-            Menus::Window => bar::window(&self.tree).is_some_and(|w| is(w, "menu-bar")),
+            _ if self.tray.area.is_some() => true,
+            Menus::Window => match bar::window(&self.tree) {
+                Some(window) => is(window, "menu-bar"),
+                None => !self.is_desktop_used(),
+            },
             // It would cover what is in the full screen.
             Menus::Vertical => !self.is_full(),
         };
@@ -111,6 +146,8 @@ impl<W: Write> Panel<W> {
             return self.batch(|em| em.message("show-menu", &window, seat.as_slice()));
         }
         let first = match self.has_menus_button() {
+            // Nothing else shows them.
+            _ if self.tray.area.is_some() => self.has_title(ID).then(|| ID.to_owned()),
             true if !self.titles().is_empty() => Some(ID.to_owned()),
             _ => self.titles().first().map(|t| t.id.clone()),
         };
@@ -173,7 +210,7 @@ impl<W: Write> Panel<W> {
             key: MAIN.to_owned(),
             props: format!("title={} min-width={WIDTH} stays {window}", quote(name)),
             items: self.all_menus("float-item-"),
-            at: self.floating.at.unwrap_or((0.0, self.top_of_menus())),
+            at: self.floating.at.unwrap_or_else(|| self.start_of_menus()),
             id: String::new(),
         }];
         for torn in self.floating.torn.iter().filter(|t| self.is_shown(&t.menu)) {
@@ -192,11 +229,19 @@ impl<W: Write> Panel<W> {
     }
 
     /// Below the bar, unless that is in the other corner
-    fn top_of_menus(&self) -> f64 {
-        match self.is_in_corner() {
-            true => 0.0,
-            false => HEIGHT.into(),
+    fn start_of_menus(&self) -> (f64, f64) {
+        match &self.tray.area {
+            Some(area) => area.start(),
+            None if self.is_in_corner() => (0.0, 0.0),
+            None => (0.0, HEIGHT.into()),
         }
+    }
+
+    /// Where menus open that no bar has, which is a corner of the screen
+    pub fn menu_corner(&self) -> Option<(f64, f64)> {
+        let (x, y) = self.tray.area.as_ref()?.start();
+        let (left, top) = self.tray.corner;
+        Some((left + x, top + y))
     }
 
     /// Show what floats as it should be now, and the bar where it should be.
@@ -241,9 +286,10 @@ impl<W: Write> Panel<W> {
     }
 
     fn places_of_bar(&self) -> String {
-        let mut out = match self.is_in_corner() {
-            true => CORNER.to_owned(),
-            false => USUAL.to_owned(),
+        let mut out = match &self.tray.area {
+            Some(area) => area.places(),
+            None if self.is_in_corner() => CORNER.to_owned(),
+            None => USUAL.to_owned(),
         };
         // Windows that fill the screen don't go below it, as long as nobody has moved it.
         if self.menus() == Menus::Vertical && self.floating.at.is_none() {
@@ -305,12 +351,16 @@ const USUAL: &str =
 @view left class=\"flex flex-row items-center flex-1 basis-0 min-w-0 overflow-hidden\"
 @view menus class=\"flex flex-row items-center flex-none\"
 @view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
+@view clock-place class=hidden
+@view notes class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
 ";
 const CORNER: &str = "@view bar class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center pointer-events-none\"
 @view back-place class=hidden
 @view left class=\"flex flex-row items-center justify-end flex-1 basis-0 min-w-0 h-full overflow-hidden\"
 @view menus class=\"flex flex-row items-center flex-none h-full px-1 pointer-events-auto skin-menu-bar skin-panel-corner\"
 @view right class=\"flex flex-row items-center justify-end flex-none gap-1 h-full px-1 pointer-events-auto skin-menu-bar skin-panel-corner\"
+@view clock-place class=hidden
+@view notes class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
 ";
 
 /// The button with all menus

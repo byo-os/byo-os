@@ -112,6 +112,18 @@ impl Launcher {
         self.files_found = paths.collect();
     }
 
+    /// All that one can do with the computer. Whoever has that menu does it, too, so it is the same everywhere.
+    pub fn open_system_menu(&mut self, at: &str, seat: Option<&str>) {
+        let Some(system) = self.system() else {
+            return;
+        };
+        let menu = byo_kit::bar::whole(text(system, "menu"), system);
+        let mut props = vec![val("menu", menu), val("at", at)];
+        props.extend(seat.map(|s| val("seat", s)));
+        self.out.batch(|em| em.upsert("popup", "menu", &props));
+        self.menu = Some((String::new(), Vec::new()));
+    }
+
     pub fn choose_system(&mut self, name: &str, seat: Option<&str>) {
         let Some(menu) = self.system().map(|m| m.id.clone()) else {
             return;

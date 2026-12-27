@@ -10,8 +10,8 @@ use crate::{Object, Panel, calendar, controls, is, menus, system, tasks, text, t
 /// Of the bar, in pixels.
 pub const HEIGHT: u32 = 32;
 
-/// The places. Those for the bar are in it, notifications and what closes their list are not.
-pub const FRAME: &str = "
+/// The bar with its places. It is made again if it gets into the taskbar, or out of it.
+pub const BAR: &str = "
 +view bar order=550000 events=\"pointerdown, pointerenter, pointerleave, resize\"
   class=\"absolute left-0 top-0 w-full h-[32px] flex flex-row items-center px-2\" {
   +view back-place class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
@@ -19,7 +19,12 @@ pub const FRAME: &str = "
     +view menus events=resize class=\"flex flex-row items-center flex-none\"
   }
   +view right class=\"flex flex-row items-center justify-end flex-none gap-1\"
+  +view clock-place class=hidden
 }
+";
+
+/// The other places: for notifications, what closes their list, and so on
+pub const FRAME: &str = "
 +view under order=549000 class=\"absolute left-0 top-0 w-full h-full pointer-events-none\"
 +view notes order=549500
   class=\"absolute top-[40px] right-[8px] w-[360px] flex flex-col gap-2 pointer-events-none\"
@@ -67,7 +72,7 @@ pub const LOOK: Look = Look {
     card: "skin-card",
     text: "text-fg",
     faint: "text-fg-muted",
-    button: "bg-control",
+    button: "bg-control inside-fg-normal",
     open: "skin-menu-bar-item-active",
     line: "bg-line",
 };
@@ -137,7 +142,11 @@ pub fn all<W: std::io::Write>(panel: &Panel<W>, entries: &[tray::Entry], look: &
             .collect(),
     };
     let logo = logo(panel, shows(system::ID), look);
-    let menus = std::iter::once(logo).chain(titles).collect();
+    let menus = match panel.tray.area {
+        // They are in the menu with all apps, and in the windows.
+        Some(_) => Vec::new(),
+        None => std::iter::once(logo).chain(titles).collect(),
+    };
 
     let tasks = panel.all("task");
     let notifications = panel.all("notification");

@@ -13,7 +13,7 @@ use byo_kit::props::{get, number};
 
 use crate::place::{Area, Side};
 use crate::reorder::{Row, Thing};
-use crate::{Does, Item, Launcher, Object, draw, is, text};
+use crate::{Does, Item, Launcher, Object, draw, is, status, text};
 
 /// How high it is, if the theme doesn't say so
 const USUAL: f64 = 40.0;
@@ -79,6 +79,8 @@ struct Shape {
     is_row: bool,
     /// The button for all apps is only its icon, in a circle.
     is_round: bool,
+    /// What someone else has at the end takes this much of its length.
+    status: f64,
 }
 
 impl Shape {
@@ -136,7 +138,7 @@ impl Shape {
 
     /// Where the folders and the button at the end begin
     fn end(&self, folders: usize) -> f64 {
-        self.long - PAD + GAP - self.squares(folders + 1)
+        self.long - self.status - PAD + GAP - self.squares(folders + 1)
     }
 
     /// Where there is space for windows
@@ -382,7 +384,7 @@ pub fn bar(side: Side, thick: f64, below: f64, moved: &[Prop], page: &mut Page) 
             .filter(|p| !matches!(p, Prop::Remove { .. }))
             .cloned(),
     );
-    page.put("view", "tasks", &props);
+    page.put_with("view", "tasks", &props, |page| status::draw(side, page));
 }
 
 /// How everything gets to another place
@@ -461,7 +463,14 @@ impl Launcher {
             thick: self.place.taskbar.unwrap_or(USUAL),
             is_row,
             is_round: self.taskbar.is_round,
+            status: self.status.length,
         }
+    }
+
+    /// Where all of it is on the screen
+    pub fn taskbar_area(&self) -> Area {
+        let shape = self.shape();
+        self.on_screen(shape.area(0.0, 0.0, shape.long, shape.thick))
     }
 
     fn pin_count(&self, items: &[Item]) -> usize {
@@ -1077,6 +1086,7 @@ mod tests {
         thick: 40.0,
         is_row: true,
         is_round: false,
+        status: 0.0,
     };
 
     #[test]
@@ -1092,6 +1102,14 @@ mod tests {
         assert_eq!(plan.area(Spot::Task(1)), Some([213.0, 4.0, 103.0, 32.0]));
         assert_eq!(plan.area(Spot::Desktop), Some([964.0, 4.0, 32.0, 32.0]));
         assert!(!plan.is_too_full());
+        // The clock and so on are after all of that.
+        let shape = Shape {
+            status: 200.0,
+            ..ROW_SHAPE
+        };
+        let plan = Plan::new(&shape, 0, 0, 1, 0);
+        assert_eq!(plan.area(Spot::Desktop), Some([764.0, 4.0, 32.0, 32.0]));
+        assert_eq!(shape.room(0, 0), (107.0, 755.0));
     }
 
     #[test]
@@ -1131,6 +1149,7 @@ mod tests {
             thick: COLUMN,
             is_row: false,
             is_round: false,
+            status: 0.0,
         };
         assert_eq!(shape.lanes(), 4);
         let plan = Plan::new(&shape, 5, 0, 2, 0);

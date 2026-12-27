@@ -94,7 +94,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `menu-bar` | where the menus of apps are: `global` (in the panel), `window` (in each window), or `vertical`, a panel at the top left whose submenus can be torn off. See [there](../../services/DESKTOP.md) |
 | `menu-bar-style` | `titles`, or `button`: all menus are behind one button |
 | `menu-bar-height` | 18 to 40 pixels, for the menus in windows |
-| `panel-look` | `bar`, or `corner`: only as wide as what is in it, at the top right |
+| `panel-look` | `bar`, `corner`: only as wide as what is in it, at the top right, or `taskbar`: icons and the clock are at the end of the taskbar, and there is nothing at the top. The menu with all apps then touches the taskbar. That needs `menu-bar` to be `window` or `vertical`. Without a taskbar, as people can choose the dock, it is like `corner` |
 | `window-title` | `center` or `left` |
 | `window-signs` | what the buttons are: `dots`, `squares`, `boxes`, or `arrows` and `blocks`, which can be as high as the title bar and touch its ends. With `boxes`, one can also move windows by their frame, and resize them at its corners |
 | `sheet-look` | what a dialog about one window is: a `sheet` below its toolbar, a `window` with a title bar in front of it, or a `box` in the middle of the screen that can't be moved, see [there](../../services/windows/WINDOWS.md#in-themes-without-sheets) |
@@ -103,6 +103,8 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `taskbar-height` | 28 to 48 pixels, usually 40 |
 | `file-icon-size` | how large icons of files are if nobody has chosen that, from 32 to 96 pixels |
 | `desktop-look` | what the desktop has if nobody has chosen a wallpaper: our `picture`, or only the color `backdrop` (`plain`) |
+| `dock-tile` | 48 to 80 pixels, if everything in the dock should be on a square tile of this size, which looks like `dock-item` |
+| `dock-gap` | 0 to 8 pixels between two things in the dock, usually 4. With 0, the tiles touch, and there are no lines between the parts of the dock |
 | `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |
@@ -376,8 +378,8 @@ its line, and the settings show the first one. The rest of the file counts.
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `panel-corner` (on top of `menu-bar`) |
-| Dock and launcher | `dock` `dock-item` `launcher` |
-| Taskbar | `taskbar` `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-pressed` |
+| Dock and launcher | `dock` `dock-item` `launcher` `launcher-item` `launcher-item-selected` (kinds of apps in it) |
+| Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-pressed` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive` |
