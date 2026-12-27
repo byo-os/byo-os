@@ -496,6 +496,8 @@ const WIDGETS: &[(&str, &str)] = &[
     ("document", ""),
     // Files on the desktop, unless the wallpaper is bright
     ("desktop-name", "text-white text-shadow font-medium"),
+    // Behind these names, for each line of them
+    ("desktop-name-plate", ""),
     ("start-button-hover", "bg-hover"),
     ("start-button-pressed", "bg-control"),
     (

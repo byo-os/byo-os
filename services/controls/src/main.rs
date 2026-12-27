@@ -270,6 +270,7 @@ impl StdinHandler {
                     "tab-look",
                     "stepper-look",
                     "dialog-padding",
+                    "buttons-padding",
                     "list-padding",
                     "tool-size",
                     "reduced-motion",
@@ -1417,6 +1418,10 @@ impl StdinHandler {
                         .set_look(&mut self.stdout, "stepper", is("stacked"))?;
                 }
                 "dialog-padding" => self.alerts.set_around(match prop {
+                    Prop::Value { value, .. } => value.parse().ok(),
+                    _ => None,
+                }),
+                "buttons-padding" => self.alerts.set_gap(match prop {
                     Prop::Value { value, .. } => value.parse().ok(),
                     _ => None,
                 }),

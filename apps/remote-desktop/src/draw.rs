@@ -425,7 +425,7 @@ pub fn draft(draft: &Draft) -> Vec<Part> {
         }));
     }
     all.push(Part::new("view", "sheet-buttons", |id, page| {
-        let class = "w-full shrink-0 flex-row justify-end gap-2 mt-auto";
+        let class = "w-full shrink-0 flex-row justify-end gap-buttons mt-auto";
         page.view(id, class, |page| {
             page.put("button", "sheet-cancel", &[val("label", "Cancel")]);
             let label = if computer.id.is_empty() {

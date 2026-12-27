@@ -164,7 +164,7 @@ impl Dialog {
                         };
                         page.text("ask-error", text, class);
                     });
-                    page.view("ask-row", "flex-row justify-end gap-2", |page| {
+                    page.view("ask-row", "flex-row justify-end gap-buttons", |page| {
                         let button = |label: &str, variant: &str| -> Vec<Prop> {
                             vec![val("label", label), val("variant", variant)]
                         };

@@ -73,7 +73,7 @@ const STRUCTURE: [(&str, &[&str]); 28] = [
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 15] = [
+const FRAMES: [(&str, f64, f64); 16] = [
     ("file-icon-size", 32.0, 96.0),
     ("titlebar-height", 16.0, 48.0),
     ("titlebar-raise", 0.0, 10.0),
@@ -85,6 +85,7 @@ const FRAMES: [(&str, f64, f64); 15] = [
     ("window-frame-width", 1.0, 8.0),
     ("window-frame-top", 1.0, 8.0),
     ("window-frame-bottom", 1.0, 12.0),
+    ("window-box-width", 1.0, 8.0),
     ("taskbar-height", 28.0, 48.0),
     ("dock-tile", 48.0, 80.0),
     ("dock-gap", 0.0, 8.0),
@@ -160,9 +161,10 @@ const MOST_ACCENTS: usize = 24;
 const MOST_COLORS: usize = 64;
 
 /// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
-const TOLD: [&str; 7] = [
+const TOLD: [&str; 8] = [
     "backdrop",
     "dialog-padding",
+    "buttons-padding",
     "list-padding",
     "toolbar-size",
     "toolbar-md-size",
@@ -171,7 +173,7 @@ const TOLD: [&str; 7] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 47] = [
+const SIZES: [(&str, f64, f64); 48] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -191,6 +193,7 @@ const SIZES: [(&str, f64, f64); 47] = [
     ("item-padding", 2.0, 24.0),
     ("menu-padding", 0.0, 16.0),
     ("group-padding", 2.0, 16.0),
+    ("buttons-padding", 4.0, 20.0),
     ("control-sm-padding", 2.0, 16.0),
     ("control-lg-padding", 4.0, 32.0),
     ("control-xl-padding", 4.0, 40.0),

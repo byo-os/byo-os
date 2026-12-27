@@ -91,7 +91,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 318] = [
+static KEYS: [Known; 319] = [
     key("agents", "agent", "''", &[],
         "The agent for new sessions. If empty, the one from the last session."),
     key("agents", "folder", "''", &[],
@@ -192,6 +192,8 @@ static KEYS: [Known; 318] = [
         "The width of the window frame, from 1 to 8 pixels, if the window buttons aren’t dots. If empty, the theme decides."),
     key("appearance", "window-frame-top", "''", &[],
         "The height of the window frame above the title bar, from 1 to 8 pixels. If empty, the theme decides."),
+    key("appearance", "window-box-width", "''", &[],
+        "The width of the frame around dialogs without a title bar, from 1 to 8 pixels. If empty, the theme decides."),
     key("appearance", "scroll-bars", "''", &["", "overlay", "always"],
         "With “always”, scroll bars are always visible, next to the content. If empty, the theme decides."),
     key("appearance", "overscroll", "''", &["", "on", "off"],

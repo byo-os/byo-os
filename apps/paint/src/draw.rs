@@ -884,7 +884,7 @@ pub fn sheet(n: u64, sizing: &Sizing, page: &mut Page) {
             page.text(&format!("size{n}-title"), title, class);
             let class = "w-full flex-1 min-h-0 flex-col gap-3";
             page.view(&format!("size{n}-rows"), class, |_| ());
-            let class = "w-full shrink-0 flex-row justify-end gap-2";
+            let class = "w-full shrink-0 flex-row justify-end gap-buttons";
             page.view(&format!("size{n}-buttons"), class, |page| {
                 let no = [val("label", "Cancel")];
                 page.put("button", &format!("size{n}-no"), &no);

@@ -317,7 +317,9 @@ impl FontStore {
     pub fn pixel_size(&self, family: &str, size: f32, density: f32) -> Option<f32> {
         let unit = self.families.get(family)?.pixel_size?;
         let new = (size * density / unit).round().max(1.0) * unit / density;
-        ((new - size).abs() <= size * 0.15).then_some(new)
+        // Small headings are only bold, as they were with such fonts, instead of in another one.
+        let is_heading = new < size && size <= new * 1.4;
+        (is_heading || (new - size).abs() <= size * 0.15).then_some(new)
     }
 
     /// Where characters of a text come from that its font doesn't have.
@@ -1128,6 +1130,7 @@ mod tests {
         assert_eq!(size(11.0, 1.0), Some(11.0));
         assert_eq!(size(10.0, 1.0), Some(11.0));
         assert_eq!(size(20.0, 1.0), Some(22.0));
+        assert_eq!(size(15.0, 1.0), Some(11.0));
         assert_eq!(size(16.0, 1.0), None);
         // Two pixels of the display for each, or three
         assert_eq!(size(11.0, 2.0), Some(11.0));

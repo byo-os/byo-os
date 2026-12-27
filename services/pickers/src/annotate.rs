@@ -583,13 +583,17 @@ impl Annotate {
                         image,
                     ];
                     page.put("view", &part("pad-paper"), &props);
-                    page.view(&part("pad-foot"), "flex-row justify-end gap-2", |page| {
-                        page.put("button", &part("pad-clear"), &[val("label", "Clear")]);
-                        page.put("button", &part("pad-cancel"), &[val("label", "Cancel")]);
-                        let mut props = vec![val("label", "Done"), val("variant", "primary")];
-                        flag_if(&mut props, "disabled", is_empty);
-                        page.put("button", &part("pad-done"), &props);
-                    });
+                    page.view(
+                        &part("pad-foot"),
+                        "flex-row justify-end gap-buttons",
+                        |page| {
+                            page.put("button", &part("pad-clear"), &[val("label", "Clear")]);
+                            page.put("button", &part("pad-cancel"), &[val("label", "Cancel")]);
+                            let mut props = vec![val("label", "Done"), val("variant", "primary")];
+                            flag_if(&mut props, "disabled", is_empty);
+                            page.put("button", &part("pad-done"), &props);
+                        },
+                    );
                 });
             });
         }))

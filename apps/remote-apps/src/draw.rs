@@ -436,7 +436,7 @@ pub fn adding(page: &mut Page) {
             page.view("add-notes", "w-full flex-1 min-h-0 flex-col", |_| ());
             page.view(
                 "add-row",
-                "w-full shrink-0 flex-row items-center justify-end gap-2",
+                "w-full shrink-0 flex-row items-center justify-end gap-buttons",
                 |page| {
                     page.put("button", "add-no", &[val("label", "Cancel")]);
                     let props = [val("label", "Add"), val("variant", "primary")];

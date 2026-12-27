@@ -113,6 +113,7 @@ tab-padding = 8
 card-padding = 10
 page-padding = 12
 dialog-padding = 12
+buttons-padding = 6
 status-padding = 2
 stack-padding = 4
 document-tab-padding = 6
@@ -393,6 +394,8 @@ popover = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 menu-bar = "bg-surface"
 menu-bar-item = "bg-transparent"
 menu-bar-item-active = "edge-[edge-dark_edge-light]"
+# Names of files on the desktop
+desktop-name = "text-white"
 dock = "bg-surface edge-[edge-lighter_edge-darker,edge-light_edge-dark]"
 dock-item = "bg-transparent"
 taskbar = "bg-surface edge-[edge-light_edge-dark]"

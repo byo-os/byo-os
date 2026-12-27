@@ -115,6 +115,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-frame-width` | 1 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
 | `window-frame-top` | how much of that is above the title bar, if that is something else. With a `tab`, that is below it, and `titlebar-height` is both together |
 | `window-frame-bottom` | 1 to 12 pixels, if it is wider or narrower below the window |
+| `window-box-width` | 1 to 8 pixels, if the frame is wider or narrower around dialogs without a title bar (`sheet-look=box`) |
 | `window-frame-corners` | what shows where the frame can be resized to both sides: `plain`, `notches` (lines across it) or `arms` (two bars at each corner), with the skin `window-frame-mark` |
 | `window-animation` | how windows open and close: `zoom` (they fade, and get a little larger), `fade` or `none` |
 | `window-zoom` | what the zoom button does: `fit` the window to its content, or `fill` the screen |
@@ -150,7 +151,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
 | `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |
 | `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
-| `control-sm-padding`, `control-lg-padding`, `control-xl-padding`, `toolbar-padding`, `tool-padding`, `sidebar-padding`, `side-item-padding`, `list-padding`, `tab-padding`, `card-padding`, `page-padding`, `dialog-padding`, `status-padding`, `stack-padding`, `document-tab-padding`, `switcher-padding`, `switcher-item-padding`, `shortcut-padding`, `tool-back-padding` | How much space there is in more things, see [the classes](../../system/compositor/THEME.md#corners-and-sizes). `tool` is between what is in a toolbar, `stack` between a title and its card |
+| `control-sm-padding`, `control-lg-padding`, `control-xl-padding`, `toolbar-padding`, `tool-padding`, `sidebar-padding`, `side-item-padding`, `list-padding`, `tab-padding`, `card-padding`, `page-padding`, `dialog-padding`, `buttons-padding`, `status-padding`, `stack-padding`, `document-tab-padding`, `switcher-padding`, `switcher-item-padding`, `shortcut-padding`, `tool-back-padding` | How much space there is in more things, see [the classes](../../system/compositor/THEME.md#corners-and-sizes). `buttons` is between the buttons of a dialog, `tool` between what is in a toolbar, `stack` between a title and its card |
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
 | `bold-font` | for bold text, if it has another font |
 | `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
@@ -393,7 +394,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-item` `launcher-item-selected` (kinds of apps in it) |
 | Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-hover` `start-button-pressed` |
 | What people read or write, such as a note or a page of Help, if it fills a part of a window | `document` |
-| Names of files on the desktop, unless the wallpaper is bright | `desktop-name` |
+| Names of files on the desktop, unless the wallpaper is bright, and what is behind each line of them | `desktop-name` `desktop-name-plate` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive`; of a `strip`, `window-sign-line` `window-sign-line-inactive` (around its signs), `window-strip` `window-strip-inactive` (the border around it) and `window-strip-line` `window-strip-line-inactive` (between its buttons) |

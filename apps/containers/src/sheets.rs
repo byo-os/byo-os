@@ -378,16 +378,20 @@ fn window(title: &str, height: u32, page: &mut Page) {
 /// Names, labels, looks, and whether they can be pressed. A dangerous one is at the other end.
 fn buttons(all: &[(&'static str, &'static str, &'static str, bool)]) -> Part {
     Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row justify-end gap-2", |page| {
-            for (name, label, look, can) in all {
-                let mut props = vec![val("label", *label), val("variant", *look)];
-                flag_if(&mut props, "disabled", !can);
-                page.put("button", &format!("sheet-{name}"), &props);
-                if *look == "danger" {
-                    page.view("sheet-space", "flex-1", |_| ());
+        page.view(
+            id,
+            "w-full shrink-0 flex-row justify-end gap-buttons",
+            |page| {
+                for (name, label, look, can) in all {
+                    let mut props = vec![val("label", *label), val("variant", *look)];
+                    flag_if(&mut props, "disabled", !can);
+                    page.put("button", &format!("sheet-{name}"), &props);
+                    if *look == "danger" {
+                        page.view("sheet-space", "flex-1", |_| ());
+                    }
                 }
-            }
-        });
+            },
+        );
     })
 }
 

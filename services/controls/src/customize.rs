@@ -355,7 +355,7 @@ impl Bars {
                             })
                         })?;
                     }
-                    let foot = "w-full shrink-0 flex-row items-center justify-end gap-2";
+                    let foot = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
                     em.upsert_with("view", "bars_-foot", &[class(foot)], |em| {
                         let mut usual = vec![Prop::val("label", "Restore Defaults")];
                         if self.custom(&dialog.name).is_none() {

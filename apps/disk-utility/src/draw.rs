@@ -754,10 +754,14 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
         Kind::Add { .. } => "Add",
     };
     all.push(Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row justify-end gap-2", |page| {
-            button("sheet-cancel", "Cancel", "default", true, page);
-            button("sheet-yes", yes, "primary", true, page);
-        });
+        page.view(
+            id,
+            "w-full shrink-0 flex-row justify-end gap-buttons",
+            |page| {
+                button("sheet-cancel", "Cancel", "default", true, page);
+                button("sheet-yes", yes, "primary", true, page);
+            },
+        );
     }));
     all
 }

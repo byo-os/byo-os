@@ -405,7 +405,7 @@ fn link_card(c: &Composer, link: &str) -> Part {
             ];
             page.put("text-field", &c.name("link"), &props);
             let row = c.name("link-row");
-            page.view(&row, "w-full flex-row justify-end gap-2", |page| {
+            page.view(&row, "w-full flex-row justify-end gap-buttons", |page| {
                 let all = [
                     ("linkcancel", "Cancel", "default"),
                     ("linkset", "Add", "primary"),

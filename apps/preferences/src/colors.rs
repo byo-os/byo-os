@@ -449,7 +449,7 @@ fn sheet(draft: &Draft, page: &mut Page) {
                     card("colors-card", "", page, |page| wells(draft, page));
                 },
             );
-            let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-2";
+            let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-buttons";
             page.view("colors-buttons", class, |page| {
                 button("colors-usual", "Restore Defaults", "default", page);
                 page.view("colors-space", "flex-1", |_| ());

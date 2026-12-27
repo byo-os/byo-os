@@ -749,14 +749,18 @@ pub fn sheet(page: &mut Page) {
 /// Names, labels, whether they are the usual answer, and whether they can be pressed
 fn buttons(all: &[(&str, &str, bool, bool)]) -> Part {
     Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row justify-end gap-2", |page| {
-            for (name, label, is_first, can) in all {
-                let variant = if *is_first { "primary" } else { "default" };
-                let mut props = vec![val("label", *label), val("variant", variant)];
-                flag_if(&mut props, "disabled", !can);
-                page.put("button", &format!("sheet-{name}"), &props);
-            }
-        });
+        page.view(
+            id,
+            "w-full shrink-0 flex-row justify-end gap-buttons",
+            |page| {
+                for (name, label, is_first, can) in all {
+                    let variant = if *is_first { "primary" } else { "default" };
+                    let mut props = vec![val("label", *label), val("variant", variant)];
+                    flag_if(&mut props, "disabled", !can);
+                    page.put("button", &format!("sheet-{name}"), &props);
+                }
+            },
+        );
     })
 }
 

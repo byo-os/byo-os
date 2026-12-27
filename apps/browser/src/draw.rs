@@ -1010,7 +1010,7 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
                 }
                 let class = "text-sm text-fg-muted w-full break-words";
                 page.text(&id("note"), &note, class);
-                let class = "w-full flex-row justify-end gap-2 pt-1";
+                let class = "w-full flex-row justify-end gap-buttons pt-1";
                 page.view(&id("buttons"), class, |page| {
                     page.put("button", &format!("no-app-{t}"), &[val("label", "Cancel")]);
                     if can {

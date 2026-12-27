@@ -75,6 +75,7 @@ These have names as well, so that controls look alike wherever they come from:
 | `p-list`, `px-tab`, `px-card`, `px-status` | around what is in a list, and in a tab, a card, and the line at the bottom of a window |
 | `p-page`, `p-dialog`, `gap-stack` | around all that is in a window or a dialog, and between things below each other, such as a title and its card |
 | `pl-document-tab`, `p-switcher`, `px-switcher-item`, `pl-shortcut`, `inset-tool-back` | a tab with a document, the switcher and a window in it, before the keys in a menu, and around what is behind a button in a group |
+| `gap-buttons` | between the buttons of a dialog |
 | `h-toolbar`, `h-toolbar-md`, `h-toolbar-sm` | toolbars: 52, 48 and 44 px. Usually as `h-safe-top-or-toolbar` |
 | `h-tool`, `w-tool-wide`, `h-document-bar`, `h-document-tab`, `h-list-header` | what is in toolbars, a button in a group, the tabs of documents and the bar around them, and the names of columns. None of these grow with `text-scale` |
 | `h-control`, `h-item`, `w-check` and `h-check`, `h-track` | heights. They grow with `text-scale` |

@@ -263,7 +263,7 @@ impl Object {
         }
         let mut parts = self.chooser.draw(known, "h-[218px] shrink-0");
         parts.push(Part::new("view", self.id("buttons"), |id, page| {
-            let class = "w-full shrink-0 flex-row justify-end gap-2";
+            let class = "w-full shrink-0 flex-row justify-end gap-buttons";
             page.view(id, class, |page| {
                 page.put("button", &self.id("cancel"), &[val("label", "Cancel")]);
                 let props = [val("label", "Choose"), val("variant", "primary")];

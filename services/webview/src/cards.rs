@@ -59,7 +59,7 @@ pub fn card(prefix: &str, t: u64, url: &str, ask: &Ask, page: &mut Page) {
             props.extend(is_secret.then(|| val("purpose", "password")));
             page.put("text-field", &id(&format!("field-{i}")), &props);
         }
-        let class = "w-full flex-row justify-end gap-2 pt-1";
+        let class = "w-full flex-row justify-end gap-buttons pt-1";
         page.view(&id("card-buttons"), class, |page| {
             for (name, label, variant) in ask.buttons() {
                 let props = [val("label", label), val("variant", variant)];

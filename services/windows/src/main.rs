@@ -795,7 +795,7 @@ impl Daemon {
             false => (h - window.bar()).max(0.0),
         };
         let around = match window.is_box() && window.has_frame() {
-            true => 2.0 * window.look.frame().0,
+            true => 2.0 * window.look.frame_box(),
             false => 0.0,
         };
         Size {

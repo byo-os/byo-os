@@ -232,7 +232,7 @@ impl Modal {
         let tabs = self.chooser.tabs();
         let mut parts: Vec<Part> = tabs.into_iter().chain(self.chooser.body(cx)).collect();
         parts.push(Part::new("view", self.id("buttons"), |id, page| {
-            let class = "w-full flex-row justify-end gap-2 shrink-0";
+            let class = "w-full flex-row justify-end gap-buttons shrink-0";
             page.view(id, class, |page| {
                 page.put("button", &self.id("cancel"), &[val("label", "Cancel")]);
                 let props = [val("label", "Choose"), val("variant", "primary")];

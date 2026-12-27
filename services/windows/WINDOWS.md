@@ -185,6 +185,7 @@ them, everything is as described above:
 | `window-button-width`, `window-button-height`, `window-close-width` | Of squares and boxes, from 11 to 48 wide, 11 to 24 high, and lower than the title bar. The one that closes can be wider than the others, up to 64. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
 | `window-frame-width`, `window-frame-top`, `window-frame-bottom` | How wide the frame around windows is, and how high above the title bar, from 1 to 8, and below the window, from 1 to 12 |
+| `window-box-width` | The same for dialogs without a title bar, if it is something else |
 
 Sizes that are too small or too large get the closest one that works.
 

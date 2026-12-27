@@ -166,7 +166,7 @@ impl Sheet {
             props.extend((!variant.is_empty()).then(|| val("variant", variant)));
             page.put("button", id, &props);
         };
-        let class = "w-full shrink-0 flex-row items-center gap-2";
+        let class = "w-full shrink-0 flex-row items-center gap-buttons";
         page.view("ask-row", class, |page| {
             let yes = match self {
                 Self::Consent { kind, shows_more } => {

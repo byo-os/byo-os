@@ -725,18 +725,22 @@ const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 /// Names, labels and variants. One without a variant can't be pressed now.
 fn buttons(all: &[(&str, &str, &str)]) -> Part {
     Part::new("view", "sheet-buttons", |id, page| {
-        page.view(id, "w-full shrink-0 flex-row justify-end gap-2", |page| {
-            for (name, label, variant) in all {
-                let look = if variant.is_empty() {
-                    "primary"
-                } else {
-                    variant
-                };
-                let mut props = vec![val("label", *label), val("variant", look)];
-                flag_if(&mut props, "disabled", variant.is_empty());
-                page.put("button", &format!("sheet-{name}"), &props);
-            }
-        });
+        page.view(
+            id,
+            "w-full shrink-0 flex-row justify-end gap-buttons",
+            |page| {
+                for (name, label, variant) in all {
+                    let look = if variant.is_empty() {
+                        "primary"
+                    } else {
+                        variant
+                    };
+                    let mut props = vec![val("label", *label), val("variant", look)];
+                    flag_if(&mut props, "disabled", variant.is_empty());
+                    page.put("button", &format!("sheet-{name}"), &props);
+                }
+            },
+        );
     })
 }
 

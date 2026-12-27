@@ -239,7 +239,7 @@ impl Sheet {
             false => vec![cancel, ("ok", ok, "primary")],
         };
         all.push(Part::new("view", "sheet-foot", |id, page| {
-            let class = "w-full mt-auto flex-row items-center justify-end gap-2";
+            let class = "w-full mt-auto flex-row items-center justify-end gap-buttons";
             page.view(id, class, |page| {
                 for (name, label, variant) in &buttons {
                     let props = [val("label", *label), val("variant", *variant)];

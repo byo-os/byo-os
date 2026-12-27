@@ -408,7 +408,7 @@ impl View {
                         page.put("text-field", &id(&format!("-{name}")), &props);
                     }
                     page.view(&id("-space"), "flex-1", |_| ());
-                    let class = "w-full shrink-0 flex-row justify-end gap-2";
+                    let class = "w-full shrink-0 flex-row justify-end gap-buttons";
                     page.view(&id("-buttons"), class, |page| {
                         for (name, label, variant) in
                             [("no", "Cancel", "default"), ("yes", "Unlock", "primary")]

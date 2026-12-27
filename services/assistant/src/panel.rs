@@ -304,11 +304,15 @@ impl Panel {
             }
         };
         Part::new("view", self.id("foot"), |id, page| {
-            page.view(id, "w-full flex-row items-center gap-2 shrink-0", |page| {
-                put(&left, page);
-                page.view(&self.id("between"), "flex-1", |_| ());
-                put(&right, page);
-            });
+            page.view(
+                id,
+                "w-full flex-row items-center gap-buttons shrink-0",
+                |page| {
+                    put(&left, page);
+                    page.view(&self.id("between"), "flex-1", |_| ());
+                    put(&right, page);
+                },
+            );
         })
     }
 }

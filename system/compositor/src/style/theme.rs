@@ -332,13 +332,15 @@ const HEIGHTS: [(&str, f32); 8] = [
 ];
 
 /// How far what is in something is from its edges, for classes such as `px-control`
-const PADDINGS: [(&str, f32); 24] = [
+const PADDINGS: [(&str, f32); 25] = [
     ("control", 12.0),
     ("field", 8.0),
     ("item", 8.0),
     ("menu", 6.0),
     // Between things that belong together, such as a box and its label
     ("group", 8.0),
+    // Between the buttons of a dialog
+    ("buttons", 8.0),
     ("control-sm", 8.0),
     ("control-lg", 16.0),
     ("control-xl", 20.0),

@@ -365,7 +365,7 @@ impl Form {
 /// Cancel, and what the form is for. It is at the bottom.
 pub fn foot(ok: &'static str) -> Part {
     Part::new("view", "sheet-foot", |id, page| {
-        let class = "w-full shrink-0 flex-row items-center justify-end gap-2 pt-3";
+        let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons pt-3";
         page.view(id, class, |page| {
             let cancel = [val("label", "Cancel")];
             page.put("button", "do-cancel", &cancel);

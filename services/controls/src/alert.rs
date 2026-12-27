@@ -57,6 +57,8 @@ struct Alert {
     limit: f64,
     /// How far what is in it is from its edges
     around: f64,
+    /// The space between buttons
+    gap: f64,
 }
 
 #[derive(Default)]
@@ -66,6 +68,7 @@ pub struct Alerts {
     prefixes: HashMap<String, String>,
     /// What the theme says about that
     around: Option<f64>,
+    gap: Option<f64>,
 }
 
 fn class(class: impl Into<String>) -> Prop {
@@ -225,7 +228,7 @@ impl Alert {
                 })
             })?;
             let props = [
-                class("shrink-0 flex-row items-center gap-2"),
+                class("shrink-0 flex-row items-center gap-buttons"),
                 Prop::val("events", "resize"),
             ];
             em.upsert_with("view", &self.part("try-row"), &props, |em| {
@@ -303,7 +306,7 @@ impl Alert {
         let buttons = match is_stacked {
             true => {
                 let count = self.buttons().len() as f64;
-                count * row_height + (count - 1.0) * GAP
+                count * row_height + (count - 1.0) * self.gap
             }
             false => row_height,
         };
@@ -410,8 +413,8 @@ impl Alert {
 
     fn draw_buttons(&self, em: &mut Em, is_stacked: bool) -> io::Result<()> {
         let (id, look) = match is_stacked {
-            true => ("stack", "w-full shrink-0 flex-col gap-2"),
-            false => ("row", "w-full shrink-0 flex-row items-center gap-2"),
+            true => ("stack", "w-full shrink-0 flex-col gap-buttons"),
+            false => ("row", "w-full shrink-0 flex-row items-center gap-buttons"),
         };
         let main = self.main();
         let is_calm = main == self.cancel() && self.buttons().len() > 1;
@@ -542,6 +545,10 @@ impl Alerts {
         self.around = around;
     }
 
+    pub fn set_gap(&mut self, gap: Option<f64>) {
+        self.gap = gap;
+    }
+
     /// Nothing is drawn in its place. The window comes once it is known how large it has to be.
     pub fn expand(
         &mut self,
@@ -553,6 +560,7 @@ impl Alerts {
         Emitter::new(&mut *out).frame(|em| em.expanded_with(seq, |_| Ok(())))?;
         let is_new = !self.alerts.contains_key(id);
         let around = self.around.unwrap_or(AROUND);
+        let gap = self.gap.unwrap_or(GAP);
         let alert = self.alerts.entry(id.to_owned()).or_insert_with(|| Alert {
             // Apps have objects such as `ask` and `ask-body`, which mustn't be taken for a part of this.
             prefix: format!("{}-al", expansion_prefix(id)),
@@ -567,11 +575,12 @@ impl Alerts {
             shape: None,
             limit: f64::MAX,
             around,
+            gap,
         });
         if alert.props == props {
             return Ok(());
         }
-        alert.around = around;
+        (alert.around, alert.gap) = (around, gap);
         let old = std::mem::replace(&mut alert.props, props);
         if old.get("field") != alert.props.get("field") {
             alert.text = alert.get("field").to_owned();

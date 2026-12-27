@@ -535,7 +535,7 @@ impl Print {
         let part = |name: &str| self.id(name);
         Part::new("view", self.id("foot"), |id, page| {
             let class =
-                "w-full flex-row items-center gap-2 p-3 shrink-0 border-t border-line-faint";
+                "w-full flex-row items-center gap-buttons p-3 shrink-0 border-t border-line-faint";
             page.view(id, class, |page| {
                 if has_printer {
                     let mut props = vec![val("label", "Save as PDF…")];

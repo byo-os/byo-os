@@ -8,4 +8,5 @@ pub mod group;
 pub mod layer;
 pub mod mirror;
 pub mod relief;
+pub mod rings;
 pub mod skip;

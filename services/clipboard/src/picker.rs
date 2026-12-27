@@ -206,7 +206,7 @@ impl Picker {
                 page.view(&self.id("side"), class, |_| ());
             },
         );
-        let class = "w-full shrink-0 flex-row items-center justify-end gap-2";
+        let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
         page.view(&self.id("foot"), class, |_| ());
     }
 

@@ -656,23 +656,27 @@ fn link_card(link: &str) -> Part {
                 val("class", "w-full"),
             ];
             page.put("text-field", "link-field", &props);
-            page.view("link-row", "w-full flex-row justify-end gap-2", |page| {
-                let mut all = vec![
-                    ("link-cancel", "Cancel", "default"),
-                    ("link-set", "Add", "primary"),
-                ];
-                if !link.is_empty() {
-                    all.insert(0, ("unlink", "Remove Link", "ghost"));
-                }
-                for (name, label, variant) in all {
-                    let props = [
-                        val("label", label),
-                        val("variant", variant),
-                        val("size", "sm"),
+            page.view(
+                "link-row",
+                "w-full flex-row justify-end gap-buttons",
+                |page| {
+                    let mut all = vec![
+                        ("link-cancel", "Cancel", "default"),
+                        ("link-set", "Add", "primary"),
                     ];
-                    page.put("button", &format!("do-{name}"), &props);
-                }
-            });
+                    if !link.is_empty() {
+                        all.insert(0, ("unlink", "Remove Link", "ghost"));
+                    }
+                    for (name, label, variant) in all {
+                        let props = [
+                            val("label", label),
+                            val("variant", variant),
+                            val("size", "sm"),
+                        ];
+                        page.put("button", &format!("do-{name}"), &props);
+                    }
+                },
+            );
         });
     })
 }

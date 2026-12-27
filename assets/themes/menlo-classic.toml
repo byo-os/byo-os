@@ -119,6 +119,7 @@ tab-padding = 10
 card-padding = 10
 page-padding = 14
 dialog-padding = 14
+buttons-padding = 10
 status-padding = 6
 stack-padding = 5
 document-tab-padding = 8
@@ -382,6 +383,8 @@ menu-bar-item = "bg-transparent"
 menu-bar-label = "text-fg"
 menu-bar-item-active = "bg-control-pressed inside-fg-normal"
 panel-corner = "border border-[#989898]"
+# Names of files on the desktop
+desktop-name = "text-white"
 dock = "bg-surface border border-[#606060] edge-[#ffffff_#989898]"
 dock-item = "bg-transparent"
 taskbar = "bg-surface edge-[edge-light_edge-dark]"

@@ -663,7 +663,17 @@ impl View {
         props.extend(enter.map(|e| val("enter", &**e)));
         let name = |page: &mut Page, label: &str, color: &str| {
             let class = format!("text-xs text-center break-words w-full {color}");
-            page.text(&part("n"), label, &class);
+            // Some themes have it on a plate.
+            let marks = match label.chars().count() {
+                0 => String::new(),
+                count => format!("0-{count} skin-desktop-name-plate"),
+            };
+            let props = [
+                val("content", label),
+                val("class", class),
+                val("marks", marks),
+            ];
+            page.put("text", &part("n"), &props);
         };
         page.put_with("view", &id, &props, |page| match &tile.content {
             Drawing::File {

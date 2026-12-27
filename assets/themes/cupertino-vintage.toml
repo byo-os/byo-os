@@ -17,6 +17,7 @@ titlebar-height = 19
 window-frame-top = 2
 # A black line, and a white one next to the content
 window-frame-width = 2
+window-box-width = 5
 window-button-width = 11
 window-button-height = 11
 window-animation = "none"
@@ -114,6 +115,7 @@ tab-padding = 10
 card-padding = 10
 page-padding = 14
 dialog-padding = 16
+buttons-padding = 16
 status-padding = 6
 stack-padding = 5
 document-tab-padding = 6
@@ -372,6 +374,9 @@ menu-bar = "bg-surface border-b border-black"
 menu-bar-item = "bg-transparent"
 menu-bar-label = "font-bold text-fg"
 menu-bar-item-active = "bg-black inside-fg-white"
+# Names of files on the desktop
+desktop-name = "text-fg"
+desktop-name-plate = "bg-surface"
 dock = "bg-surface border border-black"
 dock-item = "bg-transparent"
 desktop-icon = "bg-transparent"
@@ -401,7 +406,7 @@ window-content-line = "edge-[black,#ffffff]"
 window-frame = "border-2 border-surface edge-[black]"
 window-frame-active = "border-surface"
 # Around dialogs that can't be moved: black, three lines, and black again
-window-frame-box = "border-4 edge-[black,selected_accent-light,#bbbbbb,accent_selected,black]"
+window-frame-box = "border-4 edge-[black,selected_accent,#bbbbbb,accent_selected,black]"
 titlebar = "bg-titlebar-inactive"
 titlebar-active = "bg-titlebar edge-[selected_accent-light]"
 titlebar-lines = "bg-transparent"

@@ -408,7 +408,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
 }
 
 fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
-    let look = "w-full shrink-0 flex-row justify-end gap-2";
+    let look = "w-full shrink-0 flex-row justify-end gap-buttons";
     page.view("sheet-buttons", look, |page| {
         for (name, label, variant) in all {
             let props = [val("label", *label), val("variant", *variant)];

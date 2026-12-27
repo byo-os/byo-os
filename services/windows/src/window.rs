@@ -950,7 +950,7 @@ impl Window {
             };
             // It is around the window, and takes nothing from it. A tab stands on it.
             let (width, top) = match self.look.frame() {
-                (width, _) if self.is_box() => (width, width),
+                _ if self.is_box() => (self.look.frame_box(), self.look.frame_box()),
                 frame => frame,
             };
             let above = if self.has_tab() {

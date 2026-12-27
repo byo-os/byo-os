@@ -146,7 +146,7 @@ impl<W: std::io::Write> Panel<W> {
                             +text ask-q content={} class=\"text-base font-semibold text-fg\"
                             +text ask-m content={} class=\"text-sm text-fg-muted\"
                             +view ask-space class=flex-1
-                            +view ask-row class=\"flex flex-row justify-end gap-2\" {{
+                            +view ask-row class=\"flex flex-row justify-end gap-buttons\" {{
                                 +button ask-no label=Cancel
                                 +button ask-yes label={button} variant=primary
                             }}

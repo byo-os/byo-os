@@ -1598,7 +1598,7 @@ pub fn sheet(page: &mut Page) {
             // It goes over the padding around it, so that its bar is at the edge.
             let class = "flex-1 min-h-0 -mx-dialog";
             page.scroll("sheet-rows", class, "flex-col gap-3 px-dialog", |_| ());
-            let class = "w-full shrink-0 flex-row items-center justify-end gap-2";
+            let class = "w-full shrink-0 flex-row items-center justify-end gap-buttons";
             page.view("sheet-buttons", class, |_| ());
         });
     });

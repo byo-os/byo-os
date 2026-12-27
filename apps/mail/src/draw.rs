@@ -1317,7 +1317,7 @@ pub fn sheet_window(
 
 /// Names, labels and variants. One without a variant can't be pressed now. What is before a dash is at the left.
 pub fn buttons(start: &str, all: &[(&str, &str, &str)], page: &mut Page) {
-    let class = "w-full shrink-0 flex-row justify-end gap-2";
+    let class = "w-full shrink-0 flex-row justify-end gap-buttons";
     page.view(&format!("{start}-buttons"), class, |page| {
         for (name, label, variant) in all {
             if *name == "-" {

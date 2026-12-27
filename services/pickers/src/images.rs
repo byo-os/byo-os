@@ -619,7 +619,7 @@ impl ImagePicker {
             &*self.wish.accept
         };
         Part::new("view", self.id("foot"), |id, page| {
-            let class = "w-full flex-row items-center gap-2 p-3 shrink-0";
+            let class = "w-full flex-row items-center gap-buttons p-3 shrink-0";
             page.view(id, class, |page| {
                 if !is_choosing {
                     let props = [val("label", "Choose Another…")];

@@ -161,7 +161,7 @@ impl Consent {
                     page.text("consent-all", self.more(), class);
                 }
                 page.view("consent-space", "flex-1", |_| ());
-                let class = "w-full shrink-0 flex-row items-center gap-2";
+                let class = "w-full shrink-0 flex-row items-center gap-buttons";
                 page.view("consent-row", class, |page| {
                     let label = match self.shows_more {
                         true => "Hide Details",

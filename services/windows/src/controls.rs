@@ -275,6 +275,8 @@ pub struct Sizes {
     frame: u16,
     frame_top: u16,
     frame_bottom: u16,
+    /// The one around dialogs without a title bar
+    frame_box: u16,
     /// How much higher than the title bar a bubble in it is
     raise: u16,
     /// How high the menus in a window are
@@ -308,6 +310,7 @@ impl Sizes {
             frame: 4,
             frame_top: 4,
             frame_bottom: 4,
+            frame_box: 4,
             raise: 5,
             menus: 24,
         }
@@ -342,6 +345,7 @@ impl Sizes {
             frame,
             frame_top: size("window-frame-top", frame, 1.0, 8.0),
             frame_bottom: size("window-frame-bottom", frame, 1.0, 12.0),
+            frame_box: size("window-box-width", frame, 1.0, 8.0),
             raise: size("titlebar-raise", usual.raise, 0.0, 10.0),
             menus: size(
                 "menu-bar-height",
@@ -460,6 +464,11 @@ impl Look {
     /// How high the part of the frame below windows is
     pub fn frame_bottom(&self) -> f64 {
         self.sizes.frame_bottom.into()
+    }
+
+    /// The width of the frame around a dialog without a title bar
+    pub fn frame_box(&self) -> f64 {
+        self.sizes.frame_box.into()
     }
 
     /// How far a bubble sticks out of the title bar

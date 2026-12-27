@@ -407,7 +407,7 @@ impl Hardware {
         let rows = part("sheet-all", "w-full shrink-0 flex flex-col", &|page| {
             self.draw_sheet(page);
         });
-        let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-2";
+        let class = "w-full shrink-0 flex flex-row flex-wrap items-center gap-buttons";
         let foot = part("sheet-buttons", class, &|page| self.draw_foot(page));
         self.sheet.rows.update("sheet-rows", vec![rows], page);
         self.sheet.foot.update("sheet-foot", vec![foot], page);

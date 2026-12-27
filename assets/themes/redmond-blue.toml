@@ -109,6 +109,7 @@ tab-padding = 8
 card-padding = 10
 page-padding = 12
 dialog-padding = 12
+buttons-padding = 6
 status-padding = 4
 stack-padding = 4
 document-tab-padding = 8
