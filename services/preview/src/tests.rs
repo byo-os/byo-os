@@ -114,6 +114,7 @@ fn previews_of_text() {
         turn: 0,
         fill: false,
         tells: false,
+        inset: INSET,
     };
     let text = Made::Text("one    two\nthree".into());
     assert_eq!(make(&job("a.txt")), Some(text));

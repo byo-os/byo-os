@@ -25,6 +25,9 @@ use byo_kit::props::{get, has, number};
 use byo_kit::types;
 use zoom::Zoom;
 
+/// The usual space at the left and right of text, in pixels
+const INSET: u32 = 8;
+
 /// So much of a text is shown.
 const TEXT_LENGTH: u64 = 16 * 1024;
 const TEXT_LINES: usize = 300;
@@ -59,6 +62,8 @@ struct Job {
     fill: bool,
     /// Whoever wants it is told what there is.
     tells: bool,
+    /// How much space is at the left and right of text, in pixels
+    inset: u32,
 }
 
 #[derive(Debug, PartialEq)]
@@ -414,6 +419,7 @@ impl Previews {
         let sharper = Job {
             detail: Some(SHARP),
             tells: false,
+            inset: INSET,
             ..shown.job.clone()
         };
         let Some(Content::Picture { width, height, .. }) = shown.content else {
@@ -486,6 +492,7 @@ impl Previews {
             turn: number(props, "turn").map_or(0, |t| (t as i64).rem_euclid(360) as u32),
             fill: is_thumbnail && has(props, "fill"),
             tells: get(props, "events").is_some_and(|e| e.contains("load")),
+            inset: number(props, "inset").map_or(INSET, |i| (i as u32).min(64)),
         };
         let class = get(props, "class").unwrap_or_default().to_owned();
         let old = self.shown.remove(id);
@@ -691,7 +698,8 @@ fn draw_content<W: Write>(em: Em<W>, shown: &Shown, squares: &[Prop]) -> io::Res
             em.upsert_with("view", &id, &[val("class", "w-full h-full")], |em| {
                 let class = [val("class", "w-full h-full")];
                 em.upsert_with("scroll-view", &format!("{id}-scroll"), &class, |em| {
-                    let class = "text-xs font-mono text-fg p-2";
+                    let inset = shown.job.inset;
+                    let class = format!("text-xs font-mono text-fg py-2 px-[{inset}px]");
                     let props = [val("content", &**text), val("class", class)];
                     em.upsert("text", &format!("{id}-text"), &props)
                 })

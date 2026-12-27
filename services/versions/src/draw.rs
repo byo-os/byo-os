@@ -358,6 +358,8 @@ fn preview(path: &Path, time: &str) -> Part {
         val("path", path.to_string_lossy()),
         val("modified", time),
         val("class", "w-full flex-1 min-h-0"),
+        // In line with the heading
+        val("inset", "20"),
     ];
     // It could be another kind of view for each file, so it is a new one.
     let mut hash = DefaultHasher::new();
