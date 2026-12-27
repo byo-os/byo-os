@@ -68,9 +68,26 @@ and Escape should do that, too.
 - With `modal`, nothing else in the window can be used. Without it, everything can, such as the toolbar while that is
   changed.
 - It can't be moved, maximized or minimized by itself. That is done to its window instead.
-- `max-height` in `!configure` is how much space there is below the bar.
+- `max-height` in `!configure` is how much space there is below the bar. A sheet that is higher is asked to be smaller, and
+  cut off there until it is.
 - `title` is still what screen readers and so on know it as.
 - If its parent isn't there, it is an ordinary window.
+
+To change its size, such as for each step of an assistant, patch `width` and `height` in the same batch as what is in it:
+
+```
+@app-window ask height=320 { … }
+```
+
+The frame goes from the old size to the new one within 200 ms, and stays in the middle below the bar. What is in it has its
+final size at once, and is uncovered or covered from the bottom, so nothing is laid out again on the way, or stretched. The app
+doesn't have to do anything for that, and shouldn't change the size in steps. It can change it again before that is over, or
+while the sheet still slides out. No `!configure` comes back for it, unless the new size is too large. While the frame is larger
+than what is in it, the rest is `bg-surface`. People who want less motion see the new size at once.
+
+It is the same for other windows that are `fixed`, except for those with `decorations=none`. Their top left corner stays where it
+is, as long as they fit on the screen. Windows that people can resize always have the size that they get at once. See
+`growth.rs`.
 
 File dialogs with a `parent` are sheets, and so are modal dialogs of apps for Wayland and X11. If those have a title bar of
 their own, that is a part of it, with a button to close it. Those with ours have to do without, so they have to be

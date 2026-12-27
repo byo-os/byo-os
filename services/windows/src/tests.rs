@@ -1085,3 +1085,92 @@ fn panels_that_stay_in_the_full_screen() {
     assert_eq!(t.window("a").look.dock, Side::Left);
     has(&t.send("@reserve panel:space ~always"), "height=800");
 }
+
+#[test]
+fn sheets_get_another_size_step_by_step() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    let out = t.open("b", "width=300 height=200 parent=a sheet modal");
+    has(&out, "transition=\"emerge 350ms ease-in-out\"");
+    assert!(!out.contains("clip-corners=true"), "{out}");
+
+    // The content has its final size, and the frame gets there, also while it still slides out.
+    let out = t.open("b", "width=400 height=320 parent=a sheet modal");
+    has(
+        &out,
+        "emerge 350ms ease-in-out, width 200ms ease-out, height 200ms ease-out",
+    );
+    has(&out, "top=0 clip-corners=true");
+    has(&out, "self-center @window\" top=0 width=400 height=320");
+    assert!(!out.contains("!configure"), "{out}");
+    assert_eq!(t.at("b"), (200.0, 136.0));
+
+    // Smaller again, before it is there: there is space for all of that, around the same middle.
+    let out = t.open("b", "width=300 height=100 parent=a sheet modal");
+    has(&out, "left=160 top=136 width=480 height=370");
+    assert_eq!(t.window("b").room(), Size { w: 400.0, h: 320.0 });
+    // Something else that changes doesn't matter.
+    let out = t.open("b", "width=300 height=100 parent=a sheet modal title=B");
+    has(&out, "height 200ms");
+    // Its window is dragged meanwhile, which it follows at once.
+    t.pointer("pointerdown", "app_-a-bar", 150, 110);
+    t.pointer("pointermove", "app_-a-root", 150, 110);
+    let out = t.pointer("pointermove", "app_-a-root", 160, 130);
+    has(&out, "left=170 top=156 ");
+    assert!(!out.contains("left 200ms"), "{out}");
+    t.pointer("pointerup", "app_-a-root", 160, 130);
+
+    let out = t.later(1000);
+    has(&out, "left=220 top=156 width=380 height=150");
+    has(&out, "transition=\"emerge 350ms ease-in-out\"");
+    has(&out, "clip-corners=false");
+    assert!(t.window("b").growth.is_none());
+}
+
+#[test]
+fn sheets_that_are_too_high_are_cut_off() {
+    let mut t = Test::new();
+    t.open("a", "width=600 height=400 x=100 y=136");
+    t.open("b", "width=300 height=200 parent=a sheet");
+    let out = t.open("b", "width=300 height=900 parent=a sheet");
+    assert_eq!(out.matches("!configure").count(), 1, "{out}");
+    has(&out, "width=300 height=664 x=250");
+    let drawn = |t: &Test| t.window("b").drawn().h;
+    assert_eq!(drawn(&t), 664.0);
+    // If the app doesn't do that, it isn't asked again.
+    let out = t.later(1000);
+    has(&out, "clip-corners=true");
+    assert!(!out.contains("!configure"), "{out}");
+    // The frame is there already when it does.
+    let out = t.open("b", "width=300 height=664 parent=a sheet");
+    assert!(
+        !out.contains("!configure") && !out.contains("height 200ms"),
+        "{out}"
+    );
+    has(&out, "clip-corners=false");
+    assert_eq!(drawn(&t), 664.0);
+}
+
+#[test]
+fn only_windows_that_people_cannot_resize_grow() {
+    let mut t = Test::new();
+    let place = "x=100 y=136";
+    t.open("a", &format!("width=400 height=300 {place} fixed"));
+    let out = t.open("a", &format!("width=400 height=500 {place} fixed"));
+    has(&out, "height 200ms ease-out, left 200ms ease-out");
+    has(&out, "+view app_-a-mask ");
+    has(&out, "top=36 clip-corners=true");
+    assert_eq!(t.at("a"), (100.0, 100.0));
+    // Whoever moves it doesn't want to wait for that.
+    t.send(".move app:a seat=c:s");
+    assert!(t.window("a").growth.is_none());
+    t.pointer("pointerup", "app_-a-root", 0, 0);
+
+    t.open("b", "width=400 height=300");
+    let out = t.open("b", "width=400 height=500");
+    assert!(!out.contains("200ms ease-out, left"), "{out}");
+    assert!(!out.contains("app_-b-mask"), "{out}");
+    t.open("c", "width=400 height=300 fixed decorations=none");
+    let out = t.open("c", "width=400 height=500 fixed decorations=none");
+    assert!(!out.contains("height 200ms"), "{out}");
+}

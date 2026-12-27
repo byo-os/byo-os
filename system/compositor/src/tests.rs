@@ -18,7 +18,7 @@ use crate::components::LayerPlane;
 use crate::id_map::IdMap;
 use crate::io::ByoBatch;
 use crate::kitty_gfx::store::KittyGfxImageStore;
-use crate::render::group::{Backdrop, Group, GroupOrigin, NestedLayer, ShadowBlur};
+use crate::render::group::{Backdrop, Effects, Group, GroupOrigin, NestedLayer, ShadowBlur};
 use crate::render::layer::LayerRender;
 use crate::tree::ByoNode;
 use crate::*;
@@ -1435,6 +1435,21 @@ fn bubbles_next_to_each_other_share_what_they_reflect() {
     send(&mut app, "-view a");
     app.update();
     assert_eq!(image(&app, "b"), image(&app, "c"));
+}
+
+#[test]
+fn round_corners_that_cut_off_what_is_inside() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view a class=\"rounded-window overflow-clip\" width=36 height=36 clip-corners=true",
+    );
+    app.update();
+    assert!(get::<Effects>(&app, "a").clip_corners);
+    assert!(has::<Group>(&app, "a"));
+    send(&mut app, "@view a clip-corners=false");
+    app.update();
+    assert!(!has::<Group>(&app, "a"));
 }
 
 #[test]

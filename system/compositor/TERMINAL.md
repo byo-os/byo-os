@@ -57,7 +57,7 @@ three change all tabs at once:
 
 | Key | Default | |
 |---|---|---|
-| `font-family` | | one of those with the category `monospace`, or the usual one |
+| `font-family` | | one of those with the category `monospace`, or that of the system |
 | `font-size` | `14` | from 6 to 48, also changed with ⌘+ and ⌘- |
 | `scrollback` | `10000` | how many lines are kept to scroll back to, at most 10,000 |
 | `folder` | | where new windows start, if it isn't the home folder. New tabs start where the last one is |

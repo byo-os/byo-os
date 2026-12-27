@@ -34,6 +34,7 @@ struct GroupParams {
     unit: f32,
     is_light: f32,
     emerge: f32,
+    clip_corners: f32,
 }
 
 @group(1) @binding(0) var<uniform> params: GroupParams;
@@ -228,6 +229,11 @@ fn drawn(in: VertexOutput) -> vec4<f32> {
         color *= mix(1.0, smoothstep(0.0, 0.8, params.emerge), is_shadow);
     } else {
         color = content_at(window);
+    }
+    if params.clip_corners > 0.0 {
+        let to_node = mat2x2<f32>(params.to_node.xy, params.to_node.zw);
+        let distance = distance_to_edge(to_node * window + params.to_node_offset);
+        color *= clamp(0.5 - distance / max(length(to_node[0]), 0.0001), 0.0, 1.0);
     }
     if params.inner.a > 0.0 {
         let line = params.inner.a * color.a * edge(alpha_around(window, params.line_widths.y));

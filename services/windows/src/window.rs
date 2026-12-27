@@ -8,6 +8,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::controls::{Look, Use};
+use crate::growth::Growth;
 use crate::morph::Morph;
 use crate::tiles::Tile;
 use crate::views::{Shift, Speed};
@@ -237,6 +238,10 @@ pub struct Window {
     pub thrown: Option<Speed>,
     /// It gets larger or smaller.
     pub morph: Option<Morph>,
+    /// Its frame is on its way to another size.
+    pub growth: Option<Growth>,
+    /// The size that a sheet should have, as the one that the app has drawn is too large
+    pub limit: Option<Size>,
     /// Nobody has used the bar at the bottom for a while.
     pub rests: bool,
     /// Something in it was pressed that can be dragged, so it isn't in front yet.
@@ -299,6 +304,8 @@ impl Window {
             in_dock: false,
             thrown: None,
             morph: None,
+            growth: None,
+            limit: None,
             rests: false,
             raises_on_click: false,
             in_overview: false,
@@ -670,20 +677,87 @@ impl Window {
     /// The part of the screen that a sheet can be seen in
     fn clip_props(&self) -> Vec<Prop> {
         let shown = if self.is_gone { "hidden" } else { "" };
-        let class = format!("absolute overflow-clip pointer-events-none {shown}");
+        // What is in it stays in the middle while it gets wider.
+        let class =
+            format!("absolute flex-col items-center overflow-clip pointer-events-none {shown}");
+        let (size, room) = (self.drawn(), self.room());
         let mut props = vec![
             Prop::val("class", class),
             Prop::val("order", self.drawn_order().to_string()),
-            length("left", self.at.x - SHEET_SIDE),
+            length("left", self.at.x + (size.w - room.w) / 2.0 - SHEET_SIDE),
             length("top", self.at.y),
-            length("width", self.size.w + 2.0 * SHEET_SIDE),
-            length("height", self.size.h + SHEET_BELOW),
+            length("width", room.w + 2.0 * SHEET_SIDE),
+            length("height", room.h + SHEET_BELOW),
         ];
         // It gets smaller around its middle, which isn't that of the sheet.
         let mut shift = self.shift;
-        shift.y -= (1.0 - shift.scale * shift.stretch.1) * SHEET_BELOW / 2.0;
+        let below = room.h + SHEET_BELOW - size.h;
+        shift.y -= (1.0 - shift.scale * shift.stretch.1) * below / 2.0;
         props.extend(shift.props());
         props
+    }
+
+    /// How large the frame of a sheet is, and how it gets there
+    fn sheet_props(&self) -> [Prop; 3] {
+        let size = self.drawn();
+        let moves = self.growing("emerge 350ms ease-in-out", &["width", "height"]);
+        [
+            length("width", size.w),
+            length("height", size.h),
+            Prop::val("transition", moves),
+        ]
+    }
+
+    /// What a sheet comes out of is above it, and casts a shadow.
+    fn shade_props(&self) -> [Prop; 2] {
+        let moves = self.growing("opacity 350ms ease-in-out", &["width"]);
+        [
+            length("width", self.drawn().w),
+            Prop::val("transition", moves),
+        ]
+    }
+
+    /// Where the frame of a window is drawn that isn't a sheet
+    fn moves(&self) -> Vec<Prop> {
+        let mut props = self.shift.props().to_vec();
+        props.retain(|p| p.key() != "transition");
+        let places = ["width", "height", "left", "top"];
+        let moves = self.growing(&self.shift.transition(), &places);
+        props.push(Prop::val("transition", moves));
+        props
+    }
+
+    /// Whether the content is in a view as large as the frame, which can cut it off while that gets
+    /// another size.
+    fn has_mask(&self) -> bool {
+        self.is_sheet() || (!self.resizable && !self.is_undecorated())
+    }
+
+    fn mask_props(&self) -> [Prop; 3] {
+        let corners = match self.bar() > 0.0 && self.mode == Mode::Floating {
+            true => "rounded-b-window",
+            false => self.corners(),
+        };
+        // Where a smaller content ends already, one would see through the window.
+        let cut = match self.is_cut() {
+            true => "overflow-clip bg-surface",
+            false => "",
+        };
+        let class = format!("absolute left-0 right-0 bottom-0 flex-col {corners} {cut}");
+        [
+            Prop::val("class", class),
+            length("top", self.bar()),
+            Prop::val("clip-corners", if self.is_cut() { "true" } else { "false" }),
+        ]
+    }
+
+    fn write_mask<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        if !self.has_mask() {
+            return Ok(());
+        }
+        // The content stays below the title bar until both are drawn again.
+        let [class, _, cut] = self.mask_props();
+        em.patch("view", &format!("{}-mask", self.prefix), &[class, cut])
     }
 
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
@@ -696,7 +770,11 @@ impl Window {
             ];
             em.patch("view", &format!("{}-clip", self.prefix), &self.clip_props())?;
             em.patch("view", &root, &props)?;
+            em.patch("view", &root, &self.sheet_props())?;
             em.patch("view", &root, &self.edges())?;
+            let shade = format!("{}-shade", self.prefix);
+            em.patch("view", &shade, &self.shade_props())?;
+            self.write_mask(em)?;
             return em.patch("view", &format!("{}-line", self.prefix), &self.line_props());
         }
         let class = self.frame_class();
@@ -706,7 +784,8 @@ impl Window {
             @view {root.as_str()} class={class} left={x} top={y} order={order} events={events}
         )?;
         em.patch("view", &root, &[self.matte()])?;
-        em.patch("view", &root, &self.shift.props())?;
+        em.patch("view", &root, &self.moves())?;
+        self.write_mask(em)?;
         em.patch("view", &root, &self.edges())?;
         em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
         if self.bar() > 0.0 {
@@ -752,18 +831,15 @@ impl Window {
         let clip = format!("{}-clip", self.prefix);
         em.upsert_with("view", &clip, &self.clip_props(), |em| {
             self.expand_frame(em)?;
-            // What it comes out of is above it, and casts a shadow.
-            let shade = [
+            let mut shade = vec![
                 Prop::val("class", "absolute pointer-events-none"),
-                length("left", SHEET_SIDE),
                 length("top", -4.0),
-                length("width", self.size.w),
                 length("height", 4.0),
                 Prop::val("box-shadow", "0 1px 5px rgba(0,0,0,0.35)"),
-                Prop::val("transition", "opacity 350ms ease-in-out"),
                 Prop::val("enter", "opacity-0"),
                 Prop::val("exit", "opacity-0"),
             ];
+            shade.extend(self.shade_props());
             em.upsert("view", &format!("{}-shade", self.prefix), &shade)
         })
     }
@@ -781,23 +857,28 @@ impl Window {
             length("height", self.size.h + bar),
         ];
         if self.is_sheet() {
-            root.retain(|p| !matches!(p.key(), "left" | "top" | "order"));
+            root.retain(|p| !matches!(p.key(), "left" | "top" | "width" | "height" | "order"));
+            root.extend(self.sheet_props());
             root.extend([
-                length("left", SHEET_SIDE),
                 length("top", 0.0),
                 Prop::val("pointer-events", "auto"),
-                Prop::val("transition", "emerge 350ms ease-in-out"),
                 Prop::val("enter", "emerge-0"),
                 Prop::val("exit", "emerge-0"),
             ]);
         } else {
-            root.extend(self.shift.props());
+            root.extend(self.moves());
         }
         root.extend(self.edges());
         root.push(self.matte());
+        // A sheet gets wider on both sides.
+        let place = if self.is_sheet() {
+            "self-center"
+        } else {
+            "left-0"
+        };
         let mut content = vec![
-            Prop::val("class", "absolute left-0 @window"),
-            length("top", bar),
+            Prop::val("class", format!("absolute {place} @window")),
+            length("top", if self.has_mask() { 0.0 } else { bar }),
             length("width", self.size.w),
             length("height", self.size.h),
         ];
@@ -806,10 +887,16 @@ impl Window {
             if bar > 0.0 {
                 self.expand_bar(em)?;
             }
-            em.upsert_with("view", &part("content"), &content, |em| {
-                em.slot_push("_")?;
-                em.pop()
-            })?;
+            let draw_content = |em: &mut Emitter<W>| {
+                em.upsert_with("view", &part("content"), &content, |em| {
+                    em.slot_push("_")?;
+                    em.pop()
+                })
+            };
+            match self.has_mask() {
+                true => em.upsert_with("view", &part("mask"), &self.mask_props(), draw_content)?,
+                false => draw_content(em)?,
+            }
             em.upsert("view", &part("line"), &self.line_props())?;
             if self.decorations == Decorations::Overlay {
                 self.draw_buttons(em)?;

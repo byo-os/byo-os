@@ -272,6 +272,7 @@ history in it.
 | `rich`          | It has styles, see [below](#rich-text)                                              |
 | `wrap`          | With `off` and `variant=plain`, long lines go on to the right                       |
 | `text-class`    | More classes for the text in it, such as `font-mono text-[16px]`                    |
+| `font-family`   | The font of the text in it, as for a [`text`](TEXT.md#fonts)                        |
 | `disabled`      |                                                                                     |
 | `autofocus`     |                                                                                     |
 

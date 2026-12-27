@@ -114,7 +114,7 @@ impl Shift {
         }
     }
 
-    fn transition(&self) -> String {
+    pub fn transition(&self) -> String {
         let corners = "border-radius 200ms ease-out";
         if self.is_direct {
             return corners.into();
@@ -174,10 +174,11 @@ impl Area {
 
 impl Window {
     pub fn frame(&self) -> Area {
-        let h = self.size.h + self.bar();
+        let Size { w, h } = self.drawn();
+        let h = h + self.bar();
         Area {
             at: self.at,
-            size: Size { w: self.size.w, h },
+            size: Size { w, h },
         }
     }
 }
@@ -326,6 +327,7 @@ impl Daemon {
             let window = self.windows.get_mut(&id).expect("it is there");
             let was_gone = window.is_gone;
             let was_in_dock = window.in_dock;
+            let had_growth = window.growth.is_some();
             if window.minimized && !is_swiped && !is_picked {
                 window.comes_at = None;
                 if shows {
@@ -345,14 +347,22 @@ impl Daemon {
             }
             if !can_morph {
                 window.morph = None;
+                // A sheet only gets larger or smaller within its window, wherever that is.
+                window.growth = window.growth.filter(|_| window.is_sheet());
             }
+            let has_stopped = had_growth && window.growth.is_none();
             let (is_gone, in_dock) = (window.is_gone, window.in_dock);
             let events = window.in_overview != in_overview;
             window.in_overview = in_overview;
             let shift = self.wanted_shift(&id);
             let window = self.windows.get_mut(&id).expect("it is there");
             let old = std::mem::replace(&mut window.shift, shift);
-            if old != shift || was_gone != is_gone || was_in_dock != in_dock || events {
+            if old != shift
+                || was_gone != is_gone
+                || was_in_dock != in_dock
+                || events
+                || has_stopped
+            {
                 self.write_position(&id)?;
             }
         }
@@ -362,7 +372,10 @@ impl Daemon {
     /// When something has to happen without anyone doing anything
     pub fn next_wake(&self) -> Option<Instant> {
         let windows = self.windows.values();
-        let windows = windows.flat_map(|w| [w.gone_at, w.comes_at, w.morph.map(|m| m.next())]);
+        let windows = windows.flat_map(|w| {
+            let growth = w.growth.map(|g| g.until);
+            [w.gone_at, w.comes_at, w.morph.map(|m| m.next()), growth]
+        });
         let drags = self.drags.values().map(|d| d.holds_at);
         let others = [
             self.back_fades,
@@ -377,17 +390,21 @@ impl Daemon {
 
     pub fn wake(&mut self, now: Instant) -> io::Result<()> {
         let is_due = |at: Option<Instant>| at.is_some_and(|at| at <= now);
-        let mut hidden = Vec::new();
+        let mut changed = Vec::new();
         for (id, window) in &mut self.windows {
             if is_due(window.comes_at) {
                 window.comes_at = None;
             }
             if is_due(window.gone_at) {
                 (window.gone_at, window.is_gone) = (None, true);
-                hidden.push(id.clone());
+                changed.push(id.clone());
+            }
+            if is_due(window.growth.map(|g| g.until)) {
+                window.growth = None;
+                changed.push(id.clone());
             }
         }
-        for id in hidden {
+        for id in changed {
             self.write_position(&id)?;
         }
         if is_due(self.back_fades) {

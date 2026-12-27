@@ -4,6 +4,7 @@
 //! is in it, and this daemon everything else, and decides where it is. See `WINDOWS.md`.
 
 mod controls;
+mod growth;
 mod manager;
 mod morph;
 mod motion;
@@ -489,7 +490,9 @@ impl Daemon {
         let was_restored = is_new && window.is_placed;
         let (bar, was_placed) = (window.bar(), window.is_placed);
         let (old_size, was_asked) = (window.size, window.wanted.is_some());
+        let (old_drawn, was_sheet) = (window.drawn(), window.is_sheet());
         let is_moved = window.set_props(id, props);
+        window.limit = None;
         let parent = window.parent.clone().filter(|_| window.wants_sheet);
         // Apps could make a circle.
         if parent.is_some_and(|p| self.windows.contains_key(&p) && !self.is_in(&p, id)) {
@@ -510,6 +513,8 @@ impl Daemon {
         if window.is_sheet() {
             window.is_placed = true;
             size = self.hang(id);
+            // What doesn't fit is cut off until the app has drawn that.
+            self.windows.get_mut(id).expect("just added").limit = size;
         } else if self.screen.w > 0.0 && window.size.w > 0.0 {
             if !window.is_placed && window.mode == Mode::Floating {
                 size = self.place(id);
@@ -531,6 +536,17 @@ impl Daemon {
         let (has_changed, is_full) = (window.size != old_size, window.mode == Mode::Fullscreen);
         if let Some(seen) = seen.filter(|_| has_changed) {
             self.morph_is_drawn(id, seen);
+        }
+        // Whoever drags an edge, and apps that draw their own frame, get what they want at once.
+        let can_grow = match self.windows[id].is_sheet() {
+            true => !is_new && was_sheet,
+            false => is_own_size && self.can_grow(id),
+        };
+        let window = self.windows.get_mut(id).expect("just added");
+        match can_grow {
+            true => window.grow(old_drawn, Instant::now()),
+            false if window.drawn() != old_drawn => window.growth = None,
+            false => {}
         }
         if is_new {
             if !was_restored
@@ -667,9 +683,16 @@ impl Daemon {
     /// A window is somewhere else, so its sheets are, too.
     fn hang_sheets(&mut self, id: &str) -> io::Result<()> {
         for sheet in self.sheets_of(id) {
-            let before = self.windows[&sheet].at;
-            self.hang(&sheet);
-            if self.windows[&sheet].at != before {
+            let place = |daemon: &Self| {
+                let window = &daemon.windows[&sheet];
+                (window.at, window.limit)
+            };
+            let before = place(self);
+            let size = self.hang(&sheet);
+            if let Some(window) = self.windows.get_mut(&sheet).filter(|w| w.limit.is_some()) {
+                window.limit = size;
+            }
+            if place(self) != before {
                 self.write_position(&sheet)?;
             }
         }

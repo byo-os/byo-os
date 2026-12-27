@@ -122,6 +122,15 @@ impl Daemon {
             && self.swipe.is_none()
     }
 
+    /// People can't resize it, we draw its frame, and nothing else moves it.
+    pub fn can_grow(&self, id: &str) -> bool {
+        let window = &self.windows[id];
+        !window.resizable
+            && !window.is_undecorated()
+            && window.morph.is_none()
+            && self.can_morph(id)
+    }
+
     pub fn morph_shift(&self, id: &str) -> Option<Shift> {
         let window = &self.windows[id];
         let is_floating = window.mode == Mode::Floating;

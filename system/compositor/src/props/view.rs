@@ -69,6 +69,8 @@ pub struct ViewProps {
     pub ripple: Option<f32>,
     // How much of it has come out of a slot at its top, up to 1
     pub emerge: Option<f32>,
+    // Whether its round corners cut off what is in it, too
+    pub clip_corners: Option<bool>,
     // Whether what is in it belongs to the frame (`chrome`) or is what one looks at (`content`)
     pub surface: Option<String>,
     // 2D transforms

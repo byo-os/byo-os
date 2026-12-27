@@ -106,6 +106,7 @@ pub(crate) fn resolve_view_props(props: &ViewProps) -> ViewProps {
         film,
         ripple,
         emerge,
+        clip_corners,
         translate_x,
         translate_y,
         rotate,
@@ -491,6 +492,7 @@ fn style_node(
     style.gradient.set_if_neq(BackgroundGradient(gradients));
     let drop_shadow = r.drop_shadow.as_deref().and_then(shadow::parse_drop_shadow);
     style.effects.drop_shadow = drop_shadow;
+    style.effects.clip_corners = r.clip_corners == Some(true);
     let outlines = r.outline.as_deref().map(shadow::parse_outline);
     style.effects.outlines = outlines.unwrap_or_default();
     let d = Node::default();

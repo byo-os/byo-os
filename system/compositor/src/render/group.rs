@@ -104,6 +104,8 @@ pub struct Effects {
     pub ripple: f32,
     /// How much of it has come out of a slot at its top, up to 1.
     pub emerge: f32,
+    /// Everything in it is cut off where its round corners are.
+    pub clip_corners: bool,
     /// The shadow of what is drawn, whatever shape it has.
     pub drop_shadow: Option<DropShadow>,
     /// Something that it is in doesn't let anything mirror, see [`inherit_matte`].
@@ -166,6 +168,7 @@ impl Default for Effects {
             film: 1.0,
             ripple: 0.0,
             emerge: 1.0,
+            clip_corners: false,
             drop_shadow: None,
             is_matte: false,
             outlines: Outlines::default(),
@@ -189,7 +192,11 @@ impl Effects {
     }
 
     fn needs_group(&self) -> bool {
-        self.opacity < 1.0 || self.emerge < 1.0 || self.has_backdrop() || self.drop_shadow.is_some()
+        self.opacity < 1.0
+            || self.emerge < 1.0
+            || self.clip_corners
+            || self.has_backdrop()
+            || self.drop_shadow.is_some()
     }
 
     /// What has to be known of what is behind, at this scale
@@ -389,6 +396,7 @@ struct GroupParams {
     unit: f32,
     is_light: f32,
     emerge: f32,
+    clip_corners: f32,
 }
 
 impl UiMaterial for GroupMaterial {
@@ -1118,6 +1126,7 @@ pub fn arrange_groups(
             unit: scale,
             is_light: f32::from(u8::from(crate::style::theme::current().is_light)),
             emerge: effects.emerge.clamp(0.0, 1.0),
+            clip_corners: f32::from(u8::from(effects.clip_corners)),
         };
         // A material holds on to the textures it was made with.
         let old = materials.get(&group.material);
@@ -1348,6 +1357,14 @@ fn shadow_extent(shadows: &BoxShadow, node: &ComputedNode) -> f32 {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn corners_are_cut_off_in_a_texture() {
+        let mut effects = Effects::default();
+        assert!(!effects.needs_group());
+        effects.clip_corners = true;
+        assert!(effects.needs_group() && !effects.has_backdrop());
+    }
 
     fn drawn(items: &[(f32, f32, bool)]) -> Vec<Drawn> {
         let items = items.iter().enumerate();
