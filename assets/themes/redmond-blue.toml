@@ -455,6 +455,7 @@ window-button-close-hover = 4
 window-button-close-pressed = 4
 taskbar = "4 0"
 start-button = "4 12 4 4"
+start-button-hover = "4 12 4 4"
 start-button-pressed = "4 12 4 4"
 taskbar-button = 4
 taskbar-button-hover = 4

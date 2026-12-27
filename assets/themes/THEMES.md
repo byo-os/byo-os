@@ -311,6 +311,7 @@ sizes at 1x and slices. They have no text and no signs on them, and transparent 
 | `window-button-close-pressed` | 21 × 21 | 4 | darker red |
 | `taskbar` | 16 × 30 | 4 0 | from the light line at the top to the dark one at the bottom |
 | `start-button` | 48 × 24 | 4 12 4 4 | green, round at the right |
+| `start-button-hover` | 48 × 24 | 4 12 4 4 | a bit lighter |
 | `start-button-pressed` | 48 × 24 | 4 12 4 4 | darker |
 | `taskbar-button` | 24 × 24 | 4 | light blue |
 | `taskbar-button-hover` | 24 × 24 | 4 | lighter |

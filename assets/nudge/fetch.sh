@@ -21,13 +21,13 @@ mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
 signs=https://raw.githubusercontent.com/coreh/emoji-font/cf40f2ee75174d0237d545f51b25bba1d733a657/dist
 symbols=5d5c9cbacd8490215b442ab90481b1cb6f078243529549805fc754d714e69db5
-apps=https://raw.githubusercontent.com/coreh/emoji-font/55b57aa7d97bf404954cb6495b7669eedf2493ec/dist
-icons=39b281fda987d9c971221c679cacf7df6f29f745ba5ce6d02ebec08a346dff24
+apps=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
+icons=e64839ace940e7ab902d9d438f3ad5230fc09131faa6677a78ee057515747b36
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 wine=d366f3a85a3cb89575942cd418915e2f889c84758175ef6ec54dd2fdd16e1b32
-looks=https://raw.githubusercontent.com/coreh/emoji-font/9a85159eb9cf9e00f767bae62156aada38028c59/dist
-theme=dddca1519c1317f1260e792fab9047443a1be4c241514490d256781975f174e7
+looks=https://raw.githubusercontent.com/coreh/emoji-font/b975bbdf478b2fa03e501b4e8f5d0b102e9c5263/dist
+theme=a4d4d0c023c55732a311491b864a2a043b33d8fcd73521bf1d8c9b5a896dab70
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}

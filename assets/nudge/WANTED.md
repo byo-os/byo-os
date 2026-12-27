@@ -30,13 +30,6 @@ simpler there, not only smaller. They are shown on light and dark backgrounds.
 | `org.byo.DeviceInfo` | **Device Info.** A computer chip or an open computer with a magnifying glass | The same as any computer (🖥) |
 | `org.byo.Passwords` | **Passwords.** Several keys on a ring, or a key in front of a safe | The same as any password (🔑) |
 | `org.byo.CharacterMap` | **Character Map.** Keys or tiles with letters of several scripts and a symbol, such as Ω, あ, é and ★ | 🔣 |
-| `org.byo.Dictionary` | **Dictionary.** A closed book with “Aa” on its cover and a ribbon | 📖 or the general one for apps |
-| `org.byo.Stocks` | **Stocks.** A chart with a rising line on a dark tile | The same as any spreadsheet |
-| `org.byo.Photos` | **Photos.** A small stack of prints, the one on top with a mountain and a sun | The general one for apps |
-| `org.byo.Paint` | **Paint.** A palette with a brush, or a cup of brushes | The general one for apps |
-| `org.byo.Mixer` | **Audio Mixer.** Three faders of a mixing desk, at different heights | The symbol of sliders |
-| `org.byo.Help` | **Help.** A lifebuoy, or a book with a question mark | A blue question mark |
-| `org.byo.Feedback` | **Feedback Assistant.** A speech bubble with an exclamation mark, or a clipboard with one | The general one for apps |
 | `x-office-calendar-blank` | The calendar of 📅 without a month and a day, so that we can write today's on it | It always is 17 July |
 
 ## 3. Licenses
