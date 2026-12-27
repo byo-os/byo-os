@@ -17,9 +17,10 @@ font=f4742b55ac15de21b9d85bd852a9081c17e1ca287b751e6ded4b6f6e334130eb
 later=https://raw.githubusercontent.com/coreh/emoji-font/5573c7362ea15a12b031a7d45072ab40bdbfca0a/dist
 ofl=6199db6073c21bf08ecf0aa312e29818011c742c88f210f27046440d235e6207
 mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
-symbols=5f9a723b248c27e02ac4bb9ce2e7dc4d446cac8004725076549f47d79091813d
 # And these last. Those without a sum aren't published yet, and are left out.
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
+signs=https://raw.githubusercontent.com/coreh/emoji-font/1e33d1040347f7d73a81d71d2b09d2df120b650f/dist
+symbols=7430c22d04a3210fd48f165c91e685315c3cf8c643c205a83aad6efaee3244ab
 icons=172e3e594702e8f0a6bebe78deac7af4d3a404015d0152c744fe7d7b9adefc08
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
@@ -129,7 +130,7 @@ if [ "$(cat "$dir/icons/version" 2>/dev/null)" != "$icons" ]; then
   unpack "$part/NudgeIcons.tar.xz" "$icons" icons index.theme
 fi
 if [ "$(cat "$dir/symbols/version" 2>/dev/null)" != "$symbols" ]; then
-  get "$symbols" NudgeSymbols.tar.xz "$later"
+  get "$symbols" NudgeSymbols.tar.xz "$signs"
   unpack "$part/NudgeSymbols.tar.xz" "$symbols" symbols names.json
 fi
 for file in "$games NudgeGames" "$crayons NudgeCrayons" "$wine NudgeWine"; do
