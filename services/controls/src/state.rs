@@ -526,7 +526,17 @@ impl ControlState {
 
     /// Compute the slider fill percentage (0–100) from the current value.
     pub fn slider_pct(&self) -> f64 {
-        let value = self.value().unwrap_or(50.0);
+        self.slider_place(self.value().unwrap_or(50.0))
+    }
+
+    /// Where the filled part starts and how long it is, in percent, if it doesn't start at the left (`from`)
+    pub fn slider_filled(&self) -> Option<(f64, f64)> {
+        let from = self.props.get("from")?.parse().ok()?;
+        let (from, to) = (self.slider_place(from), self.slider_pct());
+        Some((from.min(to), (from - to).abs()))
+    }
+
+    fn slider_place(&self, value: f64) -> f64 {
         let min = self.slider_min();
         let max = self.slider_max();
         if (max - min).abs() > f64::EPSILON {

@@ -301,6 +301,9 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
         root_class.push_str(" skin-control-disabled");
     }
 
+    let filled = state.slider_filled();
+    let length = filled.map_or(pct, |(_, length)| length);
+
     let value_display = format_value(value, state.slider_step());
     // Apps can say it in their own way next to it.
     let header_class = match state.props.contains_key("plain") {
@@ -344,7 +347,8 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
                 +view {format!("{id}-line")} class={slider_line_class(state)} {
                     +view {format!("{id}-fill")}
                         class={slider_fill_class(state)}
-                        width={format!("{pct:.1}%")}
+                        width={format!("{length:.1}%")}
+                        if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
                     +view {format!("{id}-knob")}
                         class="absolute pointer-events-none skin-slider-knob"
                         left={format!("{pct:.1}%")}
@@ -420,13 +424,17 @@ pub fn patch_slider_state<W: io::Write>(
     let value = state.value().unwrap_or(50.0);
     let pct = state.slider_pct();
 
+    let filled = state.slider_filled();
+    let length = filled.map_or(pct, |(_, length)| length);
+
     let value_display = format_value(value, state.slider_step());
 
     byo_write!(em,
         @text {format!("{id}-value")} content={value_display.as_str()}
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}
-            width={format!("{pct:.1}%")}
+            width={format!("{length:.1}%")}
+            if let Some((from, _)) = filled { left={format!("{from:.1}%")} }
         @view {format!("{id}-line")} class={slider_line_class(state)}
         @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
     )
@@ -1362,6 +1370,25 @@ mod tests {
         ] {
             assert_eq!(format_value(value, step), text);
         }
+    }
+
+    #[test]
+    fn slider_filled_from_the_middle() {
+        let fill = |value: &str| {
+            let props = make_props(&[
+                ("min", "-100"),
+                ("max", "100"),
+                ("from", "0"),
+                ("value", value),
+            ]);
+            let state = ControlState::new(ControlKind::Slider, "app:tint", &props);
+            let out = expand_to_string(|em| expand_slider(em, &state));
+            let line = out.lines().find(|l| l.contains("-fill ")).unwrap();
+            line.split_once(" width=").unwrap().1.to_owned()
+        };
+        assert_eq!(fill("0"), "0.0% left=50.0%");
+        assert_eq!(fill("50"), "25.0% left=50.0%");
+        assert_eq!(fill("-100"), "50.0% left=0.0%");
     }
 
     #[test]

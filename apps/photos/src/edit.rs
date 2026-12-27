@@ -541,7 +541,7 @@ pub fn panel(editor: &Editor) -> Vec<Part> {
 }
 
 fn slider(id: &str, label: &str, range: (f64, f64, f64), value: f64, page: &mut Page) {
-    let props = [
+    let mut props = vec![
         val("label", label),
         val("min", range.0.to_string()),
         val("max", range.1.to_string()),
@@ -550,6 +550,9 @@ fn slider(id: &str, label: &str, range: (f64, f64, f64), value: f64, page: &mut 
         val("events", "input,change"),
         val("class", "w-full"),
     ];
+    if range.0 < 0.0 {
+        props.push(val("from", "0"));
+    }
     page.put("slider", id, &props);
 }
 

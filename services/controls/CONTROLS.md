@@ -48,6 +48,7 @@ With `scroll-arrows`, they have buttons, one at each end (`ends`), both after th
 
 Buttons of such bars go on by a line, and a press on the track by a page, as long as they are held. The middle button, or Shift, goes
 where one presses.
+A `slider` is filled up to its value from the left, or from another value with `from`, such as `from=0` for −100 to 100.
 A `slider` with up to 20 steps has a line for each of them if the theme has any, and `ticks=11` says how many, or `ticks=0` that there are none.
 
 ## Keys

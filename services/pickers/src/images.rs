@@ -574,6 +574,7 @@ impl ImagePicker {
                 let straighten = [
                     val("min", (-crop::TILT).to_string()),
                     val("max", crop::TILT.to_string()),
+                    val("from", "0"),
                     val("step", "0.5"),
                     val("value", tilt.to_string()),
                 ];

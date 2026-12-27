@@ -125,7 +125,7 @@ const AROUND: u32 = 8;
 const CARD: (u32, u32) = (200, 248);
 const COVER: u32 = 184;
 
-const HEART: &str = "sf:heart fd:emblem-favorite";
+const HEART: &str = "emoji:🤍 sf:heart fd:emblem-favorite";
 const FULL_HEART: &str = "sf:heart.fill fd:emblem-favorite";
 const PHOTOS: &str = "sf:photo.on.rectangle fd:folder-pictures";
 const VIDEO: &str = "sf:video fd:video-x-generic";
@@ -491,7 +491,7 @@ fn side(app: &App, i: usize) -> Part {
     };
     let icon = match place {
         Place::All => PHOTOS,
-        Place::Favorites => HEART,
+        Place::Favorites => FULL_HEART,
         Place::Videos => VIDEO,
         Place::Edited => CHANGED,
         Place::Places => PIN,
