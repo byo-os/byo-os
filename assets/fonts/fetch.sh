@@ -10,10 +10,12 @@ set -eu
 
 dir=${1:-$(dirname "$0")/noto}
 fonts=https://raw.githubusercontent.com/google/fonts/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl
-emoji=https://raw.githubusercontent.com/googlefonts/noto-emoji/6202fe7c20dd5e1727a4c3c01604edc176c576da/fonts
+# A release, as commits of theirs can be gone later
+emoji=https://raw.githubusercontent.com/googlefonts/noto-emoji/v2.051/fonts
 
 if command -v sha256sum >/dev/null; then sum=sha256sum; else sum="shasum -a 256"; fi
 mkdir -p "$dir"
+missing=
 
 while read -r hash name url; do
   file=$dir/$name
@@ -25,13 +27,16 @@ while read -r hash name url; do
     emoji/*) url=$emoji/${url#emoji/} ;;
     *) url=$fonts/$url ;;
   esac
-  curl -fsSL --retry 3 -o "$file.part" "$url"
-  echo "$hash  $file.part" | $sum -c - >/dev/null || {
+  # The others don't have to wait until this one can be had again.
+  if ! curl -fsSL --retry 3 -o "$file.part" "$url"; then
+    missing="$missing $name"
+  elif ! echo "$hash  $file.part" | $sum -c - >/dev/null 2>&1; then
     echo "$name isn't what it should be" >&2
-    rm "$file.part"
-    exit 1
-  }
-  mv "$file.part" "$file"
+    missing="$missing $name"
+  else
+    mv "$file.part" "$file"
+  fi
+  rm -f "$file.part"
 done <<END
 72a635cb3d2f3524c51620cdde406b217204e8a6a06c6a096ff8ed4b5fd6e27b NotoColorEmoji.ttf emoji/NotoColorEmoji.ttf
 63111b5b2e074dd48cc67692e0a2726d86ee94c1c37fe8598257b7b4e87e869e NotoSansArabic.ttf notosansarabic/NotoSansArabic%5Bwdth,wght%5D.ttf
@@ -61,3 +66,8 @@ aa3a9b321f4b0bb2c40203ffbde9af89713227866e0e13f76e5b9eeea727cf88 NotoSansTamil.t
 e618af7bf999df192ed4f388eba2e563f2b5015034e9cbb317b5bd793bd7334d NotoSansTelugu.ttf notosanstelugu/NotoSansTelugu%5Bwdth,wght%5D.ttf
 5a1c559bb539583c8a1fd99d1c5b9491e5e14478c9cd2bd0970d5c3096cc9ef8 NotoSansThai.ttf notosansthai/NotoSansThai%5Bwdth,wght%5D.ttf
 END
+
+if [ -n "$missing" ]; then
+  echo "Couldn't get:$missing" >&2
+  exit 1
+fi
