@@ -10,6 +10,24 @@ const TITLE: &str = "text-base font-semibold text-fg text-center";
 const NOTE: &str = "text-sm text-fg-muted text-center";
 const PROGRAM: &str = "text-xs text-fg-faint text-center break-words";
 
+/// How wide the card is if there is space, and what of that is beside the buttons
+const CARD: f32 = 380.0;
+const AROUND_BUTTONS: f32 = 42.0;
+/// What there is beside the card on each screen, on both sides together
+const AROUND_CARD: f32 = 32.0;
+const GAP: f32 = 8.0;
+/// About how wide a character of a label is, and what is around the label in its button
+const CHARACTER: f32 = 7.0;
+const AROUND_LABEL: f32 = 28.0;
+
+/// How wide the screen has to be for the buttons to be next to each other. The compositor has
+/// names for some widths, see “Classes for some sizes only” in `THEME.md`.
+const STEPS: [(f32, &str, &str); 3] = [
+    (320.0, "@xs:flex-row", "@xs:flex-1"),
+    (384.0, "@sm:flex-row", "@sm:flex-1"),
+    (448.0, "@md:flex-row", "@md:flex-1"),
+];
+
 /// A question, with what is known about the app
 pub struct Question<'a> {
     /// Ours, for IDs
@@ -25,6 +43,8 @@ pub struct Question<'a> {
     pub is_once: bool,
     /// It was there for long enough to be read.
     pub is_ready: bool,
+    /// How much larger text is than usual
+    pub text_scale: f32,
     /// How many others wait
     pub more: usize,
 }
@@ -38,7 +58,7 @@ pub fn question(of: &Question, page: &mut Page) {
     let props = [
         val(
             "class",
-            "absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
+            "@container absolute left-0 top-0 w-full h-full flex items-center justify-center p-4 \
              bg-black/40 pointer-events-auto",
         ),
         val("order", ON_TOP),
@@ -49,19 +69,17 @@ pub fn question(of: &Question, page: &mut Page) {
         flag("focus-over"),
     ];
     page.put_with("view", &root(number), &props, |page| {
-        let class = "w-[380px] max-w-full max-h-full flex flex-col items-center gap-3 p-6 \
-                     rounded-window bg-raised border border-line shadow-2xl overflow-y-scroll";
-        page.view(&format!("card-{number}"), class, |page| {
+        let class = format!(
+            "w-[{CARD}px] max-w-full max-h-full flex flex-col items-center gap-3 p-5 \
+             rounded-window bg-raised border border-line shadow-2xl overflow-y-scroll"
+        );
+        page.view(&format!("card-{number}"), &class, |page| {
             picture(of, page);
             let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);
             page.text(&format!("title-{number}"), &title, TITLE);
             page.text(&format!("note-{number}"), of.note, NOTE);
             page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
-            page.view(
-                &format!("buttons-{number}"),
-                "w-full flex flex-col gap-2 pt-2",
-                |page| buttons(of, page),
-            );
+            buttons(of, page);
             let more = match of.more {
                 0 => String::new(),
                 1 => "There is one more question.".to_owned(),
@@ -89,16 +107,58 @@ fn picture(of: &Question, page: &mut Page) {
     }
 }
 
+/// The classes that put equally wide buttons into one row, for all screens that are wide enough.
+/// Without any, they wouldn't fit even with the whole width of the card.
+fn row(labels: &[&str], text_scale: f32) -> Option<(&'static str, &'static str)> {
+    let longest = labels.iter().map(|l| l.chars().count()).max()?;
+    let widest = longest as f32 * CHARACTER * text_scale + AROUND_LABEL;
+    let count = labels.len() as f32;
+    let needed = count * widest + (count - 1.0) * GAP + AROUND_BUTTONS;
+    let step = STEPS.iter().find(|s| s.0 >= needed + AROUND_CARD)?;
+    (needed <= CARD).then_some((step.1, step.2))
+}
+
 fn buttons(of: &Question, page: &mut Page) {
     // None of them is the one that Enter means, as someone may be writing just now.
     let answers = [
-        ("allow", "Allow", !of.is_once),
-        ("once", "Allow once", true),
         ("deny", "Don't allow", true),
+        ("once", "Only once", true),
+        ("allow", "Allow", !of.is_once),
     ];
-    for (name, label, _) in answers.into_iter().filter(|a| a.2) {
-        let mut props = vec![val("label", label), val("class", "w-full")];
-        flag_if(&mut props, "disabled", !of.is_ready);
-        page.put("button", &format!("{name}-{}", of.number), &props);
+    let answers: Vec<_> = answers.into_iter().filter(|a| a.2).collect();
+    let labels: Vec<_> = answers.iter().map(|a| a.1).collect();
+    let (row, equal) = row(&labels, of.text_scale).unwrap_or_default();
+    // Below each other, what allows the most is at the top, as elsewhere.
+    let class = format!("w-full flex flex-col-reverse gap-2 pt-2 {row}");
+    page.view(
+        &format!("buttons-{}", of.number),
+        class.trim_end(),
+        |page| {
+            for (name, label, _) in answers {
+                let class = format!("w-full {equal}");
+                let mut props = vec![val("label", label), val("class", class.trim_end())];
+                flag_if(&mut props, "disabled", !of.is_ready);
+                page.put("button", &format!("{name}-{}", of.number), &props);
+            }
+        },
+    );
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn buttons_are_in_a_row_if_they_fit() {
+        let all = ["Don't allow", "Only once", "Allow"];
+        assert_eq!(row(&all, 1.0), Some(("@md:flex-row", "@md:flex-1")));
+        // Fewer fit on narrower screens, and with larger text.
+        assert_eq!(row(&all[..2], 1.0), Some(("@xs:flex-row", "@xs:flex-1")));
+        assert!(row(&all[..2], 1.5).is_some());
+        assert_eq!(row(&all, 1.5), None);
+        assert_eq!(
+            row(&["Don't allow", "Allow for this folder only"], 1.0),
+            None
+        );
     }
 }

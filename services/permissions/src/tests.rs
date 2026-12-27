@@ -75,6 +75,30 @@ fn a_question() {
 }
 
 #[test]
+fn buttons_are_next_to_each_other() {
+    let mut t = Test::new();
+    let out = t.send(CALENDARS);
+    let at = |part: &str| {
+        out.find(part)
+            .unwrap_or_else(|| panic!("no {part} in {out}"))
+    };
+    assert!(at("+button deny-1") < at("+button once-1"));
+    assert!(at("+button once-1") < at("+button allow-1"));
+    has(&out, "@md:flex-row");
+    has(&out, "label=\"Only once\"");
+    assert_eq!(out.matches("@md:flex-1").count(), 3);
+    // They change while the question is there.
+    has_not(
+        &t.send("+appearance settings:look text-scale=1.5"),
+        "flex-row",
+    );
+    has(
+        &t.send("@appearance settings:look text-scale=1"),
+        "@md:flex-row",
+    );
+}
+
+#[test]
 fn keys_dont_allow_anything() {
     let mut t = Test::new();
     t.send(CALENDARS);

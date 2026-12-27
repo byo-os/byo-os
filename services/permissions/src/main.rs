@@ -27,7 +27,7 @@ use draw::Question;
 /// Whoever is about to click on something shouldn't answer a question that they haven't seen.
 const TIME_TO_READ: Duration = Duration::from_millis(800);
 
-const OBSERVED: [&str; 2] = ["permission-question", "application"];
+const OBSERVED: [&str; 3] = ["permission-question", "application", "appearance"];
 
 /// The question that is there now
 struct Shown {
@@ -85,6 +85,14 @@ impl Asker {
         all.find(|a| a.id == id)
     }
 
+    /// How much larger text is than usual. If several say something, it is the largest, so that
+    /// everything has enough space.
+    fn text_scale(&self) -> f32 {
+        let all = self.tree.objects_of_type("appearance").into_iter();
+        let scales = all.filter_map(|a| text(a, "text-scale").parse::<f32>().ok());
+        scales.reduce(f32::max).unwrap_or(1.0)
+    }
+
     fn describe<'a>(
         &'a self,
         of: &'a Object,
@@ -110,6 +118,7 @@ impl Asker {
             note: text(of, "note"),
             program,
             is_once: is(of, "once"),
+            text_scale: self.text_scale(),
             is_ready: now.saturating_duration_since(shown.since) >= TIME_TO_READ,
             more,
         }
