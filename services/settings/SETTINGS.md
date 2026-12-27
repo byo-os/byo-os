@@ -111,7 +111,7 @@ Some domains are also ordinary objects that anyone can observe, with a prop for 
 | Domain       | Object                        | Keys                                       |
 |--------------|-------------------------------|--------------------------------------------|
 | `appearance` | `appearance settings:look`    | see [Appearance](../DESKTOP.md#appearance) |
-| `keys`       | `key-bindings settings:keys`  | `style`, see below, and `text-editing`     |
+| `keys`       | `key-bindings settings:keys`  | `style`, `text-editing` and `keyboard-navigation`, see below |
 
 `.set settings:look color-scheme=light ~contrast` changes them: `~` goes back to the default.
 Booleans are flags, which aren't there if they are `false`.
@@ -184,3 +184,9 @@ Menus say `shortcut="Ctrl+Shift+N"`, as always. Whoever draws them shows ⇧⌘N
 
 `text-editing` is `standard`, `emacs` or `vim`. See
 [`INPUT.md`](../../system/compositor/INPUT.md#which-keys).
+
+With `keyboard-navigation = true`, Tab also goes to buttons, switches and other controls, and not only to text
+fields, lists and so on. Without it, that depends on the style: it is off with `mac`, and on with `pc`. The object
+always says how it is, so it has the flag, or it is off. ⌃F7 switches it. What controls do with keys is in
+[`CONTROLS.md`](../controls/CONTROLS.md#keys), and how Tab finds them in
+[`INPUT.md`](../../system/compositor/INPUT.md#controls).

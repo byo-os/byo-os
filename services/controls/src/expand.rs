@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use std::collections::HashMap;
 
+use crate::keys;
 use crate::signs::Sign;
 use crate::state::{ControlState, KindState};
 
@@ -36,6 +37,9 @@ pub fn control_height(size: &str) -> &'static str {
 pub fn control_text(size: &str) -> &'static str {
     button_size_classes(size).1
 }
+
+/// What a disabled control still wants to know if it had the focus
+const BLUR: &str = "focus,blur";
 
 /// What a part of a button is, whose look the theme decides: a button, of which kind, and what
 /// happens to it. What comes later counts more.
@@ -102,6 +106,9 @@ pub fn button_root_class(state: &ControlState) -> String {
     };
     let skins = button_skins(state, "");
     let mut class = format!("inline-flex items-center justify-center {pad} {skins}");
+    if state.shows_focus() {
+        class.push_str(" skin-button-focus");
+    }
     // What the app says about its place and size counts more.
     if let Some(more) = state.props.get("class") {
         class.push(' ');
@@ -130,8 +137,11 @@ pub fn expand_button<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
             if !state.disabled {
-                events="pointerdown,pointerup,pointerenter,pointerleave,click"
+                events={keys::EVENTS}
                 pointer-events=auto
+                focusable=controls
+            } else {
+                if state.has_focus { events={BLUR} }
             }
             if !name.is_empty() { aria-label={name} }
         {
@@ -149,11 +159,13 @@ fn expand_sign<W: io::Write>(
     let id = &state.id_prefix;
     let mut root = vec![Prop::val("class", root_class)];
     if !state.disabled {
-        let events = "pointerdown,pointerup,pointerenter,pointerleave,click";
         root.extend([
-            Prop::val("events", events),
+            Prop::val("events", keys::EVENTS),
             Prop::val("pointer-events", "auto"),
         ]);
+        root.extend(keys::focusable(false));
+    } else if state.has_focus {
+        root.push(Prop::val("events", BLUR));
     }
     let name = spoken(state);
     if !name.is_empty() {
@@ -169,17 +181,21 @@ fn expand_sign<W: io::Write>(
 }
 
 /// Build the checkbox box class string.
-fn checkbox_box_class(checked: bool, hover: bool, disabled: bool) -> String {
+fn checkbox_box_class(state: &ControlState) -> String {
+    let checked = state.checked().unwrap_or(false);
     let mut class = String::from("w-check h-check flex items-center justify-center skin-checkbox");
     if checked {
         class.push_str(" skin-checkbox-on");
     }
-    class.push_str(match (disabled, hover, checked) {
+    class.push_str(match (state.disabled, state.hover(), checked) {
         (true, ..) => " skin-checkbox-disabled",
         (_, true, true) => " skin-checkbox-on-hover",
         (_, true, false) => " skin-checkbox-hover",
         _ => "",
     });
+    if state.shows_focus() {
+        class.push_str(" skin-focus-ring");
+    }
     class
 }
 
@@ -212,7 +228,7 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
         root_class.push_str(" skin-control-disabled");
     }
 
-    let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
+    let box_class = checkbox_box_class(state);
     let tick = tick_class(checked);
 
     let label_class = format!("text-sm {}", label_skins(state.disabled));
@@ -221,8 +237,11 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
             if !state.disabled {
-                events="pointerdown,pointerup,pointerenter,pointerleave,click"
+                events={keys::EVENTS}
                 pointer-events=auto
+                focusable=controls
+            } else {
+                if state.has_focus { events={BLUR} }
             }
             if !name.is_empty() { aria-label={name} }
         {
@@ -232,6 +251,13 @@ pub fn expand_checkbox<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) 
             +text {format!("{id}-label")} content={label} class={label_class}
         }
     )
+}
+
+fn slider_track_class(state: &ControlState) -> &'static str {
+    match state.shows_focus() {
+        true => "h-track skin-slider-track skin-focus-ring",
+        false => "h-track skin-slider-track",
+    }
 }
 
 fn slider_fill_class(state: &ControlState) -> &'static str {
@@ -292,13 +318,20 @@ pub fn expand_slider<W: io::Write>(em: &mut Emitter<W>, state: &ControlState) ->
 
     byo_write!(em,
         +view {format!("{id}-root")} class={root_class}
+            if !state.disabled {
+                events={keys::KEY_EVENTS}
+                focusable=controls
+                focus-group
+            } else {
+                if state.has_focus { events={BLUR} }
+            }
             if !name.is_empty() { aria-label={name} }
         {
             +view {format!("{id}-header")} class={header_class} {
                 +text {format!("{id}-label")} content={label} class={label_class}
                 +text {format!("{id}-value")} content={value_display.as_str()} class={value_class}
             }
-            +view {format!("{id}-track")} class="h-track skin-slider-track"
+            +view {format!("{id}-track")} class={slider_track_class(state)}
                 if !state.disabled {
                     events="pointerdown,pointermove,pointerup"
                     pointer-events=auto
@@ -363,7 +396,7 @@ pub fn patch_checkbox_state<W: io::Write>(
 ) -> io::Result<()> {
     let id = &state.id_prefix;
     let checked = state.checked().unwrap_or(false);
-    let box_class = checkbox_box_class(checked, state.hover(), state.disabled);
+    let box_class = checkbox_box_class(state);
     let tick = tick_class(checked);
 
     byo_write!(em,
@@ -388,6 +421,7 @@ pub fn patch_slider_state<W: io::Write>(
         @view {format!("{id}-fill")}
             class={slider_fill_class(state)}
             width={format!("{pct:.1}%")}
+        @view {format!("{id}-track")} class={slider_track_class(state)}
         @view {format!("{id}-knob")} left={format!("{pct:.1}%")}
     )
 }

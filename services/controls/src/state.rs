@@ -132,6 +132,10 @@ pub struct ControlState {
     pub app_events: EventSubscriptionSet,
     /// Whether the control is disabled.
     pub disabled: bool,
+    /// It gets the keys of someone.
+    pub has_focus: bool,
+    /// It is pressed with the space bar, and not with a pointer.
+    is_held: bool,
     /// Kind-specific interaction and layout state.
     pub kind_state: KindState,
 }
@@ -221,6 +225,8 @@ impl ControlState {
             props: props.clone(),
             app_events,
             disabled,
+            has_focus: false,
+            is_held: false,
             kind_state,
         }
     }
@@ -358,8 +364,36 @@ impl ControlState {
         self.props = new_props.clone();
     }
 
+    /// The space bar was pressed.
+    pub fn hold(&mut self) {
+        if let KindState::Button { pressed, .. } | KindState::Checkbox { pressed, .. } =
+            &mut self.kind_state
+        {
+            *pressed = true;
+            self.is_held = true;
+        }
+    }
+
+    /// The space bar doesn't press it any more. Returns whether it did.
+    pub fn let_go(&mut self) -> bool {
+        let was_held = std::mem::take(&mut self.is_held);
+        if was_held
+            && let KindState::Button { pressed, .. } | KindState::Checkbox { pressed, .. } =
+                &mut self.kind_state
+        {
+            *pressed = false;
+        }
+        was_held
+    }
+
+    /// Whether something shows that keys go there
+    pub fn shows_focus(&self) -> bool {
+        self.has_focus && !self.disabled
+    }
+
     /// Forget hover and press. A disabled control isn't told when they end.
     fn release(&mut self) {
+        self.is_held = false;
         match &mut self.kind_state {
             KindState::Button { hover, pressed }
             | KindState::Checkbox { hover, pressed, .. }

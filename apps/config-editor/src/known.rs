@@ -74,7 +74,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 210] = [
+static KEYS: [Known; 211] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -307,6 +307,8 @@ static KEYS: [Known; 210] = [
         "Sounds of Chinese that many people don’t distinguish, such as z and zh, are the same."),
     key("input", "learn", "true", &[],
         "What was chosen comes first the next time."),
+    key("keys", "keyboard-navigation", "false", &[],
+        "Tab goes to buttons, switches and other controls, too. If nobody has chosen, it does with the style “pc”, and not with “mac”."),
     key("keys", "style", "'mac'", &["mac", "pc"],
         "With “mac”, Command does what Control does with “pc”."),
     key("keys", "text-editing", "'standard'", &["standard", "emacs", "vim"],

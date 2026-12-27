@@ -7,6 +7,7 @@ use byo::emitter::Emitter;
 use byo::protocol::Prop;
 
 use crate::expand::{control_height, control_text};
+use crate::keys;
 use crate::state::{Daemon, expansion_prefix};
 use crate::toolbar::{SOLID, bubble_skins};
 
@@ -17,8 +18,7 @@ struct Select {
     value: String,
     hover: bool,
     is_open: bool,
-    /// It has the focus, and someone uses the keyboard.
-    shows_focus: bool,
+    has_focus: bool,
 }
 
 #[derive(Default)]
@@ -60,7 +60,7 @@ impl Select {
     fn root_props(&self) -> Vec<Prop> {
         let get = |name| self.props.get(name).map_or("", String::as_str);
         let is_active = self.is_open || self.hover;
-        let focus = match self.shows_focus && !self.is_disabled() {
+        let focus = match self.has_focus && !self.is_disabled() {
             true => "skin-select-focus",
             false => "",
         };
@@ -94,7 +94,8 @@ impl Select {
         let events = "pointerdown, pointerenter, pointerleave, keydown, focus, blur";
         let mut props = vec![Prop::val("class", class), Prop::val("events", events)];
         if !self.is_disabled() {
-            props.extend([Prop::flag("focusable"), Prop::val("cursor", "pointer")]);
+            props.push(Prop::val("cursor", "pointer"));
+            props.extend(keys::focusable(false));
         }
         for name in ["width", "autofocus", "aria-label"] {
             if let Some(value) = self.props.get(name) {
@@ -200,7 +201,7 @@ impl Selects {
                 value,
                 hover: false,
                 is_open: false,
-                shows_focus: false,
+                has_focus: false,
             }
         });
         select.props = props;
@@ -240,14 +241,12 @@ impl Selects {
         let Some(select) = self.selects.get_mut(id) else {
             return Ok(false);
         };
-        if select.is_disabled() && !select.is_open {
+        if select.is_disabled() && !select.is_open && !matches!(kind, "focus" | "blur") {
             return Ok(false);
         }
         let seat = get("seat").map(|s| Prop::val("seat", s.to_owned()));
         match (kind, part.as_str()) {
-            // It opens with a press, too, which shouldn't leave a ring.
-            ("focus", "root") => select.shows_focus = !select.hover,
-            ("blur", "root") => select.shows_focus = false,
+            ("focus" | "blur", "root") => select.has_focus = kind == "focus",
             ("pointerenter", _) => select.hover = true,
             ("pointerleave", _) => select.hover = false,
             ("pointerdown", "root") if get("button").unwrap_or("0") != "0" => return Ok(false),

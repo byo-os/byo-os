@@ -3,9 +3,9 @@
 use byo::Prop;
 use byo_kit::out::val;
 use byo_kit::page::Page;
-use byo_kit::props::get;
+use byo_kit::props::{get, has};
 
-use crate::parts::{card, row, select};
+use crate::parts::{card, row, select, switch};
 
 pub fn draw(keys: &[Prop], page: &mut Page) {
     card("typing", "Keyboard", page, |page| {
@@ -17,6 +17,20 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         row("keys", "Shortcuts", note, page, |page| {
             select("key-style", "mac=As on a Mac\npc=As on a PC", style, page);
         });
+        let is_on = has(keys, "keyboard-navigation");
+        let note = match is_on {
+            true => "Tab goes to buttons and other controls. ⌃F7 switches this",
+            false => "Tab only goes to text fields and lists. ⌃F7 switches this",
+        };
+        row(
+            "key-navigation-r",
+            "Keyboard navigation",
+            note,
+            page,
+            |page| {
+                switch("key-navigation", is_on, page);
+            },
+        );
         let habit = get(keys, "text-editing").unwrap_or("standard");
         let note = match habit {
             "emacs" => "⌃K kills, ⌃Y yanks and ⌃Space sets the mark",
@@ -36,6 +50,11 @@ pub fn event(kind: &str, id: &str, props: &[Prop]) -> Option<Prop> {
     match (kind, id) {
         ("change", "key-style") => Some(val("style", value)),
         ("change", "text-editing") => Some(val("text-editing", value)),
+        // Without a value, it would be up to the style.
+        ("change", "key-navigation") => {
+            let is_on = get(props, "checked").unwrap_or("false");
+            Some(val("keyboard-navigation", is_on))
+        }
         _ => None,
     }
 }

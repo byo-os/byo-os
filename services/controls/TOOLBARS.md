@@ -49,6 +49,9 @@ Its `class` says how large it is, and what is around it. The one above is at the
 If there isn't enough space, the last ones go, and there is a button with a menu of theirs. The app doesn't have
 to know: it gets the same `!press`. What isn't a button can't be in the menu.
 
+With [keyboard navigation](CONTROLS.md#keys), Tab goes to the first button, and left and right to the others. Text fields in it
+are stops of their own, as always.
+
 ## Changing it
 
 People do that with the right button of the pointer, or from the menu of the app, which sends:

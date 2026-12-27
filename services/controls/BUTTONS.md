@@ -15,7 +15,7 @@
 | `sign` | `close` for a cross or `add` for a plus, instead of the label, in the color of text. For closing panels and find bars, as the icon `sf:xmark` can have any color. Not with `variant=primary` or `danger`, or a `tone` |
 | `disabled` | |
 
-It sends `!press`, with the `seat` that did it.
+It sends `!press`, with the `seat` that did it, also if that was with [keys](CONTROLS.md#keys).
 
 Buttons that can be pressed have a hairline around them, and a bit more light above than below. It is so faint
 that one should hardly notice it. What is pressed, `disabled` or `ghost` is entirely flat.

@@ -11,6 +11,7 @@ use std::io;
 use byo::protocol::Prop;
 
 use crate::bars::{Answer, Em, Out, frame, get};
+use crate::keys;
 use crate::signs::Sign;
 use crate::state::{Daemon, expansion_prefix, number};
 
@@ -130,6 +131,8 @@ struct View {
     menu: Option<String>,
     is_faint: bool,
     is_pulsing: bool,
+    /// The bar gets the keys of someone.
+    has_focus: bool,
 }
 
 #[derive(Default)]
@@ -239,6 +242,19 @@ fn act(props: &[Prop]) -> Option<Act> {
             let digit = key.parse::<usize>().ok()?;
             (1..9).contains(&digit).then(|| Act::Go(digit - 1))
         }
+        _ => None,
+    }
+}
+
+/// Arrows go to the next tab if the bar itself has the focus.
+fn neighbor(is_vertical: bool, props: &[Prop]) -> Option<isize> {
+    let mods = ["mod-ctrl", "mod-alt", "mod-meta", "mod-shift"];
+    if props.iter().any(|p| mods.contains(&p.key())) {
+        return None;
+    }
+    match (get(props, "key")?, is_vertical) {
+        ("ArrowRight", false) | ("ArrowDown", true) => Some(1),
+        ("ArrowLeft", false) | ("ArrowUp", true) => Some(-1),
         _ => None,
     }
 }
@@ -410,7 +426,16 @@ impl View {
                 true => "w-full flex-1 min-h-0 flex-col gap-1 overflow-y-scroll",
                 false => "flex-1 min-w-0 h-7 flex-row gap-1 overflow-x-scroll",
             };
-            let props = [class(look), Prop::val("events", "dragover")];
+            // It cuts off what is around a tab, so this is around all of them.
+            let ring = match self.has_focus {
+                true => "rounded-lg skin-focus-ring",
+                false => "",
+            };
+            let mut props = vec![
+                class(format!("{look} {ring}")),
+                Prop::val("events", "dragover,keydown,focus,blur"),
+            ];
+            props.extend(keys::focusable(true));
             em.upsert_with("view", &self.part("tabs"), &props, |em| {
                 let mut tabs = self.list().into_iter().enumerate();
                 tabs.try_for_each(|(at, tab)| self.draw_item(em, at, tab))
@@ -776,6 +801,7 @@ impl Tabs {
             menu: None,
             is_faint: false,
             is_pulsing: false,
+            has_focus: false,
         });
         let before = view.active().to_owned();
         view.props = props;
@@ -1143,7 +1169,9 @@ impl Tabs {
         view.closing = None;
         // The page that has the focus can't be seen any more, so keys shouldn't get there. The app
         // hears of it afterwards, and can put the focus into the new one.
-        focus(out, &view.part("root"), &seat)?;
+        if !view.has_focus {
+            focus(out, &view.part("root"), &seat)?;
+        }
         frame(out, |em| {
             // What an app says itself, it has to change itself.
             if !view.props.contains_key("active") {
@@ -1638,7 +1666,23 @@ impl Tabs {
                 view.menu = None;
                 frame(out, |em| em.destroy("popup", &view.part("menu")))?;
             }
+            ("focus" | "blur", "tabs") => {
+                view.has_focus = kind == "focus";
+                frame(out, |em| view.draw_bar(em))?;
+            }
             ("keydown", _) => {
+                if what == "tabs"
+                    && let Some(by) = neighbor(view.is_vertical(), props)
+                {
+                    let tabs = view.list();
+                    let at = tabs.iter().position(|t| t.name == view.active());
+                    let next = at.and_then(|at| at.checked_add_signed(by));
+                    let next = next.and_then(|next| tabs.get(next)).map(|t| t.name.clone());
+                    if let Some(name) = next {
+                        self.select(out, daemon, id, &name, seat)?;
+                    }
+                    return Ok(true.into());
+                }
                 let Some(act) = act(props) else {
                     return Ok(false.into());
                 };

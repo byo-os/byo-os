@@ -99,7 +99,9 @@ Its field has the focus as long as it is open.
 | ⌘9 | The last one |
 | ⇧⌘\ | The overview |
 
-When another tab is shown, or the overview is closed, the view itself takes the focus, so the keys go on working, and
+With [keyboard navigation](CONTROLS.md#keys), Tab also goes to the bar. Arrows show other tabs then, and the bar keeps the focus.
+
+When another tab is shown in another way, or the overview is closed, the view itself takes the focus, so the keys go on working, and
 nothing is typed into a page that nobody sees. An app that wants it in the page, such as in its text, sends `.focus`
 when it gets `!select`, or `!overview` without `open`, and not before. `autofocus` isn't enough for that.
 

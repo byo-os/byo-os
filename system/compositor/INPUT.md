@@ -12,7 +12,8 @@ It only changes when
 - someone presses an object with the `focusable` prop, or something in one. Pressing
   anything else changes nothing, so a toolbar doesn't take the focus from the text.
 - Tab or Shift+Tab isn't handled by anyone. They go through the `focusable` objects of
-  the window, in the order of the tree.
+  the window, in the order of the tree, and scroll to them. Buttons and other controls are
+  only among them with “keyboard navigation”, see below.
 - a client asks for it, with `.focus` or `.blur`.
 - there is a new object with the `autofocus` prop, and nothing has the focus yet. With a
   value, such as `autofocus="compositor:seat"`, it is only for those seats. The text daemon
@@ -54,6 +55,31 @@ Events and messages name the seat they are about in the `seat` prop. An app for
 one person can ignore it. One that sends messages in response to an event should pass
 it on. Without it, messages are about the compositor's own seat.
 
+### Controls
+
+What one types into, or chooses from, is just `focusable`: text fields, lists, web pages and so on.
+Buttons, switches and the like are `focusable=controls`. Pressing one doesn't give it the focus, only
+what it is in, if that is `focusable`. Tab only goes to them if the `key-bindings` object has the flag
+`keyboard-navigation` (see [`SETTINGS.md`](../../services/settings/SETTINGS.md)), or if there is no such
+object. `.focus` and `autofocus` always work. If it is turned off while one of them has the focus, that
+one keeps it until the next Tab.
+
+If an app has a toolbar with many of them, it would take long to get past it. Everything in a view with
+`focus-group` is a single stop: Tab goes to the first control in it, and Left and Right to the others. One
+in another is a part of the outer one. A control that has `focus-group` itself uses these keys for
+something else, such as a slider, so it is a stop of its own, wherever it is.
+
+```
++view bar focus-group {
+  +view save focusable=controls events="click"
+  +view name focusable events="textinput"          not a part of the group
+  +view volume focusable=controls focus-group events="keydown"
+}
+```
+
+If nobody handles Enter or Space, a control that has the focus gets a `!click`, if it wants one, with
+only `target` and `seat`. As a window hears of Enter first, it can press its default button instead.
+
 ## Whether someone is there
 
 `?idle` is answered once nobody has used a seat for a while, in milliseconds. `?active` is
@@ -88,7 +114,8 @@ others from the inside out, until one answers `handled=true`.
 If an input method takes a key that the app knows to be pressed, because it is held, the app
 gets a `keyup`, and nothing about that key until it is pressed again.
 
-If nobody handles a press, it inserts its text, or moves the focus if it is Tab.
+If nobody handles a press, it inserts its text, moves the focus if it is Tab, or presses the
+control that has the focus if it is Enter or Space, see below.
 
 A seat's next key waits until that is done. So what is typed after Tab, or after Enter
 in an app that then moves the focus, goes to the right object. For that, send the

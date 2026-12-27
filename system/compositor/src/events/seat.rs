@@ -28,7 +28,10 @@ use crate::id_map::IdMap;
 use crate::idle::Idle;
 use crate::io::{Overtaking, Received, StdoutEmitter};
 use crate::locked::{Locked, is_usable};
+use crate::props::types::Focusable;
 use crate::props::view::ViewProps;
+use crate::scroll_message::Reveal;
+use crate::style::theme::Made;
 use crate::tree::ByoNode;
 
 /// Local IDs of the objects that the compositor makes.
@@ -47,6 +50,13 @@ pub struct SeatMember {
     /// all.
     pub seat: Option<String>,
     pub disabled: bool,
+}
+
+/// What the compositor has to know of the `key-bindings` object.
+#[derive(Component, Debug, Default, Clone, FromProps)]
+pub struct KeyBindingsProps {
+    /// Tab goes to buttons and other controls, too, not only to text fields and lists.
+    pub keyboard_navigation: bool,
 }
 
 /// Something that happens to a seat.
@@ -188,6 +198,7 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
             world,
             seats: &mut seats,
             used: Vec::new(),
+            revealed: Vec::new(),
         };
         run.update_pointer_seat();
         run.forget_what_is_gone();
@@ -201,9 +212,14 @@ pub fn run_seats(world: &mut World, mut cursors: Local<Cursors>) {
         run.start_keys();
         run.finish_quickly();
         run.update_imes();
-        let used = run.used;
+        let Run { used, revealed, .. } = run;
         if let Some(mut idle) = world.get_resource_mut::<Idle>() {
             used.iter().for_each(|seat| idle.note(seat));
+        }
+        if let Some(mut messages) = world.get_resource_mut::<Messages<Reveal>>() {
+            for id in revealed {
+                messages.write(Reveal(id, None));
+            }
         }
     });
     if let Some(overtaking) = world.get_resource::<Overtaking>().cloned() {
@@ -216,6 +232,8 @@ struct Run<'a> {
     seats: &'a mut Seats,
     /// Those that got keys.
     used: Vec<String>,
+    /// What got the focus from a key, and has to be seen
+    revealed: Vec<String>,
 }
 
 fn prop<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -448,10 +466,29 @@ impl Run<'_> {
         self.notify_target(seat, EventKind::Focus, target);
     }
 
-    /// Objects that Tab goes through, in the order of the tree. They are in the
-    /// same `focus-over` or window as what has the focus.
-    fn tab_order(&self, seat: &Seat) -> Vec<Entity> {
-        let focused = seat.focus.last().and_then(|f| self.entity(&f.target));
+    /// Whether Tab goes to controls such as buttons, too. Without anyone who says so, there would be
+    /// no way to turn it on.
+    fn navigates_controls(&self) -> bool {
+        let Some(mut bindings) = self.world.try_query::<(&KeyBindingsProps, &Made)>() else {
+            return true;
+        };
+        let last = bindings.iter(self.world).max_by_key(|(_, made)| made.0);
+        last.is_none_or(|(b, _)| b.keyboard_navigation)
+    }
+
+    fn focused(&self, seat: &str) -> Option<Entity> {
+        let focus = self.seats.seats.get(seat)?.focus.last()?;
+        self.entity(&focus.target)
+    }
+
+    fn focusable(&self, entity: Entity) -> Focusable {
+        self.view(entity).map_or(Focusable::No, |v| v.focusable)
+    }
+
+    /// Objects that keys can go to, in the order of the tree, each with the outermost `focus-group`
+    /// that it is a part of. They are in the same `focus-over` or window as what has the focus.
+    fn reachable(&self, focused: Option<Entity>) -> Vec<(Entity, Option<Entity>)> {
+        let with_controls = self.navigates_controls();
         let around = focused.and_then(|e| {
             self.scope_of(e).or_else(|| {
                 self.path(e)
@@ -477,8 +514,8 @@ impl Run<'_> {
         };
 
         let mut order = Vec::new();
-        let mut stack: Vec<Entity> = roots.iter().rev().copied().collect();
-        while let Some(entity) = stack.pop() {
+        let mut stack: Vec<_> = roots.iter().rev().map(|e| (*e, None)).collect();
+        while let Some((entity, group)) = stack.pop() {
             let view = self.view(entity);
             if !roots.contains(&entity) || around.is_none() {
                 let is_window = self.node(entity).is_some_and(|n| n.kind == "window");
@@ -488,16 +525,38 @@ impl Run<'_> {
                 }
             }
             let is_there = self.is_visible(entity) && is_usable(self.world, entity);
-            if view.is_some_and(|v| v.focusable) && is_there {
-                order.push(entity);
+            let has_group = view.is_some_and(|v| v.focus_group);
+            match self.focusable(entity) {
+                _ if !is_there => {}
+                Focusable::Yes => order.push((entity, None)),
+                // What has the focus is where Tab goes on, even if it couldn't have got there.
+                Focusable::Controls if with_controls || focused == Some(entity) => {
+                    order.push((entity, group.filter(|_| !has_group)));
+                }
+                _ => {}
             }
+            let group = group.or(has_group.then_some(entity));
             if let Some(node) = self.node(entity) {
                 let mut children = node.children.clone();
                 children.sort_by_key(|c| self.node(*c).map_or(0, |n| n.order));
-                stack.extend(children.into_iter().rev());
+                stack.extend(children.into_iter().rev().map(|c| (c, group)));
             }
         }
         order
+    }
+
+    /// Where Tab stops. Of each group, that is the one that has the focus, or else the first.
+    fn tab_order(&self, focused: Option<Entity>) -> Vec<Entity> {
+        let mut order: Vec<(Entity, Option<Entity>)> = Vec::new();
+        for (entity, group) in self.reachable(focused) {
+            let stop = order.iter_mut().find(|(_, g)| g.is_some() && *g == group);
+            match stop {
+                Some(stop) if focused == Some(entity) => stop.0 = entity,
+                Some(_) => {}
+                None => order.push((entity, group)),
+            }
+        }
+        order.into_iter().map(|(entity, _)| entity).collect()
     }
 
     fn is_visible(&self, entity: Entity) -> bool {
@@ -507,12 +566,11 @@ impl Run<'_> {
     }
 
     fn move_focus(&mut self, seat: &str, backwards: bool) {
-        let order = self.tab_order(&self.seats.seats[seat]);
+        let focused = self.focused(seat);
+        let order = self.tab_order(focused);
         if order.is_empty() {
             return;
         }
-        let focused = self.state(seat).focus.last().map(|f| f.target.clone());
-        let focused = focused.and_then(|id| self.entity(&id));
         let current = focused.and_then(|e| order.iter().position(|o| *o == e));
         let next = match (current, backwards) {
             (Some(i), false) => (i + 1) % order.len(),
@@ -520,8 +578,64 @@ impl Run<'_> {
             (None, false) => 0,
             (None, true) => order.len() - 1,
         };
-        if let Some(id) = self.id(order[next]).map(str::to_owned) {
+        self.go_to(seat, order[next]);
+    }
+
+    fn go_to(&mut self, seat: &str, entity: Entity) {
+        if let Some(id) = self.id(entity).map(str::to_owned) {
             self.focus(seat, &id);
+            self.revealed.push(id);
+        }
+    }
+
+    /// Left and right go through the controls of a group, such as a toolbar. Returns whether a key was one
+    /// of those.
+    fn move_in_group(&mut self, seat: &str, key: &KeyInput) -> bool {
+        let m = key.modifiers;
+        let by = match key.key.as_str() {
+            "ArrowLeft" => -1,
+            "ArrowRight" => 1,
+            _ => return false,
+        };
+        if !key.down || m.shift || m.ctrl || m.alt || m.meta {
+            return false;
+        }
+        let focused = self.focused(seat);
+        let Some(focused) = focused.filter(|e| self.focusable(*e) == Focusable::Controls) else {
+            return false;
+        };
+        let all = self.reachable(Some(focused));
+        let group = all.iter().find(|(e, _)| *e == focused).and_then(|f| f.1);
+        if group.is_none() {
+            return false;
+        }
+        let members = all.iter().filter(|(_, g)| *g == group);
+        let members: Vec<Entity> = members.map(|(e, _)| *e).collect();
+        if members.len() < 2 {
+            return false;
+        }
+        let at = members.iter().position(|e| *e == focused);
+        let next = at.and_then(|at| at.checked_add_signed(by));
+        if let Some(next) = next.and_then(|next| members.get(next)) {
+            self.go_to(seat, *next);
+        }
+        let held = (key.keyboard.clone(), key.code.clone());
+        self.state(seat).taken.insert(held);
+        true
+    }
+
+    /// Press the control that has the focus, as if someone had clicked on it.
+    fn click_focused(&self, seat: &str) {
+        let focused = self.focused(seat);
+        let Some(focused) = focused.filter(|e| self.focusable(*e) == Focusable::Controls) else {
+            return;
+        };
+        let subscriptions = self.world.get::<EventSubscriptions>(focused);
+        if subscriptions.is_some_and(|s| s.get(&EventKind::Click).is_some())
+            && let Some(id) = self.id(focused)
+        {
+            let props = vec![Prop::val("target", id)];
+            self.send_text(seat, id, EventKind::Click, props);
         }
     }
 
@@ -640,7 +754,7 @@ impl Run<'_> {
             SeatInput::Press(entity) => {
                 let focusable = self
                     .path(entity)
-                    .find(|e| self.view(*e).is_some_and(|v| v.focusable));
+                    .find(|e| self.focusable(*e) == Focusable::Yes);
                 let id = focusable.and_then(|e| self.id(e)).map(str::to_owned);
                 let seat = self.seat_of_device(&self.seats.own(POINTER));
                 if let Some(seat) = &seat {
@@ -843,8 +957,14 @@ impl Run<'_> {
     /// What a key does if nobody handles it, apart from inserting text.
     fn default_action(&mut self, seat: &str, key: &KeyInput) {
         let m = key.modifiers;
-        if key.down && key.key == "Tab" && !(m.ctrl || m.alt || m.meta) {
-            self.move_focus(seat, m.shift);
+        if !key.down || m.ctrl || m.alt || m.meta {
+            return;
+        }
+        match key.key.as_str() {
+            "Tab" => self.move_focus(seat, m.shift),
+            // It may still be held from what has given it the focus.
+            "Enter" | " " if !key.repeat && !m.shift => self.click_focused(seat),
+            _ => {}
         }
     }
 
@@ -925,7 +1045,7 @@ impl Run<'_> {
     }
 
     fn start_key(&mut self, seat: &str, key: KeyInput) {
-        if self.shortcut(seat, &key) {
+        if self.move_in_group(seat, &key) || self.shortcut(seat, &key) {
             return;
         }
         let Some(target) = self.state(seat).focus.last().map(|f| f.target.clone()) else {

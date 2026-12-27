@@ -294,7 +294,7 @@ impl Bar {
         [Prop::val("class", class), Prop::val("events", events)]
     }
 
-    fn root_props(&self) -> [Prop; 2] {
+    fn root_props(&self) -> [Prop; 3] {
         let class = format!(
             "min-h-8 shrink-0 flex-row items-center gap-2 skin-toolbar {}",
             self.get("class")
@@ -308,6 +308,8 @@ impl Bar {
                     false => "pointerdown",
                 },
             ),
+            // Tab goes to one of the buttons, and arrows to the others.
+            Prop::flag("focus-group"),
         ]
     }
 

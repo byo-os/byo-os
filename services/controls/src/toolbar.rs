@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use crate::bars::Place;
 use crate::expand::sign_of;
+use crate::keys;
 use crate::state::{ControlKind, ControlState};
 
 /// What a button in a group knows about that. An app can't use names like these.
@@ -169,7 +170,11 @@ pub fn draw_sample<W: Write>(
 }
 
 fn group_props(group: &ControlState) -> Vec<Prop> {
-    let mut props = vec![Prop::val("class", group_class(group))];
+    // Tab goes to one of the buttons, and arrows to the others.
+    let mut props = vec![
+        Prop::val("class", group_class(group)),
+        Prop::flag("focus-group"),
+    ];
     if group.props.contains_key(IN_BAR) {
         props.push(Prop::val("events", "resize"));
     }
@@ -238,7 +243,13 @@ fn back_class(button: &ControlState) -> String {
         (_, true) => "skin-bubble-hover",
         _ => "",
     };
-    format!("absolute {place} pointer-events-none skin-bubble-back {state}")
+    // The group cuts off what is outside of it, so this is around what is inside.
+    let ring = if button.shows_focus() {
+        "skin-button-focus"
+    } else {
+        ""
+    };
+    format!("absolute {place} pointer-events-none skin-bubble-back {state} {ring}")
 }
 
 pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io::Result<()> {
@@ -251,17 +262,20 @@ pub fn expand_button<W: Write>(em: &mut Emitter<W>, button: &ControlState) -> io
         ""
     };
     root.extend(place_props(props));
-    if button.disabled && !resizes.is_empty() {
-        root.push(Prop::val("events", "resize"));
+    if button.disabled {
+        let blur = if button.has_focus { "focus,blur" } else { "" };
+        let events = format!("{blur}{resizes}");
+        let events = events.trim_start_matches(',');
+        if !events.is_empty() {
+            root.push(Prop::val("events", events.to_owned()));
+        }
     }
     if !button.disabled && !props.contains_key(SAMPLE) {
         root.extend([
-            Prop::val(
-                "events",
-                format!("pointerdown,pointerup,pointerenter,pointerleave,click{resizes}"),
-            ),
+            Prop::val("events", format!("{}{resizes}", keys::EVENTS)),
             Prop::val("pointer-events", "auto"),
         ]);
+        root.extend(keys::focusable(false));
     }
     let sign = sign_of(button);
     if let Some(label) = props.get("label").filter(|_| sign.is_some()) {

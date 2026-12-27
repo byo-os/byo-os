@@ -26,6 +26,9 @@ const OBJECTS: [(&str, &str, &str); 2] = [
     ("keys", "key-bindings", "keys"),
 ];
 
+/// Whether Tab goes to buttons and other controls, too
+const NAVIGATION: &str = "keyboard-navigation";
+
 enum Input {
     Commands(Vec<Command>),
     /// Someone has written to a file.
@@ -103,6 +106,8 @@ impl Settings {
             for (_, kind, _) in OBJECTS {
                 em.handle(&format!("{kind}?set"))?;
             }
+            // As on a Mac
+            em.upsert("shortcut", "navigation", &[val("keys", "Ctrl+F7")])?;
             // Those who ask for whole domains ask this.
             em.upsert("settings", "all", &[])
         });
@@ -126,8 +131,13 @@ impl Settings {
                 })
                 .collect();
             let mut page = Page::new(());
-            if domain == "appearance" {
-                self.show_theme(&mut props, &own, &mut page);
+            match domain {
+                "appearance" => self.show_theme(&mut props, &own, &mut page),
+                _ => {
+                    // Unless it is a flag, it would only be there if it is a mistake.
+                    props.retain(|p| p.key() != NAVIGATION);
+                    props.extend(self.navigates_controls().then(|| flag(NAVIGATION)));
+                }
             }
             if props != self.shown[i] {
                 page.put(kind, id, &props);
@@ -158,6 +168,26 @@ impl Settings {
             wish.told = Some(found);
         }
         self.show_domains();
+    }
+
+    /// If nobody has chosen, it is as in other systems with such keys.
+    fn navigates_controls(&self) -> bool {
+        let chosen = self.store.get("keys", NAVIGATION);
+        match chosen.filter(|c| c.kind == "bool") {
+            Some(chosen) => chosen.value == "true",
+            None => self
+                .store
+                .get("keys", "style")
+                .is_none_or(|s| s.value != "mac"),
+        }
+    }
+
+    fn switch_navigation(&mut self) {
+        let is_on = !self.navigates_controls();
+        let new = Setting::new("bool", if is_on { "true" } else { "false" });
+        if let Err(e) = self.store.set("keys", NAVIGATION, new) {
+            tracing::warn!("{e}");
+        }
     }
 
     /// What the theme has to say about the appearance, and its other objects. `own` are the keys that are chosen.
@@ -365,7 +395,10 @@ impl Settings {
                     self.out
                         .batch(|em| em.response(kind.as_str(), seq, &answer));
                 }
-                Command::Event { kind, seq, .. } => {
+                Command::Event { kind, seq, id, .. } => {
+                    if kind.as_str() == "activate" && &*id == "navigation" {
+                        self.switch_navigation();
+                    }
                     self.out.batch(|em| em.ack(kind.as_str(), seq, &[]));
                 }
                 _ => {}
@@ -489,6 +522,40 @@ mod tests {
         );
         let out = send("-setting a:x .unset dock:s");
         assert!(!out.contains("a:x"), "{out}");
+        std::fs::remove_dir_all(folder).unwrap();
+    }
+
+    #[test]
+    fn keyboard_navigation() {
+        let folder = std::env::temp_dir().join(format!("byo-navigation-{}", std::process::id()));
+        let (out, take) = byo_kit::out::test_out();
+        let mut settings = Settings::new(out, Store::new(vec![folder.clone()]), Themes::default());
+        settings.start();
+        let mut send = |text: &str| {
+            settings.update(Input::Commands(parse(text).unwrap()));
+            settings.show();
+            take()
+        };
+        let is_on = |out: &str| {
+            assert!(out.contains("+key-bindings keys "), "{out}");
+            out.contains(" keyboard-navigation")
+        };
+        let out = send("");
+        assert!(out.contains("+shortcut navigation keys=Ctrl+F7"), "{out}");
+        assert!(!is_on(&out), "{out}");
+        assert!(is_on(&send(".set settings:keys style=pc")));
+        assert!(!is_on(&send("!activate 0 navigation seat=c:s")));
+        // What was chosen counts more than the style.
+        assert!(!is_on(&send(
+            ".set settings:keys style=mac text-editing=vim"
+        )));
+        assert!(is_on(&send("!activate 1 navigation seat=c:s")));
+        assert!(!is_on(&send(
+            ".set settings:keys keyboard-navigation=false"
+        )));
+        assert!(is_on(&send(
+            ".set settings:keys ~keyboard-navigation style=pc"
+        )));
         std::fs::remove_dir_all(folder).unwrap();
     }
 
