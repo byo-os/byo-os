@@ -175,6 +175,7 @@ them, everything is as described above:
 | `window-signs=dots`, `squares` or `boxes` | `squares` are buttons with a line, a window and a cross, usually on the right. `boxes` have space between them, usually at both sides, with lines next to the title. Both always show what they do. With `boxes`, the frame moves the window, too, and only its corners resize it |
 | `titlebar-height` | In pixels, from 16 (28 with dots) to 48. It is higher if larger text needs that |
 | `sheet-look=sheet`, `window` or `box` | What [sheets](#in-themes-without-sheets) are |
+| `window-animation=zoom`, `fade` or `none` | How windows come and go that aren't opened from an icon. With `zoom`, they also start and end a little smaller. That is also what they do if nothing says anything |
 | `window-button-width`, `window-button-height` | Of squares and boxes, from 11 to 24, and lower than the title bar. The signs in them are drawn for that size. One can hit a button up to 6 pixels next to it, and the space between two belongs to both |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are, for windows that say so in `bar-height` |
 | `window-frame-width`, `window-frame-top` | How wide the frame around windows is, and how high above the title bar, from 2 to 8 |
@@ -429,7 +430,7 @@ the app:
 ```
 
 The next window with one of these as `path`, or of that app without any `path`, comes from there. So all that apps
-have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always.
+have to do is to say the `path` of their windows at once. After 2 seconds, windows appear as always, as `window-animation` says.
 
 A window with a `from` of its own also goes back there. As the icon may be somewhere else by then, patch it before you
 destroy the window, in a batch of its own. That is how `byo-files` looks into files. See `origin.rs`.

@@ -15,6 +15,7 @@ titlebar-height = 18
 window-button-width = 16
 window-button-height = 14
 window-frame-width = 4
+window-animation = "none"
 scroll-bars = "always"
 overscroll = "off"
 scroll-arrows = "ends"

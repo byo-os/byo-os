@@ -75,7 +75,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 81] = [
+pub static SETTINGS: [Setting; 82] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -83,6 +83,7 @@ pub static SETTINGS: [Setting; 81] = [
     ("looks", "scroll-bars-r", "Scroll bars", "always show hide scrolling overlay"),
     ("looks", "overscroll-r", "Overscroll", "at the end when scrolling bounce rubber band spring stop none"),
     ("looks", "titlebars-r", "Title bars", "windows always caption"),
+    ("looks", "window-animation-r", "Window animations", "open close effects zoom fade none"),
     ("looks", "scale", "Text size", "font larger smaller scale zoom"),
     ("looks", "contrast-r", "Increase contrast", "more high accessibility"),
     ("looks", "reduced-motion-r", "Reduce motion", "less animations accessibility"),

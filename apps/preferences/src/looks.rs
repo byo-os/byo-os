@@ -107,23 +107,32 @@ const USUAL: &str = "usual";
 type Made = (
     &'static str,
     &'static str,
-    [(&'static str, &'static str); 2],
+    &'static [(&'static str, &'static str)],
 );
-const MADE: [Made; 3] = [
+const MADE: [Made; 4] = [
     (
         "scroll-bars",
         "Scroll bars",
-        [("overlay", "When scrolling"), ("always", "Always")],
+        &[("overlay", "When scrolling"), ("always", "Always")],
     ),
     (
         "overscroll",
         "Overscroll",
-        [("on", "Bounce"), ("off", "None")],
+        &[("on", "Bounce"), ("off", "None")],
     ),
     (
         "titlebars",
         "Title bars",
-        [("auto", "Only when needed"), ("always", "Always")],
+        &[("auto", "Only when needed"), ("always", "Always")],
+    ),
+    (
+        "window-animation",
+        "Window animations",
+        &[
+            ("zoom", "Fade and zoom"),
+            ("fade", "Fade"),
+            ("none", "None"),
+        ],
     ),
 ];
 
@@ -138,7 +147,8 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
             options.extend(values);
         } else {
             // It stays unset, so that a theme can still decide about it.
-            options.extend([(USUAL, values[0].1), values[1]]);
+            options.push((USUAL, values[0].1));
+            options.extend(&values[1..]);
         }
         let is_there = options.iter().any(|(value, _)| *value == own);
         let chosen = if is_there { own } else { USUAL };

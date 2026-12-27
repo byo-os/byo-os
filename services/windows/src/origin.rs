@@ -6,6 +6,7 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::Prop;
 
+use crate::controls::Opening;
 use crate::views::{FRAME, Shift};
 use crate::window::{Area, Point, Size};
 use crate::{Daemon, prop};
@@ -15,6 +16,8 @@ const COUNTS: Duration = Duration::from_secs(2);
 
 /// How large a window is when it fades, if there is no icon
 const FADED: f64 = 0.95;
+/// The same for one that has nothing to do with an icon. One should hardly notice it.
+const USUAL: f64 = 0.97;
 
 /// Where a window comes from, and goes to when it is closed
 #[derive(Debug, Clone, Copy, PartialEq)]
@@ -22,6 +25,8 @@ pub enum Origin {
     Icon(Area),
     /// The icon can't be seen, so the window fades.
     Hidden,
+    /// It wasn't opened from anything, and does what all windows do.
+    Usual(Opening),
 }
 
 impl Origin {
@@ -44,8 +49,13 @@ impl Origin {
             opacity: 0.0,
             ..Shift::default()
         };
-        let Self::Icon(icon) = self else {
-            return faded;
+        let icon = match self {
+            Self::Icon(icon) => icon,
+            Self::Hidden => return faded,
+            Self::Usual(opening) => {
+                let scale = if opening == Opening::Zoom { USUAL } else { 1.0 };
+                return Shift { scale, ..faded };
+            }
         };
         let (from, to) = (frame.center(), icon.center());
         let width = icon.size.w / frame.size.w.max(1.0);
@@ -140,7 +150,10 @@ impl Daemon {
         if !is_seen || !self.knows_screen() || !self.spaces.is_shown(window.space) {
             return;
         }
+        let is_still = window.is_wrapped() || self.look.opening == Opening::None;
         let origin = window.origin.or_else(|| self.origin_of(id, now));
+        let usual = (!is_still).then_some(Origin::Usual(self.look.opening));
+        let origin = origin.or(usual);
         let Some(window) = self.windows.get_mut(id).filter(|_| origin.is_some()) else {
             return;
         };

@@ -19,12 +19,13 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 16] = [
+const STRUCTURE: [(&str, &[&str]); 17] = [
     ("titlebars", &["auto", "always"]),
     ("window-buttons", &["left", "right", "split"]),
     ("window-title", &["center", "left"]),
     ("window-signs", &["dots", "squares", "boxes"]),
     ("sheet-look", &["sheet", "window", "box"]),
+    ("window-animation", &["zoom", "fade", "none"]),
     ("scroll-bars", &["overlay", "always"]),
     ("overscroll", &["on", "off"]),
     ("menu-look", &["glass", "plain"]),
@@ -726,7 +727,13 @@ impl Theme {
             props.extend(shown.map(|(key, value)| val(key, &**value)));
         }
         // The first one is in the small window, and for the others, people can choose that the theme decides.
-        let listed = ["window-buttons", "scroll-bars", "overscroll", "titlebars"];
+        let listed = [
+            "window-buttons",
+            "scroll-bars",
+            "overscroll",
+            "titlebars",
+            "window-animation",
+        ];
         let structure = self.structure.iter();
         props.extend(structure.filter(|p| listed.contains(&p.key())).cloned());
         let accents = self.accents.iter().filter_map(|a| {

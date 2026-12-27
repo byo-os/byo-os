@@ -1537,7 +1537,7 @@ fn without_a_theme_nothing_says_how_windows_are_built() {
         "a",
         "width=400 height=300 decorations=overlay bar-height=44",
     );
-    let out = t.send("+appearance settings:look color-scheme=light");
+    let out = t.send("+appearance settings:look color-scheme=light window-animation=none");
     assert!(!out.contains("app_-a"), "{out}");
     let window = t.window("a");
     assert_eq!((window.bar(), window.radius()), (0.0, 12.0));

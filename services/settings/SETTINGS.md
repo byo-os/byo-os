@@ -136,7 +136,7 @@ files, and makes these objects:
 ```
 
 - There is a `desktop-theme` for each file, for those who let people choose one. `schemes` is `light`, `dark` or `light dark`, and it
-  has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll` and `titlebars` if it says something about them. `accents` has a line for each accent
+  has some of the colors, to draw a small picture with, and `window-buttons`, `scroll-bars`, `overscroll`, `titlebars` and `window-animation` if it says something about them. `accents` has a line for each accent
   color, such as `lake #004c66 Lake`, and `.set settings:look theme-accent=lake` chooses one. `mistakes` has a line for each thing in the file that doesn't count.
 - `skin` and `palette` are only there with a theme. The compositor observes them.
 - `appearance` has what the theme says about title bars and so on, unless the domain `appearance` has these keys itself. Its

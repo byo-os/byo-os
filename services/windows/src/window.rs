@@ -9,6 +9,7 @@ use byo::protocol::Prop;
 
 pub use byo_kit::motion::Point;
 
+use crate::controls::Opening;
 use crate::controls::{Look, Sheets, Toolbars, Use};
 use crate::edges::Pull;
 use crate::growth::Growth;
@@ -1039,10 +1040,16 @@ impl Window {
         em.patch("view", &format!("{}-mask", self.prefix), &[class, cut])
     }
 
-    /// Where it goes when it is closed, if it was opened from something
+    /// Where it goes when it is closed: what it was opened from, or just a bit further away
     fn exit(&self) -> Option<Prop> {
-        let origin = self.origin.filter(|_| !self.is_sheet())?;
-        Some(origin.exit(self.frame()))
+        if self.is_wrapped() {
+            return None;
+        }
+        let usual = match self.look.opening {
+            Opening::None => None,
+            opening => Some(Origin::Usual(opening)),
+        };
+        Some(self.origin.or(usual)?.exit(self.frame()))
     }
 
     pub fn write_position<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
@@ -1084,6 +1091,8 @@ impl Window {
         }
         if let Some(exit) = self.exit() {
             em.patch("view", &root, &[exit])?;
+        } else if !self.is_wrapped() {
+            em.patch("view", &root, &[Prop::remove("exit")])?;
         }
         self.write_mask(em)?;
         em.patch("view", &root, &self.edges())?;

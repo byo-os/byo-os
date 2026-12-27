@@ -78,6 +78,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-button-width`, `window-button-height` | 11 to 24 pixels, for `squares` (20 by 18) and `boxes` (16 by 16). One can also hit them a bit next to what is drawn |
 | `window-frame-width` | 2 to 8 pixels, usually 4: the frame around windows with `squares` or `boxes` |
 | `window-frame-top` | how much of that is above the title bar, if that is something else |
+| `window-animation` | how windows open and close: `zoom` (they fade, and get a little larger), `fade` or `none` |
 | `scroll-bars` | `overlay`, or `always`, with their own space while there is something to scroll |
 | `overscroll` | `on`: one can scroll a bit further than the ends, and it comes back. With `off`, it stops there |
 | `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, or `together` for both at the bottom or right. With `ends`, dragging the thumb far away from the bar takes it back |

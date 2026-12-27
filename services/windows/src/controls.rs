@@ -148,12 +148,24 @@ pub enum Sheets {
     Box,
 }
 
+/// How windows come and go, if they aren't opened from an icon
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
+pub enum Opening {
+    /// At once
+    #[default]
+    None,
+    Fade,
+    /// They also get a little larger or smaller.
+    Zoom,
+}
+
 /// What is the same for the controls of all windows
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub struct Look {
     pub buttons: Buttons,
     pub signs: Signs,
     pub sheets: Sheets,
+    pub opening: Opening,
     /// The title is on the left, after the icon of the app.
     pub title_left: bool,
     /// Also windows with our buttons on top of their content have a title bar instead.
@@ -288,6 +300,13 @@ impl Look {
                 "window" => Sheets::Window,
                 "box" => Sheets::Box,
                 _ => Sheets::Sheet,
+            },
+            // Until it is known what someone wants, nothing moves.
+            opening: match value("window-animation") {
+                _ if appearance.is_none() => Opening::None,
+                "none" => Opening::None,
+                "fade" => Opening::Fade,
+                _ => Opening::Zoom,
             },
             sizes: Sizes::read(signs, number),
             toolbars: Toolbars::read(|name| {
