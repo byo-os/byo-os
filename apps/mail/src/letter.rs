@@ -142,9 +142,24 @@ fn toolbar(c: &Composer) -> Vec<Part> {
             page.put("button", id, &props);
         })
     };
+    let group = |name: &str, label: &str, buttons: &[(&str, &str, &str)]| {
+        Part::new("button-group", c.name(name), |id, page| {
+            // Its ID has the number of the window in it.
+            let props = [val("name", name), val("label", label)];
+            page.put_with("button-group", id, &props, |page| {
+                for (name, sign, label) in buttons {
+                    let props = tool(c, name, sign, label);
+                    page.put("button", &c.name(&format!("do-{name}")), &props);
+                }
+            });
+        })
+    };
+    let mut insert = vec![("attach", "sf:paperclip fd:mail-attachment", "Attach files")];
+    if c.is_rich {
+        insert.push(("link", "sf:link fd:insert-link", "Link"));
+    }
     let mut all = vec![
         button("send", "sf:paperplane fd:mail-send", "Send"),
-        button("attach", "sf:paperclip fd:mail-attachment", "Attach files"),
         Part::new("toolbar-space", c.name("space"), |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
@@ -171,21 +186,10 @@ fn toolbar(c: &Composer) -> Vec<Part> {
                 "Numbered list",
             ),
         ];
-        for (group, label, buttons) in [
-            ("letters", "Letters", &letters[..]),
-            ("lists", "Lists", &lists[..]),
-        ] {
-            all.push(Part::new("button-group", c.name(group), |id, page| {
-                page.put_with("button-group", id, &[val("label", label)], |page| {
-                    for (name, sign, label) in buttons {
-                        let props = tool(c, name, sign, label);
-                        page.put("button", &c.name(&format!("do-{name}")), &props);
-                    }
-                });
-            }));
-        }
-        all.push(button("link", "sf:link fd:insert-link", "Link"));
+        all.push(group("letters", "Letters", &letters));
+        all.push(group("lists", "Lists", &lists));
     }
+    all.push(group("insert", "Insert", &insert));
     all.push(button(
         "rich",
         "sf:textformat fd:preferences-desktop-font",

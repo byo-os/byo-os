@@ -56,6 +56,17 @@ impl Test {
 
     fn send(&mut self, text: &str) -> String {
         assert!(self.0.commands(parse(text).unwrap()), "{text}");
+        let out = (self.1)();
+        out + &self.settle()
+    }
+
+    /// Say how high the next sheet is, if that is what it waits for.
+    fn settle(&mut self) -> String {
+        let Some(number) = self.0.fitting.as_ref().map(|f| f.number) else {
+            return String::new();
+        };
+        let resize = format!("!resize 0 ghost{number} width=460 height=200.4");
+        assert!(self.0.commands(parse(&resize).unwrap()));
         (self.1)()
     }
 
@@ -601,6 +612,54 @@ fn a_new_account() {
     );
     let out = t.reply("add-account", "id=a1");
     assert!(out.contains("-app-window setup"), "{out}");
+}
+
+#[test]
+fn sheets_change_once() {
+    let mut t = Test::new();
+    let start = |t: &mut Test, text: &str| {
+        t.0.commands(parse(text).unwrap());
+        (t.1)()
+    };
+    // It is measured before it is there.
+    let out = start(&mut t, "!activate 0 menu-addaccount");
+    assert!(
+        out.contains("+view ghost") && !out.contains("+app-window"),
+        "{out}"
+    );
+    assert!(!out.contains("setup-"), "{out}");
+    let out = t.settle();
+    assert!(
+        out.contains("+app-window setup") && out.contains("height=241"),
+        "{out}"
+    );
+    assert!(
+        out.contains("-view ghost") && out.contains(".focus setup-name"),
+        "{out}"
+    );
+    t.send("!input 0 setup-address value=x@y.org !input 1 setup-password value=secret");
+    t.send("!press 0 setup-next");
+    let seq = t.0.next;
+    let found = "error=\"Nobody knows\"";
+    let out = start(&mut t, &format!(".find-settings {seq} {found}"));
+    assert!(
+        out.contains("+view ghost") && !out.contains("@app-window setup"),
+        "{out}"
+    );
+    // Nobody has seen the servers yet, so a second click on the button doesn't count.
+    t.0.setup_event("change", "setup-imap-host", &[val("value", "a.org")]);
+    t.0.setup_event("change", "setup-smtp-host", &[val("value", "a.org")]);
+    let out = start(&mut t, "!press 1 setup-next");
+    assert!(!out.contains("?add-account"), "{out}");
+    let out = t.settle();
+    assert!(
+        out.contains("@app-window setup height=241") && out.contains("Is this right?"),
+        "{out}"
+    );
+    // Without an answer, it doesn't wait for long.
+    start(&mut t, "!press 2 setup-back");
+    let out = t.later(1);
+    assert!(out.contains("@app-window setup height=270"), "{out}");
 }
 
 #[test]

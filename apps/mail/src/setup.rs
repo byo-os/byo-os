@@ -7,18 +7,16 @@ use std::collections::HashMap;
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, Parts, cut, flag_if, shorten};
-use byo_kit::props::{get, has, number};
+use byo_kit::props::{get, has};
 
 use super::draw::{self, TITLE};
+use super::fitting::What;
 use super::{Account, Mail};
 
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
-/// What is below each other in the sheet. The one in the middle can be scrolled if there isn't enough space.
-const PARTS: [&str; 3] = ["top", "inside", "bottom"];
-
-/// The padding of the sheet, and the gaps between the parts
-const AROUND: f64 = 2.0 * 20.0 + 2.0 * 12.0;
+/// How wide the sheet is, whatever it shows
+const WIDTH: u32 = 500;
 
 const SECURITY: &str = "tls=TLS\nstarttls=STARTTLS\nnone=None (only on this computer)";
 
@@ -39,7 +37,7 @@ enum Stage {
 }
 
 impl Stage {
-    /// About how high the sheet is. Once it is there, what is in it says that.
+    /// About how high the sheet is, if nobody can say it
     fn height(self) -> f64 {
         match self {
             Self::Start => 270.0,
@@ -103,10 +101,9 @@ pub struct Setup {
     is_wanted: bool,
     /// The stage in which a field has got the focus already
     focused: Option<Stage>,
-    /// How high `PARTS` are
-    heights: [f64; 3],
-    /// The height that the window should have
-    height: f64,
+    /// What the height that the window has is for, once it is there, and the one that it is about to get
+    shown: Option<(Stage, String)>,
+    wanted: Option<(Stage, String)>,
     parts: Parts,
 }
 
@@ -142,8 +139,8 @@ impl Setup {
             forgets_password: true,
             is_wanted: false,
             focused: None,
-            heights: [0.0; 3],
-            height: stage.height(),
+            shown: None,
+            wanted: None,
             parts: Parts::default(),
         }
     }
@@ -208,18 +205,30 @@ impl Setup {
         }
     }
 
-    /// A part has another height now. Returns that of the window, if it should be another one.
-    fn fit(&mut self, name: &str, height: f64) -> Option<f64> {
-        let at = PARTS.iter().position(|n| *n == name)?;
-        self.heights[at] = height;
-        if self.heights.contains(&0.0) {
-            return None;
-        }
-        let height = (self.heights.iter().sum::<f64>() + AROUND).ceil();
-        // None of the parts depends on how high the window is. So this ends, also if the screen is too low.
-        let is_other = (height - self.height).abs() >= 1.0;
-        self.height = height;
-        is_other.then_some(height)
+    /// Everything that the height of the sheet depends on. The rest is always as high.
+    fn shape(&self) -> (Stage, String) {
+        let Certificate { host, print, .. } = &self.certificate;
+        let texts: [&str; 5] = match self.stage {
+            Stage::Start | Stage::Edit => [""; 5],
+            Stage::Servers => [&self.source, &self.note, &self.help, "", ""],
+            Stage::Password | Stage::Remove => [self.text("address"), "", "", "", ""],
+            Stage::Certificate => {
+                let [imap, smtp] = ["imap-pin", "smtp-pin"].map(|pin| self.text(pin));
+                [host, print, imap, smtp, self.text("imap-host")]
+            }
+        };
+        let has_servers = matches!(self.stage, Stage::Servers | Stage::Edit);
+        let is_open = has_servers && self.is_open();
+        let all = format!("{}\n{}\n{is_open}", self.problem, texts.join("\n"));
+        (self.stage, all)
+    }
+
+    /// Whether people see the step that this is at, and not still the one before. Nobody can agree to something
+    /// that isn't there yet, such as with a double click.
+    fn is_seen(&self) -> bool {
+        self.shown
+            .as_ref()
+            .is_some_and(|(stage, _)| *stage == self.stage)
     }
 
     /// Whether a server gets everything as it is, and isn't on this computer
@@ -264,8 +273,6 @@ impl Mail {
         self.next += 1;
         let account = id.as_deref().and_then(|id| self.account(id)).cloned();
         let mut setup = Setup::new(self.next, account.as_ref());
-        let size = (500, setup.height as u32);
-        self.page(|page| draw::sheet_window("setup", "Account", size, page, |_| ()));
         if let Some(account) = &account {
             setup.set("label", &account.label);
             setup.set("address", &account.address);
@@ -292,23 +299,64 @@ impl Mail {
     }
 
     pub fn end_setup(&mut self) {
-        if self.setup.take().is_some() {
+        self.end_fitting(What::Setup);
+        if self.setup.take().is_some_and(|s| s.shown.is_some()) {
             self.page(|page| page.remove("app-window", "setup"));
         }
     }
 
     fn draw_setup(&mut self) {
         let Some(setup) = &mut self.setup else { return };
-        let mut parts = std::mem::take(&mut setup.parts);
+        let shape = setup.shape();
+        if setup.shown.as_ref() == Some(&shape) {
+            setup.wanted = None;
+            self.end_fitting(What::Setup);
+            return self.update_setup(None);
+        }
+        // Another height is on its way already.
+        if setup.wanted.as_ref() == Some(&shape) {
+            return;
+        }
+        setup.wanted = Some(shape);
+        let guess = setup.stage.height();
         let mut page = Page::new(());
-        parts.update("setup-body", draw(setup), &mut page);
-        setup.parts = parts;
-        page.send(&self.out);
+        for part in draw(setup, true) {
+            part.draw(&mut page);
+        }
+        self.measure(What::Setup, WIDTH, guess, &page);
+    }
+
+    /// Show what the sheet is for now, as it is known how high that is.
+    pub fn show_setup(&mut self, height: f64) {
+        self.update_setup(Some(height));
+        let Some(setup) = &mut self.setup else { return };
         // `autofocus` never takes the focus from anything, also not from the list behind the sheet.
         let stage = setup.stage;
         if setup.focused.replace(stage) != Some(stage) {
             self.page(|page| page.focus(stage.field(), ""));
         }
+    }
+
+    /// The window and what is in it change at once.
+    fn update_setup(&mut self, height: Option<f64>) {
+        let Some(setup) = &mut self.setup else { return };
+        let mut page = Page::new(());
+        if let Some(height) = height {
+            let shape = setup.shape();
+            let is_there = setup.shown.replace(shape).is_some();
+            setup.wanted = None;
+            match is_there {
+                true => page.patch("app-window", "setup", &[val("height", height.to_string())]),
+                false => {
+                    let size = (WIDTH, height as u32);
+                    draw::sheet_window("setup", "Account", size, &mut page, |_| ());
+                }
+            }
+        }
+        let mut parts = std::mem::take(&mut setup.parts);
+        parts.update("setup-body", draw(setup, false), &mut page);
+        setup.parts = parts;
+        page.send(&self.out);
     }
 
     pub fn set_up_with(&mut self, number: u64, asked: Asked, props: &[Prop]) {
@@ -385,13 +433,17 @@ impl Mail {
         let Some(setup) = self.setup.as_mut().filter(|s| s.can_go_on()) else {
             return;
         };
-        if setup.stage == Stage::Certificate {
-            setup.trust();
-            setup.stage = setup.before;
-        }
+        // While it is tried, the sheet stays as it is.
+        let stage = match setup.stage {
+            Stage::Certificate => {
+                setup.trust();
+                setup.before
+            }
+            stage => stage,
+        };
         let id = setup.account.as_deref().map(|id| val("id", id));
         let mut props: Vec<_> = id.into_iter().collect();
-        let (kind, asked) = match setup.stage {
+        let (kind, asked) = match stage {
             Stage::Start => {
                 props.push(val("address", setup.text("address").trim()));
                 ("find-settings", Asked::Find)
@@ -430,7 +482,6 @@ impl Mail {
             }
         };
         setup.is_busy = true;
-        setup.problem.clear();
         let number = setup.number;
         self.ask(kind, &props, super::Asked::Setup(number, asked));
         self.draw_setup();
@@ -446,18 +497,12 @@ impl Mail {
             ("", "close") => self.end_setup(),
             // It is told how large it can be if the window behind it is too low.
             ("", "configure") => self.resize("setup", props),
-            (_, "resize") => {
-                let height = number(props, "height").unwrap_or(0.0);
-                if let Some(height) = setup.fit(name, height) {
-                    let height = [val("height", height.to_string())];
-                    self.page(|page| page.patch("app-window", "setup", &height));
-                }
-            }
             ("body", "keydown") => match get(props, "key") {
                 Some("Escape") => self.end_setup(),
                 _ => return false,
             },
             ("cancel", "press") => self.end_setup(),
+            ("next" | "back" | "remove" | "help", "press") if !setup.is_seen() => {}
             ("next", "press") => self.go_on(),
             ("back", "press") => {
                 let stage = match setup.stage {
@@ -491,7 +536,7 @@ impl Mail {
                     setup.forget_pins(name);
                 }
                 // Enter is what the button is for, except where it breaks a line.
-                match has(props, "entered") && name != "signature" {
+                match has(props, "entered") && name != "signature" && setup.is_seen() {
                     true => self.go_on(),
                     false => self.draw_setup(),
                 }
@@ -579,7 +624,8 @@ fn show_print(print: &str) -> String {
     groups.collect::<Vec<_>>().join(" ")
 }
 
-fn draw(setup: &Setup) -> Vec<Part> {
+/// What is in the sheet, or the same to see how high it is
+fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
     let mut all = Vec::new();
     let text = draw::text;
     let title = match setup.stage {
@@ -590,9 +636,7 @@ fn draw(setup: &Setup) -> Vec<Part> {
         Stage::Password => "Password",
         Stage::Remove => "Remove this account?",
     };
-    all.push(measured("top", |page| {
-        page.text("setup-title", title, TITLE)
-    }));
+    all.push(text("setup-title", title, TITLE));
     // What doesn't fit can be scrolled, but not the buttons.
     let inside = match setup.stage {
         Stage::Start => start(setup),
@@ -613,35 +657,20 @@ fn draw(setup: &Setup) -> Vec<Part> {
         Stage::Remove => remove(setup),
     };
     all.push(Part::new("view", "setup-form", |id, page| {
-        let class = "w-full flex-1 min-h-0 flex-col overflow-y-scroll";
+        let class = match is_measured {
+            true => "w-full shrink-0 flex-col gap-3",
+            false => "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll",
+        };
         page.view(id, class, |page| {
-            let whole = measured("inside", |page| {
-                inside.into_iter().for_each(|part| part.draw(page))
-            });
-            whole.draw(page);
+            inside.into_iter().for_each(|part| part.draw(page))
         });
     }));
-    all.push(measured("bottom", |page| {
-        if !setup.problem.is_empty() {
-            let class = "text-sm text-danger w-full shrink-0";
-            page.text("setup-problem", &cut(&setup.problem, 400), class);
-        }
-        row_of_buttons(setup).draw(page);
-    }));
+    if !setup.problem.is_empty() {
+        let class = "text-sm text-danger w-full shrink-0";
+        all.push(text("setup-problem", &cut(&setup.problem, 400), class));
+    }
+    all.push(row_of_buttons(setup));
     all
-}
-
-/// A part that tells how high it is
-fn measured(name: &str, inside: impl FnOnce(&mut Page)) -> Part {
-    Part::new("view", format!("setup-{name}"), |id, page| {
-        let class = "w-full shrink-0 flex-col gap-3";
-        page.put_with(
-            "view",
-            id,
-            &[val("class", class), val("events", "resize")],
-            inside,
-        );
-    })
 }
 
 fn row_of_buttons(setup: &Setup) -> Part {
@@ -658,9 +687,13 @@ fn row_of_buttons(setup: &Setup) -> Part {
     let mut buttons = vec![("cancel", "Cancel", "default")];
     match setup.stage {
         Stage::Servers | Stage::Certificate | Stage::Remove => {
-            buttons.insert(0, ("back", "Back", "default"))
+            buttons.insert(0, ("back", "Back", "default"));
         }
-        Stage::Edit => buttons.insert(0, ("remove", "Remove…", "default")),
+        // Not next to the others, as it is about something else.
+        Stage::Edit => {
+            buttons.insert(0, ("-", "", ""));
+            buttons.insert(0, ("remove", "Remove…", "default"));
+        }
         _ => {}
     }
     buttons.push(("next", label, variant));
@@ -813,15 +846,17 @@ mod tests {
     }
 
     #[test]
-    fn as_high_as_what_is_in_it() {
+    fn only_what_matters_changes_the_height() {
         let mut setup = Setup::new(1, None);
-        assert_eq!(setup.fit("top", 24.0), None);
-        assert_eq!(setup.fit("inside", 150.2), None);
-        assert_eq!(setup.fit("bottom", 24.0), Some(263.0));
-        assert_eq!(setup.fit("bottom", 24.0), None);
-        // There is a problem to tell now.
-        assert_eq!(setup.fit("bottom", 56.0), Some(295.0));
-        assert_eq!(setup.fit("form", 99.0), None);
+        setup.go(Stage::Servers);
+        let before = setup.shape();
+        setup.set("imap-host", "mail.example.org");
+        assert_eq!(setup.shape(), before);
+        setup.set("imap-security", "none");
+        assert_ne!(setup.shape(), before);
+        assert!(!setup.is_seen());
+        setup.shown = Some(before);
+        assert!(setup.is_seen());
     }
 
     #[test]

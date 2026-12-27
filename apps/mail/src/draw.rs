@@ -324,11 +324,26 @@ fn button(name: &str, label: &str, variant: &str) -> Part {
 // -- The toolbar ----------------------------------------------------------------
 
 fn toolbar(mail: &Mail) -> Vec<Part> {
-    let button = |name: &'static str, icon: &str, label: &str| {
+    let tool = |name: &str, icon: &str, label: &str| {
         let mut props = vec![val("name", name), val("label", label), val("icon", icon)];
         flag_if(&mut props, "disabled", !can(mail, name));
+        props
+    };
+    let button = |name: &str, icon: &str, label: &str| {
+        let props = tool(name, icon, label);
         Part::new("button", format!("do-{name}"), |id, page| {
             page.put("button", id, &props);
+        })
+    };
+    // What belongs together shares a bubble.
+    let group = |name: &str, label: &str, buttons: [(&str, &str, &str); 3]| {
+        Part::new("button-group", format!("group-{name}"), |id, page| {
+            let props = [val("name", name), val("label", label), flag("separators")];
+            page.put_with("button-group", id, &props, |page| {
+                for (name, icon, label) in buttons {
+                    page.put("button", &format!("do-{name}"), &tool(name, icon, label));
+                }
+            });
         })
     };
     let find = format!("find-{}", mail.finder);
@@ -356,13 +371,35 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
         })
     };
     let junk = match mail.role() == "junk" {
-        true => button(
+        true => (
             "notjunk",
             "sf:tray.and.arrow.down fd:mail-mark-notjunk",
             "Not junk",
         ),
-        false => button("junk", "sf:xmark.bin fd:mail-mark-junk", "Junk"),
+        false => ("junk", "sf:xmark.bin fd:mail-mark-junk", "Junk"),
     };
+    let away = [
+        ("archive", "sf:archivebox fd:mail-archive", "Archive"),
+        ("delete", "sf:trash fd:edit-delete", "Delete"),
+        junk,
+    ];
+    let answers = [
+        (
+            "reply",
+            "sf:arrowshape.turn.up.left fd:mail-reply-sender",
+            "Reply",
+        ),
+        (
+            "reply-all",
+            "sf:arrowshape.turn.up.left.2 fd:mail-reply-all",
+            "Reply to all",
+        ),
+        (
+            "forward",
+            "sf:arrowshape.turn.up.right fd:mail-forward",
+            "Forward",
+        ),
+    ];
     vec![
         button(
             "new",
@@ -370,25 +407,9 @@ fn toolbar(mail: &Mail) -> Vec<Part> {
             "New message",
         ),
         space("space-start"),
-        button("archive", "sf:archivebox fd:mail-archive", "Archive"),
-        button("delete", "sf:trash fd:edit-delete", "Delete"),
-        junk,
+        group("answers", "Answer", answers),
+        group("away", "Put away", away),
         button("flag", "sf:flag fd:mail-flag", "Flag"),
-        button(
-            "reply",
-            "sf:arrowshape.turn.up.left fd:mail-reply-sender",
-            "Reply",
-        ),
-        button(
-            "reply-all",
-            "sf:arrowshape.turn.up.left.2 fd:mail-reply-all",
-            "Reply to all",
-        ),
-        button(
-            "forward",
-            "sf:arrowshape.turn.up.right fd:mail-forward",
-            "Forward",
-        ),
         space("space-end"),
         search,
     ]
@@ -1239,25 +1260,25 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 
 pub const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0";
 
-pub fn sheet(sheet: &Sheet, page: &mut Page) {
-    let (title, height) = match sheet {
-        Sheet::Link(_) => ("Open this link?", 280),
-        Sheet::Forever(..) => ("Delete for good?", 190),
+/// How wide the smaller sheets are
+pub const SHEET: u32 = 460;
+
+pub fn sheet(sheet: &Sheet, height: u32, page: &mut Page) {
+    let title = match sheet {
+        Sheet::Link(_) => LINK,
+        Sheet::Forever(..) => "Delete for good?",
     };
-    sheet_window("sheet", title, (460, height), page, |page| {
-        page.text("sheet-title", title, TITLE);
-        match sheet {
-            Sheet::Link(url) => link(url, page),
-            Sheet::Forever(_, what) => {
-                let say =
-                    format!("This deletes {what} here and on the server. Nobody can undo that.");
-                page.text("sheet-note", &say, "text-sm text-fg-muted w-full flex-1");
-                buttons(
-                    "sheet",
-                    &[("cancel", "Cancel", "default"), ("yes", "Delete", "danger")],
-                    page,
-                );
-            }
+    sheet_window("sheet", title, (SHEET, height), page, |page| match sheet {
+        Sheet::Link(url) => link(url, page),
+        Sheet::Forever(_, what) => {
+            page.text("sheet-title", title, TITLE);
+            let say = format!("This deletes {what} here and on the server. Nobody can undo that.");
+            page.text("sheet-note", &say, "text-sm text-fg-muted w-full flex-1");
+            buttons(
+                "sheet",
+                &[("cancel", "Cancel", "default"), ("yes", "Delete", "danger")],
+                page,
+            );
         }
     });
     page.focus("sheet-body", "");
@@ -1290,11 +1311,15 @@ pub fn sheet_window(
     });
 }
 
-/// Names, labels and variants. One without a variant can't be pressed now.
+/// Names, labels and variants. One without a variant can't be pressed now. What is before a dash is at the left.
 pub fn buttons(start: &str, all: &[(&str, &str, &str)], page: &mut Page) {
     let class = "w-full shrink-0 flex-row justify-end gap-2";
     page.view(&format!("{start}-buttons"), class, |page| {
         for (name, label, variant) in all {
+            if *name == "-" {
+                page.view(&format!("{start}-gap"), "flex-1", |_| ());
+                continue;
+            }
             let look = if variant.is_empty() {
                 "primary"
             } else {
@@ -1307,8 +1332,11 @@ pub fn buttons(start: &str, all: &[(&str, &str, &str)], page: &mut Page) {
     });
 }
 
+const LINK: &str = "Open this link?";
+
 /// Where a link really goes. The host is what matters, and so it is there on its own.
-fn link(url: &str, page: &mut Page) {
+pub fn link(url: &str, page: &mut Page) {
+    page.text("sheet-title", LINK, TITLE);
     let host = words::host(url);
     page.text(
         "sheet-host",
@@ -1328,10 +1356,12 @@ fn link(url: &str, page: &mut Page) {
     // All of it can be read, however long it is.
     let props = [
         flag("multiline"),
+        flag("grow"),
+        val("rows", "1"),
         flag("read-only"),
         val("spelling", "off"),
         val("value", url),
-        val("class", "w-full flex-1 min-h-0"),
+        val("class", "w-full shrink-0 max-h-40"),
         val("text-class", "text-xs"),
     ];
     page.put("text-field", "sheet-url", &props);

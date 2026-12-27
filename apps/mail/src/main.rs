@@ -5,6 +5,7 @@
 
 mod compose;
 mod draw;
+mod fitting;
 mod letter;
 mod settings;
 mod setup;
@@ -243,6 +244,8 @@ struct Mail {
     composers: BTreeMap<u64, Composer>,
     setup: Option<Setup>,
     sheet: Option<Sheet>,
+    /// A sheet that is about to be shown, or to show something else
+    fitting: Option<fitting::Fitting>,
     toast: Option<Toast>,
     drag: Option<Drag>,
     over: Option<usize>,
@@ -324,6 +327,7 @@ impl Mail {
             composers: BTreeMap::new(),
             setup: None,
             sheet: None,
+            fitting: None,
             toast: None,
             drag: None,
             over: None,
@@ -1121,12 +1125,25 @@ impl Mail {
 
     fn ask_first(&mut self, sheet: Sheet) {
         self.end_sheet();
-        self.page(|page| draw::sheet(&sheet, page));
+        if let Sheet::Link(url) = &sheet {
+            let mut page = Page::new(());
+            draw::link(url, &mut page);
+            self.measure(fitting::What::Link, draw::SHEET, 230.0, &page);
+        } else {
+            self.page(|page| draw::sheet(&sheet, 190, page));
+        }
         self.sheet = Some(sheet);
     }
 
+    fn show_link(&self, height: f64) {
+        if let Some(sheet) = &self.sheet {
+            self.page(|page| draw::sheet(sheet, height as u32, page));
+        }
+    }
+
     fn end_sheet(&mut self) {
-        if self.sheet.take().is_some() {
+        let is_hidden = self.end_fitting(fitting::What::Link);
+        if self.sheet.take().is_some() && !is_hidden {
             self.page(|page| page.remove("app-window", "sheet"));
         }
     }
@@ -1622,6 +1639,7 @@ impl Mail {
             _ if id.starts_with("page-") || id.starts_with("plain-") => {
                 return self.page_event(kind, id, props);
             }
+            _ if id.starts_with("ghost") => return self.fitting_event(kind, id, props),
             _ if id.starts_with("setup") => return self.setup_event(kind, id, props),
             _ => match (id.split_once('-'), kind) {
                 (Some(("do" | "menu" | "pop", name)), "press" | "activate") => {
@@ -1911,6 +1929,7 @@ impl Mail {
                 }
             }
         }
+        wait = self.hurry(now).map_or(wait, |left| wait.min(left));
         // Whoever clicks on an address should see why nothing happens.
         if self.service.is_none()
             && !self.is_open
