@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
-Name=Protocol Firewall
-GenericName=Firewall
-Comment=Rules for what programs may do to each other
-Keywords=firewall;rules;security;permissions;protocol;profiles;allow;deny;block;
+Name=Firewall
+GenericName=Security
+Comment=Control network connections, and what apps may do to each other
+Keywords=firewall;network;connections;ports;firewalld;ufw;opensnitch;rules;security;permissions;protocol;profiles;allow;deny;block;
 Icon=org.byo.Rules
 Exec=byo-rules
 Categories=System;Security;

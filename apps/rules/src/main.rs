@@ -1,4 +1,5 @@
-//! Shows who may do what, and changes the rules that people have added, see `RULES.md`.
+//! Shows who may do what, and changes the rules that people have added, see `RULES.md`. It has two parts: the network, which
+//! is in `network.rs`, and our protocol, which all else here is about.
 //!
 //! The orchestrator has the rules. This can only ask it to have others, and someone has to agree to that in
 //! a question of `byo-permissions`, which this can neither see nor answer.
@@ -7,6 +8,8 @@ mod draft;
 mod draw;
 mod fields;
 mod model;
+mod network;
+mod network_draw;
 mod words;
 
 use std::collections::HashMap;
@@ -19,6 +22,7 @@ use byo_kit::objects::Object;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
+use byo_network_firewall::KIND;
 use byo_orchestrator::firewall::Firewall;
 use byo_orchestrator::journal::{Entries, Entry};
 use byo_orchestrator::people::{self, Own};
@@ -27,8 +31,9 @@ use byo_orchestrator::report::Report;
 use draft::Draft;
 use fields::{Fields, Form};
 use model::{Group, Names, Program};
+use network::Network;
 
-const NAME: &str = "Protocol Firewall";
+const NAME: &str = "Firewall";
 const APP: &str = "org.byo.Rules";
 
 /// Who has the rules
@@ -44,6 +49,19 @@ enum Place {
     Test,
     Program(String),
     Profile(String),
+    /// What others may connect to on this computer
+    Incoming,
+    /// What programs have connected to
+    Connections,
+    /// What programs may connect to
+    AppRules,
+}
+
+impl Place {
+    /// Whether it is about the network, and not about our protocol
+    fn is_network(&self) -> bool {
+        matches!(self, Self::Incoming | Self::Connections | Self::AppRules)
+    }
 }
 
 /// A row of the sidebar
@@ -60,6 +78,9 @@ enum Asked {
     Change,
     Refused,
     Try,
+    /// What `byo-network-firewall` knows, and something that it should do
+    Network,
+    NetworkChange,
 }
 
 /// The answer to a test
@@ -80,7 +101,7 @@ struct App {
     out: SharedOut,
     is_open: bool,
     width: f64,
-    /// Those of type `process` and `application`
+    /// Those of type `process`, `application` and `network-firewall`
     objects: ObjectTree,
     report: Option<Report>,
     /// What checks rules while someone writes them
@@ -121,6 +142,7 @@ struct App {
     next: u64,
     /// Close the window as soon as the changes are applied.
     closes: bool,
+    network: Network,
     parts: draw::Places,
 }
 
@@ -138,7 +160,7 @@ fn is_same(a: &Entry, b: &Entry) -> bool {
 impl App {
     fn new(out: SharedOut) -> Self {
         out.batch(|em| {
-            em.observe_many(&["process", "application"])?;
+            em.observe_many(&["process", "application", KIND])?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         let mut trial = Trial::default();
@@ -176,6 +198,7 @@ impl App {
             is_old: false,
             next: 0,
             closes: false,
+            network: Network::default(),
             parts: draw::Places::default(),
         }
     }
@@ -283,15 +306,21 @@ impl App {
         };
         let profiles = self.report.iter().flat_map(|r| &r.profile);
         let profiles = profiles.map(|p| Place::Profile(p.name.clone())).collect();
+        let mut network = vec![Place::Incoming];
+        // Not every system can tell what programs connect to.
+        if self.network.apps().is_some() {
+            network.extend([Place::Connections, Place::AppRules]);
+        }
         let mut rows = Vec::new();
         for (heading, places) in [
-            ("", vec![Place::Activity, Place::Test]),
+            ("Network", network),
+            ("Desktop Protocol", vec![Place::Activity, Place::Test]),
             ("Running", programs(true)),
             ("Not Running", programs(false)),
             ("Profiles", profiles),
         ] {
             let mut places = places.into_iter().filter(|p| finds(p)).peekable();
-            if places.peek().is_some() && !heading.is_empty() {
+            if places.peek().is_some() {
                 rows.push(Row::Heading(heading));
             }
             rows.extend(places.map(Row::Place));
@@ -399,7 +428,7 @@ impl App {
             (Asked::Rules, Some(error)) => {
                 let why = match error {
                     "not-allowed" => {
-                        "Open Protocol Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
+                        "Open Firewall from the launcher or the dock. It isn’t allowed to see the rules when it’s started from a terminal."
                     }
                     "unhandled" => "The orchestrator isn’t responding.",
                     other => other,
@@ -444,6 +473,7 @@ impl App {
                 }
             }
             (Asked::Try, error) => self.trial.outcome = Some(outcome(props, error)),
+            (Asked::Network | Asked::NetworkChange, _) => self.network_answer(seq, asked, props),
         }
         self.refresh();
     }
@@ -570,7 +600,8 @@ impl App {
     }
 
     fn close_sheet(&mut self) {
-        if self.form.take().is_some() {
+        let has_form = self.form.take().is_some();
+        if self.network.add.take().is_some() || has_form {
             self.page(|page| page.remove("app-window", "sheet"));
             self.parts.sheet.clear();
             self.parts.foot.clear();
@@ -579,6 +610,9 @@ impl App {
 
     /// Take over what is in the form, if it makes sense.
     fn accept(&mut self) {
+        if self.network.add.is_some() {
+            return self.accept_add();
+        }
         let Some(form) = &mut self.form else {
             return;
         };
@@ -634,6 +668,14 @@ impl App {
             self.place = place;
             self.page += 1;
             self.range = (0, 0);
+            self.network.range = (0, 0);
+        }
+        // It is only read once someone looks at it.
+        if self.place == Place::Incoming
+            && self.network.is_there()
+            && self.network.incoming().is_none()
+        {
+            self.watch_network(false);
         }
         if self.place == Place::Activity && self.report.is_some() {
             self.watch();
@@ -660,11 +702,12 @@ impl App {
     fn can(&self, name: &str) -> bool {
         let is_free = self.report.is_some() && !self.is_waiting();
         match name {
+            "new" if self.place == Place::Incoming => self.can_add(),
             "new" => is_free && self.subject().is_some(),
             "undo" => is_free && self.draft.can_undo(),
             "redo" => is_free && self.draft.can_redo(),
             "apply" | "revert" => is_free && self.draft.is_changed(),
-            "find" => self.place != Place::Test,
+            "find" => !matches!(self.place, Place::Test | Place::Incoming),
             "test" => {
                 let pieces = self.trial.fields.pieces(true);
                 let has_part = words::separator(pieces.action).is_none() || !pieces.part.is_empty();
@@ -683,6 +726,7 @@ impl App {
             return false;
         }
         match name {
+            "new" if self.place == Place::Incoming => self.show_add(None),
             "new" => {
                 if let Some(own) = self.subject() {
                     self.show_form(None, own);
@@ -758,6 +802,9 @@ impl App {
         let at = |name| number(props, name).unwrap_or(0.0) as usize;
         let selected = || get(props, "selected").and_then(|s| s.parse::<usize>().ok());
         let is_list = id == self.list_id();
+        if let Some(handled) = self.network_event(kind, id, props) {
+            return handled;
+        }
         match (id, kind) {
             ("main", "open" | "activate") => self.open(),
             ("main", "quit") | ("w", "close") => self.want_to_close(),
@@ -772,6 +819,8 @@ impl App {
             ("sheet", "activate") => {
                 if let Some(form) = &self.form {
                     self.page(|page| page.focus(&form.fields.focus("rule"), seat));
+                } else if let Some(add) = &self.network.add {
+                    self.page(|page| page.focus(&add.input.id("net", "what"), seat));
                 }
             }
             ("sheet-body", "keydown") => match get(props, "key").unwrap_or_default() {
@@ -1006,9 +1055,13 @@ impl App {
             _ => None,
         };
         let kinds: Vec<String> = commands.iter().filter_map(kind_of).collect();
-        if kinds.iter().any(|k| k == "process" || k == "application") {
+        if kinds
+            .iter()
+            .any(|k| matches!(k.as_str(), "process" | "application" | KIND))
+        {
             let before = self.processes();
             self.objects.apply(&commands, str::to_owned, |_, _| ());
+            self.network_changed();
             if before != self.processes() {
                 self.ask_rules();
             }
@@ -1053,6 +1106,7 @@ fn main() {
     tracing_subscriber::fmt().with_writer(io::stderr).init();
     let (sender, inputs) = std::sync::mpsc::channel();
     let mut app = App::new(SharedOut::new(io::stdout()));
+    app.place = Place::Incoming;
     std::thread::spawn(move || byo_kit::input::read(|commands| drop(sender.send(commands))));
     app.open();
     while let Ok(commands) = inputs.recv() {

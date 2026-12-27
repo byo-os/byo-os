@@ -7,6 +7,9 @@ license.workspace = true
 [dependencies]
 byo.workspace = true
 byo-kit.workspace = true
+byo-network-firewall = { path = "../../services/network-firewall" }
 byo-orchestrator = { path = "../../system/orchestrator" }
 jiff = "0.2"
+serde_json = "1"
+tracing.workspace = true
 tracing-subscriber.workspace = true

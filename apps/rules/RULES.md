@@ -1,6 +1,10 @@
-# Protocol Firewall
+# Firewall
 
-`byo-rules` shows what programs may do to each other, and lets people change it. What rules are, how they work and why this app can't
+`byo-rules` has two parts, one below the other in the sidebar. **Network** is about connections: what others can connect to on this
+computer, and what apps connect to. [`byo-network-firewall`](../../services/network-firewall/NETWORK-FIREWALL.md) knows and changes that,
+as this app is in a sandbox without a network or other programs. The rest of this page is about **Desktop Protocol**.
+
+This part shows what programs may do to each other, and lets people change it. What rules are, how they work and why this app can't
 change any by itself is in [`FIREWALL.md`](../../system/orchestrator/FIREWALL.md#rules-of-people).
 
 The orchestrator has the rules. The app gets them with `?rules`, and uses the same parser (`byo-orchestrator` as a library) to check
@@ -31,3 +35,4 @@ What is changed is only a draft, with undo and redo, until “Apply”. Then `by
 | `fields.rs` | The form, which works both ways: fields and text |
 | `words.rs` | Rules, mistakes and answers in words |
 | `draw.rs`, `main.rs` | The window, and what happens in it |
+| `network.rs`, `network_draw.rs` | The part about the network |

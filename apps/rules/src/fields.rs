@@ -20,8 +20,24 @@ pub struct Input {
 }
 
 impl Input {
+    pub fn new(number: u64) -> Self {
+        Self {
+            number,
+            ..Self::default()
+        }
+    }
+
+    /// Someone has typed this. Returns whether it was into this one.
+    pub fn typed(&mut self, number: &str, text: &str) -> bool {
+        let is_this = self.number.to_string() == number;
+        if is_this {
+            text.clone_into(&mut self.text);
+        }
+        is_this
+    }
+
     /// Have another text, unless it is there already.
-    fn set(&mut self, text: &str, next: &mut u64) {
+    pub fn set(&mut self, text: &str, next: &mut u64) {
         if self.text != text {
             *next += 1;
             self.number = *next;
@@ -30,11 +46,11 @@ impl Input {
         }
     }
 
-    fn id(&self, prefix: &str, name: &str) -> String {
+    pub fn id(&self, prefix: &str, name: &str) -> String {
         format!("{prefix}-{name}-{}", self.number)
     }
 
-    fn draw(&self, id: &str, hint: &str, class: &str, page: &mut Page) {
+    pub fn draw(&self, id: &str, hint: &str, class: &str, page: &mut Page) {
         let props = [
             val("value", &*self.given),
             val("placeholder", hint),

@@ -11,6 +11,7 @@ use byo_orchestrator::people;
 
 use super::{APP, App, NAME, Place, Row};
 use crate::model::{Group, Line, Source, neighbor};
+use crate::network_draw;
 use crate::words::{self, Pieces};
 
 /// Narrower windows have either the sidebar or what is chosen there.
@@ -54,7 +55,7 @@ const RULE_MENU: [Item; 7] = [
     ("delete", "Delete", ""),
 ];
 
-const SMALL: &str = "text-xs text-fg-muted";
+pub const SMALL: &str = "text-xs text-fg-muted";
 
 /// What was drawn where
 #[derive(Default)]
@@ -63,8 +64,8 @@ pub struct Places {
     side: Parts,
     list: Parts,
     notice: Parts,
-    middle: Parts,
-    items: Parts,
+    pub middle: Parts,
+    pub items: Parts,
     bottom: Parts,
     titles: Parts,
     pub sheet: Parts,
@@ -144,6 +145,11 @@ pub fn all(app: &mut App, page: &mut Page) {
         let ok = if form.at.is_some() { "Save" } else { "Add" };
         let foot = vec![crate::fields::foot(ok)];
         app.parts.foot.update("sheet-bottom", foot, page);
+    } else if let Some(add) = &app.network.add {
+        let rows = network_draw::form(app, add);
+        app.parts.sheet.update("sheet-rows", rows, page);
+        let foot = vec![crate::fields::foot("Allow")];
+        app.parts.foot.update("sheet-bottom", foot, page);
     }
 }
 
@@ -180,26 +186,34 @@ fn bar(app: &App) -> Vec<Part> {
     if app.is_narrow() {
         all.push(button("back", "sf:chevron.left fd:go-previous", "Back"));
     }
-    all.push(button("new", "sf:plus fd:list-add", "New Rule"));
-    all.push(Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Undo and Redo"), flag("separators")];
-        page.put_with("button-group", id, &props, |page| {
-            put(page, "undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo");
-            put(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
-        });
-    }));
+    let is_network = app.place.is_network();
+    if !is_network || app.place == Place::Incoming {
+        all.push(button("new", "sf:plus fd:list-add", "New Rule"));
+    }
+    if !is_network {
+        all.push(Part::new("button-group", "steps", |id, page| {
+            let props = [val("label", "Undo and Redo"), flag("separators")];
+            page.put_with("button-group", id, &props, |page| {
+                put(page, "undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo");
+                put(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
+            });
+        }));
+    }
     all.push(Part::new("toolbar-space", "space", |id, page| {
         page.put("toolbar-space", id, &[flag("flexible")]);
     }));
-    let is_off = app.place == Place::Test;
+    let is_off = !app.can("find");
     all.push(Part::new("toolbar-item", "search", |id, page| {
         let props = [val("label", "Search"), flag("field"), val("priority", "1")];
         page.put_with("toolbar-item", id, &props, |page| {
             search("find", "w-40 shrink-0", "Search", is_off).draw(page);
         });
     }));
-    all.push(button("revert", "", "Revert"));
-    all.push(button("apply", "", "Apply"));
+    // What isn't applied yet shouldn't be forgotten.
+    if !is_network || app.draft.is_changed() {
+        all.push(button("revert", "", "Revert"));
+        all.push(button("apply", "", "Apply"));
+    }
     all
 }
 
@@ -246,6 +260,9 @@ pub fn title(app: &App, place: &Place) -> String {
     match place {
         Place::Activity => "Activity".to_owned(),
         Place::Test => "Test".to_owned(),
+        Place::Incoming => "Incoming Connections".to_owned(),
+        Place::Connections => "App Connections".to_owned(),
+        Place::AppRules => "App Rules".to_owned(),
         Place::Profile(name) => name.clone(),
         Place::Program(key) => {
             let name = app.application(key).map(|a| text(a, "name"));
@@ -260,6 +277,9 @@ fn icon(app: &App, place: &Place) -> String {
     let name = match place {
         Place::Activity => "sf:list.bullet.rectangle fd:utilities-system-monitor",
         Place::Test => "sf:checkmark.shield fd:security-high",
+        Place::Incoming => "sf:shield.lefthalf.filled fd:security-high",
+        Place::Connections => "sf:network fd:network-workgroup",
+        Place::AppRules => "sf:checklist fd:view-list-symbolic",
         Place::Profile(_) => "sf:person.badge.key fd:system-users",
         Place::Program(key) if key.starts_with("app-") => {
             let id = app.application(key).map_or("", |a| text(a, "app-id"));
@@ -271,7 +291,7 @@ fn icon(app: &App, place: &Place) -> String {
 }
 
 /// Something that people should know, above everything else
-fn note(id: &str, title: &str, more: &str, button: Option<(&str, &str)>) -> Part {
+pub fn note(id: &str, title: &str, more: &str, button: Option<(&str, &str)>) -> Part {
     Part::new("view", id, |id, page| {
         let class = "mx-4 mb-3 flex-row items-center gap-3 px-4 py-3 rounded-xl bg-warning/15";
         page.view(id, class, |page| {
@@ -290,6 +310,9 @@ fn note(id: &str, title: &str, more: &str, button: Option<(&str, &str)>) -> Part
 }
 
 fn notice(app: &App) -> Vec<Part> {
+    if app.place.is_network() {
+        return network_draw::notice(app);
+    }
     let mut all = Vec::new();
     if let Some((title, text)) = &app.trouble {
         all.push(note("trouble", title, text, Some(("dismiss", "Dismiss"))));
@@ -318,7 +341,7 @@ fn notice(app: &App) -> Vec<Part> {
 }
 
 /// Something in the middle of an empty page
-fn empty(title: &str, more: &str) -> Part {
+pub fn empty(title: &str, more: &str) -> Part {
     Part::new("view", "empty", |id, page| {
         let class = "w-full h-full flex-col items-center justify-center gap-1 p-6";
         page.view(id, class, |page| {
@@ -333,6 +356,9 @@ fn empty(title: &str, more: &str) -> Part {
 }
 
 fn middle(app: &mut App, page: &mut Page) {
+    if app.place.is_network() {
+        return network_draw::middle(app, page);
+    }
     let nothing = match (&app.report, &app.place) {
         (None, _) if app.trouble.is_none() => Some(empty("Loading…", "")),
         (None, _) => Some(empty("No Rules", "")),
@@ -350,6 +376,15 @@ fn middle(app: &mut App, page: &mut Page) {
     if app.place == Place::Activity {
         return activity(app, page);
     }
+    let parts = match &app.place {
+        Place::Test => test(app),
+        _ => rules(app),
+    };
+    scrolling(app, parts, page);
+}
+
+/// A page that scrolls, with these below each other
+pub fn scrolling(app: &mut App, parts: Vec<Part>, page: &mut Page) {
     let id = format!("page-{}", app.page);
     let scroll = format!("{id}-scroll");
     if !app.parts.middle.has(&scroll) {
@@ -360,10 +395,6 @@ fn middle(app: &mut App, page: &mut Page) {
         page.scroll(&id, "w-full flex-1 min-h-0", inside, |_| ());
     });
     app.parts.middle.update("middle", vec![part], page);
-    let parts = match &app.place {
-        Place::Test => test(app),
-        _ => rules(app),
-    };
     app.parts.items.update(&id, parts, page);
 }
 
@@ -499,7 +530,7 @@ fn head(app: &App) -> Part {
 }
 
 /// Whether a rule allows something, in a color
-fn verdict(id: &str, allows: bool, page: &mut Page) {
+pub fn verdict(id: &str, allows: bool, page: &mut Page) {
     let (label, color) = match allows {
         true => ("Allow", "text-success"),
         false => ("Deny", "text-danger"),
@@ -627,7 +658,7 @@ fn rule_form(app: &App, form: &crate::fields::Form) -> Vec<Part> {
 
 // Activity
 
-fn when(at: i64) -> String {
+pub fn when(at: i64) -> String {
     let time = jiff::Timestamp::from_second(at).ok();
     let zone = jiff::tz::TimeZone::system();
     time.map_or(String::new(), |t| {
@@ -712,6 +743,9 @@ fn activity(app: &mut App, page: &mut Page) {
 
 /// What can be done about the entry that is selected, and which ones are shown
 fn bottom(app: &App) -> Vec<Part> {
+    if app.place == Place::Connections {
+        return network_draw::bottom(app);
+    }
     if app.place != Place::Activity || app.report.is_none() {
         return Vec::new();
     }

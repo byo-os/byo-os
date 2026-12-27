@@ -3,6 +3,7 @@ use byo_kit::out::test_out;
 
 use super::*;
 use crate::model::tests::REPORT;
+use crate::network::tests::STATE;
 
 struct Test(App, Box<dyn Fn() -> String>);
 
@@ -97,8 +98,13 @@ at = 1800000000
 fn programs_and_their_rules() {
     let mut t = Test::new();
     assert_eq!(
-        t.0.rows[2..6],
+        t.0.rows[..9],
         [
+            Row::Heading("Network"),
+            Row::Place(Place::Incoming),
+            Row::Heading("Desktop Protocol"),
+            Row::Place(Place::Activity),
+            Row::Place(Place::Test),
             Row::Heading("Running"),
             Row::Place(Place::Program("app-notes".into())),
             Row::Place(Place::Program("panel".into())),
@@ -367,4 +373,137 @@ fn what_people_should_know() {
     t.0.ask_rules();
     let out = t.answer(Asked::Rules, &[val("error", "not-allowed")]);
     has_all(&out, &["The rules couldn’t be loaded", "terminal"]);
+}
+
+/// With what the service for the network says
+fn with_network() -> Test {
+    let mut t = Test::new();
+    let out = t.send("+network-firewall network-firewall:main");
+    has_all(&out, &["?status", "network-firewall:main"]);
+    t.has_network(STATE, "1");
+    t
+}
+
+impl Test {
+    fn has_network(&mut self, state: &str, revision: &str) -> String {
+        let props = [val("content", state), val("revision", revision)];
+        self.answer(Asked::Network, &props)
+    }
+}
+
+#[test]
+fn what_others_may_connect_to() {
+    let mut t = with_network();
+    let out = t.choose(&Place::Incoming);
+    has_all(
+        &out,
+        &[
+            "Managed by firewalld",
+            "Allowed in the zone “Public”",
+            "note=wlan0",
+            "+button net-remove-1",
+            "+button net-add-1",
+        ],
+    );
+    let out = t.send("!press 0 net-remove-1");
+    has_all(
+        &out,
+        &["?change", "what=remove", "zone=public", "value=8080/tcp"],
+    );
+    // Someone enters a password now, so nothing else happens.
+    assert!(!t.send("!press 0 net-remove-0").contains("?change"));
+    let out = t.answer(Asked::NetworkChange, &[val("error", "No password")]);
+    has_all(&out, &["The change couldn’t be made", "No password"]);
+    t.send("!press 0 do-dismiss");
+    assert_eq!(t.0.network.trouble, None);
+    // One could lock oneself out with this.
+    let out = t.send("!press 0 net-remove-0");
+    has_all(&out, &["+alert net-question"]);
+    assert!(!out.contains("?change"));
+    let out = t.send("!press 0 net-question button=remove");
+    has_all(&out, &["-alert net-question", "?change", "value=ssh"]);
+}
+
+#[test]
+fn allowing_something() {
+    let mut t = with_network();
+    t.choose(&Place::Incoming);
+    let out = t.send("!press 0 net-add-1");
+    has_all(&out, &["+app-window sheet", "In the zone “Home”"]);
+    let field = Test::id(&out, "net-what-");
+    let out = t.send(&format!("!input 0 {field} value=nothing"));
+    assert!(!out.contains("net-pick-0"), "{out}");
+    has_all(&t.send("!press 0 do-ok"), &["Enter the name of a service"]);
+    let out = t.send(&format!("!input 0 {field} value=htt"));
+    has_all(&out, &["+button net-pick-0"]);
+    let out = t.send("!press 0 net-pick-0");
+    let field = Test::id(&out, "net-what-");
+    t.send(&format!("!input 0 {field} value=443/TCP"));
+    let out = t.send("!press 0 do-ok");
+    has_all(
+        &out,
+        &["-app-window sheet", "what=allow", "zone=home", "443/TCP"],
+    );
+}
+
+#[test]
+fn what_programs_connect_to() {
+    let mut t = with_network();
+    t.choose(&Place::Connections);
+    let list = format!("net-list-{}", t.0.page);
+    let out = t.send(&format!("!range 0 {list} first=0 last=20"));
+    has_all(
+        &out,
+        &[
+            "content=curl",
+            "example.com:443",
+            "content=Blocked",
+            "192.0.2.1",
+        ],
+    );
+    // A rule has blocked it, so that has to be changed.
+    let out = t.send(&format!("!select 0 {list} selected=0"));
+    has_all(&out, &["net-show-rules"]);
+    assert!(!out.contains("net-decide"), "{out}");
+    let out = t.send(&format!("!select 0 {list} selected=1"));
+    has_all(&out, &["Always Deny"]);
+    let out = t.send("!press 0 net-decide");
+    has_all(&out, &["what=decide", "value=6"]);
+    t.answer(Asked::NetworkChange, &[]);
+    let out = t.choose(&Place::AppRules);
+    has_all(&out, &["curl to example.com", "+switch net-rule-2"]);
+    let out = t.send("!change 0 net-rule-2 checked=false");
+    has_all(&out, &["what=rule", "value=a", "on=false"]);
+    t.answer(Asked::NetworkChange, &[]);
+    has_all(&t.send("!press 0 net-delete-2"), &["+alert net-question"]);
+    let out = t.send("!press 0 net-question button=cancel");
+    assert!(!out.contains("?change"), "{out}");
+    has_all(
+        &t.send("!input 0 find value=xyz"),
+        &["No results for “xyz”"],
+    );
+    has_all(
+        &t.send("!input 0 find value=exam"),
+        &["curl to example.com"],
+    );
+}
+
+#[test]
+fn without_a_firewall() {
+    let mut t = Test::new();
+    has_all(&t.choose(&Place::Incoming), &["Firewall Unavailable"]);
+    let mut t = with_network();
+    t.choose(&Place::Incoming);
+    let nothing =
+        r#"{"incoming": {"kind": "None"}, "apps": null, "installs": null, "trouble": ""}"#;
+    let out = t.has_network(nothing, "2");
+    has_all(
+        &out,
+        &["Install firewalld to choose what others can connect to"],
+    );
+    // It hears of the next change.
+    has_all(&out, &["?status", "after=2", "incoming"]);
+    assert!(!t.0.can("new"));
+    let out = t.send("-network-firewall network-firewall:main");
+    has_all(&out, &["Firewall Unavailable"]);
 }
