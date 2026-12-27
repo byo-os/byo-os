@@ -5,6 +5,8 @@
 name = "Redmond Vintage"
 
 [appearance]
+file-icon-size = 32
+desktop-look = "plain"
 titlebars = "always"
 # The box at the left opens the menu of the window, and closes it if it is pressed twice.
 window-buttons = "menu"

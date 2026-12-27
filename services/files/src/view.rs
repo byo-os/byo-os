@@ -6,7 +6,7 @@ use std::collections::HashSet;
 use std::path::{Path, PathBuf};
 use std::rc::Rc;
 use std::sync::Arc;
-use std::sync::atomic::AtomicBool;
+use std::sync::atomic::{AtomicBool, AtomicU32, Ordering};
 use std::time::{Duration, Instant};
 
 use byo::Prop;
@@ -44,7 +44,18 @@ const EDITS: &str = "keydown, pointerdown, dragover";
 
 const SMALL: u32 = 18;
 /// How large icons are if nobody wants something else
-const LARGE: u32 = 64;
+static USUAL_SIZE: AtomicU32 = AtomicU32::new(64);
+
+/// The theme says how large icons are if nobody has chosen that. Returns whether it is something else than before.
+pub fn set_usual_size(look: &[Prop]) -> bool {
+    let size = byo_kit::props::get(look, "file-icon-size").and_then(|s| s.parse().ok());
+    let size = size.unwrap_or(64);
+    USUAL_SIZE.swap(size, Ordering::Relaxed) != size
+}
+
+pub fn usual_size() -> u32 {
+    USUAL_SIZE.load(Ordering::Relaxed)
+}
 
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub enum Mode {
@@ -455,7 +466,7 @@ impl View {
             desk: settings.is_desktop.then(Box::default),
             shown: settings.columns.clone().unwrap_or(SHOWN.to_vec()),
             widths: settings.widths.clone(),
-            size: settings.size.unwrap_or(LARGE).clamp(32, 256),
+            size: settings.size.unwrap_or_else(usual_size).clamp(32, 256),
             panel: settings.has_info.then(Panel::default),
             hover: None,
             came_from: None,
@@ -1394,8 +1405,23 @@ impl View {
                 let color = self.settings.color_on_desktop().unwrap_or(color);
                 let class = format!("text-xs text-center break-words w-full {color}");
                 page.text(&part("n"), &shorten(name, 30), &class);
-                let place = "absolute top-1 right-2 px-1 rounded bg-surface";
-                self.draw_badge(&part("v"), entry, place, page);
+                // At the lower right corner of the icon, which is in the middle, and 8 pixels from the top
+                let (x, y) = (self.size / 2 - 12, self.size - 8);
+                let class = format!(
+                    "absolute top-[{y}px] left-1/2 ml-[{x}px] h-4 min-w-4 px-1 flex-row \
+                     items-center justify-center rounded-full bg-surface border border-line-faint \
+                     pointer-events-none"
+                );
+                let mut props = vec![val("class", class)];
+                let has_badge = self
+                    .has_badges(page)
+                    .then(|| page.icons.versions.badge(&entry.path));
+                flag_if(&mut props, "hidden", has_badge.flatten().is_none());
+                if has_badge.is_some() {
+                    page.put_with("view", &part("vb"), &props, |page| {
+                        self.draw_badge(&part("v"), entry, "text-[10px]", page);
+                    });
+                }
             }
             Mode::Columns => {
                 page.icon(&part("i"), entry, SMALL);
@@ -1406,7 +1432,7 @@ impl View {
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 26), &class);
                 });
-                self.draw_badge(&part("v"), entry, "shrink-0", page);
+                self.draw_badge(&part("v"), entry, "text-xs shrink-0", page);
                 let sign = self.leads_to(entry).map_or("", |_| "›");
                 page.text(&part("a"), sign, "text-sm text-fg-faint");
             }
@@ -1424,7 +1450,7 @@ impl View {
                     }
                     let class = format!("text-sm whitespace-nowrap {color}");
                     page.text(&part("n"), &shorten(name, 80), &class);
-                    self.draw_badge(&part("v"), entry, "shrink-0 pl-1", page);
+                    self.draw_badge(&part("v"), entry, "text-xs shrink-0 pl-1", page);
                 };
                 page.slot("name", |page| {
                     let class = "w-full flex-row items-center gap-1";
@@ -1466,14 +1492,17 @@ impl View {
         folders.cloned().collect()
     }
 
+    fn has_badges(&self, page: &Page) -> bool {
+        page.icons.versions.is_used && self.settings.is_editable && !self.settings.is_desktop
+    }
+
     fn draw_badge(&self, id: &str, entry: &Entry, place: &str, page: &mut Page) {
-        let versions = &page.icons.versions;
-        if !versions.is_used || !self.settings.is_editable || self.settings.is_desktop {
+        if !self.has_badges(page) {
             return;
         }
-        let badge = versions.badge(&entry.path);
+        let badge = page.icons.versions.badge(&entry.path);
         let (letter, color) = badge.unwrap_or_default();
-        let class = format!("text-xs font-medium {color} {place}");
+        let class = format!("font-medium {color} {place}");
         let mut props = vec![val("content", letter), val("class", class)];
         flag_if(&mut props, "hidden", badge.is_none());
         page.put("text", id, &props);
@@ -1867,6 +1896,13 @@ impl View {
         self.at_stack = None;
         for pane in &mut self.panes {
             pane.open.retain(|p| !groups::is_stack(p));
+        }
+    }
+
+    /// The theme is another one.
+    pub fn follow_usual_size(&mut self) {
+        if self.settings.size.is_none() {
+            self.set_size(usual_size());
         }
     }
 

@@ -17,13 +17,15 @@ use crate::groups::GROUPINGS;
 use crate::page::{Files as _, Page};
 use crate::place::{self, describe as short_path};
 use crate::sources::Sources;
+use crate::view::usual_size;
 use crate::view::{Act, Mode, Told, View};
 
 /// How long something has to be held over a folder until that opens
 const SPRING: Duration = Duration::from_millis(900);
 
 /// How large icons can be
-pub const SIZES: [(u32, &str); 5] = [
+pub const SIZES: [(u32, &str); 6] = [
+    (32, "Extra Small"),
     (48, "Small"),
     (64, "Medium"),
     (96, "Large"),
@@ -281,10 +283,10 @@ impl View {
 
     /// The next size in a direction. 0 is the usual one.
     pub(crate) fn resize(&mut self, by: i32) {
-        let at = SIZES.iter().position(|(s, _)| *s >= self.size).unwrap_or(1) as i32;
-        let to = if by == 0 { 1 } else { at + by };
+        let at = SIZES.iter().position(|(s, _)| *s >= self.size).unwrap_or(2) as i32;
+        let to = at + by;
         let to = to.clamp(0, SIZES.len() as i32 - 1) as usize;
-        self.set_size(SIZES[to].0);
+        self.set_size(if by == 0 { usual_size() } else { SIZES[to].0 });
     }
 
     // -- Folders that open while something is held over them --------------------

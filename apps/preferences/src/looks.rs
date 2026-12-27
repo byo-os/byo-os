@@ -218,7 +218,10 @@ pub fn draw(
             if has_accent && own.is_empty() {
                 return;
             }
-            page.view("accents", "flex flex-row flex-wrap gap-2", |page| {
+            // Many of them are two rows, so that there is space for the text next to them.
+            let width = if own.len() > 10 { "max-w-[256px]" } else { "" };
+            let class = format!("flex flex-row flex-wrap justify-end gap-2 {width}");
+            page.view("accents", &class, |page| {
                 for (i, [_, color, name]) in own.iter().enumerate() {
                     let id = format!("theme-accent-{i}");
                     swatch(&id, name, color, i == chosen, page, |_| ());

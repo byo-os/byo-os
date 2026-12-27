@@ -5,6 +5,8 @@
 name = "Menlo Classic"
 
 [appearance]
+file-icon-size = 32
+desktop-look = "plain"
 titlebars = "always"
 # One at the left that closes, and one at the right that makes the window larger. A double click on the tab minimizes it.
 window-buttons = "split-zoom"

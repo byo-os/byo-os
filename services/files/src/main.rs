@@ -108,6 +108,7 @@ struct Files {
 const FOUND: &str = "300";
 
 /// What others make that matters here
+const LOOK: &str = "appearance";
 const OBSERVED: [&str; 9] = [
     "application",
     "opener",
@@ -165,6 +166,7 @@ impl Files {
             em.claim_many(&TYPES)?;
             em.observe_many(&OBSERVED)?;
             em.observe(byo_kit::formats::OBSERVED)?;
+            em.observe(LOOK)?;
             let archives = [
                 val("domain", "files"),
                 val("key", OPEN_ARCHIVES),
@@ -432,6 +434,20 @@ impl Files {
             Command::Destroy { kind, id } if versions::KINDS.contains(&&*kind) => {
                 let files = self.icons.versions.forget(&kind, &id);
                 self.each_view(|_, view, page| view.redraw_badges(&files, page));
+            }
+            Command::Upsert { kind, props, .. } if kind == LOOK => {
+                if view::set_usual_size(&props) {
+                    let mut page = Page::new(&mut self.icons);
+                    for object in self.objects.values_mut() {
+                        if let Object::View(view) = object {
+                            // Nobody has chosen that, so the app doesn't have to know.
+                            view.change("", &mut self.folders, &mut page, |v| {
+                                v.follow_usual_size();
+                            });
+                        }
+                    }
+                    page.send(&self.out);
+                }
             }
             Command::Upsert { kind, id, .. } if kind == "search" => {
                 self.finder = Some(id.to_string());

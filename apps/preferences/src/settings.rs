@@ -23,7 +23,7 @@ const KEYS: [(&str, &str, &str); 83] = [
     ("desktop", "fit", "cover"),
     ("desktop", "color", ""),
     ("desktop", "icons", "true"),
-    ("desktop", "icon-size", "64"),
+    ("desktop", "icon-size", ""),
     ("desktop", "sort", "name"),
     ("desktop", "descending", "false"),
     ("desktop", "stacks", "false"),

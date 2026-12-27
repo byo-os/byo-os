@@ -22,7 +22,7 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 26] = [
+const STRUCTURE: [(&str, &[&str]); 27] = [
     ("titlebars", &["auto", "always"]),
     ("titlebar-shape", &["bar", "tab", "bubble"]),
     (
@@ -64,11 +64,14 @@ const STRUCTURE: [(&str, &[&str]); 26] = [
     ("pixel-fonts", &["auto", "always", "never"]),
     ("dock-look", &["dock", "taskbar", "icons"]),
     ("start-look", &["label", "round"]),
+    // Without a wallpaper: our picture, or only the color `backdrop`
+    ("desktop-look", &["picture", "plain"]),
 ];
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 10] = [
+const FRAMES: [(&str, f64, f64); 11] = [
+    ("file-icon-size", 32.0, 96.0),
     ("titlebar-height", 16.0, 48.0),
     ("titlebar-raise", 0.0, 10.0),
     ("menu-bar-height", 18.0, 40.0),
@@ -150,7 +153,8 @@ const MOST_ACCENTS: usize = 24;
 const MOST_COLORS: usize = 64;
 
 /// Those of a palette that are in the `appearance` object, too, as daemons calculate with them
-const TOLD: [&str; 6] = [
+const TOLD: [&str; 7] = [
+    "backdrop",
     "dialog-padding",
     "list-padding",
     "toolbar-size",
@@ -160,7 +164,8 @@ const TOLD: [&str; 6] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 46] = [
+const SIZES: [(&str, f64, f64); 47] = [
+    ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
     ("item-radius", 0.0, 24.0),

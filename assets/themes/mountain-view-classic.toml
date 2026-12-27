@@ -5,6 +5,8 @@
 name = "Mountain View Classic"
 
 [appearance]
+file-icon-size = 32
+desktop-look = "plain"
 titlebars = "always"
 # The only button opens the menu of the window, and closes it if it is pressed twice.
 window-buttons = "menu-only"
@@ -128,6 +130,7 @@ document-bar-size = 28
 document-tab-size = 22
 list-header-size = 20
 font = "Vend Sans"
+font-weight = 500
 monospace-font = "Liberation Mono"
 font-size = 12
 

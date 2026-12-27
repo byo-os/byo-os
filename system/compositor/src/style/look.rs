@@ -93,7 +93,9 @@ impl Palette {
     fn add(&mut self, props: &PaletteProps) {
         for (key, value) in &props.0 {
             if let Some(length) = parse_f32(value) {
-                self.lengths.insert(key.clone(), length.clamp(0.0, LONGEST));
+                // This one isn't in pixels.
+                let most = if key == "font-weight" { 900.0 } else { LONGEST };
+                self.lengths.insert(key.clone(), length.clamp(0.0, most));
             } else if let Some(color) = parse_color(value) {
                 self.colors.insert(key.clone(), color);
             }

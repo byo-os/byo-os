@@ -15,7 +15,8 @@ const FITS: &str = "cover=Fill screen\ncontain=Fit to screen\ncenter=Center\n\
                     tile=Tile";
 
 /// As in the menu of the desktop
-const SIZES: &str = "48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
+const SIZES: &str =
+    "=Default\n32=Extra small\n48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
 
 const SORTS: &str = "name=Name\nsize=Size\nmodified=Date modified\nkind=Kind";
 

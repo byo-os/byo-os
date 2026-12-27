@@ -31,7 +31,7 @@ programs, and others can take their place by claiming the same types.
 | `only-folders`, `show-hidden` | |
 | `within` | A folder or place that nobody gets out of. Only what is in it is at the side. Views and dialogs of apps on [other computers](../remote/REMOTE.md) have it |
 | `columns`, `widths` | What lists have besides names: `"size modified kind"`, and how wide that is, as [tables](../controls/LISTS.md#tables) say it |
-| `icon-size` | With `view=grid`: 64 px by default |
+| `icon-size` | With `view=grid`: 64 px by default, or `file-icon-size` of the theme |
 | `info` | There is a panel with a picture of the file that is selected, and what there is to know about it |
 | `editable` | Files can be renamed, copied, moved and deleted, see [below](#changing-files) |
 | `stacks` | Files that have something in common are together in a [stack](#stacks), until someone opens that. The value says what: `kind` (also without a value), `opened`, `added`, `modified`, `created`, `size`, `name`, `tags`, `app` or `none` |

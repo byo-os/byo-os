@@ -939,7 +939,10 @@ fn text_style(
     let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme.text_scale;
     let style = resolved.font_style.as_ref();
     let mut query = FontQuery {
-        weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
+        weight: resolved
+            .font_weight
+            .as_ref()
+            .map_or_else(|| theme.font_weight(), |w| w.0),
         style: style.map_or(FontStyleRequest::Normal, |s| s.0),
         stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
     };

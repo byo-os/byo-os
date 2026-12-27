@@ -7,6 +7,7 @@
 name = "Redmond Glass"
 
 [appearance]
+file-icon-size = 48
 # Toolbars are on the glass, too.
 titlebars = "auto"
 window-buttons = "right"
@@ -386,7 +387,7 @@ titlebar-active = "bg-transparent"
 # The glow behind the title
 titlebar-title = "rounded-full px-[8px] bg-radial from-white/40 via-white/25 to-white/0"
 titlebar-title-active = "from-white/85 via-white/55 to-white/0"
-titlebar-text = "text-on-titlebar-inactive"
+titlebar-text = "text-sm font-normal text-on-titlebar-inactive"
 titlebar-text-active = "text-on-titlebar"
 window-button = "rounded-b-[4px] border border-black/60 bg-[linear-gradient(to_bottom,#c5d3e0_0%,#8ea8bf_45%,#577a99_50%,#8bb0cc_100%)] edge-[#ffffff80]"
 window-button-inactive = "border-black/30 bg-[linear-gradient(to_bottom,#ffffff80_0%,#ffffff4d_48%,#ffffff1a_50%,#ffffff4d_100%)] edge-[#ffffff66]"

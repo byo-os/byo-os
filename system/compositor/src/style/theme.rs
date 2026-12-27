@@ -199,6 +199,12 @@ impl Theme {
         self.palette()?.monospace_font.as_deref()
     }
 
+    /// Of text that doesn't say one. Thin fonts are easier to read if it is a bit more than usual.
+    pub fn font_weight(&self) -> u16 {
+        let weight = self.length("font-weight").unwrap_or(400.0);
+        weight.clamp(300.0, 500.0) as u16
+    }
+
     fn length(&self, name: &str) -> Option<f32> {
         self.palette()?.length(name)
     }

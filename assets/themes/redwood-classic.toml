@@ -5,6 +5,8 @@
 name = "Redwood Classic"
 
 [appearance]
+file-icon-size = 48
+desktop-look = "plain"
 titlebars = "always"
 # One at the left that minimizes, and one at the right that closes
 window-buttons = "split-minimize"

@@ -4,6 +4,8 @@
 name = "Cupertino Classic"
 
 [appearance]
+file-icon-size = 32
+desktop-look = "plain"
 titlebars = "always"
 window-buttons = "split"
 window-title = "center"
@@ -124,6 +126,7 @@ document-bar-size = 28
 document-tab-size = 22
 list-header-size = 18
 font = "Vend Sans"
+font-weight = 500
 bold-font = "Signika"
 font-size = 12
 

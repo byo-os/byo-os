@@ -183,7 +183,8 @@ fn expand_sign<W: io::Write>(
 /// Build the checkbox box class string.
 fn checkbox_box_class(state: &ControlState) -> String {
     let checked = state.checked().unwrap_or(false);
-    let mut class = String::from("w-check h-check flex items-center justify-center skin-checkbox");
+    let mut class =
+        String::from("w-check h-check shrink-0 flex items-center justify-center skin-checkbox");
     if checked {
         class.push_str(" skin-checkbox-on");
     }

@@ -101,6 +101,8 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `dock-look` | what the [dock](../../apps/launcher/TASKBAR.md) is, if someone has left that to the theme: `dock`, `taskbar`, or `icons` for minimized windows as icons on the desktop |
 | `dock-side` | `bottom`, `left` or `right`, if someone has left that to the theme |
 | `taskbar-height` | 28 to 48 pixels, usually 40 |
+| `file-icon-size` | how large icons of files are if nobody has chosen that, from 32 to 96 pixels |
+| `desktop-look` | what the desktop has if nobody has chosen a wallpaper: our `picture`, or only the color `backdrop` (`plain`) |
 | `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
 | `titlebar-height` | 16 to 48 pixels. 36 with `dots`, where it is at least 28, and otherwise 26. It is higher if larger text needs that |
 | `window-close-width` | 11 to 64 pixels, if the button that closes isn't as wide as the others |

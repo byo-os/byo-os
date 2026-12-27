@@ -42,7 +42,8 @@ const SETTINGS: [(&str, &str); 11] = [
     ("icons", "true"),
     ("stacks", "false"),
     ("stack-by", "kind"),
-    ("icon-size", "64"),
+    // Up to the theme
+    ("icon-size", ""),
     ("sort", "name"),
     ("descending", "false"),
     ("folder", ""),
@@ -177,6 +178,8 @@ struct Desktop {
     others: Vec<Other>,
     settings: HashMap<&'static str, String>,
     is_light: bool,
+    /// What the theme has instead of our own picture
+    plain: Option<[u8; 3]>,
     /// Of the screen, in physical pixels
     size: (u32, u32),
     shown: Arc<Mutex<Shown>>,
@@ -214,6 +217,14 @@ fn desktop_folder() -> PathBuf {
     let mut all = folders::special().into_iter();
     let found = all.find(|(_, icon)| *icon == "user-desktop");
     found.map_or_else(|| home().join("Desktop"), |(path, _)| path)
+}
+
+/// The color that the theme wants instead of our own picture
+fn plain(look: &[Prop]) -> Option<[u8; 3]> {
+    let is_plain = get(look, "desktop-look") == Some("plain");
+    get(look, "backdrop")
+        .filter(|_| is_plain)
+        .and_then(wallpaper::parse_color)
 }
 
 /// Draw it, and put it in the place of what is there. This can take a while.
@@ -325,6 +336,7 @@ impl Desktop {
             others: Vec::new(),
             settings: SETTINGS.map(|(k, v)| (k, v.to_owned())).into(),
             is_light: false,
+            plain: None,
             size: (0, 0),
             shown: Arc::default(),
             reserved: HashMap::new(),
@@ -540,11 +552,13 @@ impl Desktop {
         }
         let set = |name: &str| Some(&*self.settings[name]).filter(|v| !v.is_empty());
         let dark = set("wallpaper-dark").filter(|_| !self.is_light);
+        let path = dark.or(set("wallpaper")).map(expand);
+        let color = set("color").and_then(wallpaper::parse_color);
         Wanted {
             size,
-            path: dark.or(set("wallpaper")).map(expand),
+            color: color.or(self.plain.filter(|_| path.is_none())),
+            path,
             fit: Fit::parse(&self.settings["fit"]),
-            color: set("color").and_then(wallpaper::parse_color),
             is_light: self.is_light,
         }
     }
@@ -654,9 +668,10 @@ impl Desktop {
                 shown.names(),
                 flag("multiple"),
                 flag("editable"),
-                val("icon-size", &*self.settings["icon-size"]),
                 val("sort", &*self.settings["sort"]),
             ];
+            let size = Some(&*self.settings["icon-size"]).filter(|s| !s.is_empty());
+            props.extend(size.map(|size| val("icon-size", size)));
             flag_if(
                 &mut props,
                 "descending",
@@ -704,6 +719,7 @@ impl Desktop {
             Command::Upsert { kind, id, props } => match &*kind {
                 "appearance" => {
                     self.is_light = get(&props, "color-scheme") == Some("light");
+                    self.plain = plain(&props);
                     self.draw_walls();
                 }
                 "opener" => self.opener = Some(id.to_string()),
@@ -724,8 +740,12 @@ impl Desktop {
                 "appearance" => {
                     if let Some(scheme) = get(&props, "color-scheme") {
                         self.is_light = scheme == "light";
-                        self.draw_walls();
                     }
+                    let is_about_us = |p: &Prop| ["desktop-look", "backdrop"].contains(&p.key());
+                    if props.iter().any(is_about_us) {
+                        self.plain = plain(&props);
+                    }
+                    self.draw_walls();
                 }
                 "reserve" => {
                     if let Some((all, _)) = self.reserved.get_mut(&*id) {

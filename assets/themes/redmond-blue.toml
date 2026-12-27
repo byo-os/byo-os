@@ -6,6 +6,8 @@
 name = "Redmond Blue"
 
 [appearance]
+file-icon-size = 32
+desktop-look = "plain"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
