@@ -34,6 +34,18 @@ pub fn put(all: &mut Vec<String>, name: &str, next_to: &str, is_after: bool) {
     all.insert(at + usize::from(is_after), name.to_owned());
 }
 
+/// Put something where it is in the new order of those that are `shown`. The others stay.
+pub fn follow(all: &mut Vec<String>, name: &str, shown: &[String]) {
+    let Some(at) = shown.iter().position(|n| n == name) else {
+        return;
+    };
+    match at.checked_sub(1) {
+        Some(before) => put(all, name, &shown[before], true),
+        None if shown.len() > 1 => put(all, name, &shown[1], false),
+        None => {}
+    }
+}
+
 /// How far each thing in a row moves if that in the place `from` goes to the place `to`. `lengths` are how much space
 /// they take, with that between them.
 pub fn shifts(lengths: &[f64], from: usize, to: usize) -> Vec<f64> {
@@ -87,6 +99,10 @@ mod tests {
         put(&mut all, "b", "b", true);
         put(&mut all, "b", "nothing", true);
         assert_eq!(all, names("b a c x"));
+        follow(&mut all, "c", &names("b c a"));
+        assert_eq!(all, names("b c a x"));
+        follow(&mut all, "a", &names("a b c"));
+        assert_eq!(all, names("a b c x"));
     }
 
     #[test]

@@ -1,8 +1,11 @@
 //! What people set things with: groups with rows, and the controls in them. The Settings and those of apps look
 //! the same this way, as the controls daemon draws them, see `CONTROLS.md`.
 
-use crate::out::val;
+use byo::Prop;
+
+use crate::out::{flag, val};
 use crate::page::Page;
+use crate::props::get;
 
 /// A group with a title, if that isn't empty. All in it has to be in rows, which have lines between them.
 pub fn card(id: &str, title: &str, page: &mut Page, rows: impl FnOnce(&mut Page)) {
@@ -17,14 +20,79 @@ pub fn card_with_note(
     page: &mut Page,
     rows: impl FnOnce(&mut Page),
 ) {
+    let more = [("title", title), ("note", note)];
+    let more = more.into_iter().filter(|(_, value)| !value.is_empty());
     let mut props = vec![val("class", "w-full shrink-0 mb-3")];
-    if !title.is_empty() {
-        props.push(val("title", title));
-    }
-    if !note.is_empty() {
-        props.push(val("note", note));
-    }
+    props.extend(more.map(|(name, value)| val(name, value)));
     page.put_with("form-group", id, &props, rows);
+}
+
+/// The same with rows that people can put into another order. `order` has the IDs that these were made with, and in the
+/// end those that stay there. All others come first.
+pub fn card_in_order(
+    id: &str,
+    title: &str,
+    order: &[String],
+    page: &mut Page,
+    rows: impl FnOnce(&mut Page),
+) {
+    let order: Vec<_> = order.iter().map(|id| format!("{id}-row")).collect();
+    let props = [
+        val("class", "w-full shrink-0 mb-3"),
+        val("title", title),
+        val("order", order.join("\n")),
+    ];
+    page.put_with("form-group", id, &props, rows);
+}
+
+/// Whether a row of [`card_in_order`] can be moved
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub enum Moves<'a> {
+    No,
+    Yes,
+    /// Only together with the row of this ID
+    With(&'a str),
+}
+
+/// A [`row_with_icon`] in [`card_in_order`]
+pub fn movable_row(
+    id: &str,
+    moves: Moves,
+    (icon, label, note): (&str, &str, &str),
+    page: &mut Page,
+    control: impl FnOnce(&mut Page),
+) {
+    let mut props = vec![val("label", label)];
+    let more = [("note", note), ("icon", icon)];
+    let more = more.into_iter().filter(|(_, value)| !value.is_empty());
+    props.extend(more.map(|(name, value)| val(name, value)));
+    match moves {
+        Moves::No => {}
+        Moves::Yes => props.push(flag("movable")),
+        Moves::With(other) => props.push(val("with", format!("{other}-row"))),
+    }
+    page.put_with("form-row", &format!("{id}-row"), &props, control);
+}
+
+/// A cross in a row that takes something away. `what` is its name, for screen readers and hints.
+pub fn remove(id: &str, what: &str, is_disabled: bool, page: &mut Page) {
+    let mut props = vec![
+        val("sign", "close"),
+        val("label", format!("Remove {what}")),
+        val("variant", "ghost"),
+        val("size", "sm"),
+        val("class", "shrink-0"),
+    ];
+    props.extend(is_disabled.then(|| flag("disabled")));
+    page.put("button", id, &props);
+}
+
+/// What `!reorder` says: the IDs of rows in their new order, and that of the one that was moved
+pub fn reordered(props: &[Prop]) -> (Vec<String>, String) {
+    let id = |row: &str| row.strip_suffix("-row").unwrap_or(row).to_owned();
+    let order = get(props, "order").unwrap_or_default().lines();
+    let item = get(props, "item").unwrap_or_default();
+    (order.map(id).collect(), id(item))
 }
 
 /// What it is about, and what changes it

@@ -8,6 +8,7 @@ use byo::protocol::Prop;
 
 use crate::bars::{Em, Out};
 use crate::forms::{class, frame, text};
+use crate::reorder::Held;
 use crate::state::expansion_prefix;
 
 const GROUP: &str = "form-group";
@@ -16,10 +17,12 @@ const ROW: &str = "form-row";
 /// The part of a row that changes a switch or a checkbox in it
 const WHAT: &str = "what";
 
-struct Piece {
-    is_group: bool,
-    prefix: String,
-    props: HashMap<String, String>,
+pub struct Piece {
+    pub is_group: bool,
+    /// Without a box, lines and most of the space, also for the rows in it
+    pub is_plain: bool,
+    pub prefix: String,
+    pub props: HashMap<String, String>,
 }
 
 /// A part whose look depends on the theme, and its classes
@@ -27,9 +30,12 @@ type Look = (&'static str, String);
 
 #[derive(Default)]
 pub struct Rows {
-    pieces: HashMap<String, Piece>,
+    pub pieces: HashMap<String, Piece>,
     /// By the start of the IDs of their parts
-    prefixes: HashMap<String, String>,
+    pub prefixes: HashMap<String, String>,
+    /// Of rows that can change places
+    pub heights: HashMap<String, f64>,
+    pub held: Option<Held>,
     /// Whether the title is in the line around a group, and the rows are close together
     is_etched: bool,
 }
@@ -42,15 +48,15 @@ enum Beside {
 }
 
 impl Piece {
-    fn get(&self, name: &str) -> &str {
+    pub fn get(&self, name: &str) -> &str {
         self.props.get(name).map_or("", String::as_str)
     }
 
-    fn is(&self, name: &str) -> bool {
+    pub fn is(&self, name: &str) -> bool {
         self.props.get(name).is_some_and(|v| v != "false")
     }
 
-    fn part(&self, name: &str) -> String {
+    pub fn part(&self, name: &str) -> String {
         format!("{}-{name}", self.prefix)
     }
 
@@ -71,6 +77,7 @@ impl Piece {
             true => look.to_owned(),
             false => "hidden".to_owned(),
         };
+        let is_etched = is_etched && !self.is_plain;
         let space = if is_etched { "" } else { "gap-stack" };
         let root = format!(
             "relative w-full shrink-0 flex flex-col {space} {} {}",
@@ -91,13 +98,18 @@ impl Piece {
             false => "",
         };
         // Each row has a line above it. That of the first one that is seen is cut off here.
-        let up = if is_etched { "" } else { "-mt-px" };
+        let up = if is_etched || self.is_plain {
+            ""
+        } else {
+            "-mt-px"
+        };
+        let skin = if self.is_plain { "" } else { "skin-form-group" };
         let column = "w-full shrink-0 flex flex-col";
         vec![
             ("root", root),
             ("head", head),
             ("about", shown(has_note && !is_etched, "w-full flex")),
-            ("box", format!("{column} {down} skin-form-group")),
+            ("box", format!("{column} {down} {skin}")),
             ("inside", shown(has_note && is_etched, "w-full flex pb-1")),
             ("clip", format!("{column} overflow-y-clip")),
             ("rows", format!("{column} {up}")),
@@ -134,7 +146,9 @@ impl Piece {
                     note(em, "inside")
                 })?;
                 em.upsert_with("view", &self.part("clip"), &look("clip"), |em| {
-                    em.upsert_with("view", &self.part("rows"), &look("rows"), |em| {
+                    let mut rows = look("rows").to_vec();
+                    rows.extend(self.group_events());
+                    em.upsert_with("view", &self.part("rows"), &rows, |em| {
                         em.slot_push("_")?;
                         em.pop()
                     })
@@ -146,7 +160,7 @@ impl Piece {
     // -- Rows --------------------------------------------------------------------------------
 
     fn line(&self, is_etched: bool) -> String {
-        match is_etched {
+        match is_etched || self.is_plain {
             true => "hidden".to_owned(),
             // The first one is only cut off right if it is as high as that, so the theme can't change it.
             false => "w-full skin-form-separator h-px shrink-0".to_owned(),
@@ -163,17 +177,30 @@ impl Piece {
 
     /// The classes of the row, and of the label in it
     fn row_looks(&self) -> (String, String) {
+        let (mut row, what) = self.looks_beside();
+        if self.is("movable") {
+            // For the grip
+            row += if self.is_plain { " pr-8" } else { " pr-10" };
+        }
+        (row, what)
+    }
+
+    fn looks_beside(&self) -> (String, String) {
         let column = "relative w-full flex flex-col";
+        let skin = match self.is_plain {
+            true => "py-1 gap-2",
+            false => "skin-form-row",
+        };
         if self.get("label").is_empty() {
-            let row = format!("{column} justify-center skin-form-row");
+            let row = format!("{column} justify-center {skin}");
             return (row, String::new());
         }
         let what = "w-full flex flex-row items-center gap-3";
         match self.beside() {
-            Beside::Never => (format!("{column} skin-form-row gap-2"), what.to_owned()),
+            Beside::Never => (format!("{column} {skin} gap-2"), what.to_owned()),
             Beside::From(width) => (
                 format!(
-                    "{column} @{width}:flex-row @{width}:items-center skin-form-row \
+                    "{column} @{width}:flex-row @{width}:items-center {skin} \
                      @max-{width}:gap-2"
                 ),
                 format!("{what} @{width}:w-auto @{width}:flex-1 @{width}:min-w-0"),
@@ -215,14 +242,20 @@ impl Piece {
         })
     }
 
-    fn draw_row(&self, em: &mut Em, is_etched: bool) -> io::Result<()> {
-        let look = format!(
-            "relative w-full shrink-0 flex flex-col {} {}",
+    pub fn root_look(&self, is_held: bool) -> String {
+        format!(
+            "relative w-full shrink-0 flex flex-col {} {} {}",
             self.get("class"),
-            self.hidden()
-        );
+            self.hidden(),
+            if is_held { "skin-form-row-held" } else { "" }
+        )
+    }
+
+    /// `root` is what it looks like as a whole, and where it is.
+    fn draw_row(&self, em: &mut Em, is_etched: bool, root: Vec<Prop>) -> io::Result<()> {
         let label = self.get("label");
-        let mut root = vec![class(look)];
+        let mut root = root;
+        root.extend(self.row_events());
         if !label.is_empty() {
             root.push(Prop::val("aria-label", label.to_owned()));
         }
@@ -235,8 +268,20 @@ impl Piece {
                 }
                 em.slot_push("_")?;
                 em.pop()
-            })
+            })?;
+            self.draw_grip(em)
         })
+    }
+
+    /// What a row is in has turned out to be plain, or not.
+    fn patch_row(&self, em: &mut Em, is_etched: bool) -> io::Result<()> {
+        self.patch(em, is_etched)?;
+        let (row, what) = self.row_looks();
+        em.patch("view", &self.part("row"), &[class(row)])?;
+        match self.get("label") {
+            "" => Ok(()),
+            _ => em.patch("view", &self.part(WHAT), &[class(what)]),
+        }
     }
 
     /// The theme has changed. There are no slots outside of an expansion, so nothing is drawn again.
@@ -263,21 +308,55 @@ impl Rows {
         id: &str,
         props: HashMap<String, String>,
     ) -> io::Result<()> {
+        let is_plain =
+            |props: &HashMap<_, String>| props.get("plain").is_some_and(|v| v != "false");
+        let group = props.get("in").and_then(|id| self.pieces.get(id));
         let piece = Piece {
             is_group: props.get("kind").is_some_and(|k| k == GROUP),
+            is_plain: is_plain(&props) || group.is_some_and(|g| g.is_plain),
             prefix: expansion_prefix(id),
             props,
         };
+        let order = |p: &Piece| p.props.get("order").cloned();
+        let was = self.pieces.get(id).and_then(order);
+        let is_new_order = piece.is_group && was != order(&piece);
+        if is_new_order || !self.pieces.contains_key(id) {
+            // What was measured isn't right any more.
+            self.held = None;
+        }
+        // Rows can come before the group that they are in.
+        let mut others = Vec::new();
+        if piece.is_group {
+            for (row, other) in &mut self.pieces {
+                if other.get("in") == id && other.is_plain != piece.is_plain {
+                    other.is_plain = piece.is_plain;
+                    others.push(row.clone());
+                }
+            }
+            others.sort();
+        }
+        self.prefixes.insert(piece.prefix.clone(), id.to_owned());
+        self.pieces.insert(id.to_owned(), piece);
+        let piece = &self.pieces[id];
         let is_etched = self.is_etched;
         frame(out, |em| {
             em.expanded_with(seq, |em| match piece.is_group {
                 true => piece.draw_group(em, is_etched),
-                false => piece.draw_row(em, is_etched),
-            })
-        })?;
-        self.prefixes.insert(piece.prefix.clone(), id.to_owned());
-        self.pieces.insert(id.to_owned(), piece);
-        Ok(())
+                false => {
+                    let mut root = vec![class(piece.root_look(self.is_held(id)))];
+                    let place = self.place(id).into_iter();
+                    root.extend(place.filter(|p| !matches!(p, Prop::Remove { .. })));
+                    piece.draw_row(em, is_etched, root)
+                }
+            })?;
+            for row in &others {
+                self.pieces[row].patch_row(em, is_etched)?;
+            }
+            match is_new_order {
+                true => self.arrange(em, id),
+                false => Ok(()),
+            }
+        })
     }
 
     /// What the theme says about groups
@@ -310,6 +389,8 @@ impl Rows {
             return false;
         };
         self.prefixes.remove(&piece.prefix);
+        self.heights.remove(id);
+        self.held = None;
         true
     }
 }

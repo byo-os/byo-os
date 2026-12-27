@@ -216,7 +216,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Switches | `switch` `switch-hover` `switch-on` `switch-on-hover` `switch-knob` |
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
-| Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-separator` `form-label` `form-note` |
+| Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-row-held` `form-grip` `form-separator` `form-label` `form-note` |
 | Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |

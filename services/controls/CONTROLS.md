@@ -113,8 +113,8 @@ Settings and dialogs are made of groups with rows, which look the same everywher
 
 | Type | Props |
 |---|---|
-| `form-group` | `title`, `note` for all of it, `hidden`, `class` |
-| `form-row` | `label`, `note`, `icon` with names for an [`icon`](../icons/ICONS.md), `hidden`, `disabled`, `stacked`, `class` |
+| `form-group` | `title`, `note` for all of it, `order`, `plain`, `hidden`, `class` |
+| `form-row` | `label`, `note`, `icon` with names for an [`icon`](../icons/ICONS.md), `hidden`, `disabled`, `stacked`, `movable`, `with`, `class` |
 
 - What is in a row is at the right, and there are lines between rows. One can have several things next to each other. Without a
   `label`, what is in it has all of the width.
@@ -125,6 +125,29 @@ Settings and dialogs are made of groups with rows, which look the same everywher
 - `disabled` only makes the label faint. The control needs its own.
 - There is no space around a group. Those below each other should be in something with `gap-5`.
 - Rows belong directly into a group. In something else, the first one has a line above it, too.
+- `plain` is a group without a box, lines and most of the space, for something that has its own.
+
+### Rows in an order that people choose
+
+Rows with `movable` have a grip at their end. People drag them by it, or by the label if there is no switch in the row, and the
+others make space. ↑, ↓, Home and End do the same if the grip has the focus.
+
+```
++form-group languages title="Languages" order="english\njapanese\nadd" {
+  +form-row english label="English" movable { … }
+  +form-row japanese label="Japanese" movable { … }
+  +form-row add label="Add language" { … }
+}
+!reorder 0 languages order="japanese\nenglish" item=japanese
+```
+
+- `order` has the IDs of rows, each in a line. Those that aren't in it come first. Those in it that aren't `movable` have to be
+  before or after all of the others, and stay there.
+- `!reorder` says the new order of those that are `movable`, and which one was moved. They are there already, so an app only has to
+  keep it. It should have the same `order` afterwards, or else set another one.
+- IDs have to stay with what the rows are about, instead of being places in the list.
+- `with=english` belongs to that row, comes after it, and moves with it.
+- In Rust, there are `byo_kit::form::{card_in_order, movable_row, reordered}`.
 
 ## Icons
 

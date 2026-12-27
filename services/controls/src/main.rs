@@ -13,6 +13,7 @@ mod fit;
 mod forms;
 mod keys;
 mod list;
+mod reorder;
 mod rows;
 mod select;
 mod sidebars;
@@ -452,13 +453,22 @@ impl StdinHandler {
 
     /// Someone has clicked on the label of a row. That changes what is in it, if there is only one thing
     /// that this can mean.
-    fn on_row_label(&mut self, name: &str, seq: u64, row: &str, props: &[Prop]) -> io::Result<()> {
-        let switches = self.forms.switches_in(row);
+    /// The checkboxes that are directly in a row
+    fn boxes_in(&self, row: &str) -> Vec<String> {
         let is_inside = |s: &&ControlState| {
             s.kind() == ControlKind::Checkbox && s.props.get("in").is_some_and(|id| id == row)
         };
         let boxes = self.daemon.controls.values().filter(is_inside);
-        let boxes: Vec<String> = boxes.map(|s| s.source_qid.clone()).collect();
+        boxes.map(|s| s.source_qid.clone()).collect()
+    }
+
+    fn has_switch(&self, row: &str) -> bool {
+        !self.forms.switches_in(row).is_empty() || !self.boxes_in(row).is_empty()
+    }
+
+    fn on_row_label(&mut self, name: &str, seq: u64, row: &str, props: &[Prop]) -> io::Result<()> {
+        let switches = self.forms.switches_in(row);
+        let boxes = self.boxes_in(row);
         let handled = match (&switches[..], &boxes[..]) {
             ([id], []) => {
                 let owner = (id.clone(), "root".to_owned());
@@ -516,6 +526,23 @@ impl StdinHandler {
             let answer =
                 self.sources
                     .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props)?;
+            return self.answer(name, seq, answer);
+        }
+
+        let owner = self.rows.owner_of(id);
+        if let Some(owner) = owner.filter(|_| *kind != EventKind::Fire) {
+            let target = props.iter().find_map(|p| match p {
+                Prop::Value { key, value } if key == "target" => Some(&**value),
+                _ => None,
+            });
+            let pressed = target.and_then(|t| self.rows.pressed_row(t));
+            // A click on the label may change a switch.
+            let pressed = pressed.filter(|(row, is_grip)| *is_grip || !self.has_switch(row));
+            let row = pressed.as_ref().map(|(row, _)| row.as_str());
+            let name = kind.as_str();
+            let answer =
+                self.rows
+                    .on_event(&mut self.stdout, &mut self.daemon, name, &owner, props, row)?;
             return self.answer(name, seq, answer);
         }
 
@@ -1719,6 +1746,12 @@ impl StdinHandler {
             ack_only(&mut self.stdout, "fire", seq)?;
             return bar.map_or(Ok(()), |bar| self.scroll_while_held(&bar, AGAIN));
         }
+        if let Some(prefix) = id.strip_suffix("-dropped") {
+            ack_only(&mut self.stdout, "fire", seq)?;
+            return self
+                .rows
+                .on_dropped(&mut self.stdout, &mut self.daemon, prefix);
+        }
         if let Some(prefix) = id.strip_suffix("-late") {
             ack_only(&mut self.stdout, "fire", seq)?;
             return self.lists.on_late(&mut self.stdout, prefix);
@@ -2571,6 +2604,84 @@ mod tests {
         let out = t.send("+appearance settings:look color-scheme=dark");
         has(&out, "skin-switch-knob");
         has(&t.send("!pointerdown 2 app_-w-root"), "!change 2 app:w");
+    }
+
+    #[test]
+    fn rows_that_change_places() {
+        let mut t = Test::new();
+        let out = t.send(
+            "?expand 0 app:g kind=form-group order=\"a\\nb\\nc\\nadd\"
+             ?expand 1 app:head kind=form-row in=app:g label=Head
+             ?expand 2 app:a kind=form-row in=app:g label=A movable
+             ?expand 3 app:of-a kind=form-row in=app:g label=Part with=a
+             ?expand 4 app:b kind=form-row in=app:g label=B movable
+             ?expand 5 app:c kind=form-row in=app:g label=C movable
+             ?expand 6 app:s kind=switch in=app:c
+             ?expand 7 app:add kind=form-row in=app:g label=Add",
+        );
+        has(&out, "aria-label=\"Reorder B\"");
+        for (row, order) in [("head", 0), ("a", 2), ("of-a", 3), ("b", 4), ("add", 8)] {
+            let part = format!("+view app_-{row}-root ");
+            let at = out.find(&part).unwrap_or_else(|| panic!("{part}: {out}"));
+            has(out[at..].lines().next().unwrap(), &format!("order={order}"));
+        }
+        t.send("!resize 0 app_-a-root height=40 !resize 1 app_-of-a-root height=20");
+        t.send("!resize 2 app_-b-root height=30 !resize 3 app_-c-root height=50");
+
+        // Its label is for the switch.
+        let rows = "app_-g-rows";
+        let out = t.send(&format!(
+            "!pointerdown 0 {rows} target=app_-c-label y=130 button=0"
+        ));
+        has(&out, "handled=false");
+        let out = t.send(&format!(
+            "!pointerdown 1 {rows} target=app_-a-label y=10 button=0"
+        ));
+        has(&out, "capture=true");
+        // The hand isn't quiet.
+        has_not(
+            &t.send(&format!("!pointermove 0 {rows} y=12")),
+            "translate-y=",
+        );
+        let out = t.send(&format!("!pointermove 1 {rows} y=38"));
+        has(&out, "translate-y=28.0 ~transition z=1");
+        has(&out, "translate-y=-60.0");
+        // Not further than the last one, and what doesn't move stays there.
+        let out = t.send(&format!("!pointermove 2 {rows} y=900"));
+        has(&out, "translate-y=80.0");
+        let out = t.send(&format!("!pointerup 0 {rows} y=900"));
+        has(&out, "+timer app_-g-dropped");
+        let out = t.send("!fire 0 app_-g-dropped");
+        has(&out, "!reorder 0 app:g order=\"b\\nc\\na\" item=a");
+        has(&out, "~translate-y");
+
+        // What is taken from someone goes back.
+        t.send(&format!(
+            "!pointerdown 2 {rows} target=app_-b-grip y=10 button=0"
+        ));
+        t.send(&format!("!pointermove 3 {rows} y=60"));
+        t.send(&format!("!lostpointercapture 0 {rows}"));
+        has_not(&t.send("!fire 1 app_-g-dropped"), "!reorder");
+
+        // With keys
+        let out = t.send("!keydown 0 app_-a-grip key=ArrowUp");
+        has(&out, "!reorder 1 app:g order=\"b\\na\\nc\" item=a");
+        has(&t.send("!keydown 1 app_-a-grip key=x"), "handled=false");
+        let out = t.send("!keydown 2 app_-b-grip key=Home");
+        has_not(&out, "!reorder");
+        // Rows can come before their group.
+        let out = t.send("?expand 9 app:early kind=form-row in=app:p label=Early movable");
+        has(&out, "skin-form-row");
+        let out = t.send("?expand 10 app:p kind=form-group plain order=early");
+        has(&out, "@view app_-early-line class=hidden");
+        has(&out, "py-1 gap-2 @max-2xs:gap-2 pr-8");
+        has(
+            &out,
+            "@view app_-early-root class=\"relative w-full shrink-0 flex flex-col   \" order=2",
+        );
+        // The app has the last word.
+        let out = t.send("?expand 8 app:g kind=form-group order=\"a\\nb\\nc\\nadd\"");
+        has(&out, "@view app_-a-root");
     }
 
     #[test]

@@ -224,6 +224,11 @@ const WIDGETS: &[(&str, &str)] = &[
     ("form-group-title", "font-semibold text-fg"),
     ("form-group-note", "text-fg-muted"),
     ("form-row", "gap-4 py-2 min-h-[48px]"),
+    (
+        "form-row-held",
+        "bg-raised shadow-xl ring-1 ring-line rounded-lg",
+    ),
+    ("form-grip", "bg-fg-faint"),
     ("form-separator", "bg-line"),
     ("form-label", "text-fg"),
     ("form-note", "text-fg-muted"),
