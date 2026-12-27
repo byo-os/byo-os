@@ -6,5 +6,6 @@ license.workspace = true
 
 [dependencies]
 byo.workspace = true
+byo-about = { path = "../about" }
 byo-kit.workspace = true
 tracing-subscriber.workspace = true

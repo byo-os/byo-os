@@ -11,11 +11,7 @@ Categories=Settings;System;
 StartupWMClass=org.byo.Preferences
 X-BYO-Protocol=true
 OnlyShowIn=BYO;
-Actions=about;config;
-
-[Desktop Action about]
-Name=About This Computer
-Exec=byo-preferences about
+Actions=config;
 
 [Desktop Action config]
 Name=Config Editor…

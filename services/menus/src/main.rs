@@ -538,7 +538,9 @@ impl Menus {
         // Those that weren't made for us have such a window themselves, if they want one.
         let mut apps = self.tree.objects_of_type("application").into_iter();
         let licenses = apps.find(|a| text(a, "app-id") == LICENSES);
-        let is_ours = |a: &&Object| is(a, "native") && !text(a, "app-id").is_empty();
+        // What the launcher doesn't show isn't much of an app.
+        let is_ours =
+            |a: &&Object| is(a, "native") && !is(a, "hidden") && !text(a, "app-id").is_empty();
         let has_about = |a: &Object| {
             let children = a.children.iter().filter_map(|c| self.tree.get(c));
             let mut actions = children.filter(|c| c.kind.as_type() == Some("action"));
