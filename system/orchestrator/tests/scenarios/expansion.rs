@@ -448,6 +448,30 @@ async fn items_know_their_list() {
     );
 }
 
+/// Something can be destroyed and made again in the same batch, before what it is in is made. The daemon hears of
+/// that first anyway.
+#[tokio::test]
+async fn items_that_move_come_after_their_new_list() {
+    let mut router = Router::new();
+    let (controls, mut controls_rx) = mock_process(1, "controls");
+    let (app, _app_rx) = mock_process(2, "app");
+    router.add_process(controls);
+    router.add_process(app);
+    send_byo(&mut router, pid(1), "#claim list,item").await;
+    send_byo(&mut router, pid(2), "+item a").await;
+    recv_byo_raw(&mut controls_rx);
+    send_byo(&mut router, pid(1), ".expand 0 { +view e }").await;
+    send_byo(&mut router, pid(2), "-item a +list l { +item a }").await;
+    let expected = [
+        "?expand 1 app:l kind=list",
+        "-item app:a",
+        "?expand 2 app:a kind=item in=app:l",
+    ];
+    for request in expected {
+        assert_eq!(recv_byo_raw(&mut controls_rx).trim(), request);
+    }
+}
+
 /// What a daemon adds to its expansion later belongs to it like the rest.
 #[tokio::test]
 async fn additions_belong_to_the_expansion() {

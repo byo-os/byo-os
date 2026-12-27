@@ -1087,6 +1087,9 @@ impl Router {
             replaced: bool,
             /// Whether the daemon has to be asked.
             changed: bool,
+            /// Where in the batch it was made or changed first. Something that is destroyed and made again counts
+            /// from then on, so that a daemon hears of what it is in now before it.
+            at: usize,
         }
         let Some(from) = batch.from else {
             return Vec::new();
@@ -1110,12 +1113,14 @@ impl Router {
 
         // The props of others aren't needed, as nobody is asked about them.
         let is_claimed = |kind: &str| self.claims.contains_key(kind);
-        for cmd in &batch.commands {
+        for (at, cmd) in batch.commands.iter().enumerate() {
             match cmd {
                 Command::Upsert { kind, id, props } => {
                     let Some(qid) = author.own_id(id) else {
                         continue;
                     };
+                    let known = drafts.get(&qid).and_then(Option::as_ref);
+                    let at = known.map_or(at, |d| d.at);
                     let existing = self.state.get(&qid);
                     let replaced = existing.is_some_and(|o| {
                         o.kind.as_type() != Some(&**kind) || is_gone(&qid, &destroyed)
@@ -1130,6 +1135,7 @@ impl Router {
                             },
                             replaced,
                             changed: true,
+                            at,
                         }),
                     );
                 }
@@ -1155,6 +1161,7 @@ impl Router {
                             },
                             replaced: false,
                             changed: obj.expansion.is_none(),
+                            at,
                         };
                         drafts.insert(qid.clone(), Some(draft));
                     }
@@ -1175,10 +1182,13 @@ impl Router {
         }
 
         let containers = containers(author, &batch.commands);
+        let changed = |(id, draft): (_, Option<Draft>)| Some((id, draft.filter(|d| d.changed)?));
+        let mut drafts: Vec<(QualifiedId, Draft)> =
+            drafts.into_iter().filter_map(changed).collect();
+        drafts.sort_by_key(|(_, d)| d.at);
         drafts
             .into_iter()
             .filter_map(|(source, draft)| {
-                let draft = draft.filter(|d| d.changed)?;
                 let daemon = *self.claims.get(&draft.kind)?;
                 let inside = self.inside(&source, daemon, &containers);
                 Some(Planned {
