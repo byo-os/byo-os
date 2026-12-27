@@ -22,6 +22,7 @@ use crate::resize;
 use crate::scroll::{OverscrollState, ScrollPhysics, rubber_band};
 use crate::text::caret_in_window;
 use bevy::text::ComputedTextBlock;
+use std::time::{Duration, Instant};
 
 pub struct ScrollMessagePlugin;
 
@@ -67,8 +68,21 @@ pub enum ScrollMessage {
 }
 
 /// A `.reveal` message, with its target, and a character if it is about that.
-#[derive(Message)]
+#[derive(Message, Clone)]
 pub struct Reveal(pub String, pub Option<usize>);
+
+/// How long one waits for something to be shown
+const PATIENCE: Duration = Duration::from_secs(2);
+/// How long something stays in sight while sizes still change, such as those of a window that opens
+const SETTLES: Duration = Duration::from_millis(500);
+
+/// What isn't done yet
+struct Waiting {
+    message: Reveal,
+    since: Instant,
+    /// Where all around it were scrolled to, once it has been in sight. If someone scrolls, it is over.
+    left_at: Option<Vec<Vec2>>,
+}
 
 /// Scroll what an object is in as little as it takes to see it.
 #[allow(
@@ -77,6 +91,7 @@ pub struct Reveal(pub String, pub Option<usize>);
 )]
 fn reveal(
     mut messages: MessageReader<Reveal>,
+    mut waiting: Local<Vec<Waiting>>,
     id_map: Res<IdMap>,
     nodes: Query<(&ComputedNode, &UiGlobalTransform)>,
     scrollable: Query<(&Node, &ScrollPosition)>,
@@ -90,8 +105,24 @@ fn reveal(
     mut pending: ResMut<PendingScrollEvents>,
     mut redraw: MessageWriter<bevy::window::RequestRedraw>,
 ) {
-    for Reveal(target, index) in messages.read() {
-        let Some(entity) = id_map.get_entity(target) else {
+    let now = Instant::now();
+    let mut all = std::mem::take(&mut *waiting);
+    all.retain(|w| {
+        let most = if w.left_at.is_some() {
+            SETTLES
+        } else {
+            PATIENCE
+        };
+        now.duration_since(w.since) < most
+    });
+    all.extend(messages.read().map(|message| Waiting {
+        message: message.clone(),
+        since: now,
+        left_at: None,
+    }));
+    for mut this in all {
+        let Reveal(target, index) = this.message.clone();
+        let Some(entity) = id_map.get_entity(&target) else {
             continue;
         };
         let bounds = |entity| {
@@ -102,12 +133,29 @@ fn reveal(
         let Some((mut rect, _)) = bounds(entity) else {
             continue;
         };
+        // In a window that has just been made, nothing has a size yet.
+        let views = parents.iter_ancestors(entity);
+        let mut views = views.filter(|a| scrollable.contains(*a)).filter_map(bounds);
+        if rect.is_empty() || views.any(|(view, _)| view.is_empty()) {
+            waiting.push(this);
+            continue;
+        }
         if let Some(index) = index
             && let Ok((props, block, node, transform)) = texts.get(entity)
         {
             let content = props.content.as_deref().unwrap_or_default();
-            rect = caret_in_window(content, block, node, transform, *index);
+            rect = caret_in_window(content, block, node, transform, index);
         }
+        let positions = || -> Vec<Vec2> {
+            let all = parents.iter_ancestors(entity);
+            all.filter_map(|a| scrollable.get(a).ok())
+                .map(|(_, position)| position.0)
+                .collect()
+        };
+        if this.left_at.as_ref().is_some_and(|old| *old != positions()) {
+            continue;
+        }
+        let mut has_moved = false;
         for ancestor in parents.iter_ancestors(entity) {
             let Ok((node, position)) = scrollable.get(ancestor) else {
                 continue;
@@ -144,7 +192,14 @@ fn reveal(
                 });
                 rect = Rect::from_center_size(rect.center() - delta, rect.size());
                 redraw.write(bevy::window::RequestRedraw);
+                has_moved = true;
             }
+        }
+        // A caret moves with every key, and only has to be in sight now.
+        if index.is_none() {
+            // Where it gets to is only known in the next frame.
+            this.left_at = (!has_moved).then(positions);
+            waiting.push(this);
         }
     }
 }

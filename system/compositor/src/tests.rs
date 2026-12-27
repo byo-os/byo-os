@@ -2425,6 +2425,36 @@ fn reveal_scrolls_as_little_as_possible() {
 }
 
 #[test]
+fn reveal_waits_for_a_size() {
+    let mut app = app();
+    send(
+        &mut app,
+        "+view w width=100 height=50 class=hidden { +view v width=100 height=50 class=\"flex overflow-x-scroll\" {
+            +view a width=150 height=50 flex-shrink=0
+            +view b width=30 height=50 flex-shrink=0
+        } }",
+    );
+    send(&mut app, ".reveal b");
+    let v = find(&app, "v").unwrap();
+    let at = |app: &App| app.world().get::<ScrollPosition>(v).unwrap().x;
+    assert_eq!(at(&app), 0.0);
+    send(&mut app, "@view w ~class");
+    app.update();
+    assert_eq!(at(&app), 80.0);
+    // Sizes still change, as in a window that opens.
+    app.update();
+    send(&mut app, "@view v width=60");
+    app.update();
+    assert_eq!(at(&app), 120.0);
+    // Someone has scrolled.
+    app.update();
+    send(&mut app, ".scroll-to v x=20");
+    send(&mut app, "@view v width=50");
+    app.update();
+    assert_eq!(at(&app), 20.0);
+}
+
+#[test]
 fn clipping_along_one_axis() {
     let mut app = app();
     send(

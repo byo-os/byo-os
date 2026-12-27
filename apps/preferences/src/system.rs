@@ -273,7 +273,9 @@ impl Hardware {
     }
 
     pub fn draw_storage(&self, page: &mut Page) {
-        for disk in self.all("storage") {
+        let mut disks: Vec<_> = self.all("storage").into_iter().collect();
+        disks.sort_by_key(|disk| !is(disk, "system"));
+        for disk in disks {
             let id = local(disk);
             let of = |name: &str| text(disk, name).parse::<f64>().unwrap_or(0.0);
             let (all, free) = (of("size").max(1.0), of("free"));

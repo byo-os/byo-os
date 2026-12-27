@@ -142,7 +142,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-1";
+                let class = "w-full flex-col shrink-0 px-sidebar gap-2 pb-2";
                 page.view("side-top", class, |_| ());
                 page.put_with("view", "tree-box", &with_menu, |page| {
                     let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];

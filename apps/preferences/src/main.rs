@@ -136,6 +136,8 @@ struct App {
     is_in_page: bool,
     /// The one that is shown, or nothing before that
     entered: &'static str,
+    /// Where that is in the list at the side
+    chosen: Option<usize>,
     /// A row is marked now.
     is_marked: bool,
     /// What someone looks for, and what there is
@@ -201,6 +203,7 @@ impl App {
             page: PAGES[0].name,
             is_in_page: false,
             entered: "",
+            chosen: None,
             is_marked: false,
             query: String::new(),
             found: Vec::new(),
@@ -282,6 +285,12 @@ impl App {
         }
     }
 
+    fn reveal(&self, page: &mut Page) {
+        if let Some(index) = self.chosen {
+            page.message("reveal", side::LIST, &[val("index", index.to_string())]);
+        }
+    }
+
     fn draw(&mut self) {
         if !self.is_open {
             return;
@@ -336,7 +345,7 @@ impl App {
         let nav = [val("title", shown.title), val("showing", showing)];
         page.patch("navigation-view", "nav", &nav);
         let chosen = chosen.map_or(String::new(), |i| i.to_string());
-        page.patch("source-list", side::LIST, &[val("selected", chosen)]);
+        page.patch("source-list", side::LIST, &[val("selected", &*chosen)]);
         self.side
             .update_in("source-list", side::LIST, side, &mut page);
         self.parts.update("content", vec![content], &mut page);
@@ -345,6 +354,8 @@ impl App {
             .update_in("menu-item", "title-go", menu, &mut page);
         if is_new {
             page.message("scroll-to", "content-scroll", &[val("y", "0")]);
+            self.chosen = chosen.parse().ok();
+            self.reveal(&mut page);
         }
         self.hardware.update_sheet(&mut page);
         if let Some((field, seat)) = self.hardware.focus.take() {
@@ -666,6 +677,8 @@ impl App {
                     let size = [val("width", width), val("height", height)];
                     let mut page = Page::new(());
                     page.patch("app-window", id, &size);
+                    // There may be less space for the list than there was.
+                    self.reveal(&mut page);
                     page.send(&self.out);
                 }
             }
