@@ -163,3 +163,10 @@ everything has right now:
 ```
 
 [`byo-toolkits`](../../services/toolkits/TOOLKITS.md) makes themes for GTK and Qt from it.
+
+## When the look changes
+
+When there is another theme, or everything gets dark or light, programs draw themselves again one after the other. So that nobody sees that, the compositor
+keeps the last picture on top (`render/cover.rs`) until nothing new has come for 0.1 seconds, or 0.6 at most. Then the picture fades, or for another theme, opens
+in a circle around the pointer. It only ever fades with `reduced-motion`, and nothing of it is there while the screen is locked. This is so for `theme`, `theme-accent`,
+`color-scheme`, `accent`, `contrast`, `text-scale` and `icon-theme` of the `appearance`, and for `skin` and `palette` objects.

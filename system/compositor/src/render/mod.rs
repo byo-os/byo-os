@@ -1,6 +1,7 @@
 //! What is drawn where: windows and layers in 3D, and groups within the UI.
 
 pub mod backdrop;
+pub mod cover;
 pub mod detail;
 pub mod edges;
 pub mod group;

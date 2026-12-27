@@ -17,6 +17,9 @@ use crate::events::engine::{Ack, EngineHandle, EngineInput};
 use crate::events::seat;
 use crate::id_map::IdMap;
 use crate::kitty_gfx::store::KittyGfxImageStore;
+use crate::locked::Locked;
+use crate::render::cover::Cover;
+use crate::render::skip::NeedsFrame;
 use crate::wake::Waker;
 
 /// A batch of parsed BYO commands received from stdin.
@@ -435,13 +438,26 @@ pub fn process_stdin_events(
     mut redraw: MessageWriter<RequestRedraw>,
     mut exit: MessageWriter<AppExit>,
     mut received: ResMut<Received>,
+    mut cover: ResMut<Cover>,
+    needs_frame: Res<NeedsFrame>,
+    locked: Option<Res<Locked>>,
 ) {
     let rx = queue.rx.lock().unwrap();
     let mut got_events = false;
+    // What changes how everything looks has waited for one update, see `cover.rs`.
+    if let Some(commands) = cover.release() {
+        got_events = true;
+        received.0 += usize::from(Overtaking::matters(&commands));
+        byo_messages.write(ByoBatch(commands));
+    }
     while let Ok(event) = rx.try_recv() {
         got_events = true;
         match event {
             StdinEvent::Byo(commands) => {
+                let Some(commands) = cover.hold(commands, locked.is_some()) else {
+                    needs_frame.set();
+                    break;
+                };
                 debug!("received batch of {} commands", commands.len());
                 received.0 += usize::from(Overtaking::matters(&commands));
                 byo_messages.write(ByoBatch(commands));

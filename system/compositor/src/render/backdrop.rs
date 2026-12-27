@@ -33,6 +33,7 @@ use bevy::render::{Extract, ExtractSchedule, Render, RenderApp, RenderStartup, R
 use bevy::ui::ComputedUiTargetCamera;
 use bevy::ui_render::{TransparentUi, UiCameraView, UiMaterialPlugin, UiViewTarget};
 
+use super::cover;
 use super::detail::Drawing;
 use super::edges::EdgesMaterial;
 use super::group::{Backdrop, GroupMaterial, ShadowBlur, blur_step};
@@ -97,6 +98,7 @@ impl Plugin for GroupPlugin {
                 Core3d,
                 (
                     ui_pass.after(Core3dSystems::PostProcess).before(upscaling),
+                    cover::draw.after(ui_pass).before(upscaling),
                     reduce.after(upscaling),
                     mirror::draw.after(reduce),
                 ),

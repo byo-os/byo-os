@@ -75,6 +75,7 @@ impl Plugin for ByoPlugin {
             .add_plugins(crate::frame::FramePlugin)
             .add_plugins(crate::idle::IdlePlugin)
             .add_plugins(crate::render::skip::SkipPlugin)
+            .add_plugins(crate::render::cover::CoverPlugin)
             .add_plugins(crate::screenshot::ScreenshotPlugin)
             .add_plugins(crate::buffer::render::BufferPlugin)
             .add_plugins(scroll_message::ScrollMessagePlugin)
