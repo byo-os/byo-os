@@ -682,7 +682,7 @@ impl Window {
     }
 
     /// The inner line of a rectangle, which is on top of what is in the window.
-    fn line_props(&self) -> [Prop; 2] {
+    fn line_props(&self) -> [Prop; 3] {
         let is_shown =
             self.mode == Mode::Floating && (!self.is_undecorated() || self.shape == Shape::Rect);
         if self.has_frame() {
@@ -697,14 +697,44 @@ impl Window {
                 "absolute left-[-{width}px] top-[-{top}px] right-[-{width}px] bottom-[-{width}px] \
                  pointer-events-none {look} border-[{width}px] border-t-[{top}px]"
             );
-            return [Prop::val("class", class), Prop::val("outline", "none")];
+            // Buttons can reach into it from the title bar.
+            return [
+                Prop::val("class", class),
+                Prop::val("outline", "none"),
+                Prop::val("order", "-1"),
+            ];
         }
         let class = format!(
             "absolute left-0 top-0 w-full h-full pointer-events-none {}",
             self.corners()
         );
         let outline = if is_shown { INNER } else { "none" };
-        [Prop::val("class", class), Prop::val("outline", outline)]
+        [
+            Prop::val("class", class),
+            Prop::val("outline", outline),
+            Prop::val("order", "0"),
+        ]
+    }
+
+    /// The line around the content, which some themes have in the frame and at the end of the title bar
+    fn inner_props(&self) -> [Prop; 2] {
+        let bar = self.bar();
+        let is_shown = self.has_frame() && bar > 0.0 && self.mode == Mode::Floating;
+        let class = match is_shown {
+            true => {
+                "absolute left-[-2px] right-[-2px] bottom-[-2px] pointer-events-none \
+                 skin-window-content-line"
+            }
+            false => "hidden",
+        };
+        [Prop::val("class", class), length("top", bar - 2.0)]
+    }
+
+    /// The lines on top of all that is in the window
+    fn write_lines<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {
+        let part = |name: &str| format!("{}-{name}", self.prefix);
+        em.patch("view", &part("line"), &self.line_props())?;
+        em.patch("view", &part("inner"), &self.inner_props())
     }
 
     /// Radius of the corners at the bottom, which the app has to round itself.
@@ -823,7 +853,7 @@ impl Window {
             let shade = format!("{}-shade", self.prefix);
             em.patch("view", &shade, &self.shade_props())?;
             self.write_mask(em)?;
-            return em.patch("view", &format!("{}-line", self.prefix), &self.line_props());
+            return self.write_lines(em);
         }
         let class = self.frame_class();
         let (x, y) = (format!("{}", self.at.x), format!("{}", self.at.y));
@@ -835,7 +865,7 @@ impl Window {
         em.patch("view", &root, &self.moves())?;
         self.write_mask(em)?;
         em.patch("view", &root, &self.edges())?;
-        em.patch("view", &format!("{}-line", self.prefix), &self.line_props())?;
+        self.write_lines(em)?;
         if self.bar() > 0.0 {
             self.draw_bar(em)?;
         }
@@ -938,6 +968,7 @@ impl Window {
                 false => draw_content(em)?,
             }
             em.upsert("view", &part("line"), &self.line_props())?;
+            em.upsert("view", &part("inner"), &self.inner_props())?;
             if self.controls_in() == Some("root") {
                 self.draw_buttons(em)?;
             }

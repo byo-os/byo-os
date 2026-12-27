@@ -196,7 +196,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` |
 | Dock and launcher | `dock` `dock-item` `launcher` |
-| Windows | `window` `window-active` `window-content` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
+| Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |
 | Their buttons, as dots | `window-tray` `window-dot` `window-dot-active` `window-handle` `window-handle-resting` |
 | Going from one to another | `switcher` `switcher-item` `switcher-item-active` `switcher-text` `switcher-text-active` `overview` `overview-name` `overview-name-current` `overview-title` `overview-title-text` `overview-close` `overview-mini` `overview-ring` `overview-space` `overview-space-current` `overview-space-over` `overview-new-space` |

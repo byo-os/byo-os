@@ -134,7 +134,7 @@ impl Signs {
             // One shouldn't close a window by accident.
             Self::Squares if before == "close" || button == "close" => 2.0,
             Self::Squares => 0.0,
-            Self::Boxes => 6.0,
+            Self::Boxes => 3.0,
         }
     }
 

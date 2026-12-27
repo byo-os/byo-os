@@ -458,10 +458,10 @@ impl Form {
                         &[class(look)],
                         |em| {
                             for (name, size) in
-                                [("left", "shrink-0"), ("", "flex-1"), ("right", "shrink-0")]
+                                [("left", "shrink-0"), ("middle", "flex-1"), ("right", "shrink-0")]
                             {
                                 let skin = match name {
-                                    "" => "tab".to_owned(),
+                                    "middle" => "tab".to_owned(),
                                     _ => format!("tab-{name}"),
                                 };
                                 let look = [class(format!("{size} h-full {}", skins(&skin)))];

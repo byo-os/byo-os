@@ -246,6 +246,11 @@ impl Look {
         }
     }
 
+    /// Title bars have the icon of the app, or of a file, before the title.
+    pub fn has_icons(&self) -> bool {
+        self.title_left || self.signs == Signs::Boxes
+    }
+
     /// Height of the title bars
     pub fn bar(&self) -> f64 {
         self.sizes.bar.into()
@@ -425,9 +430,21 @@ impl Window {
         ((height - button) / 2.0).floor().max(0.0)
     }
 
+    /// With boxes, the title bar goes on in the frame above it and at its sides, up to the line at the
+    /// outside, and ends above the line around the content. This is how much further left its buttons
+    /// are for that, and how much further up all of it.
+    pub fn moved(&self) -> (f64, f64) {
+        if self.look.signs != Signs::Boxes || self.bar() <= 0.0 || self.mode != Mode::Floating {
+            return (0.0, 0.0);
+        }
+        let (width, top) = self.look.frame();
+        (width, ((top + 1.0) / 2.0).floor())
+    }
+
     /// How far they are from the edge at the side
     fn side_inset(&self) -> f64 {
         match self.bar() > 0.0 {
+            true if self.look.signs == Signs::Boxes => 4.0,
             // Small buttons in a high title bar would leave no space for the title otherwise.
             true => self.inset().min(MOST_ASIDE),
             false => self.inset(),
@@ -460,7 +477,8 @@ impl Window {
         let groups = self.groups();
         let width = |is_right: bool| {
             let group = groups.iter().find(|g| g.is_right == is_right);
-            group.map_or(0.0, |g| self.width_of(g) + 2.0 * self.side_inset())
+            let aside = 2.0 * self.side_inset() - self.moved().0;
+            group.map_or(0.0, |g| self.width_of(g) + aside)
         };
         (width(false), width(true))
     }
@@ -511,6 +529,8 @@ impl Window {
 
     fn draw_group<W: Write>(&self, em: &mut Emitter<W>, group: &Group) -> io::Result<()> {
         let width = self.width_of(group);
+        let (left, up) = self.moved();
+        // How much space there is around them
         let (inset, aside) = (self.inset(), self.side_inset());
         let (_, height) = self.look.button();
         let side = if group.is_right { "right" } else { "left" };
@@ -520,7 +540,7 @@ impl Window {
                 (x + (w - width) / 2.0).round(),
                 (y + (h - height) / 2.0).round(),
             ),
-            None => (aside, inset),
+            None => (aside - left, inset - up),
         };
         let hidden = match place.is_some() || self.bar().max(self.strip()) > 0.0 {
             true => "",

@@ -1321,7 +1321,7 @@ impl Daemon {
 
     /// Find the icon of the app of a window, if there is one in the title bar.
     fn read_icon(&mut self, id: &str) {
-        let icon = self.look.title_left.then(|| self.icon_of(id)).flatten();
+        let icon = self.look.has_icons().then(|| self.icon_of(id)).flatten();
         if let Some(window) = self.windows.get_mut(id) {
             window.app_icon = icon;
         }
@@ -1329,7 +1329,7 @@ impl Daemon {
 
     /// The icons of apps may be others now.
     fn read_icons(&mut self) -> io::Result<()> {
-        if !self.look.title_left {
+        if !self.look.has_icons() {
             return Ok(());
         }
         for id in self.stack.clone() {

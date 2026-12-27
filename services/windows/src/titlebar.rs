@@ -39,7 +39,11 @@ impl Window {
             };
         }
         let (left, right) = self.corners_with_buttons();
-        let (left, right) = (left.max(AROUND), right.max(AROUND));
+        let around = match self.look.signs {
+            Signs::Boxes => AROUND / 2.0,
+            _ => AROUND,
+        };
+        let (left, right) = (left.max(around), right.max(around));
         if is_narrow || look.title_left {
             return Paddings {
                 class: format!("pl-[{left}px] pr-[{right}px]"),
@@ -67,7 +71,11 @@ impl Window {
             false => "justify-center",
         };
         let paddings = self.paddings().class;
-        format!("relative flex-row items-center {place} w-full {paddings} {corners} {look}")
+        let below = match 2.0 * self.moved().1 {
+            0.0 => String::new(),
+            below => format!(" pb-[{below}px]"),
+        };
+        format!("relative flex-row items-center {place} w-full {paddings}{below} {corners} {look}")
     }
 
     fn title_class(&self) -> &'static str {
@@ -94,15 +102,15 @@ impl Window {
         };
         let mut stripes = Vec::new();
         if !self.look.title_left {
-            stripes.push(("lineleft", class(format!("ml-[-{left}px] mr-2"))));
+            stripes.push(("lineleft", class(format!("ml-[-{left}px] mr-1"))));
         }
-        stripes.push(("lineright", class(format!("ml-2 mr-[-{right}px]"))));
+        stripes.push(("lineright", class(format!("ml-1 mr-[-{right}px]"))));
         stripes
     }
 
     /// The icon of the app. The one of a file is there instead of it, if there is a file.
     fn app_icon(&self) -> Option<Vec<Prop>> {
-        if !self.look.title_left || !self.path.is_empty() {
+        if !self.look.has_icons() || !self.path.is_empty() {
             return None;
         }
         let shown = if self.app_icon.is_some() {
@@ -119,7 +127,7 @@ impl Window {
 
     /// How high the lines next to the title are. That is even, so that they end with the same color.
     fn stripes_height(&self) -> f64 {
-        2.0 * (self.look.bar() * 0.27 + 0.62).floor()
+        2.0 * (self.look.bar() * 0.32).floor()
     }
 
     pub fn expand_bar<W: Write>(&self, em: &mut Emitter<W>) -> io::Result<()> {

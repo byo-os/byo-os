@@ -436,6 +436,7 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window", ""),
     ("window-active", ""),
     ("window-content", "bg-surface"),
+    ("window-content-line", ""),
     ("sheet", ""),
     ("titlebar", "bg-titlebar-inactive border-line"),
     ("titlebar-active", "bg-titlebar border-line"),

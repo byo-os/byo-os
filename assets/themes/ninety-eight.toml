@@ -238,7 +238,7 @@ document-tab-dragged = "bg-control edge-raised"
 # Groups of settings are group boxes, and switches are buttons that stay down.
 button-sign = "bg-fg"
 button-sign-disabled = "bg-edge-dark"
-form-group = "edge-etched px-[10px] pt-[8px] pb-[8px]"
+form-group = "edge-etched px-[10px] pt-[13px] pb-[8px]"
 form-group-title = "text-fg"
 form-group-note = "text-fg-muted"
 form-row = "py-[2px] gap-[8px] min-h-[25px]"

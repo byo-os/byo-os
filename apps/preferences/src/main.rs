@@ -198,13 +198,11 @@ impl App {
                     page.slot("sidebar", |page| {
                         page.view("side-all", "w-full h-full flex flex-col", |page| {
                             side::draw_field(page);
-                            let class = "w-full flex-1 min-h-0 flex flex-col gap-0.5 px-2 pb-2 \
-                                         overflow-y-scroll";
-                            page.view("side", class, |_| ());
+                            let inside = "flex flex-col gap-0.5 px-2 pb-2";
+                            page.scroll("side", "w-full flex-1 min-h-0", inside, |_| ());
                         });
                     });
-                    let class = "w-full h-full flex flex-col p-5 overflow-y-scroll";
-                    page.view("content", class, |_| ());
+                    page.scroll("content", "w-full h-full", "flex flex-col p-5", |_| ());
                 });
             });
         });
@@ -280,7 +278,7 @@ impl App {
         self.menu
             .update_in("menu-item", "title-go", menu, &mut page);
         if is_new {
-            page.message("scroll-to", "content", &[val("y", "0")]);
+            page.message("scroll-to", "content-scroll", &[val("y", "0")]);
         }
         if let Some((field, seat)) = self.hardware.focus.take() {
             page.focus(&field, &seat);

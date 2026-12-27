@@ -38,25 +38,19 @@ examples/ime          input methods and an on-screen keyboard
 ## Running
 
 ```sh
-cargo run -p byo-orchestrator    # compositor and daemons, as in system/orchestrator/config
+./update.sh    # get the newest code, fonts and icons, and build everything
+./run.sh       # start the desktop
 ```
+
+`./update.sh --here` builds what is there without getting newer code, and `--release` makes faster programs. Always build
+everything: programs of different versions don't fit together, and windows look broken then.
 
 On Linux, it says which `WAYLAND_DISPLAY` and `DISPLAY` existing apps have to be started with.
 See [`services/wayland/WAYLAND.md`](services/wayland/WAYLAND.md).
 
 ### On a Mac
 
-It runs in a window. Install Xcode's command line tools (`xcode-select --install`) and rustup, and then:
-
-```sh
-assets/fonts/fetch.sh                                   # optional, fonts for other scripts
-assets/nudge/fetch.sh && assets/nudge/fetch.sh --user   # optional, emoji and icons
-cargo build --workspace
-mkdir -p target/share/applications                      # so that the launcher finds our apps
-cp apps/*/*.desktop apps/launcher/entries/*.desktop target/share/applications/
-target/debug/byo-licenses-collect                       # who made what, for the app Licenses
-PATH="$PWD/target/debug:$PATH" XDG_DATA_DIRS="$PWD/target/share" cargo run -p byo-orchestrator
-```
+It runs in a window. Install Xcode's command line tools (`xcode-select --install`) and rustup, and use the two scripts above.
 
 Videos and music need mpv: `brew install mpv`. The browser needs the engine of Ladybird, which `services/webview/engine/fetch.sh`
 downloads (84 MB, about 250 MB on the disk, for macOS 14.4 or newer on Apple silicon).
