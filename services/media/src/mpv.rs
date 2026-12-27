@@ -20,7 +20,8 @@ use crate::view::Track;
 /// The project itself has no builds for Linux, and on macOS only those of others.
 static MPV: Component = Component {
     name: "mpv",
-    why: "This free program plays videos and music.",
+    to: "play videos and music",
+    why: "",
     from: "mpv.io",
     license: "GPL 2 or LGPL 2.1, depending on how it was built",
     size: "",

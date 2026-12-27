@@ -100,7 +100,8 @@ pub enum Said {
 /// Where it is from. It has no programs to download for Linux, and only an app for macOS, so package managers have to do it.
 pub static COMPONENT: Component = Component {
     name: "Transmission",
-    why: "Torrents uses this free program to download and share files. It runs separately, and only for this app.",
+    to: "download torrents",
+    why: "It runs separately, and only for this app.",
     from: "transmissionbt.com",
     license: "GPL 2 or 3",
     size: "",

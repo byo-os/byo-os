@@ -115,7 +115,9 @@ impl Here<'_> {
 #[derive(Debug, PartialEq)]
 pub struct Component {
     pub name: &'static str,
-    /// What it is needed for, in a sentence or two
+    /// What people can do then, after “Install … to”, such as `play videos`
+    pub to: &'static str,
+    /// What else there is to know about it, for those who want to know more. It can be empty.
     pub why: &'static str,
     /// The website of the project
     pub from: &'static str,
@@ -298,7 +300,8 @@ impl Component {
         let name = self.name;
         match self.way() {
             Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => format!(
-                "This requires {name}, which isn’t installed. To install it, run {} in a terminal. {}",
+                "Install {name} to {}, by running {} in a terminal. {}",
+                self.to,
                 package.command(),
                 more(package)
             )
@@ -306,8 +309,8 @@ impl Component {
             .to_owned(),
             Way::Download(_) | Way::Unknown => {
                 format!(
-                    "This requires {name}, which isn’t installed. You can get it from {}.",
-                    self.from
+                    "Install {name} to {}. It’s available from {}.",
+                    self.to, self.from
                 )
             }
         }
@@ -493,6 +496,7 @@ pub struct Shown {
     way: Way,
     state: State,
     can_copy: bool,
+    is_detailed: bool,
 }
 
 type Tell = Arc<dyn Fn(News) + Send + Sync>;
@@ -505,6 +509,8 @@ pub struct Installer {
     pub way: Way,
     /// The program puts the command onto the clipboard if `do-copy-command` is pressed.
     pub can_copy: bool,
+    /// Someone wants to know more, such as the command.
+    is_detailed: bool,
     state: State,
     tell: Option<Tell>,
     run: u64,
@@ -518,6 +524,7 @@ impl Installer {
             app,
             way: component.way(),
             can_copy: false,
+            is_detailed: false,
             state: State::Rests,
             tell: None,
             run: 0,
@@ -552,6 +559,7 @@ impl Installer {
             way: self.way.clone(),
             state: self.state.clone(),
             can_copy: self.can_copy,
+            is_detailed: self.is_detailed,
         }
     }
 
@@ -560,6 +568,7 @@ impl Installer {
         match name {
             "get-component" => self.start(out),
             "stop-component" => self.stop(out),
+            "component-info" => self.is_detailed = !self.is_detailed,
             _ => return false,
         }
         true
@@ -731,14 +740,14 @@ impl Shown {
         }
     }
 
-    /// Below what it is for: whose it is, or what one has to know before typing a command
+    /// What one has to know about how it gets here, or before typing a command
     fn note(&self) -> String {
         let Component { name, from, .. } = self.component;
         match &self.way {
             Way::Download(_) => String::new(),
-            Way::Brew(..) => "Homebrew will run this command:".to_owned(),
+            Way::Brew(..) => "Homebrew runs this command:".to_owned(),
             Way::Install(By::Nix(_), Package { name, .. }) => format!(
-                "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal:"
+                "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal, then try again:"
             ),
             Way::Install(_, package) => {
                 let note = match package.note {
@@ -746,8 +755,8 @@ impl Shown {
                     note => format!("{note} "),
                 };
                 format!(
-                    "Installs the package “{}” and its dependencies from your system’s package sources. Your system \
-                     will ask for a password. {note}You can also run this command in a terminal:",
+                    "Installs the package “{}” and its dependencies from your system’s package sources. {note}You can \
+                     also run this command in a terminal, then try again:",
                     package.name
                 )
             }
@@ -771,7 +780,7 @@ impl Shown {
     /// [`Installer::act`], there are the buttons `do-again`, and `do-copy-command` with `can_copy`.
     pub fn draw(&self, end: &str, page: &mut Page) {
         let id = |name: &str| format!("{name}{end}");
-        let Component { name, why, .. } = self.component;
+        let Component { name, to, why, .. } = self.component;
         if let State::Runs {
             step,
             done,
@@ -807,53 +816,80 @@ impl Shown {
             flag_if(&mut props, "disabled", *stop != Stop::Can);
             return page.put("button", &id("do-stop-component"), &props);
         }
-        let small = "text-sm text-fg-muted text-center max-w-md";
-        let title = format!("{name} isn’t installed");
-        let class = "text-lg font-semibold text-fg text-center";
+        let title = format!("Install {name} to {to}");
+        let class = "text-lg font-semibold text-fg text-center max-w-md";
         page.text(&id("component-title"), &title, class);
-        page.text(&id("component-why"), why, small);
-        let class = "text-xs text-fg-muted text-center max-w-md";
-        page.text(&id("component-facts"), &self.facts(), class);
-        let note = self.note();
-        if !note.is_empty() {
-            page.text(&id("component-note"), &note, small);
-        }
-        if let Some(command) = self.command() {
-            let props = [
-                val("value", command),
-                flag("read-only"),
-                val("spelling", "off"),
-                val("class", "w-full max-w-md"),
-                val("text-class", "font-mono"),
-            ];
-            page.put("text-field", &id("component-command"), &props);
-        }
         if let State::Failed(why) = &self.state {
             let class = "text-sm text-danger text-center max-w-md break-words";
             let why = self.failure(why);
             page.text(&id("component-error"), &why, class);
         }
+        let can_get = !matches!(self.way, Way::Type(_) | Way::Unknown);
+        let button = |name: &str, label: &str, variant: &str, page: &mut Page| {
+            let props = [val("label", label), val("variant", variant)];
+            page.put("button", &id(name), &props);
+        };
         page.view(&id("component-buttons"), "flex-row gap-2", |page| {
-            let mut button = |name: &str, label: &str, variant: &str| {
-                let props = [val("label", label), val("variant", variant)];
-                page.put("button", &id(name), &props);
+            let more = if self.is_detailed {
+                "Less Info"
+            } else {
+                "More Info"
             };
-            let is_ours = match &self.way {
-                Way::Download(_) => Some("Download"),
-                Way::Brew(..) | Way::Install(..) => Some("Install"),
-                Way::Type(_) | Way::Unknown => None,
-            };
-            if self.can_copy && self.command().is_some() {
-                button("do-copy-command", "Copy", "default");
+            match can_get {
+                true => {
+                    button("do-component-info", more, "default", page);
+                    button("do-get-component", "Install", "primary", page);
+                }
+                // There is nothing to press for it, so what one has to do is the first thing.
+                false => {
+                    let more = if self.is_detailed {
+                        "Hide Instructions"
+                    } else {
+                        "Show Instructions"
+                    };
+                    button("do-again", "Try Again", "default", page);
+                    button("do-component-info", more, "primary", page);
+                }
             }
-            if matches!(self.way, Way::Install(..)) {
-                // For those who have typed the command
-                button("do-again", "Try Again", "default");
+        });
+        if !self.is_detailed {
+            return;
+        }
+        let class = "w-full max-w-md flex-col items-center gap-3 pt-2";
+        page.view(&id("component-details"), class, |page| {
+            let small = "text-sm text-fg-muted text-center";
+            if !why.is_empty() {
+                page.text(&id("component-why"), why, small);
             }
-            match is_ours {
-                Some(label) => button("do-get-component", label, "primary"),
-                None => button("do-again", "Try Again", "primary"),
+            let note = self.note();
+            if !note.is_empty() {
+                page.text(&id("component-note"), &note, small);
             }
+            if let Some(command) = self.command() {
+                page.view(
+                    &id("component-line"),
+                    "w-full flex-row items-center gap-2",
+                    |page| {
+                        let props = [
+                            val("value", command),
+                            flag("read-only"),
+                            val("spelling", "off"),
+                            val("class", "flex-1 min-w-0"),
+                            val("text-class", "font-mono"),
+                        ];
+                        page.put("text-field", &id("component-command"), &props);
+                        if self.can_copy {
+                            button("do-copy-command", "Copy", "default", page);
+                        }
+                    },
+                );
+                if can_get {
+                    // For those who have typed it
+                    button("do-again", "Try Again", "default", page);
+                }
+            }
+            let class = "text-xs text-fg-muted text-center";
+            page.text(&id("component-facts"), &self.facts(), class);
         });
     }
 
@@ -917,6 +953,7 @@ mod tests {
 
     static TEST: Component = Component {
         name: "Thing",
+        to: "do things",
         why: "It does things.",
         from: "thing.example",
         license: "MIT",
@@ -1076,9 +1113,15 @@ mod tests {
         assert_eq!(next(), What::Ended(Err("oh no".into())));
     }
 
+    /// All of it, also what one only sees after More Info
     fn drawn(installer: &Installer) -> String {
         let mut page = Page::new(());
-        installer.shown().draw("-1", &mut page);
+        let is_detailed = true;
+        Shown {
+            is_detailed,
+            ..installer.shown()
+        }
+        .draw("-1", &mut page);
         String::from_utf8(page.commands).unwrap()
     }
 
@@ -1128,6 +1171,16 @@ mod tests {
         assert!(shown.contains("sudo apt install thing-daemon"), "{shown}");
         assert!(shown.contains("do-again-1") && !shown.contains("do-get-component"));
         assert!(!shown.contains("do-copy-command"));
+        // At first, there is only what it is for.
+        let at_first = |it: &Installer| {
+            let mut page = Page::new(());
+            it.shown().draw("", &mut page);
+            String::from_utf8(page.commands).unwrap()
+        };
+        let shown = at_first(&it);
+        assert!(shown.contains("Install Thing to do things") && !shown.contains("sudo"));
+        it.act("component-info", &out);
+        assert!(at_first(&it).contains("sudo"));
         it.can_copy = true;
         assert!(drawn(&it).contains("do-copy-command-1"));
     }
@@ -1140,7 +1193,6 @@ mod tests {
         let shown = drawn(&it);
         for part in [
             "“thing-daemon”",
-            "will ask for a password",
             "sudo apt install thing-daemon",
             "+button do-get-component-1",
             "+button do-again-1",

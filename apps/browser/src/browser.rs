@@ -1299,7 +1299,7 @@ impl Browser {
             }
             "install" => {}
             "again" => self.again(),
-            "get-component" | "stop-component" => {
+            "get-component" | "stop-component" | "component-info" => {
                 self.installer.act(name, &self.out);
                 self.draw_all();
             }

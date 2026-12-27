@@ -564,7 +564,7 @@ fn the_engine_may_crash_or_not_be_there() {
     browser.start();
     let n = browser.open_window(false);
     browser.open(n, None, "");
-    assert!(take().contains("Ladybird isn’t installed"));
+    assert!(take().contains("Install Ladybird to browse the web"));
     let script = hub::COMPONENT.download.as_ref().unwrap();
     browser.installer.way = component::Way::Download(script);
     for command in parse(&format!("!press 0 do-get-component-{n}")).unwrap() {

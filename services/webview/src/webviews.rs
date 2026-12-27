@@ -2481,7 +2481,7 @@ impl WebViews {
                 self.release_navigations(n);
                 true
             }
-            ("do-get-component" | "do-stop-component", "press") => {
+            ("do-get-component" | "do-stop-component" | "do-component-info", "press") => {
                 self.installer.act(&name["do-".len()..], &self.out);
                 self.installer_changed();
                 true

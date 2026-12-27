@@ -21,8 +21,8 @@ use crate::tool;
 /// What we offer to install if there is nothing
 pub static COMPONENT: Component = Component {
     name: "Podman",
-    why: "Containers uses this free program to run containers. Docker, OrbStack, Colima, Rancher Desktop and Apple’s \
-          container work, too.",
+    to: "run containers",
+    why: "Docker, OrbStack, Colima, Rancher Desktop and Apple’s container also work.",
     from: "podman.io",
     license: "Apache 2.0",
     size: "",

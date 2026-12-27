@@ -280,8 +280,11 @@ fn without_transmission() {
     let mut t = Test::new();
     t.app.installer.way = Way::Type(&engine::COMPONENT.packages[0]);
     let out = t.said(Said::Missing);
-    has(&out, "Transmission isn’t installed");
-    has(&out, "+button do-copy-command");
+    has(&out, "Install Transmission to download torrents");
+    has(
+        &t.send("!press 0 do-component-info"),
+        "+button do-copy-command",
+    );
     has(&t.send("!press 0 do-copy-command"), "+clipboard copy1");
     has(&t.send("!press 0 do-again"), "Starting Transmission…");
     assert_eq!(t.wishes(), [Wish::Again]);

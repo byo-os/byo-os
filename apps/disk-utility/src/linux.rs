@@ -22,7 +22,8 @@ use crate::work::{Secret, Sink, System, Trouble};
 
 pub static COMPONENT: Component = Component {
     name: "UDisks",
-    why: "Disk Utility uses this free service to manage disks and partitions.",
+    to: "manage disks",
+    why: "",
     from: "storaged.org",
     license: "GPL 2 or later",
     size: "",

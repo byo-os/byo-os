@@ -39,9 +39,6 @@ pub static CARDS: [Card; 1] = [Card {
     ],
 }];
 
-const WHY: &str =
-    "Virtual machines run in this free program. It runs separately, and only for this app.";
-
 /// Only the part for processors like the one of this computer, as others would be slow
 const fn by_processor(x86: &'static str, arm: &'static str) -> &'static str {
     if cfg!(target_arch = "aarch64") {
@@ -53,7 +50,8 @@ const fn by_processor(x86: &'static str, arm: &'static str) -> &'static str {
 
 pub static QEMU: Component = Component {
     name: "QEMU",
-    why: WHY,
+    to: "run virtual machines",
+    why: "It runs separately, and only for this app.",
     from: "qemu.org",
     license: "GPL 2",
     size: "",
@@ -84,7 +82,8 @@ pub static QEMU: Component = Component {
 /// Some have it in a package of its own.
 pub static TOOLS: Component = Component {
     name: "QEMU Disk Tools",
-    why: "New machines and snapshots need the program “qemu-img”, which is part of QEMU.",
+    to: "create virtual machines",
+    why: "The program “qemu-img” is part of QEMU.",
     from: "qemu.org",
     license: "GPL 2",
     size: "",

@@ -33,7 +33,8 @@ const fn dictionary(
         code: arguments[0],
         component: Component {
             name,
-            why: "Required to check spelling in this language.",
+            to: "check spelling",
+            why: "",
             from: "github.com/LibreOffice/dictionaries",
             license,
             size,

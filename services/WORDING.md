@@ -61,6 +61,11 @@ isn't obvious, and whether it can be undone.
 **Consent to go online** says which data goes to whom: “To search for places, your search text is sent to OpenStreetMap (nominatim.openstreetmap.org).”
 Shorten these, but keep every fact: who, what, when.
 
+**Something has to be installed**: say what people get, not what is missing: “Install QEMU to run virtual machines”, with one button. Everything
+else, such as the license and the command for a terminal, is behind “More Info”.
+
+**Empty pages** have a title, at most one short sentence, and at most two buttons. Paths, error codes and names of processes don't belong there.
+
 **Progress**: “Copying “a.zip” to “Documents””, “3 of 12”, “About 5 minutes remaining”. Done: “Copied 12 items”.
 
 ## Terms

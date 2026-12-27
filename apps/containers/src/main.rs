@@ -630,6 +630,7 @@ impl App {
                     "hide-problem",
                     "get-component",
                     "stop-component",
+                    "component-info",
                     "copy-command",
                 ];
                 always.contains(&name) || name.starts_with("page-")
@@ -1469,7 +1470,7 @@ impl App {
                 self.problem.clear();
                 self.look();
             }
-            "get-component" | "stop-component" => {
+            "get-component" | "stop-component" | "component-info" => {
                 self.installer.act(name, &self.out);
             }
             "copy-command" => {

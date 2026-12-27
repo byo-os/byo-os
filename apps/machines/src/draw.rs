@@ -528,7 +528,7 @@ fn details(app: &App, entry: &Entry, machine: &Machine) -> Part {
             let mut notes: Vec<_> = slow(app, machine.arch).into_iter().collect();
             if app.program(machine.arch).is_none() {
                 let arch = machine.arch.label();
-                notes.push(format!("QEMU for {arch} isn’t installed."));
+                notes.push(format!("Install QEMU for {arch} to run this machine."));
             }
             if entry.runs() {
                 notes.push("Changes take effect the next time it starts.".to_owned());

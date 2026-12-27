@@ -686,7 +686,7 @@ impl App {
         let folder = entry.folder.clone();
         let Some(program) = self.program(machine.arch).cloned() else {
             let arch = machine.arch.name();
-            return self.complain(format!("QEMU for {arch} isn’t installed."));
+            return self.complain(format!("Install QEMU for {arch} to run this machine."));
         };
         self.problem.clear();
         self.shows_details = false;
@@ -993,7 +993,7 @@ impl App {
             return;
         }
         if !self.can_create() {
-            return self.complain("QEMU isn’t installed yet.".to_owned());
+            return self.complain("Install QEMU to create a machine.".to_owned());
         }
         let arch = self.found.as_ref().and_then(|f| f.archs().first().copied());
         let machine = self.usual(System::Linux, arch.unwrap_or(Arch::X86));
@@ -1349,7 +1349,7 @@ impl App {
                 self.installer.look_again();
                 self.wish(Wish::Find);
             }
-            "get-component" | "stop-component" => {
+            "get-component" | "stop-component" | "component-info" => {
                 self.installer.act(name, &self.out);
             }
             "copy-command" => self.copy(self.installer.command().unwrap_or_default(), seat),

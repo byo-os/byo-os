@@ -422,7 +422,7 @@ fn it_isnt_installed() {
     test.views.started(run, Err(String::new()));
     let out = (test.take)();
     assert!(
-        out.contains("error=no-engine") && out.contains("Ladybird isn’t installed"),
+        out.contains("error=no-engine") && out.contains("Install Ladybird to browse the web"),
         "{out}"
     );
     let script = hub::COMPONENT.download.as_ref().unwrap();

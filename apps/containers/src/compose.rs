@@ -105,8 +105,7 @@ pub fn find() -> Option<Tool> {
     docker.or_else(|| program("docker-compose").map(|p| Tool(p, &[])))
 }
 
-pub const MISSING: &str =
-    "Docker Compose isn’t installed. Install the package “docker-compose”, then try again.";
+pub const MISSING: &str = "Install the package “docker-compose” to use Compose projects.";
 
 #[cfg(test)]
 mod tests {

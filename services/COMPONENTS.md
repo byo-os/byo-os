@@ -22,7 +22,9 @@ to get it: `byo_kit::component`.
 ```rust
 pub static COMPONENT: Component = Component {
     name: "Transmission",
-    why: "Torrents uses this free program to download and share.",
+    // “Install Transmission to …”
+    to: "download torrents",
+    why: "It runs separately, and only for this app.",
     from: "transmissionbt.com",
     license: "GPL 2 or 3",
     size: "",
@@ -42,10 +44,10 @@ pub static COMPONENT: Component = Component {
 
 ## What happens
 
-- A button does it, and says first what will be installed, from where, and whether that needs a password. What goes on is shown there, and
+- There is one line, “Install Transmission to download torrents”, and a button that does it. What goes on is shown there, and
   as a `task`, which can be stopped.
-- The command for a package is there as well, to type it in a terminal instead, with "Try Again" for afterwards. It is the only way if
-  nothing here could ask for a password.
+- What will be installed, from where, its license, and the command to type in a terminal instead are behind “More Info”. If
+  nothing here could ask for a password, that is the only way, and the button is “Show Instructions”.
 - Without Homebrew on a Mac, it says where that is from. Installing it needs a password as well.
 - If the project has nothing for this computer, it says so.
 
