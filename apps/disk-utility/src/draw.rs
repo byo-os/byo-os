@@ -668,7 +668,7 @@ pub fn sheet(kind: &Kind, page: &mut Page) {
         val("width", "460"),
         val("height", height),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),
@@ -715,11 +715,7 @@ fn fields(app: &App, sheet: &Sheet) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     };
-    let mut all = vec![text(
-        "sheet-title",
-        &title,
-        "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
-    )];
+    let mut all = vec![text("sheet-title", &title, byo_kit::page::SHEET_TITLE)];
     let formats = formats(app, &sheet.kind, sheet.scheme);
     all.push(Part::new("form-group", "sheet-form", |id, page| {
         form::card(id, "", page, |page| {

@@ -392,12 +392,12 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         let body = [
-            class("w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip"),
+            class(byo_kit::page::SHEET),
             val("events", "keydown"),
             flag("focusable"),
         ];
         page.put_with("view", "sheet-body", &body, |page| {
-            let look = "text-base font-semibold text-fg truncate w-full shrink-0";
+            let look = byo_kit::page::SHEET_TITLE;
             page.text("sheet-title", title, look);
             inside(page);
         });

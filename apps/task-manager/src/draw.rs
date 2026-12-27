@@ -463,8 +463,7 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
         val("height", size.1.to_string()),
     ];
     page.put_with("app-window", "sheet", &window, |page| {
-        let class =
-            "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+        let class = byo_kit::page::SHEET;
         let body = [
             val("class", class),
             val("events", "keydown"),
@@ -535,7 +534,7 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         ("Working folder", details.folder.clone()),
     ];
     sheet(&details.name, (520, 440), page, |page| {
-        let class = "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
+        let class = byo_kit::page::SHEET_TITLE;
         page.text("sheet-title", &details.name, class);
         // It goes over the padding of the sheet, so that its bar is at the edge.
         let class = "flex-1 min-h-0 -mx-dialog";

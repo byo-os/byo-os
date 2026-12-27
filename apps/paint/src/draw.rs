@@ -875,15 +875,9 @@ pub fn sheet(n: u64, sizing: &Sizing, page: &mut Page) {
         val("height", height.to_string()),
     ];
     page.put_with("app-window", &format!("size{n}"), &window, |page| {
-        let body = [
-            val(
-                "class",
-                "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip",
-            ),
-            val("events", "keydown"),
-        ];
+        let body = [val("class", byo_kit::page::SHEET), val("events", "keydown")];
         page.put_with("view", &format!("size{n}-body"), &body, |page| {
-            let class = "text-base font-semibold text-fg truncate w-full shrink-0";
+            let class = byo_kit::page::SHEET_TITLE;
             page.text(&format!("size{n}-title"), title, class);
             let class = "w-full flex-1 min-h-0 flex-col gap-3";
             page.view(&format!("size{n}-rows"), class, |_| ());

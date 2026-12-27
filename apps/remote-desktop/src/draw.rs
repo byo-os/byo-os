@@ -345,7 +345,7 @@ pub fn sheet(draft: &Draft, page: &mut Page) {
         val("width", "480"),
         val("height", "470"),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),
@@ -353,11 +353,7 @@ pub fn sheet(draft: &Draft, page: &mut Page) {
     ];
     page.put_with("app-window", "sheet", &window, |page| {
         page.put_with("view", "sheet-body", &body, |page| {
-            page.text(
-                "sheet-title",
-                title,
-                "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
-            );
+            page.text("sheet-title", title, byo_kit::page::SHEET_TITLE);
         });
     });
 }

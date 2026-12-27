@@ -3,6 +3,14 @@
 use byo::Prop;
 use byo::emitter::Emitter;
 
+/// What is in a sheet or dialog that apps draw themselves: the heading, the text, and the buttons at the end
+pub const SHEET: &str =
+    "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+
+/// The heading of a sheet. If the theme has windows instead, their title says it already, and this isn't there.
+pub const SHEET_TITLE: &str =
+    "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
+
 use crate::out::{SharedOut, flag, val};
 
 /// `icons` is whatever a program needs besides to draw something.

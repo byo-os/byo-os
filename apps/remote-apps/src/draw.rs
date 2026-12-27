@@ -414,12 +414,12 @@ pub fn adding(page: &mut Page) {
         val("app-id", APP),
         val("parent", "w"),
         val("width", "440"),
-        val("height", "300"),
+        val("height", "308"),
         flag("fixed"),
         flag("sheet"),
         flag("modal"),
     ];
-    let class = "w-full h-full flex-col gap-3 p-4 bg-surface rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),
@@ -427,11 +427,7 @@ pub fn adding(page: &mut Page) {
     ];
     page.put_with("app-window", "add", &window, |page| {
         page.put_with("view", "add-body", &body, |page| {
-            page.text(
-                "add-title",
-                "Add Computer",
-                "text-base font-semibold text-fg w-full",
-            );
+            page.text("add-title", "Add Computer", byo_kit::page::SHEET_TITLE);
             page.put_with("form-group", "add-form", &[], |page| {
                 field("address", "Address", "ana@office.example.com", page);
                 field("name", "Name", "Optional", page);

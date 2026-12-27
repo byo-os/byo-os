@@ -721,7 +721,7 @@ fn sharing(app: &App, machine: &Machine, page: &mut Page) {
 
 // -- Sheets -------------------------------------------------------------------
 
-const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
+const TITLE: &str = byo_kit::page::SHEET_TITLE;
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 /// The one for a new machine
@@ -735,7 +735,7 @@ pub fn sheet(page: &mut Page) {
         val("width", "540"),
         val("height", "580"),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),

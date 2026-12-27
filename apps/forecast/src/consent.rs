@@ -97,7 +97,7 @@ impl Consent {
             true => 8 + 16 * lines(self.more(), 56),
             false => 0,
         };
-        136 + 20 * lines(&self.text(), 50) + more
+        148 + 20 * lines(&self.text(), 50) + more
     }
 
     pub fn draw(&self, page: &mut Page) {
@@ -111,7 +111,7 @@ impl Consent {
             flag("sheet"),
             flag("modal"),
         ];
-        let class = "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip";
+        let class = byo_kit::page::SHEET;
         let body = [
             val("class", class),
             val("events", "keydown"),
@@ -121,7 +121,7 @@ impl Consent {
         ];
         page.put_with("app-window", SHEET, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
-                let class = "text-base font-semibold text-fg w-full";
+                let class = byo_kit::page::SHEET_TITLE;
                 page.text("consent-title", self.title(), class);
                 page.text("consent-text", &self.text(), "text-sm text-fg w-full");
                 let class = "text-xs text-fg-muted w-full";

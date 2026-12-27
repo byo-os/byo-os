@@ -17,7 +17,7 @@ use crate::{APP, App, Page as Which, Sheet};
 /// More names than that don't help anyone.
 const MOST: usize = 100;
 
-const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
+const TITLE: &str = byo_kit::page::SHEET_TITLE;
 const NOTE: &str = "text-sm text-fg-muted w-full shrink-0";
 
 #[derive(Default)]
@@ -364,7 +364,7 @@ fn window(title: &str, height: u32, page: &mut Page) {
         val("width", "540"),
         val("height", height.to_string()),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),

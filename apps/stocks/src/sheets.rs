@@ -96,9 +96,9 @@ impl Sheet {
                     "" => 0,
                     more => 8 + 16 * lines(more, 58),
                 };
-                136 + 20 * lines(&self.text(), 52) + more
+                148 + 20 * lines(&self.text(), 52) + more
             }
-            Self::Key { note, .. } => 224 + if note.is_empty() { 0 } else { 24 },
+            Self::Key { note, .. } => 236 + if note.is_empty() { 0 } else { 24 },
         }
     }
 
@@ -113,7 +113,7 @@ impl Sheet {
             flag("sheet"),
             flag("modal"),
         ];
-        let class = "w-full h-full flex-col gap-2 p-4 bg-surface rounded-concentric overflow-clip";
+        let class = byo_kit::page::SHEET;
         let mut body = vec![
             val("class", class),
             val("events", "keydown"),
@@ -127,7 +127,7 @@ impl Sheet {
         );
         page.put_with("app-window", SHEET, &window, |page| {
             page.put_with("view", BODY, &body, |page| {
-                let class = "text-base font-semibold text-fg w-full";
+                let class = byo_kit::page::SHEET_TITLE;
                 page.text("ask-title", self.title(), class);
                 page.text("ask-text", &self.text(), "text-sm text-fg w-full");
                 let small = "text-xs text-fg-muted w-full";

@@ -797,8 +797,7 @@ fn sheet(app: &mut App, page: &mut Page) {
             val("height", size.1.to_string()),
         ];
         page.put_with("app-window", "sheet", &window, |page| {
-            let class =
-                "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+            let class = byo_kit::page::SHEET;
             let body = [
                 val("class", class),
                 val("events", "keydown"),
@@ -808,11 +807,7 @@ fn sheet(app: &mut App, page: &mut Page) {
         });
         app.view.has_sheet = Some(("app-window", "sheet"));
     }
-    let mut parts = vec![text(
-        "sheet-title",
-        title,
-        "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title",
-    )];
+    let mut parts = vec![text("sheet-title", title, byo_kit::page::SHEET_TITLE)];
     parts.extend(match sheet {
         Sheet::New {
             agent,

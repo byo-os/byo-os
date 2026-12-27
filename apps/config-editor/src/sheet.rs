@@ -153,9 +153,9 @@ impl Sheet {
         let has_lines = self.field.as_ref().is_some_and(|f| f.shape.has_lines());
         let lines = if has_lines { 90 } else { 0 };
         match self.about {
-            About::NewKey(_) => 250 + lines,
-            About::Edit(_) => 280 + lines,
-            _ => 210,
+            About::NewKey(_) => 258 + lines,
+            About::Edit(_) => 288 + lines,
+            _ => 218,
         }
     }
 
@@ -186,8 +186,7 @@ impl Sheet {
             flag("modal"),
         ];
         page.put_with("app-window", "sheet", &window, |page| {
-            let class =
-                "w-full h-full flex-col gap-3 p-4 skin-window-content rounded-concentric overflow-clip";
+            let class = byo_kit::page::SHEET;
             let body = [
                 val("class", class),
                 val("events", "keydown"),
@@ -202,7 +201,7 @@ impl Sheet {
         let is_there = self.is_there(domains);
         let (title, text, ok) = self.words(is_there);
         let mut all = vec![Part::new("text", "sheet-title", |id, page| {
-            page.text(id, &title, "text-base font-semibold text-fg");
+            page.text(id, &title, byo_kit::page::SHEET_TITLE);
         })];
         if !text.is_empty() {
             all.push(Part::new("text", "sheet-text", |id, page| {

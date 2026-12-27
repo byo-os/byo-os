@@ -1264,7 +1264,7 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
 
 // -- Questions ------------------------------------------------------------------
 
-pub const TITLE: &str = "text-base font-semibold text-fg w-full shrink-0 skin-sheet-title";
+pub const TITLE: &str = byo_kit::page::SHEET_TITLE;
 
 /// How wide the one about a link is
 pub const SHEET: u32 = 460;
@@ -1303,7 +1303,7 @@ pub fn sheet_window(
         val("width", width.to_string()),
         val("height", height.to_string()),
     ];
-    let class = "w-full h-full flex-col gap-3 p-dialog skin-window-content rounded-concentric overflow-clip";
+    let class = byo_kit::page::SHEET;
     let body = [
         val("class", class),
         val("events", "keydown"),

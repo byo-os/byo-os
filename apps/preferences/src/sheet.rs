@@ -443,8 +443,7 @@ impl Hardware {
                 flag("autofocus"),
             ];
             page.put_with("view", "sheet-body", &body, |page| {
-                let class =
-                    "text-base font-semibold text-fg truncate w-full shrink-0 skin-sheet-title";
+                let class = byo_kit::page::SHEET_TITLE;
                 page.text("sheet-title", title, class);
                 page.scroll(
                     "sheet-rows",
