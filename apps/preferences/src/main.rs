@@ -15,6 +15,7 @@ mod parts;
 mod pointer;
 mod privacy;
 mod programs;
+mod screens;
 mod settings;
 mod side;
 mod spelling;
@@ -40,6 +41,7 @@ use hardware::Hardware;
 use pages::{Found, Info, PAGES};
 use privacy::Privacy;
 use programs::Programs;
+use screens::Displays;
 use settings::Settings;
 use spelling::Spelling;
 use themes::Themes;
@@ -92,6 +94,9 @@ struct App {
     keys: Domain,
     /// What the compositor says about it
     display: Domain,
+    screens: Displays,
+    /// The pointer was pressed on something that is dragged.
+    is_dragged: bool,
     settings: Settings,
     facts: Facts,
     /// Whether the window is there. A download can still go on after that.
@@ -138,6 +143,7 @@ impl App {
             em.observe(programs::OBSERVED)?;
             em.observe(themes::OBSERVED)?;
             em.observe(display::OBSERVED)?;
+            em.observe(screens::OBSERVED)?;
             em.upsert("app", "main", &[val("app-id", APP)])
         });
         settings.start(&out);
@@ -148,6 +154,8 @@ impl App {
             look: Domain::default(),
             keys: Domain::default(),
             display: Domain::default(),
+            screens: Displays::default(),
+            is_dragged: false,
             settings,
             facts: byo_about::facts(),
             is_open: false,
@@ -319,9 +327,9 @@ impl App {
             ),
             "pointer" => pointer::draw(&self.look.props, page),
             "desktop" => desktop::draw(&self.settings, page),
-            "display" => display::draw(&self.display.props, &self.settings, page),
+            "display" => display::draw(&self.display.props, &self.screens, &self.settings, page),
             "dock" => {
-                dock::draw(&self.settings, page);
+                dock::draw(&self.look.props, &self.settings, page);
                 self.lists.draw(page);
             }
             "windows" => windows::draw(self.themes.of(&self.look.props), &self.settings, page),
@@ -477,12 +485,14 @@ impl App {
         }
         if let Some(size) = display::chosen(kind, id, props) {
             self.settings.set("display-scale", &size, out);
+            self.screens.forget_size(&mut self.settings, out);
             return true;
         }
         self.hardware.event(kind, id, props, out)
             || self.typing.event(kind, id, props, out)
             || self.defaults.event(kind, id, props, out)
             || self.privacy.event(kind, id, props, out)
+            || self.screens.event(kind, id, props, &mut self.settings, out)
             || desktop::event(kind, id, props, &mut self.settings, out)
             || dock::event(kind, id, props, &mut self.settings, out)
             || self.lists.event(kind, id, props, &mut self.settings, out)
@@ -516,6 +526,14 @@ impl App {
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
         let id = id.rsplit(':').next().unwrap_or(id);
         let seat = get(props, "seat");
+        let dragged = (self.screens).drag(kind, id, props, &mut self.settings, &self.out);
+        if let Some(has_changed) = dragged {
+            self.is_dragged = kind == "pointerdown";
+            if has_changed {
+                self.draw();
+            }
+            return true;
+        }
         if self.change(kind, id, props) {
             self.draw();
             return true;
@@ -657,6 +675,10 @@ impl App {
     fn update(&mut self, commands: Vec<Command>) -> bool {
         let mut has_changed = self.programs.update(&commands);
         for command in commands {
+            if self.screens.update(&command) {
+                has_changed = true;
+                continue;
+            }
             match command {
                 Command::Event {
                     kind,
@@ -666,9 +688,11 @@ impl App {
                 } => {
                     let goes_on = self.event(kind.as_str(), &id, &props);
                     let is_handled = std::mem::take(&mut self.is_handled);
-                    let handled = is_handled.then(|| val("handled", "true"));
-                    self.out
-                        .batch(|em| em.ack(kind.as_str(), seq, handled.as_slice()));
+                    let mut answer = Vec::new();
+                    answer.extend(is_handled.then(|| val("handled", "true")));
+                    let is_dragged = std::mem::take(&mut self.is_dragged);
+                    answer.extend(is_dragged.then(|| val("capture", "true")));
+                    self.out.batch(|em| em.ack(kind.as_str(), seq, &answer));
                     if !goes_on {
                         return false;
                     }

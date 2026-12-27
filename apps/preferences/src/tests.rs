@@ -283,12 +283,21 @@ fn desktop_dock_and_windows() {
     let out = t.send("!change 5 opt-dock-autohide checked=true");
     has(&out, ".set set-dock-autohide value=true");
     has(&out, "+switch opt-dock-autohide checked=true");
+    // Only a taskbar can be at the top.
+    has_not(&out, "pick-dock-position-top");
+    let out = t.send("!change 5 opt-dock-style value=taskbar");
+    has(&out, ".set set-dock-style value=taskbar");
+    has(&out, "+view pick-dock-position-top");
+    has(&out, "+select opt-dock-taskbar-group");
 
     t.send("!activate 7 to-windows");
     has_not(&t.send(""), "corner-top-left-mark");
     let out = t.send("!change 6 opt-windows-corner-top-left value=windows");
     has(&out, ".set set-windows-corner-top-left value=windows");
     has(&out, "+view corner-top-left-mark");
+    let out = t.send("!change 7 opt-shelf-show value=always !change 8 opt-shelf-side value=left");
+    has(&out, ".set set-shelf-show value=always");
+    has(&out, ".set set-shelf-side value=left");
 }
 
 #[test]
@@ -407,6 +416,25 @@ fn the_display() {
 }
 
 #[test]
+fn several_displays() {
+    let mut t = Test::with_settings();
+    t.send("+display c:display width=1000 height=800 pixel-ratio=1 scale=1 drawn-scale=1");
+    t.send("+screen c:a name=Display x=0 y=0 width=1000 height=800 scale=1 pixel-ratio=1 pixels='1000 800' main");
+    let out = t.send("!activate 0 to-display");
+    has(&out, "+slider opt-display-scale");
+    has_not(&out, "screens-");
+    let out = t.send("+screen c:b name=Beamer x=1000 y=0 width=500 height=400 scale=1 pixel-ratio=1 pixels='500 400' window");
+    has(&out, "+view screen-box-b");
+    has(&out, "+slider screen-scale-b");
+    has(&out, "+form-row screens-main-r-row");
+    let out = t.send("!pointerdown 0 screen-box-b client-x=5 client-y=5 button=0");
+    has(&out, "!ack pointerdown 0 capture=true");
+    has(&t.send("!press 0 screens-add"), ".add c:b");
+    let out = t.send("!change 0 screens-main value=b");
+    has(&out, ".set set-display-screens");
+}
+
+#[test]
 fn one_window() {
     let mut t = Test::with_settings();
     let out = t.send("!activate 0 main seat=c:s");
@@ -441,6 +469,10 @@ fn all_pages() {
             row: Some(row),
             label,
         };
+        if row == "screens-main-r" {
+            assert!(!t.0.is_there(&found), "there is only one");
+            continue;
+        }
         assert!(t.0.is_there(&found), "{page} has no {row}");
     }
     for info in &PAGES {

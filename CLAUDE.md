@@ -704,6 +704,12 @@ skin, and look at it in the other themes, too. See [`system/compositor/THEMES.md
 Everything can be larger or smaller, and drawn at exactly that size or at a whole scale that is then made smaller. Programs that draw by
 themselves always hear a whole `scale`. See [`system/compositor/SCALE.md`](system/compositor/SCALE.md).
 
+### Several screens
+
+Each is a `screen` object, and shows a part of one plane, whose 0 is the corner of the main one. What is at the top level is on the main one, unless it says `screen=<id>`.
+`byo-compositor --screens 2` opens two windows. `virtual-screen` and `screen-copy` give the picture of one to a program, and `--headless` has only those. In Rust, use `byo::screens`. See
+[`system/compositor/SCREENS.md`](system/compositor/SCREENS.md).
+
 ### Relief
 
 Everything is flat, except for the buttons of windows and those in toolbars, menus and the dock, which are
@@ -746,6 +752,10 @@ See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 A dialog about one window is a `sheet` of it, which hangs below its toolbar, or is a window or box of its own if the theme wants that
 (`sheet-look`). Apps don't have to know, but have to take `!close` like Cancel.
 
+What windows go to is a dock, or a taskbar with a button for each (`style` in the domain `dock`, or `dock-look` of the theme). Both have
+live previews of windows. See [`apps/launcher/TASKBAR.md`](apps/launcher/TASKBAR.md). Any view can show another one with
+`background-image="$view(id)"`, if it may, see [`LAYERS.md`](system/compositor/LAYERS.md#pictures-of-views).
+
 A window about a file says so with `path`. In a toolbar, its title is a `document-title`, with an icon that can be dragged. What opens
 files passes on `from`, so that windows come out of icons.
 
@@ -762,6 +772,10 @@ file if it is large. If the owner ends, `byo-clipboard` takes over. What someone
 `drag` object that works the same way. The objects below it get `!dragover`, and one per seat
 can be dragged. See
 [`system/compositor/CLIPBOARD.md`](system/compositor/CLIPBOARD.md).
+
+`byo-shelf` holds what someone drags until they drag it on, without the source or target knowing. So a source can have several
+`drag` objects at once (`byo_kit::drags`), and must not take a release of the pointer for the end of one. Drags that only make sense
+where they are from have `hold=none`. See [`services/shelf/SHELF.md`](services/shelf/SHELF.md).
 
 `byo-clipboard` also keeps what was copied before, and has a panel for it (⌃⌘V). The app is `byo-clipboard-history`. See
 [`services/clipboard/CLIPBOARD_HISTORY.md`](services/clipboard/CLIPBOARD_HISTORY.md).
@@ -841,6 +855,7 @@ app is `byo-mailbox`, which shows HTML in an `untrusted` `web-view`. See [`servi
 `byo-notes` keeps Markdown files in folders. `byo-editor` changes text files, plain or `.rtf`. Both use the `text-field` of the
 text daemon. `byo-calculator` has a decimal type of its own, so 0.1 + 0.2 is 0.3. `byo-task-manager` shows processes, how busy the
 computer is, and all `task` objects, and ends programs. `byo-device-info` shows what is in the computer.
+`byo-disk-usage` shows what takes space on a disk, as a list and as a map in a `buffer`, see [`apps/disk-usage/DISK-USAGE.md`](apps/disk-usage/DISK-USAGE.md).
 `byo-video-editor` cuts, crops, combines and converts videos with the program `ffmpeg`, and plays them with `media-view`.
 `byo-solitaire` and `byo-minefield` are games, with pieces from `byo-os/games` or their own drawings.
 
@@ -858,6 +873,24 @@ into `apps/licenses/also.toml`. See [`apps/licenses/LICENSES.md`](apps/licenses/
 
 `byo-torrents` is a window for a private Transmission, which is a separate program. See
 [`apps/torrents/TORRENTS.md`](apps/torrents/TORRENTS.md).
+
+### Virtual machines
+
+`byo-machines` runs other systems in QEMU, a separate program. Each is a folder with a `machine.toml` and a disk. `libs/rfb` is a
+client for VNC over anything that can be read and written, which shows its picture in a `buffer`. See
+[`apps/machines/MACHINES.md`](apps/machines/MACHINES.md) and [`libs/rfb/RFB.md`](libs/rfb/RFB.md).
+
+### Containers
+
+`byo-containers` is a window for Docker, Podman and others with the same API, over their Unix sockets, and for Apple’s `container`
+program. What containers write, and what their labels say, is only data. See
+[`apps/containers/CONTAINERS.md`](apps/containers/CONTAINERS.md).
+
+### Disks
+
+`byo-disk-utility` mounts, checks, erases, partitions and copies disks, with UDisks or `diskutil`. Whatever changes a disk goes
+through `guard.rs`, which says what may be done, and finds the disk again right before. See
+[`apps/disk-utility/DISK-UTILITY.md`](apps/disk-utility/DISK-UTILITY.md).
 
 ### Agents
 
@@ -899,6 +932,10 @@ The orchestrator has rules for what each program may do to others, such as `deny
 *!keydown` or `allow claim button`, in profiles that `system.toml` gives to them. The last one that fits counts. Apps can't type
 for others, see what they show, or claim types without a dot. A new daemon needs a rule for what
 it claims there. See [`system/orchestrator/FIREWALL.md`](system/orchestrator/FIREWALL.md).
+
+`byo-rules` (Protocol Firewall) shows these rules, tries them out, and shows what was blocked. People can add their own, in
+`~/.config/byo-os/rules.toml`. Programs can only ask for that, and `byo-permissions` has someone agree. See
+[`apps/rules/RULES.md`](apps/rules/RULES.md).
 
 ### Permissions and sandboxes
 
@@ -966,6 +1003,16 @@ music. `byo-media` does the playing, as `media-view`, with libmpv, also in a `fi
 Files can also be from a *source*: another program with a `file-source`, which `byo-files` asks for lists and copies, so
 paths can be places such as `archive:/home/ana/a.zip/docs`. `byo-archives` is one, for zip, tar, 7z and rar. See “Sources” in
 FILES.md and [`services/archives/ARCHIVES.md`](services/archives/ARCHIVES.md).
+
+### Other computers
+
+`byo-remote` connects to them over SSH. Their apps are ordinary `application` objects that `byo-remote-run` stands for, and their files are places such as
+`remote://office/home/ana`. Whatever has a path or shared memory in it is translated or left out there, so new types with paths need to be looked at in
+`translate.rs` and in the profile `remote`. The app is `byo-remote-apps`. See [`services/remote/REMOTE.md`](services/remote/REMOTE.md).
+
+`byo-remote-desktop` shows whole screens of them, over SSH from `byo-remote-host`, which runs there: the one that people see (they are asked first), or a
+session of its own with `byo-compositor --headless`. What both say to each other, with pictures in tiles, is in `libs/remote-frames`. It also shows VNC
+servers, with `libs/rfb`. See [`apps/remote-desktop/REMOTE-DESKTOP.md`](apps/remote-desktop/REMOTE-DESKTOP.md).
 
 ### Wayland and X11 apps
 

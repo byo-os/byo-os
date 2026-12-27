@@ -20,7 +20,7 @@ name = "settings"
 command = "byo-settings"
 rules = [
   "allow handle setting,appearance,key-bindings,display-settings?*",
-  "allow make skin,palette,desktop-theme,display-settings",
+  "allow make skin,palette,desktop-theme,display-settings,screen-settings",
 ]
 
 [[process]]

@@ -1,4 +1,5 @@
-//! “Windows”: their buttons, and what the corners of the screen do. `byo-windows` reads that.
+//! “Windows”: their buttons, and what the corners of the screen do, which `byo-windows` reads. The shelf is
+//! here, too, for `byo-shelf`.
 
 use byo::Prop;
 use byo_kit::out::{SharedOut, val};
@@ -109,6 +110,20 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
             page.view("corners-all", "w-full flex flex-col", |page| {
                 draw_corners(settings, page);
             });
+        });
+    });
+    let note = "Drop something on the shelf to hold it there, and drag it on later";
+    card_with_note("shelf", "Shelf", note, page, |page| {
+        let note = "At the edge, or when you shake what you’re dragging";
+        row("shelf-show-r", "Show the shelf", note, page, |page| {
+            let options = "edge=When dragging to the edge\nalways=Whenever you drag\nnever=Never";
+            let shows = settings.get("shelf-show");
+            select("opt-shelf-show", options, shows, page);
+        });
+        row("shelf-side-r", "Position", "", page, |page| {
+            let options = "auto=Automatic\nleft=Left\nright=Right";
+            let side = settings.get("shelf-side");
+            select("opt-shelf-side", options, side, page);
         });
     });
 }

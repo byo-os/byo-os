@@ -46,12 +46,12 @@ pub static PAGES: [Info; 20] = [
     page(DEVICES, "network", "Network", "sf:wifi fd:network-wireless", "internet"),
     page(DEVICES, "bluetooth", "Bluetooth", "sf:wave.3.right fd:bluetooth", "devices headphones"),
     page(DEVICES, "sound", "Sound", "sf:speaker.wave.2.fill fd:audio-volume-high", "audio"),
-    page(DEVICES, "display", "Display", "sf:display fd:video-display", "screen monitor resolution"),
+    page(DEVICES, "display", "Display", "sf:display fd:video-display", "screen screens monitor monitors resolution arrangement"),
     page(DEVICES, "power", "Power", "sf:battery.100 fd:battery", "energy"),
     page(SYSTEM, "apps", "Default Apps", "sf:arrow.up.forward.app fd:preferences-desktop-default-applications",
         "open with browser mail music pictures videos text PDF folders archives calendar"),
     page(SYSTEM, "programs", "Apps", "sf:square.grid.2x2.fill fd:preferences-desktop-apps",
-        "programs settings permissions maps player viewer reminders contacts torrents agents"),
+        "programs settings permissions maps player viewer reminders contacts torrents virtual machines agents remote desktop screen sharing"),
     page(SYSTEM, "files", "Files and Search", "sf:folder fd:system-file-manager", "archives"),
     page(SYSTEM, "clipboard", "Clipboard", "sf:doc.on.clipboard fd:edit-paste", "copy paste history"),
     page(SYSTEM, "capture", "Screenshots", "sf:camera.viewfinder fd:applets-screenshooter", "recordings videos screen capture"),
@@ -75,7 +75,7 @@ pub fn of_address(address: &str) -> Option<&'static Info> {
 type Setting = (&'static str, &'static str, &'static str, &'static str);
 
 #[rustfmt::skip]
-pub static SETTINGS: [Setting; 76] = [
+pub static SETTINGS: [Setting; 81] = [
     ("looks", "theme", "Theme", "style skin retro classic redmond cupertino"),
     ("looks", "scheme", "Appearance", "dark or light colors mode theme night"),
     ("looks", "accent", "Accent color", "highlight"),
@@ -97,6 +97,8 @@ pub static SETTINGS: [Setting; 76] = [
     ("desktop", "files-stacks-r", "Group files into stacks", "stacks of desktop kind"),
     ("dock", "dock-position-r", "Position of the dock", "side left right bottom"),
     ("dock", "dock-autohide-r", "Automatically hide the dock", "show autohide"),
+    ("dock", "dock-style-r", "Style of the dock", "taskbar bar buttons windows start look"),
+    ("dock", "dock-previews-r", "Show window previews", "small pictures of when pointing at apps dock taskbar"),
     ("dock", "dock-minimize-r", "Minimize windows into app icon", "the of their dock application"),
     ("dock", "dock-background-r", "Show dock background", "of the transparent icons"),
     ("dock", "bar-hide-r", "Automatically hide the menu bar", "show full screen panel autohide"),
@@ -107,6 +109,8 @@ pub static SETTINGS: [Setting; 76] = [
     ("windows", "window-buttons-r", "Window button position", "buttons of windows side left right close minimize title bar"),
     ("windows", "window-handle-r", "Gesture bar", "at the bottom of windows touch handle finger swipe home"),
     ("windows", "corners-r", "Hot corners", "of the screen overview show desktop all windows"),
+    ("windows", "shelf-show-r", "Show the shelf", "drag and drop hold dragging staging edge shake"),
+    ("windows", "shelf-side-r", "Shelf position", "drag and drop side left right edge of the screen"),
     ("notifications", "quiet-r", "Do Not Disturb", "notifications quiet silent focus"),
     ("keys", "keys", "Keyboard shortcuts", "keys mac pc command control"),
     ("keys", "key-navigation-r", "Keyboard navigation", "tab focus buttons controls accessibility"),
@@ -125,6 +129,7 @@ pub static SETTINGS: [Setting; 76] = [
     ("sound", "output-device", "Output device", "loudspeakers and headphones sound"),
     ("sound", "input-device", "Input device", "microphone sound"),
     ("display", "display-scale-r", "Display scale", "size of everything larger smaller more space scaling zoom resolution"),
+    ("display", "screens-main-r", "Main display", "screens monitors with the dock arrangement"),
     ("display", "display-rendering-r", "Fractional scaling", "sizes in between sharp even uniform blurry"),
     ("power", "battery", "Battery", "charge"),
     ("power", "profile-r", "Power mode", "speed low saving high performance balanced fast battery"),

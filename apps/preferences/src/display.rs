@@ -8,6 +8,7 @@ use byo_kit::props::{get, has};
 
 use crate::looks::percent;
 use crate::parts::{card, select, slider, wide_row};
+use crate::screens::Displays;
 use crate::settings::Settings;
 
 pub const OBSERVED: &str = "display";
@@ -23,15 +24,22 @@ fn number(props: &[Prop], name: &str) -> Option<f64> {
     (number > 0.0).then_some(number)
 }
 
+/// The width and height in pixels, and how many of them there are for a logical one at 100%
+pub type Real = (f64, f64, f64);
+
+fn real(display: &[Prop]) -> Option<Real> {
+    let number = |name| number(display, name);
+    Some((number("width")?, number("height")?, number("pixel-ratio")?))
+}
+
 /// In steps of the slider, without the noise of calculating with them
-fn step(size: f64) -> f64 {
+pub fn step(size: f64) -> f64 {
     (size * 20.0).round() / 20.0
 }
 
 /// How large everything can be on this display
-fn most(display: &[Prop]) -> f64 {
-    let sides = number(display, "width").zip(number(display, "height"));
-    let Some(((width, height), ratio)) = sides.zip(number(display, "pixel-ratio")) else {
+fn most(real: Option<Real>) -> f64 {
+    let Some((width, height, ratio)) = real else {
         return SIZES.1;
     };
     let most = (width / LEAST.0).min(height / LEAST.1) / ratio;
@@ -39,10 +47,9 @@ fn most(display: &[Prop]) -> f64 {
 }
 
 /// What the desktop has space for then
-fn note(display: &[Prop], size: f64) -> String {
-    let sides = number(display, "width").zip(number(display, "height"));
-    match sides.zip(number(display, "pixel-ratio")) {
-        Some(((width, height), ratio)) => {
+pub fn note(real: Option<Real>, size: f64) -> String {
+    match real {
+        Some((width, height, ratio)) => {
             let side = |pixels: f64| (pixels / ratio / size).round();
             let (width, height) = (side(width), side(height));
             format!("{}, looks like {width} × {height}", percent(size))
@@ -51,25 +58,46 @@ fn note(display: &[Prop], size: f64) -> String {
     }
 }
 
+/// From where to where a slider goes, and where it is then
+pub fn range(real: Option<Real>, size: f64) -> ((f64, f64, f64), f64) {
+    let most = most(real);
+    ((SIZES.0, most, SIZES.2), size.min(most).max(SIZES.0))
+}
+
+/// A slider with words at both ends
+pub fn sizes(id: &str, range: (f64, f64, f64), size: f64, page: &mut Page) {
+    // The one of an only display has had these IDs before there could be several.
+    let start = match id {
+        "opt-display-scale" => "display",
+        id => id,
+    };
+    let class = "flex flex-row items-center gap-2";
+    page.view(&format!("{start}-sizes"), class, |page| {
+        let class = "text-xs text-fg-muted";
+        page.text(&format!("{start}-less"), "More space", class);
+        slider(id, range, size, page);
+        page.text(&format!("{start}-more"), "Larger", class);
+    });
+}
+
 /// `display` is what the compositor says.
-pub fn draw(display: &[Prop], settings: &Settings, page: &mut Page) {
-    card("display", "Display", page, |page| {
-        let most = most(display);
-        let size = settings.get("display-scale").parse().unwrap_or(1.0);
-        let size = f64::min(size, most).max(SIZES.0);
-        let about = note(display, size);
-        wide_row("display-scale-r", "Scale", &about, page, |page| {
-            page.view(
-                "display-sizes",
-                "flex flex-row items-center gap-2",
-                |page| {
-                    page.text("display-less", "More space", "text-xs text-fg-muted");
-                    let range = (SIZES.0, most, SIZES.2);
-                    slider("opt-display-scale", range, size, page);
-                    page.text("display-more", "Larger", "text-xs text-fg-muted");
-                },
-            );
-        });
+pub fn draw(display: &[Prop], screens: &Displays, settings: &Settings, page: &mut Page) {
+    screens.draw(page);
+    let title = match screens.has_several() {
+        true => "Scale",
+        false => "Display",
+    };
+    card("display", title, page, |page| {
+        if screens.has_several() {
+            screens.draw_scales(settings, page);
+        } else {
+            let real = real(display);
+            let (range, size) = range(real, screens.only_size(settings));
+            let about = note(real, size);
+            wide_row("display-scale-r", "Scale", &about, page, |page| {
+                sizes("opt-display-scale", range, size, page);
+            });
+        }
         let chosen = match settings.get("display-rendering") {
             "composited" => "composited",
             _ => "mixed",
@@ -103,7 +131,7 @@ pub fn event(kind: &str, id: &str, props: &[Prop], display: &[Prop], out: &Share
         return false;
     }
     let value = get(props, "value").unwrap_or_default();
-    let about = note(display, step(value.parse().unwrap_or(1.0)));
+    let about = note(real(display), step(value.parse().unwrap_or(1.0)));
     out.batch(|em| {
         em.patch("slider", id, &[val("value", value)])?;
         em.patch("form-row", "display-scale-r-row", &[val("note", about)])
@@ -133,6 +161,7 @@ mod tests {
     #[test]
     fn space_on_the_desktop() {
         let uhd = display(3840, 2160, 2.0);
+        let note = |display: &[Prop], size| note(real(display), size);
         assert_eq!(note(&uhd, 1.0), "100%, looks like 1920 × 1080");
         assert_eq!(note(&uhd, 0.75), "75%, looks like 2560 × 1440");
         assert_eq!(note(&[], 1.5), "150%");
@@ -140,6 +169,7 @@ mod tests {
 
     #[test]
     fn the_largest_size() {
+        let most = |display: &[Prop]| most(real(display));
         assert_eq!(most(&display(1920, 1080, 1.0)), 2.15);
         assert_eq!(most(&display(7680, 4320, 1.0)), 3.0);
         // The window of the desktop is small.

@@ -9,7 +9,7 @@ use crate::parts::{card, mark, picture, row, select, switch, wide_row};
 use crate::settings::Settings;
 
 /// The sides, what they are called, where that is in a small screen, and how large the dock is there
-const SIDES: [(&str, &str, &str, &str); 3] = [
+const SIDES: [(&str, &str, &str, &str); 4] = [
     ("left", "Left", "items-center justify-start", "w-[5px] h-6"),
     (
         "bottom",
@@ -18,13 +18,33 @@ const SIDES: [(&str, &str, &str, &str); 3] = [
         "w-9 h-[5px]",
     ),
     ("right", "Right", "items-center justify-end", "w-[5px] h-6"),
+    // Only for the taskbar
+    (
+        "top",
+        "Top",
+        "items-start justify-center pt-[7px]",
+        "w-9 h-[5px]",
+    ),
 ];
 
-pub fn draw(settings: &Settings, page: &mut Page) {
+/// `look` has the props of the `appearance`, as the theme decides if nobody has chosen.
+pub fn draw(look: &[Prop], settings: &Settings, page: &mut Page) {
+    let style = settings.get("dock-style");
+    let is_taskbar = match style {
+        "auto" => get(look, "dock-look") == Some("taskbar"),
+        style => style == "taskbar",
+    };
     card("dock", "Dock", page, |page| {
+        row("dock-style-r", "Style", "", page, |page| {
+            let options = "auto=Based on theme\ndock=Dock\ntaskbar=Taskbar";
+            select("opt-dock-style", options, style, page);
+        });
         wide_row("dock-position-r", "Position", "", page, |page| {
             page.view("dock-sides", "flex flex-row flex-wrap gap-3 pt-1", |page| {
-                for (side, label, place, size) in SIDES {
+                let sides = SIDES
+                    .iter()
+                    .filter(|(side, ..)| is_taskbar || *side != "top");
+                for (side, label, place, size) in sides.copied() {
                     let is_chosen = settings.get("dock-position") == side;
                     let id = format!("pick-dock-position-{side}");
                     let class = format!("{place} p-[3px]");
@@ -37,24 +57,36 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 }
             });
         });
-        let note = "To show the dock, move the pointer to its edge of the screen";
-        row(
-            "dock-autohide-r",
-            "Automatically hide the dock",
-            note,
-            page,
-            |page| {
-                switch("opt-dock-autohide", settings.is("dock-autohide"), page);
-            },
-        );
-        let label = "Minimize windows into app icon";
-        row("dock-minimize-r", label, "", page, |page| {
-            let is_on = settings.is("dock-minimize-into-app");
-            switch("opt-dock-minimize-into-app", is_on, page);
+        let (hides, note) = match is_taskbar {
+            true => (
+                "Automatically hide the taskbar",
+                "To show the taskbar, move the pointer to its edge of the screen",
+            ),
+            false => (
+                "Automatically hide the dock",
+                "To show the dock, move the pointer to its edge of the screen",
+            ),
+        };
+        row("dock-autohide-r", hides, note, page, |page| {
+            switch("opt-dock-autohide", settings.is("dock-autohide"), page);
         });
-        row("dock-background-r", "Show background", "", page, |page| {
-            let is_on = settings.is("dock-background");
-            switch("opt-dock-background", is_on, page);
+        if is_taskbar {
+            draw_taskbar(settings, page);
+        } else {
+            let label = "Minimize windows into app icon";
+            row("dock-minimize-r", label, "", page, |page| {
+                let is_on = settings.is("dock-minimize-into-app");
+                switch("opt-dock-minimize-into-app", is_on, page);
+            });
+            row("dock-background-r", "Show background", "", page, |page| {
+                let is_on = settings.is("dock-background");
+                switch("opt-dock-background", is_on, page);
+            });
+        }
+        let label = "Show window previews";
+        let note = "To see an app’s windows, hold the pointer over it";
+        row("dock-previews-r", label, note, page, |page| {
+            switch("opt-dock-previews", settings.is("dock-previews"), page);
         });
     });
     card("bar", "Menu bar", page, |page| {
@@ -82,6 +114,20 @@ pub fn draw(settings: &Settings, page: &mut Page) {
             let day = settings.get("calendar-week-starts-on");
             select("opt-calendar-week-starts-on", options, day, page);
         });
+    });
+}
+
+/// What a dock doesn't have
+fn draw_taskbar(settings: &Settings, page: &mut Page) {
+    row("dock-group-r", "Group windows by app", "", page, |page| {
+        let options = "auto=When the taskbar is full\nalways=Always\nnever=Never";
+        let group = settings.get("dock-taskbar-group");
+        select("opt-dock-taskbar-group", options, group, page);
+    });
+    let label = "Show apps kept in the taskbar";
+    row("dock-pinned-r", label, "", page, |page| {
+        let is_on = settings.is("dock-taskbar-pinned");
+        switch("opt-dock-taskbar-pinned", is_on, page);
     });
 }
 

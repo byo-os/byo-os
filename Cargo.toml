@@ -17,21 +17,29 @@ members = [
     "apps/device-info",
     "apps/config-editor",
     "apps/task-manager",
+    "apps/disk-usage",
     "apps/calculator",
     "apps/agents",
     "apps/contacts",
     "apps/clipboard-history",
     "apps/torrents",
+    "apps/containers",
+    "apps/disk-utility",
+    "apps/machines",
     "apps/maps",
     "apps/video-editor",
     "apps/about",
     "apps/color-meter",
     "services/pickers",
     "services/share",
+    "services/shelf",
     "services/mail",
     "apps/mail",
     "apps/reminders",
     "apps/forecast",
+    "apps/remote-apps",
+    "apps/remote-desktop",
+    "apps/rules",
     "services/contacts",
     "services/permissions",
     "apps/screenshot",
@@ -53,13 +61,18 @@ members = [
     "libs/kit",
     "libs/conversion",
     "libs/pointers",
+    "libs/rfb",
+    "libs/remote-frames",
     "system/compositor",
     "system/orchestrator",
     "services/apps",
     "services/archives",
+    "services/remote",
+    "services/remote/helper",
     "services/calendar",
     "services/weather",
     "services/lock",
+    "services/remote-host",
     "services/passwords",
     "services/clipboard",
     "services/controls",
@@ -89,6 +102,8 @@ license = "MIT OR Apache-2.0"
 byo = { path = "libs/byo" }
 byo-kit = { path = "libs/kit" }
 byo-pointers = { path = "libs/pointers" }
+byo-rfb = { path = "libs/rfb" }
+byo-remote-frames = { path = "libs/remote-frames" }
 byo-macros = { path = "libs/byo-macros" }
 bevy = { version = "0.20", features = ["ui", "bevy_pbr", "system_font_discovery", "custom_cursor"] }
 tokio = { version = "1", features = ["full"] }
@@ -109,6 +124,10 @@ debug = "line-tables-only"
 [profile.dev.package."*"]
 opt-level = 3
 debug = false
+
+# Screens are compressed while someone waits for them.
+[profile.dev.package.byo-remote-frames]
+opt-level = 3
 
 # It asserts what clients have to do right.
 [profile.dev.package.smithay]

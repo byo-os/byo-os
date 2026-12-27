@@ -22,7 +22,7 @@ name = "settings"
 command = "byo-settings"
 rules = [
   "allow handle setting,appearance,key-bindings,display-settings?*",
-  "allow make skin,palette,desktop-theme,display-settings",
+  "allow make skin,palette,desktop-theme,display-settings,screen-settings",
 ]
 
 [[process]]
@@ -45,7 +45,7 @@ rules = ["allow make clipboard-history"]
 [[process]]
 name = "windows"
 command = "byo-windows"
-rules = ["allow claim app-window,document-title"]
+rules = ["allow claim app-window,document-title", "allow tap view!pointerdown", "allow observe remote-app", "allow ask remote-app?*"]
 
 # Views of folders, and dialogs for choosing files
 [[process]]
@@ -58,6 +58,20 @@ rules = ["allow claim file-view,file-browser,file-dialog,file-icon", "allow ask 
 name = "archives"
 command = "byo-archives"
 profile = "file-source"
+
+# Apps and files of other computers, over SSH
+[[process]]
+name = "remote"
+command = "byo-remote"
+profile = "file-source"
+rules = ["allow make remote,remote-computer,remote-app"]
+
+# Lets other computers see and control this screen, if someone here allows it
+[[process]]
+name = "remote-host"
+command = "byo-remote-host"
+args = ["--share"]
+profile = ["screens", "input"]
 
 # Icons by name
 [[process]]
@@ -189,6 +203,12 @@ command = "byo-calendar"
 name = "weather"
 command = "byo-weather"
 
+# Holds what someone drags until they drag it on
+[[process]]
+name = "shelf"
+command = "byo-shelf"
+rules = ["allow make hold,drag-watcher"]
+
 # Hides everything until whoever is there proves who they are
 [[process]]
 name = "lock"
@@ -228,6 +248,7 @@ rules = ["allow event menu-item!activate"]
 [[process]]
 name = "launcher"
 command = "byo-launcher"
+profile = "previews"
 
 # Our terminal, which byo-apps starts, shows what apps write to their consoles.
 [[match]]
