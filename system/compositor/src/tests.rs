@@ -4105,3 +4105,33 @@ fn a_mouse_from_somewhere_else() {
     app.update();
     assert!(output.take_now().contains("!pointerup 0 a"));
 }
+
+/// Bevy only draws what has changed. The camera of a view at the top changes twice in each frame if it is in a
+/// group, which must neither count as a change by itself nor hide that the group is gone.
+#[test]
+fn a_view_is_drawn_again_when_its_group_is_gone() {
+    use bevy::ui::ComputedUiTargetCamera;
+    let mut app = app();
+    send(
+        &mut app,
+        r#"+view box class="absolute w-20 h-20 bg-red-500 opacity-50""#,
+    );
+    app.update();
+    let node = find(&app, "box").unwrap();
+    assert!(app.world().get::<Group>(node).is_some());
+    let changed = |app: &App| {
+        let node = app.world().entity(node);
+        let ticks = node.get_change_ticks::<ComputedUiTargetCamera>();
+        ticks.unwrap().changed
+    };
+    let before = changed(&app);
+    app.update();
+    assert_eq!(changed(&app), before);
+    send(
+        &mut app,
+        r#"@view box class="absolute w-20 h-20 bg-red-500""#,
+    );
+    assert!(app.world().get::<Group>(node).is_none());
+    app.update();
+    assert_ne!(changed(&app), before);
+}

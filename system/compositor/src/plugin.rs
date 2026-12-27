@@ -244,6 +244,7 @@ pub fn add_object_systems(app: &mut App) {
         PreUpdate,
         group::pick_by_window.before(PickingSystems::Backend),
     )
+    .init_resource::<group::Picked>()
     .add_systems(
         Update,
         (

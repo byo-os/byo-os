@@ -594,18 +594,25 @@ pub fn update_groups(
     }
 }
 
+/// The nodes that [`pick_by_window`] has given another camera, and which one they had
+#[derive(Resource, Default)]
+pub struct Picked(HashMap<Entity, Option<Entity>>);
+
 /// `UiStack` groups nodes that Bevy believes to share a camera, and picks them by
 /// the camera of the first one. Everything in a group has the coordinates of the
 /// window, so the window's camera is the right one for all.
 ///
 /// This doesn't count as a change, because [`arrange_groups`] puts the camera
-/// back before anything is drawn.
+/// back before anything is drawn. It has to know which one that was, as a node that isn't in a
+/// group any more is only drawn anew if it counts as changed.
 pub fn pick_by_window(
+    mut picked: ResMut<Picked>,
     stack: Res<UiStack>,
     parents: Query<&ChildOf>,
     roots: Query<&Propagate<ComputedUiTargetCamera>>,
     mut nodes: Query<&mut ComputedUiTargetCamera>,
 ) {
+    picked.0.clear();
     for range in &stack.partition {
         let Some(first) = stack.uinodes.get(range.start) else {
             continue;
@@ -616,7 +623,10 @@ pub fn pick_by_window(
             .find(|e| roots.contains(*e))
             .unwrap_or(root);
         if let (Ok(base), Ok(mut camera)) = (roots.get(root), nodes.get_mut(*first)) {
-            *camera.bypass_change_detection() = base.0;
+            if camera.get() != base.0.get() {
+                picked.0.insert(*first, camera.get());
+                *camera.bypass_change_detection() = base.0;
+            }
         }
     }
 }
@@ -716,7 +726,7 @@ pub fn arrange_groups(
     mut materials: ResMut<Assets<GroupMaterial>>,
     device: Option<Res<RenderDevice>>,
     mut commands: Commands,
-    (mut had_groups, screens): (Local<bool>, Option<Res<Screens>>),
+    (mut had_groups, screens, picked): (Local<bool>, Option<Res<Screens>>, Res<Picked>),
 ) {
     // Without groups, Bevy's own choice of cameras is right.
     if groups.is_empty() && !std::mem::take(&mut *had_groups) {
@@ -758,8 +768,14 @@ pub fn arrange_groups(
         let camera = camera_of(&found, inside);
         if let Ok(mut target) = targets.get_mut(entity) {
             // Making one takes much longer than looking, and this is so for each node in each frame.
-            if target.get() != Some(camera) {
-                *target = target_camera(camera);
+            match picked.0.get(&entity) {
+                // Only put back
+                Some(old) if *old == Some(camera) => {
+                    *target.bypass_change_detection() = target_camera(camera);
+                }
+                Some(_) => *target = target_camera(camera),
+                None if target.get() != Some(camera) => *target = target_camera(camera),
+                None => {}
             }
         }
         if let Ok((
