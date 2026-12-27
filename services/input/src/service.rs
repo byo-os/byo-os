@@ -276,7 +276,7 @@ impl Service {
         props.extend(self.trouble.as_ref().map(|t| val("trouble", t.as_str())));
         if props != self.told {
             self.out
-                .batch(|em| em.upsert("input-methods", "all", &props));
+                .batch(|em| em.upsert("input-methods", "methods", &props));
             self.told = props;
         }
     }

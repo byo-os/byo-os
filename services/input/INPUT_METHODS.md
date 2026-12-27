@@ -112,9 +112,9 @@ bytes, and what went wrong to stderr, the last line of which people get to see.
 There is always one object that says what there is:
 
 ```
-+input-methods input:all available="abc=ABC\nkorean=Korean (2-Set)…" missing="Japanese, Chinese" fetching trouble="…"
-.fetch input:all
-.forget input:all
++input-methods input:methods available="abc=ABC\nkorean=Korean (2-Set)…" missing="Japanese, Chinese" fetching trouble="…"
+.fetch input:methods
+.forget input:methods
 ```
 
 - `available` has all sources, one per line: what the setting needs, and what it is called.

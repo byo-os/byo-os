@@ -148,7 +148,7 @@ fn nothing_is_in_the_way_without_a_choice() {
         &out,
         "+setting set-sources domain=input key=sources default=abc",
     );
-    has(&out, "+input-methods all available=");
+    has(&out, "+input-methods methods available=");
     for part in ["+ime", "+shortcut", "+tray-item", "+view", "missing="] {
         lacks(&out, part);
     }
@@ -341,7 +341,7 @@ fn a_download_can_be_cancelled() {
     let mut t = start("zhuyin");
     t.service.loaded(Words::default());
     t.wishes.take();
-    has(&t.send(".fetch input:all"), "+task fetching");
+    has(&t.send(".fetch input:methods"), "+task fetching");
     has(&t.send("!cancel 0 fetching"), "-task fetching");
     t.service.fetched(Progress::default());
     t.service.fetch_ended(Err("It was stopped".into()));
@@ -354,7 +354,7 @@ fn forgetting_what_was_chosen() {
     let mut t = start("pinyin");
     t.service.loaded(words());
     t.wishes.take();
-    t.send(".forget input:all");
+    t.send(".forget input:methods");
     assert_eq!(t.wishes.take(), ["forget", "load"]);
     t.service.loaded(words());
     t.send("!change 1 set-similar-sounds value=true type=bool");
