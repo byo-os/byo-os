@@ -15,6 +15,7 @@ pub mod skins;
 pub mod tailwind;
 pub mod theme;
 
+use bevy::camera::RenderTarget;
 use bevy::ecs::query::QueryData;
 use bevy::prelude::*;
 use bevy::text::LineHeight;
@@ -35,6 +36,7 @@ use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
 use crate::render::group::Effects;
 use crate::render::layer::{LayerRender, layer_material, layer_size, resize_layer_render};
+use crate::scale::Scale;
 use crate::text::{Cut, Dots, Marks};
 use crate::transition::config::{AnimatableProp, TransitionConfig, build_transition_config};
 use crate::transition::state::{ActiveTransitions, AnimatableValue, Values};
@@ -1341,10 +1343,12 @@ pub fn reconcile_layers(
     >,
     mut planes: Query<(&mut Transform, &MeshMaterial3d<StandardMaterial>), With<LayerPlane>>,
     mesh_handles: Query<&Mesh3d, With<LayerPlane>>,
+    mut targets: Query<&mut RenderTarget>,
     mut materials: ResMut<Assets<StandardMaterial>>,
     mut images: ResMut<Assets<Image>>,
     mut meshes: ResMut<Assets<Mesh>>,
     world_scale: Res<WorldScale>,
+    scale: Res<Scale>,
 ) {
     for (props, mut render, mut active) in &mut layers {
         // Parse class once for shared use across sizing, order, transforms, PBR
@@ -1352,15 +1356,20 @@ pub fn reconcile_layers(
 
         // Resize render texture + plane mesh if width/height changed
         let (width, height) = layer_size(props, &class);
+        let has_other_scale = render.scale_factor != scale.drawn;
         resize_layer_render(
             &mut render,
             width,
             height,
+            scale.drawn,
             world_scale.0,
             &mut images,
             &mut meshes,
             &mesh_handles,
         );
+        if has_other_scale && let Ok(mut target) = targets.get_mut(render.camera) {
+            *target = render.target();
+        }
 
         let mut material = layer_material(render.image.clone());
         apply_pbr_props(&mut material, props, &class, world_scale.0);

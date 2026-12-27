@@ -16,7 +16,7 @@ use bevy::prelude::*;
 use bevy::render::render_resource::TextureFormat;
 use bevy::render::view::screenshot::Screenshot;
 use bevy::ui::{CalculatedClip, ComputedStackIndex, UiGlobalTransform};
-use bevy::window::{PrimaryWindow, RequestRedraw};
+use bevy::window::RequestRedraw;
 use byo::Prop;
 
 use crate::id_map::IdMap;
@@ -26,6 +26,7 @@ use crate::props::view::ViewProps;
 use crate::render::group::{DropShadow, Effects, Group, GroupOrigin, aabb, clipped};
 use crate::render::layer::MAX_TEXTURE_SIZE;
 use crate::render::skip::Drawn;
+use crate::scale::Scale;
 use crate::screenshot::Parts;
 
 /// How far around a window its shadow can be seen, in logical pixels
@@ -98,7 +99,7 @@ pub fn take_alone(
     ids: Res<IdMap>,
     nodes: Query<AloneNode>,
     origins: Query<&GroupOrigin>,
-    windows: Query<&Window, With<PrimaryWindow>>,
+    display: Res<Scale>,
     secrets: Secrets,
     drawn: Res<Drawn>,
     locked: Option<Res<crate::locked::Locked>>,
@@ -161,8 +162,7 @@ pub fn take_alone(
         alone: Some(frame),
         spot: None,
     };
-    let scale = windows.single().map_or(1.0, |w| w.scale_factor());
-    let parts = Parts::new(vec![part], None, origin, scale);
+    let parts = Parts::new(vec![part], None, origin, display.drawn);
     commands
         .spawn((Screenshot::image(group.image.clone()), parts))
         .observe(crate::screenshot::answer);
@@ -196,7 +196,7 @@ pub struct Secrets<'w, 's> {
 }
 
 impl Secrets<'_, '_> {
-    /// Where such fields can be seen, in physical pixels of the screen. If the picture is only of
+    /// Where such fields can be seen, in the pixels that are drawn. If the picture is only of
     /// what is `inside` something, others aren't in front of them.
     pub fn rects(&self, inside: Option<Entity>) -> Vec<Rect> {
         let mut found = Vec::new();

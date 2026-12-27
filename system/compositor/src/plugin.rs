@@ -1,6 +1,7 @@
 //! BYO compositor plugin — registers resources, events, and systems.
 
 use bevy::asset::AssetEventSystems;
+use bevy::camera::CameraUpdateSystems;
 use bevy::camera::visibility::VisibilitySystems;
 use bevy::picking::{PickingSystems, events::pointer_events, hover::generate_hovermap};
 use bevy::prelude::*;
@@ -23,6 +24,7 @@ use crate::render::group;
 use crate::render::relief;
 use crate::render::skip::NeedsFrame;
 use crate::resize;
+use crate::scale;
 use crate::scroll;
 use crate::scroll_message;
 use crate::style;
@@ -136,8 +138,16 @@ fn redraw_until_ready(app: &mut App) {
 /// The systems that apply commands and turn props into what Bevy renders.
 /// They don't need a display, so tests can run them.
 pub fn add_object_systems(app: &mut App) {
-    app.init_resource::<style::breakpoint::Breakpoints>();
+    app.init_resource::<style::breakpoint::Breakpoints>()
+        .init_resource::<scale::Scale>();
     app.add_systems(
+        PostUpdate,
+        (scale::tell_display, scale::fit_camera)
+            .after(scale::update_scale)
+            .after(CameraUpdateSystems)
+            .before(UiSystems::Prepare),
+    )
+    .add_systems(
         PreUpdate,
         (commands::process_commands, io::process_deferred_tty).chain(),
     )
@@ -146,6 +156,7 @@ pub fn add_object_systems(app: &mut App) {
         (
             (
                 font::update_fonts,
+                scale::update_scale,
                 style::theme::update_theme,
                 style::theme::tell_theme,
                 style::breakpoint::inherit,
@@ -257,6 +268,7 @@ pub fn add_pointer_events(app: &mut App) {
             (
                 observers::handle_cursor_left,
                 observers::release_stale_captures,
+                observers::send_side_buttons,
             ),
         );
     observers::register_observers(app);

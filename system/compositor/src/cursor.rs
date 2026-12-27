@@ -21,6 +21,7 @@ use crate::events::engine::CaptureState;
 use crate::events::observers::pointer_id_to_i64;
 use crate::id_map::IdMap;
 use crate::props::view::ViewProps;
+use crate::scale;
 use crate::style::resolve_view_props;
 use crate::style::theme::{AppearanceProps, Made};
 
@@ -72,11 +73,54 @@ fn system_icon(name: &str) -> Option<SystemCursorIcon> {
     })
 }
 
-/// A name, `none`, or a buffer and which of its pixels points: `$buf(id) 4 5`.
+/// How much smaller the pointers of programs have to be. They draw them for the whole scale that they
+/// are told, but the size of the UI is not that of pointers.
+fn shrinking(window: &Window) -> f32 {
+    let resolution = &window.resolution;
+    match resolution.scale_factor_override() {
+        Some(shown) => (resolution.base_scale_factor() / scale::whole(shown)).min(1.0),
+        None => 1.0,
+    }
+}
+
+/// A picture of a pointer in another size, and where it points then
+fn resized(image: &Image, hotspot: (u16, u16), by: f32) -> Option<(Image, (u16, u16))> {
+    let old = image.size();
+    let size = (old.as_vec2() * by).round().as_uvec2().max(UVec2::ONE);
+    let mut pixels = ::image::RgbaImage::from_raw(old.x, old.y, image.data.clone()?)?;
+    // What can't be seen has no color to mix with.
+    for pixel in pixels.pixels_mut() {
+        let alpha = u32::from(pixel[3]);
+        for color in &mut pixel.0[..3] {
+            *color = (u32::from(*color) * alpha / 255) as u8;
+        }
+    }
+    let filter = ::image::imageops::FilterType::Triangle;
+    let mut pixels = ::image::imageops::resize(&pixels, size.x, size.y, filter);
+    for pixel in pixels.pixels_mut() {
+        let alpha = u32::from(pixel[3]).max(1);
+        for color in &mut pixel.0[..3] {
+            *color = (u32::from(*color) * 255 / alpha).min(255) as u8;
+        }
+    }
+    let mut new = image.clone();
+    new.texture_descriptor.size.width = size.x;
+    new.texture_descriptor.size.height = size.y;
+    new.data = Some(pixels.into_raw());
+    let place = |at: u16, size: u32| {
+        let at = (f32::from(at) * by).round() as u32;
+        at.min(size - 1) as u16
+    };
+    Some((new, (place(hotspot.0, size.x), place(hotspot.1, size.y))))
+}
+
+/// A name, `none`, or a buffer and which of its pixels points: `$buf(id) 4 5`. `shrinking` is for
+/// the picture in a buffer.
 fn parse(
     cursor: &str,
     ids: &IdMap,
     pictures: &Query<&Picture>,
+    shrinking: f32,
     known: &mut KnownImages,
     images: &mut ResMut<Assets<Image>>,
 ) -> Option<Cursor> {
@@ -94,9 +138,15 @@ fn parse(
         at.min(size.saturating_sub(1)) as u16
     };
     let hotspot = (hotspot(picture.size.x), hotspot(picture.size.y));
+    let small = picture.small.as_ref()?;
+    let other = (shrinking < 1.0).then(|| resized(small, hotspot, shrinking));
+    let (image, hotspot) = match other.flatten() {
+        Some((image, hotspot)) => (known.handle(images, &image), hotspot),
+        None => (known.handle(images, small), hotspot),
+    };
     Some(Cursor::Icon(CursorIcon::Custom(CustomCursor::Image(
         CustomCursorImage {
-            handle: known.handle(images, picture.small.as_ref()?),
+            handle: image,
             hotspot,
             ..default()
         },
@@ -385,7 +435,8 @@ pub fn update_cursor(
             && (props.cursor.is_some() || props.class.is_some())
             && let Some(name) = resolve_view_props(props).cursor
         {
-            cursor = parse(&name, &ids, &pictures, &mut known, &mut images);
+            let by = shrinking(window);
+            cursor = parse(&name, &ids, &pictures, by, &mut known, &mut images);
             break;
         }
         entity = parents.get(e).ok().map(|p| p.parent());
@@ -396,7 +447,9 @@ pub fn update_cursor(
         options.visible = visible;
     }
     if let Cursor::Icon(new) = cursor {
-        let new = pointers.icon(new, window.scale_factor(), &mut images);
+        // Pointers have a size of their own, whatever that of the rest is.
+        let density = window.resolution.base_scale_factor();
+        let new = pointers.icon(new, density, &mut images);
         if icon != Some(&new) {
             commands.entity(primary).insert(new);
         }
@@ -406,6 +459,33 @@ pub fn update_cursor(
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn pointers_of_programs_keep_their_size() {
+        let mut window = Window::default();
+        assert_eq!(shrinking(&window), 1.0);
+        let resolution = &mut window.resolution;
+        resolution.set_scale_factor_override(Some(1.5));
+        assert_eq!(shrinking(&window), 0.5);
+        window.resolution.set_scale_factor_override(Some(0.75));
+        assert_eq!(shrinking(&window), 1.0);
+
+        let extent = bevy::render::render_resource::Extent3d {
+            width: 4,
+            height: 2,
+            ..default()
+        };
+        let image = Image::new(
+            extent,
+            bevy::render::render_resource::TextureDimension::D2,
+            [200, 100, 0, 255].repeat(8),
+            bevy::render::render_resource::TextureFormat::Rgba8UnormSrgb,
+            bevy::asset::RenderAssetUsages::MAIN_WORLD,
+        );
+        let (new, hotspot) = resized(&image, (3, 1), 0.5).unwrap();
+        assert_eq!((new.size(), hotspot), (UVec2::new(2, 1), (1, 0)));
+        assert_eq!(new.data.unwrap(), [200, 100, 0, 255].repeat(2));
+    }
 
     #[test]
     fn shaking() {

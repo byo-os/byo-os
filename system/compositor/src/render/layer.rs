@@ -4,6 +4,7 @@ use crate::components::LayerPlane;
 use crate::plugin::WorldScale;
 use crate::props::layer::LayerProps;
 use crate::props::types::{ByoTextureFormat, ByoVal};
+use crate::scale::Scale;
 use crate::style::tailwind::TransformStyle;
 use bevy::asset::RenderAssetUsages;
 use bevy::camera::{Hdr, ImageRenderTarget, RenderTarget};
@@ -12,7 +13,6 @@ use bevy::ecs::lifecycle::HookContext;
 use bevy::ecs::world::DeferredWorld;
 use bevy::prelude::*;
 use bevy::render::render_resource::{Extent3d, TextureDimension, TextureUsages};
-use bevy::window::PrimaryWindow;
 
 /// Tracks the render pipeline entities for a layer. They go away with it, and
 /// with them the texture and everything in the layer.
@@ -34,8 +34,18 @@ pub struct LayerRender {
     pub height: u32,
     /// Texture format (needed for resize re-creation).
     pub format: ByoTextureFormat,
-    /// Scale factor at creation time (for physical pixel calculation).
+    /// How many pixels are drawn for a logical one.
     pub scale_factor: f32,
+}
+
+impl LayerRender {
+    /// What its camera draws into
+    pub fn target(&self) -> RenderTarget {
+        RenderTarget::Image(ImageRenderTarget {
+            handle: self.image.clone(),
+            scale_factor: self.scale_factor,
+        })
+    }
 }
 
 fn despawn_layer_render(mut world: DeferredWorld, context: HookContext) {
@@ -111,11 +121,7 @@ pub fn layer_material(texture: Handle<Image>) -> StandardMaterial {
 /// HiDPI crispness. The 3D plane uses logical dimensions to match the Camera3d's
 /// ScalingMode::WindowSize coordinate space.
 pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender {
-    let scale_factor = world
-        .query_filtered::<&Window, With<PrimaryWindow>>()
-        .iter(world)
-        .next()
-        .map_or(1.0, |w| w.scale_factor());
+    let scale_factor = world.resource::<Scale>().drawn;
     let world_scale = world.resource::<WorldScale>().0;
 
     let class = TransformStyle::from_class(props.class.as_deref());
@@ -204,24 +210,27 @@ pub fn spawn_layer_render(world: &mut World, props: &LayerProps) -> LayerRender 
 
 /// Resize a layer's render texture and 3D plane mesh in place.
 /// Keeps the same asset handles so Camera and Material auto-update.
+#[allow(clippy::too_many_arguments)]
 pub fn resize_layer_render(
     render: &mut LayerRender,
     new_width: u32,
     new_height: u32,
+    scale_factor: f32,
     world_scale: f32,
     images: &mut Assets<Image>,
     meshes: &mut Assets<Mesh>,
     mesh_handles: &Query<&Mesh3d, With<LayerPlane>>,
 ) {
-    let new_width = usable_size(new_width, render.scale_factor);
-    let new_height = usable_size(new_height, render.scale_factor);
-    if render.width == new_width && render.height == new_height {
+    let new_width = usable_size(new_width, scale_factor);
+    let new_height = usable_size(new_height, scale_factor);
+    let has_same_scale = render.scale_factor == scale_factor;
+    if render.width == new_width && render.height == new_height && has_same_scale {
         return;
     }
 
     // 1. Resize the render texture (same handle, replace contents).
     if let Some(mut image) = images.get_mut(&render.image) {
-        *image = layer_texture(new_width, new_height, render.scale_factor, &render.format);
+        *image = layer_texture(new_width, new_height, scale_factor, &render.format);
     }
 
     // 2. Resize the 3D plane mesh (same handle, replace contents).
@@ -234,4 +243,5 @@ pub fn resize_layer_render(
 
     render.width = new_width;
     render.height = new_height;
+    render.scale_factor = scale_factor;
 }

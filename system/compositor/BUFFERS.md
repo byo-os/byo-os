@@ -40,6 +40,9 @@ is blue, green, red, alpha.
 
 A view can show a part of a buffer: `background-image-source="x y width height"`.
 
+How many pixels to draw for a logical one is the `scale` in `!resize`. It is always a whole number. If the display has
+another scale, the compositor makes the picture smaller, see [`SCALE.md`](SCALE.md).
+
 Small buffers in shared memory, up to 256 pixels wide and high, can also be mouse cursors:
 `cursor="$buf(id) 4 5"`, where the numbers are the pixel that points. Otherwise, `cursor` is
 one of the names that CSS has, or `none`.
@@ -115,7 +118,7 @@ The other way around, the compositor shares what is on the screen where a view i
 
 It is that of the next frame, with everything that is in front of the view. For all of the screen, use a view that
 fills it. The program should open the memory soon, as only the last few pictures are kept. `scale` is how many pixels
-there are for a logical one.
+there are for a logical one. It can be something such as 1.5, as these are the pixels of the [display](SCALE.md).
 
 | Prop | |
 |---|---|

@@ -8,7 +8,7 @@ use bevy::input::keyboard::KeyCode;
 use bevy::input::mouse::{MouseButton, MouseScrollUnit};
 use bevy::picking::backend::HitData;
 use bevy::picking::hover::HoverMap;
-use bevy::picking::pointer::PointerId;
+use bevy::picking::pointer::{PointerId, PointerLocation};
 use bevy::prelude::*;
 use bevy::ui::{OverflowAxis, ScrollPosition, UiGlobalTransform};
 use bevy::window::CursorLeft;
@@ -784,6 +784,31 @@ fn on_pointer_up(mut event: On<PointerRelease>, dispatcher: Dispatcher) {
         Some(bevy_button(event.button)),
         false,
     );
+}
+
+/// The buttons at the side of a mouse, which Bevy's pointers don't have. They are only an `auxclick`, as
+/// nobody holds something with them.
+pub fn send_side_buttons(
+    dispatcher: Dispatcher,
+    hover: Res<HoverMap>,
+    pointers: Query<(&PointerId, &PointerLocation)>,
+) {
+    let buttons = [
+        (MouseButton::Back, Button::Back),
+        (MouseButton::Forward, Button::Forward),
+    ];
+    let mouse = PointerId::Mouse;
+    for (_, button) in buttons
+        .into_iter()
+        .filter(|(b, _)| dispatcher.mouse_buttons.just_pressed(*b))
+    {
+        let place = pointers.iter().find(|(id, _)| **id == mouse);
+        let place = place.and_then(|(_, place)| place.location.as_ref());
+        if let (Some(entity), Some(place)) = (gesture::front(&hover, &mouse), place) {
+            let kind = EventKind::AuxClick;
+            dispatcher.send(entity, kind, &mouse, place.position, Some(button), false);
+        }
+    }
 }
 
 fn on_pointer_move(mut event: On<PointerMove>, dispatcher: Dispatcher) {

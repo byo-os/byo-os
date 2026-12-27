@@ -304,6 +304,29 @@ fn answer(app: &mut App, output: &Output, ack: &str) -> Vec<String> {
 }
 
 #[test]
+fn buttons_at_the_side_of_a_mouse() {
+    use ButtonState::{Pressed, Released};
+    let (mut app, output) = app_with_output();
+    send(
+        &mut app,
+        "+view p class=flex events=auxclick { +view a width=100 height=100 events=\"pointerdown, pointerup\" }",
+    );
+    mouse(&mut app, 50.0, 50.0, None);
+    mouse(&mut app, 50.0, 50.0, Some((MouseButton::Back, Pressed)));
+    let sent = output.take_now();
+    assert!(
+        sent.contains("!auxclick 0 p") && sent.contains("button=3"),
+        "{sent}"
+    );
+    mouse(&mut app, 50.0, 50.0, Some((MouseButton::Back, Released)));
+    let sent = output.take_now();
+    assert!(
+        !sent.contains("click") && !sent.contains("pointer"),
+        "{sent}"
+    );
+}
+
+#[test]
 fn captured_pointer() {
     const LEFT: MouseButton = MouseButton::Left;
     const RIGHT: MouseButton = MouseButton::Right;
@@ -2077,6 +2100,67 @@ fn text_that_is_cut_off() {
     }
 }
 
+/// The first kana that someone types is from another font, which may be higher.
+#[test]
+fn letters_of_other_fonts_dont_move_the_line() {
+    let (mut app, _) = app_with_output();
+    let texts = |class: &str| {
+        format!(
+            "+text _ class=\"{class}\" content=Hkab +text _ class=\"{class}\" content=\"Hkabｋ漢字かな\""
+        )
+    };
+    let all = [
+        texts("text-lg leading-none"),
+        texts("text-sm"),
+        texts("text-base leading-7"),
+    ];
+    let all = all.join(" ");
+    send(
+        &mut app,
+        &format!("+view v class=\"flex-col items-start\" {{ {all} }}"),
+    );
+    for _ in 0..60 {
+        std::thread::sleep(Duration::from_millis(10));
+        app.update();
+    }
+    let world = app.world_mut();
+    let mut found = world.query::<(
+        Entity,
+        &bevy::text::ComputedTextBlock,
+        &bevy::text::TextLayoutInfo,
+        &ComputedNode,
+    )>();
+    let mut found: Vec<_> = found
+        .iter(world)
+        .filter(|f| !f.2.glyphs.is_empty())
+        .collect();
+    found.sort_by(|a, b| a.0.cmp(&b.0));
+    assert_eq!(found.len(), 6);
+    for pair in found.chunks_mut(2) {
+        // Which one was made first isn't said.
+        pair.sort_by_key(|f| f.2.glyphs.len());
+        let [
+            (_, plain, plain_info, plain_node),
+            (_, mixed, mixed_info, mixed_node),
+        ] = pair
+        else {
+            unreachable!();
+        };
+        let count = |i: &bevy::text::TextLayoutInfo| i.glyphs.len();
+        assert!(
+            count(mixed_info) > count(plain_info),
+            "{} {}",
+            count(mixed_info),
+            count(plain_info)
+        );
+        assert_eq!(plain.line_box(0), mixed.line_box(0));
+        assert_eq!(plain_node.size.y, mixed_node.size.y);
+        for (a, b) in plain_info.glyphs.iter().zip(&mixed_info.glyphs) {
+            assert_eq!(a.position, b.position);
+        }
+    }
+}
+
 /// The value of a prop in what was written
 fn value(out: &str, name: &str) -> f32 {
     let rest = out
@@ -3497,4 +3581,81 @@ fn small_groups_are_drawn_with_more_pixels() {
     send(&mut app, "@view r scale=1");
     app.update();
     assert!(app.world().get::<Group>(find(&app, "r").unwrap()).is_none());
+}
+
+#[test]
+fn the_size_of_everything() {
+    use crate::render::detail::Drawing;
+    use crate::scale::Scale;
+    use bevy::camera::RenderTarget;
+
+    let (mut app, output) = app_with_output();
+    let main = Camera {
+        order: 1,
+        computed: bevy::camera::ComputedCameraValues {
+            target_info: Some(bevy::camera::RenderTargetInfo {
+                physical_size: UVec2::new(1280, 720),
+                scale_factor: 1.0,
+            }),
+            ..default()
+        },
+        ..default()
+    };
+    let main = app.world_mut().spawn((Camera3d::default(), main)).id();
+    send(
+        &mut app,
+        "+view v class=\"w-full h-full\" +layer l width=100 height=50",
+    );
+    let drawn = |app: &App| {
+        let info = app.world().get::<Camera>(main).unwrap().computed.clone();
+        let info = info.target_info.unwrap();
+        (info.physical_size, info.scale_factor)
+    };
+    let window = |app: &mut App| {
+        let mut windows = app.world_mut().query::<&Window>();
+        let window = windows.single(app.world()).unwrap();
+        (window.scale_factor(), window.width())
+    };
+    let layer = |app: &App| {
+        let render = get::<LayerRender>(app, "l");
+        let images = app.world().resource::<Assets<Image>>();
+        let target = app.world().get::<RenderTarget>(render.camera).unwrap();
+        let RenderTarget::Image(target) = target else {
+            panic!("it has an image");
+        };
+        let image = images.get(&render.image).unwrap();
+        assert_eq!(target.scale_factor, render.scale_factor);
+        (image.size(), render.width)
+    };
+    assert_eq!(drawn(&app), (UVec2::new(1280, 720), 1.0));
+    assert_eq!(window(&mut app), (1.0, 1280.0));
+
+    send(&mut app, "+display-settings s:display scale=1.25");
+    assert_eq!(window(&mut app), (1.25, 1024.0));
+    assert_eq!(drawn(&app), (UVec2::new(1280, 720), 1.25));
+    assert_eq!(layer(&app), (UVec2::new(125, 62), 100));
+    assert!(!app.world().entity(main).contains::<Drawing>());
+    let told = output.take_now();
+    let wanted = "+display display width=1280 height=720 pixel-ratio=1 scale=1.25 drawn-scale=1.25";
+    assert!(told.contains(wanted), "{told}");
+
+    // The camera draws more, but nobody notices anything of that.
+    send(&mut app, "@display-settings s:display rendering=composited");
+    app.update();
+    assert_eq!(window(&mut app), (1.25, 1024.0));
+    assert_eq!(drawn(&app), (UVec2::new(2048, 1152), 2.0));
+    assert_eq!(layer(&app), (UVec2::new(200, 100), 100));
+    let node = get::<ComputedNode>(&app, "v");
+    assert_eq!(node.inverse_scale_factor, 0.5);
+    assert_eq!(node.size(), Vec2::new(2048.0, 1152.0));
+    let drawing = app.world().get::<Drawing>(main).unwrap();
+    assert_eq!(drawing.reduction(), Some((Vec2::ZERO, 1.6)));
+    assert!(output.take_now().contains("scale=1.25 drawn-scale=2"));
+
+    send(&mut app, "-display-settings s:display");
+    app.update();
+    assert_eq!(window(&mut app), (1.0, 1280.0));
+    assert_eq!(drawn(&app), (UVec2::new(1280, 720), 1.0));
+    assert_eq!(*app.world().resource::<Scale>(), Scale::default());
+    assert!(!app.world().entity(main).contains::<Drawing>());
 }

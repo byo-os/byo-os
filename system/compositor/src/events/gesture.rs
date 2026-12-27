@@ -295,7 +295,7 @@ pub fn build_touchpads(app: &mut App) {
 }
 
 /// What is in front, of all that a pointer is over
-fn front(hover: &HoverMap, pointer: &PointerId) -> Option<Entity> {
+pub(super) fn front(hover: &HoverMap, pointer: &PointerId) -> Option<Entity> {
     let hits = hover.get(pointer)?;
     let front = hits.iter().min_by(|a, b| a.1.depth.total_cmp(&b.1.depth));
     front.map(|(entity, _)| *entity)

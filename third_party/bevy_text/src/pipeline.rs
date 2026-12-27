@@ -11,7 +11,7 @@ use bevy_platform::hash::FixedHasher;
 use bevy_reflect::{std_traits::ReflectDefault, Reflect};
 use core::hash::BuildHasher;
 use parley::style::{OverflowWrap, TextWrapMode, WordBreak};
-use parley::{Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
+use parley::{FontFamily, FontFamilyName, Alignment, AlignmentOptions, Layout, PositionedLayoutItem, StyleProperty};
 use swash::FontRef;
 
 use crate::{
@@ -84,6 +84,7 @@ impl TextPipeline {
         base_rem_size: RemSize,
     ) -> Result<(), TextError> {
         computed.entities.clear();
+        computed.struts.clear();
         computed.needs_rerender = false;
         computed.uses_rem_sizes = false;
         computed.uses_viewport_sizes = false;
@@ -209,6 +210,9 @@ impl TextPipeline {
                 }
             }
 
+            // BYO/OS: see `ComputedTextBlock::line_box`.
+            let mut probes: Vec<(u32, FontFamily<'static>, f32, &TextFont)> = Vec::new();
+
             let mut start = 0;
             for section in sections.drain(..) {
                 match section.text_item {
@@ -228,6 +232,14 @@ impl TextPipeline {
                         }
 
                         let resolved_family = text_font.font.resolve_font_family(fonts)?;
+
+                        // All fonts have the letters of ASCII.
+                        if !text.is_ascii()
+                            && let Some(first) = first_family(&resolved_family)
+                        {
+                            let index = section.index as u32;
+                            probes.push((index, first, section.logical_font_size, text_font));
+                        }
 
                         builder.push(StyleProperty::FontFamily(resolved_family), range.clone());
                         builder.push(
@@ -282,6 +294,25 @@ impl TextPipeline {
 
             builder.build_into(layout, text);
             layout_with_bounds(layout, bounds, justify);
+            for (index, family, size, font) in probes {
+                let mut probe = Layout::new();
+                let mut builder =
+                    layout_cx
+                        .0
+                        .ranged_builder(&mut (*font_cx), " ", scale_factor, true);
+                builder.push_default(StyleProperty::FontFamily(family));
+                builder.push_default(StyleProperty::FontSize(size));
+                builder.push_default(StyleProperty::FontWeight(font.weight.into()));
+                builder.push_default(StyleProperty::FontWidth(font.width.into()));
+                builder.push_default(StyleProperty::FontStyle(font.style.into()));
+                builder.push_default(StyleProperty::FontVariations((&font.font_variations).into()));
+                builder.build_into(&mut probe, " ");
+                probe.break_all_lines(None);
+                if let Some(line) = probe.get(0) {
+                    let metrics = line.metrics();
+                    computed.struts.push((index, metrics.ascent, metrics.descent));
+                }
+            }
             Ok(())
         };
 
@@ -354,11 +385,17 @@ impl TextPipeline {
         computed.needs_rerender = false;
         layout_info.clear();
 
-        let layout = &mut computed.layout;
-        layout_with_bounds(layout, bounds, justify);
+        layout_with_bounds(&mut computed.layout, bounds, justify);
+        let layout = &computed.layout;
         layout_info.scale_factor = layout.scale();
 
         for (line_index, line) in layout.lines().enumerate() {
+            // BYO/OS: letters of other fonts don't move the line.
+            let line_box = computed.line_box(line_index);
+            let line_shift = line_box.map_or(0.0, |b| b.baseline - line.metrics().baseline);
+            // Lines that are centered or at the right start at a whole pixel, too, so that they aren't blurred.
+            let start = line.metrics().offset;
+            let start_shift = start.round() - start;
             for item in line.items() {
                 match item {
                     PositionedLayoutItem::GlyphRun(glyph_run) => {
@@ -428,7 +465,7 @@ impl TextPipeline {
                                 }
                             };
 
-                            let glyph_pos = Vec2::new(glyph.x, glyph.y);
+                            let glyph_pos = Vec2::new(glyph.x + start_shift, glyph.y + line_shift);
                             let size = atlas_info.rect.size();
 
                             layout_info.glyphs.push(PositionedGlyph {
@@ -453,10 +490,10 @@ impl TextPipeline {
                                 glyph_run.offset() + glyph_run.advance(),
                                 line.metrics().block_max_coord,
                             ),
-                            strikethrough_y: glyph_run.baseline()
+                            strikethrough_y: glyph_run.baseline() + line_shift
                                 - run.metrics().strikethrough_offset,
                             strikethrough_thickness: run.metrics().strikethrough_size,
-                            underline_y: glyph_run.baseline() - run.metrics().underline_offset,
+                            underline_y: glyph_run.baseline() + line_shift - run.metrics().underline_offset,
                             underline_thickness: run.metrics().underline_size,
                         });
                     }
@@ -479,6 +516,19 @@ impl TextPipeline {
 
         Ok(())
     }
+}
+
+/// BYO/OS: the font that a text is meant to have, without those for the letters that are missing in it
+fn first_family(family: &FontFamily<'_>) -> Option<FontFamily<'static>> {
+    let name = match family {
+        FontFamily::Single(name) => name,
+        FontFamily::List(all) => all.first()?,
+        FontFamily::Source(_) => return None,
+    };
+    Some(FontFamily::Single(match name {
+        FontFamilyName::Named(name) => FontFamilyName::Named(name.clone().into_owned().into()),
+        FontFamilyName::Generic(generic) => FontFamilyName::Generic(*generic),
+    }))
 }
 
 /// Render information for a corresponding text block.

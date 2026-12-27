@@ -107,7 +107,8 @@ impl Raster {
     }
 }
 
-/// On the camera of a group: what it draws, and what of that ends up in the texture of the group.
+/// On the camera of a group: what it draws, and what of that ends up in the texture of the group. The
+/// main camera has one if it draws with more pixels than the display has, see [`crate::scale`].
 #[derive(Component, Clone, Copy, Debug, Default, PartialEq)]
 pub struct Drawing {
     pub drawn: Raster,

@@ -64,15 +64,20 @@ pub enum Button {
     Middle,
     /// Secondary (right click)
     Secondary,
+    /// At the side of a mouse
+    Back,
+    Forward,
 }
 
 impl Button {
-    /// Wire format value: 0=primary, 1=middle, 2=secondary.
+    /// Wire format value: 0=primary, 1=middle, 2=secondary, 3=back, 4=forward.
     pub fn wire_value(self) -> i8 {
         match self {
             Button::Primary => 0,
             Button::Middle => 1,
             Button::Secondary => 2,
+            Button::Back => 3,
+            Button::Forward => 4,
         }
     }
 
@@ -82,6 +87,8 @@ impl Button {
             Button::Primary => 1,
             Button::Middle => 4,
             Button::Secondary => 2,
+            Button::Back => 8,
+            Button::Forward => 16,
         }
     }
 }

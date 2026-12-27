@@ -324,6 +324,24 @@ const WIDGETS: &[(&str, &str)] = &[
         "document-tab-dragged",
         "rounded-lg bg-control border border-control-line shadow-lg",
     ),
+    // Those next to a toolbar, with `variant=bubble`. The first is behind the active one, and moves.
+    (
+        "document-tab-bubble",
+        "rounded-full bubble mirror-160 film-60 bg-control/50 inside-fg-normal",
+    ),
+    (
+        "document-tab-bubble-solid",
+        "bg-raised/90 shadow-md inside-fg-normal",
+    ),
+    (
+        "document-tab-bubble-item",
+        "rounded-full transition-colors duration-150",
+    ),
+    ("document-tab-bubble-hover", "bg-control-hover/40"),
+    (
+        "document-tab-bubble-dragged",
+        "rounded-full bg-raised/95 border border-control-line shadow-lg",
+    ),
     ("separator", "bg-line"),
     ("toolbar", ""),
     // Behind a toolbar with content below it, and half as high again: it only fades where the toolbar ends.
@@ -437,6 +455,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("list-detail-label", "text-fg-muted"),
     ("list-detail-label-selected", ""),
     ("group-box", ""),
+    ("source-list", ""),
     ("side-item", "rounded-lg"),
     ("side-item-selected", "bg-control"),
     ("tab-page", ""),
@@ -517,6 +536,7 @@ const WINDOWS: &[(&str, &str)] = &[
     ("window-button-hover", ""),
     ("window-button-inactive", ""),
     ("window-frame-active", ""),
+    ("window-frame-box", ""),
     ("titlebar-lines", ""),
     ("titlebar-lines-active", ""),
 ];

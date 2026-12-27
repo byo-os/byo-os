@@ -20,6 +20,7 @@ use crate::io::StdoutEmitter;
 use crate::pointer::Pointer;
 use crate::render::group::arrange_groups;
 use crate::render::skip::Drawn;
+use crate::scale::Scale;
 
 pub struct ScreenshotPlugin;
 
@@ -185,6 +186,7 @@ pub struct Screen<'w, 's> {
         With<PrimaryWindow>,
     >,
     locked: Option<Res<'w, crate::locked::Locked>>,
+    display: Res<'w, Scale>,
     images: Res<'w, Assets<Image>>,
     drawn: Res<'w, Drawn>,
     last_pointer: ResMut<'w, LastPointer>,
@@ -241,7 +243,10 @@ pub fn take(
     if screen.locked.is_none() {
         (screen.recording).note(due.len(), has_since, is_waiting, &emitter);
     }
-    let scale = window.map_or(1.0, |w| w.0.scale_factor());
+    let display = *screen.display;
+    let scale = display.shown;
+    // The pointer has its own size, whatever that of the rest is.
+    let density = window.map_or(1.0, |w| w.0.resolution.base_scale_factor());
     for ScreenshotRequest {
         target,
         seq,
@@ -263,7 +268,9 @@ pub fn take(
         };
         let half = node.size() / 2.0;
         let corners = [-half, half].map(|p| transform.transform_point2(p).max(Vec2::ZERO));
-        let whole = Rect::from_corners(corners[0], corners[1]);
+        let whole = display.on_display(Rect::from_corners(corners[0], corners[1]));
+        let secrets = screen.secrets.rects(None);
+        let secrets = secrets.into_iter().map(|r| display.on_display(r));
         let spot = around.map(|a| (a.spot(spot), a));
         let part = match (spot, area) {
             (Some((spot, around)), _) => around.rect(spot).intersect(whole),
@@ -277,7 +284,7 @@ pub fn take(
             seq,
             area: Rect::from_corners(part.min.round(), part.max.round()),
             has_pointer,
-            secrets: screen.secrets.rects(None),
+            secrets: secrets.collect(),
             alone: None,
             spot: spot.map(|(spot, _)| spot),
         });
@@ -289,9 +296,9 @@ pub fn take(
         }
         let pointer = pointer.filter(|_| has_pointer).and_then(|(at, icon)| {
             let known = &mut screen.last_pointer.picture;
-            if !matches!(known, Some((i, s, _)) if *i == icon && *s == scale) {
-                let pointer = Pointer::of(&icon, &screen.images, scale).map(Arc::new);
-                *known = Some((icon, scale, pointer));
+            if !matches!(known, Some((i, d, _)) if *i == icon && *d == density) {
+                let pointer = Pointer::of(&icon, &screen.images, density).map(Arc::new);
+                *known = Some((icon, density, pointer));
             }
             Some((at, known.as_ref()?.2.clone()?))
         });

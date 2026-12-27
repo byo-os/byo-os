@@ -9,7 +9,8 @@
 //! Shadows of groups are blurred the same way, but from what is in the group, before the pass.
 //!
 //! The cameras of groups that are scaled down draw more pixels than their texture has, see
-//! [`super::detail`]. [`reduce`] makes the average of them.
+//! [`super::detail`]. [`reduce`] makes the average of them. The main camera can do the same for all
+//! of the display, see [`crate::scale`].
 
 use std::collections::{HashMap, HashSet};
 
@@ -81,7 +82,10 @@ impl Plugin for GroupPlugin {
             )
             .add_systems(
                 Core3d,
-                ui_pass.after(Core3dSystems::PostProcess).before(upscaling),
+                (
+                    ui_pass.after(Core3dSystems::PostProcess).before(upscaling),
+                    reduce.after(upscaling),
+                ),
             );
     }
 
@@ -387,7 +391,7 @@ fn init_reduce_pipeline(
     });
 }
 
-/// How to reduce what groups have drawn, by camera.
+/// How to reduce what groups or the main camera have drawn, by camera.
 #[derive(Resource, Default)]
 struct Reductions(MainEntityHashMap<(Buffer, CachedRenderPipelineId)>);
 

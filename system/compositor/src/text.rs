@@ -137,6 +137,17 @@ fn rect_of(b: BoundingBox) -> Rect {
     Rect::new(b.x0 as f32, b.y0 as f32, b.x1 as f32, b.y1 as f32)
 }
 
+/// As high as the line that it is in, without what letters from other fonts add to that
+fn in_line(block: &ComputedTextBlock, rect: Rect) -> Rect {
+    let y = rect.center().y;
+    let is_after = |l: &parley::Line<TextBrush>| l.metrics().block_max_coord > y;
+    let line = block.buffer().lines().position(|l| is_after(&l));
+    match line.and_then(|line| block.line_box(line)) {
+        Some(line) => Rect::new(rect.min.x, line.min, rect.max.x, line.max),
+        None => rect,
+    }
+}
+
 /// Everything about a text that has been laid out
 type Laid = (
     &'static ByoNode,
@@ -171,7 +182,7 @@ pub fn caret_in_window(
     transform: &UiGlobalTransform,
     index: usize,
 ) -> Rect {
-    let rect = caret_box(block.buffer(), byte_of(content, index));
+    let rect = in_line(block, caret_box(block.buffer(), byte_of(content, index)));
     let to = Affine2::from(*transform) * Affine2::from_translation(node.content_box().min);
     Rect::from_corners(to.transform_point2(rect.min), to.transform_point2(rect.max))
 }
@@ -317,7 +328,7 @@ fn shorten(
             for n in 0..3 {
                 let min = Vec2::new(
                     end + step * n as f32 + (step - dot) / 2.0 + 1.0,
-                    metrics.baseline - dot,
+                    block.line_box(i).map_or(metrics.baseline, |b| b.baseline) - dot,
                 );
                 new.push(Drawn {
                     rect: Rect::from_corners(min, min + Vec2::splat(dot)),
@@ -357,9 +368,7 @@ fn place_marks(
         let text = props.content.as_deref().unwrap_or_default();
         let scale = 1.0 / node.inverse_scale_factor;
         let all = marks.0.iter();
-        let new: Vec<_> = all
-            .flat_map(|m| m.draw(text, block.buffer(), scale))
-            .collect();
+        let new: Vec<_> = all.flat_map(|m| m.draw(text, block, scale)).collect();
         if new != drawn.0 {
             drawn.0 = new;
             // Only what Bevy knows to have changed is drawn again.
@@ -369,7 +378,8 @@ fn place_marks(
 }
 
 impl Mark {
-    fn draw(&self, text: &str, layout: &Layout<TextBrush>, scale: f32) -> Vec<Drawn> {
+    fn draw(&self, text: &str, block: &ComputedTextBlock, scale: f32) -> Vec<Drawn> {
+        let layout = block.buffer();
         let (start, end) = (
             byte_of(text, self.range.start),
             byte_of(text, self.range.end),
@@ -387,7 +397,7 @@ impl Mark {
             if self.range.is_empty()
                 && let Some(color) = self.color
             {
-                let caret = caret_box(layout, start);
+                let caret = in_line(block, caret_box(layout, start));
                 let width = (self.width * scale).round().max(1.0);
                 // It takes the place of no letter, so it is half in both.
                 let x = (caret.min.x - width / 2.0).round();
@@ -398,7 +408,7 @@ impl Mark {
         }
         let at = |byte| Cursor::from_byte_index(layout, byte, Affinity::Downstream);
         for (part, _) in Selection::new(at(start), at(end)).geometry(layout) {
-            let rect = rect_of(part);
+            let rect = in_line(block, rect_of(part));
             if let Some(color) = self.color {
                 draw(rect, color, self.radius * scale, false);
             }

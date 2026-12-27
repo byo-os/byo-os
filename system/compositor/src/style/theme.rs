@@ -4,7 +4,6 @@
 use std::sync::Arc;
 
 use bevy::prelude::*;
-use bevy::window::PrimaryWindow;
 use byo::{FromProps, Prop};
 
 use super::look::{Look, Palette, PaletteProps, SkinProps};
@@ -17,6 +16,7 @@ use crate::props::tty::TtyProps;
 use crate::props::types::ByoColor;
 use crate::props::view::ViewProps;
 use crate::props::window::WindowProps;
+use crate::scale::Scale;
 
 #[derive(Debug, Clone, PartialEq)]
 pub struct Theme {
@@ -561,7 +561,7 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
-    display: Query<&Window, With<PrimaryWindow>>,
+    scale: Res<Scale>,
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -580,7 +580,7 @@ pub fn update_theme(
         let new = || Arc::new(Look::new(sorted(palettes.iter()), sorted(skins.iter())));
         *look = has_any.then(new);
     }
-    let density = display.single().map_or(1.0, Window::scale_factor);
+    let density = scale.drawn;
     let last = sorted(appearances.iter()).last();
     let theme = match last {
         Some(props) => Theme::new(props, density, look.clone()),

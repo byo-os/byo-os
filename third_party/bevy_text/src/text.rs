@@ -66,6 +66,65 @@ pub struct ComputedTextBlock {
     // Used by dependents to determine if they should update a text block on changes to
     // the rem size.
     pub(crate) uses_rem_sizes: bool,
+    // BYO/OS: ascent and descent of the first font of sections, which may have letters from other fonts.
+    pub(crate) struts: SmallVec<[(u32, f32, f32); 1]>,
+}
+
+/// BYO/OS: where a line is, as its own fonts say
+#[derive(Debug, Clone, Copy, PartialEq)]
+pub struct LineBox {
+    /// The top
+    pub min: f32,
+    /// The bottom
+    pub max: f32,
+    /// What letters stand on
+    pub baseline: f32,
+}
+
+impl ComputedTextBlock {
+    /// BYO/OS: where a line is. Letters that come from another font, as the first one of a text doesn't have them, make no
+    /// difference, as in CSS. Parley moves everything if those are higher, so lines would jump while someone types.
+    pub fn line_box(&self, line: usize) -> Option<LineBox> {
+        let line = self.layout.get(line)?;
+        let metrics = line.metrics();
+        let as_it_is = LineBox {
+            min: metrics.block_min_coord,
+            max: metrics.block_max_coord,
+            baseline: metrics.baseline,
+        };
+        if self.struts.is_empty() {
+            return Some(as_it_is);
+        }
+        let (mut ascent, mut descent, mut is_other) = (0.0f32, 0.0f32, false);
+        for item in line.items() {
+            // What is in a box may need the space.
+            let parley::PositionedLayoutItem::GlyphRun(run) = item else {
+                return Some(as_it_is);
+            };
+            let section = run.style().brush.section_index;
+            let strut = self.struts.iter().find(|s| s.0 == section);
+            is_other |= strut.is_some();
+            let own = run.run().metrics();
+            let (_, up, down) = strut.copied().unwrap_or((section, own.ascent, own.descent));
+            (ascent, descent) = (ascent.max(up), descent.max(down));
+        }
+        if !is_other {
+            return Some(as_it_is);
+        }
+        // The same as in Parley, which rounds them
+        let above = |ascent: f32, descent: f32| {
+            let leading = metrics.line_height - (ascent.round() + descent.round());
+            ((leading * 0.5).floor(), leading.round() - (leading * 0.5).floor())
+        };
+        let top = metrics.baseline - metrics.ascent.round() - above(metrics.ascent, metrics.descent).0;
+        let (over, under) = above(ascent, descent);
+        let baseline = top + over + ascent.round();
+        Some(LineBox {
+            min: baseline - ascent.round() - over.max(0.0),
+            max: baseline + descent.round() + under.max(0.0),
+            baseline,
+        })
+    }
 }
 
 impl Debug for ComputedTextBlock {
@@ -116,6 +175,7 @@ impl Default for ComputedTextBlock {
             entities: SmallVec::default(),
             needs_rerender: true,
             uses_rem_sizes: false,
+            struts: SmallVec::default(),
             uses_viewport_sizes: false,
         }
     }

@@ -178,6 +178,12 @@ the front with a click, so that one can drag something from a window to one that
 
 Events of pointers that aren't a mouse have `pointer-type=touch` or `pen`.
 
+## Buttons
+
+`button` is 0 for the left one, or a finger, 1 for the one in the middle and 2 for the right one. All but the left one
+make an `auxclick` instead of a `click`. Those at the side of a mouse, 3 to go back and 4 to go forward, make only that,
+as soon as they are pressed. A [`navigation-view`](../../services/controls/CONTROLS.md#navigation) goes back with it.
+
 ## Locked pointers
 
 Games and 3D editors care about how far the mouse moves, not where it is. While a view with
@@ -382,9 +388,11 @@ the settings:
   says. A Mac also has some of Emacs everywhere: ⌃A, ⌃E, ⌃F, ⌃B, ⌃N, ⌃P, ⌃D, ⌃H, ⌃K, ⌃Y, ⌃T and ⌃O.
 - `emacs`: these, and `C-w`, `M-w`, `C-SPC`, `C-g`, `C-v`, `M-v`, `C-/`, `M-f`, `M-b`, `M-d`, `M-DEL`, `M-y`, `M-t`,
   `M-u`, `M-l`, `M-c`, `M-<`, `M->`, `M-{` and `M-}`. What is killed in a row is yanked together.
-- `vim`: in fields with several lines, which start in normal mode. There are insert, replace, visual and visual line
+- `vim`: fields with several lines start in normal mode, and those with one line in insert mode. In one line, Enter, up
+  and down are for others, as is Escape in normal mode. Passwords are typed without it. There are insert, replace, visual and visual line
   mode, counts, operators (`d c y > < gu gU g~`) with motions and text objects (`iw`, `a"`, `i(`, `ip` …), `f t ; ,`,
-  `/ ? n N * #`, `%`, `r`, `J`, `p`, `u`, `^R` and `.`. A corner says which mode it is. What is yanked is on the
+  `/ ? n N * #`, `%`, `r`, `J`, `p`, `u`, `^R` and `.`. A corner says which mode it is. Escape is only for others, such as to close a
+  dialog, in normal mode, and not within a second of another one, as many press it twice. What is yanked is on the
   clipboard as well, but what is deleted isn't. `p` puts what was copied elsewhere, if that was later. ⌘C and so on,
   or Ctrl+C with `pc`, are what they are everywhere.
 

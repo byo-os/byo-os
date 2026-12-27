@@ -10,6 +10,7 @@ use byo::protocol::{EventKind, Prop};
 use crate::events::config::EventSubscriptions;
 use crate::id_map::IdMap;
 use crate::io::StdoutEmitter;
+use crate::scale;
 
 /// Tracks the last-emitted dimensions for an entity, to detect changes.
 #[derive(Component)]
@@ -50,6 +51,12 @@ pub fn compute_dimensions(computed: &ComputedNode) -> (f64, f64, f64, f64) {
     )
 }
 
+/// How many pixels a program should draw for one of these, if it draws by itself. That is always a
+/// whole number, and the rest is up to us, see `SCALE.md`.
+fn told_scale(computed: &ComputedNode) -> f64 {
+    scale::whole(1.0 / computed.inverse_scale_factor.max(0.01)).into()
+}
+
 /// PostUpdate system: detect `ComputedNode` size changes and emit `!resize`
 /// events for entities subscribed to `Resize`.
 pub fn emit_resize_events(
@@ -80,8 +87,7 @@ pub fn emit_resize_events(
         };
 
         let (w, h, cw, ch) = compute_dimensions(computed);
-        // How many pixels of the screen one is.
-        let scale = 1.0 / computed.inverse_scale_factor.max(0.01) as f64;
+        let scale = told_scale(computed);
 
         commands.entity(entity).insert(PreviousSize {
             width: w,
@@ -107,8 +113,7 @@ pub fn emit_resize_events(
         };
 
         let (w, h, cw, ch) = compute_dimensions(computed);
-        // How many pixels of the screen one is.
-        let scale = 1.0 / computed.inverse_scale_factor.max(0.01) as f64;
+        let scale = told_scale(computed);
 
         let changed = (w - prev.width).abs() > MIN_CHANGE
             || (h - prev.height).abs() > MIN_CHANGE

@@ -22,6 +22,7 @@ mod pointer;
 mod props;
 mod render;
 mod resize;
+mod scale;
 mod screenshot;
 mod scroll;
 mod scroll_message;
