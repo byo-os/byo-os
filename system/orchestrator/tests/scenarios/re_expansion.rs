@@ -48,6 +48,28 @@ async fn setup_initial_expansion() -> (
     (router, compositor_rx, controls_rx, _app_rx)
 }
 
+/// A daemon draws a control again just after the app has removed it. It isn't on the desktop then.
+#[tokio::test]
+async fn late_drawing_of_what_is_gone() {
+    let (mut router, mut compositor_rx, mut controls_rx, _app_rx) = setup_initial_expansion().await;
+    send_byo(&mut router, pid(3), "-button save").await;
+    assert!(recv_byo_raw(&mut compositor_rx).contains("-view controls:save-root"));
+    recv_byo_raw(&mut controls_rx);
+    let late = "+view save-root class=\"btn\" { +text save-label content=\"Save\" }";
+    send_byo(&mut router, pid(2), late).await;
+    assert_no_message(&mut compositor_rx);
+
+    // If the app has it again, it is there again, and can be drawn at the top level as before.
+    send_byo(&mut router, pid(3), "+button save label=\"Save\"").await;
+    let expand = recv_byo_raw(&mut controls_rx);
+    let seq = expand.split(' ').nth(1).unwrap();
+    let answer = format!(".expand {seq} {{ {late} }}");
+    send_byo(&mut router, pid(2), &answer).await;
+    assert!(recv_byo_raw(&mut compositor_rx).contains("+view controls:save-root"));
+    send_byo(&mut router, pid(2), "+view save-root class=\"other\"").await;
+    assert!(recv_byo_raw(&mut compositor_rx).contains("other"));
+}
+
 /// Test 20: Patch on a claimed type triggers re-expansion with reconciliation.
 ///
 /// Expected message flow:

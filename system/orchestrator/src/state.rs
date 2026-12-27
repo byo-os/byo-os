@@ -167,7 +167,13 @@ pub struct ObjectTree {
     /// Objects without a parent, in creation order.
     roots: Vec<QualifiedId>,
     next_anonymous: u64,
+    /// What was in an expansion and is gone, the oldest first. A daemon may draw a control once more
+    /// before it knows that nobody has it any longer. That would be on the desktop then.
+    drawn: IndexSet<QualifiedId>,
 }
+
+/// How many of those are remembered. The next few moments count, so that is plenty.
+const DRAWN: usize = 20_000;
 
 impl ObjectTree {
     /// The object that `id` was drawn for, as a client sees it that has made that object, or
@@ -240,6 +246,11 @@ impl ObjectTree {
                         continue;
                     };
                     let parent = blocks.last().and_then(|b| b.target.clone());
+                    if parent.is_none() && self.drawn.contains(&qid) {
+                        tracing::debug!("{}: '{id}' was in something that is gone", author.name);
+                        last = None;
+                        continue;
+                    }
                     let scope = parent.as_ref().and_then(|p| self.own_scope(author, p));
                     let added = self.upsert(
                         &qid,
@@ -624,9 +635,12 @@ impl ObjectTree {
             .map(|(id, _)| (self.depth(id), id.clone()))
             .collect();
         ids.sort();
+        let clients: HashSet<String> = ids.iter().map(|(_, id)| id.client().to_owned()).collect();
         for (_, id) in ids {
             self.remove(&id, changes);
         }
+        // The next one of that name knows nothing about them.
+        self.drawn.retain(|id| !clients.contains(id.client()));
         for (id, obj) in &mut self.objects {
             if obj.expansion.as_ref().is_some_and(|e| e.daemon == pid) {
                 obj.expansion = None;
@@ -705,6 +719,7 @@ impl ObjectTree {
                 scope: scope.cloned(),
             },
         );
+        self.drawn.shift_remove(id);
         changes.created.push(id.clone());
         match place {
             Some((old_parent, index)) => {
@@ -742,12 +757,18 @@ impl ObjectTree {
             let daemon = obj.expansion.as_ref().map(|e| e.daemon);
             stack.extend(obj.expansion.into_iter().flat_map(|e| e.roots).rev());
             changes.touched.shift_remove(&id);
+            if obj.scope.is_some() && matches!(obj.kind, Kind::Type(_)) {
+                self.drawn.insert(id.clone());
+            }
             changes.removed.push(Removed {
                 id,
                 kind: obj.kind,
                 owner: obj.owner,
                 daemon,
             });
+        }
+        if self.drawn.len() > DRAWN {
+            self.drawn.drain(..DRAWN / 2);
         }
     }
 
