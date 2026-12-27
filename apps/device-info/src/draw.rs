@@ -107,6 +107,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
+                split::phone_bar(page, "w", "Device Info");
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "sections", &list);

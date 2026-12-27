@@ -93,7 +93,8 @@ pub fn window(map: &Map, page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                page.view("side-top", "w-full h-safe-top shrink-0", |_| ());
+                split::phone_bar(page, "w", "Character Map");
+                page.view("side-top", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let list = [val("count", "0"), val("class", "w-full flex-1 min-h-0")];
                 page.put("source-list", "cats", &list);
             };

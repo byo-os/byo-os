@@ -119,6 +119,7 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
+                split::phone_bar(page, "w", NAME);
                 page.view("side-top", split::ABOVE_LIST, |_| ());
                 let list = [
                     val("count", "0"),

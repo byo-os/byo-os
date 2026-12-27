@@ -141,7 +141,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                page.view("side-space", "w-full h-safe-top shrink-0", |_| ());
+                split::phone_bar(page, "w", "Containers");
+                page.view("side-space", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let list = [
                     val("count", "0"),
                     val("focusable", "controls"),

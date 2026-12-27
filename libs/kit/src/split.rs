@@ -149,11 +149,27 @@ pub fn with_toggle(mut bar: Vec<Part>, panes: Panes) -> Vec<Part> {
     bar
 }
 
+/// The bar at the top of the sidebar on a phone, where that is the first page of an app: with its name, and its menus,
+/// which are nowhere else. `window` is the ID of the window. It is the first thing in the sidebar, and what follows
+/// needs the space of the status bar only on others, with `desktop:h-safe-top` or so.
+pub fn phone_bar<I>(page: &mut Page<I>, window: &str, title: &str) {
+    let class = "desktop:hidden w-full h-safe-top-or-toolbar px-safe-top-or-toolbar shrink-0";
+    let bar = [val("window", window), val("class", class)];
+    page.put_with("toolbar", "side-bar", &bar, |page| {
+        let item = [val("label", title), flag("flexible"), flag("always")];
+        page.put_with("toolbar-item", "side-title", &item, |page| {
+            let class = "w-full px-2 text-base font-semibold text-fg truncate";
+            page.text("side-name", title, class);
+        });
+    });
+}
+
 /// The field to search in, as the first thing above the list of a sidebar. It is in the middle of a row that is as high
 /// as the toolbar next to it, so that the list starts where the content does. If the buttons of the window are there, the
 /// row is below them. It goes into a view with [`ABOVE_LIST`].
 pub fn search_row(field: Part) -> Part {
-    row(field, "pt-safe")
+    // On a phone, the bar above it has that space.
+    row(field, "desktop:pt-safe")
 }
 
 /// The same in a list between the sidebar and the content, where no buttons are
@@ -203,9 +219,24 @@ mod tests {
         let out = String::from_utf8(page.commands).unwrap();
         let (first, second) = out.split_once("+view find-1-row ").unwrap();
         assert!(first.contains("+view find-0-row class=\"w-full"), "{out}");
-        assert!(first.contains("min-h-toolbar") && first.contains("pt-safe"));
+        assert!(first.contains("min-h-toolbar") && first.contains("desktop:pt-safe"));
         assert!(first.contains("+text-field find-0"));
         assert!(second.contains("min-h-toolbar") && !second.contains("pt-safe"));
+    }
+
+    #[test]
+    fn a_phone_has_menus_on_the_first_page() {
+        let mut page = Page::new(());
+        phone_bar(&mut page, "w", "Help");
+        let out = String::from_utf8(page.commands).unwrap();
+        assert!(
+            out.contains("+toolbar side-bar window=w class=\"desktop:hidden"),
+            "{out}"
+        );
+        assert!(
+            out.contains("safe-top") && out.contains("content=Help"),
+            "{out}"
+        );
     }
 
     #[test]

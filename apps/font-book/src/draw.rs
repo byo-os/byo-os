@@ -142,6 +142,7 @@ pub fn window(page: &mut Page) {
                             val("events", "pointerdown"),
                         ];
                         page.put_with("view", "left", &left, |page| {
+                            split::phone_bar(page, "w", "Font Book");
                             page.view("left-top", split::ABOVE_LIST, |_| ());
                         });
                     });

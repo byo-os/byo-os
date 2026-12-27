@@ -76,7 +76,8 @@ pub fn window(page: &mut Page) {
     page.put_with("app-window", "w", &window, |page| {
         page.put_with("view", "body", &body, |page| {
             let side = |page: &mut Page| {
-                page.view("side-space", "w-full h-safe-top shrink-0", |_| ());
+                split::phone_bar(page, "w", "Disk Utility");
+                page.view("side-space", "w-full desktop:h-safe-top shrink-0", |_| ());
                 let around = [
                     val("class", "w-full flex-1 min-h-0 flex-col"),
                     val("events", "pointerdown"),

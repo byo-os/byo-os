@@ -42,7 +42,7 @@ By default, everything that belongs to all apps changes by itself:
   objects, so whatever uses `h-control`, `h-item` and so on follows.
 - **Toolbars** have only what fits, and the rest in a menu, as in a narrow window. A second toolbar of a window with `place=bottom` is at the bottom there.
 - **Sheets, dialogs and alerts** come from below.
-- **Menus** of the app are behind a button in its toolbar. Context menus open if one holds something.
+- **Menus** of the app are behind a button in its toolbar. If its first page is a sidebar, `byo_kit::split::phone_bar` is a toolbar for them there, with the name of the app. Context menus open if one holds something.
 - **Lists** let one swipe a row to the side for what its context menu has first, if they have `swipe`.
 
 ## Pages, and going back
