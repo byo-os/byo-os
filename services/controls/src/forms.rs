@@ -444,7 +444,7 @@ impl Form {
                 };
                 // The one that is chosen is larger, but what is after it stays where it is.
                 let look = match is_chosen {
-                    true => "-ml-[2px] pl-[11px] pr-[9px]",
+                    true => "-ml-[2px] pl-[11px] pr-[9px] skin-tab-front",
                     false => "my-[2px] px-[9px]",
                 };
                 let props = [

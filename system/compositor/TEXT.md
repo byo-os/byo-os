@@ -56,7 +56,7 @@ What is drawn behind or over text without changing where anything is:
 - A range gets a background, with `bg-…` and `rounded-…`, behind the text, and a line below, with `border-b-…`
   and `border-…`. With `border-dotted`, it is made of dots, as below words that may be wrong. In text with several lines,
   each has its part.
-- A single number is a place between characters, such as a caret: `3 w-[1px] bg-fg`. It is 2 px wide otherwise.
+- A single number is a place between characters, such as a caret: `3 w-[1px] bg-fg`. It is 2 px wide otherwise, or what the theme says (`caret-size`).
 
 ## Asking where something is
 

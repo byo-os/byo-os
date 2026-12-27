@@ -172,8 +172,26 @@ pub fn titles(tree: &ObjectTree) -> Vec<Title<'_>> {
 /// The menus of the window `target` of an app
 pub fn titles_of<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<Title<'a>> {
     let menus = menus(tree, target, app);
+    let standard = menus.clone();
+    arranged(tree, menus, &standard)
+}
+
+/// What `titles_of` will be once someone uses the window, as only that one has the standard ones. The names of these
+/// are the same for all, except for the first one, which is that of the app.
+pub fn titles_before<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<Title<'a>> {
+    let mut all = tree.objects_of_type("menu");
+    all.retain(|m| is(m, "standard"));
+    all.sort_by(|a, b| a.id.cmp(&b.id));
+    arranged(tree, menus(tree, target, app), &all)
+}
+
+fn arranged<'a>(
+    tree: &'a ObjectTree,
+    menus: Vec<&'a Object>,
+    all: &[&'a Object],
+) -> Vec<Title<'a>> {
     let standard = |name: &str| {
-        let menu = menus.iter().find(|m| text(m, "standard") == name)?;
+        let menu = all.iter().find(|m| text(m, "standard") == name)?;
         Some(Title {
             id: menu.id.clone(),
             label: text(menu, "label"),
@@ -181,7 +199,7 @@ pub fn titles_of<'a>(tree: &'a ObjectTree, target: &str, app: &str) -> Vec<Title
             object: menu,
         })
     };
-    let own = own(tree, menus.clone()).into_iter();
+    let own = own(tree, menus).into_iter();
     let mut own: Vec<Title> = own
         .map(|item| Title {
             id: item.id.clone(),

@@ -147,6 +147,7 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `edge-light`, `edge-lighter`, `edge-dark`, `edge-darker` | of hard edges, from the brightest to the darkest |
 | `control-radius`, `check-radius`, `item-radius`, `menu-radius`, `card-radius`, `window-radius` | corners |
 | `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
+| `caret-size` | how wide carets are, usually 2 |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size` | How high toolbars are: usually 52, 48 and 44, depending on the app. Leave a few pixels around `tool-size` |
 | `tool-size`, `tool-wide-size` | How high what is in them is, and how wide a button in a group. Icons get smaller to fit |
 | `document-bar-size`, `document-tab-size`, `list-header-size` | heights of the bar with the tabs of documents, of one of them, and of the names of columns |
@@ -380,7 +381,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Choosing from a menu | `select` `select-label` `select-list` `select-list-item` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
-| One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |
+| One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-front` (around the selected one, which is 2 px into its page, or 1 with `mb-px`) `tab-label` `tab-label-hover` `tab-label-selected` |
 | Tabs of documents | `document-tab-bar` `document-tab-bar-side` `document-tab` `document-tab-hover` `document-tab-selected` `document-tab-button` `document-tab-button-hover` `document-tab-sign` `document-tab-sign-hover` `document-tab-dragged`. Next to a toolbar, unless `tab-look` is `folder`: `document-tab-bubble` `document-tab-bubble-solid` (behind the active one) `document-tab-bubble-item` `document-tab-bubble-hover` `document-tab-bubble-dragged`. Their buttons are `bubble`, and have no own ones |
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
 | The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |

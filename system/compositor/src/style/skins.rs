@@ -284,6 +284,8 @@ const WIDGETS: &[(&str, &str)] = &[
         "tab-selected",
         "bg-raised border-control-line dark:bg-line-strong dark:border-line-strong shadow-sm",
     ),
+    // Around the selected one, which goes 2 px into its page: with `mb-px`, it only covers one line.
+    ("tab-front", ""),
     ("tab-label", "font-medium text-fg-muted"),
     ("tab-label-hover", "text-fg"),
     ("tab-label-selected", "text-fg"),

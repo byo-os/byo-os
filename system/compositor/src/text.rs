@@ -245,7 +245,9 @@ impl Mark {
                 .as_ref()
                 .and_then(|r| pixels(Some(r.radius.top_left.x)))
                 .unwrap_or(0.0),
-            width: pixels(props.width.as_ref().map(|w| w.0)).unwrap_or(2.0),
+            width: pixels(props.width.as_ref().map(|w| w.0))
+                .or_else(|| crate::style::theme::current().size("caret"))
+                .unwrap_or(2.0),
         }
     }
 }

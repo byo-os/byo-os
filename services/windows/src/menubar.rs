@@ -9,6 +9,7 @@ use byo::emitter::Emitter;
 use byo::protocol::{Command, EventKind, Prop};
 use byo::tree::ObjectTree;
 use byo_kit::bar;
+use byo_kit::objects::text;
 use byo_kit::out::val;
 use byo_kit::page::Page;
 
@@ -113,21 +114,45 @@ impl MenuBars {
         self.is_old = true;
     }
 
-    /// The menus of a window as they are now. `old` is what there was before.
-    fn titles(&self, id: &str, app: &str, old: &[MenuTitle]) -> Vec<MenuTitle> {
+    /// The menus of a window as they are now. `old` is what there was before, and `name` that of its app.
+    fn titles(&self, id: &str, app: &str, name: &str, old: &[MenuTitle]) -> Vec<MenuTitle> {
+        let title = |t: bar::Title| MenuTitle {
+            id: t.id.clone(),
+            label: t.label.to_owned(),
+            is_app: t.is_app,
+        };
         let new = bar::titles_of(&self.tree, id, app).into_iter();
-        let new: Vec<_> = new
-            .map(|t| MenuTitle {
-                id: t.id.clone(),
-                label: t.label.to_owned(),
-                is_app: t.is_app,
-            })
-            .collect();
+        let new: Vec<_> = new.map(title).collect();
         // Only the window that one uses has the standard ones. The others look as they did when they were that.
         let has_standard = |titles: &[MenuTitle]| titles.iter().any(|t| t.is_app);
-        match has_standard(old) && !has_standard(&new) {
-            true => old.to_vec(),
-            false => new,
+        match (has_standard(&new), has_standard(old)) {
+            (false, true) => old.to_vec(),
+            // Nobody has used it since windows have menus.
+            (false, false) if !name.is_empty() => {
+                let all = bar::titles_before(&self.tree, id, app).into_iter();
+                let mut all: Vec<_> = all.map(title).collect();
+                // While no window is active, the one of the app isn't there, but whoever makes the others makes that.
+                let menus = self.tree.objects_of_type("menu");
+                let maker = menus.iter().find(|m| text(m, "standard") == "edit");
+                let maker = maker.and_then(|m| m.id.split_once(':'));
+                if let Some((client, _)) = maker.filter(|_| !has_standard(&all)) {
+                    let id = format!("{client}:app");
+                    let label = String::new();
+                    all.insert(
+                        0,
+                        MenuTitle {
+                            id,
+                            label,
+                            is_app: true,
+                        },
+                    );
+                }
+                for title in all.iter_mut().filter(|t| t.is_app) {
+                    title.label = name.to_owned();
+                }
+                all
+            }
+            _ => new,
         }
     }
 }
@@ -353,8 +378,9 @@ impl Daemon {
             return Ok(());
         }
         for id in &self.stack {
-            let window = self.windows.get_mut(id).expect("all of them are there");
-            let titles = self.bars.titles(id, &window.app, &window.titles);
+            let name = self.app_of(id).map_or("", |app| text(app, "name"));
+            let window = &self.windows[id];
+            let titles = self.bars.titles(id, &window.app, name, &window.titles);
             if titles == window.titles {
                 continue;
             }

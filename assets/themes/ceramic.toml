@@ -102,6 +102,7 @@ control-sm-size = 22
 control-lg-size = 30
 control-xl-size = 36
 check-size = 15
+caret-size = 1
 item-size = 22
 track-size = 6
 control-padding = 12

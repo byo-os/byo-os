@@ -317,7 +317,7 @@ const SIZES: [(&str, f32); 7] = [
 ];
 
 /// How high more things are, for classes such as `h-toolbar`. These stay as they are if text is larger.
-const HEIGHTS: [(&str, f32); 8] = [
+const HEIGHTS: [(&str, f32); 9] = [
     // Of windows with a title and buttons, of simple ones, and of small ones
     ("toolbar", 52.0),
     ("toolbar-md", 48.0),
@@ -329,6 +329,8 @@ const HEIGHTS: [(&str, f32); 8] = [
     ("document-bar", 36.0),
     ("document-tab", 28.0),
     ("list-header", 28.0),
+    // How wide carets are
+    ("caret", 2.0),
 ];
 
 /// How far what is in something is from its edges, for classes such as `px-control`

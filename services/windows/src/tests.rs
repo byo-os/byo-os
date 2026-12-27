@@ -2449,6 +2449,14 @@ fn menus_in_windows() {
     t.send("-menu m:app -menu m:edit");
     assert_eq!(t.window("a").titles.len(), 4);
 
+    // One that nobody has used since then has them as well, with the name of its own app.
+    t.open("d", "width=400 height=300 app-id=x.y");
+    t.send("+application p:xy app-id=x.y name=Paint +menu m:edit window=app:a standard=edit label=Edit");
+    let titles = &t.window("d").titles;
+    let titles: Vec<_> = titles.iter().map(|t| (&*t.id, &*t.label)).collect();
+    assert_eq!(titles, [("m:app", "Paint"), ("m:edit", "Edit")]);
+    t.send("-menu m:edit -app-window app:d");
+
     // Dialogs and those that draw everything themselves have none, and neither has the full screen.
     t.open("b", "width=400 height=300 decorations=none");
     t.open("c", "width=400 height=300 parent=a");

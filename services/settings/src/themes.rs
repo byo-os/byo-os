@@ -173,7 +173,7 @@ const TOLD: [&str; 8] = [
 ];
 
 /// The least and the most that they can be, in pixels
-const SIZES: [(&str, f64, f64); 48] = [
+const SIZES: [(&str, f64, f64); 49] = [
     ("font-weight", 300.0, 500.0),
     ("control-radius", 0.0, 24.0),
     ("check-radius", 0.0, 12.0),
@@ -186,6 +186,7 @@ const SIZES: [(&str, f64, f64); 48] = [
     ("control-lg-size", 22.0, 48.0),
     ("control-xl-size", 28.0, 56.0),
     ("check-size", 11.0, 28.0),
+    ("caret-size", 1.0, 4.0),
     ("item-size", 18.0, 44.0),
     ("track-size", 2.0, 20.0),
     ("control-padding", 2.0, 24.0),
