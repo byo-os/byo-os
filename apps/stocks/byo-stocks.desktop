@@ -1,0 +1,17 @@
+[Desktop Entry]
+Type=Application
+Name=Stocks
+GenericName=Stock Prices
+Comment=Prices of shares, funds, currencies and crypto
+Keywords=stocks;shares;funds;etf;currency;exchange rate;crypto;bitcoin;market;prices;finance;
+Icon=org.byo.Stocks
+Exec=byo-stocks
+Categories=Office;Finance;
+StartupWMClass=org.byo.Stocks
+X-BYO-Protocol=true
+OnlyShowIn=BYO;
+Actions=settings;
+
+[Desktop Action settings]
+Name=Settings…
+Exec=byo-stocks --settings
