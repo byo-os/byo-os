@@ -779,6 +779,14 @@ impl Launcher {
 
     // -- Drawing --------------------------------------------------------------------------------
 
+    /// Remove what was in the taskbar if there is none now. Some of it has the same names as in the dock,
+    /// so this has to be before that is drawn.
+    pub fn clear_taskbar(&mut self, page: &mut Page) {
+        if self.place.taskbar.is_none() {
+            self.taskbar.parts.update("tasks", Vec::new(), page);
+        }
+    }
+
     pub fn draw_taskbar(&mut self, items: &[Item], page: &mut Page) {
         if self.place.taskbar.is_none() {
             return;

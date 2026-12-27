@@ -654,6 +654,8 @@ fn a_taskbar_instead_of_the_dock() {
     let out = t.send("!change 4 dock-style value=dock");
     has(&out, "-view tasks");
     has(&out, "+view slot-all");
+    // Nothing of the button in the taskbar stays in the one in the dock.
+    assert!(out.find("-view all").unwrap() < out.find("+view slot-all").unwrap());
     has(&out, "+reserve space bottom=84 dock");
     // Without a choice, it is up to the theme.
     t.send("!change 5 dock-style value=auto");

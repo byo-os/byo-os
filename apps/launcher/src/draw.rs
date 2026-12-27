@@ -176,12 +176,35 @@ fn line(id: &str, how: How, is_bare: bool) -> Part {
 }
 
 pub fn icon(id: &str, object: Option<&Object>, class: &str, page: &mut Page) {
-    let mut props = vec![val("class", class)];
-    match object.map(|o| text(o, "icon")).filter(|i| !i.is_empty()) {
-        Some(icon) => props.push(val("background-image", icon)),
-        None => props[0] = val("class", format!("{class} bg-control")),
+    if let Some(icon) = object.map(|o| text(o, "icon")).filter(|i| !i.is_empty()) {
+        let props = [val("class", class), val("background-image", icon)];
+        return page.put("view", id, &props);
     }
-    page.put("view", id, &props);
+    // Something that isn't installed, such as a program that someone is working on
+    page.view(id, class, |page| {
+        let size = val("size", width(class).to_string());
+        let name = val("name", "fd:application-x-executable sf:app.dashed");
+        page.put("icon", &format!("{id}-any"), &[name, size]);
+    });
+}
+
+/// How wide something with these classes is, in pixels
+fn width(class: &str) -> f64 {
+    let sizes = class
+        .split_whitespace()
+        .filter_map(|c| c.strip_prefix("w-"));
+    let mut sizes = sizes.filter_map(|size| match size.strip_prefix('[') {
+        Some(size) => size.strip_suffix("px]")?.parse().ok(),
+        None => size.parse::<f64>().ok().map(|s| s * 4.0),
+    });
+    sizes.next().unwrap_or(16.0)
+}
+
+#[test]
+fn how_wide_icons_are() {
+    assert_eq!(width("shrink-0 w-12 h-12"), 48.0);
+    assert_eq!(width("w-[18px] h-[18px]"), 18.0);
+    assert_eq!(width("grow"), 16.0);
 }
 
 /// The icon of the button with all apps: that of the theme, or else a tile with small ones on it

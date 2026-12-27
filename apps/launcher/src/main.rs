@@ -1178,6 +1178,7 @@ impl Launcher {
             None => draw::dock(self, &items, &minis),
             Some(_) => Vec::new(),
         };
+        self.clear_taskbar(&mut page);
         self.dock.update("dock", parts, &mut page);
         self.draw_place(&items, &minis, &mut page);
         self.draw_taskbar(&items, &mut page);
