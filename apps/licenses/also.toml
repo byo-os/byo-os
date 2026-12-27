@@ -209,6 +209,16 @@ needs = "assets/nudge/icons/version"
 texts = ["assets/nudge/LICENSE"]
 
 [[entry]]
+name = "Meadow"
+group = "art"
+license = "MIT"
+in = ["byo-settings", "byo-desktop"]
+homepage = "https://github.com/coreh/emoji-font"
+summary = "Images for the theme Redmond Blue, and its wallpaper."
+needs = "assets/nudge/themes/version"
+texts = ["assets/nudge/themes/redmond-blue/LICENSE"]
+
+[[entry]]
 name = "Nudge games"
 group = "art"
 license = "MIT"

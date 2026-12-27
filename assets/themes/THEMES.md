@@ -102,7 +102,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `dock-side` | `bottom`, `left` or `right`, if someone has left that to the theme |
 | `taskbar-height` | 28 to 48 pixels, usually 40 |
 | `file-icon-size` | how large icons of files are if nobody has chosen that, from 32 to 96 pixels |
-| `desktop-look` | what the desktop has if nobody has chosen a wallpaper: our `picture`, or only the color `backdrop` (`plain`) |
+| `desktop-look` | what the desktop has if nobody has chosen a wallpaper: our `picture`, only the color `backdrop` (`plain`), or `wallpaper.jpg` in the folder of the [images](#images) of the theme (`own`), and the color if there is none |
 | `dock-tile` | 48 to 80 pixels, if everything in the dock should be on a square tile of this size, which looks like `dock-item` |
 | `dock-gap` | 0 to 8 pixels between two things in the dock, usually 4. With 0, the tiles touch, and there are no lines between the parts of the dock |
 | `start-look` | the button for all apps in the taskbar: `label`, with a name, or `round`, only the icon in a circle |
@@ -276,12 +276,19 @@ progress-fill = { slice = "2 0", repeat = "tile" }   # `stretch` without it
 - Each state needs an image of its own, such as `button-hover`. If it has none, its classes are on top of the image of `button`.
 - `window-frame` and `overview-ring` can't have one, as they are only around something.
 - When images change, save the `.toml` as well. Only that is watched.
-- Images don't follow accent colors and combinations.
+- Images don't follow accent colors and combinations. For all but the first ones, they are in a folder with the ID of the accent color or
+  combination, such as `<id>/olive/button.png`. Without that folder, the classes count for them.
+
+### `[colored]`
+
+Skins that are different as soon as someone chooses another accent color or combination than the first ones, for those with colors that
+aren't of the palette. They take the place of those in `[skins]`.
 
 #### Those of “Redmond Blue”
 
-There are none yet, so its classes count. These are the names, sizes at 1x and slices that `redmond-blue.toml` expects in `redmond-blue/`.
-They have no text and no signs on them, have transparent corners where they are round, and must be drawn by us:
+They are our own drawings (“Meadow”), which `assets/nudge/fetch.sh` gets, to `assets/nudge/themes/redmond-blue/`. Folders of images there, or
+in `byo-os/theme-images` of the data folders, count if there is none next to the theme. Without them, its classes do. These are their names,
+sizes at 1x and slices. They have no text and no signs on them, and transparent corners where they are round:
 
 | File | Size | Slices (top, right, bottom, left) | |
 |---|---|---|---|
@@ -379,7 +386,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Menus that stay on the screen, menus in windows, and the panel with `panel-look=corner` | `menu-title` `menu-title-label` `menu-title-close` `window-menu-bar` `panel-corner` (on top of `menu-bar`) |
 | Dock and launcher | `dock` `dock-item` `launcher` `launcher-item` `launcher-item-selected` (kinds of apps in it) |
-| Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-pressed` |
+| Taskbar | `taskbar` `panel-taskbar` (its end with icons and the clock, with `panel-look=taskbar`) `taskbar-button` (also folders and apps that are kept there) `taskbar-button-hover` `taskbar-button-pressed` (that of the active window) `taskbar-button-attention` `start-button` `start-button-hover` `start-button-pressed` |
 | Icons on the desktop, with `dock-look=icons` | `desktop-icon` `desktop-icon-selected` `desktop-icon-label` (around the title) `desktop-icon-label-selected` `desktop-icon-text` `desktop-icon-text-selected` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `window-frame-box` (after these two, with `sheet-look=box`) `window-frame-mark` `window-frame-mark-level` (what is at the corners, and what is different about it if it is level) `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, unless they are dots | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-button-menu` (the one at the left with `window-buttons=menu`) `window-menu-sign` (what is in that) `window-menu-sign-inactive` `window-sign-on` (of `blocks`, when the window is as large as it can be) `window-sign` `window-sign-inactive` |

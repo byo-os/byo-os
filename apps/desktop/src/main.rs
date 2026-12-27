@@ -179,7 +179,8 @@ struct Desktop {
     settings: HashMap<&'static str, String>,
     is_light: bool,
     /// What the theme has instead of our own picture
-    plain: Option<[u8; 3]>,
+    /// The props of the `appearance` that are about the desktop
+    look: BTreeMap<String, String>,
     /// Of the screen, in physical pixels
     size: (u32, u32),
     shown: Arc<Mutex<Shown>>,
@@ -219,12 +220,13 @@ fn desktop_folder() -> PathBuf {
     found.map_or_else(|| home().join("Desktop"), |(path, _)| path)
 }
 
-/// The color that the theme wants instead of our own picture
-fn plain(look: &[Prop]) -> Option<[u8; 3]> {
-    let is_plain = get(look, "desktop-look") == Some("plain");
-    get(look, "backdrop")
-        .filter(|_| is_plain)
-        .and_then(wallpaper::parse_color)
+/// What the theme wants instead of our own picture: a picture, or only a color
+fn of_theme(look: &BTreeMap<String, String>) -> (Option<PathBuf>, Option<[u8; 3]>) {
+    let of = |name: &str| look.get(name).map(String::as_str);
+    let has_none = matches!(of("desktop-look"), Some("plain" | "own"));
+    let color = of("backdrop").filter(|_| has_none);
+    let picture = of("desktop-picture").map(PathBuf::from);
+    (picture, color.and_then(wallpaper::parse_color))
 }
 
 /// Draw it, and put it in the place of what is there. This can take a while.
@@ -336,7 +338,7 @@ impl Desktop {
             others: Vec::new(),
             settings: SETTINGS.map(|(k, v)| (k, v.to_owned())).into(),
             is_light: false,
-            plain: None,
+            look: BTreeMap::new(),
             size: (0, 0),
             shown: Arc::default(),
             reserved: HashMap::new(),
@@ -554,13 +556,42 @@ impl Desktop {
         let dark = set("wallpaper-dark").filter(|_| !self.is_light);
         let path = dark.or(set("wallpaper")).map(expand);
         let color = set("color").and_then(wallpaper::parse_color);
+        let has_own = path.is_some() || color.is_some();
+        let (picture, plain) = of_theme(&self.look);
+        let (picture, plain) = (picture.filter(|_| !has_own), plain.filter(|_| !has_own));
+        let fit = match picture {
+            Some(_) => Fit::default(),
+            None => Fit::parse(&self.settings["fit"]),
+        };
         Wanted {
             size,
-            color: color.or(self.plain.filter(|_| path.is_none())),
-            path,
-            fit: Fit::parse(&self.settings["fit"]),
+            color: color.or(plain),
+            path: path.or(picture),
+            fit,
             is_light: self.is_light,
         }
+    }
+
+    fn update_look(&mut self, props: &[Prop]) {
+        for prop in props {
+            let key = prop.key();
+            if ![
+                "color-scheme",
+                "desktop-look",
+                "desktop-picture",
+                "backdrop",
+            ]
+            .contains(&key)
+            {
+                continue;
+            }
+            match prop {
+                Prop::Value { value, .. } => drop(self.look.insert(key.into(), value.to_string())),
+                _ => drop(self.look.remove(key)),
+            }
+        }
+        self.is_light = self.look.get("color-scheme").is_some_and(|s| s == "light");
+        self.draw_walls();
     }
 
     fn draw_walls(&self) {
@@ -718,9 +749,8 @@ impl Desktop {
         match command {
             Command::Upsert { kind, id, props } => match &*kind {
                 "appearance" => {
-                    self.is_light = get(&props, "color-scheme") == Some("light");
-                    self.plain = plain(&props);
-                    self.draw_walls();
+                    self.look.clear();
+                    self.update_look(&props);
                 }
                 "opener" => self.opener = Some(id.to_string()),
                 FROM_WEB => self.update_web(id.to_string(), Some(props)),
@@ -738,14 +768,7 @@ impl Desktop {
             },
             Command::Patch { kind, props, id } => match &*kind {
                 "appearance" => {
-                    if let Some(scheme) = get(&props, "color-scheme") {
-                        self.is_light = scheme == "light";
-                    }
-                    let is_about_us = |p: &Prop| ["desktop-look", "backdrop"].contains(&p.key());
-                    if props.iter().any(is_about_us) {
-                        self.plain = plain(&props);
-                    }
-                    self.draw_walls();
+                    self.update_look(&props);
                 }
                 "reserve" => {
                     if let Some((all, _)) = self.reserved.get_mut(&*id) {

@@ -7,7 +7,6 @@ mod images;
 mod store;
 mod themes;
 
-use std::borrow::Cow;
 use std::collections::{BTreeMap, BTreeSet};
 use std::io;
 use std::path::PathBuf;
@@ -227,11 +226,13 @@ impl Settings {
         *props = rest;
         let of = |kind: &str, id: &str| get(&chosen, &format!("{kind}-{id}")).unwrap_or_default();
         let id = get(props, "theme").unwrap_or_default().to_owned();
+        let accent = get(props, "theme-accent").unwrap_or_default().to_owned();
         let theme = self.themes.get(&id).map(|theme| {
             let colored = theme.with_colors(of("colors", &id));
-            colored.map_or(Cow::Borrowed(theme), Cow::Owned)
+            let mut theme = colored.unwrap_or_else(|| theme.clone());
+            theme.choose(of("colors", &id), &accent);
+            theme
         });
-        let accent = get(props, "theme-accent").unwrap_or_default().to_owned();
         let listed = self.themes.iter().map(|(id, theme)| {
             let (colors, saved) = (of("colors", id), of("saved-colors", id));
             theme.listed_with(id, &accent, colors, saved)

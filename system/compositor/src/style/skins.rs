@@ -483,6 +483,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("desktop-icon-label-selected", "bg-accent"),
     ("desktop-icon-text", "text-xs text-white text-shadow"),
     ("desktop-icon-text-selected", "text-on-accent"),
+    ("start-button-hover", "bg-hover"),
     ("start-button-pressed", "bg-control"),
     (
         "launcher",

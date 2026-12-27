@@ -11,8 +11,17 @@ use byo_kit::props::get;
 use crate::{entries, place};
 
 /// Props with a path, or several with one per line
-const PATHS: [&str; 8] = [
-    "path", "paths", "folder", "file", "files", "place", "places", "to",
+const PATHS: [&str; 9] = [
+    "path",
+    "paths",
+    "folder",
+    "file",
+    "files",
+    "place",
+    "places",
+    "to",
+    // Of the theme here, in `appearance`
+    "desktop-picture",
 ];
 
 /// Types that can show files of other computers

@@ -377,6 +377,7 @@ taskbar-button-hover = "bg-[linear-gradient(to_bottom,#ffffff_0%,control-hover_4
 taskbar-button-pressed = "bg-[linear-gradient(to_bottom,#c4beb4_0%,#dcd6cc_40%,#e8e2d8_100%)]"
 taskbar-button-attention = "bg-none bg-selected inside-fg-black"
 start-button = "rounded-control border border-control-line bg-[linear-gradient(to_bottom,#fcfaf6_0%,control_45%,#d8d2c8_100%)] edge-[#ffffff_#b8b2a8] inside-fg-normal"
+start-button-hover = "bg-[linear-gradient(to_bottom,#ffffff_0%,control-hover_45%,#e2dcd2_100%)]"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#c4beb4_0%,#dcd6cc_40%,#e8e2d8_100%)]"
 sheet-title = "hidden"
 launcher = "rounded-t-[4px] bg-raised border border-line-strong shadow-[2px_2px_0px_#00000030]"

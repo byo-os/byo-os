@@ -888,7 +888,7 @@ impl Launcher {
     fn start_part(&self, look: &Look, area: Area) -> Part {
         let states = match (self.is_open, self.is_all_hovered) {
             (true, _) => "skin-start-button skin-start-button-pressed",
-            (_, true) => "skin-start-button skin-taskbar-button-hover",
+            (_, true) => "skin-start-button skin-start-button-hover",
             _ => "skin-start-button",
         };
         let class = format!("flex-row items-center justify-center gap-1.5 {states}");

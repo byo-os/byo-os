@@ -65,7 +65,7 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
     ("dock-look", &["dock", "taskbar", "icons"]),
     ("start-look", &["label", "round"]),
     // Without a wallpaper: our picture, or only the color `backdrop`
-    ("desktop-look", &["picture", "plain"]),
+    ("desktop-look", &["picture", "plain", "own"]),
 ];
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
@@ -310,6 +310,8 @@ pub struct Theme {
     /// For light and dark. There is at least one.
     palettes: [Option<Palette>; 2],
     skins: Vec<(String, String)>,
+    /// Those that are different with other colors than the first ones
+    colored: Vec<(String, String)>,
     /// The first one counts if nobody has chosen any.
     accents: Vec<Accent>,
     /// The first one counts, too.
@@ -318,6 +320,8 @@ pub struct Theme {
     is_colored: bool,
     pub mistakes: Vec<Mistake>,
     images: Vec<images::Image>,
+    /// Where these are, and the picture for the desktop
+    folder: Option<PathBuf>,
     /// What is wrong with their files now
     wrong_images: Vec<Mistake>,
 }
@@ -565,7 +569,8 @@ impl Theme {
         };
         theme.read_structure(table("appearance"), &mut reader);
         theme.read_palettes(table("palette"), &mut reader);
-        theme.read_skins(table("skins"), &mut reader);
+        theme.skins = theme.read_skins(table("skins"), &mut reader);
+        theme.colored = theme.read_skins(table("colored"), &mut reader);
         theme.read_images(table("images"), &mut reader);
         theme.read_accents(table("accents"), &mut reader);
         theme.read_colors(table("colors"), &mut reader);
@@ -614,7 +619,12 @@ impl Theme {
         }
     }
 
-    fn read_skins(&mut self, table: Option<&dyn TableLike>, reader: &mut Reader) {
+    fn read_skins(
+        &self,
+        table: Option<&dyn TableLike>,
+        reader: &mut Reader,
+    ) -> Vec<(String, String)> {
+        let mut all = Vec::new();
         for (key, value, span) in values(table) {
             let is_name = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
             if key.is_empty() || !key.chars().all(is_name) {
@@ -636,8 +646,41 @@ impl Theme {
                 );
                 continue;
             }
-            self.skins.push((key, fine.join(" ")));
+            all.push((key, fine.join(" ")));
         }
+        all
+    }
+
+    /// Images, and colors in skins that aren't of the palette, don't follow what someone has chosen. So there can be
+    /// images for a combination or an accent color, in a folder with its ID, and skins for all but the first ones.
+    pub fn choose(&mut self, colors: &str, accent: &str) {
+        let of_accent = self.accents.iter().skip(1).find(|a| a.id == accent);
+        let of_colors = self.colors.iter().skip(1).find(|c| c.id == colors);
+        let id = of_accent.map(|a| &a.id).or(of_colors.map(|c| &c.id));
+        if id.is_none() && !self.is_colored {
+            return;
+        }
+        let own = self.folder.as_ref().zip(id).map(|(f, id)| f.join(id));
+        for (name, classes) in std::mem::take(&mut self.colored) {
+            match self.skins.iter_mut().find(|(n, _)| *n == name) {
+                Some((_, old)) => *old = classes,
+                None => self.skins.push((name, classes)),
+            }
+        }
+        // Without files, there are no images.
+        self.find_images(&own.unwrap_or_default());
+    }
+
+    /// The picture that the theme has for the desktop, if it wants one
+    fn picture(&self) -> Option<String> {
+        if byo_kit::props::get(&self.structure, "desktop-look") != Some("own") {
+            return None;
+        }
+        let folder = self.folder.as_ref()?.canonicalize().ok()?;
+        let path = folder.join("wallpaper.jpg").canonicalize().ok()?;
+        // A link could lead to something private.
+        let is_fine = path.starts_with(&folder) && path.is_file();
+        path.to_str().filter(|_| is_fine).map(str::to_owned)
     }
 
     /// Which skins have images. Those have to have classes, too, for as long as the images aren't there.
@@ -978,6 +1021,7 @@ impl Theme {
                 props.push(prop.clone());
             }
         }
+        props.extend(self.picture().map(|path| val("desktop-picture", path)));
         let is_dark = byo_kit::props::get(props, "color-scheme") != Some("light");
         let mut scheme = usize::from(is_dark);
         if !self.has(scheme) {
@@ -1397,6 +1441,8 @@ fn is_fine_size(skin: &str, class: &str) -> bool {
 pub struct Themes {
     /// Those of the person are in the first one.
     folders: Vec<PathBuf>,
+    /// Folders with images of themes that are somewhere else
+    pictures: Vec<PathBuf>,
     all: BTreeMap<String, (String, Theme)>,
 }
 
@@ -1404,10 +1450,21 @@ impl Themes {
     pub fn new(folders: Vec<PathBuf>) -> Self {
         let mut themes = Self {
             folders,
+            pictures: Self::folders_of_pictures(),
             all: BTreeMap::new(),
         };
         themes.read();
         themes
+    }
+
+    /// Where images are that aren't next to their themes, as they are fetched: those of `assets/nudge/fetch.sh`
+    fn folders_of_pictures() -> Vec<PathBuf> {
+        let program = std::env::current_exe().and_then(|p| p.canonicalize());
+        let program = program.unwrap_or_default();
+        let built = program.ancestors().map(|f| f.join("assets/nudge/themes"));
+        let data = byo_kit::types::data_folders().into_iter().rev();
+        let all = data.map(|f| f.join("byo-os/theme-images")).chain(built);
+        all.filter(|f| f.is_dir()).collect()
     }
 
     pub fn usual_folders() -> Vec<PathBuf> {
@@ -1466,7 +1523,17 @@ impl Themes {
                     }
                     (text, theme)
                 });
-                theme.find_images(&folder.join(id));
+                let near = folder.join(id);
+                theme.folder = match near.is_dir() {
+                    true => Some(near),
+                    false => self
+                        .pictures
+                        .iter()
+                        .map(|f| f.join(id))
+                        .find(|f| f.is_dir()),
+                };
+                let from = theme.folder.clone().unwrap_or_default();
+                theme.find_images(&from);
                 self.all.insert(id.to_owned(), (text, theme));
             }
         }
@@ -1589,6 +1656,43 @@ mod tests {
         theme.images[0].props = vec![val("image", "/a/button.png")];
         let button = &theme.objects("", false)[0].1;
         assert_eq!(button.last(), Some(&val("image", "/a/button.png")));
+    }
+
+    #[test]
+    fn other_colors_have_their_own_images_and_skins() {
+        let name = format!("byo-colored-{}", std::process::id());
+        let folder = std::env::temp_dir().join(name);
+        let picture = |path: &str| {
+            let path = folder.join(path);
+            std::fs::create_dir_all(path.parent().unwrap()).unwrap();
+            // Only the start is looked at.
+            let size = [0, 0, 0, 13, b'I', b'H', b'D', b'R', 0, 0, 0, 9, 0, 0, 0, 9];
+            std::fs::write(path, [b"\x89PNG\r\n\x1a\n", &size[..]].concat()).unwrap();
+        };
+        picture("button.png");
+        picture("sand/button.png");
+        let mut theme = Theme::read(
+            "[palette.light]\nsurface = \"#c0c0c0\"\nfg = \"#000000\"\nfg-muted = \"#404040\"\naccent = \"#000080\"\n\
+             [skins]\nbutton = \"bg-control\"\n[colored]\nbutton = \"bg-accent\"\n[images]\nbutton = 4\n\
+             [colors]\nusual = { name = \"A\" }\nsand = { name = \"B\", face = \"#d5ccbb\" }\n\
+             night = { name = \"C\", face = \"#404040\" }\n",
+        );
+        assert_eq!(theme.mistakes, []);
+        theme.folder = Some(folder.clone());
+        theme.find_images(&folder);
+        let shown = |colors: &str| {
+            let mut theme = theme.with_colors(colors).unwrap_or(theme.clone());
+            theme.choose(colors, "");
+            let props = theme.objects("", false)[0].1.clone();
+            let of = |name: &str| byo_kit::props::get(&props, name).map(str::to_owned);
+            (of("class").unwrap(), of("image").unwrap_or_default())
+        };
+        let (class, image) = shown("");
+        assert!(class == "bg-control" && !image.contains("sand"), "{image}");
+        let (class, image) = shown("sand");
+        assert!(class == "bg-accent" && image.ends_with("sand/button.png"));
+        assert_eq!(shown("night"), ("bg-accent".into(), String::new()));
+        std::fs::remove_dir_all(&folder).unwrap();
     }
 
     #[test]

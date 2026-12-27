@@ -358,6 +358,7 @@ theirs in the window, too.
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
 | `titlebars`, `window-buttons`, `window-title`, `window-signs`, `window-frame-corners`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-close-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height`, `start-look`, `desktop-look`, `file-icon-size`, `dock-tile`, `dock-gap`, `titlebar-shape`, `titlebar-raise`, `window-frame-bottom`, `menu-bar`, `menu-bar-style`, `menu-bar-height`, `panel-look`, `scroll-bar-side`, `dock-side` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `desktop-picture` | The path of the picture that the theme has for the desktop, with `desktop-look=own`, if there is one |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |

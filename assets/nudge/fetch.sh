@@ -1,6 +1,6 @@
 #!/bin/sh
-# Get the Nudge emoji font, icon theme and symbols, crayons, pieces of games
-# and icons for Wine (about 200 MB). They aren't in this repository.
+# Get the Nudge emoji font, icon theme and symbols, crayons, pieces of games,
+# icons for Wine and images for a theme (about 200 MB). They aren't in this repository.
 #
 #   assets/nudge/fetch.sh             the version that is known to work
 #   assets/nudge/fetch.sh <checkout>  what is in a checkout of coreh/emoji-font
@@ -26,6 +26,8 @@ icons=39b281fda987d9c971221c679cacf7df6f29f745ba5ce6d02ebec08a346dff24
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 wine=d366f3a85a3cb89575942cd418915e2f889c84758175ef6ec54dd2fdd16e1b32
+looks=https://raw.githubusercontent.com/coreh/emoji-font/9a85159eb9cf9e00f767bae62156aada38028c59/dist
+theme=dddca1519c1317f1260e792fab9047443a1be4c241514490d256781975f174e7
 
 if [ "${1:-}" = --user ]; then
   data=${XDG_DATA_HOME:-$HOME/.local/share}
@@ -39,6 +41,10 @@ if [ "${1:-}" = --user ]; then
       ln -sfn "$dir/$name" "$data/byo-os/$name"
     fi
   done
+  if [ -d "$dir/themes" ]; then
+    mkdir -p "$data/byo-os"
+    ln -sfn "$dir/themes" "$data/byo-os/theme-images"
+  fi
   exit
 fi
 
@@ -74,6 +80,21 @@ unpack_part() {
   mv "$found" "$dir/$3"
   rm -rf "$new"
 }
+
+# unpack_theme <file> <version>
+# The images for one of our themes, and those for its other colors, which are next to them there
+unpack_theme() {
+  new=$dir/themes.new
+  rm -rf "$new"
+  mkdir -p "$new/redmond-blue"
+  tar -xJf "$1" -C "$new" --no-same-owner
+  cp -R "$new/Meadow/byo/blue/." "$new/Meadow/byo/olive" "$new/Meadow/byo/silver" \
+    "$new/Meadow/wallpaper.jpg" "$new/Meadow/LICENSE" "$new/redmond-blue/"
+  rm -rf "$new/Meadow" "$dir/themes"
+  echo "$2" >"$new/version"
+  mv "$new" "$dir/themes"
+}
+
 # part_of <name of the archive>: the folder, and a file in it
 part_of() {
   case $1 in
@@ -96,6 +117,9 @@ if [ -n "${1:-}" ]; then
       unpack_part "$1/dist/$name.tar.xz" "$1" $(part_of "$name")
     fi
   done
+  if [ -f "$1/dist/NudgeTheme.tar.xz" ]; then
+    unpack_theme "$1/dist/NudgeTheme.tar.xz" "$1"
+  fi
   exit
 fi
 
@@ -144,3 +168,7 @@ for file in "$games NudgeGames" "$crayons NudgeCrayons" "$wine NudgeWine"; do
     unpack_part "$part/$name.tar.xz" "$hash" "$@"
   fi
 done
+if [ "$(cat "$dir/themes/version" 2>/dev/null)" != "$theme" ]; then
+  get "$theme" NudgeTheme.tar.xz "$looks"
+  unpack_theme "$part/NudgeTheme.tar.xz" "$theme"
+fi

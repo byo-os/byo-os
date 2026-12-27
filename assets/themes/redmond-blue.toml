@@ -7,7 +7,7 @@ name = "Redmond Blue"
 
 [appearance]
 file-icon-size = 32
-desktop-look = "plain"
+desktop-look = "own"
 titlebars = "always"
 window-buttons = "right"
 window-title = "left"
@@ -133,7 +133,7 @@ font-size = 11
 [accents]
 royal = { name = "Royal" }
 olive = { name = "Olive", accent = "#5f7a2e", titlebar = "#6f8a3a", titlebar-end = "#6f8a3a" }
-silver = { name = "Silver", accent = "#5a5f86", titlebar = "#6d7196", titlebar-end = "#6d7196" }
+silver = { name = "Silver", accent = "#5a5f86", titlebar = "#8a8eb0", titlebar-end = "#8a8eb0", on-titlebar = "#0e1010" }
 teal = { name = "Teal", accent = "#0f6f76", titlebar = "#127c84", titlebar-end = "#127c84" }
 wine = { name = "Wine", accent = "#8a2440", titlebar = "#9a2a48", titlebar-end = "#9a2a48" }
 plum = { name = "Plum", accent = "#6a3a94", titlebar = "#7746a4", titlebar-end = "#7746a4" }
@@ -141,8 +141,8 @@ coal = { name = "Coal", accent = "#3f4650", titlebar = "#4d5561", titlebar-end =
 
 [colors]
 standard = { name = "Standard" }
-olive = { name = "Olive", title = "#6f8a3a", title-end = "#7f9a48", inactive-title = "#a5b484", selection = "#5f7a2e", desktop = "#5b7242" }
-silver = { name = "Silver", face = "#e0dfe3", title = "#6d7196", title-end = "#8a8eb0", inactive-title = "#a9abc0", selection = "#5a5f86", desktop = "#585c74" }
+olive = { name = "Olive", title = "#6f8a3a", title-end = "#7f9a48", inactive-title = "#c0cba4", inactive-title-text = "#5d6b3c", selection = "#5f7a2e", desktop = "#5b7242" }
+silver = { name = "Silver", face = "#e0dfe3", title = "#8a8eb0", title-end = "#a9abc6", title-text = "#0e1010", inactive-title = "#d0d1de", inactive-title-text = "#6b6d80", selection = "#5a5f86", desktop = "#585c74" }
 
 [skins]
 # Buttons
@@ -358,13 +358,14 @@ menu-bar-label = "text-fg"
 dock = "p-1.5 bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)] border border-accent-pressed"
 taskbar = "bg-[linear-gradient(to_bottom,titlebar-end_0%,titlebar_12%,titlebar_40%,titlebar-end_90%,titlebar_100%)]"
 panel-taskbar = "bg-[linear-gradient(to_bottom,#0c59b9_1%,#139ee9_4%,#18b5f2_10%,#139beb_15%,#1290e8_20%,#0d8dea_63%,#0f9eed_88%,#137ed7_97%,#095bc9_100%)] border-l border-[#0a4aa8] inside-fg-white"
-taskbar-button = "rounded-[3px] bg-linear-to-b from-[#ffffff] to-[#dfe8f8] edge-[#ffffff_#9db4dc] inside-fg-normal"
-taskbar-button-hover = "from-[#ffffff] to-[#ffffff]"
-taskbar-button-pressed = "from-[#a9c3ec] to-[#c9dbf6] edge-[#5f80b8_#ffffff]"
-taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c]"
+taskbar-button = "rounded-[3px] bg-linear-to-b from-accent-light to-accent-hover edge-[#ffffff60_#00000040] inside-fg-on-titlebar"
+taskbar-button-hover = "from-accent-light to-accent-light"
+taskbar-button-pressed = "from-accent-pressed to-accent edge-[#00000060_#ffffff30]"
+taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c] inside-fg-black"
 # Round at the right
-start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#b4dd9f,#86c86e_20%,#7cc163_80%,#5fa64a)] edge-[#ffffff80_#3f7a2e] inside-fg-normal"
-start-button-pressed = "bg-[linear-gradient(to_bottom,#5fa64a,#74b75c_20%,#7cc163)]"
+start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#7cc163,#3f9a37_20%,#378a30_80%,#2a6e26)] edge-[#ffffff80_#1f5a1a] inside-fg-white"
+start-button-hover = "bg-[linear-gradient(to_bottom,#8ed074,#4caa43_20%,#43993b_80%,#327e2d)]"
+start-button-pressed = "bg-[linear-gradient(to_bottom,#22601f,#2c7427_20%,#378a30)]"
 sheet-title = "hidden"
 launcher = "rounded-t-[8px] bg-raised border border-accent-pressed shadow-xl"
 launcher-item = "rounded-none"
@@ -428,6 +429,11 @@ scroll-sign-disabled = "opacity-50"
 # Images that are there instead of the background, borders and edges of these skins, if there are files such as
 # `redmond-blue/button.png`, `button@2x.png` and `button@3x.png` next to this one. Without them, the classes count.
 # How large they are, and what is on them, is in THEMES.md.
+[colored]
+# The end of the taskbar is only light blue as long as the taskbar is blue.
+panel-taskbar = "bg-[linear-gradient(to_bottom,accent-light_0%,titlebar-end_8%,titlebar-end_22%,titlebar_60%,titlebar-end_90%,titlebar_100%)] border-l border-accent-pressed inside-fg-on-titlebar"
+titlebar-text-active = "text-on-titlebar text-shadow-[1px_1px_0_#00000040]"
+
 [images]
 button = 4
 button-hover = 4
