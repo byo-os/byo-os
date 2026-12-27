@@ -2,22 +2,22 @@
 app-id = ["org.gnome.TextEditor"]
 app = [
   { label = "Settings…", shortcut = "Ctrl+,", action = "app.preferences" },
-  { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
+  { label = "Keyboard Shortcuts", shortcut = "Ctrl+?" },
 ]
 
 [[menu]]
 label = "File"
 items = [
-  { label = "New window", shortcut = "Ctrl+N", action = "app.new-window" },
-  { label = "New tab", shortcut = "Ctrl+T" },
+  { label = "New Window", shortcut = "Ctrl+N", action = "app.new-window" },
+  { label = "New Tab", shortcut = "Ctrl+T" },
   { label = "Open…", shortcut = "Ctrl+O" },
   { separator = true },
   { label = "Save", shortcut = "Ctrl+S" },
-  { label = "Save as…", shortcut = "Ctrl+Shift+S" },
+  { label = "Save As…", shortcut = "Ctrl+Shift+S" },
   { separator = true },
   { label = "Print…", shortcut = "Ctrl+P" },
   { separator = true },
-  { label = "Close tab", shortcut = "Ctrl+W" },
+  { label = "Close Tab", shortcut = "Ctrl+W" },
 ]
 
 [[menu]]
@@ -30,19 +30,19 @@ items = [
   { label = "Copy", shortcut = "Ctrl+C" },
   { label = "Paste", shortcut = "Ctrl+V" },
   { separator = true },
-  { label = "Select all", shortcut = "Ctrl+A" },
+  { label = "Select All", shortcut = "Ctrl+A" },
   { separator = true },
   { label = "Find…", shortcut = "Ctrl+F" },
   { label = "Replace…", shortcut = "Ctrl+H" },
-  { label = "Go to line…", shortcut = "Ctrl+I" },
+  { label = "Go to Line…", shortcut = "Ctrl+I" },
 ]
 
 [[menu]]
 label = "View"
 items = [
-  { label = "Zoom in", shortcut = "Ctrl++" },
-  { label = "Zoom out", shortcut = "Ctrl+-" },
-  { label = "Normal size", shortcut = "Ctrl+0" },
+  { label = "Zoom In", shortcut = "Ctrl++" },
+  { label = "Zoom Out", shortcut = "Ctrl+-" },
+  { label = "Actual Size", shortcut = "Ctrl+0" },
   { separator = true },
-  { label = "Full screen", shortcut = "F11" },
+  { label = "Full Screen", shortcut = "F11" },
 ]

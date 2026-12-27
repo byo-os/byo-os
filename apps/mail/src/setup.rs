@@ -421,7 +421,9 @@ impl Mail {
             setup.go(before);
         }
         setup.problem = match error {
-            "unhandled" => "The mail service isn’t there, or this app may not use it.".to_owned(),
+            "unhandled" => {
+                "The mail service isn’t running, or Mail isn’t allowed to use it.".to_owned()
+            }
             error => error.to_owned(),
         };
         self.draw_setup();
@@ -629,9 +631,9 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
     let mut all = Vec::new();
     let text = draw::text;
     let title = match setup.stage {
-        Stage::Start => "Add an account",
-        Stage::Servers => "Is this right?",
-        Stage::Certificate => "This server can’t prove who it is",
+        Stage::Start => "Add account",
+        Stage::Servers => "Check the servers",
+        Stage::Certificate => "The server’s identity can’t be verified",
         Stage::Edit => "Account",
         Stage::Password => "Password",
         Stage::Remove => "Remove this account?",
@@ -647,7 +649,7 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
             text(
                 "setup-note",
                 &format!(
-                    "The password for {}. It is kept with your other passwords.",
+                    "Enter the password for {}. It’s saved in Passwords.",
                     setup.text("address")
                 ),
                 NOTE,
@@ -676,11 +678,12 @@ fn draw(setup: &Setup, is_measured: bool) -> Vec<Part> {
 
 fn row_of_buttons(setup: &Setup) -> Part {
     let (label, variant) = match setup.stage {
-        _ if setup.is_busy && setup.stage == Stage::Start => ("Looking…", "primary"),
-        _ if setup.is_busy => ("Trying…", "primary"),
+        _ if setup.is_busy && setup.stage == Stage::Start => ("Searching…", "primary"),
+        Stage::Remove if setup.is_busy => ("Removing…", "danger"),
+        _ if setup.is_busy => ("Connecting…", "primary"),
         Stage::Start => ("Continue", "primary"),
         Stage::Servers => ("Add", "primary"),
-        Stage::Certificate => ("Trust it anyway", "danger"),
+        Stage::Certificate => ("Trust Anyway", "danger"),
         Stage::Edit | Stage::Password => ("Save", "primary"),
         Stage::Remove => ("Remove", "danger"),
     };
@@ -714,14 +717,14 @@ fn row_of_buttons(setup: &Setup) -> Part {
 }
 
 fn start(setup: &Setup) -> Vec<Part> {
-    let note = "Which servers it has is looked up with the part after the “@”. You see them before the password \
-                goes anywhere.";
-    let name = [val("placeholder", "As others see it")];
+    let note = "Mail looks up the servers with the part of your address after the “@”. You can \
+                check them before your password is sent.";
+    let name = [val("placeholder", "Shown to recipients")];
     let address = [val("placeholder", "name@example.org")];
     vec![
         draw::text("setup-note", note, NOTE),
-        field(setup, "name", "Your name", &name),
-        field(setup, "address", "Address", &address),
+        field(setup, "name", "Name", &name),
+        field(setup, "address", "Email address", &address),
         password(setup, "Password"),
     ]
 }
@@ -729,17 +732,17 @@ fn start(setup: &Setup) -> Vec<Part> {
 fn servers(setup: &Setup) -> Vec<Part> {
     let mut all = Vec::new();
     let source = match &*setup.source {
-        "list" => "These are the servers that this provider is known to have.",
-        "provider" => "The provider says that these are its servers.",
-        "dns" => "The domain says that these are its servers.",
+        "list" => "These are the known servers of this provider.",
+        "provider" => "The provider lists these servers.",
+        "dns" => "The domain lists these servers.",
         "guess" => {
-            "Nobody says which servers this address has. These are only a guess, so look closely."
+            "No servers are listed for this address. These are a guess, so check them carefully."
         }
-        _ => "Your provider can tell you what to write here.",
+        _ => "Ask your provider which servers to enter.",
     };
     all.push(draw::text(
         "setup-note",
-        &format!("{source} Your password goes there."),
+        &format!("{source} Your password is sent to these servers."),
         NOTE,
     ));
     if !setup.note.is_empty() {
@@ -756,17 +759,17 @@ fn servers(setup: &Setup) -> Vec<Part> {
             });
         }));
     }
-    all.extend(server(setup, "imap", "Get mail"));
-    all.extend(server(setup, "smtp", "Send mail"));
+    all.extend(server(setup, "imap", "Incoming mail"));
+    all.extend(server(setup, "smtp", "Outgoing mail"));
     all.extend(open_note(setup));
-    all.push(field(setup, "login", "Login", &[]));
+    all.push(field(setup, "login", "User name", &[]));
     all
 }
 
 /// What it means to have no encryption
 fn open_note(setup: &Setup) -> Option<Part> {
-    let note = "Without encryption, everyone on the network can read your mails and your password. That is only \
-                possible for a server on this computer.";
+    let note = "Without encryption, anyone on the network can read your mail and password. This is \
+                only allowed for a server on this computer.";
     let class = "text-sm text-danger w-full shrink-0";
     setup
         .is_open()
@@ -776,8 +779,9 @@ fn open_note(setup: &Setup) -> Option<Part> {
 fn certificate(setup: &Setup) -> Vec<Part> {
     let Certificate { host, print, .. } = &setup.certificate;
     let note = format!(
-        "Nobody whom this computer trusts says that this is really {}. Someone could be in between, and would get \
-         your password. Only go on if it is your own server, and this is its fingerprint (SHA-256):",
+        "The certificate of {} isn’t trusted by this computer. Someone could be intercepting the \
+         connection and would get your password. Only continue if this is your own server and this \
+         is its fingerprint (SHA-256):",
         shorten(host, 100)
     );
     let class = "text-sm font-mono text-fg w-full shrink-0 p-3 rounded-card bg-raised";
@@ -795,7 +799,7 @@ fn certificate(setup: &Setup) -> Vec<Part> {
         .filter(is_its)
         .any(|s| is_other(s))
     {
-        let note = "Another one was trusted before. If nobody has changed it, don’t go on.";
+        let note = "You trusted a different certificate before. Unless you know that it was replaced, don’t continue.";
         let class = "text-sm font-semibold text-danger w-full shrink-0";
         all.push(draw::text("setup-changed", note, class));
     }
@@ -817,28 +821,28 @@ fn edit(setup: &Setup) -> Vec<Part> {
         page.put("text-field", id, &props);
     });
     let mut all = vec![
-        field(setup, "label", "Label", &[]),
-        field(setup, "name", "Your name", &[]),
-        field(setup, "address", "Address", &[]),
+        field(setup, "label", "Account name", &[]),
+        field(setup, "name", "Name", &[]),
+        field(setup, "address", "Email address", &[]),
         signature,
     ];
-    all.extend(server(setup, "imap", "Get mail"));
-    all.extend(server(setup, "smtp", "Send mail"));
+    all.extend(server(setup, "imap", "Incoming mail"));
+    all.extend(server(setup, "smtp", "Outgoing mail"));
     all.extend(open_note(setup));
-    all.push(field(setup, "login", "Login", &[]));
+    all.push(field(setup, "login", "User name", &[]));
     all.push(password(setup, "Password"));
     all
 }
 
 fn remove(setup: &Setup) -> Vec<Part> {
     let note = format!(
-        "What is here of {} is deleted from this computer, also changes that the server doesn’t know yet. The mail \
-         on the server stays.",
+        "Mail from {} will be deleted from this computer, including changes that haven’t reached \
+         the server yet. Mail on the server is kept.",
         setup.text("address")
     );
     let forget = Part::new("checkbox", "setup-forget", |id, page| {
         let props = [
-            val("label", "Forget its password, too"),
+            val("label", "Also delete the saved password"),
             val("checked", setup.forgets_password.to_string()),
         ];
         page.put("checkbox", id, &props);

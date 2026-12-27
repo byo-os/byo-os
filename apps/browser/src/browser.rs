@@ -356,8 +356,7 @@ impl Browser {
             tab.is_loading = false;
         }
         if self.crashes.len() > 2 {
-            self.trouble =
-                Some("The part of the browser that shows pages has crashed several times.".into());
+            self.trouble = Some("The browser engine crashed several times.".into());
         } else {
             self.start();
         }
@@ -994,7 +993,7 @@ impl Browser {
                 Some(url) => Guess {
                     icon: "sf:globe fd:applications-internet",
                     label: address::show(&url),
-                    note: "Go there".into(),
+                    note: "Open website".into(),
                     url,
                 },
                 None => Guess {
@@ -1161,7 +1160,7 @@ impl Browser {
                     val("parent", format!("w-{n}")),
                     val(
                         "filters",
-                        "Pages and pictures:*.html *.htm *.xhtml *.svg *.png *.jpg *.gif *.webp *.pdf *.txt;All:*",
+                        "Web pages and images:*.html *.htm *.xhtml *.svg *.png *.jpg *.gif *.webp *.pdf **.txt;All files:*",
                     ),
                 ];
                 self.page(|page| page.put("file-dialog", &format!("file-{n}"), &props));
@@ -1491,14 +1490,17 @@ impl Browser {
             Ok(app) => [
                 val("app", "Browser"),
                 val("app-id", APP),
-                val("summary", format!("“{}” is an app now", app.name)),
+                val(
+                    "summary",
+                    format!("“{}” is now installed as an app", app.name),
+                ),
                 val(
                     "body",
-                    "It is with all others, and can be removed in its menu File.",
+                    "To remove it, open it and choose File > Remove App…",
                 ),
             ],
             Err(error) => {
-                let error = Err(format!("It can’t be saved: {error}"));
+                let error = Err(format!("The app can’t be installed: {error}"));
                 if let Some(tab) = self.tabs.get_mut(&t)
                     && let Some(installing) = &mut tab.installing
                 {
@@ -1549,7 +1551,7 @@ impl Browser {
         match self.entries.len() {
             0 => self.wonder(
                 t,
-                Ask::Note(format!("There are none for {}.", address::site(&url))),
+                Ask::Note(format!("No passwords saved for {}", address::site(&url))),
             ),
             1 => self.use_entry(t, 0),
             _ => {
@@ -1591,7 +1593,7 @@ impl Browser {
         if !tab.takes_text() {
             return self.wonder(
                 t,
-                Ask::Note("Click into the field for the name or the password first.".into()),
+                Ask::Note("Click the user name or password field first".into()),
             );
         }
         // It takes the place of what was there. The password goes into the next field, if that is for one.
@@ -1694,7 +1696,8 @@ impl Browser {
             }
             Asked::Unlock(t, seat) => {
                 if error.is_some_and(|e| e != "cancelled") {
-                    return self.wonder(t, Ask::Note("The app for passwords isn’t there.".into()));
+                    return self
+                        .wonder(t, Ask::Note("The password service isn’t available".into()));
                 }
                 let Some(tab) = self.tabs.get(&t).filter(|_| error.is_none()) else {
                     return;

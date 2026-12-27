@@ -118,7 +118,13 @@ fn giving_text_to_an_app() {
         &["only-people", "parent=app-x:w", "Hello", "Notes", "Copy"],
     );
     // Nobody can do that with a text, or wants it.
-    for other in ["Paint", "GIMP", "wallpaper", "Copy link", "content=Z"] {
+    for other in [
+        "Paint",
+        "GIMP",
+        "Set as Wallpaper",
+        "Copy Link",
+        "content=Z",
+    ] {
         lacks(&out, other);
     }
     // Nobody hears anything before someone chooses.
@@ -169,7 +175,7 @@ fn pictures() {
             "?apps",
             "type=image/png",
             "Paint",
-            "Set as wallpaper",
+            "Set as Wallpaper",
             "Print…",
         ],
     );
@@ -189,7 +195,7 @@ fn pictures() {
     );
     let seq = t.share.next;
     let out = t.send(&format!(".start {seq} error=not-allowed"));
-    has_all(&out, &["+notification", "“Y” didn't take it"]);
+    has_all(&out, &["+notification", "Couldn’t share with “Y”"]);
 }
 
 #[test]
@@ -244,7 +250,7 @@ fn mail_to_people() {
     let mut t = Test::new("mail");
     t.send("+contacts contacts:all version=1");
     let (n, out) = t.open("text=\"a & b\" title=T");
-    has_all(&out, &["Someone…"]);
+    has_all(&out, &["Contacts…"]);
     t.send(&format!("!click 0 share:s{n}-i-someone"));
     let out = t.send(&format!("!input 0 share:s{n}-field value=an"));
     has_all(&out, &["?complete", "contacts:all text=an"]);

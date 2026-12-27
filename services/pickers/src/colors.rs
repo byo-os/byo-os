@@ -459,10 +459,7 @@ impl Well {
         );
         let mut props = vec![
             val("class", class),
-            val(
-                "label",
-                get(&self.props, "label").unwrap_or("Choose a color"),
-            ),
+            val("label", get(&self.props, "label").unwrap_or("Choose Color")),
         ];
         if !is_disabled {
             props.extend([
@@ -511,7 +508,7 @@ impl Well {
         let mut parts: Vec<Part> = tabs.into_iter().chain(open.chooser.body(cx)).collect();
         parts.push(Part::new("button", show, |id, page| {
             let props = [
-                val("label", "Show colors…"),
+                val("label", "Show Colors…"),
                 val("size", "sm"),
                 val("variant", "ghost"),
             ];

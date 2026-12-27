@@ -13,7 +13,7 @@ const PLACES: Control = Control::Select(&[
 ]);
 
 /// The lists are only known later.
-const LISTS: Control = Control::Select(&[("", "The first list")]);
+const LISTS: Control = Control::Select(&[("", "First list")]);
 
 /// How many minutes before the day begins, so those on the day itself are less than 0
 const HOURS: Control = Control::Select(&[
@@ -30,11 +30,11 @@ pub static CARDS: [Card; 2] = [
     Card {
         title: "",
         settings: &[
-            setting("start", "today", "Open with", "", PLACES),
+            setting("start", "today", "Default view", "", PLACES),
             setting(
                 "completed",
                 "false",
-                "Show what is done",
+                "Show completed reminders",
                 "",
                 Control::Switch,
             ),
@@ -43,12 +43,12 @@ pub static CARDS: [Card; 2] = [
     Card {
         title: "New reminders",
         settings: &[
-            setting("list", "", "Add them to", "If no list is open", LISTS),
+            setting("list", "", "Default list", "If no list is selected", LISTS),
             setting(
                 "remind-at",
                 "-540",
-                "Remind of them",
-                "If they have a day, but no time",
+                "Remind me",
+                "For reminders with a date but no time",
                 HOURS,
             ),
         ],

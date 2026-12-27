@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Task Manager
-GenericName=System monitor
-Comment=See what runs and how much it uses, and end it
-Keywords=process;cpu;memory;gpu;energy;battery;network;disk;kill;activity;monitor;performance;
+GenericName=System Monitor
+Comment=View running apps and processes, and quit them
+Keywords=process;cpu;memory;gpu;energy;battery;network;disk;kill;quit;force quit;end;activity;monitor;performance;
 Icon=utilities-system-monitor
 Exec=byo-task-manager
 Categories=System;Monitor;

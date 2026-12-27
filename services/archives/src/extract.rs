@@ -91,7 +91,9 @@ impl Extraction<'_> {
         for item in items {
             let node = &self.source.tree.nodes[item.node];
             if matches!(node.kind, Kind::Link(_)) {
-                return Err(Trouble::unsupported("This only leads to something else"));
+                return Err(Trouble::unsupported(
+                    "This item is only a link to another item",
+                ));
             }
             if self.to.join(&item.name).symlink_metadata().is_ok() {
                 return Err(Trouble::new("exists"));
@@ -196,14 +198,17 @@ impl Extraction<'_> {
 
     fn full(&self, size: u64) -> Trouble {
         let size = describe_size(size);
-        Trouble::with("full", format!("There is no space for the {size} in it"))
+        Trouble::with(
+            "full",
+            format!("Not enough disk space. The contents need {size}."),
+        )
     }
 
     fn strange(&self, size: u64) -> Trouble {
         let (name, size) = (self.source.name, describe_size(size));
         let small = describe_size(self.source.bytes);
         let text = format!(
-            "“{name}” is only {small}, but what is in it needs {size} or more. It may have been \
+            "“{name}” is only {small}, but its contents need {size} or more. It might have been \
              made to fill the disk."
         );
         Trouble::with("ask", text)

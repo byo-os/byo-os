@@ -106,7 +106,7 @@ impl Downloads {
                     |page| {
                         let open = [val("label", "Open")];
                         page.put("action", &format!("{prefix}view-{id}"), &open);
-                        let show = [val("label", "Show in folder")];
+                        let show = [val("label", "Show in Files")];
                         page.put("action", &format!("{prefix}where-{id}"), &show);
                     },
                 );

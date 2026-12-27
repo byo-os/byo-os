@@ -25,9 +25,9 @@ pub const MENUS: [(&str, &[Item]); 6] = [
     (
         "File",
         &[
-            ("new", "New reminder", "Ctrl+N"),
-            ("part", "New part of this", "Ctrl+Shift+N"),
-            ("newlist", "New list", "Ctrl+Alt+N"),
+            ("new", "New Reminder", "Ctrl+N"),
+            ("part", "New Subtask", "Ctrl+Shift+N"),
+            ("newlist", "New List", "Ctrl+Alt+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
             ("share", "Share…", ""),
@@ -45,7 +45,7 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             LINE,
             ("delete", "Delete", "Ctrl+Backspace"),
             LINE,
-            ("find", "Search", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -53,16 +53,16 @@ pub const MENUS: [(&str, &[Item]); 6] = [
         &[
             ("done", "Completed", "Ctrl+D"),
             ("flag", "Flagged", "Ctrl+Shift+F"),
-            ("info", "Show details", "Ctrl+I"),
+            ("info", "Show Details", "Ctrl+I"),
             LINE,
-            ("due", "Due", ""),
+            ("due", "Due Date", ""),
             ("priority", "Priority", ""),
-            ("to", "Move to", ""),
+            ("to", "Move To", ""),
             LINE,
-            ("up", "Move up", "Ctrl+Alt+Up"),
-            ("down", "Move down", "Ctrl+Alt+Down"),
-            ("indent", "Make it a part of the one above", "Ctrl+]"),
-            ("outdent", "Take it out", "Ctrl+["),
+            ("up", "Move Up", "Ctrl+Alt+Up"),
+            ("down", "Move Down", "Ctrl+Alt+Down"),
+            ("indent", "Indent Reminder", "Ctrl+]"),
+            ("outdent", "Outdent Reminder", "Ctrl+["),
         ],
     ),
     (
@@ -72,24 +72,24 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("list-color", "Color", ""),
             ("list-icon", "Icon", ""),
             LINE,
-            ("list-up", "Move up", ""),
-            ("list-down", "Move down", ""),
+            ("list-up", "Move Up", ""),
+            ("list-down", "Move Down", ""),
             LINE,
-            ("list-delete", "Delete list", ""),
+            ("list-delete", "Delete List", ""),
         ],
     ),
     (
         "View",
         &[
-            ("sort-manual", "As I put them", ""),
-            ("sort-due", "By date", ""),
-            ("sort-priority", "By priority", ""),
-            ("sort-title", "By title", ""),
+            ("sort-manual", "Sort Manually", ""),
+            ("sort-due", "Sort by Due Date", ""),
+            ("sort-priority", "Sort by Priority", ""),
+            ("sort-title", "Sort by Title", ""),
             LINE,
-            ("completed", "Show completed ones", "Ctrl+Shift+H"),
+            ("completed", "Show Completed", "Ctrl+Shift+H"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Alt+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Alt+F"),
         ],
     ),
     (
@@ -109,13 +109,13 @@ const FOR_TODO: [Item; 13] = [
     ("done", "Completed", ""),
     ("flag", "Flagged", ""),
     LINE,
-    ("due", "Due", ""),
+    ("due", "Due Date", ""),
     ("priority", "Priority", ""),
-    ("to", "Move to", ""),
+    ("to", "Move To", ""),
     LINE,
-    ("part", "New part of this", ""),
-    ("outdent", "Take it out", ""),
-    ("info", "Show details", ""),
+    ("part", "New Subtask", ""),
+    ("outdent", "Outdent Reminder", ""),
+    ("info", "Show Details", ""),
     ("share", "Share…", ""),
     LINE,
     ("delete", "Delete", ""),
@@ -123,10 +123,10 @@ const FOR_TODO: [Item; 13] = [
 
 const DUES: [(&str, &str); 5] = [
     ("today", "Today"),
-    ("evening", "This evening"),
+    ("evening", "This Evening"),
     ("tomorrow", "Tomorrow"),
-    ("week", "In a week"),
-    ("never", "Never"),
+    ("week", "In a Week"),
+    ("never", "No Date"),
 ];
 
 /// The same as in the calendar
@@ -154,9 +154,9 @@ pub const ICONS: [(&str, &str); 18] = [
     ("sf:airplane", "Travel"),
     ("sf:book fd:accessories-dictionary", "Books"),
     ("sf:music.note fd:audio-x-generic", "Music"),
-    ("sf:figure.run", "Sport"),
+    ("sf:figure.run", "Sports"),
     ("sf:pills", "Health"),
-    ("sf:pawprint", "Animals"),
+    ("sf:pawprint", "Pets"),
     ("sf:leaf", "Garden"),
     (
         "sf:wrench.and.screwdriver fd:applications-utilities",
@@ -243,7 +243,7 @@ fn sidebar(page: &mut Page) {
             // Such a button only has a label. The icon is above it, and lets clicks through.
             page.view("newlist-box", "relative flex-row", |page| {
                 let props = [
-                    val("label", "New list"),
+                    val("label", "New List"),
                     val("variant", "ghost"),
                     val("size", "sm"),
                     val("class", "pl-6"),
@@ -365,7 +365,7 @@ fn icon(id: &str, name: &str, size: &str, class: &str, page: &mut Page) {
 
 fn title_of(todo: &Todo) -> &str {
     match todo.title.trim() {
-        "" => "Without a title",
+        "" => "Untitled",
         _ => &todo.title,
     }
 }
@@ -411,7 +411,7 @@ fn toolbar(reminders: &Reminders) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!reminders.is_narrow()).then(|| split::toggle("nav"));
     let rest = [
-        button("new", "sf:plus fd:list-add", "New reminder", false),
+        button("new", "sf:plus fd:list-add", "New Reminder", false),
         button("flag", "sf:flag fd:emblem-important", "Flag", is_flagged),
         button("delete", "sf:trash fd:edit-delete", "Delete", false),
         share::button("do-share", can(reminders, "share")),
@@ -529,7 +529,7 @@ fn side(reminders: &Reminders, i: usize, side: &Side) -> Part {
 fn head(reminders: &Reminders) -> Vec<Part> {
     let is_finding = !reminders.text.is_empty();
     let label = match is_finding {
-        true => "Found",
+        true => "Results",
         false => about(reminders, &reminders.place).0,
     };
     let is_todo = |r: &&Row| matches!(r, Row::Todo { .. });
@@ -596,8 +596,8 @@ fn entry(reminders: &Reminders) -> Vec<Part> {
     parts.extend(read.tags.iter().map(|t| format!("#{t}")));
     let is_literal = reminders.is_literal;
     let (text, label) = match is_literal {
-        true => ("Only the text".to_owned(), "Use dates"),
-        false => (parts.join("  ·  "), "Keep as text"),
+        true => ("Kept as text".to_owned(), "Use Dates"),
+        false => (parts.join("  ·  "), "Keep as Text"),
     };
     all.push(Part::new("view", "hint", |id, page| {
         page.view(id, "w-full h-6 px-2 flex-row items-center gap-2", |page| {
@@ -748,12 +748,12 @@ fn nothing(reminders: &Reminders) -> Vec<Part> {
     }
     let text = match &reminders.place {
         _ if reminders.service.is_none() => "The calendar service isn’t running",
-        _ if !reminders.text.is_empty() => "Nothing found",
-        Place::Today => "Nothing to do today",
-        Place::Completed => "Nothing is completed yet",
-        Place::Flagged => "Nothing is flagged",
-        Place::Scheduled => "Nothing has a date",
-        _ => "Nothing to do",
+        _ if !reminders.text.is_empty() => "No Results",
+        Place::Today => "No Reminders for Today",
+        Place::Completed => "No Completed Reminders",
+        Place::Flagged => "No Flagged Reminders",
+        Place::Scheduled => "No Scheduled Reminders",
+        _ => "No Reminders",
     };
     let part = Part::new("view", "nothing", |id, page| {
         let class = "w-full h-full flex-col items-center justify-center gap-3 p-6";
@@ -848,7 +848,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
             );
             row(page, "due", "Due", &|page| {
                 let day = todo.due.map(|(due, _)| words::long_day(due.date()));
-                field(page, "day", &day.unwrap_or_default(), "Tomorrow", &short);
+                field(page, "day", &day.unwrap_or_default(), "Date", &short);
                 let time = todo.due.filter(|(_, is_all_day)| !is_all_day);
                 let time = time.map(|(due, _)| due.strftime("%H:%M").to_string());
                 let narrow = [
@@ -874,7 +874,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                 });
                 if !every.is_empty() {
                     row(page, "until", "Until", &|page| {
-                        field(page, "until", &end, "A day, or 5 times", &short);
+                        field(page, "until", &end, "Date or “5 times”", &short);
                     });
                 }
                 if !is_waiting {
@@ -890,7 +890,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
                         });
                         let mut options: Vec<_> = all.map(owned).collect();
                         if !options.iter().any(|o| o.0 == now) {
-                            options.push(owned((now, "As it is")));
+                            options.push(owned((now, "Custom")));
                         }
                         choice(page, "select", "remind", &options, now);
                     });
@@ -931,7 +931,7 @@ fn form(reminders: &Reminders, todo: &Todo) -> Part {
             }
             let class = "w-full shrink-0 flex-row gap-2";
             page.view("form-end", class, |page| {
-                for (name, label) in [("part", "Add a part"), ("delete", "Delete")] {
+                for (name, label) in [("part", "Add Subtask"), ("delete", "Delete")] {
                     let props = [val("label", label), val("class", "flex-1")];
                     page.put("button", &format!("do-form-{name}"), &props);
                 }

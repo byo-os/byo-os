@@ -61,7 +61,7 @@ fn server(props: &[Prop], name: &str, old: Option<&Server>) -> Result<Server, St
         (host, _) => {
             let port = text("port").and_then(|p| p.trim().parse().ok());
             let security = text("security").and_then(Security::from_name);
-            let port = port.ok_or("The port should be a number.")?;
+            let port = port.ok_or("The port must be a number.")?;
             Server::new(host.unwrap_or_default(), port, security.unwrap_or_default())
         }
     };
@@ -255,7 +255,7 @@ impl Mailer {
         let id = ids(props).into_iter().next().unwrap_or_default();
         self.accounts
             .get(&id)
-            .ok_or_else(|| "There is no such account.".into())
+            .ok_or_else(|| "The account doesn’t exist.".into())
     }
 
     /// Look for the servers of an address. Nothing but its domain is told to anyone.
@@ -265,7 +265,7 @@ impl Mailer {
             .trim()
             .to_owned();
         if !is_address(&address) {
-            return Err("This isn’t an address.".into());
+            return Err("This isn’t a valid email address.".into());
         }
         let (input, seq) = (self.input.clone(), asked.seq);
         thread::spawn(move || {
@@ -277,7 +277,7 @@ impl Mailer {
 
     pub fn settings_found(&mut self, seq: u64, found: Option<Found>) {
         let props = match found {
-            None => vec![val("error", "The servers for this address can’t be found.")],
+            None => vec![val("error", "No servers were found for this address.")],
             Some(found) => {
                 let mut all = show_server("imap", &found.imap);
                 all.extend(show_server("smtp", &found.smtp));
@@ -337,7 +337,7 @@ impl Mailer {
             new.signature = codec::lines(text);
         }
         if !is_address(&new.person.address) {
-            return Err("This isn’t an address.".into());
+            return Err("This isn’t a valid email address.".into());
         }
         if new.label.is_empty() {
             new.label.clone_from(&new.person.address);
@@ -350,7 +350,7 @@ impl Mailer {
             is_new && other.imap.host == new.imap.host && other.login == new.login
         };
         if self.accounts.values().any(is_there) {
-            return Err("This account is here already.".into());
+            return Err("This account has already been added.".into());
         }
         let password = get(props, "password").filter(|p| !p.is_empty());
         let same =
@@ -362,7 +362,7 @@ impl Mailer {
         let password = match (password, &known) {
             (Some(password), _) => password,
             (None, Some(known)) => known.as_str(),
-            (None, None) => return Err("The password is missing.".into()),
+            (None, None) => return Err("Enter the password.".into()),
         };
         self.check(asked, new, password, is_new)
     }
@@ -372,10 +372,10 @@ impl Mailer {
         let live = self
             .accounts
             .get_mut(&id)
-            .ok_or("There is no such account.")?;
+            .ok_or("The account doesn’t exist.")?;
         live.mailbox.account = account;
         let saved = live.mailbox.save_account();
-        saved.map_err(|e| format!("It couldn’t be written to the disk: {e}"))?;
+        saved.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
         self.tell();
         Ok(vec![val("id", id)])
     }
@@ -383,7 +383,7 @@ impl Mailer {
     /// Log in at both servers. What comes of it is told later.
     fn check(&mut self, asked: &Asked, account: Account, password: &str, is_new: bool) -> Answer {
         if password.is_empty() {
-            return Err("The password is missing.".into());
+            return Err("Enter the password.".into());
         }
         let password: work::Password = Arc::new(Zeroizing::new(password.to_owned()));
         let input = self.input.clone();
@@ -428,7 +428,7 @@ impl Mailer {
                         self.accounts.insert(id.clone(), Live::new(mailbox));
                         id
                     })
-                    .map_err(|e| format!("It couldn’t be written to the disk: {e}"))
+                    .map_err(|e| format!("Couldn’t write to the disk: {e}"))
             }
             false => {
                 let id = account.id.clone();
@@ -460,7 +460,7 @@ impl Mailer {
         if let Some(mut live) = self.accounts.remove(&id) {
             live.stop();
             let gone = live.mailbox.destroy();
-            gone.map_err(|e| format!("Not all of it could be deleted: {e}"))?;
+            gone.map_err(|e| format!("Some data of the account couldn’t be deleted: {e}"))?;
         }
         self.undo
             .retain(|step| step.before.iter().all(|b| b.account != id));

@@ -33,7 +33,7 @@ const fn dictionary(
         code: arguments[0],
         component: Component {
             name,
-            why: "It is for checking the spelling.",
+            why: "Required to check spelling in this language.",
             from: "github.com/LibreOffice/dictionaries",
             license,
             size,
@@ -182,8 +182,8 @@ impl Dictionaries {
         }
         card("dictionaries", "Dictionaries", page, |page| {
             let (note, label) = match self.shows_all {
-                true => ("From the LibreOffice project", "Show fewer"),
-                false => ("From the LibreOffice project", "Show all"),
+                true => ("From the LibreOffice project", "Show Fewer"),
+                false => ("From the LibreOffice project", "Show All"),
             };
             for i in shown {
                 self.draw_row(i, page);

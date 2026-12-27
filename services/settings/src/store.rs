@@ -153,7 +153,7 @@ fn change(document: &mut DocumentMut, path: &[String], edit: Edit) -> Result<(),
             table.insert(name, Item::Value(Value::InlineTable(Default::default())));
         }
         let item = table.get_mut(name).and_then(Item::as_table_like_mut);
-        table = item.ok_or_else(|| format!("“{name}” isn't a table"))?;
+        table = item.ok_or_else(|| format!("“{name}” isn’t a table"))?;
     }
     match edit {
         Edit::Put(value) => put(table, key, value),
@@ -329,7 +329,7 @@ impl Store {
     /// The text of a file that may be changed, and where it is
     fn begin(&mut self, domain: &str) -> Result<(PathBuf, String), String> {
         if !is_name(domain) {
-            return Err(format!("there can't be a domain “{domain}”"));
+            return Err(format!("“{domain}” isn’t a valid name for a domain"));
         }
         let file = self.file(domain).ok_or("there is no folder for settings")?;
         // Someone may have changed it just now.
@@ -355,14 +355,16 @@ impl Store {
         };
         // Programs couldn't ask for others.
         if let Some(name) = [first, new].into_iter().find(|n| !is_name(n)) {
-            return Err(format!("there can't be a “{name}” in “{domain}”"));
+            return Err(format!(
+                "“{name}” isn’t a valid name for a key in “{domain}”"
+            ));
         }
         let (file, before) = self.begin(domain)?;
         let id = (0, domain.to_owned());
         let mut document = self.documents.get(&id).cloned().unwrap_or_default();
         change(&mut document, path, edit)?;
         let after = document.to_string();
-        write(&file, &after).map_err(|e| format!("can't write {}: {e}", file.display()))?;
+        write(&file, &after).map_err(|e| format!("can’t write {}: {e}", file.display()))?;
         self.documents.insert(id, document);
         self.version += 1;
         Ok((before, after))
@@ -387,7 +389,7 @@ impl Store {
             true => std::fs::remove_file(&file),
             false => write(&file, text),
         };
-        done.map_err(|e| format!("can't write {}: {e}", file.display()))?;
+        done.map_err(|e| format!("can’t write {}: {e}", file.display()))?;
         match text.is_empty() {
             true => drop(self.documents.remove(&id)),
             false => drop(self.documents.insert(id, document)),
@@ -399,7 +401,9 @@ impl Store {
     /// Change one, or go back to what it is without the person's own with `None`.
     pub fn set(&mut self, domain: &str, key: &str, new: Option<Setting>) -> Result<(), String> {
         if !is_name(domain) || !is_name(key) {
-            return Err(format!("there can't be a “{key}” in “{domain}”"));
+            return Err(format!(
+                "“{key}” isn’t a valid name for a key in “{domain}”"
+            ));
         }
         let file = self.file(domain).ok_or("there is no folder for settings")?;
         let id = (0, domain.to_owned());
@@ -407,13 +411,13 @@ impl Store {
         match new {
             None => drop(document.remove(key)),
             Some(new) => {
-                let wrong = || format!("“{}” isn't a {}", new.value, new.kind);
+                let wrong = || format!("“{}” isn’t a {}", new.value, new.kind);
                 let value = new.write().ok_or_else(wrong)?;
                 put(document.as_table_mut(), key, value);
             }
         }
         let text = document.to_string();
-        write(&file, &text).map_err(|e| format!("can't write {}: {e}", file.display()))?;
+        write(&file, &text).map_err(|e| format!("can’t write {}: {e}", file.display()))?;
         self.documents.insert(id, document);
         self.version += 1;
         Ok(())

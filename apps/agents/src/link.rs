@@ -198,13 +198,13 @@ impl App {
         }
         let agent = self
             .agent(id)
-            .ok_or("This agent isn’t in the list any more.")?;
+            .ok_or("This agent is no longer in the list.")?;
         let home = byo_kit::folders::home();
         let Some((launch, _)) = agent.launch(Some(home)) else {
             let Agent { name, website, .. } = agent;
             let more = match website.is_empty() {
                 true => String::new(),
-                false => format!(" How to get it is on {website}"),
+                false => format!(" To get it, visit {website}"),
             };
             return Err(format!("{name} isn’t installed.{more}"));
         };
@@ -251,7 +251,7 @@ impl App {
         }
         if !chat.folder.is_dir() {
             let folder = paths::show(&chat.folder);
-            chat.state = State::Broken(format!("The folder {folder} isn’t there."));
+            chat.state = State::Broken(format!("The folder “{folder}” doesn’t exist."));
             return;
         }
         chat.state = State::Starting;
@@ -294,8 +294,7 @@ impl App {
         // If all of it is here, it only has to go on.
         if can.resumes && (!chat.talk.items.is_empty() || !can.loads) {
             if chat.talk.items.is_empty() {
-                chat.talk
-                    .note("What was said before can’t be shown.", false);
+                chat.talk.note("Earlier messages can’t be shown", false);
             }
             self.request(number, "session/resume", params, Wanted::Resume(key));
         } else if can.loads {
@@ -304,7 +303,7 @@ impl App {
             chat.talk.is_loading = true;
             self.request(number, "session/load", params, Wanted::Load(key));
         } else {
-            let why = "This agent can’t go on with earlier sessions.";
+            let why = "This agent can’t continue earlier sessions.";
             chat.state = State::Broken(why.to_owned());
         }
     }
@@ -329,7 +328,7 @@ impl App {
         let pictures = self.links.get(&link).is_some_and(|l| l.can.pictures);
         let blocks = message.blocks(&chat.folder, pictures);
         if blocks.is_empty() {
-            chat.talk.note("This agent doesn’t take pictures.", true);
+            chat.talk.note("This agent doesn’t support images.", true);
             return;
         }
         if chat.title.is_empty() {
@@ -458,7 +457,7 @@ impl App {
             .take_if(|(a, _)| *a == old.agent)
             .is_some()
         {
-            self.tell("There is no list of earlier sessions", &words::reveal(why));
+            self.tell("Earlier sessions can’t be listed", &words::reveal(why));
         }
         self.asks.retain(|a| a.connection != link);
         self.terminals
@@ -542,7 +541,7 @@ impl App {
         match (wanted, result) {
             (Wanted::Begin, Ok(result)) => self.introduced(link, &result),
             (Wanted::Begin, Err(e)) => {
-                self.ended(link, &format!("It can’t be started: {}", e.message));
+                self.ended(link, &format!("The agent can’t be started: {}", e.message));
             }
             (Wanted::New(key) | Wanted::Load(key) | Wanted::Resume(key), Ok(result)) => {
                 self.begun(link, key, &result);
@@ -575,7 +574,7 @@ impl App {
                 self.earlier(link, folder, count, &result);
             }
             (Wanted::Earlier(..), Err(e)) => {
-                self.tell("There is no list of earlier sessions", &e.message);
+                self.tell("Earlier sessions can’t be listed", &e.message);
                 self.tidy_links();
             }
             (Wanted::SignIn, Ok(_)) => self.signed_in(),
@@ -588,8 +587,8 @@ impl App {
                     *is_waiting = false;
                 }
             }
-            (Wanted::SignOut, Ok(_)) => self.tell("You are signed out", ""),
-            (Wanted::SignOut, Err(e)) => self.tell("You couldn’t be signed out", &e.message),
+            (Wanted::SignOut, Ok(_)) => self.tell("Signed out", ""),
+            (Wanted::SignOut, Err(e)) => self.tell("Couldn’t sign out", &e.message),
         }
     }
 
@@ -624,9 +623,10 @@ impl App {
     fn introduced(&mut self, link: u64, result: &Value) {
         let version = result["protocolVersion"].as_u64();
         if version != Some(VERSION) {
-            let version = version.map_or("another".to_owned(), |v| v.to_string());
+            let version =
+                version.map_or("an unknown version".to_owned(), |v| format!("version {v}"));
             let why = format!(
-                "It speaks version {version} of the protocol, and this app only {VERSION}."
+                "The agent uses {version} of the protocol, but this app only supports version {VERSION}."
             );
             return self.ended(link, &why);
         }
@@ -664,9 +664,9 @@ impl App {
         match result {
             Ok(result) => {
                 let note = match result["stopReason"].as_str().unwrap_or_default() {
-                    "max_tokens" => "It has reached how much it can write at once.",
-                    "max_turn_requests" => "It has reached how much it can do at once.",
-                    "refusal" => "It doesn’t want to go on with this.",
+                    "max_tokens" => "The agent reached its output limit",
+                    "max_turn_requests" => "The agent reached its request limit",
+                    "refusal" => "The agent declined to continue",
                     "cancelled" => "Stopped",
                     _ => "",
                 };
@@ -686,7 +686,7 @@ impl App {
     pub fn list_earlier(&mut self, agent: &str, folder: Option<PathBuf>) {
         let link = match self.connect(agent) {
             Ok(link) => link,
-            Err(e) => return self.tell("There is no list of earlier sessions", &e),
+            Err(e) => return self.tell("Earlier sessions can’t be listed", &e),
         };
         let Some(found) = self.links.get(&link) else {
             return;
@@ -697,8 +697,8 @@ impl App {
         }
         if !found.can.lists {
             self.tell(
-                "There is no list of earlier sessions",
-                "This agent doesn’t have one.",
+                "Earlier sessions can’t be listed",
+                "This agent doesn’t support it.",
             );
             return self.tidy_links();
         }
@@ -741,7 +741,7 @@ impl App {
             }
             _ => {
                 if count == 0 {
-                    self.tell("There are no earlier sessions", "");
+                    self.tell("No earlier sessions", "");
                 }
                 self.tidy_links();
             }
@@ -836,7 +836,7 @@ impl App {
                     chat.link = None;
                     if chat.state == State::Working {
                         chat.talk.end();
-                        chat.talk.note("It was started anew.", false);
+                        chat.talk.note("The agent was restarted", false);
                     }
                     if chat.state != State::SignedOut {
                         chat.state = State::Asleep;
@@ -850,7 +850,7 @@ impl App {
             Output::Ended(_) => {
                 self.sign_in(number);
                 if let Some(Sheet::SignIn { error, .. }) = &mut self.sheet {
-                    "That didn’t work, or was cancelled.".clone_into(error);
+                    "Signing in failed or was canceled".clone_into(error);
                 }
             }
         }

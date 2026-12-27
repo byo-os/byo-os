@@ -37,7 +37,7 @@ fn id_of(props: &[Prop]) -> String {
     ids(props).into_iter().next().unwrap_or_default()
 }
 
-const GONE: &str = "There is no such draft any more.";
+const GONE: &str = "This draft no longer exists.";
 
 impl Mailer {
     pub fn list_drafts(&self) -> Vec<Prop> {
@@ -91,7 +91,7 @@ impl Mailer {
         let first = || self.accounts.keys().next().map(String::as_str);
         let id = wanted
             .or_else(first)
-            .ok_or("There is no account to send it with.")?;
+            .ok_or("There’s no account to send from.")?;
         Ok(id.to_owned())
     }
 
@@ -149,7 +149,7 @@ impl Mailer {
             draft.start.clear();
         }
         draft.modified = now();
-        let failed = |e: std::io::Error| format!("It couldn’t be written to the disk: {e}");
+        let failed = |e: std::io::Error| format!("Couldn’t write to the disk: {e}");
         let id = self.drafts.add(draft).map_err(failed)?;
         let mut problem = String::new();
         for (file, data) in files {
@@ -171,7 +171,7 @@ impl Mailer {
         match draft.state {
             State::Draft => Ok(draft),
             State::Failed if !draft.is_sent => Ok(draft),
-            _ => Err("This message is on its way.".into()),
+            _ => Err("This message is already being sent.".into()),
         }
     }
 
@@ -207,7 +207,7 @@ impl Mailer {
         draft.state = State::Draft;
         draft.error.clear();
         let put = self.drafts.put(&id, draft);
-        put.map_err(|e| format!("It couldn’t be written to the disk: {e}"))?;
+        put.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
         self.is_changed = true;
         Ok(Vec::new())
     }
@@ -242,7 +242,7 @@ impl Mailer {
                 self.drafts.attach(&id, &name, kind, &data)
             });
             if let Err(e) = attached {
-                result = Err(format!("“{name}” couldn’t be attached. {e}"));
+                result = Err(format!("“{name}” couldn’t be attached: {e}"));
             }
         }
         self.is_changed = true;
@@ -258,7 +258,7 @@ impl Mailer {
         self.editable(&id)?;
         let file = get(props, "file")
             .and_then(|f| f.parse().ok())
-            .ok_or("Which file?")?;
+            .ok_or("No file was specified.")?;
         self.drafts.detach(&id, file).map_err(|e| e.to_string())?;
         self.is_changed = true;
         self.drafts
@@ -294,7 +294,7 @@ impl Mailer {
                 d.message_id = new_id(&address);
             }
         });
-        changed.map_err(|e| format!("It couldn’t be written to the disk: {e}"))?;
+        changed.map_err(|e| format!("Couldn’t write to the disk: {e}"))?;
         self.tell();
         Ok(vec![
             val("at", at.to_string()),
@@ -305,9 +305,12 @@ impl Mailer {
     /// Someone has thought better of it.
     pub fn unsend(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = id_of(props);
-        let draft = self.drafts.get(&id).ok_or("It has been sent already.")?;
+        let draft = self
+            .drafts
+            .get(&id)
+            .ok_or("This message has already been sent.")?;
         if draft.state != State::Waiting {
-            return Err("It is being sent already.".into());
+            return Err("This message is already being sent.".into());
         }
         let changed = self.drafts.change(&id, |d| d.state = State::Draft);
         changed.map_err(|e| e.to_string())?;
@@ -382,10 +385,7 @@ impl Mailer {
             .map(|d| d.account.clone())
             .unwrap_or_default();
         let Some(live) = self.accounts.get(&account) else {
-            return self.give_up(
-                id,
-                "The account that it was written with isn’t there any more.",
-            );
+            return self.give_up(id, "The account it was written with no longer exists.");
         };
         let Some(password) = live.password.clone() else {
             let why = live.why();
@@ -399,11 +399,7 @@ impl Mailer {
         };
         // From now on, nobody knows whether it has arrived, until the server says it.
         if let Err(e) = self.drafts.change(id, |d| d.state = State::Sending) {
-            return self.postpone(
-                id,
-                now + 60,
-                &format!("It couldn’t be written to the disk: {e}"),
-            );
+            return self.postpone(id, now + 60, &format!("Couldn’t write to the disk: {e}"));
         }
         let (going, sent) = (self.input.clone(), self.input.clone());
         let (own, copy) = (id.to_owned(), id.to_owned());
@@ -481,7 +477,7 @@ impl Mailer {
             self.is_changed = true;
             return;
         };
-        let why = format!("It was sent, but it couldn’t be put into “Sent”: {why}");
+        let why = format!("The message was sent, but couldn’t be added to the Sent folder: {why}");
         let changed = self.drafts.change(id, |d| {
             d.state = State::Failed;
             d.is_sent = true;

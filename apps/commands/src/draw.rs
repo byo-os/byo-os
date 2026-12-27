@@ -21,7 +21,7 @@ pub fn frame(page: &mut Page) {
         let props = [val("class", class), val("events", "pointerdown, scroll")];
         page.put_with("layer", "box", &props, |page| {
             let props = [
-                val("placeholder", "What should happen?"),
+                val("placeholder", "Search commands"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full"),
@@ -36,11 +36,7 @@ pub fn rows(commands: &Commands, found: &[Entry]) -> Vec<Part> {
     if found.is_empty() {
         return vec![Part::new("view", "none", |id, page| {
             page.view(id, "px-item py-2", |page| {
-                page.text(
-                    "none-text",
-                    "Nothing like that here",
-                    "text-sm text-fg-faint",
-                );
+                page.text("none-text", "No results", "text-sm text-fg-faint");
             });
         })];
     }

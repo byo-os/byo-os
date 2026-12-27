@@ -1,7 +1,7 @@
 # GNOME apps have no menu bar, but keys for most of what they do.
 app-id = ["org.gnome.Calculator"]
 app = [
-  { label = "Keyboard shortcuts", shortcut = "Ctrl+?" },
+  { label = "Keyboard Shortcuts", shortcut = "Ctrl+?" },
 ]
 
 [[menu]]

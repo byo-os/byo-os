@@ -116,7 +116,7 @@ while one is open, only its frame does. What is in it should be fine with all fo
 ## The menu Window
 
 Every app has it, from [`byo-menus`](../menus/MENUS.md): Minimize, Zoom (as large as it can be, and back), Fill, Center, halves,
-quarters and thirds, Restore, Full screen, other spaces, Close, tabs, Bring all to front, and a list of its windows. Those that are
+quarters and thirds, Return to Previous Size, Full Screen, other spaces, Close, tabs, Bring All to Front, and a list of its windows. Those that are
 minimized or in another space are in the list, too, and say so. `.activate` brings them back, or goes there. It is made of the objects
 and [messages](#messages) on this page, so nothing here is only for that menu. Apps can
 [add to it](../DESKTOP.md#edit-and-window).

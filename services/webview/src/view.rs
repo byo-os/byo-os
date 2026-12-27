@@ -391,12 +391,12 @@ impl View {
                 let class = "text-base font-semibold text-fg text-center";
                 page.text(
                     &format!("trouble-title-{n}"),
-                    "The page can’t be shown",
+                    "This page can’t be displayed",
                     class,
                 );
                 let class = "text-sm text-fg-muted text-center max-w-md";
                 page.text(&format!("trouble-text-{n}"), error, class);
-                let props = [val("label", "Try again")];
+                let props = [val("label", "Try Again")];
                 page.put("button", &format!("do-again-{n}"), &props);
             });
         })

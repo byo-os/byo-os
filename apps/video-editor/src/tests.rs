@@ -137,7 +137,7 @@ fn what_can_not_be_opened() {
         ("/v/y.txt".into(), Err("It isn’t a video.".to_owned())),
     ];
     let out = t.input(Input::Read(Purpose::Add(2), all));
-    assert!(out.contains("“x.txt” can’t be used."), "{out}");
+    assert!(out.contains("Couldn’t add “x.txt”."), "{out}");
     assert!(out.contains("1 more"), "{out}");
     assert_eq!(t.ids(), [1, 2]);
     t.send("!press 0 do-hide-problem");
@@ -313,7 +313,7 @@ fn choosing_how_to_export() {
     assert!(out.contains("(edited).mp4"), "{out}");
     // The files aren't there, so nothing is done.
     let out = t.send("!select 0 ask paths=/v/new.mp4");
-    assert!(out.contains("isn’t there any more"), "{out}");
+    assert!(out.contains("no longer exists"), "{out}");
     assert!(t.app.running.is_none());
 }
 
@@ -360,7 +360,7 @@ fn it_is_there_the_next_time() {
     assert_eq!(draft.project, t.app.project);
     // It was never saved, so a new one asks first.
     let out = t.act("new");
-    assert!(out.contains("Save this project first?"), "{out}");
+    assert!(out.contains("Do you want to save this project?"), "{out}");
     t.send("!press 0 unsaved button=cancel");
     assert_eq!(t.ids(), [1, 2]);
     t.act("new");
@@ -409,7 +409,7 @@ fn a_file_that_is_gone() {
         "{out}"
     );
     let out = t.send("!press 0 do-find");
-    assert!(out.contains("Where is “a.mp4”?"), "{out}");
+    assert!(out.contains("Locate “a.mp4”"), "{out}");
     let purpose = Purpose::Instead("/v/a.mp4".into());
     let new = made("moved.mp4", 10, (1920, 1080), Rate::new(25, 1));
     t.input(Input::Read(purpose, found(vec![new])));
@@ -479,5 +479,5 @@ fn sharing_what_was_made() {
     t.act("hide-finished");
     assert!(t.act("share").contains("+share"));
     std::fs::remove_file(&to).unwrap();
-    assert!(t.act("share").contains("isn’t there any more"));
+    assert!(t.act("share").contains("no longer exists"));
 }

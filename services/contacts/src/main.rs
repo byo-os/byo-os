@@ -99,7 +99,7 @@ fn change(props: &[Prop]) -> Result<Change, String> {
         Some("") => Some(None),
         Some(text) => {
             let day =
-                Day::parse(text).ok_or("the birthday should be like 1985-04-12 or --04-12")?;
+                Day::parse(text).ok_or("The birthday must look like 1985-04-12 or --04-12.")?;
             Some(Some(day))
         }
         None => None,
@@ -113,10 +113,10 @@ fn change(props: &[Prop]) -> Result<Change, String> {
         Some(path) => {
             let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
             if size > LARGEST_PHOTO {
-                return Err("this picture is too large".into());
+                return Err("This image is too large.".into());
             }
             let data = std::fs::read(path).map_err(|e| e.to_string())?;
-            let photo = picture::to_keep(&data).ok_or("this isn’t a picture")?;
+            let photo = picture::to_keep(&data).ok_or("This file isn’t a supported image.")?;
             Some(Some(photo))
         }
         None => None,
@@ -223,7 +223,7 @@ impl Contacts {
 
     fn contact(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
-        let (book, c) = self.store.get(id).ok_or("there is no such contact")?;
+        let (book, c) = self.store.get(id).ok_or("The contact doesn’t exist.")?;
         let mut all = vec![
             val("id", &*c.id),
             val("book", book),
@@ -320,9 +320,9 @@ impl Contacts {
     fn photo(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
         let size = number(props, "size").unwrap_or(128.0).clamp(16.0, 1024.0);
-        let photo = self.store.photo(id).ok_or("there is no photo")?;
+        let photo = self.store.photo(id).ok_or("This contact has no photo.")?;
         let photo = picture::square(&photo, size as u32).and_then(|p| p.to_png());
-        let photo = photo.ok_or("the photo can’t be read")?;
+        let photo = photo.ok_or("The photo couldn’t be read.")?;
         Ok(vec![val("type", "image/png"), val("data", base64(&photo))])
     }
 
@@ -347,7 +347,7 @@ impl Contacts {
             false => (&mut self.undo, &mut self.redo),
         };
         let Some(before) = from.pop() else {
-            return Err(io::Error::other("there is nothing to undo"));
+            return Err(io::Error::other("There’s nothing to undo."));
         };
         to.push(self.store.restore(before)?);
         Ok(Vec::new())

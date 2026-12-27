@@ -2,7 +2,7 @@
 Type=Application
 Name=Passwords
 GenericName=Password Manager
-Comment=Keeps passwords and codes, encrypted
+Comment=Store passwords and verification codes securely
 Keywords=password;login;account;security;code;otp;2fa;keepass;keyring;
 Icon=org.byo.Passwords
 Exec=byo-keyring %F

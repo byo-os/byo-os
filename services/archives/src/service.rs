@@ -208,7 +208,9 @@ impl Service {
     fn list(&self, place: &str, job: &mut Job) -> Result<Vec<Prop>> {
         let found = self.store.find(place, true, job)?;
         if !found.is_folder() {
-            return Err(Trouble::unsupported("This only leads to something else"));
+            return Err(Trouble::unsupported(
+                "This item is only a link to another item",
+            ));
         }
         let tree = &found.archive.tree;
         let text = |number: Option<u64>| number.map_or("-".to_owned(), |n| n.to_string());
@@ -381,7 +383,7 @@ fn mount_props(archive: &Archive) -> Vec<Prop> {
     let name = &*archive.name;
     let icon = byo_kit::types::by_name(name).unwrap_or(create::ZIP);
     let note = match archive.is_locked {
-        true => format!("{}, with a password", archive.format.name()),
+        true => format!("{}, password-protected", archive.format.name()),
         false => archive.format.name(),
     };
     let can = match archive.can_change {
@@ -408,7 +410,7 @@ fn must_change(found: &Found) -> Result {
         return Ok(());
     }
     let name = &found.archive.name;
-    let text = format!("“{name}” can't be changed");
+    let text = format!("“{name}” can’t be modified");
     Err(Trouble::with("read-only", text))
 }
 
@@ -435,7 +437,9 @@ fn with_names<T>(all: Vec<T>, props: &[Prop]) -> Result<Vec<(T, String)>> {
 fn good_name(name: &str) -> Result<String> {
     match parts_of(name, true).as_deref() {
         Some([one]) if one == name => Ok(name.to_owned()),
-        _ => Err(Trouble::unsupported("That name isn't possible in archives")),
+        _ => Err(Trouble::unsupported(
+            "This name can’t be used in an archive",
+        )),
     }
 }
 

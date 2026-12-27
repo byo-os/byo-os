@@ -195,7 +195,7 @@ impl Print {
         let current = self.current.unwrap_or(1).to_string();
         let range: &str = match self.which {
             "some" if self.settings.range.trim().is_empty() => {
-                return Err("Say which pages, such as 1-3, 5".into());
+                return Err("Enter page numbers, such as 1-3, 5".into());
             }
             "some" => &self.settings.range,
             "current" => &current,
@@ -340,7 +340,7 @@ impl Print {
                     |page| {
                         if count > 1 {
                             let icon = "sf:chevron.left fd:go-previous";
-                            let mut props = vec![val("icon", icon), val("label", "Previous sheet")];
+                            let mut props = vec![val("icon", icon), val("label", "Previous Sheet")];
                             props.extend([val("variant", "ghost"), val("size", "sm")]);
                             flag_if(&mut props, "disabled", shown == 0);
                             page.put("button", &part("previous"), &props);
@@ -349,7 +349,7 @@ impl Print {
                         page.text(&format!("{id}-text"), &text, class);
                         if count > 1 {
                             let icon = "sf:chevron.right fd:go-next";
-                            let mut props = vec![val("icon", icon), val("label", "Next sheet")];
+                            let mut props = vec![val("icon", icon), val("label", "Next Sheet")];
                             props.extend([val("variant", "ghost"), val("size", "sm")]);
                             flag_if(&mut props, "disabled", shown + 1 >= count);
                             page.put("button", &part("next"), &props);
@@ -406,7 +406,7 @@ impl Print {
                             select(page, "printer", &options.join("\n"), value);
                             if self.printers.as_ref().is_some_and(Vec::is_empty) {
                                 let class = "text-xs text-fg-muted";
-                                page.text(&part("no-printer"), "There is no printer", class);
+                                page.text(&part("no-printer"), "No printers found", class);
                             }
                         });
                         row(page, "preset", "Preset", &|page| self.draw_presets(page));
@@ -419,7 +419,7 @@ impl Print {
                                 ];
                                 page.put("stepper", &part("copies"), &props);
                                 if settings.copies > 1 {
-                                    let mut props = vec![val("label", "One copy after the other")];
+                                    let mut props = vec![val("label", "Collate copies")];
                                     flag_if(&mut props, "checked", settings.is_collated);
                                     page.put("checkbox", &part("collate"), &props);
                                 }
@@ -428,9 +428,9 @@ impl Print {
                         row(page, "pages", "Pages", &|page| {
                             let options = match self.current {
                                 Some(current) => {
-                                    format!("all=All\ncurrent=Page {current}\nsome=Some of them")
+                                    format!("all=All\ncurrent=Page {current}\nsome=Range")
                                 }
-                                None => "all=All\nsome=Some of them".to_owned(),
+                                None => "all=All\nsome=Range".to_owned(),
                             };
                             select(page, "which", &options, self.which);
                             if self.which == "some" {
@@ -445,8 +445,8 @@ impl Print {
                         });
                         if has_printer && self.abilities.has_sides {
                             row(page, "sides", "Sides", &|page| {
-                                let options = "one=One side\nlong=Both, like a book\n\
-                                           short=Both, like a calendar";
+                                let options = "one=One-sided\nlong=Two-sided, long edge\n\
+                                           short=Two-sided, short edge";
                                 select(page, "sides", options, settings.sides.name());
                             });
                         }
@@ -457,21 +457,21 @@ impl Print {
                             let options = options.collect::<Vec<_>>().join("\n");
                             select(page, "paper", &options, &settings.paper);
                         });
-                        row(page, "way", "Direction", &|page| {
-                            let options = "auto=As the pages are\nportrait=Upright\nlandscape=Wide";
+                        row(page, "way", "Orientation", &|page| {
+                            let options = "auto=Automatic\nportrait=Portrait\nlandscape=Landscape";
                             select(page, "way", options, settings.way.name());
                         });
                         row(page, "per-sheet", "Per sheet", &|page| {
                             let options = PER_SHEET.map(|n| match n {
-                                1 => "1=One page".to_owned(),
+                                1 => "1=1 page".to_owned(),
                                 n => format!("{n}={n} pages"),
                             });
                             let value = settings.per_sheet.to_string();
                             select(page, "per-sheet", &options.join("\n"), &value);
                         });
                         if settings.per_sheet == 1 {
-                            row(page, "scale", "Size", &|page| {
-                                let options = "fit=Fit the paper\nscale=Scale";
+                            row(page, "scale", "Scale", &|page| {
+                                let options = "fit=Fit to paper\nscale=Custom";
                                 let value = if settings.scale.is_some() {
                                     "scale"
                                 } else {
@@ -483,7 +483,7 @@ impl Print {
                                         val("min", "10"),
                                         val("max", "400"),
                                         val("step", "5"),
-                                        val("unit", " %"),
+                                        val("unit", "%"),
                                         val("value", scale.to_string()),
                                     ];
                                     page.put("stepper", &part("scale"), &props);
@@ -493,12 +493,7 @@ impl Print {
                         if has_printer && self.abilities.has_color {
                             row(page, "color", "Color", &|page| {
                                 let value = if settings.has_color { "color" } else { "gray" };
-                                select(
-                                    page,
-                                    "color",
-                                    "color=In color\ngray=Black and white",
-                                    value,
-                                );
+                                select(page, "color", "color=Color\ngray=Black and white", value);
                             });
                         }
                     },
@@ -510,7 +505,7 @@ impl Print {
     fn draw_presets(&self, page: &mut Page) {
         if self.is_naming {
             let props = [
-                val("placeholder", "Name of the preset"),
+                val("placeholder", "Preset name"),
                 val("events", "change"),
                 val("class", "w-full"),
                 flag("autofocus"),
@@ -520,10 +515,10 @@ impl Print {
         let mut options = vec!["none=None".to_owned()];
         let names = self.presets.all.iter().enumerate();
         options.extend(names.map(|(i, (name, _))| format!("{i}={}", clean_label(name))));
-        options.push("save=Save as preset…".into());
+        options.push("save=Save as Preset…".into());
         let at = self.presets.all.iter().position(|(n, _)| *n == self.preset);
         if at.is_some() {
-            options.push("delete=Delete this preset".into());
+            options.push("delete=Delete Preset".into());
         }
         let value = at.map_or("none".to_owned(), |i| i.to_string());
         let props = [
@@ -941,12 +936,13 @@ fn write(wish: &Wish, control: &Control, tell: &dyn Fn(Said)) -> Result<(), Stri
     let printer = match &wish.to {
         Where::File(path) => {
             return crate::saved::write_over(path, &data)
-                .map_err(|e| format!("It can't be saved: {e}"));
+                .map_err(|e| format!("The file can’t be saved: {e}"));
         }
         Where::Printer(printer) => printer,
     };
     let file = pixels::temporary("pdf");
-    crate::saved::write_file(&file, &data).map_err(|e| format!("There is no space: {e}"))?;
+    crate::saved::write_file(&file, &data)
+        .map_err(|e| format!("The print job can’t be prepared: {e}"))?;
     // The printing system makes a copy of it.
     let job = printers::print(&file, &wish.settings, printer, &wish.title);
     let _ = std::fs::remove_file(&file);
@@ -1051,10 +1047,7 @@ impl Item for Job {
                         val("unit", "sheets"),
                         val("can", "cancel"),
                     ],
-                    Said::Sent => vec![
-                        val("status", "The printer has it now"),
-                        val("can", "cancel"),
-                    ],
+                    Said::Sent => vec![val("status", "Sent to the printer"), val("can", "cancel")],
                 };
                 if self.is_shown || self.started.elapsed() > SOON {
                     self.show(more, cx);

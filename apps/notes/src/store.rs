@@ -296,7 +296,7 @@ impl Store {
     /// The same after a crash, with the [`hash`] of what was in the file
     pub fn recover(&self, path: &Path, base: &str, text: &str) -> io::Result<Saved> {
         if path.strip_prefix(&self.root).is_err() || !is_note(path) {
-            return Err(io::Error::other("not a note"));
+            return Err(io::Error::other("This isn’t a note."));
         }
         self.save_if(path, |now| hash(now) == base, text)
     }
@@ -386,7 +386,7 @@ impl Store {
     fn change(&self, path: &Path, change: impl FnOnce(&mut Content)) -> io::Result<()> {
         let time = fs::metadata(path)?.modified()?;
         let Some(text) = read_text(path)? else {
-            return Err(io::Error::other("it isn't text"));
+            return Err(io::Error::other("This isn’t a text file."));
         };
         let mut content = Content::read(&text);
         change(&mut content);
@@ -435,7 +435,9 @@ impl Store {
     pub fn remove(&self, path: &Path) -> io::Result<()> {
         match self.folder_of(path) == DELETED {
             true => fs::remove_file(path),
-            false => Err(io::Error::other("it wasn't deleted before")),
+            false => Err(io::Error::other(
+                "Only deleted notes can be deleted permanently.",
+            )),
         }
     }
 
@@ -480,7 +482,7 @@ impl Store {
     }
 
     pub fn add_folder(&self) -> io::Result<String> {
-        let folder = self.free_folder("", "New folder");
+        let folder = self.free_folder("", "New Folder");
         fs::create_dir(self.place(&folder))?;
         Ok(folder)
     }
@@ -504,7 +506,7 @@ impl Store {
     /// the notes are now.
     pub fn delete_folder(&self, folder: &str, now: Timestamp) -> io::Result<Vec<PathBuf>> {
         if folder.is_empty() || folder == DELETED {
-            return Err(io::Error::other("this folder has to stay"));
+            return Err(io::Error::other("This folder can’t be deleted."));
         }
         let start = format!("{folder}/");
         let is_inside = |f: &str| f == folder || f.starts_with(&start);
@@ -706,11 +708,11 @@ mod tests {
     #[test]
     fn folders() {
         let mut t = Test::new("folders");
-        assert_eq!(t.0.add_folder().unwrap(), "New folder");
+        assert_eq!(t.0.add_folder().unwrap(), "New Folder");
         t.0.refresh();
-        assert_eq!(t.0.add_folder().unwrap(), "New folder 2");
+        assert_eq!(t.0.add_folder().unwrap(), "New Folder 2");
         t.0.refresh();
-        let work = t.0.rename_folder("New folder 2", "Work: 1").unwrap();
+        let work = t.0.rename_folder("New Folder 2", "Work: 1").unwrap();
         assert_eq!(work, "Work 1");
         t.0.refresh();
         assert_eq!(
@@ -719,7 +721,7 @@ mod tests {
         );
         t.0.refresh();
         assert_eq!(
-            t.0.rename_folder("New folder", "Recently deleted").unwrap(),
+            t.0.rename_folder("New Folder", "Recently deleted").unwrap(),
             "Recently deleted 2"
         );
         t.0.create("new folder 2", "A", "A").unwrap();

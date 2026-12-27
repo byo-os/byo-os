@@ -52,9 +52,9 @@ fn ago(at: i64, now: i64) -> String {
     };
     match (now - at).max(0) / 60 {
         0 => "Used just now".to_owned(),
-        n @ ..60 => some(n, "a minute", "minutes"),
-        n @ ..1440 => some(n / 60, "an hour", "hours"),
-        n => some(n / 1440, "a day", "days"),
+        n @ ..60 => some(n, "1 minute", "minutes"),
+        n @ ..1440 => some(n / 60, "1 hour", "hours"),
+        n => some(n / 1440, "1 day", "days"),
     }
 }
 
@@ -207,7 +207,7 @@ impl Privacy {
         card_with_note(id, text(permission, "label"), &what, page, |page| {
             if its.is_empty() {
                 plain_row(&format!("{id}-none-row"), page, |page| {
-                    let none = "No app has asked for this";
+                    let none = "No apps have requested this";
                     page.text(&format!("{id}-none"), none, "text-sm text-fg-muted");
                 });
             }
@@ -228,8 +228,8 @@ impl Privacy {
         if others.is_empty() {
             return;
         }
-        let note = "They are asked for when an app needs them for the first time.";
-        card_with_note("others", "Not asked for yet", note, page, |page| {
+        let note = "Apps ask for these when they need them for the first time.";
+        card_with_note("others", "Not requested yet", note, page, |page| {
             for permission in others {
                 let what = what_it_does(text(permission, "note"));
                 let id = format!("other-{}", local(permission));
@@ -259,7 +259,7 @@ impl Privacy {
         apps.sort_by_cached_key(|app| (self.name(app).to_lowercase(), app.clone()));
         apps.dedup();
         if apps.is_empty() {
-            let none = "No app has asked for anything yet.";
+            let none = "No apps have requested permissions yet";
             return page.text("privacy-none", none, "text-sm text-fg-muted");
         }
         for app in &apps {
@@ -295,7 +295,7 @@ impl Privacy {
             return;
         }
         all.sort_by_cached_key(|s| self.name(text(s, "app")).to_lowercase());
-        let note = "Apps in a sandbox only get to their own files, and to nothing else that isn't allowed \
+        let note = "Apps in a sandbox can only access their own files, and nothing else unless it’s allowed \
                     above.";
         card_with_note("sandboxes", "Sandboxes", note, page, |page| {
             for sandbox in all {
@@ -312,8 +312,8 @@ impl Privacy {
         let is_on = allowed == "true" || (is_once && allowed == "ask");
         let mut notes = Vec::new();
         match allowed {
-            "ask" if is_once => notes.push("Asks each time that it starts".to_owned()),
-            "ask" => notes.push("Asks the next time".to_owned()),
+            "ask" if is_once => notes.push("Asks each time the app opens".to_owned()),
+            "ask" => notes.push("Asks next time".to_owned()),
             _ => {}
         }
         if let Some(used) = text(choice, "used").parse::<i64>().ok().filter(|u| *u > 0) {
@@ -324,7 +324,7 @@ impl Privacy {
         let icon = icon_of(choice, has_icon);
         row_with_icon(id, &icon, label, &notes.join(" · "), page, |page| {
             if may_ask && !is_outside {
-                button(&format!("ask-{id}"), "Ask again", "ghost", page);
+                button(&format!("ask-{id}"), "Ask Again", "ghost", page);
             }
             switch(id, is_on, page);
         });
@@ -336,11 +336,12 @@ impl Privacy {
         let is_wanted = text(sandbox, "wanted") != "false";
         let lacks = describe_lacks(text(sandbox, "lacks"));
         let note = match text(sandbox, "state") {
-            _ if !is_wanted => "It can reach everything that you can".to_owned(),
-            "on" => "It is in its sandbox".to_owned(),
-            "partly" => format!("This computer can't keep it away from everything: {lacks}"),
-            "none" => "This computer can't have sandboxes, so it can reach everything".to_owned(),
-            _ => "From when it starts the next time".to_owned(),
+            _ if !is_wanted => "Can access everything that you can".to_owned(),
+            "on" => "Running in a sandbox".to_owned(),
+            "partly" => format!("This computer can’t restrict access to {lacks}"),
+            "none" => "This computer doesn’t support sandboxes, so the app can access everything"
+                .to_owned(),
+            _ => "Takes effect the next time the app opens".to_owned(),
         };
         let icon = icon_of(sandbox, has_icon);
         row_with_icon(id, &icon, label, &note, page, |page| {
@@ -358,9 +359,9 @@ impl Privacy {
         let class = "w-full flex flex-row items-center gap-2";
         plain_row("privacy-end-row", page, |page| {
             page.view("privacy-end", class, |page| {
-                let text = "It has to be ended for that.";
+                let text = "Quit the app to apply this change.";
                 page.text("privacy-end-t", text, "flex-1 text-sm text-warning");
-                button("privacy-quit", "End it", "danger", page);
+                button("privacy-quit", "Quit App", "danger", page);
                 button("privacy-cancel", "Cancel", "default", page);
             })
         });
@@ -452,10 +453,10 @@ mod tests {
         for (seconds, expected) in [
             (-5, "Used just now"),
             (59, "Used just now"),
-            (60, "Used a minute ago"),
+            (60, "Used 1 minute ago"),
             (59 * 60, "Used 59 minutes ago"),
-            (3600, "Used an hour ago"),
-            (47 * 3600, "Used a day ago"),
+            (3600, "Used 1 hour ago"),
+            (47 * 3600, "Used 1 day ago"),
             (72 * 3600, "Used 3 days ago"),
         ] {
             assert_eq!(ago(1_000_000, 1_000_000 + seconds), expected);

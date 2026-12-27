@@ -142,7 +142,7 @@ back. `.reveal files index=7` only scrolls. `.focus files` works as for views.
 ## Input
 
 Click, Shift+click and Ctrl+click, arrows, Home, End, Page Up and Down, all with Shift,
-Ctrl+A and Enter. “Select all” in the [Edit menu](../DESKTOP.md#edit-and-window) works, too. A press next to the items selects nothing. Another button than the first
+Ctrl+A and Enter. “Select All” in the [Edit menu](../DESKTOP.md#edit-and-window) works, too. A press next to the items selects nothing. Another button than the first
 one selects the item only if it isn't yet, so a menu can be for all of them; it isn't handled,
 so an app gets it if it listens on the item's content or on something around the list. The same
 goes for keys that mean nothing to a list, such as letters or, in a tree, left and right.

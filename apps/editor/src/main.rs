@@ -66,18 +66,18 @@ const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
-            ("new", "New text", "Ctrl+N"),
-            ("rich", "New rich text", "Ctrl+Shift+N"),
-            ("tab", "New tab", "Ctrl+T"),
+            ("new", "New Text Document", "Ctrl+N"),
+            ("rich", "New Rich Text Document", "Ctrl+Shift+N"),
+            ("tab", "New Tab", "Ctrl+T"),
             ("open", "Open…", "Ctrl+O"),
-            ("recent", "Open recent", ""),
+            ("recent", "Open Recent", ""),
             LINE,
             ("close", "Close", "Ctrl+W"),
-            ("close-window", "Close window", "Ctrl+Shift+W"),
+            ("close-window", "Close Window", "Ctrl+Shift+W"),
             ("save", "Save", "Ctrl+S"),
-            ("save-as", "Save as…", "Ctrl+Shift+S"),
+            ("save-as", "Save As…", "Ctrl+Shift+S"),
             ("duplicate", "Duplicate", "Ctrl+Shift+D"),
-            ("revert", "Load what is in the file…", "Ctrl+Alt+R"),
+            ("revert", "Revert to Saved", "Ctrl+Alt+R"),
             LINE,
             ("share", "Share…", ""),
             LINE,
@@ -89,10 +89,10 @@ const MENUS: [(&str, &[Item]); 5] = [
         &[
             // What can be done with the text is what the field says, see `DESKTOP.md`.
             ("find", "Find…", "Ctrl+F"),
-            ("replace", "Find and replace…", "Ctrl+Alt+F"),
-            ("find-next", "Find next", "Ctrl+G"),
-            ("find-previous", "Find previous", "Ctrl+Shift+G"),
-            ("line", "Go to line…", "Ctrl+L"),
+            ("replace", "Find and Replace…", "Ctrl+Alt+F"),
+            ("find-next", "Find Next", "Ctrl+G"),
+            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
+            ("line", "Go to Line…", "Ctrl+L"),
         ],
     ),
     (
@@ -103,37 +103,37 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("underline", "Underline", "Ctrl+U"),
             ("strike", "Strikethrough", "Ctrl+Shift+X"),
             ("code", "Code", "Ctrl+E"),
-            ("link", "Link…", "Ctrl+K"),
+            ("link", "Add Link…", "Ctrl+K"),
             LINE,
             ("plain", "Body", "Ctrl+Alt+0"),
             ("heading-1", "Heading 1", "Ctrl+Alt+1"),
             ("heading-2", "Heading 2", "Ctrl+Alt+2"),
             ("heading-3", "Heading 3", "Ctrl+Alt+3"),
-            ("bullet", "Bulleted list", "Ctrl+Shift+8"),
-            ("number", "Numbered list", "Ctrl+Shift+7"),
+            ("bullet", "Bulleted List", "Ctrl+Shift+8"),
+            ("number", "Numbered List", "Ctrl+Shift+7"),
             ("quote", "Quote", "Ctrl+Shift+9"),
-            ("code-block", "Code block", ""),
+            ("code-block", "Code Block", ""),
             LINE,
             ("fonts", "Font…", ""),
-            ("convert", "Make rich text", "Ctrl+Shift+T"),
+            ("convert", "Make Rich Text", "Ctrl+Shift+T"),
         ],
     ),
     (
         "View",
         &[
-            ("wrap", "Wrap lines", "Ctrl+Alt+W"),
-            ("mono", "Monospaced font", "Ctrl+Alt+M"),
+            ("wrap", "Wrap Lines", "Ctrl+Alt+W"),
+            ("mono", "Monospaced Font", "Ctrl+Alt+M"),
             LINE,
             ("larger", "Larger", "Ctrl++"),
             ("smaller", "Smaller", "Ctrl+-"),
-            ("usual", "Usual size", "Ctrl+0"),
+            ("usual", "Default Size", "Ctrl+0"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "F11"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "F11"),
         ],
     ),
     // The tabs themselves are there anyway.
-    ("Window", &[("in-tabs", "Open files in tabs", "")]),
+    ("Window", &[("in-tabs", "Open Files in Tabs", "")]),
 ];
 
 /// How plain text looks, and where files are opened
@@ -557,7 +557,7 @@ impl Editor {
             return !of("paths").is_empty();
         }
         let name = match of("title").trim() {
-            "" => "Shared text".to_owned(),
+            "" => "Shared Text".to_owned(),
             title => byo_kit::page::cut(&title.replace(['/', '\n'], " "), 80),
         };
         match Document::of_text(name, &parts.join("\n")) {
@@ -597,7 +597,7 @@ impl Editor {
                 self.put(document);
             }
             Err(why) => {
-                let title = format!("“{}” can’t be opened", doc::name_of(&path));
+                let title = format!("“{}” couldn’t be opened", doc::name_of(&path));
                 let n = match self.tabs.contains_key(&self.front) {
                     true => self.front,
                     false => self.create(false),
@@ -773,7 +773,7 @@ impl Editor {
             Err(Problem::Changed) => self.ask(n, Ask::Conflict),
             Err(Problem::Other(why)) => {
                 self.stay(n);
-                let title = format!("“{}” can’t be saved", doc::name_of(&path));
+                let title = format!("“{}” couldn’t be saved", doc::name_of(&path));
                 self.ask(n, Ask::Error(title, why));
             }
         }
@@ -796,7 +796,7 @@ impl Editor {
         let mut props = vec![
             val("parent", format!("w{}", tab.window)),
             val("mode", "save"),
-            val("title", "Save as"),
+            val("title", "Save As"),
             val("accept", "Save"),
             val("name", document.suggestion()),
         ];
@@ -1292,7 +1292,7 @@ impl Editor {
                     Done::Opened(path, result) => self.opened(path, result),
                     Done::Reloaded(n, Ok(document)) => self.replace(n, document),
                     Done::Reloaded(n, Err(why)) => {
-                        let title = "The file can’t be opened".to_owned();
+                        let title = "The file couldn’t be opened".to_owned();
                         self.ask(n, Ask::Error(title, why));
                     }
                     Done::Saved(n, path, content, result) => {

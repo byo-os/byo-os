@@ -128,9 +128,9 @@ impl Answer {
     /// How long not to ask again, and what to tell people
     fn trouble(&self) -> Option<(Duration, &'static str)> {
         match self {
-            Self::Offline => Some((OFFLINE, "The map server can’t be reached.")),
-            Self::Busy => Some((BUSY, "The map server is busy.")),
-            Self::Refused => Some((REFUSED, "The map server doesn’t give maps to this app.")),
+            Self::Offline => Some((OFFLINE, "The map server can’t be reached")),
+            Self::Busy => Some((BUSY, "The map server is busy")),
+            Self::Refused => Some((REFUSED, "The map server refused access to this app")),
             _ => None,
         }
     }

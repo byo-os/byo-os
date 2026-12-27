@@ -5,7 +5,10 @@
 const LONGEST: usize = 120;
 
 /// What a note without any text is called
-pub const NOTHING: &str = "New note";
+pub const NOTHING: &str = "New Note";
+
+/// What it was called before. Files with this name are still renamed once there is a text.
+const BEFORE: &str = "New note";
 
 /// Files that Windows can't have, with any ending
 const DEVICES: [&str; 4] = ["con", "prn", "aux", "nul"];
@@ -61,7 +64,9 @@ pub fn of_folder(name: &str) -> Option<String> {
 /// Whether a file could have got its name from that title, maybe with a number. Files with
 /// other names keep them, as someone has chosen those.
 pub fn fits(name: &str, title: &str) -> bool {
-    let Some(rest) = name.strip_prefix(&of_title(title)) else {
+    let own = of_title(title);
+    let before = || name.strip_prefix(BEFORE).filter(|_| own == NOTHING);
+    let Some(rest) = name.strip_prefix(&own).or_else(before) else {
         return false;
     };
     let number = rest.strip_prefix(' ');
@@ -111,7 +116,8 @@ mod tests {
         let taken = ["a", "a 2"];
         assert_eq!(free("a", |n| taken.contains(&n)), "a 3");
         assert_eq!(free("b", |n| taken.contains(&n)), "b");
-        assert!(fits("a", "a") && fits("a 12", "a") && fits("New note", ""));
+        assert!(fits("a", "a") && fits("a 12", "a") && fits("New Note", ""));
+        assert!(fits("New note 2", "") && !fits("New note", "a"));
         assert!(!fits("a b", "a") && !fits("ab", "a") && !fits("2026-12-24", "a"));
         assert!(!fits("a ", "a"));
     }

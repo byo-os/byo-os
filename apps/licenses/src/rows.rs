@@ -46,7 +46,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
     rows.push(place(Place::Everything, "Everything", counts.everything, 0));
     for (is_shipped, parent, label, count) in [
         (true, Place::Shipped, "BYO/OS", counts.shipped),
-        (false, Place::Computer, "This computer", counts.computer),
+        (false, Place::Computer, "This Computer", counts.computer),
     ] {
         let sources = counts.sources.iter();
         let sources = sources.filter(|(s, _)| s.is_shipped() == is_shipped);
@@ -127,7 +127,7 @@ pub fn rows(all: &Catalog, counts: &Counts, filter: &Filter, has_all_holders: bo
         .collect();
     programs.sort_by(|a, b| byo_kit::find::compare_names(a.0, b.0));
     if !programs.is_empty() {
-        rows.push(heading("In programs"));
+        rows.push(heading("Used in"));
     }
     rows.extend(
         programs

@@ -277,13 +277,13 @@ impl Notes {
         let count = |folder: &str| counts.get(folder).copied().unwrap_or(0);
         let deleted = Row {
             place: Place::Deleted,
-            label: DELETED.to_owned(),
+            label: "Recently Deleted".to_owned(),
             count: count(DELETED),
             depth: 0,
         };
         let mut rows = vec![Row {
             place: Place::All,
-            label: "All notes".to_owned(),
+            label: "All Notes".to_owned(),
             count: self.store.notes.len() - deleted.count,
             depth: 0,
         }];
@@ -411,7 +411,7 @@ impl Notes {
             true => String::new(),
             false => match std::fs::read_to_string(&path) {
                 Ok(text) => text,
-                Err(e) => return self.tell("This note can’t be opened", &e.to_string()),
+                Err(e) => return self.tell("The note couldn’t be opened", &e.to_string()),
             },
         };
         let content = Content::read(&text);
@@ -492,7 +492,7 @@ impl Notes {
             }
             Err(e) => {
                 open.due = Some(Instant::now() + RETRY);
-                self.tell("Your note can’t be saved", &e.to_string());
+                self.tell("The note couldn’t be saved", &e.to_string());
                 false
             }
         }
@@ -500,8 +500,8 @@ impl Notes {
 
     fn tell_beside(&self) {
         self.tell(
-            "A note was changed in two places",
-            "Both versions are there now, one below the other.",
+            "This note was also changed elsewhere",
+            "Both versions were kept as separate notes.",
         );
     }
 
@@ -604,7 +604,7 @@ impl Notes {
                 self.write_in(seat);
             }
             Err(e) => {
-                self.tell("There can’t be a new note", &e.to_string());
+                self.tell("The note couldn’t be created", &e.to_string());
                 self.draw();
             }
         }
@@ -655,7 +655,7 @@ impl Notes {
         let open = self.open.as_ref().filter(|_| is_open);
         let path = open.map_or_else(|| path.to_owned(), |o| o.path.clone());
         if let Err(e) = act(&self.store, &path) {
-            self.tell("That didn’t work", &e.to_string());
+            self.tell("The action couldn’t be completed", &e.to_string());
             self.look();
             self.draw();
             return false;
@@ -676,7 +676,7 @@ impl Notes {
         let is_deleted = self.store.note(path).is_some_and(|n| n.is_deleted());
         if is_deleted {
             self.sure = Some(Sure::One(path.to_owned()));
-            return self.page(|page| draw::ask("Delete this note for good?", page));
+            return self.page(|page| draw::ask("Permanently delete this note?", page));
         }
         let open = self.open.as_ref().filter(|o| o.path == path);
         if open.is_some_and(|o| o.is_new && o.content.rich.is_empty()) {
@@ -710,7 +710,7 @@ impl Notes {
                 let notes = self.store.notes.iter().filter(|n| n.is_deleted());
                 let failed = notes.filter_map(|n| self.store.remove(&n.path).err());
                 if let Some(e) = failed.collect::<Vec<_>>().first() {
-                    self.tell("Some notes are still there", &e.to_string());
+                    self.tell("Some notes couldn’t be deleted", &e.to_string());
                 }
                 let is_gone = self.open.as_ref().is_some_and(|o| !o.path.exists());
                 self.look();
@@ -733,7 +733,7 @@ impl Notes {
         for path in paths.iter().filter(|p| p.exists()) {
             match self.store.restore(path) {
                 Ok(path) => last = Some(path),
-                Err(e) => self.tell("A note can’t be put back", &e.to_string()),
+                Err(e) => self.tell("A note couldn’t be put back", &e.to_string()),
             }
         }
         self.end_search();
@@ -782,7 +782,7 @@ impl Notes {
                     open.base = text;
                 }
             }
-            Err(e) => self.tell("That didn’t work", &e.to_string()),
+            Err(e) => self.tell("The action couldn’t be completed", &e.to_string()),
         }
         self.look();
         self.draw();
@@ -798,7 +798,7 @@ impl Notes {
         match self.store.duplicate(&open.path) {
             Ok(path) if self.leave() => self.done(Some(path)),
             Ok(_) => {}
-            Err(e) => self.tell("That didn’t work", &e.to_string()),
+            Err(e) => self.tell("The action couldn’t be completed", &e.to_string()),
         }
     }
 
@@ -810,7 +810,7 @@ impl Notes {
                 self.look();
                 self.rename_folder(folder, seat);
             }
-            Err(e) => self.tell("There can’t be a new folder", &e.to_string()),
+            Err(e) => self.tell("The folder couldn’t be created", &e.to_string()),
         }
     }
 
@@ -836,7 +836,7 @@ impl Notes {
         if self.save() {
             match self.store.rename_folder(&old, name) {
                 Ok(new) => self.folder_moved(&old, &new),
-                Err(e) => self.tell("The folder can’t be called that", &e.to_string()),
+                Err(e) => self.tell("The folder couldn’t be renamed", &e.to_string()),
             }
         }
         self.look();
@@ -869,7 +869,7 @@ impl Notes {
         match self.store.delete_folder(folder, self.now.timestamp()) {
             Ok(notes) if notes.is_empty() => {}
             Ok(notes) => self.deleted.push(notes),
-            Err(e) => self.tell("The folder can’t be deleted", &e.to_string()),
+            Err(e) => self.tell("The folder couldn’t be deleted", &e.to_string()),
         }
         self.look();
         self.load(self.path_at(0));
@@ -893,7 +893,7 @@ impl Notes {
                 Ok(path) => last = Some(path),
                 Err(e) => {
                     let name = path.file_name().unwrap_or_default().to_string_lossy();
-                    self.tell(&format!("“{name}” can’t be opened"), &e.to_string());
+                    self.tell(&format!("“{name}” couldn’t be opened"), &e.to_string());
                 }
             }
         }
@@ -912,7 +912,8 @@ impl Notes {
 
     fn import_one(&self, path: &Path, folder: &str) -> io::Result<PathBuf> {
         let data = byo::memory::read(&path.to_string_lossy(), LARGEST)?;
-        let text = String::from_utf8(data).map_err(|_| io::Error::other("It isn’t text."))?;
+        let text =
+            String::from_utf8(data).map_err(|_| io::Error::other("This isn’t a text file."))?;
         let end = path.extension().unwrap_or_default().to_string_lossy();
         let is_markdown = ["md", "markdown"]
             .iter()
@@ -964,7 +965,7 @@ impl Notes {
                 true
             }
             Err(e) => {
-                self.tell("There can’t be a new note", &e.to_string());
+                self.tell("The note couldn’t be created", &e.to_string());
                 self.draw();
                 false
             }
@@ -988,7 +989,7 @@ impl Notes {
         let name = names::of_title(&note::title(&open.content.rich));
         let props = [
             val("mode", "save"),
-            val("title", "Export the note"),
+            val("title", "Export Note"),
             val("name", format!("{name}.{end}")),
             val("parent", "w"),
             val("accept", "Export"),
@@ -1009,7 +1010,7 @@ impl Notes {
             }
         };
         if let Err(e) = store::write(Path::new(path), &text) {
-            self.tell("The note can’t be exported", &e.to_string());
+            self.tell("The note couldn’t be exported", &e.to_string());
         }
     }
 
@@ -1175,7 +1176,7 @@ impl Notes {
             "import" => {
                 let props = [
                     val("mode", "open"),
-                    val("title", "Import notes"),
+                    val("title", "Import Notes"),
                     val("filters", "Text:*.md *.markdown *.txt;All:*"),
                     val("parent", "w"),
                     flag("multiple"),
@@ -1200,7 +1201,9 @@ impl Notes {
             },
             "empty" => {
                 self.sure = Some(Sure::All);
-                self.page(|page| draw::ask("Delete all of these notes for good?", page));
+                self.page(|page| {
+                    draw::ask("Permanently delete all notes in “Recently Deleted”?", page)
+                });
             }
             "find" => {
                 let field = format!("find-{}", self.finder);

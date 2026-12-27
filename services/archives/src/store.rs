@@ -308,7 +308,10 @@ impl Store {
         }
         if Stamp::of(&archive.path)? != archive.stamp {
             // The numbers in the list are those of something else.
-            return Err(Trouble::with("failed", "The archive has just changed"));
+            return Err(Trouble::with(
+                "failed",
+                "The archive has changed. Try again.",
+            ));
         }
         extract(&source, items, to, job)
     }
@@ -381,7 +384,7 @@ fn split(place: &str) -> Result<(PathBuf, Vec<String>)> {
     }
     // Reading from a device or a pipe could take forever.
     if !file.metadata()?.is_file() {
-        return Err(Trouble::unsupported("This isn't an archive"));
+        return Err(Trouble::unsupported("This isn’t an archive"));
     }
     let name = |part: Component| match part {
         Component::Normal(name) => Ok(name.to_string_lossy().into_owned()),

@@ -63,7 +63,7 @@ fn mac(answer: &str) -> [Fact; 6] {
             get("hw.memsize").and_then(|m| m.parse().ok()).map(memory),
         ),
         (
-            "Based on",
+            "Base system",
             get("kern.osproductversion").map(|v| format!("macOS {v}")),
         ),
         (
@@ -88,7 +88,10 @@ fn linux() -> [Fact; 6] {
         ("Model", text("/sys/devices/virtual/dmi/id/product_name")),
         ("Processor", line(&cpu, "model name").map(processor)),
         ("Memory", kib.map(|k| memory(k * 1024.0))),
-        ("Based on", line(&release, "PRETTY_NAME").map(str::to_owned)),
+        (
+            "Base system",
+            line(&release, "PRETTY_NAME").map(str::to_owned),
+        ),
         ("Kernel", kernel.map(|k| format!("Linux {k}"))),
     ]
 }

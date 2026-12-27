@@ -1933,39 +1933,39 @@ impl Tabs {
         let has_after = tabs[at + 1..].iter().any(|t| can_close(&t));
         let is_pinned = tab.is("pinned");
         let after = match view.is_vertical() {
-            true => "Close tabs below",
-            false => "Close tabs to the right",
+            true => "Close Tabs Below",
+            false => "Close Tabs to the Right",
         };
         // Each with whether there is such a thing here, and whether it can be done
         let items = [
-            ("new", "New tab", view.is("new"), true),
+            ("new", "New Tab", view.is("new"), true),
             ("line1", "", view.is("new"), true),
             (
                 "pin",
-                if is_pinned { "Unpin tab" } else { "Pin tab" },
+                if is_pinned { "Unpin Tab" } else { "Pin Tab" },
                 view.is("pinnable"),
                 true,
             ),
             (
                 "mute",
                 if tab.get("sound") == "muted" {
-                    "Unmute tab"
+                    "Unmute Tab"
                 } else {
-                    "Mute tab"
+                    "Mute Tab"
                 },
                 !tab.get("sound").is_empty(),
                 true,
             ),
             (
                 "detach",
-                "Move tab to new window",
+                "Move Tab to New Window",
                 view.is("detachable"),
                 tabs.len() > 1,
             ),
-            ("all", "Show all tabs", view.size.1 > 0.0, true),
+            ("all", "Show All Tabs", view.size.1 > 0.0, true),
             ("line2", "", true, true),
-            ("close", "Close tab", true, can_close(&&tab)),
-            ("others", "Close other tabs", true, has_others),
+            ("close", "Close Tab", true, can_close(&&tab)),
+            ("others", "Close Other Tabs", true, has_others),
             ("after", after, true, has_after),
         ];
         let places = [("client-x", "x"), ("client-y", "y")].into_iter();

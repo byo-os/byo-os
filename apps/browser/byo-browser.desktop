@@ -2,7 +2,7 @@
 Type=Application
 Name=Browser
 GenericName=Web Browser
-Comment=Shows websites, with the engine of Ladybird
+Comment=Browse the web with the Ladybird engine
 Keywords=web;internet;www;website;ladybird;html;
 Icon=web-browser
 X-BYO-Icon=emoji:here+🕸

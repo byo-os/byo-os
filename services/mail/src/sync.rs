@@ -134,7 +134,9 @@ fn open<S: Read + Write>(client: &mut Client<S>, place: &Place, writes: bool) ->
     let now = client.select(&place.name, writes)?;
     match now.validity == place.validity {
         true => Ok(now),
-        false => Err(Trouble::Refused("The folder has changed.".into())),
+        false => Err(Trouble::Refused(
+            "The folder has changed on the server.".into(),
+        )),
     }
 }
 

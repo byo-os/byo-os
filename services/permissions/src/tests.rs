@@ -99,7 +99,7 @@ fn a_question() {
     let mut t = Test::new();
     t.send("+application apps:org_a_Notes name=Notes icon='$img(7)'");
     let out = t.send(CALENDARS);
-    has(&out, "“Notes” would like to use your calendars.");
+    has(&out, "Allow “Notes” to use your calendars?");
     has(&out, "$img(7)");
     has(&out, "/usr/bin/notes");
     has(&out, " only-people");
@@ -132,7 +132,7 @@ fn buttons_are_next_to_each_other() {
     assert!(at("+button deny-1") < at("+button once-1"));
     assert!(at("+button once-1") < at("+button allow-1"));
     has(&out, "@md:flex-row");
-    has(&out, "label=\"Only once\"");
+    has(&out, "label=\"Allow Once\"");
     assert_eq!(out.matches("@md:flex-1").count(), 3);
     // They change while the question is there.
     has_not(
@@ -164,12 +164,12 @@ fn one_after_the_other() {
     let more = "+permission-question orchestrator:question1 app=app-b program='/usr/bin/b'
         permission=passwords question='read your passwords' note=x icon='sf:key.fill' once";
     let out = t.send(more);
-    has(&out, "There is one more question.");
+    has(&out, "1 more request");
     has_not(&out, "passwords");
     let out = t.send("!press 0 deny-1");
     has(&out, "answer=deny");
     // There is no “Allow” for what is asked each time, and without an app, it is the name of the file.
-    has(&out, "“b” would like to read your passwords.");
+    has(&out, "Allow “b” to read your passwords?");
     has(&out, "+button once-2");
     has_not(&out, "+button allow-2");
     // A second click at the same place is for the one that was there before.
@@ -206,7 +206,7 @@ fn a_password() {
     let out = t.send("");
     has(&out, "Installing needs a password");
     has(&out, "org.x.install, from The X Project");
-    has(&out, "Asked by /usr/bin/x");
+    has(&out, "Requested by /usr/bin/x");
     has(&out, "ana Example (ana)");
     has(&out, "purpose=password");
     has(&out, " only-people");
@@ -220,14 +220,14 @@ fn a_password() {
     let out =
         t.send("!input 0 password0-1 value=falsch !change 2 password0-1 value=falsch entered");
     has_not(&out, "falsch");
-    has(&out, "One moment");
+    has(&out, "Authenticating");
     let (user, answers) = t.started.try_recv().unwrap();
     assert_eq!(user, "ana");
     assert!(answers.try_recv().is_err());
     has_not(&t.say(1, asks("Password: ")), "falsch");
     assert_eq!(answers.try_recv().unwrap().as_str(), "falsch");
     let out = t.say(1, Say::End(End::Wrong));
-    has(&out, "That isn’t the password.");
+    has(&out, "Incorrect password");
     has(&out, ".focus password1-1");
     assert!(decided.try_recv().is_err());
     // What comes from the field before it doesn't count.

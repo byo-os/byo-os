@@ -173,7 +173,7 @@ fn content(value: &Value) -> Option<Piece> {
                 _ => Piece::Link(String::new(), uri),
             }
         }
-        "audio" => Piece::Text(format!("(Sound, {})", text("mimeType"))),
+        "audio" => Piece::Text(format!("(Audio, {})", text("mimeType"))),
         _ => return None,
     })
 }
@@ -499,7 +499,7 @@ impl Talk {
             (Content::Question { with, .. }, Piece::Link(name, uri)) => {
                 with.push(if name.is_empty() { uri } else { name });
             }
-            (Content::Question { with, .. }, Piece::Picture(_)) => with.push("Picture".to_owned()),
+            (Content::Question { with, .. }, Piece::Picture(_)) => with.push("Image".to_owned()),
             (Content::Answer { pieces, .. }, piece) => pieces.push(piece),
             _ => {}
         });

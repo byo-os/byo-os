@@ -94,7 +94,7 @@ impl Format {
             Self::Zip => "ZIP archive".to_owned(),
             Self::SevenZip => "7z archive".to_owned(),
             Self::Tar(Packed::No) => "tar archive".to_owned(),
-            Self::Tar(p) => format!("tar archive with {}", packed(p)),
+            Self::Tar(p) => format!("tar archive, {}", packed(p)),
             Self::Single(p) => format!("Compressed with {}", packed(p)),
             Self::Other(name) => format!("{name} archive"),
         }
@@ -135,8 +135,8 @@ impl Format {
             return Ok(Self::Zip);
         }
         Err(Trouble::unsupported(match start.is_empty() {
-            true => "There is nothing in this file",
-            false => "This isn't an archive that can be read here",
+            true => "This file is empty",
+            false => "This type of archive isn’t supported",
         }))
     }
 }
@@ -276,7 +276,7 @@ pub fn list(path: &Path, format: Format, password: Option<&str>, stop: &Stop) ->
 }
 
 pub fn too_many() -> Trouble {
-    Trouble::unsupported("There are too many files in this archive")
+    Trouble::unsupported("This archive contains too many files")
 }
 
 /// Read what is in the files that are wanted, in whichever order is the fastest.

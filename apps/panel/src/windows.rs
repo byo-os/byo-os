@@ -218,12 +218,12 @@ impl<W: Write> Panel<W> {
         let checked = |is_checked: bool| if is_checked { "checked" } else { "" };
         let manager = self.manager();
         let is_shown = |what| checked(manager.is_some_and(|m| is(m, what)));
-        item("show-windows", "All windows", "");
-        item("show-app-windows", "Windows of this app", "");
+        item("show-windows", "Show All Windows", "");
+        item("show-app-windows", "Show Windows of This App", "");
         let shown = is_shown("desktop-shown");
         item(
             "show-desktop",
-            "Show desktop",
+            "Show Desktop",
             &format!("type=checkbox {shown}"),
         );
         item("line-1", "", "type=separator");
@@ -233,13 +233,13 @@ impl<W: Write> Panel<W> {
             let label = text(space, "name");
             item(&name, label, &format!("type=radio {is_current}"));
         }
-        item("new-space", "New desktop", "");
+        item("new-space", "New Space", "");
         if let Some(window) = self.active_window() {
             let is_full = checked(text(window, "mode") == "fullscreen");
             item("line-2", "", "type=separator");
             item(
                 "fullscreen",
-                "Full screen",
+                "Full Screen",
                 &format!("type=checkbox {is_full}"),
             );
         }

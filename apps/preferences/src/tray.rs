@@ -75,7 +75,7 @@ impl Lists {
             return;
         }
         card("kept-apps", "Apps in the dock", page, |page| {
-            let note = "The one at the top is the first. They can also be dragged in the dock";
+            let note = "You can also drag apps in the dock to rearrange them";
             row("kept-r", "Order", note, page, |_| ());
             for (i, app) in all.iter().enumerate() {
                 let name = text(app, "name");
@@ -93,11 +93,11 @@ impl Lists {
             return;
         }
         let movable = self.movable(ICON);
-        card("tray-icons", "Icons in the menu bar", page, |page| {
-            let note = "The one at the top is the first. If there isn’t enough space, those at the bottom can be seen \
-                        the longest. They can also be dragged in the menu bar";
+        card("tray-icons", "Menu bar icons", page, |page| {
+            let note = "If there isn’t enough space, icons at the top are hidden first. You can also drag \
+                        icons in the menu bar to rearrange them.";
             row("tray-r", "Order", note, page, |page| {
-                button("tray-usual", "As usual", "default", page);
+                button("tray-usual", "Restore Defaults", "default", page);
             });
             for entry in &all {
                 let of = all.iter().find(|e| text(e, "name") == text(entry, "of"));
@@ -115,7 +115,7 @@ impl Lists {
                     let modes = text(entry, "modes").split(' ').filter_map(|mode| {
                         let label = match mode {
                             "show" => "Show",
-                            "needed" => "When needed",
+                            "needed" => "Only when needed",
                             "hide" => "Hide",
                             _ => return None,
                         };
@@ -215,11 +215,11 @@ fn movers(id: &str, label: &str, at: usize, count: usize, page: &mut Page) {
     let group = [val("size", "sm"), val("class", "shrink-0")];
     page.put_with("button-group", &format!("{id}-move"), &group, |page| {
         let buttons = [
-            ("first", "sf:chevron.up fd:go-up", "up", at == 0),
+            ("first", "sf:chevron.up fd:go-up", "Up", at == 0),
             (
                 "last",
                 "sf:chevron.down fd:go-down",
-                "down",
+                "Down",
                 at + 1 == count,
             ),
         ];

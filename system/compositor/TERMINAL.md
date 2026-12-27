@@ -72,7 +72,7 @@ three change all tabs at once:
   seen after it was erased and before it is written again.
 - **Passwords**: while a program reads a line without showing it, as `sudo` and `ssh` do, the view
   has `input-purpose=password`. Neither input methods nor anyone who has a `#tap` get what is typed
-  then. "Secure keyboard entry" in its menu turns that on for everything.
+  then. "Secure Keyboard Entry" in its menu turns that on for everything.
 - **Pasting** never has control characters in it, so that it can't press Enter after a trick to
   end the pasting. Line breaks are left, so shells without bracketed paste do run lines.
 - **Files** that are pasted or dropped are paths, quoted for shells. Whoever has copied a text file

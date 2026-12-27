@@ -21,16 +21,16 @@ pub enum Grouping {
 }
 
 pub const GROUPINGS: [(Grouping, &str, &str); 10] = [
-    (Grouping::None, "none", "No stacks"),
+    (Grouping::None, "none", "None"),
     (Grouping::Kind, "kind", "Kind"),
-    (Grouping::Opened, "opened", "Date last opened"),
-    (Grouping::Added, "added", "Date added"),
-    (Grouping::Modified, "modified", "Date modified"),
-    (Grouping::Created, "created", "Date created"),
+    (Grouping::Opened, "opened", "Date Last Opened"),
+    (Grouping::Added, "added", "Date Added"),
+    (Grouping::Modified, "modified", "Date Modified"),
+    (Grouping::Created, "created", "Date Created"),
     (Grouping::Size, "size", "Size"),
     (Grouping::Name, "name", "Name"),
     (Grouping::Tags, "tags", "Tags"),
-    (Grouping::App, "app", "App that it is from"),
+    (Grouping::App, "app", "Application"),
 ];
 
 /// What comes after all others
@@ -50,13 +50,13 @@ fn kind_group(kind: &str) -> &'static str {
     ];
     const ARCHIVES: [&str; 6] = ["zip", "tar", "gzip", "7z", "rar", "compress"];
     match kind.split('/').next() {
-        Some("image") => "Pictures",
+        Some("image") => "Images",
         Some("video") => "Videos",
-        Some("audio") => "Music",
+        Some("audio") => "Audio",
         Some("font") => "Fonts",
         _ if ARCHIVES.iter().any(|a| kind.contains(a)) => "Archives",
         _ if DOCUMENTS.iter().any(|d| kind.starts_with(d)) => "Documents",
-        _ => "Others",
+        _ => "Other",
     }
 }
 
@@ -95,7 +95,7 @@ fn name_group(name: &str) -> (u32, String) {
     match name.trim_start_matches('.').chars().next() {
         Some(c) if c.is_numeric() => (0, "0–9".to_owned()),
         Some(c) if c.is_alphabetic() => (1, c.to_uppercase().collect()),
-        _ => (LAST, "Others".to_owned()),
+        _ => (LAST, "Other".to_owned()),
     }
 }
 
@@ -137,7 +137,7 @@ impl Grouping {
             }
             Self::Name => name_group(&file.name),
             Self::Tags => or(file.facts.tags.first(), "No tags"),
-            Self::App => or(file.facts.app.as_ref(), "No app"),
+            Self::App => or(file.facts.app.as_ref(), "Unknown app"),
         }
     }
 
@@ -219,7 +219,7 @@ mod tests {
         zip.size = 2_000_000_000;
         assert_eq!(of(Grouping::Size, &zip), "More than 1 GB");
         assert_eq!(of(Grouping::Name, &file("émile", "text/plain")), "É");
-        assert_eq!(of(Grouping::Name, &file("_x", "text/plain")), "Others");
+        assert_eq!(of(Grouping::Name, &file("_x", "text/plain")), "Other");
     }
 
     #[test]

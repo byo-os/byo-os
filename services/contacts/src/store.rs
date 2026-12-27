@@ -86,7 +86,10 @@ fn new_id() -> String {
 }
 
 fn not_found(what: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::NotFound, format!("there is no such {what}"))
+    io::Error::new(
+        io::ErrorKind::NotFound,
+        format!("The {what} doesn’t exist."),
+    )
 }
 
 fn is_vcf(path: &Path) -> bool {
@@ -356,7 +359,10 @@ impl Store {
     fn writable(&self, id: Option<&str>) -> io::Result<usize> {
         let mut all = self.books.iter();
         let found = all.position(|b| !b.is_read_only && id.is_none_or(|id| b.id == id));
-        found.ok_or_else(|| not_found("address book that can be changed"))
+        found.ok_or_else(|| {
+            let why = "There’s no address book that can be changed.";
+            io::Error::new(io::ErrorKind::NotFound, why)
+        })
     }
 
     /// Write the cards of a file, or remove it if there are none.
@@ -549,7 +555,7 @@ impl Store {
     /// Put all of these into the first one.
     pub fn merge(&mut self, ids: &[String]) -> io::Result<String> {
         let Some((first, rest)) = ids.split_first().filter(|(_, rest)| !rest.is_empty()) else {
-            return Err(not_found("other contact"));
+            return Err(io::Error::other("Select at least two contacts to merge."));
         };
         let mut groups = self
             .get(first)

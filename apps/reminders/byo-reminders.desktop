@@ -2,7 +2,7 @@
 Type=Application
 Name=Reminders
 GenericName=Tasks
-Comment=What is to be done, and when
+Comment=To-do lists with due dates
 Keywords=reminder;task;todo;to-do;list;shopping;due;
 Icon=org.byo.Reminders
 Exec=byo-reminders %U

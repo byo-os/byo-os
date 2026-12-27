@@ -288,7 +288,7 @@ impl Screen {
             tracing::error!("the screen can't be locked, as nobody could open it again");
             let note = [
                 val("title", "The screen can’t be locked"),
-                val("body", "This computer can’t check passwords."),
+                val("body", "Passwords can’t be checked on this computer."),
                 val("app-name", "Lock"),
             ];
             self.page(|page| page.put("notification", "broken", &note));
@@ -405,7 +405,7 @@ impl Screen {
             Say::End(Ok(())) => (self.is_ready, self.is_busy) = (true, false),
             Say::End(Err(error)) => {
                 self.message = match &*error {
-                    "" => ("That isn’t the password.".to_owned(), true),
+                    "" => ("Incorrect password".to_owned(), true),
                     _ => (error, true),
                 };
                 (self.is_busy, self.early, self.talk) = (false, None, None);
@@ -810,7 +810,8 @@ fn main() {
             .map(|s| (s.command.clone(), s.environment()))
             .unwrap_or_default();
         let log_in = move |asker: &Asker| {
-            let socket = std::env::var_os("GREETD_SOCK").ok_or("greetd hasn’t started this.")?;
+            let socket =
+                std::env::var_os("GREETD_SOCK").ok_or("Start the login screen with greetd")?;
             let stream = UnixStream::connect(socket).map_err(|e| e.to_string())?;
             greetd::log_in(stream, &user, &command, &environment, asker)
         };

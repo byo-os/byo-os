@@ -19,10 +19,10 @@ pub const BLOCKS: [(&str, &str, Block); 8] = [
     ("heading-1", "Heading 1", Block::Heading(1)),
     ("heading-2", "Heading 2", Block::Heading(2)),
     ("heading-3", "Heading 3", Block::Heading(3)),
-    ("bullet", "Bulleted list", Block::Bullet),
-    ("number", "Numbered list", Block::Number),
+    ("bullet", "Bulleted List", Block::Bullet),
+    ("number", "Numbered List", Block::Number),
     ("quote", "Quote", Block::Quote),
-    ("code", "Code block", Block::Code),
+    ("code", "Code Block", Block::Code),
 ];
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]

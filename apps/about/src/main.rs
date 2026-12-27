@@ -135,7 +135,7 @@ fn draw(logo: Option<&Image>, facts: &Facts, page: &mut Page) {
             });
         }
         page.view("gap3", "h-3 shrink-0", |_| ());
-        let props = [val("label", "More info…"), val("size", "sm")];
+        let props = [val("label", "More Info…"), val("size", "sm")];
         page.put("button", "more", &props);
     });
 }

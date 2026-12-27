@@ -323,7 +323,7 @@ impl Vault {
             removed_from: HashMap::new(),
         };
         if path.exists() {
-            return Err(Failure::Other("There is a file by that name already."));
+            return Err(Failure::Other("A file with this name already exists."));
         }
         vault.write()?;
         Ok(vault)
@@ -341,7 +341,7 @@ impl Vault {
             modernize(&mut file, &mut container);
         }
         if file.child("Root").and_then(|r| r.child("Group")).is_none() {
-            return Err(Error::Broken("what is inside").into());
+            return Err(Error::Broken("invalid contents").into());
         }
         Ok(Self {
             path: path.to_owned(),
@@ -564,7 +564,7 @@ impl Vault {
             .collect();
         let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
         let found = find_mut(self.top_mut(), &is_it);
-        let (parent, at) = found.ok_or(Failure::Other("There is no such entry."))?;
+        let (parent, at) = found.ok_or(Failure::Other("The item doesn’t exist."))?;
         let entry = &mut parent.children[at];
         for (key, value, is_secret) in fields {
             let is_string = |c: &Node| c.name == "String" && c.get("Key") == key;
@@ -626,7 +626,7 @@ impl Vault {
         let most = self.meta("HistoryMaxItems").parse().unwrap_or(10i64);
         let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
         let found = find_mut(self.top_mut(), &is_it);
-        let (parent, at) = found.ok_or(Failure::Other("There is no such entry."))?;
+        let (parent, at) = found.ok_or(Failure::Other("The item doesn’t exist."))?;
         let entry = &mut parent.children[at];
         let mut old = entry.clone();
         old.children.retain(|c| c.name != "History");
@@ -643,7 +643,7 @@ impl Vault {
     fn move_to(&mut self, id: &str, path: &str) -> Result<()> {
         let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
         let found = find_mut(self.top_mut(), &is_it);
-        let (parent, at) = found.ok_or(Failure::Other("There is no such entry."))?;
+        let (parent, at) = found.ok_or(Failure::Other("The item doesn’t exist."))?;
         let mut entry = parent.children.remove(at);
         let from = parent.get("UUID").to_owned();
         let mut group = self.top_mut();
@@ -672,7 +672,7 @@ impl Vault {
         self.change(|vault| {
             let all = vault.entries();
             let entry = all.iter().find(|e| e.id == id);
-            let entry = entry.ok_or(Failure::Other("There is no such entry."))?;
+            let entry = entry.ok_or(Failure::Other("The item doesn’t exist."))?;
             let is_final = entry.is_removed || vault.meta("RecycleBinEnabled") == "False";
             let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;
             let (parent, at) = find_mut(vault.top_mut(), &is_it).expect("it was just there");
@@ -720,7 +720,9 @@ impl Vault {
         self.change(|vault| {
             let mut all = vault.entries().into_iter();
             if !all.any(|e| e.id == id && e.is_removed) {
-                return Err(Failure::Other("It isn’t among the deleted ones any more."));
+                return Err(Failure::Other(
+                    "This item is no longer among the deleted ones.",
+                ));
             }
             let from = vault.removed_from.remove(id).unwrap_or_default();
             let is_it = |n: &Node| n.name == "Entry" && show_id(n.get("UUID")) == id;

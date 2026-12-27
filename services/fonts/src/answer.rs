@@ -194,11 +194,11 @@ impl Which {
             let index = number(props, "index").unwrap_or(0.0) as u32;
             return match path.is_absolute() {
                 true => Ok(Self::File(path, index)),
-                false => Err("the path has to be a whole one".into()),
+                false => Err("The path has to be absolute".into()),
             };
         }
-        let name = get(props, "family").ok_or("which font?")?;
-        let family = library.find(name).ok_or("there is no such font")?;
+        let name = get(props, "family").ok_or("No font was specified")?;
+        let family = library.find(name).ok_or("This font isn’t installed")?;
         Ok(Self::Family(family.fonts.clone()))
     }
 
@@ -228,7 +228,7 @@ impl Which {
 /// All about one family, or the fonts in one file
 pub fn font(which: &Which, library: &Library) -> Result<Answer, String> {
     let fonts = which.fonts()?;
-    let first = fonts.first().ok_or("there is no such font")?;
+    let first = fonts.first().ok_or("This font isn’t installed")?;
     let about = face::about(&mut open(&first.path)?, first.index)?;
     let style = &first.style;
     let known = library.find(&style.family);
@@ -297,7 +297,7 @@ pub fn font(which: &Which, library: &Library) -> Result<Answer, String> {
 pub fn glyphs(which: &Which) -> Result<Answer, String> {
     let (path, index) = match which {
         Which::Family(fonts) => {
-            let first = fonts.first().ok_or("there is no such font")?;
+            let first = fonts.first().ok_or("This font isn’t installed")?;
             (&first.path, first.index)
         }
         Which::File(path, index) => (path, *index),

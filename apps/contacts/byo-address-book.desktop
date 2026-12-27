@@ -2,7 +2,7 @@
 Type=Application
 Name=Contacts
 GenericName=Address Book
-Comment=People, and how to reach them
+Comment=Addresses, phone numbers, and birthdays
 Keywords=contact;address;phone;mail;people;vcard;birthday;
 Icon=org.byo.Contacts
 Exec=byo-address-book %U

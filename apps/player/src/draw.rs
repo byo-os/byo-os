@@ -29,16 +29,16 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Playback",
         &[
-            ("play-pause", "Play or pause", "Space"),
+            ("play-pause", "Play or Pause", "Space"),
             ("next", "Next", "Ctrl+Right"),
             ("previous", "Previous", "Ctrl+Left"),
             LINE,
-            ("forward", "10 seconds forward", ""),
-            ("back", "10 seconds back", ""),
+            ("forward", "Skip Forward 10 Seconds", ""),
+            ("back", "Skip Back 10 Seconds", ""),
             LINE,
             ("faster", "Faster", "Ctrl+Shift+Right"),
             ("slower", "Slower", "Ctrl+Shift+Left"),
-            ("normal", "Normal speed", ""),
+            ("normal", "Normal Speed", ""),
             LINE,
             ("repeat", "Repeat", "Ctrl+R"),
         ],
@@ -46,9 +46,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "View",
         &[
-            ("full", "Full screen", "Ctrl+Shift+F"),
-            ("size", "Actual size", "Ctrl+0"),
-            ("list", "List", "Ctrl+L"),
+            ("full", "Full Screen", "Ctrl+Shift+F"),
+            ("size", "Actual Size", "Ctrl+0"),
+            ("list", "Playlist", "Ctrl+L"),
         ],
     ),
 ];
@@ -200,15 +200,15 @@ fn menus(player: &Player) -> Vec<Part> {
             },
         ));
     }
-    for (title, kind) in [("Sound", "audio"), ("Subtitles", "sub")] {
+    for (title, kind) in [("Audio", "audio"), ("Subtitles", "sub")] {
         let tracks = p.tracks.iter().filter(|t| t.kind == kind);
         let tracks: Vec<_> = tracks.collect();
         let part = Part::new("menu-item", format!("title-{title}"), |id, page| {
             page.put_with("menu-item", id, &[val("label", title)], |page| {
                 if kind == "audio" {
                     for (name, label, keys) in [
-                        ("louder", "Louder", "Up"),
-                        ("quieter", "Quieter", "Down"),
+                        ("louder", "Volume Up", "Up"),
+                        ("quieter", "Volume Down", "Down"),
                         ("mute", "Mute", "M"),
                     ] {
                         let mut props = vec![val("label", label), val("shortcut", keys)];

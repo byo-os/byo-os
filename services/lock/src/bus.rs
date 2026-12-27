@@ -45,7 +45,7 @@ pub fn start(tell: impl Fn(Event) + Send + 'static) -> UnboundedSender<Tell> {
 
 /// While this is there, it waits with sleeping, but only for some seconds.
 async fn hold(connection: &Connection) -> zbus::Result<OwnedFd> {
-    let body = ("sleep", "BYO/OS", "Locks the screen first", "delay");
+    let body = ("sleep", "BYO/OS", "Lock the screen before sleep", "delay");
     let answer = connection
         .call_method(Some(LOGIND), PATH, Some(MANAGER), "Inhibit", &body)
         .await?;

@@ -11,7 +11,7 @@ use crate::parts::wide_row;
 pub const OBSERVED: &str = "desktop-theme";
 
 /// What our own look is called. It isn't in a file.
-const STANDARD: &str = "Standard";
+const STANDARD: &str = "Default";
 
 #[derive(Default)]
 pub struct Themes {
@@ -59,7 +59,8 @@ impl Themes {
         let chosen = self.of(look);
         let mistakes = chosen.and_then(|theme| get(theme, "mistakes"));
         let first = mistakes.and_then(|m| m.lines().next());
-        let note = first.map(|m| format!("Some of its file isn’t right, and doesn’t count. {m}"));
+        let note =
+            first.map(|m| format!("Parts of this theme’s file are invalid and were ignored. {m}"));
         wide_row("theme", "Theme", &note.unwrap_or_default(), page, |page| {
             page.view("themes", "flex flex-row flex-wrap gap-3 pt-1", |page| {
                 preview(0, STANDARD, &ours(look), chosen.is_none(), page);

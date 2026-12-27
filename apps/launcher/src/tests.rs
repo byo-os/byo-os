@@ -171,7 +171,7 @@ fn menus_of_apps() {
     let out = t.send(&press);
     has(&out, &format!("+popup menu at=app-{a} seat=c:s"));
     has(&out, "+menu-item menu-1 label=\"New note\"");
-    has(&out, "+menu-item menu-2 label=\"Keep in dock\" checked");
+    has(&out, "+menu-item menu-2 label=\"Keep in Dock\" checked");
     has(
         &t.send("!activate 0 menu-1 seat=c:s"),
         "?launch 0 apps:a action=new",
@@ -185,7 +185,7 @@ fn menus_of_apps() {
     // Ours say themselves if they can have another window.
     t.send("@application apps:a native");
     let out = t.send(&press);
-    assert!(!out.contains("New window"), "{out}");
+    assert!(!out.contains("New Window"), "{out}");
     has(&out, "+menu-item menu-1 label=\"New note\"");
     let out = t.send("!pointerdown 1 pick-b button=2 client-x=5 client-y=6");
     has(&out, "+popup menu x=5 y=6");
@@ -324,7 +324,7 @@ fn places_of_the_dock() {
     t.send("!resize 0 bar width=1000 height=800 +window-manager w:manager desktop-shown");
     let out = t.send("!pointerdown 0 glass button=2 client-x=5 client-y=6 seat=c:s");
     has(&out, "+popup menu x=5 y=6 seat=c:s");
-    has(&out, "+menu-item menu-1 label=\"Show desktop\" checked");
+    has(&out, "+menu-item menu-1 label=\"Show Desktop\" checked");
     has(
         &t.send("!activate 0 menu-2 seat=c:s"),
         ".set dock-position value=left",

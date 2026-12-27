@@ -64,9 +64,9 @@ pub struct Consent {
 /// Who runs those that are used if nobody has set something else
 fn who(host: &str) -> &'static str {
     match host {
-        "nominatim.openstreetmap.org" => ", a server of the OpenStreetMap Foundation",
+        "nominatim.openstreetmap.org" => ", a server run by the OpenStreetMap Foundation",
         "routing.openstreetmap.de" => {
-            ", a server of FOSSGIS, a German OpenStreetMap association. It writes down what it is asked"
+            ", a server run by FOSSGIS, a German OpenStreetMap association. It logs requests"
         }
         _ => "",
     }
@@ -92,26 +92,26 @@ impl Consent {
             About::Text(text, false) => format!("“{}” is", cut(text, 60)),
             About::Text(text, true) => {
                 let text = cut(text, 60);
-                format!("“{text}” and roughly which part of the map you see are")
+                format!("“{text}” and roughly which part of the map you’re viewing are")
             }
-            About::Point => "This exact point is".to_owned(),
+            About::Point => "This exact location is".to_owned(),
             About::Route(2) => "The exact start and destination are".to_owned(),
-            About::Route(count) => format!("All {count} places, exactly, are"),
+            About::Route(count) => format!("The exact locations of all {count} places are"),
         };
         let (host, who) = (&self.host, who(&self.host));
-        format!("{what} sent to {host}{who}. Nothing is sent before you agree.")
+        format!("{what} sent to {host}{who}. Nothing is sent until you agree.")
     }
 
     fn more(&self) -> &'static str {
         match self.service() {
             Service::Search => {
-                "If you agree, this server also gets later searches, and the exact point for “What is here?”. \
-                 With each go the languages you read, the part of the map in whole degrees, the name of this \
-                 app, and the address of your computer on the network. Nothing is sent while you type."
+                "If you agree, later searches are also sent to this server, and the exact location for “What’s Here?”. \
+                 Each request includes your languages, the part of the map in whole degrees, the name of this \
+                 app and the IP address of your computer. Nothing is sent while you type."
             }
             Service::Routes => {
-                "If you agree, this server also gets the places of later directions. With them go how you \
-                 travel, the name of this app, and the address of your computer on the network. The names of \
+                "If you agree, the places of later directions are also sent to this server. Each request includes how you \
+                 travel, the name of this app and the IP address of your computer. The names of \
                  the places aren’t sent."
             }
         }
@@ -154,7 +154,7 @@ impl Consent {
                 let class = "text-xs text-fg-muted w-full";
                 page.text(
                     "consent-once",
-                    "You are asked once. The settings can undo it.",
+                    "You’re only asked once. Change this in Settings.",
                     class,
                 );
                 if self.shows_more {
@@ -164,8 +164,8 @@ impl Consent {
                 let class = "w-full shrink-0 flex-row items-center gap-2";
                 page.view("consent-row", class, |page| {
                     let label = match self.shows_more {
-                        true => "Show less",
-                        false => "What is sent",
+                        true => "Hide Details",
+                        false => "Show Details",
                     };
                     let props = [val("label", label), val("variant", "ghost")];
                     page.put("button", MORE, &props);
@@ -173,7 +173,7 @@ impl Consent {
                     page.put("button", NO, &[val("label", "Cancel")]);
                     let label = match self.service() {
                         Service::Search => "Search",
-                        Service::Routes => "Get directions",
+                        Service::Routes => "Get Directions",
                     };
                     let props = [val("label", label), val("variant", "primary")];
                     page.put("button", YES, &props);
@@ -197,14 +197,14 @@ mod tests {
         let usual = "nominatim.openstreetmap.org";
         let text = of(usual, About::Text("Lisboa".into(), true)).text();
         assert!(text.starts_with("“Lisboa” and roughly"), "{text}");
-        assert!(text.contains("a server of the OpenStreetMap Foundation"));
+        assert!(text.contains("a server run by the OpenStreetMap Foundation"));
         let text = of("maps.example.org", About::Point).text();
         assert_eq!(
             text,
-            "This exact point is sent to maps.example.org. Nothing is sent before you agree."
+            "This exact location is sent to maps.example.org. Nothing is sent until you agree."
         );
         let route = of("routing.openstreetmap.de", About::Route(2));
-        assert!(route.text().contains("writes down"));
+        assert!(route.text().contains("logs requests"));
         assert_eq!(route.service(), Service::Routes);
         assert_ne!(Service::Routes.key(), Service::Search.key());
     }

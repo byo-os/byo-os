@@ -50,11 +50,11 @@ fn slider(id: &str, level: f64, page: &mut Page) {
 /// What an `error` of `?connect` means
 fn explain(error: &str) -> &'static str {
     match error {
-        "password" => "The password isn't right",
-        "not-supported" => "It wants a name and a certificate, which isn't possible here yet",
-        "timeout" => "It didn't answer",
-        "refused" => "It didn't want to be paired",
-        _ => "That didn't work",
+        "password" => "Incorrect password",
+        "not-supported" => "Requires a user name and a certificate, which isn’t supported yet",
+        "timeout" => "Not responding",
+        "refused" => "Pairing was declined",
+        _ => "Couldn’t connect",
     }
 }
 
@@ -149,7 +149,7 @@ impl Hardware {
             card("wifi", "Wi-Fi", page, |page| {
                 let names = "sf:wifi fd:network-wireless";
                 let note = match (is_on, all.is_empty()) {
-                    (true, true) => "There is no network near",
+                    (true, true) => "No networks found",
                     _ => "",
                 };
                 row_with_icon("wifi-main", names, "Wi-Fi", note, page, |page| {
@@ -160,7 +160,7 @@ impl Hardware {
                 }
             });
         }
-        for (kind, title) in [("wired", "Cable"), ("vpn", "VPN")] {
+        for (kind, title) in [("wired", "Ethernet"), ("vpn", "VPN")] {
             let all = of(kind);
             if !all.is_empty() {
                 card(kind, title, page, |page| {
@@ -178,9 +178,9 @@ impl Hardware {
         let note = match state {
             "connected" => "Connected",
             "connecting" => "Connecting…",
-            _ if is(network, "saved") => "Known",
+            _ if is(network, "saved") => "Known network",
             _ if is(network, "secure") => "",
-            _ => "Open: others can see what isn't encrypted",
+            _ => "Unsecured: others can see unencrypted data",
         };
         let strength: f64 = text(network, "strength").parse().unwrap_or(100.0);
         let names = match text(network, "kind") {
@@ -248,8 +248,8 @@ impl Hardware {
             row_with_icon("blue-main", names, "Bluetooth", "", page, |page| {
                 if is_on {
                     let label = match is(radio, "scanning") {
-                        true => "Looking for devices…",
-                        false => "Look for devices",
+                        true => "Searching…",
+                        false => "Search for Devices",
                     };
                     button("scan-bluetooth", label, "ghost", page);
                 }
@@ -258,7 +258,7 @@ impl Hardware {
         });
         let all = self.all("bluetooth-device");
         let (own, near): (Vec<_>, Vec<_>) = all.into_iter().partition(|d| is(d, "paired"));
-        for (id, title, devices) in [("own", "My devices", own), ("near", "Near", near)] {
+        for (id, title, devices) in [("own", "My devices", own), ("near", "Nearby devices", near)] {
             if devices.is_empty() {
                 continue;
             }
@@ -275,7 +275,7 @@ impl Hardware {
         let is_connected = text(device, "state") == "connected";
         let mut note = if is_connected { "Connected" } else { "" }.to_owned();
         if let Some(battery) = Some(text(device, "battery")).filter(|b| !b.is_empty()) {
-            note += &format!(" · battery {battery} %");
+            note += &format!(" · Battery {battery}%");
         }
         let names = match text(device, "looks") {
             looks if looks.contains("headset") || looks.contains("headphone") => {
@@ -297,7 +297,7 @@ impl Hardware {
             page,
             |page| {
                 if is(device, "paired") {
-                    button(&format!("forget-{id}"), "Forget", "ghost", page);
+                    button(&format!("forget-{id}"), "Unpair", "ghost", page);
                 }
                 let (what, label) = match is_connected {
                     true => ("disconnect", "Disconnect"),
@@ -321,7 +321,7 @@ impl Hardware {
         let level = self.level(object, "volume");
         let note = match is_muted {
             true => "Muted".to_owned(),
-            false => format!("{:.0} %", level * 100.0),
+            false => format!("{:.0}%", level * 100.0),
         };
         let stream = text(object, "name");
         let is_stream = text(object, "direction").is_empty();
@@ -370,29 +370,29 @@ impl Hardware {
                 if let Some(battery) = battery {
                     let left = text(battery, "left").parse().ok().map(describe_time);
                     let note = match (text(battery, "state"), left) {
-                        ("charging", Some(left)) => format!("Charging, full in {left}"),
+                        ("charging", Some(left)) => format!("Charging, {left} until full"),
                         ("charging", None) => "Charging".to_owned(),
-                        ("full", _) => "Full".to_owned(),
-                        ("holding", _) => "Plugged in, but not charging".to_owned(),
-                        (_, Some(left)) => format!("{left} left"),
-                        (_, None) => "Not plugged in".to_owned(),
+                        ("full", _) => "Fully charged".to_owned(),
+                        ("holding", _) => "Plugged in, not charging".to_owned(),
+                        (_, Some(left)) => format!("{left} remaining"),
+                        (_, None) => "On battery power".to_owned(),
                     };
-                    let level = format!("{} %", text(battery, "level"));
+                    let level = format!("{}%", text(battery, "level"));
                     let names = "sf:battery.75 fd:battery";
                     row_with_icon("battery", names, &level, &note, page, |_| ());
                 }
                 if let Some(profile) = profile {
                     let chosen = text(profile, "chosen");
                     let note = match chosen {
-                        "power-saver" => "Slower, and lasts longer",
-                        "performance" => "As fast as it can",
+                        "power-saver" => "Slower, for longer battery life",
+                        "performance" => "Uses more energy",
                         _ => "",
                     };
-                    row("profile-r", "Speed", note, page, |page| {
+                    row("profile-r", "Power mode", note, page, |page| {
                         let options = text(profile, "all").split_whitespace().map(|p| match p {
-                            "power-saver" => "power-saver=Saving".to_owned(),
+                            "power-saver" => "power-saver=Low Power".to_owned(),
                             "balanced" => "balanced=Balanced".to_owned(),
-                            "performance" => "performance=Fast".to_owned(),
+                            "performance" => "performance=High Performance".to_owned(),
                             other => format!("{other}={other}"),
                         });
                         let options: Vec<_> = options.collect();
@@ -407,9 +407,9 @@ impl Hardware {
             });
         }
         if let Some(light) = self.all("backlight").first() {
-            card("light", "Screen", page, |page| {
+            card("light", "Display", page, |page| {
                 let level = self.level(light, "level");
-                let note = format!("{:.0} %", level * 100.0);
+                let note = format!("{:.0}%", level * 100.0);
                 let names = "sf:sun.max.fill fd:display-brightness";
                 row_with_icon("bright", names, "Brightness", &note, page, |page| {
                     slider(&format!("level-{}", local(light)), level, page);

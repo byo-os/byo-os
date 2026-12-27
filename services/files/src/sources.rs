@@ -78,20 +78,20 @@ impl Failure {
             return message.clone();
         }
         let text = match &*self.word {
-            "login" if self.asks.contains("name") => "It needs a name and a password",
-            "login" => "It needs a password",
-            "ask" => "That could be a bad idea",
-            "gone" => "It isn't there any more",
-            "denied" => "You aren't allowed to do that",
-            "offline" => "There is no connection",
-            "exists" => "There is something of that name already",
-            "read-only" => "Nothing can be changed there",
-            "full" => "There is no space left",
-            "unsupported" => "That isn't possible there",
-            "cancelled" => "It was stopped",
-            "damaged" => "It is damaged",
-            "unhandled" => "The program that shows these files has ended",
-            _ => "It didn't work",
+            "login" if self.asks.contains("name") => "A name and password are required",
+            "login" => "A password is required",
+            "ask" => "This action might not be safe",
+            "gone" => "The item no longer exists",
+            "denied" => "You don’t have permission to do this",
+            "offline" => "No connection",
+            "exists" => "An item with this name already exists",
+            "read-only" => "This location is read-only",
+            "full" => "Not enough disk space",
+            "unsupported" => "This location doesn’t support this action",
+            "cancelled" => "Canceled",
+            "damaged" => "The file is damaged",
+            "unhandled" => "The service that provides these files quit",
+            _ => "The operation couldn’t be completed",
         };
         text.to_owned()
     }
@@ -619,7 +619,7 @@ impl<'a> Asker<'a> {
             let source = scheme.and_then(|s| state.source(s));
             source.map(|(id, _)| id.to_owned())
         };
-        let none = || Failure::with("unhandled", "Nothing that can show this is running");
+        let none = || Failure::with("unhandled", "The service for this location isn’t running");
         let source = source.ok_or_else(none)?;
         self.ask_source(&source, place, kind, props)
     }
@@ -668,7 +668,7 @@ impl<'a> Asker<'a> {
                     return Ok(());
                 }
                 Err(e) if e.word == "login" => {
-                    text = e.message.unwrap_or("That isn't the right password".into());
+                    text = e.message.unwrap_or("Incorrect password".into());
                 }
                 Err(e) => return Err(e),
             }
@@ -881,7 +881,12 @@ impl<'a> Asker<'a> {
     /// Make a file of a kind at `to` with files of this computer in it.
     pub fn create(&mut self, files: &[PathBuf], to: &Path, kind: &str) -> Answer {
         let maker = self.sources.maker(kind);
-        let none = || Failure::with("unhandled", "Nothing that can make this is running");
+        let none = || {
+            Failure::with(
+                "unhandled",
+                "The service that creates archives isn’t running",
+            )
+        };
         let maker = maker.ok_or_else(none)?;
         let props = vec![
             val("paths", join_paths(files)),

@@ -114,7 +114,13 @@ fn everything_is_shown() {
         &["content=Computer", "content=toolbars", "content=appearance"],
     );
     let out = t.send("!change 0 warned value=false unset");
-    has_all(&out, &["+alert question", "Wrong values can break"]);
+    has_all(
+        &out,
+        &[
+            "+alert question",
+            "Changing settings here can cause problems",
+        ],
+    );
     let out = t.send("!press 0 question button=ok");
     has_all(
         &out,
@@ -134,11 +140,14 @@ fn everything_is_shown() {
     ];
     has_all(&out, &parts[..2]);
     has_all(&out, &[parts[3], color, "content=Yes", "content=64"]);
-    has_all(&out, &["content=Color", "content=Number", "content=Yes/No"]);
+    has_all(
+        &out,
+        &["content=Color", "content=Number", "content=Boolean"],
+    );
     let out = t.select("size");
     has_all(
         &out,
-        &["TOML integer · Default: 48", "label=\"Use default\""],
+        &["TOML integer · Default: 48", "label=\"Restore Default\""],
     );
     // Its table is a folder.
     let out = t.enter("edge");
@@ -163,7 +172,7 @@ fn the_tree() {
     t.key("key=ArrowLeft target=tree");
     assert_eq!(t.address(), "Computer");
     let out = t.range();
-    has_all(&out, &["Frames and buttons of windows", "content=Domain"]);
+    has_all(&out, &["Window frames and buttons", "content=Domain"]);
     t.key("key=ArrowLeft target=tree");
     assert_eq!(t.0.nodes.len(), 1);
 }
@@ -173,7 +182,7 @@ fn addresses() {
     let mut t = Test::new();
     let field = format!("address-{}", t.0.address_field);
     let out = t.send(&format!("!change 0 {field} value=dock.nothing entered"));
-    has_all(&out, &["There is no “dock.nothing” here"]);
+    has_all(&out, &["“dock.nothing” doesn’t exist"]);
     let out = t.send(&format!("!input 0 {field} value=dock.edge.s"));
     has_all(&out, &["-text lost"]);
     let out = t.send(&format!(
@@ -256,14 +265,14 @@ fn names_and_new_keys() {
     let out = t.key("key=F2");
     has_all(&out, &["Rename “size”"]);
     let out = t.send("!press 0 question button=ok text=edge");
-    has_all(&out, &["There is a key with this name"]);
+    has_all(&out, &["A key with this name already exists"]);
     let out = t.send("!press 1 question button=ok text=width");
     has_all(&out, &["key=size to=width", "-alert question"]);
     assert_eq!(t.0.selected, key(&["width"]));
 
     t.enter("edge");
     let out = t.send("!activate 0 menu-new-switch");
-    has_all(&out, &["New yes/no", "In dock › edge"]);
+    has_all(&out, &["New boolean", "In dock › edge"]);
     t.send("!input 0 sheet-name value=\"a b\"");
     t.send(&format!("!change 0 {} checked=true", t.field("edit")));
     let out = t.send("!press 0 do-ok");
@@ -300,7 +309,7 @@ fn others_change_it() {
     has_all(&out, &["key=size value=7"]);
 
     let out = t.send("@settings-domain settings:domain-1 version=3 mistake=\"line 2\\nwrong\"");
-    has_all(&out, &["The file has a mistake", "line 2: wrong"]);
+    has_all(&out, &["This file contains an error", "line 2: wrong"]);
 
     // The folder that is shown is gone.
     t.enter("edge");
@@ -364,7 +373,7 @@ fn copying_and_files() {
     let out = t.send("+opener apps:opener !activate 0 menu-file");
     has_all(&out, &["?open", "apps:opener paths=\"/s/dock.toml\""]);
     let out = t.answer(&out, "?open", "dock", "error=no-app");
-    has_all(&out, &["There is no app"]);
+    has_all(&out, &["No app is installed"]);
     let out = t.send("+application apps:files app-id=org.byo.Explorer !activate 0 menu-show");
     has_all(&out, &["?launch", "apps:files paths=\"/s/dock.toml\""]);
 

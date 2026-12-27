@@ -68,7 +68,7 @@ impl Programs {
         if all.is_empty() {
             return;
         }
-        card("programs", "Settings of apps", page, |page| {
+        card("programs", "App settings", page, |page| {
             for app in all {
                 let name = local(app);
                 let icon = app_icon(name);
@@ -90,7 +90,7 @@ impl Programs {
                             page.put("button", &id, &props);
                         };
                         if privacy.knows(name) {
-                            button(format!("allowed-{name}"), "Permissions…");
+                            button(format!("allowed-{name}"), "Permissions");
                         }
                         if self.action(app).is_some() {
                             button(format!("program-set-{name}"), "Settings…");

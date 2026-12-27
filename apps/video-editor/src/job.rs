@@ -28,16 +28,16 @@ impl Job {
         let paths = self.project.paths();
         if let Some(path) = paths.iter().find(|p| !p.is_file()) {
             let name = crate::media::name_of(path);
-            return Err(format!("“{name}” isn’t there any more."));
+            return Err(format!("“{name}” no longer exists."));
         }
         if paths.iter().any(|p| is_same(p, &self.to)) {
-            return Err(
-                "This is one of the files that the video is made of. Choose another name.".into(),
-            );
+            return Err("This file is used in the project. Choose another name.".into());
         }
         if self.options.encoders(&self.abilities).is_empty() {
             let codec = self.options.codec.name();
-            return Err(format!("This ffmpeg can’t make {codec} videos. {LESS}"));
+            return Err(format!(
+                "This version of ffmpeg can’t encode {codec} video. {LESS}"
+            ));
         }
         Ok(())
     }
@@ -48,7 +48,9 @@ impl Job {
         let name = self.to.file_name().unwrap_or_default().to_string_lossy();
         let part = format!(".{name}.{}.part", std::process::id());
         let part = self.to.with_file_name(part);
-        let mut result = Err(Failure::Error("There is no encoder for that.".to_owned()));
+        let mut result = Err(Failure::Error(
+            "No suitable encoder is available.".to_owned(),
+        ));
         for encoder in self.options.encoders(&self.abilities) {
             let plan = plan(
                 &self.project,
@@ -74,7 +76,8 @@ impl Job {
             }
         }
         let result = result.and_then(|()| {
-            let failed = |e: std::io::Error| Failure::Error(format!("It can’t be written: {e}"));
+            let failed =
+                |e: std::io::Error| Failure::Error(format!("The file can’t be written: {e}"));
             std::fs::rename(&part, &self.to).map_err(failed)
         });
         result.inspect_err(|_| {
@@ -85,7 +88,7 @@ impl Job {
 
 fn follow(plan: &Plan, control: &Control, tell: &mut dyn FnMut(f64)) -> Result<(), Failure> {
     for (path, content) in &plan.files {
-        let failed = |e: std::io::Error| Failure::Error(format!("It can’t be written: {e}"));
+        let failed = |e: std::io::Error| Failure::Error(format!("The file can’t be written: {e}"));
         std::fs::write(path, content).map_err(failed)?;
     }
     let mut before = 0.0;
@@ -120,7 +123,7 @@ mod tests {
     #[test]
     fn what_can_not_work() {
         let mut job = job(Path::new("/out/a.mp4"));
-        assert!(job.check().unwrap_err().contains("isn’t there"));
+        assert!(job.check().unwrap_err().contains("no longer exists"));
         // These are files that there are.
         let own = std::env::current_exe().unwrap();
         for clip in &mut job.project.clips {

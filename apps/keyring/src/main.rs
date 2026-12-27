@@ -476,8 +476,8 @@ impl Keyring {
         };
         if self.is_removed() {
             self.end_question();
-            let question = Alert::new("Delete this password for good?")
-                .text("It was deleted already. After this, nobody can bring it back.")
+            let question = Alert::new("Permanently delete this password?")
+                .text("You can’t undo this action.")
                 .danger("delete", "Delete")
                 .cancel()
                 .with("app-id", APP)
@@ -559,8 +559,8 @@ impl Keyring {
         let is_changed = self.form.as_ref().is_some_and(|f| f.is_changed);
         if is_changed {
             self.note(
-                "This isn’t saved yet",
-                "Save what you have changed first, or cancel it.",
+                "You have unsaved changes",
+                "Save or cancel your changes first.",
             );
         }
         is_changed
@@ -637,12 +637,12 @@ impl Keyring {
     fn choose_file(&mut self, is_import: bool) {
         self.asks_import = is_import;
         let filter = match is_import {
-            true => "Tables:*.csv",
+            true => "CSV files:*.csv",
             false => "KeePass:*.kdbx",
         };
         let title = match is_import {
-            true => "Import passwords from another program",
-            false => "Use a file of KeePass",
+            true => "Import Passwords",
+            false => "Open KeePass File",
         };
         let props = [
             val("mode", "open"),
@@ -799,7 +799,18 @@ impl Keyring {
                 ("cancelled", _) | (_, Asked::Entries | Asked::Code | Asked::Nothing) => {}
                 ("no-such-entry", Asked::Details) => self.choose(None),
                 ("locked", _) => self.unlock(),
-                (error, _) => self.note("That didn’t work", error),
+                (error, _) => {
+                    let why = match error {
+                        "unhandled" => {
+                            "The passwords service isn’t running, or Passwords isn’t allowed to use it."
+                        }
+                        "no-such-entry" => "The item no longer exists.",
+                        "no-such-field" => "The item doesn’t contain this information.",
+                        "no-such-vault" => "The vault no longer exists.",
+                        error => error,
+                    };
+                    self.note("The action couldn’t be completed", why);
+                }
             }
             return;
         }
@@ -893,10 +904,10 @@ impl Keyring {
             Asked::Imported => {
                 let count = number(props, "count").unwrap_or(0.0);
                 let title = match count {
-                    1.0 => "One password is here now".to_owned(),
-                    count => format!("{count} passwords are here now"),
+                    1.0 => "Imported 1 password".to_owned(),
+                    count => format!("Imported {count} passwords"),
                 };
-                let body = "Delete the file that they came from: everyone can read it.";
+                let body = "Delete the original file. The passwords in it can be read by anyone.";
                 self.note(&title, body);
             }
             Asked::Nothing => {}
@@ -1032,10 +1043,10 @@ impl Keyring {
                 }
                 let has_website = self.website().is_some();
                 let items = [
-                    ("copy-username", "Copy name", true),
-                    ("copy-password", "Copy password", true),
+                    ("copy-username", "Copy User Name", true),
+                    ("copy-password", "Copy Password", true),
                     ("-", "", true),
-                    ("open", "Open website", has_website && self.opener.is_some()),
+                    ("open", "Open Website", has_website && self.opener.is_some()),
                     ("share", draw::SHARE, has_website),
                     ("-", "", true),
                     ("delete", "Delete", true),

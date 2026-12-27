@@ -279,7 +279,7 @@ fn tasks() {
         let done = format!("@task files:job1 done={}", i * 100_000);
         out = feed(&mut panel, &done, at(i * 1000));
     }
-    let details = "500 KB of 1.0 MB · 100 KB/s · a few seconds left";
+    let details = "500 KB of 1.0 MB · 100 KB/s · a few seconds remaining";
     assert!(out.contains(details), "{out}");
     // It isn't taken away while someone may be about to press something.
     assert!(!out.contains("-view task-1"), "{out}");
@@ -325,7 +325,7 @@ fn volume_and_networks() {
                    +battery h:b level=15 state=discharging left=3900";
     let out = feed(&mut panel, objects, start);
     assert!(
-        out.contains("+view controls") && out.contains("15 %"),
+        out.contains("+view controls") && out.contains("15%"),
         "{out}"
     );
     let out = feed(
@@ -353,7 +353,7 @@ fn volume_and_networks() {
         out.contains("+view ctl ") && out.contains("content=Home"),
         "{out}"
     );
-    assert!(out.contains("1 h 5 min left"), "{out}");
+    assert!(out.contains("1 h 5 min remaining"), "{out}");
     let out = feed(&mut panel, "!input 0 ctl-volume value=0.2", at(1700));
     assert!(out.contains(".set h:s1 volume=0.2"), "{out}");
     assert!(
@@ -606,7 +606,7 @@ fn icons_without_anything_in_them() {
     assert!(out.contains(entry), "{out}");
     let mut feed = |commands: &str| feed(&mut panel, commands, now);
     let out = feed("!click 0 tasks");
-    assert!(out.contains("Nothing is going on"), "{out}");
+    assert!(out.contains("No tasks"), "{out}");
     let out = feed("!click 1 bell");
     assert!(out.contains("No notifications") && out.contains("-view tasks-none"));
     // The clock doesn't close and open it again.
@@ -616,7 +616,7 @@ fn icons_without_anything_in_them() {
     assert!(out.contains("-view slot-tasks"), "{out}");
     assert!(out.contains("name=org.x label=org.x"), "{out}");
     let out = feed("!click 2 media");
-    assert!(out.contains("Nothing is playing"), "{out}");
+    assert!(out.contains("Not playing"), "{out}");
     let out = feed("+media-player a:p title=Song status=playing");
     assert!(
         out.contains("-view media-none") && out.contains("Song"),

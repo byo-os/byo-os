@@ -301,7 +301,7 @@ impl Fonts {
         }
         install.has_task = true;
         let props = [
-            val("title", format!("Installing {} fonts", install.count)),
+            val("title", "Installing fonts"),
             done,
             val("total", install.count.to_string()),
             val("unit", "files"),
@@ -313,16 +313,16 @@ impl Fonts {
 
     /// Do what someone asks for, or find out who does. `Ok(None)` is for what takes longer.
     fn request(&mut self, kind: &str, seq: u64, props: &[Prop]) -> Result<Option<Answer>, String> {
-        let library = self.library.clone().ok_or("fonts are still being read")?;
+        let library = self.library.clone().ok_or("Fonts are still loading")?;
         if kind == "fonts" {
             return Ok(Some(answer::families(&library, props)));
         }
         if self.waiting >= MAX_WAITING {
-            return Err("there is too much to do already".into());
+            return Err("Too many requests at once. Try again in a moment".into());
         }
         let family = || {
-            let name = get(props, "family").ok_or("which font?")?;
-            let family = library.find(name).ok_or("there is no such font")?;
+            let name = get(props, "family").ok_or("No font was specified")?;
+            let family = library.find(name).ok_or("This font isn’t installed")?;
             Ok::<_, String>(family.clone())
         };
         let change = |change| Ok::<_, String>(Job::Change(change, seq, family()?));
@@ -339,7 +339,7 @@ impl Fonts {
             }
             "remove" => change(Change::Remove)?,
             "restore" => {
-                let name = get(props, "family").ok_or("which font?")?;
+                let name = get(props, "family").ok_or("No font was specified")?;
                 Job::Restore(seq, name.to_owned())
             }
             "enable" => change(Change::Enable)?,
@@ -348,10 +348,10 @@ impl Fonts {
                 let files = get(props, "paths").unwrap_or_default().lines();
                 let files: Vec<_> = files.filter(|f| !f.is_empty()).map(PathBuf::from).collect();
                 match files.len() {
-                    0 => return Err("which files?".into()),
+                    0 => return Err("No files were specified".into()),
                     1..=MAX_INSTALL if files.iter().all(|f| f.is_absolute()) => {}
-                    1..=MAX_INSTALL => return Err("the paths have to be whole ones".into()),
-                    _ => return Err(format!("only {MAX_INSTALL} files can be installed at once")),
+                    1..=MAX_INSTALL => return Err("The paths have to be absolute".into()),
+                    _ => return Err(format!("Only {MAX_INSTALL} files can be installed at once")),
                 }
                 let install = Install {
                     count: files.len(),

@@ -116,7 +116,7 @@ fn change(props: &[Prop]) -> Result<Change, String> {
     for name in ["title", "username", "password", "url", "notes", "otp"] {
         if let Some(value) = get(props, name) {
             if name == "otp" && !value.is_empty() && !vault::is_code(value) {
-                return Err("That isn’t a key for codes.".into());
+                return Err("The setup key isn’t valid.".into());
             }
             let value = Zeroizing::new(value.to_owned());
             change.fields.push((name.to_owned(), Some(value), false));
@@ -338,10 +338,10 @@ impl Passwords {
             let open = self.files.get_mut(&vault).and_then(|f| f.open.as_mut());
             let done = match open {
                 Some(open) if !open.is_key(&old) => {
-                    Err("That isn’t the password until now.".into())
+                    Err("The current password is incorrect.".into())
                 }
                 Some(open) => open.set_key(new).map_err(show),
-                None => Err("It is locked.".into()),
+                None => Err("The vault is locked.".into()),
             };
             match done {
                 Ok(()) => self.close(Ok(vault)),
@@ -382,7 +382,7 @@ impl Passwords {
                 self.look();
                 let mut files = self.files.iter_mut();
                 let Some((id, file)) = files.find(|(_, f)| f.path == vault.path) else {
-                    return self.fail("The file is gone.".into());
+                    return self.fail("The file no longer exists.".into());
                 };
                 let id = id.clone();
                 // If someone has closed the dialog, it stays locked.
@@ -561,7 +561,7 @@ impl Passwords {
     fn import(&mut self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let path = Path::new(get(props, "path").unwrap_or_default());
         let size = std::fs::metadata(path).map_err(|e| e.to_string())?.len();
-        let none = "There are no passwords in that file.";
+        let none = "No passwords were found in this file.";
         if size > LARGEST {
             return Err(none.into());
         }
@@ -599,7 +599,7 @@ impl Passwords {
         }
         let is_ours = |f: &File| f.path.canonicalize().is_ok_and(|p| p == path);
         let found = self.files.iter().find(|(_, f)| is_ours(f));
-        let (id, _) = found.ok_or("Its name should end with .kdbx.")?;
+        let (id, _) = found.ok_or("The file name must end with .kdbx.")?;
         Ok(vec![val("vault", &**id)])
     }
 
@@ -624,7 +624,7 @@ impl Passwords {
                 let label = get(props, "label").unwrap_or("Passwords").trim();
                 let label = label.trim_start_matches('.').to_owned();
                 if label.is_empty() {
-                    return Err("It needs a name.".into());
+                    return Err("Enter a name.".into());
                 }
                 self.ask(Kind::Create, String::new(), &label, (kind, seq), props);
                 return Ok(None);
@@ -922,7 +922,7 @@ mod tests {
             "{out}"
         );
         let out = send(p, "!input 0 ask-new value=geheim12 !press 0 ask-accept");
-        assert!(out.contains("These aren’t the same."), "{out}");
+        assert!(out.contains("The passwords don’t match."), "{out}");
         assert!(send(p, "!activate 0 ask seat=c:s").contains(".focus ask-new seat=c:s"));
         send(p, "!change 0 ask-again value=geheim12 entered");
         let out = wait(p);
@@ -1005,7 +1005,7 @@ mod tests {
         let out = send(p, "?unlock 12 all");
         assert!(!out.contains("ask-again"), "{out}");
         send(p, "!change 2 ask-old value=falsch entered");
-        assert!(wait(p).contains("That isn’t the password."));
+        assert!(wait(p).contains("Incorrect password"));
         assert!(send(p, "!press 1 ask-cancel").contains(".unlock 12 error=cancelled"));
         // Another window wants it, too.
         send(p, "?unlock 15 all parent=mail:w1 who=Mail");

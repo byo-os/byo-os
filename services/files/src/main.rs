@@ -288,7 +288,7 @@ impl Files {
             return;
         }
         let Some(finder) = &self.finder else {
-            let error = "Nothing that can search is running".to_owned();
+            let error = "Search isn’t available. The search service isn’t running.".to_owned();
             let _ = self.sender.send(Input::Read(path, Err(error)));
             return;
         };
@@ -645,7 +645,7 @@ impl Files {
                 told
             }
             ("new-folder", _) => {
-                match new_folder(view.here(), get(props, "name").unwrap_or("New folder")) {
+                match new_folder(view.here(), get(props, "name").unwrap_or("Untitled Folder")) {
                     Ok(p) => {
                         folders.changed(&p);
                         view.change(seat, folders, &mut page, |v| v.reveal(p))
@@ -676,7 +676,7 @@ impl Files {
         }
         if let Some((text, _)) = view.search() {
             name = match text.trim() {
-                "" => format!("Search in {name}"),
+                "" => format!("Search “{name}”"),
                 text => format!("“{}” in {name}", byo_kit::page::shorten(text, 40)),
             };
         }
@@ -767,7 +767,7 @@ impl Files {
             Some(mount) => self.open_archive(id, path, mount, seat),
             None => {
                 let name = place::name_of(&path);
-                self.complain(id, format!("Nothing here can look into “{name}”"));
+                self.complain(id, format!("“{name}” can’t be opened"));
             }
         }
     }

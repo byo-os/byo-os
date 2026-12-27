@@ -21,25 +21,25 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
-            ("copy", "Copy color as text", "Ctrl+C"),
-            ("copy-picture", "Copy color as picture", "Ctrl+Alt+C"),
+            ("copy", "Copy Color as Text", "Ctrl+C"),
+            ("copy-picture", "Copy Color as Image", "Ctrl+Alt+C"),
             ("-", "", ""),
-            ("clear", "Remove held colors", ""),
+            ("clear", "Clear Held Colors", ""),
         ],
     ),
     (
         "Color",
         &[
-            ("hold", "Hold", "Space"),
-            ("colors", "Show colors…", "Ctrl+Shift+C"),
+            ("hold", "Hold Color", "Space"),
+            ("colors", "Show Colors", "Ctrl+Shift+C"),
             ("contrast", "Contrast", "Ctrl+K"),
             ("-", "", ""),
-            ("lock", "Lock position", "Ctrl+L"),
-            ("lock-x", "Lock across", "Ctrl+Alt+X"),
-            ("lock-y", "Lock up and down", "Ctrl+Alt+Y"),
+            ("lock", "Lock Position", "Ctrl+L"),
+            ("lock-x", "Lock X", "Ctrl+Alt+X"),
+            ("lock-y", "Lock Y", "Ctrl+Alt+Y"),
             ("-", "", ""),
-            ("larger", "Larger aperture", "Ctrl++"),
-            ("smaller", "Smaller aperture", "Ctrl+-"),
+            ("larger", "Larger Aperture", "Ctrl++"),
+            ("smaller", "Smaller Aperture", "Ctrl+-"),
         ],
     ),
 ];
@@ -122,7 +122,7 @@ fn now(app: &Meter, magnified: Option<&Image>) -> Part {
                 val("class", "shrink-0 rounded-lg border border-line bg-control"),
                 val("width", &*side),
                 val("height", side),
-                val("label", "What is around the pointer"),
+                val("label", "Area around the pointer"),
             ];
             props.extend(magnified.map(|image| image.prop("background-image")));
             page.put("view", "magnified", &props);
@@ -175,13 +175,13 @@ fn controls(app: &Meter) -> Part {
             let props = [
                 val("options", options.concat()),
                 val("value", &*app.notation),
-                val("label", "Notation"),
+                val("label", "Format"),
                 val("class", "flex-1 min-w-0"),
             ];
             page.put("select", "notation", &props);
             let props = [
-                val("label", "Colors…"),
-                val("tooltip", "Show the panel with colors"),
+                val("label", "Colors"),
+                val("tooltip", "Show Colors"),
                 val("class", "shrink-0"),
             ];
             page.put("button", "do-colors", &props);
@@ -211,7 +211,7 @@ fn held(app: &Meter) -> Part {
                         let class = "flex-1 min-w-0 truncate text-sm text-fg font-mono";
                         page.text(&format!("held-text{n}"), &app.write(held.color), class);
                         for (name, label, about) in
-                            [("copy", "Copy", "Copy this color"), ("drop", "×", "Remove")]
+                            [("copy", "Copy", "Copy Color"), ("drop", "×", "Remove")]
                         {
                             let props = [
                                 val("label", label),
@@ -235,14 +235,14 @@ fn contrasts(app: &Meter) -> Part {
         page.view(id, class, |page| {
             let Some((text, below)) = app.pair() else {
                 let class = "text-sm text-fg-muted w-full";
-                page.text("contrast-none", "Hold two colors to compare them", class);
+                page.text("contrast-none", "Hold two colors to compare their contrast", class);
                 return;
             };
             let options: String = app.held.iter().rev().fold(String::new(), |all, held| {
                 format!("{all}{}={}\n", held.number, app.write(held.color))
             });
             page.view("pair", "w-full flex-row items-center gap-2", |page| {
-                for (name, label, held) in [("text", "Text", text), ("below", "Behind it", below)] {
+                for (name, label, held) in [("text", "Text", text), ("below", "Background", below)] {
                     let props = [
                         val("options", &*options),
                         val("value", held.number.to_string()),
@@ -251,7 +251,7 @@ fn contrasts(app: &Meter) -> Part {
                     ];
                     page.put("select", &format!("pair-{name}"), &props);
                 }
-                let props = [val("label", "⇄"), val("tooltip", "Swap them")];
+                let props = [val("label", "⇄"), val("tooltip", "Swap Colors")];
                 page.put("button", "do-swap", &props);
             });
             let contrast = contrast(text.color, below.color);

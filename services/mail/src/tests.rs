@@ -150,10 +150,10 @@ fn accounts_and_passwords() {
     assert!(t.mailer.accounts.is_empty());
     assert!(
         t.send(&add("\"\""))
-            .contains("error=\"The password is missing.\"")
+            .contains("error=\"Enter the password.\"")
     );
     let far = add("x").replace("127.0.0.1", "mail.example.org");
-    assert!(t.send(&far).contains("without encryption"));
+    assert!(t.send(&far).contains("Without encryption"));
 
     t.send(&add("secret"));
     let out = t.wait_for(&[".add-account 1 id=a1", "?entries"]);
@@ -175,7 +175,7 @@ fn accounts_and_passwords() {
     // It isn't in any of our files.
     let file = std::fs::read_to_string(t.root.join("a1/account.json")).unwrap();
     assert!(file.contains("ana@localhost") && !file.contains("secret"));
-    assert!(t.send(&add("secret")).contains("here already"));
+    assert!(t.send(&add("secret")).contains("already been added"));
 
     // The next time, it comes from there.
     let (sender, inputs) = mpsc::channel();
@@ -368,7 +368,10 @@ fn writing() {
             .contains("error=")
     );
     t.send("?put-draft 4 all id=d1 to=\"nobody\" text=Yes");
-    assert!(t.send("?send 5 all id=d1").contains("isn’t an address"));
+    assert!(
+        t.send("?send 5 all id=d1")
+            .contains("isn’t a valid email address")
+    );
     t.send("?put-draft 6 all id=d1 to=\"ana@localhost\" text=Yes rich=true spans=\"0-3 bold\"");
 
     // Stopped in time, and then sent
@@ -376,7 +379,7 @@ fn writing() {
     assert!(out.contains("delay=10"), "{out}");
     assert!(
         t.send("?put-draft 8 all id=d1 text=No")
-            .contains("on its way")
+            .contains("already being sent")
     );
     assert!(t.send("?drafts 9 all").contains("states=waiting"));
     assert!(t.send("?unsend 10 all id=d1").contains(".unsend 10 id=d1"));

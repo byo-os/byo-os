@@ -137,9 +137,9 @@ fn apps() {
     assert!(out.contains("count=8"), "{out}");
     assert!(out.contains("list1-r0-c content=(2)"), "{out}");
     assert!(out.contains("name=\"app:web "), "{out}");
-    assert!(out.contains("content=\"23.0 %\""), "{out}");
+    assert!(out.contains("content=\"23.0%\""), "{out}");
     assert!(
-        out.contains("6 processes  ·  CPU 12 %  ·  Memory 8.0 of 16.0 GB"),
+        out.contains("6 processes  ·  CPU 12%  ·  Memory 8.0 of 16.0 GB"),
         "{out}"
     );
 
@@ -154,7 +154,7 @@ fn apps() {
     // It asks first, and `byo-apps` does the rest.
     let out = t.send("!press 0 do-end");
     assert!(
-        out.contains("End “Web”?") && !out.contains("?quit"),
+        out.contains("Quit “Web”?") && !out.contains("?quit"),
         "{out}"
     );
     let out = t.send("!press 1 ask button=yes seat=c:s");
@@ -237,7 +237,7 @@ fn processes() {
     assert!(out.contains(".set opt-descending value=false"), "{out}");
     let out = t.send("!select 2 list1 selected=1 !pointerdown 0 list1-around button=2 client-x=5 client-y=6 seat=c:s");
     assert!(out.contains("+popup popup x=5 y=6 seat=c:s"), "{out}");
-    assert!(out.contains("+menu-item pop-end label=End…"), "{out}");
+    assert!(out.contains("+menu-item pop-end label=Quit…"), "{out}");
 }
 
 #[test]
@@ -307,7 +307,7 @@ fn performance() {
     assert!(out.contains("background-image"), "{out}");
     assert!(out.contains("!ack resize 0 handled=true"), "{out}");
     let out = t.send("!change 0 cpu-mode value=each");
-    assert!(out.contains("% Utilization of each core"), "{out}");
+    assert!(out.contains("Utilization per core (%)"), "{out}");
     assert!(out.contains("type=checkbox checked"), "{out}");
     t.send("!activate 0 menu-cores");
     assert!(!t.manager.performance.each_core);
@@ -377,7 +377,7 @@ fn tasks() {
     assert!(out.contains("!pause 0 files:job1 seat=c:s"), "{out}");
     let out = t.send("@task files:job1 state=paused");
     assert!(
-        out.contains("label=Resume") && out.contains("paused"),
+        out.contains("label=Resume") && out.contains("Paused"),
         "{out}"
     );
     let out = t.send("!press 1 hold-1 !press 2 cancel-1");
@@ -386,7 +386,7 @@ fn tasks() {
     t.manager.tick();
     let out = t.send("-task files:job1");
     assert!(
-        out.contains("Cancelled at ") && out.contains("Nothing takes long"),
+        out.contains("Cancelled at ") && out.contains("No Tasks"),
         "{out}"
     );
     let out = t.send("!press 3 do-clear");

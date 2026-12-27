@@ -33,8 +33,8 @@ const REMEMBERED: usize = 40;
 /// How many files of a folder are looked at to find the newest pictures
 const LOOKED_AT: usize = 5000;
 
-const RATIOS: &str = "free=Any shape\noriginal=As it is\n1:1=Square\n4:3=4 : 3\n3:4=3 : 4\n\
-                      3:2=3 : 2\n2:3=2 : 3\n16:9=16 : 9\n9:16=9 : 16";
+const RATIOS: &str = "free=Freeform\noriginal=Original\n1:1=Square\n4:3=4:3\n3:4=3:4\n\
+                      3:2=3:2\n2:3=2:3\n16:9=16:9\n9:16=9:16";
 
 /// The slider for the zoom goes from 0 to 100, which is so much larger.
 const MOST_ZOOM: f64 = 20.0;
@@ -64,7 +64,7 @@ impl Wish {
         };
         let text = |name, or: &str| get(props, name).unwrap_or(or).to_owned();
         Self {
-            title: text("title", "Choose a picture"),
+            title: text("title", "Choose Image"),
             accept: text("accept", "Choose"),
             parent: get(props, "parent").map(|p| crate::whole(p, object)),
             ratio: ratio.or(is_round.then_some(1.0)),
@@ -426,7 +426,7 @@ impl ImagePicker {
                 let class = "w-full flex-1 min-h-0 items-center justify-center p-6";
                 page.view(id, class, |page| {
                     let text = match self.has_looked {
-                        true => "There are no pictures in the usual folders",
+                        true => "No Recent Images",
                         false => "",
                     };
                     page.text(&format!("{id}-text"), text, "text-sm text-fg-muted");
@@ -510,7 +510,7 @@ impl ImagePicker {
             });
         });
         let zoom = editor.crop.zoomed().max(1.0).ln() / MOST_ZOOM.ln() * 100.0;
-        let percent = format!("{:.0} %", editor.crop.zoomed().max(1.0) * 100.0);
+        let percent = format!("{:.0}%", editor.crop.zoomed().max(1.0) * 100.0);
         // Without a minus before a zero
         let tilt = editor.crop.tilt + 0.0;
         let has_shape = self.wish.ratio.is_none();
@@ -525,24 +525,24 @@ impl ImagePicker {
                     (
                         "left",
                         "sf:rotate.left fd:object-rotate-left",
-                        "Turn to the left",
+                        "Rotate Left",
                     ),
                     (
                         "right",
                         "sf:rotate.right fd:object-rotate-right",
-                        "Turn to the right",
+                        "Rotate Right",
                     ),
                     (
                         "mirror",
                         "sf:arrow.left.and.right.righttriangle.left.righttriangle.right \
                          fd:object-flip-horizontal",
-                        "Flip left and right",
+                        "Flip Horizontal",
                     ),
                     (
                         "upside",
                         "sf:arrow.up.and.down.righttriangle.up.righttriangle.down \
                          fd:object-flip-vertical",
-                        "Flip top and bottom",
+                        "Flip Vertical",
                     ),
                 ];
                 let group = [flag("separators"), val("size", "sm")];
@@ -621,7 +621,7 @@ impl ImagePicker {
             let class = "w-full flex-row items-center gap-2 p-3 shrink-0";
             page.view(id, class, |page| {
                 if !is_choosing {
-                    let props = [val("label", "Other picture…")];
+                    let props = [val("label", "Choose Another…")];
                     page.put("button", &part("back"), &props);
                 }
                 let class = "flex-1 min-w-0 overflow-clip";
@@ -692,7 +692,7 @@ impl ImagePicker {
                 let data = pixels::encode(&result, format)?;
                 let to = pixels::temporary(format.ending());
                 crate::saved::write_file(&to, &data)
-                    .map_err(|e| format!("It can't be saved: {e}"))?;
+                    .map_err(|e| format!("The image can’t be saved: {e}"))?;
                 Ok((to, size, format))
             });
             if made.is_ok() {

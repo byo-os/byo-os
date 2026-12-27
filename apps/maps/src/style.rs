@@ -718,7 +718,7 @@ pub static NAMES: &[Name] = &[
         "poi",
         &["attraction", "theme_park", "zoo", "aquarium"],
         "sf:camera.fill",
-        "Sight",
+        "Attraction",
         14,
     ),
     point("poi", &["viewpoint"], "sf:binoculars.fill", "Viewpoint", 15),
@@ -792,7 +792,7 @@ pub static NAMES: &[Name] = &[
     other(
         &["town_hall", "courthouse"],
         "sf:building.columns.fill",
-        "Public building",
+        "Government building",
     ),
     other(
         &["place_of_worship"],
@@ -808,8 +808,12 @@ pub static NAMES: &[Name] = &[
         "sf:stethoscope",
         "Doctor",
     ),
-    other(&["cinema"], "sf:film.fill", "Cinema"),
-    other(&["gallery", "arts_centre"], "sf:photo.artframe", "Art"),
+    other(&["cinema"], "sf:film.fill", "Movie theater"),
+    other(
+        &["gallery", "arts_centre"],
+        "sf:photo.artframe",
+        "Art gallery",
+    ),
     other(&["lodging"], "sf:bed.double.fill", "Hotel"),
     other(&["restaurant", "fast_food"], "sf:fork.knife", "Restaurant"),
     other(&["cafe"], "sf:cup.and.saucer.fill", "Café"),
@@ -822,7 +826,7 @@ pub static NAMES: &[Name] = &[
     ),
     other(&["post_office"], "sf:envelope.fill", "Post office"),
     other(&["bank"], "sf:banknote.fill", "Bank"),
-    other(&["fuel"], "sf:fuelpump.fill", "Fuel"),
+    other(&["fuel"], "sf:fuelpump.fill", "Gas station"),
     other(&["parking"], "sf:parkingsign", "Parking"),
     other(&["sports_centre"], "sf:dumbbell.fill", "Sports"),
     other(

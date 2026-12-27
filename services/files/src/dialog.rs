@@ -88,7 +88,7 @@ impl Dialog {
         let (title, accept) = match mode {
             Mode::Open => ("Open", "Open"),
             Mode::Save => ("Save", "Save"),
-            Mode::Folder => ("Choose a folder", "Choose"),
+            Mode::Folder => ("Choose a Folder", "Choose"),
         };
         let parent = get(props, "parent").map(|p| match p.contains(':') {
             true => p.to_owned(),
@@ -199,7 +199,7 @@ impl Dialog {
                     page.put("select", &self.id("foot-filter"), &props);
                 }
                 if self.mode != Mode::Open {
-                    self.button(page, "folder", "New folder", "ghost", true);
+                    self.button(page, "folder", "New Folder", "ghost", true);
                 }
                 self.button(page, "cancel", "Cancel", "default", true);
                 self.button(page, "accept", &self.accept, "primary", self.is_ready());
@@ -226,14 +226,14 @@ impl Dialog {
                         page.text(&id("ask-text"), &text, class);
                     });
                     self.button(page, "yes", "Replace", "danger", true);
-                    self.button(page, "no", "Keep it", "default", true);
+                    self.button(page, "no", "Cancel", "default", true);
                 }
                 Question::NewFolder => {
                     page.view(&id("ask-box"), "flex-1", |page| {
                         let field = [
                             val("value", &*self.folder_name),
                             val("spelling", "off"),
-                            val("placeholder", "Name of the new folder"),
+                            val("placeholder", "Folder name"),
                             val("events", "input"),
                             flag("autofocus"),
                         ];
@@ -334,7 +334,7 @@ impl Dialog {
             Mode::Save => {
                 let name = self.name.trim().to_owned();
                 if name.contains('/') || matches!(&*name, "." | "..") {
-                    let text = "Names can't have a “/” in them".to_owned();
+                    let text = "Names can’t contain “/”".to_owned();
                     self.ask(Some(Question::Error(text)), page);
                     return None;
                 }
@@ -489,7 +489,7 @@ impl Dialog {
 /// Returns what to tell people if it doesn't work.
 pub fn new_folder(inside: &Path, name: &str) -> Result<PathBuf, String> {
     if name.contains('/') || matches!(name, "" | "." | "..") {
-        return Err("A folder can't have that name".into());
+        return Err("This name can’t be used for a folder".into());
     }
     let path = inside.join(name);
     match std::fs::create_dir(&path) {
@@ -498,8 +498,8 @@ pub fn new_folder(inside: &Path, name: &str) -> Result<PathBuf, String> {
             Err(format!("“{name}” already exists"))
         }
         Err(e) if e.kind() == std::io::ErrorKind::PermissionDenied => {
-            Err("You aren't allowed to make a folder here".into())
+            Err("You don’t have permission to create folders here".into())
         }
-        Err(e) => Err(format!("The folder can't be made: {e}")),
+        Err(e) => Err(format!("Can’t create the folder: {e}")),
     }
 }

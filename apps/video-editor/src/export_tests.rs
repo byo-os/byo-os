@@ -555,7 +555,7 @@ fn stopping_it() {
         .map(std::ffi::OsString::from)
         .collect();
     let result = real_error(&args);
-    assert!(result.contains("ffmpeg says"), "{result}");
+    assert!(result.contains("ffmpeg reported"), "{result}");
     drop(real);
 }
 

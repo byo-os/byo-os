@@ -4,7 +4,7 @@ use byo_kit::settings::{Card, Control, setting};
 
 pub const DOMAIN: &str = "notes";
 
-const SORTS: Control = Control::Select(&[("changed", "Last changed first"), ("title", "By title")]);
+const SORTS: Control = Control::Select(&[("changed", "Date edited"), ("title", "Title")]);
 
 /// The folders are only known later.
 const FOLDERS: Control = Control::Select(&[("", "Notes")]);
@@ -19,7 +19,7 @@ const STYLES: Control = Control::Select(&[
 pub static CARDS: [Card; 2] = [
     Card {
         title: "",
-        settings: &[setting("sort", "changed", "Sort notes", "", SORTS)],
+        settings: &[setting("sort", "changed", "Sort by", "", SORTS)],
     },
     Card {
         title: "New notes",
@@ -27,11 +27,11 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "folder",
                 "",
-                "Put them into",
-                "If no other folder is open",
+                "Default folder",
+                "If no folder is selected",
                 FOLDERS,
             ),
-            setting("begin-with", "plain", "Begin with", "", STYLES),
+            setting("begin-with", "plain", "Start with", "", STYLES),
         ],
     },
 ];

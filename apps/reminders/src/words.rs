@@ -7,9 +7,9 @@ use jiff::civil::{Date, DateTime};
 pub const RULES: [(&str, &str); 7] = [
     ("", "Never"),
     ("FREQ=DAILY", "Every day"),
-    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "On weekdays"),
+    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
     ("FREQ=WEEKLY", "Every week"),
-    ("FREQ=WEEKLY;INTERVAL=2", "Every two weeks"),
+    ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
     ("FREQ=MONTHLY", "Every month"),
     ("FREQ=YEARLY", "Every year"),
 ];
@@ -19,19 +19,19 @@ pub fn alarms(is_all_day: bool) -> &'static [(&'static str, &'static str)] {
     match is_all_day {
         true => &[
             ("", "Never"),
-            ("-540", "At 9 on that day"),
-            ("-1080", "At 18 on that day"),
-            ("900", "At 9 the day before"),
-            ("9540", "At 9 a week before"),
+            ("-540", "On the day at 9:00"),
+            ("-1080", "On the day at 18:00"),
+            ("900", "1 day before at 9:00"),
+            ("9540", "1 week before at 9:00"),
         ],
         false => &[
             ("", "Never"),
-            ("0", "When it is due"),
+            ("0", "When due"),
             ("5", "5 minutes before"),
             ("15", "15 minutes before"),
             ("30", "30 minutes before"),
-            ("60", "An hour before"),
-            ("1440", "A day before"),
+            ("60", "1 hour before"),
+            ("1440", "1 day before"),
         ],
     }
 }
@@ -109,7 +109,7 @@ pub fn rule(rule: &str) -> String {
     };
     let every = match interval {
         0 | 1 => format!("Every {unit}"),
-        2 => format!("Every two {unit}s"),
+        2 => format!("Every 2 {unit}s"),
         n => format!("Every {n} {unit}s"),
     };
     let name = |day: &&str| match *day {
@@ -127,7 +127,7 @@ pub fn rule(rule: &str) -> String {
         (None, _) => "Repeats".to_owned(),
         (Some(names), None) if names.is_empty() => every,
         (Some(names), _) if !names.is_empty() => match (&days[..], interval) {
-            (["MO", "TU", "WE", "TH", "FR"], 1) => "On weekdays".to_owned(),
+            (["MO", "TU", "WE", "TH", "FR"], 1) => "Every weekday".to_owned(),
             (_, 1) if unit == "week" => format!("Every {}", names.join(", ")),
             _ => format!("{every} on {}", names.join(", ")),
         },
@@ -194,9 +194,9 @@ mod tests {
         for (text, expected) in [
             ("FREQ=DAILY", "Every day"),
             ("FREQ=DAILY;COUNT=5", "Every day"),
-            ("FREQ=WEEKLY;INTERVAL=2", "Every two weeks"),
+            ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
             ("FREQ=WEEKLY;BYDAY=MO,TH", "Every Mon, Thu"),
-            ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "On weekdays"),
+            ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
             ("FREQ=WEEKLY;INTERVAL=3;BYDAY=MO", "Every 3 weeks on Mon"),
             ("FREQ=MONTHLY;BYMONTHDAY=-1", "Every month on the last day"),
             ("FREQ=MONTHLY;BYDAY=2TU", "Repeats"),

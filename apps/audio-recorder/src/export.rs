@@ -13,8 +13,7 @@ const FORMATS: [(&str, &[&str]); 4] = [
     ("opus", &["-c:a", "libopus", "-b:a", "128k", "-f", "opus"]),
 ];
 
-pub const FILTERS: &str =
-    "WAV, as it was recorded:*.wav;AAC:*.m4a;MP3:*.mp3;FLAC:*.flac;Opus:*.opus";
+pub const FILTERS: &str = "WAV (original):*.wav;AAC:*.m4a;MP3:*.mp3;FLAC:*.flac;Opus:*.opus";
 
 /// Write a copy, whose name says what kind it is. The error is for people.
 pub fn export(from: &Path, to: &Path) -> Result<(), String> {
@@ -27,7 +26,7 @@ pub fn export(from: &Path, to: &Path) -> Result<(), String> {
         None if kind == "wav" => std::fs::copy(from, &new)
             .map(drop)
             .map_err(|e| e.to_string()),
-        None => Err(format!("“.{kind}” isn't one of the formats here")),
+        None => Err(format!("“.{kind}” isn’t a supported format.")),
     };
     let result = result.and_then(|()| std::fs::rename(&new, to).map_err(|e| e.to_string()));
     result.inspect_err(|_| {
@@ -38,7 +37,7 @@ pub fn export(from: &Path, to: &Path) -> Result<(), String> {
 fn convert(from: &Path, to: &Path, options: &[&str]) -> Result<(), String> {
     let program = program::find("ffmpeg").ok_or_else(|| {
         let hint = program::FFMPEG.hint();
-        format!("{hint} WAV works without it.")
+        format!("{hint} You can export WAV files without it.")
     })?;
     let output = Command::new(program)
         .args(["-hide_banner", "-loglevel", "error", "-y", "-i"])
@@ -47,13 +46,16 @@ fn convert(from: &Path, to: &Path, options: &[&str]) -> Result<(), String> {
         .arg(to)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("ffmpeg doesn't start: {e}"))?;
+        .map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
     if output.status.success() {
         return Ok(());
     }
     let errors = String::from_utf8_lossy(&output.stderr);
     let last = errors.lines().rfind(|l| !l.trim().is_empty());
-    Err(last.unwrap_or("ffmpeg has failed").trim().to_owned())
+    Err(last
+        .unwrap_or("ffmpeg failed without an error message.")
+        .trim()
+        .to_owned())
 }
 
 #[cfg(test)]

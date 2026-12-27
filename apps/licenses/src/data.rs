@@ -96,14 +96,14 @@ impl Shipped {
         let wrong = |text: &str| io::Error::new(io::ErrorKind::InvalidData, text);
         let all: Self = serde_json::from_slice(data)?;
         if all.version != VERSION {
-            return Err(wrong("it is of another version"));
+            return Err(wrong("unsupported version"));
         }
         let mut items = all.programs.iter().flat_map(|p| &p.items);
         let mut texts = all.items.iter().flat_map(|i| &i.texts);
         let is_whole =
             items.all(|i| *i < all.items.len()) && texts.all(|(_, at)| *at < all.texts.len());
         if !is_whole {
-            return Err(wrong("something is missing in it"));
+            return Err(wrong("the file is incomplete"));
         }
         Ok(all)
     }
@@ -112,7 +112,7 @@ impl Shipped {
         if std::fs::metadata(path)?.len() > MOST {
             return Err(io::Error::new(
                 io::ErrorKind::InvalidData,
-                "it is too large",
+                "the file is too large",
             ));
         }
         Self::parse(&std::fs::read(path)?)

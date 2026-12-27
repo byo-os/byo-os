@@ -298,7 +298,7 @@ impl Component {
         let name = self.name;
         match self.way() {
             Way::Brew(_, package) | Way::Install(_, package) | Way::Type(package) => format!(
-                "This needs {name}, which isn’t installed. In a terminal: {}. {}",
+                "This requires {name}, which isn’t installed. To install it, run {} in a terminal. {}",
                 package.command(),
                 more(package)
             )
@@ -306,7 +306,7 @@ impl Component {
             .to_owned(),
             Way::Download(_) | Way::Unknown => {
                 format!(
-                    "This needs {name}, which isn’t installed. It is from {}.",
+                    "This requires {name}, which isn’t installed. You can get it from {}.",
                     self.from
                 )
             }
@@ -318,7 +318,7 @@ impl Component {
 fn more(package: &Package) -> &'static str {
     match package.manager {
         Manager::Brew if program("brew").is_none() => {
-            "This needs Homebrew, which isn’t installed either. It is at brew.sh."
+            "This command requires Homebrew, which isn’t installed. You can get it from brew.sh."
         }
         _ => package.note,
     }
@@ -430,10 +430,10 @@ fn understand(line: &str) -> Option<What> {
 fn why(errors: &str) -> String {
     // What `pkexec` says if nobody has entered the password, or nothing could ask for it
     if errors.contains("Request dismissed") {
-        return "Nobody has allowed it.".to_owned();
+        return "The installation wasn’t authorized.".to_owned();
     }
     if errors.contains("No authentication agent found") {
-        return "Nothing here can ask for the password.".to_owned();
+        return "Your system has no way to ask for a password here.".to_owned();
     }
     let lines = errors.lines().map(str::trim);
     let mut lines = lines.filter(|l| !l.is_empty() && *l != "This incident has been reported.");
@@ -441,7 +441,7 @@ fn why(errors: &str) -> String {
     let error = lines.clone().find_map(|l| l.strip_prefix("Error: "));
     let line = error.or_else(|| lines.next_back());
     let line = line.map(|l| l.strip_prefix("E: ").unwrap_or(l));
-    cut(line.unwrap_or("It didn’t say why."), 300)
+    cut(line.unwrap_or("Unknown error"), 300)
 }
 
 /// Something that was said, and in which run. What comes from one that was stopped doesn't count any more.
@@ -629,7 +629,7 @@ impl Installer {
             if *stop == Stop::Can {
                 let (next, text) = match job.try_stop() {
                     true => (Stop::Stops, "Stopping…"),
-                    false => (Stop::TooLate, "It’s too late to stop this."),
+                    false => (Stop::TooLate, "The installation can’t be stopped anymore."),
                 };
                 (*stop, *step) = (next, text.to_owned());
                 out.batch(|em| em.patch("task", TASK, &self.task()));
@@ -736,9 +736,9 @@ impl Shown {
         let Component { name, from, .. } = self.component;
         match &self.way {
             Way::Download(_) => String::new(),
-            Way::Brew(..) => "Homebrew installs it, with this command:".to_owned(),
+            Way::Brew(..) => "Homebrew will run this command:".to_owned(),
             Way::Install(By::Nix(_), Package { name, .. }) => format!(
-                "This installs the package “{name}” from Nixpkgs, only for you. Or type this in a terminal:"
+                "Installs the package “{name}” from Nixpkgs for your account only. You can also run this command in a terminal:"
             ),
             Way::Install(_, package) => {
                 let note = match package.note {
@@ -746,23 +746,23 @@ impl Shown {
                     note => format!("{note} "),
                 };
                 format!(
-                    "This installs the package “{}”, and what it needs, from the package sources of your system, which \
-                     will ask for a password. {note}Or type this in a terminal:",
+                    "Installs the package “{}” and its dependencies from your system’s package sources. Your system \
+                     will ask for a password. {note}You can also run this command in a terminal:",
                     package.name
                 )
             }
             Way::Type(package) => {
                 let note = format!(
-                    "Type this in a terminal, and then try again. {}",
+                    "Run this command in a terminal, then try again. {}",
                     more(package)
                 );
                 note.trim_end().to_owned()
             }
             Way::Unknown if self.component.packages.is_empty() => {
-                format!("There is no {name} for this computer at {from}.")
+                format!("{from} doesn’t offer {name} for this computer.")
             }
             Way::Unknown => {
-                format!("Install {name} as is usual on this system, and then try again.")
+                format!("Install {name} with your system’s package manager, then try again.")
             }
         }
     }
@@ -780,7 +780,10 @@ impl Shown {
             stop,
         } = &self.state
         {
-            let title = format!("Getting {name}…");
+            let title = match self.way {
+                Way::Download(_) => format!("Downloading {name}…"),
+                _ => format!("Installing {name}…"),
+            };
             let class = "text-lg font-semibold text-fg text-center";
             page.text(&id("component-title"), &title, class);
             let mut bar = vec![val("class", "w-full max-w-xs")];
@@ -827,7 +830,7 @@ impl Shown {
         }
         if let State::Failed(why) = &self.state {
             let class = "text-sm text-danger text-center max-w-md break-words";
-            let why = format!("It didn’t work: {why}");
+            let why = self.failure(why);
             page.text(&id("component-error"), &why, class);
         }
         page.view(&id("component-buttons"), "flex-row gap-2", |page| {
@@ -836,8 +839,8 @@ impl Shown {
                 page.put("button", &id(name), &props);
             };
             let is_ours = match &self.way {
-                Way::Download(_) => Some("Download it"),
-                Way::Brew(..) | Way::Install(..) => Some("Install it"),
+                Way::Download(_) => Some("Download"),
+                Way::Brew(..) | Way::Install(..) => Some("Install"),
                 Way::Type(_) | Way::Unknown => None,
             };
             if self.can_copy && self.command().is_some() {
@@ -845,11 +848,11 @@ impl Shown {
             }
             if matches!(self.way, Way::Install(..)) {
                 // For those who have typed the command
-                button("do-again", "Try again", "default");
+                button("do-again", "Try Again", "default");
             }
             match is_ours {
                 Some(label) => button("do-get-component", label, "primary"),
-                None => button("do-again", "Try again", "primary"),
+                None => button("do-again", "Try Again", "primary"),
             }
         });
     }
@@ -864,12 +867,15 @@ impl Shown {
                 all: 0,
                 ..
             } => format!("{percent}%"),
-            State::Runs { all: 0, .. } => "Getting it…".to_owned(),
+            State::Runs { all: 0, .. } => match self.way {
+                Way::Download(_) => "Downloading…".to_owned(),
+                _ => "Installing…".to_owned(),
+            },
             State::Runs { done, all, .. } => {
                 let mega = |bytes: u64| bytes as f64 / 1e6;
                 format!("{:.1} of {:.1} MB", mega(*done), mega(*all))
             }
-            State::Failed(why) => format!("It didn’t work: {why}"),
+            State::Failed(why) => self.failure(why),
         }
     }
 
@@ -878,12 +884,20 @@ impl Shown {
         let (name, label) = match (&self.state, &self.way) {
             (State::Runs { .. }, _) => ("do-stop-component", "Stop"),
             (_, Way::Type(_) | Way::Unknown) => return,
-            (State::Failed(_), _) => ("do-get-component", "Try again"),
+            (State::Failed(_), _) => ("do-get-component", "Try Again"),
             (State::Rests, Way::Install(..)) => ("do-get-component", "Install"),
             (State::Rests, _) => ("do-get-component", "Download"),
         };
         let props = [val("label", label), val("size", "sm")];
         page.put("button", &format!("{name}{end}"), &props);
+    }
+
+    fn failure(&self, why: &str) -> String {
+        let name = self.component.name;
+        match self.way {
+            Way::Download(_) => format!("Couldn’t download {name}: {why}"),
+            _ => format!("Couldn’t install {name}: {why}"),
+        }
     }
 
     fn facts(&self) -> String {
@@ -1045,7 +1059,7 @@ mod tests {
         let end = "\n\nThis incident has been reported.\n";
         assert_eq!(
             why(&format!("{pkexec}Request dismissed{end}")),
-            "Nobody has allowed it."
+            "The installation wasn’t authorized."
         );
         assert!(why(&format!("{pkexec}Not authorized{end}")).ends_with("Not authorized"));
     }
@@ -1085,12 +1099,12 @@ mod tests {
         assert_eq!(it.hear(news(1, failed), &out), Heard::Changed);
         assert!(take().contains("-task component-task"));
         assert!(drawn(&it).contains("No network"));
-        assert_eq!(it.shown().status(), "It didn’t work: No network");
+        assert_eq!(it.shown().status(), "Couldn’t download Thing: No network");
         let mut page = Page::new(());
         it.shown().draw_button("-1", &mut page);
         let row = String::from_utf8(page.commands).unwrap();
         assert!(
-            row.contains("+button do-get-component-1 label=\"Try again\""),
+            row.contains("+button do-get-component-1 label=\"Try Again\""),
             "{row}"
         );
 
@@ -1150,6 +1164,6 @@ mod tests {
         assert!(drawn(&it).contains("Stopping…"));
         let ended = What::Ended(Err("Stopped".into()));
         assert_eq!(it.hear(news(ended), &out), Heard::Changed);
-        assert!(!it.is_running() && !drawn(&it).contains("It didn’t work"));
+        assert!(!it.is_running() && !drawn(&it).contains("Couldn’t"));
     }
 }

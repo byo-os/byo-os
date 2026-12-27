@@ -17,26 +17,26 @@ const EDIT: [(&str, &str, &str); 9] = [
     ("cut", "Cut", "Ctrl+X"),
     ("copy", "Copy", "Ctrl+C"),
     ("paste", "Paste", "Ctrl+V"),
-    ("paste-plain", "Paste and match style", "Ctrl+Shift+V"),
+    ("paste-plain", "Paste and Match Style", "Ctrl+Shift+V"),
     ("delete", "Delete", ""),
-    ("select-all", "Select all", "Ctrl+A"),
+    ("select-all", "Select All", "Ctrl+A"),
 ];
 
 /// Those that are only there if the app or the focus knows them
 const FIND: [(&str, &str, &str); 4] = [
     ("find", "Find…", "Ctrl+F"),
-    ("find-next", "Find next", "Ctrl+G"),
-    ("find-previous", "Find previous", "Ctrl+Shift+G"),
-    ("replace", "Find and replace…", "Ctrl+Alt+F"),
+    ("find-next", "Find Next", "Ctrl+G"),
+    ("find-previous", "Find Previous", "Ctrl+Shift+G"),
+    ("replace", "Find and Replace…", "Ctrl+Alt+F"),
 ];
 
 /// The same in Window, for apps with tabs
 const TABS: [(&str, &str, &str); 5] = [
-    ("previous-tab", "Previous tab", "Control+Shift+Tab"),
-    ("next-tab", "Next tab", "Control+Tab"),
-    ("all-tabs", "Show all tabs", "Ctrl+Shift+\\"),
-    ("detach-tab", "Move tab to new window", ""),
-    ("merge-windows", "Merge all windows", ""),
+    ("previous-tab", "Show Previous Tab", "Control+Shift+Tab"),
+    ("next-tab", "Show Next Tab", "Control+Tab"),
+    ("all-tabs", "Show All Tabs", "Ctrl+Shift+\\"),
+    ("detach-tab", "Move Tab to New Window", ""),
+    ("merge-windows", "Merge All Windows", ""),
 ];
 
 /// How long the title of a window can be in the menu
@@ -216,7 +216,7 @@ impl Making<'_> {
             Self::line(page, "edit-line-characters");
             let keys = [val("shortcut", "Control+Meta+Space")];
             let does = Does::Characters(characters.id.clone());
-            let label = "Emoji and symbols";
+            let label = "Emoji & Symbols";
             self.item(page, "edit-characters", label, &keys, Some(does));
         }
     }
@@ -251,7 +251,7 @@ impl Making<'_> {
         page.put_with(
             "menu-item",
             "window-space",
-            &[val("label", "Move to space")],
+            &[val("label", "Move to Space")],
             |page| {
                 for space in desktops {
                     let number = text(space, "number");
@@ -261,7 +261,7 @@ impl Making<'_> {
                     self.item(page, &id, text(space, "name"), &props, to(number));
                 }
                 Self::line(page, "window-space-line");
-                self.item(page, "window-space-new", "New space", &[], to("new"));
+                self.item(page, "window-space-new", "New Space", &[], to("new"));
             },
         );
     }
@@ -276,7 +276,7 @@ impl Making<'_> {
         let near: Vec<_> = near.iter().map(|w| text(w, "window").to_owned()).collect();
         let does = (!near.is_empty()).then(|| Does::Window(near, "activate".into()));
         Self::line(page, "window-line-front");
-        self.item(page, "window-front", "Bring all to front", &[], does);
+        self.item(page, "window-front", "Bring All to Front", &[], does);
         Self::line(page, "window-line");
         for (i, other) in all.iter().enumerate() {
             let mut props: Vec<Prop> = vec![val("type", "radio")];

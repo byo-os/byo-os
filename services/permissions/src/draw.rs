@@ -82,15 +82,15 @@ pub fn question(of: &Question, page: &mut Page) {
     let number = of.number;
     overlay(&root(number), &format!("card-{number}"), page, |page| {
         picture(of, page);
-        let title = format!("“{}” would like to {}.", cut(&of.name, 60), of.question);
+        let title = format!("Allow “{}” to {}?", cut(&of.name, 60), of.question);
         page.text(&format!("title-{number}"), &title, TITLE);
         page.text(&format!("note-{number}"), of.note, NOTE);
         page.text(&format!("program-{number}"), &cut(of.program, 200), PROGRAM);
         buttons(of, page);
         let more = match of.more {
             0 => String::new(),
-            1 => "There is one more question.".to_owned(),
-            n => format!("There are {n} more questions."),
+            1 => "1 more request".to_owned(),
+            n => format!("{n} more requests"),
         };
         // An empty text would still be as high as a line.
         let class = if of.more == 0 { "hidden" } else { "" };
@@ -131,8 +131,8 @@ pub fn row(labels: &[&str], text_scale: f32) -> Option<(&'static str, &'static s
 fn buttons(of: &Question, page: &mut Page) {
     // None of them is the one that Enter means, as someone may be writing just now.
     let answers = [
-        ("deny", "Don't allow", true),
-        ("once", "Only once", true),
+        ("deny", "Don’t Allow", true),
+        ("once", "Allow Once", true),
         ("allow", "Allow", !of.is_once),
     ];
     let answers: Vec<_> = answers.into_iter().filter(|a| a.2).collect();
@@ -160,14 +160,14 @@ mod tests {
 
     #[test]
     fn buttons_are_in_a_row_if_they_fit() {
-        let all = ["Don't allow", "Only once", "Allow"];
+        let all = ["Don’t Allow", "Allow Once", "Allow"];
         assert_eq!(row(&all, 1.0), Some(("@md:flex-row", "@md:flex-1")));
         // Fewer fit on narrower screens, and with larger text.
         assert_eq!(row(&all[..2], 1.0), Some(("@xs:flex-row", "@xs:flex-1")));
         assert!(row(&all[..2], 1.5).is_some());
         assert_eq!(row(&all, 1.5), None);
         assert_eq!(
-            row(&["Don't allow", "Allow for this folder only"], 1.0),
+            row(&["Don’t Allow", "Allow for this folder only"], 1.0),
             None
         );
     }

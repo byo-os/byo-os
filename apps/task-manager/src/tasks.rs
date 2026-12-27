@@ -133,10 +133,10 @@ fn describe(task: &Object, pace: &Pace) -> String {
         (Some(done), None) => parts.push(show(done)),
         _ => {}
     }
-    parts.extend(known.map(|s| format!("{:.0} %", (s * 100.0).floor())));
+    parts.extend(known.map(|s| format!("{:.0}%", (s * 100.0).floor())));
     match text(task, "state") {
-        "paused" => parts.push("paused".to_owned()),
-        "waiting" => parts.push("waiting".to_owned()),
+        "paused" => parts.push("Paused".to_owned()),
+        "waiting" => parts.push("Waiting".to_owned()),
         "done" | "failed" => {}
         _ => {
             let rate = pace
@@ -353,8 +353,9 @@ impl Tasks {
                 let class = "w-full flex-col items-center gap-1 py-10 shrink-0";
                 page.view(id, class, |page| {
                     let class = "text-sm font-medium text-fg";
-                    page.text("tasks-empty-title", "Nothing takes long right now", class);
-                    let note = "Copying, downloads, builds and so on are here while they go on.";
+                    page.text("tasks-empty-title", "No Tasks", class);
+                    let note =
+                        "Downloads, copies and other long tasks appear here while they’re running.";
                     page.text(
                         "tasks-empty-note",
                         note,
@@ -367,7 +368,7 @@ impl Tasks {
             parts.push(Part::new("view", "past-head", |id, page| {
                 let class = "w-full flex-row items-center justify-between pt-3 shrink-0";
                 page.view(id, class, |page| {
-                    page.text("past-title", "Earlier", "text-sm font-semibold text-fg");
+                    page.text("past-title", "Recent", "text-sm font-semibold text-fg");
                     let props = [
                         val("label", "Clear"),
                         val("size", "sm"),
@@ -584,13 +585,13 @@ mod tests {
         pace.learn(&now, at(4));
         assert_eq!(
             describe(&now, &pace),
-            "40.0 of 100 MB · 40 % · 10.0 MB/s · 10 seconds left"
+            "40.0 of 100 MB · 40% · 10.0 MB/s · 10 seconds remaining"
         );
         let paused = task("done=40000000 total=100000000 unit=bytes state=paused");
-        assert_eq!(describe(&paused, &pace), "40.0 of 100 MB · 40 % · paused");
+        assert_eq!(describe(&paused, &pace), "40.0 of 100 MB · 40% · Paused");
         let files = task("done=3 total=8 unit=files eta=90");
-        assert!(describe(&files, &Pace::default()).starts_with("3 of 8 files · 37 % · 2 minutes"));
-        assert_eq!(describe(&task("progress=12.5"), &Pace::default()), "12 %");
+        assert!(describe(&files, &Pace::default()).starts_with("3 of 8 files · 37% · 2 minutes"));
+        assert_eq!(describe(&task("progress=12.5"), &Pace::default()), "12%");
         assert_eq!(describe(&task(""), &Pace::default()), "");
         // It starts again.
         pace.learn(&task("done=5 total=100000000 unit=bytes"), at(5));

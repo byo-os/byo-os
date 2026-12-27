@@ -38,7 +38,7 @@ const COUNT: usize = 10;
 static KINDS: [Kind; COUNT] = [
     kind(
         "web",
-        "Websites",
+        "Web browser",
         "x-scheme-handler/https",
         &[
             "x-scheme-handler/http",
@@ -46,20 +46,20 @@ static KINDS: [Kind; COUNT] = [
             "application/xhtml+xml",
         ],
     ),
-    kind("mail", "Mail", "x-scheme-handler/mailto", &[]),
+    kind("mail", "Email", "x-scheme-handler/mailto", &[]),
     kind(
         "calendar",
-        "Calendars",
+        "Calendar",
         "text/calendar",
         &["x-scheme-handler/webcal"],
     ),
-    kind("pictures", "Pictures", "image/png", &["image/"]),
+    kind("pictures", "Images", "image/png", &["image/"]),
     kind("music", "Music", "audio/mpeg", &["audio/"]),
     kind("videos", "Videos", "video/mp4", &["video/"]),
     kind("documents", "PDF documents", "application/pdf", &[]),
     kind(
         "text",
-        "Text",
+        "Text files",
         "text/plain",
         &[
             "text/markdown",
@@ -236,7 +236,7 @@ impl Defaults {
 
     pub fn draw(&self, page: &mut Page) {
         if self.opener.is_none() {
-            let text = "Nothing here knows which apps there are. Is byo-apps running?";
+            let text = "Apps can’t be listed because byo-apps isn’t running";
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         let known = KINDS.iter().enumerate().filter_map(|(i, kind)| {
@@ -249,12 +249,12 @@ impl Defaults {
         if known.is_empty() {
             return;
         }
-        card("defaults", "Open with", page, |page| {
+        card("defaults", "Default apps", page, |page| {
             for (i, kind, apps) in known {
                 let first = apps[0].0;
                 let id = format!("default-{}", kind.name);
                 let note = if self.failed[i] {
-                    "That didn't work"
+                    "The default app couldn’t be changed"
                 } else {
                     ""
                 };

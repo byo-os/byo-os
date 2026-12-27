@@ -7,7 +7,7 @@ use byo_kit::component::{Component, Manager, Package};
 /// What makes and reads videos and most kinds of sound. The project itself only has its source code.
 pub static FFMPEG: Component = Component {
     name: "ffmpeg",
-    why: "This free program reads and makes videos and sound. It only runs while there is something for it to do.",
+    why: "This free program reads and creates video and audio files. It only runs when needed.",
     from: "ffmpeg.org",
     license: "LGPL or GPL, depending on how it was built",
     size: "",
@@ -17,7 +17,7 @@ pub static FFMPEG: Component = Component {
         Package {
             manager: Manager::Dnf,
             name: "ffmpeg-free",
-            note: "The one of RPM Fusion is called “ffmpeg”, and knows more formats.",
+            note: "The version from RPM Fusion is called “ffmpeg” and supports more formats.",
         },
         Package::new(Manager::Pacman, "ffmpeg"),
         Package::new(Manager::Zypper, "ffmpeg"),

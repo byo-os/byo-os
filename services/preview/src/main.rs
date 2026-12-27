@@ -201,9 +201,9 @@ fn make(job: &Job) -> Option<Made> {
         Ok(info) => info,
         Err(e) => {
             let why = match e.kind() {
-                io::ErrorKind::NotFound => "This file isn’t there anymore.",
-                io::ErrorKind::PermissionDenied => "You may not see this file.",
-                _ => "This file can’t be read.",
+                io::ErrorKind::NotFound => "This file no longer exists",
+                io::ErrorKind::PermissionDenied => "You don’t have permission to open this file",
+                _ => "This file can’t be opened",
             };
             return Some(Made::Facts(why.to_owned()));
         }
@@ -211,10 +211,13 @@ fn make(job: &Job) -> Option<Made> {
     let facts = match info.is_dir() {
         true => {
             let count = std::fs::read_dir(&job.path).map_or(0, Iterator::count);
-            format!("{count} items")
+            match count {
+                1 => "1 item".to_owned(),
+                _ => format!("{count} items"),
+            }
         }
         false if make::is_in_cloud(&job.path) => {
-            format!("{kind}\nOnly in the cloud. Open it to have it here.")
+            format!("{kind}\nStored in the cloud. Open to download.")
         }
         false => format!("{kind}\n{} bytes", info.len()),
     };

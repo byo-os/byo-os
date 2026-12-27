@@ -43,62 +43,62 @@ const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("folder", "New folder", "Ctrl+Shift+N"),
-            ("window", "New window of Files", ""),
+            ("folder", "New Folder", "Ctrl+Shift+N"),
+            ("window", "New Files Window", ""),
             ("", "", ""),
             ("open", "Open", "Enter"),
-            ("peek", "Look inside", "Space"),
+            ("peek", "Quick Look", "Space"),
             ("", "", ""),
-            ("rename", "Rename…", "F2"),
+            ("rename", "Rename", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("compress", "Compress", ""),
             ("share", byo_kit::share::LABEL, ""),
-            ("trash", "Move to trash", "Delete"),
+            ("trash", "Move to Trash", "Delete"),
         ],
     ),
     (
         "Edit",
         &[
             // All others are what the files say, see `DESKTOP.md`.
-            ("copy-path", "Copy as path", "Ctrl+Alt+C"),
-            ("move-here", "Move here", "Ctrl+Alt+V"),
+            ("copy-path", "Copy as Path", "Ctrl+Alt+C"),
+            ("move-here", "Move Item Here", "Ctrl+Alt+V"),
         ],
     ),
     (
         "View",
         &[
-            ("sort", "Sort by", ""),
+            ("sort", "Sort By", ""),
             ("stacks", "Stacks", ""),
             ("", "", ""),
-            ("larger", "Larger icons", "Ctrl++"),
-            ("smaller", "Smaller icons", "Ctrl+-"),
-            ("usual-size", "Usual size", "Ctrl+0"),
+            ("larger", "Increase Icon Size", "Ctrl++"),
+            ("smaller", "Decrease Icon Size", "Ctrl+-"),
+            ("usual-size", "Default Icon Size", "Ctrl+0"),
             ("", "", ""),
-            ("hidden", "Hidden files", "Ctrl+H"),
+            ("hidden", "Show Hidden Files", "Ctrl+H"),
         ],
     ),
 ];
 
 const SORTS: [(&str, &str); 5] = [
-    ("by-hand", "By hand"),
+    ("by-hand", "Manual"),
     ("by-name", "Name"),
     ("by-size", "Size"),
-    ("by-modified", "Modified"),
+    ("by-modified", "Date Modified"),
     ("by-kind", "Kind"),
 ];
 
 /// As `byo-files` calls them
 const STACKS: [(&str, &str); 10] = [
-    ("none", "No stacks"),
+    ("none", "None"),
     ("kind", "Kind"),
-    ("opened", "Date last opened"),
-    ("added", "Date added"),
-    ("modified", "Date modified"),
-    ("created", "Date created"),
+    ("opened", "Date Last Opened"),
+    ("added", "Date Added"),
+    ("modified", "Date Modified"),
+    ("created", "Date Created"),
     ("size", "Size"),
     ("name", "Name"),
     ("tags", "Tags"),
-    ("app", "App that it is from"),
+    ("app", "Application"),
 ];
 
 /// All that a picture depends on
@@ -287,7 +287,7 @@ impl Desktop {
             val("label", "Desktop"),
         ];
         page.put_with("menu", "app", &app, |page| {
-            let label = [val("label", "Change wallpaper…")];
+            let label = [val("label", "Change Wallpaper…")];
             page.put("menu-item", "do-wallpaper", &label);
         });
         let bar = [val("window", "all"), flag("desktop")];
@@ -371,7 +371,7 @@ impl Desktop {
     /// Have an app open something.
     fn open(&mut self, what: Vec<Prop>) {
         let Some(opener) = self.opener.clone() else {
-            return self.notify("Nothing here opens files. Is byo-apps running?");
+            return self.notify("Files can’t be opened because byo-apps isn’t running");
         };
         let seq = self.requests;
         self.requests += 1;
@@ -511,7 +511,7 @@ impl Desktop {
             Command::Destroy { kind, .. } if kind == "window-manager" => self.manager = None,
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if has(&props, "error") {
-                    self.notify("There is no app that can open this file");
+                    self.notify("No app is installed that can open this file");
                 }
             }
             Command::Event {

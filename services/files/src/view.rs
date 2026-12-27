@@ -549,10 +549,10 @@ impl View {
         } else if pane.note.is_none() && pane.rows.is_empty() {
             let is_filtered = !self.settings.filter.is_empty() || self.settings.only_folders;
             let note = match (search_of(&pane.folder), is_filtered) {
-                (Some((text, _)), _) if text.trim().is_empty() => "Type what you are looking for",
-                (Some(_), _) => "Nothing was found",
-                (_, true) => "Nothing here that fits",
-                (_, false) => "Nothing here",
+                (Some((text, _)), _) if text.trim().is_empty() => "Type to search",
+                (Some(_), _) => "No results",
+                (_, true) => "No matching items",
+                (_, false) => "This folder is empty",
             };
             pane.note = Some(note.into());
         }
@@ -950,7 +950,7 @@ impl View {
             let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
             let mut props = vec![
                 val("name", "past"),
-                val("label", "Back and forward"),
+                val("label", "Back and Forward"),
                 flag("separators"),
             ];
             props.extend(unless(back || forward));
@@ -967,7 +967,7 @@ impl View {
             button(page, "up", look, props);
             let props = [
                 val("name", "place"),
-                val("label", "Place"),
+                val("label", "Path"),
                 val("min-width", "140"),
                 flag("flexible"),
                 flag("always"),
@@ -981,7 +981,7 @@ impl View {
                 page.put_with("view", &id("find"), &props, |page| {
                     let props = [
                         val("value", text),
-                        val("placeholder", format!("Search in {}", name_of(folder))),
+                        val("placeholder", format!("Search “{}”", name_of(folder))),
                         val("spelling", "off"),
                         val("events", "input,change"),
                         val("variant", "bubble"),
@@ -1063,9 +1063,15 @@ impl View {
             ];
             page.put_with("button-group", &id("modes"), &props, |page| {
                 for (mode, name, icon) in MODES {
+                    let label = match mode {
+                        Mode::Grid => "Icons",
+                        Mode::List => "List",
+                        Mode::Tree => "Tree",
+                        Mode::Columns => "Columns",
+                    };
                     let selected = (mode == self.mode).then(|| flag("selected"));
                     let rest = selected.into_iter().collect();
-                    button(page, &format!("mode-{name}"), [icon, name], rest);
+                    button(page, &format!("mode-{name}"), [icon, label], rest);
                 }
             });
             if self.settings.toolbar.is_some() {
@@ -1074,15 +1080,11 @@ impl View {
             }
             // For those who want them. They do the same as those in the menu.
             let more = [
-                ("folder", "sf:folder.badge.plus fd:folder-new", "New folder"),
-                ("trash", "sf:trash fd:user-trash", "Move to trash"),
-                (
-                    "info",
-                    "sf:info.circle fd:dialog-information",
-                    "Information",
-                ),
-                ("peek", "sf:eye fd:view-reveal", "Look inside"),
-                ("hidden", "sf:eye.slash fd:view-hidden", "Hidden files"),
+                ("folder", "sf:folder.badge.plus fd:folder-new", "New Folder"),
+                ("trash", "sf:trash fd:user-trash", "Move to Trash"),
+                ("info", "sf:info.circle fd:dialog-information", "Show Info"),
+                ("peek", "sf:eye fd:view-reveal", "Quick Look"),
+                ("hidden", "sf:eye.slash fd:view-hidden", "Show Hidden Files"),
             ];
             for (name, icon, label) in more {
                 let changes = matches!(name, "folder" | "trash");

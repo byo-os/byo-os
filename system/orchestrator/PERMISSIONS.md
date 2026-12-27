@@ -2,7 +2,7 @@
 
 The rules in [`FIREWALL.md`](FIREWALL.md) are for whoever sets up a computer. Permissions are for those who
 use it: an app that wants to read their calendars has to ask them, and they can change their mind in
-Settings, on the page “Privacy and security”.
+Settings, on the page “Privacy and Security”.
 
 An app is what someone has started with [`?start`](SESSION.md), which `byo-apps` does for all that is
 installed. For daemons, programs from a terminal and those that attach themselves, only the rules count.

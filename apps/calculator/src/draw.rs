@@ -31,12 +31,12 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         "Edit",
         &[
             ("copy", "Copy", "Ctrl+C"),
-            ("copy-all", "Copy with the calculation", "Ctrl+Shift+C"),
+            ("copy-all", "Copy Calculation", "Ctrl+Shift+C"),
             ("paste", "Paste", "Ctrl+V"),
             LINE,
-            ("use-result", "Use the chosen result", "Ctrl+Alt+V"),
-            ("copy-result", "Copy the chosen result", ""),
-            ("clear-tape", "Clear history", ""),
+            ("use-result", "Use Selected Result", "Ctrl+Alt+V"),
+            ("copy-result", "Copy Selected Result", ""),
+            ("clear-tape", "Clear History", ""),
         ],
     ),
     (
@@ -45,7 +45,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("memory-recall", "Recall", "Ctrl+R"),
             ("memory-add", "Add", "Ctrl+P"),
             ("memory-subtract", "Subtract", "Ctrl+Shift+P"),
-            ("memory-clear", "Clear memory", "Ctrl+L"),
+            ("memory-clear", "Clear", "Ctrl+L"),
         ],
     ),
     (
@@ -56,7 +56,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("programmer", "Programmer", "Ctrl+3"),
             LINE,
             ("tape", "History", "Ctrl+B"),
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
     (
@@ -70,7 +70,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("oct", "Octal", "Ctrl+Shift+O"),
             ("bin", "Binary", "Ctrl+Shift+B"),
             LINE,
-            ("signed", "With a sign", "Ctrl+Shift+S"),
+            ("signed", "Signed", "Ctrl+Shift+S"),
         ],
     ),
 ];

@@ -31,7 +31,7 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("website", "Open website", "Ctrl+O"),
+            ("website", "Open Website", "Ctrl+O"),
             ("file", "Show in Files", "Ctrl+R"),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -41,19 +41,19 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         "Edit",
         &[
             ("copy", "Copy", "Ctrl+C"),
-            ("copy-text", "Copy license text", "Ctrl+Shift+C"),
-            ("select-all", "Select all", "Ctrl+A"),
+            ("copy-text", "Copy License Text", "Ctrl+Shift+C"),
+            ("select-all", "Select All", "Ctrl+A"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
         "View",
         &[
             ("overview", "Overview", "Ctrl+I"),
-            ("clear", "Remove all filters", "Ctrl+Shift+F"),
+            ("clear", "Clear All Filters", "Ctrl+Shift+F"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
@@ -61,8 +61,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
 /// Those for the right button, on the text
 const POPUP: [Item; 5] = [
     ("copy", "Copy", "Ctrl+C"),
-    ("copy-text", "Copy license text", "Ctrl+Shift+C"),
-    ("select-all", "Select all", "Ctrl+A"),
+    ("copy-text", "Copy License Text", "Ctrl+Shift+C"),
+    ("select-all", "Select All", "Ctrl+A"),
     LINE,
     ("file", "Show in Files", "Ctrl+R"),
 ];
@@ -216,7 +216,7 @@ fn place_label(app: &App, place: Place) -> &str {
     match place {
         Place::Everything => "Everything",
         Place::Shipped => "BYO/OS",
-        Place::Computer => "This computer",
+        Place::Computer => "This Computer",
         Place::Source(source) => source.label(),
         Place::Program(at) => app.catalog.programs.get(at).map_or("", |p| &p.label),
     }
@@ -243,7 +243,7 @@ fn bar(app: &App) -> Vec<Part> {
     let title = place_label(app, app.filter.place);
     let mut note = number_of(app.shown.len(), "package");
     if is_loading(app) {
-        note += ", still looking…";
+        note += ", loading…";
     }
     all.push(Part::new("toolbar-item", "title", |id, page| {
         let props = [
@@ -268,7 +268,7 @@ fn bar(app: &App) -> Vec<Part> {
         false,
     ));
     let icon = "sf:doc.on.doc fd:edit-copy";
-    all.push(button("copy-text", icon, "Copy license text", false));
+    all.push(button("copy-text", icon, "Copy License Text", false));
     all.push(button("file", "sf:folder fd:folder", "Show in Files", true));
     all
 }
@@ -527,7 +527,7 @@ fn chips(app: &App) -> Vec<Part> {
                 }
                 if chips.len() > 1 {
                     let props = [
-                        val("label", "Remove all"),
+                        val("label", "Clear All"),
                         val("size", "sm"),
                         val("variant", "ghost"),
                     ];
@@ -537,9 +537,9 @@ fn chips(app: &App) -> Vec<Part> {
         }));
     }
     let missing = match &app.own {
-        Own::Missing => Some("The list of what BYO/OS is made of isn’t there.".to_owned()),
-        Own::Making => Some("Making the list of what BYO/OS is made of…".to_owned()),
-        Own::Failed(error) => Some(format!("The list wasn’t made: {error}")),
+        Own::Missing => Some("The list of BYO/OS components is missing.".to_owned()),
+        Own::Making => Some("Creating the list of BYO/OS components…".to_owned()),
+        Own::Failed(error) => Some(format!("Couldn’t create the list: {error}")),
         _ => None,
     };
     if let Some(text) = missing {
@@ -550,11 +550,11 @@ fn chips(app: &App) -> Vec<Part> {
             page.view(id, class, |page| {
                 page.text("missing-text", &text, "text-sm text-fg w-full break-words");
                 if can_make {
-                    let mut props = vec![val("label", "Make it"), val("size", "sm")];
+                    let mut props = vec![val("label", "Create List"), val("size", "sm")];
                     flag_if(&mut props, "disabled", app.own == Own::Making);
                     page.put("button", "do-make", &props);
                 } else {
-                    let text = "Run byo-licenses-collect in the folder with its code to make it.";
+                    let text = "To create it, run byo-licenses-collect in the source folder.";
                     page.text("missing-how", text, &format!("{SMALL} w-full"));
                 }
             });
@@ -584,9 +584,9 @@ fn license_label(package: &Package) -> String {
 fn middle(app: &mut App, page: &mut Page) {
     if app.shown.is_empty() {
         let text = match (is_loading(app), app.catalog.is_empty()) {
-            (true, _) => "Looking…",
-            (_, true) => "Nothing on this computer says which licenses it has.",
-            _ => "There is nothing like this.",
+            (true, _) => "Loading…",
+            (_, true) => "No license information was found on this computer.",
+            _ => "No packages match the filters.",
         };
         app.parts.items.clear();
         app.range = (0, 0);
@@ -664,8 +664,8 @@ fn details(app: &App, package: &Package) -> Vec<Part> {
     }
     let Some(body) = &app.body else {
         let text = match package.texts.is_empty() {
-            true => "No text of a license came with this.",
-            false => "The file with the license can’t be read.",
+            true => "This package doesn’t include a license text.",
+            false => "The license file can’t be read.",
         };
         all.push(message("no-text", text));
         return all;
@@ -676,10 +676,10 @@ fn details(app: &App, package: &Package) -> Vec<Part> {
         .map_or(0, |t| app.catalog.users(t));
     let mut notes = Vec::new();
     if users > 1 {
-        notes.push(format!("{} have this text.", number_of(users, "package")));
+        notes.push(format!("{} use this text.", number_of(users, "package")));
     }
     if body.is_cut {
-        notes.push("It is very long, so only the start is shown.".to_owned());
+        notes.push("Only the beginning is shown because the text is very long.".to_owned());
     }
     if !notes.is_empty() {
         all.push(Part::new("text", "users", |id, page| {
@@ -747,9 +747,13 @@ fn users(app: &App, package: &Package) -> Option<String> {
     names.sort_unstable();
     match names.len() {
         0 => None,
-        n if n == app.catalog.programs.len() => Some("In all of our programs".to_owned()),
-        1..=4 => Some(format!("In {}", names.join(", "))),
-        n => Some(format!("In {} and {} others", names[..3].join(", "), n - 3)),
+        n if n == app.catalog.programs.len() => Some("Used in all BYO/OS programs".to_owned()),
+        1..=4 => Some(format!("Used in {}", names.join(", "))),
+        n => Some(format!(
+            "Used in {} and {} others",
+            names[..3].join(", "),
+            n - 3
+        )),
     }
 }
 
@@ -858,7 +862,7 @@ fn overview(app: &App) -> Part {
                 return;
             };
             let class = "text-sm font-semibold text-fg pt-2 shrink-0";
-            page.text("over-title", "Who made the most of it", class);
+            page.text("over-title", "Top copyright holders", class);
             page.view("over-holders", "w-full flex-col shrink-0", |page| {
                 for (i, (key, n)) in counts.holders.iter().take(TOP).enumerate() {
                     let is_chosen = app.filter.holder.as_ref() == Some(key);
@@ -899,8 +903,8 @@ fn legend(kind: Kind, n: usize, percent: f64, is_chosen: bool, page: &mut Page) 
         let class = "text-sm text-fg shrink-0";
         page.text(&format!("{id}-count"), &thousands(n), class);
         let percent = match percent {
-            p if p < 1.0 => "< 1 %".to_owned(),
-            p => format!("{p:.0} %"),
+            p if p < 1.0 => "< 1%".to_owned(),
+            p => format!("{p:.0}%"),
         };
         page.view(
             &format!("{id}-share"),
@@ -1058,7 +1062,7 @@ pub fn about(app: &mut App, page: &mut Page) {
             let class = "w-full shrink-0 flex-row items-center justify-center gap-2 pt-3";
             page.view(id, class, |page| {
                 if is_ours {
-                    let props = [val("label", "Open source credits")];
+                    let props = [val("label", "Open Source Credits")];
                     page.put("button", "about-credits", &props);
                 }
                 let props = [val("label", "OK"), val("variant", "primary")];

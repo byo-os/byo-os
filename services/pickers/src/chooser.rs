@@ -392,7 +392,7 @@ impl Chooser {
         let (open, back) = (self.id("open"), self.id("spectrum-again"));
         let buttons = Part::new("view", self.id("image-row"), |id, page| {
             page.view(id, "w-full flex-row items-center gap-2", |page| {
-                let mut props = vec![val("label", "Open picture…")];
+                let mut props = vec![val("label", "Open Image…")];
                 flag_if(&mut props, "disabled", self.is_disabled);
                 page.put("button", &open, &props);
                 if is_own {
@@ -401,7 +401,7 @@ impl Chooser {
                 }
                 if cannot {
                     let class = "text-xs text-fg-muted flex-1 min-w-0 truncate";
-                    page.text(&format!("{id}-note"), "Can’t be read", class);
+                    page.text(&format!("{id}-note"), "Can’t open", class);
                 }
             });
         });
@@ -430,10 +430,10 @@ impl Chooser {
             let class = "w-full flex-1 flex-col items-center justify-center gap-2 px-3";
             page.view(id, class, |page| {
                 let class = "text-sm font-semibold text-fg text-center w-full";
-                let title = "Replace all crayons with new ones?";
+                let title = "Start a new box of crayons?";
                 page.text(&format!("{id}-title"), title, class);
                 let class = "text-xs text-fg-muted text-center w-full";
-                let text = "They will be long again in all apps.";
+                let text = "All crayons will be full length again, in all apps.";
                 page.text(&format!("{id}-text"), text, class);
                 page.view(&format!("{id}-row"), "flex-row gap-2 mt-2", |page| {
                     page.put("button", &self.id("old-box"), &[val("label", "Cancel")]);
@@ -489,10 +489,7 @@ impl Chooser {
                     page.put("select", &self.id("palette"), &props);
                 }
                 if own.is_some() {
-                    let mut props = vec![
-                        val("label", "+"),
-                        val("tooltip", "Put the color into this palette"),
-                    ];
+                    let mut props = vec![val("label", "+"), val("tooltip", "Add Color to Palette")];
                     flag_if(&mut props, "disabled", self.is_disabled);
                     page.put("button", &self.id("add"), &props);
                 }
@@ -512,7 +509,7 @@ impl Chooser {
                 page.put_with("view", &all.id, &pieces::swatches_root(&all), |page| {
                     if colors.is_empty() {
                         let class = "text-sm text-fg-muted";
-                        page.text(&format!("{id}-none"), "There is no color in it yet", class);
+                        page.text(&format!("{id}-none"), "No Colors", class);
                     }
                     swatches.into_iter().for_each(|s| s.draw(page));
                 });
@@ -535,7 +532,7 @@ impl Chooser {
                     if has_eyedropper {
                         let mut props = vec![
                             val("icon", "sf:eyedropper fd:color-select"),
-                            val("label", "Pick a color from the screen"),
+                            val("label", "Pick Color from Screen"),
                             val("variant", "bubble"),
                             val("class", "shrink-0"),
                         ];
@@ -562,7 +559,7 @@ impl Chooser {
             let old = [
                 val("class", class),
                 val("background-color", self.before.hex()),
-                val("label", "The color before"),
+                val("label", "Previous Color"),
                 val("events", "pointerdown"),
                 val("cursor", "pointer"),
             ];
@@ -637,8 +634,8 @@ impl Chooser {
             val("class", class),
             val("events", "pointerdown,keydown"),
             val("cursor", "pointer"),
-            val("label", "Save this color"),
-            val("tooltip", "Save this color"),
+            val("label", "Save Color"),
+            val("tooltip", "Save Color"),
             flag("focusable"),
         ];
         page.put_with("view", &id, &props, |page| {
@@ -925,17 +922,17 @@ impl Chooser {
         match about.map(|s| s.split('-').next().unwrap_or_default()) {
             None => {
                 if shows("palettes") {
-                    items.push(("palette-new", "New palette"));
+                    items.push(("palette-new", "New Palette"));
                 }
                 if own && self.page == "palettes" {
-                    items.push(("palette-rename", "Rename palette"));
-                    items.push(("palette-delete", "Delete palette"));
+                    items.push(("palette-rename", "Rename Palette"));
+                    items.push(("palette-delete", "Delete Palette"));
                 }
                 if shows("crayons") {
-                    items.push(("box", "New box of crayons…"));
+                    items.push(("box", "New Box of Crayons…"));
                 }
             }
-            Some("box") => items.push(("box", "New box of crayons…")),
+            Some("box") => items.push(("box", "New Box of Crayons…")),
             Some("saved") => items.push(("remove", "Remove")),
             Some("swatch") if own || palette == Palette::Saved => items.push(("remove", "Remove")),
             _ => {}
@@ -972,7 +969,7 @@ impl Chooser {
                 return;
             }
             ("palette-new", _) => {
-                let name = cx.saved.free_name("My colors");
+                let name = cx.saved.free_name("My Colors");
                 cx.saved.palettes.push(saved::Palette {
                     name,
                     colors: vec![self.tone.color],
@@ -1013,7 +1010,7 @@ impl Chooser {
         self.is_away = true;
         let mut props = vec![
             val("mode", "open"),
-            val("title", "Take colors from a picture"),
+            val("title", "Choose Image"),
             val("filters", crate::PICTURES),
         ];
         props.extend(self.parent.as_deref().map(|p| val("parent", p)));

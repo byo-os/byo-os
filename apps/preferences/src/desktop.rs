@@ -8,20 +8,20 @@ use byo_kit::props::get;
 use crate::parts::{button, card, row, select, swatch, switch, wide_row, with_own};
 use crate::settings::Settings;
 
-const PICTURES: &str = "Pictures:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
+const PICTURES: &str = "Images:*.png *.jpg *.jpeg *.webp *.bmp *.gif *.tiff";
 
-const FITS: &str = "cover=Fill the screen\ncontain=Show all of it\ncenter=In the middle\n\
-                    tile=Next to each other";
+const FITS: &str = "cover=Fill screen\ncontain=Fit to screen\ncenter=Center\n\
+                    tile=Tile";
 
 /// As in the menu of the desktop
-const SIZES: &str = "48=Small\n64=Medium\n96=Large\n128=Very large\n192=Huge";
+const SIZES: &str = "48=Small\n64=Medium\n96=Large\n128=Extra large\n192=Huge";
 
 const SORTS: &str = "name=Name\nsize=Size\nmodified=Date modified\nkind=Kind";
 
 /// What files in a stack have in common: `GROUPINGS` in `services/files/src/groups.rs`
-const STACKS: &str = "none=No stacks\nkind=Kind\nopened=Date last opened\nadded=Date added\n\
+const STACKS: &str = "none=None\nkind=Kind\nopened=Date last opened\nadded=Date added\n\
                       modified=Date modified\ncreated=Date created\nsize=Size\nname=Name\ntags=Tags\n\
-                      app=App that it is from";
+                      app=Application";
 
 /// What can be around a picture. Without a color, that depends on whether everything is dark.
 const COLORS: [(&str, &str); 7] = [
@@ -45,34 +45,34 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         let (name, color) = (file_name(picture), get("desktop-color"));
         // Without a picture, a color is all there is.
         let note = match (name, color) {
-            ("", "") => "Bubbles",
+            ("", "") => "Default",
             ("", color) => color,
             (name, _) => name,
         };
-        row("wall", "Picture", note, page, |page| {
+        row("wall", "Image", note, page, |page| {
             page.view(
                 "wall-do",
                 "flex flex-row flex-wrap justify-end gap-2",
                 |page| {
                     if !(picture.is_empty() && color.is_empty()) {
-                        button("wall-own", "Bubbles", "default", page);
+                        button("wall-own", "Use Default", "default", page);
                     }
                     button("wall-choose", "Choose…", "default", page);
                 },
             );
         });
         let note = if dark.is_empty() {
-            "The same"
+            "Same image"
         } else {
             file_name(dark)
         };
-        row("wall-dark", "When everything is dark", note, page, |page| {
+        row("wall-dark", "Image in Dark Mode", note, page, |page| {
             page.view(
                 "dark-do",
                 "flex flex-row flex-wrap justify-end gap-2",
                 |page| {
                     if !dark.is_empty() {
-                        button("wall-same", "The same", "default", page);
+                        button("wall-same", "Use Same Image", "default", page);
                     }
                     button("wall-choose-dark", "Choose…", "default", page);
                 },
@@ -82,13 +82,13 @@ pub fn draw(settings: &Settings, page: &mut Page) {
             return;
         }
         let fit = get("desktop-fit");
-        row("fit", "Size of the picture", "", page, |page| {
+        row("fit", "Scaling", "", page, |page| {
             select("opt-desktop-fit", FITS, fit, page);
         });
         if matches!(fit, "contain" | "center") {
             let name = COLORS.iter().find(|(c, _)| *c == color);
             let name = name.map_or(color, |(_, name)| name);
-            wide_row("wall-color-r", "Color around it", name, page, |page| {
+            wide_row("wall-color-r", "Background color", name, page, |page| {
                 page.view("wall-colors", "flex flex-row flex-wrap gap-2", |page| {
                     for (i, (fill, name)) in COLORS.iter().enumerate() {
                         let id = format!("wall-color-{i}");
@@ -108,13 +108,19 @@ pub fn draw(settings: &Settings, page: &mut Page) {
     });
     card("files", "Files", page, |page| {
         let has_files = settings.is("desktop-icons");
-        row("files-icons-r", "Files on the desktop", "", page, |page| {
-            switch("opt-desktop-icons", has_files, page);
-        });
+        row(
+            "files-icons-r",
+            "Show files on the desktop",
+            "",
+            page,
+            |page| {
+                switch("opt-desktop-icons", has_files, page);
+            },
+        );
         if !has_files {
             return;
         }
-        row("files-size-r", "Size of the icons", "", page, |page| {
+        row("files-size-r", "Icon size", "", page, |page| {
             let size = get("desktop-icon-size");
             let sizes = with_own(SIZES, size, || format!("{size} px"));
             select("opt-desktop-icon-size", &sizes, size, page);
@@ -122,28 +128,34 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         row("files-sort-r", "Sort by", "", page, |page| {
             select("opt-desktop-sort", SORTS, get("desktop-sort"), page);
         });
-        row("files-turn-r", "The other way around", "", page, |page| {
+        row("files-turn-r", "Reverse order", "", page, |page| {
             switch(
                 "opt-desktop-descending",
                 settings.is("desktop-descending"),
                 page,
             );
         });
-        let note = "A click on a stack shows what is in it";
-        row("files-stacks-r", "Stacks by", note, page, |page| {
-            let by = match settings.is("desktop-stacks") {
-                true => get("desktop-stack-by"),
-                false => "none",
-            };
-            select("files-stacks", STACKS, by, page);
-        });
+        let note = "Click a stack to expand it";
+        row(
+            "files-stacks-r",
+            "Group into stacks by",
+            note,
+            page,
+            |page| {
+                let by = match settings.is("desktop-stacks") {
+                    true => get("desktop-stack-by"),
+                    false => "none",
+                };
+                select("files-stacks", STACKS, by, page);
+            },
+        );
     });
 }
 
 fn choose(key: &str, out: &SharedOut) {
     let props = [
         val("mode", "open"),
-        val("title", "Choose a wallpaper"),
+        val("title", "Choose Wallpaper"),
         val("parent", "settings"),
         val("filters", PICTURES),
     ];

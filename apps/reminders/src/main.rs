@@ -104,7 +104,8 @@ struct Kept {
 fn in_words(error: &str) -> &str {
     match error {
         // Nobody has answered.
-        "unhandled" => "The calendar service isn’t there, or this app may not use it.",
+        "unhandled" => "The calendar service isn’t running, or Reminders isn’t allowed to use it.",
+        "permission denied" => "You don’t have permission to change this list.",
         error => error,
     }
 }
@@ -290,7 +291,7 @@ impl Reminders {
         let note = [
             val("app", "Reminders"),
             val("app-id", APP),
-            val("summary", "That didn’t work"),
+            val("summary", "The action couldn’t be completed"),
             val("body", in_words(body)),
             flag("transient"),
         ];
@@ -766,7 +767,7 @@ impl Reminders {
         let Some(id) = self.chosen.clone() else {
             return false;
         };
-        let props = [val("title", "New reminder"), val("parent", id)];
+        let props = [val("title", "New Reminder"), val("parent", id)];
         self.ask("put-reminder", &props, Asked::New);
         true
     }
@@ -1243,7 +1244,7 @@ impl Reminders {
             }
             "part" => return self.add_part(),
             "newlist" => {
-                let label = [val("label", "New list")];
+                let label = [val("label", "New List")];
                 self.ask("create-list", &label, Asked::List);
             }
             "import" => {

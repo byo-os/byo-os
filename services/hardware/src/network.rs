@@ -93,7 +93,7 @@ pub fn networks(service: &Service, saved: &HashMap<String, Saved>) -> Vec<Networ
                 let network = Network {
                     key: key.clone(),
                     kind: "wired",
-                    name: "Cable".to_owned(),
+                    name: "Ethernet".to_owned(),
                     ssid: Vec::new(),
                     device: path.to_owned(),
                     access_point: "/".to_owned(),

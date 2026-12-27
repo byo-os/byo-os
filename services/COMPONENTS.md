@@ -41,7 +41,7 @@ pub static COMPONENT: Component = Component {
 
 - A button does it, and says first what will be installed, from where, and whether that needs a password. What goes on is shown there, and
   as a `task`, which can be stopped.
-- The command for a package is there as well, to type it in a terminal instead, with "Try again" for afterwards. It is the only way if
+- The command for a package is there as well, to type it in a terminal instead, with "Try Again" for afterwards. It is the only way if
   nothing here could ask for a password.
 - Without Homebrew on a Mac, it says where that is from. Installing it needs a password as well.
 - If the project has nothing for this computer, it says so.

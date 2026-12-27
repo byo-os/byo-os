@@ -239,10 +239,14 @@ fn converse(
             }
             "SUCCESS" => return End::Right,
             "FAILURE" => return End::Wrong,
-            _ => return End::Broken("The program of polkit said something unknown.".to_owned()),
+            _ => {
+                return End::Broken(
+                    "Authentication failed: unexpected response from polkit".to_owned(),
+                );
+            }
         }
     }
-    End::Broken("The program of polkit ended too early.".to_owned())
+    End::Broken("Authentication failed: polkit quit unexpectedly".to_owned())
 }
 
 /// What a line means, in which some characters are written as `\n`, `\"` or `\303`

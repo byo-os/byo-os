@@ -22,7 +22,7 @@ if [ "$(uname -s)" = Darwin ]; then
 else
   check=sha256sum
 fi
-command -v curl >/dev/null || fail "curl is missing, which downloads it"
+command -v curl >/dev/null || fail "Downloading requires curl, which isn’t installed"
 
 mkdir -p "$folder/licenses"
 # Next to them, so that moving them is all or nothing
@@ -59,10 +59,10 @@ while [ $# -gt 0 ]; do
   done
   if ! wait "$curl"; then
     curl=
-    fail "It can’t be downloaded from raw.githubusercontent.com"
+    fail "The dictionary can’t be downloaded from raw.githubusercontent.com"
   fi
   curl=
-  echo "$sum  $to" | $check -c - >/dev/null 2>&1 || fail "What was downloaded isn’t what it should be"
+  echo "$sum  $to" | $check -c - >/dev/null 2>&1 || fail "The downloaded file is damaged: its checksum is wrong"
   done=$((done + $(wc -c <"$to")))
 done
 echo "progress $done $all"

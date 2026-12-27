@@ -47,7 +47,7 @@ front of its window, and comes up where they have put it the last time, or else 
 | `group` | See [below](#in-step) |
 | `label`, `disabled`, `class` | of a `color-well`. `label` is the title of the panel, too |
 | `variant`, `size` | of a `color-well`. With `variant=bubble`, it is round, with the color in a bubble, to be next to the [buttons of a toolbar](../controls/BUTTONS.md#in-toolbars). `sm`, `md`, `lg` and `xl` are as high as those of a button |
-| `popover` | A flag for a `color-well`: the same comes up below it instead, and goes away with the next click elsewhere. “Show colors…” there opens the panel. It is for places where one color is chosen and that is it |
+| `popover` | A flag for a `color-well`: the same comes up below it instead, and goes away with the next click elsewhere. “Show Colors…” there opens the panel. It is for places where one color is chosen and that is it |
 | `title`, `parent` | of a `color-dialog`. Without a `parent`, it is the window of the app that was used last |
 | `modal` | A flag for a `color-dialog`: it is a sheet of the `parent` with the buttons “Choose” and “Cancel”, and the window waits for it. Only `!select ask value="#fde68a"` counts then, and `!close` means that nobody wants another color. It has to be there from the beginning |
 
@@ -96,7 +96,7 @@ in step with them then.
 ### Crayons
 
 There are 60 in the box. The name of the one that the pointer is on is below it. Each gets shorter the more often it is used, in 10 stages.
-“New box of crayons…” in the menu makes all of them long again, after a question. All tips are at the same height, as if
+“New Box of Crayons…” in the menu makes all of them long again, after a question. All tips are at the same height, as if
 someone had pushed the short ones up in the box.
 
 They are drawn from `byo-os/crayons/<128|256|512|1024>/crayon-0.png` (new) to `crayon-9.png` (a stub), in any of the

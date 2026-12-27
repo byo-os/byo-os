@@ -335,11 +335,13 @@ impl Scanner {
 
 /// Open a file that may be anything.
 pub fn open(path: &Path) -> Result<BufReader<File>, String> {
-    let path = path.to_str().ok_or("its name isn't text")?;
+    let path = path
+        .to_str()
+        .ok_or("The file name has unsupported characters")?;
     let file = byo::memory::open(path).map_err(|e| e.to_string())?;
     let size = file.metadata().map_err(|e| e.to_string())?.len();
     match size > face::MAX_FILE {
-        true => Err("it is too large".into()),
+        true => Err("The file is too large".into()),
         false => Ok(BufReader::new(file)),
     }
 }
@@ -406,10 +408,10 @@ fn take_back(trashed: &Path, path: &Path, folders: &Folders) -> Result<(), Strin
     let name = path.file_name().unwrap_or_default();
     let shown = name.to_string_lossy();
     if fs::symlink_metadata(path).is_ok() {
-        return Err(format!("There is another “{shown}” now"));
+        return Err(format!("“{shown}” already exists"));
     }
     if fs::symlink_metadata(trashed).is_err() {
-        return Err(format!("“{shown}” isn’t in the trash any more"));
+        return Err(format!("“{shown}” is no longer in the Trash"));
     }
     let folder = path.parent().unwrap_or(Path::new("/"));
     fs::create_dir_all(folder).map_err(|e| e.to_string())?;
@@ -445,16 +447,18 @@ fn write(path: &Path, data: &[u8]) -> io::Result<()> {
 /// the same fonts is an older version, and goes to the trash.
 pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
     let text = |e: io::Error| e.to_string();
-    let source = path.to_str().ok_or("its name isn't text")?;
+    let source = path
+        .to_str()
+        .ok_or("The file name has unsupported characters")?;
     if source.contains(char::is_control) {
-        return Err("its name isn't only text".into());
+        return Err("The file name has unsupported characters".into());
     }
     let data = byo::memory::read(source, face::MAX_FILE).map_err(text)?;
     let styles = face::check(&data)?;
     let mut families: Vec<_> = styles.iter().map(|(_, s)| s.family.clone()).collect();
     families.dedup();
 
-    let name = path.file_name().ok_or("it has no name")?;
+    let name = path.file_name().ok_or("The file has no name")?;
     let mut name = name.to_owned();
     if !is_font(Path::new(&name)) {
         let ending = match &data[..4] {
@@ -465,7 +469,7 @@ pub fn install(path: &Path, folders: &Folders) -> Result<Vec<String>, String> {
         name.push(ending);
     }
     if name.as_bytes().starts_with(b".") {
-        return Err("files that start with a dot are hidden".into());
+        return Err("Files with names that start with a dot can’t be installed".into());
     }
     fs::create_dir_all(&folders.user).map_err(text)?;
     let mut new = folders.user.join(&name);
@@ -498,7 +502,10 @@ fn files_of<'a>(family: &'a Family, is_disabled: Option<bool>) -> Result<Vec<&'a
     files.sort();
     match family.from() == Owner::User {
         true => Ok(files),
-        false => Err(format!("{} belongs to the system", family.name)),
+        false => Err(format!(
+            "“{}” is a system font and can’t be changed",
+            family.name
+        )),
     }
 }
 
@@ -528,7 +535,7 @@ pub fn remove(family: &Family, folders: &Folders, removed: &mut Removed) -> Resu
 /// Bring back what was removed last by this name.
 pub fn restore(name: &str, folders: &Folders, removed: &mut Removed) -> Result<(), String> {
     let at = removed.0.iter().rposition(|(n, _)| n == name);
-    let at = at.ok_or_else(|| format!("{name} wasn’t removed"))?;
+    let at = at.ok_or_else(|| format!("“{name}” wasn’t moved to the Trash"))?;
     let (_, files) = removed.0.remove(at);
     let mut result = Ok(());
     // One that is in the way doesn't matter to the others.
@@ -548,7 +555,10 @@ pub fn set_enabled(family: &Family, folders: &Folders, is_enabled: bool) -> Resu
         let is_link = fs::read_link(file).is_ok_and(|to| to.is_relative());
         if is_link {
             // It would point to somewhere else.
-            return Err(format!("{} is only a link", file.display()));
+            return Err(format!(
+                "“{}” is a symbolic link and can’t be moved",
+                file.display()
+            ));
         }
         // Those from other folders of the user go where the rest is.
         let inside = file.strip_prefix(from).unwrap_or(Path::new(""));

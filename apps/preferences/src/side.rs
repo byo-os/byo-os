@@ -89,7 +89,7 @@ pub fn pages(all: &[&Info]) -> Vec<Part> {
 pub fn found(all: &[Found]) -> Vec<Part> {
     if all.is_empty() {
         return vec![Part::new("source-item", "found-none", |id, page| {
-            heading(id, 0, "Nothing found", page);
+            heading(id, 0, "No results", page);
         })];
     }
     let parts = all.iter().enumerate().filter_map(|(i, found)| {
@@ -116,8 +116,8 @@ type Item = (&'static str, &'static str, &'static str);
 const VIEW: [Item; 4] = [
     ("find", "Search", "Ctrl+F"),
     ("-", "", ""),
-    ("previous", "Previous page", "Up"),
-    ("next", "Next page", "Down"),
+    ("previous", "Previous Page", "Up"),
+    ("next", "Next Page", "Down"),
 ];
 
 pub fn draw_menus(page: &mut Page) {

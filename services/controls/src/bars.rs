@@ -20,7 +20,7 @@ pub type Em = Emitter<Vec<u8>>;
 /// Those that there can be any number of, and what they are called
 pub const COMMON: [(&str, &str); 3] = [
     ("space", "Space"),
-    ("flexible-space", "Flexible space"),
+    ("flexible-space", "Flexible Space"),
     ("separator", "Separator"),
 ];
 
@@ -835,7 +835,7 @@ impl Bars {
                 bar.menu = Some("menu");
                 frame(out, |em| {
                     em.upsert_with("popup", &bar.part("menu"), &popup, |em| {
-                        let label = [Prop::val("label", "Customize toolbar…")];
+                        let label = [Prop::val("label", "Customize Toolbar…")];
                         em.upsert("menu-item", &bar.part("customize"), &label)
                     })
                 })?;

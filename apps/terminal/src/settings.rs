@@ -11,7 +11,7 @@ const FONT: Control = Control::Font {
 
 /// The compositor doesn't keep more.
 const LINES: Control = Control::Select(&[
-    ("0", "Nothing"),
+    ("0", "None"),
     ("1000", "1,000 lines"),
     ("5000", "5,000 lines"),
     ("10000", "10,000 lines"),
@@ -26,8 +26,8 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "scrollback",
                 "10000",
-                "Keep what was before",
-                "To scroll back to it",
+                "Scrollback",
+                "Output that you can scroll back to",
                 LINES,
             ),
         ],
@@ -38,22 +38,22 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "folder",
                 "",
-                "Start in",
+                "New windows open in",
                 "",
-                Control::Folder("Your home folder"),
+                Control::Folder("Home folder"),
             ),
             setting(
                 "shell",
                 "",
                 "Shell",
-                "For new tabs",
-                Control::Field("The usual one"),
+                "Applies to new tabs",
+                Control::Field("Default"),
             ),
             setting(
                 "confirm",
                 "true",
-                "Ask before closing",
-                "If something is still running",
+                "Confirm before closing",
+                "When a program is still running",
                 Control::Switch,
             ),
         ],

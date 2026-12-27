@@ -41,21 +41,21 @@ const ENDS: [End; 3] = [
     End(
         "restart",
         "Restart the computer?",
-        "All apps will close. What isn’t saved is lost.",
+        "All apps will close. Unsaved changes will be lost.",
         "Restart",
         "systemctl reboot",
     ),
     End(
         "off",
         "Shut down the computer?",
-        "All apps will close. What isn’t saved is lost.",
+        "All apps will close. Unsaved changes will be lost.",
         "Shut Down",
         "systemctl poweroff",
     ),
     End(
         "logout",
         "Log out?",
-        "All apps will close. What isn’t saved is lost.",
+        "All apps will close. Unsaved changes will be lost.",
         "Log Out",
         "",
     ),
@@ -279,7 +279,7 @@ impl<W: std::io::Write> Panel<W> {
             "+app-window force unlisted title=\"Force Quit\" width=380 height=400 min-width=300 min-height=260 {{
                 +view force-body {BODY} {{
                     +text force-m class=\"text-sm text-fg-muted\"
-                        content=\"If an app doesn’t respond, choose it and force it to quit.\"
+                        content=\"If an app isn’t responding, select it and click Force Quit.\"
                     +scroll-view force-scroll class=\"flex-1 min-h-0 rounded-xl border border-line bg-field\" events=none {{
                         +view force-list class=\"w-full min-h-full self-start shrink-0 flex flex-col p-1\"
                     }}

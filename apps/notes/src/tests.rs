@@ -102,7 +102,12 @@ fn seeing() {
         .map(|r| (r.label, r.count))
         .collect();
     let labels: Vec<_> = labels.iter().map(|(l, c)| (l.as_str(), *c)).collect();
-    let wanted = [("All notes", 3), ("Notes", 2), ("Work", 1), (DELETED, 1)];
+    let wanted = [
+        ("All Notes", 3),
+        ("Notes", 2),
+        ("Work", 1),
+        ("Recently Deleted", 1),
+    ];
     assert_eq!(labels, wanted);
 
     let out = t.send("!select 0 folders selected=1");
@@ -118,7 +123,7 @@ fn seeing() {
     // What is deleted can only be looked at.
     let out = t.send("!select 2 folders selected=3");
     assert!(
-        out.contains("Put back") && out.contains("disabled"),
+        out.contains("Put Back") && out.contains("disabled"),
         "{out}"
     );
     t.write("Something");
@@ -157,19 +162,19 @@ fn writing() {
         out.contains("+state draft") && !out.contains("+text-field"),
         "{out}"
     );
-    assert_eq!(t.read("New note.md"), "");
+    assert_eq!(t.read("New Note.md"), "");
     t.wait();
     assert!((t.take)().contains("-state draft"));
-    assert!(t.read("New note.md").contains("With apples"));
+    assert!(t.read("New Note.md").contains("With apples"));
     // The file gets its name once someone does something else.
     t.send("!select 0 notes selected=0");
-    assert!(t.has("Cake.md") && !t.has("New note.md"));
+    assert!(t.has("Cake.md") && !t.has("New Note.md"));
 
     // Nobody has written anything.
     t.send("!press 0 do-new");
-    assert!(t.has("New note.md"));
+    assert!(t.has("New Note.md"));
     t.send("!select 1 notes selected=0");
-    assert!(!t.has("New note.md"));
+    assert!(!t.has("New Note.md"));
 }
 
 #[test]
@@ -312,7 +317,7 @@ fn files() {
         path("a.md"),
         path("b.txt")
     ));
-    assert!(out.contains("“c.md” can’t be opened"), "{out}");
+    assert!(out.contains("“c.md” couldn’t be opened"), "{out}");
     assert_eq!(t.read("From afar.md"), "# From *afar*\n");
     assert_eq!(t.open(), "*stars*");
 
@@ -405,7 +410,7 @@ fn settings() {
     t.send("!change 1 preference-in-begin-with value=heading-1");
     assert!(!t.send("!close 0 preferences").contains("+app-window"));
     let out = t.send("!press 1 do-new seat=c:s");
-    assert!(t.has("Work/New note.md"));
+    assert!(t.has("Work/New Note.md"));
     assert!(out.contains("paragraphs=\"0 heading-1\""), "{out}");
 
     // Others can change them, too.

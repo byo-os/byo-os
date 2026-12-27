@@ -2,7 +2,7 @@
 Type=Application
 Name=Mail
 GenericName=Mail Client
-Comment=Read and write mail
+Comment=Send and receive email
 Keywords=mail;email;message;inbox;imap;newsletter;
 Icon=org.byo.Mail
 Exec=byo-mailbox %U

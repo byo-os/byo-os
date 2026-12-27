@@ -36,7 +36,7 @@ send(f"""
 }}""")
 
 DIALOGS = {
-    "open": 'mode=open multiple filters="Pictures:*.png *.jpg *.svg;All:*"',
+    "open": 'mode=open multiple filters="Images:*.png *.jpg *.svg;All files:*"',
     "save": 'mode=save name="Notes.txt"',
     "folder": "mode=folder",
 }

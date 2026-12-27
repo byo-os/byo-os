@@ -36,12 +36,12 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("new", "New contact", "Ctrl+N"),
-            ("newgroup", "New group", "Ctrl+Shift+N"),
+            ("new", "New Contact", "Ctrl+N"),
+            ("newgroup", "New Group", "Ctrl+Shift+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
             ("export", "Export…", "Ctrl+Shift+E"),
-            ("exportall", "Export everyone…", ""),
+            ("exportall", "Export All…", ""),
             ("share", "Share…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
@@ -58,7 +58,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("copy", "Copy", "Ctrl+C"),
             ("delete", "Delete", "Ctrl+Backspace"),
             LINE,
-            ("find", "Search", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -67,24 +67,24 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("edit", "Edit", "Ctrl+E"),
             ("done", "Save", "Ctrl+S"),
             LINE,
-            ("write", "Write a mail", "Ctrl+Shift+M"),
+            ("write", "Send Email", "Ctrl+Shift+M"),
             ("groups-of", "Groups", ""),
             LINE,
-            ("merge", "Merge these", "Ctrl+Shift+L"),
-            ("duplicates", "Show duplicates", ""),
+            ("merge", "Merge Selected", "Ctrl+Shift+L"),
+            ("duplicates", "Show Duplicates", ""),
             LINE,
-            ("renamegroup", "Rename group", ""),
-            ("deletegroup", "Delete group", ""),
+            ("renamegroup", "Rename Group", ""),
+            ("deletegroup", "Delete Group", ""),
         ],
     ),
     (
         "View",
         &[
-            ("sort-family", "By last name", ""),
-            ("sort-given", "By first name", ""),
+            ("sort-family", "Sort by Last Name", ""),
+            ("sort-given", "Sort by First Name", ""),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Alt+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Alt+F"),
         ],
     ),
 ];
@@ -92,10 +92,10 @@ pub const MENUS: [(&str, &[Item]); 4] = [
 /// What the right button shows for people
 pub const FOR_PERSON: [Item; 10] = [
     ("edit", "Edit", ""),
-    ("write", "Write a mail", ""),
+    ("write", "Send Email", ""),
     ("groups-of", "Groups", ""),
     LINE,
-    ("merge", "Merge these", ""),
+    ("merge", "Merge Selected", ""),
     ("copy", "Copy", ""),
     ("export", "Export…", ""),
     ("share", "Share…", ""),
@@ -104,7 +104,7 @@ pub const FOR_PERSON: [Item; 10] = [
 ];
 
 pub const FOR_GROUP: [Item; 3] = [
-    ("write", "Write to all", ""),
+    ("write", "Email All", ""),
     ("renamegroup", "Rename", ""),
     ("deletegroup", "Delete", ""),
 ];
@@ -176,7 +176,7 @@ fn sidebar(page: &mut Page) {
             // Such a button only has a label. The icon is above it, and lets clicks through.
             page.view("newgroup-box", "relative flex-row", |page| {
                 let props = [
-                    val("label", "New group"),
+                    val("label", "New Group"),
                     val("variant", "ghost"),
                     val("size", "sm"),
                     val("class", "pl-6"),
@@ -372,9 +372,9 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
         });
     });
     vec![
-        button("new", "sf:person.badge.plus fd:contact-new", "New contact"),
+        button("new", "sf:person.badge.plus fd:contact-new", "New Contact"),
         button("edit", "sf:square.and.pencil fd:document-edit", "Edit"),
-        button("write", "sf:envelope fd:mail-message-new", "Write a mail"),
+        button("write", "sf:envelope fd:mail-message-new", "Send Email"),
         button("delete", "sf:trash fd:edit-delete", "Delete"),
         share::button("do-share", can(contacts, "share")),
         Part::new("toolbar-space", "space", |id, page| {
@@ -389,7 +389,7 @@ fn toolbar(contacts: &Contacts) -> Vec<Part> {
 fn about<'a>(contacts: &'a Contacts, place: &'a Place) -> (&'a str, &'static str) {
     match place {
         Place::All => (
-            "All contacts",
+            "All Contacts",
             "sf:person.crop.circle fd:x-office-address-book",
         ),
         Place::Group(group) => (group, "sf:person.2 fd:system-users"),
@@ -471,14 +471,14 @@ fn head(contacts: &Contacts) -> Vec<Part> {
     }
     let label = match contacts.text.is_empty() {
         true => about(contacts, &contacts.place).0,
-        false => "Found",
+        false => "Results",
     };
     all.push(Part::new("text", "head-name", |id, page| {
         let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
         page.text(id, label, class);
     }));
     if contacts.place == Place::Duplicates && can(contacts, "mergeall") {
-        all.push(button("mergeall", "Merge all", "default"));
+        all.push(button("mergeall", "Merge All", "default"));
         return all;
     }
     let is_person = |r: &&Row| matches!(r, Row::Person(_));
@@ -558,9 +558,9 @@ fn paper(contacts: &Contacts) -> Part {
         (Some(card), 1) => shown(contacts, card),
         (None, 1) => Part::new("view", "waiting", |id, page| page.view(id, "", |_| ())),
         _ if contacts.service.is_none() => nothing("The contacts service isn’t running"),
-        _ if !contacts.rows.is_empty() => nothing("Nobody is chosen"),
-        _ if !contacts.text.is_empty() => nothing("Nobody was found"),
-        _ => nothing("Nobody is here yet"),
+        _ if !contacts.rows.is_empty() => nothing("No Contact Selected"),
+        _ if !contacts.text.is_empty() => nothing("No Results"),
+        _ => nothing("No Contacts"),
     }
 }
 
@@ -588,7 +588,7 @@ fn several(contacts: &Contacts) -> Part {
                 "flex-row flex-wrap justify-center gap-2",
                 |page| {
                     for (name, label) in [
-                        ("write", "Write to all"),
+                        ("write", "Email All"),
                         ("merge", "Merge"),
                         ("delete", "Delete"),
                     ] {
@@ -604,6 +604,9 @@ fn several(contacts: &Contacts) -> Part {
 
 /// The first letter is large, unless someone has written it like that themselves.
 fn label_of(label: &str) -> String {
+    if label == "iphone" {
+        return "iPhone".to_owned();
+    }
     let mut letters = label.chars();
     match letters.next() {
         Some(first) => first.to_uppercase().chain(letters).collect(),
@@ -671,7 +674,8 @@ fn shown(contacts: &Contacts, card: &Card) -> Part {
                     if !card.birthday.is_empty() {
                         let mut text = card::show_birthday(&card.birthday);
                         if let Some(age) = card::age(&card.birthday, contacts.today) {
-                            text += &format!("  ·  {age} years old");
+                            let unit = if age == 1 { "year" } else { "years" };
+                            text += &format!("  ·  {age} {unit} old");
                         }
                         shown_text("birthday", "Birthday", &text, page);
                     }
@@ -738,7 +742,7 @@ fn shown_entry(kind: usize, i: usize, label: &str, value: &str, page: &mut Page)
             }
         });
         if card::url_of(name, value).is_some() {
-            let label = ["Call", "Write", "Show", "Open"][kind];
+            let label = ["Call", "Email", "Map", "Open"][kind];
             let props = [
                 val("label", label),
                 val("variant", "ghost"),
@@ -796,7 +800,7 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                         }
                         if !form.has_more {
                             page.view("form-more", "w-full shrink-0 flex-row", |page| {
-                                button("more", "More names", "ghost").draw(page);
+                                button("more", "More Fields", "ghost").draw(page);
                             });
                         }
                         for (kind, (_, title)) in KINDS.iter().enumerate() {
@@ -814,7 +818,7 @@ fn fields(contacts: &Contacts, form: &Form) -> Part {
                         } else {
                             card::show_birthday(day)
                         };
-                        let hint = "12 April 1985, or without the year";
+                        let hint = "12 April 1985 or 12 April";
                         field(page, "birthday", &day, hint, "change", "w-full shrink-0");
                         page.text("form-notes", "Notes", class);
                         let notes = [
@@ -872,9 +876,9 @@ fn photo(contacts: &Contacts, form: &Form, page: &mut Page) {
                             "text-xs text-fg-muted truncate w-full",
                         );
                     }
-                    button("photo", "Choose photo…", "default").draw(page);
+                    button("photo", "Choose Photo…", "default").draw(page);
                     if has_photo {
-                        button("remove-photo", "Remove photo", "ghost").draw(page);
+                        button("remove-photo", "Remove Photo", "ghost").draw(page);
                     }
                 },
             );
@@ -931,7 +935,7 @@ fn entry(form: &Form, kind: usize, i: usize, page: &mut Page) {
             if !known.contains(&label) {
                 all.push((label, label_of(label)));
             }
-            all.push((OWN, "Another…".to_owned()));
+            all.push((OWN, "Custom…".to_owned()));
             let props = [
                 options(all),
                 val("value", label),

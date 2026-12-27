@@ -28,65 +28,65 @@ const SOON: Duration = Duration::from_secs(5);
 
 const FILES: [Item; 20] = [
     ("open", "Open", "Enter"),
-    ("tab", "Open in new tab", "Ctrl+Enter"),
-    ("with", "Open with", ""),
-    ("contents", "Show contents", ""),
-    ("extract", "Extract here", ""),
-    ("extract-to", "Extract to…", ""),
+    ("tab", "Open in New Tab", "Ctrl+Enter"),
+    ("with", "Open With", ""),
+    ("contents", "Show Contents", ""),
+    ("extract", "Extract Here", ""),
+    ("extract-to", "Extract To…", ""),
     ("", "", ""),
     ("cut", "Cut", "Ctrl+X"),
     ("copy", "Copy", "Ctrl+C"),
-    ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
+    ("*copy-path", "Copy as Path", "Ctrl+Alt+C"),
     ("duplicate", "Duplicate", "Ctrl+D"),
     ("compress", "Compress", ""),
     ("*compress-tar", "Compress as tar.gz", ""),
     ("share", "Share…", ""),
     ("", "", ""),
-    ("rename", "Rename…", "F2"),
-    ("trash", "Move to trash", "Delete"),
-    ("*delete", "Delete for good…", "Shift+Delete"),
-    ("info", "Information", "Ctrl+I"),
-    ("favor", "Add to sidebar", ""),
+    ("rename", "Rename", "F2"),
+    ("trash", "Move to Trash", "Delete"),
+    ("*delete", "Delete Immediately", "Shift+Delete"),
+    ("info", "Show Info", "Ctrl+I"),
+    ("favor", "Add to Sidebar", ""),
 ];
 
 const FOLDER: [Item; 10] = [
-    ("folder", "New folder", "Ctrl+Shift+N"),
+    ("folder", "New Folder", "Ctrl+Shift+N"),
     ("paste", "Paste", "Ctrl+V"),
-    ("*move-here", "Move here", "Ctrl+Alt+V"),
+    ("*move-here", "Move Item Here", "Ctrl+Alt+V"),
     ("", "", ""),
     ("stacks", "Stacks", ""),
-    ("sort", "Sort by", ""),
-    ("size", "Icon size", ""),
-    ("column", "Show", ""),
-    ("hidden", "Show hidden files", "Ctrl+H"),
-    ("info", "Information", "Ctrl+I"),
+    ("sort", "Sort By", ""),
+    ("size", "Icon Size", ""),
+    ("column", "Show Columns", ""),
+    ("hidden", "Show Hidden Files", "Ctrl+H"),
+    ("info", "Show Info", "Ctrl+I"),
 ];
 
 /// Files that a source shows, such as those in an archive
 const PLACED: [Item; 13] = [
     ("open", "Open", "Enter"),
-    ("tab", "Open in new tab", "Ctrl+Enter"),
-    ("extract-to", "Copy to…", ""),
+    ("tab", "Open in New Tab", "Ctrl+Enter"),
+    ("extract-to", "Copy To…", ""),
     ("", "", ""),
     ("cut", "Cut", "Ctrl+X"),
     ("copy", "Copy", "Ctrl+C"),
-    ("*copy-path", "Copy as path", "Ctrl+Alt+C"),
+    ("*copy-path", "Copy as Path", "Ctrl+Alt+C"),
     ("duplicate", "Duplicate", "Ctrl+D"),
     ("", "", ""),
-    ("rename", "Rename…", "F2"),
-    ("delete", "Delete for good…", "Delete"),
+    ("rename", "Rename", "F2"),
+    ("delete", "Delete Immediately", "Delete"),
     ("", "", ""),
-    ("info", "Information", "Ctrl+I"),
+    ("info", "Show Info", "Ctrl+I"),
 ];
 
 const TRASHED: [Item; 4] = [
-    ("restore", "Put back", ""),
+    ("restore", "Put Back", ""),
     ("copy", "Copy", "Ctrl+C"),
     ("", "", ""),
-    ("delete", "Delete for good…", "Delete"),
+    ("delete", "Delete Immediately", "Delete"),
 ];
 
-const TRASH: [Item; 1] = [("empty", "Empty trash…", "")];
+const TRASH: [Item; 1] = [("empty", "Empty Trash", "")];
 
 /// What an app can also have done, without keys for it
 pub const ARCHIVES: [&str; 5] = [
@@ -134,7 +134,7 @@ pub fn keys_of(name: &str) -> Option<(&'static str, &'static [&'static str])> {
 pub(crate) const SORTS: [(Sort, &str); 4] = [
     (Sort::Name, "Name"),
     (Sort::Size, "Size"),
-    (Sort::Modified, "Modified"),
+    (Sort::Modified, "Date Modified"),
     (Sort::Kind, "Kind"),
 ];
 
@@ -210,7 +210,7 @@ impl View {
         };
         let sources = &page.icons.sources;
         if !sources.can(&entry.path, "move") && !sources.can(&entry.path, "remove") {
-            let text = "Nothing can be changed here".to_owned();
+            let text = "This location is read-only".to_owned();
             return self.say(Some(Status::Error(text)), page);
         }
         let (path, name, is_folder) = (entry.path.clone(), entry.name.clone(), entry.is_folder);
@@ -267,7 +267,7 @@ impl View {
             return None;
         }
         if name.contains('/') || matches!(name, "." | "..") {
-            let text = "Names can't have a “/” in them".to_owned();
+            let text = "Names can’t contain “/”".to_owned();
             self.say(Some(Status::Error(text)), page);
             return None;
         }
@@ -425,7 +425,7 @@ impl View {
             return;
         };
         let alert = Alert::new(title)
-            .text("This can’t be undone.")
+            .text("You can’t undo this action.")
             .danger("yes", "Delete")
             .cancel();
         let alert = match self.settings.window.as_deref() {
@@ -474,7 +474,7 @@ impl View {
             Some(status) if !status.fields().is_empty() => return,
             Some(Status::Question(Question { text, .. })) => (
                 text,
-                &[("no", "Cancel", "default"), ("yes", "Go on", "primary")],
+                &[("no", "Cancel", "default"), ("yes", "Continue", "primary")],
             ),
         };
         let class = "flex-row items-center gap-2 px-3 h-11 shrink-0 border-t border-line";
@@ -505,7 +505,7 @@ impl View {
         let title = match &paths[..] {
             [] => return,
             [path] => format!("Delete “{}”?", shorten(&place::name_of(path), 60)),
-            all => format!("Delete {} files?", all.len()),
+            all => format!("Delete {} items?", all.len()),
         };
         self.say(Some(Status::Ask(title, Job::Delete(paths))), page);
     }
@@ -940,7 +940,7 @@ impl View {
         }
     }
 
-    /// What can be done, as a menu. Apps for "Open with" come later.
+    /// What can be done, as a menu. Apps for "Open With" come later.
     pub fn draw_menu(&self, at: &[Prop], for_files: bool, can_paste: bool, page: &mut Page) {
         let is_trash = ops::is_in_trash(self.here());
         let is_placed = !place::is_local(self.here());
@@ -1012,7 +1012,7 @@ impl View {
                         let is_by_hand = self.is_by_hand();
                         if self.can_arrange() && (is_by_hand || self.has_spots()) {
                             let id = format!("{}-do-by-hand", self.prefix);
-                            let mut props = vec![val("label", "By hand"), val("type", "radio")];
+                            let mut props = vec![val("label", "Manual"), val("type", "radio")];
                             byo_kit::page::flag_if(&mut props, "checked", is_by_hand);
                             page.put("menu-item", &id, &props);
                         }
@@ -1029,7 +1029,7 @@ impl View {
                     }),
                     "with" => page.put_with("menu-item", &id, &props, |page| {
                         let id = format!("{}-do-none", self.prefix);
-                        let props = [val("label", "No app for it"), flag("disabled")];
+                        let props = [val("label", "No Apps Available"), flag("disabled")];
                         page.put("menu-item", &id, &props);
                     }),
                     _ => page.put("menu-item", &id, &props),

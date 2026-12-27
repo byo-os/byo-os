@@ -73,7 +73,7 @@ impl Media {
         let video = of_kind("video").find(|s| !is_cover(s)).and_then(video);
         let audios: Vec<_> = of_kind("audio").enumerate().map(audio).collect();
         if video.is_none() && audios.is_empty() {
-            return Err("There is neither a picture nor sound in it.".to_owned());
+            return Err("This file has no video or audio.".to_owned());
         }
         let format = &all["format"];
         let time = |v: &Value| v.as_str().and_then(Time::parse);
@@ -81,7 +81,7 @@ impl Media {
         let length = time(&format["duration"]).or(longest);
         let length = length
             .filter(|l| *l > Time::ZERO)
-            .ok_or("It doesn’t say how long it is, as if it was still being written.")?;
+            .ok_or("Its duration is unknown. The file may be incomplete or still recording.")?;
         Ok(Self {
             path: path.to_owned(),
             length,
@@ -303,7 +303,7 @@ pub mod tests {
         assert!(parse("[]").is_err());
         assert!(parse(r#"{"streams": []}"#).is_err());
         let endless = r#"{"streams": [{"codec_type": "audio"}], "format": {}}"#;
-        assert!(parse(endless).unwrap_err().contains("how long"));
+        assert!(parse(endless).unwrap_err().contains("duration"));
         let huge = r#"{"streams": [{"codec_type": "video", "width": 99999999999, "height": 1}],
             "format": {"duration": "1"}}"#;
         assert!(parse(huge).is_err());

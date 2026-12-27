@@ -31,26 +31,26 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         "Edit",
         &[
             ("copy", "Copy", "Ctrl+C"),
-            ("copy-code", "Copy code point", "Ctrl+Shift+C"),
+            ("copy-code", "Copy Code Point", "Ctrl+Shift+C"),
             ("copy-html", "Copy for HTML", "Ctrl+Alt+C"),
-            ("copy-name", "Copy name", ""),
+            ("copy-name", "Copy Name", ""),
             LINE,
             ("favor", "Favorite", "Ctrl+D"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
         "View",
         &[
-            ("larger", "Larger", "Ctrl++"),
-            ("smaller", "Smaller", "Ctrl+-"),
-            ("usual", "Usual size", "Ctrl+0"),
+            ("larger", "Zoom In", "Ctrl++"),
+            ("smaller", "Zoom Out", "Ctrl+-"),
+            ("usual", "Actual Size", "Ctrl+0"),
             LINE,
-            ("block", "Show others around it", "Ctrl+Shift+B"),
-            ("info", "Information", "Ctrl+I"),
+            ("block", "Show in Block", "Ctrl+Shift+B"),
+            ("info", "Show Info", "Ctrl+I"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
@@ -60,10 +60,10 @@ const ROWS: [(&str, &str, bool); 9] = [
     ("points", "Code point", true),
     ("block", "Block", false),
     ("script", "Script", false),
-    ("category", "Kind", false),
-    ("version", "Emoji since version", false),
+    ("category", "Category", false),
+    ("version", "Emoji version", false),
     ("html", "HTML", true),
-    ("escape", "In programs", true),
+    ("escape", "Escape sequence", true),
     ("utf-8", "UTF-8", true),
     ("utf-16", "UTF-16", true),
 ];
@@ -201,15 +201,15 @@ fn bar(map: &Map) -> Vec<Part> {
     }));
     let has_one = map.detail("text").is_some();
     let (look, label) = match map.is_favorite() {
-        true => ("sf:star.fill fd:starred", "Remove from favorites"),
-        false => ("sf:star fd:non-starred", "Add to favorites"),
+        true => ("sf:star.fill fd:starred", "Remove from Favorites"),
+        false => ("sf:star fd:non-starred", "Add to Favorites"),
     };
     all.push(icon("favor", look, label, unless(has_one)));
     let look = "sf:doc.on.doc fd:edit-copy";
     all.push(icon("copy", look, "Copy", unless(has_one)));
     all.push(share::button("do-share", has_one));
     let look = "sf:info.circle fd:dialog-information";
-    all.push(icon("info", look, "Information", vec![flag("hidden")]));
+    all.push(icon("info", look, "Info", vec![flag("hidden")]));
     all.push(Part::new("toolbar-item", "search", |id, page| {
         let props = [
             val("label", "Search"),
@@ -344,7 +344,7 @@ pub(crate) fn picture_class(details: &[Prop]) -> &'static str {
 
 fn info_parts(map: &Map) -> Vec<Part> {
     let Some(details) = &map.details else {
-        let text = "Choose a character to find out more about it.";
+        let text = "Select a character to see its details";
         return vec![Part::new("text", "nothing", |id, page| {
             page.text(id, text, "text-sm text-fg-muted w-full text-center p-6");
         })];
@@ -400,7 +400,7 @@ fn info_parts(map: &Map) -> Vec<Part> {
             }
         });
     }));
-    for (name, title) in [("names", "Also called"), ("words", "Found with")] {
+    for (name, title) in [("names", "Also known as"), ("words", "Keywords")] {
         let words: Vec<_> = of(name).lines().collect();
         if !words.is_empty() {
             all.push(note(&format!("note-{name}"), title, words.join(", ")));

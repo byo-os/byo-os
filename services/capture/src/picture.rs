@@ -29,12 +29,12 @@ impl Shared {
         if let Some(error) = get(props, "error") {
             return Err(match error {
                 "locked" => "The screen is locked".to_owned(),
-                "not-found" => "The window isn't there any more".to_owned(),
+                "not-found" => "The window is no longer open".to_owned(),
                 "unhandled" | "not-allowed" => {
-                    "This isn't allowed to see the screen. It needs the profile “screen”."
+                    "byo-capture isn’t allowed to capture the screen. It requires the profile “screen”."
                         .to_owned()
                 }
-                other => format!("The screen can't be read: {other}"),
+                other => format!("The screen couldn’t be captured: {other}"),
             });
         }
         let side = |name| {
@@ -59,7 +59,7 @@ impl Shared {
                 time: get(props, "time").unwrap_or_default().to_owned(),
             })
         };
-        read().ok_or_else(|| "The screen can't be read: the answer makes no sense".to_owned())
+        read().ok_or_else(|| "The screen couldn’t be captured: invalid response".to_owned())
     }
 
     /// Blue, green, red and alpha of each pixel, without gaps between the rows
@@ -68,7 +68,7 @@ impl Shared {
         let row = self.width as usize * 4;
         // The last row doesn't have to be complete.
         if data.len() < self.stride * (self.height as usize - 1) + row {
-            return Err(io::Error::other("the picture isn't complete"));
+            return Err(io::Error::other("the image is incomplete"));
         }
         if self.stride == row {
             let mut data = data;

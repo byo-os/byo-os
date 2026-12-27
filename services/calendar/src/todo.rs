@@ -277,9 +277,8 @@ fn apply(todo: &mut Component, change: &TodoChange) -> io::Result<()> {
             .iter()
             .for_each(|n| todo.remove(n)),
         Some(rule) => {
-            let due = due_of(todo).ok_or_else(|| {
-                io::Error::other("something that repeats has to have a date when it is due")
-            })?;
+            let due = due_of(todo)
+                .ok_or_else(|| io::Error::other("Repeating reminders need a due date."))?;
             todo.set(Line::new("RRULE", &**rule));
             // Rules begin with that.
             if todo.line("DTSTART").is_none() {
@@ -603,7 +602,7 @@ impl Store {
                     id == parent || self.below(id).iter().any(|below| below == parent)
                 });
                 if is_inside {
-                    return Err(io::Error::other("it can’t be a part of itself"));
+                    return Err(io::Error::other("A reminder can’t be a subtask of itself."));
                 }
                 Some(self.todo(parent).ok_or_else(|| not_found("reminder"))?.list)
             }
@@ -722,7 +721,7 @@ impl Store {
         let calendar = &self.calendars[place];
         if !calendar.is_list() || !calendar.is_folder() || calendar.has("VEVENT") {
             return Err(io::Error::other(
-                "there are events in this calendar, too, so it can’t be deleted here",
+                "This list also contains events, so it can’t be deleted in Reminders.",
             ));
         }
         let path = calendar.path.clone();
@@ -744,7 +743,7 @@ impl Store {
 
     /// Copy the reminders in a file into a list. Returns how many there were.
     pub fn import_todos(&mut self, path: &Path, list: Option<&str>) -> io::Result<usize> {
-        let file = File::read(path).ok_or_else(|| not_found("file"))?;
+        let file = File::read(path).ok_or_else(|| invalid("The file couldn’t be read."))?;
         let all = file.roots.into_iter().flat_map(|r| r.children);
         let mut sets: Vec<(String, Vec<Component>)> = Vec::new();
         for mut todo in all.filter(is_todo) {

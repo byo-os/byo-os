@@ -40,8 +40,8 @@ impl Set {
     pub fn label(self) -> &'static str {
         match self {
             Self::Symbols => "Symbols",
-            Self::Theme => "Icon theme",
-            Self::Kinds => "Kinds of files",
+            Self::Theme => "Icon Theme",
+            Self::Kinds => "File Types",
             Self::Apps => "Apps",
             Self::Files => "Folder",
         }
@@ -112,7 +112,7 @@ const TOPICS: &[(&str, &str)] = &[
          slider ruler scribble selection",
     ),
     (
-        "Files and folders",
+        "Files and Folders",
         "doc document folder tray archivebox book books bookmark clipboard paperclip newspaper note \
          magazine",
     ),
@@ -131,7 +131,7 @@ const TOPICS: &[(&str, &str)] = &[
          film photo goforward gobackward guitars pianokeys",
     ),
     (
-        "Money and shopping",
+        "Money and Shopping",
         "cart bag basket creditcard giftcard banknote dollarsign eurosign sterlingsign yensign \
          bitcoinsign tag purchased wallet gift storefront",
     ),
@@ -165,7 +165,7 @@ const TOPICS: &[(&str, &str)] = &[
     ),
 ];
 
-const LETTERS: &str = "Letters and numbers";
+const LETTERS: &str = "Letters and Numbers";
 const SHAPES: &str = "Shapes";
 
 /// What `square.dashed.fill` and the like consist of
@@ -196,17 +196,17 @@ fn topics(name: &str) -> Vec<String> {
 fn label_of(set: Set, group: &str) -> String {
     let known = match (set, group) {
         (Set::Files | Set::Symbols, _) => return group.to_owned(),
-        (_, SYMBOLIC) => "One color only",
-        (Set::Theme, "mimetypes") => "Kinds of files",
-        (Set::Theme, "ui") => "Parts of controls",
+        (_, SYMBOLIC) => "Single Color",
+        (Set::Theme, "mimetypes") => "File Types",
+        (Set::Theme, "ui") => "Interface Elements",
         (Set::Theme, "emotes") => "Faces",
-        (Set::Kinds, "image") => "Pictures",
+        (Set::Kinds, "image") => "Images",
         (Set::Kinds, "font") => "Fonts",
         (Set::Kinds, "model") => "3D models",
-        (Set::Kinds, "application") => "Of certain apps",
-        (Set::Kinds, "inode") => "Folders and devices",
-        (Set::Kinds, "places") => "Special folders",
-        (Set::Kinds, "x-content") => "Disks and cards",
+        (Set::Kinds, "application") => "App Documents",
+        (Set::Kinds, "inode") => "Folders and Devices",
+        (Set::Kinds, "places") => "Special Folders",
+        (Set::Kinds, "x-content") => "Disks and Cards",
         _ => {
             let mut chars = group.chars();
             let first = chars.next().map(|c| c.to_uppercase().to_string());
@@ -349,7 +349,7 @@ impl Catalog {
 
     fn make_rows(&self) -> Vec<Row> {
         let mut rows = vec![Row {
-            label: "All icons".to_owned(),
+            label: "All Icons".to_owned(),
             choice: Choice::all(),
             count: self.icons.len(),
         }];
@@ -491,20 +491,20 @@ mod tests {
         assert_eq!(
             rows,
             [
-                ("All icons", 9),
+                ("All Icons", 9),
                 ("Symbols", 4),
                 ("Arrows", 1),
-                ("Files and folders", 1),
-                ("Letters and numbers", 1),
+                ("Files and Folders", 1),
+                ("Letters and Numbers", 1),
                 ("Shapes", 1),
-                ("Icon theme", 4),
+                ("Icon Theme", 4),
                 ("Actions", 2),
                 ("Apps", 1),
-                ("Kinds of files", 1),
-                ("One color only", 1),
+                ("File Types", 1),
+                ("Single Color", 1),
                 ("Not in Nudge", 2),
-                ("Kinds of files", 1),
-                ("Pictures", 1),
+                ("File Types", 1),
+                ("Images", 1),
             ]
         );
         let missing = Choice {
@@ -543,7 +543,7 @@ mod tests {
         assert_eq!(topics("square.lefthalf.filled"), [SHAPES]);
         assert_eq!(
             topics("folder.badge.person.crop"),
-            ["Editing", "Files and folders", "People"]
+            ["Editing", "Files and Folders", "People"]
         );
         assert!(topics("something").is_empty());
     }

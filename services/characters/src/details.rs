@@ -111,46 +111,46 @@ pub fn title(item: Item) -> String {
     }
     match DATA.category(code) {
         "Cc" => "Control character",
-        "Co" => "For private use",
-        "Cs" => "Half of a pair in UTF-16",
-        _ if code & 0xfffe == 0xfffe || (0xfdd0..=0xfdef).contains(&code) => "Never a character",
-        _ => "Not assigned",
+        "Co" => "Private use",
+        "Cs" => "Surrogate (UTF-16)",
+        _ if code & 0xfffe == 0xfffe || (0xfdd0..=0xfdef).contains(&code) => "Noncharacter",
+        _ => "Unassigned",
     }
     .to_owned()
 }
 
 fn kind(category: &str) -> &'static str {
     match category {
-        "Lu" => "Capital letter",
-        "Ll" => "Small letter",
-        "Lt" => "Letter with a capital in front",
-        "Lm" => "Letter that changes others",
+        "Lu" => "Uppercase letter",
+        "Ll" => "Lowercase letter",
+        "Lt" => "Titlecase letter",
+        "Lm" => "Modifier letter",
         "Lo" => "Letter",
-        "Mn" => "Mark on others",
-        "Mc" => "Mark next to others",
-        "Me" => "Mark around others",
+        "Mn" => "Nonspacing mark",
+        "Mc" => "Spacing mark",
+        "Me" => "Enclosing mark",
         "Nd" => "Digit",
-        "Nl" => "Number made of letters",
+        "Nl" => "Letter number",
         "No" => "Other number",
-        "Pc" => "Punctuation that connects",
+        "Pc" => "Connector punctuation",
         "Pd" => "Dash",
         "Ps" => "Opening bracket",
         "Pe" => "Closing bracket",
         "Pi" => "Opening quote",
         "Pf" => "Closing quote",
         "Po" => "Punctuation",
-        "Sm" => "Mathematical symbol",
+        "Sm" => "Math symbol",
         "Sc" => "Currency",
-        "Sk" => "Symbol that changes others",
+        "Sk" => "Modifier symbol",
         "So" => "Symbol",
         "Zs" => "Space",
-        "Zl" => "End of a line",
-        "Zp" => "End of a paragraph",
+        "Zl" => "Line separator",
+        "Zp" => "Paragraph separator",
         "Cc" => "Control character",
-        "Cf" => "Invisible, for formatting",
-        "Cs" => "Half of a pair in UTF-16",
-        "Co" => "For private use",
-        _ => "Not assigned",
+        "Cf" => "Format character",
+        "Cs" => "Surrogate (UTF-16)",
+        "Co" => "Private use",
+        _ => "Unassigned",
     }
 }
 
@@ -316,7 +316,7 @@ mod tests {
             ("escape", "\\u{2192}"),
             ("block", "Arrows"),
             ("block-category", "block-2190"),
-            ("category", "Mathematical symbol (Sm)"),
+            ("category", "Math symbol (Sm)"),
         ] {
             assert_eq!(get(&arrow, name), Some(value), "{name}");
         }
@@ -366,9 +366,9 @@ mod tests {
         assert_eq!(look(0x301), Look::Text("◌\u{301}".to_owned()));
         assert_eq!(look(0x41), Look::Text("A".to_owned()));
         assert_eq!(title(Item::Char(0xa)), "Line feed");
-        assert_eq!(title(Item::Char(0x378)), "Not assigned");
-        assert_eq!(title(Item::Char(0xffff)), "Never a character");
-        assert_eq!(title(Item::Char(0xe000)), "For private use");
+        assert_eq!(title(Item::Char(0x378)), "Unassigned");
+        assert_eq!(title(Item::Char(0xffff)), "Noncharacter");
+        assert_eq!(title(Item::Char(0xe000)), "Private use");
         assert_eq!(title(Item::Char(0x4e00)), "CJK unified ideograph-4E00");
 
         let used = Used::default();

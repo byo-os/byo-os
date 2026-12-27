@@ -85,7 +85,7 @@ pub struct Decoded {
 /// `None` if it isn't text.
 pub fn decode(bytes: &[u8]) -> Option<Decoded> {
     let mut loses = Vec::new();
-    let is_broken = "characters that nobody can read";
+    let is_broken = "unreadable characters";
     let utf16 = |bytes: &[u8], read: fn([u8; 2]) -> u16| {
         let units = bytes
             .as_chunks::<2>()
@@ -140,7 +140,7 @@ pub fn decode(bytes: &[u8]) -> Option<Decoded> {
         () => LineEnd::Lf,
     };
     if [windows, old, unix].iter().filter(|n| **n > 0).count() > 1 {
-        loses.push("line ends of several kinds".into());
+        loses.push("mixed line endings".into());
     }
     let mut text = match windows + old {
         0 => text,

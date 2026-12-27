@@ -11,10 +11,10 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
     card("typing", "Keyboard", page, |page| {
         let style = get(keys, "style").unwrap_or("pc");
         let note = match style {
-            "mac" => "⌘C copies, ⌘Q quits and ⌘Tab switches",
-            _ => "Ctrl+C copies, Alt+F4 quits and Alt+Tab switches",
+            "mac" => "⌘C to copy, ⌘Q to quit, ⌘Tab to switch apps",
+            _ => "Ctrl+C to copy, Alt+F4 to quit, Alt+Tab to switch apps",
         };
-        row("keys", "Shortcuts", note, page, |page| {
+        row("keys", "Keyboard shortcuts", note, page, |page| {
             select(
                 "key-style",
                 "mac=Cupertino style\npc=Redmond style",
@@ -24,8 +24,8 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         });
         let is_on = has(keys, "keyboard-navigation");
         let note = match is_on {
-            true => "Tab goes to buttons and other controls. ⌃F7 switches this",
-            false => "Tab only goes to text fields and lists. ⌃F7 switches this",
+            true => "Tab moves between all controls. Press ⌃F7 to turn this off.",
+            false => "Tab moves only between text fields and lists. Press ⌃F7 to turn this on.",
         };
         row(
             "key-navigation-r",
@@ -38,11 +38,11 @@ pub fn draw(keys: &[Prop], page: &mut Page) {
         );
         let habit = get(keys, "text-editing").unwrap_or("standard");
         let note = match habit {
-            "emacs" => "⌃K kills, ⌃Y yanks and ⌃Space sets the mark",
-            "vim" => "Modes and motions. Fields with one line start in insert mode",
+            "emacs" => "⌃K to kill, ⌃Y to yank, ⌃Space to set the mark",
+            "vim" => "Single-line fields start in insert mode",
             _ => "",
         };
-        row("text-editing-r", "Editing text", note, page, |page| {
+        row("text-editing-r", "Text editing", note, page, |page| {
             let options = "standard=Standard\nemacs=Emacs\nvim=Vim";
             select("text-editing", options, habit, page);
         });

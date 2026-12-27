@@ -235,7 +235,7 @@ impl Player {
                 "filters",
                 "Videos and music:*.mp4 *.mkv *.webm *.mov *.avi *.mpg *.mpeg *.ogv *.ts *.m4v \
                  *.wmv *.flv *.3gp *.mp3 *.m4a *.m4b *.flac *.ogg *.oga *.opus *.wav *.aac *.wma \
-                 *.aiff *.ape *.wv;All:*",
+                 *.aiff *.ape *.wv;All files:*",
             ),
         ];
         props.extend(self.is_open.then(|| val("parent", "w")));

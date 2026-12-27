@@ -90,19 +90,19 @@ impl Pace {
 /// As people say it. Nobody can know it exactly.
 fn describe_time(seconds: f64) -> Option<String> {
     let several = |count: f64, what: &str| match count {
-        1.0 => format!("1 {what} left"),
-        count => format!("{count} {what}s left"),
+        1.0 => format!("1 {what} remaining"),
+        count => format!("{count} {what}s remaining"),
     };
     Some(match seconds {
         s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
-        ..5.5 => "a few seconds left".to_owned(),
+        ..5.5 => "a few seconds remaining".to_owned(),
         ..55.0 => several((seconds / 5.0).ceil() * 5.0, "second"),
         ..3300.0 => several((seconds / 60.0).round().max(1.0), "minute"),
         ..86400.0 => {
             let minutes = (seconds / 300.0).round() * 5.0;
             match (minutes / 60.0).floor() {
                 hours if minutes % 60.0 == 0.0 => several(hours, "hour"),
-                hours => format!("{hours} h {} min left", minutes % 60.0),
+                hours => format!("{hours} h {} min remaining", minutes % 60.0),
             }
         }
         _ => several((seconds / 86400.0).round(), "day"),
@@ -149,7 +149,7 @@ fn details(task: &Object, pace: &Pace) -> String {
             parts.push(format!("{done} of {total}{unit}"));
         }
         (Some(done), None) => parts.push(show(done)),
-        _ => parts.extend(share(task).map(|s| format!("{:.0} %", (s * 100.0).floor()))),
+        _ => parts.extend(share(task).map(|s| format!("{:.0}%", (s * 100.0).floor()))),
     }
     match text(task, "state") {
         "paused" => parts.push("paused".to_owned()),
@@ -215,7 +215,7 @@ pub const LIST: &str = "tasks-list";
 pub fn none(look: &Look) -> Part {
     let commands = format!(
         "+view tasks-none class=\"p-3\" {{
-            +text tasks-none-t content=\"Nothing is going on\" class=\"text-sm {}\" }}",
+            +text tasks-none-t content=\"No tasks\" class=\"text-sm {}\" }}",
         look.faint
     );
     Part::new("tasks-none", commands)
@@ -354,13 +354,13 @@ mod tests {
     #[test]
     fn times() {
         let is = |seconds, text: &str| assert_eq!(describe_time(seconds).as_deref(), Some(text));
-        is(2.0, "a few seconds left");
-        is(31.0, "35 seconds left");
-        is(57.0, "1 minute left");
-        is(200.0, "3 minutes left");
-        is(3600.0, "1 hour left");
-        is(5000.0, "1 h 25 min left");
-        is(2e5, "2 days left");
+        is(2.0, "a few seconds remaining");
+        is(31.0, "35 seconds remaining");
+        is(57.0, "1 minute remaining");
+        is(200.0, "3 minutes remaining");
+        is(3600.0, "1 hour remaining");
+        is(5000.0, "1 h 25 min remaining");
+        is(2e5, "2 days remaining");
         assert_eq!(describe_time(f64::INFINITY), None);
         assert_eq!(describe_size(1234567.0), "1.2 MB");
     }

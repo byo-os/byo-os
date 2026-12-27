@@ -109,7 +109,7 @@ pub struct Entry {
 /// The parts of an address, in the order of the fields, and their places in the value
 pub const PARTS: [(&str, usize); 6] = [
     ("Street", 2),
-    ("More", 1),
+    ("Address line 2", 1),
     ("Postal code", 5),
     ("City", 3),
     ("Region", 4),
@@ -119,14 +119,14 @@ pub const PARTS: [(&str, usize); 6] = [
 /// Kinds of entries, and what they are called
 pub const KINDS: [(&str, &str); 4] = [
     ("phones", "Phone"),
-    ("emails", "Mail"),
+    ("emails", "Email"),
     ("addresses", "Address"),
     ("urls", "Website"),
 ];
 
 /// Names that are in every form, and those that are only there for who has them, or wants them
 pub const NAMES: [(&str, &str, bool); 9] = [
-    ("prefix", "Title", false),
+    ("prefix", "Prefix", false),
     ("given", "First name", true),
     ("middle", "Middle name", false),
     ("family", "Last name", true),
@@ -134,7 +134,7 @@ pub const NAMES: [(&str, &str, bool); 9] = [
     ("nickname", "Nickname", false),
     ("company", "Company", true),
     ("department", "Department", false),
-    ("job", "Job", false),
+    ("job", "Job title", false),
 ];
 
 /// What entries of a kind can be for

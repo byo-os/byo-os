@@ -91,7 +91,7 @@ impl Apps {
         let name = &shown.app.name;
         let (summary, again) = match has_shown {
             true => (format!("“{name}” quit unexpectedly"), "Reopen"),
-            false => (format!("“{name}” could not be opened"), "Try Again"),
+            false => (format!("“{name}” couldn’t be opened"), "Try Again"),
         };
         let mut props = vec![
             val("app", name.as_str()),

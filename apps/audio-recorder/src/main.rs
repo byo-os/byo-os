@@ -225,9 +225,10 @@ impl App {
 
     fn show_recovered(&mut self, recovered: &[PathBuf]) {
         if let Some(path) = recovered.first() {
-            self.problem = "This was being recorded when something went wrong. It has all that \
-                            there was until then."
-                .to_owned();
+            self.problem =
+                "This recording was interrupted and has been recovered. It includes everything \
+                            up to the interruption."
+                    .to_owned();
             self.choose(Some(path.clone()));
         }
     }
@@ -439,7 +440,7 @@ impl App {
                     self.choose(Some(new));
                 }
             }
-            Err(e) => self.problem = format!("This name can't be used: {e}"),
+            Err(e) => self.problem = format!("Couldn’t rename the recording: {e}"),
         }
         self.draw();
     }
@@ -482,7 +483,7 @@ impl App {
         let trashed = match trash::put(&path) {
             Ok(trashed) => trashed,
             Err(e) => {
-                self.problem = format!("This can't be moved to the trash: {e}");
+                self.problem = format!("Couldn’t move the recording to the trash: {e}");
                 return;
             }
         };
@@ -512,7 +513,7 @@ impl App {
         };
         let props = [
             val("mode", "save"),
-            val("title", "Export the recording"),
+            val("title", "Export Recording"),
             val("name", format!("{title}.wav")),
             val("filters", export::FILTERS),
             val("parent", "w"),
@@ -554,7 +555,7 @@ impl App {
                 self.page(|page| page.remove("task", &format!("export-{number}")));
             }
             if let Err(e) = result {
-                self.problem = format!("“{}” can't be exported. {e}", export.name);
+                self.problem = format!("Couldn’t export “{}”. {e}", export.name);
             }
         }
         self.draw();
@@ -658,7 +659,7 @@ impl App {
                     bars: 0,
                 });
             }
-            Err(e) => self.problem = format!("Can't record: {e}"),
+            Err(e) => self.problem = format!("Couldn’t start recording: {e}"),
         }
         self.draw();
     }
@@ -878,7 +879,7 @@ impl App {
                         ("share", share::LABEL, can),
                         ("show", "Show in Files", can),
                         ("-", "", true),
-                        ("delete", "Move to trash", can),
+                        ("delete", "Move to Trash", can),
                     ];
                     context::open("popup", props, &all, page);
                 });
@@ -961,7 +962,7 @@ impl App {
             }
             Command::Response { props, .. } => {
                 if let Some(error) = get(&props, "error") {
-                    self.problem = format!("Files can't be opened: {error}");
+                    self.problem = format!("Couldn’t open Files: {error}");
                     self.draw();
                 }
             }
@@ -996,7 +997,7 @@ impl App {
                 self.is_cutting = false;
                 self.reload();
                 match result {
-                    Err(e) => self.problem = format!("This can't be cut: {e}"),
+                    Err(e) => self.problem = format!("Couldn’t trim the recording: {e}"),
                     Ok(whole) => {
                         if self.chosen.as_ref() == Some(&path) {
                             self.load();

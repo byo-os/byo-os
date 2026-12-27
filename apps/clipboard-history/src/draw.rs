@@ -29,12 +29,8 @@ pub static MENUS: [(&str, &[Item]); 3] = [
             LINE,
             ("pause", "Pause", "Ctrl+Shift+P"),
             LINE,
-            (
-                "clear",
-                "Forget all but what is pinned",
-                "Ctrl+Shift+Backspace",
-            ),
-            ("clear-all", "Forget everything…", ""),
+            ("clear", "Delete Unpinned Items", "Ctrl+Shift+Backspace"),
+            ("clear-all", "Clear History…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -44,16 +40,16 @@ pub static MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
-            ("copy", "Copy again", "Ctrl+C"),
-            ("copy-plain", "Copy without styles", "Ctrl+Shift+C"),
+            ("copy", "Copy", "Ctrl+C"),
+            ("copy-plain", "Copy as Plain Text", "Ctrl+Shift+C"),
             LINE,
             ("pin", "Pin", "Ctrl+P"),
-            ("remove", "Forget", "Ctrl+Backspace"),
+            ("remove", "Delete", "Ctrl+Backspace"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
-    ("View", &[("toolbar", "Customize toolbar…", "")]),
+    ("View", &[("toolbar", "Customize Toolbar…", "")]),
 ];
 
 pub fn window(page: &mut Page) {
@@ -160,16 +156,11 @@ fn bar(app: &App) -> Vec<Part> {
         false => icon("pin", "sf:pin fd:window-pin", "Pin", is_none),
     };
     all.push(pin);
-    all.push(icon("remove", "sf:trash fd:edit-delete", "Forget", is_none));
-    all.push(icon(
-        "copy",
-        "sf:doc.on.doc fd:edit-copy",
-        "Copy again",
-        is_none,
-    ));
+    all.push(icon("remove", "sf:trash fd:edit-delete", "Delete", is_none));
+    all.push(icon("copy", "sf:doc.on.doc fd:edit-copy", "Copy", is_none));
     all.push(share::button("do-share", !is_none));
     let (sign, label) = match app.settings.is_paused {
-        true => ("sf:play fd:media-playback-start", "Keep what is copied"),
+        true => ("sf:play fd:media-playback-start", "Resume"),
         false => ("sf:pause fd:media-playback-pause", "Pause"),
     };
     all.push(icon("pause", sign, label, false));
@@ -198,7 +189,7 @@ fn side(app: &App) -> Vec<Part> {
     });
     let kinds = Kind::ALL.map(|k| format!("\n{}={}", k.name(), k.label()));
     let props = [
-        val("options", format!("all=Everything{}", kinds.concat())),
+        val("options", format!("all=All items{}", kinds.concat())),
         val("value", app.kind.map_or("all", Kind::name)),
         val("class", "w-full"),
     ];
@@ -206,8 +197,8 @@ fn side(app: &App) -> Vec<Part> {
     let mut all = vec![top, find, kind];
     let note = match (&app.settings, &app.service) {
         (_, None) => "",
-        (s, _) if !s.has_history => "Nothing is kept. That can be changed in the settings.",
-        (s, _) if s.is_paused => "Paused: nothing new is kept.",
+        (s, _) if !s.has_history => "Clipboard history is off. You can turn it on in Settings.",
+        (s, _) if s.is_paused => "Paused. New items aren’t added.",
         _ => "",
     };
     if !note.is_empty() {
@@ -259,19 +250,19 @@ fn empty(app: &App) -> Part {
     let keys = keys::shown(&app.settings.shortcut, app.style);
     let (title, note) = if app.service.is_none() {
         (
-            "The clipboard isn’t there",
-            "byo-clipboard doesn’t run, which keeps what was copied.".to_owned(),
+            "Clipboard history isn’t available",
+            "byo-clipboard isn’t running.".to_owned(),
         )
     } else if !app.is_known {
         ("", String::new())
     } else if !app.rows.is_empty() {
-        ("", "Nothing is chosen.".to_owned())
+        ("", "No Selection".to_owned())
     } else if !app.text.trim().is_empty() || app.kind.is_some() {
-        ("", "Nothing that was copied fits this.".to_owned())
+        ("", "No results".to_owned())
     } else {
         (
-            "Nothing was copied yet",
-            format!("What you copy will be here. {keys} shows it wherever you type."),
+            "No Items",
+            format!("Items that you copy appear here. Press {keys} in any app to paste them."),
         )
     };
     Part::new("view", "empty", |id, page| {
@@ -294,9 +285,9 @@ fn empty(app: &App) -> Part {
 }
 
 pub fn question(page: &mut Page) {
-    Alert::new("Forget everything that was copied?")
-        .text("Also what is pinned. This can’t be undone.")
-        .danger("clear", "Forget everything")
+    Alert::new("Clear the clipboard history?")
+        .text("All items will be deleted, including pinned ones. You can’t undo this action.")
+        .danger("clear", "Clear History")
         .cancel()
         .with("app-id", APP)
         .parent("w")
@@ -314,7 +305,7 @@ fn menus(app: &App) -> Vec<Part> {
     };
     let label = |name: &str, usual: &'static str| match name {
         "pin" if row.is_some_and(|r| r.is_pinned) => "Unpin",
-        "pause" if app.settings.is_paused => "Keep what is copied",
+        "pause" if app.settings.is_paused => "Resume",
         _ => usual,
     };
     let menus = MENUS.iter().map(|(title, items)| {

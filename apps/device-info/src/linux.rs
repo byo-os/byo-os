@@ -299,7 +299,7 @@ impl Linux {
                 .private("Serial number", self.dmi("product_serial")),
             Group::new("System")
                 .private("Name", self.read("proc/sys/kernel/hostname"))
-                .row("System", self.system_name())
+                .row("Operating system", self.system_name())
                 .row("Kernel", kernel.map(|k| format!("Linux {k}")))
                 .row("Uptime", live.up()),
         ]
@@ -394,9 +394,9 @@ impl Linux {
         let mut kinds: Vec<(String, Vec<(String, usize)>)> = Vec::new();
         for (level, kind, size, _) in all {
             let label = match &*kind {
-                "Data" => format!("Level {level}, data"),
-                "Instruction" => format!("Level {level}, code"),
-                _ => format!("Level {level}"),
+                "Data" => format!("L{level} data"),
+                "Instruction" => format!("L{level} instruction"),
+                _ => format!("L{level}"),
             };
             if kinds.last().is_none_or(|(l, _)| *l != label) {
                 kinds.push((label, Vec::new()));
@@ -558,7 +558,7 @@ impl Linux {
                         of.map(|(all, used)| used as f64 / all as f64),
                     )
                     .row("Bus", self.pci_link(&folder))
-                    .row("Number", ids),
+                    .row("ID", ids),
             );
         }
         groups.push(self.vulkan());
@@ -646,7 +646,7 @@ impl Linux {
         let mut groups = live.volumes(|disk| match &*disk.mount {
             "/" => "System".to_owned(),
             "/home" => "Home folders".to_owned(),
-            "/boot" | "/boot/efi" | "/efi" => "For starting".to_owned(),
+            "/boot" | "/boot/efi" | "/efi" => "Boot".to_owned(),
             other => {
                 let name = Path::new(other).file_name();
                 name.map_or(other.to_owned(), |n| n.to_string_lossy().into_owned())
@@ -720,7 +720,7 @@ impl Linux {
                 .any(|f| self.has(&format!("{folder}/{f}")));
             let kind = match (is_wireless, is_real) {
                 (true, _) => "Wi-Fi",
-                (_, true) => "Cable",
+                (_, true) => "Ethernet",
                 _ if self.has(&format!("{folder}/bridge")) => "Bridge",
                 _ if self.has(&format!("{folder}/tun_flags")) => "VPN or virtual machine",
                 _ if read("type").as_deref() == Some("65534") => "VPN",
@@ -765,7 +765,7 @@ impl Linux {
         let resolv = self.read("etc/resolv.conf").unwrap_or_default();
         let servers = resolv.lines().filter_map(|l| l.strip_prefix("nameserver"));
         let servers: Vec<&str> = servers.map(str::trim).collect();
-        let names = Group::new("Names").private("DNS servers", servers.join(", "));
+        let names = Group::new("DNS").private("DNS servers", servers.join(", "));
         found.into_iter().map(|(_, g)| g).chain([names]).collect()
     }
 
@@ -788,7 +788,7 @@ impl Linux {
                 .row("Device", read("product").or(device))
                 .row("Manufacturer", read("manufacturer").or(maker))
                 .row("Driver", self.driver(&format!("{folder}/device")))
-                .row("Device name", name)
+                .row("Interface", name)
                 .private("MAC address", self.read(&format!("{folder}/address")))
         });
         adapters.collect()
@@ -861,11 +861,11 @@ impl Linux {
                         .and_then(|c| self.usb.class(c, None)),
                 )
                 .row("Manufacturer", maker_name)
-                .row("Hostname", table)
+                .row("Model", table)
                 .row("Speed", speed)
                 .row("Power", read("bMaxPower").filter(|p| p != "0mA"))
                 .row("USB version", read("version"))
-                .row("Number", known.map(|(m, d)| format!("{m:04x}:{d:04x}")))
+                .row("ID", known.map(|(m, d)| format!("{m:04x}:{d:04x}")))
                 .row("Port", name.clone())
                 .private("Serial number", read("serial"))
         });
@@ -896,10 +896,10 @@ impl Linux {
             Group::new(title.unwrap_or_else(|| "Unknown device".to_owned()))
                 .row("Kind", kind)
                 .row("Manufacturer", maker)
-                .row("Vendor", board)
+                .row("Card manufacturer", board)
                 .row("Driver", self.driver(&device))
                 .row("Link", self.pci_link(&device))
-                .row("Number", number.map(|(m, d)| format!("{m:04x}:{d:04x}")))
+                .row("ID", number.map(|(m, d)| format!("{m:04x}:{d:04x}")))
                 .row("Address", address)
         });
         devices.collect()
@@ -917,7 +917,7 @@ impl Linux {
             let has = |start: &str| handlers.split(' ').any(|h| h.starts_with(start));
             let lower = name.to_lowercase();
             let kind = if lower.contains("touchpad") || lower.contains("trackpad") {
-                "Touchpad"
+                "Trackpad"
             } else if lower.contains("touchscreen") {
                 "Touchscreen"
             } else if has("js") {
@@ -940,10 +940,10 @@ impl Linux {
                 Some(match bus {
                     0x03 => "USB",
                     0x05 => "Bluetooth",
-                    0x11 => "Built in",
-                    0x18 => "Built in (I²C)",
+                    0x11 => "Built-in",
+                    0x18 => "Built-in (I²C)",
                     0x19 => "Motherboard",
-                    0x1c => "Built in (SPI)",
+                    0x1c => "Built-in (SPI)",
                     _ => return None,
                 })
             });
@@ -953,7 +953,7 @@ impl Linux {
                 Group::new(name)
                     .row("Kind", kind.to_owned())
                     .row("Connection", bus.map(str::to_owned))
-                    .row("Number", number.map(|(m, d)| format!("{m}:{d}")))
+                    .row("ID", number.map(|(m, d)| format!("{m}:{d}")))
                     .private("MAC address", get("U: Uniq=").map(str::to_owned)),
             )
         });
@@ -977,7 +977,7 @@ impl Linux {
             let is_of_device = read("scope").as_deref() == Some("Device");
             let level = number("capacity").map(|c| c / 100.0);
             let state = read("status").map(|s| match &*s {
-                "Not charging" => "Plugged in, but not charging".to_owned(),
+                "Not charging" => "Plugged in, not charging".to_owned(),
                 _ => s,
             });
             // Some count energy, others charge.
@@ -1001,9 +1001,9 @@ impl Linux {
                 .bar("Level", level.map(percent), level)
                 .row("Status", state)
                 .bar("Health", health.map(percent), health)
-                .row("Capacity, now and when new", capacity)
+                .row("Full charge capacity", capacity)
                 .row(
-                    "Cycles",
+                    "Cycle count",
                     read("cycle_count").filter(|c| c != "0" && c != "-1"),
                 )
                 .row(
@@ -1093,10 +1093,10 @@ impl Linux {
             count => count,
         };
         Group::new("System")
-            .row("System", get("PRETTY_NAME"))
+            .row("Operating system", get("PRETTY_NAME"))
             .row("Version", get("VERSION_ID").or_else(|| get("BUILD_ID")))
             .row("Kernel", self.read("proc/sys/kernel/osrelease"))
-            .row("Built", self.read("proc/sys/kernel/version"))
+            .row("Kernel build", self.read("proc/sys/kernel/version"))
             .row("Packages", (installed > 0).then(|| installed.to_string()))
     }
 }
@@ -1138,7 +1138,7 @@ fn chip_name(name: &str) -> String {
         "coretemp" | "k10temp" | "zenpower" | "cpu_thermal" => format!("Processor ({name})"),
         "amdgpu" | "nouveau" | "radeon" | "i915" | "xe" => format!("Graphics ({name})"),
         "nvme" | "drivetemp" => format!("Disk ({name})"),
-        "acpitz" => format!("Mainboard ({name})"),
+        "acpitz" => format!("Motherboard ({name})"),
         "iwlwifi_1" | "mt7921_phy0" | "ath11k_hwmon" => format!("Wi-Fi ({name})"),
         "ACAD" | "AC" => format!("Power supply ({name})"),
         _ if name.starts_with("BAT") => format!("Battery ({name})"),

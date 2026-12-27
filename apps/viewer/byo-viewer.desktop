@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Viewer
-GenericName=Viewer for pictures and documents
-Comment=Look at pictures and PDF files
-Keywords=image;photo;pdf;preview;document;
+GenericName=Image and Document Viewer
+Comment=View images and PDF files
+Keywords=image;picture;photo;pdf;preview;document;
 Icon=org.byo.Viewer
 Exec=byo-viewer %F
 Categories=Graphics;Viewer;

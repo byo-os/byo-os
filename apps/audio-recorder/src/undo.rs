@@ -50,11 +50,11 @@ impl History {
 
     pub fn label(&self, name: &str) -> &'static str {
         match (name, self.undo.last(), self.redo.last()) {
-            ("undo", Some(Step::Deleted { .. }), _) => "Undo move to trash",
-            ("undo", Some(Step::Trimmed { .. }), _) => "Undo trim",
+            ("undo", Some(Step::Deleted { .. }), _) => "Undo Move to Trash",
+            ("undo", Some(Step::Trimmed { .. }), _) => "Undo Trim",
             ("undo", None, _) => "Undo",
-            (_, _, Some(Step::Deleted { .. })) => "Redo move to trash",
-            (_, _, Some(Step::Trimmed { .. })) => "Redo trim",
+            (_, _, Some(Step::Deleted { .. })) => "Redo Move to Trash",
+            (_, _, Some(Step::Trimmed { .. })) => "Redo Trim",
             _ => "Redo",
         }
     }
@@ -92,7 +92,7 @@ fn set_date(path: &Path, date: std::time::SystemTime) -> io::Result<()> {
 /// Why something can't be put back, for people
 fn why(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::NotFound => "It isn't in the trash any more.".to_owned(),
+        io::ErrorKind::NotFound => "It’s no longer in the trash.".to_owned(),
         _ => e.to_string(),
     }
 }
@@ -131,7 +131,7 @@ impl App {
         }
         if let Err(e) = trash::take_back(&from, &to, is_trimmed) {
             let title = to.file_stem().unwrap_or_default().to_string_lossy();
-            self.problem = format!("“{title}” can't be put back. {}", why(&e));
+            self.problem = format!("Couldn’t restore “{title}”. {}", why(&e));
             return;
         }
         self.problem.clear();

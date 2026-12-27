@@ -2,7 +2,7 @@
 Type=Application
 Name=Font Book
 GenericName=Fonts
-Comment=Look at fonts, and install them
+Comment=View and install fonts
 Keywords=font;typeface;character;glyph;symbol;install;
 Icon=preferences-desktop-font
 Exec=byo-font-book %F

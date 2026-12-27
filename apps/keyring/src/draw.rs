@@ -16,21 +16,21 @@ pub const NARROW: f64 = 620.0;
 /// The menu bar, as in Files: a name, a label and keys for each item. A dash is a line.
 type Item = (&'static str, &'static str, &'static str);
 /// Only that is shared.
-pub const SHARE: &str = "Share website…";
+pub const SHARE: &str = "Share Website…";
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("new", "New password", "Ctrl+N"),
+            ("new", "New Password", "Ctrl+N"),
             LINE,
-            ("vault", "New file for passwords…", ""),
-            ("add", "Use a file of KeePass…", "Ctrl+O"),
-            ("import", "Import from another program…", ""),
+            ("vault", "New Vault…", ""),
+            ("add", "Open KeePass File…", "Ctrl+O"),
+            ("import", "Import Passwords…", ""),
             LINE,
             ("share", SHARE, ""),
             LINE,
-            ("password", "Change the password of the file…", ""),
+            ("password", "Change Vault Password…", ""),
             ("lock", "Lock", "Ctrl+L"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
@@ -47,17 +47,17 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("edit", "Edit", "Ctrl+E"),
             ("save", "Save", "Ctrl+S"),
             LINE,
-            ("copy-username", "Copy name", "Ctrl+B"),
-            ("copy-password", "Copy password", "Ctrl+C"),
-            ("copy-code", "Copy code", "Ctrl+T"),
-            ("open", "Open website", "Ctrl+U"),
+            ("copy-username", "Copy User Name", "Ctrl+B"),
+            ("copy-password", "Copy Password", "Ctrl+C"),
+            ("copy-code", "Copy Code", "Ctrl+T"),
+            ("open", "Open Website", "Ctrl+U"),
             LINE,
             ("delete", "Delete", ""),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
-    ("View", &[("toolbar", "Customize toolbar…", "")]),
+    ("View", &[("toolbar", "Customize Toolbar…", "")]),
 ];
 
 const COLORS: [&str; 8] = [
@@ -215,7 +215,7 @@ fn bar(keyring: &Keyring) -> Vec<Part> {
     all.push(icon(
         "new",
         "sf:plus fd:list-add",
-        "New password",
+        "New Password",
         is_locked,
     ));
     all
@@ -244,7 +244,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
         ];
         page.put("text-field", id, &props);
     });
-    let mut options = String::from("all=All\ncodes=With codes\nissues=Weak or used twice");
+    let mut options = String::from("all=All\ncodes=With codes\nissues=Weak or reused");
     for group in &keyring.groups {
         // A line for each, and what is before the first = is the value.
         let label = group.replace('/', " › ");
@@ -261,7 +261,7 @@ fn side(keyring: &Keyring) -> Vec<Part> {
         all.insert(1, vaults(keyring));
     }
     if keyring.is_narrow() {
-        all.push(button("new-too", "New password", "default", false));
+        all.push(button("new-too", "New Password", "default", false));
     }
     all
 }
@@ -301,7 +301,7 @@ fn badge(id: &str, title: &str, size: &str, page: &mut Page) {
 
 fn title_of(entry: &Entry) -> &str {
     match (&*entry.title, &*entry.url, &*entry.username) {
-        ("", "", "") => "Without a name",
+        ("", "", "") => "Untitled",
         ("", "", name) => name,
         ("", url, _) => url,
         (title, ..) => title,
@@ -380,15 +380,15 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
     match keyring.current() {
         None => vec![
             icon("sf:key.fill fd:dialog-password"),
-            text("empty-title", "One password for all the others", big),
+            text("empty-title", "Keep your passwords in one place", big),
             text(
                 "empty-note",
-                "Your passwords are kept in a file on this computer that only you can open. \
-                 Other programs that know the files of KeePass can use it, too.",
+                "Your passwords are kept in an encrypted file on this computer that only you can \
+                 unlock. Other apps that support KeePass files can use it, too.",
                 small,
             ),
-            button("vault", "Begin", "primary", false),
-            button("add", "Use a file that I have…", "ghost", false),
+            button("vault", "Create Vault", "primary", false),
+            button("add", "Open Existing File…", "ghost", false),
         ],
         Some(vault) if vault.is_locked => vec![
             icon("sf:lock.fill fd:dialog-password"),
@@ -397,11 +397,11 @@ fn empty(keyring: &Keyring) -> Vec<Part> {
         ],
         Some(_) if keyring.entries.is_empty() && keyring.text.is_empty() => vec![
             icon("sf:key.fill fd:dialog-password"),
-            text("empty-title", "Nothing here yet", big),
-            button("new-too", "New password", "primary", false),
-            button("import", "Import from another program…", "ghost", false),
+            text("empty-title", "No Passwords", big),
+            button("new-too", "New Password", "primary", false),
+            button("import", "Import Passwords…", "ghost", false),
         ],
-        Some(_) => vec![text("empty-note", "Nothing is chosen.", small)],
+        Some(_) => vec![text("empty-note", "No Password Selected", small)],
     }
 }
 
@@ -474,9 +474,11 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     });
     let mut all = vec![head];
     let issue = match &*entry.issue {
-        "weak" => "This password is easy to guess. Change it there, and then here.",
+        "weak" => {
+            "This password is easy to guess. Change it on the website or in the app, then update it here."
+        }
         "reused" => {
-            "You use this password for something else, too. Whoever finds out one has both."
+            "You also use this password elsewhere. If someone finds it out, all of these accounts are at risk."
         }
         _ => "",
     };
@@ -514,7 +516,7 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
     };
     let mut rows = Vec::new();
     if !entry.username.is_empty() {
-        rows.push(open("username", "username", "Name", &entry.username));
+        rows.push(open("username", "username", "User name", &entry.username));
     }
     if details.has_password {
         rows.push(secret("password", "password", "Password"));
@@ -539,7 +541,7 @@ fn details_rows(details: &Details, keyring: &Keyring) -> Vec<Part> {
         all.push(card("card", rows));
     }
     if keyring.copied.is_some() {
-        let note = "It can be pasted for half a minute.";
+        let note = "You can paste it for 30 seconds.";
         all.push(Part::new("text", "hint", |id, page| {
             page.text(id, note, "text-xs text-fg-muted px-4");
         }));
@@ -622,8 +624,8 @@ fn code_row(keyring: &Keyring, copy: (String, &str)) -> Part {
 
 fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
     let title = match form.id {
-        Some(_) => "Change this",
-        None => "New password",
+        Some(_) => "Edit Password",
+        None => "New Password",
     };
     let head = Part::new("text", "form-head", |id, page| {
         page.text(id, title, "text-xl font-semibold text-fg py-2");
@@ -648,27 +650,27 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
                 );
                 page.put("text-field", &format!("in-{name}"), &props);
                 if name == "password" {
-                    let props = [val("label", "Make one"), val("variant", "default")];
+                    let props = [val("label", "Generate"), val("variant", "default")];
                     page.put("button", "do-generate", &props);
                 }
             });
         })
     };
     let groups = match keyring.groups.first() {
-        Some(group) => format!("Such as {group}"),
-        None => "Such as Work".to_owned(),
+        Some(group) => format!("For example, {group}"),
+        None => "For example, Work".to_owned(),
     };
     let long = [flag("multiline"), flag("grow"), val("rows", "3")];
     let mut all = vec![
         head,
-        field("title", "Title", "What it is for", &[]),
-        field("username", "Name", "Or an e-mail address", &[]),
+        field("title", "Title", "Website or app", &[]),
+        field("username", "User name", "Or email address", &[]),
         field("password", "Password", "", &[]),
         field("url", "Website", "https://", &[]),
         field(
             "otp",
-            "Key for codes",
-            "What the website shows with its QR code",
+            "Setup key",
+            "Shown by the website with its QR code",
             &[],
         ),
         field("group", "Group", &groups, &[]),
@@ -704,7 +706,7 @@ fn form_rows(form: &Form, keyring: &Keyring) -> Vec<Part> {
     }
     all.push(Part::new("view", "form-more", |id, page| {
         page.view(id, "w-full flex-row gap-2 pt-1", |page| {
-            for (name, label) in [("field", "Add a field"), ("secret-field", "Add a secret")] {
+            for (name, label) in [("field", "Add Field"), ("secret-field", "Add Secret Field")] {
                 let props = [
                     val("label", label),
                     val("size", "sm"),
@@ -744,8 +746,8 @@ fn menus(keyring: &Keyring) -> Vec<Part> {
                         continue;
                     }
                     let label = match (*name, is_possible(name)) {
-                        ("undo", true) => "Undo deletion",
-                        ("redo", true) => "Redo deletion",
+                        ("undo", true) => "Undo Delete",
+                        ("redo", true) => "Redo Delete",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

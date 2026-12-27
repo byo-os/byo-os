@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Files
-GenericName=File manager
-Comment=Look at files, and copy, move or delete them
-Keywords=folder;explorer;finder;directory;
+GenericName=File Manager
+Comment=Browse and organize your files
+Keywords=folder;explorer;finder;directory;browse;copy;move;delete;trash;
 Icon=system-file-manager
 Exec=byo-explorer %F
 Categories=System;FileManager;
@@ -14,7 +14,7 @@ OnlyShowIn=BYO;
 Actions=new;settings;
 
 [Desktop Action new]
-Name=New window
+Name=New Window
 Exec=byo-explorer
 
 [Desktop Action settings]

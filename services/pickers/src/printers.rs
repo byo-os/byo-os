@@ -159,7 +159,7 @@ fn run(program: &str, arguments: &[&str]) -> Result<String, String> {
     let error = String::from_utf8_lossy(&output.stderr);
     let error = error.trim().trim_start_matches(&format!("{program}: "));
     Err(match error {
-        "" => "The printing system doesn't answer".to_owned(),
+        "" => "The print service isn’t responding".to_owned(),
         error => error.to_owned(),
     })
 }
@@ -193,7 +193,7 @@ pub fn print(
     // It is a whole path, so it can't be taken for an option.
     arguments.push(&file);
     let answer = run("lp", &arguments)?;
-    parse_request(&answer).ok_or_else(|| "The printing system didn't take it".into())
+    parse_request(&answer).ok_or_else(|| "The print service didn’t accept the job".into())
 }
 
 /// Whether it isn't printed yet. If nobody knows, it isn't waited for.

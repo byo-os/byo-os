@@ -224,7 +224,7 @@ fn the_menu_of_a_character() {
     let press = "!pointerdown 0 v1-c0 button=2 client-x=5 client-y=6 seat=c:s";
     let out = t.send(press);
     has(&out, "+popup v1-menu x=5 y=6 seat=c:s");
-    has(&out, "Add to favorites");
+    has(&out, "Add to Favorites");
     has(
         &out,
         "+menu-item v1-do-tone0 label=Yellow type=radio checked",
@@ -238,7 +238,7 @@ fn the_menu_of_a_character() {
     has(&out, "version=2");
     assert_eq!(t.characters.used.favorites, ["👋🏽"]);
     let out = t.send(press);
-    has(&out, "Remove from favorites");
+    has(&out, "Remove from Favorites");
     lacks(&out, "Share…");
     // The first button is for the grid.
     has(&t.send("!pointerdown 0 v1-c0 button=0"), "handled=false");

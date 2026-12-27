@@ -53,8 +53,7 @@ const NONE: Provider = Provider {
     is_impossible: false,
 };
 
-const TURN_ON: &str =
-    "Other programs only get in once you have allowed IMAP in the settings on its website.";
+const TURN_ON: &str = "Before other apps can connect, you have to turn on IMAP in the settings on the provider’s website.";
 
 const PROVIDERS: [Provider; 14] = [
     Provider {
@@ -63,8 +62,8 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["google.com", "googlemail.com"],
         imap: "imap.gmail.com",
         smtp: ("smtp.gmail.com", 465),
-        note: "Google doesn’t take your usual password here. Make an app password for it, which needs \
-               2-Step Verification.",
+        note: "Google requires an app password instead of your usual password. To create one, you \
+               need 2-Step Verification.",
         help: "https://myaccount.google.com/apppasswords",
         ..NONE
     },
@@ -74,7 +73,7 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["icloud.com"],
         imap: "imap.mail.me.com",
         smtp: ("smtp.mail.me.com", 587),
-        note: "Apple doesn’t take your usual password here. Make an app-specific password for it.",
+        note: "Apple requires an app-specific password instead of your usual password.",
         help: "https://support.apple.com/102654",
         ..NONE
     },
@@ -92,8 +91,8 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["outlook.com"],
         imap: "outlook.office365.com",
         smtp: ("smtp.office365.com", 587),
-        note: "Microsoft only lets in programs that are registered there, and doesn’t take passwords from \
-               others. This one isn’t registered.",
+        note: "Microsoft accepts only apps that are registered with it, and no passwords from \
+               others. Mail isn’t registered.",
         is_impossible: true,
         ..NONE
     },
@@ -112,8 +111,8 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["yahoodns.net"],
         imap: "imap.mail.yahoo.com",
         smtp: ("smtp.mail.yahoo.com", 465),
-        note: "Yahoo doesn’t take your usual password here. Make an app password for it in the settings of \
-               your account.",
+        note: "Yahoo requires an app password instead of your usual password. Create one in your \
+               account settings.",
         help: "https://help.yahoo.com/kb/SLN15241.html",
         ..NONE
     },
@@ -122,8 +121,8 @@ const PROVIDERS: [Provider; 14] = [
         domains: &["aol.com"],
         imap: "imap.aol.com",
         smtp: ("smtp.aol.com", 465),
-        note: "AOL doesn’t take your usual password here. Make an app password for it in the settings of \
-               your account.",
+        note: "AOL requires an app password instead of your usual password. Create one in your \
+               account settings.",
         ..NONE
     },
     Provider {
@@ -132,7 +131,7 @@ const PROVIDERS: [Provider; 14] = [
         exchanges: &["messagingengine.com"],
         imap: "imap.fastmail.com",
         smtp: ("smtp.fastmail.com", 465),
-        note: "Fastmail doesn’t take your usual password here. Make an app password for it in its settings.",
+        note: "Fastmail requires an app password instead of your usual password. Create one in its settings.",
         ..NONE
     },
     Provider {
@@ -180,7 +179,7 @@ const PROVIDERS: [Provider; 14] = [
         domains: &["t-online.de", "magenta.de"],
         imap: "secureimap.t-online.de",
         smtp: ("securesmtp.t-online.de", 465),
-        note: "This needs the password for e-mail programs, which you can choose in the customer centre.",
+        note: "T-Online requires its separate password for email apps, which you can set in the customer center.",
         ..NONE
     },
     Provider {
@@ -195,8 +194,8 @@ const PROVIDERS: [Provider; 14] = [
         name: "Proton Mail",
         domains: &["proton.me", "protonmail.com", "pm.me"],
         exchanges: &["protonmail.ch"],
-        note: "Other programs can only use Proton Mail through its own program, Proton Mail Bridge. If that \
-               runs here, enter the servers and the password that it shows.",
+        note: "Other apps can connect only through Proton Mail Bridge. If it’s running on this \
+               computer, enter the servers and password that it shows.",
         ..NONE
     },
 ];
@@ -318,7 +317,7 @@ fn read_config(data: &[u8], address: &str) -> Option<Found> {
         provider: crate::codec::line(label, 60),
         note: match takes {
             true => String::new(),
-            false => "This provider may not take passwords from programs like this one.".into(),
+            false => "This provider may not allow sign-in with a password.".into(),
         },
         source: "provider",
         ..Found::default()

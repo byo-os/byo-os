@@ -289,7 +289,7 @@ fn towards(step: &Value) -> String {
     let places: Vec<&str> = places.split(',').map(str::trim).take(2).collect();
     match places.join(", ") {
         places if places.is_empty() => places,
-        places => format!(" towards {places}"),
+        places => format!(" toward {places}"),
     }
 }
 
@@ -323,7 +323,7 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
     };
     let along = |text: &str| match road.is_empty() {
         true => text.to_owned(),
-        false => format!("{text} along {road}"),
+        false => format!("{text} on {road}"),
     };
     let side = match modifier {
         m if m.ends_with("left") => "left",
@@ -332,9 +332,9 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
     };
     if kind == "arrive" {
         let text = match (stop, side) {
-            (Some(stop), _) => format!("You are at stop {stop}"),
-            (None, "") => "You are there".to_owned(),
-            (None, side) => format!("You are there. It is on the {side}"),
+            (Some(stop), _) => format!("Arrive at stop {stop}"),
+            (None, "") => "Arrive at your destination".to_owned(),
+            (None, side) => format!("Arrive at your destination on the {side}"),
         };
         return (text, "sf:flag.checkered fd:emblem-ok");
     }
@@ -348,14 +348,14 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
         return (onto("Leave the ferry"), icon);
     }
     if step["mode"].as_str() == Some("pushing bike") {
-        let text = along("Get off and push your bike");
+        let text = along("Walk your bike");
         return (text, "sf:figure.walk fd:go-up");
     }
     let turn = match modifier {
-        "uturn" => "Turn around".to_owned(),
-        "straight" | "" => "Go straight on".to_owned(),
+        "uturn" => "Make a U-turn".to_owned(),
+        "straight" | "" => "Continue straight".to_owned(),
         "slight left" | "slight right" => format!("Bear {side}"),
-        "sharp left" | "sharp right" => format!("Turn sharply {side}"),
+        "sharp left" | "sharp right" => format!("Take a sharp {side}"),
         _ => format!("Turn {side}"),
     };
     // Where one drives on the left, they turn the other way.
@@ -368,8 +368,8 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
         "depart" => (format!("Start on {road}"), arrow("")),
         "roundabout" | "rotary" => {
             let place = match text(&step["rotary_name"], 100) {
-                name if name.is_empty() => "In the roundabout".to_owned(),
-                name => format!("In the roundabout {name}"),
+                name if name.is_empty() => "At the roundabout".to_owned(),
+                name => format!("At the roundabout {name}"),
             };
             let text = match maneuver["exit"].as_u64() {
                 Some(exit) => onto(&format!("{place}, take exit {exit}")),
@@ -377,8 +377,8 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
             };
             (text, circle)
         }
-        "exit roundabout" | "exit rotary" => (onto("Leave the roundabout"), circle),
-        "roundabout turn" => (onto(&format!("In the roundabout: {}", lower(&turn))), icon),
+        "exit roundabout" | "exit rotary" => (onto("Exit the roundabout"), circle),
+        "roundabout turn" => (onto(&format!("At the roundabout, {}", lower(&turn))), icon),
         "merge" => (onto("Merge") + &towards(step), "sf:arrow.merge fd:go-up"),
         "on ramp" => (onto("Take the ramp") + &towards(step), icon),
         "off ramp" => {
@@ -390,7 +390,7 @@ fn instruction(step: &Value, stop: Option<usize>, was_ferry: bool) -> (String, &
         }
         "fork" if !side.is_empty() => (onto(&format!("Keep {side}")) + &towards(step), icon),
         "new name" | "continue" | "notification" if side.is_empty() && modifier != "uturn" => {
-            (along("Go on"), icon)
+            (along("Continue"), icon)
         }
         "end of road" => (
             onto(&format!("At the end of the road, {}", lower(&turn))),
@@ -451,12 +451,12 @@ fn read_route(route: &Value) -> Option<Route> {
 
 /// The best one first. There is at least one.
 pub fn read_routes(data: &[u8]) -> Result<Vec<Route>, String> {
-    let broken = || "The answer makes no sense.".to_owned();
+    let broken = || "The server sent an invalid response".to_owned();
     let all: Value = serde_json::from_slice(data).map_err(|_| broken())?;
     match all["code"].as_str() {
         Some("Ok") => {}
-        Some("NoRoute" | "NoSegment") => return Err("There is no way there.".into()),
-        Some("TooBig") => return Err("That is too much for the server.".into()),
+        Some("NoRoute" | "NoSegment") => return Err("No route found".into()),
+        Some("TooBig") => return Err("The route is too long for the server".into()),
         _ => return Err(broken()),
     }
     let routes = all["routes"].as_array().into_iter().flatten();
@@ -517,7 +517,7 @@ fn run(questions: &Receiver<Question>, tell: impl Fn(Answer)) {
 }
 
 fn get(url: &str) -> Result<Vec<u8>, String> {
-    let scheme = schemes(url).ok_or("The address of the server isn’t encrypted.")?;
+    let scheme = schemes(url).ok_or("The server address isn’t encrypted")?;
     let output = Command::new("curl")
         // First, so that nobody's settings count. It doesn't go to where the server sends it, as people
         // have only agreed to this one.
@@ -542,11 +542,11 @@ fn read_answer(mut data: Vec<u8>) -> Result<Vec<u8>, String> {
         200 => Ok(data),
         // OSRM says why there is no way.
         400 if data.starts_with(b"{") => Ok(data),
-        0 => Err("The server can’t be reached.".into()),
-        300..=399 => Err("The server isn’t at this address any more.".into()),
-        403 => Err("The server doesn’t answer this app.".into()),
-        429 => Err("The server is busy. Try again in a while.".into()),
-        status => Err(format!("The server has a problem ({status}).")),
+        0 => Err("The server can’t be reached".into()),
+        300..=399 => Err("The server is no longer at this address".into()),
+        403 => Err("The server refused access to this app".into()),
+        429 => Err("The server is busy. Try again later.".into()),
+        status => Err(format!("The server reported an error ({status})")),
     }
 }
 
@@ -674,13 +674,13 @@ mod tests {
         let expected = [
             "Start on Rua A",
             "Bear left onto Rua B",
-            "In the roundabout, take exit 2",
-            "You are there",
+            "At the roundabout, take exit 2",
+            "Arrive at your destination",
         ];
         assert_eq!(steps, expected);
         assert_eq!(route.steps[0].place, place(38.7, -9.1));
         let none = read_routes(br#"{"code":"NoRoute","message":"x"}"#);
-        assert_eq!(none.unwrap_err(), "There is no way there.");
+        assert_eq!(none.unwrap_err(), "No route found");
         assert!(read_routes(b"{}").is_err() && read_routes(b"").is_err());
         assert!(read_routes(br#"{"code":"Ok","routes":[]}"#).is_err());
     }
@@ -698,19 +698,19 @@ mod tests {
         };
         is(
             r#"{"name":"Rua A","ref":"N 6;E 1","maneuver":{"type":"turn","modifier":"sharp right"}}"#,
-            "Turn sharply right onto Rua A (N 6, E 1)",
+            "Take a sharp right onto Rua A (N 6, E 1)",
             "sf:arrow.turn.down.right ",
         );
         is(
             r#"{"name":"","ref":"A 1","destinations":"A 1: Porto, Braga, Vigo","exits":"12",
                 "maneuver":{"type":"off ramp","modifier":"slight right"}}"#,
-            "Take exit 12 onto A 1 towards Porto, Braga",
+            "Take exit 12 onto A 1 toward Porto, Braga",
             "sf:arrow.up.right ",
         );
         is(
             r#"{"name":"High Street","driving_side":"left","rotary_name":"Magic",
                 "maneuver":{"type":"rotary","exit":3,"modifier":"left"}}"#,
-            "In the roundabout Magic, take exit 3 onto High Street",
+            "At the roundabout Magic, take exit 3 onto High Street",
             "sf:arrow.clockwise ",
         );
         is(
@@ -720,7 +720,7 @@ mod tests {
         );
         is(
             r#"{"name":"","maneuver":{"type":"continue","modifier":"uturn"}}"#,
-            "Turn around",
+            "Make a U-turn",
             "sf:arrow.uturn.down ",
         );
         is(
@@ -730,15 +730,15 @@ mod tests {
         );
         is(
             r#"{"name":"","maneuver":{"type":"arrive","modifier":"right"}}"#,
-            "You are there. It is on the right",
+            "Arrive at your destination on the right",
             "sf:flag.checkered ",
         );
         is(
             r#"{"name":"","ref":"N 4","maneuver":{"type":"new name","modifier":"straight"}}"#,
-            "Go on along N 4",
+            "Continue on N 4",
             "sf:arrow.up ",
         );
-        assert_eq!(says(r#"{"maneuver":5}"#).0, "Go straight on");
+        assert_eq!(says(r#"{"maneuver":5}"#).0, "Continue straight");
     }
 
     #[test]
@@ -763,9 +763,9 @@ mod tests {
         let expected = [
             ("Take the ferry “X”", 0),
             ("Leave the ferry onto X", 0),
-            ("You are at stop 1", 0),
+            ("Arrive at stop 1", 0),
             ("Start on X", 1),
-            ("You are there", 1),
+            ("Arrive at your destination", 1),
         ];
         assert_eq!(steps.collect::<Vec<_>>(), expected);
     }

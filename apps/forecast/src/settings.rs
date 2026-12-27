@@ -7,14 +7,11 @@ pub const DOMAIN: &str = "weather";
 /// What a permission is if nobody has given it
 const ASK: &str = "ask";
 
-const TEMPERATURES: Control = Control::Select(&[
-    ("auto", "As usual here"),
-    ("c", "Celsius"),
-    ("f", "Fahrenheit"),
-]);
+const TEMPERATURES: Control =
+    Control::Select(&[("auto", "Automatic"), ("c", "Celsius"), ("f", "Fahrenheit")]);
 
 const WINDS: Control = Control::Select(&[
-    ("auto", "As usual here"),
+    ("auto", "Automatic"),
     ("kmh", "km/h"),
     ("mph", "mph"),
     ("ms", "m/s"),
@@ -41,12 +38,12 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "weather",
                 "true",
-                "Show in the menu bar",
-                "Once there is a place",
+                "Show weather in the menu bar",
+                "After you’ve added a place",
                 Control::Switch,
             )
             .of("panel"),
-            setting("provider", "met-norway", "Forecasts from", "", PROVIDERS),
+            setting("provider", "met-norway", "Forecast provider", "", PROVIDERS),
         ],
     },
     Card {
@@ -55,15 +52,15 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "forecast-allowed",
                 ASK,
-                "Getting forecasts",
-                "Sends roughly where your places are to a server",
+                "Get forecasts online",
+                "Sends the approximate location of your places to a server",
                 ONLINE,
             ),
             setting(
                 "search-allowed",
                 ASK,
-                "Searching for places",
-                "Sends what you look for to a server",
+                "Search for places online",
+                "Sends your search text to a server",
                 ONLINE,
             ),
         ],

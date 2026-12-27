@@ -30,7 +30,7 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
         (
             "cover",
             "sf:rectangle.fill fd:draw-rectangle-filled",
-            "Black out",
+            "Black Out",
         ),
     ],
 ];
@@ -115,7 +115,7 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
             |page| {
                 let space = [flag("flexible")];
                 page.put("toolbar-space", &format!("before{n}"), &space);
-                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Hiding", 0)];
+                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Redaction", 0)];
                 for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {
                     let props = about(label, priority);
                     page.put_with("button-group", &format!("group{n}-{i}"), &props, |page| {
@@ -138,23 +138,23 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
                     flag_if(&mut props, "disabled", is_disabled);
                     page.put("color-well", &format!("color{n}"), &props);
                 });
-                let item = [val("label", "Width"), val("priority", "5")];
+                let item = [val("label", "Line Width"), val("priority", "5")];
                 page.put_with("toolbar-item", &format!("item{n}-width"), &item, |page| {
                     let mut props = vec![
                         val("options", WIDTHS),
                         val("variant", "bubble"),
                         flag("solid"),
                         val("value", &*pen.width),
-                        val("label", "Width"),
+                        val("label", "Line Width"),
                     ];
                     flag_if(&mut props, "disabled", is_disabled);
                     page.put("select", &format!("width{n}"), &props);
                 });
-                let props = about("Filled shapes", 1);
+                let props = about("Filled Shapes", 1);
                 page.put_with("button-group", &format!("group{n}-fill"), &props, |page| {
                     let icon = "sf:square.fill fd:fill-color";
                     let flags = [("selected", pen.is_filled), ("disabled", is_disabled)];
-                    button(page, &format!("do{n}-fill"), icon, "Filled shapes", &flags);
+                    button(page, &format!("do{n}-fill"), icon, "Filled Shapes", &flags);
                 });
                 let mut props = about("Undo", 3);
                 props.push(flag("separators"));
@@ -165,7 +165,7 @@ pub fn draw(n: u64, pen: &Pen, can: &Can) -> Part {
                     for (name, icon, label, can) in [
                         ("undo", undo, "Undo", can.undo),
                         ("redo", redo, "Redo", can.redo),
-                        ("delete", bin, "Delete the mark", can.delete),
+                        ("delete", bin, "Delete Annotation", can.delete),
                     ] {
                         button(
                             page,

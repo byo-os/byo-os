@@ -182,7 +182,7 @@ impl Entry {
 
     fn title(&self) -> String {
         match self.sides {
-            (width, height) if width > 0 => format!("Picture, {width} × {height}"),
+            (width, height) if width > 0 => format!("Image, {width} × {height}"),
             _ => self.title.clone(),
         }
     }
@@ -195,7 +195,7 @@ impl Entry {
         };
         match self.kind {
             Kind::Color => self.color().unwrap_or_default(),
-            Kind::Picture => "Picture".to_owned(),
+            Kind::Picture => "Image".to_owned(),
             Kind::Files => {
                 let text = self.text();
                 let mut names = text.lines().map(|p| p.trim_end_matches('/'));
@@ -455,7 +455,7 @@ mod tests {
             Kind::Link
         );
         let picture = vec![form("text/html", "<img>"), form("image/png", "x")];
-        assert_eq!(kind(picture), is(Kind::Picture, "Picture"));
+        assert_eq!(kind(picture), is(Kind::Picture, "Image"));
         assert_eq!(kind(vec![form("text/html", "<b>")]), None);
     }
 

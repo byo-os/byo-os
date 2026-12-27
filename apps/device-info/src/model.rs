@@ -42,7 +42,7 @@ pub const SECTIONS: [(&str, &str, &str); 15] = [
     ("pci", "PCI", "sf:puzzlepiece.extension.fill fd:audio-card"),
     (
         "input",
-        "Input devices",
+        "Input Devices",
         "sf:keyboard.fill fd:input-keyboard",
     ),
     ("battery", "Battery", "sf:battery.100 fd:battery"),
@@ -193,7 +193,7 @@ pub fn hertz(count: u64) -> String {
 }
 
 pub fn percent(share: f64) -> String {
-    format!("{:.0} %", share * 100.0)
+    format!("{:.0}%", share * 100.0)
 }
 
 pub fn celsius(degrees: f64) -> String {

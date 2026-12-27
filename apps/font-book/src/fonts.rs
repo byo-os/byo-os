@@ -41,7 +41,7 @@ pub fn table_of(props: &[Prop]) -> Result<String, String> {
     if let Some(text) = get(props, "text") {
         return Ok(text.to_owned());
     }
-    let path = get(props, "path").ok_or("there is no answer")?;
+    let path = get(props, "path").ok_or("The fonts can’t be loaded")?;
     let data = byo::memory::read(path, MAX_TABLE).map_err(|e| e.to_string())?;
     String::from_utf8(data).map_err(|e| e.to_string())
 }
@@ -157,13 +157,13 @@ impl Details {
         const TEXTS: [(&str, &str); 9] = [
             ("version", "Version"),
             ("designer", "Designer"),
-            ("designer-url", "Website of the designer"),
-            ("maker", "Made by"),
+            ("designer-url", "Designer website"),
+            ("maker", "Manufacturer"),
             ("maker-url", "Website"),
             ("description", "Description"),
             ("copyright", "Copyright"),
             ("license", "License"),
-            ("license-url", "More about the license"),
+            ("license-url", "License website"),
         ];
         let text = |name: &str| get(props, name).unwrap_or_default().to_owned();
         let axes = Table::read(get(props, "axes").unwrap_or_default());

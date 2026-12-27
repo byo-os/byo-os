@@ -127,7 +127,7 @@ fn an_archive_like_a_folder() {
     let login = t.asked("login");
     assert_eq!(login.prop("password"), "wrong");
     t.answer("login", &login, "error=login");
-    t.wait_for("isn't the right password");
+    t.wait_for("Incorrect password");
     t.send("!change 0 files:v1-say-password value=right entered");
     let login = t.asked("login");
     assert_eq!(login.prop("password"), "right");
@@ -252,7 +252,7 @@ fn changing_what_is_in_it() {
     let remove = t.asked("remove");
     assert_eq!(remove.prop("places"), format!("{place}/x.txt"));
     t.answer("remove", &remove, "error=denied");
-    t.wait_for("You aren't allowed to do that");
+    t.wait_for("You don’t have permission to do this");
     t.send("!press 1 files:v1-say-no");
 
     // Another name, which is taken
@@ -365,7 +365,7 @@ fn without_a_connection() {
     t.send(&format!("?expand 0 app:f kind=file-view path=\"{place}\""));
     let list = t.asked("list");
     t.answer("list", &list, "error=offline");
-    t.wait_for("There is no connection");
+    t.wait_for("No connection");
     // Once it is back, the source says that everything is different.
     t.send("+file-source s:main scheme=fake can=read");
     let list = t.asked("list");
@@ -373,14 +373,14 @@ fn without_a_connection() {
     t.wait_for("x.txt");
 
     t.send("?expand 1 app:g kind=file-view path=\"other://host/x\"");
-    t.wait_for("Nothing that can show this is running");
+    t.wait_for("The service for this location isn’t running");
     // If the source ends, so does what waits for it.
     t.send(&format!(
         "?expand 2 app:h kind=file-view path=\"{place}/docs\""
     ));
     t.asked("list");
     t.send("-file-source s:main");
-    t.wait_for("The program that shows these files has ended");
+    t.wait_for("The service that provides these files quit");
 }
 
 #[test]

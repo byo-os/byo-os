@@ -25,13 +25,13 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
-            ("new", "New session…", "Ctrl+N"),
-            ("here", "New session in the same folder", "Ctrl+Shift+N"),
-            ("earlier", "Look for earlier sessions", "Ctrl+Shift+E"),
+            ("new", "New Session…", "Ctrl+N"),
+            ("here", "New Session in Same Folder", "Ctrl+Shift+N"),
+            ("earlier", "Show Earlier Sessions", "Ctrl+Shift+E"),
             LINE,
-            ("attach", "Attach files…", "Ctrl+Shift+A"),
+            ("attach", "Attach Files…", "Ctrl+Shift+A"),
             LINE,
-            ("forget", "Remove from this list", ""),
+            ("forget", "Remove from List", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -41,41 +41,41 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         "Edit",
         &[
-            ("copy-answer", "Copy last answer", "Ctrl+Shift+C"),
-            ("copy-all", "Copy conversation", ""),
-            ("paste-files", "Paste picture or files", "Ctrl+Alt+V"),
+            ("copy-answer", "Copy Last Answer", "Ctrl+Shift+C"),
+            ("copy-all", "Copy Conversation", ""),
+            ("paste-files", "Paste Image or Files", "Ctrl+Alt+V"),
             LINE,
-            ("find", "Find session", "Ctrl+F"),
+            ("find", "Find Session…", "Ctrl+F"),
         ],
     ),
     (
         "Session",
         &[
             ("stop", "Stop", "Ctrl+."),
-            ("waiting", "Go to one that waits for you", "Ctrl+J"),
+            ("waiting", "Go to Waiting Session", "Ctrl+J"),
             LINE,
-            ("next", "Next session", "Ctrl+Alt+Down"),
-            ("previous", "Previous session", "Ctrl+Alt+Up"),
-            ("end", "Go to the end", "Ctrl+Down"),
+            ("next", "Next Session", "Ctrl+Alt+Down"),
+            ("previous", "Previous Session", "Ctrl+Alt+Up"),
+            ("end", "Scroll to End", "Ctrl+Down"),
         ],
     ),
     (
         "Agent",
         &[
-            ("sign-in", "Sign in…", ""),
-            ("sign-out", "Sign out", ""),
+            ("sign-in", "Sign In…", ""),
+            ("sign-out", "Sign Out", ""),
             LINE,
-            ("add", "Add an agent…", ""),
-            ("registry", "Add from the registry…", ""),
-            ("agents", "Agents…", "Ctrl+Shift+G"),
+            ("add", "Add Agent…", ""),
+            ("registry", "Add from Registry…", ""),
+            ("agents", "Manage Agents", "Ctrl+Shift+G"),
         ],
     ),
     (
         "View",
         &[
-            ("thoughts", "Show thoughts", "Ctrl+Shift+T"),
+            ("thoughts", "Show Thoughts", "Ctrl+Shift+T"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
@@ -339,13 +339,13 @@ fn bar(app: &App) -> Vec<Part> {
         all.push(icon(
             "earlier",
             "sf:clock fd:document-open-recent",
-            "Earlier sessions",
+            "Earlier Sessions",
         ));
     }
     all.push(icon(
         "new",
         "sf:square.and.pencil fd:document-new",
-        "New session",
+        "New Session",
     ));
     all
 }
@@ -367,7 +367,7 @@ fn side(app: &App) -> Vec<Part> {
     let mut all = vec![top, find];
     // The toolbar isn't there then.
     if app.is_narrow() {
-        all.push(button("do-new-too", "New session", "default", false));
+        all.push(button("do-new-too", "New Session", "default", false));
     }
     all
 }
@@ -434,11 +434,14 @@ fn list(app: &mut App, page: &mut Page) {
 fn session_row(id: &str, key: u64, chat: &Chat, app: &App, page: &mut Page) {
     let is_asking = app.asks.iter().any(|a| a.session == Some(key));
     let (icon, state) = match (&chat.state, is_asking) {
-        (_, true) => ("sf:hand.raised fd:dialog-question", "Waits for you"),
-        (State::Working, _) => ("sf:hourglass fd:content-loading", "Works"),
-        (State::Starting, _) => ("sf:hourglass fd:content-loading", "Starts"),
-        (State::SignedOut, _) => ("sf:person.crop.circle fd:avatar-default", "Sign in"),
-        (State::Broken(_), _) => ("sf:exclamationmark.triangle fd:dialog-warning", "Has ended"),
+        (_, true) => ("sf:hand.raised fd:dialog-question", "Waiting for you"),
+        (State::Working, _) => ("sf:hourglass fd:content-loading", "Working…"),
+        (State::Starting, _) => ("sf:hourglass fd:content-loading", "Starting…"),
+        (State::SignedOut, _) => (
+            "sf:person.crop.circle fd:avatar-default",
+            "Sign-in required",
+        ),
+        (State::Broken(_), _) => ("sf:exclamationmark.triangle fd:dialog-warning", "Ended"),
         (State::Ready, _) if chat.is_unread => ("sf:checkmark.circle fd:emblem-default", "Done"),
         (State::Ready | State::Asleep, _) => ("", ""),
     };
@@ -482,7 +485,7 @@ fn talk(app: &mut App, page: &mut Page) {
     let from = items.len().saturating_sub(chat.shown);
     let mut parts = Vec::new();
     if from > 0 {
-        parts.push(button("do-more", "Show earlier", "ghost", false));
+        parts.push(button("do-more", "Show Earlier", "ghost", false));
     }
     let mut cx = Context {
         terminals: &app.terminals,
@@ -535,15 +538,15 @@ fn empty() -> Vec<Part> {
     let title = "text-lg font-semibold text-fg text-center w-full";
     let note = "text-sm text-fg-muted text-center w-full";
     let about = "Agents such as Claude Code and Codex work in a folder on this computer. They can \
-                 read and change what is in it, and run programs, so choose one that you have a \
-                 copy of.";
+                 read and change its files and run programs, so choose a folder that you have a \
+                 backup of.";
     vec![
         icon,
-        text("empty-title", "Have an agent do something", title),
+        text("empty-title", "Start a Session", title),
         text("empty-note", about, note),
         Part::new("view", "empty-buttons", |id, page| {
             page.view(id, "w-full flex-row justify-center pt-2", |page| {
-                let props = [val("label", "New session…"), val("variant", "primary")];
+                let props = [val("label", "New Session…"), val("variant", "primary")];
                 page.put("button", "do-new-here", &props);
             });
         }),
@@ -572,8 +575,8 @@ fn foot(app: &App) -> Vec<Part> {
     if !chat.queue.is_empty() {
         let first = words::line(&chat.queue[0].text, 100);
         let note = match chat.queue.len() {
-            1 => format!("Sent when it is done: {first}"),
-            n => format!("{n} messages are sent when it is done. The next one: {first}"),
+            1 => format!("Will be sent when the agent is done: {first}"),
+            n => format!("{n} messages will be sent when the agent is done. Next: {first}"),
         };
         all.push(text(
             "queue",
@@ -631,7 +634,7 @@ fn composer(app: &App) -> Vec<Part> {
         }));
     }
     let hint = format!(
-        "Message to {}, with @ for files",
+        "Message {}. Type @ to add files",
         app.agent_name(&chat.agent)
     );
     let field = [
@@ -653,7 +656,7 @@ fn composer(app: &App) -> Vec<Part> {
         page.view(id, "w-full flex-row flex-wrap items-center gap-2", |page| {
             let attach = [
                 val("icon", "sf:paperclip fd:mail-attachment"),
-                val("label", "Attach files"),
+                val("label", "Attach Files"),
                 val("size", "sm"),
                 val("variant", "ghost"),
             ];
@@ -675,7 +678,7 @@ fn composer(app: &App) -> Vec<Part> {
                 val(
                     "label",
                     if chat.state == State::Working {
-                        "Send after"
+                        "Queue"
                     } else {
                         "Send"
                     },
@@ -775,18 +778,18 @@ fn sheet(app: &mut App, page: &mut Page) {
         return;
     };
     let (title, size, focus) = match sheet {
-        Sheet::New { .. } => ("New session", (460, 360), "new-folder"),
-        Sheet::SignIn { .. } => ("Sign in", (460, 420), "sheet-body"),
-        Sheet::Terminal { .. } => ("Sign in", (720, 520), "term-login"),
-        Sheet::Add { .. } => ("Add an agent", (460, 420), "add-name"),
-        Sheet::Registry { .. } => ("Add from the registry", (520, 540), "reg-find"),
+        Sheet::New { .. } => ("New Session", (460, 360), "new-folder"),
+        Sheet::SignIn { .. } => ("Sign In", (460, 420), "sheet-body"),
+        Sheet::Terminal { .. } => ("Sign In", (720, 520), "term-login"),
+        Sheet::Add { .. } => ("Add Agent", (460, 420), "add-name"),
+        Sheet::Registry { .. } => ("Add from Registry", (520, 540), "reg-find"),
         Sheet::Agents => ("Agents", (460, 460), "sheet-body"),
-        Sheet::Address(_) => ("Open a link", (460, 260), "sheet-body"),
+        Sheet::Address(_) => ("Open Link", (460, 260), "sheet-body"),
         Sheet::Quit => {
             if app.view.has_sheet.is_none() {
-                Alert::new("End anyway?")
-                    .text("An agent still works. It is stopped if you end this now.")
-                    .danger("yes", "End")
+                Alert::new("Quit Agents?")
+                    .text("An agent is still working. It will be stopped if you quit now.")
+                    .danger("yes", "Quit")
                     .cancel()
                     .with("app-id", APP)
                     .parent("w")
@@ -912,18 +915,21 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str) -> Vec<Part> {
         (Some(way), _) => {
             let note = match way[0].as_str() {
                 "npx" | "uvx" => {
-                    "This isn’t installed here, so it is downloaded first, by this command:"
+                    "This agent isn’t installed. It will be downloaded and started with this command:"
                 }
-                _ => "It is started with this command:",
+                _ => "The agent will be started with this command:",
             };
             (Agent::command(way), note.to_owned())
         }
         (None, Some(agent)) => {
             let ways: Vec<_> = agent.ways.iter().map(|w| Agent::command(w)).collect();
-            let note = format!("{} isn’t installed. It would be started with:", agent.name);
+            let note = format!(
+                "{} isn’t installed. Once installed, it starts with:",
+                agent.name
+            );
             (ways.join("\nor "), note)
         }
-        (None, None) => (String::new(), "Choose an agent.".to_owned()),
+        (None, None) => (String::new(), "Choose an agent".to_owned()),
     };
     let mut all = vec![
         select,
@@ -932,8 +938,8 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str) -> Vec<Part> {
         text("new-command", &command, MONO),
         text(
             "new-warning",
-            "It can read and change what is in the folder, and it is a program like any other: \
-             not everything that it does goes through this app.",
+            "The agent can read and change everything in this folder. Like any other program, it can also \
+             do things without going through this app.",
             SMALL,
         ),
     ];
@@ -945,7 +951,7 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str) -> Vec<Part> {
     all.push(space());
     let yes = if way.is_some() { "primary" } else { "" };
     all.push(buttons(&[
-        ("add", "Add an agent…", "ghost"),
+        ("add", "Add Agent…", "ghost"),
         ("no", "Cancel", "default"),
         ("yes", "Start", yes),
     ]));
@@ -968,17 +974,18 @@ fn sign_in_sheet(app: &App, number: u64, error: &str, is_waiting: bool) -> Vec<P
     ) {
         all.push(ask);
     } else if is_waiting {
-        let note = format!("{name} is waiting. Go on in the browser, if it has opened one.");
+        let note = format!("{name} is waiting. If a browser window opened, continue there.");
         all.push(text("sheet-note", &note, NOTE));
     } else {
         let note = format!(
-            "{name} does this itself, and keeps what it needs for that. This app doesn’t get to \
-             know your password or key."
+            "{name} handles signing in itself, and stores what it needs. This app never sees your \
+             password or key."
         );
         all.push(text("sheet-note", &note, NOTE));
         let methods = link.map(|l| l.methods.as_slice()).unwrap_or_default();
         if methods.is_empty() {
-            let note = "It doesn’t say how. Start it in a terminal once to sign in.";
+            let note =
+                "This agent doesn’t say how to sign in. Run it once in a terminal to sign in.";
             all.push(text("sheet-none", note, NOTE));
         }
         all.push(Part::new("scroll-view", "ways-scroll", |_, page| {
@@ -1011,7 +1018,7 @@ fn way_to_sign_in(i: usize, method: &crate::link::Method, page: &mut Page) {
                     .map(|(name, value)| format!(", with {name}={value}"));
                 let what = match words.split_first() {
                     Some((first, rest)) => words::command(first, rest),
-                    None => "nothing more".to_owned(),
+                    None => "no arguments".to_owned(),
                 };
                 let what = format!("In a terminal: {what}{}", variables.collect::<String>());
                 page.text(&format!("ways-{i}-how"), &words::reveal(&what), SMALL);
@@ -1062,8 +1069,8 @@ fn field(id: &'static str, hint: &str, more: &[Prop]) -> Part {
 }
 
 fn add_sheet(error: &str) -> Vec<Part> {
-    let note = "Any program that speaks the Agent Client Protocol over stdin and stdout. Its \
-                website says with which command.";
+    let note = "Add any program that supports the Agent Client Protocol over stdin and stdout. Its \
+                website should list the command.";
     let several = [flag("multiline"), val("rows", "3")];
     let mut all = vec![
         text("sheet-note", note, NOTE),
@@ -1071,14 +1078,14 @@ fn add_sheet(error: &str) -> Vec<Part> {
         field("add-command", "Command, such as my-agent --acp", &[]),
         field(
             "add-variables",
-            "Variables, such as NAME=value, one per line",
+            "Environment variables, such as NAME=value, one per line",
             &several,
         ),
     ];
     all.extend(error_text(error));
     all.push(space());
     all.push(buttons(&[
-        ("registry", "From the registry…", "ghost"),
+        ("registry", "From Registry…", "ghost"),
         ("no", "Cancel", "default"),
         ("yes", "Add", "primary"),
     ]));
@@ -1099,13 +1106,13 @@ fn registry_sheet(
     query: &str,
     chosen: Option<&String>,
 ) -> Vec<Part> {
-    let note = "Agents of the registry of the Agent Client Protocol. Others have made them, and \
-                nobody here has checked them. They are downloaded when they are started.";
+    let note = "Agents from the Agent Client Protocol registry. They’re made by third parties, and \
+                nobody at BYO/OS has reviewed them. They’re downloaded when you start them.";
     let mut all = vec![text("sheet-note", note, NOTE)];
     let mut yes = "";
     match found {
         None => {
-            all.push(text("reg-wait", "Getting the list…", NOTE));
+            all.push(text("reg-wait", "Loading list…", NOTE));
             all.push(space());
         }
         Some(Err(e)) => {
@@ -1178,7 +1185,7 @@ fn agents_sheet(app: &App) -> Vec<Part> {
     vec![
         list,
         buttons(&[
-            ("registry", "From the registry…", "ghost"),
+            ("registry", "From Registry…", "ghost"),
             ("add", "Add…", "default"),
             ("no", "Done", "primary"),
         ]),
@@ -1188,7 +1195,9 @@ fn agents_sheet(app: &App) -> Vec<Part> {
 fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
     let launch = agent.launch(None);
     let (command, note) = match &launch {
-        Some((_, way)) if way[0] == "npx" || way[0] == "uvx" => (Agent::command(way), "Downloaded"),
+        Some((_, way)) if way[0] == "npx" || way[0] == "uvx" => {
+            (Agent::command(way), "Downloaded on start")
+        }
         Some((_, way)) => (Agent::command(way), "Installed"),
         None => (Agent::command(&agent.ways[0]), "Not installed"),
     };
@@ -1214,8 +1223,8 @@ fn agent_row(id: &str, i: usize, agent: &Agent, page: &mut Page) {
 fn address_sheet(address: &str) -> Vec<Part> {
     let can_open = crate::is_website(address);
     let note = match can_open {
-        true => "The agent has written this link. It goes to:",
-        false => "The agent has written this link. It isn’t a website, so it can only be copied:",
+        true => "This link was written by the agent. It leads to:",
+        false => "This link was written by the agent. It isn’t a website, so you can only copy it:",
     };
     let all = Part::new("scroll-view", "address-scroll", |_, page| {
         page.scroll("address", SCROLLED, "flex-col px-dialog", |page| {

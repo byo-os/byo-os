@@ -197,10 +197,10 @@ impl Agent {
                 .ok()
                 .and_then(|v| bus::text(&v).map(|t| clean(t, 100)))
         });
-        reply.unwrap_or_else(|| "a device".to_owned())
+        reply.unwrap_or_else(|| "Unknown device".to_owned())
     }
 
-    fn show(&self, summary: &str, body: &str, can_answer: bool) -> String {
+    fn show(&self, summary: &str, body: &str, answers: Option<[&str; 2]>) -> String {
         let id = {
             let mut last = self.last.lock().expect("nobody panics with it");
             *last += 1;
@@ -214,9 +214,9 @@ impl Agent {
         ];
         self.out.batch(|em| {
             em.upsert_with("notification", &id, &props, |em| {
-                if can_answer {
-                    em.upsert("action", &format!("{id}-yes"), &[val("label", "Yes")])?;
-                    em.upsert("action", &format!("{id}-no"), &[val("label", "No")])?;
+                if let Some([yes, no]) = answers {
+                    em.upsert("action", &format!("{id}-yes"), &[val("label", yes)])?;
+                    em.upsert("action", &format!("{id}-no"), &[val("label", no)])?;
                 }
                 Ok(())
             })
@@ -224,8 +224,8 @@ impl Agent {
         id
     }
 
-    async fn ask(&self, summary: &str, body: &str) -> Result<(), Refusal> {
-        let id = self.show(summary, body, true);
+    async fn ask(&self, summary: &str, body: &str, answers: [&str; 2]) -> Result<(), Refusal> {
+        let id = self.show(summary, body, Some(answers));
         let (sender, answer) = oneshot::channel();
         {
             let mut asked = self.asked.lock().expect("nobody panics with it");
@@ -264,8 +264,9 @@ impl Agent {
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
         let code = format!("{:03} {:03}", passkey / 1000, passkey % 1000);
-        let body = format!("Does it show {code}?");
-        self.ask(&format!("Pair with {name}?"), &body).await
+        let body = format!("Make sure that the device shows the code {code}.");
+        self.ask(&format!("Pair with “{name}”?"), &body, ["Pair", "Cancel"])
+            .await
     }
 
     async fn request_authorization(
@@ -274,7 +275,8 @@ impl Agent {
         device: OwnedObjectPath,
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
-        self.ask(&format!("Pair with {name}?"), "").await
+        self.ask(&format!("Pair with “{name}”?"), "", ["Pair", "Cancel"])
+            .await
     }
 
     async fn authorize_service(
@@ -284,7 +286,12 @@ impl Agent {
         _uuid: String,
     ) -> Result<(), Refusal> {
         let name = self.name_of(connection, &device).await;
-        self.ask(&format!("Let {name} connect?"), "").await
+        self.ask(
+            &format!("Allow “{name}” to connect?"),
+            "",
+            ["Allow", "Don’t Allow"],
+        )
+        .await
     }
 
     async fn display_passkey(
@@ -297,8 +304,8 @@ impl Agent {
         // It comes again for every key.
         if entered == 0 {
             let name = self.name_of(connection, &device).await;
-            let body = format!("Type {passkey:06} on it, and Enter.");
-            self.show(&format!("Pair with {name}"), &body, false);
+            let body = format!("Type {passkey:06} on the device, then press Enter.");
+            self.show(&format!("Pair with “{name}”"), &body, None);
         }
     }
 
@@ -309,8 +316,8 @@ impl Agent {
         code: String,
     ) {
         let name = self.name_of(connection, &device).await;
-        let body = format!("Type {} on it, and Enter.", clean(&code, 20));
-        self.show(&format!("Pair with {name}"), &body, false);
+        let body = format!("Type {} on the device, then press Enter.", clean(&code, 20));
+        self.show(&format!("Pair with “{name}”"), &body, None);
     }
 
     /// Old devices without a display have this one.

@@ -22,7 +22,7 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("add", "Add place", "Ctrl+N"),
+            ("add", "Add Place", "Ctrl+N"),
             ("share", "Share…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
@@ -36,27 +36,27 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("undo", "Undo", "Ctrl+Z"),
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
-            ("delete", "Remove place", "Ctrl+Backspace"),
+            ("delete", "Remove Place", "Ctrl+Backspace"),
         ],
     ),
     ("Place", &PLACE),
     (
         "View",
         &[
-            ("refresh", "Look for a newer forecast", "Ctrl+R"),
+            ("refresh", "Refresh", "Ctrl+R"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Alt+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Alt+F"),
         ],
     ),
 ];
 
 const PLACE: [Item; 6] = [
-    ("panel", "Show in the menu bar", ""),
+    ("panel", "Show in Menu Bar", ""),
     ("rename", "Rename", ""),
     LINE,
-    ("up", "Move up", "Ctrl+Alt+Up"),
-    ("down", "Move down", "Ctrl+Alt+Down"),
+    ("up", "Move Up", "Ctrl+Alt+Up"),
+    ("down", "Move Down", "Ctrl+Alt+Down"),
     LINE,
 ];
 
@@ -206,11 +206,11 @@ fn toolbar(app: &App) -> Vec<Part> {
     // In a narrow window, there is only the sidebar or the rest.
     let toggle = (!app.is_narrow()).then(|| split::toggle("nav"));
     let rest = [
-        button("add", ADD, "Add place", app.is_adding),
+        button("add", ADD, "Add Place", app.is_adding),
         Part::new("toolbar-space", "space", |id, page| {
             page.put("toolbar-space", id, &[flag("flexible")]);
         }),
-        button("refresh", REFRESH, "Look for a newer forecast", false),
+        button("refresh", REFRESH, "Refresh", false),
         share::button("do-share", can(app, "share")),
     ];
     toggle.into_iter().chain(rest).collect()
@@ -324,20 +324,20 @@ fn without(app: &App, weather: &Weather) -> Part {
     let trouble = words::trouble(&weather.trouble);
     match &*weather.state {
         "not-allowed" => {
-            let more = "Forecasts are from a server, which nobody has asked yet.";
-            let action = Some(("do-allow", "Get the forecast…"));
-            nothing(UNKNOWN, "There is no forecast yet", more, action)
+            let more = "Forecasts come from an online server. You have to allow this first.";
+            let action = Some(("do-allow", "Get Forecast…"));
+            nothing(UNKNOWN, "No Forecast", more, action)
         }
         "trouble" => {
             let more = app.next_try(weather);
-            let action = can(app, "refresh").then_some(("do-refresh-now", "Try again"));
+            let action = can(app, "refresh").then_some(("do-refresh-now", "Try Again"));
             let name = match &*weather.trouble {
                 "offline" => OFFLINE,
                 _ => UNKNOWN,
             };
             nothing(name, trouble, &more, action)
         }
-        _ => nothing(UNKNOWN, "Getting the forecast…", "", None),
+        _ => nothing(UNKNOWN, "Loading forecast…", "", None),
     }
 }
 
@@ -391,11 +391,11 @@ fn note(app: &App, weather: &Weather) -> Option<Part> {
                 Some(since) => format!("{trouble} This is the forecast from {since}."),
                 None => trouble.to_owned(),
             };
-            let action = can(app, "refresh").then_some(("do-refresh-now", "Try again"));
+            let action = can(app, "refresh").then_some(("do-refresh-now", "Try Again"));
             (OFFLINE, text, action)
         }
         "not-allowed" => {
-            let text = "Nobody asks for newer forecasts.".to_owned();
+            let text = "Forecast updates are turned off.".to_owned();
             (UNKNOWN, text, Some(("do-allow", "Allow…")))
         }
         _ if !app.note.is_empty() => (REFRESH, app.note.clone(), None),
@@ -416,7 +416,7 @@ fn note(app: &App, weather: &Weather) -> Option<Part> {
 fn hours(weather: &Weather) -> Part {
     let shown = &weather.hours[..weather.hours.len().min(HOURS)];
     Part::new("form-group", "hours", |id, page| {
-        form::card(id, "Next hours", page, |page| {
+        form::card(id, "Hourly forecast", page, |page| {
             form::plain_row("hours-row", page, |page| {
                 let props = [
                     val("direction", "horizontal"),
@@ -470,7 +470,7 @@ fn days(app: &App, weather: &Weather) -> Part {
     let high = weather.days.iter().map(|d| d.high).max().unwrap_or(0);
     let is_narrow = app.is_narrow();
     Part::new("form-group", "days", |id, page| {
-        form::card(id, "Next days", page, |page| {
+        form::card(id, "Daily forecast", page, |page| {
             for (i, day) in weather.days.iter().enumerate() {
                 let label = words::day(day.date, today);
                 form::plain_row(&format!("day-{i}"), page, |page| {
@@ -557,7 +557,7 @@ fn details(weather: &Weather, now: &Now) -> Part {
             with(&now.pressure, " hPa"),
         ),
         (
-            "UV index without clouds",
+            "Clear-sky UV index",
             "sf:sun.max fd:weather-clear",
             with(&now.uv, ""),
         ),
@@ -565,7 +565,7 @@ fn details(weather: &Weather, now: &Now) -> Part {
     rows.extend(weather.days.first().map(words::sun).unwrap_or_default());
     rows.retain(|(_, _, value)| !value.is_empty());
     Part::new("form-group", "details", |id, page| {
-        form::card(id, "Now", page, |page| {
+        form::card(id, "Current conditions", page, |page| {
             for (i, (label, name, value)) in rows.iter().enumerate() {
                 let id = format!("detail-{i}");
                 form::row_with_icon(&id, name, label, "", page, |page| {
@@ -582,7 +582,9 @@ fn credit(app: &App, weather: &Weather) -> Part {
     let mut lines = Vec::new();
     if let Some(checked) = weather.checked {
         let since = words::since(checked, app.now);
-        lines.push(format!("As of {since}, rounded and summarized by day."));
+        lines.push(format!(
+            "As of {since}. Values are rounded and summarized by day."
+        ));
     }
     lines.extend(words::zone(weather));
     let lines = lines.join(" ");
@@ -605,12 +607,12 @@ fn adding(app: &App) -> Vec<Part> {
     let mut all = vec![Part::new("view", "add-head", |id, page| {
         page.view(id, "w-full shrink-0 flex-col gap-1", |page| {
             let title = if is_first {
-                "Where do you want to know the weather?"
+                "Add a place to see its weather"
             } else {
                 "Add a place"
             };
             page.text("add-title", title, "text-xl font-bold text-fg w-full");
-            let text = "Type a town and press Enter. Nothing is sent while you type.";
+            let text = "Enter the name of a town and press Enter. Nothing is sent while you type.";
             page.text("add-text", text, "text-sm text-fg-muted w-full");
         });
     })];
@@ -634,7 +636,7 @@ fn adding(app: &App) -> Vec<Part> {
     }
     if !app.found.is_empty() {
         all.push(Part::new("form-group", "found", |id, page| {
-            form::card(id, "Found", page, |page| {
+            form::card(id, "Results", page, |page| {
                 for (i, found) in app.found.iter().enumerate() {
                     let detail = shorten(&found.detail, 60);
                     form::row(&format!("found-{i}"), &found.label, &detail, page, |page| {
@@ -733,7 +735,7 @@ pub fn place_menu(app: &App, event: &[Prop], page: &mut Page) {
     let at: Vec<_> = at.collect();
     page.put_with("popup", "popup", &at, |page| {
         items(app, "pop", "place", &PLACE, page);
-        items(app, "pop", "more", &[("delete", "Remove place", "")], page);
+        items(app, "pop", "more", &[("delete", "Remove Place", "")], page);
     });
 }
 

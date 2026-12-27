@@ -27,7 +27,7 @@ pub const SIZES: [(u32, &str); 5] = [
     (48, "Small"),
     (64, "Medium"),
     (96, "Large"),
-    (128, "Very large"),
+    (128, "Extra Large"),
     (192, "Huge"),
 ];
 
@@ -219,7 +219,7 @@ impl View {
             ("modified", "Modified", describe_time(entry.modified, &now)),
             ("created", "Created", describe_time(created, &now)),
             ("where", "Where", folder),
-            ("link", "Link to", leads_to.unwrap_or_default()),
+            ("link", "Original", leads_to.unwrap_or_default()),
         ];
         page.view(&id("facts"), "w-full flex-col gap-1", |page| {
             for (name, label, value) in facts.iter().filter(|(.., v)| !v.is_empty()) {
@@ -244,8 +244,8 @@ impl View {
         let mode = info.permissions().mode();
         page.view(&id("rights"), "w-full flex-col gap-2 pt-1", |page| {
             for (name, label, is_on) in [
-                ("locked", "Can't be changed", mode & 0o200 == 0),
-                ("runs", "Can be run as a program", mode & 0o100 != 0),
+                ("locked", "Locked", mode & 0o200 == 0),
+                ("runs", "Executable", mode & 0o100 != 0),
             ] {
                 let mut props = vec![val("label", label), val("checked", is_on.to_string())];
                 flag_if(&mut props, "disabled", !is_ours(&info));
@@ -271,7 +271,7 @@ impl View {
             std::fs::set_permissions(path, std::fs::Permissions::from_mode(mode))
         });
         if let Err(e) = changed {
-            let text = format!("That can't be changed: {e}");
+            let text = format!("Can’t change this file: {}", crate::ops::describe(&e));
             self.say(Some(crate::view::Status::Error(text)), page);
         }
         self.redraw_panel(page);
@@ -373,12 +373,12 @@ impl View {
             if let Some((index, place)) = place {
                 let open = [val("label", "Open")];
                 page.put("menu-item", &id(&format!("at{index}")), &open);
-                let mut props = vec![val("label", "Remove from sidebar")];
+                let mut props = vec![val("label", "Remove from Sidebar")];
                 flag_if(&mut props, "disabled", !place.can_go);
                 page.put("menu-item", &id(&format!("unfavor{index}")), &props);
                 page.put("menu-item", &id("line"), &[val("type", "separator")]);
             }
-            let mut props = vec![val("label", "Restore default folders")];
+            let mut props = vec![val("label", "Restore Default Folders")];
             flag_if(&mut props, "disabled", !can_restore);
             page.put("menu-item", &id("restore-places"), &props);
         });

@@ -49,7 +49,7 @@ impl Test {
             Row {
                 id: 7,
                 kind: Kind::Picture,
-                title: "Picture, 2 × 1".into(),
+                title: "Image, 2 × 1".into(),
                 time: 990,
                 ..Row::default()
             },
@@ -85,7 +85,7 @@ fn looking_and_copying() {
         "id=4 text=\"bold\\nb\"",
     );
     has(&asked, "id=4");
-    has(&asked, "With styles");
+    has(&asked, "Formatted text");
     has(&out, "content=\"bold\\nb\"");
     let out = t.send("!press 0 do-copy seat=c:s");
     has(&out, ".copy clipboard:history id=4 seat=c:s");
@@ -191,6 +191,6 @@ fn sharing() {
     has(&t.send("!done 0 share"), "-share share");
     t.send("!select 1 list selected=1");
     let (_, out) = t.answer("!press 1 do-share", "entry", &whole("image/jpeg"));
-    has(&out, "name=Picture.jpg type=image/jpeg");
+    has(&out, "name=Image.jpg type=image/jpeg");
     std::fs::remove_file(&file).unwrap();
 }

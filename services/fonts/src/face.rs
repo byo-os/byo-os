@@ -102,29 +102,28 @@ fn part(file: &mut (impl Read + Seek), at: u64, length: usize) -> Result<Vec<u8>
     rest.read_to_end(&mut data).map_err(|e| e.to_string())?;
     match data.len() == length {
         true => Ok(data),
-        false => Err("a part of the file is missing".into()),
+        false => Err("The file is incomplete".into()),
     }
 }
 
 /// Where the fonts in a file start
 fn starts(file: &mut (impl Read + Seek)) -> Result<Vec<u64>, String> {
-    let head = part(file, 0, 12).map_err(|_| "it isn't a font")?;
+    let head = part(file, 0, 12).map_err(|_| "This file isn’t a font")?;
     match &head[..4] {
         [0, 1, 0, 0] | b"true" | b"OTTO" => Ok(vec![0]),
         b"ttcf" => {
             let count = long(&head, 8).unwrap_or(0);
             if !(1..=MAX_FACES).contains(&count) {
-                return Err("it has too many fonts, or none".into());
+                return Err("The file has no fonts, or too many".into());
             }
             let list = part(file, 12, count as usize * 4)?;
             let starts = (0..count as usize).filter_map(|i| long(&list, i * 4));
             Ok(starts.map(u64::from).collect())
         }
         b"wOFF" | b"wOF2" => Err(
-            "fonts for websites can't be used elsewhere. There may be a TTF or OTF file of it"
-                .into(),
+            "Web fonts (WOFF) can’t be installed. Use the TTF or OTF version of this font".into(),
         ),
-        _ => Err("it isn't a font".into()),
+        _ => Err("This file isn’t a font".into()),
     }
 }
 
@@ -153,7 +152,7 @@ impl Directory {
                     false => MAX_TABLE,
                 };
                 if *length as u64 > most {
-                    return Err("it is too large".into());
+                    return Err("The file is too large".into());
                 }
                 tables.push((*tag, part(file, *at, *length)?));
             }
@@ -185,7 +184,7 @@ fn face(tables: &Tables) -> Result<Face<'_>, String> {
         cff2: get(b"CFF2"),
         ..RawFaceTables::default()
     };
-    Face::from_raw_tables(raw).map_err(|_| "it is broken, or not a font that can be used".into())
+    Face::from_raw_tables(raw).map_err(|_| "The font is damaged or isn’t supported".into())
 }
 
 /// A text in a font, in English if there is one
@@ -303,11 +302,11 @@ fn style(file: &mut (impl Read + Seek), start: u64) -> Result<Style, String> {
     let tables = directory.load(file, &FACTS)?;
     let face = face(&tables)?;
     if face.number_of_glyphs() == 0 {
-        return Err("it has no characters".into());
+        return Err("The font has no characters".into());
     }
-    let table = characters(&face).ok_or("it has no characters that one could type")?;
+    let table = characters(&face).ok_or("The font has no characters that can be typed")?;
     let family = name(&face, &[name_id::TYPOGRAPHIC_FAMILY, name_id::FAMILY]);
-    let family = family.ok_or("it has no name")?;
+    let family = family.ok_or("The font has no name")?;
 
     let axes = axes(&face);
     let range = |tag: &str| {
@@ -362,7 +361,7 @@ pub fn styles(file: &mut (impl Read + Seek)) -> Result<Vec<(u32, Style)>, String
         .filter_map(|(i, s)| Some((i, s.ok()?)))
         .collect();
     match good.is_empty() {
-        true => Err(error.unwrap_or_else(|| "it isn't a font".into())),
+        true => Err(error.unwrap_or_else(|| "This file isn’t a font".into())),
         false => Ok(good),
     }
 }
@@ -375,14 +374,14 @@ pub fn check(data: &[u8]) -> Result<Vec<(u32, Style)>, String> {
         let directory = Directory::read(&mut file, *start)?;
         let is_inside = |at: u64, length: usize| at + length as u64 <= data.len() as u64;
         if !directory.0.iter().all(|(_, at, l)| is_inside(*at, *l)) {
-            return Err("a part of the file is missing".into());
+            return Err("The file is incomplete".into());
         }
         Face::parse(data, index).map_err(|e| e.to_string())?;
     }
     let styles = styles(&mut file)?;
     match styles.len() == starts.len() {
         true => Ok(styles),
-        false => Err("one of the fonts in it is broken".into()),
+        false => Err("One of the fonts in this file is damaged".into()),
     }
 }
 
@@ -393,7 +392,9 @@ fn with_face<T>(
     f: impl FnOnce(&Face) -> T,
 ) -> Result<T, String> {
     let starts = starts(file)?;
-    let start = starts.get(index as usize).ok_or("there is no such font")?;
+    let start = starts
+        .get(index as usize)
+        .ok_or("The file doesn’t have this font")?;
     let tables = Directory::read(file, *start)?.load(file, &FACTS)?;
     Ok(f(&face(&tables)?))
 }

@@ -163,7 +163,7 @@ extern "C" fn converse(
 /// Whether whoever answers is that user of this computer
 pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
     let (Some(pam), Some(service)) = (Pam::load(), service()) else {
-        return Err("This computer can’t check passwords.".into());
+        return Err("Passwords can’t be checked on this computer".into());
     };
     let user = CString::new(user).map_err(|e| e.to_string())?;
     let conversation = Conversation {
@@ -180,7 +180,9 @@ pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
             &raw mut handle,
         );
         if result != SUCCESS {
-            return Err(format!("This computer can’t check passwords ({result})."));
+            return Err(format!(
+                "Passwords can’t be checked on this computer ({result})"
+            ));
         }
         for step in [pam.authenticate, pam.account] {
             if result == SUCCESS {
@@ -196,11 +198,11 @@ pub fn check(user: &str, asker: &Asker) -> Result<(), String> {
                 Ok(())
             }
             AUTH_ERROR | USER_UNKNOWN => Err(String::new()),
-            MAX_TRIES => Err("That was too often. Wait for a while.".into()),
+            MAX_TRIES => Err("Too many attempts. Try again later.".into()),
             _ => {
                 let text = (pam.describe)(handle, result);
                 match text.is_null() {
-                    true => Err(format!("It didn’t work ({result}).")),
+                    true => Err(format!("Authentication failed ({result})")),
                     false => Err(CStr::from_ptr(text).to_string_lossy().into_owned()),
                 }
             }

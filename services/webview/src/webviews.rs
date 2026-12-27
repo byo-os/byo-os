@@ -486,7 +486,7 @@ impl WebViews {
             self.forget_page(n);
         }
         if has_crashed_often {
-            let text = "What shows websites has crashed several times.";
+            let text = "The browser engine crashed several times.";
             self.hubs[at].trouble = Some(Trouble::Failed(text.into()));
             self.show_trouble(at);
         } else {
@@ -735,9 +735,7 @@ impl WebViews {
         // Whatever is in a document of someone else, it has no address.
         if view.settings.is_untrusted || !is_allowed(url) {
             if !url.is_empty() {
-                view.trouble = Some(Trouble::Failed(
-                    "It has no address that can be opened here.".into(),
-                ));
+                view.trouble = Some(Trouble::Failed("This address can’t be opened here.".into()));
             }
             return;
         }
@@ -1844,7 +1842,10 @@ impl WebViews {
             // The first page has sent us on. It would do that again.
             false => {
                 self.view(n, "view_stop_loading", record! {});
-                let text = format!("It goes on at {}.", address::site(&url));
+                let text = format!(
+                    "This website redirects to {}, which can’t be opened here.",
+                    address::site(&url)
+                );
                 if let Some(view) = self.views.get_mut(&n) {
                     view.trouble = Some(Trouble::Failed(text));
                 }
@@ -2570,21 +2571,21 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
     if has("link_navigation") {
         let mut link = Vec::new();
         if view.settings.wants("link") && !is_document {
-            link.push(("link-open", "Open in the browser"));
+            link.push(("link-open", "Open Link in Browser"));
         }
-        link.push(("link-copy", "Copy address of the link"));
+        link.push(("link-copy", "Copy Link"));
         if !is_document {
-            link.push(("link-save", "Download…"));
+            link.push(("link-save", "Save Link As…"));
         }
         groups.push(link);
     }
     if has("navigation") && request.get("kind").is("Image") {
         let mut image = Vec::new();
         if !is_document {
-            image.push(("thing-save", "Save image…"));
+            image.push(("thing-save", "Save Image As…"));
         }
         if request.get("image_can_be_copied").flag() {
-            image.push(("image-copy", "Copy image"));
+            image.push(("image-copy", "Copy Image"));
         }
         groups.push(image);
     }
@@ -2595,7 +2596,7 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
             ("cut", "Cut"),
             ("copy", "Copy"),
             ("paste", "Paste"),
-            ("select-all", "Select all"),
+            ("select-all", "Select All"),
         ]);
     } else if !selected.trim().is_empty() {
         groups.push(vec![("copy", "Copy")]);
@@ -2610,10 +2611,10 @@ fn menu(view: &View, request: &Value) -> Vec<Vec<(&'static str, &'static str)>> 
             steps.push(("forward", "Forward"));
         }
         if !is_document {
-            steps.push(("reload", "Load again"));
+            steps.push(("reload", "Reload"));
             groups.push(steps);
         }
-        groups.push(vec![("select-all", "Select all")]);
+        groups.push(vec![("select-all", "Select All")]);
     }
     groups
 }

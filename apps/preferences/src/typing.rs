@@ -13,22 +13,22 @@ const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
         "predictions",
         true,
         "japanese",
-        "Suggest words",
-        "While one still types them, in Japanese",
+        "Suggest words while typing",
+        "For Japanese",
     ),
     (
         "wide-space",
         true,
         "japanese",
         "Full-width spaces",
-        "Between Japanese words. With Shift, they are as usual",
+        "For Japanese. Hold Shift to type a regular space.",
     ),
     (
         "shift-switches",
         true,
         "chinese",
-        "Shift changes to English",
-        "If it is pressed alone while one types Chinese",
+        "Switch to English with Shift",
+        "Press Shift alone while typing Chinese",
     ),
     (
         "wide-punctuation",
@@ -41,15 +41,15 @@ const OPTIONS: [(&str, bool, &str, &str, &str); 6] = [
         "similar-sounds",
         false,
         "chinese",
-        "Similar sounds are the same",
-        "Such as z and zh, or n and ng, in Pinyin",
+        "Fuzzy Pinyin",
+        "Treats similar sounds as the same, such as z and zh, or n and ng",
     ),
     (
         "learn",
         true,
         "",
-        "Remember what is chosen",
-        "It comes first the next time",
+        "Learn from your choices",
+        "Words that you chose before are suggested first",
     ),
 ];
 
@@ -120,7 +120,7 @@ impl Typing {
                 let name = found.map_or(source.as_str(), |(_, name)| name);
                 let note = match i {
                     0 if self.sources.len() > 1 => {
-                        "⌃Space changes to the last one, ⌃⌥Space to the next"
+                        "⌃Space switches to the previous language, ⌃⌥Space to the next"
                     }
                     _ => "",
                 };
@@ -151,7 +151,7 @@ impl Typing {
                 .available()
                 .filter(|(id, _)| !self.sources.iter().any(|s| s == id));
             let others: Vec<_> = others.map(|(id, name)| format!("{id}={name}")).collect();
-            row("source-add-r", "Add a language", "", page, |page| {
+            row("source-add-r", "Add language", "", page, |page| {
                 select("source-add", &others.join("\n"), "", page);
             });
             let missing = self.method("missing");
@@ -162,7 +162,7 @@ impl Typing {
                     .is_some_and(|(_, m)| has(m, "fetching"));
                 let trouble = self.method("trouble");
                 let note = match trouble {
-                    "" => format!("Without them, nothing is converted: {missing}"),
+                    "" => format!("Required for typing {missing}"),
                     trouble => trouble.to_owned(),
                 };
                 row("input-words", "Dictionaries", &note, page, |page| {
@@ -186,8 +186,8 @@ impl Typing {
                     switch(&format!("typing-{key}"), is_on, page);
                 });
             }
-            row("typing-forget-r", "What was chosen", "", page, |page| {
-                let props = [val("label", "Forget"), val("size", "sm")];
+            row("typing-forget-r", "Learned words", "", page, |page| {
+                let props = [val("label", "Clear"), val("size", "sm")];
                 page.put("button", "input-forget", &props);
             });
         });

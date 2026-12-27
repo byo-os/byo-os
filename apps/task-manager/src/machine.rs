@@ -163,7 +163,7 @@ pub fn chip_of_sysctl(text: &str) -> Vec<Fact> {
         .zip(size("l1dcachesize"))
         .map(|(a, b)| a + b);
     for (label, value) in [
-        ("L1 cache of a core", first),
+        ("L1 cache per core", first),
         ("L2 cache", size("l2cachesize")),
         ("L3 cache", size("l3cachesize")),
     ] {
@@ -422,7 +422,7 @@ hw.perflevel0.l2cachesize: 12582912\nhw.perflevel1.name: Efficiency\nhw.perfleve
             "Performance cores=4",
             "Efficiency cores=4",
             "Logical processors=8",
-            "L1 cache of a core=320 KB",
+            "L1 cache per core=320 KB",
             "L2 cache=12 MB",
         ];
         assert_eq!(show(&chip_of_sysctl(text)), all);

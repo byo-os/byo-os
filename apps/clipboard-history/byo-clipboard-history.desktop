@@ -2,7 +2,7 @@
 Type=Application
 Name=Clipboard
 GenericName=Clipboard Manager
-Comment=Find what was copied before
+Comment=Find and reuse copied items
 Keywords=clipboard;copy;paste;history;snippets;
 Icon=org.byo.Clipboard
 X-BYO-Icon=sf:doc.on.clipboard

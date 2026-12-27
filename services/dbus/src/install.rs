@@ -40,9 +40,9 @@ const KEY_REQUIRED: u32 = 4;
 const EULA_REQUIRED: u32 = 5;
 const NEED_UNTRUSTED: u32 = 8;
 
-const STOPPED: &str = "It was stopped.";
+const STOPPED: &str = "The installation was canceled.";
 const NOT_SIGNED: &str =
-    "Your system doesn’t know who has signed this package, so it wasn’t installed.";
+    "The package wasn’t installed because its signature isn’t trusted by your system.";
 
 /// What one operation has said so far. PackageKit has a *transaction* for each.
 #[derive(Debug, Default)]
@@ -105,11 +105,11 @@ impl Heard {
             CANCELLED => STOPPED,
             KEY_REQUIRED | NEED_UNTRUSTED => NOT_SIGNED,
             EULA_REQUIRED => {
-                "One has to agree to its license first, which only works in a terminal."
+                "This package requires you to accept a license. Install it in a terminal instead."
             }
             _ => match &self.error {
                 Some(error) => error.trim(),
-                None => "PackageKit didn’t say why.",
+                None => "PackageKit reported an unknown error.",
             },
         };
         Some(Err(why.to_owned()))
@@ -129,7 +129,7 @@ impl Heard {
         if let Some((_, id)) = with(REMOVING) {
             let name = name_of(id);
             return Err(format!(
-                "It would remove the package “{name}”, so it wasn’t installed."
+                "The package wasn’t installed because it would remove “{name}”."
             ));
         }
         if with(UNTRUSTED).is_some() {
@@ -150,10 +150,10 @@ fn step(status: u32) -> Option<&'static str> {
         7 | 20..=25 => "Reading the package sources",
         8 => "Downloading",
         9 | 16 => "Installing",
-        13 => "Looking for what it needs",
+        13 => "Resolving dependencies",
         14 => "Checking signatures",
-        30 => "Waiting for another program that installs something",
-        31 => "Waiting for the password",
+        30 => "Waiting for another installation to finish",
+        31 => "Waiting for your password",
         _ => return None,
     })
 }
@@ -186,11 +186,11 @@ impl PackageKit {
             return Err(STOPPED.to_owned());
         }
         let result = self.transaction(method, body, is_shown).await;
-        let heard = result.map_err(|e| format!("PackageKit doesn’t answer: {e}"))?;
+        let heard = result.map_err(|e| format!("PackageKit isn’t responding: {e}"))?;
         match heard.result() {
             Some(Ok(())) => Ok(heard),
             Some(Err(why)) => Err(why),
-            None => Err("PackageKit has ended too early.".to_owned()),
+            None => Err("PackageKit quit unexpectedly.".to_owned()),
         }
     }
 
@@ -270,7 +270,7 @@ impl PackageKit {
         let found = self.run("Resolve", &(FILTER, vec![name]), false).await?;
         let Some((id, is_there)) = found.find(name) else {
             return Err(format!(
-                "The package sources of your system have no “{name}”. Maybe they have to be read again first."
+                "“{name}” wasn’t found in your system’s package sources. Refresh the sources, then try again."
             ));
         };
         if is_there {
@@ -296,7 +296,7 @@ impl PackageKit {
 
 async fn install(name: &str) -> Result<(), String> {
     let connection = Connection::system().await;
-    let connection = connection.map_err(|e| format!("There is no D-Bus for the system: {e}"))?;
+    let connection = connection.map_err(|e| format!("Can’t connect to the system D-Bus: {e}"))?;
     let stop = signal(SignalKind::terminate()).map_err(|e| e.to_string())?;
     let is_stopped = false;
     let mut packagekit = PackageKit {

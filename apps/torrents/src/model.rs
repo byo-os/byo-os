@@ -193,30 +193,30 @@ impl Torrent {
             return self.error.clone();
         }
         match (self.state, self.is_done()) {
-            (State::Checking, _) => format!("Checking, {}", percent(self.checked)),
-            (State::Paused, true) => format!("Done, {}", size(self.size)),
+            (State::Checking, _) => format!("Verifying, {}", percent(self.checked)),
+            (State::Paused, true) => format!("Completed, {}", size(self.size)),
             (State::Paused, false) if !self.has_files() => "Paused".to_owned(),
             (State::Paused, false) => {
                 format!("Paused, {} of {}", size(self.have()), size(self.size))
             }
             (State::Waiting, true) => "Waiting to seed".to_owned(),
-            (State::Waiting, false) => "Waiting for others to finish".to_owned(),
+            (State::Waiting, false) => "Waiting in queue".to_owned(),
             (_, true) => match self.up {
                 0 => format!("Seeding, ratio {:.2}", self.ratio),
                 up => format!("Seeding, {} to {}", speed(up), people(self.getting)),
             },
             (_, false) if !self.has_files() => {
-                format!("Asking {} which files there are", people(self.peers))
+                format!("Getting the file list from {}", people(self.peers))
             }
             (_, false) => {
                 let mut all = format!("{} of {}", size(self.have()), size(self.size));
                 if self.down > 0 {
                     all += &format!(" · {}", speed(self.down));
                 } else if self.peers == 0 {
-                    all += " · Nobody has it now";
+                    all += " · No peers available";
                 }
                 if let Some(eta) = self.eta {
-                    all += &format!(" · {} left", time(eta));
+                    all += &format!(" · {} remaining", time(eta));
                 }
                 all
             }
@@ -242,8 +242,8 @@ impl Filter {
         (Self::Loading, "loading", "Downloading"),
         (Self::Seeding, "seeding", "Seeding"),
         (Self::Paused, "paused", "Paused"),
-        (Self::Done, "done", "Done"),
-        (Self::Failed, "failed", "With errors"),
+        (Self::Done, "done", "Completed"),
+        (Self::Failed, "failed", "Errors"),
     ];
 
     pub fn from_name(name: &str) -> Self {
@@ -404,7 +404,7 @@ pub fn speed(bytes: u64) -> String {
 pub fn percent(share: f64) -> String {
     // Only what is complete is 100 %.
     let value = (share * 100.0).floor() as u32;
-    format!("{value} %")
+    format!("{value}%")
 }
 
 pub fn time(seconds: u64) -> String {
@@ -418,8 +418,8 @@ pub fn time(seconds: u64) -> String {
 
 fn people(count: u64) -> String {
     match count {
-        1 => "1 other".to_owned(),
-        count => format!("{count} others"),
+        1 => "1 peer".to_owned(),
+        count => format!("{count} peers"),
     }
 }
 
@@ -445,19 +445,19 @@ mod tests {
     #[test]
     fn what_it_does() {
         let t = torrent(json!({}));
-        assert_eq!(t.status(), "3.0 GB of 4.0 GB · 2.5 MB/s · 7 min left");
+        assert_eq!(t.status(), "3.0 GB of 4.0 GB · 2.5 MB/s · 7 min remaining");
         assert_eq!((t.progress(), t.ratio), (0.75, 0.0));
         assert!(t.is_loading() && Filter::Loading.fits(&t) && !Filter::Done.fits(&t));
         let t = torrent(
             json!({ "status": 6, "leftUntilDone": 0, "rateUpload": 1000, "peersGettingFromUs": 1 }),
         );
-        assert_eq!(t.status(), "Seeding, 1.0 kB/s to 1 other");
+        assert_eq!(t.status(), "Seeding, 1.0 kB/s to 1 peer");
         assert!(Filter::Seeding.fits(&t) && Filter::Done.fits(&t));
         let t = torrent(json!({ "status": 0 }));
         assert_eq!(t.status(), "Paused, 3.0 GB of 4.0 GB");
         let t =
             torrent(json!({ "metadataPercentComplete": 0, "leftUntilDone": 0, "sizeWhenDone": 0 }));
-        assert_eq!(t.status(), "Asking 3 others which files there are");
+        assert_eq!(t.status(), "Getting the file list from 3 peers");
         assert!(!t.is_done());
         let t = torrent(json!({ "error": 3, "errorString": "No space" }));
         assert_eq!(t.status(), "No space");
@@ -508,7 +508,7 @@ mod tests {
             ("999 B".into(), "1.0 kB".into(), "1.0 MB".into())
         );
         assert_eq!(size(15_300_000), "15 MB");
-        assert_eq!(percent(0.9999), "99 %");
+        assert_eq!(percent(0.9999), "99%");
         assert_eq!(
             (time(5), time(61), time(3700)),
             ("5 s".into(), "2 min".into(), "1 h 1 min".into())

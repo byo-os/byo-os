@@ -52,15 +52,17 @@ impl Dialog {
 impl Question {
     fn alert(&self, name: &str) -> Alert {
         match self {
-            Self::Unsaved(_) => Alert::new(&format!("Save what you have drawn on “{name}”?"))
-                .text("It is lost otherwise.")
-                .danger("discard", "Don’t save")
-                .button("save", "Save")
-                .cancel(),
+            Self::Unsaved(_) => {
+                Alert::new(&format!("Do you want to save the changes to “{name}”?"))
+                    .text("Your annotations will be lost if you don’t save them.")
+                    .danger("discard", "Don’t Save")
+                    .button("save", "Save")
+                    .cancel()
+            }
             Self::Crop(_) => Alert::new(&format!("Replace “{name}”?"))
-                .text("What isn’t on the cropped picture is gone then.")
-                .danger("replace", "Replace it")
-                .button("copy", "Save a copy…")
+                .text("Everything outside the crop will be deleted. You can’t undo this action.")
+                .danger("replace", "Replace")
+                .button("copy", "Save a Copy…")
                 .cancel(),
             Self::Error(title, why) => Alert::new(title).text(why).button("cancel", "OK"),
         }

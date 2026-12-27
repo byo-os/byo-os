@@ -24,11 +24,11 @@ pub static CARDS: [Card; 1] = [Card {
     title: "",
     settings: &[
         setting("start", "apps", "Open with", "", TABS),
-        setting("every", "2", "Look at processes", "", TIMES),
+        setting("every", "2", "Update processes", "", TIMES),
         setting(
             "confirm",
             "true",
-            "Ask before something is ended",
+            "Ask before quitting apps and processes",
             "",
             Control::Switch,
         ),

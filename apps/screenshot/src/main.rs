@@ -41,8 +41,8 @@ fn missing(out: &SharedOut) {
         val("app", "Screenshot"),
         val("app-id", APP),
         val("icon", "dialog-warning"),
-        val("summary", "The screen can't be captured"),
-        val("body", "byo-capture isn't running, which does that."),
+        val("summary", "Screenshots aren’t available"),
+        val("body", "byo-capture isn’t running."),
     ];
     out.batch(|em| em.upsert("notification", "missing", &props));
 }

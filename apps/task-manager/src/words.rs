@@ -40,19 +40,19 @@ pub fn describe_duration(seconds: u64) -> String {
 /// How long something still takes. Nobody can know it exactly.
 pub fn describe_left(seconds: f64) -> Option<String> {
     let several = |count: f64, what: &str| match count {
-        1.0 => format!("1 {what} left"),
-        count => format!("{count} {what}s left"),
+        1.0 => format!("1 {what} remaining"),
+        count => format!("{count} {what}s remaining"),
     };
     Some(match seconds {
         s if !s.is_finite() || s > 60.0 * 86400.0 => return None,
-        ..5.5 => "a few seconds left".to_owned(),
+        ..5.5 => "a few seconds remaining".to_owned(),
         ..55.0 => several((seconds / 5.0).ceil() * 5.0, "second"),
         ..3300.0 => several((seconds / 60.0).round().max(1.0), "minute"),
         ..86400.0 => {
             let minutes = (seconds / 300.0).round() * 5.0;
             match (minutes / 60.0).floor() {
                 hours if minutes % 60.0 == 0.0 => several(hours, "hour"),
-                hours => format!("{hours} h {} min left", minutes % 60.0),
+                hours => format!("{hours} h {} min remaining", minutes % 60.0),
             }
         }
         _ => several((seconds / 86400.0).round(), "day"),
@@ -101,12 +101,12 @@ mod tests {
         assert_eq!(describe_duration(7500), "2 h 5 min");
         assert_eq!(describe_duration(200_000), "2 d 7 h");
         let is = |seconds, text: &str| assert_eq!(describe_left(seconds).as_deref(), Some(text));
-        is(2.0, "a few seconds left");
-        is(31.0, "35 seconds left");
-        is(57.0, "1 minute left");
-        is(3600.0, "1 hour left");
-        is(5000.0, "1 h 25 min left");
-        is(2e5, "2 days left");
+        is(2.0, "a few seconds remaining");
+        is(31.0, "35 seconds remaining");
+        is(57.0, "1 minute remaining");
+        is(3600.0, "1 hour remaining");
+        is(5000.0, "1 h 25 min remaining");
+        is(2e5, "2 days remaining");
         assert_eq!(describe_left(f64::INFINITY), None);
     }
 

@@ -75,8 +75,7 @@ const HANDLED: [&str; 10] = [
 ];
 
 /// Files that people may want to choose, for a file dialog
-const PICTURES: &str =
-    "Pictures:*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif *.avif;All:*";
+const PICTURES: &str = "Images:*.png *.jpg *.jpeg *.webp *.gif *.bmp *.tif *.tiff *.svg *.heic *.heif **.avif;All files:*";
 
 /// The same for a view of files
 const PATTERNS: &str =

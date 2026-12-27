@@ -23,8 +23,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("add", "Install fonts…", "Ctrl+O"),
-            ("install", "Install what is shown", "Ctrl+I"),
+            ("add", "Install Fonts…", "Ctrl+O"),
+            ("install", "Install Opened Fonts", "Ctrl+I"),
             LINE,
             ("show", "Show in Files", "Ctrl+Shift+R"),
             ("share", share::LABEL, ""),
@@ -38,12 +38,12 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("undo", "Undo", "Ctrl+Z"),
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
-            ("copy", "Copy character", "Ctrl+C"),
+            ("copy", "Copy Character", "Ctrl+C"),
             LINE,
-            ("toggle", "Disable or enable", "Ctrl+Shift+D"),
-            ("remove", "Remove…", "Ctrl+Backspace"),
+            ("toggle", "Disable or Enable", "Ctrl+Shift+D"),
+            ("remove", "Move to Trash", "Ctrl+Backspace"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -55,27 +55,27 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("specimen", "Specimen", "Ctrl+3"),
             ("pangrams", "Pangrams", "Ctrl+4"),
             ("characters", "Characters", "Ctrl+5"),
-            ("about", "About the font", "Ctrl+6"),
+            ("about", "Font Info", "Ctrl+6"),
             LINE,
-            ("next", "Next pangram", "Ctrl+Shift+N"),
+            ("next", "Next Pangram", "Ctrl+Shift+N"),
             LINE,
-            ("larger", "Larger", "Ctrl++"),
-            ("smaller", "Smaller", "Ctrl+-"),
-            ("normal", "Normal size", "Ctrl+0"),
+            ("larger", "Zoom In", "Ctrl++"),
+            ("smaller", "Zoom Out", "Ctrl+-"),
+            ("normal", "Actual Size", "Ctrl+0"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
 
 /// The lists of the sidebar: what it is, what it is called, and an icon
 pub const KINDS: [(&str, &str, &str); 9] = [
-    ("all", "All fonts", "sf:textformat"),
-    ("mine", "My fonts", "sf:person"),
-    ("recent", "Recently added", "sf:clock"),
-    ("sans-serif", "Sans serif", "sf:character"),
+    ("all", "All Fonts", "sf:textformat"),
+    ("mine", "My Fonts", "sf:person"),
+    ("recent", "Recently Added", "sf:clock"),
+    ("sans-serif", "Sans Serif", "sf:character"),
     ("serif", "Serif", "sf:character.book.closed"),
-    ("monospace", "Fixed width", "sf:terminal"),
+    ("monospace", "Monospaced", "sf:terminal"),
     ("handwriting", "Handwriting", "sf:signature"),
     ("display", "Display", "sf:sparkles"),
     ("symbols", "Symbols", "sf:star"),
@@ -87,10 +87,10 @@ pub const SHOWS: [(&str, &str); 5] = [
     ("letters", "Aa"),
     ("pangram", "Pangram"),
     ("alphabet", "Alphabet"),
-    ("own", "Own text"),
+    ("own", "Custom text"),
 ];
 
-const TABS: &str = "specimen=Specimen\npangrams=Pangrams\ncharacters=Characters\nabout=About";
+const TABS: &str = "specimen=Specimen\npangrams=Pangrams\ncharacters=Characters\nabout=Info";
 
 /// The sizes in a specimen
 const STEPS: [u32; 6] = [48, 36, 24, 18, 14, 12];
@@ -164,7 +164,7 @@ pub fn file_dialog(page: &mut Page) {
     let props = [
         val("mode", "open"),
         flag("multiple"),
-        val("title", "Install fonts"),
+        val("title", "Install Fonts"),
         val("filters", "Fonts:*.ttf *.otf *.ttc *.otc"),
         val("parent", "w"),
     ];
@@ -173,9 +173,9 @@ pub fn file_dialog(page: &mut Page) {
 
 /// Whether a font should really go
 pub fn question(name: &str, seat: &str, page: &mut Page) {
-    Alert::new(&format!("Remove “{}”?", cut(name, 40)))
-        .text("All of its styles go to the trash, and other programs can’t use it any more.")
-        .button("remove", "Remove")
+    Alert::new(&format!("Move “{}” to the Trash?", cut(name, 40)))
+        .text("All of its styles will be moved to the Trash, and apps can’t use this font anymore.")
+        .button("remove", "Move to Trash")
         .cancel()
         .with("app-id", APP)
         .with("seat", seat)
@@ -346,10 +346,10 @@ fn bar(book: &Book) -> Vec<Part> {
         true => icon("toggle", "sf:eye fd:view-visible", "Enable"),
         false => icon("toggle", "sf:eye.slash fd:view-hidden", "Disable"),
     });
-    all.push(icon("remove", "sf:trash fd:edit-delete", "Remove"));
+    all.push(icon("remove", "sf:trash fd:edit-delete", "Move to Trash"));
     all.push(icon("show", "sf:folder fd:folder", "Show in Files"));
     all.push(share::button("do-share", is_possible(book, "share")));
-    all.push(icon("add", "sf:plus fd:list-add", "Install fonts"));
+    all.push(icon("add", "sf:plus fd:list-add", "Install Fonts"));
     all
 }
 
@@ -458,7 +458,7 @@ fn top(book: &Book) -> Vec<Part> {
         all.push(own_text("own-list", &book.own_shown[0]));
     }
     if book.is_narrow() {
-        all.push(button("add-too", "Install fonts…", "default", false));
+        all.push(button("add-too", "Install Fonts…", "default", false));
     }
     all
 }
@@ -471,7 +471,7 @@ fn shows(book: &Book) -> &str {
 fn own_text(id: &str, value: &str) -> Part {
     Part::new("text-field", id, |id, page| {
         let props = [
-            val("placeholder", "Type something to see it"),
+            val("placeholder", "Enter sample text"),
             val("value", value),
             val("spelling", "off"),
             val("events", "input"),
@@ -682,7 +682,7 @@ fn titles(book: &Book, details: &Details) -> Vec<Part> {
         facts.push("variable".to_owned());
     }
     if details.is_disabled {
-        facts.push("disabled, so that no program finds it".to_owned());
+        facts.push("disabled in all apps".to_owned());
     }
     let note = Part::new("text", "note", |id, page| {
         page.text(id, &facts.join(" · "), "w-full text-sm text-fg-muted");
@@ -711,8 +711,8 @@ fn new_files(book: &Book, details: &Details, id: &str, page: &mut Page) {
             });
         } else {
             let text = match details.is_installed {
-                true => "This font is installed.",
-                false => "This font isn’t installed.",
+                true => "This font is installed",
+                false => "This font isn’t installed",
             };
             page.text("new-note", text, "flex-1 min-w-0 text-sm text-fg");
         }
@@ -720,7 +720,7 @@ fn new_files(book: &Book, details: &Details, id: &str, page: &mut Page) {
             let label = match (book.is_installing, book.files.len()) {
                 (true, _) => "Installing…".to_owned(),
                 (_, 1) => "Install".to_owned(),
-                (_, files) => format!("Install all {files}"),
+                (_, files) => format!("Install {files} Files"),
             };
             button("install", &label, "primary", book.is_installing).draw(page);
         }
@@ -788,15 +788,15 @@ fn empty(book: &Book) -> Vec<Part> {
     });
     let note = Part::new("text", "empty-note", |id, page| {
         let text = match book.families.is_empty() {
-            true => "There are no fonts.",
-            false => "Choose a font to see what it looks like.",
+            true => "No Fonts",
+            false => "Select a font to preview it",
         };
         page.text(id, text, "text-sm text-fg-muted text-center");
     });
     vec![
         icon,
         note,
-        button("add-too-2", "Install fonts…", "default", false),
+        button("add-too-2", "Install Fonts…", "default", false),
     ]
 }
 
@@ -1045,9 +1045,9 @@ fn readings(book: &Book, details: &Details) -> Vec<Part> {
         .map(|(i, p)| format!("{i}={}", p.0))
         .collect();
     if has_usual(details, &readable) {
-        options.push("usual=Sample of the font".to_owned());
+        options.push("usual=Default sample".to_owned());
     }
-    options.push("own=Own text".to_owned());
+    options.push("own=Custom text".to_owned());
     let mut all = vec![Part::new("view", "reading-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-row items-center gap-2", |page| {
             page.view("reading-box", "flex-1 min-w-0", |page| {
@@ -1078,7 +1078,7 @@ fn characters(book: &Book) -> Vec<Part> {
     let find = Part::new("view", "find-row", |id, page| {
         page.view(id, "w-full shrink-0 flex-col px-6", |page| {
             let props = [
-                val("placeholder", "Search for a name, a code or a character"),
+                val("placeholder", "Search by name, code or character"),
                 val("spelling", "off"),
                 val("events", "input"),
                 val("class", "w-full"),
@@ -1108,7 +1108,7 @@ fn characters(book: &Book) -> Vec<Part> {
 fn about_glyph(book: &Book, page: &mut Page) {
     let Some(glyph) = book.shown_glyph() else {
         let text = match &book.glyphs {
-            None => "Reading the characters…".to_owned(),
+            None => "Loading characters…".to_owned(),
             Some(_) => count(book.glyphs_shown.len(), "character", "characters"),
         };
         return page.text("glyph-note", &text, "text-sm text-fg-muted");
@@ -1124,7 +1124,7 @@ fn about_glyph(book: &Book, page: &mut Page) {
     );
     page.view("glyph-texts", "flex-1 min-w-0 flex-col gap-0.5", |page| {
         let name = match glyph.name.as_str() {
-            "" => "Without a name",
+            "" => "Unnamed character",
             name => name,
         };
         page.text("glyph-name", name, "w-full text-sm text-fg truncate");
@@ -1201,8 +1201,8 @@ fn menus(book: &Book) -> Vec<Part> {
                     let label = match (*name, is_disabled) {
                         ("toggle", true) => "Enable",
                         ("toggle", false) => "Disable",
-                        ("undo", _) if !book.undo.is_empty() => "Undo removing",
-                        ("redo", _) if !book.redo.is_empty() => "Redo removing",
+                        ("undo", _) if !book.undo.is_empty() => "Undo Move to Trash",
+                        ("redo", _) if !book.redo.is_empty() => "Redo Move to Trash",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];

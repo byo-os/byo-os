@@ -11,13 +11,13 @@ const INPUTS: Control = Control::Select(&[("default", "Default microphone")]);
 const QUALITIES: Control = Control::Select(&[("voice", "Speech"), ("music", "Music")]);
 
 /// In the folder of the app
-const FOLDER: Control = Control::Folder("Only in this app");
+const FOLDER: Control = Control::Folder("App folder");
 
 pub static CARDS: [Card; 1] = [Card {
     title: "",
     settings: &[
         setting("input", "default", "Microphone", "", INPUTS),
         setting("quality", "voice", "Quality", "", QUALITIES),
-        setting("folder", "", "Recordings", "", FOLDER),
+        setting("folder", "", "Save recordings to", "", FOLDER),
     ],
 }];

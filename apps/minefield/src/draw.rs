@@ -32,15 +32,15 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Game",
         &[
-            ("new", "New game", "Ctrl+N"),
+            ("new", "New Game", "Ctrl+N"),
             LINE,
             ("beginner", "Beginner", "Ctrl+1"),
             ("intermediate", "Intermediate", "Ctrl+2"),
             ("expert", "Expert", "Ctrl+3"),
             ("custom", "Custom…", "Ctrl+4"),
             LINE,
-            ("marks", "Question marks", ""),
-            ("best", "Best times…", "Ctrl+B"),
+            ("marks", "Question Marks", ""),
+            ("best", "Best Times…", "Ctrl+B"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -52,10 +52,10 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         &[
             ("color", "Color", ""),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
-    ("Help", &[("help", "How to play", "F1")]),
+    ("Help", &[("help", "How to Play", "F1")]),
 ];
 
 fn class(value: impl Into<String>) -> Prop {
@@ -339,10 +339,10 @@ fn bar(app: &App) -> Vec<Part> {
         page.put("toolbar-space", id, &[flag("flexible")]);
     });
     vec![
-        button("new", "sf:plus fd:document-new", "New game"),
+        button("new", "sf:plus fd:document-new", "New Game"),
         space,
         levels,
-        button("best", "sf:trophy fd:games-highscores", "Best times"),
+        button("best", "sf:trophy fd:games-highscores", "Best Times"),
     ]
 }
 
@@ -421,18 +421,18 @@ fn buttons(all: &[(&str, &str, &str)], page: &mut Page) {
 
 pub fn open(app: &App, which: Sheet, page: &mut Page) {
     match which {
-        Sheet::Custom => sheet("Custom field", (290, 250), page, |page| {
+        Sheet::Custom => sheet("Custom Field", (290, 250), page, |page| {
             page.view("sizes", "w-full flex-1 min-h-0 flex-col gap-2", |_| ());
             let all = [("no", "Cancel", "default"), ("yes", "OK", "primary")];
             buttons(&all, page);
         }),
         Sheet::Name(level) => {
             let text = format!(
-                "{}: {} seconds. Who was that?",
+                "{}: {} seconds. Enter your name.",
                 level.label(),
                 app.board.seconds
             );
-            Alert::new("The best time so far!")
+            Alert::new("New Best Time")
                 .text(&text)
                 .with("field", &app.saved.name)
                 .with("placeholder", crate::saved::NOBODY)
@@ -476,7 +476,7 @@ pub fn custom(app: &mut App, page: &mut Page) {
 }
 
 fn best(app: &App, page: &mut Page) {
-    sheet("Best times", (380, 220), page, |page| {
+    sheet("Best Times", (380, 220), page, |page| {
         page.view("times", "w-full flex-1 min-h-0 flex-col gap-2", |page| {
             for (level, best) in Level::TIMED.iter().zip(&app.saved.best) {
                 let id = format!("time-of-{}", level.name());
@@ -498,22 +498,22 @@ fn best(app: &App, page: &mut Page) {
 }
 
 const HELP: [&str; 6] = [
-    "Uncover all cells that have no mine. A number says how many mines are in the eight cells around it. The \
+    "Uncover all cells without a mine. A number shows how many mines are in the eight cells around it. The \
      first cell is always safe.",
-    "Click a cell to uncover it. Press the right button to put a flag where you think that there is a mine, \
-     and again for a question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click.",
-    "If a number has as many flags around it as it says, press it with both buttons, the middle one, or \
-     Shift and the left one to uncover all others around it. A double click does the same. If a flag is \
+    "Click a cell to uncover it. Right-click to flag a cell that you think has a mine, and again for a \
+     question mark or nothing. On a trackpad, hold Ctrl or ⌘ and click.",
+    "If a number has that many flags around it, press both mouse buttons on it, middle-click, Shift-click or \
+     double-click it to uncover all other cells around it. If a flag is \
      wrong, you lose.",
-    "With a touchscreen, tap to uncover, tap a number to uncover those around it, and hold a cell for a flag.",
-    "The left counter says how many mines have no flag yet, and the right one how many seconds have passed. \
-     Click the face for a new game.",
-    "Keys: arrows go from cell to cell. Space or Enter uncovers a cell, or all around a number. F puts a \
-     flag. F2 starts again.",
+    "On a touchscreen, tap a cell to uncover it, tap a number to uncover the cells around it, and hold a cell to flag it.",
+    "The left counter shows how many mines aren’t flagged yet, and the right one shows the seconds passed. \
+     Click the face to start a new game.",
+    "Keyboard: use the arrow keys to move. Press Space or Enter to uncover a cell or all cells around a number, F to \
+     flag a cell, and F2 to start a new game.",
 ];
 
 fn help(page: &mut Page) {
-    sheet("How to play", (460, 420), page, |page| {
+    sheet("How to Play", (460, 420), page, |page| {
         let look = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
         page.view("help-text", look, |page| {
             for (i, line) in HELP.iter().enumerate() {

@@ -30,12 +30,12 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         "File",
         &[
-            ("new", "New note", "Ctrl+N"),
-            ("folder", "New folder", "Ctrl+Shift+N"),
+            ("new", "New Note", "Ctrl+N"),
+            ("folder", "New Folder", "Ctrl+Shift+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
             ("export-md", "Export as Markdown…", ""),
-            ("export-txt", "Export as text…", ""),
+            ("export-txt", "Export as Text…", ""),
             ("share", "Share…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
@@ -45,9 +45,9 @@ pub const MENUS: [(&str, &[Item]); 5] = [
     (
         "Edit",
         &[
-            ("undo", "Undo deleting", "Ctrl+Z"),
+            ("undo", "Undo Delete", "Ctrl+Z"),
             LINE,
-            ("find", "Search", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -58,10 +58,10 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("subheading", "Subheading", "Ctrl+Alt+3"),
             ("body", "Body", "Ctrl+Alt+0"),
             ("quote", "Quote", "Ctrl+Shift+9"),
-            ("block", "Code block", ""),
+            ("block", "Code Block", ""),
             LINE,
-            ("bullets", "Bulleted list", "Ctrl+Shift+8"),
-            ("numbers", "Numbered list", "Ctrl+Shift+7"),
+            ("bullets", "Bulleted List", "Ctrl+Shift+8"),
+            ("numbers", "Numbered List", "Ctrl+Shift+7"),
             LINE,
             ("bold", "Bold", "Ctrl+B"),
             ("italic", "Italic", "Ctrl+I"),
@@ -69,7 +69,7 @@ pub const MENUS: [(&str, &[Item]); 5] = [
             ("strike", "Strikethrough", "Ctrl+Shift+X"),
             ("code", "Code", "Ctrl+E"),
             LINE,
-            ("link", "Link…", "Ctrl+K"),
+            ("link", "Add Link…", "Ctrl+K"),
         ],
     ),
     (
@@ -77,20 +77,20 @@ pub const MENUS: [(&str, &[Item]); 5] = [
         &[
             ("pin", "Pinned", "Ctrl+Alt+P"),
             ("duplicate", "Duplicate", "Ctrl+D"),
-            ("move", "Move to", ""),
+            ("move", "Move To", ""),
             LINE,
             ("delete", "Delete", "Ctrl+Backspace"),
-            ("restore", "Put back", ""),
+            ("restore", "Put Back", ""),
         ],
     ),
     (
         "View",
         &[
-            ("sort-changed", "Last changed first", ""),
-            ("sort-title", "By title", ""),
+            ("sort-changed", "Sort by Date Edited", ""),
+            ("sort-title", "Sort by Title", ""),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Shift+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Shift+F"),
         ],
     ),
 ];
@@ -99,18 +99,18 @@ pub const MENUS: [(&str, &[Item]); 5] = [
 const FOR_NOTE: [Item; 8] = [
     ("pin", "Pinned", ""),
     ("duplicate", "Duplicate", ""),
-    ("move", "Move to", ""),
+    ("move", "Move To", ""),
     ("export-md", "Export as Markdown…", ""),
-    ("export-txt", "Export as text…", ""),
+    ("export-txt", "Export as Text…", ""),
     ("share", "Share…", ""),
     LINE,
     ("delete", "Delete", ""),
 ];
 
 const FOR_DELETED: [Item; 3] = [
-    ("restore", "Put back", ""),
+    ("restore", "Put Back", ""),
     LINE,
-    ("delete", "Delete for good…", ""),
+    ("delete", "Delete Permanently", ""),
 ];
 
 /// What the window got last, so that only what is different is sent
@@ -345,12 +345,12 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         (
             "bullets",
             "sf:list.bullet fd:view-list-bullet",
-            "Bulleted list",
+            "Bulleted List",
         ),
         (
             "numbers",
             "sf:list.number fd:view-list-ordered",
-            "Numbered list",
+            "Numbered List",
         ),
     ];
     let find = format!("find-{}", notes.finder);
@@ -376,13 +376,13 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
         button(
             "new",
             "sf:square.and.pencil fd:document-new",
-            "New note",
+            "New Note",
             true,
         ),
         button(
             "folder",
             "sf:folder.badge.plus fd:folder-new",
-            "New folder",
+            "New Folder",
             true,
         ),
         button(
@@ -399,13 +399,18 @@ fn toolbar(notes: &Notes) -> Vec<Part> {
             "Style",
             can(notes, "bold"),
         ),
-        group(notes, "letters", "Letters", &letters, |name| {
+        group(notes, "letters", "Text Style", &letters, |name| {
             format.styles.iter().any(|s| s == name)
         }),
         group(notes, "lists", "Lists", &lists, |name| {
             is_paragraph(format, name)
         }),
-        button("link", "sf:link fd:insert-link", "Link", can(notes, "link")),
+        button(
+            "link",
+            "sf:link fd:insert-link",
+            "Add Link",
+            can(notes, "link"),
+        ),
         space("space-end"),
         search,
     ]
@@ -477,11 +482,11 @@ fn head(notes: &Notes) -> Vec<Part> {
     }
     let is_deleted = notes.place == Place::Deleted;
     let name = match &notes.place {
-        _ if !notes.query.is_empty() && !is_deleted => "Found",
+        _ if !notes.query.is_empty() && !is_deleted => "Results",
         Place::All => "All notes",
         Place::Folder(folder) if folder.is_empty() => "Notes",
         Place::Folder(folder) => folder.rsplit('/').next().unwrap_or(folder),
-        Place::Deleted => crate::store::DELETED,
+        Place::Deleted => "Recently Deleted",
     };
     all.push(Part::new("text", "head-name", |id, page| {
         let class = "text-sm font-semibold text-fg truncate flex-1 min-w-0";
@@ -493,7 +498,7 @@ fn head(notes: &Notes) -> Vec<Part> {
     }));
     let has_deleted = || notes.store.notes.iter().any(Note::is_deleted);
     if is_deleted && has_deleted() {
-        all.push(small("empty", "Empty…"));
+        all.push(small("empty", "Delete All"));
     }
     all
 }
@@ -508,8 +513,8 @@ fn item(notes: &Notes, i: usize, note: &Note) -> Part {
         }
     };
     let shown = match (note.is_strange, shown.is_empty()) {
-        (true, _) => "Not a note".to_owned(),
-        (_, true) => "Nothing else".to_owned(),
+        (true, _) => "Can’t be displayed".to_owned(),
+        (_, true) => "No additional text".to_owned(),
         _ => shown.replace(char::is_control, " "),
     };
     let date = words::short(note.modified, &notes.now);
@@ -558,13 +563,13 @@ fn item(notes: &Notes, i: usize, note: &Note) -> Part {
 fn paper(notes: &Notes) -> Vec<Part> {
     let Some(open) = &notes.open else {
         let text = match notes.query.is_empty() {
-            true => "No note is open",
-            false => "Nothing found",
+            true => "No Note Selected",
+            false => "No Results",
         };
         return vec![nothing(text)];
     };
     if open.is_strange {
-        return vec![nothing("This file isn’t text, or it is too large")];
+        return vec![nothing("This file isn’t text or is too large to open")];
     }
     let mut all = Vec::new();
     let note = notes.store.note(&open.path);
@@ -600,10 +605,10 @@ fn deleted_bar() -> Part {
         let class = "w-full px-4 py-2 shrink-0 flex-row items-center gap-3 bg-raised \
                      border-b border-line-faint";
         page.view(id, class, |page| {
-            let text = "This note goes away 30 days after it was deleted.";
+            let text = "This note will be deleted permanently 30 days after it was moved here.";
             let class = "text-sm text-fg-muted flex-1 min-w-0";
             page.text("deleted-text", text, class);
-            let props = [val("label", "Put back"), val("size", "sm")];
+            let props = [val("label", "Put Back"), val("size", "sm")];
             page.put("button", "do-restore", &props);
         });
     })
@@ -616,7 +621,7 @@ fn field(open: &Open) -> Part {
             flag("rich"),
             flag("tabs"),
             val("variant", "plain"),
-            val("placeholder", "Write something"),
+            val("placeholder", "Start writing"),
             val("value", open.first.value()),
             val("spans", open.first.spans()),
             val("paragraphs", open.first.paragraphs()),
@@ -644,7 +649,7 @@ fn link_card(link: &str) -> Part {
         page.put_with("view", id, &card, |page| {
             let props = [
                 val("value", link),
-                val("placeholder", "Address of the link"),
+                val("placeholder", "Link address"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -653,10 +658,10 @@ fn link_card(link: &str) -> Part {
             page.view("link-row", "w-full flex-row justify-end gap-2", |page| {
                 let mut all = vec![
                     ("link-cancel", "Cancel", "default"),
-                    ("link-set", "Link", "primary"),
+                    ("link-set", "Add", "primary"),
                 ];
                 if !link.is_empty() {
-                    all.insert(0, ("unlink", "Remove link", "ghost"));
+                    all.insert(0, ("unlink", "Remove Link", "ghost"));
                 }
                 for (name, label, variant) in all {
                     let props = [
@@ -796,8 +801,8 @@ pub fn folder_menu(row: &Row, event: &[Prop], page: &mut Page) {
         Place::Folder(folder) if !folder.is_empty() => {
             &[("folder-rename", "Rename"), ("folder-delete", "Delete")]
         }
-        Place::Deleted => &[("empty", "Empty…")],
-        _ => &[("folder", "New folder")],
+        Place::Deleted => &[("empty", "Delete All")],
+        _ => &[("folder", "New Folder")],
     };
     page.put_with("popup", "popup", &at(event), |page| {
         for (name, label) in all {
@@ -833,7 +838,7 @@ pub fn styles_menu(format: &Format, seat: &str, page: &mut Page) {
 /// Ask about what can't be undone.
 pub fn ask(question: &str, page: &mut Page) {
     Alert::new(question)
-        .text("This can’t be undone.")
+        .text("You can’t undo this action.")
         .danger("delete", "Delete")
         .cancel()
         .with("app-id", APP)

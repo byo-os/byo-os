@@ -352,7 +352,7 @@ mod tests {
             .collect();
         assert_eq!(names, [("b", "2"), ("c", "3"), ("jq", "1.10")]);
         assert_eq!(all[0].license, "ISC");
-        assert_eq!(all[0].texts[0].label, "ISC (usual text)");
+        assert_eq!(all[0].texts[0].label, "ISC (standard text)");
         assert!(all[1].is_guess && all[1].license == "MIT");
         assert!(!all[2].is_guess && all[2].license == "MIT");
         assert_eq!(all[2].summary, "JSON");

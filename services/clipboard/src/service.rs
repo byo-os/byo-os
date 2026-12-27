@@ -487,8 +487,8 @@ impl Service {
             self.sign = Some(self.out.lock().upload(&picture));
         }
         let tooltip = match self.settings.is_paused {
-            true => "Clipboard: nothing is kept now",
-            false => "What was copied",
+            true => "Clipboard History (Paused)",
+            false => "Clipboard History",
         };
         let mut props = vec![
             val("app-id", "org.byo.Clipboard"),
@@ -522,19 +522,11 @@ impl Service {
         let is_paused = self.settings.is_paused;
         let items = [
             ("open", "Open", &*keys),
-            (
-                "pause",
-                if is_paused {
-                    "Keep what is copied"
-                } else {
-                    "Pause"
-                },
-                "",
-            ),
+            ("pause", if is_paused { "Resume" } else { "Pause" }, ""),
             ("-", "", ""),
-            ("clear", "Forget all but what is pinned", ""),
+            ("clear", "Delete Unpinned Items", ""),
             ("-", "", ""),
-            ("app", "Show all…", ""),
+            ("app", "Open in Window", ""),
             ("settings", "Settings…", ""),
         ];
         self.has_menu = true;
@@ -713,9 +705,11 @@ impl Service {
             image.prop("background-image")
         });
         let note = match (picker.text.trim(), self.settings.is_paused) {
-            ("", true) => "Nothing is kept now. Go on with “Keep what is copied” in the menu bar.",
-            ("", false) => "What you copy will be here.",
-            _ => "Nothing that was copied has this in it.",
+            ("", true) => {
+                "Clipboard history is paused. To continue, choose Resume from the clipboard menu in the menu bar."
+            }
+            ("", false) => "Items that you copy appear here",
+            _ => "No results",
         };
         let mut page = Page::new(());
         picker.draw(&content, picture, note, self.clock, &mut page);

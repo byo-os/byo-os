@@ -280,7 +280,7 @@ fn mute_button<E: Engine>(view: &View<E>, page: &mut Page) {
 fn full_button<E: Engine>(view: &View<E>, page: &mut Page) {
     if view.settings.has_button("full") {
         let icon = "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen";
-        button(view, page, "full", icon, "Full screen", 20);
+        button(view, page, "full", icon, "Full Screen", 20);
     }
 }
 
@@ -397,7 +397,7 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
                     page,
                     "list",
                     "sf:list.bullet fd:view-list",
-                    "List",
+                    "Playlist",
                     20,
                 );
             }

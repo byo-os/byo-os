@@ -96,10 +96,10 @@ impl Client<Stream> {
         self.command(&[Part::Raw("STARTTLS")])?;
         // Whatever came with the answer wasn't encrypted, so anyone could have put it there.
         if !self.stream.buffer().is_empty() {
-            return Err(broken("something came before the encryption"));
+            return Err(broken("data arrived before encryption started"));
         }
         let Stream::Plain(stream) = self.stream.into_inner() else {
-            return Err(broken("it is encrypted already"));
+            return Err(broken("the connection is already encrypted"));
         };
         Ok(Self {
             stream: BufReader::new(net::encrypt(stream, server)?),
@@ -135,7 +135,7 @@ impl<S: Read + Write> Client<S> {
             }
             // Someone who is logged in without having said who they are is someone else.
             Response::Untagged(Data::Status(_, _, text)) => Err(Trouble::Offline(text)),
-            _ => Err(broken("it doesn’t greet us")),
+            _ => Err(broken("no greeting was sent")),
         }
     }
 
@@ -152,7 +152,7 @@ impl<S: Read + Write> Client<S> {
             return Err(io::Error::from(ErrorKind::UnexpectedEof).into());
         }
         if !out[start..].ends_with(b"\r\n") {
-            return Err(broken("a line has no end"));
+            return Err(broken("a line doesn’t end"));
         }
         Ok(())
     }
@@ -170,7 +170,7 @@ impl<S: Read + Write> Client<S> {
             };
             is_first = false;
             if data.len() as u64 + length > LARGEST {
-                return Err(broken("an answer is too large"));
+                return Err(broken("a response is too large"));
             }
             self.literal(&mut data, length)?;
         }
@@ -255,7 +255,7 @@ impl<S: Read + Write> Client<S> {
 
     fn confused(&mut self) -> Trouble {
         self.is_over = true;
-        broken("it answers something else")
+        broken("the response doesn’t match the request")
     }
 
     /// Something that wasn't the answer itself
@@ -265,7 +265,7 @@ impl<S: Read + Write> Client<S> {
             Data::Status(Status::Bye, _, text) => {
                 self.is_over = true;
                 return Err(Trouble::Offline(match text.is_empty() {
-                    true => "The server has ended the connection.".into(),
+                    true => "The server closed the connection.".into(),
                     false => text,
                 }));
             }
@@ -331,7 +331,7 @@ impl<S: Read + Write> Client<S> {
             self.log_in_plain(name, password)
         } else if self.can("LOGINDISABLED")? {
             Err(Trouble::Login(
-                "it doesn’t take passwords from programs like this one".into(),
+                "it doesn’t allow sign-in with a password".into(),
             ))
         } else {
             let parts = [Part::Raw("LOGIN"), Part::Text(name), Part::Text(password)];
@@ -410,7 +410,7 @@ impl<S: Read + Write> Client<S> {
             Ok(())
         })?;
         match found.validity {
-            0 => Err(broken("a folder doesn’t say how it counts")),
+            0 => Err(broken("a folder has no UIDVALIDITY")),
             _ => Ok(found),
         }
     }

@@ -2,8 +2,8 @@
 Type=Application
 Name=Terminal
 GenericName=Terminal
-Comment=Run programs by typing commands
-Keywords=shell;prompt;command;commandline;console;
+Comment=Use the command line
+Keywords=shell;prompt;command;commandline;console;run;programs;
 Icon=utilities-terminal
 Exec=byo-terminal %F
 Categories=System;TerminalEmulator;
@@ -13,7 +13,7 @@ OnlyShowIn=BYO;
 Actions=new;settings;
 
 [Desktop Action new]
-Name=New window
+Name=New Window
 Exec=byo-terminal
 
 [Desktop Action settings]

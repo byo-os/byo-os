@@ -21,14 +21,14 @@ pub struct Category {
 
 /// The groups of emoji in the order of the table, with what they are called here
 static EMOJI: [(&str, &str, &str); 9] = [
-    ("smileys", "Smileys and emotions", "😀"),
-    ("people", "People and body", "👋"),
-    ("nature", "Animals and nature", "🐻"),
-    ("food", "Food and drink", "🍔"),
-    ("travel", "Travel and places", "🚗"),
+    ("smileys", "Smileys and Emotion", "😀"),
+    ("people", "People and Body", "👋"),
+    ("nature", "Animals and Nature", "🐻"),
+    ("food", "Food and Drink", "🍔"),
+    ("travel", "Travel and Places", "🚗"),
     ("activities", "Activities", "⚽"),
     ("objects", "Objects", "💡"),
-    ("signs", "Signs", "🔣"),
+    ("signs", "Symbols and Signs", "🔣"),
     ("flags", "Flags", "🏁"),
 ];
 
@@ -91,8 +91,8 @@ static KINDS: [Kind; 16] = [
             (0x1f800, 0x1f8ff, any),
         ],
     ),
-    ("math", "Mathematics", "∑", &[(0, 0x1cfff, is_math)]),
-    ("currency", "Currencies", "€", &[(0, 0x1ffff, is_currency)]),
+    ("math", "Math", "∑", &[(0, 0x1cfff, is_math)]),
+    ("currency", "Currency", "€", &[(0, 0x1ffff, is_currency)]),
     (
         "punctuation",
         "Punctuation",
@@ -116,7 +116,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "letterlike",
-        "Letters as symbols",
+        "Letterlike Symbols",
         "ℝ",
         &[
             (0x2100, 0x214f, any),
@@ -137,7 +137,7 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "stars",
-        "Stars and ornaments",
+        "Stars and Ornaments",
         "✶",
         &[
             (0x2600, 0x2653, any),
@@ -150,13 +150,13 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "technical",
-        "Technology",
+        "Technical",
         "⌘",
         &[(0x2300, 0x23ff, any), (0x2400, 0x245f, any)],
     ),
     (
         "lines",
-        "Lines and blocks",
+        "Lines and Blocks",
         "┼",
         &[
             (0x2500, 0x259f, any),
@@ -195,13 +195,13 @@ static KINDS: [Kind; 16] = [
     ),
     (
         "accents",
-        "Accents to combine",
+        "Combining Accents",
         "ö",
         &[(0x300, 0x1ffff, is_accent)],
     ),
     (
         "spaces",
-        "Spaces and invisible",
+        "Spaces and Invisible Characters",
         "␣",
         &[(0, 0xe0fff, is_space)],
     ),
@@ -239,11 +239,11 @@ pub fn all() -> Vec<Category> {
         glyph: glyph.to_owned(),
     };
     let mut all = vec![
-        one(RECENT, "Recently used", "", "🕘"),
+        one(RECENT, "Recently Used", "", "🕘"),
         one(FAVORITES, "Favorites", "", "⭐"),
     ];
     all.extend(EMOJI.map(|(id, label, glyph)| one(&format!("emoji-{id}"), label, "Emoji", glyph)));
-    all.push(one(SYMBOLS, "Common symbols", "Symbols", "★"));
+    all.push(one(SYMBOLS, "Common Symbols", "Symbols", "★"));
     let kinds = KINDS.iter();
     all.extend(kinds.map(|(id, label, glyph, _)| one(id, label, "Symbols", glyph)));
     let scripts = DATA.scripts.iter();

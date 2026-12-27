@@ -125,7 +125,7 @@ fn changing() {
     // It isn't lost if someone chooses something else.
     let out = t.send("!select 1 list selected=1 !press 9 do-new");
     assert!(
-        out.contains(".select list selected=0") && out.contains("isn’t saved"),
+        out.contains(".select list selected=0") && out.contains("unsaved changes"),
         "{out}"
     );
     assert!(t.0.form.is_some());
@@ -168,7 +168,7 @@ fn what_is_shown() {
 fn without_a_file() {
     let mut t = Test::new();
     let out = t.send("+vaults p:all version=0");
-    assert!(out.contains("One password for all the others"), "{out}");
+    assert!(out.contains("Keep your passwords in one place"), "{out}");
     let (asked, _) = t.answer("!press 0 do-vault", "create", "vault=v-Passwords");
     assert!(
         asked.contains("label=Passwords parent=app-byo-keyring:w"),
@@ -176,7 +176,7 @@ fn without_a_file() {
     );
     let out = t.send("+vault p:v-Passwords label=Passwords order=0 @vaults p:all version=1");
     assert!(
-        out.contains("Nothing here yet") && !out.contains("?unlock"),
+        out.contains("No Passwords") && !out.contains("?unlock"),
         "{out}"
     );
     let out = t.send("!select 0 ask paths=\"/a/b.csv\"");
@@ -207,7 +207,7 @@ fn what_was_deleted_comes_back() {
     t.answer("!select 0 list selected=0", "entry", BANK);
     let (asked, out) = t.answer("!press 0 do-delete", "remove", "");
     assert!(asked.contains("vault=v-a id=a1"), "{asked}");
-    assert!(out.contains("label=\"Undo deletion\""), "{out}");
+    assert!(out.contains("label=\"Undo Delete\""), "{out}");
     t.answer("!select 1 list selected=1", "entry", "id=b2 title=Mail");
     t.answer("!press 1 do-delete", "remove", "");
     assert_eq!(t.0.undo, ["a1", "b2"]);

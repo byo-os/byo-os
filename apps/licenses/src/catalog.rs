@@ -37,13 +37,13 @@ impl Source {
     pub fn label(self) -> &'static str {
         match self {
             Self::Code => "Code",
-            Self::Art => "Fonts and pictures",
+            Self::Art => "Fonts and Images",
             Self::Data => "Data",
-            Self::Extra => "Works with it",
-            Self::Debian => "Debian packages",
+            Self::Extra => "Optional Software",
+            Self::Debian => "Debian Packages",
             Self::Homebrew => "Homebrew",
             Self::Pacman => "Pacman",
-            Self::Alpine => "Alpine packages",
+            Self::Alpine => "Alpine Packages",
         }
     }
 
@@ -155,7 +155,7 @@ impl Package {
             }
             let text = texts::standard(name).unwrap_or_default();
             self.texts.push(Text {
-                label: format!("{name} (usual text)"),
+                label: format!("{name} (standard text)"),
                 from: Origin::Usual(name),
                 hash: texts::hash(text),
             });
@@ -694,6 +694,6 @@ mod tests {
         package.set_license("GPL-2.0-only OR MIT", false);
         package.add_usual_texts();
         let labels: Vec<_> = package.texts.iter().map(|t| t.label.as_str()).collect();
-        assert_eq!(labels, ["GPL-2.0 (usual text)", "MIT (usual text)"]);
+        assert_eq!(labels, ["GPL-2.0 (standard text)", "MIT (standard text)"]);
     }
 }

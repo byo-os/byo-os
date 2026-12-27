@@ -20,12 +20,12 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("browser", "Open in the browser", "Ctrl+Shift+O"),
+            ("browser", "Open in Browser", "Ctrl+Shift+O"),
             ("share", share::LABEL, ""),
             LINE,
-            ("remove", "Remove this app…", ""),
+            ("remove", "Remove App…", ""),
             LINE,
-            ("close", "Close window", "Ctrl+W"),
+            ("close", "Close Window", "Ctrl+W"),
         ],
     ),
     (
@@ -33,25 +33,25 @@ pub const MENUS: [(&str, &[Item]); 3] = [
         &[
             // What can be done with the text of a page is what `web-view` says, see `DESKTOP.md`.
             ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find next", "Ctrl+G"),
-            ("find-previous", "Find previous", "Ctrl+Shift+G"),
+            ("find-next", "Find Next", "Ctrl+G"),
+            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
         ],
     ),
     (
         "View",
         &[
-            ("start", "Start page", "Alt+Home"),
+            ("start", "Home", "Alt+Home"),
             ("back", "Back", "Alt+Left"),
             ("forward", "Forward", "Alt+Right"),
-            ("reload", "Load again", "Ctrl+R"),
+            ("reload", "Reload Page", "Ctrl+R"),
             LINE,
-            ("zoom-in", "Larger", "Ctrl++"),
-            ("zoom-out", "Smaller", "Ctrl+-"),
-            ("zoom-none", "Actual size", "Ctrl+0"),
+            ("zoom-in", "Zoom In", "Ctrl++"),
+            ("zoom-out", "Zoom Out", "Ctrl+-"),
+            ("zoom-none", "Actual Size", "Ctrl+0"),
             LINE,
-            ("follow", "Open other websites here", ""),
-            ("mute", "Sound", ""),
-            ("full", "Full screen", "F11"),
+            ("follow", "Open Other Websites Here", ""),
+            ("mute", "Mute", ""),
+            ("full", "Full Screen", "F11"),
         ],
     ),
 ];
@@ -165,7 +165,7 @@ fn bar(app: &WebApp, n: u64, window: &Window, title: &str) -> Part {
                     window.can_back,
                 );
                 let icon = "sf:arrow.clockwise fd:view-refresh";
-                button("reload", "Load again", icon, true);
+                button("reload", "Reload", icon, true);
                 let mut props = share::props(!address::is_blank(&window.url));
                 props.push(val("variant", "bubble"));
                 page.put("button", &format!("do-share-{n}"), &props);
@@ -188,7 +188,7 @@ fn find(n: u64, window: &Window, text: &str) -> Part {
             "w-full h-10 shrink-0 flex-row items-center gap-2 px-3 border-b border-line-faint";
         page.view(id, class, |page| {
             let props = [
-                val("placeholder", "Find in this page"),
+                val("placeholder", "Find in page"),
                 val("default-value", text),
                 val("spelling", "off"),
                 val("events", "input,change"),
@@ -218,12 +218,12 @@ fn outside(n: u64, app: &WebApp, url: &str, is_opened: bool) -> Part {
             let site = shorten(address::site(url), 40);
             let name = &app.app.name;
             let text = match is_opened {
-                true => format!("{site} isn’t a part of {name}, so it opened in the browser."),
-                false => format!("{name} goes on at {site}, maybe to log in."),
+                true => format!("{site} isn’t part of {name}, so it was opened in the browser."),
+                false => format!("{name} continues at {site}, possibly to sign in."),
             };
             let class = "flex-1 min-w-[160px] text-sm text-fg-muted";
             page.text(&format!("outside-text-{n}"), &text, class);
-            let props = [val("label", "Open it here")];
+            let props = [val("label", "Open Here")];
             page.put("button", &format!("do-here-{n}"), &props);
             let props = [val("label", "Close"), val("variant", "ghost")];
             page.put("button", &format!("do-fine-{n}"), &props);
@@ -283,7 +283,7 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
                     let mut props = vec![val("label", *label)];
                     let is_on = match *name {
                         "follow" => Some(app.follows),
-                        "mute" => Some(!window.is_muted),
+                        "mute" => Some(window.is_muted),
                         "full" => Some(window.is_full),
                         _ => None,
                     };
@@ -305,12 +305,12 @@ fn menus(app: &WebApp, n: u64, window: &Window) -> Vec<Part> {
 /// The question whether it should be removed, and why that didn’t work before
 pub fn removal(app: &WebApp, error: Option<&str>, page: &mut Page) {
     let text = error.unwrap_or(
-        "The website itself stays as it is. You can make an app from it again in the browser. What it has \
-         stored here is, for example, that you are logged in.",
+        "The website isn’t affected, and you can install the app again from the browser. Its data \
+         includes, for example, that you are signed in.",
     );
     Alert::new(&format!("Remove “{}”?", app.app.name))
         .text(text)
-        .check("Also delete what it has stored here")
+        .check("Also delete the app’s data")
         .danger("remove", "Remove")
         .cancel()
         .parent(&format!("w-{MAIN}"))

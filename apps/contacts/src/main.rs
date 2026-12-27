@@ -148,7 +148,8 @@ enum Asked {
 fn in_words(error: &str) -> &str {
     match error {
         // Nobody has answered.
-        "unhandled" => "The contacts service isn’t there, or this app may not use it.",
+        "unhandled" => "The contacts service isn’t running, or Contacts isn’t allowed to use it.",
+        "permission denied" => "You don’t have permission to make this change.",
         error => error,
     }
 }
@@ -410,7 +411,7 @@ impl Contacts {
             all.extend(books.map(Side::Place));
         }
         if self.sets.iter().any(|s| s.len() > 1) || self.place == Place::Duplicates {
-            all.push(Side::Heading("Tidy up"));
+            all.push(Side::Heading("Cleanup"));
             all.push(Side::Place(Place::Duplicates));
         }
         all
@@ -638,10 +639,12 @@ impl Contacts {
                 Some(site) => self.open_url(&site),
                 None => {
                     let error = match error {
-                        "unhandled" => "Nobody opens links here, or this app may not ask for it.",
+                        "unhandled" => {
+                            "No app can open links, or Contacts isn’t allowed to open other apps."
+                        }
                         error => error,
                     };
-                    self.tell("Nothing can open this", error);
+                    self.tell("This item couldn’t be opened", error);
                 }
             },
             Asked::Export(id) => return self.exported(&id, None),
@@ -649,13 +652,13 @@ impl Contacts {
                 self.page(|page| page.message("dropped", &drag, &[]));
             }
             Asked::Saved(typed, _) => {
-                self.tell("That can’t be saved", error);
+                self.tell("The contact couldn’t be saved", error);
                 // What was typed is still there, to try it again.
                 self.unsaved.push_back(typed);
                 self.recover();
             }
             Asked::Renamed(old, new) => {
-                self.tell("That can’t be renamed", error);
+                self.tell("The group couldn’t be renamed", error);
                 self.new_groups.retain(|g| *g != new);
                 if self.place == Place::Group(new.clone()) {
                     self.place = Place::Group(old.clone());
@@ -666,7 +669,7 @@ impl Contacts {
                     self.rename(old, "");
                 }
             }
-            _ => self.tell("That didn’t work", error),
+            _ => self.tell("The action couldn’t be completed", error),
         }
         self.draw();
     }
@@ -824,7 +827,7 @@ impl Contacts {
         }
         if self.service.is_none() {
             // It is shown again once someone can save it.
-            self.tell("That can’t be saved", "unhandled");
+            self.tell("The contact couldn’t be saved", "unhandled");
             self.unsaved.push_back(form.keep());
             return true;
         }
@@ -839,7 +842,7 @@ impl Contacts {
 
     fn finish(&mut self) {
         if self.service.is_none() {
-            return self.tell("That can’t be saved", "unhandled");
+            return self.tell("The contact couldn’t be saved", "unhandled");
         }
         let is_saved = self.save(true);
         if !is_saved && self.chosen.is_empty() && self.is_narrow() {
@@ -946,8 +949,8 @@ impl Contacts {
     fn add_group(&mut self) {
         let all = self.all_groups();
         let names = (1..).map(|n| match n {
-            1 => "New group".to_owned(),
-            n => format!("New group {n}"),
+            1 => "New Group".to_owned(),
+            n => format!("New Group {n}"),
         });
         let mut names = names.filter(|name| !all.contains(name));
         let Some(name) = names.next() else { return };
@@ -1046,8 +1049,8 @@ impl Contacts {
     fn open_url(&mut self, url: &str) {
         let Some(opener) = self.opener.clone() else {
             return self.tell(
-                "Nothing can open this",
-                "The service for that isn’t running.",
+                "This item couldn’t be opened",
+                "The service that opens files and links isn’t running.",
             );
         };
         let asked = Asked::Open(url.to_owned());
@@ -1385,7 +1388,7 @@ impl Contacts {
             "import" | "photo" => {
                 let filters = match name {
                     "import" => "Contacts:*.vcf *.vcard;All:*",
-                    _ => "Pictures:*.png *.jpg *.jpeg *.webp *.gif;All:*",
+                    _ => "Images:*.png *.jpg *.jpeg *.webp *.gif;All:*",
                 };
                 let mut props = vec![
                     val("mode", "open"),

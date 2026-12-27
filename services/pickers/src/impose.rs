@@ -34,16 +34,17 @@ pub fn open(paths: &[PathBuf]) -> Result<(Content, Vec<(f64, f64)>), String> {
             .is_some_and(|e| e.eq_ignore_ascii_case("pdf"))
     };
     match paths {
-        [] => Err("There is nothing to print".into()),
+        [] => Err("Nothing to print".into()),
         [one] if is_document(one) => {
-            let data = std::fs::read(one).map_err(|e| format!("It can't be read: {e}"))?;
+            let data = std::fs::read(one).map_err(|e| format!("The file can’t be opened: {e}"))?;
             let sheets = Document::read(data.clone())?.sheets();
             let sizes = sheets.iter().map(|s| s.size()).collect();
             Ok((Content::Document(one.clone(), Arc::new(data)), sizes))
         }
         pictures => {
             let sizes = pictures.iter().map(|path| {
-                let data = std::fs::read(path).map_err(|e| format!("It can't be read: {e}"))?;
+                let data =
+                    std::fs::read(path).map_err(|e| format!("The file can’t be opened: {e}"))?;
                 let size = match byo_kit::icons::dimensions(&data) {
                     Some(size) => size,
                     // Another program has to read it first.
@@ -113,7 +114,7 @@ fn draw_page(
 ) -> Result<Drawn, String> {
     match content {
         Content::Document(path, _) => {
-            let sheet = pages.get(page).ok_or("There is no such page")?;
+            let sheet = pages.get(page).ok_or("This page doesn’t exist")?;
             if let Ok(form) = document.as_form(sheet) {
                 return Ok((form, inverse(sheet.to_page())));
             }
@@ -123,7 +124,7 @@ fn draw_page(
             draw_picture(document, &picture, size)
         }
         Content::Pictures(paths) => {
-            let path = paths.get(page).ok_or("There is no such picture")?;
+            let path = paths.get(page).ok_or("This image doesn’t exist")?;
             let picture = pixels::read(path, MOST)?;
             // The size is that of the file, however it was made smaller.
             draw_picture(document, &picture, (1.0, 1.0))
@@ -147,7 +148,7 @@ pub fn make(
     let mut made = Vec::new();
     for (i, sheet) in sheets.iter().enumerate() {
         if !tell(i) {
-            return Err("It was canceled".into());
+            return Err("Canceled".into());
         }
         let mut text = String::new();
         let mut objects = Dict::default();

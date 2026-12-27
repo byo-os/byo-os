@@ -395,7 +395,7 @@ fn linux() {
             "Processor: 12th Gen Intel Core i7-1260P × 2\n",
             "Memory: 32 GB\n",
             "Graphics: Radeon RX 6600/6600 XT/6600M\n",
-            "System: Fedora Linux 41\n",
+            "Operating system: Fedora Linux 41\n",
             "Kernel: Linux 6.12.4\n",
             "Uptime: 1 day, 2 hours\n",
         ],
@@ -407,9 +407,9 @@ fn linux() {
             "Version: Family 6, model 154, stepping 3\n",
             "Cores: 2\nThreads: 2\n",
             "Maximum frequency: 4.70 GHz, 3.40 GHz\n",
-            "In use: 38 %\n",
-            "Level 1, data: 2 × 48 kB\nLevel 3: 18 MB\n",
-            "Core 1: 3.40 GHz, 50 %\nCore 2: 800 MHz, 25 %\n",
+            "In use: 38%\n",
+            "L1 data: 2 × 48 kB\nL3: 18 MB\n",
+            "Core 1: 3.40 GHz, 50%\nCore 2: 800 MHz, 25%\n",
             "Supported: fpu sse sse2 avx2\n",
         ],
     );
@@ -427,9 +427,9 @@ fn linux() {
         &[
             "[Radeon RX 6600/6600 XT/6600M]\n",
             "Driver: amdgpu\n",
-            "In use: 12 %\n",
+            "In use: 12%\n",
             "Bus: 16.0 GT/s PCIe × 8\n",
-            "Number: 1002:73ff\n",
+            "ID: 1002:73ff\n",
             "[Vulkan]\nradeon: Vulkan 1.4.305\n",
         ],
     );
@@ -476,8 +476,8 @@ fn linux() {
         &usb,
         &[
             "[USB Receiver]\nKind: Human Interface Device\nManufacturer: Logitech\n",
-            "Hostname: Logi Bolt Receiver\nSpeed: 12 Mbit/s\nPower: 98mA\n",
-            "Number: 046d:c548\nPort: 3-2\n",
+            "Model: Logi Bolt Receiver\nSpeed: 12 Mbit/s\nPower: 98mA\n",
+            "ID: 046d:c548\nPort: 3-2\n",
         ],
     );
     assert!(!usb.contains("xHCI"));
@@ -491,15 +491,15 @@ fn linux() {
     has_all(
         &get("input"),
         &[
-            "[AT Translated Set 2 keyboard]\nKind: Keyboard\nConnection: Built in\n",
+            "[AT Translated Set 2 keyboard]\nKind: Keyboard\nConnection: Built-in\n",
             "[Logitech USB Receiver Mouse]\nKind: Mouse\nConnection: USB\n",
         ],
     );
     has_all(
         &get("battery"),
         &[
-            "Level: 80 %\nStatus: Discharging\nHealth: 90 %\n",
-            "Capacity, now and when new: 51.3 of 57.0 Wh\nCycles: 123\nPower: 7.2 W\n",
+            "Level: 80%\nStatus: Discharging\nHealth: 90%\n",
+            "Full charge capacity: 51.3 of 57.0 Wh\nCycle count: 123\nPower: 7.2 W\n",
             "[Power supply (AC)]\nStatus: Not connected\n",
         ],
     );
@@ -562,16 +562,16 @@ fn a_mac() {
     has_all(
         &get(&mac, "overview"),
         &[
-            "Model: MacBook Pro\nKind: Laptop\nModel number: Mac15,6\n",
+            "Model: MacBook Pro\nKind: Laptop\nModel identifier: Mac15,6\n",
             "Processor: Apple M3 Pro × 11\nMemory: 18 GB\nGraphics: Apple M3 Pro\n",
-            "Name: sample-mac\nSystem: macOS 15.3 (24D60)\nKernel: Darwin 24.3.0\n",
+            "Name: sample-mac\nOperating system: macOS 15.3 (24D60)\nKernel: Darwin 24.3.0\n",
         ],
     );
     has_all(
         &get(&mac, "processor"),
         &[
             "Performance cores: 5\nEfficiency cores: 6\n",
-            "Level 2, Performance: 16 MB\nLevel 2, Efficiency: 4 MB\n",
+            "L2, Performance: 16 MB\nL2, Efficiency: 4 MB\n",
             "Supported: AES BF16\n",
         ],
     );
@@ -584,14 +584,14 @@ fn a_mac() {
     );
     has_all(
         &get(&mac, "graphics"),
-        &["Manufacturer: Apple\nCores: 14\nMetal: Metal 3\nConnection: Built in\n"],
+        &["Manufacturer: Apple\nCores: 14\nMetal: Metal 3\nConnection: Built-in\n"],
     );
     has_all(
         &get(&mac, "displays"),
         &[
             "[Color LCD]\nKind: Built in liquid retina xdr\nResolution: 3024 × 1964\n",
             "Scaled to: 1512 × 982 @ 120.00Hz\n",
-            "Status: On, and the main one\n",
+            "Status: On, main display\n",
         ],
     );
     let storage = get(&mac, "storage");
@@ -600,7 +600,7 @@ fn a_mac() {
         &[
             "[Macintosh HD]\nIn use: 375 GB of 500 GB\n",
             "[APPLE SSD AP0512Z]\nKind: SSD (NVMe)\nSize: 500 GB\nHealth: Verified\n",
-            "[Portable SSD T7]\nKind: SSD\nPlace: Connected from outside\n",
+            "[Portable SSD T7]\nKind: SSD\nLocation: External\n",
         ],
     );
     assert_eq!(storage.matches("[Macintosh HD]").count(), 1, "{storage}");
@@ -620,13 +620,13 @@ fn a_mac() {
         &[
             "[Adapter]\nStatus: On\n",
             "[Sample AirPods]\nStatus: Connected\nKind: Headphones\nBattery: Left 80%, right 75%\n",
-            "[Sample Keyboard]\nStatus: Known\n",
+            "[Sample Keyboard]\nStatus: Not connected\n",
         ],
     );
     has_all(
         &get(&mac, "sound"),
         &[
-            "[MacBook Pro Microphone]\nIn use: For input\n",
+            "[MacBook Pro Microphone]\nDefault for: Input\n",
             "Output channels: 2\nSample rate: 44.1 kHz\n",
         ],
     );
@@ -634,7 +634,7 @@ fn a_mac() {
         &get(&mac, "usb"),
         &[
             "[USB2.0 Hub]\nSpeed: 480 Mbit/s\n",
-            "[USB Receiver]\nManufacturer: Logitech\nSpeed: 12 Mbit/s\nVersion: 5.02\nNumber: 046d:c548\n",
+            "[USB Receiver]\nManufacturer: Logitech\nSpeed: 12 Mbit/s\nVersion: 5.02\nID: 046d:c548\n",
         ],
     );
     assert!(get(&mac, "pci").is_empty());
@@ -646,12 +646,12 @@ fn a_mac() {
     has_all(&get(&mac, "sensors"), &["PMU tdie1: 48 °C\n"]);
     has_all(
         &get(&mac, "software"),
-        &["Startup disk: Macintosh HD\nSystem integrity protection: On\n"],
+        &["Startup disk: Macintosh HD\nSystem Integrity Protection: On\n"],
     );
     has_all(
         &get(&mac, "battery"),
         &[
-            "Level: 78 %\nStatus: Charging\nHealth: 97 %\nCondition: Good\nCycles: 45\n",
+            "Level: 78%\nStatus: Charging\nHealth: 97%\nCondition: Good\nCycle count: 45\n",
             "Name: 70W USB-C Power Adapter\nPower: 70 W\n",
         ],
     );
@@ -661,7 +661,7 @@ fn a_mac() {
     );
     has_all(
         &get(&mac, "battery"),
-        &["Level: 64 %\nStatus: Discharging, 5:21 h left\n"],
+        &["Level: 64%\nStatus: Discharging, 5:21 remaining\n"],
     );
 }
 
@@ -677,7 +677,7 @@ fn newer_usb() {
     let usb = mac.section("usb", &Live::default());
     has_all(
         &text(&usb),
-        &["[Portable SSD]\nManufacturer: Samsung\nSpeed: 10 Gbit/s\nNumber: 04e8:4001\n"],
+        &["[Portable SSD]\nManufacturer: Samsung\nSpeed: 10 Gbit/s\nID: 04e8:4001\n"],
     );
     assert!(usb[0].rows.last().unwrap().is_private);
 }
@@ -823,7 +823,7 @@ impl Test {
 fn the_window() {
     let mut t = Test::new();
     let out = t.send("");
-    has_all(&out, &["+app-window w", "Looking at this computer"]);
+    has_all(&out, &["+app-window w", "Gathering information…"]);
     assert!(matches!(t.asked.try_recv(), Ok(Ask::Everything)));
     t.app.learn(News::Found("overview", sample().remove(0).1));
     let out = t.send("");
@@ -885,16 +885,16 @@ fn searching() {
         &[
             "+list-view rows-found count=2",
             "content=\"Storage › System\"",
-            "content=\"1 value\"",
+            "content=\"1 result\"",
         ],
     );
     let out = t.send("!input 1 find value=serial");
     has_all(
         &out,
-        &["content=\"2 values\"", ".reveal rows-found index=0"],
+        &["content=\"2 results\"", ".reveal rows-found index=0"],
     );
     let out = t.send("!input 2 find value=zzz");
-    has_all(&out, &["-list-view rows-found", "Nothing was found"]);
+    has_all(&out, &["-list-view rows-found", "No results"]);
     t.send("!input 3 find value=serial");
     let out = t.send("!open 0 rows-found index=3 seat=c:s");
     has_all(
@@ -937,7 +937,7 @@ fn copying_and_saving() {
         &[
             "+share share parent=w text=",
             "ext4",
-            "name=\"Device info.txt\" seat=c:s",
+            "name=\"Device Info.txt\" seat=c:s",
         ],
     );
     assert!(!out.contains("S1") && !out.contains("S2"), "{out}");
@@ -993,23 +993,23 @@ fn what_others_know() {
     let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
     has_all(
         &text(&sections["battery"]),
-        &["Level: 80 %\nStatus: Charging\nFull in: 1 hour\n"],
+        &["Level: 80%\nStatus: Charging\nTime until full: 1 hour\n"],
     );
     has_all(
         &text(&sections["sound"]),
-        &["[Loud]\nKind: Output\nIn use: Yes\nVolume: 40 %\n"],
+        &["[Loud]\nKind: Output\nIn use: Yes\nVolume: 40%\n"],
     );
     let network = text(&sections["network"]);
     assert!(network.contains("Name: Home") && !network.contains("Other"));
     has_all(
         &text(&sections["software"]),
-        &["BYO/OS: Version", "notes: Not responding\npanel: Runs\n"],
+        &["BYO/OS: Version", "notes: Not responding\npanel: Running\n"],
     );
     t.send("!resize 2 screen width=1512 height=982 scale=2");
     let sections: BTreeMap<_, _> = t.app.sections().into_iter().collect();
     has_all(
         &text(&sections["displays"]),
-        &["Pixels: 3024 × 1964\nScaled to: 1512 × 982\nScale: 200 %\n"],
+        &["Resolution: 3024 × 1964\nScaled to: 1512 × 982\nScale: 200%\n"],
     );
 }
 

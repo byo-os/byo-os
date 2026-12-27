@@ -61,7 +61,7 @@ static TOOLS: [&[(&str, &str, &str)]; 4] = [
         (
             "cover",
             "sf:rectangle.fill fd:draw-rectangle-filled",
-            "Black out",
+            "Black Out",
         ),
     ],
 ];
@@ -133,7 +133,8 @@ fn load(source: &Source) -> Result<Base, String> {
             is_document: false,
         });
     }
-    let data = std::fs::read(&source.path).map_err(|e| format!("It can't be read: {e}"))?;
+    let data =
+        std::fs::read(&source.path).map_err(|e| format!("This file can’t be opened: {e}"))?;
     let one = stamps::single(&data, source.page)?;
     let picture = paper::draw(&one, source.detail)?;
     let document = Document::read(data)?;
@@ -155,19 +156,19 @@ fn save(
     pages: &BTreeMap<u32, Vec<Mark>>,
 ) -> Result<bool, String> {
     let (data, is_flattened) = if source.is_document() {
-        let data = std::fs::read(&source.path).map_err(|e| format!("It can't be read: {e}"))?;
+        let data =
+            std::fs::read(&source.path).map_err(|e| format!("This file can’t be opened: {e}"))?;
         stamps::save(&data, pages, paper::draw)?
     } else {
         let format = format.or_else(|| Format::of(to));
-        let format =
-            format.ok_or("Pictures of this kind can't be written, only PNG, JPEG and WebP")?;
+        let format = format.ok_or("Images can only be saved as PNG, JPEG or WebP")?;
         let mut picture = pixels::read(&source.path, u32::MAX)?;
         if let Some(marks) = pages.get(&1) {
             paint::flatten(&mut picture, marks, 1.0);
         }
         (pixels::encode(&picture, format)?, true)
     };
-    crate::saved::write_over(to, &data).map_err(|e| format!("It can't be saved: {e}"))?;
+    crate::saved::write_over(to, &data).map_err(|e| format!("The file can’t be saved: {e}"))?;
     Ok(is_flattened)
 }
 
@@ -483,7 +484,7 @@ impl Annotate {
             page.put_with("toolbar", id, &class, |page| {
                 let space = [flag("flexible")];
                 page.put("toolbar-space", &format!("{id}-before"), &space);
-                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Hiding", 0)];
+                let abouts = [("Drawing", 4), ("Shapes", 1), ("Text", 2), ("Redaction", 0)];
                 for (i, (tools, (label, priority))) in TOOLS.iter().zip(abouts).enumerate() {
                     let props = group(label, priority);
                     page.put_with("button-group", &format!("{id}-tools{i}"), &props, |page| {
@@ -509,19 +510,19 @@ impl Annotate {
                 let mut props = vec![
                     val("options", WIDTHS),
                     val("value", self.width.to_string()),
-                    val("label", "Width"),
+                    val("label", "Line Width"),
                     bubble,
                 ];
                 flag_if(&mut props, "disabled", is_disabled);
-                let item = [val("label", "Width"), val("priority", "5")];
+                let item = [val("label", "Line Width"), val("priority", "5")];
                 page.put_with("toolbar-item", &format!("{id}-width"), &item, |page| {
                     page.put("select", &part("width"), &props);
                 });
-                let props = group("Filled shapes", 1);
+                let props = group("Filled Shapes", 1);
                 page.put_with("button-group", &format!("{id}-fill"), &props, |page| {
                     let icon = "sf:square.fill fd:fill-color";
                     let flags = [("selected", is_filled), ("disabled", is_disabled)];
-                    button(page, "do-fill", icon, "Filled shapes", &flags);
+                    button(page, "do-fill", icon, "Filled Shapes", &flags);
                 });
                 let mut props = group("Undo", 3);
                 props.push(flag("separators"));
@@ -540,7 +541,7 @@ impl Annotate {
                     );
                 });
                 if self.tool == "signature" {
-                    let mut props = group("New signature…", 3);
+                    let mut props = group("New Signature…", 3);
                     props.push(val("icon", "sf:plus fd:list-add"));
                     page.put("button", &part("do-sign"), &props);
                 }
@@ -878,7 +879,7 @@ impl Annotate {
         let source = self.source.clone();
         cx.work(self.number, move |_| {
             let base = match source.path.as_os_str().is_empty() {
-                true => Err("There is no file".to_owned()),
+                true => Err("No file is open".to_owned()),
                 false => load(&source),
             };
             Loaded(source, base)
@@ -984,7 +985,7 @@ impl Annotate {
         cx.work(self.number, move |_| {
             let done = match to.is_absolute() {
                 true => save(&source, &to, format, &pages),
-                false => Err("It needs a whole path".to_owned()),
+                false => Err("The path has to be absolute".to_owned()),
             };
             Saved(seq, done.map(|is_flattened| (to, is_flattened)))
         });

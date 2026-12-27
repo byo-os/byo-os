@@ -396,7 +396,7 @@ impl App {
         let hints = self.game.hints();
         if hints.is_empty() {
             self.hint = None;
-            self.note = Some("There is nothing left to do. Deal again, or undo something.".into());
+            self.note = Some("No moves left. Deal again, or undo a move.".into());
         } else {
             self.hint = Some((hints[self.hints % hints.len()], self.now + HINT));
             self.hints += 1;
@@ -702,7 +702,7 @@ impl App {
             if cards.pile != pile {
                 let one = cards.to(pile);
                 if !self.game.can(one) {
-                    self.note = Some("They can’t go there.".into());
+                    self.note = Some("These cards can’t go there.".into());
                     return self.draw(false);
                 }
                 self.play(one);

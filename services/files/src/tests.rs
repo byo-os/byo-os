@@ -297,7 +297,7 @@ fn looking_into_files() {
 fn folders_that_are_not_there() {
     let mut t = Test::new("none");
     t.send("?expand 0 app:f kind=file-view path=/not/there");
-    t.wait_for("This folder doesn't exist");
+    t.wait_for("This folder doesn’t exist");
 }
 
 fn dialog(t: &mut Test, props: &str) {
@@ -313,7 +313,7 @@ fn opening() {
     let mut t = Test::new("open");
     dialog(
         &mut t,
-        "mode=open parent=main filters=\"Pictures:*.png;Text:*.txt\"",
+        "mode=open parent=main filters=\"Images:*.png;Text:*.txt\"",
     );
     let out = t.send("!change 0 files:v1-foot-filter value=1");
     assert!(out.contains("count=4") && out.contains("value=1"), "{out}");
@@ -567,7 +567,7 @@ fn menus() {
     let out = t.send(&format!("{press} target=files:v1-p1-r2-n"));
     assert!(out.contains("+popup v1-menu x=5 y=6 seat=c:s"), "{out}");
     assert!(out.contains("+menu-item v1-do-rename"), "{out}");
-    let delete = "+menu-item v1-do-delete label=\"Delete for good…\"";
+    let delete = "+menu-item v1-do-delete label=\"Delete Immediately\"";
     assert!(out.contains(delete) && out.contains(" alternate"), "{out}");
     assert!(out.contains("?apps 0 apps:opener"), "{out}");
     let out = t.send(".apps 0 type=text/plain apps=\"apps:vi apps:gone\"");
@@ -592,7 +592,7 @@ fn menus() {
     assert!(out.contains("+menu-item v1-do-folder"), "{out}");
     t.send("!activate 1 files:v1-do-folder seat=c:s");
     let out = t.wait_for("+text-field");
-    assert!(out.contains("value=\"New folder\""), "{out}");
+    assert!(out.contains("value=\"Untitled Folder\""), "{out}");
 }
 
 #[test]
@@ -1048,7 +1048,7 @@ fn searching() {
     assert!(out.contains("b/in.txt"), "{out}");
     // New folders go where it was searched.
     t.send("!keydown 2 files:v1-root key=n mod-ctrl mod-shift seat=c:s");
-    assert!(t.folder.join("New folder").is_dir());
+    assert!(t.folder.join("Untitled Folder").is_dir());
     let out = t.send("!keydown 3 files:v1-root key=Escape seat=c:s");
     assert!(out.contains("-view v1-find"), "{out}");
     t.wait_for("n2.txt");
@@ -1076,10 +1076,10 @@ fn folders_for_other_tabs() {
     let out = t.send("!pointerdown 2 files:v1-place0-in button=0 seat=c:s");
     assert!(out.contains("!ack pointerdown 2 handled=false"), "{out}");
     let out = t.send("!pointerdown 3 files:v1-place0-in button=2 seat=c:s");
-    assert!(out.contains("Remove from sidebar"), "{out}");
+    assert!(out.contains("Remove from Sidebar"), "{out}");
     let out = t.send("!pointerdown 4 files:v1-places button=2 seat=c:s");
     assert!(
-        out.contains("Restore default folders") && !out.contains("Remove from sidebar"),
+        out.contains("Restore Default Folders") && !out.contains("Remove from Sidebar"),
         "{out}"
     );
     // What is selected

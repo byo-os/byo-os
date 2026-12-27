@@ -28,7 +28,7 @@ pub static CARDS: [Card; 2] = [
         settings: &[setting(
             "lock-after",
             "10",
-            "Lock by itself after",
+            "Lock automatically after",
             "",
             TIMES,
         )],
@@ -37,11 +37,11 @@ pub static CARDS: [Card; 2] = [
         title: "New passwords",
         settings: &[
             setting("length", "20", "Length", "", LENGTHS),
-            setting("symbols", "true", "With symbols", "", Control::Switch),
+            setting("symbols", "true", "Include symbols", "", Control::Switch),
             setting(
                 "readable",
                 "false",
-                "Without what looks alike",
+                "Avoid similar characters",
                 "Such as 0 and O",
                 Control::Switch,
             ),

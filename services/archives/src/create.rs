@@ -94,7 +94,9 @@ pub fn items(all: &[(PathBuf, Vec<String>)], skip: &[&Path], job: &mut Job) -> R
 /// Make an archive at `to`, where nothing may be yet.
 pub fn create(paths: &[PathBuf], to: &Path, kind: &str, job: &mut Job) -> Result {
     if !matches!(kind, ZIP | TAR) {
-        return Err(Trouble::unsupported("Such archives can't be made here"));
+        return Err(Trouble::unsupported(
+            "Archives of this type can’t be created",
+        ));
     }
     let mut file = File::create_new(to)?;
     let result = fill(paths, &mut file, to, kind, job);

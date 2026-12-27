@@ -106,9 +106,9 @@ pub fn span(start: DateTime, end: DateTime, is_all_day: bool) -> String {
 pub const RULES: [(&str, &str); 7] = [
     ("", "Never"),
     ("FREQ=DAILY", "Every day"),
-    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "On weekdays"),
+    ("FREQ=WEEKLY;BYDAY=MO,TU,WE,TH,FR", "Every weekday"),
     ("FREQ=WEEKLY", "Every week"),
-    ("FREQ=WEEKLY;INTERVAL=2", "Every two weeks"),
+    ("FREQ=WEEKLY;INTERVAL=2", "Every 2 weeks"),
     ("FREQ=MONTHLY", "Every month"),
     ("FREQ=YEARLY", "Every year"),
 ];

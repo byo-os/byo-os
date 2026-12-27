@@ -11,7 +11,7 @@ pub static CARDS: [Card; 1] = [Card {
             "marks",
             "true",
             "Question marks",
-            "After flags, for cells that one isn’t sure about",
+            "For cells you aren’t sure about",
             Control::Switch,
         ),
         setting("color", "true", "Color", "", Control::Switch),

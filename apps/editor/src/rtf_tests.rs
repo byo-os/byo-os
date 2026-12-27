@@ -243,7 +243,7 @@ fn what_is_lost_is_known() {
     assert_eq!(of("\\qc a"), "alignment");
     assert_eq!(of("\\qc\\pard a"), "");
     assert_eq!(of("\\li720 a"), "indents");
-    assert_eq!(of("{\\super 2}"), "raised and lowered text");
+    assert_eq!(of("{\\super 2}"), "superscript and subscript");
     assert_eq!(of("{\\header x}{\\footer y}a"), "headers and footers");
     let (content, document) = body("\\trowd\\intbl a\\cell b\\cell\\row c");
     assert_eq!(content.text, "a\tb\t\nc");
@@ -326,7 +326,7 @@ fn large_and_deep_files() {
     let endless = "\\par ".repeat(300_000);
     let (_, document) = body(&endless);
     assert!(document.paragraphs.len() <= PARAGRAPHS + 1);
-    assert_eq!(document.loses, ["all that comes after the start"]);
+    assert_eq!(document.loses, ["everything after the size limit"]);
 }
 
 /// Whatever is in a file, nothing panics, and what we write of it is what we read.

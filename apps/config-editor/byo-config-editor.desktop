@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Config Editor
-GenericName=Settings of all programs
-Comment=Shows and changes everything that programs keep in their settings
+GenericName=Settings Editor
+Comment=View and edit the settings of all apps
 Keywords=settings;registry;defaults;preferences;config;toml;
 Icon=org.byo.ConfigEditor
 Exec=byo-config-editor %F

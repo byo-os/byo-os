@@ -240,7 +240,7 @@ fn choosing_with_the_keyboard() {
 
     let out = t.send("!keydown 0 k1 key=ArrowDown seat=c:s");
     has(&out, ".select k1-list selected=1");
-    has(&out, "Paste without styles");
+    has(&out, "Paste as Plain Text");
     let out = t.send("!input 0 k1-find value=zzz seat=c:s");
     has(&out, "has this in it");
     has(
@@ -318,7 +318,7 @@ fn pictures_get_small_ones() {
     assert_eq!(data, small.to_png().unwrap());
     let sides = (2, 1);
     t.service.input(Input::Small(id, Some(small), sides));
-    assert_eq!(t.titles(), "Picture, 2 × 1");
+    assert_eq!(t.titles(), "Image, 2 × 1");
     let out = t.send(&format!("?entry 1 clipboard:history id={id}"));
     has(&out, "width=2 height=1 picture=");
     let out = t.send("!activate 0 tray seat=c:s");

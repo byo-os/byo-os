@@ -41,7 +41,7 @@ fn problem(answer: &Value) -> String {
     match text("error_type") {
         "auth_error" => String::new(),
         _ => match text("description") {
-            "" => "It didn’t work.".to_owned(),
+            "" => "Login failed".to_owned(),
             text => text.to_owned(),
         },
     }
@@ -104,7 +104,7 @@ pub fn log_in(
         _ => {
             let _ = say(json!({ "type": "cancel_session" }));
             Err(match problem(&answer) {
-                text if text.is_empty() => "The session can’t be started.".into(),
+                text if text.is_empty() => "The session couldn’t be started".into(),
                 text => text,
             })
         }

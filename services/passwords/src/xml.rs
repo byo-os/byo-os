@@ -81,7 +81,7 @@ impl Node {
     }
 
     pub fn read(xml: &[u8], stream: &mut Stream) -> Result<Self, Error> {
-        let bad = Error::Broken("what is inside");
+        let bad = Error::Broken("invalid contents");
         let mut reader = Reader::from_reader(xml);
         let mut open: Vec<Node> = Vec::new();
         let start = |tag: &quick_xml::events::BytesStart<'_>| {

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Icon Browser
-GenericName=Icons and their names
-Comment=Shows all icons and symbols that apps can use, and what they are called
+GenericName=Icons and Symbols
+Comment=Browse the icons and symbols that apps can use, and find their names
 Keywords=icons;symbols;pictograms;theme;names;design;
 Icon=preferences-desktop-icons
 Exec=byo-icon-browser %F

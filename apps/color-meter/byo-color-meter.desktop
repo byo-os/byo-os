@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Color Meter
-GenericName=Colors of the screen
-Comment=See the color of anything on the screen, and copy it
+GenericName=Screen Color Picker
+Comment=View and copy the color of anything on the screen
 Keywords=color;colour;hex;rgb;eyedropper;pixel;magnifier;contrast;
 Icon=org.byo.ColorMeter
 Exec=byo-color-meter

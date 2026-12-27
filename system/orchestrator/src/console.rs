@@ -159,13 +159,13 @@ impl Console {
                 tell.blocking_send((id, News::Written(data)))
                     .unwrap_or_default();
             };
-            let wait = || write("\n[Finding out where it crashed…]\n".into());
+            let wait = || write("\n[Collecting crash information…]\n".into());
             if let Some(stack) = crate::trace::of_process(pid, wait) {
                 // The names in it are those that the program has.
                 let stack = Plain::default().filter(stack.as_bytes());
                 let stack = String::from_utf8_lossy(&stack).into_owned();
                 write(format!(
-                    "\nWhere it crashed:\n{stack}\n\nThere is more with: coredumpctl info {pid}\n"
+                    "\nCrash location:\n{stack}\n\nFor more details, run: coredumpctl info {pid}\n"
                 ));
             }
             tell.blocking_send((id, News::Traced)).unwrap_or_default();

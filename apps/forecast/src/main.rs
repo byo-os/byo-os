@@ -123,8 +123,8 @@ fn index_of(id: &str, start: &str) -> Option<usize> {
 /// What an error means to people
 fn in_words(error: &str) -> &str {
     match error {
-        "unhandled" => "The weather service isn’t there, or this app may not use it.",
-        "not-allowed" => "The settings don’t allow that any more.",
+        "unhandled" => "The weather service isn’t running, or Weather isn’t allowed to use it.",
+        "not-allowed" => "This is no longer allowed in Settings.",
         error => error,
     }
 }
@@ -216,7 +216,7 @@ impl App {
         let note = [
             val("app", "Weather"),
             val("app-id", APP),
-            val("summary", "That didn’t work"),
+            val("summary", "The action couldn’t be completed"),
             val("body", in_words(body)),
             flag("transient"),
         ];
@@ -265,7 +265,7 @@ impl App {
     fn next_try(&self, weather: &Weather) -> String {
         match weather.next {
             Some(next) if next > self.now => {
-                format!("It is asked again at {}.", next.strftime("%H:%M"))
+                format!("Next update at {}.", next.strftime("%H:%M"))
             }
             _ => String::new(),
         }
@@ -377,7 +377,7 @@ impl App {
                 let weather = Weather::read(props);
                 self.note = match self.next_try(&weather) {
                     next if next.is_empty() => String::new(),
-                    next => format!("This is the newest. {next}"),
+                    next => format!("The forecast is up to date. {next}"),
                 };
                 self.weather = Some(weather);
             }
@@ -385,7 +385,7 @@ impl App {
                 self.is_searching = false;
                 self.found = read_found(props);
                 self.note = match self.found.is_empty() {
-                    true => format!("Nothing found for “{}”.", self.looked_for),
+                    true => format!("No results for “{}”", self.looked_for),
                     false => String::new(),
                 };
             }
@@ -421,7 +421,7 @@ impl App {
         self.about(&format!("{}-host", consent.what()))
             .clone_into(&mut consent.host);
         if consent.host.is_empty() {
-            self.note = "The settings have no server for that.".into();
+            self.note = "No server is configured for this.".into();
             return self.draw();
         }
         if self.is_allowed(consent.what()) {

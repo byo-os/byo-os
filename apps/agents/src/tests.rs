@@ -339,7 +339,7 @@ fn dying_midway() {
 fn commands_need_permission() {
     let mut t = Test::started("");
     let out = t.asked("run echo hi; exit 4");
-    assert!(out.contains("Fake wants to run a command"), "{out}");
+    assert!(out.contains("Allow Fake to run a command?"), "{out}");
     assert!(out.contains("content=\"echo hi; exit 4\""), "{out}");
     assert!(t.app.terminals.is_empty());
     // It is asked only once for the same command.
@@ -394,7 +394,7 @@ fn files() {
     let out = t.asked(&format!("read {link}"));
     let secret = outside.join("secret").display().to_string();
     assert!(
-        out.contains("outside of its folder") && out.contains(&secret),
+        out.contains("outside its folder") && out.contains(&secret),
         "{out}"
     );
     t.press(2);
@@ -472,7 +472,7 @@ fn telling_someone() {
     let out = t.asked("run ls");
     let key = t.app.current.unwrap();
     assert!(out.contains(&format!("+notification asks-{key}")), "{out}");
-    assert!(out.contains("Fake waits for your answer"), "{out}");
+    assert!(out.contains("Fake is waiting for your answer"), "{out}");
     t.press(1);
     assert!(t.all.contains(&format!("-notification asks-{key}")));
     assert!(t.app.chat().unwrap().is_unread);
@@ -563,7 +563,7 @@ fn quitting() {
     let mut t = Test::started("");
     t.write("wait");
     let out = t.send("!quit 0 main");
-    assert!(!t.app.is_ending && out.contains("End anyway?"), "{out}");
+    assert!(!t.app.is_ending && out.contains("Quit Agents?"), "{out}");
     t.send("!press 0 sure button=yes");
     assert!(t.app.is_ending);
 }
@@ -639,7 +639,7 @@ fn a_folder_that_is_not_there() {
     t.app.open();
     t.send("!input 0 new-folder value=/surely/not/there");
     let out = t.send("!press 0 sheet-yes");
-    assert!(out.contains("There is no such folder."), "{out}");
+    assert!(out.contains("This folder doesn’t exist"), "{out}");
     let out = t.send("!input 1 new-folder value=/surely/not");
     assert!(out.contains("-text sheet-error"), "{out}");
 }

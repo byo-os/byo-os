@@ -103,7 +103,7 @@ impl Tab {
     pub fn name(&self) -> String {
         match (self.is_history(), self.title.trim()) {
             (true, _) => "History".into(),
-            (_, "") if address::is_blank(&self.url) => "New tab".into(),
+            (_, "") if address::is_blank(&self.url) => "New Tab".into(),
             (_, "") => address::show(&self.url),
             (_, title) => title.to_owned(),
         }

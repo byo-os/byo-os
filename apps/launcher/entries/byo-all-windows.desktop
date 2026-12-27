@@ -2,7 +2,7 @@
 Type=Application
 Name=All Windows
 GenericName=Overview
-Comment=See all windows and desktops next to each other
+Comment=See all open windows and spaces at once
 Keywords=overview;expose;mission;control;desktops;spaces;switch;tasks;
 Icon=org.byo.AllWindows
 Categories=Utility;

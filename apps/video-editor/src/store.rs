@@ -61,10 +61,10 @@ fn write(path: &Path, content: &Value) -> io::Result<()> {
 fn read(path: &Path) -> Result<Value, String> {
     let info = std::fs::metadata(path).map_err(|e| e.to_string())?;
     if !info.is_file() || info.len() > MOST {
-        return Err("It isn’t a project of this app.".to_owned());
+        return Err("This isn’t a Video Editor project.".to_owned());
     }
     let text = std::fs::read_to_string(path).map_err(|e| e.to_string())?;
-    serde_json::from_str(&text).map_err(|_| "It isn’t a project of this app.".to_owned())
+    serde_json::from_str(&text).map_err(|_| "This isn’t a Video Editor project.".to_owned())
 }
 
 pub fn save(path: &Path, project: &Project) -> Result<(), String> {

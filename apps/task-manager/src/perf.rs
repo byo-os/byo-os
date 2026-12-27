@@ -117,7 +117,7 @@ struct Resource<'a> {
 }
 
 fn percent(value: Option<f64>) -> String {
-    value.map_or("–".to_owned(), |v| format!("{v:.0} %"))
+    value.map_or("–".to_owned(), |v| format!("{v:.0}%"))
 }
 
 fn rate(value: Option<f64>) -> String {
@@ -131,7 +131,7 @@ fn figure(label: &str, value: impl Into<String>) -> Fact {
 fn in_percent<'a>(label: &str, history: &'a History) -> Chart<'a> {
     Chart {
         label: label.to_owned(),
-        top: "100 %".to_owned(),
+        top: "100%".to_owned(),
         graph: Graph {
             lines: vec![history],
             top: 100.0,
@@ -323,9 +323,9 @@ impl Performance {
             figures.push(figure("Threads", threads.to_string()));
         }
         figures.push(figure("Uptime", describe_duration(sample.uptime)));
-        let mut chart = in_percent("% Utilization", &self.cpu);
+        let mut chart = in_percent("Utilization (%)", &self.cpu);
         if self.each_core {
-            chart.label = "% Utilization of each core".to_owned();
+            chart.label = "Utilization per core (%)".to_owned();
             chart.cores = Some(&self.cores);
         }
         let used = percent(Some(sample.cpu));
@@ -382,7 +382,7 @@ impl Performance {
         let [busy, read, written] = &self.tracks.get(&id)?.histories;
         // It counts the milliseconds of each second.
         let share = busy.last().map(|b| (b / 10.0).min(100.0));
-        let rates = "Read (line) and written (dashed)";
+        let rates = "Read (solid), written (dashed)";
         let mut charts = vec![fitting(
             rates,
             vec![read, written],
@@ -396,7 +396,7 @@ impl Performance {
                     lines: vec![busy],
                     top: 1000.0,
                 },
-                ..in_percent("% Active time", busy)
+                ..in_percent("Active time (%)", busy)
             };
             charts.insert(0, chart);
             figures.push(figure("Active time", percent(share)));
@@ -406,11 +406,8 @@ impl Performance {
         let facts = [
             ("Capacity", describe_size(disk.size as f64)),
             ("Kind", disk.kind.clone()),
-            ("Read since it started", describe_size(disk.read as f64)),
-            (
-                "Written since it started",
-                describe_size(disk.written as f64),
-            ),
+            ("Read since startup", describe_size(disk.read as f64)),
+            ("Written since startup", describe_size(disk.written as f64)),
         ];
         let sum = read.last().zip(written.last()).map(|(a, b)| a + b);
         let model = match disk.model.is_empty() {
@@ -438,14 +435,14 @@ impl Performance {
     fn network<'a>(&'a self, network: &Network) -> Option<Resource<'a>> {
         let id = id_of("network", &network.name);
         let [received, sent, _] = &self.tracks.get(&id)?.histories;
-        let label = "Received (line) and sent (dashed)";
+        let label = "Received (solid), sent (dashed)";
         let chart = fitting(label, vec![received, sent], LEAST_RATE, describe_rate);
         let facts = [
             ("Interface", network.name.clone()),
             ("Addresses", network.addresses.join("\n")),
-            ("Hardware address", network.hardware.clone()),
-            ("Received so far", describe_size(network.received as f64)),
-            ("Sent so far", describe_size(network.sent as f64)),
+            ("MAC address", network.hardware.clone()),
+            ("Total received", describe_size(network.received as f64)),
+            ("Total sent", describe_size(network.sent as f64)),
         ];
         Some(Resource {
             id,
@@ -476,12 +473,12 @@ impl Performance {
         let mut facts = Vec::new();
         let mut model = String::new();
         if let Some(battery) = &power.battery {
-            charts.push(in_percent("% Charge", &self.level_history));
+            charts.push(in_percent("Charge (%)", &self.level_history));
             let level = percent(Some(battery.level));
             figures.push(figure("Charge", &*level));
             value.insert(0, level);
             if let Some(charge) = battery.power.filter(|_| battery.is_charging) {
-                figures.push(figure("Charging with", describe_watts(charge)));
+                figures.push(figure("Charging power", describe_watts(charge)));
             }
             model = power::describe(battery);
             facts.clone_from(&battery.facts);
@@ -669,11 +666,11 @@ impl Performance {
             all.push(self.draw_chart("energy", "h-20", &chart, POWER, pictures));
         }
         let battery = power.and_then(|p| p.battery.as_ref());
-        let battery = battery.map(|b| format!("{:.0} %, {}", b.level, power::describe(b)));
+        let battery = battery.map(|b| format!("{:.0}%, {}", b.level, power::describe(b)));
         let awake = power.map(|p| describe_awake(&p.awake, apps));
         let lines = [
             ("Battery", battery),
-            ("Keeps the computer awake", awake.filter(|a| !a.is_empty())),
+            ("Preventing sleep", awake.filter(|a| !a.is_empty())),
         ];
         for (i, (label, value)) in lines.into_iter().enumerate() {
             let Some(value) = value else {
@@ -703,8 +700,8 @@ fn filled<const N: usize>(facts: [(&str, String); N]) -> Vec<Fact> {
 
 fn name_of(source: Source) -> &'static str {
     match source {
-        Source::Computer => "Power of the computer",
-        Source::Processor => "Power of the processor",
+        Source::Computer => "System power",
+        Source::Processor => "Processor power",
     }
 }
 
@@ -717,7 +714,7 @@ fn graphics<'a>(
     let mut charts = Vec::new();
     let mut figures = Vec::new();
     if gpu.load.is_some() {
-        charts.push(in_percent("% Utilization", load));
+        charts.push(in_percent("Utilization (%)", load));
         figures.push(figure("Utilization", percent(gpu.load)));
     }
     if let Some((used, total)) = gpu.memory {
@@ -732,7 +729,7 @@ fn graphics<'a>(
         });
         figures.push(figure("Memory", describe_part(used, total)));
     } else if let Some(used) = gpu.shared {
-        let label = "Memory, shared with the CPU";
+        let label = "Memory (shared with CPU)";
         charts.push(fitting(label, vec![memory], 1e8, describe_size));
         figures.push(figure("Memory", describe_size(used)));
     }
@@ -886,9 +883,9 @@ fn draw_fact(id: &str, label: &str, value: &str, page: &mut Page) {
 /// What the page has to say about where the numbers come from
 pub fn energy_note(is_measured: bool) -> &'static str {
     match is_measured {
-        true => "Measured by macOS, which only does that for your own programs.",
+        true => "Measured by macOS, only for your own processes.",
         false => {
-            "Estimated from processor, graphics and wake-ups. 100 is one core that is always busy."
+            "Estimated from processor and graphics use and wake-ups. 100 equals one core at full load."
         }
     }
 }
@@ -964,13 +961,13 @@ mod tests {
         let ids: Vec<_> = all.resources().into_iter().map(|r| r.id).collect();
         assert_eq!(ids, ["cpu", "memory", "disk-nvme0n1", "network-wlan0"]);
         let out = draw(&mut all);
-        assert!(out.contains("content=\"25 %  3.40 GHz\""), "{out}");
+        assert!(out.contains("content=\"25%  3.40 GHz\""), "{out}");
         assert!(
             out.contains("content=\"Chip 9\"") && out.contains("content=1500"),
             "{out}"
         );
-        assert!(out.contains("content=\"4.0 of 16.0 GB (25 %)\""), "{out}");
-        assert!(out.contains("content=\"60 %  6.0 MB/s\""), "{out}");
+        assert!(out.contains("content=\"4.0 of 16.0 GB (25%)\""), "{out}");
+        assert!(out.contains("content=\"60%  6.0 MB/s\""), "{out}");
         assert!(out.contains("content=\"Disk (/)\""), "{out}");
         assert!(
             out.contains("+view side-0-plot") && out.contains("$img(1)"),
@@ -993,7 +990,7 @@ mod tests {
         assert!(plot(&draw(&mut all)));
         all.each_core = true;
         let out = draw(&mut all);
-        assert!(plot(&out) && out.contains("of each core"), "{out}");
+        assert!(plot(&out) && out.contains("per core"), "{out}");
     }
 
     #[test]
@@ -1047,8 +1044,8 @@ mod tests {
         assert_eq!(ids(&all), ["gpu-0", "power"]);
         all.choose("power");
         let out = draw(&mut all);
-        assert!(out.contains("content=\"64 %  7.4 W\""), "{out}");
-        assert!(out.contains("content=\"Power of the computer\""), "{out}");
+        assert!(out.contains("content=\"64%  7.4 W\""), "{out}");
+        assert!(out.contains("content=\"System power\""), "{out}");
         assert_eq!(all.gpu_histories[0][0].last(), Some(30.0));
         // Nobody has looked for a while.
         all.learn(sample(start + Duration::from_secs(20), 0));

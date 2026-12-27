@@ -79,10 +79,10 @@ which is saved under that name. `window` is the one that it is in. It also has a
 [share](../share/SHARE.md) what is selected then.
 
 A `file-browser` has the folders of `user-dirs.dirs` at the side, and those that people put there: by
-dragging them to it, or with “Add to sidebar” in the menu of a folder. They are in
+dragging them to it, or with “Add to Sidebar” in the menu of a folder. They are in
 `~/.config/gtk-3.0/bookmarks`, so GTK apps have the same ones. The menu of a place removes it, but never the folder. That goes for
 all places, also “Home” and “Trash”. Those of us that were removed are in `~/.config/byo-os/hidden-places`, so new ones of a later
-version still appear. “Restore default folders” in the menu of the sidebar has them again.
+version still appear. “Restore Default Folders” in the menu of the sidebar has them again.
 
 The sidebar is a [`source-list`](../controls/LISTS.md#lists-of-a-sidebar) in a
 [`navigation-view`](../controls/CONTROLS.md#navigation), so it can be made wider, and closed with the button in the bar.
@@ -146,7 +146,7 @@ The desktop doesn't scroll, as there is nothing that would say that there is mor
    If it is the files of an open stack that don't fit, only those are in one, so opening a stack never moves away others.
 
 Files are in order until someone drags one somewhere else. From then on, all stay where they are, and new ones get the first
-free place, or that where they were dropped. “Sort by” in the menu puts them in order again, and “By hand”, which is
+free place, or that where they were dropped. “Sort By” in the menu puts them in order again, and “Manual”, which is
 there as well, brings the places back. Stacks are always in order.
 
 Places are saved as how far they are from the nearest edges, so files at the right stay there on another screen. What is
@@ -202,9 +202,9 @@ can also move a tab to a new window, and those of all windows into one.
 ## Dialogs
 
 ```
-+file-dialog open mode=open title="Open a picture" parent=editor multiple
-  filters="Pictures:*.png *.jpg;All:*"
-!select 0 open paths="/home/ana/a.png\n/home/ana/b.png" filter=Pictures
++file-dialog open mode=open title="Open Image" parent=editor multiple
+  filters="Images:*.png *.jpg;All files:*"
+!select 0 open paths="/home/ana/a.png\n/home/ana/b.png" filter=Images
 !close 0 open
 ```
 
@@ -274,7 +274,7 @@ in the settings of `byo-explorer` (Ctrl+,), next to `start-folder`, where its wi
   extracts all of it. Files can be dragged and copied out of it, and also into it if it can be
   changed.
 
-Both are always in the menu of the right button: “Show contents”, “Extract here”, “Extract to…” and
+Both are always in the menu of the right button: “Show Contents”, “Extract Here”, “Extract To…” and
 “Compress”, which makes `name.zip`, or `Archive.zip` of several files. Space shows a list of what is in an
 archive. In the trash, archives are only looked into.
 

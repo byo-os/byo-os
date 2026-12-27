@@ -125,12 +125,12 @@ fn battery_text(battery: &Object) -> String {
         }
     });
     match (text(battery, "state"), time) {
-        ("charging", Some(time)) => format!("Full in {time}"),
+        ("charging", Some(time)) => format!("{time} until full"),
         ("charging", None) => "Charging".to_owned(),
-        ("full", _) => "Full".to_owned(),
-        ("holding", _) => "Plugged in".to_owned(),
-        (_, Some(time)) => format!("{time} left"),
-        (_, None) => "Not plugged in".to_owned(),
+        ("full", _) => "Fully charged".to_owned(),
+        ("holding", _) => "Plugged in, not charging".to_owned(),
+        (_, Some(time)) => format!("{time} remaining"),
+        (_, None) => "On battery power".to_owned(),
     }
 }
 
@@ -304,7 +304,7 @@ pub fn button(
         let level = text(battery, "level");
         let _ = writeln!(
             inside,
-            "+text ctl-low content=\"{level} %\" class=\"text-xs text-red-500\""
+            "+text ctl-low content=\"{level}%\" class=\"text-xs text-red-500\""
         );
     }
     let back = if controls.is_open { look.button } else { "" };
@@ -384,7 +384,7 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     }
     let icon = "sf:moon.fill fd:notifications-disabled";
     let is_quiet = controls.is_quiet;
-    radios += &switch("ctl-quiet", icon, "Do not disturb", "", is_quiet, look);
+    radios += &switch("ctl-quiet", icon, "Do Not Disturb", "", is_quiet, look);
     groups.push(radios);
 
     let mut levels = String::new();
@@ -423,7 +423,7 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     if let Some(battery) = first(tree, "battery") {
         let words = format!(
             "+view ctl-battery-what class=\"flex flex-col flex-1 min-w-0\" {{
-                +text ctl-battery-l content=\"{} %\" class=\"text-sm {}\"
+                +text ctl-battery-l content=\"{}%\" class=\"text-sm {}\"
                 +text ctl-battery-t content={} class=\"text-xs {}\" }}",
             text(battery, "level"),
             look.text,
@@ -435,9 +435,9 @@ pub fn card(controls: &Controls, tree: &ObjectTree, look: &Look) -> Part {
     if let Some(profile) = first(tree, "power-profile") {
         let options = text(profile, "all").split_whitespace().map(|p| {
             let label = match p {
-                "power-saver" => "Saving",
+                "power-saver" => "Low Power",
                 "balanced" => "Balanced",
-                "performance" => "Fast",
+                "performance" => "Performance",
                 other => other,
             };
             format!("{p}={label}")

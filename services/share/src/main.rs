@@ -820,7 +820,7 @@ impl Share {
             }
             Ask::Taken(name) => {
                 if let Some(error) = get(props, "error") {
-                    self.failed(&format!("“{name}” didn't take it"), error);
+                    self.failed(&format!("Couldn’t share with “{name}”"), error);
                 }
             }
         }

@@ -2,7 +2,7 @@
 Type=Application
 Name=Calculator
 GenericName=Calculator
-Comment=Simple, scientific and programmer's calculations
+Comment=Basic, scientific and programmer calculations
 Keywords=math;arithmetic;scientific;hexadecimal;binary;octal;sum;
 Icon=accessories-calculator
 Exec=byo-calculator

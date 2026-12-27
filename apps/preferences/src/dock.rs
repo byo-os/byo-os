@@ -1,4 +1,4 @@
-//! “Dock and menu bar”, which `byo-launcher` and `byo-panel` draw
+//! “Dock and Menu Bar”, which `byo-launcher` and `byo-panel` draw
 
 use byo::Prop;
 use byo_kit::out::SharedOut;
@@ -37,17 +37,22 @@ pub fn draw(settings: &Settings, page: &mut Page) {
                 }
             });
         });
-        let note = "It comes when the pointer is at that side of the screen";
-        row("dock-autohide-r", "Hide the dock", note, page, |page| {
-            switch("opt-dock-autohide", settings.is("dock-autohide"), page);
-        });
-        let label = "Minimize windows into the icon of their app";
+        let note = "To show the dock, move the pointer to its edge of the screen";
+        row(
+            "dock-autohide-r",
+            "Automatically hide the dock",
+            note,
+            page,
+            |page| {
+                switch("opt-dock-autohide", settings.is("dock-autohide"), page);
+            },
+        );
+        let label = "Minimize windows into app icon";
         row("dock-minimize-r", label, "", page, |page| {
             let is_on = settings.is("dock-minimize-into-app");
             switch("opt-dock-minimize-into-app", is_on, page);
         });
-        let note = "Without it, the icons are right on the desktop";
-        row("dock-background-r", "Background", note, page, |page| {
+        row("dock-background-r", "Show background", "", page, |page| {
             let is_on = settings.is("dock-background");
             switch("opt-dock-background", is_on, page);
         });
@@ -56,18 +61,24 @@ pub fn draw(settings: &Settings, page: &mut Page) {
         let hide = settings.get("panel-hide");
         let note = match hide {
             "never" => "",
-            _ => "It comes when the pointer is at the top of the screen",
+            _ => "To show the menu bar, move the pointer to the top of the screen",
         };
-        row("bar-hide-r", "Hide the menu bar", note, page, |page| {
-            let options = "fullscreen=In full screen\nalways=Always\nnever=Never";
-            select("opt-panel-hide", options, hide, page);
-        });
-        row("bar-logo-r", "Logo with its colors", "", page, |page| {
+        row(
+            "bar-hide-r",
+            "Automatically hide the menu bar",
+            note,
+            page,
+            |page| {
+                let options = "fullscreen=In full screen\nalways=Always\nnever=Never";
+                select("opt-panel-hide", options, hide, page);
+            },
+        );
+        row("bar-logo-r", "Show logo in color", "", page, |page| {
             switch("bar-logo", settings.get("panel-logo") == "color", page);
         });
-        let note = "In the calendar below the time, and in the app Calendar";
-        row("bar-week-r", "Weeks start on", note, page, |page| {
-            let options = "auto=As usual here\nmonday=Monday\nsunday=Sunday";
+        let note = "Used in Calendar and in the calendar of the menu bar";
+        row("bar-week-r", "First day of the week", note, page, |page| {
+            let options = "auto=Automatic\nmonday=Monday\nsunday=Sunday";
             let day = settings.get("calendar-week-starts-on");
             select("opt-calendar-week-starts-on", options, day, page);
         });

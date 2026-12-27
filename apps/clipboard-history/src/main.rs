@@ -47,7 +47,7 @@ fn whole(row: &Row, props: &[Prop]) -> Option<Vec<Prop>> {
         // The file has no name of its own.
         let end = kind.trim_start_matches("image/").split(['+', ';']).next();
         let end = end.unwrap_or("png").replace("jpeg", "jpg");
-        let name = val("name", format!("Picture.{end}"));
+        let name = val("name", format!("Image.{end}"));
         return Some(vec![val("paths", path), name, val("type", kind)]);
     }
     let text = String::from_utf8(memory::read(path, MOST).ok()?).ok()?;
@@ -450,11 +450,11 @@ impl App {
                     return false;
                 };
                 let items = [
-                    ("copy", "Copy again", true),
+                    ("copy", "Copy", true),
                     ("share", share::LABEL, true),
                     ("-", "", true),
                     ("pin", if row.is_pinned { "Unpin" } else { "Pin" }, true),
-                    ("remove", "Forget", true),
+                    ("remove", "Delete", true),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }

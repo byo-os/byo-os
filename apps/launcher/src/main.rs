@@ -587,23 +587,23 @@ impl Launcher {
             } else if !is(known, "native") && !actions.iter().any(|(_, l, _)| is_new(l)) {
                 // Ours say themselves whether they can have more than one.
                 let does = Does::Launch(None, true);
-                all.push((Some(does), "New window".to_owned(), false));
+                all.push((Some(does), "New Window".to_owned(), false));
             }
             all.append(&mut actions);
             if all.last() != Some(&line) {
                 all.push(line.clone());
             }
             if windows.len() > 1 {
-                let label = "Show all windows".to_owned();
+                let label = "Show All Windows".to_owned();
                 all.push((Some(Does::AppWindows), label, false));
             }
             let is_kept = self.kept.iter().flatten().any(|k| k == app);
-            all.push((Some(Does::Keep(!is_kept)), "Keep in dock".into(), is_kept));
+            all.push((Some(Does::Keep(!is_kept)), "Keep in Dock".into(), is_kept));
         }
         if let Some(known) = known.filter(|a| is(a, "console")) {
             let consoles = self.tree.objects_of_type("console");
             let is_shown = consoles.iter().any(|c| text(c, "app") == known.id);
-            all.push((Some(Does::Console), "Console".to_owned(), is_shown));
+            all.push((Some(Does::Console), "Show Console".to_owned(), is_shown));
         }
         if !windows.is_empty() || known.is_some_and(|a| is(a, "running")) {
             all.push(line);
@@ -625,18 +625,18 @@ impl Launcher {
         let has_background = !self.place.is_bare;
         let other = |is_set: bool| if is_set { "false" } else { "true" };
         let mut all = vec![
-            item(Does::Windows("show-windows"), "All windows", false),
+            item(Does::Windows("show-windows"), "Show All Windows", false),
             item(
                 Does::Windows("show-desktop"),
-                "Show desktop",
+                "Show Desktop",
                 self.is_desktop_shown(),
             ),
             line.clone(),
         ];
         for (side, label) in [
-            (Side::Left, "At the left"),
-            (Side::Bottom, "At the bottom"),
-            (Side::Right, "At the right"),
+            (Side::Left, "Position on Left"),
+            (Side::Bottom, "Position on Bottom"),
+            (Side::Right, "Position on Right"),
         ] {
             let does = Does::Set("dock-position", side.name());
             all.push(item(does, label, side == self.place.side));
@@ -645,17 +645,17 @@ impl Launcher {
             line,
             item(
                 Does::Set("dock-autohide", other(hides)),
-                "Hide automatically",
+                "Automatically Hide",
                 hides,
             ),
             item(
                 Does::Set("dock-background", other(has_background)),
-                "Background",
+                "Show Background",
                 has_background,
             ),
             item(
                 Does::Set("dock-minimize", other(into_app)),
-                "Minimize into the icon of the app",
+                "Minimize into App Icon",
                 into_app,
             ),
         ]);

@@ -321,7 +321,7 @@ impl<'a> Reader<'a> {
         self.is_optional = false;
         if self.groups.len() >= DEPTH {
             self.too_deep = 1;
-            self.loses.insert("groups that are too deep");
+            self.loses.insert("deeply nested groups");
             return;
         }
         self.groups.push(self.state);
@@ -436,7 +436,7 @@ impl<'a> Reader<'a> {
         let table = self.pages.entry(page).or_insert_with(|| Page::new(page));
         let c = table.as_ref().map_or('\u{fffd}', |t| t.decode(byte));
         if c == '\u{fffd}' && self.state.place == Place::Body {
-            self.loses.insert("characters of an old code page");
+            self.loses.insert("characters in an old encoding");
         }
         self.put(c);
     }
@@ -540,7 +540,7 @@ impl<'a> Reader<'a> {
             self.loses.insert("colors");
         }
         if self.state.is_raised {
-            self.loses.insert("raised and lowered text");
+            self.loses.insert("superscript and subscript");
         }
     }
 
@@ -714,7 +714,7 @@ impl<'a> Reader<'a> {
             "v" => self.state.is_hidden = is_on,
             "deleted" => {
                 self.state.is_hidden = is_on;
-                self.loses.insert("text that was deleted");
+                self.loses.insert("deleted text");
             }
 
             // Paragraphs
@@ -769,7 +769,7 @@ impl<'a> Reader<'a> {
 
     fn stop(&mut self) {
         self.at = self.data.len();
-        self.loses.insert("all that comes after the start");
+        self.loses.insert("everything after the size limit");
     }
 
     fn finish(mut self) -> Document {
@@ -900,7 +900,7 @@ impl<'a> Reader<'a> {
         let is_list = matches!(block, Block::Bullet | Block::Number);
         let is_heading = matches!(block, Block::Heading(_));
         if is_list && raw.layout.level > 0 {
-            self.loses.insert("levels of lists");
+            self.loses.insert("list levels");
         }
         if !is_blank(&raw.runs) {
             if raw.layout.is_aligned {

@@ -85,7 +85,7 @@ fn only_the_password_opens_it() {
     let old = t.screen.field;
     let out = t.answer("wrong");
     assert!(out.contains("disabled") && !out.contains("wrong"), "{out}");
-    assert!(t.hear().contains("That isn’t the password."));
+    assert!(t.hear().contains("Incorrect password"));
     // The new field doesn't have the old answer, and what comes late from the old one doesn't count.
     assert_ne!(t.screen.field, old);
     t.send(&format!("!change 1 answer-{old} value=right entered"));

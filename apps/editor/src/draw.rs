@@ -130,7 +130,7 @@ pub fn window(
 fn title(window: &mut Window, tab: &Tab, page: &mut Page) {
     let document = &tab.document;
     let note = match () {
-        () if document.is_large() => " — Read only",
+        () if document.is_large() => " — Read-Only",
         () if document.is_changed() => " — Edited",
         () => "",
     };
@@ -183,7 +183,7 @@ fn menus(n: u64, tab: &Tab, settings: &Settings, recent: &[String]) -> Vec<Part>
                     let is_block = is_block && *name != "code";
                     let is_style = STYLES.contains(name) || is_block || *name == "link";
                     let label = match *name {
-                        "convert" if is_rich => "Make plain text",
+                        "convert" if is_rich => "Make Plain Text",
                         _ => *label,
                     };
                     let mut props = vec![val("label", label)];
@@ -227,7 +227,7 @@ fn recents(n: u64, label: &str, recent: &[String], page: &mut Page) {
         if !recent.is_empty() {
             let line = [val("type", "separator")];
             page.put("menu-item", &format!("line{n}-recent"), &line);
-            let forget = [val("label", "Clear this list")];
+            let forget = [val("label", "Clear Menu")];
             page.put("menu-item", &format!("do{n}-forget-m"), &forget);
         }
     });
@@ -257,12 +257,12 @@ const LISTS: [(&str, &str, &str); 2] = [
     (
         "bullet",
         "sf:list.bullet fd:format-list-unordered",
-        "Bulleted list",
+        "Bulleted List",
     ),
     (
         "number",
         "sf:list.number fd:format-list-ordered",
-        "Numbered list",
+        "Numbered List",
     ),
 ];
 
@@ -291,7 +291,7 @@ fn toolbar(n: u64, tab: &Tab) -> Part {
             ];
             page.put("button", &format!("para{n}"), &style);
             for (group, label, buttons) in [
-                ("letters", "Letters", &LETTERS[..]),
+                ("letters", "Text Style", &LETTERS[..]),
                 ("lists", "Lists", &LISTS[..]),
             ] {
                 let props = [val("name", group), val("label", label), val("size", "sm")];
@@ -304,7 +304,7 @@ fn toolbar(n: u64, tab: &Tab) -> Part {
                 });
             }
             let link = "sf:link fd:insert-link";
-            button(page, "link", link, "Link", &[val("name", "link")]);
+            button(page, "link", link, "Add Link", &[val("name", "link")]);
             let props = share::props(!tab.document.content.text.is_empty());
             page.put("button", &format!("do{n}-share"), &props);
             let space = [val("name", "space"), flag("flexible")];
@@ -396,7 +396,7 @@ fn finder(n: u64, tab: &Tab) -> Vec<Part> {
             page.view(id, row, |page| {
                 let (field_id, props) = field(format!("with{n}"), &find.first.1, "Replace with");
                 page.put("text-field", &field_id, &props);
-                for (name, label) in [("replace-one", "Replace"), ("replace-all", "Replace all")] {
+                for (name, label) in [("replace-one", "Replace"), ("replace-all", "Replace All")] {
                     let mut props = vec![val("label", label), val("size", "sm")];
                     flag_if(&mut props, "disabled", find.all.is_empty());
                     page.put("button", &format!("do{n}-{name}"), &props);
@@ -499,12 +499,8 @@ fn family_of(name: &str) -> String {
 /// The panel to choose the font of a text. In rich text, that is the one of all that has no other one.
 pub fn fonts(n: u64, tab: &Tab, settings: &Settings, page: &mut Page) {
     let (family, title, parts) = match &tab.document.kind {
-        Kind::Rich(base) => (&base.font, "Font of the text", "search preview"),
-        _ => (
-            &settings.family,
-            "Font of plain text",
-            "search size preview",
-        ),
+        Kind::Rich(base) => (&base.font, "Document Font", "search preview"),
+        _ => (&settings.family, "Plain Text Font", "search size preview"),
     };
     let props = [
         val("title", title),
@@ -559,10 +555,10 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
     let (line, column) = tab.place;
     let (from, to) = tab.selection;
     let place = match &document.kind {
-        Kind::Large(starts) if starts.len() > LISTED => format!(
-            "This file is too large to be changed here, and only its first {LISTED} lines are shown."
-        ),
-        Kind::Large(_) => "This file is too large to be changed here, only to be read.".to_owned(),
+        Kind::Large(starts) if starts.len() > LISTED => {
+            format!("This file is too large to edit. Only the first {LISTED} lines are shown.")
+        }
+        Kind::Large(_) => "This file is too large to edit.".to_owned(),
         _ => format!("Line {line}, column {column}"),
     };
     let mut notes = Vec::new();
@@ -587,7 +583,7 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
         notes.push(format.line_end.name().to_owned());
     }
     if document.is_gone {
-        notes.push("The file was removed".into());
+        notes.push("The file no longer exists".into());
     }
     let class = "text-xs text-fg-muted truncate";
     vec![
@@ -612,30 +608,30 @@ fn foot(n: u64, tab: &Tab) -> Vec<Part> {
 fn buttons(ask: &Ask, alert: Alert) -> Alert {
     match ask {
         Ask::Unsaved => alert
-            .danger("discard", "Don’t save")
+            .danger("discard", "Don’t Save")
             .button("save", "Save")
             .cancel(),
         Ask::Changed(_) => alert
-            .button("keep", "Keep what is here")
-            .button("load", "Load the new one"),
+            .button("keep", "Keep My Version")
+            .button("load", "Load New Version"),
         Ask::Conflict => alert
-            .danger("yes", "Replace it")
-            .button("load", "Load the new one")
+            .danger("yes", "Replace")
+            .button("load", "Load New Version")
             .cancel()
             // Both of the others lose something.
             .with("default", "cancel"),
         Ask::Loses => alert
-            .button("other", "Save as…")
-            .button("yes", "Save anyway")
+            .button("other", "Save As…")
+            .button("yes", "Save Anyway")
             .cancel(),
         Ask::Encoding(_) => alert.button("yes", "Save as UTF-8").cancel(),
-        Ask::Plain => alert.button("yes", "Make plain text").cancel(),
-        Ask::Revert => alert.danger("load", "Load the file").cancel(),
+        Ask::Plain => alert.button("yes", "Convert").cancel(),
+        Ask::Revert => alert.danger("load", "Revert").cancel(),
         Ask::Link => alert
-            .button("yes", "Use it")
-            .button("remove", "No link")
+            .button("yes", "Set Link")
+            .button("remove", "Remove Link")
             .cancel(),
-        Ask::Line => alert.button("yes", "Go there").cancel(),
+        Ask::Line => alert.button("yes", "Go").cancel(),
         Ask::Error(..) => alert,
     }
 }
@@ -647,26 +643,26 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
     let text = |title: &str, note: &str| (title.to_owned(), note.to_owned());
     match ask {
         Ask::Unsaved => (
-            format!("Save the changes to “{name}”?"),
-            "They are lost otherwise.".into(),
+            format!("Save changes to “{name}”?"),
+            "Your changes will be lost if you don’t save them.".into(),
         ),
         Ask::Changed(_) => (
-            format!("“{name}” is another one now"),
+            format!("“{name}” was changed by another app"),
             match document.is_changed() {
-                true => "Another program has changed the file. What you have changed here is lost if you load it.",
-                false => "Another program has changed the file.",
+                true => "If you load the new version, your changes will be lost.",
+                false => "You can load the new version or keep yours.",
             }
             .into(),
         ),
         Ask::Conflict => (
-            format!("“{name}” is another one now"),
-            "Another program has changed the file since it was opened here. Do you want to replace that?"
+            format!("“{name}” was changed by another app"),
+            "The file has changed since you opened it. Do you want to replace it with your version?"
                 .into(),
         ),
         Ask::Loses => (
-            format!("“{name}” has more than can be saved"),
+            format!("“{name}” contains content that can’t be saved"),
             format!(
-                "This app can’t save: {}. Save it as another file to keep the original.",
+                "Text Editor can’t save: {}. To keep the original, save this as another file.",
                 document.loses.join(", ")
             ),
         ),
@@ -677,21 +673,21 @@ fn question(tab: &Tab, ask: &Ask) -> (String, String) {
             };
             (
                 format!("“{c}” can’t be saved in this file"),
-                format!("It is written in {encoding}, which has only some characters. UTF-8 has all of them."),
+                format!("The file uses {encoding}, which doesn’t include this character. UTF-8 supports all characters."),
             )
         }
         Ask::Plain => text(
-            "Make plain text?",
-            "Styles, links and lists are lost, and what you have undone or could undo.",
+            "Convert to plain text?",
+            "Styles, links, lists, and the undo history will be lost.",
         ),
         Ask::Revert => (
-            format!("Load “{name}” again?"),
-            "What you have changed since it was saved is lost.".into(),
+            format!("Revert “{name}” to the saved version?"),
+            "Changes you made since you last saved will be lost.".into(),
         ),
-        Ask::Link => text("Link", "Where does it lead to?"),
+        Ask::Link => text("Link", "Enter a web or email address."),
         Ask::Line => {
             let count = tab.counts.lines;
-            text("Go to line", &format!("There are {count}."))
+            text("Go to line", &format!("Enter a line number from 1 to {count}."))
         }
         Ask::Error(title, why) => text(title, why),
     }

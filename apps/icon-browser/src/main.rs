@@ -518,7 +518,7 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "save"),
-            val("title", "Save picture"),
+            val("title", "Save Image"),
             val("name", format!("{}.png", self.file_name(&name))),
             val("filters", "PNG:*.png"),
         ];
@@ -547,7 +547,7 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "folder"),
-            val("title", "Open a folder with pictures"),
+            val("title", "Open Folder"),
         ];
         self.page(|page| page.put("file-dialog", "folder", &props));
     }
@@ -556,7 +556,7 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "open"),
-            val("title", "Open a picture"),
+            val("title", "Open Image"),
             val("filters", folder::FILTERS),
         ];
         self.page(|page| page.put("file-dialog", "file", &props));
@@ -577,18 +577,18 @@ impl App {
             Ok(found) => found,
             Err(e) => {
                 let name = path.to_string_lossy();
-                return self.note("This folder can’t be opened", &format!("{name}: {e}"));
+                return self.note("Couldn’t open the folder", &format!("{name}: {e}"));
             }
         };
         if found.icons.is_empty() {
             let name = found.folder.to_string_lossy();
-            return self.note("There are no pictures", &name);
+            return self.note("No images found", &name);
         }
         if found.is_cut {
             let count = found.icons.len();
             self.note(
                 "This folder is very large",
-                &format!("Only {count} pictures are shown."),
+                &format!("Only {count} images are shown."),
             );
         }
         self.folder = Some(found.folder);
@@ -626,7 +626,7 @@ impl App {
                 let folder = [val("paths", folder.to_string_lossy())];
                 self.request("open", &opener, &folder, Asked::Open);
             }
-            _ => self.note("The file can’t be shown", "Nothing here starts apps."),
+            _ => self.note("Couldn’t show the file", "No app can open folders."),
         }
     }
 
@@ -749,23 +749,26 @@ impl App {
                     }
                     (Some(data), Use::Save(path)) => {
                         if let Err(e) = write(&path, &data) {
-                            self.note("The picture wasn’t saved", &e.to_string());
+                            self.note("Couldn’t save the image", &e.to_string());
                         }
                     }
                     (Some(data), Use::Share(name, seat)) => match share::data(&data, &name, PNG) {
                         Ok(what) => {
                             self.page(|page| share::ask("share", "w", what, &seat, page));
                         }
-                        Err(e) => self.note("The picture can’t be shared", &e.to_string()),
+                        Err(e) => self.note("Couldn’t share the image", &e.to_string()),
                     },
                     (None, _) => {
-                        self.note("There is no picture", "The icon daemon didn’t give us one.");
+                        self.note(
+                            "Couldn’t create the image",
+                            "The icon service didn’t provide an image.",
+                        );
                     }
                 }
             }
             Asked::Open => {
                 if let Some(error) = error {
-                    self.note("The file can’t be shown", error);
+                    self.note("Couldn’t show the file", error);
                 }
             }
         }

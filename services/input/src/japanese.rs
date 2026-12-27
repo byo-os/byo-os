@@ -22,12 +22,12 @@ static MODES: [Mode; 5] = [
     },
     Mode {
         id: "half-katakana",
-        name: "Half-width katakana",
+        name: "Half-Width Katakana",
         mark: "ｱ",
     },
     Mode {
         id: "wide-latin",
-        name: "Full-width Latin",
+        name: "Full-Width Latin",
         mark: "Ａ",
     },
     Mode {

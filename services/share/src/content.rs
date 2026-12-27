@@ -218,7 +218,7 @@ impl Content {
             ([_, _, ..], ..) => format!("{} files", self.files.len()),
             (_, Some(text), _) => first(text),
             (_, _, Some(url)) => host_of(url).to_owned(),
-            _ => "Nothing".to_owned(),
+            _ => "No content".to_owned(),
         }
     }
 

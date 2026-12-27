@@ -135,10 +135,10 @@ impl Work<'_> {
         }
         if self.left_out > 0 && done.note.is_none() {
             let what = match self.left_out {
-                1 => "One thing was".to_owned(),
-                count => format!("{count} things were"),
+                1 => "1 item".to_owned(),
+                count => format!("{count} items"),
             };
-            let text = "left out: a special file, or one that belongs somewhere else";
+            let text = "skipped: special files, or files that belong outside this folder";
             done.note = Some(format!("{what} {text}"));
         }
         done
@@ -162,7 +162,7 @@ impl Work<'_> {
                 self.remove(&places)?;
                 self.on_disk(files, Job::Delete)
             }
-            Job::Trash(_) => Err(unsupported("There is no trash there")),
+            Job::Trash(_) => Err(unsupported("This location has no trash")),
             Job::Extract(all, to) => all
                 .iter()
                 .try_for_each(|file| self.extract(file, to.as_deref()))
@@ -174,7 +174,7 @@ impl Work<'_> {
             }
             Job::Folder(to) => {
                 self.must(to, "make")?;
-                let name = self.free_names(&["New folder".to_owned()], &[true], to)?;
+                let name = self.free_names(&["Untitled Folder".to_owned()], &[true], to)?;
                 let path = to.join(&name[0]);
                 self.asker.make(&path)?;
                 self.done.made.push(path);
@@ -210,7 +210,7 @@ impl Work<'_> {
         let name = place::name_of(&place::root_of(place).unwrap_or_default());
         Err(Failure::with(
             "read-only",
-            format!("“{name}” can't be changed"),
+            format!("“{name}” can’t be modified"),
         ))
     }
 
@@ -248,7 +248,7 @@ impl Work<'_> {
 
     fn copy(&mut self, all: &[PathBuf], to: &Path) -> Result {
         if all.iter().any(|from| place::is_inside(to, from)) {
-            return Err(unsupported("A folder can't be put into itself"));
+            return Err(unsupported("A folder can’t be placed inside itself"));
         }
         let (places, files) = sorted(all);
         if place::is_local(to) {
@@ -307,7 +307,7 @@ impl Work<'_> {
         let is_there = |p: &PathBuf| p.parent() == Some(to);
         let all: Vec<PathBuf> = all.iter().filter(|p| !is_there(p)).cloned().collect();
         if all.iter().any(|from| place::is_inside(to, from)) {
-            return Err(unsupported("A folder can't be put into itself"));
+            return Err(unsupported("A folder can’t be placed inside itself"));
         }
         let (near, far): (Vec<_>, Vec<_>) = all
             .into_iter()
@@ -336,7 +336,7 @@ impl Work<'_> {
     /// Another name or folder in the same source
     fn rename(&mut self, from: &Path, folder: &Path, name: &str) -> Result {
         if !is_same_mount(from, folder) {
-            return Err(unsupported("That isn't possible between these places"));
+            return Err(unsupported("Items can’t be moved between these locations"));
         }
         let moves = self.asker.sources.can(from, "move");
         if !moves {
@@ -395,12 +395,12 @@ impl Work<'_> {
             // With a line at the end, what is in it is meant, and not the archive itself.
             false => Some(file.join("")),
         };
-        let mount = mount.ok_or_else(|| unsupported("Nothing here can look into that"))?;
+        let mount = mount.ok_or_else(|| unsupported("This type of archive isn’t supported"))?;
         let next = file.parent().unwrap_or(file);
         let folder = to.unwrap_or(next);
         if !place::is_local(folder) {
             return Err(unsupported(
-                "It can only be extracted to a folder on this computer",
+                "Archives can only be extracted to a folder on this computer",
             ));
         }
         let stage = Stage::new(folder)?;
@@ -411,7 +411,7 @@ impl Work<'_> {
         if inside.is_dir() {
             let all: Vec<_> = fs::read_dir(&inside)?.collect::<io::Result<_>>()?;
             match &all[..] {
-                [] => return Err(Failure::with("gone", "There is nothing in it")),
+                [] => return Err(Failure::with("gone", "This archive is empty")),
                 [one] => single = Some(one.path()),
                 _ => {}
             }
@@ -426,14 +426,12 @@ impl Work<'_> {
 
     fn compress(&mut self, all: &[PathBuf], to: &Path, kind: &str) -> Result {
         if !place::is_local(to) {
-            return Err(unsupported("An archive can only be made on this computer"));
+            return Err(unsupported("Archives can only be created on this computer"));
         }
         let files = match all.iter().all(|p| place::is_local(p)) {
             true => all.to_vec(),
             false => {
-                return Err(unsupported(
-                    "These have to be copied to this computer first",
-                ));
+                return Err(unsupported("Copy these items to this computer first"));
             }
         };
         let end = match kind {

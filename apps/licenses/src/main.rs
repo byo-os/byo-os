@@ -189,13 +189,13 @@ fn make(root: &Path) -> Result<(), String> {
         .arg(root)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("{} can’t be started: {e}", program.display()))?;
+        .map_err(|e| format!("Couldn’t start {}: {e}", program.display()))?;
     match output.status.success() {
         true => Ok(()),
         false => {
             let error = String::from_utf8_lossy(&output.stderr);
             let last = error.lines().rfind(|l| !l.trim().is_empty());
-            Err(last.unwrap_or("It didn’t say why.").trim().to_owned())
+            Err(last.unwrap_or("No reason was given.").trim().to_owned())
         }
     }
 }
@@ -471,7 +471,7 @@ impl App {
         let link = link.filter(|l| l.starts_with("https://") || l.starts_with("http://"));
         match (link, self.opener.clone()) {
             (Some(link), Some(opener)) => self.request("open", &opener, &[val("url", link)]),
-            (Some(link), None) => self.note("Nothing here opens websites", &link),
+            (Some(link), None) => self.note("No app can open this website", &link),
             _ => {}
         }
     }
@@ -499,7 +499,7 @@ impl App {
                 let folder = [val("paths", folder.to_string_lossy())];
                 self.request("open", &opener, &folder);
             }
-            _ => self.note("The file can’t be shown", "Nothing here starts apps."),
+            _ => self.note("Couldn’t show the file", "No app can open folders."),
         }
     }
 
@@ -562,7 +562,7 @@ impl App {
         };
         self.own = Own::Making;
         let task = [
-            val("title", "Making the list of licenses"),
+            val("title", "Creating the license list"),
             val("app-id", APP),
             val("icon", "sf:checkmark.seal fd:text-x-copying"),
         ];
@@ -904,7 +904,7 @@ impl App {
         match command {
             Command::Response { props, .. } => {
                 if let Some(error) = get(&props, "error") {
-                    self.note("That didn’t work", error);
+                    self.note("Couldn’t open the item", error);
                 }
             }
             Command::Request {

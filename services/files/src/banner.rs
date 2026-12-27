@@ -114,7 +114,7 @@ impl View {
         let text = match (content, files.len()) {
             (None, _) => "…".to_owned(),
             (Some(Err(e)), _) => e.clone(),
-            (_, 0) => "There is nothing in it".to_owned(),
+            (_, 0) => "Empty".to_owned(),
             (_, 1) => format!("1 item, {}", describe_size(entry.size)),
             (_, count) => format!("{count} items, {}", describe_size(entry.size)),
         };

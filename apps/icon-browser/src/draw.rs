@@ -24,10 +24,10 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("folder", "Open folder…", "Ctrl+O"),
-            ("file", "Open picture…", "Ctrl+Shift+O"),
+            ("folder", "Open Folder…", "Ctrl+O"),
+            ("file", "Open Image…", "Ctrl+Shift+O"),
             LINE,
-            ("save", "Save picture…", "Ctrl+S"),
+            ("save", "Save Image…", "Ctrl+S"),
             ("share", share::LABEL, ""),
             ("show", "Show in Files", "Ctrl+R"),
             LINE,
@@ -37,32 +37,32 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "Edit",
         &[
-            ("copy-name", "Copy name", "Ctrl+C"),
-            ("copy-line", "Copy as command", "Ctrl+Shift+C"),
-            ("copy-picture", "Copy picture", "Ctrl+P"),
+            ("copy-name", "Copy Name", "Ctrl+C"),
+            ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
+            ("copy-picture", "Copy Image", "Ctrl+P"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
         "View",
         &[
-            ("larger", "Larger icons", "Ctrl++"),
-            ("smaller", "Smaller icons", "Ctrl+-"),
-            ("usual", "Usual size", "Ctrl+0"),
+            ("larger", "Larger Icons", "Ctrl++"),
+            ("smaller", "Smaller Icons", "Ctrl+-"),
+            ("usual", "Actual Size", "Ctrl+0"),
             LINE,
             ("details", "Details", "Ctrl+I"),
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
 
 /// Those for the right button
 const POPUP: [Item; 8] = [
-    ("copy-name", "Copy name", "Ctrl+C"),
-    ("copy-line", "Copy as command", "Ctrl+Shift+C"),
-    ("copy-picture", "Copy picture", "Ctrl+P"),
-    ("save", "Save picture…", "Ctrl+S"),
+    ("copy-name", "Copy Name", "Ctrl+C"),
+    ("copy-line", "Copy as Command", "Ctrl+Shift+C"),
+    ("copy-picture", "Copy Image", "Ctrl+P"),
+    ("save", "Save Image…", "Ctrl+S"),
     ("share", share::LABEL, ""),
     LINE,
     ("show", "Show in Files", "Ctrl+R"),
@@ -250,15 +250,15 @@ fn bar(app: &App) -> Vec<Part> {
         let props = [val("label", "Size"), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             let image = "sf:minus.magnifyingglass fd:zoom-out";
-            icon(page, "smaller", image, "Smaller icons", &[]);
+            icon(page, "smaller", image, "Smaller Icons", &[]);
             let image = "sf:plus.magnifyingglass fd:zoom-in";
-            icon(page, "larger", image, "Larger icons", &[]);
+            icon(page, "larger", image, "Larger Icons", &[]);
         });
     }));
     all.push(button(
         "copy-name",
         "sf:doc.on.doc fd:edit-copy",
-        "Copy name",
+        "Copy Name",
     ));
     all.push(share::button("tb-share", app.can("share")));
     all.push(button(
@@ -270,22 +270,22 @@ fn bar(app: &App) -> Vec<Part> {
     all.push(hidden(
         "copy-line",
         "sf:terminal fd:utilities-terminal",
-        "Copy as command",
+        "Copy as Command",
     ));
     all.push(hidden(
         "copy-picture",
         "sf:photo fd:image-x-generic",
-        "Copy picture",
+        "Copy Image",
     ));
     all.push(hidden(
         "save",
         "sf:square.and.arrow.down fd:document-save",
-        "Save picture",
+        "Save Image",
     ));
     all.push(hidden(
         "folder",
         "sf:folder fd:document-open",
-        "Open folder",
+        "Open Folder",
     ));
     all
 }
@@ -377,10 +377,10 @@ fn message(id: &str, text: &str) -> Part {
 fn middle(app: &mut App, page: &mut Page) {
     if app.shown.is_empty() {
         let text = match (app.service.is_some(), app.missing > 0, app.text.is_empty()) {
-            (false, ..) => "Nothing here knows which icons there are. Is byo-icons running?",
+            (false, ..) => "The icon service (byo-icons) isn’t available.",
             (_, true, _) => "",
-            (_, _, false) => "There is no icon like this.",
-            _ => "There are no icons on this computer.",
+            (_, _, false) => "No results",
+            _ => "No Icons",
         };
         app.parts.items.clear();
         app.range = (0, 0);
@@ -467,13 +467,10 @@ fn line(id: &str, label: &str, value: &str, button: Option<(&str, &str)>, page: 
 
 fn details(app: &App) -> Vec<Part> {
     let Some(icon) = app.icon() else {
-        return vec![message(
-            "none-chosen",
-            "Choose an icon to see more about it.",
-        )];
+        return vec![message("none-chosen", "No Icon Selected")];
     };
     let mut all = vec![head(app, icon)];
-    all.push(heading("samples", "Usual sizes"));
+    all.push(heading("samples", "Common sizes"));
     for (i, (on_accent, has_accent)) in [(false, false), (true, false), (false, true), (true, true)]
         .into_iter()
         .enumerate()
@@ -483,17 +480,17 @@ fn details(app: &App) -> Vec<Part> {
             all.push(samples(i, icon, on_accent, has_accent));
         }
     }
-    all.push(heading("names", "To use it"));
+    all.push(heading("names", "Usage"));
     all.push(names(app, icon));
-    all.push(heading("from", "Where it is from"));
+    all.push(heading("from", "Source"));
     all.push(from(app, icon));
     let others = app.catalog.equivalents(icon);
     if !others.is_empty() {
-        all.push(heading("others", "The same elsewhere"));
+        all.push(heading("others", "Equivalent icons"));
         all.push(equivalents(&others));
     }
     if app.can("save") {
-        all.push(heading("picture", "As a picture"));
+        all.push(heading("picture", "Export"));
         all.push(export(app));
     }
     all
@@ -501,12 +498,12 @@ fn details(app: &App) -> Vec<Part> {
 
 fn head(app: &App, icon: &Icon) -> Part {
     let note = match icon.set {
-        Set::Files => "In a file".to_owned(),
+        Set::Files => "Image file".to_owned(),
         Set::Theme if app.catalog.is_missing(icon) => {
             let themes = app.catalog.themes_of(icon);
             let from = themes.iter().find(|(_, has)| *has).map(|(theme, _)| *theme);
             let from = from.map_or("another theme".to_owned(), |t| format!("“{t}”"));
-            format!("Not in “{}”, so that of {from} is shown", app.catalog.theme)
+            format!("Not in “{}”, shown from {from}", app.catalog.theme)
         }
         set => set.label().to_owned(),
     };
@@ -545,8 +542,8 @@ fn samples(i: usize, icon: &Icon, on_accent: bool, has_accent: bool) -> Part {
             });
             if has_accent {
                 let text = match on_accent {
-                    true => "In the accent color, on that",
-                    false => "In the accent color",
+                    true => "Accent color on accent background",
+                    false => "Accent color",
                 };
                 page.text(&format!("{id}-note"), text, SMALL);
             }
@@ -620,10 +617,10 @@ fn from(app: &App, icon: &Icon) -> Part {
                 let show = Some(("do-show", "Show"));
                 line("file-row", "File", file, show, page);
             } else if icon.set == Set::Apps {
-                let text = "The app says which picture it is.";
+                let text = "Provided by the app";
                 line("file-row", "File", text, None, page);
             } else if about.is_some() {
-                let text = "No theme has one, so it is drawn by the system.";
+                let text = "Not in any theme, drawn by the system";
                 line("file-row", "File", text, None, page);
             }
             if let Some(about) = about {
@@ -637,10 +634,10 @@ fn from(app: &App, icon: &Icon) -> Part {
                 }
             }
             if !with.is_empty() {
-                line("with-row", "Themes that have it", &with, None, page);
+                line("with-row", "Included in", &with, None, page);
             }
             if !without.is_empty() && !with.is_empty() {
-                line("without-row", "Themes without it", &without, None, page);
+                line("without-row", "Missing from", &without, None, page);
             }
             let same: &[String] = about.map_or(&[], |a| a.same.as_slice());
             if !same.is_empty() {
@@ -648,13 +645,7 @@ fn from(app: &App, icon: &Icon) -> Part {
                 if same.len() > MOST_SAME {
                     names += &format!(" and {} more", same.len() - MOST_SAME);
                 }
-                line(
-                    "same-row",
-                    "Other names of the same picture",
-                    &names,
-                    None,
-                    page,
-                );
+                line("same-row", "Also named", &names, None, page);
             }
         });
     })
@@ -683,7 +674,7 @@ fn equivalents(others: &[(String, bool)]) -> Part {
                         ];
                         page.put("button", &format!("to-{i}"), &props);
                     } else {
-                        page.text(&format!("{id}-note"), "Not here", SMALL);
+                        page.text(&format!("{id}-note"), "Not available", SMALL);
                     }
                 });
             }
@@ -710,7 +701,7 @@ fn export(app: &App) -> Part {
             });
             page.view("accent-row", ROW, |page| {
                 let props = [
-                    val("label", "In the accent color"),
+                    val("label", "Accent color"),
                     val("checked", app.has_accent.to_string()),
                     val("class", "flex-1"),
                 ];

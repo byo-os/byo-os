@@ -4,14 +4,14 @@ use byo_kit::settings::{Card, Control, setting};
 
 pub static CARDS: [Card; 2] = [
     Card {
-        title: "From the next game on",
+        title: "Starting with the next game",
         settings: &[
             setting(
                 "draw",
                 "3",
-                "From the stock",
+                "Draw from stock",
                 "",
-                Control::Select(&[("1", "Draw one"), ("3", "Draw three")]),
+                Control::Select(&[("1", "One card"), ("3", "Three cards")]),
             ),
             setting(
                 "scoring",
@@ -33,25 +33,25 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "cumulative",
                 "false",
-                "Keep the score of Vegas",
-                "It goes on from game to game",
+                "Cumulative Vegas score",
+                "Carries over from game to game",
                 Control::Switch,
             ),
             setting(
                 "turn",
                 "true",
-                "Turn cards over by themselves",
-                "Once nothing covers them",
+                "Turn over cards automatically",
+                "When they’re uncovered",
                 Control::Switch,
             ),
-            setting("status-bar", "true", "Status bar", "", Control::Switch),
             setting(
-                "outline",
-                "false",
-                "Drag outlines only",
+                "status-bar",
+                "true",
+                "Show the status bar",
                 "",
                 Control::Switch,
             ),
+            setting("outline", "false", "Outline dragging", "", Control::Switch),
         ],
     },
 ];

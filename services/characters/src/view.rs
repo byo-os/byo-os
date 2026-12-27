@@ -21,9 +21,9 @@ const FIRST: usize = 120;
 const TONES: [&str; 6] = [
     "Yellow",
     "Light",
-    "Medium light",
+    "Medium Light",
     "Medium",
-    "Medium dark",
+    "Medium Dark",
     "Dark",
 ];
 
@@ -246,9 +246,9 @@ impl View {
 
     fn note(&self) -> &'static str {
         match () {
-            () if !self.text.trim().is_empty() => "Nothing is called that",
-            () if self.category == FAVORITES => "Your favorites will be here",
-            () => "What you use will be here",
+            () if !self.text.trim().is_empty() => "No results",
+            () if self.category == FAVORITES => "Your favorites appear here",
+            () => "Characters you use appear here",
         }
     }
 
@@ -354,8 +354,8 @@ impl View {
                 &[val("label", "Copy"), val("shortcut", "Ctrl+C")],
             );
             let label = match used.is_favorite(&text) {
-                true => "Remove from favorites",
-                false => "Add to favorites",
+                true => "Remove from Favorites",
+                false => "Add to Favorites",
             };
             entry(page, "favor", &[val("label", label)]);
             if self.settings.is_shared {
@@ -364,7 +364,7 @@ impl View {
                 entry(page, "share", &props);
             }
             if DATA.has_tones(item) {
-                let more = [val("label", "Color of the skin")];
+                let more = [val("label", "Skin Tone")];
                 page.put_with("menu-item", &self.id("do-tones"), &more, |page| {
                     for (i, label) in TONES.iter().enumerate() {
                         let mut props = vec![val("label", *label), val("type", "radio")];
@@ -374,7 +374,7 @@ impl View {
                 });
             }
             if !self.is_picker {
-                let mut props = vec![val("label", "Show others around it")];
+                let mut props = vec![val("label", "Show in Block")];
                 flag_if(&mut props, "disabled", self.is_at_home(item));
                 entry(page, "reveal", &props);
             }

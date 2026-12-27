@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Audio recorder
-GenericName=Recorder for speech and sound
-Comment=Record with a microphone, listen to it, and cut it
+Name=Audio Recorder
+GenericName=Voice and Sound Recorder
+Comment=Record with a microphone, and play and trim your recordings
 Keywords=voice;memo;microphone;record;recording;sound;audio;dictaphone;wav;
 Icon=org.byo.AudioRecorder
 X-BYO-Icon=sf:waveform
@@ -14,7 +14,7 @@ OnlyShowIn=BYO;
 Actions=record;settings;
 
 [Desktop Action record]
-Name=New recording
+Name=New Recording
 Exec=byo-audio-recorder --record
 
 [Desktop Action settings]

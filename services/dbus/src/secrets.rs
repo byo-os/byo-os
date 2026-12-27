@@ -710,7 +710,7 @@ impl Collection {
             fields += &format!("\n{KIND}={kind}");
         }
         let mut props = vec![
-            val("title", label.unwrap_or("Without a name")),
+            val("title", label.unwrap_or("Untitled")),
             val("group", GROUP),
             val("fields", fields.trim_start()),
         ];

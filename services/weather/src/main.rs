@@ -217,10 +217,10 @@ impl<W: Web> Weather<W> {
         let (key, own) = match what {
             "forecast" => ("forecast-allowed", Some(self.provider().host().to_owned())),
             "search" => ("search-allowed", self.search_host()),
-            _ => return Err("what should be forecast or search".into()),
+            _ => return Err("The permission must be “forecast” or “search”.".into()),
         };
         if own.as_deref() != Some(host) {
-            return Err("that isn’t the server that would be asked".into());
+            return Err("The server has changed. Try again.".into());
         }
         self.settings.insert(key, host.to_owned());
         let props = [val("value", host), val("type", "string")];
@@ -331,10 +331,12 @@ impl<W: Web> Weather<W> {
                 let result = match reply {
                     None => Err("The server can’t be reached."),
                     Some(reply) => match reply.status {
-                        200 => search::read(&reply.body).ok_or("The answer makes no sense."),
-                        403 => Err("The server doesn’t answer this app."),
-                        429 => Err("The server is busy. Try again in a while."),
-                        _ => Err("The server has a problem."),
+                        200 => {
+                            search::read(&reply.body).ok_or("The server sent an invalid response.")
+                        }
+                        403 => Err("The server rejected the request."),
+                        429 => Err("The server is busy. Try again later."),
+                        _ => Err("The server reported an error."),
                     },
                 };
                 let props = match &result {
@@ -464,8 +466,8 @@ impl<W: Web> Weather<W> {
     /// All about a place, for `?forecast`
     fn describe(&self, props: &[Prop], now: Timestamp) -> Result<Vec<Prop>, String> {
         let place = match get(props, "place").map(local) {
-            None | Some("") => self.places.chosen().ok_or("there are no places")?,
-            Some(id) => self.places.find(id).ok_or("there is no such place")?,
+            None | Some("") => self.places.chosen().ok_or("There are no places.")?,
+            Some(id) => self.places.find(id).ok_or("The place doesn’t exist.")?,
         };
         let units = self.units();
         let (zone, is_known) = zone_of(place);
@@ -544,7 +546,7 @@ impl<W: Web> Weather<W> {
             true => (&mut self.redo, &mut self.undo),
             false => (&mut self.undo, &mut self.redo),
         };
-        let old = from.pop().ok_or("there is nothing to undo")?;
+        let old = from.pop().ok_or("There’s nothing to undo.")?;
         to.push(std::mem::replace(&mut self.places, old));
         self.have_changed(now);
         Ok(())
@@ -554,11 +556,11 @@ impl<W: Web> Weather<W> {
         let number = |name| byo_kit::props::number(props, name);
         let at = number("lat").zip(number("lon"));
         let at = at.and_then(|(lat, lon)| At::new(lat, lon));
-        let at = at.ok_or("lat and lon should be where it is")?;
+        let at = at.ok_or("The coordinates aren’t valid.")?;
         let text = |name| clean(get(props, name).unwrap_or_default(), 200).replace('\n', " ");
         let (label, detail) = (text("label"), text("detail"));
         if label.trim().is_empty() {
-            return Err("label is missing".into());
+            return Err("The name is missing.".into());
         }
         let zones = self.zones.get_or_insert_with(zones::list);
         let zone = zones::find(zones, at, &text("country"), now);
@@ -621,7 +623,7 @@ impl<W: Web> Weather<W> {
             "remove-place" => {
                 let id = get(props, "id").map(local).unwrap_or_default();
                 if self.places.find(id).is_none() {
-                    return Some(Err("there is no such place".into()));
+                    return Some(Err("The place doesn’t exist.".into()));
                 }
                 self.change(|places| places.remove(id), now);
                 done(Ok(()))
@@ -644,7 +646,7 @@ impl<W: Web> Weather<W> {
     fn find(&mut self, seq: u64, props: &[Prop]) -> Option<Result<Vec<Prop>, String>> {
         let text = get(props, "text").unwrap_or_default().trim();
         if text.is_empty() {
-            return Some(Err("text is missing".into()));
+            return Some(Err("The search text is missing.".into()));
         }
         if !self.may_search() {
             return Some(Err("not-allowed".into()));

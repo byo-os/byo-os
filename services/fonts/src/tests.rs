@@ -341,7 +341,7 @@ fn requests() {
     has(&daemon.send("?remove 2 all family=Felipa"), ".remove 2");
     has(
         &daemon.send("?remove 1 all family=Inter"),
-        "error=\"Inter belongs to the system\"",
+        "error=\"“Inter” is a system font and can’t be changed\"",
     );
     has(&daemon.send("!ping 7 _"), "!ack ping 7 handled=true");
 }

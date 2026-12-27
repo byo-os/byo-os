@@ -30,7 +30,7 @@ hidden if there is only one tab.
 | `bar=always`, `bar=never` | There is a bar even for one tab, or none at all, such as in full screen |
 | `detachable` | Tabs can be dragged out of the window, and into others of the app that have this |
 | `group` | Tabs only get into views with the same one, such as private windows of a browser. Without it, into all that have none |
-| `pinnable` | The menu has “Pin tab” |
+| `pinnable` | The menu has “Pin Tab” |
 | `active` | The ID of the tab that is shown |
 | `order` | The IDs of all tabs, such as `"t2 t1"` |
 | `shared` | All tabs show the same thing, see below |
@@ -132,7 +132,7 @@ wants them in its menus, sends these instead:
 
 `.overview` opens the overview, or closes it if it is open. With `open` or `open=false`, it only does the one or the other.
 
-The menu Window has these, too, with “Move tab to new window” and “Merge all windows” if the view is `detachable`. For the
+The menu Window has these, too, with “Move Tab to New Window” and “Merge All Windows” if the view is `detachable`. For the
 latter, there is an `!attach` for each tab of the other windows.
 
 A new tab and closing one have no keys here, as those belong to the menus of the app, with ⌘T and ⌘W.

@@ -53,7 +53,7 @@ impl Live {
         Group::new("Activity")
             .bar("In use", all.map(percent), all)
             .row(
-                "Load in 1, 5 and 15 minutes",
+                "Load average (1, 5, 15 min)",
                 has_load.then(|| load.join(", ")),
             )
     }
@@ -74,7 +74,7 @@ impl Live {
         let of = |part: u64, all: u64| format!("{} of {}", memory(part), memory(all));
         let free = self.memory.saturating_sub(self.used);
         let has_swap = self.swap > 0;
-        Group::new("Now")
+        Group::new("Usage")
             .bar(
                 "In use",
                 (self.memory > 0).then(|| of(self.used, self.memory)),
@@ -107,9 +107,9 @@ impl Live {
         let volumes = disks.into_iter().map(|disk| {
             let used = disk.total.saturating_sub(disk.available);
             let kind = match (disk.is_removable, disk.is_read_only) {
-                (true, true) => "Removable, and only for reading",
+                (true, true) => "Removable, read-only",
                 (true, false) => "Removable",
-                (false, true) => "Only for reading",
+                (false, true) => "Read-only",
                 (false, false) => "",
             };
             let title = name(disk);
@@ -124,7 +124,7 @@ impl Live {
                 .row("Available", bytes(disk.available))
                 .row("Format", disk.format.clone())
                 .row("Device", device)
-                .row("Folder", disk.mount.clone())
+                .row("Mount point", disk.mount.clone())
                 .row("Kind", kind.to_owned())
         });
         volumes.collect()

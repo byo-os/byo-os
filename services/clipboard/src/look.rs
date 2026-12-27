@@ -138,7 +138,7 @@ pub fn preview(
                     file(&format!("{id}-{i}"), path, page);
                 }
                 if count > MOST_FILES {
-                    let more = format!("And {} more", count - MOST_FILES);
+                    let more = format!("{} more", count - MOST_FILES);
                     page.text(&format!("{id}-more"), &more, "text-xs text-fg-muted");
                 }
             });
@@ -216,7 +216,7 @@ fn details(row: &Row, content: &Content, now: i64) -> String {
             parts.push(format!("{} × {}", content.width, content.height));
         }
         Kind::Color => parts.push(row.title.clone()),
-        Kind::Text if row.is_rich => parts.push("With styles".to_owned()),
+        Kind::Text if row.is_rich => parts.push("Formatted text".to_owned()),
         _ => {}
     }
     if row.kind != Kind::Files && row.kind != Kind::Color {

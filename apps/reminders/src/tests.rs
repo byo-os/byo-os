@@ -87,7 +87,7 @@ fn quick_entry() {
     // As it is
     t.send("!input 1 add-1 value=\"Watch tomorrow\"");
     let out = t.send("!press 0 do-literal");
-    assert!(out.contains("Use dates"), "{out}");
+    assert!(out.contains("Use Dates"), "{out}");
     let out = t.send("!change 1 add-1 value=\"Watch tomorrow\" entered");
     assert!(
         out.contains("title=\"Watch tomorrow\"") && !out.contains("due="),
@@ -137,7 +137,7 @@ fn searching() {
     let mut t = Test::new();
     let out = t.send("!input 0 find-0 value=oat");
     assert!(
-        out.contains("content=Oats") && out.contains("content=Found"),
+        out.contains("content=Oats") && out.contains("content=Results"),
         "{out}"
     );
     let out = t.send("!keydown 0 body key=Escape target=\"reminders:find-0\"");
@@ -336,7 +336,7 @@ fn what_cannot_be_added_comes_back() {
     t.send("!input 0 add-0 value=Eggs !change 0 add-0 value=Eggs entered");
     let out = t.answer("put-reminder", "error=unhandled");
     for part in [
-        "The calendar service isn’t there, or this app may not use it.",
+        "The calendar service isn’t running, or Reminders isn’t allowed to use it.",
         "+text-field add-1",
         "value=Eggs",
         "+state entry text=Eggs",

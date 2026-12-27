@@ -23,7 +23,7 @@ These are from their documentation in December 2026. None of them was started wi
 Programs are looked for in `PATH`, and then where installers put them, such as `~/.local/bin` and
 `/opt/homebrew/bin`, as an app that was started from the desktop often doesn't have those.
 
-*Agent › Add an agent…* takes a name, a command and variables. *Add from the registry…* loads
+*Agent › Add Agent…* takes a name, a command and variables. *Add from Registry…* loads
 [the list of the protocol](https://agentclientprotocol.com/get-started/registry) with `curl`, when someone opens it, and
 shows those that `npx` or `uvx` can start. Others are archives with programs, which this app doesn't install.
 
@@ -52,7 +52,7 @@ for, and says so when a session begins.
 - It can read and write files in the folder of the session. Everything else is asked about, and links count as what they
   point to. Files that say what programs may do, such as `.git`, `.vscode` or `.envrc`, can only be written after asking.
 - Commands that it has us run are asked about, unless someone has just allowed exactly the same one, in the folder and
-  without variables. "Always this command" is for that session only, and isn't saved.
+  without variables. "Allow Command for This Session" is for that session only, and isn't saved.
 - What commands write only goes to a `tty`, with `?write`. What such a terminal answers, or wants to copy, is ignored.
 - Links are shown completely before they open, and only `http` and `https` do. Pictures from the web aren't loaded.
 

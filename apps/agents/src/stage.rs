@@ -235,7 +235,10 @@ fn clipped(id: &str, text: &str, page: &mut Page) {
     let (start, left) = words::start(text, LINES, LETTERS);
     long(&format!("{id}-text"), start, MONO, page);
     if left > 0 {
-        let more = format!("There are {left} more lines.");
+        let more = match left {
+            1 => "1 more line".to_owned(),
+            _ => format!("{left} more lines"),
+        };
         page.text(&format!("{id}-more"), &more, SMALL);
     }
 }
@@ -279,7 +282,7 @@ fn picture(id: &str, key: (u64, usize), new: &Picture, cx: &mut Context, page: &
     let image = cx.pictures.get(&key).and_then(|shown| shown.image.as_ref());
     let Some((image, width, height)) = image else {
         let kind = words::line(&new.kind, 40);
-        let note = format!("A picture that can’t be shown ({kind})");
+        let note = format!("This image can’t be shown ({kind})");
         return page.text(id, &note, SMALL);
     };
     // At most as wide as the text, and not higher than the window
@@ -365,7 +368,10 @@ fn changes(id: &str, path: &str, old: Option<&str>, new: &str, page: &mut Page) 
             .sum();
         if total > shown {
             // One has to know that this isn't everything, above all if one is about to allow it.
-            let more = format!("{} more lines aren’t shown here.", total - shown);
+            let more = match total - shown {
+                1 => "1 more line isn’t shown here".to_owned(),
+                more => format!("{more} more lines aren’t shown here"),
+            };
             let class = "text-xs font-semibold text-fg px-3 py-1.5";
             page.text(&format!("{id}-more"), &more, class);
         }
@@ -375,7 +381,7 @@ fn changes(id: &str, path: &str, old: Option<&str>, new: &str, page: &mut Page) 
 fn terminal(id: &str, number: Option<u64>, cx: &Context, page: &mut Page) -> Option<u64> {
     let known = number.and_then(|n| Some((n, cx.terminals.get(&n)?)));
     let Some((number, terminal)) = known else {
-        page.text(id, "What was in the terminal is gone.", SMALL);
+        page.text(id, "The terminal output is no longer available", SMALL);
         return None;
     };
     page.view(id, BOX, |page| {
@@ -398,10 +404,10 @@ fn terminal(id: &str, number: Option<u64>, cx: &Context, page: &mut Page) -> Opt
             },
         );
         let end = terminal.exit.map(|exit| match (exit.code, exit.signal) {
-            (Some(0), _) => "It has ended.".to_owned(),
-            (Some(code), _) => format!("It has ended with the status {code}."),
-            (None, Some(signal)) => format!("It was ended with the signal {signal}."),
-            (None, None) => "It is gone.".to_owned(),
+            (Some(0), _) => "Finished".to_owned(),
+            (Some(code), _) => format!("Exited with status {code}"),
+            (None, Some(signal)) => format!("Ended by signal {signal}"),
+            (None, None) => "Ended".to_owned(),
         });
         if let Some(end) = end {
             page.text(
@@ -430,8 +436,8 @@ fn kind_icon(kind: &str) -> &'static str {
 
 fn status_icon(status: Status) -> (&'static str, &'static str) {
     match status {
-        Status::Pending => ("sf:circle.dotted fd:content-loading", "Waits"),
-        Status::Running => ("sf:hourglass fd:content-loading", "Works"),
+        Status::Pending => ("sf:circle.dotted fd:content-loading", "Waiting"),
+        Status::Running => ("sf:hourglass fd:content-loading", "Running"),
         Status::Done => ("sf:checkmark.circle fd:emblem-default", "Done"),
         Status::Failed => ("sf:xmark.circle fd:dialog-error", "Failed"),
         Status::Stopped => ("sf:stop.fill fd:process-stop", "Stopped"),
@@ -603,12 +609,7 @@ pub fn item(item: &Item, is_open: bool, cx: &mut Context) -> Drawn {
                 .push(Part::new("view", format!("thought-{n}"), |id, page| {
                     page.view(id, "w-full flex-col", |page| {
                         let name = "sf:brain fd:help-about";
-                        let title = if is_open {
-                            "Thoughts"
-                        } else {
-                            "Thought about it"
-                        };
-                        fold(&format!("fold-{n}"), name, title, is_open, "", page);
+                        fold(&format!("fold-{n}"), name, "Thoughts", is_open, "", page);
                         if is_open {
                             let (start, _) = words::start(text, LINES, LETTERS);
                             let class = "text-sm text-fg-muted break-words w-full pl-9 pr-3 pb-2";
@@ -667,49 +668,49 @@ pub fn state(app: &App) -> Vec<Part> {
     let seconds = chat.since.elapsed().as_secs();
     let time = match seconds {
         0..3 => String::new(),
-        3..60 => format!(" for {seconds} s"),
-        _ => format!(" for {} min", seconds / 60),
+        3..60 => format!(" ({seconds} s)"),
+        _ => format!(" ({} min)", seconds / 60),
     };
     match &chat.state {
         State::Ready => Vec::new(),
         State::Asleep => {
             let text = match chat.session {
-                Some(_) => "This session isn’t open.",
-                None => "This session hasn’t begun yet.",
+                Some(_) => "This session is closed",
+                None => "This session hasn’t started yet",
             };
-            vec![row(text.to_owned(), calm, Some(("go-on", "Go on with it")))]
+            vec![row(text.to_owned(), calm, Some(("go-on", "Continue")))]
         }
         State::Starting => {
             let agent = app.agent(&chat.agent);
             let way = agent.and_then(|a| a.launch(None)).map(|(_, way)| way);
             let is_loaded = way.is_some_and(|w| w[0] == "npx" || w[0] == "uvx");
             let more = match is_loaded && seconds > 2 {
-                true => " It is downloaded first if it isn’t here yet, which can take a while.",
+                true => " If it isn’t installed, it’s downloaded first, which can take a while.",
                 false => "",
             };
-            vec![row(format!("{name} is starting{time}…{more}"), calm, None)]
+            vec![row(format!("Starting {name}…{time}{more}"), calm, None)]
         }
         State::Working => {
             let is_asking = app.asks.iter().any(|a| a.session == app.current);
             let text = match (is_asking, chat.is_stopping) {
-                (_, true) => format!("{name} is stopping…"),
-                (true, _) => format!("{name} waits for your answer."),
-                _ => format!("{name} works{time}…"),
+                (_, true) => format!("Stopping {name}…"),
+                (true, _) => format!("{name} is waiting for your answer"),
+                _ => format!("{name} is working…{time}"),
             };
             vec![row(text, calm, None)]
         }
         State::SignedOut => {
-            let text = format!("You have to sign in to {name} first.");
+            let text = format!("Sign in to {name} to continue");
             let button = match chat.link {
-                Some(_) => ("sign-in", "Sign in…"),
-                None => ("go-on", "Try again"),
+                Some(_) => ("sign-in", "Sign In…"),
+                None => ("go-on", "Try Again"),
             };
             vec![row(text, calm, Some(button))]
         }
         State::Broken(why) => {
             let (start, _) = words::start(why, 14, 2000);
             let class = "w-full flex-row items-center gap-3 px-3 py-2 rounded-lg bg-danger/15";
-            let button = Some(("go-on", "Start it again"));
+            let button = Some(("go-on", "Restart"));
             vec![row(start.to_owned(), class, button)]
         }
     }
@@ -801,25 +802,25 @@ fn title_of(ask: &Ask, name: &str) -> String {
             let what = match tool.kind.as_str() {
                 _ if tool.command().is_some() => "run a command",
                 "read" => "read something",
-                "edit" => "change something",
+                "edit" => "make changes",
                 "delete" => "delete something",
                 "move" => "move something",
                 "search" => "search for something",
-                "execute" => "run something",
-                "fetch" => "get something from the network",
-                "switch_mode" => "go on in another mode",
-                _ => "do something",
+                "execute" => "run code",
+                "fetch" => "access the network",
+                "switch_mode" => "switch to another mode",
+                _ => "use a tool",
             };
-            format!("{name} wants to {what}")
+            format!("Allow {name} to {what}?")
         }
-        About::Read { .. } => format!("{name} wants to read a file outside of its folder"),
+        About::Read { .. } => format!("Allow {name} to read a file outside its folder?"),
         About::Write { is_rule: true, .. } => {
-            format!("{name} wants to change a file that says what programs may do")
+            format!("Allow {name} to change a file that controls what programs are allowed to do?")
         }
-        About::Write { .. } => format!("{name} wants to change a file outside of its folder"),
-        About::Run { .. } => format!("{name} wants to run a command"),
+        About::Write { .. } => format!("Allow {name} to change a file outside its folder?"),
+        About::Run { .. } => format!("Allow {name} to run a command?"),
         About::Form { .. } => format!("{name} has a question"),
-        About::Website { .. } => format!("{name} wants to open a website"),
+        About::Website { .. } => format!("Allow {name} to open a website?"),
     }
 }
 
@@ -833,7 +834,7 @@ fn details(ask: &Ask, page: &mut Page) {
             if !tool.title.trim().is_empty() {
                 // The agent can write anything there, so nobody should mistake it for ours.
                 let title = words::reveal(tool.title.trim());
-                fact("ask-title", "In its own words", &title, page);
+                fact("ask-title", "Description by the agent", &title, page);
             }
             for (i, (path, _)) in tool.places.iter().enumerate() {
                 let path = words::reveal(&paths::show(std::path::Path::new(path)));
@@ -846,7 +847,7 @@ fn details(ask: &Ask, page: &mut Page) {
                         changes(&id, path, old.as_deref(), new, page);
                     }
                     Piece::Text(text) => {
-                        fact(&id, "More about it", words::reveal(text).trim(), page);
+                        fact(&id, "Details", words::reveal(text).trim(), page);
                     }
                     Piece::Link(name, uri) => fact(&id, "Link", &show_uri(name, uri), page),
                     Piece::Picture(_) | Piece::Terminal(_) => {}
@@ -882,15 +883,10 @@ fn details(ask: &Ask, page: &mut Page) {
                 .as_deref()
                 .unwrap_or(std::path::Path::new("/"));
             let folder = words::reveal(&paths::show(folder));
-            fact("ask-folder", "In the folder", &folder, page);
+            fact("ask-folder", "Folder", &folder, page);
             for (i, (name, value)) in launch.variables.iter().enumerate() {
                 let line = words::reveal(&format!("{name}={value}"));
-                fact(
-                    &format!("ask-variable-{i}"),
-                    "With the variable",
-                    &line,
-                    page,
-                );
+                fact(&format!("ask-variable-{i}"), "Variable", &line, page);
             }
         }
         About::Form { message, fields } => {
@@ -984,13 +980,16 @@ fn answers(ask: &Ask) -> Vec<(String, &'static str)> {
         }
         About::Read { path, .. } => {
             let folder = path.parent().unwrap_or(path);
-            let always = format!("Always in “{}”", words::reveal(&paths::show(folder)));
+            let always = format!(
+                "Allow in “{}” for This Session",
+                words::reveal(&paths::show(folder))
+            );
             own(always)
         }
-        About::Write { .. } => own("Always this file".to_owned()),
-        About::Run { .. } => own("Always this command".to_owned()),
-        About::Form { .. } => two("Send", "Don’t answer"),
-        About::Website { .. } => two("Open in the browser", "Don’t open"),
+        About::Write { .. } => own("Allow File for This Session".to_owned()),
+        About::Run { .. } => own("Allow Command for This Session".to_owned()),
+        About::Form { .. } => two("Send", "Decline"),
+        About::Website { .. } => two("Open in Browser", "Don’t Open"),
     }
 }
 
@@ -998,7 +997,7 @@ fn own(always: String) -> Vec<(String, &'static str)> {
     vec![
         ("Allow".to_owned(), "primary"),
         (always, "default"),
-        ("Don’t allow".to_owned(), "default"),
+        ("Don’t Allow".to_owned(), "default"),
     ]
 }
 

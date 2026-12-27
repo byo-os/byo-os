@@ -26,7 +26,7 @@ pub static CARDS: [Card; 2] = [
             "open-in-tabs",
             "false",
             "Open files in tabs",
-            "Instead of windows of their own",
+            "Instead of in separate windows",
             Control::Switch,
         )],
     },

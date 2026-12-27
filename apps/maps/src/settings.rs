@@ -5,15 +5,12 @@ use byo_kit::settings::{Card, Control, setting};
 
 use crate::consent::ASK;
 
-const DARK: Control = Control::Select(&[
-    ("auto", "If windows are"),
-    ("always", "Always"),
-    ("never", "Never"),
-]);
+const DARK: Control =
+    Control::Select(&[("auto", "Auto"), ("always", "Always"), ("never", "Never")]);
 
 const UNITS: Control = Control::Select(&[("metric", "Kilometers"), ("imperial", "Miles")]);
 
-const WHEEL: Control = Control::Select(&[("move", "Moves the map"), ("zoom", "Zooms")]);
+const WHEEL: Control = Control::Select(&[("move", "Move the map"), ("zoom", "Zoom")]);
 
 const SIZES: Control = Control::Select(&[
     ("100", "100 MB"),
@@ -41,7 +38,7 @@ pub static CARDS: [Card; 3] = [
                 "style",
                 "standard",
                 "Map style",
-                "OpenFreeMap sees which places you look at. With Classic, it is the OpenStreetMap Foundation",
+                "OpenFreeMap can see which places you view. With Classic, the OpenStreetMap Foundation can",
                 STYLES,
             ),
             setting("dark-map", "auto", "Dark map", "", DARK),
@@ -49,15 +46,15 @@ pub static CARDS: [Card; 3] = [
                 "points",
                 "few",
                 "Points of interest",
-                "Few are stations, hospitals and sights",
+                "“Few” shows stations, hospitals and attractions",
                 POINTS,
             ),
             setting("buildings", "true", "Buildings", "", Control::Switch),
             setting(
                 "buildings-3d",
                 "true",
-                "Buildings in 3D",
-                "When you are close enough",
+                "3D buildings",
+                "Shown when zoomed in",
                 Control::Switch,
             ),
             setting("labels", "true", "Labels", "", Control::Switch),
@@ -70,15 +67,15 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "wheel",
                 "move",
-                "Mouse wheel",
-                "With Ctrl, it always zooms",
+                "Scroll wheel",
+                "Scrolling with Ctrl always zooms",
                 WHEEL,
             ),
             setting(
                 "cache-size",
                 "500",
-                "Keep on the disk",
-                "What was seen loads faster then",
+                "Cache size",
+                "Places you viewed before load faster",
                 SIZES,
             ),
         ],
@@ -89,15 +86,15 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "search-allowed",
                 ASK,
-                "Searching online",
-                "Sends what you look for to a server",
+                "Online search",
+                "Sends your searches to a server",
                 ONLINE,
             ),
             setting(
                 "routes-allowed",
                 ASK,
-                "Directions online",
-                "Sends the exact places to a server",
+                "Online directions",
+                "Sends exact locations to a server",
                 ONLINE,
             ),
         ],

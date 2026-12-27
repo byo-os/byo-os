@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
-Name=Video editor
-GenericName=Cut and convert videos
-Comment=Cut, crop, combine and convert videos, and take the sound out of them
+Name=Video Editor
+GenericName=Cut and Convert Videos
+Comment=Cut, crop, combine and convert videos, and extract their audio
 Keywords=video;cut;trim;crop;split;join;combine;merge;convert;encode;compress;extract;sound;audio;gif;ffmpeg;
 Icon=org.byo.VideoEditor
 X-BYO-Icon=sf:film

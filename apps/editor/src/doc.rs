@@ -97,14 +97,14 @@ impl Document {
         let problem = |e: io::Error| explain(&e);
         let data = fs::metadata(path).map_err(problem)?;
         if data.is_dir() {
-            return Err("It is a folder.".into());
+            return Err("This is a folder.".into());
         }
         if !data.is_file() {
-            return Err("It isn’t a file.".into());
+            return Err("This isn’t a regular file.".into());
         }
         if data.len() > LARGEST {
             return Err(format!(
-                "It has {} MB. This app can show up to {} MB.",
+                "The file size is {} MB. Text Editor can open files of up to {} MB.",
                 data.len() >> 20,
                 LARGEST >> 20
             ));
@@ -136,13 +136,13 @@ impl Document {
         if let Some(rich) = rtf::read(bytes) {
             document.content = Content::from_paragraphs(&rich.paragraphs);
             if is_large(&document.content.text) {
-                return Err("It has too much text to be shown with styles.".into());
+                return Err("The document has too much text to display with styles.".into());
             }
             document.kind = Kind::Rich(rich.base);
             document.loses = rich.loses;
         } else {
             let Some(decoded) = text::decode(bytes) else {
-                return Err("It isn’t text.".into());
+                return Err("This isn’t a text file.".into());
             };
             document.kind = match is_large(&decoded.text) {
                 true => {
@@ -319,10 +319,10 @@ pub fn name_of(path: &Path) -> String {
 /// Why something with a file didn't work
 pub fn explain(e: &io::Error) -> String {
     match e.kind() {
-        io::ErrorKind::NotFound => "It isn’t there any more.".into(),
-        io::ErrorKind::PermissionDenied => "You aren’t allowed to do that.".into(),
+        io::ErrorKind::NotFound => "The file no longer exists.".into(),
+        io::ErrorKind::PermissionDenied => "You don’t have permission to access this file.".into(),
         io::ErrorKind::StorageFull => "The disk is full.".into(),
-        io::ErrorKind::ReadOnlyFilesystem => "Nothing can be written to that disk.".into(),
+        io::ErrorKind::ReadOnlyFilesystem => "The disk is read-only.".into(),
         _ => format!("{e}."),
     }
 }

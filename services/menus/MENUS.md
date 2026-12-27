@@ -28,11 +28,11 @@ app = [{ label = "Settings…", shortcut = "Ctrl+,", action = "app.preferences" 
 [[menu]]
 label = "File"
 items = [
-  { label = "New tab", shortcut = "Ctrl+T" },
+  { label = "New Tab", shortcut = "Ctrl+T" },
   { label = "Save", shortcut = "Ctrl+S", action = "win.save" },
   { separator = true },
   { label = "More", items = [
-    { label = "Show the folder", command = "xdg-open ~/Documents" },
+    { label = "Show Folder", command = "xdg-open ~/Documents" },
     { label = "Close", window = "close" },
   ] },
 ]

@@ -71,11 +71,11 @@ impl Dialog {
     pub fn fields(&self) -> &'static [(&'static str, &'static str)] {
         match self.kind {
             Kind::Unlock => &[("old", "Password")],
-            Kind::Create => &[("new", "Password"), ("again", "The same again")],
+            Kind::Create => &[("new", "Password"), ("again", "Verify password")],
             Kind::Change => &[
-                ("old", "Password until now"),
+                ("old", "Current password"),
                 ("new", "New password"),
-                ("again", "The same again"),
+                ("again", "Verify password"),
             ],
         }
     }
@@ -87,9 +87,9 @@ impl Dialog {
         }
         let (new, again) = (self.typed("new"), self.typed("again"));
         match () {
-            () if new.is_empty() => Some("It needs a password."),
-            () if new.chars().count() < 8 => Some("It should have at least 8 characters."),
-            () if new != again => Some("These aren’t the same."),
+            () if new.is_empty() => Some("Enter a password."),
+            () if new.chars().count() < 8 => Some("Use at least 8 characters."),
+            () if new != again => Some("The passwords don’t match."),
             () => None,
         }
     }
@@ -99,21 +99,21 @@ impl Dialog {
         let (title, note, accept) = match self.kind {
             Kind::Unlock => {
                 let note = match self.who.as_str() {
-                    "" => "Its password is needed.".to_owned(),
-                    who => format!("{who} wants to use what is in it."),
+                    "" => "Enter the password for this vault.".to_owned(),
+                    who => format!("“{who}” wants to access your passwords."),
                 };
                 (format!("Unlock “{label}”"), note, "Unlock")
             }
             Kind::Create => (
-                format!("A password for “{label}”"),
-                "You need it whenever you want to see your other passwords. Nobody can help you \
-                 if you forget it."
+                format!("Create a password for “{label}”"),
+                "You need this password to unlock your other passwords. If you forget it, it can’t \
+                 be recovered."
                     .to_owned(),
                 "Create",
             ),
             Kind::Change => (
-                format!("Another password for “{label}”"),
-                "Copies of the file that were made before still have the old one.".to_owned(),
+                format!("Change the password for “{label}”"),
+                "Existing copies of the file keep the old password.".to_owned(),
                 "Change",
             ),
         };

@@ -168,7 +168,7 @@ impl Chat {
 
     fn name(&self) -> &str {
         match self.title.is_empty() {
-            true => "New session",
+            true => "New Session",
             false => &self.title,
         }
     }
@@ -449,7 +449,10 @@ impl App {
         let Some(chat) = self.chats.get(&key) else {
             return;
         };
-        let title = format!("{} waits for your answer", self.agent_name(&chat.agent));
+        let title = format!(
+            "{} is waiting for your answer",
+            self.agent_name(&chat.agent)
+        );
         let note = [
             val("app", "Agents"),
             val("app-id", APP),
@@ -689,13 +692,13 @@ impl App {
         };
         let path = paths::from_text(folder);
         *error = match (path.is_absolute(), path.is_dir()) {
-            _ if folder.trim().is_empty() => "Choose a folder first.".to_owned(),
+            _ if folder.trim().is_empty() => "Choose a folder".to_owned(),
             (true, true) => {
                 let (agent, path) = (agent.clone(), path);
                 self.close_sheet();
                 return self.start(agent, path);
             }
-            _ => "There is no such folder.".to_owned(),
+            _ => "This folder doesn’t exist".to_owned(),
         };
     }
 
@@ -1236,8 +1239,8 @@ impl App {
     fn pick(&mut self, mode: &str, parent: &str) {
         let mut props = vec![val("mode", mode), val("parent", parent)];
         match mode {
-            "folder" => props.push(val("title", "Where should the agent work?")),
-            _ => props.extend([flag("multiple"), val("title", "Attach files")]),
+            "folder" => props.push(val("title", "Choose a Folder for the Agent")),
+            _ => props.extend([flag("multiple"), val("title", "Attach Files")]),
         }
         if let Some(chat) = self.chat() {
             props.push(val("folder", chat.folder.to_string_lossy()));
@@ -1315,7 +1318,7 @@ impl App {
     fn save_agents(&mut self) {
         self.offer_agents();
         if let Err(e) = self.store.save_agents(&self.agents) {
-            self.tell("The list of agents couldn’t be saved", &e.to_string());
+            self.tell("The list of agents can’t be saved", &e.to_string());
         }
     }
 

@@ -208,7 +208,7 @@ impl Bars {
             held: None,
         });
         let mut window = vec![
-            Prop::val("title", "Customize toolbar"),
+            Prop::val("title", "Customize Toolbar"),
             Prop::val("width", SIZE.0.to_string()),
             Prop::val("height", SIZE.1.to_string()),
             Prop::val("min-width", "400"),
@@ -328,7 +328,8 @@ impl Bars {
                     Prop::flag("focusable"),
                 ];
                 em.upsert_with("view", "bars_-body", &body, |em| {
-                    let hint = "Drag what you want into the toolbar, and out of it what you don’t.";
+                    let hint =
+                        "Drag items into the toolbar to add them, or out of it to remove them.";
                     text(em, "bars_-hint", hint, "text-sm text-fg-muted")?;
                     // Lines that are only as high as what is in them
                     let lines = [class("w-full flex-row flex-wrap items-center gap-1")];
@@ -346,7 +347,7 @@ impl Bars {
                     if !over.is_empty() {
                         let look_ = "w-full shrink-0 flex-col gap-1 pt-2 border-t border-line";
                         em.upsert_with("view", "bars_-over", &[class(look_)], |em| {
-                            let hint = "In the toolbar, but there is no space for it now";
+                            let hint = "Hidden because the toolbar is too narrow";
                             text(em, "bars_-over-t", hint, "text-xs text-fg-muted")?;
                             em.upsert_with("view", "bars_-over-lines", &lines, |em| {
                                 let mut over = over.iter();
@@ -356,7 +357,7 @@ impl Bars {
                     }
                     let foot = "w-full shrink-0 flex-row items-center justify-end gap-2";
                     em.upsert_with("view", "bars_-foot", &[class(foot)], |em| {
-                        let mut usual = vec![Prop::val("label", "Use default")];
+                        let mut usual = vec![Prop::val("label", "Restore Defaults")];
                         if self.custom(&dialog.name).is_none() {
                             usual.push(Prop::flag("disabled"));
                         }

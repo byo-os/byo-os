@@ -31,8 +31,8 @@ use tools::{Can, Pen};
 const APP: &str = "org.byo.Viewer";
 const SIZE: (&str, &str) = ("900", "640");
 
-const FILTERS: &str = "Pictures and documents:*.png *.jpg *.jpeg *.gif *.webp *.svg *.svgz *.bmp \
-                       *.tif *.tiff *.ico *.avif *.heic *.jxl *.exr *.tga *.psd *.pdf;All:*";
+const FILTERS: &str = "Images and documents:*.png *.jpg *.jpeg *.gif *.webp *.svg *.svgz *.bmp \
+                       *.tif *.tiff *.ico *.avif *.heic *.jxl *.exr *.tga *.psd *.pdf;All files:*";
 
 const PDF: &str = "application/pdf";
 
@@ -54,7 +54,7 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("open", "Open…", "Ctrl+O"),
             LINE,
             ("save", "Save", "Ctrl+S"),
-            ("save-copy", "Save a copy…", "Ctrl+Shift+S"),
+            ("save-copy", "Save a Copy…", "Ctrl+Shift+S"),
             LINE,
             ("print", "Print…", "Ctrl+P"),
             ("share", "Share…", ""),
@@ -71,31 +71,31 @@ const MENUS: [(&str, &[Item]); 5] = [
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
             ("copy", "Copy", "Ctrl+C"),
-            ("delete", "Delete the mark", "Delete"),
+            ("delete", "Delete Annotation", "Delete"),
         ],
     ),
     (
         "View",
         &[
-            ("larger", "Zoom in", "Ctrl++"),
-            ("smaller", "Zoom out", "Ctrl+-"),
-            ("actual", "Actual size", "Ctrl+0"),
-            ("fit", "Fit to the window", "Ctrl+9"),
+            ("larger", "Zoom In", "Ctrl++"),
+            ("smaller", "Zoom Out", "Ctrl+-"),
+            ("actual", "Actual Size", "Ctrl+0"),
+            ("fit", "Zoom to Fit", "Ctrl+9"),
             LINE,
-            ("right", "Turn to the right", "Ctrl+R"),
-            ("left", "Turn to the left", "Ctrl+Shift+R"),
+            ("right", "Rotate Right", "Ctrl+R"),
+            ("left", "Rotate Left", "Ctrl+Shift+R"),
             LINE,
             ("sidebar", "Sidebar", "Ctrl+B"),
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Shift+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Shift+F"),
         ],
     ),
     (
         "Tools",
         &[
-            ("markup", "Mark up", "Ctrl+Shift+A"),
-            ("fill", "Filled shapes", ""),
-            ("sign", "New signature…", ""),
+            ("markup", "Markup", "Ctrl+Shift+A"),
+            ("fill", "Filled Shapes", ""),
+            ("sign", "New Signature…", ""),
             LINE,
             ("crop", "Crop…", "Ctrl+K"),
         ],
@@ -319,7 +319,7 @@ impl Window {
     fn percent(&self) -> String {
         match self.document.pages.is_empty() {
             true => String::new(),
-            false => format!("{:.0} %", self.look().scale * 100.0),
+            false => format!("{:.0}%", self.look().scale * 100.0),
         }
     }
 
@@ -1212,7 +1212,7 @@ impl Viewer {
                 };
                 props.extend([
                     val("mode", "save"),
-                    val("title", "Save a copy"),
+                    val("title", "Save a Copy"),
                     val("accept", "Save"),
                     val("name", format!("{start} copy.{ending}")),
                 ]);
@@ -1267,14 +1267,17 @@ impl Viewer {
         };
         let kind = |path: &Path| types::by_name(&name_of(path));
         if kind(&path) != kind(to) {
-            let why = format!("It has to be of the same kind as “{}”.", name_of(&path));
-            return self.fail(n, "The copy can’t be saved", &why);
+            let why = format!(
+                "The copy must be the same type of file as “{}”.",
+                name_of(&path)
+            );
+            return self.fail(n, "Couldn’t save the copy", &why);
         }
         if is_same_file(&path, to) {
             return;
         }
         if let Err(e) = write_over(&path, to) {
-            self.fail(n, "The copy can’t be saved", &e.to_string());
+            self.fail(n, "Couldn’t save the copy", &e.to_string());
         }
     }
 
@@ -1310,11 +1313,11 @@ impl Viewer {
             (Some(path), None) => PathBuf::from(path),
             (_, error) => {
                 let why = match error {
-                    None | Some("unhandled") => "The program that draws on pictures isn’t running.",
+                    None | Some("unhandled") => "The markup service isn’t running.",
                     Some(why) => why,
                 };
                 self.draw(n);
-                return self.fail(n, "This can’t be saved", why);
+                return self.fail(n, "Couldn’t save the file", why);
             }
         };
         let is_over = is_same_file(&path, window.path());
@@ -1455,7 +1458,7 @@ impl Viewer {
 
     fn save_crop(&mut self, n: u64, picture: &Path, to: &Path) {
         if let Err(e) = write_over(picture, to) {
-            return self.fail(n, "The picture can’t be saved", &e.to_string());
+            return self.fail(n, "Couldn’t save the image", &e.to_string());
         }
         let _ = std::fs::remove_file(picture);
         let Some(window) = self.windows.get_mut(&n) else {
@@ -1927,7 +1930,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         page.put_with(
             "button-group",
             &format!("steps{n}"),
-            &group("steps", "Go", count > 1),
+            &group("steps", "Navigation", count > 1),
             |page| {
                 button(
                     page,
@@ -1969,8 +1972,8 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         let percent = window.percent();
         let zoom = [
             val("name", "percent"),
-            val("label", "Percent"),
-            val("sample", "100 %"),
+            val("label", "Zoom Level"),
+            val("sample", "100%"),
             val("priority", "-1"),
         ];
         page.put_with("toolbar-item", &format!("percent{n}"), &zoom, |page| {
@@ -1993,17 +1996,17 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
                     page,
                     "smaller",
                     "sf:minus.magnifyingglass fd:zoom-out",
-                    "Zoom out",
+                    "Zoom Out",
                     &can,
                 );
                 let fit = "sf:arrow.up.left.and.arrow.down.right fd:zoom-fit-best";
                 let can_fit = unless(is_known && window.zoom != Zoom::Fit);
-                button(page, "fit", fit, "Fit to the window", &can_fit);
+                button(page, "fit", fit, "Zoom to Fit", &can_fit);
                 button(
                     page,
                     "larger",
                     "sf:plus.magnifyingglass fd:zoom-in",
-                    "Zoom in",
+                    "Zoom In",
                     &can,
                 );
             },
@@ -2012,14 +2015,14 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
         markup.extend(unless(window.can_mark));
         flag_if(&mut markup, "selected", window.is_marking);
         let icon = "sf:pencil.tip.crop.circle fd:draw-freehand";
-        button(page, "markup", icon, "Mark up", &markup);
+        button(page, "markup", icon, "Markup", &markup);
         let mut turn = vec![val("name", "turn")];
         turn.extend(unless(is_known && !window.has_marks()));
         button(
             page,
             "right",
             "sf:rotate.right fd:object-rotate-right",
-            "Turn to the right",
+            "Rotate Right",
             &turn,
         );
         page.put(
@@ -2041,12 +2044,12 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             (
                 "left",
                 "sf:rotate.left fd:object-rotate-left",
-                "Turn to the left",
+                "Rotate Left",
             ),
             (
                 "actual",
                 "sf:1.magnifyingglass fd:zoom-original",
-                "Actual size",
+                "Actual Size",
             ),
             ("crop", "sf:crop fd:transform-crop", "Crop…"),
             ("print", "sf:printer fd:document-print", "Print…"),
@@ -2056,7 +2059,7 @@ fn draw_bar(n: u64, window: &Window, page: &mut Page) {
             (
                 "full",
                 "sf:arrow.up.left.and.arrow.down.right fd:view-fullscreen",
-                "Full screen",
+                "Full Screen",
             ),
         ];
         for (name, icon, label) in more {

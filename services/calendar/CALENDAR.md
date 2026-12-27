@@ -77,7 +77,7 @@ are for fewer of them.
   parts are to be done again.
 - On a whole day, `remind=-540` is at 9 in the morning.
 
-At the time of `remind`, there is a notification with "Complete" and "In an hour". A click on it opens `byo-reminders:<id>`.
+At the time of `remind`, there is a notification with "Complete" and "Snooze 1 Hour". A click on it opens `byo-reminders:<id>`.
 Those that nobody has answered, and those from up to a week ago while the computer was off, are shown after a restart. Which
 ones that are is in `~/.local/share/byo-os/calendar/reminded`.
 

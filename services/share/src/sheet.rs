@@ -438,7 +438,7 @@ impl Sheet {
         );
         page.view(&self.id("foot"), &class, |page| {
             let other = match self.stage {
-                Stage::Choose => ("change", "Edit actions…"),
+                Stage::Choose => ("change", "Edit Actions…"),
                 Stage::People => ("back", "Back"),
                 Stage::Edit => {
                     page.view(&self.id("foot-space"), "flex-1", |_| ());
@@ -461,10 +461,10 @@ impl Sheet {
         page.view(&self.id("head"), &class, |page| match self.stage {
             Stage::Choose => {}
             Stage::Edit => {
-                let note = "Drag them to where you want them.";
-                self.lines_of("page", "Edit actions", note, page);
+                let note = "Drag items to rearrange them";
+                self.lines_of("page", "Edit Actions", note, page);
             }
-            Stage::People => self.lines_of("page", "Send to…", "", page),
+            Stage::People => self.lines_of("page", "Send To", "", page),
         });
     }
 
@@ -537,7 +537,7 @@ impl Sheet {
                 let (label, picture) = match item {
                     Item::Target(target) => (target.name.as_str(), target.icon.as_str()),
                     Item::Person(person) => (person.name.as_str(), "sf:person.crop.circle"),
-                    _ => ("Someone…", "sf:person.badge.plus fd:contact-new"),
+                    _ => ("Contacts…", "sf:person.badge.plus fd:contact-new"),
                 };
                 let class = format!(
                     "w-[72px] h-[88px] shrink-0 flex-col items-center justify-center gap-1.5 px-1 rounded-xl {}",
@@ -587,7 +587,7 @@ impl Sheet {
                     let (label, icon) = match item {
                         Item::Target(target) => (target.name.clone(), target.icon.as_str()),
                         Item::Person(person) => (person.name.clone(), "sf:person.crop.circle"),
-                        _ => ("All apps…".to_owned(), "sf:ellipsis.circle fd:view-more"),
+                        _ => ("All Apps…".to_owned(), "sf:ellipsis.circle fd:view-more"),
                     };
                     // There, it is the switch that one clicks on.
                     let events = if self.stage == Stage::Edit { "" } else { "click" };
@@ -639,7 +639,7 @@ impl Sheet {
     fn edit(&self, page: &mut Page) {
         let class = "w-full h-[42px] shrink-0 flex-row items-center justify-between px-5";
         page.view(&self.id("recent"), class, |page| {
-            let text = "What was used last comes first";
+            let text = "Show recently used first";
             page.text(&self.id("recent-text"), text, "text-sm text-fg");
             self.switch("recent-switch", !self.choices.keeps_order, page);
         });
@@ -675,7 +675,7 @@ impl Sheet {
         }
         let class = "w-full h-4 shrink-0 px-5";
         page.view(&self.id("hint-box"), class, |page| {
-            let text = "For others, put files into ~/.config/byo-os/share.";
+            let text = "To add more, put files in ~/.config/byo-os/share";
             page.text(&self.id("hint"), text, "text-xs text-fg-faint");
         });
     }
@@ -688,7 +688,7 @@ impl Sheet {
     fn people(&self, page: &mut Page) {
         page.view(&self.id("field-box"), "w-full shrink-0 px-3", |page| {
             let props = [
-                val("placeholder", "Name or e-mail address"),
+                val("placeholder", "Name or email address"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -706,7 +706,7 @@ impl Sheet {
             }
         });
         if all.is_empty() && !self.query.trim().is_empty() {
-            self.label("nobody", "Nobody was found", page);
+            self.label("nobody", "No results", page);
         }
     }
 }

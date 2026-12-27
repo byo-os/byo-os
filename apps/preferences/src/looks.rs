@@ -96,7 +96,7 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
 }
 
 pub fn percent(share: f64) -> String {
-    format!("{:.0} %", share * 100.0)
+    format!("{:.0}%", share * 100.0)
 }
 
 /// What nobody has chosen in one of [`MADE`]: as the theme says, or as it is without one
@@ -117,13 +117,13 @@ const MADE: [Made; 3] = [
     ),
     (
         "overscroll",
-        "At the end when scrolling",
-        [("on", "Bounce"), ("off", "Stop")],
+        "Overscroll",
+        [("on", "Bounce"), ("off", "None")],
     ),
     (
         "titlebars",
         "Title bars",
-        [("auto", "Only where needed"), ("always", "Always")],
+        [("auto", "Only when needed"), ("always", "Always")],
     ),
 ];
 
@@ -134,7 +134,7 @@ fn made(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
         let is_from_theme = theme.is_some_and(|t| has(t, name));
         let mut options = Vec::new();
         if is_from_theme {
-            options.push((USUAL, "As the theme says"));
+            options.push((USUAL, "Theme default"));
             options.extend(values);
         } else {
             // It stays unset, so that a theme can still decide about it.
@@ -168,12 +168,14 @@ pub fn draw(
     // Those are instead of ours.
     let own = theme.map(accents).unwrap_or_default();
     let get = |name| get(look, name).unwrap_or_default();
-    card("looks", "Appearance", page, |page| {
+    card("looks", "", page, |page| {
         if !themes.is_empty() {
             themes.draw(look, page);
         }
-        let note = only.map_or(String::new(), |only| format!("{name} is always {only}"));
-        wide_row("scheme", "Colors", &note, page, |page| {
+        let note = only.map_or(String::new(), |only| {
+            format!("{name} only has a {only} appearance")
+        });
+        wide_row("scheme", "Appearance", &note, page, |page| {
             let is_light = get("color-scheme") == "light";
             page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
                 if only != Some("dark") {
@@ -191,7 +193,7 @@ pub fn draw(
         let chosen = chosen.unwrap_or(0);
         let note = match own.get(chosen) {
             Some([_, _, color]) => (*color).to_owned(),
-            None if has_accent => format!("{name} has its own"),
+            None if has_accent => format!("Set by {name}"),
             None => color.to_owned(),
         };
         wide_row("accent", "Accent color", &note, page, |page| {
@@ -218,21 +220,25 @@ pub fn draw(
         if !icons.is_empty() {
             let options = icons.iter().map(|(id, name)| format!("{id}={name}"));
             let options = options.collect::<Vec<_>>().join("\n");
-            let note = "Apps show them when they start again";
-            row("icons", "Icons", note, page, |page| {
+            let note = "Reopen apps to see the new icons";
+            row("icons", "Icon theme", note, page, |page| {
                 select("icon-theme", &options, get("icon-theme"), page);
             });
         }
         made(theme, settings, page);
     });
-    card("reading", "Reading", page, |page| {
+    card("reading", "Accessibility", page, |page| {
         let scale = get("text-scale").parse().unwrap_or(1.0);
         row("scale", "Text size", &percent(scale), page, |page| {
             slider("text-scale", SCALES, scale, page);
         });
         let boxes = [
-            ("contrast", "More contrast", get("contrast") == "high"),
-            ("reduced-motion", "Less motion", has(look, "reduced-motion")),
+            ("contrast", "Increase contrast", get("contrast") == "high"),
+            (
+                "reduced-motion",
+                "Reduce motion",
+                has(look, "reduced-motion"),
+            ),
         ];
         for (id, label, is_on) in boxes {
             row(&format!("{id}-r"), label, "", page, |page| {

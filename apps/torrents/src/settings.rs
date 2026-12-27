@@ -14,10 +14,10 @@ const SPEEDS: Control = Control::Select(&[
 
 const RATIOS: Control = Control::Select(&[
     ("0", "No limit"),
-    ("0.5", "Half as much"),
-    ("1", "As much"),
-    ("2", "Twice as much"),
-    ("5", "5 times as much"),
+    ("0.5", "Half the size"),
+    ("1", "The same size"),
+    ("2", "Twice the size"),
+    ("5", "5 times the size"),
 ]);
 
 const COUNTS: Control = Control::Select(&[
@@ -36,14 +36,14 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "folder",
                 "",
-                "Save in",
+                "Save to",
                 "",
-                Control::Folder("Your folder for downloads"),
+                Control::Folder("Downloads folder"),
             ),
             setting(
                 "notify",
                 "true",
-                "Say when something is downloaded",
+                "Notify when a download finishes",
                 "",
                 Control::Switch,
             ),
@@ -52,17 +52,17 @@ pub static CARDS: [Card; 3] = [
     Card {
         title: "Limits",
         settings: &[
-            setting("down", "0", "Download with at most", "", SPEEDS),
-            setting("up", "0", "Share with at most", "", SPEEDS),
+            setting("down", "0", "Maximum download speed", "", SPEEDS),
+            setting("up", "0", "Maximum upload speed", "", SPEEDS),
             setting(
                 "ratio",
                 "2",
-                "Share until others got",
-                "Compared to what was downloaded. It is paused then",
+                "Stop seeding after uploading",
+                "Compared to the download size",
                 RATIOS,
             ),
-            setting("downloads", "5", "Downloads at once", "", COUNTS),
-            setting("seeds", "10", "Shared at once", "", COUNTS),
+            setting("downloads", "5", "Simultaneous downloads", "", COUNTS),
+            setting("seeds", "10", "Simultaneous uploads", "", COUNTS),
         ],
     },
     Card {
@@ -71,22 +71,22 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "open-port",
                 "true",
-                "Open a port",
-                "Asks the router to let others connect, which makes it faster",
+                "Open a port automatically",
+                "Asks your router to allow incoming connections for faster transfers",
                 Control::Switch,
             ),
             setting(
                 "find-others",
                 "true",
-                "Find people through others",
-                "With DHT and the like, besides trackers. Most links need it",
+                "Find peers without trackers",
+                "Uses DHT and similar methods. Most magnet links require it.",
                 Control::Switch,
             ),
             setting(
                 "only-encrypted",
                 "false",
-                "Only encrypted connections",
-                "Against providers that slow it down. It hides nothing from others who share it",
+                "Require encryption",
+                "Helps if your provider slows down BitTorrent. It hides nothing from other peers.",
                 Control::Switch,
             ),
         ],

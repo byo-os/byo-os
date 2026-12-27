@@ -31,7 +31,7 @@ pub enum Error {
 impl fmt::Display for Error {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         match self {
-            Self::Gone(e) => write!(f, "Transmission doesn’t answer: {e}"),
+            Self::Gone(e) => write!(f, "Transmission isn’t responding: {e}"),
             Self::Refused(why) => write!(f, "{why}"),
         }
     }
@@ -80,7 +80,7 @@ impl Client {
         }
         if answer.status != 200 {
             return Err(Error::Refused(format!(
-                "Transmission answered with the error {}.",
+                "Transmission returned error {}.",
                 answer.status
             )));
         }

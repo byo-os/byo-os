@@ -152,7 +152,8 @@ impl Functions {
         macro_rules! function {
             ($name:literal) => {
                 // SAFETY: The types are those of the headers.
-                *unsafe { library.get($name) }.map_err(|e| format!("another libmpv: {e}"))?
+                *unsafe { library.get($name) }
+                    .map_err(|e| format!("This version of libmpv isn’t supported: {e}"))?
             };
         }
         Ok(Self {
@@ -293,7 +294,7 @@ impl Core {
         unsafe {
             let handle = (functions.create)();
             if handle.is_null() {
-                return Err("libmpv doesn't start".into());
+                return Err("Couldn’t start libmpv.".into());
             }
             for (name, value) in options {
                 if (functions.set)(handle, text(name).as_ptr(), text(value).as_ptr()) < 0 {
@@ -302,7 +303,7 @@ impl Core {
             }
             if (functions.start)(handle) < 0 {
                 (functions.end)(handle);
-                return Err("libmpv doesn't start".into());
+                return Err("Couldn’t start libmpv.".into());
             }
             let mut render = std::ptr::null_mut();
             let mut params = [
@@ -317,7 +318,7 @@ impl Core {
             ];
             if (functions.create_render)(&mut render, handle, params.as_mut_ptr()) < 0 {
                 (functions.end)(handle);
-                return Err("this libmpv can't draw into memory".into());
+                return Err("This version of libmpv can’t draw into memory.".into());
             }
             let data = Box::into_raw(Box::new(frames.clone()));
             (functions.on_update)(render, is_new, data.cast());

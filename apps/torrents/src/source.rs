@@ -34,18 +34,18 @@ pub fn read(path: &Path) -> Result<New, String> {
     let name = path.file_name().unwrap_or_default().to_string_lossy();
     let is_small = std::fs::metadata(path).map(|m| m.is_file() && m.len() <= LARGEST);
     match is_small {
-        Err(e) => return Err(format!("“{name}” can’t be opened: {e}")),
+        Err(e) => return Err(format!("Couldn’t open “{name}”: {e}")),
         Ok(false) => return Err(format!("“{name}” isn’t a torrent.")),
         Ok(true) => {}
     }
-    let data = std::fs::read(path).map_err(|e| format!("“{name}” can’t be opened: {e}"))?;
+    let data = std::fs::read(path).map_err(|e| format!("Couldn’t open “{name}”: {e}"))?;
     from_file(data).map_err(|why| format!("“{name}” {why}"))
 }
 
 /// Says what is wrong with it otherwise.
 pub fn from_file(data: Vec<u8>) -> Result<New, &'static str> {
-    const WRONG: &str = "isn’t a torrent, or is damaged.";
-    const UNSAFE: &str = "has names of files that would lead out of its folder. It isn’t used.";
+    const WRONG: &str = "isn’t a torrent or is damaged.";
+    const UNSAFE: &str = "contains file names that point outside its folder, so it can’t be used.";
     let root = bencode::read(&data).ok_or(WRONG)?;
     let info = root.get("info").ok_or(WRONG)?;
     let text = |of: &Value, key: &str| {
@@ -70,7 +70,7 @@ pub fn from_file(data: Vec<u8>) -> Result<New, &'static str> {
             files.push((format!("{name}/{}", parts.join("/")), size));
         }
     } else if info.get("file tree").is_some() {
-        return Err("is of version 2 only, which Transmission can’t read.");
+        return Err("uses only BitTorrent v2, which Transmission doesn’t support.");
     }
     if files.is_empty() {
         return Err(WRONG);
@@ -207,14 +207,17 @@ pub mod tests {
             "d6:lengthi3e4:name4:/etce",
         ] {
             let data = format!("d4:info{info}e").into_bytes();
-            assert!(from_file(data).unwrap_err().contains("lead out"), "{info}");
+            assert!(
+                from_file(data).unwrap_err().contains("point outside"),
+                "{info}"
+            );
         }
         for info in ["de", "d4:name1:ae", "d6:lengthi-3e4:name1:ae", "i3e"] {
             let data = format!("d4:info{info}e").into_bytes();
             assert!(from_file(data).unwrap_err().contains("damaged"), "{info}");
         }
         let data = b"d4:infod9:file treede4:name1:aee".to_vec();
-        assert!(from_file(data).unwrap_err().contains("version 2"));
+        assert!(from_file(data).unwrap_err().contains("v2"));
     }
 
     #[test]

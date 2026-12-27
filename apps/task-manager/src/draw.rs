@@ -19,17 +19,17 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("info", "Information", "Ctrl+I"),
+            ("info", "Show Info", "Ctrl+I"),
             LINE,
-            ("end", "End…", "Ctrl+Backspace"),
-            ("force", "Force to end…", "Ctrl+Shift+Backspace"),
+            ("end", "Quit…", "Ctrl+Backspace"),
+            ("force", "Force Quit…", "Ctrl+Shift+Backspace"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
         ],
     ),
-    ("Edit", &[("find", "Find", "Ctrl+F")]),
+    ("Edit", &[("find", "Find…", "Ctrl+F")]),
     (
         "View",
         &[
@@ -39,13 +39,13 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("energy", "Energy", "Ctrl+4"),
             ("tasks", "Tasks", "Ctrl+5"),
             LINE,
-            ("list", "As a list", "Ctrl+Shift+L"),
-            ("tree", "As a tree", "Ctrl+Shift+T"),
-            ("cores", "A graph for each core", "Ctrl+Shift+C"),
+            ("list", "As List", "Ctrl+Shift+L"),
+            ("tree", "As Tree", "Ctrl+Shift+T"),
+            ("cores", "Graph for Each Core", "Ctrl+Shift+C"),
             LINE,
-            ("clear", "Clear earlier tasks", ""),
+            ("clear", "Clear Recent Tasks", ""),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
@@ -61,7 +61,7 @@ const COLUMNS: [Column; 5] = [
     Column(Sort::Name, "Name", REST, false),
     Column(Sort::Cpu, "CPU", 80, true),
     Column(Sort::Memory, "Memory", 100, true),
-    Column(Sort::Pid, "ID", 80, true),
+    Column(Sort::Pid, "PID", 80, true),
     Column(Sort::User, "User", 110, false),
 ];
 
@@ -71,7 +71,7 @@ const MEASURED: [Column; 5] = [
     Column(Sort::Energy, "Power", 100, true),
     Column(Sort::Average, "Average", 100, true),
     Column(Sort::Wakes, "Wake-ups/s", 100, true),
-    Column(Sort::Pid, "ID", 80, false),
+    Column(Sort::Pid, "PID", 80, false),
 ];
 
 const GUESSED: [Column; 5] = [
@@ -79,7 +79,7 @@ const GUESSED: [Column; 5] = [
     Column(Sort::Energy, "Energy impact", 120, true),
     Column(Sort::Average, "Average", 100, true),
     Column(Sort::Wakes, "Wake-ups/s", 100, true),
-    Column(Sort::Pid, "ID", 80, false),
+    Column(Sort::Pid, "PID", 80, false),
 ];
 
 fn columns_of(manager: &Manager) -> &'static [Column] {
@@ -224,12 +224,8 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
         flag_if(&mut props, "disabled", !can);
         page.put_with("button-group", id, &props, |page| {
             for (name, icon, label) in [
-                ("list", "sf:list.bullet fd:view-list", "As a list"),
-                (
-                    "tree",
-                    "sf:list.bullet.indent fd:view-list-tree",
-                    "As a tree",
-                ),
+                ("list", "sf:list.bullet fd:view-list", "As List"),
+                ("tree", "sf:list.bullet.indent fd:view-list-tree", "As Tree"),
             ] {
                 let mut props = vec![val("label", label), val("icon", icon)];
                 flag_if(&mut props, "disabled", !can);
@@ -248,12 +244,12 @@ pub fn bar(manager: &Manager) -> Vec<Part> {
         button(
             "info",
             "sf:info.circle fd:dialog-information",
-            "Information",
+            "Show Info",
             None,
         ),
-        button("end", "sf:xmark.octagon fd:process-stop", "End…", None),
+        button("end", "sf:xmark.octagon fd:process-stop", "Quit…", None),
         // For those who want it
-        button("force", force, "Force to end…", Some(flag("hidden"))),
+        button("force", force, "Force Quit…", Some(flag("hidden"))),
     ]
 }
 
@@ -323,7 +319,7 @@ fn cell(sort: Sort, row: &Row, is_measured: bool) -> (String, &'static str) {
         Some(value) => format!("{value:.1}"),
     };
     match sort {
-        Sort::Cpu => (format!("{:.1} %", used.cpu), "text-fg"),
+        Sort::Cpu => (format!("{:.1}%", used.cpu), "text-fg"),
         Sort::Memory => {
             let memory = Some(used.memory).filter(|m| *m > 0);
             let memory = memory.map(|m| describe_size(m as f64));
@@ -413,7 +409,7 @@ fn draw_name(list: &str, index: usize, row: &Row, can_open: bool, page: &mut Pag
         }
         if node.is_hanging {
             let class = "text-xs text-danger whitespace-nowrap";
-            page.text(&format!("{id}-h"), "not responding", class);
+            page.text(&format!("{id}-h"), "Not responding", class);
         }
     });
 }
@@ -441,11 +437,11 @@ pub fn status(manager: &Manager) -> String {
     let mut parts = Vec::new();
     let chosen = manager.chosen.len();
     if chosen > 1 {
-        parts.push(format!("{chosen} chosen"));
+        parts.push(format!("{chosen} selected"));
     }
     parts.push(count(manager.processes.len(), "process", "processes"));
     if let Some(sample) = manager.performance.sample() {
-        parts.push(format!("CPU {:.0} %", sample.cpu));
+        parts.push(format!("CPU {:.0}%", sample.cpu));
         let (used, total) = sample.memory;
         parts.push(format!(
             "Memory {}",
@@ -482,19 +478,19 @@ fn sheet(title: &str, size: (u32, u32), page: &mut Page, inside: impl FnOnce(&mu
 pub fn ask(names: &[String], force: bool, has_system: bool, page: &mut Page) {
     let what = match names {
         [name] => format!("“{}”", byo_kit::page::shorten(name, 40)),
-        names => format!("{} programs", names.len()),
+        names => format!("{} processes", names.len()),
     };
     let note = match (force, has_system) {
-        (false, _) => "It is asked to end, so it can still save something, or ask you what to do.",
-        (true, false) => "It ends at once. What isn’t saved is lost.",
+        (false, _) => "You may be asked to save your changes first.",
+        (true, false) => "Unsaved changes will be lost.",
         (true, true) => {
-            "It is a part of BYO/OS. Most of them start again by themselves, but without some of \
-             them, such as the compositor, all apps end and what isn’t saved is lost."
+            "This is part of BYO/OS. Most parts restart automatically, but quitting some of \
+             them, such as the compositor, closes all apps. Unsaved changes will be lost."
         }
     };
     let alert = match force {
-        true => Alert::new(&format!("Force {what} to end?")).danger("yes", "Force to end"),
-        false => Alert::new(&format!("End {what}?")).button("yes", "End"),
+        true => Alert::new(&format!("Force Quit {what}?")).danger("yes", "Force Quit"),
+        false => Alert::new(&format!("Quit {what}?")).button("yes", "Quit"),
     };
     let alert = alert.text(note).cancel().with("app-id", APP);
     alert.parent("w").put("ask", page);
@@ -525,17 +521,17 @@ pub fn info(details: &Details, parent: Option<&str>, now: u64, page: &mut Page) 
         .checked_sub(details.started)
         .filter(|_| details.started > 0);
     let rows = [
-        ("ID", details.pid.to_string()),
+        ("Process ID", details.pid.to_string()),
         ("User", details.user.clone()),
-        ("Started by", parent),
-        ("Started on", describe_moment(details.started)),
-        ("Runs for", runs.map_or(String::new(), describe_duration)),
+        ("Parent process", parent),
+        ("Started", describe_moment(details.started)),
+        ("Running for", runs.map_or(String::new(), describe_duration)),
         ("Memory", size(details.memory)),
-        ("Read from disks", size(details.read)),
-        ("Written to disks", size(details.written)),
-        ("Program", details.program.clone()),
+        ("Read from disk", size(details.read)),
+        ("Written to disk", size(details.written)),
+        ("Executable", details.program.clone()),
         ("Command", describe_command(&details.command)),
-        ("Folder", details.folder.clone()),
+        ("Working folder", details.folder.clone()),
     ];
     sheet(&details.name, (520, 440), page, |page| {
         let class = "text-base font-semibold text-fg truncate w-full shrink-0";

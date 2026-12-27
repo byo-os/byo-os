@@ -119,7 +119,7 @@ fn links_ask_first() {
     assert!(!starts);
     has(
         &t.send("!open 2 main url=\"https://example.com\""),
-        "isn’t one of a torrent",
+        "This isn’t a magnet link",
     );
 }
 
@@ -208,7 +208,7 @@ fn details_of_one() {
     let out = t.send("!change 0 tab value=files");
     has(&out, "+list-view files count=2");
     has(&out, "+checkbox want-0 checked=true");
-    has(&out, "content=\"50 % of 10 B\"");
+    has(&out, "content=\"50% of 10 B\"");
     // Nothing that changes the direction of text
     lacks(&out, "\u{202e}");
     has(&t.send("!change 1 want-1 checked=false"), "1 of 2 files");
@@ -263,7 +263,7 @@ fn removing() {
     t.wishes();
     has(
         &t.send("!keydown 0 body key=Delete target=list"),
-        "Remove this torrent?",
+        "Remove “a book”?",
     );
     assert_eq!(t.wishes(), []);
     let out = t.send("!press 0 remove button=remove checked");
@@ -283,7 +283,7 @@ fn without_transmission() {
     has(&out, "Transmission isn’t installed");
     has(&out, "+button do-copy-command");
     has(&t.send("!press 0 do-copy-command"), "+clipboard copy1");
-    has(&t.send("!press 0 do-again"), "Transmission starts…");
+    has(&t.send("!press 0 do-again"), "Starting Transmission…");
     assert_eq!(t.wishes(), [Wish::Again]);
     has(&t.said(Said::Failed("no <port>".into())), "no <port>");
 }

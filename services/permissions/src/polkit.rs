@@ -231,11 +231,13 @@ impl Agent {
             return Err(Error::NotAuthorized("Only polkit may ask".to_owned()));
         }
         if cookie.contains(['\n', '\0']) {
-            return Err(Error::Failed("This cookie can’t be passed on".to_owned()));
+            return Err(Error::Failed("Invalid cookie".to_owned()));
         }
         let people = people(&identities);
         if people.is_empty() {
-            return Err(Error::Failed("Nobody here may allow this".to_owned()));
+            return Err(Error::Failed(
+                "No user on this computer can authorize this".to_owned(),
+            ));
         }
         let vendor = self.vendor(connection, &action_id).await;
         let command = details.get("command_line");
@@ -258,7 +260,7 @@ impl Agent {
         }));
         match decided.await {
             Ok(true) => Ok(()),
-            _ => Err(Error::Cancelled("Nobody has allowed it".to_owned())),
+            _ => Err(Error::Cancelled("Not authorized".to_owned())),
         }
     }
 

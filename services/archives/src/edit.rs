@@ -109,7 +109,7 @@ pub fn edit(path: &Path, edit: &Edit, job: &mut Job) -> Result {
         set_quarantine(&unfinished.0, &quarantine);
     }
     if Stamp::of(path)? != stamp {
-        let text = "Another program has changed the archive at the same time";
+        let text = "Another program changed the archive at the same time";
         return Err(Trouble::with("failed", text));
     }
     fs::rename(&unfinished.0, path)?;
@@ -183,7 +183,7 @@ fn apply(old: &mut Vec<Old>, edit: &Edit) -> Result<Vec<Parts>> {
             for (from, to) in all {
                 must_exist(old, from)?;
                 if to.starts_with(from) {
-                    let text = "A folder can't be put into itself";
+                    let text = "A folder can’t be placed inside itself";
                     return Err(Trouble::unsupported(text));
                 }
                 must_be_free(old, to)?;

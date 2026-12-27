@@ -25,7 +25,7 @@ impl Attachment {
     pub fn name(&self) -> String {
         match self {
             Self::File(path) => crate::paths::show(path),
-            Self::Picture(..) => "Pasted picture".to_owned(),
+            Self::Picture(..) => "Pasted image".to_owned(),
         }
     }
 }

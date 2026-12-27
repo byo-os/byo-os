@@ -27,7 +27,7 @@ pub enum Wanted {
 /// can ask, and a program that was started by another one isn't that.
 #[cfg(not(target_os = "linux"))]
 pub fn find(_goes_on: impl Fn(Found) -> bool) -> Result<(), String> {
-    Err("This system doesn’t tell apps like this one where the computer is.".into())
+    Err("Your location isn’t available to this app on this system".into())
 }
 
 /// Tell where it is, and again whenever that changes, until `goes_on` says no. This takes a while.
@@ -39,14 +39,17 @@ pub fn find(goes_on: impl Fn(Found) -> bool) -> Result<(), String> {
     let runtime = runtime.map_err(|e| e.to_string())?;
     match runtime.block_on(geoclue::find(goes_on)) {
         Ok(true) => Ok(()),
-        Ok(false) => Err("It can’t be found out where the computer is.".into()),
+        Ok(false) => Err("Your location can’t be determined".into()),
         Err(e) => {
             tracing::info!("no location: {e}");
             let text = e.to_string();
             let is_denied = text.contains("AccessDenied") || text.contains("not authorized");
             Err(match is_denied {
-                true => "The system doesn’t allow this app to know where the computer is.".into(),
-                false => "This needs GeoClue, which isn’t there or doesn’t work.".into(),
+                true => "This app isn’t allowed to use your location".into(),
+                false => {
+                    "Finding your location requires GeoClue, which isn’t installed or isn’t working"
+                        .into()
+                }
             })
         }
     }

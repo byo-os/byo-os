@@ -1,4 +1,4 @@
-//! “Mouse pointer”, which is in the `appearance` object, too
+//! “Mouse Pointer”, which is in the `appearance` object, too
 
 use byo::Prop;
 use byo_kit::out::{SharedOut, val};
@@ -44,12 +44,12 @@ pub fn draw(look: &[Prop], page: &mut Page) {
                 });
             });
         }
-        let note = "It gets larger if you move it back and forth quickly";
-        row("pointer-shake-r", "Shake to find", note, page, |page| {
+        let note = "Quickly move the pointer back and forth to make it larger";
+        row("pointer-shake-r", "Shake to locate", note, page, |page| {
             switch("pointer-shake", get("pointer-shake") != "off", page);
         });
-        let note = "They don't have other sizes and colors";
-        let label = "Pointers of the system";
+        let note = "Their size and color can’t be changed";
+        let label = "Use system pointers";
         row("pointer-theme-r", label, note, page, |page| {
             switch("pointer-theme", !is_ours, page);
         });

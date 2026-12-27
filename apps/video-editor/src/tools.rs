@@ -21,10 +21,10 @@ pub const MISSING: &str = "ffmpeg isn’t installed";
 
 /// What to do if it can't do something
 pub const LESS: &str = match cfg!(target_os = "macos") {
-    true => "The one of Homebrew can do it: brew install ffmpeg",
+    true => "Install the Homebrew version: brew install ffmpeg",
     false => {
-        "Some distributions leave it out. On Fedora, the one of RPM Fusion has it, and on openSUSE that of \
-         Packman."
+        "Some Linux distributions leave this out. The versions from RPM Fusion (Fedora) and Packman \
+         (openSUSE) include it."
     }
 };
 
@@ -64,7 +64,7 @@ impl Abilities {
         };
         let encoders = names(&ask("-encoders")?);
         if encoders.is_empty() {
-            return Err("ffmpeg is installed, but doesn’t work. Install it again.".to_owned());
+            return Err("ffmpeg is installed but isn’t working. Try reinstalling it.".to_owned());
         }
         Ok(Self {
             encoders,
@@ -80,7 +80,7 @@ fn names(list: &str) -> HashSet<String> {
 }
 
 fn failed_to_start(e: &std::io::Error) -> String {
-    format!("ffmpeg doesn’t start: {e}")
+    format!("Couldn’t start ffmpeg: {e}")
 }
 
 pub fn command(name: &str) -> Result<Command, String> {
@@ -98,7 +98,7 @@ fn complete(output: Output) -> Result<Vec<u8>, String> {
 /// Find out what is in a file.
 pub fn probe(path: &Path) -> Result<Media, String> {
     if !path.is_file() {
-        return Err("There is no such file.".to_owned());
+        return Err("The file can’t be found.".to_owned());
     }
     let output = command("ffprobe")?
         .args(media::PROBE)
@@ -133,13 +133,13 @@ pub fn why(errors: &str) -> String {
         return "The disk is full.".to_owned();
     }
     if has("Permission denied") {
-        return "It isn’t allowed to read or write there.".to_owned();
+        return "You don’t have permission to read or write one of the files.".to_owned();
     }
     if has("Unknown encoder") || has("No such filter") || has("Encoder not found") {
-        return format!("This ffmpeg can’t do that. {LESS}");
+        return format!("This version of ffmpeg doesn’t support this. {LESS}");
     }
     if has("Invalid data found when processing input") || has("moov atom not found") {
-        return "One of the files is damaged, or isn’t complete.".to_owned();
+        return "One of the files is damaged or incomplete.".to_owned();
     }
     let lines = errors.lines().map(str::trim).filter(|l| !l.is_empty());
     // The last ones only say that nothing was written.
@@ -156,8 +156,8 @@ pub fn why(errors: &str) -> String {
     let last = lines.clone().rfind(|l| !is_vague(l));
     let last = last.or_else(|| lines.clone().next_back());
     match last {
-        Some(line) => format!("ffmpeg says: {}", without_place(line)),
-        None => "ffmpeg has failed, and doesn’t say why.".to_owned(),
+        Some(line) => format!("ffmpeg reported: {}", without_place(line)),
+        None => "ffmpeg failed without an error message.".to_owned(),
     }
 }
 
@@ -346,11 +346,14 @@ mod tests {
     fn why_it_failed() {
         let text =
             "[h264 @ 0x1] odd thing\n[out#0/mp4 @ 0x2] Nothing was written into output file\n";
-        assert_eq!(why(text), "ffmpeg says: odd thing");
+        assert_eq!(why(text), "ffmpeg reported: odd thing");
         assert!(why("av_interleaved_write_frame(): No space left on device").contains("full"));
-        assert!(why("[vost#0:0 @ 0x5] Unknown encoder 'libx265'").contains("can’t do that"));
-        assert_eq!(why("Conversion failed!"), "ffmpeg says: Conversion failed!");
-        assert!(why("\n").contains("doesn’t say why"));
+        assert!(why("[vost#0:0 @ 0x5] Unknown encoder 'libx265'").contains("doesn’t support this"));
+        assert_eq!(
+            why("Conversion failed!"),
+            "ffmpeg reported: Conversion failed!"
+        );
+        assert!(why("\n").contains("without an error message"));
     }
 
     #[test]

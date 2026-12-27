@@ -407,7 +407,7 @@ impl Files {
                     self.emit("open", &running.object, &path);
                     let root = place::root_of(&place).unwrap_or_default();
                     let root = place::name_of(&root);
-                    let text = format!("This is a copy. Changes to it don't get into “{root}”.");
+                    let text = format!("This is a copy. Changes aren’t saved to “{root}”.");
                     self.complain(&running.object, text);
                 }
                 None
@@ -462,7 +462,7 @@ impl Files {
                 let then = Then::Name(seat.to_owned());
                 self.run_as(object, Job::Folder(here), Way::New, then);
             }
-            Act::NewFolder => match ops::new_folder(&here, "New folder") {
+            Act::NewFolder => match ops::new_folder(&here, "Untitled Folder") {
                 Ok(path) => {
                     self.work.undo.push(Job::Trash(vec![path.clone()]));
                     self.work.redo.clear();
@@ -477,7 +477,9 @@ impl Files {
                 let back: Vec<_> = back.collect();
                 match back.is_empty() {
                     true => {
-                        let text = "Nobody knows where it was. It can be copied.".to_owned();
+                        let text =
+                            "The original location is unknown. Copy the item to a folder instead."
+                                .to_owned();
                         self.say(object, Some(Status::Error(text)));
                     }
                     false => self.run(object, Job::Rename(back)),
@@ -565,7 +567,7 @@ impl Files {
         let folder = next_to.skip(1).find(|p| p.is_dir());
         let mut props = vec![
             val("mode", "folder"),
-            val("title", "Extract to"),
+            val("title", "Extract To"),
             val("accept", "Extract"),
         ];
         props.extend(folder.map(|f| val("folder", f.to_string_lossy())));
@@ -617,7 +619,7 @@ impl Files {
     /// Show the places as they are now, in all views and dialogs.
     fn places_changed(&mut self, object: &str, done: std::io::Result<()>) {
         if let Err(e) = done {
-            let text = format!("The sidebar can't be changed: {e}");
+            let text = format!("Can’t change the sidebar: {e}");
             self.say(object, Some(Status::Error(text)));
         }
         let mut page = Page::new(&mut self.icons);
@@ -865,7 +867,7 @@ impl Files {
         };
         let is_there = self.take_pasted(&pasting, props);
         if let Err(e) = &is_there {
-            let text = format!("That can't be pasted: {e}");
+            let text = format!("Can’t paste: {e}");
             self.say(&pasting.object, Some(Status::Error(text)));
         }
         if let Some(drag) = pasting.drag {
@@ -892,7 +894,7 @@ impl Files {
             (Some(text), _) => text.as_bytes().to_vec(),
             (_, Some(data)) => BASE64.decode(data).map_err(|e| e.to_string())?,
             _ if is_list => {
-                let path = get(props, "path").ok_or("there is nothing in it")?;
+                let path = get(props, "path").ok_or("it is empty")?;
                 byo::memory::read(path, MAX_LIST).map_err(text)?
             }
             _ => Vec::new(),
@@ -904,7 +906,7 @@ impl Files {
                 pasting.moves || kind == CUT_OR_COPIED && list.lines().next() == Some("cut");
             let paths = uri::to_paths(&list);
             if paths.is_empty() {
-                return Err("there are no files in it".into());
+                return Err("it contains no files".into());
             }
             let job = match is_cut {
                 true => Job::Move(paths, folder),
@@ -949,7 +951,7 @@ impl Files {
                     ..Done::default()
                 },
                 Err(e) => Done {
-                    error: Some(format!("“{name}” can't be made: {e}")),
+                    error: Some(format!("Can’t create “{name}”: {e}")),
                     ..Done::default()
                 },
             }

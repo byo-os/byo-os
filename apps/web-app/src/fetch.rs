@@ -40,7 +40,7 @@ fn split(mut data: Vec<u8>) -> Option<(Url, Vec<u8>)> {
 /// Returns where it was in the end, and what is there.
 fn get(url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String> {
     if !url.is_safe() {
-        return Err("It isn’t encrypted.".into());
+        return Err("The connection to the website isn’t encrypted.".into());
     }
     // Everything has to be encrypted, except for what is on this computer.
     let schemes = match url.to_string().starts_with("https:") {
@@ -89,14 +89,14 @@ fn get(url: &Url, limit: u64) -> Result<(Url, Vec<u8>), String> {
     if !status.success() || !matches!(read, Some(Ok(_))) {
         return Err(match status.code() {
             Some(6 | 7) => "The website can’t be reached.".into(),
-            Some(28) => "The website takes too long to answer.".into(),
-            _ => "The website doesn’t give it to us.".into(),
+            Some(28) => "The website took too long to respond.".into(),
+            _ => "The website didn’t send the requested data.".into(),
         });
     }
-    let (at, data) = split(data).ok_or("The answer makes no sense.")?;
+    let (at, data) = split(data).ok_or("The website sent an invalid response.")?;
     match at.is_safe() {
         true => Ok((at, data)),
-        false => Err("It isn’t encrypted.".into()),
+        false => Err("The connection to the website isn’t encrypted.".into()),
     }
 }
 
@@ -117,9 +117,9 @@ pub fn plain(page: &Url, title: &str) -> Manifest {
 
 /// Ask the website. `title` is what the page is called in the browser. This takes a while.
 pub fn look(address: &str, title: &str) -> Result<Found, String> {
-    let page = Url::parse(address).ok_or("Only websites can be apps.")?;
+    let page = Url::parse(address).ok_or("Only websites can be installed as apps.")?;
     if !page.is_safe() {
-        return Err("Only websites with encryption (https) can be apps.".into());
+        return Err("Only encrypted websites (https) can be installed as apps.".into());
     }
     // One that sends us elsewhere, such as to where one logs in, says nothing about this one.
     let got = get(&page, LARGEST_PAGE).ok();

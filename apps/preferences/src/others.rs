@@ -6,18 +6,18 @@ use crate::parts::{button, card, row, select, switch, with_own};
 use crate::privacy::Privacy;
 use crate::settings::Settings;
 
-/// “Files and search”: `byo-files` and `byo-search`
+/// “Files and Search”: `byo-files` and `byo-search`
 pub fn draw_files(settings: &Settings, page: &mut Page) {
     card("archives", "Archives", page, |page| {
-        row("archives-r", "Opening an archive", "", page, |page| {
-            let options = "extract=Extracts it\nbrowse=Shows what is in it";
+        row("archives-r", "Opening archives", "", page, |page| {
+            let options = "extract=Extract\nbrowse=Show contents";
             let value = settings.get("files-open-archives");
             select("opt-files-open-archives", options, value, page);
         });
     });
     card("finding", "Search", page, |page| {
-        let note = "Otherwise only their names count";
-        row("content-r", "Look into files", note, page, |page| {
+        let note = "When off, only file names are searched";
+        row("content-r", "Search file contents", note, page, |page| {
             switch("opt-search-content", settings.is("search-content"), page);
         });
     });
@@ -25,10 +25,10 @@ pub fn draw_files(settings: &Settings, page: &mut Page) {
 
 /// “Screenshots”: `byo-capture`. What one chooses each time, such as the timer, is in its own bar.
 pub fn draw_capture(settings: &Settings, page: &mut Page) {
-    card("capture", "Pictures and videos", page, |page| {
+    card("capture", "Screenshots and recordings", page, |page| {
         let place = settings.get("capture-save-to");
         let note = match place {
-            "clipboard" => "Videos go to the desktop",
+            "clipboard" => "Recordings are saved to the desktop",
             _ => "",
         };
         row("capture-save-r", "Save to", note, page, |page| {
@@ -39,13 +39,13 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             select("opt-capture-save-to", &places, place, page);
         });
         let switches = [
-            ("pointer", "Show the pointer", ""),
+            ("pointer", "Show pointer", ""),
             (
                 "thumbnail",
-                "Small picture afterwards",
-                "In the corner for a few seconds, to open it or drag it somewhere",
+                "Show floating thumbnail",
+                "Appears in the corner for a few seconds. Click it to open it, or drag it somewhere.",
             ),
-            ("shadow", "Shadows of windows", ""),
+            ("shadow", "Include window shadows", ""),
         ];
         for (key, label, note) in switches {
             let name = format!("capture-{key}");
@@ -54,10 +54,10 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
             });
         }
     });
-    card("videos", "Videos", page, |page| {
+    card("videos", "Recordings", page, |page| {
         row(
             "capture-sound-r",
-            "Sound of the computer",
+            "Record computer audio",
             "",
             page,
             |page| {
@@ -65,9 +65,11 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
                 switch("opt-capture-computer-sound", is_on, page);
             },
         );
-        row("capture-rate-r", "Pictures per second", "", page, |page| {
+        row("capture-rate-r", "Frame rate", "", page, |page| {
             let rate = settings.get("capture-pictures-per-second");
-            let rates = with_own("15=15\n30=30\n60=60", rate, || rate.to_owned());
+            let rates = with_own("15=15 fps\n30=30 fps\n60=60 fps", rate, || {
+                format!("{rate} fps")
+            });
             select("opt-capture-pictures-per-second", &rates, rate, page);
         });
     });
@@ -76,48 +78,36 @@ pub fn draw_capture(settings: &Settings, page: &mut Page) {
 /// For how long nobody does anything, in minutes
 fn minutes(value: &str) -> String {
     let options = "1=After 1 minute\n5=After 5 minutes\n10=After 10 minutes\n\
-                   30=After 30 minutes\n60=After an hour\n0=Never";
+                   30=After 30 minutes\n60=After 1 hour\n0=Never";
     with_own(options, value, || format!("After {value} minutes"))
 }
 
-/// “Lock screen and passwords”: `byo-lock` and `byo-passwords`
+/// “Lock Screen”: `byo-lock` and `byo-passwords`
 pub fn draw_lock(settings: &Settings, page: &mut Page) {
     card("locking", "Lock screen", page, |page| {
-        let note = "If nobody uses the computer";
-        row("lock-after-r", "Lock it by itself", note, page, |page| {
+        let note = "When the computer isn’t in use";
+        row("lock-after-r", "Lock automatically", note, page, |page| {
             let after = settings.get("lock-after");
             select("opt-lock-after", &minutes(after), after, page);
         });
-        row(
-            "lock-sleep-r",
-            "Lock it before sleeping",
-            "",
-            page,
-            |page| {
-                switch("opt-lock-sleep", settings.is("lock-sleep"), page);
-            },
-        );
+        row("lock-sleep-r", "Lock before sleep", "", page, |page| {
+            switch("opt-lock-sleep", settings.is("lock-sleep"), page);
+        });
     });
     card("passwords", "Passwords", page, |page| {
-        let note = "If nobody uses the file with them";
-        row(
-            "passwords-r",
-            "Lock them by themselves",
-            note,
-            page,
-            |page| {
-                let after = settings.get("passwords-lock-after");
-                select("opt-passwords-lock-after", &minutes(after), after, page);
-            },
-        );
+        let note = "When the vault isn’t in use";
+        row("passwords-r", "Lock automatically", note, page, |page| {
+            let after = settings.get("passwords-lock-after");
+            select("opt-passwords-lock-after", &minutes(after), after, page);
+        });
     });
 }
 
 /// “Notifications”: `byo-panel` shows them, and the orchestrator knows who may have some.
 pub fn draw_notifications(settings: &Settings, privacy: &Privacy, page: &mut Page) {
-    card("quiet", "Interruptions", page, |page| {
-        let note = "They are only in the list then, unless something is urgent";
-        row("quiet-r", "Do not disturb", note, page, |page| {
+    card("quiet", "", page, |page| {
+        let note = "Only urgent notifications pop up. All others go to the list.";
+        row("quiet-r", "Do Not Disturb", note, page, |page| {
             let is_on = settings.is("panel-do-not-disturb");
             switch("opt-panel-do-not-disturb", is_on, page);
         });
@@ -135,46 +125,40 @@ pub fn draw_clipboard(settings: &Settings, page: &mut Page) {
     };
     let has_history = settings.is("clipboard-history");
     card("outside", "", page, |page| {
-        let label = "Share with the system outside";
-        let note = "If BYO/OS runs in a window, what is copied there can be pasted here, and the other way round";
+        let label = "Share with host system";
+        let note = "If BYO/OS runs in a window, you can copy and paste between it and the system around it";
         toggle("share-with-host", label, note, page);
     });
     card("history", "History", page, |page| {
-        let note = "Turning this off forgets everything";
-        toggle("history", "Keep what is copied", note, page);
+        let note = "Turning this off deletes the history, including pinned items";
+        toggle("history", "Keep clipboard history", note, page);
         if !has_history {
             return;
         }
-        let note = "Otherwise, it is only on the clipboard";
-        toggle("paste", "Paste what is chosen at once", note, page);
-        row(
-            "clipboard-app-r",
-            "More about the history",
-            "",
-            page,
-            |page| {
-                button("launch-clipboard", "Settings…", "default", page);
-            },
-        );
+        let note = "When off, the item that you choose is only copied";
+        toggle("paste", "Paste chosen item immediately", note, page);
+        row("clipboard-app-r", "More options", "", page, |page| {
+            button("launch-clipboard", "Settings…", "default", page);
+        });
     });
     if !has_history {
         return;
     }
-    card("kept", "What is kept", page, |page| {
-        let note = "What is pinned doesn’t count";
-        row("clipboard-count-r", "How many", note, page, |page| {
+    card("kept", "Items", page, |page| {
+        let note = "Pinned items aren’t counted";
+        row("clipboard-count-r", "Maximum number", note, page, |page| {
             let count = settings.get("clipboard-count");
             let counts = with_own("50=50\n200=200\n1000=1000", count, || count.to_owned());
             select("opt-clipboard-count", &counts, count, page);
         });
-        row("clipboard-days-r", "For how long", "", page, |page| {
+        row("clipboard-days-r", "Keep for", "", page, |page| {
             let days = settings.get("clipboard-days");
             let options = "1=1 day\n7=7 days\n30=30 days\n365=1 year\n0=Forever";
             let options = with_own(options, days, || format!("{days} days"));
             select("opt-clipboard-days", &options, days, page);
         });
-        toggle("pictures", "Pictures, too", "", page);
-        let note = "In files that aren’t encrypted. Otherwise, it is gone when you log out";
-        toggle("save", "Keep it on the disk", note, page);
+        toggle("pictures", "Include images", "", page);
+        let note = "The files aren’t encrypted. When off, the history is deleted when you log out.";
+        toggle("save", "Save history to disk", note, page);
     });
 }

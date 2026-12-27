@@ -108,7 +108,7 @@ impl Draft {
             let people = mime::people(text);
             if people.is_empty() && !text.trim().is_empty() {
                 return Err(format!(
-                    "“{}” isn’t an address.",
+                    "“{}” isn’t a valid email address.",
                     crate::codec::line(text, 80)
                 ));
             }
@@ -116,10 +116,10 @@ impl Draft {
         }
         match all.iter().find(|p| !mime::is_address(&p.address)) {
             Some(wrong) => Err(format!(
-                "“{}” isn’t an address.",
+                "“{}” isn’t a valid email address.",
                 crate::codec::line(wrong.title(), 80)
             )),
-            None if all.is_empty() => Err("Nobody is there to send it to.".into()),
+            None if all.is_empty() => Err("Enter at least one recipient.".into()),
             None => Ok(all),
         }
     }
@@ -218,7 +218,9 @@ impl Drafts {
         let draft = self.get(id).ok_or(io::ErrorKind::NotFound)?;
         let size: u64 = draft.files.iter().map(|f| f.size).sum();
         if size + data.len() as u64 > LARGEST {
-            return Err(io::Error::other("All files together can have up to 50 MB."));
+            return Err(io::Error::other(
+                "Attachments can’t be larger than 50 MB in total.",
+            ));
         }
         let next = draft.files.iter().map(|f| f.number).max().unwrap_or(0) + 1;
         write(&self.file(id, next), data)?;
@@ -252,7 +254,7 @@ impl Drafts {
 
     /// The mail itself, and who gets it
     pub fn letter(&self, id: &str, from: &Person) -> Result<(Letter, Envelope), String> {
-        let draft = self.get(id).ok_or("There is no such draft.")?;
+        let draft = self.get(id).ok_or("The draft doesn’t exist.")?;
         let people = draft.people()?;
         let mut files = Vec::new();
         for file in &draft.files {
@@ -287,18 +289,21 @@ impl Drafts {
     }
 }
 
-pub const UNSURE: &str = "The connection ended before the server said whether it has this mail. It may have been sent. \
-                          Look into “Sent”, or ask whoever should have it, before you send it again.";
+pub const UNSURE: &str = "The connection was lost before the server confirmed this message, so it \
+                          may have been sent. Check the Sent folder or ask the recipient before you \
+                          send it again.";
 
 /// Read a file that someone wants to send.
 pub fn read(path: &Path) -> io::Result<Vec<u8>> {
     // Pipes and devices would never end.
     let about = std::fs::metadata(path)?;
     if !about.is_file() {
-        return Err(io::Error::other("Only files can be sent."));
+        return Err(io::Error::other("Only files can be attached."));
     }
     if about.len() > LARGEST {
-        return Err(io::Error::other("All files together can have up to 50 MB."));
+        return Err(io::Error::other(
+            "Attachments can’t be larger than 50 MB in total.",
+        ));
     }
     std::fs::read(path)
 }

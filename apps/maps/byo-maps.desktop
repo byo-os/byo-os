@@ -2,7 +2,7 @@
 Type=Application
 Name=Maps
 GenericName=Map
-Comment=Maps of OpenStreetMap, places and the way to them
+Comment=Find places and get directions with OpenStreetMap
 Keywords=map;route;directions;place;address;navigation;osm;openstreetmap;
 Icon=org.byo.Maps
 Exec=byo-maps %u

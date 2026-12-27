@@ -801,7 +801,7 @@ impl Book {
                     ("show", "Show in Files", self.opener.is_some()),
                     ("share", share::LABEL, true),
                     ("-", "", true),
-                    ("remove", "Remove…", is_mine),
+                    ("remove", "Move to Trash", is_mine),
                 ];
                 self.page(|page| context::open("popup", props, &items, page));
             }

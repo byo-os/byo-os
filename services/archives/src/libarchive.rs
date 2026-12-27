@@ -118,7 +118,7 @@ impl Drop for Reader {
 impl Reader {
     fn open(path: &Path) -> Result<Self> {
         let functions = Functions::get().ok_or_else(|| {
-            Trouble::unsupported("These archives need libarchive, which isn't installed")
+            Trouble::unsupported("This type of archive requires libarchive, which isn’t installed")
         })?;
         let name = CString::new(path.as_os_str().as_bytes()).map_err(io::Error::from)?;
         // SAFETY: It is freed by `drop`.
@@ -147,7 +147,7 @@ impl Reader {
         let text = text.unwrap_or_default().to_lowercase();
         Err(
             match text.contains("encrypt") || text.contains("passphrase") {
-                true => Trouble::unsupported("RAR archives with a password can't be read here"),
+                true => Trouble::unsupported("Password-protected RAR archives aren’t supported"),
                 false => Trouble::damaged(),
             },
         )
@@ -244,7 +244,7 @@ pub fn each(path: &Path, wanted: &dyn Fn(usize) -> bool, f: &mut Each) -> Result
     while let Some(entry) = reader.next()? {
         if wanted(number) {
             if reader.describe(entry).is_some_and(|raw| raw.is_locked) {
-                let text = "RAR archives with a password can't be read here";
+                let text = "Password-protected RAR archives aren’t supported";
                 return Err(Trouble::unsupported(text));
             }
             f(number, &mut reader)?;

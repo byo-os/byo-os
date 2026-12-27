@@ -150,7 +150,7 @@ fn closing_asks_first() {
     let w = t.window(n);
     let out = t.send(&format!("!close 0 w{w}"));
     has(&out, &format!("+alert ask{n}-1"));
-    has(&out, "Save the changes to “Untitled”?");
+    has(&out, "Save changes to “Untitled”?");
     let out = t.send(&format!("!press 9 ask{n}-1 button=cancel seat=c:s"));
     has(&out, &format!("-alert ask{n}-1"));
     has(&out, &format!(".focus text{n}-0 seat=c:s"));
@@ -331,7 +331,7 @@ fn others_change_a_file_of_another_tab() {
     t.editor.tick(Instant::now());
     has_not(&t.wait(), "+app-window");
     let out = t.send(&format!("!select 0 tab{w}-{n}"));
-    has(&out, "“a.txt” is another one now");
+    has(&out, "“a.txt” was changed by another app");
 }
 
 #[test]
@@ -369,7 +369,7 @@ fn others_change_the_file() {
     t.file("a.txt", "newer");
     t.editor.tick(Instant::now());
     let out = t.wait();
-    has(&out, "“a.txt” is another one now");
+    has(&out, "“a.txt” was changed by another app");
     let out = t.send(&format!("!press 0 ask{n}-1 button=load"));
     has(&out, &format!("-text-field text{n}-0"));
     has(&out, &format!("+text-field text{n}-1 value=newer"));
@@ -382,14 +382,14 @@ fn others_change_the_file() {
     t.send(&format!("!input 1 text{n}-1 value=mine"));
     t.file("a.txt", "theirs");
     let out = t.send(&format!("!activate 0 do{n}-save-m"));
-    has(&out, "Do you want to replace that?");
+    has(&out, "Do you want to replace it with your version?");
     assert_eq!(t.read("a.txt"), "theirs");
     t.send(&format!("!press 1 ask{n}-2 button=yes"));
     assert_eq!(t.read("a.txt"), "mine");
 
     std::fs::remove_file(&path).unwrap();
     t.editor.tick(Instant::now());
-    has(&t.wait(), "The file was removed");
+    has(&t.wait(), "The file no longer exists");
     t.send(&format!("!activate 1 do{n}-save-m"));
     assert_eq!(t.read("a.txt"), "mine");
 }
@@ -426,7 +426,7 @@ fn what_can_not_be_saved() {
     assert_eq!(t.read("b.txt"), "café日");
 
     let path = t.file("c.bin", b"\0\x01\x02");
-    has(&t.open(&path), "“c.bin” can’t be opened");
+    has(&t.open(&path), "“c.bin” couldn’t be opened");
 }
 
 #[test]
@@ -463,7 +463,7 @@ fn styles_and_kinds() {
     let out = t.send(&format!(
         "!keydown 1 body{n} key=T mod-ctrl mod-shift seat=c:s"
     ));
-    has(&out, "Make plain text?");
+    has(&out, "Convert to plain text?");
     let out = t.send(&format!("!press 2 ask{n}-2 button=yes"));
     has(&out, &format!("-toolbar bar{n}"));
     has(&out, &format!("+text-field text{n}-1 value=\"a\\nb\""));
@@ -544,7 +544,7 @@ fn large_files_can_be_read() {
     let out = t.open(&path);
     let n = t.only();
     has(&out, &format!("+list-view lines{n}-0 count=20001"));
-    has(&out, "Read only");
+    has(&out, "Read-Only");
     assert!(out.len() < 100_000, "{}", out.len());
     let out = t.send(&format!("!range 0 lines{n}-0 first=100 last=120"));
     has(&out, &format!("+list-item row{n}-0-100 index=100"));

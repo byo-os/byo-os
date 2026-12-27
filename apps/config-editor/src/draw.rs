@@ -22,7 +22,7 @@ const LINE: Item = ("-", "", "");
 pub const NEW: [Item; 6] = [
     ("new-text", "Text…", "Ctrl+N"),
     ("new-number", "Number…", ""),
-    ("new-switch", "Yes/No…", ""),
+    ("new-switch", "Boolean…", ""),
     ("new-date", "Date…", ""),
     ("new-list", "List…", ""),
     ("new-table", "Table…", ""),
@@ -33,12 +33,12 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("domain", "New domain…", "Ctrl+Shift+N"),
+            ("domain", "New Domain…", "Ctrl+Shift+N"),
             LINE,
             ("import", "Import…", "Ctrl+O"),
             ("export", "Export…", "Ctrl+Shift+S"),
             LINE,
-            ("file", "Open in text editor", "Ctrl+E"),
+            ("file", "Open in Text Editor", "Ctrl+E"),
             ("show", "Show in Files", "Ctrl+R"),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -51,48 +51,48 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
             ("new", "New", ""),
-            ("change", "Edit value…", "F4"),
+            ("change", "Edit Value…", "F4"),
             ("rename", "Rename…", "F2"),
-            ("reset", "Remove, or use default", "Ctrl+Backspace"),
+            ("reset", "Remove or Reset", "Ctrl+Backspace"),
             LINE,
-            ("copy-value", "Copy value", "Ctrl+C"),
-            ("copy-path", "Copy path", "Ctrl+Alt+C"),
-            ("copy-command", "Copy as command", "Ctrl+Shift+C"),
+            ("copy-value", "Copy Value", "Ctrl+C"),
+            ("copy-path", "Copy Path", "Ctrl+Alt+C"),
+            ("copy-command", "Copy as Command", "Ctrl+Shift+C"),
             LINE,
-            ("clear", "Use defaults for the whole domain", ""),
+            ("clear", "Restore Defaults for Domain", ""),
             LINE,
             ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find next", "F3"),
-            ("find-previous", "Find previous", "Shift+F3"),
+            ("find-next", "Find Next", "F3"),
+            ("find-previous", "Find Previous", "Shift+F3"),
         ],
     ),
     (
         "View",
         &[
             ("up", "Up", "Alt+Up"),
-            ("address", "Go to address", "Ctrl+L"),
+            ("address", "Go to Address…", "Ctrl+L"),
             LINE,
-            ("only-own", "Only what was changed", "Ctrl+Shift+H"),
+            ("only-own", "Show Only Changed Settings", "Ctrl+Shift+H"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
 
 /// Those for the right button
 const POPUP: [Item; 12] = [
-    ("change", "Edit value…", "F4"),
+    ("change", "Edit Value…", "F4"),
     ("new", "New", ""),
     LINE,
-    ("copy-value", "Copy value", "Ctrl+C"),
-    ("copy-path", "Copy path", "Ctrl+Alt+C"),
-    ("copy-command", "Copy as command", "Ctrl+Shift+C"),
+    ("copy-value", "Copy Value", "Ctrl+C"),
+    ("copy-path", "Copy Path", "Ctrl+Alt+C"),
+    ("copy-command", "Copy as Command", "Ctrl+Shift+C"),
     LINE,
     ("rename", "Rename…", "F2"),
-    ("reset", "Remove, or use default", "Ctrl+Backspace"),
+    ("reset", "Remove or Reset", "Ctrl+Backspace"),
     LINE,
     ("find", "Find…", "Ctrl+F"),
-    ("find-next", "Find next", "F3"),
+    ("find-next", "Find Next", "F3"),
 ];
 
 const SMALL: &str = "text-xs text-fg-muted";
@@ -221,7 +221,7 @@ fn bar(app: &App) -> Vec<Part> {
         page.put_with("toolbar-item", id, &props, |page| {
             let props = [
                 val("value", &*address),
-                val("placeholder", "Such as appearance.accent"),
+                val("placeholder", "Example: appearance.accent"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("variant", "bubble"),
@@ -232,13 +232,13 @@ fn bar(app: &App) -> Vec<Part> {
         });
     }));
     all.push(Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Undo and redo"), flag("separators")];
+        let props = [val("label", "Undo and Redo"), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             icon(page, "undo", "sf:arrow.uturn.backward fd:edit-undo", "Undo");
             icon(page, "redo", "sf:arrow.uturn.forward fd:edit-redo", "Redo");
         });
     }));
-    all.push(button("new", "sf:plus fd:list-add", "New key"));
+    all.push(button("new", "sf:plus fd:list-add", "New Key"));
     all
 }
 
@@ -258,7 +258,7 @@ fn side(app: &App) -> Vec<Part> {
         }),
         Part::new("text-field", format!("find-{}", app.find), |id, page| {
             let props = [
-                val("placeholder", "Find in everything"),
+                val("placeholder", "Search"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("variant", "bubble"),
@@ -268,7 +268,7 @@ fn side(app: &App) -> Vec<Part> {
         }),
     ];
     if app.is_narrow() && app.is_searching() {
-        let label = format!("Show {}", count(app.hits.len(), "result"));
+        let label = format!("Show {}", count(app.hits.len(), "Result"));
         all.push(Part::new("button", "do-results", |_, page| {
             do_button("results", &label, "default", page);
         }));
@@ -388,7 +388,7 @@ fn look(id: &str, look: &Look, page: &mut Page) {
 fn notice(app: &App) -> Vec<Part> {
     let mut all = Vec::new();
     if let Some(lost) = &app.lost {
-        let text = format!("There is no “{lost}” here.");
+        let text = format!("“{lost}” doesn’t exist.");
         all.push(Part::new("text", "lost", |id, page| {
             page.text(id, &text, "text-sm text-danger px-4 pb-2 truncate");
         }));
@@ -410,11 +410,11 @@ fn notice(app: &App) -> Vec<Part> {
         let class = "mx-4 mb-3 flex-row items-center gap-3 px-4 py-3 rounded-xl bg-warning/15";
         page.view(id, class, |page| {
             page.view("wrong-box", "flex-1 min-w-0 flex-col gap-0.5", |page| {
-                let text = "The file has a mistake in it. What was in it before counts until that is corrected.";
+                let text = "This file contains an error. The previous settings are used until it’s corrected.";
                 page.text("wrong-text", text, "text-sm text-fg");
                 page.text("wrong-what", &what, SMALL);
             });
-            do_button("file", "Open file", "default", page);
+            do_button("file", "Open File", "default", page);
         });
     }));
     all
@@ -432,10 +432,10 @@ fn middle(app: &mut App, page: &mut Page) {
     let list = app.list_id();
     if is_empty(app) {
         let text = match (app.service.is_some(), app.is_searching(), app.only_own) {
-            (false, ..) => "Nothing here keeps settings. Is byo-settings running?",
-            (_, true, _) => "There is no key like this.",
-            (_, _, true) => "Nothing was changed here.",
-            _ => "There are no keys here.",
+            (false, ..) => "Settings aren’t available because byo-settings isn’t running.",
+            (_, true, _) => "No results",
+            (_, _, true) => "No changed settings",
+            _ => "No keys",
         };
         let part = Part::new("view", "empty", |id, page| {
             let class = "w-full h-full flex-col items-center justify-center p-6";
@@ -546,7 +546,7 @@ fn details(app: &App) -> Option<Part> {
             let known = known::find(&domain.name, &path[0]);
             let facts = format!("TOML {} · {}", toml_type(value), default(domain, path));
             let reset = domain.is_own(path).then(|| match domain.default(path) {
-                Some(_) => "Use default",
+                Some(_) => "Restore Default",
                 None => "Remove",
             });
             Part::new("view", "details", |id, page| {
@@ -562,10 +562,10 @@ fn details(app: &App) -> Option<Part> {
         None => {
             let name = app.current_name()?;
             let domain = app.domains.get(name)?;
-            let about = known::about(name).unwrap_or("The settings of another program");
+            let about = known::about(name).unwrap_or("Settings of another app");
             let facts = match has_file(domain) {
                 true => domain.file.as_str(),
-                false => "Nobody has changed anything",
+                false => "No changes",
             };
             Part::new("view", "details", |id, page| {
                 describe(id, name, Some(about), facts, page, |_| ());
@@ -600,10 +600,10 @@ fn describe(
 /// What the value would be otherwise
 fn default(domain: &Domain, path: &[String]) -> String {
     let Some((value, origin)) = domain.default(path) else {
-        return "There is no default".to_owned();
+        return "No default".to_owned();
     };
     let text = match short(value) {
-        text if text.is_empty() => "nothing".to_owned(),
+        text if text.is_empty() => "empty".to_owned(),
         text => text,
     };
     let from = match origin {
@@ -612,7 +612,7 @@ fn default(domain: &Domain, path: &[String]) -> String {
     };
     match domain.is_own(path) {
         true => format!("Default: {text}{from}"),
-        false => format!("This is the default{from}"),
+        false => format!("Default value{from}"),
     }
 }
 
@@ -634,7 +634,7 @@ fn status(app: &App) -> Part {
         }
         format!("{}, {changed} changed", count(all, what))
     };
-    let filter = app.only_own.then_some("Only what was changed is shown");
+    let filter = app.only_own.then_some("Only changed settings are shown");
     Part::new("view", "status", |id, page| {
         let class = "w-full flex-row items-center justify-between gap-3 px-4 pt-1.5 pb-safe-or-2 \
                      border-t border-line-faint bg-raised rounded-br-concentric";

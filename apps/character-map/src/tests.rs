@@ -11,7 +11,7 @@ struct Test {
 
 /// What `byo-characters` says about a few
 const CATEGORIES: &str = ".categories 1 ids='recent\nemoji-smileys\narrows\nblock-2190' \
-     labels='Recently used\nSmileys and emotions\nArrows\nArrows' groups='\nEmoji\nSymbols\nBlocks' \
+     labels='Recently Used\nSmileys and Emotion\nArrows\nArrows' groups='\nEmoji\nSymbols\nBlocks' \
      glyphs='🕘\n😀\n→\n'";
 const ARROW: &str = "code=2192 text=→ shown=→ name='Rightwards arrow' points=U+2192 html='&rarr;' \
      block=Arrows block-category=block-2190 related='21D2\n2190' related-shown='⇒\n←' names='z notation' \
@@ -28,7 +28,7 @@ fn start() -> Test {
     };
     test.send("!resize 0 body width=1000 height=600 +characters characters:characters version=0");
     test.send(CATEGORIES);
-    test.send("!navigate 0 chars category=emoji-smileys name=\"Smileys and emotions\" count=169");
+    test.send("!navigate 0 chars category=emoji-smileys name=\"Smileys and Emotion\" count=169");
     test
 }
 
@@ -167,7 +167,7 @@ fn what_is_known_about_one() {
     let out = t.send("@characters characters:characters version=1");
     has(&out, "?character 3 characters:characters code=2192");
     let out = t.send(&format!(".character 3 {ARROW} favorite"));
-    has(&out, "Remove from favorites");
+    has(&out, "Remove from Favorites");
     let out = t.send("!keydown 0 body key=d mod-meta seat=c:s");
     has(&out, ".favor characters:characters text=→ off");
 }

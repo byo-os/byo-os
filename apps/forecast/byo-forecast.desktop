@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Weather
-GenericName=Weather forecast
-Comment=What the weather will be like
+GenericName=Weather Forecast
+Comment=Forecasts for your places
 Keywords=weather;forecast;rain;sun;temperature;wind;
 Icon=org.byo.Weather
 Exec=byo-forecast %u

@@ -135,7 +135,7 @@ impl Role {
             Self::Archive => "Archive",
             Self::Junk => "Junk",
             Self::Trash => "Trash",
-            Self::All => "All mail",
+            Self::All => "All Mail",
             Self::None => "",
         }
     }

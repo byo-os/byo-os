@@ -5,15 +5,12 @@ use byo_kit::settings::{Card, Control, setting};
 pub const DOMAIN: &str = "browser";
 
 const STARTS: Control = Control::Select(&[
-    ("new-tab", "A new tab"),
-    ("before", "What was open last"),
-    ("page", "The start page"),
+    ("new-tab", "New tab"),
+    ("before", "Tabs from last time"),
+    ("page", "Homepage"),
 ]);
 
-const LOOKS: Control = Control::Select(&[
-    ("theme", "Like the desktop"),
-    ("plain", "The same everywhere"),
-]);
+const LOOKS: Control = Control::Select(&[("theme", "Match the desktop"), ("plain", "Standard")]);
 
 /// Those in `address::ENGINES`
 const ENGINES: Control = Control::Select(&[
@@ -31,39 +28,39 @@ pub static CARDS: [Card; 3] = [
     Card {
         title: "",
         settings: &[
-            setting("start", "new-tab", "Open with", "", STARTS),
+            setting("start", "new-tab", "On startup, open", "", STARTS),
             setting(
                 "start-page",
                 "",
-                "Start page",
+                "Homepage",
                 "",
                 Control::Field("example.org"),
             ),
             setting(
                 "tabs-at-the-side",
                 "false",
-                "Tabs at the side",
+                "Show tabs in the sidebar",
                 "",
                 Control::Switch,
             ),
             setting(
                 "downloads",
                 "",
-                "Downloads",
+                "Save downloads to",
                 "",
-                Control::Folder("Your folder for downloads"),
+                Control::Folder("Downloads folder"),
             ),
         ],
     },
     Card {
-        title: "Searching",
+        title: "Search",
         settings: &[
-            setting("search", "DuckDuckGo", "Search with", "", ENGINES),
+            setting("search", "DuckDuckGo", "Search engine", "", ENGINES),
             setting(
                 "suggestions",
                 "false",
-                "Suggestions while typing",
-                "What is typed is sent to the search engine",
+                "Show search suggestions",
+                "Sends what you type to the search engine",
                 Control::Switch,
             ),
         ],
@@ -81,15 +78,15 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "scripts",
                 "true",
-                "Allow scripts",
-                "Many websites don’t work without them",
+                "Enable JavaScript",
+                "Many websites don’t work without it",
                 Control::Switch,
             ),
             setting(
                 "page-controls",
                 "theme",
-                "Buttons and fields",
-                "Websites can find out which theme you have. Private windows never show it",
+                "Buttons and text fields",
+                "Lets websites detect your theme, except in private windows",
                 LOOKS,
             ),
         ],

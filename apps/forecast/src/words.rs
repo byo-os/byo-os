@@ -29,9 +29,9 @@ pub fn trouble(name: &str) -> &'static str {
     match name {
         "offline" => "The server can’t be reached.",
         "busy" => "The server is busy.",
-        "refused" => "The server doesn’t answer this app.",
-        "broken" => "The server’s answer makes no sense.",
-        _ => "There is nothing new.",
+        "refused" => "The server rejected the request.",
+        "broken" => "The server sent an invalid response.",
+        _ => "No new forecast is available.",
     }
 }
 
@@ -81,10 +81,10 @@ pub fn sun(day: &Day) -> Vec<(&'static str, &'static str, String)> {
 pub fn zone(weather: &Weather) -> Option<String> {
     match &weather.zone {
         None => Some(format!(
-            "Times are those of this computer. It isn’t known which time zone {} is in.",
+            "Times are in this computer’s time zone, because the time zone of {} is unknown.",
             weather.label
         )),
-        Some(_) if weather.is_other_time => Some(format!("Times are those of {}.", weather.label)),
+        Some(_) if weather.is_other_time => Some(format!("Times are local to {}.", weather.label)),
         Some(_) => None,
     }
 }

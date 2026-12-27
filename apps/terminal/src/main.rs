@@ -61,16 +61,16 @@ const TOO_SOON: Duration = Duration::from_secs(1);
 type Item = (&'static str, &'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "", "");
 /// What is selected, which only the compositor knows
-const SHARE: Item = ("share", "Share selection…", "", "");
+const SHARE: Item = ("share", "Share Selection…", "", "");
 const MENUS: [(&str, &[Item]); 4] = [
     (
         "Shell",
         &[
-            ("window", "New window", "Ctrl+N", "Ctrl+Shift+N"),
-            ("tab", "New tab", "Ctrl+T", "Ctrl+Shift+T"),
+            ("window", "New Window", "Ctrl+N", "Ctrl+Shift+N"),
+            ("tab", "New Tab", "Ctrl+T", "Ctrl+Shift+T"),
             LINE,
             SHARE,
-            ("secure", "Secure keyboard entry", "", ""),
+            ("secure", "Secure Keyboard Entry", "", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,", "Ctrl+,"),
             ("close", "Close", "Ctrl+W", "Ctrl+Shift+W"),
@@ -81,7 +81,7 @@ const MENUS: [(&str, &[Item]); 4] = [
         &[
             ("copy", "Copy", "Ctrl+C", "Ctrl+Shift+C"),
             ("paste", "Paste", "Ctrl+V", "Ctrl+Shift+V"),
-            ("all", "Select all", "Ctrl+A", "Ctrl+Shift+A"),
+            ("all", "Select All", "Ctrl+A", "Ctrl+Shift+A"),
             LINE,
             ("clear", "Clear", "Ctrl+K", "Ctrl+Shift+K"),
         ],
@@ -89,18 +89,23 @@ const MENUS: [(&str, &[Item]); 4] = [
     (
         "View",
         &[
-            ("larger", "Larger", "Ctrl++", "Ctrl++"),
+            ("larger", "Bigger", "Ctrl++", "Ctrl++"),
             ("smaller", "Smaller", "Ctrl+-", "Ctrl+-"),
-            ("normal", "Normal size", "Ctrl+0", "Ctrl+0"),
+            ("normal", "Default Size", "Ctrl+0", "Ctrl+0"),
         ],
     ),
     (
         "Window",
         &[
-            ("previous", "Previous tab", "Ctrl+Shift+[", "Ctrl+PageUp"),
-            ("next", "Next tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
+            (
+                "previous",
+                "Show Previous Tab",
+                "Ctrl+Shift+[",
+                "Ctrl+PageUp",
+            ),
+            ("next", "Show Next Tab", "Ctrl+Shift+]", "Ctrl+PageDown"),
             // It would be a signal for the program otherwise.
-            ("tabs", "Show all tabs", "Ctrl+Shift+\\", "Ctrl+Shift+\\"),
+            ("tabs", "Show All Tabs", "Ctrl+Shift+\\", "Ctrl+Shift+\\"),
         ],
     ),
 ];
@@ -738,11 +743,14 @@ impl Terminal {
         let (title, text) = match &busy[..] {
             [one] => (
                 format!("Close while “{one}” is running?"),
-                "It ends then.".into(),
+                "Closing will quit this program.".into(),
             ),
             all => (
                 format!("Close while {} programs are running?", all.len()),
-                format!("They end then: {}", cut(&all.join(", "), 120)),
+                format!(
+                    "Closing will quit these programs: {}",
+                    cut(&all.join(", "), 120)
+                ),
             ),
         };
         self.page(|page| {
@@ -881,12 +889,12 @@ impl Terminal {
         let n = session.window;
         let how = match (get(props, "ended"), get(props, "error")) {
             (Some("done"), _) => return self.close_now(n, Close::Tab(id), ""),
-            (Some(how), _) => format!("It crashed: {}", clean(how, 200)),
-            (None, error) => format!("There is no console: {}", error.unwrap_or("failed")),
+            (Some(how), _) => format!("Crashed: {}", clean(how, 200)),
+            (None, error) => format!("No console available: {}", error.unwrap_or("failed")),
         };
         self.show(
             id,
-            format!("\r\n[{how}. Press a key to close this]").as_bytes(),
+            format!("\r\n[{how}. Press any key to close.]").as_bytes(),
         );
     }
 
@@ -937,7 +945,7 @@ impl Terminal {
             Err(e) => {
                 session.has_ended = true;
                 let name = clean(&shell_name(&session.program, shell), 200);
-                let text = format!("Can't start {name}: {e}\r\n\r\n[Press a key to close this]");
+                let text = format!("Can’t start {name}: {e}\r\n\r\n[Press any key to close]");
                 self.show(id, text.as_bytes());
             }
         }
@@ -956,8 +964,8 @@ impl Terminal {
                 session.has_ended = true;
                 let code = status.and_then(|s| s.code());
                 if now < session.started + TOO_SOON && code != Some(0) {
-                    let code = code.map_or(String::new(), |c| format!(" with {c}"));
-                    let text = format!("\r\n[It ended{code}. Press a key to close this]");
+                    let code = code.map_or(String::new(), |c| format!(" with code {c}"));
+                    let text = format!("\r\n[Process ended{code}. Press any key to close.]");
                     self.show(id, text.as_bytes());
                 } else {
                     let n = session.window;

@@ -4,9 +4,9 @@
 pub const TONES: [(&str, &str); 6] = [
     ("", "Yellow"),
     ("light", "Light"),
-    ("medium-light", "Medium light"),
+    ("medium-light", "Medium-light"),
     ("medium", "Medium"),
-    ("medium-dark", "Medium dark"),
+    ("medium-dark", "Medium-dark"),
     ("dark", "Dark"),
 ];
 

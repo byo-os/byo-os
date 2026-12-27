@@ -5,10 +5,8 @@ use byo_kit::settings::{Card, Control, setting};
 
 pub const DOMAIN: &str = "files";
 
-const ARCHIVES: Control = Control::Select(&[
-    ("extract", "Extracts them"),
-    ("browse", "Shows what is in them"),
-]);
+const ARCHIVES: Control =
+    Control::Select(&[("extract", "Extract them"), ("browse", "Show contents")]);
 
 pub static CARDS: [Card; 1] = [Card {
     title: "",
@@ -16,10 +14,16 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "start-folder",
             "",
-            "Start in",
+            "New windows open in",
             "",
-            Control::Folder("Your home folder"),
+            Control::Folder("Home folder"),
         ),
-        setting("open-archives", "extract", "Opening archives", "", ARCHIVES),
+        setting(
+            "open-archives",
+            "extract",
+            "When opening archives",
+            "",
+            ARCHIVES,
+        ),
     ],
 }];

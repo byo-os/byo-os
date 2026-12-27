@@ -138,8 +138,8 @@ fn everything_is_there() {
             "+text-field text-1",
             "+segmented which",
             "MIT OR Apache-2.0",
-            "2 packages have this text.",
-            "In Compositor",
+            "2 packages use this text.",
+            "Used in Compositor",
             "label=\"Ana Lima\"",
         ],
     );
@@ -151,7 +151,10 @@ fn everything_is_there() {
     let out = t.select("strange");
     has_all(
         &out,
-        &["License unknown", "No text of a license came with this."],
+        &[
+            "License unknown",
+            "This package doesn’t include a license text.",
+        ],
     );
 }
 
@@ -355,7 +358,7 @@ fn there_may_be_no_list() {
     let mut t = Test::new();
     t.app.open("");
     let out = t.message(Message::Shipped(None));
-    has_all(&out, &["The list of what BYO/OS is made of isn’t there."]);
+    has_all(&out, &["The list of BYO/OS components is missing."]);
     let out = t.message(Message::Made(Err("cargo has failed".into())));
     has_all(&out, &["-task making", "cargo has failed"]);
 }

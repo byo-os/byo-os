@@ -135,11 +135,11 @@ fn change(props: &[Prop]) -> Result<Change, String> {
             let end = end.and_then(time);
             let Some(((start, is_day), (end, _))) = start.zip(end).filter(|(s, e)| s.1 == e.1)
             else {
-                return Err("start and end should be two days, or two times".into());
+                return Err("The start and end must both be dates or both be times.".into());
             };
             let is_ordered = if is_day { start < end } else { start <= end };
             if !is_ordered {
-                return Err("it ends before it starts".into());
+                return Err("The end must be after the start.".into());
             }
             Some((start, end, is_day))
         }
@@ -167,7 +167,7 @@ fn todo_change(props: &[Prop]) -> Result<TodoChange, String> {
     let text = |name: &str| get(props, name).map(str::to_owned);
     let due = match get(props, "due") {
         Some("") => Some(None),
-        Some(due) => Some(Some(time(due).ok_or("due should be a day or a time")?)),
+        Some(due) => Some(Some(time(due).ok_or("The due date isn’t valid.")?)),
         None => None,
     };
     let priority = match get(props, "priority") {
@@ -175,7 +175,7 @@ fn todo_change(props: &[Prop]) -> Result<TodoChange, String> {
         Some("medium") => Some(5),
         Some("low") => Some(9),
         Some("" | "none") => Some(0),
-        Some(_) => return Err("the priority should be high, medium, low or none".into()),
+        Some(_) => return Err("The priority must be high, medium, low, or none.".into()),
         None => None,
     };
     let is_flagged = match get(props, "flagged") {
@@ -444,7 +444,7 @@ impl Calendars {
 
     fn todo(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let id = get(props, "id").unwrap_or_default();
-        let todo = self.store.todo(id).ok_or("there is no such reminder")?;
+        let todo = self.store.todo(id).ok_or("The reminder doesn’t exist.")?;
         let remind: Vec<_> = todo.remind().iter().map(i64::to_string).collect();
         let due = todo.due.as_ref().map(|d| show_time(d, todo.is_all_day));
         let mut all = vec![
@@ -549,7 +549,10 @@ impl Calendars {
     fn event(&self, props: &[Prop]) -> Result<Vec<Prop>, String> {
         let at = get(props, "at").unwrap_or_default();
         let id = get(props, "id").unwrap_or_default();
-        let (moment, details) = self.store.details(id, at).ok_or("there is no such event")?;
+        let (moment, details) = self
+            .store
+            .details(id, at)
+            .ok_or("The event doesn’t exist.")?;
         let remind: Vec<_> = details.remind.iter().map(i64::to_string).collect();
         Ok(vec![
             val("id", moment.id),
@@ -577,7 +580,7 @@ impl Calendars {
             false => (&mut history.undo, &mut history.redo),
         };
         let Some(before) = from.pop() else {
-            return Err(io::Error::other("there is nothing to undo"));
+            return Err(io::Error::other("There’s nothing to undo."));
         };
         to.push(self.store.restore(before)?);
         Ok(Vec::new())
@@ -765,7 +768,7 @@ impl Calendars {
                 "Event",
                 describe(&moment.start, moment.is_all_day, &moment.place, now),
                 "calendar.reminder",
-                &[("later", "In 5 minutes")][..],
+                &[("later", "Snooze 5 Minutes")][..],
             ),
             About::Todo(todo) => {
                 let list = self.store.calendars.iter().find(|c| c.id == todo.list);
@@ -781,7 +784,7 @@ impl Calendars {
                     "Reminder",
                     body,
                     "reminder.due",
-                    &[("complete", "Complete"), ("later", "In an hour")][..],
+                    &[("complete", "Complete"), ("later", "Snooze 1 Hour")][..],
                 )
             }
         };

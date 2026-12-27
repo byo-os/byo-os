@@ -417,7 +417,7 @@ impl Mail {
     fn tell(&self, summary: &str, body: &str) {
         let body = match body {
             // Nobody has answered.
-            "unhandled" => "The mail service isn’t there, or this app may not use it.",
+            "unhandled" => "The mail service isn’t running, or Mail isn’t allowed to use it.",
             body => body,
         };
         let note = [
@@ -780,19 +780,21 @@ impl Mail {
                     self.finds = Finds::Here;
                     self.load();
                 }
-                self.tell("The server can’t look for that", error);
+                self.tell("Couldn’t search on the server", error);
             }
             Asked::Open => {
                 let error = match error {
-                    "unhandled" => "Nobody opens this here, or this app may not ask for it.",
+                    "unhandled" => {
+                        "No app can open this item, or Mail isn’t allowed to open other apps."
+                    }
                     error => error,
                 };
-                self.tell("Nothing can open this", error);
+                self.tell("This item couldn’t be opened", error);
             }
-            Asked::File => self.tell("It can’t be opened", error),
-            Asked::Saved => self.tell("It can’t be saved", error),
+            Asked::File => self.tell("The attachment couldn’t be opened", error),
+            Asked::Saved => self.tell("The attachment couldn’t be saved", error),
             Asked::Attach(window) => {
-                self.tell("It can’t be attached", error);
+                self.tell("The file couldn’t be attached", error);
                 self.reload_files(window);
             }
             Asked::Draft(id) => self.lost_draft(&id, error),
@@ -800,7 +802,7 @@ impl Mail {
             Asked::PutDraft(window) => self.not_kept(window, error),
             Asked::Dropped(_, drag) => self.page(|page| page.message("dropped", &drag, &[])),
             Asked::Setup(number, what) => self.set_up_failed(number, what, error, props),
-            _ => self.tell("That didn’t work", error),
+            _ => self.tell("The action couldn’t be completed", error),
         }
         self.draw();
     }
@@ -1188,7 +1190,7 @@ impl Mail {
         }
         match words::is_safe(url) {
             true => self.ask_first(Sheet::Link(url.to_owned())),
-            false => self.tell("This link isn’t opened", "It doesn’t go to a website."),
+            false => self.tell("This link can’t be opened", "It doesn’t lead to a website."),
         }
     }
 
@@ -1196,8 +1198,8 @@ impl Mail {
         match self.opener.clone() {
             Some(opener) => _ = self.ask_who(&opener, "open", props, Asked::Open),
             None => self.tell(
-                "Nothing can open this",
-                "The service for that isn’t running.",
+                "This item couldn’t be opened",
+                "The service that opens files and links isn’t running.",
             ),
         }
     }
@@ -1216,7 +1218,7 @@ impl Mail {
                 };
                 props.extend([val("mode", "save"), val("name", &*file.name)]);
             }
-            None => props.extend([val("mode", "folder"), val("accept", "Save here")]),
+            None => props.extend([val("mode", "folder"), val("accept", "Save Here")]),
         }
         self.saving = file;
         self.page(|page| page.put("file-dialog", "save", &props));
@@ -1348,7 +1350,7 @@ impl Mail {
                     }
                     Some("offline") => {
                         let why = self.account(id).map_or(String::new(), |a| a.error.clone());
-                        self.tell("The server can’t be reached", &why);
+                        self.tell("Can’t connect to the server", &why);
                         self.ask("sync", &[val("account", id)], Asked::Other);
                     }
                     _ => self.set_up(Some(id.to_owned())),
@@ -1395,10 +1397,10 @@ impl Mail {
             "delete" => return self.delete(),
             "archive" => return self.put_away("move", Some(val("role", "archive")), "Archived {}"),
             "junk" => {
-                return self.put_away("move", Some(val("role", "junk")), "Moved {} to the junk");
+                return self.put_away("move", Some(val("role", "junk")), "Moved {} to Junk");
             }
             "notjunk" => {
-                return self.put_away("move", Some(val("role", "inbox")), "Moved {} to the inbox");
+                return self.put_away("move", Some(val("role", "inbox")), "Moved {} to Inbox");
             }
             "read" => {
                 let is_read = self.is_read();
@@ -1416,7 +1418,7 @@ impl Mail {
                 let count = self.folder(id).map_or(0, |f| f.total);
                 self.ask_first(Sheet::Forever(
                     props,
-                    format!("all {count} messages in here"),
+                    format!("all {count} messages in this folder"),
                 ));
             }
             "pictures" | "plain" | "details" => {

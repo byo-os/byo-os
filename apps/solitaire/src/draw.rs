@@ -25,9 +25,9 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         "Game",
         &[
             ("deal", "Deal", "Ctrl+N"),
-            ("same", "Deal the same cards again", "Ctrl+Shift+N"),
+            ("same", "Restart This Game", "Ctrl+Shift+N"),
             LINE,
-            ("backs", "Card backs…", "Ctrl+Shift+B"),
+            ("backs", "Card Backs…", "Ctrl+Shift+B"),
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
             ("close", "Close", "Ctrl+W"),
@@ -39,25 +39,21 @@ pub const MENUS: [(&str, &[Item]); 4] = [
             ("undo", "Undo", "Ctrl+Z"),
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE,
-            ("draw", "Next cards from the stock", "Ctrl+D"),
-            (
-                "home",
-                "Send all possible cards to the foundations",
-                "Ctrl+Shift+A",
-            ),
+            ("draw", "Draw from Stock", "Ctrl+D"),
+            ("home", "Move All to Foundations", "Ctrl+Shift+A"),
             ("hint", "Hint", "Ctrl+Shift+H"),
         ],
     ),
     (
         "View",
         &[
-            ("status-bar", "Status bar", ""),
-            ("outline", "Drag outlines only", ""),
+            ("status-bar", "Status Bar", ""),
+            ("outline", "Outline Dragging", ""),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
-    ("Help", &[("help", "How to play", "F1")]),
+    ("Help", &[("help", "How to Play", "F1")]),
 ];
 
 fn class(value: impl Into<String>) -> Prop {
@@ -307,7 +303,7 @@ fn bar(app: &App) -> Vec<Part> {
         ]
         .map(|(name, icon, label)| button(name, icon, label, &[]));
         Part::new("button-group", "past", |id, page| {
-            let props = [val("label", "Undo and redo"), flag("separators")];
+            let props = [val("label", "Undo and Redo"), flag("separators")];
             page.put_with("button-group", id, &props, |page| {
                 undo.draw(page);
                 redo.draw(page);
@@ -326,13 +322,13 @@ fn bar(app: &App) -> Vec<Part> {
         button(
             "home",
             "sf:suit.spade fd:go-top",
-            "Send to the foundations",
+            "Move to Foundations",
             &hidden,
         ),
         button(
             "backs",
             "sf:paintpalette fd:preferences-desktop-theme",
-            "Card backs",
+            "Card Backs",
             &[],
         ),
         button(
@@ -562,38 +558,38 @@ fn again(app: &App, page: &mut Page) {
     let mut lines = Vec::new();
     lines.extend(score(app).map(|s| format!("Score: {s}")));
     if game.bonus > 0 {
-        lines.push(format!("Bonus for the time: {}", game.bonus));
+        lines.push(format!("Time bonus: {}", game.bonus));
     }
     if game.rules.is_timed {
         lines.push(format!("Time: {} seconds", game.seconds));
     }
-    Alert::new("You have won!")
+    Alert::new("You Won")
         .text(&lines.join("\n"))
-        .button("yes", "Deal again")
-        .button("cancel", "Not now")
+        .button("yes", "Deal Again")
+        .button("cancel", "Not Now")
         .with("app-id", APP)
         .parent("w")
         .put("again", page);
 }
 
 const HELP: [&str; 6] = [
-    "Put all cards on the four foundations at the upper right, each suit from its ace to its king.",
-    "In the seven columns, a card goes on one that is one higher and has the other color. Several that \
-     are in order can be moved together. Only a king goes to an empty column.",
-    "Click the stock for more cards. Double-click a card to send it to its foundation, or press the right \
-     button anywhere to send all that can go there.",
-    "Standard: 10 points for a card on a foundation, 5 for one from the stock to a column and for turning \
-     one over. One that is taken back costs 15, every ten seconds cost 2, and so do more passes through \
-     the stock: 100 after the first if you draw one, and 20 after the third if you draw three. Those who win \
-     get a bonus for the time.",
-    "Vegas: a game costs $52, and each card on a foundation is worth $5. There is only one pass through the \
-     stock, or three if you draw three.",
-    "Keys: arrows choose cards, with Up for more of a column. Space or Enter picks them up and puts them \
-     down. D draws from the stock, F sends a card to its foundation, A sends all, H gives a hint.",
+    "Move all cards to the four foundations at the upper right, each suit in order from ace to king.",
+    "In the seven columns, place a card on one that is one rank higher and of the opposite color. You can \
+     move several cards together if they’re in order. Only a king can go to an empty column.",
+    "Click the stock to draw cards. Double-click a card to move it to its foundation, or right-click \
+     anywhere to move all cards that fit.",
+    "Standard scoring: 10 points for a card moved to a foundation, and 5 for moving one from the stock to a \
+     column or turning one over. Taking a card back from a foundation costs 15, and every 10 seconds cost 2. \
+     Extra passes through the stock cost 100 after the first if you draw one card, and 20 after the third \
+     if you draw three. You get a time bonus if you win.",
+    "Vegas scoring: a game costs $52, and each card on a foundation earns $5. You can go through the stock \
+     only once, or three times if you draw three cards.",
+    "Keyboard: use the arrow keys to select cards, and Up to select more of a column. Press Space or Enter to \
+     pick them up or put them down, D to draw, F to move a card to its foundation, A to move all, and H for a hint.",
 ];
 
 fn help(page: &mut Page) {
-    sheet("How to play", (480, 440), page, |page| {
+    sheet("How to Play", (480, 440), page, |page| {
         let look = "w-full flex-1 min-h-0 flex-col gap-3 overflow-y-scroll";
         page.view("help-text", look, |page| {
             for (i, line) in HELP.iter().enumerate() {

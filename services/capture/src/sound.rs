@@ -16,8 +16,8 @@ use serde_json::Value;
 use crate::program;
 
 /// What to say if there is no sound from a microphone on macOS, which gives no other sign.
-pub const PERMISSION: &str = "macOS asks once whether the program that started this may use the \
-    microphone, such as Terminal. It can be changed in System Settings, Privacy & Security, \
+pub const PERMISSION: &str = "macOS asks only once whether the app that started this one, such as \
+    Terminal, may use the microphone. You can change this in System Settings > Privacy & Security > \
     Microphone.";
 
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
@@ -26,7 +26,7 @@ pub struct Format {
     pub channels: u16,
 }
 
-const NO_MICROPHONE: &str = "No microphone was found. Connect one, and try again";
+const NO_MICROPHONE: &str = "No microphone found. Connect one and try again.";
 
 /// Something that one can record from
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -160,7 +160,7 @@ fn start_process(
         .spawn()?;
     let output = child.stdout.take().ok_or(std::io::ErrorKind::BrokenPipe)?;
     let what = match from {
-        Choice::Computer => "The sound of the computer",
+        Choice::Computer => "Computer audio",
         _ => "The microphone",
     };
     std::thread::Builder::new()
@@ -239,8 +239,8 @@ fn read_samples(mut output: impl Read, what: &str, mut tell: impl FnMut(Heard)) 
         tell(Heard::Samples(samples));
     }
     tell(Heard::Ended(match has_sound {
-        true => format!("{what} isn't there any more"),
-        false => format!("{what} can't be used. Sound may not be working on this computer"),
+        true => format!("{what} is no longer available"),
+        false => format!("{what} can’t be recorded. Sound may not be working on this computer."),
     }));
 }
 
@@ -269,16 +269,18 @@ fn device(from: &Choice) -> Result<cpal::Device, String> {
     let device = match from {
         Choice::Default => host.default_input_device(),
         Choice::Input(id) => {
-            let id = id.parse().map_err(|_| "This input isn't there any more")?;
+            let id = id
+                .parse()
+                .map_err(|_| "This input device is no longer available")?;
             host.device_by_id(&id)
         }
         // CoreAudio can record what an output plays.
         Choice::Computer if cfg!(target_os = "macos") => host.default_output_device(),
-        Choice::Computer => return Err("Recording the sound of the computer needs PipeWire".into()),
+        Choice::Computer => return Err("Recording computer audio requires PipeWire".into()),
     };
     device.ok_or_else(|| match from {
         Choice::Default => NO_MICROPHONE.to_owned(),
-        _ => "This input isn't there any more".to_owned(),
+        _ => "This input device is no longer available".to_owned(),
     })
 }
 
@@ -318,7 +320,7 @@ fn start_device(
                 Choice::Computer => device.default_output_config(),
                 _ => device.default_input_config(),
             };
-            let config = config.map_err(|e| format!("This input can't be used: {e}"))?;
+            let config = config.map_err(|e| format!("This input device can’t be used: {e}"))?;
             let format = Format {
                 rate: config.sample_rate(),
                 channels: config.channels(),
@@ -329,7 +331,7 @@ fn start_device(
                 cpal::SampleFormat::I32 => build::<i32>(&device, &config, sender),
                 cpal::SampleFormat::U8 => build::<u8>(&device, &config, sender),
                 cpal::SampleFormat::F32 => build::<f32>(&device, &config, sender),
-                other => return Err(format!("Nothing here can read the format {other}")),
+                other => return Err(format!("The audio format {other} isn’t supported")),
             };
             let stream = stream.map_err(|e| e.to_string())?;
             stream.play().map_err(|e| e.to_string())?;
@@ -360,7 +362,7 @@ fn start_device(
     // It waits for the answer that macOS asks people for only once there are samples.
     let format = ready
         .recv_timeout(Duration::from_secs(10))
-        .map_err(|_| "The microphone doesn't answer".to_owned())??;
+        .map_err(|_| "The microphone isn’t responding".to_owned())??;
     Ok(Stream {
         format,
         source: Source::Thread { _alive: alive },
@@ -381,15 +383,15 @@ pub fn start(from: &Choice, tell: impl FnMut(Heard) + Send + 'static) -> Result<
     if let Some(dump) = program::find("pw-dump") {
         let Some(objects) = objects(&dump) else {
             // It is installed, but something else may do the sound here.
-            return start_device(from, tell).map_err(|_| {
-                "Sound isn't working on this computer, as PipeWire isn't running".to_owned()
-            });
+            return start_device(from, tell)
+                .map_err(|_| "Sound isn’t available because PipeWire isn’t running".to_owned());
         };
         if let Some(why) = obstacle(&objects, from) {
             return Err(why.to_owned());
         }
     }
-    start_process(&program, from, tell).map_err(|e| format!("Can't record with PipeWire: {e}"))
+    start_process(&program, from, tell)
+        .map_err(|e| format!("PipeWire couldn’t start recording: {e}"))
 }
 
 /// Turn what was heard into two channels, from however many there are.

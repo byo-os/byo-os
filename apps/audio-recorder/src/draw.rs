@@ -24,13 +24,13 @@ pub static MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("record", "New recording", "Ctrl+N"),
+            ("record", "New Recording", "Ctrl+N"),
             LINE,
             ("export", "Export…", "Ctrl+Shift+E"),
             ("share", "Share…", ""),
             ("show", "Show in Files", "Ctrl+Shift+R"),
             LINE,
-            ("delete", "Move to trash", "Ctrl+Backspace"),
+            ("delete", "Move to Trash", "Ctrl+Backspace"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -52,18 +52,18 @@ pub static MENUS: [(&str, &[Item]); 4] = [
     (
         "Playback",
         &[
-            ("play", "Play or pause", "Space"),
-            ("back", "10 seconds back", "Ctrl+Left"),
-            ("forward", "10 seconds forward", "Ctrl+Right"),
-            ("start", "Go to the start", "Ctrl+Up"),
+            ("play", "Play or Pause", "Space"),
+            ("back", "Skip Back 10 Seconds", "Ctrl+Left"),
+            ("forward", "Skip Forward 10 Seconds", "Ctrl+Right"),
+            ("start", "Go to Start", "Ctrl+Up"),
         ],
     ),
-    ("View", &[("toolbar", "Customize toolbar…", "")]),
+    ("View", &[("toolbar", "Customize Toolbar…", "")]),
 ];
 
 pub fn window(page: &mut Page) {
     let window = [
-        val("title", "Audio recorder"),
+        val("title", "Audio Recorder"),
         val("app-id", APP),
         val("width", "820"),
         val("height", "520"),
@@ -190,7 +190,7 @@ fn bar(app: &App) -> Vec<Part> {
             "sf:arrow.up.doc fd:document-export fd:document-save-as",
             "Export",
         ),
-        ("delete", "sf:trash fd:user-trash", "Move to trash"),
+        ("delete", "sf:trash fd:user-trash", "Move to Trash"),
     ] {
         all.push(icon(name, icons, label, is_disabled));
     }
@@ -236,7 +236,7 @@ fn side(app: &App) -> Vec<Part> {
         flag_if(&mut props, "disabled", app.live.is_some());
         Part::new("select", id, |id, page| page.put("select", id, &props))
     };
-    let qualities = "voice=Speech (mono, 16 bits)\nmusic=Music (stereo, 24 bits)";
+    let qualities = "voice=Speech (mono, 16-bit)\nmusic=Music (stereo, 24-bit)";
     vec![
         record,
         select("input", &options, &chosen),
@@ -364,10 +364,10 @@ fn empty(app: &App) -> Vec<Part> {
     }));
     let (title, note) = match app.recordings.is_empty() {
         true => (
-            "Nothing recorded yet",
-            "Press Record to begin. It is saved while you speak.",
+            "No Recordings",
+            "Click Record to start. Your recording is saved as you go.",
         ),
-        false => ("Nothing is chosen", ""),
+        false => ("No Recording Selected", ""),
     };
     let class = "text-lg font-semibold text-fg text-center";
     rows.push(text("empty-title", title, class));
@@ -409,9 +409,9 @@ fn live(app: &App) -> Vec<Part> {
     }));
     if live.is_silent {
         let text = match cfg!(target_os = "macos") {
-            true => format!("Nothing comes from the microphone. {PERMISSION}"),
-            false => "Nothing comes from the microphone. It may be muted, or another one is \
-                      chosen."
+            true => format!("No sound from the microphone. {PERMISSION}"),
+            false => "No sound from the microphone. It may be muted, or another one may be \
+                      selected."
                 .to_owned(),
         };
         rows.push(self::text(
@@ -537,13 +537,13 @@ fn player(app: &App) -> Part {
                 (
                     "back",
                     "sf:gobackward.10 fd:media-seek-backward",
-                    "10 seconds back",
+                    "Skip Back 10 Seconds",
                 ),
                 ("play", icon, label),
                 (
                     "forward",
                     "sf:goforward.10 fd:media-seek-forward",
-                    "10 seconds forward",
+                    "Skip Forward 10 Seconds",
                 ),
             ] {
                 let props = [val("icon", icon), val("label", label)];
@@ -559,7 +559,7 @@ fn cutting(app: &App, selection: &Selection) -> Part {
         let class = "w-full flex-row flex-wrap items-center justify-center gap-3";
         page.view(id, class, |page| {
             let note = match is_all {
-                true => "Drag the ends to choose what stays.".to_owned(),
+                true => "Drag the handles to select the part to keep.".to_owned(),
                 false => format!("{} stay.", exact_time(selection.end - selection.start)),
             };
             page.text("cutting-note", &note, "text-sm text-fg-muted");
@@ -672,7 +672,7 @@ fn menus(app: &App) -> Vec<Part> {
         _ => has_one,
     };
     let label = |name: &str, label: &'static str| match name {
-        "record" if app.live.is_some() => "Stop recording",
+        "record" if app.live.is_some() => "Stop Recording",
         "undo" | "redo" => app.history.label(name),
         _ => label,
     };

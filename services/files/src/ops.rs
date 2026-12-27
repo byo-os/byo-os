@@ -48,7 +48,7 @@ impl Job {
             Self::Trash(_) | Self::Delete(_) => "Deleting",
             Self::Extract(..) => "Extracting",
             Self::Compress(..) => "Compressing",
-            Self::Folder(_) => "Making a folder",
+            Self::Folder(_) => "Creating a folder",
             Self::Fetch(_) => "Copying",
         }
     }
@@ -68,7 +68,7 @@ impl Job {
         };
         let files = match first {
             Some(first) if count == 1 => format!("“{}”", name(first)),
-            _ => format!("{count} files"),
+            _ => format!("{count} items"),
         };
         let to = to.map(|to| match *to == home() {
             true => "To Home".to_owned(),
@@ -219,6 +219,13 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
     }
     let mut done = Done::default();
     let mut moved = Vec::new();
+    let verb = match job {
+        Job::Move(..) => "move",
+        Job::Rename(all) if all.iter().any(|(from, to)| from.parent() != to.parent()) => "move",
+        Job::Rename(_) => "rename",
+        Job::Trash(_) | Job::Delete(_) => "delete",
+        _ => "copy",
+    };
     let mut each = |from: &Path, f: &mut dyn FnMut(&mut Work) -> io::Result<()>| {
         let result = work.step().and_then(|()| f(&mut work));
         let error = result.err()?;
@@ -226,7 +233,7 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
             return Some(String::new());
         }
         let name = from.file_name().unwrap_or_default().to_string_lossy();
-        Some(format!("“{name}”: {}", describe(&error)))
+        Some(format!("Can’t {verb} “{name}”: {}", describe(&error)))
     };
     match job {
         Job::Copy(all, to) => {
@@ -296,12 +303,12 @@ pub fn run(job: &Job, tell: &mut dyn FnMut(Option<Progress>) -> bool) -> Done {
 
 pub fn describe(error: &io::Error) -> String {
     let text = match error.kind() {
-        io::ErrorKind::PermissionDenied => "you aren't allowed to do that",
-        io::ErrorKind::NotFound => "it isn't there any more",
-        io::ErrorKind::StorageFull => "there is no space left",
-        io::ErrorKind::ReadOnlyFilesystem => "nothing can be changed there",
-        io::ErrorKind::AlreadyExists => "there is something of that name already",
-        io::ErrorKind::InvalidFilename => "there can't be a file with that name",
+        io::ErrorKind::PermissionDenied => "you don’t have permission",
+        io::ErrorKind::NotFound => "the item no longer exists",
+        io::ErrorKind::StorageFull => "there isn’t enough disk space",
+        io::ErrorKind::ReadOnlyFilesystem => "the disk is read-only",
+        io::ErrorKind::AlreadyExists => "an item with this name already exists",
+        io::ErrorKind::InvalidFilename => "this name isn’t allowed",
         _ => return error.to_string(),
     };
     text.to_owned()
@@ -309,7 +316,7 @@ pub fn describe(error: &io::Error) -> String {
 
 fn name_of(path: &Path) -> io::Result<String> {
     let name = path.file_name().and_then(|n| n.to_str());
-    let name = name.ok_or_else(|| io::Error::other("its name isn't valid"))?;
+    let name = name.ok_or_else(|| io::Error::other("its name isn’t valid"))?;
     Ok(name.to_owned())
 }
 
@@ -360,7 +367,7 @@ pub fn new_folder(folder: &Path, name: &str) -> io::Result<PathBuf> {
 fn check_inside(from: &Path, to: &Path) -> io::Result<()> {
     let from = fs::canonicalize(from.parent().unwrap_or(from))?.join(name_of(from)?);
     match fs::canonicalize(to)?.starts_with(from) {
-        true => Err(io::Error::other("a folder can't be put into itself")),
+        true => Err(io::Error::other("a folder can’t be placed inside itself")),
         false => Ok(()),
     }
 }
@@ -403,7 +410,9 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
             copy(&entry.path(), &to.join(entry.file_name()), work, made).map_err(|e| {
                 // Something new in a new folder has every name for itself.
                 match e.kind() {
-                    io::ErrorKind::AlreadyExists => io::Error::other("it has changed meanwhile"),
+                    io::ErrorKind::AlreadyExists => {
+                        io::Error::other("it changed while it was being copied")
+                    }
                     _ => e,
                 }
             })?;
@@ -425,7 +434,7 @@ fn copy(from: &Path, to: &Path, work: &mut Work, made: &mut Option<PathBuf>) -> 
         // Sockets and the like are only of use where they are.
         return match made {
             Some(_) => Ok(()),
-            None => Err(io::Error::other("it isn't an ordinary file")),
+            None => Err(io::Error::other("it isn’t a regular file")),
         };
     }
     work.count += 1;
@@ -502,10 +511,12 @@ fn trash(path: &Path) -> io::Result<PathBuf> {
         trash = root.join(format!(".Trash-{user}"));
         top = Some(root.to_owned());
         make_private(&trash)
-            .map_err(|_| io::Error::other("this disk has no trash, and none can be made"))?;
+            .map_err(|_| io::Error::other("a trash folder can’t be created on this disk"))?;
         let made = fs::symlink_metadata(&trash)?;
         if !made.is_dir() || made.uid() != user {
-            return Err(io::Error::other("the trash of this disk isn't yours"));
+            return Err(io::Error::other(
+                "you don’t have permission to use the trash of this disk",
+            ));
         }
     }
     if cfg!(target_os = "macos") {
@@ -659,7 +670,7 @@ mod tests {
         assert!(done.made.is_empty() && !root.join("b/x 3.txt").exists());
 
         let done = go(Job::Delete(vec![root.join("nothing")]));
-        assert!(done.error.unwrap().contains("isn't there any more"));
+        assert!(done.error.unwrap().contains("no longer exists"));
         fs::remove_dir_all(&root).unwrap();
     }
 

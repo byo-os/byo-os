@@ -265,7 +265,7 @@ impl Mail {
         let kept = kept.map(|at| self.kept.remove(at));
         match kept.filter(|p| get(p, "text").is_some()) {
             Some(props) => _ = self.ask("begin", &props, Asked::Begin(Vec::new())),
-            None => self.tell("The draft can’t be opened", error),
+            None => self.tell("The draft couldn’t be opened", error),
         }
     }
 
@@ -279,8 +279,8 @@ impl Mail {
         if has(props, "is-sent") {
             // Only putting it into the folder has failed. Nobody should send it twice.
             self.tell(
-                "It was sent already",
-                "It is put into the folder of sent messages again.",
+                "This message was already sent",
+                "Mail is trying again to add it to the Sent folder.",
             );
             self.ask("send", &[val("id", &*id)], Asked::Other);
             return;
@@ -414,8 +414,11 @@ impl Mail {
         composer.is_sending = false;
         composer.due = Some(Instant::now() + AGAIN);
         composer.problem = match error {
-            "unhandled" => "The mail service isn’t there. This isn’t saved until it is.".to_owned(),
-            error => format!("This isn’t saved. {error}"),
+            "unhandled" => {
+                "The mail service isn’t running. Changes will be saved when it’s available."
+                    .to_owned()
+            }
+            error => format!("Changes couldn’t be saved. {error}"),
         };
         let mut props = vec![val("draft", &*composer.id)];
         props.extend(composer.all());
@@ -468,7 +471,7 @@ impl Mail {
             return;
         };
         if composer.now.fields[..3].iter().all(|f| f.trim().is_empty()) {
-            composer.problem = "Nobody gets this yet. Write an address above.".to_owned();
+            composer.problem = "Enter at least one recipient.".to_owned();
             return self.draw_composer(number);
         }
         composer.is_sending = true;
@@ -504,7 +507,7 @@ impl Mail {
             ];
             self.page(|page| {
                 page.put_with("notification", "sending", &note, |page| {
-                    page.put("action", "unsend", &[val("label", "Undo send")]);
+                    page.put("action", "unsend", &[val("label", "Undo Send")]);
                 });
             });
         }
@@ -517,7 +520,7 @@ impl Mail {
 
     pub fn not_sent(&mut self, number: u64, error: &str) {
         let Some(composer) = self.composers.get_mut(&number) else {
-            return self.tell("It wasn’t sent", error);
+            return self.tell("The message couldn’t be sent", error);
         };
         composer.is_sending = false;
         error.clone_into(&mut composer.problem);

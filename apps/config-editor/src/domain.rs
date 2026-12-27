@@ -32,9 +32,9 @@ pub fn is_name(name: &str) -> bool {
 /// What is wrong with the name of a key, if anything
 pub fn mistake(name: &str, is_in_table: bool) -> Option<&'static str> {
     match is_in_table {
-        _ if name.is_empty() => Some("It needs a name"),
-        true if name.chars().any(char::is_control) => Some("It can’t have a line break in it"),
-        false if !is_name(name) => Some("It can only have a–z, 0–9, -, _ and . in it"),
+        _ if name.is_empty() => Some("Enter a name"),
+        true if name.chars().any(char::is_control) => Some("Names can’t contain line breaks"),
+        false if !is_name(name) => Some("Names can only contain a–z, 0–9, -, _ and ."),
         _ => None,
     }
 }

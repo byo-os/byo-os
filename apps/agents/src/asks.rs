@@ -173,9 +173,9 @@ pub fn choices(value: &Value) -> Vec<Choice> {
         ) {
             (name, _) if !name.is_empty() => name,
             (_, Kind::Allow) => "Allow".to_owned(),
-            (_, Kind::AllowAlways) => "Always allow".to_owned(),
-            (_, Kind::Reject) => "Don’t allow".to_owned(),
-            (_, Kind::RejectAlways) => "Never allow".to_owned(),
+            (_, Kind::AllowAlways) => "Always Allow".to_owned(),
+            (_, Kind::Reject) => "Don’t Allow".to_owned(),
+            (_, Kind::RejectAlways) => "Never Allow".to_owned(),
         };
         Some(Choice { id, name, kind })
     };
@@ -344,7 +344,7 @@ impl Field {
     fn value(&self) -> Result<Option<Value>, String> {
         let title = &self.title;
         let missing = || match self.is_required {
-            true => Err(format!("“{title}” is missing.")),
+            true => Err(format!("“{title}” is required")),
             false => Ok(None),
         };
         match (&self.shape, &self.entered) {
@@ -353,8 +353,8 @@ impl Field {
                     return missing();
                 }
                 match text.chars().count() {
-                    count if count < *least => Err(format!("“{title}” is too short.")),
-                    count if count > *most => Err(format!("“{title}” is too long.")),
+                    count if count < *least => Err(format!("“{title}” is too short")),
+                    count if count > *most => Err(format!("“{title}” is too long")),
                     _ => Ok(Some(json!(text))),
                 }
             }
@@ -375,11 +375,11 @@ impl Field {
                     false => text.parse::<f64>().ok().map(|n| (n, json!(n))),
                 };
                 let Some((number, value)) = number.filter(|(n, _)| n.is_finite()) else {
-                    return Err(format!("“{title}” isn’t a number that fits."));
+                    return Err(format!("“{title}” isn’t a valid number"));
                 };
                 match number {
-                    n if n < *least => Err(format!("“{title}” has to be at least {least}.")),
-                    n if n > *most => Err(format!("“{title}” can’t be more than {most}.")),
+                    n if n < *least => Err(format!("“{title}” must be at least {least}")),
+                    n if n > *most => Err(format!("“{title}” must be at most {most}")),
                     _ => Ok(Some(value)),
                 }
             }
@@ -394,11 +394,9 @@ impl Field {
                 }
                 match on.len() {
                     count if count < *least => {
-                        Err(format!("Choose at least {least} for “{title}”."))
+                        Err(format!("Choose at least {least} for “{title}”"))
                     }
-                    count if count > *most => {
-                        Err(format!("Choose no more than {most} for “{title}”."))
-                    }
+                    count if count > *most => Err(format!("Choose at most {most} for “{title}”")),
                     _ => {
                         let ids = on.iter().filter_map(|i| Some(&all.get(*i)?.0));
                         Ok(Some(json!(ids.collect::<Vec<_>>())))

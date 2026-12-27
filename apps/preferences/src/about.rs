@@ -16,13 +16,9 @@ pub fn draw(facts: &Facts, page: &mut Page) {
         }
     });
     let links = [
-        ("device", "Everything that is in it", "Device Info"),
-        ("licenses", "Who made what is in BYO/OS", "Licenses"),
-        (
-            "config",
-            "All settings, also those without a page",
-            "Config Editor",
-        ),
+        ("device", "Hardware details", "Device Info"),
+        ("licenses", "Software licenses", "Licenses"),
+        ("config", "Advanced settings", "Config Editor"),
     ];
     card("more", "More", page, |page| {
         for (id, label, app) in links {

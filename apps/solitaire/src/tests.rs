@@ -246,7 +246,7 @@ fn hints() {
     t.app.game.table.stock.clear();
     t.app.game.table.waste.clear();
     t.app.game.table.fan = 0;
-    assert!(t.keys("h").contains("nothing left to do"));
+    assert!(t.keys("h").contains("No moves left"));
 }
 
 #[test]
@@ -403,7 +403,7 @@ fn winning() {
     assert_eq!(out.matches("class=hidden").count(), 1, "{out}");
     let out = t.click(Pile::Stock, 0);
     assert!(out.contains("-buffer traces"), "{out}");
-    assert!(out.contains("You have won!"), "{out}");
+    assert!(out.contains("You Won"), "{out}");
     let out = t.send("!press 0 again button=yes");
     assert!(out.contains("-alert again"), "{out}");
     assert!(t.app.game.is_new());
@@ -415,7 +415,7 @@ fn winning_without_motion() {
     t.send("+appearance settings:look reduced-motion");
     t.app.game = almost_won(Rules::default());
     t.keys("a");
-    assert!(t.wait(500).contains("You have won!"));
+    assert!(t.wait(500).contains("You Won"));
 }
 
 #[test]
@@ -426,7 +426,7 @@ fn all_cards_fall() {
     t.wait(500);
     for frame in 1.. {
         assert!(frame < 20_000);
-        if t.send(&format!(".frame {frame}")).contains("You have won!") {
+        if t.send(&format!(".frame {frame}")).contains("You Won") {
             break;
         }
     }

@@ -237,7 +237,7 @@ fn point(props: &[Prop]) -> Point {
 
 /// Make a file of a picture, which takes a moment.
 fn save(shared: &Shared, seat: String, folder: Option<&Path>) -> Result<Saved, String> {
-    let failed = |e: String| format!("The picture can't be saved: {e}");
+    let failed = |e: String| format!("The screenshot couldn’t be saved: {e}");
     let picture = shared.read().map_err(|e| failed(e.to_string()))?;
     let data = picture::to_png(&picture, shared.scale).map_err(|e| failed(e.to_string()))?;
     let path = folder.map(|folder| {
@@ -559,7 +559,7 @@ impl Capture {
     fn got_picture(&mut self, props: &[Prop], seat: String, is_copy: bool) {
         let shared = match Shared::parse(props) {
             Ok(shared) => shared,
-            Err(e) => return self.note("There is no picture", &e),
+            Err(e) => return self.note("The screenshot couldn’t be taken", &e),
         };
         let is_copy = is_copy || self.settings.save_to == "clipboard";
         let folder = (!is_copy).then(|| names::folder(&self.settings.save_to));
@@ -814,22 +814,22 @@ impl Capture {
         let paths = [val("paths", path.to_string_lossy())];
         match name {
             "open" => {
-                let failed = Asked::Other("Nothing here opens this");
+                let failed = Asked::Other("No app is installed that can open this file");
                 self.ask("open", "apps:opener", &paths, failed);
             }
             "show" => {
-                let failed = Asked::Other("Files can't be opened");
+                let failed = Asked::Other("Files couldn’t be opened");
                 self.ask("launch", "apps:byo-explorer", &paths, failed);
             }
             // As a file, it isn't read before someone needs it.
             "copy" if is_video => self.copy_file(&path, seat),
             "copy" => match std::fs::read(&path) {
                 Ok(data) => self.copy(&data, seat),
-                Err(e) => self.note("The picture can't be copied", &e.to_string()),
+                Err(e) => self.note("The screenshot couldn’t be copied", &e.to_string()),
             },
             "delete" => {
                 if let Err(e) = trash::put(&path) {
-                    self.note("This can't be moved to the trash", &e.to_string());
+                    self.note("The file couldn’t be moved to the Trash", &e.to_string());
                 }
             }
             _ => return,
@@ -848,7 +848,7 @@ impl Capture {
         };
         match make() {
             Ok(file) => self.offer(file, "image/png", seat),
-            Err(e) => self.note("The picture can't be copied", &e.to_string()),
+            Err(e) => self.note("The screenshot couldn’t be copied", &e.to_string()),
         }
     }
 
@@ -860,7 +860,7 @@ impl Capture {
         };
         match make() {
             Ok(file) => self.offer(file, "text/uri-list", seat),
-            Err(e) => self.note("The video can't be copied", &e.to_string()),
+            Err(e) => self.note("The recording couldn’t be copied", &e.to_string()),
         }
     }
 
@@ -974,7 +974,10 @@ impl Capture {
 
     fn record(&mut self, what: &What) {
         if self.recording.is_some() {
-            return self.note("One recording at a time", "Stop the one that runs first.");
+            return self.note(
+                "A recording is already in progress",
+                "Stop it before you start a new one.",
+            );
         }
         let folder = match self.settings.save_to.as_str() {
             // There is no use for a video there.
@@ -993,7 +996,7 @@ impl Capture {
         let tell = move |said| drop(sender.send(Input::Said(number, said)));
         let recorder = match Recorder::start(options, tell) {
             Ok(recorder) => recorder,
-            Err(e) => return self.note("The screen can't be recorded", &e.to_string()),
+            Err(e) => return self.note("The screen can’t be recorded", &e.to_string()),
         };
         let area = match what {
             What::Area(area) => Some(*area),
@@ -1019,7 +1022,7 @@ impl Capture {
                 val("title", "Screen recording"),
                 icon,
                 val("status", "active"),
-                val("tooltip", "Stop recording"),
+                val("tooltip", "Stop Recording"),
                 flag("has-menu"),
             ];
             page.put("tray-item", "sign", &props);
@@ -1077,7 +1080,7 @@ impl Capture {
                 recording.next = now + Duration::from_secs(1);
             }
             Err(e) => {
-                self.note("The recording has stopped", &e);
+                self.note("The recording was stopped", &e);
                 self.stop();
             }
         }
@@ -1089,7 +1092,7 @@ impl Capture {
         };
         match said {
             Said::Next => recording.is_ready = true,
-            Said::Warning(text) => self.note("About the recording", &text),
+            Said::Warning(text) => self.note("Screen recording", &text),
             Said::Done(result) => {
                 self.stop();
                 let has_task = self.recording.take().is_some_and(|r| r.has_task);
@@ -1099,7 +1102,7 @@ impl Capture {
                 match result {
                     Ok(Some((path, picture))) => self.show(path, &picture.shrink(400), true),
                     Ok(None) => {}
-                    Err(e) => self.note("The recording can't be saved", &e),
+                    Err(e) => self.note("The recording couldn’t be saved", &e),
                 }
             }
         }
@@ -1114,8 +1117,8 @@ impl Capture {
         // What has changed meanwhile should be on the video at once.
         recording.last.clear();
         let text = match recording.is_paused {
-            true => "The recording is paused",
-            false => "Stop recording",
+            true => "Recording Paused",
+            false => "Stop Recording",
         };
         self.page(|page| page.patch("tray-item", "sign", &[val("tooltip", text)]));
     }
@@ -1204,7 +1207,7 @@ impl Capture {
             ("save", "other") => {
                 let props = [
                     val("mode", "folder"),
-                    val("title", "Where to save pictures and videos of the screen"),
+                    val("title", "Choose a Folder for Screenshots and Recordings"),
                 ];
                 // The dialog is a window, which has to be in front.
                 self.close();
@@ -1469,15 +1472,15 @@ impl Capture {
         match input {
             Input::Commands(commands) => commands.into_iter().for_each(|c| self.command(c)),
             Input::Saved(Ok(saved)) => self.saved(saved),
-            Input::Saved(Err(e)) => self.note("There is no picture", &e),
+            Input::Saved(Err(e)) => self.note("The screenshot couldn’t be taken", &e),
             Input::Said(number, said) => self.said(number, said),
             Input::Screen(number, screen) => self.got_colors(number, screen),
             Input::Inputs(inputs) => self.inputs = inputs,
             Input::Recovered(paths) => {
                 for path in paths {
                     let name = path.file_name().unwrap_or_default().to_string_lossy();
-                    let text = format!("“{name}” is what there was before something went wrong.");
-                    self.note("A recording was recovered", &text);
+                    let text = format!("“{name}” contains everything up to the interruption.");
+                    self.note("Screen recording recovered", &text);
                 }
             }
             Input::End => {}
@@ -1511,10 +1514,7 @@ impl Capture {
                 .is_some_and(|s| now - s >= Duration::from_secs(1))
         {
             recording.has_task = true;
-            let props = [
-                val("title", "Saving the recording of the screen"),
-                val("app-id", APP),
-            ];
+            let props = [val("title", "Saving screen recording"), val("app-id", APP)];
             self.page(|page| page.put("task", "saving", &props));
         }
         self.next_frame();

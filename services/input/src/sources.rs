@@ -51,13 +51,13 @@ pub static SOURCES: [Source; 7] = [
     },
     Source {
         id: "korean",
-        name: "Korean (2-set)",
+        name: "Korean (2-Set)",
         lang: "ko",
         needs: None,
     },
     Source {
         id: "korean-3",
-        name: "Korean (3-set)",
+        name: "Korean (3-Set)",
         lang: "ko",
         needs: None,
     },
@@ -69,19 +69,19 @@ pub static SOURCES: [Source; 7] = [
     },
     Source {
         id: "pinyin",
-        name: "Chinese, simplified (Pinyin)",
+        name: "Chinese, Simplified (Pinyin)",
         lang: "zh-Hans",
         needs: Some(Needs::Chinese),
     },
     Source {
         id: "pinyin-traditional",
-        name: "Chinese, traditional (Pinyin)",
+        name: "Chinese, Traditional (Pinyin)",
         lang: "zh-Hant",
         needs: Some(Needs::Chinese),
     },
     Source {
         id: "zhuyin",
-        name: "Chinese, traditional (Zhuyin)",
+        name: "Chinese, Traditional (Zhuyin)",
         lang: "zh-Hant",
         needs: Some(Needs::Chinese),
     },

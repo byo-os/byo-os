@@ -1,7 +1,7 @@
 [Desktop Entry]
 Type=Application
 Name=About This Computer
-Comment=What this computer is, and which version of BYO/OS it has
+Comment=Show details about this computer and its version of BYO/OS
 Icon=computer
 Exec=byo-about
 StartupWMClass=org.byo.About

@@ -247,7 +247,7 @@ impl App {
 
     fn insert(&mut self, text: &str) {
         if !self.calculator.paste(text) {
-            self.note = Some("Can’t be pasted here");
+            self.note = Some("Can’t paste this here");
         }
     }
 

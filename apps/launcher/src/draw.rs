@@ -238,7 +238,7 @@ pub fn dock(launcher: &mut Launcher, items: &[Item], minis: &[(usize, String)]) 
             all_icon(page);
             page.view("all-dot", "w-1 h-1", |_| ());
             let has_tip = launcher.is_all_hovered && !launcher.is_open && !is_carrying;
-            tip(id, "All apps", has_tip, side, page);
+            tip(id, "All Apps", has_tip, side, page);
         });
     })];
     let mut was_kept = true;
@@ -369,20 +369,20 @@ fn emerging(side: Side, at: f64, middle: f64, far: f64) -> [Prop; 3] {
 
 /// The kinds of apps: a name, an icon, and the categories that they have in their files
 pub const KINDS: [(&str, &str, &[&str]); 9] = [
-    ("All apps", "sf:square.grid.2x2.fill", &[]),
+    ("All Apps", "sf:square.grid.2x2.fill", &[]),
     ("Internet", "sf:globe", &["Network"]),
     ("Office", "sf:doc.text.fill", &["Office"]),
     ("Graphics", "sf:paintbrush.fill", &["Graphics"]),
     (
-        "Sound and video",
+        "Audio and Video",
         "sf:music.note",
         &["AudioVideo", "Audio", "Video"],
     ),
     ("Development", "sf:hammer.fill", &["Development"]),
     ("Games", "sf:gamecontroller.fill", &["Game"]),
-    ("Learning", "sf:book.fill", &["Education", "Science"]),
+    ("Education", "sf:book.fill", &["Education", "Science"]),
     (
-        "Tools",
+        "Utilities",
         "sf:gearshape.fill",
         &["Utility", "System", "Settings"],
     ),
@@ -568,7 +568,7 @@ pub fn choose(launcher: &Launcher, found: &[Found], page: &mut Page) {
     page.patch_with("view", "results", |page| {
         let class = format!("w-full p-6 {shown} flex-row justify-center");
         page.view("nothing", &class, |page| {
-            page.text("nothing-text", "Nothing was found", "text-sm text-fg-muted");
+            page.text("nothing-text", "No results", "text-sm text-fg-muted");
         });
     });
 }
@@ -798,7 +798,7 @@ pub fn results(launcher: &Launcher, found: &[Found]) -> Vec<Part> {
                 let app = window.and_then(|w| launcher.app_of(w));
                 let of = app.map_or("", |a| text(a, "name"));
                 let title = window.map_or("", |w| text(w, "title"));
-                (title.to_owned(), format!("Open window  {of}"))
+                (title.to_owned(), format!("Open window of {of}"))
             }
             Found::File(path, snippet) => {
                 let folder = path.parent().map(place).unwrap_or_default();

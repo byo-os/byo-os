@@ -165,7 +165,7 @@ fn changing_the_source() {
         "+state person-c_s seat=c:s source=korean previous=abc",
     );
     has(&out, "@tray-item source");
-    has(&out, "title=\"한 Korean (2-set)\"");
+    has(&out, "title=\"한 Korean (2-Set)\"");
     // It says so where one types, for a moment.
     has(&t.focus(), "?text-context 0 a:f seat=c:s");
     let out = t.place([0, 0]);
@@ -302,15 +302,18 @@ fn without_a_dictionary() {
     t.wait(2000);
     t.type_in("ni");
     // Nobody knows yet.
-    lacks(&t.place([1, 0]), "There is no");
+    lacks(&t.place([1, 0]), "dictionary isn’t installed");
     t.service.loaded(Words::default());
     let out = t.send("");
-    has(&out, "There is no Chinese dictionary");
+    has(&out, "The Chinese dictionary isn’t installed");
     has(&out, "+button c1-fetch label=Download");
     has(&out, "missing=Chinese");
     t.wishes.take();
     let out = t.send("!press 0 c1-fetch seat=c:s");
-    has(&out, "+task fetching title=Dictionaries status=Chinese");
+    has(
+        &out,
+        "+task fetching title=\"Downloading dictionaries\" status=Chinese",
+    );
     has(&out, "fetching");
     assert_eq!(t.wishes.take(), ["fetch"]);
     t.service.fetched(Progress {
@@ -319,7 +322,7 @@ fn without_a_dictionary() {
     });
     let out = t.send("");
     has(&out, "done=10 total=40 unit=bytes");
-    has(&out, "25 %");
+    has(&out, "25%");
     // It failed, and one can try it again.
     t.service.fetch_ended(Err("No network".into()));
     has(&t.send(""), "state=failed");

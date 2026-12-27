@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Solitaire
-GenericName=Card game
-Comment=Put all cards in order, by yourself
+GenericName=Card Game
+Comment=The classic Klondike card game
 Keywords=game;cards;klondike;patience;vegas;
 Icon=org.byo.Solitaire
 X-BYO-Icon=org.byo.Solitaire
@@ -14,7 +14,7 @@ OnlyShowIn=BYO;
 Actions=new;settings;
 
 [Desktop Action new]
-Name=Deal again
+Name=New Game
 Exec=byo-solitaire
 
 [Desktop Action settings]

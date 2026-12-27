@@ -606,7 +606,7 @@ fn crashes() {
     has_no(&t.send(&ended(2)), "+notification");
     t.send("?launch 2 wine");
     run(&mut t, 2, false);
-    has(&t.send(&ended(3)), "“Wine” could not be opened");
+    has(&t.send(&ended(3)), "“Wine” couldn’t be opened");
     let out = t.send("!activate 1 crash3-reopen");
     has(&out, "?start 3");
     has(&out, "-notification crash3");

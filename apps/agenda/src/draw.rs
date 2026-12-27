@@ -30,8 +30,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
     (
         "File",
         &[
-            ("new", "New event", "Ctrl+N"),
-            ("calendar", "New calendar", "Ctrl+Shift+N"),
+            ("new", "New Event", "Ctrl+N"),
+            ("calendar", "New Calendar", "Ctrl+Shift+N"),
             LINE_ITEM,
             ("import", "Import…", "Ctrl+O"),
             ("share", "Share…", ""),
@@ -47,9 +47,9 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("undo", "Undo", "Ctrl+Z"),
             ("redo", "Redo", "Ctrl+Shift+Z"),
             LINE_ITEM,
-            ("delete", "Delete event", ""),
+            ("delete", "Delete Event", ""),
             LINE_ITEM,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -63,8 +63,8 @@ pub const MENUS: [(&str, &[Item]); 3] = [
             ("previous", "Previous", "Ctrl+Left"),
             ("next", "Next", "Ctrl+Right"),
             LINE_ITEM,
-            ("toolbar", "Customize toolbar…", ""),
-            ("full", "Full screen", "Ctrl+Shift+F"),
+            ("toolbar", "Customize Toolbar…", ""),
+            ("full", "Full Screen", "Ctrl+Shift+F"),
         ],
     ),
 ];
@@ -209,7 +209,7 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         })
     };
     let steps = Part::new("button-group", "steps", |id, page| {
-        let props = [val("label", "Go"), flag("separators")];
+        let props = [val("label", "Navigation"), flag("separators")];
         page.put_with("button-group", id, &props, |page| {
             for (name, icon, label) in [
                 ("previous", "sf:chevron.left fd:go-previous", "Previous"),
@@ -257,10 +257,10 @@ fn bar(agenda: &Agenda) -> Vec<Part> {
         steps,
         modes,
         find,
-        button("new", "sf:plus fd:list-add", "New event", None),
+        button("new", "sf:plus fd:list-add", "New Event", None),
         share::button("do-share", agenda.chosen.is_some()),
         // For those who want them
-        button("calendar-new", calendar, "New calendar", hidden()),
+        button("calendar-new", calendar, "New Calendar", hidden()),
         button("import", import, "Import…", hidden()),
         button(
             "undo",
@@ -479,7 +479,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             );
             if !event.at.is_empty() {
                 let props = [
-                    val("options", "one=This one\nfollowing=And later\nall=All"),
+                    val("options", "one=Only this\nfollowing=Future\nall=All"),
                     val("value", agenda.scope),
                     val("events", "change"),
                     val("class", "w-full"),
@@ -487,7 +487,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page.put("segmented", "in-scope", &props);
             }
             field(page, "title", &event.title, "Title", &wide);
-            field(page, "place", &event.place, "Place", &wide);
+            field(page, "place", &event.place, "Location", &wide);
             row(page, "whole", "All day", &|page| {
                 let mut props = vec![
                     val("checked", event.is_all_day.to_string()),
@@ -497,7 +497,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                 page.put("switch", "in-whole", &props);
             });
             let time = |time: jiff::civil::DateTime| time.strftime("%H:%M").to_string();
-            row(page, "from", "From", &|page| {
+            row(page, "from", "Starts", &|page| {
                 field(
                     page,
                     "from-day",
@@ -509,7 +509,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     field(page, "from-time", &time(event.start), "", &short);
                 }
             });
-            row(page, "to", "To", &|page| {
+            row(page, "to", "Ends", &|page| {
                 let last = if event.is_all_day {
                     event.last()
                 } else {
@@ -524,7 +524,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             row(page, "repeat", "Repeat", &|page| {
                 let mut options: Vec<_> = words::RULES.iter().map(|r| (r.0, r.1)).collect();
                 if !options.iter().any(|o| o.0 == every) {
-                    options.push((&every, "As it is"));
+                    options.push((&every, "Custom"));
                 }
                 // An equals sign would end the value.
                 let lines = options
@@ -541,7 +541,7 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
             });
             if !every.is_empty() {
                 row(page, "until", "Until", &|page| {
-                    field(page, "until", &end, "A day, or 5 times", &flexible);
+                    field(page, "until", &end, "Date or “5 times”", &flexible);
                 });
             }
             row(page, "calendar", "Calendar", &|page| {
@@ -557,33 +557,33 @@ fn form(agenda: &Agenda, event: &Event) -> Part {
                     &event.calendar,
                 );
             });
-            row(page, "remind", "Remind", &|page| {
+            row(page, "remind", "Alert", &|page| {
                 let mut options: Vec<(String, String)> = match event.is_all_day {
                     // At 9 on the day itself, the day before, and a week before
                     true => vec![
-                        ("-540", "On that day"),
-                        ("900", "The day before"),
-                        ("9540", "A week before"),
+                        ("-540", "On day of event"),
+                        ("900", "1 day before"),
+                        ("9540", "1 week before"),
                     ],
                     false => vec![
-                        ("0", "When it starts"),
+                        ("0", "At time of event"),
                         ("5", "5 minutes before"),
                         ("10", "10 minutes before"),
                         ("30", "30 minutes before"),
-                        ("60", "An hour before"),
-                        ("1440", "A day before"),
+                        ("60", "1 hour before"),
+                        ("1440", "1 day before"),
                     ],
                 }
                 .into_iter()
                 .map(|(a, b)| (a.to_owned(), b.to_owned()))
                 .collect();
-                options.insert(0, ("none".into(), "Never".into()));
+                options.insert(0, ("none".into(), "None".into()));
                 let now = match details.remind.as_str() {
                     "" => "none",
                     now => now,
                 };
                 if !options.iter().any(|o| o.0 == now) {
-                    options.push((now.to_owned(), "As it is".into()));
+                    options.push((now.to_owned(), "Custom".into()));
                 }
                 let lines = options.iter().map(|(a, b)| format!("{a}={b}"));
                 select(page, "remind", &lines.collect::<Vec<_>>().join("\n"), now);
@@ -636,7 +636,7 @@ fn dragged(agenda: &Agenda) -> Vec<Event> {
             id: "new".into(),
             at: String::new(),
             calendar: String::new(),
-            title: "New event".into(),
+            title: "New Event".into(),
             place: String::new(),
             start: *from.min(to),
             end: *from.max(to),
@@ -1062,7 +1062,7 @@ fn results(agenda: &Agenda) -> Part {
     Part::new("scroll-view", "results-scroll", |_, page| {
         page.scroll("results", "absolute inset-0", "flex-col p-2", |page| {
             if agenda.results.is_empty() {
-                page.text("no-results", "Nothing was found", "text-sm text-fg-muted p-3");
+                page.text("no-results", "No Results", "text-sm text-fg-muted p-3");
             }
             for (i, event) in agenda.results.iter().enumerate() {
                 let props = [

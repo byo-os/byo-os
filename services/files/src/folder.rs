@@ -236,10 +236,12 @@ impl Folders {
                 std::thread::sleep(Duration::from_millis(200));
             }
             let content = read(&path).map_err(|e| match e.kind() {
-                io::ErrorKind::NotFound => "This folder doesn't exist".to_owned(),
-                io::ErrorKind::PermissionDenied => "You aren't allowed to see this".to_owned(),
-                io::ErrorKind::NotADirectory => "This isn't a folder".to_owned(),
-                _ => format!("This folder can't be read: {e}"),
+                io::ErrorKind::NotFound => "This folder doesn’t exist".to_owned(),
+                io::ErrorKind::PermissionDenied => {
+                    "You don’t have permission to open this folder".to_owned()
+                }
+                io::ErrorKind::NotADirectory => "This isn’t a folder".to_owned(),
+                _ => format!("This folder can’t be opened: {e}"),
             });
             let _ = sender.send(Input::Read(path, content));
         });
@@ -377,19 +379,21 @@ pub fn describe_kind(kind: &str) -> String {
     let what = match (group, rest) {
         _ if kind == FOLDER => return "Folder".to_owned(),
         _ if kind == types::UNKNOWN => return "File".to_owned(),
-        ("text", "plain") => return "Text".to_owned(),
+        ("text", "plain") => return "Plain text".to_owned(),
         ("application", "pdf") => return "PDF document".to_owned(),
-        ("application", "x-executable" | "x-pie-executable") => return "Program".to_owned(),
-        ("application", "x-desktop") => return "Starts an app".to_owned(),
+        ("application", "x-executable" | "x-pie-executable") => {
+            return "Executable file".to_owned();
+        }
+        ("application", "x-desktop") => return "Application".to_owned(),
         ("application", r) if r.contains("wordprocessing") || r.ends_with("msword") => {
             return "Text document".to_owned();
         }
         ("application", r) if r.contains("opendocument.text") => return "Text document".to_owned(),
         ("application", r) if r.contains("spreadsheet") || r.contains("excel") => {
-            return "Table".to_owned();
+            return "Spreadsheet".to_owned();
         }
         ("application", r) if r.contains("presentation") || r.contains("powerpoint") => {
-            return "Slides".to_owned();
+            return "Presentation".to_owned();
         }
         ("application", r)
             if ["zip", "tar", "7z", "rar", "compress"]
@@ -398,11 +402,11 @@ pub fn describe_kind(kind: &str) -> String {
         {
             return "Archive".to_owned();
         }
-        ("image", _) => "picture",
+        ("image", _) => "image",
         ("video", _) => "video",
-        ("audio", _) => "music",
+        ("audio", _) => "audio",
         ("font", _) => "font",
-        ("text", _) => "text",
+        ("text", _) => "text file",
         _ => "file",
     };
     // Long ones are names of companies and so on.
@@ -507,10 +511,10 @@ pub fn describe_time(time: Option<SystemTime>, now: &jiff::Zoned) -> String {
     };
     let day = time.date();
     if day == now.date() {
-        return time.strftime("Today %H:%M").to_string();
+        return time.strftime("Today at %H:%M").to_string();
     }
     if Some(day) == now.date().yesterday().ok() {
-        return time.strftime("Yesterday %H:%M").to_string();
+        return time.strftime("Yesterday at %H:%M").to_string();
     }
     match day.year() == now.year() {
         true => time.strftime("%-d %b %H:%M").to_string(),
@@ -745,9 +749,9 @@ mod tests {
     fn kinds() {
         for (kind, name) in [
             (FOLDER, "Folder"),
-            ("image/svg+xml", "SVG picture"),
+            ("image/svg+xml", "SVG image"),
             ("application/x-xz-compressed-tar", "Archive"),
-            ("text/x-python", "PYTHON text"),
+            ("text/x-python", "PYTHON text file"),
             ("application/vnd.oasis.opendocument.text", "Text document"),
             ("application/x-some-very-long-name", "File"),
         ] {
@@ -776,8 +780,8 @@ mod tests {
             let time: jiff::Timestamp = t.parse().unwrap();
             describe_time(Some(time.into()), &now)
         };
-        assert_eq!(time("2026-12-25T01:02:00Z"), "Today 01:02");
-        assert_eq!(time("2026-12-24T01:02:00Z"), "Yesterday 01:02");
+        assert_eq!(time("2026-12-25T01:02:00Z"), "Today at 01:02");
+        assert_eq!(time("2026-12-24T01:02:00Z"), "Yesterday at 01:02");
         assert_eq!(time("2026-11-04T01:02:00Z"), "4 Nov 01:02");
         assert_eq!(time("2025-11-04T01:02:00Z"), "4 Nov 2025");
     }

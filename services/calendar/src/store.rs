@@ -577,8 +577,15 @@ fn new_id() -> String {
     bytes.iter().map(|b| format!("{b:02x}")).collect()
 }
 
+fn invalid(why: &str) -> io::Error {
+    io::Error::new(io::ErrorKind::NotFound, why)
+}
+
 fn not_found(what: &str) -> io::Error {
-    io::Error::new(io::ErrorKind::NotFound, format!("there is no such {what}"))
+    io::Error::new(
+        io::ErrorKind::NotFound,
+        format!("The {what} doesn’t exist."),
+    )
 }
 
 fn is_ics(path: &Path) -> bool {
@@ -794,7 +801,7 @@ struct Series {
 impl Series {
     fn start(&self) -> io::Result<Time> {
         let start = self.main.line("DTSTART").and_then(Time::parse);
-        start.ok_or_else(|| not_found("time"))
+        start.ok_or_else(|| invalid("The event has no start time."))
     }
 
     /// Change all of it. `at` is the one that someone sees.
@@ -1247,7 +1254,7 @@ impl Store {
         let mut all = self.calendars.iter();
         let is_it = |c: &Calendar| id.map_or_else(|| c.is_calendar(), |id| c.id == id);
         let found = all.position(|c| !c.is_read_only && is_it(c));
-        found.ok_or_else(|| not_found("calendar that can be changed"))
+        found.ok_or_else(|| invalid("There’s no calendar that can be changed."))
     }
 
     /// Put events into a calendar, instead of those with the same IDs.
@@ -1361,7 +1368,9 @@ impl Store {
 
     /// Make a new event. Returns its ID.
     pub fn add(&mut self, change: &Change) -> io::Result<String> {
-        let (start, end, is_all_day) = change.time.ok_or_else(|| not_found("time"))?;
+        let (start, end, is_all_day) = change
+            .time
+            .ok_or_else(|| invalid("The event has no start time."))?;
         let calendar = self.writable(change.calendar.as_deref())?;
         let id = new_id();
         let mut event = Component::new("VEVENT");
@@ -1447,7 +1456,7 @@ impl Store {
     /// Copy what is in a file into a calendar. Returns how many events there were.
     pub fn import(&mut self, path: &Path, calendar: Option<&str>) -> io::Result<usize> {
         let place = self.writable(calendar)?;
-        let file = File::read(path).ok_or_else(|| not_found("file"))?;
+        let file = File::read(path).ok_or_else(|| invalid("The file couldn’t be read."))?;
         let all = events(&file.roots);
         let count = all.len();
         for (id, event) in all {

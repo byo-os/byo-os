@@ -5,14 +5,14 @@ use byo_kit::settings::{Card, Control, setting};
 pub const DOMAIN: &str = "agents";
 
 /// Which ones there are is only known later.
-const AGENTS: Control = Control::Select(&[("", "The last one")]);
+const AGENTS: Control = Control::Select(&[("", "Last used")]);
 
 pub static CARDS: [Card; 2] = [
     Card {
         title: "New sessions",
         settings: &[
             setting("agent", "", "Agent", "", AGENTS),
-            setting("folder", "", "Folder", "", Control::Folder("The last one")),
+            setting("folder", "", "Folder", "", Control::Folder("Last used")),
         ],
     },
     Card {
@@ -21,15 +21,15 @@ pub static CARDS: [Card; 2] = [
             setting(
                 "thoughts",
                 "false",
-                "Show what agents think",
+                "Show the agent’s thoughts",
                 "",
                 Control::Switch,
             ),
             setting(
                 "notify",
                 "true",
-                "Say when an agent waits",
-                "If its session can’t be seen",
+                "Notify when an agent is waiting",
+                "Only if its session isn’t visible",
                 Control::Switch,
             ),
         ],

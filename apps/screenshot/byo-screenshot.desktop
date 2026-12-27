@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Screenshot
-GenericName=Pictures and videos of the screen
-Comment=Capture the screen, a window or a part of it, or record it
+GenericName=Screenshots and Screen Recording
+Comment=Take screenshots and record the screen
 Keywords=screenshot;screen;capture;record;recorder;recording;video;snapshot;picture;
 Icon=org.byo.Screenshot
 X-BYO-Icon=sf:camera.viewfinder
@@ -14,21 +14,21 @@ OnlyShowIn=BYO;
 Actions=screen;window;area;record-screen;record-area;
 
 [Desktop Action screen]
-Name=Capture the screen
+Name=Capture Entire Screen
 Exec=byo-screenshot screen
 
 [Desktop Action window]
-Name=Capture a window
+Name=Capture Selected Window
 Exec=byo-screenshot window
 
 [Desktop Action area]
-Name=Capture a part of the screen
+Name=Capture Selected Portion
 Exec=byo-screenshot area
 
 [Desktop Action record-screen]
-Name=Record the screen
+Name=Record Entire Screen
 Exec=byo-screenshot record-screen
 
 [Desktop Action record-area]
-Name=Record a part of the screen
+Name=Record Selected Portion
 Exec=byo-screenshot record-area

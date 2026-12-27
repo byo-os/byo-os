@@ -13,17 +13,14 @@ const TIMES: Control = Control::Select(&[
 ]);
 
 const DELAYS: Control = Control::Select(&[
-    ("0", "Not at all"),
-    ("5", "For 5 seconds"),
-    ("10", "For 10 seconds"),
-    ("30", "For 30 seconds"),
+    ("0", "Off"),
+    ("5", "5 seconds"),
+    ("10", "10 seconds"),
+    ("30", "30 seconds"),
 ]);
 
-const PICTURES: Control = Control::Select(&[
-    ("always", "Always"),
-    ("ask", "If I ask for them"),
-    ("never", "Never"),
-]);
+const PICTURES: Control =
+    Control::Select(&[("always", "Always"), ("ask", "Ask"), ("never", "Never")]);
 
 pub static CARDS: [Card; 3] = [
     Card {
@@ -32,14 +29,14 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "check-every",
                 "5",
-                "Get new mail",
-                "Only if the server doesn’t say when there is some",
+                "Check for new mail",
+                "For servers that don’t announce new mail",
                 TIMES,
             ),
             setting(
                 "notify",
                 "true",
-                "Notifications about new mail",
+                "Notifications for new mail",
                 "",
                 Control::Switch,
             ),
@@ -51,27 +48,21 @@ pub static CARDS: [Card; 3] = [
             setting(
                 "conversations",
                 "true",
-                "Show conversations as one",
+                "Organize by conversation",
                 "",
                 Control::Switch,
             ),
             setting(
                 "pictures",
                 "ask",
-                "Load pictures of websites",
-                "Senders can see from them that you read their mail",
+                "Load remote images",
+                "Senders can tell when you read their messages",
                 PICTURES,
             ),
         ],
     },
     Card {
-        title: "Writing",
-        settings: &[setting(
-            "send-delay",
-            "10",
-            "Sending can be undone",
-            "",
-            DELAYS,
-        )],
+        title: "Composing",
+        settings: &[setting("send-delay", "10", "Undo send delay", "", DELAYS)],
     },
 ];

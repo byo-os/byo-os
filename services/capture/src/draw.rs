@@ -21,23 +21,27 @@ static MODES: [(Mode, &str, &str); 5] = [
     (
         Mode::Screen,
         "sf:menubar.dock.rectangle fd:video-display",
-        "Capture the screen",
+        "Capture Entire Screen",
     ),
-    (Mode::Window, "sf:rectangle fd:window", "Capture a window"),
+    (
+        Mode::Window,
+        "sf:rectangle fd:window",
+        "Capture Selected Window",
+    ),
     (
         Mode::Area,
         "sf:rectangle.dashed fd:edit-select-all",
-        "Capture a part of the screen",
+        "Capture Selected Portion",
     ),
     (
         Mode::RecordScreen,
         "sf:menubar.dock.rectangle.badge.record fd:media-record",
-        "Record the screen",
+        "Record Entire Screen",
     ),
     (
         Mode::RecordArea,
         "sf:rectangle.dashed.badge.record fd:camera-video",
-        "Record a part of the screen",
+        "Record Selected Portion",
     ),
 ];
 
@@ -232,7 +236,7 @@ fn bar(tool: &Tool, settings: &Settings) -> Part {
                         }
                     });
                 }
-                page.put("button", "do-options", &[val("label", "Settings")]);
+                page.put("button", "do-options", &[val("label", "Options")]);
                 let mut props = vec![val("variant", "primary")];
                 let name = match (tool.mode.records(), settings.timer) {
                     (true, _) => "Record".to_owned(),
@@ -286,7 +290,7 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
     props.extend((!seat.is_empty()).then(|| val("seat", seat)));
     page.put_with("popup", "options", &props, |page| {
         let mut items = Items(page);
-        items.title("title-save", "Save to");
+        items.title("title-save", "Save To");
         let own = settings.save_to.strip_prefix('/');
         let own = own.map(|path| path.rsplit('/').next().unwrap_or(path));
         for (name, label) in [
@@ -304,14 +308,12 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
         if let Some(own) = own {
             items.choice("save-own", "radio", &cut(own, 40), true);
         }
-        items.0.put(
-            "menu-item",
-            "save-other",
-            &[val("label", "Another folder…")],
-        );
+        items
+            .0
+            .put("menu-item", "save-other", &[val("label", "Other Folder…")]);
         items.line("line-timer");
         items.title("title-timer", "Timer");
-        for (seconds, label) in [(0, "None"), (5, "5 seconds"), (10, "10 seconds")] {
+        for (seconds, label) in [(0, "None"), (5, "5 Seconds"), (10, "10 Seconds")] {
             let is_chosen = settings.timer == seconds;
             items.choice(&format!("timer-{seconds}"), "radio", label, is_chosen);
         }
@@ -320,7 +322,7 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
             items.title("title-microphone", "Microphone");
             let chosen = settings.microphone.as_str();
             items.choice("microphone-none", "radio", "None", chosen == "none");
-            let label = "Default microphone";
+            let label = "Default Microphone";
             items.choice("microphone-default", "radio", label, chosen == "default");
             for (i, input) in inputs.iter().enumerate() {
                 let name = cut(&input.name, 50);
@@ -334,16 +336,16 @@ pub fn options(seat: &str, records: bool, settings: &Settings, inputs: &[Input],
             items.choice(
                 "on-computer-sound",
                 "checkbox",
-                "Record the sound of the computer",
+                "Record Computer Audio",
                 is_on,
             );
         }
         for (name, label, is_on) in [
-            ("pointer", "Show the pointer", settings.has_pointer),
-            ("shadow", "Windows with their shadow", settings.has_shadow),
+            ("pointer", "Show Pointer", settings.has_pointer),
+            ("shadow", "Include Window Shadows", settings.has_shadow),
             (
                 "thumbnail",
-                "Show a small picture afterwards",
+                "Show Floating Thumbnail",
                 settings.has_thumbnail,
             ),
         ] {
@@ -507,7 +509,7 @@ pub fn corner_menu(seat: &str, (x, y): (f64, f64), page: &mut Page) {
             page.put("menu-item", id, &[val("label", label)]);
         }
         page.put("menu-item", "corner-line", &[val("type", "separator")]);
-        let delete = [val("label", "Move to trash"), flag("danger")];
+        let delete = [val("label", "Move to Trash"), flag("danger")];
         page.put("menu-item", "corner-delete", &delete);
     });
 }
@@ -517,11 +519,11 @@ pub fn sign_menu(is_paused: bool, page: &mut Page) {
     page.patch_with("tray-item", "sign", |page| {
         page.put_with("menu", "sign-menu", &[], |page| {
             let hold = if is_paused { "Resume" } else { "Pause" };
-            for (id, label) in [("sign-stop", "Stop recording"), ("sign-pause", hold)] {
+            for (id, label) in [("sign-stop", "Stop Recording"), ("sign-pause", hold)] {
                 page.put("menu-item", id, &[val("label", label)]);
             }
             page.put("menu-item", "sign-line", &[val("type", "separator")]);
-            let delete = [val("label", "Throw the recording away"), flag("danger")];
+            let delete = [val("label", "Discard Recording"), flag("danger")];
             page.put("menu-item", "sign-discard", &delete);
         });
     });

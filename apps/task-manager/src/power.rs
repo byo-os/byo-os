@@ -61,8 +61,9 @@ pub struct Power {
     pub missing: Option<&'static str>,
 }
 
-const LOCKED: &str = "Total power isn’t available: only administrators can read it here.";
-const UNKNOWN: &str = "Total power isn’t available: this computer doesn’t measure it now.";
+const LOCKED: &str =
+    "Total power isn’t available. Only administrators can read it on this computer.";
+const UNKNOWN: &str = "Total power isn’t available. This computer doesn’t report it right now.";
 
 /// Tell what there is as long as someone wants to know it.
 pub fn watch(orders: &Receiver<bool>, tell: impl Fn(Power)) {
@@ -245,14 +246,14 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
         ("Model", model),
         ("Voltage", volts.map(|v| format!("{v:.1} V"))),
         ("Health", health.map(|(now, new)| describe_share(now / new))),
-        ("Charged", cycles.map(|c| format!("{c:.0} times"))),
+        ("Cycle count", cycles.map(|c| format!("{c:.0}"))),
     ];
     let is_on_battery = state == "Discharging";
     Some(Battery {
         level: number("capacity")?,
         state: match &*state {
             "Discharging" => "On battery".to_owned(),
-            "Not charging" => "Plugged in, but not charging".to_owned(),
+            "Not charging" => "Plugged in, not charging".to_owned(),
             _ => state,
         },
         is_charging,
@@ -263,7 +264,7 @@ fn battery_from(read: &dyn Fn(&str) -> Option<String>) -> Option<Battery> {
 }
 
 fn describe_share(share: f64) -> String {
-    format!("{:.0} %", share * 100.0)
+    format!("{:.0}%", share * 100.0)
 }
 
 fn known<const N: usize>(facts: [(&str, Option<String>); N]) -> Vec<Fact> {
@@ -304,7 +305,7 @@ fn parse_ioreg(text: &str) -> (Option<Battery>, Option<f64>) {
         (true, _) => "Charging",
         (_, false) => "On battery",
         _ if is("FullyCharged") => "Full",
-        _ => "Plugged in, but not charging",
+        _ => "Plugged in, not charging",
     };
     let health = number("AppleRawMaxCapacity").zip(number("DesignCapacity"));
     let health = health.filter(|(_, new)| *new > 0.0);
@@ -315,8 +316,8 @@ fn parse_ioreg(text: &str) -> (Option<Battery>, Option<f64>) {
             health.map(|(now, new)| describe_share((now / new).min(1.0))),
         ),
         (
-            "Charged",
-            number("CycleCount").map(|c| format!("{c:.0} times")),
+            "Cycle count",
+            number("CycleCount").map(|c| format!("{c:.0}")),
         ),
     ];
     // 65535 means that it doesn't know yet.
@@ -394,8 +395,8 @@ pub fn describe_watts(watts: f64) -> String {
 pub fn describe(battery: &Battery) -> String {
     let left = battery.left.map(describe_duration);
     match left {
-        Some(left) if battery.is_charging => format!("{}, full in {left}", battery.state),
-        Some(left) => format!("{}, {left} left", battery.state),
+        Some(left) if battery.is_charging => format!("{}, {left} until full", battery.state),
+        Some(left) => format!("{}, {left} remaining", battery.state),
         None => battery.state.clone(),
     }
 }
@@ -439,8 +440,8 @@ mod tests {
         };
         let battery = battery_from(&read).unwrap();
         assert_eq!((battery.level, battery.power), (78.0, Some(18.0)));
-        assert_eq!(describe(&battery), "On battery, 2 h 0 min left");
-        let health = ("Health".to_owned(), "90 %".to_owned());
+        assert_eq!(describe(&battery), "On battery, 2 h 0 min remaining");
+        let health = ("Health".to_owned(), "90%".to_owned());
         assert!(battery.facts.contains(&health));
         assert_eq!(battery_from(&|_| Some("Mains".into())), None);
     }
@@ -463,7 +464,7 @@ mod tests {
         let battery = battery.unwrap();
         assert_eq!(used, Some(7.421));
         assert_eq!((battery.level, battery.power), (64.0, Some(7.2)));
-        assert_eq!(describe(&battery), "On battery, 5 h 12 min left");
+        assert_eq!(describe(&battery), "On battery, 5 h 12 min remaining");
         assert_eq!(parse_ioreg(""), (None, None));
 
         let text = "   pid 412(coreaudiod): [0x01] 00:05:01 PreventUserIdleSystemSleep named: \"com.apple.audio\"

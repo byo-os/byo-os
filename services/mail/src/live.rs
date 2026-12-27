@@ -216,9 +216,9 @@ impl Live {
         let mail = self
             .mailbox
             .mail(key)
-            .ok_or("There is no such mail any more.")?;
+            .ok_or("This message no longer exists.")?;
         if mail.size > LARGEST {
-            return Err("This mail is too large to be shown here.".into());
+            return Err("This message is too large to display.".into());
         }
         if self.worker.is_none() {
             return Err(self.why());
@@ -234,12 +234,12 @@ impl Live {
     /// Why the server can't be asked
     pub fn why(&self) -> String {
         match &self.health {
-            Health::Starting | Health::Fine => "The server can’t be asked now.".into(),
+            Health::Starting | Health::Fine => "The server can’t be reached right now.".into(),
             Health::Offline(why) => why.clone(),
-            Health::Login(_) => "The server doesn’t accept the password.".into(),
-            Health::Certificate { .. } => "The certificate of the server can’t be trusted.".into(),
-            Health::Locked => "The passwords are locked.".into(),
-            Health::NoPassword => "There is no password for this account.".into(),
+            Health::Login(_) => "Incorrect user name or password.".into(),
+            Health::Certificate { .. } => "The server’s certificate isn’t trusted.".into(),
+            Health::Locked => "Your passwords are locked.".into(),
+            Health::NoPassword => "No password is saved for this account.".into(),
         }
     }
 
@@ -367,7 +367,7 @@ impl Live {
                 Some((uid, place)) => {
                     return Some((Running::Body(key), Job::Bodies(place, vec![(key, uid)])));
                 }
-                None => out.push(Outcome::Failed(key, "This mail is being moved.".into())),
+                None => out.push(Outcome::Failed(key, "This message is being moved.".into())),
             }
         }
         None
@@ -567,7 +567,7 @@ impl Live {
             Some(Running::Body(key)) if self.mailbox.mail(key).is_none_or(|m| !m.has_body) => {
                 return vec![Outcome::Failed(
                     key,
-                    "This mail isn’t on the server any more.".into(),
+                    "This message is no longer on the server.".into(),
                 )];
             }
             _ => {}
@@ -585,7 +585,7 @@ impl Live {
                     .map(|(id, _)| Outcome::Kept(id, Err(why.to_owned())))
                     .collect();
                 out.push(Outcome::Undone(format!(
-                    "The server doesn’t make a folder “{name}”: {why}"
+                    "The folder “{name}” couldn’t be created on the server: {why}"
                 )));
                 out
             }

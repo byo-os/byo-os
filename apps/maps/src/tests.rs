@@ -124,18 +124,18 @@ fn asking_first() {
     let out = t.send("!change 0 find value=\"a town\" entered");
     assert!(out.contains("+app-window consent"), "{out}");
     assert!(out.contains("“a town”"), "{out}");
-    assert!(out.contains("nominatim.openstreetmap.org, a server of the OpenStreetMap"));
+    assert!(out.contains("nominatim.openstreetmap.org, a server run by the OpenStreetMap"));
     assert!(out.contains("only-people"), "{out}");
     assert!(t.is_quiet());
     // Enter was only meant for the field.
     t.send("!keydown 0 consent-body key=Enter");
     let out = t.send("!press 0 consent-more");
-    assert!(out.contains("Show less"), "{out}");
+    assert!(out.contains("Hide Details"), "{out}");
     assert!(t.is_quiet());
 
     let out = t.send("!press 1 consent-no");
     assert!(out.contains("-app-window consent"), "{out}");
-    assert!(out.contains("Nothing was sent."), "{out}");
+    assert!(out.contains("Nothing was sent"), "{out}");
     assert_eq!(t.maps.typed.as_deref(), Some("a town"));
     for (i, end) in ["!keydown 1 consent-body key=Escape", "!close 0 consent"]
         .into_iter()
@@ -175,7 +175,7 @@ fn everything_asks_first() {
     t.send("!press 0 consent-no");
     t.send("!pointerdown 0 map x=350 y=300 button=2 client-x=500 client-y=400");
     let out = t.send("!activate 0 pop-what !close 0 popup");
-    assert!(out.contains("This exact point"), "{out}");
+    assert!(out.contains("This exact location"), "{out}");
     t.send("!press 1 consent-no");
     let out = t.send("!change 0 find value=\"38.7, -9.1\" entered");
     assert!(!out.contains("consent"), "nobody has to know these: {out}");
@@ -191,7 +191,7 @@ fn both_ask_by_themselves() {
     let out = t.send("!change 0 stop-0 value=\"38.72, -9.14\" entered");
     assert!(out.contains("+app-window consent"), "{out}");
     assert!(out.contains("routing.openstreetmap.de"), "{out}");
-    assert!(out.contains("writes down"), "{out}");
+    assert!(out.contains("logs requests"), "{out}");
     assert!(
         out.contains("+button side-route"),
         "it can ask again: {out}"
@@ -233,7 +233,7 @@ fn another_server_asks_again() {
 
     // Someone takes it back.
     let out = t.send("!keydown 0 body key=\",\" mod-ctrl");
-    assert!(out.contains("Searching online"), "{out}");
+    assert!(out.contains("Online search"), "{out}");
     assert!(out.contains("b.example.org=Allowed"), "{out}");
     let out = t.send("!change 0 preference-in-search-allowed value=ask");
     assert!(
@@ -420,10 +420,10 @@ fn searching() {
     assert_eq!(t.maps.chosen.as_ref().unwrap().place.lat, 38.7);
     t.send("!change 3 find value=nowhere entered");
     let out = t.answer("[]");
-    assert!(out.contains("Nothing was found."), "{out}");
+    assert!(out.contains("No results"), "{out}");
     t.send("!change 4 find value=nowhere entered");
     let out = t.answer("<html>");
-    assert!(out.contains("makes no sense"), "{out}");
+    assert!(out.contains("invalid response"), "{out}");
 }
 
 #[test]
@@ -447,7 +447,7 @@ fn favorites() {
     t.maps.open("geo:38.7,-9.1?z=12");
     assert_eq!(t.maps.mover.camera.zoom, 12.0);
     let out = t.send("!keydown 0 body key=d mod-ctrl");
-    assert!(out.contains("Remove from favorites"), "{out}");
+    assert!(out.contains("Remove from Favorites"), "{out}");
     t.send("!change 0 fav-name value=\"At “home”\"");
     assert_eq!(t.maps.saved.favorites[0].name, "At “home”");
     let out = t.send("!keydown 1 body key=Escape");
@@ -514,7 +514,7 @@ fn several_ways_and_stops() {
         "{out}"
     );
     let out = t.send("!change 0 alternative value=1");
-    assert!(out.contains("By way of N 2"), "{out}");
+    assert!(out.contains("Via N 2"), "{out}");
     assert!(out.contains("Start on Rua C"), "{out}");
     assert!(t.is_quiet(), "it knows that one already");
 
@@ -561,7 +561,7 @@ fn following() {
     assert_eq!(t.maps.selected, Some(2));
 
     let out = t.moved(0.005, -0.01);
-    assert!(out.contains("You are off the route."), "{out}");
+    assert!(out.contains("You’re off the route"), "{out}");
     assert!(t.is_quiet(), "only if someone asks");
     t.send("!press 1 side-again");
     let url = t.asked.try_recv().unwrap().url;
@@ -583,7 +583,7 @@ fn following_without_a_position() {
     t.send("!keydown 0 body key=r mod-ctrl mod-shift");
     t.maps.moved(Err("No.".into()));
     let out = (t.take)();
-    assert!(out.contains("Your position isn’t known here"), "{out}");
+    assert!(out.contains("Your location isn’t available"), "{out}");
     assert!(!out.contains("side-again"), "{out}");
     let out = t.send("!press 1 side-next");
     assert!(out.contains("Step 2 of 3"), "{out}");
@@ -617,7 +617,7 @@ fn a_point_of_the_map() {
 fn where_i_am() {
     let mut t = Test::open();
     let out = t.send("!press 0 do-here");
-    assert!(out.contains("Finding out where you are…"), "{out}");
+    assert!(out.contains("Finding your location…"), "{out}");
     t.maps.located(Err("No.".into()));
     let out = (t.take)();
     assert!(out.contains("content=No."), "{out}");
@@ -671,7 +671,7 @@ fn hiding_the_panel() {
     assert_eq!(at(&t), (360.0, 366.0));
     let out = t.send("!press 0 do-side");
     assert!(out.contains("collapsed=true"), "{out}");
-    assert!(out.contains("Show sidebar"), "{out}");
+    assert!(out.contains("Show Sidebar"), "{out}");
     t.send("!resize 1 map width=1000 height=680");
     assert_eq!(at(&t), (500.0, 366.0));
     // There is no other place for this now.
@@ -684,7 +684,7 @@ fn hiding_the_panel() {
     assert!(!t.maps.is_side_hidden);
     // With the line at its side
     let out = t.send("!change 0 split collapsed=true");
-    assert!(out.contains("Show sidebar"), "{out}");
+    assert!(out.contains("Show Sidebar"), "{out}");
 }
 
 #[test]
@@ -945,7 +945,7 @@ fn the_classic_map() {
 fn without_the_usual_server() {
     let mut t = Test::open();
     let trouble = |t: &Test, is_lasting| News::Trouble {
-        text: "The map server is busy.",
+        text: "The map server is busy",
         generation: t.maps.generation,
         is_lasting,
     };

@@ -481,7 +481,7 @@ fn picture_of(job: &Job, part: &Part) -> io::Result<(Vec<u8>, UVec2)> {
         .intersect(Rect::from_corners(Vec2::ZERO, job.size.as_vec2()));
     let area = area.as_urect();
     if area.is_empty() {
-        return Err(io::Error::other("there is nothing"));
+        return Err(io::Error::other("the area is empty"));
     }
     let mut data = pixels(job, area, part.alone.is_some())?;
     let mut size = area.size();

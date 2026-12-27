@@ -76,14 +76,14 @@ impl Server {
     pub fn problem(&self) -> Option<&'static str> {
         let is_fine = |c: char| c.is_ascii_alphanumeric() || matches!(c, '.' | '-' | ':' | '_');
         if self.host.is_empty() || !self.host.chars().all(is_fine) {
-            return Some("The name of the server isn’t right.");
+            return Some("The server name isn’t valid.");
         }
         if self.port == 0 {
-            return Some("The port isn’t right.");
+            return Some("The port isn’t valid.");
         }
         // Everyone on the way could read the password.
         (self.security == Security::None && !self.is_here())
-            .then_some("Servers without encryption only work on this computer.")
+            .then_some("Without encryption, only servers on this computer can be used.")
     }
 }
 
@@ -112,16 +112,16 @@ impl fmt::Display for Trouble {
         match self {
             Self::Offline(why) => write!(f, "{why}"),
             Self::Login(why) if why.is_empty() => {
-                write!(f, "The server doesn’t accept this name and password.")
+                write!(f, "Incorrect user name or password.")
             }
             Self::Login(why) => {
-                write!(f, "The server doesn’t accept this name and password: {why}")
+                write!(f, "The server rejected the user name or password: {why}")
             }
             Self::Certificate { host, why, .. } => {
-                write!(f, "The certificate of {host} can’t be trusted: {why}")
+                write!(f, "The certificate of {host} isn’t trusted: {why}")
             }
-            Self::Refused(why) => write!(f, "The server says: {why}"),
-            Self::Broken(why) => write!(f, "The answer of the server makes no sense: {why}"),
+            Self::Refused(why) => write!(f, "The server responded: {why}"),
+            Self::Broken(why) => write!(f, "The server sent an unexpected response: {why}"),
         }
     }
 }
@@ -132,11 +132,11 @@ impl From<io::Error> for Trouble {
             io::ErrorKind::UnexpectedEof
             | io::ErrorKind::ConnectionReset
             | io::ErrorKind::ConnectionAborted
-            | io::ErrorKind::BrokenPipe => "The server has ended the connection.".into(),
+            | io::ErrorKind::BrokenPipe => "The server closed the connection.".into(),
             io::ErrorKind::WouldBlock | io::ErrorKind::TimedOut => {
-                "The server takes too long to answer.".into()
+                "The server isn’t responding.".into()
             }
-            io::ErrorKind::ConnectionRefused => "The server doesn’t take connections.".into(),
+            io::ErrorKind::ConnectionRefused => "The server refused the connection.".into(),
             _ => e.to_string(),
         })
     }
@@ -146,17 +146,17 @@ impl From<io::Error> for Trouble {
 fn explain(error: &CertificateError) -> String {
     match error {
         CertificateError::Expired | CertificateError::ExpiredContext { .. } => {
-            "it has expired, or the clock of this computer is wrong"
+            "it has expired, or this computer’s clock is wrong"
         }
         CertificateError::NotValidYet | CertificateError::NotValidYetContext { .. } => {
-            "it isn’t valid yet, or the clock of this computer is wrong"
+            "it isn’t valid yet, or this computer’s clock is wrong"
         }
         CertificateError::NotValidForName | CertificateError::NotValidForNameContext { .. } => {
             "it is for another server"
         }
         CertificateError::Revoked => "it was revoked",
         CertificateError::UnknownIssuer => {
-            "nobody whom this computer trusts has signed it. Someone may be in between"
+            "it isn’t signed by an authority that this computer trusts. Someone may be intercepting the connection"
         }
         _ => "it isn’t valid",
     }
@@ -383,7 +383,7 @@ pub fn encrypt(stream: TcpStream, server: &Server) -> Result<Stream, Trouble> {
         .with_custom_certificate_verifier(Arc::new(verifier))
         .with_no_client_auth();
     let name = ServerName::try_from(server.host.clone())
-        .map_err(|_| Trouble::Offline("The name of the server isn’t right.".into()))?;
+        .map_err(|_| Trouble::Offline("The server name isn’t valid.".into()))?;
     let connection = ClientConnection::new(Arc::new(config), name).map_err(broken)?;
     let mut stream = StreamOwned::new(connection, stream);
     // Now, and not with the first command, so that one knows what is wrong.

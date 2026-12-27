@@ -181,7 +181,7 @@ pub fn pages(range: &str, count: usize) -> Result<Vec<usize>, String> {
     }
     let mut all = Vec::new();
     for part in range.split([',', ';', ' ']).filter(|p| !p.is_empty()) {
-        let wrong = || format!("“{part}” isn't a page, or several");
+        let wrong = || format!("“{part}” isn’t a page or a range of pages");
         let page = |text: &str, or: usize| match text {
             "" => Ok(or),
             text => text.parse::<usize>().map_err(|_| wrong()),
@@ -200,17 +200,17 @@ pub fn pages(range: &str, count: usize) -> Result<Vec<usize>, String> {
         }
         if last > count {
             return Err(match count {
-                1 => "There is only one page".to_owned(),
+                1 => "There is only 1 page".to_owned(),
                 _ => format!("There are only {count} pages"),
             });
         }
         all.extend(first..=last);
         if all.len() > 100_000 {
-            return Err("These are too many pages".into());
+            return Err("The range has too many pages".into());
         }
     }
     match all.is_empty() {
-        true => Err("There are no pages in it".into()),
+        true => Err("The range has no pages".into()),
         false => Ok(all),
     }
 }

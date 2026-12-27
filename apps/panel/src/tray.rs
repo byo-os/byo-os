@@ -92,7 +92,7 @@ struct Own(&'static str, &'static str, &'static str, Mode);
 
 const MEDIA: Own = Own(
     "media",
-    "What is playing",
+    "Now Playing",
     "sf:music.note fd:multimedia-player",
     Mode::Needed,
 );
@@ -122,13 +122,13 @@ const WINDOWS: Own = Own(
 );
 const CONTROLS: Own = Own(
     "controls",
-    "Sound, network and battery",
+    "Quick settings",
     "sf:slider.horizontal.3 fd:preferences-system",
     Mode::Show,
 );
 const SCHEME: Own = Own(
     "scheme",
-    "Dark or light",
+    "Appearance",
     "sf:moon.fill fd:weather-clear-night",
     Mode::Show,
 );

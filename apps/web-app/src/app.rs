@@ -562,7 +562,7 @@ impl WebApp {
                     match get(&props, "error") {
                         None => self.finish_removal(),
                         Some(error) => {
-                            self.complain(format!("What it has stored can’t be deleted: {error}"))
+                            self.complain(format!("The app’s data can’t be deleted: {error}"))
                         }
                     }
                 }

@@ -90,7 +90,7 @@ fn has_all(out: &str, parts: &[&str]) {
 fn icons_are_shown_in_groups() {
     let mut t = Test::with_icons();
     assert_eq!(t.shown(), ["sf:arrow.left", "sf:doc.on.doc", "sf:star"]);
-    let out = t.row("All icons");
+    let out = t.row("All Icons");
     assert_eq!(t.shown().len(), 7);
     has_all(&out, &["name=fd:edit-copy", "name=app:gimp", "count=7"]);
     t.row("Not in Nudge");
@@ -107,7 +107,7 @@ fn icons_are_shown_in_groups() {
 #[test]
 fn searching_and_going_elsewhere() {
     let mut t = Test::with_icons();
-    t.row("All icons");
+    t.row("All Icons");
     let out = t.send("!input 0 find-0 value=copy");
     assert_eq!(t.shown()[0], "fd:edit-copy");
     has_all(&out, &[".reveal grid index=0"]);
@@ -115,14 +115,14 @@ fn searching_and_going_elsewhere() {
     t.send("!input 1 find-0 value=edit");
     let at = t.app.icon().map(|i| t.app.catalog.equivalents(i)).unwrap();
     let at = at.iter().position(|(n, _)| n == "sf:doc.on.doc").unwrap();
-    t.row("Icon theme");
+    t.row("Icon Theme");
     let out = t.send(&format!("!press 0 to-{at}"));
     assert_eq!(t.app.chosen.as_deref(), Some("sf:doc.on.doc"));
     has_all(&out, &["+text-field find-1", ".select grid selected=1"]);
     assert_eq!(t.shown().len(), 3, "all symbols");
 
     let out = t.send("!input 2 find-1 value=nonsense");
-    has_all(&out, &["There is no icon like this", "-grid-view grid"]);
+    has_all(&out, &["No results", "-grid-view grid"]);
     let out = t.send("!keydown 0 body key=Escape");
     has_all(&out, &["+grid-view grid", "+text-field find-2"]);
 }
@@ -210,7 +210,7 @@ fn there_is_space_for_some_of_it() {
     assert_eq!(seen(&t), [false, true, false]);
     t.send("!press 2 tb-back");
     assert_eq!(seen(&t), [true, false, false]);
-    t.row("Icon theme");
+    t.row("Icon Theme");
     assert_eq!(seen(&t), [false, true, false]);
 }
 

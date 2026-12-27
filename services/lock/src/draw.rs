@@ -123,10 +123,12 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
             "h-9 flex-row items-center justify-center",
             |page| {
                 if screen.is_ready {
+                    let is_greeter = matches!(screen.mode, Mode::Greeter);
+                    let open = if is_greeter { "Log In" } else { "Unlock" };
                     page.put(
                         "button",
                         &format!("ready-{}", screen.field),
-                        &[val("label", "Open"), val("variant", "primary")],
+                        &[val("label", open), val("variant", "primary")],
                     );
                     return;
                 }
@@ -163,7 +165,7 @@ fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page
         if screen.is_other || screen.people.is_empty() {
             page.text(
                 "who-title",
-                "Who are you?",
+                "Log In",
                 &format!("text-lg font-semibold {ink}"),
             );
             let props = [
@@ -202,7 +204,7 @@ fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page
                 }
             },
         );
-        page.text("choose", "Choose who you are", &format!("text-sm {faint}"));
+        page.text("choose", "Choose a user", &format!("text-sm {faint}"));
     });
 }
 
@@ -225,14 +227,14 @@ fn end(screen: &Screen, id: &str, page: &mut Page) {
             };
             let is_greeter = matches!(screen.mode, Mode::Greeter);
             if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
-                page.put("button", "back", &[val("label", "Someone else")]);
+                page.put("button", "back", &[val("label", "Switch User")]);
             }
             if is_greeter
                 && screen.person.is_none()
                 && !screen.is_other
                 && !screen.people.is_empty()
             {
-                page.put("button", "other", &[val("label", "Not in the list")]);
+                page.put("button", "other", &[val("label", "Other User…")]);
             }
             if is_greeter && screen.sessions.len() > 1 {
                 let options: Vec<String> = screen
@@ -261,7 +263,7 @@ fn end(screen: &Screen, id: &str, page: &mut Page) {
                     "sf:arrow.clockwise fd:system-reboot",
                     page,
                 );
-                button("off", "Shut down", "sf:power fd:system-shutdown", page);
+                button("off", "Shut Down", "sf:power fd:system-shutdown", page);
             }
         },
     );

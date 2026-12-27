@@ -357,10 +357,10 @@ fn contrast(a: [u8; 4], b: [u8; 4]) -> f64 {
 /// What is wrong with a value of a palette
 fn check(key: &str, value: &str) -> Result<(), String> {
     if COLORS.contains(&key) {
-        let color = color(value).ok_or("that isn't a color such as #c0c0c0")?;
+        let color = color(value).ok_or("must be a color such as #c0c0c0")?;
         let has_text = READABLE.iter().any(|(a, b, _)| *a == key || *b == key);
         return match color[3] < 255 && has_text {
-            true => Err("one can't see through this color, as text is on it".into()),
+            true => Err("must be opaque, as text is shown on it".into()),
             false => Ok(()),
         };
     }
@@ -372,7 +372,7 @@ fn check(key: &str, value: &str) -> Result<(), String> {
         // Those are files of someone else.
         return match is_fine && !value.contains('$') {
             true => Ok(()),
-            false => Err("it has to be a list of fonts".into()),
+            false => Err("must be a list of fonts".into()),
         };
     }
     is_one_of(&WORDS, key, value)
@@ -386,15 +386,15 @@ fn is_size(all: &[(&str, f64, f64)], key: &str, value: &str) -> Option<Result<()
         .is_ok_and(|n: f64| (*least..=*most).contains(&n));
     Some(match is_fine {
         true => Ok(()),
-        false => Err(format!("it has to be a number from {least} to {most}")),
+        false => Err(format!("must be a number from {least} to {most}")),
     })
 }
 
 fn is_one_of(all: &[(&str, &[&str])], key: &str, value: &str) -> Result<(), String> {
     match all.iter().find(|(name, _)| *name == key) {
         Some((_, values)) if values.contains(&value) => Ok(()),
-        Some((_, values)) => Err(format!("it has to be one of {}", values.join(", "))),
-        None => Err("nothing is called that".into()),
+        Some((_, values)) => Err(format!("must be one of {}", values.join(", "))),
+        None => Err("unknown key".into()),
     }
 }
 
@@ -415,7 +415,7 @@ fn read_colors(table: Option<&dyn TableLike>, reader: &mut Reader) -> Palette {
     for (key, value, span) in values(table).into_iter().filter(|(k, ..)| k != "name") {
         let result = match COLORS.contains(&&*key) {
             true => check(&key, &value),
-            false => Err("no color is called that".into()),
+            false => Err("unknown color".into()),
         };
         match result {
             Ok(()) => drop(palette.insert(key, value)),
@@ -441,7 +441,7 @@ fn make_readable(palette: &mut Palette, scheme: usize) -> Vec<String> {
         palette.remove(text);
         palette.remove(back);
         wrong.push(format!(
-            "{text} can't be read on {back}: the contrast has to be at least {least}"
+            "{text} isn’t readable on {back}: the contrast must be at least {least}"
         ));
     }
     wrong
@@ -522,21 +522,21 @@ impl Theme {
         for (key, value, span) in values(table) {
             let is_name = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
             if key.is_empty() || !key.chars().all(is_name) {
-                reader.mistake(span, format!("“{key}” can't be the name of a skin"));
+                reader.mistake(span, format!("“{key}” isn’t a valid name for a skin"));
                 continue;
             }
             let (fine, wrong): (Vec<&str>, Vec<&str>) =
                 value.split_whitespace().partition(|c| is_fine(&key, c));
             if !wrong.is_empty() {
                 let wrong = wrong.join(" ");
-                reader.mistake(span.clone(), format!("{key}: a skin can't have {wrong}"));
+                reader.mistake(span.clone(), format!("{key}: skins can’t contain {wrong}"));
             }
             if let Some((text, back)) = self.unreadable(&fine) {
                 // Without it, ours counts.
-                let what = "the contrast has to be at least";
+                let what = "the contrast must be at least";
                 reader.mistake(
                     span,
-                    format!("{key}: {text} can't be read on {back}: {what} {INSIDE}"),
+                    format!("{key}: {text} isn’t readable on {back}: {what} {INSIDE}"),
                 );
                 continue;
             }
@@ -551,7 +551,7 @@ impl Theme {
             let is_good = |c: char| c.is_ascii_lowercase() || c.is_ascii_digit() || c == '-';
             let own = item.as_table_like();
             let Some(own) = own.filter(|_| !id.is_empty() && id.chars().all(is_good)) else {
-                let what = "it has to be like this: berry = { accent = \"#c04060\" }";
+                let what = "must look like this: berry = { accent = \"#c04060\" }";
                 reader.mistake(item.span(), format!("{id}: {what}"));
                 continue;
             };
@@ -577,7 +577,7 @@ impl Theme {
                 palette.extend(new);
                 wrong.extend(make_readable(&mut palette, i));
                 if !palette.contains_key("accent") {
-                    wrong.push("there is no `accent`".into());
+                    wrong.push("missing `accent`".into());
                 }
                 accent.palettes[i] = Some(palette);
             }
@@ -588,7 +588,7 @@ impl Theme {
             for (skin, classes) in &self.skins {
                 let classes: Vec<&str> = classes.split_whitespace().collect();
                 let found = look.unreadable(&classes);
-                wrong.extend(found.map(|(a, b)| format!("{a} can't be read on {b} in {skin}")));
+                wrong.extend(found.map(|(a, b)| format!("{a} isn’t readable on {b} in {skin}")));
             }
             if wrong.is_empty() {
                 self.accents.push(accent);

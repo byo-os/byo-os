@@ -50,9 +50,9 @@ fn wish(name: &str) -> &'static str {
     match name {
         "Camera" => "use your camera",
         "Microphone" => "use your microphone",
-        "Geolocation" => "know where you are",
+        "Geolocation" => "use your location",
         "Notifications" => "show notifications",
-        _ => "do something that it has to ask for",
+        _ => "use a restricted feature",
     }
 }
 
@@ -62,24 +62,24 @@ impl Ask {
         match self {
             Self::Alert(_) | Self::Confirm(_) | Self::Prompt(..) => format!("{site} says"),
             Self::Login { url, .. } => {
-                format!("{} wants a name and a password", address::site(url))
+                format!("Sign in to {}", address::site(url))
             }
             Self::Leave(_) => "Leave this page?".into(),
-            Self::Outside { .. } => format!("{site} wants to open another app"),
+            Self::Outside { .. } => format!("Allow {site} to open another app?"),
             Self::Permission { request, .. } => {
                 let origin = request.get("top_level_origin").get("host").text();
                 let who = if origin.is_empty() { site } else { &origin };
-                format!("{who} wants to {}", wish(&request.get("name").text()))
+                format!("Allow {who} to {}?", wish(&request.get("name").text()))
             }
-            Self::Paste(_) => format!("{site} wants to see what you have copied"),
-            Self::Color(_) => "A color".into(),
+            Self::Paste(_) => format!("Allow {site} to read the clipboard?"),
+            Self::Color(_) => "Choose a color".into(),
             Self::Date { kind, .. } => match kind.as_str() {
-                "time" => "A time".into(),
-                "month" => "A month".into(),
-                "week" => "A week".into(),
-                _ => "A date".into(),
+                "time" => "Choose a time".into(),
+                "month" => "Choose a month".into(),
+                "week" => "Choose a week".into(),
+                _ => "Choose a date".into(),
             },
-            Self::Crashed => "This page has crashed".into(),
+            Self::Crashed => "This page crashed".into(),
             Self::Note(_) => "Passwords".into(),
         }
     }
@@ -90,11 +90,11 @@ impl Ask {
                 text.clone()
             }
             Self::Login { url, .. } if address::parts(url).0 != "https" => {
-                "What you type isn’t encrypted. Others in the network can read it.".into()
+                "What you enter isn’t encrypted. Others on the network can read it.".into()
             }
-            Self::Leave(_) => "What you have typed there may not be saved.".into(),
+            Self::Leave(_) => "Changes you made may not be saved.".into(),
             Self::Outside { url, .. } => uri::decode(url).chars().take(200).collect(),
-            Self::Crashed => "The others still work.".into(),
+            Self::Crashed => "Other pages aren’t affected.".into(),
             _ => String::new(),
         }
     }
@@ -103,7 +103,7 @@ impl Ask {
         match self {
             Self::Prompt(_, value) => vec![("", value.clone(), false)],
             Self::Login { .. } => vec![
-                ("Name", String::new(), false),
+                ("User name", String::new(), false),
                 ("Password", String::new(), true),
             ],
             Self::Color(value) => vec![("#rrggbb", value.clone(), false)],
@@ -129,26 +129,23 @@ impl Ask {
             Self::Outside { .. } => vec![("no", "Cancel", "default"), ("yes", "Open", "primary")],
             Self::Permission { request, .. } if request.get("name").is("Notifications") => {
                 vec![
-                    ("no", "Not now", "ghost"),
+                    ("no", "Not Now", "ghost"),
                     ("never", "Never", "default"),
                     ("yes", "Allow", "primary"),
                 ]
             }
             Self::Permission { .. } => vec![
-                ("no", "Not now", "ghost"),
+                ("no", "Not Now", "ghost"),
                 ("never", "Never", "default"),
                 ("always", "Always", "default"),
-                ("yes", "Allow", "primary"),
+                ("yes", "Allow Once", "primary"),
             ],
             Self::Paste(_) => vec![
-                ("no", "Don’t allow", "default"),
-                ("yes", "Paste", "primary"),
+                ("no", "Don’t Allow", "default"),
+                ("yes", "Allow", "primary"),
             ],
-            Self::Login { .. } => vec![("no", "Cancel", "default"), ("yes", "Log in", "primary")],
-            Self::Crashed => vec![
-                ("no", "Close tab", "default"),
-                ("yes", "Load again", "primary"),
-            ],
+            Self::Login { .. } => vec![("no", "Cancel", "default"), ("yes", "Sign In", "primary")],
+            Self::Crashed => vec![("no", "Close Tab", "default"), ("yes", "Reload", "primary")],
             _ => vec![("no", "Cancel", "default"), ("yes", "OK", "primary")],
         }
     }

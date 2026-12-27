@@ -116,7 +116,7 @@ fn now(weather: &Weather, look: &Look, out: &mut String) {
     let range = today.map(|d| format!("Low {}, high {}", degrees(d.low), degrees(d.high)));
     // Nobody should think that this is new.
     let old = weather.checked.filter(|_| weather.state != "ok");
-    let old = old.map(|t| t.strftime("From %H:%M, %-d %b").to_string());
+    let old = old.map(|t| t.strftime("Updated %H:%M, %-d %b").to_string());
     let _ = writeln!(
         out,
         "+view wx-now class=\"w-full flex flex-row items-center gap-3 px-1\" {{

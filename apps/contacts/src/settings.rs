@@ -7,7 +7,7 @@ pub const DOMAIN: &str = "contacts";
 const NAMES: Control = Control::Select(&[("family", "Last name"), ("given", "First name")]);
 
 /// Which ones there are is only known later.
-const BOOKS: Control = Control::Select(&[("", "The first one")]);
+const BOOKS: Control = Control::Select(&[("", "First address book")]);
 
 pub static CARDS: [Card; 1] = [Card {
     title: "",
@@ -16,8 +16,8 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "book",
             "",
-            "Address book for new contacts",
-            "If no other one is open",
+            "Default address book",
+            "For new contacts, if no address book is selected",
             BOOKS,
         ),
     ],

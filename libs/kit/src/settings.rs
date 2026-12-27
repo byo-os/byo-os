@@ -404,7 +404,7 @@ impl Settings {
         self.asks = Some(key);
         let mut props = vec![
             val("mode", "folder"),
-            val("title", "Choose a folder"),
+            val("title", "Choose a Folder"),
             val("parent", WINDOW),
         ];
         let now = self.folder(key);

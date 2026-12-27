@@ -244,7 +244,7 @@ impl Meter {
         self.next = now + LATER;
         let problem = match get(props, "error") {
             Some("locked") => "The screen is locked",
-            Some("not-allowed" | "unhandled") => "This may not see the screen",
+            Some("not-allowed" | "unhandled") => "No permission to view the screen",
             _ => "The screen can’t be read",
         };
         if self.problem.replace(problem) != Some(problem) {
@@ -278,7 +278,7 @@ impl Meter {
             return problem.to_owned();
         }
         let Some(square) = &self.square else {
-            return "Nothing says what is on the screen".to_owned();
+            return "Screen colors aren’t available".to_owned();
         };
         let (x, y) = square.at;
         match self.lock {

@@ -112,7 +112,7 @@ bytes, and what went wrong to stderr, the last line of which people get to see.
 There is always one object that says what there is:
 
 ```
-+input-methods input:all available="abc=ABC\nkorean=Korean (2-set)…" missing="Japanese, Chinese" fetching trouble="…"
++input-methods input:all available="abc=ABC\nkorean=Korean (2-Set)…" missing="Japanese, Chinese" fetching trouble="…"
 .fetch input:all
 .forget input:all
 ```

@@ -392,10 +392,10 @@ impl App {
             (Asked::Read(_) | Asked::Single, Some(_)) => {}
             (Asked::Open, Some(error)) => {
                 let body = match error {
-                    "no-app" => "There is no app for this kind of file.",
+                    "no-app" => "No app is installed that can open this type of file.",
                     other => other,
                 };
-                self.note("The file can’t be opened", body);
+                self.note("The file couldn’t be opened", body);
             }
             (Asked::Edit(domain, _) | Asked::Step(Step { domain, .. }), Some(error)) => {
                 self.note(&format!("“{domain}” wasn’t changed"), error);
@@ -804,14 +804,14 @@ impl App {
             About::NewKey(table) => {
                 let path = [table.as_slice(), std::slice::from_ref(&name)].concat();
                 let taken = self.domains.get(&sheet.domain).and_then(|d| d.get(&path));
-                let taken = taken.map(|_| "There is a key with this name");
+                let taken = taken.map(|_| "A key with this name already exists");
                 mistake(&name, !table.is_empty()).or(taken)
             }
             About::Rename(path) if path.last() == Some(&name) => None,
             About::Rename(path) => {
                 let new = [&path[..path.len() - 1], std::slice::from_ref(&name)].concat();
                 let taken = self.domains.get(&sheet.domain).and_then(|d| d.get(&new));
-                let taken = taken.map(|_| "There is a key with this name");
+                let taken = taken.map(|_| "A key with this name already exists");
                 mistake(&name, path.len() > 1).or(taken)
             }
         };
@@ -910,7 +910,7 @@ impl App {
     /// Read a file, and ask which domain it is for.
     fn import(&mut self, path: &FilePath) {
         let text = match std::fs::metadata(path) {
-            Ok(about) if about.len() > LONGEST => Err("It is too large.".to_owned()),
+            Ok(about) if about.len() > LONGEST => Err("The file is too large.".to_owned()),
             _ => std::fs::read_to_string(path).map_err(|e| e.to_string()),
         };
         let text = text.and_then(|t| {
@@ -918,7 +918,7 @@ impl App {
             document.map(|_| t).map_err(|e| value::reason(&e))
         });
         match text {
-            Err(e) => self.note("This file can’t be imported", &e),
+            Err(e) => self.note("The file couldn’t be imported", &e),
             Ok(text) => {
                 let name = path.file_stem().unwrap_or_default().to_string_lossy();
                 let name = if is_name(&name) { &*name } else { "" };
@@ -957,14 +957,17 @@ impl App {
                 self.request("open", &opener, &folder, Asked::Open);
             }
             (false, _, Some(opener)) => self.request("open", &opener, &paths, Asked::Open),
-            (_, _, None) => self.note("The file can’t be opened", "Nothing here starts apps."),
+            (_, _, None) => self.note(
+                "The file couldn’t be opened",
+                "Apps can’t be opened because byo-apps isn’t running.",
+            ),
         }
     }
 
     fn ask_file(&mut self, is_import: bool) {
         let mut props = vec![
             val("parent", "w"),
-            val("filters", "Settings:*.toml;All:*"),
+            val("filters", "Settings:*.toml;All files:*"),
             val("mode", if is_import { "open" } else { "save" }),
         ];
         if !is_import {
@@ -975,7 +978,7 @@ impl App {
             props.push(val("name", format!("{}.toml", domain.name)));
             self.export = domain.own.clone().unwrap_or_default();
         } else {
-            props.push(val("title", "Import settings"));
+            props.push(val("title", "Import Settings"));
         }
         let id = if is_import { "import" } else { "export" };
         self.page(|page| page.put("file-dialog", id, &props));
@@ -1221,7 +1224,7 @@ impl App {
                     Some(path) if id == "import" => self.import(path),
                     Some(path) => {
                         if let Err(e) = write(path, &self.export) {
-                            self.note("The settings weren’t exported", &e.to_string());
+                            self.note("The settings couldn’t be exported", &e.to_string());
                         }
                     }
                     None => {}

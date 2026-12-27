@@ -85,7 +85,7 @@ fn screen_group(screen: Screen) -> Group {
     let size = |width: f64, height: f64| format!("{width:.0} × {height:.0}");
     let real = size(pixels(screen.width), pixels(screen.height));
     Group::new("Desktop")
-        .row("Pixels", real)
+        .row("Resolution", real)
         .row("Scaled to", size(screen.width, screen.height))
         .row("Scale", percent(screen.scale))
 }
@@ -106,20 +106,24 @@ fn sound(device: &Object) -> Group {
 fn network(network: &Object) -> Group {
     let kind = match text(network, "kind") {
         "wifi" => "Wi-Fi",
-        "wired" => "Cable",
+        "wired" => "Ethernet",
         "vpn" => "VPN",
         other => other,
     };
     let strength = share(network, "strength", 100.0);
-    Group::new(format!("Connected by {kind}"))
+    Group::new(format!("{kind} connection"))
         .private("Name", text(network, "name").to_owned())
-        .bar("Strength", strength.map(percent), strength)
+        .bar("Signal strength", strength.map(percent), strength)
         .row("Encrypted", is(network, "secure").then(|| "Yes".to_owned()))
 }
 
 fn bluetooth(device: &Object) -> Group {
     let is_connected = text(device, "state") == "connected";
-    let state = if is_connected { "Connected" } else { "Known" };
+    let state = if is_connected {
+        "Connected"
+    } else {
+        "Not connected"
+    };
     let battery = share(device, "battery", 100.0);
     Group::new(text(device, "name"))
         .row("Status", state.to_owned())
@@ -128,7 +132,7 @@ fn bluetooth(device: &Object) -> Group {
 
 fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
     let is_known = groups.iter().any(|g| g.value("Level").is_some());
-    let mut group = Group::new("Now");
+    let mut group = Group::new("Current status");
     if let Some(battery) = all(tree, "battery").first() {
         let (level, state) = (share(battery, "level", 100.0), text(battery, "state"));
         // The computer has said the same already.
@@ -137,7 +141,7 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
                 "charging" => "Charging",
                 "discharging" => "Discharging",
                 "full" => "Full",
-                "holding" => "Plugged in, but not charging",
+                "holding" => "Plugged in, not charging",
                 other => other,
             };
             group = group
@@ -145,8 +149,8 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
                 .row("Status", state.to_owned());
         }
         let label = match state {
-            "charging" => "Full in",
-            _ => "Empty in",
+            "charging" => "Time until full",
+            _ => "Time remaining",
         };
         let left = text(battery, "left").parse::<f64>().ok();
         let left = left.filter(|l| *l > 0.0).map(|l| duration(l as u64));
@@ -157,9 +161,9 @@ fn battery(tree: &ObjectTree, groups: &mut Vec<Group>) {
     }
     if let Some(profile) = all(tree, "power-profile").first() {
         let name = match text(profile, "chosen") {
-            "power-saver" => "Saves power",
+            "power-saver" => "Low Power",
             "balanced" => "Balanced",
-            "performance" => "Performance",
+            "performance" => "High Performance",
             other => other,
         };
         group = group.row("Power profile", name.to_owned());
@@ -173,7 +177,7 @@ fn programs(tree: &ObjectTree) -> Group {
         let name = program.id.rsplit(':').next().unwrap_or(&program.id);
         let state = match is(program, "not-responding") {
             true => "Not responding",
-            false => "Runs",
+            false => "Running",
         };
         group.row(name, state.to_owned())
     })

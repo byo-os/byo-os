@@ -349,8 +349,8 @@ impl Manager {
                 self.sheet = Some(Sheet::Info);
             }
             News::Failed(victim) => {
-                let title = format!("“{}” could not be ended", victim.name);
-                self.notify(&title, "You may not end it.");
+                let title = format!("Couldn’t quit “{}”", victim.name);
+                self.notify(&title, "You don’t have permission to quit this process.");
             }
         }
     }
@@ -559,8 +559,8 @@ impl Manager {
         tracing::warn!("can't end '{}' with ?{kind}: {error}", target.name);
         match target.pids.is_empty() {
             true => {
-                let title = format!("“{}” could not be ended", target.name);
-                self.notify(&title, "Nobody knows its process.");
+                let title = format!("Couldn’t quit “{}”", target.name);
+                self.notify(&title, "Its process couldn’t be found.");
             }
             // It may still be ours.
             false => self.signal(&target, force),

@@ -119,7 +119,7 @@ pub fn items(value: &Value) -> Vec<Item> {
 pub fn filters(value: &Value) -> Option<String> {
     let filters = value.get("accepted_file_types").get("filters").list();
     let patterns: Vec<String> = filters.iter().flat_map(patterns).collect();
-    (!patterns.is_empty()).then(|| format!("What it takes:{};All:*", patterns.join(" ")))
+    (!patterns.is_empty()).then(|| format!("Supported files:{};All files:*", patterns.join(" ")))
 }
 
 fn patterns(filter: &Value) -> Vec<String> {
@@ -357,8 +357,8 @@ mod tests {
         ];
         let value = record! { accepted_file_types: record! { filters: kinds } };
         let filters = filters(&value).unwrap();
-        assert!(filters.starts_with("What it takes:*.mp3 "), "{filters}");
-        assert!(filters.ends_with("*.svg *.txt;All:*"), "{filters}");
+        assert!(filters.starts_with("Supported files:*.mp3 "), "{filters}");
+        assert!(filters.ends_with("*.svg *.txt;All files:*"), "{filters}");
         assert_eq!(super::filters(&record! {}), None);
     }
 }

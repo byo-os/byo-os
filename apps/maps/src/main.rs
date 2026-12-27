@@ -89,7 +89,7 @@ const SETTINGS: [(&str, &str); 7] = [
 const SOURCES: [&str; 3] = ["style", "vector-tiles", "tiles"];
 /// What we draw ourselves can be looked at closer than pictures.
 const CLOSEST: f64 = 20.0;
-const INSTEAD: &str = "The server of the usual map gives nothing, so this is the classic one.";
+const INSTEAD: &str = "The standard map isn’t available, so the classic map is shown";
 /// How close to look at a place that has no size
 const CLOSE: f64 = 16.0;
 /// How far the pointer may move for a click, in pixels
@@ -106,7 +106,7 @@ const TILT: f64 = 10.0;
 const LEAN: f64 = 50.0;
 /// The color of a route until we know the one that people have chosen
 const ACCENT: [u8; 3] = [0x3b, 0x82, 0xf6];
-const HERE: &str = "Where I am";
+const HERE: &str = "Current Location";
 /// How many places a route can have
 const STOPS: usize = 8;
 /// Further from the route than this, in meters, something is wrong.
@@ -1066,7 +1066,7 @@ impl Maps {
             shows_more: false,
         };
         let Some(host) = self.host(consent.service()) else {
-            self.note = "The settings have no server for that.".into();
+            self.note = "No server is set for this in the settings".into();
             return self.draw();
         };
         if self.settings.get(consent.service().key()) == host {
@@ -1102,7 +1102,7 @@ impl Maps {
                     return;
                 }
                 let url = web::route_url(&self.route_server, self.mode, &places);
-                self.ask(Asked::Route, url, "Finding the way…");
+                self.ask(Asked::Route, url, "Getting directions…");
             }
         }
     }
@@ -1119,7 +1119,7 @@ impl Maps {
 
     fn refuse(&mut self) {
         self.drop_wish();
-        self.note = "Nothing was sent.".into();
+        self.note = "Nothing was sent".into();
         self.draw();
     }
 
@@ -1159,7 +1159,7 @@ impl Maps {
         note.clone_into(&mut self.note);
         if self.web.send(Question { id, url }).is_err() {
             self.asked = None;
-            self.note = "Nobody can be asked.".into();
+            self.note = "The request can’t be sent".into();
         }
         self.draw();
     }
@@ -1219,7 +1219,7 @@ impl Maps {
         }
         if spots.is_empty() {
             self.results = None;
-            self.note = "Nothing was found.".into();
+            self.note = "No results".into();
             return self.draw();
         }
         let places: Vec<Place> = spots.iter().map(|s| s.place).collect();
@@ -1468,7 +1468,8 @@ impl Maps {
             Err(why) => {
                 tracing::info!("no position to follow: {why}");
                 self.note =
-                    "Your position isn’t known here, so go from step to step yourself.".into();
+                    "Your location isn’t available. Use Next and Back to go through the steps."
+                        .into();
             }
         }
         self.draw();
@@ -1484,7 +1485,7 @@ impl Maps {
     fn arrived(&mut self, found: locate::Found) {
         if found.accuracy > VAGUE {
             self.position = None;
-            self.note = "It is only known roughly where you are.".into();
+            self.note = "Your location is only approximate".into();
             return;
         }
         let last = self.position;
@@ -1496,7 +1497,7 @@ impl Maps {
             return;
         };
         if self.is_astray(&now) {
-            self.note = "You are off the route.".into();
+            self.note = "You’re off the route".into();
             return;
         }
         if last.is_none_or(|l| l.next != now.next) {
@@ -1550,7 +1551,7 @@ impl Maps {
         let Some((_, asked)) = self.asked.take_if(|(id, _)| *id == answer.id) else {
             return;
         };
-        let broken = "The answer makes no sense.";
+        let broken = "The server sent an invalid response";
         let result = answer.result.and_then(|data| {
             match asked {
                 Asked::Search(end) => {
@@ -1637,7 +1638,7 @@ impl Maps {
         };
         if let Err(e) = self.saved.store(path) {
             tracing::error!("can't write to {}: {e}", path.display());
-            self.note = "Your places can’t be saved.".into();
+            self.note = "Your places can’t be saved".into();
         }
     }
 
@@ -1779,7 +1780,7 @@ impl Maps {
             "close" => self.is_over = true,
             "here" if !self.is_locating => {
                 self.is_locating = true;
-                self.note = "Finding out where you are…".into();
+                self.note = "Finding your location…".into();
                 (self.locate)(locate::Wanted::Once);
                 self.draw();
             }

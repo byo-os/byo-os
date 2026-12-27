@@ -54,7 +54,7 @@ impl Consent {
     fn title(&self) -> &'static str {
         match self.about {
             About::Search(_) => "Search online?",
-            About::Forecast(_) => "Get the forecast online?",
+            About::Forecast(_) => "Get forecasts online?",
         }
     }
 
@@ -62,29 +62,30 @@ impl Consent {
         let what = match &self.about {
             About::Search(text) => {
                 format!(
-                    "“{}” and the address of your computer on the network are",
+                    "Your search text “{}” and your IP address are",
                     cut(text, 60)
                 )
             }
             About::Forecast(place) => format!(
-                "Roughly where {} is, to about a kilometer, and the address of your computer on the network are",
+                "The location of {}, rounded to about a kilometer, and your IP address are",
                 cut(place, 60)
             ),
         };
         let (host, who) = (&self.host, who(&self.host));
-        format!("{what} sent to {host}{who}. Nothing is sent before you agree.")
+        format!("{what} sent to {host}{who}. Nothing is sent until you agree.")
     }
 
     fn more(&self) -> &'static str {
         match self.about {
             About::Search(_) => {
-                "If you agree, this server also gets later searches. Each one comes with the languages you read \
-                 and the name of this app. Nothing is sent while you type."
+                "If you agree, this server also receives your later searches. Each request includes \
+                 the languages you read and the name of this app. Nothing is sent while you type."
             }
             About::Forecast(_) => {
-                "If you agree, this server is asked again for each place while you look at it, here or in the \
-                 menu bar, at most every half an hour. It also gets the name of this app. The names of your \
-                 places aren’t sent, and nobody looks up where you are."
+                "If you agree, forecasts are requested from this server for each place while it’s \
+                 shown here or in the menu bar, at most every half hour. Requests include the name \
+                 of this app. The names of your places aren’t sent, and your own location isn’t \
+                 looked up."
             }
         }
     }
@@ -124,7 +125,7 @@ impl Consent {
                 page.text("consent-title", self.title(), class);
                 page.text("consent-text", &self.text(), "text-sm text-fg w-full");
                 let class = "text-xs text-fg-muted w-full";
-                let once = "You are asked once. The settings can undo it.";
+                let once = "You’re only asked once. You can change this in Settings.";
                 page.text("consent-once", once, class);
                 if self.shows_more {
                     page.text("consent-all", self.more(), class);
@@ -139,8 +140,8 @@ impl Consent {
         let class = "w-full shrink-0 flex-row items-center gap-2";
         page.view("consent-row", class, |page| {
             let label = match self.shows_more {
-                true => "Show less",
-                false => "What is sent",
+                true => "Show Less",
+                false => "Show Details",
             };
             let props = [val("label", label), val("variant", "ghost")];
             page.put("button", MORE, &props);
@@ -148,7 +149,7 @@ impl Consent {
             page.put("button", NO, &[val("label", "Cancel")]);
             let label = match self.about {
                 About::Search(_) => "Search",
-                About::Forecast(_) => "Get forecast",
+                About::Forecast(_) => "Get Forecast",
             };
             let props = [val("label", label), val("variant", "primary")];
             page.put("button", YES, &props);
@@ -172,7 +173,10 @@ mod tests {
             About::Search("Lisboa".into()),
         )
         .text();
-        assert!(text.starts_with("“Lisboa” and the address"), "{text}");
+        assert!(
+            text.starts_with("Your search text “Lisboa” and your IP address"),
+            "{text}"
+        );
         assert!(text.contains("a server of the OpenStreetMap Foundation"));
         let mut forecast = of("api.met.no", About::Forecast("Lisboa".into()));
         let text = forecast.text();

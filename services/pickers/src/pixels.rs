@@ -100,12 +100,12 @@ pub fn encode(picture: &Picture, format: Format) -> Result<Vec<u8>, String> {
 
 /// A picture as it is in a file, at most `size` wide and high. Problems are said so that people understand them.
 pub fn read(path: &Path, size: u32) -> Result<Picture, String> {
-    let info = std::fs::metadata(path).map_err(|_| "There is no such file".to_owned())?;
+    let info = std::fs::metadata(path).map_err(|_| "The file doesn’t exist".to_owned())?;
     // Reading from others, such as pipes, could take forever.
     if !info.is_file() || info.len() > MOST {
-        return Err("This isn't a picture that can be opened".into());
+        return Err("This file isn’t an image, or is too large".into());
     }
-    let data = std::fs::read(path).map_err(|e| format!("It can't be read: {e}"))?;
+    let data = std::fs::read(path).map_err(|e| format!("The image can’t be opened: {e}"))?;
     let is_drawing = {
         let start = String::from_utf8_lossy(&data[..data.len().min(1024)]);
         start.contains("<svg") || data.starts_with(&[0x1f, 0x8b])
@@ -118,7 +118,7 @@ pub fn read(path: &Path, size: u32) -> Result<Picture, String> {
     }
     converted(path)
         .and_then(|data| icons::decode(&data, size))
-        .ok_or_else(|| "This kind of picture can't be read".into())
+        .ok_or_else(|| "This image format isn’t supported".into())
 }
 
 /// A PNG that another program has made of what we can't read, such as HEIC

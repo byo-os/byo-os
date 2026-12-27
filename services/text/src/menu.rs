@@ -27,7 +27,7 @@ const ITEMS: [(&str, &str, &str, Verb); 4] = [
     ("paste", "Paste", "Ctrl+V", Verb::Paste),
     (
         "all",
-        "Select all",
+        "Select All",
         "Ctrl+A",
         Verb::Select(crate::edit::Step::All),
     ),
@@ -73,12 +73,12 @@ impl Daemon {
                     }
                     let (none, learn) = (format!("{popup}-none"), format!("{popup}-learn"));
                     if suggestions.is_empty() {
-                        byo_write!(em, +menu-item {none.as_str()} label="No suggestions" disabled)?;
+                        byo_write!(em, +menu-item {none.as_str()} label="No Guesses Found" disabled)?;
                     }
                     let lines = [1, 2].map(|i| format!("{popup}-line{i}"));
                     byo_write!(em,
                         +menu-item {lines[0].as_str()} type=separator
-                        +menu-item {learn.as_str()} label="Learn spelling"
+                        +menu-item {learn.as_str()} label="Learn Spelling"
                         +menu-item {lines[1].as_str()} type=separator
                     )?;
                 }

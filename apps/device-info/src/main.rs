@@ -315,8 +315,8 @@ impl App {
         let props = [
             val("parent", "w"),
             val("mode", "save"),
-            val("title", "Save report"),
-            val("name", "Device info.txt"),
+            val("title", "Save Report"),
+            val("name", "Device Info.txt"),
             val("filters", "Text:*.txt;JSON:*.json"),
             val("accept", "Save"),
         ];
@@ -328,7 +328,7 @@ impl App {
         let when = jiff::Zoned::now().strftime("%Y-%m-%d %H:%M").to_string();
         let what = vec![
             val("text", model::report_text(&self.sections(), &when, false)),
-            val("name", "Device info.txt"),
+            val("name", "Device Info.txt"),
         ];
         self.page(|page| share::ask("share", "w", what, seat, page));
     }
@@ -352,7 +352,7 @@ impl App {
             let props = [
                 val("app", "Device Info"),
                 val("app-id", APP),
-                val("summary", "The report could not be saved"),
+                val("summary", "Couldn’t save the report"),
                 val("body", e.to_string()),
             ];
             self.page(|page| page.put("notification", "note", &props));
@@ -605,8 +605,8 @@ impl App {
                     return self.page(|page| page.patch("task", "loading", &props));
                 }
                 props.extend([
-                    val("title", "Looking at this computer"),
-                    val("unit", "parts"),
+                    val("title", "Gathering information about this computer"),
+                    val("unit", "sections"),
                     val("icon", "fd:computer"),
                     val("app-id", "byo-device-info"),
                     val("can", "cancel"),

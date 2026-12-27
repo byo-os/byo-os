@@ -1,9 +1,9 @@
 [Desktop Entry]
 Type=Application
 Name=Device Info
-GenericName=System information
-Comment=See what this computer has inside, and what runs on it
-Keywords=system;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report;
+GenericName=System Information
+Comment=View details about this computer’s hardware and software
+Keywords=system;info;specs;hardware;about;processor;cpu;memory;graphics;gpu;disk;battery;temperature;usb;pci;report;
 Icon=org.byo.DeviceInfo
 Exec=byo-device-info
 Categories=System;Utility;

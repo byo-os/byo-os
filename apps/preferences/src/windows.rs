@@ -10,7 +10,8 @@ use crate::parts::{
 };
 use crate::settings::Settings;
 
-const ACTIONS: &str = "none=Nothing\nwindows=All windows\napp-windows=App windows\ndesktop=Desktop";
+const ACTIONS: &str =
+    "none=None\nwindows=All windows\napp-windows=App windows\ndesktop=Show desktop";
 
 /// The corners at the top and bottom: their names, and what a mark there looks like
 const CORNERS: [[(&str, &str); 2]; 2] = [
@@ -26,7 +27,7 @@ const CORNERS: [[(&str, &str); 2]; 2] = [
 
 /// Where the buttons can be, and what that is called. The first one is only there with a theme.
 const SIDES: [(&str, &str); 4] = [
-    (USUAL, "As the theme says"),
+    (USUAL, "Theme default"),
     ("left", "Left"),
     ("right", "Right"),
     ("split", "Both sides"),
@@ -71,7 +72,7 @@ pub fn event(
 /// `theme` is the one that is on, if any.
 pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
     card("frames", "Windows", page, |page| {
-        wide_row("window-buttons-r", "Buttons", "", page, |page| {
+        wide_row("window-buttons-r", "Button position", "", page, |page| {
             page.view(
                 "window-sides",
                 "flex flex-row flex-wrap gap-3 pt-1",
@@ -95,16 +96,15 @@ pub fn draw(theme: Option<&[Prop]>, settings: &Settings, page: &mut Page) {
                 },
             );
         });
-        let note =
-            "In the full screen, for fingers: up shows all windows, sideways another desktop";
-        row("window-handle-r", "Bar at the bottom", note, page, |page| {
-            let options = "auto=With touch\nalways=Always\nnever=Never";
+        let note = "In full screen, swipe it up to show all windows, or sideways to switch spaces";
+        row("window-handle-r", "Gesture bar", note, page, |page| {
+            let options = "auto=On touchscreens\nalways=Always\nnever=Never";
             let handle = settings.get("windows-handle");
             select("opt-windows-handle", options, handle, page);
         });
     });
-    let note = "What the pointer does when it gets there";
-    card_with_note("corners", "Corners of the screen", note, page, |page| {
+    let note = "What happens when you move the pointer to a corner of the screen";
+    card_with_note("corners", "Hot corners", note, page, |page| {
         plain_row("corners-r-row", page, |page| {
             page.view("corners-all", "w-full flex flex-col", |page| {
                 draw_corners(settings, page);

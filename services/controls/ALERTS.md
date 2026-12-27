@@ -4,7 +4,7 @@ An `alert` asks something, or says that something went wrong. All of them look t
 in the same places, whatever app they are from.
 
 ```
-+alert ask parent=w title="Delete “Plan”?" text="This can't be undone." buttons="delete=Delete\ncancel=Cancel" danger=delete
++alert ask parent=w title="Delete “Plan”?" text="You can’t undo this action." buttons="delete=Delete\ncancel=Cancel" danger=delete
 !press 0 ask button=cancel seat=compositor:seat
 → -alert ask
 ```

@@ -425,7 +425,7 @@ impl<E: Engine> View<E> {
         self.told = 0.0;
         self.moved = Instant::now();
         if !is_allowed(&path) {
-            self.playing.error = Some("This is neither a file nor an address.".to_owned());
+            self.playing.error = Some("This isn’t a file or a valid address.".to_owned());
             return;
         }
         if self.engine.is_none() {
@@ -564,7 +564,7 @@ impl<E: Engine> View<E> {
                 }
             }
             Event::Ended(Some(error)) => {
-                self.playing.error = Some(format!("It can’t be played: {error}"));
+                self.playing.error = Some(format!("This file can’t be played: {error}"));
                 self.playing.video = (0.0, 0.0);
             }
             Event::Ended(None) => {}

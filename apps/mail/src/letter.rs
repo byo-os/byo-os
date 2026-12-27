@@ -19,30 +19,30 @@ pub const MENUS: [(&str, &[Item]); 2] = [
         "File",
         &[
             ("send", "Send", "Ctrl+Enter"),
-            ("keep", "Save as draft", "Ctrl+S"),
-            ("attach", "Attach files…", "Ctrl+Shift+A"),
+            ("keep", "Save Draft", "Ctrl+S"),
+            ("attach", "Attach Files…", "Ctrl+Shift+A"),
             LINE,
-            ("discard", "Delete draft", ""),
+            ("discard", "Delete Draft", ""),
             ("close", "Close", "Ctrl+W"),
         ],
     ),
     (
         "Format",
         &[
-            ("rich", "With formatting", "Ctrl+Shift+T"),
+            ("rich", "Rich Text", "Ctrl+Shift+T"),
             LINE,
             ("bold", "Bold", "Ctrl+B"),
             ("italic", "Italic", "Ctrl+I"),
             ("underline", "Underline", "Ctrl+U"),
             LINE,
-            ("bullets", "Bulleted list", ""),
-            ("numbers", "Numbered list", ""),
+            ("bullets", "Bulleted List", ""),
+            ("numbers", "Numbered List", ""),
             ("quote", "Quote", ""),
             LINE,
-            ("link", "Link…", "Ctrl+K"),
-            ("unlink", "Remove link", ""),
+            ("link", "Add Link…", "Ctrl+K"),
+            ("unlink", "Remove Link", ""),
             LINE,
-            ("copies", "Cc and Bcc", ""),
+            ("copies", "Show Cc and Bcc", ""),
         ],
     ),
 ];
@@ -102,7 +102,7 @@ pub fn window(c: &Composer, page: &mut Page) {
 
 pub fn title(c: &Composer) -> String {
     match c.subject().trim() {
-        "" => "New message".to_owned(),
+        "" => "New Message".to_owned(),
         subject => shorten(subject, 80),
     }
 }
@@ -154,9 +154,9 @@ fn toolbar(c: &Composer) -> Vec<Part> {
             });
         })
     };
-    let mut insert = vec![("attach", "sf:paperclip fd:mail-attachment", "Attach files")];
+    let mut insert = vec![("attach", "sf:paperclip fd:mail-attachment", "Attach Files")];
     if c.is_rich {
-        insert.push(("link", "sf:link fd:insert-link", "Link"));
+        insert.push(("link", "sf:link fd:insert-link", "Add Link"));
     }
     let mut all = vec![
         button("send", "sf:paperplane fd:mail-send", "Send"),
@@ -178,22 +178,22 @@ fn toolbar(c: &Composer) -> Vec<Part> {
             (
                 "bullets",
                 "sf:list.bullet fd:view-list-bullet",
-                "Bulleted list",
+                "Bulleted List",
             ),
             (
                 "numbers",
                 "sf:list.number fd:view-list-ordered",
-                "Numbered list",
+                "Numbered List",
             ),
         ];
-        all.push(group("letters", "Letters", &letters));
+        all.push(group("letters", "Text Style", &letters));
         all.push(group("lists", "Lists", &lists));
     }
     all.push(group("insert", "Insert", &insert));
     all.push(button(
         "rich",
         "sf:textformat fd:preferences-desktop-font",
-        "With formatting",
+        "Rich Text",
     ));
     all
 }
@@ -398,7 +398,7 @@ fn link_card(c: &Composer, link: &str) -> Part {
         page.put_with("view", id, &card, |page| {
             let props = [
                 val("value", link),
-                val("placeholder", "Address of the link"),
+                val("placeholder", "Link address"),
                 val("spelling", "off"),
                 val("events", "input,change"),
                 val("class", "w-full"),
@@ -408,7 +408,7 @@ fn link_card(c: &Composer, link: &str) -> Part {
             page.view(&row, "w-full flex-row justify-end gap-2", |page| {
                 let all = [
                     ("linkcancel", "Cancel", "default"),
-                    ("linkset", "Link", "primary"),
+                    ("linkset", "Add", "primary"),
                 ];
                 for (name, label, variant) in all {
                     let props = [

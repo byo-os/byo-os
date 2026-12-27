@@ -46,10 +46,10 @@ impl Kind {
     pub fn note(self) -> &'static str {
         match self {
             Self::PublicDomain => "No conditions",
-            Self::Permissive => "Keep the notices, otherwise do what you want",
-            Self::Weak => "Changes to it stay open",
-            Self::Copyleft => "All that contains it stays open",
-            Self::Other => "Unknown, or with terms of its own",
+            Self::Permissive => "Few conditions, such as keeping notices",
+            Self::Weak => "Changes must stay open source",
+            Self::Copyleft => "Works that include it must stay open source",
+            Self::Other => "Unknown or custom terms",
         }
     }
 

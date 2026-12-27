@@ -396,7 +396,7 @@ impl App {
             Said::Added { hash, name, is_new } => {
                 self.adding = self.adding.saturating_sub(1);
                 if !is_new {
-                    self.problem = format!("“{}” is in the list already.", names::shown(&name));
+                    self.problem = format!("“{}” is already in the list.", names::shown(&name));
                 }
                 self.filter = Filter::All;
                 self.text.clear();
@@ -407,7 +407,7 @@ impl App {
             Said::Error(why) => {
                 self.adding = 0;
                 if !self.is_open {
-                    self.tell("Something went wrong", &why);
+                    self.tell("Torrent error", &why);
                 }
                 self.problem = why;
             }
@@ -481,8 +481,8 @@ impl App {
             let status = match (&*torrent.error, is_paused) {
                 ("", true) => String::new(),
                 ("", false) => match torrent.sending {
-                    1 => "From 1 person".to_owned(),
-                    count => format!("From {count} people"),
+                    1 => "From 1 peer".to_owned(),
+                    count => format!("From {count} peers"),
                 },
                 (error, _) => error.to_owned(),
             };
@@ -516,7 +516,7 @@ impl App {
 
     fn add(&mut self, new: New) {
         if self.asks.len() >= MOST_ASKS {
-            return self.complain("There are too many at once.".to_owned());
+            return self.complain("Too many torrents are being added at once.".to_owned());
         }
         self.asks.push_back(Ask {
             new,
@@ -544,7 +544,7 @@ impl App {
         } else if let Some(new) = source::from_magnet(address) {
             self.add(new);
         } else {
-            self.complain("This link isn’t one of a torrent.".to_owned());
+            self.complain("This isn’t a magnet link.".to_owned());
         }
     }
 
@@ -679,8 +679,8 @@ impl App {
     fn ask_for_files(&mut self) {
         let props = [
             val("mode", "open"),
-            val("title", "Open torrents"),
-            val("filters", "Torrents:*.torrent;All:*"),
+            val("title", "Open Torrents"),
+            val("filters", "Torrents:*.torrent;All files:*"),
             flag("multiple"),
             val("parent", "w"),
         ];
@@ -690,7 +690,7 @@ impl App {
     fn ask_for_folder(&mut self, id: &str, now: &Path) {
         let props = [
             val("mode", "folder"),
-            val("title", "Save here"),
+            val("title", "Choose Folder"),
             val("folder", now.to_string_lossy()),
             val("parent", "sheet"),
         ];
@@ -938,7 +938,7 @@ impl App {
                 let items = [
                     (
                         "toggle",
-                        if one.is_active() { "Pause" } else { "Go on" },
+                        if one.is_active() { "Pause" } else { "Resume" },
                         true,
                     ),
                     ("-", "", true),
@@ -1082,7 +1082,7 @@ impl App {
     fn responded(&mut self, seq: u64, props: &[Prop]) {
         let Some(drag) = self.dropping.remove(&seq) else {
             if let Some(error) = get(props, "error") {
-                self.complain(format!("It can’t be opened: {error}"));
+                self.complain(format!("Couldn’t open the file: {error}"));
             }
             return;
         };

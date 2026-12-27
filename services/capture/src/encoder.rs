@@ -59,11 +59,11 @@ impl Encoder {
     /// Start one that writes to a file, which can be used up to the last seconds if anything
     /// ends too early.
     pub fn start(file: &Path) -> Result<Self, String> {
-        let failed = |e: io::Error| format!("ffmpeg doesn't start: {e}");
+        let failed = |e: io::Error| format!("ffmpeg couldn’t be started: {e}");
         let list = command()?.arg("-encoders").stdin(Stdio::null()).output();
         let list = list.map_err(failed)?.stdout;
         let (encoder, options) = choose(&String::from_utf8_lossy(&list))
-            .ok_or("This ffmpeg has no encoder for H.264 or MPEG-4")?;
+            .ok_or("The installed version of ffmpeg can’t encode H.264 or MPEG-4")?;
         let mut command = command()?;
         // It doesn't wait to find out more about what we send.
         command.args(["-probesize", "1000000", "-analyzeduration", "0"]);
@@ -87,7 +87,7 @@ impl Encoder {
             .stderr(Stdio::piped())
             .spawn()
             .map_err(failed)?;
-        let input = child.stdin.take().ok_or("ffmpeg has no input")?;
+        let input = child.stdin.take().ok_or("ffmpeg doesn’t accept input")?;
         let errors = child.stderr.take();
         let errors = std::thread::spawn(move || {
             let mut text = Vec::new();
@@ -127,8 +127,8 @@ impl Encoder {
 
 fn why(errors: &str) -> String {
     let last = errors.lines().rfind(|l| !l.trim().is_empty());
-    let last = last.unwrap_or("it doesn't say why");
-    format!("ffmpeg has failed: {}", last.trim())
+    let last = last.unwrap_or("unknown error");
+    format!("ffmpeg failed: {}", last.trim())
 }
 
 /// Make a file that everyone can play from one that was recorded. Nothing is encoded again. It has
@@ -143,9 +143,9 @@ pub fn convert(from: &Path, to: &Path) -> Result<(), String> {
         .arg(&new)
         .stdin(Stdio::null())
         .output()
-        .map_err(|e| format!("ffmpeg doesn't start: {e}"))?;
+        .map_err(|e| format!("ffmpeg couldn’t be started: {e}"))?;
     let result = match output.status.success() {
-        true => std::fs::rename(&new, to).map_err(|e| format!("The video can't be written: {e}")),
+        true => std::fs::rename(&new, to).map_err(|e| format!("The video couldn’t be saved: {e}")),
         false => Err(why(&String::from_utf8_lossy(&output.stderr))),
     };
     result.inspect_err(|_| {
@@ -172,7 +172,7 @@ mod tests {
 
     #[test]
     fn what_it_complains_about() {
-        assert_eq!(why("a\nb: no space\n\n"), "ffmpeg has failed: b: no space");
+        assert_eq!(why("a\nb: no space\n\n"), "ffmpeg failed: b: no space");
         assert!(why("").contains("doesn't say"));
     }
 }

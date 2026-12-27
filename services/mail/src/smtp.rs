@@ -53,7 +53,7 @@ impl Reply {
 
     /// The server says no, for now or for good.
     fn failure(&self) -> Failure {
-        let said = format!("The server says: {}", self.text());
+        let said = format!("The server responded: {}", self.text());
         match self.code {
             500..600 => Failure::Never(said),
             _ => Failure::Later(Trouble::Refused(self.text())),
@@ -92,11 +92,13 @@ impl Client<Stream> {
         // Whatever came with the answer wasn't encrypted, so anyone could have put it there.
         if !self.stream.buffer().is_empty() {
             return Err(Trouble::Broken(
-                "something came before the encryption".into(),
+                "data arrived before encryption started".into(),
             ));
         }
         let Stream::Plain(stream) = self.stream.into_inner() else {
-            return Err(Trouble::Broken("it is encrypted already".into()));
+            return Err(Trouble::Broken(
+                "the connection is already encrypted".into(),
+            ));
         };
         let mut client = Self {
             stream: BufReader::new(net::encrypt(stream, server)?),
@@ -142,9 +144,7 @@ impl<S: Read + Write> Client<S> {
             let is_fine = rest.is_empty() || rest.starts_with(['-', ' ']);
             let Some(number) = number.filter(|n| (200..600).contains(n) && is_same && is_fine)
             else {
-                return Err(Trouble::Broken(
-                    "it doesn’t talk like a server for mail".into(),
-                ));
+                return Err(Trouble::Broken("it isn’t a mail server".into()));
             };
             code = Some(number);
             lines.push(rest.get(1..).unwrap_or_default().to_owned());
@@ -155,7 +155,7 @@ impl<S: Read + Write> Client<S> {
                 });
             }
             if lines.len() > MOST_LINES {
-                return Err(Trouble::Broken("an answer has no end".into()));
+                return Err(Trouble::Broken("a response doesn’t end".into()));
             }
         }
     }
@@ -209,7 +209,7 @@ impl<S: Read + Write> Client<S> {
             reply
         } else {
             return Err(Trouble::Login(
-                "it doesn’t take passwords from programs like this one".into(),
+                "it doesn’t allow sign-in with a password".into(),
             ));
         };
         match reply.code {
@@ -227,7 +227,7 @@ impl<S: Read + Write> Client<S> {
         if largest > 0 && data.len() > largest {
             let limit = largest.div_ceil(1_000_000);
             return Err(Failure::Never(format!(
-                "It is too large. The server takes mails with up to {limit} MB."
+                "This message is too large. The server accepts messages of up to {limit} MB."
             )));
         }
         let mut people = envelope.to.iter().chain([&envelope.from]);
@@ -239,14 +239,14 @@ impl<S: Read + Write> Client<S> {
         if !is_ascii {
             if !self.can("SMTPUTF8") {
                 return Err(Failure::Never(
-                    "The server can’t send to addresses with letters like these.".into(),
+                    "The server doesn’t support special characters in addresses.".into(),
                 ));
             }
             more += " BODY=8BITMIME SMTPUTF8";
         }
         // Whoever has checked the addresses may have forgotten something.
         if !(envelope.to.iter().chain([&envelope.from])).all(|a| crate::mime::is_address(a)) {
-            return Err(Failure::Never("One of the addresses isn’t right.".into()));
+            return Err(Failure::Never("One of the addresses isn’t valid.".into()));
         }
         self.expect(&format!("MAIL FROM:<{}>{more}", envelope.from), 250)?;
         for address in &envelope.to {

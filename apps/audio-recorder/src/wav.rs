@@ -83,7 +83,9 @@ impl Writer {
             self.format.write(*sample, &mut data);
         }
         if self.length + data.len() as u64 > MOST {
-            return Err(io::Error::other("a WAV file can't be longer"));
+            return Err(io::Error::other(
+                "the maximum length of a WAV file was reached",
+            ));
         }
         self.file.write_all(&data)?;
         self.length += data.len() as u64;
@@ -137,7 +139,7 @@ pub fn info(path: &Path) -> io::Result<Info> {
     let mut start = [0; 12];
     file.read_exact(&mut start)?;
     if &start[..4] != b"RIFF" || &start[8..] != b"WAVE" {
-        return Err(wrong("it isn't a WAV file"));
+        return Err(wrong("not a WAV file"));
     }
     let mut format = None;
     let mut at = 12;
@@ -161,12 +163,12 @@ pub fn info(path: &Path) -> io::Result<Info> {
                 });
                 // Whole numbers, or whatever the rest of it says, which is that for 24 bits
                 if !matches!(short(0), 1 | 0xfffe) {
-                    return Err(wrong("its samples are of another kind"));
+                    return Err(wrong("unsupported sample format"));
                 }
             }
             b"data" => {
                 let format = format.filter(|f| f.is_known());
-                let format = format.ok_or_else(|| wrong("its samples are of another kind"))?;
+                let format = format.ok_or_else(|| wrong("unsupported sample format"))?;
                 // It can say that there is more than there is, and not the other way around.
                 let length = length.min(size.saturating_sub(at));
                 return Ok(Info {
@@ -185,7 +187,7 @@ pub fn info(path: &Path) -> io::Result<Info> {
 pub fn repair(path: &Path) -> io::Result<Info> {
     let known = info(path)?;
     if known.start != HEADER {
-        return Err(wrong("it isn't one of ours"));
+        return Err(wrong("not recorded with this app"));
     }
     let file = File::options().write(true).open(path)?;
     let size = file.metadata()?.len();

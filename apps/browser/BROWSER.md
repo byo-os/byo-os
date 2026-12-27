@@ -48,7 +48,7 @@ The engine keeps cookies and what websites store, in `ladybird` next to those fi
 
 ## Websites as apps
 
-*File › Install as app…* makes an app from the website in front: with a window of its own, without tabs and an address, an icon in the
+*File › Install as App…* makes an app from the website in front: with a window of its own, without tabs and an address, an icon in the
 dock and among all apps, and its shortcuts in the menu of the icon. `byo-web-app` is what runs then, and the pages are in a `web-view`.
 
 The engine doesn't tell us about manifests. So when someone chooses that, and only then, the browser gets the page and its
@@ -65,11 +65,11 @@ The engine doesn't tell us about manifests. So when someone chooses that, and on
 
 Websites without a manifest work, too. Everything on the same website belongs to the app then, and the icon is that for phones or tabs.
 
-- **Links** that lead out of the scope open in the browser. For logging in with another website, there is *Open it here* in
-  the bar that appears then, until the app is back at its own pages, or *View › Open other websites here* for good. While something else is
+- **Links** that lead out of the scope open in the browser. For logging in with another website, there is *Open Here* in
+  the bar that appears then, until the app is back at its own pages, or *View › Open Other Websites Here* for good. While something else is
   shown, its address is at the top.
 - **Cookies** are the app's own. It doesn't know that you are logged in with the browser, and the browser doesn't know what you do in the app.
-- **Removing** it is in its menu, *File › Remove this app…*, with or without what it has stored. `byo-web-app --remove <id>` only removes the app.
+- **Removing** it is in its menu, *File › Remove App…*, with or without what it has stored. `byo-web-app --remove <id>` only removes the app.
 - What there is of it: `~/.local/share/applications/org.byo.WebApp.<id>.desktop`, `~/.local/share/byo-os/web-apps/<id>/`, and what it has stored in
   `~/.local/share/byo-os/webview/`. Installing it again gets a new icon and so on, but keeps that.
 
@@ -89,7 +89,7 @@ What doesn't work, as the engine has nothing for it, or doesn't tell us:
 - **Keys** go to the page first, and to the menus if it doesn't want them, except for a few like ⌘T, ⌘W and ⌘L that no page can
   keep. With `key-bindings style=mac`, ⌘ does what Control does elsewhere.
 - **Text** comes as `textinput` and `composition`, so input methods work. Pages answer `?text-context`, but not for passwords.
-- **Passwords** are those of `byo-passwords`. *Edit › Type a password…* offers what is saved for the website, and only types into a
+- **Passwords** are those of `byo-passwords`. *Edit › Fill Password…* offers what is saved for the website, and only types into a
   field for passwords of the same website, also if the page has changed in the meantime. Nothing is filled in by itself. The
   engine doesn't say in which frame a field is, though: on a page that shows another website in a frame, such as an ad, look at
   where the focus is first.

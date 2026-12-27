@@ -433,7 +433,7 @@ impl App {
             result = result.and(store::save(file, &self.project));
         }
         if let Err(e) = result {
-            self.problem = format!("The project can’t be saved: {e}");
+            self.problem = format!("Couldn’t save the project: {e}");
             self.draw();
         }
     }
@@ -479,7 +479,7 @@ impl App {
                     position: Time::ZERO,
                 }),
                 Err(e) => {
-                    self.problem = format!("“{}” can’t be opened. {e}", name_of(&path));
+                    self.problem = format!("Couldn’t open “{}”. {e}", name_of(&path));
                     self.draw();
                 }
             },
@@ -565,13 +565,14 @@ impl App {
                 }
                 Err(e) => {
                     self.library.remove(&path);
-                    problems.push(format!("“{}” can’t be used. {e}", name_of(&path)));
+                    problems.push(format!("Couldn’t add “{}”. {e}", name_of(&path)));
                 }
             }
         }
         let count = problems.len();
         let problem = match problems.into_iter().next() {
-            Some(first) if count > 1 => format!("{first} The same is true for {} more.", count - 1),
+            Some(first) if count == 2 => format!("{first} 1 other file also failed."),
+            Some(first) if count > 2 => format!("{first} {} other files also failed.", count - 1),
             other => other.unwrap_or_default(),
         };
         match purpose {
@@ -642,7 +643,7 @@ impl App {
             .get(&path)
             .is_some_and(|m| !m.audios.is_empty());
         if !has_sound {
-            self.problem = format!("There is no sound in “{}”.", name_of(&path));
+            self.problem = format!("“{}” has no audio.", name_of(&path));
             return self.draw();
         }
         self.change("", |project, _| {
@@ -690,27 +691,30 @@ impl App {
             Asking::Add => vec![
                 val("mode", "open"),
                 flag("multiple"),
-                val("title", "Add videos or sound"),
+                val("title", "Add Videos or Audio"),
                 val(
                     "filters",
-                    format!("Videos and sound:{VIDEOS} {SOUNDS};All:*"),
+                    format!("Videos and audio:{VIDEOS} {SOUNDS};All files:*"),
                 ),
             ],
             Asking::Open => vec![
                 val("mode", "open"),
-                val("title", "Open a project"),
+                val("title", "Open Project"),
                 val("filters", format!("Projects:*.{ENDING}")),
             ],
             Asking::Save => vec![
                 val("mode", "save"),
-                val("title", "Save the project"),
+                val("title", "Save Project"),
                 val("name", format!("{title}.{ENDING}")),
                 val("filters", format!("Projects:*.{ENDING}")),
             ],
             Asking::Sound => vec![
                 val("mode", "open"),
-                val("title", "Add sound"),
-                val("filters", format!("Sound:{SOUNDS};Videos:{VIDEOS};All:*")),
+                val("title", "Add Audio"),
+                val(
+                    "filters",
+                    format!("Audio:{SOUNDS};Videos:{VIDEOS};All files:*"),
+                ),
             ],
             Asking::Export => {
                 let ending = export::ending(&self.project, &self.library, &self.options);
@@ -723,8 +727,8 @@ impl App {
             }
             Asking::Instead(path) => vec![
                 val("mode", "open"),
-                val("title", format!("Where is “{}”?", name_of(path))),
-                val("filters", "All:*"),
+                val("title", format!("Locate “{}”", name_of(path))),
+                val("filters", "All files:*"),
             ],
         };
         let is_save = matches!(what, Asking::Save | Asking::Export);
@@ -843,13 +847,13 @@ impl App {
     fn obstacle(&self) -> Option<String> {
         match &self.abilities {
             Some(Err(e)) => return Some(e.clone()),
-            None => return Some("Looking for ffmpeg…".to_owned()),
+            None => return Some("Checking ffmpeg…".to_owned()),
             Some(Ok(_)) => {}
         }
         match self.options.preset {
             Preset::Copy => export::copied(&self.project, &self.library).err(),
             Preset::Sound if !self.project.has_sound(&self.library) => {
-                Some("There is no sound in it.".to_owned())
+                Some("This project has no audio.".to_owned())
             }
             _ => None,
         }
@@ -919,15 +923,15 @@ impl App {
                     bytes,
                 });
                 if is_long {
-                    self.notify(&format!("“{name}” is ready"), "");
+                    self.notify(&format!("Exported “{name}”"), "");
                 }
             }
             Err(Failure::Cancelled) => {}
             Err(Failure::Error(e)) => {
-                self.problem = format!("“{name}” can’t be made. {e}");
+                self.problem = format!("Couldn’t export “{name}”. {e}");
                 if is_long || !self.is_open {
                     let problem = self.problem.clone();
-                    self.notify("The export has failed", &problem);
+                    self.notify("Export failed", &problem);
                 }
             }
         }
@@ -936,7 +940,7 @@ impl App {
 
     fn notify(&self, summary: &str, body: &str) {
         let props = [
-            val("app", "Video editor"),
+            val("app", "Video Editor"),
             val("app-id", APP),
             val("summary", summary),
             val("body", body),
@@ -995,7 +999,7 @@ impl App {
         };
         if !path.exists() {
             self.exported = None;
-            self.problem = format!("“{}” isn’t there any more.", name_of(&path));
+            self.problem = format!("“{}” no longer exists.", name_of(&path));
             return;
         }
         let mut props = vec![val("parent", "w"), val("paths", path.to_string_lossy())];
@@ -1875,7 +1879,7 @@ impl App {
                 if !self.dropped(seq, &props)
                     && let Some(error) = get(&props, "error")
                 {
-                    self.problem = format!("The other app can’t be opened: {error}");
+                    self.problem = format!("Couldn’t open another app: {error}");
                     self.draw();
                 }
             }

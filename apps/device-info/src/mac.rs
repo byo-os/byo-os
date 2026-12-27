@@ -95,7 +95,7 @@ fn plain(text: String) -> String {
         return format!("Metal {version}").trim_end().to_owned();
     }
     match rest {
-        "builtin" => "Built in".to_owned(),
+        "builtin" => "Built-in".to_owned(),
         "usb" | "hdmi" | "pci" => rest.to_uppercase(),
         "displayport" => "DisplayPort".to_owned(),
         "bluetooth" | "airplay" | "virtual" | "aggregate" | "yes" | "no" | "on" | "off" => {
@@ -228,14 +228,14 @@ impl Mac {
                 .row("Model", name.or_else(|| self.sysctl("hw.model")))
                 .row("Kind", kind.to_owned())
                 .row(
-                    "Model number",
+                    "Model identifier",
                     hardware("machine_model").or_else(|| self.sysctl("hw.model")),
                 )
                 .row("Processor", processor)
                 .row("Memory", self.installed())
                 .row("Graphics", cards.join(", "))
                 .row("Firmware", hardware("boot_rom_version"))
-                .private("Order number", hardware("model_number"))
+                .private("Model number", hardware("model_number"))
                 .private("Serial number", hardware("serial_number"))
                 .private("Hardware UUID", hardware("platform_UUID")),
             Group::new("System")
@@ -243,7 +243,7 @@ impl Mac {
                     "Name",
                     software("local_host_name").unwrap_or_else(|| live.host.clone()),
                 )
-                .row("System", self.system_name())
+                .row("Operating system", self.system_name())
                 .row("Kernel", software("kernel_version"))
                 .row("Uptime", live.up()),
         ]
@@ -279,10 +279,10 @@ impl Mac {
             main = main.row(&label, count(&format!("{at}.physicalcpu")));
         }
         const CACHES: [(&str, &str); 4] = [
-            ("l1icachesize", "Level 1, code"),
-            ("l1dcachesize", "Level 1, data"),
-            ("l2cachesize", "Level 2"),
-            ("l3cachesize", "Level 3"),
+            ("l1icachesize", "L1 instruction"),
+            ("l1dcachesize", "L1 data"),
+            ("l2cachesize", "L2"),
+            ("l3cachesize", "L3"),
         ];
         let mut caches = Group::new("Caches");
         for (key, label) in CACHES {
@@ -367,7 +367,7 @@ impl Mac {
                 is_yes(display, "spdisplays_main"),
                 is_yes(display, "spdisplays_online"),
             ) {
-                (true, _) => "On, and the main one",
+                (true, _) => "On, main display",
                 (_, true) => "On",
                 _ => "Off",
             };
@@ -423,13 +423,13 @@ impl Mac {
                 other => capital(other),
             });
             let place = match is_yes(drive, "is_internal_disk") {
-                true => "Built in",
-                false => "Connected from outside",
+                true => "Internal",
+                false => "External",
             };
             groups.push(
                 Group::new(name)
                     .row("Kind", kind)
-                    .row("Place", place.to_owned())
+                    .row("Location", place.to_owned())
                     .row("Connection", get(drive, "protocol"))
                     .row("Health", get(drive, "smart_status")),
             );
@@ -509,7 +509,7 @@ impl Mac {
             );
             for (list, state) in [
                 ("device_connected", "Connected"),
-                ("device_not_connected", "Known"),
+                ("device_not_connected", "Not connected"),
             ] {
                 let devices = answer.get(list).and_then(Value::as_array);
                 // Each is an object with only one entry, which has the name.
@@ -548,14 +548,14 @@ impl Mac {
                 is("coreaudio_default_audio_output_device"),
                 is("coreaudio_default_audio_input_device"),
             ) {
-                (true, true) => "For output and input",
-                (true, false) => "For output",
-                (false, true) => "For input",
+                (true, true) => "Output and input",
+                (true, false) => "Output",
+                (false, true) => "Input",
                 _ => "",
             };
             let rate = get("coreaudio_device_srate").and_then(|r| r.parse::<f64>().ok());
             Group::new(name_of(device).unwrap_or_else(|| "Sound".into()))
-                .row("In use", used.to_owned())
+                .row("Default for", used.to_owned())
                 .row("Manufacturer", get("coreaudio_device_manufacturer"))
                 .row("Connection", get("coreaudio_device_transport"))
                 .row("Output channels", get("coreaudio_device_output"))
@@ -589,7 +589,7 @@ impl Mac {
                         either("device_speed", "USBDeviceKeyLinkSpeed").map(speed),
                     )
                     .row("Version", get(device, "bcd_device"))
-                    .row("Number", number)
+                    .row("ID", number)
                     .private(
                         "Serial number",
                         either("serial_num", "USBDeviceKeySerialNumber"),
@@ -620,7 +620,7 @@ impl Mac {
                 .row("Link speed", get("sppci_link-speed"))
                 .row("Link width", get("sppci_link-width"))
                 .row("Manufacturer", get("sppci_vendor-id"))
-                .row("Number", get("sppci_device-id"))
+                .row("ID", get("sppci_device-id"))
         });
         devices.collect()
     }
@@ -697,13 +697,13 @@ impl Mac {
             Group::new("Battery")
                 .bar(
                     "Level",
-                    level.map(|l| format!("{l:.0} %")),
+                    level.map(|l| format!("{l:.0}%")),
                     level.map(|l| l / 100.0),
                 )
                 .row("Status", state)
-                .bar("Health", left.map(|c| c.replace('%', " %")), share)
+                .bar("Health", left, share)
                 .row("Condition", get(health, "sppower_battery_health"))
-                .row("Cycles", get(health, "sppower_battery_cycle_count"))
+                .row("Cycle count", get(health, "sppower_battery_cycle_count"))
                 .row("Chip", get(model, "sppower_battery_device_name"))
                 .row("Firmware", get(model, "sppower_battery_firmware_version"))
                 .private("Serial number", get(model, "sppower_battery_serial_number")),
@@ -726,10 +726,10 @@ impl Mac {
             _ => state,
         });
         Group::new("System")
-            .row("System", self.system_name())
+            .row("Operating system", self.system_name())
             .row("Kernel", software("kernel_version"))
             .row("Startup disk", software("boot_volume"))
-            .row("System integrity protection", integrity)
+            .row("System Integrity Protection", integrity)
             .row(
                 "Firmware",
                 self.one("SPHardwareDataType", "boot_rom_version"),
@@ -762,13 +762,13 @@ fn power_now(text: &str) -> Option<(f64, String)> {
     let mut parts = after.split(';').map(str::trim);
     let state = match parts.next()? {
         "charged" => "Full".to_owned(),
-        "AC attached" => "Plugged in, but not charging".to_owned(),
+        "AC attached" => "Plugged in, not charging".to_owned(),
         other => capital(other),
     };
     let left = parts.next().and_then(|p| p.split_once(" remaining"));
     let left = left.map(|(time, _)| time).filter(|t| *t != "0:00");
     let state = match left {
-        Some(time) => format!("{state}, {time} h left"),
+        Some(time) => format!("{state}, {time} remaining"),
         None => state,
     };
     Some((level.parse().ok()?, state))

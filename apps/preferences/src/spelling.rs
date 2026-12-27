@@ -194,10 +194,8 @@ impl Spelling {
         let is_on = !matches!(value, "off" | "false");
         card("spell", "Spelling", page, |page| {
             let note = match self.installed.is_empty() {
-                true => {
-                    "There are no dictionaries on this computer yet. They can be downloaded below"
-                }
-                false => "Words that aren't in a dictionary are underlined",
+                true => "No dictionaries are installed. Download one below.",
+                false => "Words that aren’t in a dictionary are underlined",
             };
             row("spelling-r", "Check spelling", note, page, |page| {
                 switch("spelling", is_on, page);
@@ -221,8 +219,11 @@ impl Spelling {
                 return;
             }
             let (label, note) = match chosen.is_empty() {
-                true => ("Languages", "Those of the system, until you choose some"),
-                false => ("Add a language", ""),
+                true => (
+                    "Languages",
+                    "Your system languages are used until you add others",
+                ),
+                false => ("Add language", ""),
             };
             row("spell-add-r", label, note, page, |page| {
                 select("spell-add", &others.join("\n"), "", page);

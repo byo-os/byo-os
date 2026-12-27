@@ -121,13 +121,13 @@ pub fn actions() -> Vec<Target> {
         ("copy", "Copy", "sf:doc.on.doc fd:edit-copy", Does::Copy),
         (
             "copy-link",
-            "Copy link",
+            "Copy Link",
             "sf:link fd:insert-link",
             Does::CopyLink,
         ),
         (
             "save",
-            "Save to files…",
+            "Save to Files…",
             "sf:folder fd:document-save-as",
             Does::Save,
         ),
@@ -139,7 +139,7 @@ pub fn actions() -> Vec<Target> {
         ),
         (
             "wallpaper",
-            "Set as wallpaper",
+            "Set as Wallpaper",
             "sf:photo.on.rectangle fd:preferences-desktop-wallpaper",
             Does::Wallpaper,
         ),
@@ -428,7 +428,7 @@ pub fn words(template: &[String], given: &Given) -> Result<Vec<String>, String> 
         }
     }
     match words.iter().map(String::len).sum::<usize>() > MOST_WORDS {
-        true => Err("It is too long.".into()),
+        true => Err("The text is too long.".into()),
         false => Ok(words),
     }
 }

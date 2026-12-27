@@ -306,7 +306,7 @@ impl App {
         let is_from_others = matches!(name, "network" | "bluetooth" | "sound" | "power" | "apps")
             || matches!(name, privacy::NAME | programs::NAME);
         if self.look.id.is_none() && !is_from_others && name != "about" {
-            let text = "Nothing here keeps settings. Is byo-settings running?";
+            let text = "Settings aren’t available because byo-settings isn’t running";
             return page.text("nobody", text, "text-sm text-fg-muted");
         }
         match name {

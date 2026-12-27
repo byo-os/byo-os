@@ -39,7 +39,7 @@ impl Kind {
             Self::Text => "Text",
             Self::Link => "Links",
             Self::Color => "Colors",
-            Self::Picture => "Pictures",
+            Self::Picture => "Images",
             Self::Files => "Files",
         }
     }

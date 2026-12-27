@@ -146,8 +146,8 @@ impl Login {
                 let message = match &open.message {
                     // Such as that there were too many wrong ones
                     (text, true) if !text.trim().is_empty() => text.clone(),
-                    _ if open.has_answered => "That isn’t the password.".to_owned(),
-                    _ => "It didn’t work.".to_owned(),
+                    _ if open.has_answered => "Incorrect password".to_owned(),
+                    _ => "Authentication failed".to_owned(),
                 };
                 open.again(message);
             }
@@ -323,7 +323,7 @@ impl Open {
             ];
             page.put("icon", &format!("login-icon-{n}"), &icon);
             let message = match clean(&about.message, 300) {
-                text if text.trim().is_empty() => "Something needs your password.".to_owned(),
+                text if text.trim().is_empty() => "Authentication is required".to_owned(),
                 text => text,
             };
             page.text(&format!("login-title-{n}"), &message, TITLE);
@@ -336,7 +336,7 @@ impl Open {
                 false if !self.message.0.trim().is_empty() => {
                     (cut(self.message.0.trim(), 300), false)
                 }
-                false => ("One moment…".to_owned(), false),
+                false => ("Authenticating…".to_owned(), false),
             };
             let ink = if is_wrong {
                 "text-danger"
@@ -364,7 +364,7 @@ impl Open {
         let n = self.number;
         let people = &self.request.about.people;
         if let [person] = &people[..] {
-            let text = format!("Type the password of {}.", called(person));
+            let text = format!("Enter the password for {}.", called(person));
             page.text(&format!("login-who-{n}"), &text, NOTE);
             return;
         }
@@ -377,7 +377,7 @@ impl Open {
         flag_if(&mut props, "disabled", !self.is_waiting());
         page.text(
             &format!("login-who-{n}"),
-            "Type the password of one of them:",
+            "Choose a user and enter their password.",
             NOTE,
         );
         page.put("radio-group", &format!("person-{n}"), &props);
@@ -438,8 +438,8 @@ fn facts(about: &About, n: u32, page: &mut Page) {
         vendor => format!(", from {}", cut(vendor, 80)),
     };
     let program = match about.program.as_str() {
-        "" => "It isn’t known which program asks.".to_owned(),
-        program => format!("Asked by {}", cut(program, 200)),
+        "" => "Requested by an unknown program".to_owned(),
+        program => format!("Requested by {}", cut(program, 200)),
     };
     let command = match about.command.as_str() {
         "" => String::new(),

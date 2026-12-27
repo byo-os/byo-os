@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Agents
-GenericName=Coding agents
-Comment=Work with Claude Code, Codex, Antigravity, Grok Build and others
+GenericName=Coding Agents
+Comment=Work with Claude Code, Codex, Antigravity, Grok Build and other coding agents
 Keywords=ai;assistant;agent;acp;code;chat;claude;codex;antigravity;agy;gemini;grok;
 Icon=org.byo.Agents
 X-BYO-Icon=sf:sparkles
@@ -15,7 +15,7 @@ OnlyShowIn=BYO;
 Actions=new;settings;
 
 [Desktop Action new]
-Name=New session
+Name=New Session
 Exec=byo-agents
 
 [Desktop Action settings]

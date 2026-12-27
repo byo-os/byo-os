@@ -200,8 +200,8 @@ rules = ["allow make file-source,file-mount,file-progress"]
 
 [permission.screen]
 label = "Screen recording"
-note = "It can see all that is on the screen, also in other apps."
-question = "see what is on your screen"
+note = "It can see everything on your screen, including other apps."
+question = "see and record your screen"
 icon = "sf:rectangle.dashed.badge.record fd:video-display"
 covers = [
   "observe @shown",
@@ -213,7 +213,7 @@ covers = [
 
 [permission.control]
 label = "Control other apps"
-note = "It can type and click in other apps, as if you did."
+note = "It can type and click in other apps as if it were you."
 question = "control other apps"
 icon = "sf:accessibility fd:preferences-desktop-accessibility"
 covers = [
@@ -232,7 +232,7 @@ covers = ["observe address-book", "ask contacts,address-book?*"]
 
 [permission.mail]
 label = "Mail"
-note = "It can read all of your mail, and send some for you."
+note = "It can read all of your mail and send mail in your name."
 question = "use your mail"
 icon = "sf:envelope fd:mail-unread"
 covers = ["observe mail,mail-account,mail-folder", "ask mail,mail-account,mail-folder?*"]
@@ -260,7 +260,7 @@ covers = [
 
 [permission.passwords]
 label = "Passwords"
-note = "It can read all passwords for as long as they are unlocked."
+note = "It can read all of your passwords while they’re unlocked."
 question = "read your passwords"
 icon = "sf:key.fill fd:dialog-password"
 covers = ["ask vaults,vault?*"]
@@ -268,43 +268,43 @@ once = true
 
 [permission.notifications]
 label = "Notifications"
-note = "It can show messages while you are doing something else."
+note = "It can show notifications while you use other apps."
 question = "send you notifications"
 icon = "sf:bell.badge.fill fd:preferences-system-notifications"
 covers = ["make notification"]
 
 [permission.shortcuts]
-label = "Global shortcuts"
-note = "It gets some keys even if you are using another app."
-question = "use keys that work everywhere"
+label = "Global keyboard shortcuts"
+note = "It can respond to certain keys while you use other apps."
+question = "use global keyboard shortcuts"
 icon = "sf:command fd:preferences-desktop-keyboard-shortcuts"
 covers = ["make shortcut"]
 
 [permission.clipboard]
 label = "Clipboard"
-note = "It can read what you have copied without you pasting it there."
-question = "read what you have copied"
+note = "It can read what you’ve copied, even if you don’t paste it."
+question = "read your clipboard"
 icon = "sf:doc.on.clipboard fd:edit-paste"
 # The orchestrator also asks for `clipboard?paste` if an app has something pasted into its own field.
 covers = ["ask clipboard,clipboard-item,drag?paste"]
 by-hand = true
 
 [permission.nearby]
-label = "Networks and devices nearby"
-note = "It can see their names, which often say where you are."
-question = "see networks and devices nearby"
+label = "Nearby networks and devices"
+note = "It can see their names, which can reveal your location."
+question = "find nearby networks and devices"
 icon = "sf:wifi fd:network-wireless"
 covers = ["observe network,bluetooth-device"]
 
 [permission.files]
 label = "All files"
-note = "It can read and change everything in your home folder, and on other disks."
+note = "It can read and change everything in your home folder and on other disks."
 icon = "sf:folder.fill fd:folder"
 sandbox = true
 
 [permission.network]
 label = "Internet and local network"
-note = "It can send what it knows to others."
+note = "It can send any data it has access to over the network."
 icon = "sf:network fd:network-workgroup"
 sandbox = true
 

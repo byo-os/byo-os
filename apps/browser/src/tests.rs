@@ -130,7 +130,7 @@ fn an_address_and_words_to_search_for() {
     let mut t = Test::new();
     t.sent();
     let out = t.go("example.org");
-    assert!(out.contains("Go there"), "{out}");
+    assert!(out.contains("Open website"), "{out}");
     let sent = t.sent();
     let names: Vec<&str> = sent.iter().map(|(n, _)| n.as_str()).collect();
     assert!(names.starts_with(&["create_view"]), "{names:?}");
@@ -197,7 +197,7 @@ fn keys_are_for_the_page_first() {
     assert!(out.contains("+text-field find-1"), "{out}");
     // A page can't keep these.
     let out = t.send("!keydown 1 page-2 key=t code=KeyT mod-ctrl");
-    assert!(out.contains("New tab") && t.sent().iter().all(|(n, _)| n != "view_enqueue_key_event"));
+    assert!(out.contains("New Tab") && t.sent().iter().all(|(n, _)| n != "view_enqueue_key_event"));
     // ⌘ is Control for it.
     t.send("+key-bindings k:x style=mac");
     t.send("!keydown 2 page-2 key=a code=KeyA mod-meta");
@@ -362,7 +362,7 @@ fn pages_ask_and_show_menus() {
         record! { view_id: VIEW, request: request },
     );
     assert!(
-        out.contains("Open in new tab") && !out.contains("label=Paste"),
+        out.contains("Open Link in New Tab") && !out.contains("label=Paste"),
         "{out}"
     );
     let out = t.send("!activate 0 ctx-link-share-2 seat=c:s");
@@ -503,7 +503,7 @@ fn downloads_are_tasks() {
     assert_eq!(t.got("resume_download").get("id").id(), 3);
     let out = t.hear("download_updated", status("Completed", 100));
     assert!(
-        out.contains("-task load-3") && out.contains("Show in folder"),
+        out.contains("-task load-3") && out.contains("Show in Files"),
         "{out}"
     );
     t.send("+opener apps:opener");
@@ -636,7 +636,7 @@ fn a_website_becomes_an_app() {
     t.hear("view_state_changed", page);
     let out = t.send("!activate 0 menu-install-1");
     assert!(
-        out.contains("Looking at what a.org") && !out.contains("+button add-app-2"),
+        out.contains("Checking a.org") && !out.contains("+button add-app-2"),
         "{out}"
     );
     let number = t.browser.tabs[&2].installing.as_ref().unwrap().number;

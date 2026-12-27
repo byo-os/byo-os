@@ -45,7 +45,7 @@ fn note(display: &[Prop], size: f64) -> String {
         Some(((width, height), ratio)) => {
             let side = |pixels: f64| (pixels / ratio / size).round();
             let (width, height) = (side(width), side(height));
-            format!("{}, with space for {width} × {height}", percent(size))
+            format!("{}, looks like {width} × {height}", percent(size))
         }
         None => percent(size),
     }
@@ -58,42 +58,38 @@ pub fn draw(display: &[Prop], settings: &Settings, page: &mut Page) {
         let size = settings.get("display-scale").parse().unwrap_or(1.0);
         let size = f64::min(size, most).max(SIZES.0);
         let about = note(display, size);
-        wide_row(
-            "display-scale-r",
-            "Size of everything",
-            &about,
-            page,
-            |page| {
-                page.view(
-                    "display-sizes",
-                    "flex flex-row items-center gap-2",
-                    |page| {
-                        page.text("display-less", "More space", "text-xs text-fg-muted");
-                        let range = (SIZES.0, most, SIZES.2);
-                        slider("opt-display-scale", range, size, page);
-                        page.text("display-more", "Larger", "text-xs text-fg-muted");
-                    },
-                );
-            },
-        );
+        wide_row("display-scale-r", "Scale", &about, page, |page| {
+            page.view(
+                "display-sizes",
+                "flex flex-row items-center gap-2",
+                |page| {
+                    page.text("display-less", "More space", "text-xs text-fg-muted");
+                    let range = (SIZES.0, most, SIZES.2);
+                    slider("opt-display-scale", range, size, page);
+                    page.text("display-more", "Larger", "text-xs text-fg-muted");
+                },
+            );
+        });
         let chosen = match settings.get("display-rendering") {
             "composited" => "composited",
             _ => "mixed",
         };
         let is_whole = number(display, "scale").is_some_and(|s| (s - s.round()).abs() <= 0.01);
         let about = match chosen {
-            _ if has(display, "limited") => "There are too many pixels for that at this size",
-            _ if is_whole => "It makes no difference at this size",
-            "composited" => "Everything is drawn larger, then made smaller, so lines are even",
-            _ => "Only what apps draw by themselves is made smaller. The rest is sharp",
+            _ if has(display, "limited") => {
+                "Not available at this scale, as it requires too many pixels"
+            }
+            _ if is_whole => "Has no effect at this scale",
+            "composited" => "Everything is drawn larger and then scaled down, so lines are uniform",
+            _ => "Text and controls are sharp. Only what apps draw themselves is scaled down.",
         };
         wide_row(
             "display-rendering-r",
-            "Sizes in between",
+            "Fractional scaling",
             about,
             page,
             |page| {
-                let options = "mixed=Sharp\ncomposited=Even";
+                let options = "mixed=Sharp\ncomposited=Uniform";
                 select("opt-display-rendering", options, chosen, page);
             },
         );
@@ -137,9 +133,9 @@ mod tests {
     #[test]
     fn space_on_the_desktop() {
         let uhd = display(3840, 2160, 2.0);
-        assert_eq!(note(&uhd, 1.0), "100 %, with space for 1920 × 1080");
-        assert_eq!(note(&uhd, 0.75), "75 %, with space for 2560 × 1440");
-        assert_eq!(note(&[], 1.5), "150 %");
+        assert_eq!(note(&uhd, 1.0), "100%, looks like  1920 × 1080");
+        assert_eq!(note(&uhd, 0.75), "75%, looks like  2560 × 1440");
+        assert_eq!(note(&[], 1.5), "150%");
     }
 
     #[test]

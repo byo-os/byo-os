@@ -73,7 +73,7 @@ fn looks() {
     let out = t.send("!change 0 reduced-motion checked=false");
     has(&out, ".set s:look ~reduced-motion");
     let out = t.send("!input 0 text-scale value=1.3 !change 2 text-scale value=1.3");
-    has(&out, "130 %");
+    has(&out, "130%");
     has(&out, ".set s:look text-scale=1.3");
 }
 
@@ -87,20 +87,20 @@ fn themes() {
          +desktop-theme s:theme-a theme=a name=Alpha schemes=light accent='#000080' window-buttons=right",
     );
     has(&out, "+form-row theme-row");
-    has(&out, "+text style-0-label content=Standard");
+    has(&out, "+text style-0-label content=Default");
     has(&out, "+text style-1-label content=Alpha");
     has(&out, "+view scheme-dark");
     let out = t.send("!pointerdown 0 style-1 !pointerdown 1 style-0 !pointerdown 2 style-9");
     has(&out, ".set s:look theme=a");
     has(&out, ".set s:look ~theme");
     let out = t.send("@appearance s:look theme=a color-scheme=light accent='#000080'");
-    has(&out, "note=\"Alpha is always light\"");
-    has(&out, "note=\"Alpha has its own\"");
+    has(&out, "note=\"Alpha only has a light appearance\"");
+    has(&out, "note=\"Set by Alpha\"");
     has(&out, "+view scheme-light");
     has_not(&out, "+view scheme-dark");
     has_not(&out, "+view accent-1");
     let out = t.send("@desktop-theme s:theme-a mistakes=\"Line 3: no\\nLine 4: no\"");
-    has(&out, "count. Line 3: no\"");
+    has(&out, "ignored. Line 3: no\"");
     has(&t.send("@appearance s:look ~theme"), "+view scheme-dark");
 }
 
@@ -136,7 +136,7 @@ fn buttons_of_windows_with_a_theme() {
 
     // With a theme, what is chosen counts more, and one can go back.
     let out = t.send("@appearance s:look theme=a window-buttons=split");
-    has(&out, "As the theme says");
+    has(&out, "Theme default");
     has(&out, "+view window-side-split");
     let out = t.send("!pointerdown 3 window-side-left !pointerdown 4 window-side-usual");
     has(&out, ".set s:look window-buttons=left");
@@ -147,7 +147,7 @@ fn buttons_of_windows_with_a_theme() {
 fn how_things_are_made() {
     let mut t = Test::with_settings();
     let out = t.send("+desktop-theme s:theme-a theme=a name=Alpha titlebars=always");
-    has_not(&out, "As the theme says");
+    has_not(&out, "Theme default");
     let out = t.send("!change 0 scroll-bars value=always !change 1 scroll-bars value=usual");
     has(&out, ".set s:look scroll-bars=always");
     has(&out, ".set s:look ~scroll-bars");
@@ -158,7 +158,7 @@ fn how_things_are_made() {
     let out = t.send("@appearance s:look theme=a titlebars=always");
     has(
         &out,
-        "options=\"usual=As the theme says\\nauto=Only where needed\\nalways=Always\"",
+        "options=\"usual=Theme default\\nauto=Only when needed\\nalways=Always\"",
     );
     let out = t.send("!change 3 titlebars value=auto");
     has(&out, ".set s:look titlebars=auto");
@@ -221,7 +221,7 @@ fn icons_in_the_menu_bar_and_the_dock() {
     has(&out, "note=\"In “Controls”\"");
     has(&out, "+button tray-3-last");
     has_not(&out, "+button tray-5-last");
-    has(&out, "label=\"Move X down\"");
+    has(&out, "label=\"Move X Down\"");
 
     let out = t.send("!press 0 tray-3-last");
     has(
@@ -329,10 +329,7 @@ fn searching() {
     );
 
     // What can't be seen isn't found.
-    has(
-        &t.send("!input 1 find value='color around'"),
-        "Nothing found",
-    );
+    has(&t.send("!input 1 find value='color around'"), "No results");
     let out = t.send("!input 2 find value=brightness !keydown 4 find-box key=Enter");
     has(&out, "+view page-power");
     has(&out, ".reveal bright-row");
@@ -358,7 +355,7 @@ fn addresses() {
 #[test]
 fn default_apps() {
     let mut t = Test::new();
-    has(&t.send("!activate 0 to-apps"), "Is byo-apps running?");
+    has(&t.send("!activate 0 to-apps"), "byo-apps isn’t running");
     let out = t.send(APPS);
     has(&out, "?apps 0 a:opener type=x-scheme-handler/https");
     // Others come while it waits for answers, so it asks again after them.
@@ -385,7 +382,7 @@ fn default_apps() {
     has_not(&out, "text/html");
     has(&out, "value=a:other placeholder=");
     let out = t.send(".set-default 20 error=no");
-    has(&out, "note=\"That didn't work\"");
+    has(&out, "note=\"The default app couldn’t be changed\"");
     has(&out, "?apps 21 a:opener");
 }
 
@@ -394,11 +391,11 @@ fn the_display() {
     let mut t = Test::with_settings();
     t.send("+display c:display width=3840 height=2160 pixel-ratio=2 scale=2 drawn-scale=2");
     let out = t.send("!activate 0 to-display");
-    has(&out, "space for 1920 × 1080");
-    has(&out, "makes no difference");
+    has(&out, "looks like 1920 × 1080");
+    has(&out, "Has no effect");
     // It only changes once someone lets go.
     let out = t.send("!input 0 opt-display-scale value=0.75");
-    has(&out, "space for 2560 × 1440");
+    has(&out, "looks like 2560 × 1440");
     has_not(&out, ".set");
     let out = t.send("!change 0 opt-display-scale value=0.75");
     has(&out, ".set set-display-scale value=0.75");
@@ -544,7 +541,7 @@ fn hardware_pages() {
     let out = send("!change 0 password-net1 value=wrong entered");
     assert!(out.contains("?connect 0 h:net1 password=wrong"), "{out}");
     let out = send(".connect 0 error=password");
-    assert!(out.contains("The password isn't right"), "{out}");
+    assert!(out.contains("Incorrect password"), "{out}");
     assert!(out.contains("+text-field password-net1"), "{out}");
     let out = send("+network h:net1 kind=wifi name=Home state=connected saved");
     assert!(out.contains("+button disconnect-net1"), "{out}");
@@ -554,11 +551,11 @@ fn hardware_pages() {
     send("!activate 1 to-sound");
     let out = send("!input 1 level-sound3 value=0.8");
     assert!(
-        out.contains(".set h:sound3 volume=0.8") && out.contains("80 %"),
+        out.contains(".set h:sound3 volume=0.8") && out.contains("80%"),
         "{out}"
     );
     let out = send("+audio-device h:sound3 name=Loud direction=output volume=0.7 chosen");
-    assert!(!out.contains("70 %"), "{out}");
+    assert!(!out.contains("70%"), "{out}");
     send("!change 1 level-sound3 value=0.9");
     let out = send("+audio-device h:sound3 name=Loud direction=output volume=0.9 chosen muted");
     assert!(out.contains("note=Muted"), "{out}");
@@ -614,10 +611,10 @@ fn sandboxes() {
     t.send(PERMISSIONS);
     let out = t.send("!activate 0 to-privacy");
     has(&out, "+switch choice-app-notes-network checked=false");
-    has(&out, "It is in its sandbox");
+    has(&out, "Running in a sandbox");
     t.send("!change 0 choice-app-notes-network checked=true");
     let out = t.send(".decide 0 error=running");
-    has(&out, "It has to be ended for that.");
+    has(&out, "Quit the app to apply this change.");
     let out = t.send("!press 0 privacy-quit");
     has(&out, "permission=network answer=allow end");
     t.send(".decide 1");
@@ -627,10 +624,10 @@ fn sandboxes() {
     let sandbox = "@app-sandbox orchestrator:sandbox-app-notes state=partly lacks=network";
     let out = t.send(sandbox);
     has_not(&out, "+switch choice-app-notes-network");
-    has(&out, "can't keep it away from everything: networks");
+    has(&out, "can’t restrict access to networks");
     let out =
         t.send("@app-sandbox orchestrator:sandbox-app-notes state=none lacks='files network'");
-    has(&out, "can't have sandboxes");
+    has(&out, "doesn’t support sandboxes");
 }
 
 #[test]

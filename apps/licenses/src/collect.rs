@@ -123,7 +123,7 @@ impl Texts {
         let ids = spdx::parse(&item.license).map_or_else(Vec::new, |e| e.ids());
         for name in ids.iter().flat_map(|id| texts::standard_names(id)) {
             let text = texts::standard(name).unwrap_or_default();
-            self.give(item, format!("{name} (usual text)"), name, text);
+            self.give(item, format!("{name} (standard text)"), name, text);
         }
     }
 }
@@ -132,7 +132,7 @@ fn read(path: &Path) -> io::Result<String> {
     if std::fs::metadata(path)?.len() > MOST {
         return Err(io::Error::new(
             io::ErrorKind::InvalidData,
-            "it is too large",
+            "the file is too large",
         ));
     }
     Ok(String::from_utf8_lossy(&std::fs::read(path)?).into_owned())
@@ -429,8 +429,8 @@ texts = ["$RUST/none.txt"]
             texts.map(|(l, _)| l.as_str()).collect()
         };
         assert_eq!(labels(0), ["Apache-2.0", "MIT", "COPYING (src/part)"]);
-        assert_eq!(labels(1), ["NOTICE", "MIT (usual text)"]);
-        assert_eq!(labels(3), ["ISC (usual text)"]);
+        assert_eq!(labels(1), ["NOTICE", "MIT (standard text)"]);
+        assert_eq!(labels(3), ["ISC (standard text)"]);
         let left = &shipped.items[0];
         assert_eq!(left.authors, ["Ana Lima"]);
         assert_eq!(left.homepage, "https://example.org/left");

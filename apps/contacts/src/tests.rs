@@ -219,7 +219,7 @@ fn groups() {
 
     let out = t.send("!press 0 do-newgroup");
     assert!(
-        out.contains("+text-field place-name value=\"New group\""),
+        out.contains("+text-field place-name value=\"New Group\""),
         "{out}"
     );
     t.send("!change 0 place-name value=Friends");
@@ -354,7 +354,7 @@ fn what_cannot_be_saved_comes_back() {
     // Someone else is written about by then.
     t.send("!press 2 do-new");
     let out = t.send(&format!(".put {seq} error=unhandled"));
-    let words = "The contacts service isn’t there, or this app may not use it.";
+    let words = "The contacts service isn’t running, or Contacts isn’t allowed to use it.";
     assert!(out.contains(words), "{out}");
     assert!(t.0.form.as_ref().unwrap().card.is_empty());
     let out = t.send("!press 3 do-cancel");

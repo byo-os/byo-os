@@ -110,10 +110,10 @@ pub enum Sort {
 
 impl Sort {
     pub const ALL: [(Self, &'static str, &'static str); 4] = [
-        (Self::Manual, "manual", "As I put them"),
-        (Self::Due, "due", "By date"),
-        (Self::Priority, "priority", "By priority"),
-        (Self::Title, "title", "By title"),
+        (Self::Manual, "manual", "Sort Manually"),
+        (Self::Due, "due", "Sort by Due Date"),
+        (Self::Priority, "priority", "Sort by Priority"),
+        (Self::Title, "title", "Sort by Title"),
     ];
 
     pub fn of(name: &str) -> Self {
@@ -313,7 +313,7 @@ impl View<'_> {
             let label = match day {
                 Some(day) if days_between(day, today) <= 6 => day_ago(day, today),
                 Some(day) => day.strftime("%B %Y").to_string(),
-                None => "Some time".to_owned(),
+                None => "Unknown date".to_owned(),
             };
             if label != last {
                 rows.push(heading(&*label));

@@ -485,7 +485,7 @@ impl Mailer {
                 Outcome::Coming(key, done, total) => {
                     let id = format!("{account}-{key}");
                     let subject = self.mail(&id).map(|(_, m)| m.subject.clone());
-                    let title = format!("Getting “{}”", subject.unwrap_or_default());
+                    let title = format!("Downloading “{}”", subject.unwrap_or_default());
                     self.progress(&format!("get-{id}"), &title, done, total);
                 }
                 Outcome::Found(search, result) => {
@@ -496,7 +496,9 @@ impl Mailer {
                     self.found(search, keys);
                 }
                 Outcome::Kept(draft, result) => self.kept(&draft, result),
-                Outcome::Undone(why) => self.complain("Something couldn’t be changed", &why),
+                Outcome::Undone(why) => {
+                    self.complain("A change couldn’t be made on the server", &why)
+                }
                 Outcome::Read(_) => {}
             }
         }
@@ -615,7 +617,7 @@ impl Mailer {
             } else if let Some(mail) = id.strip_prefix("archive-") {
                 let props = [val("ids", mail), val("role", "archive")];
                 if let Err(why) = self.move_to(&props) {
-                    self.complain("It couldn’t be archived", &why);
+                    self.complain("The message couldn’t be archived", &why);
                 }
             } else if id.starts_with("problem-") {
                 self.open("byo-mail:outbox");

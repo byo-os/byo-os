@@ -164,7 +164,7 @@ impl Picker {
         page.view(&self.id("top"), class, |page| {
             page.view(&self.id("field"), "flex-1 min-w-0", |page| {
                 let props = [
-                    val("placeholder", "Search what was copied"),
+                    val("placeholder", "Search clipboard history"),
                     val("spelling", "off"),
                     val("events", "input"),
                     val("class", "w-full"),
@@ -180,7 +180,7 @@ impl Picker {
                 (
                     "do-app",
                     "sf:arrow.up.forward.app fd:window-new",
-                    "Show all in a window",
+                    "Open in Window",
                 ),
             ] {
                 let props = [
@@ -252,7 +252,7 @@ impl Picker {
         let is_pinned = row.is_some_and(|r| r.is_pinned);
         let has_plain = row.is_some_and(|r| r.is_rich);
         let all = [
-            ("remove", "Forget", "ghost", row.is_some()),
+            ("remove", "Delete", "ghost", row.is_some()),
             (
                 "pin",
                 if is_pinned { "Unpin" } else { "Pin" },
@@ -260,7 +260,7 @@ impl Picker {
                 row.is_some(),
             ),
             ("copy", "Copy", "default", row.is_some()),
-            ("plain", "Paste without styles", "default", has_plain),
+            ("plain", "Paste as Plain Text", "default", has_plain),
             ("paste", "Paste", "primary", row.is_some()),
         ];
         let shown = all

@@ -268,17 +268,17 @@ impl Daemon {
         let window = &self.windows[id];
         let is = |mode| window.mode == mode;
         let line = ("", "", false);
-        let mut all = vec![("fullscreen", "Full screen", is(Mode::Fullscreen))];
+        let mut all = vec![("fullscreen", "Full Screen", is(Mode::Fullscreen))];
         if window.resizable {
             if !at_button {
                 all.push(("maximize", "Maximized", is(Mode::Maximized)));
             }
             all.push(line);
             let tiles = [
-                ("left", "Left half"),
-                ("right", "Right half"),
-                ("top", "Top half"),
-                ("bottom", "Bottom half"),
+                ("left", "Left Half"),
+                ("right", "Right Half"),
+                ("top", "Top Half"),
+                ("bottom", "Bottom Half"),
             ];
             let is_there = |name| Tile::parse(name).is_some_and(|t| is(Mode::Tile(t)));
             all.extend(tiles.map(|(name, label)| (name, label, is_there(name))));
@@ -288,14 +288,14 @@ impl Daemon {
             let desktops = self.spaces.list.iter().filter(|s| s.full.is_none());
             let desktops: Vec<u64> = desktops.map(|s| s.id).collect();
             if desktops.first() != Some(&window.space) {
-                all.push(("space-previous", "Move to previous desktop", false));
+                all.push(("space-previous", "Move to Previous Space", false));
             }
             if desktops.last() != Some(&window.space) {
-                all.push(("space-next", "Move to next desktop", false));
+                all.push(("space-next", "Move to Next Space", false));
             }
-            all.push(("space-new", "Move to new desktop", false));
+            all.push(("space-new", "Move to New Space", false));
         }
-        all.extend([line, ("windows", "Show all windows", false)]);
+        all.extend([line, ("windows", "Show All Windows", false)]);
         if !at_button {
             all.extend([
                 line,

@@ -187,7 +187,7 @@ fn the_clipboard() {
     );
     t.send("!keydown 3 body key=v mod-ctrl seat=c:s");
     let out = t.send(".paste 2 type=text/plain text=\"hello there\"");
-    assert!(out.contains("Can’t be pasted"), "{out}");
+    assert!(out.contains("Can’t paste"), "{out}");
     assert!(!t.type_in("Escape").contains("Can’t"));
 }
 

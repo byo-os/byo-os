@@ -105,21 +105,21 @@ struct Menus {
 /// Parts of the screen that a window can fill, with what they are called and their keys. See
 /// `WINDOWS.md`. There is a line for each empty one.
 const TILES: [(&str, &str, &str); 15] = [
-    ("left", "Left half", "Control+Alt+Left"),
-    ("right", "Right half", "Control+Alt+Right"),
-    ("top", "Top half", ""),
-    ("bottom", "Bottom half", ""),
+    ("left", "Left Half", "Control+Alt+Left"),
+    ("right", "Right Half", "Control+Alt+Right"),
+    ("top", "Top Half", ""),
+    ("bottom", "Bottom Half", ""),
     ("", "", ""),
-    ("top-left", "Top left", "Control+Alt+U"),
-    ("top-right", "Top right", "Control+Alt+I"),
-    ("bottom-left", "Bottom left", "Control+Alt+J"),
-    ("bottom-right", "Bottom right", "Control+Alt+K"),
+    ("top-left", "Top Left", "Control+Alt+U"),
+    ("top-right", "Top Right", "Control+Alt+I"),
+    ("bottom-left", "Bottom Left", "Control+Alt+J"),
+    ("bottom-right", "Bottom Right", "Control+Alt+K"),
     ("", "", ""),
-    ("left-third", "Left third", "Control+Alt+D"),
-    ("center-third", "Center third", "Control+Alt+F"),
-    ("right-third", "Right third", "Control+Alt+G"),
-    ("left-two-thirds", "Left two thirds", "Control+Alt+E"),
-    ("right-two-thirds", "Right two thirds", "Control+Alt+T"),
+    ("left-third", "Left Third", "Control+Alt+D"),
+    ("center-third", "Center Third", "Control+Alt+F"),
+    ("right-third", "Right Third", "Control+Alt+G"),
+    ("left-two-thirds", "Left Two Thirds", "Control+Alt+E"),
+    ("right-two-thirds", "Right Two Thirds", "Control+Alt+T"),
 ];
 
 /// The name of one of our apps, such as `TaskManager`, as people write it
@@ -649,7 +649,7 @@ impl Menus {
             let center = tell("tile to=center");
             let shortcut = shows("Control+Alt+C");
             making.item(page, "window-center", "Center", &shortcut, center);
-            let label = [val("label", "Move and resize")];
+            let label = [val("label", "Move & Resize")];
             page.put_with("menu-item", "window-tile", &label, |page| {
                 for (i, (to, label, keys)) in TILES.iter().enumerate() {
                     if to.is_empty() {
@@ -665,7 +665,13 @@ impl Menus {
                 Making::line(page, "window-restore-line");
                 let restore = tell("unmaximize").filter(|_| !matches!(mode, "" | "floating"));
                 let shortcut = shows("Control+Alt+Backspace");
-                making.item(page, "window-restore", "Restore", &shortcut, restore);
+                making.item(
+                    page,
+                    "window-restore",
+                    "Return to Previous Size",
+                    &shortcut,
+                    restore,
+                );
             });
             let mut props = on(is_full);
             props.extend(keys("Control+Super+F"));
@@ -674,7 +680,7 @@ impl Menus {
             } else {
                 "fullscreen"
             });
-            making.item(page, "window-full", "Full screen", &props, full);
+            making.item(page, "window-full", "Full Screen", &props, full);
             making.spaces(page, &spaces);
             making.item(page, "window-close", "Close", &[], tell("close"));
             making.tabs(page, &standard);

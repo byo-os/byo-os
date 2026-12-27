@@ -201,7 +201,7 @@ impl Machine {
             ("FFmpeg", "ffmpeg", "-version", false),
             ("Wine", "wine", "--version", false),
         ];
-        let mut tools = Group::new("Used by the desktop");
+        let mut tools = Group::new("Supporting software");
         for (name, program, arg, is_error) in TOOLS {
             let text = output(program, &[arg], is_error, Duration::from_secs(5), stop);
             // Wine has its name in front of it.

@@ -342,7 +342,7 @@ fn choosing_a_picture() {
     let out = t.send("!press 0 p1-right");
     has(&out, "rotate=90deg");
     has(&out, "content=0°");
-    has(&out, "content=\"100 %\"");
+    has(&out, "content=\"100%\"");
 }
 
 #[test]

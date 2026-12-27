@@ -257,11 +257,11 @@ fn what_was_deleted_or_trimmed_comes_back() {
     t.app.selection = Some(part);
     t.app.act("cut-done", "");
     let out = t.wait(|i| matches!(i, Input::Cut(..)));
-    assert!(out.contains("label=\"Undo trim\""), "{out}");
+    assert!(out.contains("label=\"Undo Trim\""), "{out}");
     assert_eq!(t.app.recordings[0].seconds, 4.0);
 
     let out = t.send("!keydown 0 body key=Backspace mod-ctrl");
-    assert!(out.contains("label=\"Undo move to trash\""), "{out}");
+    assert!(out.contains("label=\"Undo Move to Trash\""), "{out}");
     assert!(t.app.recordings.is_empty());
     let info = trash.join("Trash/info/Talk.wav.trashinfo");
     let origin = format!(
@@ -294,7 +294,7 @@ fn what_was_deleted_or_trimmed_comes_back() {
     );
     std::fs::remove_dir_all(&trash).unwrap();
     t.send("!keydown 6 body key=z mod-ctrl");
-    assert!(t.app.problem.contains("isn't in the trash any more"));
+    assert!(t.app.problem.contains("no longer in the trash"));
 }
 
 #[test]

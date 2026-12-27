@@ -25,10 +25,10 @@ pub const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("save", "Save report…", "Ctrl+S"),
+            ("save", "Save Report…", "Ctrl+S"),
             (
                 "save-all",
-                "Save report with names, addresses and serial numbers…",
+                "Save Report with Names, Addresses and Serial Numbers…",
                 "Ctrl+Shift+S",
             ),
             ("share", share::LABEL, ""),
@@ -40,23 +40,23 @@ pub const MENUS: [(&str, &[Item]); 4] = [
         "Edit",
         &[
             ("copy", "Copy", "Ctrl+C"),
-            ("copy-section", "Copy section", "Ctrl+Shift+C"),
+            ("copy-section", "Copy Section", "Ctrl+Shift+C"),
             LINE,
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
         "View",
         &[
             ("refresh", "Refresh", "Ctrl+R"),
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
     (
         "Go",
         &[
-            ("previous", "Previous section", "Alt+Left"),
-            ("next", "Next section", "Alt+Right"),
+            ("previous", "Previous Section", "Alt+Left"),
+            ("next", "Next Section", "Alt+Right"),
         ],
     ),
 ];
@@ -194,14 +194,14 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
         })
     };
     let title = match app.is_searching() {
-        true => "Found",
+        true => "Search Results",
         false => place_of(app.section).map_or("", |i| SECTIONS[i].1),
     };
     let count: usize = shown.iter().map(|g| g.rows.len()).sum();
     let note = match (app.loading.is_some(), app.is_searching(), count) {
-        (true, ..) => "Still looking…".to_owned(),
-        (_, true, 1) => "1 value".to_owned(),
-        (_, true, count) => format!("{count} values"),
+        (true, ..) => "Loading…".to_owned(),
+        (_, true, 1) => "1 result".to_owned(),
+        (_, true, count) => format!("{count} results"),
         _ => String::new(),
     };
     let names = Part::new("toolbar-item", "names", |id, page| {
@@ -245,7 +245,7 @@ fn bar(app: &App, shown: &[Shown], has_side: bool) -> Vec<Part> {
     all.push(button(
         "save",
         "sf:square.and.arrow.down fd:document-save",
-        "Save report…",
+        "Save Report…",
         false,
     ));
     // Not before everything is in it
@@ -308,9 +308,9 @@ fn stage(
     let mut parts = Vec::new();
     if lines.is_empty() {
         let text = match (app.is_searching(), app.loading.is_some()) {
-            (true, _) => "Nothing was found",
-            (_, true) => "Looking at this computer…",
-            _ => "There is nothing to say about this computer",
+            (true, _) => "No results",
+            (_, true) => "Gathering information…",
+            _ => "No information available",
         };
         parts.push(Part::new("view", "empty", |id, page| {
             let class = "w-full h-full flex-col items-center justify-center p-6";

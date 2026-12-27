@@ -248,7 +248,7 @@ fn read(
 /// What the engine is, and where it is from. `engine/fetch.sh` has the checksums.
 pub static COMPONENT: Component = Component {
     name: "Ladybird",
-    why: "It is the engine that draws websites. It is still an early version, so don’t rely on it for what matters.",
+    why: "Ladybird is the engine that displays websites. It’s still an early version, so don’t rely on it for anything important.",
     from: "ladybird.org",
     license: "BSD 2-Clause",
     size: "about 100 MB",

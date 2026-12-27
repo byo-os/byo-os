@@ -352,7 +352,7 @@ impl Agenda {
 
     fn create(&mut self, start: DateTime, end: DateTime, is_all_day: bool) {
         let mut props = vec![
-            val("title", "New event"),
+            val("title", "New Event"),
             val("start", write_time(start, is_all_day)),
             val("end", write_time(end, is_all_day)),
         ];
@@ -465,7 +465,7 @@ impl Agenda {
                 self.page(|page| page.message("customize", "bar-top", &[val("seat", seat)]))
             }
             "calendar" | "calendar-new" => {
-                let label = [val("label", "New calendar")];
+                let label = [val("label", "New Calendar")];
                 self.ask("create", &label, Asked::Calendar);
             }
             "import" => {
@@ -591,10 +591,18 @@ impl Agenda {
                 (self.chosen, self.details) = (None, None);
                 self.draw();
             } else if !matches!(asked, Asked::Events | Asked::Results) {
+                let error = match error {
+                    // Nobody has answered.
+                    "unhandled" => {
+                        "The calendar service isn’t running, or Calendar isn’t allowed to use it."
+                    }
+                    "permission denied" => "You don’t have permission to change this calendar.",
+                    error => error,
+                };
                 let note = [
                     val("app", "Calendar"),
                     val("app-id", APP),
-                    val("summary", "That didn’t work"),
+                    val("summary", "The action couldn’t be completed"),
                     val("body", error),
                     flag("transient"),
                 ];
@@ -933,7 +941,7 @@ impl Agenda {
                 let has_one = event.is_some();
                 self.choose(event);
                 let items = [
-                    ("new", "New event", true),
+                    ("new", "New Event", true),
                     ("-", "", true),
                     ("share", share::LABEL, has_one),
                     ("-", "", true),

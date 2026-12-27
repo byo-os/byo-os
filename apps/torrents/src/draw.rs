@@ -26,13 +26,13 @@ pub static MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("add", "Open torrent…", "Ctrl+O"),
-            ("add-link", "Add a link…", "Ctrl+U"),
+            ("add", "Open Torrent…", "Ctrl+O"),
+            ("add-link", "Add Link…", "Ctrl+U"),
             LINE,
             ("share", share::LABEL, ""),
             LINE,
-            ("pause-all", "Pause all", "Ctrl+Shift+P"),
-            ("resume-all", "Go on with all", "Ctrl+Shift+G"),
+            ("pause-all", "Pause All", "Ctrl+Shift+P"),
+            ("resume-all", "Resume All", "Ctrl+Shift+G"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
@@ -43,14 +43,14 @@ pub static MENUS: [(&str, &[Item]); 4] = [
         "Torrent",
         &[
             ("toggle", "Pause", "Ctrl+P"),
-            ("start-now", "Start now, before others", ""),
+            ("start-now", "Start Now", ""),
             LINE,
             ("open", "Open", "Ctrl+Shift+O"),
             ("show", "Show in Files", "Ctrl+R"),
-            ("copy-link", "Copy link", "Ctrl+Shift+C"),
+            ("copy-link", "Copy Link", "Ctrl+Shift+C"),
             LINE,
-            ("check", "Check the files", ""),
-            ("announce", "Ask for more people", ""),
+            ("check", "Verify Files", ""),
+            ("announce", "Ask Trackers for More Peers", ""),
             LINE,
             ("remove", "Remove…", "Ctrl+Backspace"),
         ],
@@ -58,18 +58,18 @@ pub static MENUS: [(&str, &[Item]); 4] = [
     (
         "Queue",
         &[
-            ("first", "First", ""),
-            ("up", "Up", ""),
-            ("down", "Down", ""),
-            ("last", "Last", ""),
+            ("first", "Move to Top", ""),
+            ("up", "Move Up", ""),
+            ("down", "Move Down", ""),
+            ("last", "Move to Bottom", ""),
         ],
     ),
     (
         "View",
         &[
-            ("find", "Find", "Ctrl+F"),
+            ("find", "Find…", "Ctrl+F"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
 ];
@@ -77,7 +77,7 @@ pub static MENUS: [(&str, &[Item]); 4] = [
 const TABS: [(Tab, &str, &str); 4] = [
     (Tab::General, "general", "General"),
     (Tab::Files, "files", "Files"),
-    (Tab::Peers, "peers", "People"),
+    (Tab::Peers, "peers", "Peers"),
     (Tab::Trackers, "trackers", "Trackers"),
 ];
 
@@ -195,11 +195,11 @@ fn bar(app: &App) -> Vec<Part> {
         page.put("toolbar-space", id, &[flag("flexible")]);
     }));
     let runs = app.engine == Engine::Runs;
-    all.push(button("add", "sf:plus fd:list-add", "Open torrent", !runs));
+    all.push(button("add", "sf:plus fd:list-add", "Open Torrent", !runs));
     all.push(button(
         "add-link",
         "sf:link fd:insert-link",
-        "Add a link",
+        "Add Link",
         !runs,
     ));
     all.push(match one.is_some_and(Torrent::is_active) {
@@ -207,7 +207,7 @@ fn bar(app: &App) -> Vec<Part> {
         false => button(
             "toggle",
             "sf:play fd:media-playback-start",
-            "Go on",
+            "Resume",
             one.is_none(),
         ),
     });
@@ -351,13 +351,13 @@ fn item(index: usize, torrent: &Torrent) -> Part {
     })
 }
 
-const EMPTY: &str = "Open a torrent or a link, or drop files here.";
+const EMPTY: &str = "Open a torrent file or link, or drop files here.";
 
 /// Transmission isn't there, or doesn't work.
 fn trouble(app: &App) -> Part {
     let (title, note) = match &app.engine {
-        Engine::Failed(why) => ("Transmission doesn’t run", shown(&cut(why, 400))),
-        _ => ("", "Transmission starts…".to_owned()),
+        Engine::Failed(why) => ("Transmission isn’t running", shown(&cut(why, 400))),
+        _ => ("", "Starting Transmission…".to_owned()),
     };
     Part::new("view", "trouble", |id, page| {
         let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-4";
@@ -372,7 +372,7 @@ fn trouble(app: &App) -> Part {
             let class = "text-sm text-fg-muted text-center max-w-md";
             page.text("trouble-note", &note, class);
             if !title.is_empty() {
-                let props = [val("label", "Try again"), val("variant", "primary")];
+                let props = [val("label", "Try Again"), val("variant", "primary")];
                 page.put("button", "do-again", &props);
             }
         });
@@ -391,7 +391,7 @@ fn stage(app: &App) -> Vec<Part> {
     let Some(torrent) = app.torrent() else {
         let note = match app.torrents.is_empty() {
             true => EMPTY,
-            false => "Nothing is chosen.",
+            false => "No Torrent Selected",
         };
         all.push(Part::new("view", "empty", |id, page| {
             let class = "w-full flex-1 flex-col items-center justify-center gap-3 p-6";
@@ -433,7 +433,7 @@ fn stage(app: &App) -> Vec<Part> {
     match app.tab {
         Tab::General => all.push(general(torrent, details)),
         Tab::Files if !torrent.has_files() => {
-            let note = "Which files there are is known once somebody has sent it.";
+            let note = "The file list will appear once a peer has sent it.";
             all.push(text("files-note", note, "text-sm text-fg-muted w-full"));
         }
         Tab::Files => {
@@ -496,10 +496,10 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
     let limit = |text: &str| cut(&shown(text), 500);
     let mut facts = vec![
         ("size", "Size", size(torrent.size)),
-        ("got", "Received", size(torrent.downloaded)),
+        ("got", "Downloaded", size(torrent.downloaded)),
         (
             "sent",
-            "Sent",
+            "Uploaded",
             format!("{}, ratio {:.2}", size(torrent.uploaded), torrent.ratio),
         ),
         (
@@ -509,9 +509,9 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
         ),
         (
             "people",
-            "People",
+            "Peers",
             format!(
-                "{} connected, {} send, {} receive",
+                "{} connected, {} sending, {} receiving",
                 torrent.peers, torrent.sending, torrent.getting
             ),
         ),
@@ -521,7 +521,7 @@ fn general(torrent: &Torrent, details: &Details) -> Part {
         facts[0].2 = format!("{} of {}", size(torrent.size), size(torrent.total));
     }
     if details.is_private {
-        let note = "Yes, people are only found through its trackers";
+        let note = "Yes, peers are only found through its trackers";
         facts.push(("private", "Private", note.to_owned()));
     }
     if !details.comment.trim().is_empty() {
@@ -568,7 +568,7 @@ fn pieces(details: &Details, page: &mut Page) {
 }
 
 fn peers(details: &Details) -> Part {
-    let columns = "address=Address 170\nprogram=Program 150\nhas=Has 60 right\ndown=Down 80 right\nup=Up 80 right";
+    let columns = "address=Address 170\nprogram=Client 150\nhas=Done 60 right\ndown=Down 80 right\nup=Up 80 right";
     Part::new("list-view", "peers", |id, page| {
         let class = "w-full flex-1 min-h-0 rounded-card border border-line-faint";
         let props = [
@@ -586,7 +586,7 @@ fn trackers(details: &Details) -> Part {
     Part::new("scroll-view", "trackers-scroll", |_, page| {
         page.scroll("trackers", SCROLLED, "flex-col gap-2 px-6 pb-4", |page| {
             if details.trackers.is_empty() {
-                let note = "It has none. People are found through others instead.";
+                let note = "This torrent has no trackers. Peers are found through other peers instead.";
                 page.text("trackers-none", note, "text-sm text-fg-muted w-full");
             }
             for (i, tracker) in details.trackers.iter().take(100).enumerate() {
@@ -597,10 +597,10 @@ fn trackers(details: &Details) -> Part {
                     page.text(&format!("tracker-{i}-address"), &address, class);
                     let (note, color) = match (tracker.is_right, tracker.seeds) {
                         (false, _) => (cut(&shown(&tracker.result), 200), "text-danger"),
-                        (true, None) => ("Not known yet".to_owned(), "text-fg-muted"),
+                        (true, None) => ("No information yet".to_owned(), "text-fg-muted"),
                         (true, Some(seeds)) => {
                             let others = tracker.others.unwrap_or(0);
-                            let note = format!("{seeds} have all of it, {others} a part");
+                            let note = format!("Complete: {seeds} · Downloading: {others}");
                             (note, "text-fg-muted")
                         }
                     };
@@ -699,7 +699,7 @@ fn peer_row(index: usize, details: &Details) -> Part {
 /// The one that asks about something new
 pub fn sheet(page: &mut Page) {
     let window = [
-        val("title", "Download this?"),
+        val("title", "Add Torrent"),
         val("app-id", APP),
         val("parent", "w"),
         flag("sheet"),
@@ -745,7 +745,7 @@ fn place(id: &'static str, button: &str, path: &str) -> Part {
         let class = "w-full shrink-0 flex-row items-center gap-3";
         page.view(id, class, |page| {
             let class = "shrink-0 text-sm text-fg-muted";
-            page.text(&format!("{id}-label"), "Save in", class);
+            page.text(&format!("{id}-label"), "Save to", class);
             let path = byo_kit::page::shorten(&shown(path), 60);
             let class = "flex-1 min-w-0 text-sm text-fg truncate";
             page.text(&format!("{id}-path"), &path, class);
@@ -778,7 +778,7 @@ fn ask(app: &App) -> Vec<Part> {
     let new = &ask.new;
     let count = new.files.len();
     let mut all = vec![
-        text("sheet-title", "Download this?", TITLE),
+        text("sheet-title", "Download this torrent?", TITLE),
         text(
             "ask-name",
             &cut(&shown(&new.name), 200),
@@ -792,8 +792,8 @@ fn ask(app: &App) -> Vec<Part> {
         all.push(text("ask-trackers", &note, class));
     }
     if matches!(new.source, Source::Magnet(_)) {
-        let note = "How large it is, and which files there are, is only known once others have sent it. \
-                    You can choose from them then. Others can see your address while you download or share.";
+        let note = "The size and file list are only available once other peers have sent them. \
+                    You can then choose files. Others can see your IP address while you download or share.";
         all.push(text(
             "ask-note",
             note,
@@ -806,7 +806,7 @@ fn ask(app: &App) -> Vec<Part> {
         let what = count_of(count - ask.unwanted.len(), count, bytes);
         all.push(choice("ask-choice", "sheet-all", "sheet-none", &what));
         all.push(list_of("ask-files", count, FILE));
-        let note = "Others can see your address while you download or share.";
+        let note = "Others can see your IP address while you download or share.";
         all.push(text(
             "ask-note",
             note,
@@ -815,7 +815,7 @@ fn ask(app: &App) -> Vec<Part> {
     }
     all.push(Part::new("checkbox", "option-starts", |id, page| {
         let props = [
-            val("label", "Start at once"),
+            val("label", "Start immediately"),
             val("checked", ask.starts.to_string()),
         ];
         page.put("checkbox", id, &props);
@@ -826,7 +826,7 @@ fn ask(app: &App) -> Vec<Part> {
     let label = if ask.starts { "Download" } else { "Add" };
     let variant = if is_none { "" } else { "primary" };
     if !runs {
-        let note = "Transmission doesn’t run yet. It is added once it does.";
+        let note = "Transmission isn’t running yet. The torrent will be added once it starts.";
         all.push(text("ask-later", note, NOTE));
     }
     all.push(buttons(&[
@@ -865,13 +865,13 @@ fn ask_rows(app: &mut App, page: &mut Page) {
 /// Ask for a link. If the one before wasn’t one of a torrent, it says so.
 pub fn link(is_wrong: bool, page: &mut Page) {
     let note = match is_wrong {
-        true => "This isn’t a link of a torrent. They start with “magnet:”.",
+        true => "This isn’t a magnet link. Magnet links start with “magnet:”.",
         false => {
-            "Websites have links that start with “magnet:”. For files, download them first, and open \
-             them here."
+            "Enter a link that starts with “magnet:”. To add a torrent file, download it first, then \
+             open it here."
         }
     };
-    Alert::new("Add a link")
+    Alert::new("Add Link")
         .text(note)
         .field("", "magnet:?xt=urn:btih:…")
         .button("add", "Add")
@@ -882,10 +882,10 @@ pub fn link(is_wrong: bool, page: &mut Page) {
 }
 
 pub fn remove(name: &str, page: &mut Page) {
-    let note = format!("“{}” is taken from the list.", cut(&shown(name), 120));
-    Alert::new("Remove this torrent?")
-        .text(&note)
-        .check("Move its files to the trash, too")
+    let title = format!("Remove “{}”?", cut(&shown(name), 120));
+    Alert::new(&title)
+        .text("The torrent will be removed from the list.")
+        .check("Move downloaded files to the trash")
         .danger("remove", "Remove")
         .cancel()
         .with("app-id", APP)
@@ -907,7 +907,7 @@ fn menus(app: &App) -> Vec<Part> {
         _ => true,
     };
     let label = |name: &str, usual: &'static str| match name {
-        "toggle" if one.is_some_and(|t| !t.is_active()) => "Go on",
+        "toggle" if one.is_some_and(|t| !t.is_active()) => "Resume",
         _ => usual,
     };
     let menus = MENUS.iter().map(|(title, items)| {

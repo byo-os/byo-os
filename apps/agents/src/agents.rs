@@ -222,25 +222,27 @@ fn is_secret(name: &str) -> bool {
 pub fn from_form(id: &str, name: &str, command: &str, variables: &str) -> Result<Agent, String> {
     let name = name.trim();
     if name.is_empty() {
-        return Err("It needs a name.".into());
+        return Err("Enter a name".into());
     }
     let Some(way) = shlex::split(command).filter(|w| w.first().is_some_and(|p| !p.is_empty()))
     else {
-        return Err("The command isn’t complete, or a quote is missing.".into());
+        return Err("The command is incomplete or has an unclosed quote".into());
     };
     let mut all = Vec::new();
     for line in variables.lines().map(str::trim).filter(|l| !l.is_empty()) {
         let Some((name, value)) = line.split_once('=') else {
-            return Err(format!("“{line}” isn’t a variable, such as NAME=value."));
+            return Err(format!(
+                "“{line}” isn’t a valid variable. Use the form NAME=value."
+            ));
         };
         let name = name.trim();
         let is_right = |c: char| c.is_ascii_alphanumeric() || c == '_';
         if name.is_empty() || !name.chars().all(is_right) {
-            return Err(format!("“{name}” can’t be the name of a variable."));
+            return Err(format!("“{name}” isn’t a valid variable name"));
         }
         if is_secret(name) {
             return Err(format!(
-                "{name} looks like a secret, and this is saved in a file that isn’t encrypted. \
+                "“{name}” looks like a secret, but variables are saved in a file that isn’t encrypted. \
                  Sign in with the agent itself instead."
             ));
         }
@@ -280,7 +282,7 @@ pub fn read_registry(text: &str) -> Result<Vec<Entry>, String> {
     let value: Value = serde_json::from_str(text).map_err(|e| e.to_string())?;
     let all = value["agents"]
         .as_array()
-        .ok_or("There are no agents in it.")?;
+        .ok_or("The registry has no agents")?;
     let entry = |v: &Value| {
         let text = |name: &str| v[name].as_str().unwrap_or_default().to_owned();
         let distribution = &v["distribution"];
@@ -327,7 +329,7 @@ pub fn read_registry(text: &str) -> Result<Vec<Entry>, String> {
 
 /// Get it, with `curl`, which Macs and most distributions have.
 pub fn fetch_registry() -> Result<Vec<Entry>, String> {
-    let curl = find("curl").ok_or("This needs curl, which isn’t installed.")?;
+    let curl = find("curl").ok_or("This requires curl, which isn’t installed")?;
     let output = Command::new(curl)
         // Nothing of the person's own settings
         .args(["-q", "--silent", "--show-error", "--fail", "--location"])
@@ -348,7 +350,7 @@ pub fn fetch_registry() -> Result<Vec<Entry>, String> {
         return Err(words::line(&why, 200));
     }
     if output.stdout.len() > LARGEST {
-        return Err("The list is too large.".into());
+        return Err("The list is too large".into());
     }
     read_registry(&String::from_utf8_lossy(&output.stdout))
 }

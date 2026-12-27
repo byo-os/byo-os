@@ -2,7 +2,7 @@
 Type=Application
 Name=Notes
 GenericName=Notes
-Comment=Write something down, and find it again
+Comment=Write and organize notes
 Keywords=note;text;write;list;markdown;memo;
 Icon=org.byo.Notes
 Exec=byo-notes %F

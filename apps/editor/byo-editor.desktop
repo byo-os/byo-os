@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Text Editor
-GenericName=Text editor
-Comment=Write and change text
+GenericName=Text Editor
+Comment=Edit text files and rich text documents
 Keywords=text;edit;write;document;rtf;note;code;
 Icon=accessories-text-editor
 Exec=byo-editor %F
@@ -15,11 +15,11 @@ OnlyShowIn=BYO;
 Actions=new;rich;settings;
 
 [Desktop Action new]
-Name=New text
+Name=New Text Document
 Exec=byo-editor
 
 [Desktop Action rich]
-Name=New rich text
+Name=New Rich Text Document
 Exec=byo-editor --rich
 
 [Desktop Action settings]

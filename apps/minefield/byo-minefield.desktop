@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Minefield
-GenericName=Logic game
-Comment=Find all mines without stepping on one
+GenericName=Logic Game
+Comment=Find all the mines without hitting one
 Keywords=game;mines;bombs;puzzle;logic;
 Icon=org.byo.Minefield
 X-BYO-Icon=org.byo.Minefield

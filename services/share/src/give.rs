@@ -106,8 +106,8 @@ impl Share {
             Ok(given) => given,
             Err(e) => {
                 return self.failed(
-                    "The file can't be read",
-                    &format!("There was a problem: {e}"),
+                    "The file couldn’t be read",
+                    &format!("An error occurred: {e}"),
                 );
             }
         };
@@ -166,7 +166,10 @@ impl Share {
     fn mail(&mut self, target: &Target, given: &Given, to: &str, seat: &str) {
         if !given.paths.is_empty() {
             let words = target::mail_with_files(given, to);
-            return self.run(target, words.ok_or("No program can do that.".into()));
+            return self.run(
+                target,
+                words.ok_or("No app is installed that can do this.".into()),
+            );
         }
         let url = target::mailto(given, to);
         if cfg!(target_os = "macos") {
@@ -179,7 +182,7 @@ impl Share {
     fn run(&mut self, target: &Target, words: Result<Vec<String>, String>) {
         let command = words.and_then(|words| {
             let words = words.iter().map(String::as_str);
-            shlex::try_join(words).map_err(|e| format!("It can't be started: {e}"))
+            shlex::try_join(words).map_err(|e| format!("The app couldn’t be opened: {e}"))
         });
         match command {
             Ok(command) => {
@@ -190,13 +193,13 @@ impl Share {
                 ];
                 self.ask("start", SESSION, &props, Ask::Taken(target.name.clone()));
             }
-            Err(e) => self.failed(&format!("“{}” didn't take it", target.name), &e),
+            Err(e) => self.failed(&format!("Couldn’t share with “{}”", target.name), &e),
         }
     }
 
     /// The words that start a program with a text as its stdin
     fn fed(&self, text: &str, words: Vec<String>) -> Result<Vec<String>, String> {
-        let failed = |e: io::Error| format!("There was a problem: {e}");
+        let failed = |e: io::Error| format!("An error occurred: {e}");
         let own = std::env::current_exe().map_err(failed)?;
         let file = content::write(&self.cache, "text", text).map_err(failed)?;
         let path = |path: PathBuf| path.to_string_lossy().into_owned();
@@ -208,7 +211,7 @@ impl Share {
         let mut paths = given.paths.clone();
         if let Some(text) = given.text.as_ref().or(given.url.as_ref()) {
             let file = content::write(&self.cache, "Shared.txt", text);
-            paths.push(file.map_err(|e| format!("There was a problem: {e}"))?);
+            paths.push(file.map_err(|e| format!("An error occurred: {e}"))?);
         }
         let start = ["/usr/bin/shortcuts", "run", name].map(str::to_owned);
         let paths = paths.iter().map(|p| p.to_string_lossy().into_owned());
@@ -251,8 +254,8 @@ impl Share {
             ],
             many => vec![
                 val("mode", "folder"),
-                val("title", format!("Save {} files", many.len())),
-                val("accept", "Save here"),
+                val("title", format!("Save {} Files", many.len())),
+                val("accept", "Save Here"),
             ],
         };
         self.begin("file-dialog", props, parent, Job::Choosing(sources));
@@ -315,7 +318,7 @@ impl Share {
             // Nobody listens any more if everything ends.
             let tell = |done| drop(sender.send(Input::Progress(number, done)));
             let result = jobs::save(&sources, &to, is_folder, &tell);
-            let result = result.map_err(|e| format!("There was a problem: {e}"));
+            let result = result.map_err(|e| format!("An error occurred: {e}"));
             drop(sender.send(Input::Saved(number, result)));
         });
     }
@@ -337,7 +340,7 @@ impl Share {
         let done = val("done", done.to_string());
         let is_new = !std::mem::replace(has_task, true);
         let props = [
-            val("title", format!("Saving {name}")),
+            val("title", format!("Saving “{name}”")),
             val("total", total.to_string()),
             val("unit", "bytes"),
             val("icon", "sf:square.and.arrow.down fd:document-save"),
@@ -357,7 +360,7 @@ impl Share {
             self.page(|page| page.remove("task", &format!("j{number}-task")));
         }
         if let Err(e) = result {
-            self.failed(&format!("“{name}” couldn't be saved"), &e);
+            self.failed(&format!("“{name}” couldn’t be saved"), &e);
         }
     }
 
@@ -369,7 +372,7 @@ impl Share {
         let sender: Sender<Input> = self.sender.clone();
         std::thread::spawn(move || {
             let kept = jobs::keep_picture(&path, &folder);
-            let kept = kept.map_err(|e| format!("There was a problem: {e}"));
+            let kept = kept.map_err(|e| format!("An error occurred: {e}"));
             drop(sender.send(Input::Picture(kept)));
         });
     }
@@ -382,7 +385,7 @@ impl Share {
                 let props = [val("value", path.to_string_lossy()), val("type", "string")];
                 page.message("set", "set-wallpaper", &props);
             }),
-            Err(e) => self.failed("The wallpaper couldn't be changed", &e),
+            Err(e) => self.failed("The wallpaper couldn’t be changed", &e),
         }
     }
 

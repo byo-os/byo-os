@@ -100,7 +100,7 @@ pub enum Said {
 /// Where it is from. It has no programs to download for Linux, and only an app for macOS, so package managers have to do it.
 pub static COMPONENT: Component = Component {
     name: "Transmission",
-    why: "Torrents uses this free program to download and share. It runs on its own, and only for this app.",
+    why: "Torrents uses this free program to download and share files. It runs separately, and only for this app.",
     from: "transmissionbt.com",
     license: "GPL 2 or 3",
     size: "",
@@ -109,7 +109,7 @@ pub static COMPONENT: Component = Component {
         Package {
             manager: Manager::Apt,
             name: "transmission-daemon",
-            note: "This also starts one for the whole computer, which isn’t used here. To turn that off: \
+            note: "This also starts a system-wide service, which isn’t used here. To turn it off: \
                    sudo systemctl disable --now transmission-daemon",
         },
         Package::new(Manager::Dnf, "transmission-daemon"),
@@ -258,7 +258,7 @@ impl Daemon {
                 let log = fs::read(&log_path).unwrap_or_default();
                 let log = String::from_utf8_lossy(&log);
                 let last = log.lines().rfind(|l| !l.trim().is_empty());
-                let last = last.unwrap_or("It didn’t say why.");
+                let last = last.unwrap_or("No reason was given.");
                 return Err(io::Error::other(last.to_owned()));
             }
         }
@@ -291,7 +291,7 @@ pub fn run(folder: &Path, mut options: Options, wishes: &Receiver<Wish>, say: im
         let result = match component::program(PROGRAM) {
             None => Err(Said::Missing),
             Some(program) => Daemon::start(&program, folder, &options)
-                .map_err(|e| Said::Failed(format!("Transmission doesn’t start: {e}"))),
+                .map_err(|e| Said::Failed(format!("Couldn’t start Transmission: {e}"))),
         };
         let why = match result {
             Ok(daemon) => {
@@ -375,7 +375,7 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
                     OFTEN
                 }
                 Err(Error::Gone(_)) => {
-                    return Outcome::Gone("Transmission has ended.".to_owned(), options);
+                    return Outcome::Gone("Transmission quit unexpectedly.".to_owned(), options);
                 }
             };
             let wish = match wishes.recv_timeout(wait) {
@@ -454,7 +454,7 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
             } else if torrent.is_active() {
                 self.call("torrent-stop", json!({ "ids": [details.hash] }))?;
                 (self.say)(Said::Error(format!(
-                    "“{}” was stopped, as it has names of files that would lead out of its folder.",
+                    "“{}” was stopped because it contains file names that point outside its folder.",
                     names::shown(&torrent.name)
                 )));
             }
@@ -573,7 +573,7 @@ impl<'a, F: Fn(Said)> Worker<'a, F> {
         for path in names::what_to_trash(&folder, &files) {
             if let Err(e) = trash::put(&path) {
                 let path = names::shown(&path.to_string_lossy());
-                let text = format!("“{path}” couldn’t be moved to the trash: {e}");
+                let text = format!("Couldn’t move “{path}” to the trash: {e}");
                 (self.say)(Said::Error(text));
             }
         }

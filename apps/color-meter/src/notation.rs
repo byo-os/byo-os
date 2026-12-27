@@ -118,10 +118,10 @@ pub fn contrast(a: Color, b: Color) -> f64 {
 /// What text is readable with that, for most people
 pub fn readable(contrast: f64) -> &'static str {
     match contrast {
-        c if c >= 7.0 => "Very good for text",
+        c if c >= 7.0 => "Excellent for text",
         c if c >= 4.5 => "Good for text",
-        c if c >= 3.0 => "Only for large text",
-        _ => "Not for text",
+        c if c >= 3.0 => "Large text only",
+        _ => "Too low for text",
     }
 }
 
@@ -154,10 +154,10 @@ mod tests {
         let (black, white) = ([0, 0, 0, 255], [255; 4]);
         assert!((contrast(black, white) - 21.0).abs() < 1e-9);
         assert_eq!(contrast(white, white), 1.0);
-        assert_eq!(readable(contrast(white, black)), "Very good for text");
+        assert_eq!(readable(contrast(white, black)), "Excellent for text");
         assert_eq!(
             readable(contrast([119, 119, 119, 255], white)),
-            "Only for large text"
+            "Large text only"
         );
     }
 }

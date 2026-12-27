@@ -455,8 +455,12 @@ impl Project {
     pub fn from_json(all: &Value) -> Result<Self, String> {
         match all["byo-video-project"].as_i64() {
             Some(VERSION) => {}
-            Some(_) => return Err("It was made by a newer version of this app.".to_owned()),
-            None => return Err("It isn’t a project of this app.".to_owned()),
+            Some(_) => {
+                return Err(
+                    "This project was created by a newer version of Video Editor.".to_owned(),
+                );
+            }
+            None => return Err("This isn’t a Video Editor project.".to_owned()),
         }
         let unit = all["units-per-second"].as_i64().filter(|u| *u > 0);
         let unit = Rate::new(unit.unwrap_or(SECOND), 1);

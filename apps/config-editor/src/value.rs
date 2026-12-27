@@ -16,7 +16,7 @@ pub enum Kind {
 pub static KINDS: [(Kind, &str, &str); 6] = [
     (Kind::Text, "text", "Text"),
     (Kind::Number, "number", "Number"),
-    (Kind::Switch, "switch", "Yes/No"),
+    (Kind::Switch, "switch", "Boolean"),
     (Kind::Date, "date", "Date"),
     (Kind::List, "list", "List"),
     (Kind::Table, "table", "Table"),
@@ -208,7 +208,7 @@ impl Shape {
             Self::Switch => match text.trim().to_lowercase().as_str() {
                 "true" | "yes" | "on" | "1" => Ok(true.into()),
                 "false" | "no" | "off" | "0" => Ok(false.into()),
-                _ => Err(format!("“{}” is neither true nor false", text.trim())),
+                _ => Err(format!("“{}” isn’t true or false", text.trim())),
             },
             Self::Date => date(text).map(Value::from),
             Self::Texts => Ok(Value::Array(lines().collect())),
@@ -217,13 +217,13 @@ impl Shape {
                     let line = line.trim();
                     let found = number(line).or_else(|_| Self::Switch.read(line));
                     let found = found.or_else(|_| Self::Date.read(line));
-                    found.map_err(|_| format!("“{line}” isn’t a number like the others"))
+                    found.map_err(|_| format!("“{line}” isn’t a number, but the other items are"))
                 });
                 Ok(Value::Array(all.collect::<Result<_, _>>()?))
             }
             Self::Raw => match text.trim().parse::<Value>() {
                 Ok(value) if value.is_array() => Ok(clean(&value)),
-                Ok(_) => Err("A list begins with [ and ends with ]".into()),
+                Ok(_) => Err("Lists start with [ and end with ]".into()),
                 Err(e) => Err(reason(&e)),
             },
             Self::Table => {
@@ -240,7 +240,7 @@ pub fn reason(error: &toml_edit::TomlError) -> String {
     let message = error.message().trim();
     let line = message.lines().next().unwrap_or_default();
     match line {
-        "" => "This isn’t complete".to_owned(),
+        "" => "The value is incomplete".to_owned(),
         line => line.to_owned(),
     }
 }

@@ -32,34 +32,34 @@ const MENUS: [(&str, &[Item]); 4] = [
     (
         "File",
         &[
-            ("window", "New window", "Ctrl+N"),
-            ("new-tab", "New tab", "Ctrl+T"),
-            ("folder", "New folder", "Ctrl+Shift+N"),
+            ("window", "New Window", "Ctrl+N"),
+            ("new-tab", "New Tab", "Ctrl+T"),
+            ("folder", "New Folder", "Ctrl+Shift+N"),
             LINE,
-            ("tab", "Open in new tab", "Ctrl+Enter"),
-            ("rename", "Rename…", "F2"),
+            ("tab", "Open in New Tab", "Ctrl+Enter"),
+            ("rename", "Rename", "F2"),
             ("duplicate", "Duplicate", "Ctrl+D"),
             ("compress", "Compress", ""),
             ("*compress-tar", "Compress as tar.gz", ""),
             ("share", byo_kit::share::LABEL, ""),
-            ("trash", "Move to trash", "Delete"),
-            ("*delete", "Delete for good…", "Shift+Delete"),
+            ("trash", "Move to Trash", "Delete"),
+            ("*delete", "Delete Immediately", "Shift+Delete"),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
-            ("close-tab", "Close tab", "Ctrl+W"),
-            ("close", "Close window", "Ctrl+Shift+W"),
-            ("*close-all", "Close all windows", "Ctrl+Alt+W"),
-            ("reopen", "Reopen closed tab", "Ctrl+Shift+T"),
+            ("close-tab", "Close Tab", "Ctrl+W"),
+            ("close", "Close Window", "Ctrl+Shift+W"),
+            ("*close-all", "Close All Windows", "Ctrl+Alt+W"),
+            ("reopen", "Reopen Closed Tab", "Ctrl+Shift+T"),
         ],
     ),
     (
         "Edit",
         &[
             // All others are what the view of the folder says, see `DESKTOP.md`.
-            ("copy-path", "Copy as path", "Ctrl+Alt+C"),
-            ("move-here", "Move here", "Ctrl+Alt+V"),
-            ("find", "Search…", "Ctrl+F"),
+            ("copy-path", "Copy as Path", "Ctrl+Alt+C"),
+            ("move-here", "Move Item Here", "Ctrl+Alt+V"),
+            ("find", "Find…", "Ctrl+F"),
         ],
     ),
     (
@@ -70,15 +70,15 @@ const MENUS: [(&str, &[Item]); 4] = [
             ("tree", "Tree", "Ctrl+3"),
             ("columns", "Columns", "Ctrl+4"),
             LINE,
-            ("larger", "Larger icons", "Ctrl++"),
-            ("smaller", "Smaller icons", "Ctrl+-"),
+            ("larger", "Increase Icon Size", "Ctrl++"),
+            ("smaller", "Decrease Icon Size", "Ctrl+-"),
             ("stacks", "Stacks", ""),
             LINE,
-            ("info", "Information", "Ctrl+I"),
-            ("peek", "Look inside", "Space"),
-            ("hidden", "Hidden files", "Ctrl+H"),
+            ("info", "Show Info", "Ctrl+I"),
+            ("peek", "Quick Look", "Space"),
+            ("hidden", "Show Hidden Files", "Ctrl+H"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
     (
@@ -96,16 +96,16 @@ const MENUS: [(&str, &[Item]); 4] = [
 
 /// What files can have in common that are together. `byo-files` calls it that.
 const STACKS: [(&str, &str); 10] = [
-    ("none", "No stacks"),
+    ("none", "None"),
     ("kind", "Kind"),
-    ("opened", "Date last opened"),
-    ("added", "Date added"),
-    ("modified", "Date modified"),
-    ("created", "Date created"),
+    ("opened", "Date Last Opened"),
+    ("added", "Date Added"),
+    ("modified", "Date Modified"),
+    ("created", "Date Created"),
     ("size", "Size"),
     ("name", "Name"),
     ("tags", "Tags"),
-    ("app", "App that it is from"),
+    ("app", "Application"),
 ];
 
 fn home() -> PathBuf {
@@ -342,7 +342,7 @@ impl Explorer {
             draw_menus(n, page);
             let props = [
                 val("window", format!("w{n}")),
-                val("title", "Go to"),
+                val("title", "Go to Folder"),
                 flag("asks"),
             ];
             page.put("commands", &format!("go{n}"), &props);
@@ -385,8 +385,8 @@ impl Explorer {
             Command::Response { kind, props, .. } if kind == ResponseKind::Other("open".into()) => {
                 if let Some(error) = get(&props, "error") {
                     let text = match error {
-                        "no-app" => "There is no app that can open this file",
-                        other => other,
+                        "no-app" => "No app can open this file",
+                        _ => "The file can’t be opened",
                     };
                     self.notify(text);
                 }
@@ -433,7 +433,7 @@ impl Explorer {
             page.remove("commands", &format!("go{number}"));
             let props = [
                 val("window", format!("w{number}")),
-                val("title", "Go to"),
+                val("title", "Go to Folder"),
                 flag("asks"),
             ];
             page.put_with("commands", &format!("go{number}"), &props, |page| {
@@ -644,7 +644,7 @@ impl Explorer {
                         self.requests += 1;
                         self.out.batch(|em| em.request("open", seq, &opener, &what));
                     }
-                    None => self.notify("Nothing here opens files. Is byo-apps running?"),
+                    None => self.notify("The file can’t be opened because byo-apps isn’t running"),
                 }
             }
             ("note", "close") => {

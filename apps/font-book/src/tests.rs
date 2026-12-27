@@ -247,7 +247,7 @@ fn files_are_shown_and_installed() {
     let out = t.send(&format!(
         ".font 3 family=New category=serif scripts=Latn file=\"/d/New.ttf\" glyphs=9 text=\"{styles}\""
     ));
-    has(&out, "label=\"Install all 2\"");
+    has(&out, "label=\"Install 2 Files\"");
     has(&t.send("!change 0 file value=1"), "path=\"/d/Other.otf\"");
     t.send("!change 1 file value=0");
     let seq = t.0.next;
@@ -258,10 +258,10 @@ fn files_are_shown_and_installed() {
     has(&out, "fonts:all paths=\"/d/New.ttf\\n/d/Other.otf\"");
     let seq = t.0.next;
     let out = t.send(&format!(
-        ".install {seq} count=1 families=New errors=\"Other.otf: it isn't a font\""
+        ".install {seq} count=1 families=New errors=\"Other.otf: This file isn’t a font\""
     ));
     has(&out, "fonts:all family=New");
-    has(&out, "Other.otf: it isn't a font");
+    has(&out, "Other.otf: This file isn’t a font");
 }
 
 #[test]
@@ -275,7 +275,7 @@ fn removing_asks_first() {
     ));
     has(&out, "label=Enable");
     has(&t.send("!press 0 do-toggle"), "?enable ");
-    has(&t.send("!press 1 do-remove"), "Remove “Lato”?");
+    has(&t.send("!press 1 do-remove"), "Move “Lato” to the Trash?");
     let out = t.send("!press 9 sure button=cancel");
     has(&out, "-alert sure");
     assert!(!out.contains("?remove"), "{out}");
@@ -286,7 +286,7 @@ fn removing_asks_first() {
     let out = t.send("@font-library fonts:all version=2");
     has(&out, "family=Lato");
     let seq = t.0.next;
-    t.send(&format!(".font {seq} error=\"there is no such font\""));
+    t.send(&format!(".font {seq} error=\"This font isn’t installed\""));
     assert_eq!(t.0.chosen, None);
 }
 
@@ -308,7 +308,7 @@ fn undoing_and_sharing() {
     t.0.remove("Lato".into(), false);
     let seq = t.0.next;
     has(&(t.1)(), &format!("?remove {seq} fonts:all family=Lato"));
-    has(&t.send(&format!(".remove {seq}")), "Undo removing");
+    has(&t.send(&format!(".remove {seq}")), "Undo Move to Trash");
     has(
         &t.send("!keydown 0 body key=z mod-ctrl target=own"),
         "handled=false",
@@ -316,7 +316,7 @@ fn undoing_and_sharing() {
     let out = t.send("!activate 1 menu-undo");
     let seq = t.0.next;
     has(&out, &format!("?restore {seq} fonts:all family=Lato"));
-    has(&t.send(&format!(".restore {seq}")), "Redo removing");
+    has(&t.send(&format!(".restore {seq}")), "Redo Move to Trash");
     assert_eq!(t.0.family(), Some("Lato"));
     has(&t.send("!activate 2 menu-redo"), "?remove ");
 }

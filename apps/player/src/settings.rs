@@ -10,14 +10,14 @@ pub static CARDS: [Card; 1] = [Card {
         setting(
             "play-next",
             "true",
-            "Go on with the next file",
+            "Play the next file automatically",
             "",
             Control::Switch,
         ),
         setting(
             "fit-window",
             "true",
-            "Make the window as large as the video",
+            "Resize the window to fit the video",
             "",
             Control::Switch,
         ),

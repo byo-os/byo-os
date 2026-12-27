@@ -40,12 +40,12 @@ fn pictures() {
     t.send("!resize 0 stage1 width=500 height=400");
     let out = t.send("!load 0 pic1-1-0 type=image/jpeg pages=1 sizes=1000x400");
     assert!(out.contains("width=500 height=200"), "{out}");
-    assert!(out.contains("1000 × 400") && out.contains("50 %"), "{out}");
+    assert!(out.contains("1000 × 400") && out.contains("50%"), "{out}");
 
     // The middle stays when it gets larger.
     let out = t.send("!press 0 do1-larger");
     assert!(
-        out.contains("67 %") && out.contains(".scroll-to stage1 x=85"),
+        out.contains("67%") && out.contains(".scroll-to stage1 x=85"),
         "{out}"
     );
     let out = t.send("!activate 0 do1-right-m");
@@ -150,7 +150,7 @@ fn fingers() {
     assert!(out.contains("!ack pinch 1 handled=true"), "{out}");
     let out = t.send("!pinch 2 hold1 phase=move scale=2 x=100 y=90");
     assert!(out.contains("@view all1 scale=2.00000"), "{out}");
-    assert!(out.contains("content=\"100 %\""), "{out}");
+    assert!(out.contains("content=\"100%\""), "{out}");
     assert!(!out.contains("file-preview"), "nothing is drawn: {out}");
     // What the scroll view says about it is old.
     t.send("!scroll 0 stage1 scroll-x=0 scroll-y=0");
@@ -179,7 +179,7 @@ fn fingers() {
     assert!(out.contains("?frame 3 hold1"), "{out}");
     let out = t.send(".frame 3 time=1500000");
     assert!(out.contains("width=500 height=250"), "{out}");
-    assert!(out.contains("content=\"50 %\""), "{out}");
+    assert!(out.contains("content=\"50%\""), "{out}");
     t.send(".frame 4 time=1600000");
 
     // A double click makes it larger, and then fits again.

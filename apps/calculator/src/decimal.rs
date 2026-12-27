@@ -33,13 +33,13 @@ pub enum Error {
 impl Error {
     pub fn text(self) -> &'static str {
         match self {
-            Self::Unreadable => "Not a calculation",
+            Self::Unreadable => "Invalid expression",
             Self::DivisionByZero => "Can’t divide by zero",
             Self::NotReal => "Not a real number",
             Self::Undefined => "Undefined",
             Self::Overflow => "Too large",
-            Self::NotWhole => "Only for whole numbers from 0",
-            Self::TooLarge => "Angle is too large",
+            Self::NotWhole => "Whole numbers from 0 only",
+            Self::TooLarge => "Angle too large",
         }
     }
 }

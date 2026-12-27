@@ -136,13 +136,13 @@ pub struct Connection {
 fn describe(status: io::Result<ExitStatus>) -> String {
     match status {
         Ok(status) => match (status.code(), status.signal()) {
-            (Some(0), _) => "It has ended by itself.".to_owned(),
-            (Some(127), _) => "It couldn’t be found.".to_owned(),
-            (Some(code), _) => format!("It has ended with the status {code}."),
-            (None, Some(signal)) => format!("It has crashed, with the signal {signal}."),
-            (None, None) => "It has crashed.".to_owned(),
+            (Some(0), _) => "The agent quit.".to_owned(),
+            (Some(127), _) => "The agent’s program can’t be found.".to_owned(),
+            (Some(code), _) => format!("The agent quit with status {code}."),
+            (None, Some(signal)) => format!("The agent crashed with signal {signal}."),
+            (None, None) => "The agent crashed.".to_owned(),
         },
-        Err(e) => format!("It is gone: {e}"),
+        Err(e) => format!("The agent quit: {e}"),
     }
 }
 
@@ -267,7 +267,7 @@ fn pass_on(stdout: impl Read, tell: &impl Fn(Event) -> bool) -> Option<String> {
         match read_line(&mut reader, &mut line) {
             Ok(true) => {}
             Ok(false) => return None,
-            Err(e) => return Some(format!("It can’t be understood: {e}")),
+            Err(e) => return Some(format!("The agent’s response can’t be read: {e}")),
         }
         let message = std::str::from_utf8(&line).ok().and_then(read);
         if let Some(message) = message
@@ -408,7 +408,7 @@ mod tests {
         };
         assert_eq!(sent["method"], "m");
         assert_eq!(sent["params"]["text"], "a\nb");
-        let end = "It has ended with the status 4.\nwhy".to_owned();
+        let end = "The agent quit with status 4.\nwhy".to_owned();
         assert_eq!(next(&events), Event::Ended(end));
     }
 

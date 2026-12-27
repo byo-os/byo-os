@@ -77,7 +77,7 @@ fn has_all(out: &str, parts: &[&str]) {
 fn the_first_place() {
     let mut t = Test::new();
     let out = t.says(1, "", "");
-    has_all(&out, &["Where do you want to know", "+text-field find-0"]);
+    has_all(&out, &["Add a place to see", "+text-field find-0"]);
     assert!(!out.contains("weather-viewer"), "{out}");
     let out = t.send("!input 0 find-0 value=Lisboa");
     assert!(!out.contains('?'), "{out}");
@@ -115,7 +115,7 @@ fn the_first_place() {
         &[
             "place=place-2",
             "+app-window consent",
-            "Roughly where Oslo is",
+            "The location of Oslo",
         ],
     );
     assert!(!out.contains("?allow"), "{out}");
@@ -166,8 +166,8 @@ fn a_forecast() {
         &out,
         &[
             "The server can’t be reached. This is the forecast from 14:05.",
-            "Times are those of Lisboa.",
-            "Try again",
+            "Times are local to Lisboa.",
+            "Try Again",
         ],
     );
     let out = t.answer("forecast", "place=place-2 label=Oslo state=not-allowed");
@@ -182,7 +182,7 @@ fn a_forecast() {
 fn without_a_forecast() {
     let mut t = Test::with_places();
     let out = t.answer("forecast", "place=place-1 label=Lisboa state=not-allowed");
-    has_all(&out, &["Get the forecast…"]);
+    has_all(&out, &["Get Forecast…"]);
     t.says(2, "", PLACES);
     let out = t.send("!press 0 do-allow");
     has_all(&out, &["+app-window consent", "api.met.no"]);
@@ -193,7 +193,7 @@ fn without_a_forecast() {
         "forecast",
         "place=place-1 label=Lisboa state=trouble trouble=busy next=\"2026-06-10T15:00\"",
     );
-    has_all(&out, &["The server is busy.", "asked again at 15:00."]);
+    has_all(&out, &["The server is busy.", "Next update at 15:00."]);
     let out = t.send("!keydown 1 body key=r mod-ctrl");
     has_all(&out, &["?refresh"]);
 }

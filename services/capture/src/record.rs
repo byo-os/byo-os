@@ -176,7 +176,7 @@ impl Recording {
     ) -> Result<Option<(PathBuf, Picture)>, String> {
         let folder = names::unfinished();
         std::fs::create_dir_all(&folder)
-            .map_err(|e| format!("Can't write to {}: {e}", folder.display()))?;
+            .map_err(|e| format!("Can’t write to “{}”: {e}", folder.display()))?;
         let file = folder.join(format!("{}.mkv", options.title));
         // Whoever wants to record sound has to be asked first on macOS, which takes a moment.
         let streams = listen(options, &sounds, tell);
@@ -196,10 +196,11 @@ impl Recording {
         }
         // If it can't be written any more, ffmpeg knows why.
         let finished = encoder.finish();
-        if let Err(e) = finished.and(end.map_err(|e| format!("The video can't be written: {e}"))) {
+        if let Err(e) = finished.and(end.map_err(|e| format!("The video couldn’t be saved: {e}")))
+        {
             // What there is until then can still be used.
             let path = finish(&file, &options.folder, &options.title).map_err(|_| e.clone())?;
-            tell(Said::Warning(format!("The recording has ended early. {e}")));
+            tell(Said::Warning(format!("The recording ended early. {e}")));
             return Ok(Some((path, first)));
         }
         let path = finish(&file, &options.folder, &options.title)?;
@@ -220,7 +221,8 @@ impl Recording {
             }
         };
         let size = (shared.width, shared.height);
-        let pixels = (shared.pixels()).map_err(|e| format!("The screen can't be read: {e}"))?;
+        let pixels =
+            (shared.pixels()).map_err(|e| format!("The screen couldn’t be captured: {e}"))?;
         let first = picture::from_bgra(&pixels, size.0, size.1, false);
         let encoder = Encoder::start(file)?;
         let rates: Vec<_> = streams.iter().map(|s| s.format.rate).collect();
@@ -239,7 +241,7 @@ impl Recording {
         // If this fails, `ffmpeg` says why when it is finished.
         if written.and_then(|()| recording.write_last(0)).is_err() {
             recording.encoder.finish()?;
-            return Err("ffmpeg has stopped".to_owned());
+            return Err("ffmpeg quit unexpectedly".to_owned());
         }
         Ok(Some(recording))
     }
@@ -286,7 +288,9 @@ impl Recording {
                 }
                 Ok(Message::Sound(..)) => {}
                 Ok(Message::SoundEnded(why)) => {
-                    tell(Said::Warning(format!("There is no more sound. {why}")));
+                    tell(Said::Warning(format!(
+                        "Sound is no longer being recorded. {why}"
+                    )));
                 }
                 Ok(Message::Pause(is_paused)) => {
                     self.clock.pause(is_paused, Instant::now());
@@ -339,8 +343,8 @@ fn listen(options: &Options, sounds: &Sender<Message>, tell: &impl Fn(Said)) -> 
             }
             Err(e) => {
                 let what = match choice {
-                    Choice::Computer => "The sound of the computer isn't recorded.",
-                    _ => "The microphone isn't recorded.",
+                    Choice::Computer => "Computer audio isn’t being recorded.",
+                    _ => "The microphone isn’t being recorded.",
                 };
                 tell(Said::Warning(format!("{what} {e}")));
             }
@@ -364,7 +368,7 @@ fn finish(file: &Path, folder: &Path, title: &str) -> Result<PathBuf, String> {
 
 fn place(video: &Path, folder: &Path, title: &str) -> Result<PathBuf, String> {
     names::place(video, folder, title, "mp4")
-        .map_err(|e| format!("Can't write to {}: {e}", folder.display()))
+        .map_err(|e| format!("Can’t write to “{}”: {e}", folder.display()))
 }
 
 /// What is left from before a crash. Look for it before anything new is recorded, which would

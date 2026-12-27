@@ -803,7 +803,7 @@ impl Service {
     fn task(&self, progress: &Progress) -> Vec<Prop> {
         let names: Vec<_> = self.missing().map(Needs::name).collect();
         let mut props = vec![
-            val("title", "Dictionaries"),
+            val("title", "Downloading dictionaries"),
             val("status", names.join(", ")),
             val("app-id", "byo-input"),
             val("icon", "sf:arrow.down.circle fd:folder-download"),
@@ -1040,7 +1040,7 @@ impl Service {
                 }
                 if is_missing {
                     page.put("menu-item", "line-fetch", &line);
-                    let mut props = vec![val("label", "Download dictionaries")];
+                    let mut props = vec![val("label", "Download Dictionaries")];
                     flag_if(&mut props, "disabled", is_fetching);
                     page.put("menu-item", "menu-fetch", &props);
                 }
@@ -1133,16 +1133,19 @@ impl Service {
         Some(match (&self.fetching, &self.trouble) {
             (Some(Progress { done, total }), _) if *total > 0 => {
                 let percent = (done * 100 / total).min(100);
-                let what = format!("The {name} dictionary is being downloaded: {percent} %");
+                let what = format!("Downloading the {name} dictionary: {percent}%");
                 Content::Notice(what, false)
             }
             (Some(_), _) => {
-                let what = format!("The {name} dictionary is being downloaded");
+                let what = format!("Downloading the {name} dictionary");
                 Content::Notice(what, false)
             }
-            (None, Some(trouble)) => Content::Notice(format!("That didn’t work: {trouble}"), true),
+            (None, Some(trouble)) => {
+                let what = format!("The {name} dictionary can’t be downloaded: {trouble}");
+                Content::Notice(what, true)
+            }
             (None, None) => {
-                let what = format!("There is no {name} dictionary on this computer yet");
+                let what = format!("The {name} dictionary isn’t installed");
                 Content::Notice(what, true)
             }
         })

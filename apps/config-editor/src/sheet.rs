@@ -136,7 +136,7 @@ impl Sheet {
 
     fn title(&self) -> &'static str {
         match self.about {
-            About::NewKey(_) => "New key",
+            About::NewKey(_) => "New Key",
             About::Edit(_) => "Edit",
             _ => "Import",
         }
@@ -265,13 +265,13 @@ impl Sheet {
         };
         match &self.about {
             About::Warning => (
-                "Wrong values can break something".to_owned(),
-                "Here is everything that programs keep, also what they never expect anyone to change. If one doesn’t work any more, undo the change or remove the key.".to_owned(),
-                "Go on",
+                "Changing settings here can cause problems".to_owned(),
+                "Config Editor shows all settings of all apps, including those that aren’t meant to be changed by hand. If an app stops working, undo the change or remove the key.".to_owned(),
+                "Continue",
             ),
             About::NewDomain => (
                 "New domain".to_owned(),
-                "Usually, this is the ID of an app, such as org.example.Notes. It is saved with its first key.".to_owned(),
+                "Domains are usually named after the ID of an app, such as org.example.Notes. The domain is saved when you add its first key.".to_owned(),
                 "Create",
             ),
             About::NewKey(table) => (
@@ -288,8 +288,8 @@ impl Sheet {
             About::Import(_) => (
                 "Import settings".to_owned(),
                 match is_there {
-                    true => "There are settings in this domain. Replace them, or only the keys that are in the file?".to_owned(),
-                    false => "Which domain are they for?".to_owned(),
+                    true => "This domain already has settings. You can replace all of them, or add only the keys from the file.".to_owned(),
+                    false => "Choose the domain that the settings are for.".to_owned(),
                 },
                 if is_there { "Replace" } else { "Import" },
             ),
@@ -306,8 +306,7 @@ impl Sheet {
                 page.view("sheet-line", "w-full flex-row items-start gap-2", |page| {
                     field.draw(page);
                     if field.shape == Shape::Text && !options.is_empty() {
-                        let label =
-                            |o: &&'static str| (*o, if o.is_empty() { "Nothing" } else { *o });
+                        let label = |o: &&'static str| (*o, if o.is_empty() { "None" } else { *o });
                         let all: Vec<_> = options.iter().map(label).collect();
                         let now = options.iter().find(|o| **o == field.text);
                         let id = format!("pick-{}", field.number);
@@ -349,7 +348,7 @@ impl Field {
         let id = format!("edit-{}", self.number);
         let hint = match self.shape {
             Shape::Table => {
-                let text = "Open it in the list to change what is in it.";
+                let text = "To edit the contents of a table, open it in the list.";
                 return page.text("sheet-hint", text, "text-sm text-fg-muted flex-1 min-w-0");
             }
             Shape::Switch => {
@@ -362,10 +361,10 @@ impl Field {
                 return page.put("switch", &id, &props);
             }
             Shape::Text => "",
-            Shape::Number => "Such as 12 or 1.5",
-            Shape::Date => "Such as 2026-12-24, 2026-12-24 18:00 or 18:00",
-            Shape::Texts | Shape::Scalars => "One in each line",
-            Shape::Raw => "[ … ], as in a TOML file",
+            Shape::Number => "12 or 1.5",
+            Shape::Date => "2026-12-24, 2026-12-24 18:00 or 18:00",
+            Shape::Texts | Shape::Scalars => "One item per line",
+            Shape::Raw => "[ … ], in TOML format",
         };
         let mut props = vec![
             val("value", &*self.given),
@@ -400,7 +399,7 @@ fn select(id: &str, options: &[(&str, &str)], value: Option<&str>, class: &str, 
     let mut props = vec![val("options", options.join("\n")), val("class", class)];
     match value {
         Some(value) => props.push(val("value", value)),
-        None => props.extend([val("value", ""), val("placeholder", "Choose")]),
+        None => props.extend([val("value", ""), val("placeholder", "Choose…")]),
     }
     page.put("select", id, &props);
 }

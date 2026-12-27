@@ -7,7 +7,7 @@ pub const DOMAIN: &str = "calendar";
 const VIEWS: Control = Control::Select(&[("month", "Month"), ("week", "Week"), ("day", "Day")]);
 
 const DAYS: Control = Control::Select(&[
-    ("auto", "As in this language"),
+    ("auto", "Automatic"),
     ("monday", "Monday"),
     ("saturday", "Saturday"),
     ("sunday", "Sunday"),
@@ -23,8 +23,8 @@ const LENGTHS: Control = Control::Select(&[
 ]);
 
 const TIMES: Control = Control::Select(&[
-    ("none", "Never"),
-    ("0", "When they begin"),
+    ("none", "None"),
+    ("0", "At time of event"),
     ("5", "5 minutes before"),
     ("10", "10 minutes before"),
     ("30", "30 minutes before"),
@@ -36,21 +36,15 @@ pub static CARDS: [Card; 2] = [
     Card {
         title: "",
         settings: &[
-            setting("view", "month", "Open with", "", VIEWS),
+            setting("view", "month", "Default view", "", VIEWS),
             setting("week-starts-on", "auto", "First day of the week", "", DAYS),
         ],
     },
     Card {
         title: "New events",
         settings: &[
-            setting("length", "60", "How long they are", "", LENGTHS),
-            setting(
-                "remind",
-                "10",
-                "Remind of them",
-                "Not if they take all day",
-                TIMES,
-            ),
+            setting("length", "60", "Duration", "", LENGTHS),
+            setting("remind", "10", "Alert", "Not for all-day events", TIMES),
         ],
     },
 ];

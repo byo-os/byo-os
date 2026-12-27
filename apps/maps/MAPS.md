@@ -13,8 +13,8 @@ all that is sent afterwards:
 | A part of the map can be seen that isn't in the cache, or is old there | The numbers of its tiles, so roughly which place it is, and how close | `tiles.openfreemap.org`, or `tile.openstreetmap.org` with the style *Classic* |
 | The same, once a day | Where the newest tiles are. Nothing about the place | `tiles.openfreemap.org` |
 | Enter in the search field, or a `geo:` link with a text | The text, which languages the names should be in, and what can be seen, rounded to whole degrees | `nominatim.openstreetmap.org` |
-| *What is here?* | Exactly that point, and the languages | `nominatim.openstreetmap.org` |
-| Directions have a start and a destination, or *New route from here* | Exactly these points and the stops in between, and whether it is for a car, a bicycle or on foot | `routing.openstreetmap.de` |
+| *What’s Here?* | Exactly that point, and the languages | `nominatim.openstreetmap.org` |
+| Directions have a start and a destination, or *Reroute from Here* | Exactly these points and the stops in between, and whether it is for a car, a bicycle or on foot | `routing.openstreetmap.de` |
 
 **Who learns which places someone looks at.** That is OpenFreeMap now, a small project of its own, and not the
 OpenStreetMap Foundation, whose pictures the app had before. Its tiles come through the network of Cloudflare, which can see
@@ -24,9 +24,9 @@ shows the classic map until it is started again or someone chooses a style, and 
 computer is offline.
 
 **The last three ask first.** Before the first request to one of these servers, a sheet says what would be sent and to whom, and
-nothing is sent before someone presses *Search* or *Get directions*. *Cancel* sends nothing, and it asks again the next time.
+nothing is sent before someone presses *Search* or *Get Directions*. *Cancel* sends nothing, and it asks again the next time.
 
-- The answer is for searching (also *What is here?*) or for directions, never both.
+- The answer is for searching (also *What’s Here?*) or for directions, never both.
 - It only counts for the computer that was named. If `search` or `routes` in the settings is on another one, the app asks again. It
   doesn't follow a server that sends it to another one either.
 - *Settings… › Privacy* takes it back, with *Ask first*.
@@ -40,10 +40,10 @@ nothing is sent before someone presses *Search* or *Get directions*. *Cancel* se
   [terms](https://www.fossgis.de/arbeitsgruppen/osm-server/nutzungsbedingungen/) say.
 
 Favorites, places that were looked for, and what was shown last are in `~/.local/share/byo-os/maps/places.json`, only on this
-computer. *File › Forget recent places* removes the second. Tiles are in `~/.cache/byo-os/maps` (`~/Library/Caches/byo-os/maps` on a
+computer. *File › Clear Recent Places* removes the second. Tiles are in `~/.cache/byo-os/maps` (`~/Library/Caches/byo-os/maps` on a
 Mac), which also shows where someone has looked. That folder can be deleted at any time.
 
-## Where I am
+## The current location
 
 The app asks the system once if someone presses the button, and again and again while they [follow](#directions) a route, until
 that ends. The position stays on this computer, unless someone uses it for directions. It never asks a website that guesses from
@@ -96,10 +96,10 @@ several ways, one can choose by time, distance and roads, but only without stops
 Each step has an arrow, the name and number of the road, and how far it goes on. Roundabouts have the number of the exit, motorways
 that of theirs and what is on the signs. Ferries, stops and pushing a bicycle are steps, too. A click shows where it is.
 
-*Follow* (Ctrl+Shift+R) shows one step after the other, large. The arrow keys, Space, and Page Up and Down go from one to another. If
+*Start* (Ctrl+Shift+R) shows one step after the other, large. The arrow keys, Space, and Page Up and Down go from one to another. If
 the system says where the computer is, the next step comes by itself, with how far it still is, and the map goes along as long as one
 can see the position (`follow.rs`). *Back* and *Next* stay where they are: a step has two lines, and what is longer is cut off there. More than 50 m away from the route, or twice as far as the position is exact, the app says so. It
-never asks for another route by itself, only with *New route from here*. Without a position, all but that works by hand.
+never asks for another route by itself, only with *Reroute from Here*. Without a position, all but that works by hand.
 
 ## Settings
 
@@ -140,15 +140,15 @@ up to level 14.
 | Turn and tilt | Drag with another mouse button, or with Ctrl. Two fingers that turn also turn it. Shift with the arrow keys, or the menu *View*. Only with a GPU |
 | The compass, at the right below the toolbar | Drag it around to turn the map. A click brings the north back to the top, seen from above |
 | *3D* and *2D* below it | Look from the side, and from above again |
-| Another mouse button | *What is here?*, directions from, by way of and to there, and its coordinates |
+| Another mouse button | *What’s Here?*, directions from, by way of and to there, and its coordinates |
 | Ctrl+F, Ctrl+D, Ctrl+R, Ctrl+L | Search, favorite, directions, where I am |
-| Ctrl+Shift+R, Ctrl+], Ctrl+[ | Follow the route or stop that, next step, previous step |
+| Ctrl+Shift+R, Ctrl+], Ctrl+[ | Start or end navigation, next step, previous step |
 | Ctrl+C, Ctrl+Shift+C | Copy the coordinates of the chosen place, or of the middle, or a `geo:` link |
 | Ctrl+B | Hide the sidebar with the list, or show it |
 | Escape | Back |
 
 The map goes up to the edges of the window, and also below the toolbar. The buttons, the scale and who made the map are in front of it. What counts as the middle is
-that of the part that nothing covers: places, routes and *Where I am* are shown there. If someone hides the sidebar or changes the
+that of the part that nothing covers: places, routes and *Current Location* are shown there. If someone hides the sidebar or changes the
 size of the window, that stays so until they move the map (`motion.rs`). The sidebar is next to the map, in a `navigation-view`, so people can change
 how wide it is. Narrow windows have it at the bottom, in front of the map.
 

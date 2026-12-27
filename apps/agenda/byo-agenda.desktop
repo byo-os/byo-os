@@ -2,8 +2,8 @@
 Type=Application
 Name=Calendar
 GenericName=Calendar
-Comment=Appointments, birthdays and everything else that has a date
-Keywords=calendar;agenda;appointment;event;date;schedule;
+Comment=Events, birthdays, and schedules
+Keywords=calendar;events;birthday;agenda;appointment;event;date;schedule;
 Icon=x-office-calendar
 Exec=byo-agenda %U
 Categories=Office;Calendar;

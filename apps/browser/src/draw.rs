@@ -26,21 +26,21 @@ pub const MENUS: [(&str, &[Item]); 6] = [
     (
         "File",
         &[
-            ("new-tab", "New tab", "Ctrl+T"),
-            ("new-window", "New window", "Ctrl+N"),
-            ("private", "New private window", "Ctrl+Shift+N"),
+            ("new-tab", "New Tab", "Ctrl+T"),
+            ("new-window", "New Window", "Ctrl+N"),
+            ("private", "New Private Window", "Ctrl+Shift+N"),
             LINE,
-            ("address", "Open address…", "Ctrl+L"),
-            ("open-file", "Open file…", "Ctrl+O"),
-            ("reopen", "Open closed tab again", "Ctrl+Shift+T"),
+            ("address", "Open Location…", "Ctrl+L"),
+            ("open-file", "Open File…", "Ctrl+O"),
+            ("reopen", "Reopen Closed Tab", "Ctrl+Shift+T"),
             LINE,
-            ("install", "Install as app…", ""),
+            ("install", "Install as App…", ""),
             ("share", "Share…", ""),
             LINE,
             ("settings", "Settings…", "Ctrl+,"),
             LINE,
-            ("close-tab", "Close tab", "Ctrl+W"),
-            ("close", "Close window", "Ctrl+Shift+W"),
+            ("close-tab", "Close Tab", "Ctrl+W"),
+            ("close", "Close Window", "Ctrl+Shift+W"),
         ],
     ),
     (
@@ -52,34 +52,34 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("cut", "Cut", "Ctrl+X"),
             ("copy", "Copy", "Ctrl+C"),
             ("paste", "Paste", "Ctrl+V"),
-            ("paste-plain", "Paste and match style", "Ctrl+Shift+V"),
-            ("select-all", "Select all", "Ctrl+A"),
+            ("paste-plain", "Paste and Match Style", "Ctrl+Shift+V"),
+            ("select-all", "Select All", "Ctrl+A"),
             LINE,
             ("find", "Find…", "Ctrl+F"),
-            ("find-next", "Find next", "Ctrl+G"),
-            ("find-previous", "Find previous", "Ctrl+Shift+G"),
+            ("find-next", "Find Next", "Ctrl+G"),
+            ("find-previous", "Find Previous", "Ctrl+Shift+G"),
             LINE,
-            ("fill", "Type a password…", "Ctrl+Shift+L"),
+            ("fill", "Fill Password…", "Ctrl+Shift+L"),
         ],
     ),
     (
         "View",
         &[
-            ("reload", "Load again", "Ctrl+R"),
-            ("reload-all", "Load everything again", "Ctrl+Shift+R"),
-            ("stop", "Stop loading", "Ctrl+."),
+            ("reload", "Reload Page", "Ctrl+R"),
+            ("reload-all", "Force Reload", "Ctrl+Shift+R"),
+            ("stop", "Stop Loading", "Ctrl+."),
             LINE,
-            ("zoom-in", "Larger", "Ctrl++"),
-            ("zoom-out", "Smaller", "Ctrl+-"),
-            ("zoom-none", "Actual size", "Ctrl+0"),
+            ("zoom-in", "Zoom In", "Ctrl++"),
+            ("zoom-out", "Zoom Out", "Ctrl+-"),
+            ("zoom-none", "Actual Size", "Ctrl+0"),
             LINE,
-            ("full", "Full screen", ""),
-            ("sidebar", "Tabs at the side", ""),
+            ("full", "Full Screen", ""),
+            ("sidebar", "Show Tabs in Sidebar", ""),
             LINE,
-            ("mute", "Sound of this tab", ""),
-            ("source", "Source", "Ctrl+U"),
+            ("mute", "Mute Tab", ""),
+            ("source", "Show Page Source", "Ctrl+U"),
             LINE,
-            ("toolbar", "Customize toolbar…", ""),
+            ("toolbar", "Customize Toolbar…", ""),
         ],
     ),
     (
@@ -88,21 +88,21 @@ pub const MENUS: [(&str, &[Item]); 6] = [
             ("back", "Back", "Alt+Left"),
             ("forward", "Forward", "Alt+Right"),
             LINE,
-            ("history", "All of the history", "Ctrl+Shift+H"),
-            ("restore", "Open what was open the last time", ""),
+            ("history", "Show All History", "Ctrl+Shift+H"),
+            ("restore", "Reopen Tabs from Last Time", ""),
             ("downloads", "Downloads", "Ctrl+J"),
             LINE,
-            ("forget", "Clear the history", ""),
+            ("forget", "Clear History", ""),
         ],
     ),
-    ("Bookmarks", &[("mark", "Bookmark for this page", "Ctrl+D")]),
+    ("Bookmarks", &[("mark", "Bookmark This Page", "Ctrl+D")]),
     (
         "Window",
         &[
-            ("previous-tab", "Previous tab", "Control+Shift+Tab"),
-            ("next-tab", "Next tab", "Control+Tab"),
-            ("all-tabs", "Show all tabs", "Ctrl+Shift+\\"),
-            ("pin", "Pin tab", ""),
+            ("previous-tab", "Show Previous Tab", "Control+Shift+Tab"),
+            ("next-tab", "Show Next Tab", "Control+Tab"),
+            ("all-tabs", "Show All Tabs", "Ctrl+Shift+\\"),
+            ("pin", "Pin Tab", ""),
         ],
     ),
 ];
@@ -492,7 +492,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             id,
             &[
                 val("name", "past"),
-                val("label", "Back and forward"),
+                val("label", "Back and Forward"),
                 flag("separators"),
             ],
             |page| {
@@ -518,7 +518,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         false => alone(
             "reload",
             "sf:arrow.clockwise fd:view-refresh",
-            "Load again",
+            "Reload",
             tab.is_ours(),
         ),
     };
@@ -544,8 +544,8 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
             ];
             page.put_with("view", &format!("address-box-{n}"), &around, |page| {
                 let hint = match window.is_private {
-                    true => "Private: search, or type an address",
-                    false => "Search, or type an address",
+                    true => "Private: search or enter address",
+                    false => "Search or enter address",
                 };
                 let props = [
                     val("value", &*value),
@@ -564,7 +564,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         true => alone(
             "mark",
             "sf:bookmark.fill fd:starred",
-            "Remove bookmark",
+            "Remove Bookmark",
             false,
         ),
         false => alone(
@@ -581,7 +581,7 @@ fn bar(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
         field,
         mark,
         share::button(&format!("do-share-{n}"), can_share),
-        alone("new-tab", "sf:plus fd:tab-new", "New tab", false),
+        alone("new-tab", "sf:plus fd:tab-new", "New Tab", false),
     ]
 }
 
@@ -589,7 +589,7 @@ fn find(n: u64, text: &str, tab: &Tab) -> Vec<Part> {
     let field = Part::new("text-field", format!("find-{n}"), |id, page| {
         let props = [
             val("default-value", ""),
-            val("placeholder", "Find in this page"),
+            val("placeholder", "Find in page"),
             val("spelling", "off"),
             val("events", "input,change"),
             val("variant", "bubble"),
@@ -658,9 +658,9 @@ fn no_engine(browser: &Browser, n: u64, trouble: &str) -> Vec<Part> {
     }
     vec![
         picture,
-        text("trouble-title", "The engine doesn’t work", big),
+        text("trouble-title", "Pages can’t be displayed", big),
         text("trouble-note", trouble, small),
-        button("again", "Try again", "primary"),
+        button("again", "Try Again", "primary"),
     ]
 }
 
@@ -734,8 +734,8 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
                         "Private",
                         "text-lg font-semibold text-fg",
                     );
-                    let note = "Nothing of what you do here is kept: no history, no cookies. \
-                            Websites, your employer and your provider can still see where you go.";
+                    let note = "Your history and cookies aren’t kept. \
+                            Websites, your employer and your internet provider can still see what you visit.";
                     page.text(
                         &format!("mask-note-{n}"),
                         note,
@@ -796,7 +796,7 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
                 );
                 page.text(
                     &format!("welcome-text-{n}"),
-                    "Where you go often, and your bookmarks, will be here.",
+                    "Your bookmarks and frequently visited websites appear here",
                     "text-sm text-fg-muted text-center",
                 );
             });
@@ -806,13 +806,13 @@ fn start(browser: &Browser, n: u64, window: &Window) -> Vec<Part> {
         all.push(group("marks", "Bookmarks", marks));
     }
     if !often.is_empty() {
-        all.push(group("oftens", "Often", often));
+        all.push(group("oftens", "Frequently Visited", often));
     }
     if !browser.places.before.is_empty() {
         let count: usize = browser.places.before.iter().map(Vec::len).sum();
         let label = match count {
-            1 => "Open the tab of the last time".to_owned(),
-            _ => format!("Open the {count} tabs of the last time"),
+            1 => "Reopen Tab from Last Time".to_owned(),
+            _ => format!("Reopen {count} Tabs from Last Time"),
         };
         all.push(Part::new(
             "button",
@@ -869,7 +869,7 @@ fn history(browser: &Browser, n: u64) -> Vec<Part> {
         all.push(list);
     } else {
         all.push(Part::new("text", format!("past-none-{n}"), |id, page| {
-            page.text(id, "There is nothing.", "text-sm text-fg-muted px-5")
+            page.text(id, "No history found", "text-sm text-fg-muted px-5")
         }));
     }
     all
@@ -884,6 +884,7 @@ fn when(time: i64, now: i64) -> String {
         3600..86400 => format!("{} h ago", ago / 3600),
         86400..172_800 => "Yesterday".into(),
         _ if ago < 86400 * 30 => format!("{} days ago", ago / 86400),
+        _ if ago < 86400 * 60 => "1 month ago".into(),
         _ => format!("{} months ago", ago / (86400 * 30)),
     }
 }
@@ -963,18 +964,18 @@ fn install(t: u64, tab: &Tab, installing: &Installing) -> Part {
             page.put_with("view", &format!("install-{t}"), &props, |page| {
                 let id = |name: &str| format!("app-{name}-{t}");
                 let class = "text-sm font-semibold text-fg w-full";
-                page.text(&id("title"), "Install as app", class);
+                page.text(&id("title"), "Install as App", class);
                 let site = address::site(&tab.url);
                 let (note, can) = match &installing.found {
-                    None => (format!("Looking at what {site} says about itself…"), false),
+                    None => (format!("Checking {site}…"), false),
                     Some(Err(error)) => (error.clone(), false),
                     Some(Ok(found)) => {
                         let what = match (installing.is_there, found.is_app) {
-                            (true, _) => "There is such an app already. It gets the name, the icon and so on from here.",
-                            (_, true) => "It gets a window and an icon of its own.",
-                            (_, false) => "This website isn’t made to be an app, but it can have a window and an icon of its own.",
+                            (true, _) => "This app is already installed. Its name, icon and other details will be updated.",
+                            (_, true) => "The app gets its own window and icon.",
+                            (_, false) => "This website isn’t designed as an app, but it can still get its own window and icon.",
                         };
-                        let more = "You may have to log in there again, as apps share nothing with the browser.";
+                        let more = "You may have to sign in again, as apps don’t share data with the browser.";
                         (format!("{what} {more}"), true)
                     }
                 };
@@ -1104,23 +1105,23 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
     let is_editable = request.get("is_editable").flag();
     if link.exists() {
         groups.push(own(&[
-            ("link-tab", "Open in new tab"),
-            ("link-window", "Open in new window"),
-            ("link-private", "Open in private window"),
+            ("link-tab", "Open Link in New Tab"),
+            ("link-window", "Open Link in New Window"),
+            ("link-private", "Open Link in Private Window"),
         ]));
         groups.push(own(&[
-            ("link-copy", "Copy address of the link"),
+            ("link-copy", "Copy Link"),
             ("link-share", share::LABEL),
-            ("link-save", "Download…"),
+            ("link-save", "Save Link As…"),
         ]));
     }
     if thing.exists() && request.get("kind").is("Image") {
         let mut all = own(&[
-            ("thing-tab", "Open image in new tab"),
-            ("thing-save", "Save image…"),
+            ("thing-tab", "Open Image in New Tab"),
+            ("thing-save", "Save Image As…"),
         ]);
         if request.get("image_can_be_copied").flag() {
-            all.push(("image-copy", "Copy image".into()));
+            all.push(("image-copy", "Copy Image".into()));
         }
         groups.push(all);
     }
@@ -1132,18 +1133,11 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
                 "media-play",
                 if is("is_playing") { "Pause" } else { "Play" },
             ),
-            (
-                "media-mute",
-                if is("is_muted") {
-                    "Sound on"
-                } else {
-                    "Sound off"
-                },
-            ),
+            ("media-mute", if is("is_muted") { "Unmute" } else { "Mute" }),
             (
                 "media-loop",
                 if is("is_looping") {
-                    "Don’t repeat"
+                    "Stop Repeating"
                 } else {
                     "Repeat"
                 },
@@ -1151,20 +1145,20 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
             (
                 "media-controls",
                 if is("has_user_agent_controls") {
-                    "Hide controls"
+                    "Hide Controls"
                 } else {
-                    "Show controls"
+                    "Show Controls"
                 },
             ),
         ]);
         if is("is_video") {
-            all.push(("media-full", "Full screen".into()));
+            all.push(("media-full", "Full Screen".into()));
         }
         groups.push(all);
         if thing.exists() {
             groups.push(own(&[
-                ("thing-tab", "Open in new tab"),
-                ("thing-save", "Save…"),
+                ("thing-tab", "Open in New Tab"),
+                ("thing-save", "Save As…"),
             ]));
         }
     }
@@ -1174,9 +1168,9 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
             ("cut", "Cut"),
             ("copy", "Copy"),
             ("paste", "Paste"),
-            ("select-all", "Select all"),
+            ("select-all", "Select All"),
         ]));
-        groups.push(own(&[("fill", "Type a password…")]));
+        groups.push(own(&[("fill", "Fill Password…")]));
     } else if !selected.trim().is_empty() {
         let words = byo_kit::page::cut(
             &selected.split_whitespace().collect::<Vec<_>>().join(" "),
@@ -1191,12 +1185,12 @@ pub fn context(browser: &Browser, t: u64, request: &Value, page: &mut Page) {
         groups.push(own(&[
             ("back", "Back"),
             ("forward", "Forward"),
-            ("reload", "Load again"),
+            ("reload", "Reload"),
         ]));
         groups.push(own(&[
-            ("mark", "Bookmark for this page"),
-            ("select-all", "Select all"),
-            ("source", "Source"),
+            ("mark", "Bookmark This Page"),
+            ("select-all", "Select All"),
+            ("source", "Show Page Source"),
         ]));
     }
     for (i, group) in groups.iter().enumerate() {
@@ -1252,7 +1246,7 @@ fn menus(browser: &Browser, n: u64, window: &Window, tab: &Tab) -> Vec<Part> {
                         continue;
                     }
                     let is_on = match *name {
-                        "mute" => Some(!tab.is_muted),
+                        "mute" => Some(tab.is_muted),
                         "mark" => Some(browser.places.is_marked(&tab.url)),
                         "sidebar" => Some(browser.has_sidebar),
                         "pin" => Some(tab.is_pinned),

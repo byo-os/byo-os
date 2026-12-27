@@ -128,7 +128,7 @@ fn a_mail() {
         "bo@example.org",
         "Wednesday, 10 June 2026 at 08:00",
         "cake.jpg",
-        "could start a program",
+        "can run as a program",
         "link=https://example.org/tea",
         "?mark",
         "quiet",
@@ -181,7 +181,7 @@ fn pages_of_others() {
     );
     let page = format!("page-{}", t.0.open.as_ref().unwrap().number);
     let out = t.send(&format!("!blocked 0 {page} pictures=3"));
-    assert!(out.contains("3 pictures of websites"), "{out}");
+    assert!(out.contains("3 remote images"), "{out}");
     let out = t.send("!press 0 do-pictures");
     assert!(out.contains("remote-content"), "{out}");
     // A link is shown before it is opened.
@@ -201,7 +201,7 @@ fn pages_of_others() {
         "!link 1 {page} url=\"file:///etc/passwd\" reason=document"
     ));
     assert!(
-        out.contains("isn’t opened") && !out.contains("+app-window"),
+        out.contains("can’t be opened") && !out.contains("+app-window"),
         "{out}"
     );
     // Without the engine, there is still the text.
@@ -316,11 +316,11 @@ fn searching() {
     let out = t.send("!input 0 find-0 value=\"tea\"");
     assert!(out.contains("?list") && out.contains("text=tea"), "{out}");
     let out = t.reply("list", "count=0 ids=\"\" counts=\"\" unread=\"\"");
-    assert!(out.contains("Nothing was found"), "{out}");
+    assert!(out.contains("No Results"), "{out}");
     let out = t.send("!press 0 do-server");
     assert!(out.contains("?search") && out.contains("text=tea"), "{out}");
     let out = t.reply("search", "count=1 ids=a1-3");
-    assert!(out.contains("Found on the server"), "{out}");
+    assert!(out.contains("Results on server"), "{out}");
     assert_eq!(t.0.ids, ["a1-3"]);
     t.send("!keydown 0 body key=Escape target=find-0");
     assert!(t.0.text.is_empty());
@@ -368,7 +368,7 @@ fn writing() {
     );
     let out = t.reply("send", "at=1 delay=10");
     assert!(
-        out.contains(&format!("-app-window c{n}")) && out.contains("Undo send"),
+        out.contains(&format!("-app-window c{n}")) && out.contains("Undo Send"),
         "{out}"
     );
     let out = t.send("!press 1 do-undo");
@@ -388,7 +388,7 @@ fn nobody_and_nothing() {
     let (n, _) = t.writing();
     let out = t.send(&format!("!press 0 c{n}-do-send"));
     assert!(
-        out.contains("Nobody gets this yet") && !out.contains("?send"),
+        out.contains("Enter at least one recipient") && !out.contains("?send"),
         "{out}"
     );
     // Nothing was written, so nothing is left of it.
@@ -578,7 +578,7 @@ fn a_new_account() {
     );
     // People see where it goes first.
     assert!(
-        out.contains("imap.example.org") && out.contains("only a guess"),
+        out.contains("imap.example.org") && out.contains("are a guess"),
         "{out}"
     );
     assert!(!out.contains("?add-account"), "{out}");
@@ -603,7 +603,7 @@ fn a_new_account() {
         "error=\"Not signed\" kind=certificate at=imap host=imap.example.org print=a27f536c",
     );
     assert!(
-        out.contains("a27f 536c") && out.contains("Trust it anyway"),
+        out.contains("a27f 536c") && out.contains("Trust Anyway"),
         "{out}"
     );
     let out = t.send("!press 2 setup-next");
@@ -654,7 +654,7 @@ fn sheets_change_once() {
     assert!(!out.contains("?add-account"), "{out}");
     let out = t.settle();
     assert!(
-        out.contains("@app-window setup height=241") && out.contains("Is this right?"),
+        out.contains("@app-window setup height=241") && out.contains("Check the servers"),
         "{out}"
     );
     // Without an answer, it doesn't wait for long.
@@ -668,7 +668,7 @@ fn a_password_that_is_wrong() {
     let mut t = Test::new();
     let out = t.send("@mail-account m:a1 state=login error=\"Wrong password\"");
     assert!(
-        out.contains("Work: no password") && out.contains("do-fix-a1"),
+        out.contains("Work: sign-in required") && out.contains("do-fix-a1"),
         "{out}"
     );
     let out = t.send("!press 0 do-fix-a1");
@@ -699,7 +699,7 @@ fn a_mail_without_a_password() {
         "error=\"There is no password for this account.\"",
     );
     assert!(
-        out.contains("do-here-fix-a1") && !out.contains("Try again"),
+        out.contains("do-here-fix-a1") && !out.contains("Try Again"),
         "{out}"
     );
     let out = t.send("!press 0 do-here-fix-a1");
@@ -773,7 +773,7 @@ fn settings() {
     let page = format!("page-{}", t.0.open.as_ref().unwrap().number);
     t.send("!change 1 preference-pictures value=never");
     let out = t.send(&format!("!blocked 0 {page} pictures=3"));
-    assert!(!out.contains("3 pictures of websites"), "{out}");
+    assert!(!out.contains("3 remote images"), "{out}");
 
     let out = t.send("!change 2 preference-conversations value=false");
     assert!(

@@ -1,8 +1,8 @@
 [Desktop Entry]
 Type=Application
 Name=Settings
-GenericName=System settings
-Comment=Change how everything looks and works
+GenericName=System Settings
+Comment=Customize your system
 Keywords=preferences;theme;dark;light;accent;contrast;motion;keyboard;shortcuts;wallpaper;dock;pointer;network;bluetooth;sound;battery;screenshots;
 Icon=preferences-system
 Exec=byo-preferences %u
@@ -14,5 +14,5 @@ OnlyShowIn=BYO;
 Actions=config;
 
 [Desktop Action config]
-Name=Config Editor…
+Name=Config Editor
 Exec=byo-config-editor

@@ -132,7 +132,7 @@ fn run(
     };
     let stream = sound::start(choice, hear)?;
     let _ = is_known.send(stream.format.channels);
-    let failed = |e: io::Error| format!("Can't write to {}: {e}", folder.display());
+    let failed = |e: io::Error| format!("can’t write to {}: {e}", folder.display());
     let part = library::new_file(folder, title).map_err(failed)?;
     let format = quality.format(stream.format.rate);
     let mut writer = Writer::create(&part, format).map_err(failed)?;
