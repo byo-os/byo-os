@@ -194,14 +194,13 @@ pub fn draw(
             format!("{name} only has a {only} appearance")
         });
         wide_row("scheme", "Appearance", &note, page, |page| {
+            if only.is_some() {
+                return;
+            }
             let is_light = get("color-scheme") == "light";
             page.view("schemes", "flex flex-row gap-3 pt-1", |page| {
-                if only != Some("dark") {
-                    preview("light", "Light", is_light, page);
-                }
-                if only != Some("light") {
-                    preview("dark", "Dark", !is_light, page);
-                }
+                preview("light", "Light", is_light, page);
+                preview("dark", "Dark", !is_light, page);
             });
         });
         let accent = get("accent");

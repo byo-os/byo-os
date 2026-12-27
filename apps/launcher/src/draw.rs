@@ -11,11 +11,12 @@ use crate::{Does, Found, Item, Launcher, Object, is, local, text};
 const ICON: &str = "w-11 h-11 rounded-lg";
 
 /// What the dock is in. It is as large as the screen, so its size is also that.
-fn bar_class(side: Side) -> String {
+fn bar_class(side: Side, tiles: &Tiles) -> String {
+    let margin = tiles.margin;
     let at = match side {
-        Side::Bottom | Side::Top => "items-center justify-end pb-2",
-        Side::Left => "items-start justify-center pl-2",
-        Side::Right => "items-end justify-center pr-2",
+        Side::Bottom | Side::Top => format!("items-center justify-end pb-[{margin}px]"),
+        Side::Left => format!("items-start justify-center pl-[{margin}px]"),
+        Side::Right => format!("items-end justify-center pr-[{margin}px]"),
     };
     format!("absolute left-0 top-0 w-full h-full flex-col {at} pointer-events-none")
 }
@@ -116,7 +117,7 @@ pub fn frame(page: &mut Page) {
     let side = Side::default();
     let props = [
         val("order", "550000"),
-        val("class", bar_class(side)),
+        val("class", bar_class(side, &Tiles::default())),
         val("events", "resize"),
     ];
     page.put_with("view", "bar", &props, |page| {
@@ -133,7 +134,7 @@ pub fn frame(page: &mut Page) {
 
 /// Put the dock at another side, or out of the way.
 pub fn bar(side: Side, is_bare: bool, tiles: &Tiles, moved: &[Prop], page: &mut Page) {
-    let mut props = vec![val("class", bar_class(side))];
+    let mut props = vec![val("class", bar_class(side, tiles))];
     props.extend(moved.iter().cloned());
     page.patch("view", "bar", &props);
     page.patch(

@@ -70,7 +70,7 @@ const STRUCTURE: [(&str, &[&str]); 27] = [
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
 /// to these, as people can set them, too.
-const FRAMES: [(&str, f64, f64); 13] = [
+const FRAMES: [(&str, f64, f64); 14] = [
     ("file-icon-size", 32.0, 96.0),
     ("titlebar-height", 16.0, 48.0),
     ("titlebar-raise", 0.0, 10.0),
@@ -84,6 +84,7 @@ const FRAMES: [(&str, f64, f64); 13] = [
     ("taskbar-height", 28.0, 48.0),
     ("dock-tile", 48.0, 80.0),
     ("dock-gap", 0.0, 8.0),
+    ("dock-margin", 0.0, 16.0),
 ];
 
 pub const COLORS: [&str; 49] = [

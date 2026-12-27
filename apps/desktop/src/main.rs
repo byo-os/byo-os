@@ -121,6 +121,8 @@ const STACKS: [(&str, &str); 10] = [
 struct Wanted {
     size: (u32, u32),
     path: Option<PathBuf>,
+    /// The picture is the one of the theme.
+    is_of_theme: bool,
     fit: Fit,
     color: Option<[u8; 3]>,
     is_light: bool,
@@ -250,6 +252,8 @@ fn show(out: &SharedOut, shown: &Mutex<Shown>, wanted: &Wanted, wall: &str) {
     }
     let [r, g, b] = wanted.back();
     shown.is_bright = match &picture {
+        // Names on such pictures were white, with a shadow. They are only dark if it is almost white.
+        Some(picture) if wanted.is_of_theme => wallpaper::light(&picture.rgba) > 200.0,
         Some(picture) => wallpaper::is_bright(&picture.rgba),
         None => wallpaper::is_bright(&[r, g, b, 255]),
     };
@@ -547,6 +551,7 @@ impl Desktop {
             return Wanted {
                 size,
                 path: get(picture, "path").map(PathBuf::from),
+                is_of_theme: false,
                 fit: Fit::parse(get(picture, "fit").unwrap_or_default()),
                 color: None,
                 is_light: self.is_light,
@@ -566,6 +571,7 @@ impl Desktop {
         Wanted {
             size,
             color: color.or(plain),
+            is_of_theme: picture.is_some(),
             path: path.or(picture),
             fit,
             is_light: self.is_light,

@@ -197,7 +197,7 @@ pub fn draw(theme: &[Prop], page: &mut Page) {
                     }
                 },
             );
-            page.view("combos-more", "flex flex-row gap-2", |page| {
+            page.view("combos-more", "flex flex-row gap-2 pb-2", |page| {
                 button("combos-custom", "Customize…", "default", page);
                 if now.starts_with("saved:") {
                     button("combos-delete", "Delete…", "default", page);

@@ -33,6 +33,7 @@ dock-side = "right"
 # Tiles that touch
 dock-tile = 64
 dock-gap = 0
+dock-margin = 0
 taskbar-height = 32
 menu-look = "plain"
 group-look = "etched"
@@ -222,6 +223,7 @@ toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "bg-field edge-[edge-dark_edge-light,edge-dark_control] inside-fg-normal"
+document = "bg-field inside-fg-on-field"
 field-focus = "bg-field edge-[edge-dark_edge-light,edge-darker_control]"
 field-disabled = "bg-surface edge-[edge-dark_edge-light,edge-darker_control]"
 field-inline = "bg-field border border-black inside-fg-normal"

@@ -205,6 +205,7 @@ toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "rounded-none border border-[#7f9db9] bg-field inside-fg-normal"
+document = "bg-field inside-fg-on-field"
 field-focus = "border-control-hover-line"
 field-disabled = "bg-surface border-[#c9c7ba]"
 field-inline = "bg-field border border-fg inside-fg-normal"
@@ -363,6 +364,7 @@ taskbar-button-hover = "from-accent-light to-accent-light"
 taskbar-button-pressed = "from-accent-pressed to-accent edge-[#00000060_#ffffff30]"
 taskbar-button-attention = "from-[#ffe9b8] to-[#f7a01c] inside-fg-black"
 # Round at the right
+desktop-name = "text-white text-shadow-[1px_1px_2px_#000000]"
 start-button = "rounded-r-[10px] bg-[linear-gradient(to_bottom,#7cc163,#3f9a37_20%,#378a30_80%,#2a6e26)] edge-[#ffffff80_#1f5a1a] inside-fg-white"
 start-button-hover = "bg-[linear-gradient(to_bottom,#8ed074,#4caa43_20%,#43993b_80%,#327e2d)]"
 start-button-pressed = "bg-[linear-gradient(to_bottom,#22601f,#2c7427_20%,#378a30)]"

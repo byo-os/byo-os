@@ -158,7 +158,7 @@ impl Settings {
     pub(crate) fn color_on_desktop(&self) -> Option<&'static str> {
         self.is_desktop.then_some(match self.has_dark_names {
             true => "text-zinc-900 font-medium",
-            false => "text-white text-shadow font-medium",
+            false => "skin-desktop-name",
         })
     }
 

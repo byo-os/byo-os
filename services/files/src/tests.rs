@@ -686,7 +686,7 @@ fn stacks_on_the_desktop() {
     let (mut t, out) = desktop("stacks", "stacks");
     // Two folders, and all texts in one
     assert!(
-        out.contains("Documents (2)") && out.contains("text-shadow"),
+        out.contains("Documents (2)") && out.contains("skin-desktop-name"),
         "{out}"
     );
     assert!(!out.contains("content=n2.txt"), "{out}");

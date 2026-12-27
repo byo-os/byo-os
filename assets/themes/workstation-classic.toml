@@ -212,6 +212,7 @@ toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "bg-field edge-[edge-dark_edge-light] inside-fg-normal"
+document = "bg-field inside-fg-on-field"
 field-focus = "bg-field edge-[edge-dark_edge-light]"
 field-disabled = "bg-surface edge-[edge-dark_edge-light]"
 field-inline = "bg-field border border-fg inside-fg-normal"

@@ -219,6 +219,7 @@ toolbar-shade = "bg-transparent"
 
 # Fields and choices
 field = "rounded-[2px] border border-[#abadb3] bg-field inside-fg-normal"
+document = "bg-field inside-fg-on-field"
 field-focus = "border-control-hover-line"
 field-disabled = "bg-surface border-[#adb2b5]"
 field-inline = "bg-field border border-fg inside-fg-normal"

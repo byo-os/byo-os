@@ -483,6 +483,10 @@ const WIDGETS: &[(&str, &str)] = &[
     ("desktop-icon-label-selected", "bg-accent"),
     ("desktop-icon-text", "text-xs text-white text-shadow"),
     ("desktop-icon-text-selected", "text-on-accent"),
+    // What someone writes in, if it fills a part of a window
+    ("document", ""),
+    // Files on the desktop, unless the wallpaper is bright
+    ("desktop-name", "text-white text-shadow font-medium"),
     ("start-button-hover", "bg-hover"),
     ("start-button-pressed", "bg-control"),
     (

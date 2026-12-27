@@ -103,7 +103,7 @@ fn themes() {
     let out = t.send("@appearance s:look theme=a color-scheme=light accent='#000080'");
     has(&out, "note=\"Alpha only has a light appearance\"");
     has(&out, "note=\"Set by Alpha\"");
-    has(&out, "+view scheme-light");
+    has_not(&out, "+view scheme-light");
     has_not(&out, "+view scheme-dark");
     has_not(&out, "+view accent-1");
     let out = t.send("@desktop-theme s:theme-a mistakes=\"Line 3: no\\nLine 4: no\"");

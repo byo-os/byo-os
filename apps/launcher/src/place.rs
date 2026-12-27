@@ -26,12 +26,13 @@ const PADDING: f64 = 6.0;
 const MOST_PADDING: f64 = 40.0;
 /// Between the glass and the edge of the screen
 const MARGIN: f64 = 8.0;
-/// What the dock takes besides its icons
-const BESIDE: f64 = 24.0;
+/// What the dock takes besides its icons and that
+const BESIDE: f64 = 16.0;
 
 /// What a theme can say about that
 const SQUARES: std::ops::RangeInclusive<f64> = 48.0..=80.0;
 const GAPS: std::ops::RangeInclusive<f64> = 0.0..=8.0;
+const MARGINS: std::ops::RangeInclusive<f64> = 0.0..=16.0;
 
 /// How long the pointer has to be at the edge until the dock comes, and how long it stays
 const COMES: Duration = Duration::from_millis(150);
@@ -89,6 +90,8 @@ impl Side {
 pub struct Tiles {
     pub size: (f64, f64),
     pub gap: f64,
+    /// Between the dock and the edge of the screen
+    pub margin: f64,
     /// The theme wants squares, where the dot is in a corner of its own instead of below the icon.
     pub is_square: bool,
 }
@@ -98,18 +101,20 @@ impl Default for Tiles {
         Self {
             size: TILE,
             gap: GAP,
+            margin: MARGIN,
             is_square: false,
         }
     }
 }
 
 impl Tiles {
-    /// With `dock-tile` and `dock-gap` of a theme
-    fn new(square: Option<f64>, gap: Option<f64>) -> Self {
+    /// With `dock-tile`, `dock-gap` and `dock-margin` of a theme
+    fn new(square: Option<f64>, gap: Option<f64>, margin: Option<f64>) -> Self {
         let square = square.filter(|s| SQUARES.contains(s));
         Self {
             size: square.map_or(TILE, |s| (s, s)),
             gap: gap.filter(|g| GAPS.contains(g)).unwrap_or(GAP),
+            margin: margin.filter(|m| MARGINS.contains(m)).unwrap_or(MARGIN),
             is_square: square.is_some(),
         }
     }
@@ -130,6 +135,7 @@ impl Tiles {
     /// How much space a dock with them takes at a side of the screen
     fn space(&self, side: Side) -> f64 {
         BESIDE
+            + self.margin
             + match side.is_level() {
                 true => self.size.1,
                 false => self.size.0,
@@ -278,12 +284,12 @@ fn pictures(
         let start = at + around;
         let area = match side {
             Side::Bottom | Side::Top => {
-                let top = height - MARGIN - padding - tiles.size.1 + around;
+                let top = height - tiles.margin - padding - tiles.size.1 + around;
                 [start, top, length - 2.0 * around, ICON]
             }
-            Side::Left => [MARGIN + padding + around, start, ICON, ICON],
+            Side::Left => [tiles.margin + padding + around, start, ICON, ICON],
             Side::Right => {
-                let left = width - MARGIN - padding - tiles.size.0 + around;
+                let left = width - tiles.margin - padding - tiles.size.0 + around;
                 [left, start, ICON, ICON]
             }
         };
@@ -380,7 +386,7 @@ impl Launcher {
         let has_icons = self.taskbar.wants_icons(hint("dock-look"));
         let height = hint("taskbar-height").parse().ok();
         let size = |name| hint(name).parse().ok();
-        let tiles = Tiles::new(size("dock-tile"), size("dock-gap"));
+        let tiles = Tiles::new(size("dock-tile"), size("dock-gap"), size("dock-margin"));
         let is_round = hint("start-look") == "round";
         let is_flush = is_taskbar && hint("panel-look") == "taskbar";
         let wanted = self.place.wanted;
@@ -787,7 +793,7 @@ mod tests {
 
     #[test]
     fn tiles_that_touch() {
-        let tiles = Tiles::new(Some(64.0), Some(0.0));
+        let tiles = Tiles::new(Some(64.0), Some(0.0), None);
         let slots = [Slot::Other, Slot::App(0), Slot::Line, Slot::Mini(4)];
         let all = pictures(&slots, Side::Right, (1000.0, 800.0), 0.0, &tiles);
         // Three with 64 pixels each, and nothing for the line
@@ -795,7 +801,14 @@ mod tests {
         assert_eq!(all[1].1[1], 378.0);
         assert_eq!(all[3].1, [938.0, 442.0, 44.0, 44.0]);
         assert_eq!(tiles.space(Side::Right), 88.0);
+        let flush = Tiles::new(Some(64.0), Some(0.0), Some(0.0));
+        let all = pictures(&slots, Side::Right, (1000.0, 800.0), 0.0, &flush);
+        assert_eq!(all[0].1[0], 946.0);
+        assert_eq!(flush.space(Side::Right), 80.0);
         // What makes no sense doesn't count.
-        assert_eq!(Tiles::new(Some(500.0), Some(-3.0)), Tiles::default());
+        assert_eq!(
+            Tiles::new(Some(500.0), Some(-3.0), Some(99.0)),
+            Tiles::default()
+        );
     }
 }

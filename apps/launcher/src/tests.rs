@@ -355,7 +355,7 @@ fn places_of_the_dock() {
     t.send("!close 0 menu");
     let out = t.send("!change 0 dock-position value=left");
     has(&out, "+reserve space left=76 dock");
-    has(&out, "items-start justify-center pl-2");
+    has(&out, "items-start justify-center pl-[8px]");
     let out = t.send("!change 0 dock-background value=false");
     has(&out, "@layer glass");
     assert!(!out.contains("skin-dock\""), "{out}");
