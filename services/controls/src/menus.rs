@@ -71,6 +71,17 @@ impl Menus {
         self.is_old = true;
     }
 
+    /// The app ID of a client, as its windows say it
+    pub fn app_id(&self, client: &str) -> Option<&str> {
+        let windows = self.tree.objects_of_type("window-info").into_iter();
+        let is_of_client = |w: &&Object| {
+            let window = text(w, "window").split_once(':');
+            window.is_some_and(|(own, _)| own == client)
+        };
+        let mut ids = windows.filter(is_of_client).map(|w| text(w, "app-id"));
+        ids.find(|id| !id.is_empty())
+    }
+
     /// The menus for a toolbar, which says in which `window` it is, or else is in one of its app
     pub fn of(&self, toolbar: &str, window: &str) -> Vec<Title> {
         let app = |id: &str| id.split_once(':').map(|(app, _)| app.to_owned());

@@ -229,8 +229,20 @@ only one of the two, with a button to go back, as on a phone:
 no matter how wide the window is: to `content` when someone chooses something, and to `sidebar`
 after `!back`. One can be in the content of another, for three columns or three steps.
 
+If the window has a toolbar above it, that is where the button and the title belong, instead of in another row:
+
+```
++toolbar bar window=w class="w-full h-safe-top-or-toolbar px-safe-top-or-toolbar" { … }
++navigation-view mail toolbar=bar title="Inbox" sidebar-title="Mailboxes" showing=content { … }
+```
+
+They are at the start of the toolbar while there is only space for one page, and gone otherwise. `title` is that of the content, and
+`sidebar-title` that of the sidebar. The title has to be that of the page, not the name of the app. If it is long, it is cut off, and
+things in the toolbar that don't fit go into its menu, as always. Several views in each other can name the same toolbar. The innermost page
+that one sees counts. One that is directly in the sidebar of another has to say so with `inside=sidebar`.
+
 An app that knows better than that what there is space for says it with `panes`: `both`, `sidebar` or `content`.
-Then there is no button to go back, as such apps have one in their toolbar. It has to do the same as `!back`.
+Then there is only a button to go back with `toolbar`. Other such apps have one in their toolbar, which has to do the same as `!back`.
 
 If there is only space for one, the content slides over the sidebar, and away again, when `showing` or `panes` changes. Nothing
 moves if only the width changes. With reduced motion, the content only fades. The page that is away is hidden, so
@@ -262,11 +274,13 @@ wants: `pages` (the default), `tabs`, or `auto` for tabs if there are two to fiv
 - Pressing a tab sends the `!select` of the list. The tabs follow whatever the app changes in the list, also `selected`. `showing`
   doesn't matter then: the content is there if something is selected.
 - The list is the one directly in the `navigation-view`, or the only one of the app. If there are several, say which with `tabs=<id>`.
-- All entries have to be there, and to have a `label`. Otherwise, or without such a list, there are pages. Tabs need the `navigation-view` to
-  know by itself how much space there is, so there are none with `panes`.
+- All entries have to be there, and to have a `label`. Otherwise, or without such a list, there are pages. If several `navigation-view`s
+  are in each other, one of them has the tabs: the outermost, or one that is `inside=sidebar` of it.
+- With `panes`, the app still decides what is there. It gets the same `!select`, which has to lead to `panes=content`, and a `!back` for
+  More, which has to lead to `panes=sidebar`. If it started with the sidebar, it gets a `!select` for what is selected once there are tabs.
 
 What people choose in the settings counts more: `navigation-tabs` in the domain `sidebars` is `tabs` or `pages` for all apps, and
-`org.example.App=tabs` for one of them, with spaces between them.
+`org.example.App=tabs` for one of them, with spaces between them. That is its `app-id`.
 
 ### Sizes
 
@@ -283,6 +297,7 @@ People can drag the line between the two, and double-click it for the usual widt
 | `collapsed` | it is closed. As with others, this only counts when it changes |
 | `first=content` | people start with the content, and go back to it from the sidebar |
 | `can-go-back=false` | the content is shown alone, but there is nothing before it |
+| `toolbar`, `sidebar-title`, `inside` | where the button to go back and the title are, [see above](#navigation) |
 | `compact`, `tabs` | [tabs at the bottom](#tabs-at-the-bottom) of a phone |
 | `collapsible` | it also closes if someone drags the line far to the side. Only say so if there is a button to open it again |
 

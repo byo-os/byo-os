@@ -20,6 +20,7 @@ use crate::folder::{
     home, matches, search_of, search_path,
 };
 use crate::groups::{self, Grouping};
+use crate::narrow::{Space, is_phone};
 use crate::ops::Job;
 use crate::origin::Then;
 use crate::page::{Files as _, Page};
@@ -110,6 +111,8 @@ pub struct Settings {
     pub mode: Option<Mode>,
     pub is_browser: bool,
     pub is_multiple: bool,
+    /// On a phone, each tap on a file takes one more.
+    pub adds_taps: bool,
     pub show_hidden: bool,
     pub only_folders: bool,
     /// What is in archives is of no use, as whoever wants to know what was chosen needs a path.
@@ -179,6 +182,7 @@ impl Settings {
             mode: get("view").map(Mode::parse),
             is_browser,
             is_multiple: is("multiple"),
+            adds_taps: false,
             show_hidden: is("show-hidden"),
             only_folders: is("only-folders"),
             only_local: false,
@@ -457,6 +461,7 @@ pub struct View {
     pub(crate) desk: Option<Box<Desk>>,
     /// The branch that is in the bar
     branch: Option<String>,
+    pub(crate) space: Space,
 }
 
 impl View {
@@ -502,6 +507,7 @@ impl View {
             status: None,
             over: None,
             branch: None,
+            space: Space::default(),
         };
         view.start();
         view
@@ -932,10 +938,11 @@ impl View {
             val("class", class),
             val(
                 "events",
-                if self.settings.is_editable {
-                    EDITS
-                } else {
-                    "keydown"
+                match (self.settings.is_editable, self.settings.is_browser) {
+                    (true, true) => "keydown, pointerdown, dragover, resize",
+                    (true, false) => EDITS,
+                    (false, true) => "keydown, resize",
+                    (false, false) => "keydown",
                 },
             ),
         ];
@@ -961,19 +968,21 @@ impl View {
             false => "flex-col flex-1 min-w-0 h-full",
         };
         if self.settings.is_browser {
-            let nav = [
+            let mut nav = vec![
                 val("name", "org.byo.Files"),
                 val("sidebar-width", "176"),
-                val("panes", "both"),
                 flag("collapsible"),
                 val("class", "flex-1 min-w-0 h-full"),
             ];
+            nav.extend(self.pane_props());
             page.put("navigation-view", &id("nav"), &nav);
             page.commands.extend(b" {");
             page.slot("sidebar", |page| self.draw_places(page));
         }
         self.banner = self.banner_now(page);
-        page.put("view", &id("main"), &[val("class", class)]);
+        let mut main = vec![val("class", class)];
+        main.extend(self.main_events().filter(|_| self.settings.is_browser));
+        page.put("view", &id("main"), &main);
         page.commands.extend(b" {");
         self.draw_banner(page);
         self.draw_body(page);
@@ -1009,10 +1018,8 @@ impl View {
                     page.put("button", &id(name), &props);
                 };
             let unless = |can: bool| (!can).then(|| flag("disabled"));
-            // It works without us.
-            let toggles = vec![val("name", "sidebar"), val("toggles", id("nav"))];
             let look = ["sf:sidebar.left fd:sidebar-show", "Sidebar"];
-            button(page, "side", look, toggles);
+            button(page, "side", look, self.side_props());
             let (back, forward) = (!self.past.is_empty(), !self.future.is_empty());
             let mut props = vec![
                 val("name", "past"),
@@ -1076,7 +1083,8 @@ impl View {
                     all.truncate(at + 1);
                 }
                 // The last few matter most.
-                for (i, path) in all.iter().enumerate().take(5).rev() {
+                let most = if self.is_narrow() { 1 } else { 5 };
+                for (i, path) in all.iter().enumerate().take(most).rev() {
                     let name = shorten(&name_of(path), 24);
                     let outside = all.get(i + 1);
                     let is_mount =
@@ -1313,6 +1321,10 @@ impl View {
         }
         if self.settings.is_editable {
             props.push(val("events", "focus, blur"));
+        }
+        if self.mode != Mode::Columns {
+            // On a phone, nobody double-clicks.
+            props.push(val("tap", "open"));
         }
         let focus = self.settings.others.iter().any(|p| p.key() == "autofocus");
         flag_if(&mut props, "draggable", self.settings.is_editable);
@@ -1797,13 +1809,16 @@ impl View {
         if self.settings.is_browser {
             let list = format!("{}-list", self.prefix);
             page.patch("source-list", &list, &[self.here_at_side()]);
+            if self.is_narrow() {
+                self.show_panes(page);
+            }
         }
         page.patch_with("view", &format!("{}-main", self.prefix), |page| {
             self.draw_body(page);
         });
     }
 
-    fn redraw_bar(&self, page: &mut Page) {
+    pub(crate) fn redraw_bar(&self, page: &mut Page) {
         if self.settings.is_browser {
             // The path can have fewer parts now.
             page.remove("view", &format!("{}-trail", self.prefix));
@@ -2053,6 +2068,7 @@ impl View {
         self.naming = None;
         self.coming.clear();
         self.selected.clear();
+        self.leave_places();
         self.start();
     }
 
@@ -2222,6 +2238,17 @@ impl View {
             return self.key(props, &seat, folders, page, told);
         }
         match (kind, part) {
+            ("resize", "root") => {
+                self.resized(props, page);
+                return true;
+            }
+            (_, "main") if kind.starts_with("pointer") => {
+                return self.finger(kind, props, &seat, folders, page, told);
+            }
+            ("back", "nav") => {
+                self.show_places(true, page);
+                return true;
+            }
             ("configure", "peek") => {
                 if let Some(peek) = &mut self.peek {
                     peek.configure(&format!("{}-peek", self.prefix), props, page);
@@ -2268,6 +2295,7 @@ impl View {
                 return false;
             };
             told.extend(self.change(&seat, folders, page, |v| v.navigate(path)));
+            self.show_places(false, page);
             return true;
         }
         if first.starts_with("place") {
@@ -2290,6 +2318,10 @@ impl View {
                 let mut all = vec![val("key", key)];
                 all.extend(mods.iter().map(|m| flag(m)));
                 self.key(&all, &seat, folders, page, told);
+                return true;
+            }
+            ("side", _) => {
+                self.toggle_places(page);
                 return true;
             }
             ("branch", _) => {
@@ -2349,6 +2381,11 @@ impl View {
                 let text = get(props, "selected").unwrap_or_default();
                 self.active = pane;
                 told.extend(self.finish_renaming(true, page));
+                if self.adds_tapped(pane, &ranges(text)) {
+                    self.show_chosen(pane, page);
+                    told.push(Told::Selected);
+                    return true;
+                }
                 self.select(pane, ranges(text), folders, page, told);
             }
             "open" => {
@@ -2386,6 +2423,28 @@ impl View {
                     .clone_into(&mut self.widths);
             }
             _ => return false,
+        }
+        true
+    }
+
+    /// On a phone, nobody holds a key to choose several files, so each tap takes one or gives it back, if someone
+    /// may choose several. Folders open.
+    fn adds_tapped(&mut self, pane: usize, rows: &[(usize, usize)]) -> bool {
+        let &[(first, last)] = rows else {
+            return false;
+        };
+        if !is_phone() || !self.settings.adds_taps || first != last || self.mode == Mode::Columns {
+            return false;
+        }
+        let row = self.panes[pane].rows.get(first);
+        let Some(row) = row.filter(|r| r.stack.is_none() && self.leads_to(&r.entry).is_none())
+        else {
+            return false;
+        };
+        let path = row.entry.path.clone();
+        match self.selected.iter().position(|p| *p == path) {
+            Some(at) => drop(self.selected.remove(at)),
+            None => self.selected.push(path),
         }
         true
     }

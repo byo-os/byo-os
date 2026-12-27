@@ -9,9 +9,10 @@ use std::time::Instant;
 use byo::protocol::Prop;
 use byo_kit::motion::Point;
 
-use crate::bars::{Answer, Em, Out};
+use crate::bars::{Answer, Em, Head, Out};
 use crate::bottom::{Compact, Tabs, Target};
 use crate::forms::{class, frame, text};
+use crate::menus::Menus;
 use crate::phone;
 use crate::slide::{self, EDGE, Gestures, Look, Page, Slide, Way};
 use crate::sources::Sources;
@@ -85,6 +86,10 @@ struct Side {
     is_still: bool,
     /// Those at the bottom on a phone, instead of a page with the sidebar
     tabs: Option<Tabs>,
+    /// There have been tabs before.
+    had_tabs: bool,
+    /// Which one it was that came, as those around others come first
+    number: usize,
 }
 
 /// A finger on the screen that has started at the edge of these, from the outermost to the innermost, which gets it
@@ -111,6 +116,8 @@ pub struct Sidebars {
     is_still: bool,
     /// What people have chosen for apps, once we have asked for it
     chosen: Option<String>,
+    /// How many there have been
+    count: usize,
 }
 
 fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
@@ -118,6 +125,10 @@ fn get<'a>(props: &'a [Prop], name: &str) -> Option<&'a str> {
         Prop::Value { key, value } if key == name => Some(value.as_ref()),
         _ => None,
     })
+}
+
+fn client_of(id: &str) -> &str {
+    id.split_once(':').map_or("", |(client, _)| client)
 }
 
 fn local(id: &str) -> &str {
@@ -171,7 +182,9 @@ impl Side {
     }
 
     fn shown(&self) -> Page {
-        match &self.tabs {
+        // An app that knows what there is space for also knows what it shows, with tabs or without.
+        let tabs = self.tabs.as_ref();
+        match tabs.filter(|_| self.panes() == Panes::Auto) {
             Some(tabs) if tabs.shows_side() => Page::Side,
             Some(_) => Page::Content,
             None if self.is_ahead => self.first(),
@@ -241,11 +254,27 @@ impl Side {
 
     /// Someone goes back from what they have opened with More, which isn't about the app.
     fn go_inside(&mut self) -> bool {
+        if self.panes() != Panes::Auto {
+            return false;
+        }
         let is_first = self.first() == Page::Side;
         if let Some(tabs) = &mut self.tabs {
             tabs.is_more = is_first;
         }
         self.tabs.is_some()
+    }
+
+    /// The toolbar that has the button to go back and the title instead
+    fn toolbar(&self) -> Option<&str> {
+        Some(self.get("toolbar")).filter(|t| !t.is_empty())
+    }
+
+    /// What the page is called that there is to see
+    fn heading(&self) -> &str {
+        match self.shown() {
+            Page::Side => self.get("sidebar-title"),
+            Page::Content => self.get("title"),
+        }
     }
 
     /// The line at the top of the content, and the button to go back in it, if there is only space for one page
@@ -463,7 +492,14 @@ impl Side {
         }
     }
 
+    fn has_bar(&self) -> bool {
+        self.panes() == Panes::Auto && self.toolbar().is_none()
+    }
+
     fn patch_bar(&self, em: &mut Em) -> io::Result<()> {
+        if !self.has_bar() {
+            return Ok(());
+        }
         let (bar, back) = self.bar();
         em.patch("view", &self.part("bar"), &[bar])?;
         em.patch("button", &self.part("back"), &[back])
@@ -510,7 +546,7 @@ impl Side {
 
     fn draw_content(&self, em: &mut Em, look: &[Prop]) -> io::Result<()> {
         em.upsert_with("view", &self.part("content"), look, |em| {
-            if self.panes() == Panes::Auto {
+            if self.has_bar() {
                 let (bar, back) = self.bar();
                 em.upsert_with("view", &self.part("bar"), &[bar], |em| {
                     let mut props = vec![
@@ -591,6 +627,7 @@ impl Sidebars {
         }
         let is_closed = props.get("collapsed").is_some_and(|v| v != "false");
         let is_new = !self.sides.contains_key(id);
+        self.count += usize::from(is_new);
         let side = self.sides.entry(id.to_owned()).or_insert_with(|| Side {
             prefix: expansion_prefix(id),
             props: HashMap::new(),
@@ -605,6 +642,8 @@ impl Sidebars {
             is_followed: false,
             is_still: self.is_still,
             tabs: None,
+            had_tabs: false,
+            number: self.count,
         });
         // The app only decides about it when it says something new.
         let was_told = side.is("collapsed");
@@ -1120,8 +1159,21 @@ impl Sidebars {
     }
 
     /// The tab More was pressed, which shows the sidebar as a page.
-    pub fn show_more(&mut self, out: Out, id: &str) -> io::Result<()> {
+    pub fn show_more(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        id: &str,
+        props: &[Prop],
+    ) -> io::Result<()> {
         let side = self.sides.get_mut(id);
+        if let Some(side) = side.as_ref().filter(|s| s.panes() != Panes::Auto) {
+            // Only the app can do that then.
+            return match side.shown() {
+                Page::Side => Ok(()),
+                Page::Content => frame(out, |em| tell_back(em, daemon, id, props)),
+            };
+        }
         let before = side.as_ref().and_then(|s| s.page());
         if let Some(tabs) = side.and_then(|s| s.tabs.as_mut()) {
             tabs.is_more = true;
@@ -1129,19 +1181,94 @@ impl Sidebars {
         self.show_turn(out, id, before)
     }
 
-    fn compact(&self, id: &str, side: &Side) -> Compact {
-        let app = id.split_once(':').map_or("", |(app, _)| app);
+    fn compact(&self, id: &str, side: &Side, menus: &Menus) -> Compact {
+        let client = client_of(id);
+        // Apps can have a name for each of theirs, as in `org.byo.Notes/list`.
+        let name = side.get("name").split('/').next().unwrap_or_default();
+        let app = menus.app_id(client).unwrap_or(name);
         let chosen = self.chosen.as_deref().unwrap_or_default();
-        let chosen = Compact::chosen(chosen, app);
+        let chosen = Compact::chosen(chosen, &[client, name, app]);
         let own = || Compact::parse(side.get("compact"));
         chosen.or_else(own).unwrap_or_default()
     }
 
-    /// Lists or anything else may have changed, so there may be other tabs now.
-    pub fn update_tabs(&mut self, out: Out, sources: &mut Sources) -> io::Result<()> {
+    /// The one that this is directly in
+    fn around(&self, side: &Side) -> Option<(&str, &Side)> {
+        let (id, around) = self.sides.get_key_value(side.get("in"))?;
+        Some((id, around))
+    }
+
+    /// Whether a list could be the one of this. Of several in each other, only one has it.
+    fn may_have_list(&self, id: &str, side: &Side) -> bool {
+        let is_candidate = |id: &str, side: &Side| {
+            let is_in_side = side.get("inside") == "sidebar";
+            let mut others = self.sides.values();
+            let has_other = others.any(|s| s.get("inside") == "sidebar" && s.get("in") == id);
+            !has_other && (is_in_side || self.around(side).is_none())
+        };
+        let is_before = |(other, s): (&String, &Side)| {
+            client_of(other) == client_of(id) && s.number < side.number && is_candidate(other, s)
+        };
+        is_candidate(id, side) && !self.sides.iter().any(is_before)
+    }
+
+    /// Whether there is space for something on the page that it is on
+    fn is_seen(&self, side: &Side) -> bool {
+        // Nothing is that deep, but IDs could be wrong.
+        let mut side = side;
+        for _ in 0..8 {
+            let Some((_, around)) = self.around(side) else {
+                return true;
+            };
+            let page = match side.get("inside") {
+                "sidebar" => Page::Side,
+                _ => Page::Content,
+            };
+            if around.page().is_some_and(|shown| shown != page) {
+                return false;
+            }
+            side = around;
+        }
+        true
+    }
+
+    /// What toolbars have at their start, for those that say which one it is. Of several in each other, the innermost
+    /// that has something counts.
+    pub fn heads(&self) -> HashMap<String, Head> {
+        let mut heads: HashMap<String, Head> = HashMap::new();
+        let is_it = |s: &&(&String, &Side)| s.1.page().is_some() && self.is_seen(s.1);
+        let mut sides: Vec<(&String, &Side)> = self.sides.iter().collect();
+        sides.retain(|s| is_it(&s));
+        sides.sort_unstable_by_key(|(_, side)| side.number);
+        for (id, side) in sides {
+            let Some(toolbar) = side.toolbar() else {
+                continue;
+            };
+            let head = heads
+                .entry(format!("{}:{toolbar}", client_of(id)))
+                .or_default();
+            if side.can_go_back() {
+                head.back = Some(id.clone());
+            }
+            if !side.heading().is_empty() {
+                side.heading().clone_into(&mut head.title);
+            }
+        }
+        heads
+    }
+
+    /// Lists or anything else may have changed, so there may be other tabs now. Returns what has to be chosen, as its
+    /// list and place, so that an app shows what the first tab stands for.
+    pub fn update_tabs(
+        &mut self,
+        out: Out,
+        sources: &mut Sources,
+        menus: &Menus,
+    ) -> io::Result<Vec<(String, usize)>> {
         let chosen = sources.take_chosen();
+        let mut starts = Vec::new();
         if !phone::is_on() && self.sides.values().all(|s| s.tabs.is_none()) {
-            return Ok(());
+            return Ok(starts);
         }
         if self.chosen.is_none() && !self.sides.is_empty() {
             self.chosen = Some(String::new());
@@ -1154,13 +1281,21 @@ impl Sidebars {
         }
         let mut changed = Vec::new();
         for (id, side) in &self.sides {
-            let can = phone::is_on() && side.panes() == Panes::Auto && side.is_narrow();
-            let list = sources.list_of(id, side.props.get("tabs").map(String::as_str));
-            let entries = list.filter(|_| can).and_then(|list| sources.entries(list));
-            let mut tabs = entries.and_then(|e| Tabs::new(e, self.compact(id, side)));
-            if let (Some(tabs), Some(old)) = (&mut tabs, &side.tabs) {
-                let is_chosen = chosen.as_ref() == Some(&tabs.entries.list);
-                tabs.is_more = old.is_more && !is_chosen;
+            let name = side.props.get("tabs").map(String::as_str);
+            let can = phone::is_on() && side.is_narrow();
+            let can = can && (name.is_some() || self.may_have_list(id, side));
+            let list = sources.list_of(id, name).filter(|_| can);
+            let entries = list.and_then(|list| sources.entries(list));
+            let mut tabs = entries.and_then(|e| Tabs::new(e, self.compact(id, side, menus)));
+            match (&mut tabs, &side.tabs) {
+                (Some(tabs), _) if side.panes() != Panes::Auto => {
+                    tabs.is_more = side.shown() == Page::Side;
+                }
+                (Some(tabs), Some(old)) => {
+                    let is_chosen = chosen.as_ref() == Some(&tabs.entries.list);
+                    tabs.is_more = old.is_more && !is_chosen;
+                }
+                _ => {}
             }
             if tabs != side.tabs {
                 changed.push((id.clone(), tabs));
@@ -1173,6 +1308,13 @@ impl Sidebars {
             let is_same_look = side.tabs.is_some() == tabs.is_some();
             let before = side.page().filter(|_| is_same_look);
             side.tabs = tabs;
+            // An app that says what it shows may have started with the sidebar, as without tabs.
+            if let Some(tabs) = side.tabs.as_ref().filter(|_| !side.had_tabs) {
+                side.had_tabs = true;
+                let is_away = side.panes() != Panes::Auto && tabs.is_more && tabs.has_selected();
+                let start = tabs.entries.selected.filter(|_| is_away);
+                starts.extend(start.map(|at| (tabs.entries.list.clone(), at)));
+            }
             side.is_ahead = false;
             if side.tabs.is_none() {
                 side.slide = None;
@@ -1183,7 +1325,7 @@ impl Sidebars {
             }
             self.show_turn(&mut *out, &id, before)?;
         }
-        Ok(())
+        Ok(starts)
     }
 
     /// Returns whether it was one of ours.

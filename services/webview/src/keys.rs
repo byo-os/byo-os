@@ -228,6 +228,15 @@ pub fn pinch(props: &[Prop], ratio: f64) -> Option<Value> {
     })
 }
 
+/// The release of a finger that was pressed, but scrolls now. It is outside of the page, so nothing is clicked.
+pub fn cancelled(props: &[Prop]) -> Vec<Prop> {
+    let new = [("x", "-10"), ("y", "-10"), ("button", "0")];
+    let is_kept = |prop: &&Prop| new.iter().all(|(name, _)| *name != prop.key());
+    let mut props: Vec<Prop> = props.iter().filter(is_kept).cloned().collect();
+    props.extend(new.map(|(name, value)| Prop::val(name, value)));
+    props
+}
+
 /// Scrolling, also a `Web::MouseEvent`. With `is_elastic`, one can go a bit further than the ends, for which the engine has to
 /// know when the fingers are gone.
 pub fn wheel(props: &[Prop], ratio: f64, is_elastic: bool) -> Value {

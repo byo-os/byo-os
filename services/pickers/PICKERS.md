@@ -193,6 +193,8 @@ Indic scripts, whose letters depend on their neighbors, don't look right.
 !close 0 p
 ```
 
+In a window that is less than 560 px wide, as on a phone, the preview is above the form.
+
 | Prop | |
 |---|---|
 | `path` | A PDF |

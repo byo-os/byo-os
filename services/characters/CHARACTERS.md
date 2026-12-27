@@ -27,7 +27,7 @@ characters, have a frame with their short name or code. Combining marks are on a
 |---|---|
 | `!navigate` | other characters are shown: the `category`, its `name`, how many there are as `count`, and `found` if they are from a search |
 | `!select` | one is selected: its `code`, `text` and `name` |
-| `!open` | the same, double-clicked or with Enter |
+| `!open` | the same, double-clicked or with Enter, or with a tap on a phone |
 | `!share` | someone wants to share one, with its `text`. The app makes the [`share`](../share/SHARE.md) object |
 
 `code` has the code points in hexadecimal, with dashes between them if there are several, such as `1F44B-1F3FD`. `text`

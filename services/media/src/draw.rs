@@ -8,6 +8,8 @@ use crate::view::{Engine, Stage, View, time};
 
 /// With less space than this, there are only the most important controls.
 const SMALL: (f64, f64) = (420.0, 240.0);
+/// On a phone, there is less space at the sides, but enough above each other.
+const UPRIGHT: (f64, f64) = (340.0, 400.0);
 
 /// What everything is in
 pub fn root<E: Engine>(view: &View<E>) -> Vec<Prop> {
@@ -29,7 +31,9 @@ pub fn root<E: Engine>(view: &View<E>) -> Vec<Prop> {
 
 pub fn parts<E: Engine>(view: &View<E>) -> Vec<Part> {
     let settings = &view.settings;
-    let is_small = view.space.0 < SMALL.0 || view.space.1 < SMALL.1;
+    let (width, height) = view.space;
+    let is_upright = width >= UPRIGHT.0 && height >= UPRIGHT.1;
+    let is_small = (width < SMALL.0 || height < SMALL.1) && !is_upright;
     let mut parts = Vec::new();
     if view.is_sound() {
         parts.push(sound(view, is_small));
@@ -317,6 +321,7 @@ fn controls<E: Engine>(view: &View<E>, is_small: bool) -> Part {
         page.view(id, &class, |page| {
             let inside = match is_small {
                 true => "flex-row items-center gap-1 px-1 py-0.5 pr-3",
+                false if view.space.0 < SMALL.0 => "flex-col gap-1 px-3 pt-3 pb-2",
                 false => "flex-col gap-1 px-6 pt-4 pb-2.5",
             };
             let class = format!(
@@ -373,7 +378,12 @@ fn all<E: Engine>(view: &View<E>, page: &mut Page) {
                 val("events", "input,change"),
                 flag("plain"),
             ];
-            page.view(&view.id("loud-line"), "w-20 flex flex-col", |page| {
+            // A phone has buttons for that.
+            let class = match view.space.0 < SMALL.0 {
+                true => "hidden",
+                false => "w-20 flex flex-col",
+            };
+            page.view(&view.id("loud-line"), class, |page| {
                 page.put("slider", &view.id("loud"), &props);
             });
         });

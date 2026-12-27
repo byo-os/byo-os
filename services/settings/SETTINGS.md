@@ -129,6 +129,19 @@ The logo at the start of the menu bar has the color of text. `byo-settings write
 gives it its own colors. `windows` has the
 [buttons and the bar](../windows/WINDOWS.md#our-buttons-on-your-content) of windows.
 
+These are about [phones](../PHONES.md) and touchscreens:
+
+| Domain, key | |
+|---|---|
+| `appearance device` | `auto`, `desktop` or `phone`. The `appearance` object only has `device=phone`, or nothing |
+| `home pages` | the apps on the [home screen](../../apps/launcher/HOME.md), a list with a line for each page. `byo-settings delete home pages` goes back to how it was at first |
+| `home dock-size` | how many of the apps kept in the dock are there, `0` to `4` |
+| `sidebars navigation-tabs` | where apps show their sidebar on a phone: `tabs` or `pages`, and `org.example.App=tabs` for single apps, with spaces between them |
+| `keyboard show` | when the [keyboard on the screen](../keyboard/KEYBOARD.md) is there: `auto`, `always` or `never` |
+| `keyboard layouts` | `auto`, or those that people want, such as `en de` |
+| `keyboard size` | `small`, `normal` or `large` |
+| `keyboard capitals`, `full-stops`, `previews` | whether sentences begin with a capital letter, two spaces make a full stop, and letters are shown above the finger |
+
 ## Themes
 
 `byo-settings write appearance theme cupertino-classic` has everything look different. A theme is a TOML file in `byo-os/themes` of the

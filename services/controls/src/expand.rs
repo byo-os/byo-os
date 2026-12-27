@@ -17,7 +17,8 @@ use crate::state::{ControlState, KindState};
 fn button_size_classes(size: &str) -> (&'static str, &'static str) {
     // Returns (padding classes, text size class)
     match size {
-        "sm" => ("px-control-sm h-control-sm", "text-xs"),
+        // They are too low for a finger otherwise.
+        "sm" => ("px-control-sm h-control-sm phone:h-control", "text-xs"),
         "lg" => ("px-control-lg h-control-lg", "text-sm"),
         "xl" => ("px-control-xl h-control-xl", "text-base"),
         // "md" and default
@@ -28,7 +29,7 @@ fn button_size_classes(size: &str) -> (&'static str, &'static str) {
 /// How high something is that can be next to a button of this size
 pub fn control_height(size: &str) -> &'static str {
     match size {
-        "sm" => "h-control-sm",
+        "sm" => "h-control-sm phone:h-control",
         "lg" => "h-control-lg",
         "xl" => "h-control-xl",
         _ => "h-control",
@@ -101,7 +102,7 @@ pub fn button_root_class(state: &ControlState) -> String {
     let pad = match (sign_of(state), button_size(state)) {
         (None, size) => button_size_classes(size).0,
         // They are square.
-        (Some(_), "sm") => "w-control-sm h-control-sm shrink-0",
+        (Some(_), "sm") => "w-control-sm phone:w-control h-control-sm phone:h-control shrink-0",
         (Some(_), "lg") => "w-control-lg h-control-lg shrink-0",
         (Some(_), "xl") => "w-control-xl h-control-xl shrink-0",
         (Some(_), _) => "w-control h-control shrink-0",

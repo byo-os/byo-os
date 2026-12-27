@@ -61,11 +61,13 @@ impl Compact {
         }
     }
 
-    /// What the setting says about an app: `tabs org.notes=pages`, where the first one is for all others
-    pub fn chosen(setting: &str, app: &str) -> Option<Self> {
+    /// What the setting says about an app: `tabs org.notes=pages`, where the first one is for all others. `names` are
+    /// all that the app is known as.
+    pub fn chosen(setting: &str, names: &[&str]) -> Option<Self> {
         let all = || setting.split([' ', ',', '\n']);
+        let is_it = |name: &str| names.iter().any(|n| n.eq_ignore_ascii_case(name));
         let own = all().find_map(|entry| match entry.split_once('=')? {
-            (name, value) if name == app => Self::parse(value),
+            (name, value) if is_it(name) => Self::parse(value),
             _ => None,
         });
         own.or_else(|| all().find_map(Self::parse))
@@ -247,14 +249,15 @@ mod tests {
 
     #[test]
     fn who_decides() {
-        let setting = "notes=tabs mail=pages\nmaps=what";
-        assert_eq!(Compact::chosen(setting, "notes"), Some(Compact::Tabs));
-        assert_eq!(Compact::chosen(setting, "mail"), Some(Compact::Pages));
-        assert_eq!(Compact::chosen(setting, "maps"), None);
-        assert_eq!(Compact::chosen("", "notes"), None);
+        let setting = "org.byo.Notes=tabs mail=pages\nmaps=what";
+        let notes = ["notes", "org.byo.Notes"];
+        assert_eq!(Compact::chosen(setting, &notes), Some(Compact::Tabs));
+        assert_eq!(Compact::chosen(setting, &["mail"]), Some(Compact::Pages));
+        assert_eq!(Compact::chosen(setting, &["maps"]), None);
+        assert_eq!(Compact::chosen("", &notes), None);
         let all = "tabs mail=pages";
-        assert_eq!(Compact::chosen(all, "maps"), Some(Compact::Tabs));
-        assert_eq!(Compact::chosen(all, "mail"), Some(Compact::Pages));
+        assert_eq!(Compact::chosen(all, &["maps"]), Some(Compact::Tabs));
+        assert_eq!(Compact::chosen(all, &["mail"]), Some(Compact::Pages));
     }
 
     #[test]

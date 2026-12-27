@@ -227,6 +227,9 @@ impl View {
             ),
         ];
         flag_if(&mut props, "draggable", self.settings.is_draggable);
+        if !self.is_picker && !self.settings.is_quick {
+            props.push(val("tap", "open"));
+        }
         props.extend(self.settings.autofocus.clone());
         props
     }

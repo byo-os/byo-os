@@ -7,10 +7,10 @@ use byo_kit::page::{Page, flag_if};
 use crate::asks::Ask;
 use crate::wire::Value;
 
-/// What a page is told about. Input methods only see those that take text.
+/// What a page is told about. Input methods only see those that take text. A finger scrolls it.
 pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
     let mut events = String::from(
-        "pointerdown,pointerup,pointermove,pointerleave,scroll,pinch,keydown,keyup,focus,blur",
+        "pointerdown,pointerup,pointercancel,pointermove,pointerleave,scroll,pinch,keydown,keyup,focus,blur",
     );
     if takes_text {
         events += ",textinput,composition";
@@ -20,7 +20,11 @@ pub fn input(takes_text: bool, is_secret: bool) -> Vec<Prop> {
     } else {
         Prop::remove("input-purpose")
     };
-    vec![val("events", events), purpose]
+    vec![
+        val("events", events),
+        val("touch-action", "scroll"),
+        purpose,
+    ]
 }
 
 /// What is in the card in front of the page `t`: `field-0-t` for what is typed, and buttons such as `say-yes-t`.

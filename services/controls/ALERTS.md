@@ -42,6 +42,9 @@ The app doesn't say, and the order in `buttons` only counts among those that are
 - If they don't fit next to each other, they are below each other, as wide as the alert: the default one first,
   then the others, dangerous ones, and “Cancel” last.
 
+On a phone, an alert can be pulled down, which is the same as “Cancel” or the only button. One with several buttons and no
+“Cancel” (see `cancel`) can't.
+
 Sheets with more than one field are up to the apps, but their buttons belong to the same places. If there are several
 steps, “Cancel” is alone at the left, as it throws away what was entered, and “Back” is next to “Continue”.
 

@@ -59,6 +59,9 @@ are stops of their own, as always.
 - Buttons are larger, and more of them go into the menu, so that a title still has space.
 - The toolbar at the top of a window, which is one with a `safe-top` class, has a button “More” at its end as soon as the app has menus. All of them are in
   there, below what has no space. Windows have no title bar there that such a button could be in. With `menus=false`, the app has to make them reachable itself.
+- The button to go back, and the title of the page, are at the start of the toolbar if a
+  [`navigation-view`](CONTROLS.md#navigation) names it with `toolbar`. That is so in all narrow windows. An app that has a title of
+  its own in the toolbar should leave it out then.
 - With `place=bottom`, a toolbar is as wide as the window, at the end of the column that it is in, and above the safe area. Its classes about heights and
   safe areas don't count then. Everywhere else, it is where the app has it. It has to be directly in a column with the content.
 

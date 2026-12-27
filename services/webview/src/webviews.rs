@@ -2361,6 +2361,14 @@ impl WebViews {
         };
         let ratio = view.ratio;
         let seat = get(props, "seat").unwrap_or_default().to_owned();
+        let away;
+        let (kind, props) = match kind {
+            "pointercancel" => {
+                away = keys::cancelled(props);
+                ("pointerup", away.as_slice())
+            }
+            _ => (kind, props),
+        };
         match kind {
             "pointerdown" => {
                 view.is_for_window = view.is_for_window_at(props);

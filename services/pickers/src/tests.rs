@@ -491,6 +491,11 @@ fn printing() {
     let out = t.send("!configure 0 p1-window width=780 height=520 max-height=400");
     has(&out, "height=400");
     t.until("Sheet 1 of 2");
+    // On a phone, the form is below the preview.
+    let out = t.send("!configure 1 p1-window width=390 height=700");
+    has(&out, "width=390");
+    has(&out, "w-full flex-1 min-h-0 flex-col");
+    t.send("!configure 2 p1-window width=780 height=520");
     let out = t.send("!change 0 p1-per-sheet value=2");
     has(&out, "Sheet 1 of 1");
     t.send("!change 1 p1-which value=some");

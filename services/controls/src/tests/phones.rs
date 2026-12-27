@@ -170,7 +170,7 @@ fn buttons_of_a_row_and_long_swipes() {
     finger(&mut t, "pointermove", 1, 40.0, 60.0);
     let out = finger(&mut t, "pointerup", 1, 40.0, 60.0);
     has(&out, "!press 1 app:l action=delete index=1 seat=c:s");
-    has(&out, "translate-x=-390 ");
+    has(&out, "translate-x=-378 ");
 }
 
 #[test]
@@ -326,4 +326,118 @@ fn rows_of_settings_leave_space_for_labels() {
     let out = t.send("?expand 0 app:r kind=form-row label=Name");
     has(&out, "phone:@2xs:flex-wrap");
     has(&out, "phone:@2xs:min-w-2/5");
+}
+
+/// A toolbar above two views, of which the second one is in the content of the first
+fn with_toolbar(props: &str) -> Test {
+    let mut t = on_a_phone();
+    t.send(BAR);
+    t.send(&format!(
+        "?expand 3 app:n kind=navigation-view toolbar=bar title=Lisbon sidebar-title=Places {props}"
+    ));
+    t
+}
+
+#[test]
+fn a_toolbar_has_the_title_and_the_way_back() {
+    let mut t = with_toolbar("showing=sidebar");
+    t.send("!resize 0 app_-n-root width=390 height=700");
+    let out = t.send(
+        "?expand 4 app:n kind=navigation-view toolbar=bar title=Lisbon sidebar-title=Places \
+         showing=content",
+    );
+    // There is no other row for that.
+    has_not(&out, "app_-n-title");
+    has(&out, "+view app_-bar-start class=shrink-0 order=-1");
+    has(&out, "+button app_-bar-goback icon=\"sf:chevron.left");
+    has(&out, "+text app_-bar-heading content=Lisbon");
+    t.send(
+        "?expand 5 controls:app_-bar-goback kind=button variant=bubble goes-back icon=sf:arrow.left",
+    );
+    let out = t.send("!click 0 controls_-app_-bar-goback-root seat=c:s");
+    has(&out, "!back 0 app:n seat=c:s");
+    let out = t.send(
+        "?expand 6 app:n kind=navigation-view toolbar=bar title=Lisbon sidebar-title=Places \
+         showing=sidebar",
+    );
+    has(&out, "-view app_-bar-start");
+    has(&out, "+text app_-bar-heading content=Places");
+    // With space for both, nothing is there.
+    let out = t.send("!resize 1 app_-n-root width=900 height=700");
+    has(&out, "-text app_-bar-heading");
+}
+
+#[test]
+fn the_innermost_page_is_in_the_toolbar() {
+    let mut t = with_toolbar("showing=content");
+    let inner = "app:i kind=navigation-view in=app:n toolbar=bar title=Item sidebar-title=Work";
+    let out = t.send(&format!("?expand 4 {inner} panes=sidebar"));
+    // The list of the inner one, from which the outer one goes back
+    has(&out, "+text app_-bar-heading content=Work");
+    t.send(
+        "?expand 5 controls:app_-bar-goback kind=button variant=bubble goes-back icon=sf:arrow.left",
+    );
+    let click = "!click 0 controls_-app_-bar-goback-root";
+    has(&t.send(click), "!back 0 app:n");
+    let out = t.send(&format!("?expand 6 {inner} panes=content"));
+    has(&out, "+text app_-bar-heading content=Item");
+    has(&t.send(click), "!back 1 app:i");
+    // One in the sidebar can't be seen while the content is there.
+    let out = t.send(&format!("?expand 7 {inner} panes=content inside=sidebar"));
+    has(&out, "+text app_-bar-heading content=Lisbon");
+}
+
+#[test]
+fn tabs_for_apps_that_know_what_there_is_space_for() {
+    let (mut t, out) = with_sources("compact=tabs panes=sidebar", 4);
+    has(&out, "+view app_-n-tabs ");
+    // The first one has a tab, so that is what one starts with.
+    has(&out, "!select 0 app:l selected=1");
+    let out = t.send("?expand 9 app:n kind=navigation-view compact=tabs panes=content");
+    has(&out, "+view app_-n-tab1 ");
+    // Not for the same list twice
+    let out = t.send("?expand 10 app:i kind=navigation-view in=app:n compact=tabs panes=content");
+    has_not(&out, "app_-i-tabs");
+}
+
+#[test]
+fn more_is_up_to_apps_that_know_what_there_is_space_for() {
+    let (mut t, _) = with_sources("compact=tabs panes=content", 8);
+    let out = t.send("!click 0 app_-n-tabmore seat=c:s");
+    has(&out, "!back 0 app:n seat=c:s");
+    let out = t.send("?expand 9 app:n kind=navigation-view compact=tabs panes=sidebar");
+    has(&out, "+view app_-n-tabmore ");
+    has_not(&t.send("!click 1 app_-n-tabmore seat=c:s"), "!back");
+}
+
+#[test]
+fn tabs_can_be_chosen_by_app_id() {
+    let (mut t, out) = with_sources("name=org.a.Mail/lists", 4);
+    has_not(&out, "app_-n-tabs");
+    let out = t.send("!change 0 sides_-tabs value=\"org.a.Mail=tabs\"");
+    has(&out, "+view app_-n-tabs ");
+}
+
+#[test]
+fn navigation_without_a_name_has_the_app_id_of_its_window() {
+    let (mut t, _) = with_sources("", 4);
+    t.send("+window-info windows:i window=app:w app-id=org.a.Mail");
+    let out = t.send("!change 0 sides_-tabs value=\"org.a.Mail=tabs\"");
+    has(&out, "+view app_-n-tabs ");
+}
+
+#[test]
+fn alerts_with_a_way_out_can_be_pulled_down() {
+    let ask = |buttons: &str| {
+        let mut t = on_a_phone();
+        t.send(&format!(
+            "?expand 0 app:ask kind=alert title=Hm parent=w {buttons}"
+        ));
+        t.send("!resize 0 app_-ask-al-try-column width=260 height=60");
+        t.send("!resize 1 app_-ask-al-try-row width=200 height=28")
+    };
+    has_not(&ask(""), "closable");
+    has_not(&ask("buttons=\"go=Go\ncancel=Cancel\""), "closable");
+    has_not(&ask("buttons=\"go=Go\nno=No\" cancel=no"), "closable");
+    has(&ask("buttons=\"go=Go\nno=No\""), "closable=false");
 }

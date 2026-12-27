@@ -1,4 +1,5 @@
-//! What is on the keys: the letters of each language, their variants, signs, and which layout someone needs.
+//! What is on the keys: the letters of each language, their variants, signs, and which layout someone needs. `byo-lock` has
+//! this file, too, for its own keys.
 
 /// What the keys of a layout are
 #[derive(Debug, Clone, Copy)]
@@ -307,6 +308,29 @@ pub fn in_file(text: &str) -> Option<&str> {
         let value = rest.trim().trim_matches(['"', '\'']);
         (!value.is_empty()).then_some(value)
     })
+}
+
+/// Which layouts the keyboards of this computer have, such as `de,us`
+pub fn of_keyboards() -> String {
+    if let Ok(names) = std::env::var("XKB_DEFAULT_LAYOUT")
+        && !names.is_empty()
+    {
+        return names;
+    }
+    let files = [
+        "/etc/default/keyboard",
+        "/etc/X11/xorg.conf.d/00-keyboard.conf",
+    ];
+    let texts = files.iter().filter_map(|f| std::fs::read_to_string(f).ok());
+    let mut names = texts.filter_map(|text| in_file(&text).map(str::to_owned));
+    names.next().unwrap_or_default()
+}
+
+/// The language of this computer, such as `de_DE.UTF-8`
+pub fn language() -> String {
+    let names = ["LC_ALL", "LC_MESSAGES", "LANG"].iter();
+    let mut values = names.filter_map(|name| std::env::var(name).ok());
+    values.find(|value| !value.is_empty()).unwrap_or_default()
 }
 
 /// What someone probably types with, if they haven't chosen it. `xkb` is what their keyboards have, such as `de,us`.

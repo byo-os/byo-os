@@ -96,6 +96,7 @@ and no capital letters by themselves. Input methods get nothing of it, so the ke
 whatever the field is.
 
 The [lock screen](../lock/LOCK.md) hides everything else and tells no `ime` what someone does there, so this keyboard can't be on it.
+It has keys of its own, with the same layouts.
 
 ## What it may do
 

@@ -1265,3 +1265,63 @@ fn badges_of_version_control() {
     assert!(out.contains("-view v1-branch"), "{out}");
     assert!(!out.contains("content=M"), "{out}");
 }
+
+#[test]
+fn with_little_space() {
+    let mut t = Test::new("narrow");
+    let out = t.open("file-browser", "");
+    assert!(
+        out.contains("panes=both") && out.contains("toggles=v1-nav"),
+        "{out}"
+    );
+    let out = t.send("!resize 0 files:v1-root width=390 height=700");
+    assert!(
+        out.contains("@navigation-view v1-nav panes=content"),
+        "{out}"
+    );
+    assert!(!out.contains("toggles="), "{out}");
+    // The places are a page of their own, until one of them is chosen.
+    let out = t.send("!press 0 files:v1-side");
+    assert!(out.contains("panes=sidebar"), "{out}");
+    let out = t.send("!select 0 files:v1-list selected=0 current=0 seat=c:s");
+    assert!(out.contains("panes=content"), "{out}");
+    let out = t.send("!back 0 files:v1-nav");
+    assert!(out.contains("panes=sidebar"), "{out}");
+    let out = t.send("!resize 1 files:v1-root width=900 height=700");
+    assert!(
+        out.contains("panes=both") && out.contains("toggles=v1-nav"),
+        "{out}"
+    );
+}
+
+#[test]
+fn with_a_finger() {
+    let mut t = Test::new("finger");
+    t.send("+appearance settings:look device=phone");
+    let out = t.open("file-browser", "");
+    assert!(out.contains("panes=content"), "{out}");
+    t.send("!open 0 files:v1-p1 index=0 seat=c:s");
+    let at = |kind: &str, x: u32| {
+        format!("!{kind} 0 files:v1-main pointer-id=1 button=0 client-x={x} client-y=300 seat=c:s")
+    };
+    t.send(&at("pointerdown", 5));
+    let out = t.send(&at("pointermove", 100));
+    assert!(out.contains(".capture v1-main pointer-id=1"), "{out}");
+    let out = t.send(&at("pointerup", 100));
+    // That was the only folder before.
+    assert!(out.contains("can-go-back=true"), "{out}");
+    assert!(out.contains("+list-view v1-p3"), "{out}");
+}
+
+#[test]
+fn choosing_several_with_a_finger() {
+    let mut t = Test::new("several");
+    t.send("+appearance settings:look device=phone");
+    dialog(&mut t, "mode=open multiple");
+    let out = t.send("!select 0 files:v1-p1 selected=2 current=2 !open 0 files:v1-p1 index=2");
+    assert!(!out.contains("!select 0 app:d"), "{out}");
+    let out = t.send("!select 1 files:v1-p1 selected=3 current=3");
+    assert!(out.contains(".select v1-p1 selected=2-3"), "{out}");
+    let out = t.send("!press 1 files:v1-foot-accept");
+    assert!(out.contains("n2.txt") && out.contains("n10.txt"), "{out}");
+}

@@ -29,7 +29,7 @@ use crate::sheet::{Item, Offer, Sheet, Stage, key_of, step};
 use crate::target::{Does, Target};
 
 /// Of others. Who has copied something is only there to know when ours isn't what would be pasted any more.
-const OBSERVED: [&str; 3] = ["application", "contacts", "clipboard"];
+const OBSERVED: [&str; 4] = ["application", "contacts", "clipboard", "appearance"];
 
 /// The domain of the settings, and what is in it
 const DOMAIN: &str = "share";
@@ -88,6 +88,7 @@ struct Share {
     /// Where files are that only exist to be shared
     cache: PathBuf,
     screen: (f64, f64),
+    is_phone: bool,
     sheets: BTreeMap<u64, Sheet>,
     /// By the object that an app has made
     numbers: HashMap<String, u64>,
@@ -140,6 +141,7 @@ impl Share {
             data,
             cache: content::folder(),
             screen: (1280.0, 800.0),
+            is_phone: false,
             sheets: BTreeMap::new(),
             numbers: HashMap::new(),
             openers: HashMap::new(),
@@ -354,6 +356,7 @@ impl Share {
             self.openers.remove(&number);
         }
         sheet.screen = self.screen;
+        sheet.is_phone = self.is_phone;
         if is_new {
             sheet.guess_limit();
         }
@@ -383,6 +386,17 @@ impl Share {
             None if is_new && is_panel => self.put_next_to(number, &[]),
             _ => {}
         }
+    }
+
+    fn set_phone(&mut self, look: &[Prop]) {
+        let is_phone = get(look, "device") == Some("phone");
+        if std::mem::replace(&mut self.is_phone, is_phone) == is_phone {
+            return;
+        }
+        for sheet in self.sheets.values_mut() {
+            (sheet.is_phone, sheet.screen) = (is_phone, self.screen);
+        }
+        self.refresh();
     }
 
     /// Show the panel, now that we know where.
@@ -847,6 +861,14 @@ impl Share {
             }
             Command::Upsert { kind, id, props } if kind == "clipboard" => {
                 self.someone_copied(&id, &props);
+            }
+            Command::Upsert { kind, props, .. } if kind == "appearance" => {
+                self.set_phone(&props);
+            }
+            Command::Patch { kind, props, .. } if kind == "appearance" => {
+                if props.iter().any(|p| p.key() == "device") {
+                    self.set_phone(&props);
+                }
             }
             Command::Destroy { kind, id } if kind == "share" => self.remove(&id),
             _ => {}

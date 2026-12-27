@@ -143,7 +143,7 @@ impl<I> Page<I> {
 
     /// The same as something to press at the start of a row, or as much space if there is nothing to open
     pub fn row_button(&mut self, id: &str, is_open: Option<bool>) {
-        let class = "w-4 h-5 shrink-0 flex-row items-center justify-center";
+        let class = "w-4 h-5 phone:w-8 phone:h-10 shrink-0 flex-row items-center justify-center";
         match is_open {
             Some(is_open) => self.press(id, class, |page| {
                 page.row_sign(&format!("{id}-sign"), is_open);

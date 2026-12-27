@@ -23,6 +23,16 @@ After a minute, it only shows black. Media keys still work.
 What opens it again is PAM, with the rules in `/etc/pam.d/byo-lock`, or else those for `login`. They can ask for a password, a
 code, a key to touch and so on, or for several of these. If there is no PAM, it doesn't lock, as nobody could get back in.
 
+### On a phone
+
+One sees a large clock until someone swipes up, or taps. Then there are keys, which `byo-lock` draws itself
+([`phone.rs`](src/phone.rs)), as nothing else can be in front of a lock, not even [`byo-keyboard`](../keyboard/KEYBOARD.md). It has the same
+layouts, from the setting `layouts` in the domain `keyboard`, and 🌐 for the next one. What is typed there never leaves this program, but for PAM.
+Others only see how long it is.
+
+“123” is for large keys with only digits, and “ABC” for the others. The setting `keys` in the domain `lock`, `letters` or `digits`, has which
+of them were used last. After a minute without use, what was typed is forgotten, and there is only the clock again.
+
 ### Why nobody gets around it
 
 - The compositor does the hiding, see [`INPUT.md`](../../system/compositor/INPUT.md#locking-the-screen). While there is a

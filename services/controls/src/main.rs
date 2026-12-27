@@ -757,7 +757,10 @@ impl StdinHandler {
                 self.sources
                     .choose_for(&mut self.stdout, &mut self.daemon, &list, index, props)?;
             }
-            Target::More => self.sidebars.show_more(&mut self.stdout, &owner.0)?,
+            Target::More => {
+                self.sidebars
+                    .show_more(&mut self.stdout, &mut self.daemon, &owner.0, props)?;
+            }
         }
         Ok(true)
     }
@@ -775,10 +778,17 @@ impl StdinHandler {
             .update_menus(&mut self.stdout, &mut self.daemon, &self.menus, true)
     }
 
-    /// What is only there on a phone, after anything may have changed
+    /// What is only there on a phone or in narrow windows, after anything may have changed
     fn update_phone(&mut self) -> io::Result<()> {
-        self.sidebars
-            .update_tabs(&mut self.stdout, &mut self.sources)?;
+        let starts = self
+            .sidebars
+            .update_tabs(&mut self.stdout, &mut self.sources, &self.menus)?;
+        for (list, index) in starts {
+            self.sources
+                .choose_for(&mut self.stdout, &mut self.daemon, &list, index, &[])?;
+        }
+        self.bars
+            .set_heads(&mut self.stdout, &mut self.daemon, self.sidebars.heads())?;
         // New toolbars don't have the button yet, either.
         let is_old = std::mem::take(&mut self.menus.is_old);
         if is_old || std::mem::take(&mut self.has_new_bar) && phone::is_on() {
@@ -1317,6 +1327,18 @@ impl StdinHandler {
                 let side = format!("{app}:{side}");
                 self.sidebars
                     .toggle(&mut self.stdout, &mut self.daemon, &side, props)?;
+                ack_only(&mut self.stdout, ack_kind, ack_seq)?;
+            }
+            // The one that a `navigation-view` has in a toolbar
+            ControlKind::Button if self.bars.page_behind(source_qid).is_some() => {
+                let view = self.bars.page_behind(source_qid).unwrap_or_default();
+                self.sidebars.on_event(
+                    &mut self.stdout,
+                    &mut self.daemon,
+                    "press",
+                    &(view, "back".to_owned()),
+                    props,
+                )?;
                 ack_only(&mut self.stdout, ack_kind, ack_seq)?;
             }
             ControlKind::Button if self.bars.owner_of(source_qid).is_some() => {

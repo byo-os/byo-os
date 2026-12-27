@@ -252,3 +252,80 @@ fn other_screens_are_locked_too() {
     let out = t.hear();
     assert!(out.contains("-lock side-dp-2"), "{out}");
 }
+
+/// Presses one of our keys, by what is on it
+fn press(t: &mut Test, label: &str, out: &str) -> String {
+    let text = format!("content={label} ");
+    let at = out
+        .rfind(&text)
+        .unwrap_or_else(|| panic!("no {label} in {out}"));
+    let id = out[..at].rsplit("+text ").next().unwrap();
+    let id = id.trim().trim_end_matches("-text");
+    t.send(&format!("!pointerdown 0 {id} button=0"))
+}
+
+#[test]
+fn a_phone_has_its_own_keys() {
+    let mut t = Test::new();
+    t.send("+appearance s:look device=phone");
+    let out = t.send(".lock screen");
+    assert!(out.contains("Swipe up to unlock"), "{out}");
+    assert!(
+        !out.contains("text-field") && !out.contains("+view keys-"),
+        "{out}"
+    );
+    t.hear();
+    t.send("!resize 0 screen-1 width=390 height=844 scale=1");
+    // Not far enough
+    t.send("!pointerdown 0 lift-1 client-y=700");
+    let out = t.send("!pointermove 0 lift-1 client-y=680");
+    assert!(out.contains("@view clock-1 translate-y=-20"), "{out}");
+    let out = t.send("!pointerup 0 lift-1 client-y=680");
+    assert!(out.contains("translate-y=0") && !t.screen.is_up, "{out}");
+    t.send("!pointerdown 1 lift-1 client-y=700");
+    let keys = t.send("!pointerup 1 lift-1 client-y=500");
+    assert!(
+        keys.contains("+view keys-1 ") && keys.contains("content=Ada"),
+        "{keys}"
+    );
+    assert!(!keys.contains("text-field"), "{keys}");
+
+    for c in ["r", "i", "g", "h", "t"] {
+        let out = press(&mut t, c, &keys);
+        assert!(out.contains('•'), "{out}");
+    }
+    assert_eq!(*t.screen.keys.typed, "right");
+    let out = press(&mut t, "↩", &keys);
+    assert!(!out.contains("right"), "{out}");
+    let out = t.hear();
+    assert!(out.contains("@lock screen-1 open"), "{out}");
+}
+
+#[test]
+fn a_phone_forgets_what_was_typed() {
+    let mut t = Test::new();
+    t.send("+appearance s:look device=phone");
+    t.send(".lock screen");
+    t.hear();
+    let seq = t.screen.idle;
+    // Real keys work, too.
+    let out = t.send("!keydown 0 screen-1 key=a");
+    assert!(out.contains("+view keys-1 "), "{out}");
+    let field = t.screen.field;
+    t.send(&format!("!textinput 0 typed-{field} text=wrong"));
+    t.send(&format!("!keydown 1 typed-{field} key=Backspace"));
+    assert_eq!(*t.screen.keys.typed, "wron");
+    t.send(&format!(".idle {seq}"));
+    assert!(t.screen.keys.typed.is_empty() && !t.screen.is_up);
+    t.send(&format!(".active {}", t.screen.idle));
+    let keys = t.send("!keydown 2 screen-1 key=a");
+    // The digits are there the next time.
+    let out = press(&mut t, "123", &keys);
+    assert!(out.contains(".set keys value=digits"), "{out}");
+    assert!(out.contains("content=Unlock"), "{out}");
+    let field = t.screen.field;
+    t.send(&format!("!textinput 1 typed-{field} text=1"));
+    t.send("!pointerdown 0 enter button=0");
+    assert!(t.hear().contains("Incorrect password"));
+    assert_eq!(t.screen.keys.board, Board::Digits);
+}

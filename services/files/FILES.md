@@ -226,6 +226,14 @@ Dialogs only offer files that are on this computer, as apps need a path that the
 What is in an archive has to be extracted first. Only if `folder` is a place, such as `remote://office/home/ana`, the answer is one, too, and
 other places are at the side. There is no New Folder there, and whether a name is taken is only known from what is shown.
 
+## With little space
+
+A `file-browser` that is narrower than 480 px, also in a dialog, has either the places or the files, as pages (`narrow.rs`): the button for the
+sidebar shows the places, and choosing one shows its files. The path has only the present folder then, and the info panel covers the files.
+
+On a phone, a tap opens. A finger from the left edge goes to the folder before, or to the places if there was none. Dialogs for several files are
+different: each tap takes one more file, or puts it back, and only folders open. What is at the bottom of a dialog goes into two rows.
+
 ## Icons
 
 `+file-icon i path="/home/ana/a.png" size=32` or `+file-icon i type=image/png`.

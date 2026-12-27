@@ -130,6 +130,24 @@ impl Item {
     }
 }
 
+/// What a `navigation-view` has at the start of a toolbar while there is only space for one of its pages
+#[derive(Debug, Clone, Default, PartialEq)]
+pub struct Head {
+    /// The view that the button to go back is about, if there is something to go back to
+    pub back: Option<String>,
+    pub title: String,
+}
+
+impl Head {
+    /// How much space the title needs. A long one is cut off before all buttons are gone.
+    fn needs(&self) -> f64 {
+        match self.title.chars().count() {
+            0 => 0.0,
+            count => (count as f64 * 9.0 + 8.0).min(if phone::is_on() { 120.0 } else { 100.0 }),
+        }
+    }
+}
+
 /// Those that aren't seen usually are while a toolbar is changed.
 fn common_class(name: &str, is_open: bool) -> &'static str {
     match (name, is_open) {
@@ -166,6 +184,9 @@ pub struct Bar {
     /// The menus of the app are behind it, too, as on a phone.
     has_menus: bool,
     menu: Option<&'static str>,
+    head: Head,
+    /// Something else in it takes the space that is left, so the title doesn't.
+    has_flexible: bool,
 }
 
 impl Bar {
@@ -227,9 +248,10 @@ impl Bar {
             None if name == "space" => 16.0,
             None => 1.0,
         };
+        let title = (self.head.needs() > 0.0).then(|| self.head.needs());
         let sum = |over: &HashSet<String>| {
             let left = shown.iter().filter(|n| !over.contains(*n));
-            let left: Vec<f64> = left.map(needs).collect();
+            let left: Vec<f64> = title.into_iter().chain(left.map(needs)).collect();
             left.iter().sum::<f64>() + GAP * left.len().saturating_sub(1) as f64
         };
         let all = self.width - if self.has_menus { more() } else { 0.0 };
@@ -373,6 +395,50 @@ impl Bar {
             em.upsert("view", &self.part(&format!("ex{n}")), &props)?;
         }
         Ok(())
+    }
+
+    /// Have the button to go back and the title at the start, or don't. `old` is what there was.
+    fn draw_head(&self, em: &mut Em, old: &Head) -> io::Result<()> {
+        // It is before everything else, whatever order that has.
+        let first = || Prop::val("order", "-1");
+        match (&self.head.back, &old.back) {
+            (Some(_), None) => em.patch_with("view", &self.part("root"), &[], |em| {
+                let place = [Prop::val("class", "shrink-0"), first()];
+                em.upsert_with("view", &self.part("start"), &place, |em| {
+                    let props = [
+                        Prop::val("icon", "sf:chevron.left fd:go-previous"),
+                        Prop::val("label", "Back"),
+                        Prop::val("variant", "bubble"),
+                        Prop::flag(toolbar::GOES_BACK),
+                        Prop::val(SOLID, self.is_solid().to_string()),
+                    ];
+                    em.upsert("button", &self.part("goback"), &props)
+                })
+            })?,
+            (None, Some(_)) => em.destroy("view", &self.part("start"))?,
+            _ => {}
+        }
+        if self.head.title.is_empty() {
+            return match old.title.is_empty() {
+                true => Ok(()),
+                false => em.destroy("text", &self.part("heading")),
+            };
+        }
+        let room = match (self.is_open, self.has_flexible) {
+            // While things are moved, only they are there.
+            (true, _) => "hidden",
+            (_, true) => "",
+            _ => "flex-1",
+        };
+        let look = format!("min-w-0 px-1 text-sm font-semibold text-fg truncate {room}");
+        let props = [
+            Prop::val("content", self.head.title.clone()),
+            Prop::val("class", look),
+            first(),
+        ];
+        em.patch_with("view", &self.part("row"), &[], |em| {
+            em.upsert("text", &self.part("heading"), &props)
+        })
     }
 
     fn draw_more(&self, em: &mut Em) -> io::Result<()> {
@@ -546,10 +612,13 @@ impl Bars {
             has_more: false,
             has_menus: false,
             menu: None,
+            head: Head::default(),
+            has_flexible: false,
         });
         bar.props = props;
         // What isn't part of the expansion is gone.
         (bar.has_more, bar.extras) = (false, Vec::new());
+        bar.head = Head::default();
         let name = bar.get("name").to_owned();
         let is_new = !name.is_empty() && !self.saved.contains_key(&name);
         if is_new {
@@ -739,14 +808,29 @@ impl Bars {
         let held = dialog.and_then(Dialog::held_at);
         let held_name = held.and_then(|h| shown.get(h)).cloned();
         let bar = self.bars.get_mut(id).expect("it was there");
+        let is_flexible = |name: &&String| {
+            let item = bar.item(name);
+            *name == "flexible-space" || item.is_some_and(|i| i.is("flexible"))
+        };
+        // On a phone, all buttons are after the title, also those before a flexible space.
+        let has_title = phone::is_on() && !is_open && !bar.head.title.is_empty();
+        let is_left_out = |item: &Item| has_title && item.name() == "flexible-space";
+        let has_flexible = shown
+            .iter()
+            .filter(|n| !over.contains(*n))
+            .filter(|n| !bar.item(n).is_some_and(is_left_out))
+            .any(|n| is_flexible(&n));
         frame(out, |em| {
-            if bar.is_open != is_open {
+            if (bar.is_open, bar.has_flexible) != (is_open, has_flexible) {
+                bar.has_flexible = has_flexible;
                 bar.is_open = is_open;
+                bar.draw_head(em, &bar.head)?;
                 em.patch("view", &bar.part("root"), &bar.root_props())?;
                 em.patch("view", &bar.part("row"), &bar.row_props())?;
             }
             for item in &mut bar.items {
                 let name = item.name().to_owned();
+                let is_left_out = is_left_out(item);
                 let at = shown.iter().position(|n| *n == name);
                 let place = match is_custom {
                     // The common ones are ours then.
@@ -764,7 +848,7 @@ impl Bars {
                     },
                     false => Place {
                         order: None,
-                        is_hidden: item.is("hidden") || over.contains(&name),
+                        is_hidden: item.is("hidden") || is_left_out || over.contains(&name),
                         is_held: !item.is_common() && held_name.as_ref() == Some(&name),
                         is_open,
                     },
@@ -817,6 +901,34 @@ impl Bars {
             true => self.draw_covers(out),
             false => Ok(()),
         }
+    }
+
+    /// Give the pages of `navigation-view`s to the toolbars that they name, and take them from others.
+    pub fn set_heads(
+        &mut self,
+        out: Out,
+        daemon: &mut Daemon,
+        mut heads: HashMap<String, Head>,
+    ) -> io::Result<()> {
+        let mut changed = Vec::new();
+        for (id, bar) in &mut self.bars {
+            let head = heads.remove(id).unwrap_or_default();
+            if bar.head != head {
+                let old = std::mem::replace(&mut bar.head, head);
+                frame(&mut *out, |em| bar.draw_head(em, &old))?;
+                changed.push(id.clone());
+            }
+        }
+        changed
+            .iter()
+            .try_for_each(|id| self.arrange(&mut *out, daemon, id))
+    }
+
+    /// The `navigation-view` that a button goes back in, if it is one of those in toolbars
+    pub fn page_behind(&self, button: &str) -> Option<String> {
+        let (id, part) = self.owner_of(button)?;
+        let bar = self.bars.get(&id).filter(|_| part == "goback")?;
+        bar.head.back.clone()
     }
 
     /// The menus of apps may be others now, or this is on a phone, or not any more. Say with `is_other` that

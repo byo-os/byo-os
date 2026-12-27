@@ -33,6 +33,9 @@ const HELD: &str = "bar:held";
 /// It is on top of a picture or so, and has to stand out from anything.
 pub const SOLID: &str = "solid";
 
+/// It goes back to the page before, in a toolbar, but isn't one of the things in it.
+pub const GOES_BACK: &str = "goes-back";
+
 /// It is only to look at.
 const SAMPLE: &str = "bar:sample";
 
@@ -139,7 +142,10 @@ fn round_sign(button: &ControlState) -> Option<Sign> {
     // Alone, it is in the toolbar of a narrow window, and goes back to the list.
     let can_be_it = match props.contains_key(GROUP_SIZE) {
         true => props.contains_key(IS_NAVIGATION),
-        false => props.contains_key(IN_BAR) && !props.contains_key("tone"),
+        false => {
+            let is_in_bar = props.contains_key(IN_BAR) || props.contains_key(GOES_BACK);
+            is_in_bar && !props.contains_key("tone")
+        }
     };
     way(props).filter(|_| can_be_it)
 }

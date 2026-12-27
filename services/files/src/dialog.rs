@@ -6,6 +6,7 @@ use byo::Prop;
 use byo_kit::out::{flag, val};
 
 use crate::folder::Folders;
+use crate::narrow::is_phone;
 use crate::page::Page;
 use crate::place;
 use crate::view::{Settings, Told, View, join_paths, patterns};
@@ -80,6 +81,7 @@ impl Dialog {
             path: folder,
             is_browser: true,
             is_multiple: has(props, "multiple") && mode != Mode::Save,
+            adds_taps: has(props, "multiple") && mode == Mode::Open,
             only_folders: mode == Mode::Folder,
             filter: filters.get(filter).map_or(Vec::new(), |f| f.1.clone()),
             class: "flex-1 min-h-0 w-full".into(),
@@ -106,7 +108,8 @@ impl Dialog {
             accept: get(props, "accept").unwrap_or(accept).to_owned(),
             parent,
             is_modeless: has(props, "modeless"),
-            size: (820.0, 520.0),
+            // On a phone, it is asked to be as high as there is space.
+            size: (820.0, if is_phone() { 1000.0 } else { 520.0 }),
             has_corners: true,
             filters,
             filter,
@@ -125,7 +128,7 @@ impl Dialog {
             val("title", &*self.title),
             val("width", self.size.0.to_string()),
             val("height", self.size.1.to_string()),
-            val("min-width", "560"),
+            val("min-width", "380"),
             val("min-height", "320"),
         ];
         if let Some(parent) = &self.parent {
@@ -138,7 +141,15 @@ impl Dialog {
         page.commands.extend(b" {");
         self.draw_outer(page);
         page.commands.extend(b" {");
+        // The row at the end is above what covers the bottom, not the files.
+        let files = [
+            val("class", "w-full flex-1 min-h-0 flex-col"),
+            val("safe-area", "inherit inherit 0 inherit"),
+        ];
+        page.put("view", &self.id("files"), &files);
+        page.commands.extend(b" {");
         self.view.draw(folders, page);
+        page.commands.extend(b"\n}");
         self.draw_foot(page);
         page.commands.extend(b"\n}\n}");
     }
@@ -164,15 +175,17 @@ impl Dialog {
 
     fn draw_foot(&self, page: &mut Page) {
         let id = |part: &str| self.id(&format!("foot-{part}"));
-        let class = "flex-col shrink-0 border-t border-line-faint p-3 gap-2";
+        let class = "@container w-full flex-col shrink-0 border-t border-line-faint p-3 pb-safe-offset-3 gap-2";
         page.view(&id("all"), class, |page| {
             if let Some(question) = &self.question {
                 self.draw_question(question, page);
             }
-            page.view(&id("row"), "flex-row items-center gap-2", |page| {
+            // With little space, the buttons have a row of their own.
+            let class = "w-full flex-row items-center gap-2 @max-md:flex-wrap @max-md:justify-end";
+            page.view(&id("row"), class, |page| {
                 if self.mode == Mode::Save {
                     page.text(&id("label"), "Name", "text-sm text-fg-muted");
-                    page.view(&id("name-box"), "flex-1", |page| {
+                    page.view(&id("name-box"), "flex-1 @max-md:min-w-[70%]", |page| {
                         let field = [
                             val("value", &*self.name),
                             val("spelling", "off"),
@@ -188,7 +201,11 @@ impl Dialog {
                         (_, Some(one)) => byo_kit::page::shorten(&one.name, 40),
                         (n, _) => format!("{n} selected"),
                     };
-                    page.view(&id("space"), "flex-1 min-w-0 overflow-clip", |page| {
+                    let class = match count {
+                        0 => "flex-1 min-w-0 overflow-clip @max-md:hidden",
+                        _ => "flex-1 min-w-0 overflow-clip @max-md:min-w-full",
+                    };
+                    page.view(&id("space"), class, |page| {
                         let class = "text-sm text-fg-muted whitespace-nowrap";
                         page.text(&id("count"), &text, class);
                     });
@@ -199,6 +216,7 @@ impl Dialog {
                     let props = [
                         val("options", options.collect::<String>()),
                         val("value", self.filter.to_string()),
+                        val("class", "@max-md:w-full"),
                     ];
                     page.put("select", &self.id("foot-filter"), &props);
                 }
@@ -282,8 +300,11 @@ impl Dialog {
 
     /// What the view says has happened.
     pub fn told(&mut self, told: Vec<Told>, page: &mut Page) -> Option<End> {
+        // Someone who can choose several files with taps isn't done with the first one.
+        let has_more = is_phone() && self.view.settings.adds_taps;
         for one in told {
             match one {
+                Told::Open(_) if has_more => {}
                 Told::Open(path) if self.mode == Mode::Open => return Some(self.chosen(&[path])),
                 Told::Run(_) | Told::Act(..) | Told::Options | Told::Measure(..) => {}
                 Told::Tab(_) | Told::Settle | Told::Own(..) => {}

@@ -148,6 +148,9 @@ const USUAL_SPACE: f64 = 6.0;
 const LINE: f64 = 28.0;
 /// They still have to have an icon.
 const LEAST_LINE: f64 = 18.0;
+/// That on a phone at least, as in the compositor (`list-padding` in `style/theme.rs`). There, a toolbar, a field above a
+/// list and its rows all begin at the same distance from the edge of the screen.
+const PHONE_SPACE: f64 = 12.0;
 
 /// How much space is around the items, in pixels. It scrolls with them.
 #[derive(Debug, Clone, Copy, Default, PartialEq)]
@@ -820,7 +823,7 @@ impl Lists {
             return Ok(());
         }
 
-        let space = self.space.unwrap_or(USUAL_SPACE);
+        let space = self.usual_space();
         let list = self.lists.entry(id.to_owned()).or_insert_with(|| List {
             columns: Vec::new(),
             resizing: None,
@@ -1020,7 +1023,20 @@ impl Lists {
             return Ok(());
         }
         self.space = space;
-        let usual = space.unwrap_or(USUAL_SPACE);
+        self.show_space(out)
+    }
+
+    /// What `p-list` is
+    fn usual_space(&self) -> f64 {
+        let space = self.space.unwrap_or(USUAL_SPACE);
+        match phone::is_on() {
+            true => space.max(PHONE_SPACE),
+            false => space,
+        }
+    }
+
+    fn show_space(&mut self, out: Out) -> io::Result<()> {
+        let usual = self.usual_space();
         let changed = self.lists.iter_mut();
         let changed = changed.filter_map(|(id, l)| l.set_space(usual).then(|| id.clone()));
         for id in changed.collect::<Vec<_>>() {
@@ -1218,6 +1234,7 @@ impl Lists {
         if self.lists.is_empty() {
             return Ok(());
         }
+        self.show_space(&mut *out)?;
         Emitter::new(&mut *out).frame(|em| {
             self.items.iter().try_for_each(|(id, item)| {
                 let list = self.lists.get(&item.list);

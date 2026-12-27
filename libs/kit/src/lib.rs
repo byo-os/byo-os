@@ -8,6 +8,7 @@ pub mod checks;
 pub mod component;
 pub mod context;
 pub mod dates;
+pub mod device;
 pub mod dictionary;
 pub mod diff;
 pub mod drags;

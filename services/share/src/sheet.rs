@@ -36,6 +36,11 @@ const CELL: f64 = 64.0;
 const LINE: f64 = 32.0;
 const LABEL: f64 = 26.0;
 const FIELD: f64 = 40.0;
+/// The same for fingers, on a phone. The controls in them are larger there, too.
+const PHONE_FOOT: f64 = 100.0;
+const PHONE_LOW_FOOT: f64 = 60.0;
+const PHONE_LINE: f64 = 44.0;
+const PHONE_FIELD: f64 = 48.0;
 const SPACE: f64 = 10.0;
 
 /// With fewer people than these, they are in one row with the apps.
@@ -95,6 +100,8 @@ pub struct Sheet {
     /// What the panel is next to, if it is one, once that is known
     pub anchor: Option<[f64; 4]>,
     pub screen: (f64, f64),
+    /// It comes from below, as wide as the screen.
+    pub is_phone: bool,
     pub seat: String,
     pub stage: Stage,
     pub offer: Offer,
@@ -184,6 +191,7 @@ impl Sheet {
             parent: None,
             anchor: None,
             screen: (1280.0, 800.0),
+            is_phone: false,
             seat: String::new(),
             stage: Stage::default(),
             offer: Offer::default(),
@@ -295,8 +303,9 @@ impl Sheet {
     fn content_height(&self) -> f64 {
         let list = |count: usize| match count {
             0 => 0.0,
-            count => count as f64 * LINE + 10.0 + SPACE,
+            count => count as f64 * self.line() + 10.0 + SPACE,
         };
+        let field = if self.is_phone { PHONE_FIELD } else { FIELD };
         let offer = &self.offer;
         let rest = match self.stage {
             Stage::Choose => {
@@ -320,19 +329,28 @@ impl Sheet {
                 list(1) + group(apps) + group(actions) + LABEL
             }
             // It only grows while someone types. Without anybody, there is space to say so.
-            Stage::People if self.rows == 0 => FIELD + LABEL,
-            Stage::People => FIELD + list(self.rows),
+            Stage::People if self.rows == 0 => field + LABEL,
+            Stage::People => field + list(self.rows),
         };
         let (above, below) = self.around();
         above + rest + below + 2.0
     }
 
+    /// How high something in a list is
+    fn line(&self) -> f64 {
+        if self.is_phone { PHONE_LINE } else { LINE }
+    }
+
     /// What is above and below that which scrolls
     fn around(&self) -> (f64, f64) {
+        let (foot, low) = match self.is_phone {
+            true => (PHONE_FOOT, PHONE_LOW_FOOT),
+            false => (FOOT, LOW_FOOT),
+        };
         match self.stage {
-            Stage::Choose => (TOP, FOOT),
-            Stage::Edit => (NOTED, LOW_FOOT),
-            Stage::People => (TITLE, FOOT),
+            Stage::Choose => (TOP, foot),
+            Stage::Edit => (NOTED, low),
+            Stage::People => (TITLE, foot),
         }
     }
 
@@ -344,7 +362,8 @@ impl Sheet {
     pub fn size(&self) -> (f64, f64) {
         let (above, below) = self.around();
         let most = self.limit.min(HIGHEST).max(above + LINE + below);
-        (WIDTH, self.content_height().min(most).round())
+        let width = if self.is_phone { self.screen.0 } else { WIDTH };
+        (width, self.content_height().min(most).round())
     }
 
     fn root(&self) -> (&'static str, String) {
@@ -360,7 +379,10 @@ impl Sheet {
         let mut props = vec![flag("only-people")];
         let Some(parent) = &self.parent else {
             // Nobody sees it before we know where it goes, but clicks don't go anywhere else.
-            let class = "absolute left-0 top-0 w-full h-full pointer-events-auto";
+            let class = match self.is_phone {
+                true => "absolute left-0 top-0 w-full h-full pointer-events-auto bg-black/40",
+                false => "absolute left-0 top-0 w-full h-full pointer-events-auto",
+            };
             props.extend([
                 val("order", ORDER),
                 val("class", class),
@@ -370,10 +392,17 @@ impl Sheet {
             let at = self.anchor.map(|a| place(a, (width, height), self.screen));
             let panel = at.map(|(x, y)| {
                 Part::new("view", self.id("panel"), |id, page| {
-                    let class = format!(
+                    // What is at the edge of the screen is below its content.
+                    let class = match self.is_phone {
+                        true => format!(
+                            "absolute left-0 bottom-0 w-full h-safe-bottom-offset-[{height}px] pb-safe \
+                             rounded-t-window bg-surface shadow-xl overflow-clip pointer-events-auto"
+                        ),
+                        false => format!(
                         "absolute left-[{x:.0}px] top-[{y:.0}px] w-[{width}px] h-[{height}px] rounded-window \
                          border border-line bg-surface shadow-xl overflow-clip pointer-events-auto"
-                    );
+                    ),
+                    };
                     // What is below it shouldn't get that.
                     let props = [val("class", class), val("events", "pointerdown")];
                     page.put_with("view", id, &props, |page| self.body(page));
@@ -602,8 +631,9 @@ impl Sheet {
             page.view(&self.id(name), class, |page| {
                 for (key, item) in all {
                     let id = self.id(&format!("i-{key}"));
+                    let height = self.line();
                     let class = format!(
-                        "w-full h-8 shrink-0 flex-row items-center gap-2.5 px-2 rounded-concentric {}",
+                        "w-full h-[{height}px] shrink-0 flex-row items-center gap-2.5 px-2 rounded-concentric {}",
                         self.look(key)
                     );
                     let (label, icon) = match item {
@@ -776,6 +806,21 @@ mod tests {
         assert_eq!(key_of("app:byo-notes"), "app_3a_byo-notes");
         assert_ne!(key_of("a.b"), key_of("a_b"));
         assert_ne!(key_of("a_2e_b"), key_of("a.b"));
+    }
+
+    #[test]
+    fn for_fingers() {
+        let mut sheet = Sheet::new(1, "app:s", Instant::now());
+        sheet.offer.actions = crate::target::actions();
+        let (_, high) = sheet.size();
+        (sheet.is_phone, sheet.screen) = (true, (390.0, 844.0));
+        assert_eq!(sheet.size().0, 390.0);
+        let more = sheet.offer.actions.len() as f64 * (PHONE_LINE - LINE);
+        assert_eq!(sheet.size().1, high + more + PHONE_FOOT - FOOT);
+        // Without a window, it is at the lower edge, too.
+        sheet.anchor = Some([10.0, 10.0, 20.0, 20.0]);
+        let commands = String::from_utf8(sheet.whole()).unwrap();
+        assert!(commands.contains("left-0 bottom-0 w-full"), "{commands}");
     }
 
     #[test]

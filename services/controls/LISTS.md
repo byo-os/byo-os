@@ -25,7 +25,7 @@ the items that can be seen, or soon will be.
 | `tap=open` | both | on a phone, a tap also sends `!open`, as nobody double-clicks there |
 | `refreshes`, `refreshing` | both | [pull to refresh](CONTROLS.md#pull-to-refresh) |
 | `events` | both | `"focus, blur"` for those. All others come anyway |
-| `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-list` (6 px) around its items, unless the class has another. Paddings scroll with the items, and the header of a table goes over them |
+| `class`, `width`, `height`, `autofocus` | both | as on views. A `list-view` has `p-list` (6 px, 12 on a phone) around its items, unless the class has another. Paddings scroll with the items, and the header of a table goes over them |
 
 A `list-item` has its place as `index`, from 0, and a `class` for what is in it. With the flag
 `editing`, it doesn't look selected, such as while someone gives it another name. Its size and

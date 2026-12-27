@@ -92,7 +92,7 @@ fn covers(proportions: f64, (width, height): (f64, f64)) -> (f64, f64) {
     }
 }
 
-fn avatar(screen: &Screen, person: &Person, id: &str, size: u32, page: &mut Page) {
+pub fn avatar(screen: &Screen, person: &Person, id: &str, size: u32, page: &mut Page) {
     let class = format!(
         "w-[{size}px] h-[{size}px] rounded-full shrink-0 flex-row items-center justify-center overflow-clip border border-white/40"
     );
@@ -124,6 +124,9 @@ pub fn all(screen: &Screen) -> Vec<Part> {
                 |_| (),
             );
         })];
+    }
+    if byo_kit::device::is_phone() {
+        return crate::phone::all(screen);
     }
     let (ink, faint) = match screen.is_bright {
         true => ("text-zinc-900", "text-zinc-700"),
@@ -159,7 +162,10 @@ pub fn all(screen: &Screen) -> Vec<Part> {
             people(screen, id, (ink, faint), page)
         }),
     };
-    let end = Part::new("view", format!("end-{n}"), |id, page| end(screen, id, page));
+    let end = Part::new("view", format!("end-{n}"), |id, page| {
+        let class = "w-full h-[13vh] min-h-20 shrink-0 flex-row items-end p-5 gap-2";
+        end(screen, id, class, page)
+    });
     vec![clock, space, who, end]
 }
 
@@ -213,7 +219,7 @@ fn one(screen: &Screen, person: &Person, id: &str, (ink, faint): (&str, &str), p
     });
 }
 
-fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page) {
+pub fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page) {
     page.view(id, "flex-col items-center gap-3", |page| {
         if screen.is_other || screen.people.is_empty() {
             page.text(
@@ -262,64 +268,56 @@ fn people(screen: &Screen, id: &str, (ink, faint): (&str, &str), page: &mut Page
 }
 
 /// What is at the bottom
-fn end(screen: &Screen, id: &str, page: &mut Page) {
-    page.view(
-        id,
-        "w-full h-[13vh] min-h-20 shrink-0 flex-row items-end p-5 gap-2",
-        |page| {
-            let button = |id: &str, label: &str, icon: &str, page: &mut Page| {
-                page.put(
-                    "button",
-                    id,
-                    &[
-                        val("label", label),
-                        val("icon", icon),
-                        val("variant", "bubble"),
-                    ],
-                );
-            };
-            let is_greeter = matches!(screen.mode, Mode::Greeter);
-            if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
-                page.put("button", "back", &[val("label", "Switch User")]);
-            }
-            if is_greeter
-                && screen.person.is_none()
-                && !screen.is_other
-                && !screen.people.is_empty()
-            {
-                page.put("button", "other", &[val("label", "Other User…")]);
-            }
-            if is_greeter && screen.sessions.len() > 1 {
-                let options: Vec<String> = screen
-                    .sessions
-                    .iter()
-                    .map(|s| format!("{}={}", s.id, s.name))
-                    .collect();
-                let props = [
-                    val("options", options.join("\n")),
-                    val("value", &*screen.sessions[screen.session].id),
-                    val("class", "w-44"),
-                ];
-                page.put("select", "session", &props);
-            }
-            page.view("end-space", "flex-1", |_| ());
+pub fn end(screen: &Screen, id: &str, class: &str, page: &mut Page) {
+    page.view(id, class, |page| {
+        let button = |id: &str, label: &str, icon: &str, page: &mut Page| {
+            page.put(
+                "button",
+                id,
+                &[
+                    val("label", label),
+                    val("icon", icon),
+                    val("variant", "bubble"),
+                ],
+            );
+        };
+        let is_greeter = matches!(screen.mode, Mode::Greeter);
+        if is_greeter && screen.person.is_some() | screen.is_other && screen.people.len() > 1 {
+            page.put("button", "back", &[val("label", "Switch User")]);
+        }
+        if is_greeter && screen.person.is_none() && !screen.is_other && !screen.people.is_empty() {
+            page.put("button", "other", &[val("label", "Other User…")]);
+        }
+        if is_greeter && screen.sessions.len() > 1 {
+            let options: Vec<String> = screen
+                .sessions
+                .iter()
+                .map(|s| format!("{}={}", s.id, s.name))
+                .collect();
+            let props = [
+                val("options", options.join("\n")),
+                val("value", &*screen.sessions[screen.session].id),
+                val("class", "w-44"),
+            ];
+            page.put("select", "session", &props);
+        }
+        page.view("end-space", "flex-1", |_| ());
+        button(
+            "sleep-now",
+            "Sleep",
+            "sf:moon.fill fd:weather-clear-night",
+            page,
+        );
+        if is_greeter {
             button(
-                "sleep-now",
-                "Sleep",
-                "sf:moon.fill fd:weather-clear-night",
+                "restart",
+                "Restart",
+                "sf:arrow.clockwise fd:system-reboot",
                 page,
             );
-            if is_greeter {
-                button(
-                    "restart",
-                    "Restart",
-                    "sf:arrow.clockwise fd:system-reboot",
-                    page,
-                );
-                button("off", "Shut Down", "sf:power fd:system-shutdown", page);
-            }
-        },
-    );
+            button("off", "Shut Down", "sf:power fd:system-shutdown", page);
+        }
+    });
 }
 
 #[cfg(test)]

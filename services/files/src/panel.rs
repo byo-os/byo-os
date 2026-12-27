@@ -163,9 +163,13 @@ impl View {
             return;
         };
         let id = |part: &str| format!("{}-info{part}", self.prefix);
-        let class = "w-64 h-full p-3 gap-3 flex-col shrink-0 border-l border-line-faint \
-                     overflow-clip pb-safe-offset-3";
-        page.view(&id(""), class, |page| {
+        // With little space, it is there instead of the files.
+        let place = match self.settings.is_browser && self.is_narrow() {
+            true => "absolute left-0 top-0 w-full h-full bg-surface",
+            false => "w-64 h-full border-l border-line-faint",
+        };
+        let class = format!("{place} p-3 gap-3 flex-col shrink-0 overflow-clip pb-safe-offset-3");
+        page.view(&id(""), &class, |page| {
             let [path] = &panel.paths[..] else {
                 let class = "w-full h-40 shrink-0 items-center justify-center";
                 page.view(&id("-top"), class, |page| {

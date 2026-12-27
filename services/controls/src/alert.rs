@@ -172,6 +172,13 @@ impl Alert {
         }
     }
 
+    /// Whether it can be closed without an answer, such as by pulling it down on a phone. That is the same as “Cancel”,
+    /// or the only button.
+    fn can_be_left(&self) -> bool {
+        let buttons = self.buttons();
+        buttons.len() == 1 || buttons.iter().any(|b| b.name == self.cancel())
+    }
+
     /// From left to right, or from top to bottom, whatever order the app has them in
     fn order(&self, is_stacked: bool) -> Vec<Button> {
         let (main, cancel) = (self.main(), self.cancel().to_owned());
@@ -356,6 +363,9 @@ impl Alert {
         };
         if !self.get("app-id").is_empty() {
             window.push(Prop::val("app-id", self.get("app-id").to_owned()));
+        }
+        if !self.can_be_left() {
+            window.push(Prop::val("closable", "false"));
         }
         if self.is("only-people") {
             window.push(Prop::flag("only-people"));
@@ -628,6 +638,12 @@ impl Alerts {
         let size = || Some((number(get(props, "width"))?, number(get(props, "height"))?));
         match (part.as_str(), kind) {
             ("try-column", "resize") if alert.is_trying => {
+                // The text may not be measured yet. There is another one once it is.
+                let is_empty = number(get(props, "content-height")) == Some(0.0);
+                let has_text = !(alert.get("title").is_empty() && alert.get("text").is_empty());
+                if is_empty && has_text {
+                    return Ok(true);
+                }
                 alert.column = size();
                 alert.show(out)?;
             }

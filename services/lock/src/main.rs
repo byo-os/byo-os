@@ -4,8 +4,13 @@
 mod bus;
 mod draw;
 mod greetd;
+// The same as in `byo-keyboard`, which has more keys than we need.
+#[allow(dead_code)]
+#[path = "../../keyboard/src/layouts.rs"]
+mod layouts;
 mod pam;
 mod people;
+mod phone;
 mod talk;
 #[cfg(test)]
 mod tests;
@@ -19,8 +24,10 @@ use std::time::{Duration, Instant};
 
 use byo::protocol::{RequestKind, ResponseKind};
 use byo::{Command, Prop};
+use byo_kit::device;
 use byo_kit::icons::Picture;
 use byo_kit::keys::KeyStyle;
+use byo_kit::motion::FIRM;
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
@@ -28,6 +35,7 @@ use byo_kit::wallpaper::{self, Fit};
 
 use bus::{Event, Tell};
 use people::{Person, Session};
+use phone::{Act, Board, Keys};
 use talk::{Asker, Say, Secret, Talk};
 
 const SEAT: &str = "compositor:seat";
@@ -40,13 +48,15 @@ const SHAKES: [i32; 7] = [-14, 12, -9, 7, -4, 2, 0];
 const SHAKE: Duration = Duration::from_millis(45);
 
 /// Settings, by our name, and the domain, key and default of each
-const SETTINGS: [(&str, &str, &str, &str); 6] = [
+const SETTINGS: [(&str, &str, &str, &str); 8] = [
     ("after", "lock", "after", "10"),
     ("sleep", "lock", "sleep", "true"),
     ("wallpaper", "desktop", "wallpaper", ""),
     ("wallpaper-dark", "desktop", "wallpaper-dark", ""),
     ("fit", "desktop", "fit", "cover"),
     ("color", "desktop", "color", ""),
+    ("keys", "lock", "keys", "letters"),
+    ("layouts", "keyboard", "layouts", "auto"),
 ];
 
 pub enum Input {
@@ -118,19 +128,26 @@ pub struct Screen {
     pub message: (String, bool),
     /// Each question has a new field.
     pub field: u64,
+    /// On a phone, one only sees the clock until someone swipes up.
+    pub is_up: bool,
+    /// Where a finger that does that began
+    lifted: Option<f64>,
+    pub keys: Keys,
     shaken: Option<(usize, Instant)>,
     may_sleep: bool,
 
     settings: HashMap<&'static str, String>,
     pub is_light: bool,
+    /// Of the main screen, in pixels, and as large as things are on it
     size: (u32, u32),
+    pub area: (f64, f64),
     wall: Wall,
     /// Pictures of `byo-wallpapers`, by the IDs of their objects. They come before those in the settings.
     from_web: HashMap<String, Vec<Prop>>,
     pub image: Option<Image>,
     pub is_bright: bool,
     faces: HashMap<String, Option<Image>>,
-    keys: KeyStyle,
+    key_style: KeyStyle,
     idle: u64,
     /// The computer may lock itself after this request is answered.
     is_waiting_for_use: bool,
@@ -192,6 +209,9 @@ impl Screen {
             is_ready: false,
             message: Default::default(),
             field: 0,
+            is_up: false,
+            lifted: None,
+            keys: Keys::default(),
             shaken: None,
             may_sleep: false,
             settings: SETTINGS
@@ -200,12 +220,13 @@ impl Screen {
                 .collect(),
             is_light: false,
             size: (0, 0),
+            area: (0.0, 0.0),
             wall: Wall::default(),
             from_web: HashMap::new(),
             image: None,
             is_bright: false,
             faces: HashMap::new(),
-            keys: KeyStyle::from_name(None),
+            key_style: KeyStyle::from_name(None),
             idle: 0,
             is_waiting_for_use: false,
             ask_again: None,
@@ -234,7 +255,7 @@ impl Screen {
 
     fn bind_keys(&self) {
         if matches!(self.mode, Mode::Lock) {
-            let keys = match self.keys {
+            let keys = match self.key_style {
                 KeyStyle::Mac => "Ctrl+Meta+q",
                 _ => "Meta+l Ctrl+Alt+l",
             };
@@ -278,6 +299,7 @@ impl Screen {
         }
         if self.is_shown {
             self.is_dark = true;
+            self.lower();
             self.draw();
             self.is_waiting_for_use = true;
             self.idle = self.request("active", SEAT, &[]);
@@ -321,6 +343,8 @@ impl Screen {
         self.parts = Parts::default();
         self.message = Default::default();
         self.person = None;
+        self.keys.set_layouts(&self.settings["layouts"]);
+        self.lower();
         let n = self.number;
         self.page(|page| draw::root(n, &self.mode, self, page));
         match &self.people[..] {
@@ -354,6 +378,119 @@ impl Screen {
         self.wait_for_nobody();
     }
 
+    // On a phone
+
+    /// Only show the clock, and forget what was typed. The login screen has more to choose from, so it is always up.
+    fn lower(&mut self) {
+        self.is_up = matches!(self.mode, Mode::Greeter);
+        self.lifted = None;
+        self.keys.take();
+        self.keys.board = match &*self.settings["keys"] {
+            "digits" => Board::Digits,
+            _ => Board::Letters,
+        };
+    }
+
+    fn raise(&mut self) {
+        (self.is_up, self.lifted) = (true, None);
+        if self.is_ready {
+            // There is nothing to type, and nobody swipes by accident.
+            return self.open();
+        }
+        self.draw();
+        self.focus();
+    }
+
+    /// A finger moves the clock up. Returns whether it was about that.
+    fn lift(&mut self, kind: &str, props: &[Prop]) -> bool {
+        let y = number(props, "client-y").unwrap_or(0.0);
+        let id = format!("clock-{}", self.number);
+        match (kind, self.lifted) {
+            ("pointerdown", _) if get(props, "button").unwrap_or("0") == "0" => {
+                self.lifted = Some(y);
+            }
+            ("pointermove", Some(from)) => {
+                let to = format!("{:.0}", (y - from).min(0.0));
+                let props = [val("translate-y", to), val("transition", "none")];
+                self.page(|page| page.patch("view", &id, &props));
+            }
+            ("pointerup", Some(from)) if from - y > phone::UP || (from - y).abs() < phone::TAP => {
+                self.raise();
+            }
+            ("pointerup" | "pointercancel", Some(_)) => {
+                self.lifted = None;
+                let transition = format!("translate-y {}", FIRM.name());
+                let props = [val("translate-y", "0"), val("transition", transition)];
+                self.page(|page| page.patch("view", &id, &props));
+            }
+            _ => return false,
+        }
+        true
+    }
+
+    /// Someone has pressed one of our own keys, or a real one.
+    fn type_key(&mut self, act: Act) {
+        if self.is_busy {
+            return;
+        }
+        if act == Act::Enter {
+            let typed = self.keys.take();
+            match self.asks_who() {
+                true => self.choose_named(typed.trim()),
+                false => self.submit(typed),
+            }
+            return self.draw();
+        }
+        self.keys.act(act);
+        let kind = match act {
+            Act::To(Board::Digits) => Some("digits"),
+            Act::To(Board::Letters) => Some("letters"),
+            _ => None,
+        };
+        // Whoever has a password with only digits wants these the next time as well.
+        if let Some(kind) = kind.filter(|k| *k != self.settings["keys"]) {
+            self.settings.insert("keys", kind.to_owned());
+            self.page(|page| page.message("set", "keys", &[val("value", kind)]));
+        }
+        self.draw();
+    }
+
+    /// What our keys, and what one swipes, are told. Returns whether it was for them.
+    fn phone_event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        if !device::is_phone() || !self.is_shown || self.is_dark {
+            return false;
+        }
+        let name = id.rsplit_once('-').map_or(id, |(name, _)| name);
+        match (kind, name) {
+            (_, "lift") if !self.is_up => return self.lift(kind, props),
+            ("keydown", "screen") if !self.is_up => self.raise(),
+            ("pointerdown", "enter") => self.type_key(Act::Enter),
+            ("pointerdown", _) if id.starts_with("key-") => match self.keys.find(id) {
+                Some(act) => self.type_key(act),
+                None => return false,
+            },
+            ("textinput", "typed") => {
+                if !self.is_busy {
+                    self.keys.insert(get(props, "text").unwrap_or_default());
+                    self.draw();
+                }
+            }
+            ("keydown", "typed") => match get(props, "key") {
+                Some("Enter") => self.type_key(Act::Enter),
+                Some("Backspace") => self.type_key(Act::Backspace),
+                Some("Escape") => {
+                    self.lower();
+                    self.go_back();
+                    self.draw();
+                    self.focus();
+                }
+                _ => return false,
+            },
+            _ => return false,
+        }
+        true
+    }
+
     // The conversation
 
     pub fn choose(&mut self, person: Person) {
@@ -364,6 +501,7 @@ impl Screen {
         }
         self.person = Some(person);
         self.is_other = false;
+        self.keys.take();
         self.message = Default::default();
         self.start_talk();
         self.draw();
@@ -453,6 +591,24 @@ impl Screen {
 
     // Who logs in
 
+    /// Nobody was chosen, and someone has to type who they are.
+    pub fn asks_who(&self) -> bool {
+        self.person.is_none() && (self.is_other || self.people.is_empty())
+    }
+
+    /// Someone has typed who they are.
+    fn choose_named(&mut self, user: &str) {
+        if user.is_empty() {
+            return;
+        }
+        let known = self.people.iter().find(|p| p.user == user).cloned();
+        self.choose(known.unwrap_or(Person {
+            name: user.to_owned(),
+            user: user.to_owned(),
+            home: PathBuf::new(),
+        }));
+    }
+
     fn remember(&mut self) {
         let (Some(memory), Some(person)) = (&self.memory, &self.person) else {
             return;
@@ -473,6 +629,7 @@ impl Screen {
         if matches!(self.mode, Mode::Greeter) {
             (self.person, self.talk, self.ask, self.early) = (None, None, None, None);
             (self.is_other, self.is_busy) = (false, false);
+            self.keys.take();
             self.message = Default::default();
             self.draw();
         }
@@ -554,7 +711,12 @@ impl Screen {
     fn focus(&self) {
         let id = match () {
             () if !self.is_shown || self.is_dark => return,
+            // Real keys show what is below the clock, too.
+            () if device::is_phone() && !self.is_up => format!("screen-{}", self.number),
             () if self.is_ready => format!("ready-{}", self.field),
+            () if device::is_phone() && (self.asks_who() || self.person.is_some()) => {
+                format!("typed-{}", self.field)
+            }
             () if self.is_other => "who".to_owned(),
             () if self.person.is_some() => format!("answer-{}", self.field),
             () => return,
@@ -681,6 +843,7 @@ impl Screen {
         if self.known.apply(&command) {
             return self.draw_sides();
         }
+        let is_whole = matches!(command, Command::Upsert { .. });
         match command {
             Command::Upsert { kind, id, props } if kind == "wallpaper" => {
                 self.from_web.insert(id.to_string(), props);
@@ -697,9 +860,15 @@ impl Screen {
                             self.is_light = scheme == "light";
                             self.draw_wall();
                         }
+                        let says = is_whole || has(&props, "device");
+                        if says && device::set(get(&props, "device") == Some("phone")) {
+                            self.lower();
+                            self.draw();
+                            self.focus();
+                        }
                     }
                     "key-bindings" => {
-                        self.keys = KeyStyle::from_props(&props);
+                        self.key_style = KeyStyle::from_props(&props);
                         self.bind_keys();
                     }
                     _ => {}
@@ -751,6 +920,9 @@ impl Screen {
     }
 
     fn event(&mut self, kind: &str, id: &str, props: &[Prop]) -> bool {
+        if self.phone_event(kind, id, props) {
+            return true;
+        }
         let (name, number_of) = id.rsplit_once('-').unwrap_or((id, ""));
         match (kind, name) {
             ("change", _) if self.settings.contains_key(id) => {
@@ -763,7 +935,12 @@ impl Screen {
                 let is_new = self.settings.insert(key, value.clone()) != Some(value);
                 match key {
                     "after" if is_new && !self.is_shown => self.wait_for_nobody(),
-                    "after" | "sleep" => {}
+                    "after" | "sleep" | "keys" => {}
+                    "layouts" if is_new => {
+                        self.keys.set_layouts(&self.settings["layouts"]);
+                        self.draw();
+                    }
+                    "layouts" => {}
                     _ => self.draw_wall(),
                 }
             }
@@ -771,11 +948,16 @@ impl Screen {
             // Whoever presses another screen still wants to type here.
             ("pointerdown", _) if id.starts_with("side-") => self.focus(),
             ("resize", "screen") => {
-                let side = |name| {
-                    number(props, name).unwrap_or(0.0) * number(props, "scale").unwrap_or(1.0)
-                };
-                self.size = (side("width").round() as u32, side("height").round() as u32);
+                let side = |name| number(props, name).unwrap_or(0.0);
+                let scale = number(props, "scale").unwrap_or(1.0);
+                self.area = (side("width"), side("height"));
+                let pixels = |side: f64| (side * scale).round() as u32;
+                self.size = (pixels(self.area.0), pixels(self.area.1));
                 self.draw_wall();
+                if device::is_phone() {
+                    // The keys are as wide as it is.
+                    self.draw();
+                }
             }
             ("change", "answer")
                 if number_of == self.field.to_string() && has(props, "entered") =>
@@ -783,15 +965,7 @@ impl Screen {
                 self.submit(get(props, "value").unwrap_or_default().to_owned().into());
             }
             ("change", _) if id == "who" && has(props, "entered") => {
-                let user = get(props, "value").unwrap_or_default().trim().to_owned();
-                if !user.is_empty() {
-                    let known = self.people.iter().find(|p| p.user == user).cloned();
-                    self.choose(known.unwrap_or(Person {
-                        name: user.clone(),
-                        user,
-                        home: PathBuf::new(),
-                    }));
-                }
+                self.choose_named(get(props, "value").unwrap_or_default().trim());
             }
             ("press", "ready") => self.submit(Secret::default()),
             ("pointerdown", "one") => {

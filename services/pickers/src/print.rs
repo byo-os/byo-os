@@ -23,6 +23,9 @@ const SIZE: (f64, f64) = (780.0, 520.0);
 
 /// The longer side of the preview, in pixels
 const PREVIEW: u32 = 1100;
+/// A window that is less wide than that, as on a phone, has the preview above the form, and this is how high it is then.
+const NARROW: f64 = 560.0;
+const ABOVE: f64 = 240.0;
 
 /// Saving is only shown to everyone if it takes longer than that.
 const SOON: Duration = Duration::from_millis(700);
@@ -253,12 +256,17 @@ impl Print {
 
     // -- Drawing ----------------------------------------------------------------
 
+    /// The preview is above the form then, not next to it.
+    fn is_narrow(&self) -> bool {
+        self.size.0 < NARROW
+    }
+
     fn window(&self) -> Vec<Prop> {
         let mut props = vec![
             val("title", "Print"),
             val("width", self.size.0.to_string()),
             val("height", self.size.1.to_string()),
-            val("min-width", "560"),
+            val("min-width", NARROW.to_string()),
             val("min-height", "360"),
         ];
         if let Some(parent) = &self.parent {
@@ -272,6 +280,10 @@ impl Print {
         let preview = self.draw_preview(cx);
         let form = self.draw_form();
         let foot = self.draw_foot();
+        let way = match self.is_narrow() {
+            true => "flex-col",
+            false => "flex-row",
+        };
         let corners = match (self.has_corners, self.parent.is_some()) {
             (false, _) => "",
             (true, true) => "rounded-concentric",
@@ -286,8 +298,8 @@ impl Print {
                 flag("focusable"),
             ];
             page.put_with("view", id, &props, |page| {
-                let class = "w-full flex-1 min-h-0 flex-row";
-                page.view(&format!("{id}-main"), class, |page| {
+                let class = format!("w-full flex-1 min-h-0 {way}");
+                page.view(&format!("{id}-main"), &class, |page| {
                     preview.draw(page);
                     form.draw(page);
                 });
@@ -305,18 +317,25 @@ impl Print {
             (image, size)
         });
         // As large as fits next to the form
-        let space = (
-            (self.size.0 - 300.0 - 48.0).max(100.0),
-            (self.size.1 - 56.0 - 40.0 - 48.0).max(100.0),
-        );
+        let is_narrow = self.is_narrow();
+        let space = match is_narrow {
+            true => ((self.size.0 - 32.0).max(100.0), ABOVE - 60.0),
+            false => (
+                (self.size.0 - 300.0 - 48.0).max(100.0),
+                (self.size.1 - 56.0 - 40.0 - 48.0).max(100.0),
+            ),
+        };
         let (count, shown) = (self.sheets.len(), self.shown);
         let error = self.error.clone();
         let part = |name: &str| format!("p{}-{name}", self.number);
         let has_sheet = error.is_none() && count > 0;
         Part::new("view", part("preview"), |id, page| {
-            let class =
-                "flex-1 min-w-0 h-full flex-col items-center justify-center gap-3 p-6 skin-canvas";
-            page.view(id, class, |page| {
+            let place = match is_narrow {
+                true => format!("w-full h-[{ABOVE:.0}px] shrink-0 gap-2 p-3"),
+                false => "flex-1 min-w-0 h-full gap-3 p-6".to_owned(),
+            };
+            let class = format!("{place} flex-col items-center justify-center skin-canvas");
+            page.view(id, &class, |page| {
                 if let Some((image, (width, height))) = image.filter(|_| has_sheet) {
                     let scale = (space.0 / width).min(space.1 / height);
                     let props = [
@@ -384,13 +403,11 @@ impl Print {
             page.put("select", &part(name), &props);
         };
         Part::new("scroll-view", self.id("form"), |id, page| {
-            let props = [
-                val(
-                    "class",
-                    "w-[300px] shrink-0 h-full border-l border-line-faint",
-                ),
-                val("events", "none"),
-            ];
+            let class = match self.is_narrow() {
+                true => "w-full flex-1 min-h-0 border-t border-line-faint",
+                false => "w-[300px] shrink-0 h-full border-l border-line-faint",
+            };
+            let props = [val("class", class), val("events", "none")];
             page.put_with("scroll-view", id, &props, |page| {
                 page.view(
                     &format!("{id}-rows"),
