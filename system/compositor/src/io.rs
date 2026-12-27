@@ -199,6 +199,8 @@ impl Overtaking {
     /// Whether the focus, or what gets text, may be another one afterwards.
     fn matters(commands: &[byo::Command]) -> bool {
         commands.iter().any(|command| match command {
+            // It only scrolls, and comes with every key that someone types.
+            byo::Command::Message { kind, .. } if kind.as_str() == "reveal" => false,
             byo::Command::Message { .. } | byo::Command::Destroy { .. } => true,
             byo::Command::Upsert { props, .. } => props.iter().any(|p| match p {
                 byo::Prop::Boolean { key } | byo::Prop::Value { key, .. } => key == "autofocus",
