@@ -34,7 +34,8 @@ const TIMEOUT: Duration = Duration::from_secs(6);
 /// How far one has to scroll for one step of a wheel, in pixels.
 const STEP: f64 = 30.0;
 
-const OBSERVED: [&str; 26] = [
+const OBSERVED: [&str; 27] = [
+    "reserve",
     "status-area",
     "screen",
     "window-manager",

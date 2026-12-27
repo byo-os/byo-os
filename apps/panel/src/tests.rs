@@ -946,6 +946,9 @@ fn in_the_taskbar() {
         out.contains("@view notes class=\"absolute top-[40px]"),
         "{out}"
     );
+    // Notifications are next to a dock on the same side.
+    let out = feed("+reserve launcher:space right=72 dock");
+    assert!(out.contains("top-[40px] right-[80px]"), "{out}");
 }
 
 #[test]

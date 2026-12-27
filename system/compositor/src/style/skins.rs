@@ -138,6 +138,9 @@ const WIDGETS: &[(&str, &str)] = &[
         "bubble-quiet",
         "bg-black/15 dark:bg-black/45 mirror-50 film-20",
     ),
+    // What a notification offers
+    ("card-button", "rounded bg-control inside-fg-normal"),
+    ("card-button-label", "text-fg"),
     // The border of what one chooses by a picture of it, such as a theme
     ("picture", "border-line"),
     ("picture-chosen", "border-accent"),

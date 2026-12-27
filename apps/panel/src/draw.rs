@@ -461,11 +461,9 @@ fn notification(object: &Object, number: u32, actions: &[(u32, &str)], look: &Lo
         for (number, label) in actions {
             let _ = writeln!(
                 buttons,
-                "+view action-{number} events=click class=\"px-3 py-1 rounded {}\" {{
-                    +text action-{number}-t content={} class=\"text-sm {}\" }}",
-                look.button,
-                quote(label),
-                look.text
+                "+view action-{number} events=click class=\"px-3 py-1 skin-card-button\" {{
+                    +text action-{number}-t content={} class=\"text-sm skin-card-button-label\" }}",
+                quote(label)
             );
         }
         let _ = writeln!(

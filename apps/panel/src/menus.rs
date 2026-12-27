@@ -285,12 +285,24 @@ impl<W: Write> Panel<W> {
         }
     }
 
+    /// How much space a dock at the right takes, which notifications and so on are next to
+    fn dock_at_right(&self) -> f64 {
+        let all = self.tree.objects_of_type("reserve").into_iter();
+        let docks = all.filter(|r| is(r, "dock") && text(r, "screen").is_empty());
+        let sizes = docks.filter_map(|r| text(r, "right").parse::<f64>().ok());
+        sizes.filter(|n| n.is_finite()).fold(0.0, f64::max)
+    }
+
     fn places_of_bar(&self) -> String {
         let mut out = match &self.tray.area {
             Some(area) => area.places(),
             None if self.is_in_corner() => CORNER.to_owned(),
             None => USUAL.to_owned(),
         };
+        let dock = self.dock_at_right();
+        if dock > 0.0 && self.tray.area.is_none() {
+            out = out.replace(" right-[8px]", &format!(" right-[{}px]", dock + 8.0));
+        }
         // Windows that fill the screen don't go below it, as long as nobody has moved it.
         if self.menus() == Menus::Vertical && self.floating.at.is_none() {
             let _ = writeln!(out, "+reserve menu-space left={SPACE}");
