@@ -113,7 +113,7 @@ pub fn window(page: &mut Page) {
                     ];
                     page.put("toolbar", "bar-top", &bar);
                     let stage = [
-                        val("class", "relative w-full flex-1 min-h-0 overflow-clip"),
+                        val("class", "relative w-full flex-1 min-h-0 overflow-clip skin-document"),
                         val("events", "resize"),
                     ];
                     page.put("view", "stage", &stage);

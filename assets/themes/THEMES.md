@@ -384,7 +384,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Lists | `list` `list-header` `list-header-cell` `list-header-cell-selected` (the one that the list is sorted by) `list-header-line` `list-item` `list-selected` `list-selected-inactive` `grid-item` |
 | The sign at the start of a row that opens it | `row-sign` `row-sign-open` `row-sign-minus` `row-sign-plus` (the lines in it, for a box as in Windows 98) |
 | Their text, and what is fainter in them | `list-label` `list-label-selected` `list-detail-label` `list-detail-label-selected` |
-| The list of pages at the side of a window | `source-list` `side-item` `side-item-selected` |
+| The list of pages at the side of a window | `source-list` `sidebar` (all of the pane at the side, where `pt-safe` makes it begin below a toolbar) `side-item` `side-item-selected` |
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `sheet-title` (its heading, which can be `hidden` if there is a title bar) `popover` |

@@ -335,6 +335,8 @@ list-header-line = "bg-[#dedfe1]"
 list-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 list-selected-inactive = "bg-linear-to-b from-[#f8f8f8] to-[#e5e5e5] border-[#d9d9d9] inside-fg-normal"
 source-list = "bg-field"
+# It begins below the glass
+sidebar = "pt-safe"
 side-item = "rounded-[3px] border border-transparent"
 side-item-selected = "bg-linear-to-b from-[#ebf4fe] to-[#cfe4fe] border-[#84acdd] edge-[#ffffff80] inside-fg-normal"
 status-bar = "bg-[#f1f5fb] border-t border-[#d7dee8]"

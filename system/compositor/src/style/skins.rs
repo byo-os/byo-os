@@ -518,6 +518,8 @@ const WIDGETS: &[(&str, &str)] = &[
     // What a sheet is about, at its top. It isn't needed below a title bar, with `sheet-look=window`.
     ("sheet-title", ""),
     ("source-list", ""),
+    // All of the pane of a `navigation-view` that this is in
+    ("sidebar", ""),
     ("side-item", "rounded-lg"),
     ("side-item-selected", "bg-control"),
     ("tab-page", ""),

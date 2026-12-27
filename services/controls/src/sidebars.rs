@@ -386,7 +386,9 @@ impl Side {
             ("shield", vec![class(over)]),
             (
                 "inner",
-                vec![class(format!("{inner} h-full shrink-0 flex-col"))],
+                vec![class(format!(
+                    "{inner} h-full shrink-0 flex-col skin-sidebar"
+                ))],
             ),
             ("content", content),
             ("grip", vec![class(grip)]),

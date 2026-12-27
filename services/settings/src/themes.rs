@@ -1338,6 +1338,10 @@ fn is_fine(skin: &str, class: &str) -> bool {
     if skin == "sheet-title" && class == "hidden" {
         return true;
     }
+    // What is in it knows about that, so nothing is lost.
+    if skin == "sidebar" && class == "pt-safe" {
+        return true;
+    }
     let mut class = class;
     // Values in brackets have no colon.
     while let Some((variant, rest)) = class.split_once(':') {
