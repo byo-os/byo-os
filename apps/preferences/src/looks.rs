@@ -5,7 +5,7 @@ use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::{card, row, select, slider, swatch, switch, wide_row};
+use crate::parts::{card, ring, row, select, slider, swatch, switch, wide_row};
 use crate::settings::Settings;
 use crate::themes::{Themes, accents};
 
@@ -70,18 +70,14 @@ fn preview(scheme: &str, label: &str, is_chosen: bool, page: &mut Page) {
         "dark" => ("bg-slate-800", "bg-zinc-900", "bg-zinc-700", "bg-zinc-500"),
         _ => ("bg-sky-200", "bg-zinc-50", "bg-zinc-200", "bg-zinc-400"),
     };
-    let ring = if is_chosen {
-        "border-accent"
-    } else {
-        "border-line"
-    };
+    let border = ring(is_chosen);
     let part = |name: &str| format!("{scheme}-{name}");
     page.press(
         &format!("scheme-{scheme}"),
         "flex flex-col items-center gap-1",
         |page| {
             let class =
-                format!("w-[96px] h-[60px] rounded-lg border-2 {ring} {back} p-2 overflow-clip");
+                format!("w-[96px] h-[60px] rounded-lg border-2 {border} {back} p-2 overflow-clip");
             page.view(&part("back"), &class, |page| {
                 let class = format!("w-full h-full rounded {window} flex flex-col overflow-clip");
                 page.view(&part("window"), &class, |page| {

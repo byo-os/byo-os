@@ -196,6 +196,7 @@ bubble = "rounded-control bg-control border border-black edge-[#dddddd_#777777,#
 bubble-solid = "bg-control inside-fg-normal"
 bubble-disabled = "bg-control border-[#888888] edge-none"
 bubble-solid-disabled = "bg-control border-[#888888] edge-none"
+picture-chosen = "border-fg"
 bubble-accent = "bg-selected"
 bubble-danger = "bg-control"
 bubble-quiet = "bg-control"

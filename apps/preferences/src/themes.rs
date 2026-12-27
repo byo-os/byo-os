@@ -6,7 +6,7 @@ use byo_kit::out::val;
 use byo_kit::page::Page;
 use byo_kit::props::{get, has};
 
-use crate::parts::stacked_row;
+use crate::parts::{ring, stacked_row};
 
 pub const OBSERVED: &str = "desktop-theme";
 
@@ -136,10 +136,7 @@ fn preview(i: usize, name: &str, theme: &[Prop], is_chosen: bool, page: &mut Pag
         let radius = get(theme, name).and_then(|r| r.parse::<f64>().ok());
         val("border-radius", (radius.unwrap_or(0.0) * share).to_string())
     };
-    let ring = match is_chosen {
-        true => "border-accent",
-        false => "border-line",
-    };
+    let border = ring(is_chosen);
     let part = |name: &str| format!("style-{i}-{name}");
     let surface = color("surface", "#fafafa");
     let bar = color("titlebar", "#e4e4e7");
@@ -149,7 +146,7 @@ fn preview(i: usize, name: &str, theme: &[Prop], is_chosen: bool, page: &mut Pag
     let class = "flex flex-col items-center gap-1 w-[110px]";
     page.press(&format!("style-{i}"), class, |page| {
         let class = format!(
-            "w-[96px] h-[60px] shrink-0 rounded-lg rounded-always border-2 {ring} p-2 overflow-clip"
+            "w-[96px] h-[60px] shrink-0 rounded-lg rounded-always border-2 {border} p-2 overflow-clip"
         );
         let props = [
             val("class", class),

@@ -199,6 +199,7 @@ bubble = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-n
 bubble-solid = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-normal"
 bubble-disabled = "bg-control"
 bubble-solid-disabled = "bg-control edge-[edge-light_edge-darker,control_edge-dark]"
+picture-chosen = "border-fg"
 bubble-accent = "edge-[black,edge-light_edge-darker,control_edge-dark]"
 bubble-danger = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-normal"
 bubble-quiet = "bg-control edge-[edge-light_edge-darker,control_edge-dark] inside-fg-normal"

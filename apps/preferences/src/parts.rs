@@ -108,6 +108,14 @@ pub fn swatch(
     });
 }
 
+/// The border of one of several pictures to choose from
+pub fn ring(is_chosen: bool) -> &'static str {
+    match is_chosen {
+        true => "skin-picture-chosen",
+        false => "skin-picture",
+    }
+}
+
 /// A small screen with something on it, to choose from several. What is in it is placed by `class`.
 pub fn picture(
     id: &str,
@@ -117,13 +125,10 @@ pub fn picture(
     page: &mut Page,
     inside: impl FnOnce(&mut Page),
 ) {
-    let ring = match is_chosen {
-        true => "border-accent",
-        false => "border-line",
-    };
+    let border = ring(is_chosen);
     page.press(id, "flex flex-col items-center gap-1", |page| {
         let class = format!(
-            "relative w-[76px] h-[50px] shrink-0 rounded-lg border-2 {ring} {SCREEN} \
+            "relative w-[76px] h-[50px] shrink-0 rounded-lg border-2 {border} {SCREEN} \
              flex overflow-clip pointer-events-none {class}"
         );
         page.view(&format!("{id}-screen"), &class, inside);

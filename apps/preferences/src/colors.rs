@@ -7,7 +7,7 @@ use byo_kit::out::{flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::get;
 
-use crate::parts::{button, card, row, stacked_row};
+use crate::parts::{button, card, ring, row, stacked_row};
 
 /// What the colors are called, in the order that `desktop-theme` has them in
 const ROLES: [&str; 14] = [
@@ -223,12 +223,9 @@ fn gradient(from: &str, to: &str) -> Prop {
 fn small(i: usize, colors: &[String], is_chosen: bool, page: &mut Page) {
     let color = |role: &str| of(colors, role);
     let part = |name: &str| format!("combo-{i}-{name}");
-    let ring = match is_chosen {
-        true => "border-accent",
-        false => "border-line",
-    };
+    let border = ring(is_chosen);
     let class = format!(
-        "w-[72px] h-[48px] shrink-0 border-2 {ring} p-1.5 overflow-clip pointer-events-none"
+        "w-[72px] h-[48px] shrink-0 border-2 {border} p-1.5 overflow-clip pointer-events-none"
     );
     let back = [
         val("class", class),

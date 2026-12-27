@@ -434,9 +434,9 @@ impl Look {
         }
     }
 
-    /// Title bars have the icon of the app, or of a file, before the title.
+    /// Title bars have the icon of the app before the title. That of a file is there in any case.
     pub fn has_icons(&self) -> bool {
-        self.title_left || self.signs == Signs::Boxes
+        self.title_left && self.signs != Signs::Boxes
     }
 
     /// Height of the title bars

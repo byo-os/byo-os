@@ -138,6 +138,9 @@ const WIDGETS: &[(&str, &str)] = &[
         "bubble-quiet",
         "bg-black/15 dark:bg-black/45 mirror-50 film-20",
     ),
+    // The border of what one chooses by a picture of it, such as a theme
+    ("picture", "border-line"),
+    ("picture-chosen", "border-accent"),
     // What isn't in a toolbar, such as a key of the calculator, if the theme has nothing around bubbles
     ("bubble-raised", ""),
     (

@@ -381,7 +381,7 @@ fn desktop_dock_and_windows() {
     t.send("!activate 5 to-dock");
     let out = t.send("!pointerdown 6 pick-dock-position-left !change 4 bar-logo checked=true");
     has(&out, ".set set-dock-position value=left");
-    has(&out, "border-accent");
+    has(&out, "skin-picture-chosen");
     has(&out, ".set set-panel-logo value=color");
     let out = t.send("!change 5 opt-dock-autohide checked=true");
     has(&out, ".set set-dock-autohide value=true");

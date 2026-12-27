@@ -183,6 +183,7 @@ bubble = "rounded-control border border-transparent bg-transparent inside-fg-nor
 bubble-solid = "border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] inside-fg-normal"
 bubble-disabled = "bg-none bg-white/30 border-[#c9c7ba]/60 edge-none"
 bubble-solid-disabled = "bg-none bg-control border-[#c9c7ba] edge-none"
+picture-chosen = "border-fg"
 bubble-accent = "border-control-line bg-[linear-gradient(to_bottom,#ffffff_0%,#ecebe5_86%,#d8d0c4_100%)] edge-[#cee7ff_#89ade4,#bcd4f6_#98b8ea]"
 bubble-danger = "border-danger"
 bubble-quiet = "border-transparent bg-transparent"
