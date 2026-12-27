@@ -23,6 +23,7 @@ use byo_kit::keys::is_shortcut;
 use byo_kit::out::{SharedOut, val};
 use byo_kit::page::{Page, Parts};
 use byo_kit::props::{get, has, number};
+use byo_kit::{context, share};
 use calculator::{Calculator, Mode};
 use decimal::Decimal;
 use format::Style;
@@ -71,7 +72,9 @@ struct App {
     display: Parts,
     panel: Parts,
     pad: Parts,
-    rows: Vec<Parts>,
+    /// The mode that its keys are for, and whether there was another before
+    pad_mode: Option<Mode>,
+    has_switched: bool,
     side_look: String,
     tape_state: (usize, Option<usize>),
     items: Parts,
@@ -112,7 +115,8 @@ impl App {
             display: Parts::default(),
             panel: Parts::default(),
             pad: Parts::default(),
-            rows: Vec::new(),
+            pad_mode: None,
+            has_switched: false,
             side_look: "hidden".into(),
             tape_state: (0, None),
             items: Parts::default(),
@@ -297,6 +301,16 @@ impl App {
             return true;
         }
         match name {
+            "share" | "share-result" => {
+                let text = match name {
+                    "share" => self.calculator.copied_all(),
+                    _ => self.chosen_value().map(|(_, text)| text),
+                };
+                if let Some(text) = text {
+                    let what = vec![val("text", text)];
+                    self.page(|page| share::ask("share", "w", what, seat, page));
+                }
+            }
             "copy" => {
                 let text = self.calculator.copied();
                 self.copy(text, seat);
@@ -492,6 +506,33 @@ impl App {
                 if let Ok(bit) = rest.parse() {
                     self.calculator.toggle_bit(bit);
                 }
+                true
+            }
+            ("pop", "activate") => self.act(rest, seat),
+            ("popup", "close") => {
+                self.page(|page| page.remove("popup", "popup"));
+                true
+            }
+            ("share", "done" | "close") => {
+                self.page(|page| page.remove("share", "share"));
+                true
+            }
+            ("tape", "pointerdown") => {
+                let target = get(props, "target").unwrap_or_default();
+                let entry = target.rsplit("item-").next().unwrap_or_default();
+                let entry = entry.split('-').next().and_then(|id| id.parse().ok());
+                let has = |id: &u64| self.calculator.history.iter().any(|e| e.id == *id);
+                let entry = entry.filter(has);
+                if !context::is_wanted(props, "item-") || entry.is_none() {
+                    return false;
+                }
+                self.chosen = entry;
+                let items = [
+                    ("use-result", "Use", true),
+                    ("copy-result", "Copy", true),
+                    ("share-result", share::LABEL, true),
+                ];
+                self.page(|page| context::open("popup", props, &items, page));
                 true
             }
             ("tape", "range") => {

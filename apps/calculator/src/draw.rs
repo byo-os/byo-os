@@ -3,6 +3,7 @@
 use byo::Prop;
 use byo_kit::out::{flag, val};
 use byo_kit::page::{Page, Part, flag_if};
+use byo_kit::share;
 
 use super::{APP, App};
 use crate::calculator::{Calculator, Mode};
@@ -18,7 +19,14 @@ pub const TAPE: f64 = 220.0;
 pub type Item = (&'static str, &'static str, &'static str);
 const LINE: Item = ("-", "", "");
 pub const MENUS: [(&str, &[Item]); 5] = [
-    ("File", &[("close", "Close", "Ctrl+W")]),
+    (
+        "File",
+        &[
+            ("share", share::LABEL, ""),
+            LINE,
+            ("close", "Close", "Ctrl+W"),
+        ],
+    ),
     (
         "Edit",
         &[
@@ -108,7 +116,13 @@ pub fn window(app: &App, page: &mut Page) {
                 page.view("front", "flex-1 min-w-0 h-full flex-col", |page| {
                     page.view("display", "w-full flex-col shrink-0 px-4 pb-1.5", |_| ());
                     page.view("panel", "hidden", |_| ());
-                    page.view("pad", "w-full flex-1 min-h-0 flex-col px-3 pb-3", |_| ());
+                    page.view(
+                        "around-pad",
+                        "w-full flex-1 min-h-0 flex-col px-2 pb-2 -mt-1",
+                        |page| {
+                            page.view("pad", "relative w-full flex-1 min-h-0", |_| ());
+                        },
+                    );
                 });
                 page.view("side", "hidden", |page| {
                     let list = [
@@ -116,7 +130,13 @@ pub fn window(app: &App, page: &mut Page) {
                         val("item-height", "56"),
                         class("w-full flex-1 min-h-0"),
                     ];
-                    page.put("list-view", "tape", &list);
+                    let around = [
+                        class("w-full flex-1 min-h-0 flex-col"),
+                        val("events", "pointerdown"),
+                    ];
+                    page.put_with("view", "tape-box", &around, |page| {
+                        page.put("list-view", "tape", &list);
+                    });
                     let row = "w-full flex-row shrink-0 gap-1.5 p-3 border-t border-line-faint";
                     page.view("tape-buttons", row, |_| ());
                 });
@@ -179,6 +199,12 @@ fn bar(app: &App) -> Vec<Part> {
         })
     };
     let hidden = [flag("hidden")];
+    let share = Part::new("button", "do-share", |id, page| {
+        let mut props = share::props(app.calculator.copied().is_some());
+        // The simple one has no space for it, unless people want it there.
+        flag_if(&mut props, "hidden", mode == Mode::Regular);
+        page.put("button", id, &props);
+    });
     let chosen = [flag("selected")];
     let more = if app.has_tape { &chosen[..] } else { &[] };
     vec![
@@ -191,6 +217,7 @@ fn bar(app: &App) -> Vec<Part> {
             "Paste",
             &hidden,
         ),
+        share,
         button("tape", "sf:clock fd:document-open-recent", "History", more),
     ]
 }
@@ -416,8 +443,7 @@ fn key(app: &App, key: Key) -> Part {
         val("label", keys::label(calculator, key)),
         val("variant", "bubble"),
         val("size", size),
-        // All keys of a row are as wide and as high as each other.
-        class("flex-1 h-full min-w-0 p-0 rounded-full"),
+        class("w-full h-full min-w-0 p-0 rounded-full"),
     ];
     let is_quiet = matches!(name, "clear" | "sign" | "percent" | "backspace");
     if kind == Kind::Function || is_quiet {
@@ -435,34 +461,44 @@ fn key(app: &App, key: Key) -> Part {
     })
 }
 
+/// How keys get to their new places in another mode
+const GLIDE: &str = "left 260ms ease-in-out, top 260ms ease-in-out, width 260ms ease-in-out, \
+                     height 260ms ease-in-out, opacity 160ms ease-out";
+
+/// All keys, each at its place in a grid. Those that both modes have glide from one to the other, and the rest fades.
 fn pad(app: &mut App, page: &mut Page) {
     let mode = app.calculator.mode;
-    let rows = keys::of(mode);
-    let id = |row: usize| format!("row-{}-{row}", mode.name());
-    if !app.pad.has(&id(0)) {
-        // All keys go with the rows that they are in.
-        app.rows.clear();
-    }
+    app.has_switched |= app.pad_mode.replace(mode).is_some_and(|old| old != mode);
     // The bubbles reflect each other, so they need some space.
-    let gap = match mode {
-        Mode::Regular => "gap-2",
-        _ => "gap-1.5",
+    let space = match mode {
+        Mode::Regular => "p-1",
+        _ => "p-[3px]",
     };
-    let places = (0..rows.len()).map(|row| {
-        let above = match (row, mode) {
-            (0, _) => "",
-            (_, Mode::Regular) => "mt-2",
-            _ => "mt-1.5",
-        };
-        let look = format!("w-full flex-1 min-h-0 flex-row {gap} {above}");
-        Part::new("view", id(row), |id, page| page.view(id, &look, |_| ()))
-    });
-    app.pad.update("pad", places.collect(), page);
-    app.rows.resize_with(rows.len(), Default::default);
-    for (i, row) in rows.iter().enumerate() {
-        let keys = row.iter().map(|k| key(app, *k)).collect();
-        app.rows[i].update(&id(i), keys, page);
+    let part = |i: usize, count: usize| format!("{:.4}%", i as f64 * 100.0 / count as f64);
+    let rows = keys::of(mode);
+    let mut all = Vec::new();
+    for (y, row) in rows.iter().enumerate() {
+        for (x, one) in row.iter().enumerate() {
+            let button = key(app, *one);
+            let mut props = vec![
+                class(format!("absolute {space}")),
+                val("left", part(x, row.len())),
+                val("top", part(y, rows.len())),
+                val("width", part(1, row.len())),
+                val("height", part(1, rows.len())),
+                val("transition", GLIDE),
+                val("exit", "opacity-0"),
+            ];
+            // They are there at once in a new window.
+            if app.has_switched {
+                props.push(val("enter", "opacity-0"));
+            }
+            all.push(Part::new("view", format!("place-{}", one.0), |id, page| {
+                page.put_with("view", id, &props, |page| button.draw(page));
+            }));
+        }
     }
+    app.pad.update("pad", all, page);
 }
 
 fn tape(app: &mut App, page: &mut Page) {
@@ -537,7 +573,7 @@ fn menus(app: &App) -> Vec<Part> {
             .or_else(|| Base::by_name(name).map(|b| b == calculator.base)),
     };
     let is_possible = |name: &str| match name {
-        "copy" | "copy-all" => calculator.copied().is_some(),
+        "copy" | "copy-all" | "share" => calculator.copied().is_some(),
         "use-result" | "copy-result" => app.chosen.is_some(),
         "clear-tape" => !calculator.history.is_empty(),
         "degrees" | "radians" => mode == Mode::Scientific,

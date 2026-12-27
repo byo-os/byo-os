@@ -93,9 +93,23 @@ fn modes() {
     let out = t.send("!keydown 0 body key=2 mod-meta");
     assert!(out.contains("width=500 height=300"), "{out}");
     assert!(
-        out.contains("-view row-regular-0") && out.contains("+button key-sin"),
+        !out.contains("-view place-7") && out.contains("+button key-sin"),
         "{out}"
     );
+    // One that was there already gets another place, and new ones fade in.
+    let line = |out: &str, id: &str| {
+        let mut lines = out.lines();
+        lines
+            .find(|l| l.contains(&format!("+view place-{id} ")))
+            .unwrap()
+            .to_owned()
+    };
+    let seven = line(&out, "7");
+    assert!(
+        seven.contains("left=60.0000%") && seven.contains("top=20.0000%"),
+        "{seven}"
+    );
+    assert!(line(&out, "sin").contains("enter=opacity-0"), "{out}");
     let out = t.send("!press 0 key-sin");
     assert!(out.contains("sin(90)"), "{out}");
     let out = t.send("!change 0 mode value=programmer");
@@ -183,6 +197,28 @@ fn after_a_crash() {
     let out = t.send("+state draft text=\"12 × (3 + 4\"");
     assert!(
         out.contains("\"12 × (3 + 4\"") && out.contains("content=84"),
+        "{out}"
+    );
+}
+
+#[test]
+fn sharing() {
+    let mut t = Test::new();
+    t.type_in("1 / 8 =");
+    let out = t.send("!activate 0 menu-share seat=c:s");
+    let share = "+share share parent=w text=\"1 ÷ 8 = 0.125\" seat=c:s";
+    assert!(out.contains(share), "{out}");
+    assert!(t.send("!done 0 share").contains("-share share"));
+    t.send("!keydown 0 body key=b mod-ctrl !range 0 tape first=0 last=5");
+    let id = t.0.calculator.history[0].id;
+    let at = "button=2 client-x=5 client-y=6";
+    let out = t.send(&format!("!pointerdown 0 tape-box target=item-9999 {at}"));
+    assert!(!out.contains("+popup"), "{out}");
+    let out = t.send(&format!("!pointerdown 1 tape-box target=item-{id} {at}"));
+    assert!(out.contains("+menu-item pop-share-result"), "{out}");
+    let out = t.send("!activate 1 pop-share-result !close 0 popup");
+    assert!(
+        out.contains("+share share parent=w text=0.125") && out.contains("-popup popup"),
         "{out}"
     );
 }
