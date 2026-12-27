@@ -115,6 +115,24 @@ summary = "Fonts."
 texts = ["assets/fonts/LICENSE-LiberationFonts.txt"]
 
 [[entry]]
+name = "BYO Pixel Sans (W95FA)"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://fontsarena.com/w95fa-by-alina-sava/"
+summary = "A font made of pixels, for a theme."
+texts = ["assets/fonts/LICENSE-ByoPixelSans.txt"]
+
+[[entry]]
+name = "Signika"
+group = "art"
+license = "OFL-1.1"
+in = ["byo-compositor"]
+homepage = "https://github.com/googlefonts/Signika"
+summary = "A font, for a theme."
+texts = ["assets/fonts/LICENSE-Signika.txt"]
+
+[[entry]]
 name = "Noto fonts, Noto Color Emoji and BYO Symbols"
 group = "art"
 license = "OFL-1.1"

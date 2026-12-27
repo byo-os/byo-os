@@ -170,6 +170,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ),
     ("select-bubble-hover", "bg-control-hover/60"),
     ("select-button", ""),
+    ("select-label", ""),
     ("select-focus", ""),
     ("select-sign-up", "hidden"),
     ("select-sign-disabled", ""),
@@ -398,6 +399,7 @@ const WIDGETS: &[(&str, &str)] = &[
     ("menu-bar", "bg-surface"),
     ("menu-bar-item", "rounded"),
     ("menu-bar-item-active", "bg-control"),
+    ("menu-bar-label", "text-fg"),
     (
         "card",
         "rounded-xl shadow-lg bg-raised border border-line inside-fg-normal",

@@ -457,9 +457,11 @@ impl Form {
                         &self.part(&format!("shape{i}")),
                         &[class(look)],
                         |em| {
-                            for (name, size) in
-                                [("left", "shrink-0"), ("middle", "flex-1"), ("right", "shrink-0")]
-                            {
+                            for (name, size) in [
+                                ("left", "shrink-0"),
+                                ("middle", "flex-1"),
+                                ("right", "shrink-0"),
+                            ] {
                                 let skin = match name {
                                     "middle" => "tab".to_owned(),
                                     _ => format!("tab-{name}"),

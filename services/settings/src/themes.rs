@@ -19,7 +19,7 @@ const MOST_MISTAKES: usize = 50;
 const SCHEMES: [&str; 2] = ["light", "dark"];
 
 /// What is about how things are made, and its values. These are in the `appearance` object.
-const STRUCTURE: [(&str, &[&str]); 11] = [
+const STRUCTURE: [(&str, &[&str]); 12] = [
     ("titlebars", &["auto", "always"]),
     ("window-buttons", &["left", "right", "split"]),
     ("window-title", &["center", "left"]),
@@ -32,6 +32,7 @@ const STRUCTURE: [(&str, &[&str]); 11] = [
     ("stepper-look", &["sides", "stacked"]),
     // `true` is the same as `ends`.
     ("scroll-arrows", &["ends", "together"]),
+    ("pixel-fonts", &["auto", "always", "never"]),
 ];
 
 /// Sizes that are about that, with the least and the most that they can be, in pixels. The window daemon also keeps
@@ -120,7 +121,7 @@ const WORDS: [(&str, &[&str]); 2] = [
     ("effects", &["full", "flat"]),
 ];
 
-const FONTS: [&str; 2] = ["font", "monospace-font"];
+const FONTS: [&str; 4] = ["font", "bold-font", "pixel-font", "monospace-font"];
 
 /// What has to be read, what it is on, and how much contrast there has to be, as WCAG counts it
 const READABLE: [(&str, &str, f64); 13] = [

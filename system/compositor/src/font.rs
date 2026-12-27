@@ -52,6 +52,8 @@ struct HanFont {
 #[derive(Deserialize)]
 struct FontFamilyDef {
     name: String,
+    #[serde(rename = "pixel-size")]
+    pixel_size: Option<f32>,
     #[serde(default)]
     aliases: Vec<String>,
     variant: Vec<FontVariantDef>,
@@ -108,6 +110,8 @@ struct FontAxes {
 #[derive(Debug, Clone)]
 struct FontFamily {
     name: String,
+    /// The size that its pixels are whole ones at, if it is made of pixels
+    pixel_size: Option<f32>,
     variants: Vec<FontAxes>,
 }
 
@@ -160,7 +164,12 @@ impl FontStore {
                 })
                 .collect();
             let name = fam.name.clone();
-            families.insert(canonical.clone(), FontFamily { name, variants });
+            let family = FontFamily {
+                name,
+                pixel_size: fam.pixel_size,
+                variants,
+            };
+            families.insert(canonical.clone(), family);
 
             // Register aliases
             for alias in &fam.aliases {
@@ -301,6 +310,14 @@ impl FontStore {
             families.push(default.to_owned());
         }
         families
+    }
+
+    /// The nearest size at which the pixels of a font are whole ones on a display, or `None` if it
+    /// isn't made of pixels, or all of those are too different.
+    pub fn pixel_size(&self, family: &str, size: f32, density: f32) -> Option<f32> {
+        let unit = self.families.get(family)?.pixel_size?;
+        let new = (size * density / unit).round().max(1.0) * unit / density;
+        ((new - size).abs() <= size * 0.15).then_some(new)
     }
 
     /// Where characters of a text come from that its font doesn't have.
@@ -1102,6 +1119,20 @@ mod tests {
         );
         assert_eq!(store.families(Some("system-ui"), "inter"), ["inter"]);
         assert_eq!(store.families(None, "inter"), ["inter"]);
+    }
+
+    #[test]
+    fn pixels_are_whole_ones() {
+        let store = FontStore::from_toml(include_str!("../../../assets/fonts/fonts.toml"));
+        let size = |size, density| store.pixel_size("byo pixel sans", size, density);
+        assert_eq!(size(11.0, 1.0), Some(11.0));
+        assert_eq!(size(10.0, 1.0), Some(11.0));
+        assert_eq!(size(20.0, 1.0), Some(22.0));
+        assert_eq!(size(16.0, 1.0), None);
+        // Two pixels of the display for each, or three
+        assert_eq!(size(11.0, 2.0), Some(11.0));
+        assert_eq!(size(16.0, 2.0), Some(16.5));
+        assert_eq!(store.pixel_size("inter", 11.0, 1.0), None);
     }
 
     #[test]

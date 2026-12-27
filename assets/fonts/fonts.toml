@@ -305,6 +305,31 @@ italic = true
 # ---
 
 [[family]]
+name = "BYO Pixel Sans"
+# It is made of whole pixels at this size, and twice as large and so on.
+pixel-size = 11
+
+[[family.variant]]
+file = "fonts/pixel/ByoPixelSans-Regular.ttf"
+weight = 400
+
+[[family.variant]]
+file = "fonts/pixel/ByoPixelSans-Bold.ttf"
+weight = 700
+
+# ---
+
+[[family]]
+name = "Signika"
+
+[[family.variant]]
+file = "fonts/Signika.ttf"
+weight = 300
+max-weight = 700
+
+# ---
+
+[[family]]
 name = "Liberation Serif"
 aliases = ["LiberationSerif"]
 

@@ -152,7 +152,7 @@ impl Select {
                     true => "text-sm",
                     false => control_text(self.props.get("size").map_or("", String::as_str)),
                 };
-                let class = format!("{size} whitespace-nowrap {color}");
+                let class = format!("{size} whitespace-nowrap skin-select-label {color}");
                 let props = [
                     Prop::val("content", text.to_owned()),
                     Prop::val("class", class),

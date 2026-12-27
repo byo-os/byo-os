@@ -77,6 +77,7 @@ How things are made. If someone has set one of these themselves (`byo-settings w
 | `window-frame-top` | how much of that is above the title bar, if that is something else |
 | `scroll-bars` | `overlay`, or `always`, with their own space |
 | `scroll-arrows` | buttons at their ends: `ends` (or `true`) for one at each, or `together` for both at the bottom or right. With `ends`, dragging the thumb far away from the bar takes it back |
+| `pixel-fonts` | when text has the `pixel-font`: `auto`, `always` (also on sharp displays, with larger pixels) or `never` |
 | `menu-look` | `glass` or `plain` |
 | `group-look` | `card`, or `etched`: settings are closer together, in a box with the title in its line |
 | `switch-look` | `slide`, or `button`: one that stays down while it is on, with a light in it |
@@ -99,6 +100,8 @@ as in the compositor's `theme` objects, in pixels. GTK, Qt and Wine get these, t
 | `control-size`, `control-sm-size`, `control-lg-size`, `control-xl-size`, `check-size`, `item-size`, `track-size` | heights |
 | `control-padding`, `field-padding`, `item-padding`, `menu-padding`, `group-padding` | |
 | `font`, `monospace-font`, `font-size` | A list as in CSS. The first font that is there counts |
+| `bold-font` | for bold text, if it has another font |
+| `pixel-font` | One that is made of pixels, such as `BYO Pixel Sans`. Text has it on displays that aren't sharp (less than 1.5 pixels for each of ours), if its size is near one with whole pixels, such as 11 or 22. Otherwise, it has `font`, which should be about as wide. See `pixel-fonts` |
 | `corners` | `square`: nothing is round, except for what has the class `rounded-always` |
 | `effects` | `flat`: no bubbles, relief, soft shadows, or blur |
 
@@ -183,7 +186,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | Signs in buttons instead of a label, such as a cross | `button-sign` `button-sign-disabled` |
 | Switches as buttons, and the light in them | `switch-button` `switch-button-on` `switch-button-pressed` `switch-led` `switch-led-on` |
 | Settings, with a label for each | `form-group` `form-group-title` `form-group-note` `form-row` `form-separator` `form-label` `form-note` |
-| Choosing from a menu | `select` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
+| Choosing from a menu | `select` `select-label` `select-hover` `select-disabled` `select-bubble-hover` `select-focus` `select-button` `select-sign` `select-sign-disabled` `select-sign-up` (above the other one) |
 | Steppers | `stepper` `stepper-disabled` `stepper-button` `stepper-button-hover` `stepper-sign` `stepper-sign-disabled`. With `stacked`, also `stepper-value` (the number), `stepper-side` (around the buttons), `stepper-arrow` `stepper-arrow-up` `stepper-arrow-down` `stepper-arrow-disabled` |
 | Sliders and progress | `slider-track` `slider-fill` `slider-fill-hover` `slider-knob`, in it `slider-face`, which leaves 1 px of it free, and in that `slider-grip`; `slider-ticks` below it, with one `slider-tick` for each step, `progress-track` `progress-fill` `progress-fill-error` `progress-fill-paused` |
 | One of several | `segmented` `segmented-item` `segmented-hover` `segmented-selected` `segmented-label` `segmented-label-hover` `segmented-label-selected` `tab-bar` `tab` `tab-hover` `tab-selected` `tab-label` `tab-label-hover` `tab-label-selected` |
@@ -194,7 +197,7 @@ its line, and the settings show the first one. The rest of the file counts.
 | With `folder`: the page below `tabs`, and the sides of a tab | `tab-page` `tab-left` `tab-left-hover` `tab-left-selected` `tab-right` `tab-right-hover` `tab-right-selected` |
 | The line at the bottom of a window, and the parts of it | `status-bar` `status-field` |
 | Around others | `card` `group-box` `separator` `tooltip` `alert` `sheet` `popover` |
-| Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` |
+| Menus | `menu` `menu-plain` `menu-item` `menu-item-active` `menu-item-plain` `menu-item-label` `menu-item-label-danger` `menu-item-label-disabled` `menu-item-label-active` `menu-item-keys` `menu-item-keys-disabled` `menu-item-keys-active` `menu-arrow` `menu-arrow-active` `menu-arrow-disabled` (with `menu-look=plain`) `menu-separator` `menu-bar` `menu-bar-item` `menu-bar-item-active` `menu-bar-label` |
 | Dock and launcher | `dock` `dock-item` `launcher` |
 | Windows | `window` `window-active` `window-content` `window-content-line` `window-frame` `window-frame-active` `titlebar` `titlebar-active` `titlebar-lines` `titlebar-lines-active` `titlebar-text` `titlebar-text-active` |
 | Their buttons, as squares and boxes | `window-button` `window-button-inactive` `window-button-hover` `window-button-pressed` `window-sign` `window-sign-inactive` |

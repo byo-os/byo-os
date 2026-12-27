@@ -252,9 +252,8 @@ fn title(title: &byo_kit::bar::Title, number: u32, is_open: bool, look: &Look) -
     let commands = format!(
         "+view {id} events=pointerdown
             class=\"flex items-center flex-none h-6 px-2 skin-menu-bar-item {back}\" {{
-            +text {id}-t content={} class=\"text-sm whitespace-nowrap {weight} {}\" }}",
-        quote(title.label),
-        look.text
+            +text {id}-t content={} class=\"text-sm whitespace-nowrap {weight} skin-menu-bar-label\" }}",
+        quote(title.label)
     );
     Part::new(id, commands)
 }

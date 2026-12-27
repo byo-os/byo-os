@@ -287,7 +287,7 @@ theirs in the window, too.
 | `text-scale`     | How much larger text should be, such as `1.2`. The compositor does that by itself |
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `pointer-size`   | How much larger the mouse pointer is, up to `4`        |
 | `pointer-color`  | Its color. Otherwise it is black, with a white outline |
 | `pointer-shake`  | With `off`, it doesn't get larger when it is shaken    |

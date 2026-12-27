@@ -4,6 +4,7 @@
 use std::sync::Arc;
 
 use bevy::prelude::*;
+use bevy::window::PrimaryWindow;
 use byo::{FromProps, Prop};
 
 use super::look::{Look, Palette, PaletteProps, SkinProps};
@@ -27,8 +28,22 @@ pub struct Theme {
     /// How much larger all text is
     pub text_scale: f32,
     pub has_reduced_motion: bool,
+    /// How many pixels of the display one of ours has
+    pub density: f32,
+    pixel_fonts: PixelFonts,
     /// What someone's theme says, if there is one
     look: Option<Arc<Look>>,
+}
+
+/// When text has the `pixel-font` of a theme
+#[derive(Debug, Clone, Copy, PartialEq, Default)]
+enum PixelFonts {
+    /// On displays that aren't sharp enough for smooth ones to look good
+    #[default]
+    Auto,
+    /// On others, too, with larger pixels
+    Always,
+    Never,
 }
 
 /// blue-500
@@ -41,6 +56,8 @@ const DEFAULT: Theme = Theme {
     has_contrast: false,
     text_scale: 1.0,
     has_reduced_motion: false,
+    density: 1.0,
+    pixel_fonts: PixelFonts::Auto,
     look: None,
 };
 
@@ -150,6 +167,21 @@ impl Theme {
     /// The font of text that doesn't say otherwise, as in `font-family`
     pub fn font(&self) -> Option<&str> {
         self.palette()?.font.as_deref()
+    }
+
+    /// The font of bold text that doesn't say otherwise
+    pub fn bold_font(&self) -> Option<&str> {
+        self.palette()?.bold_font.as_deref().or(self.font())
+    }
+
+    /// The font made of pixels, if it is the time for it
+    pub fn pixel_font(&self) -> Option<&str> {
+        let is_shown = match self.pixel_fonts {
+            PixelFonts::Auto => self.density < 1.5,
+            PixelFonts::Always => true,
+            PixelFonts::Never => false,
+        };
+        self.palette()?.pixel_font.as_deref().filter(|_| is_shown)
     }
 
     pub fn monospace_font(&self) -> Option<&str> {
@@ -425,6 +457,7 @@ pub struct AppearanceProps {
     pub contrast: Option<String>,
     pub text_scale: Option<f32>,
     pub reduced_motion: bool,
+    pub pixel_fonts: Option<String>,
     /// How much larger the mouse pointer is
     pub pointer_size: Option<f32>,
     pub pointer_color: Option<ByoColor>,
@@ -439,7 +472,7 @@ pub struct AppearanceProps {
 pub struct Made(pub u64);
 
 impl Theme {
-    fn new(props: &AppearanceProps, look: Option<Arc<Look>>) -> Self {
+    fn new(props: &AppearanceProps, density: f32, look: Option<Arc<Look>>) -> Self {
         let is_light = props.color_scheme.as_deref() == Some("light");
         let only = look.as_ref().and_then(|look| look.is_light);
         Self {
@@ -453,6 +486,12 @@ impl Theme {
             has_contrast: props.contrast.as_deref() == Some("high"),
             text_scale: props.text_scale.unwrap_or(1.0).clamp(0.5, 3.0),
             has_reduced_motion: props.reduced_motion,
+            density,
+            pixel_fonts: match props.pixel_fonts.as_deref() {
+                Some("always") => PixelFonts::Always,
+                Some("never") => PixelFonts::Never,
+                _ => PixelFonts::Auto,
+            },
             look,
         }
     }
@@ -474,6 +513,7 @@ pub fn update_theme(
     palettes: Query<(&PaletteProps, &Made)>,
     skins: Query<(&SkinProps, &Made)>,
     changed: Query<(), Or<(Changed<PaletteProps>, Changed<SkinProps>)>>,
+    display: Query<&Window, With<PrimaryWindow>>,
     mut gone: (
         RemovedComponents<PaletteProps>,
         RemovedComponents<SkinProps>,
@@ -492,10 +532,11 @@ pub fn update_theme(
         let new = || Arc::new(Look::new(sorted(palettes.iter()), sorted(skins.iter())));
         *look = has_any.then(new);
     }
+    let density = display.single().map_or(1.0, Window::scale_factor);
     let last = sorted(appearances.iter()).last();
     let theme = match last {
-        Some(props) => Theme::new(props, look.clone()),
-        None => Theme::new(&AppearanceProps::default(), look.clone()),
+        Some(props) => Theme::new(props, density, look.clone()),
+        None => Theme::new(&AppearanceProps::default(), density, look.clone()),
     };
     if theme == *shown.get_or_insert(DEFAULT) {
         return;
@@ -556,6 +597,30 @@ mod tests {
     }
 
     #[test]
+    fn pixels_only_where_they_look_good() {
+        let props = [
+            Prop::val("font", "A"),
+            Prop::val("pixel-font", "P"),
+            Prop::val("bold-font", "B"),
+        ];
+        let palette = PaletteProps::from_props(&props);
+        let look = Arc::new(Look::new([&palette].into_iter(), [].into_iter()));
+        let theme = |fonts: &str, density| {
+            let props = AppearanceProps {
+                pixel_fonts: Some(fonts.to_owned()),
+                ..Default::default()
+            };
+            Theme::new(&props, density, Some(look.clone()))
+        };
+        assert_eq!(theme("auto", 1.0).pixel_font(), Some("P"));
+        assert_eq!(theme("auto", 2.0).pixel_font(), None);
+        assert_eq!(theme("always", 2.0).pixel_font(), Some("P"));
+        assert_eq!(theme("never", 1.0).pixel_font(), None);
+        assert_eq!(theme("auto", 1.0).bold_font(), Some("B"));
+        assert_eq!(DEFAULT.pixel_font(), None);
+    }
+
+    #[test]
     fn without_a_color_it_is_multicolor() {
         for (accent, is_multicolor) in
             [("multicolor", true), ("#ec4899", false), ("#3b82f6", false)]
@@ -563,7 +628,7 @@ mod tests {
             // Something else was chosen before.
             let mut props = AppearanceProps::from_props(&[Prop::val("accent", "#ff0000")]);
             props.apply_props(&[Prop::val("accent", accent)]);
-            let theme = Theme::new(&props, None);
+            let theme = Theme::new(&props, 1.0, None);
             assert_eq!(theme.is_multicolor(), is_multicolor, "{accent}");
             let gray = theme.color("control-hover").unwrap().with_alpha(0.6);
             assert_eq!(theme.color("highlight") == Some(gray), is_multicolor);
@@ -589,7 +654,7 @@ mod tests {
         let look = Look::new([&palette].into_iter(), std::iter::empty());
         // It has only one scheme, so everything has that.
         let dark = AppearanceProps::default();
-        let theme = Theme::new(&dark, Some(Arc::new(look)));
+        let theme = Theme::new(&dark, 1.0, Some(Arc::new(look)));
         assert!(theme.is_light && theme.is_flat() && !theme.is_square());
         let color = |name| {
             theme
@@ -617,7 +682,7 @@ mod tests {
     /// Nobody can tell that there can be themes.
     #[test]
     fn without_a_palette_everything_is_as_usual() {
-        assert_eq!(Theme::new(&AppearanceProps::default(), None), DEFAULT);
+        assert_eq!(Theme::new(&AppearanceProps::default(), 1.0, None), DEFAULT);
         let empty = Theme {
             look: Some(Arc::new(Look::default())),
             ..DEFAULT

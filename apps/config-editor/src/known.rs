@@ -74,7 +74,7 @@ const fn key(
 }
 
 #[rustfmt::skip]
-static KEYS: [Known; 210] = [
+static KEYS: [Known; 211] = [
     key("agents", "agent", "''", &[],
         "The agent of new sessions. Without one, it is that of the last session."),
     key("agents", "folder", "''", &[],
@@ -127,6 +127,8 @@ static KEYS: [Known; 210] = [
         "With “always”, scroll bars take space next to the content. Without a value, the theme decides."),
     key("appearance", "scroll-arrows", "''", &["", "ends", "together"],
         "Scroll bars have arrows, one at each end or both at one. Without a value, the theme decides."),
+    key("appearance", "pixel-fonts", "''", &["", "auto", "always", "never"],
+        "Themes can have fonts made of pixels. With “always”, they are also on sharp displays, with larger pixels. Without a value, the theme decides."),
     key("appearance", "menu-look", "''", &["", "glass", "plain"],
         "With “plain”, one can’t see through menus. Without a value, the theme decides."),
     key("appearance", "group-look", "''", &["", "card", "etched"],

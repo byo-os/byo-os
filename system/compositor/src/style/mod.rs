@@ -860,14 +860,35 @@ fn text_style(
     let theme = theme::current();
     let size = resolved.font_size.unwrap_or(DEFAULT_FONT_SIZE) * theme.text_scale;
     let style = resolved.font_style.as_ref();
-    let query = FontQuery {
+    let mut query = FontQuery {
         weight: resolved.font_weight.as_ref().map_or(400, |w| w.0),
         style: style.map_or(FontStyleRequest::Normal, |s| s.0),
         stretch: resolved.font_stretch.as_ref().map_or(100.0, |s| s.0),
     };
     let usual = &font_store.default_text_family;
-    let family = resolved.font_family.as_deref().or(theme.font());
-    let families = font_store.families(family, usual);
+    let is_bold = query.weight >= 600;
+    let of_theme = if is_bold {
+        theme.bold_font()
+    } else {
+        theme.font()
+    };
+    let family = resolved.font_family.as_deref();
+    let mut families = font_store.families(family.or(of_theme), usual);
+    let mut size = size;
+    // There are no slanted ones of these.
+    let is_upright = query.style == FontStyleRequest::Normal;
+    if let Some(name) = theme
+        .pixel_font()
+        .filter(|_| family.is_none() && is_upright)
+    {
+        let first = font_store.families(Some(name), usual).swap_remove(0);
+        if let Some(new) = font_store.pixel_size(&first, size, theme.density) {
+            size = new;
+            families.insert(0, first);
+            // They only have two.
+            query.weight = if is_bold { 700 } else { 400 };
+        }
+    }
     let variations = resolved.font_variation_settings.as_deref();
     let font = TextFont {
         font: font_store.font_source(&families, &query, content, lang, asset_server),

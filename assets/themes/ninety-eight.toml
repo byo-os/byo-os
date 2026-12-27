@@ -86,9 +86,10 @@ field-padding = 5
 item-padding = 6
 menu-padding = 3
 group-padding = 6
-font = "W95FA, Liberation Sans"
+font = "Liberation Sans"
+pixel-font = "BYO Pixel Sans"
 monospace-font = "Liberation Mono"
-font-size = 12
+font-size = 11
 
 [skins]
 # Buttons

@@ -55,6 +55,10 @@ pub struct Palette {
     colors: HashMap<String, Color>,
     lengths: HashMap<String, f32>,
     pub font: Option<String>,
+    /// For bold text, if that has another one
+    pub bold_font: Option<String>,
+    /// One made of pixels, for displays that show it well
+    pub pixel_font: Option<String>,
     pub monospace_font: Option<String>,
     /// All corners are, unless they have the class `rounded-always`.
     pub is_square: bool,
@@ -88,6 +92,8 @@ impl Palette {
             font.map(str::to_owned)
         };
         self.font = font("font").or(self.font.take());
+        self.bold_font = font("bold-font").or(self.bold_font.take());
+        self.pixel_font = font("pixel-font").or(self.pixel_font.take());
         self.monospace_font = font("monospace-font").or(self.monospace_font.take());
         self.is_square = props
             .get("corners")
