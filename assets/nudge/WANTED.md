@@ -30,7 +30,6 @@ simpler there, not only smaller. They are shown on light and dark backgrounds.
 | `org.byo.DeviceInfo` | **Device Info.** A computer chip or an open computer with a magnifying glass | The same as any computer (🖥) |
 | `org.byo.Passwords` | **Passwords.** Several keys on a ring, or a key in front of a safe | The same as any password (🔑) |
 | `org.byo.CharacterMap` | **Character Map.** Keys or tiles with letters of several scripts and a symbol, such as Ω, あ, é and ★ | 🔣 |
-| `org.byo.ColorMeter` | **Color Meter.** An eyedropper over a few large pixels in different colors, as below a magnifying glass, or a small gauge with a colored scale. Not crayons | That of the panel with colors (crayons) |
 | `x-office-calendar-blank` | The calendar of 📅 without a month and a day, so that we can write today's on it | It always is 17 July |
 
 ## 3. Licenses

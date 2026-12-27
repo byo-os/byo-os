@@ -21,7 +21,8 @@ mit=4bbb49d089e73132a9a98ca082f7b791cab8edcb1c4b74372617d3fd2a26fb53
 newest=https://raw.githubusercontent.com/coreh/emoji-font/bcf0d1c693bdb31eabb9ce7a070d04b523664ec4/dist
 signs=https://raw.githubusercontent.com/coreh/emoji-font/1e33d1040347f7d73a81d71d2b09d2df120b650f/dist
 symbols=7430c22d04a3210fd48f165c91e685315c3cf8c643c205a83aad6efaee3244ab
-icons=172e3e594702e8f0a6bebe78deac7af4d3a404015d0152c744fe7d7b9adefc08
+apps=https://raw.githubusercontent.com/coreh/emoji-font/bc4ad4982fbbb4a1ddb7157dd8f64dd1962e5f44/dist
+icons=9330d8cbdbfbb43be7bf4914bd47868bb1cc76b6165ea5880f2ee5e0964c543c
 crayons=8d7067e86155c26caf2d51ca632a33ed68199310f5eec3e8f81520e8b8780f73
 games=dd8c6329995ca7df144f3a358115108a9874a07781571e269f3be53d64d34416
 wine=d366f3a85a3cb89575942cd418915e2f889c84758175ef6ec54dd2fdd16e1b32
@@ -126,7 +127,7 @@ if ! is "$font" "$dir/NudgeEmoji.ttf"; then
   mv "$part/NudgeEmoji.ttf" "$dir/NudgeEmoji.ttf"
 fi
 if [ "$(cat "$dir/icons/version" 2>/dev/null)" != "$icons" ]; then
-  get "$icons" NudgeIcons.tar.xz "$newest"
+  get "$icons" NudgeIcons.tar.xz "$apps"
   unpack "$part/NudgeIcons.tar.xz" "$icons" icons index.theme
 fi
 if [ "$(cat "$dir/symbols/version" 2>/dev/null)" != "$symbols" ]; then

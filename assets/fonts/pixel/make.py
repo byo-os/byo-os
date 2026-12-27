@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Make ByoPixelSans-Regular.ttf and -Bold.ttf, for the theme Ninety-Eight. They are W95FA, whose
+"""Make ByoPixelSans-Regular.ttf and -Bold.ttf, for the theme Redmond Classic. They are W95FA, whose
 pixels are a bit off the grid, with all of them in whole ones at a size of 11 pixels. The bold one is
 the regular one twice, one pixel apart, as it was done in those days.
 

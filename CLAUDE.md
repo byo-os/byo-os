@@ -734,6 +734,9 @@ See [`services/windows/WINDOWS.md`](services/windows/WINDOWS.md).
 
 A dialog about one window is a `sheet` of it, which hangs below its toolbar.
 
+A window about a file says so with `path`. In a toolbar, its title is a `document-title`, with an icon that can be dragged. What opens
+files passes on `from`, so that windows come out of icons.
+
 With `decorations=overlay`, the content fills the window, and the buttons are on top of it. What
 covers something is its safe area, which all that is inside inherits: use classes such as `pb-safe` and
 `px-safe-top-or-2` instead of numbers. See
