@@ -1,0 +1,27 @@
+<!-- org.byo.Agenda | x-office-calendar | event, appointment, date, week, month, ics, birthday, alert -->
+# Calendar
+
+Plan events, repeat them, and get an alert before they start.
+
+## Add an event
+
+Press ⌘N, or drag over the time in the day or week view. Enter a title, the time, and whatever else you need: a place, an alert, or how often the event repeats.
+
+To move an event, drag it to another time or day. If it repeats, you can change only this event, this and all following ones, or all.
+
+## Go to a date
+
+| Keys | Action |
+|---|---|
+| ⌘1, ⌘2, ⌘3 | Day, week or month |
+| ⌘T | Today |
+| ⌘← and ⌘→ | Previous or next |
+| ⌘F | Find events |
+
+## Several calendars
+
+Press ⇧⌘N to add a calendar, such as one for work. Click a calendar in the sidebar to hide or show its events.
+
+## Import events
+
+Choose *File › Import…*, and select an `.ics` file. Events that you have already are updated.

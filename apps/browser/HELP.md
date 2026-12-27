@@ -1,0 +1,39 @@
+<!-- org.byo.Browser | web-browser | web, internet, website, tabs, bookmarks, history, downloads, private, web app -->
+# Browser
+
+Visit websites in tabs, and keep the ones that you need as bookmarks or apps.
+
+The engine of Browser is an early version of Ladybird. Many websites work, and some don’t yet.
+
+## Open a website
+
+Press ⌘L, type an address or what you are looking for, and press ↩.
+
+## Use tabs
+
+| Keys | Action |
+|---|---|
+| ⌘T | New tab |
+| ⌘W | Close the tab |
+| ⇧⌘T | Reopen a closed tab |
+| ⌃Tab, ⌃⇧Tab | Next or previous tab |
+| ⇧⌘\ | Show all tabs |
+
+To have the tabs at the side, choose *View › Show Tabs in Sidebar*.
+
+## Keep websites
+
+- To bookmark a page, press ⌘D.
+- To use a website like an app, with its own window and icon, choose *File › Install as App…*.
+
+## Browse privately
+
+Press ⇧⌘N for a private window. Browser keeps no history or cookies of it. Websites and your network can still see what you visit.
+
+## Downloads and history
+
+Press ⌘J for downloads, and ⇧⌘H for history.
+
+## Fill in a password
+
+Press ⇧⌘L to fill in a password from [Passwords](help:keyring).

@@ -1,0 +1,24 @@
+<!-- org.byo.Terminal | utilities-terminal | command line, shell, console, bash, ssh, man -->
+# Terminal
+
+Use the command line, in windows with tabs.
+
+## Use tabs
+
+Press ⌘T for a new tab, and ⇧⌘[ or ⇧⌘] to switch between tabs.
+
+## Copy and paste
+
+Press ⌘C and ⌘V. ⌃C still stops the running command. To clear the window, press ⌘K.
+
+## Learn about a command
+
+Open Help, and type the name of the command in the search field. Help shows the same manual pages as the command `man`, with links between them.
+
+## Type passwords safely
+
+Choose *Shell › Secure Keyboard Entry* to prevent other apps from reading what you type in Terminal.
+
+## Change the font and colors
+
+Press ⌘, for the settings. To change only the size of the text, press ⌘+ or ⌘-.

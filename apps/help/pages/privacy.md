@@ -1,0 +1,20 @@
+<!-- 6 | sf:hand.raised.fill fd:preferences-system-privacy | permissions, security, sandbox, lock, passwords, allow, internet -->
+# Privacy and permissions
+
+Decide what apps can use, and lock the screen when you are away.
+
+## What apps have to ask for
+
+Apps that aren’t part of BYO/OS ask before they use your calendars, contacts, mail or passwords, record the screen, or control other apps. To change an answer, open [Privacy and Security](byo-settings:privacy), and turn the permission on or off.
+
+## Apps in a sandbox
+
+An app in a sandbox can’t access your files or the internet unless you allow it. The page [Privacy and Security](byo-settings:privacy) shows which apps have one.
+
+## What goes over the internet
+
+Weather and the search in Maps ask before they send anything for the first time, and say what is sent to whom. Writing tools are off until you choose a provider in [Writing Tools](byo-settings:writing).
+
+## Lock the screen
+
+Press ⌃⌘Q. To choose when the screen locks by itself, open [Lock Screen](byo-settings:lock). [Passwords](help:keyring) locks together with the screen.
