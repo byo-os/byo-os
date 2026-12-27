@@ -536,9 +536,7 @@ fn empty() -> Vec<Part> {
     });
     let title = "text-lg font-semibold text-fg text-center w-full";
     let note = "text-sm text-fg-muted text-center w-full";
-    let about = "Agents such as Claude Code and Codex work in a folder on this computer. They can \
-                 read and change its files and run programs, so choose a folder that you have a \
-                 backup of.";
+    let about = "Agents such as Claude Code and Codex work on the files in a folder.";
     vec![
         icon,
         text("empty-title", "Start a Session", title),
@@ -818,8 +816,9 @@ fn sheet(app: &mut App, page: &mut Page) {
             agent,
             first,
             error,
+            has_info,
             ..
-        } => new_sheet(app, agent, first, error),
+        } => new_sheet(app, agent, first, error, *has_info),
         Sheet::SignIn {
             link,
             error,
@@ -869,7 +868,7 @@ fn error_text(error: &str) -> Option<Part> {
     (!error.is_empty()).then(|| text("sheet-error", error, ERROR))
 }
 
-fn new_sheet(app: &App, agent: &str, folder: &str, error: &str) -> Vec<Part> {
+fn new_sheet(app: &App, agent: &str, folder: &str, error: &str, has_info: bool) -> Vec<Part> {
     let line = |(i, agent): (usize, &Agent)| format!("{i}={}", agent.name.replace('\n', " "));
     let options: Vec<_> = app.agents.iter().enumerate().map(line).collect();
     let at = app.agents.iter().position(|a| a.id == agent);
@@ -897,41 +896,38 @@ fn new_sheet(app: &App, agent: &str, folder: &str, error: &str) -> Vec<Part> {
     let agent = at.map(|at| &app.agents[at]);
     let way = agent.and_then(|a| a.launch(None)).map(|(_, way)| way);
     let (command, note) = match (&way, agent) {
-        (Some(way), _) => {
-            let note = match way[0].as_str() {
-                "npx" | "uvx" => {
-                    "This agent isn’t installed. It will be downloaded and started with this command:"
-                }
-                _ => "The agent will be started with this command:",
-            };
-            (Agent::command(way), note.to_owned())
+        (Some(way), Some(agent)) => {
+            let is_loaded = matches!(way[0].as_str(), "npx" | "uvx");
+            let note = is_loaded.then(|| format!("{} will be downloaded.", agent.name));
+            (Agent::command(way), note)
         }
         (None, Some(agent)) => {
             let ways: Vec<_> = agent.ways.iter().map(|w| Agent::command(w)).collect();
-            let note = format!(
-                "{} isn’t installed. Once installed, it starts with:",
-                agent.name
-            );
-            (ways.join("\nor "), note)
+            let note = format!("{} isn’t installed.", agent.name);
+            (ways.join("\nor "), Some(note))
         }
-        (None, None) => (String::new(), "Choose an agent".to_owned()),
+        (_, None) => (String::new(), Some("Choose an agent".to_owned())),
     };
-    let mut all = vec![
-        select,
-        place,
-        text("new-note", &note, NOTE),
-        text("new-command", &command, MONO),
-        text(
-            "new-warning",
-            "The agent can read and change everything in this folder. Like any other program, it can also \
-             do things without going through this app.",
-            SMALL,
-        ),
-    ];
+    let mut all = vec![select, place];
+    all.extend(note.map(|note| text("new-note", &note, NOTE)));
+    let warning = "The agent can read and change files in this folder, and run programs.";
+    all.push(text("new-warning", warning, NOTE));
     all.extend(error_text(error));
-    let website = agent.map(|a| a.website.as_str()).filter(|w| !w.is_empty());
-    if let Some(website) = website.filter(|_| way.is_none()) {
-        all.push(text("new-website", &words::reveal(website), MONO));
+    if !command.is_empty() {
+        all.push(Part::new("view", "new-info", |id, page| {
+            page.view(id, "w-full flex-row", |page| {
+                let label = if has_info { "Less Info" } else { "More Info" };
+                let props = [val("label", label), val("variant", "ghost")];
+                page.put("button", "sheet-info", &props);
+            });
+        }));
+        if has_info {
+            all.push(text("new-command", &command, MONO));
+            let website = agent.map_or("", |a| a.website.as_str());
+            if !website.is_empty() {
+                all.push(text("new-website", &words::reveal(website), MONO));
+            }
+        }
     }
     all.push(space());
     let yes = if way.is_some() { "primary" } else { "" };

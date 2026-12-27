@@ -186,6 +186,8 @@ enum Sheet {
         /// What the field gets, which isn't what someone has typed since then
         first: String,
         error: String,
+        /// Whether it shows the command, too
+        has_info: bool,
     },
     SignIn {
         link: u64,
@@ -864,6 +866,7 @@ impl App {
             first: folder.clone(),
             folder,
             error: String::new(),
+            has_info: false,
         });
     }
 
@@ -1470,6 +1473,7 @@ impl App {
                 self.picks_folder = true;
                 self.pick("folder", "sheet");
             }
+            ("info", Some(Sheet::New { has_info, .. })) => *has_info = !*has_info,
             ("yes", Some(Sheet::New { .. })) => self.start_from_sheet(),
             (
                 "yes",
