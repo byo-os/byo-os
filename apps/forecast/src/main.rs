@@ -15,6 +15,7 @@ use std::time::Duration;
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::drags::Drags;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -101,7 +102,8 @@ struct App {
     note: String,
     consent: Option<Consent>,
     renaming: Option<String>,
-    drag: Option<(String, String)>,
+    /// The places that are dragged
+    drags: Drags<String>,
     /// The place that another one would be dropped at, and whether that is after it
     over: Option<(usize, bool)>,
     action: Option<&'static str>,
@@ -160,7 +162,7 @@ impl App {
             note: String::new(),
             consent: None,
             renaming: None,
-            drag: None,
+            drags: Drags::default(),
             over: None,
             action: None,
             opener: None,
@@ -590,18 +592,12 @@ impl App {
         self.next += 1;
         let id = format!("drag{}", self.next);
         self.page(|page| draw::dragged(&id, &place, seat, page));
-        self.drag = Some((id, place.id));
+        self.drags.add(id, place.id);
     }
 
     /// Where the place that is dragged is, if it is one of ours
     fn own_drag(&self, props: &[Prop]) -> Option<usize> {
-        let drag = get(props, "drag")?;
-        let id = match drag.split_once(':') {
-            Some((client, id)) if client == self.client => id,
-            Some(_) => return None,
-            None => drag,
-        };
-        let (_, place) = self.drag.as_ref().filter(|(own, _)| own == id)?;
+        let place = self.drags.get(get(props, "drag")?, &self.client)?;
         self.places.iter().position(|p| p.id == *place)
     }
 
@@ -625,7 +621,7 @@ impl App {
     fn drop(&mut self, id: &str, props: &[Prop]) {
         let (over, from) = (self.over(id, props), self.own_drag(props));
         self.over = None;
-        self.end_drag();
+        self.end_drag(get(props, "drag").unwrap_or_default());
         if let (Some((at, is_after)), Some(from)) = (over, from) {
             // Without the one that is dragged, those after it are one further up.
             let to = at + usize::from(is_after);
@@ -634,17 +630,16 @@ impl App {
         self.draw();
     }
 
-    fn end_drag(&mut self) {
-        if let Some((id, _)) = self.drag.take() {
+    fn end_drag(&mut self, id: &str) {
+        if let Some((id, _)) = self.drags.remove(id, &self.client) {
             self.page(|page| page.remove("drag", &id));
         }
     }
 
     /// The name, for other programs
     fn give(&self, target: &str, props: &[Prop]) -> Vec<Prop> {
-        let id = target.rsplit(':').next().unwrap_or(target);
-        let own = self.drag.as_ref().filter(|(own, _)| own == id);
-        let place = own.and_then(|(_, id)| self.places.iter().find(|p| p.id == *id));
+        let own = self.drags.get(target, &self.client);
+        let place = own.and_then(|id| self.places.iter().find(|p| p.id == *id));
         let Some(place) = place else {
             return vec![val("error", "failed")];
         };
@@ -810,10 +805,10 @@ impl App {
             }
             ("popup", "close") => self.page(|page| page.remove("popup", "popup")),
             ("share", "done" | "close") => self.page(|page| page.remove("share", "share")),
-            (_, "dragend") if self.drag.as_ref().is_some_and(|(d, _)| d == id) => {
+            (_, "dragend") if self.drags.get(id, &self.client).is_some() => {
                 // Whoever has taken it says so later.
                 if get(props, "action").is_none_or(str::is_empty) {
-                    self.end_drag();
+                    self.end_drag(id);
                 }
             }
             (_, "dragover") => return self.dragged_over(id, props),
@@ -947,7 +942,9 @@ impl App {
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }
-            Command::Message { kind, .. } if kind.as_str() == "dropped" => self.end_drag(),
+            Command::Message { kind, target, .. } if kind.as_str() == "dropped" => {
+                self.end_drag(&target);
+            }
             Command::Event {
                 kind,
                 seq,

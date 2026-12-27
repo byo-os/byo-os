@@ -18,6 +18,7 @@ use base64::Engine;
 use base64::prelude::BASE64_STANDARD;
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::drags::Drags;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{Image, SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -116,6 +117,8 @@ struct Given {
     kind: &'static str,
     /// Who has asked for it before that
     waiting: Vec<u64>,
+    /// The people, if it is dragged
+    people: Vec<String>,
 }
 
 /// What was asked for
@@ -198,10 +201,8 @@ struct Contacts {
     refused: Option<String>,
     /// The number or address with an open menu
     menu: Option<(usize, usize)>,
-    drag: Option<Given>,
+    drags: Drags<Given>,
     copied: Option<Given>,
-    /// The people that are dragged
-    dragged: Vec<String>,
     over: Option<usize>,
     action: Option<&'static str>,
     /// Whether everyone is exported, or only those that are chosen
@@ -269,9 +270,8 @@ impl Contacts {
             renaming: None,
             refused: None,
             menu: None,
-            drag: None,
+            drags: Drags::default(),
             copied: None,
-            dragged: Vec::new(),
             over: None,
             action: None,
             exports_all: false,
@@ -1104,6 +1104,7 @@ impl Contacts {
                 text: Some(text),
                 kind: TEXT,
                 waiting: Vec::new(),
+                people: Vec::new(),
             },
             seat,
         );
@@ -1123,6 +1124,7 @@ impl Contacts {
                 text: None,
                 kind: VCARD,
                 waiting: Vec::new(),
+                people: Vec::new(),
             },
             seat,
         );
@@ -1171,7 +1173,6 @@ impl Contacts {
         let Some(id) = self.person_at(row).map(|p| p.id.clone()) else {
             return;
         };
-        self.end_drag();
         // All that are chosen come along if it is one of them.
         let ids = match self.chosen.contains(&id) {
             true => self.chosen.clone(),
@@ -1186,18 +1187,19 @@ impl Contacts {
         self.page(|page| draw::dragged(&drag, &title, seat, page));
         let props = [val("ids", ids.join("\n"))];
         self.ask("export", &props, Asked::Export(drag.clone()));
-        self.dragged = ids;
-        self.drag = Some(Given {
-            id: drag,
+        let given = Given {
+            id: drag.clone(),
             text: None,
             kind: VCARD,
             waiting: Vec::new(),
-        });
+            people: ids,
+        };
+        self.drags.add(drag, given);
     }
 
-    fn end_drag(&mut self) {
-        if let Some(drag) = self.drag.take() {
-            self.page(|page| page.remove("drag", &drag.id));
+    fn end_drag(&mut self, id: &str) {
+        if let Some((id, drag)) = self.drags.remove(id, &self.client) {
+            self.page(|page| page.remove("drag", &id));
             self.refuse(drag.waiting);
         }
     }
@@ -1211,7 +1213,8 @@ impl Contacts {
 
     /// The vCard for something that others may be waiting for
     fn exported(&mut self, id: &str, text: Option<&str>) {
-        let mut given = self.drag.iter_mut().chain(&mut self.copied);
+        let given = self.drags.iter_mut().map(|(_, g)| g);
+        let mut given = given.chain(&mut self.copied);
         let Some(given) = given.find(|g| g.id == id) else {
             return;
         };
@@ -1231,7 +1234,8 @@ impl Contacts {
     /// Someone wants what is copied or dragged. Returns nothing if they have to wait.
     fn give(&mut self, seq: u64, target: &str, props: &[Prop]) -> Option<Vec<Prop>> {
         let id = target.rsplit(':').next().unwrap_or(target);
-        let mut given = self.drag.iter_mut().chain(&mut self.copied);
+        let given = self.drags.iter_mut().map(|(_, g)| g);
+        let mut given = given.chain(&mut self.copied);
         let Some(given) = given.find(|g| g.id == id) else {
             return Some(vec![val("error", "failed")]);
         };
@@ -1250,9 +1254,7 @@ impl Contacts {
 
     fn is_own_drag(&self, props: &[Prop]) -> bool {
         let drag = get(props, "drag").unwrap_or_default();
-        let (client, id) = drag.split_once(':').unwrap_or((self.client.as_str(), drag));
-        let own = self.drag.as_ref();
-        client == self.client && own.is_some_and(|d| d.id == id)
+        self.drags.get(drag, &self.client).is_some()
     }
 
     /// Where something would be dropped: one of the groups, or the list. Returns whether it can be.
@@ -1284,8 +1286,10 @@ impl Contacts {
             return self.draw();
         }
         if self.is_own_drag(props) {
-            let ids = std::mem::take(&mut self.dragged);
-            self.end_drag();
+            let drag = get(props, "drag").unwrap_or_default();
+            let own = self.drags.get(drag, &self.client);
+            let ids = own.map(|d| d.people.clone()).unwrap_or_default();
+            self.end_drag(drag);
             let at = index_of(id, "place-");
             match at.and_then(|at| self.sides().into_iter().nth(at)) {
                 Some(Side::Place(Place::Group(group))) => self.group(&ids, &group, true),
@@ -1617,10 +1621,10 @@ impl Contacts {
                     }
                 }
             }
-            (_, "dragend") if self.drag.as_ref().is_some_and(|d| d.id == id) => {
+            (_, "dragend") if self.drags.get(id, &self.client).is_some() => {
                 // Whoever has taken it says so later.
                 if get(props, "action").is_none_or(str::is_empty) {
-                    self.end_drag();
+                    self.end_drag(id);
                 }
             }
             (_, "dragover") => return self.dragged_over(id, props),
@@ -1763,7 +1767,9 @@ impl Contacts {
                         .batch(|em| em.response(kind.as_str(), seq, &answer));
                 }
             }
-            Command::Message { kind, .. } if kind.as_str() == "dropped" => self.end_drag(),
+            Command::Message { kind, target, .. } if kind.as_str() == "dropped" => {
+                self.end_drag(&target);
+            }
             Command::Event {
                 kind,
                 seq,

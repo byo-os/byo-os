@@ -178,7 +178,7 @@ What is chosen is in the domain `panel`: `tray-icons` is a list with `name=show`
 Icons can be dragged to another place. If there isn't enough space next to the menus, those on the left go behind an arrow, which
 opens them in a card. Icons can be dragged out of there, too, and then others go in.
 
-The dock is alike: apps and folders can be dragged, and one that only runs is kept if it is dropped among those that are. The
+The dock, which can also be a [taskbar](../apps/launcher/TASKBAR.md), is alike: apps and folders can be dragged, and one that only runs is kept if it is dropped among those that are. The
 apps are in the list `apps` of the domain `dock`, and `dock-entry` objects have the `name`, `label` and `order` of each.
 
 ## Menus
@@ -322,7 +322,7 @@ theirs in the window, too.
 | `icon-theme`     | The name of a folder with an icon theme                |
 | `theme`          | The ID of a [theme](../assets/themes/THEMES.md), if there is one |
 | `theme-accent`   | Which of its own [accent colors](../assets/themes/THEMES.md#accents) someone has chosen. `accent` is the color of that then |
-| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
+| `titlebars`, `window-buttons`, `window-title`, `window-signs`, `sheet-look`, `titlebar-height`, `window-button-width`, `window-button-height`, `window-frame-width`, `window-frame-top`, `scroll-bars`, `scroll-arrows`, `menu-look`, `group-look`, `switch-look`, `tab-look`, `stepper-look`, `select-look`, `pixel-fonts`, `dock-look`, `taskbar-height` | How that has things made, see [there](../assets/themes/THEMES.md#appearance) |
 | `overscroll`     | With `off`, what is scrolled stops at its ends, instead of going a bit further and coming back |
 | `toolbar-size`, `toolbar-md-size`, `toolbar-sm-size`, `tool-size` | How high the theme wants [toolbars](windows/WINDOWS.md#themes), and what is in them |
 | `dialog-padding`, `list-padding` | How much space the theme wants around what is in an `alert`, or around the items of a list, for those who have to calculate with it |

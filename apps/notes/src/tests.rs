@@ -263,7 +263,7 @@ fn folders() {
 
     // By dragging Apples onto Work
     t.send("!dragstart 0 notes index=1 seat=c:s");
-    let drag = t.notes.drag.clone().unwrap().0;
+    let drag = t.notes.drags.last().unwrap().0.clone();
     let over =
         format!("drag=app:{drag} types=text/markdown actions=\"copy,move\" target=folder-3-label");
     let out = t.send(&format!("!dragover 0 folders-box {over}"));

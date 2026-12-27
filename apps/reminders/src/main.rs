@@ -17,6 +17,7 @@ use std::time::Duration;
 
 use byo::tree::ObjectTree;
 use byo::{Command, Prop};
+use byo_kit::drags::Drags;
 use byo_kit::objects::{is, text};
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
@@ -157,7 +158,8 @@ struct Reminders {
     /// Counts forms, so that a field doesn't keep what was typed about something else
     form: u64,
     renaming: Option<String>,
-    drag: Option<(String, String)>,
+    /// The reminders that are dragged
+    drags: Drags<String>,
     over: Option<Over>,
     action: Option<&'static str>,
     side_range: (usize, usize),
@@ -222,7 +224,7 @@ impl Reminders {
             finder: 0,
             form: 0,
             renaming: None,
-            drag: None,
+            drags: Drags::default(),
             over: None,
             action: None,
             side_range: (0, 0),
@@ -1066,19 +1068,12 @@ impl Reminders {
         self.next += 1;
         let id = format!("drag{}", self.next);
         self.page(|page| draw::dragged(&id, &todo.title, seat, page));
-        self.drag = Some((id, todo.id));
+        self.drags.add(id, todo.id);
     }
 
     /// The reminder, if it is one that is dragged
     fn own_drag(&self, props: &[Prop]) -> Option<String> {
-        let drag = get(props, "drag")?;
-        let id = match drag.split_once(':') {
-            Some((client, id)) if client == self.client => id,
-            Some(_) => return None,
-            None => drag,
-        };
-        let own = self.drag.as_ref().filter(|(own, _)| own == id);
-        own.map(|(_, todo)| todo.clone())
+        self.drags.get(get(props, "drag")?, &self.client).cloned()
     }
 
     /// Where it would be dropped, if it can be there
@@ -1126,7 +1121,7 @@ impl Reminders {
         let over = self.over(id, props);
         let dragged = self.own_drag(props);
         self.over = None;
-        self.end_drag();
+        self.end_drag(get(props, "drag").unwrap_or_default());
         if let (Some(over), Some(id)) = (over, dragged) {
             match over {
                 Over::Side(at) => {
@@ -1158,17 +1153,16 @@ impl Reminders {
         }
     }
 
-    fn end_drag(&mut self) {
-        if let Some((id, _)) = self.drag.take() {
+    fn end_drag(&mut self, id: &str) {
+        if let Some((id, _)) = self.drags.remove(id, &self.client) {
             self.page(|page| page.remove("drag", &id));
         }
     }
 
     /// The title, for other programs
     fn give(&self, target: &str, props: &[Prop]) -> Vec<Prop> {
-        let id = target.rsplit(':').next().unwrap_or(target);
-        let own = self.drag.as_ref().filter(|(own, _)| own == id);
-        let Some(todo) = own.and_then(|(_, id)| self.todo(id)) else {
+        let own = self.drags.get(target, &self.client);
+        let Some(todo) = own.and_then(|id| self.todo(id)) else {
             return vec![val("error", "failed")];
         };
         let wanted = get(props, "type").unwrap_or("*/*");
@@ -1557,10 +1551,10 @@ impl Reminders {
                     self.ask("import-reminders", &all, Asked::Other);
                 }
             }
-            (_, "dragend") if self.drag.as_ref().is_some_and(|(d, _)| d == id) => {
+            (_, "dragend") if self.drags.get(id, &self.client).is_some() => {
                 // Whoever has taken it says so later.
                 if get(props, "action").is_none_or(str::is_empty) {
-                    self.end_drag();
+                    self.end_drag(id);
                 }
             }
             (_, "dragover") => return self.dragged_over(id, props),
@@ -1740,7 +1734,9 @@ impl Reminders {
                 self.out
                     .batch(|em| em.response(kind.as_str(), seq, &answer));
             }
-            Command::Message { kind, .. } if kind.as_str() == "dropped" => self.end_drag(),
+            Command::Message { kind, target, .. } if kind.as_str() == "dropped" => {
+                self.end_drag(&target);
+            }
             Command::Event {
                 kind,
                 seq,

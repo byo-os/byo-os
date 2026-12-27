@@ -213,7 +213,7 @@ fn places() {
     has_all(&out, &[".set w:place-2 label=\"Oslo S\""]);
     // Dragging
     t.send("!dragstart 0 places index=0");
-    let (id, _) = t.0.drag.clone().unwrap();
+    let (id, _) = t.0.drags.last().cloned().unwrap();
     let out = t.send(&format!("!dragover 0 place-1-in drag={id} y=30 height=40"));
     has_all(&out, &["bottom-0", "handled=true action=move"]);
     let out = t.send(&format!("!drop 0 place-1-in drag={id} y=30 height=40"));

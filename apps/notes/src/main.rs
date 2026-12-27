@@ -21,6 +21,7 @@ use std::time::{Duration, Instant};
 
 use byo::{Command, Prop};
 use byo_kit::alert::Answer;
+use byo_kit::drags::Drags;
 use byo_kit::out::{SharedOut, flag, val};
 use byo_kit::page::Page;
 use byo_kit::props::{get, has, number};
@@ -145,7 +146,8 @@ struct Notes {
     sure: Option<Sure>,
     /// What was deleted, the last at the end
     deleted: Vec<Vec<PathBuf>>,
-    drag: Option<(String, PathBuf)>,
+    /// The notes that are dragged
+    drags: Drags<PathBuf>,
     /// Which folder something is dragged over
     over: Option<usize>,
     /// Files that were dropped: the drag, and the folder for them
@@ -212,7 +214,7 @@ impl Notes {
             link: String::new(),
             sure: None,
             deleted: Vec::new(),
-            drag: None,
+            drags: Drags::default(),
             over: None,
             dropped: HashMap::new(),
             action: None,
@@ -1031,19 +1033,12 @@ impl Notes {
         let title = title.unwrap_or_default().to_owned();
         let id = format!("drag{}", self.number());
         self.page(|page| draw::dragged(&id, &title, seat, page));
-        self.drag = Some((id, path));
+        self.drags.add(id, path);
     }
 
     /// The note, if it is one that is dragged
     fn own_drag(&self, props: &[Prop]) -> Option<PathBuf> {
-        let drag = get(props, "drag")?;
-        let id = match drag.split_once(':') {
-            Some((client, id)) if client == self.client => id,
-            Some(_) => return None,
-            None => drag,
-        };
-        let own = self.drag.as_ref().filter(|(own, _)| own == id);
-        own.map(|(_, path)| path.clone())
+        self.drags.get(get(props, "drag")?, &self.client).cloned()
     }
 
     /// The row that something would be dropped on
@@ -1087,7 +1082,7 @@ impl Notes {
             _ => String::new(),
         };
         if let Some(path) = self.own_drag(props) {
-            self.end_drag();
+            self.end_drag(get(props, "drag").unwrap_or_default());
             match row.place {
                 Place::Deleted => self.delete(&path),
                 _ => self.move_to(&path, &folder),
@@ -1101,8 +1096,8 @@ impl Notes {
         self.draw();
     }
 
-    fn end_drag(&mut self) {
-        if let Some((id, _)) = self.drag.take() {
+    fn end_drag(&mut self, id: &str) {
+        if let Some((id, _)) = self.drags.remove(id, &self.client) {
             self.page(|page| page.remove("drag", &id));
         }
     }
@@ -1131,9 +1126,8 @@ impl Notes {
 
     /// What is in a note that is dragged to another program
     fn give(&self, target: &str, props: &[Prop]) -> Vec<Prop> {
-        let id = target.rsplit(':').next().unwrap_or(target);
-        let own = self.drag.as_ref().filter(|(own, _)| own == id);
-        let text = own.and_then(|(_, path)| std::fs::read_to_string(path).ok());
+        let own = self.drags.get(target, &self.client);
+        let text = own.and_then(|path| std::fs::read_to_string(path).ok());
         let Some(text) = text else {
             return vec![val("error", "failed")];
         };
@@ -1438,10 +1432,10 @@ impl Notes {
                     return self.set_link(seat);
                 }
             }
-            (_, "dragend") if self.drag.as_ref().is_some_and(|(d, _)| d == id) => {
+            (_, "dragend") if self.drags.get(id, &self.client).is_some() => {
                 // Whoever has taken it says so later.
                 if get(props, "action").is_none_or(str::is_empty) {
-                    self.end_drag();
+                    self.end_drag(id);
                 }
             }
             _ if id.starts_with("find-") && kind == "input" => self.search(value),
@@ -1580,10 +1574,8 @@ impl Notes {
                 props,
                 ..
             } if kind.as_str() == "dropped" => {
-                let target = target.rsplit(':').next().unwrap_or_default();
-                let own = self.drag.as_ref().filter(|(id, _)| id == target);
-                let path = own.map(|(_, path)| path.clone());
-                self.end_drag();
+                let path = self.drags.get(&target, &self.client).cloned();
+                self.end_drag(&target);
                 if let Some(path) = path.filter(|_| get(&props, "action") == Some("move")) {
                     self.delete(&path);
                 }

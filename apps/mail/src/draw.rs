@@ -1232,6 +1232,8 @@ pub fn dragged(id: &str, title: &str, seat: &str, page: &mut Page) {
     let mut props = vec![
         val("types", MAILS),
         val("actions", "move"),
+        // Only our own folders take them, and what is selected goes there.
+        val("hold", "none"),
         val("x", "10"),
         val("y", "10"),
     ];
